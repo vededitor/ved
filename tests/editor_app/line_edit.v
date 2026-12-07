@@ -46,6 +46,44 @@ fn check_line_edit_keys() ! {
 	println('editor integration: line editing commands, duplicate removal, caret tracking, and undo passed')
 }
 
+fn check_delete_to_line_edges() ! {
+	prefix := 'prefix '.repeat(12)
+	original := 'first\n${prefix}a\u0301🙂 tail\nlast\n'
+	mut editor := editorui.new_editor(editorapp.new_document(original.replace('\n', '\r\n'))!,
+		platform.headless(260, 280)!, 260, 280)!
+	control := platform.mod_control
+	send(mut editor, `z`, control | platform.mod_alt, '')
+	assert editor.status == 'Soft wrap on'
+	editor.go_to_location(editorapp.FileLocation{ line: 2, column: u32(prefix.len + 2) })
+	cursor_inside_grapheme := editor.document().cursor
+	assert cursor_inside_grapheme == 'first\n'.len + prefix.len + 1
+	open_command_palette(mut editor, 'delete to beginning of line')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'first\n🙂 tail\nlast\n'
+	assert editor.document().cursor == 'first\n'.len
+	assert editor.document().line_ending_label() == 'CRLF'
+	revision := editor.document().revision()
+	open_command_palette(mut editor, 'delete to beginning of line')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().revision() == revision
+	send(mut editor, `z`, control, '')
+	assert editor.document().text() == original && editor.document().cursor == cursor_inside_grapheme
+
+	editor.go_to_location(editorapp.FileLocation{ line: 2, column: u32(prefix.len + 4) })
+	send(mut editor, platform.key_left, platform.mod_shift, '')
+	assert editor.document().selected_text() == '🙂'
+	anchor := editor.document().anchor
+	cursor := editor.document().cursor
+	open_command_palette(mut editor, 'delete to end of line')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'first\n${prefix}a\u0301\nlast\n'
+	assert editor.document().cursor == cursor && !editor.document().has_selection()
+	send(mut editor, `z`, control, '')
+	assert editor.document().text() == original
+	assert editor.document().anchor == anchor && editor.document().cursor == cursor
+	println('editor integration: deletion to logical line boundaries, grapheme rounding, and selection undo passed')
+}
+
 fn check_select_line() ! {
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(260, 280)!, 260, 280)!
 	control := platform.mod_control

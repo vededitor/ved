@@ -54,6 +54,8 @@ const command_specs = [
 	CommandSpec{ .newline_above, 'Newline Above', 'Ctrl+Shift+Enter' },
 	CommandSpec{ .newline_below, 'Newline Below', 'Ctrl+Enter' },
 	CommandSpec{ .delete_lines, 'Delete Line', 'Ctrl+Shift+K' },
+	CommandSpec{ .delete_to_beginning_of_line, 'Delete to Beginning of Line', '' },
+	CommandSpec{ .delete_to_end_of_line, 'Delete to End of Line', '' },
 	CommandSpec{ .join_lines, 'Join Lines', 'Ctrl+J' },
 	CommandSpec{ .sort_lines, 'Sort Lines', '' },
 	CommandSpec{ .remove_duplicate_lines, 'Remove Duplicate Lines', '' },

@@ -46,6 +46,8 @@ enum EditorCommand {
 	newline_above
 	newline_below
 	delete_lines
+	delete_to_beginning_of_line
+	delete_to_end_of_line
 	join_lines
 	sort_lines
 	remove_duplicate_lines
@@ -229,6 +231,9 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			editor.tabs[active].document.insert_adjacent_line(command == .newline_below) or { editor.report(err.msg()) }
 		}
 		.delete_lines { editor.tabs[active].document.delete_lines() or { editor.report(err.msg()) } }
+	.delete_to_beginning_of_line, .delete_to_end_of_line {
+		editor.delete_to_line_edge(command == .delete_to_end_of_line)!
+	}
 		.join_lines { editor.tabs[active].document.join_lines() or { editor.report(err.msg()) } }
 		.sort_lines { editor.tabs[active].document.sort_lines() or { editor.report(err.msg()) } }
 		.remove_duplicate_lines { editor.tabs[active].document.remove_duplicate_lines() or { editor.report(err.msg()) } }

@@ -227,6 +227,41 @@ fn (mut editor Editor) delete_cluster(direction int) ! {
 	editor.tabs[active].preferred_x = -1
 }
 
+fn (mut editor Editor) delete_to_line_edge(toward_end bool) ! {
+	document := &editor.tabs[editor.active_tab].document
+	range := document.selection_range()
+	edge := if toward_end { range.end } else { range.start }
+	row := document.position(edge).row
+	start := if toward_end { range.start } else { document.line_start(row) }
+	end := if toward_end { document.line_end(row) } else { range.end }
+	editor.delete_range_on_grapheme_boundaries(start, end)!
+}
+
+// A positioned open or Go to Line can place a cursor inside a grapheme.
+// Round the edited range outward without changing the selection saved for undo.
+fn (mut editor Editor) grapheme_deletion_edge(offset int, direction int) !int {
+	active := editor.active_tab
+	row := editor.tabs[active].document.position(offset).row
+	start := editor.tabs[active].document.line_start(row)
+	end := editor.tabs[active].document.line_end(row)
+	if offset == start || offset == end { return offset }
+	line := editor.tabs[active].document.line(row)
+	defer { drop_owned(line) }
+	opposite := editor.window.cluster_boundary(&line, offset - start, -direction)!
+	return start + editor.window.cluster_boundary(&line, opposite, direction)!
+}
+
+fn (mut editor Editor) delete_range_on_grapheme_boundaries(start int, end int) ! {
+	if start == end { return }
+	active := editor.active_tab
+	first := editor.grapheme_deletion_edge(start, -1)!
+	last := editor.grapheme_deletion_edge(end, 1)!
+	editor.tabs[active].document.break_undo_group()
+	editor.tabs[active].document.replace_range(first, last, ''.to_owned()) or { editor.report(err.msg()) }
+	editor.tabs[active].document.break_undo_group()
+	editor.tabs[active].preferred_x = -1
+}
+
 fn (mut editor Editor) move_vertical(rows int, extend bool) ! {
 	active := editor.active_tab
 	caret := editor.caret_display_line()!

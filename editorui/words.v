@@ -74,20 +74,6 @@ fn (mut editor Editor) move_word(direction int, extend bool) ! {
 	editor.tabs[active].preferred_x = -1
 }
 
-// A positioned open or Go to Line can place a cursor inside a grapheme.
-// Round the edited range outward without changing the selection saved for undo.
-fn (mut editor Editor) word_delete_edge(offset int, direction int) !int {
-	active := editor.active_tab
-	row := editor.tabs[active].document.position(offset).row
-	start := editor.tabs[active].document.line_start(row)
-	end := editor.tabs[active].document.line_end(row)
-	if offset == start || offset == end { return offset }
-	line := editor.tabs[active].document.line(row)
-	defer { drop_owned(line) }
-	opposite := editor.window.cluster_boundary(&line, offset - start, -direction)!
-	return start + editor.window.cluster_boundary(&line, opposite, direction)!
-}
-
 fn (mut editor Editor) delete_word(direction int) ! {
 	active := editor.active_tab
 	range := editor.tabs[active].document.selection_range()
@@ -98,11 +84,5 @@ fn (mut editor Editor) delete_word(direction int) ! {
 		start = imin(target, start)
 		end = imax(target, end)
 	}
-	if start == end { return }
-	start = editor.word_delete_edge(start, -1)!
-	end = editor.word_delete_edge(end, 1)!
-	editor.tabs[active].document.break_undo_group()
-	editor.tabs[active].document.replace_range(start, end, ''.to_owned()) or { editor.report(err.msg()) }
-	editor.tabs[active].document.break_undo_group()
-	editor.tabs[active].preferred_x = -1
+	editor.delete_range_on_grapheme_boundaries(start, end)!
 }
