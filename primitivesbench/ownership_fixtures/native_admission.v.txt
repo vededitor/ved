@@ -1,0 +1,8 @@
+module main
+import primitivesbench
+struct Seeds {}
+fn (_ &Seeds) calculate_seeds(iterations int,explicit &[]u64) []u64 {return [u64(iterations)+u64(explicit.len)]}
+fn main() {
+ services:=primitivesbench.seed_services(Seeds{}) // expected: unsafe
+ assert primitivesbench.cases(&services).len==21
+}

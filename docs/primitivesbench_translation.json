@@ -1,0 +1,287 @@
+{
+  "module": "primitivesbench",
+  "rank": 737,
+  "source_path": "crates/gpui_platform/benches/primitives.rs",
+  "source_blob": "422dbd4bd71649998c6007f65c4f167c5bd27d64",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      443
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "fmt",
+      "rust_owner": "impl fmt::Display for Case",
+      "source_line": 39,
+      "file": "primitivesbench/fixtures.v",
+      "symbols": [
+        "Case.str"
+      ]
+    },
+    {
+      "rust": "cases",
+      "rust_owner": "free",
+      "source_line": 55,
+      "file": "primitivesbench/fixtures.v",
+      "symbols": [
+        "cases"
+      ],
+      "additional_targets": [
+        {
+          "file": "primitivesbench/ownership.v",
+          "symbols": [
+            "OwnedSeeds.drop"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "random_rectangles",
+      "rust_owner": "free",
+      "source_line": 100,
+      "file": "primitivesbench/fixtures.v",
+      "symbols": [
+        "random_rectangles"
+      ]
+    },
+    {
+      "rust": "triangle",
+      "rust_owner": "free",
+      "source_line": 139,
+      "file": "primitivesbench/fixtures.v",
+      "symbols": [
+        "triangle"
+      ]
+    },
+    {
+      "rust": "rectangles",
+      "rust_owner": "free",
+      "source_line": 148,
+      "file": "primitivesbench/fixtures.v",
+      "symbols": [
+        "rectangles"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for OrderingView",
+      "source_line": 208,
+      "file": "primitivesbench/types.v",
+      "symbols": [
+        "OrderingView.render"
+      ],
+      "additional_targets": [
+        {
+          "file": "primitivesbench/types.v",
+          "symbols": [
+            "CanvasPlan.prepaint",
+            "CanvasPlan.paint"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "paint",
+      "rust_owner": "free",
+      "source_line": 222,
+      "file": "primitivesbench/paint.v",
+      "symbols": [
+        "paint"
+      ]
+    },
+    {
+      "rust": "glyph_tile",
+      "rust_owner": "free",
+      "source_line": 275,
+      "file": "primitivesbench/scene.v",
+      "symbols": [
+        "glyph_tile"
+      ]
+    },
+    {
+      "rust": "scene_content_mask",
+      "rust_owner": "free",
+      "source_line": 292,
+      "file": "primitivesbench/scene.v",
+      "symbols": [
+        "scene_content_mask"
+      ]
+    },
+    {
+      "rust": "build_scene",
+      "rust_owner": "free",
+      "source_line": 298,
+      "file": "primitivesbench/scene.v",
+      "symbols": [
+        "build_scene"
+      ]
+    },
+    {
+      "rust": "insert_primitives",
+      "rust_owner": "free",
+      "source_line": 303,
+      "file": "primitivesbench/scene.v",
+      "symbols": [
+        "insert_primitives"
+      ]
+    },
+    {
+      "rust": "scene_finish",
+      "rust_owner": "free",
+      "source_line": 361,
+      "file": "primitivesbench/benchmarks.v",
+      "symbols": [
+        "scene_finish"
+      ],
+      "additional_targets": [
+        {
+          "file": "primitivesbench/benchmarks.v",
+          "symbols": [
+            "FinishCase.run",
+            "FinishBatch.setup",
+            "FinishBatch.measure"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "scene_ordering",
+      "rust_owner": "free",
+      "source_line": 381,
+      "file": "primitivesbench/benchmarks.v",
+      "symbols": [
+        "scene_ordering"
+      ],
+      "additional_targets": [
+        {
+          "file": "primitivesbench/benchmarks.v",
+          "symbols": [
+            "OrderingCase.run",
+            "OrderingIteration.run",
+            "scene_stats_enabled",
+            "scene_stats_line"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "paint_rectangles",
+      "rust_owner": "free",
+      "source_line": 410,
+      "file": "primitivesbench/benchmarks.v",
+      "symbols": [
+        "paint_rectangles"
+      ],
+      "additional_targets": [
+        {
+          "file": "primitivesbench/benchmarks.v",
+          "symbols": [
+            "scene_stats_line"
+          ]
+        },
+        {
+          "file": "primitivesbench/harness_types.v",
+          "symbols": [
+            "NotifyIteration.run",
+            "benchmark_registration"
+          ]
+        }
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Painting many primitives: draw-order assignment (`BoundsTree`), `Scene::finish`"
+    },
+    {
+      "source_line": 2,
+      "text": "//! sorting and batching, and, through a window, everything from paint to GPU submission."
+    },
+    {
+      "source_line": 3,
+      "text": "//!"
+    },
+    {
+      "source_line": 4,
+      "text": "//! The `random` cases are the general workload: seeded rectangles of every size,"
+    },
+    {
+      "source_line": 5,
+      "text": "//! scattered and overlapping, painted as a mix of quads, shadows, underlines, filled paths"
+    },
+    {
+      "source_line": 6,
+      "text": "//! and text. `SEED` and `ITERATIONS` choose the seeds as for `#[gpui::test]`. The fixed"
+    },
+    {
+      "source_line": 7,
+      "text": "//! patterns isolate the geometry that decides an ordering structure's best and worst"
+    },
+    {
+      "source_line": 8,
+      "text": "//! cases, such as many primitives overlapping one another (`overlap`, `nested`) or sharing"
+    },
+    {
+      "source_line": 9,
+      "text": "//! one axis (`stripes`), so a change in `random` can be traced to the shape that caused it."
+    },
+    {
+      "source_line": 83,
+      "text": "/// Built and binned before timing, since binning would otherwise dominate what these"
+    },
+    {
+      "source_line": 84,
+      "text": "/// cases are for. The window paints `path`, and the scene takes a copy of `painted`."
+    },
+    {
+      "source_line": 102,
+      "text": "// Log-uniform sizes: mostly small primitives, with a long tail of large ones that"
+    },
+    {
+      "source_line": 103,
+      "text": "// overlap many others, as in a real window."
+    },
+    {
+      "source_line": 246,
+      "text": "// Shaped every frame, as the text element does; the line layout cache makes"
+    },
+    {
+      "source_line": 247,
+      "text": "// repeated shaping a lookup."
+    },
+    {
+      "source_line": 275,
+      "text": "/// Stands in for one glyph's atlas tile. Spread over a few textures, as glyphs of"
+    },
+    {
+      "source_line": 276,
+      "text": "/// different sizes and fonts are, so batching by texture is exercised."
+    },
+    {
+      "source_line": 387,
+      "text": "// Criterion invokes this closure only for selected cases. In particular,"
+    },
+    {
+      "source_line": 388,
+      "text": "// --list and a paint-only filter must not build every scene."
+    }
+  ],
+  "ownership": [
+    "RectangleSet and text use sync.arc; OrderingView.render clones a shared owner into CanvasPlan so deferred paint survives view destruction.",
+    "Path and PaintedPath clones own their data; native shape_line returns an owned payload released explicitly after painting on success or error.",
+    "Native interface factories require unsafe admission and fully owned captures/results. Tests count capture releases and inspect shared-owner identity.",
+    "Concrete lazy callback states own cloned HarnessServices, shared fixture owners, reports and SceneHandle owners. FinishBatch setup returns an owned scene; measurement borrows it. Renderer notifications borrow a retained NotifyContext and window/root handles release on their final owner.",
+    "Service, scene and report state is stored directly inside Arc; an owned atomic borrow gate scopes mutable native access, and custom Drop explicitly releases the native payloads and gate.",
+    "OwnedSeeds explicitly destroys collected seed storage, and cases reserves its exact result capacity. Random text moves its owned substring into Arc; painting releases IError after logging. Environment and scene-stat helpers explicitly release their owned strings.",
+    "Five tracked-allocation scopes check source-local seed storage and display names, random text, failed paint cleanup, shared harness state and environment values, and scene-stat formatting; each must allocate and return to zero live tracked allocations, normally and under ASan/UBSan."
+  ],
+  "external_boundaries": [
+    "SeedApi and RandomSource supply upstream environment seed calculation and StdRng draws; FixtureApi supplies the native path builder and binning. Source-local draw order/ranges and all geometry formulas remain implemented.",
+    "PaintApi supplies native GPUI operations, fonts, shaping and logging; SceneApi supplies scene allocation, sorting and batching. Paint/scene field construction and primitive order remain translated.",
+    "Benchmark, metrics and GPUI window/renderer operations are typed native adapters. The benchmark harness preserves source-local laziness, setup/measurement separation, logging and lifecycle."
+  ]
+}

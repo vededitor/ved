@@ -1,0 +1,147 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 e34fe25",
+    "launcher_version": "V 0.5.3 e34fe25",
+    "revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+    "upstream_modified": false,
+    "entrypoint": "v3_ownership",
+    "ownership_entrypoint": "v3_ownership",
+    "embedded_revision": "e34fe25",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "c680d20c86b198b3fc2129b5fe3d94d3a1423c217e363db09878e853928deffe",
+    "ownership_executable_sha256": "c680d20c86b198b3fc2129b5fe3d94d3a1423c217e363db09878e853928deffe"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after700_batch2.py": "da4a5f42be821899814252c7f94d22df9bf1ca78c29ab7e5dd4c433426f6e80f",
+    "scripts/audit_after700_batch2.py": "c20be892b914f6d217ebba5885251ed527b0c1fbb5f0e87f79a4efa922c1c9ff",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/primitivesbench_translation.json": "d448de927d3508fbe85e0cf579de0cba3fec011057f61fbba31038826f894800"
+  },
+  "source_audit": {
+    "rank": 737,
+    "module": "primitivesbench",
+    "source_path": "crates/gpui_platform/benches/primitives.rs",
+    "source_blob": "422dbd4bd71649998c6007f65c4f167c5bd27d64",
+    "production_functions": 14,
+    "production_comment_tokens": 19,
+    "passed": true
+  },
+  "module": {
+    "rank": 737,
+    "module": "primitivesbench",
+    "source_path": "crates/gpui_platform/benches/primitives.rs",
+    "source_blob": "422dbd4bd71649998c6007f65c4f167c5bd27d64",
+    "production_functions": 14,
+    "production_comment_tokens": 19,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "primitivesbench/cleanup_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      },
+      {
+        "file": "primitivesbench/fixtures_test.v",
+        "behavior_groups": 12,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "primitivesbench/ownership_fixtures/fixture_borrow_escape.v.txt",
+        "line": 5,
+        "diagnostic": "build/after700_batch2/primitivesbench/primitivesbench_fixture_borrow_escape.v:5:9: error: cannot return a reference to local storage `view`",
+        "passed": true
+      },
+      {
+        "fixture": "primitivesbench/ownership_fixtures/fixture_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/after700_batch2/primitivesbench/primitivesbench_fixture_move.v:7:10: error: use of moved value: `rectangles`; move occurs because `rectangles` has type `arc.Arc[primitivesbench.RectangleSet]`, which does not implement `Copy`; value moved into function `primitivesbench.new_ordering_view`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "primitivesbench/ownership_fixtures/native_admission.v.txt",
+        "line": 6,
+        "diagnostic": "build/after700_batch2/primitivesbench/primitivesbench_native_admission.v:6:12: error: function `primitivesbench.seed_services` must be called from an `unsafe` block",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "primitivesbench/ownership_fixtures/capture_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 17
+  },
+  "fingerprints": {
+    "primitivesbench/benchmarks.v": "ad046804076a21d81e30306bfe16d8ad8c1a7aa4a1029e330276fe07692e94a6",
+    "primitivesbench/cleanup_test.v": "77609353be9990b28ceab1858b1798be5fc35e23e06353caf87d60dd113a4f35",
+    "primitivesbench/fixtures.v": "cf332e24cd84453e684b1b76e9465c09fb0a8e64ba9292f2176852b7e6e8da0f",
+    "primitivesbench/fixtures_test.v": "4f42e3bc28ebcf55b8f49a0394b51402d5b806b99ef14c497fefeaf8d0640b35",
+    "primitivesbench/harness_types.v": "f1e7d794099d8e0e565ba41d15b001c9d68b40e143bde33afbe93564faf8d7a7",
+    "primitivesbench/ownership.v": "97e724586d4ee82a7907299a72ddc432ed8f4e8d58171468aad74e857a633f73",
+    "primitivesbench/ownership_checks/heap_checks.h": "473581e5f77176d23e2bbc84c6ed9c1ace6759c60dc9c483cc62bb1e02f8774e",
+    "primitivesbench/ownership_fixtures/capture_positive.v.txt": "5349db302a64f572221755820f9da3680ac03a5535f34140fa7762405beaa598",
+    "primitivesbench/ownership_fixtures/fixture_borrow_escape.v.txt": "06f70a5a11190c5510ab157b213e4841e684829d8e9b50d25d43a22da191a72e",
+    "primitivesbench/ownership_fixtures/fixture_move.v.txt": "59943b4caa431af436828f573f0b28483c6a3dc5ddecc504e65640b8c2da8145",
+    "primitivesbench/ownership_fixtures/native_admission.v.txt": "77baf81ea2ceb691e93a5fe5341a759b44bafc7cb4e850a001059735cc2e4221",
+    "primitivesbench/paint.v": "ac1993d06b507495a4028cc71f96faaaccea500f42765010586811e754509c14",
+    "primitivesbench/scene.v": "60928c5b415c9344511db39d67ee7f0225c767f64197aa49bbeabdc752457401",
+    "primitivesbench/source_comments.v": "a9fea36412ed251573428f42a3ac9d863ef5f56f8bb1c1f6a2f4de206ab00290",
+    "primitivesbench/types.v": "4f8543d7cc939ddb5b2df336bc15bd64c8e3008979892ba39a528a220562efe7"
+  }
+}

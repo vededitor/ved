@@ -1,0 +1,7 @@
+module main
+import primitivesbench
+fn escaped() &primitivesbench.RectangleSet {
+ view:=primitivesbench.new_ordering_view(primitivesbench.rectangle_set([]primitivesbench.Rectangle{}))
+ return view.rectangles.get() // expected: cannot return a reference to local storage
+}
+fn main() {println(escaped().items.len)}

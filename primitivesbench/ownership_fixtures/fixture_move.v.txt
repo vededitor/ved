@@ -1,0 +1,8 @@
+module main
+import primitivesbench
+fn main() {
+ rectangles:=primitivesbench.rectangle_set([]primitivesbench.Rectangle{})
+ view:=primitivesbench.new_ordering_view(rectangles)
+ assert view.render().size_full
+ println(rectangles.strong_count()) // expected: use of moved value
+}

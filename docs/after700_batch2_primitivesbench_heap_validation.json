@@ -1,0 +1,119 @@
+{
+  "status": "passed",
+  "module": "primitivesbench",
+  "compiler_revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+  "compiler_executable_sha256": "c680d20c86b198b3fc2129b5fe3d94d3a1423c217e363db09878e853928deffe",
+  "compiler_unmodified": true,
+  "execution_model": "fresh_execution",
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused",
+    "-keepc",
+    "-d",
+    "track_heap"
+  ],
+  "source_fingerprints": {
+    "primitivesbench/benchmarks.v": "ad046804076a21d81e30306bfe16d8ad8c1a7aa4a1029e330276fe07692e94a6",
+    "primitivesbench/cleanup_test.v": "77609353be9990b28ceab1858b1798be5fc35e23e06353caf87d60dd113a4f35",
+    "primitivesbench/fixtures.v": "cf332e24cd84453e684b1b76e9465c09fb0a8e64ba9292f2176852b7e6e8da0f",
+    "primitivesbench/fixtures_test.v": "4f42e3bc28ebcf55b8f49a0394b51402d5b806b99ef14c497fefeaf8d0640b35",
+    "primitivesbench/harness_types.v": "f1e7d794099d8e0e565ba41d15b001c9d68b40e143bde33afbe93564faf8d7a7",
+    "primitivesbench/ownership.v": "97e724586d4ee82a7907299a72ddc432ed8f4e8d58171468aad74e857a633f73",
+    "primitivesbench/ownership_checks/heap_checks.h": "473581e5f77176d23e2bbc84c6ed9c1ace6759c60dc9c483cc62bb1e02f8774e",
+    "primitivesbench/ownership_fixtures/capture_positive.v.txt": "5349db302a64f572221755820f9da3680ac03a5535f34140fa7762405beaa598",
+    "primitivesbench/ownership_fixtures/fixture_borrow_escape.v.txt": "06f70a5a11190c5510ab157b213e4841e684829d8e9b50d25d43a22da191a72e",
+    "primitivesbench/ownership_fixtures/fixture_move.v.txt": "59943b4caa431af436828f573f0b28483c6a3dc5ddecc504e65640b8c2da8145",
+    "primitivesbench/ownership_fixtures/native_admission.v.txt": "77baf81ea2ceb691e93a5fe5341a759b44bafc7cb4e850a001059735cc2e4221",
+    "primitivesbench/paint.v": "ac1993d06b507495a4028cc71f96faaaccea500f42765010586811e754509c14",
+    "primitivesbench/scene.v": "60928c5b415c9344511db39d67ee7f0225c767f64197aa49bbeabdc752457401",
+    "primitivesbench/source_comments.v": "a9fea36412ed251573428f42a3ac9d863ef5f56f8bb1c1f6a2f4de206ab00290",
+    "primitivesbench/types.v": "4f8543d7cc939ddb5b2df336bc15bd64c8e3008979892ba39a528a220562efe7",
+    "docs/primitivesbench_translation.json": "d448de927d3508fbe85e0cf579de0cba3fec011057f61fbba31038826f894800",
+    "docs/primitivesbench.md": "c25c943039dc8ff6f7ef56ee784607ff0b3ac0d5b86cda45cf6259064b8e6c85"
+  },
+  "tests": [
+    {
+      "label": "normal_compile",
+      "command": [
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/toolchain/v/v3_ownership",
+        "-ownership",
+        "-nocache",
+        "-b",
+        "c",
+        "-cc",
+        "gcc",
+        "-gc",
+        "none",
+        "-no-parallel",
+        "-W",
+        "-no-skip-unused",
+        "-keepc",
+        "-d",
+        "track_heap",
+        "-o",
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/cleanup_validation/primitivesbench/normal",
+        "/workspace/scratch/3f9fadb88f2d/zed-v/primitivesbench/cleanup_test.v"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "label": "normal_run",
+      "command": [
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/cleanup_validation/primitivesbench/normal"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "label": "sanitized_compile",
+      "command": [
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/toolchain/v/v3_ownership",
+        "-ownership",
+        "-nocache",
+        "-b",
+        "c",
+        "-cc",
+        "gcc",
+        "-gc",
+        "none",
+        "-no-parallel",
+        "-W",
+        "-no-skip-unused",
+        "-keepc",
+        "-d",
+        "track_heap",
+        "-cflags",
+        "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "-ldflags",
+        "-fsanitize=address,undefined",
+        "-o",
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/cleanup_validation/primitivesbench/sanitized",
+        "/workspace/scratch/3f9fadb88f2d/zed-v/primitivesbench/cleanup_test.v"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "label": "sanitized_run",
+      "command": [
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/cleanup_validation/primitivesbench/sanitized"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    }
+  ],
+  "validation_script_sha256": "bc5fd2e6908bf0c5c39b5b30a7589490a4e1a965ed35146338e4d52e810d0647",
+  "heap_release_checks": "every measured scope performed allocations and returned to zero live tracked allocations",
+  "sanitizers": "ASan/UBSan passed; LSAN disabled, explicit per-scope release tracking enabled",
+  "elapsed_seconds": 29.676
+}

@@ -1,0 +1,32 @@
+module main
+import primitivesbench
+import sync.arc
+struct Seeds implements Owned, Drop {mut: drops arc.Atomic[int]}
+fn (mut host Seeds) drop() {host.drops.add(1);host.drops.drop()}
+fn (_ &Seeds) calculate_seeds(iterations int,explicit &[]u64) []u64 {
+ assert iterations==2 && explicit.len==0
+ return [u64(7)]
+}
+fn main() {
+ drops:=arc.new_atomic(0)
+ services:=unsafe {primitivesbench.seed_services(Seeds{drops:drops.clone()})}
+ values:=primitivesbench.cases(&services)
+ assert values.len==21 && values[0].str()=='random-256-seed-7'
+ drop_owned(services)
+ assert drops.load()==1
+ rectangles:=primitivesbench.rectangle_set([primitivesbench.Rectangle{}])
+ weak:=rectangles.downgrade()
+ view:=primitivesbench.new_ordering_view(rectangles)
+ first:=view.render()
+ second:=view.render()
+ assert arc.ptr_eq(&first.rectangles,&second.rectangles)
+ assert first.rectangles.strong_count()==3
+ drop_owned(view)
+ assert first.rectangles.strong_count()==2
+ first.prepaint()
+ assert first.size_full && first.rectangles.get().items.len==1
+ drop_owned(first)
+ assert second.rectangles.strong_count()==1
+ drop_owned(second)
+ assert weak.upgrade()==none
+}
