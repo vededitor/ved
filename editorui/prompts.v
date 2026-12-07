@@ -52,11 +52,12 @@ fn (mut editor Editor) finish_pending() {
 }
 
 fn (mut editor Editor) cancel_prompt() {
+	jump := editor.prompt == .go_to_line
 	editor.dismiss_prompt()
 	editor.pending = .none
 	editor.pending_save_path = ''
 	editor.status = ''
-	editor.changed()
+	if jump { editor.needs_redraw = true } else { editor.changed() }
 }
 
 fn (mut editor Editor) dismiss_prompt() {
@@ -249,6 +250,16 @@ fn (mut editor Editor) submit_prompt(all bool) {
 			editor.tabs[active].search_query = text
 			editor.prompt = .none
 			if editor.tabs[active].search_query.len > 0 { editor.search(false) }
+		}
+		.go_to_line {
+			location := editorapp.parse_line_location(&text) or {
+				editor.report('Enter a positive line number or a line:column pair.')
+				return
+			}
+			editor.dismiss_prompt()
+			editor.status = ''
+			editor.go_to_location(location)
+			return
 		}
 		.replace_query {
 			if text.len == 0 {

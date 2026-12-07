@@ -36,7 +36,7 @@ python3 - "$test_directory/no-display.png" <<'PY'
 import pathlib, sys
 assert pathlib.Path(sys.argv[1]).read_bytes().startswith(b'\x89PNG\r\n\x1a\n')
 PY
-./build/zed-editor "$test_file" "$peer_file" "$project_directory" > "$test_directory/app.log" 2>&1 &
+./build/zed-editor "$test_file:1:2" "$peer_file" "$project_directory" > "$test_directory/app.log" 2>&1 &
 editor_pid=$!
 window_id=""
 for attempt in $(seq 1 100); do
@@ -74,6 +74,14 @@ xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+Tab
 wait_for_tab roundtrip.txt
+xdotool key --clearmodifiers shift+Right ctrl+c
+clipboard="$(timeout 5s xclip -selection clipboard -out)"
+[[ "$clipboard" == 'r' ]]
+xdotool key --clearmodifiers ctrl+l
+xdotool type --clearmodifiers --delay 15 '1:4'
+xdotool key --clearmodifiers Return shift+Right ctrl+c
+clipboard="$(timeout 5s xclip -selection clipboard -out)"
+[[ "$clipboard" == 'g' ]]
 xdotool key --clearmodifiers ctrl+a Tab ctrl+a ctrl+c
 clipboard="$(timeout 5s xclip -selection clipboard -out)"
 [[ "$clipboard" == $'\toriginal' ]]
@@ -150,4 +158,4 @@ done
 if kill -0 "$editor_pid" 2>/dev/null; then printf 'Editor failed to close.\n' >&2; exit 1; fi
 wait "$editor_pid"
 editor_pid=""
-printf 'X11 application: project browsing, fuzzy file search, tabs, keyboard input and indentation, clipboard roundtrip, save, undo, resize and close passed\n'
+printf 'X11 application: browsing, fuzzy search, tabs, positioned open, line navigation, indentation, clipboard, save, undo, resize and close passed\n'

@@ -129,6 +129,7 @@ fn (mut editor Editor) draw_prompt() ! {
 		.open { 'Open file or folder' }
 		.save_as { 'Save as' }
 		.find { 'Find text' }
+		.go_to_line { 'Go to Line' }
 		.replace_query { 'Replace — find text' }
 		.replace_value { 'Replace — new text' }
 		.confirm_discard { 'Save your changes?' }
@@ -158,6 +159,8 @@ fn (mut editor Editor) draw_prompt() ! {
 	modifier := editorplatform.shortcut_modifier()
 	hint := if editor.prompt == .replace_value {
 		'Enter  Replace next     ${modifier}+Enter  Replace all     Esc  Close'
+	} else if editor.prompt == .go_to_line {
+		'Line or line:column     Enter  Go     Esc  Cancel'
 	} else {
 		'Enter  Confirm     Esc  Cancel     ${modifier}+V  Paste'
 	}

@@ -30,6 +30,7 @@ fn start() ! {
 				'Ctrl+P find file, Ctrl+N new, Ctrl+S save, Ctrl+Shift+S save as,\n' +
 				'Ctrl+Z undo, Ctrl+Shift+Z redo, Ctrl+A select all, Ctrl+C/X/V clipboard,\n' +
 				'Ctrl+F find, Ctrl+G next match, Ctrl+Shift+G previous, Ctrl+H replace,\n' +
+				'Ctrl+L go to line. Open a file at a position with path:line[:column].\n' +
 				'Ctrl+W close tab, Ctrl+Q quit. Ctrl-Tab and Ctrl-Shift-Tab switch tabs.\n' +
 				'Enter keeps indentation. Tab indents selected lines. Shift+Tab outdents.\n' +
 				'Prompt fields accept a path or text; Enter confirms, Esc cancels.'
@@ -51,9 +52,19 @@ fn start() ! {
 		}
 		index++
 	}
-	first_is_file := paths.len > 0 && !os.is_dir(paths[0])
+	first := if paths.len > 0 {
+		path := paths[0].clone()
+		editorapp.resolve_open_target(&path)!
+	} else {
+		editorapp.OpenTarget{}
+	}
+	first_is_file := first.path.len > 0 && !first.directory
 	document := if first_is_file {
-		editorapp.open_or_new_document(paths[0].clone())!
+		if first.location != none {
+			editorapp.open_document(first.path.clone())!
+		} else {
+			editorapp.open_or_new_document(first.path.clone())!
+		}
 	} else {
 		editorapp.new_untitled()
 	}
@@ -63,6 +74,7 @@ fn start() ! {
 		editorplatform.open('Zed V'.to_owned(), 1000, 700)!
 	}
 	mut editor := editorui.new_editor(document, window, 1000, 700)!
+	if location := first.location { editor.go_to_location(location) }
 	first_unopened := if first_is_file { 1 } else { 0 }
 	for path_index in first_unopened .. paths.len {
 		editor.open_path(paths[path_index].clone())!

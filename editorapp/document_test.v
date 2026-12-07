@@ -11,6 +11,45 @@ fn document_test_directory() string {
 	return path
 }
 
+fn test_resolve_positioned_paths_prefers_existing_colon_names() {
+	$if windows {
+		return
+	}
+	directory := document_test_directory()
+	defer { os.rmdir_all(directory) or {} }
+	path := os.join_path(directory, '文.txt')
+	literal := path + ':5'
+	positioned := path + ':007:3'
+	os.write_file(path, 'first\nsecond') or { panic(err) }
+	os.write_file(literal, 'file with a colon') or { panic(err) }
+
+	exact := resolve_open_target(&literal) or { panic(err) }
+	assert exact.location == none && exact.path == os.real_path(literal)
+	target := resolve_open_target(&positioned) or { panic(err) }
+	assert target.path == os.real_path(path)
+	assert (target.location or { panic('Expected a position') }) == FileLocation{ line: 7, column: 3 }
+
+	missing := os.join_path(directory, 'new.txt:3')
+	pending := resolve_open_target(&missing) or { panic(err) }
+	assert pending.location == none && os.file_name(pending.path) == 'new.txt:3'
+	malformed := path + ':5:bad'
+	unparsed := resolve_open_target(&malformed) or { panic(err) }
+	assert unparsed.location == none && os.file_name(unparsed.path) == '文.txt:5:bad'
+}
+
+fn test_go_to_line_requires_positive_numeric_coordinates() {
+	for input in ['', '0', '1:0', '1:', '2:3:4', '4294967296', '-2'] {
+		assert parse_line_location(&input) == none
+	}
+	line := '2'
+	with_column := ' 2: 3 '
+	assert (parse_line_location(&line) or { panic('Expected a line') }) == FileLocation{ line: 2 }
+	assert (parse_line_location(&with_column) or { panic('Expected a line and column') }) == FileLocation{
+		line: 2
+		column: 3
+	}
+}
+
 fn test_unicode_coordinates_and_vertical_selection() {
 	mut document := new_document('a\r\né🙂\r\nz') or { panic(err) }
 	assert document.text() == 'a\né🙂\nz'

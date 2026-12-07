@@ -67,6 +67,11 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 				}
 			}
 			111 { editor.begin_prompt(.open, ''.to_owned()) }
+			108 {
+				cursor := editor.tabs[active].document.position(editor.tabs[active].document.cursor)
+				editor.begin_prompt(.go_to_line, '${cursor.row + 1}:${cursor.column + 1}')
+				return
+			}
 			112 {
 				editor.begin_file_picker()
 				return
@@ -154,6 +159,26 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		}
 	}
 	editor.changed()
+}
+
+pub fn (mut editor Editor) go_to_location(location editorapp.FileLocation) {
+	editor.cancel_paste()
+	editor.focus_document()
+	active := editor.active_tab
+	count := editor.tabs[active].document.line_count()
+	row := clamped_location_index(location.line, count - 1)
+	line_bytes := editor.tabs[active].document.line_end(row) - editor.tabs[active].document.line_start(row)
+	column := clamped_location_index(location.column, line_bytes)
+	offset := editor.tabs[active].document.offset_at(row, column)
+	editor.tabs[active].document.set_cursor(offset, false)
+	editor.tabs[active].preferred_x = -1
+	editor.tabs[active].scroll_row = imax(0, imin(row - editor.visible_rows() / 2, count - editor.visible_rows()))
+	editor.changed()
+}
+
+fn clamped_location_index(one_based u32, last int) int {
+	index := i64(one_based) - 1
+	return if index > i64(last) { last } else { imax(0, int(index)) }
 }
 
 fn (mut editor Editor) cluster_target(direction int) !int {

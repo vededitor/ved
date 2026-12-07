@@ -45,6 +45,7 @@ the physical Ctrl key on both platforms.
 | --- | --- |
 | Open file or folder / new document | Ctrl+O / Ctrl+N |
 | Find a file by name or path | Ctrl+P |
+| Go to line or column | Ctrl+L |
 | Focus or hide project tree | Ctrl+Shift+E |
 | Switch tabs | Click a tab, Ctrl+Tab, or Ctrl+Shift+Tab |
 | Close tab | Click × or press Ctrl+W. Closing the last tab closes the window. |
@@ -76,6 +77,15 @@ and replace-all. Cursor and deletion commands use native grapheme boundaries
 for combining sequences and ZWJ emoji. Byte offsets refer to the UTF-8 buffer.
 Vertical movement and mouse hit testing use the same shaped text geometry as
 drawing.
+
+Use Ctrl+L to jump within the active document. Enter a line or a
+`line:column` pair. Lines and Unicode scalar columns start at 1. The editor
+clamps an oversized line number to the last line and an oversized column to
+the end of that line.
+
+To open an existing file at a position, pass `file:line` or `file:line:column`
+on the command line or enter it with Ctrl+O. An existing path matching the
+entire input takes precedence, including filenames that contain colons.
 
 Enter copies the leading whitespace before the cursor or selection.
 A plain Tab at the cursor inserts a tab character. With a selection, Tab
@@ -219,6 +229,12 @@ Use `--render` to generate a PNG headlessly.
 ```sh
 ./build/zed-editor --render build/editor.png path/to/file.txt
 ```
+
+Line navigation and positioned file opens passed macOS AppKit, ownership, and
+ASan/UBSan tests with **V 0.5.3 52fdaa9** at source revision
+`52fdaa957a73b4c07a894e4a0d6d2053fb6834fc`. The same compiler exported
+ownership-checked Linux arm64 C, which Ubuntu Clang linked. The Linux integration
+suite and live X11 tests under Xvfb passed.
 
 Indentation passed the macOS AppKit and ASan/UBSan suites with **V 0.5.3 120b43f**
 at source revision `120b43f157da5579202763e6b799a4b7e33d268b`. The same compiler

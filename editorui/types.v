@@ -13,6 +13,7 @@ pub enum PromptKind {
 	file_picker
 	save_as
 	find
+	go_to_line
 	replace_query
 	replace_value
 	confirm_discard
@@ -163,7 +164,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			editor.paste_waiting = false
 			editor.paste_valid = false
 			if !accepted { return }
-			if editor.prompt in [.open, .file_picker, .save_as, .find, .replace_query, .replace_value] {
+			if editor.prompt in [.open, .file_picker, .save_as, .find, .go_to_line, .replace_query, .replace_value] {
 				editor.prompt_insert(event.text.clone())
 			} else if editor.prompt == .none && !editor.project.focused {
 				editor.tabs[active].document.break_undo_group()

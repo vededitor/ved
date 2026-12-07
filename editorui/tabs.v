@@ -22,12 +22,13 @@ pub fn (editor &'a Editor) document['a]() &'a editorapp.Document {
 }
 
 pub fn (mut editor Editor) open_path(path string) ! {
-	target := editorapp.document_path(&path)!
-	if os.is_dir(target) {
-		editor.open_project(target)!
+	target := editorapp.resolve_open_target(&path)!
+	if target.directory {
+		editor.open_project(target.path.clone())!
 		return
 	}
-	editor.open_file(target, true)!
+	editor.open_file(target.path.clone(), target.location == none)!
+	if location := target.location { editor.go_to_location(location) }
 }
 
 fn (mut editor Editor) open_file(target string, allow_new bool) ! {

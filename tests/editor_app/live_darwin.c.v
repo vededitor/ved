@@ -46,6 +46,15 @@ fn check_live_macos(path &string) {
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .none && editor.document().text() == initial
 
+	assert C.zp_test_post_key(c'l', 37, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .go_to_line
+	assert C.zp_test_post_key(c'1', 18, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none && editor.document().cursor == 0
+
 	assert C.zp_test_post_key(c'a', 0, 1) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().selected_text() == initial
