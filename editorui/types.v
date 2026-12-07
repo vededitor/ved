@@ -38,8 +38,12 @@ mut:
 	search_highlights editorapp.SearchHighlights
 	replacement       string
 	scroll_row        int
+	scroll_column     int
 	scroll_x          f64
 	preferred_x       f64 = -1
+	soft_wrap         bool
+	caret_at_wrap_end bool
+	wrap              WrapCache
 }
 
 // One owner joins the tabs and window. Native callbacks never retain a pointer
@@ -182,6 +186,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 				}
 				editor.tabs[active].document.break_undo_group()
 				editor.tabs[active].preferred_x = -1
+				editor.tabs[active].caret_at_wrap_end = false
 				editor.changed()
 			}
 		}
@@ -239,8 +244,10 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 				editor.scroll_project(int(event.wheel_y * 3))
 				return
 			}
-			editor.tabs[active].scroll_row = imax(0, imin(editor.tabs[active].document.line_count() - 1, editor.tabs[active].scroll_row + int(event.wheel_y * 3)))
-			editor.tabs[active].scroll_x = fmax(0, editor.tabs[active].scroll_x + event.wheel_x * 40)
+			editor.scroll_display(int(event.wheel_y * 3))!
+			if !editor.tabs[active].soft_wrap {
+				editor.tabs[active].scroll_x = fmax(0, editor.tabs[active].scroll_x + event.wheel_x * 40)
+			}
 			editor.needs_redraw = true
 			editor.follow_cursor = false
 		}
@@ -271,17 +278,25 @@ fn (mut editor Editor) request_paste() {
 
 fn (mut editor Editor) ensure_visible() ! {
 	active := editor.active_tab
-	position := editor.tabs[active].document.position(editor.tabs[active].document.cursor)
-	if position.row < editor.tabs[active].scroll_row { editor.tabs[active].scroll_row = position.row }
-	if position.row >= editor.tabs[active].scroll_row + editor.visible_rows() {
-		editor.tabs[active].scroll_row = position.row - editor.visible_rows() + 1
+	caret := editor.caret_display_line()!
+	top := editor.first_display_line()!
+	if caret.precedes(top) {
+		editor.set_display_top(caret)
+	} else {
+		bottom := editor.offset_display_line(top, editor.visible_rows() - 1)!
+		if bottom.precedes(caret) {
+			editor.set_display_top(editor.offset_display_line(caret, 1 - editor.visible_rows())!)
+		}
 	}
-	line := editor.tabs[active].document.line(position.row)
-	x := editor.window.caret_x(&line, editor.font_size, editor.tabs[active].document.cursor - editor.tabs[active].document.line_start(position.row))!
-	width := fmax(24, f64(editor.width - editor.project_width()) - 88)
-	if x < editor.tabs[active].scroll_x { editor.tabs[active].scroll_x = x }
-	if x > editor.tabs[active].scroll_x + width { editor.tabs[active].scroll_x = x - width }
-	editor.tabs[active].scroll_row = imax(0, editor.tabs[active].scroll_row)
-	editor.tabs[active].scroll_x = fmax(0, editor.tabs[active].scroll_x)
+	if !editor.tabs[active].soft_wrap {
+		line := editor.display_text(caret)
+		defer { drop_owned(line) }
+		offset := editor.tabs[active].document.cursor - editor.tabs[active].document.line_start(caret.row)
+		x := editor.window.caret_x(&line, editor.font_size, offset)!
+		width := fmax(24, editor.text_view_width() - 16)
+		if x < editor.tabs[active].scroll_x { editor.tabs[active].scroll_x = x }
+		if x > editor.tabs[active].scroll_x + width { editor.tabs[active].scroll_x = x - width }
+		editor.tabs[active].scroll_x = fmax(0, editor.tabs[active].scroll_x)
+	}
 	editor.follow_cursor = false
 }

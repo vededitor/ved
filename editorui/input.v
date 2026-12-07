@@ -21,6 +21,10 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		editor.prompt_key(event, control && !alt, shift)!
 		return
 	}
+	if control && alt && !shift && key == `z` {
+		editor.toggle_soft_wrap()
+		return
+	}
 	if control && !alt && shift && key == `e` {
 		editor.toggle_project()
 		return
@@ -36,6 +40,10 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 	}
 	active := editor.active_tab
 	editor.status = ''
+	if control || alt || key !in [editorplatform.key_up, editorplatform.key_down, editorplatform.key_page_up,
+		editorplatform.key_page_down, editorplatform.key_home, editorplatform.key_end] {
+		editor.tabs[active].caret_at_wrap_end = false
+	}
 	if !editor.project.focused && word_modifier(event.modifiers) && key in [editorplatform.key_left,
 		editorplatform.key_right, editorplatform.key_backspace, editorplatform.key_delete] {
 		direction := if key in [editorplatform.key_left, editorplatform.key_backspace] { -1 } else { 1 }
@@ -178,12 +186,9 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		editorplatform.key_down { editor.move_vertical(1, shift)! }
 		editorplatform.key_page_up { editor.move_vertical(-editor.visible_rows(), shift)! }
 		editorplatform.key_page_down { editor.move_vertical(editor.visible_rows(), shift)! }
-		editorplatform.key_home {
-			editor.tabs[active].document.move_home(shift)
-			editor.tabs[active].preferred_x = -1
-		}
-		editorplatform.key_end {
-			editor.tabs[active].document.move_end(shift)
+		editorplatform.key_home, editorplatform.key_end {
+			line := editor.caret_display_line()!
+			editor.set_display_caret(line, if key == editorplatform.key_home { line.start } else { line.end }, shift)
 			editor.tabs[active].preferred_x = -1
 		}
 		editorplatform.key_backspace { editor.delete_cluster(-1)! }
@@ -233,7 +238,12 @@ pub fn (mut editor Editor) go_to_location(location editorapp.FileLocation) {
 	offset := editor.tabs[active].document.offset_at(row, column)
 	editor.tabs[active].document.set_cursor(offset, false)
 	editor.tabs[active].preferred_x = -1
-	editor.tabs[active].scroll_row = imax(0, imin(row - editor.visible_rows() / 2, count - editor.visible_rows()))
+	editor.tabs[active].caret_at_wrap_end = false
+	if editor.tabs[active].soft_wrap {
+		editor.center_display_on_caret() or { editor.report(err.msg()) }
+	} else {
+		editor.tabs[active].scroll_row = imax(0, imin(row - editor.visible_rows() / 2, count - editor.visible_rows()))
+	}
 	editor.changed()
 }
 
@@ -292,15 +302,18 @@ fn (mut editor Editor) delete_cluster(direction int) ! {
 
 fn (mut editor Editor) move_vertical(rows int, extend bool) ! {
 	active := editor.active_tab
-	position := editor.tabs[active].document.position(editor.tabs[active].document.cursor)
+	caret := editor.caret_display_line()!
 	if editor.tabs[active].preferred_x < 0 {
-		line := editor.tabs[active].document.line(position.row)
-		editor.tabs[active].preferred_x = editor.window.caret_x(&line, editor.font_size, editor.tabs[active].document.cursor - editor.tabs[active].document.line_start(position.row))!
+		text := editor.display_text(caret)
+		defer { drop_owned(text) }
+		column := editor.tabs[active].document.cursor - editor.tabs[active].document.line_start(caret.row)
+		editor.tabs[active].preferred_x = editor.window.caret_x(&text, editor.font_size, column - caret.start)!
 	}
-	row := imax(0, imin(editor.tabs[active].document.line_count() - 1, position.row + rows))
-	line := editor.tabs[active].document.line(row)
-	column := editor.window.hit_test(&line, editor.font_size, editor.tabs[active].preferred_x)!
-	editor.tabs[active].document.set_cursor(editor.tabs[active].document.line_start(row) + column, extend)
+	line := editor.offset_display_line(caret, rows)!
+	text := editor.display_text(line)
+	defer { drop_owned(text) }
+	column := editor.window.hit_test(&text, editor.font_size, editor.tabs[active].preferred_x)!
+	editor.set_display_caret(line, line.start + column, extend)
 }
 
 fn (mut editor Editor) search(backwards bool) {

@@ -30,6 +30,8 @@ pub fn (d &Document) text() string { return d.buffer.snapshot_value.text() }
 
 pub fn (d &Document) len() int { return d.buffer.snapshot_value.len() }
 
+pub fn (d &Document) revision() u32 { return d.buffer.lamport_clock.value }
+
 pub fn (d &Document) line_count() int { return d.line_starts.len }
 
 pub fn (d &Document) line_start(row int) int {
@@ -46,7 +48,13 @@ pub fn (d &Document) line_end(row int) int {
 
 pub fn (d &Document) line(row int) string {
 	if row < 0 || row >= d.line_count() { return ''.to_owned() }
-	return d.buffer.snapshot_value.visible_text[d.line_start(row)..d.line_end(row)].clone()
+	return d.text_range(d.line_start(row), d.line_end(row))
+}
+
+pub fn (d &Document) text_range(start int, end int) string {
+	first := d.clip_offset(start)
+	last := imax(first, d.clip_offset(end))
+	return d.buffer.snapshot_value.visible_text[first..last].clone()
 }
 
 pub fn (d &Document) selection_range() SelectionRange {

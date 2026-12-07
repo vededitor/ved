@@ -103,5 +103,16 @@ typedef struct {
   unsigned int start_index;
   unsigned int end_index;
 } PangoAttribute;
+
+/* Public prefixes from PangoLayoutLine and GLib's GSList. */
+typedef struct {
+  void *layout;
+  int start_index;
+} ZpPangoLayoutLine;
+typedef struct ZpList {
+  void *data;
+  struct ZpList *next;
+} ZpList;
+#define ZP_PANGO_WRAP_WORD_CHAR 2
 #endif
 

@@ -465,27 +465,29 @@ static NSUInteger advance_utf16(const char *text, int *offset, NSUInteger index,
     return index;
 }
 
-static CTLineRef colored_layout(NSString *text, double size, const char *utf8,
-                                const zp_text_color *colors, int count, CGColorRef base_color) {
-    if (!text) return NULL;
+static NSDictionary *text_attributes(double size) {
     if (!isfinite(size) || size <= 0 || size > 512) {
         fail("Invalid font size");
-        return NULL;
+        return nil;
     }
     NSFont *font = [NSFont monospacedSystemFontOfSize:size weight:NSFontWeightRegular];
     NSMutableParagraphStyle *paragraph = [NSMutableParagraphStyle new];
     paragraph.tabStops = @[];
     paragraph.defaultTabInterval = [@" " sizeWithAttributes:@{NSFontAttributeName: font}].width * 4;
+    return @{NSFontAttributeName: font, NSParagraphStyleAttributeName: paragraph};
+}
+
+static CTLineRef colored_layout(NSString *text, double size, const char *utf8,
+                                const zp_text_color *colors, int count, CGColorRef base_color) {
+    if (!text) return NULL;
+    NSMutableDictionary *attributes = [text_attributes(size) mutableCopy];
+    if (!attributes) return NULL;
     // A colored glyph run can change the CGContext fill before the next run.
     // Set an explicit base foreground whenever the line has color overrides.
     NSString *foreground_key = (__bridge NSString *)(base_color ?
         kCTForegroundColorAttributeName : kCTForegroundColorFromContextAttributeName);
-    id foreground_value = base_color ? (__bridge id)base_color : @YES;
-    NSMutableAttributedString *attributed = [[NSMutableAttributedString alloc] initWithString:text attributes:@{
-        NSFontAttributeName: font,
-        NSParagraphStyleAttributeName: paragraph,
-        foreground_key: foreground_value
-    }];
+    attributes[foreground_key] = base_color ? (__bridge id)base_color : @YES;
+    NSMutableAttributedString *attributed = [[NSMutableAttributedString alloc] initWithString:text attributes:attributes];
     int offset = 0;
     NSUInteger index = 0;
     for (int i = 0; i < count; i++) {
@@ -652,6 +654,47 @@ int zp_grapheme_boundaries(void *handle, const char *text, int len, int32_t *off
             }
             offsets[count++] = byte;
         }
+        return count;
+    }
+}
+
+int zp_wrap_starts(void *handle, const char *text, int len, double size, double width,
+                   int32_t *offsets, int capacity) {
+    if (!host_for(handle)) return -1;
+    if (!isfinite(width) || width <= 0) {
+        fail("Invalid line wrap width");
+        return -1;
+    }
+    @autoreleasepool {
+        NSString *decoded = decode(text, len);
+        NSDictionary *attributes = text_attributes(size);
+        if (!decoded || !attributes) return -1;
+        NSAttributedString *line = [[NSAttributedString alloc] initWithString:decoded attributes:attributes];
+        CTTypesetterRef typesetter = CTTypesetterCreateWithAttributedString((__bridge CFAttributedStringRef)line);
+        if (!typesetter) {
+            fail("Cannot create Core Text typesetter");
+            return -1;
+        }
+        int byte = 0, count = 1;
+        if (capacity > 0) offsets[0] = 0;
+        for (NSUInteger start = 0; start < decoded.length;) {
+            CFIndex length = CTTypesetterSuggestLineBreak(typesetter, start, width);
+            NSUInteger end = length > 0 ? start + (NSUInteger)length : start;
+            if (end >= decoded.length) break;
+            NSRange cluster = [decoded rangeOfComposedCharacterSequenceAtIndex:end];
+            end = cluster.location > start ? cluster.location : NSMaxRange(cluster);
+            if (end >= decoded.length) break;
+            // Translate in one pass. A native break at a composed sequence may
+            // fall between surrogate pairs or before a combining character.
+            while (start < end) {
+                start += (unsigned char)text[byte] >= 0xf0 ? 2 : 1;
+                byte++;
+                while (byte < len && (text[byte] & 0xc0) == 0x80) byte++;
+            }
+            if (count < capacity) offsets[count] = byte;
+            count++;
+        }
+        CFRelease(typesetter);
         return count;
     }
 }

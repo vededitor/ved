@@ -16,6 +16,11 @@ struct MouseSelection implements Copy {
 	origin editorapp.SelectionRange
 }
 
+struct MouseHit implements Copy {
+	range       editorapp.SelectionRange
+	at_wrap_end bool
+}
+
 fn (mut editor Editor) begin_mouse_selection(event &editorplatform.Event) ! {
 	active := editor.active_tab
 	extend := event.modifiers & editorplatform.mod_shift != 0
@@ -26,7 +31,8 @@ fn (mut editor Editor) begin_mouse_selection(event &editorplatform.Event) ! {
 	} else {
 		MouseSelectionMode.line
 	}
-	range := editor.mouse_range(event.x, event.y, mode)!
+	hit := editor.mouse_hit(event.x, event.y, mode)!
+	range := hit.range
 	if mode == .character {
 		editor.tabs[active].document.set_cursor(range.start, extend)
 	} else {
@@ -34,18 +40,18 @@ fn (mut editor Editor) begin_mouse_selection(event &editorplatform.Event) ! {
 	}
 	editor.mouse_selection = MouseSelection{ mode: mode, origin: range }
 	editor.tabs[active].preferred_x = -1
+	editor.tabs[active].caret_at_wrap_end = hit.at_wrap_end
 	editor.changed()
 }
 
 fn (mut editor Editor) update_mouse_selection(event &editorplatform.Event) ! {
 	editor.cancel_paste()
 	active := editor.active_tab
-	if event.y < 48 { editor.tabs[active].scroll_row = imax(0, editor.tabs[active].scroll_row - 1) }
-	if event.y >= editor.height - 28 {
-		editor.tabs[active].scroll_row = imin(editor.tabs[active].document.line_count() - 1, editor.tabs[active].scroll_row + 1)
-	}
+	if event.y < 48 { editor.scroll_display(-1)! }
+	if event.y >= editor.height - 28 { editor.scroll_display(1)! }
 	gesture := editor.mouse_selection
-	target := editor.mouse_range(event.x, event.y, gesture.mode)!
+	hit := editor.mouse_hit(event.x, event.y, gesture.mode)!
+	target := hit.range
 	if gesture.mode == .character {
 		editor.tabs[active].document.set_cursor(target.start, true)
 	} else if target.start < gesture.origin.start {
@@ -53,40 +59,51 @@ fn (mut editor Editor) update_mouse_selection(event &editorplatform.Event) ! {
 	} else {
 		editor.tabs[active].document.select_range(gesture.origin.start, imax(gesture.origin.end, target.end))
 	}
+	editor.tabs[active].caret_at_wrap_end = hit.at_wrap_end
 	editor.changed()
 }
 
-fn (mut editor Editor) mouse_range(x f64, y f64, mode MouseSelectionMode) !editorapp.SelectionRange {
+fn (mut editor Editor) mouse_hit(x f64, y f64, mode MouseSelectionMode) !MouseHit {
 	active := editor.active_tab
-	row := imax(0, imin(editor.tabs[active].document.line_count() - 1, editor.tabs[active].scroll_row + int(fmax(0, y - 48) / editor.line_height)))
-	start := editor.tabs[active].document.line_start(row)
+	top := editor.first_display_line()!
+	line := editor.offset_display_line(top, int(fmax(0, y - 48) / editor.line_height))!
+	start := editor.tabs[active].document.line_start(line.row)
 	if mode == .line {
-		return editorapp.SelectionRange{ start: start, end: editor.tabs[active].document.line_start(row + 1) }
+		return MouseHit{ range: editorapp.SelectionRange{ start: start, end: editor.tabs[active].document.line_start(line.row + 1) } }
 	}
-	line := editor.tabs[active].document.line(row)
-	defer { drop_owned(line) }
+	text := editor.display_text(line)
+	defer { drop_owned(text) }
 	local_x := fmax(0, x - editor.project_width() - 64 + editor.tabs[active].scroll_x)
-	index := editor.window.hit_test(&line, editor.font_size, local_x)!
-	if mode == .word && line.len > 0 {
-		range := editor.mouse_word(&line, index, local_x)!
-		return editorapp.SelectionRange{ start: start + range.start, end: start + range.end }
+	mut index := editor.window.hit_test(&text, editor.font_size, local_x)!
+	if mode == .word {
+		// A click on the trailing half of a grapheme can resolve to the next
+		// insertion point. Find the glyph hit in the displayed fragment.
+		if index > 0 {
+			previous := editor.window.cluster_boundary(&text, index, -1)!
+			left := editor.window.caret_x(&text, editor.font_size, previous)!
+			right := editor.window.caret_x(&text, editor.font_size, index)!
+			if local_x >= fmin(left, right) && local_x < fmax(left, right) { index = previous }
+		}
+		if index < text.len {
+			logical := editor.tabs[active].document.line(line.row)
+			defer { drop_owned(logical) }
+			range := editor.mouse_word(&logical, line.start + index)!
+			return MouseHit{ range: editorapp.SelectionRange{ start: start + range.start, end: start + range.end } }
+		}
 	}
-	return editorapp.SelectionRange{ start: start + index, end: start + index }
+	offset := start + line.start + index
+	return MouseHit{
+		range: editorapp.SelectionRange{ start: offset, end: offset }
+		at_wrap_end: index == text.len && line.end < line.line_end
+	}
 }
 
-fn (mut editor Editor) mouse_word(line &string, offset int, x f64) !editorapp.SelectionRange {
+fn (mut editor Editor) mouse_word(line &string, offset int) !editorapp.SelectionRange {
 	stops := editor.window.grapheme_boundaries(line)!
 	defer { drop_owned(stops) }
 	last := stops.len - 1
 	mut index := 0
 	for index < last && int(stops[index + 1]) <= offset { index++ }
-	// Hit testing returns an insertion point. A click on the trailing half
-	// of the previous grapheme can resolve to that same point.
-	if index > 0 {
-		left := editor.window.caret_x(line, editor.font_size, int(stops[index - 1]))!
-		right := editor.window.caret_x(line, editor.font_size, int(stops[index]))!
-		if x >= fmin(left, right) && x < fmax(left, right) { index-- }
-	}
 	if index == last { return editorapp.SelectionRange{ start: line.len, end: line.len } }
 	mut first := index
 	mut end := index + 1

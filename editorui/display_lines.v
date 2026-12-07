@@ -1,0 +1,164 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module editorui
+
+// Display fragments use byte columns relative to a document line. Splitting a
+// line on screen never changes the document offsets used for editing or saving.
+struct DisplayLine implements Copy {
+	row      int
+	start    int
+	end      int
+	line_end int
+}
+
+struct WrapCache implements Owned {
+mut:
+	width     f64
+	font_size f64
+	revision  u32
+	starts    map[int][]i32
+}
+
+fn (line DisplayLine) precedes(other DisplayLine) bool {
+	return line.row < other.row || (line.row == other.row && line.start < other.start)
+}
+
+fn (editor &Editor) text_view_width() f64 {
+	return fmax(1, f64(editor.width - editor.project_width() - 72))
+}
+
+fn (mut editor Editor) display_line(row int, column int) !DisplayLine {
+	active := editor.active_tab
+	line_end := editor.tabs[active].document.line_end(row) - editor.tabs[active].document.line_start(row)
+	if !editor.tabs[active].soft_wrap || line_end == 0 {
+		return DisplayLine{ row: row, end: line_end, line_end: line_end }
+	}
+	width := fmax(1, editor.text_view_width() - 2)
+	revision := editor.tabs[active].document.revision()
+	if editor.tabs[active].wrap.width != width || editor.tabs[active].wrap.font_size != editor.font_size
+		|| editor.tabs[active].wrap.revision != revision {
+		editor.tabs[active].wrap = WrapCache{ width: width, font_size: editor.font_size, revision: revision }
+	}
+	if row !in editor.tabs[active].wrap.starts {
+		// Long scrolls should keep a bounded cache. Jumping to a line only lays
+		// out that line and its neighbors, even in a large document.
+		if editor.tabs[active].wrap.starts.len >= 512 { editor.tabs[active].wrap.starts.clear() }
+		text := editor.tabs[active].document.line(row)
+		defer { drop_owned(text) }
+		editor.tabs[active].wrap.starts[row] = editor.window.wrap_starts(&text, editor.font_size, width)!
+	}
+	cache := &editor.tabs[active].wrap
+	count := cache.starts[row].len
+	mut first := 0
+	mut last := count
+	for first + 1 < last {
+		middle := (first + last) / 2
+		if cache.starts[row][middle] <= column { first = middle } else { last = middle }
+	}
+	end := if first + 1 < count { int(cache.starts[row][first + 1]) } else { line_end }
+	return DisplayLine{ row: row, start: int(cache.starts[row][first]), end: end, line_end: line_end }
+}
+
+fn (mut editor Editor) offset_display_line(origin DisplayLine, rows int) !DisplayLine {
+	active := editor.active_tab
+	last := editor.tabs[active].document.line_count() - 1
+	if !editor.tabs[active].soft_wrap {
+		return editor.display_line(imax(0, imin(last, origin.row + rows)), 0)
+	}
+	mut line := origin
+	for _ in 0 .. imax(rows, -rows) {
+		if rows > 0 {
+			if line.end < line.line_end {
+				line = editor.display_line(line.row, line.end)!
+			} else if line.row < last {
+				line = editor.display_line(line.row + 1, 0)!
+			} else { break }
+		} else {
+			if line.start > 0 {
+				line = editor.display_line(line.row, line.start - 1)!
+			} else if line.row > 0 {
+				length := editor.tabs[active].document.line_end(line.row - 1) - editor.tabs[active].document.line_start(line.row - 1)
+				line = editor.display_line(line.row - 1, length)!
+			} else { break }
+		}
+	}
+	return line
+}
+
+fn (mut editor Editor) first_display_line() !DisplayLine {
+	active := editor.active_tab
+	row := imin(editor.tabs[active].scroll_row, editor.tabs[active].document.line_count() - 1)
+	return editor.display_line(row, editor.tabs[active].scroll_column)
+}
+
+fn (mut editor Editor) set_display_top(line DisplayLine) {
+	editor.tabs[editor.active_tab].scroll_row = line.row
+	editor.tabs[editor.active_tab].scroll_column = line.start
+}
+
+fn (mut editor Editor) scroll_display(rows int) ! {
+	if rows == 0 { return }
+	top := editor.first_display_line()!
+	editor.set_display_top(editor.offset_display_line(top, rows)!)
+}
+
+fn (mut editor Editor) center_display_on_caret() ! {
+	caret := editor.caret_display_line()!
+	editor.set_display_top(editor.offset_display_line(caret, -(editor.visible_rows() / 2))!)
+}
+
+fn (mut editor Editor) visible_display_lines() ![]DisplayLine {
+	mut line := editor.first_display_line()!
+	editor.set_display_top(line)
+	mut lines := [line]
+	for _ in 0 .. editor.visible_rows() {
+		next := editor.offset_display_line(line, 1) or {
+			drop_owned(lines)
+			return err
+		}
+		if next == line { break }
+		lines << next
+		line = next
+	}
+	return lines
+}
+
+fn (editor &Editor) display_text(line DisplayLine) string {
+	document := &editor.tabs[editor.active_tab].document
+	start := document.line_start(line.row)
+	return document.text_range(start + line.start, start + line.end)
+}
+
+fn (mut editor Editor) caret_display_line() !DisplayLine {
+	active := editor.active_tab
+	offset := editor.tabs[active].document.cursor
+	row := editor.tabs[active].document.position(offset).row
+	column := offset - editor.tabs[active].document.line_start(row)
+	line := editor.display_line(row, column)!
+	// A wrap boundary represents both the end of one display row and the
+	// start of the next. Keep the row the user reached by mouse, End or arrows.
+	if editor.tabs[active].caret_at_wrap_end && line.start == column && column > 0 {
+		return editor.display_line(row, column - 1)
+	}
+	return line
+}
+
+fn (mut editor Editor) set_display_caret(line DisplayLine, column int, extend bool) {
+	active := editor.active_tab
+	editor.tabs[active].document.set_cursor(editor.tabs[active].document.line_start(line.row) + column, extend)
+	editor.tabs[active].caret_at_wrap_end = column == line.end && line.end < line.line_end
+}
+
+fn (mut editor Editor) toggle_soft_wrap() {
+	active := editor.active_tab
+	editor.tabs[active].soft_wrap = !editor.tabs[active].soft_wrap
+	editor.tabs[active].caret_at_wrap_end = false
+	editor.tabs[active].preferred_x = -1
+	editor.tabs[active].scroll_x = 0
+	if !editor.tabs[active].soft_wrap {
+		editor.tabs[active].wrap = WrapCache{}
+		editor.tabs[active].scroll_column = 0
+	}
+	editor.focus_document()
+	editor.changed()
+	editor.report(if editor.tabs[active].soft_wrap { 'Soft wrap on' } else { 'Soft wrap off' })
+}

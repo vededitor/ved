@@ -96,6 +96,13 @@ fn check_live_macos(path &string) {
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().line_ending_label() == 'LF' && !editor.document().is_dirty()
 
+	assert C.zp_test_post_key(c'z', 6, 5) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.status == 'Soft wrap on' && !editor.document().is_dirty()
+	assert C.zp_test_post_key(c'z', 6, 5) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.status == 'Soft wrap off' && !editor.document().is_dirty()
+
 	assert C.zp_test_post_key(c'f', 3, 1) != 0
 	pump_appkit(mut editor, .key_down)
 	assert C.zp_test_post_key(c'i', 34, 0) != 0

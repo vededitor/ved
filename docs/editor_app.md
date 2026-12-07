@@ -61,6 +61,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Toggle Whole Word in a search prompt | Ctrl+Shift+W |
 | Toggle Match Case in a search prompt | Ctrl+Shift+C |
 | Move or extend a selection | Arrows, Home/End, Page Up/Down; hold Shift to extend |
+| Toggle soft wrap in the active tab | Ctrl+Alt+Z |
 | Move or extend a selection by word | Ctrl+Left/Right on Linux, Option+Left/Right on macOS. Hold Shift to extend. |
 | Delete by word | Ctrl+Backspace/Delete on Linux, Option+Backspace/Delete on macOS |
 | Start / end of document | Ctrl+Home / Ctrl+End |
@@ -100,6 +101,11 @@ symbols. Line breaks form their own stops. Each word deletion is undoable.
 Vertical movement and mouse hit testing use the same shaped text geometry as
 drawing. Double-click and drag selects whole words, punctuation runs, or
 whitespace runs. Triple-click and drag selects whole lines and their line breaks.
+
+Soft wrap fits long lines to the viewport without editing the file. Up, Down,
+Page Up/Down, Home, and End use the displayed rows. The gutter and Go to Line
+still use document line numbers. Each tab starts with wrapping off and remembers
+its setting while open.
 
 Typing `(`, `[` or `{` at the end of a line or before whitespace or a separator
 inserts both brackets and places the caret between them. Type the closing
@@ -385,6 +391,10 @@ AppKit and Linux arm64 X11 tests, ownership checks, and ASan/UBSan with unmodifi
 upstream **V 0.5.3 1fed6a7** at source revision
 `1fed6a708d73bb0ea7613e90b7a426fcbfb8aff3`.
 
+Soft wrapping passed document and application tests, live macOS AppKit and
+Linux arm64 X11 tests, ownership checks, and ASan/UBSan with unmodified upstream
+**V 0.5.3 61e45c5** at source revision `61e45c5c9872fcb7a38da3c174da36a35698c373`.
+
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision
 `c8ea997ed79c25b3be7807d6295aa52be384e2d0`. The same compiler exported
@@ -471,7 +481,7 @@ This target supplies local editing with a project sidebar, document tabs, and
 lexical highlighting on macOS and Linux X11/XWayland. Remaining desktop work
 includes filesystem watching, split panes, a Tree-sitter host, language servers,
 terminals, Git UI, extensions, collaboration, native Wayland and Windows hosts,
-complex bidirectional selection geometry, soft wrapping, OS-native file dialogs,
+complex bidirectional selection geometry, OS-native file dialogs,
 and full IME composition display and positioning. Linux clipboard persistence
 after process exit depends on a clipboard manager.
 

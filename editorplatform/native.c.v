@@ -36,6 +36,7 @@ $if linux || macos {
 	fn C.zp_caret_x(voidptr, &char, int, f64, int) f64
 	fn C.zp_cluster_boundary(voidptr, &char, int, int, int) int
 	fn C.zp_grapheme_boundaries(voidptr, &char, int, &i32) int
+	fn C.zp_wrap_starts(voidptr, &char, int, f64, f64, &i32, int) int
 	fn C.zp_clip(voidptr, f64, f64, f64, f64) int
 	fn C.zp_unclip(voidptr) int
 	fn C.zp_present(voidptr) int
@@ -151,6 +152,28 @@ $if linux || macos {
 		if count < 0 {
 			drop_owned(offsets)
 			return error(native_error(window.handle))
+		}
+		offsets.trim(count)
+		return offsets
+	}
+
+	// Return the UTF-8 start of each display row in one document line.
+	pub fn (mut window Window) wrap_starts(text &string, font_size f64, width f64) ![]i32 {
+		mut offsets := []i32{len: 16}
+		count := C.zp_wrap_starts(window.handle, text.str, text.len, font_size, width,
+			unsafe { &i32(offsets.data) }, offsets.len)
+		if count < 1 {
+			drop_owned(offsets)
+			return error(native_error(window.handle))
+		}
+		if count > offsets.len {
+			offsets = []i32{len: count}
+			written := C.zp_wrap_starts(window.handle, text.str, text.len, font_size, width,
+				unsafe { &i32(offsets.data) }, offsets.len)
+			if written != count {
+				drop_owned(offsets)
+				return error('Native line wrap offsets changed during layout.')
+			}
 		}
 		offsets.trim(count)
 		return offsets

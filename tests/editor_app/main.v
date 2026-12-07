@@ -159,6 +159,7 @@ fn main() {
 	check_bracket_keys() or { panic(err) }
 	check_bracket_navigation() or { panic(err) }
 	check_line_endings(&root) or { panic(err) }
+	check_soft_wrap(&root) or { panic(err) }
 	check_search_options() or { panic(err) }
 	check_case_insensitive_search() or { panic(err) }
 	$if macos {

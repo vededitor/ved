@@ -180,6 +180,13 @@ xdotool key --clearmodifiers ctrl+Home ctrl+shift+backslash shift+Right ctrl+c
 clipboard="$(timeout 5s xclip -selection clipboard -out)"
 [[ "$clipboard" == ')' ]]
 xdotool key --clearmodifiers ctrl+a
+long_word="$(printf '%0200d' 0 | tr 0 x)"
+xdotool type --clearmodifiers "start $long_word"
+xdotool key --clearmodifiers ctrl+Home ctrl+alt+z Down Home shift+Right ctrl+c
+clipboard="$(timeout 5s xclip -selection clipboard -out)"
+[[ "$clipboard" == 'x' ]]
+xdotool key --clearmodifiers ctrl+alt+z
+xdotool key --clearmodifiers ctrl+a
 xdotool type --clearmodifiers --delay 15 'edited through X11'
 xdotool key --clearmodifiers Return
 printf 'Привет 👩‍💻' | xclip -selection clipboard -in

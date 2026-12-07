@@ -24,7 +24,9 @@ pub fn (mut editor Editor) frame() ! {
 	editor.draw_tabs()!
 	editor.draw_project()!
 	left := editor.project_width()
-	viewport := editorplatform.Rect{ x: left + 64, y: 48, width: fmax(1, f64(editor.width - left) - 72), height: fmax(1, f64(editor.height) - 82) }
+	viewport := editorplatform.Rect{ x: left + 64, y: 48, width: editor.text_view_width(), height: fmax(1, f64(editor.height) - 82) }
+	lines := editor.visible_display_lines()!
+	defer { drop_owned(lines) }
 	editor.window.push_clip(viewport)!
 	query := if editor.prompt in [.find, .replace_query] {
 		editor.prompt_text.clone()
@@ -34,29 +36,40 @@ pub fn (mut editor Editor) frame() ! {
 	defer { drop_owned(query) }
 	editor.tabs[active].search_highlights.prepare(&editor.tabs[active].document, &query, editor.tabs[active].search_options)
 	selected := editor.tabs[active].document.selection_range()
-	last_row := imin(editor.tabs[active].document.line_count(), editor.tabs[active].scroll_row + editor.visible_rows() + 1)
-	first_offset := editor.tabs[active].document.line_start(editor.tabs[active].scroll_row)
-	last_offset := editor.tabs[active].document.line_start(last_row)
+	first := lines[0]
+	last := lines.last()
+	first_offset := editor.tabs[active].document.line_start(first.row) + first.start
+	last_offset := editor.tabs[active].document.line_start(last.row) + last.end
 	matches := editor.tabs[active].search_highlights.visible_ranges(first_offset, last_offset)
 	defer { drop_owned(matches) }
-	editor.tabs[active].highlights.prepare(&editor.tabs[active].document, last_row)
+	editor.tabs[active].highlights.prepare(&editor.tabs[active].document, last.row + 1)
 	brackets := if editor.focused && !editor.project.focused && editor.prompt == .none {
 		editor.tabs[active].highlights.matching_brackets(&editor.tabs[active].document)
 	} else {
 		?editorapp.BracketMatch(none)
 	}
-	for row in editor.tabs[active].scroll_row .. last_row {
-		y := 48 + f64(row - editor.tabs[active].scroll_row) * editor.line_height
-		text := editor.tabs[active].document.line(row)
-		start := editor.tabs[active].document.line_start(row)
-		end := editor.tabs[active].document.line_end(row)
+	cursor := editor.tabs[active].document.position(editor.tabs[active].document.cursor)
+	caret := if editor.focused && !editor.project.focused && editor.caret_visible && editor.prompt == .none
+		&& cursor.row >= first.row && cursor.row <= last.row {
+		?DisplayLine(editor.caret_display_line()!)
+	} else {
+		?DisplayLine(none)
+	}
+	for index, line in lines {
+		y := viewport.y + f64(index) * editor.line_height
+		text := editor.display_text(line)
+		defer { drop_owned(text) }
+		start := editor.tabs[active].document.line_start(line.row) + line.start
+		end := start + text.len
 		for found in matches {
-			if found.end > start && found.start <= end {
+			if found.end > start && found.start < end {
 				editor.draw_range(&text, imax(start, found.start) - start, imin(end, found.end) - start, y, matched, false)!
 			}
 		}
-		if selected.end > start && selected.start <= end && selected.end > selected.start {
-			editor.draw_range(&text, imax(start, selected.start) - start, imin(end, selected.end) - start, y, selection, selected.end > end)!
+		newline := line.end == line.line_end && selected.end > end
+		if selected.end > start && (selected.start < end || (selected.start == end && newline))
+			&& selected.end > selected.start {
+			editor.draw_range(&text, imax(start, selected.start) - start, imin(end, selected.end) - start, y, selection, newline)!
 		}
 		if pair := brackets {
 			for offset in [pair.source, pair.target] {
@@ -65,28 +78,30 @@ pub fn (mut editor Editor) frame() ! {
 				}
 			}
 		}
-		spans := editor.tabs[active].highlights.line(row)
-		colors := spans.map(editorplatform.TextColor{ start: it.start, end: it.end, rgb: syntax_color(it.kind) })
+		spans := editor.tabs[active].highlights.visible_spans(line.row, line.start, line.end)
+		defer { drop_owned(spans) }
+		colors := spans.map(editorplatform.TextColor{
+			start: imax(line.start, it.start) - line.start
+			end:   imin(line.end, it.end) - line.start
+			rgb:   syntax_color(it.kind)
+		})
+		defer { drop_owned(colors) }
 		editor.window.draw_colored_text(&text, viewport.x - editor.tabs[active].scroll_x, y, editor.font_size, foreground, &colors)!
-	}
-	cursor := editor.tabs[active].document.position(editor.tabs[active].document.cursor)
-	if editor.focused && !editor.project.focused && editor.caret_visible && editor.prompt == .none
-		&& cursor.row >= editor.tabs[active].scroll_row && cursor.row < last_row {
-		text := editor.tabs[active].document.line(cursor.row)
-		x := editor.window.caret_x(&text, editor.font_size, editor.tabs[active].document.cursor - editor.tabs[active].document.line_start(cursor.row))!
-		editor.window.fill_rect(editorplatform.Rect{
-			x:      viewport.x + x - editor.tabs[active].scroll_x
-			y:      48 + f64(cursor.row - editor.tabs[active].scroll_row) * editor.line_height
-			width:  2
-			height: editor.line_height - 3
-		}, accent)!
+		if caret_line := caret {
+			if caret_line == line {
+				x := editor.window.caret_x(&text, editor.font_size, editor.tabs[active].document.cursor - start)!
+				local_x := if editor.tabs[active].soft_wrap { fmin(x, fmax(0, viewport.width - 2)) } else { x - editor.tabs[active].scroll_x }
+				editor.window.fill_rect(editorplatform.Rect{ x: viewport.x + local_x, y: y, width: 2, height: editor.line_height - 3 }, accent)!
+			}
+		}
 	}
 	editor.window.pop_clip()!
 	editor.window.push_clip(editorplatform.Rect{ x: left, y: 48, width: 57, height: viewport.height })!
-	for row in editor.tabs[active].scroll_row .. last_row {
-		number := (row + 1).str()
+	for index, line in lines {
+		if line.start > 0 { continue }
+		number := (line.row + 1).str()
 		metrics := editor.window.measure_text(&number, 12)!
-		editor.window.draw_text(&number, left + 48 - metrics.width, 50 + f64(row - editor.tabs[active].scroll_row) * editor.line_height, 12, muted)!
+		editor.window.draw_text(&number, left + 48 - metrics.width, viewport.y + 2 + f64(index) * editor.line_height, 12, muted)!
 	}
 	editor.window.pop_clip()!
 	control := editor.line_ending_control()

@@ -81,6 +81,14 @@ pub fn (highlights &SyntaxHighlights) line(row int) []SyntaxSpan {
 	return highlights.lines[row].clone()
 }
 
+pub fn (highlights &SyntaxHighlights) visible_spans(row int, start int, end int) []SyntaxSpan {
+	if row < 0 || row >= highlights.lines.len || end <= start { return []SyntaxSpan{} }
+	first := highlights.first_overlapping_span(row, start)
+	mut last := first
+	for last < highlights.lines[row].len && highlights.lines[row][last].start < end { last++ }
+	return highlights.lines[row][first..last].clone()
+}
+
 fn (mut highlights SyntaxHighlights) bracket_is_code(document &Document, row int, byte_column int) bool {
 	highlights.prepare(document, row + 1)
 	return highlights.is_code(row, byte_column)
@@ -88,6 +96,15 @@ fn (mut highlights SyntaxHighlights) bracket_is_code(document &Document, row int
 
 fn (highlights &SyntaxHighlights) is_code(row int, byte_column int) bool {
 	if row >= highlights.lines.len { return true }
+	first := highlights.first_overlapping_span(row, byte_column)
+	if first < highlights.lines[row].len {
+		span := highlights.lines[row][first]
+		if span.start <= byte_column { return span.kind !in [.comment, .string_literal] }
+	}
+	return true
+}
+
+fn (highlights &SyntaxHighlights) first_overlapping_span(row int, byte_column int) int {
 	mut first := 0
 	mut last := highlights.lines[row].len
 	for first < last {
@@ -98,11 +115,7 @@ fn (highlights &SyntaxHighlights) is_code(row int, byte_column int) bool {
 			last = middle
 		}
 	}
-	if first < highlights.lines[row].len {
-		span := highlights.lines[row][first]
-		if span.start <= byte_column { return span.kind !in [.comment, .string_literal] }
-	}
-	return true
+	return first
 }
 
 const v_keywords = [

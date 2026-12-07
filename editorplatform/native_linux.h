@@ -99,6 +99,9 @@ typedef struct zp_host {
  void (*pango_attr_list_unref)(void*);
  PangoAttribute *(*pango_attr_foreground_new)(uint16_t,uint16_t,uint16_t);
  void (*pango_layout_set_single_paragraph_mode)(void*,int);
+ void (*pango_layout_set_width)(void*,int);
+ void (*pango_layout_set_wrap)(void*,int);
+ const ZpList *(*pango_layout_get_lines_readonly)(void*);
  void (*pango_layout_get_pixel_size)(void*,int*,int*);
  int (*pango_layout_get_baseline)(void*);
  int (*pango_layout_xy_to_index)(void*,int,int,int*,int*);
@@ -211,6 +214,7 @@ static void *zp_open(const char*title,int width,int height,int headless) {
  ZP_BIND(lpc,pango_cairo_create_layout);ZP_BIND(lpc,pango_cairo_show_layout);ZP_BIND(lpc,pango_cairo_update_layout);
  ZP_BIND(lp,pango_font_description_from_string);ZP_BIND(lp,pango_font_description_set_absolute_size);ZP_BIND(lp,pango_font_description_free);
  ZP_BIND(lp,pango_layout_set_font_description);ZP_BIND(lp,pango_layout_set_text);ZP_BIND(lp,pango_layout_set_single_paragraph_mode);
+ ZP_BIND(lp,pango_layout_set_width);ZP_BIND(lp,pango_layout_set_wrap);ZP_BIND(lp,pango_layout_get_lines_readonly);
  ZP_BIND(lp,pango_layout_set_attributes);ZP_BIND(lp,pango_attr_list_new);ZP_BIND(lp,pango_attr_list_insert);
  ZP_BIND(lp,pango_attr_list_unref);ZP_BIND(lp,pango_attr_foreground_new);
  ZP_BIND(lp,pango_layout_get_pixel_size);ZP_BIND(lp,pango_layout_get_baseline);ZP_BIND(lp,pango_layout_xy_to_index);ZP_BIND(lp,pango_layout_get_cursor_pos);
@@ -403,6 +407,29 @@ static int zp_grapheme_boundaries(void *ptr, const char *text, int len, int32_t 
  }
  if (len > 0) offsets[written++] = len;
  return written;
+}
+static int zp_wrap_starts(void *ptr, const char *text, int len, double size, double width,
+                          int32_t *offsets, int capacity) {
+ zp_host *h = (zp_host *)ptr;
+ if (!isfinite(width) || width <= 0 || width > 2097151.0) {
+  zp_fail(h,"Invalid line wrap width");
+  return -1;
+ }
+ if (!zp_layout(h,text,len,size)) return -1;
+ h->pango_layout_set_wrap(h->layout,ZP_PANGO_WRAP_WORD_CHAR);
+ h->pango_layout_set_width(h->layout,(int)fmax(1.0,width*1024.0));
+ int count = 1, previous = 0;
+ if (capacity > 0) offsets[0] = 0;
+ for (const ZpList *entry = h->pango_layout_get_lines_readonly(h->layout); entry; entry = entry->next) {
+  int start = ((const ZpPangoLayoutLine *)entry->data)->start_index;
+  if (start <= previous || start >= len) continue;
+  if (count < capacity) offsets[count] = start;
+  count++;
+  previous = start;
+ }
+ // Drawing and hit testing still shape one display line at a time.
+ h->pango_layout_set_width(h->layout,-1);
+ return count;
 }
 static int zp_clip(void*ptr,double x,double y,double width,double height) {
  zp_host*h=(zp_host*)ptr;
