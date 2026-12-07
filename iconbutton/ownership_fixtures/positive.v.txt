@@ -1,0 +1,10 @@
+module main
+import iconbutton
+import buttonlike
+fn main() {
+ theme:=buttonlike.Theme{}
+ button:=iconbutton.new_button('id','Check').shape(.square)
+ assert button.id().key().len>0
+ rendered:=button.render(&theme,iconbutton.FixedIconMetrics{})
+ assert rendered.icon.name=='Check'
+}

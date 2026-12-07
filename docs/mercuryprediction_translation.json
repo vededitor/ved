@@ -1,0 +1,149 @@
+{
+  "module": "mercuryprediction",
+  "rank": 713,
+  "source_path": "crates/edit_prediction/src/mercury.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "f36804a0af6edb7c775bdd44b1fefc1e3fdeb53c",
+  "production_ranges": [
+    [
+      1,
+      494
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl Mercury",
+      "source_line": 31,
+      "file": "mercuryprediction/mercury.v",
+      "symbols": [
+        "new_mercury"
+      ]
+    },
+    {
+      "rust": "has_payment_required_error",
+      "rust_owner": "impl Mercury",
+      "source_line": 38,
+      "file": "mercuryprediction/mercury.v",
+      "symbols": [
+        "Mercury.has_payment_required_error"
+      ]
+    },
+    {
+      "rust": "set_payment_required_error",
+      "rust_owner": "impl Mercury",
+      "source_line": 42,
+      "file": "mercuryprediction/mercury.v",
+      "symbols": [
+        "Mercury.set_payment_required_error"
+      ]
+    },
+    {
+      "rust": "request_prediction",
+      "rust_owner": "impl Mercury",
+      "source_line": 46,
+      "file": "mercuryprediction/mercury.v",
+      "symbols": [
+        "Mercury.request_prediction"
+      ]
+    },
+    {
+      "rust": "build_prompt",
+      "rust_owner": "free",
+      "source_line": 276,
+      "file": "mercuryprediction/mercury.v",
+      "symbols": [
+        "build_prompt"
+      ]
+    },
+    {
+      "rust": "push_delimited",
+      "rust_owner": "free",
+      "source_line": 350,
+      "file": "mercuryprediction/mercury.v",
+      "symbols": [
+        "push_delimited"
+      ]
+    },
+    {
+      "rust": "is_mercury_payment_required_error",
+      "rust_owner": "free",
+      "source_line": 374,
+      "file": "mercuryprediction/mercury.v",
+      "symbols": [
+        "is_mercury_payment_required_error"
+      ]
+    },
+    {
+      "rust": "mercury_payment_required_message",
+      "rust_owner": "free",
+      "source_line": 380,
+      "file": "mercuryprediction/mercury.v",
+      "symbols": [
+        "mercury_payment_required_message"
+      ]
+    },
+    {
+      "rust": "mercury_api_token",
+      "rust_owner": "free",
+      "source_line": 392,
+      "file": "mercuryprediction/mercury.v",
+      "symbols": [
+        "mercury_api_token"
+      ]
+    },
+    {
+      "rust": "load_mercury_api_token",
+      "rust_owner": "free",
+      "source_line": 402,
+      "file": "mercuryprediction/mercury.v",
+      "symbols": [
+        "load_mercury_api_token"
+      ]
+    },
+    {
+      "rust": "edit_prediction_accepted",
+      "rust_owner": "free",
+      "source_line": 432,
+      "file": "mercuryprediction/mercury.v",
+      "symbols": [
+        "edit_prediction_accepted"
+      ]
+    },
+    {
+      "rust": "edit_prediction_rejected",
+      "rust_owner": "free",
+      "source_line": 440,
+      "file": "mercuryprediction/mercury.v",
+      "symbols": [
+        "edit_prediction_rejected"
+      ]
+    },
+    {
+      "rust": "send_feedback",
+      "rust_owner": "free",
+      "source_line": 458,
+      "file": "mercuryprediction/mercury.v",
+      "symbols": [
+        "send_feedback"
+      ]
+    }
+  ],
+  "comments": [],
+  "ownership_adaptations": [
+    {
+      "rust_type": "Entity<ApiKeyState>",
+      "v_type": "arc.Arc[ApiKeyState]",
+      "policy": "Shared cached credentials guarded by a mutex; global lookup clones the same allocation."
+    },
+    {
+      "rust_type": "Task and Arc<dyn HttpClient>",
+      "v_type": "PredictionTask,FeedbackTask,arc.Arc[SharedHttpClient]",
+      "policy": "Tasks own model inputs and retain shared HTTP clients; prediction completion updates the same shared payment state. Debug events carry actual weak buffer references."
+    }
+  ],
+  "external_boundaries": [
+    "Services provides only existing sibling operations: cursor/syntax/excerpt ranges, related-file filtering, event formatting, response text extraction, edit computation and anchor conversion, debug channel and notifications.",
+    "PredictionTask.run and FeedbackTask.run implement the task bodies; the application scheduler executes them. CredentialsProvider may schedule its retained key-state load; HTTP client send includes response body read."
+  ]
+}

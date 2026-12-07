@@ -1,0 +1,8 @@
+module main
+import projecttaskstore
+fn escape() &string {
+	path := 'tasks.json'.to_owned()
+	settings := projecttaskstore.TaskSettingsLocation{path: &path}
+	return settings.path // expected: cannot move `settings.path` because it borrows `path`
+}
+fn main() { view := escape(); println(*view) }

@@ -1,0 +1,172 @@
+{
+  "module": "projecttaskstore",
+  "rank": 722,
+  "source_path": "crates/project/src/task_store.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "df5e6bdd0f78d370928f0481be80e0b0a7b666ac",
+  "production_ranges": [
+    [
+      1,
+      504
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "init",
+      "rust_owner": "impl TaskStore",
+      "source_line": 60,
+      "file": "projecttaskstore/store.v",
+      "symbols": [
+        "init"
+      ]
+    },
+    {
+      "rust": "handle_task_context_for_location",
+      "rust_owner": "impl TaskStore",
+      "source_line": 66,
+      "file": "projecttaskstore/store.v",
+      "symbols": [
+        "handle_task_context_for_location"
+      ]
+    },
+    {
+      "rust": "local",
+      "rust_owner": "impl TaskStore",
+      "source_line": 162,
+      "file": "projecttaskstore/store.v",
+      "symbols": [
+        "local"
+      ]
+    },
+    {
+      "rust": "remote",
+      "rust_owner": "impl TaskStore",
+      "source_line": 183,
+      "file": "projecttaskstore/store.v",
+      "symbols": [
+        "remote"
+      ]
+    },
+    {
+      "rust": "task_context_for_location",
+      "rust_owner": "impl TaskStore",
+      "source_line": 205,
+      "file": "projecttaskstore/store.v",
+      "symbols": [
+        "TaskStore.task_context_for_location"
+      ]
+    },
+    {
+      "rust": "task_inventory",
+      "rust_owner": "impl TaskStore",
+      "source_line": 240,
+      "file": "projecttaskstore/store.v",
+      "symbols": [
+        "TaskStore.task_inventory"
+      ]
+    },
+    {
+      "rust": "shared",
+      "rust_owner": "impl TaskStore",
+      "source_line": 247,
+      "file": "projecttaskstore/store.v",
+      "symbols": [
+        "TaskStore.shared"
+      ]
+    },
+    {
+      "rust": "unshared",
+      "rust_owner": "impl TaskStore",
+      "source_line": 259,
+      "file": "projecttaskstore/store.v",
+      "symbols": [
+        "TaskStore.unshared"
+      ]
+    },
+    {
+      "rust": "update_user_tasks",
+      "rust_owner": "impl TaskStore",
+      "source_line": 271,
+      "file": "projecttaskstore/store.v",
+      "symbols": [
+        "TaskStore.update_user_tasks"
+      ]
+    },
+    {
+      "rust": "update_user_debug_scenarios",
+      "rust_owner": "impl TaskStore",
+      "source_line": 290,
+      "file": "projecttaskstore/store.v",
+      "symbols": [
+        "TaskStore.update_user_debug_scenarios"
+      ]
+    },
+    {
+      "rust": "local_task_context_for_location",
+      "rust_owner": "free",
+      "source_line": 310,
+      "file": "projecttaskstore/store.v",
+      "symbols": [
+        "local_task_context_for_location"
+      ]
+    },
+    {
+      "rust": "remote_task_context_for_location",
+      "rust_owner": "free",
+      "source_line": 358,
+      "file": "projecttaskstore/store.v",
+      "symbols": [
+        "remote_task_context_for_location"
+      ]
+    },
+    {
+      "rust": "worktree_root",
+      "rust_owner": "free",
+      "source_line": 425,
+      "file": "projecttaskstore/store.v",
+      "symbols": [
+        "worktree_root"
+      ]
+    },
+    {
+      "rust": "combine_task_variables",
+      "rust_owner": "free",
+      "source_line": 449,
+      "file": "projecttaskstore/store.v",
+      "symbols": [
+        "combine_task_variables"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 25,
+      "text": "// platform-dependent warning"
+    },
+    {
+      "source_line": 347,
+      "text": "// Remove all custom entries starting with _, as they're not intended for use by the end user."
+    },
+    {
+      "source_line": 369,
+      "text": "// We need to gather a client context, as the headless one may lack certain information (e.g. tree-sitter parsing is disabled there, so symbols are not available)."
+    }
+  ],
+  "ownership_adaptations": [
+    {
+      "rust_type": "Entity<T>, Arc<T>, WeakEntity<T>",
+      "v_type": "arc.Arc[T], arc.Weak[T]",
+      "policy": "Shared clones keep one allocation alive; weak buffer-store upgrades fail after final owner release."
+    },
+    {
+      "rust_type": "TaskSettingsLocation<'a>, &Entity<Inventory>",
+      "v_type": "TaskSettingsLocation['a], &'a arc.Arc[Inventory]",
+      "policy": "Explicit lifetime-bound borrowed paths and inventory views cannot escape their owners."
+    },
+    {
+      "rust_type": "Task<Result<Option<TaskContext>>>",
+      "v_type": "ContextTask, !ContextOutcome",
+      "policy": "Owned captures move into pending task and run_task consumes it; result wrapper preserves successful None separately from errors."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+module main
+import projecttaskstore
+fn escape['a]() projecttaskstore.TaskSettingsLocation['a] {
+	path := 'tasks.json'.to_owned()
+	return projecttaskstore.TaskSettingsLocation['a]{path: &path} // expected: cannot return a reference to local storage
+}
+fn main() { view := escape(); println(view.path) }

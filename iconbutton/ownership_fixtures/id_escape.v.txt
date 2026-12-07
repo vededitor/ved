@@ -1,0 +1,8 @@
+module main
+import iconbutton
+import buttonlike
+fn leak() &buttonlike.ElementId {
+ button:=iconbutton.new_button('id','Check')
+ return button.id() // expected: cannot return a reference to local storage
+}
+fn main() {_=leak()}

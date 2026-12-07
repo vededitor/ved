@@ -1,0 +1,118 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 6e6cd11",
+    "launcher_version": "V 0.5.3 6e6cd11",
+    "revision": "6e6cd114a0c0e26da3b296a75299bcf7b47a3fef",
+    "upstream_modified": false,
+    "entrypoint": "v3_ownership",
+    "ownership_entrypoint": "v3_ownership",
+    "embedded_revision": "6e6cd11",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "6d12c759bff919c12046bbb57febeea734e0a20db170b77ee6efd6bac8be7cf8",
+    "ownership_executable_sha256": "6d12c759bff919c12046bbb57febeea734e0a20db170b77ee6efd6bac8be7cf8"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after700_batch1.py": "bafb5b41516ff85e1f6ae528cca9edf8c6e7357553af53151bb7fbe2ba8d0407",
+    "scripts/audit_top800_after700_batch1.py": "51270518f49599c021e798102a1442ee1c38ecc37f7156fc7a8062faa50fbcb8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/aionboarding_translation.json": "2f40e2866946b2114b627089edb52afb56fa21e2214a3bf3f5294c513ba29ed7"
+  },
+  "source_audit": {
+    "rank": 710,
+    "module": "aionboarding",
+    "source_path": "crates/ai_onboarding/src/ai_onboarding.rs",
+    "source_blob": "1f04600e67f8b64fc1d43c93515189af748a63fd",
+    "production_functions": 22,
+    "production_comment_tokens": 0,
+    "passed": true
+  },
+  "module": {
+    "rank": 710,
+    "module": "aionboarding",
+    "source_path": "crates/ai_onboarding/src/ai_onboarding.rs",
+    "source_blob": "1f04600e67f8b64fc1d43c93515189af748a63fd",
+    "production_functions": 22,
+    "production_comment_tokens": 0,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "aionboarding/behavior_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "aionboarding/ownership_fixtures/onboarding_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after700_batch1/aionboarding_iconbutton_mercuryprediction_xtaskgpui/aionboarding_onboarding_move.v:7:4: error: use of moved value: `builder`; move occurs because `builder` has type `aionboarding.ZedAiOnboarding`, which does not implement `Copy`; value moved into function `aionboarding.ZedAiOnboarding.render`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "aionboarding/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 5
+  },
+  "fingerprints": {
+    "aionboarding/behavior_test.v": "252c542766c97d1b6d9676a8fb52744ce59c97fdf0682a5c64a523d457ad3c2f",
+    "aionboarding/onboarding.v": "37d6639da93bb82f4e34ce4dd72aca9ee88eba153edcd02e09dd2de0af30f674",
+    "aionboarding/ownership_fixtures/onboarding_move.v.txt": "45b23d3acb9ebe479744604df5471384f9208e62e668ebb903ffac19665cd210",
+    "aionboarding/ownership_fixtures/positive.v.txt": "902f0388da2907b287287b6db5c614ac81967f1f7729f87fdfcc12fcdac2854b",
+    "aionboarding/types.v": "66028692952a2d02a4ac56f2c38f7849f2f140e5b0de937fa162e006a31df52e"
+  }
+}

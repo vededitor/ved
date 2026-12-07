@@ -1,0 +1,13 @@
+module main
+import xtaskgpui
+fn main() {
+	text := '[package]\nname = "gpui"\nversion = "0.1.0"\n'
+	name := 'gpui'
+	version := '0.2.0'
+	changed := xtaskgpui.update_crate_package_fields(&text, &name, &version) or { panic(err) }
+	assert changed.contains('0.2.0')
+	assert text.contains('0.1.0')
+	args := xtaskgpui.GpuiArgs{sha: '0123456789abcdef0123456789abcdef01234567'}
+	command := xtaskgpui.GpuiCommand{kind: .plan, args: args}
+	assert command.args.dry_run
+}

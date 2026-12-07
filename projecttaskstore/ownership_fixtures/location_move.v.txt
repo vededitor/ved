@@ -1,0 +1,10 @@
+module main
+import projecttaskstore
+import sync.arc
+fn main() {
+	store := projecttaskstore.noop()
+	location := projecttaskstore.Location{buffer: arc.new(projecttaskstore.Buffer{remote_id: 9})}
+	pending := store.task_context_for_location(map[string]string{}, location)
+	println(location.buffer.get().remote_id) // expected: use of moved value
+	_ = pending
+}

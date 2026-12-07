@@ -124,7 +124,9 @@ pub fn extension_bump(bindings &WorkflowBindings) Workflow {
 	release := trigger_release(&release_dependencies, tag, &app_id, &app_secret, bindings)
 	return Workflow{
 		name:        'extension-bump'
-		permissions: {'contents': 'read'}
+		permissions: {
+			'contents': 'read'
+		}
 		inputs:      [bump_type, force_bump, working_directory]
 		secrets:     [app_id, app_secret]
 		concurrency: bindings.concurrency.clone()
@@ -181,19 +183,29 @@ pub fn create_version_label(dependencies &[]string, changed &JobOutput, current 
 }
 
 pub fn create_version_tag(tag &StepOutput, generated_token StepOutput) Step {
-	return Step{ kind: .helper, helper: 'steps.create_ref', inputs: {
-		'ref-kind': 'tag'
-		'ref':      tag.str()
-		'sha':      'context'
-		'token':    generated_token.str()
-	} }
+	return Step{
+		kind:   .helper
+		helper: 'steps.create_ref'
+		inputs: {
+			'ref-kind': 'tag'
+			'ref':      tag.str()
+			'sha':      'context'
+			'token':    generated_token.str()
+		}
+	}
 }
 
 pub fn determine_tag(current &JobOutput) (Step, StepOutput) {
-	step := Step{ kind: .run, id: 'determine-tag', shell: 'bash', run: determine_tag_script(), env: {
-		'CURRENT_VERSION': current.str()
-		'WORKING_DIR':     r'${{ inputs.working-directory }}'
-	} }
+	step := Step{
+		kind:  .run
+		id:    'determine-tag'
+		shell: 'bash'
+		run:   determine_tag_script()
+		env:   {
+			'CURRENT_VERSION': current.str()
+			'WORKING_DIR':     r'${{ inputs.working-directory }}'
+		}
+	}
 	return step, StepOutput{ step: 'determine-tag', name: 'tag' }
 }
 
@@ -228,21 +240,31 @@ pub fn install_bump_2_version() Step {
 }
 
 pub fn bump_version(current &JobOutput, bump_type &WorkflowInput) (Step, StepOutput, StepOutput, StepOutput, StepOutput) {
-	step := Step{ kind: .run, id: 'bump-version', shell: 'bash', run: bump_version_script(), env: {
-		'OLD_VERSION': current.str()
-		'BUMP_TYPE':   bump_type.str()
-		'WORKING_DIR': r'${{ inputs.working-directory }}'
-	} }
+	step := Step{
+		kind:  .run
+		id:    'bump-version'
+		shell: 'bash'
+		run:   bump_version_script()
+		env:   {
+			'OLD_VERSION': current.str()
+			'BUMP_TYPE':   bump_type.str()
+			'WORKING_DIR': r'${{ inputs.working-directory }}'
+		}
+	}
 	return step, StepOutput{ step: 'bump-version', name: 'new_version' }, StepOutput{ step: 'bump-version', name: 'title' }, StepOutput{ step: 'bump-version', name: 'body' }, StepOutput{ step: 'bump-version', name: 'branch_name' }
 }
 
 pub fn create_pull_request(title StepOutput, body StepOutput, token StepOutput, branch StepOutput) Step {
-	return Step{ kind: .helper, helper: 'steps.CreatePrStep', inputs: {
-		'title':  title.str()
-		'body':   body.str()
-		'token':  token.str()
-		'branch': branch.str()
-	} }
+	return Step{
+		kind:   .helper
+		helper: 'steps.CreatePrStep'
+		inputs: {
+			'title':  title.str()
+			'body':   body.str()
+			'token':  token.str()
+			'branch': branch.str()
+		}
+	}
 }
 
 pub fn trigger_release(dependencies &[]string, tag JobOutput, app_id &WorkflowSecret, app_secret &WorkflowSecret, bindings &WorkflowBindings) Job {
@@ -270,22 +292,35 @@ pub fn get_extension_id() (Step, StepOutput) {
 }
 
 pub fn release_action(extension_id StepOutput, tag JobOutput, token &StepOutput) (Step, StepOutput) {
-	step := Step{ kind: .uses, id: 'extension-update', uses: 'huacnlee/zed-extension-action@82920ff0876879f65ffbcfa3403589114a8919c6', inputs: {
-		'extension-name': extension_id.str()
-		'push-to':        'zed-industries/extensions'
-		'tag':            tag.str()
-	}, env: {
-		'COMMITTER_TOKEN': token.str()
-	} }
+	step := Step{
+		kind:   .uses
+		id:     'extension-update'
+		uses:   'huacnlee/zed-extension-action@82920ff0876879f65ffbcfa3403589114a8919c6'
+		inputs: {
+			'extension-name': extension_id.str()
+			'push-to':        'zed-industries/extensions'
+			'tag':            tag.str()
+		}
+		env:    {
+			'COMMITTER_TOKEN': token.str()
+		}
+	}
 	return step, StepOutput{ step: 'extension-update', name: 'pull-request-number' }
 }
 
 pub fn enable_automerge_if_staff(pr_number StepOutput, token StepOutput) Step {
-	return Step{ kind: .helper, name: 'enable_automerge_if_staff', helper: 'steps.github_script', run: enable_automerge_if_staff_script(), env: {
-		'PR_NUMBER': pr_number.str()
-	}, inputs: {
-		'token': token.str()
-	} }
+	return Step{
+		kind:   .helper
+		name:   'enable_automerge_if_staff'
+		helper: 'steps.github_script'
+		run:    enable_automerge_if_staff_script()
+		env:    {
+			'PR_NUMBER': pr_number.str()
+		}
+		inputs: {
+			'token': token.str()
+		}
+	}
 }
 
 pub fn extension_workflow_secrets() (WorkflowSecret, WorkflowSecret) {
@@ -293,9 +328,13 @@ pub fn extension_workflow_secrets() (WorkflowSecret, WorkflowSecret) {
 }
 
 fn checkout_repo(full_history bool) Step {
-	return Step{ kind: .helper, helper: 'steps.checkout_repo', inputs: {
-		'full-history': full_history.str()
-	} }
+	return Step{
+		kind:   .helper
+		helper: 'steps.checkout_repo'
+		inputs: {
+			'full-history': full_history.str()
+		}
+	}
 }
 
 fn generate_token(app_id &WorkflowSecret, app_secret &WorkflowSecret, repository string, permissions map[string]string) (Step, StepOutput) {

@@ -1,0 +1,16 @@
+module main
+import projecttaskstore
+import sync.arc
+fn main() {
+	store := projecttaskstore.noop()
+	assert store.task_inventory() == none
+	buffer := arc.new(projecttaskstore.Buffer{remote_id: 9})
+	location := projecttaskstore.Location{buffer: buffer.clone()}
+	pending := store.task_context_for_location({'ZED_FILE': 'file'}, location)
+	_ = pending
+	assert buffer.get().remote_id == 9
+	path := 'tasks.json'.to_owned()
+	settings := projecttaskstore.TaskSettingsLocation{path: &path}
+	assert *settings.path == 'tasks.json'
+	assert path == 'tasks.json'
+}

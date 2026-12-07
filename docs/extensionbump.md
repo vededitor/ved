@@ -19,9 +19,10 @@ an actual by-value API argument and verifies moved-value rejection.
 The missing `gh_workflow` emitter and sibling helper actions are represented by
 typed `StepKind.helper` records that retain helper names and every argument.
 `WorkflowBindings` exposes sibling constants for the runner, owner guard, shell,
-CLI revision, and concurrency expression. Their defaults explicitly identify the
-missing definitions. They must be bound and helper records resolved before
-emitting a runnable YAML workflow; no guessed action versions are substituted.
+CLI revision, and concurrency expression. The shell and owner guard match the
+pinned sibling `steps.rs` definitions; the remaining missing definitions have
+explicit placeholder defaults. Those bindings and helper records must be resolved
+before emitting a runnable YAML workflow; no guessed action versions are substituted.
 The directly specified extension-release action keeps its exact source revision.
 
 Behavior tests check dependencies, default inputs, permissions, conditions,

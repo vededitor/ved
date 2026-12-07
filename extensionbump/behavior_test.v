@@ -5,7 +5,9 @@ fn test_workflow_dependency_graph_and_conditions() {
 	bindings := WorkflowBindings{ linux_small: 'linux-small', bash_shell: 'bash', owner_guard: "github.repository_owner == 'zed-industries'", extension_cli_sha: 'sha', concurrency: 'group' }
 	workflow := extension_bump(&bindings)
 	assert workflow.jobs.len == 4
-	assert workflow.permissions == {'contents': 'read'}
+	assert workflow.permissions == {
+		'contents': 'read'
+	}
 	assert workflow.inputs[0].default_value or { '' } == 'patch'
 	assert workflow.inputs[1].default_value == none
 	assert workflow.jobs[0].steps[0].inputs['full-history'] == 'true'

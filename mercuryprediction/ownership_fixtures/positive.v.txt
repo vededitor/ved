@@ -1,0 +1,15 @@
+module main
+import mercuryprediction
+import sync.arc
+fn main() {
+	mut app := mercuryprediction.App{}
+	first := mercuryprediction.mercury_api_token(mut app)
+	second := mercuryprediction.mercury_api_token(mut app)
+	assert arc.ptr_eq(&first, &second)
+	token := 'token'
+	mercuryprediction.set_api_key(&first, &token)
+	assert (mercuryprediction.api_key(&second) or { '' }) == 'token'
+	mercury := mercuryprediction.new_mercury(mut app)
+	mercury.set_payment_required_error(true)
+	assert mercury.has_payment_required_error()
+}

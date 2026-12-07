@@ -1,0 +1,186 @@
+{
+  "module": "xtaskgpui",
+  "rank": 707,
+  "source_path": "tooling/xtask/src/tasks/gpui.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "cc1746fe91fb5d000f8e19cec0021d2845b954d2",
+  "production_ranges": [
+    [
+      1,
+      435
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "run_gpui",
+      "rust_owner": "free",
+      "source_line": 50,
+      "file": "xtaskgpui/gpui.v",
+      "symbols": [
+        "run_gpui"
+      ]
+    },
+    {
+      "rust": "run_publish_gpui",
+      "rust_owner": "free",
+      "source_line": 118,
+      "file": "xtaskgpui/gpui.v",
+      "symbols": [
+        "run_publish_gpui"
+      ]
+    },
+    {
+      "rust": "read_gpui_version",
+      "rust_owner": "free",
+      "source_line": 141,
+      "file": "xtaskgpui/gpui.v",
+      "symbols": [
+        "read_gpui_version"
+      ]
+    },
+    {
+      "rust": "publish_dependencies",
+      "rust_owner": "free",
+      "source_line": 158,
+      "file": "xtaskgpui/gpui.v",
+      "symbols": [
+        "publish_dependencies"
+      ]
+    },
+    {
+      "rust": "publish_gpui",
+      "rust_owner": "free",
+      "source_line": 211,
+      "file": "xtaskgpui/gpui.v",
+      "symbols": [
+        "publish_gpui"
+      ]
+    },
+    {
+      "rust": "update_crate_cargo_toml",
+      "rust_owner": "free",
+      "source_line": 219,
+      "file": "xtaskgpui/gpui.v",
+      "symbols": [
+        "update_crate_cargo_toml"
+      ]
+    },
+    {
+      "rust": "update_crate_package_fields",
+      "rust_owner": "free",
+      "source_line": 237,
+      "file": "xtaskgpui/gpui.v",
+      "symbols": [
+        "update_crate_package_fields"
+      ]
+    },
+    {
+      "rust": "publish_crate",
+      "rust_owner": "free",
+      "source_line": 258,
+      "file": "xtaskgpui/gpui.v",
+      "symbols": [
+        "publish_crate"
+      ]
+    },
+    {
+      "rust": "update_workspace_dependency_version",
+      "rust_owner": "free",
+      "source_line": 292,
+      "file": "xtaskgpui/gpui.v",
+      "symbols": [
+        "update_workspace_dependency_version"
+      ]
+    },
+    {
+      "rust": "update_dependency_version_in_doc",
+      "rust_owner": "free",
+      "source_line": 314,
+      "file": "xtaskgpui/gpui.v",
+      "symbols": [
+        "update_dependency_version_in_doc"
+      ]
+    },
+    {
+      "rust": "update_profile_override_in_doc",
+      "rust_owner": "free",
+      "source_line": 339,
+      "file": "xtaskgpui/gpui.v",
+      "symbols": [
+        "update_profile_override_in_doc"
+      ]
+    },
+    {
+      "rust": "check_workspace_root",
+      "rust_owner": "free",
+      "source_line": 360,
+      "file": "xtaskgpui/gpui.v",
+      "symbols": [
+        "check_workspace_root"
+      ]
+    },
+    {
+      "rust": "check_git_clean",
+      "rust_owner": "free",
+      "source_line": 384,
+      "file": "xtaskgpui/gpui.v",
+      "symbols": [
+        "check_git_clean"
+      ]
+    },
+    {
+      "rust": "run_command",
+      "rust_owner": "free",
+      "source_line": 406,
+      "file": "xtaskgpui/gpui.v",
+      "symbols": [
+        "run_command"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 19,
+      "text": "/// Print the publish plan in dependency-first order"
+    },
+    {
+      "source_line": 21,
+      "text": "/// Show the dependency paths that put a crate in the publish list"
+    },
+    {
+      "source_line": 23,
+      "text": "/// Original Cargo package name"
+    },
+    {
+      "source_line": 30,
+      "text": "/// Full commit SHA to use when checking out workspace crates"
+    },
+    {
+      "source_line": 33,
+      "text": "/// Whether this is a dry-run"
+    },
+    {
+      "source_line": 41,
+      "text": "/// Perform a dry-run and wait for user confirmation before each publish"
+    },
+    {
+      "source_line": 45,
+      "text": "/// Skip to a specific package (by package name or crate name) and start from there"
+    },
+    {
+      "source_line": 363,
+      "text": "// Check if Cargo.toml exists in the current directory"
+    },
+    {
+      "source_line": 371,
+      "text": "// Check if it's a workspace by looking for [workspace] section"
+    }
+  ],
+  "ownership_adaptations": [
+    {
+      "rust_type": "GpuiArgs, GpuiCommand, PublishGpuiArgs, Command, Output, DocumentMut",
+      "v_type": "GpuiArgs, GpuiCommand, PublishGpuiArgs, ProcessCommand, ProcessOutput, TomlDocument",
+      "policy": "Owning arguments and documents move by value. &str, borrowed plan/graph/command values and mutable services are translated to & and mut parameters."
+    }
+  ]
+}

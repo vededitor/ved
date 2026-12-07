@@ -1,0 +1,139 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 6e6cd11",
+    "launcher_version": "V 0.5.3 6e6cd11",
+    "revision": "6e6cd114a0c0e26da3b296a75299bcf7b47a3fef",
+    "upstream_modified": false,
+    "entrypoint": "v3_ownership",
+    "ownership_entrypoint": "v3_ownership",
+    "embedded_revision": "6e6cd11",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "6d12c759bff919c12046bbb57febeea734e0a20db170b77ee6efd6bac8be7cf8",
+    "ownership_executable_sha256": "6d12c759bff919c12046bbb57febeea734e0a20db170b77ee6efd6bac8be7cf8"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after700_batch1.py": "bafb5b41516ff85e1f6ae528cca9edf8c6e7357553af53151bb7fbe2ba8d0407",
+    "scripts/audit_top800_after700_batch1.py": "51270518f49599c021e798102a1442ee1c38ecc37f7156fc7a8062faa50fbcb8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/iconbutton_translation.json": "da639493df81908e71d9611380347d69d9350e638d314995122908c604ed084f"
+  },
+  "source_audit": {
+    "rank": 702,
+    "module": "iconbutton",
+    "source_path": "crates/ui/src/components/button/icon_button.rs",
+    "source_blob": "330605f9472d705a214266afab47b5601041ce31",
+    "production_functions": 37,
+    "production_comment_tokens": 14,
+    "passed": true
+  },
+  "module": {
+    "rank": 702,
+    "module": "iconbutton",
+    "source_path": "crates/ui/src/components/button/icon_button.rs",
+    "source_blob": "330605f9472d705a214266afab47b5601041ce31",
+    "production_functions": 37,
+    "production_comment_tokens": 14,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "iconbutton/behavior_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "iconbutton/ownership_fixtures/builder_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after700_batch1/aionboarding_iconbutton_mercuryprediction_xtaskgpui/iconbutton_builder_move.v:6:4: error: use of moved value: `button`; move occurs because `button` has type `iconbutton.IconButton`, which does not implement `Copy`; value moved into function `iconbutton.IconButton.shape`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "iconbutton/ownership_fixtures/id_escape.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after700_batch1/aionboarding_iconbutton_mercuryprediction_xtaskgpui/iconbutton_id_escape.v:6:9: error: cannot return a reference to local storage `button`",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "buttonlike": {
+        "buttonlike/builders.v": "b336bb161ac466e4fb413e096c72f0068d2b2951b0619da6157857e675236d78",
+        "buttonlike/button.v": "7bcd74a43988736c0d90ed60b948cc285c43ee45a8252e93ad42034aa6897473",
+        "buttonlike/button_test.v": "fb3e12f44e63596618869ce8e56004f0378bf58aa5ae2dff2d4ec5349129320c",
+        "buttonlike/ownership_fixtures/builder_move.v.txt": "fa5ded31b2ae2d5f6be5776709ad6a08a4a8e5f79d4abd0d8cff99fca5bd45d5",
+        "buttonlike/ownership_fixtures/id_escape.v.txt": "cfe3b646afb5cd2eb1c4ae007774739c463f036558a70ba8baf0744d3fc61d49",
+        "buttonlike/ownership_fixtures/owner_positive.v.txt": "e6670bd2a89ccf4c5866927e2268e5d2f7c6e20e9f02764d80b4c2f50e56dbab",
+        "buttonlike/preview.v": "a8c02eb5054c0463a8dd98289d3d0ad554b1c5edec3fd4bc43209ee16b52ea2d",
+        "buttonlike/source_comments.v": "8081a0272b01819b7f1b611bdd2df83a68ad7c24c402bb3d2aece1e62dff6b7e",
+        "buttonlike/styles.v": "7bc939f4cebddd7906c335794ac776749d93540c8f26a4c302f68ff26df80c51",
+        "buttonlike/theme.v": "738d6249d3fa47e645341947104351e77793d278c0e7f7c867aebed48c3a20fe",
+        "buttonlike/ui.v": "0ada1f904eecabc119f7e5b315c3e9aed8230db7d384898e7453cea5768b22fe"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "iconbutton/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "iconbutton/behavior_test.v": "7184e1289a66a769d1217d80341bdc8972f30cfa3c3bac7db6a8d01367b7d476",
+    "iconbutton/icon_button.v": "e34a91c2433fba5cb61350807988a3cb1272fe871c91364f7f9711b3946546bd",
+    "iconbutton/ownership_fixtures/builder_move.v.txt": "bfd5f8d63a8d563baef4bd0c71d2ac0356806e015bb974036fffe026d40f53c8",
+    "iconbutton/ownership_fixtures/id_escape.v.txt": "256263feb6717ca3f2ed8bba8906e6be65ef80e1e89518bf86ab7ecf057f05ce",
+    "iconbutton/ownership_fixtures/positive.v.txt": "b7386500d625c4eff42853c735c3868194c5cd5811248764163f6f74ff020b6d",
+    "iconbutton/preview.v": "305ba6bb45bd40784f102f0b7c89d06d0229fc87351ee2da8563e5341edcfe9e"
+  }
+}

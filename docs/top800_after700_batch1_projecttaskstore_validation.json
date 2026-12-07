@@ -1,0 +1,125 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 6e6cd11",
+    "launcher_version": "V 0.5.3 6e6cd11",
+    "revision": "6e6cd114a0c0e26da3b296a75299bcf7b47a3fef",
+    "upstream_modified": false,
+    "entrypoint": "v3_ownership",
+    "ownership_entrypoint": "v3_ownership",
+    "embedded_revision": "6e6cd11",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "6d12c759bff919c12046bbb57febeea734e0a20db170b77ee6efd6bac8be7cf8",
+    "ownership_executable_sha256": "6d12c759bff919c12046bbb57febeea734e0a20db170b77ee6efd6bac8be7cf8"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after700_batch1.py": "bafb5b41516ff85e1f6ae528cca9edf8c6e7357553af53151bb7fbe2ba8d0407",
+    "scripts/audit_top800_after700_batch1.py": "51270518f49599c021e798102a1442ee1c38ecc37f7156fc7a8062faa50fbcb8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/projecttaskstore_translation.json": "c434e46cad4006a50276c8b8bd49d461e7b2ed426f5b7345709f9066acc1ad41"
+  },
+  "source_audit": {
+    "rank": 722,
+    "module": "projecttaskstore",
+    "source_path": "crates/project/src/task_store.rs",
+    "source_blob": "df5e6bdd0f78d370928f0481be80e0b0a7b666ac",
+    "production_functions": 14,
+    "production_comment_tokens": 3,
+    "passed": true
+  },
+  "module": {
+    "rank": 722,
+    "module": "projecttaskstore",
+    "source_path": "crates/project/src/task_store.rs",
+    "source_blob": "df5e6bdd0f78d370928f0481be80e0b0a7b666ac",
+    "production_functions": 14,
+    "production_comment_tokens": 3,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "projecttaskstore/behavior_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "projecttaskstore/ownership_fixtures/location_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after700_batch1/projecttaskstore/projecttaskstore_location_move.v:8:10: error: use of moved value: `location.buffer`; move occurs because `location.buffer` has type `arc.Arc[projecttaskstore.Buffer]`, which does not implement `Copy`; value moved into function `projecttaskstore.TaskStore.task_context_for_location`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "projecttaskstore/ownership_fixtures/settings_escape.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after700_batch1/projecttaskstore/projecttaskstore_settings_escape.v:6:9: error: cannot move `settings.path` because it borrows `path`; attempted move into function `escape`",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "projecttaskstore/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 4
+  },
+  "fingerprints": {
+    "projecttaskstore/behavior_test.v": "18ee3db18681ca3c5e38b317421096b797f482731455781b3864f47806582398",
+    "projecttaskstore/compiler_limitations/generic_settings_escape.v.txt": "31afa5773c399611377504e728a5a8f1860812d7f6794be7b4d6868c0792096a",
+    "projecttaskstore/ownership_fixtures/location_move.v.txt": "c121906cf656bf13dfa8bcf2546accf3e6fcd94c542a10068d1cae89cba56902",
+    "projecttaskstore/ownership_fixtures/positive.v.txt": "5758bd88adac150386a132d01149ef33118e006edf22bbf4e13f6b11dcbf0faa",
+    "projecttaskstore/ownership_fixtures/settings_escape.v.txt": "4d26e4ebc15e630744f41a31b91e33650b740530b227efc26555b21697052d25",
+    "projecttaskstore/store.v": "065472c39a4fadf0f5a4a2727832a5cab6c602ca2469b118aff704b5c3f00339"
+  }
+}

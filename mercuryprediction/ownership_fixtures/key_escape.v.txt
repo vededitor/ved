@@ -1,0 +1,8 @@
+module main
+import mercuryprediction
+fn escape() &mercuryprediction.ApiKeyState {
+	mut app := mercuryprediction.App{}
+	key := mercuryprediction.mercury_api_token(mut app)
+	return key.get() // expected: cannot return a reference to local storage
+}
+fn main() { println(escape()) }

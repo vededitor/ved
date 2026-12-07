@@ -1,0 +1,8 @@
+module main
+import xtaskgpui
+fn main() {
+	args := xtaskgpui.GpuiArgs{sha: '0123456789abcdef0123456789abcdef01234567'}
+	command := xtaskgpui.GpuiCommand{kind: .plan, args: args}
+	println(args.sha) // expected: use of moved value
+	println(command.args.sha)
+}

@@ -1,0 +1,118 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 6e6cd11",
+    "launcher_version": "V 0.5.3 6e6cd11",
+    "revision": "6e6cd114a0c0e26da3b296a75299bcf7b47a3fef",
+    "upstream_modified": false,
+    "entrypoint": "v3_ownership",
+    "ownership_entrypoint": "v3_ownership",
+    "embedded_revision": "6e6cd11",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "6d12c759bff919c12046bbb57febeea734e0a20db170b77ee6efd6bac8be7cf8",
+    "ownership_executable_sha256": "6d12c759bff919c12046bbb57febeea734e0a20db170b77ee6efd6bac8be7cf8"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after700_batch1.py": "bafb5b41516ff85e1f6ae528cca9edf8c6e7357553af53151bb7fbe2ba8d0407",
+    "scripts/audit_top800_after700_batch1.py": "51270518f49599c021e798102a1442ee1c38ecc37f7156fc7a8062faa50fbcb8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/mercuryprediction_translation.json": "4eb934bfbf36cff0f7ea0e1cb914faadd62f53c898f1e4c41fe58b1a1f28f5d4"
+  },
+  "source_audit": {
+    "rank": 713,
+    "module": "mercuryprediction",
+    "source_path": "crates/edit_prediction/src/mercury.rs",
+    "source_blob": "f36804a0af6edb7c775bdd44b1fefc1e3fdeb53c",
+    "production_functions": 13,
+    "production_comment_tokens": 0,
+    "passed": true
+  },
+  "module": {
+    "rank": 713,
+    "module": "mercuryprediction",
+    "source_path": "crates/edit_prediction/src/mercury.rs",
+    "source_blob": "f36804a0af6edb7c775bdd44b1fefc1e3fdeb53c",
+    "production_functions": 13,
+    "production_comment_tokens": 0,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "mercuryprediction/behavior_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "mercuryprediction/ownership_fixtures/key_escape.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after700_batch1/aionboarding_iconbutton_mercuryprediction_xtaskgpui/mercuryprediction_key_escape.v:6:9: error: cannot return a reference to local storage `key`",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "mercuryprediction/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "mercuryprediction/behavior_test.v": "f54fe0ad03ca537b30a095dda4f33d757209621fcad899d9197c3f87a88d4ef1",
+    "mercuryprediction/mercury.v": "0467fdd604f2a57d28fdf02f8b40ff31225387877faff4e98aa8c2c6e0881b25",
+    "mercuryprediction/ownership_fixtures/key_escape.v.txt": "ac7f0c857e649c486a40603ab5e1255c3f1b8a542c354315ba9ee899d3c0b19d",
+    "mercuryprediction/ownership_fixtures/positive.v.txt": "f67d049e76f73e705796d612bafd02ac97d7318b2e82f26cd547f6cd93aa7b6e",
+    "mercuryprediction/types.v": "f45acda2e4b0f52ebffee001ffbdedcb9ce17e93257458ca1e87fa53653038aa"
+  }
+}

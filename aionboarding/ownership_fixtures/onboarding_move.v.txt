@@ -1,0 +1,8 @@
+module main
+import aionboarding
+import sync.arc
+fn main() {
+ builder:=aionboarding.ZedAiOnboarding{sign_in_status:.signed_out,continue_with_zed_ai:arc.new(aionboarding.Callback(aionboarding.NoopCallback{})),sign_in:arc.new(aionboarding.Callback(aionboarding.NoopCallback{}))}
+ _=builder.render()
+ _=builder.render_free_plan_state() // expected: use of moved value
+}

@@ -1,0 +1,118 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 6e6cd11",
+    "launcher_version": "V 0.5.3 6e6cd11",
+    "revision": "6e6cd114a0c0e26da3b296a75299bcf7b47a3fef",
+    "upstream_modified": false,
+    "entrypoint": "v3_ownership",
+    "ownership_entrypoint": "v3_ownership",
+    "embedded_revision": "6e6cd11",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "6d12c759bff919c12046bbb57febeea734e0a20db170b77ee6efd6bac8be7cf8",
+    "ownership_executable_sha256": "6d12c759bff919c12046bbb57febeea734e0a20db170b77ee6efd6bac8be7cf8"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after700_batch1.py": "bafb5b41516ff85e1f6ae528cca9edf8c6e7357553af53151bb7fbe2ba8d0407",
+    "scripts/audit_top800_after700_batch1.py": "51270518f49599c021e798102a1442ee1c38ecc37f7156fc7a8062faa50fbcb8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/xtaskgpui_translation.json": "c1f296a03d8709a7ef4b310dbbe68a4854b935bb6b732ac212504638ed447401"
+  },
+  "source_audit": {
+    "rank": 707,
+    "module": "xtaskgpui",
+    "source_path": "tooling/xtask/src/tasks/gpui.rs",
+    "source_blob": "cc1746fe91fb5d000f8e19cec0021d2845b954d2",
+    "production_functions": 14,
+    "production_comment_tokens": 9,
+    "passed": true
+  },
+  "module": {
+    "rank": 707,
+    "module": "xtaskgpui",
+    "source_path": "tooling/xtask/src/tasks/gpui.rs",
+    "source_blob": "cc1746fe91fb5d000f8e19cec0021d2845b954d2",
+    "production_functions": 14,
+    "production_comment_tokens": 9,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "xtaskgpui/behavior_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "xtaskgpui/ownership_fixtures/args_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after700_batch1/aionboarding_iconbutton_mercuryprediction_xtaskgpui/xtaskgpui_args_move.v:6:10: error: use of moved value: `args`; move occurs because `args` has type `xtaskgpui.GpuiArgs`, which does not implement `Copy`; value moved to `command.args`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "xtaskgpui/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 4
+  },
+  "fingerprints": {
+    "xtaskgpui/behavior_test.v": "65c1b125919eb69891fef66a5083744d597097f4cfc98cd919e0bc93dc1498db",
+    "xtaskgpui/gpui.v": "1f6acf27d723c19d671d444200bcba8ba73d524423497b958120086da43f10b0",
+    "xtaskgpui/ownership_fixtures/args_move.v.txt": "9201566b7ab9c3e63a37b7377568cb1f7c5db7ec98a3f322f0523d76be227645",
+    "xtaskgpui/ownership_fixtures/positive.v.txt": "d831cd1b60f165db0dc5017fcaa22a9d33eb67d1265aaf0aa9f79ea2e26d1649",
+    "xtaskgpui/toml_edit.v": "4739c7e281d73fdd48199eca589ab0987a94d16ad818de1bff1c72bc99f731d8"
+  }
+}
