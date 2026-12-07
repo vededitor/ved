@@ -190,3 +190,14 @@ performs the combined execution. Changed sources or incomplete gates are rejecte
 `verify_top800_after400_batch12_publication.py` verifies complete file sets and
 SHA-256 fingerprints against an immutable published commit. The publication and
 coverage proofs are recorded after the completed source/evidence commit.
+
+## Immutable publication verification
+
+The completed source and validation commit is
+[`6b040f8471ce7d464ec977406fb3a195aa045099`](https://github.com/vlang/zed.v/commit/6b040f8471ce7d464ec977406fb3a195aa045099).
+The [publication proof](top800_after400_batch12_publication.json) passes for
+**171 validated files across 22 module/dependency scopes**. Complete file sets and
+every recorded source/validation-input SHA-256 match the committed Git blobs.
+The [committed coverage inventory](top800_after400_batch12_coverage.json) recognizes
+**20 of 20 selected sources** as published primary translations. All selected
+source-map completion labels agree with the completed manifest and fresh gates.
