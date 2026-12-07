@@ -50,6 +50,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Switch tabs | Click a tab, Ctrl+Tab, or Ctrl+Shift+Tab |
 | Close tab | Click × or press Ctrl+W. Closing the last tab closes the window. |
 | Save / Save As | Ctrl+S / Ctrl+Shift+S |
+| Change line endings | Click LF or CRLF in the status bar, or press Ctrl+Shift+L |
 | Reload the active file from disk | Ctrl+Shift+R |
 | Undo / redo | Ctrl+Z / Ctrl+Shift+Z or Ctrl+Y |
 | Select all / copy / cut / paste | Ctrl+A / Ctrl+C / Ctrl+X / Ctrl+V |
@@ -225,11 +226,16 @@ Opening and reloading validate UTF-8 and reject NUL-containing binary input.
 UTF-8 BOM and CRLF line endings are preserved. Opening a symbolic link records
 its resolved target. Save As rejects replacing a symbolic link.
 
+Choose **LF (Unix)** or **CRLF (Windows)** from the line endings menu. Press L
+or C to select the respective format, or Esc to cancel. The change applies to
+the active tab and is undoable. When the document contains line breaks, it
+marks the tab as modified. Save writes all line breaks in the selected format.
+
 Use Ctrl+Shift+R to reload disk changes in the active tab. If the tab has
 unsaved changes, press R to reload or Escape to cancel. A successful reload
-updates the saved baseline and file format. When the text changes, Undo restores
-the previous text as an unsaved edit. If reloading fails, the tab keeps its text
-and undo history.
+updates the saved baseline and file format. Undo restores previous text and any
+unsaved line ending conversion discarded by the reload. If reloading fails,
+the tab keeps its text and undo history.
 
 Saving writes and syncs a temporary file on the destination filesystem,
 preserves an existing file's owner/group/mode, then atomically renames it and
@@ -373,6 +379,11 @@ Matching bracket highlighting and navigation passed document and application
 tests, live macOS AppKit and Linux arm64 X11 tests, ownership checks, and
 ASan/UBSan with unmodified upstream **V 0.5.3 0176876** at source revision
 `0176876f9f27979395fa4d1fca6f11efdd82b211`.
+
+Line ending conversion passed document and application tests, live macOS
+AppKit and Linux arm64 X11 tests, ownership checks, and ASan/UBSan with unmodified
+upstream **V 0.5.3 1fed6a7** at source revision
+`1fed6a708d73bb0ea7613e90b7a426fcbfb8aff3`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

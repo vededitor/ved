@@ -2,10 +2,11 @@
 module editorapp
 
 import textbuffer as tb
+import time
 
 // Apply an ordered batch of validated, nonempty edits with one history entry
 // for both the text and the resulting selection.
-fn (mut d Document) apply_edits(edits []tb.TextEdit, selection SelectionState) {
+fn (mut d Document) apply_edits(edits []tb.TextEdit, selection SelectionState) tb.Lamport {
 	before := SelectionState{ cursor: d.cursor, anchor: d.anchor }
 	d.buffer.start_transaction()
 	d.buffer.edit(edits)
@@ -14,6 +15,7 @@ fn (mut d Document) apply_edits(edits []tb.TextEdit, selection SelectionState) {
 	completed := d.buffer.end_transaction() or { panic('Edited transaction was not recorded.') }
 	d.record_selection(completed.id, before)
 	d.refresh_index()
+	return completed.id
 }
 
 fn (mut d Document) apply_edits_preserving_selection(edits []tb.TextEdit) {
@@ -48,13 +50,39 @@ fn offset_after_edits(offset int, edits &[]tb.TextEdit) int {
 fn (mut d Document) record_selection(id tb.Lamport, before SelectionState) {
 	key := id.key()
 	after := SelectionState{ cursor: d.cursor, anchor: d.anchor }
-	if previous := d.selection_history[key] {
+	if mut previous := d.transaction_history[key] {
 		// A grouped transaction retains its initial undo selection and the latest
 		// redo selection, exactly as an editor transaction group requires.
-		d.selection_history[key] = SelectionHistory{ before: previous.before, after: after }
+		previous.after = after
+		d.transaction_history[key] = previous
 	} else {
-		d.selection_history[key] = SelectionHistory{ before: before, after: after }
+		d.transaction_history[key] = TransactionHistory{ before: before, after: after }
 	}
+}
+
+pub fn (mut d Document) change_line_ending(ending tb.LineEnding) ! {
+	if d.read_only { return error('This document is read-only.') }
+	d.record_line_ending_change(ending, none)
+}
+
+fn (mut d Document) record_line_ending_change(ending tb.LineEnding, transaction ?tb.Lamport) {
+	before := d.line_ending()
+	if before == ending { return }
+	id := transaction or {
+		d.break_undo_group()
+		// A format-only change shares the text buffer's undo order. Starting a
+		// new edit here invalidates redo just as ending a text transaction does.
+		d.buffer.history.redo_stack.clear()
+		metadata_id := d.buffer.push_empty_transaction(time.sys_mono_now())
+		d.record_selection(metadata_id, SelectionState{ cursor: d.cursor, anchor: d.anchor })
+		metadata_id
+	}
+	key := id.key()
+	mut entry := d.transaction_history[key]
+	entry.line_ending = LineEndingChange{ before: before, after: ending }
+	d.transaction_history[key] = entry
+	d.buffer.set_line_ending(ending)
+	d.break_undo_group()
 }
 
 pub fn (mut d Document) break_undo_group() {
@@ -65,9 +93,10 @@ pub fn (mut d Document) undo() bool {
 	if d.read_only { return false }
 	d.break_undo_group()
 	transaction := d.buffer.undo() or { return false }
-	if selection := d.selection_history[transaction.id.key()] {
-		d.cursor = selection.before.cursor
-		d.anchor = selection.before.anchor
+	if entry := d.transaction_history[transaction.id.key()] {
+		d.cursor = entry.before.cursor
+		d.anchor = entry.before.anchor
+		if ending := entry.line_ending { d.buffer.set_line_ending(ending.before) }
 	}
 	d.refresh_index()
 	return true
@@ -76,9 +105,10 @@ pub fn (mut d Document) undo() bool {
 pub fn (mut d Document) redo() bool {
 	if d.read_only { return false }
 	transaction := d.buffer.redo() or { return false }
-	if selection := d.selection_history[transaction.id.key()] {
-		d.cursor = selection.after.cursor
-		d.anchor = selection.after.anchor
+	if entry := d.transaction_history[transaction.id.key()] {
+		d.cursor = entry.after.cursor
+		d.anchor = entry.after.anchor
+		if ending := entry.line_ending { d.buffer.set_line_ending(ending.after) }
 	}
 	d.refresh_index()
 	d.break_undo_group()

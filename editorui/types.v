@@ -20,6 +20,7 @@ pub enum PromptKind {
 	confirm_discard
 	confirm_overwrite
 	confirm_reload
+	line_ending
 }
 
 enum PendingAction {
@@ -187,6 +188,15 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 		.mouse_down {
 			editor.cancel_paste()
 			if event.button == 1 { editor.mouse_selection = MouseSelection{} }
+			if event.button == 1 && editor.prompt == .line_ending {
+				editor.click_line_ending_menu(event.x, event.y)
+				return
+			}
+			if event.button == 1 && editor.prompt == .none
+				&& contains_point(editor.line_ending_control(), event.x, event.y) {
+				editor.open_line_ending_menu()
+				return
+			}
 			if editor.prompt == .file_picker && event.button == 1 {
 				editor.click_file_picker(event.x, event.y)
 				return
@@ -219,6 +229,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			}
 		}
 		.scroll {
+			if editor.prompt == .line_ending { return }
 			if editor.prompt in [.file_picker, .project_search] {
 				editor.move_prompt_result(int(event.wheel_y * 3))
 				return

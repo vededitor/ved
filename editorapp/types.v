@@ -24,9 +24,16 @@ struct SelectionState implements Copy {
 	anchor int
 }
 
-struct SelectionHistory implements Copy {
-	before SelectionState
-	after  SelectionState
+struct LineEndingChange implements Copy {
+	before tb.LineEnding
+	after  tb.LineEnding
+}
+
+struct TransactionHistory implements Copy {
+mut:
+	before      SelectionState
+	after       SelectionState
+	line_ending ?LineEndingChange
 }
 
 // The document uniquely owns the real translated text::Buffer. No renderer or
@@ -40,12 +47,13 @@ pub mut:
 	path             string
 	read_only        bool
 mut:
-	buffer            tb.Buffer
-	line_starts       []int
-	selection_history map[string]SelectionHistory
-	bracket_pairs     []AutoBracketPair
-	saved_text        string
-	disk_bytes        string
-	has_disk_snapshot bool
-	has_bom           bool
+	buffer              tb.Buffer
+	line_starts         []int
+	transaction_history map[string]TransactionHistory
+	bracket_pairs       []AutoBracketPair
+	saved_text          string
+	saved_line_ending   tb.LineEnding
+	disk_bytes          string
+	has_disk_snapshot   bool
+	has_bom             bool
 }

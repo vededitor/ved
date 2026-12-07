@@ -12,8 +12,11 @@ pub fn new_document(text string) !Document {
 		$compile_error('editorapp requires V -ownership')
 	}
 	validate_document_text(&text)!
+	buffer := tb.Buffer.new(1, tb.BufferId.new(1)!, text)
+	ending := buffer.snapshot_value.line_ending()
 	mut document := Document{
-		buffer: tb.Buffer.new(1, tb.BufferId.new(1)!, text)
+		buffer: buffer
+		saved_line_ending: ending
 	}
 	document.refresh_index()
 	return document
@@ -62,15 +65,16 @@ pub fn (d &Document) selected_text() string {
 // "clean" bit when the document no longer matches the last successful save.
 pub fn (d &Document) is_dirty() bool {
 	return d.buffer.snapshot_value.visible_text != d.saved_text
+		|| (d.line_count() > 1 && d.line_ending() != d.saved_line_ending)
 }
 
 // A path assigned to a new document is only a proposed destination. Reading
 // or successfully saving a file establishes the disk baseline used by Save.
 pub fn (d &Document) has_saved_file() bool { return d.has_disk_snapshot }
 
-pub fn (d &Document) line_ending_label() string {
-	return d.buffer.snapshot_value.line_ending().label()
-}
+pub fn (d &Document) line_ending() tb.LineEnding { return d.buffer.snapshot_value.line_ending() }
+
+pub fn (d &Document) line_ending_label() string { return d.line_ending().label() }
 
 pub fn (mut d Document) set_cursor(offset int, extend bool) {
 	d.break_undo_group()

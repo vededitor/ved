@@ -115,6 +115,20 @@ xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+Tab
 wait_for_tab roundtrip.txt
+xdotool key --clearmodifiers ctrl+shift+l c
+wait_for_tab 'roundtrip.txt *'
+xdotool key --clearmodifiers ctrl+s
+python3 - "$test_file" <<'PY'
+import pathlib, sys, time
+path = pathlib.Path(sys.argv[1])
+for _ in range(100):
+    if path.read_bytes() == b'original\r\n':
+        break
+    time.sleep(0.05)
+else:
+    raise AssertionError('Save did not write CRLF')
+PY
+xdotool key --clearmodifiers ctrl+z ctrl+s
 xdotool key --clearmodifiers shift+Right ctrl+c
 clipboard="$(timeout 5s xclip -selection clipboard -out)"
 [[ "$clipboard" == 'r' ]]

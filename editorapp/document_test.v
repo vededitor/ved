@@ -3,6 +3,7 @@
 module editorapp
 
 import os
+import textbuffer as tb
 import time
 
 fn document_test_directory() string {
@@ -706,6 +707,72 @@ fn test_save_as_undo_and_failed_save_preserve_the_saved_baseline() {
 	assert document.is_dirty()
 	assert os.read_file(path) or { panic(err) } == 'hello'
 	assert (os.ls(directory) or { panic(err) }) == ['created.txt']
+}
+
+fn test_line_ending_conversion_tracks_saved_format_and_text_history() {
+	directory := document_test_directory()
+	defer { os.rmdir_all(directory) or {} }
+	path := os.join_path(directory, 'unicode.txt')
+	lf := '\xef\xbb\xbfcafé\n🙂\n'
+	crlf := '\xef\xbb\xbfcafé\r\n🙂\r\n'
+	os.write_file(path, lf) or { panic(err) }
+	mut document := open_document(path.clone()) or { panic(err) }
+	document.select_range('café'.len, 0)
+	document.change_line_ending(.windows) or { panic(err) }
+	assert document.is_dirty() && document.line_ending_label() == 'CRLF'
+	assert document.text() == 'café\n🙂\n' && document.selected_text() == 'café'
+	assert document.cursor == 0 && document.anchor == 'café'.len
+	assert os.read_file(path) or { panic(err) } == lf
+	document.save() or { panic(err) }
+	assert !document.is_dirty()
+	assert os.read_file(path) or { panic(err) } == crlf
+	assert document.undo() && document.is_dirty() && document.line_ending_label() == 'LF'
+	document.change_line_ending(.unix) or { panic(err) }
+	assert document.redo() && !document.is_dirty() // Choosing the current format retains redo.
+	document.set_cursor(document.len(), false)
+	document.insert('tail\n') or { panic(err) }
+	document.change_line_ending(.unix) or { panic(err) }
+	assert document.undo() && document.line_ending_label() == 'CRLF'
+	assert document.text() == 'café\n🙂\ntail\n'
+	assert document.undo() && !document.is_dirty()
+	assert document.text() == 'café\n🙂\n'
+	document.change_line_ending(.unix) or { panic(err) }
+	assert !document.redo() && document.is_dirty()
+	document.save() or { panic(err) }
+	assert os.read_file(path) or { panic(err) } == lf
+}
+
+fn test_reload_undo_restores_unsaved_line_ending_and_text_together() {
+	directory := document_test_directory()
+	defer { os.rmdir_all(directory) or {} }
+	path := os.join_path(directory, 'reload.txt')
+	os.write_file(path, 'original\n') or { panic(err) }
+	mut document := open_document(path.clone()) or { panic(err) }
+	document.change_line_ending(.windows) or { panic(err) }
+	os.write_file(path, 'updated\n') or { panic(err) }
+	document.reload() or { panic(err) }
+	assert !document.is_dirty() && document.line_ending_label() == 'LF'
+	assert document.text() == 'updated\n'
+	assert document.undo() && document.is_dirty()
+	assert document.text() == 'original\n' && document.line_ending_label() == 'CRLF'
+	assert document.redo() && !document.is_dirty()
+	document.change_line_ending(.windows) or { panic(err) }
+	document.reload() or { panic(err) }
+	assert !document.is_dirty() && document.line_ending_label() == 'LF'
+	assert document.undo() && document.is_dirty()
+	assert document.text() == 'updated\n' && document.line_ending_label() == 'CRLF'
+}
+
+fn test_line_ending_preference_without_line_breaks_and_read_only_guard() {
+	mut document := new_untitled()
+	ending := document.line_ending()
+	other := if ending == .unix { tb.LineEnding.windows } else { tb.LineEnding.unix }
+	document.change_line_ending(other) or { panic(err) }
+	assert document.line_ending() == other && !document.is_dirty()
+	document.read_only = true
+	mut rejected := false
+	document.change_line_ending(ending) or { rejected = true }
+	assert rejected && document.line_ending() == other
 }
 
 fn test_external_modification_and_readonly_errors_preserve_disk_bytes() {

@@ -103,6 +103,7 @@ pub fn (mut d Document) reload() ! {
 		unsafe { bytes.free() }
 		return err
 	}
+	mut transaction := ?tb.Lamport(none)
 	if d.buffer.snapshot_value.visible_text != text {
 		start, old_end, new_end := reload_range(&d.buffer.snapshot_value.visible_text, &text)
 		selection := SelectionState{
@@ -112,10 +113,15 @@ pub fn (mut d Document) reload() ! {
 		replacement := text[start..new_end]
 		edits := [tb.TextEdit{ range: tb.Range[int]{ start: start, end: old_end }, text: replacement }]
 		d.break_undo_group()
-		d.apply_edits(edits, selection)
+		transaction = d.apply_edits(edits, selection)
 		d.break_undo_group()
 	}
-	d.buffer.set_line_ending(ending)
+	if d.line_ending() != d.saved_line_ending {
+		d.record_line_ending_change(ending, transaction)
+	} else {
+		d.buffer.set_line_ending(ending)
+	}
+	d.saved_line_ending = ending
 	d.saved_text = text
 	d.disk_bytes = bytes
 	d.has_bom = bom > 0
@@ -183,6 +189,7 @@ pub fn (mut d Document) save_as(path string) ! {
 	// unchanged, so the UI cannot report a failed save as a clean document.
 	d.path = target
 	d.saved_text = d.text()
+	d.saved_line_ending = d.line_ending()
 	d.disk_bytes = bytes
 	d.has_disk_snapshot = true
 	d.break_undo_group()

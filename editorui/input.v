@@ -115,6 +115,10 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 				return
 			}
 			108 {
+				if shift {
+					editor.open_line_ending_menu()
+					return
+				}
 				cursor := editor.tabs[active].document.position(editor.tabs[active].document.cursor)
 				editor.begin_prompt(.go_to_line, '${cursor.row + 1}:${cursor.column + 1}')
 				return

@@ -89,18 +89,22 @@ pub fn (mut editor Editor) frame() ! {
 		editor.window.draw_text(&number, left + 48 - metrics.width, 50 + f64(row - editor.tabs[active].scroll_row) * editor.line_height, 12, muted)!
 	}
 	editor.window.pop_clip()!
-	editor.window.fill_rect(editorplatform.Rect{ x: 0, y: editor.height - 27, width: editor.width, height: 27 }, panel)!
+	control := editor.line_ending_control()
+	editor.window.fill_rect(editorplatform.Rect{ x: 0, y: control.y, width: editor.width, height: control.height }, panel)!
 	status := if editor.status.len > 0 {
 		editor.status.clone()
 	} else {
-		'UTF-8  ·  ' + editor.tabs[active].document.line_ending_label() + '    Ln ' + (cursor.row + 1).str() +
+		'UTF-8    Ln ' + (cursor.row + 1).str() +
 			', Col ' + (cursor.column + 1).str() + (if editor.tabs[active].document.read_only {
 			'    Read-only'
 		} else {
 			''
 		})
 	}
-	editor.window.draw_text(&status, 16, f64(editor.height) - 21, 12, muted)!
+	editor.window.push_clip(editorplatform.Rect{ x: 0, y: control.y, width: fmax(1, control.x), height: control.height })!
+	editor.window.draw_text(&status, 16, control.y + 6, 12, muted)!
+	editor.window.pop_clip()!
+	editor.draw_line_ending_control(control)!
 	if editor.prompt != .none { editor.draw_prompt()! }
 	editor.window.present()!
 	editor.needs_redraw = false
@@ -134,6 +138,10 @@ fn (mut editor Editor) draw_range(text &string, start int, end int, y f64, color
 }
 
 fn (mut editor Editor) draw_prompt() ! {
+	if editor.prompt == .line_ending {
+		editor.draw_line_ending_menu()!
+		return
+	}
 	if editor.prompt == .file_picker {
 		editor.draw_file_picker()!
 		return

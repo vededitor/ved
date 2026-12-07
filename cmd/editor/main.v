@@ -33,6 +33,7 @@ fn start() ! {
 				'In search prompts, Ctrl+Shift+W toggles Whole Word and Ctrl+Shift+C toggles Match Case.\n' +
 				'Ctrl+Shift+F find in the project.\n' +
 				'Ctrl+L go to line. Open a file at a position with path:line[:column].\n' +
+				'Ctrl+Shift+L changes line endings (LF or CRLF).\n' +
 				'Ctrl+Shift+\\ jumps to the matching bracket.\n' +
 				'Ctrl+Shift+R reloads the current file from disk.\n' +
 				'Ctrl+W close tab, Ctrl+Q quit. Ctrl-Tab and Ctrl-Shift-Tab switch tabs.\n' +
