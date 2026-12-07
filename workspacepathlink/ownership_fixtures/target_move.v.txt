@@ -1,0 +1,8 @@
+module main
+import workspacepathlink as links
+fn consume(target links.OpenTarget){assert target.location.path.len>0}
+fn main(){
+ target:=links.OpenTarget{location:links.PathWithPosition{path:'owned.rs'.to_owned()}}
+ consume(target)
+ println(target.location.path) // expected: use of moved value
+}

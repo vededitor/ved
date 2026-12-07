@@ -1,0 +1,7 @@
+module main
+import workspacepathlink as links
+fn main(){
+ target:=links.OpenTarget{location:links.PathWithPosition{path:'owned.rs'.to_owned()}}
+ borrowed:=target.path()
+ assert borrowed.path==target.location.path
+}

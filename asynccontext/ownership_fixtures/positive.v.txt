@@ -1,0 +1,14 @@
+module main
+import asynccontext
+import sync.arc
+fn main() {
+    entity := arc.new(asynccontext.Entity{id: 7})
+    copy := entity.clone()
+    weak := entity.downgrade()
+    retained := weak.upgrade() or { panic('expired') }
+    assert arc.ptr_eq(&entity, &copy)
+    assert retained.get().id == 7
+    value := asynccontext.NativeValue{text: 'owned'.to_owned()}
+    independent := value.clone()
+    assert value.text == independent.text
+}

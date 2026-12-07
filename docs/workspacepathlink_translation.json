@@ -1,0 +1,135 @@
+{
+  "module": "workspacepathlink",
+  "rank": 618,
+  "source_path": "crates/workspace/src/path_link.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "d26e9386a6ca6f3f4192ee03aed84baf9db924d7",
+  "source_license": "GPL-3.0-or-later",
+  "production_ranges": [
+    [
+      1,
+      557
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "is_file",
+      "rust_owner": "impl OpenTarget",
+      "source_line": 49,
+      "file": "workspacepathlink/path_link.v",
+      "symbols": [
+        "is_file"
+      ]
+    },
+    {
+      "rust": "is_dir",
+      "rust_owner": "impl OpenTarget",
+      "source_line": 56,
+      "file": "workspacepathlink/path_link.v",
+      "symbols": [
+        "is_dir"
+      ]
+    },
+    {
+      "rust": "path",
+      "rust_owner": "impl OpenTarget",
+      "source_line": 63,
+      "file": "workspacepathlink/path_link.v",
+      "symbols": [
+        "path"
+      ]
+    },
+    {
+      "rust": "sanitize_path_text",
+      "rust_owner": "free",
+      "source_line": 79,
+      "file": "workspacepathlink/path_link.v",
+      "symbols": [
+        "sanitize_path_text"
+      ]
+    },
+    {
+      "rust": "first_unbalanced_open_paren",
+      "rust_owner": "free",
+      "source_line": 112,
+      "file": "workspacepathlink/path_link.v",
+      "symbols": [
+        "first_unbalanced_open_paren"
+      ]
+    },
+    {
+      "rust": "resolve_open_target",
+      "rust_owner": "free",
+      "source_line": 138,
+      "file": "workspacepathlink/path_link.v",
+      "symbols": [
+        "resolve_open_target"
+      ]
+    },
+    {
+      "rust": "resolve_open_target_internal",
+      "rust_owner": "free",
+      "source_line": 167,
+      "file": "workspacepathlink/path_link.v",
+      "symbols": [
+        "resolve_open_target_internal"
+      ]
+    },
+    {
+      "rust": "local_paths_to_check",
+      "rust_owner": "free",
+      "source_line": 463,
+      "file": "workspacepathlink/path_link.v",
+      "symbols": [
+        "local_paths_to_check"
+      ]
+    },
+    {
+      "rust": "project_paths_to_check",
+      "rust_owner": "free",
+      "source_line": 523,
+      "file": "workspacepathlink/path_link.v",
+      "symbols": [
+        "project_paths_to_check"
+      ]
+    },
+    {
+      "rust": "normalize_absolute_candidate",
+      "rust_owner": "free",
+      "source_line": 542,
+      "file": "workspacepathlink/path_link.v",
+      "symbols": [
+        "normalize_absolute_candidate"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 25,
+      "text": "/// How a path-like string gets matched against files by [`resolve_open_target`]."
+    },
+    {
+      "source_line": 28,
+      "text": "/// Only exact matches (absolute, `cwd`-relative, or worktree-root-relative), so broken document links resolve to `None`."
+    },
+    {
+      "source_line": 30,
+      "text": "/// Additionally guess terminal-output paths: strip git diff `a/`/`b/` prefixes and scan worktrees for trailing path matches."
+    },
+    {
+      "source_line": 112,
+      "text": "/// Returns the byte offset just past the first unbalanced `(` in `text`, or"
+    },
+    {
+      "source_line": 113,
+      "text": "/// `None` if all parentheses are balanced."
+    },
+    {
+      "source_line": 410,
+      "text": "// An inexact path must not resolve to an unrelated file sharing its trailing components."
+    }
+  ],
+  "ownership": "Owned values move through consuming APIs; shared and weak native owners use sync.arc; read-only projections borrow with explicit lifetimes where exposed. Missing native modules use typed callbacks that report errors rather than inventing successful results.",
+  "ownership_cleanup": "ResolutionTask.run consumes the task and explicitly invokes the upstream drop_owned intrinsic after producing an independent OpenTarget. This preserves Rust await/drop timing where V 572b19c omits automatic cleanup of a consumed receiver borrowed into an option-returning helper. Regression checks prove captured project and worktree strong owners expire after completion.",
+  "native_boundaries": "Workspace and worktree snapshots, filesystem canonicalization/metadata, home-directory lookup, and remote project resolution are typed host callbacks. WorktreeSnapshot.entries must contain the native ordered traversal. ResolutionTask owns the deferred work; attachment to GPUI background and foreground executors remains an external integration boundary."
+}

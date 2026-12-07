@@ -1,0 +1,8 @@
+module main
+import asynccontext
+fn consume(callback asynccontext.Callback) { callback.invoke(asynccontext.NativeInvocation{}) }
+fn main() {
+    callback := asynccontext.Callback{}
+    consume(callback)
+    callback.invoke(asynccontext.NativeInvocation{}) // expected: use of moved value: `callback`
+}

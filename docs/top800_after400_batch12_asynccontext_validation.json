@@ -1,0 +1,125 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 572b19c",
+    "launcher_version": "V 0.5.3 572b19c",
+    "revision": "572b19c8c86a7cdea3bbc14466c45541123ada20",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "572b19c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293",
+    "ownership_executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch12.py": "23979fa4e785673838a7eaca053b7af0e3c3053194e1ad4932d4e6c9991314ee",
+    "scripts/audit_top800_after400_batch12.py": "806b7684c8e0a3fe439d3f2354ad45fd8d1f552e796b154ea47f1f373d02baa0",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/asynccontext_translation.json": "6411cb12373f99329036dddf12958570bb29686c85925f8010efcf87b879fbc2"
+  },
+  "source_audit": {
+    "rank": 698,
+    "module": "asynccontext",
+    "source_path": "crates/gpui/src/app/async_context.rs",
+    "source_blob": "24aeff467b744a04aa5e766745f3d5cfd335c4aa",
+    "production_functions": 51,
+    "production_comment_tokens": 44,
+    "passed": true
+  },
+  "module": {
+    "rank": 698,
+    "module": "asynccontext",
+    "source_path": "crates/gpui/src/app/async_context.rs",
+    "source_blob": "24aeff467b744a04aa5e766745f3d5cfd335c4aa",
+    "production_functions": 51,
+    "production_comment_tokens": 44,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "asynccontext/context_test.v",
+        "behavior_groups": 9,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "asynccontext/ownership_fixtures/callback_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch12/asynccontext/asynccontext_callback_move.v:7:5: error: use of moved value: `callback`; move occurs because `callback` has type `asynccontext.Callback`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "asynccontext/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 9
+  },
+  "fingerprints": {
+    "asynccontext/app.v": "ad4b98765ff821a6e80b661ecb5155e465ca4a218c2b7f711239783f548b27b7",
+    "asynccontext/comments.v": "f8e1d620c1c509fef6e732c84f907210614ae1648f7f896ac718823e8ce9a2de",
+    "asynccontext/context_test.v": "4075d759050a6da5b74580fda29af1de79f6b9acc3704bb40ef13ec222d78312",
+    "asynccontext/ownership_fixtures/callback_move.v.txt": "74055b0f526850044610c867e9914ec35285b5df46158001c1cd56dd6fe35a05",
+    "asynccontext/ownership_fixtures/positive.v.txt": "f8b19d451a02d64669b27eb280f37e33773fa0037e25e289ae798a7d0670271d",
+    "asynccontext/tasks.v": "05c16fd0979340677b9ffc7e21ae0da4c99baabb21de91d9ba6d79897259ebb1",
+    "asynccontext/types.v": "0621da8bc5552041cb9062b110448d57a096376eefe268f236ffc3805e43d09a",
+    "asynccontext/unavailable.v": "59dff1c8c1ed9750b695a41c3d63d5d005c0f706873f93e6c31ca37808b78a80",
+    "asynccontext/window.v": "0ff52d49ef1caea7dca08985cdad9910b004df4066677e05240d3a94b4ab53e6"
+  }
+}

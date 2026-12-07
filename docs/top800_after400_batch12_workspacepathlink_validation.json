@@ -1,0 +1,141 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 572b19c",
+    "launcher_version": "V 0.5.3 572b19c",
+    "revision": "572b19c8c86a7cdea3bbc14466c45541123ada20",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "572b19c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293",
+    "ownership_executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch12.py": "23979fa4e785673838a7eaca053b7af0e3c3053194e1ad4932d4e6c9991314ee",
+    "scripts/audit_top800_after400_batch12.py": "806b7684c8e0a3fe439d3f2354ad45fd8d1f552e796b154ea47f1f373d02baa0",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/workspacepathlink_translation.json": "7f45d2279d32e709188cc08aebe54e3326b46f67da64ab2f59a4552cfbd08a99"
+  },
+  "source_audit": {
+    "rank": 618,
+    "module": "workspacepathlink",
+    "source_path": "crates/workspace/src/path_link.rs",
+    "source_blob": "d26e9386a6ca6f3f4192ee03aed84baf9db924d7",
+    "production_functions": 10,
+    "production_comment_tokens": 6,
+    "passed": true
+  },
+  "module": {
+    "rank": 618,
+    "module": "workspacepathlink",
+    "source_path": "crates/workspace/src/path_link.rs",
+    "source_blob": "d26e9386a6ca6f3f4192ee03aed84baf9db924d7",
+    "production_functions": 10,
+    "production_comment_tokens": 6,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "workspacepathlink/path_link_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "workspacepathlink/ownership_fixtures/target_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch12/workspacepathlink/workspacepathlink_target_move.v:7:10: error: use of moved value: `target.location.path`; move occurs because `target.location.path` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "workspacepathlink/ownership_fixtures/task_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch12/workspacepathlink/workspacepathlink_task_move.v:6:4: error: use of moved value: `task`; move occurs because `task` has type `workspacepathlink.ResolutionTask`, which does not implement `Copy`; value moved into function `workspacepathlink.ResolutionTask.run`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "utilpaths": {
+        "utilpaths/matcher.v": "da5382bece342d9ba4ee6cbc48c6558c9a18d51290457fcf9c76e58c4d18dce2",
+        "utilpaths/path_ops.v": "7f1b6ba2c123311d8fb8d50c926bd80446d604fd0615b33560556e4f21cf8995",
+        "utilpaths/position.v": "fc1d66ea1d3b07ac8404a1b1e6609b9dfb2d6106d9a47f087e0054eb17ac4d68",
+        "utilpaths/serialization.v": "ba0b3fd15859a92604a009e1c43fbe0a872f11ab752d20db2e5ae6560d7b5476",
+        "utilpaths/sorting.v": "3999ef91f94a0a28d16ce92349f3b477600ae7ef002f0a10d284cb15e23922fc",
+        "utilpaths/source_comments.v": "cb1cc079af5628156fa64e5d3220486a67bd26fa5df15ef9839d366efa7d60e5",
+        "utilpaths/traits.v": "f627946ee9ddbc33ea3853ffaf9447cadd91461fde1ee72dfeabb43914bf5124",
+        "utilpaths/types.v": "991cdda46260704c2772ede3df7c1fa7f64ceb285f993496ca4e81c8b59fcade",
+        "utilpaths/urls.v": "fdae3690b5c853e95d7d3e08614aa9c8ef33b9d989c7521bacdeb50d03debdbb",
+        "utilpaths/util_paths_test.v": "a38e70f51ebc75f7e87b2db8c9afc1ea5dc147bca7aa52ae3b37838fe0d3c989"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "workspacepathlink/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "workspacepathlink/ownership_fixtures/ownership_positive.v.txt": "4ca60a930173686d12a9071b570bee4d0ee79bd76cda430161f3634a9dab14ab",
+    "workspacepathlink/ownership_fixtures/target_move.v.txt": "7a5022090e11722863d791a68ed4f7102125fa6506d2564c65e00e3ff6dae86d",
+    "workspacepathlink/ownership_fixtures/task_move.v.txt": "78c6ccf170a9178399329f7b029dac2d7e28742a7a948f701af5e88442f461e4",
+    "workspacepathlink/path_link.v": "14d02f2772c57521f3ee2eada83a15ee75286f56009c653f1be2ca844928dfde",
+    "workspacepathlink/path_link_test.v": "3ea4fa8601320f71b1c8ab513ac06db0a7eee89f52062c813ca4bacd192f99c4",
+    "workspacepathlink/source_comments.v": "7d15eabc1dcb3336d9431164a69eef4281d9957382aee32b775efd08a42e8654"
+  }
+}
