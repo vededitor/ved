@@ -29,8 +29,8 @@ or claim that every Zed/GPUI service has been attached to the desktop target.
 ## Translation coverage
 
 V translations using ownership mode for Zed production code. The
-[committed coverage snapshot](docs/top800_after400_batch8_top800_coverage.json) records
-**537 of 800 ranked Rust sources (67.125%)**,
+[committed coverage snapshot](docs/top800_after400_batch9_top800_coverage.json) records
+**571 of 800 ranked Rust sources (71.375%)**,
 including **399 of the first 400 (99.75%)**,
 **199 of the original first 200**, and **100 of 100 sources in
 ranks 301–400**. Each counted source has accepted primary function mappings,
@@ -160,8 +160,13 @@ explicitly in the module notes.
 See the [source-by-source report](docs/top800_after400_batch9_validation.md),
 [aggregate receipt](docs/top800_after400_batch9_validation.json),
 [completed selection](docs/top800_after400_batch9_selection.json),
-[selection proof](docs/top800_after400_batch9_selection_proof.json) and
+[selection proof](docs/top800_after400_batch9_selection_proof.json),
+[publication proof](docs/top800_after400_batch9_publication.json),
+[coverage snapshot](docs/top800_after400_batch9_top800_coverage.json) and
 [combined example](examples/top800_after400_batch9/main.v).
+Publication verification matches **153 files across 21 module/dependency scopes**
+to the validated source and input fingerprints. The coverage snapshot accepts
+all twenty batch sources and includes other concurrent completed work.
 Ports and reviewed corrections were pushed incrementally to `main`, preserving
 concurrent work.
 

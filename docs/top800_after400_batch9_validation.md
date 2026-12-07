@@ -164,6 +164,28 @@ fresh combined execution described above. It rejects changed or incomplete
 evidence. Source mutations require new matching module gates.
 
 Ports and reviewed corrections were pushed incrementally to `main`, preserving
-concurrent work. The publication proof and top800 coverage snapshot are generated
-against the immutable published source tree and linked from this report after
-that publication check completes.
+concurrent work. The final validated source commit is
+[`82d2fb4c27e29b6a1eed58bed03179be9ac8fe37`](https://github.com/vlang/zed.v/commit/82d2fb4c27e29b6a1eed58bed03179be9ac8fe37).
+The [publication proof](top800_after400_batch9_publication.json) passes against
+that immutable Git tree: **153 files across 21 module/dependency scopes** match
+the validated file sets and SHA-256 values, including source, mapping, selection
+proof and validation inputs.
+
+The [top800 coverage snapshot](top800_after400_batch9_top800_coverage.json) accepts
+all **20 batch sources**. At that source commit the repository records **571/800
+completed sources (71.375%)**, including **399/400** in the unchanged first-400
+range and **199/200** in the original first 200. The total includes accepted
+concurrent work from the other session; this batch contributes exactly twenty.
+
+Incremental main-branch commits for this batch were `c10f721` (reservation),
+`abf8018`, `4a70827`, `790c825`, `71d312d`, `4106226` (reviewed native cleanup),
+and `82d2fb4` (completed source set and collective evidence). Publication-proof
+and coverage documentation is added after that validated source commit.
+
+To check the committed source identity without rerunning native integration:
+
+```sh
+python3 scripts/verify_top800_after400_batch9_publication.py \
+  --revision 82d2fb4c27e29b6a1eed58bed03179be9ac8fe37 \
+  --output build/top800_after400_batch9_publication_check.json
+```
