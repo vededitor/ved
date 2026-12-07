@@ -456,6 +456,14 @@ xdotool key --clearmodifiers Return ctrl+a ctrl+c
 wait_for_clipboard $'alpha beta\nzulu\nsecond'
 xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
 wait_for_clipboard $'zulu\nalpha beta\nsecond'
+xdotool key --clearmodifiers ctrl+End Return
+xdotool type --clearmodifiers --delay 15 'alpha beta'
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Remove Duplicate Lines'
+xdotool key --clearmodifiers Return ctrl+a ctrl+c
+wait_for_clipboard $'zulu\nalpha beta\nsecond'
+xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
+wait_for_clipboard $'zulu\nalpha beta\nsecond\nalpha beta'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

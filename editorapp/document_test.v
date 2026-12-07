@@ -732,6 +732,44 @@ fn test_sort_whole_file_clamps_the_caret_without_adding_a_final_newline() {
 	assert terminated.text() == 'A\nzebra\n' && terminated.cursor == terminated.len()
 }
 
+fn test_remove_duplicate_lines_preserves_selection_order_and_crlf() {
+	original := 'head\r\néclair\r\n\r\néclair\r\nAlpha\r\nalpha\r\n\r\nAlpha\r\néclair\r\n'
+	mut document := new_document(original.clone()) or { panic(err) }
+	anchor := document.line_start(8)
+	cursor := document.offset_at(1, 1)
+	document.select_range(anchor, cursor)
+	document.remove_duplicate_lines() or { panic(err) }
+	expected := 'head\r\néclair\r\n\r\nAlpha\r\nalpha\r\néclair\r\n'
+	assert document.buffer.snapshot_value.text_with_line_endings() == expected
+	assert document.selected_text() == 'éclair\n\nAlpha\nalpha\n'
+	assert document.anchor == document.line_start(5) && document.cursor == document.line_start(1)
+
+	revision := document.revision()
+	document.remove_duplicate_lines() or { panic(err) }
+	assert document.revision() == revision
+	assert document.undo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == original
+	assert document.anchor == anchor && document.cursor == cursor
+	assert document.redo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == expected
+	assert document.anchor == document.line_start(5) && document.cursor == document.line_start(1)
+}
+
+fn test_remove_duplicate_lines_preserves_the_caret_and_final_line() {
+	mut document := new_document('βeta\nA\nβeta') or { panic(err) }
+	document.set_cursor(document.offset_at(2, 2), false)
+	document.remove_duplicate_lines() or { panic(err) }
+	assert document.text() == 'βeta\nA' && !document.has_selection()
+	assert document.position(document.cursor) == Position{ row: 0, column: 2 }
+	assert document.undo()
+	assert document.position(document.cursor) == Position{ row: 2, column: 2 }
+
+	mut terminated := new_document('a\nb\na\n') or { panic(err) }
+	terminated.set_cursor(terminated.len(), false)
+	terminated.remove_duplicate_lines() or { panic(err) }
+	assert terminated.text() == 'a\nb\n' && terminated.cursor == terminated.len()
+}
+
 fn test_indentation_level_follows_existing_prefixes() {
 	mut document := new_document('head\n  child\n \t  mixed\nlast') or { panic(err) }
 	document.select_range(0, document.line_start(2))

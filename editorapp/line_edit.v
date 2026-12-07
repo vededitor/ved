@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module editorapp
 
+import strings
 import textbuffer as tb
 
 struct LineRows implements Copy {
@@ -110,9 +111,13 @@ fn (d &Document) last_content_row() int {
 	return if row > 0 && d.line_start(row) == d.len() { row - 1 } else { row }
 }
 
+fn (d &Document) selected_or_all_rows() LineRows {
+	return if d.has_selection() { d.selected_rows() } else { LineRows{ last: d.last_content_row() } }
+}
+
 pub fn (mut d Document) sort_lines() ! {
 	if d.read_only { return error('The document is read-only.') }
-	rows := if d.has_selection() { d.selected_rows() } else { LineRows{ last: d.last_content_row() } }
+	rows := d.selected_or_all_rows()
 	if rows.first >= rows.last { return }
 	start := d.line_start(rows.first)
 	end := d.line_end(rows.last)
@@ -121,32 +126,16 @@ pub fn (mut d Document) sort_lines() ! {
 	mut lines := original.split('\n')
 	defer { drop_owned(lines) }
 	lines.sort()
-	sorted := lines.join('\n')
-	if sorted == original {
-		drop_owned(sorted)
-		return
-	}
-	selection := d.selection_after_sort(rows, &lines)
-	d.apply_separate_edits([tb.TextEdit{
-		range: tb.Range[int]{ start: start, end: end }
-		text: sorted
-	}], selection)
+	cursor := d.cursor_after_sort(rows, &lines)
+	d.replace_line_block(rows, lines.join('\n'), cursor)
 }
 
-fn (d &Document) selection_after_sort(rows LineRows, lines &[]string) SelectionState {
-	start := d.line_start(rows.first)
-	if d.has_selection() {
-		end := d.line_start(rows.last + 1)
-		return if d.cursor < d.anchor {
-			SelectionState{ anchor: end, cursor: start }
-		} else {
-			SelectionState{ anchor: start, cursor: end }
-		}
-	}
+fn (d &Document) cursor_after_sort(rows LineRows, lines &[]string) int {
+	if d.has_selection() { return d.cursor }
 	position := d.position(d.cursor)
-	if position.row > rows.last { return SelectionState{ anchor: d.anchor, cursor: d.cursor } }
+	if position.row > rows.last { return d.cursor }
 	row := position.row - rows.first
-	mut cursor := start
+	mut cursor := d.line_start(rows.first)
 	for previous in 0 .. row {
 		cursor += lines[previous].len + 1
 	}
@@ -157,8 +146,60 @@ fn (d &Document) selection_after_sort(rows LineRows, lines &[]string) SelectionS
 		if column >= line.len { break }
 		column = next_scalar(&line, column)
 	}
-	cursor += column
-	return SelectionState{ anchor: cursor, cursor: cursor }
+	return cursor + column
+}
+
+pub fn (mut d Document) remove_duplicate_lines() ! {
+	if d.read_only { return error('The document is read-only.') }
+	rows := d.selected_or_all_rows()
+	if rows.first >= rows.last { return }
+	start := d.line_start(rows.first)
+	end := d.line_end(rows.last)
+	caret_row := d.position(d.cursor).row
+	mut cursor := d.cursor
+	mut offsets := map[string]int{}
+	defer { drop_owned(offsets) }
+	mut unique := strings.new_builder(end - start)
+	defer { drop_owned(unique) }
+	for row in rows.first .. rows.last + 1 {
+		line := d.line(row)
+		defer { drop_owned(line) }
+		offset := offsets[line] or {
+			if offsets.len > 0 { unique.write_u8(`\n`) }
+			first_offset := unique.len
+			unique.write_string(line)
+			offsets[line] = first_offset
+			first_offset
+		}
+		if row == caret_row {
+			cursor = start + offset + d.cursor - d.line_start(row)
+		}
+	}
+	if caret_row > rows.last {
+		cursor += unique.len - (end - start)
+	}
+	d.replace_line_block(rows, unique.str(), cursor)
+}
+
+fn (mut d Document) replace_line_block(rows LineRows, text string, cursor int) {
+	start := d.line_start(rows.first)
+	end := d.line_end(rows.last)
+	if d.buffer.snapshot_value.visible_text[start..end] == text {
+		drop_owned(text)
+		return
+	}
+	selection_end := d.line_start(rows.last + 1) + text.len - (end - start)
+	selection := if d.cursor < d.anchor {
+		SelectionState{ anchor: selection_end, cursor: start }
+	} else if d.cursor > d.anchor {
+		SelectionState{ anchor: start, cursor: selection_end }
+	} else {
+		SelectionState{ anchor: cursor, cursor: cursor }
+	}
+	d.apply_separate_edits([tb.TextEdit{
+		range: tb.Range[int]{ start: start, end: end }
+		text: text
+	}], selection)
 }
 
 pub fn (mut d Document) duplicate_lines(down bool) ! {

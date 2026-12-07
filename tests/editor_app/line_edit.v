@@ -35,7 +35,15 @@ fn check_line_edit_keys() ! {
 	assert editor.prompt == .none && editor.document().text() == 'café\nfirst\nlast'
 	send(mut editor, `z`, platform.mod_control, '')
 	assert editor.document().text() == 'first\ncafé\nlast'
-	println('editor integration: move, duplicate, join, delete, and sort line operations, caret tracking, and undo passed')
+	send(mut editor, platform.key_end, platform.mod_control, '')
+	send(mut editor, 0, 0, '\nfirst')
+	open_command_palette(mut editor, 'remove duplicate lines')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'first\ncafé\nlast'
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 0, column: 5 }
+	send(mut editor, `z`, platform.mod_control, '')
+	assert editor.document().text() == 'first\ncafé\nlast\nfirst'
+	println('editor integration: line editing commands, duplicate removal, caret tracking, and undo passed')
 }
 
 fn check_select_line() ! {
