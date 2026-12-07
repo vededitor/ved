@@ -1,0 +1,224 @@
+{
+  "module": "vimincrement",
+  "rank": 443,
+  "source_path": "crates/vim/src/normal/increment.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "63b16c90967157cdc9be5e53b097ffffeb0c0c6c",
+  "production_ranges": [
+    [
+      1,
+      420
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "register",
+      "rust_owner": "free",
+      "source_line": 30,
+      "file": "vimincrement/increment.v",
+      "symbols": [
+        "register"
+      ]
+    },
+    {
+      "rust": "increment",
+      "rust_owner": "impl Vim",
+      "source_line": 48,
+      "file": "vimincrement/increment.v",
+      "symbols": [
+        "Vim.increment"
+      ]
+    },
+    {
+      "rust": "increment_decimal_string",
+      "rust_owner": "free",
+      "source_line": 125,
+      "file": "vimincrement/increment.v",
+      "symbols": [
+        "increment_decimal_string"
+      ]
+    },
+    {
+      "rust": "increment_hex_string",
+      "rust_owner": "free",
+      "source_line": 162,
+      "file": "vimincrement/increment.v",
+      "symbols": [
+        "increment_hex_string"
+      ]
+    },
+    {
+      "rust": "should_use_lowercase",
+      "rust_owner": "free",
+      "source_line": 175,
+      "file": "vimincrement/increment.v",
+      "symbols": [
+        "should_use_lowercase"
+      ]
+    },
+    {
+      "rust": "increment_binary_string",
+      "rust_owner": "free",
+      "source_line": 188,
+      "file": "vimincrement/increment.v",
+      "symbols": [
+        "increment_binary_string"
+      ]
+    },
+    {
+      "rust": "find_target",
+      "rust_owner": "free",
+      "source_line": 197,
+      "file": "vimincrement/increment.v",
+      "symbols": [
+        "find_target"
+      ]
+    },
+    {
+      "rust": "is_numeric_string",
+      "rust_owner": "free",
+      "source_line": 367,
+      "file": "vimincrement/increment.v",
+      "symbols": [
+        "is_numeric_string"
+      ]
+    },
+    {
+      "rust": "is_toggle_word",
+      "rust_owner": "free",
+      "source_line": 383,
+      "file": "vimincrement/increment.v",
+      "symbols": [
+        "is_toggle_word"
+      ]
+    },
+    {
+      "rust": "increment_toggle_string",
+      "rust_owner": "free",
+      "source_line": 390,
+      "file": "vimincrement/increment.v",
+      "symbols": [
+        "increment_toggle_string"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 12,
+      "text": "/// Increments the number under the cursor or toggles boolean values."
+    },
+    {
+      "source_line": 21,
+      "text": "/// Decrements the number under the cursor or toggles boolean values."
+    },
+    {
+      "source_line": 217,
+      "text": "// Backward scan to find the start of the number, but stop at start_offset."
+    },
+    {
+      "source_line": 218,
+      "text": "// We track `offset` as the start position of the current character. Initialize"
+    },
+    {
+      "source_line": 219,
+      "text": "// to `next_offset` and decrement at the start of each iteration so that `offset`"
+    },
+    {
+      "source_line": 220,
+      "text": "// always lands on a valid character boundary (not in the middle of a multibyte char)."
+    },
+    {
+      "source_line": 225,
+      "text": "// Search boundaries"
+    },
+    {
+      "source_line": 230,
+      "text": "// vim's ctrl-a/ctrl-x operate on the number at or after the cursor and"
+    },
+    {
+      "source_line": 231,
+      "text": "// do not require it to be whitespace-separated. Stop the backward scan"
+    },
+    {
+      "source_line": 232,
+      "text": "// at a '-' so we keep the number the cursor is on (e.g. `05` in"
+    },
+    {
+      "source_line": 233,
+      "text": "// `2025-05-10`) instead of scanning past the '-' to an earlier number on"
+    },
+    {
+      "source_line": 234,
+      "text": "// the line. vim folds a leading '-' into the number, making it negative."
+    },
+    {
+      "source_line": 239,
+      "text": "// Avoid the influence of hexadecimal letters"
+    },
+    {
+      "source_line": 246,
+      "text": "// Used to determine if the initial character is a number."
+    },
+    {
+      "source_line": 257,
+      "text": "// The backward scan breaks on whitespace, including newlines. Without this"
+    },
+    {
+      "source_line": 258,
+      "text": "// skip, the forward scan would start on the newline and immediately break"
+    },
+    {
+      "source_line": 259,
+      "text": "// (since it also breaks on newlines), finding nothing on the current line."
+    },
+    {
+      "source_line": 276,
+      "text": "// stop at end of selection"
+    },
+    {
+      "source_line": 296,
+      "text": "// vim treats '.' as a separator, not a decimal point: ctrl-a/ctrl-x"
+    },
+    {
+      "source_line": 297,
+      "text": "// act on the whole digit run, not a float. So when the cursor is on"
+    },
+    {
+      "source_line": 298,
+      "text": "// the current number, terminate the match at the dot regardless of"
+    },
+    {
+      "source_line": 299,
+      "text": "// what follows it, so `\u02c71. item` and version strings like `0.8\u02c71.46`"
+    },
+    {
+      "source_line": 300,
+      "text": "// (-> `0.82.46`) both increment the number under the cursor. When the"
+    },
+    {
+      "source_line": 301,
+      "text": "// cursor is past the number (`111.\u02c7.2`), `on_number` is false and we"
+    },
+    {
+      "source_line": 302,
+      "text": "// still reset so the forward scan finds the number after the dots."
+    },
+    {
+      "source_line": 334,
+      "text": "// End of matching"
+    },
+    {
+      "source_line": 340,
+      "text": "// To match the next word"
+    },
+    {
+      "source_line": 407,
+      "text": "// Upper case"
+    },
+    {
+      "source_line": 410,
+      "text": "// Title case"
+    }
+  ],
+  "status": "translated"
+}

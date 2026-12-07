@@ -1,0 +1,8 @@
+module main
+import vimincrement
+fn consume(s vimincrement.Snapshot) int { return s.text.len }
+fn main() {
+	s := vimincrement.Snapshot{text:'001'.to_owned()}
+	assert consume(s)==3
+	println(s.text) // expected: use of moved value
+}

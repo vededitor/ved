@@ -1,0 +1,115 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 f0140dc",
+    "launcher_version": "V 0.5.3 f0140dc",
+    "revision": "f0140dc66b0050276277e580f5a06c3cc7e2b730",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "f0140dc",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60",
+    "ownership_executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch9.py": "a6c200756d8920b8e1b928f91a6187933da4986d5d81e6f783876c00662f5614",
+    "scripts/audit_top800_after400_batch9.py": "5b144c80a065b623b752f170ad076ed495547f7311bbbb9580b779ddfc166669",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/vimincrement_translation.json": "5e9ae4fc7f559b93ba6d8a2ee00713e3dc417aa673ed0830bdc598ac5085a413"
+  },
+  "source_audit": {
+    "rank": 443,
+    "module": "vimincrement",
+    "source_path": "crates/vim/src/normal/increment.rs",
+    "source_blob": "63b16c90967157cdc9be5e53b097ffffeb0c0c6c",
+    "production_functions": 10,
+    "production_comment_tokens": 29,
+    "passed": true
+  },
+  "module": {
+    "rank": 443,
+    "module": "vimincrement",
+    "source_path": "crates/vim/src/normal/increment.rs",
+    "source_blob": "63b16c90967157cdc9be5e53b097ffffeb0c0c6c",
+    "production_functions": 10,
+    "production_comment_tokens": 29,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "vimincrement/increment_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "vimincrement/ownership_fixtures/moved_snapshot.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch9/vimincrement/vimincrement_moved_snapshot.v:7:10: error: use of moved value: `s.text`; move occurs because `s.text` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "vimincrement/ownership_fixtures/positive_borrow.v.txt",
+        "passed": true
+      }
+    ],
+    "behavior_groups": 4
+  },
+  "fingerprints": {
+    "vimincrement/increment.v": "10d709f2bd1f0989e43d1fa734f07ff452c550c89569d3066a1b201d65502830",
+    "vimincrement/increment_test.v": "abf8b02fc7fe6ad78e5d15671bd9a14f5fd6dbeca1dd1c8e2bb7fb65c6a2f105",
+    "vimincrement/ownership_fixtures/moved_snapshot.v.txt": "f0e81108355645ce9ce7971b9a91a5f8fd0e722e3ffef98d80e14142f629893b",
+    "vimincrement/ownership_fixtures/positive_borrow.v.txt": "0ddd42ca5fa9a7fff4abd4ee48a34d6a664b16f6fdc88787b9b585cf2882d5ba",
+    "vimincrement/source_comments.v": "6aa06b873cbf4ae482ff865ff91250741b174912f948c34f8a34c1657931cbee"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 f0140dc",
+    "launcher_version": "V 0.5.3 f0140dc",
+    "revision": "f0140dc66b0050276277e580f5a06c3cc7e2b730",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "f0140dc",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60",
+    "ownership_executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch9.py": "a6c200756d8920b8e1b928f91a6187933da4986d5d81e6f783876c00662f5614",
+    "scripts/audit_top800_after400_batch9.py": "5b144c80a065b623b752f170ad076ed495547f7311bbbb9580b779ddfc166669",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/gpuianimationexample_translation.json": "b1ae4ab78ea00e2ba7f712983aebcc7e3181d219382a6b5e2ab1dae2d1b410c3"
+  },
+  "source_audit": {
+    "rank": 672,
+    "module": "gpuianimationexample",
+    "source_path": "crates/gpui/examples/animation.rs",
+    "source_blob": "e055b7da4755334fba1ec0891d5a691dbbafc192",
+    "production_functions": 6,
+    "production_comment_tokens": 0,
+    "passed": true
+  },
+  "module": {
+    "rank": 672,
+    "module": "gpuianimationexample",
+    "source_path": "crates/gpui/examples/animation.rs",
+    "source_blob": "e055b7da4755334fba1ec0891d5a691dbbafc192",
+    "production_functions": 6,
+    "production_comment_tokens": 0,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "gpuianimationexample/animation_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "gpuianimationexample/ownership_fixtures/render_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch9/gpuianimationexample/gpuianimationexample_render_move.v:8:10: error: use of moved value: `first`; move occurs because `first` has type `gpuianimationexample.Element`, which does not implement `Copy`; value moved to `second`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "gpuianimationexample/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true
+      }
+    ],
+    "behavior_groups": 4
+  },
+  "fingerprints": {
+    "gpuianimationexample/animation.v": "74227291f91f9adb53aa8280691ec6fe35f3b75846e7fd5a92ee979027c7d278",
+    "gpuianimationexample/animation_test.v": "02085ff0872036c5d6559ac31ba06e5aa396f83610f16a4f6f1a2544bf9f80bc",
+    "gpuianimationexample/ownership_fixtures/ownership_positive.v.txt": "431d6c1d110f352823e5728b06bd25529dc574429c09ad28075d5bf40a87c20a",
+    "gpuianimationexample/ownership_fixtures/render_move.v.txt": "df6420440920996dd795e506bbff79c52cc53e512114be35c6f251ee0b3f338a"
+  }
+}

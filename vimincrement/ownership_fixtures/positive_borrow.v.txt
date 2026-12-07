@@ -1,0 +1,11 @@
+module main
+import vimincrement
+fn main() {
+	s := vimincrement.Snapshot{text:'α 001'.to_owned()}
+	p := vimincrement.Point{row:0,column:4}
+	target := vimincrement.find_target(&s,p,p,false) or { panic('missing') }
+	assert target.text == '001'
+	assert s.text == 'α 001'
+	assert vimincrement.increment_decimal_string(&target.text,1)=='002'
+	assert target.text == '001'
+}

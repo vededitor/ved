@@ -1,0 +1,9 @@
+import gpuianimationexample
+
+fn main() {
+	view := gpuianimationexample.AnimationExample{}
+	first := view.render()
+	second := first.clone()
+	assert first.children.len == second.children.len
+	assert view.spring_damping == 14
+}
