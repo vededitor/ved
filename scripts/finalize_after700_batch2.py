@@ -20,6 +20,10 @@ ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE = 'examples/after700_batch2/main.v'
 SELECTION = 'docs/after700_batch2_selection.json'
 SELECTION_PROOF = 'docs/after700_batch2_selection_proof.json'
+OVERVIEW = 'docs/after700_batch2.md'
+CLEANUP_SCRIPT = 'scripts/validate_after700_batch2_cleanup.py'
+CLEANUP_REVIEW = 'docs/after700_batch2_source_cleanup_review.json'
+IOS_CLEANUP_REVIEW = 'docs/after700_batch2_iosplatform_state_cleanup_review.json'
 BASE_INPUTS = ['scripts/validate_after700_batch2.py',
                'scripts/audit_after700_batch2.py',
                'scripts/source_inventory.py', 'top800.txt']
@@ -53,6 +57,32 @@ def local_dependencies(module):
                 if (ROOT / candidate).is_dir():
                     pending.append(candidate)
     return sorted(found - {module})
+
+
+def verify_heap_receipt(module, compiler_hash, revision, module_files):
+    """Bind the completed focused allocation checks to the final source bytes."""
+    receipt_path = f'docs/after700_batch2_{module}_heap_validation.json'
+    receipt = json.loads(project_path(receipt_path).read_text())
+    assert receipt['status'] == 'passed' and receipt['module'] == module
+    assert receipt['execution_model'] == 'fresh_execution'
+    assert receipt['compiler_unmodified'] is True
+    assert receipt['compiler_revision'] == revision
+    assert receipt['compiler_executable_sha256'] == compiler_hash
+    assert receipt['flags'] == [*FLAGS, '-keepc', '-d', 'track_heap']
+    assert receipt['validation_script_sha256'] == digest(project_path(CLEANUP_SCRIPT))
+    expected_sources = dict(module_files)
+    for name in [f'docs/{module}.md', f'docs/{module}_translation.json']:
+        expected_sources[name] = digest(project_path(name))
+    assert receipt['source_fingerprints'] == expected_sources, (module, 'stale allocation checks')
+    assert [test['label'] for test in receipt['tests']] == [
+        'normal_compile', 'normal_run', 'sanitized_compile', 'sanitized_run']
+    assert all(test['status'] == 'passed' and test['exit_code'] == 0
+               for test in receipt['tests'])
+    return receipt_path, dict(module=module, file=receipt_path,
+        sha256=digest(project_path(receipt_path)),
+        execution_model='verified_completed_focused_allocation_checks',
+        result=receipt['heap_release_checks'],
+        limitation='Only the measured scopes are covered; this is not a whole-program leak check.')
 
 
 def main():
@@ -103,14 +133,21 @@ def main():
     report = dict(status='in_progress',
                   execution_model='verified_completed_module_gates_and_fresh_combined_execution',
                   source_revision=source_audit['source_revision'], selection_identity=identity,
+                  scope=dict(status=selection['status'],
+                      requested_sources=selection['requested_source_count'],
+                      completed_sources=selection['completed_source_count'],
+                      pending_sources=selection['requested_source_count'] - selection['completed_source_count'],
+                      note=selection['selection_note']),
                   selection_eligibility=dict(status='passed', file=SELECTION_PROOF,
                       baseline=selection_proof['inspected_repository'],
                       checked_file_counts=selection_proof['checked_file_counts']),
                   source_audit=source_audit, flags=FLAGS, normalized_environment=normalized,
                   sanitizers=dict(enabled=True, leak_detection=False), modules=[],
-                  module_receipts=[], fingerprints={}, validation_input_fingerprints={})
+                  module_receipts=[], focused_allocation_checks=[],
+                  fingerprints={}, validation_input_fingerprints={})
     scope_files = {}
-    inputs = [*BASE_INPUTS, SELECTION, SELECTION_PROOF, EXAMPLE, 'v.mod',
+    inputs = [*BASE_INPUTS, SELECTION, SELECTION_PROOF, EXAMPLE, OVERVIEW, 'v.mod',
+              CLEANUP_SCRIPT, CLEANUP_REVIEW, IOS_CLEANUP_REVIEW,
               'scripts/verify_after700_batch2_selection.py',
               'scripts/audit_top400_coverage.py',
               'scripts/record_after700_batch2.py',
@@ -147,6 +184,10 @@ def main():
         actual = fingerprints(module)
         assert actual == receipt['fingerprints'], (module, 'changed module file set or bytes')
         scope_files[module] = actual
+        if project_path(f'{module}/cleanup_test.v').is_file():
+            heap_path, heap_summary = verify_heap_receipt(module, compiler_hash, revision, actual)
+            inputs.append(heap_path)
+            report['focused_allocation_checks'].append(heap_summary)
         row = receipt['module']
         assert row['module'] == module and row['production_compile'] == 'passed'
         assert row['test_flags'] == FLAGS
@@ -175,6 +216,36 @@ def main():
                                                sha256=digest(project_path(receipt_path))))
     for files in scope_files.values():
         report['fingerprints'].update(files)
+    cleanup_review = json.loads(project_path(CLEANUP_REVIEW).read_text())
+    assert cleanup_review['status'] == 'passed' and cleanup_review['compiler_revision'] == revision
+    assert set(cleanup_review['modules']) == {'editorrenderbench', 'maplookuplint'}
+    assert all(check['status'] == 'passed'
+               for module in cleanup_review['modules'].values()
+               for check in module['checks'].values())
+    report['recorded_generated_c_cleanup_review'] = dict(file=CLEANUP_REVIEW,
+        sha256=digest(project_path(CLEANUP_REVIEW)),
+        execution_model='recorded_review_of_generated_cleanup',
+        modules=sorted(cleanup_review['modules']))
+    ios_review = json.loads(project_path(IOS_CLEANUP_REVIEW).read_text())
+    assert ios_review['status'] == 'passed' and ios_review['module'] == 'iosplatform'
+    assert ios_review['compiler_revision'] == revision and ios_review['compiler_unmodified'] is True
+    assert ios_review['compiler_executable_sha256'] == compiler_hash
+    ios_sources = dict(scope_files['iosplatform'])
+    for name in ['docs/iosplatform.md', 'docs/iosplatform_translation.json']:
+        ios_sources[name] = digest(project_path(name))
+    assert ios_review['source_fingerprints'] == ios_sources
+    assert ios_review['heap_receipt_sha256'] == digest(project_path(
+        'docs/after700_batch2_iosplatform_heap_validation.json'))
+    assert ios_review['shared_state_wrappers_remaining'] == 0
+    mutex_checks = [check for check in ios_review['checks'] if 'mutex_destroyed' in check]
+    assert len(mutex_checks) == 3
+    assert all(check['mutex_destroyed'] and check['aligned_allocation_freed']
+               for check in mutex_checks)
+    report['ios_state_cleanup_review'] = dict(file=IOS_CLEANUP_REVIEW,
+        sha256=digest(project_path(IOS_CLEANUP_REVIEW)),
+        execution_model='recorded_review_of_generated_cleanup',
+        heap_scope_count=ios_review['heap_scope_count'],
+        native_mutex_tracking_limit=ios_review['native_mutex_tracking_limit'])
     input_hashes = {path: digest(project_path(path)) for path in sorted(set(inputs))}
     report['validation_input_fingerprints'] = input_hashes
 

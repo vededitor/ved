@@ -24,6 +24,10 @@ def verify(revision):
         for flag in ['-ownership', '-gc', 'none', '-W', '-no-skip-unused']:
             assert flag in report['flags']
         assert selection['completed_source_count'] == len(selection['modules']) == selection['selected_source_count']
+        assert report['scope']['requested_sources'] == selection['requested_source_count']
+        assert report['scope']['completed_sources'] == selection['completed_source_count']
+        assert report['scope']['pending_sources'] == selection['requested_source_count'] - selection['completed_source_count']
+        assert report['scope']['status'] == selection['status']
         assert selection['skipped_ranks'] == [1, 700]
         assert selection['minimum_rank'] == 701 and selection['maximum_rank'] == 800
         assert all(701 <= row['rank'] <= 800 for row in selection['modules'])
@@ -62,6 +66,18 @@ def verify(revision):
         for path, digest in report['validation_input_fingerprints'].items():
             assert path not in hashes or hashes[path] == digest
             hashes[path] = digest
+        expected_heap_modules = {row['module'] for row in report['modules']
+                                 if row['module'] + '/cleanup_test.v' in hashes}
+        assert {row['module'] for row in report['focused_allocation_checks']} == expected_heap_modules
+        for row in report['focused_allocation_checks']:
+            assert hashes[row['file']] == row['sha256']
+            heap = snapshot.json(row['file'])
+            assert heap['status'] == 'passed' and heap['module'] == row['module']
+            assert heap['compiler_revision'] == report['compiler']['revision']
+            assert heap['compiler_executable_sha256'] == report['compiler']['executable_sha256']
+            assert heap['compiler_unmodified'] is True
+            assert heap['validation_script_sha256'] == hashes['scripts/validate_after700_batch2_cleanup.py']
+            assert all(hashes[path] == value for path, value in heap['source_fingerprints'].items())
         for path, expected in hashes.items():
             actual = hashlib.sha256(snapshot.read(path)).hexdigest()
             assert actual == expected, (path, 'published blob differs from validated bytes')
