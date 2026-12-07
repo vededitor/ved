@@ -1,0 +1,115 @@
+{
+  "status": "passed",
+  "module": "multibuffertransaction",
+  "compiler_revision": "a941386592e1b408545ec158177e374dc485da0e",
+  "compiler_executable_sha256": "5c8ba3966ebccb6402caf608819677ef11772aff6188201330b9da1441bf10ce",
+  "compiler_unmodified": true,
+  "execution_model": "fresh_execution",
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused",
+    "-keepc",
+    "-d",
+    "track_heap"
+  ],
+  "source_fingerprints": {
+    "multibuffertransaction/cleanup_test.v": "e62f57cb622d93a81e8b073fc6761ebbb85a03eb3e9a3572a6fb72a388ea9b56",
+    "multibuffertransaction/history.v": "96bcb13c19c733c88b3b140272f3363828a0e4cd6736c524328f089cc6f46262",
+    "multibuffertransaction/multibuffer.v": "99b865be1bb89e288d67f9f3463e19e8ec137c59d4492d84bc84c4965904259a",
+    "multibuffertransaction/ownership_checks/heap_checks.h": "473581e5f77176d23e2bbc84c6ed9c1ace6759c60dc9c483cc62bb1e02f8774e",
+    "multibuffertransaction/ownership_checks/native_release.h": "5a721452427167b3e878c6d2c77b4861e1cb3c596e6478372d9c8848ed703d2f",
+    "multibuffertransaction/ownership_fixtures/input_move.v.txt": "c4cd2cbbb4bb2b065f3c192db0af8f4a11308dd459c0c347ed8b780119f36d0d",
+    "multibuffertransaction/ownership_fixtures/native_admission.v.txt": "b93667255546287e43bc5516fe53763cfcefe41d49087ee5d9493ddd755d24e6",
+    "multibuffertransaction/ownership_fixtures/positive.v.txt": "a59c652bd3e896af28d5e234dbc7bcea152599d23dc43ea1f3c7fc381f3bfad6",
+    "multibuffertransaction/ownership_fixtures/resource_escape.v.txt": "611466c4ef52069d585225d4c69f8ccfffd2054ea2ecc08b34f581f89e8e3b4b",
+    "multibuffertransaction/ownership_fixtures/set_move.v.txt": "8942771218e7af2683a5e42513bb6e3a220f724300244761ba917ef670a202df",
+    "multibuffertransaction/types.v": "c39ff3b65dfdf44fc6d0d92c3c566cb87d354c8cd18834032993d72e56f335ad",
+    "docs/multibuffertransaction_translation.json": "1c4da9c3baffaefaa6fe22d0068a4c960b6092ecff526795017edc789242d639",
+    "docs/multibuffertransaction.md": "4d35cbc41a647be48af35feceead192c224c1a18d55f5a722141972f94815b1b"
+  },
+  "tests": [
+    {
+      "label": "normal_compile",
+      "command": [
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/toolchain/v/v3_ownership",
+        "-ownership",
+        "-nocache",
+        "-b",
+        "c",
+        "-cc",
+        "gcc",
+        "-gc",
+        "none",
+        "-no-parallel",
+        "-W",
+        "-no-skip-unused",
+        "-keepc",
+        "-d",
+        "track_heap",
+        "-o",
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/cleanup_validation/multibuffertransaction/normal",
+        "/workspace/scratch/3f9fadb88f2d/zed-v/multibuffertransaction/cleanup_test.v"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "label": "normal_run",
+      "command": [
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/cleanup_validation/multibuffertransaction/normal"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "label": "sanitized_compile",
+      "command": [
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/toolchain/v/v3_ownership",
+        "-ownership",
+        "-nocache",
+        "-b",
+        "c",
+        "-cc",
+        "gcc",
+        "-gc",
+        "none",
+        "-no-parallel",
+        "-W",
+        "-no-skip-unused",
+        "-keepc",
+        "-d",
+        "track_heap",
+        "-cflags",
+        "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "-ldflags",
+        "-fsanitize=address,undefined",
+        "-o",
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/cleanup_validation/multibuffertransaction/sanitized",
+        "/workspace/scratch/3f9fadb88f2d/zed-v/multibuffertransaction/cleanup_test.v"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "label": "sanitized_run",
+      "command": [
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/cleanup_validation/multibuffertransaction/sanitized"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    }
+  ],
+  "validation_script_sha256": "bc5fd2e6908bf0c5c39b5b30a7589490a4e1a965ed35146338e4d52e810d0647",
+  "heap_release_checks": "every measured scope performed allocations and returned to zero live tracked allocations",
+  "sanitizers": "ASan/UBSan passed; LSAN disabled, explicit per-scope release tracking enabled",
+  "elapsed_seconds": 15.35
+}

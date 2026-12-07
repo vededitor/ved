@@ -1,0 +1,20 @@
+module main
+import multibuffertransaction as m
+fn main() {
+ mut history := m.default_history()
+ id := history.start_transaction(m.Instant{1}) or { panic('start') }
+ mut entries := m.transaction_set()
+ entries.insert(7, m.TransactionId{11, 0})
+ assert history.end_transaction(m.Instant{10}, entries)
+ independent := history.transaction(id) or { panic('snapshot') }
+ removed := history.forget(id) or { panic('forget') }
+ assert history.undo_count() == 0 && independent.id == removed.id
+ owner := m.placeholder_resource(7)
+ { borrowed := owner.payload(); assert borrowed.identity() == 7 }
+ retained := owner.clone()
+ weak := owner.downgrade()
+ drop_owned(owner)
+ assert retained.id() == 7
+ drop_owned(retained)
+ assert weak.upgrade() == none
+}

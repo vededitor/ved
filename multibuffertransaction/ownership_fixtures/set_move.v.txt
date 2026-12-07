@@ -1,0 +1,10 @@
+module main
+import multibuffertransaction as m
+fn main() {
+ mut history := m.default_history()
+ history.start_transaction(m.Instant{}) or { panic('start') }
+ mut entries := m.transaction_set()
+ entries.insert(1, m.TransactionId{7, 0})
+ assert history.end_transaction(m.Instant{1}, entries)
+ println(entries.len()) // expected: use of moved value
+}

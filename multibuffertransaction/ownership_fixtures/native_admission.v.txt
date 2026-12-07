@@ -1,0 +1,8 @@
+module main
+import multibuffertransaction as m
+struct Payload {}
+fn (_ Payload) identity() u64 { return 7 }
+fn main() {
+ owner := m.native_resource(Payload{}) // expected: must be called from an `unsafe` block
+ println(owner.id())
+}

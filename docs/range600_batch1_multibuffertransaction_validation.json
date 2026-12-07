@@ -1,0 +1,142 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a941386",
+    "launcher_version": "V 0.5.3 a941386",
+    "revision": "a941386592e1b408545ec158177e374dc485da0e",
+    "upstream_modified": false,
+    "entrypoint": "v3_ownership",
+    "ownership_entrypoint": "v3_ownership",
+    "embedded_revision": "a941386",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "5c8ba3966ebccb6402caf608819677ef11772aff6188201330b9da1441bf10ce",
+    "ownership_executable_sha256": "5c8ba3966ebccb6402caf608819677ef11772aff6188201330b9da1441bf10ce"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_range600_batch1.py": "fb87ccfa7c45df1c4e629848f7e80cbc2968de4449703db6de3065321773942a",
+    "scripts/audit_range600_batch1.py": "166f10892613f450234fad5db6429a9931c305778d8901b9003905bb3d68cd90",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/multibuffertransaction_translation.json": "1c4da9c3baffaefaa6fe22d0068a4c960b6092ecff526795017edc789242d639"
+  },
+  "source_audit": {
+    "rank": 667,
+    "module": "multibuffertransaction",
+    "source_path": "crates/multi_buffer/src/transaction.rs",
+    "source_blob": "47ab39f93637b2cfe0bbdfd04361bc65999d8387",
+    "production_functions": 31,
+    "production_comment_tokens": 0,
+    "passed": true
+  },
+  "module": {
+    "rank": 667,
+    "module": "multibuffertransaction",
+    "source_path": "crates/multi_buffer/src/transaction.rs",
+    "source_blob": "47ab39f93637b2cfe0bbdfd04361bc65999d8387",
+    "production_functions": 31,
+    "production_comment_tokens": 0,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "multibuffertransaction/cleanup_test.v",
+        "behavior_groups": 15,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "multibuffertransaction/ownership_fixtures/input_move.v.txt",
+        "line": 9,
+        "diagnostic": "build/range600_batch1/multibuffertransaction/multibuffertransaction_input_move.v:9:28: error: use of moved value: `values`; move occurs because `values` has type `multibuffertransaction.Inputs`, which does not implement `Copy`; value moved into function `drop_owned`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "multibuffertransaction/ownership_fixtures/native_admission.v.txt",
+        "line": 6,
+        "diagnostic": "build/range600_batch1/multibuffertransaction/multibuffertransaction_native_admission.v:6:11: error: function `m.native_resource` must be called from an `unsafe` block",
+        "passed": true
+      },
+      {
+        "fixture": "multibuffertransaction/ownership_fixtures/resource_escape.v.txt",
+        "line": 5,
+        "diagnostic": "build/range600_batch1/multibuffertransaction/multibuffertransaction_resource_escape.v:5:9: error: cannot return a reference to local storage `owner`",
+        "passed": true
+      },
+      {
+        "fixture": "multibuffertransaction/ownership_fixtures/set_move.v.txt",
+        "line": 9,
+        "diagnostic": "build/range600_batch1/multibuffertransaction/multibuffertransaction_set_move.v:9:10: error: use of moved value: `entries`; move occurs because `entries` has type `multibuffertransaction.TransactionSet`, which does not implement `Copy`; value moved into function `multibuffertransaction.History.end_transaction`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "multibuffertransaction/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 15
+  },
+  "fingerprints": {
+    "multibuffertransaction/cleanup_test.v": "e62f57cb622d93a81e8b073fc6761ebbb85a03eb3e9a3572a6fb72a388ea9b56",
+    "multibuffertransaction/history.v": "96bcb13c19c733c88b3b140272f3363828a0e4cd6736c524328f089cc6f46262",
+    "multibuffertransaction/multibuffer.v": "99b865be1bb89e288d67f9f3463e19e8ec137c59d4492d84bc84c4965904259a",
+    "multibuffertransaction/ownership_checks/heap_checks.h": "473581e5f77176d23e2bbc84c6ed9c1ace6759c60dc9c483cc62bb1e02f8774e",
+    "multibuffertransaction/ownership_checks/native_release.h": "5a721452427167b3e878c6d2c77b4861e1cb3c596e6478372d9c8848ed703d2f",
+    "multibuffertransaction/ownership_fixtures/input_move.v.txt": "c4cd2cbbb4bb2b065f3c192db0af8f4a11308dd459c0c347ed8b780119f36d0d",
+    "multibuffertransaction/ownership_fixtures/native_admission.v.txt": "b93667255546287e43bc5516fe53763cfcefe41d49087ee5d9493ddd755d24e6",
+    "multibuffertransaction/ownership_fixtures/positive.v.txt": "a59c652bd3e896af28d5e234dbc7bcea152599d23dc43ea1f3c7fc381f3bfad6",
+    "multibuffertransaction/ownership_fixtures/resource_escape.v.txt": "611466c4ef52069d585225d4c69f8ccfffd2054ea2ecc08b34f581f89e8e3b4b",
+    "multibuffertransaction/ownership_fixtures/set_move.v.txt": "8942771218e7af2683a5e42513bb6e3a220f724300244761ba917ef670a202df",
+    "multibuffertransaction/types.v": "c39ff3b65dfdf44fc6d0d92c3c566cb87d354c8cd18834032993d72e56f335ad"
+  }
+}

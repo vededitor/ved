@@ -1,0 +1,7 @@
+module main
+import multibuffertransaction as m
+fn escape() &m.NativePayload {
+ owner := m.placeholder_resource(7)
+ return owner.payload() // expected: cannot return a reference to local storage
+}
+fn main() { println(escape().identity()) }

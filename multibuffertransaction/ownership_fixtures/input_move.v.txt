@@ -1,0 +1,10 @@
+module main
+import multibuffertransaction as m
+fn main() {
+ resource := m.placeholder_resource(7)
+ values := m.inputs([m.buffer_input(&resource, m.TransactionId{})])
+ drop_owned(values)
+ mut history := m.default_history()
+ mut cx := m.MissingContext{}
+ history.push_transaction(&values, m.Instant{}, mut cx) // expected: use of moved value
+}
