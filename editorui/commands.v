@@ -119,7 +119,7 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			return
 		}
 		.close_other_tabs {
-			editor.close_other_tabs()
+			editor.close_other_tabs(active)
 			return
 		}
 		.reopen_tab {

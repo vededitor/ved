@@ -179,6 +179,52 @@ fn check_close_other_tabs(root &string) ! {
 	println('editor integration: Close Other Tabs preserves edits on cancel and restores closed files in tab order')
 }
 
+fn check_tab_menu(root &string) ! {
+	project := os.join_path(*root, 'tab-menu')
+	os.mkdir(project)!
+	first := os.join_path(project, 'first.txt')
+	second := os.join_path(project, 'second.txt')
+	third := os.join_path(project, 'third.txt')
+	os.write_file(first, 'first')!
+	os.write_file(second, 'second')!
+	os.write_file(third, 'third')!
+	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(680, 320)!, 680, 320)!
+	send(mut editor, 0, 0, 'edited ')
+	editor.open_path(project.clone())!
+	editor.open_path(second.clone())!
+	editor.open_path(third.clone())!
+	// With the sidebar and overflow arrows visible, the first visible tab is the second file.
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: 650, y: 16 })!
+	assert editor.prompt == .none && editor.document().path == os.real_path(third)
+	secondary := platform.Event{ kind: .mouse_down, button: 3, x: 260, y: 16 }
+	editor.handle_event(&secondary)!
+	assert editor.prompt == .tab_menu && editor.document().path == os.real_path(third)
+	editor.frame()!
+	send(mut editor, platform.key_escape, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(third)
+	editor.handle_event(&secondary)!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 274, y: 62 })!
+	assert editor.prompt == .confirm_discard && editor.document().text() == 'edited first'
+	send(mut editor, `d`, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(second)
+	send(mut editor, platform.key_tab, platform.mod_control, '')
+	assert editor.document().path == os.real_path(second)
+
+	send(mut editor, platform.key_f10, platform.mod_shift, '')
+	assert editor.prompt == .tab_menu
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().path == os.real_path(first) && editor.document().text() == 'first'
+	send(mut editor, `t`, platform.mod_control | platform.mod_shift, '')
+	assert editor.document().path == os.real_path(third)
+	editor.handle_event(&secondary)!
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(third)
+	send(mut editor, platform.key_tab, platform.mod_control, '')
+	assert editor.document().path == os.real_path(first)
+	println('editor integration: the tab context menu targets inactive tabs and supports mouse and keyboard actions')
+}
+
 fn check_reopen_closed_tabs(root &string) ! {
 	first := os.join_path(*root, 'reopen-first.txt')
 	second := os.join_path(*root, 'reopen-second.txt')

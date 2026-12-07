@@ -42,8 +42,8 @@ fn (mut editor Editor) finish_pending() {
 }
 
 fn (mut editor Editor) cancel_prompt() {
-	preserve_scroll := editor.prompt in [.go_to_line, .project_search, .confirm_reload, .line_ending,
-		.command_palette, .new_project_file, .new_project_folder, .rename_project_entry, .move_project_entry, .project_menu]
+	preserve_scroll := editor.is_context_menu() || editor.prompt in [.go_to_line, .project_search, .confirm_reload,
+		.line_ending, .command_palette, .new_project_file, .new_project_folder, .rename_project_entry, .move_project_entry]
 	message := match editor.pending {
 		.save_all { 'Save All canceled. ' + editor.save_all.summary() }
 		.close_other_tabs { 'Close Other Tabs canceled.'.to_owned() }
@@ -169,8 +169,8 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		editor.line_ending_key(event, key)
 		return
 	}
-	if editor.prompt == .project_menu {
-		editor.project_menu_key(key)!
+	if editor.is_context_menu() {
+		editor.context_menu_key(key)!
 		return
 	}
 	if editor.prompt == .confirm_overwrite {

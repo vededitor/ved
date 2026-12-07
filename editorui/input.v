@@ -42,8 +42,12 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		editor.run_command(.toggle_project)!
 		return
 	}
-	if editor.project.focused && shift && !control && !alt && key == editorplatform.key_f10 {
-		editor.open_project_menu_from_keyboard()
+	if shift && !control && !alt && key == editorplatform.key_f10 {
+		if editor.project.focused {
+			editor.open_project_menu_from_keyboard()
+		} else {
+			editor.open_tab_menu_from_keyboard()
+		}
 		return
 	}
 	if editor.project.focused && (!control || alt) {

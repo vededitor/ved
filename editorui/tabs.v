@@ -95,13 +95,13 @@ fn (mut editor Editor) close_tab(index int) {
 	editor.remove_tab(index)
 }
 
-fn (mut editor Editor) close_other_tabs() {
+fn (mut editor Editor) close_other_tabs(keep int) {
 	if editor.tabs.len <= 1 {
 		editor.report('No other tabs to close.')
 		return
 	}
 	editor.pending = .close_other_tabs
-	editor.tab_to_keep = editor.active_tab
+	editor.tab_to_keep = keep
 	editor.next_close_tab = 0
 	editor.finish_pending()
 }
@@ -162,6 +162,13 @@ fn (editor &Editor) tab_layout() TabLayout {
 	return TabLayout{ first: first, count: count, width: width, arrows_x: arrows_x }
 }
 
+fn (layout TabLayout) tab_at(x f64) ?int {
+	if x < 0 || x >= layout.arrows_x { return none }
+	slot := int(x) / layout.width
+	if slot >= layout.count { return none }
+	return layout.first + slot
+}
+
 fn (mut editor Editor) click_tab_bar(x f64) {
 	if x < 0 || x >= editor.width - editor.project_width() { return }
 	layout := editor.tab_layout()
@@ -174,9 +181,7 @@ fn (mut editor Editor) click_tab_bar(x f64) {
 		editor.activate_tab(index)
 		return
 	}
-	slot := int(x) / layout.width
-	if slot >= layout.count { return }
-	index := layout.first + slot
+	index := layout.tab_at(x) or { return }
 	if layout.width > tab_close_width && int(x) % layout.width >= layout.width - tab_close_width {
 		editor.close_tab(index)
 	} else {

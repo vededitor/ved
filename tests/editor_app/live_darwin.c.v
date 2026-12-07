@@ -44,8 +44,12 @@ fn check_live_macos(path &string) {
 	assert os.read_file(background_save) or { panic(err) } == 'a'
 	assert editor.document().text() == initial && editor.status == 'Saved 1 file.'
 	editor.open_path(background_save.clone()) or { panic(err) }
-	assert C.zp_test_post_key(c'w', 13, 1) != 0
+	assert C.zp_test_post_right_click(205, 16) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert editor.prompt == .tab_menu
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
 	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none && editor.document().text() == initial
 	os.rm(background_save) or { panic(err) }
 
 	assert C.zp_test_post_key(c'p', 35, 3) != 0
@@ -316,5 +320,5 @@ fn check_live_macos(path &string) {
 	assert C.zp_test_post_key(c'd', 2, 0) != 0
 	pump_appkit(mut editor, .key_down)
 	assert !editor.running
-	println('editor integration: live AppKit input, edit, Save and Save All, undo, project context menu, and dirty close passed')
+	println('editor integration: live AppKit input, edit, Save and Save All, undo, tab and project context menus, and dirty close passed')
 }

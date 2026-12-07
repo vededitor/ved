@@ -98,6 +98,11 @@ one. It asks about unsaved changes in the tabs being closed. Cancel keeps all
 tabs open, including any unsaved edits you had chosen to discard earlier in
 the sequence. Any saves made before canceling stay on disk.
 
+Right-click a tab for **Close Tab**, **Close Other Tabs**, and **Reopen Closed
+Tab**. **Close Other Tabs** keeps the tab you clicked. A macOS Control-click
+also opens the menu. Press Shift+F10 from the editor to open the active tab's
+menu with the keyboard.
+
 **Save All** saves modified tabs in tab order. It asks for a path for each
 untitled tab and returns to the original tab when all saves succeed. A canceled
 prompt or failed save leaves any earlier saves in place and keeps the remaining
@@ -520,6 +525,11 @@ Close Other Tabs passed application tests on macOS and Linux arm64, including
 canceling Save As, reopening files in tab order, and live X11 palette dispatch.
 The AppKit suite, ownership checks, and ASan/UBSan passed with unmodified
 upstream **V 0.5.3 dcfd8c2** at source revision `dcfd8c2c7745562060e329caecbf760da5232b49`.
+
+The tab context menu passed application tests on macOS and Linux arm64,
+including overflow and inactive-tab targeting. Live AppKit and X11 context
+menu checks, ownership checks, and ASan/UBSan passed with unmodified upstream
+**V 0.5.3 dcfd8c2** at source revision `dcfd8c2c7745562060e329caecbf760da5232b49`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision
