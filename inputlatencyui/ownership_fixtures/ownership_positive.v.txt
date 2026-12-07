@@ -1,0 +1,7 @@
+module main
+import inputlatencyui as latency
+fn main(){
+ original:=latency.InputLatencySnapshot{latency_histogram:latency.Histogram{bins:[latency.HistogramBin{value:1,count:1}]}}
+ copy:=original.clone()
+ assert copy.latency_histogram.len()==original.latency_histogram.len()
+}

@@ -1,0 +1,8 @@
+module main
+import inputlatencyui as latency
+fn consume(snapshot latency.InputLatencySnapshot){assert snapshot.mid_draw_events_dropped==0}
+fn main(){
+ snapshot:=latency.InputLatencySnapshot{latency_histogram:latency.Histogram{bins:[latency.HistogramBin{value:1,count:1}]}}
+ consume(snapshot)
+ println(snapshot.latency_histogram.len()) // expected: use of moved value
+}

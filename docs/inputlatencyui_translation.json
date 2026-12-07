@@ -1,0 +1,353 @@
+{
+  "module": "inputlatencyui",
+  "rank": 623,
+  "source_path": "crates/input_latency_ui/src/input_latency_ui.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "1f64a112933b0573143722fd84b4068b5f3db46d",
+  "source_license": "GPL-3.0-or-later",
+  "production_ranges": [
+    [
+      1,
+      561
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "snapshot_input_latency_report",
+      "rust_owner": "free",
+      "source_line": 35,
+      "file": "inputlatencyui/latency.v",
+      "symbols": [
+        "snapshot_input_latency_report"
+      ]
+    },
+    {
+      "rust": "format_input_latency_report",
+      "rust_owner": "free",
+      "source_line": 61,
+      "file": "inputlatencyui/latency.v",
+      "symbols": [
+        "format_input_latency_report"
+      ]
+    },
+    {
+      "rust": "report_input_latency_telemetry",
+      "rust_owner": "free",
+      "source_line": 103,
+      "file": "inputlatencyui/latency.v",
+      "symbols": [
+        "report_input_latency_telemetry"
+      ]
+    },
+    {
+      "rust": "report_frame_duration_telemetry",
+      "rust_owner": "free",
+      "source_line": 196,
+      "file": "inputlatencyui/latency.v",
+      "symbols": [
+        "report_frame_duration_telemetry"
+      ]
+    },
+    {
+      "rust": "insert_buckets",
+      "rust_owner": "free",
+      "source_line": 331,
+      "file": "inputlatencyui/latency.v",
+      "symbols": [
+        "insert_buckets"
+      ]
+    },
+    {
+      "rust": "cpu_name",
+      "rust_owner": "free",
+      "source_line": 351,
+      "file": "inputlatencyui/latency.v",
+      "symbols": [
+        "cpu_name"
+      ]
+    },
+    {
+      "rust": "open_window_ids",
+      "rust_owner": "free",
+      "source_line": 367,
+      "file": "inputlatencyui/latency.v",
+      "symbols": [
+        "open_window_ids"
+      ]
+    },
+    {
+      "rust": "format_report",
+      "rust_owner": "free",
+      "source_line": 374,
+      "file": "inputlatencyui/latency.v",
+      "symbols": [
+        "format_report"
+      ]
+    },
+    {
+      "rust": "write_latency_percentiles",
+      "rust_owner": "free",
+      "source_line": 494,
+      "file": "inputlatencyui/latency.v",
+      "symbols": [
+        "write_latency_percentiles"
+      ]
+    },
+    {
+      "rust": "write_latency_distribution",
+      "rust_owner": "free",
+      "source_line": 526,
+      "file": "inputlatencyui/latency.v",
+      "symbols": [
+        "write_latency_distribution"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 15,
+      "text": "/// Opens a buffer showing the input-to-frame latency histogram for the current window."
+    },
+    {
+      "source_line": 20,
+      "text": "/// The data needed to format an input-latency report, captured synchronously"
+    },
+    {
+      "source_line": 21,
+      "text": "/// by [`snapshot_input_latency_report`]. Formatting via"
+    },
+    {
+      "source_line": 22,
+      "text": "/// [`format_input_latency_report`] is pure computation and can happen on a"
+    },
+    {
+      "source_line": 23,
+      "text": "/// background thread."
+    },
+    {
+      "source_line": 29,
+      "text": "/// The collab username of the user whose machine produced the data."
+    },
+    {
+      "source_line": 30,
+      "text": "/// Set when the report will be placed in a buffer visible to other"
+    },
+    {
+      "source_line": 31,
+      "text": "/// collaborators, so it's clear whose latency was measured."
+    },
+    {
+      "source_line": 35,
+      "text": "/// Captures the input-to-frame latency histogram for the given window, along"
+    },
+    {
+      "source_line": 36,
+      "text": "/// with the previous report's baseline (tracked via a global on the `App`) for"
+    },
+    {
+      "source_line": 37,
+      "text": "/// delta computation. Advances the baseline to this snapshot."
+    },
+    {
+      "source_line": 61,
+      "text": "/// Generates a formatted text report from a previously captured"
+    },
+    {
+      "source_line": 62,
+      "text": "/// [`InputLatencyReportData`]. If the capture included a previous snapshot,"
+    },
+    {
+      "source_line": 63,
+      "text": "/// includes a delta section showing changes since that report."
+    },
+    {
+      "source_line": 76,
+      "text": "/// Per-window state used for telemetry delta computation. Kept separate from"
+    },
+    {
+      "source_line": 77,
+      "text": "/// `ReporterState` so the user-facing dump and the background telemetry flush"
+    },
+    {
+      "source_line": 78,
+      "text": "/// maintain independent baselines."
+    },
+    {
+      "source_line": 81,
+      "text": "/// Keyed by window id. Each entry holds the cumulative snapshot at the time"
+    },
+    {
+      "source_line": 82,
+      "text": "/// of the last telemetry flush, plus the wall-clock time of that flush."
+    },
+    {
+      "source_line": 88,
+      "text": "/// Nanosecond boundaries for the time-range buckets used in telemetry."
+    },
+    {
+      "source_line": 89,
+      "text": "/// These match the display distribution in format_report so the two stay in sync."
+    },
+    {
+      "source_line": 98,
+      "text": "/// Minimum number of frames that must be present in the delta window for the"
+    },
+    {
+      "source_line": 99,
+      "text": "/// telemetry report to be sent. Avoids sending noise for windows that are"
+    },
+    {
+      "source_line": 100,
+      "text": "/// mostly idle."
+    },
+    {
+      "source_line": 103,
+      "text": "/// Computes and sends a `input_latency_report` telemetry event for the given"
+    },
+    {
+      "source_line": 104,
+      "text": "/// window if enough frames have been recorded since the last report."
+    },
+    {
+      "source_line": 105,
+      "text": "///"
+    },
+    {
+      "source_line": 106,
+      "text": "/// Call this periodically (e.g. every five minutes) from a spawned task. A"
+    },
+    {
+      "source_line": 107,
+      "text": "/// separate baseline snapshot is kept per window so user-facing histogram dumps"
+    },
+    {
+      "source_line": 108,
+      "text": "/// and telemetry never share state."
+    },
+    {
+      "source_line": 133,
+      "text": "// First report for this window: the full cumulative histogram is the"
+    },
+    {
+      "source_line": 134,
+      "text": "// delta from the empty starting state. We don't know how long the"
+    },
+    {
+      "source_line": 135,
+      "text": "// window has been open, so record 0 to signal that this is the"
+    },
+    {
+      "source_line": 136,
+      "text": "// initial accumulation period rather than a fixed-width window."
+    },
+    {
+      "source_line": 151,
+      "text": "// Frames over 100 ms, or with 4+ events, are implied by total_frames."
+    },
+    {
+      "source_line": 165,
+      "text": "// Kept alongside its split so queries over earlier measurement"
+    },
+    {
+      "source_line": 166,
+      "text": "// versions don't need a special case."
+    },
+    {
+      "source_line": 181,
+      "text": "/// Per-window, per-refresh-interval baselines for frame-duration telemetry."
+    },
+    {
+      "source_line": 182,
+      "text": "/// Kept separate from the input-latency baselines so the two reports never"
+    },
+    {
+      "source_line": 183,
+      "text": "/// share state."
+    },
+    {
+      "source_line": 191,
+      "text": "/// Minimum number of draws at one refresh interval since its last report for"
+    },
+    {
+      "source_line": 192,
+      "text": "/// a frame-duration report to be sent. Avoids sending noise for windows that"
+    },
+    {
+      "source_line": 193,
+      "text": "/// are mostly idle."
+    },
+    {
+      "source_line": 196,
+      "text": "/// Sends a `Frame Duration Report` telemetry event for each refresh interval"
+    },
+    {
+      "source_line": 197,
+      "text": "/// the given window drew enough frames at since its last report, so every"
+    },
+    {
+      "source_line": 198,
+      "text": "/// report describes frames on displays with one refresh rate."
+    },
+    {
+      "source_line": 199,
+      "text": "///"
+    },
+    {
+      "source_line": 200,
+      "text": "/// Each report contains frame pacing (frames on time and late, missed"
+    },
+    {
+      "source_line": 201,
+      "text": "/// refreshes, and work per frame as a percentage of the refresh interval), the"
+    },
+    {
+      "source_line": 202,
+      "text": "/// same for frames that responded to input, and bucketed draw durations."
+    },
+    {
+      "source_line": 203,
+      "text": "/// Buckets rather than percentiles, so reports can be summed."
+    },
+    {
+      "source_line": 204,
+      "text": "///"
+    },
+    {
+      "source_line": 205,
+      "text": "/// Call this periodically from a spawned task."
+    },
+    {
+      "source_line": 226,
+      "text": "// First report for this window and refresh interval: we don't know"
+    },
+    {
+      "source_line": 227,
+      "text": "// how long it has been accumulating, so record 0 to signal that"
+    },
+    {
+      "source_line": 228,
+      "text": "// this isn't a fixed-width window."
+    },
+    {
+      "source_line": 294,
+      "text": "// Work buckets are relative to the refresh interval, so frames on"
+    },
+    {
+      "source_line": 295,
+      "text": "// displays with an unknown interval have none."
+    },
+    {
+      "source_line": 331,
+      "text": "/// Inserts bucket counts as `{prefix}_le_{bound}` properties, plus"
+    },
+    {
+      "source_line": 332,
+      "text": "/// `{prefix}_gt_{last bound}` for the final, unbounded bucket."
+    },
+    {
+      "source_line": 455,
+      "text": "// Delta section: compare against the previous report's snapshot."
+    }
+  ],
+  "ownership": "Owned values move through consuming APIs; shared and weak native owners use sync.arc; read-only projections borrow with explicit lifetimes where exposed. Missing native modules use typed callbacks that report errors rather than inventing successful results."
+}

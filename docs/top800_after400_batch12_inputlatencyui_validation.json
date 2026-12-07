@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 572b19c",
+    "launcher_version": "V 0.5.3 572b19c",
+    "revision": "572b19c8c86a7cdea3bbc14466c45541123ada20",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "572b19c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293",
+    "ownership_executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch12.py": "23979fa4e785673838a7eaca053b7af0e3c3053194e1ad4932d4e6c9991314ee",
+    "scripts/audit_top800_after400_batch12.py": "806b7684c8e0a3fe439d3f2354ad45fd8d1f552e796b154ea47f1f373d02baa0",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/inputlatencyui_translation.json": "515ecde1fe96ba30a18955ee35236267c6fb991db34675f99610a8094e790853"
+  },
+  "source_audit": {
+    "rank": 623,
+    "module": "inputlatencyui",
+    "source_path": "crates/input_latency_ui/src/input_latency_ui.rs",
+    "source_blob": "1f64a112933b0573143722fd84b4068b5f3db46d",
+    "production_functions": 10,
+    "production_comment_tokens": 61,
+    "passed": true
+  },
+  "module": {
+    "rank": 623,
+    "module": "inputlatencyui",
+    "source_path": "crates/input_latency_ui/src/input_latency_ui.rs",
+    "source_blob": "1f64a112933b0573143722fd84b4068b5f3db46d",
+    "production_functions": 10,
+    "production_comment_tokens": 61,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "inputlatencyui/latency_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "inputlatencyui/ownership_fixtures/snapshot_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch12/inputlatencyui/inputlatencyui_snapshot_move.v:7:10: error: use of moved value: `snapshot`; move occurs because `snapshot` has type `inputlatencyui.InputLatencySnapshot`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "inputlatencyui/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "inputlatencyui/latency.v": "0d95a89bd969cf58c3eeaa446b41405ef035168dbbccc9283195481c3de29992",
+    "inputlatencyui/latency_test.v": "8a3b20ac049e5678f1faede1ed3115e5c61dc5dec967ae4ed2ec22cb95b74ae1",
+    "inputlatencyui/ownership_fixtures/ownership_positive.v.txt": "090925e9b406639f4e3796f6d256deb159bcaf9915237301fe271568871c9690",
+    "inputlatencyui/ownership_fixtures/snapshot_move.v.txt": "5afd3ae18a0dff8fc9b271b29ab29016771ee5911bedb6908589100fd7ec746e",
+    "inputlatencyui/source_comments.v": "26d5aeda9a6715e6a236a9a6852fce8a66cecd3c2282927fb08df25d564ea443"
+  }
+}
