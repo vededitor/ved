@@ -57,6 +57,8 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Replace | Ctrl+H; enter the query, then the replacement |
 | Replace next / all | Enter / Ctrl+Enter in the replacement field |
 | Move or extend a selection | Arrows, Home/End, Page Up/Down; hold Shift to extend |
+| Move or extend a selection by word | Ctrl+Left/Right on Linux, Option+Left/Right on macOS. Hold Shift to extend. |
+| Delete by word | Ctrl+Backspace/Delete on Linux, Option+Backspace/Delete on macOS |
 | Start / end of document | Ctrl+Home / Ctrl+End |
 | New line with the current indentation | Enter |
 | Indent selected lines / outdent current or selected lines | Tab / Shift+Tab |
@@ -79,6 +81,9 @@ The document supports insertion, selection replacement, newline, tab,
 backspace/delete, grouped undo/redo, literal case-sensitive search, replace-next,
 and replace-all. Cursor and deletion commands use native grapheme boundaries
 for combining sequences and ZWJ emoji. Byte offsets refer to the UTF-8 buffer.
+Word shortcuts skip whitespace in the direction of travel, then stop after
+one run of letters, digits, and underscores or one run of punctuation and
+symbols. Line breaks form their own stops. Each word deletion is undoable.
 Vertical movement and mouse hit testing use the same shaped text geometry as
 drawing.
 
@@ -226,11 +231,11 @@ V_COMPILER="$PWD/build/toolchain/v/v" bash scripts/test_editor_app_asan.sh
 
 This compiles and runs document regressions, dispatches edits through the actual
 application event route, verifies save/reopen bytes, undo/redo, Find/Replace,
-Unicode grapheme deletion, overwrite and dirty-close decisions, recoverable
-input errors, project navigation, fuzzy file search, project text search, block
-indentation, line editing and comments, mouse selection, and actual raster
-output. The platform probe checks text geometry, hit testing, clipping, resize,
-and native-resource release.
+Unicode grapheme deletion, word shortcuts, overwrite and dirty-close decisions,
+recoverable input errors, project navigation, fuzzy file search, project text
+search, block indentation, line editing and comments, mouse selection, and
+actual raster output. The platform probe checks text geometry, hit testing,
+clipping, resize, and native-resource release.
 `build/editor-integration.png` records the rendered application.
 
 The suite first verifies a positive ownership control and two strict compile-only
@@ -267,6 +272,11 @@ Toggle Line Comment passed macOS AppKit, ownership, and ASan/UBSan checks with
 `a5a7a8b847d75e86b2f581981d6a514d744a3a5e`. The translated input behavior
 suite also passed. The same compiler exported ownership-checked Linux arm64 C,
 which Ubuntu Clang linked for integration and live X11 shortcut tests.
+
+Word movement, selection, and deletion passed the macOS AppKit, ownership, and
+ASan/UBSan suites with **V 0.5.3 282ed10** at source revision
+`282ed1064e8b3b9ca3d292cfa5b047a85cc734eb`. Linux arm64 integration and live
+X11 shortcut tests passed using ownership-checked C from the same compiler.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

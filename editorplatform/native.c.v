@@ -33,6 +33,7 @@ $if linux || macos {
 	fn C.zp_hit_test(voidptr, &char, int, f64, f64) int
 	fn C.zp_caret_x(voidptr, &char, int, f64, int) f64
 	fn C.zp_cluster_boundary(voidptr, &char, int, int, int) int
+	fn C.zp_grapheme_boundaries(voidptr, &char, int, &i32) int
 	fn C.zp_clip(voidptr, f64, f64, f64, f64) int
 	fn C.zp_unclip(voidptr) int
 	fn C.zp_present(voidptr) int
@@ -138,6 +139,19 @@ $if linux || macos {
 		index := C.zp_cluster_boundary(window.handle, text.str, text.len, byte_offset, direction)
 		if index < 0 { return error(native_error(window.handle)) }
 		return index
+	}
+
+	// Return the UTF-8 byte offsets of the native cursor stops, including both ends.
+	pub fn (mut window Window) grapheme_boundaries(text &string) ![]i32 {
+		if text.len > int(C.ZP_CLIP_LIMIT) { return error('Text must be at most 16 MiB') }
+		mut offsets := []i32{len: text.len + 1}
+		count := C.zp_grapheme_boundaries(window.handle, text.str, text.len, unsafe { &i32(offsets.data) })
+		if count < 0 {
+			drop_owned(offsets)
+			return error(native_error(window.handle))
+		}
+		offsets.trim(count)
+		return offsets
 	}
 
 	pub fn (mut window Window) begin_frame(color Color) ! {

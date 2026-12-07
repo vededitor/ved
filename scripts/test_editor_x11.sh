@@ -111,6 +111,14 @@ xdotool key --clearmodifiers shift+Tab ctrl+a ctrl+c
 clipboard="$(timeout 5s xclip -selection clipboard -out)"
 [[ "$clipboard" == 'original' ]]
 xdotool key --clearmodifiers ctrl+a
+xdotool type --clearmodifiers --delay 15 'first second'
+xdotool key --clearmodifiers ctrl+shift+Left ctrl+c
+clipboard="$(timeout 5s xclip -selection clipboard -out)"
+[[ "$clipboard" == 'second' ]]
+xdotool key --clearmodifiers ctrl+Left ctrl+BackSpace ctrl+a ctrl+c
+clipboard="$(timeout 5s xclip -selection clipboard -out)"
+[[ "$clipboard" == 'second' ]]
+xdotool key --clearmodifiers ctrl+a
 xdotool type --clearmodifiers --delay 15 'top'
 xdotool key --clearmodifiers Return
 xdotool type --clearmodifiers --delay 15 'bottom'

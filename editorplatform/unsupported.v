@@ -42,6 +42,9 @@ $if !linux && !macos {
 	pub fn (mut _ Window) cluster_boundary(_ &string, _ int, _ int) !int {
 		return error('missing native editor platform adapter: cluster_boundary')
 	}
+	pub fn (mut _ Window) grapheme_boundaries(_ &string) ![]i32 {
+		return error('missing native editor platform adapter: grapheme_boundaries')
+	}
 	pub fn (mut _ Window) push_clip(_ Rect) ! {
 		return error('missing native editor platform adapter: push_clip')
 	}

@@ -439,6 +439,10 @@ static NSString *decode(const char *text, int len) {
     }
     NSString *decoded = [[NSString alloc] initWithBytes:text length:len encoding:NSUTF8StringEncoding];
     if (!decoded) fail("Text contains invalid UTF-8");
+    // Foundation strips an initial BOM, but here the bytes belong to a document line.
+    if (decoded && len >= 3 && memcmp(text, "\xef\xbb\xbf", 3) == 0) {
+        return [@"\uFEFF" stringByAppendingString:decoded];
+    }
     return decoded;
 }
 
@@ -552,7 +556,7 @@ int zp_measure(void *handle, const char *text, int len, double size,
 // Foundation and Core Text index UTF-16. The V document indexes UTF-8 bytes.
 static NSUInteger utf16_offset(const char *text, int len, int offset) {
     if (offset >= 0 && offset <= len && (offset == len || (text[offset] & 0xc0) != 0x80)) {
-        NSString *prefix = [[NSString alloc] initWithBytes:text length:offset encoding:NSUTF8StringEncoding];
+        NSString *prefix = decode(text, offset);
         if (prefix) return prefix.length;
     }
     fail("Text offset is outside the string or splits UTF-8");
@@ -618,6 +622,28 @@ int zp_cluster_boundary(void *handle, const char *text, int len, int offset, int
             index = NSMaxRange([decoded rangeOfComposedCharacterSequenceAtIndex:index]);
         }
         return utf8_offset(decoded, index);
+    }
+}
+
+int zp_grapheme_boundaries(void *handle, const char *text, int len, int32_t *offsets) {
+    if (!host_for(handle)) return -1;
+    @autoreleasepool {
+        NSString *decoded = decode(text, len);
+        if (!decoded) return -1;
+        int count = 0, byte = 0;
+        NSUInteger index = 0;
+        offsets[count++] = 0;
+        while (index < decoded.length) {
+            NSUInteger end = NSMaxRange([decoded rangeOfComposedCharacterSequenceAtIndex:index]);
+            // Walk the UTF-8 once as Foundation advances through UTF-16.
+            while (index < end) {
+                index += (unsigned char)text[byte] >= 0xf0 ? 2 : 1;
+                byte++;
+                while (byte < len && (text[byte] & 0xc0) == 0x80) byte++;
+            }
+            offsets[count++] = byte;
+        }
+        return count;
     }
 }
 

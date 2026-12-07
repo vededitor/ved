@@ -35,6 +35,17 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 	}
 	active := editor.active_tab
 	editor.status = ''
+	if !editor.project.focused && word_modifier(event.modifiers) && key in [editorplatform.key_left,
+		editorplatform.key_right, editorplatform.key_backspace, editorplatform.key_delete] {
+		direction := if key in [editorplatform.key_left, editorplatform.key_backspace] { -1 } else { 1 }
+		if key in [editorplatform.key_backspace, editorplatform.key_delete] {
+			editor.delete_word(direction)!
+		} else {
+			editor.move_word(direction, shift)!
+		}
+		editor.changed()
+		return
+	}
 	if alt && !control && key in [editorplatform.key_up, editorplatform.key_down] {
 		down := key == editorplatform.key_down
 		if shift {

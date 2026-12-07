@@ -55,6 +55,19 @@ fn check_live_macos(path &string) {
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .none && editor.document().cursor == 0
 
+	assert C.zp_test_post_key(c'\uf703', 124, 4) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().cursor == 'First'.len
+	assert C.zp_test_post_key(c'\uf703', 124, 6) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().selected_text() == ' line'
+	assert C.zp_test_post_key(c'\x7f', 51, 4) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == 'First\nSecond line\n'
+	assert C.zp_test_post_key(c'z', 6, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == initial && editor.document().selected_text() == ' line'
+
 	assert C.zp_test_post_key(c'f', 3, 3) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .project_search

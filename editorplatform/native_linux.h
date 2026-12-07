@@ -384,6 +384,24 @@ static int zp_cluster_boundary(void *ptr,const char*text,int len,int offset,int 
  while(byte>0){byte=zp_utf8_previous(text,byte);index--;
  if(index>=0 && index<count && attrs[index].is_cursor_position)return byte;}return 0;
 }
+static int zp_grapheme_boundaries(void *ptr, const char *text, int len, int32_t *offsets) {
+ zp_host *h = (zp_host *)ptr;
+ if (!zp_layout(h,text,len,16.0)) return -1;
+ int count = 0;
+ const PangoLogAttr *attrs = h->pango_layout_get_log_attrs_readonly(h->layout,&count);
+ if (!attrs || count < 1) {
+  zp_fail(h,"Pango supplied no logical cursor attributes");
+  return -1;
+ }
+ int written = 0;
+ offsets[written++] = 0;
+ for (int index = 1, byte = zp_utf8_next(text,len,0); byte < len;
+      index++, byte = zp_utf8_next(text,len,byte)) {
+  if (index < count && attrs[index].is_cursor_position) offsets[written++] = byte;
+ }
+ if (len > 0) offsets[written++] = len;
+ return written;
+}
 static int zp_clip(void*ptr,double x,double y,double width,double height) {
  zp_host*h=(zp_host*)ptr;
  if(!h)return zp_fail(NULL,"native window has been released");

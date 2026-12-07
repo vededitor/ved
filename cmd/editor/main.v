@@ -38,6 +38,9 @@ fn start() ! {
 				'Ctrl+/ toggles line comments.\n' +
 				'Prompt fields accept a path or text; Enter confirms, Esc cancels.'
 			println(help.replace('Ctrl+', editorplatform.shortcut_modifier() + '+'))
+			word_key := $if macos { 'Option' } $else { 'Ctrl' }
+			println('${word_key}+Left/Right moves by word. Add Shift to select.\n' +
+				'${word_key}+Backspace/Delete deletes by word.')
 			return
 		}
 		if argument == '--version' {
