@@ -68,6 +68,7 @@ mut:
 	tabs              []Tab
 	closed_tabs       []ClosedFileTab
 	active_tab        int
+	tab_drag          TabDrag
 	project           ProjectSidebar
 	context_menu      ContextMenu
 	commands          DesktopCommandPalette
@@ -169,10 +170,14 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			if editor.prompt == .file_picker { editor.advance_file_picker() }
 			if editor.prompt == .project_search { editor.advance_project_search() }
 		}
-		.close { editor.request_quit() }
+		.close {
+			editor.cancel_tab_drag()
+			editor.request_quit()
+		}
 		.expose { editor.needs_redraw = true }
 		.resize {
 			if event.width > 0 && event.height > 0 {
+				editor.cancel_tab_drag()
 				editor.width = event.width
 				editor.height = event.height
 				editor.window.resize(event.width, event.height)!
@@ -183,6 +188,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 		.focus {
 			editor.focused = event.focused
 			editor.mouse_selection = MouseSelection{}
+			if !event.focused { editor.cancel_tab_drag() }
 			if !event.focused && editor.is_context_menu() { editor.cancel_prompt() }
 			editor.changed()
 		}
@@ -216,6 +222,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			}
 		}
 		.mouse_down {
+			editor.cancel_tab_drag()
 			editor.cancel_paste()
 			if event.button == 1 { editor.mouse_selection = MouseSelection{} }
 			secondary := is_secondary_click(event)
@@ -276,15 +283,20 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			}
 		}
 		.mouse_up {
-			if event.button == 1 { editor.mouse_selection = MouseSelection{} }
+			if event.button == 1 {
+				editor.mouse_selection = MouseSelection{}
+				editor.finish_tab_drag(event.x - editor.project_width(), event.y)
+			}
 		}
 		.mouse_move {
-			if editor.mouse_selection.mode != .none && editor.prompt == .none {
+			if editor.prompt == .none && editor.tab_drag.source >= 0 {
+				editor.update_tab_drag(event.x - editor.project_width(), event.y)
+			} else if editor.mouse_selection.mode != .none && editor.prompt == .none {
 				editor.update_mouse_selection(event)!
 			}
 		}
 		.scroll {
-			if editor.prompt == .line_ending || editor.is_context_menu() { return }
+			if editor.prompt == .line_ending || editor.is_context_menu() || editor.tab_drag.moved { return }
 			if editor.is_picker_prompt() {
 				editor.move_prompt_result(int(event.wheel_y * 3))
 				return

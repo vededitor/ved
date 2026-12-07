@@ -9,6 +9,7 @@ import editorplatform
 fn lower_key(key u64) u64 { return if key >= 65 && key <= 90 { key + 32 } else { key } }
 
 fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
+	editor.cancel_tab_drag()
 	editor.mouse_selection = MouseSelection{}
 	shift := event.modifiers & editorplatform.mod_shift != 0
 	control := event.modifiers & (editorplatform.mod_control | editorplatform.mod_super) != 0

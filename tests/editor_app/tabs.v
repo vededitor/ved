@@ -354,6 +354,67 @@ fn check_move_tabs(root &string) ! {
 	println('editor integration: moving tabs preserves unsaved edits, selections and undo state, and changes cycling order')
 }
 
+fn send_tab_pointer(mut editor editorui.Editor, kind platform.EventKind, x f64, y f64) ! {
+	editor.handle_event(&platform.Event{ kind: kind, button: 1, x: x, y: y })!
+}
+
+fn check_tab_drag(root &string) ! {
+	first := os.join_path(*root, 'drag-first.txt')
+	second := os.join_path(*root, 'drag-second.txt')
+	third := os.join_path(*root, 'drag-third.txt')
+	fourth := os.join_path(*root, 'drag-fourth.txt')
+	os.write_file(first, 'first')!
+	os.write_file(second, 'second')!
+	os.write_file(third, 'third')!
+	os.write_file(fourth, 'fourth')!
+	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(820, 320)!, 820, 320)!
+	control := platform.mod_control
+	backwards := control | platform.mod_shift
+	editor.open_path(second.clone())!
+	editor.open_path(third.clone())!
+	send(mut editor, 0, 0, 'edited ')
+	send(mut editor, `a`, control, '')
+	editor.open_path(fourth.clone())!
+
+	send_tab_pointer(mut editor, .mouse_down, 400, 16)!
+	assert editor.document().path == os.real_path(third)
+	editor.frame()!
+	before := editor.window.pixel_checksum()!
+	send_tab_pointer(mut editor, .mouse_move, 42, 16)!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! != before
+	send(mut editor, platform.key_escape, 0, '')
+	send_tab_pointer(mut editor, .mouse_up, 42, 16)!
+	send(mut editor, platform.key_tab, control, '')
+	assert editor.document().path == os.real_path(fourth)
+
+	send_tab_pointer(mut editor, .mouse_down, 400, 16)!
+	send_tab_pointer(mut editor, .mouse_move, 42, 16)!
+	send_tab_pointer(mut editor, .mouse_up, 42, 16)!
+	assert editor.document().path == os.real_path(third)
+	assert editor.document().is_dirty() && editor.document().selected_text() == 'edited third'
+	send(mut editor, platform.key_tab, control, '')
+	assert editor.document().path == os.real_path(first)
+
+	// Pressing the first visible overflow tab must leave the other drop target visible.
+	editor.open_path(fourth.clone())!
+	editor.handle_event(&platform.Event{ kind: .resize, width: 480, height: 320 })!
+	send_tab_pointer(mut editor, .mouse_down, 32, 16)!
+	assert editor.document().path == os.real_path(second)
+	send_tab_pointer(mut editor, .mouse_move, 350, 16)!
+	send_tab_pointer(mut editor, .mouse_up, 350, 16)!
+	assert editor.document().path == os.real_path(second)
+	send(mut editor, platform.key_tab, backwards, '')
+	assert editor.document().path == os.real_path(fourth)
+
+	send_tab_pointer(mut editor, .mouse_down, 210, 16)!
+	send_tab_pointer(mut editor, .mouse_move, 20, 16)!
+	send_tab_pointer(mut editor, .mouse_up, 20, 55)!
+	send(mut editor, platform.key_tab, backwards, '')
+	assert editor.document().path == os.real_path(first)
+	println('editor integration: tab dragging shows insertion feedback, preserves edits, and handles overflow and canceled drops')
+}
+
 fn check_reopen_closed_tabs(root &string) ! {
 	first := os.join_path(*root, 'reopen-first.txt')
 	second := os.join_path(*root, 'reopen-second.txt')

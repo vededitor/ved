@@ -149,6 +149,7 @@ fn main() {
 	check_close_tabs_to_right(&root) or { panic(err) }
 	check_tab_menu(&root) or { panic(err) }
 	check_move_tabs(&root) or { panic(err) }
+	check_tab_drag(&root) or { panic(err) }
 	check_save_all(&root) or { panic(err) }
 	check_save_all_cancel(&root) or { panic(err) }
 	check_save_all_conflict(&root) or { panic(err) }

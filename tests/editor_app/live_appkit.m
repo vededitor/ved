@@ -50,6 +50,10 @@ int zp_test_post_click(double x, double y, int count, int pressed) {
     return post_pointer(x, y, count, pressed ? NSEventTypeLeftMouseDown : NSEventTypeLeftMouseUp);
 }
 
+int zp_test_post_drag(double x, double y) {
+    return post_pointer(x, y, 1, NSEventTypeLeftMouseDragged);
+}
+
 int zp_test_post_right_click(double x, double y) {
     return post_pointer(x, y, 1, NSEventTypeRightMouseDown);
 }

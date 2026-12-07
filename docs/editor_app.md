@@ -111,6 +111,9 @@ tab menu moves the clicked tab, and the Command Palette moves the active tab.
 The same document stays active and keeps its unsaved edits. Tab switching
 follows the new order.
 
+Drag a tab by its title and release at the insertion marker to reorder it
+within the visible strip. Escape cancels a drag in progress.
+
 **Save All** saves modified tabs in tab order. It asks for a path for each
 untitled tab and returns to the original tab when all saves succeed. A canceled
 prompt or failed save leaves any earlier saves in place and keeps the remaining
@@ -549,6 +552,11 @@ Move Tab Left and Move Tab Right passed application tests on macOS and Linux
 arm64, including live X11 palette and tab menu actions. The AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f4c8ee3** at source revision `f4c8ee38beec8d7aa53b43a621522fb5617a80c6`.
+
+Tab dragging passed the macOS AppKit and Linux arm64 X11 suites. Headless
+checks covered the insertion marker, cancellation, overflow, and preservation
+of unsaved edits. Ownership checks and ASan/UBSan passed with unmodified upstream
+**V 0.5.3 2b1aca9** at source revision `2b1aca99d930358627d73e75bb088d180fb47986`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

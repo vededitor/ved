@@ -12,6 +12,7 @@ import time
 
 fn C.zp_test_post_key(&char, u32, int) int
 fn C.zp_test_post_click(f64, f64, int, int) int
+fn C.zp_test_post_drag(f64, f64) int
 fn C.zp_test_post_right_click(f64, f64) int
 fn C.zp_test_request_close() int
 
@@ -43,8 +44,15 @@ fn check_live_macos(path &string) {
 	pump_appkit(mut editor, .key_down)
 	assert os.read_file(background_save) or { panic(err) } == 'a'
 	assert editor.document().text() == initial && editor.status == 'Saved 1 file.'
-	editor.open_path(background_save.clone()) or { panic(err) }
-	assert C.zp_test_post_right_click(205, 16) != 0
+	// AppKit can filter a synthetic first click while the CLI window is inactive.
+	assert C.zp_test_post_click(205, 16, 2, 1) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert C.zp_test_post_drag(40, 16) != 0
+	pump_appkit(mut editor, .mouse_move)
+	assert C.zp_test_post_click(40, 16, 2, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
+	assert editor.document().path == os.real_path(background_save)
+	assert C.zp_test_post_right_click(40, 16) != 0
 	pump_appkit(mut editor, .mouse_down)
 	assert editor.prompt == .tab_menu
 	assert C.zp_test_post_key(c'\r', 36, 0) != 0
@@ -320,5 +328,5 @@ fn check_live_macos(path &string) {
 	assert C.zp_test_post_key(c'd', 2, 0) != 0
 	pump_appkit(mut editor, .key_down)
 	assert !editor.running
-	println('editor integration: live AppKit input, edit, Save and Save All, undo, tab and project context menus, and dirty close passed')
+	println('editor integration: live AppKit input, edit, Save and Save All, undo, tab dragging, context menus, and dirty close passed')
 }

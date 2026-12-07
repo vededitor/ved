@@ -73,6 +73,7 @@ fn (mut editor Editor) activate_tab(index int) {
 
 fn (mut editor Editor) tab_changed() {
 	editor.cancel_paste()
+	editor.cancel_tab_drag()
 	editor.mouse_selection = MouseSelection{}
 	editor.project.focused = false
 	editor.status = ''
@@ -92,6 +93,19 @@ fn (mut editor Editor) move_tab(index int, left bool) {
 		editor.report(if left { 'This is already the first tab.' } else { 'This is already the last tab.' })
 		return
 	}
+	editor.reorder_tab(index, target)
+}
+
+fn (mut editor Editor) reorder_tab(source int, target int) {
+	if source == target || source < 0 || source >= editor.tabs.len || target < 0 || target >= editor.tabs.len { return }
+	step := if source < target { 1 } else { -1 }
+	for index := source; index != target; index += step {
+		editor.swap_tabs(index, index + step)
+	}
+	editor.needs_redraw = true
+}
+
+fn (mut editor Editor) swap_tabs(index int, target int) {
 	// The adjacent slots are disjoint. Use byte storage for the exchange so
 	// only the array owns the documents and no slice retains its backing buffer.
 	unsafe {
@@ -108,7 +122,6 @@ fn (mut editor Editor) move_tab(index int, left bool) {
 	} else if editor.active_tab == target {
 		editor.active_tab = index
 	}
-	editor.needs_redraw = true
 }
 
 fn (mut editor Editor) close_tab(index int) {
@@ -202,7 +215,11 @@ fn (editor &Editor) tab_layout() TabLayout {
 	}
 	width := imin(preferred_tab_width, imax(1, arrows_x))
 	count := imin(editor.tabs.len, imax(1, arrows_x / width))
-	first := imax(0, imin(editor.active_tab + 1 - count, editor.tabs.len - count))
+	first := if editor.tab_drag.source >= 0 {
+		imin(editor.tab_drag.first, editor.tabs.len - count)
+	} else {
+		imax(0, imin(editor.active_tab + 1 - count, editor.tabs.len - count))
+	}
 	return TabLayout{ first: first, count: count, width: width, arrows_x: arrows_x }
 }
 
@@ -230,6 +247,7 @@ fn (mut editor Editor) click_tab_bar(x f64) {
 		editor.close_tab(index)
 	} else {
 		editor.activate_tab(index)
+		editor.tab_drag = TabDrag{ source: index, start_x: x, first: layout.first }
 	}
 }
 
@@ -286,5 +304,10 @@ fn (mut editor Editor) draw_tabs() ! {
 		editor.window.draw_text(&previous_mark, left + layout.arrows_x + 9, 8, 16, if editor.active_tab > 0 { foreground } else { muted })!
 		editor.window.draw_text(&next_mark, left + layout.arrows_x + tab_arrow_width + 9, 8, 16,
 			if editor.active_tab + 1 < editor.tabs.len { foreground } else { muted })!
+	}
+	if editor.tab_drag.boundary >= 0 {
+		x := left + (editor.tab_drag.boundary - layout.first) * layout.width
+		editor.window.fill_rect(editorplatform.Rect{ x: fmax(left, x - 1), y: 3,
+			width: 2, height: tab_bar_height - 6 }, accent)!
 	}
 }

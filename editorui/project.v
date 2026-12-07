@@ -78,6 +78,7 @@ fn (mut editor Editor) copy_path(relative bool) ! {
 }
 
 fn (mut editor Editor) focus_project() {
+	editor.cancel_tab_drag()
 	if !editor.project.focused {
 		editor.tabs[editor.active_tab].document.break_undo_group()
 		editor.cancel_paste()
