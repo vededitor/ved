@@ -52,6 +52,9 @@ def prove():
         # The established inventory independently validates ranking provenance,
         # source identities and completed/pending records in committed metadata.
         historical = inventory(snapshot, ranking_limit=800)
+        after700 = [row for row in historical['uncovered_sources'] if row['rank'] >= 701]
+        eligible_after700 = [row for row in after700 if row['status'] == 'no_published_primary_translation']
+        assert {row['source_path'] for row in eligible_after700} == sources, 'selection must exhaust the remaining unclaimed in-scope sources'
         ranking = snapshot.read('top800.txt')
         assert ranking == (ROOT / 'top800.txt').read_bytes(), 'ranking changed since selection'
         ranked = {int(rank): path for rank, path in re.findall(
@@ -128,6 +131,11 @@ def prove():
                 selected_module_directories=len(checked)),
             checked_metadata_path_blob_map_sha256=digest(canonical(metadata_identity)),
             ranking=historical['ranking'],
+            in_scope_availability=dict(rank_range=[701, 800], eligible_count=len(eligible_after700),
+                eligible_ranks=[row['rank'] for row in eligible_after700],
+                excluded_reservations=[row for row in historical['excluded_reservations'] if row['rank'] >= 701],
+                requested_count=selected['requested_source_count'],
+                additional_scope_required=max(0, selected['requested_source_count'] - len(eligible_after700))),
             matches=dict(primary_maps=matching_maps, manifest_claims=matching_manifests,
                          reservations=matching_reservations, completed_translations=completed),
             modules=checked,

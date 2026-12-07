@@ -1,0 +1,128 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 e34fe25",
+    "launcher_version": "V 0.5.3 e34fe25",
+    "revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+    "upstream_modified": false,
+    "entrypoint": "v3_ownership",
+    "ownership_entrypoint": "v3_ownership",
+    "embedded_revision": "e34fe25",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "c680d20c86b198b3fc2129b5fe3d94d3a1423c217e363db09878e853928deffe",
+    "ownership_executable_sha256": "c680d20c86b198b3fc2129b5fe3d94d3a1423c217e363db09878e853928deffe"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after700_batch2.py": "da4a5f42be821899814252c7f94d22df9bf1ca78c29ab7e5dd4c433426f6e80f",
+    "scripts/audit_after700_batch2.py": "c20be892b914f6d217ebba5885251ed527b0c1fbb5f0e87f79a4efa922c1c9ff",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/iosplatform_translation.json": "490c47a4bd93f126bcce676594701986b5dd7f7ca986109a94ac48956861d933"
+  },
+  "source_audit": {
+    "rank": 711,
+    "module": "iosplatform",
+    "source_path": "crates/gpui_ios/src/ios/platform.rs",
+    "source_blob": "f1c5be758de38256a2e1ca1c4d4815f428817ecd",
+    "production_functions": 65,
+    "production_comment_tokens": 39,
+    "passed": true
+  },
+  "module": {
+    "rank": 711,
+    "module": "iosplatform",
+    "source_path": "crates/gpui_ios/src/ios/platform.rs",
+    "source_blob": "f1c5be758de38256a2e1ca1c4d4815f428817ecd",
+    "production_functions": 65,
+    "production_comment_tokens": 39,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "iosplatform/behavior_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "iosplatform/ownership_fixtures/callback_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/after700_batch2/iosplatform/iosplatform_callback_move.v:8:10: error: use of moved value: `callback.capture`; move occurs because `callback.capture` has type `iosplatform.Resource`, which does not implement `Copy`; value moved into function `iosplatform.IosPlatform.on_open_urls`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "iosplatform/ownership_fixtures/payload_escape.v.txt",
+        "line": 6,
+        "diagnostic": "build/after700_batch2/iosplatform/iosplatform_payload_escape.v:6:9: error: cannot return a reference to local storage `owner`",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "iosplatform/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "iosplatform/behavior_test.v": "2c4d70ca31dec29a50cb3f69bec571e74f43fb25f1ddb70fb2f888a212c9e11f",
+    "iosplatform/native.v": "5640bb833d7a6f1384d40dec9fc491d058f2011f8a5af06f6facd14e2b69b4ae",
+    "iosplatform/ownership.v": "96c5839c44b99ddd33533562bd9273df94e333792923a4f8dbada516d68a9328",
+    "iosplatform/ownership_fixtures/callback_move.v.txt": "76eed1d51b098e5e59a42cf2edd2c8bbc56e092a5d1eac0b018b59f28bd29bc2",
+    "iosplatform/ownership_fixtures/payload_escape.v.txt": "48721408d0c71a3e5cdb11c9647dc3615fb6db66d5af64aaf79152e900be5174",
+    "iosplatform/ownership_fixtures/positive.v.txt": "495cca2d762eb7d256b5da98e83a53965796060ce29fa862fe1257889aa62d4f",
+    "iosplatform/platform.v": "4974a273c027422eebfcbee2323048949d88adbd751cd05f081325cb1add9050",
+    "iosplatform/source_comments.v": "ad4826a53b32e48c38bd70c14de785f3b7e460fc94a35a9de6382e4218c8afdb",
+    "iosplatform/tasks.v": "4a86b0af0639e6c551e48c3e4a4a3e348bad3225e6439f51ce6179a0c4c2e134"
+  }
+}

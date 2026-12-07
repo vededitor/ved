@@ -1,0 +1,793 @@
+{
+  "module": "iosplatform",
+  "rank": 711,
+  "source_path": "crates/gpui_ios/src/ios/platform.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "f1c5be758de38256a2e1ca1c4d4815f428817ecd",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      519
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "default",
+      "rust_owner": "impl Default for IosPlatform",
+      "source_line": 62,
+      "file": "iosplatform/ownership.v",
+      "symbols": [
+        "default_platform"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl IosPlatform",
+      "source_line": 68,
+      "file": "iosplatform/ownership.v",
+      "symbols": [
+        "new_platform",
+        "DisplayNotifier.notify",
+        "DisplayTask.pump"
+      ]
+    },
+    {
+      "rust": "root_view_controller",
+      "rust_owner": "impl IosPlatform",
+      "source_line": 116,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.root_view_controller"
+      ]
+    },
+    {
+      "rust": "presented_view_controller",
+      "rust_owner": "impl IosPlatform",
+      "source_line": 134,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.presented_view_controller"
+      ]
+    },
+    {
+      "rust": "dismiss_presented_browser",
+      "rust_owner": "impl IosPlatform",
+      "source_line": 142,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.dismiss_presented_browser"
+      ]
+    },
+    {
+      "rust": "open_url_with_system",
+      "rust_owner": "impl IosPlatform",
+      "source_line": 162,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.open_url_with_system"
+      ]
+    },
+    {
+      "rust": "id",
+      "rust_owner": "impl PlatformKeyboardLayout for IosKeyboardLayout",
+      "source_line": 176,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosKeyboardLayout.id"
+      ]
+    },
+    {
+      "rust": "name",
+      "rust_owner": "impl PlatformKeyboardLayout for IosKeyboardLayout",
+      "source_line": 180,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosKeyboardLayout.name"
+      ]
+    },
+    {
+      "rust": "platform_info",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 186,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.platform_info"
+      ]
+    },
+    {
+      "rust": "on_displays_changed",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 193,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.on_displays_changed"
+      ]
+    },
+    {
+      "rust": "background_executor",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 197,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.background_executor"
+      ]
+    },
+    {
+      "rust": "foreground_executor",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 201,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.foreground_executor"
+      ]
+    },
+    {
+      "rust": "text_system",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 205,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.text_system"
+      ]
+    },
+    {
+      "rust": "run",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 209,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.run"
+      ]
+    },
+    {
+      "rust": "quit",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 213,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.quit"
+      ]
+    },
+    {
+      "rust": "restart",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 219,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.restart"
+      ]
+    },
+    {
+      "rust": "activate",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 224,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.activate"
+      ]
+    },
+    {
+      "rust": "hide",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 228,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.hide"
+      ]
+    },
+    {
+      "rust": "hide_other_apps",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 232,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.hide_other_apps"
+      ]
+    },
+    {
+      "rust": "unhide_other_apps",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 236,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.unhide_other_apps"
+      ]
+    },
+    {
+      "rust": "displays",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 240,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.displays"
+      ]
+    },
+    {
+      "rust": "primary_display",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 246,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.primary_display"
+      ]
+    },
+    {
+      "rust": "active_window",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 250,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.active_window"
+      ]
+    },
+    {
+      "rust": "open_window",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 256,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.open_window"
+      ]
+    },
+    {
+      "rust": "window_appearance",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 266,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.window_appearance"
+      ]
+    },
+    {
+      "rust": "open_url",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 278,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.open_url"
+      ]
+    },
+    {
+      "rust": "on_open_urls",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 300,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.on_open_urls"
+      ]
+    },
+    {
+      "rust": "register_url_scheme",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 304,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.register_url_scheme"
+      ]
+    },
+    {
+      "rust": "prompt_for_paths",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 309,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.prompt_for_paths"
+      ]
+    },
+    {
+      "rust": "prompt_for_new_path",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 323,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.prompt_for_new_path"
+      ]
+    },
+    {
+      "rust": "can_select_mixed_files_and_dirs",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 338,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.can_select_mixed_files_and_dirs"
+      ]
+    },
+    {
+      "rust": "reveal_path",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 342,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.reveal_path"
+      ]
+    },
+    {
+      "rust": "open_with_system",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 346,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.open_with_system"
+      ]
+    },
+    {
+      "rust": "on_quit",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 350,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.on_quit"
+      ],
+      "additional_targets": [
+        {
+          "file": "iosplatform/ownership.v",
+          "symbols": [
+            "IosPlatform.deliver"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "on_reopen",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 357,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.on_reopen"
+      ]
+    },
+    {
+      "rust": "on_system_wake",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 361,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.on_system_wake"
+      ]
+    },
+    {
+      "rust": "on_system_sleep",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 363,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.on_system_sleep"
+      ]
+    },
+    {
+      "rust": "prevent_idle_sleep",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 365,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.prevent_idle_sleep"
+      ]
+    },
+    {
+      "rust": "on_app_lifecycle",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 371,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.on_app_lifecycle"
+      ]
+    },
+    {
+      "rust": "on_memory_warning",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 375,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.on_memory_warning"
+      ]
+    },
+    {
+      "rust": "set_menus",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 379,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.set_menus"
+      ]
+    },
+    {
+      "rust": "set_dock_menu",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 384,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.set_dock_menu"
+      ]
+    },
+    {
+      "rust": "on_app_menu_action",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 388,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.on_app_menu_action"
+      ]
+    },
+    {
+      "rust": "on_will_open_app_menu",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 392,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.on_will_open_app_menu"
+      ]
+    },
+    {
+      "rust": "on_validate_app_menu_command",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 396,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.on_validate_app_menu_command"
+      ]
+    },
+    {
+      "rust": "app_path",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 400,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.app_path"
+      ]
+    },
+    {
+      "rust": "path_for_auxiliary_executable",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 406,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.path_for_auxiliary_executable"
+      ]
+    },
+    {
+      "rust": "set_cursor_style",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 411,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.set_cursor_style"
+      ]
+    },
+    {
+      "rust": "hide_cursor_until_mouse_moves",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 415,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.hide_cursor_until_mouse_moves"
+      ]
+    },
+    {
+      "rust": "is_cursor_visible",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 417,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.is_cursor_visible"
+      ]
+    },
+    {
+      "rust": "should_auto_hide_scrollbars",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 421,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.should_auto_hide_scrollbars"
+      ]
+    },
+    {
+      "rust": "write_to_clipboard",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 425,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.write_to_clipboard"
+      ]
+    },
+    {
+      "rust": "read_from_clipboard",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 432,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.read_from_clipboard"
+      ]
+    },
+    {
+      "rust": "write_credentials",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 439,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.write_credentials"
+      ],
+      "additional_targets": [
+        {
+          "file": "iosplatform/tasks.v",
+          "symbols": [
+            "CredentialJob.execute"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "read_credentials",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 447,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.read_credentials"
+      ],
+      "additional_targets": [
+        {
+          "file": "iosplatform/tasks.v",
+          "symbols": [
+            "CredentialJob.execute"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "delete_credentials",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 453,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.delete_credentials"
+      ],
+      "additional_targets": [
+        {
+          "file": "iosplatform/tasks.v",
+          "symbols": [
+            "CredentialJob.execute"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "on_keyboard_layout_change",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 459,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.on_keyboard_layout_change"
+      ]
+    },
+    {
+      "rust": "thermal_state",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 463,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.thermal_state"
+      ]
+    },
+    {
+      "rust": "on_thermal_state_change",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 467,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.on_thermal_state_change"
+      ]
+    },
+    {
+      "rust": "power_mode",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 472,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.power_mode"
+      ]
+    },
+    {
+      "rust": "on_power_mode_change",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 476,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.on_power_mode_change"
+      ]
+    },
+    {
+      "rust": "keyboard_layout",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 481,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.keyboard_layout"
+      ]
+    },
+    {
+      "rust": "keyboard_mapper",
+      "rust_owner": "impl Platform for IosPlatform",
+      "source_line": 485,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "IosPlatform.keyboard_mapper"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for IosPlatformState",
+      "source_line": 491,
+      "file": "iosplatform/ownership.v",
+      "symbols": [
+        "IosPlatformState.drop"
+      ]
+    },
+    {
+      "rust": "init_with_url",
+      "rust_owner": "impl SFSafariViewController",
+      "source_line": 517,
+      "file": "iosplatform/platform.v",
+      "symbols": [
+        "init_with_url"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! iOS Platform implementation."
+    },
+    {
+      "source_line": 2,
+      "text": "//!"
+    },
+    {
+      "source_line": 3,
+      "text": "//! This implements the Platform trait for iOS using UIKit."
+    },
+    {
+      "source_line": 4,
+      "text": "//! Key differences from macOS:"
+    },
+    {
+      "source_line": 5,
+      "text": "//! - Uses UIApplication instead of NSApplication"
+    },
+    {
+      "source_line": 6,
+      "text": "//! - No menu bar (iOS apps don't have traditional menus)"
+    },
+    {
+      "source_line": 7,
+      "text": "//! - No windowed mode (iOS apps are always fullscreen on their display)"
+    },
+    {
+      "source_line": 8,
+      "text": "//! - Touch-based input instead of mouse"
+    },
+    {
+      "source_line": 9,
+      "text": "//! - System keyboard handling differs significantly"
+    },
+    {
+      "source_line": 38,
+      "text": "// Match UIScreen enumeration, including displays without a connected scene."
+    },
+    {
+      "source_line": 90,
+      "text": "// UIKit may deliver these synchronously. Defer entering GPUI until the"
+    },
+    {
+      "source_line": 91,
+      "text": "// current native callback has unwound, as with thermal notifications."
+    },
+    {
+      "source_line": 92,
+      "text": "// Screen enumeration is independent of our single connected scene."
+    },
+    {
+      "source_line": 124,
+      "text": "// Legacy hosts can create a GPUI window without supplying a scene."
+    },
+    {
+      "source_line": 172,
+      "text": "/// A simple iOS keyboard layout."
+    },
+    {
+      "source_line": 214,
+      "text": "// iOS apps cannot programmatically quit - they can only be terminated by the user"
+    },
+    {
+      "source_line": 215,
+      "text": "// or the system. We can suspend to background though."
+    },
+    {
+      "source_line": 220,
+      "text": "// iOS apps cannot restart themselves"
+    },
+    {
+      "source_line": 229,
+      "text": "// iOS apps cannot hide themselves"
+    },
+    {
+      "source_line": 233,
+      "text": "// Not applicable on iOS"
+    },
+    {
+      "source_line": 237,
+      "text": "// Not applicable on iOS"
+    },
+    {
+      "source_line": 251,
+      "text": "// iOS typically has one active window"
+    },
+    {
+      "source_line": 252,
+      "text": "// This would need to track the current key window"
+    },
+    {
+      "source_line": 305,
+      "text": "// URL schemes on iOS are registered in Info.plist, not programmatically"
+    },
+    {
+      "source_line": 343,
+      "text": "// iOS doesn't have a file manager like Finder"
+    },
+    {
+      "source_line": 347,
+      "text": "// Would use UIDocumentInteractionController or UIActivityViewController"
+    },
+    {
+      "source_line": 352,
+      "text": "// UIKit's termination notification cannot be vetoed."
+    },
+    {
+      "source_line": 358,
+      "text": "// iOS handles app reopening through scene lifecycle"
+    },
+    {
+      "source_line": 380,
+      "text": "// iOS doesn't have a menu bar"
+    },
+    {
+      "source_line": 381,
+      "text": "// Could potentially integrate with UIMenuBuilder for context menus"
+    },
+    {
+      "source_line": 385,
+      "text": "// iOS doesn't have a dock menu"
+    },
+    {
+      "source_line": 389,
+      "text": "// Not applicable on iOS"
+    },
+    {
+      "source_line": 393,
+      "text": "// Not applicable on iOS"
+    },
+    {
+      "source_line": 397,
+      "text": "// Not applicable on iOS"
+    },
+    {
+      "source_line": 412,
+      "text": "// iOS doesn't have visible cursors (except for Apple Pencil hover on iPad)"
+    },
+    {
+      "source_line": 422,
+      "text": "// iOS always auto-hides scrollbars"
+    },
+    {
+      "source_line": 460,
+      "text": "// iOS handles keyboard layout changes differently"
+    },
+    {
+      "source_line": 498,
+      "text": "// objc2-safari-services 0.3.2 only includes the macOS SafariServices API."
+    },
+    {
+      "source_line": 499,
+      "text": "// Keep the missing iOS initializer typed here until the generated crate includes it."
+    }
+  ]
+}

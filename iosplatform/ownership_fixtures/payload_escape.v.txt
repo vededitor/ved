@@ -1,0 +1,8 @@
+module main
+import iosplatform
+fn release(_ u64) {}
+fn rejected() &iosplatform.Payload {
+ owner:=iosplatform.native_resource(1,release)
+ return owner.payload() // expected: cannot return a reference to local storage
+}
+fn main() {_=rejected()}

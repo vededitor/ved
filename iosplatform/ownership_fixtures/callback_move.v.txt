@@ -1,0 +1,10 @@
+module main
+import iosplatform
+fn release(_ u64) {}
+fn invoke(_ &iosplatform.Resource,_ &iosplatform.IosPlatform,_ iosplatform.CallbackEvent) bool {return true}
+fn rejected(platform &iosplatform.IosPlatform) {
+ callback:=iosplatform.Callback{capture:iosplatform.native_resource(1,release),invoke:invoke}
+ platform.on_open_urls(callback)
+ println(callback.capture.id()) // expected: use of moved value
+}
+fn main() {}

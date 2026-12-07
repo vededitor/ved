@@ -1,0 +1,18 @@
+module main
+import iosplatform
+fn release(_ u64) {}
+fn main() {
+ mut owner:=iosplatform.native_resource(17,release)
+ assert owner.payload().identity()==17
+ mut clone:=owner.clone()
+ mut weak:=owner.downgrade()
+ owner.drop()
+ assert clone.payload().identity()==17
+ clone.drop()
+ assert weak.upgrade()==none
+ weak.drop()
+ mut task:=iosplatform.ready_task(iosplatform.TaskResult{paths_present:true,paths:['/tmp/selected']})
+ result:=task.try_receive() or {panic('ready task remained pending')}
+ assert result.paths_present && result.paths==['/tmp/selected']
+ task.drop()
+}
