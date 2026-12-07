@@ -101,6 +101,7 @@ fn (mut editor Editor) reload_document() {
 		return
 	}
 	editor.tabs[active].preferred_x = -1
+	editor.tabs[active].caret_at_wrap_end = false
 	editor.changed()
 	editor.report('Reloaded ' + editor.tabs[active].document.path)
 }

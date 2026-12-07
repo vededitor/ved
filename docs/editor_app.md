@@ -232,6 +232,12 @@ Opening and reloading validate UTF-8 and reject NUL-containing binary input.
 UTF-8 BOM and CRLF line endings are preserved. Opening a symbolic link records
 its resolved target. Save As rejects replacing a symbolic link.
 
+The desktop editor checks open files about twice a second. Clean tabs reload
+regular UTF-8 files up to 16 MiB when their contents change. Tabs with unsaved
+changes keep their edits and show an exclamation mark if the disk contents
+change. Missing files, failed reloads, and larger changed files also show a
+warning in the tab and status bar.
+
 Choose **LF (Unix)** or **CRLF (Windows)** from the line endings menu. Press L
 or C to select the respective format, or Esc to cancel. The change applies to
 the active tab and is undoable. When the document contains line breaks, it
@@ -395,6 +401,11 @@ Soft wrapping passed document and application tests, live macOS AppKit and
 Linux arm64 X11 tests, ownership checks, and ASan/UBSan with unmodified upstream
 **V 0.5.3 61e45c5** at source revision `61e45c5c9872fcb7a38da3c174da36a35698c373`.
 
+Open-file monitoring passed document and application tests, live macOS
+AppKit and Linux arm64 X11 tests, ownership checks, and ASan/UBSan with
+unmodified upstream **V 0.5.3 827b198** at source revision
+`827b1985bd52e39aa51f3476d1332f676f2a84ff`.
+
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision
 `c8ea997ed79c25b3be7807d6295aa52be384e2d0`. The same compiler exported
@@ -479,7 +490,7 @@ and UTF-8 clipboard transfers including INCR and timeout recovery passed.
 
 This target supplies local editing with a project sidebar, document tabs, and
 lexical highlighting on macOS and Linux X11/XWayland. Remaining desktop work
-includes filesystem watching, split panes, a Tree-sitter host, language servers,
+includes project tree watching, split panes, a Tree-sitter host, language servers,
 terminals, Git UI, extensions, collaboration, native Wayland and Windows hosts,
 complex bidirectional selection geometry, OS-native file dialogs,
 and full IME composition display and positioning. Linux clipboard persistence

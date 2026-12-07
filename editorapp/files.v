@@ -74,17 +74,20 @@ fn document_bom_length(bytes &string) int {
 pub fn open_document(path string) !Document {
 	check_path(&path)!
 	absolute := os.abs_path(path)
-	bytes := read_document_file(&absolute)!
+	target := os.real_path(absolute)
+	stamp := disk_stamp(&target)
+	bytes := read_document_file(&target)!
 	bom := document_bom_length(&bytes)
 	contents := bytes[bom..]
 	mut document := new_document(contents)!
 	// Follow a symlink while opening and retain its resolved target. A later
 	// atomic save then replaces the target file, never the user's link itself.
-	document.path = os.real_path(absolute)
+	document.path = target
 	document.saved_text = document.text()
 	document.disk_bytes = bytes
 	document.has_disk_snapshot = true
 	document.has_bom = bom > 0
+	document.observed_disk = stamp
 	return document
 }
 
@@ -97,10 +100,14 @@ pub fn (mut d Document) reload() ! {
 	if os.is_link(d.path) {
 		return error('The original file is now a symbolic link. Open its target separately.')
 	}
-	bytes := read_document_file(&d.path)!
+	stamp := disk_stamp(&d.path)
+	d.apply_disk_snapshot(read_document_file(&d.path)!, stamp)!
+}
+
+fn (mut d Document) apply_disk_snapshot(bytes string, stamp DiskStamp) ! {
 	bom := document_bom_length(&bytes)
 	text, ending := normalize_reload_text(&bytes[bom..]) or {
-		unsafe { bytes.free() }
+		drop_owned(bytes)
 		return err
 	}
 	mut transaction := ?tb.Lamport(none)
@@ -125,6 +132,8 @@ pub fn (mut d Document) reload() ! {
 	d.saved_text = text
 	d.disk_bytes = bytes
 	d.has_bom = bom > 0
+	d.observed_disk = stamp
+	d.disk_status_value = .current
 }
 
 fn normalize_reload_text(contents &string) !(string, tb.LineEnding) {
@@ -183,7 +192,7 @@ pub fn (mut d Document) save_as(path string) ! {
 	}
 	text := d.buffer.snapshot_value.text_with_line_endings()
 	bytes := if d.has_bom { utf8_bom + text } else { text.clone() }
-	atomic_replace(&target, &bytes)!
+	stamp := atomic_replace(&target, &bytes)!
 	// Updating the saved baseline is the final step, after write, sync, close,
 	// replacement and directory sync. Every error leaves path/history/baseline
 	// unchanged, so the UI cannot report a failed save as a clean document.
@@ -192,6 +201,8 @@ pub fn (mut d Document) save_as(path string) ! {
 	d.saved_line_ending = d.line_ending()
 	d.disk_bytes = bytes
 	d.has_disk_snapshot = true
+	d.observed_disk = if stamp.status == .current { ?DiskStamp(stamp) } else { none }
+	d.disk_status_value = .current
 	d.break_undo_group()
 }
 
@@ -254,7 +265,7 @@ fn (mut handle SaveDescriptor) sync_and_close() ! {
 	}
 }
 
-fn atomic_replace(path &string, bytes &string) ! {
+fn atomic_replace(path &string, bytes &string) !DiskStamp {
 	$if windows {
 		// Do not implement replacement as remove-then-rename: that could destroy
 		// the previous file when replacement fails. The Windows host must supply
@@ -291,12 +302,15 @@ fn atomic_replace(path &string, bytes &string) ! {
 			if C.fchmod(output.fd, old.mode & 0o7777) != 0 { return os.error_posix() }
 		}
 		output.sync_and_close()!
+		written := disk_stamp(&temporary)
 		// Direct rename preserves exact path semantics: os.rename also accepts
 		// directory destinations, which must never redirect an editor save.
 		if C.rename(&char(temporary.str), &char(path.str)) != 0 { return os.error_posix() }
+		stamp := disk_stamp(path)
 		mut directory_owner := open_save_descriptor(&parent, true)!
 		if C.fsync(directory_owner.fd) != 0 {
 			return error('The file was replaced but its directory could not be synced: ${os.error_posix()}')
 		}
+		return if written.same_written_file(stamp) { stamp } else { DiskStamp{ status: .unavailable } }
 	}
 }

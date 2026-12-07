@@ -241,6 +241,13 @@ fn check_live_macos(path &string) {
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .none && editor.document().text() == 'refreshed\n'
 	assert !editor.document().is_dirty()
+	os.write_file(path.clone(), 'external\n') or { panic(err) }
+	editor.check_disk_changes()
+	editor.frame() or { panic(err) }
+	assert editor.document().text() == 'external\n' && !editor.document().is_dirty()
+	assert C.zp_test_post_key(c'z', 6, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == 'refreshed\n' && editor.document().is_dirty()
 	assert C.zp_test_post_key(c'z', 6, 1) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().text() == initial && editor.document().is_dirty()

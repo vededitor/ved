@@ -54,6 +54,8 @@ mut:
 	saved_text          string
 	saved_line_ending   tb.LineEnding
 	disk_bytes          string
+	observed_disk       ?DiskStamp
+	disk_status_value   DiskStatus
 	has_disk_snapshot   bool
 	has_bom             bool
 }

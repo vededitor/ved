@@ -1,0 +1,139 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module editorapp
+
+import os
+
+// Bound the amount of file I/O and buffer work the window loop performs
+// automatically. The existing Reload File action also handles larger files.
+const auto_reload_max_bytes = 16 * 1024 * 1024
+
+pub enum DiskStatus {
+	current
+	changed
+	missing
+	unavailable
+}
+
+struct DiskStamp implements Copy {
+	device        u64
+	inode         u64
+	size          u64
+	modified_sec  i64
+	modified_nsec i64
+	changed_sec   i64
+	changed_nsec  i64
+	mode          u32
+	status        DiskStatus
+}
+
+// Renaming an inode can change ctime. Compare the written inode and its
+// content metadata across the rename before accepting an after-save stamp.
+fn (stamp DiskStamp) same_written_file(other DiskStamp) bool {
+	return stamp.status == .current && other.status == .current && stamp.device == other.device
+		&& stamp.inode == other.inode && stamp.size == other.size && stamp.mode == other.mode
+		&& stamp.modified_sec == other.modified_sec && stamp.modified_nsec == other.modified_nsec
+}
+
+$if linux || macos {
+	#include "@VMODROOT/editorapp/disk_stamp.h"
+	#include <fcntl.h>
+	#include <unistd.h>
+
+	@[typedef]
+	struct C.zed_v_disk_stamp {
+		device        u64
+		inode         u64
+		size          u64
+		modified_sec  i64
+		modified_nsec i64
+		changed_sec   i64
+		changed_nsec  i64
+		mode          u32
+	}
+
+	fn C.zed_v_read_stamp(path &char, fd int, stamp &C.zed_v_disk_stamp) int
+
+	fn read_native_stamp(path &string, fd int) DiskStamp {
+		mut native := C.zed_v_disk_stamp{}
+		result := C.zed_v_read_stamp(path.str, fd, &native)
+		if result == C.ENOENT || result == C.ENOTDIR { return DiskStamp{ status: .missing } }
+		if result != 0 { return DiskStamp{ status: .unavailable } }
+		return DiskStamp{
+			device:        native.device
+			inode:         native.inode
+			size:          native.size
+			modified_sec:  native.modified_sec
+			modified_nsec: native.modified_nsec
+			changed_sec:   native.changed_sec
+			changed_nsec:  native.changed_nsec
+			mode:          native.mode
+			status:        if (native.mode & C.S_IFMT) == C.S_IFREG { .current } else { .unavailable }
+		}
+	}
+}
+
+fn disk_stamp(path &string) DiskStamp {
+	$if linux || macos {
+		return read_native_stamp(path, -1)
+	} $else {
+		return DiskStamp{}
+	}
+}
+
+fn read_monitored_file(path &string, stamp DiskStamp) !string {
+	$if linux || macos {
+		fd := C.open(&char(path.str), C.O_RDONLY | C.O_CLOEXEC | C.O_NOFOLLOW | C.O_NONBLOCK, 0)
+		if fd < 0 { return os.error_posix() }
+		defer { C.close(fd) }
+		if read_native_stamp(path, fd) != stamp { return error('File changed before it was read.') }
+		bytes, length := os.fd_read(fd, int(stamp.size) + 1)
+		if length < 0 { return os.error_posix() }
+		if u64(length) != stamp.size || read_native_stamp(path, fd) != stamp || disk_stamp(path) != stamp {
+			drop_owned(bytes)
+			return error('File changed while it was being read.')
+		}
+		return bytes
+	} $else {
+		return error('File monitoring requires a native desktop host.')
+	}
+}
+
+pub fn (d &Document) disk_status() DiskStatus { return d.disk_status_value }
+
+// Return true when a clean document accepted a newer disk snapshot. Remember
+// the examined metadata so unchanged files do not cause reads or redraws.
+pub fn (mut d Document) check_disk() bool {
+	$if !linux && !macos {
+		return false
+	}
+	if !d.has_saved_file() || d.path.len == 0 { return false }
+	stamp := disk_stamp(&d.path)
+	if previous := d.observed_disk {
+		if previous == stamp { return false }
+	}
+	d.observed_disk = stamp
+	d.disk_status_value = stamp.status
+	if stamp.status != .current { return false }
+	if stamp.size > auto_reload_max_bytes {
+		d.disk_status_value = .changed
+		return false
+	}
+	bytes := read_monitored_file(&d.path, stamp) or {
+		d.disk_status_value = .unavailable
+		return false
+	}
+	if bytes == d.disk_bytes {
+		drop_owned(bytes)
+		return false
+	}
+	if d.is_dirty() {
+		drop_owned(bytes)
+		d.disk_status_value = .changed
+		return false
+	}
+	d.apply_disk_snapshot(bytes, stamp) or {
+		d.disk_status_value = .unavailable
+		return false
+	}
+	return true
+}

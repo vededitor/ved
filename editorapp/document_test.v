@@ -797,6 +797,69 @@ fn test_external_modification_and_readonly_errors_preserve_disk_bytes() {
 	assert document.is_dirty()
 }
 
+fn test_disk_check_reloads_clean_files_without_losing_selection_or_undo() {
+	directory := document_test_directory()
+	defer { os.rmdir_all(directory) or {} }
+	path := os.join_path(directory, 'monitor.txt')
+	before := 'first\ncafé\n'
+	after := 'other\ncafé\n'
+	os.write_file(path, before) or { panic(err) }
+	mut document := open_document(path.clone()) or { panic(err) }
+	document.select_range(before.len - 1, 'first\n'.len)
+	assert !document.check_disk()
+	// The edit has the same size and normally the same whole-second mtime.
+	os.write_file(path, after) or { panic(err) }
+	assert document.check_disk()
+	assert document.disk_status() == .current && !document.is_dirty()
+	assert document.text() == after && document.selected_text() == 'café'
+	assert document.cursor < document.anchor
+	assert !document.check_disk()
+	assert document.undo() && document.text() == before && document.is_dirty()
+	assert !document.check_disk() && document.text() == before
+	assert document.redo() && document.text() == after && !document.is_dirty()
+	document.save() or { panic(err) }
+	assert !document.check_disk() && document.disk_status() == .current
+}
+
+fn test_disk_check_retains_text_for_conflicts_missing_files_and_invalid_replacements() {
+	directory := document_test_directory()
+	defer { os.rmdir_all(directory) or {} }
+	path := os.join_path(directory, 'monitor.txt')
+	os.write_file(path, 'initial') or { panic(err) }
+	mut document := open_document(path.clone()) or { panic(err) }
+	document.insert('local ') or { panic(err) }
+	os.write_file(path, 'external') or { panic(err) }
+	assert !document.check_disk() && document.disk_status() == .changed
+	assert document.is_dirty() && document.text() == 'local initial'
+	mut rejected := false
+	document.save() or { rejected = true }
+	assert rejected
+	assert os.read_file(path) or { panic(err) } == 'external'
+	document.reload() or { panic(err) }
+	assert document.disk_status() == .current && document.text() == 'external'
+	os.rm(path) or { panic(err) }
+	assert !document.check_disk() && document.disk_status() == .missing
+	assert document.text() == 'external'
+	other := os.join_path(directory, 'other.txt')
+	os.write_file(other, 'other file') or { panic(err) }
+	os.symlink(other, path) or { panic(err) }
+	assert !document.check_disk() && document.disk_status() == .unavailable
+	assert document.text() == 'external'
+	os.rm(path) or { panic(err) }
+	os.write_file(path, 'binary\x00file') or { panic(err) }
+	assert !document.check_disk() && document.disk_status() == .unavailable
+	assert document.text() == 'external' && !document.is_dirty()
+	// An editor that saves using rename replaces the inode under our path.
+	replacement := os.join_path(directory, 'replacement.txt')
+	os.write_file(replacement, '\xef\xbb\xbfrestored\r\n') or { panic(err) }
+	os.rename(replacement, path) or { panic(err) }
+	assert document.check_disk() && document.disk_status() == .current
+	assert document.text() == 'restored\n' && document.line_ending_label() == 'CRLF'
+	assert !document.is_dirty()
+	document.save() or { panic(err) }
+	assert os.read_file(path) or { panic(err) } == '\xef\xbb\xbfrestored\r\n'
+}
+
 fn test_reload_updates_saved_bytes_and_keeps_undo_and_selection() {
 	directory := document_test_directory()
 	defer { os.rmdir_all(directory) or {} }

@@ -13,6 +13,7 @@ const accent = editorplatform.Color{ r: 0.34, g: 0.76, b: 0.9 }
 const selection = editorplatform.Color{ r: 0.19, g: 0.34, b: 0.53 }
 const matched = editorplatform.Color{ r: 0.36, g: 0.29, b: 0.12 }
 const bracket_highlight = editorplatform.Color{ r: 0.23, g: 0.39, b: 0.44 }
+const disk_warning_color = editorplatform.Color{ r: 0.93, g: 0.68, b: 0.35 }
 
 pub fn (mut editor Editor) frame() ! {
 	if editor.follow_cursor { editor.ensure_visible()! }
@@ -106,8 +107,11 @@ pub fn (mut editor Editor) frame() ! {
 	editor.window.pop_clip()!
 	control := editor.line_ending_control()
 	editor.window.fill_rect(editorplatform.Rect{ x: 0, y: control.y, width: editor.width, height: control.height }, panel)!
+	disk_status := editor.tabs[active].document.disk_status()
 	status := if editor.status.len > 0 {
 		editor.status.clone()
+	} else if disk_status != .current {
+		disk_status_message(disk_status)
 	} else {
 		'UTF-8    Ln ' + (cursor.row + 1).str() +
 			', Col ' + (cursor.column + 1).str() + (if editor.tabs[active].document.read_only {

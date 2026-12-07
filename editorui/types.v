@@ -80,6 +80,7 @@ mut:
 	needs_redraw      bool = true
 	follow_cursor     bool = true
 	last_blink        i64
+	last_disk_check   i64
 }
 
 pub fn new_editor(document editorapp.Document, window editorplatform.Window, width int, height int) !Editor {
@@ -89,6 +90,7 @@ pub fn new_editor(document editorapp.Document, window editorplatform.Window, wid
 	mut editor := Editor{ tabs: [Tab{ document: document }], window: window, width: width, height: height }
 	editor.update_metrics()!
 	editor.last_blink = time.sys_mono_now() / 1_000_000
+	editor.last_disk_check = editor.last_blink
 	return editor
 }
 
@@ -98,6 +100,10 @@ pub fn (mut editor Editor) run() ! {
 		event := editor.window.poll(if editor.project_search_pending() { 5 } else { 30 })!
 		editor.handle_event(&event)!
 		now := time.sys_mono_now() / 1_000_000
+		if now - editor.last_disk_check >= 500 {
+			editor.last_disk_check = now
+			editor.check_disk_changes()
+		}
 		if now - editor.last_blink >= 500 {
 			editor.last_blink = now
 			editor.caret_visible = !editor.caret_visible

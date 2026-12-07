@@ -236,6 +236,17 @@ python3 - "$test_file" <<'PY'
 import pathlib, sys
 assert pathlib.Path(sys.argv[1]).read_text() == 'edited through X11\nПривет 👩‍💻'
 PY
+printf 'external refresh\n' > "$test_file"
+for attempt in $(seq 1 40); do
+    xdotool key --clearmodifiers ctrl+a ctrl+c
+    clipboard="$(timeout 5s xclip -selection clipboard -out)"
+    if [[ "$clipboard" == 'external refresh' ]]; then break; fi
+    sleep 0.05
+done
+[[ "$clipboard" == 'external refresh' ]]
+xdotool key --clearmodifiers ctrl+z
+wait_for_tab 'roundtrip.txt *'
+xdotool key --clearmodifiers ctrl+shift+r r
 xdotool windowsize "$window_id" 760 500
 for attempt in $(seq 1 100); do
     geometry="$(xdotool getwindowgeometry --shell "$window_id")"

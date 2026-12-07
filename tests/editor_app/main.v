@@ -155,6 +155,7 @@ fn main() {
 	check_line_comment_keys(&root) or { panic(err) }
 	check_word_edit_keys() or { panic(err) }
 	check_reload(&root) or { panic(err) }
+	check_disk_monitor(&root) or { panic(err) }
 	check_mouse_selection() or { panic(err) }
 	check_bracket_keys() or { panic(err) }
 	check_bracket_navigation() or { panic(err) }

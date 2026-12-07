@@ -45,3 +45,36 @@ fn check_reload(root &string) ! {
 	assert editor.document().text() == '' && editor.document().path == ''
 	println('editor integration: reload routing, dirty confirmation, cancel, read failures, and tab isolation passed')
 }
+
+fn check_disk_monitor(root &string) ! {
+	first := os.join_path(*root, 'monitor-first.txt')
+	second := os.join_path(*root, 'monitor-second.txt')
+	os.write_file(first, 'before\n')!
+	os.write_file(second, 'draft\n')!
+	document := editorapp.open_document(first.clone())!
+	mut editor := editorui.new_editor(document, platform.headless(520, 320)!, 520, 320)!
+	editor.open_path(second.clone())!
+	send(mut editor, 0, 0, 'local ')
+	os.write_file(first, 'update\n')!
+	os.write_file(second, 'external\n')!
+	editor.frame()!
+	before := editor.window.pixel_checksum()!
+	editor.check_disk_changes()
+	editor.frame()!
+	assert editor.window.pixel_checksum()! != before
+	assert editor.document().path == second && editor.document().disk_status() == .changed
+	assert editor.document().text() == 'local draft\n'
+	send(mut editor, platform.key_tab, platform.mod_control, '')
+	assert editor.document().path == first && editor.document().text() == 'update\n'
+	assert !editor.document().is_dirty()
+	send(mut editor, `f`, platform.mod_control, '')
+	os.write_file(first, 'again\n')!
+	editor.check_disk_changes()
+	assert editor.prompt == .find && editor.document().text() == 'update\n'
+	send(mut editor, platform.key_escape, 0, '')
+	editor.check_disk_changes()
+	assert editor.status.contains('Reloaded') && editor.document().text() == 'again\n'
+	send(mut editor, `z`, platform.mod_control, '')
+	assert editor.document().text() == 'update\n' && editor.document().is_dirty()
+	println('editor integration: automatic disk reload, conflict rendering, modal deferral, and undo passed')
+}

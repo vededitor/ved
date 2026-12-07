@@ -169,7 +169,6 @@ fn (mut editor Editor) draw_tabs() ! {
 	layout := editor.tab_layout()
 	left := editor.project_width()
 	pane_width := editor.width - left
-	dirty_mark := '•'
 	close_mark := '×'
 	previous_mark := '‹'
 	next_mark := '›'
@@ -184,12 +183,14 @@ fn (mut editor Editor) draw_tabs() ! {
 		}
 		title := editor.tab_title(index)
 		dirty := editor.tabs[index].document.is_dirty()
-		reserved := if dirty { 48 } else { tab_close_width }
+		warning := editor.tabs[index].document.disk_status() != .current
+		reserved := if dirty && warning { 61 } else if dirty || warning { 48 } else { tab_close_width }
 		editor.window.push_clip(editorplatform.Rect{ x: x, width: fmax(1, layout.width - reserved), height: tab_bar_height })!
 		editor.window.draw_text(&title, x + 12, 10, 13, if active { foreground } else { muted })!
 		editor.window.pop_clip()!
-		if dirty && layout.width > reserved {
-			editor.window.draw_text(&dirty_mark, x + layout.width - 43, 9, 14, accent)!
+		if (dirty || warning) && layout.width > reserved {
+			mark := if dirty && warning { '• !' } else if dirty { '•' } else { '!' }
+			editor.window.draw_text(&mark, x + layout.width - reserved + 5, 9, 14, if warning { disk_warning_color } else { accent })!
 		}
 		if layout.width > tab_close_width {
 			editor.window.draw_text(&close_mark, x + layout.width - 20, 9, 14, muted)!
