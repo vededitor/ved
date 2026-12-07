@@ -1,0 +1,252 @@
+{
+  "rank": 770,
+  "module": "nativekernel",
+  "source_path": "crates/repl/src/kernels/native_kernel.rs",
+  "source_bytes": 15003,
+  "source_lines": 460,
+  "source_blob": "caf28e0f7968453ecdb8005a974ead19abe7df4f",
+  "production_lines": 403,
+  "status": "in_progress",
+  "translation_map": "docs/nativekernel_translation.json",
+  "existing_primary_map": false,
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      403
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "eq",
+      "rust_owner": "impl PartialEq for LocalKernelSpecification",
+      "source_line": 35,
+      "file": "nativekernel/kernel.v",
+      "symbols": [
+        "LocalKernelSpecification.equals"
+      ]
+    },
+    {
+      "rust": "command",
+      "rust_owner": "impl LocalKernelSpecification",
+      "source_line": 44,
+      "file": "nativekernel/kernel.v",
+      "symbols": [
+        "LocalKernelSpecification.command"
+      ]
+    },
+    {
+      "rust": "peek_ports",
+      "rust_owner": "free",
+      "source_line": 79,
+      "file": "nativekernel/kernel.v",
+      "symbols": [
+        "peek_ports"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl Debug for NativeRunningKernel",
+      "source_line": 105,
+      "file": "nativekernel/kernel.v",
+      "symbols": [
+        "NativeRunningKernel.str"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl NativeRunningKernel",
+      "source_line": 113,
+      "file": "nativekernel/kernel.v",
+      "symbols": [
+        "new_kernel"
+      ],
+      "additional_targets": [
+        {
+          "file": "nativekernel/kernel.v",
+          "symbols": [
+            "LogTask.run",
+            "StatusTask.run"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "request_tx",
+      "rust_owner": "impl RunningKernel for NativeRunningKernel",
+      "source_line": 263,
+      "file": "nativekernel/kernel.v",
+      "symbols": [
+        "NativeRunningKernel.request_tx"
+      ]
+    },
+    {
+      "rust": "stdin_tx",
+      "rust_owner": "impl RunningKernel for NativeRunningKernel",
+      "source_line": 267,
+      "file": "nativekernel/kernel.v",
+      "symbols": [
+        "NativeRunningKernel.stdin_tx"
+      ]
+    },
+    {
+      "rust": "working_directory",
+      "rust_owner": "impl RunningKernel for NativeRunningKernel",
+      "source_line": 271,
+      "file": "nativekernel/kernel.v",
+      "symbols": [
+        "NativeRunningKernel.working_directory"
+      ]
+    },
+    {
+      "rust": "execution_state",
+      "rust_owner": "impl RunningKernel for NativeRunningKernel",
+      "source_line": 275,
+      "file": "nativekernel/kernel.v",
+      "symbols": [
+        "NativeRunningKernel.execution_state"
+      ]
+    },
+    {
+      "rust": "set_execution_state",
+      "rust_owner": "impl RunningKernel for NativeRunningKernel",
+      "source_line": 279,
+      "file": "nativekernel/kernel.v",
+      "symbols": [
+        "NativeRunningKernel.set_execution_state"
+      ]
+    },
+    {
+      "rust": "kernel_info",
+      "rust_owner": "impl RunningKernel for NativeRunningKernel",
+      "source_line": 283,
+      "file": "nativekernel/kernel.v",
+      "symbols": [
+        "NativeRunningKernel.kernel_info"
+      ]
+    },
+    {
+      "rust": "set_kernel_info",
+      "rust_owner": "impl RunningKernel for NativeRunningKernel",
+      "source_line": 287,
+      "file": "nativekernel/kernel.v",
+      "symbols": [
+        "NativeRunningKernel.set_kernel_info"
+      ]
+    },
+    {
+      "rust": "force_shutdown",
+      "rust_owner": "impl RunningKernel for NativeRunningKernel",
+      "source_line": 291,
+      "file": "nativekernel/kernel.v",
+      "symbols": [
+        "NativeRunningKernel.force_shutdown"
+      ]
+    },
+    {
+      "rust": "kill",
+      "rust_owner": "impl RunningKernel for NativeRunningKernel",
+      "source_line": 296,
+      "file": "nativekernel/kernel.v",
+      "symbols": [
+        "NativeRunningKernel.kill"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for NativeRunningKernel",
+      "source_line": 305,
+      "file": "nativekernel/kernel.v",
+      "symbols": [
+        "NativeRunningKernel.drop"
+      ]
+    },
+    {
+      "rust": "read_kernelspec_at",
+      "rust_owner": "free",
+      "source_line": 311,
+      "file": "nativekernel/kernel.v",
+      "symbols": [
+        "read_kernelspec_at"
+      ]
+    },
+    {
+      "rust": "read_kernels_dir",
+      "rust_owner": "free",
+      "source_line": 339,
+      "file": "nativekernel/kernel.v",
+      "symbols": [
+        "read_kernels_dir"
+      ]
+    },
+    {
+      "rust": "local_kernel_specifications",
+      "rust_owner": "free",
+      "source_line": 360,
+      "file": "nativekernel/kernel.v",
+      "symbols": [
+        "local_kernel_specifications"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 79,
+      "text": "// Find a set of open ports. This creates a listener with port set to 0. The listener will be closed at the end when it goes out of scope."
+    },
+    {
+      "source_line": 80,
+      "text": "// There's a race condition between closing the ports and usage by a kernel, but it's inherent to the Jupyter protocol."
+    },
+    {
+      "source_line": 118,
+      "text": "// todo: convert to weak view"
+    },
+    {
+      "source_line": 312,
+      "text": "// Path should be a directory to a jupyter kernelspec, as in"
+    },
+    {
+      "source_line": 313,
+      "text": "// /usr/local/share/jupyter/kernels/python3"
+    },
+    {
+      "source_line": 339,
+      "text": "/// Read a directory of kernelspec directories"
+    },
+    {
+      "source_line": 363,
+      "text": "// Pick up any kernels from conda or conda environment"
+    },
+    {
+      "source_line": 370,
+      "text": "// Search for kernels inside the base python environment"
+    }
+  ],
+  "ownership_adaptations": [
+    {
+      "rust_type": "Arc<dyn Fs>, Arc<Child>, Entity<Session>",
+      "v_type": "arc.Arc[SharedFilesystem], arc.Arc[ProcessResource], arc.Arc[Session]",
+      "policy": "All tasks retain the same native process, filesystem and session services. Mutable status notifications go through the live session, without snapshots."
+    },
+    {
+      "rust_type": "Option<Task<()>>, Drop and mpsc::Sender clones",
+      "v_type": "owned StatusTaskGuard, Drop and Sender retaining Arc[Channel]",
+      "policy": "Kernel kill cancels the status task, closes both shared channels and kills the process. Drop first removes its connection file then kills. A process resource closes when its last task/kernel owner is released."
+    },
+    {
+      "rust_type": "&PathBuf, &ExecutionState, Option<&KernelInfoReply>",
+      "v_type": "&'a string, &'a ExecutionState, ?&'a KernelInfoReply",
+      "policy": "Getters return receiver-bound borrows. The optional reply is represented by a zero-or-one owned array; setters consume and replace replies."
+    },
+    {
+      "rust_type": "owned LocalKernelSpecification and socket handles",
+      "v_type": "owned specifications, command, Socket values and connection JSON",
+      "policy": "Kernel creation consumes its inputs and transfers all four sockets to start_kernel_tasks. Filesystem discovery returns owned specs; command construction borrows and clones only its owned output."
+    }
+  ],
+  "external_boundaries": [
+    "Host supplies existing util::process, GPUI executor, Jupyter runtime/data paths, UUID, ZeroMQ sockets, peer identity, start_kernel_tasks, Python invocation, logging and ephemeral OS port reservations. Each reservation releases its native listener before returning, matching the documented Jupyter port race.",
+    "Filesystem, ProcessApi, KernelSession and MessageSink preserve native/shared service state through typed interfaces. The adapter may block an executor worker where Rust awaits; discovery output remains in original data-directory order and failures are skipped as upstream does."
+  ]
+}

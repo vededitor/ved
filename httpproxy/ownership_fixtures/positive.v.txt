@@ -1,0 +1,9 @@
+module main
+import httpproxy
+fn main() {
+ method := httpproxy.RequestMethod{kind: .http, verb: 'GET'.repeat(2)}
+ assert *method.as_str() == 'GETGET'
+ assert *method.as_str() == 'GETGET'
+ cloned := method.clone()
+ assert *cloned.as_str() == 'GETGET'
+}

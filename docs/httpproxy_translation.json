@@ -1,0 +1,504 @@
+{
+  "rank": 751,
+  "module": "httpproxy",
+  "source_path": "crates/http_proxy/src/proxy.rs",
+  "source_bytes": 15777,
+  "source_lines": 429,
+  "source_blob": "62050359b61f3ffd2af3e16164d471ff55077623",
+  "production_lines": 429,
+  "status": "in_progress",
+  "translation_map": "docs/httpproxy_translation.json",
+  "existing_primary_map": false,
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      429
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "as_str",
+      "rust_owner": "impl RequestMethod",
+      "source_line": 62,
+      "file": "httpproxy/types.v",
+      "symbols": [
+        "RequestMethod.as_str"
+      ]
+    },
+    {
+      "rust": "proxy_status_error",
+      "rust_owner": "impl DenyReason",
+      "source_line": 93,
+      "file": "httpproxy/types.v",
+      "symbols": [
+        "DenyReason.proxy_status_error"
+      ]
+    },
+    {
+      "rust": "human_explanation",
+      "rust_owner": "impl DenyReason",
+      "source_line": 101,
+      "file": "httpproxy/types.v",
+      "symbols": [
+        "DenyReason.human_explanation"
+      ]
+    },
+    {
+      "rust": "spawn",
+      "rust_owner": "impl ProxyHandle",
+      "source_line": 159,
+      "file": "httpproxy/proxy.v",
+      "symbols": [
+        "spawn_proxy"
+      ]
+    },
+    {
+      "rust": "spawn_unix_temp",
+      "rust_owner": "impl ProxyHandle",
+      "source_line": 207,
+      "file": "httpproxy/proxy.v",
+      "symbols": [
+        "spawn_unix_temp"
+      ]
+    },
+    {
+      "rust": "spawn_unix",
+      "rust_owner": "impl ProxyHandle",
+      "source_line": 216,
+      "file": "httpproxy/proxy.v",
+      "symbols": [
+        "spawn_unix"
+      ]
+    },
+    {
+      "rust": "spawn_unix_with_cleanup",
+      "rust_owner": "impl ProxyHandle",
+      "source_line": 221,
+      "file": "httpproxy/proxy.v",
+      "symbols": [
+        "spawn_unix_with_cleanup"
+      ]
+    },
+    {
+      "rust": "port",
+      "rust_owner": "impl ProxyHandle",
+      "source_line": 272,
+      "file": "httpproxy/proxy.v",
+      "symbols": [
+        "ProxyHandle.port"
+      ]
+    },
+    {
+      "rust": "socket_path",
+      "rust_owner": "impl ProxyHandle",
+      "source_line": 277,
+      "file": "httpproxy/proxy.v",
+      "symbols": [
+        "ProxyHandle.socket_path"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for ProxyHandle",
+      "source_line": 284,
+      "file": "httpproxy/proxy.v",
+      "symbols": [
+        "ProxyHandle.drop"
+      ]
+    },
+    {
+      "rust": "unique_temp_socket_directory",
+      "rust_owner": "free",
+      "source_line": 331,
+      "file": "httpproxy/proxy.v",
+      "symbols": [
+        "unique_temp_socket_directory"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for ConnectionSlot",
+      "source_line": 357,
+      "file": "httpproxy/types.v",
+      "symbols": [
+        "ConnectionSlot.drop"
+      ]
+    },
+    {
+      "rust": "reserve_loopback_port",
+      "rust_owner": "free",
+      "source_line": 363,
+      "file": "httpproxy/proxy.v",
+      "symbols": [
+        "reserve_loopback_port"
+      ]
+    },
+    {
+      "rust": "run_listener",
+      "rust_owner": "free",
+      "source_line": 372,
+      "file": "httpproxy/proxy.v",
+      "symbols": [
+        "run_listener"
+      ]
+    },
+    {
+      "rust": "run_unix_listener",
+      "rust_owner": "free",
+      "source_line": 391,
+      "file": "httpproxy/proxy.v",
+      "symbols": [
+        "run_unix_listener"
+      ]
+    },
+    {
+      "rust": "spawn_connection",
+      "rust_owner": "free",
+      "source_line": 404,
+      "file": "httpproxy/proxy.v",
+      "symbols": [
+        "spawn_connection"
+      ],
+      "additional_targets": [
+        {
+          "file": "httpproxy/proxy.v",
+          "symbols": [
+            "ConnectionTask.run"
+          ]
+        }
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! The proxy itself: listener, connection handlers, upstream chaining."
+    },
+    {
+      "source_line": 2,
+      "text": "//!"
+    },
+    {
+      "source_line": 3,
+      "text": "//! All synchronous, thread-per-connection. `ProxyHandle::spawn` binds a"
+    },
+    {
+      "source_line": 4,
+      "text": "//! `std::net::TcpListener` on `127.0.0.1:0` and returns once the listener"
+    },
+    {
+      "source_line": 5,
+      "text": "//! is bound and the listener thread has been spawned. Drop the handle to"
+    },
+    {
+      "source_line": 6,
+      "text": "//! shut everything down \u2014 the listener thread stops accepting new"
+    },
+    {
+      "source_line": 7,
+      "text": "//! connections; in-flight connection threads finish on their own when"
+    },
+    {
+      "source_line": 8,
+      "text": "//! either side closes."
+    },
+    {
+      "source_line": 9,
+      "text": "//!"
+    },
+    {
+      "source_line": 10,
+      "text": "//! See the crate-level docs for trust assumptions and the \"no proxy here\""
+    },
+    {
+      "source_line": 11,
+      "text": "//! principle."
+    },
+    {
+      "source_line": 29,
+      "text": "/// Cap on concurrently handled connections. Each connection costs the"
+    },
+    {
+      "source_line": 30,
+      "text": "/// editor process two threads and two pump buffers; the cap keeps a"
+    },
+    {
+      "source_line": 31,
+      "text": "/// runaway (or malicious) sandboxed command from exhausting the editor's"
+    },
+    {
+      "source_line": 32,
+      "text": "/// thread/fd budget. Well above what parallel package managers open."
+    },
+    {
+      "source_line": 37,
+      "text": "/// Configuration for spawning a proxy."
+    },
+    {
+      "source_line": 40,
+      "text": "/// Hosts the proxy will allow to be reached."
+    },
+    {
+      "source_line": 42,
+      "text": "/// Optional upstream HTTP proxy to chain through, with `NO_PROXY`-style"
+    },
+    {
+      "source_line": 43,
+      "text": "/// bypasses for hosts that should connect direct."
+    },
+    {
+      "source_line": 45,
+      "text": "/// Where the proxy reports per-connection events. Use"
+    },
+    {
+      "source_line": 46,
+      "text": "/// [`mpsc::unbounded`] so connection threads (which are sync) never"
+    },
+    {
+      "source_line": 47,
+      "text": "/// block on send. The receiver is async-friendly so `gpui` / `tokio`"
+    },
+    {
+      "source_line": 48,
+      "text": "/// callers can poll it from their executor of choice."
+    },
+    {
+      "source_line": 52,
+      "text": "/// A request method seen by the proxy."
+    },
+    {
+      "source_line": 53,
+      "text": "///"
+    },
+    {
+      "source_line": 54,
+      "text": "/// Either a CONNECT (HTTPS tunnel) or an HTTP forward request."
+    },
+    {
+      "source_line": 70,
+      "text": "/// Outcome of a single connection's policy decision."
+    },
+    {
+      "source_line": 77,
+      "text": "/// Why an attempted connection was denied."
+    },
+    {
+      "source_line": 80,
+      "text": "/// Hostname (in punycode form on the wire) wasn't in the allowlist."
+    },
+    {
+      "source_line": 82,
+      "text": "/// CONNECT or HTTP request targeted an IP literal. Denied unless the"
+    },
+    {
+      "source_line": 83,
+      "text": "/// allowlist allows any host."
+    },
+    {
+      "source_line": 85,
+      "text": "/// The hostname resolved only to loopback / private / link-local"
+    },
+    {
+      "source_line": 86,
+      "text": "/// addresses, which the sandbox policy never reaches via the allowlist"
+    },
+    {
+      "source_line": 87,
+      "text": "/// (DNS-rebinding protection). Not applied when the allowlist allows"
+    },
+    {
+      "source_line": 88,
+      "text": "/// any host."
+    },
+    {
+      "source_line": 117,
+      "text": "/// Events emitted by the proxy as it handles connections."
+    },
+    {
+      "source_line": 120,
+      "text": "/// Sent once after the listener is bound. Always the first event for"
+    },
+    {
+      "source_line": 121,
+      "text": "/// a given proxy instance."
+    },
+    {
+      "source_line": 124,
+      "text": "/// Emitted at policy-decision time, before bytes flow to the upstream."
+    },
+    {
+      "source_line": 132,
+      "text": "/// Emitted after an `Allowed` connection finishes. Carries throughput"
+    },
+    {
+      "source_line": 133,
+      "text": "/// totals for diagnostics. Not emitted for denied connections."
+    },
+    {
+      "source_line": 144,
+      "text": "/// Handle to a running proxy. Drop to stop the listener; in-flight"
+    },
+    {
+      "source_line": 145,
+      "text": "/// connection threads finish on their own as soon as either side closes."
+    },
+    {
+      "source_line": 150,
+      "text": "/// Listener thread sees this flip to `true` after `accept` returns and"
+    },
+    {
+      "source_line": 151,
+      "text": "/// then exits."
+    },
+    {
+      "source_line": 153,
+      "text": "/// Joined on drop to make shutdown deterministic in tests; ignored if"
+    },
+    {
+      "source_line": 154,
+      "text": "/// the listener has already exited."
+    },
+    {
+      "source_line": 159,
+      "text": "/// Spawns the proxy: binds a listener on `127.0.0.1:0`, spawns the"
+    },
+    {
+      "source_line": 160,
+      "text": "/// listener thread, sends a `Ready` event, and returns. The returned"
+    },
+    {
+      "source_line": 161,
+      "text": "/// port is what callers should use for `HTTPS_PROXY`/`HTTP_PROXY` env"
+    },
+    {
+      "source_line": 162,
+      "text": "/// vars and for the seatbelt rule narrowing `localhost:<port>`."
+    },
+    {
+      "source_line": 171,
+      "text": "// Inform the parent the proxy is ready before starting the accept"
+    },
+    {
+      "source_line": 172,
+      "text": "// loop. Send is fire-and-forget on an unbounded channel \u2014 never"
+    },
+    {
+      "source_line": 173,
+      "text": "// blocks, never errors meaningfully."
+    },
+    {
+      "source_line": 186,
+      "text": "// Listener thread does almost nothing on its stack \u2014 accept,"
+    },
+    {
+      "source_line": 187,
+      "text": "// spawn, loop. 128 KiB is plenty."
+    },
+    {
+      "source_line": 204,
+      "text": "/// Spawns the proxy on a fresh pathname Unix socket under the system temp"
+    },
+    {
+      "source_line": 205,
+      "text": "/// directory and reserves a loopback port number for the in-sandbox bridge."
+    },
+    {
+      "source_line": 213,
+      "text": "/// Spawns the proxy on a pathname Unix socket and reserves a loopback port"
+    },
+    {
+      "source_line": 214,
+      "text": "/// number for the in-sandbox bridge to listen on."
+    },
+    {
+      "source_line": 272,
+      "text": "/// The loopback TCP port clients should use for proxy environment variables."
+    },
+    {
+      "source_line": 277,
+      "text": "/// Path of the Unix socket listener, for Linux bridge mode."
+    },
+    {
+      "source_line": 286,
+      "text": "// The listener is blocked in `accept()`. Waking it up cleanly via"
+    },
+    {
+      "source_line": 287,
+      "text": "// a flag alone isn't possible with `std::net::TcpListener` \u2014 there's"
+    },
+    {
+      "source_line": 288,
+      "text": "// no way to interrupt the syscall. Connect to ourselves: the"
+    },
+    {
+      "source_line": 289,
+      "text": "// listener wakes up, accepts the connection, sees the shutdown"
+    },
+    {
+      "source_line": 290,
+      "text": "// flag, breaks the loop. The accepted connection's worker thread"
+    },
+    {
+      "source_line": 291,
+      "text": "// will read the empty stream and exit too."
+    },
+    {
+      "source_line": 302,
+      "text": "// Give the listener a chance to clean up. A join error means the"
+    },
+    {
+      "source_line": 303,
+      "text": "// listener thread panicked; there's nothing to recover, but it"
+    },
+    {
+      "source_line": 304,
+      "text": "// shouldn't pass unnoticed."
+    },
+    {
+      "source_line": 344,
+      "text": "/// State shared across all connection threads for a single proxy instance."
+    },
+    {
+      "source_line": 352,
+      "text": "/// Decrements the active-connection count when a connection thread finishes"
+    },
+    {
+      "source_line": 353,
+      "text": "/// (normally or by panic)."
+    },
+    {
+      "source_line": 381,
+      "text": "// EMFILE / per-process fd exhaustion is the realistic"
+    },
+    {
+      "source_line": 382,
+      "text": "// failure here. Log and keep going \u2014 accept errors are"
+    },
+    {
+      "source_line": 383,
+      "text": "// usually transient."
+    }
+  ],
+  "ownership_adaptations": [
+    {
+      "rust_type": "Arc<RuntimeState> and Arc<AtomicBool>",
+      "v_type": "arc.Arc[RuntimeState] and arc.Atomic[bool]",
+      "policy": "Listener and workers retain the same runtime allocation and atomic shutdown flag. Active connection accounting is an actual shared atomic, including spawn failure and handler failure."
+    },
+    {
+      "rust_type": "Drop for ProxyHandle and ConnectionSlot",
+      "v_type": "Drop on ProxyHandle, ConnectionSlot, Listener, ClientStream and ThreadHandle",
+      "policy": "Dropping the proxy signals shutdown, wakes accept, joins only the listener and removes owned paths. Each moved connection slot decrements once when its worker exits, without joining in-flight workers."
+    },
+    {
+      "rust_type": "&str and Option<&Path>",
+      "v_type": "&'a string and ?&'a string",
+      "policy": "Request method and Unix socket accessors borrow the receiver with explicit lifetimes. Optional thread ownership uses a zero-or-one owned array to support taking the handle before joining."
+    }
+  ],
+  "external_boundaries": [
+    "Platform supplies OS socket, thread and filesystem calls and sibling connection::handle; its spawn methods consume the complete owned task even on failure. Native counters must be process-global atomics, event sends nonblocking, listeners blocking, and thread join must wait for the owned task.",
+    "Allowlist and UpstreamProxy are typed sibling integration boundaries. This module carries policy and upstream state unchanged to the external connection handler; it does not bypass or replace policy checks."
+  ]
+}

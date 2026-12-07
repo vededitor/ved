@@ -1,0 +1,9 @@
+module main
+import nativekernel
+fn main() {
+	spec := nativekernel.LocalKernelSpecification{name: 'python', kernelspec: nativekernel.JupyterKernelspec{argv: ['python', '{connection_file}']}}
+	path := '/tmp/connection.json'
+	drop_owned(spec)
+	command := spec.command(&path) or { panic(err) } // expected: use of moved value
+	println(command.program)
+}

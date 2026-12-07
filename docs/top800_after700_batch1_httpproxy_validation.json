@@ -1,0 +1,119 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 6e6cd11",
+    "launcher_version": "V 0.5.3 6e6cd11",
+    "revision": "6e6cd114a0c0e26da3b296a75299bcf7b47a3fef",
+    "upstream_modified": false,
+    "entrypoint": "v3_ownership",
+    "ownership_entrypoint": "v3_ownership",
+    "embedded_revision": "6e6cd11",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "6d12c759bff919c12046bbb57febeea734e0a20db170b77ee6efd6bac8be7cf8",
+    "ownership_executable_sha256": "6d12c759bff919c12046bbb57febeea734e0a20db170b77ee6efd6bac8be7cf8"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after700_batch1.py": "bafb5b41516ff85e1f6ae528cca9edf8c6e7357553af53151bb7fbe2ba8d0407",
+    "scripts/audit_top800_after700_batch1.py": "51270518f49599c021e798102a1442ee1c38ecc37f7156fc7a8062faa50fbcb8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/httpproxy_translation.json": "cd43cb4bbec88e105b4a81ec9ee25f68a8bfa0ffac2956ea51721bd4f32e9bc5"
+  },
+  "source_audit": {
+    "rank": 751,
+    "module": "httpproxy",
+    "source_path": "crates/http_proxy/src/proxy.rs",
+    "source_blob": "62050359b61f3ffd2af3e16164d471ff55077623",
+    "production_functions": 16,
+    "production_comment_tokens": 77,
+    "passed": true
+  },
+  "module": {
+    "rank": 751,
+    "module": "httpproxy",
+    "source_path": "crates/http_proxy/src/proxy.rs",
+    "source_blob": "62050359b61f3ffd2af3e16164d471ff55077623",
+    "production_functions": 16,
+    "production_comment_tokens": 77,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "httpproxy/behavior_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "httpproxy/ownership_fixtures/method_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after700_batch1/httpproxy/httpproxy_method_move.v:6:11: error: use of moved value: `method`; move occurs because `method` has type `httpproxy.RequestMethod`, which does not implement `Copy`; value moved into function `drop_owned`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "httpproxy/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "httpproxy/behavior_test.v": "2485cecb708d4f38ec9a2735ceb00a2731a3d62423a41d2331cbf594740b0930",
+    "httpproxy/ownership_fixtures/method_move.v.txt": "971e86eb869bb4d5e5b022d89fc13e1d634b1092c1341ddb11ec8500415ae1b1",
+    "httpproxy/ownership_fixtures/positive.v.txt": "17d4a5b2f15f1cc1f31477d1c5442df9cab163c032d9cd4f73f7497e8f091f1e",
+    "httpproxy/proxy.v": "57a84fa5f299b4cb512078da92dad2292d364a72adbba50e634570abf71beb9b",
+    "httpproxy/source_comments.v": "307942ec929adc0785f4cd5aa768c60d7933cec68098ed9352e17156f3c55bc1",
+    "httpproxy/types.v": "52b88a2664dfbd7c1f2ffbe74478fdbe2f2296e9cd86ff02a8a545ed2b1be3f1"
+  }
+}

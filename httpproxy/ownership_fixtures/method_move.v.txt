@@ -1,0 +1,7 @@
+module main
+import httpproxy
+fn main() {
+	method := httpproxy.RequestMethod{kind: .http, verb: 'GET'.repeat(2)}
+	drop_owned(method)
+	println(*method.as_str()) // expected: use of moved value
+}

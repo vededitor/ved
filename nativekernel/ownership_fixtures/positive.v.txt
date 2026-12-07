@@ -1,0 +1,10 @@
+module main
+import nativekernel
+fn main() {
+	spec := nativekernel.LocalKernelSpecification{name: 'python', kernelspec: nativekernel.JupyterKernelspec{argv: ['python', '{connection_file}']}}
+	path := '/tmp/connection.json'
+	first := spec.command(&path) or { panic(err) }
+	second := spec.command(&path) or { panic(err) }
+	assert first.args == second.args
+	assert spec.name == 'python' && path == '/tmp/connection.json'
+}

@@ -1,0 +1,10 @@
+module main
+import contextlistener
+fn main() {
+	queue := contextlistener.new_queue[string]()
+	clone := queue.clone()
+	assert queue.send('value')
+	assert (clone.receive() or { '' }) == 'value'
+	assert queue.send('next')
+	assert (clone.receive() or { '' }) == 'next'
+}

@@ -1,0 +1,187 @@
+{
+  "rank": 747,
+  "module": "contextlistener",
+  "source_path": "crates/context_server/src/listener.rs",
+  "source_bytes": 15916,
+  "source_lines": 438,
+  "source_blob": "2a7679a5aee0278b190768093e086e875b1c81f9",
+  "production_lines": 438,
+  "status": "in_progress",
+  "translation_map": "docs/contextlistener_translation.json",
+  "existing_primary_map": false,
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      438
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl McpServer",
+      "source_line": 55,
+      "file": "contextlistener/listener.v",
+      "symbols": [
+        "new_server"
+      ],
+      "additional_targets": [
+        {
+          "file": "contextlistener/listener.v",
+          "symbols": [
+            "ServerTask.run"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "add_tool",
+      "rust_owner": "impl McpServer",
+      "source_line": 87,
+      "file": "contextlistener/listener.v",
+      "symbols": [
+        "McpServer.add_tool"
+      ]
+    },
+    {
+      "rust": "handle_request",
+      "rust_owner": "impl McpServer",
+      "source_line": 143,
+      "file": "contextlistener/listener.v",
+      "symbols": [
+        "McpServer.handle_request"
+      ],
+      "additional_targets": [
+        {
+          "file": "contextlistener/listener.v",
+          "symbols": [
+            "RequestTask.run"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "socket_path",
+      "rust_owner": "impl McpServer",
+      "source_line": 196,
+      "file": "contextlistener/listener.v",
+      "symbols": [
+        "McpServer.socket_path"
+      ]
+    },
+    {
+      "rust": "serve_connection",
+      "rust_owner": "impl McpServer",
+      "source_line": 200,
+      "file": "contextlistener/listener.v",
+      "symbols": [
+        "serve_connection"
+      ],
+      "additional_targets": [
+        {
+          "file": "contextlistener/listener.v",
+          "symbols": [
+            "DispatchTask.run"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "handle_list_tools",
+      "rust_owner": "impl McpServer",
+      "source_line": 245,
+      "file": "contextlistener/listener.v",
+      "symbols": [
+        "handle_list_tools"
+      ]
+    },
+    {
+      "rust": "handle_call_tool",
+      "rust_owner": "impl McpServer",
+      "source_line": 268,
+      "file": "contextlistener/listener.v",
+      "symbols": [
+        "handle_call_tool"
+      ],
+      "additional_targets": [
+        {
+          "file": "contextlistener/listener.v",
+          "symbols": [
+            "ToolCallTask.run"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "send_err",
+      "rust_owner": "impl McpServer",
+      "source_line": 334,
+      "file": "contextlistener/listener.v",
+      "symbols": [
+        "send_err"
+      ]
+    },
+    {
+      "rust": "handle_io",
+      "rust_owner": "impl McpServer",
+      "source_line": 354,
+      "file": "contextlistener/listener.v",
+      "symbols": [
+        "IoTask.handle_io"
+      ],
+      "additional_targets": [
+        {
+          "file": "contextlistener/listener.v",
+          "symbols": [
+            "parse_request"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "annotations",
+      "rust_owner": "pub trait McpServerTool",
+      "source_line": 408,
+      "file": "contextlistener/types.v",
+      "symbols": [
+        "default_annotations"
+      ]
+    },
+    {
+      "rust": "run",
+      "rust_owner": "pub trait McpServerTool",
+      "source_line": 418,
+      "file": "contextlistener/types.v",
+      "symbols": [
+        "run_tool"
+      ]
+    }
+  ],
+  "comments": [],
+  "ownership_adaptations": [
+    {
+      "rust_type": "Rc<RefCell<HashMap>>",
+      "v_type": "arc.Arc[Registry] with mutex ownership",
+      "policy": "Server, accept task, dispatch task and active requests retain the same live registry. Registrations are synchronized and never copied into detached maps."
+    },
+    {
+      "rust_type": "Task and UnixStream",
+      "v_type": "owned ServerTask, IoTask, TaskHandle and Transport",
+      "policy": "Executor receives moved task bodies. Native resource owners implement Drop; task cancellation owns native shutdown and directory lifetime."
+    },
+    {
+      "rust_type": "&Path and request IDs/raw values",
+      "v_type": "&'a string and owned JSON strings",
+      "policy": "socket_path retains a compiler checked receiver lifetime; request IDs and params preserve raw JSON text without float conversion."
+    },
+    {
+      "rust_type": "unbounded sender/receiver",
+      "v_type": "Queue[T] backed by Arc and a mutex",
+      "policy": "Queue clones share messages and close state. The executor wakes consumers on producer activity; messages move to the receiver."
+    }
+  ],
+  "external_boundaries": [
+    "Executor supplies native Unix listener, temporary-directory ownership, GPUI task scheduling and queue wakeup. All request routing, JSON framing, error codes, registry state and task bodies are translated here.",
+    "McpServerTool and RequestHandler supply sibling serde/schema/type-specific input parsing and tool callbacks. Schema JSON, response content and structured output are owned values; a unit output supplies no output schema."
+  ]
+}
