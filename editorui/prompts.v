@@ -43,7 +43,7 @@ fn (mut editor Editor) finish_pending() {
 
 fn (mut editor Editor) cancel_prompt() {
 	preserve_scroll := editor.is_context_menu() || editor.prompt in [.go_to_line, .project_search, .confirm_reload,
-		.line_ending, .command_palette, .new_project_file, .new_project_folder, .rename_project_entry, .move_project_entry]
+		.line_ending, .command_palette, .tab_picker, .new_project_file, .new_project_folder, .rename_project_entry, .move_project_entry]
 	message := match editor.pending {
 		.save_all { 'Save All canceled. ' + editor.save_all.summary() }
 		.close_other_tabs { 'Close Other Tabs canceled.'.to_owned() }
@@ -58,7 +58,8 @@ fn (mut editor Editor) cancel_prompt() {
 }
 
 fn (mut editor Editor) dismiss_prompt() {
-	if editor.prompt == .command_palette { editor.commands = DesktopCommandPalette{} }
+	if editor.prompt == .command_palette { editor.commands = FuzzyPicker{} }
+	if editor.prompt == .tab_picker { editor.tab_picker = FuzzyPicker{} }
 	if editor.prompt == .file_picker { editor.file_picker = FilePicker{} }
 	if editor.prompt == .project_search { editor.project_search = ProjectTextSearch{} }
 	editor.prompt = .none
@@ -127,6 +128,7 @@ fn (mut editor Editor) prompt_insert(text string) {
 fn (mut editor Editor) prompt_text_changed() {
 	match editor.prompt {
 		.command_palette { editor.reset_command_matches() }
+		.tab_picker { editor.reset_tab_matches() }
 		.file_picker { editor.reset_file_matches() }
 		.project_search { editor.reset_project_search() }
 		else {}
@@ -135,15 +137,17 @@ fn (mut editor Editor) prompt_text_changed() {
 
 fn (mut editor Editor) move_prompt_result(rows int) {
 	match editor.prompt {
-		.command_palette { editor.move_command_match(rows) }
+		.command_palette { editor.commands.move_selection(rows) }
+		.tab_picker { editor.tab_picker.move_selection(rows) }
 		.file_picker { editor.move_file_match(rows) }
 		.project_search { editor.move_project_match(rows) }
 		else {}
 	}
+	editor.needs_redraw = true
 }
 
 fn (editor &Editor) is_picker_prompt() bool {
-	return editor.prompt in [.command_palette, .file_picker, .project_search]
+	return editor.prompt in [.command_palette, .tab_picker, .file_picker, .project_search]
 }
 
 fn (editor &Editor) is_buffer_search_prompt() bool {
@@ -297,6 +301,10 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 fn (mut editor Editor) submit_prompt(all bool) {
 	if editor.prompt == .command_palette {
 		editor.run_command_match(editor.commands.selected) or { editor.report(err.msg()) }
+		return
+	}
+	if editor.prompt == .tab_picker {
+		editor.activate_tab_match(editor.tab_picker.selected)
 		return
 	}
 	if editor.prompt == .file_picker {

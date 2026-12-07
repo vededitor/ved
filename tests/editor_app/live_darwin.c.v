@@ -52,6 +52,22 @@ fn check_live_macos(path &string) {
 	assert C.zp_test_post_click(40, 16, 2, 0) != 0
 	pump_appkit(mut editor, .mouse_up)
 	assert editor.document().path == os.real_path(background_save)
+	assert C.zp_test_post_key(c'p', 35, 3) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c's', 1, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'w', 13, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'i', 34, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .tab_picker
+	assert C.zp_test_post_key(c'\uf701', 125, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none && editor.document().text() == initial
 	assert C.zp_test_post_right_click(40, 16) != 0
 	pump_appkit(mut editor, .mouse_down)
 	assert editor.prompt == .tab_menu
@@ -328,5 +344,5 @@ fn check_live_macos(path &string) {
 	assert C.zp_test_post_key(c'd', 2, 0) != 0
 	pump_appkit(mut editor, .key_down)
 	assert !editor.running
-	println('editor integration: live AppKit input, edit, Save and Save All, undo, tab dragging, context menus, and dirty close passed')
+	println('editor integration: live AppKit input, edit, Save and Save All, undo, tab dragging and switching, context menus, and dirty close passed')
 }

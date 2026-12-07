@@ -373,6 +373,12 @@ xdotool mousemove --window "$window_id" 540 16 mouseup 1
 wait_for_tab save-all-named.txt
 xdotool key --clearmodifiers ctrl+shift+Tab
 wait_for_tab save-all-scratch.txt
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Switch Tab'
+xdotool key --clearmodifiers Return
+xdotool type --clearmodifiers --delay 15 'save-all-named'
+xdotool key --clearmodifiers Return
+wait_for_tab save-all-named.txt
 xdotool key --clearmodifiers ctrl+q
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

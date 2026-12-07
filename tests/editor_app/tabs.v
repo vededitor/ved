@@ -415,6 +415,61 @@ fn check_tab_drag(root &string) ! {
 	println('editor integration: tab dragging shows insertion feedback, preserves edits, and handles overflow and canceled drops')
 }
 
+fn check_switch_tab(root &string) ! {
+	project := os.join_path(*root, 'switch-tabs')
+	north := os.join_path(project, 'north')
+	south := os.join_path(project, 'south')
+	os.mkdir_all(north)!
+	os.mkdir_all(south)!
+	first := os.join_path(north, 'report.txt')
+	last := os.join_path(south, 'report.txt')
+	os.write_file(first, 'north')!
+	os.write_file(last, 'south')!
+	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(480, 320)!, 480, 320)!
+	control := platform.mod_control
+	send(mut editor, 0, 0, 'unsaved ')
+	send(mut editor, `a`, control, '')
+	send(mut editor, `n`, control, '')
+	send(mut editor, 0, 0, 'scratch')
+	editor.open_path(last.clone())!
+	editor.open_path(project.clone())!
+
+	open_command_palette(mut editor, 'switch tab')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .tab_picker
+	editor.frame()!
+	send(mut editor, 0, 0, 'no such tab')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .tab_picker && editor.document().text() == 'south'
+	send(mut editor, platform.key_escape, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'south'
+
+	open_command_palette(mut editor, 'switch tab')
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, 0, 0, 'NORTH/report')
+	assert editor.document().text() == 'south'
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(first)
+	assert editor.document().is_dirty() && editor.document().selected_text() == 'unsaved north'
+
+	open_command_palette(mut editor, 'switch tab')
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, platform.key_down, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().path.len == 0
+	assert editor.document().is_dirty() && editor.document().text() == 'scratch'
+
+	open_command_palette(mut editor, 'switch tab')
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, 0, 0, 'south/report')
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 82, y: 125 })!
+	assert editor.prompt == .none && editor.document().path == os.real_path(last)
+	send(mut editor, platform.key_tab, control, '')
+	assert editor.document().path == os.real_path(first)
+	println('editor integration: switching tabs by path, keyboard and mouse preserves tab order and unsaved buffers')
+}
+
 fn check_reopen_closed_tabs(root &string) ! {
 	first := os.join_path(*root, 'reopen-first.txt')
 	second := os.join_path(*root, 'reopen-second.txt')

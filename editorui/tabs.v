@@ -72,6 +72,7 @@ fn (mut editor Editor) activate_tab(index int) {
 }
 
 fn (mut editor Editor) tab_changed() {
+	if editor.prompt == .tab_picker { editor.dismiss_prompt() }
 	editor.cancel_paste()
 	editor.cancel_tab_drag()
 	editor.mouse_selection = MouseSelection{}

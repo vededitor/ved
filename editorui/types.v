@@ -17,6 +17,7 @@ pub enum PromptKind {
 	project_menu
 	tab_menu
 	command_palette
+	tab_picker
 	file_picker
 	project_search
 	save_as
@@ -71,7 +72,8 @@ mut:
 	tab_drag          TabDrag
 	project           ProjectSidebar
 	context_menu      ContextMenu
-	commands          DesktopCommandPalette
+	commands          FuzzyPicker
+	tab_picker        FuzzyPicker
 	file_picker       FilePicker
 	project_search    ProjectTextSearch
 	project_search_options editorapp.SearchOptions
@@ -262,6 +264,10 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			}
 			if editor.prompt == .command_palette && event.button == 1 {
 				editor.click_command_match(event.x, event.y)!
+				return
+			}
+			if editor.prompt == .tab_picker && event.button == 1 {
+				editor.click_tab_match(event.x, event.y)
 				return
 			}
 			if editor.prompt == .project_search && event.button == 1 {

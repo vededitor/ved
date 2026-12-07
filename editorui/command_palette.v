@@ -28,6 +28,7 @@ const command_specs = [
 	CommandSpec{ .close_other_tabs, 'Close Other Tabs', '' },
 	CommandSpec{ .close_tabs_to_right, 'Close Tabs to the Right', '' },
 	CommandSpec{ .reopen_tab, 'Reopen Closed Tab', 'Ctrl+Shift+T' },
+	CommandSpec{ .switch_tab, 'Switch Tab', '' },
 	CommandSpec{ .next_tab, 'Next Tab', 'Ctrl+Tab' },
 	CommandSpec{ .previous_tab, 'Previous Tab', 'Ctrl+Shift+Tab' },
 	CommandSpec{ .move_tab_left, 'Move Tab Left', '' },
@@ -64,15 +65,15 @@ const command_specs = [
 	CommandSpec{ .decrease_font, 'Decrease Font Size', 'Ctrl+Minus' },
 ]
 
-struct CommandMatch implements Copy {
+struct PickerMatch implements Copy {
 	id    int
 	score f64
 }
 
-struct DesktopCommandPalette implements Owned {
+struct FuzzyPicker implements Owned {
 mut:
 	candidates []fuzzymatcher.StringCandidate
-	matches    []CommandMatch
+	matches    []PickerMatch
 	selected   int
 }
 
@@ -81,42 +82,45 @@ fn (mut editor Editor) begin_command_palette() {
 	for id in 0 .. command_specs.len {
 		candidates << fuzzymatcher.string_candidate(id, command_specs[id].label.clone())
 	}
-	editor.commands = DesktopCommandPalette{ candidates: candidates }
+	editor.commands = FuzzyPicker{ candidates: candidates }
 	editor.status = ''
 	editor.begin_prompt(.command_palette, ''.to_owned())
 	editor.reset_command_matches()
 }
 
 fn (mut editor Editor) reset_command_matches() {
-	editor.commands.matches.clear()
-	editor.commands.selected = 0
 	query := commandpalette.normalize_action_query(&editor.prompt_text)
-	defer { unsafe { query.free() } }
+	defer { drop_owned(query) }
+	editor.commands.reset_matches(&query, 0)
+}
+
+fn (mut picker FuzzyPicker) reset_matches(query &string, initial int) {
+	picker.matches.clear()
+	picker.selected = 0
 	if query.len == 0 {
-		for id in 0 .. command_specs.len { editor.commands.matches << CommandMatch{ id: id } }
+		for candidate in picker.candidates { picker.matches << PickerMatch{ id: candidate.id } }
+		picker.selected = initial
 		return
 	}
-	mut matcher := fuzzymatcher.from_query(&query, false, true)
+	mut matcher := fuzzymatcher.from_query(query, false, true)
 	defer { drop_owned(matcher) }
 	empty := []rune{}
 	defer { drop_owned(empty) }
 	cancel := arc.new_atomic(false)
 	defer { drop_owned(cancel) }
-	matcher.match_candidates[fuzzymatcher.StringCandidate, CommandMatch](&empty, &empty,
-		&editor.commands.candidates, mut editor.commands.matches, &cancel,
-		fn (candidate &fuzzymatcher.StringCandidate, score f64, _ &[]int) CommandMatch {
-			return CommandMatch{ id: candidate.id, score: score }
+	matcher.match_candidates[fuzzymatcher.StringCandidate, PickerMatch](&empty, &empty,
+		&picker.candidates, mut picker.matches, &cancel,
+		fn (candidate &fuzzymatcher.StringCandidate, score f64, _ &[]int) PickerMatch {
+			return PickerMatch{ id: candidate.id, score: score }
 		})
-	editor.commands.matches.sort_with_compare(fn (a &CommandMatch, b &CommandMatch) int {
+	picker.matches.sort_with_compare(fn (a &PickerMatch, b &PickerMatch) int {
 		if a.score != b.score { return if a.score > b.score { -1 } else { 1 } }
 		return a.id - b.id
 	})
 }
 
-fn (mut editor Editor) move_command_match(rows int) {
-	if editor.commands.matches.len == 0 { return }
-	editor.commands.selected = imax(0, imin(editor.commands.matches.len - 1, editor.commands.selected + rows))
-	editor.needs_redraw = true
+fn (mut picker FuzzyPicker) move_selection(rows int) {
+	picker.selected = imax(0, imin(picker.matches.len - 1, picker.selected + rows))
 }
 
 fn (mut editor Editor) run_command_match(index int) ! {

@@ -114,6 +114,11 @@ follows the new order.
 Drag a tab by its title and release at the insertion marker to reorder it
 within the visible strip. Escape cancels a drag in progress.
 
+Run **Switch Tab** from the Command Palette to browse all open tabs in strip
+order, including tabs hidden by overflow. Type part of a filename or path to
+filter the list, then press Enter or click a result to switch. The picker shows
+each file's directory for disambiguation and marks tabs with unsaved edits.
+
 **Save All** saves modified tabs in tab order. It asks for a path for each
 untitled tab and returns to the original tab when all saves succeed. A canceled
 prompt or failed save leaves any earlier saves in place and keeps the remaining
@@ -557,6 +562,12 @@ Tab dragging passed the macOS AppKit and Linux arm64 X11 suites. Headless
 checks covered the insertion marker, cancellation, overflow, and preservation
 of unsaved edits. Ownership checks and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 2b1aca9** at source revision `2b1aca99d930358627d73e75bb088d180fb47986`.
+
+Switch Tab passed the macOS AppKit and Linux arm64 X11 suites. Integration
+checks covered duplicate filenames, hidden and untitled tabs, cancellation,
+and preservation of unsaved edits and tab order. Ownership and ASan/UBSan
+checks passed with unmodified upstream **V 0.5.3 d298d1f** at source revision
+`d298d1f01774cdf430d53b8d2bda8603b956db6b`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision
