@@ -1,0 +1,195 @@
+{
+  "module": "skillssetup",
+  "rank": 607,
+  "source_path": "crates/settings_ui/src/pages/skills_setup.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "37a9e5dec01246e5dcd38d6c13d692a41e173383",
+  "source_license": "GPL-3.0-or-later",
+  "production_ranges": [
+    [
+      1,
+      525
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "remote_global_skills_project",
+      "rust_owner": "free",
+      "source_line": 17,
+      "file": "skillssetup/skills.v",
+      "symbols": [
+        "remote_global_skills_project"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl DeletedSkill",
+      "source_line": 39,
+      "file": "skillssetup/skills.v",
+      "symbols": [
+        "new_deleted_skill"
+      ]
+    },
+    {
+      "rust": "global",
+      "rust_owner": "impl SkillLocation",
+      "source_line": 63,
+      "file": "skillssetup/skills.v",
+      "symbols": [
+        "global_location"
+      ]
+    },
+    {
+      "rust": "skill_location",
+      "rust_owner": "free",
+      "source_line": 69,
+      "file": "skillssetup/skills.v",
+      "symbols": [
+        "skill_location"
+      ]
+    },
+    {
+      "rust": "copy_skill_share_link",
+      "rust_owner": "free",
+      "source_line": 95,
+      "file": "skillssetup/skills.v",
+      "symbols": [
+        "copy_skill_share_link",
+        "ShareTask.run"
+      ]
+    },
+    {
+      "rust": "trash_skill",
+      "rust_owner": "free",
+      "source_line": 138,
+      "file": "skillssetup/skills.v",
+      "symbols": [
+        "trash_skill",
+        "TrashTask.run",
+        "TrashTask.perform"
+      ]
+    },
+    {
+      "rust": "displayed_skills",
+      "rust_owner": "free",
+      "source_line": 208,
+      "file": "skillssetup/skills.v",
+      "symbols": [
+        "displayed_skills"
+      ]
+    },
+    {
+      "rust": "render_skills_setup_page",
+      "rust_owner": "free",
+      "source_line": 252,
+      "file": "skillssetup/skills.v",
+      "symbols": [
+        "render_skills_setup_page",
+        "SettingsWindow.create_skill"
+      ]
+    },
+    {
+      "rust": "render_skill_row",
+      "rust_owner": "free",
+      "source_line": 344,
+      "file": "skillssetup/skills.v",
+      "symbols": [
+        "render_skill_row",
+        "SkillRow.share",
+        "SkillRow.delete_prompt",
+        "SkillRow.confirm_delete",
+        "SkillRow.open"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 17,
+      "text": "/// The project of the window the settings were opened from, if its global"
+    },
+    {
+      "source_line": 18,
+      "text": "/// skills come from a remote machine."
+    },
+    {
+      "source_line": 28,
+      "text": "/// A skill hidden after deletion until the skill index stops listing it."
+    },
+    {
+      "source_line": 29,
+      "text": "/// Different machines can have skills at the same path, so this also"
+    },
+    {
+      "source_line": 30,
+      "text": "/// records the machine."
+    },
+    {
+      "source_line": 33,
+      "text": "/// The remote project whose global skills it was in, if any."
+    },
+    {
+      "source_line": 48,
+      "text": "/// Which machine, and through what, a skill's files are read, written and"
+    },
+    {
+      "source_line": 49,
+      "text": "/// deleted."
+    },
+    {
+      "source_line": 51,
+      "text": "/// The machine Zed runs on."
+    },
+    {
+      "source_line": 53,
+      "text": "/// The remote machine's `~/.agents/skills`."
+    },
+    {
+      "source_line": 55,
+      "text": "/// A project worktree, which may be remote."
+    },
+    {
+      "source_line": 63,
+      "text": "/// Where global skills live, given [`remote_global_skills_project`]."
+    },
+    {
+      "source_line": 81,
+      "text": "// Collab projects use the host's worktree ids, which can repeat, so also check the path."
+    },
+    {
+      "source_line": 82,
+      "text": "// The file path, unlike `directory_path`, is in the worktree's path style."
+    },
+    {
+      "source_line": 169,
+      "text": "// Already deleted outside Zed."
+    },
+    {
+      "source_line": 208,
+      "text": "/// Skills shown on the Skills page for the currently selected settings file:"
+    },
+    {
+      "source_line": 209,
+      "text": "/// - User file \u2192 global skills only"
+    },
+    {
+      "source_line": 210,
+      "text": "/// - Project file \u2192 project-local skills for that worktree only"
+    },
+    {
+      "source_line": 260,
+      "text": "// The user tab otherwise looks the same for this machine and a remote one."
+    },
+    {
+      "source_line": 344,
+      "text": "/// `remote_project` is the one this row was rendered for. Its actions use it"
+    },
+    {
+      "source_line": 345,
+      "text": "/// instead of looking it up again, since the settings window's original"
+    },
+    {
+      "source_line": 346,
+      "text": "/// window can switch to another workspace before a delete is confirmed."
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a941386",
+    "launcher_version": "V 0.5.3 a941386",
+    "revision": "a941386592e1b408545ec158177e374dc485da0e",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a941386",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "6d914cde777d1276c20058803aebf81badb8143c2c73c8679fce1ece102e837c",
+    "ownership_executable_sha256": "6d914cde777d1276c20058803aebf81badb8143c2c73c8679fce1ece102e837c"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch11.py": "b4e85768033d65a4d860189f59bcc9fc807c2b66ea6e44db6be40f62eaad9b91",
+    "scripts/audit_top800_after400_batch11.py": "0f8bf55d1de17beaabd4a2e917951ee7530756d749ab1295625c4930d851bdfb",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/skillssetup_translation.json": "91ed9124bf685c986e4fb5056513a5e67faa113ed2b692641225b676dab647a9"
+  },
+  "source_audit": {
+    "rank": 607,
+    "module": "skillssetup",
+    "source_path": "crates/settings_ui/src/pages/skills_setup.rs",
+    "source_blob": "37a9e5dec01246e5dcd38d6c13d692a41e173383",
+    "production_functions": 9,
+    "production_comment_tokens": 22,
+    "passed": true
+  },
+  "module": {
+    "rank": 607,
+    "module": "skillssetup",
+    "source_path": "crates/settings_ui/src/pages/skills_setup.rs",
+    "source_blob": "37a9e5dec01246e5dcd38d6c13d692a41e173383",
+    "production_functions": 9,
+    "production_comment_tokens": 22,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "skillssetup/behavior_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "skillssetup/ownership_fixtures/skill_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch11/skillssetup/skillssetup_skill_move.v:7:10: error: use of moved value: `skill.name`; move occurs because `skill.name` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "skillssetup/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 5
+  },
+  "fingerprints": {
+    "skillssetup/behavior_test.v": "d16b946cd03ea0585ac8f5ac4613be95ad3737d11514760308073e48c1091892",
+    "skillssetup/ownership_fixtures/ownership_positive.v.txt": "b602fdd755f7d0fd3d8ed56e382347d887a1e8ad6b134b20a04759150b1ba41d",
+    "skillssetup/ownership_fixtures/skill_move.v.txt": "c52609e07902929b731f1c94b69e5c7cc4b1c2e617ed3543db5c7e752773a72a",
+    "skillssetup/skills.v": "503d8da9255921dc7f0155dbd822503e5f7860a051b826a07ea0756459701955",
+    "skillssetup/source_comments.v": "b3828063650a09d0fdeec704c8a878f8c95a40efcade339d29a51501297a9a30"
+  }
+}

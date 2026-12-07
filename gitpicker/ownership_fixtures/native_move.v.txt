@@ -1,0 +1,9 @@
+module main
+import gitpicker
+fn release(_ u64) {}
+fn consume(owner gitpicker.NativeOwner) { assert owner.id == 1 }
+fn main() {
+ owner := gitpicker.NativeOwner{id: 1, release: release}
+ consume(owner)
+ println(owner.id) // expected: use of moved value
+}

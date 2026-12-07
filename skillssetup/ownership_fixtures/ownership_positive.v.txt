@@ -1,0 +1,10 @@
+module main
+import skillssetup
+fn main() {
+ skill := skillssetup.Skill{name: 'owned'.to_owned(), directory_path: '/skills/owned'.to_owned(), source: .global}
+ first := skillssetup.new_deleted_skill(&skill, 2)
+ second := skillssetup.new_deleted_skill(&skill, 3)
+ assert first.directory_path == second.directory_path
+ assert first.remote_project_id != second.remote_project_id
+ assert skill.name == 'owned'
+}

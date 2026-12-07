@@ -1,0 +1,13 @@
+module main
+import gitpicker
+import sync.arc
+fn release(_ u64) {}
+fn main() {
+ owner := arc.new(gitpicker.NativeOwner{id: 1, release: release})
+ copy := owner.clone()
+ weak := owner.downgrade()
+ assert owner.strong_count() == 2 && copy.get().id == 1
+ upgraded := weak.upgrade() or { panic('owner lost') }
+ assert upgraded.get().id == 1 && owner.strong_count() == 3
+ assert gitpicker.GitPickerTab.branches.label() == 'Branches'
+}

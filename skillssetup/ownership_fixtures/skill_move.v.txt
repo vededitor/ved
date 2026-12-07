@@ -1,0 +1,8 @@
+module main
+import skillssetup
+fn consume(skill skillssetup.Skill) { assert skill.name.len > 0 }
+fn main() {
+ skill := skillssetup.Skill{name: 'owned'.to_owned()}
+ consume(skill)
+ println(skill.name) // expected: use of moved value
+}
