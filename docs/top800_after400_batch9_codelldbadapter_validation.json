@@ -1,0 +1,118 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 f0140dc",
+    "launcher_version": "V 0.5.3 f0140dc",
+    "revision": "f0140dc66b0050276277e580f5a06c3cc7e2b730",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "f0140dc",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60",
+    "ownership_executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch9.py": "a6c200756d8920b8e1b928f91a6187933da4986d5d81e6f783876c00662f5614",
+    "scripts/audit_top800_after400_batch9.py": "5b144c80a065b623b752f170ad076ed495547f7311bbbb9580b779ddfc166669",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/codelldbadapter_translation.json": "aed109c6ee25b2b81fce43c5fcced4cbec456efe4e89eaeec09bb5c3e4a95f2a"
+  },
+  "source_audit": {
+    "rank": 729,
+    "module": "codelldbadapter",
+    "source_path": "crates/dap_adapters/src/codelldb.rs",
+    "source_blob": "1437c1263859f8ca0dc1d1279703d2e202921702",
+    "production_functions": 6,
+    "production_comment_tokens": 5,
+    "passed": true
+  },
+  "module": {
+    "rank": 729,
+    "module": "codelldbadapter",
+    "source_path": "crates/dap_adapters/src/codelldb.rs",
+    "source_blob": "1437c1263859f8ca0dc1d1279703d2e202921702",
+    "production_functions": 6,
+    "production_comment_tokens": 5,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "codelldbadapter/adapter_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "codelldbadapter/ownership_fixtures/moved_scenario.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch9/codelldbadapter/codelldbadapter_moved_scenario.v:7:10: error: use of moved value: `scenario.label`; move occurs because `scenario.label` has type `string`, which does not implement `Copy`; value moved into function `codelldbadapter.CodeLldbDebugAdapter.config_from_zed_format`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "codelldbadapter/ownership_fixtures/positive_borrow.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 5
+  },
+  "fingerprints": {
+    "codelldbadapter/adapter.v": "5351ca6e345c843245aae74d948a5bf3bf3a47ee49369d207fe32ec35eba41ea",
+    "codelldbadapter/adapter_test.v": "dbf3d3b55ff2f24abbd2ddb1037505938bdacea1668322de8f7341f58487fd88",
+    "codelldbadapter/ownership_fixtures/moved_scenario.v.txt": "e675b93b50d3519f1a7f6db329b132203811c25c1cca0c6a319b35f6df5a382c",
+    "codelldbadapter/ownership_fixtures/positive_borrow.v.txt": "03abbaf466abf314253c085747c2b02a2b5f3c442bb21eb60dd8e362473937d6",
+    "codelldbadapter/schema.v": "614319fe1165781fb0198a820da1e1b18be8c53afb3223e56fdb67e5b6e06fc9",
+    "codelldbadapter/source_comments.v": "8974aa60d56470668a9a381776791eead5d2d0c052c12dc1ed3b9539fa1ab4b1"
+  }
+}

@@ -1,0 +1,399 @@
+{
+  "module": "bedrockcapabilities",
+  "rank": 478,
+  "source_path": "crates/bedrock/src/capability_catalog.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "91c31c89e2fc4604760cd03d66840b19af7769a6",
+  "production_ranges": [
+    [
+      1,
+      424
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "geographies",
+      "rust_owner": "free",
+      "source_line": 49,
+      "file": "bedrockcapabilities/catalog.v",
+      "symbols": [
+        "geographies"
+      ]
+    },
+    {
+      "rust": "split_profile_id",
+      "rust_owner": "free",
+      "source_line": 64,
+      "file": "bedrockcapabilities/catalog.v",
+      "symbols": [
+        "split_profile_id"
+      ]
+    },
+    {
+      "rust": "profile_id",
+      "rust_owner": "free",
+      "source_line": 72,
+      "file": "bedrockcapabilities/catalog.v",
+      "symbols": [
+        "profile_id"
+      ]
+    },
+    {
+      "rust": "base_model_id",
+      "rust_owner": "free",
+      "source_line": 84,
+      "file": "bedrockcapabilities/catalog.v",
+      "symbols": [
+        "base_model_id"
+      ]
+    },
+    {
+      "rust": "has_prefix_in",
+      "rust_owner": "free",
+      "source_line": 93,
+      "file": "bedrockcapabilities/catalog.v",
+      "symbols": [
+        "has_prefix_in"
+      ]
+    },
+    {
+      "rust": "default_true",
+      "rust_owner": "free",
+      "source_line": 97,
+      "file": "bedrockcapabilities/catalog.v",
+      "symbols": [
+        "default_true"
+      ]
+    },
+    {
+      "rust": "parse",
+      "rust_owner": "impl ModelCapabilities",
+      "source_line": 140,
+      "file": "bedrockcapabilities/catalog.v",
+      "symbols": [
+        "parse_model_capabilities"
+      ]
+    },
+    {
+      "rust": "reasoning_options",
+      "rust_owner": "impl ModelCapabilities",
+      "source_line": 149,
+      "file": "bedrockcapabilities/catalog.v",
+      "symbols": [
+        "ModelCapabilities.options"
+      ]
+    },
+    {
+      "rust": "has_reasoning_option",
+      "rust_owner": "impl ModelCapabilities",
+      "source_line": 153,
+      "file": "bedrockcapabilities/catalog.v",
+      "symbols": [
+        "has_reasoning_option"
+      ]
+    },
+    {
+      "rust": "effort_values",
+      "rust_owner": "impl ModelCapabilities",
+      "source_line": 159,
+      "file": "bedrockcapabilities/catalog.v",
+      "symbols": [
+        "effort_values"
+      ]
+    },
+    {
+      "rust": "efforts",
+      "rust_owner": "impl ModelCapabilities",
+      "source_line": 167,
+      "file": "bedrockcapabilities/catalog.v",
+      "symbols": [
+        "efforts"
+      ]
+    },
+    {
+      "rust": "thinking",
+      "rust_owner": "impl ModelCapabilities",
+      "source_line": 187,
+      "file": "bedrockcapabilities/catalog.v",
+      "symbols": [
+        "thinking"
+      ]
+    },
+    {
+      "rust": "can_converse",
+      "rust_owner": "impl ModelCapabilities",
+      "source_line": 226,
+      "file": "bedrockcapabilities/catalog.v",
+      "symbols": [
+        "can_converse"
+      ]
+    },
+    {
+      "rust": "parse",
+      "rust_owner": "impl CapabilityCatalog",
+      "source_line": 251,
+      "file": "bedrockcapabilities/catalog.v",
+      "symbols": [
+        "parse"
+      ]
+    },
+    {
+      "rust": "parse_with_cache",
+      "rust_owner": "impl CapabilityCatalog",
+      "source_line": 260,
+      "file": "bedrockcapabilities/catalog.v",
+      "symbols": [
+        "parse_with_cache"
+      ]
+    },
+    {
+      "rust": "from_provider",
+      "rust_owner": "impl CapabilityCatalog",
+      "source_line": 269,
+      "file": "bedrockcapabilities/catalog.v",
+      "symbols": [
+        "from_provider"
+      ]
+    },
+    {
+      "rust": "is_empty",
+      "rust_owner": "impl CapabilityCatalog",
+      "source_line": 291,
+      "file": "bedrockcapabilities/catalog.v",
+      "symbols": [
+        "is_empty"
+      ]
+    },
+    {
+      "rust": "capabilities",
+      "rust_owner": "impl CapabilityCatalog",
+      "source_line": 295,
+      "file": "bedrockcapabilities/catalog.v",
+      "symbols": [
+        "capabilities"
+      ]
+    },
+    {
+      "rust": "describe",
+      "rust_owner": "impl CapabilityCatalog",
+      "source_line": 308,
+      "file": "bedrockcapabilities/catalog.v",
+      "symbols": [
+        "describe"
+      ]
+    },
+    {
+      "rust": "model_for_request_id",
+      "rust_owner": "impl CapabilityCatalog",
+      "source_line": 316,
+      "file": "bedrockcapabilities/catalog.v",
+      "symbols": [
+        "model_for_request_id"
+      ]
+    },
+    {
+      "rust": "models_for_region",
+      "rust_owner": "impl CapabilityCatalog",
+      "source_line": 328,
+      "file": "bedrockcapabilities/catalog.v",
+      "symbols": [
+        "models_for_region"
+      ]
+    },
+    {
+      "rust": "from_capabilities",
+      "rust_owner": "impl ConverseModel",
+      "source_line": 370,
+      "file": "bedrockcapabilities/catalog.v",
+      "symbols": [
+        "from_capabilities"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Reads what Bedrock's listing APIs do not report, such as token limits,"
+    },
+    {
+      "source_line": 2,
+      "text": "//! tool use and reasoning controls, from the public models.dev catalog. The"
+    },
+    {
+      "source_line": 3,
+      "text": "//! catalog also names the models to offer when Bedrock itself cannot be asked"
+    },
+    {
+      "source_line": 4,
+      "text": "//! which ones exist."
+    },
+    {
+      "source_line": 17,
+      "text": "/// The geographies of cross-Region inference profiles, which prefix the ids"
+    },
+    {
+      "source_line": 18,
+      "text": "/// of those profiles."
+    },
+    {
+      "source_line": 31,
+      "text": "/// Models that reject tools on `ConverseStream`, which is the only Converse"
+    },
+    {
+      "source_line": 32,
+      "text": "/// operation Zed uses. The catalog records tool use for the model as a whole."
+    },
+    {
+      "source_line": 33,
+      "text": "///"
+    },
+    {
+      "source_line": 34,
+      "text": "/// <https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use-client-side.html>"
+    },
+    {
+      "source_line": 43,
+      "text": "/// The catalog lists the same effort and budget options for models that accept"
+    },
+    {
+      "source_line": 44,
+      "text": "/// adaptive thinking and for these models, which require budget thinking."
+    },
+    {
+      "source_line": 46,
+      "text": "/// The vendors whose models take an effort through `reasoning.effort`."
+    },
+    {
+      "source_line": 49,
+      "text": "/// The geographies whose inference profiles serve `region`, nearest first."
+    },
+    {
+      "source_line": 64,
+      "text": "/// Splits an inference profile id into its geography and the id of the"
+    },
+    {
+      "source_line": 65,
+      "text": "/// foundation model behind it."
+    },
+    {
+      "source_line": 72,
+      "text": "/// The model or profile id in `request_id`, which can also be an ARN."
+    },
+    {
+      "source_line": 84,
+      "text": "/// The id of the foundation model that `request_id` names, where"
+    },
+    {
+      "source_line": 85,
+      "text": "/// `request_id` is a model id or the id or ARN of a cross-Region inference"
+    },
+    {
+      "source_line": 86,
+      "text": "/// profile. Any other id, such as that of an application inference profile,"
+    },
+    {
+      "source_line": 87,
+      "text": "/// is returned as it is."
+    },
+    {
+      "source_line": 142,
+      "text": "// Some entries repeat the context window as the output limit."
+    },
+    {
+      "source_line": 187,
+      "text": "/// How Zed drives the reasoning of `base_model_id`. The catalog says"
+    },
+    {
+      "source_line": 188,
+      "text": "/// which controls a model has. The request fields that carry them depend"
+    },
+    {
+      "source_line": 189,
+      "text": "/// on the vendor, and Zed sends only the two shapes it knows."
+    },
+    {
+      "source_line": 232,
+      "text": "/// What the models.dev catalog says about the models Bedrock serves, keyed by"
+    },
+    {
+      "source_line": 233,
+      "text": "/// the model id or inference profile id that invokes each of them."
+    },
+    {
+      "source_line": 251,
+      "text": "/// Parses the catalog, or a part of it that holds the Bedrock provider."
+    },
+    {
+      "source_line": 252,
+      "text": "/// An entry that cannot be read is skipped, so that one malformed model"
+    },
+    {
+      "source_line": 253,
+      "text": "/// does not hide the others."
+    },
+    {
+      "source_line": 260,
+      "text": "/// Decodes only the Bedrock section, validates it, and serializes that same"
+    },
+    {
+      "source_line": 261,
+      "text": "/// section for the disk cache without decoding the response again."
+    },
+    {
+      "source_line": 283,
+      "text": "// An empty section is an error so that it never overwrites a usable cache."
+    },
+    {
+      "source_line": 295,
+      "text": "/// Prefers the requested profile, then the foundation model, then the"
+    },
+    {
+      "source_line": 296,
+      "text": "/// lexicographically first profile of the same model."
+    },
+    {
+      "source_line": 316,
+      "text": "/// Describes the model that `request_id` invokes, where `request_id` is a"
+    },
+    {
+      "source_line": 317,
+      "text": "/// foundation model id or the id or ARN of an inference profile, if the"
+    },
+    {
+      "source_line": 318,
+      "text": "/// catalog knows it."
+    },
+    {
+      "source_line": 328,
+      "text": "/// The models that the catalog says have an inference profile serving"
+    },
+    {
+      "source_line": 329,
+      "text": "/// `region`. This stands in for Bedrock's own listing when the"
+    },
+    {
+      "source_line": 330,
+      "text": "/// credentials in use may not ask for it. It can name a profile that the"
+    },
+    {
+      "source_line": 331,
+      "text": "/// Region does not offer, and such a request fails when it is sent."
+    },
+    {
+      "source_line": 352,
+      "text": "// Global profiles only serve commercial AWS Regions."
+    },
+    {
+      "source_line": 394,
+      "text": "// Newly listed streaming text models can precede the public catalog. Without"
+    },
+    {
+      "source_line": 395,
+      "text": "// tools the agent cannot act; if the model rejects tools, Bedrock explains why."
+    },
+    {
+      "source_line": 405,
+      "text": "// Claude 4 and later name the family before the version. The catalog omits cache points."
+    }
+  ]
+}

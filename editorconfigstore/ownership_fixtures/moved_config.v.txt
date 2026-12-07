@@ -1,0 +1,8 @@
+module main
+import editorconfigstore
+fn consume(value editorconfigstore.Editorconfig) int {return value.sections.len}
+fn main() {
+	value:=editorconfigstore.Editorconfig{sections:[editorconfigstore.Section{pattern:'*'.to_owned(),props:{'indent_size':'4'}}]}
+	assert consume(value)==1
+	println(value.sections.len) // expected: use of moved value
+}

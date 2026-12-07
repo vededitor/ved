@@ -1,0 +1,120 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 f0140dc",
+    "launcher_version": "V 0.5.3 f0140dc",
+    "revision": "f0140dc66b0050276277e580f5a06c3cc7e2b730",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "f0140dc",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60",
+    "ownership_executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch9.py": "a6c200756d8920b8e1b928f91a6187933da4986d5d81e6f783876c00662f5614",
+    "scripts/audit_top800_after400_batch9.py": "5b144c80a065b623b752f170ad076ed495547f7311bbbb9580b779ddfc166669",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/keptrate_translation.json": "73503ef6dfcb4fbbf1ff928528ed608a25dc7bcd032626257c403d975bc7caf7"
+  },
+  "source_audit": {
+    "rank": 552,
+    "module": "keptrate",
+    "source_path": "crates/edit_prediction_metrics/src/kept_rate.rs",
+    "source_blob": "f41cea7e84ebd093712b682d725bb624324438ff",
+    "production_functions": 11,
+    "production_comment_tokens": 19,
+    "passed": true
+  },
+  "module": {
+    "rank": 552,
+    "module": "keptrate",
+    "source_path": "crates/edit_prediction_metrics/src/kept_rate.rs",
+    "source_blob": "f41cea7e84ebd093712b682d725bb624324438ff",
+    "production_functions": 11,
+    "production_comment_tokens": 19,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "keptrate/kept_rate_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "keptrate/ownership_fixtures/moved_result.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch9/keptrate_zlogfilter/keptrate_moved_result.v:7:10: error: use of moved value: `result`; move occurs because `result` has type `keptrate.KeptRateResult`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "keptrate/ownership_fixtures/positive_borrow.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "keptrate/kept_rate.v": "4960c91ba011988dd21f4854ff01c7342a18c4930502e927fa5c5c9e05f267b5",
+    "keptrate/kept_rate_test.v": "a61a4565f29add3b95105fc708ea95917fbe16c9e43a8fc820663b0d0202b6ac",
+    "keptrate/lcs.v": "d803f77263d2d0ab61f764b736c9769b9e5d932a841f61e17199551e3d13edd2",
+    "keptrate/ownership_fixtures/moved_result.v.txt": "c9adf2467fb23052a5f008d2039a1603fef96de46f443ad2982d13201dca0b42",
+    "keptrate/ownership_fixtures/positive_borrow.v.txt": "18f1e82f1aafe71bbfd9fd2f864e4f4879817f89bfe3bb8a3e3e97998f69f36a",
+    "keptrate/source_comments.v": "3a4bed1c604318b7d224321f279aba9c952fcd2afbc3202be82706b7e4b95d06",
+    "keptrate/unicode.v": "7513fb7730f0969a3cac99f28748378006d56f96109d93ec8f1477852410090d",
+    "keptrate/units.v": "f7be4f1d740f3c5abc20e37e121c0d836f4460061900b51c8e2bdb176e5f8157"
+  }
+}

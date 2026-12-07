@@ -1,0 +1,8 @@
+module main
+import clangdadapter
+fn main() {
+	adapter := clangdadapter.CLspAdapter{}
+	params := clangdadapter.InitializeParams{}
+	_ := adapter.prepare_initialize_params(params) or { panic(err) }
+	println(params.experimental) // expected: use of moved value
+}

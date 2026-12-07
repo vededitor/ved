@@ -1,0 +1,8 @@
+module main
+import bedrockcapabilities
+fn main() {
+	id := 'us.anthropic.claude-sonnet-4:0'.to_owned()
+	base := bedrockcapabilities.base_model_id(&id)
+	assert *base == 'anthropic.claude-sonnet-4:0'
+	assert id.starts_with('us.')
+}

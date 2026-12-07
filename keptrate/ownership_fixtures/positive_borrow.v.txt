@@ -1,0 +1,13 @@
+module main
+import keptrate
+fn main() {
+	tokens := ['alpha'.to_owned(), '_'.to_owned(), 'beta'.to_owned()]
+	units := keptrate.build_comparison_units(&tokens)
+	mask := [false]
+	view := keptrate.analyze_masked_units(&units, &mask)
+	assert *view.text(0) == 'alpha_beta'
+	assert units[0].text == 'alpha_beta'
+	assert tokens[1] == '_'
+	texts := view.texts()
+	assert texts == ['alpha_beta']
+}

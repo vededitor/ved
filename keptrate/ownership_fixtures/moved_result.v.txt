@@ -1,0 +1,8 @@
+module main
+import keptrate
+fn consume(result keptrate.KeptRateResult) { assert result.token_annotations.len == 1 }
+fn main() {
+	result := keptrate.KeptRateResult{token_annotations: [.context]}
+	consume(result)
+	println(result.token_annotations.len) // expected: use of moved value
+}

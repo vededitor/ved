@@ -1,0 +1,117 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 f0140dc",
+    "launcher_version": "V 0.5.3 f0140dc",
+    "revision": "f0140dc66b0050276277e580f5a06c3cc7e2b730",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "f0140dc",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60",
+    "ownership_executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch9.py": "a6c200756d8920b8e1b928f91a6187933da4986d5d81e6f783876c00662f5614",
+    "scripts/audit_top800_after400_batch9.py": "5b144c80a065b623b752f170ad076ed495547f7311bbbb9580b779ddfc166669",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/clangdadapter_translation.json": "32f0fcf376a4c929768b88badcc07061b258bbec70431c464ca08ec3740a89cb"
+  },
+  "source_audit": {
+    "rank": 512,
+    "module": "clangdadapter",
+    "source_path": "crates/languages/src/c.rs",
+    "source_blob": "85ae85e7de560efcf7e38a58198cfc14f064faed",
+    "production_functions": 12,
+    "production_comment_tokens": 1,
+    "passed": true
+  },
+  "module": {
+    "rank": 512,
+    "module": "clangdadapter",
+    "source_path": "crates/languages/src/c.rs",
+    "source_blob": "85ae85e7de560efcf7e38a58198cfc14f064faed",
+    "production_functions": 12,
+    "production_comment_tokens": 1,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "clangdadapter/clangd_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "clangdadapter/ownership_fixtures/moved_params.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch9/clangdadapter/clangdadapter_moved_params.v:7:10: error: use of moved value: `params`; move occurs because `params` has type `clangdadapter.InitializeParams`, which does not implement `Copy`; value moved into function `clangdadapter.CLspAdapter.prepare_initialize_params`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "clangdadapter/ownership_fixtures/positive_borrow.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "clangdadapter/clangd.v": "ec1aa4637fac121f906ee8131d145e2efeb8fa797ed87e6954d272b07e31fc5b",
+    "clangdadapter/clangd_test.v": "8b1dd417b0b7a6bc633b9361aac65c59fc120c77cb7f87d5cf54777857bae556",
+    "clangdadapter/ownership_fixtures/moved_params.v.txt": "4a6a56fd152fb1633b0e784b9f26ccad2ee57bd5040edaf7f305b46f0fb77e62",
+    "clangdadapter/ownership_fixtures/positive_borrow.v.txt": "5be65e2247a831b0a4f3497404d3189d583a42c97c82930fc8a50fc4a5121cd4",
+    "clangdadapter/source_comments.v": "f6812418d7b3bd038f63b5f6e3f912dd10b72ca69a60d0b7ae36ee5fc508f7f5"
+  }
+}

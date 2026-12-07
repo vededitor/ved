@@ -1,0 +1,9 @@
+import uidropdownmenu
+
+fn main() {
+	menu := uidropdownmenu.new_menu([uidropdownmenu.MenuItem{label: 'First'}])
+	popover := uidropdownmenu.new_dropdown('id', 'First', menu.clone()).full_width(true).render()
+	popover.expand()
+	assert menu.selected() == 0
+	assert popover.handle.is_deployed()
+}

@@ -1,0 +1,9 @@
+module main
+import editorconfigstore
+import sync.arc
+fn main() {
+	entry:=arc.new(editorconfigstore.ConfigEntry{content:'indent_size=4'.to_owned()})
+	view:=editorconfigstore.ConfigRef{path:editorconfigstore.LocalSettingsPath{path:'src'.to_owned()},entry:entry.clone()}
+	assert view.entry.get().content=='indent_size=4'
+	assert entry.strong_count()==2
+}

@@ -1,0 +1,7 @@
+# Editorconfig store
+
+Complete production port of the pinned Editorconfig store. Source-local behavior includes invalid-content caching, duplicate-content avoidance, per-worktree associations, shared external-file lifetime, deterministic configuration ordering, discovery deduplication, watcher event routing, ancestor traversal, `root` resets, invalid internal-config failure and the exact seven relevant property keys.
+
+The external `ec4rs` parser, glob matcher and property fallback rules are the explicit `Ec4rs` interface. `from_str` preserves separate parser-creation and section-parse error contexts. `Fs` supplies reads; `Runtime` schedules owning `DiscoveryJob` and `WatchJob` values and invokes the translated `run_discovery` and `watch_content` continuation bodies. `Lease` Drop callbacks cancel retained tasks. Missing native services must implement these typed boundaries; no silent parser approximation is shipped.
+
+Configuration entries use actual Arc ownership. Returned configuration views retain immutable snapshots so a later replacement cannot invalidate their text; this makes Rust's iterator borrow safe in V while permitting intentional snapshot retention. Worktree/path keys are owned copies. Task maps own leases and deletion invokes Drop. Tests cover precedence and fallbacks, root override, invalid caching/recovery, sorted retained views, shared external removal, discovery deduplication and watcher content-to-event routing. Ownership controls retain a shared config and reject a moved owning Editorconfig.

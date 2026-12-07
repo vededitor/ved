@@ -1,0 +1,117 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 f0140dc",
+    "launcher_version": "V 0.5.3 f0140dc",
+    "revision": "f0140dc66b0050276277e580f5a06c3cc7e2b730",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "f0140dc",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60",
+    "ownership_executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch9.py": "a6c200756d8920b8e1b928f91a6187933da4986d5d81e6f783876c00662f5614",
+    "scripts/audit_top800_after400_batch9.py": "5b144c80a065b623b752f170ad076ed495547f7311bbbb9580b779ddfc166669",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/bedrockcapabilities_translation.json": "b8f32d1211bc6896193862d763d32f077acbfd995025891508d8926a9d8afee1"
+  },
+  "source_audit": {
+    "rank": 478,
+    "module": "bedrockcapabilities",
+    "source_path": "crates/bedrock/src/capability_catalog.rs",
+    "source_blob": "91c31c89e2fc4604760cd03d66840b19af7769a6",
+    "production_functions": 22,
+    "production_comment_tokens": 46,
+    "passed": true
+  },
+  "module": {
+    "rank": 478,
+    "module": "bedrockcapabilities",
+    "source_path": "crates/bedrock/src/capability_catalog.rs",
+    "source_blob": "91c31c89e2fc4604760cd03d66840b19af7769a6",
+    "production_functions": 22,
+    "production_comment_tokens": 46,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "bedrockcapabilities/catalog_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "bedrockcapabilities/ownership_fixtures/moved_catalog.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch9/bedrockcapabilities/bedrockcapabilities_moved_catalog.v:8:10: error: use of moved value: `catalog`; move occurs because `catalog` has type `bedrockcapabilities.CapabilityCatalog`, which does not implement `Copy`; value moved into function `take`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "bedrockcapabilities/ownership_fixtures/positive_borrow.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 5
+  },
+  "fingerprints": {
+    "bedrockcapabilities/catalog.v": "308b8fb2ef92de0d2da89eb0cdcee17a48ed30d46efd2d0b904b8a6f3b522ef8",
+    "bedrockcapabilities/catalog_test.v": "7dc7ac0a064ad0ae8ce95543714f29d853fd36cbc944e2664e14d212b2c0dce3",
+    "bedrockcapabilities/ownership_fixtures/moved_catalog.v.txt": "9773c5984d70ce92d994f41ec20205662c1dcd8785ac3ab4b5100c7668f21fa7",
+    "bedrockcapabilities/ownership_fixtures/positive_borrow.v.txt": "ebe9bd8451111d336849a7b58238abe1205e31b6ea1f56184a23339e4ad79676",
+    "bedrockcapabilities/source_comments.v": "5426932644dc18de2bd8a256b70ef8d48d2bdae03f698b1b3e5625f1003ece0b"
+  }
+}

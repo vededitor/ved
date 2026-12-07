@@ -1,0 +1,9 @@
+import terminaltoolheader
+
+fn main() {
+	header := terminaltoolheader.new_header('id', 'group', '/work', false)
+	configured := header.running(true)
+	theme := terminaltoolheader.Theme{}
+	_ := configured.render(&theme)
+	_ := header.render(&theme) // expected: use of moved value: `header`
+}

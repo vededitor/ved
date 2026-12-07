@@ -1,0 +1,117 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 f0140dc",
+    "launcher_version": "V 0.5.3 f0140dc",
+    "revision": "f0140dc66b0050276277e580f5a06c3cc7e2b730",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "f0140dc",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60",
+    "ownership_executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch9.py": "a6c200756d8920b8e1b928f91a6187933da4986d5d81e6f783876c00662f5614",
+    "scripts/audit_top800_after400_batch9.py": "5b144c80a065b623b752f170ad076ed495547f7311bbbb9580b779ddfc166669",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/sweepprompt_translation.json": "d7d5c7eebf321da8aa5551ad60c1f2d0f8b4652fec0ccfd2ecb7879ba63b0b27"
+  },
+  "source_audit": {
+    "rank": 685,
+    "module": "sweepprompt",
+    "source_path": "crates/edit_prediction/src/sweep_prompt.rs",
+    "source_blob": "f2a94b09e77efcfbfaa3c132c0cc6e4b8685131b",
+    "production_functions": 14,
+    "production_comment_tokens": 0,
+    "passed": true
+  },
+  "module": {
+    "rank": 685,
+    "module": "sweepprompt",
+    "source_path": "crates/edit_prediction/src/sweep_prompt.rs",
+    "source_blob": "f2a94b09e77efcfbfaa3c132c0cc6e4b8685131b",
+    "production_functions": 14,
+    "production_comment_tokens": 0,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "sweepprompt/prompt_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "sweepprompt/ownership_fixtures/moved_input.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch9/sweepprompt/sweepprompt_moved_input.v:8:10: error: use of moved value: `input.current_window`; move occurs because `input.current_window` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "sweepprompt/ownership_fixtures/positive_borrow.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "sweepprompt/ownership_fixtures/moved_input.v.txt": "a60463bf800fe0ea950ea0879b859ca31ef4c34f47e90dcb2b3042e92d4787a3",
+    "sweepprompt/ownership_fixtures/positive_borrow.v.txt": "1eea47040c7c45bd47e1ec2a1f5183245a2be9d819b65eed7054428ef6d3c2b9",
+    "sweepprompt/prompt.v": "68691429208142e688092c0c3aa3d10bb1afd117b323ff234324365fd7ac17a4",
+    "sweepprompt/prompt_test.v": "048c6333d3ee7b13929174b85daeac56ef6f8e43ff48e0c76a9549c3baf6a33e",
+    "sweepprompt/source_comments.v": "6961b1238e3980f9ed412b3a6828db80437c575734ace4abe350cd67b881be3a"
+  }
+}

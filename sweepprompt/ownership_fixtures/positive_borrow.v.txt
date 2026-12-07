@@ -1,0 +1,11 @@
+module main
+import sweepprompt
+import sync.arc
+fn main() {
+	input:=sweepprompt.SweepPromptInput{file_path:arc.new('a'.to_owned()),original_window:'old'.to_owned(),current_window:'new'.to_owned()}
+	prompt:=sweepprompt.build_prompt(&input)
+	assert prompt.contains('updated/a')
+	assert input.current_window=='new'
+	copy:=input.clone()
+	assert arc.ptr_eq(&input.file_path,&copy.file_path)
+}

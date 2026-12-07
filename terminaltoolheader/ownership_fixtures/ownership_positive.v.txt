@@ -1,0 +1,9 @@
+import terminaltoolheader
+
+fn main() {
+	theme := terminaltoolheader.Theme{}
+	header := terminaltoolheader.new_header('id', 'group', '/work', false).running(true)
+	tree := header.render(&theme)
+	copy := tree.clone()
+	assert tree.children.len == copy.children.len
+}

@@ -1,0 +1,114 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 f0140dc",
+    "launcher_version": "V 0.5.3 f0140dc",
+    "revision": "f0140dc66b0050276277e580f5a06c3cc7e2b730",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "f0140dc",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60",
+    "ownership_executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch9.py": "a6c200756d8920b8e1b928f91a6187933da4986d5d81e6f783876c00662f5614",
+    "scripts/audit_top800_after400_batch9.py": "5b144c80a065b623b752f170ad076ed495547f7311bbbb9580b779ddfc166669",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/terminaltoolheader_translation.json": "60f5833ae185b0d7986e4c21fe5066ff7c46b34198b745e6e237c745439f5fc4"
+  },
+  "source_audit": {
+    "rank": 731,
+    "module": "terminaltoolheader",
+    "source_path": "crates/agent_ui/src/ui/terminal_tool_header.rs",
+    "source_blob": "1d6f6c2f09675b43e070a490ff142da56ffee3de",
+    "production_functions": 16,
+    "production_comment_tokens": 0,
+    "passed": true
+  },
+  "module": {
+    "rank": 731,
+    "module": "terminaltoolheader",
+    "source_path": "crates/agent_ui/src/ui/terminal_tool_header.rs",
+    "source_blob": "1d6f6c2f09675b43e070a490ff142da56ffee3de",
+    "production_functions": 16,
+    "production_comment_tokens": 0,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "terminaltoolheader/header_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "terminaltoolheader/ownership_fixtures/header_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch9/terminaltoolheader/terminaltoolheader_header_move.v:8:7: error: use of moved value: `header`; move occurs because `header` has type `terminaltoolheader.TerminalToolHeader`, which does not implement `Copy`; value moved into function `terminaltoolheader.TerminalToolHeader.running`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "terminaltoolheader/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true
+      }
+    ],
+    "behavior_groups": 4
+  },
+  "fingerprints": {
+    "terminaltoolheader/header.v": "e39d5f87c0378f62aeb8241a8646e7e714180a9f3a0465d87a09974be8185bb2",
+    "terminaltoolheader/header_test.v": "57c344a00aacc4a24406162623d65c69681f72ce2b4ac71e662c3ce3b94e59be",
+    "terminaltoolheader/ownership_fixtures/header_move.v.txt": "9c70b7bd0d3383d02ef5120fd07786f443bfa860ea3dea7fcb07c08a23c4f8d9",
+    "terminaltoolheader/ownership_fixtures/ownership_positive.v.txt": "01c2bbe84b62af270da714f0c2a63a15cc7690675946d8f76211b90c135702eb"
+  }
+}

@@ -1,0 +1,10 @@
+module main
+import clangdadapter
+fn main() {
+	adapter := clangdadapter.CLspAdapter{platform:'linux',arch:'x86_64'}
+	adapter.ensure_arch_compatibility() or { panic(err) }
+	assert adapter.name() == 'clangd'
+	diagnostic := clangdadapter.Diagnostic{inactive_region:true}
+	assert adapter.retain_old_diagnostic(&diagnostic)
+	assert !adapter.underline_diagnostic(&diagnostic)
+}

@@ -1,0 +1,8 @@
+module main
+import codelldbadapter
+fn main() {
+	adapter := codelldbadapter.CodeLldbDebugAdapter{}
+	scenario := codelldbadapter.ZedDebugConfig{label:'run'.to_owned()}
+	_ := adapter.config_from_zed_format(scenario) or { panic(err) }
+	println(scenario.label) // expected: use of moved value
+}

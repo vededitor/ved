@@ -1,0 +1,193 @@
+{
+  "module": "keptrate",
+  "rank": 552,
+  "source_path": "crates/edit_prediction_metrics/src/kept_rate.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "f41cea7e84ebd093712b682d725bb624324438ff",
+  "production_ranges": [
+    [
+      1,
+      436
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "dp_index",
+      "rust_owner": "free",
+      "source_line": 52,
+      "file": "keptrate/lcs.v",
+      "symbols": [
+        "dp_index"
+      ]
+    },
+    {
+      "rust": "fill_lcs_keep_masks",
+      "rust_owner": "free",
+      "source_line": 56,
+      "file": "keptrate/lcs.v",
+      "symbols": [
+        "fill_lcs_keep_masks"
+      ]
+    },
+    {
+      "rust": "lcs_keep_mask",
+      "rust_owner": "free",
+      "source_line": 187,
+      "file": "keptrate/lcs.v",
+      "symbols": [
+        "lcs_keep_mask"
+      ]
+    },
+    {
+      "rust": "lcs_keep_masks",
+      "rust_owner": "free",
+      "source_line": 193,
+      "file": "keptrate/lcs.v",
+      "symbols": [
+        "lcs_keep_masks"
+      ]
+    },
+    {
+      "rust": "is_identifier_token",
+      "rust_owner": "free",
+      "source_line": 207,
+      "file": "keptrate/units.v",
+      "symbols": [
+        "is_identifier_token"
+      ]
+    },
+    {
+      "rust": "build_comparison_units",
+      "rust_owner": "free",
+      "source_line": 214,
+      "file": "keptrate/units.v",
+      "symbols": [
+        "build_comparison_units"
+      ]
+    },
+    {
+      "rust": "analyze_masked_units",
+      "rust_owner": "free",
+      "source_line": 247,
+      "file": "keptrate/units.v",
+      "symbols": [
+        "analyze_masked_units"
+      ]
+    },
+    {
+      "rust": "count_unmasked_unit_chars",
+      "rust_owner": "free",
+      "source_line": 267,
+      "file": "keptrate/units.v",
+      "symbols": [
+        "count_unmasked_unit_chars"
+      ]
+    },
+    {
+      "rust": "should_bail_for_dirty_final",
+      "rust_owner": "free",
+      "source_line": 275,
+      "file": "keptrate/units.v",
+      "symbols": [
+        "should_bail_for_dirty_final"
+      ]
+    },
+    {
+      "rust": "compute_kept_rate",
+      "rust_owner": "free",
+      "source_line": 281,
+      "file": "keptrate/kept_rate.v",
+      "symbols": [
+        "Engine.compute_kept_rate"
+      ]
+    },
+    {
+      "rust": "annotate_kept_rate_tokens",
+      "rust_owner": "free",
+      "source_line": 421,
+      "file": "keptrate/kept_rate.v",
+      "symbols": [
+        "Engine.annotate_kept_rate_tokens"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 22,
+      "text": "/// Characters newly introduced by the candidate"
+    },
+    {
+      "source_line": 24,
+      "text": "/// Characters newly introduced by the reference"
+    },
+    {
+      "source_line": 26,
+      "text": "/// Characters from `base` that are deleted by the candidate."
+    },
+    {
+      "source_line": 28,
+      "text": "/// Characters from `base` that are deleted by the reference."
+    },
+    {
+      "source_line": 30,
+      "text": "/// Candidate new characters that are also present in the reference."
+    },
+    {
+      "source_line": 32,
+      "text": "/// Base characters deleted by both the candidate and the reference."
+    },
+    {
+      "source_line": 34,
+      "text": "/// Candidate new characters that are not kept in the reference."
+    },
+    {
+      "source_line": 36,
+      "text": "/// Candidate characters treated as unchanged context"
+    },
+    {
+      "source_line": 38,
+      "text": "/// Fraction of candidate edit characters that match the reference edit."
+    },
+    {
+      "source_line": 39,
+      "text": "///"
+    },
+    {
+      "source_line": 40,
+      "text": "/// This includes both kept newly introduced characters and correctly"
+    },
+    {
+      "source_line": 41,
+      "text": "/// deleted base characters."
+    },
+    {
+      "source_line": 43,
+      "text": "/// Fraction of reference edit characters covered by the candidate edit."
+    },
+    {
+      "source_line": 44,
+      "text": "///"
+    },
+    {
+      "source_line": 45,
+      "text": "/// This includes both kept newly introduced characters and correctly"
+    },
+    {
+      "source_line": 46,
+      "text": "/// deleted base characters."
+    },
+    {
+      "source_line": 48,
+      "text": "/// Per-token classification for candidate tokens."
+    },
+    {
+      "source_line": 56,
+      "text": "/// Fill masks over `a` and `b` using one-sided LCS tie-breaking for each side"
+    },
+    {
+      "source_line": 57,
+      "text": "/// while sharing a single DP table construction."
+    }
+  ],
+  "status": "completed"
+}

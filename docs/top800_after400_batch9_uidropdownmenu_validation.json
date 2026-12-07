@@ -1,0 +1,114 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 f0140dc",
+    "launcher_version": "V 0.5.3 f0140dc",
+    "revision": "f0140dc66b0050276277e580f5a06c3cc7e2b730",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "f0140dc",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60",
+    "ownership_executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch9.py": "a6c200756d8920b8e1b928f91a6187933da4986d5d81e6f783876c00662f5614",
+    "scripts/audit_top800_after400_batch9.py": "5b144c80a065b623b752f170ad076ed495547f7311bbbb9580b779ddfc166669",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/uidropdownmenu_translation.json": "8f07b3b2fce0d7360720fa411848fbb7a9795f7b1866cc64e210af862b92af03"
+  },
+  "source_audit": {
+    "rank": 666,
+    "module": "uidropdownmenu",
+    "source_path": "crates/ui/src/components/dropdown_menu.rs",
+    "source_blob": "f929967044fa8e343b2f0cc87794fc6b33bdc0c2",
+    "production_functions": 20,
+    "production_comment_tokens": 21,
+    "passed": true
+  },
+  "module": {
+    "rank": 666,
+    "module": "uidropdownmenu",
+    "source_path": "crates/ui/src/components/dropdown_menu.rs",
+    "source_blob": "f929967044fa8e343b2f0cc87794fc6b33bdc0c2",
+    "production_functions": 20,
+    "production_comment_tokens": 21,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "uidropdownmenu/dropdown_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "uidropdownmenu/ownership_fixtures/builder_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch9/uidropdownmenu/uidropdownmenu_builder_move.v:8:7: error: use of moved value: `dropdown`; move occurs because `dropdown` has type `uidropdownmenu.DropdownMenu`, which does not implement `Copy`; value moved into function `uidropdownmenu.DropdownMenu.full_width`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "uidropdownmenu/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true
+      }
+    ],
+    "behavior_groups": 4
+  },
+  "fingerprints": {
+    "uidropdownmenu/dropdown.v": "3877811e307fe1029300f6ce7b20966aa4f6e0d272a086aa28f827f6a84b69a3",
+    "uidropdownmenu/dropdown_test.v": "0de801565cec296d55ab53bf432de79e197bbcbbda100f0d0e8d2ce6e9acbd1f",
+    "uidropdownmenu/ownership_fixtures/builder_move.v.txt": "c2d4004d5ef3160de994756cce74e69b45e58e81aa3233c037fa6f3185de2c9e",
+    "uidropdownmenu/ownership_fixtures/ownership_positive.v.txt": "e7de35e405ae19edbd217798cc7fef814eae10e0fc12b61be536b0fc866c29de"
+  }
+}

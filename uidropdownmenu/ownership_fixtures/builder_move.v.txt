@@ -1,0 +1,9 @@
+import uidropdownmenu
+
+fn main() {
+	menu := uidropdownmenu.new_menu([])
+	dropdown := uidropdownmenu.new_dropdown('id', 'Label', menu)
+	configured := dropdown.full_width(true)
+	_ := configured.render()
+	_ := dropdown.render() // expected: use of moved value: `dropdown`
+}

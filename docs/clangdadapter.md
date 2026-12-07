@@ -1,0 +1,7 @@
+# Clangd language-server adapter
+
+All twelve production functions from `crates/languages/src/c.rs` are translated. Installation preserves architecture checks, release asset selection, metadata digest matching, executable probing, redownload and cleanup order. Cached-binary discovery uses the actual filesystem and preserves the source's last-directory selection. Completion and symbol labels preserve all branch-specific text, filter ranges, source wrappers and highlight requests. Initialization recursively merges the dot-to-arrow and inactive-region capabilities with existing JSON data.
+
+`InstallDelegate` documents the missing GitHub, metadata, downloader and process operations; `Language` documents syntax highlighting. `Diagnostic.inactive_region` is the typed output of the sibling clangd protocol helper. These adapters do not silently claim native operations succeeded. The installer executes the awaited body to completion: version and container path are owned inputs, with the delegate exclusively borrowed until the operation finishes. Label inputs are borrowed and returned labels own their text. Initialization consumes and returns the owning parameter record, as Rust does.
+
+Tests cover release/architecture decisions, valid and mismatched metadata, execution failure/redownload, completion and symbol ranges, diagnostic filtering, recursive initialization merges and real temporary cached binary discovery. Ownership fixtures reject reuse of consumed initialization parameters and exercise reusable adapter/diagnostic borrows.

@@ -1,0 +1,9 @@
+module main
+import bedrockcapabilities
+fn take(catalog bedrockcapabilities.CapabilityCatalog) { assert !catalog.is_empty() }
+fn main() {
+	wire := '{"amazon-bedrock":{"models":{"m":{"name":"M","limit":{"context":100}}}}}'
+	catalog := bedrockcapabilities.parse(&wire) or { panic(err) }
+	take(catalog)
+	println(catalog.is_empty()) // expected: use of moved value
+}
