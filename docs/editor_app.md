@@ -77,6 +77,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Duplicate lines above or below | Alt+Shift+Up / Alt+Shift+Down |
 | Delete the current line or selected lines | Ctrl+Shift+K |
 | Delete to a line boundary | **Delete to Beginning of Line** / **Delete to End of Line** in the Command Palette |
+| Swap neighboring characters | **Transpose Characters** in the Command Palette |
 | Join the current line with the next line, or join selected lines | Ctrl+J |
 | Sort lines | **Sort Lines** in the Command Palette |
 | Remove duplicate lines | **Remove Duplicate Lines** in the Command Palette |
@@ -236,6 +237,13 @@ from the caret to the logical line boundary, across any soft wraps. With a
 selection, they extend the corresponding end of the selection to that
 boundary before deleting. A caret already at the requested boundary leaves
 the line break intact. Undo restores the text and original selection in one step.
+
+**Transpose Characters** swaps the characters on either side of the caret
+within the same line and moves the caret past the swapped pair. At the end of
+a line it swaps the final two characters. It keeps combining marks with their
+base character and treats joined emoji as a single character. An active
+selection leaves the text untouched. Undo restores the original order and
+caret in one step.
 
 Ctrl+J joins selected lines or joins the current line with the next one. It
 removes leading indentation from the joined lines and inserts a space where
@@ -727,6 +735,13 @@ suites covered soft wraps, Unicode graphemes, CRLF, and selection restoration.
 The macOS AppKit suite, ownership checks, and ASan/UBSan passed with unmodified
 upstream **V 0.5.3 501b3e9** at source revision
 `501b3e9cba524e9756b240a1df7fe574d1073267`.
+
+Transpose Characters passed the live Linux arm64 X11 Command Palette and
+undo checks. The macOS and Linux integration tests covered combining marks,
+joined emoji, CRLF, line boundaries, and undo/redo. The macOS AppKit suite,
+ownership checks, and ASan/UBSan passed with unmodified upstream
+**V 0.5.3 426acbc** at source revision
+`426acbccbc57094e11a7f9469f61c87ba26cf8c6`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

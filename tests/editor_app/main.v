@@ -177,6 +177,7 @@ fn main() {
 	check_project_search_options(&root) or { panic(err) }
 	check_line_edit_keys() or { panic(err) }
 	check_delete_to_line_edges() or { panic(err) }
+	check_transpose_characters() or { panic(err) }
 	check_select_line() or { panic(err) }
 	check_cut_line_without_clipboard() or { panic(err) }
 	check_line_comment_keys(&root) or { panic(err) }

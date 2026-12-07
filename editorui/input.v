@@ -204,6 +204,34 @@ fn (mut editor Editor) move_cluster(direction int, extend bool) ! {
 	editor.tabs[active].preferred_x = -1
 }
 
+fn (mut editor Editor) transpose_characters() ! {
+	active := editor.active_tab
+	document := &editor.tabs[active].document
+	if document.has_selection() { return }
+	row := document.position(document.cursor).row
+	line_start := document.line_start(row)
+	offset := document.cursor - line_start
+	if offset == 0 { return }
+	line := document.line(row)
+	defer { drop_owned(line) }
+	boundaries := editor.window.grapheme_boundaries(&line)!
+	defer { drop_owned(boundaries) }
+	if boundaries.len < 3 { return }
+	// Favor the next boundary for a caret inside a grapheme. The final pair
+	// remains available when the caret is already at the end of the line.
+	mut middle := 1
+	for middle < boundaries.len - 2 && int(boundaries[middle]) < offset { middle++ }
+	start := int(boundaries[middle - 1])
+	split := int(boundaries[middle])
+	end := int(boundaries[middle + 1])
+	swapped := line[split..end] + line[start..split]
+	editor.tabs[active].document.break_undo_group()
+	editor.tabs[active].document.replace_range(line_start + start, line_start + end, swapped) or {
+		editor.report(err.msg())
+	}
+	editor.tabs[active].document.break_undo_group()
+}
+
 fn (mut editor Editor) delete_cluster(direction int) ! {
 	active := editor.active_tab
 	if direction < 0 {

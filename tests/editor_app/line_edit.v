@@ -84,6 +84,42 @@ fn check_delete_to_line_edges() ! {
 	println('editor integration: deletion to logical line boundaries, grapheme rounding, and selection undo passed')
 }
 
+fn check_transpose_characters() ! {
+	original := 'ae\u0301👩‍💻!\nZ\n'
+	mut editor := editorui.new_editor(editorapp.new_document(original.replace('\n', '\r\n'))!,
+		platform.headless(480, 320)!, 480, 320)!
+	control := platform.mod_control
+	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 3 })
+	assert editor.document().cursor == 'ae'.len
+	open_command_palette(mut editor, 'transpose characters')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'a👩‍💻e\u0301!\nZ\n'
+	assert editor.document().cursor == 'a👩‍💻e\u0301'.len
+	assert editor.document().line_ending_label() == 'CRLF'
+	send(mut editor, `z`, control, '')
+	assert editor.document().text() == original && editor.document().cursor == 'ae'.len
+	send(mut editor, `z`, control | platform.mod_shift, '')
+	assert editor.document().text() == 'a👩‍💻e\u0301!\nZ\n'
+	send(mut editor, `z`, control, '')
+
+	send(mut editor, platform.key_end, 0, '')
+	open_command_palette(mut editor, 'transpose characters')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().text() == 'ae\u0301!👩‍💻\nZ\n'
+	assert editor.document().cursor == editor.document().line_end(0)
+	revision := editor.document().revision()
+	send(mut editor, platform.key_left, platform.mod_shift, '')
+	open_command_palette(mut editor, 'transpose characters')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().selected_text() == '👩‍💻' && editor.document().revision() == revision
+	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 2 })
+	open_command_palette(mut editor, 'transpose characters')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().cursor == editor.document().line_end(1)
+	assert editor.document().revision() == revision
+	println('editor integration: transposition preserves graphemes, line boundaries, selection, and undo')
+}
+
 fn check_select_line() ! {
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(260, 280)!, 260, 280)!
 	control := platform.mod_control

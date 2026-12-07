@@ -56,6 +56,7 @@ const command_specs = [
 	CommandSpec{ .delete_lines, 'Delete Line', 'Ctrl+Shift+K' },
 	CommandSpec{ .delete_to_beginning_of_line, 'Delete to Beginning of Line', '' },
 	CommandSpec{ .delete_to_end_of_line, 'Delete to End of Line', '' },
+	CommandSpec{ .transpose_characters, 'Transpose Characters', '' },
 	CommandSpec{ .join_lines, 'Join Lines', 'Ctrl+J' },
 	CommandSpec{ .sort_lines, 'Sort Lines', '' },
 	CommandSpec{ .remove_duplicate_lines, 'Remove Duplicate Lines', '' },
