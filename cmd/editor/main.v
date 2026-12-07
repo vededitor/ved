@@ -30,7 +30,7 @@ fn start() ! {
 				'Ctrl+P find file, Ctrl+N new, Ctrl+S save, Ctrl+Shift+S save as,\n' +
 				'Ctrl+Z undo, Ctrl+Shift+Z redo, Ctrl+A select all, Ctrl+C/X/V clipboard,\n' +
 				'Ctrl+F find, Ctrl+G next match, Ctrl+Shift+G previous, Ctrl+H replace,\n' +
-				'Ctrl+Shift+W toggles Whole Word in Find and Replace.\n' +
+				'In Find and Replace, Ctrl+Shift+W toggles Whole Word and Ctrl+Shift+C toggles Match Case.\n' +
 				'Ctrl+Shift+F find in the project.\n' +
 				'Ctrl+L go to line. Open a file at a position with path:line[:column].\n' +
 				'Ctrl+Shift+R reloads the current file from disk.\n' +

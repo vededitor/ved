@@ -132,8 +132,10 @@ fn (mut editor Editor) draw_prompt() ! {
 	width := fmin(680, fmax(220, f64(editor.width) - 48))
 	left := (f64(editor.width) - width) / 2
 	top := fmax(48, f64(editor.height) * 0.25)
-	editor.window.fill_rect(editorplatform.Rect{ x: left - 1, y: top - 1, width: width + 2, height: 163 }, accent)!
-	editor.window.fill_rect(editorplatform.Rect{ x: left, y: top, width: width, height: 161 }, panel)!
+	search_prompt := editor.is_buffer_search_prompt()
+	height := if search_prompt { 179 } else { 161 }
+	editor.window.fill_rect(editorplatform.Rect{ x: left - 1, y: top - 1, width: width + 2, height: height + 2 }, accent)!
+	editor.window.fill_rect(editorplatform.Rect{ x: left, y: top, width: width, height: height }, panel)!
 	title := match editor.prompt {
 		.open { 'Open file or folder' }
 		.save_as { 'Save as' }
@@ -179,14 +181,18 @@ fn (mut editor Editor) draw_prompt() ! {
 		'Enter  Confirm     Esc  Cancel     ${modifier}+V  Paste'
 	}
 	editor.window.draw_text(&hint, left + 20, top + 108, 12, muted)!
-	if editor.is_buffer_search_prompt() {
+	if search_prompt {
 		active := editor.active_tab
 		count := editor.tabs[active].search_highlights.count()
-		state := if editor.tabs[active].search_options.whole_word { 'on' } else { 'off' }
+		options := editor.tabs[active].search_options
+		word_state := if options.whole_word { 'on' } else { 'off' }
+		case_state := if options.ignore_case { 'off' } else { 'on' }
 		noun := if count == 1 { 'match' } else { 'matches' }
-		detail := '${count} ${noun}   ·   Whole word ${state}   ${modifier}+Shift+W'
-		editor.window.push_clip(editorplatform.Rect{ x: left + 20, y: top + 132, width: width - 40, height: 24 })!
-		editor.window.draw_text(&detail, left + 20, top + 132, 12, muted)!
+		word_hint := '${count} ${noun}   ·   Whole word ${word_state}   ${modifier}+Shift+W'
+		case_hint := 'Match case ${case_state}   ${modifier}+Shift+C'
+		editor.window.push_clip(editorplatform.Rect{ x: left + 20, y: top + 132, width: width - 40, height: 44 })!
+		editor.window.draw_text(&word_hint, left + 20, top + 132, 12, muted)!
+		editor.window.draw_text(&case_hint, left + 20, top + 151, 12, muted)!
 		editor.window.pop_clip()!
 	}
 }

@@ -58,6 +58,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Replace | Ctrl+H; enter the query, then the replacement |
 | Replace next / all | Enter / Ctrl+Enter in the replacement field |
 | Toggle Whole Word in Find or Replace | Ctrl+Shift+W |
+| Toggle Match Case in Find or Replace | Ctrl+Shift+C |
 | Move or extend a selection | Arrows, Home/End, Page Up/Down; hold Shift to extend |
 | Move or extend a selection by word | Ctrl+Left/Right on Linux, Option+Left/Right on macOS. Hold Shift to extend. |
 | Delete by word | Ctrl+Backspace/Delete on Linux, Option+Backspace/Delete on macOS |
@@ -82,9 +83,10 @@ canceling keeps the unsaved buffers open. Save As checks for an existing tab
 for the destination before prompting to overwrite a file.
 
 Find and Replace show the current query's matches and count as you type. Each
-tab remembers its Whole Word setting. With Whole Word enabled, a match must
-have no adjacent letter, number, underscore, or combining mark. Find and
-Replace use literal, case-sensitive matching.
+tab remembers its Whole Word and Match Case settings. With Whole Word enabled,
+a match must have no adjacent letter, number, underscore, or combining mark.
+Match Case is on by default. Turn it off to match Unicode case variants such
+as `Straße` and `STRASSE` and replace the original text.
 
 The document supports insertion, selection replacement, newline, tab,
 backspace/delete, and grouped undo/redo. Cursor and deletion commands use
@@ -345,6 +347,11 @@ Whole Word Find and Replace and the live match preview passed document and
 application regressions, live macOS AppKit and Linux arm64 X11 tests,
 ownership checks, and ASan/UBSan with unmodified upstream **V 0.5.3 4d1cddb**
 at source revision `4d1cddba298c306d03f34760343739badbc70a5a`.
+
+Match Case passed Unicode Find and Replace tests, live macOS AppKit and Linux
+arm64 X11 tests, ownership checks, and ASan/UBSan with unmodified upstream
+**V 0.5.3 a5c9f43** at source revision
+`a5c9f43ff178d453b0a53a45721584f917708a0c`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

@@ -157,6 +157,7 @@ fn main() {
 	check_mouse_selection() or { panic(err) }
 	check_bracket_keys() or { panic(err) }
 	check_search_options() or { panic(err) }
+	check_case_insensitive_search() or { panic(err) }
 	$if macos {
 		if '--macos' in os.args {
 			live_path := os.join_path(root, 'appkit.v')

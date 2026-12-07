@@ -543,6 +543,56 @@ fn test_whole_word_replace_skips_a_selected_substring() {
 	assert document.undo() && document.text() == 'cat scat cat_cat cat!'
 }
 
+fn test_case_insensitive_find_maps_full_unicode_folds_to_original_bytes() {
+	document := new_document('K Straße STRASSE Straßen ﬃ σςΣ') or { panic(err) }
+	options := SearchOptions{ ignore_case: true, whole_word: true }
+	query := 'strasse'
+	assert document.matches(&query).len == 0
+	assert document.matches(&query, options) == [
+		SelectionRange{ start: 'K '.len, end: 'K Straße'.len },
+		SelectionRange{ start: 'K Straße '.len, end: 'K Straße STRASSE'.len },
+	]
+	kelvin := 'k'
+	assert document.matches(&kelvin, options) == [SelectionRange{ end: 'K'.len }]
+	ligature := 'ffi'
+	assert document.matches(&ligature, options) == [
+		SelectionRange{ start: 'K Straße STRASSE Straßen '.len, end: 'K Straße STRASSE Straßen ﬃ'.len },
+	]
+	sigma := 'σσς'
+	assert document.matches(&sigma, options) == [
+		SelectionRange{ start: 'K Straße STRASSE Straßen ﬃ '.len, end: document.len() },
+	]
+}
+
+fn test_case_insensitive_find_rejects_partial_matches_of_a_folded_character() {
+	document := new_document('ßs İ') or { panic(err) }
+	s := 's'
+	assert document.matches(&s, ignore_case: true) == [SelectionRange{ start: 2, end: 3 }]
+	i := 'i'
+	assert document.matches(&i, ignore_case: true).len == 0
+	dotted_i := 'i\u0307'
+	assert document.matches(&dotted_i, ignore_case: true) == [SelectionRange{ start: 4, end: 6 }]
+}
+
+fn test_case_insensitive_replace_uses_the_current_selection_and_undo() {
+	mut document := new_document('Straße STRASSE Straßen') or { panic(err) }
+	query := 'strasse'
+	replacement := 'road'
+	options := SearchOptions{ ignore_case: true, whole_word: true }
+	assert document.find_next(&query, false, options)
+	assert document.selected_text() == 'Straße'
+	assert document.replace_next(&query, &replacement, options) or { panic(err) }
+	assert document.text() == 'road STRASSE Straßen'
+	assert document.selected_text() == 'STRASSE'
+	assert document.undo() && document.text() == 'Straße STRASSE Straßen'
+	assert document.selected_text() == 'Straße'
+
+	assert document.replace_all(&query, &query, options) or { panic(err) } == 2
+	assert document.text() == 'strasse strasse Straßen'
+	assert document.replace_all(&query, &query, options) or { panic(err) } == 2
+	assert document.undo() && document.text() == 'Straße STRASSE Straßen'
+}
+
 fn test_open_save_roundtrip_preserves_bom_line_endings_and_mode() {
 	directory := document_test_directory()
 	defer { os.rmdir_all(directory) or {} }

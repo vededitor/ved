@@ -176,10 +176,12 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		if key == `r` && event.modifiers & modifiers == 0 { editor.reload_document() }
 		return
 	}
-	if control && shift && key == `w` && editor.is_buffer_search_prompt() {
+	if control && shift && key in [`c`, `w`] && editor.is_buffer_search_prompt() {
 		active := editor.active_tab
-		editor.tabs[active].search_options = editorapp.SearchOptions{
-			whole_word: !editor.tabs[active].search_options.whole_word
+		if key == `c` {
+			editor.tabs[active].search_options.ignore_case = !editor.tabs[active].search_options.ignore_case
+		} else {
+			editor.tabs[active].search_options.whole_word = !editor.tabs[active].search_options.whole_word
 		}
 		editor.needs_redraw = true
 		return

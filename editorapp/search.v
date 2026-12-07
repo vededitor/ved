@@ -9,22 +9,24 @@ import unicode as unicode_props
 
 @[params]
 pub struct SearchOptions implements Copy {
-pub:
-	whole_word bool
+pub mut:
+	whole_word  bool
+	ignore_case bool
 }
 
-fn literal_matches(text &string, query &string, options SearchOptions) []SelectionRange {
+fn matching_ranges(original &string, text &string, query &string, spans &[]FoldedSpan, whole_word bool) []SelectionRange {
 	mut matches := []SelectionRange{}
 	if query.len == 0 || query.len > text.len { return matches }
 	mut offset := 0
 	for {
 		found := next_literal_match(text, query, offset) or { break }
-		if options.whole_word && !is_whole_word_match(text, found) {
-			// A rejected substring can overlap a valid match.
-			offset = next_scalar(text, found.start)
-			continue
-		}
-		matches << found
+		// A rejected substring can overlap a valid match.
+		offset = next_scalar(text, found.start)
+		start := unfolded_search_offset(found.start, spans) or { continue }
+		end := unfolded_search_offset(found.end, spans) or { continue }
+		range := SelectionRange{ start: start, end: end }
+		if whole_word && !is_whole_word_match(original, range) { continue }
+		matches << range
 		offset = found.end
 	}
 	return matches
@@ -47,7 +49,16 @@ fn next_literal_match(text &string, query &string, offset int) ?SelectionRange {
 
 pub fn (d &Document) matches(query &string, options SearchOptions) []SelectionRange {
 	validate_document_text(query) or { return []SelectionRange{} }
-	return literal_matches(&d.buffer.snapshot_value.visible_text, query, options)
+	if query.len == 0 { return []SelectionRange{} }
+	text := &d.buffer.snapshot_value.visible_text
+	if !options.ignore_case {
+		return matching_ranges(text, text, query, &[]FoldedSpan{}, options.whole_word)
+	}
+	folded_text := fold_search_text(text, true)
+	defer { drop_owned(folded_text) }
+	folded_query := fold_search_text(query, false)
+	defer { drop_owned(folded_query) }
+	return matching_ranges(text, &folded_text.text, &folded_query.text, &folded_text.spans, options.whole_word)
 }
 
 pub fn (mut d Document) find_next(query &string, backwards bool, options SearchOptions) bool {
@@ -83,7 +94,8 @@ pub fn (mut d Document) replace_next(query &string, replacement &string, options
 	selection := d.selection_range()
 	selected := d.selected_text()
 	defer { drop_owned(selected) }
-	if selected != *query || (options.whole_word && !is_whole_word_match(&d.buffer.snapshot_value.visible_text, selection)) {
+	if !search_text_equal(&selected, query, options.ignore_case)
+		|| (options.whole_word && !is_whole_word_match(&d.buffer.snapshot_value.visible_text, selection)) {
 		if !d.find_next(query, false, options) { return false }
 	}
 	d.break_undo_group()
@@ -101,12 +113,19 @@ pub fn (mut d Document) replace_all(query &string, replacement &string, options 
 	defer { drop_owned(found) }
 	if found.len == 0 { return 0 }
 	normalized := tb.normalize_text(replacement)
-	if *query == normalized { return found.len }
-	mut edits := []tb.TextEdit{cap: found.len}
+	defer { drop_owned(normalized) }
+	if !options.ignore_case && *query == normalized { return found.len }
+	mut edits := []tb.TextEdit{}
 	for range in found {
+		if options.ignore_case && range.end - range.start == normalized.len {
+			original := d.buffer.snapshot_value.visible_text[range.start..range.end]
+			defer { drop_owned(original) }
+			if original == normalized { continue }
+		}
 		edits << tb.TextEdit{ range: tb.Range[int]{ start: range.start, end: range.end }, text: normalized.clone() }
 	}
-	cursor := found[0].start + normalized.len
+	if edits.len == 0 { return found.len }
+	cursor := edits[0].range.start + normalized.len
 	d.apply_separate_edits(edits, SelectionState{ cursor: cursor, anchor: cursor })
 	return found.len
 }
