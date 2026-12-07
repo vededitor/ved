@@ -1,0 +1,119 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a941386",
+    "launcher_version": "V 0.5.3 a941386",
+    "revision": "a941386592e1b408545ec158177e374dc485da0e",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a941386",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "6d914cde777d1276c20058803aebf81badb8143c2c73c8679fce1ece102e837c",
+    "ownership_executable_sha256": "6d914cde777d1276c20058803aebf81badb8143c2c73c8679fce1ece102e837c"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch11.py": "b4e85768033d65a4d860189f59bcc9fc807c2b66ea6e44db6be40f62eaad9b91",
+    "scripts/audit_top800_after400_batch11.py": "0f8bf55d1de17beaabd4a2e917951ee7530756d749ab1295625c4930d851bdfb",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/maplookupdetector_translation.json": "b3e96ba9adab0e5ff2f3f20ddb76dbc0cdc0a5670ae91bdbd1fed7ebd949b089"
+  },
+  "source_audit": {
+    "rank": 697,
+    "module": "maplookupdetector",
+    "source_path": "tooling/lints/src/map_lookup_then_insert.rs",
+    "source_blob": "7bf2a193b44f1301108a04cd746b8f4726f73bd8",
+    "production_functions": 16,
+    "production_comment_tokens": 98,
+    "passed": true
+  },
+  "module": {
+    "rank": 697,
+    "module": "maplookupdetector",
+    "source_path": "tooling/lints/src/map_lookup_then_insert.rs",
+    "source_blob": "7bf2a193b44f1301108a04cd746b8f4726f73bd8",
+    "production_functions": 16,
+    "production_comment_tokens": 98,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "maplookupdetector/behavior_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "maplookupdetector/ownership_fixtures/moved_context.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch11/maplookupdetector/maplookupdetector_moved_context.v:7:10: error: use of moved value: `context`; move occurs because `context` has type `maplookupdetector.Context`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "maplookupdetector/ownership_fixtures/positive.v.txt",
+        "passed": true
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "maplookupdetector/behavior_test.v": "6a36e80cacf00cd7bb109bd2368b84ac21dc23f7550f5b4578c56ace53721563",
+    "maplookupdetector/detector.v": "c21bc45f0b96bb38eb0ecc1b7ac92340e7e021ff07a1d05bf113bfb6298f9a2f",
+    "maplookupdetector/ownership_fixtures/moved_context.v.txt": "124f6e1ee339c5a4a2068651a38663b9c48e5fd3e682be3daa8d72ebaea8473b",
+    "maplookupdetector/ownership_fixtures/positive.v.txt": "240a606af208eac700b180b430841bc7cb4dfa623fd8e6d4400f31031005499e",
+    "maplookupdetector/source_comments.v": "1c0f66c81928eae7c17e94fc0aee68cc65df008eb69afc7fbd766b94be62c569"
+  }
+}

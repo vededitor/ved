@@ -1,0 +1,8 @@
+module main
+import paintingexample
+fn consume(value paintingexample.PaintingViewer) { assert value.default_lines.len == 16 }
+fn main() {
+ viewer := paintingexample.new_viewer()
+ consume(viewer)
+ consume(viewer) // expected: use of moved value: `viewer`
+}

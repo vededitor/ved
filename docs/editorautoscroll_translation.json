@@ -1,0 +1,258 @@
+{
+  "rank": 669,
+  "module": "editorautoscroll",
+  "source_path": "crates/editor/src/scroll/autoscroll.rs",
+  "source_bytes": 18812,
+  "source_lines": 495,
+  "source_blob": "21062f559171c94f03db8eac32838655feb1e77b",
+  "production_lines": 495,
+  "status": "translated",
+  "translation_map": "docs/editorautoscroll_translation.json",
+  "existing_primary_map": false,
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      495
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "fit",
+      "rust_owner": "free",
+      "source_line": 22,
+      "file": "editorautoscroll/autoscroll.v",
+      "symbols": [
+        "fit"
+      ]
+    },
+    {
+      "rust": "newest",
+      "rust_owner": "free",
+      "source_line": 27,
+      "file": "editorautoscroll/autoscroll.v",
+      "symbols": [
+        "newest"
+      ]
+    },
+    {
+      "rust": "center",
+      "rust_owner": "free",
+      "source_line": 32,
+      "file": "editorautoscroll/autoscroll.v",
+      "symbols": [
+        "center"
+      ]
+    },
+    {
+      "rust": "for_go_to_definition",
+      "rust_owner": "free",
+      "source_line": 37,
+      "file": "editorautoscroll/autoscroll.v",
+      "symbols": [
+        "for_go_to_definition"
+      ]
+    },
+    {
+      "rust": "focused",
+      "rust_owner": "free",
+      "source_line": 50,
+      "file": "editorautoscroll/autoscroll.v",
+      "symbols": [
+        "focused"
+      ]
+    },
+    {
+      "rust": "top_relative",
+      "rust_owner": "free",
+      "source_line": 56,
+      "file": "editorautoscroll/autoscroll.v",
+      "symbols": [
+        "top_relative"
+      ]
+    },
+    {
+      "rust": "top",
+      "rust_owner": "free",
+      "source_line": 62,
+      "file": "editorautoscroll/autoscroll.v",
+      "symbols": [
+        "top"
+      ]
+    },
+    {
+      "rust": "bottom",
+      "rust_owner": "free",
+      "source_line": 67,
+      "file": "editorautoscroll/autoscroll.v",
+      "symbols": [
+        "bottom"
+      ]
+    },
+    {
+      "rust": "for_anchor",
+      "rust_owner": "free",
+      "source_line": 72,
+      "file": "editorautoscroll/autoscroll.v",
+      "symbols": [
+        "for_anchor"
+      ]
+    },
+    {
+      "rust": "into",
+      "rust_owner": "free",
+      "source_line": 85,
+      "file": "editorautoscroll/autoscroll.v",
+      "symbols": [
+        "into_effects"
+      ]
+    },
+    {
+      "rust": "next",
+      "rust_owner": "free",
+      "source_line": 108,
+      "file": "editorautoscroll/autoscroll.v",
+      "symbols": [
+        "strategy_next"
+      ]
+    },
+    {
+      "rust": "autoscroll_vertically",
+      "rust_owner": "free",
+      "source_line": 120,
+      "file": "editorautoscroll/autoscroll.v",
+      "symbols": [
+        "autoscroll_vertically"
+      ]
+    },
+    {
+      "rust": "fit_autoscroll_margins",
+      "rust_owner": "free",
+      "source_line": 291,
+      "file": "editorautoscroll/autoscroll.v",
+      "symbols": [
+        "fit_autoscroll_margins"
+      ]
+    },
+    {
+      "rust": "visible_sticky_header_count_for_point",
+      "rust_owner": "free",
+      "source_line": 313,
+      "file": "editorautoscroll/autoscroll.v",
+      "symbols": [
+        "visible_sticky_header_count_for_point"
+      ]
+    },
+    {
+      "rust": "autoscroll_horizontally",
+      "rust_owner": "free",
+      "source_line": 361,
+      "file": "editorautoscroll/autoscroll.v",
+      "symbols": [
+        "autoscroll_horizontally"
+      ]
+    },
+    {
+      "rust": "request_autoscroll",
+      "rust_owner": "free",
+      "source_line": 482,
+      "file": "editorautoscroll/autoscroll.v",
+      "symbols": [
+        "request_autoscroll"
+      ]
+    },
+    {
+      "rust": "request_autoscroll_remotely",
+      "rust_owner": "free",
+      "source_line": 487,
+      "file": "editorautoscroll/autoscroll.v",
+      "symbols": [
+        "request_autoscroll_remotely"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 22,
+      "text": "/// scrolls the minimal amount to (try) and fit all cursors onscreen"
+    },
+    {
+      "source_line": 27,
+      "text": "/// scrolls the minimal amount to fit the newest cursor"
+    },
+    {
+      "source_line": 32,
+      "text": "/// scrolls so the newest cursor is vertically centered"
+    },
+    {
+      "source_line": 37,
+      "text": "/// Returns the autoscroll strategy configured for navigation to definitions"
+    },
+    {
+      "source_line": 38,
+      "text": "/// and references, based on `go_to_definition_scroll_strategy`."
+    },
+    {
+      "source_line": 50,
+      "text": "/// scrolls so the newest cursor is near the top"
+    },
+    {
+      "source_line": 51,
+      "text": "/// (offset by vertical_scroll_margin)"
+    },
+    {
+      "source_line": 56,
+      "text": "/// Scrolls so that the newest cursor is the given offset (in display rows)"
+    },
+    {
+      "source_line": 57,
+      "text": "/// from the top of the viewport."
+    },
+    {
+      "source_line": 62,
+      "text": "/// Scrolls so that the newest cursor is at the top."
+    },
+    {
+      "source_line": 67,
+      "text": "/// Scrolls so that the newest cursor is at the bottom."
+    },
+    {
+      "source_line": 72,
+      "text": "/// Applies a given auto-scroll strategy to a given anchor instead of a cursor."
+    },
+    {
+      "source_line": 73,
+      "text": "/// E.G: Autoscroll::center().for_anchor(...) results in the anchor being at the center of the screen."
+    },
+    {
+      "source_line": 167,
+      "text": "// Autoscroll only needs the first, last, and newest selections."
+    },
+    {
+      "source_line": 305,
+      "text": "// Keep the rounding remainder below the target so large margins leave no"
+    },
+    {
+      "source_line": 306,
+      "text": "// slack for the cursor to move without scrolling."
+    },
+    {
+      "source_line": 378,
+      "text": "// Horizontal autoscroll only needs selections whose head is visible."
+    },
+    {
+      "source_line": 432,
+      "text": "// If the full selection span (with the same padding used below) doesn't"
+    },
+    {
+      "source_line": 433,
+      "text": "// fit in the viewport, fall back to just tracking the cursor (head)"
+    },
+    {
+      "source_line": 434,
+      "text": "// instead of the whole selection, otherwise autoscroll gives up entirely."
+    }
+  ],
+  "ownership": "Owning aggregates move, immutable receivers borrow, mutable receivers retain exclusive mutation, explicit clones preserve Rust clones. See adapters for native shared ownership boundaries.",
+  "adapters": "docs/editorautoscroll_adapters.md"
+}

@@ -1,0 +1,559 @@
+{
+  "rank": 697,
+  "module": "maplookupdetector",
+  "source_path": "tooling/lints/src/map_lookup_then_insert.rs",
+  "source_bytes": 17748,
+  "source_lines": 450,
+  "source_blob": "7bf2a193b44f1301108a04cd746b8f4726f73bd8",
+  "production_lines": 450,
+  "status": "reserved",
+  "translation_map": "docs/maplookupdetector_translation.json",
+  "existing_primary_map": false,
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      450
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "check_expr",
+      "rust_owner": "impl<'tcx> LateLintPass<'tcx> for MapLookupThenInsert",
+      "source_line": 61,
+      "file": "maplookupdetector/detector.v",
+      "symbols": [
+        "MapLookupThenInsert.check_expr"
+      ]
+    },
+    {
+      "rust": "check_local",
+      "rust_owner": "impl<'tcx> LateLintPass<'tcx> for MapLookupThenInsert",
+      "source_line": 91,
+      "file": "maplookupdetector/detector.v",
+      "symbols": [
+        "MapLookupThenInsert.check_local"
+      ]
+    },
+    {
+      "rust": "lookup_from_condition",
+      "rust_owner": "free",
+      "source_line": 118,
+      "file": "maplookupdetector/detector.v",
+      "symbols": [
+        "lookup_from_condition"
+      ]
+    },
+    {
+      "rust": "parse_lookup",
+      "rust_owner": "free",
+      "source_line": 134,
+      "file": "maplookupdetector/detector.v",
+      "symbols": [
+        "parse_lookup"
+      ]
+    },
+    {
+      "rust": "find_matching_insert",
+      "rust_owner": "free",
+      "source_line": 175,
+      "file": "maplookupdetector/detector.v",
+      "symbols": [
+        "find_matching_insert"
+      ]
+    },
+    {
+      "rust": "parse_insert",
+      "rust_owner": "free",
+      "source_line": 195,
+      "file": "maplookupdetector/detector.v",
+      "symbols": [
+        "parse_insert"
+      ]
+    },
+    {
+      "rust": "keys_match",
+      "rust_owner": "free",
+      "source_line": 207,
+      "file": "maplookupdetector/detector.v",
+      "symbols": [
+        "keys_match"
+      ]
+    },
+    {
+      "rust": "resolve_local_aliases",
+      "rust_owner": "free",
+      "source_line": 244,
+      "file": "maplookupdetector/detector.v",
+      "symbols": [
+        "resolve_local_aliases"
+      ]
+    },
+    {
+      "rust": "peel_key_expr",
+      "rust_owner": "free",
+      "source_line": 262,
+      "file": "maplookupdetector/detector.v",
+      "symbols": [
+        "peel_key_expr"
+      ]
+    },
+    {
+      "rust": "peel_value_preserving_conversion",
+      "rust_owner": "free",
+      "source_line": 285,
+      "file": "maplookupdetector/detector.v",
+      "symbols": [
+        "peel_value_preserving_conversion"
+      ]
+    },
+    {
+      "rust": "is_assoc_of_diag_trait",
+      "rust_owner": "free",
+      "source_line": 342,
+      "file": "maplookupdetector/detector.v",
+      "symbols": [
+        "is_assoc_of_diag_trait"
+      ]
+    },
+    {
+      "rust": "is_string",
+      "rust_owner": "free",
+      "source_line": 357,
+      "file": "maplookupdetector/detector.v",
+      "symbols": [
+        "is_string"
+      ]
+    },
+    {
+      "rust": "clippy_covers_get_then_check",
+      "rust_owner": "free",
+      "source_line": 362,
+      "file": "maplookupdetector/detector.v",
+      "symbols": [
+        "clippy_covers_get_then_check"
+      ]
+    },
+    {
+      "rust": "is_std_set",
+      "rust_owner": "free",
+      "source_line": 387,
+      "file": "maplookupdetector/detector.v",
+      "symbols": [
+        "is_std_set"
+      ]
+    },
+    {
+      "rust": "has_inherent_entry_method",
+      "rust_owner": "free",
+      "source_line": 397,
+      "file": "maplookupdetector/detector.v",
+      "symbols": [
+        "has_inherent_entry_method"
+      ]
+    },
+    {
+      "rust": "emit_lint",
+      "rust_owner": "free",
+      "source_line": 414,
+      "file": "maplookupdetector/detector.v",
+      "symbols": [
+        "emit_lint"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 12,
+      "text": "/// ### What it does"
+    },
+    {
+      "source_line": 13,
+      "text": "///"
+    },
+    {
+      "source_line": 14,
+      "text": "/// Flags control flow that branches on map value lookup methods and then"
+    },
+    {
+      "source_line": 15,
+      "text": "/// inserts into the same map with the same key."
+    },
+    {
+      "source_line": 16,
+      "text": "///"
+    },
+    {
+      "source_line": 17,
+      "text": "/// The lint applies to any map type with an inherent `entry` method: std's"
+    },
+    {
+      "source_line": 18,
+      "text": "/// `HashMap` and `BTreeMap`, hasher aliases such as `FxHashMap`, and"
+    },
+    {
+      "source_line": 19,
+      "text": "/// third-party maps such as `hashbrown::HashMap` or `indexmap::IndexMap`."
+    },
+    {
+      "source_line": 20,
+      "text": "///"
+    },
+    {
+      "source_line": 21,
+      "text": "/// The lint covers direct `match`, `if let`, `is_some`/`is_none`, and"
+    },
+    {
+      "source_line": 22,
+      "text": "/// `let ... else` forms using `get`, `get_mut`, or `get_key_value`."
+    },
+    {
+      "source_line": 23,
+      "text": "///"
+    },
+    {
+      "source_line": 24,
+      "text": "/// Keys are compared after stripping borrows and derefs, peeling"
+    },
+    {
+      "source_line": 25,
+      "text": "/// conversions that yield an owned key equal to the original (`clone`,"
+    },
+    {
+      "source_line": 26,
+      "text": "/// `to_owned`, `to_string` on string types, `to_vec` on slices, and"
+    },
+    {
+      "source_line": 27,
+      "text": "/// `String::from` on `&str`), and resolving immutable local aliases to"
+    },
+    {
+      "source_line": 28,
+      "text": "/// their initializers. So looking up `&key` and inserting `key.clone()`"
+    },
+    {
+      "source_line": 29,
+      "text": "/// is recognized as the same key. Each peeled conversion is resolved by"
+    },
+    {
+      "source_line": 30,
+      "text": "/// definition, not by name, so an unrelated user method that happens to"
+    },
+    {
+      "source_line": 31,
+      "text": "/// be called `clone` does not count."
+    },
+    {
+      "source_line": 32,
+      "text": "///"
+    },
+    {
+      "source_line": 33,
+      "text": "/// When such a conversion is peeled, the diagnostic carries a note: the"
+    },
+    {
+      "source_line": 34,
+      "text": "/// entry API takes the key by value up front, so a conversion the"
+    },
+    {
+      "source_line": 35,
+      "text": "/// original code performs only on the miss path would run on every call."
+    },
+    {
+      "source_line": 36,
+      "text": "///"
+    },
+    {
+      "source_line": 37,
+      "text": "/// The same pattern on `HashSet` and `BTreeSet` is also flagged. Sets have"
+    },
+    {
+      "source_line": 38,
+      "text": "/// no stable entry API, and need none: `insert` alone searches once, skips"
+    },
+    {
+      "source_line": 39,
+      "text": "/// duplicates, and returns `false` when the value was already present."
+    },
+    {
+      "source_line": 40,
+      "text": "///"
+    },
+    {
+      "source_line": 41,
+      "text": "/// Forms that Clippy already rewrites are excluded. `contains_key` or"
+    },
+    {
+      "source_line": 42,
+      "text": "/// `contains` followed by `insert` is `map_entry` or"
+    },
+    {
+      "source_line": 43,
+      "text": "/// `set_contains_or_insert`, and `get(..).is_some()`/`is_none()` on the"
+    },
+    {
+      "source_line": 44,
+      "text": "/// std collections is `unnecessary_get_then_check`, whose `contains_key`/"
+    },
+    {
+      "source_line": 45,
+      "text": "/// `contains` suggestion feeds the former two."
+    },
+    {
+      "source_line": 46,
+      "text": "///"
+    },
+    {
+      "source_line": 47,
+      "text": "/// ### Why is this bad?"
+    },
+    {
+      "source_line": 48,
+      "text": "///"
+    },
+    {
+      "source_line": 49,
+      "text": "/// The lookup searches the map once and `insert` searches it again. The"
+    },
+    {
+      "source_line": 50,
+      "text": "/// map's entry API can reuse the result of one search."
+    },
+    {
+      "source_line": 164,
+      "text": "// The purity check runs on the peeled key so that borrows and"
+    },
+    {
+      "source_line": 165,
+      "text": "// value-preserving conversions do not count as side effects."
+    },
+    {
+      "source_line": 175,
+      "text": "/// Searches `node` for an insertion into `lookup`'s map under `lookup`'s key."
+    },
+    {
+      "source_line": 176,
+      "text": "/// Returns `Some(key_converted)` when one is found, where `key_converted`"
+    },
+    {
+      "source_line": 177,
+      "text": "/// records whether the match required peeling an owned-key conversion."
+    },
+    {
+      "source_line": 196,
+      "text": "// Maps insert `(key, value)`; sets insert only the value."
+    },
+    {
+      "source_line": 207,
+      "text": "/// Checks whether the two key expressions denote the same key value. Returns"
+    },
+    {
+      "source_line": 208,
+      "text": "/// `Some(key_converted)` on a match, where `key_converted` records whether an"
+    },
+    {
+      "source_line": 209,
+      "text": "/// owned-key conversion had to be peeled to see it."
+    },
+    {
+      "source_line": 210,
+      "text": "///"
+    },
+    {
+      "source_line": 211,
+      "text": "/// Two forms are recognized:"
+    },
+    {
+      "source_line": 212,
+      "text": "/// * the keys are equal after peeling borrows, derefs, and value-preserving"
+    },
+    {
+      "source_line": 213,
+      "text": "///   conversions, e.g. looking up `&entry.key` and inserting"
+    },
+    {
+      "source_line": 214,
+      "text": "///   `entry.key.clone()`;"
+    },
+    {
+      "source_line": 215,
+      "text": "/// * after additionally resolving immutable local aliases to their"
+    },
+    {
+      "source_line": 216,
+      "text": "///   initializers, e.g. `let owned = key.clone();` before a lookup of `&key`"
+    },
+    {
+      "source_line": 217,
+      "text": "///   and an insertion of `owned`. Both resolved forms must be free of side"
+    },
+    {
+      "source_line": 218,
+      "text": "///   effects: two structurally equal side-effecting initializers (say, two"
+    },
+    {
+      "source_line": 219,
+      "text": "///   separate `next_key()` calls) are two different key values."
+    },
+    {
+      "source_line": 244,
+      "text": "/// Follows immutable local bindings back to their initializers, peeling each"
+    },
+    {
+      "source_line": 245,
+      "text": "/// initializer down to its underlying key expression. `expr_or_init` only"
+    },
+    {
+      "source_line": 246,
+      "text": "/// resolves bindings that cannot be reassigned, so the binding's value is the"
+    },
+    {
+      "source_line": 247,
+      "text": "/// initializer's value wherever the binding is referenced."
+    },
+    {
+      "source_line": 262,
+      "text": "/// Strips layers that do not change which slot of the map the key selects:"
+    },
+    {
+      "source_line": 263,
+      "text": "/// borrows, derefs, and owned-key conversions of the underlying expression."
+    },
+    {
+      "source_line": 285,
+      "text": "/// If `expression` is a conversion that yields an owned key equal to its"
+    },
+    {
+      "source_line": 286,
+      "text": "/// input — under the same `Eq`/`Hash`/`Ord` contract the map lookup itself"
+    },
+    {
+      "source_line": 287,
+      "text": "/// relies on — returns the input."
+    },
+    {
+      "source_line": 288,
+      "text": "///"
+    },
+    {
+      "source_line": 289,
+      "text": "/// Each conversion is resolved by definition, not by name, so a user-defined"
+    },
+    {
+      "source_line": 290,
+      "text": "/// method that merely happens to be called `clone` or `to_owned` does not"
+    },
+    {
+      "source_line": 291,
+      "text": "/// count. For the `ToOwned` family, the `Borrow` contract (the owned and"
+    },
+    {
+      "source_line": 292,
+      "text": "/// borrowed forms hash and compare identically) is the same contract that"
+    },
+    {
+      "source_line": 293,
+      "text": "/// makes the map lookup itself well-defined. For `Clone`, the original code"
+    },
+    {
+      "source_line": 294,
+      "text": "/// already inserts the clone under the probed key, so the lint assumes"
+    },
+    {
+      "source_line": 295,
+      "text": "/// nothing the code did not."
+    },
+    {
+      "source_line": 308,
+      "text": "// `ToString` runs an arbitrary `Display` impl; only the"
+    },
+    {
+      "source_line": 309,
+      "text": "// string types are guaranteed to format as themselves."
+    },
+    {
+      "source_line": 324,
+      "text": "// UFCS forms: `Clone::clone(&key)`, `ToOwned::to_owned(&key)`, and"
+    },
+    {
+      "source_line": 325,
+      "text": "// `String::from(key)` where `key` is a `&str`."
+    },
+    {
+      "source_line": 342,
+      "text": "/// Whether `item` is an associated item of the trait named by the diagnostic"
+    },
+    {
+      "source_line": 343,
+      "text": "/// item `trait_name`. Qualified paths can resolve to a trait impl's item"
+    },
+    {
+      "source_line": 344,
+      "text": "/// rather than the trait's, so impl items are first mapped back to the trait"
+    },
+    {
+      "source_line": 345,
+      "text": "/// item they implement."
+    },
+    {
+      "source_line": 362,
+      "text": "/// Clippy already rewrites `get(..).is_some()`/`is_none()` on the std maps"
+    },
+    {
+      "source_line": 363,
+      "text": "/// and sets: `unnecessary_get_then_check` turns the condition into"
+    },
+    {
+      "source_line": 364,
+      "text": "/// `contains_key`/`contains`, which `map_entry`/`set_contains_or_insert` then"
+    },
+    {
+      "source_line": 365,
+      "text": "/// turn into the final form. Defer to that chain instead of duplicating it."
+    },
+    {
+      "source_line": 366,
+      "text": "/// Conditions using `get_mut` or `get_key_value`, and any `get` on a non-std"
+    },
+    {
+      "source_line": 367,
+      "text": "/// map, are not covered by Clippy and stay ours."
+    },
+    {
+      "source_line": 387,
+      "text": "/// Sets are gated by diagnostic name rather than by an `entry` method: their"
+    },
+    {
+      "source_line": 388,
+      "text": "/// entry API is unstable (`hash_set_entry`), and the suggested rewrite (plain"
+    },
+    {
+      "source_line": 389,
+      "text": "/// `insert`) relies on std's no-op-when-present insertion semantics."
+    },
+    {
+      "source_line": 397,
+      "text": "/// A lookup-then-insert pattern is only worth reporting when the map offers an"
+    },
+    {
+      "source_line": 398,
+      "text": "/// entry API to rewrite it with. Rather than hard-coding `HashMap` and"
+    },
+    {
+      "source_line": 399,
+      "text": "/// `BTreeMap`, accept any type whose inherent impls provide an `entry` method;"
+    },
+    {
+      "source_line": 400,
+      "text": "/// this also covers maps like `hashbrown::HashMap` and `indexmap::IndexMap`."
+    },
+    {
+      "source_line": 401,
+      "text": "/// Hasher aliases such as `FxHashMap` need no special case because they"
+    },
+    {
+      "source_line": 402,
+      "text": "/// resolve to the underlying map type."
+    }
+  ]
+}

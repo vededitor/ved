@@ -1,0 +1,10 @@
+module main
+import lintcore
+fn main() {
+	context := lintcore.Context{source: 'owned source'.to_owned()}
+	visitor := lintcore.AwaitVisitor{}
+	assert visitor.maybe_tcx(&context).source == 'owned source'
+	assert context.source == 'owned source'
+	token := lintcore.extract_embedded_string_literal('"retained"'.to_owned()) or { panic('missing') }
+	assert token == '"retained"'
+}

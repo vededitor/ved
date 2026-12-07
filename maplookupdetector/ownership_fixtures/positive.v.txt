@@ -1,0 +1,7 @@
+module main
+import maplookupdetector
+fn main() {
+	context := maplookupdetector.Context{expressions: [maplookupdetector.Expr{symbol: 'key'.to_owned()}]}
+	assert maplookupdetector.spanless_equal(&context, 0, 0)
+	assert context.expressions[0].symbol == 'key'
+}

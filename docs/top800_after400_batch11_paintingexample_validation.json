@@ -1,0 +1,119 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a941386",
+    "launcher_version": "V 0.5.3 a941386",
+    "revision": "a941386592e1b408545ec158177e374dc485da0e",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a941386",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "6d914cde777d1276c20058803aebf81badb8143c2c73c8679fce1ece102e837c",
+    "ownership_executable_sha256": "6d914cde777d1276c20058803aebf81badb8143c2c73c8679fce1ece102e837c"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch11.py": "b4e85768033d65a4d860189f59bcc9fc807c2b66ea6e44db6be40f62eaad9b91",
+    "scripts/audit_top800_after400_batch11.py": "0f8bf55d1de17beaabd4a2e917951ee7530756d749ab1295625c4930d851bdfb",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/paintingexample_translation.json": "13f64968a9c263e08c5afb15f3eebfbbb05a4ee7e7c2831ec829073a3538e6aa"
+  },
+  "source_audit": {
+    "rank": 668,
+    "module": "paintingexample",
+    "source_path": "crates/gpui/examples/painting.rs",
+    "source_blob": "63ec07d9aab19612d6bbf921f9304bd66a45e0aa",
+    "production_functions": 9,
+    "production_comment_tokens": 18,
+    "passed": true
+  },
+  "module": {
+    "rank": 668,
+    "module": "paintingexample",
+    "source_path": "crates/gpui/examples/painting.rs",
+    "source_blob": "63ec07d9aab19612d6bbf921f9304bd66a45e0aa",
+    "production_functions": 9,
+    "production_comment_tokens": 18,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "paintingexample/painting_test.v",
+        "behavior_groups": 2,
+        "compile": "passed",
+        "run": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "paintingexample/ownership_fixtures/viewer_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch11/paintingexample/paintingexample_viewer_move.v:7:10: error: use of moved value: `viewer`; move occurs because `viewer` has type `paintingexample.PaintingViewer`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "paintingexample/ownership_fixtures/positive.v.txt",
+        "passed": true
+      }
+    ],
+    "behavior_groups": 2
+  },
+  "fingerprints": {
+    "paintingexample/ownership_fixtures/positive.v.txt": "22c70275681b632f7c4e02ecfd7f217ce29674254c5414be874722039455c16f",
+    "paintingexample/ownership_fixtures/viewer_move.v.txt": "095b6bedb4a3377abf7cfd478f2269b8d45fa20ab4080613a2d28422eeef72f1",
+    "paintingexample/painting.v": "54a28093856a0544fde6c9bc5503eaf6aba218eaf99644345414db4988bc30f8",
+    "paintingexample/painting_test.v": "eae6c8424f3495b43503fd6113f81f301f2d2c028e9b8a1122651df0db13bc41",
+    "paintingexample/source_comments.v": "0d91e4227a53bd8e9b3cfa0416c7a2818a5810f809798be427890c76cb7a8675"
+  }
+}

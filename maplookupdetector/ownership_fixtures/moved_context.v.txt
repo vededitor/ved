@@ -1,0 +1,8 @@
+module main
+import maplookupdetector
+fn consume(context maplookupdetector.Context) { assert context.expressions.len > 0 }
+fn main() {
+	context := maplookupdetector.Context{expressions: [maplookupdetector.Expr{symbol: 'key'.to_owned()}]}
+	consume(context)
+	println(context.expressions.len) // expected: use of moved value
+}

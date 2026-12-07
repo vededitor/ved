@@ -1,0 +1,70 @@
+// vtest vflags: -ownership
+module lintcore
+
+fn test_literal_scanner_preserves_raw_and_escaped_tokens() {
+	assert extract_embedded_string_literal('SharedString::from(r##"a"#b"##)')? == 'r##"a"#b"##'
+	assert extract_embedded_string_literal('b"a\\\"b".into()')? == 'b"a\\\"b"'
+	assert extract_embedded_string_literal('"hi".into()')? == '"hi"'
+	assert extract_embedded_string_literal('no_literal') == none
+	assert extract_embedded_string_literal('r#"unterminated') == none
+	assert extract_embedded_string_literal('"unterminated\\') == none
+}
+
+fn test_shared_string_lint_resolves_types_and_constructors() {
+	type_info := TypeInfo{ is_adt: true, crate_name: 'gpui_shared_string', item_name: 'SharedString' }
+	context := Context{
+		source:      'SharedString::from("hello")'
+		expressions: [Expr{ kind: .path, definition: 0 },
+			Expr{ kind: .string_literal, literal: 'hello' },
+			Expr{ kind: .call, type_info: type_info, callee: 0, arguments: [1], span: Span{ end: 27 } }]
+		definitions: [Definition{ name: 'from', is_associated_function: true, trait_path: 'core::convert::From' }]
+	}
+	diagnostic := SharedStringFromStrLiteral{}.check_expr(&context, 2)?
+	assert diagnostic.message.contains('copies')
+	assert diagnostic.suggestion? == 'SharedString::new_static("hello")'
+	assert diagnostic.machine_applicable
+	assert context.expressions.len == 3
+}
+
+fn test_constructor_exclusions_and_heap_threshold() {
+	context := Context{ definitions: [Definition{ name: 'new_static' },
+		Definition{ name: 'new', has_impl: true, impl_type: TypeInfo{ is_adt: true, crate_name: 'other', item_name: 'SharedString' } }] }
+	assert !is_interesting_shared_string_constructor(&context, 0)
+	assert !is_interesting_shared_string_constructor(&context, 1)
+	short := emit_shared_string(&context, Span{}, LiteralSource{ contents: 'a'.repeat(23) })
+	long := emit_shared_string(&context, Span{}, LiteralSource{ contents: 'a'.repeat(24) })
+	assert short.message.contains('copies')
+	assert long.message.contains('heap-allocates')
+	assert long.notes[0].contains('24 bytes')
+}
+
+fn test_await_visitor_ignores_nested_async_but_visits_ordinary_closures() {
+	context := Context{
+		expressions: [
+			Expr{ kind: .closure, closure_kind: .async_block, body: 1 },
+			Expr{ children: [2] },
+			Expr{ kind: .closure, closure_kind: .async_block, children: [3] },
+			Expr{ kind: .yield_await },
+			Expr{ kind: .closure, closure_kind: .async_block, body: 5 },
+			Expr{ children: [6] },
+			Expr{ kind: .closure, closure_kind: .ordinary, children: [3] },
+			Expr{ kind: .closure, closure_kind: .async_block, enclosing_trait_method: true, body: 1 },
+		]
+	}
+	assert AsyncBlockWithoutAwait{}.check_expr(&context, 0) != none
+	assert AsyncBlockWithoutAwait{}.check_expr(&context, 4) == none
+	assert AsyncBlockWithoutAwait{}.check_expr(&context, 7) == none
+	mut visitor := AwaitVisitor{}
+	visitor.visit_expr(&context, 2)
+	assert !visitor.found_await && visitor.async_depth == 0
+	assert visitor.maybe_tcx(&context).expressions.len == 8
+}
+
+fn test_registration_exposes_local_and_external_passes() {
+	mut store := LintStore{}
+	register_lints(mut store)
+	assert store.configuration_initialized
+	assert store.lints.len == 7
+	assert !store.lints[0].external
+	assert store.lints[2].external
+}

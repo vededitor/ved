@@ -1,0 +1,8 @@
+module main
+import lintcore
+fn consume(context lintcore.Context) { assert context.source.len > 0 }
+fn main() {
+	context := lintcore.Context{source: 'owned'.to_owned()}
+	consume(context)
+	println(context.source) // expected: use of moved value
+}
