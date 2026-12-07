@@ -108,3 +108,75 @@ fn check_document_tabs(root &string) {
 	assert os.read_file(second) or { panic(err) } == 'second'
 	println('editor integration: tab state, path aliases, tab close, and multi-document quit passed')
 }
+
+fn check_reopen_closed_tabs(root &string) ! {
+	first := os.join_path(*root, 'reopen-first.txt')
+	second := os.join_path(*root, 'reopen-second.txt')
+	third := os.join_path(*root, 'reopen-third.txt')
+	alias := os.join_path(*root, 'reopen-alias.txt')
+	long_line := 'long '.repeat(32)
+	os.write_file(first, 'first')!
+	os.write_file(second, long_line + '\néβλ tail\n')!
+	os.write_file(third, 'third')!
+	os.symlink(second, alias)!
+	document := editorapp.open_document(first.clone())!
+	mut editor := editorui.new_editor(document, platform.headless(540, 320)!, 540, 320)!
+	close_key := platform.mod_control
+	reopen_key := platform.mod_control | platform.mod_shift
+	editor.open_path(second.clone())!
+	editor.open_path(third.clone())!
+	editor.open_path(second.clone())!
+	send(mut editor, `z`, platform.mod_control | platform.mod_alt, '')
+	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 3 })
+	send(mut editor, platform.key_left, platform.mod_shift, '')
+	assert editor.document().selected_text() == 'β'
+	assert editor.document().cursor < editor.document().anchor
+	send(mut editor, `w`, close_key, '')
+	assert editor.document().text() == 'third'
+	updated := 'changed ' + long_line + '\n中界a tail\n'
+	os.write_file(second, updated)!
+	send(mut editor, `t`, reopen_key, '')
+	assert editor.document().text() == updated && !editor.document().is_dirty()
+	assert editor.document().selected_text() == '界'
+	assert editor.document().cursor < editor.document().anchor
+	send(mut editor, platform.key_home, platform.mod_control, '')
+	send(mut editor, platform.key_down, 0, '')
+	assert editor.document().cursor > 0 && editor.document().position(editor.document().cursor).row == 0
+	send(mut editor, platform.key_tab, platform.mod_control, '')
+	assert editor.document().text() == 'third'
+
+	// Reopening a path already open through an alias preserves its live edits.
+	editor.open_path(second.clone())!
+	send(mut editor, `w`, close_key, '')
+	editor.open_path(alias)!
+	send(mut editor, 0, 0, 'unsaved ')
+	editor.open_path(third.clone())!
+	send(mut editor, `t`, reopen_key, '')
+	assert editor.document().text() == 'unsaved ' + updated
+	send(mut editor, `w`, close_key, '')
+	assert editor.prompt == .confirm_discard
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, `t`, reopen_key, '')
+	assert editor.status.contains('No closed file tabs') && editor.document().is_dirty()
+	send(mut editor, `w`, close_key, '')
+	send(mut editor, `d`, 0, '')
+	open_command_palette(mut editor, 'reopen closed tab')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().text() == updated && !editor.document().is_dirty()
+
+	missing := os.join_path(*root, 'untitled-on-disk.txt')
+	editor.open_path(missing.clone())!
+	send(mut editor, `w`, close_key, '')
+	send(mut editor, `t`, reopen_key, '')
+	assert editor.status.contains('No closed file tabs') && !os.exists(missing)
+	editor.open_path(third.clone())!
+	send(mut editor, `w`, close_key, '')
+	editor.open_path(second.clone())!
+	send(mut editor, `w`, close_key, '')
+	os.rm(second)!
+	send(mut editor, `t`, reopen_key, '')
+	assert editor.status.contains('reopen-second.txt') && editor.document().text() == 'first'
+	send(mut editor, `t`, reopen_key, '')
+	assert editor.document().text() == 'third'
+	println('editor integration: reopened file tabs, tab order, restored selection and wrap, and discarded edits passed')
+}

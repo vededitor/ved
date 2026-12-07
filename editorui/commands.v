@@ -11,6 +11,7 @@ enum EditorCommand {
 	save_as
 	reload
 	close_tab
+	reopen_tab
 	next_tab
 	previous_tab
 	quit
@@ -50,6 +51,7 @@ fn shortcut_command(key u64, shift bool) ?EditorCommand {
 		`s` { if shift { EditorCommand.save_as } else { EditorCommand.save } }
 		`r` { if shift { ?EditorCommand(.reload) } else { none } }
 		`w` { .close_tab }
+		`t` { if shift { ?EditorCommand(.reopen_tab) } else { none } }
 		`q` { .quit }
 		`z` { if shift { EditorCommand.redo } else { EditorCommand.undo } }
 		`y` { .redo }
@@ -93,6 +95,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.close_tab {
 			editor.close_tab(active)
+			return
+		}
+		.reopen_tab {
+			editor.reopen_closed_tab() or { editor.report(err.msg()) }
 			return
 		}
 		.next_tab, .previous_tab {

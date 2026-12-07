@@ -1,0 +1,72 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module editorui
+
+import editorapp
+
+const closed_tab_limit = 20
+
+// Retain a location and view state only. Reopening a tab reads its current
+// file, including when the user discarded changes before closing it.
+struct ClosedFileTab implements Owned {
+	path              string
+	index             int
+	cursor            editorapp.Position
+	anchor            editorapp.Position
+	scroll_row        int
+	scroll_column     int
+	scroll_x          f64
+	soft_wrap         bool
+	caret_at_wrap_end bool
+}
+
+fn (mut editor Editor) remember_closed_tab(index int) {
+	tab := &editor.tabs[index]
+	if !tab.document.has_saved_file() { return }
+	closed := ClosedFileTab{
+		path:              tab.document.path.clone()
+		index:             index
+		cursor:            tab.document.position(tab.document.cursor)
+		anchor:            tab.document.position(tab.document.anchor)
+		scroll_row:        tab.scroll_row
+		scroll_column:     tab.scroll_column
+		scroll_x:          tab.scroll_x
+		soft_wrap:         tab.soft_wrap
+		caret_at_wrap_end: tab.caret_at_wrap_end
+	}
+	for i in 0 .. editor.closed_tabs.len {
+		if editor.closed_tabs[i].path == closed.path {
+			editor.closed_tabs.delete(i)
+			break
+		}
+	}
+	if editor.closed_tabs.len == closed_tab_limit { editor.closed_tabs.delete(0) }
+	editor.closed_tabs << closed
+}
+
+fn (mut editor Editor) reopen_closed_tab() ! {
+	if editor.closed_tabs.len == 0 { return error('No closed file tabs to reopen.') }
+	closed := editor.closed_tabs.pop()
+	defer { drop_owned(closed) }
+	if index := editor.tab_for_path(&closed.path) {
+		editor.activate_tab(index)
+		editor.focus_document()
+		return
+	}
+	mut document := editorapp.open_document(closed.path.clone())!
+	anchor := document.offset_at(closed.anchor.row, closed.anchor.column)
+	cursor := document.offset_at(closed.cursor.row, closed.cursor.column)
+	document.select_range(anchor, cursor)
+	tab := Tab{
+		document:          document
+		scroll_row:        closed.scroll_row
+		scroll_column:     closed.scroll_column
+		scroll_x:          closed.scroll_x
+		soft_wrap:         closed.soft_wrap
+		caret_at_wrap_end: closed.caret_at_wrap_end
+	}
+	index := imin(closed.index, editor.tabs.len)
+	editor.tabs.insert(index, tab)
+	if index <= editor.active_tab { editor.active_tab++ }
+	editor.activate_tab(index)
+	editor.follow_cursor = true
+}

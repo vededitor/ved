@@ -57,6 +57,7 @@ pub mut:
 	prompt   PromptKind
 mut:
 	tabs              []Tab
+	closed_tabs       []ClosedFileTab
 	active_tab        int
 	project           ProjectSidebar
 	commands          DesktopCommandPalette

@@ -67,6 +67,10 @@ xdotool mousemove --window "$window_id" 52 74 click 1
 wait_for_tab nested.txt
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
+xdotool key --clearmodifiers ctrl+shift+t
+wait_for_tab nested.txt
+xdotool key --clearmodifiers ctrl+w
+wait_for_tab peer.txt
 printf 'found by automatic refresh\n' > "$project_directory/src/a-added.txt"
 for attempt in $(seq 1 30); do
     xdotool mousemove --window "$window_id" 52 74 click 1

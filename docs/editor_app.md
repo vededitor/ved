@@ -50,6 +50,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Focus or hide project tree | Ctrl+Shift+E |
 | Switch tabs | Click a tab, Ctrl+Tab, or Ctrl+Shift+Tab |
 | Close tab | Click × or press Ctrl+W. Closing the last tab closes the window. |
+| Reopen a closed file tab | Ctrl+Shift+T |
 | Save / Save As | Ctrl+S / Ctrl+Shift+S |
 | Change line endings | Click LF or CRLF in the status bar, or press Ctrl+Shift+L |
 | Reload the active file from disk | Ctrl+Shift+R |
@@ -90,6 +91,11 @@ scroll position, search query, and undo history. Closing a dirty tab or quitting
 asks whether to save, discard, or cancel. Quit checks each dirty tab, and
 canceling keeps the unsaved buffers open. Save As checks for an existing tab
 for the destination before prompting to overwrite a file.
+
+**Reopen Closed Tab** keeps up to 20 recently closed file tabs in the current
+window. It reads the current file from disk and restores the tab's place, caret,
+selection, and soft wrap setting. If the file is already open, the command
+focuses its existing buffer.
 
 Find and Replace show the current query's matches and count as you type. Each
 tab remembers its Whole Word and Match Case settings. With Whole Word enabled,
@@ -424,6 +430,11 @@ and Linux arm64 X11 input checks, ownership checks, and ASan/UBSan with
 unmodified upstream **V 0.5.3 3c09df7** at source revision
 `3c09df7d4596f9183bdde22a4a6c3e66c2b43684`. The translated command palette and
 fuzzy matcher tests passed with the same compiler.
+
+Reopen Closed Tab passed document and application tests, live macOS AppKit
+and Linux arm64 X11 input checks, ownership checks, and ASan/UBSan with
+unmodified upstream **V 0.5.3 8bb29e4** at source revision
+`8bb29e4a481832480d70a6a22ff5428d04ad81cc`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

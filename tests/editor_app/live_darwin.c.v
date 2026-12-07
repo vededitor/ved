@@ -40,6 +40,20 @@ fn check_live_macos(path &string) {
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .none && editor.document().text() == initial
 
+	other := os.join_path(os.dir(*path), 'appkit-reopen.txt')
+	os.write_file(other, 'Reopen sample\n') or { panic(err) }
+	editor.open_path(other.clone()) or { panic(err) }
+	assert C.zp_test_post_key(c'w', 13, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == initial
+	assert C.zp_test_post_key(c't', 17, 3) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == 'Reopen sample\n'
+	assert C.zp_test_post_key(c'w', 13, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == initial
+	os.rm(other) or { panic(err) }
+
 	assert C.zp_test_post_click(81, 54, 2, 1) != 0
 	pump_appkit(mut editor, .mouse_down)
 	assert editor.document().selected_text() == 'First'

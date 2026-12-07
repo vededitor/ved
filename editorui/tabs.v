@@ -102,6 +102,7 @@ fn (mut editor Editor) remove_tab(index int) {
 		editor.running = false
 		return
 	}
+	editor.remember_closed_tab(index)
 	editor.tabs.delete(index)
 	if index < editor.active_tab {
 		editor.active_tab--
