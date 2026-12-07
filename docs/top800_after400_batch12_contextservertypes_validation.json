@@ -1,0 +1,123 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 572b19c",
+    "launcher_version": "V 0.5.3 572b19c",
+    "revision": "572b19c8c86a7cdea3bbc14466c45541123ada20",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "572b19c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293",
+    "ownership_executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch12.py": "23979fa4e785673838a7eaca053b7af0e3c3053194e1ad4932d4e6c9991314ee",
+    "scripts/audit_top800_after400_batch12.py": "806b7684c8e0a3fe439d3f2354ad45fd8d1f552e796b154ea47f1f373d02baa0",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/contextservertypes_translation.json": "3e29f73d0321f2384a3e35cf80ccbf095189dabcb244a24649a8eb37a16c114c"
+  },
+  "source_audit": {
+    "rank": 526,
+    "module": "contextservertypes",
+    "source_path": "crates/context_server/src/types.rs",
+    "source_blob": "89f466a6defad3165b54d3641aea33f56dbd394f",
+    "production_functions": 3,
+    "production_comment_tokens": 18,
+    "passed": true
+  },
+  "module": {
+    "rank": 526,
+    "module": "contextservertypes",
+    "source_path": "crates/context_server/src/types.rs",
+    "source_blob": "89f466a6defad3165b54d3641aea33f56dbd394f",
+    "production_functions": 3,
+    "production_comment_tokens": 18,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "contextservertypes/types_test.v",
+        "behavior_groups": 10,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "contextservertypes/ownership_fixtures/moved_response.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch12/contextservertypes/contextservertypes_moved_response.v:7:10: error: use of moved value: `response`; move occurs because `response` has type `contextservertypes.CallToolResponse`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "contextservertypes/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 10
+  },
+  "fingerprints": {
+    "contextservertypes/content.v": "5d9480d1f3a4041f5ed628bec9154d3761ed5829df8ef7fcb446d56f62e81ad0",
+    "contextservertypes/ownership_fixtures/moved_response.v.txt": "5ec057719c313542e93d7a01cac4c60ca164091a6dd59ec77b24047331d40e76",
+    "contextservertypes/ownership_fixtures/positive.v.txt": "00f9368207982ab03fa7cca8ab2f32eb8f717bc1e1596e929f999018590df6a5",
+    "contextservertypes/source_comments.v": "54e30e03a780036741e90e7530fc5f2dfe83fcad1d1cf9b7cae8c2c7c910ac69",
+    "contextservertypes/tagged.v": "26dbfb86d1794829a6c862f33dcc7255e258a5148e4905f0a88f76da917bedca",
+    "contextservertypes/types.v": "3d94eadfb88f3d9dd4a2142ff5058d7732229cd95e1aa82bbee711532af6e0b2",
+    "contextservertypes/types_test.v": "1a2993d8f32c3adbe1f7db4cc8199b90dec5a3b170764d2164bef6e096c3da37"
+  }
+}

@@ -1,0 +1,9 @@
+module main
+import contextservertypes
+fn main() {
+ source := '{"content":[{"type":"text","text":"value"}]}'
+ response := contextservertypes.call_tool_response_from_json(&source) or { panic(err) }
+ view := response.content[0].text() or { panic('missing text') }
+ assert *view == 'value'
+ assert response.text_contents() == 'value'
+}

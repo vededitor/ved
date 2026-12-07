@@ -1,0 +1,8 @@
+module main
+import contextservertypes
+fn consume(response contextservertypes.CallToolResponse) int { return response.content.len }
+fn main() {
+ response := contextservertypes.CallToolResponse{content:[contextservertypes.ToolResponseContent{kind:.text,text_value:'owned'.to_owned()}]}
+ assert consume(response) == 1
+ println(response.text_contents()) // expected: use of moved value
+}

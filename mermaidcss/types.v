@@ -57,29 +57,43 @@ fn missing_text_color(_ Hsla) Hsla {
 }
 
 pub fn hsla_to_rgba(color Hsla) Rgba {
-	if color.s == 0 { return Rgba{color.l, color.l, color.l, color.a} }
-	q := if color.l < 0.5 { color.l * (1 + color.s) } else { color.l + color.s - color.l * color.s }
-	p := 2 * color.l - q
-	return Rgba{hue_channel(p, q, color.h + f32(1.0 / 3)), hue_channel(p, q, color.h), hue_channel(p, q, color.h - f32(1.0 / 3)), color.a}
+	// Preserve GPUI's f32 operation order so CSS bytes round identically.
+	c := (f32(1) - math.abs(f32(2) * color.l - f32(1))) * color.s
+	hue := color.h * f32(6)
+	x := c * (f32(1) - math.abs(f32(math.fmod(hue, 2)) - f32(1)))
+	m := color.l - c / f32(2)
+	cm := c + m
+	xm := x + m
+	rgb := match int(math.floorf(hue)) {
+		0, 6 { Rgba{cm, xm, m, color.a} }
+		1 { Rgba{xm, cm, m, color.a} }
+		2 { Rgba{m, cm, xm, color.a} }
+		3 { Rgba{m, xm, cm, color.a} }
+		4 { Rgba{xm, m, cm, color.a} }
+		else { Rgba{cm, m, xm, color.a} }
+	}
+	return Rgba{clamp_channel(rgb.r), clamp_channel(rgb.g), clamp_channel(rgb.b), color.a}
 }
-fn hue_channel(p f32, q f32, hue f32) f32 {
-	t := if hue < 0 { hue + 1 } else if hue > 1 { hue - 1 } else { hue }
-	if t < f32(1.0 / 6) { return p + (q - p) * 6 * t }
-	if t < 0.5 { return q }
-	if t < f32(2.0 / 3) { return p + (q - p) * (f32(2.0 / 3) - t) * 6 }
-	return p
+fn clamp_channel(value f32) f32 {
+	return if value < 0 { f32(0) } else if value > 1 { f32(1) } else { value }
 }
 pub fn rgba_to_hsla(color Rgba) Hsla {
 	maximum := f32(math.max(color.r, math.max(color.g, color.b)))
 	minimum := f32(math.min(color.r, math.min(color.g, color.b)))
-	l := (maximum + minimum) / 2
-	if maximum == minimum { return Hsla{h: 0, s: 0, l: l, a: color.a} }
 	delta := maximum - minimum
-	s := if l > 0.5 { delta / (2 - maximum - minimum) } else { delta / (maximum + minimum) }
-	h := if maximum == color.r {
-		(color.g - color.b) / delta + if color.g < color.b { f32(6) } else { f32(0) }
-	} else if maximum == color.g { (color.b - color.r) / delta + 2 } else { (color.r - color.g) / delta + 4 }
-	return Hsla{h: h / 6, s: s, l: l, a: color.a}
+	l := (maximum + minimum) / f32(2)
+	s := if l == 0 || l == 1 { f32(0) } else if l < 0.5 {
+		delta / (f32(2) * l)
+	} else { delta / (f32(2) - f32(2) * l) }
+	h := if delta == 0 {
+		f32(0)
+	} else if maximum == color.r {
+		remainder := f32(math.fmod((color.g - color.b) / delta, 6))
+		(if remainder < 0 { remainder + f32(6) } else { remainder }) / f32(6)
+	} else if maximum == color.g {
+		((color.b - color.r) / delta + f32(2)) / f32(6)
+	} else { ((color.r - color.g) / delta + f32(4)) / f32(6) }
+	return Hsla{h: h, s: s, l: l, a: color.a}
 }
 
 // Match the sibling css_color byte rounding and alpha retention.

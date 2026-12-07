@@ -184,6 +184,8 @@ fn version_cmp(left &SemanticVersion, right &SemanticVersion) int {
 }
 
 fn build_cmp(left &string, right &string) int {
+	if left.len == 0 { return if right.len == 0 { 0 } else { -1 } }
+	if right.len == 0 { return 1 }
 	a := left.split('.')
 	b := right.split('.')
 	for i in 0 .. if a.len < b.len { a.len } else { b.len } {

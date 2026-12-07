@@ -187,7 +187,7 @@ pub fn is_whitespace(text &string) bool{for c in text.bytes(){if !ascii_whitespa
 pub fn is_block_element_name(name &string) bool{return *name in ['address','article','aside','blockquote','body','br','details','dialog','dd','div','dl','dt','fieldset','figcaption','figure','footer','form','h1','h2','h3','h4','h5','h6','head','header','hgroup','hr','html','li','link','main','meta','nav','ol','option','p','pre','script','section','source','table','td','th','title','tr','ul']}
 pub fn is_block_element(node &Node) bool{return node.kind==.document||(node.kind==.element&&is_block_element_name(&node.name.local))}
 pub fn is_ascii_whitespace(value rune) bool{return value<=127&&ascii_whitespace(u8(value))}
-fn ascii_whitespace(value u8) bool{return value in [u8(9),10,11,12,13,32]}
+fn ascii_whitespace(value u8) bool{return value in [u8(9),10,12,13,32]}
 pub fn preserve_whitespace(name &string) bool{return *name in ['pre','textarea']}
 pub fn contains_code(name &string) bool{return *name in ['script','style']}
 pub fn is_self_closing(name &string) bool{return *name in ['area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr','command','keygen','menuitem']}

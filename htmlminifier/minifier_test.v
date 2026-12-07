@@ -51,5 +51,14 @@ fn test_parser_and_writer_errors_propagate() {
 fn test_non_collapsing_mode_preserves_unescaped_text() {
  assert render(Node{kind:.document,children:[element('p',[txt('  <&>  ')])]},MinifierOptions{omit_doctype:true}) or {panic(err)} == '<p>  <&>  '
  assert !is_ascii_whitespace(`\u00a0`)
- assert is_ascii_whitespace(`\v`)
+ assert !is_ascii_whitespace(`\v`)
+}
+
+fn test_vertical_tabs_are_text_not_ascii_whitespace() {
+ assert render(Node{kind:.document,children:[element('p',[txt('\vX\v')])]},MinifierOptions{omit_doctype:true,collapse_whitespace:true}) or {panic(err)} == '<p>\vX\v'
+ bytes:='A\v\vB'.bytes()
+ mut writer:=Writer{}
+ mut minifier:=new(&writer,MinifierOptions{})
+ minifier.write_collapse_whitespace(&bytes,false,false) or {panic(err)}
+ assert writer.text()=='A\v\vB'
 }

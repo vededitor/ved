@@ -1,0 +1,126 @@
+{
+  "rank": 526,
+  "module": "contextservertypes",
+  "source_path": "crates/context_server/src/types.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "89f466a6defad3165b54d3641aea33f56dbd394f",
+  "status": "implemented_pending_validation",
+  "production_ranges": [
+    [
+      1,
+      801
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "requires_protocol_version_header",
+      "rust_owner": "free",
+      "source_line": 13,
+      "file": "contextservertypes/types.v",
+      "symbols": [
+        "requires_protocol_version_header"
+      ]
+    },
+    {
+      "rust": "text_contents",
+      "rust_owner": "impl CallToolResponse",
+      "source_line": 720,
+      "file": "contextservertypes/types.v",
+      "symbols": [
+        "CallToolResponse.text_contents"
+      ]
+    },
+    {
+      "rust": "text",
+      "rust_owner": "impl ToolResponseContent",
+      "source_line": 758,
+      "file": "contextservertypes/types.v",
+      "symbols": [
+        "ToolResponseContent.text"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 13,
+      "text": "/// Protocol versions that include the streamable HTTP transport's"
+    },
+    {
+      "source_line": 14,
+      "text": "/// `MCP-Protocol-Version` header requirement on post-initialize requests."
+    },
+    {
+      "source_line": 220,
+      "text": "/// Previously-resolved argument values so the server can provide"
+    },
+    {
+      "source_line": 221,
+      "text": "/// context-sensitive completions (added in MCP 2025-06-18)."
+    },
+    {
+      "source_line": 443,
+      "text": "/// Human-readable display name (added in MCP 2025-06-18)."
+    },
+    {
+      "source_line": 456,
+      "text": "/// Human-readable display name (added in MCP 2025-06-18)."
+    },
+    {
+      "source_line": 527,
+      "text": "/// Human-readable display name (added in MCP 2025-06-18)."
+    },
+    {
+      "source_line": 542,
+      "text": "/// A human-readable title for the tool."
+    },
+    {
+      "source_line": 545,
+      "text": "/// If true, the tool does not modify its environment."
+    },
+    {
+      "source_line": 548,
+      "text": "/// If true, the tool may perform destructive updates to its environment."
+    },
+    {
+      "source_line": 551,
+      "text": "/// If true, calling the tool repeatedly with the same arguments will have no additional effect on its environment."
+    },
+    {
+      "source_line": 554,
+      "text": "/// If true, this tool may interact with an \"open world\" of external entities."
+    },
+    {
+      "source_line": 563,
+      "text": "/// Human-readable display name (added in MCP 2025-06-18)."
+    },
+    {
+      "source_line": 567,
+      "text": "/// Human-readable description of the implementation (added in MCP 2025-11-25)."
+    },
+    {
+      "source_line": 577,
+      "text": "/// Human-readable display name (added in MCP 2025-06-18)."
+    },
+    {
+      "source_line": 617,
+      "text": "/// Human-readable display name (added in MCP 2025-06-18)."
+    },
+    {
+      "source_line": 742,
+      "text": "/// Link to an MCP resource on the server, without inlining its contents."
+    },
+    {
+      "source_line": 743,
+      "text": "/// Added in MCP 2025-06-18."
+    }
+  ],
+  "ownership": "All DTO strings, maps, arrays and payloads are owned and move by value. Rust Clone for Tool/ToolAnnotations translates to IClone. Query methods borrow; ToolResponseContent.text returns an explicit apostrophe lifetime borrowed string, text_contents returns new owned storage. Typed generic request/notification descriptors preserve associated parameter and response types.",
+  "additional_logic": [
+    "All 52 struct definitions, all enum payloads, 14 request markers and nine notification markers translated. Field-exact serde codecs preserve camelCase/explicit names, tagged and untagged enum order, required fields, omitted None versus serialized null, Some(false), and dynamic JSON payloads.",
+    "External url::Url is a typed local absolute-URL adapter backed by V net.urllib; full upstream URL canonicalization/IDNA belongs to the missing url dependency. Sibling RequestId uses its exact i32-or-owned-string JSON representation.",
+    "Debug-only derives are represented by V generated value displays. Serialize/Deserialize are explicit to_json/from_json boundaries; no automatic network/client operations are synthesized."
+  ],
+  "compiler_limitations": [
+    "Latest unmodified V at 572b19c8c86a7cdea3bbc14466c45541123ada20 accepts some escaped returned-borrow lifetimes, as recorded by the sibling platformkeystroke/compiler_gaps probes. Returned text keeps the correct explicit lifetime signature; passed gates prove owning moves are rejected and in-scope borrowed controls run."
+  ]
+}

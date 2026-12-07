@@ -30,7 +30,7 @@ fn test_tag_sorting_and_previous_minor() {
 	assert list.tags.len == 5
 }
 fn test_build_metadata_order_and_rust_whitespace() {
-	order := ['0', '00', '1', '01', '001', '2', '02', '002', '10', 'a', 'a.1', 'a.2']
+	order := ['', '0', '00', '1', '01', '001', '2', '02', '002', '10', 'a', 'a.1', 'a.2']
 	for index in 1 .. order.len { assert build_cmp(&order[index - 1], &order[index]) < 0 }
 	text := '\u0085\u3000commit\u00a0'
 	assert rust_trim(&text) == 'commit'

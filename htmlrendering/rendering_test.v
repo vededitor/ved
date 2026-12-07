@@ -23,7 +23,7 @@ fn test_text_boundaries_merge_styles_and_preserve_source() {
  for command in builder.commands {
   if command.kind==.text {contents+=command.text;assert command.source.start>=20&&command.source.end<=23}
   if command.kind==.link {links++;assert command.destination=='https://example.test'}
-  if command.kind==.push_style && command.style.weight==?int(700)&&command.style.style==?FontStyle(.oblique){combined=true}
+  if command.kind==.push_style && command.style.weight==?f32(700)&&command.style.style==?FontStyle(.oblique){combined=true}
  }
  assert contents=='abc'
  assert links==1 && combined
@@ -35,9 +35,9 @@ fn test_image_resolution_is_optional_and_preserves_dimensions() {
  mut builder:=MarkdownElementBuilder{}
  renderer.render_html_image(&HtmlImage{dest_url:'missing'},mut builder)
  assert builder.commands.len==0
- renderer.render_html_image(&HtmlImage{dest_url:'img.png',alt_text:'alt',width:32,height:16},mut builder)
+ renderer.render_html_image(&HtmlImage{dest_url:'img.png',alt_text:'alt',width:DefiniteLength{unit:.relative,value:0.32},height:DefiniteLength{unit:.pixels,value:16}},mut builder)
  assert builder.commands.len==1
- assert builder.commands[0].width==?f32(32)&&builder.commands[0].height==?f32(16)
+ assert builder.commands[0].width==?DefiniteLength(DefiniteLength{unit:.relative,value:0.32})&&builder.commands[0].height==?DefiniteLength(DefiniteLength{unit:.pixels,value:16})
  assert builder.commands[0].background=='native:img.png'
 }
 fn test_table_rowspans_occupy_cells_and_fill_short_rows() {
@@ -49,12 +49,14 @@ fn test_table_rowspans_occupy_cells_and_fill_short_rows() {
  mut filled:=false
  mut row_span:=false
  mut grid:=false
+ mut bordered:=0
  for command in builder.commands {
+  if command.border_color=='border'{bordered++}
   if command.table_grid {grid=true;assert command.columns==3&&command.min_content&&command.full_width}
   if command.kind==.push_div&&command.row==1&&command.column==2&&command.border_top&&command.border_left {filled=true}
   if command.row_span==2 {row_span=true}
  }
- assert grid&&row_span&&filled
+ assert grid&&row_span&&filled&&bordered==5
  assert html_table_columns_count(&table.header)==3
 }
 fn test_block_traversal_skips_missing_ranges_and_keeps_order() {
@@ -65,4 +67,12 @@ fn test_block_traversal_skips_missing_ranges_and_keeps_order() {
  assert builder.commands[0].kind==.heading_start
  assert builder.commands[1].kind==.text && builder.commands[1].text=='hello'
  assert builder.commands[2].kind==.heading_end
+}
+
+fn test_fractional_font_weight_survives_refinement() {
+ mut refinement:=TextStyleRefinement{}
+ apply_html_highlight_style(mut refinement,&HtmlHighlightStyle{weight:450.5})
+ assert refinement.weight==?f32(450.5)
+ apply_html_highlight_style(mut refinement,&HtmlHighlightStyle{weight:400})
+ assert refinement.weight==?f32(450.5)
 }

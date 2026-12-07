@@ -90,6 +90,19 @@ fn test_lightness_blending_and_alpha_round_trip() {
 
 fn text_contrast(background Hsla) Hsla { return Hsla{l: 1 - background.l} }
 
+fn test_gpui_f32_color_conversion_and_sector_boundaries() {
+	assert css_color(Hsla{h: 0.25, s: 1, l: 0.5}) == '#80ff00'
+	colors := ['#ff0000', '#ffff00', '#00ff00', '#00ffff', '#0000ff', '#ff00ff', '#ff0000']
+	for index, hue in [f32(0), f32(1.0 / 6), f32(1.0 / 3), f32(0.5), f32(2.0 / 3), f32(5.0 / 6), f32(1)] {
+		assert css_color(Hsla{h: hue, s: 1, l: 0.5}) == colors[index]
+	}
+	assert rgba_to_hsla(Rgba{0, 0, 0, 0.25}) == Hsla{h: 0, s: 0, l: 0, a: 0.25}
+	assert rgba_to_hsla(Rgba{1, 1, 1, 0.75}) == Hsla{h: 0, s: 0, l: 1, a: 0.75}
+	magenta := rgba_to_hsla(Rgba{1, 0, 1, 1})
+	assert math.abs(magenta.h - f32(5.0 / 6)) < 0.000001
+	assert magenta.s == 1 && magenta.l == 0.5
+}
+
 fn test_complete_template_all_diagram_rules_and_scoping() {
 	theme := MermaidTheme{dark_mode: true, font_family: 'Example Font', text_color: Hsla{l: 1}, error_color: Hsla{l: 0.5}, warning_color: Hsla{l: 0.9}, accent_colors: [Accent{foreground: Hsla{h: 0, s: 1, l: 0.5}, background: Hsla{h: 0, s: 1, l: 0.5}}]}
 	id := 'drawing'

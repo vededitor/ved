@@ -19,7 +19,7 @@ pub enum Alignment { none left center right }
 pub enum FontStyle { normal italic oblique }
 pub struct TextStyleRefinement {
 pub mut:
- weight ?int
+ weight ?f32
  style ?FontStyle
  underline bool
  strikethrough bool
@@ -28,7 +28,7 @@ pub mut:
 }
 pub struct HtmlHighlightStyle {
 pub:
- weight int = 400
+ weight f32 = 400
  oblique bool
  italic bool
  underline bool
@@ -37,7 +37,9 @@ pub:
 pub struct Highlight { pub: range SourceRange style HtmlHighlightStyle }
 pub struct Link { pub: range SourceRange destination string }
 pub struct ParsedHtmlText { pub: contents string highlights []Highlight links []Link }
-pub struct HtmlImage { pub: source_range SourceRange dest_url string alt_text string width ?f32 height ?f32 }
+pub enum LengthUnit { pixels rems relative }
+pub struct DefiniteLength { pub: unit LengthUnit value f32 }
+pub struct HtmlImage { pub: source_range SourceRange dest_url string alt_text string width ?DefiniteLength height ?DefiniteLength }
 pub enum ChunkKind { text image }
 pub struct HtmlParagraphChunk { pub: kind ChunkKind text ParsedHtmlText image HtmlImage }
 pub enum ElementKind { paragraph heading list block_quote table image }
@@ -72,8 +74,8 @@ pub:
  level int
  alignment Alignment
  style TextStyleRefinement
- width ?f32
- height ?f32
+ width ?DefiniteLength
+ height ?DefiniteLength
  columns int
  col_span int = 1
  row_span int = 1
@@ -95,6 +97,7 @@ pub:
  padding_left f32
  padding_x f32
  padding_y f32
+ border_color string
  border_width f32
  border_left bool
  border_top bool
@@ -158,7 +161,7 @@ pub fn (renderer &MarkdownElement) render_html_table(table &ParsedHtmlTable, mut
  total_rows := table.header.len+table.body.len
  mut occupied := [][]bool{len:total_rows,init:[]bool{len:max_columns}}
  builder.emit(RenderCommand{kind:.push_div,source:table.source_range,markdown_end:markdown_end,flex:true})
- builder.emit(RenderCommand{kind:.push_div,source:table.source_range,markdown_end:markdown_end,text:'html-table',table_grid:true,columns:max_columns,min_content:renderer.table_columns_min_size,full_width:renderer.table_columns_min_size,min_width_zero:true,margin_bottom:2,border_width:1.5,rounded_small:true,overflow_hidden:true})
+ builder.emit(RenderCommand{kind:.push_div,source:table.source_range,markdown_end:markdown_end,text:'html-table',table_grid:true,columns:max_columns,min_content:renderer.table_columns_min_size,full_width:renderer.table_columns_min_size,min_width_zero:true,margin_bottom:2,border_color:'border',border_width:1.5,rounded_small:true,overflow_hidden:true})
  for row_index in 0 .. total_rows {
   row := if row_index<table.header.len { &table.header[row_index] } else { &table.body[row_index-table.header.len] }
   mut column_index := 0
@@ -168,7 +171,7 @@ pub fn (renderer &MarkdownElement) render_html_table(table &ParsedHtmlTable, mut
    if column_index>=max_columns { break }
    text_align := if cell.alignment==.none {renderer.base_alignment}else{cell.alignment}
    builder.emit(RenderCommand{kind:.push_style,style:TextStyleRefinement{align:text_align}})
-   builder.emit(RenderCommand{kind:.push_div,source:table.source_range,markdown_end:markdown_end,row:row_index,column:column_index,col_span:imin(cell.col_span,max_columns-column_index),row_span:imin(cell.row_span,total_rows-row_index),flex:true,flex_column:true,border_left:column_index>0,border_top:row_index>0,padding_x:2,padding_y:1,full_height:true,alignment:cell.alignment,background:if cell.is_header {'title_bar_background'}else if row_index%2==1 {'panel_background'}else{''}})
+   builder.emit(RenderCommand{kind:.push_div,source:table.source_range,markdown_end:markdown_end,row:row_index,column:column_index,col_span:imin(cell.col_span,max_columns-column_index),row_span:imin(cell.row_span,total_rows-row_index),flex:true,flex_column:true,border_left:column_index>0,border_top:row_index>0,border_color:'border',padding_x:2,padding_y:1,full_height:true,alignment:cell.alignment,background:if cell.is_header {'title_bar_background'}else if row_index%2==1 {'panel_background'}else{''}})
    builder.emit(RenderCommand{kind:.push_div,source:table.source_range,markdown_end:markdown_end,flex:true,flex_column:true,flex_one:true,full_width:true,justify_center:true,alignment:text_align})
    renderer.render_html_paragraph(&cell.children,mut allocator,mut builder,markdown_end)
    builder.emit(RenderCommand{kind:.pop_div});builder.emit(RenderCommand{kind:.pop_div});builder.emit(RenderCommand{kind:.pop_style})
@@ -177,7 +180,7 @@ pub fn (renderer &MarkdownElement) render_html_table(table &ParsedHtmlTable, mut
   }
   for column_index<max_columns {
    if occupied[row_index][column_index] { column_index++;continue }
-   builder.emit(RenderCommand{kind:.push_div,source:table.source_range,markdown_end:markdown_end,row:row_index,column:column_index,border_left:column_index>0,border_top:row_index>0,background:if row_index%2==1{'panel_background'}else{''}})
+   builder.emit(RenderCommand{kind:.push_div,source:table.source_range,markdown_end:markdown_end,row:row_index,column:column_index,border_left:column_index>0,border_top:row_index>0,border_color:'border',background:if row_index%2==1{'panel_background'}else{''}})
    builder.emit(RenderCommand{kind:.pop_div});column_index++
   }
  }
