@@ -65,6 +65,8 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Indent selected lines / outdent current or selected lines | Tab / Shift+Tab |
 | Move the current line or selected lines | Alt+Up / Alt+Down |
 | Duplicate lines above or below | Alt+Shift+Up / Alt+Shift+Down |
+| Delete the current line or selected lines | Ctrl+Shift+K |
+| Join the current line with the next line, or join selected lines | Ctrl+J |
 | Toggle line comments | Ctrl+/ |
 | Mouse selection | Click, drag, Shift+click, double-click for a word, or triple-click for a line |
 | Scroll / font size | Wheel or horizontal wheel / Ctrl+plus or Ctrl+minus |
@@ -112,6 +114,15 @@ Alt+Up and Alt+Down move the current line or selected block past its neighbor.
 Hold Shift to duplicate the lines in that direction. The caret and selection
 follow the moved lines or the new copy, and each edit undoes in one step.
 Moving lines keeps a terminating newline at the end of the file.
+
+Ctrl+Shift+K deletes full lines and moves the caret to the same column on the
+next surviving line, or to the preceding line when deleting through EOF. The
+column is clamped to the surviving line's length.
+
+Ctrl+J joins selected lines or joins the current line with the next one. It
+removes leading indentation from the joined lines and inserts a space where
+needed. A final newline stays at the end of the file. Undo restores the previous
+text and selection in one step for either command.
 
 Ctrl+/ toggles line comments for the current line or the selected lines. If
 every applicable line is commented, it removes the markers. Otherwise, it
@@ -296,6 +307,11 @@ Mouse word and line selection passed native macOS AppKit and Linux arm64 X11
 tests, ownership checks, and ASan/UBSan with unmodified upstream
 **V 0.5.3 be578f0** at source revision
 `be578f0f731ca9c31d6e743ff42e5821f3310590`.
+
+Delete Line and Join Lines passed document and application tests, live macOS
+AppKit and Linux arm64 X11 shortcut tests, ownership checks, and ASan/UBSan with
+unmodified upstream **V 0.5.3 304a4fd** at source revision
+`304a4fdadeaf1fa6b1d1e9f3494fa036ad1b6a39`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

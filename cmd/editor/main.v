@@ -36,6 +36,7 @@ fn start() ! {
 				'Ctrl+W close tab, Ctrl+Q quit. Ctrl-Tab and Ctrl-Shift-Tab switch tabs.\n' +
 				'Enter keeps indentation. Tab indents selected lines. Shift+Tab outdents.\n' +
 				'Alt+Up/Down moves lines. Alt+Shift+Up/Down duplicates lines.\n' +
+				'Ctrl+Shift+K deletes lines. Ctrl+J joins lines.\n' +
 				'Ctrl+/ toggles line comments.\n' +
 				'Prompt fields accept a path or text; Enter confirms, Esc cancels.'
 			println(help.replace('Ctrl+', editorplatform.shortcut_modifier() + '+'))

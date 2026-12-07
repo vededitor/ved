@@ -295,11 +295,74 @@ fn test_line_edits_handle_end_of_file_and_read_only_documents() {
 	mut rejected := false
 	terminated.duplicate_lines(true) or { rejected = true }
 	assert rejected && terminated.text() == 'a\n'
+	rejected = false
+	terminated.delete_lines() or { rejected = true }
+	assert rejected && terminated.text() == 'a\n'
+	rejected = false
+	terminated.join_lines() or { rejected = true }
+	assert rejected && terminated.text() == 'a\n'
 
 	mut identical := new_document('same\nsame') or { panic(err) }
 	identical.move_lines(true) or { panic(err) }
 	assert identical.cursor == identical.line_start(1)
 	assert identical.text() == 'same\nsame' && !identical.undo()
+}
+
+fn test_delete_lines_keeps_the_caret_column_and_restores_selection() {
+	original := 'hdr\r\nπ café\r\n🙂\r\none\r\n'
+	mut document := new_document(original.clone()) or { panic(err) }
+	anchor := document.line_start(3)
+	cursor := document.offset_at(1, 2)
+	document.select_range(anchor, cursor)
+	document.delete_lines() or { panic(err) }
+	assert document.buffer.snapshot_value.text_with_line_endings() == 'hdr\r\none\r\n'
+	assert !document.has_selection()
+	assert document.position(document.cursor) == Position{ row: 1, column: 2 }
+	assert document.undo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == original
+	assert document.anchor == anchor && document.cursor == cursor
+	assert document.redo()
+	assert document.text() == 'hdr\none\n'
+	assert document.position(document.cursor) == Position{ row: 1, column: 2 }
+}
+
+fn test_delete_lines_handles_empty_and_unterminated_documents() {
+	mut document := new_document('a🙂\n終x') or { panic(err) }
+	document.set_cursor(document.len(), false)
+	document.delete_lines() or { panic(err) }
+	assert document.text() == 'a🙂' && document.cursor == 'a🙂'.len
+	document.delete_lines() or { panic(err) }
+	assert document.text() == '' && document.cursor == 0
+	document.delete_lines() or { panic(err) }
+	assert document.undo() && document.text() == 'a🙂'
+	assert document.undo() && document.text() == 'a🙂\n終x'
+	assert !document.undo()
+}
+
+fn test_join_lines_trims_following_indents_and_undoes_as_one_edit() {
+	original := 'say\r\n \t\r\n\tcafé\r\n  🙂\r\nlast\r\n'
+	mut document := new_document(original.clone()) or { panic(err) }
+	anchor := document.line_start(4)
+	document.select_range(anchor, 2)
+	document.join_lines() or { panic(err) }
+	assert document.buffer.snapshot_value.text_with_line_endings() == 'say café 🙂\r\nlast\r\n'
+	assert !document.has_selection() && document.cursor == 'say café'.len
+	assert document.undo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == original
+	assert document.anchor == anchor && document.cursor == 2
+	assert document.redo()
+	assert document.text() == 'say café 🙂\nlast\n' && document.cursor == 'say café'.len
+}
+
+fn test_join_lines_keeps_existing_spacing_and_final_newline() {
+	mut document := new_document('\n  first \t\n second\n') or { panic(err) }
+	document.join_lines() or { panic(err) }
+	assert document.text() == 'first \t\n second\n' && document.cursor == 0
+	document.join_lines() or { panic(err) }
+	assert document.text() == 'first \tsecond\n'
+	document.join_lines() or { panic(err) }
+	assert document.text() == 'first \tsecond\n'
+	assert document.undo() && document.text() == 'first \t\n second\n'
 }
 
 fn test_indentation_level_follows_existing_prefixes() {

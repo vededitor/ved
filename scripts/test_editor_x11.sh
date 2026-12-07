@@ -144,6 +144,12 @@ xdotool type --clearmodifiers --delay 15 'bottom'
 xdotool key --clearmodifiers alt+Up alt+shift+Down ctrl+a ctrl+c
 clipboard="$(timeout 5s xclip -selection clipboard -out)"
 [[ "$clipboard" == $'bottom\nbottom\ntop' ]]
+xdotool key --clearmodifiers ctrl+Home ctrl+j ctrl+a ctrl+c
+clipboard="$(timeout 5s xclip -selection clipboard -out)"
+[[ "$clipboard" == $'bottom bottom\ntop' ]]
+xdotool key --clearmodifiers ctrl+Home ctrl+shift+k ctrl+a ctrl+c
+clipboard="$(timeout 5s xclip -selection clipboard -out)"
+[[ "$clipboard" == 'top' ]]
 xdotool key --clearmodifiers ctrl+a
 xdotool type --clearmodifiers --delay 15 'edited through X11'
 xdotool key --clearmodifiers Return

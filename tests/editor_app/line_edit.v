@@ -19,5 +19,14 @@ fn check_line_edit_keys() ! {
 	assert editor.document().text() == 'café\nfirst\nlast'
 	send(mut editor, `z`, platform.mod_control, ''.to_owned())
 	assert editor.document().text() == 'first\ncafé\nlast'
-	println('editor integration: move and duplicate line shortcuts, caret tracking, and undo passed')
+	send(mut editor, platform.key_home, platform.mod_control, ''.to_owned())
+	send(mut editor, `j`, platform.mod_control, ''.to_owned())
+	assert editor.document().text() == 'first café\nlast' && editor.document().cursor == 'first'.len
+	send(mut editor, `k`, platform.mod_control | platform.mod_shift, ''.to_owned())
+	assert editor.document().text() == 'last' && editor.document().cursor == 'last'.len
+	send(mut editor, `z`, platform.mod_control, ''.to_owned())
+	assert editor.document().text() == 'first café\nlast' && editor.document().cursor == 'first'.len
+	send(mut editor, `z`, platform.mod_control, ''.to_owned())
+	assert editor.document().text() == 'first\ncafé\nlast'
+	println('editor integration: move, duplicate, join, and delete line shortcuts, caret tracking, and undo passed')
 }

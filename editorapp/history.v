@@ -22,6 +22,10 @@ fn (mut d Document) apply_edits_preserving_selection(edits []tb.TextEdit) {
 		cursor: offset_after_edits(d.cursor, &edits)
 		anchor: offset_after_edits(d.anchor, &edits)
 	}
+	d.apply_separate_edits(edits, selection)
+}
+
+fn (mut d Document) apply_separate_edits(edits []tb.TextEdit, selection SelectionState) {
 	d.break_undo_group()
 	d.apply_edits(edits, selection)
 	d.break_undo_group()

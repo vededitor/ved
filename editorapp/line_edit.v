@@ -17,6 +17,63 @@ fn (d &Document) selected_rows() LineRows {
 	return LineRows{ first: first, last: last }
 }
 
+pub fn (mut d Document) delete_lines() ! {
+	if d.read_only { return error('The document is read-only.') }
+	rows := d.selected_rows()
+	following := rows.last + 1
+	mut start := d.line_start(rows.first)
+	end := d.line_start(following)
+	column := d.position(d.cursor).column
+	cursor := if following < d.line_count() {
+		d.offset_at(following, column) - (end - start)
+	} else if rows.first > 0 {
+		// When deleting through EOF, remove the preceding separator.
+		start--
+		d.offset_at(rows.first - 1, column)
+	} else {
+		0
+	}
+	if start == end { return }
+	edits := [tb.TextEdit{ range: tb.Range[int]{ start: start, end: end }, text: ''.to_owned() }]
+	d.apply_separate_edits(edits, SelectionState{ anchor: cursor, cursor: cursor })
+}
+
+pub fn (mut d Document) join_lines() ! {
+	if d.read_only { return error('The document is read-only.') }
+	rows := d.selected_rows()
+	last := imin(d.last_content_row(), imax(rows.first + 1, rows.last))
+	if last <= rows.first { return }
+	mut edits := []tb.TextEdit{cap: last - rows.first}
+	first_end := d.line_end(rows.first)
+	mut needs_space := d.needs_join_separator(d.line_start(rows.first), first_end)
+	mut shift := 0
+	mut cursor := 0
+	for row in rows.first .. last {
+		start := d.line_end(row)
+		end := d.line_indentation(row + 1).end
+		next_end := d.line_end(row + 1)
+		separator := if end < next_end && needs_space { ' '.to_owned() } else { ''.to_owned() }
+		cursor = start + shift
+		shift += separator.len - (end - start)
+		edits << tb.TextEdit{ range: tb.Range[int]{ start: start, end: end }, text: separator }
+		if end < next_end { needs_space = d.needs_join_separator(end, next_end) }
+	}
+	d.apply_separate_edits(edits, SelectionState{ anchor: cursor, cursor: cursor })
+}
+
+fn (d &Document) needs_join_separator(start int, end int) bool {
+	if end <= start { return false }
+	last := d.buffer.snapshot_value.visible_text[end - 1]
+	return last != ` ` && last != `\t`
+}
+
+// A final newline creates an empty row at EOF. Keep the terminator when
+// moving or joining the lines before it.
+fn (d &Document) last_content_row() int {
+	row := d.line_count() - 1
+	return if row > 0 && d.line_start(row) == d.len() { row - 1 } else { row }
+}
+
 pub fn (mut d Document) duplicate_lines(down bool) ! {
 	if d.read_only { return error('The document is read-only.') }
 	rows := d.selected_rows()
@@ -33,10 +90,7 @@ pub fn (mut d Document) duplicate_lines(down bool) ! {
 pub fn (mut d Document) move_lines(down bool) ! {
 	if d.read_only { return error('The document is read-only.') }
 	rows := d.selected_rows()
-	mut last_movable := d.line_count() - 1
-	// A final newline creates an empty row at EOF. Keep it as the document
-	// terminator when swapping the preceding lines.
-	if last_movable > 0 && d.line_start(last_movable) == d.len() { last_movable-- }
+	last_movable := d.last_content_row()
 	if rows.last > last_movable || (down && rows.last == last_movable)
 		|| (!down && rows.first == 0) {
 		return
@@ -69,7 +123,6 @@ fn (mut d Document) apply_line_edit(start int, end int, text string, shift int) 
 		d.select_range(selection.anchor, selection.cursor)
 		return
 	}
-	d.break_undo_group()
-	d.apply_edits([tb.TextEdit{ range: tb.Range[int]{ start: start, end: end }, text: text }], selection)
-	d.break_undo_group()
+	edits := [tb.TextEdit{ range: tb.Range[int]{ start: start, end: end }, text: text }]
+	d.apply_separate_edits(edits, selection)
 }

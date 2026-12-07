@@ -62,6 +62,14 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		match key {
 			97 { editor.tabs[active].document.select_all() }
 			`/` { editor.tabs[active].document.toggle_line_comment() or { editor.report(err.msg()) } }
+			`k` {
+				if !shift { return }
+				editor.tabs[active].document.delete_lines() or { editor.report(err.msg()) }
+			}
+			`j` {
+				if shift { return }
+				editor.tabs[active].document.join_lines() or { editor.report(err.msg()) }
+			}
 			99 {
 				text := editor.tabs[active].document.selected_text()
 				if text.len > 0 {
