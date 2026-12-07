@@ -1,0 +1,202 @@
+{
+  "rank": 590,
+  "module": "mermaidcss",
+  "source_path": "crates/mermaid_render/src/postprocess/inject_css.rs",
+  "source_blob": "d0324bbac5df8ef6693c89f3dd3f2ad068346ad9",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_license": "GPL-3.0-or-later",
+  "production_ranges": [
+    [
+      1,
+      500
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "next",
+      "rust_owner": "impl<'a, I: Iterator<Item = Result<Event<'a>>>> Iterator for InjectCss<'a, I>",
+      "source_line": 49,
+      "file": "mermaidcss/processor.v",
+      "symbols": [
+        "InjectCss.next"
+      ]
+    },
+    {
+      "rust": "process",
+      "rust_owner": "free",
+      "source_line": 95,
+      "file": "mermaidcss/processor.v",
+      "symbols": [
+        "process"
+      ]
+    },
+    {
+      "rust": "mindmap_section_css",
+      "rust_owner": "free",
+      "source_line": 110,
+      "file": "mermaidcss/styles.v",
+      "symbols": [
+        "mindmap_section_css"
+      ]
+    },
+    {
+      "rust": "git_branch_css",
+      "rust_owner": "free",
+      "source_line": 155,
+      "file": "mermaidcss/styles.v",
+      "symbols": [
+        "git_branch_css"
+      ]
+    },
+    {
+      "rust": "adjust_lightness",
+      "rust_owner": "free",
+      "source_line": 177,
+      "file": "mermaidcss/styles.v",
+      "symbols": [
+        "adjust_lightness"
+      ]
+    },
+    {
+      "rust": "blend_over_background",
+      "rust_owner": "free",
+      "source_line": 187,
+      "file": "mermaidcss/styles.v",
+      "symbols": [
+        "blend_over_background"
+      ]
+    },
+    {
+      "rust": "accent_css",
+      "rust_owner": "free",
+      "source_line": 203,
+      "file": "mermaidcss/styles.v",
+      "symbols": [
+        "accent_css"
+      ]
+    },
+    {
+      "rust": "chart_color_css",
+      "rust_owner": "free",
+      "source_line": 228,
+      "file": "mermaidcss/styles.v",
+      "symbols": [
+        "chart_color_css"
+      ]
+    },
+    {
+      "rust": "timeline_css",
+      "rust_owner": "free",
+      "source_line": 245,
+      "file": "mermaidcss/styles.v",
+      "symbols": [
+        "timeline_css"
+      ]
+    },
+    {
+      "rust": "should_scope_css_line",
+      "rust_owner": "free",
+      "source_line": 279,
+      "file": "mermaidcss/scope.v",
+      "symbols": [
+        "should_scope_css_line"
+      ]
+    },
+    {
+      "rust": "scoped_selector_count",
+      "rust_owner": "free",
+      "source_line": 292,
+      "file": "mermaidcss/scope.v",
+      "symbols": [
+        "scoped_selector_count"
+      ]
+    },
+    {
+      "rust": "scope_css",
+      "rust_owner": "free",
+      "source_line": 305,
+      "file": "mermaidcss/scope.v",
+      "symbols": [
+        "scope_css"
+      ]
+    },
+    {
+      "rust": "build_injected_css",
+      "rust_owner": "free",
+      "source_line": 335,
+      "file": "mermaidcss/stylesheet.v",
+      "symbols": [
+        "build_injected_css"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Builds a theme-aware CSS stylesheet and appends it into the SVG's `<style>`"
+    },
+    {
+      "source_line": 2,
+      "text": "//! element. All selectors are scoped to the SVG's `id` to prevent leaking."
+    },
+    {
+      "source_line": 3,
+      "text": "//!"
+    },
+    {
+      "source_line": 4,
+      "text": "//! ```xml"
+    },
+    {
+      "source_line": 5,
+      "text": "//! <!-- before -->"
+    },
+    {
+      "source_line": 6,
+      "text": "//! <style>.node rect { fill: white; }</style>"
+    },
+    {
+      "source_line": 7,
+      "text": "//!"
+    },
+    {
+      "source_line": 8,
+      "text": "//! <!-- after -->"
+    },
+    {
+      "source_line": 9,
+      "text": "//! <style>.node rect { fill: white; }"
+    },
+    {
+      "source_line": 10,
+      "text": "//! #mermaid-1 .node rect { fill: #89b4fa !important; }"
+    },
+    {
+      "source_line": 11,
+      "text": "//! /* ... theme rules ... */"
+    },
+    {
+      "source_line": 12,
+      "text": "//! </style>"
+    },
+    {
+      "source_line": 13,
+      "text": "//! ```"
+    },
+    {
+      "source_line": 23,
+      "text": "/// Morally equivalent to `format!(\".section-{i}\")`, but without allocating"
+    },
+    {
+      "source_line": 229,
+      "text": "// Each block is around 230 bytes, add some headroom"
+    }
+  ],
+  "ownership": {
+    "iterator": "Owned EventSource and CSS slot; next transfers queued events. Theme and SVG id remain immutable borrows during CSS construction.",
+    "xml_boundary": "Existing mermaidaccentcolors typed quick-xml adapter acquires parser payloads as owned values.",
+    "placeholders": [
+      "ColorAdapters.text_color_for_background: missing sibling OKLCH helper; default fails explicitly until caller provides it."
+    ]
+  }
+}

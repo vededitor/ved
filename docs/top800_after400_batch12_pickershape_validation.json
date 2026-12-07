@@ -1,0 +1,122 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 572b19c",
+    "launcher_version": "V 0.5.3 572b19c",
+    "revision": "572b19c8c86a7cdea3bbc14466c45541123ada20",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "572b19c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293",
+    "ownership_executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch12.py": "23979fa4e785673838a7eaca053b7af0e3c3053194e1ad4932d4e6c9991314ee",
+    "scripts/audit_top800_after400_batch12.py": "806b7684c8e0a3fe439d3f2354ad45fd8d1f552e796b154ea47f1f373d02baa0",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/pickershape_translation.json": "63a829e68a9feef9cd5fa2c4217dac709986a05c7cb50e73cdf37c2718d239e8"
+  },
+  "source_audit": {
+    "rank": 579,
+    "module": "pickershape",
+    "source_path": "crates/picker/src/shape.rs",
+    "source_blob": "098e1de3d0b7d0356b93d54cda036bce1e725cb9",
+    "production_functions": 52,
+    "production_comment_tokens": 68,
+    "passed": true
+  },
+  "module": {
+    "rank": 579,
+    "module": "pickershape",
+    "source_path": "crates/picker/src/shape.rs",
+    "source_blob": "098e1de3d0b7d0356b93d54cda036bce1e725cb9",
+    "production_functions": 52,
+    "production_comment_tokens": 68,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "pickershape/shape_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "pickershape/ownership_fixtures/moved_div.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch12/pickershape/pickershape_moved_div.v:6:10: error: use of moved value: `div`; move occurs because `div` has type `pickershape.Div`, which does not implement `Copy`; value moved into function `pickershape.Div.w`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "pickershape/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "pickershape/ownership_fixtures/moved_div.v.txt": "a8b2abd835b869c63606586cd8f1e40749e310127a327e5a14962e6e475ed7ee",
+    "pickershape/ownership_fixtures/positive.v.txt": "814d924a865adbfee68eaad02a7934d97a3191d89bceaaa187e2ed2c09962c5e",
+    "pickershape/relative.v": "1483f1481f340dab9e6f0f45c068ab9890ad51b85e42690cdf75b2e1189c88df",
+    "pickershape/shape.v": "4df9c5dfd360dc504a9fb4b866a8c44ba5f1751c696d4382386885856ff002f9",
+    "pickershape/shape_test.v": "95e35478b79b2c80c81bce946bb39419fd8f24133c1abe420c7b90dea5b86ef8",
+    "pickershape/source_comments.v": "da97b028bb58e35fdaab604c333569c0bf5285aa337ff8f91c8d24feb8b542bc"
+  }
+}

@@ -1,0 +1,9 @@
+module main
+import mermaidcss
+import mermaidaccentcolors as xml
+fn consume(iterator mermaidcss.InjectCss) {}
+fn main() {
+	mut iterator := mermaidcss.inject_stylesheet(xml.array_source([]xml.Event{}), 'css'.to_owned())
+	consume(iterator)
+	_ := iterator.next() // expected: use of moved value
+}

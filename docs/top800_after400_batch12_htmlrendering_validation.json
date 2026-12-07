@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 572b19c",
+    "launcher_version": "V 0.5.3 572b19c",
+    "revision": "572b19c8c86a7cdea3bbc14466c45541123ada20",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "572b19c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293",
+    "ownership_executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch12.py": "23979fa4e785673838a7eaca053b7af0e3c3053194e1ad4932d4e6c9991314ee",
+    "scripts/audit_top800_after400_batch12.py": "806b7684c8e0a3fe439d3f2354ad45fd8d1f552e796b154ea47f1f373d02baa0",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/htmlrendering_translation.json": "f11952e305c8348b1d6a9ca7177fdc1bc9f9b1cfee5e66473c3d2d72162bccfd"
+  },
+  "source_audit": {
+    "rank": 589,
+    "module": "htmlrendering",
+    "source_path": "crates/markdown/src/html/html_rendering.rs",
+    "source_blob": "e1c2ba059914b98d70534f14c0258a2b0c1d5ab8",
+    "production_functions": 13,
+    "production_comment_tokens": 0,
+    "passed": true
+  },
+  "module": {
+    "rank": 589,
+    "module": "htmlrendering",
+    "source_path": "crates/markdown/src/html/html_rendering.rs",
+    "source_blob": "e1c2ba059914b98d70534f14c0258a2b0c1d5ab8",
+    "production_functions": 13,
+    "production_comment_tokens": 0,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "htmlrendering/rendering_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "htmlrendering/ownership_fixtures/text_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch12/htmlrendering/htmlrendering_text_move.v:7:10: error: use of moved value: `text.contents`; move occurs because `text.contents` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "htmlrendering/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "htmlrendering/ownership_fixtures/ownership_positive.v.txt": "4662ec07956a49ad2f615da508fd918b66991e0a2a61971a799eb7c8298c440f",
+    "htmlrendering/ownership_fixtures/text_move.v.txt": "09f9d298c6384927555c67e3692b23ee0642dc6976a2748e98121dcbbd19de21",
+    "htmlrendering/rendering.v": "ad9c1dc9319f4d0df90ebabcdb348a58c55fa4a46327c21a6c130485a43c9f6d",
+    "htmlrendering/rendering_test.v": "45c309646d7b80bd1ca0e7f0326e388ce4905f4510b0ccd36e95e81bf3fe88a9",
+    "htmlrendering/source_comments.v": "83aa1ea46eeab0a1a2c4154fbf9717ba76312432ba7a478e38dd6e3c4cdefeee"
+  }
+}

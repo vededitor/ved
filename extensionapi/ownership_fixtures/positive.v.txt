@@ -1,0 +1,8 @@
+module main
+import extensionapi
+fn main() {
+	id := extensionapi.new_language_server_id('server'.to_owned())
+	copy := id.clone()
+	assert *id.as_ref() == 'server'
+	assert copy.value == 'server'
+}

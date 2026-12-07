@@ -1,0 +1,10 @@
+module main
+import htmlrendering as html
+fn main() {
+ text:=html.ParsedHtmlText{contents:'hello'.to_owned()}
+ renderer:=html.MarkdownElement{}
+ mut allocator:=html.new(html.SourceRange{start:0,end:5})
+ mut builder:=html.MarkdownElementBuilder{}
+ renderer.render_html_text(&text,mut allocator,mut builder)
+ assert builder.commands[0].text==text.contents
+}

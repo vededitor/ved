@@ -1,0 +1,8 @@
+module main
+import htmlrendering
+fn consume(text htmlrendering.ParsedHtmlText) { assert text.contents.len>0 }
+fn main() {
+ text:=htmlrendering.ParsedHtmlText{contents:'owned'.to_owned()}
+ consume(text)
+ println(text.contents) // expected: use of moved value
+}

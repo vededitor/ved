@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 572b19c",
+    "launcher_version": "V 0.5.3 572b19c",
+    "revision": "572b19c8c86a7cdea3bbc14466c45541123ada20",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "572b19c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293",
+    "ownership_executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch12.py": "23979fa4e785673838a7eaca053b7af0e3c3053194e1ad4932d4e6c9991314ee",
+    "scripts/audit_top800_after400_batch12.py": "806b7684c8e0a3fe439d3f2354ad45fd8d1f552e796b154ea47f1f373d02baa0",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/extensionapi_translation.json": "0e3679851a5cab1b0c19250e551de1ee5ddef6653711ab02f5c143d506886f1b"
+  },
+  "source_audit": {
+    "rank": 580,
+    "module": "extensionapi",
+    "source_path": "crates/extension_api/src/extension_api.rs",
+    "source_blob": "6607cdc9697d017ac51818bb277a1392a8d67d01",
+    "production_functions": 57,
+    "production_comment_tokens": 81,
+    "passed": true
+  },
+  "module": {
+    "rank": 580,
+    "module": "extensionapi",
+    "source_path": "crates/extension_api/src/extension_api.rs",
+    "source_blob": "6607cdc9697d017ac51818bb277a1392a8d67d01",
+    "production_functions": 57,
+    "production_comment_tokens": 81,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "extensionapi/api_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "extensionapi/ownership_fixtures/id_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch12/extensionapi/extensionapi_id_move.v:7:10: error: use of moved value: `id.value`; move occurs because `id.value` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "extensionapi/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 4
+  },
+  "fingerprints": {
+    "extensionapi/api.v": "326443488758db3cef52a09bdeb37e1674b05f0e741435faac3efde2c19b36b0",
+    "extensionapi/api_test.v": "0ddaa4924c8dad6dad03b7401c84591342a49fa7a350c4955380e9480b44336a",
+    "extensionapi/comments.v": "2aca06c48eadef4994c9d9aeda6531dca8852d1f621abd0ece96e2c3ae480c2e",
+    "extensionapi/ownership_fixtures/id_move.v.txt": "8665964b64a188ae1342e978c6ddede85cfabd41b172a5a5f0b373a3567edb68",
+    "extensionapi/ownership_fixtures/positive.v.txt": "b6a6ff9156a2bc4ee7158add4524938dab1fcb063c11d703a235b150e7f3dafe"
+  }
+}

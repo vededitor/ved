@@ -1,0 +1,144 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 572b19c",
+    "launcher_version": "V 0.5.3 572b19c",
+    "revision": "572b19c8c86a7cdea3bbc14466c45541123ada20",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "572b19c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293",
+    "ownership_executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch12.py": "23979fa4e785673838a7eaca053b7af0e3c3053194e1ad4932d4e6c9991314ee",
+    "scripts/audit_top800_after400_batch12.py": "806b7684c8e0a3fe439d3f2354ad45fd8d1f552e796b154ea47f1f373d02baa0",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/mermaidcss_translation.json": "3a7f61fbbefb605800608bee82950faac241ef1546e54cef5cbc0b5c42672b1d"
+  },
+  "source_audit": {
+    "rank": 590,
+    "module": "mermaidcss",
+    "source_path": "crates/mermaid_render/src/postprocess/inject_css.rs",
+    "source_blob": "d0324bbac5df8ef6693c89f3dd3f2ad068346ad9",
+    "production_functions": 13,
+    "production_comment_tokens": 15,
+    "passed": true
+  },
+  "module": {
+    "rank": 590,
+    "module": "mermaidcss",
+    "source_path": "crates/mermaid_render/src/postprocess/inject_css.rs",
+    "source_blob": "d0324bbac5df8ef6693c89f3dd3f2ad068346ad9",
+    "production_functions": 13,
+    "production_comment_tokens": 15,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "mermaidcss/behavior_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "mermaidcss/ownership_fixtures/iterator_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch12/mermaidcss/mermaidcss_iterator_move.v:8:7: error: use of moved value: `iterator`; move occurs because `iterator` has type `mermaidcss.InjectCss`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "mermaidcss/ownership_fixtures/stylesheet_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch12/mermaidcss/mermaidcss_stylesheet_move.v:7:10: error: use of moved value: `stylesheet`; move occurs because `stylesheet` has type `string`, which does not implement `Copy`; value moved into function `mermaidcss.inject_stylesheet`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "mermaidaccentcolors": {
+        "mermaidaccentcolors/behavior_test.v": "54216248897bc1a652c09238ea2b71dcc161acf1bd645fff5d3be6b94991baa5",
+        "mermaidaccentcolors/events.v": "d963a0949b35c4c0535073e2ec023fcc248580b370957adf0acbcebf85b2dec1",
+        "mermaidaccentcolors/ownership_fixtures/events_move.v.txt": "18baa9ce927f048c22b87b16a304f92b3245135b3b79d780f3d29c173122afff",
+        "mermaidaccentcolors/ownership_fixtures/iterator_move.v.txt": "b56857d80a958f9cd2ada9a2034cc2ca5e06ac65e12910a759c6350af437ceb3",
+        "mermaidaccentcolors/ownership_fixtures/native_positive.v.txt": "1a0ebe690e37de61cf7cb2cd49c8dcc3bedd9a7335da2afb72f0bfd36e45355e",
+        "mermaidaccentcolors/ownership_fixtures/rect_move.v.txt": "ca5c1f0f8353745bdd7de53a09c96f90e2ff8cb7b4276801f1489be9bd7d1a8a",
+        "mermaidaccentcolors/processor.v": "6d3ada558a68aed458236553753f2fa012707cbf3b3cd2e2a179adf25e87ba6e",
+        "mermaidaccentcolors/source_comments.v": "acde012b632a9b5f7610282b33f1d216fb0948e974c2853f4b4673c09f9e6e99",
+        "mermaidaccentcolors/tracker.v": "e3af54610daad91f97cf70306989b0be3763005ba2c5877332f0986142200a9e"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "mermaidcss/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "mermaidcss/behavior_test.v": "8041c7512bb18b647ce4651028e9027c05271439bcbd37e4549c4cd10972a179",
+    "mermaidcss/ownership_fixtures/iterator_move.v.txt": "e28246fc2d7d5af1c2ab673b5a977358a1393e453261ef0fb87fe14f764a2fbd",
+    "mermaidcss/ownership_fixtures/positive.v.txt": "38c1f441931dde9946aa24bcf21df61bc8d2e2cbfd22905d20b013ce6ff9b253",
+    "mermaidcss/ownership_fixtures/stylesheet_move.v.txt": "e8fdb564d57f23d7fd6b5e26a5c38df42a4550b790b69d8c52b1ffdd2dcd8f9e",
+    "mermaidcss/processor.v": "7d71524b6b153b1e74ff23fd17b0ea387380d92bf6a467441fccc91c7f9b7587",
+    "mermaidcss/scope.v": "4812b67c05c17ae1790373a1ea6e90e24b7b094a7a678f5ecdb42245194b02ff",
+    "mermaidcss/styles.v": "7fc6509a80599c010c8ec00ac57d41472ecdb4fab90a65e9dc1d9ac7e573c573",
+    "mermaidcss/stylesheet.v": "777f281bc1d252bd188d36ade97f2f880ea27f3e3aeb68dc244c9a02361ee527",
+    "mermaidcss/text.v": "74d5b1c482bb6d1657dfb558b19dfd277cd10d9959e05dfb05ba957e63efb8b3",
+    "mermaidcss/types.v": "aa62dc7b89f913a3ac5cdda548e899ed78e689dcc6a7a8f798c08be54ac55c27"
+  }
+}

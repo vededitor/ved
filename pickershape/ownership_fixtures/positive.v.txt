@@ -1,0 +1,13 @@
+module main
+import pickershape
+fn main() {
+	window := pickershape.Window{viewport_width:1000,viewport_height:800}
+	shape := pickershape.default_shape()
+	bounds := pickershape.default_size_bounds()
+	copy := shape
+	first := shape.height(none,&bounds,&window)
+	assert copy.height(none,&bounds,&window) == first
+	div := pickershape.Div{element:'content'.to_owned()}
+	sized := shape.apply_height(none,&bounds,div,&window)
+	assert sized.element == 'content'
+}

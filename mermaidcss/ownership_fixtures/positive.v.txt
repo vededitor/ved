@@ -1,0 +1,17 @@
+module main
+import mermaidcss
+import mermaidaccentcolors as xml
+fn contrast(background mermaidcss.Hsla) mermaidcss.Hsla { return mermaidcss.Hsla{l: 1 - background.l} }
+fn main() {
+	theme := mermaidcss.MermaidTheme{font_family: 'font'.to_owned()}
+	id := 'drawing'.to_owned()
+	events := [xml.Event{kind: .start, element: xml.Element{name: 'style'}}, xml.Event{kind: .end, element: xml.Element{name: 'style'}}]
+	mut iterator := mermaidcss.process(xml.array_source(events), &theme, &id, mermaidcss.ColorAdapters{text_color_for_background: contrast})
+	_ = iterator.next()
+	result := iterator.next() or { panic('missing CSS') }
+	assert result.event.text.contains('#drawing text')
+	assert theme.font_family == 'font'
+	assert id == 'drawing'
+	assert (iterator.next() or { panic('missing end') }).event.kind == .end
+	assert iterator.next() == none
+}

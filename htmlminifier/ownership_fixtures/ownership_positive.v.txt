@@ -1,0 +1,10 @@
+module main
+import htmlminifier as html
+fn main() {
+ mut writer:=html.Writer{}
+ mut minifier:=html.new(&writer,html.MinifierOptions{omit_doctype:true,collapse_whitespace:true})
+ dom:=html.Node{kind:.document,children:[html.Node{kind:.text,contents:' hello  world '.to_owned()}]}
+ minifier.minify_dom(&dom) or {panic(err)}
+ assert writer.text()=='hello world'
+ assert dom.children.len==1
+}

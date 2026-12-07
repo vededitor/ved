@@ -1,0 +1,8 @@
+module main
+import pickershape
+fn main() {
+	div := pickershape.Div{element:'content'.to_owned()}
+	sized := div.w(42)
+	println(div.element) // expected: use of moved value
+	println(sized.element)
+}

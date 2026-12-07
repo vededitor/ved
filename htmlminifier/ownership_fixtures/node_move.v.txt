@@ -1,0 +1,8 @@
+module main
+import htmlminifier as html
+fn consume(node html.Node) { assert node.contents.len>0 }
+fn main() {
+ node:=html.Node{kind:.text,contents:'owned'.to_owned()}
+ consume(node)
+ println(node.contents) // expected: use of moved value
+}

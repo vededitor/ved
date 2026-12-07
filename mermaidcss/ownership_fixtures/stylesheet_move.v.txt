@@ -1,0 +1,8 @@
+module main
+import mermaidcss
+import mermaidaccentcolors as xml
+fn main() {
+	stylesheet := '.node { fill: red; }'.to_owned()
+	_ := mermaidcss.inject_stylesheet(xml.array_source([]xml.Event{}), stylesheet)
+	println(stylesheet) // expected: use of moved value
+}

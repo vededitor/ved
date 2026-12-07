@@ -1,0 +1,8 @@
+module main
+import extensionapi
+fn consume(id extensionapi.LanguageServerId) { assert id.value.len > 0 }
+fn main() {
+	id := extensionapi.new_language_server_id('server'.to_owned())
+	consume(id)
+	println(id.value) // expected: use of moved value: `id.value`
+}
