@@ -126,8 +126,10 @@ pub fn (context &'a ProjectContext) skills['a]() Skills['a] { return Skills['a]{
 
 pub fn (skills &Skills['a]) len['a]() int { return skills.owner.skill_summaries.len }
 
-pub fn (skills &Skills['a]) get['a](index int) &'a SkillSummary {
-	return &skills.owner.skill_summaries[index]
+// Return an explicit owned item copy. V currently permits an interior element
+// reference to escape through a second accessor even with a named owner view.
+pub fn (skills &Skills['a]) get['a](index int) SkillSummary {
+	return skills.owner.skill_summaries[index].clone()
 }
 
 pub fn (context &ProjectContext) has_skills() bool { return context.has_skill_catalog }

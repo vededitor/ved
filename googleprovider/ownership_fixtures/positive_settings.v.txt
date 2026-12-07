@@ -1,0 +1,12 @@
+module main
+import googleprovider
+fn main() {
+ available := googleprovider.AvailableModel{ name: 'custom', max_tokens: 4096 }
+ model := googleprovider.available_model_to_google_model(&available)
+ public_model := googleprovider.language_model(&model)
+ assert public_model.id == 'custom' && public_model.max_token_count == 4096
+ assert public_model.provider_name == 'Google AI'
+ text := '{"type":"thinking","budget_tokens":100}'
+ mode := googleprovider.decode_model_mode(&text) or { panic(err) }
+ assert mode.budget_tokens or { 0 } == 100
+}

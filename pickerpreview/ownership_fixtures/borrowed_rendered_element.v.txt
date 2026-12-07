@@ -1,0 +1,10 @@
+module main
+import pickerpreview
+fn consume(element pickerpreview.PreviewElement) { assert element.children.len == 1 }
+fn main() {
+	message := pickerpreview.plain_message('borrowed')
+	element := pickerpreview.message_element(&message)
+	view := &element.children[0]
+	consume(element) // expected: borrowed by
+	assert view.text == 'borrowed'
+}

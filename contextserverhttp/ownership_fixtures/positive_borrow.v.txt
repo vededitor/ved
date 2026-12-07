@@ -1,0 +1,10 @@
+module main
+import contextserverhttp
+fn main() {
+	mut state:=contextserverhttp.SseState{}
+	assert state.process_line('data:\u2003hello\u00a0').kind==.none
+	step:=state.process_line('')
+	assert step.kind==.message && step.message=='hello'
+	state.finish_event()
+	assert !state.in_message && state.data.len==0
+}

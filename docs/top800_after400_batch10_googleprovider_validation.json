@@ -1,0 +1,173 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 e34fe25",
+    "launcher_version": "V 0.5.3 e34fe25",
+    "revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "e34fe25",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52",
+    "ownership_executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch10.py": "90d0375f1c58f751990c06719565c64802c3c9ab5df8333ed684a3e9a0cfb21b",
+    "scripts/audit_top800_after400_batch10.py": "f70da23e69801a8e82e7311c33b60da86446f0051f90e377b458f9d08dc7b03c",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/googleprovider_translation.json": "2af89b756928b2d682518054c0cfcc96c936dbcb57d86441df1791f24263f3ed"
+  },
+  "source_audit": {
+    "rank": 604,
+    "module": "googleprovider",
+    "source_path": "crates/language_models/src/provider/google.rs",
+    "source_blob": "7ce51118e539def88356df8e9ad50cb6dda5bec5",
+    "production_functions": 27,
+    "production_comment_tokens": 13,
+    "passed": true
+  },
+  "module": {
+    "rank": 604,
+    "module": "googleprovider",
+    "source_path": "crates/language_models/src/provider/google.rs",
+    "source_blob": "7ce51118e539def88356df8e9ad50cb6dda5bec5",
+    "production_functions": 27,
+    "production_comment_tokens": 13,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "googleprovider/provider_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "googleprovider/ownership_fixtures/native_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch10/googleprovider/googleprovider_native_move.v:8:10: error: use of moved value: `owner`; move occurs because `owner` has type `arc.Arc[googleprovider.Resource]`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "googleaiclient": {
+        "googleaiclient/behavior_test.v": "64d0fdd18e0531acf6b8ab15b97d97946483dbb44c9fc63b63cf2edabe909ee1",
+        "googleaiclient/models.v": "b0d1393386a15f13a7cac6196b03e166d0692bc38bd07ccaf3700423182cd67a",
+        "googleaiclient/native.v": "925566dd00488711f81915d02360d0a5236840a7257642d7d796e9b968a0b474",
+        "googleaiclient/ownership_fixtures/native_positive.v.txt": "f67c4d08bcc5920c28e0bdf33cc4c65fcc023ddde67dbf66b2f3a16b86af6118",
+        "googleaiclient/ownership_fixtures/request_move.v.txt": "add42325f9fdc0706586fad880393197baaecd78e46309a9da00cc7f08337b86",
+        "googleaiclient/ownership_fixtures/stream_move.v.txt": "196732bd5f9a51be781dda6f37e454c0bc227993ad9e548a8ea54a447cceca02",
+        "googleaiclient/transport.v": "da1467a4796f7b6695e09c275cec310abaee132202e9a343494df3c0191a1187",
+        "googleaiclient/types.v": "0489dc4eec515fba4aa882460b2ce047df4752224c9ea5b183c29fb62f5570bd"
+      },
+      "googlecompletion": {
+        "googlecompletion/behavior_test.v": "0326af010c7b045f911bd018a3c504b79916ea198d0af7b45bffaa91b2eeedcc",
+        "googlecompletion/conversion.v": "9232d5591b639d6806f9522013c30bbb9d644231c457ee5ae0e20c88fbc9ca99",
+        "googlecompletion/mapper.v": "a7f09139d3dafea1c597f60e493e1bd624a86e8f4a41d1ecbb8b2de5a686f0b7",
+        "googlecompletion/ownership_fixtures/positive.v.txt": "5b92d1755579e573a12409554364982b6fabb47490720496a3ce1c38d0249e2a",
+        "googlecompletion/ownership_fixtures/request_move.v.txt": "967064c254b1ed7f1272a9a244c2598abf9f76a05d538c5569bd6085676e73cf",
+        "googlecompletion/ownership_fixtures/stream_move.v.txt": "f7af2a19b32f11679e96c4fe0203c13daf1abb6f76654afff2691cd8314419f8",
+        "googlecompletion/source_comments.v": "2ecc4066da495d9d4ab46481f7f80964fb37f05970cdd8ea5898748f7d0414f8",
+        "googlecompletion/types.v": "5c2ee87d7322230f1ead52bc6f86a29b7b50dca4d5ff4c447fbb11318e91cf59",
+        "googlecompletion/wire.v": "c6c994778ded49cd91d8115e56dca89db7526a18a2fba48d5cb0c66bdbc8ad79"
+      },
+      "languagemodelcore": {
+        "languagemodelcore/behavior_test.v": "2ce104599b5b05cfbafa757a8095a15653e7a683e357c042d440124e850df2a6",
+        "languagemodelcore/errors.v": "b91598ce369ccb7f1b89bd2f182316ca89650757b982ab6a691ac26979041ee6",
+        "languagemodelcore/ownership_fixtures/borrow_escape.v.txt": "3322a91da3f385b04dca4092dbbb7c831442ce915c82431a3a17833923efea4d",
+        "languagemodelcore/ownership_fixtures/input_move.v.txt": "58fbcdc69acd129f13df1404ddd30a8f7b6f213c6cb482e41877fb0ee7b8b5b6",
+        "languagemodelcore/ownership_fixtures/input_positive.v.txt": "ac675a1679f5326e8331b1640d0ab29eb29d24e9131af9cf042e0444c66bcaf4",
+        "languagemodelcore/source_comments.v": "05568093b9815a4f5eacecc6e08b2320690e271def72238fbbb194cbcb081612",
+        "languagemodelcore/tool_input.v": "803b7399cd8cea9a284526ebce91019c0cd2ea1dd38cc7cd0f92f2c608c830d9",
+        "languagemodelcore/types.v": "72e7df38cee25f9e94d07e71f80445dc42f923e34ce527275b899b513b5907a7"
+      },
+      "openaiclient": {
+        "openaiclient/adapters.v": "633cf71319da45445e0462c5b9d69d79e9c50223b40448dca52fff5a62446cd4",
+        "openaiclient/behavior_test.v": "9e8eb9e08d52058d4cddcdef827a71a8215a884a57fcb53d32efcc3cd938037e",
+        "openaiclient/decode.v": "c07433ed79183b3327d656398bfffea0a9c8baf1edcf8436c9510853cee69fc7",
+        "openaiclient/json_spans.v": "e0b4cf06c0cc0daaa3ba8c31e32acab61eb023ea9b24bbde7af819601e602c99",
+        "openaiclient/models.v": "c6071d43e0630e79e676ab0f3c4d598c7b7147ff2f06fccf78e24ece0cfe30a0",
+        "openaiclient/ownership_fixtures/positive.v.txt": "7cf66b8324ab7d2c379808bd7a69cbae8c9a6544ebe92525b349a24cdd4ebd63",
+        "openaiclient/ownership_fixtures/request_move.v.txt": "da6b5161ee0433973ee210d1776dd23927098baccf65eb15d93afc4302c8f542",
+        "openaiclient/ownership_fixtures/shared_json_escape.v.txt": "46d7203d2cc63e8c6cf606e826a2d424f0a918cccf6cd1b9ad96c3dbc2d24f79",
+        "openaiclient/ownership_fixtures/stream_move.v.txt": "ad05061a904679aad1e9fcfa6ef819d5b94ad030d65afe33952e56cafd86f588",
+        "openaiclient/source_comments.v": "fb1e4f505d7086e28c58d3170c9870106e477b761a16ef9db10727d0a4448137",
+        "openaiclient/transport.v": "8ab500339f2e12170d635f84f28f626ef1cb3ac68c7a37fd5f86ad51dfaecbf2",
+        "openaiclient/types.v": "603680f2560736a46f3525ae5ed10fa1793d4a63dabc6600740ec682101853be",
+        "openaiclient/wire.v": "e3a0f5ff4b2f1e371e2be5490f29ac4d5ae696ec52f50fe0668a49bfa16021e7"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "googleprovider/ownership_fixtures/positive_settings.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "googleprovider/lifetime_probe.h": "f54fba19a0dc0d56081b8ffaf7f053b75a4682015d755b8b9e9ebdc509c02d9f",
+    "googleprovider/model_mode.v": "5f6526cb2ecbcdf32f6faf87367971a1d823e2cbc6b6dfdbd0c5857d0ef0bda7",
+    "googleprovider/ownership_fixtures/native_move.v.txt": "56093bb133eb6c7377476e92d479dd0c8d3104fc5ef48622795cc57c326c39d0",
+    "googleprovider/ownership_fixtures/positive_settings.v.txt": "df5c7abd6ba62f5af48b3f9f8faf7ca7aef87e917cede75f56e65ccc5b1b739a",
+    "googleprovider/provider.v": "ed629261267672e4a7fa5138ec7d31cac2348b45c31a72adf508be64164878c2",
+    "googleprovider/provider_test.v": "432973c6ba9b6d3ea863c9f100c8b77b3e7847ef6ec647204115c41fe441874a",
+    "googleprovider/source_comments.v": "82d0f5aa83a04ca45bfe7f7b6ac3b5fe56da2ad0a3e131a86f15fa14340cde77",
+    "googleprovider/state.v": "942f7154629daadf062a5c9204303902080e0279d0237a87d149f8ee207ecaaa",
+    "googleprovider/stream.v": "ace2c8cc1bbeb5fc051783b0a8cb68ebcf49c865c38c8031b2d810a67495d973",
+    "googleprovider/types.v": "d1547e6a47db0970422f3cda27a3acd0693dcf100f23e056a50e6d7b22d1615b"
+  }
+}

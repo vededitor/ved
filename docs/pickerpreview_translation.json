@@ -1,0 +1,286 @@
+{
+  "module": "pickerpreview",
+  "rank": 565,
+  "source_path": "crates/picker_preview/src/picker_preview.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "eb0260d487df7cc6cbbba6dc25b4a49e606d9f50",
+  "production_ranges": [
+    [
+      1,
+      442
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "editor_preview",
+      "rust_owner": "free",
+      "source_line": 22,
+      "file": "pickerpreview/preview.v",
+      "symbols": [
+        "editor_preview"
+      ]
+    },
+    {
+      "rust": "update",
+      "rust_owner": "impl PreviewBackend for EditorPreviewHandle",
+      "source_line": 35,
+      "file": "pickerpreview/preview.v",
+      "symbols": [
+        "EditorPreviewHandle.update"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl PreviewBackend for EditorPreviewHandle",
+      "source_line": 40,
+      "file": "pickerpreview/render.v",
+      "symbols": [
+        "EditorPreviewHandle.render"
+      ]
+    },
+    {
+      "rust": "adjust_to_new_size",
+      "rust_owner": "impl PreviewBackend for EditorPreviewHandle",
+      "source_line": 46,
+      "file": "pickerpreview/preview.v",
+      "symbols": [
+        "EditorPreviewHandle.adjust_to_new_size"
+      ]
+    },
+    {
+      "rust": "clear",
+      "rust_owner": "impl PreviewBackend for EditorPreviewHandle",
+      "source_line": 51,
+      "file": "pickerpreview/preview.v",
+      "symbols": [
+        "EditorPreviewHandle.clear"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl EditorPreview",
+      "source_line": 72,
+      "file": "pickerpreview/preview.v",
+      "symbols": [
+        "new_editor_preview",
+        "EditedCallback.dispatch"
+      ]
+    },
+    {
+      "rust": "clear",
+      "rust_owner": "impl EditorPreview",
+      "source_line": 123,
+      "file": "pickerpreview/preview.v",
+      "symbols": [
+        "EditorPreviewHandle.clear"
+      ]
+    },
+    {
+      "rust": "update",
+      "rust_owner": "impl EditorPreview",
+      "source_line": 132,
+      "file": "pickerpreview/preview.v",
+      "symbols": [
+        "EditorPreviewHandle.update"
+      ]
+    },
+    {
+      "rust": "update_from_path",
+      "rust_owner": "impl EditorPreview",
+      "source_line": 161,
+      "file": "pickerpreview/preview.v",
+      "symbols": [
+        "EditorPreviewHandle.update_from_path"
+      ],
+      "additional_targets": [
+        {
+          "file": "pickerpreview/tasks.v",
+          "symbols": [
+            "PathJob.load_buffer",
+            "PathJob.run"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "update_from_symbol",
+      "rust_owner": "impl EditorPreview",
+      "source_line": 209,
+      "file": "pickerpreview/preview.v",
+      "symbols": [
+        "EditorPreviewHandle.update_from_symbol"
+      ],
+      "additional_targets": [
+        {
+          "file": "pickerpreview/tasks.v",
+          "symbols": [
+            "SymbolJob.run"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "update_from_buffer",
+      "rust_owner": "impl EditorPreview",
+      "source_line": 234,
+      "file": "pickerpreview/preview.v",
+      "symbols": [
+        "EditorPreviewHandle.update_from_buffer"
+      ]
+    },
+    {
+      "rust": "refresh_single_row_highlight",
+      "rust_owner": "impl EditorPreview",
+      "source_line": 305,
+      "file": "pickerpreview/preview.v",
+      "symbols": [
+        "EditorPreviewHandle.refresh_single_row_highlight"
+      ]
+    },
+    {
+      "rust": "scroll_to_focus_match",
+      "rust_owner": "impl EditorPreview",
+      "source_line": 337,
+      "file": "pickerpreview/preview.v",
+      "symbols": [
+        "EditorPreviewHandle.scroll_to_focus_match"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl EditorPreview",
+      "source_line": 376,
+      "file": "pickerpreview/render.v",
+      "symbols": [
+        "EditorPreviewHandle.render"
+      ]
+    },
+    {
+      "rust": "render_preview_right",
+      "rust_owner": "impl EditorPreview",
+      "source_line": 384,
+      "file": "pickerpreview/render.v",
+      "symbols": [
+        "EditorPreviewHandle.render_preview_right"
+      ]
+    },
+    {
+      "rust": "render_preview_below",
+      "rust_owner": "impl EditorPreview",
+      "source_line": 392,
+      "file": "pickerpreview/render.v",
+      "symbols": [
+        "EditorPreviewHandle.render_preview_below"
+      ]
+    },
+    {
+      "rust": "render_message_or_editor",
+      "rust_owner": "impl EditorPreview",
+      "source_line": 399,
+      "file": "pickerpreview/render.v",
+      "symbols": [
+        "EditorPreviewHandle.render_message_or_editor"
+      ]
+    },
+    {
+      "rust": "render_message",
+      "rust_owner": "impl EditorPreview",
+      "source_line": 411,
+      "file": "pickerpreview/render.v",
+      "symbols": [
+        "EditorPreviewHandle.render_message",
+        "message_element"
+      ]
+    },
+    {
+      "rust": "occluded_editor",
+      "rust_owner": "impl EditorPreview",
+      "source_line": 428,
+      "file": "pickerpreview/render.v",
+      "symbols": [
+        "EditorPreviewHandle.occluded_editor"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! The editor-backed implementation of [`picker::PreviewBackend`]."
+    },
+    {
+      "source_line": 61,
+      "text": "/// When set show a text message instead of a preview"
+    },
+    {
+      "source_line": 64,
+      "text": "// An empty-EOF match should keep highlighting one row even after it gains text."
+    },
+    {
+      "source_line": 66,
+      "text": "/// Store the load preview task so we have only one at the time"
+    },
+    {
+      "source_line": 74,
+      "text": "// Later narrowed per buffer"
+    },
+    {
+      "source_line": 79,
+      "text": "// We want editing to happen in the multibuffer not in the modal. The editor acts"
+    },
+    {
+      "source_line": 80,
+      "text": "// as one big <send to multibuffer> button."
+    },
+    {
+      "source_line": 89,
+      "text": "// needed for line numbers"
+    },
+    {
+      "source_line": 119,
+      "text": "// picker starts with no results."
+    },
+    {
+      "source_line": 241,
+      "text": "// show the preview editor"
+    },
+    {
+      "source_line": 244,
+      "text": "// scrolling can offset things;"
+    },
+    {
+      "source_line": 320,
+      "text": "// A zero-column endpoint excludes its row unless it is Max."
+    },
+    {
+      "source_line": 337,
+      "text": "/// Keep the scroll as far left as possible while showing the match."
+    },
+    {
+      "source_line": 338,
+      "text": "/// Vertically center the match as much as possible"
+    },
+    {
+      "source_line": 346,
+      "text": "// There is at most one highlighted match in the preview, so take the"
+    },
+    {
+      "source_line": 347,
+      "text": "// first background highlight range as the match to focus."
+    },
+    {
+      "source_line": 412,
+      "text": "// `with_highlights` inherits the container's text style (set below),"
+    },
+    {
+      "source_line": 413,
+      "text": "// while keeping the message's own highlights (e.g. the file path in"
+    },
+    {
+      "source_line": 414,
+      "text": "// the file finder's \"Create new file\" entry)."
+    }
+  ],
+  "ownership": "Arc-backed editor preview and native entities, weak async/subscription callbacks, consuming native task/subscription leases, cloned styled text owners, and explicit snapshot finalization.",
+  "adapters": "docs/pickerpreview.md",
+  "source_license": "GPL-3.0-or-later"
+}

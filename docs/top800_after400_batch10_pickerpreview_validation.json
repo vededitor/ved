@@ -1,0 +1,131 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 e34fe25",
+    "launcher_version": "V 0.5.3 e34fe25",
+    "revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "e34fe25",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52",
+    "ownership_executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch10.py": "90d0375f1c58f751990c06719565c64802c3c9ab5df8333ed684a3e9a0cfb21b",
+    "scripts/audit_top800_after400_batch10.py": "f70da23e69801a8e82e7311c33b60da86446f0051f90e377b458f9d08dc7b03c",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/pickerpreview_translation.json": "240621378c42cf952bbee5e12d1ab05bcae88ec519455d410cce22c2a480c162"
+  },
+  "source_audit": {
+    "rank": 565,
+    "module": "pickerpreview",
+    "source_path": "crates/picker_preview/src/picker_preview.rs",
+    "source_blob": "eb0260d487df7cc6cbbba6dc25b4a49e606d9f50",
+    "production_functions": 19,
+    "production_comment_tokens": 19,
+    "passed": true
+  },
+  "module": {
+    "rank": 565,
+    "module": "pickerpreview",
+    "source_path": "crates/picker_preview/src/picker_preview.rs",
+    "source_blob": "eb0260d487df7cc6cbbba6dc25b4a49e606d9f50",
+    "production_functions": 19,
+    "production_comment_tokens": 19,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "pickerpreview/preview_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "pickerpreview/ownership_fixtures/borrowed_rendered_element.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch10/pickerpreview/pickerpreview_borrowed_rendered_element.v:8:10: error: cannot move `element.children[0]` because it is borrowed by `view`",
+        "passed": true
+      },
+      {
+        "fixture": "pickerpreview/ownership_fixtures/moved_lease.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch10/pickerpreview/pickerpreview_moved_lease.v:7:10: error: use of moved value: `value`; move occurs because `value` has type `pickerpreview.Lease`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "pickerpreview/ownership_fixtures/positive_styled_message.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "pickerpreview/adapters.v": "f77bf73a45a087e216a2319d1e7881805cb2951c0348c68dabbec045326a7035",
+    "pickerpreview/ownership_fixtures/borrowed_rendered_element.v.txt": "fc1adfe74639f6a00039f0f8005afb51003e84f16b2019b898785e1cd83a1199",
+    "pickerpreview/ownership_fixtures/moved_lease.v.txt": "646623e4251ba3eef80df743937c92c9e9abceb151a11e9fe183183313f74af1",
+    "pickerpreview/ownership_fixtures/positive_styled_message.v.txt": "d10c430257fc6ceda577df439308edbae8d7df3be7f415ea866b5c3e616c1974",
+    "pickerpreview/preview.v": "9b3b0979b8b646ec4712f085a699dbfca3fe5875eb443396aee3a6b5f749d800",
+    "pickerpreview/preview_test.v": "5f56bf8420b04488c7a96fa5007b41f7c75975e41a1bce645b476b062e94851f",
+    "pickerpreview/render.v": "2c71507de39302deabf1990250dae6a07a348b58ae83f47c23a515dbff3753cb",
+    "pickerpreview/source_comments.v": "fdecd519c7e1bc5c46aede7de1236bd25259b4d439f63f4d3e202ef72c87a3e7",
+    "pickerpreview/tasks.v": "3159a773a3d30b204597f5186f55f60ae9a96d52e556cf00fd94fb66af2dafaf"
+  }
+}

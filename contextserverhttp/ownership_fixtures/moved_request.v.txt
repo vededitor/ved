@@ -1,0 +1,8 @@
+module main
+import contextserverhttp
+fn consume(request contextserverhttp.Request) int {return request.body.len}
+fn main() {
+	request:=contextserverhttp.Request{endpoint:'https://example.test'.to_owned(),body:'message'.bytes()}
+	assert consume(request)==7
+	println(request.body.len) // expected: use of moved value
+}

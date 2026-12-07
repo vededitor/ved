@@ -1,0 +1,369 @@
+{
+  "module": "contextserverhttp",
+  "rank": 424,
+  "source_path": "crates/context_server/src/transport/http.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "6e2ef73475b85164fedfd151f9d79687203547af",
+  "production_ranges": [
+    [
+      1,
+      410
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Display for TransportError",
+      "source_line": 24,
+      "file": "contextserverhttp/http.v",
+      "symbols": [
+        "TransportError.str"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl HttpTransport",
+      "source_line": 68,
+      "file": "contextserverhttp/http.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "new_with_token_provider",
+      "rust_owner": "impl HttpTransport",
+      "source_line": 77,
+      "file": "contextserverhttp/http.v",
+      "symbols": [
+        "new_with_token_provider"
+      ]
+    },
+    {
+      "rust": "build_request",
+      "rust_owner": "impl HttpTransport",
+      "source_line": 103,
+      "file": "contextserverhttp/http.v",
+      "symbols": [
+        "HttpTransport.build_request"
+      ]
+    },
+    {
+      "rust": "auth_required",
+      "rust_owner": "impl HttpTransport",
+      "source_line": 141,
+      "file": "contextserverhttp/http.v",
+      "symbols": [
+        "HttpTransport.auth_required"
+      ]
+    },
+    {
+      "rust": "send_message",
+      "rust_owner": "impl HttpTransport",
+      "source_line": 149,
+      "file": "contextserverhttp/http.v",
+      "symbols": [
+        "HttpTransport.send_message",
+        "content_type_is",
+        "debug_optional_header"
+      ]
+    },
+    {
+      "rust": "setup_sse_stream",
+      "rust_owner": "impl HttpTransport",
+      "source_line": 271,
+      "file": "contextserverhttp/http.v",
+      "symbols": [
+        "HttpTransport.setup_sse_stream",
+        "run_sse",
+        "SseState.process_line",
+        "SseState.finish_event"
+      ]
+    },
+    {
+      "rust": "send",
+      "rust_owner": "impl Transport for HttpTransport",
+      "source_line": 341,
+      "file": "contextserverhttp/http.v",
+      "symbols": [
+        "HttpTransport.send"
+      ]
+    },
+    {
+      "rust": "receive",
+      "rust_owner": "impl Transport for HttpTransport",
+      "source_line": 345,
+      "file": "contextserverhttp/http.v",
+      "symbols": [
+        "HttpTransport.receive"
+      ]
+    },
+    {
+      "rust": "receive_err",
+      "rust_owner": "impl Transport for HttpTransport",
+      "source_line": 349,
+      "file": "contextserverhttp/http.v",
+      "symbols": [
+        "HttpTransport.receive_err"
+      ]
+    },
+    {
+      "rust": "set_protocol_version",
+      "rust_owner": "impl Transport for HttpTransport",
+      "source_line": 353,
+      "file": "contextserverhttp/http.v",
+      "symbols": [
+        "HttpTransport.set_protocol_version"
+      ]
+    },
+    {
+      "rust": "auth_challenge",
+      "rust_owner": "impl Transport for HttpTransport",
+      "source_line": 357,
+      "file": "contextserverhttp/http.v",
+      "symbols": [
+        "HttpTransport.auth_challenge"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for HttpTransport",
+      "source_line": 363,
+      "file": "contextserverhttp/http.v",
+      "symbols": [
+        "HttpTransport.drop",
+        "cleanup_headers",
+        "run_cleanup"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 14,
+      "text": "/// Typed errors returned by the HTTP transport that callers can downcast from"
+    },
+    {
+      "source_line": 15,
+      "text": "/// `anyhow::Error` to handle specific failure modes."
+    },
+    {
+      "source_line": 18,
+      "text": "/// The server returned 401 and token refresh either wasn't possible or"
+    },
+    {
+      "source_line": 19,
+      "text": "/// failed. The caller should initiate the OAuth authorization flow."
+    },
+    {
+      "source_line": 35,
+      "text": "// Constants from MCP spec"
+    },
+    {
+      "source_line": 41,
+      "text": "/// HTTP Transport with session management and SSE support"
+    },
+    {
+      "source_line": 46,
+      "text": "/// Negotiated MCP protocol version, populated by `set_protocol_version`"
+    },
+    {
+      "source_line": 47,
+      "text": "/// after the initialize handshake. From 2025-06-18 onward the server"
+    },
+    {
+      "source_line": 48,
+      "text": "/// requires clients to echo this in the `MCP-Protocol-Version` header on"
+    },
+    {
+      "source_line": 49,
+      "text": "/// every subsequent request."
+    },
+    {
+      "source_line": 56,
+      "text": "/// Static headers to include in every request (e.g. from server config)."
+    },
+    {
+      "source_line": 58,
+      "text": "/// When set, the transport attaches `Authorization: Bearer` headers and"
+    },
+    {
+      "source_line": 59,
+      "text": "/// handles 401 responses with token refresh + retry."
+    },
+    {
+      "source_line": 61,
+      "text": "/// The challenge from the last 401 this transport gave up on; cleared at"
+    },
+    {
+      "source_line": 62,
+      "text": "/// the start of each send so it always describes the most recent attempt."
+    },
+    {
+      "source_line": 63,
+      "text": "/// See [`Transport::auth_challenge`]."
+    },
+    {
+      "source_line": 103,
+      "text": "/// Build a POST request for the given message body, attaching all standard"
+    },
+    {
+      "source_line": 104,
+      "text": "/// headers (content-type, accept, session ID, static headers, and bearer"
+    },
+    {
+      "source_line": 105,
+      "text": "/// token if available)."
+    },
+    {
+      "source_line": 120,
+      "text": "// Attach bearer token when a token provider is present."
+    },
+    {
+      "source_line": 125,
+      "text": "// Add session ID if we have one (except for initialize)."
+    },
+    {
+      "source_line": 130,
+      "text": "// Echo the negotiated protocol version once initialization has"
+    },
+    {
+      "source_line": 131,
+      "text": "// completed. Required by servers speaking MCP 2025-06-18 or later."
+    },
+    {
+      "source_line": 141,
+      "text": "/// Record the challenge so it remains observable after the failed send"
+    },
+    {
+      "source_line": 142,
+      "text": "/// tears down the client (see [`Transport::auth_challenge`]), and build"
+    },
+    {
+      "source_line": 143,
+      "text": "/// the typed error for the send itself."
+    },
+    {
+      "source_line": 149,
+      "text": "/// Send a message and handle the response based on content type."
+    },
+    {
+      "source_line": 151,
+      "text": "// The same server instance can be restarted over this transport; a"
+    },
+    {
+      "source_line": 152,
+      "text": "// challenge recorded by a previous client generation must not be"
+    },
+    {
+      "source_line": 153,
+      "text": "// observed by the current one."
+    },
+    {
+      "source_line": 159,
+      "text": "// If we currently have no access token, try refreshing before sending"
+    },
+    {
+      "source_line": 160,
+      "text": "// the request so restored but expired sessions do not need an initial"
+    },
+    {
+      "source_line": 161,
+      "text": "// 401 round-trip before they can recover."
+    },
+    {
+      "source_line": 171,
+      "text": "// On 401, try refreshing the token and retry once."
+    },
+    {
+      "source_line": 189,
+      "text": "// Retry with the refreshed token."
+    },
+    {
+      "source_line": 193,
+      "text": "// If still 401 after refresh, give up."
+    },
+    {
+      "source_line": 205,
+      "text": "// Handle different response types based on status and content-type."
+    },
+    {
+      "source_line": 208,
+      "text": "// Check content type"
+    },
+    {
+      "source_line": 214,
+      "text": "// Extract session ID from response headers if present"
+    },
+    {
+      "source_line": 226,
+      "text": "// JSON response - read and forward immediately"
+    },
+    {
+      "source_line": 231,
+      "text": "// Only send non-empty responses"
+    },
+    {
+      "source_line": 240,
+      "text": "// SSE stream - set up streaming"
+    },
+    {
+      "source_line": 244,
+      "text": "// For notifications, 202 Accepted with no content type is ok"
+    },
+    {
+      "source_line": 254,
+      "text": "// Accepted - notification acknowledged, no response needed"
+    },
+    {
+      "source_line": 271,
+      "text": "/// Set up SSE streaming from the response"
+    },
+    {
+      "source_line": 276,
+      "text": "// Spawn a task to handle the SSE stream"
+    },
+    {
+      "source_line": 289,
+      "text": "// Empty line signals end of event"
+    },
+    {
+      "source_line": 293,
+      "text": "// Filter out ping messages and empty data"
+    },
+    {
+      "source_line": 304,
+      "text": "// Handle data lines"
+    },
+    {
+      "source_line": 307,
+      "text": "// Check if this is a ping message"
+    },
+    {
+      "source_line": 319,
+      "text": "// Ignore other SSE fields"
+    },
+    {
+      "source_line": 322,
+      "text": "// Continuation of data"
+    },
+    {
+      "source_line": 364,
+      "text": "// Try to cleanup session on drop"
+    },
+    {
+      "source_line": 380,
+      "text": "// Add static authentication headers."
+    },
+    {
+      "source_line": 385,
+      "text": "// Attach bearer token if available."
+    },
+    {
+      "source_line": 391,
+      "text": "// Stamp the negotiated MCP protocol version on the DELETE"
+    },
+    {
+      "source_line": 392,
+      "text": "// too, matching what `build_request` does for POSTs."
+    }
+  ]
+}

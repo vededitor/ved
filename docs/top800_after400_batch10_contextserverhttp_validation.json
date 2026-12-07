@@ -1,0 +1,122 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 e34fe25",
+    "launcher_version": "V 0.5.3 e34fe25",
+    "revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "e34fe25",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52",
+    "ownership_executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch10.py": "90d0375f1c58f751990c06719565c64802c3c9ab5df8333ed684a3e9a0cfb21b",
+    "scripts/audit_top800_after400_batch10.py": "f70da23e69801a8e82e7311c33b60da86446f0051f90e377b458f9d08dc7b03c",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/contextserverhttp_translation.json": "82803559bdb2b67a42984400f3c0e6079ea9950dd8c7777497fa331df74d4513"
+  },
+  "source_audit": {
+    "rank": 424,
+    "module": "contextserverhttp",
+    "source_path": "crates/context_server/src/transport/http.rs",
+    "source_blob": "6e2ef73475b85164fedfd151f9d79687203547af",
+    "production_functions": 13,
+    "production_comment_tokens": 57,
+    "passed": true
+  },
+  "module": {
+    "rank": 424,
+    "module": "contextserverhttp",
+    "source_path": "crates/context_server/src/transport/http.rs",
+    "source_blob": "6e2ef73475b85164fedfd151f9d79687203547af",
+    "production_functions": 13,
+    "production_comment_tokens": 57,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "contextserverhttp/http_test.v",
+        "behavior_groups": 12,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "contextserverhttp/ownership_fixtures/moved_request.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch10/contextserverhttp/contextserverhttp_moved_request.v:7:10: error: use of moved value: `request`; move occurs because `request` has type `contextserverhttp.Request`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "contextserverhttp/ownership_fixtures/positive_borrow.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 12
+  },
+  "fingerprints": {
+    "contextserverhttp/http.v": "30f19221fc8f0b33fbe818f294748444510c479125f3313755d3e8c02bedec84",
+    "contextserverhttp/http_test.v": "7cd1f0605b3ae77d7a5936ccf41371906f04c58180b29ec9ae3ac791abdaf675",
+    "contextserverhttp/lease_probe.h": "9bc2318ee8f94357f5d04be66d0de6dca3be09f36a9fa336c5a30cc16c8d4ffb",
+    "contextserverhttp/ownership_fixtures/moved_request.v.txt": "b7fcbac101c0e18680e823d3968cd309a5b8c2486b6265b4dde00e5e23850564",
+    "contextserverhttp/ownership_fixtures/positive_borrow.v.txt": "3198fea1fc7d29743f3b7e76c92ed9360261219d4ffde451d52842dbeb45d88d",
+    "contextserverhttp/source_comments.v": "b60fa39c22b9f872d9382ba2903b0481d663c1aaf37ab1aa93821f342a17ef1e"
+  }
+}

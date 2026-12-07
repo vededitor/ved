@@ -1,0 +1,8 @@
+module main
+import pickerpreview
+fn consume(value pickerpreview.Lease) { assert value.id == 1 }
+fn main() {
+	value := pickerpreview.lease(1, .task, pickerpreview.MissingServices{})
+	consume(value)
+	println(value.id) // expected: use of moved value
+}

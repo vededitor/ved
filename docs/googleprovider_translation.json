@@ -1,0 +1,337 @@
+{
+  "rank": 604,
+  "source_path": "crates/language_models/src/provider/google.rs",
+  "source_bytes": 21386,
+  "source_lines": 576,
+  "source_blob": "7ce51118e539def88356df8e9ad50cb6dda5bec5",
+  "status": "reserved",
+  "production_lines": 453,
+  "module": "googleprovider",
+  "translation_map": "docs/googleprovider_translation.json",
+  "existing_primary_map": false,
+  "source_license": "GPL-3.0-or-later",
+  "source_license_manifest": "crates/language_models/Cargo.toml",
+  "source_license_manifest_blob": "0370a6476af5bc5bcbc0024a7c1b8352aa37bf3b",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      453
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "is_authenticated",
+      "rust_owner": "impl State",
+      "source_line": 73,
+      "file": "googleprovider/state.v",
+      "symbols": [
+        "State.is_authenticated"
+      ]
+    },
+    {
+      "rust": "set_api_key",
+      "rust_owner": "impl State",
+      "source_line": 77,
+      "file": "googleprovider/state.v",
+      "symbols": [
+        "StateHandle.set_api_key",
+        "KeyTask.poll"
+      ]
+    },
+    {
+      "rust": "authenticate",
+      "rust_owner": "impl State",
+      "source_line": 99,
+      "file": "googleprovider/state.v",
+      "symbols": [
+        "StateHandle.authenticate",
+        "KeyTask.poll"
+      ]
+    },
+    {
+      "rust": "clear_fetched_models",
+      "rust_owner": "impl State",
+      "source_line": 119,
+      "file": "googleprovider/state.v",
+      "symbols": [
+        "State.clear_fetched_models"
+      ]
+    },
+    {
+      "rust": "restart_fetch_models_task",
+      "rust_owner": "impl State",
+      "source_line": 125,
+      "file": "googleprovider/state.v",
+      "symbols": [
+        "StateHandle.restart_fetch_models_task",
+        "FetchTask.poll"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl GoogleLanguageModelProvider",
+      "source_line": 154,
+      "file": "googleprovider/provider.v",
+      "symbols": [
+        "new_provider"
+      ],
+      "additional_targets": [
+        {
+          "file": "googleprovider/state.v",
+          "symbols": [
+            "SettingsObserver.changed"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "google_models",
+      "rust_owner": "impl GoogleLanguageModelProvider",
+      "source_line": 201,
+      "file": "googleprovider/provider.v",
+      "symbols": [
+        "GoogleLanguageModelProvider.google_models"
+      ]
+    },
+    {
+      "rust": "preferred_model",
+      "rust_owner": "impl GoogleLanguageModelProvider",
+      "source_line": 219,
+      "file": "googleprovider/provider.v",
+      "symbols": [
+        "GoogleLanguageModelProvider.preferred_model"
+      ]
+    },
+    {
+      "rust": "config",
+      "rust_owner": "impl GoogleLanguageModelProvider",
+      "source_line": 231,
+      "file": "googleprovider/provider.v",
+      "symbols": [
+        "GoogleLanguageModelProvider.config"
+      ]
+    },
+    {
+      "rust": "stream_google_request",
+      "rust_owner": "impl GoogleLanguageModelProvider",
+      "source_line": 242,
+      "file": "googleprovider/stream.v",
+      "symbols": [
+        "GoogleLanguageModelProvider.stream_google_request",
+        "HttpTask.poll"
+      ]
+    },
+    {
+      "rust": "settings",
+      "rust_owner": "impl GoogleLanguageModelProvider",
+      "source_line": 284,
+      "file": "googleprovider/provider.v",
+      "symbols": [
+        "settings"
+      ]
+    },
+    {
+      "rust": "api_url",
+      "rust_owner": "impl GoogleLanguageModelProvider",
+      "source_line": 288,
+      "file": "googleprovider/provider.v",
+      "symbols": [
+        "api_url"
+      ]
+    },
+    {
+      "rust": "observable_entity",
+      "rust_owner": "impl LanguageModelProviderState for GoogleLanguageModelProvider",
+      "source_line": 301,
+      "file": "googleprovider/provider.v",
+      "symbols": [
+        "GoogleLanguageModelProvider.observable_entity"
+      ]
+    },
+    {
+      "rust": "id",
+      "rust_owner": "impl LanguageModelProvider for GoogleLanguageModelProvider",
+      "source_line": 307,
+      "file": "googleprovider/provider.v",
+      "symbols": [
+        "GoogleLanguageModelProvider.id"
+      ]
+    },
+    {
+      "rust": "name",
+      "rust_owner": "impl LanguageModelProvider for GoogleLanguageModelProvider",
+      "source_line": 311,
+      "file": "googleprovider/provider.v",
+      "symbols": [
+        "GoogleLanguageModelProvider.name"
+      ]
+    },
+    {
+      "rust": "icon",
+      "rust_owner": "impl LanguageModelProvider for GoogleLanguageModelProvider",
+      "source_line": 315,
+      "file": "googleprovider/provider.v",
+      "symbols": [
+        "GoogleLanguageModelProvider.icon"
+      ]
+    },
+    {
+      "rust": "default_model",
+      "rust_owner": "impl LanguageModelProvider for GoogleLanguageModelProvider",
+      "source_line": 319,
+      "file": "googleprovider/provider.v",
+      "symbols": [
+        "GoogleLanguageModelProvider.default_model"
+      ]
+    },
+    {
+      "rust": "default_fast_model",
+      "rust_owner": "impl LanguageModelProvider for GoogleLanguageModelProvider",
+      "source_line": 323,
+      "file": "googleprovider/provider.v",
+      "symbols": [
+        "GoogleLanguageModelProvider.default_fast_model"
+      ]
+    },
+    {
+      "rust": "provided_models",
+      "rust_owner": "impl LanguageModelProvider for GoogleLanguageModelProvider",
+      "source_line": 327,
+      "file": "googleprovider/provider.v",
+      "symbols": [
+        "GoogleLanguageModelProvider.provided_models"
+      ]
+    },
+    {
+      "rust": "is_authenticated",
+      "rust_owner": "impl LanguageModelProvider for GoogleLanguageModelProvider",
+      "source_line": 334,
+      "file": "googleprovider/provider.v",
+      "symbols": [
+        "GoogleLanguageModelProvider.is_authenticated"
+      ]
+    },
+    {
+      "rust": "authenticate",
+      "rust_owner": "impl LanguageModelProvider for GoogleLanguageModelProvider",
+      "source_line": 338,
+      "file": "googleprovider/provider.v",
+      "symbols": [
+        "GoogleLanguageModelProvider.authenticate"
+      ]
+    },
+    {
+      "rust": "refresh_models",
+      "rust_owner": "impl LanguageModelProvider for GoogleLanguageModelProvider",
+      "source_line": 342,
+      "file": "googleprovider/provider.v",
+      "symbols": [
+        "GoogleLanguageModelProvider.refresh_models"
+      ]
+    },
+    {
+      "rust": "settings_view",
+      "rust_owner": "impl LanguageModelProvider for GoogleLanguageModelProvider",
+      "source_line": 347,
+      "file": "googleprovider/provider.v",
+      "symbols": [
+        "GoogleLanguageModelProvider.settings_view"
+      ]
+    },
+    {
+      "rust": "set_api_key",
+      "rust_owner": "impl LanguageModelProvider for GoogleLanguageModelProvider",
+      "source_line": 357,
+      "file": "googleprovider/provider.v",
+      "symbols": [
+        "GoogleLanguageModelProvider.set_api_key"
+      ]
+    },
+    {
+      "rust": "stream_completion",
+      "rust_owner": "impl LanguageModelClient for GoogleLanguageModelProvider",
+      "source_line": 364,
+      "file": "googleprovider/stream.v",
+      "symbols": [
+        "GoogleLanguageModelProvider.stream_completion",
+        "CompletionTask.poll",
+        "adjust_request"
+      ]
+    },
+    {
+      "rust": "language_model",
+      "rust_owner": "free",
+      "source_line": 409,
+      "file": "googleprovider/provider.v",
+      "symbols": [
+        "language_model"
+      ]
+    },
+    {
+      "rust": "available_model_to_google_model",
+      "rust_owner": "free",
+      "source_line": 438,
+      "file": "googleprovider/provider.v",
+      "symbols": [
+        "available_model_to_google_model"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 45,
+      "text": "/// The maximum number of tokens to use for reasoning. Must be lower than the model's `max_output_tokens`."
+    },
+    {
+      "source_line": 68,
+      "text": "// Try GEMINI_API_KEY first as primary, fallback to GOOGLE_AI_API_KEY"
+    },
+    {
+      "source_line": 119,
+      "text": "/// Drops models fetched with an outdated key or endpoint, cancelling any fetch in flight."
+    },
+    {
+      "source_line": 201,
+      "text": "/// Every model this provider offers, keyed by id: the fetched catalog,"
+    },
+    {
+      "source_line": 202,
+      "text": "/// with settings entries added or overriding fetched ones."
+    },
+    {
+      "source_line": 206,
+      "text": "// Empty until authentication succeeds and the first catalog fetch completes."
+    },
+    {
+      "source_line": 219,
+      "text": "/// The newest offered Flash-Lite model, else the newest Flash model."
+    },
+    {
+      "source_line": 231,
+      "text": "/// The current configuration of `model`, if this provider still offers it."
+    },
+    {
+      "source_line": 378,
+      "text": "// Long decode only continues past one response's output limit when the budget allows"
+    },
+    {
+      "source_line": 379,
+      "text": "// it. Google accepts the whole context window as that budget."
+    },
+    {
+      "source_line": 386,
+      "text": "// A thread keeps its effort across model switches, and Gemini rejects levels a model"
+    },
+    {
+      "source_line": 387,
+      "text": "// doesn't accept, including any level for models that budget thinking by tokens."
+    },
+    {
+      "source_line": 438,
+      "text": "/// Converts a settings-defined `available_models` entry into a `google_ai::Model`."
+    }
+  ],
+  "ownership": "Actual Arc/Weak shared provider state with an atomic exclusive borrow guard, owned credential and HTTP handles, cancel-on-drop catalog task owners, named state/stream borrows, owned request transfers and stream permits retained until consumer destruction. Retained immutable request fields are deep-cloned at the existing first-400 integration boundary.",
+  "adapters": "docs/googleprovider.md"
+}

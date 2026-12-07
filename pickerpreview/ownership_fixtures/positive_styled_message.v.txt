@@ -1,0 +1,15 @@
+module main
+import pickerpreview
+struct Style {}
+fn (style &Style) identity() u64 { return 7 }
+fn main() {
+	message := pickerpreview.HighlightedText{
+		text: 'Create file.rs'.to_owned()
+		highlights: [pickerpreview.highlight_span(pickerpreview.OffsetRange{start: 7, end: 14}, Style{})]
+	}
+	other := message.clone()
+	element := pickerpreview.message_element(&other)
+	assert message.text == 'Create file.rs' && element.children[0].text == message.text
+	assert element.children[0].highlights[0].style.get().identity() == 7
+	assert pickerpreview.Style.muted in element.styles
+}

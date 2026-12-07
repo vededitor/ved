@@ -42,7 +42,11 @@ arrays, prompt contexts, and watcher jobs move into their destinations. Explicit
 `sync.arc.Arc` owners model shared filesystem, template-engine, and snapshot
 lifetimes; clones create independent reference-counted ownership slots. The
 application context is a named-lifetime borrow. The skills accessor returns a
-named-lifetime view that directly retains its project-context borrow. Optional
+named-lifetime view that directly retains its project-context borrow. Reading an
+individual item with `Skills.get` returns an explicit owned clone: the current V
+checker otherwise permits an interior element reference to escape through that
+second accessor. The imported positive control verifies an item after its
+original context has been destroyed. Optional
 rules use a private zero-or-one owner container, while serialization preserves
 the original nullable template field; this avoids copying an owning optional
 payload during a borrowed read.

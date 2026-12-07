@@ -1,9 +1,15 @@
 module main
 import storedprompts
+fn retained_skill() storedprompts.SkillSummary {
+	context := storedprompts.new_project_context([]).with_skills([storedprompts.SkillSummary{name:'retained'.to_owned(),description:'owned copy'.to_owned(),location:'/retained'.to_owned()}])
+	return context.skills().get(0)
+}
 fn main() {
 	context := storedprompts.new_project_context([]).with_skills([storedprompts.SkillSummary{name:'example'.to_owned(),description:'description'.to_owned(),location:'/skill'.to_owned()}])
 	skills := context.skills()
 	assert skills.len() == 1 && skills.get(0).name == 'example'
 	assert context.has_skills()
 	assert storedprompts.project_context_json(&context).contains('example')
+	retained := retained_skill()
+	assert retained.name == 'retained' && retained.description == 'owned copy' && retained.location == '/retained'
 }

@@ -1,0 +1,9 @@
+module main
+import googleprovider
+fn released(_ u64) {}
+fn main() {
+ owner := googleprovider.resource(1, released)
+ moved := owner
+ assert moved.strong_count() == 1
+ println(owner.strong_count()) // expected: use of moved value: `owner`
+}
