@@ -12,6 +12,7 @@ enum EditorCommand {
 	rename_project_entry
 	move_project_entry
 	save
+	save_all
 	save_as
 	reload
 	close_tab
@@ -102,6 +103,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			return
 		}
 		.save { editor.save_document() }
+		.save_all {
+			editor.start_save_all()
+			return
+		}
 		.save_as { editor.begin_prompt(.save_as, editor.tabs[active].document.path.clone()) }
 		.reload {
 			editor.focus_document()

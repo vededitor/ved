@@ -52,6 +52,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Close tab | Click × or press Ctrl+W. Closing the last tab closes the window. |
 | Reopen a closed file tab | Ctrl+Shift+T |
 | Save / Save As | Ctrl+S / Ctrl+Shift+S |
+| Save All | Ctrl+Alt+S |
 | Change line endings | Click LF or CRLF in the status bar, or press Ctrl+Shift+L |
 | Reload the active file from disk | Ctrl+Shift+R |
 | Undo / redo | Ctrl+Z / Ctrl+Shift+Z or Ctrl+Y |
@@ -91,6 +92,11 @@ scroll position, search query, and undo history. Closing a dirty tab or quitting
 asks whether to save, discard, or cancel. Quit checks each dirty tab, and
 canceling keeps the unsaved buffers open. Save As checks for an existing tab
 for the destination before prompting to overwrite a file.
+
+**Save All** saves modified tabs in tab order. It asks for a path for each
+untitled tab and returns to the original tab when all saves succeed. A canceled
+prompt or failed save leaves any earlier saves in place and keeps the remaining
+edits available. A failed save focuses the tab that needs attention.
 
 **Reopen Closed Tab** keeps up to 20 recently closed file tabs in the current
 window. It reads the current file from disk and restores the tab's place, caret,
@@ -499,6 +505,11 @@ arm64. Live X11 clipboard checks covered paths copied from the palette and
 sidebar, including spaces and accented characters. The AppKit suite, ownership
 checks, and ASan/UBSan passed with unmodified upstream **V 0.5.3 856676f** at
 source revision `856676f2a797a201ecdf9ed5264ed2d941d4a5f1`.
+
+Save All passed application tests on macOS and Linux arm64, including canceled
+Save As, disk conflicts, and live AppKit and X11 shortcuts. Ownership checks
+and ASan/UBSan passed with unmodified upstream **V 0.5.3 1662acf** at source
+revision `1662acf473ae1eaa9bd3e894cbb8e0d03cffaf7e`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

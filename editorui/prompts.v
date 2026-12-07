@@ -33,6 +33,10 @@ fn (mut editor Editor) finish_pending() {
 			editor.pending = .none
 			editor.remove_tab(editor.active_tab)
 		}
+		.save_all {
+			editor.save_all.saved++
+			editor.advance_save_all()
+		}
 		.quit {
 			// Leave discarded buffers alive until the window closes. Canceling
 			// a later prompt can then keep every buffer that is still unsaved.
@@ -54,10 +58,11 @@ fn (mut editor Editor) finish_pending() {
 fn (mut editor Editor) cancel_prompt() {
 	preserve_scroll := editor.prompt in [.go_to_line, .project_search, .confirm_reload, .line_ending,
 		.command_palette, .new_project_file, .new_project_folder, .rename_project_entry, .move_project_entry, .project_menu]
+	message := if editor.pending == .save_all { 'Save All canceled. ' + editor.save_all.summary() } else { ''.to_owned() }
 	editor.dismiss_prompt()
 	editor.pending = .none
 	editor.pending_save_path = ''
-	editor.status = ''
+	editor.status = message
 	if preserve_scroll { editor.needs_redraw = true } else { editor.changed() }
 }
 

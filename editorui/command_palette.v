@@ -21,6 +21,7 @@ const command_specs = [
 	CommandSpec{ .rename_project_entry, 'Rename Project Entry', 'F2' },
 	CommandSpec{ .move_project_entry, 'Move Project Entry', '' },
 	CommandSpec{ .save, 'Save File', 'Ctrl+S' },
+	CommandSpec{ .save_all, 'Save All', 'Ctrl+Alt+S' },
 	CommandSpec{ .save_as, 'Save As', 'Ctrl+Shift+S' },
 	CommandSpec{ .reload, 'Reload File', 'Ctrl+Shift+R' },
 	CommandSpec{ .close_tab, 'Close Tab', 'Ctrl+W' },

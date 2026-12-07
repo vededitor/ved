@@ -34,8 +34,8 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		editor.prompt_key(event, control && !alt, shift)!
 		return
 	}
-	if control && alt && !shift && key == `z` {
-		editor.run_command(.toggle_wrap)!
+	if control && alt && !shift && key in [`s`, `z`] {
+		editor.run_command(if key == `s` { .save_all } else { .toggle_wrap })!
 		return
 	}
 	if control && !alt && shift && key == `e` {

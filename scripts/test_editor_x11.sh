@@ -330,6 +330,25 @@ wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab roundtrip.txt
 [[ "$(cat "$peer_file")" == 'peer tab' ]]
+save_all_named="$test_directory/save-all-named.txt"
+save_all_scratch="$test_directory/save-all-scratch.txt"
+xdotool key --clearmodifiers ctrl+o
+xdotool type --clearmodifiers --delay 15 "$save_all_named"
+xdotool key --clearmodifiers Return
+wait_for_tab save-all-named.txt
+xdotool type --clearmodifiers --delay 15 'named edit'
+xdotool key --clearmodifiers ctrl+n
+xdotool type --clearmodifiers --delay 15 'untitled edit'
+xdotool key --clearmodifiers ctrl+alt+s
+for attempt in $(seq 1 100); do
+    if [[ -f "$save_all_named" ]]; then break; fi
+    sleep 0.05
+done
+[[ "$(cat "$save_all_named")" == 'named edit' ]]
+xdotool type --clearmodifiers --delay 15 "$save_all_scratch"
+xdotool key --clearmodifiers Return
+wait_for_tab save-all-scratch.txt
+[[ "$(cat "$save_all_scratch")" == 'untitled edit' ]]
 xdotool key --clearmodifiers ctrl+q
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi
@@ -338,4 +357,4 @@ done
 if kill -0 "$editor_pid" 2>/dev/null; then printf 'Editor failed to close.\n' >&2; exit 1; fi
 wait "$editor_pid"
 editor_pid=""
-printf 'X11 application: project browsing, refresh, active file reveal, context menu, path copy, file creation, rename and move, search, tabs, navigation, line editing, clipboard, save, undo, resize and close passed\n'
+printf 'X11 application: project browsing, refresh, active file reveal, context menu, path copy, file creation, rename and move, search, tabs, navigation, line editing, clipboard, Save and Save All, undo, resize and close passed\n'

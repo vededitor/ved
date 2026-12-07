@@ -34,6 +34,20 @@ fn check_live_macos(path &string) {
 	mut editor := editorui.new_editor(document, window, 480, 320) or { panic(err) }
 	editor.frame() or { panic(err) }
 
+	background_save := os.join_path(os.dir(*path), 'appkit-save-all.txt')
+	editor.open_path(background_save.clone()) or { panic(err) }
+	assert C.zp_test_post_key(c'a', 0, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	editor.open_path(path.clone()) or { panic(err) }
+	assert C.zp_test_post_key(c's', 1, 5) != 0
+	pump_appkit(mut editor, .key_down)
+	assert os.read_file(background_save) or { panic(err) } == 'a'
+	assert editor.document().text() == initial && editor.status == 'Saved 1 file.'
+	editor.open_path(background_save.clone()) or { panic(err) }
+	assert C.zp_test_post_key(c'w', 13, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	os.rm(background_save) or { panic(err) }
+
 	assert C.zp_test_post_key(c'p', 35, 3) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .command_palette
@@ -302,5 +316,5 @@ fn check_live_macos(path &string) {
 	assert C.zp_test_post_key(c'd', 2, 0) != 0
 	pump_appkit(mut editor, .key_down)
 	assert !editor.running
-	println('editor integration: live AppKit input, edit, save, undo, project context menu, and dirty close passed')
+	println('editor integration: live AppKit input, edit, Save and Save All, undo, project context menu, and dirty close passed')
 }

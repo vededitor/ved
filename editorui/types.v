@@ -33,6 +33,7 @@ enum PendingAction {
 	none
 	close_tab
 	quit
+	save_all
 }
 
 struct Tab implements Owned {
@@ -72,6 +73,7 @@ mut:
 	project_search_options editorapp.SearchOptions
 	pending           PendingAction
 	next_quit_tab     int
+	save_all          SaveAll
 	prompt_text       string
 	prompt_cursor     int
 	prompt_selected   bool
