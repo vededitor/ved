@@ -98,6 +98,13 @@ xdotool key --clearmodifiers shift+Tab ctrl+a ctrl+c
 clipboard="$(timeout 5s xclip -selection clipboard -out)"
 [[ "$clipboard" == 'original' ]]
 xdotool key --clearmodifiers ctrl+a
+xdotool type --clearmodifiers --delay 15 'top'
+xdotool key --clearmodifiers Return
+xdotool type --clearmodifiers --delay 15 'bottom'
+xdotool key --clearmodifiers alt+Up alt+shift+Down ctrl+a ctrl+c
+clipboard="$(timeout 5s xclip -selection clipboard -out)"
+[[ "$clipboard" == $'bottom\nbottom\ntop' ]]
+xdotool key --clearmodifiers ctrl+a
 xdotool type --clearmodifiers --delay 15 'edited through X11'
 xdotool key --clearmodifiers Return
 printf 'Привет 👩‍💻' | xclip -selection clipboard -in
@@ -167,4 +174,4 @@ done
 if kill -0 "$editor_pid" 2>/dev/null; then printf 'Editor failed to close.\n' >&2; exit 1; fi
 wait "$editor_pid"
 editor_pid=""
-printf 'X11 application: browsing, file and project text search, tabs, positioned open, line navigation, indentation, clipboard, save, undo, resize and close passed\n'
+printf 'X11 application: browsing, file and project text search, tabs, positioned open, navigation, indentation, line editing, clipboard, save, undo, resize and close passed\n'

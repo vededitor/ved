@@ -38,8 +38,8 @@ complete root executable with separate V and C compilation stages.
 
 ## Basic editing
 
-The shortcuts below use Ctrl on Linux and Command on macOS. Tab switching uses
-the physical Ctrl key on both platforms.
+The shortcuts below use Ctrl and Alt on Linux and Command and Option on macOS.
+Tab switching uses the physical Ctrl key on both platforms.
 
 | Action | Input |
 | --- | --- |
@@ -60,6 +60,8 @@ the physical Ctrl key on both platforms.
 | Start / end of document | Ctrl+Home / Ctrl+End |
 | New line with the current indentation | Enter |
 | Indent selected lines / outdent current or selected lines | Tab / Shift+Tab |
+| Move the current line or selected lines | Alt+Up / Alt+Down |
+| Duplicate lines above or below | Alt+Shift+Up / Alt+Shift+Down |
 | Mouse selection | Click, drag, or Shift+click |
 | Scroll / font size | Wheel or horizontal wheel / Ctrl+plus or Ctrl+minus |
 | Quit | Ctrl+Q or the window close button |
@@ -97,6 +99,11 @@ selection direction and undo or redo as a single change.
 A level is one tab on tab-indented lines or four spaces on space-indented lines.
 An unindented line follows the first indented nonblank line in the document and
 defaults to a tab in a document with no indentation.
+
+Alt+Up and Alt+Down move the current line or selected block past its neighbor.
+Hold Shift to duplicate the lines in that direction. The caret and selection
+follow the moved lines or the new copy, and each edit undoes in one step.
+Moving lines keeps a terminating newline at the end of the file.
 
 Files ending in `.v`, `.vsh`, `.rs`, or `.json` get lexical highlighting for
 keywords, strings, numbers, and comments where the language allows them.
@@ -208,8 +215,9 @@ This compiles and runs document regressions, dispatches edits through the actual
 application event route, verifies save/reopen bytes, undo/redo, Find/Replace,
 Unicode grapheme deletion, overwrite and dirty-close decisions, recoverable
 input errors, project navigation, fuzzy file search, project text search, block
-indentation, mouse selection, and actual raster output. The platform probe
-checks text geometry, hit testing, clipping, resize, and native-resource release.
+indentation, line movement and duplication, mouse selection, and actual raster
+output. The platform probe checks text geometry, hit testing, clipping, resize,
+and native-resource release.
 `build/editor-integration.png` records the rendered application.
 
 The suite first verifies a positive ownership control and two strict compile-only
@@ -240,6 +248,12 @@ Use `--render` to generate a PNG headlessly.
 ```sh
 ./build/zed-editor --render build/editor.png path/to/file.txt
 ```
+
+Line movement and duplication passed live macOS AppKit, ownership, and
+ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision
+`c8ea997ed79c25b3be7807d6295aa52be384e2d0`. The same compiler exported
+ownership-checked Linux arm64 C. Ubuntu Clang linked the binaries, which
+passed the integration suite and live X11 shortcut checks under Xvfb.
 
 Find in Project passed macOS AppKit, ownership, and ASan/UBSan checks with
 **V 0.5.3 d962b8a** at source revision

@@ -174,6 +174,73 @@ fn test_block_indentation_preserves_a_reversed_selection_and_undo_history() {
 	assert document.cursor == 2 && document.anchor == document.line_start(2)
 }
 
+fn test_move_lines_preserves_reversed_selection_and_crlf() {
+	original := 'top\r\nπ café\r\n🙂\r\nbottom\r\n'
+	moved := 'π café\r\n🙂\r\ntop\r\nbottom\r\n'
+	mut document := new_document(original.clone()) or { panic(err) }
+	document.select_range(document.line_start(3), document.line_start(1) + 2)
+	document.move_lines(false) or { panic(err) }
+	assert document.buffer.snapshot_value.text_with_line_endings() == moved
+	assert document.selected_text() == ' café\n🙂\n'
+	assert document.cursor == 2 && document.anchor == document.line_start(2)
+
+	document.move_lines(true) or { panic(err) }
+	assert document.buffer.snapshot_value.text_with_line_endings() == original
+	assert document.cursor == document.line_start(1) + 2
+	assert document.anchor == document.line_start(3)
+	assert document.undo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == moved
+	assert document.cursor == 2 && document.anchor == document.line_start(2)
+	assert document.undo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == original
+	assert document.redo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == moved
+}
+
+fn test_duplicate_lines_keeps_selection_on_the_copy() {
+	mut document := new_document('one\ntwo\nthree') or { panic(err) }
+	document.select_range(document.line_start(2), 2)
+	document.duplicate_lines(true) or { panic(err) }
+	assert document.text() == 'one\ntwo\none\ntwo\nthree'
+	assert document.cursor == document.line_start(2) + 2
+	assert document.anchor == document.line_start(4)
+	assert document.selected_text() == 'e\ntwo\n'
+	assert document.undo()
+	assert document.text() == 'one\ntwo\nthree'
+	assert document.anchor == document.line_start(2) && document.cursor == 2
+	document.duplicate_lines(false) or { panic(err) }
+	assert document.text() == 'one\ntwo\none\ntwo\nthree'
+	assert document.anchor == document.line_start(2) && document.cursor == 2
+}
+
+fn test_line_edits_handle_end_of_file_and_read_only_documents() {
+	mut document := new_document('é\n🙂') or { panic(err) }
+	document.select_range(0, document.line_start(1))
+	document.move_lines(true) or { panic(err) }
+	assert document.text() == '🙂\né'
+	assert document.anchor == document.line_start(1) && document.cursor == document.len()
+	document.duplicate_lines(true) or { panic(err) }
+	assert document.text() == '🙂\né\né'
+	assert document.anchor == document.line_start(2) && document.cursor == document.len()
+
+	mut terminated := new_document('a\n') or { panic(err) }
+	terminated.move_lines(true) or { panic(err) }
+	assert terminated.text() == 'a\n'
+	assert !terminated.undo()
+	terminated.set_cursor(terminated.len(), false)
+	terminated.move_lines(false) or { panic(err) }
+	assert terminated.text() == 'a\n'
+	terminated.read_only = true
+	mut rejected := false
+	terminated.duplicate_lines(true) or { rejected = true }
+	assert rejected && terminated.text() == 'a\n'
+
+	mut identical := new_document('same\nsame') or { panic(err) }
+	identical.move_lines(true) or { panic(err) }
+	assert identical.cursor == identical.line_start(1)
+	assert identical.text() == 'same\nsame' && !identical.undo()
+}
+
 fn test_indentation_level_follows_existing_prefixes() {
 	mut document := new_document('head\n  child\n \t  mixed\nlast') or { panic(err) }
 	document.select_range(0, document.line_start(2))

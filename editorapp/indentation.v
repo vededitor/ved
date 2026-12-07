@@ -62,13 +62,10 @@ fn (d &Document) prefers_tabs() bool {
 
 fn (mut d Document) adjust_indentation(outdent bool) ! {
 	if d.read_only { return error('The document is read-only.') }
-	range := d.selection_range()
-	first := d.position(range.start).row
-	mut last := d.position(range.end).row
-	if last > first && range.end == d.line_start(last) { last-- }
+	rows := d.selected_rows()
 	default_tabs := !outdent && d.prefers_tabs()
-	mut edits := []tb.TextEdit{cap: last + 1 - first}
-	for row in first .. last + 1 {
+	mut edits := []tb.TextEdit{cap: rows.last + 1 - rows.first}
+	for row in rows.first .. rows.last + 1 {
 		start := d.line_start(row)
 		indent := d.line_indentation(row)
 		if outdent {

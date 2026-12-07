@@ -34,6 +34,7 @@ fn start() ! {
 				'Ctrl+L go to line. Open a file at a position with path:line[:column].\n' +
 				'Ctrl+W close tab, Ctrl+Q quit. Ctrl-Tab and Ctrl-Shift-Tab switch tabs.\n' +
 				'Enter keeps indentation. Tab indents selected lines. Shift+Tab outdents.\n' +
+				'Alt+Up/Down moves lines. Alt+Shift+Up/Down duplicates lines.\n' +
 				'Prompt fields accept a path or text; Enter confirms, Esc cancels.'
 			println(help.replace('Ctrl+', editorplatform.shortcut_modifier() + '+'))
 			return

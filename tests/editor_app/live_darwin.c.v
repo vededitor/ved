@@ -25,7 +25,7 @@ fn pump_appkit(mut editor editorui.Editor, kind platform.EventKind) {
 }
 
 fn check_live_macos(path &string) {
-	initial := 'First line\n'
+	initial := 'First line\nSecond line\n'
 	os.write_file(path.clone(), initial) or { panic(err) }
 	document := editorapp.open_document(path.clone()) or { panic(err) }
 	window := platform.open('Zed V AppKit smoke test'.to_owned(), 480, 320) or { panic(err) }
@@ -61,13 +61,25 @@ fn check_live_macos(path &string) {
 	assert C.zp_test_post_key(c'\x1b', 53, 0) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .none
+	assert C.zp_test_post_key(c'\uf701', 125, 4) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == 'Second line\nFirst line\n'
+	assert C.zp_test_post_key(c'\uf700', 126, 4) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == initial
+	assert C.zp_test_post_key(c'\uf701', 125, 6) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == 'First line\n' + initial
+	assert C.zp_test_post_key(c'z', 6, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == initial
 
 	assert C.zp_test_post_key(c'a', 0, 1) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().selected_text() == initial
 	assert C.zp_test_post_key(c'\t', 48, 0) != 0
 	pump_appkit(mut editor, .key_down)
-	assert editor.document().text() == '\t' + initial
+	assert editor.document().text() == '\tFirst line\n\tSecond line\n'
 	assert C.zp_test_post_key(c'\x19', 48, 2) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().text() == initial

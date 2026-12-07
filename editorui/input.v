@@ -35,6 +35,17 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 	}
 	active := editor.active_tab
 	editor.status = ''
+	if alt && !control && key in [editorplatform.key_up, editorplatform.key_down] {
+		down := key == editorplatform.key_down
+		if shift {
+			editor.tabs[active].document.duplicate_lines(down) or { editor.report(err.msg()) }
+		} else {
+			editor.tabs[active].document.move_lines(down) or { editor.report(err.msg()) }
+		}
+		editor.tabs[active].preferred_x = -1
+		editor.changed()
+		return
+	}
 	if control && !alt {
 		match key {
 			97 { editor.tabs[active].document.select_all() }
