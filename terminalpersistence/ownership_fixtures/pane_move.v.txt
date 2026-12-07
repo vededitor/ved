@@ -1,0 +1,8 @@
+module main
+import terminalpersistence as persistence
+fn main() {
+	pane := persistence.SerializedPane{children: [u64(1), 2]}
+	group := persistence.pane_group(pane)
+	assert group.kind == .pane
+	println(pane.children.len) // expected: use of moved value: `pane`
+}

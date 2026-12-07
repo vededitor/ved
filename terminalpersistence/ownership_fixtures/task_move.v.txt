@@ -1,0 +1,7 @@
+module main
+import terminalpersistence as persistence
+fn consume(task persistence.PanelRestore) {
+	_ := task.run() or { 0 }
+	_ := task.run() or { 0 } // expected: use of moved value: `task`
+}
+fn main() {}

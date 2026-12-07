@@ -1,0 +1,7 @@
+module main
+import terminalpersistence as persistence
+fn consume(handle persistence.Native) {
+	drop_owned(handle)
+	println(handle.id()) // expected: use of moved value: `handle`
+}
+fn main() {}

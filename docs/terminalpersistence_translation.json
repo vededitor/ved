@@ -1,0 +1,189 @@
+{
+  "module": "terminalpersistence",
+  "rank": 673,
+  "status": "completed",
+  "source_path": "crates/terminal_view/src/persistence.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "63cf29dc78b5bbf255da1e30f2b1947f78d38483",
+  "production_ranges": [
+    [
+      1,
+      543
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "serialize_pane_group",
+      "rust_owner": "free",
+      "source_line": 27,
+      "file": "terminalpersistence/serialize.v",
+      "symbols": [
+        "serialize_pane_group"
+      ]
+    },
+    {
+      "rust": "build_serialized_pane_group",
+      "rust_owner": "free",
+      "source_line": 35,
+      "file": "terminalpersistence/serialize.v",
+      "symbols": [
+        "build_serialized_pane_group"
+      ]
+    },
+    {
+      "rust": "serialize_pane",
+      "rust_owner": "free",
+      "source_line": 60,
+      "file": "terminalpersistence/serialize.v",
+      "symbols": [
+        "serialize_pane"
+      ]
+    },
+    {
+      "rust": "deserialize_terminal_panel",
+      "rust_owner": "free",
+      "source_line": 90,
+      "file": "terminalpersistence/restore.v",
+      "symbols": [
+        "deserialize_terminal_panel",
+        "PanelRestore.run"
+      ]
+    },
+    {
+      "rust": "populate_pane_items",
+      "rust_owner": "free",
+      "source_line": 174,
+      "file": "terminalpersistence/restore.v",
+      "symbols": [
+        "populate_pane_items"
+      ]
+    },
+    {
+      "rust": "deserialize_pane_group",
+      "rust_owner": "free",
+      "source_line": 199,
+      "file": "terminalpersistence/restore.v",
+      "symbols": [
+        "deserialize_pane_group",
+        "create_terminal_pane",
+        "populate_restored",
+        "fill_blank_pane"
+      ]
+    },
+    {
+      "rust": "deserialize_terminal_views",
+      "rust_owner": "free",
+      "source_line": 315,
+      "file": "terminalpersistence/restore.v",
+      "symbols": [
+        "deserialize_terminal_views"
+      ]
+    },
+    {
+      "rust": "serialize",
+      "rust_owner": "impl Serialize for SerializedAxis",
+      "source_line": 382,
+      "file": "terminalpersistence/types.v",
+      "symbols": [
+        "SerializedAxis.serialize"
+      ]
+    },
+    {
+      "rust": "deserialize",
+      "rust_owner": "impl<'de> Deserialize<'de> for SerializedAxis",
+      "source_line": 394,
+      "file": "terminalpersistence/types.v",
+      "symbols": [
+        "deserialize_axis"
+      ]
+    },
+    {
+      "rust": "update_workspace_id",
+      "rust_owner": "impl TerminalDb",
+      "source_line": 459,
+      "file": "terminalpersistence/database.v",
+      "symbols": [
+        "TerminalDb.update_workspace_id"
+      ]
+    },
+    {
+      "rust": "save_working_directory",
+      "rust_owner": "impl TerminalDb",
+      "source_line": 470,
+      "file": "terminalpersistence/database.v",
+      "symbols": [
+        "TerminalDb.save_working_directory"
+      ]
+    },
+    {
+      "rust": "get_working_directory",
+      "rust_owner": "impl TerminalDb",
+      "source_line": 503,
+      "file": "terminalpersistence/database.v",
+      "symbols": [
+        "TerminalDb.get_working_directory"
+      ]
+    },
+    {
+      "rust": "save_custom_title",
+      "rust_owner": "impl TerminalDb",
+      "source_line": 510,
+      "file": "terminalpersistence/database.v",
+      "symbols": [
+        "TerminalDb.save_custom_title"
+      ]
+    },
+    {
+      "rust": "get_custom_title",
+      "rust_owner": "impl TerminalDb",
+      "source_line": 537,
+      "file": "terminalpersistence/database.v",
+      "symbols": [
+        "TerminalDb.get_custom_title"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 277,
+      "text": "// Avoid blank panes in splits",
+      "file": "terminalpersistence/restore.v"
+    },
+    {
+      "source_line": 347,
+      "text": "// A deprecated field, kept for backwards compatibility for the code before terminal splits were introduced.",
+      "file": "terminalpersistence/types.v"
+    },
+    {
+      "source_line": 354,
+      "text": "// The data stored before terminal splits were introduced.",
+      "file": "terminalpersistence/types.v"
+    },
+    {
+      "source_line": 425,
+      "text": "// Remove the unique constraint on the item_id table",
+      "file": "terminalpersistence/database.v"
+    },
+    {
+      "source_line": 426,
+      "text": "// SQLite doesn't have a way of doing this automatically, so",
+      "file": "terminalpersistence/database.v"
+    },
+    {
+      "source_line": 427,
+      "text": "// we have to do this silly copying.",
+      "file": "terminalpersistence/database.v"
+    }
+  ],
+  "ownership": "Owned serialized trees and one-shot tasks; explicit Arc-owned native leases retain the Runtime. Native/weak/runtime Drop releases once. Named source-local lifetime on Runtime.api ties erased API borrows to the runtime; native callback admission is unsafe and requires fully owned captures. Borrowed recursive restoration reconstructs independent member trees with Arc clones instead of transferring recursive array elements rejected by current compiler.",
+  "external_boundaries": [
+    "GPUI entities, UI update scopes, executor scheduling/cooperative awaits, TerminalView deserialization and shell/view constructors are typed NativeApi placeholders; all source restoration and serialization branching remains local.",
+    "The ThreadSafeConnection worker prepares each owned Query, binds typed values in index order, executes it, and propagates its first error via the owned job; the migrations and all five query plans are local.",
+    "NativePath carries platform PathBuf database bytes plus the platform lossy display spelling. It does not reinterpret arbitrary non-UTF8 paths as text.",
+    "SerdeAdapter provides the missing derived codec with externally tagged Pane/Group, untagged legacy ID arrays, default pinned_count=0, and optional active_item_id. Explicit axis encode/decode logic is local."
+  ],
+  "validation_notes": [
+    "sqlite_test.py executes actual production SQL literals using Python SQLite and records a separate reproducible report.",
+    "run() consumes the task and delegates cooperative waiting to the native executor adapter; this standalone module does not provide a GPUI event loop, poll scheduler, or live database connection."
+  ]
+}

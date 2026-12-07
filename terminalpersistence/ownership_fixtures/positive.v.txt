@@ -1,0 +1,14 @@
+module main
+import terminalpersistence as persistence
+fn count(group &persistence.SerializedPaneGroup) int { return group.pane.children.len }
+fn main() {
+	pane := persistence.SerializedPane{children: [u64(3), 7], active_item: 7, pinned_count: 1}
+	group := persistence.pane_group(pane)
+	assert count(&group) == 2
+	copy := group.clone()
+	panel := persistence.split_panel(group)
+	assert panel.items.group.pane.active_item == ?u64(7)
+	assert copy.pane.children == [u64(3), 7]
+	assert persistence.deserialize_axis('vertical')!.serialize() == 'vertical'
+	assert persistence.migrations().len == 4
+}
