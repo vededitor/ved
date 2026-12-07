@@ -1,0 +1,9 @@
+module main
+import webtextsystem
+fn consume(value webtextsystem.WebTextSystem) { assert value.state.glyphs.len == 0 }
+fn main() {
+ fallback := 'sans-serif'
+ system := webtextsystem.new_system(&fallback, .disabled, webtextsystem.NativeBridge{}, webtextsystem.CanvasBridge{})
+ consume(system)
+ consume(system) // expected: use of moved value: `system`
+}
