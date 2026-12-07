@@ -663,6 +663,36 @@ fn test_join_lines_keeps_existing_spacing_and_final_newline() {
 	assert document.undo() && document.text() == 'first \t\n second\n'
 }
 
+fn test_paste_above_line_preserves_selection_and_line_endings() {
+	original := 'top\r\nβeta\r\nlast'
+	mut document := new_document(original.clone()) or { panic(err) }
+	anchor := document.offset_at(2, 2)
+	cursor := document.offset_at(1, 1)
+	document.select_range(anchor, cursor)
+	selected := document.selected_text()
+	text := 'one\r\ntwo'
+	document.paste_above_line(&text) or { panic(err) }
+	expected := 'top\r\none\r\ntwo\r\nβeta\r\nlast'
+	assert document.buffer.snapshot_value.text_with_line_endings() == expected
+	assert document.anchor == anchor + 'one\ntwo\n'.len
+	assert document.cursor == cursor + 'one\ntwo\n'.len
+	assert document.selected_text() == selected
+	assert document.undo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == original
+	assert document.anchor == anchor && document.cursor == cursor
+	assert document.redo() && document.selected_text() == selected
+	assert document.buffer.snapshot_value.text_with_line_endings() == expected
+
+	terminated := 'done\r\n'
+	document.paste_above_line(&terminated) or { panic(err) }
+	assert document.buffer.snapshot_value.text_with_line_endings() == 'top\r\none\r\ntwo\r\ndone\r\nβeta\r\nlast'
+	assert document.selected_text() == selected
+	empty := ''
+	revision := document.revision()
+	document.paste_above_line(&empty) or { panic(err) }
+	assert document.revision() == revision
+}
+
 fn test_indentation_level_follows_existing_prefixes() {
 	mut document := new_document('head\n  child\n \t  mixed\nlast') or { panic(err) }
 	document.select_range(0, document.line_start(2))

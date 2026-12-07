@@ -57,6 +57,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Reload the active file from disk | Ctrl+Shift+R |
 | Undo / redo | Ctrl+Z / Ctrl+Shift+Z or Ctrl+Y |
 | Select all / copy / cut / paste | Ctrl+A / Ctrl+C / Ctrl+X / Ctrl+V |
+| Paste above the current or first selected line | Ctrl+Alt+V |
 | Find / next / previous | Ctrl+F / Ctrl+G / Ctrl+Shift+G; F3 / Shift+F3 also navigate |
 | Find text across the project | Ctrl+Shift+F |
 | Replace | Ctrl+H; enter the query, then the replacement |
@@ -331,6 +332,11 @@ silently arrive in a different document or field.
 When the editor has no selection, **Copy** and **Cut** use the current line.
 Clipboard text includes the line break when present. Cut removes the line
 after the clipboard write succeeds, and Undo brings it back.
+
+**Paste Above Line** inserts clipboard text before the current line or the
+first line of a selection. It adds a line break when the text needs one and
+keeps the caret and selection on the original text. Undo removes the
+pasted lines in one step.
 
 ## File behavior
 
@@ -651,6 +657,12 @@ Line copy and cut passed live Linux arm64 X11 clipboard checks for terminated
 and unterminated lines and for undo. The macOS suite, ownership checks, and
 ASan/UBSan checks passed with unmodified upstream **V 0.5.3 8c92520** at source
 revision `8c92520b618a98f9d74f7020c78bace327242fa6`.
+
+Paste Above Line passed the live Linux arm64 X11 shortcut and clipboard checks.
+Document tests covered CRLF, selection preservation, and undo and redo. The
+macOS suite, ownership checks, and ASan/UBSan checks passed with unmodified
+upstream **V 0.5.3 8c92520** at source revision
+`8c92520b618a98f9d74f7020c78bace327242fa6`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

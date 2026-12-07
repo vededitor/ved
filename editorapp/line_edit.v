@@ -37,6 +37,22 @@ pub fn (mut d Document) select_lines() {
 	}
 }
 
+pub fn (mut d Document) paste_above_line(text &string) ! {
+	if text.len == 0 { return }
+	if d.read_only { return error('The document is read-only.') }
+	validate_document_text(text)!
+	mut lines := tb.normalize_text(text)
+	if !lines.ends_with('\n') {
+		lines += '\n'
+	}
+	row := d.position(d.selection_range().start).row
+	start := d.line_start(row)
+	d.apply_edits_preserving_selection([tb.TextEdit{
+		range: tb.Range[int]{ start: start, end: start }
+		text: lines
+	}])
+}
+
 pub fn (mut d Document) delete_lines() ! {
 	if d.read_only { return error('The document is read-only.') }
 	rows := d.selected_rows()

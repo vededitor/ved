@@ -440,6 +440,14 @@ wait_for_clipboard 'alpha beta'
 timeout 1s xclip -selection clipboard -out | cmp - <(printf '%s' 'alpha beta')
 xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
 wait_for_clipboard $'alpha beta\nsecond'
+xdotool key --clearmodifiers ctrl+End ctrl+c
+wait_for_clipboard second
+xdotool key --clearmodifiers ctrl+Home Right Right ctrl+alt+v
+sleep 0.15
+xdotool key --clearmodifiers ctrl+a ctrl+c
+wait_for_clipboard $'second\nalpha beta\nsecond'
+xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
+wait_for_clipboard $'alpha beta\nsecond'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

@@ -45,6 +45,11 @@ enum PendingAction {
 	save_all
 }
 
+enum PasteMode {
+	text
+	above_line
+}
+
 struct Tab implements Owned {
 mut:
 	document          editorapp.Document
@@ -94,6 +99,7 @@ mut:
 	paste_waiting     bool
 	paste_valid       bool
 	paste_target      PromptKind
+	paste_mode        PasteMode
 	width             int
 	height            int
 	font_size         f64 = default_editor_font_size
@@ -233,12 +239,10 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 				.move_project_entry] {
 				editor.prompt_insert(event.text.clone())
 			} else if editor.prompt == .none && !editor.project.focused {
-				editor.tabs[active].document.break_undo_group()
-				editor.tabs[active].document.insert(event.text.clone()) or {
+				editor.paste_document(&event.text) or {
 					editor.report(err.msg())
 					return
 				}
-				editor.tabs[active].document.break_undo_group()
 				editor.tabs[active].preferred_x = -1
 				editor.tabs[active].caret_at_wrap_end = false
 				editor.changed()
@@ -356,7 +360,7 @@ fn (mut editor Editor) cancel_paste() {
 	editor.paste_valid = false
 }
 
-fn (mut editor Editor) request_paste() {
+fn (mut editor Editor) request_paste(mode PasteMode) {
 	if editor.paste_waiting {
 		editor.report('A clipboard request is still pending.')
 		return
@@ -368,6 +372,18 @@ fn (mut editor Editor) request_paste() {
 	editor.paste_waiting = true
 	editor.paste_valid = true
 	editor.paste_target = editor.prompt
+	editor.paste_mode = mode
+}
+
+fn (mut editor Editor) paste_document(text &string) ! {
+	active := editor.active_tab
+	if editor.paste_mode == .above_line {
+		editor.tabs[active].document.paste_above_line(text)!
+		return
+	}
+	editor.tabs[active].document.break_undo_group()
+	editor.tabs[active].document.insert(text.clone())!
+	editor.tabs[active].document.break_undo_group()
 }
 
 fn (mut editor Editor) ensure_visible() ! {

@@ -238,7 +238,7 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 				return
 			}
 			118 {
-				editor.request_paste()
+				editor.request_paste(.text)
 				return
 			}
 			99, 120 {

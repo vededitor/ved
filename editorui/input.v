@@ -17,7 +17,8 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 	key := lower_key(event.key)
 	// Saving an existing document does not change a pending paste's target.
 	// Save As invalidates it when it opens its prompt, like other context moves.
-	if !(control && !alt && key in [u64(118), u64(115)]) { editor.cancel_paste() }
+	paste_key := key == `v` && (!alt || (!shift && editor.prompt == .none))
+	if !(control && (paste_key || (!alt && key == `s`))) { editor.cancel_paste() }
 	if control && !alt && shift && key == `p` {
 		match editor.prompt {
 			.none {
@@ -35,8 +36,13 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		editor.prompt_key(event, control && !alt, shift)!
 		return
 	}
-	if control && alt && !shift && key in [`s`, `z`] {
-		editor.run_command(if key == `s` { .save_all } else { .toggle_wrap })!
+	if control && alt && !shift && key in [`s`, `z`, `v`] {
+		command := match key {
+			`s` { EditorCommand.save_all }
+			`z` { EditorCommand.toggle_wrap }
+			else { EditorCommand.paste_above_line }
+		}
+		editor.run_command(command)!
 		return
 	}
 	if control && !alt && shift && key == `e` {
