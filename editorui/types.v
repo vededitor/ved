@@ -11,6 +11,7 @@ pub enum PromptKind {
 	none
 	open
 	file_picker
+	project_search
 	save_as
 	find
 	go_to_line
@@ -50,6 +51,7 @@ mut:
 	active_tab        int
 	project           ProjectSidebar
 	file_picker       FilePicker
+	project_search    ProjectTextSearch
 	pending           PendingAction
 	next_quit_tab     int
 	prompt_text       string
@@ -84,7 +86,7 @@ pub fn new_editor(document editorapp.Document, window editorplatform.Window, wid
 pub fn (mut editor Editor) run() ! {
 	editor.frame()!
 	for editor.running {
-		event := editor.window.poll(30)!
+		event := editor.window.poll(if editor.project_search_pending() { 5 } else { 30 })!
 		editor.handle_event(&event)!
 		now := time.sys_mono_now() / 1_000_000
 		if now - editor.last_blink >= 500 {
@@ -134,6 +136,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 	match event.kind {
 		.none {
 			if editor.prompt == .file_picker { editor.advance_file_picker() }
+			if editor.prompt == .project_search { editor.advance_project_search() }
 		}
 		.close { editor.request_quit() }
 		.expose { editor.needs_redraw = true }
@@ -164,7 +167,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			editor.paste_waiting = false
 			editor.paste_valid = false
 			if !accepted { return }
-			if editor.prompt in [.open, .file_picker, .save_as, .find, .go_to_line, .replace_query, .replace_value] {
+			if editor.prompt in [.open, .file_picker, .project_search, .save_as, .find, .go_to_line, .replace_query, .replace_value] {
 				editor.prompt_insert(event.text.clone())
 			} else if editor.prompt == .none && !editor.project.focused {
 				editor.tabs[active].document.break_undo_group()
@@ -181,6 +184,10 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			editor.cancel_paste()
 			if editor.prompt == .file_picker && event.button == 1 {
 				editor.click_file_picker(event.x, event.y)
+				return
+			}
+			if editor.prompt == .project_search && event.button == 1 {
+				editor.click_project_match(event.x, event.y)
 				return
 			}
 			if editor.prompt == .none && event.button == 1 && event.x >= 0
@@ -218,8 +225,8 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			}
 		}
 		.scroll {
-			if editor.prompt == .file_picker {
-				editor.move_file_match(int(event.wheel_y * 3))
+			if editor.prompt in [.file_picker, .project_search] {
+				editor.move_prompt_result(int(event.wheel_y * 3))
 				return
 			}
 			if editor.prompt == .none && event.x >= 0 && event.x < editor.project_width()

@@ -53,6 +53,7 @@ the physical Ctrl key on both platforms.
 | Undo / redo | Ctrl+Z / Ctrl+Shift+Z or Ctrl+Y |
 | Select all / copy / cut / paste | Ctrl+A / Ctrl+C / Ctrl+X / Ctrl+V |
 | Find / next / previous | Ctrl+F / Ctrl+G / Ctrl+Shift+G; F3 / Shift+F3 also navigate |
+| Find text across the project | Ctrl+Shift+F |
 | Replace | Ctrl+H; enter the query, then the replacement |
 | Replace next / all | Enter / Ctrl+Enter in the replacement field |
 | Move or extend a selection | Arrows, Home/End, Page Up/Down; hold Shift to extend |
@@ -125,6 +126,16 @@ editing a loose file. An untitled window with no project opens the path prompt.
 The picker follows the sidebar's file listing rules, including files visible
 in the sidebar that Git ignores.
 
+**Find in Project** searches for literal, case-sensitive text. Press
+Ctrl+Shift+F, type a query, then select a result with the arrow keys or mouse.
+Enter opens the match and selects its text. The list shows up to 100 matches
+with their relative paths, line numbers, columns, and excerpts.
+
+Search uses the project root or the active file's parent folder. Open files
+contribute their current buffers, including unsaved edits to named files.
+Disk search reads regular UTF-8 files up to 4 MiB and stays within the root
+when following file links.
+
 ## Rendering and clipboard
 
 The renderer paints tabs with unsaved-change indicators, text, selection and
@@ -196,9 +207,9 @@ V_COMPILER="$PWD/build/toolchain/v/v" bash scripts/test_editor_app_asan.sh
 This compiles and runs document regressions, dispatches edits through the actual
 application event route, verifies save/reopen bytes, undo/redo, Find/Replace,
 Unicode grapheme deletion, overwrite and dirty-close decisions, recoverable
-input errors, project navigation, fuzzy file search, block indentation, mouse
-selection, and actual raster output. The platform probe checks text geometry,
-hit testing, clipping, resize, and native-resource release.
+input errors, project navigation, fuzzy file search, project text search, block
+indentation, mouse selection, and actual raster output. The platform probe
+checks text geometry, hit testing, clipping, resize, and native-resource release.
 `build/editor-integration.png` records the rendered application.
 
 The suite first verifies a positive ownership control and two strict compile-only
@@ -229,6 +240,12 @@ Use `--render` to generate a PNG headlessly.
 ```sh
 ./build/zed-editor --render build/editor.png path/to/file.txt
 ```
+
+Find in Project passed macOS AppKit, ownership, and ASan/UBSan checks with
+**V 0.5.3 d962b8a** at source revision
+`d962b8a61090e040325f8179d1f896b11db92a6c`. The same compiler exported
+ownership-checked Linux arm64 C. Clang linked the binaries on Ubuntu, where
+the integration and live X11 search checks passed under Xvfb.
 
 Line navigation and positioned file opens passed macOS AppKit, ownership, and
 ASan/UBSan tests with **V 0.5.3 52fdaa9** at source revision

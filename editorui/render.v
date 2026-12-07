@@ -120,6 +120,10 @@ fn (mut editor Editor) draw_prompt() ! {
 		editor.draw_file_picker()!
 		return
 	}
+	if editor.prompt == .project_search {
+		editor.draw_project_search()!
+		return
+	}
 	width := fmin(680, fmax(220, f64(editor.width) - 48))
 	left := (f64(editor.width) - width) / 2
 	top := fmax(48, f64(editor.height) * 0.25)

@@ -52,16 +52,17 @@ fn (mut editor Editor) finish_pending() {
 }
 
 fn (mut editor Editor) cancel_prompt() {
-	jump := editor.prompt == .go_to_line
+	preserve_scroll := editor.prompt in [.go_to_line, .project_search]
 	editor.dismiss_prompt()
 	editor.pending = .none
 	editor.pending_save_path = ''
 	editor.status = ''
-	if jump { editor.needs_redraw = true } else { editor.changed() }
+	if preserve_scroll { editor.needs_redraw = true } else { editor.changed() }
 }
 
 fn (mut editor Editor) dismiss_prompt() {
 	if editor.prompt == .file_picker { editor.file_picker = FilePicker{} }
+	if editor.prompt == .project_search { editor.project_search = ProjectTextSearch{} }
 	editor.prompt = .none
 }
 
@@ -95,8 +96,24 @@ fn (mut editor Editor) prompt_insert(text string) {
 		editor.prompt_text = editor.prompt_text[..offset] + text + editor.prompt_text[offset..]
 		editor.prompt_cursor = offset + text.len
 	}
-	editor.reset_file_matches()
+	editor.prompt_text_changed()
 	editor.needs_redraw = true
+}
+
+fn (mut editor Editor) prompt_text_changed() {
+	match editor.prompt {
+		.file_picker { editor.reset_file_matches() }
+		.project_search { editor.reset_project_search() }
+		else {}
+	}
+}
+
+fn (mut editor Editor) move_prompt_result(rows int) {
+	if editor.prompt == .file_picker {
+		editor.move_file_match(rows)
+	} else {
+		editor.move_project_match(rows)
+	}
 }
 
 fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, _ bool) ! {
@@ -125,25 +142,18 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, _ b
 		}
 		return
 	}
-	if editor.prompt == .file_picker {
-		match key {
-			editorplatform.key_up {
-				editor.move_file_match(-1)
-				return
-			}
-			editorplatform.key_down {
-				editor.move_file_match(1)
-				return
-			}
-			editorplatform.key_page_up {
-				editor.move_file_match(-editor.file_picker_layout().rows)
-				return
-			}
-			editorplatform.key_page_down {
-				editor.move_file_match(editor.file_picker_layout().rows)
-				return
-			}
-			else {}
+	if editor.prompt in [.file_picker, .project_search] {
+		row_height := if editor.prompt == .file_picker { picker_row_height } else { project_search_row_height }
+		rows := match key {
+			editorplatform.key_up { -1 }
+			editorplatform.key_down { 1 }
+			editorplatform.key_page_up { -editor.picker_layout(0, row_height).rows }
+			editorplatform.key_page_down { editor.picker_layout(0, row_height).rows }
+			else { 0 }
+		}
+		if rows != 0 {
+			editor.move_prompt_result(rows)
+			return
 		}
 	}
 	if control {
@@ -168,7 +178,7 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, _ b
 						editor.prompt_text = ''
 						editor.prompt_cursor = 0
 						editor.prompt_selected = false
-						editor.reset_file_matches()
+						editor.prompt_text_changed()
 					}
 				}
 				editor.needs_redraw = true
@@ -207,7 +217,7 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, _ b
 				editor.prompt_text = text[..start] + text[end..]
 				editor.prompt_cursor = start
 			}
-			editor.reset_file_matches()
+			editor.prompt_text_changed()
 		}
 		else {
 			if !control && event.text.len > 0 { editor.prompt_insert(event.text.clone()) }
@@ -219,6 +229,10 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, _ b
 fn (mut editor Editor) submit_prompt(all bool) {
 	if editor.prompt == .file_picker {
 		editor.open_file_match()
+		return
+	}
+	if editor.prompt == .project_search {
+		editor.open_project_match()
 		return
 	}
 	active := editor.active_tab

@@ -149,6 +149,7 @@ fn main() {
 	check_file_picker(&root)
 	check_editor_indentation() or { panic(err) }
 	check_line_navigation(&root) or { panic(err) }
+	check_project_text_search(&root) or { panic(err) }
 	$if macos {
 		if '--macos' in os.args {
 			live_path := os.join_path(root, 'appkit.txt')

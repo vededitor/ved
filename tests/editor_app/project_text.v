@@ -1,0 +1,81 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+
+import editorapp
+import editorplatform as platform
+import editorui
+import os
+
+fn find_project_text(mut editor editorui.Editor, query string) {
+	send(mut editor, `f`, platform.mod_control | platform.mod_shift, ''.to_owned())
+	assert editor.prompt == .project_search
+	send(mut editor, 0, 0, query)
+	idle := platform.Event{ kind: .none }
+	for _ in 0 .. 10 {
+		editor.handle_event(&idle) or { panic(err) }
+	}
+}
+
+fn check_project_text_search(root &string) ! {
+	project := os.join_path(*root, 'text-search')
+	source := os.join_path(project, 'src')
+	os.mkdir_all(source)!
+	os.mkdir_all(os.join_path(project, '.git'))!
+	open_file := os.join_path(project, 'open.txt')
+	draft := os.join_path(project, 'draft.txt')
+	disk := os.join_path(source, 'text.txt')
+	outside := os.join_path(*root, 'outside.txt')
+	stale := os.join_path(project, 'stale.txt')
+	os.write_file(open_file, 'old café')!
+	os.write_file(disk, '\xef\xbb\xbffirst\r\nπ café café\r\n')!
+	os.write_file(outside, 'outside café')!
+	os.write_file(os.join_path(project, '.git', 'metadata'), 'ignored café')!
+	os.write_file(os.join_path(project, 'data.bin'), 'binary\x00café')!
+	os.write_file(stale, 'unique stale phrase')!
+	os.symlink(outside, os.join_path(project, 'outside-link.txt'))!
+	os.symlink(disk, os.join_path(project, 'inside-link.txt'))!
+
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 400)!, 760, 400)!
+	editor.open_path(project.clone())!
+	editor.open_path(open_file.clone())!
+	send(mut editor, `a`, platform.mod_control, ''.to_owned())
+	send(mut editor, 0, 0, 'unsaved café'.to_owned())
+	editor.open_path(draft.clone())!
+	send(mut editor, 0, 0, 'draft café'.to_owned())
+	editor.open_path(outside.clone())!
+
+	find_project_text(mut editor, 'café'.to_owned())
+	editor.frame()!
+	send(mut editor, platform.key_enter, 0, ''.to_owned())
+	assert editor.document().text() == 'unsaved café'
+	assert editor.document().selected_text() == 'café'
+	assert editor.document().is_dirty()
+
+	find_project_text(mut editor, 'café'.to_owned())
+	send(mut editor, platform.key_down, 0, ''.to_owned())
+	send(mut editor, platform.key_enter, 0, ''.to_owned())
+	assert editor.document().path == draft
+	assert editor.document().selected_text() == 'café'
+
+	find_project_text(mut editor, 'café'.to_owned())
+	send(mut editor, platform.key_page_down, 0, ''.to_owned())
+	send(mut editor, platform.key_page_down, 0, ''.to_owned())
+	send(mut editor, platform.key_enter, 0, ''.to_owned())
+	assert editor.prompt == .none, editor.status
+	assert editor.document().path == os.real_path(disk)
+	assert editor.document().line_ending_label() == 'CRLF'
+	assert editor.document().selected_text() == 'café'
+	assert editor.document().position(editor.document().anchor) == editorapp.Position{ row: 1, column: 7 }
+
+	find_project_text(mut editor, 'unique stale phrase'.to_owned())
+	os.write_file(stale, 'changed on disk')!
+	send(mut editor, platform.key_enter, 0, ''.to_owned())
+	assert editor.prompt == .project_search
+	assert editor.status.contains('match changed')
+	assert editor.document().path == os.real_path(disk)
+	send(mut editor, platform.key_escape, 0, ''.to_owned())
+	assert editor.document().selected_text() == 'café'
+	assert os.read_file(open_file)! == 'old café'
+	assert !os.exists(draft)
+	println('editor integration: project text search, unsaved buffers, Unicode positions, and stale matches passed')
+}

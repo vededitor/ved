@@ -1,0 +1,191 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module editorui
+
+import editorapp
+import editorplatform
+import os
+import time
+
+const project_search_limit = 100
+const project_search_row_height = 42
+
+struct ProjectTextSearch implements Owned {
+mut:
+	files     editorapp.ProjectFiles
+	matches   []editorapp.ProjectTextMatch
+	seen      map[string]bool
+	next_tab  int
+	next_file int
+	selected  int
+}
+
+fn (mut editor Editor) begin_project_search() {
+	root := editor.local_search_root()
+	if root.len == 0 || !os.is_dir(root) {
+		editor.report('Open a folder to search its files.')
+		return
+	}
+	files := editorapp.project_files(root) or {
+		editor.report(err.msg())
+		return
+	}
+	editor.project_search = ProjectTextSearch{ files: files }
+	selected := editor.document().selected_text()
+	initial := if selected.contains('\n') { ''.to_owned() } else { selected.clone() }
+	editor.begin_prompt(.project_search, initial)
+	editor.status = ''
+}
+
+fn (mut editor Editor) reset_project_search() {
+	editor.project_search.matches = []editorapp.ProjectTextMatch{}
+	editor.project_search.seen = map[string]bool{}
+	editor.project_search.next_tab = 0
+	editor.project_search.next_file = 0
+	editor.project_search.selected = 0
+	editor.status = ''
+}
+
+fn (editor &Editor) project_search_pending() bool {
+	return editor.prompt == .project_search && editor.prompt_text.len > 0
+		&& editor.project_search.matches.len < project_search_limit
+		&& (editor.project_search.next_tab < editor.tabs.len || editor.project_search.files.scanning()
+		|| editor.project_search.next_file < editor.project_search.files.len())
+}
+
+fn (mut editor Editor) advance_project_search() {
+	if !editor.project_search_pending() { return }
+	before := editor.project_search.matches.len
+	query := editor.prompt_text.clone()
+	defer { drop_owned(query) }
+	deadline := time.sys_mono_now() + 8_000_000
+	for _ in 0 .. 32 {
+		if !editor.project_search_pending() || !editor.search_next_project_candidate(&query) { break }
+		if time.sys_mono_now() >= deadline { break }
+	}
+	if editor.project_search.matches.len != before || !editor.project_search_pending() {
+		editor.needs_redraw = true
+	}
+}
+
+fn (mut editor Editor) search_next_project_candidate(query &string) bool {
+	// Search open buffers first so modified and newly named files participate.
+	// The canonical project-relative identity prevents duplicate disk results.
+	if editor.project_search.next_tab < editor.tabs.len {
+		index := editor.project_search.next_tab
+		editor.project_search.next_tab++
+		relative := editor.project_search_relative(&editor.tabs[index].document.path) or { return true }
+		defer { drop_owned(relative) }
+		editor.project_search.seen[relative.clone()] = true
+		editor.tabs[index].document.search_project_buffer(&relative, query, project_search_limit,
+			mut editor.project_search.matches)
+		return true
+	}
+	if editor.project_search.next_file >= editor.project_search.files.len() {
+		editor.project_search.files.scan(64)
+		if editor.project_search.next_file >= editor.project_search.files.len() { return false }
+	}
+	index := editor.project_search.next_file
+	editor.project_search.next_file++
+	indexed := editor.project_search.files.relative_path(index)
+	defer { drop_owned(indexed) }
+	path := os.join_path(editor.project_search.files.root, indexed)
+	defer { drop_owned(path) }
+	target := os.real_path(path)
+	defer { drop_owned(target) }
+	relative := editor.project_search_relative(&target) or { return true }
+	defer { drop_owned(relative) }
+	if relative in editor.project_search.seen { return true }
+	editor.project_search.seen[relative.clone()] = true
+	editorapp.search_project_file(&target, &relative, query, project_search_limit, mut editor.project_search.matches)
+	return true
+}
+
+fn (editor &Editor) project_search_relative(path &string) ?string {
+	root := &editor.project_search.files.root
+	if path.len <= root.len || !path.starts_with(*root) { return none }
+	if root.ends_with(os.path_separator) { return (*path)[root.len..] }
+	if (*path)[root.len] != os.path_separator[0] || path.len == root.len + 1 { return none }
+	return (*path)[root.len + 1..]
+}
+
+fn (mut editor Editor) move_project_match(rows int) {
+	if editor.project_search.matches.len == 0 { return }
+	editor.project_search.selected = imax(0, imin(editor.project_search.matches.len - 1,
+		editor.project_search.selected + rows))
+	editor.needs_redraw = true
+}
+
+fn (mut editor Editor) click_project_match(x f64, y f64) {
+	layout := editor.picker_layout(editor.project_search.selected, project_search_row_height)
+	index := layout.row_at(x, y) or { return }
+	if index < editor.project_search.matches.len {
+		editor.project_search.selected = index
+		editor.open_project_match()
+	}
+}
+
+fn (mut editor Editor) open_project_match() {
+	if editor.project_search.matches.len == 0 { return }
+	result := editor.project_search.matches[editor.project_search.selected].clone()
+	path := os.join_path(editor.project_search.files.root, result.path)
+	target := editorapp.document_path(&path) or {
+		editor.report(err.msg())
+		return
+	}
+	query := editor.prompt_text.clone()
+	if index := editor.tab_for_path(&target) {
+		if !editor.tabs[index].document.project_match_is_current(&result, &query) {
+			editor.report('This match changed. Edit the query to search again.')
+			return
+		}
+		editor.activate_tab(index)
+	} else {
+		document := editorapp.open_document(target) or {
+			editor.report(err.msg())
+			return
+		}
+		if !document.project_match_is_current(&result, &query) {
+			drop_owned(document)
+			editor.report('This match changed. Edit the query to search again.')
+			return
+		}
+		editor.add_tab(document)
+	}
+	editor.dismiss_prompt()
+	editor.status = ''
+	editor.go_to_location(result.location)
+	active := editor.active_tab
+	editor.tabs[active].document.select_range(result.range.start, result.range.end)
+	editor.tabs[active].search_query = query
+}
+
+fn (mut editor Editor) draw_project_search() ! {
+	layout := editor.picker_layout(editor.project_search.selected, project_search_row_height)
+	title := 'Find in Project'
+	editor.draw_picker_header(layout, &title)!
+	end := imin(editor.project_search.matches.len, layout.first + layout.rows)
+	for index in layout.first .. end {
+		result := &editor.project_search.matches[index]
+		y := layout.top + picker_rows_top + (index - layout.first) * layout.row_height
+		if index == editor.project_search.selected {
+			editor.window.fill_rect(editorplatform.Rect{ x: layout.left + 12, y: y, width: layout.width - 24, height: layout.row_height }, selection)!
+		}
+		path := '${result.path}:${result.location.line}:${result.location.column}'
+		editor.window.draw_text(&path, layout.left + 20, y + 2, 12, muted)!
+		editor.window.draw_text(&result.excerpt, layout.left + 20, y + 19, 13, foreground)!
+	}
+	editor.window.pop_clip()!
+	count := editor.project_search.matches.len
+	hint := if editor.prompt_text.len == 0 {
+		'Type text to search'
+	} else if editor.project_search_pending() {
+		'Searching…'
+	} else if count == 0 {
+		'No matches'
+	} else if count >= project_search_limit {
+		'First ${project_search_limit} matches     ↑ ↓  Select     Enter  Open'
+	} else {
+		'${count} found     ↑ ↓  Select     Enter  Open     Esc  Close'
+	}
+	editor.window.draw_text(&hint, layout.left + 20, layout.top + layout.height - 23, 12, muted)!
+}

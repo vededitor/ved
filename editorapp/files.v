@@ -40,6 +40,8 @@ fn check_path(path &string) ! {
 	}
 }
 
+const utf8_bom = '\xef\xbb\xbf'
+
 // Use a resolved path as the identity of an open file or proposed destination.
 pub fn document_path(path &string) !string {
 	check_path(path)!
@@ -64,8 +66,8 @@ pub fn open_document(path string) !Document {
 		return error('Only regular local files can be opened as text.')
 	}
 	bytes := os.read_file(absolute) or { return error('Cannot read ${absolute}: ${err.msg()}') }
-	has_bom := bytes.starts_with('\xef\xbb\xbf')
-	contents := if has_bom { bytes[3..].clone() } else { bytes.clone() }
+	has_bom := bytes.starts_with(utf8_bom)
+	contents := if has_bom { bytes[utf8_bom.len..].clone() } else { bytes.clone() }
 	mut document := new_document(contents)!
 	// Follow a symlink while opening and retain its resolved target. A later
 	// atomic save then replaces the target file, never the user's link itself.
@@ -100,7 +102,7 @@ pub fn (mut d Document) save_as(path string) ! {
 		}
 	}
 	text := d.buffer.snapshot_value.text_with_line_endings()
-	bytes := if d.has_bom { '\xef\xbb\xbf' + text } else { text.clone() }
+	bytes := if d.has_bom { utf8_bom + text } else { text.clone() }
 	atomic_replace(&target, &bytes)!
 	// Updating the saved baseline is the final step, after write, sync, close,
 	// replacement and directory sync. Every error leaves path/history/baseline

@@ -89,6 +89,10 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 				return
 			}
 			102 {
+				if shift {
+					editor.begin_project_search()
+					return
+				}
 				selected_text := editor.tabs[active].document.selected_text()
 				initial := if selected_text.len > 0 && !selected_text.contains('\n') {
 					selected_text.clone()

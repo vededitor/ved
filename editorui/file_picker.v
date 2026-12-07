@@ -20,14 +20,18 @@ mut:
 	moved    bool
 }
 
-fn (mut editor Editor) begin_file_picker() {
-	root := if editor.project.tree.root.len > 0 {
+fn (editor &Editor) local_search_root() string {
+	return if editor.project.tree.root.len > 0 {
 		editor.project.tree.root.clone()
 	} else if editor.tabs[editor.active_tab].document.path.len > 0 {
 		os.dir(editor.tabs[editor.active_tab].document.path)
 	} else {
 		''.to_owned()
 	}
+}
+
+fn (mut editor Editor) begin_file_picker() {
+	root := editor.local_search_root()
 	if root.len == 0 || !os.is_dir(root) {
 		editor.begin_prompt(.open, ''.to_owned())
 		return
@@ -43,7 +47,6 @@ fn (mut editor Editor) begin_file_picker() {
 }
 
 fn (mut editor Editor) reset_file_matches() {
-	if editor.prompt != .file_picker { return }
 	editor.file_picker.matches = []editorapp.FileMatch{}
 	editor.file_picker.matched = 0
 	editor.file_picker.selected = 0
@@ -120,54 +123,67 @@ fn (mut editor Editor) open_file_match() {
 	editor.needs_redraw = true
 }
 
-struct FilePickerLayout implements Copy {
+struct PickerLayout implements Copy {
 	left      f64
 	top       f64
 	width     f64
 	height    f64
 	rows      int
 	first     int
+	row_height int
 }
 
-fn (editor &Editor) file_picker_layout() FilePickerLayout {
+fn (editor &Editor) picker_layout(selected int, row_height int) PickerLayout {
 	width := fmin(680, fmax(64, editor.width - 32))
-	rows := imin(9, imax(1, (editor.height - 166) / picker_row_height))
-	height := picker_rows_top + rows * picker_row_height + 30
-	first := imax(0, editor.file_picker.selected - rows + 1)
-	return FilePickerLayout{
+	rows := imin(9, imax(1, (editor.height - 166) / row_height))
+	height := picker_rows_top + rows * row_height + 30
+	return PickerLayout{
 		left: (editor.width - width) / 2
 		top: fmax(8, fmin(editor.height * 0.16, editor.height - height - 30))
 		width: width
 		height: height
 		rows: rows
-		first: first
+		first: imax(0, selected - rows + 1)
+		row_height: row_height
 	}
 }
 
-fn (mut editor Editor) click_file_picker(x f64, y f64) {
-	layout := editor.file_picker_layout()
+fn (layout PickerLayout) row_at(x f64, y f64) ?int {
 	local_y := y - layout.top - picker_rows_top
-	if x < layout.left || x >= layout.left + layout.width || local_y < 0 { return }
-	row := int(local_y) / picker_row_height
-	index := layout.first + row
-	if row < layout.rows && index < editor.file_picker.matches.len {
+	if x < layout.left || x >= layout.left + layout.width || local_y < 0 { return none }
+	row := int(local_y) / layout.row_height
+	if row >= layout.rows { return none }
+	return layout.first + row
+}
+
+fn (mut editor Editor) click_file_picker(x f64, y f64) {
+	layout := editor.picker_layout(editor.file_picker.selected, picker_row_height)
+	index := layout.row_at(x, y) or { return }
+	if index < editor.file_picker.matches.len {
 		editor.file_picker.selected = index
 		editor.file_picker.moved = true
 		editor.open_file_match()
 	}
 }
 
-fn (mut editor Editor) draw_file_picker() ! {
-	layout := editor.file_picker_layout()
+fn (mut editor Editor) draw_picker_header(layout PickerLayout, title &string) ! {
 	left := layout.left
 	top := layout.top
 	width := layout.width
 	editor.window.fill_rect(editorplatform.Rect{ x: left - 1, y: top - 1, width: width + 2, height: layout.height + 2 }, accent)!
 	editor.window.fill_rect(editorplatform.Rect{ x: left, y: top, width: width, height: layout.height }, panel)!
-	title := 'Find File'
-	editor.window.draw_text(&title, left + 20, top + 16, 17, foreground)!
+	editor.window.draw_text(title, left + 20, top + 16, 17, foreground)!
 	editor.draw_prompt_field(left, top, width)!
-	editor.window.push_clip(editorplatform.Rect{ x: left + 12, y: top + picker_rows_top, width: width - 24, height: layout.rows * picker_row_height })!
+	editor.window.push_clip(editorplatform.Rect{ x: left + 12, y: top + picker_rows_top, width: width - 24, height: layout.rows * layout.row_height })!
+}
+
+fn (mut editor Editor) draw_file_picker() ! {
+	layout := editor.picker_layout(editor.file_picker.selected, picker_row_height)
+	left := layout.left
+	top := layout.top
+	width := layout.width
+	title := 'Find File'
+	editor.draw_picker_header(layout, &title)!
 	end := imin(editor.file_picker.matches.len, layout.first + layout.rows)
 	for index in layout.first .. end {
 		y := top + picker_rows_top + (index - layout.first) * picker_row_height

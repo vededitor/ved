@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Concrete local-document operations for the search controller's native
-// searchable-item boundary. Regex, project-wide search and remote items retain
-// their existing explicit adapters; this host implements literal UTF-8 search.
+// searchable-item boundary.
 module editorapp
 
 import textbuffer as tb
@@ -10,15 +9,17 @@ fn literal_matches(text &string, query &string) []SelectionRange {
 	mut matches := []SelectionRange{}
 	if query.len == 0 || query.len > text.len { return matches }
 	mut offset := 0
-	for offset + query.len <= text.len {
-		if (*text)[offset..offset + query.len] == *query {
-			matches << SelectionRange{ start: offset, end: offset + query.len }
-			offset += query.len
-		} else {
-			offset = next_scalar(text, offset)
-		}
+	for {
+		found := next_literal_match(text, query, offset) or { break }
+		matches << found
+		offset = found.end
 	}
 	return matches
+}
+
+fn next_literal_match(text &string, query &string, offset int) ?SelectionRange {
+	start := text.index_after(*query, offset) or { return none }
+	return SelectionRange{ start: start, end: start + query.len }
 }
 
 pub fn (d &Document) matches(query &string) []SelectionRange {

@@ -11,6 +11,32 @@ fn document_test_directory() string {
 	return path
 }
 
+fn test_project_text_skips_binary_invalid_and_oversized_files() {
+	directory := document_test_directory()
+	defer { os.rmdir_all(directory) or {} }
+	path := os.join_path(directory, 'search.txt')
+	label := 'search.txt'
+	query := 'needle'
+	mut matches := []ProjectTextMatch{}
+	for text in ['needle\x00', 'needle\xff'] {
+		os.write_file(path, text) or { panic(err) }
+		search_project_file(&path, &label, &query, 10, mut matches)
+		assert matches.len == 0
+	}
+	mut oversized := os.create(path) or { panic(err) }
+	oversized.seek(project_text_max_bytes, .start) or { panic(err) }
+	oversized.write_string('needle') or { panic(err) }
+	oversized.flush()
+	assert os.file_size(path) > project_text_max_bytes
+	assert project_text_length(&oversized, &path) == none
+	oversized.close()
+	os.write_file(path, 'first\r\n🙂 needle') or { panic(err) }
+	search_project_file(&path, &label, &query, 10, mut matches)
+	assert matches.len == 1
+	assert matches[0].location == FileLocation{ line: 2, column: 3 }
+	assert matches[0].excerpt == '🙂 needle'
+}
+
 fn test_resolve_positioned_paths_prefers_existing_colon_names() {
 	$if windows {
 		return

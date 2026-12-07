@@ -1,0 +1,121 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module editorapp
+
+import os
+
+$if !windows {
+	#include <sys/stat.h>
+	fn C.fstat(fd int, metadata &C.stat) int
+}
+
+const project_text_max_bytes = 4 * 1024 * 1024
+
+pub struct ProjectTextMatch implements IClone {
+pub:
+	path     string
+	excerpt  string
+	location FileLocation
+	range    SelectionRange
+}
+
+// Check the opened descriptor so a file replaced during the search cannot
+// turn a bounded read into a blocking read from a FIFO or a device.
+fn project_text_length(file &os.File, path &string) ?int {
+	$if windows {
+		metadata := os.stat(*path) or { return none }
+		if metadata.get_filetype() != .regular || metadata.size > project_text_max_bytes { return none }
+		return int(metadata.size)
+	} $else {
+		mut metadata := C.stat{}
+		if C.fstat(file.fd, &metadata) != 0 || (metadata.st_mode & C.S_IFMT) != C.S_IFREG
+			|| metadata.st_size <= 0 || metadata.st_size > project_text_max_bytes {
+			return none
+		}
+		return int(metadata.st_size)
+	}
+}
+
+pub fn search_project_file(path &string, relative &string, query &string, limit int, mut results []ProjectTextMatch) {
+	mut file := os.open_file(*path, 'rnbc') or { return }
+	defer { file.close() }
+	length := project_text_length(&file, path) or { return }
+	if length == 0 { return }
+	mut bytes := []u8{len: length + 1}
+	defer { drop_owned(bytes) }
+	read := file.read(mut bytes) or { return }
+	if read != length { return }
+	// The extra zero byte terminates this view. It borrows bytes until search
+	// has copied any excerpts, and includes embedded NULs in validation.
+	raw := unsafe { tos(&u8(bytes.data), read) }
+	start := if raw.starts_with(utf8_bom) { utf8_bom.len } else { 0 }
+	text := &raw[start..]
+	validate_document_text(text) or { return }
+	append_project_matches(text, relative, query, limit, mut results)
+}
+
+pub fn (d &Document) search_project_buffer(relative &string, query &string, limit int, mut results []ProjectTextMatch) {
+	append_project_matches(&d.buffer.snapshot_value.visible_text, relative, query, limit, mut results)
+}
+
+pub fn (d &Document) project_match_is_current(result &ProjectTextMatch, query &string) bool {
+	span := result.range
+	if span.start < 0 || span.end <= span.start || span.end > d.len()
+		|| d.buffer.snapshot_value.visible_text[span.start..span.end] != *query {
+		return false
+	}
+	position := d.position(span.start)
+	return u64(position.row) + 1 == u64(result.location.line)
+		&& u64(position.column) + 1 == u64(result.location.column)
+}
+
+fn append_project_matches(text &string, path &string, query &string, limit int, mut results []ProjectTextMatch) {
+	if query.len == 0 || query.contains('\n') || query.contains('\r') { return }
+	mut offset := 0
+	mut line_start := 0
+	mut line_end := project_line_end(text, 0)
+	mut removed_crs := 0
+	mut line := u32(1)
+	mut column := u32(1)
+	mut column_at := 0
+	for results.len < limit {
+		found := next_literal_match(text, query, offset) or { break }
+		for found.start >= line_end && line_end < text.len {
+			line_start = line_end + 1
+			if (*text)[line_end] == `\r` && line_start < text.len && (*text)[line_start] == `\n` {
+				line_start++
+				removed_crs++
+			}
+			line_end = project_line_end(text, line_start)
+			line++
+			column = 1
+			column_at = line_start
+		}
+		for column_at < found.start {
+			column_at = next_scalar(text, column_at)
+			column++
+		}
+		results << ProjectTextMatch{
+			path: path.clone()
+			excerpt: project_match_excerpt(text, line_start, line_end, found.start)
+			location: FileLocation{ line: line, column: column }
+			range: SelectionRange{ start: found.start - removed_crs, end: found.end - removed_crs }
+		}
+		offset = found.end
+	}
+}
+
+fn project_line_end(text &string, start int) int {
+	for offset in start .. text.len {
+		byte := (*text)[offset]
+		if byte == `\n` || byte == `\r` { return offset }
+	}
+	return text.len
+}
+
+fn project_match_excerpt(text &string, start int, end int, offset int) string {
+	left := floor_boundary(text, imax(start, offset - 64))
+	right := floor_boundary(text, imin(end, offset + 160))
+	prefix := if left > start { '…' } else { '' }
+	suffix := if right < end { '…' } else { '' }
+	return prefix + (*text)[left..right].replace('\t', ' ') + suffix
+}

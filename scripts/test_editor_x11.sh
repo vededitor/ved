@@ -72,6 +72,15 @@ xdotool key --clearmodifiers Return
 wait_for_tab nested.txt
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
+xdotool key --clearmodifiers ctrl+shift+f
+xdotool type --clearmodifiers --delay 15 'nested file'
+xdotool key --clearmodifiers Return
+wait_for_tab nested.txt
+xdotool key --clearmodifiers ctrl+c
+clipboard="$(timeout 5s xclip -selection clipboard -out)"
+[[ "$clipboard" == 'nested file' ]]
+xdotool key --clearmodifiers ctrl+w
+wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+Tab
 wait_for_tab roundtrip.txt
 xdotool key --clearmodifiers shift+Right ctrl+c
@@ -158,4 +167,4 @@ done
 if kill -0 "$editor_pid" 2>/dev/null; then printf 'Editor failed to close.\n' >&2; exit 1; fi
 wait "$editor_pid"
 editor_pid=""
-printf 'X11 application: browsing, fuzzy search, tabs, positioned open, line navigation, indentation, clipboard, save, undo, resize and close passed\n'
+printf 'X11 application: browsing, file and project text search, tabs, positioned open, line navigation, indentation, clipboard, save, undo, resize and close passed\n'
