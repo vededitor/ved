@@ -5,9 +5,9 @@ pub fn (context &VisualTestAppContext) simulate_keystrokes(window WindowHandle, 
 	context.app.enter_read()
 	core := context.app.core.get()
 	mut os := ''
-	rlock core.state {
-		os = core.state.api.platform_os(&core.state)
-	}
+
+	os = core.state.api.platform_os(&core.state)
+
 	context.app.leave_read()
 	for text in split_keystroke_sequence(keystrokes) {
 		keystroke := context.api.app.parse_keystroke(&text, &os) or { panic('Invalid keystroke: ${text}') }
@@ -38,12 +38,13 @@ pub fn (context &VisualTestAppContext) dispatch_keystroke(handle WindowHandle, k
 	context.app.enter_write()
 	defer { context.app.leave_write() }
 	core := context.app.core.get()
-	lock core.state {
-		api := core.state.api
-		mut window := api.begin_window(mut core.state, handle) or { return }
-		api.dispatch_keystroke(mut window, keystroke, mut core.state)
-		api.end_window(mut core.state, window)
-	}
+
+	mut state := unsafe { &core.state }
+
+	api := state.api
+	mut window := api.begin_window(mut state, handle) or { return }
+	api.dispatch_keystroke(mut window, keystroke, mut state)
+	api.end_window(mut state, window)
 }
 
 pub fn (context &VisualTestAppContext) simulate_input(window WindowHandle, input &string) {
@@ -74,13 +75,15 @@ pub fn (context &VisualTestAppContext) simulate_click(window WindowHandle, posit
 pub fn (context &VisualTestAppContext) simulate_event(handle WindowHandle, event MouseEvent) {
 	context.app.enter_write()
 	core := context.app.core.get()
-	lock core.state {
-		api := core.state.api
-		if mut window := api.begin_window(mut core.state, handle) {
-			api.dispatch_event(mut window, event, mut core.state)
-			api.end_window(mut core.state, window)
-		}
+
+	mut state := unsafe { &core.state }
+
+	api := state.api
+	if mut window := api.begin_window(mut state, handle) {
+		api.dispatch_event(mut window, event, mut state)
+		api.end_window(mut state, window)
 	}
+
 	context.app.leave_write()
 	context.run_until_parked()
 }
@@ -88,13 +91,15 @@ pub fn (context &VisualTestAppContext) simulate_event(handle WindowHandle, event
 pub fn (context &VisualTestAppContext) dispatch_action(handle WindowHandle, action Action) {
 	context.app.enter_write()
 	core := context.app.core.get()
-	lock core.state {
-		api := core.state.api
-		if mut window := api.begin_window(mut core.state, handle) {
-			api.dispatch_action(mut window, action.clone(), mut core.state)
-			api.end_window(mut core.state, window)
-		}
+
+	mut state := unsafe { &core.state }
+
+	api := state.api
+	if mut window := api.begin_window(mut state, handle) {
+		api.dispatch_action(mut window, action.clone(), mut state)
+		api.end_window(mut state, window)
 	}
+
 	context.app.leave_write()
 	context.run_until_parked()
 }

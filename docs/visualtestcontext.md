@@ -42,10 +42,14 @@ pending state releases its timer and owned captures.
 ## Ownership and borrowing
 
 Cloned contexts retain the same `AppCell` allocation through `sync.arc`; they do
-not clone mutable application state. The cell combines a read/write lock with a
-dynamic borrow count, rejecting overlapping mutable access before taking the
-lock. `defer` releases each borrow on both success and error paths. Text-system
-and payload accessors return named borrows tied to their owners.
+not clone mutable application state. The App is owned directly inside the Arc
+allocation. An atomic dynamic borrow count admits concurrent read borrows and
+rejects overlapping mutable access. A private interior-mutable reference is
+created only after the exclusive borrow succeeds; that reference never escapes
+the scoped operation. `defer` releases each borrow on both success and error
+paths. Text-system and payload accessors return named borrows tied to their
+owners. This representation also releases the enclosing state allocation when
+the final strong and weak owners are dropped.
 
 Builders, predicates, and executor futures own an explicit `Resource` capture.
 Once-only execution consumes the builder/future and releases its capture. Native
@@ -86,7 +90,9 @@ upstream compiler currently accepts an interface-erased reference to local
 storage. The compile-only reproducer is preserved under
 `visualtestcontext/compiler_limitations/interface_lifetime.v.txt`; it is never
 executed. Safe callers must acknowledge and satisfy that obligation before
-constructing a custom native payload. Source-local control flow uses safe V.
+constructing a custom native payload. The remaining private unsafe operations
+implement checked interior mutation and release uniquely owned temporary
+strings after their final use; they do not admit borrowed native captures.
 
 These adapters make the translated module compile and execute deterministic
 behavior tests on Linux. They do not claim to provide macOS compositor or Metal
@@ -114,3 +120,9 @@ The compiler is unmodified upstream V 0.5.3 at
 `-ownership -nocache -cc gcc -gc none -no-skip-unused`. The validator records
 fresh results and hashes all inputs. LeakSanitizer is disabled for runtime-level
 allocations; explicit native release assertions cover the retained owners.
+A separate `cleanup_test.v` gate uses `-d track_heap` to measure AppCell
+construction, shared updates, strong-owner release, and final weak-owner release.
+Every measured scope must allocate and return to zero tracked allocations, and
+the native payload must release exactly once. The same checks run under
+ASan/UBSan. This is focused evidence for the translated AppCell owner, not a
+claim that the surrounding native runtime has no allocations or leaks.

@@ -342,14 +342,13 @@ pub:
 pub fn (mut app App) drop() { app.native.drop() }
 
 struct AppCore implements Owned, Drop {
-	state     shared App
+mut:
+	state     App
 	borrowers arc.Atomic[int]
 }
 
 fn (mut core AppCore) drop() {
-	lock core.state {
-		core.state.drop()
-	}
+	core.state.drop()
 	core.borrowers.drop()
 }
 
@@ -396,9 +395,8 @@ pub fn (cell &AppCell) read[R](callback fn (&App) R) R {
 	cell.enter_read()
 	defer { cell.leave_read() }
 	core := cell.core.get()
-	rlock core.state {
-		return callback(&core.state)
-	}
+
+	return callback(&core.state)
 }
 
 pub fn (cell &AppCell) update[R](callback fn (mut App) R) R {
@@ -406,7 +404,8 @@ pub fn (cell &AppCell) update[R](callback fn (mut App) R) R {
 	cell.enter_write()
 	defer { cell.leave_write() }
 	core := cell.core.get()
-	lock core.state {
-		return callback(mut core.state)
-	}
+
+	mut state := unsafe { &core.state }
+
+	return callback(mut state)
 }

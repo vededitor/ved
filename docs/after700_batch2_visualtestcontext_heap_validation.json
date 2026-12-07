@@ -1,0 +1,119 @@
+{
+  "status": "passed",
+  "module": "visualtestcontext",
+  "compiler_revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+  "compiler_executable_sha256": "c680d20c86b198b3fc2129b5fe3d94d3a1423c217e363db09878e853928deffe",
+  "compiler_unmodified": true,
+  "execution_model": "fresh_execution",
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused",
+    "-keepc",
+    "-d",
+    "track_heap"
+  ],
+  "source_fingerprints": {
+    "visualtestcontext/access.v": "3db85c69b1b0c17457cccdab4229441421a9b0c7dd46ab1b5ca979f6cf93de82",
+    "visualtestcontext/behavior_test.v": "758f62424efa7449d56bd16650bfb79f35c682945e39704b9020349398a1b764",
+    "visualtestcontext/cleanup_test.v": "a74de1466f69d70443c2ea24061f63f024ee34f84d4b7d4bb1e3da0897bd8313",
+    "visualtestcontext/compiler_limitations/interface_lifetime.v.txt": "5164fdd46b866081ff93e112d15d19ae1055bb11bdccc490a614c0e2a1d74a58",
+    "visualtestcontext/context.v": "aa626dd0376b3a11872b7841e791579732675dda5f69cc25fa3ae06454cf0e8e",
+    "visualtestcontext/input.v": "3b25b7e5b32362dfbc273480d9990a1ed3afbc8f917be72a17ce8a1fbd0c44da",
+    "visualtestcontext/native.v": "0ee90a67e898ecf767195d3fa2a0cb6e3e5511eedc3bf6e586729cd930bd7935",
+    "visualtestcontext/ownership_checks/heap_checks.h": "2d0e8d15e771672d4c66e64d3f02e3f874319da9ce874e4dce11c52cfe720028",
+    "visualtestcontext/ownership_fixtures/future_move.v.txt": "39ecb639a1fc74e4cd5d3b01b141cda9e2d607ba16b1863b989664a8a17a321e",
+    "visualtestcontext/ownership_fixtures/payload_requires_unsafe.v.txt": "f198c323befefa9f8435f82fd2942d774aac299778fb5fe1d68e1b678a868507",
+    "visualtestcontext/ownership_fixtures/positive.v.txt": "49115335f3a78f70c9a029f7481e9771d278f05391848dc4e36f7a5727b4f1c0",
+    "visualtestcontext/ownership_fixtures/text_escape.v.txt": "5068471522193f23b64659c3b435cce6545a7755b855576ca8846281e6cfb54c",
+    "visualtestcontext/source_comments.v": "9700fa268b091c9306701cc2103a6ba3789e54c908e2322d9b2872303aae345e",
+    "visualtestcontext/types.v": "46456fea84a962b17d14dc0493fe8d7a431a328bff82f4926918638f2c2524a7",
+    "visualtestcontext/waits.v": "e86de97e0a3760ff961b985e46554c636a3ad41f6e3744b9a0e1a0e85151b716",
+    "docs/visualtestcontext_translation.json": "e8581c4b3a37a9eff475e10db3099cf456cddac81cbc92f59150a79eb085fee6",
+    "docs/visualtestcontext.md": "72a7387f6db913648092ec97df2b6035de228804bb7f187e612c84b433f80792"
+  },
+  "tests": [
+    {
+      "label": "normal_compile",
+      "command": [
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/toolchain/v/v3_ownership",
+        "-ownership",
+        "-nocache",
+        "-b",
+        "c",
+        "-cc",
+        "gcc",
+        "-gc",
+        "none",
+        "-no-parallel",
+        "-W",
+        "-no-skip-unused",
+        "-keepc",
+        "-d",
+        "track_heap",
+        "-o",
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/cleanup_validation/visualtestcontext/normal",
+        "/workspace/scratch/3f9fadb88f2d/zed-v/visualtestcontext/cleanup_test.v"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "label": "normal_run",
+      "command": [
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/cleanup_validation/visualtestcontext/normal"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "label": "sanitized_compile",
+      "command": [
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/toolchain/v/v3_ownership",
+        "-ownership",
+        "-nocache",
+        "-b",
+        "c",
+        "-cc",
+        "gcc",
+        "-gc",
+        "none",
+        "-no-parallel",
+        "-W",
+        "-no-skip-unused",
+        "-keepc",
+        "-d",
+        "track_heap",
+        "-cflags",
+        "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "-ldflags",
+        "-fsanitize=address,undefined",
+        "-o",
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/cleanup_validation/visualtestcontext/sanitized",
+        "/workspace/scratch/3f9fadb88f2d/zed-v/visualtestcontext/cleanup_test.v"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "label": "sanitized_run",
+      "command": [
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/cleanup_validation/visualtestcontext/sanitized"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    }
+  ],
+  "validation_script_sha256": "bc5fd2e6908bf0c5c39b5b30a7589490a4e1a965ed35146338e4d52e810d0647",
+  "heap_release_checks": "every measured scope performed allocations and returned to zero live tracked allocations",
+  "sanitizers": "ASan/UBSan passed; LSAN disabled, explicit per-scope release tracking enabled",
+  "elapsed_seconds": 19.138
+}

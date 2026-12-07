@@ -783,11 +783,12 @@
     }
   ],
   "ownership": {
-    "shared_app": "Arc to one synchronized App; scoped read/write borrow counter and checked closed callback results",
+    "shared_app": "Arc directly owns App and atomic scoped borrow counter; private interior mutation follows an exclusive borrow and closed callback results cannot return references; final strong/weak release frees all enclosing allocations",
     "native_handles": "Owned Arc Payload, explicit final Drop and named borrowed payload lifetime",
     "closures": "Owned Resource captures in once-only builders, predicates and futures",
     "waiting": "Explicit poll state retains context/entity/predicate while native timers are pending",
-    "native_boundary": "Unsafe custom payload construction certifies owned retained state; private raw function pointers and unsafe static dispatch/native adapter factories exclude hidden closure captures from the safe API."
+    "native_boundary": "Unsafe custom payload construction certifies owned retained state; private raw function pointers and unsafe static dispatch/native adapter factories exclude hidden closure captures from the safe API.",
+    "cleanup": "Explicit Drop for App/Resource/atomic owners; focused track_heap gate checks AppCell construction, clone/update/read, last strong drop, and final weak drop plus exactly-once native release"
   },
   "placeholders": [
     {

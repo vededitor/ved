@@ -22,6 +22,7 @@ pub fn new_context(platform Resource, api NativeApi) VisualTestAppContext {
 
 pub fn with_asset_source(platform Resource, assets Resource, api NativeApi) VisualTestAppContext {
 	seed_text := os.getenv_opt('SEED') or { '' }
+	defer { unsafe { seed_text.free() } }
 	return with_seed(platform, assets, api, parse_seed(&seed_text))
 }
 
@@ -69,10 +70,11 @@ pub fn (context &VisualTestAppContext) open_offscreen_window(size Size, builder 
 	defer { context.app.leave_write() }
 	core := context.app.core.get()
 	options := WindowOptions{ bounds: Bounds{ origin: Point{ x: -10000, y: -10000 }, size: size }, focus: false, show: true }
-	lock core.state {
-		api := core.state.api
-		return api.open_window(mut core.state, options, builder)
-	}
+
+	mut state := unsafe { &core.state }
+
+	api := state.api
+	return api.open_window(mut state, options, builder)
 }
 
 pub fn (context &VisualTestAppContext) open_offscreen_window_default(builder WindowBuilder) !WindowHandle {

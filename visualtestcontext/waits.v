@@ -49,11 +49,11 @@ pub fn (mut future WaitFor) poll() !bool {
 		cell.enter_read()
 		core := cell.core.get()
 		mut accepted := false
-		rlock core.state {
-			mut value := core.state.api.entity_value(&core.state, &future.entity)
-			accepted = future.predicate.dispatch.call(&future.predicate.capture, &value)
-			value.drop()
-		}
+
+		mut value := core.state.api.entity_value(&core.state, &future.entity)
+		accepted = future.predicate.dispatch.call(&future.predicate.capture, &value)
+		value.drop()
+
 		cell.leave_read()
 		if accepted {
 			future.done = true
