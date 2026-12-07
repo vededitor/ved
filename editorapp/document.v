@@ -77,6 +77,7 @@ pub fn (mut d Document) set_cursor(offset int, extend bool) {
 	d.cursor = d.clip_offset(offset)
 	if !extend { d.anchor = d.cursor }
 	d.preferred_column = -1
+	d.prune_bracket_pairs()
 }
 
 pub fn (mut d Document) select_range(start int, end int) {
@@ -84,6 +85,7 @@ pub fn (mut d Document) select_range(start int, end int) {
 	d.anchor = d.clip_offset(start)
 	d.cursor = d.clip_offset(end)
 	d.preferred_column = -1
+	d.prune_bracket_pairs()
 }
 
 pub fn (mut d Document) select_all() {

@@ -1,0 +1,64 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+
+import editorapp
+import editorplatform as platform
+import editorui
+
+fn send_bracket(mut editor editorui.Editor, text string) ! {
+	editor.handle_event(&platform.Event{ kind: .key_down, text: text, direct_text: true })!
+}
+
+fn check_bracket_keys() ! {
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	send_bracket(mut editor, '('.to_owned())!
+	assert editor.document().text() == '()' && editor.document().cursor == 1
+	send(mut editor, `z`, platform.mod_control, ''.to_owned())
+	assert editor.document().text() == ''
+	send(mut editor, `z`, platform.mod_control | platform.mod_shift, ''.to_owned())
+	assert editor.document().text() == '()' && editor.document().cursor == 1
+	send_bracket(mut editor, '['.to_owned())!
+	assert editor.document().text() == '([])' && editor.document().cursor == 2
+	send(mut editor, 0, 0, 'café'.to_owned())
+	send_bracket(mut editor, ']'.to_owned())!
+	assert editor.document().text() == '([café])' && editor.document().cursor == '([café]'.len
+	send_bracket(mut editor, ')'.to_owned())!
+	assert editor.document().text() == '([café])' && editor.document().cursor == editor.document().len()
+	send(mut editor, `z`, platform.mod_control, ''.to_owned())
+	assert editor.document().text() == '([])'
+
+	send(mut editor, `n`, platform.mod_control, ''.to_owned())
+	send_bracket(mut editor, '{'.to_owned())!
+	send(mut editor, platform.key_backspace, 0, ''.to_owned())
+	assert editor.document().text() == ''
+	send(mut editor, `z`, platform.mod_control, ''.to_owned())
+	assert editor.document().text() == '{}' && editor.document().cursor == 1
+	send(mut editor, platform.key_backspace, 0, ''.to_owned())
+	assert editor.document().text() == ''
+	// A later literal closer at the same byte offset belongs to a new edit.
+	send_bracket(mut editor, '('.to_owned())!
+	send(mut editor, platform.key_delete, 0, ''.to_owned())
+	send(mut editor, 0, 0, ')'.to_owned())
+	send(mut editor, platform.key_left, 0, ''.to_owned())
+	send_bracket(mut editor, ')'.to_owned())!
+	assert editor.document().text() == '())'
+
+	send(mut editor, `n`, platform.mod_control, ''.to_owned())
+	sample := 'café\n🙂'
+	send(mut editor, 0, 0, sample.clone())
+	send(mut editor, platform.key_home, platform.mod_control | platform.mod_shift, ''.to_owned())
+	assert editor.document().cursor == 0 && editor.document().anchor == sample.len
+	send_bracket(mut editor, '{'.to_owned())!
+	assert editor.document().text() == '{' + sample + '}'
+	assert editor.document().selected_text() == sample && editor.document().cursor == 1
+	send(mut editor, `z`, platform.mod_control, ''.to_owned())
+	assert editor.document().text() == sample
+	assert editor.document().cursor == 0 && editor.document().anchor == sample.len
+	send(mut editor, platform.key_home, platform.mod_control, ''.to_owned())
+	send_bracket(mut editor, '['.to_owned())!
+	assert editor.document().text() == '[' + sample
+	send(mut editor, platform.key_end, platform.mod_control, ''.to_owned())
+	send(mut editor, 0, 0, '('.to_owned())
+	assert editor.document().text() == '[' + sample + '('
+	println('editor integration: bracket typing, nesting, selection wrapping, literal input, and undo passed')
+}

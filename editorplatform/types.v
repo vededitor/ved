@@ -68,6 +68,8 @@ pub:
 	// True only when a clipboard read completed or failed. IME errors leave
 	// outstanding clipboard reads alone.
 	clipboard_reply bool
+	// The text matches a direct keystroke from the active keyboard layout.
+	direct_text bool
 }
 
 pub const mod_shift = u32(1)

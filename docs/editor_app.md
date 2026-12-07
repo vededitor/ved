@@ -91,6 +91,13 @@ Vertical movement and mouse hit testing use the same shaped text geometry as
 drawing. Double-click and drag selects whole words, punctuation runs, or
 whitespace runs. Triple-click and drag selects whole lines and their line breaks.
 
+Typing `(`, `[` or `{` at the end of a line or before whitespace or a separator
+inserts both brackets and places the caret between them. Type the closing
+bracket to move past the matching auto-inserted character. Backspace between
+two empty auto-inserted brackets removes the pair. If text is selected, typing
+an opening bracket wraps the selection and keeps it selected. Paste and input
+method commits insert their text literally.
+
 Use Ctrl+L to jump within the active document. Enter a line or a
 `line:column` pair. Lines and Unicode scalar columns start at 1. The editor
 clamps an oversized line number to the last line and an oversized column to
@@ -312,6 +319,11 @@ Delete Line and Join Lines passed document and application tests, live macOS
 AppKit and Linux arm64 X11 shortcut tests, ownership checks, and ASan/UBSan with
 unmodified upstream **V 0.5.3 304a4fd** at source revision
 `304a4fdadeaf1fa6b1d1e9f3494fa036ad1b6a39`.
+
+Bracket pairing passed application tests, live macOS AppKit and Linux arm64 X11
+input checks, ownership checks, and ASan/UBSan with unmodified upstream
+**V 0.5.3 fc6e64e** at source revision
+`fc6e64e1f95e14a64312574159e81b9a4837ccea`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

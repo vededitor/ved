@@ -195,7 +195,11 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		else {
 			// Native text input supplies committed UTF-8, including AltGr input.
 			if event.text.len > 0 && !event.text.bytes().any(it < 32 && it != 9 && it != 10 && it != 13) {
-				editor.tabs[active].document.insert(event.text.clone()) or { editor.report(err.msg()) }
+				if event.direct_text {
+					editor.tabs[active].document.type_text(event.text.clone()) or { editor.report(err.msg()) }
+				} else {
+					editor.tabs[active].document.insert(event.text.clone()) or { editor.report(err.msg()) }
+				}
 				editor.tabs[active].preferred_x = -1
 			}
 		}
@@ -251,6 +255,16 @@ fn (mut editor Editor) move_cluster(direction int, extend bool) ! {
 
 fn (mut editor Editor) delete_cluster(direction int) ! {
 	active := editor.active_tab
+	if direction < 0 {
+		deleted := editor.tabs[active].document.delete_empty_bracket_pair() or {
+			editor.report(err.msg())
+			return
+		}
+		if deleted {
+			editor.tabs[active].preferred_x = -1
+			return
+		}
+	}
 	if editor.tabs[active].document.has_selection() {
 		editor.tabs[active].document.insert(''.to_owned()) or { editor.report(err.msg()) }
 	} else {

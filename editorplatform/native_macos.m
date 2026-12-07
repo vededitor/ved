@@ -49,6 +49,7 @@ const char *zp_error(void *handle) {
 @property(nonatomic, copy) NSAttributedString *markedText;
 @property(nonatomic) NSRange markedSelection;
 @property(nonatomic) zp_event inputKey;
+@property(nonatomic) uint8_t inputCharacter;
 @end
 
 @implementation ZPHost
@@ -175,14 +176,20 @@ static uint64_t key_code(NSEvent *event) {
     }
     // AppKit resolves keyboard layouts and sends committed UTF-8 through
     // insertText, including text that spans several code points.
+    NSString *characters = event.characters;
+    if (!self.hasMarkedText && characters.length == 1 && [characters characterAtIndex:0] < 0x80) {
+        self.inputCharacter = [characters characterAtIndex:0];
+    }
     self.inputKey = key;
     [self interpretKeyEvents:@[event]];
     self.inputKey = (zp_event){0};
+    self.inputCharacter = 0;
 }
 
 - (void)insertText:(id)value replacementRange:(NSRange)replacementRange {
     NSString *text = [value isKindOfClass:NSAttributedString.class] ? [value string] : value;
     NSData *bytes = [text dataUsingEncoding:NSUTF8StringEncoding];
+    BOOL composed = self.hasMarkedText;
     [self unmarkText];
     if (!bytes || bytes.length > ZP_CLIP_LIMIT || (bytes.length && memchr(bytes.bytes, 0, bytes.length))) {
         [self.host queue:(zp_event){.kind = ZP_INPUT_ERROR}
@@ -193,7 +200,8 @@ static uint64_t key_code(NSEvent *event) {
     if (bytes.length) {
         // ASCII letters also identify the editor's single-key prompt choices.
         uint64_t key = bytes.length == 1 ? *(const uint8_t *)bytes.bytes : 0;
-        [self.host queue:(zp_event){.kind = ZP_KEY, .key = key} text:bytes];
+        [self.host queue:(zp_event){.kind = ZP_KEY, .key = key,
+            .direct_text = !composed && key != 0 && key == self.inputCharacter} text:bytes];
     }
 }
 

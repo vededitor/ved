@@ -72,6 +72,9 @@ is distinct from the per-window allocations and native objects.
 Pointer-down events carry AppKit's native click count. On X11, left clicks
 within 400 ms and five pixels are counted together up to triple-click.
 
+Text events distinguish direct single-character keystrokes from committed text
+without a matching key. The editor uses this information for bracket pairing.
+
 Text drawing uses a top-left origin and Pango's actual font metrics and shaping.
 `caret_x`, `hit_test` and `cluster_boundary` accept and return UTF-8 byte offsets.
 Pango's hit-test trailing count is converted from Unicode characters to bytes.

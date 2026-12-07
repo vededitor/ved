@@ -47,6 +47,21 @@ fn check_live_macos(path &string) {
 	assert C.zp_test_post_key(c'n', 45, 1) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().text() == ''
+	assert C.zp_test_post_key(c'(', 25, 2) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == '()' && editor.document().cursor == 1
+	assert C.zp_test_post_key(c'\x7f', 51, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == ''
+	assert C.zp_test_post_key(c'[', 33, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == '[]' && editor.document().cursor == 1
+	assert C.zp_test_post_key(c']', 30, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == '[]' && editor.document().cursor == 2
+	assert C.zp_test_post_key(c'z', 6, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == ''
 	assert C.zp_test_post_key(c'w', 13, 1) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.running && editor.document().text() == initial

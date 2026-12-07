@@ -19,7 +19,7 @@ typedef struct zp_event {
     double x, y;
     int width, height, button, click_count;
     double dx, dy;
-    int focused, clipboard_reply;
+    int focused, clipboard_reply, direct_text;
     char *text;
     size_t text_len;
 } zp_event;

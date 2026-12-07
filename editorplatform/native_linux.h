@@ -589,6 +589,8 @@ static int zp_key_event(zp_host*h,XKeyEvent*key,zp_event*out) {
  }else length=h->XLookupString(key,buffer,capacity-1,&symbol,NULL);
  if(length<0 || length>=capacity){if(buffer!=local)free(buffer);zp_fail(h,"Invalid native text input length");return -1;}
  if(length==1 && buffer[0]==0)length=0;
+ // XLookupBoth ties the text to a keysym. XLookupChars can be an IME commit.
+ out->direct_text=length==1 && symbol==(unsigned char)buffer[0] && (!h->ic || status==4);
  if(!symbol)symbol=h->XLookupKeysym(key,0);
  if(symbol==0xff8d)symbol=0xff0d;
  if(symbol==0xfe20)symbol=0xff09;

@@ -43,6 +43,7 @@ mut:
 	buffer            tb.Buffer
 	line_starts       []int
 	selection_history map[string]SelectionHistory
+	bracket_pairs     []AutoBracketPair
 	saved_text        string
 	disk_bytes        string
 	has_disk_snapshot bool
