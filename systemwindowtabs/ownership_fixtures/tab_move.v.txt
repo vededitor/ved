@@ -1,0 +1,8 @@
+module main
+import systemwindowtabs
+fn consume(tab systemwindowtabs.Tab) { assert tab.id == 1 }
+fn main() {
+ tab := systemwindowtabs.Tab{id: 1, title: 'owned'.to_owned()}
+ consume(tab)
+ println(tab.title) // expected: use of moved value
+}

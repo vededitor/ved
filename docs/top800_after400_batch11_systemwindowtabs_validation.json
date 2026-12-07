@@ -1,0 +1,118 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a941386",
+    "launcher_version": "V 0.5.3 a941386",
+    "revision": "a941386592e1b408545ec158177e374dc485da0e",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a941386",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "6d914cde777d1276c20058803aebf81badb8143c2c73c8679fce1ece102e837c",
+    "ownership_executable_sha256": "6d914cde777d1276c20058803aebf81badb8143c2c73c8679fce1ece102e837c"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch11.py": "b4e85768033d65a4d860189f59bcc9fc807c2b66ea6e44db6be40f62eaad9b91",
+    "scripts/audit_top800_after400_batch11.py": "0f8bf55d1de17beaabd4a2e917951ee7530756d749ab1295625c4930d851bdfb",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/systemwindowtabs_translation.json": "ec0dc88b67a56fbab6dd65b40f5b9220ece00fe22d750fceb2990b504770d550"
+  },
+  "source_audit": {
+    "rank": 645,
+    "module": "systemwindowtabs",
+    "source_path": "crates/platform_title_bar/src/system_window_tabs.rs",
+    "source_blob": "55936ef68218fa56b6a5e8c6f6741a685628df87",
+    "production_functions": 7,
+    "production_comment_tokens": 0,
+    "passed": true
+  },
+  "module": {
+    "rank": 645,
+    "module": "systemwindowtabs",
+    "source_path": "crates/platform_title_bar/src/system_window_tabs.rs",
+    "source_blob": "55936ef68218fa56b6a5e8c6f6741a685628df87",
+    "production_functions": 7,
+    "production_comment_tokens": 0,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "systemwindowtabs/behavior_test.v",
+        "behavior_groups": 3,
+        "compile": "passed",
+        "run": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "systemwindowtabs/ownership_fixtures/tab_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch11/systemwindowtabs/systemwindowtabs_tab_move.v:7:10: error: use of moved value: `tab.title`; move occurs because `tab.title` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "systemwindowtabs/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true
+      }
+    ],
+    "behavior_groups": 3
+  },
+  "fingerprints": {
+    "systemwindowtabs/behavior_test.v": "7fa612274926db78beea1a03171087440453208084a51a5d6ac14b6c9d7f4a18",
+    "systemwindowtabs/ownership_fixtures/ownership_positive.v.txt": "1f94b2ba9012c4f4ae0ded35fc8f71c9f44fe8a444b68c0a557f08c9b92f5232",
+    "systemwindowtabs/ownership_fixtures/tab_move.v.txt": "a8db117ed51f88d3864f24ee8c97d00547ca85a5a90cad3694d62b70fedbd753",
+    "systemwindowtabs/tabs.v": "c565d372049c82567174ee28b448657b84897dc485e6bb884a90835f5b3f9728"
+  }
+}

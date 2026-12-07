@@ -1,0 +1,13 @@
+module main
+import systemwindowtabs
+fn main() {
+ tab := systemwindowtabs.Tab{id: 1, title: 'owned'.to_owned()}
+ copy := tab.clone()
+ assert copy.title == tab.title
+ view := systemwindowtabs.new()
+ window := systemwindowtabs.WindowSnapshot{id: 1, title: tab.title.clone(), controller_visible: true}
+ first := view.render(&window, true, systemwindowtabs.ItemSettings{})
+ second := view.render(&window, true, systemwindowtabs.ItemSettings{})
+ assert first.tabs[0].title == second.tabs[0].title
+ assert tab.title == 'owned'
+}
