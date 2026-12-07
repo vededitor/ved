@@ -801,6 +801,40 @@ fn test_sort_whole_file_clamps_the_caret_without_adding_a_final_newline() {
 	assert terminated.text() == 'A\nzebra\n' && terminated.cursor == terminated.len()
 }
 
+fn test_sort_lines_by_length_counts_unicode_scalars_and_keeps_ties_in_order() {
+	original := '😀\nβeta\néA\nbB\nZ'
+	mut document := new_document(original.clone()) or { panic(err) }
+	document.set_cursor(document.offset_at(1, 3), false)
+	document.sort_lines_by_length() or { panic(err) }
+	assert document.text() == '😀\nZ\néA\nbB\nβeta'
+	assert document.position(document.cursor) == Position{ row: 1, column: 1 }
+	assert !document.has_selection()
+	revision := document.revision()
+	document.sort_lines_by_length() or { panic(err) }
+	assert document.revision() == revision
+	assert document.undo() && document.text() == original
+	assert document.position(document.cursor) == Position{ row: 1, column: 3 }
+}
+
+fn test_reverse_lines_preserves_the_selected_block_and_crlf() {
+	original := 'head\r\nalpha\r\nβ\r\n\r\nomega\r\ntail\r\n'
+	mut document := new_document(original.clone()) or { panic(err) }
+	anchor := document.line_start(5)
+	cursor := document.offset_at(1, 1)
+	document.select_range(anchor, cursor)
+	document.reverse_lines() or { panic(err) }
+	expected := 'head\r\nomega\r\n\r\nβ\r\nalpha\r\ntail\r\n'
+	assert document.buffer.snapshot_value.text_with_line_endings() == expected
+	assert document.selected_text() == 'omega\n\nβ\nalpha\n'
+	assert document.anchor == anchor && document.cursor == document.line_start(1)
+	assert document.undo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == original
+	assert document.anchor == anchor && document.cursor == cursor
+	assert document.redo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == expected
+	assert document.anchor == anchor && document.cursor == document.line_start(1)
+}
+
 fn test_remove_duplicate_lines_preserves_selection_order_and_crlf() {
 	original := 'head\r\néclair\r\n\r\néclair\r\nAlpha\r\nalpha\r\n\r\nAlpha\r\néclair\r\n'
 	mut document := new_document(original.clone()) or { panic(err) }

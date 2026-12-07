@@ -530,6 +530,16 @@ xdotool key --clearmodifiers ctrl+a ctrl+c
 wait_for_clipboard $'zulu    above\n  alpha beta  \nsecond\nalpha beta'
 xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
 wait_for_clipboard $'zulu  \n  above\n  alpha beta  \nsecond\nalpha beta'
+xdotool key --clearmodifiers ctrl+Home ctrl+i ctrl+i ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Reverse Lines'
+xdotool key --clearmodifiers Return ctrl+a ctrl+c
+wait_for_clipboard $'  above\nzulu  \n  alpha beta  \nsecond\nalpha beta'
+xdotool key --clearmodifiers ctrl+z ctrl+Home ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Sort Lines by Length'
+xdotool key --clearmodifiers Return ctrl+a ctrl+c
+wait_for_clipboard $'zulu  \nsecond\n  above\nalpha beta\n  alpha beta  '
+xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
+wait_for_clipboard $'zulu  \n  above\n  alpha beta  \nsecond\nalpha beta'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

@@ -59,6 +59,8 @@ const command_specs = [
 	CommandSpec{ .transpose_characters, 'Transpose Characters', '' },
 	CommandSpec{ .join_lines, 'Join Lines', 'Ctrl+J' },
 	CommandSpec{ .sort_lines, 'Sort Lines', '' },
+	CommandSpec{ .sort_lines_by_length, 'Sort Lines by Length', '' },
+	CommandSpec{ .reverse_lines, 'Reverse Lines', '' },
 	CommandSpec{ .remove_duplicate_lines, 'Remove Duplicate Lines', '' },
 	CommandSpec{ .trim_trailing_whitespace, 'Trim Trailing Whitespace', '' },
 	CommandSpec{ .jump_to_bracket, 'Jump to Matching Bracket', 'Ctrl+Shift+\\' },

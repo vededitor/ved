@@ -82,6 +82,8 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Swap neighboring characters | **Transpose Characters** in the Command Palette |
 | Join the current line with the next line, or join selected lines | Ctrl+J |
 | Sort lines | **Sort Lines** in the Command Palette |
+| Sort lines from shortest to longest | **Sort Lines by Length** in the Command Palette |
+| Reverse line order | **Reverse Lines** in the Command Palette |
 | Remove duplicate lines | **Remove Duplicate Lines** in the Command Palette |
 | Trim trailing spaces and tabs | **Trim Trailing Whitespace** in the Command Palette |
 | Toggle line comments | Ctrl+/ |
@@ -262,6 +264,12 @@ selected lines. With an empty selection, it sorts the whole file and keeps the
 caret on the same row and as close to its original column as possible. The
 command keeps duplicate and blank lines and preserves the file's line-ending
 style and final newline. Undo restores the previous order and selection.
+
+**Sort Lines by Length** orders lines by Unicode scalar count from shortest
+to longest and preserves the order of ties. **Reverse Lines** reverses the
+line order. Both commands use the selected lines or the whole file with no
+selection. They preserve CRLF and the final newline, keep an unselected caret
+on the same row when possible, and undo in one step.
 
 **Remove Duplicate Lines** keeps the first occurrence of each exact line in
 the selected lines or the whole file when there’s no selection. It keeps the
@@ -768,6 +776,12 @@ selection. The integration tests covered recovery from a failed clipboard write.
 The macOS AppKit suite, ownership checks, and ASan/UBSan passed
 with unmodified upstream **V 0.5.3 7a6ce4a** at source revision
 `7a6ce4a886d9128d27c03186012af43812ef3c0a`.
+
+Reverse Lines and Sort Lines by Length passed live Linux arm64 X11 Command
+Palette and undo checks. Document tests covered CRLF, Unicode scalar counts,
+equal-length lines, and caret placement. The macOS AppKit suite, ownership
+checks, and ASan/UBSan passed with unmodified upstream **V 0.5.3 0f0d16a** at
+source revision `0f0d16a8c9730bc2fea415a4a1e704725ee0a69d`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

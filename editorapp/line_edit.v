@@ -9,6 +9,17 @@ struct LineRows implements Copy {
 	last  int
 }
 
+enum LineOrder {
+	alphabetical
+	by_length
+	reversed
+}
+
+struct LineLength implements Copy {
+	index  int
+	length int
+}
+
 // A selection ending at column zero leaves that final line untouched.
 fn (d &Document) selected_rows() LineRows {
 	range := d.selection_range()
@@ -134,6 +145,18 @@ pub fn (mut d Document) trim_trailing_whitespace() ! {
 }
 
 pub fn (mut d Document) sort_lines() ! {
+	d.reorder_lines(.alphabetical)!
+}
+
+pub fn (mut d Document) sort_lines_by_length() ! {
+	d.reorder_lines(.by_length)!
+}
+
+pub fn (mut d Document) reverse_lines() ! {
+	d.reorder_lines(.reversed)!
+}
+
+fn (mut d Document) reorder_lines(order LineOrder) ! {
 	if d.read_only { return error('The document is read-only.') }
 	rows := d.selected_or_all_rows()
 	if rows.first >= rows.last { return }
@@ -142,13 +165,33 @@ pub fn (mut d Document) sort_lines() ! {
 	original := d.text_range(start, end)
 	defer { drop_owned(original) }
 	mut lines := original.split('\n')
+	match order {
+		.alphabetical { lines.sort() }
+		.by_length { lines = lines_sorted_by_length(lines) }
+		.reversed { lines.reverse_in_place() }
+	}
 	defer { drop_owned(lines) }
-	lines.sort()
-	cursor := d.cursor_after_sort(rows, &lines)
+	cursor := d.cursor_after_reordering(rows, &lines)
 	d.replace_line_block(rows, lines.join('\n'), cursor)
 }
 
-fn (d &Document) cursor_after_sort(rows LineRows, lines &[]string) int {
+fn lines_sorted_by_length(lines []string) []string {
+	defer { drop_owned(lines) }
+	mut lengths := []LineLength{cap: lines.len}
+	defer { drop_owned(lengths) }
+	for index, line in lines {
+		lengths << LineLength{ index: index, length: line.len_utf8() }
+	}
+	lengths.sort_with_compare(fn (a &LineLength, b &LineLength) int {
+		if a.length != b.length { return a.length - b.length }
+		return a.index - b.index
+	})
+	mut sorted := []string{cap: lines.len}
+	for entry in lengths { sorted << lines[entry.index].clone() }
+	return sorted
+}
+
+fn (d &Document) cursor_after_reordering(rows LineRows, lines &[]string) int {
 	if d.has_selection() { return d.cursor }
 	position := d.position(d.cursor)
 	if position.row > rows.last { return d.cursor }
