@@ -1,0 +1,135 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 e34fe25",
+    "launcher_version": "V 0.5.3 e34fe25",
+    "revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "e34fe25",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52",
+    "ownership_executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch10.py": "90d0375f1c58f751990c06719565c64802c3c9ab5df8333ed684a3e9a0cfb21b",
+    "scripts/audit_top800_after400_batch10.py": "f70da23e69801a8e82e7311c33b60da86446f0051f90e377b458f9d08dc7b03c",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/storedprompts_translation.json": "2222679dff940654a9dd8de3c7f1542297aa575177a22e3cb0904c80e0544fb7"
+  },
+  "source_audit": {
+    "rank": 628,
+    "module": "storedprompts",
+    "source_path": "crates/prompt_store/src/prompts.rs",
+    "source_blob": "77987ad22c755c0567c3c393c665125e0779fa45",
+    "production_functions": 11,
+    "production_comment_tokens": 41,
+    "passed": true
+  },
+  "module": {
+    "rank": 628,
+    "module": "storedprompts",
+    "source_path": "crates/prompt_store/src/prompts.rs",
+    "source_blob": "77987ad22c755c0567c3c393c665125e0779fa45",
+    "production_functions": 11,
+    "production_comment_tokens": 41,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "storedprompts/prompt_test.v",
+        "behavior_groups": 10,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "storedprompts/ownership_fixtures/escaping_skills.v.txt",
+        "line": 5,
+        "diagnostic": "build/top800_after400_batch10/storedprompts/storedprompts_escaping_skills.v:5:9: error: cannot return a reference to local storage `context`",
+        "passed": true
+      },
+      {
+        "fixture": "storedprompts/ownership_fixtures/moved_context.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch10/storedprompts/storedprompts_moved_context.v:7:10: error: use of moved value: `context`; move occurs because `context` has type `storedprompts.ProjectContext`, which does not implement `Copy`; value moved into function `storedprompts.ProjectContext.with_skills`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "storedprompts/ownership_fixtures/positive_skills.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 10
+  },
+  "fingerprints": {
+    "storedprompts/adapters.v": "99789fee21ec20e5ddd5658c1db482b83db8362ba0514b7aae293b6d4998a896",
+    "storedprompts/context.v": "1d4a77a5f11d437fa41ac1a5cdf060d7428c6013ccfeafc84ee04d517347d0cb",
+    "storedprompts/lease_probe.h": "b821062bdcffa1475644cec8dfe6209fbe13ef835401bd92c66a8ec145662415",
+    "storedprompts/loading.v": "bf18cd462940d63d0f81d5fb91e78be93ff39422e9667aa067d3bac2f441eeb7",
+    "storedprompts/ownership_fixtures/escaping_skills.v.txt": "cd90fbcdaddeda6f2c9007c7d7a941d930776beb8219e336b182188279dab0a7",
+    "storedprompts/ownership_fixtures/moved_context.v.txt": "2aeb57b580f91e6df0db8771dc51112b5c8fd797db120a9cd0c02c3f0cf104a2",
+    "storedprompts/ownership_fixtures/positive_skills.v.txt": "3dc532e83a5fbf423f3ca045c728499d8b4dbb71627a6d1f598b577d215fd785",
+    "storedprompts/prompt_test.v": "0e3cb23758f3cbdf32fa6af3303964b49c0eaa82c67a95b53376351b18dc137e",
+    "storedprompts/render.v": "87f134d6f30bf02d054005e6f67a1e8f7022dacb6c9a9fee643007c9db3da413",
+    "storedprompts/serialization.v": "1e5fb23f3b5a5639f10c0398d246d40fe16efb401a3ba04baacae16faa834a42",
+    "storedprompts/source_comments.v": "5c3794c1d40d5379cb4a18cb1e998f64808e83a606b5443a1dc9f03ac5bf5962",
+    "storedprompts/text.v": "dc7fdd2607e91b8dcefbabc45f77c20661a47e82702f7d967b58e31775c88d12",
+    "storedprompts/watch.v": "1d3fcb0ae1839562cd7af2511f41f856ac82e1e905815e724c10327ffcf87a81"
+  }
+}

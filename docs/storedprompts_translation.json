@@ -1,0 +1,301 @@
+{
+  "module": "storedprompts",
+  "rank": 628,
+  "source_path": "crates/prompt_store/src/prompts.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "77987ad22c755c0567c3c393c665125e0779fa45",
+  "production_ranges": [
+    [
+      1,
+      127
+    ],
+    [
+      170,
+      530
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl ProjectContext",
+      "source_line": 49,
+      "file": "storedprompts/context.v",
+      "symbols": [
+        "new_project_context"
+      ]
+    },
+    {
+      "rust": "with_skills",
+      "rust_owner": "impl ProjectContext",
+      "source_line": 63,
+      "file": "storedprompts/context.v",
+      "symbols": [
+        "ProjectContext.with_skills"
+      ]
+    },
+    {
+      "rust": "skills",
+      "rust_owner": "impl ProjectContext",
+      "source_line": 73,
+      "file": "storedprompts/context.v",
+      "symbols": [
+        "ProjectContext.skills"
+      ]
+    },
+    {
+      "rust": "has_skills",
+      "rust_owner": "impl ProjectContext",
+      "source_line": 77,
+      "file": "storedprompts/context.v",
+      "symbols": [
+        "ProjectContext.has_skills"
+      ]
+    },
+    {
+      "rust": "load",
+      "rust_owner": "impl PromptBuilder",
+      "source_line": 192,
+      "file": "storedprompts/loading.v",
+      "symbols": [
+        "load"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl PromptBuilder",
+      "source_line": 205,
+      "file": "storedprompts/loading.v",
+      "symbols": [
+        "new_builder"
+      ]
+    },
+    {
+      "rust": "watch_fs_for_template_overrides",
+      "rust_owner": "impl PromptBuilder",
+      "source_line": 218,
+      "file": "storedprompts/loading.v",
+      "symbols": [
+        "watch_fs_for_template_overrides"
+      ],
+      "additional_targets": [
+        {
+          "file": "storedprompts/watch.v",
+          "symbols": [
+            "run_template_watch",
+            "scan_overrides",
+            "watch_changes",
+            "restore_built_ins"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "register_built_in_templates",
+      "rust_owner": "impl PromptBuilder",
+      "source_line": 336,
+      "file": "storedprompts/loading.v",
+      "symbols": [
+        "register_built_in_templates"
+      ]
+    },
+    {
+      "rust": "generate_inline_transformation_prompt_tools",
+      "rust_owner": "impl PromptBuilder",
+      "source_line": 353,
+      "file": "storedprompts/render.v",
+      "symbols": [
+        "PromptBuilder.generate_inline_transformation_prompt_tools",
+        "prompt_parts",
+        "language_context",
+        "snapshot_text"
+      ]
+    },
+    {
+      "rust": "generate_inline_transformation_prompt",
+      "rust_owner": "impl PromptBuilder",
+      "source_line": 425,
+      "file": "storedprompts/render.v",
+      "symbols": [
+        "PromptBuilder.generate_inline_transformation_prompt",
+        "prompt_parts",
+        "language_context",
+        "snapshot_text"
+      ]
+    },
+    {
+      "rust": "generate_terminal_assistant_prompt",
+      "rust_owner": "impl PromptBuilder",
+      "source_line": 510,
+      "file": "storedprompts/render.v",
+      "symbols": [
+        "PromptBuilder.generate_terminal_assistant_prompt"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 35,
+      "text": "/// Whether any worktree has a rules_file. Provided as a field because handlebars can't do this."
+    },
+    {
+      "source_line": 39,
+      "text": "// Similarly to `has_rules`, `has_skills` is a derived flag exposed"
+    },
+    {
+      "source_line": 40,
+      "text": "// to the handlebars template (which can't do"
+    },
+    {
+      "source_line": 41,
+      "text": "// `!skills.is_empty()`). These are `pub(crate)` so the only way to"
+    },
+    {
+      "source_line": 42,
+      "text": "// set them from outside is via `with_skills`, which keeps the two"
+    },
+    {
+      "source_line": 43,
+      "text": "// fields in sync."
+    },
+    {
+      "source_line": 63,
+      "text": "// Hidden skills (`disable_model_invocation: true`) and any skills"
+    },
+    {
+      "source_line": 64,
+      "text": "// dropped to fit the catalog description budget are excluded"
+    },
+    {
+      "source_line": 65,
+      "text": "// upstream by `select_catalog_skills` in `agent.rs`, which already"
+    },
+    {
+      "source_line": 66,
+      "text": "// returns only catalog `SkillSummary` values."
+    },
+    {
+      "source_line": 93,
+      "text": "// This used for opening rules files. TODO: Since it isn't related to prompt templating, this"
+    },
+    {
+      "source_line": 94,
+      "text": "// should be moved elsewhere."
+    },
+    {
+      "source_line": 218,
+      "text": "/// Watches the filesystem for changes to prompt template overrides."
+    },
+    {
+      "source_line": 219,
+      "text": "///"
+    },
+    {
+      "source_line": 220,
+      "text": "/// This function sets up a file watcher on the prompt templates directory. It performs"
+    },
+    {
+      "source_line": 221,
+      "text": "/// an initial scan of the directory and registers any existing template overrides."
+    },
+    {
+      "source_line": 222,
+      "text": "/// Then it continuously monitors for changes, reloading templates as they are"
+    },
+    {
+      "source_line": 223,
+      "text": "/// modified or added."
+    },
+    {
+      "source_line": 224,
+      "text": "///"
+    },
+    {
+      "source_line": 225,
+      "text": "/// If the templates directory doesn't exist initially, it waits for it to be created."
+    },
+    {
+      "source_line": 226,
+      "text": "/// If the directory is removed, it restores the built-in templates and waits for the"
+    },
+    {
+      "source_line": 227,
+      "text": "/// directory to be recreated."
+    },
+    {
+      "source_line": 228,
+      "text": "///"
+    },
+    {
+      "source_line": 229,
+      "text": "/// # Arguments"
+    },
+    {
+      "source_line": 230,
+      "text": "///"
+    },
+    {
+      "source_line": 231,
+      "text": "/// * `params` - A `PromptLoadingParams` struct containing the filesystem, repository path,"
+    },
+    {
+      "source_line": 232,
+      "text": "///   and application context."
+    },
+    {
+      "source_line": 233,
+      "text": "/// * `handlebars` - An `Arc<Mutex<Handlebars>>` for registering and updating templates."
+    },
+    {
+      "source_line": 246,
+      "text": "// Check if the templates directory exists and handle its status"
+    },
+    {
+      "source_line": 247,
+      "text": "// If it exists, log its presence and check if it's a symlink"
+    },
+    {
+      "source_line": 248,
+      "text": "// If it doesn't exist:"
+    },
+    {
+      "source_line": 249,
+      "text": "//   - Log that we're using built-in prompts"
+    },
+    {
+      "source_line": 250,
+      "text": "//   - Check if it's a broken symlink and log if so"
+    },
+    {
+      "source_line": 251,
+      "text": "//   - Set up a watcher to detect when it's created"
+    },
+    {
+      "source_line": 252,
+      "text": "// After the first check, set the `found_dir_once` flag"
+    },
+    {
+      "source_line": 253,
+      "text": "// This allows us to avoid logging when looping back around after deleting the prompt overrides directory."
+    },
+    {
+      "source_line": 291,
+      "text": "// Initial scan of the prompt overrides directory"
+    },
+    {
+      "source_line": 303,
+      "text": "// Watch both the parent directory and the template overrides directory:"
+    },
+    {
+      "source_line": 304,
+      "text": "// - Monitor the parent directory to detect if the template overrides directory is deleted."
+    },
+    {
+      "source_line": 305,
+      "text": "// - Monitor the template overrides directory to re-register templates when they change."
+    },
+    {
+      "source_line": 306,
+      "text": "// Combine both watch streams into a single stream."
+    }
+  ]
+}

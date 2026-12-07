@@ -1,0 +1,8 @@
+module main
+import storedprompts
+fn main() {
+	context := storedprompts.new_project_context([])
+	updated := context.with_skills([])
+	assert !updated.has_skills()
+	println(context.os) // expected: use of moved value: `context`
+}

@@ -1,0 +1,7 @@
+module main
+import storedprompts
+fn escape['a]() storedprompts.Skills['a] {
+	context := storedprompts.new_project_context([]).with_skills([storedprompts.SkillSummary{name:'example'.to_owned()}])
+	return context.skills() // expected: cannot return a reference to local storage
+}
+fn main() { _ := escape() }
