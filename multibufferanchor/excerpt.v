@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-or-later
 module multibufferanchor
 
 pub fn (anchor ExcerptAnchor) buffer_id() u64 { return anchor.text.buffer_id }

@@ -1,0 +1,305 @@
+{
+  "module": "workspacepersistencemodel",
+  "rank": 693,
+  "status": "completed",
+  "source_path": "crates/workspace/src/persistence/model.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "bce7d4341cbd6ce887ed0bd31d2b7ec120fce133",
+  "production_ranges": [
+    [
+      1,
+      546
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "default_expanded",
+      "rust_owner": "free",
+      "source_line": 66,
+      "file": "workspacepersistencemodel/models.v",
+      "symbols": [
+        "default_expanded"
+      ]
+    },
+    {
+      "rust": "from_group",
+      "rust_owner": "impl SerializedProjectGroup",
+      "source_line": 71,
+      "file": "workspacepersistencemodel/models.v",
+      "symbols": [
+        "project_group_from_group"
+      ]
+    },
+    {
+      "rust": "into_restored_state",
+      "rust_owner": "impl SerializedProjectGroup",
+      "source_line": 82,
+      "file": "workspacepersistencemodel/models.v",
+      "symbols": [
+        "SerializedProjectGroup.into_restored_state"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<SerializedProjectGroup> for ProjectGroupKey",
+      "source_line": 96,
+      "file": "workspacepersistencemodel/models.v",
+      "symbols": [
+        "project_group_key_from"
+      ]
+    },
+    {
+      "rust": "serialize",
+      "rust_owner": "impl RemoteConnectionKind",
+      "source_line": 155,
+      "file": "workspacepersistencemodel/models.v",
+      "symbols": [
+        "RemoteConnectionKind.serialize"
+      ]
+    },
+    {
+      "rust": "deserialize",
+      "rust_owner": "impl RemoteConnectionKind",
+      "source_line": 163,
+      "file": "workspacepersistencemodel/models.v",
+      "symbols": [
+        "deserialize_remote_connection_kind"
+      ]
+    },
+    {
+      "rust": "column",
+      "rust_owner": "impl Column for DockStructure",
+      "source_line": 174,
+      "file": "workspacepersistencemodel/columns.v",
+      "symbols": [
+        "dock_structure_column"
+      ]
+    },
+    {
+      "rust": "bind",
+      "rust_owner": "impl Bind for DockStructure",
+      "source_line": 190,
+      "file": "workspacepersistencemodel/columns.v",
+      "symbols": [
+        "DockStructure.bind"
+      ]
+    },
+    {
+      "rust": "column",
+      "rust_owner": "impl Column for DockData",
+      "source_line": 205,
+      "file": "workspacepersistencemodel/columns.v",
+      "symbols": [
+        "dock_data_column"
+      ]
+    },
+    {
+      "rust": "bind",
+      "rust_owner": "impl Bind for DockData",
+      "source_line": 221,
+      "file": "workspacepersistencemodel/columns.v",
+      "symbols": [
+        "DockData.bind"
+      ]
+    },
+    {
+      "rust": "with_panes_opened_while_restoring",
+      "rust_owner": "impl SerializedPaneGroup",
+      "source_line": 239,
+      "file": "workspacepersistencemodel/merge.v",
+      "symbols": [
+        "SerializedPaneGroup.with_panes_opened_while_restoring",
+        "collect_opened",
+        "remove_replaced"
+      ]
+    },
+    {
+      "rust": "for_each_pane",
+      "rust_owner": "impl SerializedPaneGroup",
+      "source_line": 268,
+      "file": "workspacepersistencemodel/merge.v",
+      "symbols": [
+        "SerializedPaneGroup.for_each_pane"
+      ]
+    },
+    {
+      "rust": "add_saved_rows",
+      "rust_owner": "free",
+      "source_line": 280,
+      "file": "workspacepersistencemodel/rows.v",
+      "symbols": [
+        "add_saved_rows"
+      ]
+    },
+    {
+      "rust": "deserialize",
+      "rust_owner": "impl SerializedPaneGroup",
+      "source_line": 308,
+      "file": "workspacepersistencemodel/restore.v",
+      "symbols": [
+        "SerializedPaneGroup.deserialize",
+        "GroupRestore.run",
+        "restore_group",
+        "create_pane",
+        "read_pane_len",
+        "remove_pane"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl SerializedPane",
+      "source_line": 398,
+      "file": "workspacepersistencemodel/models.v",
+      "symbols": [
+        "new_pane"
+      ]
+    },
+    {
+      "rust": "deserialize_to",
+      "rust_owner": "impl SerializedPane",
+      "source_line": 406,
+      "file": "workspacepersistencemodel/restore.v",
+      "symbols": [
+        "SerializedPane.deserialize_to",
+        "PaneRestore.run",
+        "restore_pane",
+        "start_item",
+        "set_pinned",
+        "add_item_to_pane",
+        "activate_restored_item",
+        "preview_restored_item"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl SerializedItem",
+      "source_line": 494,
+      "file": "workspacepersistencemodel/models.v",
+      "symbols": [
+        "new_item"
+      ]
+    },
+    {
+      "rust": "column_count",
+      "rust_owner": "impl StaticColumnCount for SerializedItem",
+      "source_line": 517,
+      "file": "workspacepersistencemodel/models.v",
+      "symbols": [
+        "serialized_item_column_count"
+      ]
+    },
+    {
+      "rust": "bind",
+      "rust_owner": "impl Bind for &SerializedItem",
+      "source_line": 522,
+      "file": "workspacepersistencemodel/columns.v",
+      "symbols": [
+        "SerializedItem.bind"
+      ]
+    },
+    {
+      "rust": "column",
+      "rust_owner": "impl Column for SerializedItem",
+      "source_line": 531,
+      "file": "workspacepersistencemodel/columns.v",
+      "symbols": [
+        "serialized_item_column"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 48,
+      "text": "/// A workspace entry from a previous session, containing all the info needed",
+      "file": "workspacepersistencemodel/models.v"
+    },
+    {
+      "source_line": 49,
+      "text": "/// to restore it including which window it belonged to (for MultiWorkspace grouping).",
+      "file": "workspacepersistencemodel/models.v"
+    },
+    {
+      "source_line": 101,
+      "text": "/// Per-window state for a MultiWorkspace, persisted to KVP.",
+      "file": "workspacepersistencemodel/models.v"
+    },
+    {
+      "source_line": 112,
+      "text": "/// The serialized state of a single MultiWorkspace window from a previous session:",
+      "file": "workspacepersistencemodel/models.v"
+    },
+    {
+      "source_line": 113,
+      "text": "/// the active workspace to restore plus window-level state (project group keys,",
+      "file": "workspacepersistencemodel/models.v"
+    },
+    {
+      "source_line": 114,
+      "text": "/// sidebar).",
+      "file": "workspacepersistencemodel/models.v"
+    },
+    {
+      "source_line": 126,
+      "text": "/// The workspace's main worktree paths at the time this workspace was saved.",
+      "file": "workspacepersistencemodel/models.v"
+    },
+    {
+      "source_line": 127,
+      "text": "///",
+      "file": "workspacepersistencemodel/models.v"
+    },
+    {
+      "source_line": 128,
+      "text": "/// These paths are used for grouping, deduping, and display in recent-workspace",
+      "file": "workspacepersistencemodel/models.v"
+    },
+    {
+      "source_line": 129,
+      "text": "/// UIs. They are not authoritative for reopening the workspace, because they may",
+      "file": "workspacepersistencemodel/models.v"
+    },
+    {
+      "source_line": 130,
+      "text": "/// become stale if the repository layout changes after the save. Use `paths` when",
+      "file": "workspacepersistencemodel/models.v"
+    },
+    {
+      "source_line": 131,
+      "text": "/// reopening the workspace.",
+      "file": "workspacepersistencemodel/models.v"
+    },
+    {
+      "source_line": 444,
+      "text": "// `items` keeps a `None` for every item that failed to deserialize, and those",
+      "file": "workspacepersistencemodel/restore.v"
+    },
+    {
+      "source_line": 445,
+      "text": "// are never added to the pane. Counting them would leave the pinned count",
+      "file": "workspacepersistencemodel/restore.v"
+    },
+    {
+      "source_line": 446,
+      "text": "// pointing past the pinned tabs and pin unpinned ones in their place. It's set",
+      "file": "workspacepersistencemodel/restore.v"
+    },
+    {
+      "source_line": 447,
+      "text": "// before adding the items so that `max_tabs` can't close the pinned ones.",
+      "file": "workspacepersistencemodel/restore.v"
+    }
+  ],
+  "ownership": "Owned recursive records, generic row vectors, one-shot restoration tasks, and Arc-shared item-kind strings/path keys/native leases. PaneRestore has a named source-local lifetime borrowing SerializedPane; imported fixtures reject returning that future or a SharedText view from a local owner. Explicit disposal releases discarded generic rows and transient native outcomes. Runtime and native lease admission require unsafe, fully owning erased implementations.",
+  "external_boundaries": [
+    "NativeApi supplies GPUI entities, update scopes, item registry jobs and cooperative native awaits. All local restoration and failure-accounting logic is translated.",
+    "Statement is a synchronous borrowed sqlez Bind/Column adapter returning its actual next index and native error. All field order, defaults and propagation are local.",
+    "PathListCodec supplies the missing PathList serialize/deserialize sibling calls. Rows receives the platform Path::Ord comparator synchronously to preserve key identity and sorted traversal.",
+    "Remote options, window bounds, bookmarks, breakpoints, toolchains and scopes are lossless typed owned payloads. The supplier preserves native encoding, BTreeMap scope order and IndexSet insertion order/uniqueness; this file does not inspect those external records.",
+    "SerdeAdapter supplies derived codecs and must preserve tagged variants, project_group_keys alias, default expanded=true and optional sidebar_state."
+  ],
+  "representation_notes": [
+    "Rows uses an ordered vector of Arc-shared native path keys with move-only generic values; no Clone bound is added to add_saved_rows.",
+    "Recursive pane merging/restoration safely reconstructs independent group/member trees with shared-owner clones to avoid current recursive aggregate transfer diagnostics.",
+    "Both task run methods defer owned cleanup until after result evaluation; indexed source borrows avoid escaping cloned foreach temporaries, and the pane future retains its source-local lifetime."
+  ]
+}

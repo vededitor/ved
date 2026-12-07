@@ -1,0 +1,7 @@
+module main
+import workspacepersistencemodel as model
+fn consume(task model.GroupRestore) {
+	_ := task.run()
+	_ := task.run() // expected: use of moved value: `task`
+}
+fn main() {}

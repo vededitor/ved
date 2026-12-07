@@ -1,0 +1,14 @@
+module main
+import workspacepersistencemodel as model
+fn read(text &model.SharedText) string { return text.view().clone() }
+fn main() {
+	item := model.new_item('Terminal', 7, true, false)
+	assert read(&item.kind) == 'Terminal'
+	group := model.pane_group(model.new_pane([item], true, 1))
+	copy := group.clone()
+	drop_owned(group)
+	assert *copy.pane.children[0].kind.view() == 'Terminal'
+	assert copy.pane.children[0].item_id == 7 && copy.pane.pinned_count == 1
+	merged := copy.with_panes_opened_while_restoring(model.pane_group(model.new_pane([model.new_item('Editor', 8, true, false)], true, 0)))
+	assert merged.children.len == 2 && !merged.children[0].pane.active
+}

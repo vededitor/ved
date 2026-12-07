@@ -1,0 +1,8 @@
+module main
+import workspacepersistencemodel as model
+fn main() {
+	group := model.pane_group(model.new_pane([model.new_item('Terminal', 7, true, false)], true, 1))
+	merged := group.with_panes_opened_while_restoring(model.pane_group(model.SerializedPane{}))
+	assert merged.kind == .pane
+	println(group.pane.pinned_count) // expected: use of moved value: `group`
+}

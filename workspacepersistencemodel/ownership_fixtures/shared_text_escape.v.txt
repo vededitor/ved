@@ -1,0 +1,7 @@
+module main
+import workspacepersistencemodel as model
+fn escaped() &string {
+	owner := model.shared_text('owned string')
+	return owner.view() // expected: cannot return a reference to local storage
+}
+fn main() { _ := escaped() }
