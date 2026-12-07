@@ -70,12 +70,10 @@ fn (mut tree ProjectTree) replace_entries(first int, end int, entries []ProjectE
 }
 
 fn project_entries(directory &string, depth int) ![]ProjectEntry {
-	metadata := os.lstat(*directory) or { return error('Cannot read ${*directory}: ${err.msg()}') }
-	if metadata.get_filetype() != .directory { return error('${*directory} is not a folder.') }
-	names := os.ls(*directory) or { return error('Cannot read ${*directory}: ${err.msg()}') }
+	names := read_project_names(directory)!
 	mut entries := []ProjectEntry{cap: names.len}
 	for name in names {
-		if name == '.git' || !utf8.validate_str(name) { continue }
+		if !visible_project_name(&name) { continue }
 		path := os.join_path(*directory, name)
 		kind := project_entry_type(&path)
 		if kind in [.directory, .regular] {
@@ -87,6 +85,16 @@ fn project_entries(directory &string, depth int) ![]ProjectEntry {
 		return compare_strings(&a.name, &b.name)
 	})
 	return entries
+}
+
+fn read_project_names(directory &string) ![]string {
+	metadata := os.lstat(*directory) or { return error('Cannot read ${*directory}: ${err.msg()}') }
+	if metadata.get_filetype() != .directory { return error('${*directory} is not a folder.') }
+	return os.ls(*directory) or { return error('Cannot read ${*directory}: ${err.msg()}') }
+}
+
+fn visible_project_name(name &string) bool {
+	return *name != '.git' && utf8.validate_str(*name)
 }
 
 fn project_entry_type(path &string) os.FileType {

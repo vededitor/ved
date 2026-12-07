@@ -1,0 +1,190 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module editorui
+
+import editorapp
+import editorplatform
+import os
+
+const picker_batch = 256
+const picker_limit = 50
+const picker_row_height = 24
+const picker_rows_top = 96
+
+struct FilePicker implements Owned {
+mut:
+	files    editorapp.ProjectFiles
+	search   editorapp.FileSearch
+	matches  []editorapp.FileMatch
+	matched  int
+	selected int
+	moved    bool
+}
+
+fn (mut editor Editor) begin_file_picker() {
+	root := if editor.project.tree.root.len > 0 {
+		editor.project.tree.root.clone()
+	} else if editor.tabs[editor.active_tab].document.path.len > 0 {
+		os.dir(editor.tabs[editor.active_tab].document.path)
+	} else {
+		''.to_owned()
+	}
+	if root.len == 0 || !os.is_dir(root) {
+		editor.begin_prompt(.open, ''.to_owned())
+		return
+	}
+	files := editorapp.project_files(root) or {
+		editor.report(err.msg())
+		return
+	}
+	editor.file_picker = FilePicker{ files: files }
+	editor.begin_prompt(.file_picker, ''.to_owned())
+	editor.status = ''
+	editor.advance_file_picker()
+}
+
+fn (mut editor Editor) reset_file_matches() {
+	if editor.prompt != .file_picker { return }
+	editor.file_picker.matches = []editorapp.FileMatch{}
+	editor.file_picker.matched = 0
+	editor.file_picker.selected = 0
+	editor.file_picker.moved = false
+	query := editor.prompt_text.trim_space()
+	editor.file_picker.search = editorapp.file_search(&query)
+	editor.status = ''
+	editor.advance_file_picker()
+}
+
+fn (mut editor Editor) advance_file_picker() {
+	if !editor.file_picker.files.scanning() && editor.file_picker.matched == editor.file_picker.files.len() { return }
+	editor.file_picker.files.scan(picker_batch)
+	first := editor.file_picker.matched
+	end := imin(first + picker_batch, editor.file_picker.files.len())
+	if end > first {
+		editor.file_picker.search.match_batch(&editor.file_picker.files, first, end)
+		editor.file_picker.add_matches()
+		editor.file_picker.matched = end
+	}
+	editor.needs_redraw = true
+}
+
+fn (mut picker FilePicker) add_matches() {
+	if picker.search.matches.len == 0 { return }
+	selected_id := if picker.moved && picker.selected < picker.matches.len {
+		picker.matches[picker.selected].id
+	} else {
+		-1
+	}
+	for found in picker.search.matches { picker.matches << found }
+	picker.matches.sort_with_compare(fn (a &editorapp.FileMatch, b &editorapp.FileMatch) int {
+		if a.score != b.score { return if a.score > b.score { -1 } else { 1 } }
+		return a.id - b.id
+	})
+	if picker.matches.len > picker_limit {
+		picker.matches.delete_many(picker_limit, picker.matches.len - picker_limit)
+	}
+	picker.selected = 0
+	if selected_id >= 0 {
+		for index, found in picker.matches {
+			if found.id == selected_id {
+				picker.selected = index
+				return
+			}
+		}
+		picker.moved = false
+	}
+}
+
+fn (mut editor Editor) move_file_match(rows int) {
+	if editor.file_picker.matches.len == 0 { return }
+	editor.file_picker.selected = imax(0, imin(editor.file_picker.matches.len - 1,
+		editor.file_picker.selected + rows))
+	editor.file_picker.moved = true
+	editor.needs_redraw = true
+}
+
+fn (mut editor Editor) open_file_match() {
+	if editor.file_picker.matches.len == 0 { return }
+	id := editor.file_picker.matches[editor.file_picker.selected].id
+	relative := editor.file_picker.files.relative_path(id)
+	path := os.join_path(editor.file_picker.files.root, relative)
+	target := editorapp.document_path(&path) or {
+		editor.report(err.msg())
+		return
+	}
+	editor.open_file(target, false) or {
+		editor.report(err.msg())
+		return
+	}
+	editor.dismiss_prompt()
+	editor.status = ''
+	editor.needs_redraw = true
+}
+
+struct FilePickerLayout implements Copy {
+	left      f64
+	top       f64
+	width     f64
+	height    f64
+	rows      int
+	first     int
+}
+
+fn (editor &Editor) file_picker_layout() FilePickerLayout {
+	width := fmin(680, fmax(64, editor.width - 32))
+	rows := imin(9, imax(1, (editor.height - 166) / picker_row_height))
+	height := picker_rows_top + rows * picker_row_height + 30
+	first := imax(0, editor.file_picker.selected - rows + 1)
+	return FilePickerLayout{
+		left: (editor.width - width) / 2
+		top: fmax(8, fmin(editor.height * 0.16, editor.height - height - 30))
+		width: width
+		height: height
+		rows: rows
+		first: first
+	}
+}
+
+fn (mut editor Editor) click_file_picker(x f64, y f64) {
+	layout := editor.file_picker_layout()
+	local_y := y - layout.top - picker_rows_top
+	if x < layout.left || x >= layout.left + layout.width || local_y < 0 { return }
+	row := int(local_y) / picker_row_height
+	index := layout.first + row
+	if row < layout.rows && index < editor.file_picker.matches.len {
+		editor.file_picker.selected = index
+		editor.file_picker.moved = true
+		editor.open_file_match()
+	}
+}
+
+fn (mut editor Editor) draw_file_picker() ! {
+	layout := editor.file_picker_layout()
+	left := layout.left
+	top := layout.top
+	width := layout.width
+	editor.window.fill_rect(editorplatform.Rect{ x: left - 1, y: top - 1, width: width + 2, height: layout.height + 2 }, accent)!
+	editor.window.fill_rect(editorplatform.Rect{ x: left, y: top, width: width, height: layout.height }, panel)!
+	title := 'Find File'
+	editor.window.draw_text(&title, left + 20, top + 16, 17, foreground)!
+	editor.draw_prompt_field(left, top, width)!
+	editor.window.push_clip(editorplatform.Rect{ x: left + 12, y: top + picker_rows_top, width: width - 24, height: layout.rows * picker_row_height })!
+	end := imin(editor.file_picker.matches.len, layout.first + layout.rows)
+	for index in layout.first .. end {
+		y := top + picker_rows_top + (index - layout.first) * picker_row_height
+		if index == editor.file_picker.selected {
+			editor.window.fill_rect(editorplatform.Rect{ x: left + 12, y: y, width: width - 24, height: picker_row_height }, selection)!
+		}
+		path := editor.file_picker.files.relative_path(editor.file_picker.matches[index].id)
+		editor.window.draw_text(&path, left + 20, y + 3, 13, foreground)!
+	}
+	editor.window.pop_clip()!
+	scanning := editor.file_picker.files.scanning() || editor.file_picker.matched < editor.file_picker.files.len()
+	hint := if scanning {
+		'Searching…'
+	} else if editor.file_picker.matches.len == 0 {
+		'No matching files'
+	} else {
+		'↑ ↓  Select     Enter  Open     Esc  Close'
+	}
+	editor.window.draw_text(&hint, left + 20, top + layout.height - 23, 12, muted)!
+}

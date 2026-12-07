@@ -26,7 +26,7 @@ fn (mut editor Editor) request_quit() {
 
 fn (mut editor Editor) finish_pending() {
 	editor.cancel_paste()
-	editor.prompt = .none
+	editor.dismiss_prompt()
 	match editor.pending {
 		.none {}
 		.close_tab {
@@ -52,11 +52,16 @@ fn (mut editor Editor) finish_pending() {
 }
 
 fn (mut editor Editor) cancel_prompt() {
-	editor.prompt = .none
+	editor.dismiss_prompt()
 	editor.pending = .none
 	editor.pending_save_path = ''
 	editor.status = ''
 	editor.changed()
+}
+
+fn (mut editor Editor) dismiss_prompt() {
+	if editor.prompt == .file_picker { editor.file_picker = FilePicker{} }
+	editor.prompt = .none
 }
 
 fn (mut editor Editor) save_document() {
@@ -89,6 +94,7 @@ fn (mut editor Editor) prompt_insert(text string) {
 		editor.prompt_text = editor.prompt_text[..offset] + text + editor.prompt_text[offset..]
 		editor.prompt_cursor = offset + text.len
 	}
+	editor.reset_file_matches()
 	editor.needs_redraw = true
 }
 
@@ -118,6 +124,27 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, _ b
 		}
 		return
 	}
+	if editor.prompt == .file_picker {
+		match key {
+			editorplatform.key_up {
+				editor.move_file_match(-1)
+				return
+			}
+			editorplatform.key_down {
+				editor.move_file_match(1)
+				return
+			}
+			editorplatform.key_page_up {
+				editor.move_file_match(-editor.file_picker_layout().rows)
+				return
+			}
+			editorplatform.key_page_down {
+				editor.move_file_match(editor.file_picker_layout().rows)
+				return
+			}
+			else {}
+		}
+	}
 	if control {
 		match key {
 			97 {
@@ -140,6 +167,7 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, _ b
 						editor.prompt_text = ''
 						editor.prompt_cursor = 0
 						editor.prompt_selected = false
+						editor.reset_file_matches()
 					}
 				}
 				editor.needs_redraw = true
@@ -178,6 +206,7 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, _ b
 				editor.prompt_text = text[..start] + text[end..]
 				editor.prompt_cursor = start
 			}
+			editor.reset_file_matches()
 		}
 		else {
 			if !control && event.text.len > 0 { editor.prompt_insert(event.text.clone()) }
@@ -187,6 +216,10 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, _ b
 }
 
 fn (mut editor Editor) submit_prompt(all bool) {
+	if editor.prompt == .file_picker {
+		editor.open_file_match()
+		return
+	}
 	active := editor.active_tab
 	text := editor.prompt_text.clone()
 	match editor.prompt {

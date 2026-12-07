@@ -66,6 +66,12 @@ xdotool mousemove --window "$window_id" 52 74 click 1
 wait_for_tab nested.txt
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
+xdotool key --clearmodifiers ctrl+p
+xdotool type --clearmodifiers --delay 15 'src/nstd'
+xdotool key --clearmodifiers Return
+wait_for_tab nested.txt
+xdotool key --clearmodifiers ctrl+w
+wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+Tab
 wait_for_tab roundtrip.txt
 xdotool key --clearmodifiers ctrl+a
@@ -138,4 +144,4 @@ done
 if kill -0 "$editor_pid" 2>/dev/null; then printf 'Editor failed to close.\n' >&2; exit 1; fi
 wait "$editor_pid"
 editor_pid=""
-printf 'X11 application: project browsing, tabs, keyboard input, clipboard roundtrip, save, undo, resize and close passed\n'
+printf 'X11 application: project browsing, fuzzy file search, tabs, keyboard input, clipboard roundtrip, save, undo, resize and close passed\n'

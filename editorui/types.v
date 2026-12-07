@@ -10,6 +10,7 @@ import time
 pub enum PromptKind {
 	none
 	open
+	file_picker
 	save_as
 	find
 	replace_query
@@ -47,6 +48,7 @@ mut:
 	tabs              []Tab
 	active_tab        int
 	project           ProjectSidebar
+	file_picker       FilePicker
 	pending           PendingAction
 	next_quit_tab     int
 	prompt_text       string
@@ -129,7 +131,9 @@ fn (mut editor Editor) report(message string) {
 pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 	active := editor.active_tab
 	match event.kind {
-		.none {}
+		.none {
+			if editor.prompt == .file_picker { editor.advance_file_picker() }
+		}
 		.close { editor.request_quit() }
 		.expose { editor.needs_redraw = true }
 		.resize {
@@ -159,7 +163,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			editor.paste_waiting = false
 			editor.paste_valid = false
 			if !accepted { return }
-			if editor.prompt in [.open, .save_as, .find, .replace_query, .replace_value] {
+			if editor.prompt in [.open, .file_picker, .save_as, .find, .replace_query, .replace_value] {
 				editor.prompt_insert(event.text.clone())
 			} else if editor.prompt == .none && !editor.project.focused {
 				editor.tabs[active].document.break_undo_group()
@@ -174,6 +178,10 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 		}
 		.mouse_down {
 			editor.cancel_paste()
+			if editor.prompt == .file_picker && event.button == 1 {
+				editor.click_file_picker(event.x, event.y)
+				return
+			}
 			if editor.prompt == .none && event.button == 1 && event.x >= 0
 				&& event.x < editor.project_width() && event.y >= 0 && event.y < editor.height - 27 {
 				editor.click_project(event.x, event.y)
@@ -209,6 +217,10 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			}
 		}
 		.scroll {
+			if editor.prompt == .file_picker {
+				editor.move_file_match(int(event.wheel_y * 3))
+				return
+			}
 			if editor.prompt == .none && event.x >= 0 && event.x < editor.project_width()
 				&& event.y >= 0 && event.y < editor.height - 27 {
 				editor.scroll_project(int(event.wheel_y * 3))

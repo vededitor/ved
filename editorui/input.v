@@ -67,6 +67,10 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 				}
 			}
 			111 { editor.begin_prompt(.open, ''.to_owned()) }
+			112 {
+				editor.begin_file_picker()
+				return
+			}
 			110 {
 				editor.add_tab(editorapp.new_untitled())
 				return

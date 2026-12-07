@@ -116,6 +116,10 @@ fn (mut editor Editor) draw_range(text &string, start int, end int, y f64, color
 }
 
 fn (mut editor Editor) draw_prompt() ! {
+	if editor.prompt == .file_picker {
+		editor.draw_file_picker()!
+		return
+	}
 	width := fmin(680, fmax(220, f64(editor.width) - 48))
 	left := (f64(editor.width) - width) / 2
 	top := fmax(48, f64(editor.height) * 0.25)
@@ -150,6 +154,17 @@ fn (mut editor Editor) draw_prompt() ! {
 		editor.window.draw_text(&choices, left + 20, top + 106, 13, foreground)!
 		return
 	}
+	editor.draw_prompt_field(left, top, width)!
+	modifier := editorplatform.shortcut_modifier()
+	hint := if editor.prompt == .replace_value {
+		'Enter  Replace next     ${modifier}+Enter  Replace all     Esc  Close'
+	} else {
+		'Enter  Confirm     Esc  Cancel     ${modifier}+V  Paste'
+	}
+	editor.window.draw_text(&hint, left + 20, top + 108, 12, muted)!
+}
+
+fn (mut editor Editor) draw_prompt_field(left f64, top f64, width f64) ! {
 	editor.window.fill_rect(editorplatform.Rect{ x: left + 16, y: top + 51, width: width - 32, height: 39 }, background)!
 	editor.window.push_clip(editorplatform.Rect{ x: left + 20, y: top + 54, width: width - 40, height: 33 })!
 	text := editor.prompt_text.clone()
@@ -162,11 +177,4 @@ fn (mut editor Editor) draw_prompt() ! {
 	editor.window.draw_text(&text, left + 22 - scroll, top + 57, 16, foreground)!
 	editor.window.fill_rect(editorplatform.Rect{ x: left + 22 + caret - scroll, y: top + 57, width: 2, height: 25 }, accent)!
 	editor.window.pop_clip()!
-	modifier := editorplatform.shortcut_modifier()
-	hint := if editor.prompt == .replace_value {
-		'Enter  Replace next     ${modifier}+Enter  Replace all     Esc  Close'
-	} else {
-		'Enter  Confirm     Esc  Cancel     ${modifier}+V  Paste'
-	}
-	editor.window.draw_text(&hint, left + 20, top + 108, 12, muted)!
 }

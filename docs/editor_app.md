@@ -44,6 +44,7 @@ the physical Ctrl key on both platforms.
 | Action | Input |
 | --- | --- |
 | Open file or folder / new document | Ctrl+O / Ctrl+N |
+| Find a file by name or path | Ctrl+P |
 | Focus or hide project tree | Ctrl+Shift+E |
 | Switch tabs | Click a tab, Ctrl+Tab, or Ctrl+Shift+Tab |
 | Close tab | Click × or press Ctrl+W. Closing the last tab closes the window. |
@@ -90,6 +91,17 @@ files. Refresh with the ↻ button or F5 while the sidebar has focus. Refresh
 reloads the root and collapses its subfolders. The tree skips Git metadata,
 directory symlinks, special files, and entries with invalid UTF-8 names. Open
 tabs stay available when you change the project root.
+
+Ctrl+P opens **Find File**. Type part of a filename or a relative path, then
+use the arrow keys and Enter to open a result. You can also click a result.
+The picker uses Zed's translated fuzzy matcher and shows the 50 best matches
+as it scans the folder tree. Relative paths distinguish files with the same
+name. Opening an existing tab restores its unsaved buffer.
+
+The picker searches the project root, or the active file's parent folder when
+editing a loose file. An untitled window with no project opens the path prompt.
+The picker follows the sidebar's file listing rules, including files visible
+in the sidebar that Git ignores.
 
 ## Rendering and clipboard
 
@@ -162,9 +174,9 @@ V_COMPILER="$PWD/build/toolchain/v/v" bash scripts/test_editor_app_asan.sh
 This compiles and runs document regressions, dispatches edits through the actual
 application event route, verifies save/reopen bytes, undo/redo, Find/Replace,
 Unicode grapheme deletion, overwrite and dirty-close decisions, recoverable
-input errors, project navigation, mouse selection, and actual raster output.
-The platform probe checks text geometry, hit testing, clipping, resize and
-native-resource release.
+input errors, project navigation, fuzzy file search, mouse selection, and
+actual raster output. The platform probe checks text geometry, hit testing,
+clipping, resize, and native-resource release.
 `build/editor-integration.png` records the rendered application.
 
 The suite first verifies a positive ownership control and two strict compile-only
@@ -185,8 +197,9 @@ xvfb-run -a bash scripts/test_editor_app.sh --x11
 
 The live probe opens two native windows and checks small and incremental Unicode
 clipboard transfers, a transfer timeout, and successful clipboard recovery. The
-application smoke test drives a real window through project browsing, tab
-switching, editing, external clipboard paste, copy, save, undo, resize, and close.
+application smoke test drives a real window through project browsing, fuzzy
+file search, tab switching, editing, clipboard paste and copy, save, undo,
+resize, and close.
 `.github/workflows/editor.yml` runs this path on Linux using freshly built V.
 
 Use `--render` to generate a PNG headlessly.
@@ -194,6 +207,12 @@ Use `--render` to generate a PNG headlessly.
 ```sh
 ./build/zed-editor --render build/editor.png path/to/file.txt
 ```
+
+The file picker passed live macOS AppKit input and ASan/UBSan integration tests
+with **V 0.5.3 1197fc0** at source revision
+`1197fc0cea8abdc112339defa984b7006107b298`. The same compiler exported
+ownership-checked Linux arm64 C, which Clang linked on Ubuntu. The Linux
+integration and live X11 smoke tests passed under Xvfb.
 
 The project sidebar passed macOS AppKit, ownership, and ASan/UBSan checks with
 **V 0.5.3 51e032f** at source revision
