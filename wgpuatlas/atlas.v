@@ -373,15 +373,21 @@ fn (mut textures WgpuAtlasTextures) upload_texture(id AtlasTextureId, bounds Bou
 fn (mut textures WgpuAtlasTextures) flush_uploads() {
 	for textures.pending_uploads.len > 0 {
 		upload := textures.pending_uploads.pop_left()
-		texture := textures.storage.get(upload.id) or { continue }
+		texture := textures.storage.get(upload.id) or {
+			drop_owned(upload)
+			continue
+		}
+		// Draining transfers the retained buffer to this write descriptor. The
+		// GPU service borrows it only until write_texture returns.
 		write := TextureWrite{
 			texture:       texture.native_id
 			origin:        upload.bounds.origin
-			data:          upload.data.clone()
+			data:          upload.data
 			bytes_per_row: u32(upload.bounds.size.width) * u32(texture.bytes_per_pixel())
 			size:          upload.bounds.size
 		}
 		textures.queue.get().driver.get().api.write_texture(&write)
+		drop_owned(write)
 	}
 }
 

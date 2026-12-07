@@ -99,7 +99,8 @@ fn hue_channel(p f64, q f64, input f64) f64 {
 }
 
 fn linear_channel(value f64) f64 {
-	return if value <= 0.04045 { value / 12.92 } else { math.pow((value + 0.055) / 1.055, 2.4) }
+	// Match the pinned ui::utils WCAG 2.0 helper's exact branch threshold.
+	return if value <= 0.03928 { value / 12.92 } else { math.pow((value + 0.055) / 1.055, 2.4) }
 }
 
 fn (color Hsla) luminance() f64 {
@@ -204,8 +205,11 @@ pub:
 }
 
 fn headline(text string, size string, muted bool) Element {
-	return Element{ kind: 'Headline', text: text, styles: ['size:${size}',
-		if muted { 'color:Muted' } else { 'color:Default' }] }
+	return Element{
+		kind:   'Headline'
+		text:   text
+		styles: ['size:${size}', if muted { 'color:Muted' } else { 'color:Default' }]
+	}
 }
 
 fn column(styles []string, children []Element) Element {

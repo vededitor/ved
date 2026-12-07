@@ -25,10 +25,10 @@ fn test_actions_event_subscription_and_render() {
 
 fn schedule_cancelled(counter &Counter, mut queue TaskQueue) {
 	task := counter.load(mut queue)
-	assert !task.cancelled.load()
+	assert !task.cancelled.get().value.load()
 }
 
-fn schedule_then_drop(mut queue TaskQueue) arc.Atomic[bool] {
+fn schedule_then_drop(mut queue TaskQueue) arc.Arc[SignalState] {
 	mut cx := ModelContext{}
 	counter := new_counter(mut cx)
 	counter.reload(mut queue)
@@ -42,7 +42,7 @@ fn test_task_completion_cancellation_detach_and_dead_weak_owner() {
 	schedule_cancelled(&counter, mut queue)
 	queue.run_until_parked()
 	assert counter.count() == 0 && counter.notifications() == 0
-	mut load_task := counter.load(mut queue)
+	load_task := counter.load(mut queue)
 	load_task.detach()
 	queue.run_until_parked()
 	assert counter.count() == 100 && counter.notifications() == 1
@@ -52,9 +52,45 @@ fn test_task_completion_cancellation_detach_and_dead_weak_owner() {
 	queue.run_until_parked()
 	assert counter.count() == 150 && counter.notifications() == 4
 	active := schedule_then_drop(mut queue)
-	assert !active.load()
+	assert !active.get().value.load()
+	assert active.strong_count() == 1
 	queue.run_until_parked()
 	assert queue.pending.len == 0
+}
+
+fn cancelled_signal(counter &Counter, mut queue TaskQueue) arc.Arc[SignalState] {
+	task := counter.load(mut queue)
+	return task.cancelled.clone()
+}
+
+fn test_subscription_task_and_executor_release_all_signal_owners() {
+	mut queue := TaskQueue{}
+	active := schedule_then_drop(mut queue)
+	assert !active.get().value.load()
+	assert active.strong_count() == 1
+	dead_signal := queue.pending[0].cancelled.clone()
+	assert dead_signal.strong_count() == 2
+	queue.run_until_parked()
+	assert dead_signal.strong_count() == 1
+	mut cx := ModelContext{}
+	counter := new_counter(mut cx)
+	assert counter.state.strong_count() == 1
+	cancelled := cancelled_signal(&counter, mut queue)
+	assert cancelled.get().value.load()
+	assert cancelled.strong_count() == 2
+	queue.run_until_parked()
+	assert cancelled.strong_count() == 1
+	assert counter.count() == 0
+	task := counter.load(mut queue)
+	detached := task.cancelled.clone()
+	assert detached.strong_count() == 3
+	task.detach()
+	assert !detached.get().value.load()
+	assert detached.strong_count() == 2
+	queue.run_until_parked()
+	assert detached.strong_count() == 1
+	assert counter.state.strong_count() == 1
+	assert counter.count() == 100 && counter.notifications() == 1
 }
 
 fn retained_focus() FocusHandle {

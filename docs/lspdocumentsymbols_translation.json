@@ -1,0 +1,141 @@
+{
+  "module": "lspdocumentsymbols",
+  "rank": 577,
+  "source_path": "crates/project/src/lsp_store/document_symbols.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "f3d0c095babae4dd7b34cabf4fef1a23a3f8e162",
+  "production_ranges": [
+    [
+      1,
+      412
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "remove_server_data",
+      "rust_owner": "impl DocumentSymbolsData",
+      "source_line": 37,
+      "file": "lspdocumentsymbols/symbols.v",
+      "symbols": [
+        "DocumentSymbolsData.remove_server_data"
+      ]
+    },
+    {
+      "rust": "evict",
+      "rust_owner": "impl DocumentSymbolsData",
+      "source_line": 43,
+      "file": "lspdocumentsymbols/symbols.v",
+      "symbols": [
+        "DocumentSymbolsData.evict"
+      ]
+    },
+    {
+      "rust": "refresh_document_symbols",
+      "rust_owner": "impl LspStore",
+      "source_line": 56,
+      "file": "lspdocumentsymbols/symbols.v",
+      "symbols": [
+        "LspStore.refresh_document_symbols"
+      ]
+    },
+    {
+      "rust": "handle_refresh_document_symbols",
+      "rust_owner": "impl LspStore",
+      "source_line": 81,
+      "file": "lspdocumentsymbols/symbols.v",
+      "symbols": [
+        "handle_refresh_document_symbols"
+      ]
+    },
+    {
+      "rust": "fetch_document_symbols",
+      "rust_owner": "impl LspStore",
+      "source_line": 93,
+      "file": "lspdocumentsymbols/symbols.v",
+      "symbols": [
+        "LspStore.fetch_document_symbols",
+        "run_fetch",
+        "complete_fetch",
+        "await_task"
+      ]
+    },
+    {
+      "rust": "fetch_document_symbols_for_buffer",
+      "rust_owner": "impl LspStore",
+      "source_line": 254,
+      "file": "lspdocumentsymbols/symbols.v",
+      "symbols": [
+        "LspStore.fetch_document_symbols_for_buffer"
+      ]
+    },
+    {
+      "rust": "flatten_document_symbols",
+      "rust_owner": "free",
+      "source_line": 331,
+      "file": "lspdocumentsymbols/symbols.v",
+      "symbols": [
+        "flatten_document_symbols"
+      ]
+    },
+    {
+      "rust": "enriched_symbol_text",
+      "rust_owner": "free",
+      "source_line": 374,
+      "file": "lspdocumentsymbols/symbols.v",
+      "symbols": [
+        "enriched_symbol_text"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 93,
+      "text": "/// Returns a task that resolves to the document symbol outline items for"
+    },
+    {
+      "source_line": 94,
+      "text": "/// the given buffer."
+    },
+    {
+      "source_line": 95,
+      "text": "///"
+    },
+    {
+      "source_line": 96,
+      "text": "/// Caches results per buffer version so repeated calls for the same version"
+    },
+    {
+      "source_line": 97,
+      "text": "/// return immediately. Deduplicates concurrent in-flight requests."
+    },
+    {
+      "source_line": 98,
+      "text": "///"
+    },
+    {
+      "source_line": 99,
+      "text": "/// The returned items contain text and ranges but no syntax highlights."
+    },
+    {
+      "source_line": 100,
+      "text": "/// Callers (e.g. the editor) are responsible for applying highlights"
+    },
+    {
+      "source_line": 101,
+      "text": "/// via the buffer's tree-sitter data and the active theme."
+    },
+    {
+      "source_line": 374,
+      "text": "/// Tries to build an enriched label by including buffer text from the symbol"
+    },
+    {
+      "source_line": 375,
+      "text": "/// range start to the selection range end (e.g., \"struct Foo\" instead of just \"Foo\")."
+    },
+    {
+      "source_line": 376,
+      "text": "/// Only uses same-line prefix to avoid pulling in attributes/decorators."
+    }
+  ],
+  "status": "translated"
+}

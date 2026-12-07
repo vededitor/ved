@@ -83,4 +83,7 @@ fn test_discovery_dedup_membership_and_watch_events() {
 	assert runtime.watches.len==2
 	assert runtime.events.len==2 && runtime.events[1].affected_worktree_ids==[u64(2)]
 	assert runtime.errors.len==1
+	// Delivering another worktree's cached content must retain the store owner.
+	assert store.external_entries['/parent'].get().content=='indent_size=2'
+	assert runtime.events[1].content or {panic('missing cached event content')}=='indent_size=2'
 }

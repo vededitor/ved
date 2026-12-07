@@ -49,14 +49,31 @@ struct CounterState {
 	notifications arc.Atomic[int]
 }
 
+// Each registration/task signal has shared ownership independent of the view.
+// The outer Arc exposes the actual owner count for lifecycle regression tests;
+// its payload releases the atomic storage when the last signal owner is gone.
+struct SignalState {
+	value arc.Atomic[bool]
+}
+
+fn new_signal(value bool) arc.Arc[SignalState] {
+	return arc.new(SignalState{arc.new_atomic(value)})
+}
+
 // Subscription retains a registration token and unregisters it at scope exit,
 // matching gpui::Subscription's ownership rather than a leaked callback.
 struct Subscription implements Drop {
-	active arc.Atomic[bool]
+mut:
+	active   arc.Arc[SignalState]
+	released bool
 }
 
 fn (mut subscription Subscription) drop() {
-	subscription.active.store(false)
+	if subscription.released { return }
+	subscription.released = true
+	subscription.active.get().value.store(false)
+	// A custom Drop body must release its owned fields explicitly.
+	subscription.active.drop()
 }
 
 pub struct Counter {
@@ -71,7 +88,7 @@ pub fn new_counter(mut cx ModelContext) Counter {
 	return Counter{
 		state:        arc.new(CounterState{arc.new_atomic(0), arc.new_atomic(0)})
 		focus:        FocusHandle{arc.new(FocusToken{id})}
-		subscription: Subscription{arc.new_atomic(true)}
+		subscription: Subscription{ active: new_signal(true) }
 	}
 }
 
@@ -84,7 +101,7 @@ pub fn (counter &Counter) notifications() int {
 }
 
 pub fn (counter &Counter) emit_event(_ CounterEvent) {
-	if counter.subscription.active.load() {
+	if counter.subscription.active.get().value.load() {
 		counter.state.get().count.store(999)
 	}
 }
@@ -105,27 +122,34 @@ enum TaskKind {
 }
 
 struct PendingTask {
+mut:
 	owner     arc.Weak[CounterState]
-	cancelled arc.Atomic[bool]
+	cancelled arc.Arc[SignalState]
 	kind      TaskKind
 }
 
 pub struct Task implements Drop {
-	cancelled arc.Atomic[bool]
 mut:
-	detached bool
+	cancelled arc.Arc[SignalState]
+	detached  bool
+	released  bool
 }
 
 fn (mut task Task) drop() {
+	if task.released { return }
+	task.released = true
 	if !task.detached {
-		task.cancelled.store(true)
+		task.cancelled.get().value.store(true)
 	}
+	task.cancelled.drop()
 }
 
-// detach transfers responsibility to the executor; dropping this handle later
-// no longer cancels the scheduled operation.
-pub fn (mut task Task) detach() {
-	task.detached = true
+// detach consumes the handle, matching Rust Task::detach. The executor keeps
+// its independent signal owner, and this handle is released without cancelling.
+pub fn (task Task) detach() {
+	mut owner := task
+	owner.detached = true
+	owner.drop()
 }
 
 pub struct TaskQueue {
@@ -134,7 +158,7 @@ mut:
 }
 
 fn (counter &Counter) spawn_task(kind TaskKind, mut queue TaskQueue) Task {
-	cancelled := arc.new_atomic(false)
+	cancelled := new_signal(false)
 	queue.pending << PendingTask{counter.state.downgrade(), cancelled.clone(), kind}
 	return Task{ cancelled: cancelled }
 }
@@ -144,7 +168,7 @@ pub fn (counter &Counter) load(mut queue TaskQueue) Task {
 }
 
 pub fn (counter &Counter) reload(mut queue TaskQueue) {
-	mut task := counter.spawn_task(.reload, mut queue)
+	task := counter.spawn_task(.reload, mut queue)
 	task.detach()
 }
 
@@ -153,23 +177,30 @@ pub fn (counter &Counter) reload(mut queue TaskQueue) {
 pub fn (mut queue TaskQueue) run_until_parked() {
 	for queue.pending.len > 0 {
 		task := queue.pending.pop_left()
-		if task.cancelled.load() {
-			continue
+		run_pending(task)
+	}
+}
+
+fn run_pending(task PendingTask) {
+	mut pending := task
+	defer {
+		pending.owner.drop()
+		pending.cancelled.drop()
+	}
+	if pending.cancelled.get().value.load() { return }
+	mut owner := pending.owner.upgrade() or { return }
+	match pending.kind {
+		.load {
+			// Simulate loading data (e.g., from disk or network)
+			owner.get().count.store(100)
 		}
-		if owner := task.owner.upgrade() {
-			match task.kind {
-				.load {
-					// Simulate loading data (e.g., from disk or network)
-					owner.get().count.store(100)
-				}
-				.reload {
-					// Simulate reloading data in the background
-					owner.get().count.add(50)
-				}
-			}
-			owner.get().notifications.add(1)
+		.reload {
+			// Simulate reloading data in the background
+			owner.get().count.add(50)
 		}
 	}
+	owner.get().notifications.add(1)
+	owner.drop()
 }
 
 pub fn (counter &Counter) focus_handle() FocusHandle {
@@ -227,7 +258,7 @@ pub fn (counter &Counter) dispatch(action Action, mut queue TaskQueue) {
 		.increment { counter.increment() }
 		.decrement { counter.decrement() }
 		.load {
-			mut task := counter.load(mut queue)
+			task := counter.load(mut queue)
 			task.detach()
 		}
 		.reload { counter.reload(mut queue) }

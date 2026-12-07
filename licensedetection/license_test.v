@@ -67,3 +67,24 @@ fn test_worker_updates_and_metadata_size_guard() {
 	fs.size=~u64(0)
 	assert is_path_eligible(mut fs,'/root/LICENSE',&worker.patterns)==none
 }
+
+fn test_directive_bounds_keep_usize_width() {
+	text := '-- 0..4294967296\nhello'
+	parsed := parse_pattern(&text) or { panic(err) }
+	assert parsed.parts[0].match_any_chars.end == u64(4294967296)
+	assert parsed.approximate_max_length > u64(4294967296)
+}
+
+fn test_rust_whitespace_lines_and_regex_case_semantics() {
+	vertical_tab:='a\vb'
+	assert canonicalize_license_text(&vertical_tab)=='ab'
+	text:='\u2003--\u00a00..2\u2002optional:\u2003\nhi\rthere\n'
+	parsed:=parse_pattern(&text) or {panic(err)}
+	assert parsed.parts.len==1 && parsed.parts[0].optional
+	assert parsed.parts[0].text=='hi there'
+	assert parsed.approximate_max_length==u64(11)
+	for path in ['apache-2x0','apache_2😀0','licenſe','BSD-2-CLAUSE.txt'] {
+		assert license_filename(&path)
+	}
+	for path in ['apache-2\n0','LİCENSE','apache-2000'] {assert !license_filename(&path)}
+}

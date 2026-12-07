@@ -210,3 +210,20 @@ fn test_mutex_serializes_concurrent_cache_misses() {
 	thread_atlas.before_frame()
 	assert thread_record.writes.load() == 1
 }
+
+fn test_stale_upload_without_a_texture_is_drained() {
+	record := new_recorder()
+	context := new_context(record.clone(), 4096, .bgra8_unorm)
+	mut textures := WgpuAtlasTextures{
+		device: context.device.clone()
+		queue: context.queue.clone()
+		pending_uploads: [PendingUpload{
+			id: AtlasTextureId{0, .polychrome}
+			bounds: Bounds{ size: Size{1, 1} }
+			data: [u8(1), 2, 3, 4]
+		}]
+	}
+	textures.flush_uploads()
+	assert textures.pending_uploads.len == 0
+	assert record.writes.load() == 0
+}

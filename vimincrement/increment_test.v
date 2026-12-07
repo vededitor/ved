@@ -54,7 +54,9 @@ fn test_numeric_prefix_edges() {
 	literal_38 := '0x'
 	assert is_numeric_string(&literal_38)
 	literal_39 := '--0B101'
-	assert is_numeric_string(&literal_39)
+	assert !is_numeric_string(&literal_39)
+	single_prefix := '-0B101'
+	assert is_numeric_string(&single_prefix)
 	literal_40 := '-'
 	assert !is_numeric_string(&literal_40)
 	literal_41 := '1.2'

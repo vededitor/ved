@@ -42,17 +42,27 @@ pub:
 }
 
 pub fn (color Color) opacity(amount f64) Color {
-	return Color{color.r, color.g, color.b, color.a * amount}
+	factor := if amount < 0 {
+		f64(0)
+	} else if amount > 1 {
+		f64(1)
+	} else {
+		amount
+	}
+	return Color{color.r, color.g, color.b, color.a * factor}
 }
 
+// GPUI's Hsla::blend delegates to Rgba::blend. For a partial foreground it
+// interpolates RGB by the foreground alpha and preserves the background alpha.
+// This deliberately matches that helper for translucent themes as well.
 pub fn (background Color) blend(foreground Color) Color {
-	alpha := foreground.a + background.a * (1 - foreground.a)
-	if alpha == 0 { return Color{ a: 0 } }
+	if foreground.a >= 1 { return foreground }
+	if foreground.a <= 0 { return background }
 	return Color{
-		r: (foreground.r * foreground.a + background.r * background.a * (1 - foreground.a)) / alpha
-		g: (foreground.g * foreground.a + background.g * background.a * (1 - foreground.a)) / alpha
-		b: (foreground.b * foreground.a + background.b * background.a * (1 - foreground.a)) / alpha
-		a: alpha
+		r: background.r * (1 - foreground.a) + foreground.r * foreground.a
+		g: background.g * (1 - foreground.a) + foreground.g * foreground.a
+		b: background.b * (1 - foreground.a) + foreground.b * foreground.a
+		a: background.a
 	}
 }
 

@@ -19,6 +19,8 @@ destruction. Unit tests use a recorder and therefore do not require a GPU. `Tile
 and the key cache stand in for the missing `AtlasState` integration. `TileResult` represents
 Rust's result containing an optional tile; builder data is owned and upload functions borrow
 its bytes before making the required retained upload copy.
+Flushing moves that retained buffer into the synchronous write descriptor and explicitly
+releases it after the borrowed GPU write, or immediately if its texture is missing.
 
 The missing `etagere::BucketedAtlasAllocator` is isolated as a rectangle allocator adapter.
 Its functional guillotine allocator supports allocation, deallocation and space reuse;

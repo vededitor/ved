@@ -12,11 +12,12 @@ mutable window/application contexts; sandbox clicks send their owned URL to the 
 adapter. Duration formatting preserves the small pinned `util::time` helper.
 
 `Theme`, `Element`, `Window`, and `AppContext` are typed placeholders for missing native
-theme/rendering/event services. Colors implement alpha compositing for the subtle header
-background. `AppContext.opened_urls` records URL-open requests for the native adapter to
+theme/rendering/event services. Color blending follows the pinned GPUI helper: partial
+foregrounds interpolate RGB while retaining the background alpha, including translucent
+themes. Opacity factors clamp to the same zero-to-one range. `AppContext.opened_urls` records URL-open requests for the native adapter to
 execute. Native drawing, timing, and event delivery remain integration boundaries.
 
 Tests cover strict duration boundaries, all Stop-control cases, callback execution,
 failure exit-code tooltips, truncation spacing, sandbox links, rounded corners, command
-slots, color blending, and all seven preview examples. Ownership controls verify that
+slots, translucent-background color blending, and all seven preview examples. Ownership controls verify that
 configured headers consume their inputs and rendered trees can be cloned explicitly.

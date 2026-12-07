@@ -286,13 +286,25 @@ pub fn recent_change_block_from_event(stored_event &StoredEvent) ?RecentChangeBl
 }
 pub fn parse_unified_diff(diff &string) ([]string,[]string) {
 	mut old:=[]string{};mut new:=[]string{}
-	for line in diff.split_into_lines() {
+	for line in rust_diff_lines(diff) {
 		if line.starts_with('@@') || line.starts_with('---') || line.starts_with('+++') {continue}
 		if line.starts_with('-') {old<<line[1..]}
 		else if line.starts_with('+') {new<<line[1..]}
 		else if line.starts_with(' ') {old<<line[1..];new<<line[1..]}
 	}
 	return old,new
+}
+// Rust str::lines separates LF and CRLF, retaining standalone CR content.
+fn rust_diff_lines(text &string) []string {
+	mut result:=[]string{};mut start:=0
+	for i,ch in text.bytes() {
+		if ch==`\n` {
+			end:=if i>start && (*text)[i-1]==`\r` {i-1}else{i}
+			result<<text[start..end];start=i+1
+		}
+	}
+	if start<text.len {result<<text[start..]}
+	return result
 }
 pub fn limit_change_lines(lines []string,max_lines int) string {
 	if lines.len<=max_lines {return lines.join('\n')}

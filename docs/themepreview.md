@@ -9,7 +9,8 @@ record the corresponding notification. A split creates a fresh Overview page and
 Focus handles use `sync.arc`. Rendered trees own their strings and captured tooltip values;
 theme input is borrowed. Native theme data is supplied through `Theme`, including ordered
 colors and the upstream color debug representation where exact native tooltip text is wanted.
-`calculate_contrast_ratio` provides an HSL-to-sRGB relative-luminance adapter.
+`calculate_contrast_ratio` provides an HSL-to-sRGB relative-luminance adapter with the pinned
+WCAG 2.0 helper's exact `0.03928` linearization cutoff.
 
 `ApplicationHost` retains the detached new-workspace observer. `WorkspaceHost` registers the
 open action and accepts an owned preview in the active pane. These interfaces and `Element`

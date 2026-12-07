@@ -10,12 +10,15 @@ pub:
 
 pub type LineDiffAdapter = fn (&[]string, &[]string) []LineChange
 
+// Compute a unified diff with zero-based line offsets in hunk headers and a
+// configurable number of context lines around each change.
 pub fn unified_diff_with_context(old_text &string, new_text &string, old_start_line u32, new_start_line u32, context_lines u32) string {
 	return unified_diff_with_context_using(old_text, new_text, old_start_line, new_start_line, context_lines, line_diff_adapter)
 }
 
 // Native imara_diff may be connected here without changing any builder behavior.
 pub fn unified_diff_with_context_using(old_text &string, new_text &string, old_start_line u32, new_start_line u32, context_lines u32, compute LineDiffAdapter) string {
+	// The builder appends line terminators, so tokenize without them.
 	before := source_lines(old_text)
 	after := source_lines(new_text)
 	changes := compute(&before, &after)
@@ -24,6 +27,7 @@ pub fn unified_diff_with_context_using(old_text &string, new_text &string, old_s
 	return builder.finish()
 }
 
+// A unified diff builder that applies line-number offsets to hunk headers.
 pub struct OffsetUnifiedDiffBuilder['a] implements Owned {
 	before          &'a []string
 	after           &'a []string

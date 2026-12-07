@@ -56,21 +56,39 @@ mut:
 	activated int
 	web       bool
 	fail      bool
+	assets    ?Assets
+	events    []string
 }
 
-fn (mut host Host) load_fonts() bool { return host.fonts }
+fn (mut host Host) install_assets(assets Assets) {
+	host.assets = assets
+	host.events << 'assets'
+}
+
+fn (mut host Host) load_fonts() bool {
+	assert host.assets != none
+	host.events << 'fonts'
+	return host.fonts
+}
 
 fn (mut host Host) activate(ignore bool) {
 	assert !ignore
 	host.activated++
+	host.events << 'activate'
 }
 
-fn (mut host Host) web_init() { host.web = true }
+fn (mut host Host) web_init() {
+	host.web = true
+	host.events << 'web'
+}
 
-fn (mut host Host) open_window(options WindowOptions, view AnimationExample) ! {
+fn (mut host Host) open_window(options WindowOptions, content WindowContentFactory) ! {
 	assert options.width == 300 && options.height == 300 && options.centered
-	assert view.spring_phase == 0 && view.spring_damping == 14
+	host.events << 'open'
 	if host.fail { return error('window unavailable') }
+	view := content.build(mut host)
+	assert view.spring_phase == 0 && view.spring_damping == 14
+	host.events << 'content'
 	host.opened++
 }
 
@@ -78,16 +96,30 @@ fn test_startup_and_font_failure() {
 	mut host := Host{}
 	start(mut host) or { panic(err) }
 	assert host.web && host.opened == 1 && host.activated == 1
+	assert host.events == ['web', 'assets', 'fonts', 'open', 'activate', 'content']
 	mut unavailable := Host{ fonts: false }
 	main_example(mut unavailable) or { panic(err) }
 	assert unavailable.opened == 0
+	assert unavailable.events == ['assets', 'fonts']
 	mut failed := Host{ fail: true }
 	run_example(mut failed) or {
 		assert err.msg() == 'window unavailable'
 		assert failed.activated == 0
+		assert failed.events == ['assets', 'fonts', 'open']
 		return
 	}
 	assert false
+}
+
+fn test_registered_asset_provider_is_usable_by_the_host() {
+	mut host := Host{}
+	run_example(mut host) or { panic(err) }
+	provider := host.assets or { panic('application must retain the installed asset provider') }
+	path := os.join_path(os.temp_dir(), 'gpuianimation_registered_asset.svg')
+	os.write_file(path, '<svg>registered</svg>') or { panic(err) }
+	defer { os.rm(path) or {} }
+	data := provider.load(&path) or { panic(err) }
+	assert data.present && data.bytes == '<svg>registered</svg>'.bytes()
 }
 
 fn test_asset_loading_and_directory_listing() {

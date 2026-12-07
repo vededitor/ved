@@ -1,10 +1,13 @@
 module licensedetection
 
+import os
 import strconv
 import sync.arc
+import encoding.utf8
 
 pub enum OpenSourceLicense { apache2_0 bsd_zero bsd isc mit upl1_0 zlib }
 pub fn (license OpenSourceLicense) str() string { return license.spdx_identifier() }
+// SPDX identifiers, except that BSD variants are not distinguished.
 pub fn (license OpenSourceLicense) spdx_identifier() string {
 	return match license { .apache2_0 {'apache-2.0'} .bsd_zero {'0bsd'} .bsd {'bsd'} .isc {'isc'} .mit {'mit'} .upl1_0 {'upl-1.0'} .zlib {'zlib'} }
 }
@@ -19,19 +22,23 @@ pub fn (license OpenSourceLicense) patterns() []string {
 		.zlib { [$embed_file('patterns/zlib-pattern').to_string()] }
 	}
 }
-pub struct CharRange { pub: start int end int }
+pub struct CharRange { pub: start u64 end u64 }
 pub struct PatternPart implements IClone {
 pub mut:
+	// Matching text is optional. Its character skip applies only when text matches.
 	optional bool
+	// The range of character counts that may be skipped before matching text.
 	match_any_chars CharRange
+	// The text to match; an empty string is permitted.
 	text string
 }
-pub struct ParsedPattern { pub: parts []PatternPart approximate_max_length int }
+pub struct ParsedPattern { pub: parts []PatternPart approximate_max_length u64 }
 pub struct LicensePattern { pub: license OpenSourceLicense parts []PatternPart }
-pub struct LicensePatterns { pub: patterns []LicensePattern approximate_max_length int }
+pub struct LicensePatterns { pub: patterns []LicensePattern approximate_max_length u64 }
 pub fn new_patterns() LicensePatterns {
+	// TODO: Consider build-time serialization, like databake, to avoid runtime parsing.
 	mut patterns := []LicensePattern{}
-	mut max_length := 0
+	mut max_length := u64(0)
 	for license in [OpenSourceLicense.apache2_0,.bsd_zero,.bsd,.isc,.mit,.upl1_0,.zlib] {
 		sources := license.patterns()
 		for source in sources {
@@ -55,29 +62,34 @@ pub fn (patterns &LicensePatterns) detect(text &string) ?OpenSourceLicense {
 }
 fn part_is_default(part &PatternPart) bool { return !part.optional && part.match_any_chars == CharRange{} && part.text == '' }
 
-// Directives begin a pattern part; only the number of chunks is significant
-// for the optional marker, matching the Rust parser's actual acceptance.
+// A "-- 1..10" directive begins a pattern part with a character skip range;
+// adding an optional marker permits the part's text to be absent. A line
+// beginning with "--" must satisfy the directive grammar. Other lines form
+// the canonicalized text, joining whitespace and retaining alphanumeric text.
+// Only the number of chunks is significant for the optional marker, matching
+// the Rust parser's actual acceptance.
 pub fn parse_pattern(pattern_source &string) !ParsedPattern {
 	mut parts := []PatternPart{}
 	mut part := PatternPart{}
-	mut max_length := 0
-	for raw_line in pattern_source.split_into_lines() {
-		line := raw_line.trim_space()
+	mut max_length := u64(0)
+	for raw_line in rust_lines(pattern_source) {
+		line := trim_unicode_whitespace(&raw_line)
 		if line.starts_with('--') {
 			if !part_is_default(&part) { parts << part; part = PatternPart{} }
-			chunks := line[2..].fields()
+			directive := line[2..]
+			chunks := split_unicode_whitespace(&directive)
 			if chunks.len < 1 || chunks.len > 2 { return error('Invalid pattern directive: '+raw_line) }
 			if chunks.len == 2 { part.optional = true }
 			ranges := chunks[0].split('..')
 			if ranges.len != 2 { return error('Invalid pattern directive: '+raw_line) }
 			first := strconv.parse_uint(ranges[0],10,64) or { return error('Invalid pattern directive: '+raw_line) }
 			last := strconv.parse_uint(ranges[1],10,64) or { return error('Invalid pattern directive: '+raw_line) }
-			if first > last || last > u64(max_int) { return error('Invalid pattern directive: '+raw_line) }
-			part.match_any_chars = CharRange{int(first),int(last)}
-			max_length += int(last)
+			if first > last { return error('Invalid pattern directive: '+raw_line) }
+			part.match_any_chars = CharRange{first,last}
+			max_length += last
 			continue
 		}
-		max_length += raw_line.len + 1
+		max_length += u64(raw_line.len) + 1
 		canonical := canonicalize_license_text(&raw_line)
 		if canonical == '' { continue }
 		if part.text != '' { part.text += ' ' }
@@ -86,9 +98,10 @@ pub fn parse_pattern(pattern_source &string) !ParsedPattern {
 	if !part_is_default(&part) { parts << part }
 	return ParsedPattern{parts,max_length}
 }
-const max_int = 2147483647
 
-// Match from the end so flexible copyright/header ranges cannot steal suffixes.
+// Input must already be canonicalized. Visit pattern parts in reverse order
+// and match against the end of an input prefix, so flexible copyright/header
+// ranges cannot steal suffixes.
 pub fn check_pattern(pattern &[]PatternPart, input &string) bool {
 	mut input_ix := input.len
 	mut skip := CharRange{}
@@ -99,7 +112,7 @@ pub fn check_pattern(pattern &[]PatternPart, input &string) bool {
 			continue
 		}
 		end := n_chars_before_offset(skip.start,input_ix,input)
-		start := n_chars_before_offset(skip.end-skip.start+part.text.len,end,input)
+		start := n_chars_before_offset(skip.end-skip.start+u64(part.text.len),end,input)
 		subject := input[start..end]
 		if found := subject.last_index(part.text) {
 			input_ix = start + found
@@ -109,10 +122,10 @@ pub fn check_pattern(pattern &[]PatternPart, input &string) bool {
 	prefix := input[..input_ix]
 	return is_char_count_within_range(&prefix,skip)
 }
-pub fn n_chars_before_offset(char_count int, offset int, text &string) int {
+pub fn n_chars_before_offset(char_count u64, offset int, text &string) int {
 	if char_count == 0 { return offset }
 	mut at := offset
-	mut count := 0
+	mut count := u64(0)
 	for at > 0 && count < char_count {
 		at--
 		for at > 0 && (*text)[at] & 0xc0 == 0x80 { at-- }
@@ -121,16 +134,19 @@ pub fn n_chars_before_offset(char_count int, offset int, text &string) int {
 	return at
 }
 pub fn is_char_count_within_range(text &string, range CharRange) bool {
-	if text.len >= range.start*4 && text.len < range.end { return true }
-	if text.len < range.start || text.len >= range.end*4 { return false }
-	count := text.runes().len
+	if u64(text.len) >= range.start*4 && u64(text.len) < range.end { return true }
+	if u64(text.len) < range.start || u64(text.len) >= range.end*4 { return false }
+	count := u64(text.runes().len)
 	return count >= range.start && count < range.end
 }
+// Remove non-alphanumeric characters, lowercase ASCII, and collapse ASCII
+// whitespace. Preserve Unicode alphanumeric characters intentionally: they
+// must cause a mismatch outside portions that permit arbitrary license text.
 pub fn canonicalize_license_text(license &string) string {
 	mut out := []rune{}
 	mut pending_space := false
 	for ch in license.runes() {
-		if ch in [` `,`\t`,`\n`,`\r`,`\v`,`\f`] {
+		if ch in [` `,`\t`,`\n`,`\r`,`\f`] {
 			pending_space = out.len > 0
 		} else if rust_is_alphanumeric(ch) {
 			if pending_space { out << ` `; pending_space = false }
@@ -140,14 +156,22 @@ pub fn canonicalize_license_text(license &string) string {
 	return out.string()
 }
 
-// Exact expansion of the source's finite, case-insensitive filename regex.
+// Match common license locations in US and UK spelling. Expand the source's
+// case-insensitive filename grammar, preserving its unescaped dot in "2.0".
 pub fn license_filename(path &string) bool {
-	mut name := path.to_lower()
+	mut folded := []rune{}
+	for ch in path.runes() {
+		// Unicode simple case folding adds long-s to the ASCII letters present
+		// in this regex; full Unicode lowercasing would accept extra characters.
+		folded << if ch>=`A` && ch<=`Z` {ch+32} else if ch==rune(0x17f) {`s`} else {ch}
+	}
+	mut name := folded.string()
 	if name.ends_with('.txt') || name.ends_with('.md') { name = name[..name.last_index('.') or { name.len }] }
 	mut families := ['apache','bsd','0bsd','isc','mit','upl','zlib']
 	for separator in ['-','.', '_'] {
 		families << 'apache'+separator+'2'
-		families << 'apache'+separator+'2.0'
+		// Rust regex '.' matches one Unicode scalar other than a newline.
+		for ch in name.runes() {if ch!=`\n` {families << 'apache'+separator+'2'+ch.str()+'0'}}
 	}
 	for bsd in ['bsd','0bsd'] {
 		mut versions := [bsd.clone()]
@@ -175,6 +199,40 @@ pub fn license_filename(path &string) bool {
 		}
 	}
 	return false
+}
+
+// Rust str::lines separates LF/CRLF and preserves a standalone CR.
+fn rust_lines(text &string) []string {
+	mut result:=[]string{}
+	mut start:=0
+	for i,ch in text.bytes() {
+		if ch==`\n` {
+			end:=if i>start && (*text)[i-1]==`\r` {i-1}else{i}
+			result<<text[start..end]
+			start=i+1
+		}
+	}
+	if start<text.len {result<<text[start..]}
+	return result
+}
+fn trim_unicode_whitespace(text &string) string {
+	mut start:=0;mut end:=0;mut offset:=0;mut found:=false
+	for ch in text.runes() {
+		width:=ch.length_in_bytes()
+		if !utf8.is_space(ch) {if !found {start=offset;found=true};end=offset+width}
+		offset+=width
+	}
+	return if found {text[start..end]}else{''.to_owned()}
+}
+fn split_unicode_whitespace(text &string) []string {
+	mut result:=[]string{};mut start:=-1;mut offset:=0
+	for ch in text.runes() {
+		if utf8.is_space(ch) {if start>=0 {result<<text[start..offset];start=-1}}
+		else if start<0 {start=offset}
+		offset+=ch.length_in_bytes()
+	}
+	if start>=0 {result<<text[start..]}
+	return result
 }
 
 pub struct Metadata { pub: exists bool = true is_dir bool len u64 }
@@ -213,7 +271,7 @@ pub mut:
 }
 pub fn (mut worker Worker) process(path string, mut fs Fs) {
 	was := worker.eligible.len > 0
-	abs_path := worker.root.trim_right('/')+'/'+path
+	abs_path := os.join_path(worker.root,path)
 	if is_path_eligible(mut fs,abs_path,&worker.patterns) or { false } { worker.eligible[path.clone()] = true }
 	else { worker.eligible.delete(path) }
 	now := worker.eligible.len > 0
@@ -246,6 +304,7 @@ pub fn new(worktree &Worktree, mut runtime Runtime) LicenseDetectionWatcher {
 	task := runtime.start_worker(worker,paths)
 	return LicenseDetectionWatcher{kind:.local,state:state,task:task,subscription:subscription}
 }
+// Answer false until a matching open-source license has been found.
 pub fn (watcher &LicenseDetectionWatcher) is_project_open_source() bool {
 	return watcher.kind == .local && watcher.state.load()
 }

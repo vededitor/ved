@@ -82,3 +82,21 @@ fn test_component_preview_contains_all_seven_states() {
 	assert samples.examples[6].card.children[0].children[0].children[2].text == '(1h 1m 11s)'
 	assert samples.examples[0].card.children[0].children[1].children[0].text == 'cargo build --release'
 }
+
+fn test_translucent_header_blend_preserves_the_pinned_gpui_alpha() {
+	theme := Theme{
+		element_background: Color{ a: 0.5 }
+		editor_foreground:  Color{ r: 1, g: 1, b: 1 }
+	}
+	header := new_header('translucent', 'group', '/work', false).render(&theme)
+	assert math.abs(header.background.r - 0.025) < 0.000001
+	assert math.abs(header.background.g - 0.025) < 0.000001
+	assert math.abs(header.background.b - 0.025) < 0.000001
+	assert header.background.a == 0.5
+	background := Color{ r: 0.2, g: 0.4, b: 0.6, a: 0.3 }
+	foreground := Color{ r: 0.9, g: 0.7, b: 0.5 }
+	assert background.blend(foreground.opacity(0)) == background
+	assert background.blend(foreground) == foreground
+	assert foreground.opacity(-0.5).a == 0
+	assert foreground.opacity(1.5).a == 1
+}

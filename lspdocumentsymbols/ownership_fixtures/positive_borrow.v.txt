@@ -1,0 +1,9 @@
+module main
+import lspdocumentsymbols
+fn main() {
+	snapshot:=lspdocumentsymbols.Snapshot{text:'struct Foo'.to_owned()}
+	name:='Foo'.to_owned()
+	label:=lspdocumentsymbols.enriched_symbol_text(&name,lspdocumentsymbols.PointUtf16{},lspdocumentsymbols.PointUtf16{column:7},lspdocumentsymbols.PointUtf16{column:10},&snapshot) or {panic('missing')}
+	assert label.text=='struct Foo'
+	assert name=='Foo' && snapshot.text=='struct Foo'
+}

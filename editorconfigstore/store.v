@@ -114,6 +114,10 @@ pub fn (store &EditorconfigStore) local_editorconfig_settings(id u64) []ConfigRe
 	result<<store.internal_configs(id)
 	return result
 }
+fn (store &EditorconfigStore) external_content(path &string) ?string {
+	if *path !in store.external_entries {return none}
+	return store.external_entries[*path].get().content.clone()
+}
 pub fn (mut store EditorconfigStore) discover_local_external_configs_chain(id u64,root arc.Arc[string],fs arc.Arc[Fs],mut runtime Runtime) {
 	// We should only have one discovery task per worktree.
 	if id in store.local_external_config_discovery_tasks {return}
@@ -131,11 +135,12 @@ pub fn run_discovery(job &DiscoveryJob,mut store EditorconfigStore,mut runtime R
 	}
 	for dir in paths {
 		if job.worktree_id !in store.worktree_state {store.worktree_state[job.worktree_id]=WorktreeState{}}
-		// Register membership before watchers emit their first value.
+		// Register membership before watchers emit their first value, so they
+		// can route events to the right worktrees. set_configs populates this again.
 		store.worktree_state[job.worktree_id].external_config_paths[dir.clone()]=true
 		if dir in store.local_external_config_watchers {
-			if existing:=store.external_entries[dir] {
-				runtime.emit(ExternalConfigChanged{LocalSettingsPath{true,dir.clone()},existing.get().content.clone(),[job.worktree_id]})
+			if content:=store.external_content(&dir) {
+				runtime.emit(ExternalConfigChanged{LocalSettingsPath{true,dir.clone()},content,[job.worktree_id]})
 			} else {runtime.log_error('Watcher exists for '+dir+' but no config found in external_configs')}
 		} else {
 			task:=watch_local_external_config(job.fs.clone(),arc.new(dir.clone()),mut runtime)

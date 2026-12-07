@@ -7,8 +7,13 @@ Inline Rust tests are excluded; independent V tests exercise the same observable
 
 `Counter` owns an `arc.Arc` state, reference-counted focus token, and `Drop` subscription. Task
 queue entries hold `arc.Weak` state references. A dropped task handle cancels pending work;
-detaching preserves it. Dropped counters cannot be revived by queued tasks. State counters use
-atomic shared storage so callback ownership remains explicit without unsafe pointer aliases.
+detaching consumes the handle and preserves pending work. Dropped counters cannot be revived
+by queued tasks. State counters use atomic shared storage so callback ownership remains
+explicit without unsafe pointer aliases. Custom subscription/task destructors explicitly
+release their signal owners. Executor completion releases both the temporary strong view
+owner and the queued weak/signal owners, including cancelled and already-dropped-view paths.
+Reference-count regressions verify these releases; an ownership fixture rejects reusing a
+detached task handle.
 
 `ApplicationHost` is the placeholder for font setup and native/WebAssembly window creation.
 It receives owned view/focus values and typed window/key-binding descriptions. `Element`

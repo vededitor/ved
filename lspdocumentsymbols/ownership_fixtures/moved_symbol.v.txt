@@ -1,0 +1,8 @@
+module main
+import lspdocumentsymbols
+fn consume(symbol lspdocumentsymbols.DocumentSymbol) int {return symbol.name.len}
+fn main() {
+	symbol:=lspdocumentsymbols.DocumentSymbol{name:'Foo'.to_owned()}
+	assert consume(symbol)==3
+	println(symbol.name) // expected: use of moved value
+}

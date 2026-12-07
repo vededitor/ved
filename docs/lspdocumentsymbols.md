@@ -1,0 +1,9 @@
+# LSP document symbols
+
+Production translation of the pinned document-symbol cache, request dispatch and outline conversion. Version vectors retain partial-order comparisons; caches prune disconnected servers, fetch only missing servers, deduplicate covered in-flight work, reject stale fetch identities and discard completions after the buffer advances. Server/global refreshes invalidate cache and running state and propagate the refresh event. Remote dispatch preserves capability checks, single-server filters, request timeout, missing peer/store behavior, partial-response successes and all-error failure. Local dispatch collects per-server results.
+
+`Host` is the missing GPUI/RPC/LSP boundary. It owns scheduled `FetchJob` values, invokes `run_fetch` after the translated 30 ms timer, and resolves the shared task. `request_remote` supplies the asynchronously requested and concurrently decoded response batch; `request_local` supplies filtered native LSP results. Task and buffer handles have real Arc/Drop ownership so deduplicated requests share one resource; the host supplies release callbacks for native handles. These typed placeholders keep missing modules explicit.
+
+The UTF-16 snapshot adapter clips surrogate interiors according to left/right bias, and outline conversion preserves pre-order nesting, enriched same-line labels, Unicode leading whitespace, byte ranges, anchor bias and fallback labels. Returned text is an actual Arc owner. Configurable snapshot/native anchoring integration remains an adapter obligation; this standalone snapshot uses stable byte offsets for focused validation.
+
+Tests cover enrichment/attributes, Unicode UTF-16 boundaries, initial fetch and cache hits, shared in-flight tasks, newly added servers, stale completion races, refreshes, remote partial errors, unsupported buffers, task error fallback and version-vector incomparability. Ownership fixtures preserve immutable source borrows and reject a consumed symbol.

@@ -39,7 +39,9 @@ pub fn (edit &BorrowedEdit['a]) replacement['a]() &'a string {
 	return &(*edit.source)[edit.replacement_range.start..edit.replacement_range.end]
 }
 
+// Compute the unified diff between two strings.
 pub fn unified_diff(old_text &string,new_text &string) string { return unified_diff_with_offsets(old_text,new_text,0,0) }
+// Adjust unified hunk headers for the supplied zero-based starting line numbers.
 pub fn unified_diff_with_offsets(old_text &string,new_text &string,old_start_line u32,new_start_line u32) string {
 	return unified_diff_with_context(old_text,new_text,old_start_line,new_start_line,3)
 }
@@ -65,13 +67,17 @@ fn lines_with_terminators(text &string) []string {
 	if start<text.len { out << text[start..] }
 	return out
 }
+// Return the old and new row ranges changed between two strings.
 pub fn line_diff(old_text &string,new_text &string) []LineChange {
 	input:=Input{lines_with_terminators(old_text),lines_with_terminators(new_text)}
 	mut edits:=[]LineChange{}
 	for change in diff_internal(&input,line_diff_adapter) { edits << LineChange{change.old_rows,change.new_rows} }
 	return edits
 }
+// Return edits as old byte ranges and replacement strings. First diff lines,
+// then refine replacement hunks containing small numbers of lines by words.
 pub fn text_diff(old_text &string,new_text &string) []Edit { return text_diff_with_options(old_text,new_text,default_options()) }
+// Return the changed word byte ranges separately for old and new text.
 pub fn word_diff_ranges(old_text &string,new_text &string,options DiffOptions) WordRanges {
 	input:=Input{tokenize(old_text,&options),tokenize(new_text,&options)}
 	mut old:=[]Range{}
@@ -88,6 +94,8 @@ pub fn word_diff_ranges(old_text &string,new_text &string,options DiffOptions) W
 	}
 	return WordRanges{old,new}
 }
+// Compute character-level edits. Usually text_diff's word-level edits are
+// preferable; these replacements borrow the caller's new text.
 pub fn char_diff['a](old_text &'a string,new_text &'a string) []BorrowedEdit['a] {
 	input:=Input{tokenize_chars(old_text),tokenize_chars(new_text)}
 	mut edits:=[]BorrowedEdit['a]{}
@@ -96,6 +104,7 @@ pub fn char_diff['a](old_text &'a string,new_text &'a string) []BorrowedEdit['a]
 	}
 	return edits
 }
+// Use a supplied language scope's word characters for word-level refinement.
 pub fn text_diff_with_options(old_text &string,new_text &string,options DiffOptions) []Edit {
 	empty:=arc.new(''.to_owned())
 	input:=Input{lines_with_terminators(old_text),lines_with_terminators(new_text)}
@@ -158,13 +167,17 @@ pub fn tokenize(text &string,options &DiffOptions) []string {
 	mut start:=0
 	mut offset:=0
 	for ch in text.runes() {
-		kind:=if scope:=options.language_scope { classify(ch,scope.get()) } else { classify(ch,&LanguageScope{}) }
+		kind:=options.classify_char(ch)
 		if has_previous && (kind!=previous_kind || (kind==.punctuation && ch!=previous)) { out << text[start..offset]; start=offset }
 		previous=ch;previous_kind=kind;has_previous=true
 		offset+=ch.length_in_bytes()
 	}
 	if start<text.len { out << text[start..] }
 	return out
+}
+fn (options &DiffOptions) classify_char(ch rune) CharKind {
+	if scope:=options.language_scope {return classify(ch,scope.get())}
+	return classify(ch,&LanguageScope{})
 }
 pub fn token_len(tokens &[]string) int {
 	mut sum:=0

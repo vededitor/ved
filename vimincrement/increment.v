@@ -74,6 +74,7 @@ pub fn register(mut registry ActionRegistry) {
 	registry.register_action('vim::Increment', increment_action)
 	registry.register_action('vim::Decrement', decrement_action)
 }
+// Increment the number under the cursor or toggle boolean values.
 fn increment_action(mut vim Vim, stepped bool, mut host Host) {
 	host.record_current_action()
 	count := host.take_count() or { u64(1) }
@@ -81,6 +82,7 @@ fn increment_action(mut vim Vim, stepped bool, mut host Host) {
 	step := if stepped { int(count) } else { 0 }
 	vim.increment(i64(count), step, mut host)
 }
+// Decrement the number under the cursor or toggle boolean values.
 fn decrement_action(mut vim Vim, stepped bool, mut host Host) {
 	host.record_current_action()
 	count := host.take_count() or { u64(1) }
@@ -191,6 +193,7 @@ pub fn find_target(snapshot &Snapshot, start Point, end Point, need_range bool) 
 	offsets << total
 	mut start_index := runes.len
 	for i, offset in offsets { if offset >= start_offset { start_index = i; break } }
+	// Determine whether the character initially under the cursor is numeric.
 	mut first_char_is_num := start_index < runes.len && digit(runes[start_index], 16)
 	mut pre_char := ''
 	mut index := if start_index < runes.len { start_index } else { runes.len - 1 }
@@ -200,9 +203,13 @@ pub fn find_target(snapshot &Snapshot, start Point, end Point, need_range bool) 
 	for index >= 0 {
 		ch := runes[index]
 		offset = offsets[index]
+		// Respect the start-of-buffer, whitespace, and selection search boundaries.
 		if offset == 0 || whitespace(ch) || (need_range && offset <= start_offset) { break }
-		// A dash ends the backward scan and remains part of a negative number.
+		// Ctrl-A/Ctrl-X do not require whitespace before a number. A dash ends
+		// this scan so 05 in 2025-05-10 remains the selected number; the leading
+		// dash is then folded into that number as its negative sign.
 		if ch == `-` { break }
+		// Avoid allowing hexadecimal letters in a preceding word to influence it.
 		if first_char_is_num && !digit(ch, 16) && ch !in [`b`, `B`, `x`, `X`, `-`] {
 			if is_numeric_string(&pre_char) { break } else { first_char_is_num = false }
 		}
@@ -219,6 +226,7 @@ pub fn find_target(snapshot &Snapshot, start Point, end Point, need_range bool) 
 	mut is_num := false
 	for index < runes.len {
 		ch := runes[index]
+		// Stop at the end of a selection.
 		if need_range && offset >= end_offset { break }
 		has_next := index + 1 < runes.len
 		next := if has_next { runes[index + 1] } else { rune(0) }
@@ -227,7 +235,9 @@ pub fn find_target(snapshot &Snapshot, start Point, end Point, need_range bool) 
 		} else if target == '0' && ch in [`x`, `X`] && has_next && digit(next, 16) {
 			radix = 16; begin = -1; target = ''
 		} else if ch == `.` {
-			// Dots separate digit runs; a cursor within the current number keeps it.
+			// Dots separate digit runs, not floating-point components. When the
+			// cursor is in the current run, keep it (0.8|1.46 becomes 0.82.46).
+			// When the cursor follows the run (111.|.2), reset to find the next run.
 			on_number := is_num && begin >= 0 && (begin >= start_offset || start_offset < offset)
 			if on_number { finish = offset; break }
 			is_num = false; begin = -1; target = ''
@@ -239,8 +249,10 @@ pub fn find_target(snapshot &Snapshot, start Point, end Point, need_range bool) 
 			if begin < 0 { begin = offset }
 			target += ch.str()
 		} else if begin >= 0 && (is_num || is_toggle_word(&target)) {
+			// End the current match.
 			finish = offset; break
 		} else if ch == `\n` { break }
+		// Reset to match the next word.
 		else { is_num = false; begin = -1; target = '' }
 		offset += rune_byte_len(ch)
 		index++
@@ -253,7 +265,7 @@ pub fn find_target(snapshot &Snapshot, start Point, end Point, need_range bool) 
 }
 pub fn is_numeric_string(s &string) bool {
 	mut rest := s.clone()
-	for rest.starts_with('-') { rest = rest[1..] }
+	if rest.starts_with('-') { rest = rest[1..] }
 	if rest == '' { return false }
 	mut radix := 10
 	if rest.starts_with('0b') || rest.starts_with('0B') { rest = rest[2..]; radix = 2 }

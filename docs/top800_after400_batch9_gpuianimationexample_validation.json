@@ -47,7 +47,11 @@
     "scripts/audit_top800_after400_batch9.py": "5b144c80a065b623b752f170ad076ed495547f7311bbbb9580b779ddfc166669",
     "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
     "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
-    "docs/gpuianimationexample_translation.json": "b1ae4ab78ea00e2ba7f712983aebcc7e3181d219382a6b5e2ab1dae2d1b410c3"
+    "docs/gpuianimationexample_translation.json": "b1ae4ab78ea00e2ba7f712983aebcc7e3181d219382a6b5e2ab1dae2d1b410c3",
+    "examples/top800_after400_batch9/main.v": "ce519373c525942f710634b060808c10dcd316c926a8cc062c107fca591fa6be",
+    "scripts/collect_top800_after400_batch9.py": "1a64c444ba3b05b774d62160af12a2b17c37bc14eab54624638e4a1702eeb1a7",
+    "scripts/verify_top800_after400_batch9_selection.py": "2a8cbaf64de836f65d6dfcc0434d05c489ba85758e335523f970cda8a4e34248",
+    "scripts/audit_top400_coverage.py": "ccc1b353a2676282c9c53bb976c9b726414e9a2e109450a2f99cb5fbccf9e78d"
   },
   "source_audit": {
     "rank": 672,
@@ -70,16 +74,17 @@
     "tests": [
       {
         "file": "gpuianimationexample/animation_test.v",
-        "behavior_groups": 4,
+        "behavior_groups": 5,
         "compile": "passed",
-        "run": "passed"
+        "run": "passed",
+        "asan_ubsan": "passed"
       }
     ],
     "ownership_rejections": [
       {
         "fixture": "gpuianimationexample/ownership_fixtures/render_move.v.txt",
         "line": 8,
-        "diagnostic": "build/top800_after400_batch9/gpuianimationexample/gpuianimationexample_render_move.v:8:10: error: use of moved value: `first`; move occurs because `first` has type `gpuianimationexample.Element`, which does not implement `Copy`; value moved to `second`; consider cloning the value",
+        "diagnostic": "build/top800_after400_batch9/gpuianimationexample_gpuitestingexample_terminaltoolheader_themepreview_uidropdownmenu_wgpuatlas/gpuianimationexample_render_move.v:8:10: error: use of moved value: `first`; move occurs because `first` has type `gpuianimationexample.Element`, which does not implement `Copy`; value moved to `second`; consider cloning the value",
         "passed": true
       }
     ],
@@ -100,14 +105,15 @@
     "ownership_positive_controls": [
       {
         "fixture": "gpuianimationexample/ownership_fixtures/ownership_positive.v.txt",
-        "passed": true
+        "passed": true,
+        "asan_ubsan": "passed"
       }
     ],
-    "behavior_groups": 4
+    "behavior_groups": 5
   },
   "fingerprints": {
-    "gpuianimationexample/animation.v": "74227291f91f9adb53aa8280691ec6fe35f3b75846e7fd5a92ee979027c7d278",
-    "gpuianimationexample/animation_test.v": "02085ff0872036c5d6559ac31ba06e5aa396f83610f16a4f6f1a2544bf9f80bc",
+    "gpuianimationexample/animation.v": "36a54a0aa84ec3ed573e440af765a9a4da4c4b7b941d8a67272ec885cb0e7bd7",
+    "gpuianimationexample/animation_test.v": "caaae3c910a93f6d440309ec26c0fa71016837be78a3965ce4b04db30aef80c9",
     "gpuianimationexample/ownership_fixtures/ownership_positive.v.txt": "431d6c1d110f352823e5728b06bd25529dc574429c09ad28075d5bf40a87c20a",
     "gpuianimationexample/ownership_fixtures/render_move.v.txt": "df6420440920996dd795e506bbff79c52cc53e512114be35c6f251ee0b3f338a"
   }

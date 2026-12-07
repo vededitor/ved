@@ -134,6 +134,37 @@ See the [report](docs/top400_batch11_validation.md),
 Ports and reviewed corrections were pushed incrementally to `main`, preserving
 concurrent work.
 
+## Ninth ownership batch beyond rank 400
+
+Batch nine completes **20 previously untranslated sources**, with ranks 1–400
+excluded. Complete primary maps cover **295 production functions/declarations**,
+**366 original production comment tokens**, and **8,173 production-section Rust
+lines**. An immutable baseline proof checks prior maps, claims and reservations.
+
+Unmodified **V 0.5.3 f0140dc** (`f0140dc66b0050276277e580f5a06c3cc7e2b730`) passes
+all twenty production builds with `-ownership -gc none -no-skip-unused`,
+**114 behavior groups** normally and under **ASAN/UBSAN**,
+**23 expected ownership rejections**, and **21 imported positive controls** in
+both modes. The combined executable imports all twenty modules and passes fresh
+normal and sanitized builds/runs. The aggregate receipt verifies the current
+file, dependency, map and compiler identities of the collected module gates.
+
+Moves, named borrows, real Arc/Weak owners and explicit native cleanup preserve
+ownership. Targeted regressions verify task cancellation/detachment, retained
+cache owners, repeated logging refreshes, GPU resource release and native SQLite
+allocation cleanup. Global leak scanning is disabled; resource claims use the
+documented owner-count and native-lifetime checks. Missing services have typed
+adapters, with Histogram, tokenizer and rectangle-packing boundaries stated
+explicitly in the module notes.
+
+See the [source-by-source report](docs/top800_after400_batch9_validation.md),
+[aggregate receipt](docs/top800_after400_batch9_validation.json),
+[completed selection](docs/top800_after400_batch9_selection.json),
+[selection proof](docs/top800_after400_batch9_selection_proof.json) and
+[combined example](examples/top800_after400_batch9/main.v).
+Ports and reviewed corrections were pushed incrementally to `main`, preserving
+concurrent work.
+
 ## Eighth ownership batch beyond rank 400
 
 Batch eight completes **20 previously untranslated sources**, all after rank 400,

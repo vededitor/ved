@@ -250,21 +250,37 @@ pub:
 	centered bool = true
 }
 
+// The content factory is passed into the native window operation. Its mutable
+// context borrow keeps activation inside that operation and before creating the
+// view, as in the source's open_window callback.
+pub struct WindowContentFactory {}
+
+pub interface WindowContext {
+mut:
+	activate(ignoring_other_apps bool)
+}
+
+pub fn (_ WindowContentFactory) build(mut cx WindowContext) AnimationExample {
+	cx.activate(false)
+	return AnimationExample{}
+}
+
 // ApplicationHost stands in for gpui_platform and example_support/fonts.rs.
+// install_assets transfers the provider before the application startup callback.
 pub interface ApplicationHost {
 mut:
+	install_assets(assets Assets)
 	load_fonts() bool
-	open_window(options WindowOptions, view AnimationExample) !
-	activate(ignoring_other_apps bool)
+	open_window(options WindowOptions, content WindowContentFactory) !
 	web_init()
 }
 
 pub fn run_example(mut app ApplicationHost) ! {
+	app.install_assets(Assets{})
 	if !app.load_fonts() {
 		return
 	}
-	app.open_window(WindowOptions{}, AnimationExample{})!
-	app.activate(false)
+	app.open_window(WindowOptions{}, WindowContentFactory{})!
 }
 
 pub fn main_example(mut app ApplicationHost) ! {

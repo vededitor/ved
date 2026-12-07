@@ -99,3 +99,13 @@ fn test_workspace_observer_and_action() {
 	open_theme_preview(mut workspace, mut cx)
 	assert workspace.active != none
 }
+
+fn test_contrast_uses_the_pinned_wcag_threshold() {
+	assert linear_channel(0.03928) == 0.03928 / 12.92
+	channel := linear_channel(0.04)
+	expected := math.pow((0.04 + 0.055) / 1.055, 2.4)
+	assert math.abs(channel - expected) < 0.000000000001
+	assert math.abs(channel - 0.04 / 12.92) > 0.0000001
+	contrast := calculate_contrast_ratio(Hsla{ l: 0.04 }, Hsla{})
+	assert math.abs(contrast - (expected + 0.05) / 0.05) < 0.000000000001
+}

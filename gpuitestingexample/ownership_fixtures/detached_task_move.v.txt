@@ -1,0 +1,10 @@
+import gpuitestingexample
+
+fn main() {
+	mut cx := gpuitestingexample.ModelContext{}
+	counter := gpuitestingexample.new_counter(mut cx)
+	mut queue := gpuitestingexample.TaskQueue{}
+	task := counter.load(mut queue)
+	task.detach()
+	task.detach() // expected: use of moved value:
+}

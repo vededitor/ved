@@ -14,6 +14,9 @@ fn test_response_stop_order_and_diff_lines() {
 	diff:='--- old\n+++ new\n@@ -1 +1 @@\n-shared old\n+new\n context\n\\ No newline at end of file\n'
 	old,new:=parse_unified_diff(&diff)
 	assert old==['shared old','context'] && new==['new','context']
+	bare_cr:='-old\rinside\r\n+new\rinside\n context\r'
+	before,after:=parse_unified_diff(&bare_cr)
+	assert before==['old\rinside','context\r'] && after==['new\rinside','context\r']
 	assert limit_change_lines(['a','b','c','d','e'],4)=='a\nb\n...\ne'
 	assert limit_change_lines(['a'],0)=='...'
 }
