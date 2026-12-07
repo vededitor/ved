@@ -1,20 +1,27 @@
 module iosapplication
 import sync.arc
 
-fn launched(mut state ApplicationState) { state.set_memory_callback(warned) }
-fn warned(mut state ApplicationState) { state.quit_callback = quit }
-fn quit(mut state ApplicationState) {}
-fn received(mut state ApplicationState, urls []string) { state.delivered_urls << urls }
-fn replaced(mut state ApplicationState, phase Phase) { state.phases << phase; state.set_lifecycle_callback(second) }
-fn second(mut state ApplicationState, phase Phase) { state.phases << phase }
-fn removal(mut state ApplicationState, phase Phase) { state.phases << phase; _ := state.take_lifecycle_callback(); state.notify_app_lifecycle(.inactive) }
+struct LaunchCallback {}
+fn (mut _ LaunchCallback) call(mut state ApplicationState) { state.set_memory_callback(MemoryCallback{}) }
+struct MemoryCallback {}
+fn (mut _ MemoryCallback) call(mut state ApplicationState) { state.set_quit_callback(QuitCallback{}) }
+struct QuitCallback {}
+fn (mut _ QuitCallback) call(mut _ ApplicationState) {}
+struct ReceivedCallback {}
+fn (mut _ ReceivedCallback) call(mut state ApplicationState, urls []string) { state.delivered_urls << urls }
+struct ReplacedCallback {}
+fn (mut _ ReplacedCallback) call(mut state ApplicationState, phase Phase) { state.phases << phase; state.set_lifecycle_callback(SecondCallback{}) }
+struct SecondCallback {}
+fn (mut _ SecondCallback) call(mut state ApplicationState, phase Phase) { state.phases << phase }
+struct RemovalCallback {}
+fn (mut _ RemovalCallback) call(mut state ApplicationState, phase Phase) { state.phases << phase; _ := state.take_lifecycle_callback(); state.notify_app_lifecycle(.inactive) }
 fn close_second(mut state ApplicationState, window &WindowState, event WindowEvent) {
  if window.id == 1 && event.kind == .inactive { state.unregister_window_id(2) }
 }
 fn test_scene_lifecycle_and_reentrant_windows() {
  mut runtime := MainThreadRuntime{}
  mut platform := new_platform(1)
- run(mut runtime, mut platform, launched) or { panic(err) }
+ run(mut runtime, mut platform, LaunchCallback{}) or { panic(err) }
  app := new_app_delegate(&runtime)
  delegate := new_scene_delegate(&runtime)
  a := arc.new(WindowState{1})
@@ -47,15 +54,15 @@ fn test_scene_lifecycle_and_reentrant_windows() {
 }
 fn test_callback_slots_and_urls() {
  mut state := ApplicationState{}
- state.set_lifecycle_callback(replaced)
+ state.set_lifecycle_callback(ReplacedCallback{})
  state.notify_app_lifecycle(.foreground)
  state.notify_app_lifecycle(.active)
  assert state.phases == [.foreground, .active]
- state.set_lifecycle_callback(removal)
+ state.set_lifecycle_callback(RemovalCallback{})
  state.notify_app_lifecycle(.disconnected)
  state.notify_app_lifecycle(.foreground)
  assert state.phases == [.foreground, .active, .disconnected]
- state.set_url_callback(received)
+ state.set_url_callback(ReceivedCallback{})
  activity := Activity{browsing_web: true, webpage_url: 'https://example.com/thread/123?source=link#selection'.to_owned()}
  state.continue_user_activity(&activity)
  assert state.delivered_urls == [['https://example.com/thread/123?source=link#selection']]
@@ -80,5 +87,21 @@ fn released_scene_weak() arc.Weak[Scene] {
 }
 fn test_application_drop_releases_scene_owner() {
  weak := released_scene_weak()
+ assert weak.upgrade() == none
+}
+
+struct OwnedCallback {
+ owner arc.Arc[PlatformIdentity]
+}
+fn (mut callback OwnedCallback) call(mut _ ApplicationState) { assert callback.owner.get().id == 3 }
+fn released_callback_weak() arc.Weak[PlatformIdentity] {
+ owner := arc.new(PlatformIdentity{id: 3})
+ weak := owner.downgrade()
+ mut state := ApplicationState{}
+ state.set_memory_callback(OwnedCallback{owner})
+ return weak
+}
+fn test_callback_environment_is_owned_and_dropped() {
+ weak := released_callback_weak()
  assert weak.upgrade() == none
 }

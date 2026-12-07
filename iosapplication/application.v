@@ -49,9 +49,18 @@ pub:
  role string
  delegate_class string
 }
-pub type SimpleCallback = fn (mut ApplicationState)
-pub type LifecycleCallback = fn (mut ApplicationState, Phase)
-pub type UrlCallback = fn (mut ApplicationState, []string)
+pub interface SimpleCallback {
+mut:
+ call(mut ApplicationState)
+}
+pub interface LifecycleCallback {
+mut:
+ call(mut ApplicationState, Phase)
+}
+pub interface UrlCallback {
+mut:
+ call(mut ApplicationState, []string)
+}
 pub type WindowCallback = fn (mut ApplicationState, &WindowState, WindowEvent)
 pub struct ApplicationState implements Drop {
 pub mut:
@@ -59,11 +68,11 @@ pub mut:
  scene ?arc.Arc[Scene]
  display_link ?arc.Arc[DisplayLink]
  windows []arc.Weak[WindowState]
- finish_callback ?SimpleCallback
- quit_callback ?SimpleCallback
- memory_callback ?SimpleCallback
- lifecycle_callback ?LifecycleCallback
- url_callback ?UrlCallback
+ finish_callback []SimpleCallback
+ quit_callback []SimpleCallback
+ memory_callback []SimpleCallback
+ lifecycle_callback []LifecycleCallback
+ url_callback []UrlCallback
  window_callback ?WindowCallback
  memory_generation u64
  lifecycle_generation u64
@@ -106,7 +115,7 @@ pub fn run(mut runtime MainThreadRuntime, mut platform Platform, callback Simple
  if platform.application.running { return error('the iOS application is already running') }
  runtime.current = platform.identity.downgrade()
  platform.application.running = true
- platform.application.finish_callback = callback
+ platform.application.finish_callback << callback
  runtime.scene_delegate_registered = true
  runtime.native_main_requested = true
 }
@@ -154,32 +163,38 @@ pub fn (mut state ApplicationState) with_windows(event WindowEvent) {
  }
 }
 pub fn (mut state ApplicationState) finish_launching() {
- callback := state.finish_callback or { return }
- state.finish_callback = none
+ if state.finish_callback.len == 0 { return }
+ mut callback := state.finish_callback.pop()
  state.launch_count++
- callback(mut state)
+ callback.call(mut state)
 }
-pub fn (mut state ApplicationState) set_memory_callback(callback SimpleCallback) { state.memory_generation++; state.memory_callback = callback }
-pub fn (mut state ApplicationState) take_memory_callback() ?SimpleCallback {
- callback := state.memory_callback
+pub fn (mut state ApplicationState) set_memory_callback(callback SimpleCallback) {
  state.memory_generation++
- state.memory_callback = none
- return callback
+ if state.memory_callback.len > 0 { old := state.memory_callback.pop(); _ = old }
+ state.memory_callback << callback
+}
+pub fn (mut state ApplicationState) take_memory_callback() ?SimpleCallback {
+ state.memory_generation++
+ if state.memory_callback.len == 0 { return none }
+ return state.memory_callback.pop()
 }
 pub fn (mut state ApplicationState) notify_memory_warning() {
- callback := state.memory_callback or { return }
+ if state.memory_callback.len == 0 { return }
+ mut callback := state.memory_callback.pop()
  generation := state.memory_generation
- state.memory_callback = none
  state.memory_count++
- callback(mut state)
- if generation == state.memory_generation { state.memory_callback = callback }
+ callback.call(mut state)
+ if generation == state.memory_generation { state.memory_callback << callback }
 }
-pub fn (mut state ApplicationState) set_lifecycle_callback(callback LifecycleCallback) { state.lifecycle_generation++; state.lifecycle_callback = callback }
-pub fn (mut state ApplicationState) take_lifecycle_callback() ?LifecycleCallback {
- callback := state.lifecycle_callback
+pub fn (mut state ApplicationState) set_lifecycle_callback(callback LifecycleCallback) {
  state.lifecycle_generation++
- state.lifecycle_callback = none
- return callback
+ if state.lifecycle_callback.len > 0 { old := state.lifecycle_callback.pop(); _ = old }
+ state.lifecycle_callback << callback
+}
+pub fn (mut state ApplicationState) take_lifecycle_callback() ?LifecycleCallback {
+ state.lifecycle_generation++
+ if state.lifecycle_callback.len == 0 { return none }
+ return state.lifecycle_callback.pop()
 }
 pub fn (mut state ApplicationState) notify_app_lifecycle(phase Phase) {
  match phase {
@@ -191,20 +206,23 @@ pub fn (mut state ApplicationState) notify_app_lifecycle(phase Phase) {
    state.with_windows(WindowEvent{kind: .hidden})
   }
  }
- callback := state.lifecycle_callback or { return }
+ if state.lifecycle_callback.len == 0 { return }
+ mut callback := state.lifecycle_callback.pop()
  generation := state.lifecycle_generation
- state.lifecycle_callback = none
- callback(mut state, phase)
- if generation == state.lifecycle_generation { state.lifecycle_callback = callback }
+ callback.call(mut state, phase)
+ if generation == state.lifecycle_generation { state.lifecycle_callback << callback }
 }
-pub fn (mut state ApplicationState) set_url_callback(callback UrlCallback) { state.url_generation++; state.url_callback = callback }
+pub fn (mut state ApplicationState) set_url_callback(callback UrlCallback) {
+ state.url_generation++
+ if state.url_callback.len > 0 { old := state.url_callback.pop(); _ = old }
+ state.url_callback << callback
+}
 pub fn (mut state ApplicationState) open_urls(contexts &[]string) {
- if contexts.len == 0 { return }
- callback := state.url_callback or { return }
+ if contexts.len == 0 || state.url_callback.len == 0 { return }
+ mut callback := state.url_callback.pop()
  generation := state.url_generation
- state.url_callback = none
- callback(mut state, contexts.clone())
- if generation == state.url_generation { state.url_callback = callback }
+ callback.call(mut state, contexts.clone())
+ if generation == state.url_generation { state.url_callback << callback }
 }
 pub fn (mut state ApplicationState) continue_user_activity(activity &Activity) {
  if !activity.browsing_web { return }
@@ -222,11 +240,13 @@ pub fn (mut state ApplicationState) drop() {
   state.notifications.free()
   state.phases.free()
  }
- state.finish_callback = none
- state.quit_callback = none
- state.memory_callback = none
- state.lifecycle_callback = none
- state.url_callback = none
+ unsafe {
+  state.finish_callback.free()
+  state.quit_callback.free()
+  state.memory_callback.free()
+  state.lifecycle_callback.free()
+  state.url_callback.free()
+ }
  state.window_callback = none
 }
 fn (mut state ApplicationState) clear_scene() {
@@ -262,10 +282,10 @@ pub fn (delegate &AppDelegate) did_receive_memory_warning(mut platform Platform)
 }
 pub fn (delegate &AppDelegate) will_terminate(mut platform Platform) {
  _ := delegate.platform_guard(&platform) or { return }
- callback := platform.application.quit_callback or { return }
- platform.application.quit_callback = none
+ if platform.application.quit_callback.len == 0 { return }
+ mut callback := platform.application.quit_callback.pop()
  platform.application.quit_count++
- callback(mut platform.application)
+ callback.call(mut platform.application)
 }
 pub fn new_scene_delegate(runtime &MainThreadRuntime) SceneDelegate {
  platform := current_platform(runtime) or { return SceneDelegate{} }
@@ -339,4 +359,9 @@ pub fn (delegate &SceneDelegate) continue_user_activity(mut platform Platform, s
 pub fn (state &ApplicationState) display_link_handle() ?arc.Arc[DisplayLink] {
  if state.display_link != none { return state.display_link.clone() }
  return none
+}
+
+pub fn (mut state ApplicationState) set_quit_callback(callback SimpleCallback) {
+ if state.quit_callback.len > 0 { old := state.quit_callback.pop(); _ = old }
+ state.quit_callback << callback
 }
