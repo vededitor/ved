@@ -16,6 +16,8 @@ const command_specs = [
 	CommandSpec{ .open_path, 'Open File or Folder', 'Ctrl+O' },
 	CommandSpec{ .find_file, 'Find File', 'Ctrl+P' },
 	CommandSpec{ .new_tab, 'New Tab', 'Ctrl+N' },
+	CommandSpec{ .new_project_file, 'New File in Project', '' },
+	CommandSpec{ .new_project_folder, 'New Folder in Project', '' },
 	CommandSpec{ .save, 'Save File', 'Ctrl+S' },
 	CommandSpec{ .save_as, 'Save As', 'Ctrl+Shift+S' },
 	CommandSpec{ .reload, 'Reload File', 'Ctrl+Shift+R' },
@@ -142,7 +144,7 @@ fn (mut editor Editor) draw_command_palette() ! {
 		}
 		spec := &command_specs[editor.commands.matches[index].id]
 		mut right := layout.left + layout.width - 20
-		if layout.width >= 360 {
+		if layout.width >= 360 && spec.shortcut.len > 0 {
 			shortcut := command_shortcut(spec)
 			defer { unsafe { shortcut.free() } }
 			metrics := editor.window.measure_text(&shortcut, 12)!

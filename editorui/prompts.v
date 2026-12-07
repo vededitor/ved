@@ -52,7 +52,8 @@ fn (mut editor Editor) finish_pending() {
 }
 
 fn (mut editor Editor) cancel_prompt() {
-	preserve_scroll := editor.prompt in [.go_to_line, .project_search, .confirm_reload, .line_ending, .command_palette]
+	preserve_scroll := editor.prompt in [.go_to_line, .project_search, .confirm_reload, .line_ending,
+		.command_palette, .new_project_file, .new_project_folder]
 	editor.dismiss_prompt()
 	editor.pending = .none
 	editor.pending_save_path = ''
@@ -309,6 +310,10 @@ fn (mut editor Editor) submit_prompt(all bool) {
 	active := editor.active_tab
 	text := editor.prompt_text.clone()
 	match editor.prompt {
+		.new_project_file, .new_project_folder {
+			editor.create_project_entry(&text, editor.prompt == .new_project_folder)
+			return
+		}
 		.open {
 			if text.len == 0 {
 				editor.report('Enter a file or folder path.')

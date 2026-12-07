@@ -121,3 +121,54 @@ fn check_project_refresh(root &string) ! {
 	assert editor.document().text() == 'file01.txt', editor.status
 	println('editor integration: live project changes preserve the selected path and scroll position')
 }
+
+fn check_project_creation(root &string) ! {
+	project := os.join_path(*root, 'create-project')
+	source := os.join_path(project, 'src')
+	os.mkdir_all(source)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 320)!, 680, 320)!
+	enter := platform.key_enter
+	open_command_palette(mut editor, 'new file in project')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.status.contains('Open a project folder')
+	editor.open_path(project.clone())!
+	// The selected folder is initially collapsed. Creation reveals its child.
+	open_command_palette(mut editor, 'new folder in project')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .new_project_folder
+	editor.frame()!
+	send(mut editor, 0, 0, 'nästed')
+	send(mut editor, enter, 0, '')
+	nested := os.join_path(source, 'nästed')
+	assert editor.prompt == .none && os.is_dir(nested)
+
+	open_command_palette(mut editor, 'new file in project')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .new_project_file
+	send(mut editor, 0, 0, 'new file.v')
+	send(mut editor, enter, 0, '')
+	path := os.join_path(nested, 'new file.v')
+	assert editor.prompt == .none && os.exists(path)
+	assert editor.document().path == os.real_path(path)
+	assert editor.document().has_saved_file() && !editor.document().is_dirty()
+	send(mut editor, 0, 0, 'module main\n')
+	send(mut editor, `s`, platform.mod_control, '')
+	assert os.read_file(path)! == 'module main\n'
+
+	send(mut editor, `e`, platform.mod_control | platform.mod_shift, '')
+	open_command_palette(mut editor, 'new folder in project')
+	send(mut editor, enter, 0, '')
+	send(mut editor, 0, 0, 'sibling')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && os.is_dir(os.join_path(nested, 'sibling'))
+	open_command_palette(mut editor, 'new file in project')
+	send(mut editor, enter, 0, '')
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, 0, 0, '../escaped.txt')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .new_project_file && editor.status.contains('project-relative path')
+	assert !os.exists(os.join_path(*root, 'escaped.txt'))
+	send(mut editor, platform.key_escape, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(path)
+	println('editor integration: project file and folder creation, selected folder defaults, save, and cancel passed')
+}

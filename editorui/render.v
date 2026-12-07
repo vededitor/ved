@@ -182,6 +182,8 @@ fn (mut editor Editor) draw_prompt() ! {
 	editor.window.fill_rect(editorplatform.Rect{ x: left, y: top, width: width, height: height }, panel)!
 	title := match editor.prompt {
 		.open { 'Open file or folder' }
+		.new_project_file { 'New File in Project' }
+		.new_project_folder { 'New Folder in Project' }
 		.save_as { 'Save as' }
 		.find { 'Find text' }
 		.go_to_line { 'Go to Line' }
@@ -221,6 +223,8 @@ fn (mut editor Editor) draw_prompt() ! {
 		'Enter  Replace next     ${modifier}+Enter  Replace all     Esc  Close'
 	} else if editor.prompt == .go_to_line {
 		'Line or line:column     Enter  Go     Esc  Cancel'
+	} else if editor.prompt in [.new_project_file, .new_project_folder] {
+		'Project-relative path     Enter  Create     Esc  Cancel'
 	} else {
 		'Enter  Confirm     Esc  Cancel     ${modifier}+V  Paste'
 	}

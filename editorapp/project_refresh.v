@@ -10,20 +10,20 @@ pub fn (mut tree ProjectTree) check_disk() bool {
 		return false
 	}
 	if tree.root.len == 0 { return false }
-	mut changed := tree.check_directory(-1)
+	mut changed := tree.check_directory(-1, false)
 	for index := 0; index < tree.entries.len; index++ {
-		if tree.entries[index].expanded && tree.check_directory(index) { changed = true }
+		if tree.entries[index].expanded && tree.check_directory(index, false) { changed = true }
 	}
 	return changed
 }
 
-fn (mut tree ProjectTree) check_directory(index int) bool {
+fn (mut tree ProjectTree) check_directory(index int, force bool) bool {
 	root := index < 0
 	path := if root { tree.root.clone() } else { tree.entries[index].path.clone() }
 	defer { drop_owned(path) }
 	stamp := disk_stamp(&path)
 	previous := if root { tree.root_stamp } else { tree.entries[index].directory_stamp }
-	if previous == stamp { return false }
+	if !force && previous == stamp { return false }
 	depth := if root { 0 } else { tree.entries[index].depth + 1 }
 	mut available := stamp.is_directory()
 	children := if available {

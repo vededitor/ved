@@ -82,6 +82,15 @@ done
 wait_for_tab a-added.txt
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'New File in Project'
+xdotool key --clearmodifiers Return
+xdotool type --clearmodifiers --delay 15 'src/zz-created.txt'
+xdotool key --clearmodifiers Return
+wait_for_tab zz-created.txt
+[[ -f "$project_directory/src/zz-created.txt" && ! -s "$project_directory/src/zz-created.txt" ]]
+xdotool key --clearmodifiers ctrl+w
+wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+p
 xdotool type --clearmodifiers --delay 15 'src/nstd'
 xdotool key --clearmodifiers Return

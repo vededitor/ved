@@ -7,6 +7,8 @@ enum EditorCommand {
 	open_path
 	find_file
 	new_tab
+	new_project_file
+	new_project_folder
 	save
 	save_as
 	reload
@@ -84,6 +86,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.new_tab {
 			editor.add_tab(editorapp.new_untitled())
+			return
+		}
+		.new_project_file, .new_project_folder {
+			editor.begin_project_create(command == .new_project_folder)
 			return
 		}
 		.save { editor.save_document() }

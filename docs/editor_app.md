@@ -200,6 +200,13 @@ and collapse its subfolders. The tree skips Git metadata, directory symlinks,
 special files, and entries with invalid UTF-8 names. Open tabs stay available
 when you change the project root.
 
+Use **New File in Project** or **New Folder in Project** from the Command
+Palette. Enter a path relative to the project root. When the sidebar has focus,
+the prompt starts in the selected folder or the selected file's parent folder.
+The parent folder must already exist. New files open in a tab, and new folders
+are selected in the sidebar. Existing files and folders are protected from
+replacement. Creation paths cannot pass through directory symlinks.
+
 Ctrl+P opens **Find File**. Type part of a filename or a relative path, then
 use the arrow keys and Enter to open a result. You can also click a result.
 The picker uses Zed's translated fuzzy matcher and shows the 50 best matches
@@ -292,7 +299,7 @@ workspace, editor and project contracts remain available independently.
 | Buffer and document state | `Document implements Owned` uniquely contains `textbuffer.Buffer` |
 | Native window and rendering resources | `Window implements Owned, Drop`; moving transfers the one cleanup obligation |
 | Application | `Editor implements Owned` owns its window, project tree, and the document in each tab |
-| File descriptor | `SaveDescriptor implements Owned, Drop`, with explicit close and idempotent cleanup |
+| File descriptor | `FileDescriptor implements Owned, Drop`, with explicit close and idempotent cleanup |
 | Drawing / event handling / edits | Exclusive `mut` borrows; no native callback retains an `Editor` borrow |
 | Text crossing the native event boundary | Owned copy made before releasing native event storage |
 | Snapshots / clipboard / prompt strings | Owned strings; borrowed `&string` arguments are temporary call views |
@@ -435,6 +442,11 @@ Reopen Closed Tab passed document and application tests, live macOS AppKit
 and Linux arm64 X11 input checks, ownership checks, and ASan/UBSan with
 unmodified upstream **V 0.5.3 8bb29e4** at source revision
 `8bb29e4a481832480d70a6a22ff5428d04ad81cc`.
+
+Project file and folder creation passed document and application tests on
+macOS and Linux arm64, live X11 file creation, ownership checks, and ASan/UBSan.
+The macOS AppKit suite passed with the same unmodified upstream
+**V 0.5.3 815cd29** at source revision `815cd29a7cb201276676096695bd0234b4246dd8`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

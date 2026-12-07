@@ -58,6 +58,49 @@ fn test_project_refresh_tracks_root_and_expanded_folders() {
 	assert tree.entries.map(it.name) == ['assets', 'src']
 }
 
+fn test_create_project_entries_exclusively_inside_existing_folders() {
+	directory := document_test_directory()
+	defer { os.rmdir_all(directory) or {} }
+	root := os.join_path(directory, 'project')
+	source := os.join_path(root, 'src')
+	outside := os.join_path(directory, 'outside')
+	os.mkdir_all(source) or { panic(err) }
+	os.mkdir(outside) or { panic(err) }
+	os.symlink(outside, os.join_path(root, 'linked')) or { panic(err) }
+	mut tree := open_project_tree(root.clone()) or { panic(err) }
+	for name in ['../escape', '/absolute', 'src//file', 'src/.', '.git/config', 'a\x00b'] {
+		mut rejected := false
+		tree.entry_target(&name) or { rejected = true }
+		assert rejected
+	}
+	for name in ['missing/file', 'linked/file'] {
+		target := tree.entry_target(&name) or { panic(err) }
+		mut rejected := false
+		target.create(false) or { rejected = true }
+		assert rejected
+	}
+	assert !os.exists(os.join_path(root, 'missing'))
+	assert !os.exists(os.join_path(outside, 'file'))
+
+	new_folder := 'src/new'
+	folder := tree.entry_target(&new_folder) or { panic(err) }
+	folder.create(true) or { panic(err) }
+	assert os.is_dir(folder.path)
+	row := tree.reveal_created_entry(&folder) or { panic('New folder missing from project tree') }
+	assert tree.entries[row].name == 'new' && tree.entries[row].folder
+	new_file := 'src/new/é new.txt'
+	file := tree.entry_target(&new_file) or { panic(err) }
+	file.create(false) or { panic(err) }
+	assert os.read_file(file.path) or { panic(err) } == ''
+	os.write_file(file.path, 'keep me') or { panic(err) }
+	mut rejected := false
+	file.create(false) or { rejected = true }
+	assert rejected
+	assert os.read_file(file.path) or { panic(err) } == 'keep me'
+	file_row := tree.reveal_created_entry(&file) or { panic('New file missing from project tree') }
+	assert tree.entries[file_row].name == 'é new.txt' && tree.entries[file_row].depth == 2
+}
+
 fn test_project_text_skips_binary_invalid_and_oversized_files() {
 	directory := document_test_directory()
 	defer { os.rmdir_all(directory) or {} }

@@ -10,6 +10,8 @@ import time
 pub enum PromptKind {
 	none
 	open
+	new_project_file
+	new_project_folder
 	command_palette
 	file_picker
 	project_search
@@ -185,7 +187,8 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			editor.paste_waiting = false
 			editor.paste_valid = false
 			if !accepted { return }
-			if editor.is_picker_prompt() || editor.prompt in [.open, .save_as, .find, .go_to_line, .replace_query, .replace_value] {
+			if editor.is_picker_prompt() || editor.prompt in [.open, .save_as, .find, .go_to_line,
+				.replace_query, .replace_value, .new_project_file, .new_project_folder] {
 				editor.prompt_insert(event.text.clone())
 			} else if editor.prompt == .none && !editor.project.focused {
 				editor.tabs[active].document.break_undo_group()

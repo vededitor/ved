@@ -20,13 +20,13 @@ $if !windows {
 
 // A descriptor is an owning resource even though its representation is an int.
 // Moving it transfers the one close obligation; there is no cloning API.
-struct SaveDescriptor implements Owned, Drop {
+struct FileDescriptor implements Owned, Drop {
 mut:
 	fd int = -1
 }
 
 @[markused]
-fn (mut handle SaveDescriptor) drop() {
+fn (mut handle FileDescriptor) drop() {
 	$if !windows {
 		if handle.fd >= 0 {
 			C.close(handle.fd)
@@ -219,7 +219,7 @@ fn new_temporary_directory(parent &string) !string {
 	return error('Could not reserve a unique temporary save directory.')
 }
 
-fn open_save_descriptor(path &string, directory bool) !SaveDescriptor {
+fn open_save_descriptor(path &string, directory bool) !FileDescriptor {
 	$if windows {
 		return error('Missing Windows atomic replacement adapter.')
 	} $else {
@@ -230,11 +230,11 @@ fn open_save_descriptor(path &string, directory bool) !SaveDescriptor {
 		}
 		fd := C.open(&char(path.str), flags, 0o666)
 		if fd < 0 { return os.error_posix() }
-		return SaveDescriptor{ fd: fd }
+		return FileDescriptor{ fd: fd }
 	}
 }
 
-fn (mut handle SaveDescriptor) write_all(bytes &string) ! {
+fn (mut handle FileDescriptor) write_all(bytes &string) ! {
 	$if windows {
 		return error('Missing Windows atomic replacement adapter.')
 	} $else {
@@ -252,7 +252,7 @@ fn (mut handle SaveDescriptor) write_all(bytes &string) ! {
 	}
 }
 
-fn (mut handle SaveDescriptor) sync_and_close() ! {
+fn (mut handle FileDescriptor) sync_and_close() ! {
 	$if windows {
 		return error('Missing Windows atomic replacement adapter.')
 	} $else {
