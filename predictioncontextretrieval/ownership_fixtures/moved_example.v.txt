@@ -1,0 +1,8 @@
+module main
+import predictioncontextretrieval
+fn consume(value predictioncontextretrieval.ExampleSpec) {println(value.repository_url)}
+fn main() {
+	value := predictioncontextretrieval.ExampleSpec{repository_url:'repo'.to_owned()}
+	consume(value)
+	println(value.repository_url) // expected: use of moved value
+}

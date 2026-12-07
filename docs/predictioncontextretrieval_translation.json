@@ -1,0 +1,210 @@
+{
+  "module": "predictioncontextretrieval",
+  "rank": 592,
+  "source_path": "crates/edit_prediction_cli/src/retrieve_context.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "802fca21d4d5c31369cd63785e188aa9aa9fa031",
+  "production_ranges": [
+    [
+      1,
+      463
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Display for ContextRetrievalType",
+      "source_line": 41,
+      "file": "predictioncontextretrieval/retrieval.v",
+      "symbols": [
+        "ContextRetrievalType.str"
+      ]
+    },
+    {
+      "rust": "context_sources",
+      "rust_owner": "impl ContextRetrievalType",
+      "source_line": 59,
+      "file": "predictioncontextretrieval/retrieval.v",
+      "symbols": [
+        "ContextRetrievalType.context_sources"
+      ]
+    },
+    {
+      "rust": "context_sources_for_types",
+      "rust_owner": "free",
+      "source_line": 80,
+      "file": "predictioncontextretrieval/retrieval.v",
+      "symbols": [
+        "context_sources_for_types"
+      ]
+    },
+    {
+      "rust": "editable_context_sources",
+      "rust_owner": "free",
+      "source_line": 92,
+      "file": "predictioncontextretrieval/retrieval.v",
+      "symbols": [
+        "editable_context_sources"
+      ]
+    },
+    {
+      "rust": "run_context_retrieval",
+      "rust_owner": "free",
+      "source_line": 103,
+      "file": "predictioncontextretrieval/retrieval.v",
+      "symbols": [
+        "run_context_retrieval"
+      ]
+    },
+    {
+      "rust": "merge_context_files",
+      "rust_owner": "free",
+      "source_line": 204,
+      "file": "predictioncontextretrieval/retrieval.v",
+      "symbols": [
+        "merge_context_files"
+      ]
+    },
+    {
+      "rust": "coalesce_touching_excerpts",
+      "rust_owner": "free",
+      "source_line": 226,
+      "file": "predictioncontextretrieval/retrieval.v",
+      "symbols": [
+        "coalesce_touching_excerpts",
+        "coalesced_excerpts",
+        "merged_excerpt_text"
+      ]
+    },
+    {
+      "rust": "oracle_targets_from_expected_patches",
+      "rust_owner": "free",
+      "source_line": 282,
+      "file": "predictioncontextretrieval/retrieval.v",
+      "symbols": [
+        "oracle_targets_from_expected_patches"
+      ]
+    },
+    {
+      "rust": "refresh_paths",
+      "rust_owner": "free",
+      "source_line": 334,
+      "file": "predictioncontextretrieval/retrieval.v",
+      "symbols": [
+        "refresh_paths"
+      ]
+    },
+    {
+      "rust": "wait_for_language_servers_to_start",
+      "rust_owner": "free",
+      "source_line": 351,
+      "file": "predictioncontextretrieval/retrieval.v",
+      "symbols": [
+        "wait_for_language_servers_to_start",
+        "dispatch_lsp_event"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 226,
+      "text": "/// Sort a file's excerpts by position and merge those whose row ranges touch"
+    },
+    {
+      "source_line": 227,
+      "text": "/// or overlap. Touching excerpts render seamlessly in prompts (no `...`"
+    },
+    {
+      "source_line": 228,
+      "text": "/// separator), so keeping them separate splits edit addressing across a"
+    },
+    {
+      "source_line": 229,
+      "text": "/// boundary the model can't see and wastes adjacent marker tags (see"
+    },
+    {
+      "source_line": 230,
+      "text": "/// `TeacherJumpsPrompt::parse`)."
+    },
+    {
+      "source_line": 231,
+      "text": "///"
+    },
+    {
+      "source_line": 232,
+      "text": "/// A merged excerpt keeps the minimum `order` (and that excerpt's context"
+    },
+    {
+      "source_line": 233,
+      "text": "/// source), so the highest-priority content still survives budget-based"
+    },
+    {
+      "source_line": 234,
+      "text": "/// selection downstream; the tradeoff is that lower-priority touching"
+    },
+    {
+      "source_line": 235,
+      "text": "/// content is now selected together with it."
+    },
+    {
+      "source_line": 249,
+      "text": "// Touching or overlapping. Shared rows come from the same buffer"
+    },
+    {
+      "source_line": 250,
+      "text": "// snapshot, so drop the duplicated prefix of the new excerpt and"
+    },
+    {
+      "source_line": 251,
+      "text": "// append the rest."
+    },
+    {
+      "source_line": 254,
+      "text": "// An unterminated final line means `last` includes the"
+    },
+    {
+      "source_line": 255,
+      "text": "// content of its `row_range.end` row itself."
+    },
+    {
+      "source_line": 259,
+      "text": "// The excerpt has fewer lines than its row range claims;"
+    },
+    {
+      "source_line": 260,
+      "text": "// leave it unmerged rather than corrupt the text."
+    },
+    {
+      "source_line": 295,
+      "text": "// Index of the target whose old-side rows the current hunk headers"
+    },
+    {
+      "source_line": 296,
+      "text": "// refer to. Hunk old rows refer to the file's current state only for"
+    },
+    {
+      "source_line": 297,
+      "text": "// the first expected patch; later patches drift, but the snippet"
+    },
+    {
+      "source_line": 298,
+      "text": "// padding absorbs small offsets."
+    },
+    {
+      "source_line": 359,
+      "text": "// Determine which servers exist for this buffer, and which are still starting."
+    },
+    {
+      "source_line": 426,
+      "text": "// Phase 1: wait for all servers to start."
+    },
+    {
+      "source_line": 440,
+      "text": "// Save the buffer so the server sees the current content and kicks off diagnostics."
+    },
+    {
+      "source_line": 445,
+      "text": "// Phase 2: wait for all servers to finish their diagnostic pass."
+    }
+  ]
+}

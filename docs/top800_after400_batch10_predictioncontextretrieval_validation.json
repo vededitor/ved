@@ -1,0 +1,118 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 e34fe25",
+    "launcher_version": "V 0.5.3 e34fe25",
+    "revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "e34fe25",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52",
+    "ownership_executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch10.py": "d00c02fd8114b4b9d8ae20f0b1cd8b2a662e09c981ba1373aa5a8e1457559e00",
+    "scripts/audit_top800_after400_batch10.py": "f70da23e69801a8e82e7311c33b60da86446f0051f90e377b458f9d08dc7b03c",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/predictioncontextretrieval_translation.json": "8b05c5eabe3c9002ba12a57884f7475bc38e400b5dfa1acaf1e7d2a03e142794"
+  },
+  "source_audit": {
+    "rank": 592,
+    "module": "predictioncontextretrieval",
+    "source_path": "crates/edit_prediction_cli/src/retrieve_context.rs",
+    "source_blob": "802fca21d4d5c31369cd63785e188aa9aa9fa031",
+    "production_functions": 10,
+    "production_comment_tokens": 25,
+    "passed": true
+  },
+  "module": {
+    "rank": 592,
+    "module": "predictioncontextretrieval",
+    "source_path": "crates/edit_prediction_cli/src/retrieve_context.rs",
+    "source_blob": "802fca21d4d5c31369cd63785e188aa9aa9fa031",
+    "production_functions": 10,
+    "production_comment_tokens": 25,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "predictioncontextretrieval/retrieval_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "predictioncontextretrieval/ownership_fixtures/moved_example.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch10/predictioncontextretrieval/predictioncontextretrieval_moved_example.v:7:10: error: use of moved value: `value.repository_url`; move occurs because `value.repository_url` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "predictioncontextretrieval/ownership_fixtures/positive_borrow.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "predictioncontextretrieval/lease_probe.h": "620813a90faa81205b3637e862aee483831684944d8361c9d9fdf7e5f24209c2",
+    "predictioncontextretrieval/ownership_fixtures/moved_example.v.txt": "82261f5e379cf98bf193368e3d8b620c0b192aaf27ef3911cc996a12ed81d5dd",
+    "predictioncontextretrieval/ownership_fixtures/positive_borrow.v.txt": "daa6d3fa4ec06e6508a2de255519e2df1ec6da5cf004dcb0ff8135da0b0e36cc",
+    "predictioncontextretrieval/retrieval.v": "e40ab164fe16c162d5b06feec958604a44c774ec7a4d7b5aa343f06746e4396a",
+    "predictioncontextretrieval/retrieval_test.v": "2cd56bab6cd10e86cca3141de02f2cdcdf4c95acd5ea22461dfebef25ea4c7a2",
+    "predictioncontextretrieval/source_comments.v": "3d8a9460784c4f6104745bdb850e43dcec74c2c71e3645059cffaa10bad4b65e"
+  }
+}

@@ -1,0 +1,10 @@
+module main
+import predictioncontextretrieval
+fn main() {
+	text := 'α\n界'.to_owned()
+	assert (predictioncontextretrieval.line_start_offset(&text,1) or {panic('missing line')})==3
+	assert text=='α\n界'
+	kinds := [predictioncontextretrieval.ContextRetrievalType.current_file,.all]
+	sources := predictioncontextretrieval.context_sources_for_types(&kinds)
+	assert sources.len==7 && kinds.len==2
+}
