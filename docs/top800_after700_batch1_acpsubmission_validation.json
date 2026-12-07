@@ -71,13 +71,19 @@
     "tests": [
       {
         "file": "acpsubmission/behavior_test.v",
-        "behavior_groups": 6,
+        "behavior_groups": 10,
         "compile": "passed",
         "run": "passed",
         "asan_ubsan": "passed"
       }
     ],
     "ownership_rejections": [
+      {
+        "fixture": "acpsubmission/ownership_fixtures/send_consumes.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after700_batch1/acpsubmission/acpsubmission_send_consumes.v:6:2: error: use of moved value: `sender`; move occurs because `sender` has type `acpsubmission.SignalSender`, which does not implement `Copy`; value moved into function `acpsubmission.SignalSender.send`; consider cloning the value",
+        "passed": true
+      },
       {
         "fixture": "acpsubmission/ownership_fixtures/sender_move.v.txt",
         "line": 7,
@@ -112,16 +118,17 @@
         "asan_ubsan": "passed"
       }
     ],
-    "behavior_groups": 6
+    "behavior_groups": 10
   },
   "fingerprints": {
-    "acpsubmission/activity.v": "b31d781e91215294d75b2352a470c26967b1a5a03c859170f493c39ff028945f",
-    "acpsubmission/behavior_test.v": "32403c77e578db5915dbb70965a41b0a8e510f426488ba402885bcaedd0d954a",
-    "acpsubmission/ownership.v": "00a8e65da8b904343b6e00f3ba32543e7a145b5140bb5c98718b723e9154a00a",
+    "acpsubmission/activity.v": "a082ec0b1fcedad79043c42e7bd14bd5c8d41b75760cc120d5385d5b06623bae",
+    "acpsubmission/behavior_test.v": "3f13fceaa55253d78cf5e2eb0f5f646f0dd8f9107913f6d7668477a831531970",
+    "acpsubmission/ownership.v": "955fa4c9719c1541dcd950e9c97de0ff8f54477d5b8c0c656298c745f20939ac",
     "acpsubmission/ownership_fixtures/positive.v.txt": "946b8ade4a11a18362f57137fa9762bf79044b38b66b09e16760dabffc73acd4",
+    "acpsubmission/ownership_fixtures/send_consumes.v.txt": "e303385b6d6d276e2fed34d72a6eaf7250b1177ce762106ab55e1b949d685cd3",
     "acpsubmission/ownership_fixtures/sender_move.v.txt": "551a2b2c13f35900962367e4551302f7283d80588b37a2120e680d796daf8f98",
     "acpsubmission/ownership_fixtures/submission_move.v.txt": "8ecafa1500ecc03f027257b21ab5370660a7d2ad5bb2fdec1848e4e404fae562",
     "acpsubmission/source_comments.v": "d5b4d214d2f8c847bbd2fbbdcfecd6f0160f81f31cd2a3e9d11bf091354f7c21",
-    "acpsubmission/tracker.v": "87d9f6fd65db7061e5e1568d028ba79a82e7c84afdb0ebbea7980ad4d95976f6"
+    "acpsubmission/tracker.v": "8152b232ed53305da68074c09f0133225015d34d1f790989507dd4e4406e95e8"
   }
 }

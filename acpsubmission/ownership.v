@@ -20,21 +20,35 @@ pub fn signal_channel() (SignalSender,SignalReceiver) {
  sender:=SignalSender{state:state.clone(),alive:alive.clone()}
  return sender,SignalReceiver{state:state,alive:alive}
 }
-pub fn (sender &SignalSender) send(value bool) bool {
+// Sending consumes the endpoint, as futures::oneshot::Sender::send does.
+pub fn (sender SignalSender) send(value bool) bool {
+ defer {drop_owned(sender)}
+ return sender.complete(value)
+}
+// Shared state access remains borrowed until the consumed endpoint is released.
+fn (sender &SignalSender) complete(value bool) bool {
  if !sender.alive.load() {return false}
  return sender.state.compare_and_swap(0,if value {2} else {1})
 }
-pub fn (mut sender SignalSender) drop() {sender.state.compare_and_swap(0,3)}
+pub fn (mut sender SignalSender) drop() {
+ sender.state.compare_and_swap(0,3)
+ sender.state.drop()
+ sender.alive.drop()
+}
 pub fn (receiver &SignalReceiver) status() SignalStatus {
  return match receiver.state.load() {1 {.failed} 2 {.succeeded} 3 {.abandoned} else {.pending}}
 }
-pub fn (mut receiver SignalReceiver) drop() {receiver.alive.store(false)}
+pub fn (mut receiver SignalReceiver) drop() {
+ receiver.alive.store(false)
+ receiver.state.drop()
+ receiver.alive.drop()
+}
 
 // GPUI Task cancellation is represented by an owned cancellation guard. The
 // external executor holds another atomic owner and observes this exact flag.
 pub struct Task implements Drop {cancelled arc.Atomic[bool]}
 pub fn task_guard(cancelled arc.Atomic[bool]) Task {return Task{cancelled:cancelled}}
-pub fn (mut task Task) drop() {task.cancelled.store(true)}
+pub fn (mut task Task) drop() {task.cancelled.store(true);task.cancelled.drop()}
 
 pub struct PromptResponse implements IClone {pub: message_id string stop_reason string}
 pub enum ResponseKind { legacy_completed accepted }
@@ -56,6 +70,14 @@ pub mut:
 /// Dropping it instead means application was abandoned.
 pub fn ordered(response ReceiptFuture,applied SignalSender) ReceiptSubmission {return ReceiptSubmission{response:response,applied:applied}}
 pub fn from_task(response ReceiptFuture) ReceiptSubmission {return ReceiptSubmission{response:response}}
+pub fn (mut receipt ReceiptSubmission) acknowledge(value bool) bool {
+ if sender:=receipt.applied {
+  sent:=sender.send(value)
+  receipt.applied=none
+  return sent
+ }
+ return false
+}
 
 pub struct SubmissionId {pub: value u64}
 pub fn (id SubmissionId) as_u64() u64 {return id.value}

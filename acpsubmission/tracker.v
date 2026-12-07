@@ -2,6 +2,7 @@
 module acpsubmission
 
 import sync.arc
+import log
 
 pub enum StateKind { pending accepted disconnected completed failed cancelled }
 pub struct SubmissionState implements IClone {
@@ -40,7 +41,8 @@ pub interface ReceiptSessionSubmissions { identity() string }
 pub struct SubmissionTransport implements IClone {
 pub:
  kind TransportKind
- service ?arc.Arc[ReceiptSessionSubmissions]
+ // Zero or one owner allows a genuine borrow without Option promotion.
+ service []arc.Arc[ReceiptSessionSubmissions]
 }
 struct RecordEntry {id SubmissionId mut: record SubmissionRecord}
 pub struct SessionSubmissions {
@@ -55,7 +57,7 @@ pub fn new_session(transport SubmissionTransport) SessionSubmissions {return Ses
 pub fn (session &'a SessionSubmissions) transport['a]() &'a SubmissionTransport {return &session.transport_value}
 pub fn (session &'a SessionSubmissions) receipt_transport['a]() ?&'a arc.Arc[ReceiptSessionSubmissions] {
  if session.transport_value.kind!=.receipt {return none}
- if service:=session.transport_value.service {return &service}
+ if session.transport_value.service.len>0 {return &session.transport_value.service[0]}
  return none
 }
 fn (session &SessionSubmissions) index(id SubmissionId) ?int {for i in 0..session.records.len {if session.records[i].id==id {return i}};return none}
@@ -85,7 +87,7 @@ pub fn (mut session SessionSubmissions) register(content arc.Arc[[]ContentBlock]
  return id
 }
 pub fn (mut session SessionSubmissions) track(id SubmissionId,task Task,disconnect_sender ?SignalSender) {
- i:=session.index(id) or {return}
+ i:=session.index(id) or {drop_owned(task);drop_owned(disconnect_sender);return}
  session.records[i].record.task=task
  session.records[i].record.disconnect_sender=disconnect_sender
 }
@@ -97,10 +99,11 @@ pub fn (mut session SessionSubmissions) settle(id SubmissionId,state SubmissionS
    // A ready receipt can race with disconnect cleanup. Retain its
    // acceptance evidence without reopening the disconnected record.
    if session.records[i].record.state.receipt==none && state.kind==.accepted {
-    if receipt:=state.receipt {session.records[i].record.state.receipt=receipt.clone();changed=true}
+    if receipt:=clone_receipt(&state) {session.records[i].record.state.receipt=receipt;changed=true}
    }
+   drop_owned(state)
   } else {session.records[i].record.state=state;changed=true}
- }
+ } else {drop_owned(state)}
  session.prune()
  return changed
 }
@@ -110,9 +113,11 @@ pub fn (mut session SessionSubmissions) disconnect() []SubmissionId {
  for i in 0..session.records.len {
   kind:=session.records[i].record.state.kind
   if kind!=.pending && !(kind==.accepted && !session.records[i].record.state.echoed) {continue}
-  receipt:=if kind==.accepted {session.records[i].record.state.receipt} else {none}
-  session.records[i].record.state=SubmissionState{kind:.disconnected,receipt:if value:=receipt {value.clone()} else {none}}
-  if sender:=session.records[i].record.disconnect_sender {sender.send(true)}
+  receipt:=if kind==.accepted {clone_receipt(&session.records[i].record.state)} else {none}
+  session.records[i].record.state=SubmissionState{kind:.disconnected,receipt:receipt}
+  if sender:=session.records[i].record.disconnect_sender {
+   if !sender.send(true) {log.debug('Submission already finished before disconnect notification')}
+  }
   session.records[i].record.disconnect_sender=none
   changed << session.records[i].id
  }
@@ -122,12 +127,23 @@ pub fn (mut session SessionSubmissions) observe_echo(message_id &string) []Submi
  mut changed:=[]SubmissionId{}
  for i in 0..session.records.len {
   if session.records[i].record.state.kind!=.accepted || session.records[i].record.state.echoed {continue}
-  if receipt:=session.records[i].record.state.receipt {
-   if receipt.message_id==*message_id {session.records[i].record.state.echoed=true;changed << session.records[i].id}
+  if receipt_matches(&session.records[i].record.state,message_id) {
+   session.records[i].record.state.echoed=true
+   changed << session.records[i].id
   }
  }
  session.prune()
  return changed
+}
+// Read through an immutable borrow. Extracting from a mutable Option projection
+// takes its payload in current V ownership mode, which would erase the receipt.
+fn clone_receipt(state &SubmissionState) ?PromptResponse {
+ if receipt:=state.receipt {return receipt.clone()}
+ return none
+}
+fn receipt_matches(state &SubmissionState,message_id &string) bool {
+ if receipt:=state.receipt {return receipt.message_id==*message_id}
+ return false
 }
 pub fn (mut session SessionSubmissions) forget(id SubmissionId) bool {
  i:=session.index(id) or {return false}

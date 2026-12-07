@@ -1,0 +1,9 @@
+module main
+import themesettings
+fn main() {
+ source:=themesettings.ThemeFamilyContent{name:'Family'.to_owned(),author:'Author'.to_owned()}
+ provider:=themesettings.PaletteProvider(themesettings.MissingPaletteProvider{})
+ family:=themesettings.refine_theme_family(source,&provider) or {panic(err)}
+ assert family.name=='Family'
+ println(source.name) // expected: use of moved value
+}

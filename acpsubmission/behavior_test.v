@@ -5,7 +5,7 @@ import sync.arc
 
 struct ReceiptHost {}
 fn (host ReceiptHost) identity() string {return 'test-receipt'}
-fn receipt_session() SessionSubmissions {return new_session(SubmissionTransport{kind:.receipt,service:arc.new(ReceiptSessionSubmissions(ReceiptHost{}))})}
+fn receipt_session() SessionSubmissions {return new_session(SubmissionTransport{kind:.receipt,service:[arc.new(ReceiptSessionSubmissions(ReceiptHost{}))]})}
 fn content(text string) arc.Arc[[]ContentBlock] {return arc.new([ContentBlock{kind:'text',text:text}])}
 fn accepted(id string,echoed bool) SubmissionState {return SubmissionState{kind:.accepted,receipt:PromptResponse{message_id:id},echoed:echoed}}
 fn test_registration_unsettled_echo_and_pruning() {
@@ -134,11 +134,74 @@ fn test_future_poll_and_receipt_acknowledgement() {
  response:=receipt.response.poll() or {panic(err)}
  assert response.ready
  assert receiver.status()==.pending
- if acknowledgement:=receipt.applied {assert acknowledgement.send(true)}
- receipt.applied=none
+ assert receipt.acknowledge(true)
+ assert !receipt.acknowledge(true)
  assert receiver.status()==.succeeded
  plain:=from_task(ReadyReceipt{})
  assert plain.applied==none
  assert SubmissionCancelled{}.msg()=='Submission cancelled before acceptance'
  assert SubmissionDisconnected{}.msg().contains('acceptance was confirmed')
+}
+fn sender_after_receiver_drop() SignalSender {
+ sender,receiver:=signal_channel()
+ assert receiver.status()==.pending
+ return sender
+}
+fn test_send_consumes_endpoint_and_detects_dropped_receiver() {
+ sender,receiver:=signal_channel()
+ assert sender.send(false)
+ assert receiver.status()==.failed
+ closed:=sender_after_receiver_drop()
+ assert !closed.send(true)
+}
+fn test_tracking_missing_record_releases_both_owned_inputs() {
+ mut session:=receipt_session()
+ cancelled:=arc.new_atomic(false)
+ sender,receiver:=signal_channel()
+ session.track(SubmissionId{value:404},task_guard(cancelled.clone()),sender)
+ assert cancelled.load()
+ assert receiver.status()==.abandoned
+}
+fn test_echo_preserves_unmatched_and_retained_latest_receipts() {
+ mut session:=receipt_session()
+ first:=session.register(content('first'))
+ latest:=session.register(content('latest'))
+ first_message:='first-message'.repeat(2)
+ latest_message:='latest-message'.repeat(2)
+ session.settle(first,accepted(first_message.clone(),false))
+ session.settle(latest,accepted(latest_message.clone(),false))
+ missing:='unmatched'
+ assert session.observe_echo(&missing).len==0
+ assert (session.get(first) or {panic('missing')}).state.receipt!=none
+ assert (session.get(latest) or {panic('missing')}).state.receipt!=none
+ assert session.observe_echo(&latest_message)==[latest]
+ first_record:=session.get(first) or {panic('missing first')}
+ assert !first_record.state.echoed
+ assert (first_record.state.receipt or {panic('lost first receipt')}).message_id==first_message
+ latest_record:=session.get(latest) or {panic('missing latest')}
+ assert latest_record.state.echoed
+ assert (latest_record.state.receipt or {panic('lost latest receipt')}).message_id==latest_message
+ assert session.disconnect()==[first]
+ disconnected:=session.get(first) or {panic('missing disconnected')}
+ assert (disconnected.state.receipt or {panic('lost disconnect receipt')}).message_id==first_message
+ assert !session.settle(first,accepted('unneeded'.repeat(3),false))
+ assert !session.settle(SubmissionId{value:999},SubmissionState{kind:.failed,error_message:'absent'.repeat(3)})
+}
+fn test_accessors_borrow_actual_optional_storage() {
+ session:=receipt_session()
+ for _ in 0..16 {
+  service:=session.receipt_transport() or {panic('missing service')}
+  assert voidptr(service)==voidptr(&session.transport_value.service[0])
+  assert service.get().identity()=='test-receipt'
+ }
+ mut activity:=default_activity()
+ for _ in 0..16 {
+  state:=activity.state() or {panic('missing idle')}
+  assert voidptr(state)==voidptr(&activity.state_values[0])
+  assert state.kind==.idle
+ }
+ activity.update(StateUpdate{kind:.running,details:'running'.repeat(2)},1)
+ assert (activity.state() or {panic('missing running')}).kind==.running
+ activity.mark_unconfirmed()
+ assert activity.state()==none
 }

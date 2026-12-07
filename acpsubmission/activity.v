@@ -2,6 +2,7 @@
 module acpsubmission
 
 import time
+import log
 
 pub enum ForegroundActivity {
  unconfirmed
@@ -21,7 +22,7 @@ pub fn (clock MonotonicClock) now_ns() i64 {return time.sys_mono_now()}
 pub struct SessionActivity {
  clock Clock
 mut:
- state_value ?StateUpdate
+ state_values []StateUpdate
  generation_value u64
  /// Whether the current generation's work has started and not yet been confirmed
  /// idle. Unlike the phase, this stays set while activity is `Unknown`.
@@ -33,12 +34,12 @@ mut:
  closed bool
 }
 pub fn default_activity() SessionActivity {return activity_with_clock(MonotonicClock{})}
-pub fn activity_with_clock(clock Clock) SessionActivity {return SessionActivity{clock:clock,state_value:StateUpdate{kind:.idle}}}
-pub fn (activity &'a SessionActivity) state['a]() ?&'a StateUpdate {if state:=activity.state_value {return &state};return none}
-pub fn (mut activity SessionActivity) mark_unconfirmed() {activity.state_value=none}
+pub fn activity_with_clock(clock Clock) SessionActivity {return SessionActivity{clock:clock,state_values:[StateUpdate{kind:.idle}]}}
+pub fn (activity &'a SessionActivity) state['a]() ?&'a StateUpdate {if activity.state_values.len>0 {return &activity.state_values[0]};return none}
+pub fn (mut activity SessionActivity) mark_unconfirmed() {activity.state_values.clear()}
 pub fn (activity &SessionActivity) phase() ForegroundActivity {
- state:=activity.state_value or {return .unconfirmed}
- return match state.kind {.idle {.idle} .requires_action {.requires_action} .unknown {.unknown} .running {.running}}
+ if activity.state_values.len==0 {return .unconfirmed}
+ return match activity.state_values[0].kind {.idle {.idle} .requires_action {.requires_action} .unknown {.unknown} .running {.running}}
 }
 pub fn (activity &SessionActivity) generation() u64 {return activity.generation_value}
 pub fn (activity &SessionActivity) in_progress() bool {return activity.in_progress_value}
@@ -49,7 +50,8 @@ pub fn (activity &SessionActivity) duration() ?i64 {
 }
 pub fn (activity &SessionActivity) first_entry_index() int {return activity.first_entry}
 pub fn (mut activity SessionActivity) update(state StateUpdate,first_entry_index int) {
- activity.state_value=state
+ activity.state_values.clear()
+ activity.state_values << state
  current:=activity.phase()
  if !activity.in_progress_value && current.is_active() {
   activity.in_progress_value=true
@@ -64,7 +66,10 @@ pub fn (mut activity SessionActivity) update(state StateUpdate,first_entry_index
  if current==.idle {activity.complete_cancel_waiters()}
 }
 pub fn (mut activity SessionActivity) complete_cancel_waiters() {
- for activity.cancel_waiters.len>0 {waiter:=activity.cancel_waiters.pop_left();waiter.send(true)}
+ for activity.cancel_waiters.len>0 {
+  waiter:=activity.cancel_waiters.pop_left()
+  if !waiter.send(true) {log.debug('Foreground cancellation observer was dropped')}
+ }
 }
 pub fn (mut activity SessionActivity) finish_close() {activity.closed=true;activity.complete_cancel_waiters()}
 pub fn (activity &SessionActivity) ensure_observable() ! {if activity.closed {return error('Session closed or agent connection lost before cancellation was confirmed')}}

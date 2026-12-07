@@ -1,0 +1,21 @@
+module main
+import themesettings
+import icontheme
+import sync.arc
+struct Host {}
+fn (_ Host) initialize_themes(_ themesettings.LoadThemes,mut _ themesettings.ThemeRegistry) ! {}
+fn (_ Host) install_provider(_ themesettings.ThemeSettingsProviderImpl) {}
+fn (_ Host) observe_settings_store_detached() ! {}
+fn (_ Host) update_theme(_ arc.Arc[themesettings.Theme]) {}
+fn (_ Host) update_icon_theme(_ arc.Arc[icontheme.IconTheme]) {}
+fn (_ Host) reset_font_size(_ themesettings.FontKind) {}
+fn (_ Host) set_buffer_font_size(_ f32) {}
+fn (_ Host) refresh_windows() {}
+struct Log {}
+fn (_ Log) error(_ string) {}
+fn (_ Log) warn(_ string) {}
+fn leak() &themesettings.Font {
+ cx:=themesettings.App{settings:themesettings.ThemeSettings{ui_font:themesettings.Font{family:'owned'.to_owned()}},runtime:Host{},diagnostics:Log{}}
+ return themesettings.ui_font(&cx) // expected: cannot return a reference to local storage
+}
+fn main() {_=leak()}

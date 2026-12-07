@@ -1,0 +1,296 @@
+{
+  "module": "themesettings",
+  "rank": 719,
+  "source_path": "crates/theme_settings/src/theme_settings.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "c18212c597fbf07ce81bbfaf9c96221da37ebe1b",
+  "production_ranges": [
+    [
+      1,
+      463
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "ui_font",
+      "rust_owner": "impl ThemeSettingsProvider for ThemeSettingsProviderImpl",
+      "source_line": 46,
+      "file": "themesettings/integration.v",
+      "symbols": [
+        "ui_font"
+      ]
+    },
+    {
+      "rust": "buffer_font",
+      "rust_owner": "impl ThemeSettingsProvider for ThemeSettingsProviderImpl",
+      "source_line": 50,
+      "file": "themesettings/integration.v",
+      "symbols": [
+        "buffer_font"
+      ]
+    },
+    {
+      "rust": "ui_font_size",
+      "rust_owner": "impl ThemeSettingsProvider for ThemeSettingsProviderImpl",
+      "source_line": 54,
+      "file": "themesettings/integration.v",
+      "symbols": [
+        "ui_font_size"
+      ]
+    },
+    {
+      "rust": "buffer_font_size",
+      "rust_owner": "impl ThemeSettingsProvider for ThemeSettingsProviderImpl",
+      "source_line": 58,
+      "file": "themesettings/integration.v",
+      "symbols": [
+        "buffer_font_size"
+      ]
+    },
+    {
+      "rust": "ui_density",
+      "rust_owner": "impl ThemeSettingsProvider for ThemeSettingsProviderImpl",
+      "source_line": 62,
+      "file": "themesettings/integration.v",
+      "symbols": [
+        "ui_density"
+      ]
+    },
+    {
+      "rust": "init",
+      "rust_owner": "free",
+      "source_line": 67,
+      "file": "themesettings/integration.v",
+      "symbols": [
+        "init",
+        "App.settings_changed",
+        "settings_snapshot",
+        "settings_changes"
+      ]
+    },
+    {
+      "rust": "configured_theme",
+      "rust_owner": "free",
+      "source_line": 164,
+      "file": "themesettings/integration.v",
+      "symbols": [
+        "configured_theme"
+      ]
+    },
+    {
+      "rust": "configured_icon_theme",
+      "rust_owner": "free",
+      "source_line": 185,
+      "file": "themesettings/integration.v",
+      "symbols": [
+        "configured_icon_theme"
+      ]
+    },
+    {
+      "rust": "reload_theme",
+      "rust_owner": "free",
+      "source_line": 203,
+      "file": "themesettings/integration.v",
+      "symbols": [
+        "reload_theme"
+      ]
+    },
+    {
+      "rust": "reload_icon_theme",
+      "rust_owner": "free",
+      "source_line": 210,
+      "file": "themesettings/integration.v",
+      "symbols": [
+        "reload_icon_theme"
+      ]
+    },
+    {
+      "rust": "load_bundled_themes",
+      "rust_owner": "free",
+      "source_line": 217,
+      "file": "themesettings/loading.v",
+      "symbols": [
+        "load_bundled_themes"
+      ]
+    },
+    {
+      "rust": "load_user_theme",
+      "rust_owner": "free",
+      "source_line": 243,
+      "file": "themesettings/loading.v",
+      "symbols": [
+        "load_user_theme"
+      ]
+    },
+    {
+      "rust": "deserialize_user_theme",
+      "rust_owner": "free",
+      "source_line": 251,
+      "file": "themesettings/loading.v",
+      "symbols": [
+        "deserialize_user_theme"
+      ]
+    },
+    {
+      "rust": "refine_theme_family",
+      "rust_owner": "free",
+      "source_line": 272,
+      "file": "themesettings/refinement.v",
+      "symbols": [
+        "refine_theme_family"
+      ]
+    },
+    {
+      "rust": "refine_theme",
+      "rust_owner": "free",
+      "source_line": 293,
+      "file": "themesettings/refinement.v",
+      "symbols": [
+        "refine_theme"
+      ]
+    },
+    {
+      "rust": "merge_player_colors",
+      "rust_owner": "free",
+      "source_line": 374,
+      "file": "themesettings/refinement.v",
+      "symbols": [
+        "merge_player_colors"
+      ]
+    },
+    {
+      "rust": "merge_accent_colors",
+      "rust_owner": "free",
+      "source_line": 413,
+      "file": "themesettings/refinement.v",
+      "symbols": [
+        "merge_accent_colors"
+      ]
+    },
+    {
+      "rust": "adjust_buffer_font_size_for_scroll",
+      "rust_owner": "free",
+      "source_line": 437,
+      "file": "themesettings/integration.v",
+      "symbols": [
+        "adjust_buffer_font_size_for_scroll"
+      ]
+    },
+    {
+      "rust": "increase_buffer_font_size",
+      "rust_owner": "free",
+      "source_line": 453,
+      "file": "themesettings/integration.v",
+      "symbols": [
+        "increase_buffer_font_size"
+      ]
+    },
+    {
+      "rust": "decrease_buffer_font_size",
+      "rust_owner": "free",
+      "source_line": 459,
+      "file": "themesettings/integration.v",
+      "symbols": [
+        "decrease_buffer_font_size"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 3,
+      "text": "//! # Theme Settings"
+    },
+    {
+      "source_line": 4,
+      "text": "//!"
+    },
+    {
+      "source_line": 5,
+      "text": "//! This crate provides theme settings integration for Zed,"
+    },
+    {
+      "source_line": 6,
+      "text": "//! bridging the theme system with the settings infrastructure."
+    },
+    {
+      "source_line": 67,
+      "text": "/// Initialize the theme system with settings integration."
+    },
+    {
+      "source_line": 68,
+      "text": "///"
+    },
+    {
+      "source_line": 69,
+      "text": "/// This is the full initialization for the application. It calls [`theme::init`]"
+    },
+    {
+      "source_line": 70,
+      "text": "/// and then wires up settings observation for theme/font changes."
+    },
+    {
+      "source_line": 203,
+      "text": "/// Reloads the current theme from settings."
+    },
+    {
+      "source_line": 210,
+      "text": "/// Reloads the current icon theme from settings."
+    },
+    {
+      "source_line": 217,
+      "text": "/// Loads the themes bundled with the Zed binary into the registry."
+    },
+    {
+      "source_line": 243,
+      "text": "/// Loads a user theme from the given bytes into the registry."
+    },
+    {
+      "source_line": 251,
+      "text": "/// Deserializes a user theme from the given bytes."
+    },
+    {
+      "source_line": 272,
+      "text": "/// Refines a [`ThemeFamilyContent`] and its [`ThemeContent`]s into a [`ThemeFamily`]."
+    },
+    {
+      "source_line": 293,
+      "text": "/// Refines a [`ThemeContent`] into a [`Theme`]."
+    },
+    {
+      "source_line": 374,
+      "text": "/// Merges player color overrides into the given [`PlayerColors`]."
+    },
+    {
+      "source_line": 413,
+      "text": "/// Merges accent color overrides into the given [`AccentColors`]."
+    },
+    {
+      "source_line": 437,
+      "text": "/// Increases or decreases the buffer font size based on the scroll delta,"
+    },
+    {
+      "source_line": 438,
+      "text": "/// without persisting the result in the settings."
+    },
+    {
+      "source_line": 439,
+      "text": "/// This will be effective until the app is restarted."
+    },
+    {
+      "source_line": 453,
+      "text": "/// Increases the buffer font size by 1 pixel, without persisting the result in the settings."
+    },
+    {
+      "source_line": 454,
+      "text": "/// This will be effective until the app is restarted."
+    },
+    {
+      "source_line": 459,
+      "text": "/// Decreases the buffer font size by 1 pixel, without persisting the result in the settings."
+    },
+    {
+      "source_line": 460,
+      "text": "/// This will be effective until the app is restarted."
+    }
+  ]
+}
