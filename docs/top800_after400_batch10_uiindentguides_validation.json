@@ -1,0 +1,123 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 e34fe25",
+    "launcher_version": "V 0.5.3 e34fe25",
+    "revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "e34fe25",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52",
+    "ownership_executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch10.py": "90d0375f1c58f751990c06719565c64802c3c9ab5df8333ed684a3e9a0cfb21b",
+    "scripts/audit_top800_after400_batch10.py": "f70da23e69801a8e82e7311c33b60da86446f0051f90e377b458f9d08dc7b03c",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/uiindentguides_translation.json": "b5bcc751bc45b9a3e701cd744727b4cac46b1de8a94b3796324704f107df6fb1"
+  },
+  "source_audit": {
+    "rank": 616,
+    "module": "uiindentguides",
+    "source_path": "crates/ui/src/components/indent_guides.rs",
+    "source_blob": "6ad29a294ce667a5289dcb1727b1eb82213e75cf",
+    "production_functions": 15,
+    "production_comment_tokens": 35,
+    "passed": true
+  },
+  "module": {
+    "rank": 616,
+    "module": "uiindentguides",
+    "source_path": "crates/ui/src/components/indent_guides.rs",
+    "source_blob": "6ad29a294ce667a5289dcb1727b1eb82213e75cf",
+    "production_functions": 15,
+    "production_comment_tokens": 35,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "uiindentguides/guides_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "uiindentguides/ownership_fixtures/moved_builder.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch10/uiindentguides/uiindentguides_moved_builder.v:7:2: error: use of moved value: `guides`; move occurs because `guides` has type `uiindentguides.IndentGuides`, which does not implement `Copy`; value moved into function `uiindentguides.IndentGuides.with_left_offset`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "uiindentguides/ownership_fixtures/positive_borrowed_guides.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "uiindentguides/adapters.v": "7e58d5b75256049b4b4953f5bc103c6b7d7fadbebe54b10576fd39574fabf0ae",
+    "uiindentguides/element.v": "bd7faab00e407c6864e3a1901189469cc0924a512f4ad18390cbb42694159728",
+    "uiindentguides/guides.v": "452e898b221cf4424f3e42cde00f317191a1fd70d465058914b3091a12c959c5",
+    "uiindentguides/guides_test.v": "6925d4442eea069196beb48e581cfcc83ac8adc255d063dbeac92203d789406a",
+    "uiindentguides/ownership_fixtures/moved_builder.v.txt": "9d3ca7c386931189422487eab5b79a94905931cde94cfcce8f1cdde864a6fb64",
+    "uiindentguides/ownership_fixtures/positive_borrowed_guides.v.txt": "f9bc0cafaa7f9d9825c68e1989f71e376727e4709859a7479ee7db44b85ec7aa",
+    "uiindentguides/source_comments.v": "fec8b00ad269980db987863f58187156b24a2850c830484a0ad894d270b0f4c2"
+  }
+}

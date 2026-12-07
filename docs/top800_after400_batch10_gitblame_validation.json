@@ -1,0 +1,155 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 e34fe25",
+    "launcher_version": "V 0.5.3 e34fe25",
+    "revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "e34fe25",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52",
+    "ownership_executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch10.py": "90d0375f1c58f751990c06719565c64802c3c9ab5df8333ed684a3e9a0cfb21b",
+    "scripts/audit_top800_after400_batch10.py": "f70da23e69801a8e82e7311c33b60da86446f0051f90e377b458f9d08dc7b03c",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/gitblame_translation.json": "78f6ea62c2b150eec7d328706137d062051925fad0c55ba0078c917c576913e2"
+  },
+  "source_audit": {
+    "rank": 595,
+    "module": "gitblame",
+    "source_path": "crates/git/src/blame.rs",
+    "source_blob": "a7872d51375149d54ce9c346e9d8b4931aa8bc7c",
+    "production_functions": 13,
+    "production_comment_tokens": 43,
+    "passed": true
+  },
+  "module": {
+    "rank": 595,
+    "module": "gitblame",
+    "source_path": "crates/git/src/blame.rs",
+    "source_blob": "a7872d51375149d54ce9c346e9d8b4931aa8bc7c",
+    "production_functions": 13,
+    "production_comment_tokens": 43,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "gitblame/entry_test.v",
+        "behavior_groups": 3,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      },
+      {
+        "file": "gitblame/parser_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      },
+      {
+        "file": "gitblame/process_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "gitblame/ownership_fixtures/escaping_previous.v.txt",
+        "line": 5,
+        "diagnostic": "build/top800_after400_batch10/gitblame/gitblame_escaping_previous.v:5:9: error: cannot return a reference to local storage `entry`",
+        "passed": true
+      },
+      {
+        "fixture": "gitblame/ownership_fixtures/moved_child.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch10/gitblame/gitblame_moved_child.v:7:10: error: use of moved value: `child`; move occurs because `child` has type `gitblame.Child`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "gitblame/ownership_fixtures/positive_previous.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 15
+  },
+  "fingerprints": {
+    "gitblame/entry_test.v": "ef87de1e44deeeb239586e581c9caeb538d49415ddae8426c4947b4bb823fd71",
+    "gitblame/fixtures/blame_incremental_complex.json": "4f6bf4265552db5e00f337ff0023e0bdccf13f03a990c672d648ec6105ddcd31",
+    "gitblame/fixtures/blame_incremental_complex.txt": "313d2e792776c86a7e30aaaca2c96cd6dac11bf98fc5495cde9d8935df29fd1c",
+    "gitblame/fixtures/blame_incremental_not_committed.json": "2dc6f7c6f27c033b25cc6949c2978e4dc7b22c52dc7a6c3b8134bd944c7367ab",
+    "gitblame/fixtures/blame_incremental_not_committed.txt": "9481450e6f9f5633e982ad1171d3822525fb71218a1081b525544c391668115c",
+    "gitblame/fixtures/blame_incremental_simple.json": "73a2458965ccea0c9dcecd0787fec4690cc200d51df9a3b3629cd56d6a99c6a7",
+    "gitblame/fixtures/blame_incremental_simple.txt": "eaa19d2fee3c2b66af1da6bc4150efeda1f0346b303e8574ee9345aba1bda751",
+    "gitblame/fixtures/provenance.json": "00bd5c8ed4ea81cfe31f5a910b1eccd4a8649aaa60324a2f812d2c00169e5cdb",
+    "gitblame/lease_probe.h": "5fdecbe2677dfdb4929f9a0eb33353049f0651fa16420d0864c9129abd1e269d",
+    "gitblame/ownership_fixtures/escaping_previous.v.txt": "f1c7a10f4dcc78adf3108e0a2dfa97be294408429ac4f6cfe67bae70610b77b9",
+    "gitblame/ownership_fixtures/moved_child.v.txt": "cdf5241ddb70ff0c2bcf5e3fa13f628acc8da806ef7514766e735bea9ca82b0d",
+    "gitblame/ownership_fixtures/positive_previous.v.txt": "e319d8838c275b76d90b608a144de0b896994225ecff4213fd69226db1021e9b",
+    "gitblame/parser.v": "8c620380b886041fe14d10ec6d7b0fd63ab77c31147813169525b747b2f62281",
+    "gitblame/parser_test.v": "66c65fea7d0b2ce3a4f15e9edf88a3e67e14d25f8e3e042298caea2ad4e716d8",
+    "gitblame/process.v": "5509c16dd94b5cc7381cf70df3d9e36e7a9f64fa62935fa07c3ff1c12f6aef88",
+    "gitblame/process_test.v": "d2a24948e67e5aa492d323a7d88354d79eb81a9028126cf2e88a8547d326edb2",
+    "gitblame/source_comments.v": "d2dffe971437926f5f3cc22bf84ecca3c6155ea4d0dfb690346812a9dcd5492e",
+    "gitblame/text.v": "8750eea07e695287b66049f281a685eb002fffddc9f2cc78469bdfcad047f13b",
+    "gitblame/types.v": "c97471a939533c6a031d795723f9e6c38d557d817df873e429843d80e8da0958"
+  }
+}

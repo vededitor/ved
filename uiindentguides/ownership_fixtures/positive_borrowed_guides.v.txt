@@ -1,0 +1,11 @@
+module main
+import uiindentguides
+fn main() {
+	guides := uiindentguides.indent_guides(10, uiindentguides.IndentGuideColors{}).with_left_offset(15)
+	window := uiindentguides.new_window(uiindentguides.MissingWindowServices{})
+	element := guides.compute_sticky(&[u64(0), 1, 1], uiindentguides.Bounds{}, uiindentguides.Point{}, 20, &window)
+	view := element.guides()
+	assert view.len == 1 && (*view)[0].bounds.origin.x == 15
+	assert (*view)[0].bounds.origin.y == 20 && (*view)[0].bounds.size.height == 40
+	assert element.id() == none
+}

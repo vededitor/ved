@@ -1,0 +1,10 @@
+module main
+import gitblame
+fn main() {
+	entry := gitblame.BlameEntry{previous: gitblame.OptionalText{present: true, text: 'abc src/file'.to_owned()}}
+	view := entry.previous_sha_and_filename() or { panic('previous') }
+	assert *view.filename == 'src/file'
+	assert entry.previous.text == 'abc src/file'
+	clone := entry.clone()
+	assert clone.previous.text == entry.previous.text
+}

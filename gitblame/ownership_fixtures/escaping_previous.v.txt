@@ -1,0 +1,7 @@
+module main
+import gitblame
+fn escape() ?gitblame.Previous {
+	entry := gitblame.BlameEntry{previous: gitblame.OptionalText{present: true, text: 'abc file'.to_owned()}}
+	return entry.previous_sha_and_filename() // expected: cannot return a reference to local storage `entry`
+}
+fn main() { _ := escape() }

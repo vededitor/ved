@@ -1,0 +1,9 @@
+module main
+import uiindentguides
+fn main() {
+	guides := uiindentguides.indent_guides(10, uiindentguides.IndentGuideColors{})
+	positioned := guides.with_left_offset(15)
+	window := uiindentguides.new_window(uiindentguides.MissingWindowServices{})
+	guides.compute_sticky(&[]u64{}, uiindentguides.Bounds{}, uiindentguides.Point{}, 10, &window) // expected: use of moved value
+	positioned.compute_sticky(&[]u64{}, uiindentguides.Bounds{}, uiindentguides.Point{}, 10, &window)
+}

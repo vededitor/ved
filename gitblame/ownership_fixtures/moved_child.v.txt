@@ -1,0 +1,8 @@
+module main
+import gitblame
+fn consume(child gitblame.Child) u64 { return child.id }
+fn main() {
+	child := gitblame.Child{id: 1}
+	assert consume(child) == 1
+	println(child.id) // expected: use of moved value: `child`
+}

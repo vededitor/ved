@@ -1,0 +1,297 @@
+{
+  "module": "uiindentguides",
+  "rank": 616,
+  "source_path": "crates/ui/src/components/indent_guides.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "6ad29a294ce667a5289dcb1727b1eb82213e75cf",
+  "production_ranges": [
+    [
+      1,
+      495
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "panel",
+      "rust_owner": "impl IndentGuideColors",
+      "source_line": 21,
+      "file": "uiindentguides/guides.v",
+      "symbols": [
+        "panel"
+      ]
+    },
+    {
+      "rust": "indent_guides",
+      "rust_owner": "free",
+      "source_line": 53,
+      "file": "uiindentguides/guides.v",
+      "symbols": [
+        "indent_guides"
+      ]
+    },
+    {
+      "rust": "with_left_offset",
+      "rust_owner": "impl IndentGuides",
+      "source_line": 65,
+      "file": "uiindentguides/guides.v",
+      "symbols": [
+        "IndentGuides.with_left_offset"
+      ]
+    },
+    {
+      "rust": "on_click",
+      "rust_owner": "impl IndentGuides",
+      "source_line": 74,
+      "file": "uiindentguides/guides.v",
+      "symbols": [
+        "IndentGuides.on_click"
+      ]
+    },
+    {
+      "rust": "with_compute_indents_fn",
+      "rust_owner": "impl IndentGuides",
+      "source_line": 83,
+      "file": "uiindentguides/guides.v",
+      "symbols": [
+        "IndentGuides.with_compute_indents_fn"
+      ]
+    },
+    {
+      "rust": "with_render_fn",
+      "rust_owner": "impl IndentGuides",
+      "source_line": 102,
+      "file": "uiindentguides/guides.v",
+      "symbols": [
+        "IndentGuides.with_render_fn"
+      ]
+    },
+    {
+      "rust": "render_from_layout",
+      "rust_owner": "impl IndentGuides",
+      "source_line": 121,
+      "file": "uiindentguides/guides.v",
+      "symbols": [
+        "IndentGuides.render_from_layout"
+      ]
+    },
+    {
+      "rust": "compute",
+      "rust_owner": "free",
+      "source_line": 211,
+      "file": "uiindentguides/guides.v",
+      "symbols": [
+        "IndentGuides.compute_uniform"
+      ]
+    },
+    {
+      "rust": "compute",
+      "rust_owner": "free",
+      "source_line": 249,
+      "file": "uiindentguides/guides.v",
+      "symbols": [
+        "IndentGuides.compute_sticky"
+      ]
+    },
+    {
+      "rust": "id",
+      "rust_owner": "impl Element for IndentGuidesElement",
+      "source_line": 282,
+      "file": "uiindentguides/element.v",
+      "symbols": [
+        "IndentGuidesElement.id"
+      ]
+    },
+    {
+      "rust": "source_location",
+      "rust_owner": "impl Element for IndentGuidesElement",
+      "source_line": 286,
+      "file": "uiindentguides/element.v",
+      "symbols": [
+        "IndentGuidesElement.source_location"
+      ]
+    },
+    {
+      "rust": "request_layout",
+      "rust_owner": "impl Element for IndentGuidesElement",
+      "source_line": 290,
+      "file": "uiindentguides/element.v",
+      "symbols": [
+        "IndentGuidesElement.request_layout"
+      ]
+    },
+    {
+      "rust": "prepaint",
+      "rust_owner": "impl Element for IndentGuidesElement",
+      "source_line": 300,
+      "file": "uiindentguides/element.v",
+      "symbols": [
+        "IndentGuidesElement.prepaint"
+      ]
+    },
+    {
+      "rust": "paint",
+      "rust_owner": "impl Element for IndentGuidesElement",
+      "source_line": 328,
+      "file": "uiindentguides/element.v",
+      "symbols": [
+        "IndentGuidesElement.paint",
+        "MouseDownHandler.dispatch",
+        "MouseMoveHandler.dispatch"
+      ]
+    },
+    {
+      "rust": "compute_indent_guides",
+      "rust_owner": "free",
+      "source_line": 435,
+      "file": "uiindentguides/guides.v",
+      "symbols": [
+        "compute_indent_guides"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 9,
+      "text": "/// Represents the colors used for different states of indent guides."
+    },
+    {
+      "source_line": 12,
+      "text": "/// The color of the indent guide when it's neither active nor hovered."
+    },
+    {
+      "source_line": 14,
+      "text": "/// The color of the indent guide when it's hovered."
+    },
+    {
+      "source_line": 16,
+      "text": "/// The color of the indent guide when it's active."
+    },
+    {
+      "source_line": 21,
+      "text": "/// Returns the indent guide colors that should be used for panels."
+    },
+    {
+      "source_line": 31,
+      "text": "/// Horizontal offset that lines an indent guide up with the icon column of a"
+    },
+    {
+      "source_line": 32,
+      "text": "/// standard [`ListItem`](crate::ListItem)-based row."
+    },
+    {
+      "source_line": 65,
+      "text": "/// Sets a horizontal offset applied to every guide, used to line the guides"
+    },
+    {
+      "source_line": 66,
+      "text": "/// up with the icon column of the list's rows. Ignored when a custom render"
+    },
+    {
+      "source_line": 67,
+      "text": "/// function is set via [`Self::with_render_fn`], which is responsible for its"
+    },
+    {
+      "source_line": 68,
+      "text": "/// own positioning."
+    },
+    {
+      "source_line": 74,
+      "text": "/// Sets the callback that will be called when the user clicks on an indent guide."
+    },
+    {
+      "source_line": 83,
+      "text": "/// Sets the function that computes indents for uniform list decoration."
+    },
+    {
+      "source_line": 102,
+      "text": "/// Sets a custom callback that will be called when the indent guides need to be rendered."
+    },
+    {
+      "source_line": 169,
+      "text": "/// Parameters for rendering indent guides."
+    },
+    {
+      "source_line": 171,
+      "text": "/// The calculated layouts for the indent guides to be rendered."
+    },
+    {
+      "source_line": 173,
+      "text": "/// The size of each indentation level in pixels."
+    },
+    {
+      "source_line": 175,
+      "text": "/// The height of each item in pixels."
+    },
+    {
+      "source_line": 179,
+      "text": "/// Represents a rendered indent guide with its visual properties and interaction areas."
+    },
+    {
+      "source_line": 181,
+      "text": "/// The bounds of the rendered indent guide in pixels."
+    },
+    {
+      "source_line": 183,
+      "text": "/// The layout information for the indent guide."
+    },
+    {
+      "source_line": 185,
+      "text": "/// Indicates whether the indent guide is currently active."
+    },
+    {
+      "source_line": 187,
+      "text": "/// Can be used to customize the hitbox of the indent guide,"
+    },
+    {
+      "source_line": 188,
+      "text": "/// if this is set to `None`, the bounds of the indent guide will be used."
+    },
+    {
+      "source_line": 192,
+      "text": "/// Represents the layout information for an indent guide."
+    },
+    {
+      "source_line": 195,
+      "text": "/// The starting position of the indent guide, where x is the indentation level"
+    },
+    {
+      "source_line": 196,
+      "text": "/// and y is the starting row."
+    },
+    {
+      "source_line": 198,
+      "text": "/// The length of the indent guide in rows."
+    },
+    {
+      "source_line": 200,
+      "text": "/// Indicates whether the indent guide continues beyond the visible bounds."
+    },
+    {
+      "source_line": 204,
+      "text": "/// Implements the necessary functionality for rendering indent guides inside a uniform list."
+    },
+    {
+      "source_line": 222,
+      "text": "// Check if we have entries after the visible range,"
+    },
+    {
+      "source_line": 223,
+      "text": "// if so extend the visible range so we can fetch a trailing indent,"
+    },
+    {
+      "source_line": 224,
+      "text": "// which is needed to compute indent guides correctly."
+    },
+    {
+      "source_line": 242,
+      "text": "/// Implements the necessary functionality for rendering indent guides inside a sticky items."
+    },
+    {
+      "source_line": 416,
+      "text": "// If the hovered hitbox has changed, we need to re-paint the indent guides."
+    }
+  ],
+  "ownership": "Consuming builders, shared Arc owners for entity state/click callbacks/guides/hitboxes, owned typed callback interfaces, and explicit apostrophe lifetime for rendered-guide views.",
+  "adapters": "docs/uiindentguides.md",
+  "source_license": "GPL-3.0-or-later"
+}

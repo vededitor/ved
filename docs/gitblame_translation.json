@@ -1,0 +1,313 @@
+{
+  "module": "gitblame",
+  "rank": 595,
+  "source_path": "crates/git/src/blame.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "a7872d51375149d54ce9c346e9d8b4931aa8bc7c",
+  "production_ranges": [
+    [
+      1,
+      498
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "for_path",
+      "rust_owner": "impl Blame",
+      "source_line": 24,
+      "file": "gitblame/process.v",
+      "symbols": [
+        "for_path"
+      ]
+    },
+    {
+      "rust": "for_path_at_revision",
+      "rust_owner": "impl Blame",
+      "source_line": 34,
+      "file": "gitblame/process.v",
+      "symbols": [
+        "for_path_at_revision"
+      ]
+    },
+    {
+      "rust": "with_commit_details",
+      "rust_owner": "impl Blame",
+      "source_line": 43,
+      "file": "gitblame/process.v",
+      "symbols": [
+        "with_commit_details",
+        "commit_messages",
+        "commit_tags"
+      ]
+    },
+    {
+      "rust": "run_git_blame",
+      "rust_owner": "free",
+      "source_line": 84,
+      "file": "gitblame/process.v",
+      "symbols": [
+        "run_git_blame",
+        "spawn_blame",
+        "write_stdin",
+        "read_stdout",
+        "read_stderr",
+        "wait_for_status"
+      ]
+    },
+    {
+      "rust": "new_from_blame_line",
+      "rust_owner": "impl BlameEntry",
+      "source_line": 229,
+      "file": "gitblame/parser.v",
+      "symbols": [
+        "new_from_blame_line"
+      ]
+    },
+    {
+      "rust": "previous_sha_and_filename",
+      "rust_owner": "impl BlameEntry",
+      "source_line": 278,
+      "file": "gitblame/types.v",
+      "symbols": [
+        "BlameEntry.previous_sha_and_filename"
+      ]
+    },
+    {
+      "rust": "revision_target",
+      "rust_owner": "impl BlameEntry",
+      "source_line": 283,
+      "file": "gitblame/types.v",
+      "symbols": [
+        "BlameEntry.revision_target"
+      ]
+    },
+    {
+      "rust": "previous_revision_target",
+      "rust_owner": "impl BlameEntry",
+      "source_line": 290,
+      "file": "gitblame/types.v",
+      "symbols": [
+        "BlameEntry.previous_revision_target"
+      ]
+    },
+    {
+      "rust": "author_offset_date_time",
+      "rust_owner": "impl BlameEntry",
+      "source_line": 295,
+      "file": "gitblame/types.v",
+      "symbols": [
+        "BlameEntry.author_offset_date_time"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl GitBlameParser",
+      "source_line": 352,
+      "file": "gitblame/parser.v",
+      "symbols": [
+        "new_parser"
+      ]
+    },
+    {
+      "rust": "push_line",
+      "rust_owner": "impl GitBlameParser",
+      "source_line": 360,
+      "file": "gitblame/parser.v",
+      "symbols": [
+        "GitBlameParser.push_line"
+      ]
+    },
+    {
+      "rust": "push_current_entry",
+      "rust_owner": "impl GitBlameParser",
+      "source_line": 443,
+      "file": "gitblame/parser.v",
+      "symbols": [
+        "GitBlameParser.push_current_entry"
+      ]
+    },
+    {
+      "rust": "unquote_git_path",
+      "rust_owner": "free",
+      "source_line": 457,
+      "file": "gitblame/text.v",
+      "symbols": [
+        "unquote_git_path"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 181,
+      "text": "// Git closes stdin when it exits early, so its status is checked before the write error."
+    },
+    {
+      "source_line": 229,
+      "text": "// Returns a BlameEntry by parsing the first line of a `git blame --incremental`"
+    },
+    {
+      "source_line": 230,
+      "text": "// entry. The line MUST have this format:"
+    },
+    {
+      "source_line": 231,
+      "text": "//"
+    },
+    {
+      "source_line": 232,
+      "text": "//     <40-byte-hex-sha1> <sourceline> <resultline> <num-lines>"
+    },
+    {
+      "source_line": 303,
+      "text": "// Directly return current time in UTC if there's no committer time or timezone"
+    },
+    {
+      "source_line": 309,
+      "text": "// GitBlameParser parses the output of `git blame --incremental`, which returns"
+    },
+    {
+      "source_line": 310,
+      "text": "// all the blame-entries for a given path incrementally, as it finds them."
+    },
+    {
+      "source_line": 311,
+      "text": "//"
+    },
+    {
+      "source_line": 312,
+      "text": "// Each entry *always* starts with:"
+    },
+    {
+      "source_line": 313,
+      "text": "//"
+    },
+    {
+      "source_line": 314,
+      "text": "//     <40-byte-hex-sha1> <sourceline> <resultline> <num-lines>"
+    },
+    {
+      "source_line": 315,
+      "text": "//"
+    },
+    {
+      "source_line": 316,
+      "text": "// Each entry *always* ends with:"
+    },
+    {
+      "source_line": 317,
+      "text": "//"
+    },
+    {
+      "source_line": 318,
+      "text": "//     filename <whitespace-quoted-filename-goes-here>"
+    },
+    {
+      "source_line": 319,
+      "text": "//"
+    },
+    {
+      "source_line": 320,
+      "text": "// Line numbers are 1-indexed."
+    },
+    {
+      "source_line": 321,
+      "text": "//"
+    },
+    {
+      "source_line": 322,
+      "text": "// A `git blame --incremental` entry looks like this:"
+    },
+    {
+      "source_line": 323,
+      "text": "//"
+    },
+    {
+      "source_line": 324,
+      "text": "//    6ad46b5257ba16d12c5ca9f0d4900320959df7f4 2 2 1"
+    },
+    {
+      "source_line": 325,
+      "text": "//    author Joe Schmoe"
+    },
+    {
+      "source_line": 326,
+      "text": "//    author-mail <joe.schmoe@example.com>"
+    },
+    {
+      "source_line": 327,
+      "text": "//    author-time 1709741400"
+    },
+    {
+      "source_line": 328,
+      "text": "//    author-tz +0100"
+    },
+    {
+      "source_line": 329,
+      "text": "//    committer Joe Schmoe"
+    },
+    {
+      "source_line": 330,
+      "text": "//    committer-mail <joe.schmoe@example.com>"
+    },
+    {
+      "source_line": 331,
+      "text": "//    committer-time 1709741400"
+    },
+    {
+      "source_line": 332,
+      "text": "//    committer-tz +0100"
+    },
+    {
+      "source_line": 333,
+      "text": "//    summary Joe's cool commit"
+    },
+    {
+      "source_line": 334,
+      "text": "//    previous 486c2409237a2c627230589e567024a96751d475 index.js"
+    },
+    {
+      "source_line": 335,
+      "text": "//    filename index.js"
+    },
+    {
+      "source_line": 336,
+      "text": "//"
+    },
+    {
+      "source_line": 337,
+      "text": "// If the entry has the same SHA as an entry that was already printed then no"
+    },
+    {
+      "source_line": 338,
+      "text": "// signature information is printed:"
+    },
+    {
+      "source_line": 339,
+      "text": "//"
+    },
+    {
+      "source_line": 340,
+      "text": "//    6ad46b5257ba16d12c5ca9f0d4900320959df7f4 3 4 1"
+    },
+    {
+      "source_line": 341,
+      "text": "//    previous 486c2409237a2c627230589e567024a96751d475 index.js"
+    },
+    {
+      "source_line": 342,
+      "text": "//    filename index.js"
+    },
+    {
+      "source_line": 343,
+      "text": "//"
+    },
+    {
+      "source_line": 344,
+      "text": "// More about `--incremental` output: https://mirrors.edge.kernel.org/pub/software/scm/git/docs/git-blame.html"
+    },
+    {
+      "source_line": 450,
+      "text": "// We only want annotations that have a commit."
+    }
+  ]
+}
