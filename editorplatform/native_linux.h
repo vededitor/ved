@@ -17,18 +17,12 @@
 #include <errno.h>
 #include <time.h>
 #include <unistd.h>
+#include "native_event.h"
 #include "x11_abi.h"
 #include "pango_abi.h"
 
-#define ZP_CLIP_LIMIT (16u * 1024u * 1024u)
 #define ZP_CHUNK 32768u
 #define ZP_NODELETE 0x1000
-
-typedef struct zp_event {
- int kind; uint64_t key; unsigned int modifiers; double x,y;
- int width,height,button; double dx,dy; int focused,clipboard_reply;
- char *text; size_t text_len;
-} zp_event;
 
 typedef int (*zp_x_error_handler)(Display*,XErrorEvent*);
 

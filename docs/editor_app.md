@@ -1,13 +1,14 @@
 # Runnable basic text editor
 
-`cmd/editor` is a concrete Linux desktop application over the existing translated
-`textbuffer` engine. The repository's root `main.v` remains the combined module
-demonstration. Both targets build with the latest unmodified V compiler and
-`-ownership` enabled.
+`cmd/editor` is a macOS and Linux desktop application over the translated
+`textbuffer` engine. The repository's root `main.v` is the combined module
+demonstration. Both targets use the latest unmodified production build of V
+with `-ownership` enabled.
 
 ## Build and run
 
-On a Linux desktop with X11 or XWayland, Cairo, Pango and fonts installed:
+On macOS, install the Apple Command Line Tools. On Linux, install X11 or
+XWayland, Cairo, Pango, and fonts.
 
 ```sh
 bash scripts/build_editor.sh
@@ -34,6 +35,8 @@ complete root executable with separate V and C compilation stages.
 
 ## Basic editing
 
+The shortcuts below use Ctrl on Linux and Command on macOS.
+
 | Action | Input |
 | --- | --- |
 | Open / new document | Ctrl+O / Ctrl+N |
@@ -58,18 +61,17 @@ document clean.
 
 The document supports insertion, selection replacement, newline, tab,
 backspace/delete, grouped undo/redo, literal case-sensitive search, replace-next,
-and replace-all. Cursor and deletion commands use Pango's actual grapheme stops,
-so combining sequences and ZWJ emoji remain intact. Byte offsets refer to the
-one authoritative UTF-8 buffer. Vertical movement and mouse hit testing use the
-same shaped text geometry as drawing.
+and replace-all. Cursor and deletion commands use native grapheme boundaries
+for combining sequences and ZWJ emoji. Byte offsets refer to the UTF-8 buffer.
+Vertical movement and mouse hit testing use the same shaped text geometry as
+drawing.
 
 The renderer paints text, selection and search highlights, a caret, line numbers,
 file/dirty state, and a status bar. The viewport scrolls vertically and
-horizontally and follows the caret after editing or navigation. It uses actual
-Cairo surfaces and Pango shaping, including font fallback; installed fonts
-determine which glyphs are available.
+horizontally and follows the caret after editing or navigation. macOS uses
+Quartz and Core Text. Linux uses Cairo and Pango. Both use native font fallback.
 
-Clipboard operations use the real OS selection. Failed, unsupported or timed-out
+Clipboard operations use the platform clipboard. Failed, unsupported or timed-out
 transfers are recoverable input events. Only one paste request can be pending;
 editing, navigation or changing document/prompt cancels its destination. The
 response is drained before another request can start, so delayed text cannot
@@ -116,7 +118,7 @@ workspace, editor and project contracts remain available independently.
 | Snapshots / clipboard / prompt strings | Owned strings; borrowed `&string` arguments are temporary call views |
 
 The [platform notes](../editorplatform/README.md) describe native resource
-lifetimes, XIM input, clipboard protocols, ABI provenance and retained licenses.
+lifetimes, text input, clipboard protocols, ABI provenance and retained licenses.
 The API supplies typed, explicit missing-adapter errors on other platforms.
 Headless rendering has real pixels but no OS clipboard or title operation.
 
@@ -141,7 +143,11 @@ rejections through the real `new_editor` constructor. Using either the document
 or window after moving it into the editor must fail at the marked source line
 with the intended moved-value diagnostic. No rejection fixture is executed.
 
-For actual OS-window and clipboard coverage, install `xvfb`, `xdotool`, and
+From a logged-in macOS desktop session, pass `--macos` to
+`scripts/test_editor_app.sh` to exercise window creation, native key delivery,
+saving, undo, and the dirty-close prompt.
+
+For Linux OS-window and clipboard coverage, install `xvfb`, `xdotool`, and
 `xclip`, then run:
 
 ```sh
@@ -154,13 +160,19 @@ application smoke test drives a real window through keyboard editing, external
 clipboard paste, copy, save, undo, resize and close.
 `.github/workflows/editor.yml` runs this path on Linux using freshly built V.
 
-For a reproducible image without an X server:
+Use `--render` to generate a PNG headlessly.
 
 ```sh
 ./build/zed-editor --render build/editor.png path/to/file.txt
 ```
 
-Final validation on 2026-12-06 used **V 0.5.3 6b23024**, full source revision
+On 2026-12-07, **V 0.5.3 e9b5828** at source revision
+`e9b582814cc01e9ffc07c80657e6fdb9ec2c1bd7` passed the macOS arm64 build, native
+window smoke test, ownership controls, PNG rendering, and ASan/UBSan integration
+checks. The Linux editor target and the combined demonstration passed
+ownership type checking with the same compiler.
+
+Earlier Linux validation on 2026-12-06 used **V 0.5.3 6b23024**, full source revision
 `6b2302493e5c193ebaa5a6b1bf17cf04dd4f2447`, after refreshing upstream again.
 All nine document tests, application regressions, ownership controls and
 headless rendering passed. The full application integration also
@@ -181,13 +193,13 @@ a tested interactive desktop session.
 
 ## Scope
 
-This target supplies a basic local text editor for Linux X11/XWayland. It does
-not yet attach project trees, tabs/split panes, syntax highlighting, language
-servers/completion, terminals, Git UI, extensions, collaboration or the full
-GPUI/WGPU scene system to this application. Native Wayland, macOS and Windows
-window adapters remain to be attached. Complex bidirectional selection geometry,
-soft wrapping, OS-native file dialogs, IME candidate-window behavior and
-clipboard persistence after process exit need further desktop work.
+This target supplies single-document local editing on macOS and Linux
+X11/XWayland. Project trees, tabs, split panes, syntax highlighting, language
+servers, terminals, Git UI, extensions, and collaboration are outside this
+target. Remaining desktop work includes native Wayland and Windows hosts,
+complex bidirectional selection geometry, soft wrapping, OS-native file dialogs,
+and full IME composition display and positioning. Linux clipboard persistence
+after process exit depends on a clipboard manager.
 
 The repository's unrelated strict ownership-rejection checks remain unchanged;
 a passing application build does not establish that every translated module or

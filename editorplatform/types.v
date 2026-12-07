@@ -41,7 +41,7 @@ pub enum EventKind {
 	input_error
 }
 
-// Events own committed text; they never borrow a reused XIM or selection buffer.
+// Events own committed text; they never borrow a reused native input buffer.
 pub struct Event implements IClone {
 pub:
 	kind      EventKind
@@ -78,6 +78,14 @@ pub const key_page_up = u64(0xff55)
 pub const key_page_down = u64(0xff56)
 pub const key_end = u64(0xff57)
 pub const key_delete = u64(0xffff)
+
+pub fn shortcut_modifier() string {
+	$if macos {
+		return 'Cmd'
+	} $else {
+		return 'Ctrl'
+	}
+}
 
 // A scalar native handle still owns resources. Owned prevents two destructors
 // from acquiring the same window merely by copying its pointer or identity.

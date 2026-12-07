@@ -1,0 +1,31 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#ifndef ZP_NATIVE_MACOS_H
+#define ZP_NATIVE_MACOS_H
+#include "native_event.h"
+
+void *zp_open(const char *title, int width, int height, int headless);
+const char *zp_error(void *handle);
+void zp_close(void *handle);
+int zp_poll(void *handle, int wait_ms, zp_event *event);
+void zp_event_clear(zp_event *event);
+int zp_resize(void *handle, int width, int height);
+int zp_begin_frame(void *handle, double r, double g, double b, double a);
+int zp_fill_rect(void *handle, double x, double y, double w, double h,
+                 double r, double g, double b, double a);
+int zp_draw_text(void *handle, const char *text, int len, double x, double y,
+                 double size, double r, double g, double b, double a);
+int zp_measure(void *handle, const char *text, int len, double size,
+               double *width, double *height, double *ascent);
+int zp_hit_test(void *handle, const char *text, int len, double size, double x);
+double zp_caret_x(void *handle, const char *text, int len, double size, int offset);
+int zp_cluster_boundary(void *handle, const char *text, int len, int offset, int direction);
+int zp_clip(void *handle, double x, double y, double width, double height);
+int zp_unclip(void *handle);
+int zp_present(void *handle);
+int zp_title(void *handle, const char *title);
+int zp_clipboard_set(void *handle, const char *text, int len);
+int zp_clipboard_request(void *handle);
+int zp_write_png(void *handle, const char *path);
+uint64_t zp_ink_pixels(void *handle);
+uint64_t zp_pixel_checksum(void *handle);
+#endif

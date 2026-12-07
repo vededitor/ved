@@ -13,6 +13,7 @@ on:
       - 'examples/editor_platform_probe/**'
       - 'scripts/*editor*.sh'
       - 'scripts/update_v.sh'
+      - 'v.mod'
       - '.github/workflows/editor.yml'
   pull_request:
   workflow_dispatch:
@@ -44,3 +45,18 @@ jobs:
             build/editor-integration.png
             build/editor-platform/raster.png
             build/editor-ui/x11-failure.log
+
+  macos-editor:
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      V_COMPILER: ${{ github.workspace }}/build/toolchain/v/v
+      TMPDIR: ${{ github.workspace }}/build/tmp
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build current unmodified V
+        run: bash scripts/update_v.sh
+      - name: Run document and native rendering checks
+        run: bash scripts/test_editor_app.sh
+      - name: Check document and application native memory behavior
+        run: bash scripts/test_editor_app_asan.sh

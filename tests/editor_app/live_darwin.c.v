@@ -1,0 +1,55 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+
+import editorapp
+import editorplatform as platform
+import editorui
+import os
+import time
+
+#flag darwin @VMODROOT/tests/editor_app/live_appkit.m
+#include "@VMODROOT/tests/editor_app/live_appkit.h"
+
+fn C.zp_test_post_key(&char, u32, int) int
+fn C.zp_test_request_close() int
+
+fn pump_appkit(mut editor editorui.Editor, kind platform.EventKind) {
+	deadline := time.sys_mono_now() + 5_000_000_000
+	for time.sys_mono_now() < deadline {
+		event := editor.window.poll(10) or { panic(err) }
+		editor.handle_event(&event) or { panic(err) }
+		if editor.running { editor.frame() or { panic(err) } }
+		if event.kind == kind { return }
+	}
+	panic('Missing AppKit event: ${kind}')
+}
+
+fn check_live_macos(path &string) {
+	initial := 'First line\n'
+	os.write_file(path.clone(), initial) or { panic(err) }
+	document := editorapp.open_document(path.clone()) or { panic(err) }
+	window := platform.open('Zed V AppKit smoke test'.to_owned(), 480, 320) or { panic(err) }
+	mut editor := editorui.new_editor(document, window, 480, 320) or { panic(err) }
+	editor.frame() or { panic(err) }
+
+	assert C.zp_test_post_key(c'a', 0, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document.selected_text() == initial
+	assert C.zp_test_post_key(c'é', 14, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document.text() == 'é'
+	assert C.zp_test_post_key(c's', 1, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert os.read_file(path.clone()) or { panic(err) } == 'é'
+
+	assert C.zp_test_post_key(c'z', 6, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document.text() == initial
+	assert C.zp_test_request_close() != 0
+	pump_appkit(mut editor, .close)
+	assert editor.running && editor.prompt == .confirm_discard
+	assert C.zp_test_post_key(c'd', 2, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert !editor.running
+	println('editor integration: live AppKit input, edit, save, undo, and dirty close passed')
+}

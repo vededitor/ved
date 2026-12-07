@@ -2,14 +2,17 @@
 
 ## Run the basic desktop editor
 
-A runnable Linux X11/XWayland text editor now connects the translated
-`textbuffer` engine to actual native input, Cairo/Pango rendering and local-file
-operations. Build with the latest unmodified V compiler and ownership checking:
+The desktop editor runs on macOS and Linux X11/XWayland. It connects the
+translated `textbuffer` engine to native input, text rendering, and local files.
+Build with the latest unmodified V compiler and ownership checking.
 
 ```sh
 bash scripts/build_editor.sh
 ./build/zed-editor path/to/file.txt
 ```
+
+macOS uses the Apple Command Line Tools and built-in frameworks. Linux needs
+X11 or XWayland, Cairo, Pango, and fonts.
 
 It supports Unicode typing and grapheme movement, mouse/keyboard selection,
 scrolling, copy/cut/paste, undo/redo, open/new/save/Save As, overwrite and
@@ -1552,16 +1555,15 @@ export V_COMPILER="$PWD/build/toolchain/v/v"
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -check .
 ```
 
-The update script fetches the current upstream default branch on every run,
-builds V with its current bootstrap dependencies, and prints the exact source
-revision and compiler version. It stores the checkout under ignored build output.
-The ordinary V executable loads its ownership-enabled compiler when passed
-`-ownership`; a separately patched or pinned compiler is unnecessary.
+The update script fetches the current upstream default branch, builds V in
+production mode, and prints its exact source revision and version. It stores
+the checkout under ignored build output. Pass `-ownership` to enable ownership
+checking when compiling the project.
 
-If V is already installed elsewhere, run `v up` and set `V_COMPILER` to that
-freshly updated executable. With no `V_COMPILER` override, `scripts/build.sh`
-refreshes the managed compiler automatically. Focused scripts use the explicit
-compiler selected above; update it before each new validation session.
+If V is already installed elsewhere, run `v up` and `v -prod self` before using
+its absolute path as `V_COMPILER`. With no override, `scripts/build.sh` refreshes
+the managed compiler automatically. Refresh the compiler before each new
+validation session.
 
 [Latest V CI](.github/workflows/latest-v.yml) checks the combined application,
 all nine modules migrated to current lifetimes and their native regressions, and public ownership boundaries

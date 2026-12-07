@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Cairo/Pango presents the same document used by edits and saves. Real native
-// shaping is authoritative for text, cursor geometry and mouse hit testing.
+// The native layout supplies text, cursor geometry and mouse hit testing.
 module editorui
 
 import editorapp
@@ -28,7 +27,8 @@ pub fn (mut editor Editor) frame() ! {
 	if !editor.window.is_headless() { editor.window.set_title(&window_title)! }
 	editor.window.fill_rect(editorplatform.Rect{ x: 0, y: 0, width: editor.width, height: 38 }, panel)!
 	editor.window.draw_text(&title, 18, 9, 14, foreground)!
-	shortcuts := 'Open  Ctrl+O     Save  Ctrl+S     Find  Ctrl+F'
+	modifier := editorplatform.shortcut_modifier()
+	shortcuts := 'Open  ${modifier}+O     Save  ${modifier}+S     Find  ${modifier}+F'
 	if editor.width > 660 {
 		editor.window.draw_text(&shortcuts, f64(editor.width) - 390, 10, 12, muted)!
 	}
@@ -156,10 +156,11 @@ fn (mut editor Editor) draw_prompt() ! {
 	editor.window.draw_text(&text, left + 22 - scroll, top + 57, 16, foreground)!
 	editor.window.fill_rect(editorplatform.Rect{ x: left + 22 + caret - scroll, y: top + 57, width: 2, height: 25 }, accent)!
 	editor.window.pop_clip()!
+	modifier := editorplatform.shortcut_modifier()
 	hint := if editor.prompt == .replace_value {
-		'Enter  Replace next     Ctrl+Enter  Replace all     Esc  Close'
+		'Enter  Replace next     ${modifier}+Enter  Replace all     Esc  Close'
 	} else {
-		'Enter  Confirm     Esc  Cancel     Ctrl+V  Paste'
+		'Enter  Confirm     Esc  Cancel     ${modifier}+V  Paste'
 	}
 	editor.window.draw_text(&hint, left + 20, top + 108, 12, muted)!
 }

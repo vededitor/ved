@@ -25,7 +25,12 @@ fn start() ! {
 	for index < os.args.len {
 		argument := os.args[index]
 		if argument in ['--help', '-h'] {
-			println('Usage: zed-editor [file]\n       zed-editor --render output.png [file]\n\nShortcuts: Ctrl+O open, Ctrl+N new, Ctrl+S save, Ctrl+Shift+S save as,\nCtrl+Z undo, Ctrl+Shift+Z redo, Ctrl+A select all, Ctrl+C/X/V clipboard,\nCtrl+F find, Ctrl+G next match, Ctrl+Shift+G previous, Ctrl+H replace,\nCtrl+Q quit. Prompt fields accept a path or text; Enter confirms, Esc cancels.')
+			help := 'Usage: zed-editor [file]\n       zed-editor --render output.png [file]\n\n' +
+				'Shortcuts: Ctrl+O open, Ctrl+N new, Ctrl+S save, Ctrl+Shift+S save as,\n' +
+				'Ctrl+Z undo, Ctrl+Shift+Z redo, Ctrl+A select all, Ctrl+C/X/V clipboard,\n' +
+				'Ctrl+F find, Ctrl+G next match, Ctrl+Shift+G previous, Ctrl+H replace,\n' +
+				'Ctrl+Q quit. Prompt fields accept a path or text; Enter confirms, Esc cancels.'
+			println(help.replace('Ctrl+', editorplatform.shortcut_modifier() + '+'))
 			return
 		}
 		if argument == '--version' {

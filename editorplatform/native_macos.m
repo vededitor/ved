@@ -1,0 +1,676 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#import <AppKit/AppKit.h>
+#import <CoreText/CoreText.h>
+#import <ImageIO/ImageIO.h>
+#include "native_macos.h"
+
+static _Thread_local const char *last_error = "native window has been released";
+
+static int fail(const char *message) {
+    last_error = message;
+    return 0;
+}
+
+const char *zp_error(void *handle) {
+    (void)handle;
+    return last_error;
+}
+
+@interface ZPQueuedEvent : NSObject {
+@public
+    zp_event value;
+}
+@property(nonatomic, strong) NSData *text;
+@end
+
+@implementation ZPQueuedEvent
+@end
+
+@class ZPView;
+
+@interface ZPHost : NSObject <NSWindowDelegate> {
+@public
+    CGContextRef canvas;
+    int width, height, clip_depth;
+    CGFloat scale;
+    uint32_t background;
+}
+@property(nonatomic, strong) NSWindow *window;
+@property(nonatomic, strong) ZPView *view;
+@property(nonatomic, strong) NSMutableArray<ZPQueuedEvent *> *events;
+- (void)queue:(zp_event)event text:(NSData *)text;
+@end
+
+@interface ZPView : NSView <NSTextInputClient> {
+    double _pendingRows;
+}
+@property(nonatomic, weak) ZPHost *host;
+@property(nonatomic) CGImageRef image;
+@property(nonatomic, copy) NSAttributedString *markedText;
+@property(nonatomic) NSRange markedSelection;
+@property(nonatomic) zp_event inputKey;
+@end
+
+@implementation ZPHost
+
+- (void)dealloc {
+    if (canvas) CGContextRelease(canvas);
+}
+
+- (void)queue:(zp_event)event text:(NSData *)text {
+    ZPQueuedEvent *queued = [ZPQueuedEvent new];
+    queued->value = event;
+    queued.text = text;
+    [self.events addObject:queued];
+}
+
+- (BOOL)windowShouldClose:(NSWindow *)window {
+    [self queue:(zp_event){.kind = ZP_CLOSE} text:nil];
+    // The V controller decides whether to save, discard, or cancel.
+    return NO;
+}
+
+- (void)windowDidBecomeKey:(NSNotification *)notification {
+    [self queue:(zp_event){.kind = ZP_FOCUS, .focused = 1} text:nil];
+}
+
+- (void)windowDidResignKey:(NSNotification *)notification {
+    [self queue:(zp_event){.kind = ZP_FOCUS} text:nil];
+}
+
+- (void)queueResize {
+    NSSize size = self.view.bounds.size;
+    [self queue:(zp_event){.kind = ZP_RESIZE, .width = (int)size.width,
+                          .height = (int)size.height} text:nil];
+}
+
+- (void)windowDidResize:(NSNotification *)notification {
+    [self queueResize];
+}
+
+- (void)windowDidChangeBackingProperties:(NSNotification *)notification {
+    [self queueResize];
+}
+@end
+
+// The V event ABI uses the same key identities as the X11 host.
+static unsigned int modifiers(NSEvent *event) {
+    NSEventModifierFlags flags = event.modifierFlags;
+    return ((flags & NSEventModifierFlagShift) ? 1 : 0) |
+           ((flags & NSEventModifierFlagControl) ? 4 : 0) |
+           ((flags & NSEventModifierFlagOption) ? 8 : 0) |
+           ((flags & NSEventModifierFlagCommand) ? 64 : 0);
+}
+
+static uint64_t key_code(NSEvent *event) {
+    NSString *keys = event.charactersIgnoringModifiers;
+    if (keys.length == 0) return 0;
+    unichar key = [keys characterAtIndex:0];
+    switch (key) {
+        case NSBackspaceCharacter:
+        case NSDeleteCharacter: return 0xff08;
+        case NSDeleteFunctionKey: return 0xffff;
+        case NSTabCharacter:
+        case NSBackTabCharacter: return 0xff09;
+        case NSCarriageReturnCharacter:
+        case NSNewlineCharacter:
+        case NSEnterCharacter: return 0xff0d;
+        case 0x1b: return 0xff1b;
+        case NSHomeFunctionKey: return 0xff50;
+        case NSLeftArrowFunctionKey: return 0xff51;
+        case NSUpArrowFunctionKey: return 0xff52;
+        case NSRightArrowFunctionKey: return 0xff53;
+        case NSDownArrowFunctionKey: return 0xff54;
+        case NSPageUpFunctionKey: return 0xff55;
+        case NSPageDownFunctionKey: return 0xff56;
+        case NSEndFunctionKey: return 0xff57;
+        case NSF3FunctionKey: return 0xffc0;
+        default: return key < 0x80 ? key : 0;
+    }
+}
+
+@implementation ZPView
+
+- (BOOL)acceptsFirstResponder { return YES; }
+- (BOOL)isOpaque { return YES; }
+
+- (void)dealloc {
+    if (_image) CGImageRelease(_image);
+}
+
+- (void)setImage:(CGImageRef)image {
+    if (image) CGImageRetain(image);
+    if (_image) CGImageRelease(_image);
+    _image = image;
+    self.needsDisplay = YES;
+}
+
+- (void)drawRect:(NSRect)dirtyRect {
+    if (_image) {
+        CGContextDrawImage(NSGraphicsContext.currentContext.CGContext, self.bounds, _image);
+    } else {
+        [NSColor.windowBackgroundColor setFill];
+        NSRectFill(dirtyRect);
+    }
+}
+
+- (BOOL)performKeyEquivalent:(NSEvent *)event {
+    if ((event.modifierFlags & NSEventModifierFlagCommand) && self.window.firstResponder == self) {
+        [self keyDown:event];
+        return YES;
+    }
+    return [super performKeyEquivalent:event];
+}
+
+- (void)keyDown:(NSEvent *)event {
+    zp_event key = {.kind = ZP_KEY, .key = key_code(event), .modifiers = modifiers(event)};
+    if (key.modifiers & (4 | 64)) {
+        [self.host queue:key text:nil];
+        return;
+    }
+    if (key.key >= 0xff00 && !self.hasMarkedText) {
+        [self.host queue:key text:nil];
+        return;
+    }
+    // AppKit resolves keyboard layouts and sends committed UTF-8 through
+    // insertText, including text that spans several code points.
+    self.inputKey = key;
+    [self interpretKeyEvents:@[event]];
+    self.inputKey = (zp_event){0};
+}
+
+- (void)insertText:(id)value replacementRange:(NSRange)replacementRange {
+    NSString *text = [value isKindOfClass:NSAttributedString.class] ? [value string] : value;
+    NSData *bytes = [text dataUsingEncoding:NSUTF8StringEncoding];
+    [self unmarkText];
+    if (!bytes || bytes.length > ZP_CLIP_LIMIT || (bytes.length && memchr(bytes.bytes, 0, bytes.length))) {
+        [self.host queue:(zp_event){.kind = ZP_INPUT_ERROR}
+                    text:[@"Input must be UTF-8 text without NUL and at most 16 MiB."
+                          dataUsingEncoding:NSUTF8StringEncoding]];
+        return;
+    }
+    if (bytes.length) {
+        // ASCII letters also identify the editor's single-key prompt choices.
+        uint64_t key = bytes.length == 1 ? *(const uint8_t *)bytes.bytes : 0;
+        [self.host queue:(zp_event){.kind = ZP_KEY, .key = key} text:bytes];
+    }
+}
+
+- (void)doCommandBySelector:(SEL)selector {
+    if (self.inputKey.key >= 0xff00) [self.host queue:self.inputKey text:nil];
+}
+
+- (void)setMarkedText:(id)value selectedRange:(NSRange)selection replacementRange:(NSRange)replacement {
+    self.markedText = [value isKindOfClass:NSAttributedString.class] ? value :
+        [[NSAttributedString alloc] initWithString:value];
+    self.markedSelection = selection;
+}
+
+- (void)unmarkText { self.markedText = nil; }
+- (BOOL)hasMarkedText { return self.markedText.length != 0; }
+- (NSRange)markedRange { return NSMakeRange(self.hasMarkedText ? 0 : NSNotFound, self.markedText.length); }
+- (NSRange)selectedRange { return self.hasMarkedText ? self.markedSelection : NSMakeRange(NSNotFound, 0); }
+- (NSArray<NSAttributedStringKey> *)validAttributesForMarkedText { return @[]; }
+
+- (NSAttributedString *)attributedSubstringForProposedRange:(NSRange)range
+                                               actualRange:(NSRangePointer)actual {
+    if (!self.hasMarkedText || range.location >= self.markedText.length) return nil;
+    range.length = MIN(range.length, self.markedText.length - range.location);
+    if (actual) *actual = range;
+    return [self.markedText attributedSubstringFromRange:range];
+}
+
+- (NSUInteger)characterIndexForPoint:(NSPoint)point { return NSNotFound; }
+
+- (NSRect)firstRectForCharacterRange:(NSRange)range actualRange:(NSRangePointer)actual {
+    if (actual) *actual = self.markedRange;
+    return [self.window convertRectToScreen:
+            [self convertRect:NSMakeRect(64, NSHeight(self.bounds) - 70, 1, 20) toView:nil]];
+}
+
+- (void)queuePointer:(NSEvent *)event kind:(int)kind {
+    NSPoint point = [self convertPoint:event.locationInWindow fromView:nil];
+    [self.host queue:(zp_event){.kind = kind, .button = (int)event.buttonNumber + 1,
+        .modifiers = modifiers(event), .x = point.x, .y = NSHeight(self.bounds) - point.y} text:nil];
+}
+
+- (void)mouseDown:(NSEvent *)event {
+    [self.inputContext discardMarkedText];
+    [self queuePointer:event kind:ZP_MOUSE_DOWN];
+}
+- (void)mouseDragged:(NSEvent *)event { [self queuePointer:event kind:ZP_MOUSE_MOVE]; }
+- (void)mouseUp:(NSEvent *)event { [self queuePointer:event kind:ZP_MOUSE_UP]; }
+
+- (void)scrollWheel:(NSEvent *)event {
+    // The editor consumes wheel steps. Preserve trackpad movement below one
+    // step so that a series of small deltas still scrolls a full row.
+    static const double pixels_per_step = 32;
+    _pendingRows -= event.scrollingDeltaY * (event.hasPreciseScrollingDeltas ? 3 / pixels_per_step : 3);
+    double rows = trunc(_pendingRows);
+    _pendingRows -= rows;
+    double dx = -event.scrollingDeltaX / (event.hasPreciseScrollingDeltas ? pixels_per_step : 1);
+    if (dx || rows) {
+        [self.host queue:(zp_event){.kind = ZP_SCROLL, .dx = dx, .dy = rows / 3} text:nil];
+    }
+}
+@end
+
+static ZPHost *host_for(void *handle) {
+    if (!handle) fail("native window has been released");
+    return (__bridge ZPHost *)handle;
+}
+
+static int resize_canvas(ZPHost *host, int width, int height, CGFloat scale) {
+    if (width <= 0 || height <= 0 || width * scale > 8192 || height * scale > 8192 ||
+        width * scale * height * scale > 32 * 1024 * 1024) {
+        return fail("Window dimensions exceed native surface limits");
+    }
+    if (host->canvas && width == host->width && height == host->height && scale == host->scale) return 1;
+    CGColorSpaceRef rgb = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
+    if (!rgb) return fail("Cannot create Quartz color space");
+    CGContextRef canvas = CGBitmapContextCreate(NULL, ceil(width * scale), ceil(height * scale),
+        8, 0, rgb, kCGImageAlphaPremultipliedLast | kCGBitmapByteOrder32Big);
+    CGColorSpaceRelease(rgb);
+    if (!canvas) return fail("Cannot allocate Quartz drawing surface");
+    CGContextScaleCTM(canvas, scale, scale);
+    if (host->canvas) CGContextRelease(host->canvas);
+    host->canvas = canvas;
+    host->width = width;
+    host->height = height;
+    host->scale = scale;
+    host->clip_depth = 0;
+    return 1;
+}
+
+void *zp_open(const char *title, int width, int height, int headless) {
+    @autoreleasepool {
+        ZPHost *host = [ZPHost new];
+        host.events = [NSMutableArray array];
+        if (!resize_canvas(host, width, height, 1)) return NULL;
+        if (!headless) {
+            if (!NSThread.isMainThread) {
+                fail("AppKit windows must be opened on the main thread");
+                return NULL;
+            }
+            NSApplication *app = NSApplication.sharedApplication;
+            if (app.activationPolicy != NSApplicationActivationPolicyRegular) {
+                if (![app setActivationPolicy:NSApplicationActivationPolicyRegular]) {
+                    fail("AppKit cannot activate a desktop application");
+                    return NULL;
+                }
+                [app finishLaunching];
+            }
+            NSRect frame = NSMakeRect(0, 0, width, height);
+            NSWindowStyleMask style = NSWindowStyleMaskTitled | NSWindowStyleMaskClosable |
+                                       NSWindowStyleMaskMiniaturizable | NSWindowStyleMaskResizable;
+            host.window = [[NSWindow alloc] initWithContentRect:frame styleMask:style
+                                 backing:NSBackingStoreBuffered defer:NO];
+            if (!host.window) {
+                fail("Cannot open an AppKit window");
+                return NULL;
+            }
+            host.window.releasedWhenClosed = NO;
+            host.window.minSize = NSMakeSize(320, 255);
+            host.window.title = [NSString stringWithUTF8String:title] ?: @"Zed V";
+            host.view = [[ZPView alloc] initWithFrame:frame];
+            host.view.host = host;
+            host.window.contentView = host.view;
+            host.window.delegate = host;
+            [host.window center];
+            if (!resize_canvas(host, width, height, host.window.backingScaleFactor)) return NULL;
+            [host.window makeFirstResponder:host.view];
+            [host.window makeKeyAndOrderFront:nil];
+            if (@available(macOS 14.0, *)) {
+                [app activate];
+            } else {
+                [app activateIgnoringOtherApps:YES];
+            }
+        }
+        return (__bridge_retained void *)host;
+    }
+}
+
+void zp_close(void *handle) {
+    if (!handle) return;
+    @autoreleasepool {
+        ZPHost *host = (__bridge_transfer ZPHost *)handle;
+        host.window.delegate = nil;
+        [host.window close];
+    }
+}
+
+void zp_event_clear(zp_event *event) {
+    free(event->text);
+    *event = (zp_event){0};
+}
+
+int zp_poll(void *handle, int wait_ms, zp_event *out) {
+    ZPHost *host = host_for(handle);
+    if (!host) return -1;
+    @autoreleasepool {
+        if (host.events.count == 0 && host.window) {
+            NSDate *deadline = [NSDate dateWithTimeIntervalSinceNow:MAX(0, wait_ms) / 1000.0];
+            NSEvent *event = [NSApp nextEventMatchingMask:NSEventMaskAny untilDate:deadline
+                                                  inMode:NSDefaultRunLoopMode dequeue:YES];
+            if (event) [NSApp sendEvent:event];
+            [NSApp updateWindows];
+        }
+        ZPQueuedEvent *queued = host.events.firstObject;
+        if (!queued) return 0;
+        [host.events removeObjectAtIndex:0];
+        *out = queued->value;
+        if (queued.text) {
+            out->text_len = queued.text.length;
+            out->text = malloc(out->text_len + 1);
+            if (!out->text) {
+                fail("Cannot allocate native input text");
+                return -1;
+            }
+            if (out->text_len) memcpy(out->text, queued.text.bytes, out->text_len);
+            out->text[out->text_len] = '\0';
+        }
+        return 1;
+    }
+}
+
+int zp_resize(void *handle, int width, int height) {
+    ZPHost *host = host_for(handle);
+    if (!host) return 0;
+    return resize_canvas(host, width, height, host.window ? host.window.backingScaleFactor : 1);
+}
+
+static CGRect drawing_rect(ZPHost *host, double x, double y, double w, double h) {
+    return CGRectMake(x, host->height - y - h, w, h);
+}
+
+int zp_begin_frame(void *handle, double r, double g, double b, double a) {
+    ZPHost *host = host_for(handle);
+    if (!host) return 0;
+    while (host->clip_depth > 0) {
+        CGContextRestoreGState(host->canvas);
+        host->clip_depth--;
+    }
+    CGContextSaveGState(host->canvas);
+    CGContextSetBlendMode(host->canvas, kCGBlendModeCopy);
+    CGContextSetRGBFillColor(host->canvas, r, g, b, a);
+    CGContextFillRect(host->canvas, CGRectMake(0, 0, host->width, host->height));
+    CGContextRestoreGState(host->canvas);
+    host->background = *(const uint32_t *)CGBitmapContextGetData(host->canvas);
+    return 1;
+}
+
+int zp_fill_rect(void *handle, double x, double y, double w, double h,
+                 double r, double g, double b, double a) {
+    ZPHost *host = host_for(handle);
+    if (!host) return 0;
+    if (w < 0 || h < 0) return fail("Rectangle dimensions must be nonnegative");
+    CGContextSetRGBFillColor(host->canvas, r, g, b, a);
+    CGContextFillRect(host->canvas, drawing_rect(host, x, y, w, h));
+    return 1;
+}
+
+int zp_clip(void *handle, double x, double y, double w, double h) {
+    ZPHost *host = host_for(handle);
+    if (!host) return 0;
+    if (host->clip_depth == 32) return fail("Native clip stack limit exceeded");
+    if (w < 0 || h < 0) return fail("Clip dimensions must be nonnegative");
+    CGContextSaveGState(host->canvas);
+    CGContextClipToRect(host->canvas, drawing_rect(host, x, y, w, h));
+    host->clip_depth++;
+    return 1;
+}
+
+int zp_unclip(void *handle) {
+    ZPHost *host = host_for(handle);
+    if (!host) return 0;
+    if (host->clip_depth == 0) return fail("Native clip stack is empty");
+    CGContextRestoreGState(host->canvas);
+    host->clip_depth--;
+    return 1;
+}
+
+static NSString *decode(const char *text, int len) {
+    if (len < 0 || (unsigned int)len > ZP_CLIP_LIMIT || (len && memchr(text, 0, len))) {
+        fail("Text must be UTF-8 without NUL and at most 16 MiB");
+        return nil;
+    }
+    NSString *decoded = [[NSString alloc] initWithBytes:text length:len encoding:NSUTF8StringEncoding];
+    if (!decoded) fail("Text contains invalid UTF-8");
+    return decoded;
+}
+
+static CTLineRef layout(NSString *text, double size) {
+    if (!text) return NULL;
+    if (!isfinite(size) || size <= 0 || size > 512) {
+        fail("Invalid font size");
+        return NULL;
+    }
+    NSFont *font = [NSFont monospacedSystemFontOfSize:size weight:NSFontWeightRegular];
+    NSMutableParagraphStyle *paragraph = [NSMutableParagraphStyle new];
+    paragraph.tabStops = @[];
+    paragraph.defaultTabInterval = [@" " sizeWithAttributes:@{NSFontAttributeName: font}].width * 4;
+    NSAttributedString *attributed = [[NSAttributedString alloc] initWithString:text attributes:@{
+        NSFontAttributeName: font,
+        NSParagraphStyleAttributeName: paragraph,
+        (__bridge NSString *)kCTForegroundColorFromContextAttributeName: @YES
+    }];
+    CTLineRef line = CTLineCreateWithAttributedString((__bridge CFAttributedStringRef)attributed);
+    if (!line) fail("Cannot shape text with Core Text");
+    return line;
+}
+
+int zp_draw_text(void *handle, const char *text, int len, double x, double y,
+                 double size, double r, double g, double b, double a) {
+    ZPHost *host = host_for(handle);
+    if (!host) return 0;
+    @autoreleasepool {
+        CTLineRef line = layout(decode(text, len), size);
+        if (!line) return 0;
+        CGFloat ascent;
+        CTLineGetTypographicBounds(line, &ascent, NULL, NULL);
+        CGContextSetRGBFillColor(host->canvas, r, g, b, a);
+        CGContextSetTextPosition(host->canvas, x, host->height - y - ascent);
+        CTLineDraw(line, host->canvas);
+        CFRelease(line);
+        return 1;
+    }
+}
+
+int zp_measure(void *handle, const char *text, int len, double size,
+               double *width, double *height, double *ascent) {
+    if (!host_for(handle)) return 0;
+    @autoreleasepool {
+        CTLineRef line = layout(decode(text, len), size);
+        if (!line) return 0;
+        CGFloat line_ascent, descent, leading;
+        *width = CTLineGetTypographicBounds(line, &line_ascent, &descent, &leading);
+        *height = ceil(line_ascent + descent + leading);
+        *ascent = line_ascent;
+        CFRelease(line);
+        return 1;
+    }
+}
+
+// Foundation and Core Text index UTF-16. The V document indexes UTF-8 bytes.
+static NSUInteger utf16_offset(const char *text, int len, int offset) {
+    if (offset >= 0 && offset <= len && (offset == len || (text[offset] & 0xc0) != 0x80)) {
+        NSString *prefix = [[NSString alloc] initWithBytes:text length:offset encoding:NSUTF8StringEncoding];
+        if (prefix) return prefix.length;
+    }
+    fail("Text offset is outside the string or splits UTF-8");
+    return NSNotFound;
+}
+
+static int utf8_offset(NSString *text, NSUInteger offset) {
+    return (int)[[text substringToIndex:offset] lengthOfBytesUsingEncoding:NSUTF8StringEncoding];
+}
+
+double zp_caret_x(void *handle, const char *text, int len, double size, int offset) {
+    if (!host_for(handle)) return -1.0e200;
+    @autoreleasepool {
+        NSUInteger index = utf16_offset(text, len, offset);
+        if (index == NSNotFound) return -1.0e200;
+        CTLineRef line = layout(decode(text, len), size);
+        if (!line) return -1.0e200;
+        CGFloat x = CTLineGetOffsetForStringIndex(line, index, NULL);
+        CFRelease(line);
+        return x;
+    }
+}
+
+int zp_hit_test(void *handle, const char *text, int len, double size, double x) {
+    if (!host_for(handle)) return -1;
+    if (!isfinite(x)) {
+        fail("Non-finite text hit-test coordinate");
+        return -1;
+    }
+    @autoreleasepool {
+        NSString *decoded = decode(text, len);
+        CTLineRef line = layout(decoded, size);
+        if (!line) return -1;
+        CFIndex index = CTLineGetStringIndexForPosition(line, CGPointMake(x, 0));
+        if (index == kCFNotFound) index = x <= 0 ? 0 : decoded.length;
+        if ((NSUInteger)index < decoded.length) {
+            NSRange cluster = [decoded rangeOfComposedCharacterSequenceAtIndex:index];
+            if ((NSUInteger)index != cluster.location) {
+                CGFloat left = CTLineGetOffsetForStringIndex(line, cluster.location, NULL);
+                CGFloat right = CTLineGetOffsetForStringIndex(line, NSMaxRange(cluster), NULL);
+                index = fabs(x - left) <= fabs(x - right) ? cluster.location : NSMaxRange(cluster);
+            }
+        }
+        CFRelease(line);
+        return utf8_offset(decoded, MIN((NSUInteger)index, decoded.length));
+    }
+}
+
+int zp_cluster_boundary(void *handle, const char *text, int len, int offset, int direction) {
+    if (!host_for(handle)) return -1;
+    if (direction == 0) {
+        fail("Invalid grapheme movement direction");
+        return -1;
+    }
+    @autoreleasepool {
+        NSString *decoded = decode(text, len);
+        if (!decoded) return -1;
+        NSUInteger index = utf16_offset(text, len, offset);
+        if (index == NSNotFound) return -1;
+        if (direction < 0 && index > 0) {
+            index = [decoded rangeOfComposedCharacterSequenceAtIndex:index - 1].location;
+        } else if (direction > 0 && index < decoded.length) {
+            index = NSMaxRange([decoded rangeOfComposedCharacterSequenceAtIndex:index]);
+        }
+        return utf8_offset(decoded, index);
+    }
+}
+
+int zp_present(void *handle) {
+    ZPHost *host = host_for(handle);
+    if (!host) return 0;
+    if (!host.window) return 1;
+    @autoreleasepool {
+        CGImageRef image = CGBitmapContextCreateImage(host->canvas);
+        if (!image) return fail("Cannot create Quartz frame image");
+        host.view.image = image;
+        CGImageRelease(image);
+        [host.view displayIfNeeded];
+        return 1;
+    }
+}
+
+int zp_title(void *handle, const char *title) {
+    ZPHost *host = host_for(handle);
+    if (!host) return 0;
+    if (!host.window) return fail("Headless surfaces have no OS window title");
+    @autoreleasepool {
+        NSString *name = [NSString stringWithUTF8String:title];
+        if (!name) return fail("Window title must be valid UTF-8");
+        if (![host.window.title isEqualToString:name]) host.window.title = name;
+        return 1;
+    }
+}
+
+int zp_clipboard_set(void *handle, const char *text, int len) {
+    ZPHost *host = host_for(handle);
+    if (!host) return 0;
+    if (!host.window) return fail("OS clipboard requires an AppKit window");
+    @autoreleasepool {
+        NSString *value = decode(text, len);
+        if (!value) return 0;
+        NSPasteboard *board = NSPasteboard.generalPasteboard;
+        [board clearContents];
+        if (![board setString:value forType:NSPasteboardTypeString]) {
+            return fail("Cannot write text to the macOS clipboard");
+        }
+        return 1;
+    }
+}
+
+int zp_clipboard_request(void *handle) {
+    ZPHost *host = host_for(handle);
+    if (!host) return 0;
+    if (!host.window) return fail("OS clipboard requires an AppKit window");
+    @autoreleasepool {
+        NSString *value = [NSPasteboard.generalPasteboard stringForType:NSPasteboardTypeString];
+        NSData *text = [value dataUsingEncoding:NSUTF8StringEncoding];
+        zp_event reply = {.kind = ZP_CLIPBOARD, .clipboard_reply = 1};
+        if (!text || text.length > ZP_CLIP_LIMIT || (text.length && memchr(text.bytes, 0, text.length))) {
+            reply.kind = ZP_INPUT_ERROR;
+            text = [@"Clipboard must contain UTF-8 text without NUL and at most 16 MiB."
+                    dataUsingEncoding:NSUTF8StringEncoding];
+        }
+        [host queue:reply text:text];
+        return 1;
+    }
+}
+
+int zp_write_png(void *handle, const char *path) {
+    ZPHost *host = host_for(handle);
+    if (!host) return 0;
+    @autoreleasepool {
+        NSURL *url = [NSURL fileURLWithFileSystemRepresentation:path isDirectory:NO relativeToURL:nil];
+        CGImageDestinationRef file = CGImageDestinationCreateWithURL((__bridge CFURLRef)url,
+                                                                     CFSTR("public.png"), 1, NULL);
+        if (!file) return fail("Cannot create PNG output");
+        CGImageRef image = CGBitmapContextCreateImage(host->canvas);
+        if (image) CGImageDestinationAddImage(file, image, NULL);
+        BOOL written = image && CGImageDestinationFinalize(file);
+        if (image) CGImageRelease(image);
+        CFRelease(file);
+        return written ? 1 : fail("Cannot write PNG output");
+    }
+}
+
+uint64_t zp_ink_pixels(void *handle) {
+    ZPHost *host = host_for(handle);
+    if (!host) return UINT64_MAX;
+    if (host.window) {
+        fail("Pixel inspection requires an image surface");
+        return UINT64_MAX;
+    }
+    const uint32_t *pixels = CGBitmapContextGetData(host->canvas);
+    size_t stride = CGBitmapContextGetBytesPerRow(host->canvas) / sizeof(*pixels);
+    uint64_t count = 0;
+    for (int y = 0; y < host->height; y++) {
+        for (int x = 0; x < host->width; x++) count += pixels[y * stride + x] != host->background;
+    }
+    return count;
+}
+
+uint64_t zp_pixel_checksum(void *handle) {
+    ZPHost *host = host_for(handle);
+    if (!host) return UINT64_MAX;
+    if (host.window) {
+        fail("Pixel inspection requires an image surface");
+        return UINT64_MAX;
+    }
+    const uint8_t *pixels = CGBitmapContextGetData(host->canvas);
+    size_t stride = CGBitmapContextGetBytesPerRow(host->canvas);
+    uint64_t hash = 1469598103934665603ULL;
+    for (int y = 0; y < host->height; y++) {
+        for (int x = 0; x < host->width * 4; x++) {
+            hash ^= pixels[y * stride + x];
+            hash *= 1099511628211ULL;
+        }
+    }
+    return hash;
+}

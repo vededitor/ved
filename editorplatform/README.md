@@ -1,11 +1,19 @@
 # Concrete desktop host
 
-`editorplatform` is the Linux native attachment used by the small editor target.
-It creates actual X11 windows, dispatches OS events and renders actual pixels with
-Cairo and Pango. This is new integration code. It does not replace the existing
-translated GPUI modules or claim complete GPUI/WGPU, platform or Zed parity.
+`editorplatform` supplies native windows, input, and raster rendering for the
+desktop editor on macOS and Linux. The V controller consumes the same owned
+events and manages the same document on both hosts.
 
-## Native dependencies
+## macOS
+
+AppKit owns the window, event queue, keyboard input, mouse events, and system
+pasteboard. Core Text supplies drawing metrics, caret placement, and hit testing.
+The host converts between native UTF-16 indices and the editor's UTF-8 offsets.
+Quartz draws the same frame at the window's backing scale or into an offscreen
+PNG. AppKit supplies committed text through the input context. Display and
+positioning of marked IME text are limited.
+
+## Linux native dependencies
 
 The Linux host loads these runtime libraries through `dlopen`:
 

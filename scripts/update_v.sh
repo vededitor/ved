@@ -27,7 +27,9 @@ else
     git clone --depth 1 "$v_repository" "$v_dir"
 fi
 
-# Upstream make refreshes vc and the platform's TCC bundle as well as V itself.
-make -C "$v_dir" -j2
+# Build the production compiler with its ownership checker included. The
+# upstream two-stage bootstrap skips a redundant optimized self-build.
+# Pin the output path so an inherited VEXE cannot redirect the managed build.
+make -C "$v_dir" -j2 BOOTSTRAP_STAGES=2 VEXE=./v VFLAGS='-prod -d ownership -prealloc -parallel-cc'
 printf 'V source revision: %s\n' "$(git -C "$v_dir" rev-parse HEAD)"
 "$v_dir/v" -version

@@ -47,7 +47,7 @@ fn main() {
 	window.save_png(&output) or { panic(err) }
 	assert os.file_size(output) > 100
 	window.request_clipboard() or {
-		assert err.msg().contains('requires an X11 window')
+		assert err.msg().contains('OS clipboard requires')
 	}
 	window.resize(320, 160) or { panic(err) }
 	window.begin_frame(background) or { panic(err) }
@@ -57,7 +57,7 @@ fn main() {
 	window.drop()
 	window.begin_frame(background) or { assert err.msg().contains('released') }
 	if '--x11' in os.args { check_live_clipboard() }
-	println('editorplatform: native Cairo/Pango raster, Unicode metrics, byte hit testing, grapheme boundaries, clipping and resize passed')
+	println('editorplatform: native raster, Unicode metrics, byte hit testing, grapheme boundaries, clipping and resize passed')
 }
 
 // These are real selection transfers between distinct native X11 windows. A

@@ -112,8 +112,7 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		}
 		u64(0xffc0) { editor.search(shift) }
 		else {
-			// XIM supplies committed UTF-8, including AltGr input. A keysym
-			// is never converted into an invented text character.
+			// Native text input supplies committed UTF-8, including AltGr input.
 			if event.text.len > 0 && !event.text.bytes().any(it < 32 && it != 9 && it != 10 && it != 13) {
 				editor.document.insert(event.text.clone()) or { editor.report(err.msg()) }
 				editor.preferred_x = -1

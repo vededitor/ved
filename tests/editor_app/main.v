@@ -25,7 +25,7 @@ fn main() {
 	mut editor := editorui.new_editor(document, window, 1000, 700) or { panic(err) }
 
 	// These go through the same event/action route as native keyboard delivery.
-	// The real Pango/Cairo backend shapes and rasterizes the resulting document.
+	// The native backend shapes and rasterizes the resulting document.
 	send(mut editor, 0, 0, 'Hello, V!\nПривет мир\nCafe\u0301 👩‍💻\n'.to_owned())
 	expected := editor.document.text()
 	assert expected.contains('Привет')
@@ -104,7 +104,7 @@ fn main() {
 	assert editor.running && editor.document.text() == 'keep unsaved text'
 	assert editor.status.contains('cannot provide text')
 
-	// Pango cursor stops preserve a combining sequence and a ZWJ emoji as one
+	// Native cursor stops preserve a combining sequence and a ZWJ emoji as one
 	// deletion unit. The buffer itself retains authoritative UTF-8 byte offsets.
 	send(mut editor, 97, platform.mod_control, ''.to_owned())
 	send(mut editor, 0, 0, 'e\u0301👩‍💻'.to_owned())
@@ -144,4 +144,10 @@ fn main() {
 	send(mut editor, 100, 0, ''.to_owned())
 	assert !editor.running
 	println('editor integration: routed input, Unicode graphemes, undo/redo, find/replace, atomic save/reopen, overwrite decisions, canceled paste, recoverable input errors, mouse selection, dirty close, and real raster output passed')
+	$if macos {
+		if '--macos' in os.args {
+			live_path := os.join_path(root, 'appkit.txt')
+			check_live_macos(&live_path)
+		}
+	}
 }
