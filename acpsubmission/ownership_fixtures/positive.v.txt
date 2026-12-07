@@ -1,0 +1,10 @@
+module main
+import acpsubmission
+import sync.arc
+fn main() {
+ mut session:=acpsubmission.new_session(acpsubmission.SubmissionTransport{kind:.completion})
+ id:=session.register(arc.new([acpsubmission.ContentBlock{kind:'text',text:'hello'.to_owned()}]))
+ record:=session.get(id) or {panic('missing')}
+ assert record.is_unsettled()
+ assert session.latest_id() or {acpsubmission.SubmissionId{}}==id
+}

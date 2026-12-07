@@ -1,0 +1,11 @@
+module main
+import pickerwindowcontrols
+import sync.arc
+fn release(_ u64) {}
+fn consume(_ pickerwindowcontrols.ResizeHandle) {}
+fn main() {
+ owner:=arc.new(pickerwindowcontrols.NativePicker{id:1,release:release})
+ handle:=pickerwindowcontrols.ResizeHandle{picker:owner}
+ consume(handle)
+ _=handle.handle.id // expected: use of moved value
+}

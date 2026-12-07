@@ -1,0 +1,7 @@
+# Kernel options ownership translation
+
+All seventeen source-local functions and original production comments are implemented. Group construction preserves the selected-kernel override, last recommended fallback, Python installation/name sort, group order and duplicate recommendation entries. Filtering is case-insensitive, suppresses empty group headings, resets the selected row and skips headings during keyboard navigation. Confirmation only invokes the selection callback for a kernel row, then emits dismissal. Render descriptors preserve labels, typography, icons, subtitles, recommendation/missing-package badges, check marks and footer link.
+
+`KernelStore` is the typed bridge to native REPL state and discovery; `MissingKernelStore.ensure_kernelspecs` reports unavailable integration. A specification retains an optional Arc-owned complete native payload, and the host supplies its equality identity. Snapshot copies clone that same payload owner. The selected specification is stored in a zero-or-one owner array, preserving Option behavior while avoiding temporary payload extraction.
+
+`KernelSelector` consumes its callback, trigger, tooltip and optional popover handle into `Popover`, which retains their actual native resources. `NativeHandle.drop` releases native registrations. Native picker rendering consumes the typed popover/list-item descriptors; it must attach the retained trigger and tooltip, measure all rows and anchor bottom-left. The exact sibling `KERNEL_DOCS_URL` was verified at the same pinned commit in `crates/repl/src/repl.rs`.

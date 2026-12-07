@@ -1,0 +1,10 @@
+module main
+import terminaltooleval
+fn main() {
+	assertion := terminaltooleval.git_pty_safe('safe')
+	copy := assertion.clone()
+	input := terminaltooleval.TerminalToolInput{command: 'git --no-pager log', cd: '/tmp'}
+	assert assertion.evaluate(&input).score == 100
+	assert copy.evaluate(&input).score == 100
+	assert input.command == 'git --no-pager log'
+}

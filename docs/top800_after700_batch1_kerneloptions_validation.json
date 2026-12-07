@@ -1,0 +1,119 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 6e6cd11",
+    "launcher_version": "V 0.5.3 6e6cd11",
+    "revision": "6e6cd114a0c0e26da3b296a75299bcf7b47a3fef",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "ownership_entrypoint": "v3_ownership",
+    "embedded_revision": "6e6cd11",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "9bfc743d984cd5f10f04f269fedc9bb1bedf748447a299d5b3b8356ff5c88540",
+    "ownership_executable_sha256": "6d12c759bff919c12046bbb57febeea734e0a20db170b77ee6efd6bac8be7cf8"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after700_batch1.py": "bafb5b41516ff85e1f6ae528cca9edf8c6e7357553af53151bb7fbe2ba8d0407",
+    "scripts/audit_top800_after700_batch1.py": "51270518f49599c021e798102a1442ee1c38ecc37f7156fc7a8062faa50fbcb8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/kerneloptions_translation.json": "6385de603b4d18c41f2c7106b9bb55fa81d263ba8ba17332ff56e9405dd11c20"
+  },
+  "source_audit": {
+    "rank": 701,
+    "module": "kerneloptions",
+    "source_path": "crates/repl/src/components/kernel_options.rs",
+    "source_blob": "5bbfdad6f1062fde1c2ac8feb75e7e026008aebc",
+    "production_functions": 17,
+    "production_comment_tokens": 6,
+    "passed": true
+  },
+  "module": {
+    "rank": 701,
+    "module": "kerneloptions",
+    "source_path": "crates/repl/src/components/kernel_options.rs",
+    "source_blob": "5bbfdad6f1062fde1c2ac8feb75e7e026008aebc",
+    "production_functions": 17,
+    "production_comment_tokens": 6,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "kerneloptions/behavior_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "kerneloptions/ownership_fixtures/delegate_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after700_batch1/kerneloptions/kerneloptions_delegate_move.v:7:4: error: use of moved value: `delegate`; move occurs because `delegate` has type `kerneloptions.KernelPickerDelegate`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "kerneloptions/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 5
+  },
+  "fingerprints": {
+    "kerneloptions/behavior_test.v": "7da2e442ae46c51fa6273142afcf0ed9305f50861777b0050411582e8ab215c5",
+    "kerneloptions/kernel_options.v": "7d00750d388d52958955ab7f9f1c712c09cb90bff171a74392b1535faccdee27",
+    "kerneloptions/ownership_fixtures/delegate_move.v.txt": "a9892f6d233200ddf453a24f92eadf628ef681986273557cece673c7202e6b41",
+    "kerneloptions/ownership_fixtures/positive.v.txt": "4aa502a212e41ee63fd5e3015a4d2b42be7c4da3e410604877b4729e5f654b24",
+    "kerneloptions/render.v": "e01371207e3da1752619012658bfc6337da9baabc28d0ac2bae6e2091fc6f348",
+    "kerneloptions/types.v": "c68700ea87515ff2e314da4e19e4b9132c56c73386192b106cd65469bb044c3d"
+  }
+}

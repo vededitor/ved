@@ -1,0 +1,118 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 6e6cd11",
+    "launcher_version": "V 0.5.3 6e6cd11",
+    "revision": "6e6cd114a0c0e26da3b296a75299bcf7b47a3fef",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "ownership_entrypoint": "v3_ownership",
+    "embedded_revision": "6e6cd11",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "9bfc743d984cd5f10f04f269fedc9bb1bedf748447a299d5b3b8356ff5c88540",
+    "ownership_executable_sha256": "6d12c759bff919c12046bbb57febeea734e0a20db170b77ee6efd6bac8be7cf8"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after700_batch1.py": "bafb5b41516ff85e1f6ae528cca9edf8c6e7357553af53151bb7fbe2ba8d0407",
+    "scripts/audit_top800_after700_batch1.py": "51270518f49599c021e798102a1442ee1c38ecc37f7156fc7a8062faa50fbcb8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/datatableexample_translation.json": "98478a1acd9278d4ca02df017515b37e944683d14ea884670e54553bb764bc09"
+  },
+  "source_audit": {
+    "rank": 723,
+    "module": "datatableexample",
+    "source_path": "crates/gpui/examples/data_table.rs",
+    "source_blob": "2bee47634db0073faa82106ff76a65a190a7f3d8",
+    "production_functions": 17,
+    "production_comment_tokens": 3,
+    "passed": true
+  },
+  "module": {
+    "rank": 723,
+    "module": "datatableexample",
+    "source_path": "crates/gpui/examples/data_table.rs",
+    "source_blob": "2bee47634db0073faa82106ff76a65a190a7f3d8",
+    "production_functions": 17,
+    "production_comment_tokens": 3,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "datatableexample/behavior_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "datatableexample/ownership_fixtures/row_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after700_batch1/datatableexample/datatableexample_row_move.v:7:4: error: use of moved value: `row`; move occurs because `row` has type `datatableexample.TableRow`, which does not implement `Copy`; value moved into function `datatableexample.TableRow.render`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "datatableexample/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "datatableexample/behavior_test.v": "4b5b51fd03b32287a589ebe01f1a3db1297225d1941708bb79f89e63e6294558",
+    "datatableexample/ownership_fixtures/positive.v.txt": "b7503dc8821798e257ddca15fb42595499376bf11dee6182476618d3ed9c289e",
+    "datatableexample/ownership_fixtures/row_move.v.txt": "63eb3c5ab750415b6da3acbe190cec0a818e1933f4a3a465e14e5c1861ae174f",
+    "datatableexample/quote.v": "ba2910f11d78fec430827c5fffcf806be34968e404b777eb4c7fc40ae32b2e7e",
+    "datatableexample/table.v": "caaeacea2e9c3302d338bcab1535afc425a79ebe7a2a62d78855987cf71bcb38"
+  }
+}

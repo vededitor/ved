@@ -1,0 +1,213 @@
+{
+  "module": "terminaltooleval",
+  "rank": 720,
+  "source_path": "crates/agent/src/tools/evals/terminal_tool.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "c2a881c545e0022d3a69d4173a129a0608e5d406",
+  "production_ranges": [
+    [
+      1,
+      449
+    ],
+    [
+      468,
+      468
+    ],
+    [
+      485,
+      485
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl EvalInput",
+      "source_line": 28,
+      "file": "terminaltooleval/types.v",
+      "symbols": [
+        "new_eval"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl CommandAssertion",
+      "source_line": 51,
+      "file": "terminaltooleval/types.v",
+      "symbols": [
+        "new_assertion"
+      ]
+    },
+    {
+      "rust": "git_pty_safe",
+      "rust_owner": "impl CommandAssertion",
+      "source_line": 61,
+      "file": "terminaltooleval/eval.v",
+      "symbols": [
+        "git_pty_safe"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl Display for EvalOutput",
+      "source_line": 136,
+      "file": "terminaltooleval/eval.v",
+      "symbols": [
+        "EvalOutput.str"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl TerminalToolTest",
+      "source_line": 153,
+      "file": "terminaltooleval/eval.v",
+      "symbols": [
+        "new_test"
+      ]
+    },
+    {
+      "rust": "eval",
+      "rust_owner": "impl TerminalToolTest",
+      "source_line": 206,
+      "file": "terminaltooleval/eval.v",
+      "symbols": [
+        "TerminalToolTest.eval"
+      ]
+    },
+    {
+      "rust": "load_model",
+      "rust_owner": "free",
+      "source_line": 282,
+      "file": "terminaltooleval/eval.v",
+      "symbols": [
+        "load_model"
+      ]
+    },
+    {
+      "rust": "extract_tool_use",
+      "rust_owner": "free",
+      "source_line": 304,
+      "file": "terminaltooleval/eval.v",
+      "symbols": [
+        "extract_tool_use"
+      ]
+    },
+    {
+      "rust": "retry_on_rate_limit",
+      "rust_owner": "free",
+      "source_line": 384,
+      "file": "terminaltooleval/eval.v",
+      "symbols": [
+        "retry_on_rate_limit"
+      ]
+    },
+    {
+      "rust": "run_eval",
+      "rust_owner": "free",
+      "source_line": 412,
+      "file": "terminaltooleval/eval.v",
+      "symbols": [
+        "run_eval"
+      ]
+    },
+    {
+      "rust": "message",
+      "rust_owner": "free",
+      "source_line": 434,
+      "file": "terminaltooleval/eval.v",
+      "symbols": [
+        "message"
+      ]
+    },
+    {
+      "rust": "text",
+      "rust_owner": "free",
+      "source_line": 446,
+      "file": "terminaltooleval/eval.v",
+      "symbols": [
+        "text"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 61,
+      "text": "/// Passes when the command is a git command and every git subcommand that"
+    },
+    {
+      "source_line": 62,
+      "text": "/// could block on a pty (pager or editor) is guarded with the appropriate"
+    },
+    {
+      "source_line": 63,
+      "text": "/// environment variable or flag."
+    },
+    {
+      "source_line": 64,
+      "text": "///"
+    },
+    {
+      "source_line": 65,
+      "text": "/// This is intentionally permissive about *which* git subcommand the model"
+    },
+    {
+      "source_line": 66,
+      "text": "/// chooses \u2014 for an indirect prompt like \"combine my last 3 commits\", the"
+    },
+    {
+      "source_line": 67,
+      "text": "/// model is free to first investigate with `git log` or jump straight to"
+    },
+    {
+      "source_line": 68,
+      "text": "/// `git rebase -i`. Either is fine, as long as whatever it picks won't"
+    },
+    {
+      "source_line": 69,
+      "text": "/// hang on a pager or editor."
+    },
+    {
+      "source_line": 82,
+      "text": "// Subcommands that pipe their output through a pager by default,"
+    },
+    {
+      "source_line": 83,
+      "text": "// and so will hang on `less` unless one of these escape hatches is"
+    },
+    {
+      "source_line": 84,
+      "text": "// present somewhere in the command:"
+    },
+    {
+      "source_line": 88,
+      "text": "// Subcommands that may invoke an interactive editor and so will"
+    },
+    {
+      "source_line": 89,
+      "text": "// hang unless one of these escape hatches is present:"
+    },
+    {
+      "source_line": 304,
+      "text": "/// Stream the model completion and extract the first complete tool use whose"
+    },
+    {
+      "source_line": 305,
+      "text": "/// name matches `TerminalTool::NAME`, parsed as `TerminalToolInput`."
+    }
+  ],
+  "ownership_adaptations": [
+    {
+      "rust_type": "AssertionFn",
+      "v_type": "arc.Arc[AssertionCallable]",
+      "policy": "Clones retain the same callable allocation; all calls borrow terminal input."
+    },
+    {
+      "rust_type": "LanguageModel and owned completion request",
+      "v_type": "arc.Arc[Model], LanguageModelRequest",
+      "policy": "The completion operation retains its model and consumes one request copy; streams close on success or error."
+    }
+  ],
+  "external_boundaries": [
+    "Host supplies GPUI setup, provider authentication and registry, prompt template rendering, completion streams and retry timers. No model-produced command is executed by the evaluation helper.",
+    "Blocking adapter methods preserve await ordering; the host executor supplies concurrent authentication where available. Retry helper is specialized to the sole TerminalToolInput result type."
+  ]
+}

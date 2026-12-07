@@ -1,0 +1,119 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 6e6cd11",
+    "launcher_version": "V 0.5.3 6e6cd11",
+    "revision": "6e6cd114a0c0e26da3b296a75299bcf7b47a3fef",
+    "upstream_modified": false,
+    "entrypoint": "v3_ownership",
+    "ownership_entrypoint": "v3_ownership",
+    "embedded_revision": "6e6cd11",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "6d12c759bff919c12046bbb57febeea734e0a20db170b77ee6efd6bac8be7cf8",
+    "ownership_executable_sha256": "6d12c759bff919c12046bbb57febeea734e0a20db170b77ee6efd6bac8be7cf8"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after700_batch1.py": "bafb5b41516ff85e1f6ae528cca9edf8c6e7357553af53151bb7fbe2ba8d0407",
+    "scripts/audit_top800_after700_batch1.py": "51270518f49599c021e798102a1442ee1c38ecc37f7156fc7a8062faa50fbcb8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/terminaltooleval_translation.json": "7e36dcd48db9a60595281fa940dff22a621a69fab02815cd7afdd7c86f90d67d"
+  },
+  "source_audit": {
+    "rank": 720,
+    "module": "terminaltooleval",
+    "source_path": "crates/agent/src/tools/evals/terminal_tool.rs",
+    "source_blob": "c2a881c545e0022d3a69d4173a129a0608e5d406",
+    "production_functions": 12,
+    "production_comment_tokens": 16,
+    "passed": true
+  },
+  "module": {
+    "rank": 720,
+    "module": "terminaltooleval",
+    "source_path": "crates/agent/src/tools/evals/terminal_tool.rs",
+    "source_blob": "c2a881c545e0022d3a69d4173a129a0608e5d406",
+    "production_functions": 12,
+    "production_comment_tokens": 16,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "terminaltooleval/behavior_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "terminaltooleval/ownership_fixtures/input_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after700_batch1/extensionbump_iconbutton_terminaltooleval/terminaltooleval_input_move.v:7:10: error: use of moved value: `input`; move occurs because `input` has type `terminaltooleval.EvalInput`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "terminaltooleval/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "terminaltooleval/behavior_test.v": "91e3c69ef2b487bd7df3f19d4e94308ab8d6e3f20e3fccbbf3cf4d523037b363",
+    "terminaltooleval/eval.v": "884b402820e01f6edda32e6e5ae8b042409b76d6345a17a13b0502323b0c9efc",
+    "terminaltooleval/ownership_fixtures/input_move.v.txt": "4af61612d3e0ac20acdbb1ba94185f5c3a01c178142686f8281dd033729b8974",
+    "terminaltooleval/ownership_fixtures/positive.v.txt": "87b675c66033f29d806052098a59cd947caf13c9ed3da34996017e76ddd0923a",
+    "terminaltooleval/source_comments.v": "12cdf6586d690a4bb478ee32e4c263c927ee2549a24010428dec87a85c00b7df",
+    "terminaltooleval/types.v": "cccfebe9eaaff6ab17da1bbce5c0d56da08d88d634f41e13b90032992482cb6e"
+  }
+}

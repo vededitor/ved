@@ -1,0 +1,184 @@
+{
+  "module": "extensionbump",
+  "rank": 725,
+  "source_path": "tooling/xtask/src/tasks/workflows/extension_bump.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "71225fc941d7be2f5fb7b35f2b91a1663133357f",
+  "production_ranges": [
+    [
+      1,
+      478
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "extension_bump",
+      "rust_owner": "free",
+      "source_line": 22,
+      "file": "extensionbump/workflow.v",
+      "symbols": [
+        "extension_bump"
+      ]
+    },
+    {
+      "rust": "extension_job_defaults",
+      "rust_owner": "free",
+      "source_line": 92,
+      "file": "extensionbump/workflow.v",
+      "symbols": [
+        "extension_job_defaults"
+      ]
+    },
+    {
+      "rust": "check_version_changed",
+      "rust_owner": "free",
+      "source_line": 100,
+      "file": "extensionbump/workflow.v",
+      "symbols": [
+        "check_version_changed"
+      ]
+    },
+    {
+      "rust": "create_version_label",
+      "rust_owner": "free",
+      "source_line": 121,
+      "file": "extensionbump/workflow.v",
+      "symbols": [
+        "create_version_label"
+      ]
+    },
+    {
+      "rust": "create_version_tag",
+      "rust_owner": "free",
+      "source_line": 152,
+      "file": "extensionbump/workflow.v",
+      "symbols": [
+        "create_version_tag"
+      ]
+    },
+    {
+      "rust": "determine_tag",
+      "rust_owner": "free",
+      "source_line": 161,
+      "file": "extensionbump/workflow.v",
+      "symbols": [
+        "determine_tag"
+      ]
+    },
+    {
+      "rust": "compare_versions",
+      "rust_owner": "free",
+      "source_line": 181,
+      "file": "extensionbump/workflow.v",
+      "symbols": [
+        "compare_versions"
+      ]
+    },
+    {
+      "rust": "bump_extension_version",
+      "rust_owner": "free",
+      "source_line": 211,
+      "file": "extensionbump/workflow.v",
+      "symbols": [
+        "bump_extension_version"
+      ]
+    },
+    {
+      "rust": "install_bump_2_version",
+      "rust_owner": "free",
+      "source_line": 256,
+      "file": "extensionbump/workflow.v",
+      "symbols": [
+        "install_bump_2_version"
+      ]
+    },
+    {
+      "rust": "bump_version",
+      "rust_owner": "free",
+      "source_line": 263,
+      "file": "extensionbump/workflow.v",
+      "symbols": [
+        "bump_version"
+      ]
+    },
+    {
+      "rust": "create_pull_request",
+      "rust_owner": "free",
+      "source_line": 322,
+      "file": "extensionbump/workflow.v",
+      "symbols": [
+        "create_pull_request"
+      ]
+    },
+    {
+      "rust": "trigger_release",
+      "rust_owner": "free",
+      "source_line": 333,
+      "file": "extensionbump/workflow.v",
+      "symbols": [
+        "trigger_release"
+      ]
+    },
+    {
+      "rust": "get_extension_id",
+      "rust_owner": "free",
+      "source_line": 369,
+      "file": "extensionbump/workflow.v",
+      "symbols": [
+        "get_extension_id"
+      ]
+    },
+    {
+      "rust": "release_action",
+      "rust_owner": "free",
+      "source_line": 383,
+      "file": "extensionbump/workflow.v",
+      "symbols": [
+        "release_action"
+      ]
+    },
+    {
+      "rust": "enable_automerge_if_staff",
+      "rust_owner": "free",
+      "source_line": 404,
+      "file": "extensionbump/workflow.v",
+      "symbols": [
+        "enable_automerge_if_staff"
+      ]
+    },
+    {
+      "rust": "extension_workflow_secrets",
+      "rust_owner": "free",
+      "source_line": 472,
+      "file": "extensionbump/workflow.v",
+      "symbols": [
+        "extension_workflow_secrets"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 22,
+      "text": "// This is used by various extensions repos in the zed-extensions org to bump extension versions."
+    },
+    {
+      "source_line": 25,
+      "text": "// TODO: Ideally, this would have a default of `false`, but this is currently not"
+    },
+    {
+      "source_line": 26,
+      "text": "// supported in gh-workflows"
+    },
+    {
+      "source_line": 181,
+      "text": "/// Compares the current and previous commit and checks whether versions changed inbetween."
+    }
+  ],
+  "ownership_adaptations": [
+    {
+      "rust_type": "Workflow, NamedJob, Step and output builders",
+      "v_type": "Workflow, Job, Step, StepOutput and JobOutput",
+      "policy": "Owned builder aggregates transfer through by-value parameters; source references become V borrowed receivers and parameters. Only Clone-like value types implement IClone."
+    }
+  ]
+}

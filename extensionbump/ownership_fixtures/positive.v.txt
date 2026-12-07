@@ -1,0 +1,12 @@
+module main
+import extensionbump
+fn main() {
+	bindings := extensionbump.WorkflowBindings{}
+	workflow := extensionbump.extension_bump(&bindings)
+	assert workflow.jobs.len == 4
+	tag := extensionbump.StepOutput{step: 'determine-tag', name: 'tag'}
+	token := extensionbump.StepOutput{step: 'generate-token', name: 'token'}
+	step := extensionbump.create_version_tag(&tag, token)
+	assert tag.name == 'tag'
+	assert step.helper == 'steps.create_ref'
+}

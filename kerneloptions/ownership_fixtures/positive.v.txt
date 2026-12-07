@@ -1,0 +1,9 @@
+module main
+import kerneloptions
+fn main() {
+ mut delegate:=kerneloptions.new_delegate([kerneloptions.section('Kernels'),kerneloptions.kernel_entry(kerneloptions.KernelSpecification{key:'a',kind:.jupyter,name:'Alpha'},true)],none,kerneloptions.NoSelectionHandler{})
+ _=delegate.update_matches('ALPHA')
+ assert delegate.selected_index()==1
+ row:=delegate.render_match(1,true) or {panic('row missing')}
+ assert row.title=='Alpha'
+}

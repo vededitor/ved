@@ -1,0 +1,8 @@
+module main
+import acpsubmission
+fn take(value acpsubmission.SessionSubmissions) {}
+fn main() {
+ session:=acpsubmission.new_session(acpsubmission.SubmissionTransport{kind:.completion})
+ take(session)
+ _=session.latest_id() // expected: use of moved value
+}

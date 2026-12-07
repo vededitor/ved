@@ -1,0 +1,9 @@
+module main
+import extensionbump
+fn main() {
+	tag := extensionbump.StepOutput{step: 'determine-tag', name: 'tag'}
+	token := extensionbump.StepOutput{step: 'generate-token', name: 'token'}
+	step := extensionbump.create_version_tag(&tag, token)
+	println(token.name) // expected: use of moved value
+	println(step.helper)
+}

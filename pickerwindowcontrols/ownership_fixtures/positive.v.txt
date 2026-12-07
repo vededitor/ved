@@ -1,0 +1,9 @@
+module main
+import pickerwindowcontrols
+fn main() {
+ side:=pickerwindowcontrols.Side{kind:.right_corner,layout:.right}
+ before:=pickerwindowcontrols.PositionAndShape{right:100,bottom:200,preview:50}
+ after:=side.current_position_and_shape(before,pickerwindowcontrols.Point{x:5,y:7})
+ assert after.right==105 && after.bottom==207 && after.preview==55
+ assert side.cursor()==.resize_up_left_down_right
+}

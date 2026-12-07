@@ -1,0 +1,8 @@
+module main
+import datatableexample
+import sync.arc
+fn main() {
+ row:=datatableexample.new_row(1,arc.new(datatableexample.Quote{last_done:2,prev_close:1}))
+ _=row.render()
+ _=row.ix // expected: use of moved value
+}

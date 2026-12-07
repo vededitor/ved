@@ -1,0 +1,502 @@
+{
+  "module": "acpsubmission",
+  "rank": 766,
+  "source_path": "crates/acp_thread/src/submission.rs",
+  "source_blob": "dd5b094b42792ab0c60a41a21c72d30263a19b03",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      496
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "as_u64",
+      "rust_owner": "impl SubmissionId",
+      "source_line": 23,
+      "file": "acpsubmission/ownership.v",
+      "symbols": [
+        "SubmissionId.as_u64"
+      ]
+    },
+    {
+      "rust": "ordered",
+      "rust_owner": "impl ReceiptSubmission",
+      "source_line": 43,
+      "file": "acpsubmission/ownership.v",
+      "symbols": [
+        "ordered"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<Task<anyhow::Result<acp_v2::PromptResponse>>> for ReceiptSubmission",
+      "source_line": 57,
+      "file": "acpsubmission/ownership.v",
+      "symbols": [
+        "from_task"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl fmt::Display for SubmissionCancelled",
+      "source_line": 70,
+      "file": "acpsubmission/ownership.v",
+      "symbols": [
+        "SubmissionCancelled.msg"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl fmt::Display for SubmissionDisconnected",
+      "source_line": 82,
+      "file": "acpsubmission/ownership.v",
+      "symbols": [
+        "SubmissionDisconnected.msg"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl Submission",
+      "source_line": 95,
+      "file": "acpsubmission/ownership.v",
+      "symbols": [
+        "new_submission"
+      ]
+    },
+    {
+      "rust": "poll",
+      "rust_owner": "impl Future for Submission",
+      "source_line": 106,
+      "file": "acpsubmission/ownership.v",
+      "symbols": [
+        "Submission.poll"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl fmt::Debug for SubmissionRecord",
+      "source_line": 135,
+      "file": "acpsubmission/tracker.v",
+      "symbols": [
+        "SubmissionRecord.debug"
+      ]
+    },
+    {
+      "rust": "is_unsettled",
+      "rust_owner": "impl SubmissionRecord",
+      "source_line": 145,
+      "file": "acpsubmission/tracker.v",
+      "symbols": [
+        "SubmissionRecord.is_unsettled"
+      ]
+    },
+    {
+      "rust": "is_recoverable",
+      "rust_owner": "impl SubmissionRecord",
+      "source_line": 152,
+      "file": "acpsubmission/tracker.v",
+      "symbols": [
+        "SubmissionRecord.is_recoverable"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl SessionSubmissions",
+      "source_line": 184,
+      "file": "acpsubmission/tracker.v",
+      "symbols": [
+        "new_session"
+      ]
+    },
+    {
+      "rust": "transport",
+      "rust_owner": "impl SessionSubmissions",
+      "source_line": 193,
+      "file": "acpsubmission/tracker.v",
+      "symbols": [
+        "SessionSubmissions.transport"
+      ]
+    },
+    {
+      "rust": "receipt_transport",
+      "rust_owner": "impl SessionSubmissions",
+      "source_line": 197,
+      "file": "acpsubmission/tracker.v",
+      "symbols": [
+        "SessionSubmissions.receipt_transport"
+      ]
+    },
+    {
+      "rust": "get",
+      "rust_owner": "impl SessionSubmissions",
+      "source_line": 204,
+      "file": "acpsubmission/tracker.v",
+      "symbols": [
+        "SessionSubmissions.get"
+      ]
+    },
+    {
+      "rust": "latest_id",
+      "rust_owner": "impl SessionSubmissions",
+      "source_line": 208,
+      "file": "acpsubmission/tracker.v",
+      "symbols": [
+        "SessionSubmissions.latest_id"
+      ]
+    },
+    {
+      "rust": "has_unsettled",
+      "rust_owner": "impl SessionSubmissions",
+      "source_line": 212,
+      "file": "acpsubmission/tracker.v",
+      "symbols": [
+        "SessionSubmissions.has_unsettled"
+      ]
+    },
+    {
+      "rust": "pending_receipt_ids",
+      "rust_owner": "impl SessionSubmissions",
+      "source_line": 216,
+      "file": "acpsubmission/tracker.v",
+      "symbols": [
+        "SessionSubmissions.pending_receipt_ids"
+      ]
+    },
+    {
+      "rust": "recoverable",
+      "rust_owner": "impl SessionSubmissions",
+      "source_line": 222,
+      "file": "acpsubmission/tracker.v",
+      "symbols": [
+        "SessionSubmissions.recoverable"
+      ]
+    },
+    {
+      "rust": "register",
+      "rust_owner": "impl SessionSubmissions",
+      "source_line": 228,
+      "file": "acpsubmission/tracker.v",
+      "symbols": [
+        "SessionSubmissions.register"
+      ]
+    },
+    {
+      "rust": "track",
+      "rust_owner": "impl SessionSubmissions",
+      "source_line": 245,
+      "file": "acpsubmission/tracker.v",
+      "symbols": [
+        "SessionSubmissions.track"
+      ]
+    },
+    {
+      "rust": "settle",
+      "rust_owner": "impl SessionSubmissions",
+      "source_line": 257,
+      "file": "acpsubmission/tracker.v",
+      "symbols": [
+        "SessionSubmissions.settle"
+      ]
+    },
+    {
+      "rust": "disconnect",
+      "rust_owner": "impl SessionSubmissions",
+      "source_line": 284,
+      "file": "acpsubmission/tracker.v",
+      "symbols": [
+        "SessionSubmissions.disconnect"
+      ]
+    },
+    {
+      "rust": "observe_echo",
+      "rust_owner": "impl SessionSubmissions",
+      "source_line": 309,
+      "file": "acpsubmission/tracker.v",
+      "symbols": [
+        "SessionSubmissions.observe_echo"
+      ]
+    },
+    {
+      "rust": "forget",
+      "rust_owner": "impl SessionSubmissions",
+      "source_line": 324,
+      "file": "acpsubmission/tracker.v",
+      "symbols": [
+        "SessionSubmissions.forget"
+      ]
+    },
+    {
+      "rust": "prune",
+      "rust_owner": "impl SessionSubmissions",
+      "source_line": 341,
+      "file": "acpsubmission/tracker.v",
+      "symbols": [
+        "SessionSubmissions.prune"
+      ]
+    },
+    {
+      "rust": "is_active",
+      "rust_owner": "impl ForegroundActivity",
+      "source_line": 363,
+      "file": "acpsubmission/activity.v",
+      "symbols": [
+        "ForegroundActivity.is_active"
+      ]
+    },
+    {
+      "rust": "default",
+      "rust_owner": "impl Default for SessionActivity",
+      "source_line": 382,
+      "file": "acpsubmission/activity.v",
+      "symbols": [
+        "default_activity"
+      ]
+    },
+    {
+      "rust": "state",
+      "rust_owner": "impl SessionActivity",
+      "source_line": 397,
+      "file": "acpsubmission/activity.v",
+      "symbols": [
+        "SessionActivity.state"
+      ]
+    },
+    {
+      "rust": "mark_unconfirmed",
+      "rust_owner": "impl SessionActivity",
+      "source_line": 401,
+      "file": "acpsubmission/activity.v",
+      "symbols": [
+        "SessionActivity.mark_unconfirmed"
+      ]
+    },
+    {
+      "rust": "phase",
+      "rust_owner": "impl SessionActivity",
+      "source_line": 405,
+      "file": "acpsubmission/activity.v",
+      "symbols": [
+        "SessionActivity.phase"
+      ]
+    },
+    {
+      "rust": "generation",
+      "rust_owner": "impl SessionActivity",
+      "source_line": 415,
+      "file": "acpsubmission/activity.v",
+      "symbols": [
+        "SessionActivity.generation"
+      ]
+    },
+    {
+      "rust": "in_progress",
+      "rust_owner": "impl SessionActivity",
+      "source_line": 419,
+      "file": "acpsubmission/activity.v",
+      "symbols": [
+        "SessionActivity.in_progress"
+      ]
+    },
+    {
+      "rust": "started_at",
+      "rust_owner": "impl SessionActivity",
+      "source_line": 423,
+      "file": "acpsubmission/activity.v",
+      "symbols": [
+        "SessionActivity.started_at"
+      ]
+    },
+    {
+      "rust": "duration",
+      "rust_owner": "impl SessionActivity",
+      "source_line": 427,
+      "file": "acpsubmission/activity.v",
+      "symbols": [
+        "SessionActivity.duration"
+      ]
+    },
+    {
+      "rust": "first_entry_index",
+      "rust_owner": "impl SessionActivity",
+      "source_line": 435,
+      "file": "acpsubmission/activity.v",
+      "symbols": [
+        "SessionActivity.first_entry_index"
+      ]
+    },
+    {
+      "rust": "update",
+      "rust_owner": "impl SessionActivity",
+      "source_line": 439,
+      "file": "acpsubmission/activity.v",
+      "symbols": [
+        "SessionActivity.update"
+      ]
+    },
+    {
+      "rust": "complete_cancel_waiters",
+      "rust_owner": "impl SessionActivity",
+      "source_line": 457,
+      "file": "acpsubmission/activity.v",
+      "symbols": [
+        "SessionActivity.complete_cancel_waiters"
+      ]
+    },
+    {
+      "rust": "finish_close",
+      "rust_owner": "impl SessionActivity",
+      "source_line": 465,
+      "file": "acpsubmission/activity.v",
+      "symbols": [
+        "SessionActivity.finish_close"
+      ]
+    },
+    {
+      "rust": "ensure_observable",
+      "rust_owner": "impl SessionActivity",
+      "source_line": 470,
+      "file": "acpsubmission/activity.v",
+      "symbols": [
+        "SessionActivity.ensure_observable"
+      ]
+    },
+    {
+      "rust": "observation_closed",
+      "rust_owner": "impl SessionActivity",
+      "source_line": 478,
+      "file": "acpsubmission/activity.v",
+      "symbols": [
+        "SessionActivity.observation_closed"
+      ]
+    },
+    {
+      "rust": "close_observation",
+      "rust_owner": "impl SessionActivity",
+      "source_line": 482,
+      "file": "acpsubmission/activity.v",
+      "symbols": [
+        "SessionActivity.close_observation"
+      ]
+    },
+    {
+      "rust": "wait_for_idle",
+      "rust_owner": "impl SessionActivity",
+      "source_line": 487,
+      "file": "acpsubmission/activity.v",
+      "symbols": [
+        "SessionActivity.wait_for_idle"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 34,
+      "text": "/// The transport response and, for ordered transports, acknowledgement of model application.",
+      "file": "acpsubmission/source_comments.v"
+    },
+    {
+      "source_line": 35,
+      "text": "/// The shared tracker applies the outcome before acknowledging; transports must not",
+      "file": "acpsubmission/source_comments.v"
+    },
+    {
+      "source_line": 36,
+      "text": "/// wait for that acknowledgement before producing their response.",
+      "file": "acpsubmission/source_comments.v"
+    },
+    {
+      "source_line": 43,
+      "text": "/// The acknowledgement reports successful or failed model application.",
+      "file": "acpsubmission/source_comments.v"
+    },
+    {
+      "source_line": 44,
+      "text": "/// Dropping it instead means application was abandoned.",
+      "file": "acpsubmission/source_comments.v"
+    },
+    {
+      "source_line": 65,
+      "text": "/// A local receipt withdrawn by cancellation before the message was accepted.",
+      "file": "acpsubmission/source_comments.v"
+    },
+    {
+      "source_line": 77,
+      "text": "/// Local loss of a receipt waiter does not establish that the agent rejected the message.",
+      "file": "acpsubmission/source_comments.v"
+    },
+    {
+      "source_line": 119,
+      "text": "/// Absence means acceptance is unknown, not that insertion failed.",
+      "file": "acpsubmission/source_comments.v"
+    },
+    {
+      "source_line": 165,
+      "text": "/// Each prompt is a request whose response ends the turn, so Zed derives",
+      "file": "acpsubmission/source_comments.v"
+    },
+    {
+      "source_line": 166,
+      "text": "/// foreground state from its own turns.",
+      "file": "acpsubmission/source_comments.v"
+    },
+    {
+      "source_line": 168,
+      "text": "/// The agent acknowledges each prompt when it accepts it and reports",
+      "file": "acpsubmission/source_comments.v"
+    },
+    {
+      "source_line": 169,
+      "text": "/// foreground state separately.",
+      "file": "acpsubmission/source_comments.v"
+    },
+    {
+      "source_line": 171,
+      "text": "/// The agent owns the session's work, such as an ACP subagent: Zed cannot",
+      "file": "acpsubmission/source_comments.v"
+    },
+    {
+      "source_line": 172,
+      "text": "/// submit prompts, and foreground state comes only from agent reports.",
+      "file": "acpsubmission/source_comments.v"
+    },
+    {
+      "source_line": 262,
+      "text": "// A ready receipt can race with disconnect cleanup. Retain its",
+      "file": "acpsubmission/source_comments.v"
+    },
+    {
+      "source_line": 263,
+      "text": "// acceptance evidence without reopening the disconnected record.",
+      "file": "acpsubmission/source_comments.v"
+    },
+    {
+      "source_line": 357,
+      "text": "/// The agent reported that it cannot currently determine foreground activity.",
+      "file": "acpsubmission/source_comments.v"
+    },
+    {
+      "source_line": 358,
+      "text": "/// Earlier activity is no longer confirmed, but its work has not ended either.",
+      "file": "acpsubmission/source_comments.v"
+    },
+    {
+      "source_line": 371,
+      "text": "/// Whether the current generation's work has started and not yet been confirmed",
+      "file": "acpsubmission/source_comments.v"
+    },
+    {
+      "source_line": 372,
+      "text": "/// idle. Unlike the phase, this stays set while activity is `Unknown`.",
+      "file": "acpsubmission/source_comments.v"
+    }
+  ],
+  "ownership": "Shared immutable content and receipt services use actual Arc owners. Tasks and one-shot endpoints are move-only Drop guards. Named borrowed record/transport/activity views cannot outlive their owner.",
+  "external_boundaries": [
+    "ResponseFuture and ReceiptFuture expose missing GPUI/ACP futures as typed poll contracts.",
+    "Task cancellation flags are retained by the external executor.",
+    "An ordered owned entry array preserves BTreeMap insertion-ID iteration; lookups are linear.",
+    "Nested Result<Option<T>> values use result-wrapped structs with Option fields."
+  ]
+}

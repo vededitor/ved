@@ -1,0 +1,119 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 6e6cd11",
+    "launcher_version": "V 0.5.3 6e6cd11",
+    "revision": "6e6cd114a0c0e26da3b296a75299bcf7b47a3fef",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "ownership_entrypoint": "v3_ownership",
+    "embedded_revision": "6e6cd11",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "9bfc743d984cd5f10f04f269fedc9bb1bedf748447a299d5b3b8356ff5c88540",
+    "ownership_executable_sha256": "6d12c759bff919c12046bbb57febeea734e0a20db170b77ee6efd6bac8be7cf8"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after700_batch1.py": "bafb5b41516ff85e1f6ae528cca9edf8c6e7357553af53151bb7fbe2ba8d0407",
+    "scripts/audit_top800_after700_batch1.py": "51270518f49599c021e798102a1442ee1c38ecc37f7156fc7a8062faa50fbcb8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/pickerwindowcontrols_translation.json": "7edf5475a6b8faa89e65df6d89acdabc24fd0a7e26dad8985da0d0664dc74b2d"
+  },
+  "source_audit": {
+    "rank": 733,
+    "module": "pickerwindowcontrols",
+    "source_path": "crates/picker/src/render/window_controls.rs",
+    "source_blob": "0fdb62a3175f90d61fd6791d82246b77ba87b7d9",
+    "production_functions": 45,
+    "production_comment_tokens": 68,
+    "passed": true
+  },
+  "module": {
+    "rank": 733,
+    "module": "pickerwindowcontrols",
+    "source_path": "crates/picker/src/render/window_controls.rs",
+    "source_blob": "0fdb62a3175f90d61fd6791d82246b77ba87b7d9",
+    "production_functions": 45,
+    "production_comment_tokens": 68,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "pickerwindowcontrols/behavior_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "pickerwindowcontrols/ownership_fixtures/handle_move.v.txt",
+        "line": 10,
+        "diagnostic": "build/top800_after700_batch1/pickerwindowcontrols/pickerwindowcontrols_handle_move.v:10:4: error: use of moved value: `handle`; move occurs because `handle` has type `pickerwindowcontrols.ResizeHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "pickerwindowcontrols/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 4
+  },
+  "fingerprints": {
+    "pickerwindowcontrols/behavior_test.v": "8cc103a887141c65646cccee17381c8520fcdfcc97560cc965187dcd950417d6",
+    "pickerwindowcontrols/controls.v": "7ea9426e6ecd10d0dc201aa2775378522bf660c8ba7c6b40694e48d8599db236",
+    "pickerwindowcontrols/ownership_fixtures/handle_move.v.txt": "622088044d1db9070091ec3259cc61fac286484b8907e30914a344bf0aa0d0b8",
+    "pickerwindowcontrols/ownership_fixtures/positive.v.txt": "f0c543bff2fae00d7299b9e2ccdda04db3af5fbbb875fd9d0c7f9b77c03d63ad",
+    "pickerwindowcontrols/source_comments.v": "b29f7c1747298f65efd628e86e4916d8eb724711aeeb429a579a2533c8841cdb",
+    "pickerwindowcontrols/types.v": "323ff0ec671fa07e6527387afcacecc7c9cc599a8326db21f2f3b31054b47c59"
+  }
+}

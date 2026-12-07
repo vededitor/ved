@@ -1,0 +1,9 @@
+module main
+import acpsubmission
+fn take(value acpsubmission.SignalSender) {}
+fn main() {
+ sender,receiver:=acpsubmission.signal_channel()
+ take(sender)
+ sender.send(true) // expected: use of moved value
+ _=receiver.status()
+}

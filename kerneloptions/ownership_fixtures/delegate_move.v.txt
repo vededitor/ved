@@ -1,0 +1,8 @@
+module main
+import kerneloptions
+fn consume(_ kerneloptions.KernelPickerDelegate) {}
+fn main() {
+ delegate:=kerneloptions.new_delegate([],none,kerneloptions.NoSelectionHandler{})
+ consume(delegate)
+ _=delegate.match_count() // expected: use of moved value
+}

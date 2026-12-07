@@ -1,0 +1,10 @@
+module main
+import datatableexample
+import sync.arc
+fn main() {
+ quote:=arc.new(datatableexample.Quote{name:'Demo',symbol:'DD.X',last_done:110,prev_close:100})
+ row:=datatableexample.new_row(0,quote)
+ rendered:=row.render()
+ assert rendered.cells.len==24
+ assert rendered.cells[1].text=='DD.X'
+}

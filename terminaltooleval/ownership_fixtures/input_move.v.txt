@@ -1,0 +1,8 @@
+module main
+import terminaltooleval
+fn consume(input terminaltooleval.EvalInput) {}
+fn main() {
+	input := terminaltooleval.new_eval([terminaltooleval.message(.user, [terminaltooleval.text('hi')])], terminaltooleval.git_pty_safe('safe'))
+	consume(input)
+	println(input.conversation.len) // expected: use of moved value
+}
