@@ -14,7 +14,7 @@ fn main() {
 	window := editorplatform.headless(64, 64) or { panic(err) }
 	assert window.is_headless()
 	editor := editorui.new_editor(document, window, 64, 64) or { panic(err) }
-	assert editor.document.len() == 0
-	assert !editor.document.is_dirty()
+	assert editor.document().len() == 0
+	assert !editor.document().is_dirty()
 	assert editor.window.is_headless()
 }

@@ -19,17 +19,18 @@ fn start() ! {
 	$if !ownership ? {
 		$compile_error('Build Zed V with -ownership; see scripts/build_editor.sh')
 	}
-	mut path := ''.to_owned()
+	mut paths := []string{}
 	mut render_path := ''.to_owned()
 	mut index := 1
 	for index < os.args.len {
 		argument := os.args[index]
 		if argument in ['--help', '-h'] {
-			help := 'Usage: zed-editor [file]\n       zed-editor --render output.png [file]\n\n' +
+			help := 'Usage: zed-editor [file ...]\n       zed-editor --render output.png [file ...]\n\n' +
 				'Shortcuts: Ctrl+O open, Ctrl+N new, Ctrl+S save, Ctrl+Shift+S save as,\n' +
 				'Ctrl+Z undo, Ctrl+Shift+Z redo, Ctrl+A select all, Ctrl+C/X/V clipboard,\n' +
 				'Ctrl+F find, Ctrl+G next match, Ctrl+Shift+G previous, Ctrl+H replace,\n' +
-				'Ctrl+Q quit. Prompt fields accept a path or text; Enter confirms, Esc cancels.'
+				'Ctrl+W close tab, Ctrl+Q quit. Ctrl-Tab and Ctrl-Shift-Tab switch tabs.\n' +
+				'Prompt fields accept a path or text; Enter confirms, Esc cancels.'
 			println(help.replace('Ctrl+', editorplatform.shortcut_modifier() + '+'))
 			return
 		}
@@ -43,28 +44,30 @@ fn start() ! {
 			render_path = os.args[index].clone()
 		} else if argument.starts_with('-') {
 			return error('Unknown option: ' + argument)
-		} else if path.len == 0 {
-			path = argument.clone()
 		} else {
-			return error('This editor opens one document per process.')
+			paths << argument.clone()
 		}
 		index++
 	}
-	mut document := if path.len > 0 && os.exists(path) {
-		editorapp.open_document(path.clone())!
+	document := if paths.len > 0 {
+		editorapp.open_or_new_document(paths[0].clone())!
 	} else {
 		editorapp.new_untitled()
 	}
-	if path.len > 0 && !os.exists(path) { document.path = os.abs_path(path) }
+	window := if render_path.len > 0 {
+		editorplatform.headless(1000, 700)!
+	} else {
+		editorplatform.open('Zed V'.to_owned(), 1000, 700)!
+	}
+	mut editor := editorui.new_editor(document, window, 1000, 700)!
+	for path_index in 1 .. paths.len {
+		editor.open_path(paths[path_index].clone())!
+	}
 	if render_path.len > 0 {
-		window := editorplatform.headless(1000, 700)!
-		mut editor := editorui.new_editor(document, window, 1000, 700)!
 		editor.frame()!
 		editor.window.save_png(&render_path)!
 		println('Rendered ' + render_path)
 		return
 	}
-	window := editorplatform.open('Zed V'.to_owned(), 1000, 700)!
-	mut editor := editorui.new_editor(document, window, 1000, 700)!
 	editor.run()!
 }

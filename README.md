@@ -8,14 +8,14 @@ Build with the latest unmodified V compiler and ownership checking.
 
 ```sh
 bash scripts/build_editor.sh
-./build/zed-editor path/to/file.txt
+./build/zed-editor first.txt second.txt
 ```
 
 macOS uses the Apple Command Line Tools and built-in frameworks. Linux needs
 X11 or XWayland, Cairo, Pango, and fonts.
 
 It supports Unicode typing and grapheme movement, mouse/keyboard selection,
-scrolling, copy/cut/paste, undo/redo, open/new/save/Save As, overwrite and
+scrolling, copy/cut/paste, undo/redo, document tabs, open/new/save/Save As,
 unsaved-change prompts, and literal Find/Replace. Runtime libraries, keyboard
 shortcuts, ownership boundaries, tests and remaining platform limitations are
 documented in [the desktop editor guide](docs/editor_app.md).

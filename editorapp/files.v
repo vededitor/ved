@@ -40,6 +40,22 @@ fn check_path(path &string) ! {
 	}
 }
 
+// Use a resolved path as the identity of an open file or proposed destination.
+pub fn document_path(path &string) !string {
+	check_path(path)!
+	absolute := os.abs_path(*path)
+	if os.exists(absolute) { return os.real_path(absolute) }
+	return os.join_path(os.real_path(os.dir(absolute)), os.file_name(absolute))
+}
+
+pub fn open_or_new_document(path string) !Document {
+	target := document_path(&path)!
+	if os.exists(target) { return open_document(target) }
+	mut document := new_untitled()
+	document.path = target
+	return document
+}
+
 pub fn open_document(path string) !Document {
 	check_path(&path)!
 	absolute := os.abs_path(path)

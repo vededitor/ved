@@ -12,11 +12,12 @@ XWayland, Cairo, Pango, and fonts.
 
 ```sh
 bash scripts/build_editor.sh
-./build/zed-editor path/to/file.txt
+./build/zed-editor first.txt second.txt
 ```
 
-Omit the path to start an untitled document. A path which does not exist starts a
-new document at that location. The editor accepts one document per process.
+Pass one or more paths to open document tabs. The last path is selected. Omit
+the paths to start an untitled document. A missing path starts a new document
+at that location.
 On Debian or Ubuntu, runtime packages include `libx11-6`, `libcairo2`,
 `libpango-1.0-0`, `libpangocairo-1.0-0`, and `fonts-dejavu-core`.
 
@@ -35,11 +36,14 @@ complete root executable with separate V and C compilation stages.
 
 ## Basic editing
 
-The shortcuts below use Ctrl on Linux and Command on macOS.
+The shortcuts below use Ctrl on Linux and Command on macOS. Tab switching uses
+the physical Ctrl key on both platforms.
 
 | Action | Input |
 | --- | --- |
 | Open / new document | Ctrl+O / Ctrl+N |
+| Switch tabs | Click a tab, Ctrl+Tab, or Ctrl+Shift+Tab |
+| Close tab | Click × or press Ctrl+W. Closing the last tab closes the window. |
 | Save / Save As | Ctrl+S / Ctrl+Shift+S |
 | Undo / redo | Ctrl+Z / Ctrl+Shift+Z or Ctrl+Y |
 | Select all / copy / cut / paste | Ctrl+A / Ctrl+C / Ctrl+X / Ctrl+V |
@@ -50,14 +54,15 @@ The shortcuts below use Ctrl on Linux and Command on macOS.
 | Start / end of document | Ctrl+Home / Ctrl+End |
 | Mouse selection | Click, drag, or Shift+click |
 | Scroll / font size | Wheel or horizontal wheel / Ctrl+plus or Ctrl+minus |
-| Quit | Ctrl+Q, Ctrl+W, or the window close button |
+| Quit | Ctrl+Q or the window close button |
 
 File and search prompts are keyboard-operated single-line fields. Enter submits
 and Escape cancels. Ctrl+A selects the field; clipboard shortcuts work there.
-Opening another document, creating a new one, or closing a dirty document asks
-for **S**ave, **D**iscard, or **C**ancel. Save As asks before replacing a different
-existing file. A failed save remains visible as an error and does not mark the
-document clean.
+Open and New keep the current tabs available. Each tab retains its selection,
+scroll position, search query, and undo history. Closing a dirty tab or quitting
+asks whether to save, discard, or cancel. Quit checks each dirty tab, and
+canceling keeps the unsaved buffers open. Save As checks for an existing tab
+for the destination before prompting to overwrite a file.
 
 The document supports insertion, selection replacement, newline, tab,
 backspace/delete, grouped undo/redo, literal case-sensitive search, replace-next,
@@ -66,10 +71,11 @@ for combining sequences and ZWJ emoji. Byte offsets refer to the UTF-8 buffer.
 Vertical movement and mouse hit testing use the same shaped text geometry as
 drawing.
 
-The renderer paints text, selection and search highlights, a caret, line numbers,
-file/dirty state, and a status bar. The viewport scrolls vertically and
-horizontally and follows the caret after editing or navigation. macOS uses
-Quartz and Core Text. Linux uses Cairo and Pango. Both use native font fallback.
+The renderer paints tabs with unsaved-change indicators, text, selection and
+search highlights, a caret, line numbers, and a status bar. The viewport scrolls
+vertically and horizontally and follows the caret after editing or navigation.
+macOS uses Quartz and Core Text. Linux uses Cairo and Pango. Both use native font
+fallback.
 
 Clipboard operations use the platform clipboard. Failed, unsupported or timed-out
 transfers are recoverable input events. Only one paste request can be pending;
@@ -111,7 +117,7 @@ workspace, editor and project contracts remain available independently.
 | --- | --- |
 | Buffer and document state | `Document implements Owned` uniquely contains `textbuffer.Buffer` |
 | Native window and rendering resources | `Window implements Owned, Drop`; moving transfers the one cleanup obligation |
-| Application | `Editor implements Owned` receives document and window by value |
+| Application | `Editor implements Owned` owns its window and the document in each tab |
 | File descriptor | `SaveDescriptor implements Owned, Drop`, with explicit close and idempotent cleanup |
 | Drawing / event handling / edits | Exclusive `mut` borrows; no native callback retains an `Editor` borrow |
 | Text crossing the native event boundary | Owned copy made before releasing native event storage |
@@ -145,7 +151,7 @@ with the intended moved-value diagnostic. No rejection fixture is executed.
 
 From a logged-in macOS desktop session, pass `--macos` to
 `scripts/test_editor_app.sh` to exercise window creation, native key delivery,
-saving, undo, and the dirty-close prompt.
+opening and closing tabs, saving, undo, and the dirty-close prompt.
 
 For Linux OS-window and clipboard coverage, install `xvfb`, `xdotool`, and
 `xclip`, then run:
@@ -156,8 +162,8 @@ xvfb-run -a bash scripts/test_editor_app.sh --x11
 
 The live probe opens two native windows and checks small and incremental Unicode
 clipboard transfers, a transfer timeout, and successful clipboard recovery. The
-application smoke test drives a real window through keyboard editing, external
-clipboard paste, copy, save, undo, resize and close.
+application smoke test drives a real window through tab switching, editing,
+external clipboard paste, copy, save, undo, resize, and close.
 `.github/workflows/editor.yml` runs this path on Linux using freshly built V.
 
 Use `--render` to generate a PNG headlessly.
@@ -165,6 +171,13 @@ Use `--render` to generate a PNG headlessly.
 ```sh
 ./build/zed-editor --render build/editor.png path/to/file.txt
 ```
+
+The tabbed editor passed the macOS AppKit smoke test, ownership checks, and
+ASan/UBSan with **V 0.5.3 557864d** at source revision
+`557864dd700d17d6eb71d96e0fd6a743629ec48c`. The same compiler generated
+ownership-checked Linux arm64 C, which Clang linked on Ubuntu. The resulting
+editor passed the integration suite and live tab switching and closing
+under Xvfb.
 
 On 2026-12-07, **V 0.5.3 e9b5828** at source revision
 `e9b582814cc01e9ffc07c80657e6fdb9ec2c1bd7` passed the macOS arm64 build, native
@@ -195,8 +208,8 @@ and UTF-8 clipboard transfers including INCR and timeout recovery passed.
 
 ## Scope
 
-This target supplies single-document local editing on macOS and Linux
-X11/XWayland. Project trees, tabs, split panes, syntax highlighting, language
+This target supplies local editing with document tabs on macOS and Linux
+X11/XWayland. Project trees, split panes, syntax highlighting, language
 servers, terminals, Git UI, extensions, and collaboration are outside this
 target. Remaining desktop work includes native Wayland and Windows hosts,
 complex bidirectional selection geometry, soft wrapping, OS-native file dialogs,

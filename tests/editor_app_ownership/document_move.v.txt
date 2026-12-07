@@ -9,6 +9,6 @@ fn main() {
 	document := editorapp.new_untitled()
 	window := editorplatform.headless(64, 64) or { panic(err) }
 	editor := editorui.new_editor(document, window, 64, 64) or { panic(err) }
-	assert editor.document.len() == 0
+	assert editor.document().len() == 0
 	println(document.len()) // expect-error: use of moved value: `document`
 }

@@ -17,7 +17,9 @@ cleanup() {
 }
 trap cleanup EXIT
 test_file="$test_directory/roundtrip.txt"
+peer_file="$test_directory/peer.txt"
 printf 'original\n' > "$test_file"
+printf 'peer tab\n' > "$peer_file"
 if env -u DISPLAY ./build/zed-editor "$test_file" > "$test_directory/no-display.log" 2>&1; then
     printf 'Expected a window launch to fail without DISPLAY.\n' >&2
     exit 1
@@ -31,7 +33,7 @@ python3 - "$test_directory/no-display.png" <<'PY'
 import pathlib, sys
 assert pathlib.Path(sys.argv[1]).read_bytes().startswith(b'\x89PNG\r\n\x1a\n')
 PY
-./build/zed-editor "$test_file" > "$test_directory/app.log" 2>&1 &
+./build/zed-editor "$test_file" "$peer_file" > "$test_directory/app.log" 2>&1 &
 editor_pid=$!
 window_id=""
 for attempt in $(seq 1 100); do
@@ -41,7 +43,20 @@ for attempt in $(seq 1 100); do
     sleep 0.05
 done
 if [[ -z "$window_id" ]]; then printf 'Editor window did not open.\n' >&2; exit 1; fi
+wait_for_tab() {
+    local title attempt
+    for attempt in $(seq 1 100); do
+        title="$(xdotool getwindowname "$window_id")"
+        if [[ "$title" == *"$1"* ]]; then return; fi
+        sleep 0.05
+    done
+    printf 'Expected tab %s, got %s\n' "$1" "$title" >&2
+    return 1
+}
 xdotool windowfocus --sync "$window_id"
+wait_for_tab peer.txt
+xdotool key --clearmodifiers ctrl+Tab
+wait_for_tab roundtrip.txt
 xdotool key --clearmodifiers ctrl+a
 xdotool type --clearmodifiers --delay 15 'edited through X11'
 xdotool key --clearmodifiers Return
@@ -99,6 +114,11 @@ for attempt in $(seq 1 100); do
     sleep 0.05
 done
 [[ "$geometry" == *'WIDTH=760'* && "$geometry" == *'HEIGHT=500'* ]]
+xdotool key --clearmodifiers ctrl+shift+Tab
+wait_for_tab peer.txt
+xdotool key --clearmodifiers ctrl+w
+wait_for_tab roundtrip.txt
+[[ "$(cat "$peer_file")" == 'peer tab' ]]
 xdotool key --clearmodifiers ctrl+q
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi
@@ -107,4 +127,4 @@ done
 if kill -0 "$editor_pid" 2>/dev/null; then printf 'Editor failed to close.\n' >&2; exit 1; fi
 wait "$editor_pid"
 editor_pid=""
-printf 'X11 application: real window, keyboard input, clipboard roundtrip, save, undo, resize and close passed\n'
+printf 'X11 application: tabs, keyboard input, clipboard roundtrip, save, undo, resize and close passed\n'

@@ -16,46 +16,60 @@ fn (mut editor Editor) begin_prompt(kind PromptKind, text string) {
 	editor.needs_redraw = true
 }
 
-fn (mut editor Editor) request_action(action PendingAction) {
+fn (mut editor Editor) request_quit() {
+	if editor.pending == .quit { return }
 	editor.cancel_paste()
-	editor.pending = action
-	if editor.document.is_dirty() {
-		editor.prompt = .confirm_discard
-		editor.needs_redraw = true
-		return
-	}
+	editor.pending = .quit
+	editor.next_quit_tab = 0
 	editor.finish_pending()
 }
 
 fn (mut editor Editor) finish_pending() {
 	editor.cancel_paste()
-	action := editor.pending
-	editor.pending = .none
 	editor.prompt = .none
-	match action {
+	match editor.pending {
 		.none {}
-		.close { editor.running = false }
-		.open { editor.begin_prompt(.open, ''.to_owned()) }
-		.new_document {
-			editor.document = editorapp.new_untitled()
-			editor.scroll_row = 0
-			editor.scroll_x = 0
-			editor.search_query = ''
-			editor.changed()
+		.close_tab {
+			editor.pending = .none
+			editor.remove_tab(editor.active_tab)
+		}
+		.quit {
+			// Leave discarded buffers alive until the window closes. Canceling
+			// a later prompt can then keep every buffer that is still unsaved.
+			for index in editor.next_quit_tab .. editor.tabs.len {
+				if editor.tabs[index].document.is_dirty() {
+					editor.next_quit_tab = index + 1
+					editor.activate_tab(index)
+					editor.prompt = .confirm_discard
+					editor.needs_redraw = true
+					return
+				}
+			}
+			editor.pending = .none
+			editor.running = false
 		}
 	}
 }
 
+fn (mut editor Editor) cancel_prompt() {
+	editor.prompt = .none
+	editor.pending = .none
+	editor.pending_save_path = ''
+	editor.status = ''
+	editor.changed()
+}
+
 fn (mut editor Editor) save_document() {
-	if editor.document.path.len == 0 {
+	active := editor.active_tab
+	if editor.tabs[active].document.path.len == 0 {
 		editor.begin_prompt(.save_as, ''.to_owned())
 		return
 	}
-	editor.document.save() or {
+	editor.tabs[active].document.save() or {
 		editor.report(err.msg())
 		return
 	}
-	editor.report('Saved ' + editor.document.path)
+	editor.report('Saved ' + editor.tabs[active].document.path)
 	if editor.pending != .none { editor.finish_pending() }
 }
 
@@ -81,16 +95,12 @@ fn (mut editor Editor) prompt_insert(text string) {
 fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, _ bool) ! {
 	key := lower_key(event.key)
 	if key == editorplatform.key_escape {
-		editor.prompt = .none
-		editor.pending = .none
-		editor.pending_save_path = ''
-		editor.status = ''
-		editor.changed()
+		editor.cancel_prompt()
 		return
 	}
 	if editor.prompt == .confirm_overwrite {
 		match key {
-			121 { editor.save_as_prompt(editor.pending_save_path.clone()) }
+			121 { editor.save_as_prompt(editor.pending_save_path.clone(), true) }
 			110 {
 				editor.begin_prompt(.save_as, editor.pending_save_path.clone())
 				editor.pending_save_path = ''
@@ -103,11 +113,7 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, _ b
 		match key {
 			115 { editor.save_document() }
 			100 { editor.finish_pending() }
-			99 {
-				editor.prompt = .none
-				editor.pending = .none
-				editor.changed()
-			}
+			99 { editor.cancel_prompt() }
 			else {}
 		}
 		return
@@ -181,6 +187,7 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, _ b
 }
 
 fn (mut editor Editor) submit_prompt(all bool) {
+	active := editor.active_tab
 	text := editor.prompt_text.clone()
 	match editor.prompt {
 		.open {
@@ -188,56 +195,48 @@ fn (mut editor Editor) submit_prompt(all bool) {
 				editor.report('Enter a file path.')
 				return
 			}
-			document := editorapp.open_document(text) or {
+			editor.open_path(text) or {
 				editor.report(err.msg())
 				return
 			}
-			editor.document = document
 			editor.prompt = .none
-			editor.scroll_row = 0
-			editor.scroll_x = 0
-			editor.search_query = ''
 			editor.status = ''
+			editor.needs_redraw = true
+			return
 		}
 		.save_as {
 			if text.len == 0 {
 				editor.report('Enter a file path.')
 				return
 			}
-			target := os.abs_path(text)
-			if (target != editor.document.path || !editor.document.has_saved_file()) && os.exists(target) && !os.is_link(target) {
-				editor.pending_save_path = target
-				editor.prompt = .confirm_overwrite
-				editor.needs_redraw = true
-				return
-			}
-			editor.save_as_prompt(target)
+			editor.save_as_prompt(text, false)
+			return
 		}
 		.find {
-			editor.search_query = text
+			editor.tabs[active].search_query = text
 			editor.prompt = .none
-			if editor.search_query.len > 0 { editor.search(false) }
+			if editor.tabs[active].search_query.len > 0 { editor.search(false) }
 		}
 		.replace_query {
 			if text.len == 0 {
 				editor.report('Enter text to find.')
 				return
 			}
-			editor.search_query = text
-			editor.begin_prompt(.replace_value, editor.replacement.clone())
+			editor.tabs[active].search_query = text
+			editor.begin_prompt(.replace_value, editor.tabs[active].replacement.clone())
 		}
 		.replace_value {
-			editor.replacement = text
-			query := editor.search_query.clone()
-			replacement := editor.replacement.clone()
+			editor.tabs[active].replacement = text
+			query := editor.tabs[active].search_query.clone()
+			replacement := editor.tabs[active].replacement.clone()
 			if all {
-				count := editor.document.replace_all(&query, &replacement) or {
+				count := editor.tabs[active].document.replace_all(&query, &replacement) or {
 					editor.report(err.msg())
 					return
 				}
 				editor.report('Replaced ' + count.str() + ' occurrence(s).')
 			} else {
-				replaced := editor.document.replace_next(&query, &replacement) or {
+				replaced := editor.tabs[active].document.replace_next(&query, &replacement) or {
 					editor.report(err.msg())
 					return
 				}
@@ -250,20 +249,40 @@ fn (mut editor Editor) submit_prompt(all bool) {
 		}
 		else {}
 	}
-	editor.preferred_x = -1
+	editor.tabs[active].preferred_x = -1
 	editor.changed()
 }
 
-fn (mut editor Editor) save_as_prompt(path string) {
-	// Re-enter the path prompt on an error while retaining a pending close/new
+fn (mut editor Editor) save_as_prompt(path string, confirmed bool) {
+	// Re-enter the path prompt on an error while retaining a pending close
 	// decision. Only a successful atomic save may complete that decision.
 	editor.prompt = .save_as
 	editor.pending_save_path = ''
-	editor.document.save_as(path) or {
+	resolved := editorapp.document_path(&path) or {
+		editor.report(err.msg())
+		return
+	}
+	if index := editor.tab_for_path(&resolved) {
+		if index != editor.active_tab {
+			editor.report('This file is already open in another tab.')
+			return
+		}
+	}
+	link := os.is_link(path.clone())
+	target := if link { os.abs_path(path) } else { resolved.clone() }
+	active := editor.active_tab
+	if !confirmed && !link && os.exists(target)
+		&& (target != editor.tabs[active].document.path || !editor.tabs[active].document.has_saved_file()) {
+		editor.pending_save_path = target
+		editor.prompt = .confirm_overwrite
+		editor.needs_redraw = true
+		return
+	}
+	editor.tabs[active].document.save_as(target) or {
 		editor.report(err.msg())
 		return
 	}
 	editor.prompt = .none
-	editor.report('Saved ' + editor.document.path)
+	editor.report('Saved ' + editor.tabs[editor.active_tab].document.path)
 	if editor.pending != .none { editor.finish_pending() }
 }

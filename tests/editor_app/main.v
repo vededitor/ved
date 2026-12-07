@@ -27,39 +27,39 @@ fn main() {
 	// These go through the same event/action route as native keyboard delivery.
 	// The native backend shapes and rasterizes the resulting document.
 	send(mut editor, 0, 0, 'Hello, V!\nПривет мир\nCafe\u0301 👩‍💻\n'.to_owned())
-	expected := editor.document.text()
+	expected := editor.document().text()
 	assert expected.contains('Привет')
-	assert editor.document.is_dirty()
+	assert editor.document().is_dirty()
 	send(mut editor, 115, platform.mod_control | platform.mod_shift, ''.to_owned())
 	assert editor.prompt == .save_as
 	send(mut editor, 0, 0, path.clone())
 	send(mut editor, platform.key_enter, 0, ''.to_owned())
 	assert editor.prompt == .none, editor.status
 	assert os.read_file(path) or { panic(err) } == expected
-	assert !editor.document.is_dirty()
+	assert !editor.document().is_dirty()
 
 	send(mut editor, 0, 0, 'tail'.to_owned())
 	send(mut editor, 122, platform.mod_control, ''.to_owned())
-	assert editor.document.text() == expected
-	assert !editor.document.is_dirty()
+	assert editor.document().text() == expected
+	assert !editor.document().is_dirty()
 	send(mut editor, 122, platform.mod_control | platform.mod_shift, ''.to_owned())
-	assert editor.document.text().ends_with('tail')
-	assert editor.document.is_dirty()
+	assert editor.document().text().ends_with('tail')
+	assert editor.document().is_dirty()
 
 	send(mut editor, 102, platform.mod_control, ''.to_owned())
 	send(mut editor, 0, 0, 'Привет'.to_owned())
 	send(mut editor, platform.key_enter, 0, ''.to_owned())
-	assert editor.document.selected_text() == 'Привет'
+	assert editor.document().selected_text() == 'Привет'
 	send(mut editor, 104, platform.mod_control, ''.to_owned())
 	send(mut editor, platform.key_enter, 0, ''.to_owned())
 	send(mut editor, 0, 0, 'Здравствуйте'.to_owned())
 	send(mut editor, platform.key_enter, platform.mod_control, ''.to_owned())
 	send(mut editor, platform.key_escape, 0, ''.to_owned())
-	assert editor.document.text().contains('Здравствуйте мир')
+	assert editor.document().text().contains('Здравствуйте мир')
 	send(mut editor, 115, platform.mod_control, ''.to_owned())
-	assert !editor.document.is_dirty()
+	assert !editor.document().is_dirty()
 	reopened := editorapp.open_document(path.clone()) or { panic(err) }
-	assert reopened.text() == editor.document.text()
+	assert reopened.text() == editor.document().text()
 
 	// Replace All requires its advertised Ctrl+Enter shortcut. Shift+Enter
 	// retains the ordinary replace-next behavior.
@@ -70,9 +70,9 @@ fn main() {
 	send(mut editor, platform.key_enter, 0, ''.to_owned())
 	send(mut editor, 0, 0, 'bar'.to_owned())
 	send(mut editor, platform.key_enter, platform.mod_shift, ''.to_owned())
-	assert editor.document.text() == 'bar foo'
+	assert editor.document().text() == 'bar foo'
 	send(mut editor, platform.key_enter, platform.mod_control, ''.to_owned())
-	assert editor.document.text() == 'bar bar'
+	assert editor.document().text() == 'bar bar'
 	send(mut editor, platform.key_escape, 0, ''.to_owned())
 
 	// Save As cannot overwrite another existing file merely by submitting its
@@ -90,18 +90,18 @@ fn main() {
 	send(mut editor, 121, 0, ''.to_owned())
 	assert editor.prompt == .none, editor.status
 	assert os.read_file(existing_path) or { panic(err) } == 'bar bar'
-	assert !editor.document.is_dirty()
+	assert !editor.document().is_dirty()
 
 	// A delayed response is accepted only for an outstanding valid request.
 	// Switching to a new document cannot acquire a previous paste destination.
 	send(mut editor, 110, platform.mod_control, ''.to_owned())
 	late_reply := platform.Event{ kind: .clipboard, text: 'old document paste'.to_owned(), clipboard_reply: true }
 	editor.handle_event(&late_reply) or { panic(err) }
-	assert editor.document.text() == ''
+	assert editor.document().text() == ''
 	send(mut editor, 0, 0, 'keep unsaved text'.to_owned())
 	clipboard_error := platform.Event{ kind: .input_error, text: 'Clipboard owner cannot provide text'.to_owned(), clipboard_reply: true }
 	editor.handle_event(&clipboard_error) or { panic(err) }
-	assert editor.running && editor.document.text() == 'keep unsaved text'
+	assert editor.running && editor.document().text() == 'keep unsaved text'
 	assert editor.status.contains('cannot provide text')
 
 	// Native cursor stops preserve a combining sequence and a ZWJ emoji as one
@@ -109,11 +109,11 @@ fn main() {
 	send(mut editor, 97, platform.mod_control, ''.to_owned())
 	send(mut editor, 0, 0, 'e\u0301👩‍💻'.to_owned())
 	send(mut editor, platform.key_backspace, 0, ''.to_owned())
-	assert editor.document.text() == 'e\u0301'
+	assert editor.document().text() == 'e\u0301'
 	send(mut editor, platform.key_backspace, 0, ''.to_owned())
-	assert editor.document.text() == ''
+	assert editor.document().text() == ''
 	send(mut editor, 122, platform.mod_control, ''.to_owned())
-	assert editor.document.text().len > 0
+	assert editor.document().text().len > 0
 	send(mut editor, 97, platform.mod_control, ''.to_owned())
 	send(mut editor, 0, 0, 'Zed V\nOwnership-checked editing\nПривет мир — café — 👩‍💻\n\nOpen • Edit • Save • Reopen\n'.to_owned())
 	editor.frame() or { panic(err) }
@@ -126,7 +126,7 @@ fn main() {
 	editor.handle_event(&mouse_drag) or { panic(err) }
 	mouse_up := platform.Event{ kind: .mouse_up, button: 1 }
 	editor.handle_event(&mouse_up) or { panic(err) }
-	assert editor.document.selected_text() == 'Zed'
+	assert editor.document().selected_text() == 'Zed'
 	resize := platform.Event{ kind: .resize, width: 1000, height: 700 }
 	editor.handle_event(&resize) or { panic(err) }
 	editor.frame() or { panic(err) }
@@ -139,11 +139,12 @@ fn main() {
 	send(mut editor, 113, platform.mod_control, ''.to_owned())
 	assert editor.prompt == .confirm_discard && editor.running
 	send(mut editor, platform.key_escape, 0, ''.to_owned())
-	assert editor.prompt == .none && editor.running && editor.document.is_dirty()
+	assert editor.prompt == .none && editor.running && editor.document().is_dirty()
 	send(mut editor, 113, platform.mod_control, ''.to_owned())
 	send(mut editor, 100, 0, ''.to_owned())
 	assert !editor.running
 	println('editor integration: routed input, Unicode graphemes, undo/redo, find/replace, atomic save/reopen, overwrite decisions, canceled paste, recoverable input errors, mouse selection, dirty close, and real raster output passed')
+	check_document_tabs(&root)
 	$if macos {
 		if '--macos' in os.args {
 			live_path := os.join_path(root, 'appkit.txt')

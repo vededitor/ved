@@ -20,27 +20,36 @@ pub enum PromptKind {
 
 enum PendingAction {
 	none
-	close
-	open
-	new_document
+	close_tab
+	quit
 }
 
-// One owner joins document and window. Native callbacks never retain a pointer
+struct Tab implements Owned {
+mut:
+	document     editorapp.Document
+	search_query string
+	replacement  string
+	scroll_row   int
+	scroll_x     f64
+	preferred_x  f64 = -1
+}
+
+// One owner joins the tabs and window. Native callbacks never retain a pointer
 // to Editor; committed text and snapshots cross the boundary as owned values.
 pub struct Editor implements Owned {
 pub mut:
-	document editorapp.Document
 	window   editorplatform.Window
 	running  bool = true
 	status   string
 	prompt   PromptKind
 mut:
+	tabs              []Tab
+	active_tab        int
 	pending           PendingAction
+	next_quit_tab     int
 	prompt_text       string
 	prompt_cursor     int
 	prompt_selected   bool
-	search_query      string
-	replacement       string
 	pending_save_path string
 	paste_waiting     bool
 	paste_valid       bool
@@ -49,9 +58,6 @@ mut:
 	height            int
 	font_size         f64 = 16
 	line_height       f64 = 24
-	scroll_row        int
-	scroll_x          f64
-	preferred_x       f64 = -1
 	dragging          bool
 	focused           bool = true
 	caret_visible     bool = true
@@ -64,7 +70,7 @@ pub fn new_editor(document editorapp.Document, window editorplatform.Window, wid
 	$if !ownership ? {
 		$compile_error('The desktop editor requires V -ownership')
 	}
-	mut editor := Editor{ document: document, window: window, width: width, height: height }
+	mut editor := Editor{ tabs: [Tab{ document: document }], window: window, width: width, height: height }
 	editor.update_metrics()!
 	editor.last_blink = time.sys_mono_now() / 1_000_000
 	return editor
@@ -119,9 +125,10 @@ fn (mut editor Editor) report(message string) {
 // Event delivery is serialized. The native boundary copies a clipboard reply
 // before releasing its reusable event storage.
 pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
+	active := editor.active_tab
 	match event.kind {
 		.none {}
-		.close { editor.request_action(.close) }
+		.close { editor.request_quit() }
 		.expose { editor.needs_redraw = true }
 		.resize {
 			if event.width > 0 && event.height > 0 {
@@ -152,23 +159,27 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			if editor.prompt in [.open, .save_as, .find, .replace_query, .replace_value] {
 				editor.prompt_insert(event.text.clone())
 			} else if editor.prompt == .none {
-				editor.document.break_undo_group()
-				editor.document.insert(event.text.clone()) or {
+				editor.tabs[active].document.break_undo_group()
+				editor.tabs[active].document.insert(event.text.clone()) or {
 					editor.report(err.msg())
 					return
 				}
-				editor.document.break_undo_group()
-				editor.preferred_x = -1
+				editor.tabs[active].document.break_undo_group()
+				editor.tabs[active].preferred_x = -1
 				editor.changed()
 			}
 		}
 		.mouse_down {
 			editor.cancel_paste()
+			if editor.prompt == .none && event.button == 1 && event.y >= 0 && event.y < tab_bar_height {
+				editor.click_tab_bar(event.x)
+				return
+			}
 			if editor.prompt == .none && event.button == 1 && event.y >= 48 && event.y < editor.height - 28 {
 				offset := editor.offset_at_pixel(event.x, event.y)!
-				editor.document.set_cursor(offset, event.modifiers & editorplatform.mod_shift != 0)
+				editor.tabs[active].document.set_cursor(offset, event.modifiers & editorplatform.mod_shift != 0)
 				editor.dragging = true
-				editor.preferred_x = -1
+				editor.tabs[active].preferred_x = -1
 				editor.changed()
 			}
 		}
@@ -178,18 +189,18 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 		.mouse_move {
 			if editor.dragging && editor.prompt == .none {
 				editor.cancel_paste()
-				if event.y < 48 { editor.scroll_row = imax(0, editor.scroll_row - 1) }
+				if event.y < 48 { editor.tabs[active].scroll_row = imax(0, editor.tabs[active].scroll_row - 1) }
 				if event.y >= editor.height - 28 {
-					editor.scroll_row = imin(editor.document.line_count() - 1, editor.scroll_row + 1)
+					editor.tabs[active].scroll_row = imin(editor.tabs[active].document.line_count() - 1, editor.tabs[active].scroll_row + 1)
 				}
 				offset := editor.offset_at_pixel(event.x, event.y)!
-				editor.document.set_cursor(offset, true)
+				editor.tabs[active].document.set_cursor(offset, true)
 				editor.changed()
 			}
 		}
 		.scroll {
-			editor.scroll_row = imax(0, imin(editor.document.line_count() - 1, editor.scroll_row + int(event.wheel_y * 3)))
-			editor.scroll_x = fmax(0, editor.scroll_x + event.wheel_x * 40)
+			editor.tabs[active].scroll_row = imax(0, imin(editor.tabs[active].document.line_count() - 1, editor.tabs[active].scroll_row + int(event.wheel_y * 3)))
+			editor.tabs[active].scroll_x = fmax(0, editor.tabs[active].scroll_x + event.wheel_x * 40)
 			editor.needs_redraw = true
 			editor.follow_cursor = false
 		}
@@ -219,24 +230,26 @@ fn (mut editor Editor) request_paste() {
 }
 
 fn (mut editor Editor) offset_at_pixel(x f64, y f64) !int {
-	row := imax(0, imin(editor.document.line_count() - 1, editor.scroll_row + int(fmax(0, y - 48) / editor.line_height)))
-	line := editor.document.line(row)
-	index := editor.window.hit_test(&line, editor.font_size, fmax(0, x - 64 + editor.scroll_x))!
-	return editor.document.line_start(row) + index
+	active := editor.active_tab
+	row := imax(0, imin(editor.tabs[active].document.line_count() - 1, editor.tabs[active].scroll_row + int(fmax(0, y - 48) / editor.line_height)))
+	line := editor.tabs[active].document.line(row)
+	index := editor.window.hit_test(&line, editor.font_size, fmax(0, x - 64 + editor.tabs[active].scroll_x))!
+	return editor.tabs[active].document.line_start(row) + index
 }
 
 fn (mut editor Editor) ensure_visible() ! {
-	position := editor.document.position(editor.document.cursor)
-	if position.row < editor.scroll_row { editor.scroll_row = position.row }
-	if position.row >= editor.scroll_row + editor.visible_rows() {
-		editor.scroll_row = position.row - editor.visible_rows() + 1
+	active := editor.active_tab
+	position := editor.tabs[active].document.position(editor.tabs[active].document.cursor)
+	if position.row < editor.tabs[active].scroll_row { editor.tabs[active].scroll_row = position.row }
+	if position.row >= editor.tabs[active].scroll_row + editor.visible_rows() {
+		editor.tabs[active].scroll_row = position.row - editor.visible_rows() + 1
 	}
-	line := editor.document.line(position.row)
-	x := editor.window.caret_x(&line, editor.font_size, editor.document.cursor - editor.document.line_start(position.row))!
+	line := editor.tabs[active].document.line(position.row)
+	x := editor.window.caret_x(&line, editor.font_size, editor.tabs[active].document.cursor - editor.tabs[active].document.line_start(position.row))!
 	width := fmax(24, f64(editor.width) - 88)
-	if x < editor.scroll_x { editor.scroll_x = x }
-	if x > editor.scroll_x + width { editor.scroll_x = x - width }
-	editor.scroll_row = imax(0, editor.scroll_row)
-	editor.scroll_x = fmax(0, editor.scroll_x)
+	if x < editor.tabs[active].scroll_x { editor.tabs[active].scroll_x = x }
+	if x > editor.tabs[active].scroll_x + width { editor.tabs[active].scroll_x = x - width }
+	editor.tabs[active].scroll_row = imax(0, editor.tabs[active].scroll_row)
+	editor.tabs[active].scroll_x = fmax(0, editor.tabs[active].scroll_x)
 	editor.follow_cursor = false
 }

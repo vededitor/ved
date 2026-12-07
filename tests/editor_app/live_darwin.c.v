@@ -32,19 +32,26 @@ fn check_live_macos(path &string) {
 	mut editor := editorui.new_editor(document, window, 480, 320) or { panic(err) }
 	editor.frame() or { panic(err) }
 
+	assert C.zp_test_post_key(c'n', 45, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == ''
+	assert C.zp_test_post_key(c'w', 13, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.running && editor.document().text() == initial
+
 	assert C.zp_test_post_key(c'a', 0, 1) != 0
 	pump_appkit(mut editor, .key_down)
-	assert editor.document.selected_text() == initial
+	assert editor.document().selected_text() == initial
 	assert C.zp_test_post_key(c'é', 14, 0) != 0
 	pump_appkit(mut editor, .key_down)
-	assert editor.document.text() == 'é'
+	assert editor.document().text() == 'é'
 	assert C.zp_test_post_key(c's', 1, 1) != 0
 	pump_appkit(mut editor, .key_down)
 	assert os.read_file(path.clone()) or { panic(err) } == 'é'
 
 	assert C.zp_test_post_key(c'z', 6, 1) != 0
 	pump_appkit(mut editor, .key_down)
-	assert editor.document.text() == initial
+	assert editor.document().text() == initial
 	assert C.zp_test_request_close() != 0
 	pump_appkit(mut editor, .close)
 	assert editor.running && editor.prompt == .confirm_discard

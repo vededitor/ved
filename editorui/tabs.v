@@ -1,0 +1,184 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module editorui
+
+import editorapp
+import editorplatform
+import os
+
+const tab_bar_height = 38
+const preferred_tab_width = 184
+const tab_close_width = 30
+const tab_arrow_width = 28
+
+struct TabLayout implements Copy {
+	first    int
+	count    int
+	width    int
+	arrows_x int
+}
+
+pub fn (editor &'a Editor) document['a]() &'a editorapp.Document {
+	return &editor.tabs[editor.active_tab].document
+}
+
+pub fn (mut editor Editor) open_path(path string) ! {
+	target := editorapp.document_path(&path)!
+	if index := editor.tab_for_path(&target) {
+		editor.activate_tab(index)
+		return
+	}
+	editor.add_tab(editorapp.open_or_new_document(target)!)
+}
+
+fn (editor &Editor) tab_for_path(path &string) ?int {
+	for index in 0 .. editor.tabs.len {
+		if editor.tabs[index].document.path == *path { return index }
+	}
+	if !os.exists(*path) { return none }
+	for index in 0 .. editor.tabs.len {
+		tab_path := editor.tabs[index].document.path.clone()
+		if tab_path.len > 0 && (os.same_file(tab_path.clone(), path.clone()) or { false }) {
+			return index
+		}
+	}
+	return none
+}
+
+fn (mut editor Editor) add_tab(document editorapp.Document) {
+	editor.tabs << Tab{ document: document }
+	editor.activate_tab(editor.tabs.len - 1)
+}
+
+fn (mut editor Editor) activate_tab(index int) {
+	if index == editor.active_tab { return }
+	editor.tabs[editor.active_tab].document.break_undo_group()
+	editor.active_tab = index
+	editor.tab_changed()
+}
+
+fn (mut editor Editor) tab_changed() {
+	editor.cancel_paste()
+	editor.dragging = false
+	editor.status = ''
+	editor.changed()
+	editor.follow_cursor = false
+}
+
+fn (mut editor Editor) cycle_tab(backwards bool) {
+	offset := if backwards { editor.tabs.len - 1 } else { 1 }
+	editor.activate_tab((editor.active_tab + offset) % editor.tabs.len)
+}
+
+fn (mut editor Editor) close_tab(index int) {
+	editor.cancel_paste()
+	if editor.tabs[index].document.is_dirty() {
+		editor.activate_tab(index)
+		editor.pending = .close_tab
+		editor.prompt = .confirm_discard
+		editor.needs_redraw = true
+		return
+	}
+	editor.remove_tab(index)
+}
+
+fn (mut editor Editor) remove_tab(index int) {
+	if editor.tabs.len == 1 {
+		editor.running = false
+		return
+	}
+	editor.tabs.delete(index)
+	if index < editor.active_tab {
+		editor.active_tab--
+	} else if index == editor.active_tab {
+		editor.active_tab = imin(index, editor.tabs.len - 1)
+	}
+	editor.tab_changed()
+}
+
+fn (editor &Editor) tab_layout() TabLayout {
+	overflow := editor.tabs.len > editor.width / preferred_tab_width && editor.tabs.len > 1
+	arrows_x := if overflow && editor.width > 2 * tab_arrow_width + tab_close_width {
+		editor.width - 2 * tab_arrow_width
+	} else {
+		editor.width
+	}
+	width := imin(preferred_tab_width, imax(1, arrows_x))
+	count := imin(editor.tabs.len, imax(1, arrows_x / width))
+	first := imax(0, imin(editor.active_tab + 1 - count, editor.tabs.len - count))
+	return TabLayout{ first: first, count: count, width: width, arrows_x: arrows_x }
+}
+
+fn (mut editor Editor) click_tab_bar(x f64) {
+	if x < 0 || x >= editor.width { return }
+	layout := editor.tab_layout()
+	if x >= layout.arrows_x {
+		index := if x < layout.arrows_x + tab_arrow_width {
+			imax(0, editor.active_tab - 1)
+		} else {
+			imin(editor.tabs.len - 1, editor.active_tab + 1)
+		}
+		editor.activate_tab(index)
+		return
+	}
+	slot := int(x) / layout.width
+	if slot >= layout.count { return }
+	index := layout.first + slot
+	if layout.width > tab_close_width && int(x) % layout.width >= layout.width - tab_close_width {
+		editor.close_tab(index)
+	} else {
+		editor.activate_tab(index)
+	}
+}
+
+fn document_title(document &editorapp.Document) string {
+	return if document.path.len > 0 { os.file_name(document.path) } else { 'Untitled' }
+}
+
+fn (editor &Editor) tab_title(index int) string {
+	path := editor.tabs[index].document.path.clone()
+	title := document_title(&editor.tabs[index].document)
+	if path.len > 0 {
+		for other in 0 .. editor.tabs.len {
+			if other != index && editor.tabs[other].document.path.len > 0
+				&& os.file_name(editor.tabs[other].document.path) == title {
+				return title + ' — ' + os.dir(path)
+			}
+		}
+	}
+	return title
+}
+
+fn (mut editor Editor) draw_tabs() ! {
+	layout := editor.tab_layout()
+	dirty_mark := '•'
+	close_mark := '×'
+	previous_mark := '‹'
+	next_mark := '›'
+	editor.window.fill_rect(editorplatform.Rect{ width: editor.width, height: tab_bar_height }, panel)!
+	for slot in 0 .. layout.count {
+		index := layout.first + slot
+		x := f64(slot * layout.width)
+		active := index == editor.active_tab
+		if active {
+			editor.window.fill_rect(editorplatform.Rect{ x: x, width: layout.width, height: tab_bar_height }, background)!
+			editor.window.fill_rect(editorplatform.Rect{ x: x, y: tab_bar_height - 2, width: layout.width, height: 2 }, accent)!
+		}
+		title := editor.tab_title(index)
+		dirty := editor.tabs[index].document.is_dirty()
+		reserved := if dirty { 48 } else { tab_close_width }
+		editor.window.push_clip(editorplatform.Rect{ x: x, width: fmax(1, layout.width - reserved), height: tab_bar_height })!
+		editor.window.draw_text(&title, x + 12, 10, 13, if active { foreground } else { muted })!
+		editor.window.pop_clip()!
+		if dirty && layout.width > reserved {
+			editor.window.draw_text(&dirty_mark, x + layout.width - 43, 9, 14, accent)!
+		}
+		if layout.width > tab_close_width {
+			editor.window.draw_text(&close_mark, x + layout.width - 20, 9, 14, muted)!
+		}
+	}
+	if layout.arrows_x < editor.width {
+		editor.window.draw_text(&previous_mark, layout.arrows_x + 9, 8, 16, if editor.active_tab > 0 { foreground } else { muted })!
+		editor.window.draw_text(&next_mark, layout.arrows_x + tab_arrow_width + 9, 8, 16,
+			if editor.active_tab + 1 < editor.tabs.len { foreground } else { muted })!
+	}
+}

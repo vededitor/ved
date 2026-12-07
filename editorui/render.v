@@ -4,7 +4,6 @@ module editorui
 
 import editorapp
 import editorplatform
-import os
 
 const background = editorplatform.Color{ r: 0.075, g: 0.085, b: 0.11 }
 const panel = editorplatform.Color{ r: 0.115, g: 0.13, b: 0.165 }
@@ -17,36 +16,26 @@ const matched = editorplatform.Color{ r: 0.36, g: 0.29, b: 0.12 }
 pub fn (mut editor Editor) frame() ! {
 	if editor.follow_cursor { editor.ensure_visible()! }
 	editor.window.begin_frame(background)!
-	title := (if editor.document.path.len > 0 {
-		os.file_name(editor.document.path)
-	} else {
-		'Untitled'
-	}) +
-		(if editor.document.is_dirty() { ' *' } else { '' })
+	active := editor.active_tab
+	title := editor.tab_title(active) + (if editor.tabs[active].document.is_dirty() { ' *' } else { '' })
 	window_title := 'Zed V — ' + title
 	if !editor.window.is_headless() { editor.window.set_title(&window_title)! }
-	editor.window.fill_rect(editorplatform.Rect{ x: 0, y: 0, width: editor.width, height: 38 }, panel)!
-	editor.window.draw_text(&title, 18, 9, 14, foreground)!
-	modifier := editorplatform.shortcut_modifier()
-	shortcuts := 'Open  ${modifier}+O     Save  ${modifier}+S     Find  ${modifier}+F'
-	if editor.width > 660 {
-		editor.window.draw_text(&shortcuts, f64(editor.width) - 390, 10, 12, muted)!
-	}
+	editor.draw_tabs()!
 	viewport := editorplatform.Rect{ x: 64, y: 48, width: fmax(1, f64(editor.width) - 72), height: fmax(1, f64(editor.height) - 82) }
 	editor.window.push_clip(viewport)!
-	query := editor.search_query.clone()
+	query := editor.tabs[active].search_query.clone()
 	matches := if query.len > 0 {
-		editor.document.matches(&query)
+		editor.tabs[active].document.matches(&query)
 	} else {
 		[]editorapp.SelectionRange{}
 	}
-	selected := editor.document.selection_range()
-	last_row := imin(editor.document.line_count(), editor.scroll_row + editor.visible_rows() + 1)
-	for row in editor.scroll_row .. last_row {
-		y := 48 + f64(row - editor.scroll_row) * editor.line_height
-		text := editor.document.line(row)
-		start := editor.document.line_start(row)
-		end := editor.document.line_end(row)
+	selected := editor.tabs[active].document.selection_range()
+	last_row := imin(editor.tabs[active].document.line_count(), editor.tabs[active].scroll_row + editor.visible_rows() + 1)
+	for row in editor.tabs[active].scroll_row .. last_row {
+		y := 48 + f64(row - editor.tabs[active].scroll_row) * editor.line_height
+		text := editor.tabs[active].document.line(row)
+		start := editor.tabs[active].document.line_start(row)
+		end := editor.tabs[active].document.line_end(row)
 		for found in matches {
 			if found.end > start && found.start <= end {
 				editor.draw_range(&text, imax(start, found.start) - start, imin(end, found.end) - start, y, matched, false)!
@@ -55,34 +44,34 @@ pub fn (mut editor Editor) frame() ! {
 		if selected.end > start && selected.start <= end && selected.end > selected.start {
 			editor.draw_range(&text, imax(start, selected.start) - start, imin(end, selected.end) - start, y, selection, selected.end > end)!
 		}
-		editor.window.draw_text(&text, 64 - editor.scroll_x, y, editor.font_size, foreground)!
+		editor.window.draw_text(&text, 64 - editor.tabs[active].scroll_x, y, editor.font_size, foreground)!
 	}
-	cursor := editor.document.position(editor.document.cursor)
+	cursor := editor.tabs[active].document.position(editor.tabs[active].document.cursor)
 	if editor.focused && editor.caret_visible && editor.prompt == .none
-		&& cursor.row >= editor.scroll_row && cursor.row < last_row {
-		text := editor.document.line(cursor.row)
-		x := editor.window.caret_x(&text, editor.font_size, editor.document.cursor - editor.document.line_start(cursor.row))!
+		&& cursor.row >= editor.tabs[active].scroll_row && cursor.row < last_row {
+		text := editor.tabs[active].document.line(cursor.row)
+		x := editor.window.caret_x(&text, editor.font_size, editor.tabs[active].document.cursor - editor.tabs[active].document.line_start(cursor.row))!
 		editor.window.fill_rect(editorplatform.Rect{
-			x:      64 + x - editor.scroll_x
-			y:      48 + f64(cursor.row - editor.scroll_row) * editor.line_height
+			x:      64 + x - editor.tabs[active].scroll_x
+			y:      48 + f64(cursor.row - editor.tabs[active].scroll_row) * editor.line_height
 			width:  2
 			height: editor.line_height - 3
 		}, accent)!
 	}
 	editor.window.pop_clip()!
 	editor.window.push_clip(editorplatform.Rect{ x: 0, y: 48, width: 57, height: fmax(1, f64(editor.height) - 82) })!
-	for row in editor.scroll_row .. last_row {
+	for row in editor.tabs[active].scroll_row .. last_row {
 		number := (row + 1).str()
 		metrics := editor.window.measure_text(&number, 12)!
-		editor.window.draw_text(&number, 48 - metrics.width, 50 + f64(row - editor.scroll_row) * editor.line_height, 12, muted)!
+		editor.window.draw_text(&number, 48 - metrics.width, 50 + f64(row - editor.tabs[active].scroll_row) * editor.line_height, 12, muted)!
 	}
 	editor.window.pop_clip()!
 	editor.window.fill_rect(editorplatform.Rect{ x: 0, y: editor.height - 27, width: editor.width, height: 27 }, panel)!
 	status := if editor.status.len > 0 {
 		editor.status.clone()
 	} else {
-		'UTF-8  ·  ' + editor.document.line_ending_label() + '    Ln ' + (cursor.row + 1).str() +
-			', Col ' + (cursor.column + 1).str() + (if editor.document.read_only {
+		'UTF-8  ·  ' + editor.tabs[active].document.line_ending_label() + '    Ln ' + (cursor.row + 1).str() +
+			', Col ' + (cursor.column + 1).str() + (if editor.tabs[active].document.read_only {
 			'    Read-only'
 		} else {
 			''
@@ -104,7 +93,7 @@ fn (mut editor Editor) draw_range(text &string, start int, end int, y f64, color
 		b - a
 	}))
 	editor.window.fill_rect(editorplatform.Rect{
-		x:      64 + fmin(a, b) - editor.scroll_x
+		x:      64 + fmin(a, b) - editor.tabs[editor.active_tab].scroll_x
 		y:      y
 		width:  width
 		height: editor.line_height
@@ -129,9 +118,11 @@ fn (mut editor Editor) draw_prompt() ! {
 	}
 	editor.window.draw_text(&title, left + 20, top + 16, 17, foreground)!
 	if editor.prompt == .confirm_discard {
-		message := 'This document has unsaved changes.'
+		message := editor.tab_title(editor.active_tab)
 		choices := 'S  Save       D  Discard       Esc  Cancel'
+		editor.window.push_clip(editorplatform.Rect{ x: left + 20, y: top + 52, width: width - 40, height: 36 })!
 		editor.window.draw_text(&message, left + 20, top + 56, 14, muted)!
+		editor.window.pop_clip()!
 		editor.window.draw_text(&choices, left + 20, top + 106, 14, foreground)!
 		return
 	}
