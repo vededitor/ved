@@ -18,7 +18,7 @@ cleanup() {
 trap cleanup EXIT
 test_file="$test_directory/roundtrip.txt"
 peer_file="$test_directory/peer.txt"
-project_directory="$test_directory/project"
+project_directory="$test_directory/project espace-é"
 mkdir -p "$project_directory/src"
 printf 'original\n' > "$test_file"
 printf 'peer tab\n' > "$peer_file"
@@ -57,6 +57,16 @@ wait_for_tab() {
     printf 'Expected tab %s, got %s\n' "$1" "$title" >&2
     return 1
 }
+wait_for_clipboard() {
+    local contents attempt
+    for attempt in $(seq 1 25); do
+        contents="$(timeout 1s xclip -selection clipboard -out 2>/dev/null || true)"
+        if [[ "$contents" == "$1" ]]; then return; fi
+        sleep 0.05
+    done
+    printf 'Expected clipboard %s, got %s\n' "$1" "$contents" >&2
+    return 1
+}
 xdotool windowfocus --sync "$window_id"
 wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+shift+e Return
@@ -71,6 +81,20 @@ xdotool key --clearmodifiers Return Down Return
 wait_for_tab zcomment.v
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab nested.txt
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Copy Path'
+xdotool key --clearmodifiers Return
+wait_for_clipboard "$project_directory/src/nested.txt"
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Copy Relative Path'
+xdotool key --clearmodifiers Return
+wait_for_clipboard 'src/nested.txt'
+xdotool mousemove --window "$window_id" 38 50 click 3
+xdotool key --clearmodifiers End Up Return
+wait_for_clipboard "$project_directory/src"
+xdotool mousemove --window "$window_id" 38 50 click 3
+xdotool key --clearmodifiers End Return
+wait_for_clipboard 'src'
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+shift+t
@@ -102,7 +126,7 @@ xdotool key --clearmodifiers Return
 wait_for_tab zz-renamed.txt
 [[ -f "$project_directory/src/zz-renamed.txt" && ! -e "$project_directory/src/zz-created.txt" ]]
 xdotool mousemove --window "$window_id" 38 146 click 3
-xdotool key --clearmodifiers End Return
+xdotool key --clearmodifiers Down Down Down Return
 xdotool type --clearmodifiers --delay 15 'moved.txt'
 xdotool key --clearmodifiers Return
 wait_for_tab moved.txt
@@ -314,4 +338,4 @@ done
 if kill -0 "$editor_pid" 2>/dev/null; then printf 'Editor failed to close.\n' >&2; exit 1; fi
 wait "$editor_pid"
 editor_pid=""
-printf 'X11 application: project browsing, refresh, active file reveal, context menu, file creation, rename and move, search, tabs, navigation, line editing, clipboard, save, undo, resize and close passed\n'
+printf 'X11 application: project browsing, refresh, active file reveal, context menu, path copy, file creation, rename and move, search, tabs, navigation, line editing, clipboard, save, undo, resize and close passed\n'

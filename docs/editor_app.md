@@ -208,6 +208,11 @@ Right-click a sidebar entry, or press Shift+F10 while the sidebar has focus, to
 open its context menu. On macOS, Control-click also opens the menu. The sidebar
 heading and empty space offer creation at the project root.
 
+Use **Copy Path** or **Copy Relative Path** to copy a file or folder path as
+plain text. The sidebar menu uses the entry you clicked. The Command Palette
+uses the selected sidebar entry while the sidebar has focus and the active
+file tab otherwise. Relative paths start at the open project folder.
+
 Choose **New File** or **New Folder** from the sidebar menu, or run **New File
 in Project** or **New Folder in Project** from the Command Palette. Enter a
 path relative to the project root. The prompt starts in the selected folder
@@ -488,6 +493,12 @@ Reveal Active File in Project passed application tests on macOS and Linux
 arm64, including live X11 navigation from the Command Palette. The macOS
 AppKit suite, ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 a503860** at source revision `a5038602851ab76cdceb0c5bdbfe53662ac6c21e`.
+
+Copy Path and Copy Relative Path passed application tests on macOS and Linux
+arm64. Live X11 clipboard checks covered paths copied from the palette and
+sidebar, including spaces and accented characters. The AppKit suite, ownership
+checks, and ASan/UBSan passed with unmodified upstream **V 0.5.3 856676f** at
+source revision `856676f2a797a201ecdf9ed5264ed2d941d4a5f1`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

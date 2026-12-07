@@ -55,6 +55,28 @@ fn (mut editor Editor) reveal_active_file_in_project() ! {
 	editor.reveal_project_selection()
 }
 
+fn (mut editor Editor) copy_path(relative bool) ! {
+	mut path := if editor.project.focused {
+		editor.project_entry_path(editor.project.selected)
+	} else {
+		editor.tabs[editor.active_tab].document.path.clone()
+	}
+	defer { drop_owned(path) }
+	if path.len == 0 {
+		return error(if editor.project.focused {
+			'Select a file or folder in the project sidebar first.'
+		} else {
+			'Open or save a file to copy its path.'
+		})
+	}
+	if relative {
+		if editor.project.tree.root.len == 0 { return error('Open a project folder first.') }
+		path = editor.project.tree.relative_path(&path) or { return error('This path is outside the project folder.') }
+	}
+	editor.window.set_clipboard(&path)!
+	editor.report(if relative { 'Copied relative path.' } else { 'Copied path.' })
+}
+
 fn (mut editor Editor) focus_project() {
 	if !editor.project.focused {
 		editor.tabs[editor.active_tab].document.break_undo_group()

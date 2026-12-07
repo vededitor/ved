@@ -16,6 +16,8 @@ const project_menu_items = [
 	ProjectMenuItem{ .new_project_folder, 'New Folder…' },
 	ProjectMenuItem{ .rename_project_entry, 'Rename…' },
 	ProjectMenuItem{ .move_project_entry, 'Move…' },
+	ProjectMenuItem{ .copy_path, 'Copy Path' },
+	ProjectMenuItem{ .copy_relative_path, 'Copy Relative Path' },
 ]
 
 struct ProjectMenu implements Copy {

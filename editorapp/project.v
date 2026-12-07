@@ -46,7 +46,7 @@ pub fn (mut tree ProjectTree) refresh() ! {
 	tree.root_available = true
 }
 
-fn (tree &ProjectTree) relative_path(path &string) ?string {
+pub fn (tree &ProjectTree) relative_path(path &string) ?string {
 	root := &tree.root
 	if root.len == 0 || path.len <= root.len || !path.starts_with(*root) { return none }
 	if root.ends_with('/') { return (*path)[root.len..] }

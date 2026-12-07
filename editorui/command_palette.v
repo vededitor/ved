@@ -51,6 +51,8 @@ const command_specs = [
 	CommandSpec{ .duplicate_lines_down, 'Duplicate Lines Down', 'Alt+Shift+Down' },
 	CommandSpec{ .select_all, 'Select All', 'Ctrl+A' },
 	CommandSpec{ .copy, 'Copy', 'Ctrl+C' },
+	CommandSpec{ .copy_path, 'Copy Path', '' },
+	CommandSpec{ .copy_relative_path, 'Copy Relative Path', '' },
 	CommandSpec{ .cut, 'Cut', 'Ctrl+X' },
 	CommandSpec{ .paste, 'Paste', 'Ctrl+V' },
 	CommandSpec{ .increase_font, 'Increase Font Size', 'Ctrl+Plus' },

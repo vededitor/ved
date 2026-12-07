@@ -357,7 +357,7 @@ fn check_project_move(root &string) ! {
 	send(mut editor, `e`, shortcut, '')
 
 	send(mut editor, platform.key_f10, platform.mod_shift, '')
-	send(mut editor, platform.key_end, 0, '')
+	for _ in 0 .. 3 { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .move_project_entry
 	send(mut editor, 0, 0, relative)
@@ -424,4 +424,35 @@ fn check_project_menu(root &string) ! {
 	editor.handle_event(&platform.Event{ kind: .focus, focused: false })!
 	assert editor.prompt == .none
 	println('editor integration: sidebar context menu targets clicked entries and the project root, supports keyboard input, and dismisses safely')
+}
+
+fn check_copy_project_paths(root &string) ! {
+	project := os.join_path(*root, 'copy-path-project')
+	other_project := os.join_path(*root, 'copy-path-project-other')
+	outside := os.join_path(other_project, 'outside.txt')
+	os.mkdir_all(os.join_path(project, 'src'))!
+	os.mkdir_all(other_project)!
+	os.write_file(outside, 'selected text')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 320)!, 680, 320)!
+	enter := platform.key_enter
+	open_command_palette(mut editor, 'copy path')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.status.contains('Open or save a file')
+	editor.open_path(outside.clone())!
+	send(mut editor, `a`, platform.mod_control, '')
+	open_command_palette(mut editor, 'copy relative path')
+	send(mut editor, enter, 0, '')
+	assert editor.status.contains('Open a project folder')
+	editor.open_path(project.clone())!
+	send(mut editor, platform.key_escape, 0, '')
+	open_command_palette(mut editor, 'copy relative path')
+	send(mut editor, enter, 0, '')
+	assert editor.status.contains('outside the project folder')
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: 34, y: 50 })!
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.status.contains('OS clipboard')
+	assert editor.document().path == os.real_path(outside)
+	assert editor.document().selected_text() == 'selected text' && !editor.document().is_dirty()
+	println('editor integration: path copy handles missing projects and files outside the project, and keeps editor selection')
 }

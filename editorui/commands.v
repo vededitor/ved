@@ -42,6 +42,8 @@ enum EditorCommand {
 	duplicate_lines_down
 	select_all
 	copy
+	copy_path
+	copy_relative_path
 	cut
 	paste
 	increase_font
@@ -186,6 +188,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			editor.tabs[active].document.duplicate_lines(command == .duplicate_lines_down) or { editor.report(err.msg()) }
 		}
 		.select_all { editor.tabs[active].document.select_all() }
+		.copy_path, .copy_relative_path {
+			editor.copy_path(command == .copy_relative_path) or { editor.report(err.msg()) }
+			return
+		}
 		.copy, .cut {
 			text := editor.tabs[active].document.selected_text()
 			if text.len > 0 {
