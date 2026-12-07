@@ -1,0 +1,115 @@
+{
+  "status": "passed",
+  "module": "pathbuilder",
+  "compiler_revision": "a941386592e1b408545ec158177e374dc485da0e",
+  "compiler_executable_sha256": "5c8ba3966ebccb6402caf608819677ef11772aff6188201330b9da1441bf10ce",
+  "compiler_unmodified": true,
+  "execution_model": "fresh_execution",
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused",
+    "-keepc",
+    "-d",
+    "track_heap"
+  ],
+  "source_fingerprints": {
+    "pathbuilder/behavior_test.v": "5fa42af9ac0f83e809ede91428362bc176a4037bd1796d832be2a43faf5f1d75",
+    "pathbuilder/builder.v": "57c0bdb956ec64b68339232eccabdd21f7c343def4a35951ab3e4bcc4c3c0c9f",
+    "pathbuilder/cleanup_test.v": "18d3e0b1e3b94faf6fae55e1426c6911a4318dd765b6b50cf99c0c6cb10c7233",
+    "pathbuilder/outline.v": "a581db92c264987833a73c0b70ca074fa8372545960c1e41d00beb4f7f0a5c1f",
+    "pathbuilder/ownership_checks/heap_checks.h": "473581e5f77176d23e2bbc84c6ed9c1ace6759c60dc9c483cc62bb1e02f8774e",
+    "pathbuilder/ownership_fixtures/builder_move.v.txt": "10788665b7f42ea5a4d574c5d3f23b02e87ca7b0800b356977d4b2ba63aa3ebb",
+    "pathbuilder/ownership_fixtures/curves_escape.v.txt": "2c0484206aaaef7e3b8ba0930cf50317f5d8a285948cd9c57525fbd1c23da665",
+    "pathbuilder/ownership_fixtures/positive.v.txt": "cb5e9fb21cd9a12421c88816c4a806f5fc4e755272d2e3efc3f29fce17dd2573",
+    "pathbuilder/ownership_fixtures/raw_move.v.txt": "7151dbf91d805c29701dc1c677f109689f8305731fde2191f3d0e6efcced661b",
+    "pathbuilder/source_comments.v": "cf3aa67c52e0d8161adb8e117303b3638dc334e2f59f13473795305a3da65da7",
+    "pathbuilder/types.v": "d2c53b7f4a19c15e6770add0da801ae3d6a13f7d9e55c0ed72c89a6a8d1623e2",
+    "docs/pathbuilder_translation.json": "a4c03b600d83a54b0e2acae92965f2b8e57d793c403db06c258d115cc379216d",
+    "docs/pathbuilder.md": "f061b69611241d20f7eedb43d311a46037ff7f3388b84ddaac04bcb188bb01cc"
+  },
+  "tests": [
+    {
+      "label": "normal_compile",
+      "command": [
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/toolchain/v/v3_ownership",
+        "-ownership",
+        "-nocache",
+        "-b",
+        "c",
+        "-cc",
+        "gcc",
+        "-gc",
+        "none",
+        "-no-parallel",
+        "-W",
+        "-no-skip-unused",
+        "-keepc",
+        "-d",
+        "track_heap",
+        "-o",
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/cleanup_validation/pathbuilder/normal",
+        "/workspace/scratch/3f9fadb88f2d/zed-v/pathbuilder/cleanup_test.v"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "label": "normal_run",
+      "command": [
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/cleanup_validation/pathbuilder/normal"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "label": "sanitized_compile",
+      "command": [
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/toolchain/v/v3_ownership",
+        "-ownership",
+        "-nocache",
+        "-b",
+        "c",
+        "-cc",
+        "gcc",
+        "-gc",
+        "none",
+        "-no-parallel",
+        "-W",
+        "-no-skip-unused",
+        "-keepc",
+        "-d",
+        "track_heap",
+        "-cflags",
+        "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "-ldflags",
+        "-fsanitize=address,undefined",
+        "-o",
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/cleanup_validation/pathbuilder/sanitized",
+        "/workspace/scratch/3f9fadb88f2d/zed-v/pathbuilder/cleanup_test.v"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "label": "sanitized_run",
+      "command": [
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/cleanup_validation/pathbuilder/sanitized"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    }
+  ],
+  "validation_script_sha256": "bc5fd2e6908bf0c5c39b5b30a7589490a4e1a965ed35146338e4d52e810d0647",
+  "heap_release_checks": "every measured scope performed allocations and returned to zero live tracked allocations",
+  "sanitizers": "ASan/UBSan passed; LSAN disabled, explicit per-scope release tracking enabled",
+  "elapsed_seconds": 14.193
+}

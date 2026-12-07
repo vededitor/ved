@@ -1,0 +1,7 @@
+module main
+import bm25context
+fn escape() &bm25context.Document {
+ index := bm25context.index_from_documents([bm25context.Document{relative_path:'owned.rs'.to_owned()}])
+ return index.document(0) // expected: cannot return a reference to local storage
+}
+fn main() { println(escape().relative_path) }

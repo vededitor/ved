@@ -1,0 +1,8 @@
+module main
+import bm25context
+fn main() {
+ query := bm25context.Query{active_path:'owned.rs'.to_owned()}
+ job := bm25context.disk_job(query, 0)
+ println(query.active_path) // expected: use of moved value: `query.active_path`
+ println(job.next_order)
+}

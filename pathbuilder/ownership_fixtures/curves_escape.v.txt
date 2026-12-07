@@ -1,0 +1,7 @@
+module main
+import pathbuilder
+fn escape() &[]pathbuilder.PathCurve {
+    path := pathbuilder.path_from_curves([pathbuilder.curve_line(pathbuilder.Point{}, pathbuilder.Point{1, 2})], .even_odd)
+    return path.curves() // expected: cannot return
+}
+fn main() { println(escape().len) }

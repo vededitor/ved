@@ -1,0 +1,21 @@
+module main
+import bm25context
+fn main() {
+ index := bm25context.index_from_documents([bm25context.Document{relative_path:'owned.rs'.to_owned(),row_range:bm25context.RowRange{0,1},term_frequencies:{'alpha':1},len:1}])
+ borrowed := index.document(0)
+ assert borrowed.relative_path == 'owned.rs'
+ terms := {'alpha':1.0}
+ root := 'repo'
+ assert index.search(&terms,&root,0)[0].path == 'repo/owned.rs'
+ query := bm25context.Query{active_path:'owned.rs'.to_owned()}
+ job := bm25context.disk_job(query, 9)
+ assert job.next_order == 9
+ mut first := bm25context.entity(7)
+ mut second := first.clone()
+ mut weak := first.downgrade()
+ first.drop()
+ assert second.id() == 7 && second.strong_count() == 1
+ second.drop()
+ assert weak.upgrade() == none
+ weak.drop()
+}

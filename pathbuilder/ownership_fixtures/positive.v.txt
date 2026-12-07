@@ -1,0 +1,16 @@
+module main
+import pathbuilder
+fn main() {
+    first := pathbuilder.path_from_curves([pathbuilder.curve_line(pathbuilder.Point{}, pathbuilder.Point{1, 2})], .even_odd)
+    second := first.clone()
+    mut weak := first.downgrade()
+    assert first.curves().len == 1 && second.strong_count() == 2
+    drop_owned(first)
+    assert second.curves().len == 1 && second.even_odd()
+    drop_owned(second)
+    assert weak.upgrade() == none
+    weak.drop()
+    dashes := [f32(2), 3, 4]
+    builder := pathbuilder.fill().dash_array(&dashes)
+    assert builder.dash_values().len == 6
+}

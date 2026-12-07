@@ -1,0 +1,135 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a941386",
+    "launcher_version": "V 0.5.3 a941386",
+    "revision": "a941386592e1b408545ec158177e374dc485da0e",
+    "upstream_modified": false,
+    "entrypoint": "v3_ownership",
+    "ownership_entrypoint": "v3_ownership",
+    "embedded_revision": "a941386",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "5c8ba3966ebccb6402caf608819677ef11772aff6188201330b9da1441bf10ce",
+    "ownership_executable_sha256": "5c8ba3966ebccb6402caf608819677ef11772aff6188201330b9da1441bf10ce"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_range600_batch1.py": "fb87ccfa7c45df1c4e629848f7e80cbc2968de4449703db6de3065321773942a",
+    "scripts/audit_range600_batch1.py": "77591e552c710dc14a5e1dceed4a8ead710951bb10950c3db603eb9c4e0b3683",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/bm25context_translation.json": "9c68c233fcccc19c245ce65313146540ecdee764b18a3c17394087a23aba030b"
+  },
+  "source_audit": {
+    "rank": 614,
+    "module": "bm25context",
+    "source_path": "crates/edit_prediction_context/src/bm25_context.rs",
+    "source_blob": "8bfb91ddf00b2ee813b92b54772278ed06af2f08",
+    "production_functions": 20,
+    "production_comment_tokens": 0,
+    "passed": true
+  },
+  "module": {
+    "rank": 614,
+    "module": "bm25context",
+    "source_path": "crates/edit_prediction_context/src/bm25_context.rs",
+    "source_blob": "8bfb91ddf00b2ee813b92b54772278ed06af2f08",
+    "production_functions": 20,
+    "production_comment_tokens": 0,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "bm25context/behavior_test.v",
+        "behavior_groups": 9,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "bm25context/ownership_fixtures/index_borrow_escape.v.txt",
+        "line": 5,
+        "diagnostic": "build/range600_batch1/bm25context/bm25context_index_borrow_escape.v:5:9: error: cannot return a reference to local storage `index`",
+        "passed": true
+      },
+      {
+        "fixture": "bm25context/ownership_fixtures/native_admission.v.txt",
+        "line": 5,
+        "diagnostic": "build/range600_batch1/bm25context/bm25context_native_admission.v:5:11: error: function `bm25context.native_entity` must be called from an `unsafe` block",
+        "passed": true
+      },
+      {
+        "fixture": "bm25context/ownership_fixtures/query_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/range600_batch1/bm25context/bm25context_query_move.v:6:10: error: use of moved value: `query.active_path`; move occurs because `query.active_path` has type `string`, which does not implement `Copy`; value moved into function `bm25context.disk_job`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "bm25context/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 9
+  },
+  "fingerprints": {
+    "bm25context/behavior_test.v": "7f1ca5afae43303a935bbc36621301876ef1450c4280461b853fbaf88013c0e1",
+    "bm25context/context.v": "6a4b33f06f2e4734f86d96da4d597c53970ab93a70f10730ccc52d5c00d3f79f",
+    "bm25context/index.v": "7d4aa4a5891b118d33dee74c8077d7b2ed7a03ecb7809eb794e7809f9b5eb5a4",
+    "bm25context/ownership_checks/native_counter.h": "bcbbd935973dbe8206b3afda102adee80a89273dcae77359bac04b4c6fdc3597",
+    "bm25context/ownership_fixtures/index_borrow_escape.v.txt": "e2ca6c441ca83cd8698570900429d91b89abe5ae6d122a17d0aa34017e570411",
+    "bm25context/ownership_fixtures/native_admission.v.txt": "ce1a5062ae3f89fe654e10b053d47a77e29c47e71deae9b5510036425edbe965",
+    "bm25context/ownership_fixtures/positive.v.txt": "132772b09ff5aace3472e4d179ec1c181b8eab507c1a3cd234c43f238c37a626",
+    "bm25context/ownership_fixtures/query_move.v.txt": "015be2d41cb4ae3a83378a313ec82b25a6c1c4193d1e66355149840ec01ae123",
+    "bm25context/tokenize.v": "1f96d8761b84b3db3fe055b4f09a2e3b7ad1478b38a9351a8cfb0e6afc3e8c42",
+    "bm25context/types.v": "3acca36e1f2ca99fe6534881b854c814b414023d9a0cd2471039007a7653a8e5"
+  }
+}

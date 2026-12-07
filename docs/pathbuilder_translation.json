@@ -1,0 +1,658 @@
+{
+  "module": "pathbuilder",
+  "rank": 676,
+  "source_path": "crates/gpui/src/path_builder.rs",
+  "source_blob": "0e54d0bfd3d3afa9de69891eb55e3b118c4d67e0",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      577
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "default",
+      "rust_owner": "impl Default for StrokeOptions",
+      "source_line": 37,
+      "file": "pathbuilder/types.v",
+      "symbols": [
+        "default_stroke_options"
+      ]
+    },
+    {
+      "rust": "default",
+      "rust_owner": "impl Default for FillOptions",
+      "source_line": 55,
+      "file": "pathbuilder/types.v",
+      "symbols": [
+        "default_fill_options"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<lyon_path::Builder> for PathBuilder",
+      "source_line": 72,
+      "file": "pathbuilder/builder.v",
+      "symbols": [
+        "from_raw_builder"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<lyon_path::builder::WithSvg<lyon_path::BuilderImpl>> for PathBuilder",
+      "source_line": 81,
+      "file": "pathbuilder/builder.v",
+      "symbols": [
+        "from_svg_builder"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<lyon_path::math::Point> for Point<Pixels>",
+      "source_line": 90,
+      "file": "pathbuilder/types.v",
+      "symbols": [
+        "point_from_native"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<Point<Pixels>> for lyon_path::math::Point",
+      "source_line": 96,
+      "file": "pathbuilder/types.v",
+      "symbols": [
+        "point_to_native"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<Point<Pixels>> for Vector",
+      "source_line": 102,
+      "file": "pathbuilder/types.v",
+      "symbols": [
+        "point_to_vector"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<Point<Pixels>> for Point2D<f32, Pixels>",
+      "source_line": 108,
+      "file": "pathbuilder/types.v",
+      "symbols": [
+        "point_to_euclid"
+      ]
+    },
+    {
+      "rust": "default",
+      "rust_owner": "impl Default for PathBuilder",
+      "source_line": 114,
+      "file": "pathbuilder/builder.v",
+      "symbols": [
+        "default_builder"
+      ]
+    },
+    {
+      "rust": "stroke",
+      "rust_owner": "impl PathBuilder",
+      "source_line": 125,
+      "file": "pathbuilder/builder.v",
+      "symbols": [
+        "stroke"
+      ]
+    },
+    {
+      "rust": "fill",
+      "rust_owner": "impl PathBuilder",
+      "source_line": 136,
+      "file": "pathbuilder/builder.v",
+      "symbols": [
+        "fill"
+      ]
+    },
+    {
+      "rust": "with_style",
+      "rust_owner": "impl PathBuilder",
+      "source_line": 141,
+      "file": "pathbuilder/builder.v",
+      "symbols": [
+        "PathBuilder.with_style"
+      ]
+    },
+    {
+      "rust": "dash_array",
+      "rust_owner": "impl PathBuilder",
+      "source_line": 146,
+      "file": "pathbuilder/builder.v",
+      "symbols": [
+        "PathBuilder.dash_array"
+      ]
+    },
+    {
+      "rust": "move_to",
+      "rust_owner": "impl PathBuilder",
+      "source_line": 166,
+      "file": "pathbuilder/builder.v",
+      "symbols": [
+        "PathBuilder.move_to"
+      ]
+    },
+    {
+      "rust": "line_to",
+      "rust_owner": "impl PathBuilder",
+      "source_line": 172,
+      "file": "pathbuilder/builder.v",
+      "symbols": [
+        "PathBuilder.line_to"
+      ]
+    },
+    {
+      "rust": "curve_to",
+      "rust_owner": "impl PathBuilder",
+      "source_line": 178,
+      "file": "pathbuilder/builder.v",
+      "symbols": [
+        "PathBuilder.curve_to"
+      ]
+    },
+    {
+      "rust": "cubic_bezier_to",
+      "rust_owner": "impl PathBuilder",
+      "source_line": 185,
+      "file": "pathbuilder/builder.v",
+      "symbols": [
+        "PathBuilder.cubic_bezier_to"
+      ]
+    },
+    {
+      "rust": "arc_to",
+      "rust_owner": "impl PathBuilder",
+      "source_line": 195,
+      "file": "pathbuilder/builder.v",
+      "symbols": [
+        "PathBuilder.arc_to"
+      ]
+    },
+    {
+      "rust": "relative_arc_to",
+      "rust_owner": "impl PathBuilder",
+      "source_line": 212,
+      "file": "pathbuilder/builder.v",
+      "symbols": [
+        "PathBuilder.relative_arc_to"
+      ]
+    },
+    {
+      "rust": "add_polygon",
+      "rust_owner": "impl PathBuilder",
+      "source_line": 229,
+      "file": "pathbuilder/builder.v",
+      "symbols": [
+        "PathBuilder.add_polygon"
+      ]
+    },
+    {
+      "rust": "close",
+      "rust_owner": "impl PathBuilder",
+      "source_line": 240,
+      "file": "pathbuilder/builder.v",
+      "symbols": [
+        "PathBuilder.close"
+      ]
+    },
+    {
+      "rust": "transform",
+      "rust_owner": "impl PathBuilder",
+      "source_line": 246,
+      "file": "pathbuilder/builder.v",
+      "symbols": [
+        "PathBuilder.transform"
+      ]
+    },
+    {
+      "rust": "translate",
+      "rust_owner": "impl PathBuilder",
+      "source_line": 252,
+      "file": "pathbuilder/builder.v",
+      "symbols": [
+        "PathBuilder.translate"
+      ]
+    },
+    {
+      "rust": "scale",
+      "rust_owner": "impl PathBuilder",
+      "source_line": 262,
+      "file": "pathbuilder/builder.v",
+      "symbols": [
+        "PathBuilder.scale"
+      ]
+    },
+    {
+      "rust": "rotate",
+      "rust_owner": "impl PathBuilder",
+      "source_line": 274,
+      "file": "pathbuilder/builder.v",
+      "symbols": [
+        "PathBuilder.rotate"
+      ]
+    },
+    {
+      "rust": "build",
+      "rust_owner": "impl PathBuilder",
+      "source_line": 283,
+      "file": "pathbuilder/builder.v",
+      "symbols": [
+        "PathBuilder.build"
+      ]
+    },
+    {
+      "rust": "outline",
+      "rust_owner": "impl PathBuilder",
+      "source_line": 289,
+      "file": "pathbuilder/builder.v",
+      "symbols": [
+        "PathBuilder.outline"
+      ]
+    },
+    {
+      "rust": "stroke_outline",
+      "rust_owner": "impl PathBuilder",
+      "source_line": 306,
+      "file": "pathbuilder/builder.v",
+      "symbols": [
+        "stroke_outline"
+      ]
+    },
+    {
+      "rust": "fill_outline",
+      "rust_owner": "impl PathBuilder",
+      "source_line": 366,
+      "file": "pathbuilder/builder.v",
+      "symbols": [
+        "fill_outline"
+      ]
+    },
+    {
+      "rust": "from_curves",
+      "rust_owner": "impl Path",
+      "source_line": 394,
+      "file": "pathbuilder/types.v",
+      "symbols": [
+        "path_from_curves"
+      ]
+    },
+    {
+      "rust": "even_odd",
+      "rust_owner": "impl Path",
+      "source_line": 401,
+      "file": "pathbuilder/types.v",
+      "symbols": [
+        "Path.even_odd"
+      ]
+    },
+    {
+      "rust": "bin",
+      "rust_owner": "impl Path",
+      "source_line": 405,
+      "file": "pathbuilder/types.v",
+      "symbols": [
+        "Path.bin"
+      ]
+    },
+    {
+      "rust": "accepts",
+      "rust_owner": "impl Outline",
+      "source_line": 422,
+      "file": "pathbuilder/outline.v",
+      "symbols": [
+        "Outline.accepts"
+      ]
+    },
+    {
+      "rust": "move_to",
+      "rust_owner": "impl Outline",
+      "source_line": 430,
+      "file": "pathbuilder/outline.v",
+      "symbols": [
+        "Outline.move_to"
+      ]
+    },
+    {
+      "rust": "line_to",
+      "rust_owner": "impl Outline",
+      "source_line": 440,
+      "file": "pathbuilder/outline.v",
+      "symbols": [
+        "Outline.line_to"
+      ]
+    },
+    {
+      "rust": "curve_to",
+      "rust_owner": "impl Outline",
+      "source_line": 447,
+      "file": "pathbuilder/outline.v",
+      "symbols": [
+        "Outline.curve_to"
+      ]
+    },
+    {
+      "rust": "cubic_to",
+      "rust_owner": "impl Outline",
+      "source_line": 455,
+      "file": "pathbuilder/outline.v",
+      "symbols": [
+        "Outline.cubic_to"
+      ]
+    },
+    {
+      "rust": "close",
+      "rust_owner": "impl Outline",
+      "source_line": 476,
+      "file": "pathbuilder/outline.v",
+      "symbols": [
+        "Outline.close"
+      ]
+    },
+    {
+      "rust": "into_curves",
+      "rust_owner": "impl Outline",
+      "source_line": 482,
+      "file": "pathbuilder/outline.v",
+      "symbols": [
+        "Outline.into_curves"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl PathCurve",
+      "source_line": 493,
+      "file": "pathbuilder/outline.v",
+      "symbols": [
+        "curve_new"
+      ]
+    },
+    {
+      "rust": "line",
+      "rust_owner": "impl PathCurve",
+      "source_line": 504,
+      "file": "pathbuilder/outline.v",
+      "symbols": [
+        "curve_line"
+      ]
+    },
+    {
+      "rust": "push_monotone",
+      "rust_owner": "impl PathCurve",
+      "source_line": 517,
+      "file": "pathbuilder/outline.v",
+      "symbols": [
+        "push_monotone"
+      ]
+    },
+    {
+      "rust": "downward",
+      "rust_owner": "free",
+      "source_line": 543,
+      "file": "pathbuilder/outline.v",
+      "symbols": [
+        "downward"
+      ]
+    },
+    {
+      "rust": "skia_path",
+      "rust_owner": "free",
+      "source_line": 558,
+      "file": "pathbuilder/builder.v",
+      "symbols": [
+        "skia_path"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 14,
+      "text": "/// Style of the PathBuilder"
+    },
+    {
+      "source_line": 16,
+      "text": "/// Stroke style"
+    },
+    {
+      "source_line": 18,
+      "text": "/// Fill style"
+    },
+    {
+      "source_line": 22,
+      "text": "/// How to stroke a path."
+    },
+    {
+      "source_line": 25,
+      "text": "/// Width of the stroke."
+    },
+    {
+      "source_line": 27,
+      "text": "/// Shape of the ends of open subpaths and dashes."
+    },
+    {
+      "source_line": 29,
+      "text": "/// Shape of corners."
+    },
+    {
+      "source_line": 31,
+      "text": "/// How long a miter join may get, as a multiple of the line width,"
+    },
+    {
+      "source_line": 32,
+      "text": "/// before it is beveled instead."
+    },
+    {
+      "source_line": 47,
+      "text": "/// How to fill a path."
+    },
+    {
+      "source_line": 50,
+      "text": "/// How overlapping contours combine into the filled region."
+    },
+    {
+      "source_line": 62,
+      "text": "/// A [`Path`] builder."
+    },
+    {
+      "source_line": 66,
+      "text": "/// PathStyle of the PathBuilder"
+    },
+    {
+      "source_line": 125,
+      "text": "/// Creates a new [`PathBuilder`] to build a Stroke path."
+    },
+    {
+      "source_line": 136,
+      "text": "/// Creates a new [`PathBuilder`] to build a Fill path."
+    },
+    {
+      "source_line": 141,
+      "text": "/// Sets the style of the [`PathBuilder`]."
+    },
+    {
+      "source_line": 146,
+      "text": "/// Sets the dash array of the [`PathBuilder`]. Fills ignore it."
+    },
+    {
+      "source_line": 147,
+      "text": "///"
+    },
+    {
+      "source_line": 148,
+      "text": "/// [MDN](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/stroke-dasharray)"
+    },
+    {
+      "source_line": 150,
+      "text": "// If an odd number of values is provided, then the list of values is repeated to yield an even number of values."
+    },
+    {
+      "source_line": 151,
+      "text": "// Thus, 5,3,2 is equivalent to 5,3,2,5,3,2."
+    },
+    {
+      "source_line": 164,
+      "text": "/// Move the current point to the given point."
+    },
+    {
+      "source_line": 170,
+      "text": "/// Draw a straight line from the current point to the given point."
+    },
+    {
+      "source_line": 176,
+      "text": "/// Draw a curve from the current point to the given point, using the given control point."
+    },
+    {
+      "source_line": 182,
+      "text": "/// Adds a cubic B\u00e9zier to the [`Path`] given its two control points"
+    },
+    {
+      "source_line": 183,
+      "text": "/// and its end point."
+    },
+    {
+      "source_line": 195,
+      "text": "/// Adds an elliptical arc."
+    },
+    {
+      "source_line": 212,
+      "text": "/// Equivalent to `arc_to` in relative coordinates."
+    },
+    {
+      "source_line": 229,
+      "text": "/// Adds a polygon."
+    },
+    {
+      "source_line": 238,
+      "text": "/// Close the current sub-path."
+    },
+    {
+      "source_line": 244,
+      "text": "/// Applies a transform to the path."
+    },
+    {
+      "source_line": 250,
+      "text": "/// Applies a translation to the path."
+    },
+    {
+      "source_line": 260,
+      "text": "/// Applies a scale to the path."
+    },
+    {
+      "source_line": 270,
+      "text": "/// Applies a rotation to the path."
+    },
+    {
+      "source_line": 271,
+      "text": "///"
+    },
+    {
+      "source_line": 272,
+      "text": "/// The `angle` is in degrees value in the range 0.0 to 360.0."
+    },
+    {
+      "source_line": 283,
+      "text": "/// Builds into a [`Path`]."
+    },
+    {
+      "source_line": 289,
+      "text": "/// The closed contours to fill, and the rule to fill them by."
+    },
+    {
+      "source_line": 319,
+      "text": "// An invalid dash array strokes undashed, as in SVG."
+    },
+    {
+      "source_line": 366,
+      "text": "/// Convert a lyon path into a fill, closing every subpath."
+    },
+    {
+      "source_line": 385,
+      "text": "/// A filled path, ready to paint. Build one with [`PathBuilder`]."
+    },
+    {
+      "source_line": 388,
+      "text": "/// Closed contours of monotone curves, in logical pixels."
+    },
+    {
+      "source_line": 405,
+      "text": "/// Bin the curves into tiles in device pixels, for painting at the given"
+    },
+    {
+      "source_line": 406,
+      "text": "/// display scale."
+    },
+    {
+      "source_line": 412,
+      "text": "/// A path's contours as monotone curves, collected by [`PathBuilder`]."
+    },
+    {
+      "source_line": 422,
+      "text": "/// Whether segments through these points can be added."
+    },
+    {
+      "source_line": 430,
+      "text": "/// Close the current contour and start a new one at the given point."
+    },
+    {
+      "source_line": 456,
+      "text": "/// Maximum error, in logical pixels."
+    },
+    {
+      "source_line": 476,
+      "text": "/// Close the current contour with a straight line back to its start."
+    },
+    {
+      "source_line": 482,
+      "text": "/// The curves, with every contour closed."
+    },
+    {
+      "source_line": 504,
+      "text": "/// A line, with exactly zero quadratic terms."
+    },
+    {
+      "source_line": 517,
+      "text": "/// Split a quadratic segment at its extrema into xy-monotone curves."
+    },
+    {
+      "source_line": 524,
+      "text": "// Unlike `split_range`, this also clamps each piece's control point"
+    },
+    {
+      "source_line": 525,
+      "text": "// back into its endpoint box when rounding pushes it out."
+    },
+    {
+      "source_line": 532,
+      "text": "// Horizontal curves are kept: upward rays cross them."
+    },
+    {
+      "source_line": 551,
+      "text": "/// Strokes are expanded in logical pixels. tiny-skia keeps offset curves"
+    },
+    {
+      "source_line": 552,
+      "text": "/// within `0.25 / STROKE_RESOLUTION_SCALE` of exact, a quarter device pixel at"
+    },
+    {
+      "source_line": 553,
+      "text": "/// 2x, and flattens curves to within `0.5 / STROKE_RESOLUTION_SCALE` to measure"
+    },
+    {
+      "source_line": 554,
+      "text": "/// dashes. Round joins and caps ignore it: their arcs are approximated to 0.25"
+    },
+    {
+      "source_line": 555,
+      "text": "/// logical pixels."
+    },
+    {
+      "source_line": 558,
+      "text": "/// Returns [`None`] for empty geometry."
+    }
+  ]
+}

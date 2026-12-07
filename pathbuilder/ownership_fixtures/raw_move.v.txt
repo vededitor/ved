@@ -1,0 +1,8 @@
+module main
+import pathbuilder
+fn main() {
+    raw := pathbuilder.raw_path([pathbuilder.Command{kind: .move_to, to: pathbuilder.Point{1, 2}}], []pathbuilder.Point{})
+    builder := pathbuilder.from_svg_builder(raw)
+    println(raw.command_count()) // expected: use of moved value
+    println(builder.raw_path().command_count())
+}

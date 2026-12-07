@@ -1,0 +1,8 @@
+module main
+import pathbuilder
+fn main() {
+    builder := pathbuilder.fill()
+    moved := builder.with_style(pathbuilder.fill_style(pathbuilder.FillOptions{fill_rule: .non_zero}))
+    println(builder.raw_path().command_count()) // expected: use of moved value
+    println(moved.raw_path().command_count())
+}

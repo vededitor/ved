@@ -1,0 +1,7 @@
+module main
+import bm25context
+fn release(_ u64) {}
+fn main() {
+ value := bm25context.native_entity(7, release) // expected: must be called from an `unsafe` block
+ println(value.id())
+}
