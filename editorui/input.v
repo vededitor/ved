@@ -177,7 +177,9 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		editorplatform.key_backspace { editor.delete_cluster(-1)! }
 		editorplatform.key_delete { editor.delete_cluster(1)! }
 		editorplatform.key_enter {
-			editor.tabs[active].document.insert_newline() or { editor.report(err.msg()) }
+			editor.tabs[active].document.insert_newline_with_highlights(mut editor.tabs[active].highlights) or {
+				editor.report(err.msg())
+			}
 			editor.tabs[active].preferred_x = -1
 		}
 		editorplatform.key_tab {

@@ -18,6 +18,23 @@ fn closing_bracket(open u8) u8 {
 	}
 }
 
+// Find the horizontal whitespace between a matched pair on one line.
+fn (d &Document) bracket_whitespace_range(row int, selection SelectionRange) ?SelectionRange {
+	text := &d.buffer.snapshot_value.visible_text
+	line_start := d.line_start(row)
+	line_end := d.line_end(row)
+	if selection.end > line_end { return none }
+	mut start := selection.start
+	for start > line_start && (*text)[start - 1] in [` `, `\t`] { start-- }
+	if start == line_start { return none }
+	closer := closing_bracket((*text)[start - 1])
+	if closer == 0 { return none }
+	mut end := selection.start
+	for end < line_end && (*text)[end] in [` `, `\t`] { end++ }
+	if end == line_end || selection.end > end || (*text)[end] != closer { return none }
+	return SelectionRange{ start: start, end: end }
+}
+
 // The marker anchors point inside the characters they track. A deleted
 // character collapses its marker instead of claiming new text at that offset.
 fn (d &Document) bracket_marker_offset(marker &tb.Range[tb.Anchor]) ?int {

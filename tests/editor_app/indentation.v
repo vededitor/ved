@@ -26,5 +26,14 @@ fn check_editor_indentation() ! {
 	send(mut editor, platform.key_end, 0, ''.to_owned())
 	send(mut editor, platform.key_tab, 0, ''.to_owned())
 	assert editor.document().text() == '    first\n    second\t'
-	println('editor integration: automatic indentation, Tab, Shift+Tab, and grouped selection undo passed')
+	send(mut editor, `n`, platform.mod_control, ''.to_owned())
+	send_bracket(mut editor, '{'.to_owned())!
+	send(mut editor, platform.key_enter, 0, ''.to_owned())
+	assert editor.document().text() == '{\n\t\n}'
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 1, column: 1 }
+	send(mut editor, `z`, platform.mod_control, ''.to_owned())
+	assert editor.document().text() == '{}' && editor.document().cursor == 1
+	send(mut editor, platform.key_backspace, 0, ''.to_owned())
+	assert editor.document().text() == ''
+	println('editor integration: automatic indentation, bracket splitting, Tab, Shift+Tab, and grouped selection undo passed')
 }

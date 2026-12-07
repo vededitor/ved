@@ -146,6 +146,62 @@ fn test_enter_keeps_indentation_and_line_endings() {
 	assert document.cursor == document.line_start(1) + 2
 }
 
+fn test_enter_splits_a_pair_in_one_transaction_with_crlf() {
+	original := '    f({ \t })\r\nnext'
+	mut document := new_document(original.clone()) or { panic(err) }
+	anchor := '    f({ \t '.len
+	cursor := '    f({ '.len
+	document.select_range(anchor, cursor)
+	document.insert_newline() or { panic(err) }
+	expanded := '    f({\r\n        \r\n    })\r\nnext'
+	assert document.buffer.snapshot_value.text_with_line_endings() == expanded
+	assert document.position(document.cursor) == Position{ row: 1, column: 8 }
+	assert !document.has_selection()
+	assert document.undo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == original
+	assert document.anchor == anchor && document.cursor == cursor
+	assert document.redo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == expanded
+	assert document.position(document.cursor) == Position{ row: 1, column: 8 }
+}
+
+fn test_enter_inside_brackets_uses_the_line_or_document_indent() {
+	mut tabbed := new_document('head\n\tpush([])') or { panic(err) }
+	tabbed.set_cursor('head\n\tpush(['.len, false)
+	tabbed.insert_newline() or { panic(err) }
+	assert tabbed.text() == 'head\n\tpush([\n\t\t\n\t])'
+	assert tabbed.position(tabbed.cursor) == Position{ row: 2, column: 2 }
+
+	mut spaced := new_document('[]\n    child') or { panic(err) }
+	spaced.set_cursor(1, false)
+	spaced.insert_newline() or { panic(err) }
+	assert spaced.text() == '[\n    \n]\n    child'
+	assert spaced.position(spaced.cursor) == Position{ row: 1, column: 4 }
+}
+
+fn test_enter_leaves_brackets_in_strings_and_multiline_comments_on_the_regular_path() {
+	mut document := new_document('/*\n    {}\n*/\n    name := "[]"') or { panic(err) }
+	document.path = 'example.v'
+	document.set_cursor(document.offset_at(1, 5), false)
+	document.insert_newline() or { panic(err) }
+	assert document.text() == '/*\n    {\n    }\n*/\n    name := "[]"'
+	assert document.undo()
+	document.set_cursor(document.line_end(3) - 2, false)
+	document.insert_newline() or { panic(err) }
+	assert document.text() == '/*\n    {}\n*/\n    name := "[\n    ]"'
+}
+
+fn test_enter_in_nonempty_or_mismatched_brackets_copies_indent() {
+	mut document := new_document('  {text}\n  [}') or { panic(err) }
+	document.set_cursor(3, false)
+	document.insert_newline() or { panic(err) }
+	assert document.text() == '  {\n  text}\n  [}'
+	assert document.undo()
+	document.set_cursor(document.len() - 1, false)
+	document.insert_newline() or { panic(err) }
+	assert document.text() == '  {text}\n  [\n  }'
+}
+
 fn test_block_indentation_preserves_a_reversed_selection_and_undo_history() {
 	original := '  café\n\t🙂\nlast\n'
 	indented := '      café\n\t\t🙂\nlast\n'

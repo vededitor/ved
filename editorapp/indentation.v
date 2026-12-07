@@ -30,14 +30,38 @@ fn (d &Document) line_indentation(row int) LineIndentation {
 	}
 }
 
-// Reuse the exact whitespace before the insertion point. When Enter splits
-// the existing indentation, its untouched suffix remains on the new line.
 pub fn (mut d Document) insert_newline() ! {
-	start := d.selection_range().start
+	mut highlights := SyntaxHighlights{}
+	defer { drop_owned(highlights) }
+	d.insert_newline_with_highlights(mut highlights)!
+}
+
+pub fn (mut d Document) insert_newline_with_highlights(mut highlights SyntaxHighlights) ! {
+	if d.read_only { return error('The document is read-only.') }
+	selection := d.selection_range()
+	start := selection.start
 	row := d.position(start).row
-	indent_end := imin(start, d.line_indentation(row).end)
-	indent := d.buffer.snapshot_value.visible_text[d.line_start(row)..indent_end]
+	line_start := d.line_start(row)
+	indentation := d.line_indentation(row)
+	// Keep the suffix of the indentation on the new line if Enter splits it.
+	indent_end := imin(start, indentation.end)
+	indent := d.buffer.snapshot_value.visible_text[line_start..indent_end]
+	if pair := d.bracket_whitespace_range(row, selection) {
+		if highlights.bracket_is_code(d, row, pair.start - line_start - 1) {
+			use_tabs := indentation.tabs || (indent_end == line_start && d.prefers_tabs())
+			inner := '\n' + indent + indent_level(use_tabs)
+			cursor := pair.start + inner.len
+			text := inner + '\n' + indent
+			edits := [tb.TextEdit{ range: tb.Range[int]{ pair.start, pair.end }, text: text }]
+			d.apply_separate_edits(edits, SelectionState{ cursor: cursor, anchor: cursor })
+			return
+		}
+	}
 	d.insert('\n' + indent)!
+}
+
+fn indent_level(use_tabs bool) string {
+	return if use_tabs { '\t'.to_owned() } else { ' '.repeat(indent_width) }
 }
 
 pub fn (mut d Document) insert_tab() ! {
@@ -74,7 +98,7 @@ fn (mut d Document) adjust_indentation(outdent bool) ! {
 			}
 		} else {
 			use_tabs := indent.tabs || (indent.end == start && default_tabs)
-			text := if use_tabs { '\t'.to_owned() } else { ' '.repeat(indent_width) }
+			text := indent_level(use_tabs)
 			edits << tb.TextEdit{ range: tb.Range[int]{ start: start, end: start }, text: text }
 		}
 	}

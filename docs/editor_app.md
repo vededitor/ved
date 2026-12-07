@@ -61,7 +61,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Move or extend a selection by word | Ctrl+Left/Right on Linux, Option+Left/Right on macOS. Hold Shift to extend. |
 | Delete by word | Ctrl+Backspace/Delete on Linux, Option+Backspace/Delete on macOS |
 | Start / end of document | Ctrl+Home / Ctrl+End |
-| New line with the current indentation | Enter |
+| New line or expand an empty bracket pair | Enter |
 | Indent selected lines / outdent current or selected lines | Tab / Shift+Tab |
 | Move the current line or selected lines | Alt+Up / Alt+Down |
 | Duplicate lines above or below | Alt+Shift+Up / Alt+Shift+Down |
@@ -107,7 +107,12 @@ To open an existing file at a position, pass `file:line` or `file:line:column`
 on the command line or enter it with Ctrl+O. An existing path matching the
 entire input takes precedence, including filenames that contain colons.
 
-Enter copies the leading whitespace before the cursor or selection.
+Enter copies the leading whitespace before the cursor or selection. If the
+cursor is between matching brackets with only spaces or tabs inside, Enter
+moves the closer to its own line and adds a blank line indented one level
+deeper. In V, Rust, and JSON, the lexer keeps brackets inside strings or
+comments on the regular newline path. Undo restores the pair and caret in
+one step.
 A plain Tab at the cursor inserts a tab character. With a selection, Tab
 indents its lines and Shift+Tab removes one level. A selection ending at the
 start of a line excludes that line from the edit. Block edits preserve the
@@ -324,6 +329,11 @@ Bracket pairing passed application tests, live macOS AppKit and Linux arm64 X11
 input checks, ownership checks, and ASan/UBSan with unmodified upstream
 **V 0.5.3 fc6e64e** at source revision
 `fc6e64e1f95e14a64312574159e81b9a4837ccea`.
+
+Enter inside empty bracket pairs passed document and application regressions,
+live macOS AppKit and Linux arm64 X11 tests, ownership checks, and ASan/UBSan
+with unmodified upstream **V 0.5.3 4ef3a2f** at source revision
+`4ef3a2f67a6a08c0f8f40b9eb4b455810d2e99f4`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

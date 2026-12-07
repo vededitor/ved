@@ -74,6 +74,16 @@ pub fn (highlights &SyntaxHighlights) line(row int) []SyntaxSpan {
 	return highlights.lines[row].clone()
 }
 
+fn (mut highlights SyntaxHighlights) bracket_is_code(document &Document, row int, byte_column int) bool {
+	highlights.prepare(document, row + 1)
+	if row >= highlights.lines.len { return true }
+	for span in highlights.lines[row] {
+		if byte_column < span.start { break }
+		if byte_column < span.end { return span.kind !in [.comment, .string_literal] }
+	}
+	return true
+}
+
 const v_keywords = [
 	'as', 'asm', 'assert', 'break', 'const', 'continue', 'defer', 'else', 'enum',
 	'false', 'fn', 'for', 'go', 'goto', 'if', 'import', 'in', 'interface', 'is',
