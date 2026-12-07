@@ -255,14 +255,17 @@ fn (mut editor Editor) delete_cluster(direction int) ! {
 	editor.tabs[active].preferred_x = -1
 }
 
-fn (mut editor Editor) delete_to_line_edge(toward_end bool) ! {
+fn (mut editor Editor) remove_to_line_edge(command EditorCommand) ! {
 	document := &editor.tabs[editor.active_tab].document
 	range := document.selection_range()
+	toward_end := command != .delete_to_beginning_of_line
+	to_clipboard := command == .cut_to_end_of_line
 	edge := if toward_end { range.end } else { range.start }
 	row := document.position(edge).row
 	start := if toward_end { range.start } else { document.line_start(row) }
-	end := if toward_end { document.line_end(row) } else { range.end }
-	editor.delete_range_on_grapheme_boundaries(start, end)!
+	mut end := if toward_end { document.line_end(row) } else { range.end }
+	if to_clipboard && start == end { end = document.line_start(row + 1) }
+	editor.remove_range_on_grapheme_boundaries(start, end, to_clipboard)!
 }
 
 // A positioned open or Go to Line can place a cursor inside a grapheme.
@@ -279,11 +282,23 @@ fn (mut editor Editor) grapheme_deletion_edge(offset int, direction int) !int {
 	return start + editor.window.cluster_boundary(&line, opposite, direction)!
 }
 
-fn (mut editor Editor) delete_range_on_grapheme_boundaries(start int, end int) ! {
+fn (mut editor Editor) remove_range_on_grapheme_boundaries(start int, end int, to_clipboard bool) ! {
 	if start == end { return }
 	active := editor.active_tab
+	if to_clipboard && editor.tabs[active].document.read_only {
+		editor.report('The document is read-only.')
+		return
+	}
 	first := editor.grapheme_deletion_edge(start, -1)!
 	last := editor.grapheme_deletion_edge(end, 1)!
+	if to_clipboard {
+		text := editor.tabs[active].document.text_range(first, last)
+		defer { drop_owned(text) }
+		editor.window.set_clipboard(&text) or {
+			editor.report(err.msg())
+			return
+		}
+	}
 	editor.tabs[active].document.break_undo_group()
 	editor.tabs[active].document.replace_range(first, last, ''.to_owned()) or { editor.report(err.msg()) }
 	editor.tabs[active].document.break_undo_group()

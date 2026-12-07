@@ -57,6 +57,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Reload the active file from disk | Ctrl+Shift+R |
 | Undo / redo | Ctrl+Z / Ctrl+Shift+Z or Ctrl+Y |
 | Select all / copy / cut / paste | Ctrl+A / Ctrl+C / Ctrl+X / Ctrl+V |
+| Cut text through the end of the line | **Cut to End of Line** in the Command Palette |
 | Paste above the current or first selected line | Ctrl+Alt+V |
 | Find / next / previous | Ctrl+F / Ctrl+G / Ctrl+Shift+G; F3 / Shift+F3 also navigate |
 | Find text across the project | Ctrl+Shift+F |
@@ -379,6 +380,12 @@ silently arrive in a different document or field.
 When the editor has no selection, **Copy** and **Cut** use the current line.
 Clipboard text includes the line break when present. Cut removes the line
 after the clipboard write succeeds, and Undo brings it back.
+
+**Cut to End of Line** cuts from the caret to the end of the logical line,
+including text past soft wraps. With a selection, it extends the later endpoint
+to that line's end. At the end of a line with no selection, it cuts the line
+break and joins the next line. The edit happens after the clipboard write
+succeeds, and one Undo restores the text and original selection.
 
 **Paste Above Line** inserts clipboard text before the current line or the
 first line of a selection. It adds a line break when the text needs one and
@@ -754,6 +761,13 @@ checks. Document tests covered backward Unicode selections, CRLF, unterminated
 lines, and read-only buffers. The macOS AppKit suite, ownership checks, and
 ASan/UBSan passed with unmodified upstream **V 0.5.3 426acbc** at source revision
 `426acbccbc57094e11a7f9469f61c87ba26cf8c6`.
+
+Cut to End of Line passed live Linux arm64 X11 Command Palette, clipboard,
+and undo checks, including cutting a single line break and restoring a backward
+selection. The integration tests covered recovery from a failed clipboard write.
+The macOS AppKit suite, ownership checks, and ASan/UBSan passed
+with unmodified upstream **V 0.5.3 7a6ce4a** at source revision
+`7a6ce4a886d9128d27c03186012af43812ef3c0a`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

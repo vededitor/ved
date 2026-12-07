@@ -168,5 +168,13 @@ fn check_cut_line_without_clipboard() ! {
 	assert editor.status.contains('OS clipboard')
 	assert editor.document().text() == text && editor.document().revision() == revision
 	assert editor.document().cursor == 0 && !editor.document().has_selection()
-	println('editor integration: a failed clipboard write preserves the line and caret')
+
+	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 3 })
+	send(mut editor, platform.key_left, platform.mod_shift, '')
+	open_command_palette(mut editor, 'cut to end of line')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.status.contains('OS clipboard')
+	assert editor.document().text() == text && editor.document().revision() == revision
+	assert editor.document().cursor == 1 && editor.document().anchor == 2
+	println('editor integration: failed clipboard writes preserve text, caret, and selection')
 }

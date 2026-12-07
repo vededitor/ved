@@ -508,6 +508,28 @@ xdotool key --clearmodifiers Return ctrl+a ctrl+c
 wait_for_clipboard $'zuzulu  \n  above\n  alpha beta  \nsecond\nalpha beta'
 xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
 wait_for_clipboard $'zulu  \n  above\n  alpha beta  \nsecond\nalpha beta'
+xdotool key --clearmodifiers ctrl+Home Right Right Right shift+Left ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Cut to End of Line'
+xdotool key --clearmodifiers Return
+wait_for_clipboard 'lu  '
+xdotool key --clearmodifiers ctrl+a ctrl+c
+wait_for_clipboard $'zu\n  above\n  alpha beta  \nsecond\nalpha beta'
+xdotool key --clearmodifiers ctrl+z ctrl+c
+wait_for_clipboard 'l'
+xdotool key --clearmodifiers ctrl+Home End ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Cut to End of Line'
+xdotool key --clearmodifiers Return
+for attempt in $(seq 1 25); do
+    # The sentinel keeps command substitution from stripping the line break.
+    cut_break="$(timeout 1s xclip -selection clipboard -out 2>/dev/null && printf . || true)"
+    if [[ "$cut_break" == $'\n.' ]]; then break; fi
+    sleep 0.05
+done
+if [[ "$cut_break" != $'\n.' ]]; then printf 'Expected a single line break in the clipboard.\n' >&2; exit 1; fi
+xdotool key --clearmodifiers ctrl+a ctrl+c
+wait_for_clipboard $'zulu    above\n  alpha beta  \nsecond\nalpha beta'
+xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
+wait_for_clipboard $'zulu  \n  above\n  alpha beta  \nsecond\nalpha beta'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

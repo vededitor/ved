@@ -84,5 +84,5 @@ fn (mut editor Editor) delete_word(direction int) ! {
 		start = imin(target, start)
 		end = imax(target, end)
 	}
-	editor.delete_range_on_grapheme_boundaries(start, end)!
+	editor.remove_range_on_grapheme_boundaries(start, end, false)!
 }

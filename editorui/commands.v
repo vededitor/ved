@@ -65,6 +65,7 @@ enum EditorCommand {
 	copy_path
 	copy_relative_path
 	cut
+	cut_to_end_of_line
 	paste
 	paste_above_line
 	increase_font
@@ -233,8 +234,8 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			editor.tabs[active].document.insert_adjacent_line(command == .newline_below) or { editor.report(err.msg()) }
 		}
 		.delete_lines { editor.tabs[active].document.delete_lines() or { editor.report(err.msg()) } }
-		.delete_to_beginning_of_line, .delete_to_end_of_line {
-			editor.delete_to_line_edge(command == .delete_to_end_of_line)!
+		.delete_to_beginning_of_line, .delete_to_end_of_line, .cut_to_end_of_line {
+			editor.remove_to_line_edge(command)!
 		}
 		.transpose_characters { editor.transpose_characters()! }
 		.join_lines { editor.tabs[active].document.join_lines() or { editor.report(err.msg()) } }

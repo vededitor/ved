@@ -73,6 +73,7 @@ const command_specs = [
 	CommandSpec{ .copy_path, 'Copy Path', '' },
 	CommandSpec{ .copy_relative_path, 'Copy Relative Path', '' },
 	CommandSpec{ .cut, 'Cut', 'Ctrl+X' },
+	CommandSpec{ .cut_to_end_of_line, 'Cut to End of Line', '' },
 	CommandSpec{ .paste, 'Paste', 'Ctrl+V' },
 	CommandSpec{ .paste_above_line, 'Paste Above Line', 'Ctrl+Alt+V' },
 	CommandSpec{ .increase_font, 'Increase Font Size', 'Ctrl+Plus' },
