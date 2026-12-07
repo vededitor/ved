@@ -1,0 +1,8 @@
+module main
+import jsonlanguage
+fn main() {
+ adapter := jsonlanguage.new_json_lsp_adapter(jsonlanguage.handle(1),jsonlanguage.handle(2))
+ job := adapter.workspace_configuration(jsonlanguage.handle(3),none,false)
+ assert adapter.name() == 'json-language-server' // expected: use of moved value
+ _ := job
+}

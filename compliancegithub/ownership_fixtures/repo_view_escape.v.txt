@@ -1,0 +1,7 @@
+module main
+import compliancegithub
+fn escape() &string {
+ repo := compliancegithub.zed_repository()
+ return repo.owner() // expected: cannot return a reference to local storage
+}
+fn main() { println(*escape()) }

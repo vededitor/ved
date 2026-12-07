@@ -1,0 +1,151 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a941386",
+    "launcher_version": "V 0.5.3 a941386",
+    "revision": "a941386592e1b408545ec158177e374dc485da0e",
+    "upstream_modified": false,
+    "entrypoint": "v3_ownership",
+    "ownership_entrypoint": "v3_ownership",
+    "embedded_revision": "a941386",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "5c8ba3966ebccb6402caf608819677ef11772aff6188201330b9da1441bf10ce",
+    "ownership_executable_sha256": "5c8ba3966ebccb6402caf608819677ef11772aff6188201330b9da1441bf10ce"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_range600_batch1.py": "fb87ccfa7c45df1c4e629848f7e80cbc2968de4449703db6de3065321773942a",
+    "scripts/audit_range600_batch1.py": "166f10892613f450234fad5db6429a9931c305778d8901b9003905bb3d68cd90",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/multibufferanchor_translation.json": "a2f84d0546a4bf8e6ea68a558afd4b90f0f05d454831d2cfc5181b6249234747"
+  },
+  "source_audit": {
+    "rank": 658,
+    "module": "multibufferanchor",
+    "source_path": "crates/multi_buffer/src/anchor.rs",
+    "source_blob": "f0fae86dfbffa2fd928a9d3b6984f1eef9b8a413",
+    "production_functions": 52,
+    "production_comment_tokens": 23,
+    "passed": true
+  },
+  "module": {
+    "rank": 658,
+    "module": "multibufferanchor",
+    "source_path": "crates/multi_buffer/src/anchor.rs",
+    "source_blob": "f0fae86dfbffa2fd928a9d3b6984f1eef9b8a413",
+    "production_functions": 52,
+    "production_comment_tokens": 23,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "multibufferanchor/behavior_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      },
+      {
+        "file": "multibufferanchor/cleanup_test.v",
+        "behavior_groups": 2,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "multibufferanchor/ownership_fixtures/backend_escape.v.txt",
+        "line": 5,
+        "diagnostic": "build/range600_batch1/multibufferanchor/multibufferanchor_backend_escape.v:5:17: error: function `multibufferanchor.snapshot` must be called from an `unsafe` block",
+        "passed": true
+      },
+      {
+        "fixture": "multibufferanchor/ownership_fixtures/data_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/range600_batch1/multibufferanchor/multibufferanchor_data_move.v:7:12: error: use of moved value: `data`; move occurs because `data` has type `multibufferanchor.Snapshot`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "multibufferanchor/ownership_fixtures/seek_escape.v.txt",
+        "line": 6,
+        "diagnostic": "build/range600_batch1/multibufferanchor/multibufferanchor_seek_escape.v:6:12: error: cannot return a reference to local storage `target`",
+        "passed": true
+      },
+      {
+        "fixture": "multibufferanchor/ownership_fixtures/target_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/range600_batch1/multibufferanchor/multibufferanchor_target_move.v:8:12: error: use of moved value: `target`; move occurs because `target` has type `multibufferanchor.AnchorSeekTarget`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "multibufferanchor/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 9
+  },
+  "fingerprints": {
+    "multibufferanchor/anchor.v": "788cf2624277f307243e238ed42ca95671f061ba68d7930fdb3f154cc8b95e37",
+    "multibufferanchor/behavior_test.v": "e3235b610325b0874a637786c008699263b97b6597df7645691a306d247398d0",
+    "multibufferanchor/cleanup_test.v": "5721e661018e01a60b547ae93d2c8ac8f685b7531c279685ddc77508d5951ee0",
+    "multibufferanchor/excerpt.v": "5b7bb12ddfa6fb57cfedec0707024f8298ab2c5c8f81f3e6441a526dcfeb1f08",
+    "multibufferanchor/ownership_checks/heap_checks.h": "473581e5f77176d23e2bbc84c6ed9c1ace6759c60dc9c483cc62bb1e02f8774e",
+    "multibufferanchor/ownership_checks/native_release.h": "976d1ff44971c69589c6a03ad3e00ede7a6af1ea02519da57402f41e41a4b8c4",
+    "multibufferanchor/ownership_fixtures/backend_escape.v.txt": "b02af077baf87a50f190b4f4a626391e16e7c554ef9ace808fe5a868b5285481",
+    "multibufferanchor/ownership_fixtures/data_move.v.txt": "bb61227f8d4b31c40a52a25f336b6ab0bc4514a4254e2aa79f5067228ad76564",
+    "multibufferanchor/ownership_fixtures/positive.v.txt": "45fc02c81016a5474453340012a8ce764cc08f7482b2654cbb413d5f81114cba",
+    "multibufferanchor/ownership_fixtures/seek_escape.v.txt": "1da4009c224336447e3aca70250bffb8b957e95c3e668cba483477458297409c",
+    "multibufferanchor/ownership_fixtures/target_move.v.txt": "cf919b01e862999a2f97713d9df06a6b4d2dac49a74a6a5aeb7038867940566b",
+    "multibufferanchor/source_comments.v": "43fa01ef51a2f06f9b423ee69cecb9d59d4e6c699f4624890858c2cc29d6fc0a",
+    "multibufferanchor/types.v": "f18ffff32c326e481af84735dcb825c988e9f244234842f165ad9db5ed885db9"
+  }
+}

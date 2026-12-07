@@ -1,0 +1,7 @@
+module main
+import jsonlanguage
+fn release(_ u64) {}
+fn main() {
+ resource := jsonlanguage.native_handle(1,release) // expected: must be called from an `unsafe` block
+ _ := resource
+}

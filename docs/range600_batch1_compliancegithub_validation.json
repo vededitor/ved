@@ -1,0 +1,136 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a941386",
+    "launcher_version": "V 0.5.3 a941386",
+    "revision": "a941386592e1b408545ec158177e374dc485da0e",
+    "upstream_modified": false,
+    "entrypoint": "v3_ownership",
+    "ownership_entrypoint": "v3_ownership",
+    "embedded_revision": "a941386",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "5c8ba3966ebccb6402caf608819677ef11772aff6188201330b9da1441bf10ce",
+    "ownership_executable_sha256": "5c8ba3966ebccb6402caf608819677ef11772aff6188201330b9da1441bf10ce"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_range600_batch1.py": "fb87ccfa7c45df1c4e629848f7e80cbc2968de4449703db6de3065321773942a",
+    "scripts/audit_range600_batch1.py": "166f10892613f450234fad5db6429a9931c305778d8901b9003905bb3d68cd90",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/compliancegithub_translation.json": "9d14f0aaef4b89f0d6daca7605eacc44d2ef76fff7b8aa0ec86bf4eba50d99ac"
+  },
+  "source_audit": {
+    "rank": 625,
+    "module": "compliancegithub",
+    "source_path": "tooling/compliance/src/github.rs",
+    "source_blob": "1eaec11c225f914ca894fb16f064ffbb3783dbad",
+    "production_functions": 53,
+    "production_comment_tokens": 4,
+    "passed": true
+  },
+  "module": {
+    "rank": 625,
+    "module": "compliancegithub",
+    "source_path": "tooling/compliance/src/github.rs",
+    "source_blob": "1eaec11c225f914ca894fb16f064ffbb3783dbad",
+    "production_functions": 53,
+    "production_comment_tokens": 4,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "compliancegithub/behavior_test.v",
+        "behavior_groups": 10,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "compliancegithub/ownership_fixtures/native_admission.v.txt",
+        "line": 4,
+        "diagnostic": "build/range600_batch1/compliancegithub/compliancegithub_native_admission.v:4:11: error: function `compliancegithub.runtime` must be called from an `unsafe` block",
+        "passed": true
+      },
+      {
+        "fixture": "compliancegithub/ownership_fixtures/repo_view_escape.v.txt",
+        "line": 5,
+        "diagnostic": "build/range600_batch1/compliancegithub/compliancegithub_repo_view_escape.v:5:9: error: cannot return a reference to local storage `repo`",
+        "passed": true
+      },
+      {
+        "fixture": "compliancegithub/ownership_fixtures/review_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/range600_batch1/compliancegithub/compliancegithub_review_move.v:6:2: error: use of moved value: `review`; move occurs because `review` has type `compliancegithub.PullRequestReview`, which does not implement `Copy`; value moved into function `compliancegithub.with_body`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "compliancegithub/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 10
+  },
+  "fingerprints": {
+    "compliancegithub/behavior_test.v": "d1f2e26de28159da0675ea95e4c25b884f0ac6852d14f723ef4fd5dc07ca7b90",
+    "compliancegithub/client.v": "d38eef2bea52796a235d1549cb53e894b912ab6acf5c705acafc793a830d6425",
+    "compliancegithub/graphql.v": "9d410c3a980b9c072f31ee684ab542b76c0b7cd0fdacde4d2b330c155f898982",
+    "compliancegithub/jobs.v": "72434546b229bb43f098c1f1484dd1f911c94212c9a06fe07c734fa1eb8b1e50",
+    "compliancegithub/models.v": "b2519ea336f1ed7439f798b381045be5f61f2c85cd4b0facac833132ab6d9c93",
+    "compliancegithub/native.v": "2655588ced0c17d52980f845a18033b51f67e283fa293698455044b474607ada",
+    "compliancegithub/native_placeholder.v": "e9e4b6be18661e58114816209669b2459778d94102f1ab2068f7e369090eabdd",
+    "compliancegithub/ownership_fixtures/native_admission.v.txt": "be928d361d1f4abab9f5255e9fb4f49f4a2838581eddd680920242398bffebe8",
+    "compliancegithub/ownership_fixtures/positive.v.txt": "1a3c4480cc76a04ea5be29cd80d277236bef7b450ff1a0ab1e3c2de166c074b5",
+    "compliancegithub/ownership_fixtures/repo_view_escape.v.txt": "7a41b5f542d6e5b9aaf752511764114b29b91dc997b5250c524afdecd700da86",
+    "compliancegithub/ownership_fixtures/review_move.v.txt": "e173ac8b2f7e2cdfa844c3b7942d871630e92a8139e6b3faa1d802a9098dead7"
+  }
+}

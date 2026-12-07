@@ -1,0 +1,22 @@
+module main
+import multibufferanchor
+fn retained_target() multibufferanchor.AnchorSeekTarget {
+    snapshot := multibufferanchor.snapshot_without_native([multibufferanchor.PathKey{23}], []multibufferanchor.BufferState{}, []multibufferanchor.DiffState{}, []multibufferanchor.Excerpt{}, multibufferanchor.Point{})
+    return multibufferanchor.in_buffer(0, multibufferanchor.TextAnchor{2, 17, .left}).seek_target(&snapshot)
+}
+fn main() {
+    snapshot := multibufferanchor.snapshot_without_native([]multibufferanchor.PathKey{}, []multibufferanchor.BufferState{}, []multibufferanchor.DiffState{}, []multibufferanchor.Excerpt{}, multibufferanchor.Point{})
+    weak := snapshot.downgrade()
+    target := multibufferanchor.min_anchor().seek_target(&snapshot)
+    assert target.kind == .empty && snapshot.strong_count() == 2
+    drop_owned(snapshot)
+    assert target.kind == .empty
+    drop_owned(target)
+    assert weak.upgrade() == none
+    retained := retained_target()
+    assert retained.kind == .missing && retained.path_key().token == 23
+    anchor := multibufferanchor.in_buffer(4, multibufferanchor.TextAnchor{2, 17, .left})
+    copied := anchor
+    id := anchor.buffer_id() or { panic('buffer id') }
+    assert anchor == copied && id == 2
+}

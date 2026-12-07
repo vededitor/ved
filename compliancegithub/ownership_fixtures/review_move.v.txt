@@ -1,0 +1,8 @@
+module main
+import compliancegithub
+fn main() {
+ review := compliancegithub.PullRequestReview{user: compliancegithub.some(compliancegithub.GithubUser{login: 'user'.to_owned()})}
+ updated := compliancegithub.with_body(review, 'new'.to_owned())
+ review.author_login() // expected: use of moved value
+ assert updated.body() != none
+}

@@ -1,0 +1,11 @@
+module main
+import jsonlanguage
+fn main() {
+ mut items := [jsonlanguage.CompletionItem{label:'"dark"'},jsonlanguage.CompletionItem{label:'true'}]
+ jsonlanguage.unquote_filter_texts(mut items)
+ assert items[0].filter_text or { '' } == 'dark'
+ assert items[1].filter_text == none
+ path := '/node/server'
+ binary := jsonlanguage.language_server_binary('/node'.to_owned(),jsonlanguage.server_binary_arguments(&path))
+ assert *binary.args() == ['/node/server','--stdio']
+}

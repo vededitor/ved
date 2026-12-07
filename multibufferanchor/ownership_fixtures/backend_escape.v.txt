@@ -1,0 +1,7 @@
+module main
+import multibufferanchor
+fn main() {
+    api := multibufferanchor.MissingNative{}
+    snapshot := multibufferanchor.snapshot([]multibufferanchor.PathKey{}, []multibufferanchor.BufferState{}, []multibufferanchor.DiffState{}, []multibufferanchor.Excerpt{}, multibufferanchor.Point{}, api) // expected: must be called from an `unsafe` block
+    assert snapshot.path_count() == 0
+}

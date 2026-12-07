@@ -1,0 +1,9 @@
+module main
+import multibufferanchor
+fn consume(target multibufferanchor.AnchorSeekTarget) { assert target.kind == .empty }
+fn main() {
+    snapshot := multibufferanchor.snapshot_without_native([]multibufferanchor.PathKey{}, []multibufferanchor.BufferState{}, []multibufferanchor.DiffState{}, []multibufferanchor.Excerpt{}, multibufferanchor.Point{})
+    target := multibufferanchor.min_anchor().seek_target(&snapshot)
+    consume(target)
+    assert target.kind == .empty // expected: use of moved value: `target`
+}

@@ -1,0 +1,7 @@
+module main
+import jsonlanguage
+fn bad() &[]string {
+ binary := jsonlanguage.language_server_binary('/node'.to_owned(),['--stdio'.to_owned()])
+ return binary.args() // expected: cannot return a reference to local storage
+}
+fn main() { _ := bad() }

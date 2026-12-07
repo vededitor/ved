@@ -1,0 +1,153 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a941386",
+    "launcher_version": "V 0.5.3 a941386",
+    "revision": "a941386592e1b408545ec158177e374dc485da0e",
+    "upstream_modified": false,
+    "entrypoint": "v3_ownership",
+    "ownership_entrypoint": "v3_ownership",
+    "embedded_revision": "a941386",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "5c8ba3966ebccb6402caf608819677ef11772aff6188201330b9da1441bf10ce",
+    "ownership_executable_sha256": "5c8ba3966ebccb6402caf608819677ef11772aff6188201330b9da1441bf10ce"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_range600_batch1.py": "fb87ccfa7c45df1c4e629848f7e80cbc2968de4449703db6de3065321773942a",
+    "scripts/audit_range600_batch1.py": "166f10892613f450234fad5db6429a9931c305778d8901b9003905bb3d68cd90",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/jsonlanguage_translation.json": "be21590ae64f84ee263658392dfe15f4486e811f4d8722ca6b0774060c8032e6"
+  },
+  "source_audit": {
+    "rank": 608,
+    "module": "jsonlanguage",
+    "source_path": "crates/languages/src/json.rs",
+    "source_blob": "28ece19a0f4c54e49a0313ecf7b032ca08619db3",
+    "production_functions": 24,
+    "production_comment_tokens": 5,
+    "passed": true
+  },
+  "module": {
+    "rank": 608,
+    "module": "jsonlanguage",
+    "source_path": "crates/languages/src/json.rs",
+    "source_blob": "28ece19a0f4c54e49a0313ecf7b032ca08619db3",
+    "production_functions": 24,
+    "production_comment_tokens": 5,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "jsonlanguage/behavior_test.v",
+        "behavior_groups": 13,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "jsonlanguage/ownership_fixtures/adapter_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/range600_batch1/jsonlanguage/jsonlanguage_adapter_move.v:6:9: error: use of moved value: `adapter`; move occurs because `adapter` has type `jsonlanguage.JsonLspAdapter`, which does not implement `Copy`; value moved into function `jsonlanguage.JsonLspAdapter.workspace_configuration`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "jsonlanguage/ownership_fixtures/binary_borrow_escape.v.txt",
+        "line": 5,
+        "diagnostic": "build/range600_batch1/jsonlanguage/jsonlanguage_binary_borrow_escape.v:5:9: error: cannot return a reference to local storage `binary`",
+        "passed": true
+      },
+      {
+        "fixture": "jsonlanguage/ownership_fixtures/native_admission.v.txt",
+        "line": 5,
+        "diagnostic": "build/range600_batch1/jsonlanguage/jsonlanguage_native_admission.v:5:14: error: function `jsonlanguage.native_handle` must be called from an `unsafe` block",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "utilcore": {
+        "utilcore/assets.v": "6c06f9648ad33e8190f01574426d1f04b5c3c67d532f74a58b17bda16f9b02d9",
+        "utilcore/assets_test.v": "32e8320e989ec26e38556b59f32f0fb09222997f0df7a0f6785c31dc30cafa01",
+        "utilcore/behavior_test.v": "fdb338b57dd67fc32f2620079a4291c3156712c0a1e1b2ffaf536776c244c70e",
+        "utilcore/cells.v": "139ad4907a53dbddf407fc666ee55ff983e232bfea5f7b17d5098d787229840a",
+        "utilcore/collections.v": "4ad7c5ebbdfd84760ff90e7eeb805eac49b3933584fb209c25515b7a1a63ea73",
+        "utilcore/json.v": "fce5e8021fe4198c434ade32e01bab40a7211dfb7915423f85c805b72200c7a3",
+        "utilcore/ownership_fixtures/text_escape.v.txt": "ef6a4f170d97e11395578a9e09762d04f301f95dafa2a5202f00c3b005fa5ff7",
+        "utilcore/ownership_fixtures/text_move.v.txt": "39f17cd147fb4401e76d5c0b3d44617cf23efb049b31d16c01b697f81cc3e4b2",
+        "utilcore/ownership_fixtures/text_positive.v.txt": "e960f3664be700109aeb7546da6f11e4d3a55a679987bee26d200ed6a9d0e3e9",
+        "utilcore/platform.v": "5d426903e71e38f19f6036ba4a0f6cbb4e5fd57299b4ff8452d8701efff52c39",
+        "utilcore/platform_test.v": "e69fcef3e81aa0be1fb35ec18b4b627ddbcfe5aedadfdbd176d555500e63586d",
+        "utilcore/source_comments.v": "ef3f556756b3fd924cf0d04e25ba2f9791775d8cd355131ceae7d5a8546163e6",
+        "utilcore/text.v": "46e479e67e9baa03c65e596a0a2fd4eaf0c0954619709f04ac9ac339d9b9145d",
+        "utilcore/unicode.v": "df19edbd12fbb9c007aa13684216d11363421f5a8f8be4ac2ab37750976a7ac0"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "jsonlanguage/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 13
+  },
+  "fingerprints": {
+    "jsonlanguage/behavior_test.v": "93e0ce4d0fb53344347420b97d9139aab376784f8eebdf5a79c7a9a0dc0017c9",
+    "jsonlanguage/config.v": "5cbdb08106a70f3b3ac536296e456e630496f60426bd0bc3218184e7158b2e1b",
+    "jsonlanguage/installers.v": "603c68ed58ac970f4bb3533c6174e70f64f303993dc8b1606cf71296e2c53851",
+    "jsonlanguage/ownership_checks/counters.h": "285418a7e35327a51ed8f2fb2a21e6a79669aaa992f313ebd397f9545a66f3a5",
+    "jsonlanguage/ownership_fixtures/adapter_move.v.txt": "2e02988ddc1382662ffd0add2afe246cfd76453c7e796835acdbe993546c6c25",
+    "jsonlanguage/ownership_fixtures/binary_borrow_escape.v.txt": "3e35e7d6032c6f9b103f90a09c886f3b1a8877bcc62d89ce10d2795c873c7f00",
+    "jsonlanguage/ownership_fixtures/native_admission.v.txt": "5d01c2f5dcc9cce2c94d85a4729d148ef2b894e60536c0c2d0d3a8ee2cc1b00c",
+    "jsonlanguage/ownership_fixtures/positive.v.txt": "a6934072795a223c899e51ab0beb36837e00d274194119aef6badc23aae10f91",
+    "jsonlanguage/source_comments.v": "82bd720abf26c75872105b048c4e78abf21a058d8d9cbe12a37a07bc7b5b4151",
+    "jsonlanguage/tasks.v": "5669c2343b3dacab701b22ee0d73bcbc677074675defe8f07af7d93155a57911",
+    "jsonlanguage/types.v": "8e2e59bd0d3fae6d940b496d43f063f9117eded94d692fc93b17797dfaa2d582"
+  }
+}

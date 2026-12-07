@@ -1,0 +1,6 @@
+module main
+import compliancegithub
+fn main() {
+ value := compliancegithub.runtime(compliancegithub.UnavailableNative{}) // expected: must be called from an `unsafe` block
+ drop_owned(value)
+}

@@ -1,0 +1,8 @@
+module main
+import multibufferanchor
+fn escape() &multibufferanchor.PathKey {
+    snapshot := multibufferanchor.snapshot_without_native([multibufferanchor.PathKey{1}], []multibufferanchor.BufferState{}, []multibufferanchor.DiffState{}, []multibufferanchor.Excerpt{}, multibufferanchor.Point{})
+    target := multibufferanchor.in_buffer(0, multibufferanchor.TextAnchor{1, 0, .left}).seek_target(&snapshot)
+    return target.path_key() // expected: cannot return a reference to local storage
+}
+fn main() { assert escape().token == 1 }

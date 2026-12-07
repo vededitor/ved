@@ -1,0 +1,8 @@
+module main
+import multibufferanchor
+fn consume(data multibufferanchor.Snapshot) { assert data.path_count() == 1 }
+fn main() {
+    data := multibufferanchor.snapshot_without_native([multibufferanchor.PathKey{1}], []multibufferanchor.BufferState{}, []multibufferanchor.DiffState{}, []multibufferanchor.Excerpt{}, multibufferanchor.Point{})
+    consume(data)
+    assert data.path_count() == 1 // expected: use of moved value: `data`
+}

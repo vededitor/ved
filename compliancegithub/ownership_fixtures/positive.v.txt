@@ -1,0 +1,13 @@
+module main
+import compliancegithub
+fn main() {
+ repo := compliancegithub.zed_repository()
+ assert *repo.owner() == 'zed-industries'
+ assert *repo.name() == 'zed'
+ review := compliancegithub.PullRequestReview{user: compliancegithub.some(compliancegithub.GithubUser{login: 'user'.to_owned()})}
+ { login := review.author_login() or { panic('missing login') }; assert *login == 'user' }
+ updated := compliancegithub.with_body(review, 'new'.to_owned())
+ assert *(updated.body() or { panic('missing body') }) == 'new'
+ data := compliancegithub.into_data(compliancegithub.GraphQLResponse[string]{data: compliancegithub.some('owned'.to_owned())}) or { panic(err) }
+ assert data == 'owned'
+}
