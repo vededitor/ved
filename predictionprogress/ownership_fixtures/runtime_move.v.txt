@@ -1,0 +1,8 @@
+module main
+import predictionprogress
+fn take(value predictionprogress.Runtime) { drop_owned(value) }
+fn main() {
+ value := unsafe { predictionprogress.runtime(predictionprogress.UnavailableRuntime{}) }
+ take(value)
+ value.clone() // expected: use of moved value
+}

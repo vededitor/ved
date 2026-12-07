@@ -1,0 +1,7 @@
+module main
+import predictionprogress
+fn escaped() &string {
+ text := 'owned progress text'.to_owned()
+ return predictionprogress.truncate_to_visible_width(&text, 5) // expected: cannot return a reference to local storage
+}
+fn main() { println(*escaped()) }

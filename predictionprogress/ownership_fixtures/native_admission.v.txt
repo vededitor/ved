@@ -1,0 +1,6 @@
+module main
+import predictionprogress
+fn main() {
+ value := predictionprogress.runtime(predictionprogress.UnavailableRuntime{}) // expected: must be called from an `unsafe` block
+ drop_owned(value)
+}

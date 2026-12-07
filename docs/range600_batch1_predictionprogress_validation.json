@@ -1,0 +1,137 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a941386",
+    "launcher_version": "V 0.5.3 a941386",
+    "revision": "a941386592e1b408545ec158177e374dc485da0e",
+    "upstream_modified": false,
+    "entrypoint": "v3_ownership",
+    "ownership_entrypoint": "v3_ownership",
+    "embedded_revision": "a941386",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "5c8ba3966ebccb6402caf608819677ef11772aff6188201330b9da1441bf10ce",
+    "ownership_executable_sha256": "5c8ba3966ebccb6402caf608819677ef11772aff6188201330b9da1441bf10ce"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_range600_batch1.py": "fb87ccfa7c45df1c4e629848f7e80cbc2968de4449703db6de3065321773942a",
+    "scripts/audit_range600_batch1.py": "166f10892613f450234fad5db6429a9931c305778d8901b9003905bb3d68cd90",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/predictionprogress_translation.json": "5bad22257c87d365dc762a516d6c3d9d1c15cd70e1e2de7fcfb71f7c5095e3fc"
+  },
+  "source_audit": {
+    "rank": 638,
+    "module": "predictionprogress",
+    "source_path": "crates/edit_prediction_cli/src/progress.rs",
+    "source_blob": "452fd5a425813bb3125c59687a7719ae251896eb",
+    "production_functions": 31,
+    "production_comment_tokens": 11,
+    "passed": true
+  },
+  "module": {
+    "rank": 638,
+    "module": "predictionprogress",
+    "source_path": "crates/edit_prediction_cli/src/progress.rs",
+    "source_blob": "452fd5a425813bb3125c59687a7719ae251896eb",
+    "production_functions": 31,
+    "production_comment_tokens": 11,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "predictionprogress/behavior_test.v",
+        "behavior_groups": 9,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "predictionprogress/ownership_fixtures/borrow_escape.v.txt",
+        "line": 5,
+        "diagnostic": "build/range600_batch1/predictionprogress/predictionprogress_borrow_escape.v:5:9: error: cannot return a reference to local storage `text`",
+        "passed": true
+      },
+      {
+        "fixture": "predictionprogress/ownership_fixtures/native_admission.v.txt",
+        "line": 4,
+        "diagnostic": "build/range600_batch1/predictionprogress/predictionprogress_native_admission.v:4:11: error: function `predictionprogress.runtime` must be called from an `unsafe` block",
+        "passed": true
+      },
+      {
+        "fixture": "predictionprogress/ownership_fixtures/runtime_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/range600_batch1/predictionprogress/predictionprogress_runtime_move.v:7:2: error: use of moved value: `value`; move occurs because `value` has type `predictionprogress.Runtime`, which does not implement `Copy`; value moved into function `take`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "predictionprogress/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 9
+  },
+  "fingerprints": {
+    "predictionprogress/behavior_test.v": "25b013cdbc3fa5cdf8cc0e1b7d8cbce424582798993d42c9da17eaa896e31266",
+    "predictionprogress/formatting.v": "3a3eedafea76a3879a647bd4dbfb3555ec18845d33998d9dc36e1c442b061836",
+    "predictionprogress/native_placeholder.v": "48fc02b061270fca53b17e88b20d42b9770998537e8fe18263ccc2097fbb0e6f",
+    "predictionprogress/ownership_fixtures/borrow_escape.v.txt": "d2b7655616595894904adba81a0f62c8c9e2941cb4add333406f26b462027604",
+    "predictionprogress/ownership_fixtures/native_admission.v.txt": "d61c187db604ab61beacb54b5eb69f9d5d03ab1503b58ed130146df3d4c794be",
+    "predictionprogress/ownership_fixtures/positive.v.txt": "f86ee6c649d40b1583964cad18fab582e7963514d27543b8c969ed0169c55be9",
+    "predictionprogress/ownership_fixtures/runtime_move.v.txt": "7ce967ea8aec8d1b540544b3dd6e1bea25859ddbf7b3db6e8960740ff6efb507",
+    "predictionprogress/progress.v": "8bc8a544364e62a0a7bd7395d56b555dba209bf176a9ad7c43aea9059665b19d",
+    "predictionprogress/rendering.v": "41d2fff3bba61c835e7afd9760f14ede16bdd45a7ce4dafebd1c8abffed0e19a",
+    "predictionprogress/scopes.v": "a57373ad91eb900df63f40963485a5483f19e0965c9eed84afd0b42dce73041d",
+    "predictionprogress/state_cell.v": "0d3530c295182388f7857e02c135803278d9d89cd5e6dc647c1bbb81d1d31776",
+    "predictionprogress/types.v": "c156202d165a9f5c2e10129207d695e0180bbb45d061e6d41433a926c317222e"
+  }
+}

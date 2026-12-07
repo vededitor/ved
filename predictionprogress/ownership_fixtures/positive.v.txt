@@ -1,0 +1,14 @@
+module main
+import predictionprogress
+fn main() {
+ text := 'example'.to_owned()
+ borrowed := predictionprogress.truncate_to_visible_width(&text, 3)
+ assert *borrowed == 'exa'
+ shortened := predictionprogress.truncate_with_ellipsis(&text, 5)
+ assert *shortened.view() == 'exam…'
+ value := unsafe { predictionprogress.runtime(predictionprogress.UnavailableRuntime{}) }
+ second := value.clone()
+ drop_owned(value)
+ drop_owned(second)
+ assert text == 'example'
+}
