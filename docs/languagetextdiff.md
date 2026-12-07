@@ -1,0 +1,9 @@
+# Language text diffs
+
+Complete source-local production translation of `crates/language/src/text_diff.rs`: unified hunk construction and line offsets, byte-range conversion, conditional word-level refinement, touching-range coalescing, character-level borrowed replacements, language word classification and patch error/reversal dispatch. Original production comments and exact function mappings are retained.
+
+The missing `imara_diff` dependency is an explicit `LineDiffAdapter`. The default compilable implementation is a deterministic LCS adapter reused from this repository's existing `unifieddiff` compatibility implementation. It produces valid minimal scripts; Histogram may choose different boundaries where several scripts are equivalent. Integrations requiring exactly Histogram's choices must supply that adapter (`DiffOptions.compute`, `unified_diff_with_context_using`). The missing `diffy` dependency is a typed `PatchEngine`; its parse, reverse and apply operations remain separate so source-local error context and ownership are preserved. Neither dependency is silently reported as a native implementation.
+
+`OffsetUnifiedDiffBuilder['a]` borrows line arrays with an explicit lifetime. Character edits borrow the caller's new text and return views tied to that lifetime. Owned replacement strings use real `arc.Arc[string]`, including shared empty replacements. Language scope handles clone/shared ownership as needed. Internal token arrays own independent slices in V so no implicit dangling string headers escape. The source's maximum refinement settings remain 512 bytes and 8 lines.
+
+Behavior checks cover CRLF and trailing newline tokenization, Unicode character byte offsets, language word additions, hunk offsets and separated context, insertion into an empty document, fine/coarse diff thresholds, word ranges and patch reversal/errors. Ownership fixtures check a retained character borrow and reject a consumed owning options value.

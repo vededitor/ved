@@ -1,0 +1,10 @@
+import gpuitestingexample
+
+fn main() {
+	mut cx := gpuitestingexample.ModelContext{}
+	counter := gpuitestingexample.new_counter(mut cx)
+	focus := counter.focus_handle()
+	counter.increment()
+	assert counter.count() == 1
+	assert focus.id() == 1
+}

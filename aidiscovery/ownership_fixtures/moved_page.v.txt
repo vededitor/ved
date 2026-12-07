@@ -1,0 +1,8 @@
+module main
+import aidiscovery
+fn take(page aidiscovery.DocsPage) { assert page.title.len > 0 }
+fn main() {
+	page := aidiscovery.DocsPage{title: 'Hello'.to_owned()}
+	take(page)
+	println(page.title) // expected: use of moved value
+}

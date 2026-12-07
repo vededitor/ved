@@ -1,0 +1,9 @@
+import themepreview
+
+fn main() {
+	mut cx := themepreview.PreviewContext{}
+	preview := themepreview.new_preview(mut cx)
+	moved := preview
+	println(moved.can_split())
+	println(preview.can_split()) // expected: use of moved value: `preview`
+}

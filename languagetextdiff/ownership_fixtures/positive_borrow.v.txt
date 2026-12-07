@@ -1,0 +1,9 @@
+module main
+import languagetextdiff
+fn main() {
+	old:='a界'.to_owned()
+	new:='aβ'.to_owned()
+	edits:=languagetextdiff.char_diff(&old,&new)
+	assert *edits[0].replacement()=='β'
+	assert old=='a界' && new=='aβ'
+}

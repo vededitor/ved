@@ -1,0 +1,8 @@
+module main
+import zlogfilter
+fn consume(filter zlogfilter.Filter) { assert filter.is_possibly_enabled_level(.info) }
+fn main() {
+	filter := zlogfilter.new_filter()
+	consume(filter)
+	println(filter.is_possibly_enabled_level(.info)) // expected: use of moved value
+}

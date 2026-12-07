@@ -1,0 +1,9 @@
+module main
+import licensedetection
+fn consume(p licensedetection.ParsedPattern) int { return p.parts.len }
+fn main() {
+	text := '-- 0..1\nhello'.to_owned()
+	p := licensedetection.parse_pattern(&text) or { panic(err) }
+	assert consume(p)>0
+	println(p.parts.len) // expected: use of moved value
+}

@@ -1,0 +1,124 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 f0140dc",
+    "launcher_version": "V 0.5.3 f0140dc",
+    "revision": "f0140dc66b0050276277e580f5a06c3cc7e2b730",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "f0140dc",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60",
+    "ownership_executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch9.py": "a6c200756d8920b8e1b928f91a6187933da4986d5d81e6f783876c00662f5614",
+    "scripts/audit_top800_after400_batch9.py": "5b144c80a065b623b752f170ad076ed495547f7311bbbb9580b779ddfc166669",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/licensedetection_translation.json": "a4c397e80da84d2b789dd6c08b14db03569956b9d7581b3e917533b24e0a2bd0"
+  },
+  "source_audit": {
+    "rank": 453,
+    "module": "licensedetection",
+    "source_path": "crates/edit_prediction/src/license_detection.rs",
+    "source_blob": "309b35f68fb830a76787c19a407615318b8ae32b",
+    "production_functions": 12,
+    "production_comment_tokens": 24,
+    "passed": true
+  },
+  "module": {
+    "rank": 453,
+    "module": "licensedetection",
+    "source_path": "crates/edit_prediction/src/license_detection.rs",
+    "source_blob": "309b35f68fb830a76787c19a407615318b8ae32b",
+    "production_functions": 12,
+    "production_comment_tokens": 24,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "licensedetection/license_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "licensedetection/ownership_fixtures/moved_pattern.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch9/licensedetection/licensedetection_moved_pattern.v:8:10: error: use of moved value: `p`; move occurs because `p` has type `licensedetection.ParsedPattern`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "licensedetection/ownership_fixtures/positive_borrow.v.txt",
+        "passed": true
+      }
+    ],
+    "behavior_groups": 5
+  },
+  "fingerprints": {
+    "licensedetection/license.v": "6e171c352e14d885a24f0cf393c5a08ceefaabba2b6e72a3771508b280e909b0",
+    "licensedetection/license_test.v": "964e954f1b1647dc4841fc8906a132aa94b6fbc3994f009c99bb1ae3afc3c8d0",
+    "licensedetection/ownership_fixtures/moved_pattern.v.txt": "2a91bbb6f0ab127ef19385690060b6f8ed286eba26ed5884701e2f1937739409",
+    "licensedetection/ownership_fixtures/positive_borrow.v.txt": "6c4cd6506338ecadfedaac763f9dfbbd71b3f602f8d275751b150984b01cfcfa",
+    "licensedetection/patterns/0bsd-pattern": "482e1db1ffa07e703a39e2990003034d06003855707965caceee1779fd5e71ee",
+    "licensedetection/patterns/apache-2.0-pattern": "00e7433d2fd44cec5566b88609557e103a36e9336f8a8b82bca8e38ced1a1272",
+    "licensedetection/patterns/apache-2.0-reference-pattern": "0c2e5b94134282bd2629ec2fa2ae9268c93ff61980363869db9fb0adf3d10531",
+    "licensedetection/patterns/bsd-pattern": "9e919a2428dc450f7654850dd3c2f0d981dc2597fa01f5045861d12f66dd29f7",
+    "licensedetection/patterns/isc-pattern": "3a857a81af7acc94e53adb226aad70340008152aa87d928809f70e654ffd8011",
+    "licensedetection/patterns/mit-pattern": "dc87d484c56b14c8318e50c220ad927f3be5fc732ea6a2f41fb7eec9df27f194",
+    "licensedetection/patterns/upl-1.0-pattern": "563268f967e1547552f14bbced9db9463ad675fad0c63bee64c27e12a6bfa2d4",
+    "licensedetection/patterns/zlib-pattern": "28541f9c03abff028d38ecf48e29bfe5a3cf4ecb3d72759f6b1e9c28676f6ce0",
+    "licensedetection/source_comments.v": "7ec3f3140082a565646f0300aa835f029ed1acae028521b0ba28e90642a2c366",
+    "licensedetection/unicode.v": "70d930c307184f9060252f16650c24af5cffe516e6462b6ab6083ce9cdcfa844"
+  }
+}

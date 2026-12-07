@@ -1,0 +1,9 @@
+module main
+import languagetextdiff
+import sync.arc
+fn consume(options languagetextdiff.DiffOptions) int { return options.max_word_diff_len }
+fn main() {
+	options:=languagetextdiff.DiffOptions{language_scope:arc.new(languagetextdiff.LanguageScope{word_characters:'-'.to_owned()})}
+	assert consume(options)==512
+	println(options.max_word_diff_len) // expected: use of moved value
+}

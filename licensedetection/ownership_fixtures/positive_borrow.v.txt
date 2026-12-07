@@ -1,0 +1,10 @@
+module main
+import licensedetection
+fn main() {
+	text := '-- 0..1\nhello\n-- 0..1'.to_owned()
+	pattern := licensedetection.parse_pattern(&text) or { panic(err) }
+	subject := 'hello'.to_owned()
+	assert licensedetection.check_pattern(&pattern.parts,&subject)
+	assert subject=='hello'
+	assert text.contains('hello')
+}

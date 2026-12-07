@@ -1,0 +1,10 @@
+import themepreview
+
+fn main() {
+	mut cx := themepreview.PreviewContext{}
+	mut preview := themepreview.new_preview(mut cx)
+	focus := preview.focus_handle()
+	preview.select_page(.typography)
+	assert focus.get().id == 1
+	assert preview.current_page == .typography
+}

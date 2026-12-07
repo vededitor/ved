@@ -1,0 +1,115 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 f0140dc",
+    "launcher_version": "V 0.5.3 f0140dc",
+    "revision": "f0140dc66b0050276277e580f5a06c3cc7e2b730",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "f0140dc",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60",
+    "ownership_executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch9.py": "a6c200756d8920b8e1b928f91a6187933da4986d5d81e6f783876c00662f5614",
+    "scripts/audit_top800_after400_batch9.py": "5b144c80a065b623b752f170ad076ed495547f7311bbbb9580b779ddfc166669",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/zlogfilter_translation.json": "18bce54cb68556be5a9643141d20ad014f761650f8cb01fe0a2af63459e8fbea"
+  },
+  "source_audit": {
+    "rank": 467,
+    "module": "zlogfilter",
+    "source_path": "crates/zlog/src/filter.rs",
+    "source_blob": "397369fe88d24dcd37528a2f6b5d72044893d529",
+    "production_functions": 11,
+    "production_comment_tokens": 25,
+    "passed": true
+  },
+  "module": {
+    "rank": 467,
+    "module": "zlogfilter",
+    "source_path": "crates/zlog/src/filter.rs",
+    "source_blob": "397369fe88d24dcd37528a2f6b5d72044893d529",
+    "production_functions": 11,
+    "production_comment_tokens": 25,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "zlogfilter/filter_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "zlogfilter/ownership_fixtures/moved_filter.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch9/zlogfilter/zlogfilter_moved_filter.v:7:10: error: use of moved value: `filter`; move occurs because `filter` has type `zlogfilter.Filter`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "zlogfilter/ownership_fixtures/positive_shared_filter.v.txt",
+        "passed": true
+      }
+    ],
+    "behavior_groups": 5
+  },
+  "fingerprints": {
+    "zlogfilter/filter.v": "8be2febb23625664f1e5d77a2622a15214c75f5b340e7ecf3e44f29f50d01e2d",
+    "zlogfilter/filter_test.v": "9d5057577079c044d97afafb7a317114d8852663c5fdee117e62edb16b007901",
+    "zlogfilter/ownership_fixtures/moved_filter.v.txt": "c93cd188a6dad2fa83dd2b27105761dfe8f22f8a743335b1ee9de4d5bb3090db",
+    "zlogfilter/ownership_fixtures/positive_shared_filter.v.txt": "0c5d7822055a1c63673262a9a49610718d11cdf9a5d9a73435cb2134f401d159",
+    "zlogfilter/source_comments.v": "7b92cd622147e707ab67642c179954828df8d21a316daf01fa5fa86d2d7df670"
+  }
+}

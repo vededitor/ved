@@ -1,0 +1,217 @@
+{
+  "module": "zlogfilter",
+  "rank": 467,
+  "source_path": "crates/zlog/src/filter.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "397369fe88d24dcd37528a2f6b5d72044893d529",
+  "production_ranges": [
+    [
+      1,
+      408
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "init_env_filter",
+      "rust_owner": "free",
+      "source_line": 49,
+      "file": "zlogfilter/filter.v",
+      "symbols": [
+        "Filter.init_env_filter"
+      ]
+    },
+    {
+      "rust": "is_possibly_enabled_level",
+      "rust_owner": "free",
+      "source_line": 58,
+      "file": "zlogfilter/filter.v",
+      "symbols": [
+        "Filter.is_possibly_enabled_level"
+      ]
+    },
+    {
+      "rust": "is_scope_enabled",
+      "rust_owner": "free",
+      "source_line": 62,
+      "file": "zlogfilter/filter.v",
+      "symbols": [
+        "Filter.is_scope_enabled"
+      ]
+    },
+    {
+      "rust": "refresh_from_settings",
+      "rust_owner": "free",
+      "source_line": 93,
+      "file": "zlogfilter/filter.v",
+      "symbols": [
+        "Filter.refresh_from_settings"
+      ]
+    },
+    {
+      "rust": "level_filter_from_str",
+      "rust_owner": "free",
+      "source_line": 117,
+      "file": "zlogfilter/filter.v",
+      "symbols": [
+        "level_filter_from_str"
+      ]
+    },
+    {
+      "rust": "scope_alloc_from_scope_str",
+      "rust_owner": "free",
+      "source_line": 141,
+      "file": "zlogfilter/filter.v",
+      "symbols": [
+        "scope_alloc_from_scope_str"
+      ]
+    },
+    {
+      "rust": "new_from_settings_and_env",
+      "rust_owner": "free",
+      "source_line": 190,
+      "file": "zlogfilter/filter.v",
+      "symbols": [
+        "new_from_settings_and_env"
+      ]
+    },
+    {
+      "rust": "is_empty",
+      "rust_owner": "free",
+      "source_line": 327,
+      "file": "zlogfilter/filter.v",
+      "symbols": [
+        "ScopeMap.is_empty"
+      ]
+    },
+    {
+      "rust": "is_enabled",
+      "rust_owner": "free",
+      "source_line": 331,
+      "file": "zlogfilter/filter.v",
+      "symbols": [
+        "ScopeMap.is_enabled"
+      ]
+    },
+    {
+      "rust": "search",
+      "rust_owner": "free",
+      "source_line": 340,
+      "file": "zlogfilter/filter.v",
+      "symbols": [
+        "ScopeMap.search"
+      ]
+    },
+    {
+      "rust": "empty",
+      "rust_owner": "free",
+      "source_line": 400,
+      "file": "zlogfilter/filter.v",
+      "symbols": [
+        "empty"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 16,
+      "text": "/// The maximum log level of verbosity that is enabled by default."
+    },
+    {
+      "source_line": 17,
+      "text": "/// All messages more verbose than this level will be discarded"
+    },
+    {
+      "source_line": 18,
+      "text": "/// by default unless specially configured."
+    },
+    {
+      "source_line": 19,
+      "text": "///"
+    },
+    {
+      "source_line": 20,
+      "text": "/// This is used instead of the `log::max_level` as we need to tell the `log`"
+    },
+    {
+      "source_line": 21,
+      "text": "/// crate that the max level is everything, so that we can dynamically enable"
+    },
+    {
+      "source_line": 22,
+      "text": "/// logs that are more verbose than this level without the `log` crate throwing"
+    },
+    {
+      "source_line": 23,
+      "text": "/// them away before we see them"
+    },
+    {
+      "source_line": 26,
+      "text": "/// A cache of the true maximum log level that _could_ be printed. This is based"
+    },
+    {
+      "source_line": 27,
+      "text": "/// on the maximally verbose level that is configured by the user, and is used"
+    },
+    {
+      "source_line": 28,
+      "text": "/// to filter out logs more verbose than any configured level."
+    },
+    {
+      "source_line": 29,
+      "text": "///"
+    },
+    {
+      "source_line": 30,
+      "text": "/// E.g. if `LEVEL_ENABLED_MAX_STATIC `is 'info' but a user has configured some"
+    },
+    {
+      "source_line": 31,
+      "text": "/// scope to print at a `debug` level, then this will be `debug`, and all"
+    },
+    {
+      "source_line": 32,
+      "text": "/// `trace` logs will be discarded."
+    },
+    {
+      "source_line": 33,
+      "text": "/// Therefore, it should always be `>= LEVEL_ENABLED_MAX_STATIC`"
+    },
+    {
+      "source_line": 34,
+      "text": "// PERF: this doesn't need to be an atomic, we don't actually care about race conditions here"
+    },
+    {
+      "source_line": 42,
+      "text": "// usvg and its CSS parser print a lot of warnings on rendering an SVG with"
+    },
+    {
+      "source_line": 43,
+      "text": "// partial errors, which can happen a lot with the SVG preview."
+    },
+    {
+      "source_line": 67,
+      "text": "// TODO: is_always_allowed_level that checks against LEVEL_ENABLED_MIN_CONFIG"
+    },
+    {
+      "source_line": 69,
+      "text": "// [FAST PATH]"
+    },
+    {
+      "source_line": 70,
+      "text": "// if the message is above the maximum enabled log level"
+    },
+    {
+      "source_line": 71,
+      "text": "// (where error < warn < info etc) then disable without checking"
+    },
+    {
+      "source_line": 72,
+      "text": "// scope map"
+    },
+    {
+      "source_line": 82,
+      "text": "// if no scopes are enabled, return false because it's not <= LEVEL_ENABLED_MAX_STATIC"
+    }
+  ],
+  "status": "completed"
+}

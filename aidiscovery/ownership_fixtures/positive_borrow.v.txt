@@ -1,0 +1,12 @@
+module main
+import aidiscovery
+fn main() {
+	s0 := 'See https://zed.dev/docs/guide'
+	s1 := '/docs/nightly/'
+	s2 := 'See https://zed.dev/docs/nightly/guide'
+
+	content := s0.to_owned()
+	result := aidiscovery.rewrite_docs_links(&content, s1)
+	assert result == s2
+	assert content == s0
+}

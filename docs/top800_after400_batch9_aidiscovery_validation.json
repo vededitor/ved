@@ -1,0 +1,116 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 f0140dc",
+    "launcher_version": "V 0.5.3 f0140dc",
+    "revision": "f0140dc66b0050276277e580f5a06c3cc7e2b730",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "f0140dc",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60",
+    "ownership_executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch9.py": "a6c200756d8920b8e1b928f91a6187933da4986d5d81e6f783876c00662f5614",
+    "scripts/audit_top800_after400_batch9.py": "5b144c80a065b623b752f170ad076ed495547f7311bbbb9580b779ddfc166669",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/aidiscovery_translation.json": "b26f693670f4e52681c280ea6a25543c4d14f21532030779afa05dd2d17e70f7"
+  },
+  "source_audit": {
+    "rank": 657,
+    "module": "aidiscovery",
+    "source_path": "crates/docs_preprocessor/src/ai_discovery.rs",
+    "source_blob": "06520fda7406c94f41476467ec97a9470682f11b",
+    "production_functions": 24,
+    "production_comment_tokens": 0,
+    "passed": true
+  },
+  "module": {
+    "rank": 657,
+    "module": "aidiscovery",
+    "source_path": "crates/docs_preprocessor/src/ai_discovery.rs",
+    "source_blob": "06520fda7406c94f41476467ec97a9470682f11b",
+    "production_functions": 24,
+    "production_comment_tokens": 0,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "aidiscovery/discovery_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "aidiscovery/ownership_fixtures/moved_page.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch9/aidiscovery/aidiscovery_moved_page.v:7:10: error: use of moved value: `page.title`; move occurs because `page.title` has type `string`, which does not implement `Copy`; value moved into function `take`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "aidiscovery/ownership_fixtures/positive_borrow.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 4
+  },
+  "fingerprints": {
+    "aidiscovery/discovery.v": "7b139719e46f16bef204dfff765da303ad0f0d220caf895f3fcdd39476d6dcc4",
+    "aidiscovery/discovery_test.v": "e2be7bb07d6d8c6548efa244a63efb971d164f18669491551bb6a9ce5c06a70b",
+    "aidiscovery/ownership_fixtures/moved_page.v.txt": "ea78f0721a8e26d6c0c1e9c4e020fe9f9cca283b74b93909ec1cee2305ad029c",
+    "aidiscovery/ownership_fixtures/positive_borrow.v.txt": "5b2e075fe680a1b9dc1e952677596a931212aeba36b23c1c96b8c4ce112166cc"
+  }
+}

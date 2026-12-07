@@ -1,0 +1,9 @@
+import gpuitestingexample
+
+fn main() {
+	mut cx := gpuitestingexample.ModelContext{}
+	counter := gpuitestingexample.new_counter(mut cx)
+	moved := counter
+	println(moved.count())
+	println(counter.count()) // expected: use of moved value: `counter`
+}

@@ -1,0 +1,13 @@
+module main
+import zlogfilter
+fn consume(filter zlogfilter.Filter) { assert filter.is_possibly_enabled_level(.info) }
+fn main() {
+	filter := zlogfilter.new_filter()
+	consume(filter.clone())
+	settings := {'retained': 'trace'}
+	filter.refresh_from_settings(&settings)
+	name := 'retained'.to_owned()
+	path := zlogfilter.scope_alloc_from_scope_str(&name) or { panic('scope') }
+	assert filter.is_scope_enabled(&path, none, .trace)
+	assert settings['retained'] == 'trace'
+}
