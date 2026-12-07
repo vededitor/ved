@@ -1,0 +1,21 @@
+module main
+import fakedefinitionlsp
+import sync.arc
+fn retained_word() string {
+	content := 'some_word'.to_owned()
+	return fakedefinitionlsp.word_at_position(&content, fakedefinitionlsp.Position{character: 3}) or { panic('missing') }
+}
+fn main() {
+	language := arc.new(fakedefinitionlsp.Language{name: 'retained'.to_owned()})
+	weak := language.downgrade()
+	{
+		index := fakedefinitionlsp.new_index(language)
+		missing := 'file:///missing'
+		assert !index.is_buffer_open(&missing)
+	}
+	assert weak.upgrade() == none
+	content := 'some_word'.to_owned()
+	word := fakedefinitionlsp.word_at_position(&content, fakedefinitionlsp.Position{character: 3}) or { panic('missing') }
+	assert word == content
+	assert retained_word() == content
+}

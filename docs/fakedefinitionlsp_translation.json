@@ -1,0 +1,239 @@
+{
+  "rank": 655,
+  "module": "fakedefinitionlsp",
+  "source_path": "crates/edit_prediction_context/src/fake_definition_lsp.rs",
+  "source_bytes": 19540,
+  "source_lines": 508,
+  "source_blob": "837d08315b6648e06f1b3e315c785be29143d950",
+  "production_lines": 508,
+  "status": "reserved",
+  "translation_map": "docs/fakedefinitionlsp_translation.json",
+  "existing_primary_map": false,
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      508
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "register_fake_definition_server",
+      "rust_owner": "free",
+      "source_line": 12,
+      "file": "fakedefinitionlsp/index.v",
+      "symbols": [
+        "register_fake_definition_server",
+        "FakeDefinitionServer.did_open",
+        "FakeDefinitionServer.did_close",
+        "FakeDefinitionServer.did_change_watched_files",
+        "FakeDefinitionServer.did_change",
+        "FakeDefinitionServer.did_change_workspace_folders",
+        "FakeDefinitionServer.goto_definition",
+        "FakeDefinitionServer.goto_type_definition"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl DefinitionIndex",
+      "source_line": 191,
+      "file": "fakedefinitionlsp/index.v",
+      "symbols": [
+        "new_index"
+      ]
+    },
+    {
+      "rust": "remove_definitions_for_file",
+      "rust_owner": "impl DefinitionIndex",
+      "source_line": 200,
+      "file": "fakedefinitionlsp/index.v",
+      "symbols": [
+        "DefinitionIndex.remove_definitions_for_file"
+      ]
+    },
+    {
+      "rust": "open_buffer",
+      "rust_owner": "impl DefinitionIndex",
+      "source_line": 209,
+      "file": "fakedefinitionlsp/index.v",
+      "symbols": [
+        "DefinitionIndex.open_buffer"
+      ]
+    },
+    {
+      "rust": "mark_buffer_closed",
+      "rust_owner": "impl DefinitionIndex",
+      "source_line": 213,
+      "file": "fakedefinitionlsp/index.v",
+      "symbols": [
+        "DefinitionIndex.mark_buffer_closed"
+      ]
+    },
+    {
+      "rust": "is_buffer_open",
+      "rust_owner": "impl DefinitionIndex",
+      "source_line": 219,
+      "file": "fakedefinitionlsp/index.v",
+      "symbols": [
+        "DefinitionIndex.is_buffer_open"
+      ]
+    },
+    {
+      "rust": "index_file",
+      "rust_owner": "impl DefinitionIndex",
+      "source_line": 226,
+      "file": "fakedefinitionlsp/index.v",
+      "symbols": [
+        "DefinitionIndex.index_file"
+      ]
+    },
+    {
+      "rust": "index_file_inner",
+      "rust_owner": "impl DefinitionIndex",
+      "source_line": 230,
+      "file": "fakedefinitionlsp/index.v",
+      "symbols": [
+        "DefinitionIndex.index_file_inner"
+      ]
+    },
+    {
+      "rust": "get_definitions",
+      "rust_owner": "impl DefinitionIndex",
+      "source_line": 273,
+      "file": "fakedefinitionlsp/index.v",
+      "symbols": [
+        "DefinitionIndex.get_definitions"
+      ]
+    },
+    {
+      "rust": "get_type_definitions",
+      "rust_owner": "impl DefinitionIndex",
+      "source_line": 284,
+      "file": "fakedefinitionlsp/index.v",
+      "symbols": [
+        "DefinitionIndex.get_type_definitions"
+      ]
+    },
+    {
+      "rust": "extract_extra_definition_locations",
+      "rust_owner": "free",
+      "source_line": 315,
+      "file": "fakedefinitionlsp/index.v",
+      "symbols": [
+        "extract_extra_definition_locations"
+      ]
+    },
+    {
+      "rust": "extract_type_annotations",
+      "rust_owner": "free",
+      "source_line": 343,
+      "file": "fakedefinitionlsp/index.v",
+      "symbols": [
+        "extract_type_annotations"
+      ]
+    },
+    {
+      "rust": "extract_base_type_name",
+      "rust_owner": "free",
+      "source_line": 386,
+      "file": "fakedefinitionlsp/index.v",
+      "symbols": [
+        "extract_base_type_name"
+      ]
+    },
+    {
+      "rust": "extract_declarations_from_tree",
+      "rust_owner": "free",
+      "source_line": 433,
+      "file": "fakedefinitionlsp/index.v",
+      "symbols": [
+        "extract_declarations_from_tree"
+      ]
+    },
+    {
+      "rust": "byte_range_to_lsp_range",
+      "rust_owner": "free",
+      "source_line": 467,
+      "file": "fakedefinitionlsp/index.v",
+      "symbols": [
+        "byte_range_to_lsp_range"
+      ]
+    },
+    {
+      "rust": "byte_offset_to_position",
+      "rust_owner": "free",
+      "source_line": 473,
+      "file": "fakedefinitionlsp/index.v",
+      "symbols": [
+        "byte_offset_to_position"
+      ]
+    },
+    {
+      "rust": "word_at_position",
+      "rust_owner": "free",
+      "source_line": 492,
+      "file": "fakedefinitionlsp/index.v",
+      "symbols": [
+        "word_at_position"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 12,
+      "text": "/// Registers a fake language server that implements go-to-definition and"
+    },
+    {
+      "source_line": 13,
+      "text": "/// go-to-type-definition using tree-sitter, making the assumption that all"
+    },
+    {
+      "source_line": 14,
+      "text": "/// names are unique, and all variables' types are explicitly declared."
+    },
+    {
+      "source_line": 302,
+      "text": "// If the identifier itself is an uppercase name (a type), return its own definition."
+    },
+    {
+      "source_line": 303,
+      "text": "// This mirrors real LSP behavior where GotoTypeDefinition on a type name"
+    },
+    {
+      "source_line": 304,
+      "text": "// resolves to that type's definition."
+    },
+    {
+      "source_line": 343,
+      "text": "/// Extracts `identifier_name -> type_name` mappings from field declarations"
+    },
+    {
+      "source_line": 344,
+      "text": "/// and function parameters. For example, `owner: Arc<Person>` produces"
+    },
+    {
+      "source_line": 345,
+      "text": "/// `\"owner\" -> \"Person\"` by unwrapping common generic wrappers."
+    },
+    {
+      "source_line": 361,
+      "text": "// The part before `:` should end with an identifier name."
+    },
+    {
+      "source_line": 371,
+      "text": "// Skip names that start uppercase — they're type names, not variables/fields."
+    },
+    {
+      "source_line": 386,
+      "text": "/// Unwraps common generic wrappers (Arc, Box, Rc, Option, Vec) and trait"
+    },
+    {
+      "source_line": 387,
+      "text": "/// object prefixes (dyn, impl) to find the concrete type name. For example:"
+    },
+    {
+      "source_line": 388,
+      "text": "/// `Arc<Person>` → `\"Person\"`, `Box<dyn Trait>` → `\"Trait\"`."
+    }
+  ]
+}

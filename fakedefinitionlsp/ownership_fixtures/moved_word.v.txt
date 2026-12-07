@@ -1,0 +1,9 @@
+module main
+import fakedefinitionlsp
+fn consume(word string) { assert word.len > 0 }
+fn main() {
+	content := 'owned_word'.to_owned()
+	word := fakedefinitionlsp.word_at_position(&content, fakedefinitionlsp.Position{}) or { panic('missing') }
+	consume(word)
+	consume(word) // expected: use of moved value
+}

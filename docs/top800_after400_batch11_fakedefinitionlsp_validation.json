@@ -1,0 +1,128 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a941386",
+    "launcher_version": "V 0.5.3 a941386",
+    "revision": "a941386592e1b408545ec158177e374dc485da0e",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a941386",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "6d914cde777d1276c20058803aebf81badb8143c2c73c8679fce1ece102e837c",
+    "ownership_executable_sha256": "6d914cde777d1276c20058803aebf81badb8143c2c73c8679fce1ece102e837c"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch11.py": "b4e85768033d65a4d860189f59bcc9fc807c2b66ea6e44db6be40f62eaad9b91",
+    "scripts/audit_top800_after400_batch11.py": "0f8bf55d1de17beaabd4a2e917951ee7530756d749ab1295625c4930d851bdfb",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/fakedefinitionlsp_translation.json": "0d5a89be220a169b67a3ad99c6ece41630572a3f51875a57275a8ee5d47560a7"
+  },
+  "source_audit": {
+    "rank": 655,
+    "module": "fakedefinitionlsp",
+    "source_path": "crates/edit_prediction_context/src/fake_definition_lsp.rs",
+    "source_blob": "837d08315b6648e06f1b3e315c785be29143d950",
+    "production_functions": 17,
+    "production_comment_tokens": 14,
+    "passed": true
+  },
+  "module": {
+    "rank": 655,
+    "module": "fakedefinitionlsp",
+    "source_path": "crates/edit_prediction_context/src/fake_definition_lsp.rs",
+    "source_blob": "837d08315b6648e06f1b3e315c785be29143d950",
+    "production_functions": 17,
+    "production_comment_tokens": 14,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "fakedefinitionlsp/behavior_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "fakedefinitionlsp/ownership_fixtures/moved_index.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch11/fakedefinitionlsp/fakedefinitionlsp_moved_index.v:8:10: error: use of moved value: `index`; move occurs because `index` has type `fakedefinitionlsp.DefinitionIndex`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "fakedefinitionlsp/ownership_fixtures/moved_word.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch11/fakedefinitionlsp/fakedefinitionlsp_moved_word.v:8:10: error: use of moved value: `word`; move occurs because `word` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "fakedefinitionlsp/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "fakedefinitionlsp/behavior_test.v": "66149e3ca2bf7911e142401e37aaab3be76b339db0076326c2dd38dcae32937d",
+    "fakedefinitionlsp/index.v": "2bf2ac492ce3e7d6bd2df0a071dd5fcad8883dccd5c8100256034eccc1903037",
+    "fakedefinitionlsp/ownership_fixtures/moved_index.v.txt": "dba754cabfc96e6de78681bb5802475306411d8413f6ecce57bd0c8a6a45f169",
+    "fakedefinitionlsp/ownership_fixtures/moved_word.v.txt": "11f6efa64e2a34a813558d545be25f481da06778d399047b120b00385debc12c",
+    "fakedefinitionlsp/ownership_fixtures/positive.v.txt": "061b254018ec7cefbd8833d48c3aa83b3ecba7c73cb17dccaccf57e96ab8def2",
+    "fakedefinitionlsp/source_comments.v": "f8f521b91885d0e76d8e099af5b139ab633b6f422bb588fb57c1426b1e065a90"
+  }
+}
