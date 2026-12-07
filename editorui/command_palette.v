@@ -19,6 +19,7 @@ const command_specs = [
 	CommandSpec{ .new_project_file, 'New File in Project', '' },
 	CommandSpec{ .new_project_folder, 'New Folder in Project', '' },
 	CommandSpec{ .rename_project_entry, 'Rename Project Entry', 'F2' },
+	CommandSpec{ .move_project_entry, 'Move Project Entry', '' },
 	CommandSpec{ .save, 'Save File', 'Ctrl+S' },
 	CommandSpec{ .save_as, 'Save As', 'Ctrl+Shift+S' },
 	CommandSpec{ .reload, 'Reload File', 'Ctrl+Shift+R' },

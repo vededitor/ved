@@ -239,6 +239,71 @@ fn check_project_rename(root &string) ! {
 	println('editor integration: project renames preserve open edits, undo and redo, and closed-tab paths')
 }
 
+fn check_project_move(root &string) ! {
+	project := os.join_path(*root, 'move-project')
+	source := os.join_path(project, 'a', 'nested')
+	os.mkdir_all(source)!
+	destination := os.join_path(project, 'z', 'inside')
+	os.mkdir_all(destination)!
+	draft := os.join_path(source, 'draft.txt')
+	closed := os.join_path(source, 'closed.txt')
+	os.write_file(draft, 'draft')!
+	os.write_file(closed, 'closed')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 320)!, 680, 320)!
+	editor.open_path(project.clone())!
+	for _ in 0 .. 3 { send(mut editor, platform.key_right, 0, '') }
+	send(mut editor, platform.key_up, 0, '')
+	editor.open_path(closed.clone())!
+	send(mut editor, `w`, platform.mod_control, '')
+	editor.open_path(draft.clone())!
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, 0, 0, ' unsaved')
+	shortcut := platform.mod_control | platform.mod_shift
+	send(mut editor, `e`, shortcut, '')
+	open_command_palette(mut editor, 'move project entry')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .move_project_entry
+	editor.frame()!
+	send(mut editor, 0, 0, 'a/nested/cycle')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .move_project_entry && editor.status.contains('outside the folder')
+	send(mut editor, platform.key_escape, 0, '')
+	assert os.exists(draft) && editor.document().is_dirty()
+
+	new_draft := os.join_path(destination, 'moved', 'nested', 'draft.txt')
+	alias := os.is_dir(os.join_path(project, 'Z'))
+	relative := if alias { 'Z/inside/moved' } else { 'z/inside/moved' }
+	editor.open_path(new_draft.clone())!
+	send(mut editor, `e`, shortcut, '')
+	open_command_palette(mut editor, 'move project entry')
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, 0, 0, relative.clone())
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .move_project_entry && editor.status.contains('An open tab')
+	assert os.exists(draft) && !os.exists(new_draft)
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, `w`, platform.mod_control, '')
+	send(mut editor, `e`, shortcut, '')
+
+	send(mut editor, platform.key_f10, platform.mod_shift, '')
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .move_project_entry
+	send(mut editor, 0, 0, relative)
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(new_draft)
+	assert !os.exists(draft) && editor.document().text() == 'draft unsaved'
+	assert editor.document().is_dirty()
+	for _ in 0 .. 3 { send(mut editor, platform.key_down, 0, '') }
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().path == os.real_path(new_draft) && editor.document().is_dirty()
+	send(mut editor, `s`, platform.mod_control, '')
+	assert os.read_file(new_draft)! == 'draft unsaved'
+	send(mut editor, `t`, shortcut, '')
+	assert editor.document().path == os.real_path(os.join_path(destination, 'moved', 'nested', 'closed.txt'))
+	println('editor integration: moves follow the project destination, retain open and closed tabs, and preserve expanded branches')
+}
+
 fn check_project_menu(root &string) ! {
 	project := os.join_path(*root, 'menu-project')
 	os.mkdir_all(os.join_path(project, 'a'))!
@@ -265,7 +330,7 @@ fn check_project_menu(root &string) ! {
 	project_click(mut editor, 330, 130)
 	assert editor.prompt == .none && editor.document().text() == 'unsaved'
 	editor.handle_event(&file_click)!
-	send(mut editor, platform.key_end, 0, '')
+	for _ in 0 .. 2 { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .rename_project_entry
 	send(mut editor, 0, 0, 'renamed.txt')

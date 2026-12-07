@@ -218,6 +218,12 @@ current folder. An existing entry cannot be replaced. Open tabs follow the renam
 paths and keep their unsaved edits and undo history. Recently closed tabs also
 follow the new paths.
 
+Choose **Move** from the sidebar menu or run **Move Project Entry** to move a
+file or folder. Enter the destination path relative to the project root,
+including the file or folder name. The destination parent must exist on the
+same filesystem. The move protects existing entries and preserves open tabs,
+recently closed tabs, and expanded folders in the sidebar.
+
 Ctrl+P opens **Find File**. Type part of a filename or a relative path, then
 use the arrow keys and Enter to open a result. You can also click a result.
 The picker uses Zed's translated fuzzy matcher and shows the 50 best matches
@@ -468,6 +474,11 @@ The project context menu passed application tests, live AppKit and Linux arm64
 X11 pointer and keyboard checks, and the X11 rename clipboard test. Ownership
 checks and ASan/UBSan passed with unmodified upstream **V 0.5.3 bfe80c4** at
 source revision `bfe80c4a08c835b3c7cc09a741cc26126705b636`.
+
+Project file and folder moves passed document and application tests on macOS
+and Linux arm64, including a live X11 move from the sidebar menu. The macOS
+AppKit suite, ownership checks, and ASan/UBSan passed with unmodified upstream
+**V 0.5.3 54151f5** at source revision `54151f5004b8463e7a5338fd74db1d400c7a0c57`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

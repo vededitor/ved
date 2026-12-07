@@ -15,6 +15,7 @@ const project_menu_items = [
 	ProjectMenuItem{ .new_project_file, 'New File…' },
 	ProjectMenuItem{ .new_project_folder, 'New Folder…' },
 	ProjectMenuItem{ .rename_project_entry, 'Rename…' },
+	ProjectMenuItem{ .move_project_entry, 'Move…' },
 ]
 
 struct ProjectMenu implements Copy {
@@ -48,7 +49,7 @@ fn (mut editor Editor) open_project_menu_from_keyboard() {
 }
 
 fn (editor &Editor) project_menu_count() int {
-	return if editor.project_menu.on_entry { project_menu_items.len } else { project_menu_items.len - 1 }
+	return if editor.project_menu.on_entry { project_menu_items.len } else { 2 }
 }
 
 fn (editor &Editor) project_menu_bounds() editorplatform.Rect {

@@ -1,52 +1,61 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module editorui
 
-fn (mut editor Editor) begin_project_rename() {
+fn (mut editor Editor) begin_project_move(relocate bool) {
 	index := editor.project.selected
 	if !editor.project.focused || index >= editor.project.tree.entries.len {
 		editor.report('Select a file or folder in the project sidebar first.')
 		return
 	}
 	editor.status = ''
-	editor.begin_prompt(.rename_project_entry, editor.project.tree.entries[index].name.clone())
+	if relocate {
+		path := editor.project.tree.relative_entry_path(index) or { return }
+		editor.begin_prompt(.move_project_entry, path)
+	} else {
+		editor.begin_prompt(.rename_project_entry, editor.project.tree.entries[index].name.clone())
+	}
 }
 
-fn (mut editor Editor) rename_project_entry(name &string) {
+fn (mut editor Editor) move_project_entry(text &string, relocate bool) ! {
 	index := editor.project.selected
-	rename := editor.project.tree.entry_rename(index, name) or {
-		editor.report(err.msg())
-		return
+	move := if relocate {
+		editor.project.tree.entry_move(index, text)!
+	} else {
+		editor.project.tree.entry_rename(index, text)!
 	}
-	defer { drop_owned(rename) }
-	if rename.source == rename.destination.path {
+	defer { drop_owned(move) }
+	if move.source.path == move.destination.path {
 		editor.dismiss_prompt()
+		editor.status = ''
 		editor.needs_redraw = true
 		return
 	}
-	for row in 0 .. editor.tabs.len {
-		if rename.destination_contains(&editor.tabs[row].document.path) {
-			editor.report('An open tab already uses the rename destination.')
-			return
+	mut destination := move.destination_path()
+	defer { drop_owned(destination) }
+	if destination != move.source.path {
+		for row in 0 .. editor.tabs.len {
+			if move.destination_contains(&editor.tabs[row].document.path, &destination) {
+				return error('An open tab already uses the destination.')
+			}
 		}
 	}
-	rename.apply() or {
-		editor.report(err.msg())
-		return
+	move.apply()!
+	if selected := editor.project.tree.reveal_moved_entry(index, &move) {
+		editor.project.selected = selected
+		// Use the directory listing's spelling for subsequent project actions.
+		destination = editor.project.tree.entries[selected].path.clone()
 	}
 	for row in 0 .. editor.tabs.len {
-		if path := rename.retarget(&editor.tabs[row].document.path) {
+		if path := move.retarget(&editor.tabs[row].document.path, &destination) {
 			editor.tabs[row].document.path = path
 		}
 	}
 	for row in 0 .. editor.closed_tabs.len {
-		if path := rename.retarget(&editor.closed_tabs[row].path) {
+		if path := move.retarget(&editor.closed_tabs[row].path, &destination) {
 			editor.closed_tabs[row].path = path
 		}
 	}
 	editor.dismiss_prompt()
-	if selected := editor.project.tree.reveal_renamed_entry(index, &rename) {
-		editor.project.selected = selected
-	}
 	editor.reveal_project_selection()
-	editor.report('Renamed to ' + rename.destination.path)
+	editor.report(if relocate { 'Moved to ' + destination } else { 'Renamed to ' + destination })
 }

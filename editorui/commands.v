@@ -10,6 +10,7 @@ enum EditorCommand {
 	new_project_file
 	new_project_folder
 	rename_project_entry
+	move_project_entry
 	save
 	save_as
 	reload
@@ -93,8 +94,8 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			editor.begin_project_create(command == .new_project_folder, true)
 			return
 		}
-		.rename_project_entry {
-			editor.begin_project_rename()
+		.rename_project_entry, .move_project_entry {
+			editor.begin_project_move(command == .move_project_entry)
 			return
 		}
 		.save { editor.save_document() }

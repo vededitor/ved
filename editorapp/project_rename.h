@@ -13,7 +13,7 @@
 #include <unistd.h>
 #endif
 
-static int zed_v_rename_project_entry(int parent, const char *name, const char *new_name, int folder) {
+static int zed_v_rename_project_entry(int parent, const char *name, int new_parent, const char *new_name, int folder) {
     struct stat entry;
     if (fstatat(parent, name, &entry, AT_SYMLINK_NOFOLLOW) != 0) return -1;
     if (folder ? !S_ISDIR(entry.st_mode) : !(S_ISREG(entry.st_mode) || S_ISLNK(entry.st_mode))) {
@@ -21,9 +21,9 @@ static int zed_v_rename_project_entry(int parent, const char *name, const char *
         return -1;
     }
 #ifdef __APPLE__
-    return renameatx_np(parent, name, parent, new_name, RENAME_EXCL);
+    return renameatx_np(parent, name, new_parent, new_name, RENAME_EXCL);
 #else
-    return (int)syscall(SYS_renameat2, parent, name, parent, new_name, RENAME_NOREPLACE);
+    return (int)syscall(SYS_renameat2, parent, name, new_parent, new_name, RENAME_NOREPLACE);
 #endif
 }
 #endif

@@ -95,6 +95,12 @@ sleep 0.15
 xdotool key --clearmodifiers Return
 wait_for_tab zz-renamed.txt
 [[ -f "$project_directory/src/zz-renamed.txt" && ! -e "$project_directory/src/zz-created.txt" ]]
+xdotool mousemove --window "$window_id" 38 146 click 3
+xdotool key --clearmodifiers End Return
+xdotool type --clearmodifiers --delay 15 'moved.txt'
+xdotool key --clearmodifiers Return
+wait_for_tab moved.txt
+[[ -f "$project_directory/moved.txt" && ! -e "$project_directory/src/zz-renamed.txt" ]]
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+p
@@ -302,4 +308,4 @@ done
 if kill -0 "$editor_pid" 2>/dev/null; then printf 'Editor failed to close.\n' >&2; exit 1; fi
 wait "$editor_pid"
 editor_pid=""
-printf 'X11 application: project browsing, refresh, context menu, file creation and rename, search, tabs, navigation, line editing, clipboard, save, undo, resize and close passed\n'
+printf 'X11 application: project browsing, refresh, context menu, file creation, rename and move, search, tabs, navigation, line editing, clipboard, save, undo, resize and close passed\n'

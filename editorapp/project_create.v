@@ -38,22 +38,29 @@ fn valid_project_component(name &string) bool {
 }
 
 $if linux || macos {
+	const project_directory_flags = C.O_RDONLY | C.O_DIRECTORY | C.O_NOFOLLOW | C.O_CLOEXEC
+
+	fn (target &ProjectEntryTarget) open_project_root() !FileDescriptor {
+		fd := C.open(&char(target.root.str), project_directory_flags, 0)
+		if fd < 0 { return error('Cannot open project folder: ${os.error_posix()}') }
+		return FileDescriptor{ fd: fd }
+	}
+
 	// Work relative to directory descriptors so a symlink in the selected
 	// path cannot redirect a project edit.
-	fn (target &ProjectEntryTarget) open_parent() !FileDescriptor {
-		flags := C.O_RDONLY | C.O_DIRECTORY | C.O_NOFOLLOW | C.O_CLOEXEC
-		root_fd := C.open(&char(target.root.str), flags, 0)
-		if root_fd < 0 { return error('Cannot open project folder: ${os.error_posix()}') }
-		mut parent := FileDescriptor{ fd: root_fd }
+	fn (target &ProjectEntryTarget) open_parent(root &FileDescriptor) !FileDescriptor {
+		fd := C.openat(root.fd, c'.', project_directory_flags, 0)
+		if fd < 0 { return error('Cannot open project folder: ${os.error_posix()}') }
+		mut parent := FileDescriptor{ fd: fd }
 		for index in 0 .. target.parts.len - 1 {
 			part := &target.parts[index]
-			fd := C.openat(parent.fd, &char(part.str), flags, 0)
-			if fd < 0 {
+			child_fd := C.openat(parent.fd, &char(part.str), project_directory_flags, 0)
+			if child_fd < 0 {
 				cause := os.error_posix()
 				drop_owned(parent)
 				return error('Cannot open project folder ${*part}: ${cause}')
 			}
-			parent = FileDescriptor{ fd: fd }
+			parent = FileDescriptor{ fd: child_fd }
 		}
 		return parent
 	}
@@ -62,7 +69,9 @@ $if linux || macos {
 pub fn (target &ProjectEntryTarget) create(folder bool) ! {
 	if target.parts.len == 0 { return error('A project entry path is required.') }
 	$if linux || macos {
-		parent := target.open_parent()!
+		root := target.open_project_root()!
+		defer { drop_owned(root) }
+		parent := target.open_parent(&root)!
 		defer { drop_owned(parent) }
 		name := &target.parts[target.parts.len - 1]
 		if folder {

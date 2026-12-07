@@ -126,7 +126,7 @@ fn test_project_rename_checks_names_and_preserves_expanded_branches() {
 	updated := 'renamed'
 	rename := tree.entry_rename(0, &updated) or { panic(err) }
 	rename.apply() or { panic(err) }
-	row := tree.reveal_renamed_entry(0, &rename) or { panic('Renamed folder missing from tree') }
+	row := tree.reveal_moved_entry(0, &rename) or { panic('Renamed folder missing from tree') }
 	assert row == 1 && tree.entries.map(it.name) == ['peer', 'renamed', 'nested', 'file.txt']
 	assert tree.entries[1].expanded && tree.entries[2].expanded
 	assert !os.exists(original)
@@ -147,6 +147,46 @@ fn test_project_rename_checks_names_and_preserves_expanded_branches() {
 	rejected = false
 	stale_folder.apply() or { rejected = true }
 	assert rejected && os.is_link(rename.destination.path)
+}
+
+fn test_project_move_stays_inside_project_and_never_replaces_entries() {
+	root := document_test_directory()
+	defer { os.rmdir_all(root) or {} }
+	os.mkdir_all(os.join_path(root, 'source', 'child')) or { panic(err) }
+	os.mkdir(os.join_path(root, 'target')) or { panic(err) }
+	os.symlink(os.join_path(root, 'target'), os.join_path(root, 'link')) or { panic(err) }
+	original := os.join_path(root, 'source', 'child', 'item')
+	other := os.join_path(root, 'target', 'item')
+	os.write_file(original, 'original') or { panic(err) }
+	os.write_file(other, 'existing') or { panic(err) }
+	mut tree := open_project_tree(root.clone()) or { panic(err) }
+	for relative in ['source/child/new', '../outside', '/absolute'] {
+		mut rejected := false
+		tree.entry_move(0, &relative) or { rejected = true }
+		assert rejected
+	}
+	tree.toggle(0) or { panic(err) }
+	tree.toggle(1) or { panic(err) }
+	for relative in ['target/item', 'link/new', 'missing/new'] {
+		move := tree.entry_move(2, &relative) or { panic(err) }
+		defer { drop_owned(move) }
+		mut rejected := false
+		move.apply() or { rejected = true }
+		assert rejected
+		assert os.read_file(original) or { panic(err) } == 'original'
+		assert os.read_file(other) or { panic(err) } == 'existing'
+	}
+	assert !os.exists(os.join_path(root, 'target', 'new'))
+	updated := 'target/moved'
+	move := tree.entry_move(0, &updated) or { panic(err) }
+	defer { drop_owned(move) }
+	move.apply() or { panic(err) }
+	row := tree.reveal_moved_entry(0, &move) or { panic('Moved branch missing from tree') }
+	assert row == 1 && tree.entries.map(it.name) == ['target', 'moved', 'child', 'item', 'item']
+	assert tree.entries[1].expanded && tree.entries[2].expanded
+	assert !os.exists(original)
+	assert os.read_file(tree.entries[3].path) or { panic(err) } == 'original'
+	assert os.read_file(other) or { panic(err) } == 'existing'
 }
 
 fn test_project_text_skips_binary_invalid_and_oversized_files() {

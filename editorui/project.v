@@ -189,7 +189,7 @@ fn (mut editor Editor) toggle_project_folder(index int) {
 fn (mut editor Editor) project_key(key u64) {
 	match key {
 		editorplatform.key_escape { editor.focus_document() }
-		editorplatform.key_f2 { editor.begin_project_rename() }
+		editorplatform.key_f2 { editor.begin_project_move(false) }
 		editorplatform.key_f5 { editor.refresh_project() }
 		editorplatform.key_enter { editor.activate_project_entry() }
 		editorplatform.key_up { editor.project.selected-- }

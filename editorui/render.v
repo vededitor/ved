@@ -189,6 +189,7 @@ fn (mut editor Editor) draw_prompt() ! {
 		.new_project_file { 'New File in Project' }
 		.new_project_folder { 'New Folder in Project' }
 		.rename_project_entry { 'Rename Project Entry' }
+		.move_project_entry { 'Move Project Entry' }
 		.save_as { 'Save as' }
 		.find { 'Find text' }
 		.go_to_line { 'Go to Line' }
@@ -232,6 +233,8 @@ fn (mut editor Editor) draw_prompt() ! {
 		'Project-relative path     Enter  Create     Esc  Cancel'
 	} else if editor.prompt == .rename_project_entry {
 		'New name     Enter  Rename     Esc  Cancel'
+	} else if editor.prompt == .move_project_entry {
+		'Project-relative destination     Enter  Move     Esc  Cancel'
 	} else {
 		'Enter  Confirm     Esc  Cancel     ${modifier}+V  Paste'
 	}
