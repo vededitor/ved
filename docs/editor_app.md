@@ -56,6 +56,8 @@ the physical Ctrl key on both platforms.
 | Replace next / all | Enter / Ctrl+Enter in the replacement field |
 | Move or extend a selection | Arrows, Home/End, Page Up/Down; hold Shift to extend |
 | Start / end of document | Ctrl+Home / Ctrl+End |
+| New line with the current indentation | Enter |
+| Indent selected lines / outdent current or selected lines | Tab / Shift+Tab |
 | Mouse selection | Click, drag, or Shift+click |
 | Scroll / font size | Wheel or horizontal wheel / Ctrl+plus or Ctrl+minus |
 | Quit | Ctrl+Q or the window close button |
@@ -74,6 +76,16 @@ and replace-all. Cursor and deletion commands use native grapheme boundaries
 for combining sequences and ZWJ emoji. Byte offsets refer to the UTF-8 buffer.
 Vertical movement and mouse hit testing use the same shaped text geometry as
 drawing.
+
+Enter copies the leading whitespace before the cursor or selection.
+A plain Tab at the cursor inserts a tab character. With a selection, Tab
+indents its lines and Shift+Tab removes one level. A selection ending at the
+start of a line excludes that line from the edit. Block edits preserve the
+selection direction and undo or redo as a single change.
+
+A level is one tab on tab-indented lines or four spaces on space-indented lines.
+An unindented line follows the first indented nonblank line in the document and
+defaults to a tab in a document with no indentation.
 
 Files ending in `.v`, `.vsh`, `.rs`, or `.json` get lexical highlighting for
 keywords, strings, numbers, and comments where the language allows them.
@@ -174,9 +186,9 @@ V_COMPILER="$PWD/build/toolchain/v/v" bash scripts/test_editor_app_asan.sh
 This compiles and runs document regressions, dispatches edits through the actual
 application event route, verifies save/reopen bytes, undo/redo, Find/Replace,
 Unicode grapheme deletion, overwrite and dirty-close decisions, recoverable
-input errors, project navigation, fuzzy file search, mouse selection, and
-actual raster output. The platform probe checks text geometry, hit testing,
-clipping, resize, and native-resource release.
+input errors, project navigation, fuzzy file search, block indentation, mouse
+selection, and actual raster output. The platform probe checks text geometry,
+hit testing, clipping, resize, and native-resource release.
 `build/editor-integration.png` records the rendered application.
 
 The suite first verifies a positive ownership control and two strict compile-only
@@ -207,6 +219,14 @@ Use `--render` to generate a PNG headlessly.
 ```sh
 ./build/zed-editor --render build/editor.png path/to/file.txt
 ```
+
+Indentation passed the macOS AppKit and ASan/UBSan suites with **V 0.5.3 120b43f**
+at source revision `120b43f157da5579202763e6b799a4b7e33d268b`. The same compiler
+exported ownership-checked C for Linux arm64. Ubuntu Clang linked the editor
+and integration binaries, which passed the live X11 and integration checks.
+The Linux C exporter reported a moved-value diagnostic for named owners in the
+initial test fixture. The fixture now passes newly created owners directly to
+the editor constructor.
 
 The file picker passed live macOS AppKit input and ASan/UBSan integration tests
 with **V 0.5.3 1197fc0** at source revision

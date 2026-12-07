@@ -3,6 +3,19 @@ module editorapp
 
 import textbuffer as tb
 
+// Apply an ordered batch of validated, nonempty edits with one history entry
+// for both the text and the resulting selection.
+fn (mut d Document) apply_edits(edits []tb.TextEdit, selection SelectionState) {
+	before := SelectionState{ cursor: d.cursor, anchor: d.anchor }
+	d.buffer.start_transaction()
+	d.buffer.edit(edits)
+	d.cursor = selection.cursor
+	d.anchor = selection.anchor
+	completed := d.buffer.end_transaction() or { panic('Edited transaction was not recorded.') }
+	d.record_selection(completed.id, before)
+	d.refresh_index()
+}
+
 // Adapter for the selection-history part of Editor::{start_transaction_at,
 // end_transaction_at, undo, redo} in crates/editor/src/editor.rs, pinned at
 // 1ee5d079e0c70319134f3579db345be210b808bb. The translated textbuffer performs

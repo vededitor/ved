@@ -101,9 +101,7 @@ fn (mut d Document) refresh_index() {
 }
 
 // Like Editor::insert in crates/editor/src/input.rs, insertion replaces the
-// selected range. Language-specific autoindent, linked edits and snippets stay
-// in their existing translated modules; a plain-text host does not invent
-// successful completions for those optional services.
+// selected range.
 pub fn (mut d Document) insert(text string) ! {
 	range := d.selection_range()
 	d.replace_range(range.start, range.end, text)!
@@ -122,14 +120,9 @@ pub fn (mut d Document) replace_range(start int, end int, text string) ! {
 		d.anchor = d.cursor
 		return
 	}
-	before := SelectionState{ cursor: d.cursor, anchor: d.anchor }
-	d.buffer.start_transaction()
-	d.buffer.edit([tb.TextEdit{ range: tb.Range[int]{ start: start, end: end }, text: normalized.clone() }])
-	d.cursor = start + normalized.len
-	d.anchor = d.cursor
-	completed := d.buffer.end_transaction() or { panic('Edited transaction was not recorded.') }
-	d.record_selection(completed.id, before)
-	d.refresh_index()
+	cursor := start + normalized.len
+	d.apply_edits([tb.TextEdit{ range: tb.Range[int]{ start: start, end: end }, text: normalized }],
+		SelectionState{ cursor: cursor, anchor: cursor })
 }
 
 pub fn (mut d Document) backspace() ! {
@@ -147,7 +140,3 @@ pub fn (mut d Document) delete_forward() ! {
 	end := if range.start == range.end { d.next_cursor_boundary(range.end) } else { range.end }
 	d.replace_range(range.start, end, ''.to_owned())!
 }
-
-pub fn (mut d Document) insert_newline() ! { d.insert('\n'.to_owned())! }
-
-pub fn (mut d Document) insert_tab() ! { d.insert('\t'.to_owned())! }

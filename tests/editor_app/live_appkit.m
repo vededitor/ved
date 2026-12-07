@@ -2,14 +2,17 @@
 #import <AppKit/AppKit.h>
 #include "live_appkit.h"
 
-int zp_test_post_key(const char *characters, unsigned int virtual_key, int command) {
+int zp_test_post_key(const char *characters, unsigned int virtual_key, int flags) {
     @autoreleasepool {
         NSWindow *window = NSApp.windows.firstObject;
         if (!window) return 0;
         NSString *keys = [NSString stringWithUTF8String:characters];
+        NSEventModifierFlags modifiers = 0;
+        if (flags & 1) modifiers |= NSEventModifierFlagCommand;
+        if (flags & 2) modifiers |= NSEventModifierFlagShift;
         NSEvent *event = [NSEvent keyEventWithType:NSEventTypeKeyDown
                          location:NSZeroPoint
-                         modifierFlags:command ? NSEventModifierFlagCommand : 0
+                         modifierFlags:modifiers
                          timestamp:NSProcessInfo.processInfo.systemUptime
                          windowNumber:window.windowNumber
                          context:nil

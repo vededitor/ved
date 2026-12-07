@@ -65,6 +65,74 @@ fn test_edit_history_restores_selections_and_groups_typing() {
 	assert document.cursor == 12
 }
 
+fn test_enter_keeps_indentation_and_line_endings() {
+	mut document := new_document(' \t  café\r\nnext') or { panic(err) }
+	document.set_cursor(document.line_end(0), false)
+	document.insert_newline() or { panic(err) }
+	assert document.buffer.snapshot_value.text_with_line_endings() == ' \t  café\r\n \t  \r\nnext'
+	assert document.cursor == document.line_end(1)
+	assert document.undo()
+	assert document.text() == ' \t  café\nnext'
+	assert document.cursor == document.line_end(0)
+
+	document.set_cursor(2, false)
+	document.insert_newline() or { panic(err) }
+	assert document.text() == ' \t\n \t  café\nnext'
+	assert document.cursor == document.line_start(1) + 2
+}
+
+fn test_block_indentation_preserves_a_reversed_selection_and_undo_history() {
+	original := '  café\n\t🙂\nlast\n'
+	indented := '      café\n\t\t🙂\nlast\n'
+	mut document := new_document(original.clone()) or { panic(err) }
+	document.select_range(document.line_start(2), 2)
+	document.insert_tab() or { panic(err) }
+	assert document.text() == indented
+	assert document.cursor == 6
+	assert document.anchor == document.line_start(2)
+	document.outdent() or { panic(err) }
+	assert document.text() == original
+	assert document.cursor == 2
+	assert document.anchor == document.line_start(2)
+
+	assert document.undo()
+	assert document.text() == indented
+	assert document.cursor == 6
+	assert document.anchor == document.line_start(2)
+	assert document.undo()
+	assert document.text() == original
+	assert document.cursor == 2
+	assert document.anchor == document.line_start(2)
+	assert document.redo()
+	assert document.redo()
+	assert document.text() == original
+	assert document.cursor == 2 && document.anchor == document.line_start(2)
+}
+
+fn test_indentation_level_follows_existing_prefixes() {
+	mut document := new_document('head\n  child\n \t  mixed\nlast') or { panic(err) }
+	document.select_range(0, document.line_start(2))
+	document.insert_tab() or { panic(err) }
+	assert document.text() == '    head\n      child\n \t  mixed\nlast'
+	document.outdent() or { panic(err) }
+	assert document.text() == 'head\n  child\n \t  mixed\nlast'
+	document.set_cursor(document.line_start(2) + 1, false)
+	document.outdent() or { panic(err) }
+	assert document.text() == 'head\n  child\n  mixed\nlast'
+	assert document.cursor == document.line_start(2)
+
+	document.set_cursor(document.line_start(3), false)
+	document.outdent() or { panic(err) }
+	assert document.undo()
+	assert document.text() == 'head\n  child\n \t  mixed\nlast'
+	document.read_only = true
+	document.select_all()
+	mut rejected := false
+	document.insert_tab() or { rejected = true }
+	assert rejected
+	assert document.text() == 'head\n  child\n \t  mixed\nlast'
+}
+
 fn test_invalid_input_and_noop_edits_leave_history_unchanged() {
 	mut document := new_document('é') or { panic(err) }
 	document.replace_range(1, 2, 'x') or {

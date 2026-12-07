@@ -31,6 +31,7 @@ fn start() ! {
 				'Ctrl+Z undo, Ctrl+Shift+Z redo, Ctrl+A select all, Ctrl+C/X/V clipboard,\n' +
 				'Ctrl+F find, Ctrl+G next match, Ctrl+Shift+G previous, Ctrl+H replace,\n' +
 				'Ctrl+W close tab, Ctrl+Q quit. Ctrl-Tab and Ctrl-Shift-Tab switch tabs.\n' +
+				'Enter keeps indentation. Tab indents selected lines. Shift+Tab outdents.\n' +
 				'Prompt fields accept a path or text; Enter confirms, Esc cancels.'
 			println(help.replace('Ctrl+', editorplatform.shortcut_modifier() + '+'))
 			return

@@ -133,7 +133,11 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 			editor.tabs[active].preferred_x = -1
 		}
 		editorplatform.key_tab {
-			editor.tabs[active].document.insert_tab() or { editor.report(err.msg()) }
+			if shift {
+				editor.tabs[active].document.outdent() or { editor.report(err.msg()) }
+			} else {
+				editor.tabs[active].document.insert_tab() or { editor.report(err.msg()) }
+			}
 			editor.tabs[active].preferred_x = -1
 		}
 		editorplatform.key_escape {

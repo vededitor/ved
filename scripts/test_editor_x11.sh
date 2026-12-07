@@ -74,6 +74,12 @@ xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+Tab
 wait_for_tab roundtrip.txt
+xdotool key --clearmodifiers ctrl+a Tab ctrl+a ctrl+c
+clipboard="$(timeout 5s xclip -selection clipboard -out)"
+[[ "$clipboard" == $'\toriginal' ]]
+xdotool key --clearmodifiers shift+Tab ctrl+a ctrl+c
+clipboard="$(timeout 5s xclip -selection clipboard -out)"
+[[ "$clipboard" == 'original' ]]
 xdotool key --clearmodifiers ctrl+a
 xdotool type --clearmodifiers --delay 15 'edited through X11'
 xdotool key --clearmodifiers Return
@@ -144,4 +150,4 @@ done
 if kill -0 "$editor_pid" 2>/dev/null; then printf 'Editor failed to close.\n' >&2; exit 1; fi
 wait "$editor_pid"
 editor_pid=""
-printf 'X11 application: project browsing, fuzzy file search, tabs, keyboard input, clipboard roundtrip, save, undo, resize and close passed\n'
+printf 'X11 application: project browsing, fuzzy file search, tabs, keyboard input and indentation, clipboard roundtrip, save, undo, resize and close passed\n'

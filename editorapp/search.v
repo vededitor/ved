@@ -77,15 +77,9 @@ pub fn (mut d Document) replace_all(query &string, replacement &string) !int {
 	for range in found {
 		edits << tb.TextEdit{ range: tb.Range[int]{ start: range.start, end: range.end }, text: normalized.clone() }
 	}
-	before := SelectionState{ cursor: d.cursor, anchor: d.anchor }
+	cursor := found[0].start + normalized.len
 	d.break_undo_group()
-	d.buffer.start_transaction()
-	d.buffer.edit(edits)
-	d.cursor = found[0].start + normalized.len
-	d.anchor = d.cursor
-	completed := d.buffer.end_transaction() or { panic('Replacement transaction was not recorded.') }
-	d.record_selection(completed.id, before)
-	d.refresh_index()
+	d.apply_edits(edits, SelectionState{ cursor: cursor, anchor: cursor })
 	d.break_undo_group()
 	return found.len
 }
