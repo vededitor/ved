@@ -62,6 +62,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Indent selected lines / outdent current or selected lines | Tab / Shift+Tab |
 | Move the current line or selected lines | Alt+Up / Alt+Down |
 | Duplicate lines above or below | Alt+Shift+Up / Alt+Shift+Down |
+| Toggle line comments | Ctrl+/ |
 | Mouse selection | Click, drag, or Shift+click |
 | Scroll / font size | Wheel or horizontal wheel / Ctrl+plus or Ctrl+minus |
 | Quit | Ctrl+Q or the window close button |
@@ -104,6 +105,18 @@ Alt+Up and Alt+Down move the current line or selected block past its neighbor.
 Hold Shift to duplicate the lines in that direction. The caret and selection
 follow the moved lines or the new copy, and each edit undoes in one step.
 Moving lines keeps a terminating newline at the end of the file.
+
+Ctrl+/ toggles line comments for the current line or the selected lines. If
+every applicable line is commented, it removes the markers. Otherwise, it
+adds a marker at the shallowest indentation in the selection. Multi-line
+selections apply comments to nonblank lines. The command preserves shebangs
+and wraps documentation comments in a regular comment. Undo restores the
+text and selection in one step.
+
+Markers come from the file extension. V, Rust, C-family languages,
+JavaScript, TypeScript, and JSONC use `//`. Shell scripts, Python, Ruby, TOML,
+and YAML use `#`. Lua, SQL, and Haskell use `--`. The shortcut reports an error
+when the file type has no supported marker.
 
 Files ending in `.v`, `.vsh`, `.rs`, or `.json` get lexical highlighting for
 keywords, strings, numbers, and comments where the language allows them.
@@ -215,7 +228,7 @@ This compiles and runs document regressions, dispatches edits through the actual
 application event route, verifies save/reopen bytes, undo/redo, Find/Replace,
 Unicode grapheme deletion, overwrite and dirty-close decisions, recoverable
 input errors, project navigation, fuzzy file search, project text search, block
-indentation, line movement and duplication, mouse selection, and actual raster
+indentation, line editing and comments, mouse selection, and actual raster
 output. The platform probe checks text geometry, hit testing, clipping, resize,
 and native-resource release.
 `build/editor-integration.png` records the rendered application.
@@ -248,6 +261,12 @@ Use `--render` to generate a PNG headlessly.
 ```sh
 ./build/zed-editor --render build/editor.png path/to/file.txt
 ```
+
+Toggle Line Comment passed macOS AppKit, ownership, and ASan/UBSan checks with
+**V 0.5.3 a5a7a8b** at source revision
+`a5a7a8b847d75e86b2f581981d6a514d744a3a5e`. The translated input behavior
+suite also passed. The same compiler exported ownership-checked Linux arm64 C,
+which Ubuntu Clang linked for integration and live X11 shortcut tests.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

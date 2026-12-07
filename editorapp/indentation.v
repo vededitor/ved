@@ -78,21 +78,5 @@ fn (mut d Document) adjust_indentation(outdent bool) ! {
 			edits << tb.TextEdit{ range: tb.Range[int]{ start: start, end: start }, text: text }
 		}
 	}
-	if edits.len == 0 { return }
-	selection := SelectionState{
-		cursor: offset_after_edits(d.cursor, &edits)
-		anchor: offset_after_edits(d.anchor, &edits)
-	}
-	d.break_undo_group()
-	d.apply_edits(edits, selection)
-	d.break_undo_group()
-}
-
-fn offset_after_edits(offset int, edits &[]tb.TextEdit) int {
-	mut adjusted := offset
-	for edit in edits {
-		if offset < edit.range.start { break }
-		adjusted += edit.text.len - (imin(offset, edit.range.end) - edit.range.start)
-	}
-	return adjusted
+	d.apply_edits_preserving_selection(edits)
 }

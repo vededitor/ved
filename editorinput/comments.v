@@ -127,18 +127,23 @@ pub fn (mut e Editor) toggle_block_comments() ! {
 pub fn comment_prefix_range(snapshot &Snapshot, row int, prefix &string, whitespace &string, ignore_indent bool) Range {
 	column := if ignore_indent { 0 } else { snapshot.indent(row).len }
 	start := snapshot.line_start(row) + column
-	if snapshot.contains_at(start, prefix) {
-		// Match and remove only whitespace actually present after the prefix.
-		mut matched := 0
-		for i, byte in whitespace.bytes() {
-			if start + prefix.len + i >= snapshot.text.len || snapshot.text[start + prefix.len + i] != byte {
-				break
-			}
-			matched++
-		}
-		return Range{start, start + prefix.len + matched}
+	return Range{ start, line_comment_end(&snapshot.text, start, prefix, whitespace) }
+}
+
+// Match the marker at a known offset so callers with a line index can reuse the
+// rule without constructing a multibuffer snapshot.
+pub fn line_comment_end(text &string, start int, prefix &string, whitespace &string) int {
+	if start < 0 || start > text.len || prefix.len > text.len - start { return start }
+	for i in 0 .. prefix.len {
+		if (*text)[start + i] != (*prefix)[i] { return start }
 	}
-	return Range{start, start}
+	mut end := start + prefix.len
+	// Match and remove only whitespace actually present after the prefix.
+	for i in 0 .. whitespace.len {
+		if end >= text.len || (*text)[end] != (*whitespace)[i] { break }
+		end++
+	}
+	return end
 }
 
 // BEGIN TRANSLATED INPUT COMMENTS comment_suffix_range

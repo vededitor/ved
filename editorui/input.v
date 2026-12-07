@@ -49,6 +49,7 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 	if control && !alt {
 		match key {
 			97 { editor.tabs[active].document.select_all() }
+			`/` { editor.tabs[active].document.toggle_line_comment() or { editor.report(err.msg()) } }
 			99 {
 				text := editor.tabs[active].document.selected_text()
 				if text.len > 0 {

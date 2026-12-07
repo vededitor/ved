@@ -17,10 +17,10 @@ X11 or XWayland, Cairo, Pango, and fonts.
 It supports Unicode typing and grapheme movement, mouse/keyboard selection,
 scrolling, copy/cut/paste, undo/redo, a local project tree, fuzzy file search,
 project-wide text search, document tabs, open/new/save/Save As, unsaved-change
-prompts, automatic and block indentation, line editing and navigation, literal
-Find/Replace, and lexical highlighting for V, Rust, and JSON. See the desktop
-editor guide for runtime libraries, shortcuts, ownership boundaries, and
-validation.
+prompts, automatic and block indentation, line editing, line comments and
+navigation, literal Find/Replace, and lexical highlighting for V, Rust, and
+JSON. See the desktop editor guide for runtime libraries, shortcuts, ownership
+boundaries, and validation.
 [Desktop editor guide](docs/editor_app.md)
 
 The root module demonstration also compiles, links and runs with ownership

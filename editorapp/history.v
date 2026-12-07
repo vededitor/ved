@@ -16,6 +16,26 @@ fn (mut d Document) apply_edits(edits []tb.TextEdit, selection SelectionState) {
 	d.refresh_index()
 }
 
+fn (mut d Document) apply_edits_preserving_selection(edits []tb.TextEdit) {
+	if edits.len == 0 { return }
+	selection := SelectionState{
+		cursor: offset_after_edits(d.cursor, &edits)
+		anchor: offset_after_edits(d.anchor, &edits)
+	}
+	d.break_undo_group()
+	d.apply_edits(edits, selection)
+	d.break_undo_group()
+}
+
+fn offset_after_edits(offset int, edits &[]tb.TextEdit) int {
+	mut adjusted := offset
+	for edit in edits {
+		if offset < edit.range.start { break }
+		adjusted += edit.text.len - (imin(offset, edit.range.end) - edit.range.start)
+	}
+	return adjusted
+}
+
 // Adapter for the selection-history part of Editor::{start_transaction_at,
 // end_transaction_at, undo, redo} in crates/editor/src/editor.rs, pinned at
 // 1ee5d079e0c70319134f3579db345be210b808bb. The translated textbuffer performs

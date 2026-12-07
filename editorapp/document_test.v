@@ -174,6 +174,67 @@ fn test_block_indentation_preserves_a_reversed_selection_and_undo_history() {
 	assert document.cursor == 2 && document.anchor == document.line_start(2)
 }
 
+fn test_toggle_line_comment_aligns_markers_and_preserves_selection() {
+	original := '  café\r\n    // prior\r\n\r\n  🙂\r\nkeep\r\n'
+	commented := '  // café\r\n  //   // prior\r\n\r\n  // 🙂\r\nkeep\r\n'
+	mut document := new_document(original.clone()) or { panic(err) }
+	document.path = 'example.V'
+	document.select_range(document.line_start(4), 2)
+	document.toggle_line_comment() or { panic(err) }
+	assert document.buffer.snapshot_value.text_with_line_endings() == commented
+	assert document.cursor == 5 && document.anchor == document.line_start(4)
+	assert document.selected_text() == 'café\n  //   // prior\n\n  // 🙂\n'
+	assert document.undo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == original
+	assert document.cursor == 2 && document.anchor == document.line_start(4)
+	assert document.redo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == commented
+	document.toggle_line_comment() or { panic(err) }
+	assert document.buffer.snapshot_value.text_with_line_endings() == original
+	assert document.cursor == 2 && document.anchor == document.line_start(4)
+}
+
+fn test_toggle_line_comment_preserves_script_and_doc_markers() {
+	mut script := new_document('#!/bin/sh\n  #already\n  # comment\n') or { panic(err) }
+	script.path = 'example.sh'
+	script.select_all()
+	script.toggle_line_comment() or { panic(err) }
+	assert script.text() == '#!/bin/sh\n  already\n  comment\n'
+
+	mut rust := new_document('//! module\n    /// café\n') or { panic(err) }
+	rust.path = 'lib.rs'
+	rust.select_all()
+	rust.toggle_line_comment() or { panic(err) }
+	assert rust.text() == '// //! module\n//     /// café\n'
+	rust.toggle_line_comment() or { panic(err) }
+	assert rust.text() == '//! module\n    /// café\n'
+
+	mut sql := new_document('    ') or { panic(err) }
+	sql.path = 'example.sql'
+	sql.set_cursor(sql.len(), false)
+	sql.toggle_line_comment() or { panic(err) }
+	assert sql.text() == '    -- ' && sql.cursor == sql.len()
+	sql.toggle_line_comment() or { panic(err) }
+	assert sql.text() == '    '
+}
+
+fn test_toggle_line_comment_rejects_unknown_or_read_only_text() {
+	mut document := new_document('{"example": true}') or { panic(err) }
+	document.path = 'example.json'
+	document.select_all()
+	mut rejected := false
+	document.toggle_line_comment() or { rejected = true }
+	assert rejected
+	assert document.selected_text() == '{"example": true}'
+	assert !document.undo()
+
+	document.path = 'example.jsonc'
+	document.read_only = true
+	rejected = false
+	document.toggle_line_comment() or { rejected = true }
+	assert rejected && document.selected_text() == '{"example": true}'
+}
+
 fn test_move_lines_preserves_reversed_selection_and_crlf() {
 	original := 'top\r\nπ café\r\n🙂\r\nbottom\r\n'
 	moved := 'π café\r\n🙂\r\ntop\r\nbottom\r\n'

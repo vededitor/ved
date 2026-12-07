@@ -23,6 +23,7 @@ mkdir -p "$project_directory/src"
 printf 'original\n' > "$test_file"
 printf 'peer tab\n' > "$peer_file"
 printf 'nested file\n' > "$project_directory/src/nested.txt"
+printf 'fn note() {}\n' > "$project_directory/src/zcomment.v"
 if env -u DISPLAY ./build/zed-editor "$test_file" > "$test_directory/no-display.log" 2>&1; then
     printf 'Expected a window launch to fail without DISPLAY.\n' >&2
     exit 1
@@ -79,6 +80,18 @@ wait_for_tab nested.txt
 xdotool key --clearmodifiers ctrl+c
 clipboard="$(timeout 5s xclip -selection clipboard -out)"
 [[ "$clipboard" == 'nested file' ]]
+xdotool key --clearmodifiers ctrl+w
+wait_for_tab peer.txt
+xdotool key --clearmodifiers ctrl+p
+xdotool type --clearmodifiers --delay 15 'src/zcmmt.v'
+xdotool key --clearmodifiers Return
+wait_for_tab zcomment.v
+xdotool key --clearmodifiers ctrl+slash ctrl+a ctrl+c
+clipboard="$(timeout 5s xclip -selection clipboard -out)"
+[[ "$clipboard" == '// fn note() {}' ]]
+xdotool key --clearmodifiers ctrl+slash ctrl+a ctrl+c
+clipboard="$(timeout 5s xclip -selection clipboard -out)"
+[[ "$clipboard" == 'fn note() {}' ]]
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+Tab
@@ -174,4 +187,4 @@ done
 if kill -0 "$editor_pid" 2>/dev/null; then printf 'Editor failed to close.\n' >&2; exit 1; fi
 wait "$editor_pid"
 editor_pid=""
-printf 'X11 application: browsing, file and project text search, tabs, positioned open, navigation, indentation, line editing, clipboard, save, undo, resize and close passed\n'
+printf 'X11 application: browsing, search, tabs, navigation, indentation, line editing and comments, clipboard, save, undo, resize and close passed\n'
