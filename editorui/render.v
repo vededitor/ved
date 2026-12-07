@@ -157,6 +157,10 @@ fn (mut editor Editor) draw_range(text &string, start int, end int, y f64, color
 }
 
 fn (mut editor Editor) draw_prompt() ! {
+	if editor.prompt == .command_palette {
+		editor.draw_command_palette()!
+		return
+	}
 	if editor.prompt == .line_ending {
 		editor.draw_line_ending_menu()!
 		return

@@ -58,6 +58,7 @@ pub:
 
 pub fn string_candidate(id int, text string) StringCandidate {
 	chars := text.runes()
+	defer { drop_owned(chars) }
 	return StringCandidate{ id: id, text: text, bag: char_bag(&chars) }
 }
 
@@ -112,7 +113,9 @@ pub fn new(query &[]rune, lowercase_query &[]rune, bag CharBag, smart_case bool,
 
 pub fn from_query(query &string, smart_case bool, penalize_length bool) Matcher {
 	chars := query.runes()
+	defer { drop_owned(chars) }
 	lower := lower_chars(&chars)
+	defer { drop_owned(lower) }
 	return new(&chars, &lower, char_bag(&lower), smart_case, penalize_length)
 }
 
@@ -121,13 +124,17 @@ pub fn from_query(query &string, smart_case bool, penalize_length bool) Matcher 
 pub fn (mut matcher Matcher) match_candidates[C, R](prefix &[]rune, lowercase_prefix &[]rune,
 	candidates &[]C, mut results []R, cancel_flag &arc.Atomic[bool], build_match fn (&C, f64, &[]int) R) {
 	mut candidate_chars := []rune{}
+	defer { drop_owned(candidate_chars) }
 	mut lowercase_candidate_chars := []rune{}
+	defer { drop_owned(lowercase_candidate_chars) }
 	for candidate in candidates {
 		if !candidate.has_chars(matcher.query_char_bag) { continue }
 		if cancel_flag.load() { break }
 		candidate_chars.clear()
 		lowercase_candidate_chars.clear()
-		for c in candidate.candidate_chars() {
+		chars := candidate.candidate_chars()
+		defer { drop_owned(chars) }
+		for c in chars {
 			candidate_chars << c
 			lowercase_candidate_chars << simple_lowercase(c)
 		}

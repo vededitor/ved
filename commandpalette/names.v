@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module commandpalette
 
+import strings
+
 pub fn unicode_space(character rune) bool {
 	return (character >= 9 && character <= 13) || character in [rune(0x20), 0x85, 0xa0, 0x1680,
 		0x2028, 0x2029, 0x202f, 0x205f, 0x3000] || (character >= 0x2000 && character <= 0x200a)
@@ -8,11 +10,13 @@ pub fn unicode_space(character rune) bool {
 
 pub fn normalize_action_query(input &string) string {
 	characters := input.runes()
+	defer { drop_owned(characters) }
 	mut first := 0
 	mut last := characters.len
 	for first < last && unicode_space(characters[first]) { first++ }
 	for last > first && unicode_space(characters[last - 1]) { last-- }
-	mut result := []rune{cap: input.len}
+	mut result := strings.new_builder(input.len)
+	defer { unsafe { result.free() } }
 	mut has_previous := false
 	mut previous := rune(0)
 	for i in first .. last {
@@ -21,9 +25,9 @@ pub fn normalize_action_query(input &string) string {
 		if has_previous && unicode_space(previous) && unicode_space(character) { continue }
 		has_previous = true
 		previous = character
-		result << character
+		result.write_rune(character)
 	}
-	return result.string()
+	return result.str()
 }
 
 pub fn humanize_action_name(name &string) string {

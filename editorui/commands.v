@@ -1,0 +1,192 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module editorui
+
+import editorapp
+
+enum EditorCommand {
+	open_path
+	find_file
+	new_tab
+	save
+	save_as
+	reload
+	close_tab
+	next_tab
+	previous_tab
+	quit
+	undo
+	redo
+	find_text
+	find_next
+	find_previous
+	find_project
+	replace
+	go_to_line
+	line_ending
+	toggle_project
+	refresh_project
+	toggle_wrap
+	toggle_comment
+	delete_lines
+	join_lines
+	jump_to_bracket
+	move_lines_up
+	move_lines_down
+	duplicate_lines_up
+	duplicate_lines_down
+	select_all
+	copy
+	cut
+	paste
+	increase_font
+	decrease_font
+}
+
+fn shortcut_command(key u64, shift bool) ?EditorCommand {
+	return match key {
+		`o` { .open_path }
+		`p` { .find_file }
+		`n` { .new_tab }
+		`s` { if shift { EditorCommand.save_as } else { EditorCommand.save } }
+		`r` { if shift { ?EditorCommand(.reload) } else { none } }
+		`w` { .close_tab }
+		`q` { .quit }
+		`z` { if shift { EditorCommand.redo } else { EditorCommand.undo } }
+		`y` { .redo }
+		`f` { if shift { EditorCommand.find_project } else { EditorCommand.find_text } }
+		`g` { if shift { EditorCommand.find_previous } else { EditorCommand.find_next } }
+		`h` { .replace }
+		`l` { if shift { EditorCommand.line_ending } else { EditorCommand.go_to_line } }
+		`/` { .toggle_comment }
+		`k` { if shift { ?EditorCommand(.delete_lines) } else { none } }
+		`j` { if !shift { ?EditorCommand(.join_lines) } else { none } }
+		`\\`, `|` { if shift { ?EditorCommand(.jump_to_bracket) } else { none } }
+		`a` { .select_all }
+		`c` { .copy }
+		`x` { .cut }
+		`v` { .paste }
+		`=`, `+` { .increase_font }
+		`-` { .decrease_font }
+		else { none }
+	}
+}
+
+fn (mut editor Editor) run_command(command EditorCommand) ! {
+	active := editor.active_tab
+	editor.status = ''
+	match command {
+		.open_path { editor.begin_prompt(.open, ''.to_owned()) }
+		.find_file {
+			editor.begin_file_picker()
+			return
+		}
+		.new_tab {
+			editor.add_tab(editorapp.new_untitled())
+			return
+		}
+		.save { editor.save_document() }
+		.save_as { editor.begin_prompt(.save_as, editor.tabs[active].document.path.clone()) }
+		.reload {
+			editor.focus_document()
+			editor.request_reload()
+			return
+		}
+		.close_tab {
+			editor.close_tab(active)
+			return
+		}
+		.next_tab, .previous_tab {
+			editor.focus_document()
+			editor.cycle_tab(command == .previous_tab)
+			return
+		}
+		.quit {
+			editor.request_quit()
+			return
+		}
+		.undo { editor.tabs[active].document.undo() }
+		.redo { editor.tabs[active].document.redo() }
+		.find_text {
+			selected := editor.tabs[active].document.selected_text()
+			initial := if selected.len > 0 && !selected.contains('\n') {
+				selected.clone()
+			} else {
+				editor.tabs[active].search_query.clone()
+			}
+			editor.begin_prompt(.find, initial)
+		}
+		.find_next, .find_previous { editor.search(command == .find_previous) }
+		.find_project {
+			editor.begin_project_search()
+			return
+		}
+		.replace { editor.begin_prompt(.replace_query, editor.tabs[active].search_query.clone()) }
+		.go_to_line {
+			cursor := editor.tabs[active].document.position(editor.tabs[active].document.cursor)
+			editor.begin_prompt(.go_to_line, '${cursor.row + 1}:${cursor.column + 1}')
+			return
+		}
+		.line_ending {
+			editor.open_line_ending_menu()
+			return
+		}
+		.toggle_project {
+			editor.toggle_project()
+			return
+		}
+		.refresh_project {
+			if editor.project.tree.root.len > 0 {
+				editor.refresh_project()
+			} else {
+				editor.report('Open a folder before refreshing the project.')
+			}
+			return
+		}
+		.toggle_wrap {
+			editor.toggle_soft_wrap()
+			return
+		}
+		.toggle_comment { editor.tabs[active].document.toggle_line_comment() or { editor.report(err.msg()) } }
+		.delete_lines { editor.tabs[active].document.delete_lines() or { editor.report(err.msg()) } }
+		.join_lines { editor.tabs[active].document.join_lines() or { editor.report(err.msg()) } }
+		.jump_to_bracket {
+			if pair := editor.tabs[active].highlights.matching_brackets(&editor.tabs[active].document) {
+				editor.tabs[active].document.set_cursor(pair.target, false)
+			} else {
+				editor.report('No matching bracket at the caret.')
+			}
+		}
+		.move_lines_up, .move_lines_down {
+			editor.tabs[active].document.move_lines(command == .move_lines_down) or { editor.report(err.msg()) }
+		}
+		.duplicate_lines_up, .duplicate_lines_down {
+			editor.tabs[active].document.duplicate_lines(command == .duplicate_lines_down) or { editor.report(err.msg()) }
+		}
+		.select_all { editor.tabs[active].document.select_all() }
+		.copy, .cut {
+			text := editor.tabs[active].document.selected_text()
+			if text.len > 0 {
+				editor.window.set_clipboard(&text) or {
+					editor.report(err.msg())
+					return
+				}
+				if command == .cut {
+					editor.tabs[active].document.insert(''.to_owned()) or { editor.report(err.msg()) }
+				}
+			}
+		}
+		.paste { editor.request_paste() }
+		.increase_font {
+			editor.font_size = fmin(36, editor.font_size + 1)
+			editor.update_metrics()!
+		}
+		.decrease_font {
+			editor.font_size = fmax(10, editor.font_size - 1)
+			editor.update_metrics()!
+		}
+	}
+	editor.focus_document()
+	editor.tabs[editor.active_tab].preferred_x = -1
+	editor.tabs[editor.active_tab].caret_at_wrap_end = false
+	editor.changed()
+}

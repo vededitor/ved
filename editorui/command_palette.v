@@ -1,0 +1,160 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module editorui
+
+import commandpalette
+import editorplatform
+import fuzzymatcher
+import sync.arc
+
+struct CommandSpec {
+	command  EditorCommand
+	label    string
+	shortcut string
+}
+
+const command_specs = [
+	CommandSpec{ .open_path, 'Open File or Folder', 'Ctrl+O' },
+	CommandSpec{ .find_file, 'Find File', 'Ctrl+P' },
+	CommandSpec{ .new_tab, 'New Tab', 'Ctrl+N' },
+	CommandSpec{ .save, 'Save File', 'Ctrl+S' },
+	CommandSpec{ .save_as, 'Save As', 'Ctrl+Shift+S' },
+	CommandSpec{ .reload, 'Reload File', 'Ctrl+Shift+R' },
+	CommandSpec{ .close_tab, 'Close Tab', 'Ctrl+W' },
+	CommandSpec{ .next_tab, 'Next Tab', 'Ctrl+Tab' },
+	CommandSpec{ .previous_tab, 'Previous Tab', 'Ctrl+Shift+Tab' },
+	CommandSpec{ .quit, 'Quit Editor', 'Ctrl+Q' },
+	CommandSpec{ .undo, 'Undo', 'Ctrl+Z' },
+	CommandSpec{ .redo, 'Redo', 'Ctrl+Shift+Z' },
+	CommandSpec{ .find_text, 'Find Text', 'Ctrl+F' },
+	CommandSpec{ .find_next, 'Find Next Match', 'Ctrl+G' },
+	CommandSpec{ .find_previous, 'Find Previous Match', 'Ctrl+Shift+G' },
+	CommandSpec{ .find_project, 'Find in Project', 'Ctrl+Shift+F' },
+	CommandSpec{ .replace, 'Replace Text', 'Ctrl+H' },
+	CommandSpec{ .go_to_line, 'Go to Line', 'Ctrl+L' },
+	CommandSpec{ .line_ending, 'Change Line Endings', 'Ctrl+Shift+L' },
+	CommandSpec{ .toggle_project, 'Toggle Project Sidebar', 'Ctrl+Shift+E' },
+	CommandSpec{ .refresh_project, 'Refresh Project Tree', 'F5' },
+	CommandSpec{ .toggle_wrap, 'Toggle Soft Wrap', 'Ctrl+Alt+Z' },
+	CommandSpec{ .toggle_comment, 'Toggle Line Comment', 'Ctrl+/' },
+	CommandSpec{ .delete_lines, 'Delete Line', 'Ctrl+Shift+K' },
+	CommandSpec{ .join_lines, 'Join Lines', 'Ctrl+J' },
+	CommandSpec{ .jump_to_bracket, 'Jump to Matching Bracket', 'Ctrl+Shift+\\' },
+	CommandSpec{ .move_lines_up, 'Move Lines Up', 'Alt+Up' },
+	CommandSpec{ .move_lines_down, 'Move Lines Down', 'Alt+Down' },
+	CommandSpec{ .duplicate_lines_up, 'Duplicate Lines Up', 'Alt+Shift+Up' },
+	CommandSpec{ .duplicate_lines_down, 'Duplicate Lines Down', 'Alt+Shift+Down' },
+	CommandSpec{ .select_all, 'Select All', 'Ctrl+A' },
+	CommandSpec{ .copy, 'Copy', 'Ctrl+C' },
+	CommandSpec{ .cut, 'Cut', 'Ctrl+X' },
+	CommandSpec{ .paste, 'Paste', 'Ctrl+V' },
+	CommandSpec{ .increase_font, 'Increase Font Size', 'Ctrl+Plus' },
+	CommandSpec{ .decrease_font, 'Decrease Font Size', 'Ctrl+Minus' },
+]
+
+struct CommandMatch implements Copy {
+	id    int
+	score f64
+}
+
+struct DesktopCommandPalette implements Owned {
+mut:
+	candidates []fuzzymatcher.StringCandidate
+	matches    []CommandMatch
+	selected   int
+}
+
+fn (mut editor Editor) begin_command_palette() {
+	mut candidates := []fuzzymatcher.StringCandidate{cap: command_specs.len}
+	for id in 0 .. command_specs.len {
+		candidates << fuzzymatcher.string_candidate(id, command_specs[id].label.clone())
+	}
+	editor.commands = DesktopCommandPalette{ candidates: candidates }
+	editor.status = ''
+	editor.begin_prompt(.command_palette, ''.to_owned())
+	editor.reset_command_matches()
+}
+
+fn (mut editor Editor) reset_command_matches() {
+	editor.commands.matches.clear()
+	editor.commands.selected = 0
+	query := commandpalette.normalize_action_query(&editor.prompt_text)
+	defer { unsafe { query.free() } }
+	if query.len == 0 {
+		for id in 0 .. command_specs.len { editor.commands.matches << CommandMatch{ id: id } }
+		return
+	}
+	mut matcher := fuzzymatcher.from_query(&query, false, true)
+	defer { drop_owned(matcher) }
+	empty := []rune{}
+	defer { drop_owned(empty) }
+	cancel := arc.new_atomic(false)
+	defer { drop_owned(cancel) }
+	matcher.match_candidates[fuzzymatcher.StringCandidate, CommandMatch](&empty, &empty,
+		&editor.commands.candidates, mut editor.commands.matches, &cancel,
+		fn (candidate &fuzzymatcher.StringCandidate, score f64, _ &[]int) CommandMatch {
+			return CommandMatch{ id: candidate.id, score: score }
+		})
+	editor.commands.matches.sort_with_compare(fn (a &CommandMatch, b &CommandMatch) int {
+		if a.score != b.score { return if a.score > b.score { -1 } else { 1 } }
+		return a.id - b.id
+	})
+}
+
+fn (mut editor Editor) move_command_match(rows int) {
+	if editor.commands.matches.len == 0 { return }
+	editor.commands.selected = imax(0, imin(editor.commands.matches.len - 1, editor.commands.selected + rows))
+	editor.needs_redraw = true
+}
+
+fn (mut editor Editor) run_command_match(index int) ! {
+	if index >= editor.commands.matches.len { return }
+	command := command_specs[editor.commands.matches[index].id].command
+	editor.dismiss_prompt()
+	editor.needs_redraw = true
+	editor.run_command(command)!
+}
+
+fn (mut editor Editor) click_command_match(x f64, y f64) ! {
+	layout := editor.picker_layout(editor.commands.selected, picker_row_height)
+	index := layout.row_at(x, y) or { return }
+	editor.run_command_match(index)!
+}
+
+fn command_shortcut(spec &CommandSpec) string {
+	$if macos {
+		if spec.command !in [.next_tab, .previous_tab] {
+			return spec.shortcut.replace_each(['Ctrl+', 'Cmd+', 'Alt+', 'Option+'])
+		}
+	}
+	return spec.shortcut.clone()
+}
+
+fn (mut editor Editor) draw_command_palette() ! {
+	layout := editor.picker_layout(editor.commands.selected, picker_row_height)
+	title := 'Command Palette'
+	editor.draw_picker_header(layout, &title)!
+	end := imin(editor.commands.matches.len, layout.first + layout.rows)
+	for index in layout.first .. end {
+		y := layout.top + picker_rows_top + (index - layout.first) * picker_row_height
+		if index == editor.commands.selected {
+			editor.window.fill_rect(editorplatform.Rect{ x: layout.left + 12, y: y, width: layout.width - 24, height: picker_row_height }, selection)!
+		}
+		spec := &command_specs[editor.commands.matches[index].id]
+		mut right := layout.left + layout.width - 20
+		if layout.width >= 360 {
+			shortcut := command_shortcut(spec)
+			defer { unsafe { shortcut.free() } }
+			metrics := editor.window.measure_text(&shortcut, 12)!
+			right -= metrics.width
+			editor.window.draw_text(&shortcut, right, y + 4, 12, muted)!
+			right -= 12
+		}
+		left := layout.left + 20
+		editor.window.push_clip(editorplatform.Rect{ x: left, y: y, width: fmax(1, right - left), height: picker_row_height })!
+		editor.window.draw_text(&spec.label, left, y + 3, 13, foreground)!
+		editor.window.pop_clip()!
+	}
+	editor.window.pop_clip()!
+	hint := if end == 0 { 'No matching commands' } else { '↑ ↓  Select     Enter  Run     Esc  Close' }
+	editor.window.draw_text(&hint, layout.left + 20, layout.top + layout.height - 23, 12, muted)!
+}

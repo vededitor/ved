@@ -44,6 +44,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Action | Input |
 | --- | --- |
 | Open file or folder / new document | Ctrl+O / Ctrl+N |
+| Search and run editor commands | Ctrl+Shift+P |
 | Find a file by name or path | Ctrl+P |
 | Go to line or column | Ctrl+L |
 | Focus or hide project tree | Ctrl+Shift+E |
@@ -79,6 +80,11 @@ Tab switching uses the physical Ctrl key on both platforms.
 
 File and search prompts are keyboard-operated single-line fields. Enter submits
 and Escape cancels. Ctrl+A selects the field; clipboard shortcuts work there.
+
+The **Command Palette** lists editor actions and their shortcuts. Type part of
+a command name to filter the list, then use the arrow keys and Enter or click a
+result. Escape returns to the editor or project sidebar.
+
 Open and New keep the current tabs available. Each tab retains its selection,
 scroll position, search query, and undo history. Closing a dirty tab or quitting
 asks whether to save, discard, or cancel. Quit checks each dirty tab, and
@@ -412,6 +418,12 @@ Automatic project sidebar refresh passed document and application tests on
 macOS and Linux arm64, live X11 input checks, ownership checks, and ASan/UBSan
 with unmodified upstream **V 0.5.3 d74c97a** at source revision
 `d74c97a872906aa0de1c6f8b4da66b270f23d27e`.
+
+The Command Palette passed document and application tests, live macOS AppKit
+and Linux arm64 X11 input checks, ownership checks, and ASan/UBSan with
+unmodified upstream **V 0.5.3 3c09df7** at source revision
+`3c09df7d4596f9183bdde22a4a6c3e66c2b43684`. The translated command palette and
+fuzzy matcher tests passed with the same compiler.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

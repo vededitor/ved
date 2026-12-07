@@ -52,7 +52,7 @@ fn (mut editor Editor) finish_pending() {
 }
 
 fn (mut editor Editor) cancel_prompt() {
-	preserve_scroll := editor.prompt in [.go_to_line, .project_search, .confirm_reload, .line_ending]
+	preserve_scroll := editor.prompt in [.go_to_line, .project_search, .confirm_reload, .line_ending, .command_palette]
 	editor.dismiss_prompt()
 	editor.pending = .none
 	editor.pending_save_path = ''
@@ -61,6 +61,7 @@ fn (mut editor Editor) cancel_prompt() {
 }
 
 fn (mut editor Editor) dismiss_prompt() {
+	if editor.prompt == .command_palette { editor.commands = DesktopCommandPalette{} }
 	if editor.prompt == .file_picker { editor.file_picker = FilePicker{} }
 	if editor.prompt == .project_search { editor.project_search = ProjectTextSearch{} }
 	editor.prompt = .none
@@ -128,6 +129,7 @@ fn (mut editor Editor) prompt_insert(text string) {
 
 fn (mut editor Editor) prompt_text_changed() {
 	match editor.prompt {
+		.command_palette { editor.reset_command_matches() }
 		.file_picker { editor.reset_file_matches() }
 		.project_search { editor.reset_project_search() }
 		else {}
@@ -135,11 +137,16 @@ fn (mut editor Editor) prompt_text_changed() {
 }
 
 fn (mut editor Editor) move_prompt_result(rows int) {
-	if editor.prompt == .file_picker {
-		editor.move_file_match(rows)
-	} else {
-		editor.move_project_match(rows)
+	match editor.prompt {
+		.command_palette { editor.move_command_match(rows) }
+		.file_picker { editor.move_file_match(rows) }
+		.project_search { editor.move_project_match(rows) }
+		else {}
 	}
+}
+
+fn (editor &Editor) is_picker_prompt() bool {
+	return editor.prompt in [.command_palette, .file_picker, .project_search]
 }
 
 fn (editor &Editor) is_buffer_search_prompt() bool {
@@ -202,8 +209,8 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		editor.needs_redraw = true
 		return
 	}
-	if editor.prompt in [.file_picker, .project_search] {
-		row_height := if editor.prompt == .file_picker { picker_row_height } else { project_search_row_height }
+	if editor.is_picker_prompt() {
+		row_height := if editor.prompt == .project_search { project_search_row_height } else { picker_row_height }
 		rows := match key {
 			editorplatform.key_up { -1 }
 			editorplatform.key_down { 1 }
@@ -287,6 +294,10 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 }
 
 fn (mut editor Editor) submit_prompt(all bool) {
+	if editor.prompt == .command_palette {
+		editor.run_command_match(editor.commands.selected) or { editor.report(err.msg()) }
+		return
+	}
 	if editor.prompt == .file_picker {
 		editor.open_file_match()
 		return

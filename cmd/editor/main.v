@@ -27,6 +27,7 @@ fn start() ! {
 		if argument in ['--help', '-h'] {
 			help := 'Usage: zed-editor [path ...]\n       zed-editor --render output.png [path ...]\n\n' +
 				'Shortcuts: Ctrl+O open file or folder, Ctrl+Shift+E focus or hide the project,\n' +
+				'Ctrl+Shift+P opens the Command Palette.\n' +
 				'Ctrl+P find file, Ctrl+N new, Ctrl+S save, Ctrl+Shift+S save as,\n' +
 				'Ctrl+Z undo, Ctrl+Shift+Z redo, Ctrl+A select all, Ctrl+C/X/V clipboard,\n' +
 				'Ctrl+F find, Ctrl+G next match, Ctrl+Shift+G previous, Ctrl+H replace,\n' +

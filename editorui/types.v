@@ -10,6 +10,7 @@ import time
 pub enum PromptKind {
 	none
 	open
+	command_palette
 	file_picker
 	project_search
 	save_as
@@ -58,6 +59,7 @@ mut:
 	tabs              []Tab
 	active_tab        int
 	project           ProjectSidebar
+	commands          DesktopCommandPalette
 	file_picker       FilePicker
 	project_search    ProjectTextSearch
 	project_search_options editorapp.SearchOptions
@@ -182,7 +184,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			editor.paste_waiting = false
 			editor.paste_valid = false
 			if !accepted { return }
-			if editor.prompt in [.open, .file_picker, .project_search, .save_as, .find, .go_to_line, .replace_query, .replace_value] {
+			if editor.is_picker_prompt() || editor.prompt in [.open, .save_as, .find, .go_to_line, .replace_query, .replace_value] {
 				editor.prompt_insert(event.text.clone())
 			} else if editor.prompt == .none && !editor.project.focused {
 				editor.tabs[active].document.break_undo_group()
@@ -210,6 +212,10 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			}
 			if editor.prompt == .file_picker && event.button == 1 {
 				editor.click_file_picker(event.x, event.y)
+				return
+			}
+			if editor.prompt == .command_palette && event.button == 1 {
+				editor.click_command_match(event.x, event.y)!
 				return
 			}
 			if editor.prompt == .project_search && event.button == 1 {
@@ -241,7 +247,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 		}
 		.scroll {
 			if editor.prompt == .line_ending { return }
-			if editor.prompt in [.file_picker, .project_search] {
+			if editor.is_picker_prompt() {
 				editor.move_prompt_result(int(event.wheel_y * 3))
 				return
 			}

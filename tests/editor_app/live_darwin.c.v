@@ -33,6 +33,13 @@ fn check_live_macos(path &string) {
 	mut editor := editorui.new_editor(document, window, 480, 320) or { panic(err) }
 	editor.frame() or { panic(err) }
 
+	assert C.zp_test_post_key(c'p', 35, 3) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .command_palette
+	assert C.zp_test_post_key(c'\x1b', 53, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none && editor.document().text() == initial
+
 	assert C.zp_test_post_click(81, 54, 2, 1) != 0
 	pump_appkit(mut editor, .mouse_down)
 	assert editor.document().selected_text() == 'First'
