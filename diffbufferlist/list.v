@@ -135,16 +135,17 @@ pub fn (mut list DiffBufferList) poll_reload(host &Host) !bool {
     if list.reload.len > 0 {
         mut job := list.reload.pop()
         if job.committed == none {
-            reply := host.poll_tree_diff(&job.committed_task) or { list.reload_failed(err.msg()); return err }
-            if reply.ready { job.committed_task.finish(); job.committed = reply.diff or { list.reload_failed('missing committed tree diff'); return error('missing committed tree diff') } }
+            reply := host.poll_tree_diff(&job.committed_task) or { list.reload_failed(err.msg()); drop_owned(job); return err }
+            if reply.ready { job.committed_task.finish(); job.committed = reply.diff or { list.reload_failed('missing committed tree diff'); drop_owned(job); return error('missing committed tree diff') } }
         }
         if job.worktree == none {
-            reply := host.poll_tree_diff(&job.worktree_task) or { list.reload_failed(err.msg()); return err }
-            if reply.ready { job.worktree_task.finish(); job.worktree = reply.diff or { list.reload_failed('missing worktree tree diff'); return error('missing worktree tree diff') } }
+            reply := host.poll_tree_diff(&job.worktree_task) or { list.reload_failed(err.msg()); drop_owned(job); return err }
+            if reply.ready { job.worktree_task.finish(); job.worktree = reply.diff or { list.reload_failed('missing worktree tree diff'); drop_owned(job); return error('missing worktree tree diff') } }
         }
         if job.committed != none && job.worktree != none {
             committed := job.committed_copy()
             worktree := job.worktree_copy()
+            drop_owned(job)
                 if repo := list.repo() {
                     snapshot := host.snapshot(repo.get())
                     list.statuses = build_statuses(&snapshot, &committed, &worktree)

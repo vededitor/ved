@@ -1,0 +1,184 @@
+{
+  "module": "calldiagnostics",
+  "rank": 662,
+  "source_path": "crates/call/src/call_impl/diagnostics.rs",
+  "source_blob": "9410151049cbff6e0d6df112d2a0d0ba97709eec",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      564
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl CallDiagnostics",
+      "source_line": 79,
+      "file": "calldiagnostics/diagnostics.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "stats",
+      "rust_owner": "impl CallDiagnostics",
+      "source_line": 94,
+      "file": "calldiagnostics/diagnostics.v",
+      "symbols": [
+        "CallDiagnostics.stats"
+      ]
+    },
+    {
+      "rust": "latest",
+      "rust_owner": "impl CallDiagnostics",
+      "source_line": 98,
+      "file": "calldiagnostics/diagnostics.v",
+      "symbols": [
+        "CallDiagnostics.latest"
+      ]
+    },
+    {
+      "rust": "history",
+      "rust_owner": "impl CallDiagnostics",
+      "source_line": 102,
+      "file": "calldiagnostics/diagnostics.v",
+      "symbols": [
+        "CallDiagnostics.history"
+      ]
+    },
+    {
+      "rust": "report",
+      "rust_owner": "impl CallDiagnostics",
+      "source_line": 106,
+      "file": "calldiagnostics/diagnostics.v",
+      "symbols": [
+        "CallDiagnostics.report"
+      ]
+    },
+    {
+      "rust": "start_polling",
+      "rust_owner": "impl CallDiagnostics",
+      "source_line": 113,
+      "file": "calldiagnostics/diagnostics.v",
+      "symbols": [
+        "CallDiagnostics.start_polling"
+      ]
+    },
+    {
+      "rust": "poll_stats",
+      "rust_owner": "impl CallDiagnostics",
+      "source_line": 134,
+      "file": "calldiagnostics/diagnostics.v",
+      "symbols": [
+        "CallDiagnostics.poll_stats"
+      ]
+    },
+    {
+      "rust": "apply_poll_result",
+      "rust_owner": "impl CallDiagnostics",
+      "source_line": 200,
+      "file": "calldiagnostics/diagnostics.v",
+      "symbols": [
+        "CallDiagnostics.apply_poll_result"
+      ]
+    },
+    {
+      "rust": "serialize",
+      "rust_owner": "impl Serialize for DurationDTO",
+      "source_line": 215,
+      "file": "calldiagnostics/diagnostics.v",
+      "symbols": [
+        "DurationDTO.serialize"
+      ]
+    },
+    {
+      "rust": "serialize",
+      "rust_owner": "impl Serialize for ConnectionQualityDTO",
+      "source_line": 224,
+      "file": "calldiagnostics/diagnostics.v",
+      "symbols": [
+        "ConnectionQualityDTO.serialize"
+      ]
+    },
+    {
+      "rust": "compute_network_stats",
+      "rust_owner": "free",
+      "source_line": 272,
+      "file": "calldiagnostics/diagnostics.v",
+      "symbols": [
+        "compute_network_stats"
+      ]
+    },
+    {
+      "rust": "compute_remote_audio_stats",
+      "rust_owner": "free",
+      "source_line": 316,
+      "file": "calldiagnostics/diagnostics.v",
+      "symbols": [
+        "compute_remote_audio_stats_unavailable"
+      ]
+    },
+    {
+      "rust": "compute_remote_audio_stats",
+      "rust_owner": "free",
+      "source_line": 336,
+      "file": "calldiagnostics/diagnostics.v",
+      "symbols": [
+        "compute_remote_audio_stats"
+      ]
+    },
+    {
+      "rust": "extract_metrics",
+      "rust_owner": "free",
+      "source_line": 469,
+      "file": "calldiagnostics/diagnostics.v",
+      "symbols": [
+        "extract_metrics_unavailable"
+      ]
+    },
+    {
+      "rust": "extract_metrics",
+      "rust_owner": "free",
+      "source_line": 487,
+      "file": "calldiagnostics/diagnostics.v",
+      "symbols": [
+        "extract_metrics"
+      ]
+    },
+    {
+      "rust": "metric_quality",
+      "rust_owner": "free",
+      "source_line": 530,
+      "file": "calldiagnostics/diagnostics.v",
+      "symbols": [
+        "metric_quality"
+      ]
+    },
+    {
+      "rust": "effective_connection_quality",
+      "rust_owner": "free",
+      "source_line": 540,
+      "file": "calldiagnostics/diagnostics.v",
+      "symbols": [
+        "effective_connection_quality"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 540,
+      "text": "/// Computes the effective connection quality by taking the worst of the"
+    },
+    {
+      "source_line": 541,
+      "text": "/// LiveKit-reported quality and each individual metric rating."
+    }
+  ],
+  "ownership_notes": [
+    "History/report samples use actual sync.arc shared owners; Room is weakly retained. Poll request owns a Drop cancellation handle; completion releases it with a distinct completed flag.",
+    "Foreground advance drives the async poll loop from readiness/timer events; native session-stat requests and room snapshots are typed Runtime boundaries. latest/history return retained Arc handles instead of exposing an interior reference into a mutable queue.",
+    "DurationDTO uses a u64 nanosecond monotonic clock supplied by the host. Native Duration values outside that representable range require a wider host adapter.",
+    "The temporary upgraded Room Arc is explicitly dropped after the borrowed poll setup; strong-count and weak-expiry regressions prove it does not extend room lifetime. Completed PendingPoll owns an idempotent Drop implementation; statistics snapshots and prior counters are explicitly consumed at completion because current upstream cleanup does not release all escaped/branch-moved locals automatically. Collection traversal borrows native RTC/participant data rather than cloning loop items."
+  ]
+}

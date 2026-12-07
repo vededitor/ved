@@ -1,0 +1,8 @@
+module main
+import calldiagnostics
+fn consume(value calldiagnostics.CallDiagnosticsSnapshot) { assert value.remote_audio.len == 1 }
+fn main() {
+    snapshot := calldiagnostics.CallDiagnosticsSnapshot{remote_audio: [calldiagnostics.RemoteAudioDiagnostics{participant_id: 'p'.to_owned()}]}
+    consume(snapshot)
+    println(snapshot.remote_audio.len) // expected: use of moved value: `snapshot`
+}

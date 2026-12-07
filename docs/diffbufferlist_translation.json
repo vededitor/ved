@@ -246,6 +246,7 @@
   "ownership_notes": [
     "Native entities use real Arc shared owners and a weak GitStore reference; Drop tasks cancel replacement reloads, subscriptions, watcher loops and abandoned lazy loads.",
     "Reload futures retain independently pending committed/worktree results until both finish. LoadTask preserves lazy opening, staged display/main distinction and non-staged conflict-set loading. Host begin/poll methods provide missing native services; callers drive readiness/watch events.",
-    "Repo and error accessors return retained handles/owned snapshots to avoid exposing references into mutable optional storage."
+    "Repo and error accessors return retained handles/owned snapshots to avoid exposing references into mutable optional storage.",
+    "Popped reload jobs and native load requests are explicitly consumed with drop_owned on host-error and completion paths, while pending values move back into their owner queues. Regression tests assert exactly-once cancellation after reload and load errors; this closes upstream conditional-move cleanup omissions without modifying V."
   ]
 }

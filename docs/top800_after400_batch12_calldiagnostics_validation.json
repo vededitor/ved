@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 572b19c",
+    "launcher_version": "V 0.5.3 572b19c",
+    "revision": "572b19c8c86a7cdea3bbc14466c45541123ada20",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "572b19c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293",
+    "ownership_executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch12.py": "23979fa4e785673838a7eaca053b7af0e3c3053194e1ad4932d4e6c9991314ee",
+    "scripts/audit_top800_after400_batch12.py": "806b7684c8e0a3fe439d3f2354ad45fd8d1f552e796b154ea47f1f373d02baa0",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/calldiagnostics_translation.json": "5361f9b1655cdf44007d784f0954e1550c8d249ca8f8ede8885a0521543edb37"
+  },
+  "source_audit": {
+    "rank": 662,
+    "module": "calldiagnostics",
+    "source_path": "crates/call/src/call_impl/diagnostics.rs",
+    "source_blob": "9410151049cbff6e0d6df112d2a0d0ba97709eec",
+    "production_functions": 17,
+    "production_comment_tokens": 2,
+    "passed": true
+  },
+  "module": {
+    "rank": 662,
+    "module": "calldiagnostics",
+    "source_path": "crates/call/src/call_impl/diagnostics.rs",
+    "source_blob": "9410151049cbff6e0d6df112d2a0d0ba97709eec",
+    "production_functions": 17,
+    "production_comment_tokens": 2,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "calldiagnostics/diagnostics_test.v",
+        "behavior_groups": 9,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "calldiagnostics/ownership_fixtures/snapshot_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch12/calldiagnostics/calldiagnostics_snapshot_move.v:7:13: error: use of moved value: `snapshot`; move occurs because `snapshot` has type `calldiagnostics.CallDiagnosticsSnapshot`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "calldiagnostics/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 9
+  },
+  "fingerprints": {
+    "calldiagnostics/diagnostics.v": "f5badd7f1a587512ea60e7cca8398376ef05070b8c77a7135d182f6c301ca758",
+    "calldiagnostics/diagnostics_test.v": "40cf90828e8896bd5fa4cd6ed352c8eac824c712df4613d197983080bb456217",
+    "calldiagnostics/ownership_fixtures/positive.v.txt": "a0420876db65df5087d9de377e9370c7e67a3e0e0ef9cd83b768bcec5482f559",
+    "calldiagnostics/ownership_fixtures/snapshot_move.v.txt": "5f4cbcae34c639bdebb42ed753ce05eacf600d3a077cf9f00660399f18eea7d0",
+    "calldiagnostics/serialization.v": "850918a14e91020cfbd68cb546a1698e9a51fdc4b5ab0083fa6c5a131f5dc98d"
+  }
+}

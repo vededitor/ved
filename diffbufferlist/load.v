@@ -33,9 +33,10 @@ pub fn (mut task LoadTask) poll(host &Host) !LoadPoll {
     }
     if task.request.len == 0 { return error('missing load request') }
     mut request := task.request.pop()
-    reply := host.poll_load(&request) or { return task.failed(err.msg()) }
+    reply := host.poll_load(&request) or { drop_owned(request); return task.failed(err.msg()) }
     if !reply.ready { task.request << request; return LoadPoll{} }
     request.finish()
+    drop_owned(request)
     task.request.clear()
     match task.stage {
         .opening {

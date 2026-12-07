@@ -1,0 +1,9 @@
+module main
+import calldiagnostics
+import sync.arc
+fn main() {
+    snapshot := arc.new(calldiagnostics.CallDiagnosticsSnapshot{remote_audio: [calldiagnostics.RemoteAudioDiagnostics{participant_id: 'p'.to_owned()}]})
+    retained := snapshot.clone()
+    assert snapshot.strong_count() == 2
+    assert retained.get().remote_audio[0].participant_id == 'p'
+}

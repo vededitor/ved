@@ -38,6 +38,7 @@ fn (host &MockHost) begin_open(store &GitStore, path &string) NativeTask { host.
 fn (host &MockHost) begin_diff(store &GitStore, repo &Repository, buffer &Buffer, mode DiffMode, old ?Oid) NativeTask { host.last_mode.store(int(mode)); return host.task(4) }
 fn (host &MockHost) begin_conflict(store &GitStore, buffer &Buffer) NativeTask { host.conflicts.add(1); return host.task(5) }
 fn (host &MockHost) poll_load(task &NativeTask) !LoadReply {
+    if host.failed.load() { return error('load failed') }
     return match task.id {
         3 { LoadReply{ready: true, buffer: arc.new(Buffer{id: 10})} }
         4 { LoadReply{ready: true, diff: arc.new(BufferDiff{id: 20}), index_buffer: arc.new(Buffer{id: 11})} }
@@ -95,10 +96,12 @@ fn test_reload_failure_dedup_and_replacement_cancellation() {
     if _ := list.poll_reload(&host) { assert false }
     count := list.events.len
     assert list.tree_diff_error() or { '' } == 'missing ref'
+    assert host.cancelled.load() == 4
     list.on_git_event(GitStoreEvent{kind: .head_changed, repository_id: u64(1)})
     list.handle_status_updates(&host)
     if _ := list.poll_reload(&host) { assert false }
     assert list.events.len == count
+    assert host.cancelled.load() == 6
 }
 fn test_staged_load_is_lazy_and_does_not_load_conflicts() {
     host := mock()
@@ -128,4 +131,15 @@ fn test_merge_without_tree_entry_uses_uncommitted_and_conflicts() {
     loaded := result.loaded or { panic('missing result') }
     assert (loaded.conflict_set or { panic('missing conflict') }).get().id == 30
     assert arc.ptr_eq(&loaded.main_buffer, &loaded.display_buffer)
+}
+
+fn test_failed_load_cancels_the_popped_request_once() {
+    host := mock()
+    store := arc.new(GitStore{id: 1})
+    mut load := load_buffer(DiffBase{}, none, '/work/a'.to_owned(), host.repository.clone(), store.clone())
+    assert !(load.poll(&host) or { panic(err) }).ready
+    host.failed.store(true)
+    if _ := load.poll(&host) { assert false } else { assert err.msg() == 'load failed' }
+    assert host.cancelled.load() == 1 && host.completed.load() == 0
+    assert load.stage == .failed && load.request.len == 0
 }
