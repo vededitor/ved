@@ -32,6 +32,7 @@ fn start() ! {
 				'Ctrl+F find, Ctrl+G next match, Ctrl+Shift+G previous, Ctrl+H replace,\n' +
 				'Ctrl+Shift+F find in the project.\n' +
 				'Ctrl+L go to line. Open a file at a position with path:line[:column].\n' +
+				'Ctrl+Shift+R reloads the current file from disk.\n' +
 				'Ctrl+W close tab, Ctrl+Q quit. Ctrl-Tab and Ctrl-Shift-Tab switch tabs.\n' +
 				'Enter keeps indentation. Tab indents selected lines. Shift+Tab outdents.\n' +
 				'Alt+Up/Down moves lines. Alt+Shift+Up/Down duplicates lines.\n' +

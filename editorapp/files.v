@@ -5,6 +5,7 @@
 module editorapp
 
 import os
+import textbuffer as tb
 import time
 
 $if !windows {
@@ -58,16 +59,24 @@ pub fn open_or_new_document(path string) !Document {
 	return document
 }
 
-pub fn open_document(path string) !Document {
-	check_path(&path)!
-	absolute := os.abs_path(path)
-	metadata := os.stat(absolute) or { return error('Cannot open ${absolute}: ${err.msg()}') }
+fn read_document_file(path &string) !string {
+	metadata := os.stat(*path) or { return error('Cannot open ${*path}: ${err.msg()}') }
 	if metadata.get_filetype() != .regular {
 		return error('Only regular local files can be opened as text.')
 	}
-	bytes := os.read_file(absolute) or { return error('Cannot read ${absolute}: ${err.msg()}') }
-	has_bom := bytes.starts_with(utf8_bom)
-	contents := if has_bom { bytes[utf8_bom.len..].clone() } else { bytes.clone() }
+	return os.read_file(*path) or { return error('Cannot read ${*path}: ${err.msg()}') }
+}
+
+fn document_bom_length(bytes &string) int {
+	return if bytes.starts_with(utf8_bom) { utf8_bom.len } else { 0 }
+}
+
+pub fn open_document(path string) !Document {
+	check_path(&path)!
+	absolute := os.abs_path(path)
+	bytes := read_document_file(&absolute)!
+	bom := document_bom_length(&bytes)
+	contents := bytes[bom..]
 	mut document := new_document(contents)!
 	// Follow a symlink while opening and retain its resolved target. A later
 	// atomic save then replaces the target file, never the user's link itself.
@@ -75,8 +84,73 @@ pub fn open_document(path string) !Document {
 	document.saved_text = document.text()
 	document.disk_bytes = bytes
 	document.has_disk_snapshot = true
-	document.has_bom = has_bom
+	document.has_bom = bom > 0
 	return document
+}
+
+// Reload the original file into the existing buffer. Callers confirm unsaved
+// changes before invoking this operation. Reading and validation precede edits.
+pub fn (mut d Document) reload() ! {
+	if !d.has_saved_file() || d.path.len == 0 {
+		return error('This tab has no file to reload.')
+	}
+	if os.is_link(d.path) {
+		return error('The original file is now a symbolic link. Open its target separately.')
+	}
+	bytes := read_document_file(&d.path)!
+	bom := document_bom_length(&bytes)
+	text, ending := normalize_reload_text(&bytes[bom..]) or {
+		unsafe { bytes.free() }
+		return err
+	}
+	if d.buffer.snapshot_value.visible_text != text {
+		start, old_end, new_end := reload_range(&d.buffer.snapshot_value.visible_text, &text)
+		selection := SelectionState{
+			anchor: reloaded_offset(d.anchor, start, old_end, new_end, &text)
+			cursor: reloaded_offset(d.cursor, start, old_end, new_end, &text)
+		}
+		replacement := text[start..new_end]
+		edits := [tb.TextEdit{ range: tb.Range[int]{ start: start, end: old_end }, text: replacement }]
+		d.break_undo_group()
+		d.apply_edits(edits, selection)
+		d.break_undo_group()
+	}
+	d.buffer.set_line_ending(ending)
+	d.saved_text = text
+	d.disk_bytes = bytes
+	d.has_bom = bom > 0
+}
+
+fn normalize_reload_text(contents &string) !(string, tb.LineEnding) {
+	validate_document_text(contents)!
+	return tb.normalize_text(contents), tb.LineEnding.detect(contents)
+}
+
+// Keep the common prefix and suffix in the text buffer. A shared byte run
+// can end in the middle of a scalar when two characters differ.
+fn reload_range(before &string, after &string) (int, int, int) {
+	common := imin(before.len, after.len)
+	mut start := 0
+	for start < common && (*before)[start] == (*after)[start] { start++ }
+	start = floor_boundary(before, start)
+	mut old_end := before.len
+	mut new_end := after.len
+	for old_end > start && new_end > start && (*before)[old_end - 1] == (*after)[new_end - 1] {
+		old_end--
+		new_end--
+	}
+	if old_end < before.len && ((*before)[old_end] & 0xc0) == 0x80 {
+		aligned := next_scalar(before, old_end)
+		new_end += aligned - old_end
+		old_end = aligned
+	}
+	return start, old_end, new_end
+}
+
+fn reloaded_offset(offset int, start int, old_end int, new_end int, text &string) int {
+	if offset < start { return offset }
+	if offset >= old_end { return offset + new_end - old_end }
+	return floor_boundary(text, imin(offset, new_end))
 }
 
 pub fn (mut d Document) save() ! {
@@ -98,7 +172,7 @@ pub fn (mut d Document) save_as(path string) ! {
 			return error('The original file is no longer readable; use Save As. ${err}')
 		}
 		if current != d.disk_bytes {
-			return error('The file changed on disk; reopen it or save to another path.')
+			return error('The file changed on disk. Reload File or save to another path.')
 		}
 	}
 	text := d.buffer.snapshot_value.text_with_line_endings()

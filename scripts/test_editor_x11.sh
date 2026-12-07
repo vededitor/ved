@@ -80,6 +80,16 @@ wait_for_tab nested.txt
 xdotool key --clearmodifiers ctrl+c
 clipboard="$(timeout 5s xclip -selection clipboard -out)"
 [[ "$clipboard" == 'nested file' ]]
+xdotool key --clearmodifiers ctrl+a
+xdotool type --clearmodifiers --delay 15 'local change'
+wait_for_tab 'nested.txt *'
+printf 'refreshed\n' > "$project_directory/src/nested.txt"
+xdotool key --clearmodifiers ctrl+shift+r Escape ctrl+a ctrl+c
+clipboard="$(timeout 5s xclip -selection clipboard -out)"
+[[ "$clipboard" == 'local change' ]]
+xdotool key --clearmodifiers ctrl+shift+r r ctrl+a ctrl+c
+clipboard="$(timeout 5s xclip -selection clipboard -out)"
+[[ "$clipboard" == 'refreshed' ]]
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+p

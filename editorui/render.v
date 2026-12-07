@@ -138,12 +138,17 @@ fn (mut editor Editor) draw_prompt() ! {
 		.replace_value { 'Replace — new text' }
 		.confirm_discard { 'Save your changes?' }
 		.confirm_overwrite { 'Replace the existing file?' }
+		.confirm_reload { 'Discard changes and reload?' }
 		else { '' }
 	}
 	editor.window.draw_text(&title, left + 20, top + 16, 17, foreground)!
-	if editor.prompt == .confirm_discard {
+	if editor.prompt in [.confirm_discard, .confirm_reload] {
 		message := editor.tab_title(editor.active_tab)
-		choices := 'S  Save       D  Discard       Esc  Cancel'
+		choices := if editor.prompt == .confirm_reload {
+			'R  Reload       Esc  Cancel'
+		} else {
+			'S  Save       D  Discard       Esc  Cancel'
+		}
 		editor.window.push_clip(editorplatform.Rect{ x: left + 20, y: top + 52, width: width - 40, height: 36 })!
 		editor.window.draw_text(&message, left + 20, top + 56, 14, muted)!
 		editor.window.pop_clip()!

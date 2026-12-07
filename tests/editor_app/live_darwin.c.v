@@ -112,6 +112,17 @@ fn check_live_macos(path &string) {
 	assert C.zp_test_post_key(c'z', 6, 1) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().text() == initial
+	os.write_file(path.clone(), 'refreshed\n') or { panic(err) }
+	assert C.zp_test_post_key(c'r', 15, 3) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .confirm_reload
+	assert C.zp_test_post_key(c'r', 15, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none && editor.document().text() == 'refreshed\n'
+	assert !editor.document().is_dirty()
+	assert C.zp_test_post_key(c'z', 6, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == initial && editor.document().is_dirty()
 	assert C.zp_test_request_close() != 0
 	pump_appkit(mut editor, .close)
 	assert editor.running && editor.prompt == .confirm_discard

@@ -50,6 +50,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Switch tabs | Click a tab, Ctrl+Tab, or Ctrl+Shift+Tab |
 | Close tab | Click × or press Ctrl+W. Closing the last tab closes the window. |
 | Save / Save As | Ctrl+S / Ctrl+Shift+S |
+| Reload the active file from disk | Ctrl+Shift+R |
 | Undo / redo | Ctrl+Z / Ctrl+Shift+Z or Ctrl+Y |
 | Select all / copy / cut / paste | Ctrl+A / Ctrl+C / Ctrl+X / Ctrl+V |
 | Find / next / previous | Ctrl+F / Ctrl+G / Ctrl+Shift+G; F3 / Shift+F3 also navigate |
@@ -177,9 +178,15 @@ silently arrive in a different document or field.
 
 ## File behavior
 
-Opening validates UTF-8 and rejects NUL-containing binary input. Existing UTF-8
-BOM and CRLF line endings are preserved. Opening a symbolic link records its
-resolved target; Save As rejects replacing a symbolic link.
+Opening and reloading validate UTF-8 and reject NUL-containing binary input.
+UTF-8 BOM and CRLF line endings are preserved. Opening a symbolic link records
+its resolved target. Save As rejects replacing a symbolic link.
+
+Use Ctrl+Shift+R to reload disk changes in the active tab. If the tab has
+unsaved changes, press R to reload or Escape to cancel. A successful reload
+updates the saved baseline and file format. When the text changes, Undo restores
+the previous text as an unsaved edit. If reloading fails, the tab keeps its text
+and undo history.
 
 Saving writes and syncs a temporary file on the destination filesystem,
 preserves an existing file's owner/group/mode, then atomically renames it and
@@ -232,10 +239,10 @@ V_COMPILER="$PWD/build/toolchain/v/v" bash scripts/test_editor_app_asan.sh
 This compiles and runs document regressions, dispatches edits through the actual
 application event route, verifies save/reopen bytes, undo/redo, Find/Replace,
 Unicode grapheme deletion, word shortcuts, overwrite and dirty-close decisions,
-recoverable input errors, project navigation, fuzzy file search, project text
-search, block indentation, line editing and comments, mouse selection, and
-actual raster output. The platform probe checks text geometry, hit testing,
-clipping, resize, and native-resource release.
+recoverable input errors, reload and undo, project navigation, fuzzy file search,
+project text search, block indentation, line editing and comments, mouse
+selection, and actual raster output. The platform probe checks text geometry,
+hit testing, clipping, resize, and native-resource release.
 `build/editor-integration.png` records the rendered application.
 
 The suite first verifies a positive ownership control and two strict compile-only
@@ -277,6 +284,11 @@ Word movement, selection, and deletion passed the macOS AppKit, ownership, and
 ASan/UBSan suites with **V 0.5.3 282ed10** at source revision
 `282ed1064e8b3b9ca3d292cfa5b047a85cc734eb`. Linux arm64 integration and live
 X11 shortcut tests passed using ownership-checked C from the same compiler.
+
+Reload File passed document and application regressions, live AppKit and Linux
+arm64 X11 tests, ownership checks, and ASan/UBSan with unmodified upstream
+**V 0.5.3 ade6ea2** at source revision
+`ade6ea2fb79923e29159dd122288e87907e6ec5a`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

@@ -19,6 +19,7 @@ pub enum PromptKind {
 	replace_value
 	confirm_discard
 	confirm_overwrite
+	confirm_reload
 }
 
 enum PendingAction {

@@ -52,7 +52,7 @@ fn (mut editor Editor) finish_pending() {
 }
 
 fn (mut editor Editor) cancel_prompt() {
-	preserve_scroll := editor.prompt in [.go_to_line, .project_search]
+	preserve_scroll := editor.prompt in [.go_to_line, .project_search, .confirm_reload]
 	editor.dismiss_prompt()
 	editor.pending = .none
 	editor.pending_save_path = ''
@@ -78,6 +78,31 @@ fn (mut editor Editor) save_document() {
 	}
 	editor.report('Saved ' + editor.tabs[active].document.path)
 	if editor.pending != .none { editor.finish_pending() }
+}
+
+fn (mut editor Editor) request_reload() {
+	active := editor.active_tab
+	if !editor.tabs[active].document.has_saved_file() {
+		editor.report('This tab has no file to reload.')
+		return
+	}
+	if editor.tabs[active].document.is_dirty() {
+		editor.begin_prompt(.confirm_reload, ''.to_owned())
+		return
+	}
+	editor.reload_document()
+}
+
+fn (mut editor Editor) reload_document() {
+	editor.dismiss_prompt()
+	active := editor.active_tab
+	editor.tabs[active].document.reload() or {
+		editor.report(err.msg())
+		return
+	}
+	editor.tabs[active].preferred_x = -1
+	editor.changed()
+	editor.report('Reloaded ' + editor.tabs[active].document.path)
 }
 
 fn (mut editor Editor) prompt_insert(text string) {
@@ -140,6 +165,11 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, _ b
 			99 { editor.cancel_prompt() }
 			else {}
 		}
+		return
+	}
+	if editor.prompt == .confirm_reload {
+		modifiers := editorplatform.mod_control | editorplatform.mod_super | editorplatform.mod_alt | editorplatform.mod_shift
+		if key == `r` && event.modifiers & modifiers == 0 { editor.reload_document() }
 		return
 	}
 	if editor.prompt in [.file_picker, .project_search] {

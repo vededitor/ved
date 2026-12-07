@@ -449,6 +449,57 @@ fn test_external_modification_and_readonly_errors_preserve_disk_bytes() {
 	assert document.is_dirty()
 }
 
+fn test_reload_updates_saved_bytes_and_keeps_undo_and_selection() {
+	directory := document_test_directory()
+	defer { os.rmdir_all(directory) or {} }
+	path := os.join_path(directory, 'reload.txt')
+	os.write_file(path, 'first\ncafé\nspare🙂') or { panic(err) }
+	mut document := open_document(path.clone()) or { panic(err) }
+	original_path := document.path.clone()
+	document.set_cursor('first\n'.len, false)
+	document.insert('local ') or { panic(err) }
+	local_offset := 'first\nlocal '.len
+	document.select_range(local_offset + 'café'.len, local_offset)
+	updated := '\xef\xbb\xbfnew\r\nfirst\r\ncafé\r\nspare🙂'
+	os.write_file(path, updated) or { panic(err) }
+	document.reload() or { panic(err) }
+	assert document.text() == 'new\nfirst\ncafé\nspare🙂'
+	assert !document.is_dirty()
+	assert document.path == original_path
+	assert document.line_ending_label() == 'CRLF'
+	assert document.selected_text() == 'café' && document.cursor == 'new\nfirst\n'.len
+	assert document.undo()
+	assert document.text() == 'first\nlocal café\nspare🙂' && document.is_dirty()
+	assert document.selected_text() == 'café' && document.cursor == local_offset
+	assert document.redo() && !document.is_dirty()
+	assert document.selected_text() == 'café' && document.cursor == 'new\nfirst\n'.len
+	document.set_cursor(document.len(), false)
+	document.insert('\ntail') or { panic(err) }
+	document.save() or { panic(err) }
+	assert os.read_file(path) or { panic(err) } == updated + '\r\ntail'
+}
+
+fn test_reload_preserves_utf8_boundaries_and_refreshes_metadata_without_an_edit() {
+	directory := document_test_directory()
+	defer { os.rmdir_all(directory) or {} }
+	path := os.join_path(directory, 'reload.txt')
+	os.write_file(path, 'á\né\n') or { panic(err) }
+	mut document := open_document(path.clone()) or { panic(err) }
+	os.write_file(path, 'é\né\n') or { panic(err) }
+	document.reload() or { panic(err) }
+	assert document.text() == 'é\né\n'
+	os.write_file(path, 'é\n©\n') or { panic(err) }
+	document.reload() or { panic(err) }
+	assert document.text() == 'é\n©\n'
+	os.write_file(path, '\xef\xbb\xbfé\r\n©\r\n') or { panic(err) }
+	document.reload() or { panic(err) }
+	assert document.line_ending_label() == 'CRLF' && !document.is_dirty()
+	assert document.undo() && document.text() == 'é\né\n'
+	assert document.redo() && !document.is_dirty()
+	document.save() or { panic(err) }
+	assert os.read_file(path) or { panic(err) } == '\xef\xbb\xbfé\r\n©\r\n'
+}
+
 fn test_first_save_rejects_an_appeared_file_until_explicit_save_as() {
 	directory := document_test_directory()
 	defer { os.rmdir_all(directory) or {} }
