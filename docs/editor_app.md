@@ -121,7 +121,9 @@ The same document stays active and keeps its unsaved edits. Tab switching
 follows the new order.
 
 Drag a tab by its title and release at the insertion marker to reorder it
-within the visible strip. Escape cancels a drag in progress.
+within the strip. Hold the pointer over an overflow arrow during the drag to
+reveal hidden tabs, then move back into the strip to drop. Escape cancels a
+drag in progress.
 
 Run **Switch Tab** from the Command Palette, or click ▾ beside the overflow
 arrows when tabs are hidden. The picker lists all open tabs in strip order.
@@ -607,6 +609,12 @@ The tab overflow button passed the macOS AppKit and Linux arm64 X11 suites.
 Integration checks covered opening hidden tabs, navigating with both arrows,
 and resizing until every tab fits. Ownership and ASan/UBSan checks passed with
 unmodified upstream **V 0.5.3 763264a** at source revision
+`763264a8b765b06908148570ca00964c555d0819`.
+
+Dragging across tab overflow passed the macOS AppKit and Linux arm64 X11
+suites. Integration checks covered scrolling in both directions, preserving
+unsaved edits, and canceling a drop over an arrow. Ownership and ASan/UBSan
+checks passed with unmodified upstream **V 0.5.3 763264a** at source revision
 `763264a8b765b06908148570ca00964c555d0819`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and

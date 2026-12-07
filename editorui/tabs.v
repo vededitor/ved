@@ -330,9 +330,12 @@ fn (mut editor Editor) draw_tabs() ! {
 		}
 	}
 	if layout.arrows_x < pane_width {
-		editor.window.draw_text(&previous_mark, left + layout.arrows_x + 9, 8, 16, if editor.active_tab > 0 { foreground } else { muted })!
+		previous := if editor.tab_drag.moved { layout.first > 0 } else { editor.active_tab > 0 }
+		next := if editor.tab_drag.moved { layout.first + layout.count < editor.tabs.len } else { editor.active_tab + 1 < editor.tabs.len }
+		editor.window.draw_text(&previous_mark, left + layout.arrows_x + 9, 8, 16,
+			if editor.tab_drag.scroll_direction < 0 { accent } else if previous { foreground } else { muted })!
 		editor.window.draw_text(&next_mark, left + layout.arrows_x + tab_control_width + 9, 8, 16,
-			if editor.active_tab + 1 < editor.tabs.len { foreground } else { muted })!
+			if editor.tab_drag.scroll_direction > 0 { accent } else if next { foreground } else { muted })!
 		list_x := layout.arrows_x + 2 * tab_control_width
 		if list_x < pane_width {
 			list_mark := '▾'

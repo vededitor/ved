@@ -5,6 +5,7 @@ import editorapp
 import editorplatform as platform
 import editorui
 import os
+import time
 
 fn open_tab(mut editor editorui.Editor, path &string) {
 	send(mut editor, `o`, platform.mod_control, ''.to_owned())
@@ -576,6 +577,58 @@ fn check_tab_drag(root &string) ! {
 	send(mut editor, platform.key_tab, backwards, '')
 	assert editor.document().path == os.real_path(first)
 	println('editor integration: tab dragging shows insertion feedback, preserves edits, and handles overflow and canceled drops')
+}
+
+fn hold_tab_drag_arrow(mut editor editorui.Editor, x f64) ! {
+	send_tab_pointer(mut editor, .mouse_move, x, 16)!
+	for _ in 0 .. 2 {
+		time.sleep(220 * time.millisecond)
+		editor.handle_event(&platform.Event{})!
+	}
+}
+
+fn check_tab_drag_autoscroll(root &string) ! {
+	first := os.join_path(*root, 'scroll-drag-first.txt')
+	second := os.join_path(*root, 'scroll-drag-second.txt')
+	third := os.join_path(*root, 'scroll-drag-third.txt')
+	fourth := os.join_path(*root, 'scroll-drag-fourth.txt')
+	os.write_file(first, 'first')!
+	os.write_file(second, 'second')!
+	os.write_file(third, 'third')!
+	os.write_file(fourth, 'fourth')!
+	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(480, 320)!, 480, 320)!
+	control := platform.mod_control
+	send(mut editor, 0, 0, 'unsaved ')
+	send(mut editor, `a`, control, '')
+	editor.open_path(second.clone())!
+	editor.open_path(third.clone())!
+	editor.open_path(fourth.clone())!
+	editor.open_path(first.clone())!
+
+	send_tab_pointer(mut editor, .mouse_down, 32, 16)!
+	hold_tab_drag_arrow(mut editor, 438)!
+	assert editor.document().path == os.real_path(first)
+	send_tab_pointer(mut editor, .mouse_move, 350, 16)!
+	send_tab_pointer(mut editor, .mouse_up, 350, 16)!
+	assert editor.document().selected_text() == 'unsaved first' && editor.document().is_dirty()
+	send(mut editor, platform.key_tab, control | platform.mod_shift, '')
+	assert editor.document().path == os.real_path(fourth)
+	send(mut editor, platform.key_tab, control, '')
+	assert editor.document().path == os.real_path(first)
+
+	send_tab_pointer(mut editor, .mouse_down, 210, 16)!
+	hold_tab_drag_arrow(mut editor, 410)!
+	send_tab_pointer(mut editor, .mouse_move, 32, 16)!
+	send_tab_pointer(mut editor, .mouse_up, 32, 16)!
+	send(mut editor, platform.key_tab, control, '')
+	assert editor.document().path == os.real_path(second)
+
+	send_tab_pointer(mut editor, .mouse_down, 32, 16)!
+	hold_tab_drag_arrow(mut editor, 438)!
+	send_tab_pointer(mut editor, .mouse_up, 438, 16)!
+	send(mut editor, platform.key_tab, control, '')
+	assert editor.document().path == os.real_path(second)
+	println('editor integration: tab drags scroll both ways, preserve unsaved edits, and cancel when released over an arrow')
 }
 
 fn check_switch_tab(root &string) ! {

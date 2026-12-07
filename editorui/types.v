@@ -174,6 +174,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 		.none {
 			if editor.prompt == .file_picker { editor.advance_file_picker() }
 			if editor.prompt == .project_search { editor.advance_project_search() }
+			editor.advance_tab_drag_scroll()
 		}
 		.close {
 			editor.cancel_tab_drag()

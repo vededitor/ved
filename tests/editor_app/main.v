@@ -153,6 +153,7 @@ fn main() {
 	check_middle_click_close(&root) or { panic(err) }
 	check_move_tabs(&root) or { panic(err) }
 	check_tab_drag(&root) or { panic(err) }
+	check_tab_drag_autoscroll(&root) or { panic(err) }
 	check_switch_tab(&root) or { panic(err) }
 	check_save_all(&root) or { panic(err) }
 	check_save_all_cancel(&root) or { panic(err) }

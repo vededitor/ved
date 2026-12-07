@@ -382,12 +382,23 @@ fn check_live_macos(path &string) {
 	assert C.zp_test_post_key(c't', 17, 3) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().text() == 'external\n'
+	assert C.zp_test_post_click(250, 16, 2, 1) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert C.zp_test_post_drag(438, 16) != 0
+	pump_appkit(mut editor, .mouse_move)
+	time.sleep(230 * time.millisecond)
+	pump_appkit(mut editor, .none)
+	assert C.zp_test_post_drag(350, 16) != 0
+	pump_appkit(mut editor, .mouse_move)
+	assert C.zp_test_post_click(350, 16, 2, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
+	assert editor.document().text() == 'external\n'
 	assert C.zp_test_post_click(466, 16, 2, 1) != 0
 	pump_appkit(mut editor, .mouse_down)
 	assert editor.prompt == .tab_picker
 	assert C.zp_test_post_click(466, 16, 2, 0) != 0
 	pump_appkit(mut editor, .mouse_up)
-	assert C.zp_test_post_key(c'\uf701', 125, 0) != 0
+	assert C.zp_test_post_key(c'\uf700', 126, 0) != 0
 	pump_appkit(mut editor, .key_down)
 	assert C.zp_test_post_key(c'\r', 36, 0) != 0
 	pump_appkit(mut editor, .key_down)
