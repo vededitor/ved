@@ -1,0 +1,8 @@
+module main
+import editorsignaturehelp
+fn consume(value editorsignaturehelp.Editor) { assert value.auto_signature_help_enabled() }
+fn main() {
+ editor := editorsignaturehelp.new_editor('call()'.to_owned(), [])
+ consume(editor)
+ consume(editor) // expected: use of moved value: `editor`
+}
