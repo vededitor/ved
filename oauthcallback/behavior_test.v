@@ -12,6 +12,7 @@ struct TestHost {
 mut:
 	busy_remaining int
 	fatal_bind bool
+	non_bind_error_code_one bool
 	non_tcp bool
 	bind_ports []u16
 	tasks []CallbackTask
@@ -36,6 +37,7 @@ mut:
 }
 fn (mut host TestHost) bind(_ &string, port u16) !BoundServer {
 	host.bind_ports << port
+	if host.non_bind_error_code_one { return error_with_code('non-bind permission error', 1) }
 	if host.fatal_bind { return BindError{kind: .other, detail: 'permission denied'} }
 	if host.busy_remaining > 0 { host.busy_remaining--; return BindError{kind: .address_in_use, detail: 'address in use'} }
 	return BoundServer{handle: handle(1), port: if host.non_tcp { ?u16(none) } else { ?u16(if port == 0 { u16(32123) } else { port }) }}
@@ -200,4 +202,18 @@ fn test_failed_cancel_does_not_prevent_rebind_and_non_tcp_releases_listener() {
 	_ := start_oauth_callback_server(mut host) or { message = err.msg(); StartedServer{receiver: handle(6)} }
 	assert message == 'server not bound to a TCP address'
 	assert host.tasks.len == 0 && C.oauth_handle_count(1) == 1
+}
+
+fn test_non_bind_error_with_matching_numeric_code_does_not_cancel_or_retry() {
+	mut host := TestHost{non_bind_error_code_one: true}
+	name := 'localhost'
+	if server := try_bind_with_cancel(&name, 1455, mut host) {
+		drop_owned(server)
+		assert false, 'a non-bind error must be returned immediately'
+	} else {
+		assert err.msg() == 'Failed to bind loopback listener for OAuth callback on localhost:1455: non-bind permission error'
+	}
+	assert host.bind_ports == [u16(1455)]
+	assert host.sleeps.len == 0 && host.connect_timeouts.len == 0
+	assert host.writes.len == 0 && host.warnings.len == 0
 }

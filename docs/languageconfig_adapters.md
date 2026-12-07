@@ -3,6 +3,8 @@
 The port preserves every configuration field, default construction, matcher
 ordering, override selection, legacy/new block comment decoding, paired bracket
 scope extraction and all regex serialization/schema functions.
+File loading validates UTF-8 before invoking the TOML decoder, preserving Rust's
+`read_to_string` rejection of invalid encoded file contents.
 
 TOML/Serde and the Rust `regex` compiler are external crates. `TomlDecoder` and
 `RegexCompiler` are explicit typed function boundaries; `missing_toml_decoder`

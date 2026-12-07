@@ -2,6 +2,7 @@
 module languageconfig
 
 import sync.arc
+import os
 
 fn decode_fixture(source &string) !LanguageConfig {
 	if *source != 'name = "Example"' { return error('invalid fixture TOML') }
@@ -11,6 +12,15 @@ fn decode_fixture(source &string) !LanguageConfig {
 fn compile_fixture(source &string) !Regex {
 	if source.contains('[') { return error('invalid pattern') }
 	return Regex{ source: source.clone() }
+}
+
+fn decode_invalid_utf8_must_not_run(_ &string) !LanguageConfig {
+	panic('invalid UTF-8 reached the TOML decoder')
+}
+
+fn decode_unicode_fixture(source &string) !LanguageConfig {
+	if *source != 'name = "Café λ 😀"' { return error('invalid Unicode fixture TOML') }
+	return LanguageConfig{name: 'Café λ 😀'.to_owned(), matcher: arc.new(LanguageMatcher{})}
 }
 
 fn test_defaults_and_shared_matcher_clone() {
@@ -34,6 +44,22 @@ fn test_decoder_propagates_input_and_errors_without_consuming_source() {
 	} else {
 		assert err.msg().contains('unavailable')
 	}
+}
+
+fn test_load_rejects_invalid_utf8_before_decoder_and_accepts_valid_unicode() {
+	path := os.join_path(os.temp_dir(), 'languageconfig-load-${os.getpid()}.toml')
+	defer { os.rm(path) or {} }
+	invalid := [u8(0xff), 0xc3, 0x28].bytestr()
+	os.write_file(path, invalid)!
+	if config := load(&path, decode_invalid_utf8_must_not_run) {
+		drop_owned(config)
+		assert false, 'invalid UTF-8 must fail before decoding'
+	} else {
+		assert err.msg() == 'stream did not contain valid UTF-8'
+	}
+	os.write_file(path, 'name = "Café λ 😀"')!
+	config := load(&path, decode_unicode_fixture)!
+	assert config.name == 'Café λ 😀'
 }
 
 fn test_matcher_total_order_and_optional_patterns() {

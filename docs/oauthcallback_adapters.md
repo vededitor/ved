@@ -13,6 +13,9 @@ DNS/TCP operations, thread executor, one-shot runtime, monotonic clock and logge
 It must schedule the consumed `CallbackTask`, supply monotonically increasing
 milliseconds, classify bind address-in-use errors as `BindError`, and resolve
 the first socket address. It must honor the requested connect/read/write timeouts.
+The retry path checks both the `BindError` type and its address-in-use kind;
+other error implementations are returned immediately even if their numeric code
+matches the address-in-use enum value.
 The URL parser must return the normalized path and optional query of the supplied
 absolute URL; the local handler performs the path and query validation. No native
 listener is installed by this standalone module.

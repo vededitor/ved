@@ -4,6 +4,7 @@ module languageconfig
 
 import os
 import sync.arc
+import encoding.utf8.validate
 
 pub const file_name = 'config.toml'
 
@@ -73,6 +74,9 @@ pub fn from_toml(config &string, decode TomlDecoder) !LanguageConfig { return de
 
 pub fn load(config_path &string, decode TomlDecoder) !LanguageConfig {
 	config := os.read_file(*config_path)!
+	if !validate.utf8_data(config.str, config.len) {
+		return error('stream did not contain valid UTF-8')
+	}
 	return from_toml(&config, decode)!
 }
 

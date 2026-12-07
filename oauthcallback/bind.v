@@ -25,7 +25,8 @@ pub fn try_bind_with_cancel(hostname &string, port u16, mut host Host) !BoundSer
 		if server := host.bind(hostname, port) {
 			return server
 		} else {
-			if err.code() != int(BindFailure.address_in_use) { return error('Failed to bind loopback listener for OAuth callback on ${addr}: ${err.msg()}') }
+			is_address_in_use := if err is BindError { err.kind == .address_in_use } else { false }
+			if !is_address_in_use { return error('Failed to bind loopback listener for OAuth callback on ${addr}: ${err.msg()}') }
 			last_error = err.msg()
 			if !cancel_attempted {
 				cancel_attempted = true
