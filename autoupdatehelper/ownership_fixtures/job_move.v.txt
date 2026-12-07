@@ -1,0 +1,8 @@
+module main
+import autoupdatehelper
+fn main() {
+	job := autoupdatehelper.mkdir('old')
+	owned_jobs := [job]
+	println(job.name) // expected: use of moved value
+	println(owned_jobs.len)
+}

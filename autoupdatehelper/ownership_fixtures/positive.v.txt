@@ -1,0 +1,12 @@
+module main
+import autoupdatehelper
+fn main() {
+	job := autoupdatehelper.mkdir('old')
+	owned_jobs := [job]
+	assert owned_jobs[0].name == 'old'
+	base := 'app'
+	args := ['--user-data-dir'.to_owned(), 'path with spaces'.to_owned()]
+	command := autoupdatehelper.zed_launch_command(&base, &args)
+	assert command.arguments == args
+	assert command.program.ends_with('Zed.exe')
+}

@@ -1,0 +1,10 @@
+module main
+import creasemap
+fn bad() &creasemap.Crease[creasemap.Anchor] {
+ snapshot:=creasemap.MultiBufferSnapshot{host:creasemap.FixedSnapshot{}}
+ mut creases:=creasemap.new_map(&snapshot)
+ creases.insert([creasemap.simple(creasemap.Range[creasemap.Anchor]{},creasemap.FoldPlaceholder{text:'x'})],&snapshot)
+ owned:=creases.snapshot()
+ return owned.query_row(0,&snapshot) or {panic('missing')} // expected: cannot return a reference to local storage
+}
+fn main() {_=bad()}

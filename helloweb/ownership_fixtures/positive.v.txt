@@ -1,0 +1,10 @@
+module main
+import helloweb
+fn main() {
+ job:=helloweb.PrimeJob{start:0,end:100}
+ assert job.execute()==25
+ assert job.end==100
+ query:='?backend=webgpu'.to_owned()
+ assert helloweb.requested_backend(&query)==.web_gpu
+ assert query.len>0
+}

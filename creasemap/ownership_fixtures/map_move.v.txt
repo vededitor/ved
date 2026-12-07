@@ -1,0 +1,9 @@
+module main
+import creasemap
+fn consume(value creasemap.CreaseMap) {}
+fn main() {
+ snapshot := creasemap.MultiBufferSnapshot{host:creasemap.FixedSnapshot{}}
+ creases := creasemap.new_map(&snapshot)
+ consume(creases)
+ _ = creases.snapshot() // expected: use of moved value
+}

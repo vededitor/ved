@@ -1,0 +1,10 @@
+module main
+import autoupdatehelper
+fn main() {
+	base := 'app'
+	args := []string{}
+	command := autoupdatehelper.zed_launch_command(&base, &args)
+	moved := command
+	println(command.program) // expected: use of moved value
+	println(moved.program)
+}

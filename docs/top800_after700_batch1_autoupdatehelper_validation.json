@@ -1,0 +1,124 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 6e6cd11",
+    "launcher_version": "V 0.5.3 6e6cd11",
+    "revision": "6e6cd114a0c0e26da3b296a75299bcf7b47a3fef",
+    "upstream_modified": false,
+    "entrypoint": "v3_ownership",
+    "ownership_entrypoint": "v3_ownership",
+    "embedded_revision": "6e6cd11",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "6d12c759bff919c12046bbb57febeea734e0a20db170b77ee6efd6bac8be7cf8",
+    "ownership_executable_sha256": "6d12c759bff919c12046bbb57febeea734e0a20db170b77ee6efd6bac8be7cf8"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after700_batch1.py": "bafb5b41516ff85e1f6ae528cca9edf8c6e7357553af53151bb7fbe2ba8d0407",
+    "scripts/audit_top800_after700_batch1.py": "51270518f49599c021e798102a1442ee1c38ecc37f7156fc7a8062faa50fbcb8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/autoupdatehelper_translation.json": "6903f41ac0d959a4d79e92c27bc2fbcda75207ab6a8df1387850ff4964c9f677"
+  },
+  "source_audit": {
+    "rank": 716,
+    "module": "autoupdatehelper",
+    "source_path": "crates/auto_update_helper/src/updater.rs",
+    "source_blob": "d8dcb7311b16ed3765caff4533a2b9037de5e926",
+    "production_functions": 10,
+    "production_comment_tokens": 25,
+    "passed": true
+  },
+  "module": {
+    "rank": 716,
+    "module": "autoupdatehelper",
+    "source_path": "crates/auto_update_helper/src/updater.rs",
+    "source_blob": "d8dcb7311b16ed3765caff4533a2b9037de5e926",
+    "production_functions": 10,
+    "production_comment_tokens": 25,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "autoupdatehelper/behavior_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "autoupdatehelper/ownership_fixtures/command_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after700_batch1/autoupdatehelper/autoupdatehelper_command_move.v:8:10: error: use of moved value: `command`; move occurs because `command` has type `autoupdatehelper.LaunchCommand`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "autoupdatehelper/ownership_fixtures/job_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after700_batch1/autoupdatehelper/autoupdatehelper_job_move.v:6:10: error: use of moved value: `job`; move occurs because `job` has type `autoupdatehelper.Job`, which does not implement `Copy`; value moved to `owned_jobs[0]`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "autoupdatehelper/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 5
+  },
+  "fingerprints": {
+    "autoupdatehelper/behavior_test.v": "51e90fda7e24c3313f2d2592ce33be1427afff1bbd30ebafd3a7c8fbf51e754a",
+    "autoupdatehelper/ownership_fixtures/command_move.v.txt": "3a2572d6ce27eead1757672d47ae27eca12b9fac92697c00dbf4abd328713eb5",
+    "autoupdatehelper/ownership_fixtures/job_move.v.txt": "a8a7a0192a5dee05b0bb1e608e3c162b9858c515dc5bf9bd3c974a54e27c2891",
+    "autoupdatehelper/ownership_fixtures/positive.v.txt": "aa9ad527a5b9cd705185d617336338589309dd17acdb7c04c2275d367de8d5e8",
+    "autoupdatehelper/updater.v": "c7fe438ba3afd8428128cce27fbe90ef35dee4a2064c9f855d0d3f5259c9f2a0"
+  }
+}

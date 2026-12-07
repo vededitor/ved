@@ -1,0 +1,8 @@
+module main
+import helloweb
+fn take(job helloweb.PrimeJob) {}
+fn main() {
+ job:=helloweb.PrimeJob{start:0,end:10}
+ take(job)
+ _=job.execute() // expected: use of moved value
+}

@@ -1,0 +1,11 @@
+module main
+import creasemap
+fn main() {
+ snapshot:=creasemap.MultiBufferSnapshot{host:creasemap.FixedSnapshot{}}
+ mut creases:=creasemap.new_map(&snapshot)
+ ids:=creases.insert([creasemap.simple(creasemap.Range[creasemap.Anchor]{},creasemap.FoldPlaceholder{text:'fold'.to_owned()})],&snapshot)
+ saved:=creases.snapshot()
+ creases.remove(ids,&snapshot)
+ assert saved.query_row(0,&snapshot)!=none
+ assert creases.snapshot().creases().len==0
+}

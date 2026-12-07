@@ -1,0 +1,217 @@
+{
+  "module": "helloweb",
+  "rank": 782,
+  "source_path": "crates/gpui_web/examples/hello_web/main.rs",
+  "source_blob": "31f30431e2a15963d7277047d0301e2510a90616",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      464
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "is_prime",
+      "rust_owner": "free",
+      "source_line": 10,
+      "file": "helloweb/app.v",
+      "symbols": [
+        "is_prime"
+      ]
+    },
+    {
+      "rust": "count_primes_in_range",
+      "rust_owner": "free",
+      "source_line": 34,
+      "file": "helloweb/app.v",
+      "symbols": [
+        "count_primes_in_range"
+      ]
+    },
+    {
+      "rust": "label",
+      "rust_owner": "impl Preset",
+      "source_line": 58,
+      "file": "helloweb/app.v",
+      "symbols": [
+        "Preset.label"
+      ]
+    },
+    {
+      "rust": "value",
+      "rust_owner": "impl Preset",
+      "source_line": 66,
+      "file": "helloweb/app.v",
+      "symbols": [
+        "Preset.value"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl HelloWeb",
+      "source_line": 101,
+      "file": "helloweb/app.v",
+      "symbols": [
+        "new_app"
+      ]
+    },
+    {
+      "rust": "start_search",
+      "rust_owner": "impl HelloWeb",
+      "source_line": 110,
+      "file": "helloweb/app.v",
+      "symbols": [
+        "HelloWeb.start_search"
+      ]
+    },
+    {
+      "rust": "format_number",
+      "rust_owner": "free",
+      "source_line": 171,
+      "file": "helloweb/app.v",
+      "symbols": [
+        "format_number"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for HelloWeb",
+      "source_line": 199,
+      "file": "helloweb/render.v",
+      "symbols": [
+        "HelloWeb.render"
+      ]
+    },
+    {
+      "rust": "requested_backend",
+      "rust_owner": "free",
+      "source_line": 407,
+      "file": "helloweb/platform.v",
+      "symbols": [
+        "requested_backend"
+      ]
+    },
+    {
+      "rust": "main",
+      "rust_owner": "free",
+      "source_line": 436,
+      "file": "helloweb/platform.v",
+      "symbols": [
+        "main_application"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 10,
+      "text": "// ---------------------------------------------------------------------------",
+      "file": "helloweb/source_comments.v"
+    },
+    {
+      "source_line": 11,
+      "text": "// Prime counting (intentionally brute-force so it hammers the CPU)",
+      "file": "helloweb/source_comments.v"
+    },
+    {
+      "source_line": 12,
+      "text": "// ---------------------------------------------------------------------------",
+      "file": "helloweb/source_comments.v"
+    },
+    {
+      "source_line": 44,
+      "text": "// ---------------------------------------------------------------------------",
+      "file": "helloweb/source_comments.v"
+    },
+    {
+      "source_line": 45,
+      "text": "// App state",
+      "file": "helloweb/source_comments.v"
+    },
+    {
+      "source_line": 46,
+      "text": "// ---------------------------------------------------------------------------",
+      "file": "helloweb/source_comments.v"
+    },
+    {
+      "source_line": 183,
+      "text": "// ---------------------------------------------------------------------------",
+      "file": "helloweb/source_comments.v"
+    },
+    {
+      "source_line": 184,
+      "text": "// Render",
+      "file": "helloweb/source_comments.v"
+    },
+    {
+      "source_line": 185,
+      "text": "// ---------------------------------------------------------------------------",
+      "file": "helloweb/source_comments.v"
+    },
+    {
+      "source_line": 202,
+      "text": "// -- Preset buttons --",
+      "file": "helloweb/source_comments.v"
+    },
+    {
+      "source_line": 232,
+      "text": "// -- Go button --",
+      "file": "helloweb/source_comments.v"
+    },
+    {
+      "source_line": 253,
+      "text": "// -- Progress / result area --",
+      "file": "helloweb/source_comments.v"
+    },
+    {
+      "source_line": 319,
+      "text": "// -- History log --",
+      "file": "helloweb/source_comments.v"
+    },
+    {
+      "source_line": 336,
+      "text": "// -- Layout --",
+      "file": "helloweb/source_comments.v"
+    },
+    {
+      "source_line": 346,
+      "text": "// Title",
+      "file": "helloweb/source_comments.v"
+    },
+    {
+      "source_line": 358,
+      "text": "// Controls",
+      "file": "helloweb/source_comments.v"
+    },
+    {
+      "source_line": 378,
+      "text": "// Status",
+      "file": "helloweb/source_comments.v"
+    },
+    {
+      "source_line": 389,
+      "text": "// History",
+      "file": "helloweb/source_comments.v"
+    },
+    {
+      "source_line": 407,
+      "text": "// ---------------------------------------------------------------------------",
+      "file": "helloweb/source_comments.v"
+    },
+    {
+      "source_line": 408,
+      "text": "// Entry point",
+      "file": "helloweb/source_comments.v"
+    },
+    {
+      "source_line": 409,
+      "text": "// ---------------------------------------------------------------------------",
+      "file": "helloweb/source_comments.v"
+    }
+  ],
+  "ownership": "TaskHandle and ApplicationHandle have real Drop cleanup and retain Arc owners of native adapters. PrimeJob is move-only. Rust thread-local ApplicationHandle is returned as an owned handle for the embedding host to retain.",
+  "external_boundaries": [
+    "TaskRuntime dispatches jobs to background workers and completions to the UI; no schedule placeholder reports successful work.",
+    "WebRuntime supplies the browser/application/font/window APIs. Node is a complete declarative rendering contract."
+  ]
+}

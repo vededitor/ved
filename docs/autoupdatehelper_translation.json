@@ -1,0 +1,219 @@
+{
+  "module": "autoupdatehelper",
+  "rank": 716,
+  "source_path": "crates/auto_update_helper/src/updater.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "d8dcb7311b16ed3765caff4533a2b9037de5e926",
+  "production_ranges": [
+    [
+      1,
+      450
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "mkdir",
+      "rust_owner": "impl Job",
+      "source_line": 30,
+      "file": "autoupdatehelper/updater.v",
+      "symbols": [
+        "mkdir"
+      ]
+    },
+    {
+      "rust": "mkdir_if_exists",
+      "rust_owner": "impl Job",
+      "source_line": 45,
+      "file": "autoupdatehelper/updater.v",
+      "symbols": [
+        "mkdir_if_exists"
+      ]
+    },
+    {
+      "rust": "move_file",
+      "rust_owner": "impl Job",
+      "source_line": 70,
+      "file": "autoupdatehelper/updater.v",
+      "symbols": [
+        "move_file"
+      ]
+    },
+    {
+      "rust": "move_if_exists",
+      "rust_owner": "impl Job",
+      "source_line": 102,
+      "file": "autoupdatehelper/updater.v",
+      "symbols": [
+        "move_if_exists"
+      ]
+    },
+    {
+      "rust": "rmdir_nofail",
+      "rust_owner": "impl Job",
+      "source_line": 144,
+      "file": "autoupdatehelper/updater.v",
+      "symbols": [
+        "rmdir_nofail"
+      ]
+    },
+    {
+      "rust": "p",
+      "rust_owner": "free",
+      "source_line": 168,
+      "file": "autoupdatehelper/updater.v",
+      "symbols": [
+        "p"
+      ]
+    },
+    {
+      "rust": "p",
+      "rust_owner": "free",
+      "source_line": 218,
+      "file": "autoupdatehelper/updater.v",
+      "symbols": [
+        "p"
+      ]
+    },
+    {
+      "rust": "release_file_handles",
+      "rust_owner": "free",
+      "source_line": 274,
+      "file": "autoupdatehelper/updater.v",
+      "symbols": [
+        "release_file_handles"
+      ]
+    },
+    {
+      "rust": "zed_launch_command",
+      "rust_owner": "free",
+      "source_line": 367,
+      "file": "autoupdatehelper/updater.v",
+      "symbols": [
+        "zed_launch_command"
+      ]
+    },
+    {
+      "rust": "perform_update",
+      "rust_owner": "free",
+      "source_line": 373,
+      "file": "autoupdatehelper/updater.v",
+      "symbols": [
+        "perform_update"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 172,
+      "text": "// Move old files"
+    },
+    {
+      "source_line": 173,
+      "text": "// Not deleting because installing new files can fail"
+    },
+    {
+      "source_line": 179,
+      "text": "//"
+    },
+    {
+      "source_line": 180,
+      "text": "// TODO: remove after a few weeks once everyone is on the new version and this file never exists"
+    },
+    {
+      "source_line": 189,
+      "text": "//"
+    },
+    {
+      "source_line": 191,
+      "text": "// Copy new files"
+    },
+    {
+      "source_line": 195,
+      "text": "//"
+    },
+    {
+      "source_line": 206,
+      "text": "//"
+    },
+    {
+      "source_line": 208,
+      "text": "// Cleanup installer and updates folder"
+    },
+    {
+      "source_line": 211,
+      "text": "// Cleanup old installation"
+    },
+    {
+      "source_line": 274,
+      "text": "/// Attempts to use Windows Restart Manager to release file handles held by other processes"
+    },
+    {
+      "source_line": 275,
+      "text": "/// (e.g., Explorer.exe) on the files we need to move during the update."
+    },
+    {
+      "source_line": 276,
+      "text": "///"
+    },
+    {
+      "source_line": 277,
+      "text": "/// This is a best-effort operation - if it fails, we'll still try the update and rely on"
+    },
+    {
+      "source_line": 278,
+      "text": "/// the retry logic."
+    },
+    {
+      "source_line": 280,
+      "text": "// Files that commonly get locked by Explorer or other processes"
+    },
+    {
+      "source_line": 293,
+      "text": "// Start a Restart Manager session"
+    },
+    {
+      "source_line": 305,
+      "text": "// Ensure we end the session when done"
+    },
+    {
+      "source_line": 310,
+      "text": "// Convert paths to wide strings for Windows API"
+    },
+    {
+      "source_line": 332,
+      "text": "// Register the files we want to modify"
+    },
+    {
+      "source_line": 338,
+      "text": "// Check if any processes are using these files"
+    },
+    {
+      "source_line": 354,
+      "text": "// Request processes to release their handles"
+    },
+    {
+      "source_line": 355,
+      "text": "// RmShutdown with flags=0 asks applications to release handles gracefully"
+    },
+    {
+      "source_line": 356,
+      "text": "// For Explorer, this typically releases icon cache handles without closing Explorer"
+    },
+    {
+      "source_line": 381,
+      "text": "// Try to release file handles before starting the update"
+    }
+  ],
+  "ownership_adaptations": [
+    {
+      "rust_type": "Job",
+      "v_type": "Job",
+      "policy": "Move-only tagged closure environments own copies of static captured paths; all execution borrows Job and application path."
+    },
+    {
+      "rust_type": "scopeguard guard",
+      "v_type": "defer",
+      "policy": "End Restart Manager session on every return path, including registration/shutdown errors."
+    }
+  ]
+}
