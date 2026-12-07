@@ -34,6 +34,7 @@ enum PendingAction {
 	none
 	close_tab
 	close_other_tabs
+	close_tabs_to_right
 	quit
 	save_all
 }
@@ -76,6 +77,7 @@ mut:
 	pending           PendingAction
 	next_close_tab    int
 	tab_to_keep       int
+	tab_after_close   int
 	save_all          SaveAll
 	prompt_text       string
 	prompt_cursor     int

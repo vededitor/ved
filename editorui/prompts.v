@@ -37,7 +37,7 @@ fn (mut editor Editor) finish_pending() {
 			editor.save_all.saved++
 			editor.advance_save_all()
 		}
-		.close_other_tabs, .quit { editor.advance_close_tabs() }
+		.close_other_tabs, .close_tabs_to_right, .quit { editor.advance_close_tabs() }
 	}
 }
 
@@ -47,6 +47,7 @@ fn (mut editor Editor) cancel_prompt() {
 	message := match editor.pending {
 		.save_all { 'Save All canceled. ' + editor.save_all.summary() }
 		.close_other_tabs { 'Close Other Tabs canceled.'.to_owned() }
+		.close_tabs_to_right { 'Close Tabs to the Right canceled.'.to_owned() }
 		else { ''.to_owned() }
 	}
 	editor.dismiss_prompt()

@@ -146,6 +146,7 @@ fn main() {
 	println('editor integration: routed input, Unicode graphemes, undo/redo, find/replace, atomic save/reopen, overwrite decisions, canceled paste, recoverable input errors, mouse selection, dirty close, and real raster output passed')
 	check_document_tabs(&root)
 	check_close_other_tabs(&root) or { panic(err) }
+	check_close_tabs_to_right(&root) or { panic(err) }
 	check_tab_menu(&root) or { panic(err) }
 	check_save_all(&root) or { panic(err) }
 	check_save_all_cancel(&root) or { panic(err) }

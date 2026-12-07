@@ -350,6 +350,11 @@ xdotool key --clearmodifiers Return
 wait_for_tab save-all-scratch.txt
 [[ "$(cat "$save_all_scratch")" == 'untitled edit' ]]
 xdotool mousemove --window "$window_id" 270 16 click 3
+xdotool key --clearmodifiers Down Down Return
+wait_for_tab save-all-named.txt
+xdotool key --clearmodifiers ctrl+shift+t
+wait_for_tab save-all-scratch.txt
+xdotool mousemove --window "$window_id" 270 16 click 3
 xdotool key --clearmodifiers Down Return
 wait_for_tab save-all-named.txt
 xdotool key --clearmodifiers ctrl+shift+t

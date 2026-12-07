@@ -179,6 +179,77 @@ fn check_close_other_tabs(root &string) ! {
 	println('editor integration: Close Other Tabs preserves edits on cancel and restores closed files in tab order')
 }
 
+fn check_close_tabs_to_right(root &string) ! {
+	left := os.join_path(*root, 'close-right-left.txt')
+	anchor := os.join_path(*root, 'close-right-anchor.txt')
+	right := os.join_path(*root, 'close-right-saved.txt')
+	scratch := os.join_path(*root, 'close-right-scratch.txt')
+	os.write_file(left, 'left')!
+	os.write_file(anchor, 'anchor')!
+	os.write_file(right, 'right')!
+	mut editor := editorui.new_editor(editorapp.open_document(left.clone())!, platform.headless(820, 320)!, 820, 320)!
+	control := platform.mod_control
+	shift := control | platform.mod_shift
+	enter := platform.key_enter
+	send(mut editor, 0, 0, 'edit ')
+	send(mut editor, `a`, control, '')
+	editor.open_path(anchor.clone())!
+	send(mut editor, 0, 0, 'edit ')
+	editor.open_path(right.clone())!
+	send(mut editor, 0, 0, 'edit ')
+	send(mut editor, `n`, control, '')
+	send(mut editor, 0, 0, 'untitled edit')
+	open_command_palette(mut editor, 'close tabs to the right')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.status == 'No tabs to the right.'
+	assert editor.document().text() == 'untitled edit'
+
+	editor.open_path(left.clone())!
+	// Use the second tab as the anchor while keeping the first tab active.
+	anchor_click := platform.Event{ kind: .mouse_down, button: 3, x: 210, y: 16 }
+	editor.handle_event(&anchor_click)!
+	for _ in 0 .. 2 { send(mut editor, platform.key_down, 0, '') }
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .confirm_discard && editor.document().path == os.real_path(right)
+	send(mut editor, `d`, 0, '')
+	assert editor.prompt == .confirm_discard && editor.document().text() == 'untitled edit'
+	send(mut editor, `s`, 0, '')
+	assert editor.prompt == .save_as
+	send(mut editor, platform.key_escape, 0, '')
+	assert editor.prompt == .none && editor.status == 'Close Tabs to the Right canceled.'
+	assert editor.document().text() == 'untitled edit' && !os.exists(scratch)
+	editor.open_path(right.clone())!
+	assert editor.document().text() == 'edit right' && editor.document().is_dirty()
+
+	editor.open_path(left.clone())!
+	editor.handle_event(&anchor_click)!
+	for _ in 0 .. 2 { send(mut editor, platform.key_down, 0, '') }
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .confirm_discard && editor.document().path == os.real_path(right)
+	send(mut editor, `d`, 0, '')
+	send(mut editor, `s`, 0, '')
+	submit_save_path(mut editor, &scratch)
+	assert editor.prompt == .none && editor.document().path == os.real_path(left)
+	assert editor.document().selected_text() == 'edit left' && editor.document().is_dirty()
+	send(mut editor, platform.key_tab, control, '')
+	assert editor.document().path == os.real_path(anchor) && editor.document().text() == 'edit anchor'
+	assert os.read_file(left)! == 'left' && os.read_file(anchor)! == 'anchor'
+	send(mut editor, platform.key_tab, control, '')
+	assert editor.document().path == os.real_path(left)
+	send(mut editor, `t`, shift, '')
+	assert editor.document().path == os.real_path(right) && editor.document().text() == 'right'
+	send(mut editor, `t`, shift, '')
+	assert editor.document().path == os.real_path(scratch) && editor.document().text() == 'untitled edit'
+
+	editor.open_path(anchor.clone())!
+	open_command_palette(mut editor, 'close tabs to the right')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(anchor)
+	send(mut editor, platform.key_tab, control, '')
+	assert editor.document().path == os.real_path(left)
+	println('editor integration: Close Tabs to the Right keeps earlier edits and active tabs, supports cancel, and preserves reopen order')
+}
+
 fn check_tab_menu(root &string) ! {
 	project := os.join_path(*root, 'tab-menu')
 	os.mkdir(project)!

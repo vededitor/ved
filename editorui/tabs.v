@@ -100,9 +100,26 @@ fn (mut editor Editor) close_other_tabs(keep int) {
 		editor.report('No other tabs to close.')
 		return
 	}
-	editor.pending = .close_other_tabs
+	editor.begin_close_tabs(.close_other_tabs, keep)
+}
+
+fn (mut editor Editor) close_tabs_to_right(keep int) {
+	if keep + 1 >= editor.tabs.len {
+		editor.report('No tabs to the right.')
+		return
+	}
+	editor.begin_close_tabs(.close_tabs_to_right, keep)
+}
+
+fn (mut editor Editor) begin_close_tabs(action PendingAction, keep int) {
+	editor.pending = action
 	editor.tab_to_keep = keep
+	editor.tab_after_close = keep
 	editor.next_close_tab = 0
+	if action == .close_tabs_to_right {
+		editor.next_close_tab = keep + 1
+		editor.tab_after_close = imin(editor.active_tab, keep)
+	}
 	editor.finish_pending()
 }
 
@@ -113,7 +130,8 @@ fn (mut editor Editor) confirm_tab_close(index int) {
 }
 
 fn (mut editor Editor) advance_close_tabs() {
-	keep := if editor.pending == .close_other_tabs { editor.tab_to_keep } else { -1 }
+	keep := if editor.pending == .quit { -1 } else { editor.tab_to_keep }
+	first := if editor.pending == .close_tabs_to_right { keep + 1 } else { 0 }
 	// Defer removal until every dirty tab is resolved so Cancel keeps all buffers.
 	for index in editor.next_close_tab .. editor.tabs.len {
 		if index == keep || !editor.tabs[index].document.is_dirty() { continue }
@@ -126,9 +144,9 @@ fn (mut editor Editor) advance_close_tabs() {
 		editor.running = false
 		return
 	}
-	editor.activate_tab(keep)
+	editor.activate_tab(editor.tab_after_close)
 	// Removing from the right preserves the positions used by Reopen Closed Tab.
-	for index := editor.tabs.len - 1; index >= 0; index-- {
+	for index := editor.tabs.len - 1; index >= first; index-- {
 		if index != keep { editor.remove_tab(index) }
 	}
 }
