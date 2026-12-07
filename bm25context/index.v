@@ -20,7 +20,7 @@ pub fn add_term_frequencies(mut terms map[string]int, tokens []string, weight in
 
 pub fn git_ls_files(path &string, mut disk DiskApi) ![]string {
  output := disk.run_git_ls_files(path) or { return error('failed to run git ls-files in ${*path}: ${err.msg()}') }
- if !output.succeeded { return error('git ls-files failed in ${*path} with status ${output.status}: ${output.stderr.trim_space()}') }
+ if !output.succeeded { return error('git ls-files failed in ${*path} with status ${output.status}: ${output.stderr.trim(rust_whitespace)}') }
  if !utf8.validate_str(output.stdout) { return error('git ls-files output was not valid UTF-8') }
  mut paths := []string{cap: output.stdout.count('\x00') + 1}
  for item in output.stdout.split('\x00') { if item.len > 0 { paths << item.clone() } }

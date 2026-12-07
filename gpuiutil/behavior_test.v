@@ -234,7 +234,7 @@ fn test_shell_scoop_msix_dotnet_windows_and_fallback() {
  empty.environment['SystemRoot'] = 'changed'
  assert cache.get_windows_system_shell(mut empty) == 'C:\\Windows\\System32\\cmd.exe'
  assert empty.warnings.len == 1
- mut path_only := FakeSystem{on_path:{'pwsh.exe':'  chosen shell  '}}
+ mut path_only := FakeSystem{on_path:{'pwsh.exe':'\u00a0 chosen shell \u3000'}}
  assert new_shell_cache(64).get_powershell(mut path_only) or { '' } == 'chosen shell'
 }
 struct FakeMeasurements {

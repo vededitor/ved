@@ -207,3 +207,19 @@ fn test_external_converter_construction_keeps_local_metadata_and_ownership() {
  assert api.uniform && api.channels == 2 && api.target == 48000
  assert uniform.next() or { 0 } == 3
 }
+
+fn mono_chain_lifetime() {
+ input := unsafe { native_source(CountSource{id:6,inner:samples([f32(1),3],2,4)}) }
+ mono := possibly_disconnected_channels_to_mono(input)
+ assert mono.size_hint().lower == 0 && mono.size_hint().upper == none
+ boxed := unsafe { native_source(mono) }
+ mut taken := take_samples(boxed,1)
+ assert taken.channels() == 1 && taken.sample_rate() == 4
+ assert taken.next() or { -1 } == 2
+ assert taken.next() == none
+}
+fn test_mono_inherited_iterator_hint_source_api_chaining_and_drop() {
+ C.rodioext_reset()
+ mono_chain_lifetime()
+ assert C.rodioext_drop_count(6) == 1
+}

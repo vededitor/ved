@@ -25,3 +25,5 @@ command := gpuiutil.new_std_command('sh'.to_owned(), false)
 assert *command.program() == 'sh'
 assert command.flags() == 0
 ```
+
+Discovered PowerShell paths are trimmed with the exact Rust Unicode whitespace set; the path search test includes nonbreaking and ideographic spaces.

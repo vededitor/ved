@@ -23,3 +23,5 @@ The V arrays and integer indices are bounded by V's array size; row-range/count 
 Nine behavior groups cover the source tokenizer/chunker/ranking examples, Unicode and duplicate handling, exact line boundaries, weights, tie order, caps, metadata/UTF-8/error filtering, statistics, history limits, local/remote query filtering, execution and log order, empty-query shortcuts, Arc/Weak lifetime, native final-release counts, and elapsed-duration formatting.
 
 The imported ownership controls reject a consumed query, an escaping document borrow, and native admission without an unsafe block. A positive control demonstrates borrowed index access, moved jobs, shared entity retention, and weak expiration. All production declarations and controls are validated with unmodified upstream V and `-ownership -gc none`; the batch receipt records normal and ASan/UBSan execution. Whole-program leak freedom and native GPUI integration are not claimed.
+
+Blank-line boundaries and trimmed git stderr use the full Rust Unicode whitespace set, including nonbreaking and ideographic spaces; focused regression cases cover both.

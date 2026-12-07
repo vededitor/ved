@@ -2,6 +2,9 @@ module bm25context
 
 import unicode
 
+const rust_whitespace = ' \t\n\v\f\r\u0085\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000'
+
+
 pub fn lines(text &string) []string {
  mut result := []string{cap: text.count('\n') + 1}
  mut start := 0
@@ -47,7 +50,7 @@ pub fn empty_line_boundary_near(values &[]string, start int, ideal_end int, over
  mut best := -1
  mut best_distance := 2147483647
  for row in search_start .. search_end {
-  if values[row].trim_space().len == 0 {
+  if values[row].trim(rust_whitespace).len == 0 {
    distance := if row >= ideal_end { row - ideal_end } else { ideal_end - row }
    if distance < best_distance { best = row; best_distance = distance }
   }

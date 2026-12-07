@@ -3,6 +3,8 @@ module gpuiutil
 import sync
 import sync.arc
 
+const rust_whitespace = ' \t\n\v\f\r\u0085\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000'
+
 pub struct DirectoryEntry implements Owned {
 pub:
  name string
@@ -92,7 +94,7 @@ fn search_powershell(width int,mut api SystemApi) ?string {
    else { find_windows_powershell(mut api) }
   }
   if path := found {
-   result := path.trim_space()
+   result := path.trim(rust_whitespace)
    message := 'Found powershell in: ${result}'
    api.info(&message)
    return result

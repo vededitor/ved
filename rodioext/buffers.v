@@ -101,6 +101,8 @@ pub fn (mut source ToMono) next() ?f32 {
  source.connected_channels = if active_channels == 0 { u16(1) } else { active_channels }
  return mono_sample
 }
+// Rust Iterator supplies this default when ToMono does not override size_hint.
+pub fn (_ &ToMono) size_hint() SizeHint { return SizeHint{0,none} }
 pub fn (_ &ToMono) current_span_len() ?int { return none }
 pub fn (_ &ToMono) channels() u16 { return 1 }
 pub fn (source &ToMono) sample_rate() u32 { return source.inner.sample_rate() }

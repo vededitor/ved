@@ -71,6 +71,8 @@ fn test_chunk_boundaries_empty_ranges_and_inclusive_lines() {
  assert text_for_line_range(&final_line, RowRange{1,0}) == ''
  tied := ['a','', 'x','', 'z']
  assert empty_line_boundary_near(&tied, 0, 2, 2) or { -1 } == 2
+ unicode_lines := ['alpha','\u00a0\u3000','beta']
+ assert empty_line_boundary_near(&unicode_lines, 0, 2, 1) or { -1 } == 2
  for range in chunk_line_ranges(&values, 1, 100) { assert range.end > range.start }
 }
 
@@ -136,7 +138,7 @@ fn test_disk_filtering_path_weighting_stats_and_git_error_paths() {
  assert index.stats.document_count == 2 && index.average_document_len > 0
  assert index.document(0).term_frequencies['network'] == 3
  assert disk.reads == 4
- disk.output = CommandOutput{succeeded:false,status:'exit status: 3',stderr:'  refused\n'}
+ disk.output = CommandOutput{succeeded:false,status:'exit status: 3',stderr:'\u00a0refused\u3000'}
  if _ := git_ls_files(&root,mut disk) { assert false } else { assert err.msg().contains('exit status: 3: refused') }
  disk.output = CommandOutput{succeeded:true,stdout:'\xff'}
  if _ := git_ls_files(&root,mut disk) { assert false } else { assert err.msg() == 'git ls-files output was not valid UTF-8' }
