@@ -1,0 +1,123 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 572b19c",
+    "launcher_version": "V 0.5.3 572b19c",
+    "revision": "572b19c8c86a7cdea3bbc14466c45541123ada20",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "572b19c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293",
+    "ownership_executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch12.py": "23979fa4e785673838a7eaca053b7af0e3c3053194e1ad4932d4e6c9991314ee",
+    "scripts/audit_top800_after400_batch12.py": "806b7684c8e0a3fe439d3f2354ad45fd8d1f552e796b154ea47f1f373d02baa0",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/terminalsettings_translation.json": "3e35a40d7ce6ac62ec9deb80b06eeb2ae097c3103e626ee6a50c8c4a6a6caafb"
+  },
+  "source_audit": {
+    "rank": 581,
+    "module": "terminalsettings",
+    "source_path": "crates/settings_content/src/terminal.rs",
+    "source_blob": "1418b23dcc110f59b495f04946e487e96a163dc5",
+    "production_functions": 4,
+    "production_comment_tokens": 247,
+    "passed": true
+  },
+  "module": {
+    "rank": 581,
+    "module": "terminalsettings",
+    "source_path": "crates/settings_content/src/terminal.rs",
+    "source_blob": "1418b23dcc110f59b495f04946e487e96a163dc5",
+    "production_functions": 4,
+    "production_comment_tokens": 247,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "terminalsettings/terminal_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "terminalsettings/ownership_fixtures/moved_settings.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch12/terminalsettings/terminalsettings_moved_settings.v:7:10: error: use of moved value: `settings.venv_name`; move occurs because `settings.venv_name` has type `string`, which does not implement `Copy`; value moved into function `take`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "terminalsettings/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "terminalsettings/content.v": "7cdd0823563406470c1ebe88eab376fe812881af914459b635abb883867e1f60",
+    "terminalsettings/json.v": "965f2c65b20b5e9551dfee28b1e5ffc4f0790c5a18aa3a531745caa53148a92f",
+    "terminalsettings/ownership_fixtures/moved_settings.v.txt": "50990c2692c8cc5d83ad7c3995938d0a8f2aabf0e61fcc0b5897a4642c75d91a",
+    "terminalsettings/ownership_fixtures/positive.v.txt": "be134c1857d61c36746ccd40568d7881903336531480ef318aeb1408e6b0a75a",
+    "terminalsettings/source_comments.v": "7a22540161a52f7761efe00d4b52fd37ee1342e6f524af35eef19eba2ef5ef26",
+    "terminalsettings/terminal.v": "f29a030970789fafba987e46d3a571d4969096f34ee9a4b6ebd3acec66db3e81",
+    "terminalsettings/terminal_test.v": "1d93205f88134c108f8b894b094e868210f94e69a4bfe161493400fd31159f07"
+  }
+}

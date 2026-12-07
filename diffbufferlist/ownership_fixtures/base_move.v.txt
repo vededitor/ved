@@ -1,0 +1,8 @@
+module main
+import diffbufferlist
+fn consume(base diffbufferlist.DiffBase) { assert base.is_merge_base() }
+fn main() {
+    base := diffbufferlist.DiffBase{kind: .merge, base_ref: 'main'.to_owned()}
+    consume(base)
+    println(base.base_ref) // expected: use of moved value: `base.base_ref`
+}

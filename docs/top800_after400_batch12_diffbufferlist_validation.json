@@ -1,0 +1,122 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 572b19c",
+    "launcher_version": "V 0.5.3 572b19c",
+    "revision": "572b19c8c86a7cdea3bbc14466c45541123ada20",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "572b19c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293",
+    "ownership_executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch12.py": "23979fa4e785673838a7eaca053b7af0e3c3053194e1ad4932d4e6c9991314ee",
+    "scripts/audit_top800_after400_batch12.py": "806b7684c8e0a3fe439d3f2354ad45fd8d1f552e796b154ea47f1f373d02baa0",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/diffbufferlist_translation.json": "39f07816b9ece24bc66f05e0f16d011d72e2aaa2bb9f0c07b462f79dc894e63b"
+  },
+  "source_audit": {
+    "rank": 629,
+    "module": "diffbufferlist",
+    "source_path": "crates/project/src/git_store/diff_buffer_list.rs",
+    "source_blob": "8289b7baac4e8ac502922d1393374553e2178962",
+    "production_functions": 21,
+    "production_comment_tokens": 10,
+    "passed": true
+  },
+  "module": {
+    "rank": 629,
+    "module": "diffbufferlist",
+    "source_path": "crates/project/src/git_store/diff_buffer_list.rs",
+    "source_blob": "8289b7baac4e8ac502922d1393374553e2178962",
+    "production_functions": 21,
+    "production_comment_tokens": 10,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "diffbufferlist/list_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "diffbufferlist/ownership_fixtures/base_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch12/diffbufferlist/diffbufferlist_base_move.v:7:13: error: use of moved value: `base.base_ref`; move occurs because `base.base_ref` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "diffbufferlist/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 5
+  },
+  "fingerprints": {
+    "diffbufferlist/list.v": "404e7e48e90622ba18946c8522c52de87cc40670b8498729116ea0dac450ad31",
+    "diffbufferlist/list_test.v": "a12565dc2924bdefa2496f865ec2122b3070eb7b6a5cf536726f76b0f34eeec7",
+    "diffbufferlist/load.v": "2cf09f203d17389ac1d1dba623d0e206788d12c37dc73a6362738f0a9e574391",
+    "diffbufferlist/ownership_fixtures/base_move.v.txt": "3b153c7ec615023789d3bceea4f7e4b4b63820b6356a4ff3fd82e00ee403ed37",
+    "diffbufferlist/ownership_fixtures/positive.v.txt": "196c37918a839229531229d5461af0be43691876d2a59e7009bae0d1ed99243e",
+    "diffbufferlist/types.v": "09fa9efac71d1afa67da28e4d292c5a59d7a44aab1dc2d8f3503c4deee2dcb73"
+  }
+}

@@ -1,0 +1,8 @@
+module main
+import terminalsettings
+fn take(settings terminalsettings.VenvSettings) { println(settings.venv_name) }
+fn main() {
+	settings := terminalsettings.VenvSettings{enabled:true,venv_name:'dev'.to_owned()}
+	take(settings)
+	println(settings.venv_name) // expected: use of moved value
+}

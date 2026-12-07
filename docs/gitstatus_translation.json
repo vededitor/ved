@@ -1,0 +1,420 @@
+{
+  "rank": 563,
+  "module": "gitstatus",
+  "source_path": "crates/git/src/status.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "31863a4b190cc8c1fab4c54397e77a90fed2c03f",
+  "status": "implemented_pending_validation",
+  "production_ranges": [
+    [
+      1,
+      617
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "from",
+      "rust_owner": "impl From<UnmergedStatus> for FileStatus",
+      "source_line": 48,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "from_unmerged"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<TrackedStatus> for FileStatus",
+      "source_line": 54,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "from_tracked"
+      ]
+    },
+    {
+      "rust": "is_fully_staged",
+      "rust_owner": "impl StageStatus",
+      "source_line": 67,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "StageStatus.is_fully_staged"
+      ]
+    },
+    {
+      "rust": "is_fully_unstaged",
+      "rust_owner": "impl StageStatus",
+      "source_line": 71,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "StageStatus.is_fully_unstaged"
+      ]
+    },
+    {
+      "rust": "has_staged",
+      "rust_owner": "impl StageStatus",
+      "source_line": 75,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "StageStatus.has_staged"
+      ]
+    },
+    {
+      "rust": "has_unstaged",
+      "rust_owner": "impl StageStatus",
+      "source_line": 79,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "StageStatus.has_unstaged"
+      ]
+    },
+    {
+      "rust": "as_bool",
+      "rust_owner": "impl StageStatus",
+      "source_line": 83,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "StageStatus.as_bool"
+      ]
+    },
+    {
+      "rust": "worktree",
+      "rust_owner": "impl FileStatus",
+      "source_line": 93,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "file_status_worktree"
+      ]
+    },
+    {
+      "rust": "index",
+      "rust_owner": "impl FileStatus",
+      "source_line": 100,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "file_status_index"
+      ]
+    },
+    {
+      "rust": "from_bytes",
+      "rust_owner": "impl FileStatus",
+      "source_line": 107,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "file_status_from_bytes"
+      ]
+    },
+    {
+      "rust": "staging",
+      "rust_owner": "impl FileStatus",
+      "source_line": 144,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "FileStatus.staging"
+      ]
+    },
+    {
+      "rust": "is_conflicted",
+      "rust_owner": "impl FileStatus",
+      "source_line": 157,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "FileStatus.is_conflicted"
+      ]
+    },
+    {
+      "rust": "is_ignored",
+      "rust_owner": "impl FileStatus",
+      "source_line": 161,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "FileStatus.is_ignored"
+      ]
+    },
+    {
+      "rust": "has_changes",
+      "rust_owner": "impl FileStatus",
+      "source_line": 165,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "FileStatus.has_changes"
+      ]
+    },
+    {
+      "rust": "is_modified",
+      "rust_owner": "impl FileStatus",
+      "source_line": 173,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "FileStatus.is_modified"
+      ]
+    },
+    {
+      "rust": "is_created",
+      "rust_owner": "impl FileStatus",
+      "source_line": 183,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "FileStatus.is_created"
+      ]
+    },
+    {
+      "rust": "is_deleted",
+      "rust_owner": "impl FileStatus",
+      "source_line": 194,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "FileStatus.is_deleted"
+      ]
+    },
+    {
+      "rust": "is_untracked",
+      "rust_owner": "impl FileStatus",
+      "source_line": 202,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "FileStatus.is_untracked"
+      ]
+    },
+    {
+      "rust": "summary",
+      "rust_owner": "impl FileStatus",
+      "source_line": 206,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "FileStatus.summary"
+      ]
+    },
+    {
+      "rust": "from_byte",
+      "rust_owner": "impl StatusCode",
+      "source_line": 226,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "status_code_from_byte"
+      ]
+    },
+    {
+      "rust": "to_summary",
+      "rust_owner": "impl StatusCode",
+      "source_line": 239,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "StatusCode.to_summary"
+      ]
+    },
+    {
+      "rust": "index",
+      "rust_owner": "impl StatusCode",
+      "source_line": 259,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "StatusCode.index"
+      ]
+    },
+    {
+      "rust": "worktree",
+      "rust_owner": "impl StatusCode",
+      "source_line": 266,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "StatusCode.worktree"
+      ]
+    },
+    {
+      "rust": "from_byte",
+      "rust_owner": "impl UnmergedStatusCode",
+      "source_line": 275,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "unmerged_status_code_from_byte"
+      ]
+    },
+    {
+      "rust": "add_assign",
+      "rust_owner": "impl std::ops::AddAssign for TrackedSummary",
+      "source_line": 319,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "TrackedSummary.add_assign"
+      ]
+    },
+    {
+      "rust": "add",
+      "rust_owner": "impl std::ops::Add for TrackedSummary",
+      "source_line": 329,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "TrackedSummary.add"
+      ]
+    },
+    {
+      "rust": "sub",
+      "rust_owner": "impl std::ops::Sub for TrackedSummary",
+      "source_line": 341,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "TrackedSummary.sub"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<FileStatus> for GitSummary",
+      "source_line": 382,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "summary_from_status"
+      ]
+    },
+    {
+      "rust": "zero",
+      "rust_owner": "impl sum_tree::ContextLessSummary for GitSummary",
+      "source_line": 388,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "summary_zero"
+      ]
+    },
+    {
+      "rust": "add_summary",
+      "rust_owner": "impl sum_tree::ContextLessSummary for GitSummary",
+      "source_line": 392,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "GitSummary.add_summary"
+      ]
+    },
+    {
+      "rust": "add",
+      "rust_owner": "impl std::ops::Add<Self> for GitSummary",
+      "source_line": 400,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "GitSummary.add"
+      ]
+    },
+    {
+      "rust": "add_assign",
+      "rust_owner": "impl std::ops::AddAssign for GitSummary",
+      "source_line": 407,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "GitSummary.add_assign"
+      ]
+    },
+    {
+      "rust": "sub",
+      "rust_owner": "impl std::ops::Sub for GitSummary",
+      "source_line": 419,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "GitSummary.sub"
+      ]
+    },
+    {
+      "rust": "from_str",
+      "rust_owner": "impl FromStr for GitStatus",
+      "source_line": 438,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "git_status_from_str"
+      ]
+    },
+    {
+      "rust": "default",
+      "rust_owner": "impl Default for GitStatus",
+      "source_line": 494,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "default_git_status"
+      ]
+    },
+    {
+      "rust": "from_str",
+      "rust_owner": "impl FromStr for TreeDiff",
+      "source_line": 530,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "tree_diff_from_str"
+      ]
+    },
+    {
+      "rust": "parse_numstat",
+      "rust_owner": "free",
+      "source_line": 581,
+      "file": "gitstatus/status.v",
+      "symbols": [
+        "parse_numstat"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 107,
+      "text": "/// Generate a FileStatus Code from a byte pair, as described in"
+    },
+    {
+      "source_line": 108,
+      "text": "/// https://git-scm.com/docs/git-status#_output"
+    },
+    {
+      "source_line": 109,
+      "text": "///"
+    },
+    {
+      "source_line": 110,
+      "text": "/// NOTE: That instead of '', we use ' ' to denote no change"
+    },
+    {
+      "source_line": 447,
+      "text": "// The git status output includes untracked directories as well as untracked files."
+    },
+    {
+      "source_line": 448,
+      "text": "// We do our own processing to compute the \"summary\" status of each directory,"
+    },
+    {
+      "source_line": 449,
+      "text": "// so just skip any directories in the output, since they'll otherwise interfere"
+    },
+    {
+      "source_line": 450,
+      "text": "// with our handling of nested repositories."
+    },
+    {
+      "source_line": 456,
+      "text": "// git-status outputs `/`-delimited repo paths, even on Windows."
+    },
+    {
+      "source_line": 462,
+      "text": "// When a file exists in HEAD, is deleted in the index, and exists again in the working copy,"
+    },
+    {
+      "source_line": 463,
+      "text": "// git produces two lines for it, one reading `D ` (deleted in index, unmodified in working copy)"
+    },
+    {
+      "source_line": 464,
+      "text": "// and the other reading `??` (untracked). Merge these two into the equivalent of `DA`."
+    },
+    {
+      "source_line": 581,
+      "text": "/// Parses the output of `git diff --numstat` where output looks like:"
+    },
+    {
+      "source_line": 582,
+      "text": "///"
+    },
+    {
+      "source_line": 583,
+      "text": "/// ```text"
+    },
+    {
+      "source_line": 584,
+      "text": "/// 24   12   dir/file.txt"
+    },
+    {
+      "source_line": 585,
+      "text": "/// ```"
+    }
+  ],
+  "ownership": "By-value owning values move; borrowed queries take references; explicit lifetimes preserve returned borrowed displays/views. External boundaries are typed and documented in source."
+}

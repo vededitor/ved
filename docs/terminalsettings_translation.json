@@ -1,0 +1,1051 @@
+{
+  "rank": 581,
+  "module": "terminalsettings",
+  "source_path": "crates/settings_content/src/terminal.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "1418b23dcc110f59b495f04946e487e96a163dc5",
+  "status": "implemented_pending_validation",
+  "production_ranges": [
+    [
+      1,
+      626
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "value",
+      "rust_owner": "impl TerminalLineHeight",
+      "source_line": 341,
+      "file": "terminalsettings/terminal.v",
+      "symbols": [
+        "TerminalLineHeight.value"
+      ]
+    },
+    {
+      "rust": "as_option",
+      "rust_owner": "impl VenvSettings",
+      "source_line": 532,
+      "file": "terminalsettings/terminal.v",
+      "symbols": [
+        "VenvSettings.as_option"
+      ]
+    },
+    {
+      "rust": "merge_from",
+      "rust_owner": "impl crate::merge_from::MergeFrom for PathHyperlinkRegexes",
+      "source_line": 555,
+      "file": "terminalsettings/terminal.v",
+      "symbols": [
+        "PathHyperlinkRegexes.merge_from"
+      ]
+    },
+    {
+      "rust": "is_rest",
+      "rust_owner": "impl PathHyperlinkRegex",
+      "source_line": 590,
+      "file": "terminalsettings/terminal.v",
+      "symbols": [
+        "PathHyperlinkRegex.is_rest"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 12,
+      "text": "/// What shell to use when opening a terminal."
+    },
+    {
+      "source_line": 13,
+      "text": "///"
+    },
+    {
+      "source_line": 14,
+      "text": "/// Default: system"
+    },
+    {
+      "source_line": 16,
+      "text": "/// What working directory to use when launching the terminal"
+    },
+    {
+      "source_line": 17,
+      "text": "///"
+    },
+    {
+      "source_line": 18,
+      "text": "/// Default: current_project_directory"
+    },
+    {
+      "source_line": 20,
+      "text": "/// Any key-value pairs added to this list will be added to the terminal's"
+    },
+    {
+      "source_line": 21,
+      "text": "/// environment. Use `:` to separate multiple values."
+    },
+    {
+      "source_line": 22,
+      "text": "///"
+    },
+    {
+      "source_line": 23,
+      "text": "/// Default: {}"
+    },
+    {
+      "source_line": 25,
+      "text": "/// Activates the python virtual environment, if one is found, in the"
+    },
+    {
+      "source_line": 26,
+      "text": "/// terminal's working directory (as resolved by the working_directory"
+    },
+    {
+      "source_line": 27,
+      "text": "/// setting). Set this to \"off\" to disable this behavior."
+    },
+    {
+      "source_line": 28,
+      "text": "///"
+    },
+    {
+      "source_line": 29,
+      "text": "/// Default: on"
+    },
+    {
+      "source_line": 31,
+      "text": "/// Regexes used to identify paths for hyperlink navigation."
+    },
+    {
+      "source_line": 32,
+      "text": "///"
+    },
+    {
+      "source_line": 33,
+      "text": "/// Default:"
+    },
+    {
+      "source_line": 34,
+      "text": "///"
+    },
+    {
+      "source_line": 35,
+      "text": "/// ```json"
+    },
+    {
+      "source_line": 36,
+      "text": "/// {"
+    },
+    {
+      "source_line": 37,
+      "text": "///   \"terminal\": {"
+    },
+    {
+      "source_line": 38,
+      "text": "///     \"path_hyperlink_regexes\": ["
+    },
+    {
+      "source_line": 39,
+      "text": "///       // Python-style diagnostics"
+    },
+    {
+      "source_line": 40,
+      "text": "///       \"File \\\"(?<path>[^\\\"]+)\\\", line (?<line>[0-9]+)\","
+    },
+    {
+      "source_line": 41,
+      "text": "///       // Common path syntax with optional line, column, description, trailing punctuation, or"
+    },
+    {
+      "source_line": 42,
+      "text": "///       // surrounding symbols or quotes"
+    },
+    {
+      "source_line": 43,
+      "text": "///       ["
+    },
+    {
+      "source_line": 44,
+      "text": "///         \"(?x)\","
+    },
+    {
+      "source_line": 45,
+      "text": "///         \"(?<path>\","
+    },
+    {
+      "source_line": 46,
+      "text": "///         \"    (\","
+    },
+    {
+      "source_line": 47,
+      "text": "///         \"        # multi-char path: first char (not opening delimiter, space, or box drawing char)\","
+    },
+    {
+      "source_line": 48,
+      "text": "///         \"        [^({\\\\[<\\\"'`\\\\ \\\\u2500-\\\\u257F]\","
+    },
+    {
+      "source_line": 49,
+      "text": "///         \"        # middle chars: non-space, and colon/paren only if not followed by digit/paren/space\","
+    },
+    {
+      "source_line": 50,
+      "text": "///         \"        ([^\\\\ :(]|[:(][^0-9()\\\\ ])*\","
+    },
+    {
+      "source_line": 51,
+      "text": "///         \"        # last char: not closing delimiter or colon\","
+    },
+    {
+      "source_line": 52,
+      "text": "///         \"        [^()}\\\\]>\\\"'`.,;:\\\\ ]\","
+    },
+    {
+      "source_line": 53,
+      "text": "///         \"    |\","
+    },
+    {
+      "source_line": 54,
+      "text": "///         \"        # single-char path: not delimiter, punctuation, space, or box drawing char\","
+    },
+    {
+      "source_line": 55,
+      "text": "///         \"        [^(){}\\\\[\\\\]<>\\\"'`.,;:\\\\ \\\\u2500-\\\\u257F]\","
+    },
+    {
+      "source_line": 56,
+      "text": "///         \"    )\","
+    },
+    {
+      "source_line": 57,
+      "text": "///         \"    # optional line/column suffix (included in path for PathWithPosition::parse_str)\","
+    },
+    {
+      "source_line": 58,
+      "text": "///         \"    (:+[0-9]+(:[0-9]+)?|:?\\\\([0-9]+([,:]?[0-9]+)?\\\\))?\","
+    },
+    {
+      "source_line": 59,
+      "text": "///         \")\""
+    },
+    {
+      "source_line": 60,
+      "text": "///       ]"
+    },
+    {
+      "source_line": 61,
+      "text": "///     ]"
+    },
+    {
+      "source_line": 62,
+      "text": "///   }"
+    },
+    {
+      "source_line": 63,
+      "text": "/// }"
+    },
+    {
+      "source_line": 64,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 65,
+      "text": "///"
+    },
+    {
+      "source_line": 66,
+      "text": "/// Use `\"...\"` to add regexes without repeating Zed's defaults. In project"
+    },
+    {
+      "source_line": 67,
+      "text": "/// settings, it extends the user or parent configuration value. Omit"
+    },
+    {
+      "source_line": 68,
+      "text": "/// `\"...\"` to replace the inherited list. Set `[]` to clear it. Omitting this"
+    },
+    {
+      "source_line": 69,
+      "text": "/// setting keeps the inherited list."
+    },
+    {
+      "source_line": 70,
+      "text": "///"
+    },
+    {
+      "source_line": 71,
+      "text": "/// ```json"
+    },
+    {
+      "source_line": 72,
+      "text": "/// {"
+    },
+    {
+      "source_line": 73,
+      "text": "///   \"terminal\": {"
+    },
+    {
+      "source_line": 74,
+      "text": "///     \"path_hyperlink_regexes\": ["
+    },
+    {
+      "source_line": 75,
+      "text": "///       \"\\\\s+(-->|:::|at) (?<link>(?<path>.+?))(:$|$)\","
+    },
+    {
+      "source_line": 76,
+      "text": "///       \"\\\\s+(Compiling|Checking|Documenting) [^(]+\\\\((?<link>(?<path>.+))\\\\)\","
+    },
+    {
+      "source_line": 77,
+      "text": "///       \"...\""
+    },
+    {
+      "source_line": 78,
+      "text": "///     ]"
+    },
+    {
+      "source_line": 79,
+      "text": "///   }"
+    },
+    {
+      "source_line": 80,
+      "text": "/// }"
+    },
+    {
+      "source_line": 81,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 82,
+      "text": "///"
+    },
+    {
+      "source_line": 83,
+      "text": "/// Inherited regexes are inserted at `\"...\"`, and duplicates keep their first"
+    },
+    {
+      "source_line": 84,
+      "text": "/// occurrence. Regexes are duplicates when their text is identical after"
+    },
+    {
+      "source_line": 85,
+      "text": "/// joining multiline entries with newlines."
+    },
+    {
+      "source_line": 86,
+      "text": "///"
+    },
+    {
+      "source_line": 87,
+      "text": "/// Each regex can be a single string or an array of strings joined with"
+    },
+    {
+      "source_line": 88,
+      "text": "/// newlines. The marker is recognized only as a top-level string. To use"
+    },
+    {
+      "source_line": 89,
+      "text": "/// `...` as a regex matching three characters, write `[\"...\"]` as an entry."
+    },
+    {
+      "source_line": 90,
+      "text": "/// A `\"...\"` line inside a multiline entry is always regex text."
+    },
+    {
+      "source_line": 91,
+      "text": "///"
+    },
+    {
+      "source_line": 92,
+      "text": "/// The optional named capture `path` selects the hyperlink target. Without"
+    },
+    {
+      "source_line": 93,
+      "text": "/// it, the entire match is the target. With `path`, `line` and `column`"
+    },
+    {
+      "source_line": 94,
+      "text": "/// specify the position. Without a captured `line`, built-in suffix"
+    },
+    {
+      "source_line": 95,
+      "text": "/// processing parses `line:column` and `(line,column)` variants. The optional"
+    },
+    {
+      "source_line": 96,
+      "text": "/// `link` capture selects the clickable text, otherwise the entire match is"
+    },
+    {
+      "source_line": 97,
+      "text": "/// clickable."
+    },
+    {
+      "source_line": 98,
+      "text": "///"
+    },
+    {
+      "source_line": 99,
+      "text": "/// Processing stops at the first regex that matches the terminal line, even"
+    },
+    {
+      "source_line": 100,
+      "text": "/// if the cursor is outside its clickable text. Put more specific regexes"
+    },
+    {
+      "source_line": 101,
+      "text": "/// before broader ones. Regexes use Rust's `regex` syntax. Invalid regexes"
+    },
+    {
+      "source_line": 102,
+      "text": "/// are logged and ignored. The `path_hyperlink_timeout_ms` setting controls"
+    },
+    {
+      "source_line": 103,
+      "text": "/// the discovery timeout. Setting it to `0` disables path hyperlinks."
+    },
+    {
+      "source_line": 105,
+      "text": "/// Timeout for hover and Cmd-click path hyperlink discovery in milliseconds."
+    },
+    {
+      "source_line": 106,
+      "text": "///"
+    },
+    {
+      "source_line": 107,
+      "text": "/// Default: 1"
+    },
+    {
+      "source_line": 116,
+      "text": "/// Sets the terminal's font size."
+    },
+    {
+      "source_line": 117,
+      "text": "///"
+    },
+    {
+      "source_line": 118,
+      "text": "/// If this option is not included,"
+    },
+    {
+      "source_line": 119,
+      "text": "/// the terminal will default to matching the buffer's font size."
+    },
+    {
+      "source_line": 121,
+      "text": "/// Sets the terminal's font family."
+    },
+    {
+      "source_line": 122,
+      "text": "///"
+    },
+    {
+      "source_line": 123,
+      "text": "/// If this option is not included,"
+    },
+    {
+      "source_line": 124,
+      "text": "/// the terminal will default to matching the buffer's font family."
+    },
+    {
+      "source_line": 127,
+      "text": "/// Sets the terminal's font fallbacks."
+    },
+    {
+      "source_line": 128,
+      "text": "///"
+    },
+    {
+      "source_line": 129,
+      "text": "/// If this option is not included,"
+    },
+    {
+      "source_line": 130,
+      "text": "/// the terminal will default to matching the buffer's font fallbacks."
+    },
+    {
+      "source_line": 134,
+      "text": "/// Sets the terminal's line height."
+    },
+    {
+      "source_line": 135,
+      "text": "///"
+    },
+    {
+      "source_line": 136,
+      "text": "/// Default: standard"
+    },
+    {
+      "source_line": 139,
+      "text": "/// Sets the terminal's font weight in CSS weight units 0-900."
+    },
+    {
+      "source_line": 141,
+      "text": "/// Default cursor shape for the terminal."
+    },
+    {
+      "source_line": 142,
+      "text": "/// Can be \"bar\", \"block\", \"underline\", or \"hollow\"."
+    },
+    {
+      "source_line": 143,
+      "text": "///"
+    },
+    {
+      "source_line": 144,
+      "text": "/// Default: \"block\""
+    },
+    {
+      "source_line": 146,
+      "text": "/// Sets the cursor blinking behavior in the terminal."
+    },
+    {
+      "source_line": 147,
+      "text": "///"
+    },
+    {
+      "source_line": 148,
+      "text": "/// Default: terminal_controlled"
+    },
+    {
+      "source_line": 150,
+      "text": "/// Sets whether Alternate Scroll mode (code: ?1007) is active by default."
+    },
+    {
+      "source_line": 151,
+      "text": "/// Alternate Scroll mode converts mouse scroll events into up / down key"
+    },
+    {
+      "source_line": 152,
+      "text": "/// presses when in the alternate screen (e.g. when running applications"
+    },
+    {
+      "source_line": 153,
+      "text": "/// like vim or  less). The terminal can still set and unset this mode."
+    },
+    {
+      "source_line": 154,
+      "text": "///"
+    },
+    {
+      "source_line": 155,
+      "text": "/// Default: on"
+    },
+    {
+      "source_line": 157,
+      "text": "/// Sets whether the option key behaves as the meta key."
+    },
+    {
+      "source_line": 158,
+      "text": "///"
+    },
+    {
+      "source_line": 159,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 161,
+      "text": "/// Whether or not selecting text in the terminal will automatically"
+    },
+    {
+      "source_line": 162,
+      "text": "/// copy to the system clipboard."
+    },
+    {
+      "source_line": 163,
+      "text": "///"
+    },
+    {
+      "source_line": 164,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 166,
+      "text": "/// Whether to keep the text selection after copying it to the clipboard."
+    },
+    {
+      "source_line": 167,
+      "text": "///"
+    },
+    {
+      "source_line": 168,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 170,
+      "text": "/// Whether cmd-click (ctrl-click on Linux and Windows) opens hyperlinks even"
+    },
+    {
+      "source_line": 171,
+      "text": "/// when the terminal application has enabled mouse reporting (e.g. vim with"
+    },
+    {
+      "source_line": 172,
+      "text": "/// mouse=a, htop). When false, these clicks are forwarded to the application"
+    },
+    {
+      "source_line": 173,
+      "text": "/// instead, and hyperlinks can still be opened with shift-cmd-click"
+    },
+    {
+      "source_line": 174,
+      "text": "/// (shift-ctrl-click)."
+    },
+    {
+      "source_line": 175,
+      "text": "///"
+    },
+    {
+      "source_line": 176,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 178,
+      "text": "/// Whether to show the terminal button in the status bar."
+    },
+    {
+      "source_line": 179,
+      "text": "///"
+    },
+    {
+      "source_line": 180,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 183,
+      "text": "/// Whether the terminal panel should open on startup."
+    },
+    {
+      "source_line": 184,
+      "text": "///"
+    },
+    {
+      "source_line": 185,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 187,
+      "text": "/// Whether the terminal panel should use flexible (proportional) sizing."
+    },
+    {
+      "source_line": 188,
+      "text": "///"
+    },
+    {
+      "source_line": 189,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 191,
+      "text": "/// Default width when the terminal is docked to the left or right."
+    },
+    {
+      "source_line": 192,
+      "text": "///"
+    },
+    {
+      "source_line": 193,
+      "text": "/// Default: 640"
+    },
+    {
+      "source_line": 195,
+      "text": "/// Default height when the terminal is docked to the bottom."
+    },
+    {
+      "source_line": 196,
+      "text": "///"
+    },
+    {
+      "source_line": 197,
+      "text": "/// Default: 320"
+    },
+    {
+      "source_line": 199,
+      "text": "/// The maximum number of lines to keep in the scrollback history."
+    },
+    {
+      "source_line": 200,
+      "text": "/// Maximum allowed value is 100_000, all values above that will be treated as 100_000."
+    },
+    {
+      "source_line": 201,
+      "text": "/// 0 disables the scrolling."
+    },
+    {
+      "source_line": 202,
+      "text": "/// Existing terminals will not pick up this change until they are recreated."
+    },
+    {
+      "source_line": 203,
+      "text": "/// See <a href=\"https://github.com/alacritty/alacritty/blob/cb3a79dbf6472740daca8440d5166c1d4af5029e/extra/man/alacritty.5.scd?plain=1#L207-L213\">Alacritty documentation</a> for more information."
+    },
+    {
+      "source_line": 204,
+      "text": "///"
+    },
+    {
+      "source_line": 205,
+      "text": "/// Default: 10_000"
+    },
+    {
+      "source_line": 207,
+      "text": "/// The multiplier for scrolling with the mouse wheel."
+    },
+    {
+      "source_line": 208,
+      "text": "///"
+    },
+    {
+      "source_line": 209,
+      "text": "/// Default: 1.0"
+    },
+    {
+      "source_line": 211,
+      "text": "/// Toolbar related settings"
+    },
+    {
+      "source_line": 213,
+      "text": "/// Scrollbar-related settings"
+    },
+    {
+      "source_line": 215,
+      "text": "/// The minimum APCA perceptual contrast between foreground and background colors."
+    },
+    {
+      "source_line": 216,
+      "text": "///"
+    },
+    {
+      "source_line": 217,
+      "text": "/// APCA (Accessible Perceptual Contrast Algorithm) is more accurate than WCAG 2.x,"
+    },
+    {
+      "source_line": 218,
+      "text": "/// especially for dark mode. Values range from 0 to 106."
+    },
+    {
+      "source_line": 219,
+      "text": "///"
+    },
+    {
+      "source_line": 220,
+      "text": "/// Based on APCA Readability Criterion (ARC) Bronze Simple Mode:"
+    },
+    {
+      "source_line": 221,
+      "text": "/// https://readtech.org/ARC/tests/bronze-simple-mode/"
+    },
+    {
+      "source_line": 222,
+      "text": "/// - 0: No contrast adjustment"
+    },
+    {
+      "source_line": 223,
+      "text": "/// - 45: Minimum for large fluent text (36px+)"
+    },
+    {
+      "source_line": 224,
+      "text": "/// - 60: Minimum for other content text"
+    },
+    {
+      "source_line": 225,
+      "text": "/// - 75: Minimum for body text"
+    },
+    {
+      "source_line": 226,
+      "text": "/// - 90: Preferred for body text"
+    },
+    {
+      "source_line": 227,
+      "text": "///"
+    },
+    {
+      "source_line": 228,
+      "text": "/// Default: 45"
+    },
+    {
+      "source_line": 231,
+      "text": "/// Whether to show a badge on the terminal panel icon with the count of open terminals."
+    },
+    {
+      "source_line": 232,
+      "text": "///"
+    },
+    {
+      "source_line": 233,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 235,
+      "text": "/// What to do when the `BEL` character (`\\a`) is printed to terminal."
+    },
+    {
+      "source_line": 236,
+      "text": "///"
+    },
+    {
+      "source_line": 237,
+      "text": "/// Default: \"off\""
+    },
+    {
+      "source_line": 253,
+      "text": "/// Shell configuration to open the terminal with."
+    },
+    {
+      "source_line": 269,
+      "text": "/// Use the system's default terminal configuration in /etc/passwd"
+    },
+    {
+      "source_line": 272,
+      "text": "/// Use a specific program with no arguments."
+    },
+    {
+      "source_line": 274,
+      "text": "/// Use a specific program with arguments."
+    },
+    {
+      "source_line": 276,
+      "text": "/// The program to run."
+    },
+    {
+      "source_line": 278,
+      "text": "/// The arguments to pass to the program."
+    },
+    {
+      "source_line": 280,
+      "text": "/// An optional string to override the title of the terminal tab"
+    },
+    {
+      "source_line": 299,
+      "text": "/// Use the current file's directory, falling back to the project directory,"
+    },
+    {
+      "source_line": 300,
+      "text": "/// then the first project in the workspace."
+    },
+    {
+      "source_line": 302,
+      "text": "/// Use the current file's project directory. Fallback to the"
+    },
+    {
+      "source_line": 303,
+      "text": "/// first project directory strategy if unsuccessful."
+    },
+    {
+      "source_line": 305,
+      "text": "/// Use the first project in this workspace's directory. Fallback to using"
+    },
+    {
+      "source_line": 306,
+      "text": "/// this platform's home directory."
+    },
+    {
+      "source_line": 308,
+      "text": "/// Always use this platform's home directory (if it can be found)."
+    },
+    {
+      "source_line": 310,
+      "text": "/// Always use a specific directory. This value will be shell expanded."
+    },
+    {
+      "source_line": 311,
+      "text": "/// If this path is not a valid directory the terminal will default to"
+    },
+    {
+      "source_line": 312,
+      "text": "/// this platform's home directory  (if it can be found)."
+    },
+    {
+      "source_line": 321,
+      "text": "/// When to show the scrollbar in the terminal."
+    },
+    {
+      "source_line": 322,
+      "text": "///"
+    },
+    {
+      "source_line": 323,
+      "text": "/// Default: inherits editor scrollbar settings"
+    },
+    {
+      "source_line": 330,
+      "text": "/// Use a line height that's comfortable for reading, 1.618"
+    },
+    {
+      "source_line": 333,
+      "text": "/// Use a standard line height, 1.3. This option is useful for TUIs,"
+    },
+    {
+      "source_line": 334,
+      "text": "/// particularly if they use box characters"
+    },
+    {
+      "source_line": 336,
+      "text": "/// Use a custom line height."
+    },
+    {
+      "source_line": 350,
+      "text": "/// When to show the scrollbar."
+    },
+    {
+      "source_line": 351,
+      "text": "///"
+    },
+    {
+      "source_line": 352,
+      "text": "/// Default: auto"
+    },
+    {
+      "source_line": 369,
+      "text": "/// Show the scrollbar if there's important information or"
+    },
+    {
+      "source_line": 370,
+      "text": "/// follow the system's configured behavior."
+    },
+    {
+      "source_line": 373,
+      "text": "/// Match the system's configured behavior."
+    },
+    {
+      "source_line": 375,
+      "text": "/// Always show the scrollbar."
+    },
+    {
+      "source_line": 377,
+      "text": "/// Never show the scrollbar."
+    },
+    {
+      "source_line": 396,
+      "text": "// todo() -> combine with CursorShape"
+    },
+    {
+      "source_line": 398,
+      "text": "/// Cursor is a block like `\u2588`."
+    },
+    {
+      "source_line": 401,
+      "text": "/// Cursor is an underscore like `_`."
+    },
+    {
+      "source_line": 403,
+      "text": "/// Cursor is a vertical bar like `\u23b8`."
+    },
+    {
+      "source_line": 405,
+      "text": "/// Cursor is a hollow box like `\u25af`."
+    },
+    {
+      "source_line": 424,
+      "text": "/// Never blink the cursor, ignoring the terminal mode."
+    },
+    {
+      "source_line": 426,
+      "text": "/// Default the cursor blink to off, but allow the terminal to"
+    },
+    {
+      "source_line": 427,
+      "text": "/// set blinking."
+    },
+    {
+      "source_line": 429,
+      "text": "/// Always blink the cursor, ignoring the terminal mode."
+    },
+    {
+      "source_line": 452,
+      "text": "// Toolbar related settings"
+    },
+    {
+      "source_line": 456,
+      "text": "/// Whether to display the terminal title in breadcrumbs inside the terminal pane."
+    },
+    {
+      "source_line": 457,
+      "text": "/// Only shown if the terminal title is not empty."
+    },
+    {
+      "source_line": 458,
+      "text": "///"
+    },
+    {
+      "source_line": 459,
+      "text": "/// The shell running in the terminal needs to be configured to emit the title."
+    },
+    {
+      "source_line": 460,
+      "text": "/// Example: `echo -e \"\\e]2;New Title\\007\";`"
+    },
+    {
+      "source_line": 461,
+      "text": "///"
+    },
+    {
+      "source_line": 462,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 482,
+      "text": "/// Play an OS-specific alert sound."
+    },
+    {
+      "source_line": 485,
+      "text": "/// Do not play any sound."
+    },
+    {
+      "source_line": 494,
+      "text": "/// Automatically detect the conda manager"
+    },
+    {
+      "source_line": 497,
+      "text": "/// Use conda"
+    },
+    {
+      "source_line": 499,
+      "text": "/// Use mamba"
+    },
+    {
+      "source_line": 501,
+      "text": "/// Use micromamba"
+    },
+    {
+      "source_line": 511,
+      "text": "/// Default directories to search for virtual environments, relative"
+    },
+    {
+      "source_line": 512,
+      "text": "/// to the current working directory. We recommend overriding this"
+    },
+    {
+      "source_line": 513,
+      "text": "/// in your project's settings, rather than globally."
+    },
+    {
+      "source_line": 517,
+      "text": "/// Preferred Conda manager to use when activating Conda environments."
+    },
+    {
+      "source_line": 518,
+      "text": "///"
+    },
+    {
+      "source_line": 519,
+      "text": "/// Default: auto"
+    },
+    {
+      "source_line": 573,
+      "text": "// Project layers can still contain an unresolved marker, which must"
+    },
+    {
+      "source_line": 574,
+      "text": "// not collapse with the literal regex written as [\"...\"]"
+    }
+  ],
+  "ownership": "By-value owning values move; borrowed queries take references; explicit lifetimes preserve returned borrowed displays/views. External boundaries are typed and documented in source.",
+  "additional_logic": [
+    "Serde tagged/untagged wire forms and project flattening",
+    "Field-level fallible options and merge-derived behavior",
+    "Full terminal settings data model; sibling newtypes use wire-compatible scalar adapters"
+  ],
+  "compiler_limitations": [
+    "The explicit borrowed VenvSettingsContent lifetime depends on the same current upstream returned-aggregate loan limitation recorded by platformkeystroke; positive tests retain the owner."
+  ]
+}

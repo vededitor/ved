@@ -1,0 +1,10 @@
+module main
+import zedpaths
+import sync.arc
+fn main() {
+	mut paths := zedpaths.new_paths(zedpaths.Environment{platform:.linux,home:'/home/test'.to_owned()},zedpaths.FileSystem{})
+	first := paths.data_dir() or { panic(err) }
+	second := paths.data_dir() or { panic(err) }
+	assert arc.ptr_eq(&first,&second)
+	assert *first.get() == '/home/test/.local/share/zed'
+}

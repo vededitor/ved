@@ -1,0 +1,8 @@
+module main
+import zedpaths
+fn consume(paths zedpaths.Paths) { println(paths.environment.home) }
+fn main() {
+	paths := zedpaths.new_paths(zedpaths.Environment{platform:.linux,home:'/home/test'.to_owned()},zedpaths.FileSystem{})
+	consume(paths)
+	println(paths.environment.home) // expected: use of moved value
+}

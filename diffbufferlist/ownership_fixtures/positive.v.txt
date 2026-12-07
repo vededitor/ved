@@ -1,0 +1,9 @@
+module main
+import diffbufferlist
+import sync.arc
+fn main() {
+    repo := arc.new(diffbufferlist.Repository{id: 1})
+    copy := repo.clone()
+    assert repo.strong_count() == 2
+    assert arc.ptr_eq(&repo, &copy)
+}

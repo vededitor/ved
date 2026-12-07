@@ -1,0 +1,8 @@
+module main
+import gitstatus
+fn take(value gitstatus.GitStatus) { println(value.entries.get().len) }
+fn main() {
+	status := gitstatus.default_git_status()
+	take(status)
+	println(status.entries.get().len) // expected: use of moved value
+}

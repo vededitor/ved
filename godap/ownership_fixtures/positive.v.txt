@@ -1,0 +1,9 @@
+module main
+import godap
+fn main() {
+    version := godap.AdapterVersion{tag_name: 'v1'.to_owned(), url: 'https://example.invalid'.to_owned()}
+    copy := version.clone()
+    assert version.tag_name == copy.tag_name
+    adapter := godap.GoDebugAdapter{}
+    assert adapter.name() == 'Delve'
+}

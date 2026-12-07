@@ -1,0 +1,9 @@
+module main
+import terminalsettings
+fn main() {
+	settings := terminalsettings.VenvSettings{enabled:true,venv_name:'dev'.to_owned(),has_venv_name:true,directories:['.venv'.to_owned()],has_directories:true}
+	view := settings.as_option() or { panic('missing view') }
+	assert *view.venv_name == 'dev'
+	copy := settings.clone()
+	assert copy.venv_name == settings.venv_name
+}

@@ -1,0 +1,121 @@
+{
+  "module": "godap",
+  "rank": 583,
+  "source_path": "crates/dap_adapters/src/go.rs",
+  "source_blob": "87cde2658fba7647ddff3d3a9b6284bd7b3eb5f8",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      633
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "fetch_latest_adapter_version",
+      "rust_owner": "impl GoDebugAdapter",
+      "source_line": 35,
+      "file": "godap/go.v",
+      "symbols": [
+        "fetch_latest_adapter_version"
+      ]
+    },
+    {
+      "rust": "install_shim",
+      "rust_owner": "impl GoDebugAdapter",
+      "source_line": 69,
+      "file": "godap/go.v",
+      "symbols": [
+        "GoDebugAdapter.install_shim"
+      ]
+    },
+    {
+      "rust": "name",
+      "rust_owner": "impl DebugAdapter for GoDebugAdapter",
+      "source_line": 132,
+      "file": "godap/go.v",
+      "symbols": [
+        "GoDebugAdapter.name"
+      ]
+    },
+    {
+      "rust": "adapter_language_name",
+      "rust_owner": "impl DebugAdapter for GoDebugAdapter",
+      "source_line": 136,
+      "file": "godap/go.v",
+      "symbols": [
+        "GoDebugAdapter.adapter_language_name"
+      ]
+    },
+    {
+      "rust": "dap_schema",
+      "rust_owner": "impl DebugAdapter for GoDebugAdapter",
+      "source_line": 140,
+      "file": "godap/schema.v",
+      "symbols": [
+        "GoDebugAdapter.dap_schema"
+      ]
+    },
+    {
+      "rust": "config_from_zed_format",
+      "rust_owner": "impl DebugAdapter for GoDebugAdapter",
+      "source_line": 396,
+      "file": "godap/go.v",
+      "symbols": [
+        "GoDebugAdapter.config_from_zed_format"
+      ]
+    },
+    {
+      "rust": "get_binary",
+      "rust_owner": "impl DebugAdapter for GoDebugAdapter",
+      "source_line": 438,
+      "file": "godap/go.v",
+      "symbols": [
+        "GoDebugAdapter.get_binary"
+      ]
+    },
+    {
+      "rust": "handle_envs",
+      "rust_owner": "free",
+      "source_line": 573,
+      "file": "godap/go.v",
+      "symbols": [
+        "handle_envs"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 141,
+      "text": "// Create common properties shared between launch and attach"
+    },
+    {
+      "source_line": 252,
+      "text": "// Create launch-specific properties"
+    },
+    {
+      "source_line": 309,
+      "text": "// Create attach-specific properties"
+    },
+    {
+      "source_line": 341,
+      "text": "// Create the final schema"
+    },
+    {
+      "source_line": 456,
+      "text": "// Refresh managed Delve for each debug session so Go upgrades aren't blocked by a stale binary."
+    },
+    {
+      "source_line": 573,
+      "text": "// delve doesn't do anything with the envFile setting, so we intercept it"
+    },
+    {
+      "source_line": 630,
+      "text": "// remove envFile now that it's been handled"
+    }
+  ],
+  "ownership_notes": [
+    "Borrowed DapDelegate and DebugTaskDefinition stay alive through ordered host calls; configuration, arguments, installation paths and result records own independent storage.",
+    "Network/download/process/filesystem/port allocation and dotenvy parsing are typed host boundaries. Host methods complete at Rust await points; attachment to the native asynchronous executor remains external."
+  ]
+}

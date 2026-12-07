@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 572b19c",
+    "launcher_version": "V 0.5.3 572b19c",
+    "revision": "572b19c8c86a7cdea3bbc14466c45541123ada20",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "572b19c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293",
+    "ownership_executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch12.py": "23979fa4e785673838a7eaca053b7af0e3c3053194e1ad4932d4e6c9991314ee",
+    "scripts/audit_top800_after400_batch12.py": "806b7684c8e0a3fe439d3f2354ad45fd8d1f552e796b154ea47f1f373d02baa0",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/gitstatus_translation.json": "297f57cb15d5056b40a64a1e431ab4cc9e3a98530d34d47b33f5cf85e9b4c50e"
+  },
+  "source_audit": {
+    "rank": 563,
+    "module": "gitstatus",
+    "source_path": "crates/git/src/status.rs",
+    "source_blob": "31863a4b190cc8c1fab4c54397e77a90fed2c03f",
+    "production_functions": 37,
+    "production_comment_tokens": 17,
+    "passed": true
+  },
+  "module": {
+    "rank": 563,
+    "module": "gitstatus",
+    "source_path": "crates/git/src/status.rs",
+    "source_blob": "31863a4b190cc8c1fab4c54397e77a90fed2c03f",
+    "production_functions": 37,
+    "production_comment_tokens": 17,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "gitstatus/status_test.v",
+        "behavior_groups": 10,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "gitstatus/ownership_fixtures/moved_status.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch12/gitstatus/gitstatus_moved_status.v:7:10: error: use of moved value: `status.entries`; move occurs because `status.entries` has type `arc.Arc[T]`, which does not implement `Copy`; value moved into function `take`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "gitstatus/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 10
+  },
+  "fingerprints": {
+    "gitstatus/ownership_fixtures/moved_status.v.txt": "ed6bfbd2c1f8e10de29abfb653d4617e37a3bac5ee0ca69ca0b6cd2224615ec0",
+    "gitstatus/ownership_fixtures/positive.v.txt": "63a54f414abde9830f2c56b4474e33f9c2edd8f669efd4c64598eb2c1bc714c0",
+    "gitstatus/source_comments.v": "d9e6bba49f322ec6955548e8523c77d504b80917a440e8d7a108d7c3d9fda45e",
+    "gitstatus/status.v": "d6124f4fa4558de478a19d90d71f1e8623c5db59f7a27e80717edfbe846af17b",
+    "gitstatus/status_test.v": "303aac9420ceb61f80acb86a75276a5c7701a7915e4469e20961c713a94be1d5"
+  }
+}

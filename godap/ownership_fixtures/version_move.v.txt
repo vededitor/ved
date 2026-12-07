@@ -1,0 +1,8 @@
+module main
+import godap
+fn consume(value godap.AdapterVersion) { assert value.tag_name.len > 0 }
+fn main() {
+    version := godap.AdapterVersion{tag_name: 'v1'.to_owned(), url: 'url'.to_owned()}
+    consume(version)
+    println(version.tag_name) // expected: use of moved value: `version.tag_name`
+}

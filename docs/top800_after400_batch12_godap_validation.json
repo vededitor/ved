@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 572b19c",
+    "launcher_version": "V 0.5.3 572b19c",
+    "revision": "572b19c8c86a7cdea3bbc14466c45541123ada20",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "572b19c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293",
+    "ownership_executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch12.py": "23979fa4e785673838a7eaca053b7af0e3c3053194e1ad4932d4e6c9991314ee",
+    "scripts/audit_top800_after400_batch12.py": "806b7684c8e0a3fe439d3f2354ad45fd8d1f552e796b154ea47f1f373d02baa0",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/godap_translation.json": "352b58c05ea7b09894b1f7f708816d9ad381a4c27f917159ceef3ece3224760d"
+  },
+  "source_audit": {
+    "rank": 583,
+    "module": "godap",
+    "source_path": "crates/dap_adapters/src/go.rs",
+    "source_blob": "87cde2658fba7647ddff3d3a9b6284bd7b3eb5f8",
+    "production_functions": 8,
+    "production_comment_tokens": 7,
+    "passed": true
+  },
+  "module": {
+    "rank": 583,
+    "module": "godap",
+    "source_path": "crates/dap_adapters/src/go.rs",
+    "source_blob": "87cde2658fba7647ddff3d3a9b6284bd7b3eb5f8",
+    "production_functions": 8,
+    "production_comment_tokens": 7,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "godap/go_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "godap/ownership_fixtures/version_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch12/godap/godap_version_move.v:7:13: error: use of moved value: `version.tag_name`; move occurs because `version.tag_name` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "godap/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 5
+  },
+  "fingerprints": {
+    "godap/go.v": "e595f9abbed4047786350775d521e85fbaa6cdf8d75ac98d80b25274dba12dbe",
+    "godap/go_test.v": "9bdd1a403d5754810f4fd2baa1cd43fee2828afab31fa956ab4bbe893d0ef519",
+    "godap/ownership_fixtures/positive.v.txt": "963858052e821e52537e5989245b26bbdc63ad93fe67268363eaaa7fc44619ef",
+    "godap/ownership_fixtures/version_move.v.txt": "a4d0a97b51d24d70d6d12239528a9ad52bbbc15f88d6040cdfdee2e940e4bd6d",
+    "godap/schema.v": "4f30d89034974ba7d3fc4226e4890ef924e48bf41918b5bb3a6eb77735dd751e"
+  }
+}

@@ -1,0 +1,11 @@
+module main
+import gitstatus
+import sync.arc
+fn main() {
+	source := '?? src/main.v\x00'.to_owned()
+	status := gitstatus.git_status_from_str(&source) or { panic(err) }
+	copy := status.clone()
+	assert arc.ptr_eq(&status.entries,&copy.entries)
+	assert (*status.entries.get())[0].path.value == 'src/main.v'
+	assert source.len > 0
+}
