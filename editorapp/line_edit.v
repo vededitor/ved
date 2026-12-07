@@ -11,6 +11,7 @@ struct LineRows implements Copy {
 
 enum LineOrder {
 	alphabetical
+	case_insensitive
 	by_length
 	reversed
 }
@@ -18,6 +19,16 @@ enum LineOrder {
 struct LineLength implements Copy {
 	index  int
 	length int
+}
+
+struct FoldedLineKey implements Owned {
+	index int
+	text  string
+}
+
+struct RetainedLine implements Copy {
+	row    int
+	offset int
 }
 
 // A selection ending at column zero leaves that final line untouched.
@@ -148,6 +159,10 @@ pub fn (mut d Document) sort_lines() ! {
 	d.reorder_lines(.alphabetical)!
 }
 
+pub fn (mut d Document) sort_lines_case_insensitive() ! {
+	d.reorder_lines(.case_insensitive)!
+}
+
 pub fn (mut d Document) sort_lines_by_length() ! {
 	d.reorder_lines(.by_length)!
 }
@@ -167,12 +182,30 @@ fn (mut d Document) reorder_lines(order LineOrder) ! {
 	mut lines := original.split('\n')
 	match order {
 		.alphabetical { lines.sort() }
+		.case_insensitive { lines = lines_sorted_by_folded_text(lines) }
 		.by_length { lines = lines_sorted_by_length(lines) }
 		.reversed { lines.reverse_in_place() }
 	}
 	defer { drop_owned(lines) }
 	cursor := d.cursor_after_reordering(rows, &lines)
 	d.replace_line_block(rows, lines.join('\n'), cursor)
+}
+
+fn lines_sorted_by_folded_text(lines []string) []string {
+	defer { drop_owned(lines) }
+	mut keys := []FoldedLineKey{cap: lines.len}
+	defer { drop_owned(keys) }
+	for index in 0 .. lines.len {
+		keys << FoldedLineKey{ index: index, text: fold_case(&lines[index]) }
+	}
+	keys.sort_with_compare(fn (a &FoldedLineKey, b &FoldedLineKey) int {
+		comparison := compare_strings(&a.text, &b.text)
+		if comparison != 0 { return comparison }
+		return a.index - b.index
+	})
+	mut sorted := []string{cap: lines.len}
+	for index in 0 .. keys.len { sorted << lines[keys[index].index].clone() }
+	return sorted
 }
 
 fn lines_sorted_by_length(lines []string) []string {
@@ -211,32 +244,44 @@ fn (d &Document) cursor_after_reordering(rows LineRows, lines &[]string) int {
 }
 
 pub fn (mut d Document) remove_duplicate_lines() ! {
+	d.remove_duplicate_lines_matching(false)!
+}
+
+pub fn (mut d Document) remove_duplicate_lines_case_insensitive() ! {
+	d.remove_duplicate_lines_matching(true)!
+}
+
+fn (mut d Document) remove_duplicate_lines_matching(ignore_case bool) ! {
 	if d.read_only { return error('The document is read-only.') }
 	rows := d.selected_or_all_rows()
 	if rows.first >= rows.last { return }
 	start := d.line_start(rows.first)
 	end := d.line_end(rows.last)
-	caret_row := d.position(d.cursor).row
+	caret := d.position(d.cursor)
 	mut cursor := d.cursor
-	mut offsets := map[string]int{}
-	defer { drop_owned(offsets) }
+	mut retained_lines := map[string]RetainedLine{}
+	defer { drop_owned(retained_lines) }
 	mut unique := strings.new_builder(end - start)
 	defer { drop_owned(unique) }
 	for row in rows.first .. rows.last + 1 {
 		line := d.line(row)
 		defer { drop_owned(line) }
-		offset := offsets[line] or {
-			if offsets.len > 0 { unique.write_u8(`\n`) }
-			first_offset := unique.len
+		folded := if ignore_case { fold_case(&line) } else { ''.to_owned() }
+		defer { drop_owned(folded) }
+		key := if ignore_case { &folded } else { &line }
+		retained := retained_lines[*key] or {
+			if retained_lines.len > 0 { unique.write_u8(`\n`) }
+			first := RetainedLine{ row: row, offset: unique.len }
 			unique.write_string(line)
-			offsets[line] = first_offset
-			first_offset
+			retained_lines[*key] = first
+			first
 		}
-		if row == caret_row {
-			cursor = start + offset + d.cursor - d.line_start(row)
+		if row == caret.row {
+			column := d.offset_at(retained.row, caret.column) - d.line_start(retained.row)
+			cursor = start + retained.offset + column
 		}
 	}
-	if caret_row > rows.last {
+	if caret.row > rows.last {
 		cursor += unique.len - (end - start)
 	}
 	d.replace_line_block(rows, unique.str(), cursor)

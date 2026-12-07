@@ -40,6 +40,12 @@ fn fold_search_text(source &string, track_spans bool) FoldedSearchText {
 	return FoldedSearchText{ text: builder.str(), spans: spans }
 }
 
+fn fold_case(source &string) string {
+	folded := fold_search_text(source, false)
+	drop_owned(folded.spans)
+	return folded.text
+}
+
 // Unchanged-width scalars need no entry. Reject boundaries inside expansions
 // so a match of one "s" can never select half of an original "ß".
 fn unfolded_search_offset(offset int, spans &[]FoldedSpan) ?int {
@@ -62,9 +68,9 @@ fn unfolded_search_offset(offset int, spans &[]FoldedSpan) ?int {
 fn search_text_equal(left &string, right &string, ignore_case bool) bool {
 	if *left == *right { return true }
 	if !ignore_case { return false }
-	folded_left := fold_search_text(left, false)
+	folded_left := fold_case(left)
 	defer { drop_owned(folded_left) }
-	folded_right := fold_search_text(right, false)
+	folded_right := fold_case(right)
 	defer { drop_owned(folded_right) }
-	return folded_left.text == folded_right.text
+	return folded_left == folded_right
 }

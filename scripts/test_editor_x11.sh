@@ -540,6 +540,20 @@ xdotool key --clearmodifiers Return ctrl+a ctrl+c
 wait_for_clipboard $'zulu  \nsecond\n  above\nalpha beta\n  alpha beta  '
 xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
 wait_for_clipboard $'zulu  \n  above\n  alpha beta  \nsecond\nalpha beta'
+xdotool key --clearmodifiers ctrl+End Return
+xdotool type --clearmodifiers --delay 15 'ALPHA BETA'
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Sort Lines (Ignore Case)'
+xdotool key --clearmodifiers Return ctrl+a ctrl+c
+wait_for_clipboard $'  above\n  alpha beta  \nalpha beta\nALPHA BETA\nsecond\nzulu  '
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Remove Duplicate Lines (Ignore Case)'
+xdotool key --clearmodifiers Return ctrl+a ctrl+c
+wait_for_clipboard $'  above\n  alpha beta  \nalpha beta\nsecond\nzulu  '
+xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
+wait_for_clipboard $'  above\n  alpha beta  \nalpha beta\nALPHA BETA\nsecond\nzulu  '
+xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
+wait_for_clipboard $'zulu  \n  above\n  alpha beta  \nsecond\nalpha beta\nALPHA BETA'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

@@ -82,9 +82,11 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Swap neighboring characters | **Transpose Characters** in the Command Palette |
 | Join the current line with the next line, or join selected lines | Ctrl+J |
 | Sort lines | **Sort Lines** in the Command Palette |
+| Sort lines ignoring case | **Sort Lines (Ignore Case)** in the Command Palette |
 | Sort lines from shortest to longest | **Sort Lines by Length** in the Command Palette |
 | Reverse line order | **Reverse Lines** in the Command Palette |
 | Remove duplicate lines | **Remove Duplicate Lines** in the Command Palette |
+| Remove duplicate lines ignoring case | **Remove Duplicate Lines (Ignore Case)** in the Command Palette |
 | Trim trailing spaces and tabs | **Trim Trailing Whitespace** in the Command Palette |
 | Toggle line comments | Ctrl+/ |
 | Mouse selection | Click, drag, Shift+click, double-click for a word, or triple-click for a line |
@@ -265,6 +267,10 @@ caret on the same row and as close to its original column as possible. The
 command keeps duplicate and blank lines and preserves the file's line-ending
 style and final newline. Undo restores the previous order and selection.
 
+**Sort Lines (Ignore Case)** uses the same Unicode case folding as
+case-insensitive Find. It preserves the spelling and original order of lines
+that compare equal.
+
 **Sort Lines by Length** orders lines by Unicode scalar count from shortest
 to longest and preserves the order of ties. **Reverse Lines** reverses the
 line order. Both commands use the selected lines or the whole file with no
@@ -275,6 +281,10 @@ on the same row when possible, and undo in one step.
 the selected lines or the whole file when there’s no selection. It keeps the
 original order. With no selection, the caret follows its line to the same
 column in the retained copy. Undo restores the removed lines and selection.
+
+**Remove Duplicate Lines (Ignore Case)** uses the same case folding, so
+`Straße` and `STRASSE` count as the same line. It keeps the first spelling
+and clamps the caret to the retained line if that spelling is shorter.
 
 **Trim Trailing Whitespace** removes spaces and tabs at the ends of selected
 lines, or throughout the file when there’s no selection. It preserves line
@@ -782,6 +792,12 @@ Palette and undo checks. Document tests covered CRLF, Unicode scalar counts,
 equal-length lines, and caret placement. The macOS AppKit suite, ownership
 checks, and ASan/UBSan passed with unmodified upstream **V 0.5.3 0f0d16a** at
 source revision `0f0d16a8c9730bc2fea415a4a1e704725ee0a69d`.
+
+The case-insensitive sort and duplicate removal commands passed live Linux
+arm64 X11 Command Palette and undo checks. Document tests covered Unicode
+case folding, CRLF, stable tie order, and caret placement. The macOS AppKit
+suite, ownership checks, and ASan/UBSan passed with unmodified upstream
+**V 0.5.3 b952d2c** at source revision `b952d2ce31638475bd171feacd5b6650b373e8be`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

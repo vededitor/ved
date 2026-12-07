@@ -60,9 +60,9 @@ fn search_ranges(text &string, query &string, options SearchOptions, limit int) 
 	}
 	folded_text := fold_search_text(text, true)
 	defer { drop_owned(folded_text) }
-	folded_query := fold_search_text(query, false)
+	folded_query := fold_case(query)
 	defer { drop_owned(folded_query) }
-	return matching_ranges(text, &folded_text.text, &folded_query.text, &folded_text.spans, options.whole_word, limit)
+	return matching_ranges(text, &folded_text.text, &folded_query, &folded_text.spans, options.whole_word, limit)
 }
 
 pub fn (d &Document) matches(query &string, options SearchOptions) []SelectionRange {

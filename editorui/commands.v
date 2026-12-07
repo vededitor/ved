@@ -51,9 +51,11 @@ enum EditorCommand {
 	transpose_characters
 	join_lines
 	sort_lines
+	sort_lines_case_insensitive
 	sort_lines_by_length
 	reverse_lines
 	remove_duplicate_lines
+	remove_duplicate_lines_case_insensitive
 	trim_trailing_whitespace
 	jump_to_bracket
 	move_lines_up
@@ -242,9 +244,15 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		.transpose_characters { editor.transpose_characters()! }
 		.join_lines { editor.tabs[active].document.join_lines() or { editor.report(err.msg()) } }
 		.sort_lines { editor.tabs[active].document.sort_lines() or { editor.report(err.msg()) } }
+		.sort_lines_case_insensitive {
+			editor.tabs[active].document.sort_lines_case_insensitive() or { editor.report(err.msg()) }
+		}
 		.sort_lines_by_length { editor.tabs[active].document.sort_lines_by_length() or { editor.report(err.msg()) } }
 		.reverse_lines { editor.tabs[active].document.reverse_lines() or { editor.report(err.msg()) } }
 		.remove_duplicate_lines { editor.tabs[active].document.remove_duplicate_lines() or { editor.report(err.msg()) } }
+		.remove_duplicate_lines_case_insensitive {
+			editor.tabs[active].document.remove_duplicate_lines_case_insensitive() or { editor.report(err.msg()) }
+		}
 		.trim_trailing_whitespace { editor.tabs[active].document.trim_trailing_whitespace() or { editor.report(err.msg()) } }
 		.jump_to_bracket {
 			if pair := editor.tabs[active].highlights.matching_brackets(&editor.tabs[active].document) {

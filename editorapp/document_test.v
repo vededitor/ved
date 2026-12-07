@@ -801,6 +801,21 @@ fn test_sort_whole_file_clamps_the_caret_without_adding_a_final_newline() {
 	assert terminated.text() == 'A\nzebra\n' && terminated.cursor == terminated.len()
 }
 
+fn test_sort_lines_case_insensitive_preserves_unicode_ties_and_crlf() {
+	original := 'head\r\nZulu\r\nstraße\r\nAlpha\r\nSTRASSE\r\nalpha\r\nς\r\nΣ\r\ntail\r\n'
+	mut document := new_document(original.clone()) or { panic(err) }
+	anchor := document.line_start(8)
+	cursor := document.offset_at(1, 1)
+	document.select_range(anchor, cursor)
+	document.sort_lines_case_insensitive() or { panic(err) }
+	expected := 'head\r\nAlpha\r\nalpha\r\nstraße\r\nSTRASSE\r\nZulu\r\nς\r\nΣ\r\ntail\r\n'
+	assert document.buffer.snapshot_value.text_with_line_endings() == expected
+	assert document.anchor == anchor && document.cursor == document.line_start(1)
+	assert document.undo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == original
+	assert document.anchor == anchor && document.cursor == cursor
+}
+
 fn test_sort_lines_by_length_counts_unicode_scalars_and_keeps_ties_in_order() {
 	original := '😀\nβeta\néA\nbB\nZ'
 	mut document := new_document(original.clone()) or { panic(err) }
@@ -871,6 +886,23 @@ fn test_remove_duplicate_lines_preserves_the_caret_and_final_line() {
 	terminated.set_cursor(terminated.len(), false)
 	terminated.remove_duplicate_lines() or { panic(err) }
 	assert terminated.text() == 'a\nb\n' && terminated.cursor == terminated.len()
+}
+
+fn test_remove_duplicate_lines_case_insensitive_keeps_the_first_unicode_spelling() {
+	original := 'top\r\nß\r\nSS\r\nStraße\r\nSTRASSE\r\nΣ\r\nς\r\nTail'
+	mut document := new_document(original.clone()) or { panic(err) }
+	document.set_cursor(document.line_end(2), false)
+	document.remove_duplicate_lines_case_insensitive() or { panic(err) }
+	expected := 'top\r\nß\r\nStraße\r\nΣ\r\nTail'
+	assert document.buffer.snapshot_value.text_with_line_endings() == expected
+	assert document.position(document.cursor) == Position{ row: 1, column: 1 }
+	assert !document.has_selection()
+	assert document.undo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == original
+	assert document.position(document.cursor) == Position{ row: 2, column: 2 }
+	assert document.redo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == expected
+	assert document.position(document.cursor) == Position{ row: 1, column: 1 }
 }
 
 fn test_trim_trailing_whitespace_preserves_selection_and_crlf() {
