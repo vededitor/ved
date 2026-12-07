@@ -28,8 +28,8 @@ pub enum EnabledStatus {
 // parallel arrays deliberately keep Rust's zip behavior for unequal lengths.
 pub struct EnvFilter implements IClone {
 pub:
-	level_global ?LevelFilter
-	directive_names []string
+	level_global     ?LevelFilter
+	directive_names  []string
 	directive_levels []LevelFilter
 }
 
@@ -43,15 +43,15 @@ pub struct ScopeMapEntry implements IClone {
 pub:
 	scope string
 pub mut:
-	enabled ?LevelFilter
+	enabled           ?LevelFilter
 	descendants_start int
-	descendants_end int
+	descendants_end   int
 }
 
 pub struct ScopeMap implements IClone {
 pub mut:
-	entries []ScopeMapEntry
-	modules []Directive
+	entries    []ScopeMapEntry
+	modules    []Directive
 	root_count int
 }
 
@@ -63,23 +63,24 @@ mut:
 
 struct ProcessQueueEntry {
 	parent_index int
-	depth int
-	start int
-	end int
+	depth        int
+	start        int
+	end          int
 }
 
 // The Rust process-wide statics live in this explicitly retained context.
-// Clones share one allocation, one once-only environment and one RwLock.
+// Clones share one state, one once-only environment and one RwLock.
 pub struct Filter implements IClone {
 	state arc.Arc[FilterState]
 }
 
 @[heap]
-struct FilterState implements Drop {
+struct FilterState implements Owned {
 mut:
-	lock sync.RwMutex
-	env ?EnvFilter
-	scope_map ScopeMap
+	lock            arc.Arc[FilterRwLock]
+	env             EnvFilter
+	env_initialized bool
+	scope_map       ScopeMap
 	// The maximum log level of verbosity that is enabled by default.
 	// More verbose messages need an explicit scope/module configuration.
 	level_static arc.Atomic[u8]
@@ -88,14 +89,43 @@ mut:
 	level_config arc.Atomic[u8]
 }
 
-fn (mut state FilterState) drop() {
-	state.lock.destroy()
+// Only the native resource has a custom destructor. FilterState retains the
+// generated recursive destructor for its environment, map and atomic owners.
+// A separate lock lease also lets ownership tests observe its final release.
+struct FilterRwLock implements Owned, Drop {
+mut:
+	raw sync.RwMutex
+}
+
+fn (mut guard FilterRwLock) drop() {
+	guard.raw.destroy()
+}
+
+fn (guard &FilterRwLock) lock() {
+	mut resource := unsafe { &FilterRwLock(guard) }
+	resource.raw.lock()
+}
+
+fn (guard &FilterRwLock) unlock() {
+	mut resource := unsafe { &FilterRwLock(guard) }
+	resource.raw.unlock()
+}
+
+fn (guard &FilterRwLock) rlock() {
+	mut resource := unsafe { &FilterRwLock(guard) }
+	resource.raw.rlock()
+}
+
+fn (guard &FilterRwLock) runlock() {
+	mut resource := unsafe { &FilterRwLock(guard) }
+	resource.raw.runlock()
 }
 
 pub fn new_filter() Filter {
 	return Filter{
 		state: arc.new(FilterState{
-			scope_map: empty()
+			lock:         arc.new(FilterRwLock{})
+			scope_map:    empty()
 			level_static: arc.new_atomic(u8(level_enabled_max_default))
 			level_config: arc.new_atomic(u8(level_enabled_max_default))
 		})
@@ -103,23 +133,24 @@ pub fn new_filter() Filter {
 }
 
 pub fn (filter &Filter) clone() Filter {
-	return Filter{state: filter.state.clone()}
+	return Filter{ state: filter.state.clone() }
 }
 
 pub fn (filter &Filter) init_env_filter(env EnvFilter) {
 	// Rust's RwLock/OnceLock allow interior mutation through a shared owner.
-	// This is the only shared-to-mutable conversion; all mutable data accesses
-	// occur under the lock and the Arc borrow keeps the state alive.
+	// All mutable data accesses occur under the native lock and the Arc borrow
+	// keeps the state alive. The lock wrapper synchronizes its own native state.
 	mut state := unsafe { &FilterState(filter.state.get()) }
-	state.lock.lock()
-	defer { state.lock.unlock() }
+	state.lock.get().lock()
+	defer { state.lock.get().unlock() }
 	if level := env.level_global {
 		state.level_static.store(u8(level))
 	}
-	if state.env != none {
+	if state.env_initialized {
 		panic('Environment filter cannot be initialized twice')
 	}
 	state.env = env
+	state.env_initialized = true
 }
 
 pub fn (filter &Filter) is_possibly_enabled_level(level LevelFilter) bool {
@@ -137,8 +168,8 @@ pub fn (filter &Filter) is_scope_enabled(scope &[4]string, module_path ?string, 
 	}
 	mut state := unsafe { &FilterState(filter.state.get()) }
 	is_enabled_by_default := u8(level) <= state.level_static.load()
-	state.lock.rlock()
-	defer { state.lock.runlock() }
+	state.lock.get().rlock()
+	defer { state.lock.get().runlock() }
 	if state.scope_map.is_empty() {
 		// if no scopes are enabled, return false because it's not <= LEVEL_ENABLED_MAX_STATIC
 		return is_enabled_by_default
@@ -152,14 +183,10 @@ pub fn (filter &Filter) is_scope_enabled(scope &[4]string, module_path ?string, 
 
 pub fn (filter &Filter) refresh_from_settings(settings &map[string]string) {
 	mut state := unsafe { &FilterState(filter.state.get()) }
-	state.lock.lock()
-	defer { state.lock.unlock() }
+	state.lock.get().lock()
+	defer { state.lock.get().unlock() }
 	defaults := default_filters()
-	mut new_map := if env := state.env {
-		new_from_settings_and_env(settings, &env, &defaults)
-	} else {
-		new_from_settings_and_env(settings, none, &defaults)
-	}
+	mut new_map := scope_map_from_state(state, settings, &defaults)
 	mut max_level := state.level_static.load()
 	for entry in new_map.entries {
 		if level := entry.enabled { max_level = u8(math.max(int(max_level), int(level))) }
@@ -170,10 +197,23 @@ pub fn (filter &Filter) refresh_from_settings(settings &map[string]string) {
 	// The missing zlog trace sink receives this notification in the native host.
 }
 
+// Store OnceLock's initialization bit separately so the installed environment
+// can be borrowed in place, without moving an option or promoting its header.
+fn scope_map_from_state(state &FilterState, settings &map[string]string, defaults &[]Directive) ScopeMap {
+	if state.env_initialized {
+		return new_from_settings_and_env(settings, &state.env, defaults)
+	}
+	return new_from_settings_and_env(settings, none, defaults)
+}
+
 pub fn default_filters() []Directive {
 	mut filters := []Directive{}
-	$if linux || freebsd { filters << Directive{'zbus', .warn} }
-	$if linux || freebsd || windows { filters << Directive{'naga::back::spv::writer', .warn} }
+	$if linux || freebsd {
+		filters << Directive{'zbus', .warn}
+	}
+	$if linux || freebsd || windows {
+		filters << Directive{'naga::back::spv::writer', .warn}
+	}
 	// usvg and its CSS parser print a lot of warnings on rendering an SVG with
 	// partial errors, which can happen a lot with the SVG preview.
 	filters << Directive{'usvg::parser', .error}
@@ -236,7 +276,10 @@ fn append_directive(mut items []ScopeItem, mut modules []Directive, scope_text &
 	}
 	scope := scope_alloc_from_scope_str(scope_text) or { return }
 	for i in 0 .. items.len {
-		if items[i].scope == scope { items[i].level = level; return }
+		if items[i].scope == scope {
+			items[i].level = level
+			return
+		}
 	}
 	items << ScopeItem{scope, level}
 }
@@ -252,7 +295,9 @@ fn compare_items(a &ScopeItem, b &ScopeItem) int {
 pub fn new_from_settings_and_env(settings &map[string]string, env ?&EnvFilter, defaults &[]Directive) ScopeMap {
 	mut items := []ScopeItem{}
 	mut modules := []Directive{}
-	for directive in defaults { append_directive(mut items, mut modules, &directive.scope, directive.level) }
+	for directive in defaults {
+		append_directive(mut items, mut modules, &directive.scope, directive.level)
+	}
 	if config := env {
 		for i in 0 .. math.min(config.directive_names.len, config.directive_levels.len) {
 			append_directive(mut items, mut modules, &config.directive_names[i], config.directive_levels[i])
@@ -264,7 +309,7 @@ pub fn new_from_settings_and_env(settings &map[string]string, env ?&EnvFilter, d
 	}
 	items.sort_with_compare(compare_items)
 	modules.sort(a.scope < b.scope)
-	mut result := ScopeMap{modules: modules}
+	mut result := ScopeMap{ modules: modules }
 	mut queue := [ProcessQueueEntry{-1, 0, 0, items.len}]
 	mut queue_cursor := 0
 	for queue_cursor < queue.len {
@@ -291,17 +336,21 @@ pub fn new_from_settings_and_env(settings &map[string]string, env ?&EnvFilter, d
 			} else {
 				queue << ProcessQueueEntry{result.entries.len, work.depth + 1, first, cursor}
 			}
-			result.entries << ScopeMapEntry{scope: scope_name, enabled: enabled}
+			result.entries << ScopeMapEntry{ scope: scope_name, enabled: enabled }
 		}
 		if work.parent_index != -1 {
 			result.entries[work.parent_index].descendants_start = start
 			result.entries[work.parent_index].descendants_end = result.entries.len
-		} else { result.root_count = result.entries.len }
+		} else {
+			result.root_count = result.entries.len
+		}
 	}
 	return result
 }
 
-pub fn (scopes &ScopeMap) is_empty() bool { return scopes.entries.len == 0 && scopes.modules.len == 0 }
+pub fn (scopes &ScopeMap) is_empty() bool {
+	return scopes.entries.len == 0 && scopes.modules.len == 0
+}
 
 pub fn (scopes &ScopeMap) search(scope &[4]string) ?LevelFilter {
 	mut enabled := ?LevelFilter(none)
@@ -339,7 +388,10 @@ pub fn (scopes &ScopeMap) is_enabled(scope &[4]string, module_path ?string, leve
 			is_scope_just_crate_name := scope[0] == crate_name && scope[1] == ''
 			if enabled == none || is_scope_just_crate_name {
 				for directive in scopes.modules {
-					if directive.scope == path { enabled = directive.level; break }
+					if directive.scope == path {
+						enabled = directive.level
+						break
+					}
 				}
 			}
 		}

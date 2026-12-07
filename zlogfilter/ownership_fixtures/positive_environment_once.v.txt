@@ -1,0 +1,26 @@
+module main
+
+import os
+import zlogfilter
+
+fn main() {
+	filter := zlogfilter.new_filter()
+	filter.init_env_filter(zlogfilter.EnvFilter{
+		directive_names: ['persistent']
+		directive_levels: [.trace]
+	})
+	settings := map[string]string{}
+	scope := ['persistent', '', '', '']!
+	for _ in 0 .. 3 {
+		filter.refresh_from_settings(&settings)
+		assert filter.is_scope_enabled(&scope, none, .trace)
+	}
+	if os.args.len > 1 && os.args[1] == 'reinitialize' {
+		filter.init_env_filter(zlogfilter.EnvFilter{})
+		return
+	}
+	// Panic is process-fatal in V. Check the once-only contract in a child.
+	child := os.exec([os.executable(), 'reinitialize'])
+	assert child.exit_code != 0
+	assert child.output.contains('Environment filter cannot be initialized twice')
+}

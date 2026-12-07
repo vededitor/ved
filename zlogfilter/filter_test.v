@@ -1,6 +1,8 @@
 // vtest vflags: -ownership
 module zlogfilter
 
+import sync.arc
+
 fn make_scope(text string) [4]string { return scope_alloc_from_scope_str(&text) or { panic(text) } }
 
 fn test_scope_depth_and_level_parsing() {
@@ -17,7 +19,13 @@ fn test_scope_depth_and_level_parsing() {
 }
 
 fn test_breadth_first_tree_and_inherited_scope() {
-	settings := {'a.b.c.d': 'trace', 'e.f.g.h': 'debug', 'i.j.k.l': 'info', 'm.n.o.p': 'warn', 'q.r.s.t': 'error'}
+	settings := {
+		'a.b.c.d': 'trace'
+		'e.f.g.h': 'debug'
+		'i.j.k.l': 'info'
+		'm.n.o.p': 'warn'
+		'q.r.s.t': 'error'
+	}
 	defaults := []Directive{}
 	scopes := new_from_settings_and_env(&settings, none, &defaults)
 	assert scopes.root_count == 5
@@ -29,7 +37,11 @@ fn test_breadth_first_tree_and_inherited_scope() {
 	assert scopes.is_enabled(&path, none, .trace) == .disabled
 	missing := make_scope('e.f.g')
 	assert scopes.is_enabled(&missing, none, .info) == .not_configured
-	parent_settings := {'a': 'warn', 'a.b': 'debug', 'a.b.c': 'off'}
+	parent_settings := {
+		'a':     'warn'
+		'a.b':   'debug'
+		'a.b.c': 'off'
+	}
 	parents := new_from_settings_and_env(&parent_settings, none, &defaults)
 	a := make_scope('a.x.y')
 	ab := make_scope('a.b.x')
@@ -41,8 +53,20 @@ fn test_breadth_first_tree_and_inherited_scope() {
 
 fn test_precedence_and_module_exact_match() {
 	defaults := [Directive{'a.b', .warn}, Directive{'crate::fallback', .error}]
-	env := EnvFilter{directive_names: ['a.b', 'a.b.c', 'crate::module', 'ignored'], directive_levels: [.trace, .info, .debug]}
-	settings := {'a.b': 'error', 'crate': 'trace', 'crate::module': 'warn', 'bad': 'invalid'}
+	env := EnvFilter{
+		directive_names:  ['a.b', 'a.b.c', 'crate::module', 'ignored']
+		directive_levels: [
+			.trace,
+			.info,
+			.debug,
+		]
+	}
+	settings := {
+		'a.b':           'error'
+		'crate':         'trace'
+		'crate::module': 'warn'
+		'bad':           'invalid'
+	}
 	scopes := new_from_settings_and_env(&settings, &env, &defaults)
 	ab := make_scope('a.b')
 	abc := make_scope('a.b.c')
@@ -72,8 +96,10 @@ fn test_shared_filter_refresh_fast_path_and_cleanup() {
 	filter := new_filter()
 	other := filter.clone()
 	assert filter.state.strong_count() == 2
-	filter.init_env_filter(EnvFilter{level_global: .warn})
-	settings := {'work': 'trace'}
+	filter.init_env_filter(EnvFilter{ level_global: .warn })
+	settings := {
+		'work': 'trace'
+	}
 	filter.refresh_from_settings(&settings)
 	assert other.is_possibly_enabled_level(.trace)
 	work := make_scope('work.part')
@@ -104,5 +130,51 @@ fn test_platform_defaults_and_empty_map() {
 	assert scopes.is_enabled(&pet, none, .info) == .disabled
 }
 
+fn test_environment_survives_repeated_settings_refreshes() {
+	filter := new_filter()
+	filter.init_env_filter(EnvFilter{
+		level_global:     .warn
+		directive_names:  ['environment']
+		directive_levels: [.trace]
+	})
+	settings := {
+		'configured': 'debug'
+	}
+	empty_settings := map[string]string{}
+	environment_scope := make_scope('environment.child')
+	configured_scope := make_scope('configured')
+	for _ in 0 .. 3 {
+		filter.refresh_from_settings(&settings)
+		assert filter.is_scope_enabled(&environment_scope, none, .trace)
+		assert filter.is_scope_enabled(&configured_scope, none, .debug)
+		filter.refresh_from_settings(&empty_settings)
+		assert filter.is_scope_enabled(&environment_scope, none, .trace)
+		assert !filter.is_scope_enabled(&configured_scope, none, .debug)
+		// The initialization bit remains set after every read of the environment.
+		assert filter.state.get().env_initialized
+	}
+}
+
+fn lock_after_final_filter_scope() arc.Weak[FilterRwLock] {
+	filter := new_filter()
+	other := filter.clone()
+	filter.init_env_filter(EnvFilter{ directive_names: ['retained'], directive_levels: [.debug] })
+	settings := {
+		'owned.scope': 'trace'
+	}
+	other.refresh_from_settings(&settings)
+	assert filter.state.strong_count() == 2
+	assert filter.state.get().lock.strong_count() == 1
+	return filter.state.get().lock.downgrade()
+}
+
+fn test_final_filter_drop_releases_nested_native_lock_owner() {
+	witness := lock_after_final_filter_scope()
+	// A weak child witness detects omission of recursive field destruction:
+	// dropping only the state control block would leave this lock upgradeable.
+	assert witness.upgrade() == none
+}
+
 fn check_scope(text string) ?[4]string { return scope_alloc_from_scope_str(&text) }
+
 fn check_level(text string) ?LevelFilter { return level_filter_from_str(&text) }

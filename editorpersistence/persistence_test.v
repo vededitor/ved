@@ -1,6 +1,8 @@
 // vtest vflags: -ownership
 module editorpersistence
 import sync.arc
+#include "@VMODROOT/editorpersistence/sqlite_test_abi.h"
+fn C.sqlite3_memory_used() i64
 fn fixture() !EditorDb {
  db := open_memory()!
  for query in ['PRAGMA foreign_keys=ON', 'CREATE TABLE workspaces(workspace_id INTEGER PRIMARY KEY)'] { db.execute(&query)! }
@@ -67,4 +69,23 @@ fn test_legacy_folds_and_foreign_key_errors() {
  query := "INSERT INTO editor_folds(editor_id,workspace_id,start,end,start_fingerprint) VALUES (1,1,10,20,'start')"; db.execute(&query)!
  folds := db.get_editor_folds(1, 1)!; assert folds.len == 1 && folds[0].end == 20 && folds[0].end_fingerprint == none
  if _ := db.save_serialized_editor(1, 999, SerializedEditor{}) { assert false }
+}
+
+fn released_database() !arc.Weak[DbState] {
+ db := fixture()!
+ copy := db.clone()
+ copy.save_serialized_editor(1, 1, SerializedEditor{contents: 'native owner'.to_owned()})!
+ assert db.state.strong_count() == 2
+ return db.state.downgrade()
+}
+
+fn test_last_database_owner_closes_sqlite_connection() {
+ // Keep first-use SQLite initialization outside the native allocation check.
+ warmup := released_database()!
+ assert warmup.upgrade() == none
+ before := unsafe { C.sqlite3_memory_used() }
+ weak := released_database()!
+ assert weak.upgrade() == none
+ after := unsafe { C.sqlite3_memory_used() }
+ assert after == before
 }

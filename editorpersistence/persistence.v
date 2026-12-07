@@ -127,12 +127,20 @@ pub fn column['a](mut statement sql.Statement['a], start_index int) !EditorColum
 // Real Arc ownership retains the SQLite connection and its serialization lock.
 pub struct EditorDb implements IClone { state arc.Arc[DbState] }
 @[heap]
-struct DbState implements Drop {
+struct DbState {
 	connection sql.Connection
 mut:
-	lock sync.Mutex
+	lock DatabaseMutex
 }
-fn (mut state DbState) drop() { state.lock.destroy() }
+// Custom cleanup belongs to the lock alone; generated state cleanup must also
+// release the owned SQLite connection.
+struct DatabaseMutex implements Drop {
+mut:
+	native sync.Mutex
+}
+fn (mut owner DatabaseMutex) lock() { owner.native.lock() }
+fn (mut owner DatabaseMutex) unlock() { owner.native.unlock() }
+fn (mut owner DatabaseMutex) drop() { owner.native.destroy() }
 pub fn new_db(connection sql.Connection) EditorDb { return EditorDb{arc.new(DbState{connection: connection})} }
 pub fn (db &EditorDb) clone() EditorDb { return EditorDb{db.state.clone()} }
 pub fn open_memory() !EditorDb { return new_db(sql.open_memory()!) }
@@ -149,6 +157,7 @@ pub fn (db &EditorDb) migrate() ! {
 			query := fragment.trim_space()
 			if query == '' { continue }
 			mut statement := sql.prepare(&state.connection, &query)!
+			defer { statement.drop() }
 			statement.exec()!
 		}
 	}
@@ -160,6 +169,7 @@ pub fn (db &EditorDb) execute(query &string) ! {
 	state.lock.lock()
 	defer { state.lock.unlock() }
 	mut statement := sql.prepare(&state.connection, query)!
+	defer { statement.drop() }
 	statement.exec()!
 }
 
@@ -187,6 +197,7 @@ pub fn (db &EditorDb) get_serialized_editor(item_id u64, workspace_id u64) !Foun
 	state.lock.lock()
 	defer { state.lock.unlock() }
 	mut statement := sql.prepare(&state.connection, &sql_get_serialized_editor)!
+	defer { statement.drop() }
 	statement.bind_int64(1, i64(item_id))!; statement.bind_int64(2, i64(workspace_id))!
 	if statement.step()! != .row { return FoundEditor{} }
 	row := column(mut statement, 0)!
@@ -198,6 +209,7 @@ pub fn (db &EditorDb) save_serialized_editor(item_id u64, workspace_id u64, edit
 	state.lock.lock()
 	defer { state.lock.unlock() }
 	mut statement := sql.prepare(&state.connection, &sql_save_serialized_editor)!
+	defer { statement.drop() }
 	statement.bind_int64(1, i64(item_id))!; statement.bind_int64(2, i64(workspace_id))!
 	editor.bind(&statement, 3)!
 	statement.exec()!
@@ -208,6 +220,7 @@ pub fn (db &EditorDb) get_scroll_position(item_id u64, workspace_id u64) !FoundS
 	mut state := unsafe { &DbState(db.state.get()) }
 	state.lock.lock(); defer { state.lock.unlock() }
 	mut statement := sql.prepare(&state.connection, &sql_get_scroll_position)!
+	defer { statement.drop() }
 	statement.bind_int64(1, i64(item_id))!; statement.bind_int64(2, i64(workspace_id))!
 	if statement.step()! != .row { return FoundScroll{} }
 	return FoundScroll{value: ScrollPosition{u32(statement.column_int64(0)!), statement.column_double(1)!, statement.column_double(2)!}}
@@ -217,6 +230,7 @@ pub fn (db &EditorDb) save_scroll_position(item_id u64, workspace_id u64, top_ro
 	mut state := unsafe { &DbState(db.state.get()) }
 	state.lock.lock(); defer { state.lock.unlock() }
 	mut statement := sql.prepare(&state.connection, &sql_save_scroll_position)!
+	defer { statement.drop() }
 	statement.bind_int64(1, i64(item_id))!; statement.bind_int64(2, i64(workspace_id))!
 	statement.bind_int64(3, i64(top_row))!
 	// Preserve query!'s argument order and original numbered placeholders.
@@ -228,6 +242,7 @@ pub fn (db &EditorDb) get_editor_selections(editor_id u64, workspace_id u64) ![]
 	mut state := unsafe { &DbState(db.state.get()) }
 	state.lock.lock(); defer { state.lock.unlock() }
 	mut statement := sql.prepare(&state.connection, &sql_get_editor_selections)!
+	defer { statement.drop() }
 	statement.bind_int64(1, i64(editor_id))!; statement.bind_int64(2, i64(workspace_id))!
 	mut result := []Selection{}
 	for statement.step()! == .row { result << Selection{u64(statement.column_int64(0)!), u64(statement.column_int64(1)!)} }
@@ -250,6 +265,7 @@ pub fn (db &EditorDb) get_editor_folds(editor_id u64, workspace_id u64) ![]Fold 
 	mut state := unsafe { &DbState(db.state.get()) }
 	state.lock.lock(); defer { state.lock.unlock() }
 	mut statement := sql.prepare(&state.connection, &sql_get_editor_folds)!
+	defer { statement.drop() }
 	statement.bind_int64(1, i64(editor_id))!; statement.bind_int64(2, i64(workspace_id))!
 	return read_folds(mut statement)
 }
@@ -258,6 +274,7 @@ pub fn (db &EditorDb) get_file_folds(workspace_id u64, path &PathValue) ![]Fold 
 	mut state := unsafe { &DbState(db.state.get()) }
 	state.lock.lock(); defer { state.lock.unlock() }
 	mut statement := sql.prepare(&state.connection, &sql_get_file_folds)!
+	defer { statement.drop() }
 	statement.bind_int64(1, i64(workspace_id))!; statement.bind_blob(2, &path.raw)!
 	return read_folds(mut statement)
 }
@@ -274,6 +291,7 @@ pub fn (db &EditorDb) save_editor_selections(editor_id u64, workspace_id u64, se
 		state.lock.lock()
 		defer { state.lock.unlock() }
 		mut statement := sql.prepare(&state.connection, &query)!
+		defer { statement.drop() }
 		statement.bind_int64(1, i64(editor_id))!; statement.bind_int64(2, i64(workspace_id))!
 		mut index := 3
 		for selection in selections[first_selection .. last_selection] {
@@ -292,12 +310,14 @@ pub fn (db &EditorDb) save_file_folds(workspace_id u64, path arc.Arc[PathValue],
 	// Clear existing folds for this file
 	delete_sql := 'DELETE FROM file_folds WHERE workspace_id = ?1 AND path = ?2;'
 	mut deletion := sql.prepare(&state.connection, &delete_sql)!
+	defer { deletion.drop() }
 	deletion.bind_int64(1, i64(workspace_id))!; deletion.bind_blob(2, &retained_path.get().raw)!
 	deletion.exec()!
 	// Insert each fold (matches breakpoints pattern)
 	insert_sql := 'INSERT INTO file_folds (workspace_id, path, start, end, start_fingerprint, end_fingerprint) VALUES (?1, ?2, ?3, ?4, ?5, ?6);'
 	for fold in folds {
 		mut statement := sql.prepare(&state.connection, &insert_sql)!
+		defer { statement.drop() }
 		statement.bind_int64(1, i64(workspace_id))!; statement.bind_blob(2, &retained_path.get().raw)!
 		statement.bind_int64(3, i64(fold.start))!; statement.bind_int64(4, i64(fold.end))!
 		statement.bind_text(5, &fold.start_fingerprint)!; statement.bind_text(6, &fold.end_fingerprint)!
@@ -312,6 +332,7 @@ pub fn (db &EditorDb) delete_file_folds(workspace_id u64, path arc.Arc[PathValue
 	state.lock.lock(); defer { state.lock.unlock() }
 	query := 'DELETE FROM file_folds WHERE workspace_id = ?1 AND path = ?2;'
 	mut statement := sql.prepare(&state.connection, &query)!
+	defer { statement.drop() }
 	statement.bind_int64(1, i64(workspace_id))!; statement.bind_blob(2, &retained_path.get().raw)!
 	statement.exec()!
 }

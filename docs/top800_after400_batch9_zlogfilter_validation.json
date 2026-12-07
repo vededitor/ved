@@ -47,7 +47,7 @@
     "scripts/audit_top800_after400_batch9.py": "5b144c80a065b623b752f170ad076ed495547f7311bbbb9580b779ddfc166669",
     "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
     "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
-    "docs/zlogfilter_translation.json": "18bce54cb68556be5a9643141d20ad014f761650f8cb01fe0a2af63459e8fbea"
+    "docs/zlogfilter_translation.json": "a5e99594a8b935406c80aed637f02cb0d3709b3c73999583446177faccbf3cfc"
   },
   "source_audit": {
     "rank": 467,
@@ -70,9 +70,10 @@
     "tests": [
       {
         "file": "zlogfilter/filter_test.v",
-        "behavior_groups": 5,
+        "behavior_groups": 7,
         "compile": "passed",
-        "run": "passed"
+        "run": "passed",
+        "asan_ubsan": "passed"
       }
     ],
     "ownership_rejections": [
@@ -99,16 +100,23 @@
     ],
     "ownership_positive_controls": [
       {
+        "fixture": "zlogfilter/ownership_fixtures/positive_environment_once.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      },
+      {
         "fixture": "zlogfilter/ownership_fixtures/positive_shared_filter.v.txt",
-        "passed": true
+        "passed": true,
+        "asan_ubsan": "passed"
       }
     ],
-    "behavior_groups": 5
+    "behavior_groups": 7
   },
   "fingerprints": {
-    "zlogfilter/filter.v": "8be2febb23625664f1e5d77a2622a15214c75f5b340e7ecf3e44f29f50d01e2d",
-    "zlogfilter/filter_test.v": "9d5057577079c044d97afafb7a317114d8852663c5fdee117e62edb16b007901",
+    "zlogfilter/filter.v": "d4f71a9da23a9d18781515be042263004c2a5bbfed483afd68856e3e6d63fd1f",
+    "zlogfilter/filter_test.v": "04189f885155e64447be3ee68c8270c57c00ae9fa681599ed66ad1370b3c29aa",
     "zlogfilter/ownership_fixtures/moved_filter.v.txt": "c93cd188a6dad2fa83dd2b27105761dfe8f22f8a743335b1ee9de4d5bb3090db",
+    "zlogfilter/ownership_fixtures/positive_environment_once.v.txt": "dd2c4b43544471001742b320fe8f04d7395bd53a0da37fbd7efe9e036dc978a9",
     "zlogfilter/ownership_fixtures/positive_shared_filter.v.txt": "0c5d7822055a1c63673262a9a49610718d11cdf9a5d9a73435cb2134f401d159",
     "zlogfilter/source_comments.v": "7b92cd622147e707ab67642c179954828df8d21a316daf01fa5fa86d2d7df670"
   }
