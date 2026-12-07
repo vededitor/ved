@@ -1,0 +1,7 @@
+module main
+import editorrenderbench
+fn escaped() &string {
+	file := editorrenderbench.bench_file('src/owned.rs'.to_owned())
+	return file.file_name() // expected: cannot return a reference to local storage
+}
+fn main() { println(*escaped()) }

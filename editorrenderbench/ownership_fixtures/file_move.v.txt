@@ -1,0 +1,8 @@
+module main
+import editorrenderbench
+fn consume(file editorrenderbench.BenchFile) { assert file.worktree_id() == 0; drop_owned(file) }
+fn main() {
+	file := editorrenderbench.bench_file('src/owned.rs'.to_owned())
+	consume(file)
+	println(*file.file_name()) // expected: use of moved value
+}

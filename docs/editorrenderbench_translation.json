@@ -1,0 +1,207 @@
+{
+  "module": "editorrenderbench",
+  "rank": 788,
+  "source_path": "crates/benchmarks/benches/editor_render.rs",
+  "source_blob": "22852c24098ccb69202d8c696bf9a963ed9e4a86",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      461
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "as_local",
+      "rust_owner": "impl File for BenchFile",
+      "source_line": 26,
+      "file": "editorrenderbench/types.v",
+      "symbols": [
+        "BenchFile.as_local"
+      ]
+    },
+    {
+      "rust": "disk_state",
+      "rust_owner": "impl File for BenchFile",
+      "source_line": 30,
+      "file": "editorrenderbench/types.v",
+      "symbols": [
+        "BenchFile.disk_state"
+      ]
+    },
+    {
+      "rust": "path",
+      "rust_owner": "impl File for BenchFile",
+      "source_line": 34,
+      "file": "editorrenderbench/types.v",
+      "symbols": [
+        "BenchFile.path"
+      ]
+    },
+    {
+      "rust": "full_path",
+      "rust_owner": "impl File for BenchFile",
+      "source_line": 38,
+      "file": "editorrenderbench/types.v",
+      "symbols": [
+        "BenchFile.full_path"
+      ]
+    },
+    {
+      "rust": "path_style",
+      "rust_owner": "impl File for BenchFile",
+      "source_line": 42,
+      "file": "editorrenderbench/types.v",
+      "symbols": [
+        "BenchFile.path_style"
+      ]
+    },
+    {
+      "rust": "file_name",
+      "rust_owner": "impl File for BenchFile",
+      "source_line": 46,
+      "file": "editorrenderbench/types.v",
+      "symbols": [
+        "BenchFile.file_name"
+      ]
+    },
+    {
+      "rust": "worktree_id",
+      "rust_owner": "impl File for BenchFile",
+      "source_line": 50,
+      "file": "editorrenderbench/types.v",
+      "symbols": [
+        "BenchFile.worktree_id"
+      ]
+    },
+    {
+      "rust": "to_proto",
+      "rust_owner": "impl File for BenchFile",
+      "source_line": 54,
+      "file": "editorrenderbench/types.v",
+      "symbols": [
+        "BenchFile.to_proto"
+      ]
+    },
+    {
+      "rust": "is_private",
+      "rust_owner": "impl File for BenchFile",
+      "source_line": 58,
+      "file": "editorrenderbench/types.v",
+      "symbols": [
+        "BenchFile.is_private"
+      ]
+    },
+    {
+      "rust": "editor_multi_cursor_input",
+      "rust_owner": "free",
+      "source_line": 69,
+      "file": "editorrenderbench/benchmarks.v",
+      "symbols": [
+        "editor_multi_cursor_input"
+      ]
+    },
+    {
+      "rust": "open_editor_with_one_long_line",
+      "rust_owner": "free",
+      "source_line": 120,
+      "file": "editorrenderbench/benchmarks.v",
+      "symbols": [
+        "open_editor_with_one_long_line"
+      ]
+    },
+    {
+      "rust": "editor_render",
+      "rust_owner": "free",
+      "source_line": 141,
+      "file": "editorrenderbench/benchmarks.v",
+      "symbols": [
+        "editor_render"
+      ]
+    },
+    {
+      "rust": "editor_render_with_editorconfig",
+      "rust_owner": "free",
+      "source_line": 180,
+      "file": "editorrenderbench/benchmarks.v",
+      "symbols": [
+        "editor_render_with_editorconfig"
+      ]
+    },
+    {
+      "rust": "indented_code_text",
+      "rust_owner": "free",
+      "source_line": 278,
+      "file": "editorrenderbench/content.v",
+      "symbols": [
+        "indented_code_text"
+      ]
+    },
+    {
+      "rust": "jetbrains_editorconfig",
+      "rust_owner": "free",
+      "source_line": 296,
+      "file": "editorrenderbench/content.v",
+      "symbols": [
+        "jetbrains_editorconfig"
+      ]
+    },
+    {
+      "rust": "editor_render_highlighted",
+      "rust_owner": "free",
+      "source_line": 362,
+      "file": "editorrenderbench/benchmarks.v",
+      "symbols": [
+        "editor_render_highlighted"
+      ]
+    },
+    {
+      "rust": "editor_render_highlighted_minimap",
+      "rust_owner": "free",
+      "source_line": 368,
+      "file": "editorrenderbench/benchmarks.v",
+      "symbols": [
+        "editor_render_highlighted_minimap"
+      ]
+    },
+    {
+      "rust": "render_highlighted_editor",
+      "rust_owner": "free",
+      "source_line": 382,
+      "file": "editorrenderbench/benchmarks.v",
+      "symbols": [
+        "render_highlighted_editor"
+      ]
+    },
+    {
+      "rust": "init_context",
+      "rust_owner": "free",
+      "source_line": 434,
+      "file": "editorrenderbench/benchmarks.v",
+      "symbols": [
+        "init_context"
+      ]
+    },
+    {
+      "rust": "multi_cursor_line_counts",
+      "rust_owner": "free",
+      "source_line": 444,
+      "file": "editorrenderbench/benchmarks.v",
+      "symbols": [
+        "multi_cursor_line_counts"
+      ]
+    }
+  ],
+  "comments": [],
+  "ownership": [
+    "BenchFile shares its immutable relative path with sync.arc; path and file_name expose named lifetime borrows.",
+    "Native owns an Arc with a native release adapter. Iteration and Renderer own their callback captures; native creation consumes buffer/text inputs.",
+    "Borrow-only host arguments stay valid only during the call unless the adapter explicitly clones their native owners."
+  ],
+  "external_boundaries": [
+    "Host declares missing GPUI, editor, buffer, settings, language, random generator, and benchmarking harness methods. Source-local orchestration, generated content, callback bodies, toggles, assertions, options, and registration metadata remain implemented here.",
+    "Random generation remains an explicit StdRng/RandomCharIter/random_rust_file adapter boundary; the port preserves seed, requested ranges and sizes, sequencing, and shared RNG state.",
+    "BenchFile.to_proto intentionally panics, matching the upstream unimplemented!()."
+  ]
+}

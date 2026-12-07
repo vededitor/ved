@@ -1,0 +1,27 @@
+module main
+import editorrenderbench
+import sync.arc
+struct ReleaseCount implements Owned, Drop {
+mut:
+	count arc.Atomic[int]
+}
+fn (value &ReleaseCount) release() { value.count.add(1) }
+fn (mut value ReleaseCount) drop() { value.count.drop() }
+fn make_file() editorrenderbench.BenchFile {
+	file := editorrenderbench.bench_file('src/owned.rs'.to_owned())
+	return file.clone()
+}
+fn main() {
+	file := make_file()
+	assert *file.file_name() == 'owned.rs'
+	other := file.clone()
+	assert arc.ptr_eq(file.path(), other.path())
+	count := arc.new_atomic(0)
+	mut first := editorrenderbench.native(42, ReleaseCount{count: count.clone()})
+	mut second := first.clone()
+	first.drop()
+	assert second.id() == 42 && count.load() == 0
+	second.drop()
+	assert count.load() == 1
+	assert editorrenderbench.indented_code_text(20).count('\n') == 22
+}
