@@ -70,6 +70,7 @@ enum EditorCommand {
 	remove_duplicate_lines_case_insensitive
 	trim_trailing_whitespace
 	jump_to_bracket
+	select_enclosing_brackets
 	move_lines_up
 	move_lines_down
 	duplicate_lines_up
@@ -295,6 +296,17 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 				editor.tabs[active].document.set_cursor(pair.target, false)
 			} else {
 				editor.report('No matching bracket at the caret.')
+			}
+		}
+		.select_enclosing_brackets {
+			if range := editor.tabs[active].highlights.enclosing_brackets(&editor.tabs[active].document) {
+				if editor.tabs[active].document.cursor < editor.tabs[active].document.anchor {
+					editor.tabs[active].document.select_range(range.end, range.start)
+				} else {
+					editor.tabs[active].document.select_range(range.start, range.end)
+				}
+			} else {
+				editor.report('No larger enclosing bracket pair.')
 			}
 		}
 		.move_lines_up, .move_lines_down {

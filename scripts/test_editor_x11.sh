@@ -592,6 +592,16 @@ xdotool key --clearmodifiers Return ctrl+a ctrl+c
 wait_for_clipboard 'camel__tail'
 xdotool key --clearmodifiers ctrl+z ctrl+End ctrl+alt+Left ctrl+alt+shift+Left ctrl+c
 wait_for_clipboard '__'
+xdotool key --clearmodifiers ctrl+a
+xdotool type --clearmodifiers --delay 15 'prefix ([value]) suffix'
+xdotool key --clearmodifiers ctrl+Home ctrl+Right Right Right Right ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Select Enclosing Brackets'
+xdotool key --clearmodifiers Return ctrl+c
+wait_for_clipboard '[value]'
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Select Enclosing Brackets'
+xdotool key --clearmodifiers Return ctrl+c
+wait_for_clipboard '([value])'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

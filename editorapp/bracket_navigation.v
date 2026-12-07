@@ -7,6 +7,11 @@ pub:
 	target int
 }
 
+struct BracketOpening implements Copy {
+	offset int
+	closer u8
+}
+
 fn opening_bracket(close u8) u8 {
 	return match close {
 		`)` { `(` }
@@ -34,6 +39,42 @@ pub fn (mut highlights SyntaxHighlights) matching_brackets(document &Document) ?
 		highlights.bracket_pair(document, cursor - 1)
 	}
 	return highlights.bracket_match
+}
+
+pub fn (mut highlights SyntaxHighlights) enclosing_brackets(document &Document) ?SelectionRange {
+	selection := document.selection_range()
+	text := &document.buffer.snapshot_value.visible_text
+	highlights.prepare(document, 0)
+	mut openings := []BracketOpening{}
+	defer { drop_owned(openings) }
+	for row in 0 .. document.line_count() {
+		start := document.line_start(row)
+		if start > selection.start && openings.len == 0 { return none }
+		highlights.extend_lines(document, row + 1)
+		for offset in start .. document.line_end(row) {
+			if offset > selection.start && openings.len == 0 { return none }
+			if !is_bracket(text, offset) || !highlights.is_code(row, offset - start) { continue }
+			token := (*text)[offset]
+			closer := closing_bracket(token)
+			if closer != 0 {
+				openings << BracketOpening{ offset: offset, closer: closer }
+				continue
+			}
+			if openings.len == 0 { continue }
+			opening := openings.pop()
+			if opening.closer != token {
+				openings.clear()
+				continue
+			}
+			// Inner pairs close first. Ignore a pair the selection already covers.
+			end := offset + 1
+			if opening.offset <= selection.start && end >= selection.end && end > selection.start
+				&& (opening.offset < selection.start || end > selection.end) {
+				return SelectionRange{ start: opening.offset, end: end }
+			}
+		}
+	}
+	return none
 }
 
 fn (mut highlights SyntaxHighlights) bracket_pair(document &Document, source int) ?BracketMatch {

@@ -79,5 +79,20 @@ fn check_bracket_navigation() ! {
 	send(mut editor, `|`, modifiers, ''.to_owned())
 	assert editor.status.contains('No matching bracket')
 	assert editor.document().text() == text
-	println('editor integration: matching bracket rendering, jumps, and missing-match feedback passed')
+
+	revision := editor.document().revision()
+	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 11 })
+	send(mut editor, platform.key_left, platform.mod_shift, '')
+	assert editor.document().selected_text() == '0'
+	open_command_palette(mut editor, 'select enclosing brackets')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().selected_text() == '[0]' && editor.document().cursor < editor.document().anchor
+	open_command_palette(mut editor, 'select enclosing brackets')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().selected_text() == text && editor.document().cursor == 0
+	open_command_palette(mut editor, 'select enclosing brackets')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.status.contains('No larger enclosing bracket pair')
+	assert editor.document().selected_text() == text && editor.document().revision() == revision
+	println('editor integration: bracket navigation and enclosing selection passed')
 }

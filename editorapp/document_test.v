@@ -463,6 +463,43 @@ fn test_matching_brackets_rechecks_edits_and_prefers_bracket_at_caret() {
 	assert highlights.matching_brackets(&document) == none
 }
 
+fn test_enclosing_brackets_expand_past_nested_pairs_and_skip_comments_and_strings() {
+	mut document := new_document('fn f() {\r\n  /* [ ) */\r\n  values := ([ "])", café ])\r\n}\r\n') or { panic(err) }
+	document.path = 'code.v'
+	mut highlights := SyntaxHighlights{}
+	document.set_cursor(document.line_start(2) + '  values := ([ "])", ca'.len, false)
+	inner := highlights.enclosing_brackets(&document) or { panic('Missing inner pair.') }
+	assert document.text_range(inner.start, inner.end) == '[ "])", café ]'
+	document.select_range(inner.end, inner.start)
+	parent := highlights.enclosing_brackets(&document) or { panic('Missing parent pair.') }
+	assert document.text_range(parent.start, parent.end) == '([ "])", café ])'
+	document.select_range(parent.end, parent.start)
+	outer := highlights.enclosing_brackets(&document) or { panic('Missing outer pair.') }
+	assert outer == SelectionRange{ start: 'fn f() '.len, end: document.line_start(3) + 1 }
+	document.select_range(outer.start, outer.end)
+	assert highlights.enclosing_brackets(&document) == none
+}
+
+fn test_enclosing_brackets_reject_mismatches_and_exclude_the_caret_after_the_pair() {
+	mut document := new_document('[é)') or { panic(err) }
+	mut highlights := SyntaxHighlights{}
+	document.set_cursor(1, false)
+	assert highlights.enclosing_brackets(&document) == none
+	document.replace_range(document.len() - 1, document.len(), ']') or { panic(err) }
+	assert highlights.enclosing_brackets(&document) == none
+	document.set_cursor(0, false)
+	pair := highlights.enclosing_brackets(&document) or { panic('Missing repaired pair.') }
+	assert pair == SelectionRange{ start: 0, end: document.len() }
+}
+
+fn test_enclosing_brackets_use_both_selection_endpoints() {
+	mut document := new_document('([foo][bar])') or { panic(err) }
+	mut highlights := SyntaxHighlights{}
+	document.select_range(9, 2)
+	outer := highlights.enclosing_brackets(&document) or { panic('Missing pair covering both endpoints.') }
+	assert outer == SelectionRange{ start: 0, end: document.len() }
+}
+
 fn test_enter_splits_a_pair_in_one_transaction_with_crlf() {
 	original := '    f({ \t })\r\nnext'
 	mut document := new_document(original.clone()) or { panic(err) }

@@ -74,6 +74,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Delete by word | Ctrl+Backspace/Delete on Linux, Option+Backspace/Delete on macOS |
 | Start / end of document | Ctrl+Home / Ctrl+End |
 | Jump to the matching bracket | `Ctrl+Shift+\` |
+| Select the enclosing bracket pair | **Select Enclosing Brackets** in the Command Palette |
 | New line or expand an empty bracket pair | Enter |
 | Insert a line above / below the caret's line | Ctrl+Shift+Enter / Ctrl+Enter |
 | Indent selected lines / outdent current or selected lines | Tab / Shift+Tab |
@@ -228,6 +229,11 @@ separate `camel`, `Case`, `__`, and `tail`. The Command Palette also has
 **Delete to Previous Subword Start** and **Delete to Next Subword End**.
 Each deletes an existing selection or uses the corresponding movement boundary
 as the deletion endpoint when there’s only a caret.
+
+**Select Enclosing Brackets** selects the smallest enclosing pair of parentheses,
+square brackets, or braces, including the delimiters. Repeat it to select the
+next outer pair. In V, Rust, and JSON, it skips brackets inside strings and
+comments using the same lexer as matching-bracket navigation.
 
 Enter copies the leading whitespace before the cursor or selection. If the
 cursor is between matching brackets with only spaces or tabs inside, Enter
@@ -850,6 +856,12 @@ shortcut checks. Tests covered Unicode grapheme boundaries, underscore runs,
 Command Palette deletion, and undo. The macOS suite, ownership checks, and
 ASan/UBSan passed with unmodified upstream **V 0.5.3 3f4b875** at source
 revision `3f4b8756954189e7130f0cfe0482d4bdc3752915`.
+
+Select Enclosing Brackets passed live Linux arm64 X11 Command Palette checks.
+Document and integration tests covered nested pairs, malformed delimiters,
+Unicode text, comments and strings, and backward selections. The macOS AppKit
+suite, ownership checks, and ASan/UBSan passed with unmodified upstream
+**V 0.5.3 f3c0a55** at source revision `f3c0a55630bccadc32c2660716630aa436de4177`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision
