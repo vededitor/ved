@@ -157,6 +157,7 @@ fn main() {
 	check_reload(&root) or { panic(err) }
 	check_mouse_selection() or { panic(err) }
 	check_bracket_keys() or { panic(err) }
+	check_bracket_navigation() or { panic(err) }
 	check_search_options() or { panic(err) }
 	check_case_insensitive_search() or { panic(err) }
 	$if macos {

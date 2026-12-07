@@ -33,14 +33,15 @@ mut:
 	raw_hashes    int = -1
 }
 
-// Each editor tab keeps one cache tied to its document. Scan only as far as
-// the viewport requires and reuse the results on draws without text changes.
+// Each tab caches syntax rows as drawing and navigation request them.
 pub struct SyntaxHighlights {
 mut:
-	language SourceLanguage
-	revision u32
-	state    LineSyntaxState
-	lines    [][]SyntaxSpan
+	language       SourceLanguage
+	revision       u32
+	state          LineSyntaxState
+	lines          [][]SyntaxSpan
+	bracket_cursor int = -1
+	bracket_match  ?BracketMatch
 }
 
 fn source_language(path &string) SourceLanguage {
@@ -61,11 +62,17 @@ pub fn (mut highlights SyntaxHighlights) prepare(document &Document, end_row int
 		highlights.revision = revision
 		highlights.state = LineSyntaxState{}
 		highlights.lines = [][]SyntaxSpan{}
+		highlights.bracket_cursor = -1
+		highlights.bracket_match = none
 	}
-	if language == .plain { return }
+	highlights.extend_lines(document, end_row)
+}
+
+fn (mut highlights SyntaxHighlights) extend_lines(document &Document, end_row int) {
+	if highlights.language == .plain { return }
 	for row in highlights.lines.len .. imin(end_row, document.line_count()) {
 		line := document.line(row)
-		highlights.lines << highlight_line(&line, language, mut highlights.state)
+		highlights.lines << highlight_line(&line, highlights.language, mut highlights.state)
 	}
 }
 
@@ -76,10 +83,24 @@ pub fn (highlights &SyntaxHighlights) line(row int) []SyntaxSpan {
 
 fn (mut highlights SyntaxHighlights) bracket_is_code(document &Document, row int, byte_column int) bool {
 	highlights.prepare(document, row + 1)
+	return highlights.is_code(row, byte_column)
+}
+
+fn (highlights &SyntaxHighlights) is_code(row int, byte_column int) bool {
 	if row >= highlights.lines.len { return true }
-	for span in highlights.lines[row] {
-		if byte_column < span.start { break }
-		if byte_column < span.end { return span.kind !in [.comment, .string_literal] }
+	mut first := 0
+	mut last := highlights.lines[row].len
+	for first < last {
+		middle := (first + last) / 2
+		if highlights.lines[row][middle].end <= byte_column {
+			first = middle + 1
+		} else {
+			last = middle
+		}
+	}
+	if first < highlights.lines[row].len {
+		span := highlights.lines[row][first]
+		if span.start <= byte_column { return span.kind !in [.comment, .string_literal] }
 	}
 	return true
 }

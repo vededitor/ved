@@ -12,6 +12,7 @@ const muted = editorplatform.Color{ r: 0.53, g: 0.59, b: 0.68 }
 const accent = editorplatform.Color{ r: 0.34, g: 0.76, b: 0.9 }
 const selection = editorplatform.Color{ r: 0.19, g: 0.34, b: 0.53 }
 const matched = editorplatform.Color{ r: 0.36, g: 0.29, b: 0.12 }
+const bracket_highlight = editorplatform.Color{ r: 0.23, g: 0.39, b: 0.44 }
 
 pub fn (mut editor Editor) frame() ! {
 	if editor.follow_cursor { editor.ensure_visible()! }
@@ -39,6 +40,11 @@ pub fn (mut editor Editor) frame() ! {
 	matches := editor.tabs[active].search_highlights.visible_ranges(first_offset, last_offset)
 	defer { drop_owned(matches) }
 	editor.tabs[active].highlights.prepare(&editor.tabs[active].document, last_row)
+	brackets := if editor.focused && !editor.project.focused && editor.prompt == .none {
+		editor.tabs[active].highlights.matching_brackets(&editor.tabs[active].document)
+	} else {
+		?editorapp.BracketMatch(none)
+	}
 	for row in editor.tabs[active].scroll_row .. last_row {
 		y := 48 + f64(row - editor.tabs[active].scroll_row) * editor.line_height
 		text := editor.tabs[active].document.line(row)
@@ -51,6 +57,13 @@ pub fn (mut editor Editor) frame() ! {
 		}
 		if selected.end > start && selected.start <= end && selected.end > selected.start {
 			editor.draw_range(&text, imax(start, selected.start) - start, imin(end, selected.end) - start, y, selection, selected.end > end)!
+		}
+		if pair := brackets {
+			for offset in [pair.source, pair.target] {
+				if offset >= start && offset < end {
+					editor.draw_range(&text, offset - start, offset - start + 1, y, bracket_highlight, false)!
+				}
+			}
 		}
 		spans := editor.tabs[active].highlights.line(row)
 		colors := spans.map(editorplatform.TextColor{ start: it.start, end: it.end, rgb: syntax_color(it.kind) })

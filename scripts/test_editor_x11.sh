@@ -162,6 +162,9 @@ clipboard="$(timeout 5s xclip -selection clipboard -out)"
 xdotool key --clearmodifiers ctrl+a BackSpace parenleft Return a ctrl+a ctrl+c
 clipboard="$(timeout 5s xclip -selection clipboard -out)"
 [[ "$clipboard" == $'(\n\ta\n)' ]]
+xdotool key --clearmodifiers ctrl+Home ctrl+shift+backslash shift+Right ctrl+c
+clipboard="$(timeout 5s xclip -selection clipboard -out)"
+[[ "$clipboard" == ')' ]]
 xdotool key --clearmodifiers ctrl+a
 xdotool type --clearmodifiers --delay 15 'edited through X11'
 xdotool key --clearmodifiers Return

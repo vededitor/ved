@@ -63,6 +63,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Move or extend a selection by word | Ctrl+Left/Right on Linux, Option+Left/Right on macOS. Hold Shift to extend. |
 | Delete by word | Ctrl+Backspace/Delete on Linux, Option+Backspace/Delete on macOS |
 | Start / end of document | Ctrl+Home / Ctrl+End |
+| Jump to the matching bracket | `Ctrl+Shift+\` |
 | New line or expand an empty bracket pair | Enter |
 | Indent selected lines / outdent current or selected lines | Tab / Shift+Tab |
 | Move the current line or selected lines | Alt+Up / Alt+Down |
@@ -105,6 +106,11 @@ bracket to move past the matching auto-inserted character. Backspace between
 two empty auto-inserted brackets removes the pair. If text is selected, typing
 an opening bracket wraps the selection and keeps it selected. Paste and input
 method commits insert their text literally.
+
+The editor highlights matching `()`, `[]`, and `{}` alongside the caret.
+`Ctrl+Shift+\` moves the caret to the other bracket, including across lines.
+In V, Rust, and JSON files, the lexer skips brackets inside recognized strings
+and comments.
 
 Use Ctrl+L to jump within the active document. Enter a line or a
 `line:column` pair. Lines and Unicode scalar columns start at 1. The editor
@@ -362,6 +368,11 @@ Project search with Whole Word and Match Case passed document and application
 tests, live macOS AppKit and Linux arm64 X11 tests, ownership checks, and
 ASan/UBSan with unmodified upstream **V 0.5.3 65e48d9** at source revision
 `65e48d9671a7aeaf64aa2a207c26038841e26e3d`.
+
+Matching bracket highlighting and navigation passed document and application
+tests, live macOS AppKit and Linux arm64 X11 tests, ownership checks, and
+ASan/UBSan with unmodified upstream **V 0.5.3 0176876** at source revision
+`0176876f9f27979395fa4d1fca6f11efdd82b211`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

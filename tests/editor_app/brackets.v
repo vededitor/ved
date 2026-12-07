@@ -62,3 +62,22 @@ fn check_bracket_keys() ! {
 	assert editor.document().text() == '[' + sample + '('
 	println('editor integration: bracket typing, nesting, selection wrapping, literal input, and undo passed')
 }
+
+fn check_bracket_navigation() ! {
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	text := '{\n  values[0]\n}'
+	send(mut editor, 0, 0, text.clone())
+	send(mut editor, platform.key_home, platform.mod_control, ''.to_owned())
+	editor.frame()!
+	modifiers := platform.mod_control | platform.mod_shift
+	send(mut editor, `|`, modifiers, ''.to_owned())
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 2, column: 0 }
+	editor.frame()!
+	send(mut editor, `\\`, modifiers, ''.to_owned())
+	assert editor.document().cursor == 0
+	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 3 })
+	send(mut editor, `|`, modifiers, ''.to_owned())
+	assert editor.status.contains('No matching bracket')
+	assert editor.document().text() == text
+	println('editor integration: matching bracket rendering, jumps, and missing-match feedback passed')
+}

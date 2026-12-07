@@ -173,6 +173,43 @@ fn test_enter_keeps_indentation_and_line_endings() {
 	assert document.cursor == document.line_start(1) + 2
 }
 
+fn test_matching_brackets_skips_multiline_comments_and_strings() {
+	mut document := new_document('fn f() {\n  // } [\n  /* ([\n     } ] */\n  print("}")\n  items := ([foo])\n}\n') or { panic(err) }
+	document.path = 'code.v'
+	mut highlights := SyntaxHighlights{}
+	open := 'fn f() '.len
+	close := document.line_start(6)
+	document.set_cursor(open, false)
+	pair := highlights.matching_brackets(&document) or { panic('Missing outer bracket pair.') }
+	assert pair == BracketMatch{ source: open, target: close }
+	document.set_cursor(close + 1, false)
+	backwards := highlights.matching_brackets(&document) or { panic('Missing backward bracket pair.') }
+	assert backwards == BracketMatch{ source: close, target: open }
+
+	document.set_cursor(document.line_start(4) + '  print("'.len, false)
+	assert highlights.matching_brackets(&document) == none
+	inner := document.line_start(5) + '  items := ('.len
+	document.set_cursor(inner, false)
+	nested := highlights.matching_brackets(&document) or { panic('Missing nested bracket pair.') }
+	assert nested == BracketMatch{ source: inner, target: inner + '[foo'.len }
+}
+
+fn test_matching_brackets_rechecks_edits_and_prefers_bracket_at_caret() {
+	mut document := new_document('([x]){}') or { panic(err) }
+	mut highlights := SyntaxHighlights{}
+	pair := highlights.matching_brackets(&document) or { panic('Missing initial bracket pair.') }
+	assert pair == BracketMatch{ source: 0, target: 4 }
+	document.replace_range(3, 4, ')') or { panic(err) }
+	document.set_cursor(0, false)
+	assert highlights.matching_brackets(&document) == none
+	assert document.undo()
+	document.set_cursor(5, false)
+	adjacent := highlights.matching_brackets(&document) or { panic('Missing adjacent bracket pair.') }
+	assert adjacent == BracketMatch{ source: 5, target: 6 }
+	document.select_range(5, 6)
+	assert highlights.matching_brackets(&document) == none
+}
+
 fn test_enter_splits_a_pair_in_one_transaction_with_crlf() {
 	original := '    f({ \t })\r\nnext'
 	mut document := new_document(original.clone()) or { panic(err) }

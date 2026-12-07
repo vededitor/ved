@@ -70,6 +70,14 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 				if shift { return }
 				editor.tabs[active].document.join_lines() or { editor.report(err.msg()) }
 			}
+			`\\`, `|` {
+				if !shift { return }
+				if pair := editor.tabs[active].highlights.matching_brackets(&editor.tabs[active].document) {
+					editor.tabs[active].document.set_cursor(pair.target, false)
+				} else {
+					editor.report('No matching bracket at the caret.')
+				}
+			}
 			99 {
 				text := editor.tabs[active].document.selected_text()
 				if text.len > 0 {
