@@ -1,0 +1,313 @@
+{
+  "rank": 682,
+  "module": "oauthcallback",
+  "source_path": "crates/oauth_callback_server/src/oauth_callback_server.rs",
+  "source_bytes": 18214,
+  "source_lines": 493,
+  "source_blob": "44ea22947347efb6274a07c31347f1bcc02c456a",
+  "production_lines": 493,
+  "status": "reserved",
+  "translation_map": "docs/oauthcallback_translation.json",
+  "existing_primary_map": false,
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      493
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "oauth_callback_page",
+      "rust_owner": "",
+      "source_line": 1,
+      "file": "oauthcallback/page.v",
+      "symbols": [
+        "oauth_callback_page"
+      ]
+    },
+    {
+      "rust": "html_escape",
+      "rust_owner": "",
+      "source_line": 112,
+      "file": "oauthcallback/query.v",
+      "symbols": [
+        "html_escape"
+      ]
+    },
+    {
+      "rust": "default",
+      "rust_owner": "",
+      "source_line": 160,
+      "file": "oauthcallback/types.v",
+      "symbols": [
+        "default_config"
+      ]
+    },
+    {
+      "rust": "parse_query",
+      "rust_owner": "",
+      "source_line": 171,
+      "file": "oauthcallback/query.v",
+      "symbols": [
+        "parse_query"
+      ]
+    },
+    {
+      "rust": "start_oauth_callback_server",
+      "rust_owner": "",
+      "source_line": 225,
+      "file": "oauthcallback/server.v",
+      "symbols": [
+        "start_oauth_callback_server"
+      ]
+    },
+    {
+      "rust": "start_oauth_callback_server_with_config",
+      "rust_owner": "",
+      "source_line": 237,
+      "file": "oauthcallback/server.v",
+      "symbols": [
+        "start_oauth_callback_server_with_config"
+      ]
+    },
+    {
+      "rust": "handle_oauth_callback_request",
+      "rust_owner": "",
+      "source_line": 350,
+      "file": "oauthcallback/server.v",
+      "symbols": [
+        "handle_oauth_callback_request"
+      ]
+    },
+    {
+      "rust": "bind_callback_server",
+      "rust_owner": "",
+      "source_line": 375,
+      "file": "oauthcallback/bind.v",
+      "symbols": [
+        "bind_callback_server"
+      ]
+    },
+    {
+      "rust": "try_bind_with_cancel",
+      "rust_owner": "",
+      "source_line": 411,
+      "file": "oauthcallback/bind.v",
+      "symbols": [
+        "try_bind_with_cancel"
+      ]
+    },
+    {
+      "rust": "send_cancel_request",
+      "rust_owner": "",
+      "source_line": 456,
+      "file": "oauthcallback/bind.v",
+      "symbols": [
+        "send_cancel_request"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Loopback OAuth 2.0 callback server and shared HTML response page."
+    },
+    {
+      "source_line": 2,
+      "text": "//!"
+    },
+    {
+      "source_line": 3,
+      "text": "//! Used by Zed's OAuth-based sign-in flows (e.g. MCP servers, ChatGPT"
+    },
+    {
+      "source_line": 4,
+      "text": "//! Subscription) to receive the authorization code redirect from the user's"
+    },
+    {
+      "source_line": 5,
+      "text": "//! browser. The HTML response page rendered to the browser is kept alongside"
+    },
+    {
+      "source_line": 6,
+      "text": "//! the server so all OAuth callback presentation lives in one place."
+    },
+    {
+      "source_line": 8,
+      "text": "/// Generate a styled HTML page for OAuth callback responses."
+    },
+    {
+      "source_line": 9,
+      "text": "///"
+    },
+    {
+      "source_line": 10,
+      "text": "/// Returns a complete HTML document (no HTTP headers) with a centered card"
+    },
+    {
+      "source_line": 11,
+      "text": "/// layout styled to match Zed's dark theme. The `title` is rendered as a"
+    },
+    {
+      "source_line": 12,
+      "text": "/// heading and `message` as body text below it."
+    },
+    {
+      "source_line": 13,
+      "text": "///"
+    },
+    {
+      "source_line": 14,
+      "text": "/// When `is_error` is true, a red X icon is shown instead of the green"
+    },
+    {
+      "source_line": 15,
+      "text": "/// checkmark."
+    },
+    {
+      "source_line": 135,
+      "text": "/// Parsed OAuth callback parameters from the authorization server redirect."
+    },
+    {
+      "source_line": 141,
+      "text": "/// Configuration for the loopback OAuth callback server."
+    },
+    {
+      "source_line": 142,
+      "text": "///"
+    },
+    {
+      "source_line": 143,
+      "text": "/// OAuth servers compare `redirect_uri` against a per-client allow-list using"
+    },
+    {
+      "source_line": 144,
+      "text": "/// exact string matching (RFC 6749 \u00a73.1.2), so the `host`, `preferred_port`,"
+    },
+    {
+      "source_line": 145,
+      "text": "/// and `path` here must match what's registered for the OAuth client_id."
+    },
+    {
+      "source_line": 148,
+      "text": "/// Host portion of the redirect URI (typically `127.0.0.1` or `localhost`)."
+    },
+    {
+      "source_line": 150,
+      "text": "/// Preferred port. Use `0` for an OS-assigned ephemeral port."
+    },
+    {
+      "source_line": 152,
+      "text": "/// Optional fallback port if `preferred_port` is unavailable. Only used"
+    },
+    {
+      "source_line": 153,
+      "text": "/// when `preferred_port` is non-zero."
+    },
+    {
+      "source_line": 155,
+      "text": "/// Callback path on the redirect URI (e.g. `/callback`, `/auth/callback`)."
+    },
+    {
+      "source_line": 171,
+      "text": "/// Parse the query string from a callback URL like"
+    },
+    {
+      "source_line": 172,
+      "text": "/// `http://127.0.0.1:<port>/callback?code=...&state=...`."
+    },
+    {
+      "source_line": 221,
+      "text": "/// How long to wait for the browser to complete the OAuth flow before giving"
+    },
+    {
+      "source_line": 222,
+      "text": "/// up and releasing the loopback port."
+    },
+    {
+      "source_line": 225,
+      "text": "/// Start a loopback HTTP server to receive the OAuth authorization callback."
+    },
+    {
+      "source_line": 226,
+      "text": "///"
+    },
+    {
+      "source_line": 227,
+      "text": "/// Binds to an ephemeral loopback port. Returns `(redirect_uri, callback_future)`."
+    },
+    {
+      "source_line": 228,
+      "text": "/// The caller should use the redirect URI in the authorization request, open"
+    },
+    {
+      "source_line": 229,
+      "text": "/// the browser, then await the future to receive the callback."
+    },
+    {
+      "source_line": 237,
+      "text": "/// Start a loopback HTTP server with custom host/port/path."
+    },
+    {
+      "source_line": 238,
+      "text": "///"
+    },
+    {
+      "source_line": 239,
+      "text": "/// Use this when the OAuth client requires a specific redirect URI that the"
+    },
+    {
+      "source_line": 240,
+      "text": "/// default ephemeral-port `http://127.0.0.1:<port>/callback` doesn't match."
+    },
+    {
+      "source_line": 367,
+      "text": "/// Callback path reserved for evicting a previously-running OAuth callback"
+    },
+    {
+      "source_line": 368,
+      "text": "/// server bound to the same port. Always handled, regardless of `config.path`."
+    },
+    {
+      "source_line": 376,
+      "text": "// Ephemeral ports always succeed; skip the cancel-retry dance entirely."
+    },
+    {
+      "source_line": 411,
+      "text": "/// Attempts to bind to a fixed `host:port`. On `AddrInUse`, sends a single"
+    },
+    {
+      "source_line": 412,
+      "text": "/// `GET /cancel` to the existing listener (to evict a previous OAuth flow"
+    },
+    {
+      "source_line": 413,
+      "text": "/// from this or a compatible client) and retries."
+    },
+    {
+      "source_line": 456,
+      "text": "/// Sends `GET /cancel` to a listener on `host:port`, asking it to shut down."
+    },
+    {
+      "source_line": 457,
+      "text": "///"
+    },
+    {
+      "source_line": 458,
+      "text": "/// Best-effort: errors here are surfaced to the caller for logging but do"
+    },
+    {
+      "source_line": 459,
+      "text": "/// not block the subsequent rebind attempt."
+    },
+    {
+      "source_line": 481,
+      "text": "// Drain the response so the server can close cleanly. We don't care"
+    },
+    {
+      "source_line": 482,
+      "text": "// about the body; errors here are harmless."
+    }
+  ]
+}

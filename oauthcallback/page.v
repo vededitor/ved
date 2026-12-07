@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module oauthcallback
+
+pub fn oauth_callback_page(title &string, message &string, is_error bool) string {
+	safe_title := html_escape(title)
+	safe_message := html_escape(message)
+	icon_bg := if is_error { '#f38ba8' } else { '#a6e3a1' }
+	icon_svg := if is_error { '<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' } else { '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>' }
+	return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${safe_title} — Zed</title>\n<style>\n  * { margin: 0; padding: 0; box-sizing: border-box; }\n  body {\n    font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Oxygen, Ubuntu, sans-serif;\n    background: #1e1e2e;\n    color: #cdd6f4;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    min-height: 100vh;\n    padding: 1rem;\n  }\n  .card {\n    background: #313244;\n    border-radius: 12px;\n    padding: 2.5rem;\n    max-width: 420px;\n    width: 100%;\n    text-align: center;\n    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);\n  }\n  .icon {\n    width: 48px;\n    height: 48px;\n    margin: 0 auto 1.5rem;\n    background: ${icon_bg};\n    border-radius: 50%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n  }\n  .icon svg {\n    width: 24px;\n    height: 24px;\n    stroke: #1e1e2e;\n    stroke-width: 3;\n    fill: none;\n  }\n  h1 {\n    font-size: 1.25rem;\n    font-weight: 600;\n    margin-bottom: 0.75rem;\n    color: #cdd6f4;\n  }\n  p {\n    font-size: 0.925rem;\n    line-height: 1.5;\n    color: #a6adc8;\n  }\n  .brand {\n    margin-top: 1.5rem;\n    font-size: 0.8rem;\n    color: #585b70;\n    letter-spacing: 0.05em;\n  }\n</style>\n</head>\n<body>\n<div class="card">\n  <div class="icon">\n    ${icon_svg}\n  </div>\n  <h1>${safe_title}</h1>\n  <p>${safe_message}</p>\n  <div class="brand">Zed</div>\n</div>\n</body>\n</html>'
+}

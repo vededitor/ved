@@ -1,0 +1,8 @@
+module main
+import replmenu
+fn consume(state replmenu.ReplMenuState) { assert state.kernel_name.len > 0 }
+fn main() {
+ state := replmenu.ReplMenuState{kernel_name: 'Python'.to_owned()}
+ consume(state)
+ println(state.kernel_name) // expected: use of moved value
+}

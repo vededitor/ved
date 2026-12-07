@@ -1,0 +1,133 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a941386",
+    "launcher_version": "V 0.5.3 a941386",
+    "revision": "a941386592e1b408545ec158177e374dc485da0e",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a941386",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "6d914cde777d1276c20058803aebf81badb8143c2c73c8679fce1ece102e837c",
+    "ownership_executable_sha256": "6d914cde777d1276c20058803aebf81badb8143c2c73c8679fce1ece102e837c"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch11.py": "b4e85768033d65a4d860189f59bcc9fc807c2b66ea6e44db6be40f62eaad9b91",
+    "scripts/audit_top800_after400_batch11.py": "0f8bf55d1de17beaabd4a2e917951ee7530756d749ab1295625c4930d851bdfb",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/oauthcallback_translation.json": "75277cb5ae397d7f5cc608fdbe99b78d7a60ffa9084bb6682dc4195028aa15e8"
+  },
+  "source_audit": {
+    "rank": 682,
+    "module": "oauthcallback",
+    "source_path": "crates/oauth_callback_server/src/oauth_callback_server.rs",
+    "source_blob": "44ea22947347efb6274a07c31347f1bcc02c456a",
+    "production_functions": 10,
+    "production_comment_tokens": 50,
+    "passed": true
+  },
+  "module": {
+    "rank": 682,
+    "module": "oauthcallback",
+    "source_path": "crates/oauth_callback_server/src/oauth_callback_server.rs",
+    "source_blob": "44ea22947347efb6274a07c31347f1bcc02c456a",
+    "production_functions": 10,
+    "production_comment_tokens": 50,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "oauthcallback/behavior_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "oauthcallback/ownership_fixtures/moved_handle.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch11/oauthcallback/oauthcallback_moved_handle.v:8:10: error: use of moved value: `handle`; move occurs because `handle` has type `oauthcallback.NativeHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "oauthcallback/ownership_fixtures/moved_params.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch11/oauthcallback/oauthcallback_moved_params.v:8:10: error: use of moved value: `params.code`; move occurs because `params.code` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "oauthcallback/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "oauthcallback/behavior_test.v": "9c28228e0619a491c34ff2a7cbe71f040d35bb17f2bc45e391898f08c8d181b9",
+    "oauthcallback/bind.v": "7c4c8abd01ec239aff985f63d9c8f5f6cfede862d1646c9fef9676ee89179639",
+    "oauthcallback/handle_probe.h": "d2892ebdd0debc0e99395b002efc582a2f81cdac7df9e9da2ff270afc2834cb0",
+    "oauthcallback/ownership_fixtures/moved_handle.v.txt": "60498942b2c875a698a2a1214f103e61b32c5bce63fb156fee24037827eeb2f9",
+    "oauthcallback/ownership_fixtures/moved_params.v.txt": "d9949be376ffcacf9cdcb626d8388b7e89f875dedbb1b928524d887077ce2f78",
+    "oauthcallback/ownership_fixtures/ownership_positive.v.txt": "6443f90ad17988742d47821b44d35e904631a5f50dea6241b9492e6cd6106ebb",
+    "oauthcallback/page.v": "be1588ecedeaf7b045aef9b290babd4d1052337e91daf4fd90a911c5ab84e5d9",
+    "oauthcallback/query.v": "705da62e2c6e75245ab41752ccb15c6258c5f6ca799c85004c9ebf486e020d3e",
+    "oauthcallback/server.v": "a52d1ca524f0cc590c5ff736e8b3b3599ded6a9f28fc4e35ada056b886376b8a",
+    "oauthcallback/source_comments.v": "c149642322ea5ac52b1fd83ed8ffddaf1081b6bd6c4b0efb8c743693b0cc819e",
+    "oauthcallback/types.v": "1040e2f4f17ff48d739c474e2469d5dc36cf62a78e474863946ccfb90c36384a"
+  }
+}

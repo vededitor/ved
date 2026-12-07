@@ -1,0 +1,9 @@
+module main
+import replmenu
+fn main() {
+ snapshot := replmenu.SessionSnapshot{spec: replmenu.KernelSpecification{name: 'Python'.to_owned(), language: 'python'.to_owned()}, execution: .idle}
+ first := replmenu.session_state(&snapshot)
+ second := replmenu.session_state(&snapshot)
+ assert first.tooltip == second.tooltip
+ assert snapshot.spec.name == 'Python'
+}

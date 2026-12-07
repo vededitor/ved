@@ -1,0 +1,12 @@
+module main
+import oauthcallback
+fn main() {
+	query := 'code=owned%2Bvalue&state=retained'.to_owned()
+	params := oauthcallback.parse_query(&query) or { panic(err) }
+	assert params.code == 'owned+value'
+	assert params.state == 'retained'
+	assert query.contains('code=')
+	page := oauthcallback.oauth_callback_page(&params.code, &params.state, false)
+	assert page.contains('owned+value') && page.contains('retained')
+	assert params.code.len > 0 && params.state.len > 0
+}

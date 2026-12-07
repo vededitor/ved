@@ -1,0 +1,9 @@
+module main
+import oauthcallback
+fn release(_ u64) {}
+fn consume(handle oauthcallback.NativeHandle) { drop_owned(handle) }
+fn main() {
+	handle := oauthcallback.NativeHandle{id: 7, release: release}
+	consume(handle)
+	consume(handle) // expected: use of moved value
+}

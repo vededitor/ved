@@ -1,0 +1,9 @@
+module main
+import oauthcallback
+fn consume(value oauthcallback.OAuthCallbackParams) int { return value.code.len }
+fn main() {
+	query := 'code=dynamic&state=nonce'.to_owned()
+	params := oauthcallback.parse_query(&query) or { panic(err) }
+	assert consume(params) > 0
+	println(params.code) // expected: use of moved value
+}
