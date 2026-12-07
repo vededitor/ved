@@ -162,6 +162,36 @@ See the [report](docs/top400_batch11_validation.md),
 Ports and reviewed corrections were pushed incrementally to `main`, preserving
 concurrent work.
 
+## Tenth ownership batch beyond rank 400
+
+This parallel batch completes **20 previously untranslated sources** at ranks
+424–694, with ranks 1–400 excluded. Complete maps cover **315 production
+functions**, **592 original production comment tokens**, and **9,121
+production-section Rust lines**. An immutable selection proof checks earlier
+translations, claims, and reservations; concurrent after-700 work is preserved.
+
+Unmodified **V 0.5.3 e34fe25** passes all production declarations with
+`-ownership -gc none -no-skip-unused`, **169 behavior groups** normally and
+under **ASan/UBSan**, **26 exact-line negative ownership/API checks**, and
+**20 imported positive controls** in both modes. The combined example
+imports all twenty modules and passes fresh normal and sanitized builds/runs.
+The aggregate receipt rechecks all module/dependency/map/compiler fingerprints.
+
+Owned moves, named views, real Arc/Weak owners, and explicit native cleanup
+preserve the translated lifetimes. Owned snapshots and scoped setters avoid
+confirmed interior-reference escape gaps in current V. Tests cover task and
+stream lifetimes, weak workspace/callback behavior, watcher teardown, nested
+request data, and native release counts. Global leak scanning is disabled;
+resource claims use the documented targeted lifetime checks. Missing native
+services have typed integration contracts.
+
+See the [source-by-source report](docs/top800_after400_batch10_validation.md),
+[aggregate receipt](docs/top800_after400_batch10_validation.json),
+[completed selection](docs/top800_after400_batch10_selection.json),
+[selection proof](docs/top800_after400_batch10_selection_proof.json), and
+[combined example](examples/top800_after400_batch10/main.v).
+Ports and reviewed corrections were pushed incrementally to `main`.
+
 ## Ninth ownership batch beyond rank 400
 
 Batch nine completes **20 previously untranslated sources**, with ranks 1–400

@@ -1,0 +1,124 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 e34fe25",
+    "launcher_version": "V 0.5.3 e34fe25",
+    "revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "e34fe25",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52",
+    "ownership_executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch10.py": "90d0375f1c58f751990c06719565c64802c3c9ab5df8333ed684a3e9a0cfb21b",
+    "scripts/audit_top800_after400_batch10.py": "f70da23e69801a8e82e7311c33b60da86446f0051f90e377b458f9d08dc7b03c",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/filediffview_translation.json": "f0647047dae682c24f3b55b1876184b90eb86f5fac0c8ee41fff795544e1e432"
+  },
+  "source_audit": {
+    "rank": 515,
+    "module": "filediffview",
+    "source_path": "crates/git_ui_core/src/file_diff_view.rs",
+    "source_blob": "d5fa761b8ff564a3d72a2c48963f4c6f38d628e2",
+    "production_functions": 26,
+    "production_comment_tokens": 4,
+    "passed": true
+  },
+  "module": {
+    "rank": 515,
+    "module": "filediffview",
+    "source_path": "crates/git_ui_core/src/file_diff_view.rs",
+    "source_blob": "d5fa761b8ff564a3d72a2c48963f4c6f38d628e2",
+    "production_functions": 26,
+    "production_comment_tokens": 4,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "filediffview/view_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "filediffview/ownership_fixtures/moved_job.v.txt",
+        "line": 9,
+        "diagnostic": "build/top800_after400_batch10/filediffview/filediffview_moved_job.v:9:10: error: use of moved value: `job`; move occurs because `job` has type `filediffview.OpenJob`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "filediffview/ownership_fixtures/positive_shared.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "filediffview/item.v": "8d1d3b1dd6aa78c095e1d3012ccdf0990a62169891c6022b3d60dc53828afd3e",
+    "filediffview/lease_probe.h": "679c6ccaad77d129be4bfb1d69eaec3e424f9fce231eea384f70d13a3700575d",
+    "filediffview/ownership_fixtures/moved_job.v.txt": "69ce555b85e542ef8fba9a0848dffdb4e031d253dc7a5c352a497384cc4d9028",
+    "filediffview/ownership_fixtures/positive_shared.v.txt": "6f83829edd0b107df075e97e6671b6188cdca2a143fd87cfa1ed8cc89e037b8c",
+    "filediffview/source_comments.v": "96423a5224dd06abbe3d1e78ecce50226c99b680c8ca35bad4b7fab870df84b1",
+    "filediffview/types.v": "dc0a563c0958457e335aae78a04843c45f0e841ccb60b1d29afa383f654f8597",
+    "filediffview/view.v": "e30b5cbd008aafdfcbbe1542d0f4951461dcc8341a7f3054a5c36e993d75b9fe",
+    "filediffview/view_test.v": "cbcba3e3d5aff48609b18012a39c7c000f929dfcbf525d8c7c889606f1b45638"
+  }
+}

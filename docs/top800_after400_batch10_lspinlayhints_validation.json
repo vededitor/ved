@@ -49,7 +49,7 @@
     "scripts/audit_top800_after400_batch10.py": "f70da23e69801a8e82e7311c33b60da86446f0051f90e377b458f9d08dc7b03c",
     "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
     "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
-    "docs/lspinlayhints_translation.json": "dd3814f0a024d74ec7c3516c23d1edaa8f21dd74f8719ffe6fc2e683a4c31cbc"
+    "docs/lspinlayhints_translation.json": "5b842a7ee1e51c77a39ebe5b4582e3f94357a76a2fb844d519ff268a869d50ed"
   },
   "source_audit": {
     "rank": 680,
@@ -72,7 +72,7 @@
     "tests": [
       {
         "file": "lspinlayhints/hints_test.v",
-        "behavior_groups": 8,
+        "behavior_groups": 9,
         "compile": "passed",
         "run": "passed",
         "asan_ubsan": "passed"
@@ -83,6 +83,12 @@
         "fixture": "lspinlayhints/ownership_fixtures/escaping_hint.v.txt",
         "line": 7,
         "diagnostic": "build/top800_after400_batch10/lspinlayhints/lspinlayhints_escaping_hint.v:7:9: error: cannot return a reference to local storage `data`",
+        "passed": true
+      },
+      {
+        "fixture": "lspinlayhints/ownership_fixtures/escaping_hint_leaf.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch10/lspinlayhints/lspinlayhints_escaping_hint_leaf.v:7:9: error: fn `escaped_hint` expects you to return a reference type `&lspinlayhints.InlayHint`, but you are returning `lspinlayhints.InlayHint` instead",
         "passed": true
       },
       {
@@ -115,15 +121,16 @@
         "asan_ubsan": "passed"
       }
     ],
-    "behavior_groups": 8
+    "behavior_groups": 9
   },
   "fingerprints": {
-    "lspinlayhints/hints.v": "6bbc1da0e1804192af8a2e046cdb21897548c182b274ca4f6ea0d7f7c707e276",
-    "lspinlayhints/hints_test.v": "66f31622eef42302ec52da42570709d882925c30859d0e3dd5b57207d20b5a13",
+    "lspinlayhints/hints.v": "8e27c28287cc5ed9c77e20543e4bf23aad4d944a886f3722ffae5ff343341fdb",
+    "lspinlayhints/hints_test.v": "5a492a4ff33364d09f9b799cfd6bfe22b6f65c0cdee6274ce88ee85dc73792e9",
     "lspinlayhints/lease_probe.h": "117cb96addea33ee336df963dc88e5df612a8931336d5a4ba28135c3994a7abb",
     "lspinlayhints/ownership_fixtures/escaping_hint.v.txt": "f9fff2e75c602b78145643aaf7c91c39a876108b436ce28b65e5c480174664d2",
+    "lspinlayhints/ownership_fixtures/escaping_hint_leaf.v.txt": "a0a6264856320e2262f0be6e28b8eb2edce29991db1a35caa582d3ba30354a52",
     "lspinlayhints/ownership_fixtures/moved_hint.v.txt": "13ff190e49999bbb298d27ca45e849661da9a129627e0edc8278fe346b435ba5",
-    "lspinlayhints/ownership_fixtures/positive_borrow.v.txt": "a5c36fc8ec73074513ecfcd336a748dbc067cea8f3991c8f2cf09d0465e46a13",
+    "lspinlayhints/ownership_fixtures/positive_borrow.v.txt": "e65e20b7dfcce56b9ac4e2729d16ac9634d006d28f951957773db7d530566492",
     "lspinlayhints/source_comments.v": "371705d9024e193809e1109fd86c3188e1046f910f88719e7c47daa6b45e3e7c"
   }
 }

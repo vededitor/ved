@@ -1,7 +1,14 @@
 module main
 import lspinlayhints
 import sync.arc
+fn independently_owned_hint() lspinlayhints.InlayHint {
+	mut data:=lspinlayhints.BufferInlayHints{hints_by_chunks:[]lspinlayhints.ChunkCache{len:1},fetches_by_chunks:[]lspinlayhints.FetchSlot{len:1}}
+	data.insert_new_hints(lspinlayhints.RowChunk{id:0},1,[lspinlayhints.HintEntry{9,lspinlayhints.InlayHint{position:lspinlayhints.Anchor{8},data:arc.new(lspinlayhints.HintData{})}}])
+	return (data.cached_hint(9) or {panic('missing hint')}).get()
+}
 fn main() {
+	owned:=independently_owned_hint()
+	assert owned.position.id==8 && owned.data.strong_count()==1
 	mut data:=lspinlayhints.BufferInlayHints{chunks:[lspinlayhints.RowChunk{id:0}],hints_by_chunks:[]lspinlayhints.ChunkCache{len:1},fetches_by_chunks:[]lspinlayhints.FetchSlot{len:1}}
 	data.insert_new_hints(lspinlayhints.RowChunk{id:0},1,[lspinlayhints.HintEntry{9,lspinlayhints.InlayHint{position:lspinlayhints.Anchor{5},data:arc.new(lspinlayhints.HintData{})}}])
 	{

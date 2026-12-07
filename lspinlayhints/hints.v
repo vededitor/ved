@@ -34,7 +34,7 @@ pub struct HintEntry implements IClone {pub: id u64 pub mut: hint InlayHint}
 pub struct ServerHints implements IClone {pub: server_id u64 pub mut: entries []HintEntry}
 pub struct Cache implements IClone {pub mut: servers []ServerHints}
 fn (cache &Cache) server_index(server u64) ?int {for i in 0..cache.servers.len {if cache.servers[i].server_id==server {return i}};return none}
-pub fn (cache &'a Cache) entries_for['a](server u64) ?&'a []HintEntry {i:=cache.server_index(server) or {return none};return &cache.servers[i].entries}
+pub fn (cache &Cache) entries_for(server u64) ?[]HintEntry {i:=cache.server_index(server) or {return none};return cache.servers[i].entries.clone()}
 fn (mut cache Cache) remove_server(server u64) {i:=cache.server_index(server) or {return};cache.servers.delete(i)}
 fn (mut cache Cache) set_server(server u64,entries []HintEntry) {
 	if i:=cache.server_index(server) {cache.servers[i].entries=entries}
@@ -93,19 +93,28 @@ pub fn new(buffer &arc.Arc[Buffer],mut host Host) BufferInlayHints {
 }
 pub fn (data &BufferInlayHints) applicable_chunks(ranges &[]PointRange,mut host Host) []RowChunk {return host.applicable_chunks(&data.chunks,ranges)}
 pub struct CachedChunk['a] {owner &'a BufferInlayHints chunk int}
-pub fn (view &CachedChunk['a]) get['a]() &'a Cache {return &view.owner.hints_by_chunks[view.chunk].cache}
+pub fn (view &CachedChunk['a]) get['a]() Cache {return view.owner.hints_by_chunks[view.chunk].cache.clone()}
 pub struct CachedHint['a] {owner &'a BufferInlayHints pointer HintForId server int}
-pub fn (view &CachedHint['a]) get['a]() &'a InlayHint {
-	return &view.owner.hints_by_chunks[view.pointer.chunk_id].cache.servers[view.server].entries[view.pointer.position].hint
+pub fn (view &CachedHint['a]) get['a]() InlayHint {
+	return view.owner.hints_by_chunks[view.pointer.chunk_id].cache.servers[view.server].entries[view.pointer.position].hint.clone()
 }
 pub struct MutableHint['a] {mut: owner &'a BufferInlayHints pointer HintForId server int}
-pub fn (mut view MutableHint['a]) get['a]() &'a InlayHint {
-	return &view.owner.hints_by_chunks[view.pointer.chunk_id].cache.servers[view.server].entries[view.pointer.position].hint
+pub fn (view &MutableHint['a]) get['a]() InlayHint {
+	return view.owner.hints_by_chunks[view.pointer.chunk_id].cache.servers[view.server].entries[view.pointer.position].hint.clone()
+}
+pub fn (mut view MutableHint['a]) replace['a](hint InlayHint) {
+	view.owner.hints_by_chunks[view.pointer.chunk_id].cache.servers[view.server].entries[view.pointer.position].hint=hint
+}
+pub fn (mut view MutableHint['a]) set_resolve_state['a](state ResolveState) {
+	view.owner.hints_by_chunks[view.pointer.chunk_id].cache.servers[view.server].entries[view.pointer.position].hint.resolve_state=state
 }
 pub struct MutableFetch['a] {mut: owner &'a BufferInlayHints chunk int}
-pub fn (mut view MutableFetch['a]) get['a]() &'a FetchSlot {return &view.owner.fetches_by_chunks[view.chunk]}
-// Keep the receiver in the view itself. This makes the owner's lifetime visible
-// even where V currently promotes an interior-array reference to heap storage.
+pub fn (view &MutableFetch['a]) get['a]() FetchSlot {return view.owner.fetches_by_chunks[view.chunk].clone()}
+pub fn (mut view MutableFetch['a]) replace['a](slot FetchSlot) {view.owner.fetches_by_chunks[view.chunk]=slot}
+// Views borrow the owner directly. Reads return independent owning containers
+// with cloned payload Arcs: current V does not reject every escaped reference
+// obtained through an interior-array getter. Mutations therefore stay within
+// the scoped view's setter/replacement methods and write through to the cache.
 pub fn (data &'a BufferInlayHints) cached_hints['a](chunk RowChunk) ?CachedChunk['a] {
 	if !data.hints_by_chunks[chunk.id].present {return none}
 	return CachedChunk['a]{data,chunk.id}

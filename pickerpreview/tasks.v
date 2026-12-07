@@ -10,6 +10,10 @@ pub struct PathJob implements Owned {
 }
 
 fn (job &PathJob) load_buffer(host &HostApi) !Handle {
+	return load_path_buffer(job, host)
+}
+
+fn load_path_buffer(job &PathJob, host &HostApi) !Handle {
 	mut found := arc.new(host.await_worktree(&job.request)!)
 	defer { found.drop() }
 	mut retained := job.preview.upgrade() or { return error('preview is no longer available') }

@@ -1,0 +1,9 @@
+module main
+import lspinlayhints
+import sync.arc
+fn escaped_hint() &lspinlayhints.InlayHint {
+	mut data:=lspinlayhints.BufferInlayHints{hints_by_chunks:[]lspinlayhints.ChunkCache{len:1},fetches_by_chunks:[]lspinlayhints.FetchSlot{len:1}}
+	data.insert_new_hints(lspinlayhints.RowChunk{id:0},1,[lspinlayhints.HintEntry{9,lspinlayhints.InlayHint{data:arc.new(lspinlayhints.HintData{})}}])
+	return (data.cached_hint(9) or {panic('missing')}).get() // expected: expects you to return a reference type
+}
+fn main() {println(escaped_hint().position.id)}

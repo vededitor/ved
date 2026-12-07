@@ -100,9 +100,7 @@ fn test_chunk_replacement_deduplicates_ids_and_releases_stale_resolves_and_fetch
 	data.hint_resolves[10]=arc.new(TaskHandle{id:30,release:release_native})
 	{
 		mut view:=data.fetched_hints(chunk)
-		mut slot:=view.get()
-		slot.present=true
-		slot.task=arc.new(TaskHandle{id:31,release:release_native})
+		view.replace(FetchSlot{true,arc.new(TaskHandle{id:31,release:release_native})})
 	}
 	data.insert_new_hints(RowChunk{id:1},6,[HintEntry{20,hint(3,20)}])
 	data.insert_new_hints(chunk,5,[HintEntry{12,hint(4,12)},HintEntry{12,hint(5,13)},HintEntry{20,hint(6,14)}])
@@ -122,8 +120,7 @@ fn test_pending_refresh_hides_cached_hint_but_mutable_lookup_remains_and_invalid
 	assert data.cached_hint(10)==none
 	{
 		mut view:=data.hint_for_id(10) or {panic('missing')}
-		mut existing:=view.get()
-		existing.resolve_state=.resolved
+		view.set_resolve_state(.resolved)
 	}
 	assert data.hints_by_chunks[0].cache.servers[0].entries[0].hint.resolve_state==.resolved
 	assert data.invalidate_for_server_refresh(5) && !data.invalidate_for_server_refresh(5)
@@ -132,6 +129,61 @@ fn test_pending_refresh_hides_cached_hint_but_mutable_lookup_remains_and_invalid
 	assert data.mark_refresh_pending_on_work_end(5)
 	data.remove_server_data(5)
 	assert 5 !in data.pending_refreshes && 5 !in data.work_end_refreshes
+}
+fn owned_hint_from_local_cache() InlayHint {
+	mut data:=BufferInlayHints{hints_by_chunks:[]ChunkCache{len:1},fetches_by_chunks:[]FetchSlot{len:1}}
+	data.insert_new_hints(RowChunk{id:0},5,[HintEntry{9,hint(7,70)}])
+	return (data.cached_hint(9) or {panic('missing hint')}).get()
+}
+fn owned_chunk_from_local_cache() Cache {
+	mut data:=BufferInlayHints{hints_by_chunks:[]ChunkCache{len:1},fetches_by_chunks:[]FetchSlot{len:1}}
+	data.insert_new_hints(RowChunk{id:0},5,[HintEntry{9,hint(7,71)}])
+	return (data.cached_hints(RowChunk{id:0}) or {panic('missing chunk')}).get()
+}
+fn owned_entries_from_local_cache() []HintEntry {
+	cache:=Cache{servers:[ServerHints{5,[HintEntry{9,hint(7,72)}]}]}
+	return cache.entries_for(5) or {panic('missing entries')}
+}
+fn owned_fetch_from_local_cache() FetchSlot {
+	mut data:=BufferInlayHints{hints_by_chunks:[]ChunkCache{len:1},fetches_by_chunks:[FetchSlot{true,arc.new(TaskHandle{id:73,release:release_native})}]}
+	view:=data.fetched_hints(RowChunk{id:0})
+	return view.get()
+}
+fn test_owned_getters_outlive_cache_and_scoped_replacement_writes_through() {
+	C.inlay_probe_reset()
+	{
+		hint:=owned_hint_from_local_cache()
+		assert hint.position.id==7 && hint.data.get().id==70 && hint.data.strong_count()==1
+		assert C.inlay_probe_count(70)==0
+	}
+	assert C.inlay_probe_count(70)==1
+	{
+		cache:=owned_chunk_from_local_cache()
+		assert cache.servers[0].entries[0].hint.data.get().id==71
+		assert cache.servers[0].entries[0].hint.data.strong_count()==1
+	}
+	assert C.inlay_probe_count(71)==1
+	{
+		entries:=owned_entries_from_local_cache()
+		assert entries.len==1 && entries[0].hint.data.get().id==72 && entries[0].hint.data.strong_count()==1
+	}
+	assert C.inlay_probe_count(72)==1
+	{
+		slot:=owned_fetch_from_local_cache()
+		assert slot.present && slot.task.get().id==73 && slot.task.strong_count()==1
+	}
+	assert C.inlay_probe_count(73)==1
+	mut data:=BufferInlayHints{hints_by_chunks:[]ChunkCache{len:1},fetches_by_chunks:[]FetchSlot{len:1}}
+	data.insert_new_hints(RowChunk{id:0},5,[HintEntry{9,hint(7,74)}])
+	{
+		mut view:=data.hint_for_id(9) or {panic('missing mutable hint')}
+		mut replacement:=view.get()
+		replacement.resolve_state=.resolved
+		view.replace(replacement)
+	}
+	assert data.hints_by_chunks[0].cache.servers[0].entries[0].hint.resolve_state==.resolved
+	data.remove_server_data(5)
+	assert C.inlay_probe_count(74)==1
 }
 fn test_chunk_and_server_invalidation_keep_unrelated_hints_and_clear_all_shared_owners() {
 	C.inlay_probe_reset()

@@ -1,0 +1,19 @@
+module main
+import filediffview
+fn release(_ u64) {}
+fn main() {
+	owner := filediffview.handle(7, release)
+	weak := owner.downgrade()
+	{
+		shared := owner.clone()
+		assert shared.id() == 7 && owner.strong_count() == 2
+	}
+	assert owner.strong_count() == 1
+	if retained := weak.upgrade() { assert retained.id() == 7 }
+	else { panic('live owner') }
+	assert owner.strong_count() == 1
+	job := filediffview.open('old'.to_owned(), 'new'.to_owned(), none, weak)
+	assert job.new_path == 'new'
+	toolbar := filediffview.new_toolbar()
+	assert toolbar.render().empty
+}

@@ -1,0 +1,10 @@
+module main
+import filediffview
+fn release(_ u64) {}
+fn main() {
+	workspace := filediffview.handle(1, release)
+	job := filediffview.open('old'.to_owned(), 'new'.to_owned(), none, workspace.downgrade())
+	moved := job
+	assert moved.old_path == 'old'
+	println(job.old_path) // expected: use of moved value: `job`
+}
