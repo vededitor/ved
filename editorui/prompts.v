@@ -145,6 +145,16 @@ fn (editor &Editor) is_buffer_search_prompt() bool {
 	return editor.prompt in [.find, .replace_query, .replace_value]
 }
 
+fn toggled_search_options(options editorapp.SearchOptions, key u64) editorapp.SearchOptions {
+	mut updated := options
+	if key == `c` {
+		updated.ignore_case = !updated.ignore_case
+	} else {
+		updated.whole_word = !updated.whole_word
+	}
+	return updated
+}
+
 fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shift bool) ! {
 	key := lower_key(event.key)
 	if key == editorplatform.key_escape {
@@ -176,12 +186,13 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		if key == `r` && event.modifiers & modifiers == 0 { editor.reload_document() }
 		return
 	}
-	if control && shift && key in [`c`, `w`] && editor.is_buffer_search_prompt() {
-		active := editor.active_tab
-		if key == `c` {
-			editor.tabs[active].search_options.ignore_case = !editor.tabs[active].search_options.ignore_case
+	if control && shift && key in [`c`, `w`] && (editor.is_buffer_search_prompt() || editor.prompt == .project_search) {
+		if editor.prompt == .project_search {
+			editor.project_search_options = toggled_search_options(editor.project_search_options, key)
+			editor.reset_project_search()
 		} else {
-			editor.tabs[active].search_options.whole_word = !editor.tabs[active].search_options.whole_word
+			active := editor.active_tab
+			editor.tabs[active].search_options = toggled_search_options(editor.tabs[active].search_options, key)
 		}
 		editor.needs_redraw = true
 		return

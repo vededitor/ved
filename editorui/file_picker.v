@@ -135,8 +135,9 @@ struct PickerLayout implements Copy {
 
 fn (editor &Editor) picker_layout(selected int, row_height int) PickerLayout {
 	width := fmin(680, fmax(64, editor.width - 32))
-	rows := imin(9, imax(1, (editor.height - 166) / row_height))
-	height := picker_rows_top + rows * row_height + 30
+	footer := if editor.prompt == .project_search { 62 } else { 30 }
+	rows := imin(9, imax(1, (editor.height - 136 - footer) / row_height))
+	height := picker_rows_top + rows * row_height + footer
 	return PickerLayout{
 		left: (editor.width - width) / 2
 		top: fmax(8, fmin(editor.height * 0.16, editor.height - height - 30))

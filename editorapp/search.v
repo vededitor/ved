@@ -14,11 +14,11 @@ pub mut:
 	ignore_case bool
 }
 
-fn matching_ranges(original &string, text &string, query &string, spans &[]FoldedSpan, whole_word bool) []SelectionRange {
+fn matching_ranges(original &string, text &string, query &string, spans &[]FoldedSpan, whole_word bool, limit int) []SelectionRange {
 	mut matches := []SelectionRange{}
 	if query.len == 0 || query.len > text.len { return matches }
 	mut offset := 0
-	for {
+	for matches.len < limit {
 		found := next_literal_match(text, query, offset) or { break }
 		// A rejected substring can overlap a valid match.
 		offset = next_scalar(text, found.start)
@@ -42,23 +42,32 @@ fn is_whole_word_match(text &string, range SelectionRange) bool {
 		&& !(range.end < text.len && search_word_character(text, range.end))
 }
 
+fn range_matches_query(text &string, range SelectionRange, query &string, options SearchOptions) bool {
+	if options.whole_word && !is_whole_word_match(text, range) { return false }
+	selected := (*text)[range.start..range.end]
+	return search_text_equal(&selected, query, options.ignore_case)
+}
+
 fn next_literal_match(text &string, query &string, offset int) ?SelectionRange {
 	start := text.index_after(*query, offset) or { return none }
 	return SelectionRange{ start: start, end: start + query.len }
 }
 
-pub fn (d &Document) matches(query &string, options SearchOptions) []SelectionRange {
-	validate_document_text(query) or { return []SelectionRange{} }
-	if query.len == 0 { return []SelectionRange{} }
-	text := &d.buffer.snapshot_value.visible_text
+fn search_ranges(text &string, query &string, options SearchOptions, limit int) []SelectionRange {
+	if query.len == 0 || limit <= 0 { return []SelectionRange{} }
 	if !options.ignore_case {
-		return matching_ranges(text, text, query, &[]FoldedSpan{}, options.whole_word)
+		return matching_ranges(text, text, query, &[]FoldedSpan{}, options.whole_word, limit)
 	}
 	folded_text := fold_search_text(text, true)
 	defer { drop_owned(folded_text) }
 	folded_query := fold_search_text(query, false)
 	defer { drop_owned(folded_query) }
-	return matching_ranges(text, &folded_text.text, &folded_query.text, &folded_text.spans, options.whole_word)
+	return matching_ranges(text, &folded_text.text, &folded_query.text, &folded_text.spans, options.whole_word, limit)
+}
+
+pub fn (d &Document) matches(query &string, options SearchOptions) []SelectionRange {
+	validate_document_text(query) or { return []SelectionRange{} }
+	return search_ranges(&d.buffer.snapshot_value.visible_text, query, options, d.len())
 }
 
 pub fn (mut d Document) find_next(query &string, backwards bool, options SearchOptions) bool {
@@ -91,11 +100,7 @@ pub fn (mut d Document) replace_next(query &string, replacement &string, options
 	validate_document_text(query)!
 	validate_document_text(replacement)!
 	if query.len == 0 { return false }
-	selection := d.selection_range()
-	selected := d.selected_text()
-	defer { drop_owned(selected) }
-	if !search_text_equal(&selected, query, options.ignore_case)
-		|| (options.whole_word && !is_whole_word_match(&d.buffer.snapshot_value.visible_text, selection)) {
+	if !range_matches_query(&d.buffer.snapshot_value.visible_text, d.selection_range(), query, options) {
 		if !d.find_next(query, false, options) { return false }
 	}
 	d.break_undo_group()

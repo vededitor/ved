@@ -74,8 +74,8 @@ wait_for_tab nested.txt
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+shift+f
-xdotool type --clearmodifiers --delay 15 'nested file'
-xdotool key --clearmodifiers Return
+xdotool type --clearmodifiers --delay 15 'NESTED FILE'
+xdotool key --clearmodifiers --delay 100 ctrl+shift+c ctrl+shift+w Return
 wait_for_tab nested.txt
 xdotool key --clearmodifiers ctrl+c
 clipboard="$(timeout 5s xclip -selection clipboard -out)"

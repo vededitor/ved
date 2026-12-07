@@ -150,6 +150,7 @@ fn main() {
 	check_editor_indentation() or { panic(err) }
 	check_line_navigation(&root) or { panic(err) }
 	check_project_text_search(&root) or { panic(err) }
+	check_project_search_options(&root) or { panic(err) }
 	check_line_edit_keys() or { panic(err) }
 	check_line_comment_keys(&root) or { panic(err) }
 	check_word_edit_keys() or { panic(err) }

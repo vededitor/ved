@@ -10,10 +10,52 @@ fn find_project_text(mut editor editorui.Editor, query string) {
 	send(mut editor, `f`, platform.mod_control | platform.mod_shift, ''.to_owned())
 	assert editor.prompt == .project_search
 	send(mut editor, 0, 0, query)
+	settle_project_search(mut editor)
+}
+
+fn settle_project_search(mut editor editorui.Editor) {
 	idle := platform.Event{ kind: .none }
 	for _ in 0 .. 10 {
 		editor.handle_event(&idle) or { panic(err) }
 	}
+}
+
+fn check_project_search_options(root &string) ! {
+	project := os.join_path(*root, 'project-search-options')
+	os.mkdir_all(project)!
+	open_file := os.join_path(project, 'open.txt')
+	disk_file := os.join_path(project, 'disk.txt')
+	os.write_file(open_file, 'disk content')!
+	os.write_file(disk_file, '\xef\xbb\xbfhead\r\nπ STRASSE\r\n')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 400)!, 760, 400)!
+	editor.open_path(project.clone())!
+	editor.open_path(open_file.clone())!
+	send(mut editor, `a`, platform.mod_control, ''.to_owned())
+	send(mut editor, 0, 0, 'draft Straße Straßen STRASSE'.to_owned())
+	find_project_text(mut editor, 'strasse'.to_owned())
+	send(mut editor, platform.key_enter, 0, ''.to_owned())
+	assert editor.prompt == .project_search
+	toggle := platform.mod_control | platform.mod_shift
+	send(mut editor, `c`, toggle, ''.to_owned())
+	send(mut editor, `w`, toggle, ''.to_owned())
+	editor.frame()!
+	settle_project_search(mut editor)
+	send(mut editor, platform.key_enter, 0, ''.to_owned())
+	assert editor.prompt == .none && editor.document().is_dirty()
+	assert editor.document().selected_text() == 'Straße'
+	send(mut editor, `g`, platform.mod_control, ''.to_owned())
+	assert editor.document().selected_text() == 'STRASSE'
+
+	find_project_text(mut editor, 'strasse'.to_owned())
+	send(mut editor, platform.key_down, 0, ''.to_owned())
+	send(mut editor, platform.key_down, 0, ''.to_owned())
+	send(mut editor, platform.key_enter, 0, ''.to_owned())
+	assert editor.prompt == .none && editor.document().path == os.real_path(disk_file)
+	assert editor.document().line_ending_label() == 'CRLF'
+	assert editor.document().selected_text() == 'STRASSE'
+	assert editor.document().position(editor.document().anchor) == editorapp.Position{ row: 1, column: 2 }
+	assert os.read_file(open_file)! == 'disk content'
+	println('editor integration: project search options, unsaved buffers, and Unicode disk matches passed')
 }
 
 fn check_project_text_search(root &string) ! {

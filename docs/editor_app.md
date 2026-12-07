@@ -57,8 +57,8 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Find text across the project | Ctrl+Shift+F |
 | Replace | Ctrl+H; enter the query, then the replacement |
 | Replace next / all | Enter / Ctrl+Enter in the replacement field |
-| Toggle Whole Word in Find or Replace | Ctrl+Shift+W |
-| Toggle Match Case in Find or Replace | Ctrl+Shift+C |
+| Toggle Whole Word in a search prompt | Ctrl+Shift+W |
+| Toggle Match Case in a search prompt | Ctrl+Shift+C |
 | Move or extend a selection | Arrows, Home/End, Page Up/Down; hold Shift to extend |
 | Move or extend a selection by word | Ctrl+Left/Right on Linux, Option+Left/Right on macOS. Hold Shift to extend. |
 | Delete by word | Ctrl+Backspace/Delete on Linux, Option+Backspace/Delete on macOS |
@@ -184,10 +184,15 @@ editing a loose file. An untitled window with no project opens the path prompt.
 The picker follows the sidebar's file listing rules, including files visible
 in the sidebar that Git ignores.
 
-**Find in Project** searches for literal, case-sensitive text. Press
+**Find in Project** searches for literal text. Press
 Ctrl+Shift+F, type a query, then select a result with the arrow keys or mouse.
 Enter opens the match and selects its text. The list shows up to 100 matches
 with their relative paths, line numbers, columns, and excerpts.
+
+Project search uses the same Whole Word and Match Case shortcuts as Find and
+Replace. These settings are remembered for project searches in the window.
+Opening a result brings its query and settings into the tab for Find Next and
+Find Previous.
 
 Search uses the project root or the active file's parent folder. Open files
 contribute their current buffers, including unsaved edits to named files.
@@ -352,6 +357,11 @@ Match Case passed Unicode Find and Replace tests, live macOS AppKit and Linux
 arm64 X11 tests, ownership checks, and ASan/UBSan with unmodified upstream
 **V 0.5.3 a5c9f43** at source revision
 `a5c9f43ff178d453b0a53a45721584f917708a0c`.
+
+Project search with Whole Word and Match Case passed document and application
+tests, live macOS AppKit and Linux arm64 X11 tests, ownership checks, and
+ASan/UBSan with unmodified upstream **V 0.5.3 65e48d9** at source revision
+`65e48d9671a7aeaf64aa2a207c26038841e26e3d`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

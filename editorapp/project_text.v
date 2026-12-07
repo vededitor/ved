@@ -35,7 +35,8 @@ fn project_text_length(file &os.File, path &string) ?int {
 	}
 }
 
-pub fn search_project_file(path &string, relative &string, query &string, limit int, mut results []ProjectTextMatch) {
+pub fn search_project_file(path &string, relative &string, query &string, limit int, mut results []ProjectTextMatch, options SearchOptions) {
+	if results.len >= limit || query.len == 0 { return }
 	mut file := os.open_file(*path, 'rnbc') or { return }
 	defer { file.close() }
 	length := project_text_length(&file, path) or { return }
@@ -50,17 +51,20 @@ pub fn search_project_file(path &string, relative &string, query &string, limit 
 	start := if raw.starts_with(utf8_bom) { utf8_bom.len } else { 0 }
 	text := &raw[start..]
 	validate_document_text(text) or { return }
-	append_project_matches(text, relative, query, limit, mut results)
+	append_project_matches(text, relative, query, limit, mut results, options)
 }
 
-pub fn (d &Document) search_project_buffer(relative &string, query &string, limit int, mut results []ProjectTextMatch) {
-	append_project_matches(&d.buffer.snapshot_value.visible_text, relative, query, limit, mut results)
+pub fn (d &Document) search_project_buffer(relative &string, query &string, limit int, mut results []ProjectTextMatch, options SearchOptions) {
+	append_project_matches(&d.buffer.snapshot_value.visible_text, relative, query, limit, mut results, options)
 }
 
-pub fn (d &Document) project_match_is_current(result &ProjectTextMatch, query &string) bool {
+pub fn (d &Document) project_match_is_current(result &ProjectTextMatch, query &string, options SearchOptions) bool {
 	span := result.range
 	if span.start < 0 || span.end <= span.start || span.end > d.len()
-		|| d.buffer.snapshot_value.visible_text[span.start..span.end] != *query {
+		|| d.clip_offset(span.start) != span.start || d.clip_offset(span.end) != span.end {
+		return false
+	}
+	if !range_matches_query(&d.buffer.snapshot_value.visible_text, span, query, options) {
 		return false
 	}
 	position := d.position(span.start)
@@ -68,17 +72,19 @@ pub fn (d &Document) project_match_is_current(result &ProjectTextMatch, query &s
 		&& u64(position.column) + 1 == u64(result.location.column)
 }
 
-fn append_project_matches(text &string, path &string, query &string, limit int, mut results []ProjectTextMatch) {
+fn append_project_matches(text &string, path &string, query &string, limit int, mut results []ProjectTextMatch, options SearchOptions) {
 	if query.len == 0 || query.contains('\n') || query.contains('\r') { return }
-	mut offset := 0
+	validate_document_text(query) or { return }
+	matches := search_ranges(text, query, options, limit - results.len)
+	defer { drop_owned(matches) }
+	if matches.len == 0 { return }
 	mut line_start := 0
 	mut line_end := project_line_end(text, 0)
 	mut removed_crs := 0
 	mut line := u32(1)
 	mut column := u32(1)
 	mut column_at := 0
-	for results.len < limit {
-		found := next_literal_match(text, query, offset) or { break }
+	for found in matches {
 		for found.start >= line_end && line_end < text.len {
 			line_start = line_end + 1
 			if (*text)[line_end] == `\r` && line_start < text.len && (*text)[line_start] == `\n` {
@@ -100,7 +106,6 @@ fn append_project_matches(text &string, path &string, query &string, limit int, 
 			location: FileLocation{ line: line, column: column }
 			range: SelectionRange{ start: found.start - removed_crs, end: found.end - removed_crs }
 		}
-		offset = found.end
 	}
 }
 

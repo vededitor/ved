@@ -37,6 +37,33 @@ fn test_project_text_skips_binary_invalid_and_oversized_files() {
 	assert matches[0].excerpt == '🙂 needle'
 }
 
+fn test_project_search_folds_case_and_rechecks_whole_words_at_original_offsets() {
+	directory := document_test_directory()
+	defer { os.rmdir_all(directory) or {} }
+	path := os.join_path(directory, 'search.txt')
+	label := 'search.txt'
+	query := 'strasse'
+	options := SearchOptions{ ignore_case: true, whole_word: true }
+	os.write_file(path, '\xef\xbb\xbfbefore\r\nπ Straße Straßen STRASSE\r\n') or { panic(err) }
+	mut matches := []ProjectTextMatch{}
+	search_project_file(&path, &label, &query, 1, mut matches, options)
+	assert matches.len == 1
+	assert matches[0].location == FileLocation{ line: 2, column: 3 }
+	assert matches[0].range == SelectionRange{ start: 'before\nπ '.len, end: 'before\nπ Straße'.len }
+	assert matches[0].excerpt == 'π Straße Straßen STRASSE'
+	result := matches[0].clone()
+	mut document := open_document(path.clone()) or { panic(err) }
+	assert document.project_match_is_current(&result, &query, options)
+	end := result.range.end
+	document.replace_range(end, end, 'n') or { panic(err) }
+	assert !document.project_match_is_current(&result, &query, options)
+	assert document.project_match_is_current(&result, &query, ignore_case: true)
+	matches = []ProjectTextMatch{}
+	document.search_project_buffer(&label, &query, 10, mut matches, options)
+	assert matches.len == 1
+	assert matches[0].range.start == 'before\nπ Straßen Straßen '.len
+}
+
 fn test_resolve_positioned_paths_prefers_existing_colon_names() {
 	$if windows {
 		return

@@ -55,6 +55,7 @@ mut:
 	project           ProjectSidebar
 	file_picker       FilePicker
 	project_search    ProjectTextSearch
+	project_search_options editorapp.SearchOptions
 	pending           PendingAction
 	next_quit_tab     int
 	prompt_text       string

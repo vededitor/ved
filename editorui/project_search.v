@@ -77,7 +77,7 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 		defer { drop_owned(relative) }
 		editor.project_search.seen[relative.clone()] = true
 		editor.tabs[index].document.search_project_buffer(&relative, query, project_search_limit,
-			mut editor.project_search.matches)
+			mut editor.project_search.matches, editor.project_search_options)
 		return true
 	}
 	if editor.project_search.next_file >= editor.project_search.files.len() {
@@ -96,7 +96,8 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 	defer { drop_owned(relative) }
 	if relative in editor.project_search.seen { return true }
 	editor.project_search.seen[relative.clone()] = true
-	editorapp.search_project_file(&target, &relative, query, project_search_limit, mut editor.project_search.matches)
+	editorapp.search_project_file(&target, &relative, query, project_search_limit,
+		mut editor.project_search.matches, editor.project_search_options)
 	return true
 }
 
@@ -133,8 +134,9 @@ fn (mut editor Editor) open_project_match() {
 		return
 	}
 	query := editor.prompt_text.clone()
+	options := editor.project_search_options
 	if index := editor.tab_for_path(&target) {
-		if !editor.tabs[index].document.project_match_is_current(&result, &query) {
+		if !editor.tabs[index].document.project_match_is_current(&result, &query, options) {
 			editor.report('This match changed. Edit the query to search again.')
 			return
 		}
@@ -144,7 +146,7 @@ fn (mut editor Editor) open_project_match() {
 			editor.report(err.msg())
 			return
 		}
-		if !document.project_match_is_current(&result, &query) {
+		if !document.project_match_is_current(&result, &query, options) {
 			drop_owned(document)
 			editor.report('This match changed. Edit the query to search again.')
 			return
@@ -157,6 +159,7 @@ fn (mut editor Editor) open_project_match() {
 	active := editor.active_tab
 	editor.tabs[active].document.select_range(result.range.start, result.range.end)
 	editor.tabs[active].search_query = query
+	editor.tabs[active].search_options = options
 }
 
 fn (mut editor Editor) draw_project_search() ! {
@@ -187,5 +190,11 @@ fn (mut editor Editor) draw_project_search() ! {
 	} else {
 		'${count} found     ↑ ↓  Select     Enter  Open     Esc  Close'
 	}
-	editor.window.draw_text(&hint, layout.left + 20, layout.top + layout.height - 23, 12, muted)!
+	footer_top := layout.top + layout.height - 58
+	whole_word, match_case := search_option_labels(editor.project_search_options, editorplatform.shortcut_modifier())
+	editor.window.push_clip(editorplatform.Rect{ x: layout.left + 20, y: footer_top, width: fmax(1, layout.width - 40), height: 56 })!
+	editor.window.draw_text(&hint, layout.left + 20, footer_top + 3, 12, muted)!
+	editor.window.draw_text(&whole_word, layout.left + 20, footer_top + 21, 12, muted)!
+	editor.window.draw_text(&match_case, layout.left + 20, footer_top + 39, 12, muted)!
+	editor.window.pop_clip()!
 }

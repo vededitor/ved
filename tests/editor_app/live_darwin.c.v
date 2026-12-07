@@ -103,6 +103,19 @@ fn check_live_macos(path &string) {
 	assert editor.document().selected_text() == 'i'
 	assert editor.document().anchor != previous_match
 
+	assert C.zp_test_post_key(c'f', 3, 3) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .project_search
+	assert C.zp_test_post_key(c'I', 34, 2) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'c', 8, 3) != 0
+	pump_appkit(mut editor, .key_down)
+	settle_project_search(mut editor)
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none && editor.document().text() == initial
+	assert editor.document().selected_text() == 'i'
+
 	assert C.zp_test_post_key(c'p', 35, 1) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .file_picker

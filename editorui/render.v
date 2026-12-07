@@ -184,17 +184,20 @@ fn (mut editor Editor) draw_prompt() ! {
 	if search_prompt {
 		active := editor.active_tab
 		count := editor.tabs[active].search_highlights.count()
-		options := editor.tabs[active].search_options
-		word_state := if options.whole_word { 'on' } else { 'off' }
-		case_state := if options.ignore_case { 'off' } else { 'on' }
 		noun := if count == 1 { 'match' } else { 'matches' }
-		word_hint := '${count} ${noun}   ·   Whole word ${word_state}   ${modifier}+Shift+W'
-		case_hint := 'Match case ${case_state}   ${modifier}+Shift+C'
+		whole_word, case_hint := search_option_labels(editor.tabs[active].search_options, modifier)
+		word_hint := '${count} ${noun}   ·   ${whole_word}'
 		editor.window.push_clip(editorplatform.Rect{ x: left + 20, y: top + 132, width: width - 40, height: 44 })!
 		editor.window.draw_text(&word_hint, left + 20, top + 132, 12, muted)!
 		editor.window.draw_text(&case_hint, left + 20, top + 151, 12, muted)!
 		editor.window.pop_clip()!
 	}
+}
+
+fn search_option_labels(options editorapp.SearchOptions, modifier string) (string, string) {
+	word_state := if options.whole_word { 'on' } else { 'off' }
+	case_state := if options.ignore_case { 'off' } else { 'on' }
+	return 'Whole word ${word_state}   ${modifier}+Shift+W', 'Match case ${case_state}   ${modifier}+Shift+C'
 }
 
 fn (mut editor Editor) draw_prompt_field(left f64, top f64, width f64) ! {
