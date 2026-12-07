@@ -85,6 +85,32 @@ fn (mut editor Editor) cycle_tab(backwards bool) {
 	editor.activate_tab((editor.active_tab + offset) % editor.tabs.len)
 }
 
+fn (mut editor Editor) move_tab(index int, left bool) {
+	offset := if left { -1 } else { 1 }
+	target := index + offset
+	if index < 0 || index >= editor.tabs.len || target < 0 || target >= editor.tabs.len {
+		editor.report(if left { 'This is already the first tab.' } else { 'This is already the last tab.' })
+		return
+	}
+	// The adjacent slots are disjoint. Use byte storage for the exchange so
+	// only the array owns the documents and no slice retains its backing buffer.
+	unsafe {
+		from := &editor.tabs[index]
+		to := &editor.tabs[target]
+		mut temporary := [sizeof(Tab)]u8{}
+		size := int(sizeof(Tab))
+		vmemcpy(&temporary[0], from, size)
+		vmemcpy(from, to, size)
+		vmemcpy(to, &temporary[0], size)
+	}
+	if editor.active_tab == index {
+		editor.active_tab = target
+	} else if editor.active_tab == target {
+		editor.active_tab = index
+	}
+	editor.needs_redraw = true
+}
+
 fn (mut editor Editor) close_tab(index int) {
 	editor.cancel_paste()
 	if editor.tabs[index].document.is_dirty() {

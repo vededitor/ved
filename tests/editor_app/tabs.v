@@ -296,6 +296,64 @@ fn check_tab_menu(root &string) ! {
 	println('editor integration: the tab context menu targets inactive tabs and supports mouse and keyboard actions')
 }
 
+fn check_move_tabs(root &string) ! {
+	first := os.join_path(*root, 'move-tab-first.txt')
+	second := os.join_path(*root, 'move-tab-second.txt')
+	third := os.join_path(*root, 'move-tab-third.txt')
+	os.write_file(first, 'first')!
+	os.write_file(second, 'second')!
+	os.write_file(third, 'third')!
+	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(480, 320)!, 480, 320)!
+	control := platform.mod_control
+	enter := platform.key_enter
+	editor.open_path(second.clone())!
+	editor.open_path(third.clone())!
+	send(mut editor, 0, 0, 'edited ')
+	send(mut editor, `a`, control, '')
+	send(mut editor, `n`, control, '')
+	send(mut editor, 0, 0, 'scratch edits')
+	send(mut editor, `a`, control, '')
+	open_command_palette(mut editor, 'move tab right')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.status == 'This is already the last tab.'
+
+	// In overflow, the first visible tab is the third file. Move it past the active scratch tab.
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: 30, y: 16 })!
+	assert editor.prompt == .tab_menu && editor.document().selected_text() == 'scratch edits'
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, platform.key_up, 0, '')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == '' && editor.document().is_dirty()
+	assert editor.document().selected_text() == 'scratch edits'
+	send(mut editor, platform.key_tab, control, '')
+	assert editor.document().path == os.real_path(third) && editor.document().selected_text() == 'edited third'
+	open_command_palette(mut editor, 'move tab left')
+	send(mut editor, enter, 0, '')
+	assert editor.document().path == os.real_path(third) && editor.document().selected_text() == 'edited third'
+	send(mut editor, `z`, control, '')
+	assert editor.document().text() == 'third' && !editor.document().is_dirty()
+	send(mut editor, platform.key_tab, control, '')
+	assert editor.document().path == '' && editor.document().selected_text() == 'scratch edits'
+	send(mut editor, platform.key_tab, control, '')
+	assert editor.document().path == os.real_path(first)
+	open_command_palette(mut editor, 'move tab left')
+	send(mut editor, enter, 0, '')
+	assert editor.status == 'This is already the first tab.'
+	send(mut editor, platform.key_tab, control, '')
+	assert editor.document().path == os.real_path(second)
+	send(mut editor, `t`, control | platform.mod_shift, '')
+	assert editor.status == 'No closed file tabs to reopen.'
+	open_command_palette(mut editor, 'move tab right')
+	send(mut editor, enter, 0, '')
+	send(mut editor, `w`, control, '')
+	assert editor.document().path == '' && editor.document().selected_text() == 'scratch edits'
+	send(mut editor, `t`, control | platform.mod_shift, '')
+	assert editor.document().path == os.real_path(second)
+	send(mut editor, platform.key_tab, control | platform.mod_shift, '')
+	assert editor.document().path == os.real_path(third)
+	println('editor integration: moving tabs preserves unsaved edits, selections and undo state, and changes cycling order')
+}
+
 fn check_reopen_closed_tabs(root &string) ! {
 	first := os.join_path(*root, 'reopen-first.txt')
 	second := os.join_path(*root, 'reopen-second.txt')

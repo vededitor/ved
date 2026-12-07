@@ -24,6 +24,8 @@ const tab_menu_items = [
 	ContextMenuItem{ .close_tab, 'Close Tab' },
 	ContextMenuItem{ .close_other_tabs, 'Close Other Tabs' },
 	ContextMenuItem{ .close_tabs_to_right, 'Close Tabs to the Right' },
+	ContextMenuItem{ .move_tab_left, 'Move Tab Left' },
+	ContextMenuItem{ .move_tab_right, 'Move Tab Right' },
 	ContextMenuItem{ .reopen_tab, 'Reopen Closed Tab' },
 ]
 
@@ -152,6 +154,7 @@ fn (mut editor Editor) run_context_menu_item(index int) ! {
 			.close_tab { editor.close_tab(target) }
 			.close_other_tabs { editor.close_other_tabs(target) }
 			.close_tabs_to_right { editor.close_tabs_to_right(target) }
+			.move_tab_left, .move_tab_right { editor.move_tab(target, command == .move_tab_left) }
 			else { editor.run_command(command)! }
 		}
 		return

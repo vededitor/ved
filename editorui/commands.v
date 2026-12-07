@@ -21,6 +21,8 @@ enum EditorCommand {
 	reopen_tab
 	next_tab
 	previous_tab
+	move_tab_left
+	move_tab_right
 	quit
 	undo
 	redo
@@ -134,6 +136,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		.next_tab, .previous_tab {
 			editor.focus_document()
 			editor.cycle_tab(command == .previous_tab)
+			return
+		}
+		.move_tab_left, .move_tab_right {
+			editor.move_tab(active, command == .move_tab_left)
 			return
 		}
 		.quit {

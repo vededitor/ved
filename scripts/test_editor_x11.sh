@@ -359,6 +359,15 @@ xdotool key --clearmodifiers Down Return
 wait_for_tab save-all-named.txt
 xdotool key --clearmodifiers ctrl+shift+t
 wait_for_tab roundtrip.txt
+xdotool key --clearmodifiers ctrl+shift+t
+wait_for_tab save-all-scratch.txt
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Move Tab Left'
+xdotool key --clearmodifiers Return ctrl+Tab
+wait_for_tab save-all-named.txt
+xdotool mousemove --window "$window_id" 270 16 click 3
+xdotool key --clearmodifiers End Up Return ctrl+Tab
+wait_for_tab save-all-scratch.txt
 xdotool key --clearmodifiers ctrl+q
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

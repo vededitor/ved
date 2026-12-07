@@ -106,6 +106,11 @@ Press Shift+F10 from the editor to open the active tab's menu with the keyboard.
 after the active tab when run from the Command Palette. The active tab stays
 active if it is kept. Cancel from an unsaved-change prompt keeps all tabs open.
 
+**Move Tab Left** and **Move Tab Right** exchange a tab with its neighbor. The
+tab menu moves the clicked tab, and the Command Palette moves the active tab.
+The same document stays active and keeps its unsaved edits. Tab switching
+follows the new order.
+
 **Save All** saves modified tabs in tab order. It asks for a path for each
 untitled tab and returns to the original tab when all saves succeed. A canceled
 prompt or failed save leaves any earlier saves in place and keeps the remaining
@@ -539,6 +544,11 @@ including Save As cancellation, reopen order, and live X11 dispatch from an
 inactive tab. The AppKit suite, ownership checks, and ASan/UBSan passed with
 unmodified upstream **V 0.5.3 f4c8ee3** at source revision
 `f4c8ee38beec8d7aa53b43a621522fb5617a80c6`.
+
+Move Tab Left and Move Tab Right passed application tests on macOS and Linux
+arm64, including live X11 palette and tab menu actions. The AppKit suite,
+ownership checks, and ASan/UBSan passed with unmodified upstream
+**V 0.5.3 f4c8ee3** at source revision `f4c8ee38beec8d7aa53b43a621522fb5617a80c6`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

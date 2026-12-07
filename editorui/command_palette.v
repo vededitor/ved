@@ -30,6 +30,8 @@ const command_specs = [
 	CommandSpec{ .reopen_tab, 'Reopen Closed Tab', 'Ctrl+Shift+T' },
 	CommandSpec{ .next_tab, 'Next Tab', 'Ctrl+Tab' },
 	CommandSpec{ .previous_tab, 'Previous Tab', 'Ctrl+Shift+Tab' },
+	CommandSpec{ .move_tab_left, 'Move Tab Left', '' },
+	CommandSpec{ .move_tab_right, 'Move Tab Right', '' },
 	CommandSpec{ .quit, 'Quit Editor', 'Ctrl+Q' },
 	CommandSpec{ .undo, 'Undo', 'Ctrl+Z' },
 	CommandSpec{ .redo, 'Redo', 'Ctrl+Shift+Z' },
