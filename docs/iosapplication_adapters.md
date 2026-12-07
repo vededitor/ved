@@ -1,0 +1,7 @@
+# iOS application adapters
+
+UIKit/Objective-C native references are represented by typed scene and display-link handles. The native main-entry request, scene delegate registration, common-run-loop scheduling, pause/invalidate state, configuration name and role, window visibility, activity, attach and frame requests remain explicit. The native bridge must call the translated delegate methods on its main thread.
+
+Rust Rc/Weak ownership becomes real `sync.arc.Arc`/`Weak`; scene identity uses `arc.ptr_eq`. Platform and window delegates hold weak identities and upgrade for dispatch. Platform mutable state uses an exclusive `mut Platform` argument at the native callback boundary, retaining shared token guards without aliasing mutable references. Window iteration snapshots weak owners, releases the registry borrow before callbacks, rechecks membership and keeps a strong guard during each callback. Background/disconnect uses a fresh second registry traversal.
+
+Callback slots preserve consume-once launching/termination and mutable callback replacement/removal across reentrant dispatch. Slot generations ensure new callbacks survive dispatch and removal is not accidentally restored. Application destruction invalidates its retained display link; the display link pause/invalidation adapter uses shared atomic cells. URL contexts and browsing activities retain complete strings including query/fragment; `none` options cover UIKit's documented nil values.

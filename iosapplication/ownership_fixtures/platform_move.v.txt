@@ -1,0 +1,8 @@
+module main
+import iosapplication
+fn consume(value iosapplication.Platform) { assert value.identity.get().id == 1 }
+fn main() {
+ platform := iosapplication.new_platform(1)
+ consume(platform)
+ consume(platform) // expected: use of moved value: `platform`
+}

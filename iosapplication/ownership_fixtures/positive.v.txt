@@ -1,0 +1,8 @@
+module main
+import iosapplication
+fn main() {
+ platform := iosapplication.new_platform(1)
+ identity := platform.identity.clone()
+ assert identity.get().id == platform.identity.get().id
+ assert platform.application.window_scene() == none
+}

@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a941386",
+    "launcher_version": "V 0.5.3 a941386",
+    "revision": "a941386592e1b408545ec158177e374dc485da0e",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a941386",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "6d914cde777d1276c20058803aebf81badb8143c2c73c8679fce1ece102e837c",
+    "ownership_executable_sha256": "6d914cde777d1276c20058803aebf81badb8143c2c73c8679fce1ece102e837c"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch11.py": "b4e85768033d65a4d860189f59bcc9fc807c2b66ea6e44db6be40f62eaad9b91",
+    "scripts/audit_top800_after400_batch11.py": "0f8bf55d1de17beaabd4a2e917951ee7530756d749ab1295625c4930d851bdfb",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/iosapplication_translation.json": "5a3a2dd808f15175b6ffc4bc10f447238cd3b1681954c18eb5603777675cc18d"
+  },
+  "source_audit": {
+    "rank": 631,
+    "module": "iosapplication",
+    "source_path": "crates/gpui_ios/src/ios/application.rs",
+    "source_blob": "addd040c86f3d7ccb69e2e05933fd3406c3ffa55",
+    "production_functions": 32,
+    "production_comment_tokens": 12,
+    "passed": true
+  },
+  "module": {
+    "rank": 631,
+    "module": "iosapplication",
+    "source_path": "crates/gpui_ios/src/ios/application.rs",
+    "source_blob": "addd040c86f3d7ccb69e2e05933fd3406c3ffa55",
+    "production_functions": 32,
+    "production_comment_tokens": 12,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "iosapplication/application_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "iosapplication/ownership_fixtures/platform_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch11/iosapplication/iosapplication_platform_move.v:7:10: error: use of moved value: `platform`; move occurs because `platform` has type `iosapplication.Platform`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "iosapplication/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 4
+  },
+  "fingerprints": {
+    "iosapplication/application.v": "7ee8c40b5f85e1d2e104d8b99c10e83d1d44c7e9bcd346ce711786b54ee357db",
+    "iosapplication/application_test.v": "febb5ea5b947a74116e232cd445e4e0942d2d1886d37be0e1276e75a499d910f",
+    "iosapplication/ownership_fixtures/platform_move.v.txt": "e86856cc7de69d0a835d8c3a919338af8e36bfa634a87a5cbcfd90fe628b2e99",
+    "iosapplication/ownership_fixtures/positive.v.txt": "07eba1b3ad7d56bc13e568fdd67ff97cd861c0a399e90ccbe4221fb34ac963eb",
+    "iosapplication/source_comments.v": "1a2309f981f44fb910f45d837d2679e3d3841ba25943dc3748eacfb0b5ccb54c"
+  }
+}
