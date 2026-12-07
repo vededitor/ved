@@ -57,9 +57,11 @@ fn test_chunk_completion_and_task_drop() {
  scheduled:=arc.new_atomic(0)
  cancelled:=arc.new_atomic(0)
  clock:=arc.new_atomic(i64(150))
- run_fixture(make_runtime(&scheduled,&cancelled,&clock))
+ runtime:=make_runtime(&scheduled,&cancelled,&clock)
+ run_fixture(runtime.clone())
  assert scheduled.load()==24
  assert cancelled.load()==24
+ assert runtime.strong_count()==1
 }
 fn test_render_idle_running_buttons_and_progress() {
  scheduled:=arc.new_atomic(0)
@@ -103,8 +105,10 @@ fn application_scope(runtime arc.Arc[WebRuntime],expected bool) {handle:=main_ap
 fn test_application_lifetime_font_failure_and_window_error() {
  shutdowns:=arc.new_atomic(0)
  activations:=arc.new_atomic(0)
- application_scope(arc.new(WebRuntime(TestWeb{shutdowns:shutdowns.clone(),activations:activations.clone()})),true)
+ runtime:=arc.new(WebRuntime(TestWeb{shutdowns:shutdowns.clone(),activations:activations.clone()}))
+ application_scope(runtime.clone(),true)
  assert activations.load()==1 && shutdowns.load()==1
+ assert runtime.strong_count()==1
  application_scope(arc.new(WebRuntime(TestWeb{shutdowns:shutdowns.clone(),activations:activations.clone(),font_failure:true})),false)
  assert activations.load()==1 && shutdowns.load()==2
  main_application(arc.new(WebRuntime(TestWeb{shutdowns:shutdowns.clone(),activations:activations.clone(),window_failure:true}))) or {assert err.msg().contains('failed to open window')}

@@ -1,0 +1,9 @@
+module main
+import terminalinlineassistant
+import sync.arc
+fn main() {
+	fs := arc.new(terminalinlineassistant.Fs{})
+	owner := terminalinlineassistant.new_assistant(fs, arc.new(terminalinlineassistant.PromptBuilder{}))
+	println(fs.strong_count()) // expected: use of moved value
+	println(owner.assist_count())
+}

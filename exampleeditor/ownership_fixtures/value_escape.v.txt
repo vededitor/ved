@@ -1,0 +1,18 @@
+module main
+import exampleeditor
+import sync.arc
+struct FixtureRuntime {}
+fn (host &FixtureRuntime) create_focus() u64 {return 1}
+fn (host &FixtureRuntime) release_focus(id u64) {}
+fn (host &FixtureRuntime) subscribe_focus(id u64,focused bool,callback exampleeditor.FocusCallback) u64 {drop_owned(callback);return if focused {u64(2)}else{u64(3)}}
+fn (host &FixtureRuntime) unsubscribe(id u64) {}
+fn (host &FixtureRuntime) start_timer(interval_ms u64,callback exampleeditor.BlinkCallback) u64 {drop_owned(callback);return 4}
+fn (host &FixtureRuntime) cancel_timer(id u64) {}
+fn (host &FixtureRuntime) notify(id u64) {}
+fn (host &FixtureRuntime) is_focused(id u64) bool {return false}
+fn runtime() arc.Arc[exampleeditor.Runtime] {return arc.new(exampleeditor.Runtime{host:FixtureRuntime{}})}
+fn escape() &exampleeditor.SharedText {
+ editor:=exampleeditor.new_editor('owned text'.repeat(2),runtime())
+ return editor.value() // expected: cannot return a reference to local storage
+}
+fn main() {println(escape().read())}

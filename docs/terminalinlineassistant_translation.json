@@ -1,0 +1,154 @@
+{
+  "module": "terminalinlineassistant",
+  "rank": 739,
+  "source_path": "crates/agent_ui/src/terminal_inline_assistant.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "a3eca1d845bf34f585c1c6052fd0863e31d84d83",
+  "production_ranges": [
+    [
+      1,
+      468
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "init",
+      "rust_owner": "free",
+      "source_line": 33,
+      "file": "terminalinlineassistant/assistant.v",
+      "symbols": [
+        "init"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl TerminalInlineAssistant",
+      "source_line": 51,
+      "file": "terminalinlineassistant/assistant.v",
+      "symbols": [
+        "new_assistant"
+      ]
+    },
+    {
+      "rust": "assist",
+      "rust_owner": "impl TerminalInlineAssistant",
+      "source_line": 61,
+      "file": "terminalinlineassistant/assistant.v",
+      "symbols": [
+        "TerminalInlineAssistant.assist"
+      ]
+    },
+    {
+      "rust": "focus_assist",
+      "rust_owner": "impl TerminalInlineAssistant",
+      "source_line": 120,
+      "file": "terminalinlineassistant/assistant.v",
+      "symbols": [
+        "TerminalInlineAssistant.focus_assist"
+      ]
+    },
+    {
+      "rust": "handle_prompt_editor_event",
+      "rust_owner": "impl TerminalInlineAssistant",
+      "source_line": 137,
+      "file": "terminalinlineassistant/assistant.v",
+      "symbols": [
+        "TerminalInlineAssistant.handle_prompt_editor_event"
+      ]
+    },
+    {
+      "rust": "start_assist",
+      "rust_owner": "impl TerminalInlineAssistant",
+      "source_line": 164,
+      "file": "terminalinlineassistant/assistant.v",
+      "symbols": [
+        "TerminalInlineAssistant.start_assist"
+      ]
+    },
+    {
+      "rust": "stop_assist",
+      "rust_owner": "impl TerminalInlineAssistant",
+      "source_line": 202,
+      "file": "terminalinlineassistant/assistant.v",
+      "symbols": [
+        "TerminalInlineAssistant.stop_assist"
+      ]
+    },
+    {
+      "rust": "request_for_inline_assist",
+      "rust_owner": "impl TerminalInlineAssistant",
+      "source_line": 212,
+      "file": "terminalinlineassistant/assistant.v",
+      "symbols": [
+        "TerminalInlineAssistant.request_for_inline_assist",
+        "run_request"
+      ]
+    },
+    {
+      "rust": "finish_assist",
+      "rust_owner": "impl TerminalInlineAssistant",
+      "source_line": 285,
+      "file": "terminalinlineassistant/assistant.v",
+      "symbols": [
+        "TerminalInlineAssistant.finish_assist",
+        "finish_removed_assist"
+      ]
+    },
+    {
+      "rust": "dismiss_assist",
+      "rust_owner": "impl TerminalInlineAssistant",
+      "source_line": 358,
+      "file": "terminalinlineassistant/assistant.v",
+      "symbols": [
+        "TerminalInlineAssistant.dismiss_assist"
+      ]
+    },
+    {
+      "rust": "insert_prompt_editor_into_terminal",
+      "rust_owner": "impl TerminalInlineAssistant",
+      "source_line": 380,
+      "file": "terminalinlineassistant/assistant.v",
+      "symbols": [
+        "TerminalInlineAssistant.insert_prompt_editor_into_terminal"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl TerminalInlineAssist",
+      "source_line": 414,
+      "file": "terminalinlineassistant/assistant.v",
+      "symbols": [
+        "new_assist",
+        "TerminalInlineAssistant.handle_codegen_finished"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 325,
+      "text": "// Fire Zed telemetry"
+    }
+  ],
+  "ownership_adaptations": [
+    {
+      "rust_type": "Entity<T>, Arc<T>, WeakEntity<T>",
+      "v_type": "arc.Arc[T], arc.Weak[T]",
+      "policy": "Real shared owners and weak handles preserve lifetime/clone behavior; render blocks own prompt editor clones."
+    },
+    {
+      "rust_type": "Subscription",
+      "v_type": "Subscription implements Drop",
+      "policy": "Cancellation callback executes when the owning assist is removed or destroyed."
+    },
+    {
+      "rust_type": "Task<LanguageModelRequest>",
+      "v_type": "RequestTask",
+      "policy": "Pending request owns captured prompt/session/context task and is consumed by run_request."
+    },
+    {
+      "rust_type": "Lexically scoped cloned Entity and WeakEntity handles",
+      "v_type": "AssistSnapshot and Arc/Weak with defer drop_owned",
+      "policy": "Explicit scoped destruction releases optional snapshot/upgraded owners; reference counts and Drop cancellation are runtime tested. Construction moves replace redundant clone-then-drop pairs without changing shared allocation lifetimes."
+    }
+  ]
+}

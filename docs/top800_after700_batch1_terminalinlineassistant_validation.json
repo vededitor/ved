@@ -1,0 +1,117 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 6e6cd11",
+    "launcher_version": "V 0.5.3 6e6cd11",
+    "revision": "6e6cd114a0c0e26da3b296a75299bcf7b47a3fef",
+    "upstream_modified": false,
+    "entrypoint": "v3_ownership",
+    "ownership_entrypoint": "v3_ownership",
+    "embedded_revision": "6e6cd11",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "6d12c759bff919c12046bbb57febeea734e0a20db170b77ee6efd6bac8be7cf8",
+    "ownership_executable_sha256": "6d12c759bff919c12046bbb57febeea734e0a20db170b77ee6efd6bac8be7cf8"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after700_batch1.py": "bafb5b41516ff85e1f6ae528cca9edf8c6e7357553af53151bb7fbe2ba8d0407",
+    "scripts/audit_top800_after700_batch1.py": "51270518f49599c021e798102a1442ee1c38ecc37f7156fc7a8062faa50fbcb8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/terminalinlineassistant_translation.json": "fdd6a66d393bd6906781ed10f42abea5be017ec9320db2077593bfed53f74dcb"
+  },
+  "source_audit": {
+    "rank": 739,
+    "module": "terminalinlineassistant",
+    "source_path": "crates/agent_ui/src/terminal_inline_assistant.rs",
+    "source_blob": "a3eca1d845bf34f585c1c6052fd0863e31d84d83",
+    "production_functions": 12,
+    "production_comment_tokens": 1,
+    "passed": true
+  },
+  "module": {
+    "rank": 739,
+    "module": "terminalinlineassistant",
+    "source_path": "crates/agent_ui/src/terminal_inline_assistant.rs",
+    "source_blob": "a3eca1d845bf34f585c1c6052fd0863e31d84d83",
+    "production_functions": 12,
+    "production_comment_tokens": 1,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "terminalinlineassistant/behavior_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "terminalinlineassistant/ownership_fixtures/fs_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after700_batch1/terminalinlineassistant/terminalinlineassistant_fs_move.v:7:10: error: use of moved value: `fs`; move occurs because `fs` has type `arc.Arc[terminalinlineassistant.Fs]`, which does not implement `Copy`; value moved into function `terminalinlineassistant.new_assistant`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "terminalinlineassistant/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 5
+  },
+  "fingerprints": {
+    "terminalinlineassistant/assistant.v": "680fab54a14901a304ab22715d372495c36259607e1da8d4de81ee1e2a0baad4",
+    "terminalinlineassistant/behavior_test.v": "637dd3a035a10b3988272c80b2a675b23c007b7b2ca64ee8516b4eeff5156ea3",
+    "terminalinlineassistant/ownership_fixtures/fs_move.v.txt": "e00ef9f54ad65657cc5baf3d58967d8671a249cb51dec57c1ce712c408e92b75",
+    "terminalinlineassistant/ownership_fixtures/positive.v.txt": "e160d62ec81a6893e4fe231319b35a3860dda0adc41ebd36eabe603ee295ab41"
+  }
+}

@@ -1,0 +1,18 @@
+module main
+import terminalinlineassistant
+import sync.arc
+fn retired_fs() arc.Weak[terminalinlineassistant.Fs] {
+	fs := arc.new(terminalinlineassistant.Fs{id: 1})
+	weak := fs.downgrade()
+	owner := terminalinlineassistant.new_assistant(fs, arc.new(terminalinlineassistant.PromptBuilder{}))
+	assert owner.assist_count() == 0
+	return weak
+}
+fn main() {
+	fs := arc.new(terminalinlineassistant.Fs{})
+	owner := terminalinlineassistant.new_assistant(fs.clone(), arc.new(terminalinlineassistant.PromptBuilder{}))
+	assert fs.strong_count() == 2
+	assert owner.assist_count() == 0
+	weak := retired_fs()
+	assert weak.upgrade() == none
+}

@@ -32,7 +32,7 @@ pub:
  id u64
  initialized bool
 }
-pub fn (mut handle ApplicationHandle) drop() {handle.runtime.get().shutdown(handle.id)}
+pub fn (mut handle ApplicationHandle) drop() {handle.runtime.get().shutdown(handle.id);handle.runtime.drop()}
 pub fn main_application(runtime arc.Arc[WebRuntime]) !ApplicationHandle {
  runtime.get().web_init()
  search:=runtime.get().search() or {''}

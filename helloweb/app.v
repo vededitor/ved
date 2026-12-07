@@ -61,7 +61,7 @@ pub struct TaskHandle implements Drop {
  runtime arc.Arc[TaskRuntime]
  id u64
 }
-pub fn (mut task TaskHandle) drop() {task.runtime.get().cancel(task.id)}
+pub fn (mut task TaskHandle) drop() {task.runtime.get().cancel(task.id);task.runtime.drop()}
 pub struct HelloWeb {
  runtime arc.Arc[TaskRuntime]
 mut:
