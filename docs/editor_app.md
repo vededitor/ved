@@ -133,10 +133,13 @@ untitled tab and returns to the original tab when all saves succeed. A canceled
 prompt or failed save leaves any earlier saves in place and keeps the remaining
 edits available. A failed save focuses the tab that needs attention.
 
-**Reopen Closed Tab** keeps up to 20 recently closed file tabs in the current
-window. It reads the current file from disk and restores the tab's place, caret,
-selection, and soft wrap setting. If the file is already open, the command
-focuses its existing buffer.
+The editor keeps up to 20 recently closed file tabs in the current window.
+Use **Reopen Closed Tab** to reopen the latest one, or run **Recently Closed
+Tabs** from the Command Palette to search the list by filename or path. Press
+Enter or click a result to reopen it. The editor reads the current file from
+disk and restores the tab's place, caret, selection, and soft wrap setting. If
+the file is already open, the editor focuses its existing buffer. If opening a
+result fails, the picker stays open so you can choose another tab.
 
 Find and Replace show the current query's matches and count as you type. Each
 tab remembers its Whole Word and Match Case settings. With Whole Word enabled,
@@ -592,6 +595,12 @@ Close Tabs to the Left passed the macOS AppKit and Linux arm64 X11 suites.
 Integration checks covered canceling Save As, keeping focus on a surviving tab,
 and reopening saved files. Ownership and ASan/UBSan checks passed with unmodified
 upstream **V 0.5.3 a7c50b8** at source revision `a7c50b874c41ec6bb93032c9a63619e35b6051ce`.
+
+Recently Closed Tabs passed the macOS AppKit and Linux arm64 X11 suites.
+Integration checks covered choosing an older entry, restoring the selection,
+and preserving history when an open fails. Ownership and ASan/UBSan checks
+passed with unmodified upstream **V 0.5.3 a7c50b8** at source revision
+`a7c50b874c41ec6bb93032c9a63619e35b6051ce`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

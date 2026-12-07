@@ -5,10 +5,20 @@ import editorplatform
 import fuzzymatcher
 import os
 
-fn (mut editor Editor) begin_tab_picker() {
-	mut candidates := []fuzzymatcher.StringCandidate{cap: editor.tabs.len}
-	for id in 0 .. editor.tabs.len {
-		path := &editor.tabs[id].document.path
+fn (editor &Editor) is_tab_picker() bool {
+	return editor.prompt in [.tab_picker, .closed_tab_picker]
+}
+
+fn (mut editor Editor) begin_tab_picker(kind PromptKind) {
+	recent := kind == .closed_tab_picker
+	count := if recent { editor.closed_tabs.len } else { editor.tabs.len }
+	mut candidates := []fuzzymatcher.StringCandidate{cap: count}
+	for id in 0 .. count {
+		path := if recent {
+			&editor.closed_tabs[count - 1 - id].path
+		} else {
+			&editor.tabs[id].document.path
+		}
 		label := if path.len == 0 {
 			'Untitled (tab ${id + 1})'
 		} else {
@@ -17,22 +27,32 @@ fn (mut editor Editor) begin_tab_picker() {
 		candidates << fuzzymatcher.string_candidate(id, label)
 	}
 	editor.tab_picker = FuzzyPicker{ candidates: candidates }
-	editor.begin_prompt(.tab_picker, ''.to_owned())
+	editor.begin_prompt(kind, ''.to_owned())
 	editor.reset_tab_matches()
 }
 
 fn (mut editor Editor) reset_tab_matches() {
 	query := editor.prompt_text.trim_space()
 	defer { drop_owned(query) }
-	editor.tab_picker.reset_matches(&query, editor.active_tab)
+	initial := if editor.prompt == .closed_tab_picker { 0 } else { editor.active_tab }
+	editor.tab_picker.reset_matches(&query, initial)
+	editor.status = ''
 }
 
 fn (mut editor Editor) activate_tab_match(index int) {
 	if index >= editor.tab_picker.matches.len { return }
 	target := editor.tab_picker.matches[index].id
+	if editor.prompt == .closed_tab_picker {
+		editor.reopen_closed_tab_at(editor.closed_tabs.len - 1 - target) or {
+			editor.report(err.msg())
+			return
+		}
+	} else {
+		editor.activate_tab(target)
+		editor.focus_document()
+	}
 	editor.dismiss_prompt()
-	editor.activate_tab(target)
-	editor.focus_document()
+	editor.status = ''
 	editor.needs_redraw = true
 }
 
@@ -45,7 +65,8 @@ fn (mut editor Editor) click_tab_match(x f64, y f64) {
 fn (mut editor Editor) draw_tab_picker() ! {
 	layout := editor.picker_layout(editor.tab_picker.selected, picker_row_height)
 	left := layout.left + 20
-	title := 'Switch Tab'
+	recent := editor.prompt == .closed_tab_picker
+	title := if recent { 'Recently Closed Tabs' } else { 'Switch Tab' }
 	editor.draw_picker_header(layout, &title)!
 	end := imin(editor.tab_picker.matches.len, layout.first + layout.rows)
 	for index in layout.first .. end {
@@ -58,7 +79,7 @@ fn (mut editor Editor) draw_tab_picker() ! {
 		label := &editor.tab_picker.candidates[id].text
 		name := os.file_name(*label)
 		defer { drop_owned(name) }
-		if editor.tabs[id].document.is_dirty() {
+		if !recent && editor.tabs[id].document.is_dirty() {
 			mark := '•'
 			editor.window.draw_text(&mark, left, y + 3, 13, accent)!
 		}
@@ -71,6 +92,14 @@ fn (mut editor Editor) draw_tab_picker() ! {
 		}
 	}
 	editor.window.pop_clip()!
-	hint := if end == 0 { 'No matching tabs' } else { '↑ ↓  Select     Enter  Switch     Esc  Close' }
+	hint := if editor.tab_picker.candidates.len == 0 {
+		'No recently closed tabs'
+	} else if end == 0 {
+		'No matching tabs'
+	} else if recent {
+		'↑ ↓  Select     Enter  Reopen     Esc  Close'
+	} else {
+		'↑ ↓  Select     Enter  Switch     Esc  Close'
+	}
 	editor.window.draw_text(&hint, left, layout.top + layout.height - 23, 12, muted)!
 }

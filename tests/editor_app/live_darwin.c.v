@@ -92,7 +92,18 @@ fn check_live_macos(path &string) {
 	assert C.zp_test_post_middle_click(205, 16, 0) != 0
 	pump_appkit(mut editor, .mouse_up)
 	assert editor.document().text() == initial
-	assert C.zp_test_post_key(c't', 17, 3) != 0
+	assert C.zp_test_post_key(c'p', 35, 3) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'r', 15, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'e', 14, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'c', 8, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .closed_tab_picker
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().text() == 'Reopen sample\n'
 	assert C.zp_test_post_right_click(205, 16) != 0

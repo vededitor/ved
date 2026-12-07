@@ -18,6 +18,7 @@ pub enum PromptKind {
 	tab_menu
 	command_palette
 	tab_picker
+	closed_tab_picker
 	file_picker
 	project_search
 	save_as
@@ -274,7 +275,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 				editor.click_command_match(event.x, event.y)!
 				return
 			}
-			if editor.prompt == .tab_picker && event.button == 1 {
+			if editor.is_tab_picker() && event.button == 1 {
 				editor.click_tab_match(event.x, event.y)
 				return
 			}

@@ -704,3 +704,61 @@ fn check_reopen_closed_tabs(root &string) ! {
 	assert editor.document().text() == 'third'
 	println('editor integration: reopened file tabs, tab order, restored selection and wrap, and discarded edits passed')
 }
+
+fn check_recently_closed_tab_picker(root &string) ! {
+	project := os.join_path(*root, 'recent-tabs')
+	north := os.join_path(project, 'north', 'report.txt')
+	south := os.join_path(project, 'south', 'report.txt')
+	keep := os.join_path(project, 'keep.txt')
+	os.mkdir_all(os.dir(north))!
+	os.mkdir_all(os.dir(south))!
+	os.write_file(north, 'north')!
+	os.write_file(south, 'south')!
+	os.write_file(keep, 'keep')!
+	mut editor := editorui.new_editor(editorapp.open_document(keep.clone())!, platform.headless(480, 320)!, 480, 320)!
+	control := platform.mod_control
+	editor.open_path(project.clone())!
+	open_command_palette(mut editor, 'recently closed tabs')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .closed_tab_picker
+	editor.frame()!
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .closed_tab_picker && editor.document().text() == 'keep'
+	send(mut editor, platform.key_escape, 0, '')
+
+	editor.open_path(north.clone())!
+	send(mut editor, `a`, control, '')
+	send(mut editor, `w`, control, '')
+	editor.open_path(south.clone())!
+	send(mut editor, `w`, control, '')
+	os.write_file(north, 'fresh')!
+	open_command_palette(mut editor, 'recently closed tabs')
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, 0, 0, 'north/report')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(north)
+	assert editor.document().selected_text() == 'fresh'
+
+	send(mut editor, `w`, control, '')
+	os.rm(north)!
+	open_command_palette(mut editor, 'recently closed tabs')
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .closed_tab_picker && editor.status.contains('report.txt')
+	assert editor.document().text() == 'keep'
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 82, y: 151 })!
+	assert editor.prompt == .none && editor.document().path == os.real_path(south)
+
+	os.write_file(north, 'again')!
+	editor.open_path(north.clone())!
+	send(mut editor, 0, 0, 'unsaved ')
+	editor.open_path(south.clone())!
+	open_command_palette(mut editor, 'recently closed tabs')
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'unsaved again'
+	send(mut editor, `t`, control | platform.mod_shift, '')
+	assert editor.status.contains('No closed file tabs')
+	println('editor integration: Recently Closed Tabs filters by path, restores selections, and preserves history on failed open')
+}

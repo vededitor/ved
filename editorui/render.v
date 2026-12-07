@@ -165,7 +165,7 @@ fn (mut editor Editor) draw_prompt() ! {
 		editor.draw_command_palette()!
 		return
 	}
-	if editor.prompt == .tab_picker {
+	if editor.is_tab_picker() {
 		editor.draw_tab_picker()!
 		return
 	}

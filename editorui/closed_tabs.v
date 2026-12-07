@@ -46,18 +46,35 @@ fn (mut editor Editor) remember_closed_tab(index int) {
 
 fn (mut editor Editor) reopen_closed_tab() ! {
 	if editor.closed_tabs.len == 0 { return error('No closed file tabs to reopen.') }
-	closed := editor.closed_tabs.pop()
-	defer { drop_owned(closed) }
-	if index := editor.tab_for_path(&closed.path) {
+	index := editor.closed_tabs.len - 1
+	editor.reopen_closed_tab_at(index) or {
+		editor.closed_tabs.delete(index)
+		return err
+	}
+}
+
+fn (mut editor Editor) reopen_closed_tab_at(history_index int) ! {
+	if index := editor.tab_for_path(&editor.closed_tabs[history_index].path) {
+		editor.closed_tabs.delete(history_index)
 		editor.activate_tab(index)
 		editor.focus_document()
 		return
 	}
+	tab := editor.closed_tabs[history_index].read_tab()!
+	index := imin(editor.closed_tabs[history_index].index, editor.tabs.len)
+	editor.closed_tabs.delete(history_index)
+	editor.tabs.insert(index, tab)
+	if index <= editor.active_tab { editor.active_tab++ }
+	editor.activate_tab(index)
+	editor.follow_cursor = true
+}
+
+fn (closed &ClosedFileTab) read_tab() !Tab {
 	mut document := editorapp.open_document(closed.path.clone())!
 	anchor := document.offset_at(closed.anchor.row, closed.anchor.column)
 	cursor := document.offset_at(closed.cursor.row, closed.cursor.column)
 	document.select_range(anchor, cursor)
-	tab := Tab{
+	return Tab{
 		document:          document
 		scroll_row:        closed.scroll_row
 		scroll_column:     closed.scroll_column
@@ -65,9 +82,4 @@ fn (mut editor Editor) reopen_closed_tab() ! {
 		soft_wrap:         closed.soft_wrap
 		caret_at_wrap_end: closed.caret_at_wrap_end
 	}
-	index := imin(closed.index, editor.tabs.len)
-	editor.tabs.insert(index, tab)
-	if index <= editor.active_tab { editor.active_tab++ }
-	editor.activate_tab(index)
-	editor.follow_cursor = true
 }
