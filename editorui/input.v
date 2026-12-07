@@ -115,7 +115,8 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		editorplatform.key_page_down { editor.move_vertical(editor.visible_rows(), shift)! }
 		editorplatform.key_home, editorplatform.key_end {
 			line := editor.caret_display_line()!
-			editor.set_display_caret(line, if key == editorplatform.key_home { line.start } else { line.end }, shift)
+			column := if key == editorplatform.key_home { editor.display_home_column(line) } else { line.end }
+			editor.set_display_caret(line, column, shift)
 			editor.tabs[active].preferred_x = -1
 		}
 		editorplatform.key_backspace { editor.delete_cluster(-1)! }

@@ -148,6 +148,16 @@ fn (mut editor Editor) set_display_caret(line DisplayLine, column int, extend bo
 	editor.tabs[active].caret_at_wrap_end = column == line.end && line.end < line.line_end
 }
 
+fn (editor &Editor) display_home_column(line DisplayLine) int {
+	if line.start > 0 { return line.start }
+	document := &editor.tabs[editor.active_tab].document
+	start := document.line_start(line.row)
+	indent := document.indentation_end(line.row) - start
+	if indent >= line.end { return line.start }
+	column := document.cursor - start
+	return if column == line.start || column > indent { indent } else { line.start }
+}
+
 fn (mut editor Editor) toggle_soft_wrap() {
 	active := editor.active_tab
 	editor.tabs[active].soft_wrap = !editor.tabs[active].soft_wrap

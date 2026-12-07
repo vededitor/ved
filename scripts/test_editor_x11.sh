@@ -490,7 +490,7 @@ xdotool key --clearmodifiers ctrl+Home Right Right ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Delete to End of Line'
 xdotool key --clearmodifiers Return ctrl+a ctrl+c
 wait_for_clipboard $'zu\n  above\n  alpha beta  \nsecond\nalpha beta'
-xdotool key --clearmodifiers ctrl+z ctrl+Home Down Home Right Right ctrl+shift+p
+xdotool key --clearmodifiers ctrl+z ctrl+Home Down End Home ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Delete to Beginning of Line'
 xdotool key --clearmodifiers Return ctrl+a ctrl+c
 wait_for_clipboard $'zulu  \nabove\n  alpha beta  \nsecond\nalpha beta'
@@ -566,6 +566,10 @@ xdotool key --clearmodifiers Return ctrl+a ctrl+c
 wait_for_clipboard $'zulu  \n  above\n  alpha beta  \nsecond\nalpha beta\nALPHA BETA\n\t\tconverted'
 xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
 wait_for_clipboard $'zulu  \n  above\n  alpha beta  \nsecond\nalpha beta\nALPHA BETA\n        converted'
+xdotool key --clearmodifiers ctrl+End Home shift+End ctrl+c
+wait_for_clipboard 'converted'
+xdotool key --clearmodifiers ctrl+End Home shift+Home ctrl+c
+wait_for_clipboard '        '
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

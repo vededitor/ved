@@ -30,6 +30,10 @@ fn (d &Document) line_indentation(row int) LineIndentation {
 	}
 }
 
+pub fn (d &Document) indentation_end(row int) int {
+	return d.line_indentation(row).end
+}
+
 pub fn (mut d Document) insert_newline() ! {
 	mut highlights := SyntaxHighlights{}
 	defer { drop_owned(highlights) }

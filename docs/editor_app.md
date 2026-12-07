@@ -66,6 +66,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Toggle Whole Word in a search prompt | Ctrl+Shift+W |
 | Toggle Match Case in a search prompt | Ctrl+Shift+C |
 | Move or extend a selection | Arrows, Home/End, Page Up/Down; hold Shift to extend |
+| Move between the first non-whitespace character and column zero | Home |
 | Toggle soft wrap in the active tab | Ctrl+Alt+Z |
 | Move or extend a selection by word | Ctrl+Left/Right on Linux, Option+Left/Right on macOS. Hold Shift to extend. |
 | Delete by word | Ctrl+Backspace/Delete on Linux, Option+Backspace/Delete on macOS |
@@ -208,6 +209,11 @@ the end of that line.
 To open an existing file at a position, pass `file:line` or `file:line:column`
 on the command line or enter it with Ctrl+O. An existing path matching the
 entire input takes precedence, including filenames that contain colons.
+
+Home toggles between the first non-whitespace character and column zero on an
+indented line. On whitespace-only lines and wrapped continuations, it goes to
+the start of the current display row. Shift+Home extends the selection to
+the same stops, and Ctrl+Home jumps to the start of the document.
 
 Enter copies the leading whitespace before the cursor or selection. If the
 cursor is between matching brackets with only spaces or tabs inside, Enter
@@ -812,6 +818,12 @@ positions at two font sizes and after a resize. Document tests covered mixed
 indentation, CRLF, and selection restoration. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 b952d2c** at source revision `b952d2ce31638475bd171feacd5b6650b373e8be`.
+
+Home and Shift+Home passed live macOS AppKit and Linux arm64 X11 input checks.
+The integration suites covered mixed indentation, blank lines, soft wraps,
+and document history. The macOS suite, ownership checks, and ASan/UBSan passed
+with unmodified upstream **V 0.5.3 dab15f0** at source revision
+`dab15f0c07ca55925335431014673d80680c4dd5`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

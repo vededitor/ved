@@ -40,6 +40,30 @@ fn check_editor_indentation() ! {
 	send(mut editor, platform.key_backspace, 0, ''.to_owned())
 	assert editor.document().text() == ''
 	println('editor integration: automatic indentation, bracket splitting, Tab, Shift+Tab, and grouped selection undo passed')
+
+	text := ' \t  café\n \t \nlast'
+	send(mut editor, 0, 0, text.clone())
+	revision := editor.document().revision()
+	control := platform.mod_control
+	shift := platform.mod_shift
+	send(mut editor, platform.key_home, control, '')
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, platform.key_home, shift, '')
+	assert editor.document().cursor == 4 && editor.document().selected_text() == 'café'
+	send(mut editor, platform.key_home, shift, '')
+	assert editor.document().cursor == 0 && editor.document().selected_text() == ' \t  café'
+	send(mut editor, platform.key_home, 0, '')
+	assert editor.document().cursor == 4 && !editor.document().has_selection()
+	send(mut editor, platform.key_home, 0, '')
+	assert editor.document().cursor == 0
+	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 3 })
+	send(mut editor, platform.key_home, 0, '')
+	assert editor.document().cursor == 0
+	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 3 })
+	send(mut editor, platform.key_home, 0, '')
+	assert editor.document().cursor == editor.document().line_start(1)
+	assert editor.document().text() == text && editor.document().revision() == revision
+	println('editor integration: Home and Shift+Home toggle indentation, handle blank lines, and preserve undo history')
 }
 
 fn check_tab_stops(mut window platform.Window, size f64) ! {
