@@ -1,0 +1,317 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Tolerant lexical highlighting for the native desktop editor.
+module editorapp
+
+import os
+
+pub enum SyntaxKind {
+	plain
+	keyword
+	comment
+	string_literal
+	number
+}
+
+pub struct SyntaxSpan implements Copy {
+pub:
+	start int
+	end   int
+	kind  SyntaxKind
+}
+
+enum SourceLanguage {
+	plain
+	vlang
+	rust
+	json
+}
+
+struct LineSyntaxState implements Copy {
+mut:
+	comment_depth int
+	quote         u8
+	raw_hashes    int = -1
+}
+
+// Each editor tab keeps one cache tied to its document. Scan only as far as
+// the viewport requires and reuse the results on draws without text changes.
+pub struct SyntaxHighlights {
+mut:
+	language SourceLanguage
+	revision u32
+	state    LineSyntaxState
+	lines    [][]SyntaxSpan
+}
+
+fn source_language(path &string) SourceLanguage {
+	return match os.file_ext(*path).to_lower() {
+		'.v', '.vsh' { .vlang }
+		'.rs' { .rust }
+		'.json' { .json }
+		else { .plain }
+	}
+}
+
+pub fn (mut highlights SyntaxHighlights) prepare(document &Document, end_row int) {
+	language := source_language(&document.path)
+	// The translated buffer advances this clock on edits, undo and redo.
+	revision := document.buffer.lamport_clock.value
+	if language != highlights.language || revision != highlights.revision {
+		highlights.language = language
+		highlights.revision = revision
+		highlights.state = LineSyntaxState{}
+		highlights.lines = [][]SyntaxSpan{}
+	}
+	if language == .plain { return }
+	for row in highlights.lines.len .. imin(end_row, document.line_count()) {
+		line := document.line(row)
+		highlights.lines << highlight_line(&line, language, mut highlights.state)
+	}
+}
+
+pub fn (highlights &SyntaxHighlights) line(row int) []SyntaxSpan {
+	if row < 0 || row >= highlights.lines.len { return []SyntaxSpan{} }
+	return highlights.lines[row].clone()
+}
+
+const v_keywords = [
+	'as', 'asm', 'assert', 'break', 'const', 'continue', 'defer', 'else', 'enum',
+	'false', 'fn', 'for', 'go', 'goto', 'if', 'import', 'in', 'interface', 'is',
+	'lock', 'match', 'module', 'mut', 'nil', 'none', 'or', 'pub', 'return', 'rlock',
+	'select', 'shared', 'spawn', 'static', 'struct', 'true', 'type', 'typeof',
+	'union', 'unsafe', 'volatile',
+]
+
+const rust_keywords = [
+	'as', 'async', 'await', 'break', 'const', 'continue', 'crate', 'dyn', 'else',
+	'enum', 'extern', 'false', 'fn', 'for', 'if', 'impl', 'in', 'let', 'loop',
+	'match', 'mod', 'move', 'mut', 'pub', 'ref', 'return', 'self', 'Self', 'static',
+	'struct', 'super', 'trait', 'true', 'type', 'union', 'unsafe', 'use', 'where', 'while',
+]
+
+fn is_keyword(word &string, language SourceLanguage) bool {
+	return match language {
+		.vlang { *word in v_keywords }
+		.rust { *word in rust_keywords }
+		.json { *word in ['true', 'false', 'null'] }
+		.plain { false }
+	}
+}
+
+fn syntax_byte(line &string, position int) u8 {
+	if position >= line.len { return 0 }
+	return (*line)[position]
+}
+
+fn identifier_start(ch u8) bool {
+	// Leave non-ASCII identifiers intact instead of recognizing ASCII
+	// keywords embedded in them or splitting a UTF-8 sequence.
+	return ch == `_` || ch >= 0x80 || (ch >= `a` && ch <= `z`) || (ch >= `A` && ch <= `Z`)
+}
+
+fn decimal_digit(ch u8) bool {
+	return ch >= `0` && ch <= `9`
+}
+
+fn identifier_end(line &string, start int) int {
+	mut at := start
+	for identifier_start(syntax_byte(line, at)) || decimal_digit(syntax_byte(line, at)) {
+		at++
+	}
+	return at
+}
+
+fn number_digits(line &string, start int, base int, separators bool) int {
+	mut at := start
+	for at < line.len {
+		ch := (*line)[at]
+		lower := ch | 0x20
+		if !(decimal_digit(ch) && int(ch - `0`) < base)
+			&& !(base == 16 && lower >= `a` && lower <= `f`)
+			&& !(ch == `_` && separators) {
+			break
+		}
+		at++
+	}
+	return at
+}
+
+fn number_end(line &string, start int, language SourceLanguage) int {
+	first := if syntax_byte(line, start) == `-` { start + 1 } else { start }
+	separators := language != .json
+	base := if separators && syntax_byte(line, first) == `0` {
+		match syntax_byte(line, first + 1) {
+			`b` { 2 }
+			`o` { 8 }
+			`x` { 16 }
+			else { 10 }
+		}
+	} else {
+		10
+	}
+	mut at := number_digits(line, if base == 10 { first } else { first + 2 }, base, separators)
+	if base == 10 {
+		if syntax_byte(line, at) == `.` && decimal_digit(syntax_byte(line, at + 1)) {
+			at = number_digits(line, at + 1, 10, separators)
+		}
+		if syntax_byte(line, at) in [`e`, `E`] {
+			digits := if syntax_byte(line, at + 1) in [`+`, `-`] { at + 2 } else { at + 1 }
+			if decimal_digit(syntax_byte(line, digits)) {
+				at = number_digits(line, digits, 10, separators)
+			}
+		}
+	}
+	if language == .rust && identifier_start(syntax_byte(line, at)) {
+		end := identifier_end(line, at)
+		if (*line)[at..end] in ['i8', 'i16', 'i32', 'i64', 'i128', 'isize',
+			'u8', 'u16', 'u32', 'u64', 'u128', 'usize', 'f32', 'f64'] {
+			return end
+		}
+	}
+	return at
+}
+
+fn block_comment_end(line &string, start int, mut state LineSyntaxState) int {
+	mut at := start
+	for at < line.len {
+		ch := (*line)[at]
+		next := syntax_byte(line, at + 1)
+		if ch == `*` && next == `/` {
+			state.comment_depth--
+			at += 2
+			if state.comment_depth == 0 { break }
+		} else if ch == `/` && next == `*` {
+			state.comment_depth++
+			at += 2
+		} else {
+			at++
+		}
+	}
+	return at
+}
+
+fn string_end(line &string, start int, mut state LineSyntaxState) int {
+	mut at := start
+	for at < line.len {
+		ch := (*line)[at]
+		at++
+		if state.raw_hashes < 0 && ch == `\\` && at < line.len {
+			at++
+		} else if ch == state.quote {
+			mut hashes := 0
+			for hashes < state.raw_hashes && syntax_byte(line, at + hashes) == `#` { hashes++ }
+			if state.raw_hashes < 0 || hashes == state.raw_hashes {
+				state.quote = 0
+				return at + hashes
+			}
+		}
+	}
+	return at
+}
+
+fn rust_character_end(line &string, quote int) int {
+	start := quote + 1
+	ch := syntax_byte(line, start)
+	if ch == 0 || ch == `'` { return quote }
+	mut at := start + 1
+	if ch == `\\` {
+		escape := syntax_byte(line, at)
+		at++
+		if escape == `x` {
+			at += 2
+		} else if escape == `u` && syntax_byte(line, at) == `{` {
+			at++
+			for at < line.len && syntax_byte(line, at) !in [`}`, `'`] { at++ }
+			if syntax_byte(line, at) == `}` { at++ }
+		}
+	} else {
+		for syntax_byte(line, at) & 0xc0 == 0x80 { at++ }
+	}
+	if syntax_byte(line, at) == `'` { return at + 1 }
+	return quote
+}
+
+fn string_start(line &string, start int, language SourceLanguage, mut state LineSyntaxState) int {
+	ch := syntax_byte(line, start)
+	next := syntax_byte(line, start + 1)
+	state.raw_hashes = -1
+	if language == .rust {
+		prefix := if ch in [`b`, `c`] { start + 1 } else { start }
+		if syntax_byte(line, prefix) == `r` {
+			mut at := prefix + 1
+			for syntax_byte(line, at) == `#` { at++ }
+			if syntax_byte(line, at) == `"` {
+				state.quote = `"`
+				state.raw_hashes = at - prefix - 1
+				return at + 1
+			}
+		} else if syntax_byte(line, prefix) == `"` {
+			state.quote = `"`
+			return prefix + 1
+		}
+		return start
+	}
+	if language == .vlang && ch in [`r`, `c`] && next in [`"`, `'`] {
+		state.quote = next
+		if ch == `r` { state.raw_hashes = 0 }
+		return start + 2
+	}
+	if ch == `"` || (language == .vlang && ch in [`'`, `\``]) {
+		state.quote = ch
+		return start + 1
+	}
+	return start
+}
+
+fn highlight_line(line &string, language SourceLanguage, mut state LineSyntaxState) []SyntaxSpan {
+	mut spans := []SyntaxSpan{}
+	mut at := 0
+	for at < line.len {
+		start := at
+		ch := (*line)[start]
+		next := syntax_byte(line, start + 1)
+		mut kind := SyntaxKind.plain
+		if state.comment_depth > 0 {
+			at = block_comment_end(line, start, mut state)
+			kind = .comment
+		} else if state.quote != 0 {
+			at = string_end(line, start, mut state)
+			kind = .string_literal
+		} else if language != .json && ch == `/` && next == `/` {
+			at = line.len
+			kind = .comment
+		} else if language != .json && ch == `/` && next == `*` {
+			state.comment_depth = 1
+			at = block_comment_end(line, start + 2, mut state)
+			kind = .comment
+		} else if language == .rust && (ch == `'` || (ch == `b` && next == `'`)) {
+			quote := if ch == `b` { start + 1 } else { start }
+			at = rust_character_end(line, quote)
+			if at > quote {
+				kind = .string_literal
+			} else {
+				at = identifier_end(line, quote + 1)
+			}
+		} else {
+			content := string_start(line, start, language, mut state)
+			if content > start {
+				at = string_end(line, content, mut state)
+				kind = .string_literal
+			} else if language == .rust && ch == `r` && next == `#` {
+				at = identifier_end(line, start + 2)
+			} else if identifier_start(ch) {
+				at = identifier_end(line, start)
+				word := (*line)[start..at]
+				if is_keyword(&word, language) { kind = .keyword }
+			} else if decimal_digit(ch) || (language == .json && ch == `-` && decimal_digit(next)) {
+				at = number_end(line, start, language)
+				kind = .number
+			} else {
+				at++
+			}
+		}
+		if kind != .plain { spans << SyntaxSpan{ start: start, end: at, kind: kind } }
+	}
+	if language == .json { state.quote = 0 }
+	return spans
+}

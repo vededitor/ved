@@ -18,6 +18,7 @@
 #include <time.h>
 #include <unistd.h>
 #include "native_event.h"
+#include "native_text.h"
 #include "x11_abi.h"
 #include "pango_abi.h"
 
@@ -90,6 +91,11 @@ typedef struct zp_host {
  void (*pango_font_description_free)(void*);
  void (*pango_layout_set_font_description)(void*,const void*);
  void (*pango_layout_set_text)(void*,const char*,int);
+ void (*pango_layout_set_attributes)(void*,void*);
+ void *(*pango_attr_list_new)(void);
+ void (*pango_attr_list_insert)(void*,PangoAttribute*);
+ void (*pango_attr_list_unref)(void*);
+ PangoAttribute *(*pango_attr_foreground_new)(uint16_t,uint16_t,uint16_t);
  void (*pango_layout_set_single_paragraph_mode)(void*,int);
  void (*pango_layout_get_pixel_size)(void*,int*,int*);
  int (*pango_layout_get_baseline)(void*);
@@ -203,6 +209,8 @@ static void *zp_open(const char*title,int width,int height,int headless) {
  ZP_BIND(lpc,pango_cairo_create_layout);ZP_BIND(lpc,pango_cairo_show_layout);ZP_BIND(lpc,pango_cairo_update_layout);
  ZP_BIND(lp,pango_font_description_from_string);ZP_BIND(lp,pango_font_description_set_absolute_size);ZP_BIND(lp,pango_font_description_free);
  ZP_BIND(lp,pango_layout_set_font_description);ZP_BIND(lp,pango_layout_set_text);ZP_BIND(lp,pango_layout_set_single_paragraph_mode);
+ ZP_BIND(lp,pango_layout_set_attributes);ZP_BIND(lp,pango_attr_list_new);ZP_BIND(lp,pango_attr_list_insert);
+ ZP_BIND(lp,pango_attr_list_unref);ZP_BIND(lp,pango_attr_foreground_new);
  ZP_BIND(lp,pango_layout_get_pixel_size);ZP_BIND(lp,pango_layout_get_baseline);ZP_BIND(lp,pango_layout_xy_to_index);ZP_BIND(lp,pango_layout_get_cursor_pos);
  ZP_BIND(lp,pango_layout_get_log_attrs_readonly);ZP_BIND(lp,g_utf8_validate);ZP_BIND(lg,g_object_unref);
  if(headless){h->surface=h->cairo_image_surface_create(0,width,height);}else{
@@ -299,10 +307,33 @@ static int zp_layout(zp_host*h,const char*text,int len,double size) {
  h->pango_layout_set_text(h->layout,text,len);
  h->pango_cairo_update_layout(h->cr,h->layout);return zp_ok(h);
 }
-static int zp_draw_text(void *ptr,const char*text,int len,double x,double y,double size,double r,double g,double b,double a) {
+static int zp_draw_colored_text(void *ptr,const char*text,int len,double x,double y,double size,double r,double g,double b,double a,
+                                const zp_text_color *colors,int count) {
  zp_host*h=(zp_host*)ptr;
  if(!zp_layout(h,text,len,size))return 0;
- h->cairo_set_source_rgba(h->cr,r,g,b,a);h->cairo_move_to(h->cr,x,y);h->pango_cairo_show_layout(h->cr,h->layout);return zp_ok(h);
+ if(count>0){
+  void *attributes=h->pango_attr_list_new();
+  if(!attributes)return zp_fail(h,"Cannot allocate Pango text attributes");
+  for(int i=0;i<count;i++){
+   uint32_t rgb=colors[i].rgb;
+   PangoAttribute *attribute=h->pango_attr_foreground_new(
+       ((rgb>>16)&255)*257,((rgb>>8)&255)*257,(rgb&255)*257);
+   if(!attribute){h->pango_attr_list_unref(attributes);return zp_fail(h,"Cannot allocate Pango text color");}
+   attribute->start_index=colors[i].start;
+   attribute->end_index=colors[i].end;
+   h->pango_attr_list_insert(attributes,attribute);
+  }
+  h->pango_layout_set_attributes(h->layout,attributes);
+  h->pango_attr_list_unref(attributes);
+ }
+ h->cairo_set_source_rgba(h->cr,r,g,b,a);
+ h->cairo_move_to(h->cr,x,y);
+ h->pango_cairo_show_layout(h->cr,h->layout);
+ if(count>0)h->pango_layout_set_attributes(h->layout,NULL);
+ return zp_ok(h);
+}
+static int zp_draw_text(void *ptr,const char*text,int len,double x,double y,double size,double r,double g,double b,double a) {
+ return zp_draw_colored_text(ptr,text,len,x,y,size,r,g,b,a,NULL,0);
 }
 static int zp_measure(void *ptr,const char*text,int len,double size,double*w,double*ht,double*ascent) {
  zp_host*h=(zp_host*)ptr;

@@ -54,10 +54,58 @@ fn main() {
 	assert window.ink_pixels() or { panic(err) } == 0
 	window.draw_text(&text, 0, 0, 16, foreground) or { panic(err) }
 	assert window.ink_pixels() or { panic(err) } > 0
+	check_colored_text(mut window, background, foreground)
 	window.drop()
 	window.begin_frame(background) or { assert err.msg().contains('released') }
 	if '--x11' in os.args { check_live_clipboard() }
-	println('editorplatform: native raster, Unicode metrics, byte hit testing, grapheme boundaries, clipping and resize passed')
+	println('editorplatform: native raster, text coloring, Unicode metrics, byte hit testing, grapheme boundaries, clipping and resize passed')
+}
+
+fn check_colored_text(mut window platform.Window, background platform.Color, foreground platform.Color) {
+	text := '\taé🙂bc'
+	colors := [
+		platform.TextColor{ start: 2, end: 4, rgb: 0xf08080 },
+		platform.TextColor{ start: 8, end: 9, rgb: 0x80f080 },
+	]
+	window.begin_frame(background) or { panic(err) }
+	window.draw_text(&text, 0, 0, 16, foreground) or { panic(err) }
+	plain := window.pixel_checksum() or { panic(err) }
+	ink := window.ink_pixels() or { panic(err) }
+	window.begin_frame(background) or { panic(err) }
+	window.draw_colored_text(&text, 0, 0, 16, foreground, &colors) or { panic(err) }
+	assert window.pixel_checksum() or { panic(err) } != plain
+	// Antialiasing can round a few boundary pixels back to the background
+	// at one foreground color and keep them visible at another.
+	colored_ink := window.ink_pixels() or { panic(err) }
+	assert colored_ink >= ink * 9 / 10 && colored_ink <= ink * 11 / 10
+	window.begin_frame(background) or { panic(err) }
+	window.draw_text(&text, 0, 0, 16, foreground) or { panic(err) }
+	assert window.pixel_checksum() or { panic(err) } == plain
+
+	// The unstyled glyph after the color ranges must keep its original color.
+	start := window.caret_x(&text, 16, 9) or { panic(err) }
+	end := window.caret_x(&text, 16, 10) or { panic(err) }
+	suffix := start + (end - start) / 4
+	clip := platform.Rect{ x: suffix, width: 24, height: 40 }
+	window.begin_frame(background) or { panic(err) }
+	window.push_clip(clip) or { panic(err) }
+	window.draw_text(&text, 0, 0, 16, foreground) or { panic(err) }
+	window.pop_clip() or { panic(err) }
+	suffix_plain := window.pixel_checksum() or { panic(err) }
+	assert window.ink_pixels() or { panic(err) } > 0
+	window.begin_frame(background) or { panic(err) }
+	window.push_clip(clip) or { panic(err) }
+	window.draw_colored_text(&text, 0, 0, 16, foreground, &colors) or { panic(err) }
+	window.pop_clip() or { panic(err) }
+	assert window.pixel_checksum() or { panic(err) } == suffix_plain
+
+	invalid := [platform.TextColor{ start: 3, end: 4, rgb: 0xffffff }]
+	mut rejected := false
+	window.draw_colored_text(&text, 0, 0, 16, foreground, &invalid) or {
+		assert err.msg().contains('splits UTF-8')
+		rejected = true
+	}
+	assert rejected
 }
 
 // These are real selection transfers between distinct native X11 windows. A

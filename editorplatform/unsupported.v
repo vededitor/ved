@@ -27,6 +27,9 @@ $if !linux && !macos {
 	pub fn (mut _ Window) draw_text(_ &string, _ f64, _ f64, _ f64, _ Color) ! {
 		return error('missing native editor platform adapter: draw_text')
 	}
+	pub fn (mut _ Window) draw_colored_text(_ &string, _ f64, _ f64, _ f64, _ Color, _ &[]TextColor) ! {
+		return error('missing native editor platform adapter: draw_colored_text')
+	}
 	pub fn (mut _ Window) measure_text(_ &string, _ f64) !Metrics {
 		return error('missing native editor platform adapter: measure_text')
 	}

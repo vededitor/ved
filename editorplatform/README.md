@@ -13,6 +13,10 @@ Quartz draws the same frame at the window's backing scale or into an offscreen
 PNG. AppKit supplies committed text through the input context. Display and
 positioning of marked IME text are limited.
 
+Foreground overrides use Core Text attributes on the shaped line. The host
+converts each UTF-8 span to a UTF-16 range before applying its color.
+[Core Text attribute documentation](https://developer.apple.com/documentation/coretext/string-attribute-name-constants)
+
 ## Linux native dependencies
 
 The Linux host loads these runtime libraries through `dlopen`:
@@ -71,6 +75,10 @@ Pango's hit-test trailing count is converted from Unicode characters to bytes.
 Logical cursor attributes keep combining sequences and ZWJ emoji intact during
 grapheme movement. The controller remains responsible for document versions,
 selection state, viewport scrolling and command semantics.
+
+Foreground overrides use Pango attributes with UTF-8 byte ranges. The layout
+is cleared of overrides after drawing so other editor text uses its own color.
+[Pango attribute documentation](https://docs.gtk.org/Pango/struct.Attribute.html)
 
 The window delivers key events and owned UTF-8 commits, mouse events, scroll,
 focus, expose, resize and WM close requests. XIM uses native filtering and

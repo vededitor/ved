@@ -27,6 +27,7 @@ enum PendingAction {
 struct Tab implements Owned {
 mut:
 	document     editorapp.Document
+	highlights   editorapp.SyntaxHighlights
 	search_query string
 	replacement  string
 	scroll_row   int

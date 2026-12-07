@@ -2,6 +2,7 @@
 #ifndef ZP_NATIVE_MACOS_H
 #define ZP_NATIVE_MACOS_H
 #include "native_event.h"
+#include "native_text.h"
 
 void *zp_open(const char *title, int width, int height, int headless);
 const char *zp_error(void *handle);
@@ -14,6 +15,9 @@ int zp_fill_rect(void *handle, double x, double y, double w, double h,
                  double r, double g, double b, double a);
 int zp_draw_text(void *handle, const char *text, int len, double x, double y,
                  double size, double r, double g, double b, double a);
+int zp_draw_colored_text(void *handle, const char *text, int len, double x, double y,
+                        double size, double r, double g, double b, double a,
+                        const zp_text_color *colors, int count);
 int zp_measure(void *handle, const char *text, int len, double size,
                double *width, double *height, double *ascent);
 int zp_hit_test(void *handle, const char *text, int len, double size, double x);

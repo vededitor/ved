@@ -16,7 +16,8 @@ X11 or XWayland, Cairo, Pango, and fonts.
 
 It supports Unicode typing and grapheme movement, mouse/keyboard selection,
 scrolling, copy/cut/paste, undo/redo, document tabs, open/new/save/Save As,
-unsaved-change prompts, and literal Find/Replace. Runtime libraries, keyboard
+unsaved-change prompts, literal Find/Replace, and lexical highlighting for V,
+Rust, and JSON. Runtime libraries, keyboard
 shortcuts, ownership boundaries, tests and remaining platform limitations are
 documented in [the desktop editor guide](docs/editor_app.md).
 

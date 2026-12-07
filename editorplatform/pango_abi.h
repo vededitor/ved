@@ -96,5 +96,12 @@ struct _PangoLogAttr
 };
 typedef struct _PangoLogAttr PangoLogAttr;
 typedef struct { int x, y, width, height; } PangoRectangle;
+
+/* Public PangoAttribute prefix, with half-open byte offsets. */
+typedef struct {
+  const void *klass;
+  unsigned int start_index;
+  unsigned int end_index;
+} PangoAttribute;
 #endif
 

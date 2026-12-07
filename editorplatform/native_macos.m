@@ -439,7 +439,18 @@ static NSString *decode(const char *text, int len) {
     return decoded;
 }
 
-static CTLineRef layout(NSString *text, double size) {
+// Byte ranges arrive checked and ordered. Walk their UTF-8 boundaries once to
+// find the UTF-16 indices required by the attributed string.
+static NSUInteger advance_utf16(const char *text, int *offset, NSUInteger index, int end) {
+    while (*offset < end) {
+        unsigned char byte = text[(*offset)++];
+        if ((byte & 0xc0) != 0x80) index += byte >= 0xf0 ? 2 : 1;
+    }
+    return index;
+}
+
+static CTLineRef colored_layout(NSString *text, double size, const char *utf8,
+                                const zp_text_color *colors, int count, CGColorRef base_color) {
     if (!text) return NULL;
     if (!isfinite(size) || size <= 0 || size > 512) {
         fail("Invalid font size");
@@ -449,22 +460,61 @@ static CTLineRef layout(NSString *text, double size) {
     NSMutableParagraphStyle *paragraph = [NSMutableParagraphStyle new];
     paragraph.tabStops = @[];
     paragraph.defaultTabInterval = [@" " sizeWithAttributes:@{NSFontAttributeName: font}].width * 4;
-    NSAttributedString *attributed = [[NSAttributedString alloc] initWithString:text attributes:@{
+    // A colored glyph run can change the CGContext fill before the next run.
+    // Set an explicit base foreground whenever the line has color overrides.
+    NSString *foreground_key = (__bridge NSString *)(base_color ?
+        kCTForegroundColorAttributeName : kCTForegroundColorFromContextAttributeName);
+    id foreground_value = base_color ? (__bridge id)base_color : @YES;
+    NSMutableAttributedString *attributed = [[NSMutableAttributedString alloc] initWithString:text attributes:@{
         NSFontAttributeName: font,
         NSParagraphStyleAttributeName: paragraph,
-        (__bridge NSString *)kCTForegroundColorFromContextAttributeName: @YES
+        foreground_key: foreground_value
     }];
+    int offset = 0;
+    NSUInteger index = 0;
+    for (int i = 0; i < count; i++) {
+        NSUInteger begin = advance_utf16(utf8, &offset, index, colors[i].start);
+        index = advance_utf16(utf8, &offset, begin, colors[i].end);
+        NSRange range = NSMakeRange(begin, index - begin);
+        uint32_t rgb = colors[i].rgb;
+        CGFloat components[] = {
+            ((rgb >> 16) & 255) / 255.0, ((rgb >> 8) & 255) / 255.0, (rgb & 255) / 255.0, 1
+        };
+        CGColorRef foreground = CGColorCreate(CGColorGetColorSpace(base_color), components);
+        if (!foreground) {
+            fail("Cannot allocate Core Text foreground color");
+            return NULL;
+        }
+        [attributed addAttribute:(__bridge NSString *)kCTForegroundColorAttributeName
+                           value:(__bridge id)foreground range:range];
+        CGColorRelease(foreground);
+    }
     CTLineRef line = CTLineCreateWithAttributedString((__bridge CFAttributedStringRef)attributed);
     if (!line) fail("Cannot shape text with Core Text");
     return line;
 }
 
-int zp_draw_text(void *handle, const char *text, int len, double x, double y,
-                 double size, double r, double g, double b, double a) {
+static CTLineRef layout(NSString *text, double size) {
+    return colored_layout(text, size, NULL, NULL, 0, NULL);
+}
+
+int zp_draw_colored_text(void *handle, const char *text, int len, double x, double y,
+                        double size, double r, double g, double b, double a,
+                        const zp_text_color *colors, int count) {
     ZPHost *host = host_for(handle);
     if (!host) return 0;
     @autoreleasepool {
-        CTLineRef line = layout(decode(text, len), size);
+        CGColorRef base_color = NULL;
+        if (count > 0) {
+            CGColorSpaceRef rgb = CGColorSpaceCreateDeviceRGB();
+            if (!rgb) return fail("Cannot create Core Text color space");
+            CGFloat components[] = {r, g, b, a};
+            base_color = CGColorCreate(rgb, components);
+            CGColorSpaceRelease(rgb);
+            if (!base_color) return fail("Cannot allocate Core Text foreground color");
+        }
+        CTLineRef line = colored_layout(decode(text, len), size, text, colors, count, base_color);
+        if (base_color) CGColorRelease(base_color);
         if (!line) return 0;
         CGFloat ascent;
         CTLineGetTypographicBounds(line, &ascent, NULL, NULL);
@@ -474,6 +524,11 @@ int zp_draw_text(void *handle, const char *text, int len, double x, double y,
         CFRelease(line);
         return 1;
     }
+}
+
+int zp_draw_text(void *handle, const char *text, int len, double x, double y,
+                 double size, double r, double g, double b, double a) {
+    return zp_draw_colored_text(handle, text, len, x, y, size, r, g, b, a, NULL, 0);
 }
 
 int zp_measure(void *handle, const char *text, int len, double size,

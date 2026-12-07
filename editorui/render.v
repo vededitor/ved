@@ -31,6 +31,7 @@ pub fn (mut editor Editor) frame() ! {
 	}
 	selected := editor.tabs[active].document.selection_range()
 	last_row := imin(editor.tabs[active].document.line_count(), editor.tabs[active].scroll_row + editor.visible_rows() + 1)
+	editor.tabs[active].highlights.prepare(&editor.tabs[active].document, last_row)
 	for row in editor.tabs[active].scroll_row .. last_row {
 		y := 48 + f64(row - editor.tabs[active].scroll_row) * editor.line_height
 		text := editor.tabs[active].document.line(row)
@@ -44,7 +45,9 @@ pub fn (mut editor Editor) frame() ! {
 		if selected.end > start && selected.start <= end && selected.end > selected.start {
 			editor.draw_range(&text, imax(start, selected.start) - start, imin(end, selected.end) - start, y, selection, selected.end > end)!
 		}
-		editor.window.draw_text(&text, 64 - editor.tabs[active].scroll_x, y, editor.font_size, foreground)!
+		spans := editor.tabs[active].highlights.line(row)
+		colors := spans.map(editorplatform.TextColor{ start: it.start, end: it.end, rgb: syntax_color(it.kind) })
+		editor.window.draw_colored_text(&text, 64 - editor.tabs[active].scroll_x, y, editor.font_size, foreground, &colors)!
 	}
 	cursor := editor.tabs[active].document.position(editor.tabs[active].document.cursor)
 	if editor.focused && editor.caret_visible && editor.prompt == .none
@@ -81,6 +84,16 @@ pub fn (mut editor Editor) frame() ! {
 	if editor.prompt != .none { editor.draw_prompt()! }
 	editor.window.present()!
 	editor.needs_redraw = false
+}
+
+fn syntax_color(kind editorapp.SyntaxKind) u32 {
+	return match kind {
+		.keyword { u32(0xc7a5fa) }
+		.comment { u32(0x8297a9) }
+		.string_literal { u32(0xa9cc93) }
+		.number { u32(0xe6b37b) }
+		.plain { u32(0xe0e6ef) }
+	}
 }
 
 fn (mut editor Editor) draw_range(text &string, start int, end int, y f64, color editorplatform.Color, newline bool) ! {

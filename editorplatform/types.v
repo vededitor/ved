@@ -10,6 +10,14 @@ pub:
 	a f64 = 1.0
 }
 
+// A half-open UTF-8 byte range with an opaque 0xRRGGBB foreground color.
+pub struct TextColor implements Copy {
+pub:
+	start int
+	end   int
+	rgb   u32
+}
+
 pub struct Rect implements Copy {
 pub:
 	x      f64

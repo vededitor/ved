@@ -71,6 +71,10 @@ for combining sequences and ZWJ emoji. Byte offsets refer to the UTF-8 buffer.
 Vertical movement and mouse hit testing use the same shaped text geometry as
 drawing.
 
+Files ending in `.v`, `.vsh`, `.rs`, or `.json` get lexical highlighting for
+keywords, strings, numbers, and comments where the language allows them.
+Highlighting follows edits, undo and redo, and changes to the file extension.
+
 The renderer paints tabs with unsaved-change indicators, text, selection and
 search highlights, a caret, line numbers, and a status bar. The viewport scrolls
 vertically and horizontally and follows the caret after editing or navigation.
@@ -172,6 +176,13 @@ Use `--render` to generate a PNG headlessly.
 ./build/zed-editor --render build/editor.png path/to/file.txt
 ```
 
+Lexical highlighting passed document and native drawing tests with
+**V 0.5.3 6b08848** at source revision
+`6b088481bfd14c758579cd22f794e445ab6c52b3`. The macOS tests included a live
+AppKit window and ASan/UBSan. The managed macOS compiler exported
+ownership-checked Linux arm64 C, which Clang compiled and linked on Ubuntu.
+The Linux binaries passed the editor and rendering checks under Xvfb.
+
 The tabbed editor passed the macOS AppKit smoke test, ownership checks, and
 ASan/UBSan with **V 0.5.3 557864d** at source revision
 `557864dd700d17d6eb71d96e0fd6a743629ec48c`. The same compiler generated
@@ -208,10 +219,10 @@ and UTF-8 clipboard transfers including INCR and timeout recovery passed.
 
 ## Scope
 
-This target supplies local editing with document tabs on macOS and Linux
-X11/XWayland. Project trees, split panes, syntax highlighting, language
-servers, terminals, Git UI, extensions, and collaboration are outside this
-target. Remaining desktop work includes native Wayland and Windows hosts,
+This target supplies local editing with document tabs and lexical highlighting
+on macOS and Linux X11/XWayland. Remaining desktop work includes project trees,
+split panes, a Tree-sitter host, language servers, terminals, Git UI,
+extensions, collaboration, native Wayland and Windows hosts,
 complex bidirectional selection geometry, soft wrapping, OS-native file dialogs,
 and full IME composition display and positioning. Linux clipboard persistence
 after process exit depends on a clipboard manager.

@@ -246,3 +246,69 @@ fn test_symlink_open_preserves_link_and_save_as_rejects_link_replacement() {
 	assert os.is_link(link)
 	assert document.is_dirty()
 }
+
+fn syntax_spellings(document &Document, highlights &SyntaxHighlights, row int) []string {
+	text := document.line(row)
+	mut words := []string{}
+	for span in highlights.line(row) {
+		words << text[span.start..span.end]
+	}
+	return words
+}
+
+fn test_v_syntax_survives_viewport_changes_and_undo() {
+	mut document := new_document("fn café() {\n\t/* outer\n\t   /* nested */\n\t*/ mut value := 0x2a\n\ts := r'path\\file' // comment\n}") or { panic(err) }
+	document.path = 'example.v'
+	mut highlights := SyntaxHighlights{}
+	highlights.prepare(&document, 2)
+	assert highlights.line(0) == [SyntaxSpan{ start: 0, end: 2, kind: .keyword }]
+	assert highlights.line(2).len == 0
+	highlights.prepare(&document, document.line_count())
+	assert syntax_spellings(&document, &highlights, 2) == ['\t   /* nested */']
+	assert syntax_spellings(&document, &highlights, 3) == ['\t*/', 'mut', '0x2a']
+	assert syntax_spellings(&document, &highlights, 4) == ["r'path\\file'", '// comment']
+
+	opener := document.line_start(1) + 1
+	document.replace_range(opener, opener + 2, '//') or { panic(err) }
+	highlights.prepare(&document, document.line_count())
+	assert syntax_spellings(&document, &highlights, 2) == ['/* nested */']
+	assert document.undo()
+	highlights.prepare(&document, document.line_count())
+	assert syntax_spellings(&document, &highlights, 2) == ['\t   /* nested */']
+	assert document.redo()
+	highlights.prepare(&document, document.line_count())
+	assert syntax_spellings(&document, &highlights, 2) == ['/* nested */']
+
+	document.path = 'example.txt'
+	highlights.prepare(&document, document.line_count())
+	assert highlights.line(0).len == 0
+	assert highlights.line(3).len == 0
+}
+
+fn test_rust_syntax_distinguishes_lifetimes_and_raw_strings() {
+	text := [
+		"let value: &'static str = r##\"// café",
+		'/* still a string */"##; let n = 0..2;',
+		"let r#match = b'x'; let size = 12usize;",
+	].join('\n')
+	mut document := new_document(text) or { panic(err) }
+	document.path = 'example.rs'
+	mut highlights := SyntaxHighlights{}
+	highlights.prepare(&document, document.line_count())
+	assert syntax_spellings(&document, &highlights, 0) == ['let', 'r##"// café']
+	assert syntax_spellings(&document, &highlights, 1) == ['/* still a string */"##', 'let', '0', '2']
+	assert syntax_spellings(&document, &highlights, 2) == ['let', "b'x'", 'let', '12usize']
+	assert highlights.line(1)[0].kind == .string_literal
+}
+
+fn test_json_syntax_handles_utf8_and_incomplete_strings() {
+	mut document := new_document('{"café": -1.25e-2, "enabled": true, "unfinished\n"next": null, "escaped": "a\\\"b"}') or {
+		panic(err)
+	}
+	document.path = 'example.json'
+	mut highlights := SyntaxHighlights{}
+	highlights.prepare(&document, document.line_count())
+	assert syntax_spellings(&document, &highlights, 0) == ['"café"', '-1.25e-2', '"enabled"', 'true', '"unfinished']
+	assert syntax_spellings(&document, &highlights, 1) == ['"next"', 'null', '"escaped"', '"a\\\"b"']
+	assert highlights.line(0)[1].kind == .number
+}

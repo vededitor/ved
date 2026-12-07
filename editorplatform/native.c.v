@@ -28,6 +28,7 @@ $if linux || macos {
 	fn C.zp_begin_frame(voidptr, f64, f64, f64, f64) int
 	fn C.zp_fill_rect(voidptr, f64, f64, f64, f64, f64, f64, f64, f64) int
 	fn C.zp_draw_text(voidptr, &char, int, f64, f64, f64, f64, f64, f64, f64) int
+	fn C.zp_draw_colored_text(voidptr, &char, int, f64, f64, f64, f64, f64, f64, f64, &C.zp_text_color, int) int
 	fn C.zp_measure(voidptr, &char, int, f64, &f64, &f64, &f64) int
 	fn C.zp_hit_test(voidptr, &char, int, f64, f64) int
 	fn C.zp_caret_x(voidptr, &char, int, f64, int) f64
@@ -41,6 +42,12 @@ $if linux || macos {
 	fn C.zp_write_png(voidptr, &char) int
 	fn C.zp_ink_pixels(voidptr) u64
 	fn C.zp_pixel_checksum(voidptr) u64
+
+	struct C.zp_text_color {
+		start int
+		end   int
+		rgb   u32
+	}
 
 	fn native_error(handle voidptr) string { return unsafe { C.zp_error(handle).vstring().clone() } }
 
@@ -147,6 +154,33 @@ $if linux || macos {
 
 	pub fn (mut window Window) draw_text(text &string, x f64, y f64, font_size f64, color Color) ! {
 		if C.zp_draw_text(window.handle, text.str, text.len, x, y, font_size, color.r, color.g, color.b, color.a) == 0 {
+			return error(native_error(window.handle))
+		}
+	}
+
+	// Draw one shaped line with foreground overrides in ordered, disjoint ranges.
+	pub fn (mut window Window) draw_colored_text(text &string, x f64, y f64, font_size f64, color Color, ranges &[]TextColor) ! {
+		if ranges.len == 0 {
+			window.draw_text(text, x, y, font_size, color)!
+			return
+		}
+		mut native := []C.zp_text_color{cap: ranges.len}
+		mut previous_end := 0
+		for range in *ranges {
+			if range.start < previous_end || range.end <= range.start || range.end > text.len {
+				return error('Text colors require ordered, nonoverlapping ranges within the line')
+			}
+			if (*text)[range.start] & 0xc0 == 0x80
+				|| (range.end < text.len && (*text)[range.end] & 0xc0 == 0x80) {
+				return error('Text color range splits UTF-8')
+			}
+			native << C.zp_text_color{ start: range.start, end: range.end, rgb: range.rgb }
+			previous_end = range.end
+		}
+		// Both native renderers consume these ranges before returning.
+		colors := unsafe { &native[0] }
+		if C.zp_draw_colored_text(window.handle, text.str, text.len, x, y, font_size, color.r, color.g, color.b, color.a,
+			colors, native.len) == 0 {
 			return error(native_error(window.handle))
 		}
 	}
