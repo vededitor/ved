@@ -313,15 +313,18 @@ pub fn (platform &IosPlatform) on_power_mode_change(callback Callback) {
 fn (platform &IosPlatform) replace_process_observer(observer Resource, thermal bool) {
 	state := platform.inner.get()
 	mut old := NativeObjects{}
-	lock state.data {
+	state.data.acquire()
+	{
+		defer { state.data.release() }
+		mut data := unsafe { &state.data.value }
 		if thermal {
-			for state.data.thermal_observer.len > 0 {
-				old.values << state.data.thermal_observer.pop()
+			for data.thermal_observer.len > 0 {
+				old.values << data.thermal_observer.pop()
 			}
-			state.data.thermal_observer << observer
+			data.thermal_observer << observer
 		} else {
-			for state.data.power_observer.len > 0 { old.values << state.data.power_observer.pop() }
-			state.data.power_observer << observer
+			for data.power_observer.len > 0 { old.values << data.power_observer.pop() }
+			data.power_observer << observer
 		}
 	}
 	old.drop()

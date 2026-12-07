@@ -793,6 +793,26 @@
   "native_ownership_boundary": {
     "custom_payload": "unsafe resource() requires retained data to be owned, without borrowed local references",
     "static_functions": "private function fields; static_release(), callback_dispatch(), and native_api() require named/noncapturing functions",
-    "compiler_limitation": "compiler_limitations/interface_lifetime.v.txt is a compile-only accepted raw-interface probe; safe API requires explicit unsafe construction"
+    "compiler_limitation": "compiler_limitations/interface_lifetime.v.txt is a compile-only accepted raw-interface probe; safe API requires explicit unsafe construction",
+    "state_storage": "Private inline StateCell owns protected values and a unique mutex allocation; mutable references are created only inside the held lock and never escape or enter native callbacks. Final Arc release destroys protected values, destroys the mutex, and frees its aligned allocation."
+  },
+  "cleanup_evidence": {
+    "behavior_groups": 12,
+    "focused_heap_scopes": 3,
+    "scope_contract": "Every measured scope allocates and returns to zero live tracked allocations; native mutex allocation destruction is additionally inspected in generated C.",
+    "coverage": [
+      "platform shutdown, observer and callback release",
+      "channel completion, cancellation, and rejected owned sends",
+      "display queue final release",
+      "two concurrent producers retain all 1000 display notifications"
+    ],
+    "source_repairs": [
+      "inline state owners replace separately allocated shared wrappers",
+      "scoped callback buffers release their storage after transferred callbacks",
+      "constructor owners retain clones and release temporary owner headers",
+      "three-observer arrays reserve the known complete capacity",
+      "rejected sends and unhandled events release their owned payloads"
+    ],
+    "helper": "scripts/validate_after700_batch2_cleanup.py"
   }
 }

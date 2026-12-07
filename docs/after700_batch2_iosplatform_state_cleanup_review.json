@@ -1,0 +1,68 @@
+{
+  "status": "passed",
+  "module": "iosplatform",
+  "compiler_revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+  "compiler_executable_sha256": "c680d20c86b198b3fc2129b5fe3d94d3a1423c217e363db09878e853928deffe",
+  "compiler_unmodified": true,
+  "source_fingerprints": {
+    "iosplatform/behavior_test.v": "867e9176fc897abb198c826961b8f9a3e963152829f0abaecac9f1b61c40d31c",
+    "iosplatform/cleanup_test.v": "e2da2d1bcf082ccf0f820a3932ac1eaa779841c6657261a353b7519cd03e2507",
+    "iosplatform/compiler_limitations/interface_lifetime.v.txt": "671ce2a4ad6f731e9b08eeef41ac992bef4bab7879c93dd0e5a4abd99bd4132d",
+    "iosplatform/native.v": "d48d65ab3b60ce051fac01b8c445176b3206e20b5ffd140a185d2ee6826ce74c",
+    "iosplatform/ownership.v": "f5171641d0cbf39bb4314627ffe1fcbd387f28f50f8c56acf0b4f63a11233057",
+    "iosplatform/ownership_checks/heap_checks.h": "8d78f62e0c57dd7d072defb2099b2b5e708125029869ee0707d54e1917264890",
+    "iosplatform/ownership_fixtures/callback_move.v.txt": "415b04200af2bf8b30e3eb74d999b1cf2348c0518ec3aca9bb3003d307826b06",
+    "iosplatform/ownership_fixtures/payload_escape.v.txt": "caa3727989eb202e44471cf09f0cb3a40a2d2996e6d2bf76bd8732bc300ec1fd",
+    "iosplatform/ownership_fixtures/payload_requires_unsafe.v.txt": "03f37d4d3d0d98cd8a37e0407b4f20e74eb39e06a205d41d8e679cc87b4c65a4",
+    "iosplatform/ownership_fixtures/positive.v.txt": "9aef5d3ddf3e42bc86cabf9ec925e758c918a29143b58fad02f873051c1cf5e5",
+    "iosplatform/platform.v": "182b5a057575c7a904f89c6963bfa9318eea089d04946c59f23f71a80ee20b42",
+    "iosplatform/source_comments.v": "ad4826a53b32e48c38bd70c14de785f3b7e460fc94a35a9de6382e4218c8afdb",
+    "iosplatform/state_cell.v": "61950253afc02f0a13bc8e2d3cd2346968135ad50a20e135abe465398471947d",
+    "iosplatform/tasks.v": "57acebe3b473a448db112567b1bf9bfb31f56256613e2745a3402585003a478a",
+    "docs/iosplatform_translation.json": "e8f0bb06ce52c134a36f2a7bc367f405600fe2bad00e1341dbbe9addb4f8f2fd",
+    "docs/iosplatform.md": "d5d2f111fc2be7c991b04aacfb774d193733ea61e263028692f7cd3dd08e3f97"
+  },
+  "production_c": "build/after700_batch2/iosplatform/iosplatform.so.c",
+  "production_c_sha256": "ed074e39e2fd7402eb56eea1efc8f444245ea472d1b8b5ae6753d0badb762185",
+  "shared_state_wrappers_remaining": 0,
+  "checks": [
+    {
+      "function": "StateCell_iosplatform__PlatformData__drop",
+      "mutex_destroyed": true,
+      "aligned_allocation_freed": true,
+      "function_sha256": "4248c703c495187f780edad067c6ca0a250f778606e26d7f2797bc4587b7aa41"
+    },
+    {
+      "function": "StateCell_iosplatform__DisplayQueueData__drop",
+      "mutex_destroyed": true,
+      "aligned_allocation_freed": true,
+      "function_sha256": "ca0d31ad3d1a6bc744b2cf30443191c0b17940228c6d6e4738bc06688c75a623"
+    },
+    {
+      "function": "StateCell_iosplatform__ChannelData__drop",
+      "mutex_destroyed": true,
+      "aligned_allocation_freed": true,
+      "function_sha256": "9c8050b21e7eb9cd07eeb789ddfe9fbb330a969cda233764f38e8848fcae5f61"
+    },
+    {
+      "function": "new_platform",
+      "temporary_owner_header_freed": "native",
+      "function_sha256": "02e9cf668fbaa764ab1f0166a59d893035d9ea1d61d1a7836df006ceaf8f3a66"
+    },
+    {
+      "function": "channel",
+      "temporary_owner_header_freed": "state",
+      "function_sha256": "b6c7fabb65c9b41cb5b9368f0a28ef4f8af675f368e1a7dde4dd3fa36ac35390"
+    },
+    {
+      "function": "ScopedValues_iosplatform__Callback__drop",
+      "callback_storage_freed": true,
+      "function_sha256": "96d1d8171b3ed2a55a319a22c229a8d83f8ad8a6f9d15cfc7250872d8796de77"
+    }
+  ],
+  "heap_receipt_sha256": "6cb81000859c93b446af185727812ce003a03442c57fc12b9cc25b77991b76ed",
+  "heap_scope_count": 3,
+  "heap_scope_result": "All measured scopes allocated and returned to zero live tracked allocations in normal and ASan/UBSan runs.",
+  "native_mutex_tracking_limit": "V aligned native mutex allocations bypass some heap hooks on this host; matching destroy and aligned-free calls are additionally verified in generated C.",
+  "concurrency_result": "Two notifier owners each enqueue 500 events; the joined result retains all 1000 events."
+}

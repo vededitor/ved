@@ -25,7 +25,17 @@ The safe API therefore does not claim that arbitrary erased payloads are checked
 whose raw function arguments must be named or noncapturing. Native API function
 fields and dispatch pointers are private, so safe callers cannot inject a hidden
 borrowed closure environment. Captured state moves separately as an owned
-`Resource`; all subsequent source-local logic remains safe V.
+`Resource`. Source-local captures stay owned; private mutable state uses the
+lock-scoped cell described below.
+
+Platform callbacks, display queues, and channel values live inline in their
+owning Arc payloads. A private `StateCell` owns its mutex allocation and releases
+both the protected values and the mutex when its final owner drops. Its internal
+mutable references exist only while that mutex is held; they never escape the
+lexical scope or pass to native callbacks. Each callback still runs outside the
+lock, preserving reentrant replacement. This avoids the separately allocated V
+`shared` wrapper whose enclosing storage was not released by a custom Arc-payload
+destructor in the current compiler.
 
 Display observers only enqueue notifications. An owned foreground `DisplayTask`
 drains that queue after the native callback returns, upgrading a weak platform
@@ -63,7 +73,7 @@ filtering, subscription replacement, and all source-local control flow.
 
 ## Validation
 
-Eight behavior groups cover shared ownership and weak expiration, deferred
+Twelve behavior groups cover shared ownership and weak expiration, deferred
 display notifications, reentrant callback replacement, non-vetoing quit,
 controller traversal, URL routing and parse failure, window construction errors,
 display/layout/path helpers, clipboard filtering, observer replacement, deferred
@@ -74,10 +84,25 @@ shared-handle retention, weak expiration, and task completion. Negative controls
 reject callback reuse after registration, a payload reference escaping its
 local owner, and custom payload construction without an explicit unsafe block.
 
+The four cleanup groups exercise final platform release, channel completion and
+cancellation, display-queue cancellation, and two concurrent notification
+producers. The concurrent producers must retain all 1,000 notifications. The
+other three groups enable fixed-storage allocation hooks around complete owner
+lifetimes and require a positive allocation count followed by zero live tracked
+allocations. These checks include callback replacement and invocation, dropped
+receivers, rejected owned sends, and queued credential payloads. Callback scratch
+buffers have explicit owners, constructor scopes release their retained handles,
+and the fixed set of three display observers reserves its complete storage.
+Generated C is also checked for mutex destruction and matching aligned frees;
+those native aligned allocations do not all pass through V's heap hooks.
+
 The gate uses the unmodified upstream V 0.5.3 compiler, revision
 `e34fe25f53d38cdd1174b562bc70da33b4e2824b`, through `v3_ownership`, with
 `-ownership -nocache -cc gcc -gc none -no-skip-unused`. The batch validator records
 fresh production, behavior, AddressSanitizer/UndefinedBehaviorSanitizer, and
 ownership-fixture results and hashes all validated inputs. LeakSanitizer is
 disabled for the runtime's process-level allocations; native ownership release
-counts are asserted directly.
+counts and the focused tracked-allocation scopes are asserted directly. The
+unchanged supplemental helper runs the cleanup groups both normally and with
+AddressSanitizer/UndefinedBehaviorSanitizer and records the same source and
+compiler fingerprints as the main gate.

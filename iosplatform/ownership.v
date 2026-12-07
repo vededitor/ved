@@ -25,7 +25,7 @@ mut:
 	background Resource
 	foreground Resource
 	text       Resource
-	data       shared PlatformData
+	data       StateCell[PlatformData]
 	released   bool
 }
 
@@ -45,6 +45,7 @@ pub fn (platform &IosPlatform) downgrade() arc.Weak[IosPlatformState] {
 }
 
 pub fn new_platform(native Resource, api NativeApi) IosPlatform {
+	defer { drop_owned(native) }
 	empty := NativeObjects{}
 	mut dispatcher := api.create_resource(&native, .dispatcher, &empty)
 	background_args := NativeObjects{ values: [dispatcher.clone()] }
@@ -53,20 +54,28 @@ pub fn new_platform(native Resource, api NativeApi) IosPlatform {
 	foreground := api.create_resource(&native, .foreground_executor, &foreground_args)
 	text := api.create_resource(&native, .text_system, &empty)
 	dispatcher.drop()
-	state := arc.new(IosPlatformState{ native: native, api: api, background: background, foreground: foreground, text: text, data: PlatformData{ slots: []Slot{len: 5} } })
+	// UIKit registers exactly three display observers. Reserve their complete
+	// storage so ownership remains in one buffer for the lifetime of the state.
+	state := arc.new(IosPlatformState{ native: native.clone(), api: api, background: background, foreground: foreground, text: text, data: state_cell(PlatformData{ slots: []Slot{len: 5}, display_observers: []Resource{cap: 3} }) })
 	platform := IosPlatform{ inner: state }
-	queue := arc.new(DisplayQueue{ data: DisplayQueueData{} })
+	queue := arc.new(DisplayQueue{ data: state_cell(DisplayQueueData{}) })
 	context := platform.inner.get()
 	for kind in [DisplayNotification.connected, .disconnected, .mode_changed] {
 		notifier := DisplayNotifier{ queue: queue.clone(), native: context.native.clone(), log: context.api.log }
 		observer := context.api.add_display_observer(&context.native, kind, notifier)
-		lock context.data {
-			context.data.display_observers << observer
+		context.data.acquire()
+		{
+			defer { context.data.release() }
+			mut data := unsafe { &context.data.value }
+			data.display_observers << observer
 		}
 	}
 	task := context.api.spawn_display_task(&context.native, &context.foreground, DisplayTask{ queue: queue.clone(), state: platform.downgrade() })
-	lock context.data {
-		context.data.display_task << task
+	context.data.acquire()
+	{
+		defer { context.data.release() }
+		mut data := unsafe { &context.data.value }
+		data.display_task << task
 	}
 	return platform
 }
@@ -78,22 +87,25 @@ pub fn default_platform(native Resource, api NativeApi) IosPlatform {
 pub fn (mut state IosPlatformState) drop() {
 	if state.released { return }
 	state.released = true
-	mut observers := NativeObjects{}
+	mut observers := NativeObjects{ values: []Resource{cap: 3} }
 	mut other := NativeObjects{}
 	mut callbacks := []Callback{}
-	lock state.data {
-		for state.data.display_observers.len > 0 {
-			observers.values << state.data.display_observers.pop_left()
+	state.data.acquire()
+	{
+		defer { state.data.release() }
+		mut data := unsafe { &state.data.value }
+		for data.display_observers.len > 0 {
+			observers.values << data.display_observers.pop_left()
 		}
-		for state.data.display_task.len > 0 { other.values << state.data.display_task.pop() }
-		for state.data.thermal_observer.len > 0 {
-			other.values << state.data.thermal_observer.pop()
+		for data.display_task.len > 0 { other.values << data.display_task.pop() }
+		for data.thermal_observer.len > 0 {
+			other.values << data.thermal_observer.pop()
 		}
-		for state.data.power_observer.len > 0 { other.values << state.data.power_observer.pop() }
-		for mut slot in state.data.slots {
+		for data.power_observer.len > 0 { other.values << data.power_observer.pop() }
+		for mut slot in data.slots {
 			for slot.values.len > 0 { callbacks << slot.values.pop() }
 		}
-		state.data.slots = []Slot{}
+		data.slots = []Slot{}
 	}
 	for index in 0 .. observers.values.len {
 		state.api.remove_display_observer(&state.native, &observers.values[index])
@@ -102,6 +114,7 @@ pub fn (mut state IosPlatformState) drop() {
 	other.drop()
 	for mut callback in callbacks { callback.drop() }
 	callbacks = []Callback{}
+	state.data.drop()
 	state.text.drop()
 	state.foreground.drop()
 	state.background.drop()
@@ -110,34 +123,47 @@ pub fn (mut state IosPlatformState) drop() {
 
 fn (platform &IosPlatform) set_callback(kind CallbackKind, callback Callback) {
 	state := platform.inner.get()
-	mut previous := []Callback{}
-	lock state.data {
+	mut previous := ScopedValues[Callback]{}
+	defer { previous.drop() }
+	state.data.acquire()
+	{
+		defer { state.data.release() }
+		mut data := unsafe { &state.data.value }
 		index := int(kind)
-		state.data.slots[index].generation++
-		for state.data.slots[index].values.len > 0 {
-			previous << state.data.slots[index].values.pop()
+		data.slots[index].generation++
+		for data.slots[index].values.len > 0 {
+			previous.values << data.slots[index].values.pop()
 		}
-		state.data.slots[index].values << callback
+		data.slots[index].values << callback
 	}
-	for mut old in previous { old.drop() }
 }
 
 pub fn (platform &IosPlatform) deliver(kind CallbackKind, event CallbackEvent) bool {
 	state := platform.inner.get()
-	mut callbacks := []Callback{}
+	mut callbacks := ScopedValues[Callback]{}
+	defer { callbacks.drop() }
 	mut generation := u64(0)
-	lock state.data {
+	state.data.acquire()
+	{
+		defer { state.data.release() }
+		mut data := unsafe { &state.data.value }
 		index := int(kind)
-		if state.data.slots[index].values.len == 0 { return false }
-		generation = state.data.slots[index].generation
-		callbacks << state.data.slots[index].values.pop()
+		if data.slots[index].values.len == 0 {
+			drop_owned(event)
+			return false
+		}
+		generation = data.slots[index].generation
+		callbacks.values << data.slots[index].values.pop()
 	}
-	mut callback := callbacks.pop()
+	mut callback := callbacks.values.pop()
 	result := callback.dispatch.call(&callback.capture, platform, event)
-	lock state.data {
+	state.data.acquire()
+	{
+		defer { state.data.release() }
+		mut data := unsafe { &state.data.value }
 		index := int(kind)
-		if state.data.slots[index].generation == generation {
-			state.data.slots[index].values << callback
+		if data.slots[index].generation == generation {
+			data.slots[index].values << callback
 			return if kind == .quit { true } else { result }
 		}
 	}
@@ -151,9 +177,12 @@ mut:
 	receiver_open bool = true
 }
 
-struct DisplayQueue {
-	data shared DisplayQueueData
+struct DisplayQueue implements Owned, Drop {
+mut:
+	data StateCell[DisplayQueueData]
 }
+
+fn (mut queue DisplayQueue) drop() { queue.data.drop() }
 
 pub struct DisplayNotifier implements Owned, Drop {
 mut:
@@ -174,9 +203,12 @@ pub fn (mut notifier DisplayNotifier) drop() {
 pub fn (notifier &DisplayNotifier) notify() {
 	queue := notifier.queue.get()
 	mut delivered := false
-	lock queue.data {
-		if queue.data.receiver_open {
-			queue.data.pending++
+	queue.data.acquire()
+	{
+		defer { queue.data.release() }
+		mut data := unsafe { &queue.data.value }
+		if data.receiver_open {
+			data.pending++
 			delivered = true
 		}
 	}
@@ -197,9 +229,12 @@ pub fn (mut task DisplayTask) drop() {
 	if task.released { return }
 	task.released = true
 	queue := task.queue.get()
-	lock queue.data {
-		queue.data.receiver_open = false
-		queue.data.pending = 0
+	queue.data.acquire()
+	{
+		defer { queue.data.release() }
+		mut data := unsafe { &queue.data.value }
+		data.receiver_open = false
+		data.pending = 0
 	}
 	task.state.drop()
 	task.queue.drop()
@@ -211,9 +246,12 @@ pub fn (task &DisplayTask) pump() {
 	queue := task.queue.get()
 	for {
 		mut pending := false
-		lock queue.data {
-			if queue.data.receiver_open && queue.data.pending > 0 {
-				queue.data.pending--
+		queue.data.acquire()
+		{
+			defer { queue.data.release() }
+			mut data := unsafe { &queue.data.value }
+			if data.receiver_open && data.pending > 0 {
+				data.pending--
 				pending = true
 			}
 		}

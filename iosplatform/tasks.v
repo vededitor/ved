@@ -28,9 +28,12 @@ mut:
 	completed     bool
 }
 
-struct ChannelState {
-	data shared ChannelData
+struct ChannelState implements Owned, Drop {
+mut:
+	data StateCell[ChannelData]
 }
+
+fn (mut state ChannelState) drop() { state.data.drop() }
 
 pub struct Sender implements Owned, Drop {
 mut:
@@ -45,16 +48,23 @@ mut:
 }
 
 pub fn channel() (Sender, Receiver) {
-	state := arc.new(ChannelState{ data: ChannelData{} })
-	return Sender{ state: state.clone() }, Receiver{ state: state }
+	mut state := arc.new(ChannelState{ data: state_cell(ChannelData{}) })
+	defer { state.drop() }
+	return Sender{ state: state.clone() }, Receiver{ state: state.clone() }
 }
 
 pub fn (sender &Sender) send(result TaskResult) bool {
 	state := sender.state.get()
-	lock state.data {
-		if !state.data.receiver_open || state.data.completed { return false }
-		state.data.completed = true
-		state.data.result << result
+	state.data.acquire()
+	{
+		defer { state.data.release() }
+		mut data := unsafe { &state.data.value }
+		if !data.receiver_open || data.completed {
+			drop_owned(result)
+			return false
+		}
+		data.completed = true
+		data.result << result
 		return true
 	}
 	return false
@@ -64,8 +74,11 @@ pub fn (mut sender Sender) drop() {
 	if sender.released { return }
 	sender.released = true
 	state := sender.state.get()
-	lock state.data {
-		state.data.sender_open = false
+	state.data.acquire()
+	{
+		defer { state.data.release() }
+		mut data := unsafe { &state.data.value }
+		data.sender_open = false
 	}
 	sender.state.drop()
 }
@@ -74,18 +87,24 @@ pub fn (mut receiver Receiver) drop() {
 	if receiver.released { return }
 	receiver.released = true
 	state := receiver.state.get()
-	lock state.data {
-		state.data.receiver_open = false
-		state.data.result = []TaskResult{}
+	state.data.acquire()
+	{
+		defer { state.data.release() }
+		mut data := unsafe { &state.data.value }
+		data.receiver_open = false
+		data.result = []TaskResult{}
 	}
 	receiver.state.drop()
 }
 
 pub fn (receiver &Receiver) try_receive() ?TaskResult {
 	state := receiver.state.get()
-	lock state.data {
-		if state.data.result.len > 0 { return state.data.result.pop() }
-		if !state.data.sender_open && !state.data.completed {
+	state.data.acquire()
+	{
+		defer { state.data.release() }
+		mut data := unsafe { &state.data.value }
+		if data.result.len > 0 { return data.result.pop() }
+		if !data.sender_open && !data.completed {
 			return TaskResult{ errors: ['oneshot sender was dropped'] }
 		}
 	}

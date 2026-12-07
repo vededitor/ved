@@ -48,7 +48,7 @@
     "scripts/audit_after700_batch2.py": "c20be892b914f6d217ebba5885251ed527b0c1fbb5f0e87f79a4efa922c1c9ff",
     "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
     "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
-    "docs/iosplatform_translation.json": "9ae5a794fa23844c5690f12884ae4413b476e038864183e94609241edf22a7a9"
+    "docs/iosplatform_translation.json": "e8f0bb06ce52c134a36f2a7bc367f405600fe2bad00e1341dbbe9addb4f8f2fd"
   },
   "source_audit": {
     "rank": 711,
@@ -72,6 +72,13 @@
       {
         "file": "iosplatform/behavior_test.v",
         "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      },
+      {
+        "file": "iosplatform/cleanup_test.v",
+        "behavior_groups": 4,
         "compile": "passed",
         "run": "passed",
         "asan_ubsan": "passed"
@@ -118,19 +125,22 @@
         "asan_ubsan": "passed"
       }
     ],
-    "behavior_groups": 8
+    "behavior_groups": 12
   },
   "fingerprints": {
     "iosplatform/behavior_test.v": "867e9176fc897abb198c826961b8f9a3e963152829f0abaecac9f1b61c40d31c",
+    "iosplatform/cleanup_test.v": "e2da2d1bcf082ccf0f820a3932ac1eaa779841c6657261a353b7519cd03e2507",
     "iosplatform/compiler_limitations/interface_lifetime.v.txt": "671ce2a4ad6f731e9b08eeef41ac992bef4bab7879c93dd0e5a4abd99bd4132d",
     "iosplatform/native.v": "d48d65ab3b60ce051fac01b8c445176b3206e20b5ffd140a185d2ee6826ce74c",
-    "iosplatform/ownership.v": "6e40026775d3914f82b5ba9ff2247b91e32a0a9bbebd3c0cc20bd9d2e34f0f99",
+    "iosplatform/ownership.v": "f5171641d0cbf39bb4314627ffe1fcbd387f28f50f8c56acf0b4f63a11233057",
+    "iosplatform/ownership_checks/heap_checks.h": "8d78f62e0c57dd7d072defb2099b2b5e708125029869ee0707d54e1917264890",
     "iosplatform/ownership_fixtures/callback_move.v.txt": "415b04200af2bf8b30e3eb74d999b1cf2348c0518ec3aca9bb3003d307826b06",
     "iosplatform/ownership_fixtures/payload_escape.v.txt": "caa3727989eb202e44471cf09f0cb3a40a2d2996e6d2bf76bd8732bc300ec1fd",
     "iosplatform/ownership_fixtures/payload_requires_unsafe.v.txt": "03f37d4d3d0d98cd8a37e0407b4f20e74eb39e06a205d41d8e679cc87b4c65a4",
     "iosplatform/ownership_fixtures/positive.v.txt": "9aef5d3ddf3e42bc86cabf9ec925e758c918a29143b58fad02f873051c1cf5e5",
-    "iosplatform/platform.v": "4974a273c027422eebfcbee2323048949d88adbd751cd05f081325cb1add9050",
+    "iosplatform/platform.v": "182b5a057575c7a904f89c6963bfa9318eea089d04946c59f23f71a80ee20b42",
     "iosplatform/source_comments.v": "ad4826a53b32e48c38bd70c14de785f3b7e460fc94a35a9de6382e4218c8afdb",
-    "iosplatform/tasks.v": "4a86b0af0639e6c551e48c3e4a4a3e348bad3225e6439f51ce6179a0c4c2e134"
+    "iosplatform/state_cell.v": "61950253afc02f0a13bc8e2d3cd2346968135ad50a20e135abe465398471947d",
+    "iosplatform/tasks.v": "57acebe3b473a448db112567b1bf9bfb31f56256613e2745a3402585003a478a"
   }
 }
