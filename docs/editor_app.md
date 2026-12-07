@@ -185,11 +185,13 @@ CLI produced a real PNG from a file. The normal and sanitizer scripts passed
 with an intentionally nonexistent `TMPDIR`, exercising the build-directory
 fallback. Earlier validation on unmodified V `a35accb` passed as well.
 
-Live X11 execution is a separate CI gate. The local host could load the rendering
-libraries, but its packaged Xvfb could not initialize because its compiled XKB
-output path requires `/tmp`, which is absent in this restricted environment.
-The live CI result must be checked separately; headless success does not prove
-a tested interactive desktop session.
+On 2026-12-07, the Linux arm64 editor passed live X11 testing on Ubuntu under
+Xvfb with **V 0.5.3 9b07bd5** at source revision
+`9b07bd5ac09127ce586b16c2a7fdf702108d99b3`. The guest terminated the V compiler
+bootstrap, so the managed macOS compiler generated Linux C with `-ownership`
+and Clang linked the executables in the guest. Document editing, PNG rendering
+with `DISPLAY` unset, keyboard input, save and undo, window resizing and close,
+and UTF-8 clipboard transfers including INCR and timeout recovery passed.
 
 ## Scope
 

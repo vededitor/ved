@@ -219,7 +219,7 @@ static void *zp_open(const char*title,int width,int height,int headless) {
   ZP_BIND(lx,XSetSelectionOwner);ZP_BIND(lx,XGetSelectionOwner);ZP_BIND(lx,XConvertSelection);ZP_BIND(lx,XChangeProperty);ZP_BIND(lx,XDeleteProperty);ZP_BIND(lx,XGetWindowProperty);ZP_BIND(lx,XSendEvent);ZP_BIND(lx,XFree);
   setlocale(LC_CTYPE,"");h->XSetLocaleModifiers("");
   h->display=h->XOpenDisplay(NULL);
-  if(!h->display){zp_fail(h,"Cannot open X11 DISPLAY; run in an X11/XWayland desktop or use --headless");goto fail;}
+  if(!h->display){zp_fail(h,"Cannot open X11 DISPLAY. Start an X11/XWayland session or use --render output.png.");goto fail;}
   int screen=h->XDefaultScreen(h->display);
   h->window=h->XCreateSimpleWindow(h->display,h->XRootWindow(h->display,screen),0,0,(unsigned)width,(unsigned)height,0,0,0);
   if(!h->window){zp_fail(h,"XCreateSimpleWindow returned no native window");goto fail;}

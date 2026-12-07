@@ -18,6 +18,19 @@ cleanup() {
 trap cleanup EXIT
 test_file="$test_directory/roundtrip.txt"
 printf 'original\n' > "$test_file"
+if env -u DISPLAY ./build/zed-editor "$test_file" > "$test_directory/no-display.log" 2>&1; then
+    printf 'Expected a window launch to fail without DISPLAY.\n' >&2
+    exit 1
+fi
+if ! grep -Fq -- '--render output.png' "$test_directory/no-display.log"; then
+    cat "$test_directory/no-display.log" >&2
+    exit 1
+fi
+env -u DISPLAY ./build/zed-editor --render "$test_directory/no-display.png" "$test_file"
+python3 - "$test_directory/no-display.png" <<'PY'
+import pathlib, sys
+assert pathlib.Path(sys.argv[1]).read_bytes().startswith(b'\x89PNG\r\n\x1a\n')
+PY
 ./build/zed-editor "$test_file" > "$test_directory/app.log" 2>&1 &
 editor_pid=$!
 window_id=""
