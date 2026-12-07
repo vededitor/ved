@@ -1,0 +1,129 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 e34fe25",
+    "launcher_version": "V 0.5.3 e34fe25",
+    "revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "e34fe25",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52",
+    "ownership_executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch10.py": "90d0375f1c58f751990c06719565c64802c3c9ab5df8333ed684a3e9a0cfb21b",
+    "scripts/audit_top800_after400_batch10.py": "f70da23e69801a8e82e7311c33b60da86446f0051f90e377b458f9d08dc7b03c",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/predictionjumps_translation.json": "b1647bc4300a1885dea2261a10272a9f89eee7437c92ca1c8a09bbcf0373f9c1"
+  },
+  "source_audit": {
+    "rank": 598,
+    "module": "predictionjumps",
+    "source_path": "crates/edit_prediction_metrics/src/jumps.rs",
+    "source_blob": "607cfab5949a44830d0242f0ad00a456bbaad6e6",
+    "production_functions": 22,
+    "production_comment_tokens": 7,
+    "passed": true
+  },
+  "module": {
+    "rank": 598,
+    "module": "predictionjumps",
+    "source_path": "crates/edit_prediction_metrics/src/jumps.rs",
+    "source_blob": "607cfab5949a44830d0242f0ad00a456bbaad6e6",
+    "production_functions": 22,
+    "production_comment_tokens": 7,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "predictionjumps/metrics_test.v",
+        "behavior_groups": 17,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "predictionjumps/ownership_fixtures/escaping_tail.v.txt",
+        "line": 5,
+        "diagnostic": "build/top800_after400_batch10/predictionjumps/predictionjumps_escaping_tail.v:5:9: error: cannot return a reference to local storage `path`",
+        "passed": true
+      },
+      {
+        "fixture": "predictionjumps/ownership_fixtures/moved_excerpt.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch10/predictionjumps/predictionjumps_moved_excerpt.v:7:10: error: use of moved value: `excerpt.content`; move occurs because `excerpt.content` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "predictionjumps/ownership_fixtures/positive_borrow.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 17
+  },
+  "fingerprints": {
+    "predictionjumps/metrics.v": "22ec0ea6787b3ac96ae5467d2aac4c9fc4716dd9c44d6493a46b3be05bff6820",
+    "predictionjumps/metrics_test.v": "41a6d30355833d09c7c81c9bfa54d1c53bad9296bebe2e5e29e399191829f4d0",
+    "predictionjumps/ownership_fixtures/escaping_tail.v.txt": "5aa57709d98997a44911967b2020c8f70a4c1795d78dac1946658f1c8b4ba3cd",
+    "predictionjumps/ownership_fixtures/moved_excerpt.v.txt": "bcbb0d1de34e1d9af7dfefc144063e376e022c5df0494a73689b15f9c81ad153",
+    "predictionjumps/ownership_fixtures/positive_borrow.v.txt": "2917d95f89841e72ee3481ed156fef2b7eb9a1be509df7030e075dad33b70deb",
+    "predictionjumps/patch_adapter.v": "ed34a45a263c3b202c7eb73165ab09bdbe925995ad11bdeb56a6a02c05cf1537",
+    "predictionjumps/source_comments.v": "343297594a984223494657e66495ac2a01f4233ed279389d51265ab75f882368"
+  }
+}

@@ -13,7 +13,9 @@ import time
 from audit_top800_after400_batch10 import audit
 
 ROOT = Path(__file__).resolve().parents[1]
-FLAGS = ['-ownership', '-nocache', '-b', 'c', '-cc', 'gcc', '-gc', 'none', '-no-parallel', '-W', '-no-skip-unused']
+# Pipe GCC's assembler input instead of materializing a large temporary .s file.
+# This changes intermediate storage only; the backend and sanitizer checks stay identical.
+FLAGS = ['-ownership', '-nocache', '-b', 'c', '-cc', 'gcc', '-cflags', '-pipe', '-gc', 'none', '-no-parallel', '-W', '-no-skip-unused']
 NORMALIZED_EMPTY = ['VFLAGS', 'VCFLAGS', 'CFLAGS', 'CPPFLAGS', 'LDFLAGS', 'VTEST_ONLY_FN',
                     'VTEST_SHOW_ASSERTS', 'V_CHECK_INSTANCES_IN_BUILD',
                     'V_CHECK_SELECTED_FILES_ONLY', 'V_DIAGNOSTICS_SERVER']
@@ -66,7 +68,7 @@ def main():
     identity_source = build / 'compiler_identity.v'
     identity_program = build / 'compiler_identity'
     identity_source.write_text('module main\nfn main() { println(@VCURRENTHASH)\nprintln(@VHASH) }\n')
-    subprocess.run([str(compiler), '-ownership', '-cc', 'gcc', '-gc', 'none',
+    subprocess.run([str(compiler), '-ownership', '-cc', 'gcc', '-cflags', '-pipe', '-gc', 'none',
                     '-o', str(identity_program), str(identity_source)], check=True, env=env)
     embedded_revision, bootstrap_revision = subprocess.check_output([str(identity_program)], text=True, env=env).splitlines()
     assert embedded_revision and revision.startswith(embedded_revision), 'ownership compiler was built from a different V revision'

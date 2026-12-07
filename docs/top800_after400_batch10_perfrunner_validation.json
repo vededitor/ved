@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 e34fe25",
+    "launcher_version": "V 0.5.3 e34fe25",
+    "revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "e34fe25",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52",
+    "ownership_executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch10.py": "90d0375f1c58f751990c06719565c64802c3c9ab5df8333ed684a3e9a0cfb21b",
+    "scripts/audit_top800_after400_batch10.py": "f70da23e69801a8e82e7311c33b60da86446f0051f90e377b458f9d08dc7b03c",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/perfrunner_translation.json": "d8a3236b86690bfa025ca3b9cddf858fce05d72c76e43ac67de3a20a584dfdec"
+  },
+  "source_audit": {
+    "rank": 692,
+    "module": "perfrunner",
+    "source_path": "tooling/perf/src/implementation.rs",
+    "source_blob": "c151dda91f0bec64e261738ea593b233dedd9b62",
+    "production_functions": 13,
+    "production_comment_tokens": 113,
+    "passed": true
+  },
+  "module": {
+    "rank": 692,
+    "module": "perfrunner",
+    "source_path": "tooling/perf/src/implementation.rs",
+    "source_blob": "c151dda91f0bec64e261738ea593b233dedd9b62",
+    "production_functions": 13,
+    "production_comment_tokens": 113,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "perfrunner/output_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "perfrunner/ownership_fixtures/merged_output.v.txt",
+        "line": 9,
+        "diagnostic": "build/top800_after400_batch10/perfrunner/perfrunner_merged_output.v:9:10: error: use of moved value: `other`; move occurs because `other` has type `perfrunner.Output`, which does not implement `Copy`; value moved into function `perfrunner.Output.merge`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "perfrunner/ownership_fixtures/positive_borrow.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "perfrunner/output.v": "f01b38950aa700079f3dc4119d18c0d161109e2f89cd268ecbddbe8f30417dbd",
+    "perfrunner/output_test.v": "095c67148320826bd082c9f5b68383024b449f18b631872707a701d5cc3a9984",
+    "perfrunner/ownership_fixtures/merged_output.v.txt": "73cb12126f4eee57edd15b131717e9a2627bcc993d76654884ad7a22b2de38f3",
+    "perfrunner/ownership_fixtures/positive_borrow.v.txt": "6496d68879ad6c2629824069a2a2683b2f8c68b713efb9675519a5dfc41051fe",
+    "perfrunner/source_comments.v": "d51933dd94d2dcdb1e32f54d3422f169a3fb11b19ada1536adf09dec21a8c37b"
+  }
+}

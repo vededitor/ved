@@ -1,0 +1,11 @@
+import perfrunner
+
+fn main() {
+	mut output := perfrunner.blank()
+	name := 'owned'.to_owned()
+	iters := perfrunner.iterations(10) or { panic(err) }
+	output.success(&name, perfrunner.TestMdata{}, iters, perfrunner.Timings{mean:perfrunner.milliseconds(250)})
+	assert (*output.rows())[0].name == name
+	assert output.str().contains('40.00')
+	assert name == 'owned'
+}

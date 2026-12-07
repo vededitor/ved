@@ -1,0 +1,588 @@
+{
+  "module": "perfrunner",
+  "rank": 692,
+  "source_path": "tooling/perf/src/implementation.rs",
+  "source_blob": "c151dda91f0bec64e261738ea593b233dedd9b62",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      450
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Display for Importance",
+      "source_line": 63,
+      "file": "perfrunner/output.v",
+      "symbols": [
+        "Importance.str"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Display for FailKind",
+      "source_line": 90,
+      "file": "perfrunner/output.v",
+      "symbols": [
+        "FailKind.str"
+      ]
+    },
+    {
+      "rust": "iters_per_sec",
+      "rust_owner": "impl Timings",
+      "source_line": 141,
+      "file": "perfrunner/output.v",
+      "symbols": [
+        "Timings.iters_per_sec"
+      ]
+    },
+    {
+      "rust": "blank",
+      "rust_owner": "impl Output",
+      "source_line": 164,
+      "file": "perfrunner/output.v",
+      "symbols": [
+        "blank"
+      ]
+    },
+    {
+      "rust": "success",
+      "rust_owner": "impl Output",
+      "source_line": 168,
+      "file": "perfrunner/output.v",
+      "symbols": [
+        "Output.success"
+      ]
+    },
+    {
+      "rust": "failure",
+      "rust_owner": "impl Output",
+      "source_line": 181,
+      "file": "perfrunner/output.v",
+      "symbols": [
+        "Output.failure"
+      ]
+    },
+    {
+      "rust": "is_empty",
+      "rust_owner": "impl Output",
+      "source_line": 202,
+      "file": "perfrunner/output.v",
+      "symbols": [
+        "Output.is_empty"
+      ]
+    },
+    {
+      "rust": "sort",
+      "rust_owner": "impl Output",
+      "source_line": 206,
+      "file": "perfrunner/output.v",
+      "symbols": [
+        "Output.sort"
+      ]
+    },
+    {
+      "rust": "merge",
+      "rust_owner": "impl Output",
+      "source_line": 226,
+      "file": "perfrunner/output.v",
+      "symbols": [
+        "Output.merge"
+      ]
+    },
+    {
+      "rust": "compare_perf",
+      "rust_owner": "impl Output",
+      "source_line": 254,
+      "file": "perfrunner/output.v",
+      "symbols": [
+        "Output.compare_perf"
+      ]
+    },
+    {
+      "rust": "collapse",
+      "rust_owner": "impl Output",
+      "source_line": 302,
+      "file": "perfrunner/output.v",
+      "symbols": [
+        "Output.collapse"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Display for Output",
+      "source_line": 325,
+      "file": "perfrunner/output.v",
+      "symbols": [
+        "Output.str"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Display for PerfReport",
+      "source_line": 411,
+      "file": "perfrunner/output.v",
+      "symbols": [
+        "PerfReport.str"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! The implementation of the this crate is kept in a separate module"
+    },
+    {
+      "source_line": 2,
+      "text": "//! so that it is easy to publish this crate as part of GPUI's dependencies"
+    },
+    {
+      "source_line": 9,
+      "text": "//! Preset identifiers and constants so that the profiler and proc macro agree"
+    },
+    {
+      "source_line": 10,
+      "text": "//! on their communication protocol."
+    },
+    {
+      "source_line": 12,
+      "text": "/// The suffix on the actual test function."
+    },
+    {
+      "source_line": 14,
+      "text": "/// The suffix on an extra function which prints metadata about a test to stdout."
+    },
+    {
+      "source_line": 16,
+      "text": "/// The env var in which we pass the iteration count to our tests."
+    },
+    {
+      "source_line": 18,
+      "text": "/// The prefix printed on all benchmark test metadata lines, to distinguish it from"
+    },
+    {
+      "source_line": 19,
+      "text": "/// possible output by the test harness itself."
+    },
+    {
+      "source_line": 21,
+      "text": "/// The version number for the data returned from the test metadata function."
+    },
+    {
+      "source_line": 22,
+      "text": "/// Increment on non-backwards-compatible changes."
+    },
+    {
+      "source_line": 24,
+      "text": "/// The default weight, if none is specified."
+    },
+    {
+      "source_line": 26,
+      "text": "/// How long a test must have run to be assumed to be reliable-ish."
+    },
+    {
+      "source_line": 29,
+      "text": "/// Identifier for the iteration count of a test metadata."
+    },
+    {
+      "source_line": 31,
+      "text": "/// Identifier for the weight of a test metadata."
+    },
+    {
+      "source_line": 33,
+      "text": "/// Identifier for importance in test metadata."
+    },
+    {
+      "source_line": 35,
+      "text": "/// Identifier for the test metadata version."
+    },
+    {
+      "source_line": 38,
+      "text": "/// Where to save json run information."
+    },
+    {
+      "source_line": 42,
+      "text": "/// How relevant a benchmark is."
+    },
+    {
+      "source_line": 45,
+      "text": "/// Regressions shouldn't be accepted without good reason."
+    },
+    {
+      "source_line": 47,
+      "text": "/// Regressions should be paid extra attention."
+    },
+    {
+      "source_line": 49,
+      "text": "/// No extra attention should be paid to regressions, but they might still"
+    },
+    {
+      "source_line": 50,
+      "text": "/// be indicative of something happening."
+    },
+    {
+      "source_line": 53,
+      "text": "/// Unclear if regressions are likely to be meaningful, but still worth keeping"
+    },
+    {
+      "source_line": 54,
+      "text": "/// an eye on. Lowest level that's checked by default by the profiler."
+    },
+    {
+      "source_line": 56,
+      "text": "/// Regressions are likely to be spurious or don't affect core functionality."
+    },
+    {
+      "source_line": 57,
+      "text": "/// Only relevant if a lot of them happen, or as supplemental evidence for a"
+    },
+    {
+      "source_line": 58,
+      "text": "/// higher-importance benchmark regressing. Not checked by default."
+    },
+    {
+      "source_line": 74,
+      "text": "/// Why or when did this test fail?"
+    },
+    {
+      "source_line": 77,
+      "text": "/// Failed while triaging it to determine the iteration count."
+    },
+    {
+      "source_line": 79,
+      "text": "/// Failed while profiling it."
+    },
+    {
+      "source_line": 81,
+      "text": "/// Failed due to an incompatible version for the test."
+    },
+    {
+      "source_line": 83,
+      "text": "/// Could not parse metadata for a test."
+    },
+    {
+      "source_line": 85,
+      "text": "/// Skipped due to filters applied on the perf run."
+    },
+    {
+      "source_line": 101,
+      "text": "/// Information about a given perf test."
+    },
+    {
+      "source_line": 104,
+      "text": "/// A version number for when the test was generated. If this is greater"
+    },
+    {
+      "source_line": 105,
+      "text": "/// than the version this test handler expects, one of the following will"
+    },
+    {
+      "source_line": 106,
+      "text": "/// happen in an unspecified manner:"
+    },
+    {
+      "source_line": 107,
+      "text": "/// - The test is skipped silently."
+    },
+    {
+      "source_line": 108,
+      "text": "/// - The handler exits with an error message indicating the version mismatch"
+    },
+    {
+      "source_line": 109,
+      "text": "///   or inability to parse the metadata."
+    },
+    {
+      "source_line": 110,
+      "text": "///"
+    },
+    {
+      "source_line": 111,
+      "text": "/// INVARIANT: If `version` <= `MDATA_VER`, this tool *must* be able to"
+    },
+    {
+      "source_line": 112,
+      "text": "/// correctly parse the output of this test."
+    },
+    {
+      "source_line": 114,
+      "text": "/// How many iterations to pass this test if this is preset, or how many"
+    },
+    {
+      "source_line": 115,
+      "text": "/// iterations a test ended up running afterwards if determined at runtime."
+    },
+    {
+      "source_line": 117,
+      "text": "/// The importance of this particular test. See the docs on `Importance` for"
+    },
+    {
+      "source_line": 118,
+      "text": "/// details."
+    },
+    {
+      "source_line": 120,
+      "text": "/// The weight of this particular test within its importance category. Used"
+    },
+    {
+      "source_line": 121,
+      "text": "/// when comparing across runs."
+    },
+    {
+      "source_line": 125,
+      "text": "/// The actual timings of a test, as measured by Hyperfine."
+    },
+    {
+      "source_line": 128,
+      "text": "/// Mean runtime for `self.iter_total` runs of this test."
+    },
+    {
+      "source_line": 130,
+      "text": "/// Standard deviation for the above."
+    },
+    {
+      "source_line": 135,
+      "text": "/// How many iterations does this test seem to do per second?"
+    },
+    {
+      "source_line": 146,
+      "text": "/// Aggregate results, meant to be used for a given importance category. Each"
+    },
+    {
+      "source_line": 147,
+      "text": "/// test name corresponds to its benchmark results, iteration count, and weight."
+    },
+    {
+      "source_line": 150,
+      "text": "/// Aggregate output of all tests run by this handler."
+    },
+    {
+      "source_line": 153,
+      "text": "/// A list of test outputs. Format is `(test_name, mdata, timings)`."
+    },
+    {
+      "source_line": 154,
+      "text": "/// The latter being `Ok(_)` indicates the test succeeded."
+    },
+    {
+      "source_line": 155,
+      "text": "///"
+    },
+    {
+      "source_line": 156,
+      "text": "/// INVARIANT: If the test succeeded, the second field is `Some(mdata)` and"
+    },
+    {
+      "source_line": 157,
+      "text": "/// `mdata.iterations` is `Some(_)`."
+    },
+    {
+      "source_line": 162,
+      "text": "/// Instantiates an empty \"output\". Useful for merging."
+    },
+    {
+      "source_line": 168,
+      "text": "/// Reports a success and adds it to this run's `Output`."
+    },
+    {
+      "source_line": 181,
+      "text": "/// Reports a failure and adds it to this run's `Output`. If this test was tried"
+    },
+    {
+      "source_line": 182,
+      "text": "/// with some number of iterations (i.e. this was not a version mismatch or skipped"
+    },
+    {
+      "source_line": 183,
+      "text": "/// test), it should be reported also."
+    },
+    {
+      "source_line": 184,
+      "text": "///"
+    },
+    {
+      "source_line": 185,
+      "text": "/// Using the `fail!()` macro is usually more convenient."
+    },
+    {
+      "source_line": 200,
+      "text": "/// True if no tests executed this run."
+    },
+    {
+      "source_line": 206,
+      "text": "/// Sorts the runs in the output in the order that we want them printed."
+    },
+    {
+      "source_line": 209,
+      "text": "// Tests where we got no metadata go at the end."
+    },
+    {
+      "source_line": 212,
+      "text": "// Then sort by importance, then weight."
+    },
+    {
+      "source_line": 221,
+      "text": "// Lastly by name."
+    },
+    {
+      "source_line": 226,
+      "text": "/// Merges the output of two runs, appending a prefix to the results of the new run."
+    },
+    {
+      "source_line": 227,
+      "text": "/// To be used in conjunction with `Output::blank()`, or else only some tests will have"
+    },
+    {
+      "source_line": 228,
+      "text": "/// a prefix set."
+    },
+    {
+      "source_line": 246,
+      "text": "/// Evaluates the performance of `self` against `baseline`. The latter is taken"
+    },
+    {
+      "source_line": 247,
+      "text": "/// as the comparison point, i.e. a positive resulting `PerfReport` means that"
+    },
+    {
+      "source_line": 248,
+      "text": "/// `self` performed better."
+    },
+    {
+      "source_line": 249,
+      "text": "///"
+    },
+    {
+      "source_line": 250,
+      "text": "/// # Panics"
+    },
+    {
+      "source_line": 251,
+      "text": "/// `self` and `baseline` are assumed to have the iterations field on all"
+    },
+    {
+      "source_line": 252,
+      "text": "/// `TestMdata`s set to `Some(_)` if the `TestMdata` is present itself."
+    },
+    {
+      "source_line": 261,
+      "text": "// Only compare categories where both           meow"
+    },
+    {
+      "source_line": 262,
+      "text": "// runs have data.                              /"
+    },
+    {
+      "source_line": 267,
+      "text": "// Running totals for averaging out tests."
+    },
+    {
+      "source_line": 270,
+      "text": "// Yeah this is O(n^2), but realistically it'll hardly be a bottleneck."
+    },
+    {
+      "source_line": 272,
+      "text": "// Only use the new weights if they conflict."
+    },
+    {
+      "source_line": 287,
+      "text": "// There were no runs here!"
+    },
+    {
+      "source_line": 292,
+      "text": "// TODO: also aggregate standard deviation? That's harder to keep"
+    },
+    {
+      "source_line": 293,
+      "text": "// meaningful, though, since we dk which tests are correlated."
+    },
+    {
+      "source_line": 302,
+      "text": "/// Collapses the `PerfReport` into a `HashMap` over `Importance`, with"
+    },
+    {
+      "source_line": 303,
+      "text": "/// each importance category having its tests contained."
+    },
+    {
+      "source_line": 326,
+      "text": "// Don't print the header for an empty run."
+    },
+    {
+      "source_line": 331,
+      "text": "// We want to print important tests at the top, then alphabetical."
+    },
+    {
+      "source_line": 334,
+      "text": "// Markdown header for making a nice little table :>"
+    },
+    {
+      "source_line": 343,
+      "text": "// Happy path."
+    },
+    {
+      "source_line": 345,
+      "text": "// If the test succeeded, then metadata.iterations is Some(_)."
+    },
+    {
+      "source_line": 352,
+      "text": "// Very small mean runtimes will give inaccurate"
+    },
+    {
+      "source_line": 353,
+      "text": "// results. Should probably also penalise weight."
+    },
+    {
+      "source_line": 367,
+      "text": "// We have (some) metadata, but the test errored."
+    },
+    {
+      "source_line": 380,
+      "text": "// No metadata, couldn't even parse the test output."
+    },
+    {
+      "source_line": 393,
+      "text": "/// The difference in performance between two runs within a given importance"
+    },
+    {
+      "source_line": 394,
+      "text": "/// category."
+    },
+    {
+      "source_line": 396,
+      "text": "/// The biggest improvement / least bad regression."
+    },
+    {
+      "source_line": 398,
+      "text": "/// The weighted average change in test times."
+    },
+    {
+      "source_line": 400,
+      "text": "/// The worst regression / smallest improvement."
+    },
+    {
+      "source_line": 404,
+      "text": "/// Shim type for reporting all performance deltas across importance categories."
+    },
+    {
+      "source_line": 406,
+      "text": "/// Inner (group, diff) pairing."
+    },
+    {
+      "source_line": 417,
+      "text": "// We don't want to print too many newlines at the end, so handle newlines"
+    },
+    {
+      "source_line": 418,
+      "text": "// a little jankily like this."
+    },
+    {
+      "source_line": 439,
+      "text": "// Pretty-print these instead of just using the float display impl."
+    }
+  ],
+  "ownership": "Owned consuming merges and comparisons, borrowed names and formatting, explicit lifetime-tied row views; no shared/native resources.",
+  "adapters": "docs/perfrunner.md"
+}

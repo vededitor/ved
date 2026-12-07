@@ -1,0 +1,11 @@
+module main
+import predictionjumps
+fn main() {
+	path := 'workspace/src/file.v'.to_owned()
+	tail := predictionjumps.strip_first_path_component(&path) or { panic('missing tail') }
+	assert *tail.text == 'src/file.v'
+	assert path == 'workspace/src/file.v'
+	excerpt := predictionjumps.Excerpt{path: path.clone(), content: 'owned'.to_owned()}
+	copy := excerpt.clone()
+	assert excerpt.content == copy.content
+}

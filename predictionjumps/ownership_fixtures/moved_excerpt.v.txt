@@ -1,0 +1,8 @@
+module main
+import predictionjumps
+fn consume(value predictionjumps.Excerpt) int { return value.content.len }
+fn main() {
+	excerpt := predictionjumps.Excerpt{path: 'file'.to_owned(), content: 'text'.to_owned()}
+	assert consume(excerpt) == 4
+	println(excerpt.content) // expected: use of moved value: `excerpt.content`
+}

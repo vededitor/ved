@@ -1,0 +1,243 @@
+{
+  "module": "predictionjumps",
+  "rank": 598,
+  "source_path": "crates/edit_prediction_metrics/src/jumps.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "607cfab5949a44830d0242f0ad00a456bbaad6e6",
+  "production_ranges": [
+    [
+      1,
+      456
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl LineFileClassification",
+      "source_line": 44,
+      "file": "predictionjumps/metrics.v",
+      "symbols": [
+        "new_classification"
+      ]
+    },
+    {
+      "rust": "lines_counts",
+      "rust_owner": "impl LineFileClassification",
+      "source_line": 68,
+      "file": "predictionjumps/metrics.v",
+      "symbols": [
+        "LineFileClassification.lines_counts"
+      ]
+    },
+    {
+      "rust": "files_counts",
+      "rust_owner": "impl LineFileClassification",
+      "source_line": 76,
+      "file": "predictionjumps/metrics.v",
+      "symbols": [
+        "LineFileClassification.files_counts"
+      ]
+    },
+    {
+      "rust": "patch_location_match",
+      "rust_owner": "free",
+      "source_line": 85,
+      "file": "predictionjumps/metrics.v",
+      "symbols": [
+        "patch_location_match"
+      ]
+    },
+    {
+      "rust": "editable_context_coverage",
+      "rust_owner": "free",
+      "source_line": 106,
+      "file": "predictionjumps/metrics.v",
+      "symbols": [
+        "editable_context_coverage"
+      ]
+    },
+    {
+      "rust": "expected_context",
+      "rust_owner": "free",
+      "source_line": 143,
+      "file": "predictionjumps/metrics.v",
+      "symbols": [
+        "expected_context"
+      ]
+    },
+    {
+      "rust": "retrieved_context",
+      "rust_owner": "free",
+      "source_line": 235,
+      "file": "predictionjumps/metrics.v",
+      "symbols": [
+        "retrieved_context"
+      ]
+    },
+    {
+      "rust": "normalize_actual_paths",
+      "rust_owner": "free",
+      "source_line": 250,
+      "file": "predictionjumps/metrics.v",
+      "symbols": [
+        "normalize_actual_paths"
+      ]
+    },
+    {
+      "rust": "normalize_actual_path",
+      "rust_owner": "free",
+      "source_line": 270,
+      "file": "predictionjumps/metrics.v",
+      "symbols": [
+        "normalize_actual_path"
+      ]
+    },
+    {
+      "rust": "strip_first_path_component",
+      "rust_owner": "free",
+      "source_line": 284,
+      "file": "predictionjumps/metrics.v",
+      "symbols": [
+        "strip_first_path_component"
+      ]
+    },
+    {
+      "rust": "match_anchor_rows",
+      "rust_owner": "free",
+      "source_line": 290,
+      "file": "predictionjumps/metrics.v",
+      "symbols": [
+        "match_anchor_rows"
+      ]
+    },
+    {
+      "rust": "match_rows_with_window",
+      "rust_owner": "free",
+      "source_line": 315,
+      "file": "predictionjumps/metrics.v",
+      "symbols": [
+        "match_rows_with_window"
+      ]
+    },
+    {
+      "rust": "insert_anchor_row",
+      "rust_owner": "free",
+      "source_line": 331,
+      "file": "predictionjumps/metrics.v",
+      "symbols": [
+        "insert_anchor_row"
+      ]
+    },
+    {
+      "rust": "insert_row",
+      "rust_owner": "free",
+      "source_line": 346,
+      "file": "predictionjumps/metrics.v",
+      "symbols": [
+        "insert_row"
+      ]
+    },
+    {
+      "rust": "classify_retrieved_rows",
+      "rust_owner": "free",
+      "source_line": 353,
+      "file": "predictionjumps/metrics.v",
+      "symbols": [
+        "classify_retrieved_rows"
+      ]
+    },
+    {
+      "rust": "count_missing_rows",
+      "rust_owner": "free",
+      "source_line": 376,
+      "file": "predictionjumps/metrics.v",
+      "symbols": [
+        "count_missing_rows"
+      ]
+    },
+    {
+      "rust": "classify_values",
+      "rust_owner": "free",
+      "source_line": 398,
+      "file": "predictionjumps/metrics.v",
+      "symbols": [
+        "classify_values"
+      ]
+    },
+    {
+      "rust": "precision",
+      "rust_owner": "free",
+      "source_line": 408,
+      "file": "predictionjumps/metrics.v",
+      "symbols": [
+        "precision"
+      ]
+    },
+    {
+      "rust": "recall",
+      "rust_owner": "free",
+      "source_line": 421,
+      "file": "predictionjumps/metrics.v",
+      "symbols": [
+        "recall"
+      ]
+    },
+    {
+      "rust": "line_recall",
+      "rust_owner": "free",
+      "source_line": 434,
+      "file": "predictionjumps/metrics.v",
+      "symbols": [
+        "line_recall"
+      ]
+    },
+    {
+      "rust": "f1",
+      "rust_owner": "free",
+      "source_line": 442,
+      "file": "predictionjumps/metrics.v",
+      "symbols": [
+        "f1"
+      ]
+    },
+    {
+      "rust": "f1_from_precision_and_recall",
+      "rust_owner": "free",
+      "source_line": 449,
+      "file": "predictionjumps/metrics.v",
+      "symbols": [
+        "f1_from_precision_and_recall"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 18,
+      "text": "/// Line- and file-level precision/recall/F1 over TP/FP/FN counts."
+    },
+    {
+      "source_line": 19,
+      "text": "///"
+    },
+    {
+      "source_line": 20,
+      "text": "/// Shared shape for two metrics with the same structure: how much expected"
+    },
+    {
+      "source_line": 21,
+      "text": "/// edit context was retrieved (`EditableContextCoverage`) and how well"
+    },
+    {
+      "source_line": 22,
+      "text": "/// predicted edit locations match expected ones (`PatchLocationMatch`)."
+    },
+    {
+      "source_line": 85,
+      "text": "/// Measures how well an actual patch's edited file/line locations match an expected patch."
+    },
+    {
+      "source_line": 106,
+      "text": "/// Measures how much expected edit context was retrieved and how much unrelated context was retrieved."
+    }
+  ]
+}

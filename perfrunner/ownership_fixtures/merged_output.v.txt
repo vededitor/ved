@@ -1,0 +1,10 @@
+import perfrunner
+
+fn main() {
+	mut target := perfrunner.blank()
+	mut other := perfrunner.blank()
+	name := 'owned'.to_owned()
+	other.failure(&name, none, none, .skipped)
+	target.merge(other, none)
+	println(other.is_empty()) // expected: use of moved value:
+}

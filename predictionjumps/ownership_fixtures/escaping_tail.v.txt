@@ -1,0 +1,7 @@
+module main
+import predictionjumps
+fn escape() ?predictionjumps.PathTail {
+	path := 'workspace/file'.to_owned()
+	return predictionjumps.strip_first_path_component(&path) // expected: cannot return a reference to local storage `path`
+}
+fn main() { _ := escape() }
