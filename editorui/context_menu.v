@@ -24,6 +24,7 @@ const tab_menu_items = [
 	ContextMenuItem{ .close_tab, 'Close Tab' },
 	ContextMenuItem{ .close_other_tabs, 'Close Other Tabs' },
 	ContextMenuItem{ .close_tabs_to_right, 'Close Tabs to the Right' },
+	ContextMenuItem{ .close_all_tabs, 'Close All Tabs' },
 	ContextMenuItem{ .move_tab_left, 'Move Tab Left' },
 	ContextMenuItem{ .move_tab_right, 'Move Tab Right' },
 	ContextMenuItem{ .reopen_tab, 'Reopen Closed Tab' },

@@ -99,12 +99,19 @@ tabs open, including any unsaved edits you had chosen to discard earlier in
 the sequence. Any saves made before canceling stay on disk.
 
 Right-click a tab for **Close Tab**, **Close Other Tabs**, **Close Tabs to the
-Right**, and **Reopen Closed Tab**. A macOS Control-click also opens the menu.
-Press Shift+F10 from the editor to open the active tab's menu with the keyboard.
+Right**, **Close All Tabs**, and **Reopen Closed Tab**. A macOS Control-click
+also opens the menu. Press Shift+F10 from the editor to open the active tab's
+menu with the keyboard.
 
 **Close Tabs to the Right** closes only the tabs after the clicked tab, or
 after the active tab when run from the Command Palette. The active tab stays
 active if it is kept. Cancel from an unsaved-change prompt keeps all tabs open.
+
+Run **Close All Tabs** from the tab menu or Command Palette to close every open
+tab and start with a fresh untitled buffer in the same window. The command
+prompts for unsaved edits before closing any tab. Cancel keeps every tab open
+and preserves edits marked for discard. Any completed saves stay on disk. Use
+**Reopen Closed Tab** to bring saved files back.
 
 **Move Tab Left** and **Move Tab Right** exchange a tab with its neighbor. The
 tab menu moves the clicked tab, and the Command Palette moves the active tab.
@@ -568,6 +575,11 @@ checks covered duplicate filenames, hidden and untitled tabs, cancellation,
 and preservation of unsaved edits and tab order. Ownership and ASan/UBSan
 checks passed with unmodified upstream **V 0.5.3 d298d1f** at source revision
 `d298d1f01774cdf430d53b8d2bda8603b956db6b`.
+
+Close All Tabs passed the macOS AppKit and Linux arm64 X11 suites. Integration
+checks covered canceling Save As, keeping the window open, and reopening saved
+files. Ownership and ASan/UBSan checks passed with unmodified upstream
+**V 0.5.3 f5607e9** at source revision `f5607e994982734daef5bd5aa3c24863cc3fc87c`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

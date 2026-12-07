@@ -379,6 +379,9 @@ xdotool key --clearmodifiers Return
 xdotool type --clearmodifiers --delay 15 'save-all-named'
 xdotool key --clearmodifiers Return
 wait_for_tab save-all-named.txt
+xdotool mousemove --window "$window_id" 270 16 click 3
+xdotool key --clearmodifiers Down Down Down Return
+wait_for_tab Untitled
 xdotool key --clearmodifiers ctrl+q
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

@@ -147,6 +147,7 @@ fn main() {
 	check_document_tabs(&root)
 	check_close_other_tabs(&root) or { panic(err) }
 	check_close_tabs_to_right(&root) or { panic(err) }
+	check_close_all_tabs(&root) or { panic(err) }
 	check_tab_menu(&root) or { panic(err) }
 	check_move_tabs(&root) or { panic(err) }
 	check_tab_drag(&root) or { panic(err) }

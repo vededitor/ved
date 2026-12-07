@@ -36,6 +36,7 @@ enum PendingAction {
 	close_tab
 	close_other_tabs
 	close_tabs_to_right
+	close_all_tabs
 	quit
 	save_all
 }

@@ -170,8 +170,9 @@ fn (mut editor Editor) confirm_tab_close(index int) {
 }
 
 fn (mut editor Editor) advance_close_tabs() {
-	keep := if editor.pending == .quit { -1 } else { editor.tab_to_keep }
-	first := if editor.pending == .close_tabs_to_right { keep + 1 } else { 0 }
+	action := editor.pending
+	keep := if action == .quit { -1 } else { editor.tab_to_keep }
+	first := if action == .close_tabs_to_right { keep + 1 } else { 0 }
 	// Defer removal until every dirty tab is resolved so Cancel keeps all buffers.
 	for index in editor.next_close_tab .. editor.tabs.len {
 		if index == keep || !editor.tabs[index].document.is_dirty() { continue }
@@ -180,13 +181,19 @@ fn (mut editor Editor) advance_close_tabs() {
 		return
 	}
 	editor.pending = .none
-	if keep < 0 {
+	if action == .quit {
 		editor.running = false
 		return
 	}
-	editor.activate_tab(editor.tab_after_close)
+	last := editor.tabs.len - 1
+	if action == .close_all_tabs {
+		// Install the replacement before removing the existing tabs.
+		editor.add_tab(editorapp.new_untitled())
+	} else {
+		editor.activate_tab(editor.tab_after_close)
+	}
 	// Removing from the right preserves the positions used by Reopen Closed Tab.
-	for index := editor.tabs.len - 1; index >= first; index-- {
+	for index := last; index >= first; index-- {
 		if index != keep { editor.remove_tab(index) }
 	}
 }

@@ -250,6 +250,64 @@ fn check_close_tabs_to_right(root &string) ! {
 	println('editor integration: Close Tabs to the Right keeps earlier edits and active tabs, supports cancel, and preserves reopen order')
 }
 
+fn check_close_all_tabs(root &string) ! {
+	first := os.join_path(*root, 'close-all-first.txt')
+	second := os.join_path(*root, 'close-all-second.txt')
+	scratch := os.join_path(*root, 'close-all-scratch.txt')
+	os.write_file(first, 'first')!
+	os.write_file(second, 'second')!
+	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(680, 320)!, 680, 320)!
+	control := platform.mod_control
+	reopen := control | platform.mod_shift
+	send(mut editor, 0, 0, 'edit ')
+	editor.open_path(second.clone())!
+	send(mut editor, 0, 0, 'edit ')
+	send(mut editor, `n`, control, '')
+	send(mut editor, 0, 0, 'scratch edit')
+
+	open_command_palette(mut editor, 'close all tabs')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .confirm_discard && editor.document().text() == 'edit first'
+	send(mut editor, `d`, 0, '')
+	assert editor.prompt == .confirm_discard && editor.document().text() == 'edit second'
+	send(mut editor, `s`, 0, '')
+	assert editor.prompt == .confirm_discard && editor.document().text() == 'scratch edit'
+	send(mut editor, `s`, 0, '')
+	submit_save_path(mut editor, &second)
+	assert editor.prompt == .save_as && editor.status.contains('already open')
+	send(mut editor, platform.key_escape, 0, '')
+	assert editor.running && editor.prompt == .none && editor.status == 'Close All Tabs canceled.'
+	assert editor.document().text() == 'scratch edit' && editor.document().is_dirty()
+	send(mut editor, platform.key_tab, control, '')
+	assert editor.document().text() == 'edit first' && editor.document().is_dirty()
+	assert os.read_file(first)! == 'first'
+	send(mut editor, platform.key_tab, control, '')
+	assert editor.document().text() == 'edit second' && !editor.document().is_dirty()
+	assert os.read_file(second)! == 'edit second'
+
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: 36, y: 16 })!
+	assert editor.prompt == .tab_menu
+	for _ in 0 .. 3 { send(mut editor, platform.key_down, 0, '') }
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .confirm_discard && editor.document().path == os.real_path(first)
+	send(mut editor, `d`, 0, '')
+	assert editor.prompt == .confirm_discard && editor.document().text() == 'scratch edit'
+	send(mut editor, `s`, 0, '')
+	submit_save_path(mut editor, &scratch)
+	assert editor.running && editor.prompt == .none && editor.document().path.len == 0
+	assert !editor.document().is_dirty() && editor.document().text() == ''
+	send(mut editor, platform.key_tab, control, '')
+	assert editor.document().path.len == 0
+
+	send(mut editor, `t`, reopen, '')
+	assert editor.document().path == os.real_path(first) && editor.document().text() == 'first'
+	send(mut editor, `t`, reopen, '')
+	assert editor.document().path == os.real_path(second) && editor.document().text() == 'edit second'
+	send(mut editor, `t`, reopen, '')
+	assert editor.document().path == os.real_path(scratch) && editor.document().text() == 'scratch edit'
+	println('editor integration: Close All Tabs preserves buffers on cancel, keeps the window open, and restores saved tabs')
+}
+
 fn check_tab_menu(root &string) ! {
 	project := os.join_path(*root, 'tab-menu')
 	os.mkdir(project)!

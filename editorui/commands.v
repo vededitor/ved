@@ -18,6 +18,7 @@ enum EditorCommand {
 	close_tab
 	close_other_tabs
 	close_tabs_to_right
+	close_all_tabs
 	reopen_tab
 	switch_tab
 	next_tab
@@ -128,6 +129,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.close_tabs_to_right {
 			editor.close_tabs_to_right(active)
+			return
+		}
+		.close_all_tabs {
+			editor.begin_close_tabs(.close_all_tabs, -1)
 			return
 		}
 		.reopen_tab {
