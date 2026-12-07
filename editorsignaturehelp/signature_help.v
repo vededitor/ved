@@ -286,9 +286,16 @@ pub fn (mut editor Editor) complete_signature_help(id u64, responses []ServerHel
  return true
 }
 pub fn (mut state SignatureHelpState) set_task(task SignatureTask) { state.task = task; state.hidden_by = none }
-pub fn (mut state SignatureHelpState) popover_mut() ?&SignatureHelpPopover {
- if !state.shown { return none }
- return &state.popover_value
+// Keep mutable access inside a scoped visit: an optional returned reference is
+// not reliably constrained by the current ownership compiler.
+pub interface PopoverUpdate {
+mut:
+ apply(mut SignatureHelpPopover)
+}
+pub fn (mut state SignatureHelpState) popover_mut(mut update PopoverUpdate) bool {
+ if !state.shown { return false }
+ update.apply(mut state.popover_value)
+ return true
 }
 pub fn (mut state SignatureHelpState) set_popover(popover SignatureHelpPopover) { state.popover_value = popover; state.shown = true; state.hidden_by = none }
 pub fn (mut state SignatureHelpState) hide(reason HiddenBy) {

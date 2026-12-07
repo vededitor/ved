@@ -1,7 +1,17 @@
 module main
 import editorsignaturehelp
+struct SignatureEdit {}
+fn (mut _ SignatureEdit) apply(mut popover editorsignaturehelp.SignatureHelpPopover) {
+ popover.current_signature = 2
+}
 fn main() {
  editor := editorsignaturehelp.new_editor('call()'.to_owned(), [])
  assert editor.auto_signature_help_enabled()
  assert editor.auto_signature_help_enabled()
+ mut state := editorsignaturehelp.SignatureHelpState{}
+ mut update := SignatureEdit{}
+ assert !state.popover_mut(mut update)
+ state.set_popover(editorsignaturehelp.SignatureHelpPopover{})
+ assert state.popover_mut(mut update)
+ assert state.popover_value.current_signature == 2
 }

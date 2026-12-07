@@ -39,17 +39,30 @@ fn test_task_cancellation_delay_and_render() {
  assert editor.complete_signature_help(3, [], false)
  assert !editor.signature_help_state.is_shown()
 }
-fn test_highlight_merge_and_popover_borrow() {
+struct SelectSignature {
+mut:
+ calls int
+}
+fn (mut update SelectSignature) apply(mut popover SignatureHelpPopover) {
+ popover.current_signature = 3
+ update.calls++
+}
+fn test_highlight_merge_and_scoped_popover_mutation() {
  first := [Highlight{Range{1, 4}, HighlightStyle{underline: true}}]
  second := [Highlight{Range{0, 6}, HighlightStyle{color: u32(123)}}]
  merged := combine_highlights(&first, &second)
  assert merged.len == 3
  assert merged[1].style.underline && (merged[1].style.color or { 0 }) == u32(123)
  mut state := SignatureHelpState{}
+ mut update := SelectSignature{}
+ assert !state.popover_mut(mut update)
+ assert update.calls == 0
  state.set_popover(SignatureHelpPopover{})
- mut popover := state.popover_mut() or { panic('missing popover') }
- popover.current_signature = 3
- assert popover.current_signature == 3
+ assert state.popover_mut(mut update)
+ assert state.popover_value.current_signature == 3 && update.calls == 1
+ state.hide(.escape)
+ assert !state.popover_mut(mut update)
+ assert update.calls == 1
 }
 
 fn test_markdown_url_callback_uses_weak_workspace() {
