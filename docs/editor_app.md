@@ -93,6 +93,11 @@ asks whether to save, discard, or cancel. Quit checks each dirty tab, and
 canceling keeps the unsaved buffers open. Save As checks for an existing tab
 for the destination before prompting to overwrite a file.
 
+**Close Other Tabs** in the Command Palette closes every tab except the active
+one. It asks about unsaved changes in the tabs being closed. Cancel keeps all
+tabs open, including any unsaved edits you had chosen to discard earlier in
+the sequence. Any saves made before canceling stay on disk.
+
 **Save All** saves modified tabs in tab order. It asks for a path for each
 untitled tab and returns to the original tab when all saves succeed. A canceled
 prompt or failed save leaves any earlier saves in place and keeps the remaining
@@ -510,6 +515,11 @@ Save All passed application tests on macOS and Linux arm64, including canceled
 Save As, disk conflicts, and live AppKit and X11 shortcuts. Ownership checks
 and ASan/UBSan passed with unmodified upstream **V 0.5.3 1662acf** at source
 revision `1662acf473ae1eaa9bd3e894cbb8e0d03cffaf7e`.
+
+Close Other Tabs passed application tests on macOS and Linux arm64, including
+canceling Save As, reopening files in tab order, and live X11 palette dispatch.
+The AppKit suite, ownership checks, and ASan/UBSan passed with unmodified
+upstream **V 0.5.3 dcfd8c2** at source revision `dcfd8c2c7745562060e329caecbf760da5232b49`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

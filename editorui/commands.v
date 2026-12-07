@@ -16,6 +16,7 @@ enum EditorCommand {
 	save_as
 	reload
 	close_tab
+	close_other_tabs
 	reopen_tab
 	next_tab
 	previous_tab
@@ -115,6 +116,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.close_tab {
 			editor.close_tab(active)
+			return
+		}
+		.close_other_tabs {
+			editor.close_other_tabs()
 			return
 		}
 		.reopen_tab {

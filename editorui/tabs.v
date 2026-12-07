@@ -88,13 +88,49 @@ fn (mut editor Editor) cycle_tab(backwards bool) {
 fn (mut editor Editor) close_tab(index int) {
 	editor.cancel_paste()
 	if editor.tabs[index].document.is_dirty() {
-		editor.activate_tab(index)
 		editor.pending = .close_tab
-		editor.prompt = .confirm_discard
-		editor.needs_redraw = true
+		editor.confirm_tab_close(index)
 		return
 	}
 	editor.remove_tab(index)
+}
+
+fn (mut editor Editor) close_other_tabs() {
+	if editor.tabs.len <= 1 {
+		editor.report('No other tabs to close.')
+		return
+	}
+	editor.pending = .close_other_tabs
+	editor.tab_to_keep = editor.active_tab
+	editor.next_close_tab = 0
+	editor.finish_pending()
+}
+
+fn (mut editor Editor) confirm_tab_close(index int) {
+	editor.activate_tab(index)
+	editor.prompt = .confirm_discard
+	editor.needs_redraw = true
+}
+
+fn (mut editor Editor) advance_close_tabs() {
+	keep := if editor.pending == .close_other_tabs { editor.tab_to_keep } else { -1 }
+	// Defer removal until every dirty tab is resolved so Cancel keeps all buffers.
+	for index in editor.next_close_tab .. editor.tabs.len {
+		if index == keep || !editor.tabs[index].document.is_dirty() { continue }
+		editor.next_close_tab = index + 1
+		editor.confirm_tab_close(index)
+		return
+	}
+	editor.pending = .none
+	if keep < 0 {
+		editor.running = false
+		return
+	}
+	editor.activate_tab(keep)
+	// Removing from the right preserves the positions used by Reopen Closed Tab.
+	for index := editor.tabs.len - 1; index >= 0; index-- {
+		if index != keep { editor.remove_tab(index) }
+	}
 }
 
 fn (mut editor Editor) remove_tab(index int) {

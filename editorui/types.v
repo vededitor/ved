@@ -32,6 +32,7 @@ pub enum PromptKind {
 enum PendingAction {
 	none
 	close_tab
+	close_other_tabs
 	quit
 	save_all
 }
@@ -72,7 +73,8 @@ mut:
 	project_search    ProjectTextSearch
 	project_search_options editorapp.SearchOptions
 	pending           PendingAction
-	next_quit_tab     int
+	next_close_tab    int
+	tab_to_keep       int
 	save_all          SaveAll
 	prompt_text       string
 	prompt_cursor     int

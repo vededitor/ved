@@ -109,6 +109,76 @@ fn check_document_tabs(root &string) {
 	println('editor integration: tab state, path aliases, tab close, and multi-document quit passed')
 }
 
+fn close_other_tabs_from_palette(mut editor editorui.Editor) {
+	open_command_palette(mut editor, 'close other tabs')
+	send(mut editor, platform.key_enter, 0, '')
+}
+
+fn check_close_other_tabs(root &string) ! {
+	left := os.join_path(*root, 'close-others-left.txt')
+	keep := os.join_path(*root, 'close-others-keep.txt')
+	right := os.join_path(*root, 'close-others-right.txt')
+	scratch := os.join_path(*root, 'close-others-scratch.txt')
+	os.write_file(left, 'left')!
+	os.write_file(keep, 'keep')!
+	os.write_file(right, 'right')!
+	mut editor := editorui.new_editor(editorapp.open_document(left.clone())!, platform.headless(680, 320)!, 680, 320)!
+	control := platform.mod_control
+	reopen := control | platform.mod_shift
+	close_other_tabs_from_palette(mut editor)
+	assert editor.running && editor.prompt == .none && editor.status == 'No other tabs to close.'
+	send(mut editor, 0, 0, 'edit ')
+	editor.open_path(keep.clone())!
+	send(mut editor, 0, 0, 'edit ')
+	send(mut editor, `a`, control, '')
+	editor.open_path(right.clone())!
+	send(mut editor, 0, 0, 'edit ')
+	send(mut editor, `n`, control, '')
+	send(mut editor, 0, 0, 'untitled edits')
+	editor.open_path(keep.clone())!
+	close_other_tabs_from_palette(mut editor)
+	assert editor.prompt == .confirm_discard && editor.document().text() == 'edit left'
+	send(mut editor, `d`, 0, '')
+	assert editor.prompt == .confirm_discard && editor.document().text() == 'edit right'
+	send(mut editor, `d`, 0, '')
+	assert editor.prompt == .confirm_discard && editor.document().text() == 'untitled edits'
+	send(mut editor, `s`, 0, '')
+	assert editor.prompt == .save_as
+	send(mut editor, platform.key_escape, 0, '')
+	assert editor.prompt == .none && editor.status == 'Close Other Tabs canceled.'
+	assert editor.document().text() == 'untitled edits' && !os.exists(scratch)
+	editor.open_path(left.clone())!
+	assert editor.document().text() == 'edit left' && editor.document().is_dirty()
+	editor.open_path(right.clone())!
+	assert editor.document().text() == 'edit right' && editor.document().is_dirty()
+
+	editor.open_path(keep.clone())!
+	close_other_tabs_from_palette(mut editor)
+	assert editor.prompt == .confirm_discard && editor.document().path == os.real_path(left)
+	send(mut editor, `s`, 0, '')
+	assert editor.prompt == .confirm_discard && editor.document().path == os.real_path(right)
+	assert os.read_file(left)! == 'edit left'
+	send(mut editor, `d`, 0, '')
+	assert editor.prompt == .confirm_discard && editor.document().text() == 'untitled edits'
+	send(mut editor, `s`, 0, '')
+	submit_save_path(mut editor, &scratch)
+	assert editor.running && editor.prompt == .none && editor.document().path == os.real_path(keep)
+	assert editor.document().selected_text() == 'edit keep' && editor.document().is_dirty()
+	send(mut editor, platform.key_tab, control, '')
+	assert editor.document().path == os.real_path(keep) && os.read_file(keep)! == 'keep'
+	send(mut editor, `t`, reopen, '')
+	assert editor.document().path == os.real_path(left) && editor.document().text() == 'edit left'
+	send(mut editor, `t`, reopen, '')
+	assert editor.document().path == os.real_path(right) && editor.document().text() == 'right'
+	send(mut editor, `t`, reopen, '')
+	assert editor.document().path == os.real_path(scratch) && editor.document().text() == 'untitled edits'
+	send(mut editor, platform.key_tab, control, '')
+	assert editor.document().path == os.real_path(left)
+	send(mut editor, platform.key_tab, control, '')
+	assert editor.document().path == os.real_path(keep)
+	println('editor integration: Close Other Tabs preserves edits on cancel and restores closed files in tab order')
+}
+
 fn check_reopen_closed_tabs(root &string) ! {
 	first := os.join_path(*root, 'reopen-first.txt')
 	second := os.join_path(*root, 'reopen-second.txt')

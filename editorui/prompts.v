@@ -20,7 +20,7 @@ fn (mut editor Editor) request_quit() {
 	if editor.pending == .quit { return }
 	editor.cancel_paste()
 	editor.pending = .quit
-	editor.next_quit_tab = 0
+	editor.next_close_tab = 0
 	editor.finish_pending()
 }
 
@@ -37,28 +37,18 @@ fn (mut editor Editor) finish_pending() {
 			editor.save_all.saved++
 			editor.advance_save_all()
 		}
-		.quit {
-			// Leave discarded buffers alive until the window closes. Canceling
-			// a later prompt can then keep every buffer that is still unsaved.
-			for index in editor.next_quit_tab .. editor.tabs.len {
-				if editor.tabs[index].document.is_dirty() {
-					editor.next_quit_tab = index + 1
-					editor.activate_tab(index)
-					editor.prompt = .confirm_discard
-					editor.needs_redraw = true
-					return
-				}
-			}
-			editor.pending = .none
-			editor.running = false
-		}
+		.close_other_tabs, .quit { editor.advance_close_tabs() }
 	}
 }
 
 fn (mut editor Editor) cancel_prompt() {
 	preserve_scroll := editor.prompt in [.go_to_line, .project_search, .confirm_reload, .line_ending,
 		.command_palette, .new_project_file, .new_project_folder, .rename_project_entry, .move_project_entry, .project_menu]
-	message := if editor.pending == .save_all { 'Save All canceled. ' + editor.save_all.summary() } else { ''.to_owned() }
+	message := match editor.pending {
+		.save_all { 'Save All canceled. ' + editor.save_all.summary() }
+		.close_other_tabs { 'Close Other Tabs canceled.'.to_owned() }
+		else { ''.to_owned() }
+	}
 	editor.dismiss_prompt()
 	editor.pending = .none
 	editor.pending_save_path = ''

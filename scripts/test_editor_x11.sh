@@ -349,6 +349,10 @@ xdotool type --clearmodifiers --delay 15 "$save_all_scratch"
 xdotool key --clearmodifiers Return
 wait_for_tab save-all-scratch.txt
 [[ "$(cat "$save_all_scratch")" == 'untitled edit' ]]
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Close Other Tabs'
+xdotool key --clearmodifiers Return ctrl+shift+t
+wait_for_tab roundtrip.txt
 xdotool key --clearmodifiers ctrl+q
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi
@@ -357,4 +361,4 @@ done
 if kill -0 "$editor_pid" 2>/dev/null; then printf 'Editor failed to close.\n' >&2; exit 1; fi
 wait "$editor_pid"
 editor_pid=""
-printf 'X11 application: project browsing, refresh, active file reveal, context menu, path copy, file creation, rename and move, search, tabs, navigation, line editing, clipboard, Save and Save All, undo, resize and close passed\n'
+printf 'X11 application: project browsing, refresh, active file reveal, context menu, path copy, file creation, rename and move, search, tabs, Close Other Tabs, navigation, line editing, clipboard, Save and Save All, undo, resize and close passed\n'

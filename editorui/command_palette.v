@@ -25,6 +25,7 @@ const command_specs = [
 	CommandSpec{ .save_as, 'Save As', 'Ctrl+Shift+S' },
 	CommandSpec{ .reload, 'Reload File', 'Ctrl+Shift+R' },
 	CommandSpec{ .close_tab, 'Close Tab', 'Ctrl+W' },
+	CommandSpec{ .close_other_tabs, 'Close Other Tabs', '' },
 	CommandSpec{ .reopen_tab, 'Reopen Closed Tab', 'Ctrl+Shift+T' },
 	CommandSpec{ .next_tab, 'Next Tab', 'Ctrl+Tab' },
 	CommandSpec{ .previous_tab, 'Previous Tab', 'Ctrl+Shift+Tab' },
