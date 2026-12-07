@@ -53,6 +53,8 @@ const command_specs = [
 	CommandSpec{ .toggle_comment, 'Toggle Line Comment', 'Ctrl+/' },
 	CommandSpec{ .newline_above, 'Newline Above', 'Ctrl+Shift+Enter' },
 	CommandSpec{ .newline_below, 'Newline Below', 'Ctrl+Enter' },
+	CommandSpec{ .convert_indentation_to_spaces, 'Convert Indentation to Spaces', '' },
+	CommandSpec{ .convert_indentation_to_tabs, 'Convert Indentation to Tabs', '' },
 	CommandSpec{ .delete_lines, 'Delete Line', 'Ctrl+Shift+K' },
 	CommandSpec{ .delete_to_beginning_of_line, 'Delete to Beginning of Line', '' },
 	CommandSpec{ .delete_to_end_of_line, 'Delete to End of Line', '' },

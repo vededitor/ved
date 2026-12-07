@@ -45,6 +45,8 @@ enum EditorCommand {
 	toggle_comment
 	newline_above
 	newline_below
+	convert_indentation_to_spaces
+	convert_indentation_to_tabs
 	delete_lines
 	delete_to_beginning_of_line
 	delete_to_end_of_line
@@ -236,6 +238,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		.toggle_comment { editor.tabs[active].document.toggle_line_comment() or { editor.report(err.msg()) } }
 		.newline_above, .newline_below {
 			editor.tabs[active].document.insert_adjacent_line(command == .newline_below) or { editor.report(err.msg()) }
+		}
+		.convert_indentation_to_spaces, .convert_indentation_to_tabs {
+			use_tabs := command == .convert_indentation_to_tabs
+			editor.tabs[active].document.convert_indentation(use_tabs) or { editor.report(err.msg()) }
 		}
 		.delete_lines { editor.tabs[active].document.delete_lines() or { editor.report(err.msg()) } }
 		.delete_to_beginning_of_line, .delete_to_end_of_line, .cut_to_end_of_line {

@@ -77,6 +77,63 @@ fn indent_level(use_tabs bool) string {
 	return if use_tabs { '\t'.to_owned() } else { ' '.repeat(indent_width) }
 }
 
+pub fn (mut d Document) convert_indentation(use_tabs bool) ! {
+	if d.read_only { return error('The document is read-only.') }
+	rows := d.selected_or_all_rows()
+	mut edits := []tb.TextEdit{}
+	for row in rows.first .. rows.last + 1 {
+		start := d.line_start(row)
+		end := d.line_indentation(row).end
+		if start == end { continue }
+		columns := d.indentation_columns(start, end)
+		text := if use_tabs {
+			'\t'.repeat(columns / indent_width) + ' '.repeat(columns % indent_width)
+		} else {
+			' '.repeat(columns)
+		}
+		if d.buffer.snapshot_value.visible_text[start..end] == text {
+			drop_owned(text)
+			continue
+		}
+		edits << tb.TextEdit{ range: tb.Range[int]{ start: start, end: end }, text: text }
+	}
+	if edits.len == 0 { return }
+	selection := SelectionState{
+		anchor: d.converted_indentation_offset(d.anchor, &edits, use_tabs)
+		cursor: d.converted_indentation_offset(d.cursor, &edits, use_tabs)
+	}
+	d.apply_separate_edits(edits, selection)
+}
+
+fn (d &Document) indentation_columns(start int, end int) int {
+	mut columns := 0
+	for offset in start .. end {
+		byte := d.buffer.snapshot_value.visible_text[offset]
+		columns += if byte == `\t` { indent_width - columns % indent_width } else { 1 }
+	}
+	return columns
+}
+
+fn (d &Document) converted_indentation_offset(offset int, edits &[]tb.TextEdit, use_tabs bool) int {
+	mut adjusted := offset
+	for edit in edits {
+		start := edit.range.start
+		end := edit.range.end
+		if offset <= start { break }
+		if offset < end {
+			columns := d.indentation_columns(start, offset)
+			if !use_tabs { return adjusted - (offset - start) + columns }
+			total := d.indentation_columns(start, end)
+			tab_columns := total - total % indent_width
+			// A caret inside a newly formed tab moves to its leading edge.
+			indent_offset := imin(columns, tab_columns) / indent_width + imax(0, columns - tab_columns)
+			return adjusted - (offset - start) + indent_offset
+		}
+		adjusted += edit.text.len - (end - start)
+	}
+	return adjusted
+}
+
 pub fn (mut d Document) insert_tab() ! {
 	if d.has_selection() {
 		d.adjust_indentation(false)!

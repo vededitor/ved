@@ -7,6 +7,10 @@ import editorui
 
 fn check_editor_indentation() ! {
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	check_tab_stops(mut editor.window, 16)!
+	check_tab_stops(mut editor.window, 19)!
+	editor.handle_event(&platform.Event{ kind: .resize, width: 481, height: 320 })!
+	check_tab_stops(mut editor.window, 19)!
 	send(mut editor, 0, 0, '    first'.to_owned())
 	send(mut editor, platform.key_end, 0, ''.to_owned())
 	send(mut editor, platform.key_enter, 0, ''.to_owned())
@@ -36,4 +40,12 @@ fn check_editor_indentation() ! {
 	send(mut editor, platform.key_backspace, 0, ''.to_owned())
 	assert editor.document().text() == ''
 	println('editor integration: automatic indentation, bracket splitting, Tab, Shift+Tab, and grouped selection undo passed')
+}
+
+fn check_tab_stops(mut window platform.Window, size f64) ! {
+	tabbed := ' \t\tend'
+	spaced := '        end'
+	tab_x := window.caret_x(&tabbed, size, 3)!
+	space_x := window.caret_x(&spaced, size, 8)!
+	assert tab_x >= space_x - 0.1 && tab_x <= space_x + 0.1
 }

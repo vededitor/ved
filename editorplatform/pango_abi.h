@@ -114,5 +114,6 @@ typedef struct ZpList {
   struct ZpList *next;
 } ZpList;
 #define ZP_PANGO_WRAP_WORD_CHAR 2
+#define ZP_PANGO_TAB_LEFT 0
 #endif
 

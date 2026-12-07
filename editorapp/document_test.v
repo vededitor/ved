@@ -385,6 +385,47 @@ fn test_newline_below_at_end_of_file_leaves_the_caret_after_indent() {
 	assert empty.text() == '\n' && empty.cursor == 1
 }
 
+fn test_convert_indentation_preserves_selected_rows_and_crlf() {
+	original := 'head\r\n \tβ\tbody\r\n\t  last\r\n  \ttail'
+	mut document := new_document(original.clone()) or { panic(err) }
+	anchor := document.line_start(3)
+	cursor := document.line_start(1)
+	document.select_range(anchor, cursor)
+	document.convert_indentation(false) or { panic(err) }
+	spaces := 'head\r\n    β\tbody\r\n      last\r\n  \ttail'
+	assert document.buffer.snapshot_value.text_with_line_endings() == spaces
+	assert document.selected_text() == '    β\tbody\n      last\n'
+	assert document.anchor == document.line_start(3) && document.cursor == cursor
+	revision := document.revision()
+	document.convert_indentation(false) or { panic(err) }
+	assert document.revision() == revision
+
+	document.convert_indentation(true) or { panic(err) }
+	assert document.buffer.snapshot_value.text_with_line_endings() == 'head\r\n\tβ\tbody\r\n\t  last\r\n  \ttail'
+	assert document.selected_text() == '\tβ\tbody\n\t  last\n'
+	assert document.undo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == spaces
+	assert document.undo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == original
+	assert document.anchor == anchor && document.cursor == cursor
+}
+
+fn test_convert_indentation_keeps_the_caret_at_a_valid_tab_boundary() {
+	original := '  \tx\n      🙂'
+	mut document := new_document(original.clone()) or { panic(err) }
+	cursor := document.line_start(1) + 5
+	document.set_cursor(cursor, false)
+	document.convert_indentation(true) or { panic(err) }
+	assert document.text() == '\tx\n\t  🙂'
+	assert document.cursor == document.line_start(1) + 2 && !document.has_selection()
+	assert document.undo()
+	assert document.text() == original && document.cursor == cursor
+
+	document.set_cursor(document.line_start(1) + 2, false)
+	document.convert_indentation(true) or { panic(err) }
+	assert document.cursor == document.line_start(1) && !document.has_selection()
+}
+
 fn test_matching_brackets_skips_multiline_comments_and_strings() {
 	mut document := new_document('fn f() {\n  // } [\n  /* ([\n     } ] */\n  print("}")\n  items := ([foo])\n}\n') or { panic(err) }
 	document.path = 'code.v'

@@ -488,7 +488,7 @@ static NSDictionary *text_attributes(double size) {
     NSFont *font = [NSFont monospacedSystemFontOfSize:size weight:NSFontWeightRegular];
     NSMutableParagraphStyle *paragraph = [NSMutableParagraphStyle new];
     paragraph.tabStops = @[];
-    paragraph.defaultTabInterval = [@" " sizeWithAttributes:@{NSFontAttributeName: font}].width * 4;
+    paragraph.defaultTabInterval = [@" " sizeWithAttributes:@{NSFontAttributeName: font}].width * ZP_TAB_COLUMNS;
     return @{NSFontAttributeName: font, NSParagraphStyleAttributeName: paragraph};
 }
 

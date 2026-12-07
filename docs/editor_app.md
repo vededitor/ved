@@ -74,6 +74,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | New line or expand an empty bracket pair | Enter |
 | Insert a line above / below the caret's line | Ctrl+Shift+Enter / Ctrl+Enter |
 | Indent selected lines / outdent current or selected lines | Tab / Shift+Tab |
+| Convert leading indentation | **Convert Indentation to Spaces** / **Convert Indentation to Tabs** in the Command Palette |
 | Move the current line or selected lines | Alt+Up / Alt+Down |
 | Duplicate lines above or below | Alt+Shift+Up / Alt+Shift+Down |
 | Duplicate the selected text or current line | **Duplicate Selection** in the Command Palette |
@@ -228,6 +229,12 @@ selection direction and undo or redo as a single change.
 A level is one tab on tab-indented lines or four spaces on space-indented lines.
 An unindented line follows the first indented nonblank line in the document and
 defaults to a tab in a document with no indentation.
+
+**Convert Indentation to Spaces** and **Convert Indentation to Tabs** normalize
+the leading whitespace on selected lines, or throughout the file with no
+selection. Tabs advance to the next four-column stop on macOS and Linux, and
+tabs conversion leaves any remaining columns as spaces. Each conversion
+undoes in one step and restores the original caret and selection.
 
 Alt+Up and Alt+Down move the current line or selected block past its neighbor.
 Hold Shift to duplicate the lines in that direction. The caret and selection
@@ -797,6 +804,13 @@ The case-insensitive sort and duplicate removal commands passed live Linux
 arm64 X11 Command Palette and undo checks. Document tests covered Unicode
 case folding, CRLF, stable tie order, and caret placement. The macOS AppKit
 suite, ownership checks, and ASan/UBSan passed with unmodified upstream
+**V 0.5.3 b952d2c** at source revision `b952d2ce31638475bd171feacd5b6650b373e8be`.
+
+Indentation conversion passed live Linux arm64 X11 Command Palette and undo
+checks. The macOS and Linux integration suites measured matching tab and space
+positions at two font sizes and after a resize. Document tests covered mixed
+indentation, CRLF, and selection restoration. The macOS AppKit suite,
+ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 b952d2c** at source revision `b952d2ce31638475bd171feacd5b6650b373e8be`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and

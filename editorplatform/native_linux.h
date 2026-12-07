@@ -52,6 +52,7 @@ typedef struct zp_host {
  void *lc,*lpc,*lp,*lg,*lx;
  Display *display; Window window; void *im,*ic;
  void *surface,*cr,*layout,*font;
+ double tab_font_size;
  int width,height,headless,clip_depth;
  int click_count,click_x,click_y;
  uint32_t click_time;
@@ -94,6 +95,10 @@ typedef struct zp_host {
  void (*pango_layout_set_font_description)(void*,const void*);
  void (*pango_layout_set_text)(void*,const char*,int);
  void (*pango_layout_set_attributes)(void*,void*);
+ void (*pango_layout_set_tabs)(void*,void*);
+ void *(*pango_tab_array_new)(int,int);
+ void (*pango_tab_array_set_tab)(void*,int,int,int);
+ void (*pango_tab_array_free)(void*);
  void *(*pango_attr_list_new)(void);
  void (*pango_attr_list_insert)(void*,PangoAttribute*);
  void (*pango_attr_list_unref)(void*);
@@ -103,6 +108,7 @@ typedef struct zp_host {
  void (*pango_layout_set_wrap)(void*,int);
  const ZpList *(*pango_layout_get_lines_readonly)(void*);
  void (*pango_layout_get_pixel_size)(void*,int*,int*);
+ void (*pango_layout_get_size)(void*,int*,int*);
  int (*pango_layout_get_baseline)(void*);
  int (*pango_layout_xy_to_index)(void*,int,int,int*,int*);
  void (*pango_layout_get_cursor_pos)(void*,int,PangoRectangle*,PangoRectangle*);
@@ -214,10 +220,12 @@ static void *zp_open(const char*title,int width,int height,int headless) {
  ZP_BIND(lpc,pango_cairo_create_layout);ZP_BIND(lpc,pango_cairo_show_layout);ZP_BIND(lpc,pango_cairo_update_layout);
  ZP_BIND(lp,pango_font_description_from_string);ZP_BIND(lp,pango_font_description_set_absolute_size);ZP_BIND(lp,pango_font_description_free);
  ZP_BIND(lp,pango_layout_set_font_description);ZP_BIND(lp,pango_layout_set_text);ZP_BIND(lp,pango_layout_set_single_paragraph_mode);
+ ZP_BIND(lp,pango_layout_set_tabs);ZP_BIND(lp,pango_tab_array_new);ZP_BIND(lp,pango_tab_array_set_tab);ZP_BIND(lp,pango_tab_array_free);
  ZP_BIND(lp,pango_layout_set_width);ZP_BIND(lp,pango_layout_set_wrap);ZP_BIND(lp,pango_layout_get_lines_readonly);
  ZP_BIND(lp,pango_layout_set_attributes);ZP_BIND(lp,pango_attr_list_new);ZP_BIND(lp,pango_attr_list_insert);
  ZP_BIND(lp,pango_attr_list_unref);ZP_BIND(lp,pango_attr_foreground_new);
  ZP_BIND(lp,pango_layout_get_pixel_size);ZP_BIND(lp,pango_layout_get_baseline);ZP_BIND(lp,pango_layout_xy_to_index);ZP_BIND(lp,pango_layout_get_cursor_pos);
+ ZP_BIND(lp,pango_layout_get_size);
  ZP_BIND(lp,pango_layout_get_log_attrs_readonly);ZP_BIND(lp,g_utf8_validate);ZP_BIND(lg,g_object_unref);
  if(headless){h->surface=h->cairo_image_surface_create(0,width,height);}else{
   if(!zp_load(h,&h->lx,"libX11.so.6"))goto fail;
@@ -290,6 +298,7 @@ static int zp_resize(void *ptr,int width,int height) {
   h->surface=surface;h->cr=cr;h->layout=layout;h->clip_depth=0;
   h->pango_layout_set_single_paragraph_mode(h->layout,1);
  }else h->cairo_xlib_surface_set_size(h->surface,width,height);
+ h->tab_font_size=0;
  h->width=width;h->height=height;return zp_ok(h);
 }
 static int zp_begin_frame(void *ptr,double r,double g,double b,double a) {
@@ -308,8 +317,21 @@ static int zp_layout(zp_host*h,const char*text,int len,double size) {
  if(!h)return zp_fail(NULL,"native window has been released");
  if(len<0 || len>(int)ZP_CLIP_LIMIT || !isfinite(size) || size<=0 || size>512)return zp_fail(h,"Invalid text length or font size");
  if(!h->g_utf8_validate(text,len,NULL))return zp_fail(h,"Text contains invalid UTF-8 or an embedded NUL");
- h->pango_font_description_set_absolute_size(h->font,size*1024.0);
- h->pango_layout_set_font_description(h->layout,h->font);
+ if(h->tab_font_size!=size){
+  h->pango_font_description_set_absolute_size(h->font,size*1024.0);
+  h->pango_layout_set_font_description(h->layout,h->font);
+  h->pango_cairo_update_layout(h->cr,h->layout);
+  h->pango_layout_set_text(h->layout," ",1);
+  int space_width=0;
+  h->pango_layout_get_size(h->layout,&space_width,NULL);
+  if(space_width<1)space_width=1;
+  void *tabs=h->pango_tab_array_new(1,0);
+  if(!tabs)return zp_fail(h,"Cannot allocate Pango tab stops");
+  h->pango_tab_array_set_tab(tabs,0,ZP_PANGO_TAB_LEFT,ZP_TAB_COLUMNS*space_width);
+  h->pango_layout_set_tabs(h->layout,tabs);
+  h->pango_tab_array_free(tabs);
+  h->tab_font_size=size;
+ }
  h->pango_layout_set_text(h->layout,text,len);
  h->pango_cairo_update_layout(h->cr,h->layout);return zp_ok(h);
 }

@@ -554,6 +554,18 @@ xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
 wait_for_clipboard $'  above\n  alpha beta  \nalpha beta\nALPHA BETA\nsecond\nzulu  '
 xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
 wait_for_clipboard $'zulu  \n  above\n  alpha beta  \nsecond\nalpha beta\nALPHA BETA'
+xdotool key --clearmodifiers ctrl+End Return Tab Tab
+xdotool type --clearmodifiers --delay 15 'converted'
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Convert Indentation to Spaces'
+xdotool key --clearmodifiers Return ctrl+a ctrl+c
+wait_for_clipboard $'zulu  \n  above\n  alpha beta  \nsecond\nalpha beta\nALPHA BETA\n        converted'
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Convert Indentation to Tabs'
+xdotool key --clearmodifiers Return ctrl+a ctrl+c
+wait_for_clipboard $'zulu  \n  above\n  alpha beta  \nsecond\nalpha beta\nALPHA BETA\n\t\tconverted'
+xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
+wait_for_clipboard $'zulu  \n  above\n  alpha beta  \nsecond\nalpha beta\nALPHA BETA\n        converted'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi
