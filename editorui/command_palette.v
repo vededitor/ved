@@ -38,6 +38,7 @@ const command_specs = [
 	CommandSpec{ .go_to_line, 'Go to Line', 'Ctrl+L' },
 	CommandSpec{ .line_ending, 'Change Line Endings', 'Ctrl+Shift+L' },
 	CommandSpec{ .toggle_project, 'Toggle Project Sidebar', 'Ctrl+Shift+E' },
+	CommandSpec{ .reveal_project_file, 'Reveal Active File in Project', '' },
 	CommandSpec{ .refresh_project, 'Refresh Project Tree', 'F5' },
 	CommandSpec{ .toggle_wrap, 'Toggle Soft Wrap', 'Ctrl+Alt+Z' },
 	CommandSpec{ .toggle_comment, 'Toggle Line Comment', 'Ctrl+/' },

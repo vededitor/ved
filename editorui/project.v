@@ -43,6 +43,18 @@ fn (mut editor Editor) toggle_project() {
 	editor.changed()
 }
 
+fn (mut editor Editor) reveal_active_file_in_project() ! {
+	if editor.project.tree.root.len == 0 { return error('Open a project folder first.') }
+	path := editor.tabs[editor.active_tab].document.path.clone()
+	defer { drop_owned(path) }
+	if path.len == 0 { return error('Open or save a file to reveal it in the project.') }
+	index := editor.project.tree.reveal_file(&path)!
+	editor.project.visible = true
+	editor.project.selected = index
+	editor.focus_project()
+	editor.reveal_project_selection()
+}
+
 fn (mut editor Editor) focus_project() {
 	if !editor.project.focused {
 		editor.tabs[editor.active_tab].document.break_undo_group()

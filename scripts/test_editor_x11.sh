@@ -65,6 +65,12 @@ xdotool key --clearmodifiers ctrl+z ctrl+shift+e
 xdotool mousemove --window "$window_id" 38 50 click 1
 xdotool mousemove --window "$window_id" 52 74 click 1
 wait_for_tab nested.txt
+xdotool key --clearmodifiers ctrl+shift+e F5 ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Reveal Active File in Project'
+xdotool key --clearmodifiers Return Down Return
+wait_for_tab zcomment.v
+xdotool key --clearmodifiers ctrl+w
+wait_for_tab nested.txt
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+shift+t
@@ -308,4 +314,4 @@ done
 if kill -0 "$editor_pid" 2>/dev/null; then printf 'Editor failed to close.\n' >&2; exit 1; fi
 wait "$editor_pid"
 editor_pid=""
-printf 'X11 application: project browsing, refresh, context menu, file creation, rename and move, search, tabs, navigation, line editing, clipboard, save, undo, resize and close passed\n'
+printf 'X11 application: project browsing, refresh, active file reveal, context menu, file creation, rename and move, search, tabs, navigation, line editing, clipboard, save, undo, resize and close passed\n'

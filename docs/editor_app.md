@@ -192,6 +192,10 @@ Click a folder to expand or collapse it. Click a file to open it or switch to
 its existing tab. With the sidebar focused, use the arrow keys to navigate,
 Enter to open, and Escape to return to the editor.
 
+With a project open, run **Reveal Active File in Project** from the Command
+Palette to show the sidebar, expand the active file's parent folders, and
+move the sidebar selection to the file. Other expanded folders stay open.
+
 The browser reads each folder when it expands, with folders listed before
 files. The visible sidebar checks the root and expanded folders for changes,
 keeping surviving expansions, the selection, and the scroll position as it
@@ -479,6 +483,11 @@ Project file and folder moves passed document and application tests on macOS
 and Linux arm64, including a live X11 move from the sidebar menu. The macOS
 AppKit suite, ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 54151f5** at source revision `54151f5004b8463e7a5338fd74db1d400c7a0c57`.
+
+Reveal Active File in Project passed application tests on macOS and Linux
+arm64, including live X11 navigation from the Command Palette. The macOS
+AppKit suite, ownership checks, and ASan/UBSan passed with unmodified upstream
+**V 0.5.3 a503860** at source revision `a5038602851ab76cdceb0c5bdbfe53662ac6c21e`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

@@ -29,6 +29,7 @@ enum EditorCommand {
 	go_to_line
 	line_ending
 	toggle_project
+	reveal_project_file
 	refresh_project
 	toggle_wrap
 	toggle_comment
@@ -150,6 +151,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.toggle_project {
 			editor.toggle_project()
+			return
+		}
+		.reveal_project_file {
+			editor.reveal_active_file_in_project() or { editor.report(err.msg()) }
 			return
 		}
 		.refresh_project {

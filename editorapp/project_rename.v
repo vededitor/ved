@@ -18,8 +18,7 @@ mut:
 
 pub fn (tree &ProjectTree) relative_entry_path(index int) ?string {
 	if index < 0 || index >= tree.entries.len { return none }
-	start := tree.root.len + if tree.root.ends_with('/') { 0 } else { 1 }
-	return tree.entries[index].path[start..]
+	return tree.relative_path(&tree.entries[index].path)
 }
 
 pub fn (tree &ProjectTree) entry_rename(index int, name &string) !ProjectEntryMove {

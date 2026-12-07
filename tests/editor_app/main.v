@@ -148,6 +148,7 @@ fn main() {
 	check_reopen_closed_tabs(&root) or { panic(err) }
 	check_project_browser(&root)
 	check_project_refresh(&root) or { panic(err) }
+	check_reveal_active_project_file(&root) or { panic(err) }
 	check_project_creation(&root) or { panic(err) }
 	check_project_rename(&root) or { panic(err) }
 	check_project_move(&root) or { panic(err) }

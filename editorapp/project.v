@@ -46,6 +46,25 @@ pub fn (mut tree ProjectTree) refresh() ! {
 	tree.root_available = true
 }
 
+fn (tree &ProjectTree) relative_path(path &string) ?string {
+	root := &tree.root
+	if root.len == 0 || path.len <= root.len || !path.starts_with(*root) { return none }
+	if root.ends_with('/') { return (*path)[root.len..] }
+	if (*path)[root.len] != `/` || path.len == root.len + 1 { return none }
+	return (*path)[root.len + 1..]
+}
+
+pub fn (mut tree ProjectTree) reveal_file(path &string) !int {
+	relative := tree.relative_path(path) or { return error('This file is outside the project folder.') }
+	defer { drop_owned(relative) }
+	if project_entry_type(path) != .regular { return error('This file is unavailable on disk.') }
+	target := tree.entry_target(&relative) or { return error('This file is hidden from the project tree.') }
+	defer { drop_owned(target) }
+	row := tree.reveal_entry(&target) or { return error('This file could not be found in the project tree.') }
+	if tree.entries[row].folder { return error('This file could not be found in the project tree.') }
+	return row
+}
+
 pub fn (mut tree ProjectTree) toggle(index int) ! {
 	if index < 0 || index >= tree.entries.len || !tree.entries[index].folder { return }
 	depth := tree.entries[index].depth

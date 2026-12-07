@@ -122,6 +122,77 @@ fn check_project_refresh(root &string) ! {
 	println('editor integration: live project changes preserve the selected path and scroll position')
 }
 
+fn reveal_active_project_file(mut editor editorui.Editor) {
+	open_command_palette(mut editor, 'reveal active file in project')
+	send(mut editor, platform.key_enter, 0, '')
+}
+
+fn check_reveal_active_project_file(root &string) ! {
+	project := os.join_path(*root, 'reveal-project')
+	keep := os.join_path(project, 'alpha', 'keep.txt')
+	nested := os.join_path(project, 'src', 'deep')
+	target := os.join_path(nested, 'target.txt')
+	neighbor := os.join_path(nested, 'z-neighbor.txt')
+	outside := os.join_path(*root, 'reveal-project-other', 'outside.txt')
+	os.mkdir_all(os.dir(keep))!
+	os.mkdir_all(nested)!
+	os.mkdir_all(os.dir(outside))!
+	os.write_file(keep, 'keep')!
+	os.write_file(target, 'target')!
+	os.write_file(neighbor, 'neighbor')!
+	os.write_file(outside, 'outside')!
+	for index in 0 .. 10 {
+		os.write_file(os.join_path(nested, 'file${index:02}.txt'), 'filler')!
+	}
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 270)!, 680, 270)!
+	enter := platform.key_enter
+	shortcut := platform.mod_control | platform.mod_shift
+	reveal_active_project_file(mut editor)
+	assert editor.prompt == .none && editor.status.contains('Open a project folder')
+	editor.open_path(project.clone())!
+	reveal_active_project_file(mut editor)
+	assert editor.prompt == .none && editor.status.contains('Open or save a file')
+	// Keep one branch open while hiding the sidebar and opening a deep file.
+	send(mut editor, platform.key_right, 0, '')
+	send(mut editor, `e`, shortcut, '')
+	editor.open_path(target.clone())!
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, 0, 0, ' unsaved')
+	send(mut editor, platform.key_left, platform.mod_shift, '')
+	reveal_active_project_file(mut editor)
+	assert editor.prompt == .none && editor.status == ''
+	assert editor.document().is_dirty() && editor.document().text() == 'target unsaved'
+	assert editor.document().selected_text() == 'd'
+	editor.frame()!
+	// The selected file is below the first viewport and lands on the last row.
+	project_click(mut editor, 55, 217)
+	assert editor.document().path == os.real_path(target)
+	send(mut editor, `e`, shortcut, '')
+	send(mut editor, platform.key_down, 0, '')
+	send(mut editor, enter, 0, '')
+	assert editor.document().path == os.real_path(neighbor)
+	os.rm(neighbor)!
+	reveal_active_project_file(mut editor)
+	assert editor.status.contains('unavailable on disk')
+	send(mut editor, `e`, shortcut, '')
+	send(mut editor, platform.key_home, 0, '')
+	send(mut editor, platform.key_down, 0, '')
+	send(mut editor, enter, 0, '')
+	assert editor.document().path == os.real_path(keep)
+	editor.open_path(outside.clone())!
+	reveal_active_project_file(mut editor)
+	assert editor.status.contains('outside the project folder')
+	assert editor.document().path == os.real_path(outside)
+	metadata := os.join_path(project, '.git', 'config')
+	os.mkdir_all(os.dir(metadata))!
+	os.write_file(metadata, 'metadata')!
+	editor.open_path(metadata.clone())!
+	reveal_active_project_file(mut editor)
+	assert editor.status.contains('hidden from the project tree')
+	assert editor.document().path == os.real_path(metadata)
+	println('editor integration: reveal opens the project sidebar, preserves edits and expanded folders, and handles unavailable files')
+}
+
 fn check_project_creation(root &string) ! {
 	project := os.join_path(*root, 'create-project')
 	source := os.join_path(project, 'src')

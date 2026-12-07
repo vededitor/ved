@@ -88,7 +88,7 @@ pub fn (target &ProjectEntryTarget) create(folder bool) ! {
 	}
 }
 
-// Reveal a created or renamed item without collapsing open branches.
+// Reveal an item by expanding its ancestors without collapsing open branches.
 pub fn (mut tree ProjectTree) reveal_entry(target &ProjectEntryTarget) ?int {
 	if tree.root != target.root { return none }
 	tree.check_disk()
