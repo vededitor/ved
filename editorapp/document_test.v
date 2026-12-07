@@ -12,6 +12,52 @@ fn document_test_directory() string {
 	return path
 }
 
+fn test_project_refresh_tracks_root_and_expanded_folders() {
+	directory := document_test_directory()
+	defer { os.rmdir_all(directory) or {} }
+	root := os.join_path(directory, 'project')
+	source := os.join_path(root, 'src')
+	examples := os.join_path(source, 'examples')
+	os.mkdir_all(examples) or { panic(err) }
+	original := os.join_path(examples, 'old.v')
+	os.write_file(original, 'old') or { panic(err) }
+	mut tree := open_project_tree(root.clone()) or { panic(err) }
+	tree.toggle(0) or { panic(err) }
+	tree.toggle(1) or { panic(err) }
+	assert tree.entries.map(it.name) == ['src', 'examples', 'old.v']
+	assert !tree.check_disk()
+
+	assets := os.join_path(root, 'assets')
+	os.mkdir(assets) or { panic(err) }
+	updated := os.join_path(examples, 'updated.v')
+	os.rename(original, updated) or { panic(err) }
+	os.write_file(os.join_path(source, 'main.v'), 'example') or { panic(err) }
+	assert tree.check_disk()
+	assert tree.entries.map(it.name) == ['assets', 'src', 'examples', 'updated.v', 'main.v']
+	assert tree.entries.map(it.depth) == [0, 0, 1, 2, 1]
+	assert tree.entries[1].expanded && tree.entries[2].expanded
+	assert !tree.check_disk()
+
+	os.write_file(os.join_path(assets, 'notes.txt'), 'notes') or { panic(err) }
+	assert !tree.check_disk()
+	tree.toggle(0) or { panic(err) }
+	assert tree.entries[1].name == 'notes.txt'
+	os.rm(updated) or { panic(err) }
+	os.rmdir(examples) or { panic(err) }
+	os.symlink(assets, examples) or { panic(err) }
+	assert tree.check_disk()
+	assert tree.entries.map(it.name) == ['assets', 'notes.txt', 'src', 'main.v']
+	assert tree.entries[0].expanded && tree.entries[2].expanded
+
+	moved := os.join_path(directory, 'moved')
+	os.rename(root, moved) or { panic(err) }
+	assert tree.check_disk() && !tree.available() && tree.entries.len == 0
+	assert !tree.check_disk()
+	os.rename(moved, root) or { panic(err) }
+	assert tree.check_disk() && tree.available()
+	assert tree.entries.map(it.name) == ['assets', 'src']
+}
+
 fn test_project_text_skips_binary_invalid_and_oversized_files() {
 	directory := document_test_directory()
 	defer { os.rmdir_all(directory) or {} }

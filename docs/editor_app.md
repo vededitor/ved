@@ -181,10 +181,12 @@ its existing tab. With the sidebar focused, use the arrow keys to navigate,
 Enter to open, and Escape to return to the editor.
 
 The browser reads each folder when it expands, with folders listed before
-files. Refresh with the ↻ button or F5 while the sidebar has focus. Refresh
-reloads the root and collapses its subfolders. The tree skips Git metadata,
-directory symlinks, special files, and entries with invalid UTF-8 names. Open
-tabs stay available when you change the project root.
+files. The visible sidebar checks the root and expanded folders for changes,
+keeping surviving expansions, the selection, and the scroll position as it
+updates. Use the ↻ button or F5 while the sidebar has focus to refresh the root
+and collapse its subfolders. The tree skips Git metadata, directory symlinks,
+special files, and entries with invalid UTF-8 names. Open tabs stay available
+when you change the project root.
 
 Ctrl+P opens **Find File**. Type part of a filename or a relative path, then
 use the arrow keys and Enter to open a result. You can also click a result.
@@ -406,6 +408,11 @@ AppKit and Linux arm64 X11 tests, ownership checks, and ASan/UBSan with
 unmodified upstream **V 0.5.3 827b198** at source revision
 `827b1985bd52e39aa51f3476d1332f676f2a84ff`.
 
+Automatic project sidebar refresh passed document and application tests on
+macOS and Linux arm64, live X11 input checks, ownership checks, and ASan/UBSan
+with unmodified upstream **V 0.5.3 d74c97a** at source revision
+`d74c97a872906aa0de1c6f8b4da66b270f23d27e`.
+
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision
 `c8ea997ed79c25b3be7807d6295aa52be384e2d0`. The same compiler exported
@@ -490,7 +497,7 @@ and UTF-8 clipboard transfers including INCR and timeout recovery passed.
 
 This target supplies local editing with a project sidebar, document tabs, and
 lexical highlighting on macOS and Linux X11/XWayland. Remaining desktop work
-includes project tree watching, split panes, a Tree-sitter host, language servers,
+includes split panes, a Tree-sitter host, language servers,
 terminals, Git UI, extensions, collaboration, native Wayland and Windows hosts,
 complex bidirectional selection geometry, OS-native file dialogs,
 and full IME composition display and positioning. Linux clipboard persistence

@@ -96,6 +96,49 @@ fn (mut editor Editor) refresh_project() {
 	editor.needs_redraw = true
 }
 
+fn (mut editor Editor) check_project_changes() {
+	if !editor.project.visible { return }
+	selected := editor.project.selected
+	top := editor.project.scroll
+	selected_path := editor.project_entry_path(selected)
+	defer { drop_owned(selected_path) }
+	top_path := editor.project_entry_path(top)
+	defer { drop_owned(top_path) }
+	if !editor.project.tree.check_disk() { return }
+	editor.project.selected = editor.project_row_for_path(&selected_path, selected)
+	editor.project.scroll = editor.project_row_for_path(&top_path, top)
+	if selected >= top && selected < top + editor.project_rows() {
+		editor.reveal_project_selection()
+	} else {
+		editor.scroll_project(0)
+	}
+}
+
+fn (editor &Editor) project_entry_path(index int) string {
+	return if index < editor.project.tree.entries.len {
+		editor.project.tree.entries[index].path.clone()
+	} else {
+		''.to_owned()
+	}
+}
+
+fn (editor &Editor) project_row_for_path(path &string, fallback int) int {
+	mut ancestor := -1
+	mut ancestor_length := 0
+	for index in 0 .. editor.project.tree.entries.len {
+		entry := &editor.project.tree.entries[index]
+		if entry.path == *path { return index }
+		// If a selected path disappeared, keep its closest visible parent.
+		length := entry.path.len
+		if entry.folder && length > ancestor_length && length < path.len
+			&& (*path)[length] == `/` && path.starts_with(entry.path) {
+			ancestor = index
+			ancestor_length = length
+		}
+	}
+	return if ancestor >= 0 { ancestor } else { imax(0, imin(fallback, editor.project.tree.entries.len - 1)) }
+}
+
 fn (mut editor Editor) click_project(x f64, y f64) {
 	editor.focus_project()
 	if y < tab_bar_height {
@@ -196,7 +239,7 @@ fn (mut editor Editor) draw_project() ! {
 	if height <= tab_bar_height { return }
 	editor.window.push_clip(editorplatform.Rect{ y: tab_bar_height, width: width - 1, height: height - tab_bar_height })!
 	if editor.project.tree.entries.len == 0 {
-		empty := 'No files to display'
+		empty := if editor.project.tree.available() { 'No files to display' } else { 'Project folder unavailable' }
 		editor.window.draw_text(&empty, 12, tab_bar_height + 8, 13, muted)!
 	}
 	last := imin(editor.project.tree.entries.len, editor.project.scroll + editor.project_rows())

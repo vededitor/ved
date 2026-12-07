@@ -26,6 +26,14 @@ struct DiskStamp implements Copy {
 	status        DiskStatus
 }
 
+fn (stamp DiskStamp) is_directory() bool {
+	$if linux || macos {
+		return (stamp.mode & C.S_IFMT) == C.S_IFDIR
+	} $else {
+		return false
+	}
+}
+
 // Renaming an inode can change ctime. Compare the written inode and its
 // content metadata across the rename before accepting an after-save stamp.
 fn (stamp DiskStamp) same_written_file(other DiskStamp) bool {

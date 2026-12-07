@@ -87,3 +87,37 @@ fn check_project_browser(root &string) {
 	editor.frame() or { panic(err) }
 	println('editor integration: folder browsing, expansion, refresh, scrolling and tab isolation passed')
 }
+
+fn check_project_refresh(root &string) ! {
+	project := os.join_path(*root, 'live-project')
+	source := os.join_path(project, 'src')
+	os.mkdir_all(source)!
+	for index in 0 .. 16 {
+		name := 'file${index:02}.txt'
+		os.write_file(os.join_path(source, name), name)!
+	}
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(800, 270)!, 800, 270)!
+	editor.open_path(project.clone())!
+	project_click(mut editor, 34, 50)
+	for _ in 0 .. 6 { send(mut editor, platform.key_down, 0, '') }
+	editor.frame()!
+	before := editor.window.pixel_checksum()!
+	os.mkdir(os.join_path(project, 'assets'))!
+	os.write_file(os.join_path(source, 'a.txt'), 'added')!
+	editor.check_disk_changes()
+	editor.frame()!
+	assert editor.window.pixel_checksum()! != before
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().text() == 'file05.txt', editor.status
+
+	// Insert rows above the viewport after scrolling. The same top file
+	// should still be under the first row's mouse target.
+	send(mut editor, `e`, platform.mod_control | platform.mod_shift, '')
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 30, y: 60, wheel_y: 1 })!
+	os.mkdir(os.join_path(project, 'alpha'))!
+	os.write_file(os.join_path(source, 'b.txt'), 'another')!
+	editor.check_disk_changes()
+	project_click(mut editor, 34, 50)
+	assert editor.document().text() == 'file01.txt', editor.status
+	println('editor integration: live project changes preserve the selected path and scroll position')
+}

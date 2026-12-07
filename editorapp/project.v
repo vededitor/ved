@@ -12,6 +12,8 @@ pub:
 	folder bool
 pub mut:
 	expanded bool
+mut:
+	directory_stamp DiskStamp
 }
 
 // Visible children follow their parent in the array. Collapsing a folder
@@ -22,19 +24,26 @@ pub:
 	title string
 pub mut:
 	entries []ProjectEntry
+mut:
+	root_stamp     DiskStamp
+	root_available bool = true
 }
 
 pub fn open_project_tree(root string) !ProjectTree {
 	if !utf8.validate_str(root) { return error('The project path must be valid UTF-8.') }
+	stamp := disk_stamp(&root)
 	entries := project_entries(&root, 0)!
 	name := os.file_name(root)
 	title := if name.len > 0 { name } else { root.clone() }
-	return ProjectTree{ root: root, title: title, entries: entries }
+	return ProjectTree{ root: root, title: title, entries: entries, root_stamp: stamp }
 }
 
 pub fn (mut tree ProjectTree) refresh() ! {
+	stamp := disk_stamp(&tree.root)
 	entries := project_entries(&tree.root, 0)!
 	tree.entries = entries
+	tree.root_stamp = stamp
+	tree.root_available = true
 }
 
 pub fn (mut tree ProjectTree) toggle(index int) ! {
@@ -42,20 +51,27 @@ pub fn (mut tree ProjectTree) toggle(index int) ! {
 	depth := tree.entries[index].depth
 	first := index + 1
 	if tree.entries[index].expanded {
-		mut end := first
-		for end < tree.entries.len && tree.entries[end].depth > depth {
-			end++
-		}
+		end := tree.descendants_end(index)
 		tree.replace_entries(first, end, []ProjectEntry{})
 		tree.entries[index].expanded = false
 	} else {
+		stamp := disk_stamp(&tree.entries[index].path)
 		entries := project_entries(&tree.entries[index].path, depth + 1)!
 		tree.replace_entries(first, first, entries)
 		tree.entries[index].expanded = true
+		tree.entries[index].directory_stamp = stamp
 	}
 }
 
+fn (tree &ProjectTree) descendants_end(index int) int {
+	depth := tree.entries[index].depth
+	mut end := index + 1
+	for end < tree.entries.len && tree.entries[end].depth > depth { end++ }
+	return end
+}
+
 fn (mut tree ProjectTree) replace_entries(first int, end int, entries []ProjectEntry) {
+	defer { drop_owned(entries) }
 	mut rows := []ProjectEntry{cap: tree.entries.len - (end - first) + entries.len}
 	for index in 0 .. first {
 		rows << tree.entries[index].clone()
@@ -71,13 +87,17 @@ fn (mut tree ProjectTree) replace_entries(first int, end int, entries []ProjectE
 
 fn project_entries(directory &string, depth int) ![]ProjectEntry {
 	names := read_project_names(directory)!
+	defer { drop_owned(names) }
 	mut entries := []ProjectEntry{cap: names.len}
-	for name in names {
-		if !visible_project_name(&name) { continue }
-		path := os.join_path(*directory, name)
+	for index in 0 .. names.len {
+		name := &names[index]
+		if !visible_project_name(name) { continue }
+		path := os.join_path(*directory, *name)
 		kind := project_entry_type(&path)
 		if kind in [.directory, .regular] {
 			entries << ProjectEntry{ path: path, name: name.clone(), depth: depth, folder: kind == .directory }
+		} else {
+			drop_owned(path)
 		}
 	}
 	entries.sort_with_compare(fn (a &ProjectEntry, b &ProjectEntry) int {

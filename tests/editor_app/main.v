@@ -146,6 +146,7 @@ fn main() {
 	println('editor integration: routed input, Unicode graphemes, undo/redo, find/replace, atomic save/reopen, overwrite decisions, canceled paste, recoverable input errors, mouse selection, dirty close, and real raster output passed')
 	check_document_tabs(&root)
 	check_project_browser(&root)
+	check_project_refresh(&root) or { panic(err) }
 	check_file_picker(&root)
 	check_editor_indentation() or { panic(err) }
 	check_line_navigation(&root) or { panic(err) }

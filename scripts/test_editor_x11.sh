@@ -67,6 +67,17 @@ xdotool mousemove --window "$window_id" 52 74 click 1
 wait_for_tab nested.txt
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
+printf 'found by automatic refresh\n' > "$project_directory/src/a-added.txt"
+for attempt in $(seq 1 30); do
+    xdotool mousemove --window "$window_id" 52 74 click 1
+    title="$(xdotool getwindowname "$window_id")"
+    if [[ "$title" == *'a-added.txt'* ]]; then break; fi
+    if [[ "$title" == *'nested.txt'* ]]; then xdotool key --clearmodifiers ctrl+w; fi
+    sleep 0.05
+done
+wait_for_tab a-added.txt
+xdotool key --clearmodifiers ctrl+w
+wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+p
 xdotool type --clearmodifiers --delay 15 'src/nstd'
 xdotool key --clearmodifiers Return
@@ -267,4 +278,4 @@ done
 if kill -0 "$editor_pid" 2>/dev/null; then printf 'Editor failed to close.\n' >&2; exit 1; fi
 wait "$editor_pid"
 editor_pid=""
-printf 'X11 application: browsing, search, tabs, navigation, indentation, line editing and comments, clipboard, save, undo, resize and close passed\n'
+printf 'X11 application: browsing, automatic project refresh, search, tabs, navigation, indentation, line editing and comments, clipboard, save, undo, resize and close passed\n'
