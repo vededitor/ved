@@ -1,0 +1,9 @@
+module main
+import redistributablecolumns as columns
+fn main() {
+ state := columns.new(1,[columns.Length{kind:.fraction,value:1}],[columns.TableResizeBehavior{kind:.resizable}])
+ view := state.preview_widths()
+ assert view.len == 1
+ assert state.cols() == 1
+ assert state.preview_fractions(16)[0] == 1
+}

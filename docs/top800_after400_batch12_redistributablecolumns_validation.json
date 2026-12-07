@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 572b19c",
+    "launcher_version": "V 0.5.3 572b19c",
+    "revision": "572b19c8c86a7cdea3bbc14466c45541123ada20",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "572b19c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293",
+    "ownership_executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch12.py": "23979fa4e785673838a7eaca053b7af0e3c3053194e1ad4932d4e6c9991314ee",
+    "scripts/audit_top800_after400_batch12.py": "806b7684c8e0a3fe439d3f2354ad45fd8d1f552e796b154ea47f1f373d02baa0",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/redistributablecolumns_translation.json": "46f8144a3ffe5862885895db44df32cb98ead8dc218908a54a4ff9551942762a"
+  },
+  "source_audit": {
+    "rank": 538,
+    "module": "redistributablecolumns",
+    "source_path": "crates/ui/src/components/redistributable_columns.rs",
+    "source_blob": "b767f753bc4cb751ede1e249cbabc14a3a1c7728",
+    "production_functions": 30,
+    "production_comment_tokens": 39,
+    "passed": true
+  },
+  "module": {
+    "rank": 538,
+    "module": "redistributablecolumns",
+    "source_path": "crates/ui/src/components/redistributable_columns.rs",
+    "source_blob": "b767f753bc4cb751ede1e249cbabc14a3a1c7728",
+    "production_functions": 30,
+    "production_comment_tokens": 39,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "redistributablecolumns/columns_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "redistributablecolumns/ownership_fixtures/owned_state.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch12/redistributablecolumns/redistributablecolumns_owned_state.v:7:10: error: use of moved value: `state`; move occurs because `state` has type `redistributablecolumns.RedistributableColumnsState`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "redistributablecolumns/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "redistributablecolumns/columns.v": "243cfd644a32bb53c0c143662afba16673bb3157dad8990aa6309a08632f4682",
+    "redistributablecolumns/columns_test.v": "aea57725a16563185901d46f460a187d3b87f61b7af801a8e44706cda02811df",
+    "redistributablecolumns/ownership_fixtures/owned_state.v.txt": "4ec303790e3067d34fbe565a04c8674f0194cfc581a1159e7f274ea91e6d75ff",
+    "redistributablecolumns/ownership_fixtures/ownership_positive.v.txt": "ecb53e68934a2ff12b072c2b9bee283e400783aee7dfaa95e1411701873f8620",
+    "redistributablecolumns/source_comments.v": "4c4c515972eb62c44ee157165a238529d031570ba0974c485e810e350dad9687"
+  }
+}

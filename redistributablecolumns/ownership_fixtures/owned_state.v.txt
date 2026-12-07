@@ -1,0 +1,8 @@
+module main
+import redistributablecolumns as columns
+fn consume(state columns.RedistributableColumnsState) { assert state.cols() == 1 }
+fn main() {
+ state := columns.new(1,[columns.Length{kind:.fraction,value:1}],[columns.TableResizeBehavior{kind:.resizable}])
+ consume(state)
+ println(state.cols()) // expected: use of moved value
+}
