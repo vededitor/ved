@@ -150,6 +150,12 @@ fn check_live_macos(path &string) {
 	assert editor.document().selected_text() == 'First'
 	assert C.zp_test_post_click(81, 54, 2, 0) != 0
 	pump_appkit(mut editor, .mouse_up)
+	assert C.zp_test_post_key(c'i', 34, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().selected_text() == 'First line\n'
+	assert C.zp_test_post_key(c'i', 34, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().selected_text() == initial
 	assert C.zp_test_post_click(81, 54, 3, 1) != 0
 	pump_appkit(mut editor, .mouse_down)
 	assert editor.document().selected_text() == 'First line\n'

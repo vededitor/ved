@@ -30,3 +30,40 @@ fn check_line_edit_keys() ! {
 	assert editor.document().text() == 'first\ncafé\nlast'
 	println('editor integration: move, duplicate, join, and delete line shortcuts, caret tracking, and undo passed')
 }
+
+fn check_select_line() ! {
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(260, 280)!, 260, 280)!
+	control := platform.mod_control
+	line := 'café '.repeat(18)
+	text := line + '\n\nlast'
+	send(mut editor, 0, 0, text.clone())
+	revision := editor.document().revision()
+	send(mut editor, `z`, control | platform.mod_alt, '')
+	send(mut editor, platform.key_home, control, '')
+	send(mut editor, platform.key_down, 0, '')
+	assert editor.document().cursor > 0 && editor.document().position(editor.document().cursor).row == 0
+
+	send(mut editor, `i`, control, '')
+	assert editor.document().selected_text() == line + '\n'
+	send(mut editor, `i`, control, '')
+	assert editor.document().selected_text() == line + '\n\n'
+	send(mut editor, `i`, control, '')
+	assert editor.document().selected_text() == text
+	send(mut editor, `i`, control, '')
+	assert editor.document().selected_text() == text
+
+	editor.go_to_location(editorapp.FileLocation{ line: 3, column: 3 })
+	send(mut editor, platform.key_left, platform.mod_shift, '')
+	open_command_palette(mut editor, 'select line')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().selected_text() == 'last'
+	assert editor.document().cursor < editor.document().anchor
+	send(mut editor, `i`, control, '')
+	assert editor.document().selected_text() == '\nlast'
+	send(mut editor, `i`, control, '')
+	assert editor.document().selected_text() == text && editor.document().cursor == 0
+	assert editor.document().text() == text && editor.document().revision() == revision
+	send(mut editor, `z`, control, '')
+	assert editor.document().text() == ''
+	println('editor integration: Select Line expands across wrapped and blank lines in both directions and preserves undo')
+}

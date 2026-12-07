@@ -49,6 +49,7 @@ enum EditorCommand {
 	move_lines_down
 	duplicate_lines_up
 	duplicate_lines_down
+	select_line
 	select_all
 	copy
 	copy_path
@@ -81,6 +82,7 @@ fn shortcut_command(key u64, shift bool) ?EditorCommand {
 		`j` { if !shift { ?EditorCommand(.join_lines) } else { none } }
 		`\\`, `|` { if shift { ?EditorCommand(.jump_to_bracket) } else { none } }
 		`a` { .select_all }
+		`i` { if !shift { ?EditorCommand(.select_line) } else { none } }
 		`c` { .copy }
 		`x` { .cut }
 		`v` { .paste }
@@ -230,6 +232,7 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		.duplicate_lines_up, .duplicate_lines_down {
 			editor.tabs[active].document.duplicate_lines(command == .duplicate_lines_down) or { editor.report(err.msg()) }
 		}
+		.select_line { editor.tabs[active].document.select_lines() }
 		.select_all { editor.tabs[active].document.select_all() }
 		.copy_path, .copy_relative_path {
 			editor.copy_path(command == .copy_relative_path) or { editor.report(err.msg()) }

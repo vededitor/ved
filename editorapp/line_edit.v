@@ -17,6 +17,26 @@ fn (d &Document) selected_rows() LineRows {
 	return LineRows{ first: first, last: last }
 }
 
+pub fn (mut d Document) select_lines() {
+	rows := d.selected_rows()
+	range := d.selection_range()
+	mut start := d.line_start(rows.first)
+	mut end := d.line_start(rows.last + 1)
+	backwards := d.cursor < d.anchor
+	if start < end && range.start == start && range.end == end {
+		if backwards {
+			start = d.line_start(rows.first - 1)
+		} else {
+			end = d.line_start(rows.last + 2)
+		}
+	}
+	if backwards {
+		d.select_range(end, start)
+	} else {
+		d.select_range(start, end)
+	}
+}
+
 pub fn (mut d Document) delete_lines() ! {
 	if d.read_only { return error('The document is read-only.') }
 	rows := d.selected_rows()

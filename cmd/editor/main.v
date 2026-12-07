@@ -43,6 +43,7 @@ fn start() ! {
 				'Enter keeps indentation. Tab indents selected lines. Shift+Tab outdents.\n' +
 				'Alt+Up/Down moves lines. Alt+Shift+Up/Down duplicates lines.\n' +
 				'Ctrl+Shift+K deletes lines. Ctrl+J joins lines.\n' +
+				'Ctrl+I selects whole lines. Repeat to extend the selection.\n' +
 				'Ctrl+/ toggles line comments.\n' +
 				'Ctrl+Plus and Ctrl+Minus change the editor font size. Ctrl+0 resets it.\n' +
 				'Prompt fields accept a path or text; Enter confirms, Esc cancels.'
