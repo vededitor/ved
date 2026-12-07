@@ -1,0 +1,7 @@
+module main
+import taskcore
+fn leak() &taskcore.TaskContext {
+	context := taskcore.shared_context(taskcore.TaskContext{cwd:'/work'.to_owned()})
+	return context.deref() // expected: cannot return a reference to local storage
+}
+fn main() { _ := leak() }

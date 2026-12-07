@@ -17,7 +17,8 @@ fn test_pages_and_front_matter() {
 	s11 := '<!-- ZED_META {"description":"  "} -->'
 	s12 := '<!-- ZED_META {}\n -->'
 
-	book := [BookItem{ kind: .part_title, name: s0 }, BookItem{ kind: .chapter, name: s1, source_path: s2 },
+	book := [BookItem{ kind: .part_title, name: s0 },
+		BookItem{ kind: .chapter, name: s1, source_path: s2 },
 		BookItem{ kind: .chapter, name: s3, source_path: s4, content: s5 },
 		BookItem{ kind: .chapter, name: s6 }]
 	pages := docs_pages(&book) or { panic(err) }
@@ -138,4 +139,11 @@ fn test_artifact_files_and_aliases() {
 	assert add_markdown_alternate_link(s28, &html, &destination, s29).contains(s30)
 	outside := destination + s31
 	assert add_markdown_alternate_link(s28, &outside, &destination, s29) == s28
+}
+
+fn test_unicode_whitespace_matches_rust() {
+	metadata := '<!-- ZED_META {"description":"\\u00a0Hello\\u2003world\\u0085"} -->'
+	assert docs_page_description(&metadata) or { '' } == 'Hello world'
+	markdown := '\u00a0\u2003# Title'
+	assert markdown_source_contents(&markdown) == '# Title'
 }

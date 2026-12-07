@@ -1,0 +1,9 @@
+module main
+import taskcore
+fn main() {
+	context := taskcore.shared_context(taskcore.TaskContext{cwd:'/work'.to_owned()})
+	other := context.clone()
+	assert context.strong_count() == 2
+	assert other.deref().cwd or { '' } == '/work'
+	assert context.deref().cwd or { '' } == '/work'
+}

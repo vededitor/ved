@@ -1,0 +1,130 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 f0140dc",
+    "launcher_version": "V 0.5.3 f0140dc",
+    "revision": "f0140dc66b0050276277e580f5a06c3cc7e2b730",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "f0140dc",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60",
+    "ownership_executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch9.py": "a6c200756d8920b8e1b928f91a6187933da4986d5d81e6f783876c00662f5614",
+    "scripts/audit_top800_after400_batch9.py": "5b144c80a065b623b752f170ad076ed495547f7311bbbb9580b779ddfc166669",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/editorpersistence_translation.json": "ab8f4127886c4c896637bf0086f4689812afcdccc3aae99d18f7620037c26903"
+  },
+  "source_audit": {
+    "rank": 605,
+    "module": "editorpersistence",
+    "source_path": "crates/editor/src/persistence.rs",
+    "source_blob": "692e6b6717f2bc4418acf15a182ee44dd0340077",
+    "production_functions": 13,
+    "production_comment_tokens": 45,
+    "passed": true
+  },
+  "module": {
+    "rank": 605,
+    "module": "editorpersistence",
+    "source_path": "crates/editor/src/persistence.rs",
+    "source_blob": "692e6b6717f2bc4418acf15a182ee44dd0340077",
+    "production_functions": 13,
+    "production_comment_tokens": 45,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "editorpersistence/persistence_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "editorpersistence/ownership_fixtures/moved_editor.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch9/editorpersistence/editorpersistence_moved_editor.v:7:10: error: use of moved value: `editor.contents`; move occurs because `editor.contents` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "sqlezstatement": {
+        "sqlezstatement/ownership_fixtures/moved_column_blob.v.txt": "a7eb20d75f7fa028f9de9ecad814d179e691e9e16a3aaace8422c16142426836",
+        "sqlezstatement/ownership_fixtures/moved_column_text.v.txt": "7eb056d49e944f423e31d1c612781a7d2e1d388ef1409fe099742ad782991503",
+        "sqlezstatement/ownership_fixtures/moved_statement.v.txt": "0b01c5e2a299ca8cd7a8e40297c5b64c3a11852b46101dafbbd87e3832121d90",
+        "sqlezstatement/ownership_fixtures/positive_borrow.v.txt": "ec1aae242903d38fd2775e10a6d4ee659a15770c58344ff3e7c8917bbf3bc574",
+        "sqlezstatement/ownership_fixtures/positive_column_escape.v.txt": "a7c163010e3f1b78206c64a48edc82499c068038474ffaca99534a3960930ac5",
+        "sqlezstatement/source_comments.v": "917a87c5266a2d0f0234ef358472e91a428233623b9e2bf3566899284a16045e",
+        "sqlezstatement/sqlite_abi.h": "b2ea7cd56026bc2bf76848d5be65021ffed1f52a492671470eba74f73ce64598",
+        "sqlezstatement/statement.v": "6589533fc0d5fd9067e5e32032ec24c8ea854835b37af85d8aece26b3ae70376",
+        "sqlezstatement/statement_test.v": "89373d2f33a29db1aa0295ee879da023111c4cd1f6ee509535daf655dd2ba464"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "editorpersistence/ownership_fixtures/positive_shared_path.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "editorpersistence/ownership_fixtures/moved_editor.v.txt": "264d58abe57495ed387f6b29fbb811f8e40138c92125f059ed00713ac5a3676d",
+    "editorpersistence/ownership_fixtures/positive_shared_path.v.txt": "28ed81489076af02ab9b877e32d0e90256a88e325454d652195b0f5d4f925a34",
+    "editorpersistence/persistence.v": "b5886896b34004f3170cd73bd76803625499e08b26b297860c373263938369bf",
+    "editorpersistence/persistence_test.v": "b02b9b18177754f3db8eb71f646dfdda9998223e410afe863397749de3ed7af3",
+    "editorpersistence/schema.v": "acd037d06a22b0cf2183c1f61cf8f43e52ef190076da1d5c51de6ece9899a75f",
+    "editorpersistence/source_comments.v": "f500f9f10acf399a8f4ddca32ad6b825d71718df1b4507f5ada84ca1264b16c2"
+  }
+}

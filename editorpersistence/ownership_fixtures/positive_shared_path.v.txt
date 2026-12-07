@@ -1,0 +1,14 @@
+module main
+import editorpersistence
+import sync.arc
+fn consume(path arc.Arc[editorpersistence.PathValue]) { assert path.get().display == '/test' }
+fn main() {
+ path := arc.new(editorpersistence.path_value('/test'.to_owned()))
+ consume(path.clone())
+ assert path.get().raw == '/test'.bytes()
+ db := editorpersistence.open_memory() or { panic(err) }
+ other := db.clone()
+ query := 'SELECT 1'
+ db.execute(&query) or { panic(err) }
+ other.execute(&query) or { panic(err) }
+}

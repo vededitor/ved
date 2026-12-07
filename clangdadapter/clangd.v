@@ -3,6 +3,8 @@ module clangdadapter
 import os
 import json2
 
+const rust_whitespace = '\t\n\v\f\r \u0085\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000'
+
 pub struct Asset implements IClone {
 pub:
 	name   string
@@ -219,13 +221,17 @@ fn filter_range(text &string, filter_text ?string, fallback TextRange) TextRange
 }
 
 pub fn (adapter &CLspAdapter) label_for_completion(completion &Completion, language &Language) ?CodeLabel {
-	label_detail := if detail := completion.label_detail { detail.trim_space() } else { '' }
+	label_detail := if detail := completion.label_detail {
+		detail.trim(rust_whitespace)
+	} else {
+		''
+	}
 	trimmed_prefix := if completion.label.starts_with('•') {
 		completion.label['•'.len..]
 	} else {
 		completion.label.clone()
 	}
-	mut label := trimmed_prefix.trim_space()
+	mut label := trimmed_prefix.trim(rust_whitespace)
 	if label_detail != '' {
 		if completion.kind !in [.function, .method] { label += ' ' }
 		label += label_detail

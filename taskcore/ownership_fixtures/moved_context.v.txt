@@ -1,0 +1,7 @@
+module main
+import taskcore
+fn main() {
+	context := taskcore.TaskContext{cwd:'/work'.to_owned()}
+	_ := taskcore.shared_context(context)
+	println(context.cwd) // expected: use of moved value
+}

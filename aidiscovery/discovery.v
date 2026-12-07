@@ -2,6 +2,9 @@ module aidiscovery
 
 import os
 import json2
+import encoding.utf8
+
+const rust_whitespace = '\t\n\v\f\r \u0085\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000'
 
 // mdbook is a sibling dependency. These owned records preserve its iterator's
 // chapter/part ordering; callers flatten nested book items in preorder.
@@ -102,9 +105,9 @@ fn (pattern &FrontMatterPattern) find(contents &string) ?(int, int, string) {
 pub fn markdown_source_contents(contents &string) string {
 	pattern := front_matter_comment_regex()
 	if start, end, _ := pattern.find(contents) {
-		return (contents[..start] + contents[end..]).trim_left(' \t\n\r\v\f')
+		return (contents[..start] + contents[end..]).trim_left(rust_whitespace)
 	}
-	return contents.trim_left(' \t\n\r\v\f')
+	return contents.trim_left(rust_whitespace)
 }
 
 pub fn docs_page_metadata(contents &string) ?map[string]string {
@@ -116,7 +119,7 @@ pub fn docs_page_metadata(contents &string) ?map[string]string {
 pub fn docs_page_description(contents &string) ?string {
 	metadata := docs_page_metadata(contents) or { return none }
 	value := metadata['description'] or { return none }
-	description := value.trim_space().trim('"').fields().join(' ')
+	description := normalize_description(&value)
 	if description == '' { return none }
 	return description
 }
@@ -314,4 +317,23 @@ pub fn absolute_docs_url(site_url &string, path &string) string {
 
 pub fn xml_escape(value &string) string {
 	return value.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;').replace("'", '&apos;')
+}
+
+// Rust split_whitespace includes Unicode White_Space, including NEL and NBSP.
+fn normalize_description(value &string) string {
+	text := value.trim(rust_whitespace).trim('"')
+	mut words := []string{}
+	mut word := ''.to_owned()
+	for character in text.runes() {
+		if utf8.is_space(character) {
+			if word != '' {
+				words << word.clone()
+				word = ''
+			}
+		} else {
+			word += character.str()
+		}
+	}
+	if word != '' { words << word }
+	return words.join(' ')
 }

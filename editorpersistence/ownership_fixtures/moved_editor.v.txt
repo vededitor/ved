@@ -1,0 +1,8 @@
+module main
+import editorpersistence
+fn consume(editor editorpersistence.SerializedEditor) { assert editor.contents != none }
+fn main() {
+ editor := editorpersistence.SerializedEditor{contents: 'owned'.to_owned()}
+ consume(editor)
+ println(editor.contents) // expected: use of moved value
+}

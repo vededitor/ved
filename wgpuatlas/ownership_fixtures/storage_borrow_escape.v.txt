@@ -1,0 +1,7 @@
+// fixture-context: module
+module wgpuatlas
+
+fn escaped_storage() &TextureList {
+	storage := WgpuAtlasStorage{}
+	return storage.index(.monochrome) // expected: cannot return a reference to local storage `storage`
+}

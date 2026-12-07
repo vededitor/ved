@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 f0140dc",
+    "launcher_version": "V 0.5.3 f0140dc",
+    "revision": "f0140dc66b0050276277e580f5a06c3cc7e2b730",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "f0140dc",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60",
+    "ownership_executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch9.py": "a6c200756d8920b8e1b928f91a6187933da4986d5d81e6f783876c00662f5614",
+    "scripts/audit_top800_after400_batch9.py": "5b144c80a065b623b752f170ad076ed495547f7311bbbb9580b779ddfc166669",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/wgpuatlas_translation.json": "8c23a42b87669944f731586f086a00b8611e64357577df6836a46de4a2632bbc"
+  },
+  "source_audit": {
+    "rank": 663,
+    "module": "wgpuatlas",
+    "source_path": "crates/gpui_wgpu/src/wgpu_atlas.rs",
+    "source_blob": "b2a7bfeb49035de88bb1d1636f13ad3abcbab13b",
+    "production_functions": 24,
+    "production_comment_tokens": 9,
+    "passed": true
+  },
+  "module": {
+    "rank": 663,
+    "module": "wgpuatlas",
+    "source_path": "crates/gpui_wgpu/src/wgpu_atlas.rs",
+    "source_blob": "b2a7bfeb49035de88bb1d1636f13ad3abcbab13b",
+    "production_functions": 24,
+    "production_comment_tokens": 9,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "wgpuatlas/atlas_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "wgpuatlas/ownership_fixtures/key_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch9/wgpuatlas/wgpuatlas_key_move.v:7:10: error: use of moved value: `key`; move occurs because `key` has type `wgpuatlas.AtlasKey`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "wgpuatlas/ownership_fixtures/storage_borrow_escape.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch9/wgpuatlas/wgpuatlas_storage_borrow_escape_module/case.v:6:9: error: cannot return a reference to local storage `storage`",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "wgpuatlas/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "wgpuatlas/atlas.v": "55fcbb9b35005ee8e48f315e0dd11960cf9162482488e731fdf2c81d1a90c0ef",
+    "wgpuatlas/atlas_test.v": "c409ce93592f24dedd97731cd02d9cea6ff6793c9d53da3a07c768eda3f91ddf",
+    "wgpuatlas/ownership_fixtures/key_move.v.txt": "4eba2c3c44f9d514436393224df75d538ced0917a636ff49cf500f72a4b934a4",
+    "wgpuatlas/ownership_fixtures/ownership_positive.v.txt": "dcfa4593ef9a248e9567919b1cfd70e2fee37a16b641a7d3a26b073efb607357",
+    "wgpuatlas/ownership_fixtures/storage_borrow_escape.v.txt": "566209fd914e926fc856375c4b2449b74981b6aac1fc5a609e4ccb2b9a3b432a"
+  }
+}

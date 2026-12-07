@@ -1,0 +1,11 @@
+import wgpuatlas
+
+fn main() {
+	bytes := [u8(1), 2, 3, 4]
+	converted := wgpuatlas.swizzle_upload_data(&bytes, .rgba8_unorm)
+	assert converted == [u8(3), 2, 1, 4]
+	assert bytes == [u8(1), 2, 3, 4]
+	key := wgpuatlas.AtlasKey{name: 'image'}
+	copy := key.clone()
+	assert key.name == copy.name
+}

@@ -1,0 +1,315 @@
+{
+  "module": "editorpersistence",
+  "rank": 605,
+  "source_path": "crates/editor/src/persistence.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "692e6b6717f2bc4418acf15a182ee44dd0340077",
+  "production_ranges": [
+    [
+      1,
+      417
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "column_count",
+      "rust_owner": "impl StaticColumnCount for SerializedEditor",
+      "source_line": 29,
+      "file": "editorpersistence/persistence.v",
+      "symbols": [
+        "column_count"
+      ]
+    },
+    {
+      "rust": "bind",
+      "rust_owner": "impl Bind for SerializedEditor",
+      "source_line": 35,
+      "file": "editorpersistence/persistence.v",
+      "symbols": [
+        "SerializedEditor.bind"
+      ]
+    },
+    {
+      "rust": "column",
+      "rust_owner": "impl Column for SerializedEditor",
+      "source_line": 65,
+      "file": "editorpersistence/persistence.v",
+      "symbols": [
+        "column"
+      ]
+    },
+    {
+      "rust": "get_serialized_editor",
+      "rust_owner": "impl EditorDb",
+      "source_line": 242,
+      "file": "editorpersistence/persistence.v",
+      "symbols": [
+        "EditorDb.get_serialized_editor"
+      ]
+    },
+    {
+      "rust": "save_serialized_editor",
+      "rust_owner": "impl EditorDb",
+      "source_line": 249,
+      "file": "editorpersistence/persistence.v",
+      "symbols": [
+        "EditorDb.save_serialized_editor"
+      ]
+    },
+    {
+      "rust": "get_scroll_position",
+      "rust_owner": "impl EditorDb",
+      "source_line": 268,
+      "file": "editorpersistence/persistence.v",
+      "symbols": [
+        "EditorDb.get_scroll_position"
+      ]
+    },
+    {
+      "rust": "save_scroll_position",
+      "rust_owner": "impl EditorDb",
+      "source_line": 276,
+      "file": "editorpersistence/persistence.v",
+      "symbols": [
+        "EditorDb.save_scroll_position"
+      ]
+    },
+    {
+      "rust": "get_editor_selections",
+      "rust_owner": "impl EditorDb",
+      "source_line": 293,
+      "file": "editorpersistence/persistence.v",
+      "symbols": [
+        "EditorDb.get_editor_selections"
+      ]
+    },
+    {
+      "rust": "get_editor_folds",
+      "rust_owner": "impl EditorDb",
+      "source_line": 305,
+      "file": "editorpersistence/persistence.v",
+      "symbols": [
+        "EditorDb.get_editor_folds"
+      ]
+    },
+    {
+      "rust": "get_file_folds",
+      "rust_owner": "impl EditorDb",
+      "source_line": 316,
+      "file": "editorpersistence/persistence.v",
+      "symbols": [
+        "EditorDb.get_file_folds"
+      ]
+    },
+    {
+      "rust": "save_editor_selections",
+      "rust_owner": "impl EditorDb",
+      "source_line": 327,
+      "file": "editorpersistence/persistence.v",
+      "symbols": [
+        "EditorDb.save_editor_selections"
+      ]
+    },
+    {
+      "rust": "save_file_folds",
+      "rust_owner": "impl EditorDb",
+      "source_line": 379,
+      "file": "editorpersistence/persistence.v",
+      "symbols": [
+        "EditorDb.save_file_folds"
+      ]
+    },
+    {
+      "rust": "delete_file_folds",
+      "rust_owner": "impl EditorDb",
+      "source_line": 404,
+      "file": "editorpersistence/persistence.v",
+      "symbols": [
+        "EditorDb.delete_file_folds"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 98,
+      "text": "// Current schema shape using pseudo-rust syntax:"
+    },
+    {
+      "source_line": 99,
+      "text": "// editors("
+    },
+    {
+      "source_line": 100,
+      "text": "//   item_id: usize,"
+    },
+    {
+      "source_line": 101,
+      "text": "//   workspace_id: usize,"
+    },
+    {
+      "source_line": 102,
+      "text": "//   path: Option<PathBuf>,"
+    },
+    {
+      "source_line": 103,
+      "text": "//   scroll_top_row: usize,"
+    },
+    {
+      "source_line": 104,
+      "text": "//   scroll_vertical_offset: f32,"
+    },
+    {
+      "source_line": 105,
+      "text": "//   scroll_horizontal_offset: f32,"
+    },
+    {
+      "source_line": 106,
+      "text": "//   contents: Option<String>,"
+    },
+    {
+      "source_line": 107,
+      "text": "//   language: Option<String>,"
+    },
+    {
+      "source_line": 108,
+      "text": "//   mtime_seconds: Option<i64>,"
+    },
+    {
+      "source_line": 109,
+      "text": "//   mtime_nanos: Option<i32>,"
+    },
+    {
+      "source_line": 110,
+      "text": "// )"
+    },
+    {
+      "source_line": 111,
+      "text": "//"
+    },
+    {
+      "source_line": 112,
+      "text": "// editor_selections("
+    },
+    {
+      "source_line": 113,
+      "text": "//   item_id: usize,"
+    },
+    {
+      "source_line": 114,
+      "text": "//   editor_id: usize,"
+    },
+    {
+      "source_line": 115,
+      "text": "//   workspace_id: usize,"
+    },
+    {
+      "source_line": 116,
+      "text": "//   start: usize,"
+    },
+    {
+      "source_line": 117,
+      "text": "//   end: usize,"
+    },
+    {
+      "source_line": 118,
+      "text": "// )"
+    },
+    {
+      "source_line": 119,
+      "text": "//"
+    },
+    {
+      "source_line": 120,
+      "text": "// editor_folds("
+    },
+    {
+      "source_line": 121,
+      "text": "//   item_id: usize,"
+    },
+    {
+      "source_line": 122,
+      "text": "//   editor_id: usize,"
+    },
+    {
+      "source_line": 123,
+      "text": "//   workspace_id: usize,"
+    },
+    {
+      "source_line": 124,
+      "text": "//   start: usize,"
+    },
+    {
+      "source_line": 125,
+      "text": "//   end: usize,"
+    },
+    {
+      "source_line": 126,
+      "text": "//   start_fingerprint: Option<String>,"
+    },
+    {
+      "source_line": 127,
+      "text": "//   end_fingerprint: Option<String>,"
+    },
+    {
+      "source_line": 128,
+      "text": "// )"
+    },
+    {
+      "source_line": 148,
+      "text": "// Since sqlite3 doesn't support ALTER COLUMN, we create a new"
+    },
+    {
+      "source_line": 149,
+      "text": "// table, move the data over, drop the old table, rename new table."
+    },
+    {
+      "source_line": 153,
+      "text": "// <-- No longer \"NOT NULL\""
+    },
+    {
+      "source_line": 157,
+      "text": "// New"
+    },
+    {
+      "source_line": 158,
+      "text": "// New"
+    },
+    {
+      "source_line": 209,
+      "text": "// File-level fold persistence: store folds by file path instead of editor_id."
+    },
+    {
+      "source_line": 210,
+      "text": "// This allows folds to survive tab close and workspace cleanup."
+    },
+    {
+      "source_line": 211,
+      "text": "// Follows the breakpoints pattern in workspace/src/persistence.rs."
+    },
+    {
+      "source_line": 235,
+      "text": "// https://www.sqlite.org/limits.html"
+    },
+    {
+      "source_line": 236,
+      "text": "// > <..> the maximum value of a host parameter number is SQLITE_MAX_VARIABLE_NUMBER,"
+    },
+    {
+      "source_line": 237,
+      "text": "// > which defaults to <..> 32766 for SQLite versions after 3.32.0."
+    },
+    {
+      "source_line": 266,
+      "text": "// Returns the scroll top row, and offset"
+    },
+    {
+      "source_line": 387,
+      "text": "// Clear existing folds for this file"
+    },
+    {
+      "source_line": 392,
+      "text": "// Insert each fold (matches breakpoints pattern)"
+    }
+  ],
+  "status": "completed"
+}

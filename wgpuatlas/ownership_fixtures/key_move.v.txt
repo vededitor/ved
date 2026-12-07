@@ -1,0 +1,8 @@
+import wgpuatlas
+
+fn main() {
+	key := wgpuatlas.AtlasKey{name: 'image'}
+	moved := key
+	println(moved.name)
+	println(key.name) // expected: use of moved value: `key`
+}

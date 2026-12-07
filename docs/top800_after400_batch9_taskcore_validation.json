@@ -1,0 +1,125 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 f0140dc",
+    "launcher_version": "V 0.5.3 f0140dc",
+    "revision": "f0140dc66b0050276277e580f5a06c3cc7e2b730",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "f0140dc",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60",
+    "ownership_executable_sha256": "28c78f5eb1415855c414c00da429f2dbe1bb9530ac319eec99e2e750571c8f60"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch9.py": "a6c200756d8920b8e1b928f91a6187933da4986d5d81e6f783876c00662f5614",
+    "scripts/audit_top800_after400_batch9.py": "5b144c80a065b623b752f170ad076ed495547f7311bbbb9580b779ddfc166669",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/taskcore_translation.json": "6238f675889ce28e79b7233ffb647cd13dde70b4e46757ba765b72b75db49ab8"
+  },
+  "source_audit": {
+    "rank": 637,
+    "module": "taskcore",
+    "source_path": "crates/task/src/task.rs",
+    "source_blob": "75d50938f861c1034c8602aea267c6ea4da14295",
+    "production_functions": 25,
+    "production_comment_tokens": 91,
+    "passed": true
+  },
+  "module": {
+    "rank": 637,
+    "module": "taskcore",
+    "source_path": "crates/task/src/task.rs",
+    "source_blob": "75d50938f861c1034c8602aea267c6ea4da14295",
+    "production_functions": 25,
+    "production_comment_tokens": 91,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "taskcore/task_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "taskcore/ownership_fixtures/escaped_context.v.txt",
+        "line": 5,
+        "diagnostic": "build/top800_after400_batch9/taskcore/taskcore_escaped_context.v:5:9: error: cannot return a reference to local storage `context`",
+        "passed": true
+      },
+      {
+        "fixture": "taskcore/ownership_fixtures/moved_context.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch9/taskcore/taskcore_moved_context.v:6:10: error: use of moved value: `context.cwd`; move occurs because `context.cwd` has type `string`, which does not implement `Copy`; value moved into function `taskcore.shared_context`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "taskcore/ownership_fixtures/positive_borrow.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "taskcore/ownership_fixtures/escaped_context.v.txt": "8e89aa62cf562e222b30c31adb504e7dee67a4aee33d2799dc27f929dc9a8bcf",
+    "taskcore/ownership_fixtures/moved_context.v.txt": "2043c39e700c2fec7ced3732fbac3f4119f95625e3a241f2f567ca25302c42cd",
+    "taskcore/ownership_fixtures/positive_borrow.v.txt": "a2b1d8df6759ac20f99c9b0ac2f1763bad343f5e67709e505343049ade2820dc",
+    "taskcore/source_comments.v": "11a9d8fd5fb18f01b388d8f3f326c2a5442ef69f2002f4668cb3578fc94c5227",
+    "taskcore/task.v": "fe1324cb64421a37f00bb60a220d9151e6a11d43da9aa16c725291913d69b64d",
+    "taskcore/task_test.v": "e55f26b9bf86d95ef40197759bfd3337efc62bcea5b27d9772a643e0a55e235f",
+    "taskcore/unicode.v": "92a583d6f08326ea96a39ffdab1e28ec174f507ecbe17fcaed401e2733bb8c84"
+  }
+}

@@ -129,3 +129,12 @@ fn test_real_cached_binary_discovery() {
 	os.rm(server.path) or { panic(err) }
 	assert adapter.cached_server_binary(root.clone()) == none
 }
+
+fn test_unicode_completion_whitespace_matches_rust() {
+	adapter := CLspAdapter{}
+	language := FakeLanguage{}
+	completion := Completion{ label: '•\u00a0name\u2003', label_detail: '\u0085(int)\u3000', kind: .function, detail: 'void' }
+	label := adapter.label_for_completion(&completion, &language) or { panic('missing label') }
+	assert label.text == 'void name(int)'
+	assert label.filter_range == TextRange{ start: 5, end: 9 }
+}
