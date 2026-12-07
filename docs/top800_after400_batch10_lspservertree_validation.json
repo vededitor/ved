@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 e34fe25",
+    "launcher_version": "V 0.5.3 e34fe25",
+    "revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "e34fe25",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52",
+    "ownership_executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch10.py": "90d0375f1c58f751990c06719565c64802c3c9ab5df8333ed684a3e9a0cfb21b",
+    "scripts/audit_top800_after400_batch10.py": "f70da23e69801a8e82e7311c33b60da86446f0051f90e377b458f9d08dc7b03c",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/lspservertree_translation.json": "ad11180deca13644f3489811d40be3e7da09b260f4f92c2246051dd196893a07"
+  },
+  "source_audit": {
+    "rank": 694,
+    "module": "lspservertree",
+    "source_path": "crates/project/src/manifest_tree/server_tree.rs",
+    "source_blob": "485304ee164051a8568bfd3331d95b8d8355e87f",
+    "production_functions": 20,
+    "production_comment_tokens": 44,
+    "passed": true
+  },
+  "module": {
+    "rank": 694,
+    "module": "lspservertree",
+    "source_path": "crates/project/src/manifest_tree/server_tree.rs",
+    "source_blob": "485304ee164051a8568bfd3331d95b8d8355e87f",
+    "production_functions": 20,
+    "production_comment_tokens": 44,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "lspservertree/tree_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "lspservertree/ownership_fixtures/moved_node.v.txt",
+        "line": 9,
+        "diagnostic": "build/top800_after400_batch10/lspservertree/lspservertree_moved_node.v:9:10: error: use of moved value: `node`; move occurs because `node` has type `lspservertree.LanguageServerTreeNode`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "lspservertree/ownership_fixtures/positive_borrow.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "lspservertree/ownership_fixtures/moved_node.v.txt": "2393cb2db3a5ffe2db541df419cba5dd5906cfd52f59ef4de1afc00de5586bbc",
+    "lspservertree/ownership_fixtures/positive_borrow.v.txt": "32f4c8d79c91c26b776b56e59c37bdcc6204ee0081e2c240c7ee4430910d186e",
+    "lspservertree/source_comments.v": "fde4bfefcb53b992ea1c71f947be240959d8b6734d9df7b51777a81c658b2b37",
+    "lspservertree/tree.v": "004c585435a45b38baa7f351f16f0a16afb0edde53ed7aff5871e25d4111c1ff",
+    "lspservertree/tree_test.v": "eb50f89b2a5391d4655f308c9baef644fbe7cefb04394ff12dc04b338e7df26d"
+  }
+}

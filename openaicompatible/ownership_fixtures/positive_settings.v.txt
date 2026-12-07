@@ -1,0 +1,9 @@
+import openaicompatible
+
+fn main() {
+	settings := openaicompatible.Settings{ api_url_value: 'https://example.invalid'.to_owned() }
+	assert *settings.api_url() == 'https://example.invalid'
+	assert settings.api_url_value == 'https://example.invalid'
+	model := openaicompatible.AvailableModel{ reasoning_effort: .medium }
+	assert openaicompatible.supported_thinking_effort_levels(&model).len == 6
+}

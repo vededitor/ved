@@ -1,0 +1,11 @@
+module main
+import lspservertree
+import sync.arc
+fn initialize(_ &arc.Arc[lspservertree.LaunchDisposition]) ?u64 {return u64(42)}
+fn main() {
+	owner:=arc.new(lspservertree.inner_new('a',lspservertree.ProjectPath{},lspservertree.LspSettings{},none))
+	node:=lspservertree.node_from(owner.downgrade())
+	assert node.server_id()==none
+	assert (node.server_id_or_init(initialize) or {panic('missing ID')})==42
+	assert (node.name() or {panic('missing name')})=='a'
+}

@@ -1,0 +1,140 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 e34fe25",
+    "launcher_version": "V 0.5.3 e34fe25",
+    "revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "e34fe25",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52",
+    "ownership_executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch10.py": "90d0375f1c58f751990c06719565c64802c3c9ab5df8333ed684a3e9a0cfb21b",
+    "scripts/audit_top800_after400_batch10.py": "f70da23e69801a8e82e7311c33b60da86446f0051f90e377b458f9d08dc7b03c",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/openaicompatible_translation.json": "9f38c0780ecbd96016ff56c2661f79715fd2c8a9c60950600f7eb5bb585c684b"
+  },
+  "source_audit": {
+    "rank": 554,
+    "module": "openaicompatible",
+    "source_path": "crates/language_models/src/provider/open_ai_compatible.rs",
+    "source_blob": "449a5db64350cc0d9995b290de46c16aef8acc93",
+    "production_functions": 26,
+    "production_comment_tokens": 4,
+    "passed": true
+  },
+  "module": {
+    "rank": 554,
+    "module": "openaicompatible",
+    "source_path": "crates/language_models/src/provider/open_ai_compatible.rs",
+    "source_blob": "449a5db64350cc0d9995b290de46c16aef8acc93",
+    "production_functions": 26,
+    "production_comment_tokens": 4,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "openaicompatible/provider_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "openaicompatible/ownership_fixtures/request_move.v.txt",
+        "line": 9,
+        "diagnostic": "build/top800_after400_batch10/openaicompatible/openaicompatible_request_move.v:9:10: error: use of moved value: `request.thinking_effort`; move occurs because `request.thinking_effort` has type `string`, which does not implement `Copy`; value moved into function `openaicompatible.disable_response_thinking_for_none_effort`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "openaicompletion": {
+        "openaicompletion/behavior_test.v": "246f01d8a84ff72fdb8740057300e72ec2c1bdb649b0ba0eccf0fe1479cfa81a",
+        "openaicompletion/chat.v": "7ec9ba6f004ccf8b1a0b6776ed9c2d75691d96fc1591c0b638d6f3bff164e1e0",
+        "openaicompletion/errors.v": "8bd626ecd0e1b3bd4db8bcafcc3ccbcc58705cbb99784db1311648844e48909a",
+        "openaicompletion/json_value.v": "d72139d6fd1ff13eb2bc3f34553917a7e451d87588bf33b122411770b4524440",
+        "openaicompletion/mapper.v": "805dee0dbeb7d35891d5605db03cf1b92cf931e72e6b1f893f9a5efac4e37866",
+        "openaicompletion/metadata.v": "4fd57061913f091f2db9e2d5889d7664391343a3eaa46805cea94a94347116ed",
+        "openaicompletion/ownership.v": "e355aee54323d6ca1112f3a90500294e5fdb08bf9a418f8028d850cabae3b676",
+        "openaicompletion/responses.v": "2326aeef4d239cac6e6b3a40c0d9dd53b9fcf3b7ce4b892257a1df17dd224fa2",
+        "openaicompletion/source_comments.v": "85a746adcc1c4ccd03a7a1b9055d7ea37945c50ad22e577601ab7a8c9da03c69",
+        "openaicompletion/stream.v": "a781abfc61d633c62504c0ddc080e9ed01631c49b344e7e09dac81f2bbc2902a",
+        "openaicompletion/support.v": "580a440ac0606940b9841deb0a3d1308df696f5cba499efda1348d82cb5a7dc3",
+        "openaicompletion/types.v": "4bea55536b713743c9de02574c0e9f3471487eabcf7f255214b6c9d593a4f6b1",
+        "openaicompletion/wire.v": "ef9bb4cfee9218750184e4e8c6d5af6125e4ca712df5907e71028e2dff93ef26"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "openaicompatible/ownership_fixtures/positive_settings.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "openaicompatible/lifetime_probe.h": "5ef785dac27a5bd21737f5b504e4307b38b24f03b7cba83374b526c1a989c5e0",
+    "openaicompatible/ownership_fixtures/positive_settings.v.txt": "bd16db187109e74f204a824822bcf6341185e3ccd7fd2ef2702d102a5471923b",
+    "openaicompatible/ownership_fixtures/request_move.v.txt": "f5b26d3184cf8bdcc3d2f94788494d8d2d279f9cc3a4e4225bd75c7b258dc770",
+    "openaicompatible/provider.v": "f1bb490df1b109f2c78df5b1bc47c4a026a7d5459936b099d33383291589b2f9",
+    "openaicompatible/provider_test.v": "557423133ab39b1b28b3b29bc69d1676e33d5c6329dee4a3507d30011b76f0ab",
+    "openaicompatible/source_comments.v": "f2c4637b67bf052d97613edba377d3753d2b55846fcd4b99272bf0b180a0832b",
+    "openaicompatible/stream.v": "22b4eb32a900c69ec4aa861b9a86c67b17bd2296fa9923335963f82d981915d5",
+    "openaicompatible/types.v": "b9e4d0e390d8e4d3a618b2d76eb8e416cbc91ea614e17996bb37aa923f28972f"
+  }
+}

@@ -1,0 +1,10 @@
+import openaicompatible
+import openaicompletion
+
+fn main() {
+	model := openaicompatible.AvailableModel{ reasoning_effort: .none }
+	request := openaicompletion.LanguageModelRequest{ thinking_effort: 'high'.to_owned() }
+	adjusted := openaicompatible.disable_response_thinking_for_none_effort(request, &model)
+	assert adjusted.thinking_effort == none
+	println(request.thinking_effort) // expected: use of moved value:
+}

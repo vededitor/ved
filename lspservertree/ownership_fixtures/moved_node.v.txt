@@ -1,0 +1,10 @@
+module main
+import lspservertree
+import sync.arc
+fn consume(node lspservertree.LanguageServerTreeNode) bool {return node.server_id()==none}
+fn main() {
+	owner:=arc.new(lspservertree.inner_new('a',lspservertree.ProjectPath{},lspservertree.LspSettings{},none))
+	node:=lspservertree.node_from(owner.downgrade())
+	assert consume(node)
+	println(node.server_id()) // expected: use of moved value
+}
