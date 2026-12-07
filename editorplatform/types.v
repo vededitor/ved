@@ -85,6 +85,7 @@ pub const key_down = u64(0xff54)
 pub const key_page_up = u64(0xff55)
 pub const key_page_down = u64(0xff56)
 pub const key_end = u64(0xff57)
+pub const key_f5 = u64(0xffc2)
 pub const key_delete = u64(0xffff)
 
 pub fn shortcut_modifier() string {

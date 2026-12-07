@@ -23,11 +23,25 @@ pub fn (editor &'a Editor) document['a]() &'a editorapp.Document {
 
 pub fn (mut editor Editor) open_path(path string) ! {
 	target := editorapp.document_path(&path)!
-	if index := editor.tab_for_path(&target) {
-		editor.activate_tab(index)
+	if os.is_dir(target) {
+		editor.open_project(target)!
 		return
 	}
-	editor.add_tab(editorapp.open_or_new_document(target)!)
+	editor.open_file(target, true)!
+}
+
+fn (mut editor Editor) open_file(target string, allow_new bool) ! {
+	if index := editor.tab_for_path(&target) {
+		editor.activate_tab(index)
+		editor.focus_document()
+		return
+	}
+	document := if allow_new {
+		editorapp.open_or_new_document(target)!
+	} else {
+		editorapp.open_document(target)!
+	}
+	editor.add_tab(document)
 }
 
 fn (editor &Editor) tab_for_path(path &string) ?int {
@@ -59,6 +73,7 @@ fn (mut editor Editor) activate_tab(index int) {
 fn (mut editor Editor) tab_changed() {
 	editor.cancel_paste()
 	editor.dragging = false
+	editor.project.focused = false
 	editor.status = ''
 	editor.changed()
 	editor.follow_cursor = false
@@ -96,11 +111,12 @@ fn (mut editor Editor) remove_tab(index int) {
 }
 
 fn (editor &Editor) tab_layout() TabLayout {
-	overflow := editor.tabs.len > editor.width / preferred_tab_width && editor.tabs.len > 1
-	arrows_x := if overflow && editor.width > 2 * tab_arrow_width + tab_close_width {
-		editor.width - 2 * tab_arrow_width
+	pane_width := editor.width - editor.project_width()
+	overflow := editor.tabs.len > pane_width / preferred_tab_width && editor.tabs.len > 1
+	arrows_x := if overflow && pane_width > 2 * tab_arrow_width + tab_close_width {
+		pane_width - 2 * tab_arrow_width
 	} else {
-		editor.width
+		pane_width
 	}
 	width := imin(preferred_tab_width, imax(1, arrows_x))
 	count := imin(editor.tabs.len, imax(1, arrows_x / width))
@@ -109,7 +125,7 @@ fn (editor &Editor) tab_layout() TabLayout {
 }
 
 fn (mut editor Editor) click_tab_bar(x f64) {
-	if x < 0 || x >= editor.width { return }
+	if x < 0 || x >= editor.width - editor.project_width() { return }
 	layout := editor.tab_layout()
 	if x >= layout.arrows_x {
 		index := if x < layout.arrows_x + tab_arrow_width {
@@ -150,14 +166,16 @@ fn (editor &Editor) tab_title(index int) string {
 
 fn (mut editor Editor) draw_tabs() ! {
 	layout := editor.tab_layout()
+	left := editor.project_width()
+	pane_width := editor.width - left
 	dirty_mark := '•'
 	close_mark := '×'
 	previous_mark := '‹'
 	next_mark := '›'
-	editor.window.fill_rect(editorplatform.Rect{ width: editor.width, height: tab_bar_height }, panel)!
+	editor.window.fill_rect(editorplatform.Rect{ x: left, width: pane_width, height: tab_bar_height }, panel)!
 	for slot in 0 .. layout.count {
 		index := layout.first + slot
-		x := f64(slot * layout.width)
+		x := f64(left + slot * layout.width)
 		active := index == editor.active_tab
 		if active {
 			editor.window.fill_rect(editorplatform.Rect{ x: x, width: layout.width, height: tab_bar_height }, background)!
@@ -176,9 +194,9 @@ fn (mut editor Editor) draw_tabs() ! {
 			editor.window.draw_text(&close_mark, x + layout.width - 20, 9, 14, muted)!
 		}
 	}
-	if layout.arrows_x < editor.width {
-		editor.window.draw_text(&previous_mark, layout.arrows_x + 9, 8, 16, if editor.active_tab > 0 { foreground } else { muted })!
-		editor.window.draw_text(&next_mark, layout.arrows_x + tab_arrow_width + 9, 8, 16,
+	if layout.arrows_x < pane_width {
+		editor.window.draw_text(&previous_mark, left + layout.arrows_x + 9, 8, 16, if editor.active_tab > 0 { foreground } else { muted })!
+		editor.window.draw_text(&next_mark, left + layout.arrows_x + tab_arrow_width + 9, 8, 16,
 			if editor.active_tab + 1 < editor.tabs.len { foreground } else { muted })!
 	}
 }

@@ -46,6 +46,7 @@ pub mut:
 mut:
 	tabs              []Tab
 	active_tab        int
+	project           ProjectSidebar
 	pending           PendingAction
 	next_quit_tab     int
 	prompt_text       string
@@ -136,6 +137,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 				editor.width = event.width
 				editor.height = event.height
 				editor.window.resize(event.width, event.height)!
+				editor.scroll_project(0)
 				editor.changed()
 			}
 		}
@@ -159,7 +161,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			if !accepted { return }
 			if editor.prompt in [.open, .save_as, .find, .replace_query, .replace_value] {
 				editor.prompt_insert(event.text.clone())
-			} else if editor.prompt == .none {
+			} else if editor.prompt == .none && !editor.project.focused {
 				editor.tabs[active].document.break_undo_group()
 				editor.tabs[active].document.insert(event.text.clone()) or {
 					editor.report(err.msg())
@@ -172,11 +174,18 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 		}
 		.mouse_down {
 			editor.cancel_paste()
+			if editor.prompt == .none && event.button == 1 && event.x >= 0
+				&& event.x < editor.project_width() && event.y >= 0 && event.y < editor.height - 27 {
+				editor.click_project(event.x, event.y)
+				return
+			}
 			if editor.prompt == .none && event.button == 1 && event.y >= 0 && event.y < tab_bar_height {
-				editor.click_tab_bar(event.x)
+				editor.focus_document()
+				editor.click_tab_bar(event.x - editor.project_width())
 				return
 			}
 			if editor.prompt == .none && event.button == 1 && event.y >= 48 && event.y < editor.height - 28 {
+				editor.focus_document()
 				offset := editor.offset_at_pixel(event.x, event.y)!
 				editor.tabs[active].document.set_cursor(offset, event.modifiers & editorplatform.mod_shift != 0)
 				editor.dragging = true
@@ -200,6 +209,11 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			}
 		}
 		.scroll {
+			if editor.prompt == .none && event.x >= 0 && event.x < editor.project_width()
+				&& event.y >= 0 && event.y < editor.height - 27 {
+				editor.scroll_project(int(event.wheel_y * 3))
+				return
+			}
 			editor.tabs[active].scroll_row = imax(0, imin(editor.tabs[active].document.line_count() - 1, editor.tabs[active].scroll_row + int(event.wheel_y * 3)))
 			editor.tabs[active].scroll_x = fmax(0, editor.tabs[active].scroll_x + event.wheel_x * 40)
 			editor.needs_redraw = true
@@ -234,7 +248,7 @@ fn (mut editor Editor) offset_at_pixel(x f64, y f64) !int {
 	active := editor.active_tab
 	row := imax(0, imin(editor.tabs[active].document.line_count() - 1, editor.tabs[active].scroll_row + int(fmax(0, y - 48) / editor.line_height)))
 	line := editor.tabs[active].document.line(row)
-	index := editor.window.hit_test(&line, editor.font_size, fmax(0, x - 64 + editor.tabs[active].scroll_x))!
+	index := editor.window.hit_test(&line, editor.font_size, fmax(0, x - editor.project_width() - 64 + editor.tabs[active].scroll_x))!
 	return editor.tabs[active].document.line_start(row) + index
 }
 
@@ -247,7 +261,7 @@ fn (mut editor Editor) ensure_visible() ! {
 	}
 	line := editor.tabs[active].document.line(position.row)
 	x := editor.window.caret_x(&line, editor.font_size, editor.tabs[active].document.cursor - editor.tabs[active].document.line_start(position.row))!
-	width := fmax(24, f64(editor.width) - 88)
+	width := fmax(24, f64(editor.width - editor.project_width()) - 88)
 	if x < editor.tabs[active].scroll_x { editor.tabs[active].scroll_x = x }
 	if x > editor.tabs[active].scroll_x + width { editor.tabs[active].scroll_x = x - width }
 	editor.tabs[active].scroll_row = imax(0, editor.tabs[active].scroll_row)

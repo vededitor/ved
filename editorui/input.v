@@ -20,7 +20,16 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		editor.prompt_key(event, control && !alt, shift)!
 		return
 	}
+	if control && !alt && shift && key == `e` {
+		editor.toggle_project()
+		return
+	}
+	if editor.project.focused && (!control || alt) {
+		editor.project_key(key)
+		return
+	}
 	if control && !alt && key == editorplatform.key_tab {
+		editor.focus_document()
 		editor.cycle_tab(shift)
 		return
 	}
@@ -91,8 +100,9 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 			}
 			editorplatform.key_home { editor.tabs[active].document.set_cursor(0, shift) }
 			editorplatform.key_end { editor.tabs[active].document.set_cursor(editor.tabs[active].document.len(), shift) }
-			else {}
+			else { return }
 		}
+		editor.focus_document()
 		editor.tabs[active].preferred_x = -1
 		editor.changed()
 		return

@@ -12,12 +12,14 @@ XWayland, Cairo, Pango, and fonts.
 
 ```sh
 bash scripts/build_editor.sh
-./build/zed-editor first.txt second.txt
+./build/zed-editor .
 ```
 
-Pass one or more paths to open document tabs. The last path is selected. Omit
-the paths to start an untitled document. A missing path starts a new document
-at that location.
+Pass a directory to open the project sidebar. Pass file paths to open tabs.
+The last file tab opened becomes active, and the last directory becomes the
+project root. A missing path starts a new document at that location. Launching
+without file arguments starts with an untitled tab.
+
 On Debian or Ubuntu, runtime packages include `libx11-6`, `libcairo2`,
 `libpango-1.0-0`, `libpangocairo-1.0-0`, and `fonts-dejavu-core`.
 
@@ -41,7 +43,8 @@ the physical Ctrl key on both platforms.
 
 | Action | Input |
 | --- | --- |
-| Open / new document | Ctrl+O / Ctrl+N |
+| Open file or folder / new document | Ctrl+O / Ctrl+N |
+| Focus or hide project tree | Ctrl+Shift+E |
 | Switch tabs | Click a tab, Ctrl+Tab, or Ctrl+Shift+Tab |
 | Close tab | Click × or press Ctrl+W. Closing the last tab closes the window. |
 | Save / Save As | Ctrl+S / Ctrl+Shift+S |
@@ -74,6 +77,21 @@ drawing.
 Files ending in `.v`, `.vsh`, `.rs`, or `.json` get lexical highlighting for
 keywords, strings, numbers, and comments where the language allows them.
 Highlighting follows edits, undo and redo, and changes to the file extension.
+
+## Browse a project
+
+Open a local folder from the command line or enter its path with Ctrl+O.
+Click a folder to expand or collapse it. Click a file to open it or switch to
+its existing tab. With the sidebar focused, use the arrow keys to navigate,
+Enter to open, and Escape to return to the editor.
+
+The browser reads each folder when it expands, with folders listed before
+files. Refresh with the ↻ button or F5 while the sidebar has focus. Refresh
+reloads the root and collapses its subfolders. The tree skips Git metadata,
+directory symlinks, special files, and entries with invalid UTF-8 names. Open
+tabs stay available when you change the project root.
+
+## Rendering and clipboard
 
 The renderer paints tabs with unsaved-change indicators, text, selection and
 search highlights, a caret, line numbers, and a status bar. The viewport scrolls
@@ -121,7 +139,7 @@ workspace, editor and project contracts remain available independently.
 | --- | --- |
 | Buffer and document state | `Document implements Owned` uniquely contains `textbuffer.Buffer` |
 | Native window and rendering resources | `Window implements Owned, Drop`; moving transfers the one cleanup obligation |
-| Application | `Editor implements Owned` owns its window and the document in each tab |
+| Application | `Editor implements Owned` owns its window, project tree, and the document in each tab |
 | File descriptor | `SaveDescriptor implements Owned, Drop`, with explicit close and idempotent cleanup |
 | Drawing / event handling / edits | Exclusive `mut` borrows; no native callback retains an `Editor` borrow |
 | Text crossing the native event boundary | Owned copy made before releasing native event storage |
@@ -144,8 +162,9 @@ V_COMPILER="$PWD/build/toolchain/v/v" bash scripts/test_editor_app_asan.sh
 This compiles and runs document regressions, dispatches edits through the actual
 application event route, verifies save/reopen bytes, undo/redo, Find/Replace,
 Unicode grapheme deletion, overwrite and dirty-close decisions, recoverable
-input errors, mouse selection and actual raster output. The platform probe also
-checks text geometry, hit testing, clipping, resize and native-resource release.
+input errors, project navigation, mouse selection, and actual raster output.
+The platform probe checks text geometry, hit testing, clipping, resize and
+native-resource release.
 `build/editor-integration.png` records the rendered application.
 
 The suite first verifies a positive ownership control and two strict compile-only
@@ -166,8 +185,8 @@ xvfb-run -a bash scripts/test_editor_app.sh --x11
 
 The live probe opens two native windows and checks small and incremental Unicode
 clipboard transfers, a transfer timeout, and successful clipboard recovery. The
-application smoke test drives a real window through tab switching, editing,
-external clipboard paste, copy, save, undo, resize, and close.
+application smoke test drives a real window through project browsing, tab
+switching, editing, external clipboard paste, copy, save, undo, resize, and close.
 `.github/workflows/editor.yml` runs this path on Linux using freshly built V.
 
 Use `--render` to generate a PNG headlessly.
@@ -175,6 +194,13 @@ Use `--render` to generate a PNG headlessly.
 ```sh
 ./build/zed-editor --render build/editor.png path/to/file.txt
 ```
+
+The project sidebar passed macOS AppKit, ownership, and ASan/UBSan checks with
+**V 0.5.3 51e032f** at source revision
+`51e032f17334e7acb27e5f26c1791bc97886a903`. The same compiler generated
+ownership-checked Linux arm64 C. Clang linked it on Ubuntu, where the editor
+passed the integration suite, headless PNG rendering, and live X11 project
+browsing under Xvfb.
 
 Lexical highlighting passed document and native drawing tests with
 **V 0.5.3 6b08848** at source revision
@@ -219,10 +245,10 @@ and UTF-8 clipboard transfers including INCR and timeout recovery passed.
 
 ## Scope
 
-This target supplies local editing with document tabs and lexical highlighting
-on macOS and Linux X11/XWayland. Remaining desktop work includes project trees,
-split panes, a Tree-sitter host, language servers, terminals, Git UI,
-extensions, collaboration, native Wayland and Windows hosts,
+This target supplies local editing with a project sidebar, document tabs, and
+lexical highlighting on macOS and Linux X11/XWayland. Remaining desktop work
+includes filesystem watching, split panes, a Tree-sitter host, language servers,
+terminals, Git UI, extensions, collaboration, native Wayland and Windows hosts,
 complex bidirectional selection geometry, soft wrapping, OS-native file dialogs,
 and full IME composition display and positioning. Linux clipboard persistence
 after process exit depends on a clipboard manager.

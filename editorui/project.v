@@ -1,0 +1,219 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module editorui
+
+import editorapp
+import editorplatform
+
+const project_row_height = 24
+const project_refresh_width = 32
+
+struct ProjectSidebar implements Owned {
+mut:
+	tree     editorapp.ProjectTree
+	visible  bool
+	focused  bool
+	selected int
+	scroll   int
+}
+
+fn (mut editor Editor) open_project(root string) ! {
+	if root != editor.project.tree.root {
+		tree := editorapp.open_project_tree(root)!
+		editor.project = ProjectSidebar{ tree: tree }
+	}
+	editor.project.visible = true
+	editor.focus_project()
+	editor.status = ''
+	editor.changed()
+}
+
+fn (mut editor Editor) toggle_project() {
+	if editor.project.tree.root.len == 0 {
+		editor.begin_prompt(.open, ''.to_owned())
+		return
+	}
+	if editor.project.focused {
+		editor.project.visible = false
+		editor.project.focused = false
+	} else {
+		editor.project.visible = true
+		editor.focus_project()
+		editor.reveal_project_selection()
+	}
+	editor.changed()
+}
+
+fn (mut editor Editor) focus_project() {
+	if !editor.project.focused {
+		editor.tabs[editor.active_tab].document.break_undo_group()
+		editor.cancel_paste()
+	}
+	editor.project.focused = true
+	editor.dragging = false
+	editor.needs_redraw = true
+}
+
+fn (mut editor Editor) focus_document() {
+	if editor.project.focused {
+		editor.project.focused = false
+		editor.changed()
+	}
+}
+
+fn (editor &Editor) project_width() int {
+	return if editor.project.visible { imin(236, editor.width * 2 / 5) } else { 0 }
+}
+
+fn (editor &Editor) project_rows() int {
+	return imax(1, (editor.height - 27 - tab_bar_height) / project_row_height)
+}
+
+fn (mut editor Editor) scroll_project(rows int) {
+	last := imax(0, editor.project.tree.entries.len - editor.project_rows())
+	editor.project.scroll = imax(0, imin(last, editor.project.scroll + rows))
+	editor.needs_redraw = true
+}
+
+fn (mut editor Editor) reveal_project_selection() {
+	editor.project.selected = imax(0, imin(editor.project.tree.entries.len - 1, editor.project.selected))
+	selected := editor.project.selected
+	if selected < editor.project.scroll {
+		editor.project.scroll = selected
+	} else if selected >= editor.project.scroll + editor.project_rows() {
+		editor.project.scroll = selected - editor.project_rows() + 1
+	}
+	editor.scroll_project(0)
+}
+
+fn (mut editor Editor) refresh_project() {
+	editor.project.tree.refresh() or {
+		editor.report(err.msg())
+		return
+	}
+	editor.project.selected = 0
+	editor.project.scroll = 0
+	editor.status = ''
+	editor.needs_redraw = true
+}
+
+fn (mut editor Editor) click_project(x f64, y f64) {
+	editor.focus_project()
+	if y < tab_bar_height {
+		if x >= editor.project_width() - project_refresh_width { editor.refresh_project() }
+		return
+	}
+	row := int(y - tab_bar_height) / project_row_height
+	index := editor.project.scroll + row
+	if row < editor.project_rows() && index < editor.project.tree.entries.len {
+		editor.project.selected = index
+		editor.activate_project_entry()
+	}
+}
+
+fn (mut editor Editor) activate_project_entry() {
+	index := editor.project.selected
+	if index >= editor.project.tree.entries.len { return }
+	editor.status = ''
+	if editor.project.tree.entries[index].folder {
+		editor.toggle_project_folder(index)
+		return
+	}
+	path := editorapp.document_path(&editor.project.tree.entries[index].path) or {
+		editor.report(err.msg())
+		return
+	}
+	editor.open_file(path, false) or { editor.report(err.msg()) }
+}
+
+fn (mut editor Editor) toggle_project_folder(index int) {
+	editor.project.tree.toggle(index) or {
+		editor.report(err.msg())
+		return
+	}
+	editor.reveal_project_selection()
+}
+
+fn (mut editor Editor) project_key(key u64) {
+	match key {
+		editorplatform.key_escape { editor.focus_document() }
+		editorplatform.key_f5 { editor.refresh_project() }
+		editorplatform.key_enter { editor.activate_project_entry() }
+		editorplatform.key_up { editor.project.selected-- }
+		editorplatform.key_down { editor.project.selected++ }
+		editorplatform.key_page_up { editor.project.selected -= editor.project_rows() }
+		editorplatform.key_page_down { editor.project.selected += editor.project_rows() }
+		editorplatform.key_home { editor.project.selected = 0 }
+		editorplatform.key_end { editor.project.selected = editor.project.tree.entries.len - 1 }
+		editorplatform.key_left { editor.select_project_parent() }
+		editorplatform.key_right { editor.select_project_child() }
+		else { return }
+	}
+	if editor.project.focused { editor.reveal_project_selection() }
+}
+
+fn (mut editor Editor) select_project_parent() {
+	index := editor.project.selected
+	if index >= editor.project.tree.entries.len { return }
+	if editor.project.tree.entries[index].expanded {
+		editor.toggle_project_folder(index)
+		return
+	}
+	depth := editor.project.tree.entries[index].depth
+	for previous := index - 1; previous >= 0; previous-- {
+		if editor.project.tree.entries[previous].depth < depth {
+			editor.project.selected = previous
+			return
+		}
+	}
+}
+
+fn (mut editor Editor) select_project_child() {
+	index := editor.project.selected
+	if index >= editor.project.tree.entries.len || !editor.project.tree.entries[index].folder { return }
+	if !editor.project.tree.entries[index].expanded {
+		editor.toggle_project_folder(index)
+	} else if index + 1 < editor.project.tree.entries.len
+		&& editor.project.tree.entries[index + 1].depth > editor.project.tree.entries[index].depth {
+		editor.project.selected++
+	}
+}
+
+fn (mut editor Editor) draw_project() ! {
+	width := editor.project_width()
+	if width <= 0 { return }
+	height := f64(editor.height - 27)
+	if height <= 0 { return }
+	editor.window.fill_rect(editorplatform.Rect{ width: width, height: height }, panel)!
+	editor.window.fill_rect(editorplatform.Rect{ x: width - 1, width: 1, height: height }, background)!
+	editor.window.push_clip(editorplatform.Rect{ width: imax(1, width - project_refresh_width), height: tab_bar_height })!
+	title := editor.project.tree.title.clone()
+	editor.window.draw_text(&title, 12, 10, 13, foreground)!
+	editor.window.pop_clip()!
+	refresh := '↻'
+	if width >= project_refresh_width {
+		editor.window.draw_text(&refresh, width - project_refresh_width + 8, 8, 16, muted)!
+	}
+	if height <= tab_bar_height { return }
+	editor.window.push_clip(editorplatform.Rect{ y: tab_bar_height, width: width - 1, height: height - tab_bar_height })!
+	if editor.project.tree.entries.len == 0 {
+		empty := 'No files to display'
+		editor.window.draw_text(&empty, 12, tab_bar_height + 8, 13, muted)!
+	}
+	last := imin(editor.project.tree.entries.len, editor.project.scroll + editor.project_rows())
+	for index in editor.project.scroll .. last {
+		y := tab_bar_height + (index - editor.project.scroll) * project_row_height
+		x := 12 + f64(editor.project.tree.entries[index].depth) * 14
+		selected := index == editor.project.selected
+		if selected && editor.project.focused {
+			editor.window.fill_rect(editorplatform.Rect{ y: y, width: width - 1, height: project_row_height }, selection)!
+		}
+		if editor.project.tree.entries[index].folder {
+			mark := if editor.project.tree.entries[index].expanded { '▾' } else { '▸' }
+			editor.window.draw_text(&mark, x, y + 3, 13, muted)!
+		}
+		name := editor.project.tree.entries[index].name.clone()
+		open := editor.project.tree.entries[index].path == editor.tabs[editor.active_tab].document.path
+		editor.window.draw_text(&name, x + 16, y + 3, 13, if open { accent } else { foreground })!
+	}
+	editor.window.pop_clip()!
+}

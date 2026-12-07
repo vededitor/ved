@@ -59,11 +59,11 @@ pub fn open_or_new_document(path string) !Document {
 pub fn open_document(path string) !Document {
 	check_path(&path)!
 	absolute := os.abs_path(path)
-	metadata := os.stat(absolute)!
+	metadata := os.stat(absolute) or { return error('Cannot open ${absolute}: ${err.msg()}') }
 	if metadata.get_filetype() != .regular {
 		return error('Only regular local files can be opened as text.')
 	}
-	bytes := os.read_file(absolute)!
+	bytes := os.read_file(absolute) or { return error('Cannot read ${absolute}: ${err.msg()}') }
 	has_bom := bytes.starts_with('\xef\xbb\xbf')
 	contents := if has_bom { bytes[3..].clone() } else { bytes.clone() }
 	mut document := new_document(contents)!

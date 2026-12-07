@@ -125,6 +125,7 @@ static uint64_t key_code(NSEvent *event) {
         case NSPageDownFunctionKey: return 0xff56;
         case NSEndFunctionKey: return 0xff57;
         case NSF3FunctionKey: return 0xffc0;
+        case NSF5FunctionKey: return 0xffc2;
         default: return key < 0x80 ? key : 0;
     }
 }
@@ -250,7 +251,9 @@ static uint64_t key_code(NSEvent *event) {
     _pendingRows -= rows;
     double dx = -event.scrollingDeltaX / (event.hasPreciseScrollingDeltas ? pixels_per_step : 1);
     if (dx || rows) {
-        [self.host queue:(zp_event){.kind = ZP_SCROLL, .dx = dx, .dy = rows / 3} text:nil];
+        NSPoint point = [self convertPoint:event.locationInWindow fromView:nil];
+        [self.host queue:(zp_event){.kind = ZP_SCROLL, .dx = dx, .dy = rows / 3,
+                                    .x = point.x, .y = NSHeight(self.bounds) - point.y} text:nil];
     }
 }
 @end

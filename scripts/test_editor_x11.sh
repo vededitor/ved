@@ -18,8 +18,11 @@ cleanup() {
 trap cleanup EXIT
 test_file="$test_directory/roundtrip.txt"
 peer_file="$test_directory/peer.txt"
+project_directory="$test_directory/project"
+mkdir -p "$project_directory/src"
 printf 'original\n' > "$test_file"
 printf 'peer tab\n' > "$peer_file"
+printf 'nested file\n' > "$project_directory/src/nested.txt"
 if env -u DISPLAY ./build/zed-editor "$test_file" > "$test_directory/no-display.log" 2>&1; then
     printf 'Expected a window launch to fail without DISPLAY.\n' >&2
     exit 1
@@ -28,12 +31,12 @@ if ! grep -Fq -- '--render output.png' "$test_directory/no-display.log"; then
     cat "$test_directory/no-display.log" >&2
     exit 1
 fi
-env -u DISPLAY ./build/zed-editor --render "$test_directory/no-display.png" "$test_file"
+env -u DISPLAY ./build/zed-editor --render "$test_directory/no-display.png" "$project_directory" "$test_file"
 python3 - "$test_directory/no-display.png" <<'PY'
 import pathlib, sys
 assert pathlib.Path(sys.argv[1]).read_bytes().startswith(b'\x89PNG\r\n\x1a\n')
 PY
-./build/zed-editor "$test_file" "$peer_file" > "$test_directory/app.log" 2>&1 &
+./build/zed-editor "$test_file" "$peer_file" "$project_directory" > "$test_directory/app.log" 2>&1 &
 editor_pid=$!
 window_id=""
 for attempt in $(seq 1 100); do
@@ -54,6 +57,14 @@ wait_for_tab() {
     return 1
 }
 xdotool windowfocus --sync "$window_id"
+wait_for_tab peer.txt
+xdotool key --clearmodifiers ctrl+shift+e Return
+wait_for_tab 'peer.txt *'
+xdotool key --clearmodifiers ctrl+z ctrl+shift+e
+xdotool mousemove --window "$window_id" 38 50 click 1
+xdotool mousemove --window "$window_id" 52 74 click 1
+wait_for_tab nested.txt
+xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+Tab
 wait_for_tab roundtrip.txt
@@ -127,4 +138,4 @@ done
 if kill -0 "$editor_pid" 2>/dev/null; then printf 'Editor failed to close.\n' >&2; exit 1; fi
 wait "$editor_pid"
 editor_pid=""
-printf 'X11 application: tabs, keyboard input, clipboard roundtrip, save, undo, resize and close passed\n'
+printf 'X11 application: project browsing, tabs, keyboard input, clipboard roundtrip, save, undo, resize and close passed\n'

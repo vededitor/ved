@@ -25,8 +25,9 @@ fn start() ! {
 	for index < os.args.len {
 		argument := os.args[index]
 		if argument in ['--help', '-h'] {
-			help := 'Usage: zed-editor [file ...]\n       zed-editor --render output.png [file ...]\n\n' +
-				'Shortcuts: Ctrl+O open, Ctrl+N new, Ctrl+S save, Ctrl+Shift+S save as,\n' +
+			help := 'Usage: zed-editor [path ...]\n       zed-editor --render output.png [path ...]\n\n' +
+				'Shortcuts: Ctrl+O open file or folder, Ctrl+Shift+E focus or hide the project,\n' +
+				'Ctrl+N new, Ctrl+S save, Ctrl+Shift+S save as,\n' +
 				'Ctrl+Z undo, Ctrl+Shift+Z redo, Ctrl+A select all, Ctrl+C/X/V clipboard,\n' +
 				'Ctrl+F find, Ctrl+G next match, Ctrl+Shift+G previous, Ctrl+H replace,\n' +
 				'Ctrl+W close tab, Ctrl+Q quit. Ctrl-Tab and Ctrl-Shift-Tab switch tabs.\n' +
@@ -49,7 +50,8 @@ fn start() ! {
 		}
 		index++
 	}
-	document := if paths.len > 0 {
+	first_is_file := paths.len > 0 && !os.is_dir(paths[0])
+	document := if first_is_file {
 		editorapp.open_or_new_document(paths[0].clone())!
 	} else {
 		editorapp.new_untitled()
@@ -60,7 +62,8 @@ fn start() ! {
 		editorplatform.open('Zed V'.to_owned(), 1000, 700)!
 	}
 	mut editor := editorui.new_editor(document, window, 1000, 700)!
-	for path_index in 1 .. paths.len {
+	first_unopened := if first_is_file { 1 } else { 0 }
+	for path_index in first_unopened .. paths.len {
 		editor.open_path(paths[path_index].clone())!
 	}
 	if render_path.len > 0 {

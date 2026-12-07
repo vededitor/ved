@@ -8,18 +8,18 @@ Build with the latest unmodified V compiler and ownership checking.
 
 ```sh
 bash scripts/build_editor.sh
-./build/zed-editor first.txt second.txt
+./build/zed-editor .
 ```
 
 macOS uses the Apple Command Line Tools and built-in frameworks. Linux needs
 X11 or XWayland, Cairo, Pango, and fonts.
 
 It supports Unicode typing and grapheme movement, mouse/keyboard selection,
-scrolling, copy/cut/paste, undo/redo, document tabs, open/new/save/Save As,
-unsaved-change prompts, literal Find/Replace, and lexical highlighting for V,
-Rust, and JSON. Runtime libraries, keyboard
-shortcuts, ownership boundaries, tests and remaining platform limitations are
-documented in [the desktop editor guide](docs/editor_app.md).
+scrolling, copy/cut/paste, undo/redo, a local project tree, document tabs,
+open/new/save/Save As, unsaved-change prompts, literal Find/Replace, and lexical
+highlighting for V, Rust, and JSON. See the desktop editor guide for runtime
+libraries, shortcuts, ownership boundaries, and validation.
+[Desktop editor guide](docs/editor_app.md)
 
 The root module demonstration also compiles, links and runs with ownership
 enabled; use [the staged native build](docs/native_demo_build.md) on hosts with

@@ -21,7 +21,9 @@ pub fn (mut editor Editor) frame() ! {
 	window_title := 'Zed V — ' + title
 	if !editor.window.is_headless() { editor.window.set_title(&window_title)! }
 	editor.draw_tabs()!
-	viewport := editorplatform.Rect{ x: 64, y: 48, width: fmax(1, f64(editor.width) - 72), height: fmax(1, f64(editor.height) - 82) }
+	editor.draw_project()!
+	left := editor.project_width()
+	viewport := editorplatform.Rect{ x: left + 64, y: 48, width: fmax(1, f64(editor.width - left) - 72), height: fmax(1, f64(editor.height) - 82) }
 	editor.window.push_clip(viewport)!
 	query := editor.tabs[active].search_query.clone()
 	matches := if query.len > 0 {
@@ -47,26 +49,26 @@ pub fn (mut editor Editor) frame() ! {
 		}
 		spans := editor.tabs[active].highlights.line(row)
 		colors := spans.map(editorplatform.TextColor{ start: it.start, end: it.end, rgb: syntax_color(it.kind) })
-		editor.window.draw_colored_text(&text, 64 - editor.tabs[active].scroll_x, y, editor.font_size, foreground, &colors)!
+		editor.window.draw_colored_text(&text, viewport.x - editor.tabs[active].scroll_x, y, editor.font_size, foreground, &colors)!
 	}
 	cursor := editor.tabs[active].document.position(editor.tabs[active].document.cursor)
-	if editor.focused && editor.caret_visible && editor.prompt == .none
+	if editor.focused && !editor.project.focused && editor.caret_visible && editor.prompt == .none
 		&& cursor.row >= editor.tabs[active].scroll_row && cursor.row < last_row {
 		text := editor.tabs[active].document.line(cursor.row)
 		x := editor.window.caret_x(&text, editor.font_size, editor.tabs[active].document.cursor - editor.tabs[active].document.line_start(cursor.row))!
 		editor.window.fill_rect(editorplatform.Rect{
-			x:      64 + x - editor.tabs[active].scroll_x
+			x:      viewport.x + x - editor.tabs[active].scroll_x
 			y:      48 + f64(cursor.row - editor.tabs[active].scroll_row) * editor.line_height
 			width:  2
 			height: editor.line_height - 3
 		}, accent)!
 	}
 	editor.window.pop_clip()!
-	editor.window.push_clip(editorplatform.Rect{ x: 0, y: 48, width: 57, height: fmax(1, f64(editor.height) - 82) })!
+	editor.window.push_clip(editorplatform.Rect{ x: left, y: 48, width: 57, height: viewport.height })!
 	for row in editor.tabs[active].scroll_row .. last_row {
 		number := (row + 1).str()
 		metrics := editor.window.measure_text(&number, 12)!
-		editor.window.draw_text(&number, 48 - metrics.width, 50 + f64(row - editor.tabs[active].scroll_row) * editor.line_height, 12, muted)!
+		editor.window.draw_text(&number, left + 48 - metrics.width, 50 + f64(row - editor.tabs[active].scroll_row) * editor.line_height, 12, muted)!
 	}
 	editor.window.pop_clip()!
 	editor.window.fill_rect(editorplatform.Rect{ x: 0, y: editor.height - 27, width: editor.width, height: 27 }, panel)!
@@ -106,7 +108,7 @@ fn (mut editor Editor) draw_range(text &string, start int, end int, y f64, color
 		b - a
 	}))
 	editor.window.fill_rect(editorplatform.Rect{
-		x:      64 + fmin(a, b) - editor.tabs[editor.active_tab].scroll_x
+		x:      editor.project_width() + 64 + fmin(a, b) - editor.tabs[editor.active_tab].scroll_x
 		y:      y
 		width:  width
 		height: editor.line_height
@@ -120,7 +122,7 @@ fn (mut editor Editor) draw_prompt() ! {
 	editor.window.fill_rect(editorplatform.Rect{ x: left - 1, y: top - 1, width: width + 2, height: 163 }, accent)!
 	editor.window.fill_rect(editorplatform.Rect{ x: left, y: top, width: width, height: 161 }, panel)!
 	title := match editor.prompt {
-		.open { 'Open file' }
+		.open { 'Open file or folder' }
 		.save_as { 'Save as' }
 		.find { 'Find text' }
 		.replace_query { 'Replace — find text' }

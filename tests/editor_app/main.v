@@ -145,6 +145,7 @@ fn main() {
 	assert !editor.running
 	println('editor integration: routed input, Unicode graphemes, undo/redo, find/replace, atomic save/reopen, overwrite decisions, canceled paste, recoverable input errors, mouse selection, dirty close, and real raster output passed')
 	check_document_tabs(&root)
+	check_project_browser(&root)
 	$if macos {
 		if '--macos' in os.args {
 			live_path := os.join_path(root, 'appkit.txt')

@@ -192,7 +192,7 @@ fn (mut editor Editor) submit_prompt(all bool) {
 	match editor.prompt {
 		.open {
 			if text.len == 0 {
-				editor.report('Enter a file path.')
+				editor.report('Enter a file or folder path.')
 				return
 			}
 			editor.open_path(text) or {
