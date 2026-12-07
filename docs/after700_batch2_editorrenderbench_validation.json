@@ -48,7 +48,7 @@
     "scripts/audit_after700_batch2.py": "c20be892b914f6d217ebba5885251ed527b0c1fbb5f0e87f79a4efa922c1c9ff",
     "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
     "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
-    "docs/editorrenderbench_translation.json": "cb97083705c951bc61c915ca92f3472fde1b08dc395af57d184783ec7350210e"
+    "docs/editorrenderbench_translation.json": "1d742a957740a689eea4fa6b28256ac9cf2118607ad2553d6847a18705b7c8c1"
   },
   "source_audit": {
     "rank": 788,
@@ -85,6 +85,12 @@
         "passed": true
       },
       {
+        "fixture": "editorrenderbench/ownership_fixtures/native_boundary.v.txt",
+        "line": 6,
+        "diagnostic": "build/after700_batch2/editorrenderbench/editorrenderbench_native_boundary.v:6:11: error: function `editorrenderbench.native` must be called from an `unsafe` block",
+        "passed": true
+      },
+      {
         "fixture": "editorrenderbench/ownership_fixtures/path_escape.v.txt",
         "line": 5,
         "diagnostic": "build/after700_batch2/editorrenderbench/editorrenderbench_path_escape.v:5:9: error: cannot return a reference to local storage `file`",
@@ -115,12 +121,13 @@
     "behavior_groups": 7
   },
   "fingerprints": {
-    "editorrenderbench/behavior_test.v": "c2840fbdb486d34b4cd19bf3d5b480f1169400936e9695f9be47da85137b15c6",
+    "editorrenderbench/behavior_test.v": "5cedf3d24b3a42911296e039d72b06f035efa30430e87e112348b51b96e33bbf",
     "editorrenderbench/benchmarks.v": "a264b2ae5f35548fa15f16993375eaae2ee07108952de8419a478f084598b26f",
     "editorrenderbench/content.v": "a8532b7d550509c9826a14e72486931b301fe600b962d5375c51f09bce9eb592",
     "editorrenderbench/ownership_fixtures/file_move.v.txt": "de6c70891bdd72c205fc8fcc0e7fc8a221e8c258e2269871407ddebbae51ab12",
+    "editorrenderbench/ownership_fixtures/native_boundary.v.txt": "04738f97400550964f7c8e5d44cb8dfb9ea5b354b8f3d1c12c4781dfecf6c6ef",
     "editorrenderbench/ownership_fixtures/path_escape.v.txt": "251ee8f63bfcab90e4aba4a345b2e208331feb0366040d7e1429f88680af94e5",
-    "editorrenderbench/ownership_fixtures/path_positive.v.txt": "92da053f1aadb7dafb607597779897a18e21e8ed7147d2d3891b187903b2a6c9",
-    "editorrenderbench/types.v": "b4c11581a348aaad2a9cac60e7628533607d69e8ee39614eb0fb15f99ea8aad6"
+    "editorrenderbench/ownership_fixtures/path_positive.v.txt": "e276acacd86453e4a040a3bfda36f3a000453939c799bac03eff482f069e2cac",
+    "editorrenderbench/types.v": "92e949b32d1d31aec82ecdd98293c823c1be12af975e6e18e2249573f4bc2a73"
   }
 }

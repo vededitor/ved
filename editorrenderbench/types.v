@@ -29,6 +29,10 @@ mut:
 	owner arc.Arc[NativeValue]
 }
 
+// The native adapter must own every payload captured by release, or ensure
+// external native storage outlives the final handle. V currently loses borrow
+// lifetime information through interfaces; this boundary is explicitly unsafe.
+@[unsafe]
 pub fn native(id u64, release Release) Native {
 	$if !ownership ? { $compile_error('editorrenderbench requires V -ownership') }
 	return Native{owner: arc.new(NativeValue{id: id, release: [release]})}

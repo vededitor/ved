@@ -1,0 +1,866 @@
+{
+  "module": "maplookuplint",
+  "rank": 767,
+  "source_path": "tooling/lints/ui/map_lookup_then_insert.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "aa80986923042ab374122353026653e8190c4f5e",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      573
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "main",
+      "rust_owner": "free",
+      "source_line": 7,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "main_fixture"
+      ]
+    },
+    {
+      "rust": "hash_map_if_let",
+      "rust_owner": "free",
+      "source_line": 9,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "hash_map_if_let"
+      ]
+    },
+    {
+      "rust": "hash_map_match",
+      "rust_owner": "free",
+      "source_line": 20,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "hash_map_match"
+      ]
+    },
+    {
+      "rust": "hash_map_get_mut",
+      "rust_owner": "free",
+      "source_line": 30,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "hash_map_get_mut"
+      ]
+    },
+    {
+      "rust": "hash_map_get_key_value",
+      "rust_owner": "free",
+      "source_line": 40,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "hash_map_get_key_value"
+      ]
+    },
+    {
+      "rust": "btree_map_match",
+      "rust_owner": "free",
+      "source_line": 50,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "btree_map_match"
+      ]
+    },
+    {
+      "rust": "btree_map_if_let",
+      "rust_owner": "free",
+      "source_line": 60,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "btree_map_if_let"
+      ]
+    },
+    {
+      "rust": "btree_map_get_mut",
+      "rust_owner": "free",
+      "source_line": 69,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "btree_map_get_mut"
+      ]
+    },
+    {
+      "rust": "btree_map_get_key_value",
+      "rust_owner": "free",
+      "source_line": 79,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "btree_map_get_key_value"
+      ]
+    },
+    {
+      "rust": "btree_map_let_else",
+      "rust_owner": "free",
+      "source_line": 89,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "btree_map_let_else"
+      ]
+    },
+    {
+      "rust": "btree_map_overwrite_when_present",
+      "rust_owner": "free",
+      "source_line": 97,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "btree_map_overwrite_when_present"
+      ]
+    },
+    {
+      "rust": "hash_set_if_let",
+      "rust_owner": "free",
+      "source_line": 105,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "hash_set_if_let"
+      ]
+    },
+    {
+      "rust": "btree_set_match",
+      "rust_owner": "free",
+      "source_line": 115,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "btree_set_match"
+      ]
+    },
+    {
+      "rust": "hash_map_let_else",
+      "rust_owner": "free",
+      "source_line": 122,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "hash_map_let_else"
+      ]
+    },
+    {
+      "rust": "expensive",
+      "rust_owner": "free",
+      "source_line": 130,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "expensive"
+      ]
+    },
+    {
+      "rust": "fix_with_or_insert_with",
+      "rust_owner": "free",
+      "source_line": 134,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "fix_with_or_insert_with"
+      ]
+    },
+    {
+      "rust": "fix_with_or_insert_with_key",
+      "rust_owner": "free",
+      "source_line": 144,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "fix_with_or_insert_with_key"
+      ]
+    },
+    {
+      "rust": "fix_with_or_default",
+      "rust_owner": "free",
+      "source_line": 155,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "fix_with_or_default"
+      ]
+    },
+    {
+      "rust": "fix_with_insert_entry",
+      "rust_owner": "free",
+      "source_line": 165,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "fix_with_insert_entry"
+      ]
+    },
+    {
+      "rust": "custom_hasher_alias",
+      "rust_owner": "free",
+      "source_line": 179,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "custom_hasher_alias"
+      ]
+    },
+    {
+      "rust": "get",
+      "rust_owner": "impl EntryMap",
+      "source_line": 193,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "EntryMap.get"
+      ]
+    },
+    {
+      "rust": "insert",
+      "rust_owner": "impl EntryMap",
+      "source_line": 197,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "EntryMap.insert"
+      ]
+    },
+    {
+      "rust": "entry",
+      "rust_owner": "impl EntryMap",
+      "source_line": 199,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "EntryMap.entry"
+      ]
+    },
+    {
+      "rust": "entry_compatible_custom_map",
+      "rust_owner": "free",
+      "source_line": 204,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "entry_compatible_custom_map"
+      ]
+    },
+    {
+      "rust": "insert_clones_the_key",
+      "rust_owner": "free",
+      "source_line": 212,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "insert_clones_the_key"
+      ]
+    },
+    {
+      "rust": "insert_clones_the_key_ufcs",
+      "rust_owner": "free",
+      "source_line": 224,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "insert_clones_the_key_ufcs"
+      ]
+    },
+    {
+      "rust": "insert_key_to_owned",
+      "rust_owner": "free",
+      "source_line": 233,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "insert_key_to_owned"
+      ]
+    },
+    {
+      "rust": "insert_key_to_string",
+      "rust_owner": "free",
+      "source_line": 242,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "insert_key_to_string"
+      ]
+    },
+    {
+      "rust": "insert_key_string_from",
+      "rust_owner": "free",
+      "source_line": 251,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "insert_key_string_from"
+      ]
+    },
+    {
+      "rust": "insert_key_to_vec",
+      "rust_owner": "free",
+      "source_line": 260,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "insert_key_to_vec"
+      ]
+    },
+    {
+      "rust": "insert_clone_of_deref",
+      "rust_owner": "free",
+      "source_line": 269,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "insert_clone_of_deref"
+      ]
+    },
+    {
+      "rust": "insert_through_alias",
+      "rust_owner": "free",
+      "source_line": 279,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "insert_through_alias"
+      ]
+    },
+    {
+      "rust": "set_insert_clone",
+      "rust_owner": "free",
+      "source_line": 290,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "set_insert_clone"
+      ]
+    },
+    {
+      "rust": "clippy_handles_contains_key",
+      "rust_owner": "free",
+      "source_line": 298,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "clippy_handles_contains_key"
+      ]
+    },
+    {
+      "rust": "clippy_handles_hash_map_get_is_none",
+      "rust_owner": "free",
+      "source_line": 307,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "clippy_handles_hash_map_get_is_none"
+      ]
+    },
+    {
+      "rust": "clippy_handles_hash_map_get_is_some",
+      "rust_owner": "free",
+      "source_line": 317,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "clippy_handles_hash_map_get_is_some"
+      ]
+    },
+    {
+      "rust": "clippy_handles_btree_map_get_is_none",
+      "rust_owner": "free",
+      "source_line": 323,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "clippy_handles_btree_map_get_is_none"
+      ]
+    },
+    {
+      "rust": "clippy_handles_hash_set_get_is_none",
+      "rust_owner": "free",
+      "source_line": 329,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "clippy_handles_hash_set_get_is_none"
+      ]
+    },
+    {
+      "rust": "clippy_handles_btree_set_get_is_none",
+      "rust_owner": "free",
+      "source_line": 335,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "clippy_handles_btree_set_get_is_none"
+      ]
+    },
+    {
+      "rust": "already_uses_entry_or_insert",
+      "rust_owner": "free",
+      "source_line": 341,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "already_uses_entry_or_insert"
+      ]
+    },
+    {
+      "rust": "already_uses_entry_or_insert_with",
+      "rust_owner": "free",
+      "source_line": 345,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "already_uses_entry_or_insert_with"
+      ]
+    },
+    {
+      "rust": "already_uses_entry_or_insert_with_key",
+      "rust_owner": "free",
+      "source_line": 349,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "already_uses_entry_or_insert_with_key"
+      ]
+    },
+    {
+      "rust": "already_uses_entry_or_default",
+      "rust_owner": "free",
+      "source_line": 353,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "already_uses_entry_or_default"
+      ]
+    },
+    {
+      "rust": "already_uses_entry_and_modify",
+      "rust_owner": "free",
+      "source_line": 357,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "already_uses_entry_and_modify"
+      ]
+    },
+    {
+      "rust": "already_uses_entry_insert_entry",
+      "rust_owner": "free",
+      "source_line": 361,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "already_uses_entry_insert_entry"
+      ]
+    },
+    {
+      "rust": "already_uses_entry_key",
+      "rust_owner": "free",
+      "source_line": 365,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "already_uses_entry_key"
+      ]
+    },
+    {
+      "rust": "btree_already_uses_entry_or_insert",
+      "rust_owner": "free",
+      "source_line": 369,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "btree_already_uses_entry_or_insert"
+      ]
+    },
+    {
+      "rust": "btree_already_uses_entry_or_insert_with",
+      "rust_owner": "free",
+      "source_line": 375,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "btree_already_uses_entry_or_insert_with"
+      ]
+    },
+    {
+      "rust": "btree_already_uses_entry_or_insert_with_key",
+      "rust_owner": "free",
+      "source_line": 379,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "btree_already_uses_entry_or_insert_with_key"
+      ]
+    },
+    {
+      "rust": "btree_already_uses_entry_or_default",
+      "rust_owner": "free",
+      "source_line": 383,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "btree_already_uses_entry_or_default"
+      ]
+    },
+    {
+      "rust": "btree_already_uses_entry_and_modify",
+      "rust_owner": "free",
+      "source_line": 387,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "btree_already_uses_entry_and_modify"
+      ]
+    },
+    {
+      "rust": "btree_already_uses_entry_key",
+      "rust_owner": "free",
+      "source_line": 391,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "btree_already_uses_entry_key"
+      ]
+    },
+    {
+      "rust": "clippy_handles_set_contains",
+      "rust_owner": "free",
+      "source_line": 395,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "clippy_handles_set_contains"
+      ]
+    },
+    {
+      "rust": "set_insert_alone",
+      "rust_owner": "free",
+      "source_line": 402,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "set_insert_alone"
+      ]
+    },
+    {
+      "rust": "btree_set_insert_alone",
+      "rust_owner": "free",
+      "source_line": 407,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "btree_set_insert_alone"
+      ]
+    },
+    {
+      "rust": "different_key",
+      "rust_owner": "free",
+      "source_line": 411,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "different_key"
+      ]
+    },
+    {
+      "rust": "different_map",
+      "rust_owner": "free",
+      "source_line": 420,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "different_map"
+      ]
+    },
+    {
+      "rust": "lookup_without_insert",
+      "rust_owner": "free",
+      "source_line": 433,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "lookup_without_insert"
+      ]
+    },
+    {
+      "rust": "insertion_in_deferred_closure",
+      "rust_owner": "free",
+      "source_line": 437,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "insertion_in_deferred_closure"
+      ]
+    },
+    {
+      "rust": "get",
+      "rust_owner": "impl CustomMap",
+      "source_line": 452,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "CustomMap.get"
+      ]
+    },
+    {
+      "rust": "insert",
+      "rust_owner": "impl CustomMap",
+      "source_line": 456,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "CustomMap.insert"
+      ]
+    },
+    {
+      "rust": "non_standard_map",
+      "rust_owner": "free",
+      "source_line": 459,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "non_standard_map"
+      ]
+    },
+    {
+      "rust": "next_key",
+      "rust_owner": "free",
+      "source_line": 465,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "next_key"
+      ]
+    },
+    {
+      "rust": "side_effecting_key",
+      "rust_owner": "free",
+      "source_line": 469,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "side_effecting_key"
+      ]
+    },
+    {
+      "rust": "global_map",
+      "rust_owner": "free",
+      "source_line": 478,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "global_map"
+      ]
+    },
+    {
+      "rust": "side_effecting_map",
+      "rust_owner": "free",
+      "source_line": 482,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "side_effecting_map"
+      ]
+    },
+    {
+      "rust": "clone",
+      "rust_owner": "impl DisguisedKey",
+      "source_line": 498,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "DisguisedKey.clone"
+      ]
+    },
+    {
+      "rust": "to_owned",
+      "rust_owner": "impl DisguisedKey",
+      "source_line": 502,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "DisguisedKey.to_owned"
+      ]
+    },
+    {
+      "rust": "inherent_clone_is_a_different_key",
+      "rust_owner": "free",
+      "source_line": 507,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "inherent_clone_is_a_different_key"
+      ]
+    },
+    {
+      "rust": "inherent_to_owned_is_a_different_key",
+      "rust_owner": "free",
+      "source_line": 516,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "inherent_to_owned_is_a_different_key"
+      ]
+    },
+    {
+      "rust": "mutated_alias",
+      "rust_owner": "free",
+      "source_line": 528,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "mutated_alias"
+      ]
+    },
+    {
+      "rust": "clone_of_different_key",
+      "rust_owner": "free",
+      "source_line": 540,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "clone_of_different_key"
+      ]
+    },
+    {
+      "rust": "to_string_of_non_string_key",
+      "rust_owner": "free",
+      "source_line": 550,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "to_string_of_non_string_key"
+      ]
+    },
+    {
+      "rust": "aliases_of_two_generated_keys",
+      "rust_owner": "free",
+      "source_line": 562,
+      "file": "maplookuplint/fixtures.v",
+      "symbols": [
+        "aliases_of_two_generated_keys"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "// Tests for the `map_lookup_then_insert` lint."
+    },
+    {
+      "source_line": 9,
+      "text": "// ------------ SHOULD FIRE -----------"
+    },
+    {
+      "source_line": 30,
+      "text": "// Fix: `map.entry(key).and_modify(|value| *value += 1).or_insert(1)`."
+    },
+    {
+      "source_line": 69,
+      "text": "// Fix: `map.entry(key).and_modify(|value| *value += 1).or_insert(1)`."
+    },
+    {
+      "source_line": 97,
+      "text": "// `btree_map::Entry` has no `insert_entry`; the fix here is"
+    },
+    {
+      "source_line": 98,
+      "text": "// `map.entry(key).and_modify(|value| *value = 2)`."
+    },
+    {
+      "source_line": 105,
+      "text": "// Sets repeat the search too. They need no entry API: the fix is plain"
+    },
+    {
+      "source_line": 106,
+      "text": "// `set.insert(value)`, which returns `false` when the value was present."
+    },
+    {
+      "source_line": 134,
+      "text": "// Fix: `map.entry(key).or_insert_with(expensive)`."
+    },
+    {
+      "source_line": 144,
+      "text": "// Fix: `map.entry(key).or_insert_with_key(|key| key.len())`."
+    },
+    {
+      "source_line": 155,
+      "text": "// Fix: `map.entry(key).or_default()`."
+    },
+    {
+      "source_line": 165,
+      "text": "// Fix: `map.entry(key).insert_entry(2)`, keeping the occupancy check."
+    },
+    {
+      "source_line": 172,
+      "text": "// Hasher aliases like `FxHashMap` resolve to `HashMap`, so they are covered."
+    },
+    {
+      "source_line": 188,
+      "text": "// A third-party map (`hashbrown`, `indexmap`, ...) that offers an inherent"
+    },
+    {
+      "source_line": 189,
+      "text": "// `entry` method is covered."
+    },
+    {
+      "source_line": 204,
+      "text": "// Clippy's `unnecessary_get_then_check` only covers the std collections, so"
+    },
+    {
+      "source_line": 205,
+      "text": "// the `get(..).is_none()` form on a third-party map is still ours to catch."
+    },
+    {
+      "source_line": 212,
+      "text": "// --- Keys that differ only by a value-preserving conversion ---"
+    },
+    {
+      "source_line": 214,
+      "text": "// The shape that motivated conversion peeling: code in the wild looks up"
+    },
+    {
+      "source_line": 215,
+      "text": "// `&key` and inserts `key.clone()`, which a textual comparison misses."
+    },
+    {
+      "source_line": 269,
+      "text": "// The lookup and the insertion may each add their own borrow/deref layers."
+    },
+    {
+      "source_line": 279,
+      "text": "// An immutable local alias of the cloned key is still the same key."
+    },
+    {
+      "source_line": 298,
+      "text": "// ------------- SHOULD NOT FIRE -------------"
+    },
+    {
+      "source_line": 300,
+      "text": "// `contains_key` followed by `insert` is Clippy's `map_entry` lint."
+    },
+    {
+      "source_line": 307,
+      "text": "// `get(..).is_none()`/`is_some()` on std collections is Clippy's chain:"
+    },
+    {
+      "source_line": 308,
+      "text": "// `unnecessary_get_then_check` rewrites the condition to"
+    },
+    {
+      "source_line": 309,
+      "text": "// `contains_key`/`contains`, which `map_entry`/`set_contains_or_insert`"
+    },
+    {
+      "source_line": 310,
+      "text": "// rewrite again."
+    },
+    {
+      "source_line": 369,
+      "text": "// `btree_map::Entry` offers every method that `hash_map::Entry` does except"
+    },
+    {
+      "source_line": 370,
+      "text": "// `insert_entry`, so there is no BTreeMap mirror of that case."
+    },
+    {
+      "source_line": 395,
+      "text": "// `contains` followed by `insert` is Clippy's `set_contains_or_insert` lint."
+    },
+    {
+      "source_line": 402,
+      "text": "// A bare `insert` already searches only once."
+    },
+    {
+      "source_line": 448,
+      "text": "// `CustomMap` has no `entry` method, so there is no entry API to suggest."
+    },
+    {
+      "source_line": 491,
+      "text": "// Conversions are peeled by definition, not by name: `DisguisedKey`'s"
+    },
+    {
+      "source_line": 492,
+      "text": "// inherent `clone` and `to_owned` are not `Clone::clone`/`ToOwned::to_owned`"
+    },
+    {
+      "source_line": 493,
+      "text": "// and may return a different key."
+    },
+    {
+      "source_line": 528,
+      "text": "// A mutable alias may no longer hold the looked-up key by insertion time."
+    },
+    {
+      "source_line": 540,
+      "text": "// A clone of a different key is a different key."
+    },
+    {
+      "source_line": 550,
+      "text": "// `to_string` runs an arbitrary `Display` impl; only the string types are"
+    },
+    {
+      "source_line": 551,
+      "text": "// guaranteed to format as themselves, so a non-string receiver stays a"
+    },
+    {
+      "source_line": 552,
+      "text": "// side-effecting key and is not matched."
+    },
+    {
+      "source_line": 562,
+      "text": "// Alias resolution must not equate structurally equal but side-effecting"
+    },
+    {
+      "source_line": 563,
+      "text": "// initializers: the two `next_key()` calls produce two different keys."
+    }
+  ],
+  "ownership": [
+    "Rust String arguments use an explicit OwnedString wrapper, forcing moves even where V infers a plain string borrow. Mutable collection arguments remain borrowed; map key storage is independent.",
+    "Mutable collection arguments borrow the caller collection, and borrowed string/byte keys preserve caller ownership. DisguisedKey is explicitly Owned even though its field is scalar.",
+    "The deferred insertion closure captures its key and mutable collection but is dropped without invocation, matching the Rust fixture."
+  ],
+  "external_boundaries": [
+    "No sibling-module dependency is needed. EntryMap/CustomMap empty getters and no-op insertions are source-defined fixtures. EntryMap.entry and global_map retain the original unimplemented panic.",
+    "HashMap and BTreeMap fixtures use the same V map storage because none observes iteration order; HashSet/BTreeSet use membership maps. Byte keys use a bijective owned hexadecimal encoding.",
+    "These are runtime ports of lint input examples; Rust compiler/Clippy diagnostic matching is external to this module."
+  ]
+}

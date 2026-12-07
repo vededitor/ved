@@ -1,0 +1,8 @@
+module main
+import maplookuplint
+fn main() {
+	mut values := map[u64]u64{}
+	key := maplookuplint.DisguisedKey{value: 7}
+	maplookuplint.inherent_clone_is_a_different_key(mut values, key)
+	println(key.value) // expected: use of moved value
+}

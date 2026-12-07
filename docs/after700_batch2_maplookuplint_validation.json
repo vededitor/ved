@@ -1,0 +1,132 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 e34fe25",
+    "launcher_version": "V 0.5.3 e34fe25",
+    "revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+    "upstream_modified": false,
+    "entrypoint": "v3_ownership",
+    "ownership_entrypoint": "v3_ownership",
+    "embedded_revision": "e34fe25",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "c680d20c86b198b3fc2129b5fe3d94d3a1423c217e363db09878e853928deffe",
+    "ownership_executable_sha256": "c680d20c86b198b3fc2129b5fe3d94d3a1423c217e363db09878e853928deffe"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after700_batch2.py": "da4a5f42be821899814252c7f94d22df9bf1ca78c29ab7e5dd4c433426f6e80f",
+    "scripts/audit_after700_batch2.py": "c20be892b914f6d217ebba5885251ed527b0c1fbb5f0e87f79a4efa922c1c9ff",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/maplookuplint_translation.json": "bd1a57fb7d9cf1b41848d1613b9909ae2c58403cce42966f93eac6e248e1cbc1"
+  },
+  "source_audit": {
+    "rank": 767,
+    "module": "maplookuplint",
+    "source_path": "tooling/lints/ui/map_lookup_then_insert.rs",
+    "source_blob": "aa80986923042ab374122353026653e8190c4f5e",
+    "production_functions": 74,
+    "production_comment_tokens": 43,
+    "passed": true
+  },
+  "module": {
+    "rank": 767,
+    "module": "maplookuplint",
+    "source_path": "tooling/lints/ui/map_lookup_then_insert.rs",
+    "source_blob": "aa80986923042ab374122353026653e8190c4f5e",
+    "production_functions": 74,
+    "production_comment_tokens": 43,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "maplookuplint/behavior_test.v",
+        "behavior_groups": 12,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "maplookuplint/ownership_fixtures/raw_string_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/after700_batch2/maplookuplint/maplookuplint_raw_string_move.v:7:10: error: use of moved value: `text`; move occurs because `text` has type `string`, which does not implement `Copy`; value moved into function `maplookuplint.owned_key`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "maplookuplint/ownership_fixtures/scalar_key_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/after700_batch2/maplookuplint/maplookuplint_scalar_key_move.v:7:10: error: use of moved value: `key`; move occurs because `key` has type `maplookuplint.DisguisedKey`, which does not implement `Copy`; value moved into function `maplookuplint.inherent_clone_is_a_different_key`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "maplookuplint/ownership_fixtures/string_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/after700_batch2/maplookuplint/maplookuplint_string_move.v:7:10: error: use of moved value: `key.value`; move occurs because `key.value` has type `string`, which does not implement `Copy`; value moved into function `maplookuplint.hash_map_if_let`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "maplookuplint/ownership_fixtures/borrow_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 12
+  },
+  "fingerprints": {
+    "maplookuplint/behavior_test.v": "c2f7327b036b9c20195d7bce04609538e4394046240d317b0f374188ca2fcaf6",
+    "maplookuplint/fixtures.v": "812f1de62e2df5a85bd3d1a947b27981c1a0ecadb2c22acf8c6b8a50e79e2178",
+    "maplookuplint/ownership_fixtures/borrow_positive.v.txt": "3502bec886caa49c76f4ab26f4823d645c6ca3af4e442d80a116451aba68a39e",
+    "maplookuplint/ownership_fixtures/raw_string_move.v.txt": "791845dfde7565bf95c9f0760c86d0a27b748c47304fea2d061f05c09372c1a7",
+    "maplookuplint/ownership_fixtures/scalar_key_move.v.txt": "44acdb8d3fc33de4305e0c90ca0e89e3fe28816d89b958776ee3a5661046620c",
+    "maplookuplint/ownership_fixtures/string_move.v.txt": "93b629babb9e966ae6c927e3bb195970a70e4caeabba23dba6f22f23cb70a61b",
+    "maplookuplint/source_comments.v": "587579fefb9b0d204e5a2f201bcc95047f0498cea78e025813b928c0007b66b1"
+  }
+}

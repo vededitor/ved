@@ -30,7 +30,7 @@ mut:
 fn (mut host RecordHost) make(kind string) Native {
 	host.trace << kind
 	host.created++
-	return native(u64(host.created), CountRelease{count: host.drops.clone()})
+	return unsafe { native(u64(host.created), CountRelease{count: host.drops.clone()}) }
 }
 fn (mut host RecordHost) init(step InitStep) { host.steps << step }
 fn (mut host RecordHost) seed_rng(seed u64) Native {
@@ -153,7 +153,7 @@ fn test_bench_file_owned_shared_path_and_native_lifetime() {
 	root := bench_file(''.to_owned())
 	assert *root.file_name() == 'root' && root.full_path() == 'root'
 	counter := arc.new_atomic(0)
-	mut first := native(17, CountRelease{count: counter.clone()})
+	mut first := unsafe { native(17, CountRelease{count: counter.clone()}) }
 	mut second := first.clone()
 	assert first.strong_count() == 2 && second.id() == 17
 	first.drop()

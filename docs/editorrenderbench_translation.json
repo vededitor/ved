@@ -202,6 +202,7 @@
   "external_boundaries": [
     "Host declares missing GPUI, editor, buffer, settings, language, random generator, and benchmarking harness methods. Source-local orchestration, generated content, callback bodies, toggles, assertions, options, and registration metadata remain implemented here.",
     "Random generation remains an explicit StdRng/RandomCharIter/random_rust_file adapter boundary; the port preserves seed, requested ranges and sizes, sequencing, and shared RNG state.",
-    "BenchFile.to_proto intentionally panics, matching the upstream unimplemented!()."
+    "BenchFile.to_proto intentionally panics, matching the upstream unimplemented!().",
+    "Constructing a type-erased native Release owner is an explicit unsafe adapter boundary: the adapter must own captured payloads or ensure external native storage outlives the final handle, because current V interface erasure does not retain borrowed lifetimes."
   ]
 }

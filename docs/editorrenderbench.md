@@ -37,7 +37,10 @@ empty value, enables the third multi-cursor input.
 `BenchFile` owns an `Arc[RelativePath]`; its clones share the same allocation.
 `path` and `file_name` return explicit named-lifetime borrows. Native handles own
 an `Arc` whose final destructor calls the backend-supplied release operation and
-destroys that operation's captured owner. Borrowed handles cannot be retained by
+destroys that operation's captured owner. The `native` constructor is an explicit unsafe adapter boundary: its release
+payload must own captures or retain external storage through the final native
+release. Current V interface erasure cannot enforce that obligation.
+Borrowed handles cannot be retained by
 a backend without explicitly cloning them. Iteration and renderer values own the
 native entities and text captured by the corresponding Rust closures.
 
@@ -60,8 +63,9 @@ The compiler itself is unmodified.
 ## Validation
 
 The per-module receipt records the actual latest upstream compiler revision,
-production declaration build, seven behavioral groups, two rejected ownership
-fixtures (use after move and escaping a file-name borrow), and an imported
+production declaration build, seven behavioral groups, three rejected ownership
+fixtures (use after move, escaping a file-name borrow, and an unmarked unsafe
+native factory call), and an imported
 positive control. Behavior and positive-control programs also run under ASan and
 UBSan. Leak detection is disabled because standard-library allocation cleanup
 under `-gc none` is outside this port's guarantee; explicit native release counts

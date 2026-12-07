@@ -1,0 +1,8 @@
+module main
+import maplookuplint
+fn main() {
+	text := 'owned'.repeat(8)
+	key := maplookuplint.owned_key(text)
+	assert key.value.len == 40
+	println(text) // expected: use of moved value
+}

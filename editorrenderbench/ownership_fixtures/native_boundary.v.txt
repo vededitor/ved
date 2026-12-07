@@ -1,0 +1,8 @@
+module main
+import editorrenderbench
+struct NativeRelease {}
+fn (_ &NativeRelease) release() {}
+fn main() {
+	value := editorrenderbench.native(1, NativeRelease{}) // expected: unsafe
+	assert value.id() == 1
+}

@@ -1,0 +1,19 @@
+module main
+import maplookuplint
+fn main() {
+	mut values := map[string]u64{}
+	mut key := 'retained'.repeat(4)
+	expected := key.clone()
+	maplookuplint.insert_key_to_owned(mut values, &key)
+	key = 'new'.to_owned()
+	assert values[expected] == 1 && key == 'new'
+	maplookuplint.hash_map_get_mut(mut values, maplookuplint.owned_key(expected.clone()))
+	assert values[expected] == 2
+	mut bytes := [u8(0), 255, 17]
+	mut binary := maplookuplint.BytesMap{}
+	maplookuplint.insert_key_to_vec(mut binary, &bytes)
+	bytes[0] = 1
+	original := [u8(0), 255, 17]
+	assert binary.get(&original) or { 0 } == 1
+	assert binary.get(&bytes) == none
+}

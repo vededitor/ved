@@ -1,0 +1,8 @@
+module main
+import maplookuplint
+fn main() {
+	mut values := map[string]u64{}
+	key := maplookuplint.owned_key('owned'.repeat(8))
+	maplookuplint.hash_map_if_let(mut values, key)
+	println(key.value) // expected: use of moved value
+}

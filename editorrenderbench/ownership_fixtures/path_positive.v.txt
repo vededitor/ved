@@ -17,7 +17,7 @@ fn main() {
 	other := file.clone()
 	assert arc.ptr_eq(file.path(), other.path())
 	count := arc.new_atomic(0)
-	mut first := editorrenderbench.native(42, ReleaseCount{count: count.clone()})
+	mut first := unsafe { editorrenderbench.native(42, ReleaseCount{count: count.clone()}) }
 	mut second := first.clone()
 	first.drop()
 	assert second.id() == 42 && count.load() == 0
