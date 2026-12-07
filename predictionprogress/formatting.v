@@ -30,26 +30,22 @@ pub fn strip_ansi_len(text &string) int {
 	}
 	return length
 }
-// The borrowed arm keeps its caller's storage; the owned arm owns the truncation.
-pub struct CowText['a] implements Owned, Drop {
-	borrowed &'a string @[required]
-	is_owned bool
+// Own the short-text snapshot too: the current compiler cannot reject every
+// escape of references nested in a returned aggregate. Views borrow this owner.
+pub struct CowText implements Owned, Drop {
 mut:
 	owned string
 }
-pub fn (text &'b CowText['a]) view['a, 'b]() &'b string {
-	if text.is_owned { return &text.owned }
-	return text.borrowed
-}
-pub fn (mut text CowText['a]) drop['a]() { unsafe { text.owned.free() } }
-pub fn truncate_with_ellipsis['a](text &'a string, max_len int) CowText['a] {
+pub fn (text &'a CowText) view['a]() &'a string { return &text.owned }
+pub fn (mut text CowText) drop() { unsafe { text.owned.free() } }
+pub fn truncate_with_ellipsis(text &string, max_len int) CowText {
 	assert max_len >= 0
-	if text.len <= max_len { return CowText['a]{borrowed: text} }
+	if text.len <= max_len { return CowText{owned: text.clone()} }
 	cut := if max_len > 0 { max_len - 1 } else { 0 }
 	// Preserve Rust's byte-indexed prefix and its non-UTF-8-boundary panic.
 	if cut < text.len && ((*text)[cut] & 0xc0) == 0x80 { panic('byte index is not a UTF-8 character boundary') }
 	prefix := (*text)[..cut]
-	return CowText['a]{borrowed: text, is_owned: true, owned: '${prefix}…'}
+	return CowText{owned: '${prefix}…'}
 }
 pub fn truncate_to_visible_width['a](text &'a string, maximum int) &'a string {
 	assert maximum >= 0

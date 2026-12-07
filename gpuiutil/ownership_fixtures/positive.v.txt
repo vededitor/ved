@@ -1,0 +1,13 @@
+module main
+import gpuiutil
+struct Action implements Owned {
+ text string
+}
+fn (mut action Action) run() { assert action.text == 'owned callback' }
+fn main() {
+ command := gpuiutil.new_std_command('sh'.to_owned(),false)
+ assert *command.program() == 'sh'
+ guard := gpuiutil.defer_call(Action{'owned callback'.to_owned()})
+ _ := guard
+ assert gpuiutil.canonical_float_bits(f32(0)) == 0
+}

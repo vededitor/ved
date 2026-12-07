@@ -1,0 +1,12 @@
+module main
+import gpuiutil
+struct Future implements Owned { text string }
+fn (mut future Future) poll(mut _ gpuiutil.PollContext) gpuiutil.PollResult[string] {
+ return gpuiutil.PollResult[string]{ready:true,result:gpuiutil.success(future.text.clone())}
+}
+fn main() {
+ future := Future{'owned future'.to_owned()}
+ wrapped := gpuiutil.future_log_err[string,Future](future,gpuiutil.Location{file:'caller.v',line:1})
+ println(future.text) // expected: use of moved value
+ _ := wrapped
+}

@@ -1,0 +1,7 @@
+module main
+import gpuiutil
+fn bad() &string {
+ owner := gpuiutil.new_std_command('owned command'.to_owned(),false)
+ return owner.program() // expected: cannot return a reference to local storage
+}
+fn main() { _ := bad() }

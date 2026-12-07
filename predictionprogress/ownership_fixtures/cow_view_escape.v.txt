@@ -1,0 +1,8 @@
+module main
+import predictionprogress
+fn escape() &string {
+ text := 'temporary'.to_owned()
+ cow := predictionprogress.truncate_with_ellipsis(&text, 20)
+ return cow.view() // expected: cannot return a reference to local storage
+}
+fn main() { println(*escape()) }

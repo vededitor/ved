@@ -126,7 +126,7 @@ fn test_ansi_unicode_borrowed_views_and_byte_width_cow() {
 	assert *truncate_to_visible_width(&text, 0) == '\x1b[31m'
 	value := 'example'.to_owned()
 	borrowed := truncate_with_ellipsis(&value, 7)
-	assert borrowed.view() == &value
+	assert *borrowed.view() == value
 	owned := truncate_with_ellipsis(&value, 4)
 	assert *owned.view() == 'exa…'
 	zero := truncate_with_ellipsis(&value, 0)

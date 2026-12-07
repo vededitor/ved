@@ -1,0 +1,9 @@
+module main
+import gpuiutil
+struct Action implements Owned { text string }
+fn (mut action Action) run() { println(action.text) }
+fn main() {
+ mut guard := gpuiutil.defer_call(Action{'owned callback'.to_owned()})
+ guard.abort()
+ guard.drop() // expected: use of moved value
+}
