@@ -1,0 +1,135 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a941386",
+    "launcher_version": "V 0.5.3 a941386",
+    "revision": "a941386592e1b408545ec158177e374dc485da0e",
+    "upstream_modified": false,
+    "entrypoint": "v3_ownership",
+    "ownership_entrypoint": "v3_ownership",
+    "embedded_revision": "a941386",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "5c8ba3966ebccb6402caf608819677ef11772aff6188201330b9da1441bf10ce",
+    "ownership_executable_sha256": "5c8ba3966ebccb6402caf608819677ef11772aff6188201330b9da1441bf10ce"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_range600_batch1.py": "fb87ccfa7c45df1c4e629848f7e80cbc2968de4449703db6de3065321773942a",
+    "scripts/audit_range600_batch1.py": "166f10892613f450234fad5db6429a9931c305778d8901b9003905bb3d68cd90",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/rodioext_translation.json": "eb0a58fb2c0883a9bc9473d9aaeed59f4763a1edbc3875836d4a08cd8f634c69"
+  },
+  "source_audit": {
+    "rank": 613,
+    "module": "rodioext",
+    "source_path": "crates/audio/src/audio_pipeline/rodio_ext.rs",
+    "source_blob": "d1ba98ceec7443f963515ebf3c9a1fb170cc62e9",
+    "production_functions": 65,
+    "production_comment_tokens": 44,
+    "passed": true
+  },
+  "module": {
+    "rank": 613,
+    "module": "rodioext",
+    "source_path": "crates/audio/src/audio_pipeline/rodio_ext.rs",
+    "source_blob": "d1ba98ceec7443f963515ebf3c9a1fb170cc62e9",
+    "production_functions": 65,
+    "production_comment_tokens": 44,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "rodioext/behavior_test.v",
+        "behavior_groups": 9,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "rodioext/ownership_fixtures/borrow_escape.v.txt",
+        "line": 8,
+        "diagnostic": "build/range600_batch1/rodioext/rodioext_borrow_escape.v:8:9: error: cannot return a reference to local storage `owner`",
+        "passed": true
+      },
+      {
+        "fixture": "rodioext/ownership_fixtures/moved_source.v.txt",
+        "line": 6,
+        "diagnostic": "build/range600_batch1/rodioext/rodioext_moved_source.v:6:9: error: use of moved value: `source`; move occurs because `source` has type `rodioext.Source`, which does not implement `Copy`; value moved into function `rodioext.take_samples`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "rodioext/ownership_fixtures/native_admission.v.txt",
+        "line": 6,
+        "diagnostic": "build/range600_batch1/rodioext/rodioext_native_admission.v:6:14: error: function `rodioext.processor` must be called from an `unsafe` block",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "rodioext/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 9
+  },
+  "fingerprints": {
+    "rodioext/behavior_test.v": "12232b1bd2da03fc0cf0c9168262c793161cd8ec47146d57ccb81680ae56697d",
+    "rodioext/buffers.v": "d10dd05f7ad4a3152de4b2b86dd9ed0837426f86870387c1ec7beb4515df5e4e",
+    "rodioext/ownership_checks/counters.h": "685e8ce9d8dc9700426df19ed54c07d3433d49da6b9809225d98c53c9d1d373a",
+    "rodioext/ownership_fixtures/borrow_escape.v.txt": "c0c8842bba82c6734c0eda503fa534a55ad2e47eca342806aaa0cf7a6be85f3b",
+    "rodioext/ownership_fixtures/moved_source.v.txt": "de39e2fbd145d7e5fd4662d69b76fc8d821d81e166c5ed7d19d4b3044b0dcbad",
+    "rodioext/ownership_fixtures/native_admission.v.txt": "6ec7c8e335ae89af1fee96f5ae8b20f416cc7db112d0b7f2fbd67552ce161d50",
+    "rodioext/ownership_fixtures/positive.v.txt": "06c88955b686501675fbc6a92e728447a2ade8f6c3baba539afc043e9fa08a91",
+    "rodioext/replay.v": "86a67b888cdef32f0a88057e880cd8647b6c9a3e5a4ad822d696b3b9af904dc1",
+    "rodioext/source.v": "6f46002381c6e8ec8759a8fd8a82006ccb4232c6e9c4ee81fd97e81c952f6157",
+    "rodioext/source_comments.v": "6ae4d92262f128679f2a8dcf537dadc0538de16f7005f4f0eb08178c35b65fcf"
+  }
+}

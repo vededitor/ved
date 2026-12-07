@@ -114,13 +114,14 @@ def audit(source_root, selected):
                            for section in actual['production_sections']]
         assert spec['production_ranges'] == required_ranges, (module, 'incomplete production ranges')
         lines = raw.decode().splitlines()
+        coverage = {line for first, last in required_ranges
+                    for line in range(first, last + 1)}
         expected = {(f['source_line'], f['rust_name']) for f in actual['functions']
-                    if not f['test_only'] and not standalone_test(lines, f['source_line'])}
+                    if f['source_line'] in coverage and not f['test_only']
+                    and not standalone_test(lines, f['source_line'])}
         mapped = {(f['source_line'], f['rust']) for f in spec['functions']}
         assert len(mapped) == len(spec['functions']), (module, 'duplicate source functions')
         assert expected == mapped, (module, 'functions', expected - mapped, mapped - expected)
-        coverage = {line for first, last in spec['production_ranges']
-                    for line in range(first, last + 1)}
         for entry in spec['functions']:
             assert entry['source_line'] in coverage
             for target in [entry, *entry.get('additional_targets', [])]:

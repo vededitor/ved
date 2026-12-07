@@ -1,0 +1,8 @@
+module main
+import rodioext
+struct Noop {}
+fn (mut _ Noop) process(mut _ []f32) {}
+fn main() {
+ callback := rodioext.processor(Noop{}) // expected: must be called from an `unsafe` block
+ _ := callback
+}

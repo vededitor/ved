@@ -1,0 +1,8 @@
+module main
+import rodioext
+fn main() {
+ source := rodioext.samples([f32(1),2],1,3)
+ mut taken := rodioext.take_samples(source,1)
+ assert source.channels() == 1 // expected: use of moved value
+ assert taken.next() != none
+}
