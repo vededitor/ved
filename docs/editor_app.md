@@ -207,6 +207,12 @@ The parent folder must already exist. New files open in a tab, and new folders
 are selected in the sidebar. Existing files and folders are protected from
 replacement. Creation paths cannot pass through directory symlinks.
 
+Select a file or folder in the sidebar and press F2 or run **Rename Project
+Entry** from the Command Palette. Enter the new name to rename it in its current
+folder. An existing entry cannot be replaced. Open tabs follow the renamed
+paths and keep their unsaved edits and undo history. Recently closed tabs also
+follow the new paths.
+
 Ctrl+P opens **Find File**. Type part of a filename or a relative path, then
 use the arrow keys and Enter to open a result. You can also click a result.
 The picker uses Zed's translated fuzzy matcher and shows the 50 best matches
@@ -447,6 +453,11 @@ Project file and folder creation passed document and application tests on
 macOS and Linux arm64, live X11 file creation, ownership checks, and ASan/UBSan.
 The macOS AppKit suite passed with the same unmodified upstream
 **V 0.5.3 815cd29** at source revision `815cd29a7cb201276676096695bd0234b4246dd8`.
+
+Project file and folder renames passed document and application tests on macOS
+and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
+ownership checks, and ASan/UBSan passed with unmodified upstream
+**V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

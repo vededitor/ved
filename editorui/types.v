@@ -12,6 +12,7 @@ pub enum PromptKind {
 	open
 	new_project_file
 	new_project_folder
+	rename_project_entry
 	command_palette
 	file_picker
 	project_search

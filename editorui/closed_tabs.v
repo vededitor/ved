@@ -8,6 +8,7 @@ const closed_tab_limit = 20
 // Retain a location and view state only. Reopening a tab reads its current
 // file, including when the user discarded changes before closing it.
 struct ClosedFileTab implements Owned {
+mut:
 	path              string
 	index             int
 	cursor            editorapp.Position

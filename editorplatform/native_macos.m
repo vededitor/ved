@@ -125,6 +125,7 @@ static uint64_t key_code(NSEvent *event) {
         case NSPageUpFunctionKey: return 0xff55;
         case NSPageDownFunctionKey: return 0xff56;
         case NSEndFunctionKey: return 0xff57;
+        case NSF2FunctionKey: return 0xffbf;
         case NSF3FunctionKey: return 0xffc0;
         case NSF5FunctionKey: return 0xffc2;
         default: return key < 0x80 ? key : 0;

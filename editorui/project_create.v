@@ -42,7 +42,7 @@ fn (mut editor Editor) create_project_entry(relative &string, folder bool) {
 	editor.dismiss_prompt()
 	editor.project.visible = true
 	editor.focus_project()
-	if index := editor.project.tree.reveal_created_entry(&target) {
+	if index := editor.project.tree.reveal_entry(&target) {
 		editor.project.selected = index
 		editor.reveal_project_selection()
 	}

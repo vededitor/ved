@@ -86,7 +86,7 @@ fn test_create_project_entries_exclusively_inside_existing_folders() {
 	folder := tree.entry_target(&new_folder) or { panic(err) }
 	folder.create(true) or { panic(err) }
 	assert os.is_dir(folder.path)
-	row := tree.reveal_created_entry(&folder) or { panic('New folder missing from project tree') }
+	row := tree.reveal_entry(&folder) or { panic('New folder missing from project tree') }
 	assert tree.entries[row].name == 'new' && tree.entries[row].folder
 	new_file := 'src/new/é new.txt'
 	file := tree.entry_target(&new_file) or { panic(err) }
@@ -97,8 +97,56 @@ fn test_create_project_entries_exclusively_inside_existing_folders() {
 	file.create(false) or { rejected = true }
 	assert rejected
 	assert os.read_file(file.path) or { panic(err) } == 'keep me'
-	file_row := tree.reveal_created_entry(&file) or { panic('New file missing from project tree') }
+	file_row := tree.reveal_entry(&file) or { panic('New file missing from project tree') }
 	assert tree.entries[file_row].name == 'é new.txt' && tree.entries[file_row].depth == 2
+}
+
+fn test_project_rename_checks_names_and_preserves_expanded_branches() {
+	root := document_test_directory()
+	defer { os.rmdir_all(root) or {} }
+	source := os.join_path(root, 'old')
+	os.mkdir_all(os.join_path(source, 'nested')) or { panic(err) }
+	os.mkdir(os.join_path(root, 'peer')) or { panic(err) }
+	original := os.join_path(source, 'nested', 'file.txt')
+	os.write_file(original, 'contents') or { panic(err) }
+	mut tree := open_project_tree(root.clone()) or { panic(err) }
+	tree.toggle(0) or { panic(err) }
+	tree.toggle(1) or { panic(err) }
+	for name in ['', 'nested/file', '..', '.git'] {
+		mut rejected := false
+		tree.entry_rename(0, &name) or { rejected = true }
+		assert rejected
+	}
+	peer := 'peer'
+	collision := tree.entry_rename(0, &peer) or { panic(err) }
+	mut rejected := false
+	collision.apply() or { rejected = true }
+	assert rejected && os.exists(original)
+
+	updated := 'renamed'
+	rename := tree.entry_rename(0, &updated) or { panic(err) }
+	rename.apply() or { panic(err) }
+	row := tree.reveal_renamed_entry(0, &rename) or { panic('Renamed folder missing from tree') }
+	assert row == 1 && tree.entries.map(it.name) == ['peer', 'renamed', 'nested', 'file.txt']
+	assert tree.entries[1].expanded && tree.entries[2].expanded
+	assert !os.exists(original)
+	assert os.read_file(tree.entries[3].path) or { panic(err) } == 'contents'
+	assert !tree.check_disk()
+
+	// If the directory moved while the prompt was open, its symlink must not
+	// redirect a rename into the replacement path.
+	updated_file := 'renamed.txt'
+	file_rename := tree.entry_rename(3, &updated_file) or { panic(err) }
+	os.rename(rename.destination.path, source) or { panic(err) }
+	os.symlink(source, rename.destination.path) or { panic(err) }
+	rejected = false
+	file_rename.apply() or { rejected = true }
+	assert rejected && os.exists(original)
+	other := 'other'
+	stale_folder := tree.entry_rename(1, &other) or { panic(err) }
+	rejected = false
+	stale_folder.apply() or { rejected = true }
+	assert rejected && os.is_link(rename.destination.path)
 }
 
 fn test_project_text_skips_binary_invalid_and_oversized_files() {

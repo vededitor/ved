@@ -89,6 +89,11 @@ xdotool type --clearmodifiers --delay 15 'src/zz-created.txt'
 xdotool key --clearmodifiers Return
 wait_for_tab zz-created.txt
 [[ -f "$project_directory/src/zz-created.txt" && ! -s "$project_directory/src/zz-created.txt" ]]
+xdotool key --clearmodifiers ctrl+shift+e F2
+xdotool type --clearmodifiers --delay 15 'zz-renamed.txt'
+xdotool key --clearmodifiers Return
+wait_for_tab zz-renamed.txt
+[[ -f "$project_directory/src/zz-renamed.txt" && ! -e "$project_directory/src/zz-created.txt" ]]
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+p
@@ -296,4 +301,4 @@ done
 if kill -0 "$editor_pid" 2>/dev/null; then printf 'Editor failed to close.\n' >&2; exit 1; fi
 wait "$editor_pid"
 editor_pid=""
-printf 'X11 application: browsing, automatic project refresh, search, tabs, navigation, indentation, line editing and comments, clipboard, save, undo, resize and close passed\n'
+printf 'X11 application: project browsing, refresh, file creation and rename, search, tabs, navigation, line editing, clipboard, save, undo, resize and close passed\n'

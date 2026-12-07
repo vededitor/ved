@@ -25,7 +25,7 @@ pub fn (tree &ProjectTree) entry_target(relative &string) !ProjectEntryTarget {
 	if relative.starts_with('/') { return error('Enter a path relative to the project folder.') }
 	parts := relative.split('/')
 	for part in parts {
-		if part.len == 0 || part in ['.', '..'] || !visible_project_name(&part) {
+		if !valid_project_component(&part) {
 			drop_owned(parts)
 			return error('Enter a project-relative path with a valid file or folder name.')
 		}
@@ -33,24 +33,38 @@ pub fn (tree &ProjectTree) entry_target(relative &string) !ProjectEntryTarget {
 	return ProjectEntryTarget{ path: os.join_path(tree.root, *relative), root: tree.root.clone(), parts: parts }
 }
 
-pub fn (target &ProjectEntryTarget) create(folder bool) ! {
-	if target.parts.len == 0 { return error('A project entry path is required.') }
-	$if linux || macos {
-		// Walk relative to directory descriptors so a symlink in the selected
-		// path cannot redirect creation. The final filesystem call is exclusive.
+fn valid_project_component(name &string) bool {
+	return name.len > 0 && *name !in ['.', '..'] && visible_project_name(name)
+}
+
+$if linux || macos {
+	// Work relative to directory descriptors so a symlink in the selected
+	// path cannot redirect a project edit.
+	fn (target &ProjectEntryTarget) open_parent() !FileDescriptor {
 		flags := C.O_RDONLY | C.O_DIRECTORY | C.O_NOFOLLOW | C.O_CLOEXEC
 		root_fd := C.open(&char(target.root.str), flags, 0)
 		if root_fd < 0 { return error('Cannot open project folder: ${os.error_posix()}') }
 		mut parent := FileDescriptor{ fd: root_fd }
-		defer { drop_owned(parent) }
-		last := target.parts.len - 1
-		for index in 0 .. last {
+		for index in 0 .. target.parts.len - 1 {
 			part := &target.parts[index]
 			fd := C.openat(parent.fd, &char(part.str), flags, 0)
-			if fd < 0 { return error('Cannot open project folder ${*part}: ${os.error_posix()}') }
+			if fd < 0 {
+				cause := os.error_posix()
+				drop_owned(parent)
+				return error('Cannot open project folder ${*part}: ${cause}')
+			}
 			parent = FileDescriptor{ fd: fd }
 		}
-		name := &target.parts[last]
+		return parent
+	}
+}
+
+pub fn (target &ProjectEntryTarget) create(folder bool) ! {
+	if target.parts.len == 0 { return error('A project entry path is required.') }
+	$if linux || macos {
+		parent := target.open_parent()!
+		defer { drop_owned(parent) }
+		name := &target.parts[target.parts.len - 1]
 		if folder {
 			if C.mkdirat(parent.fd, &char(name.str), 0o777) != 0 {
 				return error('Cannot create folder ${target.path}: ${os.error_posix()}')
@@ -65,8 +79,8 @@ pub fn (target &ProjectEntryTarget) create(folder bool) ! {
 	}
 }
 
-// Reveal a newly created item without collapsing branches that are already open.
-pub fn (mut tree ProjectTree) reveal_created_entry(target &ProjectEntryTarget) ?int {
+// Reveal a created or renamed item without collapsing open branches.
+pub fn (mut tree ProjectTree) reveal_entry(target &ProjectEntryTarget) ?int {
 	if tree.root != target.root { return none }
 	tree.check_disk()
 	mut parent := -1

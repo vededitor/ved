@@ -172,3 +172,69 @@ fn check_project_creation(root &string) ! {
 	assert editor.prompt == .none && editor.document().path == os.real_path(path)
 	println('editor integration: project file and folder creation, selected folder defaults, save, and cancel passed')
 }
+
+fn check_project_rename(root &string) ! {
+	project := os.join_path(*root, 'rename-project')
+	os.mkdir_all(os.join_path(project, 'old'))!
+	os.mkdir(os.join_path(project, 'taken'))!
+	old_file := os.join_path(project, 'old', 'draft.txt')
+	notes := os.join_path(project, 'old', 'notes.txt')
+	os.write_file(old_file, 'draft')!
+	os.write_file(notes, 'notes')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 320)!, 680, 320)!
+	enter := platform.key_enter
+	modifier := platform.mod_control
+	shift := modifier | platform.mod_shift
+	editor.open_path(project.clone())!
+	send(mut editor, platform.key_right, 0, '')
+	editor.open_path(notes.clone())!
+	send(mut editor, `w`, modifier, '')
+	editor.open_path(old_file.clone())!
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, 0, 0, ' unsaved')
+	send(mut editor, `e`, shift, '')
+	open_command_palette(mut editor, 'rename project entry')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .rename_project_entry
+	editor.frame()!
+	send(mut editor, 0, 0, 'taken')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .rename_project_entry && editor.status.contains('Cannot rename')
+	send(mut editor, platform.key_escape, 0, '')
+	assert os.read_file(old_file)! == 'draft'
+	send(mut editor, platform.key_f2, 0, '')
+	send(mut editor, 0, 0, 'updated')
+	send(mut editor, enter, 0, '')
+	updated := os.join_path(project, 'updated', 'draft.txt')
+	assert editor.prompt == .none && !os.exists(old_file) && os.exists(updated)
+	assert editor.document().path == os.real_path(updated)
+	assert editor.document().text() == 'draft unsaved' && editor.document().is_dirty()
+	send(mut editor, platform.key_down, 0, '')
+	send(mut editor, enter, 0, '')
+	assert editor.document().path == os.real_path(updated)
+	send(mut editor, `z`, modifier, '')
+	assert editor.document().text() == 'draft'
+	send(mut editor, `z`, shift, '')
+	send(mut editor, `s`, modifier, '')
+	assert os.read_file(updated)! == 'draft unsaved'
+
+	renamed := os.join_path(project, 'updated', 'é renamed.txt')
+	editor.open_path(renamed.clone())!
+	send(mut editor, `e`, shift, '')
+	send(mut editor, platform.key_f2, 0, '')
+	send(mut editor, 0, 0, 'é renamed.txt')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .rename_project_entry && editor.status.contains('An open tab')
+	assert os.exists(updated) && !os.exists(renamed)
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, `w`, modifier, '')
+	send(mut editor, `e`, shift, '')
+	send(mut editor, platform.key_f2, 0, '')
+	send(mut editor, 0, 0, 'é renamed.txt')
+	send(mut editor, enter, 0, '')
+	assert !os.exists(updated) && os.read_file(renamed)! == 'draft unsaved'
+	assert editor.document().path == os.real_path(renamed)
+	send(mut editor, `t`, shift, '')
+	assert editor.document().path == os.real_path(os.join_path(project, 'updated', 'notes.txt'))
+	println('editor integration: project renames preserve open edits, undo and redo, and closed-tab paths')
+}

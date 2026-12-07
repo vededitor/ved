@@ -149,6 +149,7 @@ fn main() {
 	check_project_browser(&root)
 	check_project_refresh(&root) or { panic(err) }
 	check_project_creation(&root) or { panic(err) }
+	check_project_rename(&root) or { panic(err) }
 	check_file_picker(&root)
 	check_command_palette(&root) or { panic(err) }
 	check_editor_indentation() or { panic(err) }
