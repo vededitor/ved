@@ -2,6 +2,11 @@
 module editorapp
 
 import encoding.utf8
+import vimmotion as unicode
+
+pub fn is_word_character(ch rune) bool {
+	return ch == `_` || unicode.rust_is_alphanumeric(ch)
+}
 
 fn validate_document_text(text &string) ! {
 	if !utf8.validate_str(*text) {

@@ -298,7 +298,7 @@ fn (mut editor Editor) search(backwards bool) {
 		return
 	}
 	query := editor.tabs[active].search_query.clone()
-	if !editor.tabs[active].document.find_next(&query, backwards) {
+	if !editor.tabs[active].document.find_next(&query, backwards, editor.tabs[active].search_options) {
 		editor.report('No matches for "' + query + '".')
 	}
 }

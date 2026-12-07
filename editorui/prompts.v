@@ -141,7 +141,11 @@ fn (mut editor Editor) move_prompt_result(rows int) {
 	}
 }
 
-fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, _ bool) ! {
+fn (editor &Editor) is_buffer_search_prompt() bool {
+	return editor.prompt in [.find, .replace_query, .replace_value]
+}
+
+fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shift bool) ! {
 	key := lower_key(event.key)
 	if key == editorplatform.key_escape {
 		editor.cancel_prompt()
@@ -170,6 +174,14 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, _ b
 	if editor.prompt == .confirm_reload {
 		modifiers := editorplatform.mod_control | editorplatform.mod_super | editorplatform.mod_alt | editorplatform.mod_shift
 		if key == `r` && event.modifiers & modifiers == 0 { editor.reload_document() }
+		return
+	}
+	if control && shift && key == `w` && editor.is_buffer_search_prompt() {
+		active := editor.active_tab
+		editor.tabs[active].search_options = editorapp.SearchOptions{
+			whole_word: !editor.tabs[active].search_options.whole_word
+		}
+		editor.needs_redraw = true
 		return
 	}
 	if editor.prompt in [.file_picker, .project_search] {
@@ -317,14 +329,15 @@ fn (mut editor Editor) submit_prompt(all bool) {
 			editor.tabs[active].replacement = text
 			query := editor.tabs[active].search_query.clone()
 			replacement := editor.tabs[active].replacement.clone()
+			options := editor.tabs[active].search_options
 			if all {
-				count := editor.tabs[active].document.replace_all(&query, &replacement) or {
+				count := editor.tabs[active].document.replace_all(&query, &replacement, options) or {
 					editor.report(err.msg())
 					return
 				}
 				editor.report('Replaced ' + count.str() + ' occurrence(s).')
 			} else {
-				replaced := editor.tabs[active].document.replace_next(&query, &replacement) or {
+				replaced := editor.tabs[active].document.replace_next(&query, &replacement, options) or {
 					editor.report(err.msg())
 					return
 				}

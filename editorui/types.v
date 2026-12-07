@@ -30,13 +30,15 @@ enum PendingAction {
 
 struct Tab implements Owned {
 mut:
-	document     editorapp.Document
-	highlights   editorapp.SyntaxHighlights
-	search_query string
-	replacement  string
-	scroll_row   int
-	scroll_x     f64
-	preferred_x  f64 = -1
+	document          editorapp.Document
+	highlights        editorapp.SyntaxHighlights
+	search_query      string
+	search_options    editorapp.SearchOptions
+	search_highlights editorapp.SearchHighlights
+	replacement       string
+	scroll_row        int
+	scroll_x          f64
+	preferred_x       f64 = -1
 }
 
 // One owner joins the tabs and window. Native callbacks never retain a pointer

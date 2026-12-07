@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module editorui
 
+import editorapp
 import editorplatform
 import encoding.utf8
 import vimmotion as unicode
@@ -22,7 +23,7 @@ fn word_modifier(modifiers u32) bool {
 
 fn word_kind(text &string, at int) WordKind {
 	ch, _ := utf8.decode_rune_at(*text, at)
-	if ch == `_` || unicode.rust_is_alphanumeric(ch) { return .word }
+	if editorapp.is_word_character(ch) { return .word }
 	if unicode.unicode_whitespace(ch) { return .whitespace }
 	return .punctuation
 }

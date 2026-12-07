@@ -495,6 +495,54 @@ fn test_literal_find_replace_wraps_and_is_one_undo_transaction() {
 	assert document.text().contains('café')
 }
 
+fn test_whole_word_matches_use_unicode_boundaries_and_update_the_preview() {
+	mut document := new_document('cafe cafe2 _cafe cafe\u0301 猫cafe cafe猫 ·cafe!\nСлово Слово_4') or { panic(err) }
+	query := 'cafe'
+	options := SearchOptions{ whole_word: true }
+	assert document.matches(&query).len == 7
+	assert document.matches(&query, options).len == 2
+	assert document.find_next(&query, true, options)
+	assert document.selection_range().start == 'cafe cafe2 _cafe cafe\u0301 猫cafe cafe猫 ·'.len
+	cyrillic := 'Слово'
+	assert document.matches(&cyrillic, options).len == 1
+	mut preview := SearchHighlights{}
+	preview.prepare(&document, &query, options)
+	assert preview.count() == 2
+	assert preview.visible_ranges(document.line_start(1), document.len()).len == 0
+	document.set_cursor(document.len(), false)
+	document.insert(' cafe') or { panic(err) }
+	preview.prepare(&document, &query, options)
+	assert preview.count() == 3
+	assert preview.visible_ranges(document.line_start(1), document.len()).len == 1
+	assert document.undo()
+	preview.prepare(&document, &query, options)
+	assert preview.count() == 2
+	preview.prepare(&document, &query, SearchOptions{})
+	assert preview.count() == 7
+}
+
+fn test_whole_word_find_can_follow_an_overlapping_rejected_match() {
+	document := new_document('x+ + +') or { panic(err) }
+	query := '+ +'
+	assert document.matches(&query, whole_word: true) == [SelectionRange{ start: 3, end: 6 }]
+}
+
+fn test_whole_word_replace_skips_a_selected_substring() {
+	mut document := new_document('cat scat cat_cat cat!') or { panic(err) }
+	query := 'cat'
+	replacement := 'dog'
+	options := SearchOptions{ whole_word: true }
+	document.select_range(5, 8)
+	assert document.selected_text() == query
+	assert document.replace_next(&query, &replacement, options) or { panic(err) }
+	assert document.text() == 'cat scat cat_cat dog!'
+	assert document.selected_text() == query && document.selection_range().start == 0
+	assert document.undo()
+	assert document.replace_all(&query, &replacement, options) or { panic(err) } == 2
+	assert document.text() == 'dog scat cat_cat dog!'
+	assert document.undo() && document.text() == 'cat scat cat_cat cat!'
+}
+
 fn test_open_save_roundtrip_preserves_bom_line_endings_and_mode() {
 	directory := document_test_directory()
 	defer { os.rmdir_all(directory) or {} }

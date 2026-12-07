@@ -57,6 +57,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Find text across the project | Ctrl+Shift+F |
 | Replace | Ctrl+H; enter the query, then the replacement |
 | Replace next / all | Enter / Ctrl+Enter in the replacement field |
+| Toggle Whole Word in Find or Replace | Ctrl+Shift+W |
 | Move or extend a selection | Arrows, Home/End, Page Up/Down; hold Shift to extend |
 | Move or extend a selection by word | Ctrl+Left/Right on Linux, Option+Left/Right on macOS. Hold Shift to extend. |
 | Delete by word | Ctrl+Backspace/Delete on Linux, Option+Backspace/Delete on macOS |
@@ -80,10 +81,15 @@ asks whether to save, discard, or cancel. Quit checks each dirty tab, and
 canceling keeps the unsaved buffers open. Save As checks for an existing tab
 for the destination before prompting to overwrite a file.
 
+Find and Replace show the current query's matches and count as you type. Each
+tab remembers its Whole Word setting. With Whole Word enabled, a match must
+have no adjacent letter, number, underscore, or combining mark. Find and
+Replace use literal, case-sensitive matching.
+
 The document supports insertion, selection replacement, newline, tab,
-backspace/delete, grouped undo/redo, literal case-sensitive search, replace-next,
-and replace-all. Cursor and deletion commands use native grapheme boundaries
-for combining sequences and ZWJ emoji. Byte offsets refer to the UTF-8 buffer.
+backspace/delete, and grouped undo/redo. Cursor and deletion commands use
+native grapheme boundaries for combining sequences and ZWJ emoji. Byte offsets
+refer to the UTF-8 buffer.
 Word shortcuts skip whitespace in the direction of travel, then stop after
 one run of letters, digits, and underscores or one run of punctuation and
 symbols. Line breaks form their own stops. Each word deletion is undoable.
@@ -334,6 +340,11 @@ Enter inside empty bracket pairs passed document and application regressions,
 live macOS AppKit and Linux arm64 X11 tests, ownership checks, and ASan/UBSan
 with unmodified upstream **V 0.5.3 4ef3a2f** at source revision
 `4ef3a2f67a6a08c0f8f40b9eb4b455810d2e99f4`.
+
+Whole Word Find and Replace and the live match preview passed document and
+application regressions, live macOS AppKit and Linux arm64 X11 tests,
+ownership checks, and ASan/UBSan with unmodified upstream **V 0.5.3 4d1cddb**
+at source revision `4d1cddba298c306d03f34760343739badbc70a5a`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

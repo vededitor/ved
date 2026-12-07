@@ -25,14 +25,19 @@ pub fn (mut editor Editor) frame() ! {
 	left := editor.project_width()
 	viewport := editorplatform.Rect{ x: left + 64, y: 48, width: fmax(1, f64(editor.width - left) - 72), height: fmax(1, f64(editor.height) - 82) }
 	editor.window.push_clip(viewport)!
-	query := editor.tabs[active].search_query.clone()
-	matches := if query.len > 0 {
-		editor.tabs[active].document.matches(&query)
+	query := if editor.prompt in [.find, .replace_query] {
+		editor.prompt_text.clone()
 	} else {
-		[]editorapp.SelectionRange{}
+		editor.tabs[active].search_query.clone()
 	}
+	defer { drop_owned(query) }
+	editor.tabs[active].search_highlights.prepare(&editor.tabs[active].document, &query, editor.tabs[active].search_options)
 	selected := editor.tabs[active].document.selection_range()
 	last_row := imin(editor.tabs[active].document.line_count(), editor.tabs[active].scroll_row + editor.visible_rows() + 1)
+	first_offset := editor.tabs[active].document.line_start(editor.tabs[active].scroll_row)
+	last_offset := editor.tabs[active].document.line_start(last_row)
+	matches := editor.tabs[active].search_highlights.visible_ranges(first_offset, last_offset)
+	defer { drop_owned(matches) }
 	editor.tabs[active].highlights.prepare(&editor.tabs[active].document, last_row)
 	for row in editor.tabs[active].scroll_row .. last_row {
 		y := 48 + f64(row - editor.tabs[active].scroll_row) * editor.line_height
@@ -174,6 +179,16 @@ fn (mut editor Editor) draw_prompt() ! {
 		'Enter  Confirm     Esc  Cancel     ${modifier}+V  Paste'
 	}
 	editor.window.draw_text(&hint, left + 20, top + 108, 12, muted)!
+	if editor.is_buffer_search_prompt() {
+		active := editor.active_tab
+		count := editor.tabs[active].search_highlights.count()
+		state := if editor.tabs[active].search_options.whole_word { 'on' } else { 'off' }
+		noun := if count == 1 { 'match' } else { 'matches' }
+		detail := '${count} ${noun}   ·   Whole word ${state}   ${modifier}+Shift+W'
+		editor.window.push_clip(editorplatform.Rect{ x: left + 20, y: top + 132, width: width - 40, height: 24 })!
+		editor.window.draw_text(&detail, left + 20, top + 132, 12, muted)!
+		editor.window.pop_clip()!
+	}
 }
 
 fn (mut editor Editor) draw_prompt_field(left f64, top f64, width f64) ! {
