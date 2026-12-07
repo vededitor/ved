@@ -1,0 +1,14 @@
+// Compile-only upstream-compiler limitation probe. Never execute this program.
+// Raw interface conversion loses the local reference lifetime. Production
+// Resource construction requires an explicit unsafe ownership proof instead.
+module main
+import sync.arc
+interface Payload {identity() u64}
+struct Borrowed {text &string}
+fn (value &Borrowed) identity() u64 {return u64(value.text.len)}
+fn erase(value Payload) arc.Arc[Payload] {return arc.new(value)}
+fn accepted_by_current_compiler() arc.Arc[Payload] {
+ text:='owned'.to_owned()
+ return erase(Borrowed{text:&text})
+}
+fn main() {}

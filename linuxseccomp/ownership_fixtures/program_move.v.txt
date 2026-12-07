@@ -1,0 +1,8 @@
+module main
+import linuxseccomp
+fn main() {
+	program := linuxseccomp.build_filter(.x86_64)
+	instructions := linuxseccomp.into_instructions(program)
+	println(program.instructions.len) // expected: use of moved value
+	println(instructions.len)
+}

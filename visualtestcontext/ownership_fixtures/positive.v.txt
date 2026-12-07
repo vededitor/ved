@@ -1,0 +1,21 @@
+module main
+import visualtestcontext
+fn release(_ u64) {}
+fn complete(capture &visualtestcontext.Resource) visualtestcontext.Resource {return capture.clone()}
+fn mode(app &visualtestcontext.App) bool {return app.mode==.test}
+fn mark_test(mut app visualtestcontext.App) int {app.mode=.test;return 23}
+fn main() {
+ mut cell:=visualtestcontext.app_cell(visualtestcontext.App{native:visualtestcontext.native_resource(1,unsafe {visualtestcontext.static_release(release)})})
+ mut cloned:=cell.clone()
+ assert cell.update[int](mark_test)==23
+ assert cloned.read[bool](mode)
+ assert cell.borrow_count()==0
+ cell.drop();cloned.drop()
+ future:=visualtestcontext.Future{capture:visualtestcontext.native_resource(9,unsafe {visualtestcontext.static_release(release)}),dispatch:unsafe {visualtestcontext.future_dispatch(complete)}}
+ mut result:=future.execute()
+ assert result.payload().identity()==9
+ mut weak:=result.downgrade()
+ result.drop()
+ assert weak.upgrade()==none
+ weak.drop()
+}

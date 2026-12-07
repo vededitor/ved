@@ -1,0 +1,11 @@
+module main
+import visualtestcontext
+fn release(_ u64) {}
+fn complete(capture &visualtestcontext.Resource) visualtestcontext.Resource {return capture.clone()}
+fn rejected(context &visualtestcontext.VisualTestAppContext) {
+ future:=visualtestcontext.Future{capture:visualtestcontext.native_resource(1,unsafe {visualtestcontext.static_release(release)}),dispatch:unsafe {visualtestcontext.future_dispatch(complete)}}
+ mut task:=context.spawn(future)
+ println(future.capture.id()) // expected: use of moved value
+ task.drop()
+}
+fn main() {}

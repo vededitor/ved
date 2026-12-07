@@ -1,0 +1,8 @@
+module main
+import deriverefineable
+fn main() {
+ input:=deriverefineable.DeriveInput{name:'Owned',fields:[deriverefineable.Field{name:'n',typ:deriverefineable.named_type('int')}]}
+ result:=deriverefineable.derive_refineable(input) or {panic(err)}
+ assert result.refinement_name=='OwnedRefinement'
+ println(input.name) // expected: use of moved value
+}

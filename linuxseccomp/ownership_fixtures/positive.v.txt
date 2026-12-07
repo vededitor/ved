@@ -1,0 +1,19 @@
+module main
+import linuxseccomp
+struct Host {}
+fn (_ Host) no_new_privs() linuxseccomp.NativeResult { return linuxseccomp.NativeResult{} }
+fn (_ Host) install_filter(_ &[]linuxseccomp.Instruction, _ u16, _ u64) linuxseccomp.NativeResult { return linuxseccomp.NativeResult{value:42} }
+fn (_ Host) close_descriptor(_ int) {}
+fn main() {
+	action := linuxseccomp.argument_non_null(1, linuxseccomp.notify, linuxseccomp.allow)
+	first := linuxseccomp.compile_action(&action)
+	second := linuxseccomp.compile_action(&action)
+	assert first == second
+	program := linuxseccomp.build_filter(.x86_64)
+	backend := unsafe { linuxseccomp.new_installer(Host{}) }
+	listener := linuxseccomp.install(&program, backend.clone()) or { panic(err) }
+	assert listener.raw_fd() == 42
+	assert linuxseccomp.into_raw_fd(listener) == 42
+	assert backend.strong_count() == 1
+	assert program.instructions.len > 0
+}

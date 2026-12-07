@@ -1,0 +1,128 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 e34fe25",
+    "launcher_version": "V 0.5.3 e34fe25",
+    "revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+    "upstream_modified": false,
+    "entrypoint": "v3_ownership",
+    "ownership_entrypoint": "v3_ownership",
+    "embedded_revision": "e34fe25",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "c680d20c86b198b3fc2129b5fe3d94d3a1423c217e363db09878e853928deffe",
+    "ownership_executable_sha256": "c680d20c86b198b3fc2129b5fe3d94d3a1423c217e363db09878e853928deffe"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after700_batch2.py": "da4a5f42be821899814252c7f94d22df9bf1ca78c29ab7e5dd4c433426f6e80f",
+    "scripts/audit_after700_batch2.py": "c20be892b914f6d217ebba5885251ed527b0c1fbb5f0e87f79a4efa922c1c9ff",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/deriverefineable_translation.json": "0388f56f260e68160547ba7d8e41f3bd061b3adc938d327bfbb4a3b68e6947e2"
+  },
+  "source_audit": {
+    "rank": 708,
+    "module": "deriverefineable",
+    "source_path": "crates/refineable/derive_refineable/src/derive_refineable.rs",
+    "source_blob": "c7c8a91ad9b05d054a94c8ca7f55a54c75150d81",
+    "production_functions": 17,
+    "production_comment_tokens": 4,
+    "passed": true
+  },
+  "module": {
+    "rank": 708,
+    "module": "deriverefineable",
+    "source_path": "crates/refineable/derive_refineable/src/derive_refineable.rs",
+    "source_blob": "c7c8a91ad9b05d054a94c8ca7f55a54c75150d81",
+    "production_functions": 17,
+    "production_comment_tokens": 4,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "deriverefineable/behavior_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "deriverefineable/ownership_fixtures/input_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/after700_batch2/deriverefineable/deriverefineable_input_move.v:7:10: error: use of moved value: `input`; move occurs because `input` has type `deriverefineable.DeriveInput`, which does not implement `Copy`; value moved into function `deriverefineable.derive_refineable`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "deriverefineable/ownership_fixtures/optional_escape.v.txt",
+        "line": 6,
+        "diagnostic": "build/after700_batch2/deriverefineable/deriverefineable_optional_escape.v:6:9: error: cannot return a reference to local storage `owner`",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "deriverefineable/ownership_fixtures/owner_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "deriverefineable/ast.v": "5e9863f3bf0902f6c32d04e9179c3e7077436a2bd37f5995a840461a6e60a008",
+    "deriverefineable/behavior_test.v": "dfab71004fe28fb93ab60a8072402d74b73ac1a30a0f5c7482839b4b84dad687",
+    "deriverefineable/derive.v": "2238642f3bb09c820cb801bf8efb470e3812e9d6b5557884546b15dd2458dc34",
+    "deriverefineable/emit.v": "8ce9edbac716640e04de778123124503ceb62d00219ab6cde324bea30131c1da",
+    "deriverefineable/generated_consumer.v.txt": "5fe01da245b1835170d69a1c64b9620d10e306041b7bf1b745375f5aa243d148",
+    "deriverefineable/optional.v": "d292241805149b11395ce5234afffca1bbe3c471e3bedb5edbdbd832478cf0d0",
+    "deriverefineable/ownership_fixtures/input_move.v.txt": "7c912b29a367e4548ba243918d40d03bb6b5774fd71f42ddc8ae2b0a9bd37ede",
+    "deriverefineable/ownership_fixtures/optional_escape.v.txt": "997a5fe634dcb4fdb2275e88448541615f726ee2fbf28f741893795103a38ba5",
+    "deriverefineable/ownership_fixtures/owner_positive.v.txt": "17563e6ad10d3418249edc544a72ec5d32d8b79b6910ee780d4c0bc236cf7d5d"
+  }
+}

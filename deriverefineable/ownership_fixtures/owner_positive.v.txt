@@ -1,0 +1,22 @@
+module main
+import deriverefineable
+import sync.arc
+fn clone_owner() deriverefineable.Optional[arc.Arc[string]] {
+ owner:=deriverefineable.some(arc.new('shared'.clone()))
+ return owner.clone()
+}
+fn main() {
+ mut first:=clone_owner()
+ borrowed:=first.get() or {panic('missing')}
+ assert *borrowed.get()=='shared'
+ second:=first.clone()
+ assert (second.get() or {panic('missing')}).strong_count()==2
+ moved:=first.take() or {panic('missing')}
+ assert first.is_none() && moved.strong_count()==2
+ drop_owned(moved)
+ assert (second.get() or {panic('missing')}).strong_count()==1
+ generation:=deriverefineable.derive_refineable(deriverefineable.DeriveInput{name:'State',fields:[deriverefineable.Field{name:'n',typ:deriverefineable.named_type('int')}]}) or {panic(err)}
+ copied:=generation.clone()
+ source:=copied.v_source(&deriverefineable.BuiltinBackend{}) or {panic(err)}
+ assert generation.refinement_name=='StateRefinement' && source.contains('state_from_refinement')
+}

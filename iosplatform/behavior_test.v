@@ -62,7 +62,7 @@ fn release_token(id u64) {
 	}
 }
 
-fn token(id u64) Resource { return native_resource(id, release_token) }
+fn token(id u64) Resource { return native_resource(id, unsafe { static_release(release_token) }) }
 
 fn fresh_token() Resource {
 	f := fixture.get()
@@ -119,7 +119,7 @@ fn (mut lease ObserverLease) drop() {
 }
 
 fn add_observer(_ &Resource, kind DisplayNotification, notifier DisplayNotifier) Resource {
-	observer := resource(ObserverLease{ id: u64(200) + u64(kind), notifier: notifier })
+	observer := unsafe { resource(ObserverLease{ id: u64(200) + u64(kind), notifier: notifier }) }
 	weak := observer.downgrade()
 	f := fixture.get()
 	lock f.data {
@@ -144,7 +144,7 @@ fn (mut lease DisplayLease) drop() {
 }
 
 fn spawn_display(_ &Resource, _ &Resource, task DisplayTask) Resource {
-	handle := resource(DisplayLease{ id: 300, task: task })
+	handle := unsafe { resource(DisplayLease{ id: 300, task: task }) }
 	weak := handle.downgrade()
 	f := fixture.get()
 	lock f.data {
@@ -197,11 +197,13 @@ fn scene_windows(_ &Resource) SceneWindows {
 fn legacy_window(_ &Resource) NativeObjects {
 	f := fixture.get()
 	rlock f.data {
-		return NativeObjects{ values: if f.data.legacy == 0 {
-			[]Resource{}
-		} else {
-			[token(f.data.legacy)]
-		} }
+		return NativeObjects{
+			values: if f.data.legacy == 0 {
+				[]Resource{}
+			} else {
+				[token(f.data.legacy)]
+			}
+		}
 	}
 	return NativeObjects{}
 }
@@ -318,7 +320,9 @@ fn native_log(_ &Resource, level LogLevel, message &string) {
 	}
 }
 
-fn make_callback(id u64) Callback { return Callback{ capture: token(id), invoke: invoke_callback } }
+fn make_callback(id u64) Callback {
+	return Callback{ capture: token(id), dispatch: unsafe { callback_dispatch(invoke_callback) } }
+}
 
 fn invoke_callback(capture &Resource, platform &IosPlatform, event CallbackEvent) bool {
 	record('callback:${capture.id()}:${event.urls.join(',')}:${event.phase}')
@@ -353,45 +357,47 @@ fn (mut lease ProcessLease) drop() {
 
 fn process_observer(_ &Resource, executor &Resource, callback Callback) Resource {
 	id := callback.capture.id() + 1000
-	return resource(ProcessLease{ id: id, callback: callback, executor: executor.clone() })
+	return unsafe { resource(ProcessLease{ id: id, callback: callback, executor: executor.clone() }) }
 }
 
 fn mock_api() NativeApi {
-	return NativeApi{
-		create_resource:         create_resource
-		add_display_observer:    add_observer
-		remove_display_observer: remove_observer
-		spawn_display_task:      spawn_display
-		run_application:         run_application
-		is_main_thread:          main_thread
-		scene_windows:           scene_windows
-		legacy_key_window:       legacy_window
-		is_key_window:           is_key
-		root_controller:         root_controller
-		presented_controller:    presented_controller
-		is_safari_controller:    is_safari
-		controller_style:        style
-		dismiss_controller:      dismiss
-		parse_url:               parse_url
-		safari_init_with_url:    make_safari
-		present_controller:      present
-		open_url_system:         system_open
-		all_displays:            all_displays
-		main_display:            main_display
-		create_window:           create_window
-		register_window:         register_window
-		bundle_path:             bundle_path
-		set_pasteboard_string:   pasteboard_set
-		pasteboard_string:       pasteboard_get
-		thermal_state:           thermal
-		power_mode:              power
-		observe_thermal:         process_observer
-		observe_power:           process_observer
-		log:                     native_log
-		spawn_background:        spawn_background
-		keychain_write:          keychain_write
-		keychain_read:           keychain_read
-		keychain_delete:         keychain_delete
+	return unsafe {
+		native_api(NativeApiDefinition{
+			create_resource:         create_resource
+			add_display_observer:    add_observer
+			remove_display_observer: remove_observer
+			spawn_display_task:      spawn_display
+			run_application:         run_application
+			is_main_thread:          main_thread
+			scene_windows:           scene_windows
+			legacy_key_window:       legacy_window
+			is_key_window:           is_key
+			root_controller:         root_controller
+			presented_controller:    presented_controller
+			is_safari_controller:    is_safari
+			controller_style:        style
+			dismiss_controller:      dismiss
+			parse_url:               parse_url
+			safari_init_with_url:    make_safari
+			present_controller:      present
+			open_url_system:         system_open
+			all_displays:            all_displays
+			main_display:            main_display
+			create_window:           create_window
+			register_window:         register_window
+			bundle_path:             bundle_path
+			set_pasteboard_string:   pasteboard_set
+			pasteboard_string:       pasteboard_get
+			thermal_state:           thermal
+			power_mode:              power
+			observe_thermal:         process_observer
+			observe_power:           process_observer
+			log:                     native_log
+			spawn_background:        spawn_background
+			keychain_write:          keychain_write
+			keychain_read:           keychain_read
+			keychain_delete:         keychain_delete
+		})
 	}
 }
 
@@ -422,7 +428,7 @@ fn (mut lease JobLease) drop() {
 
 fn spawn_background(_ &Resource, _ &Resource, job CredentialJob) Task {
 	sender, receiver := channel()
-	handle := resource(JobLease{ id: 800, data: JobData{ jobs: [job], senders: [sender] } })
+	handle := unsafe { resource(JobLease{ id: 800, data: JobData{ jobs: [job], senders: [sender] } }) }
 	weak := handle.downgrade()
 	f := fixture.get()
 	lock f.data {

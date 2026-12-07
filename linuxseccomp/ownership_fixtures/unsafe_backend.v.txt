@@ -1,0 +1,10 @@
+module main
+import linuxseccomp
+struct Host {}
+fn (_ Host) no_new_privs() linuxseccomp.NativeResult { return linuxseccomp.NativeResult{} }
+fn (_ Host) install_filter(_ &[]linuxseccomp.Instruction, _ u16, _ u64) linuxseccomp.NativeResult { return linuxseccomp.NativeResult{value:42} }
+fn (_ Host) close_descriptor(_ int) {}
+fn main() {
+	owner := linuxseccomp.new_installer(Host{}) // expected: unsafe
+	println(owner.strong_count())
+}

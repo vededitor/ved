@@ -1,0 +1,7 @@
+module main
+import visualtestcontext
+fn rejected(platform visualtestcontext.Resource,assets visualtestcontext.Resource,api visualtestcontext.NativeApi) &visualtestcontext.Resource {
+ context:=visualtestcontext.with_asset_source(platform,assets,api)
+ return context.text_system() // expected: cannot return a reference to local storage
+}
+fn main() {}

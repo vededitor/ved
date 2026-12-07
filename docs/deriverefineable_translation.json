@@ -1,0 +1,207 @@
+{
+  "module": "deriverefineable",
+  "rank": 708,
+  "source_path": "crates/refineable/derive_refineable/src/derive_refineable.rs",
+  "source_blob": "c7c8a91ad9b05d054a94c8ca7f55a54c75150d81",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      548
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "derive_refineable",
+      "rust_owner": "free",
+      "source_line": 10,
+      "file": "deriverefineable/derive.v",
+      "symbols": [
+        "derive_refineable"
+      ],
+      "additional_targets": [
+        {
+          "file": "deriverefineable/emit.v",
+          "symbols": [
+            "Generation.v_source",
+            "Generation.emit_struct",
+            "Generation.emit_serialize"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "free",
+      "source_line": 240,
+      "file": "deriverefineable/emit.v",
+      "symbols": [
+        "Generation.emit_debug"
+      ]
+    },
+    {
+      "rust": "refine",
+      "rust_owner": "free",
+      "source_line": 408,
+      "file": "deriverefineable/emit.v",
+      "symbols": [
+        "Generation.emit_base_refine"
+      ]
+    },
+    {
+      "rust": "refined",
+      "rust_owner": "free",
+      "source_line": 412,
+      "file": "deriverefineable/emit.v",
+      "symbols": [
+        "Generation.emit_base_refined"
+      ]
+    },
+    {
+      "rust": "is_superset_of",
+      "rust_owner": "free",
+      "source_line": 417,
+      "file": "deriverefineable/emit.v",
+      "symbols": [
+        "Generation.emit_base_superset"
+      ]
+    },
+    {
+      "rust": "subtract",
+      "rust_owner": "free",
+      "source_line": 423,
+      "file": "deriverefineable/emit.v",
+      "symbols": [
+        "Generation.emit_base_subtract"
+      ]
+    },
+    {
+      "rust": "refine",
+      "rust_owner": "free",
+      "source_line": 436,
+      "file": "deriverefineable/emit.v",
+      "symbols": [
+        "Generation.emit_refinement_refine"
+      ]
+    },
+    {
+      "rust": "refined",
+      "rust_owner": "free",
+      "source_line": 440,
+      "file": "deriverefineable/emit.v",
+      "symbols": [
+        "Generation.emit_refinement_refined"
+      ]
+    },
+    {
+      "rust": "is_superset_of",
+      "rust_owner": "free",
+      "source_line": 445,
+      "file": "deriverefineable/emit.v",
+      "symbols": [
+        "Generation.emit_refinement_superset"
+      ]
+    },
+    {
+      "rust": "subtract",
+      "rust_owner": "free",
+      "source_line": 451,
+      "file": "deriverefineable/emit.v",
+      "symbols": [
+        "Generation.emit_refinement_subtract"
+      ]
+    },
+    {
+      "rust": "is_empty",
+      "rust_owner": "free",
+      "source_line": 462,
+      "file": "deriverefineable/emit.v",
+      "symbols": [
+        "Generation.emit_is_empty"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "free",
+      "source_line": 470,
+      "file": "deriverefineable/emit.v",
+      "symbols": [
+        "Generation.emit_from"
+      ]
+    },
+    {
+      "rust": "default",
+      "rust_owner": "free",
+      "source_line": 480,
+      "file": "deriverefineable/emit.v",
+      "symbols": [
+        "Generation.emit_default"
+      ]
+    },
+    {
+      "rust": "is_some",
+      "rust_owner": "free",
+      "source_line": 490,
+      "file": "deriverefineable/emit.v",
+      "symbols": [
+        "Generation.emit_is_some"
+      ]
+    },
+    {
+      "rust": "is_refineable_field",
+      "rust_owner": "free",
+      "source_line": 506,
+      "file": "deriverefineable/derive.v",
+      "symbols": [
+        "is_refineable_field"
+      ]
+    },
+    {
+      "rust": "is_optional_field",
+      "rust_owner": "free",
+      "source_line": 512,
+      "file": "deriverefineable/derive.v",
+      "symbols": [
+        "is_optional_field"
+      ]
+    },
+    {
+      "rust": "get_wrapper_type",
+      "rust_owner": "free",
+      "source_line": 524,
+      "file": "deriverefineable/derive.v",
+      "symbols": [
+        "get_wrapper_type"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 69,
+      "text": "// Create trait bound that each wrapped type must implement Clone"
+    },
+    {
+      "source_line": 92,
+      "text": "// Append to where_clause or create a new one if it doesn't exist"
+    },
+    {
+      "source_line": 392,
+      "text": "/// A refinable version of [`#ident`], see that documentation for details."
+    },
+    {
+      "source_line": 490,
+      "text": "/// Returns `true` if all fields are `Some`"
+    }
+  ],
+  "ownership": [
+    "DeriveInput is consumed; typed AST and generated declarations own their strings and collections.",
+    "Generated refine methods borrow and clone; refined and conversion methods consume and move values; subtract creates independent owned values.",
+    "Optional[T] owns a zero-or-one collection, supports nested Option states, and returns named lifetime borrows to actual storage."
+  ],
+  "external_boundaries": [
+    "Parser lowers native Rust token syntax, opaque types and generic arguments into the owned AST. Source-local wrapper, attribute, bound, and method generation remains implemented here.",
+    "VBackend handles additional derive traits, Rust predicates, and native Default/Into implementations; unsupported native lowering returns an error.",
+    "V has no equivalent restricted Rust visibility scopes; metadata is retained and emitted conservatively as module-private access. Const parameters require native AST lowering."
+  ]
+}

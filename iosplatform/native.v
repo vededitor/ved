@@ -9,10 +9,20 @@ pub interface Payload {
 	identity() u64
 }
 
+pub struct StaticRelease {
+	call fn (u64) = no_release
+}
+
+fn no_release(_ u64) {}
+
+// The function must be named or noncapturing; the ID owns its native state.
+@[unsafe]
+pub fn static_release(call fn (u64)) StaticRelease { return StaticRelease{ call: call } }
+
 pub struct NativeToken implements Owned, Drop {
 pub:
 	id      u64
-	release fn (u64) @[required]
+	release StaticRelease
 mut:
 	released bool
 }
@@ -22,7 +32,7 @@ pub fn (token &NativeToken) identity() u64 { return token.id }
 pub fn (mut token NativeToken) drop() {
 	if !token.released {
 		token.released = true
-		token.release(token.id)
+		token.release.call(token.id)
 	}
 }
 
@@ -31,10 +41,13 @@ mut:
 	inner arc.Arc[Payload] @[required]
 }
 
+// The concrete payload must own all retained data and contain no borrowed local
+// references. Interface erasure currently loses this lifetime provenance in V.
+@[unsafe]
 pub fn resource(payload Payload) Resource { return Resource{ inner: arc.new(payload) } }
 
-pub fn native_resource(id u64, release fn (u64)) Resource {
-	return resource(NativeToken{ id: id, release: release })
+pub fn native_resource(id u64, release StaticRelease) Resource {
+	return unsafe { resource(NativeToken{ id: id, release: release }) }
 }
 
 pub fn (resource &Resource) clone() Resource { return Resource{ inner: resource.inner.clone() } }
@@ -182,10 +195,21 @@ pub:
 	action string
 }
 
+pub struct StaticCallback {
+	call fn (&Resource, &IosPlatform, CallbackEvent) bool @[required]
+}
+
+// The pointer itself has no captures; all state moves in Callback.capture.
+@[unsafe]
+pub fn callback_dispatch(call fn (&Resource, &IosPlatform, CallbackEvent) bool) StaticCallback {
+	return StaticCallback{ call: call }
+}
+
 pub struct Callback implements Owned, Drop {
 pub mut:
 	capture Resource @[required]
-	invoke  fn (&Resource, &IosPlatform, CallbackEvent) bool @[required]
+pub:
+	dispatch StaticCallback @[required]
 }
 
 pub fn (mut callback Callback) drop() { callback.capture.drop() }
@@ -193,7 +217,7 @@ pub fn (mut callback Callback) drop() { callback.capture.drop() }
 pub fn (callback Callback) call_once(platform &IosPlatform, event CallbackEvent) bool {
 	mut owned := callback
 	defer { owned.drop() }
-	return owned.invoke(&owned.capture, platform, event)
+	return owned.dispatch.call(&owned.capture, platform, event)
 }
 
 pub struct NativeObjects implements Owned, Drop {
@@ -227,6 +251,43 @@ pub fn (mut scene SceneWindows) drop() { scene.windows.drop() }
 // Every native primitive is explicit. Missing entry points fail at the boundary;
 // source-local branching, callback slots, event queuing and cleanup stay in V.
 pub struct NativeApi {
+	create_resource         fn (&Resource, ResourceKind, &NativeObjects) Resource         = missing_create
+	add_display_observer    fn (&Resource, DisplayNotification, DisplayNotifier) Resource = missing_observer
+	remove_display_observer fn (&Resource, &Resource)                       = missing_remove
+	spawn_display_task      fn (&Resource, &Resource, DisplayTask) Resource = missing_display_task
+	run_application         fn (&Resource, &IosPlatform, Callback)          = missing_run
+	is_main_thread          fn (&Resource) bool                                       = missing_flag
+	scene_windows           fn (&Resource) SceneWindows                               = missing_scene
+	legacy_key_window       fn (&Resource) NativeObjects                              = missing_objects
+	is_key_window           fn (&Resource, &Resource) bool                            = missing_object_flag
+	root_controller         fn (&Resource, &Resource) NativeObjects                   = missing_related
+	presented_controller    fn (&Resource, &Resource) NativeObjects                   = missing_related
+	is_safari_controller    fn (&Resource, &Resource) bool                            = missing_object_flag
+	controller_style        fn (&Resource, &Resource) ControllerStyle                 = missing_style
+	dismiss_controller      fn (&Resource, &Resource, bool)                           = missing_dismiss
+	parse_url               fn (&Resource, &string) NativeObjects                     = missing_url
+	safari_init_with_url    fn (&Resource, &Resource) Resource                        = missing_safari
+	present_controller      fn (&Resource, &Resource, &Resource, bool)                = missing_present
+	open_url_system         fn (&Resource, &Resource)                                 = missing_remove
+	all_displays            fn (&Resource) NativeObjects                              = missing_objects
+	main_display            fn (&Resource) Resource                                   = missing_resource
+	create_window           fn (&Resource, u64, WindowParams, &IosPlatform) !Resource = missing_window
+	register_window         fn (&Resource, &Resource)                     = missing_remove
+	bundle_path             fn (&Resource) string                         = missing_string
+	set_pasteboard_string   fn (&Resource, &string)                       = missing_set_string
+	pasteboard_string       fn (&Resource) ?string                        = missing_optional_string
+	spawn_background        fn (&Resource, &Resource, CredentialJob) Task = missing_background
+	keychain_write          fn (&Resource, &string, &string, &[]u8) !     = missing_write
+	keychain_read           fn (&Resource, &string) !CredentialResult     = missing_read
+	keychain_delete         fn (&Resource, &string) !                     = missing_delete
+	thermal_state           fn (&Resource) ThermalState                   = missing_thermal
+	power_mode              fn (&Resource) PowerMode                      = missing_power
+	observe_thermal         fn (&Resource, &Resource, Callback) Resource  = missing_process_observer
+	observe_power           fn (&Resource, &Resource, Callback) Resource  = missing_process_observer
+	log                     fn (&Resource, LogLevel, &string)             = missing_log
+}
+
+pub struct NativeApiDefinition {
 pub:
 	create_resource         fn (&Resource, ResourceKind, &NativeObjects) Resource         = missing_create
 	add_display_observer    fn (&Resource, DisplayNotification, DisplayNotifier) Resource = missing_observer
@@ -262,6 +323,13 @@ pub:
 	observe_thermal         fn (&Resource, &Resource, Callback) Resource  = missing_process_observer
 	observe_power           fn (&Resource, &Resource, Callback) Resource  = missing_process_observer
 	log                     fn (&Resource, LogLevel, &string)             = missing_log
+}
+
+// Every raw function must be named or noncapturing. Retained native state and
+// closure environments belong in Resources, not hidden V closure captures.
+@[unsafe]
+pub fn native_api(definition NativeApiDefinition) NativeApi {
+	return NativeApi{ create_resource: definition.create_resource, add_display_observer: definition.add_display_observer, remove_display_observer: definition.remove_display_observer, spawn_display_task: definition.spawn_display_task, run_application: definition.run_application, is_main_thread: definition.is_main_thread, scene_windows: definition.scene_windows, legacy_key_window: definition.legacy_key_window, is_key_window: definition.is_key_window, root_controller: definition.root_controller, presented_controller: definition.presented_controller, is_safari_controller: definition.is_safari_controller, controller_style: definition.controller_style, dismiss_controller: definition.dismiss_controller, parse_url: definition.parse_url, safari_init_with_url: definition.safari_init_with_url, present_controller: definition.present_controller, open_url_system: definition.open_url_system, all_displays: definition.all_displays, main_display: definition.main_display, create_window: definition.create_window, register_window: definition.register_window, bundle_path: definition.bundle_path, set_pasteboard_string: definition.set_pasteboard_string, pasteboard_string: definition.pasteboard_string, spawn_background: definition.spawn_background, keychain_write: definition.keychain_write, keychain_read: definition.keychain_read, keychain_delete: definition.keychain_delete, thermal_state: definition.thermal_state, power_mode: definition.power_mode, observe_thermal: definition.observe_thermal, observe_power: definition.observe_power, log: definition.log }
 }
 
 fn missing_create(_ &Resource, _ ResourceKind, _ &NativeObjects) Resource {

@@ -1,0 +1,402 @@
+{
+  "module": "linuxseccomp",
+  "rank": 721,
+  "status": "completed",
+  "source_path": "crates/sandbox_linux/src/seccomp.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "0abc6564fb932d6d749eb7971fbfa7e7d7d7df7a",
+  "production_ranges": [
+    [
+      1,
+      487
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "errno",
+      "rust_owner": "free",
+      "source_line": 129,
+      "file": "linuxseccomp/filter.v",
+      "symbols": [
+        "errno"
+      ]
+    },
+    {
+      "rust": "opens_contents",
+      "rust_owner": "free",
+      "source_line": 133,
+      "file": "linuxseccomp/filter.v",
+      "symbols": [
+        "opens_contents"
+      ]
+    },
+    {
+      "rust": "checks_write_access",
+      "rust_owner": "free",
+      "source_line": 143,
+      "file": "linuxseccomp/filter.v",
+      "symbols": [
+        "checks_write_access"
+      ]
+    },
+    {
+      "rust": "brokered_entries",
+      "rust_owner": "free",
+      "source_line": 220,
+      "file": "linuxseccomp/filter.v",
+      "symbols": [
+        "brokered_entries"
+      ]
+    },
+    {
+      "rust": "brokered_syscall",
+      "rust_owner": "free",
+      "source_line": 224,
+      "file": "linuxseccomp/filter.v",
+      "symbols": [
+        "brokered_syscall"
+      ]
+    },
+    {
+      "rust": "statement",
+      "rust_owner": "free",
+      "source_line": 323,
+      "file": "linuxseccomp/filter.v",
+      "symbols": [
+        "statement"
+      ]
+    },
+    {
+      "rust": "jump",
+      "rust_owner": "free",
+      "source_line": 332,
+      "file": "linuxseccomp/filter.v",
+      "symbols": [
+        "jump"
+      ]
+    },
+    {
+      "rust": "argument_offset",
+      "rust_owner": "free",
+      "source_line": 362,
+      "file": "linuxseccomp/filter.v",
+      "symbols": [
+        "argument_offset"
+      ]
+    },
+    {
+      "rust": "compile_action",
+      "rust_owner": "free",
+      "source_line": 368,
+      "file": "linuxseccomp/filter.v",
+      "symbols": [
+        "compile_action"
+      ]
+    },
+    {
+      "rust": "build_filter",
+      "rust_owner": "free",
+      "source_line": 421,
+      "file": "linuxseccomp/filter.v",
+      "symbols": [
+        "build_filter"
+      ]
+    },
+    {
+      "rust": "install",
+      "rust_owner": "free",
+      "source_line": 453,
+      "file": "linuxseccomp/install.v",
+      "symbols": [
+        "install"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! The seccomp filter installed on the untrusted command."
+    },
+    {
+      "source_line": 2,
+      "text": "//!"
+    },
+    {
+      "source_line": 3,
+      "text": "//! It sends to the supervisor (`SECCOMP_RET_USER_NOTIF`):"
+    },
+    {
+      "source_line": 4,
+      "text": "//! - every open except `O_PATH` (read rules need the supervisor to decide);"
+    },
+    {
+      "source_line": 5,
+      "text": "//! - write-intent filesystem syscalls, decided from register arguments;"
+    },
+    {
+      "source_line": 6,
+      "text": "//! - syscalls that act on another process by pid;"
+    },
+    {
+      "source_line": 7,
+      "text": "//! - `connect` and `bind`."
+    },
+    {
+      "source_line": 8,
+      "text": "//!"
+    },
+    {
+      "source_line": 9,
+      "text": "//! It denies syscalls the sandbox never needs (non-IP sockets, new user"
+    },
+    {
+      "source_line": 10,
+      "text": "//! namespaces, io_uring, ptrace, ...) and returns `ENOSYS` for every syscall"
+    },
+    {
+      "source_line": 11,
+      "text": "//! newer than the ones listed here, so a future kernel's additions are"
+    },
+    {
+      "source_line": 12,
+      "text": "//! unavailable rather than unreviewed."
+    },
+    {
+      "source_line": 24,
+      "text": "// Syscalls added after the per-arch tables were unified share one number."
+    },
+    {
+      "source_line": 31,
+      "text": "/// The first syscall number this filter hasn't been reviewed against"
+    },
+    {
+      "source_line": 32,
+      "text": "/// (`setxattrat`, Linux 6.13)."
+    },
+    {
+      "source_line": 42,
+      "text": "/// The syscalls the supervisor handles. Anything else that writes (e.g."
+    },
+    {
+      "source_line": 43,
+      "text": "/// `fchownat`, `setxattr`, `mknodat`) isn't trapped yet and fails against the"
+    },
+    {
+      "source_line": 44,
+      "text": "/// read-only mounts. TODO: broker every write-capable path syscall."
+    },
+    {
+      "source_line": 86,
+      "text": "// Argument 0 is a pid, with 0 meaning the caller."
+    },
+    {
+      "source_line": 98,
+      "text": "/// What the filter does with one syscall number."
+    },
+    {
+      "source_line": 102,
+      "text": "/// Do `matched` if argument `arg`, masked with `mask`, equals one of"
+    },
+    {
+      "source_line": 103,
+      "text": "/// `values`, else do `otherwise`."
+    },
+    {
+      "source_line": 111,
+      "text": "/// Return `set` if argument `arg` has any bit of `mask` set."
+    },
+    {
+      "source_line": 118,
+      "text": "/// Return `non_null` if the 64-bit argument `arg` is non-zero."
+    },
+    {
+      "source_line": 133,
+      "text": "/// `O_PATH` opens grant no access to contents; every other open is brokered."
+    },
+    {
+      "source_line": 154,
+      "text": "/// Syscalls the supervisor handles, with when to send them to it."
+    },
+    {
+      "source_line": 169,
+      "text": "// `utimensat(fd, NULL, ...)` is `futimens` on an already-open fd."
+    },
+    {
+      "source_line": 197,
+      "text": "/// The pre-`*at` path syscalls that only x86_64 still has."
+    },
+    {
+      "source_line": 232,
+      "text": "/// Syscalls the sandbox never needs, with how they're refused."
+    },
+    {
+      "source_line": 242,
+      "text": "/// The type argument without `SOCK_NONBLOCK` / `SOCK_CLOEXEC`."
+    },
+    {
+      "source_line": 246,
+      "text": "// A datagram unix socket can send to any socket by path with"
+    },
+    {
+      "source_line": 247,
+      "text": "// `sendmsg`, whose address sits behind a pointer; trapping every"
+    },
+    {
+      "source_line": 248,
+      "text": "// `sendmsg` would slow all UDP. Stream and seqpacket sockets only reach"
+    },
+    {
+      "source_line": 249,
+      "text": "// a path through `connect`, which is brokered."
+    },
+    {
+      "source_line": 267,
+      "text": "// Ping sockets: every address is local in the sandbox, so"
+    },
+    {
+      "source_line": 268,
+      "text": "// every ping would get an answer."
+    },
+    {
+      "source_line": 298,
+      "text": "// A nested user namespace could mount, creating new names for files"
+    },
+    {
+      "source_line": 299,
+      "text": "// the read rules deny."
+    },
+    {
+      "source_line": 302,
+      "text": "// Flags live behind a pointer; libc falls back to `clone`."
+    },
+    {
+      "source_line": 304,
+      "text": "// Flags/modes live behind pointers; libc falls back to `openat` /"
+    },
+    {
+      "source_line": 305,
+      "text": "// `fchmodat`, which we can inspect."
+    },
+    {
+      "source_line": 341,
+      "text": "// Classic BPF opcodes. The filter is a tiny program over one register (the"
+    },
+    {
+      "source_line": 342,
+      "text": "// accumulator); each opcode ORs together an instruction class, an operand"
+    },
+    {
+      "source_line": 343,
+      "text": "// size and an addressing mode."
+    },
+    {
+      "source_line": 345,
+      "text": "/// `A = *(u32 *)(seccomp_data + k)`: load a 32-bit field of the syscall."
+    },
+    {
+      "source_line": 347,
+      "text": "/// `if A == k` jump `jt` instructions forward, else `jf`."
+    },
+    {
+      "source_line": 349,
+      "text": "/// `if A >= k` (unsigned) jump `jt`, else `jf`."
+    },
+    {
+      "source_line": 351,
+      "text": "/// `if A & k != 0` jump `jt`, else `jf`."
+    },
+    {
+      "source_line": 353,
+      "text": "/// `A &= k`."
+    },
+    {
+      "source_line": 355,
+      "text": "/// Stop and return `k`: the seccomp verdict (allow, errno, notify, kill)."
+    },
+    {
+      "source_line": 358,
+      "text": "// Field offsets in `struct seccomp_data` (the program's input)."
+    },
+    {
+      "source_line": 362,
+      "text": "/// Offset of the low 32 bits of argument `index` in `seccomp_data` (both"
+    },
+    {
+      "source_line": 363,
+      "text": "/// supported architectures are little-endian)."
+    },
+    {
+      "source_line": 378,
+      "text": "// Comparisons, then `otherwise` (reached by falling through"
+    },
+    {
+      "source_line": 379,
+      "text": "// them all), then `matched`. Both end in a return."
+    },
+    {
+      "source_line": 387,
+      "text": "// Jump over the remaining comparisons and `otherwise`."
+    },
+    {
+      "source_line": 443,
+      "text": "// Every compiled action ends in a return, so the accumulator (the"
+    },
+    {
+      "source_line": 444,
+      "text": "// syscall number) is intact on the fall-through path."
+    },
+    {
+      "source_line": 453,
+      "text": "/// Install `filter` on the calling thread and return the listener fd. Called"
+    },
+    {
+      "source_line": 454,
+      "text": "/// after `fork`, before `exec`."
+    },
+    {
+      "source_line": 460,
+      "text": "// SAFETY: plain prctl."
+    },
+    {
+      "source_line": 463,
+      "text": "// SAFETY: `program` points at `filter`, which outlives the call."
+    },
+    {
+      "source_line": 473,
+      "text": "// WAIT_KILLABLE_RECV (5.19): once the supervisor has picked up a"
+    },
+    {
+      "source_line": 474,
+      "text": "// notification, only a fatal signal can interrupt it. Otherwise a signal"
+    },
+    {
+      "source_line": 475,
+      "text": "// (e.g. Go's SIGURG preemption) arriving while we perform a mkdir or"
+    },
+    {
+      "source_line": 476,
+      "text": "// rename, or while a prompt is open, makes the target retry it."
+    },
+    {
+      "source_line": 485,
+      "text": "// SAFETY: a freshly returned descriptor that nothing else owns."
+    }
+  ],
+  "ownership_adaptations": [
+    {
+      "rust_type": "Action with static borrowed children and slices",
+      "v_type": "Owning immutable Action tree, borrowed by compile_action",
+      "policy": "Each tree owns its child/value arrays. Compilation borrows the complete tree; FilterProgram owns emitted instructions."
+    },
+    {
+      "rust_type": "OwnedFd",
+      "v_type": "Listener implements Drop",
+      "policy": "Exactly one listener owner closes the descriptor and explicitly releases its retained Installer Arc. into_raw_fd consumes that owner and transfers descriptor responsibility without closing it."
+    },
+    {
+      "rust_type": "unsafe libc syscall boundary",
+      "v_type": "unsafe new_installer(InstallApi)",
+      "policy": "The erased native implementation must own all captures. Safe policy compilation and borrowed installation use only an explicitly admitted backend; tests never install a kernel filter."
+    }
+  ]
+}

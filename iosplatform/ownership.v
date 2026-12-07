@@ -133,7 +133,7 @@ pub fn (platform &IosPlatform) deliver(kind CallbackKind, event CallbackEvent) b
 		callbacks << state.data.slots[index].values.pop()
 	}
 	mut callback := callbacks.pop()
-	result := callback.invoke(&callback.capture, platform, event)
+	result := callback.dispatch.call(&callback.capture, platform, event)
 	lock state.data {
 		index := int(kind)
 		if state.data.slots[index].generation == generation {

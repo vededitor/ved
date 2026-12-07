@@ -1,0 +1,9 @@
+module main
+import iosplatform
+struct Borrowed {text &string}
+fn (value &Borrowed) identity() u64 {return u64(value.text.len)}
+fn rejected() iosplatform.Resource {
+ text:='owned'.to_owned()
+ return iosplatform.resource(Borrowed{text:&text}) // expected: unsafe
+}
+fn main() {}

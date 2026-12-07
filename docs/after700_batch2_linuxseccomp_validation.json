@@ -1,0 +1,134 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 e34fe25",
+    "launcher_version": "V 0.5.3 e34fe25",
+    "revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+    "upstream_modified": false,
+    "entrypoint": "v3_ownership",
+    "ownership_entrypoint": "v3_ownership",
+    "embedded_revision": "e34fe25",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "c680d20c86b198b3fc2129b5fe3d94d3a1423c217e363db09878e853928deffe",
+    "ownership_executable_sha256": "c680d20c86b198b3fc2129b5fe3d94d3a1423c217e363db09878e853928deffe"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after700_batch2.py": "da4a5f42be821899814252c7f94d22df9bf1ca78c29ab7e5dd4c433426f6e80f",
+    "scripts/audit_after700_batch2.py": "c20be892b914f6d217ebba5885251ed527b0c1fbb5f0e87f79a4efa922c1c9ff",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/linuxseccomp_translation.json": "524115b91c87d6b94824c1176328805a1e85972ea1a2b7282fba74257ebf684d"
+  },
+  "source_audit": {
+    "rank": 721,
+    "module": "linuxseccomp",
+    "source_path": "crates/sandbox_linux/src/seccomp.rs",
+    "source_blob": "0abc6564fb932d6d749eb7971fbfa7e7d7d7df7a",
+    "production_functions": 11,
+    "production_comment_tokens": 67,
+    "passed": true
+  },
+  "module": {
+    "rank": 721,
+    "module": "linuxseccomp",
+    "source_path": "crates/sandbox_linux/src/seccomp.rs",
+    "source_blob": "0abc6564fb932d6d749eb7971fbfa7e7d7d7df7a",
+    "production_functions": 11,
+    "production_comment_tokens": 67,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "linuxseccomp/behavior_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "linuxseccomp/ownership_fixtures/listener_move.v.txt",
+        "line": 12,
+        "diagnostic": "build/after700_batch2/linuxseccomp/linuxseccomp_listener_move.v:12:10: error: use of moved value: `listener`; move occurs because `listener` has type `linuxseccomp.Listener`, which does not implement `Copy`; value moved into function `linuxseccomp.into_raw_fd`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "linuxseccomp/ownership_fixtures/program_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/after700_batch2/linuxseccomp/linuxseccomp_program_move.v:6:10: error: use of moved value: `program`; move occurs because `program` has type `linuxseccomp.FilterProgram`, which does not implement `Copy`; value moved into function `linuxseccomp.into_instructions`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "linuxseccomp/ownership_fixtures/unsafe_backend.v.txt",
+        "line": 8,
+        "diagnostic": "build/after700_batch2/linuxseccomp/linuxseccomp_unsafe_backend.v:8:11: error: function `linuxseccomp.new_installer` must be called from an `unsafe` block",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "linuxseccomp/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 5
+  },
+  "fingerprints": {
+    "linuxseccomp/behavior_test.v": "7d8a2eab6a29c56d576f32237985a3e8ff3ee38cd7332cb9bb806af9ee25993a",
+    "linuxseccomp/filter.v": "221b2902a67bb604d1ccd730665a57a8b55536108637955625f4883a1bcaabe4",
+    "linuxseccomp/install.v": "196be3eb2e8aceba28a9602adf923485f2c1a767d6e86dc9f8e7429e0cf1d57c",
+    "linuxseccomp/ownership_fixtures/listener_move.v.txt": "5b843003d0aa6043638c24c8d5ce53f984bb62f0d99ab9f5af7f155a46dd9565",
+    "linuxseccomp/ownership_fixtures/positive.v.txt": "34ead95a305a18394b3a1a19fe57419dbde0d243dbc3a04ed98238cac94e75e9",
+    "linuxseccomp/ownership_fixtures/program_move.v.txt": "d604417a39c9946bd92b79c1b1834988cd4b4e4d877f448710a947cbe7343678",
+    "linuxseccomp/ownership_fixtures/unsafe_backend.v.txt": "21716fb27748920bcb23b760d319cec2861719e786077fc6b4d09938dcdc3944",
+    "linuxseccomp/source_comments.v": "a8c74fa98b86fc64c637b93360342b79a88a89bdbcff85eceb2bdc93a0cc86e1",
+    "linuxseccomp/syscalls.v": "b117b492d0c1fb7b153dbf5cd10d61009890f1fac0d638283c46804c172168bc"
+  }
+}

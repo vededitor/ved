@@ -1,0 +1,14 @@
+module main
+import linuxseccomp
+struct Host {}
+fn (_ Host) no_new_privs() linuxseccomp.NativeResult { return linuxseccomp.NativeResult{} }
+fn (_ Host) install_filter(_ &[]linuxseccomp.Instruction, _ u16, _ u64) linuxseccomp.NativeResult { return linuxseccomp.NativeResult{value:42} }
+fn (_ Host) close_descriptor(_ int) {}
+fn main() {
+	program := linuxseccomp.build_filter(.x86_64)
+	backend := unsafe { linuxseccomp.new_installer(Host{}) }
+	listener := linuxseccomp.install(&program, backend) or { panic(err) }
+	fd := linuxseccomp.into_raw_fd(listener)
+	println(listener.raw_fd()) // expected: use of moved value
+	println(fd)
+}

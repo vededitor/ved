@@ -2,7 +2,7 @@ module main
 import iosplatform
 fn release(_ u64) {}
 fn main() {
- mut owner:=iosplatform.native_resource(17,release)
+ mut owner:=iosplatform.native_resource(17,unsafe {iosplatform.static_release(release)})
  assert owner.payload().identity()==17
  mut clone:=owner.clone()
  mut weak:=owner.downgrade()

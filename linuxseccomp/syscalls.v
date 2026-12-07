@@ -1,0 +1,172 @@
+module linuxseccomp
+
+// Linux UAPI syscall numbers for the two architectures in the Rust source.
+pub struct Syscalls implements Copy {
+pub:
+	access             i64
+	bind               i64
+	chmod              i64
+	clone              i64
+	connect            i64
+	creat              i64
+	faccessat          i64
+	fchmodat           i64
+	io_uring_enter     i64
+	io_uring_register  i64
+	io_uring_setup     i64
+	ioprio_set         i64
+	kcmp               i64
+	kill               i64
+	link               i64
+	linkat             i64
+	migrate_pages      i64
+	mkdir              i64
+	mkdirat            i64
+	move_pages         i64
+	open               i64
+	openat             i64
+	perf_event_open    i64
+	prlimit64          i64
+	process_vm_readv   i64
+	process_vm_writev  i64
+	ptrace             i64
+	rename             i64
+	renameat           i64
+	renameat2          i64
+	rmdir              i64
+	rt_sigqueueinfo    i64
+	rt_tgsigqueueinfo  i64
+	sched_setaffinity  i64
+	sched_setattr      i64
+	sched_setparam     i64
+	sched_setscheduler i64
+	seccomp            i64
+	setns              i64
+	setpriority        i64
+	socket             i64
+	socketpair         i64
+	symlink            i64
+	symlinkat          i64
+	tgkill             i64
+	tkill              i64
+	truncate           i64
+	unlink             i64
+	unlinkat           i64
+	unshare            i64
+	utimensat          i64
+}
+
+pub fn syscalls(architecture Architecture) Syscalls {
+	return match architecture {
+		.x86_64 {
+			Syscalls{
+				access:             21
+				bind:               49
+				chmod:              90
+				clone:              56
+				connect:            42
+				creat:              85
+				faccessat:          269
+				fchmodat:           268
+				io_uring_enter:     426
+				io_uring_register:  427
+				io_uring_setup:     425
+				ioprio_set:         251
+				kcmp:               312
+				kill:               62
+				link:               86
+				linkat:             265
+				migrate_pages:      256
+				mkdir:              83
+				mkdirat:            258
+				move_pages:         279
+				open:               2
+				openat:             257
+				perf_event_open:    298
+				prlimit64:          302
+				process_vm_readv:   310
+				process_vm_writev:  311
+				ptrace:             101
+				rename:             82
+				renameat:           264
+				renameat2:          316
+				rmdir:              84
+				rt_sigqueueinfo:    129
+				rt_tgsigqueueinfo:  297
+				sched_setaffinity:  203
+				sched_setattr:      314
+				sched_setparam:     142
+				sched_setscheduler: 144
+				seccomp:            317
+				setns:              308
+				setpriority:        141
+				socket:             41
+				socketpair:         53
+				symlink:            88
+				symlinkat:          266
+				tgkill:             234
+				tkill:              200
+				truncate:           76
+				unlink:             87
+				unlinkat:           263
+				unshare:            272
+				utimensat:          280
+			}
+		}
+		.aarch64 {
+			Syscalls{
+				access:             -1
+				bind:               200
+				chmod:              -1
+				clone:              220
+				connect:            203
+				creat:              -1
+				faccessat:          48
+				fchmodat:           53
+				io_uring_enter:     426
+				io_uring_register:  427
+				io_uring_setup:     425
+				ioprio_set:         30
+				kcmp:               272
+				kill:               129
+				link:               -1
+				linkat:             37
+				migrate_pages:      238
+				mkdir:              -1
+				mkdirat:            34
+				move_pages:         239
+				open:               -1
+				openat:             56
+				perf_event_open:    241
+				prlimit64:          261
+				process_vm_readv:   270
+				process_vm_writev:  271
+				ptrace:             117
+				rename:             -1
+				renameat:           -1
+				renameat2:          276
+				rmdir:              -1
+				rt_sigqueueinfo:    138
+				rt_tgsigqueueinfo:  240
+				sched_setaffinity:  122
+				sched_setattr:      274
+				sched_setparam:     118
+				sched_setscheduler: 119
+				seccomp:            277
+				setns:              268
+				setpriority:        140
+				socket:             198
+				socketpair:         199
+				symlink:            -1
+				symlinkat:          36
+				tgkill:             131
+				tkill:              130
+				truncate:           45
+				unlink:             -1
+				unlinkat:           35
+				unshare:            97
+				utimensat:          88
+			}
+		}
+	}
+}

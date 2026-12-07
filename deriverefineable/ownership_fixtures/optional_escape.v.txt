@@ -1,0 +1,8 @@
+module main
+import deriverefineable
+import sync.arc
+fn escaped() &arc.Arc[string] {
+ owner:=deriverefineable.some(arc.new('shared'.clone()))
+ return owner.get() or {panic('missing')} // expected: cannot return a reference to local storage
+}
+fn main() {println(*escaped().get())}

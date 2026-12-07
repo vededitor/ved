@@ -2,7 +2,7 @@ module main
 import iosplatform
 fn release(_ u64) {}
 fn rejected() &iosplatform.Payload {
- owner:=iosplatform.native_resource(1,release)
+ owner:=iosplatform.native_resource(1,unsafe {iosplatform.static_release(release)})
  return owner.payload() // expected: cannot return a reference to local storage
 }
 fn main() {_=rejected()}

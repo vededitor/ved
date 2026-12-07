@@ -14,6 +14,19 @@ representation. `Resource` can retain a concrete native owner or an owned callba
 environment, and its final release runs the payload's `Drop` implementation.
 Borrowed `payload()` access has a named lifetime tied to its owner.
 
+Custom `resource(Payload)` construction is an explicit unsafe boundary: the
+concrete payload must own everything it retains and must not contain borrowed
+local references. The current V compiler loses lifetime provenance when a value
+is erased into an interface; the accepted compile-only probe is preserved in
+`iosplatform/compiler_limitations/interface_lifetime.v.txt` and is never run.
+The safe API therefore does not claim that arbitrary erased payloads are checked.
+`native_resource` accepts a private static-release wrapper. `static_release`,
+`callback_dispatch`, and `native_api` are explicit unsafe construction points
+whose raw function arguments must be named or noncapturing. Native API function
+fields and dispatch pointers are private, so safe callers cannot inject a hidden
+borrowed closure environment. Captured state moves separately as an owned
+`Resource`; all subsequent source-local logic remains safe V.
+
 Display observers only enqueue notifications. An owned foreground `DisplayTask`
 drains that queue after the native callback returns, upgrading a weak platform
 reference for each event. Dropping the platform unregisters all three native
@@ -58,8 +71,8 @@ credential operations and cancellation, ready-task errors, and unsupported hooks
 Native release counters verify final destruction rather than only successful
 compilation. Imported positive ownership controls exercise borrowed payloads,
 shared-handle retention, weak expiration, and task completion. Negative controls
-reject callback reuse after registration and a payload reference escaping its
-local owner.
+reject callback reuse after registration, a payload reference escaping its
+local owner, and custom payload construction without an explicit unsafe block.
 
 The gate uses the unmodified upstream V 0.5.3 compiler, revision
 `e34fe25f53d38cdd1174b562bc70da33b4e2824b`, through `v3_ownership`, with

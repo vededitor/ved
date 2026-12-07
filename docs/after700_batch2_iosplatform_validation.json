@@ -48,7 +48,7 @@
     "scripts/audit_after700_batch2.py": "c20be892b914f6d217ebba5885251ed527b0c1fbb5f0e87f79a4efa922c1c9ff",
     "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
     "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
-    "docs/iosplatform_translation.json": "490c47a4bd93f126bcce676594701986b5dd7f7ca986109a94ac48956861d933"
+    "docs/iosplatform_translation.json": "9ae5a794fa23844c5690f12884ae4413b476e038864183e94609241edf22a7a9"
   },
   "source_audit": {
     "rank": 711,
@@ -89,6 +89,12 @@
         "line": 6,
         "diagnostic": "build/after700_batch2/iosplatform/iosplatform_payload_escape.v:6:9: error: cannot return a reference to local storage `owner`",
         "passed": true
+      },
+      {
+        "fixture": "iosplatform/ownership_fixtures/payload_requires_unsafe.v.txt",
+        "line": 7,
+        "diagnostic": "build/after700_batch2/iosplatform/iosplatform_payload_requires_unsafe.v:7:9: error: function `iosplatform.resource` must be called from an `unsafe` block",
+        "passed": true
       }
     ],
     "local_dependency_fingerprints": {},
@@ -115,12 +121,14 @@
     "behavior_groups": 8
   },
   "fingerprints": {
-    "iosplatform/behavior_test.v": "2c4d70ca31dec29a50cb3f69bec571e74f43fb25f1ddb70fb2f888a212c9e11f",
-    "iosplatform/native.v": "5640bb833d7a6f1384d40dec9fc491d058f2011f8a5af06f6facd14e2b69b4ae",
-    "iosplatform/ownership.v": "96c5839c44b99ddd33533562bd9273df94e333792923a4f8dbada516d68a9328",
-    "iosplatform/ownership_fixtures/callback_move.v.txt": "76eed1d51b098e5e59a42cf2edd2c8bbc56e092a5d1eac0b018b59f28bd29bc2",
-    "iosplatform/ownership_fixtures/payload_escape.v.txt": "48721408d0c71a3e5cdb11c9647dc3615fb6db66d5af64aaf79152e900be5174",
-    "iosplatform/ownership_fixtures/positive.v.txt": "495cca2d762eb7d256b5da98e83a53965796060ce29fa862fe1257889aa62d4f",
+    "iosplatform/behavior_test.v": "867e9176fc897abb198c826961b8f9a3e963152829f0abaecac9f1b61c40d31c",
+    "iosplatform/compiler_limitations/interface_lifetime.v.txt": "671ce2a4ad6f731e9b08eeef41ac992bef4bab7879c93dd0e5a4abd99bd4132d",
+    "iosplatform/native.v": "d48d65ab3b60ce051fac01b8c445176b3206e20b5ffd140a185d2ee6826ce74c",
+    "iosplatform/ownership.v": "6e40026775d3914f82b5ba9ff2247b91e32a0a9bbebd3c0cc20bd9d2e34f0f99",
+    "iosplatform/ownership_fixtures/callback_move.v.txt": "415b04200af2bf8b30e3eb74d999b1cf2348c0518ec3aca9bb3003d307826b06",
+    "iosplatform/ownership_fixtures/payload_escape.v.txt": "caa3727989eb202e44471cf09f0cb3a40a2d2996e6d2bf76bd8732bc300ec1fd",
+    "iosplatform/ownership_fixtures/payload_requires_unsafe.v.txt": "03f37d4d3d0d98cd8a37e0407b4f20e74eb39e06a205d41d8e679cc87b4c65a4",
+    "iosplatform/ownership_fixtures/positive.v.txt": "9aef5d3ddf3e42bc86cabf9ec925e758c918a29143b58fad02f873051c1cf5e5",
     "iosplatform/platform.v": "4974a273c027422eebfcbee2323048949d88adbd751cd05f081325cb1add9050",
     "iosplatform/source_comments.v": "ad4826a53b32e48c38bd70c14de785f3b7e460fc94a35a9de6382e4218c8afdb",
     "iosplatform/tasks.v": "4a86b0af0639e6c551e48c3e4a4a3e348bad3225e6439f51ce6179a0c4c2e134"

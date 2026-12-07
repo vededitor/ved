@@ -1,0 +1,43 @@
+
+fn main() {
+ empty:=config_refinement_default()
+ assert empty.is_empty() && !empty.is_some()
+ assert empty.str()=='ConfigRefinement { .. }'
+ assert empty.to_json()=='{}'
+ patch:=ConfigRefinement{title:deriverefineable.some('new'.clone()),child:ChildRefinement{count:deriverefineable.some(9)},note:deriverefineable.some('note'.clone()),nested:deriverefineable.some(deriverefineable.absent[string]())}
+ assert patch.is_some() && !patch.is_empty()
+ assert patch.str().contains('title: Some(new)') && patch.str().contains('..')
+ assert patch.to_json()=='{"title":"new","child":{"count":9},"note":"note","nested":null}'
+ mut value:=Config{title:'old'.clone(),enabled:true,child:Child{count:1},note:deriverefineable.some('old note'.clone())}
+ value.refine(&patch)
+ assert value.title=='new' && value.enabled && value.child.count==9
+ assert *(value.note.get() or {panic('note missing')})=='note'
+ assert value.is_superset_of(&patch)
+ assert value.subtract(&patch).enabled.is_some()
+ assert value.subtract(&patch).title.is_none()
+ assert value.subtract(&patch).child.is_empty()
+ different:=ConfigRefinement{title:deriverefineable.some('different'.clone())}
+ assert !value.is_superset_of(&different)
+ changed:=value.subtract(&different)
+ assert *(changed.title.get() or {panic('title missing')})=='new'
+ assert changed.note.is_some() && changed.child.is_some()
+ mut combined:=config_refinement_default()
+ combined.refine(&patch)
+ assert combined.is_superset_of(&patch)
+ assert combined.subtract(&patch).is_empty()
+ assert !combined.is_superset_of(&different)
+ kept:=combined.subtract(&different)
+ assert kept.title.is_some() && kept.child.is_some()
+ owned:=Config{title:'move base'.clone(),child:Child{count:2}}.refined(patch.clone())
+ assert owned.title=='new' && owned.child.count==9
+ owned_patch:=config_refinement_default().refined(patch.clone())
+ assert owned_patch.is_superset_of(&patch)
+ from:=config_from_refinement(patch.clone())
+ assert from.title=='new' && !from.enabled && from.child.count==9
+ assert from.nested.is_some()
+ missing:=config_from_refinement(config_refinement_default())
+ assert missing.title=='' && !missing.enabled && missing.child.count==0 && missing.note.is_none()
+ all:=ConfigRefinement{title:deriverefineable.some('x'.clone()),enabled:deriverefineable.some(false),child:ChildRefinement{count:deriverefineable.some(0)},note:deriverefineable.some(''.clone()),nested:deriverefineable.some(deriverefineable.absent[string]())}
+ assert !all.str().contains('..')
+ assert all.is_some()
+}
