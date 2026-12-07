@@ -448,6 +448,14 @@ xdotool key --clearmodifiers ctrl+a ctrl+c
 wait_for_clipboard $'second\nalpha beta\nsecond'
 xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
 wait_for_clipboard $'alpha beta\nsecond'
+xdotool key --clearmodifiers ctrl+Home
+xdotool type --clearmodifiers --delay 15 'zulu'
+xdotool key --clearmodifiers Return ctrl+Home ctrl+i ctrl+i ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Sort Lines'
+xdotool key --clearmodifiers Return ctrl+a ctrl+c
+wait_for_clipboard $'alpha beta\nzulu\nsecond'
+xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
+wait_for_clipboard $'zulu\nalpha beta\nsecond'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

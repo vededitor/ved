@@ -693,6 +693,45 @@ fn test_paste_above_line_preserves_selection_and_line_endings() {
 	assert document.revision() == revision
 }
 
+fn test_sort_lines_preserves_the_selected_block_and_crlf() {
+	original := 'head\r\nβeta\r\nzulu\r\n\r\nAlpha\r\nAlpha\r\ntail\r\n'
+	mut document := new_document(original.clone()) or { panic(err) }
+	anchor := document.line_start(6)
+	cursor := document.offset_at(1, 1)
+	document.select_range(anchor, cursor)
+	document.sort_lines() or { panic(err) }
+	sorted := 'head\r\n\r\nAlpha\r\nAlpha\r\nzulu\r\nβeta\r\ntail\r\n'
+	assert document.buffer.snapshot_value.text_with_line_endings() == sorted
+	assert document.selected_text() == '\nAlpha\nAlpha\nzulu\nβeta\n'
+	assert document.anchor == anchor && document.cursor == document.line_start(1)
+
+	revision := document.revision()
+	document.sort_lines() or { panic(err) }
+	assert document.revision() == revision
+	assert document.undo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == original
+	assert document.anchor == anchor && document.cursor == cursor
+	assert document.redo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == sorted
+	assert document.anchor == anchor && document.cursor == document.line_start(1)
+}
+
+fn test_sort_whole_file_clamps_the_caret_without_adding_a_final_newline() {
+	mut document := new_document('zebra\nβeta\nA') or { panic(err) }
+	document.set_cursor(document.offset_at(0, 4), false)
+	document.sort_lines() or { panic(err) }
+	assert document.text() == 'A\nzebra\nβeta'
+	assert document.position(document.cursor) == Position{ row: 0, column: 1 }
+	assert !document.has_selection()
+	assert document.undo() && document.text() == 'zebra\nβeta\nA'
+	assert document.position(document.cursor) == Position{ row: 0, column: 4 }
+
+	mut terminated := new_document('zebra\nA\n') or { panic(err) }
+	terminated.set_cursor(terminated.len(), false)
+	terminated.sort_lines() or { panic(err) }
+	assert terminated.text() == 'A\nzebra\n' && terminated.cursor == terminated.len()
+}
+
 fn test_indentation_level_follows_existing_prefixes() {
 	mut document := new_document('head\n  child\n \t  mixed\nlast') or { panic(err) }
 	document.select_range(0, document.line_start(2))

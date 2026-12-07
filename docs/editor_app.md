@@ -76,6 +76,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Duplicate lines above or below | Alt+Shift+Up / Alt+Shift+Down |
 | Delete the current line or selected lines | Ctrl+Shift+K |
 | Join the current line with the next line, or join selected lines | Ctrl+J |
+| Sort lines | **Sort Lines** in the Command Palette |
 | Toggle line comments | Ctrl+/ |
 | Mouse selection | Click, drag, Shift+click, double-click for a word, or triple-click for a line |
 | Select whole lines | Ctrl+I, or click or drag in the line-number gutter |
@@ -224,6 +225,12 @@ Ctrl+J joins selected lines or joins the current line with the next one. It
 removes leading indentation from the joined lines and inserts a space where
 needed. A final newline stays at the end of the file. Undo restores the previous
 text and selection in one step for either command.
+
+Run **Sort Lines** from the Command Palette for a case-sensitive sort of the
+selected lines. With an empty selection, it sorts the whole file and keeps the
+caret on the same row and as close to its original column as possible. The
+command keeps duplicate and blank lines and preserves the file's line-ending
+style and final newline. Undo restores the previous order and selection.
 
 Ctrl+/ toggles line comments for the current line or the selected lines. If
 every applicable line is commented, it removes the markers. Otherwise, it
@@ -663,6 +670,12 @@ Document tests covered CRLF, selection preservation, and undo and redo. The
 macOS suite, ownership checks, and ASan/UBSan checks passed with unmodified
 upstream **V 0.5.3 8c92520** at source revision
 `8c92520b618a98f9d74f7020c78bace327242fa6`.
+
+Sort Lines passed the live Linux arm64 X11 Command Palette and undo checks.
+Document tests covered CRLF, blank and duplicate lines, selection direction,
+and caret placement. The macOS suite, ownership checks, and ASan/UBSan checks
+passed with unmodified upstream **V 0.5.3 869afaf** at source revision
+`869afafe360233e684a780cf8e688e4db5c2c686`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

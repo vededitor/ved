@@ -28,7 +28,14 @@ fn check_line_edit_keys() ! {
 	assert editor.document().text() == 'first café\nlast' && editor.document().cursor == 'first'.len
 	send(mut editor, `z`, platform.mod_control, ''.to_owned())
 	assert editor.document().text() == 'first\ncafé\nlast'
-	println('editor integration: move, duplicate, join, and delete line shortcuts, caret tracking, and undo passed')
+
+	send(mut editor, platform.key_home, platform.mod_control, '')
+	open_command_palette(mut editor, 'sort lines')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'café\nfirst\nlast'
+	send(mut editor, `z`, platform.mod_control, '')
+	assert editor.document().text() == 'first\ncafé\nlast'
+	println('editor integration: move, duplicate, join, delete, and sort line operations, caret tracking, and undo passed')
 }
 
 fn check_select_line() ! {

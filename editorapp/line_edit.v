@@ -110,6 +110,57 @@ fn (d &Document) last_content_row() int {
 	return if row > 0 && d.line_start(row) == d.len() { row - 1 } else { row }
 }
 
+pub fn (mut d Document) sort_lines() ! {
+	if d.read_only { return error('The document is read-only.') }
+	rows := if d.has_selection() { d.selected_rows() } else { LineRows{ last: d.last_content_row() } }
+	if rows.first >= rows.last { return }
+	start := d.line_start(rows.first)
+	end := d.line_end(rows.last)
+	original := d.text_range(start, end)
+	defer { drop_owned(original) }
+	mut lines := original.split('\n')
+	defer { drop_owned(lines) }
+	lines.sort()
+	sorted := lines.join('\n')
+	if sorted == original {
+		drop_owned(sorted)
+		return
+	}
+	selection := d.selection_after_sort(rows, &lines)
+	d.apply_separate_edits([tb.TextEdit{
+		range: tb.Range[int]{ start: start, end: end }
+		text: sorted
+	}], selection)
+}
+
+fn (d &Document) selection_after_sort(rows LineRows, lines &[]string) SelectionState {
+	start := d.line_start(rows.first)
+	if d.has_selection() {
+		end := d.line_start(rows.last + 1)
+		return if d.cursor < d.anchor {
+			SelectionState{ anchor: end, cursor: start }
+		} else {
+			SelectionState{ anchor: start, cursor: end }
+		}
+	}
+	position := d.position(d.cursor)
+	if position.row > rows.last { return SelectionState{ anchor: d.anchor, cursor: d.cursor } }
+	row := position.row - rows.first
+	mut cursor := start
+	for previous in 0 .. row {
+		cursor += lines[previous].len + 1
+	}
+	line := lines[row].clone()
+	defer { drop_owned(line) }
+	mut column := 0
+	for _ in 0 .. position.column {
+		if column >= line.len { break }
+		column = next_scalar(&line, column)
+	}
+	cursor += column
+	return SelectionState{ anchor: cursor, cursor: cursor }
+}
+
 pub fn (mut d Document) duplicate_lines(down bool) ! {
 	if d.read_only { return error('The document is read-only.') }
 	rows := d.selected_rows()

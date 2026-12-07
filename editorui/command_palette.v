@@ -53,6 +53,7 @@ const command_specs = [
 	CommandSpec{ .toggle_comment, 'Toggle Line Comment', 'Ctrl+/' },
 	CommandSpec{ .delete_lines, 'Delete Line', 'Ctrl+Shift+K' },
 	CommandSpec{ .join_lines, 'Join Lines', 'Ctrl+J' },
+	CommandSpec{ .sort_lines, 'Sort Lines', '' },
 	CommandSpec{ .jump_to_bracket, 'Jump to Matching Bracket', 'Ctrl+Shift+\\' },
 	CommandSpec{ .move_lines_up, 'Move Lines Up', 'Alt+Up' },
 	CommandSpec{ .move_lines_down, 'Move Lines Down', 'Alt+Down' },
