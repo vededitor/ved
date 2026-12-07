@@ -26,6 +26,26 @@ int zp_test_post_key(const char *characters, unsigned int virtual_key, int flags
     }
 }
 
+int zp_test_post_click(double x, double y, int count, int pressed) {
+    @autoreleasepool {
+        NSWindow *window = NSApp.windows.firstObject;
+        if (!window) return 0;
+        NSView *view = window.contentView;
+        NSPoint location = [view convertPoint:NSMakePoint(x, NSHeight(view.bounds) - y) toView:nil];
+        NSEvent *event = [NSEvent mouseEventWithType:pressed ? NSEventTypeLeftMouseDown : NSEventTypeLeftMouseUp
+                         location:location
+                         modifierFlags:0
+                         timestamp:NSProcessInfo.processInfo.systemUptime
+                         windowNumber:window.windowNumber
+                         context:nil
+                         eventNumber:0
+                         clickCount:count
+                         pressure:pressed ? 1 : 0];
+        [NSApp postEvent:event atStart:NO];
+        return 1;
+    }
+}
+
 int zp_test_request_close(void) {
     @autoreleasepool {
         NSWindow *window = NSApp.windows.firstObject;

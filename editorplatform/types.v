@@ -52,18 +52,19 @@ pub enum EventKind {
 // Events own committed text; they never borrow a reused native input buffer.
 pub struct Event implements IClone {
 pub:
-	kind      EventKind
-	text      string
-	key       u64
-	modifiers u32
-	x         f64
-	y         f64
-	width     int
-	height    int
-	button    int
-	wheel_x   f64
-	wheel_y   f64
-	focused   bool
+	kind        EventKind
+	text        string
+	key         u64
+	modifiers   u32
+	x           f64
+	y           f64
+	width       int
+	height      int
+	button      int
+	click_count int
+	wheel_x     f64
+	wheel_y     f64
+	focused     bool
 	// True only when a clipboard read completed or failed. IME errors leave
 	// outstanding clipboard reads alone.
 	clipboard_reply bool

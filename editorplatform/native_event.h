@@ -17,7 +17,7 @@ typedef struct zp_event {
     uint64_t key;
     unsigned int modifiers;
     double x, y;
-    int width, height, button;
+    int width, height, button, click_count;
     double dx, dy;
     int focused, clipboard_reply;
     char *text;

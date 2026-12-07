@@ -53,6 +53,8 @@ typedef struct zp_host {
  Display *display; Window window; void *im,*ic;
  void *surface,*cr,*layout,*font;
  int width,height,headless,clip_depth;
+ int click_count,click_x,click_y;
+ uint32_t click_time;
  char error[512];
  Atom wm_delete,wm_protocols,clipboard,utf8,targets,incr,property,net_name;
  char *clipboard_text; size_t clipboard_len;
@@ -604,6 +606,28 @@ static int zp_key_event(zp_host*h,XKeyEvent*key,zp_event*out) {
  if(buffer!=local)free(buffer);
  return 1;
 }
+static int zp_near_click(const zp_host *h, int x, int y) {
+ return abs(x - h->click_x) <= 5 && abs(y - h->click_y) <= 5;
+}
+
+static int zp_click_count(zp_host *h, const XButtonEvent *event) {
+ if (event->button != 1) {
+  h->click_count = 0;
+  return 1;
+ }
+ // X11 delivers individual presses with a wrapping millisecond timestamp.
+ uint32_t time = (uint32_t)event->time;
+ if (h->click_count > 0 && time - h->click_time <= 400 && zp_near_click(h,event->x,event->y)) {
+  if (h->click_count < 3) h->click_count++;
+ } else {
+  h->click_count = 1;
+ }
+ h->click_x = event->x;
+ h->click_y = event->y;
+ h->click_time = time;
+ return h->click_count;
+}
+
 static int zp_poll(void*ptr,int wait_ms,zp_event*out) {
  zp_host*h=(zp_host*)ptr;memset(out,0,sizeof(*out));
  if(!h){zp_fail(NULL,"native window has been released");return -1;}
@@ -630,11 +654,14 @@ static int zp_poll(void*ptr,int wait_ms,zp_event*out) {
    case 2:if(zp_key_event(h,&event.xkey,out)<0)return zp_input_error(h,out,0);return 1;
    case 4:
     out->x=event.xbutton.x;out->y=event.xbutton.y;out->modifiers=event.xbutton.state;out->button=(int)event.xbutton.button;
+    out->click_count=zp_click_count(h,&event.xbutton);
     if(out->button>=4 && out->button<=7){out->kind=8;out->dy=out->button==4?-1:out->button==5?1:0;out->dx=out->button==6?-1:out->button==7?1:0;}else out->kind=5;return 1;
    case 5:if(event.xbutton.button>=4 && event.xbutton.button<=7)continue;out->kind=6;out->x=event.xbutton.x;out->y=event.xbutton.y;out->modifiers=event.xbutton.state;out->button=(int)event.xbutton.button;return 1;
-   case 6:out->kind=7;out->x=event.xmotion.x;out->y=event.xmotion.y;out->modifiers=event.xmotion.state;return 1;
+   case 6:
+    if(h->click_count && !zp_near_click(h,event.xmotion.x,event.xmotion.y))h->click_count=0;
+    out->kind=7;out->x=event.xmotion.x;out->y=event.xmotion.y;out->modifiers=event.xmotion.state;return 1;
    case 9:if(h->ic)h->XSetICFocus(h->ic);out->kind=3;out->focused=1;return 1;
-   case 10:if(h->ic)h->XUnsetICFocus(h->ic);out->kind=3;out->focused=0;return 1;
+   case 10:if(h->ic)h->XUnsetICFocus(h->ic);h->click_count=0;out->kind=3;out->focused=0;return 1;
    case 12:if(event.xexpose.count==0){out->kind=10;return 1;}continue;
    case 17:if(event.xdestroywindow.window==h->window){h->window=0;out->kind=1;return 1;}continue;
    case 22:if(event.xconfigure.window==h->window && (event.xconfigure.width!=h->width || event.xconfigure.height!=h->height)){out->kind=2;out->width=event.xconfigure.width;out->height=event.xconfigure.height;return 1;}continue;

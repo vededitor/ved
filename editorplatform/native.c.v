@@ -11,6 +11,7 @@ $if linux || macos {
 		width           int
 		height          int
 		button          int
+		click_count     int
 		dx              f64
 		dy              f64
 		focused         int
@@ -93,7 +94,7 @@ $if linux || macos {
 		} else {
 			unsafe { native.text.vstring_with_len(int(native.text_len)).clone() }
 		}
-		return Event{ kind: unsafe { EventKind(native.kind) }, text: text, key: native.key, modifiers: native.modifiers, x: native.x, y: native.y, width: native.width, height: native.height, button: native.button, wheel_x: native.dx, wheel_y: native.dy, focused: native.focused != 0, clipboard_reply: native.clipboard_reply != 0 }
+		return Event{ kind: unsafe { EventKind(native.kind) }, text: text, key: native.key, modifiers: native.modifiers, x: native.x, y: native.y, width: native.width, height: native.height, button: native.button, click_count: native.click_count, wheel_x: native.dx, wheel_y: native.dy, focused: native.focused != 0, clipboard_reply: native.clipboard_reply != 0 }
 	}
 
 	pub fn (mut window Window) resize(width int, height int) ! {

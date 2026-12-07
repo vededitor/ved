@@ -232,6 +232,7 @@ static uint64_t key_code(NSEvent *event) {
 - (void)queuePointer:(NSEvent *)event kind:(int)kind {
     NSPoint point = [self convertPoint:event.locationInWindow fromView:nil];
     [self.host queue:(zp_event){.kind = kind, .button = (int)event.buttonNumber + 1,
+        .click_count = kind == ZP_MOUSE_DOWN ? (int)event.clickCount : 0,
         .modifiers = modifiers(event), .x = point.x, .y = NSHeight(self.bounds) - point.y} text:nil];
 }
 

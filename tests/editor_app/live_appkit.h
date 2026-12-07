@@ -3,6 +3,7 @@
 #define ZP_LIVE_APPKIT_H
 
 int zp_test_post_key(const char *characters, unsigned int virtual_key, int flags);
+int zp_test_post_click(double x, double y, int count, int pressed);
 int zp_test_request_close(void);
 
 #endif

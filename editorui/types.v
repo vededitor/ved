@@ -66,7 +66,7 @@ mut:
 	height            int
 	font_size         f64 = 16
 	line_height       f64 = 24
-	dragging          bool
+	mouse_selection   MouseSelection
 	focused           bool = true
 	caret_visible     bool = true
 	needs_redraw      bool = true
@@ -152,7 +152,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 		}
 		.focus {
 			editor.focused = event.focused
-			editor.dragging = false
+			editor.mouse_selection = MouseSelection{}
 			editor.changed()
 		}
 		.key_down { editor.key_down(event)! }
@@ -183,6 +183,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 		}
 		.mouse_down {
 			editor.cancel_paste()
+			if event.button == 1 { editor.mouse_selection = MouseSelection{} }
 			if editor.prompt == .file_picker && event.button == 1 {
 				editor.click_file_picker(event.x, event.y)
 				return
@@ -203,26 +204,15 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			}
 			if editor.prompt == .none && event.button == 1 && event.y >= 48 && event.y < editor.height - 28 {
 				editor.focus_document()
-				offset := editor.offset_at_pixel(event.x, event.y)!
-				editor.tabs[active].document.set_cursor(offset, event.modifiers & editorplatform.mod_shift != 0)
-				editor.dragging = true
-				editor.tabs[active].preferred_x = -1
-				editor.changed()
+				editor.begin_mouse_selection(event)!
 			}
 		}
 		.mouse_up {
-			if event.button == 1 { editor.dragging = false }
+			if event.button == 1 { editor.mouse_selection = MouseSelection{} }
 		}
 		.mouse_move {
-			if editor.dragging && editor.prompt == .none {
-				editor.cancel_paste()
-				if event.y < 48 { editor.tabs[active].scroll_row = imax(0, editor.tabs[active].scroll_row - 1) }
-				if event.y >= editor.height - 28 {
-					editor.tabs[active].scroll_row = imin(editor.tabs[active].document.line_count() - 1, editor.tabs[active].scroll_row + 1)
-				}
-				offset := editor.offset_at_pixel(event.x, event.y)!
-				editor.tabs[active].document.set_cursor(offset, true)
-				editor.changed()
+			if editor.mouse_selection.mode != .none && editor.prompt == .none {
+				editor.update_mouse_selection(event)!
 			}
 		}
 		.scroll {
@@ -263,14 +253,6 @@ fn (mut editor Editor) request_paste() {
 	editor.paste_waiting = true
 	editor.paste_valid = true
 	editor.paste_target = editor.prompt
-}
-
-fn (mut editor Editor) offset_at_pixel(x f64, y f64) !int {
-	active := editor.active_tab
-	row := imax(0, imin(editor.tabs[active].document.line_count() - 1, editor.tabs[active].scroll_row + int(fmax(0, y - 48) / editor.line_height)))
-	line := editor.tabs[active].document.line(row)
-	index := editor.window.hit_test(&line, editor.font_size, fmax(0, x - editor.project_width() - 64 + editor.tabs[active].scroll_x))!
-	return editor.tabs[active].document.line_start(row) + index
 }
 
 fn (mut editor Editor) ensure_visible() ! {

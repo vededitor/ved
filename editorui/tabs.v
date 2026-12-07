@@ -73,7 +73,7 @@ fn (mut editor Editor) activate_tab(index int) {
 
 fn (mut editor Editor) tab_changed() {
 	editor.cancel_paste()
-	editor.dragging = false
+	editor.mouse_selection = MouseSelection{}
 	editor.project.focused = false
 	editor.status = ''
 	editor.changed()

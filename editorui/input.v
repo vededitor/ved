@@ -9,6 +9,7 @@ import editorplatform
 fn lower_key(key u64) u64 { return if key >= 65 && key <= 90 { key + 32 } else { key } }
 
 fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
+	editor.mouse_selection = MouseSelection{}
 	shift := event.modifiers & editorplatform.mod_shift != 0
 	control := event.modifiers & (editorplatform.mod_control | editorplatform.mod_super) != 0
 	alt := event.modifiers & editorplatform.mod_alt != 0
@@ -181,7 +182,6 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		}
 		editorplatform.key_escape {
 			editor.status = ''
-			editor.dragging = false
 		}
 		u64(0xffc0) { editor.search(shift) }
 		else {
@@ -197,6 +197,7 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 
 pub fn (mut editor Editor) go_to_location(location editorapp.FileLocation) {
 	editor.cancel_paste()
+	editor.mouse_selection = MouseSelection{}
 	editor.focus_document()
 	active := editor.active_tab
 	count := editor.tabs[active].document.line_count()

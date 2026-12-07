@@ -66,7 +66,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Move the current line or selected lines | Alt+Up / Alt+Down |
 | Duplicate lines above or below | Alt+Shift+Up / Alt+Shift+Down |
 | Toggle line comments | Ctrl+/ |
-| Mouse selection | Click, drag, or Shift+click |
+| Mouse selection | Click, drag, Shift+click, double-click for a word, or triple-click for a line |
 | Scroll / font size | Wheel or horizontal wheel / Ctrl+plus or Ctrl+minus |
 | Quit | Ctrl+Q or the window close button |
 
@@ -86,7 +86,8 @@ Word shortcuts skip whitespace in the direction of travel, then stop after
 one run of letters, digits, and underscores or one run of punctuation and
 symbols. Line breaks form their own stops. Each word deletion is undoable.
 Vertical movement and mouse hit testing use the same shaped text geometry as
-drawing.
+drawing. Double-click and drag selects whole words, punctuation runs, or
+whitespace runs. Triple-click and drag selects whole lines and their line breaks.
 
 Use Ctrl+L to jump within the active document. Enter a line or a
 `line:column` pair. Lines and Unicode scalar columns start at 1. The editor
@@ -251,8 +252,9 @@ or window after moving it into the editor must fail at the marked source line
 with the intended moved-value diagnostic. No rejection fixture is executed.
 
 From a logged-in macOS desktop session, pass `--macos` to
-`scripts/test_editor_app.sh` to exercise window creation, native key delivery,
-opening and closing tabs, saving, undo, and the dirty-close prompt.
+`scripts/test_editor_app.sh` to exercise window creation, native keyboard and
+pointer delivery, opening and closing tabs, saving, undo, and the dirty-close
+prompt.
 
 For Linux OS-window and clipboard coverage, install `xvfb`, `xdotool`, and
 `xclip`, then run:
@@ -264,8 +266,8 @@ xvfb-run -a bash scripts/test_editor_app.sh --x11
 The live probe opens two native windows and checks small and incremental Unicode
 clipboard transfers, a transfer timeout, and successful clipboard recovery. The
 application smoke test drives a real window through project browsing, fuzzy
-file search, tab switching, editing, clipboard paste and copy, save, undo,
-resize, and close.
+file search, tab switching, editing, mouse selection, clipboard paste and copy,
+save, undo, resize, and close.
 `.github/workflows/editor.yml` runs this path on Linux using freshly built V.
 
 Use `--render` to generate a PNG headlessly.
@@ -289,6 +291,11 @@ Reload File passed document and application regressions, live AppKit and Linux
 arm64 X11 tests, ownership checks, and ASan/UBSan with unmodified upstream
 **V 0.5.3 ade6ea2** at source revision
 `ade6ea2fb79923e29159dd122288e87907e6ec5a`.
+
+Mouse word and line selection passed native macOS AppKit and Linux arm64 X11
+tests, ownership checks, and ASan/UBSan with unmodified upstream
+**V 0.5.3 be578f0** at source revision
+`be578f0f731ca9c31d6e743ff42e5821f3310590`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

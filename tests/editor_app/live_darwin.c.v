@@ -11,6 +11,7 @@ import time
 #include "@VMODROOT/tests/editor_app/live_appkit.h"
 
 fn C.zp_test_post_key(&char, u32, int) int
+fn C.zp_test_post_click(f64, f64, int, int) int
 fn C.zp_test_request_close() int
 
 fn pump_appkit(mut editor editorui.Editor, kind platform.EventKind) {
@@ -31,6 +32,17 @@ fn check_live_macos(path &string) {
 	window := platform.open('Zed V AppKit smoke test'.to_owned(), 480, 320) or { panic(err) }
 	mut editor := editorui.new_editor(document, window, 480, 320) or { panic(err) }
 	editor.frame() or { panic(err) }
+
+	assert C.zp_test_post_click(81, 54, 2, 1) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert editor.document().selected_text() == 'First'
+	assert C.zp_test_post_click(81, 54, 2, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
+	assert C.zp_test_post_click(81, 54, 3, 1) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert editor.document().selected_text() == 'First line\n'
+	assert C.zp_test_post_click(81, 54, 3, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
 
 	assert C.zp_test_post_key(c'n', 45, 1) != 0
 	pump_appkit(mut editor, .key_down)

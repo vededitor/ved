@@ -49,7 +49,7 @@ fn (mut editor Editor) focus_project() {
 		editor.cancel_paste()
 	}
 	editor.project.focused = true
-	editor.dragging = false
+	editor.mouse_selection = MouseSelection{}
 	editor.needs_redraw = true
 }
 
