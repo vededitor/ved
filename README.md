@@ -26,11 +26,39 @@ These concrete application attachments reuse the existing translated Rust logic
 and comments. They do not increase the complete Rust-file coverage counts below
 or claim that every Zed/GPUI service has been attached to the desktop target.
 
+## Twenty ownership ports after rank 700
+
+This parallel batch completes **20 previously untranslated sources**, selected
+strictly from ranks **701–800**. It maps **405 production functions**, retains
+**322 original production comment tokens**, and covers **9,380 production-section
+Rust lines**. The immutable selection proof confirms no earlier translation,
+completion claim or reservation at the selection baseline.
+
+Unmodified **V 0.5.3 6e6cd11**
+(`6e6cd114a0c0e26da3b296a75299bcf7b47a3fef`) passes all twenty production builds
+with `-ownership -gc none -no-skip-unused`, **114 behavior groups**, **28 expected
+ownership rejections**, and **20 positive ownership controls**. Behavior suites,
+positive controls and the combined twenty-module executable pass ASAN/UBSAN.
+Leak detection is disabled; targeted lifetime tests verify shared owners,
+borrowed storage, one-shot sends, callbacks, native handles and cancellation.
+
+Native and missing sibling services have typed integration boundaries. The report
+also records the accepted generic-lifetime probe in `projecttaskstore`, V's Unicode
+13 grapheme-table scope, and unavailable specialized TOML adapters.
+
+See the [source-by-source report](docs/top800_after700_batch1_validation.md),
+[collective receipt](docs/top800_after700_batch1_validation.json),
+[completed selection](docs/top800_after700_batch1_selection.json),
+[selection proof](docs/top800_after700_batch1_selection_proof.json),
+[publication proof](docs/top800_after700_batch1_publication.json), and
+[combined example](examples/top800_after700_batch1/main.v).
+Ports and corrections were pushed incrementally to `main`, preserving concurrent commits.
+
 ## Translation coverage
 
 V translations using ownership mode for Zed production code. The
-[committed coverage snapshot](docs/top800_after400_batch9_top800_coverage.json) records
-**571 of 800 ranked Rust sources (71.375%)**,
+[committed coverage snapshot](docs/top800_after700_batch1_top800_coverage.json) records
+**577 of 800 ranked Rust sources (72.125%)**,
 including **399 of the first 400 (99.75%)**,
 **199 of the original first 200**, and **100 of 100 sources in
 ranks 301–400**. Each counted source has accepted primary function mappings,
