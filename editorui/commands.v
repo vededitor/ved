@@ -2,6 +2,7 @@
 module editorui
 
 import editorapp
+import editorplatform
 
 enum EditorCommand {
 	open_path
@@ -42,6 +43,8 @@ enum EditorCommand {
 	refresh_project
 	toggle_wrap
 	toggle_comment
+	newline_above
+	newline_below
 	delete_lines
 	join_lines
 	sort_lines
@@ -82,6 +85,7 @@ fn shortcut_command(key u64, shift bool) ?EditorCommand {
 		`h` { .replace }
 		`l` { if shift { EditorCommand.line_ending } else { EditorCommand.go_to_line } }
 		`/` { .toggle_comment }
+		editorplatform.key_enter { if shift { EditorCommand.newline_above } else { EditorCommand.newline_below } }
 		`k` { if shift { ?EditorCommand(.delete_lines) } else { none } }
 		`j` { if !shift { ?EditorCommand(.join_lines) } else { none } }
 		`\\`, `|` { if shift { ?EditorCommand(.jump_to_bracket) } else { none } }
@@ -221,6 +225,9 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			return
 		}
 		.toggle_comment { editor.tabs[active].document.toggle_line_comment() or { editor.report(err.msg()) } }
+		.newline_above, .newline_below {
+			editor.tabs[active].document.insert_adjacent_line(command == .newline_below) or { editor.report(err.msg()) }
+		}
 		.delete_lines { editor.tabs[active].document.delete_lines() or { editor.report(err.msg()) } }
 		.join_lines { editor.tabs[active].document.join_lines() or { editor.report(err.msg()) } }
 		.sort_lines { editor.tabs[active].document.sort_lines() or { editor.report(err.msg()) } }

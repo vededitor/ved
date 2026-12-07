@@ -71,6 +71,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Start / end of document | Ctrl+Home / Ctrl+End |
 | Jump to the matching bracket | `Ctrl+Shift+\` |
 | New line or expand an empty bracket pair | Enter |
+| Insert a line above / below the caret's line | Ctrl+Shift+Enter / Ctrl+Enter |
 | Indent selected lines / outdent current or selected lines | Tab / Shift+Tab |
 | Move the current line or selected lines | Alt+Up / Alt+Down |
 | Duplicate lines above or below | Alt+Shift+Up / Alt+Shift+Down |
@@ -205,6 +206,12 @@ moves the closer to its own line and adds a blank line indented one level
 deeper. In V, Rust, and JSON, the lexer keeps brackets inside strings or
 comments on the regular newline path. Undo restores the pair and caret in
 one step.
+
+**Newline Above** and **Newline Below** insert an indented blank line next to
+the caret's line. They copy that line's leading spaces and tabs and place the
+caret after the indentation. Selected text stays in the file, and one Undo
+restores the original selection.
+
 A plain Tab at the cursor inserts a tab character. With a selection, Tab
 indents its lines and Shift+Tab removes one level. A selection ending at the
 start of a line excludes that line from the edit. Block edits preserve the
@@ -700,6 +707,12 @@ undo checks. Document tests covered CRLF, selection boundaries, and caret
 placement. The macOS suite, ownership checks, and ASan/UBSan checks passed
 with unmodified upstream **V 0.5.3 abaff4d** at source revision
 `abaff4d179538febcc006dd014c674ea6e57f951`.
+
+Newline Above and Newline Below passed live macOS AppKit shortcut tests and
+Linux arm64 X11 shortcut and Command Palette tests. The document tests,
+ownership checks, and ASan/UBSan checks passed with unmodified upstream
+**V 0.5.3 9d14718** at source revision
+`9d14718070bb004fa06679c485ad7ff9c2ca2adb`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

@@ -306,6 +306,19 @@ fn check_live_macos(path &string) {
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().text() == initial && editor.document().cursor == 0
 
+	assert C.zp_test_post_key(c'\r', 36, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == 'First line\n\nSecond line\n'
+	assert editor.document().cursor == 'First line\n'.len
+	assert C.zp_test_post_key(c'z', 6, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'\r', 36, 3) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == '\n' + initial && editor.document().cursor == 0
+	assert C.zp_test_post_key(c'z', 6, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == initial && editor.document().cursor == 0
+
 	assert C.zp_test_post_key(c'\uf703', 124, 4) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().cursor == 'First'.len

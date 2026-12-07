@@ -60,6 +60,19 @@ pub fn (mut d Document) insert_newline_with_highlights(mut highlights SyntaxHigh
 	d.insert('\n' + indent)!
 }
 
+pub fn (mut d Document) insert_adjacent_line(below bool) ! {
+	if d.read_only { return error('The document is read-only.') }
+	row := d.position(d.cursor).row
+	line_start := d.line_start(row)
+	indent_end := d.line_indentation(row).end
+	indent := d.buffer.snapshot_value.visible_text[line_start..indent_end]
+	offset := if below { d.line_end(row) } else { line_start }
+	text := if below { '\n' + indent } else { indent + '\n' }
+	cursor := offset + indent.len + if below { 1 } else { 0 }
+	edits := [tb.TextEdit{ range: tb.Range[int]{ start: offset, end: offset }, text: text }]
+	d.apply_separate_edits(edits, SelectionState{ cursor: cursor, anchor: cursor })
+}
+
 fn indent_level(use_tabs bool) string {
 	return if use_tabs { '\t'.to_owned() } else { ' '.repeat(indent_width) }
 }

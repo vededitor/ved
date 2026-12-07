@@ -474,6 +474,18 @@ xdotool key --clearmodifiers Return ctrl+a ctrl+c
 wait_for_clipboard $'zulu\nalpha beta  \nsecond\nalpha beta'
 xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
 wait_for_clipboard $'zulu  \nalpha beta  \nsecond\nalpha beta'
+xdotool key --clearmodifiers ctrl+Home Down Home
+xdotool type --clearmodifiers --delay 15 '  '
+xdotool key --clearmodifiers ctrl+Return
+xdotool type --clearmodifiers --delay 15 'below'
+xdotool key --clearmodifiers ctrl+a ctrl+c
+wait_for_clipboard $'zulu  \n  alpha beta  \n  below\nsecond\nalpha beta'
+xdotool key --clearmodifiers ctrl+z ctrl+z ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Newline Above'
+xdotool key --clearmodifiers Return
+xdotool type --clearmodifiers --delay 15 'above'
+xdotool key --clearmodifiers ctrl+a ctrl+c
+wait_for_clipboard $'zulu  \n  above\n  alpha beta  \nsecond\nalpha beta'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

@@ -351,6 +351,40 @@ fn test_enter_keeps_indentation_and_line_endings() {
 	assert document.cursor == document.line_start(1) + 2
 }
 
+fn test_newline_above_keeps_indentation_and_restores_a_backwards_selection_on_undo() {
+	original := 'first\r\n \t  café\r\nlast\r\n'
+	mut document := new_document(original.clone()) or { panic(err) }
+	anchor := document.line_end(2)
+	cursor := document.line_start(1) + 1
+	document.select_range(anchor, cursor)
+	document.insert_adjacent_line(false) or { panic(err) }
+	expected := 'first\r\n \t  \r\n \t  café\r\nlast\r\n'
+	assert document.buffer.snapshot_value.text_with_line_endings() == expected
+	assert document.position(document.cursor) == Position{ row: 1, column: 4 }
+	assert !document.has_selection()
+	assert document.undo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == original
+	assert document.anchor == anchor && document.cursor == cursor
+	assert document.redo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == expected
+	assert document.position(document.cursor) == Position{ row: 1, column: 4 }
+	assert !document.has_selection()
+}
+
+fn test_newline_below_at_end_of_file_leaves_the_caret_after_indent() {
+	mut document := new_document('\tlast') or { panic(err) }
+	document.set_cursor(2, false)
+	document.insert_adjacent_line(true) or { panic(err) }
+	assert document.text() == '\tlast\n\t'
+	assert document.cursor == document.len() && !document.has_selection()
+	assert document.undo()
+	assert document.text() == '\tlast' && document.cursor == 2
+
+	mut empty := new_untitled()
+	empty.insert_adjacent_line(true) or { panic(err) }
+	assert empty.text() == '\n' && empty.cursor == 1
+}
+
 fn test_matching_brackets_skips_multiline_comments_and_strings() {
 	mut document := new_document('fn f() {\n  // } [\n  /* ([\n     } ] */\n  print("}")\n  items := ([foo])\n}\n') or { panic(err) }
 	document.path = 'code.v'
