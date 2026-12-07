@@ -606,6 +606,37 @@ fn test_duplicate_lines_keeps_selection_on_the_copy() {
 	assert document.anchor == document.line_start(2) && document.cursor == 2
 }
 
+fn test_duplicate_selection_copies_a_backwards_unicode_selection_with_crlf() {
+	original := 'head αé\r\n👩‍💻 tail\r\nlast'
+	mut document := new_document(original.clone()) or { panic(err) }
+	start := 'head '.len
+	end := document.line_start(1) + '👩‍💻'.len
+	document.select_range(end, start)
+	document.duplicate_selection() or { panic(err) }
+	expected := 'head αé\r\n👩‍💻αé\r\n👩‍💻 tail\r\nlast'
+	assert document.buffer.snapshot_value.text_with_line_endings() == expected
+	assert document.selected_text() == 'αé\n👩‍💻'
+	assert document.cursor == end && document.anchor == end + (end - start)
+	assert document.undo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == original
+	assert document.cursor == start && document.anchor == end
+	assert document.redo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == expected
+	assert document.cursor == end && document.anchor == end + (end - start)
+}
+
+fn test_duplicate_selection_with_a_caret_copies_an_unterminated_line() {
+	original := 'first\n\té end'
+	mut document := new_document(original.clone()) or { panic(err) }
+	cursor := document.line_start(1) + '\té'.len
+	document.set_cursor(cursor, false)
+	document.duplicate_selection() or { panic(err) }
+	assert document.text() == 'first\n\té end\n\té end'
+	assert document.cursor == document.line_start(2) + '\té'.len && !document.has_selection()
+	assert document.undo()
+	assert document.text() == original && document.cursor == cursor
+}
+
 fn test_line_edits_handle_end_of_file_and_read_only_documents() {
 	mut document := new_document('é\n🙂') or { panic(err) }
 	document.select_range(0, document.line_start(1))
@@ -633,6 +664,10 @@ fn test_line_edits_handle_end_of_file_and_read_only_documents() {
 	rejected = false
 	terminated.join_lines() or { rejected = true }
 	assert rejected && terminated.text() == 'a\n'
+	terminated.select_range(1, 0)
+	rejected = false
+	terminated.duplicate_selection() or { rejected = true }
+	assert rejected && terminated.text() == 'a\n' && terminated.selected_text() == 'a'
 
 	mut identical := new_document('same\nsame') or { panic(err) }
 	identical.move_lines(true) or { panic(err) }

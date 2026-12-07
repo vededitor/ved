@@ -220,6 +220,17 @@ fn (mut d Document) replace_line_block(rows LineRows, text string, cursor int) {
 	}], selection)
 }
 
+pub fn (mut d Document) duplicate_selection() ! {
+	if !d.has_selection() {
+		d.duplicate_lines(true)!
+		return
+	}
+	if d.read_only { return error('The document is read-only.') }
+	range := d.selection_range()
+	text := d.selected_text()
+	d.apply_edit_shifting_selection(range.end, range.end, text, range.end - range.start)
+}
+
 pub fn (mut d Document) duplicate_lines(down bool) ! {
 	if d.read_only { return error('The document is read-only.') }
 	rows := d.selected_rows()
@@ -227,9 +238,9 @@ pub fn (mut d Document) duplicate_lines(down bool) ! {
 	end := d.line_end(rows.last)
 	block := d.buffer.snapshot_value.visible_text[start..end]
 	if down {
-		d.apply_line_edit(end, end, '\n' + block, end - start + 1)
+		d.apply_edit_shifting_selection(end, end, '\n' + block, end - start + 1)
 	} else {
-		d.apply_line_edit(start, start, block + '\n', 0)
+		d.apply_edit_shifting_selection(start, start, block + '\n', 0)
 	}
 }
 
@@ -248,16 +259,16 @@ pub fn (mut d Document) move_lines(down bool) ! {
 		next := rows.last + 1
 		line := d.line(next)
 		shift := line.len + 1
-		d.apply_line_edit(start, d.line_end(next), line + '\n' + block, shift)
+		d.apply_edit_shifting_selection(start, d.line_end(next), line + '\n' + block, shift)
 	} else {
 		previous := rows.first - 1
 		destination := d.line_start(previous)
 		line := d.line(previous)
-		d.apply_line_edit(destination, end, block + '\n' + line, destination - start)
+		d.apply_edit_shifting_selection(destination, end, block + '\n' + line, destination - start)
 	}
 }
 
-fn (mut d Document) apply_line_edit(start int, end int, text string, shift int) {
+fn (mut d Document) apply_edit_shifting_selection(start int, end int, text string, shift int) {
 	length := d.len() - (end - start) + text.len
 	// Moving a selection to an unterminated last line can remove the final
 	// separator from the selection. Clamp its endpoint to the new EOF.

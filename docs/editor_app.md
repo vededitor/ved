@@ -75,6 +75,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Indent selected lines / outdent current or selected lines | Tab / Shift+Tab |
 | Move the current line or selected lines | Alt+Up / Alt+Down |
 | Duplicate lines above or below | Alt+Shift+Up / Alt+Shift+Down |
+| Duplicate the selected text or current line | **Duplicate Selection** in the Command Palette |
 | Delete the current line or selected lines | Ctrl+Shift+K |
 | Delete to a line boundary | **Delete to Beginning of Line** / **Delete to End of Line** in the Command Palette |
 | Swap neighboring characters | **Transpose Characters** in the Command Palette |
@@ -227,6 +228,11 @@ Alt+Up and Alt+Down move the current line or selected block past its neighbor.
 Hold Shift to duplicate the lines in that direction. The caret and selection
 follow the moved lines or the new copy, and each edit undoes in one step.
 Moving lines keeps a terminating newline at the end of the file.
+
+**Duplicate Selection** inserts a copy directly after the selected text and
+selects the copy in the same direction. With no selection it duplicates the
+current line below and moves the caret to the same column on the copy. One
+Undo restores the original text and selection.
 
 Ctrl+Shift+K deletes full lines and moves the caret to the same column on the
 next surviving line, or to the preceding line when deleting through EOF. The
@@ -741,6 +747,12 @@ undo checks. The macOS and Linux integration tests covered combining marks,
 joined emoji, CRLF, line boundaries, and undo/redo. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 426acbc** at source revision
+`426acbccbc57094e11a7f9469f61c87ba26cf8c6`.
+
+Duplicate Selection passed the live Linux arm64 X11 Command Palette and undo
+checks. Document tests covered backward Unicode selections, CRLF, unterminated
+lines, and read-only buffers. The macOS AppKit suite, ownership checks, and
+ASan/UBSan passed with unmodified upstream **V 0.5.3 426acbc** at source revision
 `426acbccbc57094e11a7f9469f61c87ba26cf8c6`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and

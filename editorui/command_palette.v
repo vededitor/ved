@@ -66,6 +66,7 @@ const command_specs = [
 	CommandSpec{ .move_lines_down, 'Move Lines Down', 'Alt+Down' },
 	CommandSpec{ .duplicate_lines_up, 'Duplicate Lines Up', 'Alt+Shift+Up' },
 	CommandSpec{ .duplicate_lines_down, 'Duplicate Lines Down', 'Alt+Shift+Down' },
+	CommandSpec{ .duplicate_selection, 'Duplicate Selection', '' },
 	CommandSpec{ .select_line, 'Select Line', 'Ctrl+I' },
 	CommandSpec{ .select_all, 'Select All', 'Ctrl+A' },
 	CommandSpec{ .copy, 'Copy', 'Ctrl+C' },

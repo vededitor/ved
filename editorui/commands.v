@@ -58,6 +58,7 @@ enum EditorCommand {
 	move_lines_down
 	duplicate_lines_up
 	duplicate_lines_down
+	duplicate_selection
 	select_line
 	select_all
 	copy
@@ -253,6 +254,7 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		.duplicate_lines_up, .duplicate_lines_down {
 			editor.tabs[active].document.duplicate_lines(command == .duplicate_lines_down) or { editor.report(err.msg()) }
 		}
+		.duplicate_selection { editor.tabs[active].document.duplicate_selection() or { editor.report(err.msg()) } }
 		.select_line { editor.tabs[active].document.select_lines() }
 		.select_all { editor.tabs[active].document.select_all() }
 		.copy_path, .copy_relative_path {
