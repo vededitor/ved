@@ -49,7 +49,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Go to line or column | Ctrl+L |
 | Focus or hide project tree | Ctrl+Shift+E |
 | Switch tabs | Click a tab, Ctrl+Tab, or Ctrl+Shift+Tab |
-| Close tab | Click × or press Ctrl+W. Closing the last tab closes the window. |
+| Close tab | Click ×, middle-click a tab, or press Ctrl+W. Closing the last tab closes the window. |
 | Reopen a closed file tab | Ctrl+Shift+T |
 | Save / Save As | Ctrl+S / Ctrl+Shift+S |
 | Save All | Ctrl+Alt+S |
@@ -580,6 +580,11 @@ Close All Tabs passed the macOS AppKit and Linux arm64 X11 suites. Integration
 checks covered canceling Save As, keeping the window open, and reopening saved
 files. Ownership and ASan/UBSan checks passed with unmodified upstream
 **V 0.5.3 f5607e9** at source revision `f5607e994982734daef5bd5aa3c24863cc3fc87c`.
+
+Middle-click tab closing passed the macOS AppKit and Linux arm64 X11 suites.
+Integration checks covered overflow, canceling a dirty close, and reopening a
+closed tab. Ownership and ASan/UBSan checks passed with unmodified upstream
+**V 0.5.3 dcb0299** at source revision `dcb029955f29495f183295068bef640c627244a0`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

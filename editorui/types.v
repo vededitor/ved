@@ -250,6 +250,12 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 				}
 				if menu_was_open { return }
 			}
+			if editor.prompt == .none && event.button == 2 && event.y >= 0 && event.y < tab_bar_height {
+				if index := editor.tab_layout().tab_at(event.x - editor.project_width()) {
+					editor.close_tab(index)
+				}
+				return
+			}
 			if event.button == 1 && editor.prompt == .line_ending {
 				editor.click_line_ending_menu(event.x, event.y)
 				return

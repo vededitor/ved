@@ -379,6 +379,10 @@ xdotool key --clearmodifiers Return
 xdotool type --clearmodifiers --delay 15 'save-all-named'
 xdotool key --clearmodifiers Return
 wait_for_tab save-all-named.txt
+xdotool mousemove --window "$window_id" 540 16 click 2
+wait_for_tab save-all-scratch.txt
+xdotool key --clearmodifiers ctrl+shift+t
+wait_for_tab save-all-named.txt
 xdotool mousemove --window "$window_id" 270 16 click 3
 xdotool key --clearmodifiers Down Down Down Return
 wait_for_tab Untitled

@@ -354,6 +354,47 @@ fn check_tab_menu(root &string) ! {
 	println('editor integration: the tab context menu targets inactive tabs and supports mouse and keyboard actions')
 }
 
+fn check_middle_click_close(root &string) ! {
+	project := os.join_path(*root, 'middle-click')
+	os.mkdir(project)!
+	first := os.join_path(project, 'first.txt')
+	second := os.join_path(project, 'second.txt')
+	third := os.join_path(project, 'third.txt')
+	os.write_file(first, 'first')!
+	os.write_file(second, 'second')!
+	os.write_file(third, 'third')!
+	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(680, 320)!, 680, 320)!
+	editor.open_path(project.clone())!
+	editor.open_path(second.clone())!
+	send(mut editor, 0, 0, 'edit ')
+	editor.open_path(third.clone())!
+
+	// The sidebar, overflow arrows and document area are outside the tab cells.
+	for event in [
+		platform.Event{ kind: .mouse_down, button: 2, x: 30, y: 16 },
+		platform.Event{ kind: .mouse_down, button: 2, x: 650, y: 16 },
+		platform.Event{ kind: .mouse_down, button: 2, x: 260, y: 60 },
+	] {
+		editor.handle_event(event)!
+		assert editor.prompt == .none && editor.document().text() == 'third'
+	}
+	middle := platform.Event{ kind: .mouse_down, button: 2, x: 260, y: 16 }
+	editor.handle_event(&middle)!
+	assert editor.prompt == .confirm_discard && editor.document().text() == 'edit second'
+	send(mut editor, platform.key_escape, 0, '')
+	assert editor.prompt == .none && editor.document().is_dirty()
+	editor.open_path(third.clone())!
+	editor.handle_event(&middle)!
+	send(mut editor, `d`, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(third)
+
+	editor.handle_event(&middle)!
+	assert editor.prompt == .none && editor.document().path == os.real_path(third)
+	send(mut editor, `t`, platform.mod_control | platform.mod_shift, '')
+	assert editor.document().path == os.real_path(first)
+	println('editor integration: middle-click targets visible tabs, preserves dirty edits on cancel, and keeps a clean inactive close in history')
+}
+
 fn check_move_tabs(root &string) ! {
 	first := os.join_path(*root, 'move-tab-first.txt')
 	second := os.join_path(*root, 'move-tab-second.txt')

@@ -32,6 +32,7 @@ static int post_pointer(double x, double y, int count, NSEventType type) {
         if (!window) return 0;
         NSView *view = window.contentView;
         NSPoint location = [view convertPoint:NSMakePoint(x, NSHeight(view.bounds) - y) toView:nil];
+        BOOL released = type == NSEventTypeLeftMouseUp || type == NSEventTypeOtherMouseUp;
         NSEvent *event = [NSEvent mouseEventWithType:type
                          location:location
                          modifierFlags:0
@@ -40,7 +41,15 @@ static int post_pointer(double x, double y, int count, NSEventType type) {
                          context:nil
                          eventNumber:0
                          clickCount:count
-                         pressure:type == NSEventTypeLeftMouseUp ? 0 : 1];
+                         pressure:released ? 0 : 1];
+        if (type == NSEventTypeOtherMouseDown || type == NSEventTypeOtherMouseUp) {
+            // AppKit's initializer leaves the button number unset for other mouse events.
+            CGEventRef pointer = event.CGEvent;
+            if (!pointer) return 0;
+            CGEventSetIntegerValueField(pointer, kCGMouseEventButtonNumber, kCGMouseButtonCenter);
+            event = [NSEvent eventWithCGEvent:pointer];
+            if (!event) return 0;
+        }
         [NSApp postEvent:event atStart:NO];
         return 1;
     }
@@ -56,6 +65,10 @@ int zp_test_post_drag(double x, double y) {
 
 int zp_test_post_right_click(double x, double y) {
     return post_pointer(x, y, 1, NSEventTypeRightMouseDown);
+}
+
+int zp_test_post_middle_click(double x, double y, int pressed) {
+    return post_pointer(x, y, 1, pressed ? NSEventTypeOtherMouseDown : NSEventTypeOtherMouseUp);
 }
 
 int zp_test_request_close(void) {

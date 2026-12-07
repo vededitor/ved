@@ -6,6 +6,7 @@ int zp_test_post_key(const char *characters, unsigned int virtual_key, int flags
 int zp_test_post_click(double x, double y, int count, int pressed);
 int zp_test_post_drag(double x, double y);
 int zp_test_post_right_click(double x, double y);
+int zp_test_post_middle_click(double x, double y, int pressed);
 int zp_test_request_close(void);
 
 #endif

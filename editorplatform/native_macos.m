@@ -239,9 +239,8 @@ static uint64_t key_code(NSEvent *event) {
             [self convertRect:NSMakeRect(64, NSHeight(self.bounds) - 70, 1, 20) toView:nil]];
 }
 
-- (void)queuePointer:(NSEvent *)event kind:(int)kind {
+- (void)queuePointer:(NSEvent *)event kind:(int)kind button:(int)button {
     NSPoint point = [self convertPoint:event.locationInWindow fromView:nil];
-    int button = event.type == NSEventTypeRightMouseDown || event.type == NSEventTypeRightMouseUp ? 3 : 1;
     [self.host queue:(zp_event){.kind = kind, .button = button,
         .click_count = kind == ZP_MOUSE_DOWN ? (int)event.clickCount : 0,
         .modifiers = modifiers(event), .x = point.x, .y = NSHeight(self.bounds) - point.y} text:nil];
@@ -249,15 +248,23 @@ static uint64_t key_code(NSEvent *event) {
 
 - (void)mouseDown:(NSEvent *)event {
     [self.inputContext discardMarkedText];
-    [self queuePointer:event kind:ZP_MOUSE_DOWN];
+    [self queuePointer:event kind:ZP_MOUSE_DOWN button:1];
 }
-- (void)mouseDragged:(NSEvent *)event { [self queuePointer:event kind:ZP_MOUSE_MOVE]; }
-- (void)mouseUp:(NSEvent *)event { [self queuePointer:event kind:ZP_MOUSE_UP]; }
+- (void)mouseDragged:(NSEvent *)event { [self queuePointer:event kind:ZP_MOUSE_MOVE button:1]; }
+- (void)mouseUp:(NSEvent *)event { [self queuePointer:event kind:ZP_MOUSE_UP button:1]; }
+- (void)otherMouseDown:(NSEvent *)event {
+    if (event.buttonNumber != 2) return;
+    [self.inputContext discardMarkedText];
+    [self queuePointer:event kind:ZP_MOUSE_DOWN button:2];
+}
+- (void)otherMouseUp:(NSEvent *)event {
+    if (event.buttonNumber == 2) [self queuePointer:event kind:ZP_MOUSE_UP button:2];
+}
 - (void)rightMouseDown:(NSEvent *)event {
     [self.inputContext discardMarkedText];
-    [self queuePointer:event kind:ZP_MOUSE_DOWN];
+    [self queuePointer:event kind:ZP_MOUSE_DOWN button:3];
 }
-- (void)rightMouseUp:(NSEvent *)event { [self queuePointer:event kind:ZP_MOUSE_UP]; }
+- (void)rightMouseUp:(NSEvent *)event { [self queuePointer:event kind:ZP_MOUSE_UP button:3]; }
 
 - (void)scrollWheel:(NSEvent *)event {
     // The editor consumes wheel steps. Preserve trackpad movement below one

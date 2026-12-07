@@ -14,6 +14,7 @@ fn C.zp_test_post_key(&char, u32, int) int
 fn C.zp_test_post_click(f64, f64, int, int) int
 fn C.zp_test_post_drag(f64, f64) int
 fn C.zp_test_post_right_click(f64, f64) int
+fn C.zp_test_post_middle_click(f64, f64, int) int
 fn C.zp_test_request_close() int
 
 fn pump_appkit(mut editor editorui.Editor, kind platform.EventKind) {
@@ -86,8 +87,10 @@ fn check_live_macos(path &string) {
 	other := os.join_path(os.dir(*path), 'appkit-reopen.txt')
 	os.write_file(other, 'Reopen sample\n') or { panic(err) }
 	editor.open_path(other.clone()) or { panic(err) }
-	assert C.zp_test_post_key(c'w', 13, 1) != 0
-	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_middle_click(205, 16, 1) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert C.zp_test_post_middle_click(205, 16, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
 	assert editor.document().text() == initial
 	assert C.zp_test_post_key(c't', 17, 3) != 0
 	pump_appkit(mut editor, .key_down)
@@ -363,5 +366,5 @@ fn check_live_macos(path &string) {
 	assert C.zp_test_post_key(c'd', 2, 0) != 0
 	pump_appkit(mut editor, .key_down)
 	assert !editor.running
-	println('editor integration: live AppKit input, edit, Save and Save All, undo, tab dragging and switching, context menus, Close All Tabs, and dirty close passed')
+	println('editor integration: live AppKit input, edit, Save and Save All, undo, tab dragging and switching, context menus, middle-click close, Close All Tabs, and dirty close passed')
 }
