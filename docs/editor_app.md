@@ -123,10 +123,11 @@ follows the new order.
 Drag a tab by its title and release at the insertion marker to reorder it
 within the visible strip. Escape cancels a drag in progress.
 
-Run **Switch Tab** from the Command Palette to browse all open tabs in strip
-order, including tabs hidden by overflow. Type part of a filename or path to
-filter the list, then press Enter or click a result to switch. The picker shows
-each file's directory for disambiguation and marks tabs with unsaved edits.
+Run **Switch Tab** from the Command Palette, or click ▾ beside the overflow
+arrows when tabs are hidden. The picker lists all open tabs in strip order.
+Type part of a filename or path to filter the list, then press Enter or click a
+result to switch. The picker shows each file's directory for disambiguation
+and marks tabs with unsaved edits.
 
 **Save All** saves modified tabs in tab order. It asks for a path for each
 untitled tab and returns to the original tab when all saves succeed. A canceled
@@ -601,6 +602,12 @@ Integration checks covered choosing an older entry, restoring the selection,
 and preserving history when an open fails. Ownership and ASan/UBSan checks
 passed with unmodified upstream **V 0.5.3 a7c50b8** at source revision
 `a7c50b874c41ec6bb93032c9a63619e35b6051ce`.
+
+The tab overflow button passed the macOS AppKit and Linux arm64 X11 suites.
+Integration checks covered opening hidden tabs, navigating with both arrows,
+and resizing until every tab fits. Ownership and ASan/UBSan checks passed with
+unmodified upstream **V 0.5.3 763264a** at source revision
+`763264a8b765b06908148570ca00964c555d0819`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

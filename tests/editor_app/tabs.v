@@ -622,15 +622,26 @@ fn check_switch_tab(root &string) ! {
 	assert editor.prompt == .none && editor.document().path.len == 0
 	assert editor.document().is_dirty() && editor.document().text() == 'scratch'
 
-	open_command_palette(mut editor, 'switch tab')
-	send(mut editor, platform.key_enter, 0, '')
+	click_tab(mut editor, 408)
+	assert editor.prompt == .none && editor.document().path == os.real_path(first)
+	click_tab(mut editor, 436)
+	assert editor.prompt == .none && editor.document().text() == 'scratch'
+	click_tab(mut editor, 466)
+	assert editor.prompt == .tab_picker && editor.document().text() == 'scratch'
+	send(mut editor, platform.key_escape, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'scratch'
+	click_tab(mut editor, 466)
+	assert editor.prompt == .tab_picker
 	send(mut editor, 0, 0, 'south/report')
 	editor.frame()!
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 82, y: 125 })!
 	assert editor.prompt == .none && editor.document().path == os.real_path(last)
 	send(mut editor, platform.key_tab, control, '')
 	assert editor.document().path == os.real_path(first)
-	println('editor integration: switching tabs by path, keyboard and mouse preserves tab order and unsaved buffers')
+	editor.handle_event(&platform.Event{ kind: .resize, width: 1000, height: 320 })!
+	click_tab(mut editor, 986)
+	assert editor.prompt == .none && editor.document().path == os.real_path(first)
+	println('editor integration: switching tabs by path, keyboard, and mouse preserves tab order and supports overflow')
 }
 
 fn check_reopen_closed_tabs(root &string) ! {

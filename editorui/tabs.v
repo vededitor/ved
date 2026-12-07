@@ -8,7 +8,7 @@ import os
 const tab_bar_height = 38
 const preferred_tab_width = 184
 const tab_close_width = 30
-const tab_arrow_width = 28
+const tab_control_width = 28
 
 struct TabLayout implements Copy {
 	first    int
@@ -226,13 +226,20 @@ fn (mut editor Editor) remove_tab(index int) {
 fn (editor &Editor) tab_layout() TabLayout {
 	pane_width := editor.width - editor.project_width()
 	overflow := editor.tabs.len > pane_width / preferred_tab_width && editor.tabs.len > 1
-	arrows_x := if overflow && pane_width > 2 * tab_arrow_width + tab_close_width {
-		pane_width - 2 * tab_arrow_width
+	arrow_space := 2 * tab_control_width
+	available := if overflow && pane_width > arrow_space + tab_close_width {
+		pane_width - arrow_space
 	} else {
 		pane_width
 	}
-	width := imin(preferred_tab_width, imax(1, arrows_x))
-	count := imin(editor.tabs.len, imax(1, arrows_x / width))
+	// Fit the list button by narrowing visible tabs near the overflow boundary.
+	arrows_x := if available < pane_width && available > tab_control_width + tab_close_width {
+		available - tab_control_width
+	} else {
+		available
+	}
+	count := imin(editor.tabs.len, imax(1, available / preferred_tab_width))
+	width := imin(preferred_tab_width, imax(1, arrows_x / count))
 	first := if editor.tab_drag.source >= 0 {
 		imin(editor.tab_drag.first, editor.tabs.len - count)
 	} else {
@@ -252,7 +259,11 @@ fn (mut editor Editor) click_tab_bar(x f64) {
 	if x < 0 || x >= editor.width - editor.project_width() { return }
 	layout := editor.tab_layout()
 	if x >= layout.arrows_x {
-		index := if x < layout.arrows_x + tab_arrow_width {
+		if x >= layout.arrows_x + 2 * tab_control_width {
+			editor.begin_tab_picker(.tab_picker)
+			return
+		}
+		index := if x < layout.arrows_x + tab_control_width {
 			imax(0, editor.active_tab - 1)
 		} else {
 			imin(editor.tabs.len - 1, editor.active_tab + 1)
@@ -320,8 +331,13 @@ fn (mut editor Editor) draw_tabs() ! {
 	}
 	if layout.arrows_x < pane_width {
 		editor.window.draw_text(&previous_mark, left + layout.arrows_x + 9, 8, 16, if editor.active_tab > 0 { foreground } else { muted })!
-		editor.window.draw_text(&next_mark, left + layout.arrows_x + tab_arrow_width + 9, 8, 16,
+		editor.window.draw_text(&next_mark, left + layout.arrows_x + tab_control_width + 9, 8, 16,
 			if editor.active_tab + 1 < editor.tabs.len { foreground } else { muted })!
+		list_x := layout.arrows_x + 2 * tab_control_width
+		if list_x < pane_width {
+			list_mark := '▾'
+			editor.window.draw_text(&list_mark, left + list_x + 9, 8, 16, foreground)!
+		}
 	}
 	if editor.tab_drag.boundary >= 0 {
 		x := left + (editor.tab_drag.boundary - layout.first) * layout.width
