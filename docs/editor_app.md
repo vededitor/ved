@@ -78,6 +78,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Join the current line with the next line, or join selected lines | Ctrl+J |
 | Sort lines | **Sort Lines** in the Command Palette |
 | Remove duplicate lines | **Remove Duplicate Lines** in the Command Palette |
+| Trim trailing spaces and tabs | **Trim Trailing Whitespace** in the Command Palette |
 | Toggle line comments | Ctrl+/ |
 | Mouse selection | Click, drag, Shift+click, double-click for a word, or triple-click for a line |
 | Select whole lines | Ctrl+I, or click or drag in the line-number gutter |
@@ -237,6 +238,11 @@ style and final newline. Undo restores the previous order and selection.
 the selected lines or the whole file when there’s no selection. It keeps the
 original order. With no selection, the caret follows its line to the same
 column in the retained copy. Undo restores the removed lines and selection.
+
+**Trim Trailing Whitespace** removes spaces and tabs at the ends of selected
+lines, or throughout the file when there’s no selection. It preserves line
+breaks and the file's line-ending style. Undo restores the whitespace and
+the original selection in one step.
 
 Ctrl+/ toggles line comments for the current line or the selected lines. If
 every applicable line is commented, it removes the markers. Otherwise, it
@@ -688,6 +694,12 @@ undo checks. Document tests covered scope, CRLF, blank lines, case-sensitive
 matching, and caret placement. The macOS suite, ownership checks, and
 ASan/UBSan checks passed with unmodified upstream **V 0.5.3 abaff4d** at
 source revision `abaff4d179538febcc006dd014c674ea6e57f951`.
+
+Trim Trailing Whitespace passed the live Linux arm64 X11 Command Palette and
+undo checks. Document tests covered CRLF, selection boundaries, and caret
+placement. The macOS suite, ownership checks, and ASan/UBSan checks passed
+with unmodified upstream **V 0.5.3 abaff4d** at source revision
+`abaff4d179538febcc006dd014c674ea6e57f951`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

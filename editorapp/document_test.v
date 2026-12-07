@@ -770,6 +770,40 @@ fn test_remove_duplicate_lines_preserves_the_caret_and_final_line() {
 	assert terminated.text() == 'a\nb\n' && terminated.cursor == terminated.len()
 }
 
+fn test_trim_trailing_whitespace_preserves_selection_and_crlf() {
+	original := 'keep  \r\n  café \t\r\n\t  \r\nβ\u00a0 \t\r\ntail  \r\n'
+	mut document := new_document(original.clone()) or { panic(err) }
+	anchor := document.line_start(4)
+	cursor := document.offset_at(1, 3)
+	document.select_range(anchor, cursor)
+	document.trim_trailing_whitespace() or { panic(err) }
+	expected := 'keep  \r\n  café\r\n\r\nβ\u00a0\r\ntail  \r\n'
+	assert document.buffer.snapshot_value.text_with_line_endings() == expected
+	assert document.selected_text() == 'afé\n\nβ\u00a0\n'
+	assert document.anchor == document.line_start(4) && document.cursor == cursor
+
+	revision := document.revision()
+	document.trim_trailing_whitespace() or { panic(err) }
+	assert document.revision() == revision
+	assert document.undo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == original
+	assert document.anchor == anchor && document.cursor == cursor
+	assert document.redo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == expected
+	assert document.anchor == document.line_start(4) && document.cursor == cursor
+}
+
+fn test_trim_whole_file_clamps_caret_at_unterminated_end() {
+	original := '  first\t \nsecond \t'
+	mut document := new_document(original.clone()) or { panic(err) }
+	document.set_cursor(document.len(), false)
+	document.trim_trailing_whitespace() or { panic(err) }
+	assert document.text() == '  first\nsecond'
+	assert document.cursor == document.len() && !document.has_selection()
+	assert document.undo() && document.text() == original
+	assert document.cursor == original.len
+}
+
 fn test_indentation_level_follows_existing_prefixes() {
 	mut document := new_document('head\n  child\n \t  mixed\nlast') or { panic(err) }
 	document.select_range(0, document.line_start(2))

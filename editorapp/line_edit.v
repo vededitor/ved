@@ -115,6 +115,24 @@ fn (d &Document) selected_or_all_rows() LineRows {
 	return if d.has_selection() { d.selected_rows() } else { LineRows{ last: d.last_content_row() } }
 }
 
+pub fn (mut d Document) trim_trailing_whitespace() ! {
+	if d.read_only { return error('The document is read-only.') }
+	rows := d.selected_or_all_rows()
+	mut edits := []tb.TextEdit{}
+	for row in rows.first .. rows.last + 1 {
+		line_start := d.line_start(row)
+		end := d.line_end(row)
+		mut start := end
+		for start > line_start && d.buffer.snapshot_value.visible_text[start - 1] in [` `, `\t`] {
+			start--
+		}
+		if start < end {
+			edits << tb.TextEdit{ range: tb.Range[int]{ start: start, end: end } }
+		}
+	}
+	d.apply_edits_preserving_selection(edits)
+}
+
 pub fn (mut d Document) sort_lines() ! {
 	if d.read_only { return error('The document is read-only.') }
 	rows := d.selected_or_all_rows()

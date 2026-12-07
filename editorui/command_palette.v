@@ -55,6 +55,7 @@ const command_specs = [
 	CommandSpec{ .join_lines, 'Join Lines', 'Ctrl+J' },
 	CommandSpec{ .sort_lines, 'Sort Lines', '' },
 	CommandSpec{ .remove_duplicate_lines, 'Remove Duplicate Lines', '' },
+	CommandSpec{ .trim_trailing_whitespace, 'Trim Trailing Whitespace', '' },
 	CommandSpec{ .jump_to_bracket, 'Jump to Matching Bracket', 'Ctrl+Shift+\\' },
 	CommandSpec{ .move_lines_up, 'Move Lines Up', 'Alt+Up' },
 	CommandSpec{ .move_lines_down, 'Move Lines Down', 'Alt+Down' },

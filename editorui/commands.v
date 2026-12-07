@@ -46,6 +46,7 @@ enum EditorCommand {
 	join_lines
 	sort_lines
 	remove_duplicate_lines
+	trim_trailing_whitespace
 	jump_to_bracket
 	move_lines_up
 	move_lines_down
@@ -224,6 +225,7 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		.join_lines { editor.tabs[active].document.join_lines() or { editor.report(err.msg()) } }
 		.sort_lines { editor.tabs[active].document.sort_lines() or { editor.report(err.msg()) } }
 		.remove_duplicate_lines { editor.tabs[active].document.remove_duplicate_lines() or { editor.report(err.msg()) } }
+		.trim_trailing_whitespace { editor.tabs[active].document.trim_trailing_whitespace() or { editor.report(err.msg()) } }
 		.jump_to_bracket {
 			if pair := editor.tabs[active].highlights.matching_brackets(&editor.tabs[active].document) {
 				editor.tabs[active].document.set_cursor(pair.target, false)
