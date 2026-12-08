@@ -1,0 +1,9 @@
+module main
+import editorrewrap
+fn main() {
+ text := 'word another'.to_owned()
+ mut tokenizer := editorrewrap.new_tokenizer(&text)
+ mut moved := tokenizer
+ _ = moved.next()
+ _ = tokenizer.next() // expected: use of moved value
+}

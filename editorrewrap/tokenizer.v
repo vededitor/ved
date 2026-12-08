@@ -11,7 +11,7 @@ pub fn char_len_with_expanded_tabs(offset int, text &string, tab_size u32) int {
 	return width - offset
 }
 
-pub struct WordBreakingTokenizer['a] {
+pub struct WordBreakingTokenizer['a] implements Owned {
 	input &'a string
 mut:
 	offset int
