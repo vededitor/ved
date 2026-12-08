@@ -703,6 +703,10 @@ long filenames and compact paths.
 Rest the pointer on a row for a moment to see its full path. On a compact
 folder row the tooltip shows the path to the deepest folder.
 
+On macOS, choose **Unfold Directory** from a compact folder row's menu to
+show its folders on separate rows. Choose **Fold Directory** on an unfolded
+folder to restore automatic compaction along its single-child folder chain.
+
 With a project open, run **Reveal Active File in Project** from the Command
 Palette to show the sidebar, expand the active file's parent folders, and
 move the sidebar selection to the file. Other expanded folders stay open.

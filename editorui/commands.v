@@ -93,6 +93,8 @@ enum EditorCommand {
 	refresh_project
 	expand_project_tree
 	collapse_project_tree
+	unfold_project_directory
+	fold_project_directory
 	toggle_wrap
 	toggle_line_numbers
 	toggle_relative_line_numbers
@@ -512,6 +514,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.expand_project_tree, .collapse_project_tree {
 			editor.change_project_branch(-1, command == .expand_project_tree)
+			return
+		}
+		.unfold_project_directory, .fold_project_directory {
+			editor.change_project_folder_folding(command)
 			return
 		}
 		.toggle_wrap {

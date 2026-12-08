@@ -100,6 +100,8 @@ const command_specs = [
 	CommandSpec{ .refresh_project, 'Refresh Project Tree', 'F5' },
 	CommandSpec{ .expand_project_tree, 'Expand All Project Folders', '' },
 	CommandSpec{ .collapse_project_tree, 'Collapse All Project Folders', '' },
+	CommandSpec{ .unfold_project_directory, 'Unfold Directory', '' },
+	CommandSpec{ .fold_project_directory, 'Fold Directory', '' },
 	CommandSpec{ .toggle_wrap, 'Toggle Soft Wrap', 'Ctrl+Alt+Z' },
 	CommandSpec{ .toggle_line_numbers, 'Toggle Line Numbers', '' },
 	CommandSpec{ .toggle_relative_line_numbers, 'Toggle Relative Line Numbers', '' },
@@ -192,6 +194,11 @@ fn (mut editor Editor) begin_command_palette() {
 			if spec.command in [.reveal_in_finder, .open_in_default_app] { continue }
 		}
 		if spec.command in [.open_in_default_app, .find_in_folder] && !editor.project.focused { continue }
+		if spec.command in [.unfold_project_directory, .fold_project_directory] {
+			if !editor.project.focused { continue }
+			folding := editor.project_folder_folding_command(editor.project.selected) or { continue }
+			if spec.command != folding { continue }
+		}
 		if spec.command == .keep_preview_tab && !editor.tabs[editor.active_tab].preview { continue }
 		candidates << fuzzymatcher.string_candidate(id, spec.label.clone())
 	}

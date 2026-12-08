@@ -345,6 +345,37 @@ fn check_live_open_panel(directory &string) ! {
 	println('editor integration: the macOS Open panel cancels cleanly and opens literal file and folder selections')
 }
 
+fn check_live_project_folder_folding(directory &string) ! {
+	project := os.join_path(*directory, 'AppKit manual folder folding')
+	folder := os.join_path(project, 'core', '資料')
+	os.mkdir_all(folder)!
+	file := os.join_path(folder, 'notes.txt')
+	os.write_file(file, 'nested notes')!
+	window := platform.open('Zed V folder folding test', 740, 420)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), window, 740, 420)!
+	defer { editor.window.drop() }
+	editor.open_path(project.clone())!
+	editor.frame()!
+	x := project_left(editor.window.width) + 20
+	assert C.zp_test_post_right_click(x, 50) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert editor.prompt == .project_menu
+	for _ in 0 .. 9 { send(mut editor, platform.key_down, 0, '') }
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none
+	assert C.zp_test_send_primary_click(x, 74, 1, 0) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert C.zp_test_send_primary_click(x, 74, 0, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
+	assert C.zp_test_send_primary_click(x, 98, 1, 0) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert C.zp_test_send_primary_click(x, 98, 0, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
+	assert editor.document().path == os.real_path(file)
+	println('editor integration: AppKit unfolds a compact directory from its menu and opens a file in the expanded rows')
+}
+
 fn check_live_compact_project(directory &string) ! {
 	project := os.join_path(*directory, 'AppKit compact folders')
 	nested := os.join_path(project, 'core', 'mac', 'window')

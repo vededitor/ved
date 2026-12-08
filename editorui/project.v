@@ -18,6 +18,7 @@ mut:
 	tree     editorapp.ProjectTree
 	rows     []ProjectRow
 	rows_revision ?u64
+	unfolded_folders map[string]bool
 	creation_parent ?int
 	visible  bool
 	focused  bool

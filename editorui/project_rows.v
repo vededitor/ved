@@ -20,7 +20,7 @@ fn (mut editor Editor) rebuild_project_rows() {
 		selected := editor.project.selected
 		path := editor.project_entry_path(selected)
 		defer { drop_owned(path) }
-		editor.project.tree.load_compact_folders()
+		editor.project.tree.load_compact_folders(&editor.project.unfolded_folders)
 		editor.project.selected = editor.project_row_for_path(&path, selected)
 	}
 	revision := editor.project.tree.revision()
@@ -50,6 +50,7 @@ fn (mut editor Editor) rebuild_project_rows() {
 			for last != creation_parent && last + 1 < ends[last] {
 				child := last + 1
 				if !(*entries)[child].folder || ends[child] != ends[last] { break }
+				if (*entries)[last].path in editor.project.unfolded_folders { break }
 				last = child
 			}
 			parent := if ancestors.len > 0 { ancestors.last() } else { -1 }

@@ -527,6 +527,58 @@ fn check_compact_project_folders(root &string) ! {
 	println('editor integration: macOS compact folders open, rename individual components, and refold after disk changes')
 }
 
+fn check_project_folder_folding(root &string) ! {
+	project := os.join_path(*root, 'manual folder folding')
+	nested := os.join_path(project, 'alpha', '資料', 'gamma')
+	os.mkdir_all(nested)!
+	file := os.join_path(nested, 'notes.txt')
+	peer := os.join_path(project, 'z-other.txt')
+	os.write_file(file, 'notes')!
+	os.write_file(peer, 'other')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 400)!, 760, 400)!
+	editor.open_path(project.clone())!
+	x := project_left(editor.window.width) + 20
+	project_click(mut editor, x, 50)
+	project_click(mut editor, x, 74)
+	assert editor.document().path == os.real_path(file)
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, 0, 0, ' edit')
+	menu := platform.Event{ kind: .mouse_down, button: 3, x: x, y: 50 }
+	editor.handle_event(&menu)!
+	assert editor.prompt == .project_menu
+	for _ in 0 .. 9 { send(mut editor, platform.key_down, 0, '') }
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'notes edit'
+	editor.open_path(peer.clone())!
+	project_click(mut editor, x, 122)
+	assert editor.document().path == os.real_path(file) && editor.document().is_dirty()
+
+	editor.handle_event(&menu)!
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, platform.key_f2, 0, '')
+	assert editor.prompt == .rename_project_entry
+	send(mut editor, 0, 0, 'renamed')
+	send(mut editor, platform.key_enter, 0, '')
+	updated := os.join_path(project, 'renamed', '資料', 'gamma', 'notes.txt')
+	assert editor.document().path == os.real_path(updated) && editor.document().is_dirty()
+	os.write_file(os.join_path(project, 'z-extra.txt'), 'extra')!
+	editor.check_disk_changes()
+	editor.open_path(peer.clone())!
+	project_click(mut editor, x, 122)
+	assert editor.document().path == os.real_path(updated)
+
+	project_click(mut editor, x, 50)
+	open_command_palette(mut editor, 'Fold Directory')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'notes edit'
+	editor.open_path(peer.clone())!
+	project_click(mut editor, x, 50)
+	project_click(mut editor, x, 50)
+	project_click(mut editor, x, 74)
+	assert editor.document().path == os.real_path(updated) && editor.document().is_dirty()
+	println('editor integration: directory folding preserves edits and survives rename, refresh, and collapse')
+}
+
 fn check_project_indent_guides(root &string) ! {
 	project := os.join_path(*root, 'sidebar indent guides')
 	source := os.join_path(project, 'source')

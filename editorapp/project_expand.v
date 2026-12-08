@@ -92,6 +92,10 @@ pub fn (mut tree ProjectTree) collapse_branch(index int) {
 		defer { drop_owned(empty) }
 		tree.replace_entries(index + 1, tree.descendants_end(index), &empty)
 		tree.entries[index].expanded = false
+		$if macos {
+			// Keep a manually collapsed folder closed when compact rows rebuild.
+			tree.entries[index].compact_stamp = tree.entries[index].directory_stamp
+		}
 		return
 	}
 	mut roots := []ProjectEntry{}

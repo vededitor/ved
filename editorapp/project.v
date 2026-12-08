@@ -107,10 +107,10 @@ pub fn (mut tree ProjectTree) toggle(index int) ! {
 
 // Load sole directory children so the sidebar can combine their path
 // components into one row while retaining an entry for each directory.
-pub fn (mut tree ProjectTree) load_compact_folders() {
+pub fn (mut tree ProjectTree) load_compact_folders(unfolded &map[string]bool) {
 	for index := 0; index < tree.entries.len; index++ {
 		if !tree.entries[index].folder || tree.entries[index].expanded
-			|| tree.entries[index].compact_stamp != none { continue }
+			|| tree.entries[index].compact_stamp != none || tree.entries[index].path in *unfolded { continue }
 		stamp := disk_stamp(&tree.entries[index].path)
 		if !stamp.is_directory() { continue }
 		depth := tree.entries[index].depth
@@ -124,6 +124,13 @@ pub fn (mut tree ProjectTree) load_compact_folders() {
 			tree.entries[index].directory_stamp = stamp
 		}
 	}
+}
+
+pub fn project_only_folder_child(path &string) ?string {
+	children := project_entries(path, 0, 2) or { return none }
+	defer { drop_owned(children) }
+	if children.len == 1 && children[0].folder { return children[0].path.clone() }
+	return none
 }
 
 fn (tree &ProjectTree) descendants_end(index int) int {

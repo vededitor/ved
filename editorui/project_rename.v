@@ -89,6 +89,7 @@ fn (mut editor Editor) move_project_entry(text &string, relocate bool) ! {
 		// Use the directory listing's spelling for subsequent project actions.
 		destination = editor.project.tree.entries[selected].path.clone()
 	}
+	editor.move_unfolded_project_folders(&move, &destination)
 	editor.rebuild_project_rows()
 	for row in 0 .. editor.tabs.len {
 		if path := move.retarget(&editor.tabs[row].document.path, &destination) {

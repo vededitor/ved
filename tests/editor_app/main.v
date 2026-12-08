@@ -170,6 +170,7 @@ fn main() {
 	$if macos { check_project_preview_tabs(&root) or { panic(err) } }
 	check_recursive_project_expansion(&root) or { panic(err) }
 	$if macos { check_compact_project_folders(&root) or { panic(err) } }
+	$if macos { check_project_folder_folding(&root) or { panic(err) } }
 	$if macos { check_project_indent_guides(&root) or { panic(err) } }
 	$if macos { check_project_sticky_rows(&root) or { panic(err) } }
 	check_auto_reveal_project_file(&root) or { panic(err) }
@@ -277,6 +278,7 @@ fn main() {
 			check_live_reveal_in_finder(&root) or { panic(err) }
 			check_live_open_in_default_app(&root) or { panic(err) }
 			check_live_compact_project(&root) or { panic(err) }
+			check_live_project_folder_folding(&root) or { panic(err) }
 			check_live_project_horizontal_scroll(&root) or { panic(err) }
 			check_live_project_tooltip(&root) or { panic(err) }
 			check_live_project_sticky_rows(&root) or { panic(err) }

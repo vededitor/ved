@@ -27,6 +27,8 @@ const project_branch_menu_items = [
 ]
 
 const find_in_folder_menu_item = ContextMenuItem{ .find_in_folder, 'Find in Folder…' }
+const unfold_directory_menu_item = ContextMenuItem{ .unfold_project_directory, 'Unfold Directory' }
+const fold_directory_menu_item = ContextMenuItem{ .fold_project_directory, 'Fold Directory' }
 
 const tab_menu_items = [
 	ContextMenuItem{ .keep_preview_tab, 'Keep Preview Tab' },
@@ -165,7 +167,9 @@ fn (editor &Editor) context_menu_base_count() int {
 	if editor.prompt == .document_menu { return document_menu_items.len }
 	target := editor.context_menu.target
 	if target < 0 { return 2 + project_branch_menu_items.len }
-	return project_menu_items.len + if editor.project_menu_has_branch(target) { project_branch_menu_items.len + 1 } else { 0 }
+	if !editor.project_menu_has_branch(target) { return project_menu_items.len }
+	folding := editor.project_folder_folding_command(target) != none
+	return project_menu_items.len + project_branch_menu_items.len + 1 + int(folding)
 }
 
 fn (editor &Editor) tab_menu_start(target int) int {
@@ -181,8 +185,15 @@ fn (editor &Editor) project_menu_item(target int, index int) ContextMenuItem {
 		return if index < 2 { project_menu_items[index] } else { project_branch_menu_items[index - 2] }
 	}
 	if !editor.project_menu_has_branch(target) || index < 4 { return project_menu_items[index] }
-	if index < 4 + project_branch_menu_items.len { return project_branch_menu_items[index - 4] }
-	if index == 4 + project_branch_menu_items.len { return find_in_folder_menu_item }
+	search := 4 + project_branch_menu_items.len
+	if index < search { return project_branch_menu_items[index - 4] }
+	if index == search { return find_in_folder_menu_item }
+	if folding := editor.project_folder_folding_command(target) {
+		if index == search + 1 {
+			return if folding == .unfold_project_directory { unfold_directory_menu_item } else { fold_directory_menu_item }
+		}
+		return project_menu_items[index - project_branch_menu_items.len - 2]
+	}
 	return project_menu_items[index - project_branch_menu_items.len - 1]
 }
 
