@@ -1,0 +1,7 @@
+import projectterminals
+fn consume(task projectterminals.SpawnInTerminal) {_=task}
+fn main() {
+ task:=projectterminals.SpawnInTerminal{command:'echo',args:['hello']}
+ consume(task)
+ consume(task) // expected: use of moved value
+}

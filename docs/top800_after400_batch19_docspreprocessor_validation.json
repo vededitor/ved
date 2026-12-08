@@ -1,0 +1,155 @@
+{
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a00ad8d",
+    "launcher_version": "V 0.5.3 a00ad8d",
+    "revision": "a00ad8d85bae2603dac4efb7081d614bdf7ae6ac",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "a00ad8d",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "83a7089988869015bec1c8e26ece63fae6d87381cf8b64e93125ee5288b51d89",
+    "ownership_executable_sha256": "83a7089988869015bec1c8e26ece63fae6d87381cf8b64e93125ee5288b51d89"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "status": "passed",
+  "execution_model": "verified_completed_module_gate",
+  "module": {
+    "rank": 409,
+    "module": "docspreprocessor",
+    "source_path": "crates/docs_preprocessor/src/main.rs",
+    "source_blob": "8d4c76c8abc2b65cad373a7455a01e9152116121",
+    "production_functions": 31,
+    "production_comment_tokens": 36,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "docspreprocessor/behavior_test.v",
+        "behavior_groups": 10,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "docspreprocessor/ownership_fixtures/action_escape.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch19/docspreprocessor/docspreprocessor_action_escape.v:6:9: error: cannot return a reference to local storage `resources`",
+        "passed": true
+      },
+      {
+        "fixture": "docspreprocessor/ownership_fixtures/book_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch19/docspreprocessor/docspreprocessor_book_move.v:7:10: error: use of moved value: `book`; move occurs because `book` has type `docspreprocessor.Book`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "aidiscovery": {
+        "aidiscovery/discovery.v": "7bdbc65169c2a7c9e46d84b6c064d47c8d11eac73e27c02e7acb4d952860994b",
+        "aidiscovery/discovery_test.v": "848fda61defa2e6c92f004140dc6ae6e2bbab45e1752a4081ccf8d07536ed3d3",
+        "aidiscovery/ownership_fixtures/moved_page.v.txt": "ea78f0721a8e26d6c0c1e9c4e020fe9f9cca283b74b93909ec1cee2305ad029c",
+        "aidiscovery/ownership_fixtures/positive_borrow.v.txt": "5b2e075fe680a1b9dc1e952677596a931212aeba36b23c1c96b8c4ce112166cc"
+      },
+      "keymapfile": {
+        "keymapfile/adapters.v": "7ea99728c5d0de24a4859cdf01481de84a7ed22e94797b88e8e1ea14f87d66e9",
+        "keymapfile/json.v": "fdb718d82ed96bc5e76f552155fddff9acaf27bd88591184453c304e2ecee2bd",
+        "keymapfile/keymap_file_test.v": "1df6e7d929825b1009774092ed1ec66c3f09110f7fabbf622c8b97bd5add7fb6",
+        "keymapfile/load.v": "77d7adeb6cf4f9dc64d06c2a630b989d3e1566eff7ee055633b5ed555bf03194",
+        "keymapfile/schema.v": "6c153689e7e0d98b2438e74d646b037897f47b1654398e35cca7b171fcb2e2f6",
+        "keymapfile/sequence.v": "622964eb8a4d7a968671df52a9f501bf0c23d2a18544fdc51e325ad3e0b15982",
+        "keymapfile/source_comments.v": "e36e3c72dc05fc4595123aa5bb780bcbb7111fc1e347e398e1fb461bfdd272a1",
+        "keymapfile/types.v": "a98ea1f06953b2cad92df0ec87ea208958be0d48414d50be02797fc9921e8c38",
+        "keymapfile/update.v": "1de8a749bc7b5fed45bd911afa40995219cfeabf5ec55b7762980661f3571782"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "docspreprocessor/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 10
+  },
+  "source_audit": {
+    "rank": 409,
+    "module": "docspreprocessor",
+    "source_path": "crates/docs_preprocessor/src/main.rs",
+    "source_blob": "8d4c76c8abc2b65cad373a7455a01e9152116121",
+    "production_functions": 31,
+    "production_comment_tokens": 36,
+    "passed": true
+  },
+  "fingerprints": {
+    "docspreprocessor/actions.v": "9c433bd5e500f0f5b80896ad0e3fc843233d2b0731d2d0f5a084031dffab898d",
+    "docspreprocessor/behavior_test.v": "b2c6353af7a13b6fbefbd8dcf5ce3587552a69b4483eaa7d1419f5c60294d0d6",
+    "docspreprocessor/ownership_fixtures/action_escape.v.txt": "7b6a67beda1925ea6d55c6f4ab6ed33ff5b26069761c84bff7f4daab66dc23f9",
+    "docspreprocessor/ownership_fixtures/book_move.v.txt": "61fe774c2d586097d7b79ca90e253fb23c68d5126473766faf39f4e23328803a",
+    "docspreprocessor/ownership_fixtures/positive.v.txt": "a05ca4425ad3aff15424cd73d8e2febcc1c59ddac6b6f4d767b1d0d0ea17a6ab",
+    "docspreprocessor/postprocess.v": "ee00203513324d1046b712b5c7e4a9242c3e8b630db360092909dbf63915d253",
+    "docspreprocessor/preprocess.v": "309606d5fde95bd34b98c6e6743071962ad096c98c1ec8e4e1c3cdb198f2dc9e",
+    "docspreprocessor/source_comments.v": "3a797dead1a384049bd3388789b1e8c83df2538137bff9d44570267a6fd887e6",
+    "docspreprocessor/types.v": "e7de215f1ebcdf302f613c1151ac21057fb894a6665869f6dfabff07fdb1c509",
+    "docspreprocessor/validator_checks.h": "6fff3087c3894234c2ad5346e2bc8c8a04f2fca25c94ba832b7fec375e9db18d"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch19.py": "2144eb2fc7d70961e9affcb2ebd511de8c588d1068fc427cab7e8ae0f18c6951",
+    "scripts/audit_top800_after400_batch19.py": "dad89871fa41f452f14d61b5828a3bd6bf99c678a45b56f985852c1eeaed56ed",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/docspreprocessor_translation.json": "70552542b90867b81fc2b902eab137424402f5a66967b75a8b92f94439d5d4f1"
+  }
+}

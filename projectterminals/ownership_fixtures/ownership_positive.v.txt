@@ -1,0 +1,7 @@
+import projectterminals
+fn inspect(task &projectterminals.SpawnInTerminal) {assert task.args.len==1}
+fn main() {
+ task:=projectterminals.SpawnInTerminal{command:'echo',args:['hello']}
+ inspect(&task)
+ inspect(&task)
+}

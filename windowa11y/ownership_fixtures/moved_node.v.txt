@@ -1,0 +1,9 @@
+module main
+import windowa11y as a
+fn main() {
+ mut nodes:=a.new_node_builder()
+ nodes.begin_frame(none)
+ node:=a.Node{label:'Owned'.to_owned()}
+ assert nodes.push_leaf(2,node)
+ _=node.children // expected: use of moved value
+}

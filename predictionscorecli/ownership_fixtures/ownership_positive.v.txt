@@ -1,0 +1,9 @@
+import predictionscorecli
+fn main() {
+ files := [predictionscorecli.RelatedFile{path:'project/file'.to_owned()}]
+ options := predictionscorecli.ContextOptions{}
+ filtered := predictionscorecli.filtered_related_files(&files,&options)
+ assert files.len==1 && filtered.len==1
+ clone := files.clone()
+ assert clone[0].path==files[0].path
+}

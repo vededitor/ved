@@ -1,0 +1,252 @@
+{
+  "rank": 403,
+  "module": "projectterminals",
+  "source_path": "crates/project/src/terminals.rs",
+  "source_bytes": 35238,
+  "source_lines": 925,
+  "source_blob": "4c9d0832843f00094a3af19462532fdd1c4b547a",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      742
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "active_entry_directory",
+      "rust_owner": "impl Project",
+      "source_line": 33,
+      "file": "projectterminals/terminals.v",
+      "symbols": [
+        "Project.active_entry_directory"
+      ]
+    },
+    {
+      "rust": "active_project_directory",
+      "rust_owner": "impl Project",
+      "source_line": 47,
+      "file": "projectterminals/terminals.v",
+      "symbols": [
+        "Project.active_project_directory"
+      ]
+    },
+    {
+      "rust": "first_project_directory",
+      "rust_owner": "impl Project",
+      "source_line": 55,
+      "file": "projectterminals/terminals.v",
+      "symbols": [
+        "Project.first_project_directory"
+      ]
+    },
+    {
+      "rust": "create_terminal_task",
+      "rust_owner": "impl Project",
+      "source_line": 65,
+      "file": "projectterminals/terminals.v",
+      "symbols": [
+        "Project.create_terminal_task"
+      ]
+    },
+    {
+      "rust": "create_terminal_shell",
+      "rust_owner": "impl Project",
+      "source_line": 285,
+      "file": "projectterminals/terminals.v",
+      "symbols": [
+        "Project.create_terminal_shell"
+      ]
+    },
+    {
+      "rust": "create_local_terminal",
+      "rust_owner": "impl Project",
+      "source_line": 293,
+      "file": "projectterminals/terminals.v",
+      "symbols": [
+        "Project.create_local_terminal"
+      ]
+    },
+    {
+      "rust": "create_terminal_shell_internal",
+      "rust_owner": "impl Project",
+      "source_line": 310,
+      "file": "projectterminals/terminals.v",
+      "symbols": [
+        "Project.create_terminal_shell_internal"
+      ]
+    },
+    {
+      "rust": "clone_terminal",
+      "rust_owner": "impl Project",
+      "source_line": 489,
+      "file": "projectterminals/terminals.v",
+      "symbols": [
+        "Project.clone_terminal"
+      ]
+    },
+    {
+      "rust": "terminal_settings",
+      "rust_owner": "impl Project",
+      "source_line": 536,
+      "file": "projectterminals/terminals.v",
+      "symbols": [
+        "Project.terminal_settings"
+      ]
+    },
+    {
+      "rust": "exec_in_shell",
+      "rust_owner": "impl Project",
+      "source_line": 553,
+      "file": "projectterminals/terminals.v",
+      "symbols": [
+        "Project.exec_in_shell"
+      ]
+    },
+    {
+      "rust": "resolve_directory_environment",
+      "rust_owner": "impl Project",
+      "source_line": 615,
+      "file": "projectterminals/terminals.v",
+      "symbols": [
+        "Project.resolve_directory_environment"
+      ]
+    },
+    {
+      "rust": "create_remote_shell",
+      "rust_owner": "free",
+      "source_line": 640,
+      "file": "projectterminals/terminals.v",
+      "symbols": [
+        "create_remote_shell"
+      ]
+    },
+    {
+      "rust": "format_task_for_activation",
+      "rust_owner": "free",
+      "source_line": 676,
+      "file": "projectterminals/quoting.v",
+      "symbols": [
+        "format_task_for_activation"
+      ]
+    },
+    {
+      "rust": "quote_prepared_task_arg_for_activation",
+      "rust_owner": "free",
+      "source_line": 702,
+      "file": "projectterminals/quoting.v",
+      "symbols": [
+        "quote_prepared_task_arg_for_activation"
+      ]
+    },
+    {
+      "rust": "quote_cmd_command_arg_for_outer_shell",
+      "rust_owner": "free",
+      "source_line": 728,
+      "file": "projectterminals/quoting.v",
+      "symbols": [
+        "quote_cmd_command_arg_for_outer_shell"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 110,
+      "text": "// Prepare a task for resolving the environment"
+    },
+    {
+      "source_line": 114,
+      "text": "// Scope the toolchain lookup to the worktree the terminal is being"
+    },
+    {
+      "source_line": 115,
+      "text": "// spawned in. Previously this iterated the active editor's worktree"
+    },
+    {
+      "source_line": 116,
+      "text": "// and then every visible worktree, so a Python toolchain persisted"
+    },
+    {
+      "source_line": 117,
+      "text": "// for worktree A would leak into a terminal opened in worktree B and"
+    },
+    {
+      "source_line": 118,
+      "text": "// inject (e.g.) `conda activate base` into a shell that has no"
+    },
+    {
+      "source_line": 119,
+      "text": "// business with conda."
+    },
+    {
+      "source_line": 293,
+      "text": "/// Creates a local terminal even if the project is remote."
+    },
+    {
+      "source_line": 294,
+      "text": "/// In remote projects: opens in Zed's launch directory (bypasses SSH)."
+    },
+    {
+      "source_line": 295,
+      "text": "/// In local projects: opens in the project directory (same as regular terminals)."
+    },
+    {
+      "source_line": 301,
+      "text": "// Remote project: don't use remote paths, let shell use Zed's cwd"
+    },
+    {
+      "source_line": 304,
+      "text": "// Local project: use project directory like normal terminals"
+    },
+    {
+      "source_line": 310,
+      "text": "/// Internal method for creating terminal shells."
+    },
+    {
+      "source_line": 311,
+      "text": "/// If force_local is true, creates a local terminal even if the project has a remote client."
+    },
+    {
+      "source_line": 312,
+      "text": "/// This allows \"breaking out\" to a local shell in remote projects."
+    },
+    {
+      "source_line": 335,
+      "text": "// See create_terminal_task: scope the toolchain lookup to the"
+    },
+    {
+      "source_line": 336,
+      "text": "// worktree the terminal is opened in, not the active editor's"
+    },
+    {
+      "source_line": 337,
+      "text": "// worktree or other visible worktrees."
+    },
+    {
+      "source_line": 381,
+      "text": "// Prepare a task for resolving the environment"
+    },
+    {
+      "source_line": 495,
+      "text": "// We cannot clone the task's terminal, as it will effectively re-spawn the task, which might not be desirable."
+    },
+    {
+      "source_line": 496,
+      "text": "// For now, create a new shell instead."
+    },
+    {
+      "source_line": 697,
+      "text": "// todo: this breaks for remotes to windows"
+    },
+    {
+      "source_line": 720,
+      "text": "// The /C argument is already a cmd command string from prepare_task_for_spawn."
+    },
+    {
+      "source_line": 721,
+      "text": "// Quoting it again for venv activation makes cmd see the quotes as literals."
+    }
+  ],
+  "ownership": "Owned task and terminal plans, real Arc/Weak terminal handles, immutable settings borrows and exclusive backend/project borrows. Native and async services receive typed owned plans.",
+  "adapters": "docs/projectterminals_adapters.md"
+}

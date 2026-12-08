@@ -1,0 +1,8 @@
+module main
+import docspreprocessor
+fn leak() &docspreprocessor.ActionDef {
+	resources := docspreprocessor.Resources{manifest: docspreprocessor.ActionManifest{actions: [docspreprocessor.ActionDef{name: 'action'.to_owned()}]}}
+	name := 'action'
+	return resources.find_action_by_name(&name) or { panic('missing') } // expected: cannot return a reference to local storage
+}
+fn main() { println(leak().name) }

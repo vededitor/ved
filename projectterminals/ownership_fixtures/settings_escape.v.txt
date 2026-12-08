@@ -1,0 +1,7 @@
+import projectterminals
+fn escape() &projectterminals.TerminalSettings {
+ project:=projectterminals.Project{}
+ directory:=projectterminals.Path{}
+ return project.terminal_settings(&directory) // expected: cannot return a reference to local storage
+}
+fn main() {println(escape().detect_venv)}

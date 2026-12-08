@@ -1,0 +1,8 @@
+module main
+import docspreprocessor
+fn consume(book docspreprocessor.Book) { println(book.items.len) }
+fn main() {
+	book := docspreprocessor.Book{}
+	consume(book)
+	println(book.items.len) // expected: use of moved value
+}

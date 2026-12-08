@@ -1,0 +1,163 @@
+{
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a00ad8d",
+    "launcher_version": "V 0.5.3 a00ad8d",
+    "revision": "a00ad8d85bae2603dac4efb7081d614bdf7ae6ac",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "a00ad8d",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "83a7089988869015bec1c8e26ece63fae6d87381cf8b64e93125ee5288b51d89",
+    "ownership_executable_sha256": "83a7089988869015bec1c8e26ece63fae6d87381cf8b64e93125ee5288b51d89"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "status": "passed",
+  "execution_model": "verified_completed_module_gate",
+  "module": {
+    "rank": 403,
+    "module": "projectterminals",
+    "source_path": "crates/project/src/terminals.rs",
+    "source_blob": "4c9d0832843f00094a3af19462532fdd1c4b547a",
+    "production_functions": 15,
+    "production_comment_tokens": 24,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "projectterminals/behavior_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "projectterminals/ownership_fixtures/settings_escape.v.txt",
+        "line": 5,
+        "diagnostic": "build/top800_after400_batch19/gitstageddiff_projectterminals/projectterminals_settings_escape.v:5:9: error: cannot return a reference to local storage `project`",
+        "passed": true
+      },
+      {
+        "fixture": "projectterminals/ownership_fixtures/task_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch19/gitstageddiff_projectterminals/projectterminals_task_move.v:6:10: error: use of moved value: `task`; move occurs because `task` has type `projectterminals.SpawnInTerminal`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "shellbuilder": {
+        "shellbuilder/behavior_test.v": "5224bcc11a4b63fa3748593360ed8ab369bf9e778fc11e63d3f09541c78bcc67",
+        "shellbuilder/ownership_fixtures/builder_move.v.txt": "0390cef803d8812ec6abca0cb869eecb047edafc609f736566a90bd3e721316e",
+        "shellbuilder/ownership_fixtures/command_move.v.txt": "f8c2728a19c29b34243ba25c867b4cbe7b68d90365a92644b80206b61bf741ff",
+        "shellbuilder/ownership_fixtures/positive.v.txt": "a7d2b7e4a268cfedf97d96a0bbc9fb73b8f7cdd5ef4f579e53bfb25d9af866da",
+        "shellbuilder/ownership_fixtures/task_command_move.v.txt": "266bdc6860e2c0b8394557cba08dfb18f5244e3e574184ff8104887bfe75776c",
+        "shellbuilder/shell_builder.v": "aa9b5a4ff34ef7f7361c41cbd2ee3bd2b797b8a0ebe097d9fc6757b1b414bd80"
+      },
+      "shellutil": {
+        "shellutil/behavior_test.v": "958e02ac55579530157bade8c2d01a283f53aba215fc87eaa5063f2d17d5a637",
+        "shellutil/json.v": "2fc642c59894a98b128fa02529f0e79707564ffd28c9b94e7d529d95b7544bbe",
+        "shellutil/json_lexical_test.v": "b1010c3b99e8001bae893822f33dceaabbd4d0cf84f40a3252442be7231568fb",
+        "shellutil/json_spans.v": "d05ecf51c7b55773566d8c2eef64f488a98ea30f1b91356683b49ecf144c65e6",
+        "shellutil/ownership_fixtures/borrowed_args_escape.v.txt": "61268cb88c79b05f5244afdd0af85f6b2f644202ef44fda4de579535ec8be292",
+        "shellutil/ownership_fixtures/borrowed_quote_escape.v.txt": "72a53ea3c96b3cb77467422314f740acfa6a554292b2f6dcfec17640ae28273c",
+        "shellutil/ownership_fixtures/moved_shell.v.txt": "ab0c85ea5f14bdc331b012fa762351415df99610ea65f0be713cc5dd8dc22c7b",
+        "shellutil/ownership_fixtures/program_args_owner_escape.v.txt": "3b4ee54ccd29a55fd92173208497e1d38d58a4fafcb3cd324a3af454b1c612fe",
+        "shellutil/quoting.v": "24b898050f9b78294e5d3811a4cef076c264a71ba98f7f6a1131866f7257cb09",
+        "shellutil/runtime.v": "4b7daa6ea5dd31fcfa6f14a1225c3dd8c2dfa7c532196f39ed3cc3312ece851a",
+        "shellutil/runtime_test.v": "d62cf1138a661f2f0ffd70d0644d329e1313ee42ecdfaa479f57f94309ff00c4",
+        "shellutil/shell.v": "7a6d4c20b044ee15cc759fa5340b6735a2b0ffe08d241078abe325fb70248c86",
+        "shellutil/shlex.v": "d4bd806980899ac98ff946625ccbd2c3d6036f8ea1f0c266fd60f5bc19a42ef5",
+        "shellutil/source_comments.v": "87b852dadc715693b0b338328ba18855cbb04b2d339ef01dc570b703c07448b6",
+        "shellutil/types.v": "e6d1a992014866f25791025e08148bd5c029c5f3ff0b212e1a6b76236dcb30f4",
+        "shellutil/unicode.v": "4b42de7bc633caa6556f0c957f121ed120facdbce8ebb8140bb01808a4b00485",
+        "shellutil/variables.v": "50be338da3ce873e3e4062bbec1ceb351f9265a0a64acb33e4212a5d03b5fe02"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "projectterminals/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "source_audit": {
+    "rank": 403,
+    "module": "projectterminals",
+    "source_path": "crates/project/src/terminals.rs",
+    "source_blob": "4c9d0832843f00094a3af19462532fdd1c4b547a",
+    "production_functions": 15,
+    "production_comment_tokens": 24,
+    "passed": true
+  },
+  "fingerprints": {
+    "projectterminals/behavior_test.v": "56f27633f9ddeefb5e1d989938421a79fedfd80b7c7365f33d76d4fc435f5c80",
+    "projectterminals/cleanup_probe.h": "85a16f7d95eea3af7f56161df354fed1285c287f7c385f7fe71939c923812b43",
+    "projectterminals/ownership_fixtures/ownership_positive.v.txt": "2d4c3403858626ce6425a0e7ebf60247923aacb11edc1385640999b134f2bd54",
+    "projectterminals/ownership_fixtures/settings_escape.v.txt": "4fb7484c2c931d563ecd4b782713908c1d26a47066a124e8cc011a5ee90d1c0c",
+    "projectterminals/ownership_fixtures/task_move.v.txt": "32a4d262fd6b3f39865bd4065ae6617320d812d399b483a1a7236ac78aa347da",
+    "projectterminals/quoting.v": "371ce29032dad2b617a238eceb3072daa457f6237ea57f9f98528f0e0ec73226",
+    "projectterminals/source_comments.v": "4f37d858cd223e7aac82e5d4dd6d5fede3b039b77ebc31777b80992d16a50a7b",
+    "projectterminals/terminals.v": "66ac1adec0c807b5d324750509dd26571fc09f77dbf5b6f1aea79846a810ff28"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch19.py": "2144eb2fc7d70961e9affcb2ebd511de8c588d1068fc427cab7e8ae0f18c6951",
+    "scripts/audit_top800_after400_batch19.py": "dad89871fa41f452f14d61b5828a3bd6bf99c678a45b56f985852c1eeaed56ed",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/projectterminals_translation.json": "8be754c616f9d0ef08a5996df8c493166e4b5876f5290a7e1633eb92856b2599"
+  }
+}

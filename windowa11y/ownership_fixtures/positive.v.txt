@@ -1,0 +1,13 @@
+module main
+import windowa11y as a
+fn main() {
+ mut nodes:=a.new_node_builder()
+ nodes.begin_frame('Owned'.to_owned())
+ mut subtree:=a.new_subtree(0,nodes)
+ assert subtree.push_child(2,a.Node{label:'Child'.to_owned()})
+ subtree.parent_node().label='Parent'.to_owned()
+ nodes=subtree.finish()
+ update:=nodes.finalize()
+ assert update.nodes.len==2
+ println('windowa11y ownership positive passed')
+}

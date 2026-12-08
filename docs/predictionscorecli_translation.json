@@ -1,0 +1,180 @@
+{
+  "module": "predictionscorecli",
+  "rank": 415,
+  "source_path": "crates/edit_prediction_cli/src/score.rs",
+  "source_blob": "3442886fea18eb1e9329a0691b64a756ab74f8dc",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      842
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "run_scoring",
+      "rust_owner": "free",
+      "source_line": 24,
+      "file": "predictionscorecli/scoring.v",
+      "symbols": [
+        "run_scoring",
+        "score_snapshot"
+      ]
+    },
+    {
+      "rust": "run_context_coverage_scoring",
+      "rust_owner": "free",
+      "source_line": 163,
+      "file": "predictionscorecli/scoring.v",
+      "symbols": [
+        "run_context_coverage_scoring"
+      ]
+    },
+    {
+      "rust": "context_excerpts",
+      "rust_owner": "free",
+      "source_line": 203,
+      "file": "predictionscorecli/scoring.v",
+      "symbols": [
+        "context_excerpts"
+      ]
+    },
+    {
+      "rust": "filtered_related_files",
+      "rust_owner": "free",
+      "source_line": 250,
+      "file": "predictionscorecli/scoring.v",
+      "symbols": [
+        "filtered_related_files"
+      ]
+    },
+    {
+      "rust": "retrieved_context_bytes",
+      "rust_owner": "free",
+      "source_line": 281,
+      "file": "predictionscorecli/scoring.v",
+      "symbols": [
+        "retrieved_context_bytes"
+      ]
+    },
+    {
+      "rust": "print_report",
+      "rust_owner": "free",
+      "source_line": 302,
+      "file": "predictionscorecli/report.v",
+      "symbols": [
+        "print_report",
+        "report_text"
+      ]
+    },
+    {
+      "rust": "print_context_coverage_report",
+      "rust_owner": "free",
+      "source_line": 596,
+      "file": "predictionscorecli/report.v",
+      "symbols": [
+        "print_context_coverage_report",
+        "context_coverage_report_text"
+      ]
+    },
+    {
+      "rust": "print_prf_line",
+      "rust_owner": "free",
+      "source_line": 710,
+      "file": "predictionscorecli/report.v",
+      "symbols": [
+        "print_prf_line",
+        "prf_line_text"
+      ]
+    },
+    {
+      "rust": "percentile",
+      "rust_owner": "free",
+      "source_line": 755,
+      "file": "predictionscorecli/report.v",
+      "symbols": [
+        "percentile"
+      ]
+    },
+    {
+      "rust": "sorted_token_counts",
+      "rust_owner": "free",
+      "source_line": 763,
+      "file": "predictionscorecli/report.v",
+      "symbols": [
+        "sorted_token_counts"
+      ]
+    },
+    {
+      "rust": "truncate_name",
+      "rust_owner": "free",
+      "source_line": 779,
+      "file": "predictionscorecli/report.v",
+      "symbols": [
+        "truncate_name"
+      ]
+    },
+    {
+      "rust": "compute_summary",
+      "rust_owner": "free",
+      "source_line": 789,
+      "file": "predictionscorecli/report.v",
+      "symbols": [
+        "compute_summary"
+      ]
+    },
+    {
+      "rust": "write_summary_json",
+      "rust_owner": "free",
+      "source_line": 823,
+      "file": "predictionscorecli/report.v",
+      "symbols": [
+        "write_summary_json"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 230,
+      "text": "// First component is a project name which is not present in expected patch, skip it"
+    },
+    {
+      "source_line": 342,
+      "text": "// Get QA results for this prediction if available"
+    },
+    {
+      "source_line": 353,
+      "text": "// Format wrong editable region metric"
+    },
+    {
+      "source_line": 360,
+      "text": "// Format cursor metric"
+    },
+    {
+      "source_line": 386,
+      "text": "// Token change percentiles need the raw per-prediction values, so"
+    },
+    {
+      "source_line": 387,
+      "text": "// they are collected here rather than in `compute_summary`."
+    },
+    {
+      "source_line": 547,
+      "text": "// Print token change percentile summary (only for predictions with a patch)"
+    },
+    {
+      "source_line": 710,
+      "text": "/// Print one \"P/R/F1 avg + pooled TP/FP/FN\" summary line, or nothing when"
+    },
+    {
+      "source_line": 711,
+      "text": "/// the metric was never evaluated."
+    },
+    {
+      "source_line": 767,
+      "text": "// Sum before sorting so each total comes from one prediction."
+    }
+  ],
+  "ownership": "Background scoring moves an owned Example snapshot, service table and context options into a V worker. Read-only collection/report APIs borrow inputs; clone explicitly duplicates string/collection owners.",
+  "adapters": "docs/predictionscorecli_adapters.md"
+}

@@ -1,0 +1,139 @@
+{
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a00ad8d",
+    "launcher_version": "V 0.5.3 a00ad8d",
+    "revision": "a00ad8d85bae2603dac4efb7081d614bdf7ae6ac",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "a00ad8d",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "83a7089988869015bec1c8e26ece63fae6d87381cf8b64e93125ee5288b51d89",
+    "ownership_executable_sha256": "83a7089988869015bec1c8e26ece63fae6d87381cf8b64e93125ee5288b51d89"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "status": "passed",
+  "execution_model": "verified_completed_module_gate",
+  "module": {
+    "rank": 415,
+    "module": "predictionscorecli",
+    "source_path": "crates/edit_prediction_cli/src/score.rs",
+    "source_blob": "3442886fea18eb1e9329a0691b64a756ab74f8dc",
+    "production_functions": 13,
+    "production_comment_tokens": 10,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "predictionscorecli/score_test.v",
+        "behavior_groups": 10,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "predictionscorecli/ownership_fixtures/ownership_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch19/predictionscorecli/predictionscorecli_ownership_move.v:6:10: error: use of moved value: `example.spec.name`; move occurs because `example.spec.name` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "predictionmetrics": {
+        "predictionmetrics/adapters.v": "4fb19ac8e17d2f158fa94bbde8a69302b437302c0ec17e89660c85050415f5a3",
+        "predictionmetrics/aggregates.v": "4ed78d060e745e8d2b5f39bd1dd705af42a82ab0ca74e62ff946e732c19ad06d",
+        "predictionmetrics/ownership_fixtures/positive.v.txt": "3220a108877142315dd566a8472ff2ab2022eae752fcabf2a12d139ceca8f7e3",
+        "predictionmetrics/ownership_fixtures/score_escape.v.txt": "b76c97066c8f2b84e7aeb39cd6444581b1ac2c92c73d8abefbc00f6c98ed2c3b",
+        "predictionmetrics/ownership_fixtures/summary_move.v.txt": "d25c109d1fae6ef7ba543ecb677b3306284696683ba489f10fcebfe7a79bd265",
+        "predictionmetrics/summary.v": "30c969205827bbe9b52153af24fe74397276a111e1707978e29953bf9a959a3a",
+        "predictionmetrics/summary_test.v": "bcaefb1d8b766b91bea0d585c4fbdc2f379eae7b0c2c209be8373a1268734d5e",
+        "predictionmetrics/types.v": "6dacfeb0eeb367b3edb595f2acc76902584d63a1a5322642a747e81b634d2521"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "predictionscorecli/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 10
+  },
+  "source_audit": {
+    "rank": 415,
+    "module": "predictionscorecli",
+    "source_path": "crates/edit_prediction_cli/src/score.rs",
+    "source_blob": "3442886fea18eb1e9329a0691b64a756ab74f8dc",
+    "production_functions": 13,
+    "production_comment_tokens": 10,
+    "passed": true
+  },
+  "fingerprints": {
+    "predictionscorecli/ownership_fixtures/ownership_move.v.txt": "ecf6701b8990e77ed230d9d4c1e3f40ca1f7ba6e59601fb08fdfd8bedc0c9323",
+    "predictionscorecli/ownership_fixtures/ownership_positive.v.txt": "4f798a2eab769ab2e14cc29c5e9948d5e224300bdeedfc78bae19a44554d6be5",
+    "predictionscorecli/report.v": "e8d1a1e0ca2e99634fc99eb6186d06c1a2eca3873b6f18adb8a78ce8d13d2225",
+    "predictionscorecli/score_test.v": "89387c128faca750667ff32cc6b7a7e670df10bbb01317cf986427804f7f7866",
+    "predictionscorecli/scoring.v": "a154a9f7b5937e66a3cf46164aaa8ba2295452cbb52bc682a892749ffb1adcf3",
+    "predictionscorecli/source_comments.v": "8d7cdb0744c4fa3d8d1db91ca5ce42badc3ead938c00f581057238e8d3e9d45f",
+    "predictionscorecli/types.v": "8dd98ab07e5d76f68600b39f619725bef278df99575f0246b7a2c6fff5f57ffb"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch19.py": "2144eb2fc7d70961e9affcb2ebd511de8c588d1068fc427cab7e8ae0f18c6951",
+    "scripts/audit_top800_after400_batch19.py": "dad89871fa41f452f14d61b5828a3bd6bf99c678a45b56f985852c1eeaed56ed",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/predictionscorecli_translation.json": "cb478439e1533d083ffc52eea8d123c20c2f42129936ad8f0ec0d0237de04719"
+  }
+}

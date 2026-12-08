@@ -1,0 +1,134 @@
+{
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a00ad8d",
+    "launcher_version": "V 0.5.3 a00ad8d",
+    "revision": "a00ad8d85bae2603dac4efb7081d614bdf7ae6ac",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "a00ad8d",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "83a7089988869015bec1c8e26ece63fae6d87381cf8b64e93125ee5288b51d89",
+    "ownership_executable_sha256": "83a7089988869015bec1c8e26ece63fae6d87381cf8b64e93125ee5288b51d89"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "status": "passed",
+  "execution_model": "verified_completed_module_gate",
+  "module": {
+    "rank": 406,
+    "module": "windowa11y",
+    "source_path": "crates/gpui/src/window/a11y.rs",
+    "source_blob": "5b63821232a73dcdcac5bb7c402b7b31645982e1",
+    "production_functions": 32,
+    "production_comment_tokens": 198,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "windowa11y/a11y_test.v",
+        "behavior_groups": 3,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "windowa11y/ownership_fixtures/borrowed_builder.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch19/windowa11y/windowa11y_borrowed_builder.v:8:10: error: use of moved value: `nodes`; move occurs because `nodes` has type `windowa11y.A11yNodeBuilder`, which does not implement `Copy`; value moved into function `windowa11y.new_subtree`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "windowa11y/ownership_fixtures/moved_node.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch19/windowa11y/windowa11y_moved_node.v:8:4: error: use of moved value: `node`; move occurs because `node` has type `windowa11y.Node`, which does not implement `Copy`; value moved into function `windowa11y.A11yNodeBuilder.push_leaf`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "windowa11y/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 3
+  },
+  "source_audit": {
+    "rank": 406,
+    "module": "windowa11y",
+    "source_path": "crates/gpui/src/window/a11y.rs",
+    "source_blob": "5b63821232a73dcdcac5bb7c402b7b31645982e1",
+    "production_functions": 32,
+    "production_comment_tokens": 198,
+    "passed": true
+  },
+  "fingerprints": {
+    "windowa11y/a11y.v": "5a3f4830bd6622881460d5e055b225a1aca7fd57b5415cc676f81db3cbc95649",
+    "windowa11y/a11y_test.v": "c25fdb532957ef9083691fd862a422403a354a12dcf75f88aa2ea3de2848d2ea",
+    "windowa11y/hash.v": "7d8a627bbe9238aa7109c395732e477144868100f67933243ffe549fece38241",
+    "windowa11y/ownership_fixtures/borrowed_builder.v.txt": "84c29071bdd7129d0abd5956b39bad8faf2e8550422c96fd89ec0f58433258b4",
+    "windowa11y/ownership_fixtures/moved_node.v.txt": "b960c174f21d871df2966c65c6d2b56aba6ebe9d407f857732d8e76c57620a5d",
+    "windowa11y/ownership_fixtures/positive.v.txt": "aba37476371a7561c23fd98b7516dccbc9e6a6904d19a73c969964cd7d0aba76",
+    "windowa11y/source_comments.v": "704a9c6d799af05010e9b572601ed88f3dca9285ec4541ec7223316062441c51"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch19.py": "2144eb2fc7d70961e9affcb2ebd511de8c588d1068fc427cab7e8ae0f18c6951",
+    "scripts/audit_top800_after400_batch19.py": "dad89871fa41f452f14d61b5828a3bd6bf99c678a45b56f985852c1eeaed56ed",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/windowa11y_translation.json": "5529cae24f2865219ccf36ca31a44ea4cdd32384fd8371aafe900a0d97987e1a"
+  }
+}

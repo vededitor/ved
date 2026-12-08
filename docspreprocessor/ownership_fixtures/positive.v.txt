@@ -1,0 +1,15 @@
+module main
+import docspreprocessor
+fn main() {
+	resources := docspreprocessor.Resources{manifest: docspreprocessor.ActionManifest{actions: [docspreprocessor.ActionDef{name: 'action'.to_owned(), human_name: 'A'.to_owned()}]}}
+	name := 'action'
+	action := resources.find_action_by_name(&name) or { panic('missing') }
+	assert action.human_name == 'A'
+	mut book := docspreprocessor.Book{items: [docspreprocessor.BookItem{kind: .chapter, chapter: docspreprocessor.Chapter{name: 'Owned'.to_owned(), path: 'owned.md'.to_owned(), content: '---\ntitle: Owned\n---\n{#action action}'.to_owned()}}]}
+	mut issues := []docspreprocessor.PreprocessorError{}
+	docspreprocessor.handle_frontmatter(mut book, mut issues)
+	docspreprocessor.template_and_validate_actions(mut book, &resources, mut issues)
+	assert book.items[0].chapter.content.contains('<code class="hljs">A</code>')
+	assert resources.manifest.actions[0].name == 'action'
+	assert issues.len == 0
+}

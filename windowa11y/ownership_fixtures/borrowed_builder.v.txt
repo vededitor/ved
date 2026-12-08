@@ -1,0 +1,10 @@
+module main
+import windowa11y as a
+fn consume(nodes a.A11yNodeBuilder) { _=nodes.focus }
+fn main() {
+ mut nodes:=a.new_node_builder()
+ nodes.begin_frame(none)
+ mut subtree:=a.new_subtree(0,nodes)
+ consume(nodes) // expected: use of moved value
+ _=subtree.parent_node()
+}

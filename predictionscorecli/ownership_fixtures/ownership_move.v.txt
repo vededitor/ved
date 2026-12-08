@@ -1,0 +1,7 @@
+import predictionscorecli
+fn consume(example predictionscorecli.Example) {println(example.spec.name)}
+fn main() {
+ example := predictionscorecli.Example{spec:predictionscorecli.Spec{name:'owned'.to_owned()}}
+ consume(example)
+ println(example.spec.name) // expected: use of moved value
+}
