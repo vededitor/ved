@@ -1,0 +1,9 @@
+module main
+import collabextensionsquery
+fn main() {
+	extension := collabextensionsquery.Extension{external_id: 'extension', name: 'Name'}
+	version := collabextensionsquery.ExtensionVersion{version: '1.0.0', authors: 'A'}
+	metadata := collabextensionsquery.metadata_from_extension_and_version(extension, version)
+	println(metadata.id)
+	println(extension.name) // expected: use of moved value: `extension`
+}

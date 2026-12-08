@@ -1,0 +1,89 @@
+{
+  "module": "collabextensionsquery",
+  "rank": 852,
+  "source_path": "crates/collab/src/db/queries/extensions.rs",
+  "source_blob": "dcc7aa72f571d85833e40ebc7375fa49196df1e6",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      316
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "get_latest_versions_for_extensions",
+      "rust_owner": "impl Database",
+      "source_line": 10,
+      "file": "collabextensionsquery/queries.v",
+      "symbols": [
+        "Database.get_latest_versions_for_extensions"
+      ]
+    },
+    {
+      "rust": "get_extension",
+      "rust_owner": "impl Database",
+      "source_line": 63,
+      "file": "collabextensionsquery/queries.v",
+      "symbols": [
+        "Database.get_extension"
+      ]
+    },
+    {
+      "rust": "get_known_extension_versions",
+      "rust_owner": "impl Database",
+      "source_line": 88,
+      "file": "collabextensionsquery/queries.v",
+      "symbols": [
+        "Database.get_known_extension_versions"
+      ]
+    },
+    {
+      "rust": "insert_extension_versions",
+      "rust_owner": "impl Database",
+      "source_line": 123,
+      "file": "collabextensionsquery/queries.v",
+      "symbols": [
+        "Database.insert_extension_versions"
+      ]
+    },
+    {
+      "rust": "record_extension_download",
+      "rust_owner": "impl Database",
+      "source_line": 236,
+      "file": "collabextensionsquery/queries.v",
+      "symbols": [
+        "Database.record_extension_download"
+      ]
+    },
+    {
+      "rust": "metadata_from_extension_and_version",
+      "rust_owner": "free",
+      "source_line": 282,
+      "file": "collabextensionsquery/queries.v",
+      "symbols": [
+        "metadata_from_extension_and_version"
+      ]
+    },
+    {
+      "rust": "convert_time_to_chrono",
+      "rust_owner": "free",
+      "source_line": 310,
+      "file": "collabextensionsquery/queries.v",
+      "symbols": [
+        "convert_time_to_chrono"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 154,
+      "text": "// Sqlite"
+    }
+  ],
+  "integration_boundaries": [
+    "Typed mutable Backend models the missing SeaORM database, with transaction rollback, returned owned models, SQLite non-returning insertion fallback, and explicit errors from an unwired backend.",
+    "Strict SemVer ordering, inclusive schema/WASM constraints, insertion selection, duplicate handling, download accounting, lexical known-version sorting and metadata conversion are implemented in this module.",
+    "Await boundaries use completion-returning adapter calls; the actual asynchronous SQL driver is an integration dependency."
+  ]
+}

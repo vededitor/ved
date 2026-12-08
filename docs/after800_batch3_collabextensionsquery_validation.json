@@ -1,0 +1,129 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c14e93e",
+    "launcher_version": "V 0.5.3 c14e93e",
+    "revision": "c14e93ee0cdade3ba3dde2d89482a8ae28f99278",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "c14e93e",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "9b75f1da6f7f8f27393d65553b765cacca53379f84bed2be37f85c312cb73bac",
+    "ownership_executable_sha256": "9b75f1da6f7f8f27393d65553b765cacca53379f84bed2be37f85c312cb73bac"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch3.py": "e07f1d9d42926e49071af6c361ae1675aced66f882de8555b1f9bc41cb00dd12",
+    "scripts/audit_after800_batch3.py": "71e9e65656d17ebf8feff54c372a7235622870dabc11389f33569a4848f5cbe8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/collabextensionsquery_translation.json": "e1fb800c9ef61054a69296427998980a1b90181c0a69a7411500f8ae66cb963e"
+  },
+  "source_audit": {
+    "rank": 852,
+    "module": "collabextensionsquery",
+    "source_path": "crates/collab/src/db/queries/extensions.rs",
+    "source_blob": "dcc7aa72f571d85833e40ebc7375fa49196df1e6",
+    "production_functions": 7,
+    "production_comment_tokens": 1,
+    "passed": true
+  },
+  "module": {
+    "rank": 852,
+    "module": "collabextensionsquery",
+    "source_path": "crates/collab/src/db/queries/extensions.rs",
+    "source_blob": "dcc7aa72f571d85833e40ebc7375fa49196df1e6",
+    "production_functions": 7,
+    "production_comment_tokens": 1,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "collabextensionsquery/behavior_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "collabextensionsquery/ownership_fixtures/record_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/after800_batch3/collabextensionsquery_editorlinkedranges/collabextensionsquery_record_move.v:8:10: error: use of moved value: `extension`; move occurs because `extension` has type `collabextensionsquery.Extension`, which does not implement `Copy`; value moved into function `collabextensionsquery.metadata_from_extension_and_version`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "collabextensionsquery/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "collabextensionsquery/behavior_test.v": "f802d01d9a9ce53ec7fabb6133486453458c478013a4616db45aa1a3bdb04bda",
+    "collabextensionsquery/ownership_fixtures/positive.v.txt": "abe5550a4899c871da9c5d9145c9d2a4458495d360f0758d56009884aff98c7e",
+    "collabextensionsquery/ownership_fixtures/record_move.v.txt": "53cf3a45bbbcefba6a2c3893f5afdde640badd9b10a426513d81ed17126c02d2",
+    "collabextensionsquery/queries.v": "cfc76bac1bd7b75c20334aa916981bfab4cbc05c9f6b923491a8a2e4e3f90e9d",
+    "collabextensionsquery/semver.v": "c5d6385924297a92b1cf995840aa91ac00aeb5cc2cdea0f6a5d55a256e277806",
+    "collabextensionsquery/source_comments.v": "5ce760e35f9220fca674f474a851472afe8247ac71767bb092923ea0c8ce3d2f",
+    "collabextensionsquery/types.v": "a1244ee18f59ee1a5cd5f811ebbec9b47525eed4d5cad14a822257b94d07b96d"
+  }
+}

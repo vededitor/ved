@@ -1,0 +1,14 @@
+module main
+import editorlinkedranges as linked
+fn main() {
+    snapshot := linked.BufferSnapshot{text: 'abcdef'.to_owned(), anchor_offsets: {u64(1): 1, 2: 4, 3: 2, 4: 3}}
+    range := linked.AnchorRange{linked.Anchor{1}, linked.Anchor{2}}
+    mut cache := linked.LinkedEditingRanges{by_buffer: {u64(5): [linked.RangeGroup{range, [range]}]}}
+    found := cache.get(5, linked.AnchorRange{linked.Anchor{3}, linked.Anchor{4}}, &snapshot) or { panic('missing match') }
+    cache.clear()
+    assert found.siblings.len == 1
+    text := linked.shared_text('owned'.to_owned())
+    other := text.clone()
+    drop_owned(text)
+    assert other.get().value == 'owned'
+}

@@ -1,0 +1,10 @@
+module main
+import collabextensionsquery
+fn main() {
+	extension := collabextensionsquery.Extension{external_id: 'extension', name: 'Name'}
+	copy := extension.clone()
+	version := collabextensionsquery.ExtensionVersion{version: '1.0.0', authors: 'A, B'}
+	metadata := collabextensionsquery.metadata_from_extension_and_version(extension, version)
+	assert metadata.manifest.authors == ['A', 'B']
+	assert copy.name == 'Name'
+}

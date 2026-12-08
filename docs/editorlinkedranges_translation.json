@@ -1,0 +1,187 @@
+{
+  "module": "editorlinkedranges",
+  "rank": 858,
+  "source_path": "crates/editor/src/linked_editing_ranges.rs",
+  "source_blob": "148bb27addecfb4982625a2d6129e7d3827d7883",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      233
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "get",
+      "rust_owner": "impl LinkedEditingRanges",
+      "source_line": 18,
+      "file": "editorlinkedranges/ranges.v",
+      "symbols": [
+        "LinkedEditingRanges.get"
+      ]
+    },
+    {
+      "rust": "is_empty",
+      "rust_owner": "impl LinkedEditingRanges",
+      "source_line": 35,
+      "file": "editorlinkedranges/ranges.v",
+      "symbols": [
+        "LinkedEditingRanges.is_empty"
+      ]
+    },
+    {
+      "rust": "clear",
+      "rust_owner": "impl LinkedEditingRanges",
+      "source_line": 39,
+      "file": "editorlinkedranges/ranges.v",
+      "symbols": [
+        "LinkedEditingRanges.clear"
+      ]
+    },
+    {
+      "rust": "refresh_linked_ranges",
+      "rust_owner": "free",
+      "source_line": 46,
+      "file": "editorlinkedranges/ranges.v",
+      "symbols": [
+        "refresh_linked_ranges",
+        "RefreshTask.run",
+        "run_refresh",
+        "collect_applicable",
+        "start_requests",
+        "finish_request",
+        "sibling_groups"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl LinkedEdits",
+      "source_line": 172,
+      "file": "editorlinkedranges/edits.v",
+      "symbols": [
+        "new_linked_edits"
+      ]
+    },
+    {
+      "rust": "push",
+      "rust_owner": "impl LinkedEdits",
+      "source_line": 176,
+      "file": "editorlinkedranges/edits.v",
+      "symbols": [
+        "LinkedEdits.push",
+        "LinkedEdits.append_group"
+      ]
+    },
+    {
+      "rust": "apply",
+      "rust_owner": "impl LinkedEdits",
+      "source_line": 195,
+      "file": "editorlinkedranges/edits.v",
+      "symbols": [
+        "LinkedEdits.apply"
+      ]
+    },
+    {
+      "rust": "apply_with_left_expansion",
+      "rust_owner": "impl LinkedEdits",
+      "source_line": 201,
+      "file": "editorlinkedranges/edits.v",
+      "symbols": [
+        "LinkedEdits.apply_with_left_expansion"
+      ]
+    },
+    {
+      "rust": "apply_inner",
+      "rust_owner": "impl LinkedEdits",
+      "source_line": 209,
+      "file": "editorlinkedranges/edits.v",
+      "symbols": [
+        "LinkedEdits.apply_inner",
+        "apply_edits",
+        "apply_buffer_edits"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 13,
+      "text": "/// Ranges are non-overlapping and sorted by .0 (thus, [x + 1].start > [x].end must hold)"
+    },
+    {
+      "source_line": 28,
+      "text": "// None of the linked ranges contains `anchor`."
+    },
+    {
+      "source_line": 46,
+      "text": "// TODO do not refresh anything at all, if the settings/capabilities do not have it enabled."
+    },
+    {
+      "source_line": 93,
+      "text": "// Find the range containing our current selection."
+    },
+    {
+      "source_line": 94,
+      "text": "// We might not find one, because the selection contains both the start and end of the contained range"
+    },
+    {
+      "source_line": 95,
+      "text": "// (think of selecting <`html>foo`</html> - even though there's a matching closing tag, the selection goes beyond the range of the opening tag)"
+    },
+    {
+      "source_line": 96,
+      "text": "// or the language server may not have returned any ranges."
+    },
+    {
+      "source_line": 105,
+      "text": "// Now link every range as each-others sibling."
+    },
+    {
+      "source_line": 165,
+      "text": "/// Accumulates edits destined for linked editing ranges, for example, matching"
+    },
+    {
+      "source_line": 166,
+      "text": "/// HTML/JSX tags, across one or more buffers. Edits are stored as anchor ranges"
+    },
+    {
+      "source_line": 167,
+      "text": "/// so they track buffer changes and are only resolved to concrete points at"
+    },
+    {
+      "source_line": 168,
+      "text": "/// apply time."
+    },
+    {
+      "source_line": 176,
+      "text": "/// Queries the editor's linked editing ranges for the given anchor range and, if any"
+    },
+    {
+      "source_line": 177,
+      "text": "/// are found, records them paired with `text` for later application."
+    },
+    {
+      "source_line": 195,
+      "text": "/// Resolves all stored anchor ranges to points using the current buffer snapshot,"
+    },
+    {
+      "source_line": 196,
+      "text": "/// sorts them, and applies the edits."
+    },
+    {
+      "source_line": 201,
+      "text": "/// Like [`apply`](Self::apply), but empty ranges (where start == end) are"
+    },
+    {
+      "source_line": 202,
+      "text": "/// expanded one character to the left before applying. For context, this"
+    },
+    {
+      "source_line": 203,
+      "text": "/// was introduced in order to be available to `backspace` so as to delete a"
+    },
+    {
+      "source_line": 204,
+      "text": "/// character in each linked range even when the selection was a cursor."
+    }
+  ]
+}

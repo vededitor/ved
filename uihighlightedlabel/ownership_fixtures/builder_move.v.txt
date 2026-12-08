@@ -1,0 +1,8 @@
+module main
+import uihighlightedlabel
+fn main() {
+	label := uihighlightedlabel.new_label('hello'.clone(),[0])
+	styled := label.italic()
+	println(label.text()) // expected: use of moved value: `label`
+	println(styled.text())
+}

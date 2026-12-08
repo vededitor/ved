@@ -1,0 +1,131 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c14e93e",
+    "launcher_version": "V 0.5.3 c14e93e",
+    "revision": "c14e93ee0cdade3ba3dde2d89482a8ae28f99278",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "c14e93e",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "9b75f1da6f7f8f27393d65553b765cacca53379f84bed2be37f85c312cb73bac",
+    "ownership_executable_sha256": "9b75f1da6f7f8f27393d65553b765cacca53379f84bed2be37f85c312cb73bac"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch3.py": "e07f1d9d42926e49071af6c361ae1675aced66f882de8555b1f9bc41cb00dd12",
+    "scripts/audit_after800_batch3.py": "71e9e65656d17ebf8feff54c372a7235622870dabc11389f33569a4848f5cbe8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/editorlinkedranges_translation.json": "b86bb72401ee6a99dbe5a2a8349181c3a4e65bca982b255f3196e387a3d28e64"
+  },
+  "source_audit": {
+    "rank": 858,
+    "module": "editorlinkedranges",
+    "source_path": "crates/editor/src/linked_editing_ranges.rs",
+    "source_blob": "148bb27addecfb4982625a2d6129e7d3827d7883",
+    "production_functions": 9,
+    "production_comment_tokens": 20,
+    "passed": true
+  },
+  "module": {
+    "rank": 858,
+    "module": "editorlinkedranges",
+    "source_path": "crates/editor/src/linked_editing_ranges.rs",
+    "source_blob": "148bb27addecfb4982625a2d6129e7d3827d7883",
+    "production_functions": 9,
+    "production_comment_tokens": 20,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "editorlinkedranges/behavior_test.v",
+        "behavior_groups": 9,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "editorlinkedranges/ownership_fixtures/move.v.txt",
+        "line": 7,
+        "diagnostic": "build/after800_batch3/collabextensionsquery_editorlinkedranges/editorlinkedranges_move.v:7:13: error: use of moved value: `edits`; move occurs because `edits` has type `editorlinkedranges.LinkedEdits`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "editorlinkedranges/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 9
+  },
+  "fingerprints": {
+    "editorlinkedranges/README.md": "56f29689aa6a7aecfcb80ed3aa93ffecb6dc68b52bb06b075a9e4d1a0521bada",
+    "editorlinkedranges/behavior_test.v": "130b93d910b29f22a722df14b266510e5f74978f1f3e5e67a01a736c58553ffa",
+    "editorlinkedranges/edits.v": "310590fca40b48a8fbde56a66190b8673b02f5666d8a4bb044c0e5740173574e",
+    "editorlinkedranges/fixture.h": "16c2942ac5f71ff0677dddda31249141f1332d0a9e7577292d0e9086cb0bfa8d",
+    "editorlinkedranges/ownership_fixtures/move.v.txt": "d0cec5f11b7fc8adf796a42d0ef1235b93c0aa767f216bce0267565c25b0800d",
+    "editorlinkedranges/ownership_fixtures/positive.v.txt": "a3f8248fa1dbc0aeaa34b666a747e43bcb9a5df65b4df2282b79884f368b6435",
+    "editorlinkedranges/ranges.v": "e8c585893d1fed0e9dbc59030133e3a285bd85b58e7d4f09152b27456bc75890",
+    "editorlinkedranges/source_comments.v": "40eb087b0df7ca0b682e77bcc0231869e25e6460e2f184ef6e279750cdb4b412",
+    "editorlinkedranges/types.v": "e28c52622b6895474f5d142f955bed019aa863ff632917c7d04b7094d1ba85bb"
+  }
+}

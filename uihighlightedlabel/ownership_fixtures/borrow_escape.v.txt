@@ -1,0 +1,7 @@
+module main
+import uihighlightedlabel
+fn leak() &string {
+	label := uihighlightedlabel.new_label('hello'.clone(),[0])
+	return label.text() // expected: cannot return a reference to local storage `label`
+}
+fn main() { println(leak()) }

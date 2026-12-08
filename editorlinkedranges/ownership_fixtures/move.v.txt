@@ -1,0 +1,8 @@
+module main
+import editorlinkedranges
+fn consume(value editorlinkedranges.LinkedEdits) { drop_owned(value) }
+fn main() {
+    edits := editorlinkedranges.new_linked_edits()
+    consume(edits)
+    consume(edits) // expected: use of moved value: `edits`
+}

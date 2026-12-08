@@ -1,0 +1,10 @@
+module main
+import uihighlightedlabel
+fn main() {
+	label := uihighlightedlabel.new_label('a\tb'.clone(),[0,2]).single_line()
+	assert *label.text() == 'a␉b'
+	assert *label.highlight_indices() == [0,4]
+	style := uihighlightedlabel.default_text_style()
+	rendered := label.render(&style,&uihighlightedlabel.Theme{})
+	assert rendered.text == 'a␉b' && rendered.highlights.len == 2
+}
