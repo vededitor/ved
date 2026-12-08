@@ -1,0 +1,303 @@
+{
+  "status": "completed",
+  "module": "predictionrepair",
+  "rank": 599,
+  "source_path": "crates/edit_prediction_cli/src/repair.rs",
+  "source_blob": "8f0f525f294510760624d282ce3df84f73e29fa9",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      538
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "print_report",
+      "rust_owner": "free",
+      "source_line": 26,
+      "file": "predictionrepair/repair.v",
+      "symbols": [
+        "print_report"
+      ]
+    },
+    {
+      "rust": "model_for_backend",
+      "rust_owner": "free",
+      "source_line": 83,
+      "file": "predictionrepair/repair.v",
+      "symbols": [
+        "model_for_backend"
+      ]
+    },
+    {
+      "rust": "build_qa_feedback",
+      "rust_owner": "free",
+      "source_line": 90,
+      "file": "predictionrepair/repair.v",
+      "symbols": [
+        "build_qa_feedback"
+      ]
+    },
+    {
+      "rust": "build_score_feedback",
+      "rust_owner": "free",
+      "source_line": 109,
+      "file": "predictionrepair/repair.v",
+      "symbols": [
+        "build_score_feedback"
+      ]
+    },
+    {
+      "rust": "build_repair_message",
+      "rust_owner": "free",
+      "source_line": 167,
+      "file": "predictionrepair/repair.v",
+      "symbols": [
+        "build_repair_message"
+      ]
+    },
+    {
+      "rust": "needs_repair",
+      "rust_owner": "free",
+      "source_line": 209,
+      "file": "predictionrepair/repair.v",
+      "symbols": [
+        "needs_repair"
+      ]
+    },
+    {
+      "rust": "parse",
+      "rust_owner": "free",
+      "source_line": 240,
+      "file": "predictionrepair/repair.v",
+      "symbols": [
+        "parse"
+      ]
+    },
+    {
+      "rust": "has_successful_repair",
+      "rust_owner": "free",
+      "source_line": 258,
+      "file": "predictionrepair/repair.v",
+      "symbols": [
+        "has_successful_repair"
+      ]
+    },
+    {
+      "rust": "run_repair",
+      "rust_owner": "free",
+      "source_line": 271,
+      "file": "predictionrepair/repair.v",
+      "symbols": [
+        "Runtime.run_repair"
+      ]
+    },
+    {
+      "rust": "sync_batches",
+      "rust_owner": "free",
+      "source_line": 453,
+      "file": "predictionrepair/repair.v",
+      "symbols": [
+        "Runtime.sync_batches"
+      ]
+    },
+    {
+      "rust": "reprocess_after_batch_wait",
+      "rust_owner": "free",
+      "source_line": 477,
+      "file": "predictionrepair/repair.v",
+      "symbols": [
+        "Runtime.reprocess_after_batch_wait"
+      ]
+    },
+    {
+      "rust": "wait_for_batches",
+      "rust_owner": "free",
+      "source_line": 496,
+      "file": "predictionrepair/repair.v",
+      "symbols": [
+        "Runtime.wait_for_batches"
+      ]
+    },
+    {
+      "rust": "pending_batch_count",
+      "rust_owner": "free",
+      "source_line": 522,
+      "file": "predictionrepair/repair.v",
+      "symbols": [
+        "Runtime.pending_batch_count"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Repair predictions that received poor quality signals."
+    },
+    {
+      "source_line": 2,
+      "text": "//!"
+    },
+    {
+      "source_line": 3,
+      "text": "//! This module takes examples with predictions, identifies predictions that need"
+    },
+    {
+      "source_line": 4,
+      "text": "//! improvement, and uses an LLM to generate improved predictions. It supports"
+    },
+    {
+      "source_line": 5,
+      "text": "//! two sources of quality signals:"
+    },
+    {
+      "source_line": 6,
+      "text": "//! - QA feedback (reverts_edits or low confidence)"
+    },
+    {
+      "source_line": 7,
+      "text": "//! - Computed scores when QA is unavailable (high reversal_ratio or wrong_editable_region)"
+    },
+    {
+      "source_line": 26,
+      "text": "/// Print a summary report of repair results across all examples."
+    },
+    {
+      "source_line": 64,
+      "text": "/// Arguments for the repair command."
+    },
+    {
+      "source_line": 67,
+      "text": "/// Use synchronous API instead of batch"
+    },
+    {
+      "source_line": 71,
+      "text": "/// Confidence threshold: repair predictions with confidence <= this value (1-5)"
+    },
+    {
+      "source_line": 75,
+      "text": "/// Which LLM provider to use (anthropic or openai)"
+    },
+    {
+      "source_line": 78,
+      "text": "/// Wait for all batches to complete before exiting"
+    },
+    {
+      "source_line": 90,
+      "text": "/// Build the quality feedback string from QA results."
+    },
+    {
+      "source_line": 109,
+      "text": "/// Build the quality feedback string from computed scores when QA is unavailable."
+    },
+    {
+      "source_line": 167,
+      "text": "/// Build the repair message (Turn 3) for a multi-turn conversation."
+    },
+    {
+      "source_line": 168,
+      "text": "///"
+    },
+    {
+      "source_line": 169,
+      "text": "/// This message is sent after the original teacher prompt (Turn 1) and"
+    },
+    {
+      "source_line": 170,
+      "text": "/// teacher response (Turn 2) to request an improved prediction."
+    },
+    {
+      "source_line": 209,
+      "text": "/// Check if an example needs repair based on QA feedback or computed scores."
+    },
+    {
+      "source_line": 211,
+      "text": "// Check QA-based signals first."
+    },
+    {
+      "source_line": 226,
+      "text": "// When QA is unavailable, fall back to computed score signals."
+    },
+    {
+      "source_line": 240,
+      "text": "/// Parse repair model output into a patch and optional cursor."
+    },
+    {
+      "source_line": 241,
+      "text": "///"
+    },
+    {
+      "source_line": 242,
+      "text": "/// Handles the `KEEP_PREVIOUS` sentinel by copying the teacher's prediction,"
+    },
+    {
+      "source_line": 243,
+      "text": "/// and delegates normal output to `TeacherPrompt::parse`."
+    },
+    {
+      "source_line": 258,
+      "text": "/// Check if an example already has a successful repair prediction."
+    },
+    {
+      "source_line": 271,
+      "text": "/// Run repair for a single example."
+    },
+    {
+      "source_line": 272,
+      "text": "///"
+    },
+    {
+      "source_line": 273,
+      "text": "/// This sends a multi-turn conversation to the LLM:"
+    },
+    {
+      "source_line": 274,
+      "text": "/// - Turn 1 (User): Original teacher prompt"
+    },
+    {
+      "source_line": 275,
+      "text": "/// - Turn 2 (Assistant): Original teacher response"
+    },
+    {
+      "source_line": 276,
+      "text": "/// - Turn 3 (User): Repair critique and instructions"
+    },
+    {
+      "source_line": 277,
+      "text": "/// - Turn 4 (Assistant): Improved prediction (the response we parse)"
+    },
+    {
+      "source_line": 332,
+      "text": "// Turn 1: Original teacher prompt"
+    },
+    {
+      "source_line": 341,
+      "text": "// Turn 2: Original teacher response"
+    },
+    {
+      "source_line": 350,
+      "text": "// Turn 3: Repair critique and instructions"
+    },
+    {
+      "source_line": 386,
+      "text": "// Turn 1: Original teacher prompt"
+    },
+    {
+      "source_line": 390,
+      "text": "// Turn 2: Original teacher response"
+    },
+    {
+      "source_line": 397,
+      "text": "// Turn 3: Repair critique and instructions"
+    },
+    {
+      "source_line": 453,
+      "text": "/// Sync batches for repair (upload pending requests, download finished results)."
+    }
+  ],
+  "ownership_notes": [
+    "Owned strings and arrays move across owning boundaries; immutable inputs use borrowed references.",
+    "Typed host contracts isolate missing external operations; all production source function bodies remain translated locally."
+  ]
+}

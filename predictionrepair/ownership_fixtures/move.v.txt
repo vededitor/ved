@@ -1,0 +1,8 @@
+module main
+import predictionrepair
+fn consume(request predictionrepair.GenerationRequest) { assert request.model.len > 0 }
+fn main() {
+ request := predictionrepair.GenerationRequest{model: 'model'.to_owned()}
+ consume(request)
+ println(request.model) // expected: use of moved value
+}

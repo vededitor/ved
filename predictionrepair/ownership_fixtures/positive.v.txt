@@ -1,0 +1,16 @@
+module main
+import predictionrepair
+import sync.arc
+fn release(_ u64, _ predictionrepair.ResourceKind) {}
+fn main() {
+ resource := arc.new(predictionrepair.NativeResource{id: 1, release: release})
+ shared := resource.clone()
+ assert arc.ptr_eq(&resource, &shared)
+ assert shared.get().id == 1
+ request := predictionrepair.GenerationRequest{model: 'model'.to_owned()}
+ copy := request.clone()
+ assert copy.model == request.model
+ args := predictionrepair.RepairArgs{}
+ copied_args := args.clone()
+ assert copied_args.confidence_threshold == args.confidence_threshold
+}

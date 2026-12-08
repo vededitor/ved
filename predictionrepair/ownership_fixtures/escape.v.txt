@@ -1,0 +1,9 @@
+module main
+import predictionrepair
+import sync.arc
+fn release(_ u64, _ predictionrepair.ResourceKind) {}
+fn leak() &predictionrepair.NativeResource {
+ resource := arc.new(predictionrepair.NativeResource{id: 1, release: release})
+ return resource.get() // expected: cannot return a reference to local storage
+}
+fn main() { _ = leak() }
