@@ -7,6 +7,7 @@ import textcase
 
 enum EditorCommand {
 	open_path
+	open_path_text
 	open_selected_file
 	open_file_at_caret
 	open_document_context_menu
@@ -202,7 +203,11 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 	active := editor.active_tab
 	editor.status = ''
 	match command {
-		.open_path { editor.begin_prompt(.open, ''.to_owned()) }
+		.open_path {
+			editor.open_file_or_folder()
+			return
+		}
+		.open_path_text { editor.begin_prompt(.open, ''.to_owned()) }
 		.open_selected_file {
 			editor.open_selected_file() or { editor.report(err.msg()) }
 			return

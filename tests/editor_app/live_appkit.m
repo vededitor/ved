@@ -1,10 +1,88 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #import <AppKit/AppKit.h>
+#import <objc/runtime.h>
 #include "live_appkit.h"
+
+static BOOL canceled_open_panel;
+
+void zp_test_schedule_open_cancel(void) {
+    canceled_open_panel = NO;
+    NSTimer *timer = [NSTimer timerWithTimeInterval:0.3 repeats:NO block:^(NSTimer *timer) {
+        NSWindow *panel = NSApp.modalWindow;
+        if ([panel isKindOfClass:NSOpenPanel.class]) {
+            canceled_open_panel = YES;
+            [(NSOpenPanel *)panel cancel:nil];
+        } else {
+            [NSApp abortModal];
+        }
+    }];
+    [NSRunLoop.mainRunLoop addTimer:timer forMode:NSModalPanelRunLoopMode];
+}
+
+int zp_test_did_cancel_open_panel(void) {
+    return canceled_open_panel;
+}
+
+// Supply the system panel's successful result without driving the separate
+// file picker process. The actual panel is exercised above for cancellation.
+@interface ZPTestOpenPanel : NSObject
+@property(nonatomic) BOOL canChooseFiles;
+@property(nonatomic) BOOL canChooseDirectories;
+@property(nonatomic) BOOL allowsMultipleSelection;
+@property(nonatomic, strong) NSURL *directoryURL;
+@property(nonatomic, copy) NSArray<NSURL *> *URLs;
+@end
+
+@implementation ZPTestOpenPanel
+- (NSModalResponse)runModal { return NSModalResponseOK; }
+- (void)orderOut:(id)sender { (void)sender; }
+@end
+
+static ZPTestOpenPanel *test_open_panel;
+static IMP open_panel_factory;
+
+static id test_open_panel_factory(id receiver, SEL selector) {
+    (void)receiver;
+    (void)selector;
+    return test_open_panel;
+}
+
+void zp_test_select_open_paths(const char *folder, const char *first, const char *last) {
+    @autoreleasepool {
+        test_open_panel = [ZPTestOpenPanel new];
+        test_open_panel.URLs = @[
+            [NSURL fileURLWithFileSystemRepresentation:folder isDirectory:YES relativeToURL:nil],
+            [NSURL fileURLWithFileSystemRepresentation:first isDirectory:NO relativeToURL:nil],
+            [NSURL fileURLWithFileSystemRepresentation:last isDirectory:NO relativeToURL:nil],
+        ];
+        Method factory = class_getClassMethod(NSOpenPanel.class, @selector(openPanel));
+        open_panel_factory = method_setImplementation(factory, (IMP)test_open_panel_factory);
+    }
+}
+
+int zp_test_finish_open_selection(const char *directory) {
+    @autoreleasepool {
+        Method factory = class_getClassMethod(NSOpenPanel.class, @selector(openPanel));
+        method_setImplementation(factory, open_panel_factory);
+        const char *actual = test_open_panel.directoryURL.fileSystemRepresentation;
+        BOOL matched = actual && !strcmp(actual, directory);
+        BOOL configured = test_open_panel.canChooseFiles && test_open_panel.canChooseDirectories &&
+                          test_open_panel.allowsMultipleSelection;
+        test_open_panel = nil;
+        return matched && configured;
+    }
+}
+
+static NSWindow *test_editor_window(void) {
+    for (NSWindow *window in NSApp.orderedWindows) {
+        if ([window.contentView conformsToProtocol:@protocol(NSTextInputClient)]) return window;
+    }
+    return nil;
+}
 
 int zp_test_post_key(const char *characters, unsigned int virtual_key, int flags) {
     @autoreleasepool {
-        NSWindow *window = NSApp.windows.firstObject;
+        NSWindow *window = test_editor_window();
         if (!window) return 0;
         NSString *keys = [NSString stringWithUTF8String:characters];
         NSEventModifierFlags modifiers = 0;
@@ -30,7 +108,7 @@ int zp_test_post_key(const char *characters, unsigned int virtual_key, int flags
 static int send_pointer(double x, double y, int count, NSEventType type, BOOL directlyToView,
                         NSEventModifierFlags modifiers) {
     @autoreleasepool {
-        NSWindow *window = NSApp.windows.firstObject;
+        NSWindow *window = test_editor_window();
         if (!window) return 0;
         NSView *view = window.contentView;
         NSPoint location = [view convertPoint:NSMakePoint(x, NSHeight(view.bounds) - y) toView:nil];
@@ -85,7 +163,7 @@ int zp_test_send_primary_drag(double x, double y, int option) {
 
 int zp_test_send_scroll(int horizontal, int vertical) {
     @autoreleasepool {
-        NSView *view = NSApp.windows.firstObject.contentView;
+        NSView *view = test_editor_window().contentView;
         if (!view) return 0;
         CGEventRef wheel = CGEventCreateScrollWheelEvent(NULL, kCGScrollEventUnitLine, 2, -vertical, -horizontal);
         if (!wheel) return 0;
@@ -107,7 +185,7 @@ int zp_test_post_middle_click(double x, double y, int pressed) {
 
 int zp_test_request_close(void) {
     @autoreleasepool {
-        NSWindow *window = NSApp.windows.firstObject;
+        NSWindow *window = test_editor_window();
         if (!window) return 0;
         [window performClose:nil];
         return 1;
@@ -116,7 +194,7 @@ int zp_test_request_close(void) {
 
 int zp_test_set_dark_appearance(int dark) {
     @autoreleasepool {
-        NSWindow *window = NSApp.windows.firstObject;
+        NSWindow *window = test_editor_window();
         if (!window) return 0;
         if (dark < 0) {
             window.appearance = nil;

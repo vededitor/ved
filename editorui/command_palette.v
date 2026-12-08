@@ -15,6 +15,7 @@ struct CommandSpec {
 const command_specs = [
 	CommandSpec{ .open_path, 'Open File or Folder', 'Ctrl+O' },
 	CommandSpec{ .find_file, 'Find File', 'Ctrl+P' },
+	CommandSpec{ .open_path_text, 'Open or Create by Path', '' },
 	CommandSpec{ .open_selected_file, 'Open Selected File', '' },
 	CommandSpec{ .open_file_at_caret, 'Open File at Caret', '' },
 	CommandSpec{ .open_document_context_menu, 'Open Editor Context Menu', 'Ctrl+Shift+F10' },

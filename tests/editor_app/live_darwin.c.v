@@ -20,6 +20,10 @@ fn C.zp_test_post_right_click(f64, f64) int
 fn C.zp_test_post_middle_click(f64, f64, int) int
 fn C.zp_test_request_close() int
 fn C.zp_test_set_dark_appearance(int) int
+fn C.zp_test_schedule_open_cancel()
+fn C.zp_test_did_cancel_open_panel() int
+fn C.zp_test_select_open_paths(&char, &char, &char)
+fn C.zp_test_finish_open_selection(&char) int
 
 fn pump_appkit(mut editor editorui.Editor, kind platform.EventKind) {
 	deadline := time.sys_mono_now() + 5_000_000_000
@@ -158,6 +162,60 @@ fn check_live_macos_appearance(mut editor editorui.Editor, directory &string) ! 
 	assert C.zp_test_set_dark_appearance(-1) != 0
 	editor.frame()!
 	println('editor integration: AppKit switches light and dark editor appearance and uses distinct buffer and UI fonts')
+}
+
+fn check_live_open_panel(directory &string) ! {
+	seed := os.join_path(*directory, 'open-panel-seed.txt')
+	folder := os.join_path(*directory, 'open panel project')
+	os.mkdir_all(folder)!
+	first := os.join_path(folder, '東京:2.txt')
+	last := os.join_path(folder, 'last.txt')
+	os.write_file(seed, 'original')!
+	os.write_file(first, 'first chosen file')!
+	os.write_file(last, 'last chosen file')!
+	window := platform.open('Zed V Open panel test'.to_owned(), 480, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(seed.clone())!, window, 480, 320)!
+	send(mut editor, 0, 0, 'unsaved ')
+	cursor := editor.document().cursor
+	editor.frame()!
+
+	C.zp_test_schedule_open_cancel()
+	assert C.zp_test_post_key(c'o', 31, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_did_cancel_open_panel() != 0
+	assert editor.prompt == .none && editor.document().is_dirty()
+	assert editor.document().cursor == cursor && editor.document().text() == 'unsaved original'
+
+	C.zp_test_select_open_paths(folder.str, first.str, last.str)
+	assert C.zp_test_post_key(c'o', 31, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	initial_directory := os.real_path(*directory)
+	assert C.zp_test_finish_open_selection(initial_directory.str) != 0
+	assert editor.prompt == .none && editor.document().path == os.real_path(last)
+	send(mut editor, `2`, platform.mod_super, '')
+	assert editor.document().path == os.real_path(first) && editor.document().text() == 'first chosen file'
+	send(mut editor, `1`, platform.mod_super, '')
+	assert editor.document().text() == 'unsaved original' && editor.document().is_dirty()
+	assert os.read_file(seed)! == 'original'
+	send(mut editor, `p`, platform.mod_super, '')
+	assert editor.prompt == .file_picker
+	send(mut editor, 0, 0, 'last.txt')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().path == os.real_path(last)
+
+	missing := os.join_path(folder, 'removed:4')
+	C.zp_test_select_open_paths(folder.str, missing.str, first.str)
+	open_command_palette(mut editor, 'Open File or Folder')
+	send(mut editor, platform.key_enter, 0, '')
+	assert C.zp_test_finish_open_selection(folder.str) != 0
+	assert editor.document().path == os.real_path(first) && editor.status.contains('removed:4')
+	open_command_palette(mut editor, 'Open or Create by Path')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .open
+	send(mut editor, 0, 0, last + ':1:2')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().path == os.real_path(last) && editor.document().cursor == 1
+	println('editor integration: the macOS Open panel cancels cleanly and opens literal file and folder selections')
 }
 
 fn check_live_macos(path &string) {

@@ -64,7 +64,10 @@ fn start() ! {
 				'Prompt fields accept a path or text; Enter confirms, Esc cancels.'
 			alt_key := $if macos { 'Option' } $else { 'Alt' }
 			println(help.replace_each(['Ctrl+', editorplatform.shortcut_modifier() + '+', 'Alt+', alt_key + '+']))
-			$if macos { println('Use the physical Ctrl+G shortcut to open Go to Line.') }
+			$if macos {
+				println('Cmd+O uses the macOS Open panel. Use Open or Create by Path in the Command Palette to type a path.')
+				println('Use the physical Ctrl+G shortcut to open Go to Line.')
+			}
 			word_key := $if macos { 'Option' } $else { 'Ctrl' }
 			println('${word_key}+Left/Right moves by word. Add Shift to select.\n' +
 				'${word_key}+Backspace/Delete deletes by word.')

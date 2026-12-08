@@ -18,3 +18,26 @@ fn C.zp_dark_appearance(voidptr) int
 fn C.zp_set_titlebar_background(voidptr, f64, f64, f64)
 fn C.zp_draw_ui_text(voidptr, &char, int, f64, f64, f64, f64, f64, f64, f64) int
 fn C.zp_measure_ui_text(voidptr, &char, int, f64, &f64, &f64, &f64) int
+fn C.zp_choose_open_paths(voidptr, &char, &voidptr) int
+fn C.zp_copy_open_path(voidptr, int) &char
+fn C.zp_release_open_paths(voidptr)
+
+// The panel yields existing paths. An empty list means the user canceled.
+pub fn (mut window Window) choose_open_paths(directory &string) ![]string {
+	if directory.contains('\x00') { return error('native path contains NUL') }
+	mut selection := voidptr(unsafe { nil })
+	count := C.zp_choose_open_paths(window.handle, directory.str, &selection)
+	if count < 0 { return error(native_error(window.handle)) }
+	defer { C.zp_release_open_paths(selection) }
+	mut paths := []string{cap: count}
+	for index in 0 .. count {
+		path := C.zp_copy_open_path(selection, index)
+		if path == unsafe { nil } {
+			drop_owned(paths)
+			return error(native_error(window.handle))
+		}
+		paths << unsafe { path.vstring().clone() }
+		unsafe { C.free(path) }
+	}
+	return paths
+}

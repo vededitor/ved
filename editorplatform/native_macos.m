@@ -368,6 +368,60 @@ void zp_close(void *handle) {
     }
 }
 
+int zp_choose_open_paths(void *handle, const char *directory, void **selection) {
+    *selection = NULL;
+    ZPHost *host = host_for(handle);
+    if (!host || !host.window || !NSThread.isMainThread) {
+        fail("The system Open panel requires an AppKit window on the main thread");
+        return -1;
+    }
+    @autoreleasepool {
+        NSOpenPanel *panel = NSOpenPanel.openPanel;
+        if (!panel) {
+            fail("Cannot create the system Open panel");
+            return -1;
+        }
+        panel.canChooseFiles = YES;
+        panel.canChooseDirectories = YES;
+        panel.allowsMultipleSelection = YES;
+        if (*directory) {
+            panel.directoryURL = [NSURL fileURLWithFileSystemRepresentation:directory
+                                                                 isDirectory:YES relativeToURL:nil];
+        }
+        NSModalResponse response = [panel runModal];
+        NSArray<NSURL *> *urls = response == NSModalResponseOK ? panel.URLs : nil;
+        [panel orderOut:nil];
+        // Our polling loop does not run NSApplication's usual window loop.
+        // Return command-key delivery to the editor when the panel closes.
+        if (host.window.isVisible) {
+            [host.window makeKeyAndOrderFront:nil];
+            [host.window makeFirstResponder:host.view];
+        }
+        if (response != NSModalResponseOK) return 0;
+
+        if (urls.count > INT_MAX) {
+            fail("Too many paths selected");
+            return -1;
+        }
+        *selection = (__bridge_retained void *)urls;
+        return (int)urls.count;
+    }
+}
+
+char *zp_copy_open_path(void *selection, int index) {
+    @autoreleasepool {
+        NSArray<NSURL *> *urls = (__bridge NSArray<NSURL *> *)selection;
+        const char *path = urls[index].fileSystemRepresentation;
+        char *copy = path ? strdup(path) : NULL;
+        if (!copy) fail("Cannot read a path from the Open panel");
+        return copy;
+    }
+}
+
+void zp_release_open_paths(void *selection) {
+    if (selection) CFRelease(selection);
+}
+
 void zp_event_clear(zp_event *event) {
     free(event->text);
     *event = (zp_event){0};

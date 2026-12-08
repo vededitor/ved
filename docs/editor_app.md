@@ -451,11 +451,18 @@ the sidebar has focus. Paths inside the open project are relative to its root.
 Other paths are absolute. A selection ending at the start of a line excludes
 that line.
 
+On macOS, Command+O and **Open File or Folder** show the system Open panel.
+Select files and folders to open. The last selected folder sets the project
+root. The panel starts at the current project's root or the active file's
+folder when available.
+**Open or Create by Path** in the Command Palette accepts a typed path.
+On Linux, Ctrl+O opens that same path field.
+
 To open an existing file at a position, pass `file:line` or `file:line:column`
-on the command line or enter it with Ctrl+O. Use `file:first-last` to select
-whole lines through the last named line. The caret stays at the start of the
-range. An existing path matching the entire input takes precedence, including
-filenames that contain colons.
+on the command line or enter it in **Open or Create by Path**. Use
+`file:first-last` to select whole lines through the last named line. The caret
+stays at the start of the range. An existing path matching the entire input
+takes precedence, including filenames that contain colons.
 
 **Open Selected File** accepts the same location syntax from a selection.
 Relative paths are resolved from the current file's folder, then the project
@@ -468,10 +475,10 @@ It accepts a bare path such as `src/main.v:12:3`, a path between Markdown link
 parentheses, or a path with spaces enclosed in quotes or backticks.
 
 Local `file://` URLs such as `file:///tmp/guide%20notes.txt` work from the
-command line, Ctrl+O, **Open Selected File**, and **Open File at Caret**. The
-editor decodes the path and accepts `localhost`. Add `#L12` to jump to line 12,
-or `#L12-L15` to select lines 12 through 15. Other valid fragments and queries
-are ignored. **Copy Local File Link** copies an absolute `file://` URL for the
+command line, **Open or Create by Path**, **Open Selected File**, and **Open
+File at Caret**. The editor decodes the path and accepts `localhost`. Add
+`#L12` to jump to line 12, or `#L12-L15` to select lines 12 through 15. Other
+valid fragments and queries are ignored. **Copy Local File Link** copies an absolute `file://` URL for the
 active file with the current line or selected line range, including when the
 sidebar has focus. A new file must be saved before you can copy its link.
 
@@ -633,7 +640,7 @@ Highlighting follows edits, undo and redo, and changes to the file extension.
 
 ## Browse a project
 
-Open a local folder from the command line or enter its path with Ctrl+O.
+Open a local folder from the command line or with **Open File or Folder**.
 Click a folder to expand or collapse it. Click a file to open it or switch to
 its existing tab. With the sidebar focused, use the arrow keys to navigate,
 Enter to open, and Escape to return to the editor.
@@ -1650,7 +1657,7 @@ This target supplies local editing with a project sidebar, document tabs, and
 lexical highlighting on macOS and Linux X11/XWayland. Remaining desktop work
 includes split panes, a Tree-sitter host, language servers,
 terminals, Git UI, extensions, collaboration, native Wayland and Windows hosts,
-complex bidirectional selection geometry, OS-native file dialogs,
+complex bidirectional selection geometry, system Save As dialogs,
 and full IME composition display and positioning. Linux clipboard persistence
 after process exit depends on a clipboard manager.
 
