@@ -1,0 +1,9 @@
+module main
+import lspcodelens
+import sync.arc
+fn main() {
+ buffer := arc.new(lspcodelens.Buffer{id: 1, version: lspcodelens.new_version(1)})
+ other := buffer.clone()
+ assert arc.ptr_eq(&buffer, &other)
+ assert buffer.get().id == other.get().id
+}

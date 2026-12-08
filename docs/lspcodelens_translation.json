@@ -1,0 +1,230 @@
+{
+  "status": "completed",
+  "module": "lspcodelens",
+  "rank": 567,
+  "source_path": "crates/project/src/lsp_store/code_lens.rs",
+  "source_blob": "abab635f799009994485f22544f1d693af15aebb",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      573
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "remove_server_data",
+      "rust_owner": "impl CodeLensData",
+      "source_line": 60,
+      "file": "lspcodelens/lenses.v",
+      "symbols": [
+        "CodeLensData.remove_server_data"
+      ]
+    },
+    {
+      "rust": "evict",
+      "rust_owner": "impl CodeLensData",
+      "source_line": 67,
+      "file": "lspcodelens/lenses.v",
+      "symbols": [
+        "CodeLensData.evict"
+      ]
+    },
+    {
+      "rust": "flatten_cache",
+      "rust_owner": "free",
+      "source_line": 80,
+      "file": "lspcodelens/lenses.v",
+      "symbols": [
+        "flatten_cache"
+      ]
+    },
+    {
+      "rust": "refresh_code_lens",
+      "rust_owner": "impl LspStore",
+      "source_line": 92,
+      "file": "lspcodelens/lenses.v",
+      "symbols": [
+        "Store.refresh_code_lens"
+      ]
+    },
+    {
+      "rust": "code_lens_actions",
+      "rust_owner": "impl LspStore",
+      "source_line": 117,
+      "file": "lspcodelens/lenses.v",
+      "symbols": [
+        "Store.code_lens_actions"
+      ]
+    },
+    {
+      "rust": "fetch_code_lenses",
+      "rust_owner": "impl LspStore",
+      "source_line": 144,
+      "file": "lspcodelens/lenses.v",
+      "symbols": [
+        "Store.fetch_code_lenses",
+        "Store.finish_fetch"
+      ]
+    },
+    {
+      "rust": "fetch_code_lens_for_buffer",
+      "rust_owner": "impl LspStore",
+      "source_line": 273,
+      "file": "lspcodelens/lenses.v",
+      "symbols": [
+        "fetch_code_lens_for_buffer"
+      ]
+    },
+    {
+      "rust": "resolve_code_lens",
+      "rust_owner": "impl LspStore",
+      "source_line": 350,
+      "file": "lspcodelens/lenses.v",
+      "symbols": [
+        "Store.resolve_code_lens",
+        "Store.complete_resolve"
+      ]
+    },
+    {
+      "rust": "handle_refresh_code_lens",
+      "rust_owner": "impl LspStore",
+      "source_line": 511,
+      "file": "lspcodelens/lenses.v",
+      "symbols": [
+        "Store.handle_refresh_code_lens"
+      ]
+    },
+    {
+      "rust": "code_lens_actions",
+      "rust_owner": "impl Project",
+      "source_line": 525,
+      "file": "lspcodelens/lenses.v",
+      "symbols": [
+        "Store.project_code_lens_actions"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 28,
+      "text": "/// Opaque per-action identifier issued by [`LspStore`] at fetch time."
+    },
+    {
+      "source_line": 29,
+      "text": "///"
+    },
+    {
+      "source_line": 30,
+      "text": "/// LSP `CodeLens.data` is the server's private payload for resolve"
+    },
+    {
+      "source_line": 31,
+      "text": "/// round-trips, so we can't use it (or anything derived from it) to"
+    },
+    {
+      "source_line": 32,
+      "text": "/// disambiguate sibling lenses that share the same buffer `range`"
+    },
+    {
+      "source_line": 33,
+      "text": "/// (TypeScript's references + implementations is the canonical case)."
+    },
+    {
+      "source_line": 34,
+      "text": "/// We tag every cached action with this id and require it back on resolve"
+    },
+    {
+      "source_line": 35,
+      "text": "/// so each lens routes to its own request and slot."
+    },
+    {
+      "source_line": 36,
+      "text": "///"
+    },
+    {
+      "source_line": 37,
+      "text": "/// Ids are issued in fetch order; sorting by id reproduces server-emit"
+    },
+    {
+      "source_line": 38,
+      "text": "/// order, which is how callers recover a stable render order without"
+    },
+    {
+      "source_line": 39,
+      "text": "/// paying for an ordered map."
+    },
+    {
+      "source_line": 117,
+      "text": "/// Fetches all code lenses for the buffer, each tagged with the"
+    },
+    {
+      "source_line": 118,
+      "text": "/// [`CodeLensActionId`] that callers must pass back to"
+    },
+    {
+      "source_line": 119,
+      "text": "/// [`Self::resolve_code_lens`]. Resolution is the caller's job."
+    },
+    {
+      "source_line": 350,
+      "text": "/// Resolves a single code lens via `codeLens/resolve`, identified by"
+    },
+    {
+      "source_line": 351,
+      "text": "/// the [`CodeLensActionId`] returned from [`Self::code_lens_actions`]."
+    },
+    {
+      "source_line": 352,
+      "text": "/// The returned task is shared and cached on [`CodeLensData::resolving`]"
+    },
+    {
+      "source_line": 353,
+      "text": "/// keyed by `(server, lens_id)`, so concurrent callers awaiting the"
+    },
+    {
+      "source_line": 354,
+      "text": "/// same lens only drive a single LSP request."
+    },
+    {
+      "source_line": 355,
+      "text": "///"
+    },
+    {
+      "source_line": 356,
+      "text": "/// `None` is yielded when the lens cannot be resolved (id no longer"
+    },
+    {
+      "source_line": 357,
+      "text": "/// cached, server gone, no `resolveProvider`, request failure, etc.)."
+    },
+    {
+      "source_line": 358,
+      "text": "/// On success, the cached entry is updated in place before the"
+    },
+    {
+      "source_line": 359,
+      "text": "/// `(id, resolved_action)` pair is returned."
+    },
+    {
+      "source_line": 360,
+      "text": "///"
+    },
+    {
+      "source_line": 361,
+      "text": "/// All visibility / batching policy lives in the caller. Remote (proto)"
+    },
+    {
+      "source_line": 362,
+      "text": "/// resolves are forwarded to the host via [`Self::resolve_code_action`]."
+    },
+    {
+      "source_line": 567,
+      "text": "// Sort by id to recover server-emit order at the menu boundary."
+    }
+  ],
+  "ownership_notes": [
+    "Owned input values move at API boundaries. Read-only data is borrowed or explicitly copied; shared native/service/task handles use sync.arc rather than copied raw owning pointers.",
+    "The module adapter guide lists typed placeholders for missing sibling and native operations. Behavioral tests and imported positive/negative ownership controls validate these boundaries."
+  ]
+}

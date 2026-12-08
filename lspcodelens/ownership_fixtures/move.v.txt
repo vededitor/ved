@@ -1,0 +1,9 @@
+module main
+import lspcodelens
+import sync.arc
+fn consume(value arc.Arc[lspcodelens.Buffer]) { assert value.get().id == 1 }
+fn main() {
+ buffer := arc.new(lspcodelens.Buffer{id: 1, version: lspcodelens.new_version(1)})
+ consume(buffer)
+ println(buffer.get().id) // expected: use of moved value
+}
