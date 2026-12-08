@@ -1,0 +1,139 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 62aae15",
+    "launcher_version": "V 0.5.3 62aae15",
+    "revision": "62aae152803a97022b02aac7528ad01ff333ccbe",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "62aae15",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365",
+    "ownership_executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch16.py": "85fd6069fcc32ae28a23857824af7a5b1a602ca613d3d4bcc1f17589d9e6a976",
+    "scripts/audit_top800_after400_batch16.py": "c8dec8db9c8206d66c6ce53d92107d152707c540d80150dc9d793208480865ef",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/projecttoolchainstore_translation.json": "0731c205ee9e0bd7aa8d316a9a41a4fb1b5b8c6abe3e12f691522cb00edafccd"
+  },
+  "source_audit": {
+    "rank": 500,
+    "module": "projecttoolchainstore",
+    "source_path": "crates/project/src/toolchain_store.rs",
+    "source_blob": "d05081f8b17ad5a8ac4ec96de77394063085c420",
+    "production_functions": 27,
+    "production_comment_tokens": 4,
+    "passed": true
+  },
+  "module": {
+    "rank": 500,
+    "module": "projecttoolchainstore",
+    "source_path": "crates/project/src/toolchain_store.rs",
+    "source_blob": "d05081f8b17ad5a8ac4ec96de77394063085c420",
+    "production_functions": 27,
+    "production_comment_tokens": 4,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "projecttoolchainstore/behavior_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "projecttoolchainstore/ownership_fixtures/move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch16/projecttoolchainstore/projecttoolchainstore_move.v:7:10: error: use of moved value: `value.name`; move occurs because `value.name` has type `string`, which does not implement `Copy`; value moved into function `take`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "relpath": {
+        "relpath/behavior_test.v": "0904005b36f074766a92eedf16da830fcecf357544b3bf6b045c4ab38acfe159",
+        "relpath/buffer.v": "977485165ec2dec07ca352088b95e7c3eac24f03207baf11993070dd5fbd1a8f",
+        "relpath/iterators.v": "086a8a347806387b50a4a32d4f52d68934077ad8291e62ccd8452c4df15282cc",
+        "relpath/ownership_fixtures/borrow_move.v.txt": "db53a0287e2a792b6ba95765db916318fca9a9f7353b08c5cbcc8f1591816260",
+        "relpath/ownership_fixtures/move.v.txt": "3ba6a593b795132b9271a6ee28ba22a222ce5ba8f16a37ae0f7a560090d618cf",
+        "relpath/ownership_fixtures/positive.v.txt": "f72c40b4591d88823dc40e7781cb00ef2ca42f1188fe84116bd5dd89b07b42bf",
+        "relpath/path.v": "5a7daeb57e128a22ee34b2958a9707e3d69956fb894bf81cde4df53f16dd745e",
+        "relpath/source_comments.v": "4b792feda2e20a59493e2a30dc78f73b34a965ef653c40d9bae312f8cfc8041e"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "projecttoolchainstore/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 5
+  },
+  "fingerprints": {
+    "projecttoolchainstore/behavior_test.v": "bbd7481c4b5c3d7e54bce00fe28c86aae3022ad489de3089c1174d66acc5d509",
+    "projecttoolchainstore/fixture.h": "f96b76fb57cb2527ebc60f1e75edc485c96f03d9a86934a8035b34c2cd95899d",
+    "projecttoolchainstore/ownership_fixtures/move.v.txt": "2793ee2bf268ec0f23e2cd8a65a16c9116f373ccc3ac50e17b0ed1ab2d7361c3",
+    "projecttoolchainstore/ownership_fixtures/positive.v.txt": "fd21b1008a284e505c63f172f7cb129480b32179241b2d3a7f743565e222e358",
+    "projecttoolchainstore/store.v": "97c092b416d8dd3975144eeefd8431ec2fb07f67cd67030d216fc59e7df4abd5",
+    "projecttoolchainstore/types.v": "db1243fb9ce002c548a773571c12645f0238ace5690689e8642cb533498e21bf"
+  }
+}

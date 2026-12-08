@@ -1,0 +1,9 @@
+module main
+import askpasscore
+fn main() {
+	program := '/usr/bin/zed'.to_owned()
+	socket := '/tmp/askpass.sock'.to_owned()
+	script := askpasscore.generate_askpass_script(&program, &socket) or { panic(err) }
+	assert script.contains('--askpass=')
+	assert program.len > 0 && socket.len > 0
+}

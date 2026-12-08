@@ -1,0 +1,490 @@
+{
+  "module": "askpasscore",
+  "rank": 543,
+  "source_path": "crates/askpass/src/askpass.rs",
+  "source_blob": "8559bba9be29783a2e37d7c49fff7a84e1a19286",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      620
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl AskPassDelegate",
+      "source_line": 58,
+      "file": "askpasscore/askpass.v",
+      "symbols": [
+        "new_delegate"
+      ]
+    },
+    {
+      "rust": "new_with_cancellation",
+      "rust_owner": "impl AskPassDelegate",
+      "source_line": 70,
+      "file": "askpasscore/askpass.v",
+      "symbols": [
+        "new_with_cancellation"
+      ]
+    },
+    {
+      "rust": "ask_password",
+      "rust_owner": "impl AskPassDelegate",
+      "source_line": 94,
+      "file": "askpasscore/askpass.v",
+      "symbols": [
+        "AskPassDelegate.ask_password"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl AskPassSession",
+      "source_line": 128,
+      "file": "askpasscore/askpass.v",
+      "symbols": [
+        "new_session"
+      ]
+    },
+    {
+      "rust": "run",
+      "rust_owner": "impl AskPassSession",
+      "source_line": 182,
+      "file": "askpasscore/askpass.v",
+      "symbols": [
+        "AskPassSession.run"
+      ]
+    },
+    {
+      "rust": "get_password",
+      "rust_owner": "impl AskPassSession",
+      "source_line": 221,
+      "file": "askpasscore/askpass.v",
+      "symbols": [
+        "AskPassSession.get_password"
+      ]
+    },
+    {
+      "rust": "script_path",
+      "rust_owner": "impl AskPassSession",
+      "source_line": 225,
+      "file": "askpasscore/askpass.v",
+      "symbols": [
+        "AskPassSession.script_path"
+      ]
+    },
+    {
+      "rust": "gpg_wrapper_path",
+      "rust_owner": "impl AskPassSession",
+      "source_line": 232,
+      "file": "askpasscore/askpass.v",
+      "symbols": [
+        "AskPassSession.gpg_wrapper_path"
+      ]
+    },
+    {
+      "rust": "socket_path",
+      "rust_owner": "impl AskPassSession",
+      "source_line": 248,
+      "file": "askpasscore/askpass.v",
+      "symbols": [
+        "AskPassSession.socket_path"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl PasswordProxy",
+      "source_line": 267,
+      "file": "askpasscore/askpass.v",
+      "symbols": [
+        "new_proxy"
+      ]
+    },
+    {
+      "rust": "script_path",
+      "rust_owner": "impl PasswordProxy",
+      "source_line": 399,
+      "file": "askpasscore/askpass.v",
+      "symbols": [
+        "PasswordProxy.script_path"
+      ]
+    },
+    {
+      "rust": "socket_path",
+      "rust_owner": "impl PasswordProxy",
+      "source_line": 404,
+      "file": "askpasscore/askpass.v",
+      "symbols": [
+        "PasswordProxy.socket_path"
+      ]
+    },
+    {
+      "rust": "gpg_wrapper_path",
+      "rust_owner": "impl PasswordProxy",
+      "source_line": 409,
+      "file": "askpasscore/askpass.v",
+      "symbols": [
+        "PasswordProxy.gpg_wrapper_path"
+      ]
+    },
+    {
+      "rust": "main",
+      "rust_owner": "free",
+      "source_line": 414,
+      "file": "askpasscore/askpass.v",
+      "symbols": [
+        "main_client"
+      ]
+    },
+    {
+      "rust": "main_from_args",
+      "rust_owner": "free",
+      "source_line": 428,
+      "file": "askpasscore/askpass.v",
+      "symbols": [
+        "main_from_args"
+      ]
+    },
+    {
+      "rust": "connect_and_write_prompt",
+      "rust_owner": "free",
+      "source_line": 434,
+      "file": "askpasscore/askpass.v",
+      "symbols": [
+        "connect_and_write_prompt"
+      ]
+    },
+    {
+      "rust": "set_askpass_program",
+      "rust_owner": "free",
+      "source_line": 472,
+      "file": "askpasscore/askpass.v",
+      "symbols": [
+        "set_askpass_program"
+      ]
+    },
+    {
+      "rust": "generate_askpass_script",
+      "rust_owner": "free",
+      "source_line": 481,
+      "file": "askpasscore/scripts.v",
+      "symbols": [
+        "generate_askpass_script"
+      ]
+    },
+    {
+      "rust": "generate_gpg_wrapper_script",
+      "rust_owner": "free",
+      "source_line": 506,
+      "file": "askpasscore/scripts.v",
+      "symbols": [
+        "generate_gpg_wrapper_script"
+      ]
+    },
+    {
+      "rust": "find_gpg_program",
+      "rust_owner": "free",
+      "source_line": 615,
+      "file": "askpasscore/scripts.v",
+      "symbols": [
+        "find_gpg_program"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 30,
+      "text": "/// Path to the program used for askpass"
+    },
+    {
+      "source_line": 31,
+      "text": "///"
+    },
+    {
+      "source_line": 32,
+      "text": "/// On Unix and remote servers, this defaults to the current executable."
+    },
+    {
+      "source_line": 33,
+      "text": "/// On Windows, this must be set to the CLI variant of zed via set_askpass_program(),"
+    },
+    {
+      "source_line": 34,
+      "text": "/// because SSH_ASKPASS must point to a directly executable binary. The CLI binary"
+    },
+    {
+      "source_line": 35,
+      "text": "/// handles the ZED_ASKPASS_SOCKET env var to communicate with Zed over a Unix socket"
+    },
+    {
+      "source_line": 36,
+      "text": "/// without needing a wrapper script."
+    },
+    {
+      "source_line": 125,
+      "text": "/// This will create a new AskPassSession."
+    },
+    {
+      "source_line": 126,
+      "text": "/// You must retain this session until the master process exits."
+    },
+    {
+      "source_line": 182,
+      "text": "// This will run the askpass task forever, resolving as many authentication requests as needed."
+    },
+    {
+      "source_line": 183,
+      "text": "// The caller is responsible for examining the result of their own commands and cancelling this"
+    },
+    {
+      "source_line": 184,
+      "text": "// future when this is no longer needed. Note that this can only be called once, but due to the"
+    },
+    {
+      "source_line": 185,
+      "text": "// drop order this takes an &mut, so you can `drop()` it after you're done with the master process."
+    },
+    {
+      "source_line": 186,
+      "text": "//"
+    },
+    {
+      "source_line": 187,
+      "text": "// When `timeout` is provided, this resolves with `AskPassResult::Timedout` if no askpass prompt"
+    },
+    {
+      "source_line": 188,
+      "text": "// has been opened within that duration. This is intended for connection establishment (e.g."
+    },
+    {
+      "source_line": 189,
+      "text": "// SSH), where \"no prompt and no connection\" indicates an unreachable host. Callers wrapping"
+    },
+    {
+      "source_line": 190,
+      "text": "// commands that may legitimately run for a long time without prompting (e.g. git) should pass"
+    },
+    {
+      "source_line": 191,
+      "text": "// `None` and rely on the command's own completion instead."
+    },
+    {
+      "source_line": 208,
+      "text": "// Note: this await can only resolve after we are dropped."
+    },
+    {
+      "source_line": 219,
+      "text": "/// This will return the password that was last set by the askpass script."
+    },
+    {
+      "source_line": 225,
+      "text": "/// Returns the value to set as SSH_ASKPASS."
+    },
+    {
+      "source_line": 226,
+      "text": "/// On Unix this is the path to the generated shell script."
+    },
+    {
+      "source_line": 227,
+      "text": "/// On Windows this is the path to cli.exe directly \u2014 no script needed."
+    },
+    {
+      "source_line": 232,
+      "text": "/// Path to a script suitable for git's `gpg.program`, routing GnuPG"
+    },
+    {
+      "source_line": 233,
+      "text": "/// passphrase prompts through Zed's askpass UI. `None` if unavailable."
+    },
+    {
+      "source_line": 241,
+      "text": "/// Returns the socket path to set as ZED_ASKPASS_SOCKET."
+    },
+    {
+      "source_line": 242,
+      "text": "///"
+    },
+    {
+      "source_line": 243,
+      "text": "/// On Windows, SSH_ASKPASS points directly to cli.exe. SSH passes only"
+    },
+    {
+      "source_line": 244,
+      "text": "/// the prompt string as argv[1] with no mechanism for extra arguments,"
+    },
+    {
+      "source_line": 245,
+      "text": "/// so the socket path is communicated via this environment variable instead."
+    },
+    {
+      "source_line": 246,
+      "text": "/// cli.exe must check ZED_ASKPASS_SOCKET before clap parses args."
+    },
+    {
+      "source_line": 255,
+      "text": "/// On Unix: path to the generated .sh askpass script (set as SSH_ASKPASS)."
+    },
+    {
+      "source_line": 256,
+      "text": "/// On Windows: path to cli.exe (set as SSH_ASKPASS directly \u2014 no script needed)."
+    },
+    {
+      "source_line": 260,
+      "text": "/// On Windows only: path to the Unix socket, passed as ZED_ASKPASS_SOCKET"
+    },
+    {
+      "source_line": 261,
+      "text": "/// so cli.exe can find it without --askpass argument parsing."
+    },
+    {
+      "source_line": 283,
+      "text": "// Unix: SSH_ASKPASS = path to generated .sh script in temp dir."
+    },
+    {
+      "source_line": 284,
+      "text": "// Windows: SSH_ASKPASS = path to cli.exe directly. No script is written."
+    },
+    {
+      "source_line": 292,
+      "text": "// Create a gpg wrapper script that routes GnuPG passphrase prompts through"
+    },
+    {
+      "source_line": 293,
+      "text": "// the same socket (and thus through Zed's askpass UI). This only works on"
+    },
+    {
+      "source_line": 294,
+      "text": "// Unix where we control the pinentry via loopback mode. We compute the path"
+    },
+    {
+      "source_line": 295,
+      "text": "// before the socket task takes ownership of `temp_dir`, and write the file"
+    },
+    {
+      "source_line": 296,
+      "text": "// afterwards."
+    },
+    {
+      "source_line": 334,
+      "text": "// note: we expect the caller to drop this task when it's done."
+    },
+    {
+      "source_line": 335,
+      "text": "// We need to keep the stream open until the caller is done to avoid"
+    },
+    {
+      "source_line": 336,
+      "text": "// spurious errors from ssh."
+    },
+    {
+      "source_line": 349,
+      "text": "// Unix only: write the shell script and mark it executable."
+    },
+    {
+      "source_line": 350,
+      "text": "// On Windows cli.exe is invoked directly, so no script is needed."
+    },
+    {
+      "source_line": 364,
+      "text": "// Write the gpg wrapper script (computed above) and mark it executable."
+    },
+    {
+      "source_line": 414,
+      "text": "/// Runs Zed in netcat mode for use in askpass."
+    },
+    {
+      "source_line": 428,
+      "text": "/// Runs Zed in askpass mode using prompts passed as arguments."
+    },
+    {
+      "source_line": 478,
+      "text": "/// Generates the Unix shell askpass script."
+    },
+    {
+      "source_line": 479,
+      "text": "/// Not used on Windows \u2014 cli.exe is invoked directly as SSH_ASKPASS."
+    },
+    {
+      "source_line": 537,
+      "text": "// The wrapper only intervenes when git asks gpg to *sign* (e.g. `gpg -bsau"
+    },
+    {
+      "source_line": 538,
+      "text": "// <key>`); other invocations like `--verify` run unchanged. Signing runs in"
+    },
+    {
+      "source_line": 539,
+      "text": "// three stages, most silent first, so every pinentry configuration works"
+    },
+    {
+      "source_line": 540,
+      "text": "// without Zed getting in the way:"
+    },
+    {
+      "source_line": 541,
+      "text": "//   1. `--pinentry-mode error`: succeeds only via gpg-agent's passphrase"
+    },
+    {
+      "source_line": 542,
+      "text": "//      cache or an unprotected key; guaranteed to never prompt anywhere."
+    },
+    {
+      "source_line": 543,
+      "text": "//   2. Default pinentry mode: lets the configured pinentry run. GUI"
+    },
+    {
+      "source_line": 544,
+      "text": "//      pinentries (e.g. pinentry-mac reading the macOS Keychain) need no"
+    },
+    {
+      "source_line": 545,
+      "text": "//      TTY and can sign silently or show their native dialog, exactly like"
+    },
+    {
+      "source_line": 546,
+      "text": "//      terminal git; TTY pinentries fail fast (\"Inappropriate ioctl for"
+    },
+    {
+      "source_line": 547,
+      "text": "//      device\") because git spawns gpg without a TTY."
+    },
+    {
+      "source_line": 548,
+      "text": "//   3. Loopback mode with the passphrase from Zed's askpass modal (fd 3),"
+    },
+    {
+      "source_line": 549,
+      "text": "//      for setups where gpg cannot prompt at all."
+    },
+    {
+      "source_line": 550,
+      "text": "//      (e.g. when gpg agent's `pinentry-program` is not configured)"
+    },
+    {
+      "source_line": 551,
+      "text": "//"
+    },
+    {
+      "source_line": 552,
+      "text": "// git streams the payload on stdin (readable once) and reads the signature"
+    },
+    {
+      "source_line": 553,
+      "text": "// from stdout, so we buffer stdin to replay it into each attempt and buffer"
+    },
+    {
+      "source_line": 554,
+      "text": "// each attempt's output, forwarding it only if it succeeds. The"
+    },
+    {
+      "source_line": 555,
+      "text": "// passphrase goes to fd 3 via a pipe."
+    },
+    {
+      "source_line": 612,
+      "text": "/// Finds the real `gpg` (or `gpg2`) executable on `PATH`."
+    }
+  ],
+  "adapters": "docs/askpasscore_adapters.md"
+}

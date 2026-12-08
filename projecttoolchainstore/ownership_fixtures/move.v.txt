@@ -1,0 +1,8 @@
+module main
+import projecttoolchainstore
+fn take(value projecttoolchainstore.Toolchain){println(value.name)}
+fn main(){
+ value:=projecttoolchainstore.Toolchain{name:'rust'.to_owned()}
+ take(value)
+ println(value.name) // expected: use of moved value
+}

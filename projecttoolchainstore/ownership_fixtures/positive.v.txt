@@ -1,0 +1,7 @@
+module main
+import projecttoolchainstore
+fn main(){
+ value:=projecttoolchainstore.Toolchain{name:'rust'.to_owned(),as_json:'{}'}
+ other:=value.clone()
+ assert value.equals(&other)
+}

@@ -1,0 +1,9 @@
+module main
+import collabdb
+fn release(_ u64) {}
+fn consume(handle collabdb.ResourceHandle) {assert handle.id()==7}
+fn main() {
+ handle:=collabdb.resource_handle(7,release)
+ consume(handle)
+ println(handle.id()) // expected: use of moved value
+}

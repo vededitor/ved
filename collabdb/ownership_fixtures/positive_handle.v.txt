@@ -1,0 +1,12 @@
+module main
+import collabdb
+fn release(_ u64) {}
+fn main() {
+ handle:=collabdb.resource_handle(7,release)
+ other:=handle.clone()
+ assert handle.id()==other.id()
+ transaction:=collabdb.transaction_handle(9,release)
+ assert transaction.owners()==1
+ shared:=transaction.clone()
+ assert transaction.owners()==2 && shared.deref().id==9
+}

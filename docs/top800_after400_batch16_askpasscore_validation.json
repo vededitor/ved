@@ -1,0 +1,128 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 62aae15",
+    "launcher_version": "V 0.5.3 62aae15",
+    "revision": "62aae152803a97022b02aac7528ad01ff333ccbe",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "62aae15",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365",
+    "ownership_executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch16.py": "85fd6069fcc32ae28a23857824af7a5b1a602ca613d3d4bcc1f17589d9e6a976",
+    "scripts/audit_top800_after400_batch16.py": "c8dec8db9c8206d66c6ce53d92107d152707c540d80150dc9d793208480865ef",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/askpasscore_translation.json": "07565091c3e9518f4ab37c540bd63b509f669d888a2779a0c19a1cc5b09f91f1"
+  },
+  "source_audit": {
+    "rank": 543,
+    "module": "askpasscore",
+    "source_path": "crates/askpass/src/askpass.rs",
+    "source_blob": "8559bba9be29783a2e37d7c49fff7a84e1a19286",
+    "production_functions": 20,
+    "production_comment_tokens": 73,
+    "passed": true
+  },
+  "module": {
+    "rank": 543,
+    "module": "askpasscore",
+    "source_path": "crates/askpass/src/askpass.rs",
+    "source_blob": "8559bba9be29783a2e37d7c49fff7a84e1a19286",
+    "production_functions": 20,
+    "production_comment_tokens": 73,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "askpasscore/behavior_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "askpasscore/ownership_fixtures/password_move.v.txt",
+        "line": 9,
+        "diagnostic": "build/top800_after400_batch16/askpasscore/askpasscore_password_move.v:9:10: error: use of moved value: `password`; move occurs because `password` has type `askpasscore.Password`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "askpasscore/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 5
+  },
+  "fingerprints": {
+    "askpasscore/askpass.v": "9163e42854220b7c5ecf21680c73e114cb709691d799731939fd8c0510dfc948",
+    "askpasscore/behavior_test.v": "3b8d9d99ab0732bcad191eaf7d5a603065c1a4829003fe2c2891df30ceb19f87",
+    "askpasscore/ownership_fixtures/ownership_positive.v.txt": "a8b20760b991ad389a317cc922b85dcd2c4d463034b773cef87fcae4546eca76",
+    "askpasscore/ownership_fixtures/password_move.v.txt": "0d4d2623afe0c4eb499d9dd83d1589c5f8267749b651b9d101f31dd05d0398c3",
+    "askpasscore/scripts.v": "e9305e0b061c303456754417b9d82a930135c09804b12823c0119031c87fa977",
+    "askpasscore/source_comments.v": "57116fbb8f7cd0a48a4a416e844eb1977ac1539a79da00cbdfabec196c37eb0c"
+  }
+}
