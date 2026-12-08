@@ -1,0 +1,14 @@
+import debugstackframes
+import sync.arc
+fn main() {
+ value:=debugstackframes.StackFrame{id:1,name:'main'.clone(),source:debugstackframes.Source{path:'/src/main.v'.clone()}}
+ absolute:=debugstackframes.abs_path_from_stack_frame(&value) or {panic('missing absolute path')}
+ assert absolute.get().value=='/src/main.v'
+ copy:=value.clone()
+ assert copy.name==value.name
+ session:=arc.new(debugstackframes.SessionIdentity{id:1,adapter:'mock'.clone()})
+ borrowed:=session.get()
+ assert borrowed.id==1
+ lease:=debugstackframes.Lease{id:2}
+ assert lease.id==2
+}

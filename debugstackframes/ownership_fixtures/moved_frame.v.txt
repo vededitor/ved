@@ -1,0 +1,7 @@
+import debugstackframes
+fn consume(value debugstackframes.StackFrame) {assert value.id>0}
+fn main() {
+ value:=debugstackframes.StackFrame{id:1,name:'main'.clone()}
+ consume(value)
+ consume(value) // expected: use of moved value
+}

@@ -1,0 +1,7 @@
+import debugstackframes
+import sync.arc
+fn escape() &debugstackframes.SessionIdentity {
+ session:=arc.new(debugstackframes.SessionIdentity{id:1,adapter:'mock'.clone()})
+ return session.get() // expected: cannot return a reference to local storage
+}
+fn main() {println(escape().id)}
