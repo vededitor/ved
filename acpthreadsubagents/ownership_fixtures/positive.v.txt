@@ -1,0 +1,16 @@
+module main
+import acpthreadsubagents as subagents
+fn main() {
+    converted := subagents.update_from_v1(subagents.UpdateV1{
+        session_id: 'child'.to_owned()
+        title: subagents.reported('Title'.to_owned())
+        cwd: subagents.reported('/worktree'.to_owned())
+    }) or { panic(err) }
+    mut association := subagents.SubagentAssociation{}
+    association.apply(&converted)
+    drop_owned(converted)
+    assert association.title or { '' } == 'Title'
+    dirs := association.effective_work_dirs(none) or { panic('missing directories') }
+    drop_owned(association)
+    assert dirs.ordered_paths == ['/worktree']
+}

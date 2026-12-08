@@ -1,0 +1,84 @@
+{
+  "module": "terminalsettingscore",
+  "rank": 849,
+  "source_path": "crates/terminal/src/terminal_settings.rs",
+  "source_blob": "6464d49e692db2958682bd60541f343dcabddefe",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      168
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "settings_shell_to_task_shell",
+      "rust_owner": "free",
+      "source_line": 65,
+      "file": "terminalsettingscore/settings.v",
+      "symbols": [
+        "settings_shell_to_task_shell"
+      ]
+    },
+    {
+      "rust": "from_settings",
+      "rust_owner": "impl settings::Settings for TerminalSettings",
+      "source_line": 82,
+      "file": "terminalsettingscore/settings.v",
+      "symbols": [
+        "from_settings"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<settings::CursorShapeContent> for CursorShape",
+      "source_line": 159,
+      "file": "terminalsettingscore/settings.v",
+      "symbols": [
+        "cursor_shape_from"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 25,
+      "text": "// todo(settings_refactor) can be non-optional..."
+    },
+    {
+      "source_line": 59,
+      "text": "/// When to show the scrollbar in the terminal."
+    },
+    {
+      "source_line": 60,
+      "text": "///"
+    },
+    {
+      "source_line": 61,
+      "text": "/// Default: inherits editor scrollbar settings"
+    },
+    {
+      "source_line": 84,
+      "text": "// Note: we allow a subset of \"terminal\" settings in the project files."
+    },
+    {
+      "source_line": 147,
+      "text": "/// Cursor is a block like `\u2588`."
+    },
+    {
+      "source_line": 150,
+      "text": "/// Cursor is an underscore like `_`."
+    },
+    {
+      "source_line": 152,
+      "text": "/// Cursor is a vertical bar like `\u23b8`."
+    },
+    {
+      "source_line": 154,
+      "text": "/// Cursor is a hollow box like `\u25af`."
+    }
+  ],
+  "integration_boundaries": [
+    "Reuses terminalsettings content, regex merging, nested settings merge and taskcore.Shell.",
+    "Typed Pixels, FontWeight, FontFeatures, FontFallbacks and SettingsContent model the GPUI/settings store boundary; from_settings returns independent owned configuration."
+  ]
+}

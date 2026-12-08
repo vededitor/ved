@@ -1,0 +1,8 @@
+module main
+import acpthreadsubagents as subagents
+fn main() {
+    update := subagents.UpdateV1{session_id: 'child'.to_owned()}
+    converted := subagents.update_from_v1(update) or { panic(err) }
+    println(update.session_id) // expected: use of moved value: `update.session_id`
+    assert converted.session_id == 'child'
+}

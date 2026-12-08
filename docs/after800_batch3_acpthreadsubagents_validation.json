@@ -1,0 +1,127 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c14e93e",
+    "launcher_version": "V 0.5.3 c14e93e",
+    "revision": "c14e93ee0cdade3ba3dde2d89482a8ae28f99278",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "c14e93e",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "9b75f1da6f7f8f27393d65553b765cacca53379f84bed2be37f85c312cb73bac",
+    "ownership_executable_sha256": "9b75f1da6f7f8f27393d65553b765cacca53379f84bed2be37f85c312cb73bac"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch3.py": "e07f1d9d42926e49071af6c361ae1675aced66f882de8555b1f9bc41cb00dd12",
+    "scripts/audit_after800_batch3.py": "71e9e65656d17ebf8feff54c372a7235622870dabc11389f33569a4848f5cbe8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/acpthreadsubagents_translation.json": "7eb26da87c5595f1251f4d4aec6064320f78afadff36000050ddab8d155ecf3c"
+  },
+  "source_audit": {
+    "rank": 844,
+    "module": "acpthreadsubagents",
+    "source_path": "crates/acp_thread/src/subagents.rs",
+    "source_blob": "06dc6d2b9096ef377b2bd33cfc1a510e1ea27b48",
+    "production_functions": 5,
+    "production_comment_tokens": 17,
+    "passed": true
+  },
+  "module": {
+    "rank": 844,
+    "module": "acpthreadsubagents",
+    "source_path": "crates/acp_thread/src/subagents.rs",
+    "source_blob": "06dc6d2b9096ef377b2bd33cfc1a510e1ea27b48",
+    "production_functions": 5,
+    "production_comment_tokens": 17,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "acpthreadsubagents/behavior_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "acpthreadsubagents/ownership_fixtures/move.v.txt",
+        "line": 6,
+        "diagnostic": "build/after800_batch3/acpthreadsubagents_terminalsettingscore/acpthreadsubagents_move.v:6:13: error: use of moved value: `update.session_id`; move occurs because `update.session_id` has type `string`, which does not implement `Copy`; value moved into function `acpthreadsubagents.update_from_v1`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "acpthreadsubagents/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 4
+  },
+  "fingerprints": {
+    "acpthreadsubagents/behavior_test.v": "4184599fb18d3677c4cda274368e68ed121b4ac06d326ba0ee372a5fdee291df",
+    "acpthreadsubagents/ownership_fixtures/move.v.txt": "c5eee6122b7e3a19cc8e0ae171808ee848064ce2ec64605e3aecaafe84ff685d",
+    "acpthreadsubagents/ownership_fixtures/positive.v.txt": "bd3b372da00af5a0516460499b77038e71349e38a8f346800570f376d9b3f547",
+    "acpthreadsubagents/source_comments.v": "e013aca6b1b2fc3ff4ae5cdf8d9ce9f84dbdde955720377d4d656a6ab445b8d7",
+    "acpthreadsubagents/subagents.v": "38bc76c00752c6640c582760f3f8576da68fa0794502fb524ab927bab0dad0d4"
+  }
+}

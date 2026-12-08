@@ -1,0 +1,11 @@
+module main
+import terminalsettings
+import terminalsettingscore
+fn main() {
+	shell := terminalsettings.Shell{kind: .with_arguments, program: 'fish', args: ['-l'], title_override: 'terminal'}
+	copy := shell.clone()
+	converted := terminalsettingscore.settings_shell_to_task_shell(shell)
+	assert converted.program == 'fish' && converted.args == ['-l']
+	assert copy.program == 'fish'
+	assert terminalsettingscore.cursor_shape_from(.hollow) == .hollow
+}

@@ -1,0 +1,146 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c14e93e",
+    "launcher_version": "V 0.5.3 c14e93e",
+    "revision": "c14e93ee0cdade3ba3dde2d89482a8ae28f99278",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "c14e93e",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "9b75f1da6f7f8f27393d65553b765cacca53379f84bed2be37f85c312cb73bac",
+    "ownership_executable_sha256": "9b75f1da6f7f8f27393d65553b765cacca53379f84bed2be37f85c312cb73bac"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch3.py": "e07f1d9d42926e49071af6c361ae1675aced66f882de8555b1f9bc41cb00dd12",
+    "scripts/audit_after800_batch3.py": "71e9e65656d17ebf8feff54c372a7235622870dabc11389f33569a4848f5cbe8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/terminalsettingscore_translation.json": "31c14ca311f1a94855991fedb6d9e8430476474909c2ab955c69d476a9cde2dd"
+  },
+  "source_audit": {
+    "rank": 849,
+    "module": "terminalsettingscore",
+    "source_path": "crates/terminal/src/terminal_settings.rs",
+    "source_blob": "6464d49e692db2958682bd60541f343dcabddefe",
+    "production_functions": 3,
+    "production_comment_tokens": 9,
+    "passed": true
+  },
+  "module": {
+    "rank": 849,
+    "module": "terminalsettingscore",
+    "source_path": "crates/terminal/src/terminal_settings.rs",
+    "source_blob": "6464d49e692db2958682bd60541f343dcabddefe",
+    "production_functions": 3,
+    "production_comment_tokens": 9,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "terminalsettingscore/behavior_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "terminalsettingscore/ownership_fixtures/shell_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/after800_batch3/acpthreadsubagents_terminalsettingscore/terminalsettingscore_shell_move.v:8:10: error: use of moved value: `shell`; move occurs because `shell` has type `terminalsettings.Shell`, which does not implement `Copy`; value moved into function `terminalsettingscore.settings_shell_to_task_shell`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "taskcore": {
+        "taskcore/ownership_fixtures/escaped_context.v.txt": "8e89aa62cf562e222b30c31adb504e7dee67a4aee33d2799dc27f929dc9a8bcf",
+        "taskcore/ownership_fixtures/moved_context.v.txt": "2043c39e700c2fec7ced3732fbac3f4119f95625e3a241f2f567ca25302c42cd",
+        "taskcore/ownership_fixtures/positive_borrow.v.txt": "a2b1d8df6759ac20f99c9b0ac2f1763bad343f5e67709e505343049ade2820dc",
+        "taskcore/source_comments.v": "11a9d8fd5fb18f01b388d8f3f326c2a5442ef69f2002f4668cb3578fc94c5227",
+        "taskcore/task.v": "fe1324cb64421a37f00bb60a220d9151e6a11d43da9aa16c725291913d69b64d",
+        "taskcore/task_test.v": "e55f26b9bf86d95ef40197759bfd3337efc62bcea5b27d9772a643e0a55e235f",
+        "taskcore/unicode.v": "92a583d6f08326ea96a39ffdab1e28ec174f507ecbe17fcaed401e2733bb8c84"
+      },
+      "terminalsettings": {
+        "terminalsettings/content.v": "7cdd0823563406470c1ebe88eab376fe812881af914459b635abb883867e1f60",
+        "terminalsettings/json.v": "965f2c65b20b5e9551dfee28b1e5ffc4f0790c5a18aa3a531745caa53148a92f",
+        "terminalsettings/ownership_fixtures/moved_settings.v.txt": "50990c2692c8cc5d83ad7c3995938d0a8f2aabf0e61fcc0b5897a4642c75d91a",
+        "terminalsettings/ownership_fixtures/positive.v.txt": "be134c1857d61c36746ccd40568d7881903336531480ef318aeb1408e6b0a75a",
+        "terminalsettings/source_comments.v": "7a22540161a52f7761efe00d4b52fd37ee1342e6f524af35eef19eba2ef5ef26",
+        "terminalsettings/terminal.v": "f29a030970789fafba987e46d3a571d4969096f34ee9a4b6ebd3acec66db3e81",
+        "terminalsettings/terminal_test.v": "1d93205f88134c108f8b894b094e868210f94e69a4bfe161493400fd31159f07"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "terminalsettingscore/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 5
+  },
+  "fingerprints": {
+    "terminalsettingscore/behavior_test.v": "3fc52baa2303fc6ff13b97909ebb8a849ce94181ea06b06b015875556447ffce",
+    "terminalsettingscore/ownership_fixtures/positive.v.txt": "ace98eea62089184267c9c74f3d487904477ca25655e22fde2a112a76422359d",
+    "terminalsettingscore/ownership_fixtures/shell_move.v.txt": "2d6ca7ca2cbc7561703784f66006b3c339b5024f232575916768426c475848e4",
+    "terminalsettingscore/settings.v": "95c399a31161022ae889be998cc3836a14318adbe758b1eb64aab73d716929c5",
+    "terminalsettingscore/source_comments.v": "580c2af8636e7542da473b773628f8fae602a8de793f9e9c9db20a3627a4c660"
+  }
+}
