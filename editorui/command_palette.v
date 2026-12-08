@@ -107,6 +107,7 @@ const command_specs = [
 	CommandSpec{ .cut_to_end_of_line, 'Cut to End of Line', '' },
 	CommandSpec{ .paste, 'Paste', 'Ctrl+V' },
 	CommandSpec{ .paste_above_line, 'Paste Above Line', 'Ctrl+Alt+V' },
+	CommandSpec{ .paste_with_matching_indentation, 'Paste with Matching Indentation', '' },
 	CommandSpec{ .increase_font, 'Increase Font Size', 'Ctrl+Plus' },
 	CommandSpec{ .decrease_font, 'Decrease Font Size', 'Ctrl+Minus' },
 	CommandSpec{ .reset_font, 'Reset Font Size', 'Ctrl+0' },

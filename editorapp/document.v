@@ -125,10 +125,14 @@ pub fn (mut d Document) replace_range(start int, end int, text string) ! {
 	if d.read_only { return error('The document is read-only.') }
 	validate_document_text(&text)!
 	d.validate_edit_range(start, end)!
-	normalized := tb.normalize_text(&text)
+	d.replace_normalized_range(start, end, tb.normalize_text(&text))
+}
+
+fn (mut d Document) replace_normalized_range(start int, end int, normalized string) {
 	if d.buffer.snapshot_value.visible_text[start..end] == normalized {
 		d.cursor = start + normalized.len
 		d.anchor = d.cursor
+		drop_owned(normalized)
 		return
 	}
 	cursor := start + normalized.len

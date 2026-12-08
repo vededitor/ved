@@ -12,11 +12,14 @@ struct LineIndentation implements Copy {
 }
 
 fn (d &Document) line_indentation(row int) LineIndentation {
-	start := d.line_start(row)
+	return indentation_at(&d.buffer.snapshot_value.visible_text, d.line_start(row), d.line_end(row))
+}
+
+fn indentation_at(text &string, start int, limit int) LineIndentation {
 	mut end := start
 	mut first_stop := start
-	for offset in start .. d.line_end(row) {
-		byte := d.buffer.snapshot_value.visible_text[offset]
+	for offset in start .. limit {
+		byte := (*text)[offset]
 		if byte != ` ` && byte != `\t` { break }
 		end = offset + 1
 		if first_stop == start && (byte == `\t` || end - start == indent_width) {
@@ -26,7 +29,7 @@ fn (d &Document) line_indentation(row int) LineIndentation {
 	return LineIndentation{
 		end: end
 		first_stop: if first_stop == start { end } else { first_stop }
-		tabs: end > start && d.buffer.snapshot_value.visible_text[start] == `\t`
+		tabs: end > start && (*text)[start] == `\t`
 	}
 }
 
@@ -89,7 +92,7 @@ pub fn (mut d Document) convert_indentation(use_tabs bool) ! {
 		start := d.line_start(row)
 		end := d.line_indentation(row).end
 		if start == end { continue }
-		columns := d.indentation_columns(start, end)
+		columns := indentation_columns(&d.buffer.snapshot_value.visible_text, start, end)
 		text := if use_tabs {
 			'\t'.repeat(columns / indent_width) + ' '.repeat(columns % indent_width)
 		} else {
@@ -109,10 +112,10 @@ pub fn (mut d Document) convert_indentation(use_tabs bool) ! {
 	d.apply_separate_edits(edits, selection)
 }
 
-fn (d &Document) indentation_columns(start int, end int) int {
+fn indentation_columns(text &string, start int, end int) int {
 	mut columns := 0
 	for offset in start .. end {
-		byte := d.buffer.snapshot_value.visible_text[offset]
+		byte := (*text)[offset]
 		columns += if byte == `\t` { indent_width - columns % indent_width } else { 1 }
 	}
 	return columns
@@ -125,9 +128,9 @@ fn (d &Document) converted_indentation_offset(offset int, edits &[]tb.TextEdit, 
 		end := edit.range.end
 		if offset <= start { break }
 		if offset < end {
-			columns := d.indentation_columns(start, offset)
+			columns := indentation_columns(&d.buffer.snapshot_value.visible_text, start, offset)
 			if !use_tabs { return adjusted - (offset - start) + columns }
-			total := d.indentation_columns(start, end)
+			total := indentation_columns(&d.buffer.snapshot_value.visible_text, start, end)
 			tab_columns := total - total % indent_width
 			// A caret inside a newly formed tab moves to its leading edge.
 			indent_offset := imin(columns, tab_columns) / indent_width + imax(0, columns - tab_columns)

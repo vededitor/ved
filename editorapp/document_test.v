@@ -1020,6 +1020,54 @@ fn test_join_lines_preserves_slashes_inside_strings_and_block_comments() {
 	assert comment.text() == '/* block // first // second */\n'
 }
 
+fn test_paste_matching_indentation_aligns_clipboard_and_undoes_reversed_selection() {
+	original := 'before\r\n    old\r\nafter\r\n'
+	clipboard := '\t\tdeep\r\n  \twide\r\n \t \r\n\tbase'
+	expected := 'before\r\n        deep\r\n    wide\r\n\r\n    base\r\nafter\r\n'
+	mut document := new_document(original.clone()) or { panic(err) }
+	start := document.line_start(1) + 2
+	end := document.line_end(1)
+	document.select_range(end, start)
+	document.paste_with_matching_indentation(&clipboard) or { panic(err) }
+	assert document.buffer.snapshot_value.text_with_line_endings() == expected
+	assert document.cursor == document.line_end(4) && !document.has_selection()
+	assert document.undo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == original
+	assert document.cursor == start && document.anchor == end
+	assert document.redo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == expected
+}
+
+fn test_paste_matching_indentation_inlines_the_first_line_and_uses_visual_tab_stops() {
+	mut document := new_document('\t call=tail\n') or { panic(err) }
+	caret := '\t call='.len
+	document.set_cursor(caret, false)
+	clipboard := '  head\n     next\n'
+	document.paste_with_matching_indentation(&clipboard) or { panic(err) }
+	assert document.text() == '\t call=head\n\t \tnext\ntail\n'
+	assert document.cursor == document.line_start(2)
+	assert document.undo() && document.text() == '\t call=tail\n'
+	assert document.cursor == caret
+}
+
+fn test_paste_matching_indentation_keeps_single_line_text_and_rejects_binary_data() {
+	mut document := new_document('    before café') or { panic(err) }
+	start := '    before '.len
+	end := document.len()
+	document.select_range(end, start)
+	empty := ''
+	document.paste_with_matching_indentation(&empty) or { panic(err) }
+	binary := 'binary\x00'
+	mut rejected := false
+	document.paste_with_matching_indentation(&binary) or { rejected = true }
+	assert rejected && !document.undo()
+	assert document.selected_text() == 'café' && document.cursor == start && document.anchor == end
+	single_line := '  pasted'
+	document.paste_with_matching_indentation(&single_line) or { panic(err) }
+	assert document.text() == '    before   pasted'
+	assert document.undo() && document.selected_text() == 'café'
+}
+
 fn test_paste_above_line_preserves_selection_and_line_endings() {
 	original := 'top\r\nβeta\r\nlast'
 	mut document := new_document(original.clone()) or { panic(err) }

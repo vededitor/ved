@@ -689,6 +689,21 @@ xdotool key --clearmodifiers ctrl+Home ctrl+j ctrl+a ctrl+c
 wait_for_clipboard '/// first second'
 xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
 wait_for_clipboard $'/// first\n  /// second'
+matching_file="$test_directory/match-indent.v"
+printf 'before\n    here\n' > "$matching_file"
+xdotool key --clearmodifiers ctrl+o
+xdotool type --clearmodifiers --delay 15 "$matching_file"
+xdotool key --clearmodifiers Return
+wait_for_tab match-indent.v
+xdotool key --clearmodifiers ctrl+Home Down End Home shift+End ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Paste with Matching Indentation'
+printf '      café\r\n\t\tmore\r\n  \t\r\n      tail' | xclip -selection clipboard -in
+xdotool key --clearmodifiers Return
+wait_for_tab 'match-indent.v *'
+xdotool key --clearmodifiers ctrl+a ctrl+c
+wait_for_clipboard $'before\n    café\n      more\n\n    tail'
+xdotool key --clearmodifiers ctrl+z ctrl+c
+wait_for_clipboard 'here'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

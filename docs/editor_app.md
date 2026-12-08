@@ -68,6 +68,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Select all / copy / cut / paste | Ctrl+A / Ctrl+C / Ctrl+X / Ctrl+V |
 | Cut text through the end of the line | **Cut to End of Line** in the Command Palette |
 | Paste above the current or first selected line | Ctrl+Alt+V |
+| Paste with the current line’s indentation | **Paste with Matching Indentation** in the Command Palette |
 | Find / next / previous | Ctrl+F / Ctrl+G / Ctrl+Shift+G; F3 / Shift+F3 also navigate |
 | Use the selection or current word for Find | Ctrl+E |
 | Find the next / previous occurrence of selected text | Ctrl+Alt+G / Ctrl+Alt+Shift+G |
@@ -493,6 +494,13 @@ first line of a selection. It adds a line break when the text needs one and
 keeps the caret and selection on the original text. Undo removes the
 pasted lines in one step.
 
+**Paste with Matching Indentation** aligns the shallowest nonblank clipboard
+line to the destination line and preserves the relative indentation of the
+other lines. It keeps blank lines and uses four-column tab stops. When pasting
+after text on a line, the first pasted line starts at the caret. The command
+pastes single-line text literally, and one Undo restores the original text and
+selection.
+
 ## File behavior
 
 Opening and reloading validate UTF-8 and reject NUL-containing binary input.
@@ -812,6 +820,12 @@ Line copy and cut passed live Linux arm64 X11 clipboard checks for terminated
 and unterminated lines and for undo. The macOS suite, ownership checks, and
 ASan/UBSan checks passed with unmodified upstream **V 0.5.3 8c92520** at source
 revision `8c92520b618a98f9d74f7020c78bace327242fa6`.
+
+Paste with Matching Indentation passed the live Linux arm64 X11 clipboard and
+command palette checks. The document tests covered mixed tab stops, blank lines,
+inline insertion, CRLF, and undo. The macOS AppKit suite, ownership checks, and
+ASan/UBSan passed with unmodified upstream **V 0.5.3 32a3e33** at source revision
+`32a3e339e588a0ad626c4f5ab0c0442d182fb5c1`.
 
 Paste Above Line passed the live Linux arm64 X11 shortcut and clipboard checks.
 Document tests covered CRLF, selection preservation, and undo and redo. The

@@ -48,6 +48,7 @@ enum PendingAction {
 enum PasteMode {
 	text
 	above_line
+	match_indentation
 }
 
 struct Tab implements Owned {
@@ -377,13 +378,15 @@ fn (mut editor Editor) request_paste(mode PasteMode) {
 
 fn (mut editor Editor) paste_document(text &string) ! {
 	active := editor.active_tab
-	if editor.paste_mode == .above_line {
-		editor.tabs[active].document.paste_above_line(text)!
-		return
+	match editor.paste_mode {
+		.above_line { editor.tabs[active].document.paste_above_line(text)! }
+		.match_indentation { editor.tabs[active].document.paste_with_matching_indentation(text)! }
+		.text {
+			editor.tabs[active].document.break_undo_group()
+			editor.tabs[active].document.insert(text.clone())!
+			editor.tabs[active].document.break_undo_group()
+		}
 	}
-	editor.tabs[active].document.break_undo_group()
-	editor.tabs[active].document.insert(text.clone())!
-	editor.tabs[active].document.break_undo_group()
 }
 
 fn (mut editor Editor) ensure_visible() ! {

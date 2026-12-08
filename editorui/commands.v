@@ -100,6 +100,7 @@ enum EditorCommand {
 	cut_to_end_of_line
 	paste
 	paste_above_line
+	paste_with_matching_indentation
 	increase_font
 	decrease_font
 	reset_font
@@ -395,6 +396,7 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.paste { editor.request_paste(.text) }
 		.paste_above_line { editor.request_paste(.above_line) }
+		.paste_with_matching_indentation { editor.request_paste(.match_indentation) }
 		.increase_font { editor.set_font_size(fmin(36, editor.font_size + 1))! }
 		.decrease_font { editor.set_font_size(fmax(10, editor.font_size - 1))! }
 		.reset_font { editor.set_font_size(default_editor_font_size)! }
