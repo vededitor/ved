@@ -7,6 +7,7 @@ import textcase
 
 enum EditorCommand {
 	open_path
+	open_selected_file
 	find_file
 	go_to_file_symbol
 	go_to_symbol_under_caret
@@ -199,6 +200,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 	editor.status = ''
 	match command {
 		.open_path { editor.begin_prompt(.open, ''.to_owned()) }
+		.open_selected_file {
+			editor.open_selected_file() or { editor.report(err.msg()) }
+			return
+		}
 		.find_file {
 			editor.begin_file_picker()
 			return

@@ -30,6 +30,15 @@ pub fn (mut editor Editor) open_path(path string) ! {
 	editor.open_file(target.path.clone(), target.location == none, target.location)!
 }
 
+fn (mut editor Editor) open_selected_file() ! {
+	document := editor.document()
+	selected_path := document.selected_text()
+	defer { drop_owned(selected_path) }
+	target := editorapp.resolve_selected_file(&selected_path, &document.path, &editor.project.tree.root)!
+	location := target.location
+	editor.open_file(target.path, false, location)!
+}
+
 fn (mut editor Editor) open_file(target string, allow_new bool, location ?editorapp.FileLocation) ! {
 	origin := editor.navigation_location()
 	if index := editor.tab_for_path(&target) {

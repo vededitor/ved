@@ -135,6 +135,55 @@ fn check_change_navigation() ! {
 	println('editor integration: change navigation visits edits by time, respects boundaries, and records navigation history')
 }
 
+fn check_open_selected_file(root &string) ! {
+	project := os.join_path(*root, 'selected-reference-project')
+	folder := os.join_path(project, 'notes')
+	os.mkdir_all(folder)!
+	source := os.join_path(folder, 'source.md')
+	target := os.join_path(folder, 'guide notes.txt')
+	root_file := os.join_path(project, 'root-only.txt')
+	text := '"guide notes.txt:2:3"\nroot-only.txt:2\nmissing.txt\n'
+	os.write_file(source, text.clone())!
+	os.write_file(target, 'heading\né中 field\n')!
+	os.write_file(root_file, 'first\nsecond\n')!
+	mut editor := editorui.new_editor(editorapp.open_document(source.clone())!, platform.headless(480, 320)!, 480, 320)!
+	editor.open_path(project.clone())!
+	editor.open_path(source.clone())!
+	command := 'Open Selected File'
+	send(mut editor, platform.key_end, platform.mod_shift, '')
+	origin := editor.document().cursor
+	open_command_palette(mut editor, command)
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().path == os.real_path(target)
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 1, column: 2 }
+	send(mut editor, 0, 0, '!')
+	send(mut editor, `[`, platform.mod_control | platform.mod_alt, '')
+	assert editor.document().path == os.real_path(source) && editor.document().cursor == origin
+	send(mut editor, platform.key_home, platform.mod_shift, '')
+	open_command_palette(mut editor, command)
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().path == os.real_path(target)
+	assert editor.document().text() == 'heading\né中! field\n' && editor.document().is_dirty()
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 1, column: 2 }
+
+	send(mut editor, `[`, platform.mod_control | platform.mod_alt, '')
+	editor.go_to_location(editorapp.FileLocation{ line: 2 })
+	send(mut editor, platform.key_end, platform.mod_shift, '')
+	open_command_palette(mut editor, command)
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().path == os.real_path(root_file) && editor.document().cursor == 'first\n'.len
+
+	send(mut editor, `[`, platform.mod_control | platform.mod_alt, '')
+	editor.go_to_location(editorapp.FileLocation{ line: 3 })
+	send(mut editor, platform.key_end, platform.mod_shift, '')
+	open_command_palette(mut editor, command)
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.status == 'No existing file matches the selected path.'
+	assert editor.document().path == os.real_path(source) && editor.document().selected_text() == 'missing.txt'
+	assert editor.document().text() == text && !os.exists(os.join_path(folder, 'missing.txt'))
+	println('editor integration: opening selected paths resolves positioned references, reuses dirty tabs, and handles missing files')
+}
+
 fn check_line_navigation(root &string) ! {
 	path := os.join_path(*root, 'navigation.txt')
 	original := 'before\né中🙂 field\nlast'

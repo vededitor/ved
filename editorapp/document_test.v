@@ -269,6 +269,30 @@ fn test_resolve_positioned_paths_prefers_existing_colon_names() {
 	assert unparsed.location == none && os.file_name(unparsed.path) == '文.txt:5:bad'
 }
 
+fn test_resolve_selected_file_prefers_the_document_folder_and_falls_back_to_project() {
+	root := document_test_directory()
+	defer { os.rmdir_all(root) or {} }
+	folder := os.join_path(root, 'notes')
+	os.mkdir(folder) or { panic(err) }
+	source := os.join_path(folder, 'source.md')
+	file := os.join_path(folder, 'a guide.txt')
+	project_copy := os.join_path(root, 'a guide.txt')
+	project_only := os.join_path(root, 'root-only.txt')
+	for path in [file.clone(), project_copy.clone(), project_only.clone()] {
+		os.write_file(path, 'one\ntwo\n') or { panic(err) }
+	}
+	quoted := '  `a guide.txt:2:3`\n'
+	target := resolve_selected_file(&quoted, &source, &root) or { panic(err) }
+	assert target.path == os.real_path(file)
+	assert (target.location or { panic('Expected a location.') }) == FileLocation{ line: 2, column: 3 }
+	project_reference := 'root-only.txt:2'
+	target_at_root := resolve_selected_file(&project_reference, &source, &root) or { panic(err) }
+	assert target_at_root.path == os.real_path(project_only)
+	assert (target_at_root.location or { panic('Expected a location.') }) == FileLocation{ line: 2 }
+	absolute := resolve_selected_file(&project_copy, &source, &root) or { panic(err) }
+	assert absolute.path == os.real_path(project_copy) && absolute.location == none
+}
+
 fn test_file_location_label_covers_only_selected_lines() {
 	mut document := new_document('first\r\ncafé\r\n🙂\r\nlast\r\n') or { panic(err) }
 	path := 'src/文.txt'

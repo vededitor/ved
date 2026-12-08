@@ -46,6 +46,54 @@ pub fn resolve_open_target(path &string) !OpenTarget {
 	return OpenTarget{ path: literal, directory: os.is_dir(literal) }
 }
 
+pub fn resolve_selected_file(selection &string, source_path &string, project_root &string) !OpenTarget {
+	reference := selection.trim_space()
+	defer { drop_owned(reference) }
+	if reference.len == 0 { return error('Select a file path first.') }
+	if reference.contains('\n') || reference.contains('\r') {
+		return error('Select a file path on one line.')
+	}
+	if target := selected_file_target(&reference, source_path, project_root) { return target }
+	// Let actual filenames containing quotes take precedence over quoted references.
+	quote := reference[0]
+	if reference.len > 2 && is_quote_delimiter(quote) && reference[reference.len - 1] == quote {
+		unquoted := reference[1..reference.len - 1]
+		result := selected_file_target(&unquoted, source_path, project_root)
+		drop_owned(unquoted)
+		if target := result { return target }
+	}
+	return error('No existing file matches the selected path.')
+}
+
+fn selected_file_target(reference &string, source_path &string, project_root &string) ?OpenTarget {
+	if os.is_abs_path(*reference) || (source_path.len == 0 && project_root.len == 0) {
+		return existing_file_target(reference)
+	}
+	if source_path.len > 0 {
+		parent := os.dir(*source_path)
+		path := os.join_path(parent, *reference)
+		drop_owned(parent)
+		result := existing_file_target(&path)
+		drop_owned(path)
+		if target := result { return target }
+	}
+	if project_root.len > 0 {
+		path := os.join_path(*project_root, *reference)
+		defer { drop_owned(path) }
+		return existing_file_target(&path)
+	}
+	return none
+}
+
+fn existing_file_target(path &string) ?OpenTarget {
+	target := resolve_open_target(path) or { return none }
+	if project_entry_type(&target.path) != .regular {
+		drop_owned(target)
+		return none
+	}
+	return target
+}
+
 fn located_file(path &string) ?OpenTarget {
 	style := if os.path_separator == '\\' { utilpaths.PathStyle.windows } else { utilpaths.PathStyle.unix }
 	parsed := utilpaths.parse_position(path, style, utilpaths.UnicodeHooks{})
