@@ -1,0 +1,14 @@
+module main
+import markdownhtmlparser
+fn main() {
+	mut image := markdownhtmlparser.new_image('image.png'.to_owned(),markdownhtmlparser.SourceRange{start:1,end:12})
+	alt := 'owned description'.to_owned()
+	image.set_alt_text(alt.clone())
+	assert alt=='owned description'
+	assert image.alt_text or {panic('missing alt')}=='owned description'
+	node := markdownhtmlparser.HtmlNode{kind:.element,name:'p',children:[markdownhtmlparser.HtmlNode{kind:.text,contents:'text'.to_owned()}]}
+	mut output := []markdownhtmlparser.ParsedHtmlElement{}
+	markdownhtmlparser.parse_html_node(markdownhtmlparser.SourceRange{end:4},&node,mut output,markdownhtmlparser.default_context())
+	assert output.len==1
+	assert node.children[0].contents=='text'
+}

@@ -1,0 +1,129 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 076d37f",
+    "launcher_version": "V 0.5.3 076d37f",
+    "revision": "076d37f0e3a365a2edf523bf477f37d21844a12c",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "076d37f",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e",
+    "ownership_executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch18.py": "288583ac9b411a55b61394bc1172ed9a3ec6cb64d87a4893a89aec1b69396fdb",
+    "scripts/audit_top800_after400_batch18.py": "5e7f8a13f90c66d0407c86f62f530f495741c5dd889dee117af7ca89f4995ea3",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/markdownhtmlparser_translation.json": "cc27113142e379d1f4c4fb083e3fbe8fe2abef80cd30f3d74c5a198fa5f960eb"
+  },
+  "source_audit": {
+    "rank": 431,
+    "module": "markdownhtmlparser",
+    "source_path": "crates/markdown/src/html/html_parser.rs",
+    "source_blob": "5cd87d5d2b9757638df4d8b427037c81a16c8002",
+    "production_functions": 26,
+    "production_comment_tokens": 0,
+    "passed": true
+  },
+  "module": {
+    "rank": 431,
+    "module": "markdownhtmlparser",
+    "source_path": "crates/markdown/src/html/html_parser.rs",
+    "source_blob": "5cd87d5d2b9757638df4d8b427037c81a16c8002",
+    "production_functions": 26,
+    "production_comment_tokens": 0,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "markdownhtmlparser/parser_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "markdownhtmlparser/ownership_fixtures/alt_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch18/markdownhtmlparser/markdownhtmlparser_alt_move.v:7:10: error: use of moved value: `alt`; move occurs because `alt` has type `string`, which does not implement `Copy`; value moved into function `markdownhtmlparser.HtmlImage.set_alt_text`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "markdownhtmlparser/ownership_fixtures/positive_image.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "markdownhtmlparser/attributes.v": "fa024eae8a10747c5fbb9069f6892c95f673f9b7f7127bc60d10fec4c684265b",
+    "markdownhtmlparser/ownership_fixtures/alt_move.v.txt": "2cc0613700f6b4a8c0f89869b1ecf79a8f75fefeca1d1adba1bdeb5a27d6a5ba",
+    "markdownhtmlparser/ownership_fixtures/positive_image.v.txt": "5441c98fd1b6ab4c434f4c8720c999e7a9e3b035fa45b73a437cc8d20b1856b4",
+    "markdownhtmlparser/parser.v": "d061fb9f4742e1fdc8cbb2aa01bf9db245c1e23c9a6e46f0e88b896d0962116a",
+    "markdownhtmlparser/parser_test.v": "59bd7531076512d854b455cf8cca8580e3a23500840d09d298e1a2a926433f03",
+    "markdownhtmlparser/types.v": "18cfd51a09c3cf08ab2be0c9aa342c5dffd5f66f81e54817bb2279ee8e0c8cc6",
+    "markdownhtmlparser/walker.v": "912ddbe005b00d5dc31d91a16b2f07b1eae336f87e9a3198e32ab48d26812fbd"
+  }
+}

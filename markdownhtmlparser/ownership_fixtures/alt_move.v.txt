@@ -1,0 +1,8 @@
+module main
+import markdownhtmlparser
+fn main() {
+	mut image := markdownhtmlparser.new_image('image.png',markdownhtmlparser.SourceRange{})
+	alt := 'owned description'.to_owned()
+	image.set_alt_text(alt)
+	println(alt) // expected: use of moved value
+}
