@@ -320,6 +320,46 @@ fn check_project_preview_tabs(root &string) ! {
 	click_project_file(mut editor, 1, 1)!
 	assert editor.document().text() == 'b.txt' && editor.document().cursor == 1
 	println('editor integration: macOS previews reuse a tab, restore history and view state, and keep explicit opens and edits')
+	check_reopened_project_preview(root)!
+}
+
+fn check_reopened_project_preview(root &string) ! {
+	project := os.join_path(*root, 'reopen project preview')
+	os.mkdir_all(project)!
+	first := os.join_path(project, 'a.txt')
+	second := os.join_path(project, 'b.txt')
+	os.write_file(first, 'first\nalpha\nlast')!
+	os.write_file(second, 'second')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 390)!, 760, 390)!
+	control := platform.mod_control
+	enter := platform.key_enter
+	editor.open_path(project.clone())!
+	editor.open_path(first + ':2:1')!
+	send(mut editor, platform.key_end, platform.mod_shift, '')
+	open_command_palette(mut editor, 'Toggle Bookmark')
+	send(mut editor, enter, 0, '')
+	open_command_palette(mut editor, 'Toggle Read-Only Mode')
+	send(mut editor, enter, 0, '')
+	send(mut editor, `w`, control, '')
+
+	os.write_file(first, 'first\nbravo\nlast')!
+	click_project_file(mut editor, 0, 1)!
+	assert editor.document().text() == 'first\nbravo\nlast'
+	assert editor.document().selected_text() == 'bravo' && editor.document().read_only
+	assert editor.document().bookmark_rows() == [1]
+	click_project_file(mut editor, 1, 1)!
+	assert editor.document().path == os.real_path(second)
+	click_project_file(mut editor, 0, 1)!
+	assert editor.document().selected_text() == 'bravo' && editor.document().read_only
+
+	open_command_palette(mut editor, 'Reopen Closed Tab')
+	send(mut editor, enter, 0, '')
+	assert editor.document().path == os.real_path(first)
+	click_project_file(mut editor, 1, 1)!
+	send(mut editor, `2`, platform.mod_super, '')
+	assert editor.document().path == os.real_path(first)
+	assert editor.document().selected_text() == 'bravo' && editor.document().bookmark_rows() == [1]
+	println('editor integration: previews restore recently closed tab state and Reopen Closed Tab keeps the tab')
 }
 
 fn wait_for_project_expansion(mut editor editorui.Editor) ! {

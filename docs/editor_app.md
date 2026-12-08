@@ -673,6 +673,8 @@ Enter to open, and Escape to return to the editor.
 On macOS, clicking a file opens it in an italic preview tab and keeps focus
 in the sidebar. Clicking another unopened file reuses that tab. Double-click
 the file or its tab to keep it open, or edit the file to keep it automatically.
+A preview of a recently closed file restores its saved tab state. Reopening
+that file from the closed-tab history keeps the existing preview open.
 On macOS, the sidebar uses the built-in Zed file and folder icons. Folder
 icons show whether the folder is open, and each nesting level adds 20 points
 of indentation.
@@ -1061,6 +1063,11 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+Reopening a file already shown in a project preview keeps that tab open.
+Editor integration, live AppKit and Linux arm64 X11, ownership checks, and
+ASan/UBSan passed with upstream **V 0.5.3 ca61a44** at source revision
+`ca61a441fee5bb61c6b9aa5525c34b1149a9d8e2`.
 
 Opening a recently closed file restores its saved tab state while honoring
 explicit line and range addresses. Editor integration, live AppKit and Linux

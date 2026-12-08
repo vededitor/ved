@@ -77,6 +77,7 @@ fn (mut editor Editor) reopen_closed_tab_at(history_index int) ! {
 	origin := editor.navigation_location()
 	index := if existing := editor.tab_for_path(&editor.closed_tabs[history_index].path) {
 		editor.closed_tabs.delete(history_index)
+		editor.promote_preview_tab(existing)
 		editor.activate_tab(existing)
 		editor.focus_document()
 		existing
