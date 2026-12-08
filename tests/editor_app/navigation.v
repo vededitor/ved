@@ -997,6 +997,48 @@ fn check_navigation_reopens_files(root &string) ! {
 	send(mut editor, `[`, history, '')
 	assert editor.document().path == os.real_path(start) && !os.exists(notes)
 	println('editor integration: closed navigation restores the viewport, clamps and reanchors positions, and skips missing files')
+	check_navigation_reopens_tab_settings(root)!
+}
+
+fn check_navigation_reopens_tab_settings(root &string) ! {
+	width := 480
+	height := 320
+	notes := os.join_path(*root, 'reopen-wrap-notes.txt')
+	landing := os.join_path(*root, 'reopen-wrap-landing.txt')
+	prefix := 'before\n'
+	wrapped := 'part '.repeat(100)
+	os.write_file(notes, prefix + wrapped + '\nafter\n')!
+	os.write_file(landing, 'landing\n')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(width, height)!, width, height)!
+	control := platform.mod_control
+	history := control | platform.mod_alt
+	editor.open_path(notes.clone())!
+	send(mut editor, `z`, history, '')
+	open_command_palette(mut editor, 'Toggle Line Numbers')
+	send(mut editor, platform.key_enter, 0, '')
+	// The hidden gutter leaves a 12-point inset, an 8-point scrollbar, and two
+	// points of room for the caret at the wrap edge.
+	starts := editor.window.wrap_starts(&wrapped, editorui.default_editor_font_size, width - 22)!
+	assert starts.len > 4
+	editor.go_to_location(editorapp.FileLocation{ line: 2, column: u32(starts[3]) + 1 })
+	open_command_palette(mut editor, 'Scroll Caret to Top')
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, platform.key_down, 0, '')
+	assert editor.document().cursor == prefix.len + starts[4]
+	editor.frame()!
+	editor.open_path(landing.clone())!
+	send(mut editor, platform.key_tab, control | platform.mod_shift, '')
+	assert editor.document().path == os.real_path(notes)
+	send(mut editor, `w`, control, '')
+	assert editor.document().path == os.real_path(landing)
+
+	send(mut editor, `[`, history, '')
+	assert editor.document().path == os.real_path(notes) && editor.document().cursor == prefix.len + starts[4]
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, x: 13, y: 54, button: 1 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, x: 13, y: 54, button: 1 })!
+	assert editor.document().cursor == prefix.len + starts[3] && !editor.document().has_selection()
+	println('editor integration: Go Back reopens a wrapped tab with its hidden gutter and saved display row')
 }
 
 fn check_saved_navigation_location() ! {

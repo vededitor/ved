@@ -38,14 +38,18 @@ fn (mut editor Editor) remember_closed_tab(index int) {
 		relative_numbers:  tab.relative_numbers
 		caret_at_wrap_end: tab.caret_at_wrap_end
 	}
-	for i in 0 .. editor.closed_tabs.len {
-		if editor.closed_tabs[i].path == closed.path {
-			editor.closed_tabs.delete(i)
-			break
-		}
+	if previous := editor.closed_tab_for_path(&closed.path) {
+		editor.closed_tabs.delete(previous)
 	}
 	if editor.closed_tabs.len == closed_tab_limit { editor.closed_tabs.delete(0) }
 	editor.closed_tabs << closed
+}
+
+fn (editor &Editor) closed_tab_for_path(path &string) ?int {
+	for index in 0 .. editor.closed_tabs.len {
+		if editor.closed_tabs[index].path == *path { return index }
+	}
+	return none
 }
 
 fn (mut editor Editor) reopen_closed_tab() ! {
@@ -65,14 +69,10 @@ fn (mut editor Editor) reopen_closed_tab_at(history_index int) ! {
 		editor.remember_recent_file(index)
 		return
 	}
-	mut tab := editor.closed_tabs[history_index].read_tab()!
-	tab.navigation_id = editor.next_tab_id()
+	tab := editor.closed_tabs[history_index].read_tab()!
 	index := imin(editor.closed_tabs[history_index].index, editor.tabs.len)
 	editor.closed_tabs.delete(history_index)
-	editor.tabs.insert(index, tab)
-	editor.attach_navigation_for_tab(index)
-	if index <= editor.active_tab { editor.active_tab++ }
-	editor.activate_tab(index)
+	editor.insert_tab(tab, index)
 	editor.follow_cursor = true
 	editor.remember_recent_file(index)
 }

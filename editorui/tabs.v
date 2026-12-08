@@ -89,10 +89,16 @@ fn (editor &Editor) tab_for_path(path &string) ?int {
 }
 
 fn (mut editor Editor) add_tab(document editorapp.Document) {
+	editor.insert_tab(Tab{ document: document }, editor.tabs.len)
+}
+
+fn (mut editor Editor) insert_tab(tab Tab, index int) {
 	id := editor.next_tab_id()
-	editor.tabs << Tab{ navigation_id: id, document: document }
-	editor.attach_navigation_for_tab(editor.tabs.len - 1)
-	editor.activate_tab(editor.tabs.len - 1)
+	editor.tabs.insert(index, tab)
+	editor.tabs[index].navigation_id = id
+	editor.attach_navigation_for_tab(index)
+	if index <= editor.active_tab { editor.active_tab++ }
+	editor.activate_tab(index)
 }
 
 fn (mut editor Editor) activate_tab(index int) {

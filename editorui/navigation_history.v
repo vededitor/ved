@@ -153,8 +153,13 @@ fn (mut editor Editor) resolve_navigation(location &NavigationLocation) ?Navigat
 	index := if existing := editor.tab_for_path(&location.path) {
 		existing
 	} else {
-		document := editorapp.open_document(location.path.clone()) or { return none }
-		editor.add_tab(document)
+		tab := if closed := editor.closed_tab_for_path(&location.path) {
+			editor.closed_tabs[closed].read_tab() or { return none }
+		} else {
+			document := editorapp.open_document(location.path.clone()) or { return none }
+			Tab{ document: document }
+		}
+		editor.insert_tab(tab, editor.tabs.len)
 		editor.remember_recent_file(editor.active_tab)
 		editor.active_tab
 	}
