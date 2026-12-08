@@ -1,0 +1,11 @@
+import themeselector
+import sync.arc
+fn main(){
+ theme_name:='Dark'
+ runtime:=themeselector.Runtime{registry:[arc.new(themeselector.Theme{name:'Dark'})]}
+ owner:=arc.new(themeselector.SelectorToken{id:1})
+ delegate:=themeselector.new_delegate(owner.downgrade(),arc.new(themeselector.FileSystem{}),none,runtime.get_theme(&theme_name) or{panic(err)},&runtime)
+ task:=delegate.update_matches('')
+ _:=task.run()
+ _:=task.run() // expected: use of moved value
+}

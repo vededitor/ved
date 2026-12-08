@@ -1,0 +1,11 @@
+import themeselector
+import sync.arc
+fn main(){
+ theme_name:='Dark'
+ mut runtime:=themeselector.Runtime{settings:themeselector.ThemeSettings{theme:themeselector.ThemeSelection{name:'Dark'}},registry:[arc.new(themeselector.Theme{name:'Dark'})]}
+ owner:=arc.new(themeselector.SelectorToken{id:1})
+ mut delegate:=themeselector.new_delegate(owner.downgrade(),arc.new(themeselector.FileSystem{}),none,runtime.get_theme(&theme_name) or{panic(err)},&runtime)
+ result:=delegate.update_matches('').run()
+ delegate.apply_matches(result,mut runtime)
+ assert delegate.match_count()==1
+}
