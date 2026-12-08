@@ -1,0 +1,8 @@
+module main
+import languagemodelregistry as registry
+fn escape() &string {
+ input:='provider/model'.to_owned()
+ selected:=registry.selected_model_from_str(&input) or {panic(err)}
+ return selected.provider_name() // expected: cannot return a reference to local storage `selected`
+}
+fn main() {_=escape()}

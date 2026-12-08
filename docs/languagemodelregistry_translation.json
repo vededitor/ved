@@ -1,0 +1,665 @@
+{
+  "module": "languagemodelregistry",
+  "rank": 438,
+  "source_path": "crates/language_model/src/registry.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "2805e72793c7d57ec8090e7349e3c4b4b56a09ca",
+  "production_ranges": [
+    [
+      1,
+      630
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "init",
+      "rust_owner": "free",
+      "source_line": 15,
+      "file": "languagemodelregistry/types.v",
+      "symbols": [
+        "init_registry"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Debug for ConfigurationError",
+      "source_line": 35,
+      "file": "languagemodelregistry/types.v",
+      "symbols": [
+        "ConfigurationError.debug_string"
+      ]
+    },
+    {
+      "rust": "from_str",
+      "rust_owner": "impl FromStr for SelectedModel",
+      "source_line": 77,
+      "file": "languagemodelregistry/types.v",
+      "symbols": [
+        "selected_model_from_str",
+        "selected_model"
+      ]
+    },
+    {
+      "rust": "is_same_as",
+      "rust_owner": "impl LanguageModel",
+      "source_line": 98,
+      "file": "languagemodelregistry/types.v",
+      "symbols": [
+        "LanguageModel.is_same_as"
+      ]
+    },
+    {
+      "rust": "is_provided_by_zed",
+      "rust_owner": "impl LanguageModel",
+      "source_line": 104,
+      "file": "languagemodelregistry/types.v",
+      "symbols": [
+        "LanguageModel.is_provided_by_zed"
+      ]
+    },
+    {
+      "rust": "global",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 125,
+      "file": "languagemodelregistry/types.v",
+      "symbols": [
+        "global"
+      ]
+    },
+    {
+      "rust": "read_global",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 129,
+      "file": "languagemodelregistry/types.v",
+      "symbols": [
+        "read_global"
+      ]
+    },
+    {
+      "rust": "set_should_use_fallback",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 148,
+      "file": "languagemodelregistry/providers.v",
+      "symbols": [
+        "LanguageModelRegistry.set_should_use_fallback"
+      ]
+    },
+    {
+      "rust": "register_provider",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 152,
+      "file": "languagemodelregistry/providers.v",
+      "symbols": [
+        "LanguageModelRegistry.register_provider"
+      ]
+    },
+    {
+      "rust": "unregister_provider",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 181,
+      "file": "languagemodelregistry/providers.v",
+      "symbols": [
+        "LanguageModelRegistry.unregister_provider"
+      ]
+    },
+    {
+      "rust": "authenticate_providers",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 188,
+      "file": "languagemodelregistry/providers.v",
+      "symbols": [
+        "LanguageModelRegistry.authenticate_providers"
+      ]
+    },
+    {
+      "rust": "retry_authentication",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 192,
+      "file": "languagemodelregistry/providers.v",
+      "symbols": [
+        "LanguageModelRegistry.retry_authentication"
+      ]
+    },
+    {
+      "rust": "providers",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 196,
+      "file": "languagemodelregistry/providers.v",
+      "symbols": [
+        "LanguageModelRegistry.providers"
+      ]
+    },
+    {
+      "rust": "visible_providers",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 212,
+      "file": "languagemodelregistry/providers.v",
+      "symbols": [
+        "LanguageModelRegistry.visible_providers"
+      ]
+    },
+    {
+      "rust": "set_builtin_provider_hiding_fn",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 220,
+      "file": "languagemodelregistry/providers.v",
+      "symbols": [
+        "LanguageModelRegistry.set_builtin_provider_hiding_fn"
+      ]
+    },
+    {
+      "rust": "extension_installed",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 225,
+      "file": "languagemodelregistry/providers.v",
+      "symbols": [
+        "LanguageModelRegistry.extension_installed"
+      ]
+    },
+    {
+      "rust": "extension_uninstalled",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 234,
+      "file": "languagemodelregistry/providers.v",
+      "symbols": [
+        "LanguageModelRegistry.extension_uninstalled"
+      ]
+    },
+    {
+      "rust": "sync_installed_llm_extensions",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 242,
+      "file": "languagemodelregistry/providers.v",
+      "symbols": [
+        "LanguageModelRegistry.sync_installed_llm_extensions"
+      ]
+    },
+    {
+      "rust": "should_hide_provider",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 255,
+      "file": "languagemodelregistry/providers.v",
+      "symbols": [
+        "LanguageModelRegistry.should_hide_provider"
+      ]
+    },
+    {
+      "rust": "configuration_error",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 266,
+      "file": "languagemodelregistry/providers.v",
+      "symbols": [
+        "LanguageModelRegistry.configuration_error"
+      ]
+    },
+    {
+      "rust": "has_authenticated_provider",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 288,
+      "file": "languagemodelregistry/providers.v",
+      "symbols": [
+        "LanguageModelRegistry.has_authenticated_provider"
+      ]
+    },
+    {
+      "rust": "available_models",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 293,
+      "file": "languagemodelregistry/providers.v",
+      "symbols": [
+        "LanguageModelRegistry.available_models"
+      ]
+    },
+    {
+      "rust": "provider",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 300,
+      "file": "languagemodelregistry/providers.v",
+      "symbols": [
+        "LanguageModelRegistry.provider"
+      ]
+    },
+    {
+      "rust": "provider_for_model",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 304,
+      "file": "languagemodelregistry/providers.v",
+      "symbols": [
+        "LanguageModelRegistry.provider_for_model"
+      ]
+    },
+    {
+      "rust": "select_default_model",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 318,
+      "file": "languagemodelregistry/models.v",
+      "symbols": [
+        "LanguageModelRegistry.select_default_model"
+      ]
+    },
+    {
+      "rust": "select_inline_assistant_model",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 323,
+      "file": "languagemodelregistry/models.v",
+      "symbols": [
+        "LanguageModelRegistry.select_inline_assistant_model"
+      ]
+    },
+    {
+      "rust": "select_commit_message_model",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 332,
+      "file": "languagemodelregistry/models.v",
+      "symbols": [
+        "LanguageModelRegistry.select_commit_message_model"
+      ]
+    },
+    {
+      "rust": "select_thread_summary_model",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 341,
+      "file": "languagemodelregistry/models.v",
+      "symbols": [
+        "LanguageModelRegistry.select_thread_summary_model"
+      ]
+    },
+    {
+      "rust": "select_compaction_model",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 350,
+      "file": "languagemodelregistry/models.v",
+      "symbols": [
+        "LanguageModelRegistry.select_compaction_model"
+      ]
+    },
+    {
+      "rust": "select_inline_alternative_models",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 359,
+      "file": "languagemodelregistry/models.v",
+      "symbols": [
+        "LanguageModelRegistry.select_inline_alternative_models"
+      ]
+    },
+    {
+      "rust": "select_model",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 372,
+      "file": "languagemodelregistry/models.v",
+      "symbols": [
+        "LanguageModelRegistry.select_model"
+      ]
+    },
+    {
+      "rust": "set_default_model",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 383,
+      "file": "languagemodelregistry/models.v",
+      "symbols": [
+        "LanguageModelRegistry.set_default_model"
+      ]
+    },
+    {
+      "rust": "refresh_fallback_model",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 392,
+      "file": "languagemodelregistry/models.v",
+      "symbols": [
+        "LanguageModelRegistry.refresh_fallback_model"
+      ]
+    },
+    {
+      "rust": "set_fallback_model",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 411,
+      "file": "languagemodelregistry/models.v",
+      "symbols": [
+        "LanguageModelRegistry.set_fallback_model"
+      ]
+    },
+    {
+      "rust": "set_inline_assistant_model",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 422,
+      "file": "languagemodelregistry/models.v",
+      "symbols": [
+        "LanguageModelRegistry.set_inline_assistant_model"
+      ]
+    },
+    {
+      "rust": "set_commit_message_model",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 435,
+      "file": "languagemodelregistry/models.v",
+      "symbols": [
+        "LanguageModelRegistry.set_commit_message_model"
+      ]
+    },
+    {
+      "rust": "set_thread_summary_model",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 448,
+      "file": "languagemodelregistry/models.v",
+      "symbols": [
+        "LanguageModelRegistry.set_thread_summary_model"
+      ]
+    },
+    {
+      "rust": "set_compaction_model",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 461,
+      "file": "languagemodelregistry/models.v",
+      "symbols": [
+        "LanguageModelRegistry.set_compaction_model"
+      ]
+    },
+    {
+      "rust": "default_model",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 470,
+      "file": "languagemodelregistry/models.v",
+      "symbols": [
+        "LanguageModelRegistry.default_model"
+      ]
+    },
+    {
+      "rust": "authenticated_default_model",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 485,
+      "file": "languagemodelregistry/models.v",
+      "symbols": [
+        "LanguageModelRegistry.authenticated_default_model"
+      ]
+    },
+    {
+      "rust": "default_fast_model",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 493,
+      "file": "languagemodelregistry/models.v",
+      "symbols": [
+        "LanguageModelRegistry.default_fast_model"
+      ]
+    },
+    {
+      "rust": "inline_assistant_model",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 499,
+      "file": "languagemodelregistry/models.v",
+      "symbols": [
+        "LanguageModelRegistry.inline_assistant_model"
+      ]
+    },
+    {
+      "rust": "commit_message_model",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 510,
+      "file": "languagemodelregistry/models.v",
+      "symbols": [
+        "LanguageModelRegistry.commit_message_model"
+      ]
+    },
+    {
+      "rust": "thread_summary_model",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 522,
+      "file": "languagemodelregistry/models.v",
+      "symbols": [
+        "LanguageModelRegistry.thread_summary_model"
+      ]
+    },
+    {
+      "rust": "compaction_model",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 534,
+      "file": "languagemodelregistry/models.v",
+      "symbols": [
+        "LanguageModelRegistry.compaction_model"
+      ]
+    },
+    {
+      "rust": "inline_alternative_models",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 546,
+      "file": "languagemodelregistry/models.v",
+      "symbols": [
+        "LanguageModelRegistry.inline_alternative_models"
+      ]
+    },
+    {
+      "rust": "authenticate_providers_with_retry",
+      "rust_owner": "impl LanguageModelRegistry",
+      "source_line": 553,
+      "file": "languagemodelregistry/providers.v",
+      "symbols": [
+        "LanguageModelRegistry.authenticate_providers_with_retry"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 11,
+      "text": "/// Function type for checking if a built-in provider should be hidden."
+    },
+    {
+      "source_line": 12,
+      "text": "/// Returns Some(extension_id) if the provider should be hidden when that extension is installed."
+    },
+    {
+      "source_line": 48,
+      "text": "/// True if the user has *NO* default model configured in settings"
+    },
+    {
+      "source_line": 51,
+      "text": "/// This model is automatically configured by a user's environment after"
+    },
+    {
+      "source_line": 52,
+      "text": "/// authenticating all providers. It's only used when `default_model` is not set."
+    },
+    {
+      "source_line": 61,
+      "text": "/// Set of installed extension IDs that provide language models."
+    },
+    {
+      "source_line": 62,
+      "text": "/// Used to determine which built-in providers should be hidden."
+    },
+    {
+      "source_line": 64,
+      "text": "/// Function to check if a built-in provider should be hidden by an extension."
+    },
+    {
+      "source_line": 77,
+      "text": "/// Parse string identifiers like `provider_id/model_id` into a `SelectedModel`"
+    },
+    {
+      "source_line": 98,
+      "text": "/// Whether `other` is the same model from the same provider, regardless"
+    },
+    {
+      "source_line": 99,
+      "text": "/// of changes to its capabilities."
+    },
+    {
+      "source_line": 118,
+      "text": "/// Emitted when provider visibility changes due to extension install/uninstall."
+    },
+    {
+      "source_line": 134,
+      "text": "/// Installs a registry whose only provider is a fake, with its model as"
+    },
+    {
+      "source_line": 135,
+      "text": "/// the default, and returns the fake."
+    },
+    {
+      "source_line": 212,
+      "text": "/// Returns providers, filtering out hidden built-in providers."
+    },
+    {
+      "source_line": 220,
+      "text": "/// Sets the function used to check if a built-in provider should be hidden."
+    },
+    {
+      "source_line": 225,
+      "text": "/// Called when an extension is installed/loaded."
+    },
+    {
+      "source_line": 226,
+      "text": "/// If the extension provides language models, track it so we can hide the corresponding built-in."
+    },
+    {
+      "source_line": 234,
+      "text": "/// Called when an extension is uninstalled/unloaded."
+    },
+    {
+      "source_line": 242,
+      "text": "/// Sync the set of installed LLM extension IDs."
+    },
+    {
+      "source_line": 255,
+      "text": "/// Returns true if a provider should be hidden from the UI."
+    },
+    {
+      "source_line": 256,
+      "text": "/// Built-in providers are hidden when their corresponding extension is installed."
+    },
+    {
+      "source_line": 288,
+      "text": "/// Returns `true` if at least one provider that is authenticated."
+    },
+    {
+      "source_line": 304,
+      "text": "/// The registered provider that serves `model`."
+    },
+    {
+      "source_line": 305,
+      "text": "///"
+    },
+    {
+      "source_line": 306,
+      "text": "/// # Errors"
+    },
+    {
+      "source_line": 307,
+      "text": "///"
+    },
+    {
+      "source_line": 308,
+      "text": "/// Returns [`LanguageModelCompletionError::ModelUnavailable`] when no"
+    },
+    {
+      "source_line": 309,
+      "text": "/// provider is registered under the model's provider id."
+    },
+    {
+      "source_line": 359,
+      "text": "/// Selects and sets the inline alternatives for language models based on"
+    },
+    {
+      "source_line": 360,
+      "text": "/// provider name and id."
+    },
+    {
+      "source_line": 393,
+      "text": "// If the fallback model was already set or we don't want to use it, do nothing"
+    },
+    {
+      "source_line": 534,
+      "text": "/// Returns the configured compaction model without falling back through"
+    },
+    {
+      "source_line": 535,
+      "text": "/// `default_fast_model`/`default_model`. Callers that want a fallback to"
+    },
+    {
+      "source_line": 536,
+      "text": "/// the thread's primary model should handle `None` themselves."
+    },
+    {
+      "source_line": 546,
+      "text": "/// The models to use for inline assists. Returns the union of the active"
+    },
+    {
+      "source_line": 547,
+      "text": "/// model and all inline alternatives. When there are multiple models, the"
+    },
+    {
+      "source_line": 548,
+      "text": "/// user will be able to cycle through results."
+    },
+    {
+      "source_line": 587,
+      "text": "// Since we're authenticating these providers in the"
+    },
+    {
+      "source_line": 588,
+      "text": "// background for the purposes of populating the"
+    },
+    {
+      "source_line": 589,
+      "text": "// language selector, we don't care about providers"
+    },
+    {
+      "source_line": 590,
+      "text": "// where the credentials are not found."
+    },
+    {
+      "source_line": 593,
+      "text": "// Not logging connection refused errors as they are mostly from LM Studio's noisy auth failures."
+    },
+    {
+      "source_line": 594,
+      "text": "// LM Studio only has one auth method (endpoint call) which fails for users who haven't enabled it."
+    },
+    {
+      "source_line": 595,
+      "text": "// TODO: Better manage LM Studio auth logic to avoid these noisy failures."
+    },
+    {
+      "source_line": 598,
+      "text": "// Some providers have noisy failure states that we"
+    },
+    {
+      "source_line": 599,
+      "text": "// don't want to spam the logs with every time the"
+    },
+    {
+      "source_line": 600,
+      "text": "// language model selector is initialized."
+    },
+    {
+      "source_line": 601,
+      "text": "//"
+    },
+    {
+      "source_line": 602,
+      "text": "// Ideally these should have more clear failure modes"
+    },
+    {
+      "source_line": 603,
+      "text": "// that we know are safe to ignore here, like what we do"
+    },
+    {
+      "source_line": 604,
+      "text": "// with `CredentialsNotFound` above."
+    },
+    {
+      "source_line": 607,
+      "text": "// LM Studio and Ollama both make fetch requests to the local APIs to determine if they are \"authenticated\"."
+    },
+    {
+      "source_line": 608,
+      "text": "//"
+    },
+    {
+      "source_line": 609,
+      "text": "// These fail noisily, so we don't log them."
+    },
+    {
+      "source_line": 612,
+      "text": "// Copilot Chat returns an error if Copilot is not enabled, so we don't log those errors."
+    }
+  ]
+}

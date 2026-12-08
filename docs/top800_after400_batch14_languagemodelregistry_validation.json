@@ -1,0 +1,135 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 2ca397c (direct ownership driver)",
+    "launcher_version": null,
+    "revision": "2ca397c45647f94f834dc5397c6f2c1c253552e0",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "2ca397c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "448f4c3f133f2cd960dc7a36313f2be3321dea825033ae92e333548aa73adb6c",
+    "ownership_executable_sha256": "448f4c3f133f2cd960dc7a36313f2be3321dea825033ae92e333548aa73adb6c"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch14.py": "a8e43885f5171db29535e1b4848bd8b97140eec77a8c918f3f792fc6271f5f85",
+    "scripts/audit_top800_after400_batch14.py": "6af88668fdb91d50c7df70e78c86c47f53e6bf83e1f796266553c51df234c8a2",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/languagemodelregistry_translation.json": "911f69992a5a66f987db234ed640f4514700a9ddf4ca52752b294ff7b6359962"
+  },
+  "source_audit": {
+    "rank": 438,
+    "module": "languagemodelregistry",
+    "source_path": "crates/language_model/src/registry.rs",
+    "source_blob": "2805e72793c7d57ec8090e7349e3c4b4b56a09ca",
+    "production_functions": 47,
+    "production_comment_tokens": 56,
+    "passed": true
+  },
+  "module": {
+    "rank": 438,
+    "module": "languagemodelregistry",
+    "source_path": "crates/language_model/src/registry.rs",
+    "source_blob": "2805e72793c7d57ec8090e7349e3c4b4b56a09ca",
+    "production_functions": 47,
+    "production_comment_tokens": 56,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "languagemodelregistry/behavior_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "languagemodelregistry/ownership_fixtures/escaped_provider.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch14/languagemodelregistry/languagemodelregistry_escaped_provider.v:6:9: error: cannot return a reference to local storage `selected`",
+        "passed": true
+      },
+      {
+        "fixture": "languagemodelregistry/ownership_fixtures/moved_selection.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch14/languagemodelregistry/languagemodelregistry_moved_selection.v:8:4: error: use of moved value: `selected`; move occurs because `selected` has type `languagemodelregistry.SelectedModel`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "languagemodelregistry/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "languagemodelregistry/behavior_test.v": "b8d2d1106a008a4c4f38f4a6686e151bf823dc2f3694ece3f5772b1d28f5a87e",
+    "languagemodelregistry/models.v": "fd92119fe8b60289c2f34248a45561907634cd5dfded1e8e9b069e5fc77a5c57",
+    "languagemodelregistry/ownership_fixtures/escaped_provider.v.txt": "be3290246c295a430cdb015518dfc651391cdc7a2f88ef5c8565afd07f606f21",
+    "languagemodelregistry/ownership_fixtures/moved_selection.v.txt": "26671ae0f311c1e4a3cfe8e6af6cda0f554ab9555ceee2febd1cac3a5880fe0b",
+    "languagemodelregistry/ownership_fixtures/positive.v.txt": "0b969b014f6310750a29a7e3edc33afa0e0820752a2e0a80acd7f9f336e8e4e4",
+    "languagemodelregistry/providers.v": "53483efa066e82534edd4d1df7be373ebaf933408cb6e6c423bce13212bfe9a2",
+    "languagemodelregistry/source_comments.v": "27571429b029d1204328b6dae27b51a98adbb5a416e7379db586eab3ca776bbd",
+    "languagemodelregistry/types.v": "54779eeb9bc9afdade661343a7f9b512e0a2226e171cdf1603f6e91c5040bc55"
+  }
+}

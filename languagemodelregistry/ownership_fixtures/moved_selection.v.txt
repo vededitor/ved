@@ -1,0 +1,9 @@
+module main
+import languagemodelregistry as registry
+fn main() {
+ input:='provider/model'.to_owned()
+ selected:=registry.selected_model_from_str(&input) or {panic(err)}
+ moved:=selected
+ println(*moved.model_name())
+ _=selected.provider_name() // expected: use of moved value: `selected`
+}

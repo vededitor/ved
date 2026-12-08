@@ -1,0 +1,12 @@
+module main
+import languagemodelregistry as registry
+import sync.arc
+fn main() {
+ input:='provider/model'.to_owned()
+ selected:=registry.selected_model_from_str(&input) or {panic(err)}
+ assert *selected.provider_name()=='provider'
+ provider:=arc.new(registry.LanguageModelProvider{id:'provider'.to_owned(),name:'Provider'.to_owned()})
+ second:=provider.clone()
+ assert arc.ptr_eq(&provider,&second)
+ assert provider.strong_count()==2
+}
