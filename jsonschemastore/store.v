@@ -27,6 +27,10 @@ pub fn (mut store SchemaStore) on_dap_registry_changed(mut caches SchemaCaches, 
 }
 
 pub fn (mut store SchemaStore) notify_schema_changed(changed ChangedSchemas, mut caches SchemaCaches, mut runtime Runtime) {
+	notify_schema_owners(mut store, changed, mut caches, mut runtime)
+}
+
+fn notify_schema_owners(mut store SchemaStore, changed ChangedSchemas, mut caches SchemaCaches, mut runtime Runtime) {
 	mut uris := []string{}
 	match changed {
 		.settings {
@@ -51,10 +55,9 @@ pub fn (mut store SchemaStore) notify_schema_changed(changed ChangedSchemas, mut
 	mut retained := []arc.Weak[LspStore]{}
 	for store.lsp_stores.len > 0 {
 		weak := store.lsp_stores.pop_left()
-		if strong := weak.upgrade() {
-			runtime.notify_schemas_changed(&strong, &uris)
-			retained << weak
-		}
+		strong := weak.upgrade() or { continue }
+		runtime.notify_schemas_changed(&strong, &uris)
+		retained << weak
 	}
 	store.lsp_stores = retained
 }
@@ -76,14 +79,28 @@ pub fn handle_schema_request(lsp_store arc.Arc[LspStore], uri string, mut caches
 // The owned continuation retains the Entity until native asynchronous work is
 // resumed. Completion performs exactly the source's serialize/cache sequence.
 pub fn (request SchemaRequest) resolve(mut caches SchemaCaches, mut runtime Runtime) !string {
+	return resolve_schema_request(request, mut caches, mut runtime)!
+}
+
+fn resolve_schema_request(request SchemaRequest, mut caches SchemaCaches, mut runtime Runtime) !string {
 	mut owned := request
-	if failure := owned.failure { return error(failure.clone()) }
-	if ready := owned.ready { return ready.clone() }
+	if failure := schema_request_failure(&owned) { return error(failure) }
+	if ready := schema_request_ready(&owned) { return ready }
 	store := owned.stores.pop()
 	schema := resolve_dynamic_schema(&store, &owned.path, mut runtime)!
 	text := schema.str()
 	caches.dynamic_schemas[owned.uri.clone()] = text.clone()
 	return text
+}
+
+fn schema_request_failure(request &SchemaRequest) ?string {
+	if failure := request.failure { return failure.clone() }
+	return none
+}
+
+fn schema_request_ready(request &SchemaRequest) ?string {
+	if ready := request.ready { return ready.clone() }
+	return none
 }
 
 fn schema_parts(path &string) (string, ?string) {

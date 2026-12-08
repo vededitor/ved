@@ -87,8 +87,10 @@ fn (mut _ TestRuntime) load_available_lsp_adapter(name string) ?arc.Arc[LspAdapt
 	return none
 }
 
-fn (mut runtime TestRuntime) lsp_schema(_ arc.Arc[LspAdapter], delegate arc.Arc[LspAdapterDelegate], kind LspSchemaKind) ?json.JsonValue {
+fn (mut runtime TestRuntime) lsp_schema(adapter arc.Arc[LspAdapter], delegate arc.Arc[LspAdapterDelegate], kind LspSchemaKind) ?json.JsonValue {
 	assert delegate.get().worktree == 9
+	drop_owned(adapter)
+	drop_owned(delegate)
 	if runtime.missing_lsp_schema { return none }
 	return json.json_string(kind.str())
 }
@@ -123,6 +125,48 @@ fn fixture_store() arc.Arc[LspStore] {
 		is_local:  true
 		worktrees: [u64(9)]
 	})
+}
+
+fn test_request_completion_releases_entity_on_success_error_and_cache_hit() {
+	mut runtime := TestRuntime{}
+	mut cache := SchemaCaches{}
+	lsp := fixture_store()
+	weak := lsp.downgrade()
+	request := handle_schema_request(lsp.clone(), 'zed://schemas/settings', mut cache, mut runtime)
+	assert lsp.strong_count() == 2
+	resolved := request.resolve(mut cache, mut runtime) or { panic(err) }
+	assert resolved.contains('FeatureFlagsMap') && lsp.strong_count() == 1
+	cached := handle_schema_request(lsp.clone(), 'zed://schemas/settings', mut cache, mut runtime)
+	assert lsp.strong_count() == 1
+	assert cached.resolve(mut cache, mut runtime) or { panic(err) } == resolved
+	failed := handle_schema_request(lsp.clone(), 'zed://schemas/unknown', mut cache, mut runtime)
+	assert lsp.strong_count() == 2
+	if _ := failed.resolve(mut cache, mut runtime) {
+		assert false
+	}
+	assert lsp.strong_count() == 1
+	lsp_request := handle_schema_request(lsp.clone(), 'zed://schemas/settings/lsp/rust-analyzer/settings', mut cache, mut runtime)
+	assert lsp_request.resolve(mut cache, mut runtime) or { panic(err) } == '"settings"'
+	assert lsp.strong_count() == 1
+	drop_owned(lsp)
+	assert weak.upgrade() == none
+}
+
+fn test_notification_releases_upgraded_entity_and_prunes_after_final_drop() {
+	mut runtime := TestRuntime{}
+	mut cache := SchemaCaches{}
+	mut schemas := init(mut runtime)
+	lsp := fixture_store()
+	weak := lsp.downgrade()
+	schemas.observe_lsp_store(&lsp)
+	cache.dynamic_schemas['zed://schemas/settings'] = 'cached'
+	schemas.notify_schema_changed(.settings, mut cache, mut runtime)
+	assert runtime.notifications.len == 1 && lsp.strong_count() == 1
+	drop_owned(lsp)
+	assert weak.upgrade() == none
+	cache.dynamic_schemas['zed://schemas/settings'] = 'cached-again'
+	schemas.notify_schema_changed(.settings, mut cache, mut runtime)
+	assert runtime.notifications.len == 1 && schemas.lsp_stores.len == 0
 }
 
 fn test_static_lazy_schemas_action_cache_and_embedded_assets() {
