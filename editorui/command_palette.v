@@ -98,6 +98,7 @@ const command_specs = [
 	CommandSpec{ .remove_duplicate_lines, 'Remove Duplicate Lines', '' },
 	CommandSpec{ .remove_duplicate_lines_case_insensitive, 'Remove Duplicate Lines (Ignore Case)', '' },
 	CommandSpec{ .trim_trailing_whitespace, 'Trim Trailing Whitespace', '' },
+	CommandSpec{ .ensure_final_newline, 'Ensure Final Newline', '' },
 	CommandSpec{ .jump_to_bracket, 'Jump to Matching Bracket', 'Ctrl+Shift+\\' },
 	CommandSpec{ .select_enclosing_brackets, 'Select Enclosing Brackets', '' },
 	CommandSpec{ .remove_enclosing_brackets, 'Remove Enclosing Brackets', '' },

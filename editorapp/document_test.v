@@ -1380,6 +1380,44 @@ fn test_trim_whole_file_clamps_caret_at_unterminated_end() {
 	assert document.cursor == original.len
 }
 
+fn test_ensure_final_newline_covers_empty_terminated_and_unterminated_documents() {
+	for original, expected in {
+		'': ''
+		'café': 'café\n'
+		'café\n': 'café\n'
+		'café \t': 'café\n'
+		' \t\n\n': '\n'
+	} {
+		mut document := new_document(original.clone()) or { panic(err) }
+		document.set_cursor(document.len(), false)
+		document.ensure_final_newline() or { panic(err) }
+		assert document.text() == expected && document.cursor == expected.len
+		revision := document.revision()
+		document.ensure_final_newline() or { panic(err) }
+		assert document.revision() == revision
+		assert document.undo() == (original != expected)
+		assert document.text() == original && document.cursor == original.len
+	}
+}
+
+fn test_ensure_final_newline_preserves_crlf_and_backward_selection() {
+	original := 'keep \t\r\ncafé\r\n \t\r\n\r\n'
+	mut document := new_document(original.clone()) or { panic(err) }
+	anchor := document.len()
+	cursor := document.line_start(1)
+	document.select_range(anchor, cursor)
+	document.ensure_final_newline() or { panic(err) }
+	assert document.buffer.snapshot_value.text_with_line_endings() == 'keep \t\r\ncafé\r\n'
+	assert document.anchor == document.len() && document.cursor == cursor
+	assert document.undo() && document.buffer.snapshot_value.text_with_line_endings() == original
+	assert document.anchor == anchor && document.cursor == cursor
+	assert document.toggle_read_only()
+	revision := document.revision()
+	mut rejected := false
+	document.ensure_final_newline() or { rejected = true }
+	assert rejected && document.revision() == revision && document.anchor == anchor
+}
+
 fn test_backspace_steps_through_space_indentation_and_joins_at_column_zero() {
 	original := 'head\r\n      café\r\n'
 	mut document := new_document(original.clone()) or { panic(err) }

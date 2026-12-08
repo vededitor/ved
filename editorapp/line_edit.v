@@ -177,6 +177,22 @@ pub fn (mut d Document) trim_trailing_whitespace() ! {
 	d.apply_edits_preserving_selection(edits)
 }
 
+pub fn (mut d Document) ensure_final_newline() ! {
+	if d.read_only { return error('The document is read-only.') }
+	text := &d.buffer.snapshot_value.visible_text
+	if text.len == 0 { return }
+	mut end := text.len
+	for end > 0 && (*text)[end - 1] in [u8(9), 10, 11, 12, 13, 32] { end-- }
+	// Leave the first terminating newline in place when only its suffix needs trimming.
+	keep_newline := end < text.len && (*text)[end] == `\n`
+	start := if keep_newline { end + 1 } else { end }
+	if keep_newline && start == text.len { return }
+	d.apply_edits_preserving_selection([tb.TextEdit{
+		range: tb.Range[int]{ start: start, end: text.len }
+		text: if keep_newline { ''.to_owned() } else { '\n'.to_owned() }
+	}])
+}
+
 pub fn (mut d Document) sort_lines() ! {
 	d.reorder_lines(.alphabetical)!
 }

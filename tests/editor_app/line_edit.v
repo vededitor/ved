@@ -46,6 +46,25 @@ fn check_line_edit_keys() ! {
 	println('editor integration: line editing commands, duplicate removal, caret tracking, and undo passed')
 }
 
+fn check_ensure_final_newline() ! {
+	original := 'keep \t\ncafé \t\n\n'
+	document := editorapp.new_document(original.replace('\n', '\r\n'))!
+	mut editor := editorui.new_editor(document, platform.headless(480, 320)!, 480, 320)!
+	control := platform.mod_control
+	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 5 })
+	send(mut editor, platform.key_home, platform.mod_shift, '')
+	assert editor.document().selected_text() == 'keep'
+	anchor := editor.document().anchor
+	open_command_palette(mut editor, 'Ensure Final Newline')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().line_ending_label() == 'CRLF'
+	assert editor.document().text() == 'keep \t\ncafé\n' && editor.document().selected_text() == 'keep'
+	send(mut editor, `z`, control, '')
+	assert editor.document().text() == original && editor.document().anchor == anchor
+	assert editor.document().cursor == 0 && editor.document().selected_text() == 'keep'
+	println('editor integration: Ensure Final Newline edits the file ending and preserves the active selection')
+}
+
 fn check_join_line_comments() ! {
 	original := 'value := 42 // café\n  // tastes good\n'
 	mut document := editorapp.new_document(original.clone())!

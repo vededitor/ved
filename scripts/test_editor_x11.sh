@@ -67,6 +67,16 @@ wait_for_clipboard() {
     printf 'Expected clipboard %s, got %s\n' "$1" "$contents" >&2
     return 1
 }
+wait_for_file_bytes() {
+    local path="$1" expected="$2." attempt contents
+    for attempt in $(seq 1 25); do
+        contents="$(cat "$path" && printf '.')"
+        if [[ "$contents" == "$expected" ]]; then return; fi
+        sleep 0.05
+    done
+    printf 'Unexpected bytes in %s\n' "$path" >&2
+    return 1
+}
 xdotool windowfocus --sync "$window_id"
 wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+shift+e Return
@@ -827,6 +837,19 @@ xdotool key --clearmodifiers ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Copy File Name Without Extension'
 xdotool key --clearmodifiers Return
 wait_for_clipboard '.env'
+final_newline_file="$test_directory/final-newline.txt"
+newline_before=$'first\r\ncafé \t\r\n \t\r\n\r\n'
+printf '%s' "$newline_before" > "$final_newline_file"
+xdotool key --clearmodifiers ctrl+o
+xdotool type --clearmodifiers --delay 15 "$final_newline_file"
+xdotool key --clearmodifiers Return
+wait_for_tab final-newline.txt
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Ensure Final Newline'
+xdotool key --clearmodifiers Return ctrl+s
+wait_for_file_bytes "$final_newline_file" $'first\r\ncafé\r\n'
+xdotool key --clearmodifiers ctrl+z ctrl+s
+wait_for_file_bytes "$final_newline_file" "$newline_before"
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

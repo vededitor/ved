@@ -117,6 +117,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Remove duplicate lines | **Remove Duplicate Lines** in the Command Palette |
 | Remove duplicate lines ignoring case | **Remove Duplicate Lines (Ignore Case)** in the Command Palette |
 | Trim trailing spaces and tabs | **Trim Trailing Whitespace** in the Command Palette |
+| End a nonempty file with one newline | **Ensure Final Newline** in the Command Palette |
 | Toggle line comments | Ctrl+/ |
 | Toggle block comments in V and Rust | **Toggle Block Comment** in the Command Palette |
 | Mouse selection | Click, drag, Shift+click, double-click for a word, or triple-click for a line |
@@ -417,6 +418,11 @@ and clamps the caret to the retained line if that spelling is shorter.
 lines, or throughout the file when there’s no selection. It preserves line
 breaks and the file's line-ending style. Undo restores the whitespace and
 the original selection in one step.
+
+**Ensure Final Newline** replaces whitespace at the end of a nonempty file
+with one line break. It uses the document's LF or CRLF setting and leaves
+earlier lines untouched. An empty file stays empty. One Undo restores the
+original ending and selection.
 
 Ctrl+/ toggles line comments for the current line or the selected lines. If
 every applicable line is commented, it removes the markers. Otherwise, it
@@ -723,6 +729,12 @@ Line ending conversion passed document and application tests, live macOS
 AppKit and Linux arm64 X11 tests, ownership checks, and ASan/UBSan with unmodified
 upstream **V 0.5.3 1fed6a7** at source revision
 `1fed6a708d73bb0ea7613e90b7a426fcbfb8aff3`.
+
+Ensure Final Newline passed live Linux arm64 X11 checks for saving exactly
+one CRLF and restoring the original bytes with Undo. Application tests covered
+empty files, repeated runs, and backward selections. The macOS AppKit suite,
+ownership checks, and ASan/UBSan passed with unmodified upstream
+**V 0.5.3 444e226** at source revision `444e2260603102adf1d5bb29e82ef2df1497ac04`.
 
 Soft wrapping passed document and application tests, live macOS AppKit and
 Linux arm64 X11 tests, ownership checks, and ASan/UBSan with unmodified upstream
