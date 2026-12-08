@@ -1,0 +1,8 @@
+import uilistitem
+fn main(){
+ item:=uilistitem.new_item('item')
+ next:=item.inset(true)
+ theme:=uilistitem.Theme{}
+ _:=next.render(&theme)
+ _:=item.render(&theme) // expected: use of moved value
+}

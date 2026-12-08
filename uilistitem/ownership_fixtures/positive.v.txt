@@ -1,0 +1,6 @@
+import uilistitem
+fn main(){
+ theme:=uilistitem.Theme{}
+ rendered:=uilistitem.new_item('item').inset(true).indent_level(2).render(&theme)
+ assert rendered.outer.margin_left==24
+}

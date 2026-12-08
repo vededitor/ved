@@ -1,0 +1,135 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 de05a77 (direct ownership driver)",
+    "launcher_version": null,
+    "revision": "de05a774137c75386d2bac3ea7ada2a53b23bea6",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "de05a77",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "c396c7da60208de881d8f8acee6d4e6d48fb758dfb0f2c43a98a95c081793cbe",
+    "ownership_executable_sha256": "c396c7da60208de881d8f8acee6d4e6d48fb758dfb0f2c43a98a95c081793cbe"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch13.py": "20778f29e768ec7c6b95856de9badb74b6acb09980e95fc1c3e68812df1b6956",
+    "scripts/audit_top800_after400_batch13.py": "a3dc39c6f34b48bf427cd091af177834d2794e3fd2041c09275002e5fd1b7234",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/uilistitem_translation.json": "f10c92c1a0103685be51cbcafe4437d23e3103996f6c856c9cdb74cde356a3c9"
+  },
+  "source_audit": {
+    "rank": 575,
+    "module": "uilistitem",
+    "source_path": "crates/ui/src/components/list/list_item.rs",
+    "source_blob": "860c78d1536f12a916373e2ec2684d3df37758e5",
+    "production_functions": 36,
+    "production_comment_tokens": 29,
+    "passed": true
+  },
+  "module": {
+    "rank": 575,
+    "module": "uilistitem",
+    "source_path": "crates/ui/src/components/list/list_item.rs",
+    "source_blob": "860c78d1536f12a916373e2ec2684d3df37758e5",
+    "production_functions": 36,
+    "production_comment_tokens": 29,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "uilistitem/behavior_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "uilistitem/ownership_fixtures/item_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch13/uilistitem/uilistitem_item_move.v:7:5: error: use of moved value: `item`; move occurs because `item` has type `uilistitem.ListItem`, which does not implement `Copy`; value moved into function `uilistitem.ListItem.inset`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "buttonlike": {
+        "buttonlike/builders.v": "b336bb161ac466e4fb413e096c72f0068d2b2951b0619da6157857e675236d78",
+        "buttonlike/button.v": "7bcd74a43988736c0d90ed60b948cc285c43ee45a8252e93ad42034aa6897473",
+        "buttonlike/button_test.v": "fb3e12f44e63596618869ce8e56004f0378bf58aa5ae2dff2d4ec5349129320c",
+        "buttonlike/ownership_fixtures/builder_move.v.txt": "fa5ded31b2ae2d5f6be5776709ad6a08a4a8e5f79d4abd0d8cff99fca5bd45d5",
+        "buttonlike/ownership_fixtures/id_escape.v.txt": "cfe3b646afb5cd2eb1c4ae007774739c463f036558a70ba8baf0744d3fc61d49",
+        "buttonlike/ownership_fixtures/owner_positive.v.txt": "e6670bd2a89ccf4c5866927e2268e5d2f7c6e20e9f02764d80b4c2f50e56dbab",
+        "buttonlike/preview.v": "a8c02eb5054c0463a8dd98289d3d0ad554b1c5edec3fd4bc43209ee16b52ea2d",
+        "buttonlike/source_comments.v": "8081a0272b01819b7f1b611bdd2df83a68ad7c24c402bb3d2aece1e62dff6b7e",
+        "buttonlike/styles.v": "7bc939f4cebddd7906c335794ac776749d93540c8f26a4c302f68ff26df80c51",
+        "buttonlike/theme.v": "738d6249d3fa47e645341947104351e77793d278c0e7f7c867aebed48c3a20fe",
+        "buttonlike/ui.v": "0ada1f904eecabc119f7e5b315c3e9aed8230db7d384898e7453cea5768b22fe"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "uilistitem/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 5
+  },
+  "fingerprints": {
+    "uilistitem/behavior_test.v": "3eef62c2062751fbb91f882f78d5d8f8b469c704d4107ec5738e2f35f56eb7d2",
+    "uilistitem/list_item.v": "db83275c820bab7253f7d983c8f47e5759901920ecc6e63885bbdc708b3bc288",
+    "uilistitem/ownership_fixtures/item_move.v.txt": "977be0a6666e3e0a301319593007a7dfe64dd953f57574bb369495dee94ce4cf",
+    "uilistitem/ownership_fixtures/positive.v.txt": "f726b4b2e42cbec83ca5dc7efbafc01fab1665e763027dde66082bc09bec29a4",
+    "uilistitem/source_comments.v": "5bea5e0760a117aaa3b07b08ad41548ec7eb1c12a69f02b1ad1e648217af9505"
+  }
+}
