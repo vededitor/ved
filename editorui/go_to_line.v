@@ -22,23 +22,38 @@ fn (editor &Editor) line_query(cursor editorapp.Position) ?LineQuery {
 }
 
 struct LinePreview implements Copy {
-	line     DisplayLine
-	last_row int
-	scroll_x f64
+	line          DisplayLine
+	last_row      int
+	offset        int
+	scroll_x      f64
+	relative      bool
+	selects_range bool
 }
 
-fn (mut editor Editor) line_preview(location editorapp.FileLocation) !LinePreview {
+fn (mut editor Editor) line_preview(query &LineQuery) !LinePreview {
 	active := editor.active_tab
 	document := &editor.tabs[active].document
-	row, last_row := location_rows(&location, document.line_count() - 1)
-	column := clamped_location_index(location.column, document.line_end(row) - document.line_start(row))
-	offset := document.offset_at(row, column) - document.line_start(row)
-	line := editor.display_line(row, offset)!
-	if editor.tabs[active].soft_wrap { return LinePreview{ line: line, last_row: last_row } }
-	text := editor.display_text(line)
-	defer { drop_owned(text) }
-	x := editor.window.caret_x(&text, editor.font_size, offset)!
-	return LinePreview{ line: line, last_row: last_row, scroll_x: editor.horizontal_offset_to_reveal(x) }
+	location := &query.location
+	row, last_row := location_rows(location, document.line_count() - 1)
+	offset := location_offset(document, row, location.column)
+	line_offset := offset - document.line_start(row)
+	line := editor.display_line(row, line_offset)!
+	scroll_x := if editor.tabs[active].soft_wrap {
+		0.0
+	} else {
+		text := editor.display_text(line)
+		defer { drop_owned(text) }
+		x := editor.window.caret_x(&text, editor.font_size, line_offset)!
+		editor.horizontal_offset_to_reveal(x)
+	}
+	return LinePreview{
+		line: line
+		last_row: last_row
+		offset: offset
+		scroll_x: scroll_x
+		relative: query.relative
+		selects_range: location.end_line != none
+	}
 }
 
 fn (editor &Editor) line_prompt_bounds() editorplatform.Rect {
@@ -69,23 +84,24 @@ fn (mut editor Editor) press_line_prompt(x f64, y f64) ! {
 	editor.needs_redraw = true
 }
 
-fn (editor &Editor) line_prompt_help(cursor editorapp.Position) string {
-	if query := editor.line_query(cursor) {
-		location := query.location
-		if query.relative {
-			offset := i64(location.line) - i64(cursor.row) - 1
+fn (editor &Editor) line_prompt_help(cursor editorapp.Position, preview ?LinePreview) string {
+	if target := preview {
+		line := target.line.row + 1
+		if target.relative {
+			offset := target.line.row - cursor.row
 			sign := if offset >= 0 { '+' } else { '' }
-			return 'Go to line ${location.line} (${sign}${offset} from current)'
+			return 'Go to line ${line} (${sign}${offset} from current)'
 		}
-		if location.end_line != none {
-			first, last := location_rows(&location, editor.document().line_count() - 1)
-			if first == last { return 'Select line ${first + 1}' }
-			return 'Select lines ${first + 1}–${last + 1}'
+		if target.selects_range {
+			last := target.last_row + 1
+			if line == last { return 'Select line ${line}' }
+			return 'Select lines ${line}–${last}'
 		}
 		if editor.prompt_text.contains(':') {
-			return 'Go to line ${location.line}, character ${location.column}'
+			column := editor.document().position(target.offset).column + 1
+			return 'Go to line ${line}, column ${column}'
 		}
-		return 'Go to line ${location.line}'
+		return 'Go to line ${line}'
 	}
 	if editor.prompt_text.len > 0 {
 		return 'Enter a line, line:column, range, or relative offset.'
@@ -94,7 +110,7 @@ fn (editor &Editor) line_prompt_help(cursor editorapp.Position) string {
 	return 'Current Line: ${cursor.row + 1} of ${count} (column ${cursor.column + 1})'
 }
 
-fn (mut editor Editor) draw_line_prompt() ! {
+fn (mut editor Editor) draw_line_prompt(cursor editorapp.Position, preview ?LinePreview) ! {
 	bounds := editor.line_prompt_bounds()
 	editor.window.fill_rect(editorplatform.Rect{ x: bounds.x - 1, y: bounds.y - 1,
 		width: bounds.width + 2, height: bounds.height + 2 }, editor.theme.border)!
@@ -102,11 +118,10 @@ fn (mut editor Editor) draw_line_prompt() ! {
 	editor.window.push_clip(bounds)!
 	editor.window.fill_rect(editorplatform.Rect{ x: bounds.x, y: bounds.y + 34,
 		width: bounds.width, height: 1 }, editor.theme.border)!
-	cursor := editor.document().position(editor.document().cursor)
 	placeholder := '${cursor.row + 1}:${cursor.column + 1}'
 	defer { drop_owned(placeholder) }
 	editor.draw_prompt_input(line_prompt_input(bounds), editor.font_size, &placeholder)!
-	help := editor.line_prompt_help(cursor)
+	help := editor.line_prompt_help(cursor, preview)
 	defer { drop_owned(help) }
 	editor.window.draw_ui_text(&help, bounds.x + 8, bounds.y + 39, 14, editor.theme.muted)!
 	editor.window.pop_clip()!

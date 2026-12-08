@@ -220,10 +220,7 @@ pub fn (mut editor Editor) go_to_location(location editorapp.FileLocation) {
 		editor.reveal_selection(anchor, cursor)
 		return
 	}
-	line_bytes := document.line_end(row) - document.line_start(row)
-	column := clamped_location_index(location.column, line_bytes)
-	offset := document.offset_at(row, column)
-	editor.reveal_location(offset)
+	editor.reveal_location(location_offset(document, row, location.column))
 }
 
 fn (mut editor Editor) reveal_location(offset int) {
@@ -259,6 +256,12 @@ fn location_rows(location &editorapp.FileLocation, last int) (int, int) {
 		return first, imax(first, clamped_location_index(end_line, last))
 	}
 	return first, first
+}
+
+fn location_offset(document &editorapp.Document, row int, one_based_column u32) int {
+	line_bytes := document.line_end(row) - document.line_start(row)
+	column := clamped_location_index(one_based_column, line_bytes)
+	return document.offset_at(row, column)
 }
 
 fn (mut editor Editor) cluster_target(direction int) !int {

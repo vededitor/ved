@@ -357,6 +357,7 @@ fn check_go_to_line_preview() ! {
 	println('editor integration: Go to Line preview, relative offsets, cancel, and Tab completion passed')
 	check_go_to_line_horizontal_preview()!
 	check_go_to_line_range_preview()!
+	check_go_to_line_clamped_preview()!
 }
 
 fn check_go_to_line_horizontal_preview() ! {
@@ -382,9 +383,9 @@ fn check_go_to_line_horizontal_preview() ! {
 	println('editor integration: Go to Line reveals off-screen columns and restores horizontal scrolling on Escape')
 }
 
-fn line_range_preview_checksum(mut editor editorui.Editor, range string, hide_help bool) !u64 {
+fn line_preview_checksum(mut editor editorui.Editor, query string, hide_help bool) !u64 {
 	send(mut editor, `l`, platform.mod_control, '')
-	send(mut editor, 0, 0, range)
+	send(mut editor, 0, 0, query)
 	editor.frame()!
 	// Cover the input text for all comparisons, and mask the help text when
 	// checking that a different range changes the document preview itself.
@@ -403,15 +404,31 @@ fn check_go_to_line_range_preview() ! {
 	send(mut editor, platform.key_end, platform.mod_shift, '')
 	editor.frame()!
 	before := editor.window.pixel_checksum()!
-	single_line := line_range_preview_checksum(mut editor, '2-2', true)!
-	whole_range := line_range_preview_checksum(mut editor, '2-5', true)!
+	single_line := line_preview_checksum(mut editor, '2-2', true)!
+	whole_range := line_preview_checksum(mut editor, '2-5', true)!
 	assert whole_range != single_line
-	through_end := line_range_preview_checksum(mut editor, '2-5', false)!
-	assert line_range_preview_checksum(mut editor, '2-4294967295', false)! == through_end
+	through_end := line_preview_checksum(mut editor, '2-5', false)!
+	assert line_preview_checksum(mut editor, '2-4294967295', false)! == through_end
 	assert editor.document().selected_text() == 'first'
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == before
 	println('editor integration: Go to Line highlights the visible range and clamps it at the last line')
+}
+
+fn check_go_to_line_clamped_preview() ! {
+	text := 'first\nsecond\né中🙂'
+	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(480, 320)!, 480, 320)!
+	last_line := line_preview_checksum(mut editor, '3', false)!
+	assert line_preview_checksum(mut editor, '4294967295', false)! == last_line
+	last_column := line_preview_checksum(mut editor, '3:4', false)!
+	assert last_column != last_line
+	assert line_preview_checksum(mut editor, '4294967295:4294967295', false)! == last_column
+	assert editor.document().cursor == 0
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '4294967295:4294967295')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 2, column: 3 }
+	println('editor integration: Go to Line shows the clamped destination for absolute addresses')
 }
 
 fn check_status_line_navigation() ! {

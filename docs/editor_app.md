@@ -386,7 +386,8 @@ current caret position. Enter a line number, a `line:column` pair, a range
 like `12-15` to select whole lines, or an offset like `+5` or `-3` relative
 to the current line. Relative offsets stop at the first or last line if they
 reach beyond the document. Lines and Unicode scalar columns start at 1. The
-editor previews the destination as you type. It highlights every visible row
+editor previews the destination as you type and shows the line and column it
+will use when an address exceeds the document. It highlights every visible row
 in a range and pans horizontally when the requested column is outside the view.
 Press Enter to jump. Press Escape or click outside the dialog to restore the
 original view. Use
@@ -1005,6 +1006,12 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+Go to Line displays the actual destination for oversized line and Unicode
+column addresses. The regression passed on macOS and Linux arm64, alongside
+the live AppKit and X11 suites, ownership checks, and ASan/UBSan, with
+upstream **V 0.5.3 d8b6374** at source revision
+`d8b63741ce84b242442250581e1a5cd0e6b4deac`.
 
 Large relative offsets in Go to Line passed the parser and editor integration
 tests in both directions. Live macOS AppKit and Linux arm64 X11 tests,

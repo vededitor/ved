@@ -26,7 +26,7 @@ pub fn (mut editor Editor) frame() ! {
 	}
 	cursor := editor.tabs[active].document.position(editor.tabs[active].document.cursor)
 	preview := if editor.prompt == .go_to_line {
-		if query := editor.line_query(cursor) { ?LinePreview(editor.line_preview(query.location)!) } else { none }
+		if query := editor.line_query(cursor) { ?LinePreview(editor.line_preview(&query)!) } else { none }
 	} else {
 		?LinePreview(none)
 	}
@@ -137,7 +137,11 @@ pub fn (mut editor Editor) frame() ! {
 	horizontal_limit := editor.horizontal_scrollbar_limit(&lines, scroll_x)!
 	editor.draw_scrollbar(editor.horizontal_scrollbar_layout(horizontal_limit, scroll_x), .horizontal)!
 	editor.draw_status_bar(cursor)!
-	if editor.prompt != .none { editor.draw_prompt()! }
+	if editor.prompt == .go_to_line {
+		editor.draw_line_prompt(cursor, preview)!
+	} else if editor.prompt != .none {
+		editor.draw_prompt()!
+	}
 	editor.window.present()!
 	editor.needs_redraw = false
 }
@@ -222,10 +226,6 @@ fn (mut editor Editor) draw_prompt() ! {
 	}
 	if editor.prompt == .project_search {
 		editor.draw_project_search()!
-		return
-	}
-	if editor.prompt == .go_to_line {
-		editor.draw_line_prompt()!
 		return
 	}
 	width := fmin(680, fmax(220, f64(editor.width) - 48))
