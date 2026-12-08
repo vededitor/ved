@@ -1,0 +1,8 @@
+module main
+import remoteconnectionapi
+fn consume(value remoteconnectionapi.RemoteConnectionOptions) int { return value.connection_string.len }
+fn main() {
+	options := remoteconnectionapi.RemoteConnectionOptions{ connection_string: 'host'.clone() }
+	println(consume(options))
+	println(options.connection_string) // expected: use of moved value
+}

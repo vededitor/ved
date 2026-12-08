@@ -1,0 +1,129 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 62aae15",
+    "launcher_version": "V 0.5.3 62aae15",
+    "revision": "62aae152803a97022b02aac7528ad01ff333ccbe",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "62aae15",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "7009102439fd126d0b8432bdc50aa6591f1394d4a8d1f8d8155c65e08d29d0e6",
+    "ownership_executable_sha256": "7009102439fd126d0b8432bdc50aa6591f1394d4a8d1f8d8155c65e08d29d0e6"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch17.py": "c410ebeea650d0273c34f2db1179b789235b8652df6e62a42ef0a977fb77beb4",
+    "scripts/audit_top800_after400_batch17.py": "6a2c3235aae5ccff5e238a04c78ce25975645128733d7797d28bcfe3a36901c0",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/remoteconnectionapi_translation.json": "a203d15c3aeedeb3fd2ffd43fa624e0e54be3187253f3a356a45575aecfe88c3"
+  },
+  "source_audit": {
+    "rank": 475,
+    "module": "remoteconnectionapi",
+    "source_path": "crates/remote_connection/src/remote_connection.rs",
+    "source_blob": "c87ba6c5336474f5e43e5fb6e785c1e6b856d1be",
+    "production_functions": 30,
+    "production_comment_tokens": 22,
+    "passed": true
+  },
+  "module": {
+    "rank": 475,
+    "module": "remoteconnectionapi",
+    "source_path": "crates/remote_connection/src/remote_connection.rs",
+    "source_blob": "c87ba6c5336474f5e43e5fb6e785c1e6b856d1be",
+    "production_functions": 30,
+    "production_comment_tokens": 22,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "remoteconnectionapi/behavior_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "remoteconnectionapi/ownership_fixtures/ownership_negative.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch17/remoteconnectionapi/remoteconnectionapi_ownership_negative.v:7:10: error: use of moved value: `options.connection_string`; move occurs because `options.connection_string` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "remoteconnectionapi/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "remoteconnectionapi/behavior_test.v": "446c0b3f8001979ca9b5b46630ad765bc902e9c2b270e880e586b6c7e4ebfde7",
+    "remoteconnectionapi/connection.v": "104c560c6da9544f6190acb288bfdba8f1b46db27183bdd3a61808ca62971477",
+    "remoteconnectionapi/modal.v": "f4d238b19e6e937687a817b61e92c39c4307ed2607510e8a12107ef9d2a76271",
+    "remoteconnectionapi/ownership_fixtures/ownership_negative.v.txt": "66a244fdb8a9da536b0617ce671ecf7ce3ea237f838bfa2f54e749aafd33aa76",
+    "remoteconnectionapi/ownership_fixtures/ownership_positive.v.txt": "6987e87277cfc1fd6633878cd5b193cd07d2f8022b469e270c73ecb7e2a328b1",
+    "remoteconnectionapi/prompt.v": "74b78dc751dfba6951b18e5293afe31a332210114aa66a827b6737dcd421b238",
+    "remoteconnectionapi/source_comments.v": "ad0623fd5997d4da1a5123af11f07efdb41437d5fea9a2570bde54a08ba542de"
+  }
+}

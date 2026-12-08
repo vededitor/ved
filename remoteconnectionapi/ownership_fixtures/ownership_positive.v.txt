@@ -1,0 +1,11 @@
+module main
+import remoteconnectionapi
+fn main() {
+	options := remoteconnectionapi.RemoteConnectionOptions{ connection_string: 'Ubuntu'.clone(), kind: .wsl }
+	assert remoteconnectionapi.connection_info(&options).is_wsl
+	assert options.connection_string == 'Ubuntu'
+	mut tx, rx := remoteconnectionapi.cancellation_channel()
+	assert !rx.is_cancelled()
+	tx.send()
+	assert rx.is_cancelled()
+}
