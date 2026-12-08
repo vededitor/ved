@@ -69,7 +69,8 @@ pub fn (mut button ButtonLike) extend(elements []Node) {
  mut moved:=move_nodes(elements)
  for moved.len>0 {button.children << moved.pop_left()}
 }
-pub fn (button ButtonLike) child(child Node) ButtonLike {mut owned:=button;owned.children << child;return owned}
+pub fn (button ButtonLike) child(child Node) ButtonLike {mut owned:=button;append_child(mut owned,child);return owned}
+fn append_child(mut button ButtonLike,child Node) {button.children << child}
 fn optional_text(value ?string) ?string {if value!=none {return value.clone()};return none}
 
 pub fn (button ButtonLike) render(theme &Theme) Node {
