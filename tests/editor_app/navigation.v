@@ -65,6 +65,31 @@ fn check_adjacent_file_symbols(root &string) ! {
 	println('editor integration: next and previous symbols skip comments, stop at file boundaries, and record navigation history')
 }
 
+fn check_change_navigation() ! {
+	mut editor := editorui.new_editor(editorapp.new_document('first\nsecond\nthird\n')!, platform.headless(480, 320)!, 480, 320)!
+	send(mut editor, 0, 0, 'α ')
+	editor.go_to_location(editorapp.FileLocation{ line: 3 })
+	last := editor.document().cursor
+	send(mut editor, 0, 0, '🐾 ')
+	editor.go_to_location(editorapp.FileLocation{ line: 2 })
+	revision := editor.document().revision()
+	for offset in [last, 0] {
+		open_command_palette(mut editor, 'Go to Previous Change')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.document().cursor == offset
+	}
+	open_command_palette(mut editor, 'Go to Previous Change')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.status == 'No earlier edit location in this file.' && editor.document().cursor == 0
+	open_command_palette(mut editor, 'Go to Next Change')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().cursor == last && editor.document().revision() == revision
+	assert editor.document().text() == 'α first\nsecond\n🐾 third\n'
+	send(mut editor, `[`, platform.mod_control | platform.mod_alt, '')
+	assert editor.document().cursor == 0
+	println('editor integration: change navigation visits edits by time, respects boundaries, and records navigation history')
+}
+
 fn check_line_navigation(root &string) ! {
 	path := os.join_path(*root, 'navigation.txt')
 	original := 'before\né中🙂 field\nlast'

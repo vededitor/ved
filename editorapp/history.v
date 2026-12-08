@@ -6,15 +6,18 @@ import time
 
 // Apply an ordered batch of validated, nonempty edits with one history entry
 // for both the text and the resulting selection.
-fn (mut d Document) apply_edits(edits []tb.TextEdit, selection SelectionState) tb.Lamport {
+fn (mut d Document) apply_edits(edits []tb.TextEdit, selection SelectionState, record_change bool) tb.Lamport {
 	before := SelectionState{ cursor: d.cursor, anchor: d.anchor }
+	start := edits[0].range.start
 	d.selection_redo.clear()
+	d.change_navigation_index = none
 	d.buffer.start_transaction()
 	d.buffer.edit(edits)
 	d.cursor = selection.cursor
 	d.anchor = selection.anchor
 	completed := d.buffer.end_transaction() or { panic('Edited transaction was not recorded.') }
-	d.record_selection(completed.id, before)
+	change := if record_change { ?tb.Anchor(d.navigation_anchor(start)) } else { none }
+	d.record_transaction(completed.id, before, change)
 	d.refresh_index()
 	return completed.id
 }
@@ -30,7 +33,7 @@ fn (mut d Document) apply_edits_preserving_selection(edits []tb.TextEdit) {
 
 fn (mut d Document) apply_separate_edits(edits []tb.TextEdit, selection SelectionState) {
 	d.break_undo_group()
-	d.apply_edits(edits, selection)
+	d.apply_edits(edits, selection, true)
 	d.break_undo_group()
 }
 
@@ -48,16 +51,16 @@ fn offset_after_edits(offset int, edits &[]tb.TextEdit) int {
 // 1ee5d079e0c70319134f3579db345be210b808bb. The translated textbuffer performs
 // the actual history operations. A scalar selection snapshot belongs to its
 // transaction, so UI selection restoration cannot drift from text history.
-fn (mut d Document) record_selection(id tb.Lamport, before SelectionState) {
+fn (mut d Document) record_transaction(id tb.Lamport, before SelectionState, change ?tb.Anchor) {
 	key := id.key()
 	after := SelectionState{ cursor: d.cursor, anchor: d.anchor }
 	if mut previous := d.transaction_history[key] {
 		// A grouped transaction retains its initial undo selection and the latest
-		// redo selection, exactly as an editor transaction group requires.
+		// redo selection, along with the location of its first edit.
 		previous.after = after
 		d.transaction_history[key] = previous
 	} else {
-		d.transaction_history[key] = TransactionHistory{ before: before, after: after }
+		d.transaction_history[key] = TransactionHistory{ before: before, after: after, change_anchor: change }
 	}
 }
 
@@ -75,7 +78,7 @@ fn (mut d Document) record_line_ending_change(ending tb.LineEnding, transaction 
 		// new edit here invalidates redo just as ending a text transaction does.
 		d.buffer.history.redo_stack.clear()
 		metadata_id := d.buffer.push_empty_transaction(time.sys_mono_now())
-		d.record_selection(metadata_id, SelectionState{ cursor: d.cursor, anchor: d.anchor })
+		d.record_transaction(metadata_id, SelectionState{ cursor: d.cursor, anchor: d.anchor }, none)
 		metadata_id
 	}
 	key := id.key()
@@ -100,6 +103,7 @@ pub fn (mut d Document) undo() bool {
 	if d.read_only { return false }
 	d.break_undo_group()
 	transaction := d.buffer.undo() or { return false }
+	d.change_navigation_index = none
 	if entry := d.transaction_history[transaction.id.key()] {
 		d.cursor = entry.before.cursor
 		d.anchor = entry.before.anchor
@@ -112,6 +116,7 @@ pub fn (mut d Document) undo() bool {
 pub fn (mut d Document) redo() bool {
 	if d.read_only { return false }
 	transaction := d.buffer.redo() or { return false }
+	d.change_navigation_index = none
 	if entry := d.transaction_history[transaction.id.key()] {
 		d.cursor = entry.after.cursor
 		d.anchor = entry.after.anchor

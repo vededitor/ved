@@ -59,6 +59,7 @@ Ctrl+Tab and Ctrl+Shift+Tab use the physical Ctrl key on both platforms.
 | Go to line or column | Ctrl+L |
 | Jump to a declaration in the current V or Rust file | Ctrl+Shift+O or **Go to Symbol in File** in the Command Palette |
 | Step through declarations in the current V or Rust file | **Go to Next Symbol** / **Go to Previous Symbol** in the Command Palette |
+| Revisit edits in the active tab | **Go to Previous Change** / **Go to Next Change** in the Command Palette |
 | Revisit earlier or later caret locations | `Ctrl+Alt+[` / `Ctrl+Alt+]` |
 | Save the current caret position to history | **Save Location** in the Command Palette |
 | Clear navigation history for this window | **Clear Navigation History** in the Command Palette |
@@ -351,6 +352,12 @@ after a jump.
 **Go to Next Symbol** and **Go to Previous Symbol** jump through the same
 declarations in file order. They skip the name under the caret and stop at the
 first or last declaration. Use **Go Back** to retrace those jumps.
+
+**Go to Previous Change** and **Go to Next Change** revisit edit locations in
+the active tab in the order you made them. Grouped typing counts as one stop,
+and the locations follow their text as later edits shift it. Undo removes the
+undone change from these stops, and Redo restores it. Disk reloads and line
+ending changes leave the list of edit locations in place.
 
 **Go Back** and **Go Forward** revisit caret locations after file opens, line
 jumps, bracket jumps, bookmark jumps, and project search results. History
@@ -1361,6 +1368,12 @@ Document and integration tests covered file boundaries, returning with Go Back,
 and refreshing the shared symbol list after edits, Undo, and file type changes.
 The macOS AppKit suite, ownership checks, and ASan/UBSan passed with unmodified
 upstream **V 0.5.3 8a48e79** at source revision `8a48e79e3e52196743e87e62c50bf68abbf4d331`.
+
+Go to Previous Change and Go to Next Change passed live Linux arm64 X11 checks.
+Document and integration tests covered grouped typing, anchors after disk
+reloads, Undo and Redo, history boundaries, and Go Back. The macOS AppKit suite,
+ownership checks, and ASan/UBSan passed with unmodified upstream **V 0.5.3
+6287709** at source revision `62877099d0f7bb08d02c7ef2c459c45b6082a851`.
 
 Indentation passed the macOS AppKit and ASan/UBSan suites with **V 0.5.3 120b43f**
 at source revision `120b43f157da5579202763e6b799a4b7e33d268b`. The same compiler

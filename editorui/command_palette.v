@@ -57,6 +57,8 @@ const command_specs = [
 	CommandSpec{ .find_project, 'Find in Project', 'Ctrl+Shift+F' },
 	CommandSpec{ .replace, 'Replace Text', 'Ctrl+H' },
 	CommandSpec{ .go_to_line, 'Go to Line', 'Ctrl+L' },
+	CommandSpec{ .go_to_previous_change, 'Go to Previous Change', '' },
+	CommandSpec{ .go_to_next_change, 'Go to Next Change', '' },
 	CommandSpec{ .go_back, 'Go Back', 'Ctrl+Alt+[' },
 	CommandSpec{ .go_forward, 'Go Forward', 'Ctrl+Alt+]' },
 	CommandSpec{ .save_location, 'Save Location', '' },

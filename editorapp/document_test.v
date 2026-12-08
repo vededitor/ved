@@ -392,6 +392,44 @@ fn test_selection_history_restores_backward_ranges_after_text_changes() {
 	assert document.undo() && document.text() == text
 }
 
+fn test_change_navigation_tracks_applied_transactions_and_groups_typing() {
+	mut document := new_document('first\nsecond\nthird\n') or { panic(err) }
+	document.buffer.set_group_interval(60_000_000_000)
+	assert document.adjacent_change(true) == none
+	document.insert('é') or { panic(err) }
+	document.insert('!') or { panic(err) }
+	last := document.line_start(2)
+	document.set_cursor(last, false)
+	document.insert('🐾 ') or { panic(err) }
+	document.set_cursor(document.line_start(1), false)
+	assert (document.adjacent_change(true) or { panic('Missing latest edit.') }) == last
+	document.set_cursor(last, false)
+	assert (document.adjacent_change(true) or { panic('Missing grouped typing.') }) == 0
+	document.set_cursor(0, false)
+	assert document.adjacent_change(true) == none
+	assert (document.adjacent_change(false) or { panic('Missing later edit.') }) == last
+	document.set_cursor(last, false)
+	assert document.adjacent_change(false) == none
+
+	assert document.undo()
+	assert (document.adjacent_change(true) or { panic('Missing applied change after Undo.') }) == 0
+	assert document.redo()
+	assert (document.adjacent_change(false) or { panic('Missing restored change after Redo.') }) == last
+}
+
+fn test_change_navigation_anchors_survive_reload_and_skip_format_changes() {
+	mut document := new_document('first\nsecond\n') or { panic(err) }
+	second := document.line_start(1)
+	document.set_cursor(second, false)
+	document.insert('edited ') or { panic(err) }
+	document.apply_disk_snapshot('prefix\nfirst\nedited second\n', DiskStamp{}) or { panic(err) }
+	document.change_line_ending(.windows) or { panic(err) }
+	document.set_cursor(0, false)
+	assert (document.adjacent_change(true) or { panic('Missing relocated edit.') }) == document.line_start(2)
+	document.set_cursor(document.line_start(2), false)
+	assert document.adjacent_change(true) == none
+}
+
 fn test_edit_history_restores_selections_and_groups_typing() {
 	mut document := new_document('alpha βeta') or { panic(err) }
 	document.select_range(6, document.len())

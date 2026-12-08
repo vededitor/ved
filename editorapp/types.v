@@ -31,9 +31,10 @@ struct LineEndingChange implements Copy {
 
 struct TransactionHistory implements Copy {
 mut:
-	before      SelectionState
-	after       SelectionState
-	line_ending ?LineEndingChange
+	before        SelectionState
+	after         SelectionState
+	line_ending   ?LineEndingChange
+	change_anchor ?tb.Anchor
 }
 
 // The document uniquely owns the real translated text::Buffer. No renderer or
@@ -50,6 +51,7 @@ mut:
 	buffer              tb.Buffer
 	line_starts         []int
 	transaction_history map[string]TransactionHistory
+	change_navigation_index ?int
 	selection_undo      []AnchoredSelection
 	selection_redo      []AnchoredSelection
 	bracket_pairs       []AutoBracketPair

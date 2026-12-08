@@ -1101,6 +1101,24 @@ xdotool key --clearmodifiers ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Go to Previous Symbol'
 xdotool key --clearmodifiers Return ctrl+c
 wait_for_clipboard 'fn first_target() {}'
+xdotool key --clearmodifiers ctrl+Home
+xdotool type --clearmodifiers --delay 15 'first '
+xdotool key --clearmodifiers ctrl+l
+xdotool type --clearmodifiers --delay 15 '3:1'
+xdotool key --clearmodifiers Return
+xdotool type --clearmodifiers --delay 15 'second '
+xdotool key --clearmodifiers ctrl+Home Down
+for expected in 'second fn second_target() {}' 'first fn first_target() {}'; do
+    xdotool key --clearmodifiers ctrl+shift+p
+    xdotool type --clearmodifiers --delay 15 'Go to Previous Change'
+    xdotool key --clearmodifiers Return ctrl+c
+    wait_for_clipboard "$expected"
+done
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Go to Next Change'
+xdotool key --clearmodifiers Return ctrl+c
+wait_for_clipboard 'second fn second_target() {}'
+xdotool key --clearmodifiers ctrl+z ctrl+z
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

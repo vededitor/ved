@@ -50,6 +50,8 @@ enum EditorCommand {
 	find_project
 	replace
 	go_to_line
+	go_to_previous_change
+	go_to_next_change
 	go_back
 	go_forward
 	save_location
@@ -337,6 +339,15 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		.go_to_line {
 			cursor := editor.tabs[active].document.position(editor.tabs[active].document.cursor)
 			editor.begin_prompt(.go_to_line, '${cursor.row + 1}:${cursor.column + 1}')
+			return
+		}
+		.go_to_previous_change, .go_to_next_change {
+			backward := command == .go_to_previous_change
+			target := editor.tabs[active].document.adjacent_change(backward) or {
+				editor.report(if backward { 'No earlier edit location in this file.' } else { 'No later edit location in this file.' })
+				return
+			}
+			editor.jump_to_offset(target)
 			return
 		}
 		.go_back, .go_forward {

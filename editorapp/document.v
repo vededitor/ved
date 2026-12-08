@@ -158,7 +158,7 @@ fn (mut d Document) replace_normalized_range(start int, end int, normalized stri
 		return
 	}
 	d.apply_edits([tb.TextEdit{ range: tb.Range[int]{ start: start, end: end }, text: normalized }],
-		SelectionState{ cursor: cursor, anchor: cursor })
+		SelectionState{ cursor: cursor, anchor: cursor }, true)
 }
 
 fn (d &Document) validate_edit_range(start int, end int) ! {

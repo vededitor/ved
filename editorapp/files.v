@@ -120,7 +120,7 @@ fn (mut d Document) apply_disk_snapshot(bytes string, stamp DiskStamp) ! {
 		replacement := text[start..new_end]
 		edits := [tb.TextEdit{ range: tb.Range[int]{ start: start, end: old_end }, text: replacement }]
 		d.break_undo_group()
-		transaction = d.apply_edits(edits, selection)
+		transaction = d.apply_edits(edits, selection, false)
 		d.break_undo_group()
 	}
 	if d.line_ending() != d.saved_line_ending {
