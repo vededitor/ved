@@ -69,6 +69,8 @@ const command_specs = [
 	CommandSpec{ .toggle_block_comment, 'Toggle Block Comment', '' },
 	CommandSpec{ .newline_above, 'Newline Above', 'Ctrl+Shift+Enter' },
 	CommandSpec{ .newline_below, 'Newline Below', 'Ctrl+Enter' },
+	CommandSpec{ .insert_uuid_v4, 'Insert UUID v4', '' },
+	CommandSpec{ .insert_uuid_v7, 'Insert UUID v7', '' },
 	CommandSpec{ .indent_lines, 'Indent Lines', 'Ctrl+]' },
 	CommandSpec{ .outdent_lines, 'Outdent Lines', 'Ctrl+[' },
 	CommandSpec{ .convert_indentation_to_spaces, 'Convert Indentation to Spaces', '' },

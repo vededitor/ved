@@ -94,6 +94,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Remove the enclosing bracket pair | **Remove Enclosing Brackets** in the Command Palette |
 | New line or expand an empty bracket pair | Enter |
 | Insert a line above / below the caret's line | Ctrl+Shift+Enter / Ctrl+Enter |
+| Insert a UUID at the caret or replace the selection | **Insert UUID v4** / **Insert UUID v7** in the Command Palette |
 | Indent selected lines / outdent current or selected lines | Tab / Shift+Tab |
 | Indent / outdent the current or selected lines | `Ctrl+]` / `Ctrl+[` or **Indent Lines** / **Outdent Lines** in the Command Palette |
 | Convert leading indentation | **Convert Indentation to Spaces** / **Convert Indentation to Tabs** in the Command Palette |
@@ -148,6 +149,11 @@ leave the changed text selected and undo in one step.
 and **Convert to Pascal Case** use the same selection and Undo behavior.
 For example, `HTTPServer2Name` becomes `http_server_2_name` in snake case.
 Multiline selections keep each line's leading and trailing whitespace.
+
+**Insert UUID v4** generates a random identifier. **Insert UUID v7** includes
+the creation time in milliseconds. Both use operating system randomness and
+insert a hyphenated identifier. One Undo restores the original text and selection.
+[UUID standard](https://www.rfc-editor.org/rfc/rfc9562.html)
 
 In V and Rust files, **Join Lines** combines line comments that use the same
 `//`, `///`, or `//!` marker. For example, two `///` lines become a single
@@ -773,6 +779,12 @@ verified a project-relative line with sidebar focus and an absolute path with
 a backward multiline selection. The macOS AppKit suite, ownership checks,
 and ASan/UBSan passed with unmodified upstream **V 0.5.3 4880318** at source
 revision `4880318f140624698fa1803fe7e0bcc3163e347b`.
+
+Both UUID insertion commands passed live Linux arm64 X11 format and Undo
+checks. Document and integration tests covered the v7 timestamp, CRLF,
+backward selections, and read-only tabs. The macOS AppKit suite, ownership
+checks, and ASan/UBSan passed with unmodified upstream **V 0.5.3 6a32341**
+at source revision `6a3234115944f0446e9af6c1001c734bdec0bb54`.
 
 Save All passed application tests on macOS and Linux arm64, including canceled
 Save As, disk conflicts, and live AppKit and X11 shortcuts. Ownership checks

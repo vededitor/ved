@@ -137,6 +137,37 @@ fn check_read_only_mode() ! {
 	println('editor integration: read-only mode protects edits per tab and keeps undo history')
 }
 
+fn check_insert_uuid_commands() ! {
+	original := 'π old\n値 tail\n'
+	document := editorapp.new_document(original.replace('\n', '\r\n'))!
+	mut editor := editorui.new_editor(document, platform.headless(480, 320)!, 480, 320)!
+	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 2 })
+	for _ in 0 .. 5 { send(mut editor, platform.key_left, platform.mod_shift, '') }
+	assert editor.document().selected_text() == 'old\n値'
+	anchor := editor.document().anchor
+	start := editor.document().cursor
+	for version in [`4`, `7`] {
+		open_command_palette(mut editor, 'Insert UUID v${version}')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.prompt == .none && editor.document().line_ending_label() == 'CRLF'
+		assert editor.document().cursor == start + 36 && !editor.document().has_selection()
+		id := editor.document().text_range(start, start + 36)
+		assert id[14] == u8(version) && id[19] in [`8`, `9`, `a`, `b`]
+		for index, byte in id {
+			if index in [8, 13, 18, 23] {
+				assert byte == `-`
+			} else {
+				assert (byte >= `0` && byte <= `9`) || (byte >= `a` && byte <= `f`)
+			}
+		}
+		assert editor.document().text() == 'π ${id} tail\n'
+		send(mut editor, `z`, platform.mod_control, '')
+		assert editor.document().text() == original
+		assert editor.document().cursor == start && editor.document().anchor == anchor
+	}
+	println('editor integration: both UUID commands preserve line endings and restore a backward selection on undo')
+}
+
 fn check_command_palette(root &string) ! {
 	path := os.join_path(*root, 'palette.txt')
 	os.write_file(path, 'first\nsecond\n')!

@@ -62,6 +62,8 @@ enum EditorCommand {
 	toggle_block_comment
 	newline_above
 	newline_below
+	insert_uuid_v4
+	insert_uuid_v7
 	indent_lines
 	outdent_lines
 	convert_indentation_to_spaces
@@ -324,6 +326,9 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.newline_above, .newline_below {
 			editor.tabs[active].document.insert_adjacent_line(command == .newline_below) or { editor.report(err.msg()) }
+		}
+		.insert_uuid_v4, .insert_uuid_v7 {
+			editor.tabs[active].document.insert_uuid(command == .insert_uuid_v7) or { editor.report(err.msg()) }
 		}
 		.indent_lines { editor.tabs[active].document.indent() or { editor.report(err.msg()) } }
 		.outdent_lines { editor.tabs[active].document.outdent() or { editor.report(err.msg()) } }

@@ -3,6 +3,7 @@
 module editorapp
 
 import os
+import strconv
 import textbuffer as tb
 import time
 
@@ -381,6 +382,28 @@ fn test_newline_above_keeps_indentation_and_restores_a_backwards_selection_on_un
 	assert document.buffer.snapshot_value.text_with_line_endings() == expected
 	assert document.position(document.cursor) == Position{ row: 1, column: 4 }
 	assert !document.has_selection()
+}
+
+fn test_insert_uuid_v7_records_timestamp_and_keeps_adjacent_typing_separate() {
+	mut document := new_untitled()
+	document.insert('before ') or { panic(err) }
+	start := document.cursor
+	before := u64(time.now().unix_milli())
+	document.insert_uuid(true) or { panic(err) }
+	after := u64(time.now().unix_milli())
+	assert document.cursor == start + 36 && !document.has_selection()
+	id := document.text_range(start, document.cursor)
+	timestamp := strconv.parse_uint('${id[..8]}${id[9..13]}', 16, 48) or { panic(err) }
+	assert timestamp >= before && timestamp <= after
+	document.insert(' after') or { panic(err) }
+	assert document.undo() && document.text() == 'before ' + id
+	assert document.undo() && document.text() == 'before '
+	assert document.redo() && document.text() == 'before ' + id
+	assert document.toggle_read_only()
+	revision := document.revision()
+	mut rejected := false
+	document.insert_uuid(false) or { rejected = true }
+	assert rejected && document.revision() == revision && document.text() == 'before ' + id
 }
 
 fn test_newline_below_at_end_of_file_leaves_the_caret_after_indent() {

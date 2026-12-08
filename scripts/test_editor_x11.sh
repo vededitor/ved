@@ -767,6 +767,26 @@ xdotool key --clearmodifiers ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Toggle Read-Only Mode'
 xdotool key --clearmodifiers Return ctrl+z ctrl+a ctrl+c
 wait_for_clipboard $'first\nsecond'
+uuid_file="$test_directory/uuid-insert.txt"
+printf 'replace me\n' > "$uuid_file"
+xdotool key --clearmodifiers ctrl+o
+xdotool type --clearmodifiers --delay 15 "$uuid_file"
+xdotool key --clearmodifiers Return
+wait_for_tab uuid-insert.txt
+for version in 4 7; do
+    xdotool key --clearmodifiers ctrl+Home shift+End ctrl+shift+p
+    xdotool type --clearmodifiers --delay 15 "Insert UUID v$version"
+    xdotool key --clearmodifiers Return ctrl+a ctrl+c
+    uuid_pattern="^[0-9a-f]{8}-[0-9a-f]{4}-${version}[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    for attempt in $(seq 1 25); do
+        uuid_text="$(timeout 1s xclip -selection clipboard -out 2>/dev/null || true)"
+        if [[ "$uuid_text" =~ $uuid_pattern ]]; then break; fi
+        sleep 0.05
+    done
+    [[ "$uuid_text" =~ $uuid_pattern ]]
+    xdotool key --clearmodifiers ctrl+z ctrl+c
+    wait_for_clipboard 'replace me'
+done
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi
