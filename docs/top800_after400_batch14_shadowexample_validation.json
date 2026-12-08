@@ -1,0 +1,141 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 2ca397c (direct ownership driver)",
+    "launcher_version": null,
+    "revision": "2ca397c45647f94f834dc5397c6f2c1c253552e0",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "2ca397c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "448f4c3f133f2cd960dc7a36313f2be3321dea825033ae92e333548aa73adb6c",
+    "ownership_executable_sha256": "448f4c3f133f2cd960dc7a36313f2be3321dea825033ae92e333548aa73adb6c"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch14.py": "a8e43885f5171db29535e1b4848bd8b97140eec77a8c918f3f792fc6271f5f85",
+    "scripts/audit_top800_after400_batch14.py": "6af88668fdb91d50c7df70e78c86c47f53e6bf83e1f796266553c51df234c8a2",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/shadowexample_translation.json": "4e7d8741aed68e085b1bf6c06ba0dc84e08b22bbc152b77f4843aaaf8d57d896"
+  },
+  "source_audit": {
+    "rank": 486,
+    "module": "shadowexample",
+    "source_path": "crates/gpui/examples/shadow.rs",
+    "source_blob": "2d8dc09456fa03e7983292ec2bc4cb3b90f00f36",
+    "production_functions": 10,
+    "production_comment_tokens": 15,
+    "passed": true
+  },
+  "module": {
+    "rank": 486,
+    "module": "shadowexample",
+    "source_path": "crates/gpui/examples/shadow.rs",
+    "source_blob": "2d8dc09456fa03e7983292ec2bc4cb3b90f00f36",
+    "production_functions": 10,
+    "production_comment_tokens": 15,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "shadowexample/behavior_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "shadowexample/ownership_fixtures/render_tree_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch14/shadowexample/shadowexample_render_tree_move.v:7:6: error: use of moved value: `shape`; move occurs because `shape` has type `shadowexample.Div`, which does not implement `Copy`; value moved into function `shadowexample.example`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "gpuistylemacros": {
+        "gpuistylemacros/behavior_test.v": "b5ecd5ce689f0035c2b2d0e7e16f0105ce28f50316622ff4568af09d51807967",
+        "gpuistylemacros/generate.v": "b6b585504697867e44694baaff31ffb90a9b5f2d2a20e8c61d32d982bb60832e",
+        "gpuistylemacros/ownership_fixtures/borrow_clone_positive.v.txt": "1330a92c1d4eced8f6cf826e4178f9d565a301e9464916ee5c41198e240dc516",
+        "gpuistylemacros/ownership_fixtures/fields_escape.v.txt": "02279bdb413a4eeb7da50ddf4b31a3789592f0b0a21a9020476e27f9d88e20e8",
+        "gpuistylemacros/ownership_fixtures/method_move.v.txt": "b648a565695b5b4800da94199017371ac646bd2762c243800468edf6fc29a000",
+        "gpuistylemacros/presets.v": "71e605365c21891ff6a9197f09e629315b817241ce14d32315bdea068965d6a3",
+        "gpuistylemacros/source_comments.v": "bd76a9d09afb1a46093e5770699f9cf4e5dcb1b06c94456ca3d1b9937f549ace",
+        "gpuistylemacros/tables.v": "fa30298014285f7c3af8b04f9049a503e63921ec8ab556748e9201df9fb637b5",
+        "gpuistylemacros/types.v": "351e387fa9ecb9c72d46fe115ae35d9f9f58ddaa5d8289a6a582c49738a1f4f7"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "shadowexample/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "shadowexample/application.v": "377030fad5a51fea7a2112dc57a106a9087deecfbb2678b4c5882d7faada4a85",
+    "shadowexample/behavior_test.v": "c41fb315eac31da3cc5ed8cb2a68c943fea2603cbc6b6237eb20bbda9cc473a3",
+    "shadowexample/example_inventory.json": "faca8df8682c9afc63812396a0e1b4ba6ef8bf893293e27a7a84a9e5acd5ff1f",
+    "shadowexample/ownership_fixtures/ownership_positive.v.txt": "c3394ca890b4c2957e451ab903ebd24c81984ad07ef103b930ccd0191de6df1a",
+    "shadowexample/ownership_fixtures/render_tree_move.v.txt": "b3fbcb77bd0809dd61fcac676f97f46b5a069910ca4946aa6e93475b1f38bda4",
+    "shadowexample/render.v": "e7eb2441495bf0b6b2f9fe30296a41ed2015baf18808061b387a85343e80baeb",
+    "shadowexample/shadow.v": "f5f118a58398735c7bc91e76447564c93e9ad15e53d6c1a9d8f5d0845b8f3be0",
+    "shadowexample/source_comments.v": "389b0829c14eb8f36ef2d87d0e55ca9691be917a2ee7869d8e9ae147de78e8ec"
+  }
+}

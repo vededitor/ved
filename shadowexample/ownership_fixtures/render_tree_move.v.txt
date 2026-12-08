@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+module main
+import shadowexample
+fn main() {
+	shape := shadowexample.base()
+	cell := shadowexample.example('owned'.clone(), shape)
+	_ = shape.style.width_rems // expected: use of moved value
+	assert cell.children.len == 2
+}

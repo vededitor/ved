@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: Apache-2.0
+module main
+import shadowexample
+fn main() {
+	shape := shadowexample.base()
+	assert shape.style.width_rems == 4
+	cell := shadowexample.example('owned'.clone(), shape)
+	assert cell.children[0].children[0].style.rounded_full
+	view := shadowexample.Shadow{}
+	tree := view.render()
+	assert tree.children[0].children.len == 12
+}
