@@ -1,0 +1,10 @@
+module main
+import linuxsandboxsupervisor
+import linuxsandboxruntime
+fn main() {
+ state := linuxsandboxsupervisor.new_sandbox_state(3, linuxsandboxruntime.WirePolicy{})
+ first := state.policy()
+ second := state.policy()
+ assert first.strong_count() == 3
+ assert second.get().fs.len == 0
+}

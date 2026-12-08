@@ -1,0 +1,501 @@
+{
+  "module": "linuxsandboxsupervisor",
+  "rank": 546,
+  "source_path": "crates/sandbox_linux/src/supervisor.rs",
+  "source_blob": "5c8652d156468750223c1b6c77f6f0e496139477",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      656
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "policy",
+      "rust_owner": "impl SandboxState",
+      "source_line": 57,
+      "file": "linuxsandboxsupervisor/supervisor.v",
+      "symbols": [
+        "SandboxState.policy"
+      ]
+    },
+    {
+      "rust": "modify_policy",
+      "rust_owner": "impl SandboxState",
+      "source_line": 64,
+      "file": "linuxsandboxsupervisor/supervisor.v",
+      "symbols": [
+        "SandboxState.modify_policy"
+      ]
+    },
+    {
+      "rust": "start_receiver",
+      "rust_owner": "free",
+      "source_line": 104,
+      "file": "linuxsandboxsupervisor/supervisor.v",
+      "symbols": [
+        "start_receiver"
+      ]
+    },
+    {
+      "rust": "run_receiver",
+      "rust_owner": "free",
+      "source_line": 125,
+      "file": "linuxsandboxsupervisor/supervisor.v",
+      "symbols": [
+        "run_receiver"
+      ]
+    },
+    {
+      "rust": "lock",
+      "rust_owner": "impl PromptQueue",
+      "source_line": 196,
+      "file": "linuxsandboxsupervisor/supervisor.v",
+      "symbols": [
+        "PromptQueue.lock"
+      ]
+    },
+    {
+      "rust": "host_root",
+      "rust_owner": "impl Shared",
+      "source_line": 214,
+      "file": "linuxsandboxsupervisor/supervisor.v",
+      "symbols": [
+        "Shared.host_root"
+      ]
+    },
+    {
+      "rust": "send",
+      "rust_owner": "impl Shared",
+      "source_line": 219,
+      "file": "linuxsandboxsupervisor/supervisor.v",
+      "symbols": [
+        "Shared.send"
+      ]
+    },
+    {
+      "rust": "ask",
+      "rust_owner": "impl Shared",
+      "source_line": 227,
+      "file": "linuxsandboxsupervisor/supervisor.v",
+      "symbols": [
+        "Shared.ask"
+      ]
+    },
+    {
+      "rust": "prompt",
+      "rust_owner": "impl Shared",
+      "source_line": 286,
+      "file": "linuxsandboxsupervisor/supervisor.v",
+      "symbols": [
+        "Shared.prompt"
+      ]
+    },
+    {
+      "rust": "authorize",
+      "rust_owner": "impl Shared",
+      "source_line": 335,
+      "file": "linuxsandboxsupervisor/supervisor.v",
+      "symbols": [
+        "Shared.authorize"
+      ]
+    },
+    {
+      "rust": "report_denial",
+      "rust_owner": "impl Shared",
+      "source_line": 363,
+      "file": "linuxsandboxsupervisor/supervisor.v",
+      "symbols": [
+        "Shared.report_denial"
+      ]
+    },
+    {
+      "rust": "reply",
+      "rust_owner": "impl Shared",
+      "source_line": 375,
+      "file": "linuxsandboxsupervisor/supervisor.v",
+      "symbols": [
+        "Shared.reply"
+      ]
+    },
+    {
+      "rust": "run",
+      "rust_owner": "free",
+      "source_line": 387,
+      "file": "linuxsandboxsupervisor/supervisor.v",
+      "symbols": [
+        "run"
+      ]
+    },
+    {
+      "rust": "run",
+      "rust_owner": "impl Supervisor",
+      "source_line": 439,
+      "file": "linuxsandboxsupervisor/supervisor.v",
+      "symbols": [
+        "Supervisor.run"
+      ]
+    },
+    {
+      "rust": "handle_control",
+      "rust_owner": "impl Supervisor",
+      "source_line": 518,
+      "file": "linuxsandboxsupervisor/supervisor.v",
+      "symbols": [
+        "Supervisor.handle_control"
+      ]
+    },
+    {
+      "rust": "handle_request",
+      "rust_owner": "impl Supervisor",
+      "source_line": 547,
+      "file": "linuxsandboxsupervisor/supervisor.v",
+      "symbols": [
+        "Supervisor.handle_request"
+      ]
+    },
+    {
+      "rust": "sandbox",
+      "rust_owner": "impl Supervisor",
+      "source_line": 594,
+      "file": "linuxsandboxsupervisor/supervisor.v",
+      "symbols": [
+        "Supervisor.sandbox"
+      ]
+    },
+    {
+      "rust": "open_files_beyond",
+      "rust_owner": "free",
+      "source_line": 602,
+      "file": "linuxsandboxsupervisor/supervisor.v",
+      "symbols": [
+        "open_files_beyond"
+      ]
+    },
+    {
+      "rust": "poll_fd",
+      "rust_owner": "free",
+      "source_line": 650,
+      "file": "linuxsandboxsupervisor/supervisor.v",
+      "symbols": [
+        "poll_fd"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! The supervisor process (`zed --zed-sandbox-linux-supervisor`)."
+    },
+    {
+      "source_line": 2,
+      "text": "//!"
+    },
+    {
+      "source_line": 3,
+      "text": "//! One per [`SandboxContext`](crate::SandboxContext). The main thread polls:"
+    },
+    {
+      "source_line": 4,
+      "text": "//! - the control socket from Zed ([`CONTROL_FD`]): requests, prompt replies;"
+    },
+    {
+      "source_line": 5,
+      "text": "//! - pending attach sockets, each waiting for one helper's listener fd;"
+    },
+    {
+      "source_line": 6,
+      "text": "//! - seccomp listeners, one per running execution, for when it ends."
+    },
+    {
+      "source_line": 7,
+      "text": "//!"
+    },
+    {
+      "source_line": 8,
+      "text": "//! Each execution's notifications are received and handled by its own"
+    },
+    {
+      "source_line": 9,
+      "text": "//! [`Receivers`]."
+    },
+    {
+      "source_line": 10,
+      "text": "//!"
+    },
+    {
+      "source_line": 11,
+      "text": "//! A notification can only arrive on the listener of the filter that trapped"
+    },
+    {
+      "source_line": 12,
+      "text": "//! it, so the listener identifies the sandbox; nothing the sandboxed process"
+    },
+    {
+      "source_line": 13,
+      "text": "//! sends can claim another identity."
+    },
+    {
+      "source_line": 14,
+      "text": "//!"
+    },
+    {
+      "source_line": 15,
+      "text": "//! The process exits when Zed shuts down the control socket. Listeners close"
+    },
+    {
+      "source_line": 16,
+      "text": "//! with it, after which every trapped syscall fails with `ENOSYS`."
+    },
+    {
+      "source_line": 41,
+      "text": "/// Per execution."
+    },
+    {
+      "source_line": 43,
+      "text": "/// Idle receivers beyond this many exit."
+    },
+    {
+      "source_line": 46,
+      "text": "// From <linux/seccomp.h>."
+    },
+    {
+      "source_line": 78,
+      "text": "/// One running command (and everything it spawns)."
+    },
+    {
+      "source_line": 84,
+      "text": "/// The root of its mount namespace, once opened."
+    },
+    {
+      "source_line": 89,
+      "text": "/// The threads answering one execution's notifications, as leader and"
+    },
+    {
+      "source_line": 90,
+      "text": "/// followers: one thread at a time waits on the listener, and once it"
+    },
+    {
+      "source_line": 91,
+      "text": "/// receives a notification it leaves the waiting to another and handles the"
+    },
+    {
+      "source_line": 92,
+      "text": "/// notification itself. Answering on the receiving thread saves a hand-off"
+    },
+    {
+      "source_line": 93,
+      "text": "/// and lets the kernel wake it synchronously when the next notification"
+    },
+    {
+      "source_line": 94,
+      "text": "/// arrives. Handling can block (a prompt, a FIFO, a slow filesystem), so a"
+    },
+    {
+      "source_line": 95,
+      "text": "/// thread is added whenever none is left to wait."
+    },
+    {
+      "source_line": 99,
+      "text": "/// Threads not handling a notification."
+    },
+    {
+      "source_line": 136,
+      "text": "// SAFETY: one valid pollfd."
+    },
+    {
+      "source_line": 149,
+      "text": "// Every task under this filter has exited."
+    },
+    {
+      "source_line": 164,
+      "text": "/// What [`Shared::ask`] concluded."
+    },
+    {
+      "source_line": 167,
+      "text": "/// Another prompt to the same handler finished while this one waited;"
+    },
+    {
+      "source_line": 168,
+      "text": "/// re-evaluate the (possibly extended) policy before asking."
+    },
+    {
+      "source_line": 172,
+      "text": "/// The prompts of one handler in one sandbox, shown one at a time."
+    },
+    {
+      "source_line": 173,
+      "text": "///"
+    },
+    {
+      "source_line": 174,
+      "text": "/// While one is open, an identical request waits for and shares its"
+    },
+    {
+      "source_line": 175,
+      "text": "/// decision; any other request waits for it to finish and then retries, so"
+    },
+    {
+      "source_line": 176,
+      "text": "/// it sees rules the first one remembered."
+    },
+    {
+      "source_line": 186,
+      "text": "/// Number of prompts finished so far."
+    },
+    {
+      "source_line": 188,
+      "text": "/// Recent `(prompt number, requests, decision)`, for identical requests"
+    },
+    {
+      "source_line": 189,
+      "text": "/// that waited on them."
+    },
+    {
+      "source_line": 204,
+      "text": "/// State workers share with the main thread."
+    },
+    {
+      "source_line": 214,
+      "text": "/// `/`, opened once."
+    },
+    {
+      "source_line": 220,
+      "text": "// SEQPACKET sends are atomic, so workers and the main thread can"
+    },
+    {
+      "source_line": 221,
+      "text": "// share the socket."
+    },
+    {
+      "source_line": 227,
+      "text": "/// Ask Zed's `handler` whether to allow `requests`, through the"
+    },
+    {
+      "source_line": 228,
+      "text": "/// handler's [`PromptQueue`]. Blocks until it answers, or the syscall is"
+    },
+    {
+      "source_line": 229,
+      "text": "/// abandoned (`still_valid` turns false). There is no time limit: the"
+    },
+    {
+      "source_line": 230,
+      "text": "/// handler may be waiting on a person."
+    },
+    {
+      "source_line": 231,
+      "text": "/// Rules the handler asks to remember are added to the sandbox's policy"
+    },
+    {
+      "source_line": 232,
+      "text": "/// before any waiting request wakes up."
+    },
+    {
+      "source_line": 335,
+      "text": "/// Whether `request` is allowed, asking its handler if the policy says"
+    },
+    {
+      "source_line": 336,
+      "text": "/// so. Denials are reported."
+    },
+    {
+      "source_line": 351,
+      "text": "// Re-check the policy, which may now decide."
+    },
+    {
+      "source_line": 363,
+      "text": "/// Tell Zed a policy rule (or a handler) denied an operation."
+    },
+    {
+      "source_line": 388,
+      "text": "// Relays write to sockets whose peer may be gone: that's an error to"
+    },
+    {
+      "source_line": 389,
+      "text": "// handle, not a reason to die."
+    },
+    {
+      "source_line": 390,
+      "text": "// SAFETY: plain signal disposition change."
+    },
+    {
+      "source_line": 396,
+      "text": "// SAFETY: Zed spawns the supervisor with exactly this descriptor."
+    },
+    {
+      "source_line": 431,
+      "text": "/// Attach sockets whose helper hasn't sent its listener yet."
+    },
+    {
+      "source_line": 433,
+      "text": "/// Running executions. Each holds its own reference to its sandbox, so"
+    },
+    {
+      "source_line": 434,
+      "text": "/// destroying a sandbox doesn't strand its commands."
+    },
+    {
+      "source_line": 443,
+      "text": "// Only for hang-ups: receivers take the notifications."
+    },
+    {
+      "source_line": 449,
+      "text": "// SAFETY: a valid array of pollfds."
+    },
+    {
+      "source_line": 464,
+      "text": "// Walk backwards so removals don't shift indices still to visit."
+    },
+    {
+      "source_line": 467,
+      "text": "// Every task under this filter has exited."
+    },
+    {
+      "source_line": 479,
+      "text": "// Wake the receiver that answers on the target's"
+    },
+    {
+      "source_line": 480,
+      "text": "// CPU right away (Linux 6.6). Older kernels refuse the"
+    },
+    {
+      "source_line": 481,
+      "text": "// flag, which only costs that optimization."
+    },
+    {
+      "source_line": 482,
+      "text": "// SAFETY: SET_FLAGS takes the flags by value."
+    },
+    {
+      "source_line": 496,
+      "text": "// From now on the helper serves socket requests"
+    },
+    {
+      "source_line": 497,
+      "text": "// on the attach socket."
+    },
+    {
+      "source_line": 506,
+      "text": "// The helper exited (or misbehaved) before attaching. Its"
+    },
+    {
+      "source_line": 507,
+      "text": "// command never ran, since it attaches before exec."
+    },
+    {
+      "source_line": 518,
+      "text": "/// Handle one control message. Returns `false` once Zed has gone away."
+    },
+    {
+      "source_line": 602,
+      "text": "/// Files the execution's processes hold open with access `policy` no longer"
+    },
+    {
+      "source_line": 603,
+      "text": "/// grants."
+    }
+  ],
+  "adapters": "docs/linuxsandboxsupervisor_adapters.md"
+}

@@ -1,0 +1,128 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 62aae15",
+    "launcher_version": "V 0.5.3 62aae15",
+    "revision": "62aae152803a97022b02aac7528ad01ff333ccbe",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "62aae15",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365",
+    "ownership_executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch16.py": "85fd6069fcc32ae28a23857824af7a5b1a602ca613d3d4bcc1f17589d9e6a976",
+    "scripts/audit_top800_after400_batch16.py": "c8dec8db9c8206d66c6ce53d92107d152707c540d80150dc9d793208480865ef",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/linuxsandboxruntime_translation.json": "cfd5f355a2401cdf595b84c60db4a784435a52e0abeb5a925e23f9c4ed7b402f"
+  },
+  "source_audit": {
+    "rank": 529,
+    "module": "linuxsandboxruntime",
+    "source_path": "crates/sandbox_linux/src/sandbox_linux.rs",
+    "source_blob": "f5c0a9cbea72c75a50ff861b7e4c78584ea073a8",
+    "production_functions": 34,
+    "production_comment_tokens": 104,
+    "passed": true
+  },
+  "module": {
+    "rank": 529,
+    "module": "linuxsandboxruntime",
+    "source_path": "crates/sandbox_linux/src/sandbox_linux.rs",
+    "source_blob": "f5c0a9cbea72c75a50ff861b7e4c78584ea073a8",
+    "production_functions": 34,
+    "production_comment_tokens": 104,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "linuxsandboxruntime/behavior_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "linuxsandboxruntime/ownership_fixtures/fd_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch16/linuxsandboxruntime_linuxsandboxsupervisor/linuxsandboxruntime_fd_move.v:7:10: error: use of moved value: `fd`; move occurs because `fd` has type `linuxsandboxruntime.OwnedFd`, which does not implement `Copy`; value moved into function `take`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "linuxsandboxruntime/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 4
+  },
+  "fingerprints": {
+    "linuxsandboxruntime/behavior_test.v": "ca19cfdac6efdc4d4ff42cc747cfbaa33b6bb854b4cd7fefbb29131a5571459c",
+    "linuxsandboxruntime/native.h": "9eafa79a34e14b791597fc62969686ababc5fbd6ae1c2a2c909ed583641a96f3",
+    "linuxsandboxruntime/ownership_fixtures/fd_move.v.txt": "7100fb84880893817b9fb4c3ae10e64e2d36796905963d668c95477bfec8d63b",
+    "linuxsandboxruntime/ownership_fixtures/ownership_positive.v.txt": "282086d6629bb23478c58ff8a4760382a5d74306b04b89e5c2c00cfa94402f14",
+    "linuxsandboxruntime/runtime.v": "0823772fa1c5e26a931528b6d91eb9a025416f2c78376448f735a196e9d8e7bc",
+    "linuxsandboxruntime/source_comments.v": "3b735ef1d6acbd05308af57293e148bb54ca0aedb0e9b6686200ad8524b4e665"
+  }
+}

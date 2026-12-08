@@ -1,0 +1,9 @@
+module main
+import linuxsandboxsupervisor
+import linuxsandboxruntime
+fn consume(value linuxsandboxsupervisor.SandboxState) { assert value.id == 3 }
+fn main() {
+ state := linuxsandboxsupervisor.new_sandbox_state(3, linuxsandboxruntime.WirePolicy{})
+ consume(state)
+ println(state.policy().strong_count()) // expected: use of moved value
+}

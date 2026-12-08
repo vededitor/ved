@@ -1,0 +1,9 @@
+module main
+import linuxsandboxruntime
+fn take(fd linuxsandboxruntime.OwnedFd) { assert fd.fd >= 0 }
+fn main() {
+	fd, other := linuxsandboxruntime.seqpacket_pair() or { panic(err) }
+	take(fd)
+	println(fd.fd) // expected: use of moved value
+	assert other.fd >= 0
+}

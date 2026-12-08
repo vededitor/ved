@@ -1,0 +1,137 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 62aae15",
+    "launcher_version": "V 0.5.3 62aae15",
+    "revision": "62aae152803a97022b02aac7528ad01ff333ccbe",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "62aae15",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365",
+    "ownership_executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch16.py": "85fd6069fcc32ae28a23857824af7a5b1a602ca613d3d4bcc1f17589d9e6a976",
+    "scripts/audit_top800_after400_batch16.py": "c8dec8db9c8206d66c6ce53d92107d152707c540d80150dc9d793208480865ef",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/linuxsandboxsupervisor_translation.json": "df1d6fec84c3dad506d93b816797e2ed117cf2868e1cdb3780ad57172797f6b6"
+  },
+  "source_audit": {
+    "rank": 546,
+    "module": "linuxsandboxsupervisor",
+    "source_path": "crates/sandbox_linux/src/supervisor.rs",
+    "source_blob": "5c8652d156468750223c1b6c77f6f0e496139477",
+    "production_functions": 19,
+    "production_comment_tokens": 78,
+    "passed": true
+  },
+  "module": {
+    "rank": 546,
+    "module": "linuxsandboxsupervisor",
+    "source_path": "crates/sandbox_linux/src/supervisor.rs",
+    "source_blob": "5c8652d156468750223c1b6c77f6f0e496139477",
+    "production_functions": 19,
+    "production_comment_tokens": 78,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "linuxsandboxsupervisor/behavior_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "linuxsandboxsupervisor/ownership_fixtures/state_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch16/linuxsandboxruntime_linuxsandboxsupervisor/linuxsandboxsupervisor_state_move.v:8:10: error: use of moved value: `state`; move occurs because `state` has type `linuxsandboxsupervisor.SandboxState`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "linuxsandboxruntime": {
+        "linuxsandboxruntime/behavior_test.v": "ca19cfdac6efdc4d4ff42cc747cfbaa33b6bb854b4cd7fefbb29131a5571459c",
+        "linuxsandboxruntime/native.h": "9eafa79a34e14b791597fc62969686ababc5fbd6ae1c2a2c909ed583641a96f3",
+        "linuxsandboxruntime/ownership_fixtures/fd_move.v.txt": "7100fb84880893817b9fb4c3ae10e64e2d36796905963d668c95477bfec8d63b",
+        "linuxsandboxruntime/ownership_fixtures/ownership_positive.v.txt": "282086d6629bb23478c58ff8a4760382a5d74306b04b89e5c2c00cfa94402f14",
+        "linuxsandboxruntime/runtime.v": "0823772fa1c5e26a931528b6d91eb9a025416f2c78376448f735a196e9d8e7bc",
+        "linuxsandboxruntime/source_comments.v": "3b735ef1d6acbd05308af57293e148bb54ca0aedb0e9b6686200ad8524b4e665"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "linuxsandboxsupervisor/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 4
+  },
+  "fingerprints": {
+    "linuxsandboxsupervisor/behavior_test.v": "b24471ad3529d9973757a7157c9c6cf543bcd3348b6bfdaa1fb5717639a4a539",
+    "linuxsandboxsupervisor/condition.h": "c824a4c9f1444f98c2fc026fc71ca64a2a08d901b04861432e9faa5b221fbbd0",
+    "linuxsandboxsupervisor/ownership_fixtures/ownership_positive.v.txt": "cb2c194f5958da4a18ef3b40d3a40b946cad31743e0dec4a18523fca0d96aa86",
+    "linuxsandboxsupervisor/ownership_fixtures/state_move.v.txt": "e428343cafef12a92c28c923feaa6b4bee5c02de69df865d9bb1790cef137e1f",
+    "linuxsandboxsupervisor/source_comments.v": "45b9b205e6d59853fa14bebbc4ae17f14812db09b50875c6d757e4f86bad4225",
+    "linuxsandboxsupervisor/supervisor.v": "c86d65e3c0ea4475b634d8bcea9aee8cb34271cb54d465ed638aa8f8707955d1"
+  }
+}

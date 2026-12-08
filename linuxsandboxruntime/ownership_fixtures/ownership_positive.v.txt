@@ -1,0 +1,9 @@
+module main
+import linuxsandboxruntime
+fn read(fd &linuxsandboxruntime.OwnedFd) int { return fd.fd }
+fn main() {
+	first, second := linuxsandboxruntime.seqpacket_pair() or { panic(err) }
+	assert read(&first) >= 0
+	assert read(&second) >= 0
+	assert first.fd != second.fd
+}
