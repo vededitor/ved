@@ -1,0 +1,14 @@
+module main
+import tabularheader as header
+import sync.arc
+import buttonlike as ui
+fn release_native(_ u64) {}
+fn main() {
+ view:=header.retained_view_entity(arc.new(ui.NativeLease{id:1,release:release_native}))
+ delegate:=header.new_delegate(header.AnyColumn(1),view.clone(),.alpha_then_count,arc.new(header.FilterEntries{values:[header.FilterValue{entry:header.FilterEntry{content:'owned'.to_owned(),count:1}}]}))
+ rows:=delegate.row_view()
+ assert rows.len==1
+ assert (*rows)[0].entry.content or {''}=='owned'
+ assert view.get().id==1
+ assert view.strong_count()==2
+}

@@ -1,0 +1,11 @@
+module main
+import tabularheader as header
+import buttonlike as ui
+import sync.arc
+fn release_native(_ u64) {}
+fn escape() &header.ViewLifetime {
+ lease:=arc.new(ui.NativeLease{id:1,release:release_native})
+ view:=header.retained_view_entity(lease)
+ return view.get() // expected: cannot return a reference to local storage `view`
+}
+fn main() {_=escape()}

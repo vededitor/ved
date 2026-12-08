@@ -1,0 +1,10 @@
+module main
+import tabularheader as header
+import sync.arc
+fn main() {
+ mut delegate:=header.new_delegate(header.AnyColumn(1),arc.new(header.ViewLifetime{id:1}),.alpha_then_count,arc.new(header.FilterEntries{}))
+ task:=delegate.update_matches('owned'.to_owned())
+ result:=task.run()
+ println(result.query)
+ println(task.query) // expected: use of moved value: `task`
+}
