@@ -1,0 +1,13 @@
+# OpenAI provider boundaries
+
+This module translates every production function and comment in pinned `crates/language_models/src/provider/open_ai.rs`, including the production `language_model` function after the inline test module. It uses the existing `openaiclient` model catalog and `openaicompletion` request conversions instead of inventing model capabilities or reducing requests to strings.
+
+Catalog construction, settings overrides and lexical ordering, default/fast/recommended model selection, effort filtering/default selection, unsupported effort normalization, request-speed filtering, chat versus Responses routing, token-count support, compaction support checks, usage conversion, and all public provider metadata execute locally. The consumed request is reconstructed through a borrowed helper, preserving every request field while making independent owned copies of retained storage. This form also avoids duplicating ownership of an option payload when inspecting a consumed aggregate with current V.
+
+HTTP clients, credential providers, limiter registries, permits, streams, and executors are native owners held by `sync.arc.Arc`. Observable state clones share one allocation. Authentication tasks use a weak state reference and retain their credential provider. Returned streams retain their permit for the full stream lifetime. Keys loaded from a keychain are bound to their API URL; environment keys may follow URL changes, as in the sibling `ApiKeyState` contract.
+
+`Host` provides only missing sibling/native GPUI observation, credential operations, limiter acquisition, HTTP request execution, stream mappers/background dispatch, and response count/compact projection adapters. Its count and compact operations receive the complete typed Responses request and must perform the respective sibling `into_count_tokens_request`/`into_compact_request` projection before sending. The compaction response's native context conversion is likewise a sibling method. Missing services fail explicitly through `MissingHost`.
+
+V cannot spell a nested Result-of-Option return directly here; `!TokenCount` contains the optional count and preserves successful absence separately from errors. `CompactionResult` contains the native provider state and translated token usage.
+
+Behavior tests cover catalog override/default behavior, model capability metadata, effort choices and normalization, chat/Responses routing, speed filtering, stream permits, token-count absence/presence, and compaction usage/errors. Imported ownership fixtures check moved request rejection and repeated borrowed model queries. Validation does not claim a live OpenAI service or GPUI integration.

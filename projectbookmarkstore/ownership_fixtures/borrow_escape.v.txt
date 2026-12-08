@@ -1,0 +1,9 @@
+module main
+import projectbookmarkstore
+fn release(_ u64) {}
+fn subscribe(_ &projectbookmarkstore.Buffer) !projectbookmarkstore.Buffer { return projectbookmarkstore.new_buffer(2,release) }
+fn leak() &[]projectbookmarkstore.Bookmark {
+ data:=projectbookmarkstore.new_buffer_bookmarks(projectbookmarkstore.new_buffer(1,release),&projectbookmarkstore.Host{subscribe_buffer:subscribe}) or {panic(err)}
+ return data.bookmarks() // expected: cannot return a reference to local storage
+}
+fn main() { println(leak().len) }

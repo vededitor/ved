@@ -1,0 +1,9 @@
+import openaiprovider
+import openaiclient
+fn main() {
+ model:=openaiclient.Model{kind:.five_point_two}
+ first:=openaiprovider.language_model(&model)
+ second:=openaiprovider.language_model(&model)
+ assert first.id==second.id
+ assert openaiprovider.supported_thinking_effort_levels(&model).len==4
+}

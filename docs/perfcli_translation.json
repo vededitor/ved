@@ -1,0 +1,612 @@
+{
+  "module": "perfcli",
+  "rank": 600,
+  "source_path": "tooling/perf/src/main.rs",
+  "source_blob": "78a56286d8d70d8bd27a9eff0e1cd5376071024b",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      584
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "log",
+      "rust_owner": "impl OutputKind<'_>",
+      "source_line": 96,
+      "file": "perfcli/profiler.v",
+      "symbols": [
+        "OutputKind.log"
+      ]
+    },
+    {
+      "rust": "parse_mdata",
+      "rust_owner": "free",
+      "source_line": 143,
+      "file": "perfcli/profiler.v",
+      "symbols": [
+        "parse_mdata"
+      ]
+    },
+    {
+      "rust": "compare_profiles",
+      "rust_owner": "free",
+      "source_line": 221,
+      "file": "perfcli/cli.v",
+      "symbols": [
+        "compare_profiles"
+      ]
+    },
+    {
+      "rust": "get_tests",
+      "rust_owner": "free",
+      "source_line": 302,
+      "file": "perfcli/profiler.v",
+      "symbols": [
+        "get_tests"
+      ]
+    },
+    {
+      "rust": "spawn_and_iterate",
+      "rust_owner": "free",
+      "source_line": 370,
+      "file": "perfcli/profiler.v",
+      "symbols": [
+        "spawn_and_iterate"
+      ]
+    },
+    {
+      "rust": "triage_test",
+      "rust_owner": "free",
+      "source_line": 385,
+      "file": "perfcli/profiler.v",
+      "symbols": [
+        "triage_test"
+      ]
+    },
+    {
+      "rust": "hyp_binary",
+      "rust_owner": "free",
+      "source_line": 418,
+      "file": "perfcli/profiler.v",
+      "symbols": [
+        "hyp_binary"
+      ]
+    },
+    {
+      "rust": "hyp_profile",
+      "rust_owner": "free",
+      "source_line": 433,
+      "file": "perfcli/profiler.v",
+      "symbols": [
+        "hyp_profile"
+      ]
+    },
+    {
+      "rust": "main",
+      "rust_owner": "free",
+      "source_line": 470,
+      "file": "perfcli/cli.v",
+      "symbols": [
+        "Profiler.run"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Perf profiler for Zed tests. Outputs timings of tests marked with the `#[perf]`"
+    },
+    {
+      "source_line": 2,
+      "text": "//! attribute to stdout in Markdown. See the documentation of `util_macros::perf`"
+    },
+    {
+      "source_line": 3,
+      "text": "//! for usage details on the actual attribute."
+    },
+    {
+      "source_line": 4,
+      "text": "//!"
+    },
+    {
+      "source_line": 5,
+      "text": "//! # Setup"
+    },
+    {
+      "source_line": 6,
+      "text": "//! Make sure `hyperfine` is installed and in the shell path."
+    },
+    {
+      "source_line": 7,
+      "text": "//!"
+    },
+    {
+      "source_line": 8,
+      "text": "//! # Usage"
+    },
+    {
+      "source_line": 9,
+      "text": "//! Calling this tool rebuilds the targeted crate(s) with some cfg flags set for the"
+    },
+    {
+      "source_line": 10,
+      "text": "//! perf proc macro *and* enables optimisations (`release-fast` profile), so expect"
+    },
+    {
+      "source_line": 11,
+      "text": "//! it to take a little while."
+    },
+    {
+      "source_line": 12,
+      "text": "//!"
+    },
+    {
+      "source_line": 13,
+      "text": "//! To test an individual crate, run:"
+    },
+    {
+      "source_line": 14,
+      "text": "//! ```sh"
+    },
+    {
+      "source_line": 15,
+      "text": "//! cargo perf-test -p $CRATE"
+    },
+    {
+      "source_line": 16,
+      "text": "//! ```"
+    },
+    {
+      "source_line": 17,
+      "text": "//!"
+    },
+    {
+      "source_line": 18,
+      "text": "//! To test everything (which will be **VERY SLOW**), run:"
+    },
+    {
+      "source_line": 19,
+      "text": "//! ```sh"
+    },
+    {
+      "source_line": 20,
+      "text": "//! cargo perf-test --workspace"
+    },
+    {
+      "source_line": 21,
+      "text": "//! ```"
+    },
+    {
+      "source_line": 22,
+      "text": "//!"
+    },
+    {
+      "source_line": 23,
+      "text": "//! Some command-line parameters are also recognised by this profiler. To filter"
+    },
+    {
+      "source_line": 24,
+      "text": "//! out all tests below a certain importance (e.g. `important`), run:"
+    },
+    {
+      "source_line": 25,
+      "text": "//! ```sh"
+    },
+    {
+      "source_line": 26,
+      "text": "//! cargo perf-test $WHATEVER -- --important"
+    },
+    {
+      "source_line": 27,
+      "text": "//! ```"
+    },
+    {
+      "source_line": 28,
+      "text": "//!"
+    },
+    {
+      "source_line": 29,
+      "text": "//! Similarly, to skip outputting progress to the command line, pass `-- --quiet`."
+    },
+    {
+      "source_line": 30,
+      "text": "//! These flags can be combined."
+    },
+    {
+      "source_line": 31,
+      "text": "//!"
+    },
+    {
+      "source_line": 32,
+      "text": "//! ## Comparing runs"
+    },
+    {
+      "source_line": 33,
+      "text": "//! Passing `--json=ident` will save per-crate run files in `.perf-runs`, e.g."
+    },
+    {
+      "source_line": 34,
+      "text": "//! `cargo perf-test -p gpui -- --json=blah` will result in `.perf-runs/blah.gpui.json`"
+    },
+    {
+      "source_line": 35,
+      "text": "//! being created (unless no tests were run). These results can be automatically"
+    },
+    {
+      "source_line": 36,
+      "text": "//! compared. To do so, run `cargo perf-compare new-ident old-ident`."
+    },
+    {
+      "source_line": 37,
+      "text": "//!"
+    },
+    {
+      "source_line": 38,
+      "text": "//! To save the markdown output to a file instead, run `cargo perf-compare --save=$FILE"
+    },
+    {
+      "source_line": 39,
+      "text": "//! new-ident old-ident`."
+    },
+    {
+      "source_line": 40,
+      "text": "//!"
+    },
+    {
+      "source_line": 41,
+      "text": "//! NB: All files matching `.perf-runs/ident.*.json` will be considered when"
+    },
+    {
+      "source_line": 42,
+      "text": "//! doing this comparison, so ensure there aren't leftover files in your `.perf-runs`"
+    },
+    {
+      "source_line": 43,
+      "text": "//! directory that might match that!"
+    },
+    {
+      "source_line": 44,
+      "text": "//!"
+    },
+    {
+      "source_line": 45,
+      "text": "//! # Notes"
+    },
+    {
+      "source_line": 46,
+      "text": "//! This should probably not be called manually unless you're working on the profiler"
+    },
+    {
+      "source_line": 47,
+      "text": "//! itself; use the `cargo perf-test` alias (after building this crate) instead."
+    },
+    {
+      "source_line": 63,
+      "text": "/// How many iterations to attempt the first time a test is run."
+    },
+    {
+      "source_line": 65,
+      "text": "/// Multiplier for the iteration count when a test doesn't pass the noise cutoff."
+    },
+    {
+      "source_line": 68,
+      "text": "/// Do we keep stderr empty while running the tests?"
+    },
+    {
+      "source_line": 71,
+      "text": "/// Report a failure into the output and skip an iteration."
+    },
+    {
+      "source_line": 87,
+      "text": "/// How does this perf run return its output?"
+    },
+    {
+      "source_line": 89,
+      "text": "/// Print markdown to the terminal."
+    },
+    {
+      "source_line": 91,
+      "text": "/// Save JSON to a file."
+    },
+    {
+      "source_line": 96,
+      "text": "/// Logs the output of a run as per the `OutputKind`."
+    },
+    {
+      "source_line": 101,
+      "text": "// We're going to be in tooling/perf/$whatever."
+    },
+    {
+      "source_line": 111,
+      "text": "// Get the test binary's crate's name; a path like"
+    },
+    {
+      "source_line": 112,
+      "text": "// target/release-fast/deps/gpui-061ff76c9b7af5d7"
+    },
+    {
+      "source_line": 113,
+      "text": "// would be reduced to just \"gpui\"."
+    },
+    {
+      "source_line": 143,
+      "text": "/// Runs a given metadata-returning function from a test handler, parsing its"
+    },
+    {
+      "source_line": 144,
+      "text": "/// output into a `TestMdata`."
+    },
+    {
+      "source_line": 162,
+      "text": "// For v0, we know the ident always comes first, then one field."
+    },
+    {
+      "source_line": 176,
+      "text": "// This should never be zero!"
+    },
+    {
+      "source_line": 210,
+      "text": "// Iterations may be determined by us and thus left unspecified."
+    },
+    {
+      "source_line": 212,
+      "text": "// In principle this should always be set, but just for the sake of"
+    },
+    {
+      "source_line": 213,
+      "text": "// stability allow the potentially-breaking change of not reporting the"
+    },
+    {
+      "source_line": 214,
+      "text": "// importance without erroring. Maybe we want to change this."
+    },
+    {
+      "source_line": 216,
+      "text": "// Same with weight."
+    },
+    {
+      "source_line": 221,
+      "text": "/// Compares the perf results of two profiles as per the arguments passed in."
+    },
+    {
+      "source_line": 246,
+      "text": "// Use the blank outputs initially, so we can merge into these with prefixes."
+    },
+    {
+      "source_line": 262,
+      "text": "// A little helper to avoid code duplication. Reads the `output` from"
+    },
+    {
+      "source_line": 263,
+      "text": "// a json file, then merges it into what we have so far."
+    },
+    {
+      "source_line": 302,
+      "text": "/// Runs a test binary, filtering out tests which aren't marked for perf triage"
+    },
+    {
+      "source_line": 303,
+      "text": "/// and giving back the list of tests we care about."
+    },
+    {
+      "source_line": 304,
+      "text": "///"
+    },
+    {
+      "source_line": 305,
+      "text": "/// The output of this is an iterator over `test_fn_name, test_mdata_name`."
+    },
+    {
+      "source_line": 308,
+      "text": "// --format=json is nightly-only :("
+    },
+    {
+      "source_line": 320,
+      "text": "// Parse the test harness output to look for tests we care about."
+    },
+    {
+      "source_line": 325,
+      "text": "// This should split only in two; e.g.,"
+    },
+    {
+      "source_line": 326,
+      "text": "// \"app::test::test_arena: test\" => \"app::test::test_arena:\", \"test\""
+    },
+    {
+      "source_line": 329,
+      "text": "// Final byte of t_name is \":\", which we need to ignore."
+    },
+    {
+      "source_line": 334,
+      "text": "// Exclude tests that aren't marked for perf triage based on suffix."
+    },
+    {
+      "source_line": 340,
+      "text": "// Pulling itertools just for .dedup() would be quite a big dependency that's"
+    },
+    {
+      "source_line": 341,
+      "text": "// not used elsewhere, so do this on a vec instead."
+    },
+    {
+      "source_line": 345,
+      "text": "// Tests should come in pairs with their mdata fn!"
+    },
+    {
+      "source_line": 356,
+      "text": "// Be resilient against changes to these constants."
+    },
+    {
+      "source_line": 367,
+      "text": "/// Runs the specified test `count` times, returning the time taken if the test"
+    },
+    {
+      "source_line": 368,
+      "text": "/// succeeded."
+    },
+    {
+      "source_line": 374,
+      "text": "// Don't let the child muck up our stdin/out/err."
+    },
+    {
+      "source_line": 379,
+      "text": "// Discard the output beyond ensuring success."
+    },
+    {
+      "source_line": 385,
+      "text": "/// Triage a test to determine the correct number of iterations that it should run."
+    },
+    {
+      "source_line": 386,
+      "text": "/// Specifically, repeatedly runs the given test until its execution time exceeds"
+    },
+    {
+      "source_line": 387,
+      "text": "/// `thresh`, calling `step(iterations)` after every failed run to determine the new"
+    },
+    {
+      "source_line": 388,
+      "text": "/// iteration count. Returns `None` if the test errored or `step` returned `None`,"
+    },
+    {
+      "source_line": 389,
+      "text": "/// else `Some(iterations)`."
+    },
+    {
+      "source_line": 390,
+      "text": "///"
+    },
+    {
+      "source_line": 391,
+      "text": "/// # Panics"
+    },
+    {
+      "source_line": 392,
+      "text": "/// This will panic if `step(usize)` is not monotonically increasing, or if the test"
+    },
+    {
+      "source_line": 393,
+      "text": "/// binary is invalid."
+    },
+    {
+      "source_line": 401,
+      "text": "// It's possible that the first loop of a test might be an outlier (e.g. it's"
+    },
+    {
+      "source_line": 402,
+      "text": "// doing some caching), in which case we want to skip it."
+    },
+    {
+      "source_line": 418,
+      "text": "/// Try to find the hyperfine binary the user has installed."
+    },
+    {
+      "source_line": 433,
+      "text": "/// Profiles a given test with hyperfine, returning the mean and standard deviation"
+    },
+    {
+      "source_line": 434,
+      "text": "/// for its runtime. If the test errors, returns `None` instead."
+    },
+    {
+      "source_line": 438,
+      "text": "// Warm up the cache and print markdown output to stdout, which we parse."
+    },
+    {
+      "source_line": 446,
+      "text": "// Parse json instead..."
+    },
+    {
+      "source_line": 458,
+      "text": "// Can't use .last() since we have a trailing newline. Sigh."
+    },
+    {
+      "source_line": 460,
+      "text": "// Grab the values out of the pretty-print."
+    },
+    {
+      "source_line": 461,
+      "text": "// TODO: Parse json instead."
+    },
+    {
+      "source_line": 463,
+      "text": "// Durations are given in milliseconds, so account for that."
+    },
+    {
+      "source_line": 472,
+      "text": "// We get passed the test we need to run as the 1st argument after our own name."
+    },
+    {
+      "source_line": 477,
+      "text": "// We're being asked to compare two results, not run the profiler."
+    },
+    {
+      "source_line": 483,
+      "text": "// Minimum test importance we care about this run."
+    },
+    {
+      "source_line": 485,
+      "text": "// Where to print the output of this run."
+    },
+    {
+      "source_line": 511,
+      "text": "// Spawn and profile an instance of each perf-sensitive test, via hyperfine."
+    },
+    {
+      "source_line": 512,
+      "text": "// Each test is a pair of (test, metadata-returning-fn), so grab both. We also"
+    },
+    {
+      "source_line": 513,
+      "text": "// know the list is sorted."
+    },
+    {
+      "source_line": 520,
+      "text": "// Pretty-printable stripped name for the test."
+    },
+    {
+      "source_line": 523,
+      "text": "// Get the metadata this test reports for us."
+    },
+    {
+      "source_line": 533,
+      "text": "// Time test execution to see how many iterations we need to do in order"
+    },
+    {
+      "source_line": 534,
+      "text": "// to account for random noise. This is skipped for tests with fixed"
+    },
+    {
+      "source_line": 535,
+      "text": "// iteration counts."
+    },
+    {
+      "source_line": 541,
+      "text": "// This should almost never happen, but maybe..?"
+    },
+    {
+      "source_line": 550,
+      "text": "// Don't profile failing tests."
+    },
+    {
+      "source_line": 555,
+      "text": "// Now profile!"
+    },
+    {
+      "source_line": 572,
+      "text": "// If stdout and stderr are on the same terminal, move us after the"
+    },
+    {
+      "source_line": 573,
+      "text": "// output from above."
+    },
+    {
+      "source_line": 578,
+      "text": "// No need making an empty json file on every empty test bin."
+    }
+  ],
+  "adapters": "docs/perfcli_adapters.md"
+}

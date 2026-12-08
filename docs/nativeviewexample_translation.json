@@ -1,0 +1,315 @@
+{
+  "module": "nativeviewexample",
+  "rank": 547,
+  "source_path": "crates/gpui/examples/native_view.rs",
+  "source_blob": "81b95a0be3fd5538aeff17359511bb5fc3b2b41a",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      571
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "free",
+      "source_line": 149,
+      "file": "nativeviewexample/example.v",
+      "symbols": [
+        "new_example"
+      ]
+    },
+    {
+      "rust": "toggle_palette",
+      "rust_owner": "free",
+      "source_line": 224,
+      "file": "nativeviewexample/example.v",
+      "symbols": [
+        "Example.toggle_palette"
+      ]
+    },
+    {
+      "rust": "dismiss_palette",
+      "rust_owner": "free",
+      "source_line": 243,
+      "file": "nativeviewexample/example.v",
+      "symbols": [
+        "Example.dismiss_palette"
+      ]
+    },
+    {
+      "rust": "render_palette",
+      "rust_owner": "free",
+      "source_line": 255,
+      "file": "nativeviewexample/example.v",
+      "symbols": [
+        "Example.render_palette"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "free",
+      "source_line": 308,
+      "file": "nativeviewexample/example.v",
+      "symbols": [
+        "Example.render"
+      ]
+    },
+    {
+      "rust": "ns_string",
+      "rust_owner": "free",
+      "source_line": 456,
+      "file": "nativeviewexample/example.v",
+      "symbols": [
+        "ns_string"
+      ]
+    },
+    {
+      "rust": "load_page",
+      "rust_owner": "free",
+      "source_line": 461,
+      "file": "nativeviewexample/example.v",
+      "symbols": [
+        "load_page"
+      ]
+    },
+    {
+      "rust": "background_reporter",
+      "rust_owner": "free",
+      "source_line": 474,
+      "file": "nativeviewexample/example.v",
+      "symbols": [
+        "background_reporter"
+      ]
+    },
+    {
+      "rust": "received",
+      "rust_owner": "free",
+      "source_line": 478,
+      "file": "nativeviewexample/example.v",
+      "symbols": [
+        "BackgroundReporter.received"
+      ]
+    },
+    {
+      "rust": "parse_css_color",
+      "rust_owner": "free",
+      "source_line": 531,
+      "file": "nativeviewexample/example.v",
+      "symbols": [
+        "parse_css_color"
+      ]
+    },
+    {
+      "rust": "run",
+      "rust_owner": "free",
+      "source_line": 545,
+      "file": "nativeviewexample/example.v",
+      "symbols": [
+        "run"
+      ]
+    },
+    {
+      "rust": "main",
+      "rust_owner": "free",
+      "source_line": 564,
+      "file": "nativeviewexample/example.v",
+      "symbols": [
+        "main_macos"
+      ]
+    },
+    {
+      "rust": "main",
+      "rust_owner": "free",
+      "source_line": 569,
+      "file": "nativeviewexample/example.v",
+      "symbols": [
+        "main_other"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Shows a live `WKWebView` composited into a GPUI window on macOS."
+    },
+    {
+      "source_line": 2,
+      "text": "//!"
+    },
+    {
+      "source_line": 3,
+      "text": "//! Things to try:"
+    },
+    {
+      "source_line": 4,
+      "text": "//! - Press `cmd-shift-p` while typing in the page. The palette opens across the page's"
+    },
+    {
+      "source_line": 5,
+      "text": "//!   edge, takes keyboard input, and `escape` returns the caret to the same page field."
+    },
+    {
+      "source_line": 6,
+      "text": "//! - Click the palette's button where it overlaps the page, then scroll the exposed page."
+    },
+    {
+      "source_line": 7,
+      "text": "//! - Click the page while the palette is open, which dismisses the palette."
+    },
+    {
+      "source_line": 8,
+      "text": "//! - Click the GPUI text box, type, then click back into the page."
+    },
+    {
+      "source_line": 9,
+      "text": "//! - Click an empty part of the page and press some keys. The page sees every key first,"
+    },
+    {
+      "source_line": 10,
+      "text": "//!   and the sidebar lists the ones it left for GPUI. It keeps `cmd-k` for itself, while"
+    },
+    {
+      "source_line": 11,
+      "text": "//!   `cmd-shift-p` is reserved, so it opens the palette whatever the page does."
+    },
+    {
+      "source_line": 12,
+      "text": "//! - Drag the divider, then load the other page or toggle the page's colors, and drag it"
+    },
+    {
+      "source_line": 13,
+      "text": "//!   again. The strip that shows for a frame where the page is catching up takes the"
+    },
+    {
+      "source_line": 14,
+      "text": "//!   page's own background color."
+    },
+    {
+      "source_line": 45,
+      "text": "/// Runs in every page and reports its background color, so that GPUI can show"
+    },
+    {
+      "source_line": 46,
+      "text": "/// that color wherever the web view is still catching up with its element."
+    },
+    {
+      "source_line": 47,
+      "text": "///"
+    },
+    {
+      "source_line": 48,
+      "text": "/// It reports again when the color changes, which a page does by restyling"
+    },
+    {
+      "source_line": 49,
+      "text": "/// its root elements, changing its stylesheets, or following the system's"
+    },
+    {
+      "source_line": 50,
+      "text": "/// appearance. Checks are limited to one per frame, and only run after one"
+    },
+    {
+      "source_line": 51,
+      "text": "/// of those happens."
+    },
+    {
+      "source_line": 151,
+      "text": "// SAFETY: `WKWebView` is a view class in the linked WebKit framework, and"
+    },
+    {
+      "source_line": 152,
+      "text": "// windows are opened on the main thread."
+    },
+    {
+      "source_line": 175,
+      "text": "// A web view fills the area its page has not painted yet with the"
+    },
+    {
+      "source_line": 176,
+      "text": "// system's text background, which shows as a sliver while it grows."
+    },
+    {
+      "source_line": 177,
+      "text": "// Without it, the window's native view background shows there instead."
+    },
+    {
+      "source_line": 188,
+      "text": "// The page sees keys before GPUI does, so without this a page that"
+    },
+    {
+      "source_line": 189,
+      "text": "// handled this key itself would keep the palette from opening."
+    },
+    {
+      "source_line": 392,
+      "text": "// SAFETY: The web view is live, and listeners run on"
+    },
+    {
+      "source_line": 393,
+      "text": "// the main thread."
+    },
+    {
+      "source_line": 431,
+      "text": "// The web view blocks the mouse from everything behind it, so the"
+    },
+    {
+      "source_line": 432,
+      "text": "// drag is followed by an element in front of it."
+    },
+    {
+      "source_line": 457,
+      "text": "// SAFETY: `text` is a valid, nul-terminated UTF-8 string."
+    },
+    {
+      "source_line": 461,
+      "text": "/// # Safety"
+    },
+    {
+      "source_line": 462,
+      "text": "///"
+    },
+    {
+      "source_line": 463,
+      "text": "/// `web_view` must be a `WKWebView`, and this must be called on the main thread."
+    },
+    {
+      "source_line": 474,
+      "text": "/// Creates the object the page's script posts its background color to."
+    },
+    {
+      "source_line": 487,
+      "text": "// SAFETY: The ivar holds the sender leaked below, WebKit passes a live"
+    },
+    {
+      "source_line": 488,
+      "text": "// `WKScriptMessage`, and the script only posts strings."
+    },
+    {
+      "source_line": 496,
+      "text": "// The example's window is gone if nothing is receiving."
+    },
+    {
+      "source_line": 508,
+      "text": "// SAFETY: The function matches the signature of"
+    },
+    {
+      "source_line": 509,
+      "text": "// `-userContentController:didReceiveScriptMessage:`."
+    },
+    {
+      "source_line": 518,
+      "text": "// SAFETY: The class was built from `NSObject` above. The web view keeps the"
+    },
+    {
+      "source_line": 519,
+      "text": "// reporter for as long as the example runs, so the sender is never freed."
+    },
+    {
+      "source_line": 531,
+      "text": "/// Parses the `rgb(r, g, b)` and `rgba(r, g, b, a)` forms that computed styles use."
+    }
+  ],
+  "adapters": "docs/nativeviewexample_adapters.md"
+}

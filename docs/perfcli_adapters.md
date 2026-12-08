@@ -1,0 +1,7 @@
+# Performance profiler translation
+
+The profiler owns collected output and parsed metadata; test binaries, test names, argv, host services and output values are borrowed during calls. `OutputKind['a]` explicitly borrows its JSON identifier with the Rust output-kind lifetime. The quiet flag uses `sync.arc.Atomic[bool]` and is scoped to the profiler instance, avoiding an unsynchronized global.
+
+`Host` is the typed boundary for process execution, filesystem operations and the missing sibling `implementation::Output` JSON/Markdown/comparison methods. Its defaults fail explicitly. Local behavior includes metadata validation, test-list filtering/sorting/deduplication/pairing, warm-up subtraction and checked iteration growth, Hyperfine discovery and Markdown extraction, command/environment construction, result classification, merged-file discovery and output routing. Tests inject host functions and exercise those decisions without running external commands.
+
+The host process result includes elapsed time and separate wait-success status; the host must measure around spawn/wait using a monotonic clock. The command record explicitly requires null stdin/stdout/stderr for triage, matching the source's process isolation. Filesystem writes have create/truncate semantics in the host contract. Sibling constants were read from the same pinned upstream revision. Source comments are retained in `source_comments.v` in their original order, in addition to implementation comments.

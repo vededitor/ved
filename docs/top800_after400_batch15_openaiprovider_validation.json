@@ -1,0 +1,162 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 1a6b628",
+    "launcher_version": "V 0.5.3 1a6b628",
+    "revision": "1a6b62893f0be4b3079e3daf531c76c025b4d09d",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "1a6b628",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "0dbb201e7f923df5a53ef91d95be7e109ab541c968d8c53dadc1aeafe6d7a47f",
+    "ownership_executable_sha256": "0dbb201e7f923df5a53ef91d95be7e109ab541c968d8c53dadc1aeafe6d7a47f"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch15.py": "7d4615244beeb7d02baee5cafcf588645a54fc00d1fe2de930398f53f1676080",
+    "scripts/audit_top800_after400_batch15.py": "8f1074e2eac751b4cadd1275592fed50c28a9a316d0139342a6c743865e915c2",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/openaiprovider_translation.json": "1ae4470f071abb1124c530f3ab0a70632834ebdad430919abeeff8d69df622e1"
+  },
+  "source_audit": {
+    "rank": 523,
+    "module": "openaiprovider",
+    "source_path": "crates/language_models/src/provider/open_ai.rs",
+    "source_blob": "be066aa5106162f3f7c527e1a77542b8f4ee29e9",
+    "production_functions": 33,
+    "production_comment_tokens": 3,
+    "passed": true
+  },
+  "module": {
+    "rank": 523,
+    "module": "openaiprovider",
+    "source_path": "crates/language_models/src/provider/open_ai.rs",
+    "source_blob": "be066aa5106162f3f7c527e1a77542b8f4ee29e9",
+    "production_functions": 33,
+    "production_comment_tokens": 3,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "openaiprovider/provider_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "openaiprovider/ownership_fixtures/request_move.v.txt",
+        "line": 9,
+        "diagnostic": "build/top800_after400_batch15/openaiprovider/openaiprovider_request_move.v:9:10: error: use of moved value: `request`; move occurs because `request` has type `openaicompletion.LanguageModelRequest`, which does not implement `Copy`; value moved into function `openaiprovider.normalize_open_ai_response_thinking_effort`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "openaiclient": {
+        "openaiclient/adapters.v": "633cf71319da45445e0462c5b9d69d79e9c50223b40448dca52fff5a62446cd4",
+        "openaiclient/behavior_test.v": "9e8eb9e08d52058d4cddcdef827a71a8215a884a57fcb53d32efcc3cd938037e",
+        "openaiclient/decode.v": "c07433ed79183b3327d656398bfffea0a9c8baf1edcf8436c9510853cee69fc7",
+        "openaiclient/json_spans.v": "e0b4cf06c0cc0daaa3ba8c31e32acab61eb023ea9b24bbde7af819601e602c99",
+        "openaiclient/models.v": "c6071d43e0630e79e676ab0f3c4d598c7b7147ff2f06fccf78e24ece0cfe30a0",
+        "openaiclient/ownership_fixtures/positive.v.txt": "7cf66b8324ab7d2c379808bd7a69cbae8c9a6544ebe92525b349a24cdd4ebd63",
+        "openaiclient/ownership_fixtures/request_move.v.txt": "da6b5161ee0433973ee210d1776dd23927098baccf65eb15d93afc4302c8f542",
+        "openaiclient/ownership_fixtures/shared_json_escape.v.txt": "46d7203d2cc63e8c6cf606e826a2d424f0a918cccf6cd1b9ad96c3dbc2d24f79",
+        "openaiclient/ownership_fixtures/stream_move.v.txt": "ad05061a904679aad1e9fcfa6ef819d5b94ad030d65afe33952e56cafd86f588",
+        "openaiclient/source_comments.v": "fb1e4f505d7086e28c58d3170c9870106e477b761a16ef9db10727d0a4448137",
+        "openaiclient/transport.v": "8ab500339f2e12170d635f84f28f626ef1cb3ac68c7a37fd5f86ad51dfaecbf2",
+        "openaiclient/types.v": "603680f2560736a46f3525ae5ed10fa1793d4a63dabc6600740ec682101853be",
+        "openaiclient/wire.v": "e3a0f5ff4b2f1e371e2be5490f29ac4d5ae696ec52f50fe0668a49bfa16021e7"
+      },
+      "openaicompletion": {
+        "openaicompletion/behavior_test.v": "246f01d8a84ff72fdb8740057300e72ec2c1bdb649b0ba0eccf0fe1479cfa81a",
+        "openaicompletion/chat.v": "7ec9ba6f004ccf8b1a0b6776ed9c2d75691d96fc1591c0b638d6f3bff164e1e0",
+        "openaicompletion/errors.v": "8bd626ecd0e1b3bd4db8bcafcc3ccbcc58705cbb99784db1311648844e48909a",
+        "openaicompletion/json_value.v": "d72139d6fd1ff13eb2bc3f34553917a7e451d87588bf33b122411770b4524440",
+        "openaicompletion/mapper.v": "805dee0dbeb7d35891d5605db03cf1b92cf931e72e6b1f893f9a5efac4e37866",
+        "openaicompletion/metadata.v": "4fd57061913f091f2db9e2d5889d7664391343a3eaa46805cea94a94347116ed",
+        "openaicompletion/ownership.v": "e355aee54323d6ca1112f3a90500294e5fdb08bf9a418f8028d850cabae3b676",
+        "openaicompletion/responses.v": "2326aeef4d239cac6e6b3a40c0d9dd53b9fcf3b7ce4b892257a1df17dd224fa2",
+        "openaicompletion/source_comments.v": "85a746adcc1c4ccd03a7a1b9055d7ea37945c50ad22e577601ab7a8c9da03c69",
+        "openaicompletion/stream.v": "a781abfc61d633c62504c0ddc080e9ed01631c49b344e7e09dac81f2bbc2902a",
+        "openaicompletion/support.v": "580a440ac0606940b9841deb0a3d1308df696f5cba499efda1348d82cb5a7dc3",
+        "openaicompletion/types.v": "4bea55536b713743c9de02574c0e9f3471487eabcf7f255214b6c9d593a4f6b1",
+        "openaicompletion/wire.v": "ef9bb4cfee9218750184e4e8c6d5af6125e4ca712df5907e71028e2dff93ef26"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "openaiprovider/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 4
+  },
+  "fingerprints": {
+    "openaiprovider/client.v": "766715ead33864d9cc650fa20d1e081c3ab1a95124c4da059e6f128b693e11f9",
+    "openaiprovider/missing_host.v": "12252844b5b664bb367a376eb2ac47e938f6615ebaf1457bace458c5de454219",
+    "openaiprovider/ownership_fixtures/positive.v.txt": "9860e50078b0c32bcf2adc26a38517875614db04f0220ba43fae4727b0fdffd4",
+    "openaiprovider/ownership_fixtures/request_move.v.txt": "093a4756c1611c1b6e02a95814a4b33821b557aef6e2d6795dd98eea39ddaba4",
+    "openaiprovider/provider.v": "2851bcdfeb4303c8cd2b6b23093fb62bd60cc98566873d36aba67b1bbf10e518",
+    "openaiprovider/provider_test.v": "06e5ec34d175791ebd8742ab9a16f7ba1e6992dad8b4e123c06cdee4a5d67ac7",
+    "openaiprovider/reasoning.v": "8787e214771ebd036452ed9808f7a746d0f40debdd277f82af0b3cb2895903b7",
+    "openaiprovider/source_comments.v": "3aa4af136e9dcc919fa0f5cb33d18f17782ba6f6989d5edb0ae87f70a0adb2c7",
+    "openaiprovider/types.v": "71f14fd809b2dd432d60edb0fc93b48f63d0977fa4edbd689dafbf7e02a0a1b3"
+  }
+}

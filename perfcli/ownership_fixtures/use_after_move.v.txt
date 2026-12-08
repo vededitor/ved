@@ -1,0 +1,8 @@
+module main
+import perfcli
+fn consume(output perfcli.Output) { assert output.is_empty() }
+fn main() {
+	output := perfcli.Output{}
+	consume(output)
+	println(output.is_empty()) // expected: use of moved value
+}

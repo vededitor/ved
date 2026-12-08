@@ -1,0 +1,16 @@
+module main
+import projectbookmarkstore
+import sync.arc
+fn release(_ u64) {}
+fn path(_ &projectbookmarkstore.Buffer) ?string {return '/a'}
+fn snapshot(_ &projectbookmarkstore.Buffer) !projectbookmarkstore.Snapshot {return projectbookmarkstore.Snapshot{lines:['a']}}
+fn subscribe(_ &projectbookmarkstore.Buffer) !projectbookmarkstore.Buffer {return projectbookmarkstore.new_buffer(2,release)}
+fn worktree_subscription() !projectbookmarkstore.Buffer {return projectbookmarkstore.new_buffer(3,release)}
+fn leak() &projectbookmarkstore.Bookmark {
+ host:=arc.new(projectbookmarkstore.Host{absolute_path:path,snapshot:snapshot,subscribe_buffer:subscribe,subscribe_worktree:worktree_subscription})
+ mut store:=projectbookmarkstore.new_store(host) or {panic(err)}
+ buffer:=projectbookmarkstore.new_buffer(1,release)
+ store.toggle_bookmark(buffer.clone(),projectbookmarkstore.Anchor{},'owned') or {panic(err)}
+ return store.find_bookmark(&buffer,projectbookmarkstore.Anchor{}) or {panic('missing')} // expected: cannot return a reference to local storage
+}
+fn main() { println(leak().label) }

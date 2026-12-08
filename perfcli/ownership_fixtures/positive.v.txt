@@ -1,0 +1,11 @@
+module main
+import perfcli
+fn main() {
+	identifier := 'run'.to_owned()
+	kind := perfcli.OutputKind{mode:.json,ident:&identifier}
+	assert *kind.ident == 'run'
+	assert identifier == 'run'
+	output := perfcli.Output{}
+	assert output.is_empty() && output.is_empty()
+	println('profiler borrowed output and identifier passed')
+}

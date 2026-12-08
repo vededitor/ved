@@ -1,0 +1,8 @@
+module main
+import nativeviewexample
+fn consume(reporter nativeviewexample.BackgroundReporter) { reporter.received(none) }
+fn main() {
+	reporter, _ := nativeviewexample.background_reporter()
+	consume(reporter)
+	reporter.received(none) // expected: use of moved value
+}

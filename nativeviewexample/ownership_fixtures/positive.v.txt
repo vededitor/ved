@@ -1,0 +1,12 @@
+module main
+import nativeviewexample
+fn main() {
+	reporter, _ := nativeviewexample.background_reporter()
+	copy := reporter.clone()
+	text := 'rgb(10,20,30)'.to_owned()
+	reporter.received(&text)
+	copy.received(&text)
+	assert text == 'rgb(10,20,30)'
+	color := nativeviewexample.parse_css_color(&text) or { panic('color') }
+	assert color.a == 1
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+  <body style="font: 15px -apple-system; margin: 24px; color: #222; background: #fdf6e3">
+    <h2>A live WKWebView</h2>
+    <p>
+      <input placeholder="Type here, then press cmd-shift-p" size="36" autofocus />
+    </p>
+    <p><textarea rows="3" cols="38">A textarea with some text to select.</textarea></p>
+    <p contenteditable style="border: 1px solid #999; padding: 6px">An editable paragraph.</p>
+    <p><a href="https://example.com">A link, for the pointing-hand cursor</a></p>
+    <p id="kept">This page keeps cmd-k for itself.</p>
+    <button onclick="this.textContent = 'Clicked ' + (++window.clicks || (window.clicks = 1))">
+      A page button
+    </button>
+    <button onclick="document.body.style.background = window.dark ? '#fdf6e3' : '#30343a'; document.body.style.color = window.dark ? '#222' : '#ddd'; window.dark = !window.dark">
+      Toggle the page's colors
+    </button>
+    <script>
+      document.addEventListener("keydown", (event) => {
+        if (event.metaKey && event.key === "k") {
+          event.preventDefault();
+          window.keptCount = (window.keptCount || 0) + 1;
+          document.getElementById("kept").textContent =
+            "This page kept cmd-k " + window.keptCount + " times.";
+        }
+      });
+      for (let line = 1; line <= 60; line++) {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = "Scrollable line " + line;
+        document.body.appendChild(paragraph);
+      }
+    </script>
+  </body>
+</html>

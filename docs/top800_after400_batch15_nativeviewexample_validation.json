@@ -1,0 +1,131 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 1a6b628",
+    "launcher_version": "V 0.5.3 1a6b628",
+    "revision": "1a6b62893f0be4b3079e3daf531c76c025b4d09d",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "1a6b628",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "0dbb201e7f923df5a53ef91d95be7e109ab541c968d8c53dadc1aeafe6d7a47f",
+    "ownership_executable_sha256": "0dbb201e7f923df5a53ef91d95be7e109ab541c968d8c53dadc1aeafe6d7a47f"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch15.py": "7d4615244beeb7d02baee5cafcf588645a54fc00d1fe2de930398f53f1676080",
+    "scripts/audit_top800_after400_batch15.py": "8f1074e2eac751b4cadd1275592fed50c28a9a316d0139342a6c743865e915c2",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/nativeviewexample_translation.json": "e84c642f80913402ce5cc54c0c7d4545068739d7e6737ff30f3dd34557a5fa4b"
+  },
+  "source_audit": {
+    "rank": 547,
+    "module": "nativeviewexample",
+    "source_path": "crates/gpui/examples/native_view.rs",
+    "source_blob": "81b95a0be3fd5538aeff17359511bb5fc3b2b41a",
+    "production_functions": 13,
+    "production_comment_tokens": 45,
+    "passed": true
+  },
+  "module": {
+    "rank": 547,
+    "module": "nativeviewexample",
+    "source_path": "crates/gpui/examples/native_view.rs",
+    "source_blob": "81b95a0be3fd5538aeff17359511bb5fc3b2b41a",
+    "production_functions": 13,
+    "production_comment_tokens": 45,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "nativeviewexample/behavior_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "nativeviewexample/ownership_fixtures/moved_reporter.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch15/nativeviewexample/nativeviewexample_moved_reporter.v:7:2: error: use of moved value: `reporter`; move occurs because `reporter` has type `nativeviewexample.BackgroundReporter`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "nativeviewexample/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 4
+  },
+  "fingerprints": {
+    "nativeviewexample/assets/other_page.html": "297905bce1a7277cbb945bfc950db3f171811ea98a3db2ee420087dabb014e98",
+    "nativeviewexample/assets/page.html": "4d57b5470e543f7f816818e7be37dd1610684183a0a36d1c4a3f8b0ce305d06b",
+    "nativeviewexample/assets/report_background.js": "b1fa5cd6971cae941e561013cdc443a3cbbf42c065524a6c0a34eb2ae2e6025d",
+    "nativeviewexample/behavior_test.v": "9eb0d03abaf1b0808c7baa69b917de6e29104cb002d6ac60fae3eaf4fdebb347",
+    "nativeviewexample/example.v": "49d9779370faf2f27865190993e2a156a4dea8bb370b4662c08c0a3481594f76",
+    "nativeviewexample/fixture.h": "4a2683f293eef67f18f3028ea8204504f205f72d144f25352da3b14fe92bf9c3",
+    "nativeviewexample/ownership_fixtures/moved_reporter.v.txt": "9592da4d67df3863548aefc860f93943be3278bd0416dd8be72f89946b3bcf01",
+    "nativeviewexample/ownership_fixtures/positive.v.txt": "ecf28e64891aac9bc53c72836aab0989ba51d8f509ecfa524def28b2bb89722a",
+    "nativeviewexample/source_comments.v": "e95228db58cdb294610abe31b792a32ef335a1a83edf9e1890c2d6331daadc0d"
+  }
+}
