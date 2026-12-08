@@ -20,11 +20,20 @@ fn C.zp_draw_ui_text(voidptr, &char, int, f64, f64, f64, f64, f64, f64, f64) int
 fn C.zp_draw_ui_italic_text(voidptr, &char, int, f64, f64, f64, f64, f64, f64, f64) int
 fn C.zp_measure_ui_text(voidptr, &char, int, f64, &f64, &f64, &f64) int
 fn C.zp_measure_ui_italic_text(voidptr, &char, int, f64, &f64, &f64, &f64) int
+fn C.zp_reveal_in_finder(&char) int
 fn C.zp_choose_open_paths(voidptr, &char, &voidptr) int
 fn C.zp_copy_open_path(voidptr, int) &char
 fn C.zp_release_open_paths(voidptr)
 fn C.zp_choose_save_path(voidptr, &char, &char, &&char) int
 fn C.zp_confirm_file_action(voidptr, &char, &char, &char, &char, int) int
+
+pub fn (window &Window) reveal_in_finder(path &string) ! {
+	if !path.starts_with('/') || path.contains('\x00') {
+		return error('Finder requires an absolute file path.')
+	}
+	if window.offscreen { return error('Reveal in Finder requires a live macOS window.') }
+	if C.zp_reveal_in_finder(path.str) == 0 { return error(native_error(window.handle)) }
+}
 
 // The panel yields existing paths. An empty list means the user canceled.
 pub fn (mut window Window) choose_open_paths(directory &string) ![]string {

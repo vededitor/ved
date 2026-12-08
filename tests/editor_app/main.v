@@ -272,6 +272,7 @@ fn main() {
 		if '--macos' in os.args {
 			live_path := os.join_path(root, 'appkit.v')
 			check_live_open_panel(&root) or { panic(err) }
+			check_live_reveal_in_finder(&root) or { panic(err) }
 			check_live_compact_project(&root) or { panic(err) }
 			check_live_project_horizontal_scroll(&root) or { panic(err) }
 			check_live_project_tooltip(&root) or { panic(err) }

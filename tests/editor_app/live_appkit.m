@@ -3,6 +3,30 @@
 #import <objc/runtime.h>
 #include "live_appkit.h"
 
+static NSArray<NSURL *> *finder_selection;
+static IMP finder_select;
+
+static void capture_finder_selection(id receiver, SEL selector, NSArray<NSURL *> *urls) {
+    (void)receiver;
+    (void)selector;
+    finder_selection = [urls copy];
+}
+
+void zp_test_capture_finder_selection(void) {
+    Method select = class_getInstanceMethod(NSWorkspace.class, @selector(activateFileViewerSelectingURLs:));
+    finder_select = method_setImplementation(select, (IMP)capture_finder_selection);
+}
+
+int zp_test_finish_finder_selection(const char *path) {
+    Method select = class_getInstanceMethod(NSWorkspace.class, @selector(activateFileViewerSelectingURLs:));
+    method_setImplementation(select, finder_select);
+    NSURL *url = finder_selection.firstObject;
+    const char *actual = url.fileSystemRepresentation;
+    BOOL matches = finder_selection.count == 1 && url.isFileURL && actual && !strcmp(actual, path);
+    finder_selection = nil;
+    return matches;
+}
+
 static BOOL canceled_path_panel;
 
 static void schedule_path_panel_cancel(Class panel_class) {

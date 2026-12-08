@@ -44,6 +44,7 @@ int zp_clip(void *handle, double x, double y, double width, double height);
 int zp_unclip(void *handle);
 int zp_present(void *handle);
 int zp_title(void *handle, const char *title);
+int zp_reveal_in_finder(const char *path);
 int zp_choose_open_paths(void *handle, const char *directory, void **selection);
 char *zp_copy_open_path(void *selection, int index);
 void zp_release_open_paths(void *selection);

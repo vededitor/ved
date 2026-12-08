@@ -21,6 +21,8 @@ fn C.zp_test_post_right_click(f64, f64) int
 fn C.zp_test_post_middle_click(f64, f64, int) int
 fn C.zp_test_request_close() int
 fn C.zp_test_set_dark_appearance(int) int
+fn C.zp_test_capture_finder_selection()
+fn C.zp_test_finish_finder_selection(&char) int
 fn C.zp_test_schedule_open_cancel()
 fn C.zp_test_did_cancel_open_panel() int
 fn C.zp_test_select_open_paths(&char, &char, &char)
@@ -171,6 +173,54 @@ fn check_live_macos_appearance(mut editor editorui.Editor, directory &string) ! 
 	assert C.zp_test_set_dark_appearance(-1) != 0
 	editor.frame()!
 	println('editor integration: AppKit switches light and dark editor appearance and uses distinct buffer and UI fonts')
+}
+
+fn check_live_reveal_in_finder(directory &string) ! {
+	project := os.join_path(*directory, 'finder project')
+	os.mkdir(project)!
+	root := os.real_path(project)
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.open('Reveal in Finder', 1000, 400)!, 1000, 400)!
+	editor.open_path(root.clone())!
+	editor.frame()!
+	C.zp_test_capture_finder_selection()
+	assert C.zp_test_post_key(c'r', 15, 5) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_finish_finder_selection(root.str) != 0
+
+	folder := os.join_path(root, 'src', '資料')
+	os.mkdir_all(folder)!
+	first := os.join_path(folder, 'report #50%.txt')
+	second := os.join_path(root, 'notes.txt')
+	os.write_file(first, 'report')!
+	os.write_file(second, 'notes')!
+	editor.check_disk_changes()
+	editor.open_path(first.clone())!
+	editor.open_path(second.clone())!
+	editor.frame()!
+	assert C.zp_test_post_right_click(200, 16) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert editor.prompt == .tab_menu
+	C.zp_test_capture_finder_selection()
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert C.zp_test_finish_finder_selection(first.str) != 0
+	assert editor.document().path == second
+
+	open_command_palette(mut editor, 'Reveal in Finder')
+	C.zp_test_capture_finder_selection()
+	send(mut editor, platform.key_enter, 0, '')
+	assert C.zp_test_finish_finder_selection(second.str) != 0
+
+	// The expanded compact folder occupies the first row in the sidebar.
+	assert C.zp_test_post_right_click(f64(editor.window.width) - 14, 50) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert editor.prompt == .project_menu
+	C.zp_test_capture_finder_selection()
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert C.zp_test_finish_finder_selection(folder.str) != 0
+	assert editor.document().path == second
+	println('editor integration: Reveal in Finder sends the project root, nested folder, active file, and clicked tab path to AppKit')
 }
 
 fn check_live_open_panel(directory &string) ! {

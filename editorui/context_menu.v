@@ -45,6 +45,8 @@ const document_menu_items = [
 	ContextMenuItem{ .select_all, 'Select All' },
 ]
 
+const finder_menu_item = ContextMenuItem{ .reveal_in_finder, 'Reveal in Finder' }
+
 struct ContextMenu implements Copy {
 mut:
 	x         f64
@@ -133,6 +135,19 @@ fn (editor &Editor) is_context_menu() bool {
 }
 
 fn (editor &Editor) context_menu_count() int {
+	count := editor.context_menu_base_count()
+	$if macos {
+		if editor.prompt == .project_menu && editor.project.tree.root.len > 0 {
+			return count + 1
+		}
+		if editor.prompt == .tab_menu && editor.tabs[editor.context_menu.target].document.has_saved_file() {
+			return count + 1
+		}
+	}
+	return count
+}
+
+fn (editor &Editor) context_menu_base_count() int {
 	if editor.prompt == .tab_menu {
 		return tab_menu_items.len - editor.tab_menu_start(editor.context_menu.target)
 	}
@@ -157,6 +172,16 @@ fn (editor &Editor) project_menu_item(target int, index int) ContextMenuItem {
 	if !editor.project_menu_has_branch(target) || index < 4 { return project_menu_items[index] }
 	if index < 4 + project_branch_menu_items.len { return project_branch_menu_items[index - 4] }
 	return project_menu_items[index - project_branch_menu_items.len]
+}
+
+fn (editor &Editor) context_menu_item(index int) ContextMenuItem {
+	if index == editor.context_menu_base_count() { return finder_menu_item }
+	target := editor.context_menu.target
+	return match editor.prompt {
+		.tab_menu { tab_menu_items[editor.tab_menu_start(target) + index] }
+		.document_menu { document_menu_items[index] }
+		else { editor.project_menu_item(target, index) }
+	}
 }
 
 fn (editor &Editor) context_menu_enabled(index int) bool {
@@ -197,14 +222,9 @@ fn (mut editor Editor) draw_context_menu() ! {
 	for index in 0 .. editor.context_menu_count() {
 		row := context_menu_row(bounds, index)
 		if index == editor.context_menu.selected { editor.window.fill_rect(row, editor.theme.selection)! }
-		label := match editor.prompt {
-			.tab_menu { tab_menu_items[editor.tab_menu_start(editor.context_menu.target) + index].label.clone() }
-			.document_menu { document_menu_items[index].label.clone() }
-			else { editor.project_menu_item(editor.context_menu.target, index).label.clone() }
-		}
-		defer { drop_owned(label) }
+		item := editor.context_menu_item(index)
 		color := if editor.context_menu_enabled(index) { editor.theme.foreground } else { editor.theme.muted }
-		editor.window.draw_ui_text(&label, row.x + 8, row.y + 5, 13, color)!
+		editor.window.draw_ui_text(&item.label, row.x + 8, row.y + 5, 13, color)!
 	}
 	editor.window.pop_clip()!
 }
@@ -246,14 +266,24 @@ fn (mut editor Editor) run_context_menu_item(index int) ! {
 	if !editor.context_menu_enabled(index) { return }
 	kind := editor.prompt
 	target := editor.context_menu.target
+	command := editor.context_menu_item(index).command
 	editor.dismiss_prompt()
 	editor.status = ''
+	if command == .reveal_in_finder {
+		path := if kind == .tab_menu {
+			editor.tabs[target].document.path.clone()
+		} else {
+			editor.project_path_for_finder(target)
+		}
+		defer { drop_owned(path) }
+		editor.reveal_in_finder(&path)
+		return
+	}
 	if kind == .document_menu {
-		editor.run_command(document_menu_items[index].command)!
+		editor.run_command(command)!
 		return
 	}
 	if kind == .tab_menu {
-		command := tab_menu_items[editor.tab_menu_start(target) + index].command
 		match command {
 			.keep_preview_tab { editor.promote_preview_tab(target) }
 			.close_tab { editor.close_tab(target) }
@@ -265,7 +295,6 @@ fn (mut editor Editor) run_context_menu_item(index int) ! {
 		}
 		return
 	}
-	command := editor.project_menu_item(target, index).command
 	if command in [.expand_project_tree, .collapse_project_tree] {
 		editor.change_project_branch(target, command == .expand_project_tree)
 	} else if target >= 0 {

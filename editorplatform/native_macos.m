@@ -388,6 +388,16 @@ void zp_close(void *handle) {
     }
 }
 
+int zp_reveal_in_finder(const char *path) {
+    if (!NSThread.isMainThread) return fail("Reveal in Finder requires the main thread");
+    @autoreleasepool {
+        NSURL *url = [NSURL fileURLWithFileSystemRepresentation:path isDirectory:NO relativeToURL:nil];
+        if (!url) return fail("Cannot create a file URL for Finder");
+        [NSWorkspace.sharedWorkspace activateFileViewerSelectingURLs:@[url]];
+        return 1;
+    }
+}
+
 static void set_panel_directory(NSSavePanel *panel, const char *directory) {
     if (*directory) {
         panel.directoryURL = [NSURL fileURLWithFileSystemRepresentation:directory

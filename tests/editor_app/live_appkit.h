@@ -13,6 +13,8 @@ int zp_test_post_right_click(double x, double y);
 int zp_test_post_middle_click(double x, double y, int pressed);
 int zp_test_request_close(void);
 int zp_test_set_dark_appearance(int dark);
+void zp_test_capture_finder_selection(void);
+int zp_test_finish_finder_selection(const char *path);
 void zp_test_schedule_open_cancel(void);
 int zp_test_did_cancel_open_panel(void);
 void zp_test_select_open_paths(const char *folder, const char *first, const char *last);

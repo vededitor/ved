@@ -76,6 +76,10 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		return
 	}
 	$if macos {
+		if editor.project.focused && key == `r` && modifiers == (editorplatform.mod_super | editorplatform.mod_alt) {
+			editor.run_command(.reveal_in_finder)!
+			return
+		}
 		if editor.project.focused && key == `d` && modifiers == editorplatform.mod_super {
 			editor.run_command(.duplicate_project_entry)!
 			return

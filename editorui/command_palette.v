@@ -94,6 +94,7 @@ const command_specs = [
 	CommandSpec{ .toggle_read_only, 'Toggle Read-Only Mode', '' },
 	CommandSpec{ .toggle_project, 'Toggle Project Sidebar', 'Ctrl+Shift+E' },
 	CommandSpec{ .reveal_project_file, 'Reveal Active File in Project', '' },
+	CommandSpec{ .reveal_in_finder, 'Reveal in Finder', '' },
 	CommandSpec{ .refresh_project, 'Refresh Project Tree', 'F5' },
 	CommandSpec{ .expand_project_tree, 'Expand All Project Folders', '' },
 	CommandSpec{ .collapse_project_tree, 'Collapse All Project Folders', '' },
@@ -185,6 +186,9 @@ fn (mut editor Editor) begin_command_palette() {
 	mut candidates := []fuzzymatcher.StringCandidate{cap: command_specs.len}
 	for id in 0 .. command_specs.len {
 		spec := &command_specs[id]
+		$if !macos {
+			if spec.command == .reveal_in_finder { continue }
+		}
 		if spec.command == .keep_preview_tab && !editor.tabs[editor.active_tab].preview { continue }
 		candidates << fuzzymatcher.string_candidate(id, spec.label.clone())
 	}

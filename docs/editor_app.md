@@ -726,6 +726,11 @@ Right-click a sidebar entry, or press Shift+F10 while the sidebar has focus, to
 open its context menu. On macOS, Control-click also opens the menu. The sidebar
 heading and empty space offer creation at the project root.
 
+On macOS, **Reveal in Finder** selects the clicked item from the sidebar or
+file tab menu. With the sidebar focused, press Option+Cmd+R to reveal the
+selection. The Command Palette uses the sidebar selection when it has focus
+and the active file otherwise.
+
 Use **Copy Path** or **Copy Relative Path** to copy a file or folder path as
 plain text. The sidebar menu uses the entry you clicked. The Command Palette
 uses the selected sidebar entry while the sidebar has focus and the active

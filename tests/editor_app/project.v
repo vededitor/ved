@@ -1415,7 +1415,7 @@ fn check_project_menu(root &string) ! {
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 74 })!
 	assert editor.prompt == .project_menu && editor.document().text() == 'unsaved'
 	editor.frame()!
-	project_click(mut editor, project_left(editor.window.width) + 45, 85)
+	project_click(mut editor, project_left(editor.window.width) + 45, $if macos { 57 } $else { 85 })
 	assert editor.prompt == .new_project_folder
 	send(mut editor, 0, 0, 'child')
 	send(mut editor, enter, 0, '')
@@ -1439,7 +1439,7 @@ fn check_project_menu(root &string) ! {
 	// A click near the lower edge opens a root menu within the window.
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 270 })!
 	editor.frame()!
-	project_click(mut editor, project_left(editor.window.width) + 45, 197)
+	project_click(mut editor, project_left(editor.window.width) + 45, $if macos { 169 } $else { 197 })
 	assert editor.prompt == .new_project_file
 	send(mut editor, 0, 0, 'root.txt')
 	send(mut editor, enter, 0, '')
@@ -1491,6 +1491,7 @@ fn check_copy_project_paths(root &string) ! {
 	assert editor.status.contains('outside the project folder')
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 50 })!
 	send(mut editor, platform.key_end, 0, '')
+	$if macos { send(mut editor, platform.key_up, 0, '') }
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.status.contains('OS clipboard')
 	open_command_palette(mut editor, 'copy file location')

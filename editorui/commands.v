@@ -87,6 +87,7 @@ enum EditorCommand {
 	toggle_read_only
 	toggle_project
 	reveal_project_file
+	reveal_in_finder
 	refresh_project
 	expand_project_tree
 	collapse_project_tree
@@ -485,6 +486,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.reveal_project_file {
 			editor.reveal_active_file_in_project() or { editor.report(err.msg()) }
+			return
+		}
+		.reveal_in_finder {
+			editor.reveal_current_path_in_finder()
 			return
 		}
 		.refresh_project {
