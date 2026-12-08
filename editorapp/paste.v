@@ -18,9 +18,7 @@ pub fn (mut d Document) paste_with_matching_indentation(text &string) ! {
 
 	mut normalized := tb.normalize_text(text)
 	if normalized.contains('\n') {
-		adjusted := d.reindent_clipboard(&normalized, range.start)
-		drop_owned(normalized)
-		normalized = adjusted
+		normalized = d.reindent_clipboard(&normalized, range.start)
 	}
 	d.break_undo_group()
 	d.replace_normalized_range(range.start, range.end, normalized)
