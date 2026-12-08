@@ -109,3 +109,30 @@ fn create_default_theme() arc.Arc[IconTheme] {
 pub fn default_icon_theme() arc.Arc[IconTheme] {
 	return default_theme.clone()
 }
+
+// Match the full name and then progressively shorter extensions before
+// falling back to the stem. This covers names such as .prettier.config.js.
+pub fn default_file_icon_path(name &string) string {
+	theme := default_theme.get()
+	if path := theme.associated_icon_path(name) { return path }
+	mut stem_end := -1
+	for index in 0 .. name.len {
+		if (*name)[index] != `.` { continue }
+		if stem_end < 0 { stem_end = index }
+		suffix := (*name)[index + 1..]
+		if path := theme.associated_icon_path(&suffix) { return path }
+	}
+	if stem_end > 0 {
+		stem := (*name)[..stem_end]
+		if path := theme.associated_icon_path(&stem) { return path }
+	}
+	return 'icons/file_icons/file.svg'.to_owned()
+}
+
+fn (theme &IconTheme) associated_icon_path(name &string) ?string {
+	key := theme.file_stems[*name] or { theme.file_suffixes[*name] or { return none } }
+	defer { drop_owned(key) }
+	icon := theme.file_icons[key] or { return none }
+	defer { drop_owned(icon.path) }
+	return icon.path.get().clone()
+}

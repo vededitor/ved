@@ -163,6 +163,7 @@ fn main() {
 	check_reopen_closed_tabs(&root) or { panic(err) }
 	check_recently_closed_tab_picker(&root) or { panic(err) }
 	check_recently_opened_files(&root) or { panic(err) }
+	$if macos { check_project_icon_rendering() or { panic(err) } }
 	check_project_browser(&root)
 	check_project_resize(&root) or { panic(err) }
 	check_project_refresh(&root) or { panic(err) }

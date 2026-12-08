@@ -40,6 +40,7 @@ const char *zp_error(void *handle) {
 @property(nonatomic, strong) NSMutableArray<ZPQueuedEvent *> *events;
 @property(nonatomic, strong) id editorFont;
 @property(nonatomic, strong) id interfaceFont;
+@property(nonatomic, strong) NSMutableDictionary<NSString *, NSImage *> *sidebarIcons;
 - (void)queue:(zp_event)event text:(NSData *)text;
 @end
 
@@ -618,6 +619,37 @@ int zp_fill_rect(void *handle, double x, double y, double w, double h,
     if (w < 0 || h < 0) return fail("Rectangle dimensions must be nonnegative");
     CGContextSetRGBFillColor(host->canvas, r, g, b, a);
     CGContextFillRect(host->canvas, drawing_rect(host, x, y, w, h));
+    return 1;
+}
+
+int zp_draw_sidebar_icon(void *handle, const char *name, const uint8_t *svg, int len,
+                         double x, double y, double r, double g, double b, double a) {
+    ZPHost *host = host_for(handle);
+    if (!host) return 0;
+    @autoreleasepool {
+        if (!host.sidebarIcons) host.sidebarIcons = [NSMutableDictionary new];
+        NSString *key = [NSString stringWithUTF8String:name];
+        NSImage *icon = host.sidebarIcons[key];
+        if (!icon) {
+            icon = [[NSImage alloc] initWithData:[NSData dataWithBytes:svg length:(NSUInteger)len]];
+            if (!icon) return fail("Cannot decode a built-in sidebar icon");
+            host.sidebarIcons[key] = icon;
+        }
+
+        CGContextRef canvas = host->canvas;
+        CGRect rect = drawing_rect(host, x, y, 16, 16);
+        CGContextSaveGState(canvas);
+        CGContextBeginTransparencyLayerWithRect(canvas, rect, NULL);
+        [NSGraphicsContext saveGraphicsState];
+        [NSGraphicsContext setCurrentContext:[NSGraphicsContext graphicsContextWithCGContext:canvas flipped:NO]];
+        [icon drawInRect:rect fromRect:NSZeroRect operation:NSCompositingOperationSourceOver fraction:1];
+        [NSGraphicsContext restoreGraphicsState];
+        CGContextSetBlendMode(canvas, kCGBlendModeSourceIn);
+        CGContextSetRGBFillColor(canvas, r, g, b, a);
+        CGContextFillRect(canvas, rect);
+        CGContextEndTransparencyLayer(canvas);
+        CGContextRestoreGState(canvas);
+    }
     return 1;
 }
 

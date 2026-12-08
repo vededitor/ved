@@ -47,3 +47,18 @@ fn test_association_last_write_wins() {
 	assert result['ext'] == 'last'
 	assert rows[0].key == 'first'
 }
+
+fn test_default_icon_path_uses_the_most_specific_name() {
+	fixtures := {
+		'main.v': 'v.svg'
+		'notes.txt': 'book.svg'
+		'.gitignore': 'git.svg'
+		'.prettier.config.js': 'prettier.svg'
+		'project.docker-compose.yml': 'docker.svg'
+		'Dockerfile.prod': 'docker.svg'
+		'résumé.unknown': 'file.svg'
+	}
+	for name, icon in fixtures {
+		assert default_file_icon_path(&name) == 'icons/file_icons/${icon}'
+	}
+}

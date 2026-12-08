@@ -649,6 +649,9 @@ Open a local folder from the command line or with **Open File or Folder**.
 Click a folder to expand or collapse it. Click a file to open it or switch to
 its existing tab. With the sidebar focused, use the arrow keys to navigate,
 Enter to open, and Escape to return to the editor.
+On macOS, the sidebar uses the built-in Zed file and folder icons. Folder
+icons show whether the folder is open, and each nesting level adds 20 points
+of indentation.
 Drag the divider between the sidebar and editor to change the sidebar's width.
 The window remembers the chosen width when you hide and reopen the sidebar.
 

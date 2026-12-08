@@ -393,20 +393,27 @@ fn (mut editor Editor) draw_project() ! {
 		editor.window.draw_ui_text(&empty, left + 12, tab_bar_height + 8, 13, editor.theme.muted)!
 	}
 	last := imin(editor.project.tree.entries.len, editor.project.scroll + editor.project_rows())
+	indent := $if macos { 20 } $else { 14 }
+	label_offset := $if macos { 22 } $else { 16 }
 	for index in editor.project.scroll .. last {
 		y := tab_bar_height + (index - editor.project.scroll) * project_row_height
-		x := left + 12 + f64(editor.project.tree.entries[index].depth) * 14
+		entry := &editor.project.tree.entries[index]
+		x := left + 12 + f64(entry.depth * indent)
 		selected := index == editor.project.selected
 		if selected && editor.project.focused {
 			editor.window.fill_rect(editorplatform.Rect{ x: rows_left, y: y, width: width - 1, height: project_row_height }, editor.theme.selection)!
 		}
-		if editor.project.tree.entries[index].folder {
-			mark := if editor.project.tree.entries[index].expanded { '▾' } else { '▸' }
-			editor.window.draw_ui_text(&mark, x, y + 3, 13, editor.theme.muted)!
+		$if macos {
+			editor.window.draw_project_icon(&entry.name, entry.folder, entry.expanded, x,
+				y + (project_row_height - 16) / 2, editor.theme.muted)!
+		} $else {
+			if entry.folder {
+				mark := if entry.expanded { '▾' } else { '▸' }
+				editor.window.draw_ui_text(&mark, x, y + 3, 13, editor.theme.muted)!
+			}
 		}
-		name := editor.project.tree.entries[index].name.clone()
-		open := editor.project.tree.entries[index].path == editor.tabs[editor.active_tab].document.path
-		editor.window.draw_ui_text(&name, x + 16, y + 3, 13, if open { editor.theme.accent } else { editor.theme.foreground })!
+		open := entry.path == editor.tabs[editor.active_tab].document.path
+		editor.window.draw_ui_text(&entry.name, x + label_offset, y + 3, 13, if open { editor.theme.accent } else { editor.theme.foreground })!
 	}
 	editor.window.pop_clip()!
 }

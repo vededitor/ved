@@ -294,6 +294,43 @@ fn check_live_save_panel(directory &string) ! {
 	println('editor integration: the macOS Save panel handles first save, Save As, Save All, and saving on close')
 }
 
+fn check_project_icon_rendering() ! {
+	mut window := platform.headless(48, 48)!
+	defer { window.drop() }
+	light := platform.Color{ r: 1, g: 1, b: 1 }
+	dark := platform.Color{ r: 0.1, g: 0.1, b: 0.1 }
+	file := 'main.v'
+	document := 'README.md'
+	folder := 'src'
+	window.begin_frame(light)!
+	window.draw_project_icon(&file, false, false, 6, 6, dark)!
+	ink := window.ink_pixels()!
+	assert ink > 0 && ink < 16 * 16
+	source_icon := window.pixel_checksum()!
+
+	window.begin_frame(light)!
+	window.draw_project_icon(&document, false, false, 6, 6, dark)!
+	assert window.ink_pixels()! > 0 && window.pixel_checksum()! != source_icon
+	window.begin_frame(light)!
+	window.draw_project_icon(&folder, true, false, 6, 6, dark)!
+	assert window.ink_pixels()! > 0
+	closed_icon := window.pixel_checksum()!
+	window.begin_frame(light)!
+	window.draw_project_icon(&folder, true, true, 6, 6, dark)!
+	assert window.ink_pixels()! > 0 && window.pixel_checksum()! != closed_icon
+
+	window.begin_frame(light)!
+	window.draw_project_icon(&file, false, false, 6, 6, light)!
+	assert window.ink_pixels()! == 0
+	window.push_clip(platform.Rect{ x: 24, y: 24, width: 16, height: 16 })!
+	window.draw_project_icon(&file, false, false, 6, 6, dark)!
+	window.pop_clip()!
+	assert window.ink_pixels()! == 0
+	window.draw_project_icon(&file, false, false, 6, 6, dark)!
+	assert window.pixel_checksum()! == source_icon
+	println('editor integration: macOS project file and folder icons render, tint, and clip correctly')
+}
+
 fn check_live_file_confirmations(directory &string) ! {
 	project := os.join_path(*directory, 'confirmation project')
 	os.mkdir_all(project)!
