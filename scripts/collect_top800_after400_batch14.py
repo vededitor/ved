@@ -126,6 +126,8 @@ def main():
                              execution_model=gate['execution_model']))
 
     example = ROOT / 'examples/top800_after400_batch14/main.v'
+    example_imports = set(re.findall(r'^import ([a-zA-Z_][\w.]*)', example.read_text(), re.M))
+    assert set(names) <= example_imports, ('combined example omits selected modules', set(names) - example_imports)
     inputs[str(example.relative_to(ROOT))] = digest(example)
     inputs[str(Path(__file__).resolve().relative_to(ROOT))] = digest(__file__)
     source_audit = audit(args.source_root.resolve(), set())
