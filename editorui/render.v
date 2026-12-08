@@ -32,11 +32,7 @@ pub fn (mut editor Editor) frame() ! {
 	}
 	scroll_x := if target := preview { target.scroll_x } else { editor.tabs[active].scroll_x }
 	lines := if target := preview {
-		mut top := editor.offset_display_line(target.line, -editor.visible_rows() / 2)!
-		if !editor.tabs[active].soft_wrap {
-			last_top := editor.last_page_top()!
-			if last_top.precedes(top) { top = last_top }
-		}
+		top := editor.navigation_top(target.line)!
 		editor.display_lines_from(top)!
 	} else {
 		editor.visible_display_lines()!

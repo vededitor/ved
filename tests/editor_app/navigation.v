@@ -358,6 +358,7 @@ fn check_go_to_line_preview() ! {
 	check_go_to_line_horizontal_preview()!
 	check_go_to_line_range_preview()!
 	check_go_to_line_clamped_preview()!
+	check_go_to_line_wrapped_last_page()!
 }
 
 fn check_go_to_line_horizontal_preview() ! {
@@ -429,6 +430,38 @@ fn check_go_to_line_clamped_preview() ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 2, column: 3 }
 	println('editor integration: Go to Line shows the clamped destination for absolute addresses')
+}
+
+fn check_go_to_line_wrapped_last_page() ! {
+	width := 480
+	height := 320
+	prefix := 'first\nsecond\n'
+	last := 'abcdef '.repeat(160)
+	mut editor := editorui.new_editor(editorapp.new_document(prefix + last)!, platform.headless(width, height)!, width, height)!
+	send(mut editor, `z`, platform.mod_control | platform.mod_alt, '')
+	send(mut editor, platform.key_end, platform.mod_shift, '')
+	editor.frame()!
+	before := editor.window.pixel_checksum()!
+	starts := editor.window.wrap_starts(&last, editorui.default_editor_font_size, width - 74)!
+	rows := int((f64(height) - 82) / editor.row_height())
+	assert starts.len > rows
+	last_page := starts.len - rows
+	center_column := starts[last_page + rows / 2] + 1
+	centered_preview := line_preview_checksum(mut editor, '3:${center_column}', true)!
+	assert line_preview_checksum(mut editor, '3:4294967295', true)! == centered_preview
+	assert editor.document().selected_text() == 'first'
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == before
+
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '3:4294967295')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().cursor == editor.document().len()
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 65, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 65, y: 54 })!
+	assert editor.document().cursor == prefix.len + starts[last_page]
+	println('editor integration: Go to Line previews and jumps to the last full wrapped page')
 }
 
 fn check_status_line_navigation() ! {

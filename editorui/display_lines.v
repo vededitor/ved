@@ -119,6 +119,12 @@ fn (mut editor Editor) last_page_top() !DisplayLine {
 	return editor.offset_display_line(last, 1 - editor.visible_rows())
 }
 
+fn (mut editor Editor) navigation_top(target DisplayLine) !DisplayLine {
+	top := editor.offset_display_line(target, -(editor.visible_rows() / 2))!
+	last_top := editor.last_page_top()!
+	return if last_top.precedes(top) { last_top } else { top }
+}
+
 fn (mut editor Editor) scroll_display(rows int) !bool {
 	if rows == 0 { return false }
 	top := editor.first_display_line()!

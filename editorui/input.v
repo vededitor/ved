@@ -232,17 +232,19 @@ fn (mut editor Editor) reveal_selection(anchor int, cursor int) {
 	editor.mouse_selection = MouseSelection{}
 	editor.focus_document()
 	active := editor.active_tab
-	count := editor.tabs[active].document.line_count()
-	row := editor.tabs[active].document.position(cursor).row
 	editor.tabs[active].document.select_range(anchor, cursor)
 	editor.tabs[active].preferred_x = -1
 	editor.tabs[active].caret_at_wrap_end = false
-	if editor.tabs[active].soft_wrap {
-		editor.scroll_caret_to_viewport_row(editor.visible_rows() / 2) or { editor.report(err.msg()) }
-	} else {
-		editor.tabs[active].scroll_row = imax(0, imin(row - editor.visible_rows() / 2, count - editor.visible_rows()))
-	}
 	editor.changed()
+	target := editor.caret_display_line() or {
+		editor.report(err.msg())
+		return
+	}
+	top := editor.navigation_top(target) or {
+		editor.report(err.msg())
+		return
+	}
+	editor.set_display_top(top)
 }
 
 fn clamped_location_index(one_based u32, last int) int {

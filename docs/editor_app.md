@@ -389,8 +389,9 @@ reach beyond the document. Lines and Unicode scalar columns start at 1. The
 editor previews the destination as you type and shows the line and column it
 will use when an address exceeds the document. It highlights every visible row
 in a range and pans horizontally when the requested column is outside the view.
-Press Enter to jump. Press Escape or click outside the dialog to restore the
-original view. Use
+Near the end of the file, the preview and jump keep the last page filled
+where possible, including with soft wrap. Press Enter to jump. Press Escape
+or click outside the dialog to restore the original view. Use
 **Go Back** to return to the earlier caret position after a jump.
 
 **Go to Symbol in File** searches the current V or Rust buffer, including
@@ -1006,6 +1007,11 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+Go to Line previews and jumps stop at the last full page with soft wrap.
+Editor integration, live AppKit and Linux arm64 X11, ownership, and
+ASan/UBSan checks passed with upstream **V 0.5.3 d8b6374** at source revision
+`d8b63741ce84b242442250581e1a5cd0e6b4deac`.
 
 Go to Line displays the actual destination for oversized line and Unicode
 column addresses. The regression passed on macOS and Linux arm64, alongside
