@@ -88,13 +88,17 @@ fn check_activate(value bool) ! {
 	assert value
 }
 
-fn fail_window(_ WindowOptions, _ Div) ! { return error('window failed') }
+fn fail_window(_ WindowOptions, root Div) ! {
+	drop_owned(root)
+	return error('window failed')
+}
 
 fn must_not_activate(_ bool) ! {
 	assert false
 }
 
-fn must_not_window(_ WindowOptions, _ Div) ! {
+fn must_not_window(_ WindowOptions, root Div) ! {
+	drop_owned(root)
 	assert false
 }
 

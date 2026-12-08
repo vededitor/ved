@@ -25,7 +25,10 @@ fn missing_application() ! { return error('missing gpui_platform application ada
 
 fn missing_fonts() bool { return false }
 
-fn missing_window(_ WindowOptions, _ Div) ! { return error('missing GPUI open_window adapter') }
+fn missing_window(_ WindowOptions, root Div) ! {
+	drop_owned(root)
+	return error('missing GPUI open_window adapter')
+}
 
 fn missing_activate(_ bool) ! { return error('missing GPUI activate adapter') }
 
