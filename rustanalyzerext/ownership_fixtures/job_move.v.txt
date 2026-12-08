@@ -1,0 +1,9 @@
+module main
+import rustanalyzerext
+fn release(_ u64) {}
+fn main() {
+	job := rustanalyzerext.Job{project: rustanalyzerext.handle(1, release)}
+	mut host := rustanalyzerext.MissingHost{}
+	rustanalyzerext.run_detached(job, mut host)
+	rustanalyzerext.run_detached(job, mut host) // expected: use of moved value
+}

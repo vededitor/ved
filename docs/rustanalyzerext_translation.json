@@ -1,0 +1,126 @@
+{
+  "module": "rustanalyzerext",
+  "rank": 811,
+  "source_path": "crates/editor/src/rust_analyzer_ext.rs",
+  "source_blob": "ec714a96f2654f9f28656a06c3de05c538cea4bf",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      419
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "is_rust_language",
+      "rust_owner": "free",
+      "source_line": 25,
+      "file": "rustanalyzerext/actions.v",
+      "symbols": [
+        "is_rust_language"
+      ]
+    },
+    {
+      "rust": "apply_related_actions",
+      "rust_owner": "free",
+      "source_line": 29,
+      "file": "rustanalyzerext/actions.v",
+      "symbols": [
+        "apply_related_actions"
+      ]
+    },
+    {
+      "rust": "go_to_parent_module",
+      "rust_owner": "free",
+      "source_line": 56,
+      "file": "rustanalyzerext/actions.v",
+      "symbols": [
+        "go_to_parent_module"
+      ],
+      "additional_targets": [
+        {
+          "file": "rustanalyzerext/jobs.v",
+          "symbols": [
+            "run_parent",
+            "run_job"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "expand_macro_recursively",
+      "rust_owner": "free",
+      "source_line": 145,
+      "file": "rustanalyzerext/actions.v",
+      "symbols": [
+        "expand_macro_recursively"
+      ],
+      "additional_targets": [
+        {
+          "file": "rustanalyzerext/jobs.v",
+          "symbols": [
+            "run_macro",
+            "run_job"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "open_docs",
+      "rust_owner": "free",
+      "source_line": 239,
+      "file": "rustanalyzerext/actions.v",
+      "symbols": [
+        "open_docs"
+      ],
+      "additional_targets": [
+        {
+          "file": "rustanalyzerext/jobs.v",
+          "symbols": [
+            "run_docs",
+            "run_job"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "cancel_flycheck_action",
+      "rust_owner": "free",
+      "source_line": 328,
+      "file": "rustanalyzerext/actions.v",
+      "symbols": [
+        "cancel_flycheck_action"
+      ]
+    },
+    {
+      "rust": "run_flycheck_action",
+      "rust_owner": "free",
+      "source_line": 359,
+      "file": "rustanalyzerext/actions.v",
+      "symbols": [
+        "run_flycheck_action"
+      ]
+    },
+    {
+      "rust": "clear_flycheck_action",
+      "rust_owner": "free",
+      "source_line": 390,
+      "file": "rustanalyzerext/actions.v",
+      "symbols": [
+        "clear_flycheck_action"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 304,
+      "text": "// Check if the local document exists, otherwise fallback to the online document."
+    }
+  ],
+  "integration_notes": [
+    "GPUI actions return whether an owned job was queued; native executor calls consuming run_job/run_detached once.",
+    "Native project, LSP store, captured RPC client, buffer, language, navigation and complete LocationLink values are Arc-retained.",
+    "Weak generation targets and one atomic workspace update preserve cancellation and mutation order; flycheck uses one multibuffer snapshot."
+  ]
+}

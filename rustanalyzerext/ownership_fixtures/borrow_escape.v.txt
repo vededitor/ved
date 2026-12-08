@@ -1,0 +1,8 @@
+module main
+import rustanalyzerext
+fn release(_ u64) {}
+fn escape() &rustanalyzerext.Native {
+	owner := rustanalyzerext.handle(1, release)
+	return owner.borrow() // expected: cannot return a reference to local storage
+}
+fn main() { _ = escape() }
