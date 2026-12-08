@@ -1,0 +1,8 @@
+module main
+import remotetransport
+fn consume(value remotetransport.Command) { assert value.program.len > 0 }
+fn main() {
+ value := remotetransport.Command{program: 'cargo'}
+ consume(value)
+ println(value.program) // expected: use of moved value
+}

@@ -1,0 +1,243 @@
+{
+  "status": "completed",
+  "module": "remotetransport",
+  "rank": 501,
+  "source_path": "crates/remote/src/transport.rs",
+  "source_blob": "8c2d313c382e0fcb1b4ff3a1d51b7cc62350ff25",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      553
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "parse_platform",
+      "rust_owner": "free",
+      "source_line": 23,
+      "file": "remotetransport/transport.v",
+      "symbols": [
+        "parse_platform"
+      ]
+    },
+    {
+      "rust": "os_version_command",
+      "rust_owner": "free",
+      "source_line": 58,
+      "file": "remotetransport/transport.v",
+      "symbols": [
+        "os_version_command"
+      ]
+    },
+    {
+      "rust": "parse_os_version",
+      "rust_owner": "free",
+      "source_line": 72,
+      "file": "remotetransport/transport.v",
+      "symbols": [
+        "parse_os_version"
+      ]
+    },
+    {
+      "rust": "parse_windows_version",
+      "rust_owner": "free",
+      "source_line": 98,
+      "file": "remotetransport/transport.v",
+      "symbols": [
+        "parse_windows_version"
+      ]
+    },
+    {
+      "rust": "parse_shell",
+      "rust_owner": "free",
+      "source_line": 115,
+      "file": "remotetransport/transport.v",
+      "symbols": [
+        "parse_shell"
+      ]
+    },
+    {
+      "rust": "parse_home_dir",
+      "rust_owner": "free",
+      "source_line": 134,
+      "file": "remotetransport/transport.v",
+      "symbols": [
+        "parse_home_dir"
+      ]
+    },
+    {
+      "rust": "handle_rpc_messages_over_child_process_stdio",
+      "rust_owner": "free",
+      "source_line": 148,
+      "file": "remotetransport/transport.v",
+      "symbols": [
+        "handle_rpc_messages_over_child_process_stdio",
+        "run_stdio_task"
+      ]
+    },
+    {
+      "rust": "build_remote_server_from_source",
+      "rust_owner": "free",
+      "source_line": 262,
+      "file": "remotetransport/transport.v",
+      "symbols": [
+        "build_remote_server_from_source"
+      ]
+    },
+    {
+      "rust": "run_cmd",
+      "rust_owner": "free",
+      "source_line": 297,
+      "file": "remotetransport/transport.v",
+      "symbols": [
+        "run_cmd"
+      ]
+    },
+    {
+      "rust": "ensure_rustup_target",
+      "rust_owner": "free",
+      "source_line": 312,
+      "file": "remotetransport/transport.v",
+      "symbols": [
+        "ensure_rustup_target"
+      ]
+    },
+    {
+      "rust": "build_command",
+      "rust_owner": "free",
+      "source_line": 342,
+      "file": "remotetransport/transport.v",
+      "symbols": [
+        "RemoteServerBuildMode.build_command"
+      ]
+    },
+    {
+      "rust": "which",
+      "rust_owner": "free",
+      "source_line": 536,
+      "file": "remotetransport/transport.v",
+      "symbols": [
+        "which"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 23,
+      "text": "/// Parses the output of `uname -sm` to determine the remote platform."
+    },
+    {
+      "source_line": 24,
+      "text": "/// Takes the last line to skip possible shell initialization output."
+    },
+    {
+      "source_line": 40,
+      "text": "// exclude armv5,6,7 as they are 32-bit."
+    },
+    {
+      "source_line": 58,
+      "text": "/// The command (program + args) used to read a remote host's OS version, given"
+    },
+    {
+      "source_line": 59,
+      "text": "/// its detected OS."
+    },
+    {
+      "source_line": 60,
+      "text": "///"
+    },
+    {
+      "source_line": 61,
+      "text": "/// The output is parsed by [`parse_os_version`]."
+    },
+    {
+      "source_line": 64,
+      "text": "// Matches the `/etc/os-release` parsing in `client::telemetry::os_version`."
+    },
+    {
+      "source_line": 67,
+      "text": "// Prints e.g. \"Microsoft Windows [Version 10.0.19045.5011]\"."
+    },
+    {
+      "source_line": 72,
+      "text": "/// Parses the output of [`os_version_command`] into a human-readable version"
+    },
+    {
+      "source_line": 73,
+      "text": "/// string, matching the conventions used by `client::telemetry::os_version`."
+    },
+    {
+      "source_line": 74,
+      "text": "///"
+    },
+    {
+      "source_line": 75,
+      "text": "/// For Linux this is `\"{ID} {VERSION_ID}\"` (e.g. `\"ubuntu 24.04\"`); for macOS it"
+    },
+    {
+      "source_line": 76,
+      "text": "/// is the product version (e.g. `\"15.6.1\"`); for Windows it is the"
+    },
+    {
+      "source_line": 77,
+      "text": "/// `major.minor.build` version (e.g. `\"10.0.19045\"`). Returns `None` if nothing"
+    },
+    {
+      "source_line": 78,
+      "text": "/// usable could be parsed."
+    },
+    {
+      "source_line": 87,
+      "text": "// `sw_vers -productVersion` prints a single version line."
+    },
+    {
+      "source_line": 98,
+      "text": "/// Extracts a `major.minor.build` version from the output of `cmd.exe /c ver`,"
+    },
+    {
+      "source_line": 99,
+      "text": "/// e.g. `\"Microsoft Windows [Version 10.0.19045.5011]\"` -> `\"10.0.19045\"`."
+    },
+    {
+      "source_line": 100,
+      "text": "///"
+    },
+    {
+      "source_line": 101,
+      "text": "/// Scans for the first dotted run of integers (rather than relying on the"
+    },
+    {
+      "source_line": 102,
+      "text": "/// surrounding, potentially localized, text) and drops the trailing revision so"
+    },
+    {
+      "source_line": 103,
+      "text": "/// the format matches `client::telemetry::os_version` on Windows."
+    },
+    {
+      "source_line": 115,
+      "text": "/// Parses the output of `echo $SHELL` to determine the remote shell."
+    },
+    {
+      "source_line": 116,
+      "text": "/// Takes the last line to skip possible shell initialization output."
+    },
+    {
+      "source_line": 283,
+      "text": "// By default, we make building remote server from source opt-out and we do not force artifact compression"
+    },
+    {
+      "source_line": 284,
+      "text": "// for quicker builds."
+    },
+    {
+      "source_line": 505,
+      "text": "// SSH clients expect the underscore name inside the archive."
+    }
+  ],
+  "ownership_notes": [
+    "Owned input values move at API boundaries. Read-only data is borrowed or explicitly copied; shared native/service/task handles use sync.arc rather than copied raw owning pointers.",
+    "The module adapter guide lists typed placeholders for missing sibling and native operations. Behavioral tests and imported positive/negative ownership controls validate these boundaries."
+  ]
+}

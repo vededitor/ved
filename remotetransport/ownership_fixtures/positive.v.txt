@@ -1,0 +1,8 @@
+module main
+import remotetransport
+fn main() {
+ value := remotetransport.Command{program: 'cargo', args: ['build']}
+ duplicate := value.clone()
+ assert value.program == duplicate.program
+ assert value.args == duplicate.args
+}

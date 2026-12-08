@@ -1,0 +1,139 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 de05a77 (direct ownership driver)",
+    "launcher_version": null,
+    "revision": "de05a774137c75386d2bac3ea7ada2a53b23bea6",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "de05a77",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "c396c7da60208de881d8f8acee6d4e6d48fb758dfb0f2c43a98a95c081793cbe",
+    "ownership_executable_sha256": "c396c7da60208de881d8f8acee6d4e6d48fb758dfb0f2c43a98a95c081793cbe"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch13.py": "20778f29e768ec7c6b95856de9badb74b6acb09980e95fc1c3e68812df1b6956",
+    "scripts/audit_top800_after400_batch13.py": "a3dc39c6f34b48bf427cd091af177834d2794e3fd2041c09275002e5fd1b7234",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/remotetransport_translation.json": "eb6aa8a138ee652e7319ae924176f24689a4b81c6281c242f86b1e98704e39bf"
+  },
+  "source_audit": {
+    "rank": 501,
+    "module": "remotetransport",
+    "source_path": "crates/remote/src/transport.rs",
+    "source_blob": "8c2d313c382e0fcb1b4ff3a1d51b7cc62350ff25",
+    "production_functions": 12,
+    "production_comment_tokens": 28,
+    "passed": true
+  },
+  "module": {
+    "rank": 501,
+    "module": "remotetransport",
+    "source_path": "crates/remote/src/transport.rs",
+    "source_blob": "8c2d313c382e0fcb1b4ff3a1d51b7cc62350ff25",
+    "production_functions": 12,
+    "production_comment_tokens": 28,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "remotetransport/behavior_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "remotetransport/ownership_fixtures/move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch13/remotetransport/remotetransport_move.v:7:10: error: use of moved value: `value`; move occurs because `value` has type `remotetransport.Command`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "utilcore": {
+        "utilcore/assets.v": "6c06f9648ad33e8190f01574426d1f04b5c3c67d532f74a58b17bda16f9b02d9",
+        "utilcore/assets_test.v": "32e8320e989ec26e38556b59f32f0fb09222997f0df7a0f6785c31dc30cafa01",
+        "utilcore/behavior_test.v": "fdb338b57dd67fc32f2620079a4291c3156712c0a1e1b2ffaf536776c244c70e",
+        "utilcore/cells.v": "139ad4907a53dbddf407fc666ee55ff983e232bfea5f7b17d5098d787229840a",
+        "utilcore/collections.v": "4ad7c5ebbdfd84760ff90e7eeb805eac49b3933584fb209c25515b7a1a63ea73",
+        "utilcore/json.v": "fce5e8021fe4198c434ade32e01bab40a7211dfb7915423f85c805b72200c7a3",
+        "utilcore/ownership_fixtures/text_escape.v.txt": "ef6a4f170d97e11395578a9e09762d04f301f95dafa2a5202f00c3b005fa5ff7",
+        "utilcore/ownership_fixtures/text_move.v.txt": "39f17cd147fb4401e76d5c0b3d44617cf23efb049b31d16c01b697f81cc3e4b2",
+        "utilcore/ownership_fixtures/text_positive.v.txt": "e960f3664be700109aeb7546da6f11e4d3a55a679987bee26d200ed6a9d0e3e9",
+        "utilcore/platform.v": "5d426903e71e38f19f6036ba4a0f6cbb4e5fd57299b4ff8452d8701efff52c39",
+        "utilcore/platform_test.v": "e69fcef3e81aa0be1fb35ec18b4b627ddbcfe5aedadfdbd176d555500e63586d",
+        "utilcore/source_comments.v": "ef3f556756b3fd924cf0d04e25ba2f9791775d8cd355131ceae7d5a8546163e6",
+        "utilcore/text.v": "46e479e67e9baa03c65e596a0a2fd4eaf0c0954619709f04ac9ac339d9b9145d",
+        "utilcore/unicode.v": "df19edbd12fbb9c007aa13684216d11363421f5a8f8be4ac2ab37750976a7ac0"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "remotetransport/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "remotetransport/behavior_test.v": "a87c160332be892c4338437de4ad3c61b4c6744d812d6d962dfc0c2e0b5d015b",
+    "remotetransport/lossy_utf8.v": "02beb740c4e3544334049dcf8a16c6e792b8a93b66f2db463451d1b500caa0c2",
+    "remotetransport/ownership_fixtures/move.v.txt": "fd0981a4d903de9649f03594c37a1ec73c644a242091d8d2b35cf0de4a0bc202",
+    "remotetransport/ownership_fixtures/positive.v.txt": "5c8eff454072fc769377ff0791b3fbb98e2dbb669ceb55fd5e677b4d21358dc8",
+    "remotetransport/source_comments.v": "7d1ca79f49e63c14b326cbedd3b7acd641a24dfa673ba91b9254a486a14b5663",
+    "remotetransport/transport.v": "bc29bb0cae6dce32c9cea732c735e4e1fca152b2e0a57df6073a45c073eb6093"
+  }
+}
