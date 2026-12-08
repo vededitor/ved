@@ -1,0 +1,8 @@
+module main
+import wslkernel
+fn consume(spec wslkernel.WslKernelSpecification) {println(spec.name)}
+fn main() {
+	spec:=wslkernel.WslKernelSpecification{name:'python'.to_owned(),distro:'Ubuntu'.to_owned()}
+	consume(spec)
+	println(spec.name) // expected: use of moved value
+}

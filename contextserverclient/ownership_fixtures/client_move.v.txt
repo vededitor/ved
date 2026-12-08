@@ -1,0 +1,10 @@
+import contextserverclient as csp
+import sync.arc
+fn release(_ u64) {}
+fn consume(client csp.Client) string { return client.str() }
+fn main() {
+ mut host:=csp.MissingHost{}
+ client:=csp.new_client(csp.server_id('server'),arc.new('Server'),csp.resource(1,release),none,csp.resource(2,release),mut host) or { panic(err) }
+ _=consume(client)
+ _=consume(client) // expected: use of moved value
+}

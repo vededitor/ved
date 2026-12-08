@@ -1,0 +1,313 @@
+{
+  "module": "wslkernel",
+  "rank": 574,
+  "source_path": "crates/repl/src/kernels/wsl_kernel.rs",
+  "source_blob": "f994551c8c6932dd6e5c901cd46cda90cda020e9",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      598
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "peek_ports",
+      "rust_owner": "free",
+      "source_line": 28,
+      "file": "wslkernel/kernel.v",
+      "symbols": [
+        "peek_ports"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl Debug for WslRunningKernel",
+      "source_line": 54,
+      "file": "wslkernel/kernel.v",
+      "symbols": [
+        "WslRunningKernel.str"
+      ]
+    },
+    {
+      "rust": "quote_posix_shell_arguments",
+      "rust_owner": "free",
+      "source_line": 61,
+      "file": "wslkernel/shell.v",
+      "symbols": [
+        "quote_posix_shell_arguments"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl WslRunningKernel",
+      "source_line": 71,
+      "file": "wslkernel/kernel.v",
+      "symbols": [
+        "new_kernel",
+        "StartTask.run"
+      ]
+    },
+    {
+      "rust": "request_tx",
+      "rust_owner": "impl RunningKernel for WslRunningKernel",
+      "source_line": 421,
+      "file": "wslkernel/kernel.v",
+      "symbols": [
+        "WslRunningKernel.request_tx"
+      ]
+    },
+    {
+      "rust": "stdin_tx",
+      "rust_owner": "impl RunningKernel for WslRunningKernel",
+      "source_line": 425,
+      "file": "wslkernel/kernel.v",
+      "symbols": [
+        "WslRunningKernel.stdin_tx"
+      ]
+    },
+    {
+      "rust": "working_directory",
+      "rust_owner": "impl RunningKernel for WslRunningKernel",
+      "source_line": 429,
+      "file": "wslkernel/kernel.v",
+      "symbols": [
+        "WslRunningKernel.working_directory"
+      ]
+    },
+    {
+      "rust": "execution_state",
+      "rust_owner": "impl RunningKernel for WslRunningKernel",
+      "source_line": 433,
+      "file": "wslkernel/kernel.v",
+      "symbols": [
+        "WslRunningKernel.execution_state"
+      ]
+    },
+    {
+      "rust": "set_execution_state",
+      "rust_owner": "impl RunningKernel for WslRunningKernel",
+      "source_line": 437,
+      "file": "wslkernel/kernel.v",
+      "symbols": [
+        "WslRunningKernel.set_execution_state"
+      ]
+    },
+    {
+      "rust": "kernel_info",
+      "rust_owner": "impl RunningKernel for WslRunningKernel",
+      "source_line": 441,
+      "file": "wslkernel/kernel.v",
+      "symbols": [
+        "WslRunningKernel.kernel_info"
+      ]
+    },
+    {
+      "rust": "set_kernel_info",
+      "rust_owner": "impl RunningKernel for WslRunningKernel",
+      "source_line": 445,
+      "file": "wslkernel/kernel.v",
+      "symbols": [
+        "WslRunningKernel.set_kernel_info"
+      ]
+    },
+    {
+      "rust": "force_shutdown",
+      "rust_owner": "impl RunningKernel for WslRunningKernel",
+      "source_line": 449,
+      "file": "wslkernel/kernel.v",
+      "symbols": [
+        "WslRunningKernel.force_shutdown"
+      ]
+    },
+    {
+      "rust": "kill",
+      "rust_owner": "impl RunningKernel for WslRunningKernel",
+      "source_line": 456,
+      "file": "wslkernel/kernel.v",
+      "symbols": [
+        "WslRunningKernel.kill"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for WslRunningKernel",
+      "source_line": 464,
+      "file": "wslkernel/kernel.v",
+      "symbols": [
+        "WslRunningKernel.drop"
+      ]
+    },
+    {
+      "rust": "wsl_kernel_specifications",
+      "rust_owner": "free",
+      "source_line": 491,
+      "file": "wslkernel/discovery.v",
+      "symbols": [
+        "wsl_kernel_specifications",
+        "DiscoveryTask.run",
+        "parse_kernel_specs"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 28,
+      "text": "// Find a set of open ports. This creates a listener with port set to 0. The listener will be closed at the end when it goes out of scope."
+    },
+    {
+      "source_line": 29,
+      "text": "// There's a race condition between closing the ports and usage by a kernel, but it's inherent to the Jupyter protocol."
+    },
+    {
+      "source_line": 81,
+      "text": "// For WSL2, we need to get the WSL VM's IP address to connect to it"
+    },
+    {
+      "source_line": 82,
+      "text": "// because WSL2 runs in a lightweight VM with its own network namespace."
+    },
+    {
+      "source_line": 83,
+      "text": "// The kernel will bind to 127.0.0.1 inside WSL, and we connect to localhost."
+    },
+    {
+      "source_line": 84,
+      "text": "// WSL2 localhost forwarding handles the rest."
+    },
+    {
+      "source_line": 87,
+      "text": "// Use 127.0.0.1 and rely on WSL 2 localhost forwarding."
+    },
+    {
+      "source_line": 88,
+      "text": "// This avoids issues where the VM IP is unreachable or binding fails on Windows."
+    },
+    {
+      "source_line": 114,
+      "text": "// Convert connection_path to WSL path"
+    },
+    {
+      "source_line": 115,
+      "text": "// yeah we can't assume this is available on WSL."
+    },
+    {
+      "source_line": 116,
+      "text": "// running `wsl -d <distro> wslpath -u <windows_path>`"
+    },
+    {
+      "source_line": 119,
+      "text": "// On Windows, passing paths with backslashes to wsl.exe can sometimes cause"
+    },
+    {
+      "source_line": 120,
+      "text": "// escaping issues or be misinterpreted. Converting to forward slashes is safer"
+    },
+    {
+      "source_line": 121,
+      "text": "// and often accepted by wslpath."
+    },
+    {
+      "source_line": 137,
+      "text": "// Construct the kernel command"
+    },
+    {
+      "source_line": 138,
+      "text": "// The kernel spec argv might have absolute paths valid INSIDE WSL."
+    },
+    {
+      "source_line": 139,
+      "text": "// We need to run inside WSL."
+    },
+    {
+      "source_line": 140,
+      "text": "// `wsl -d <distro> --exec <argv0> <argv1> ...`"
+    },
+    {
+      "source_line": 141,
+      "text": "// But we need to replace {connection_file} with wsl_connection_path."
+    },
+    {
+      "source_line": 152,
+      "text": "// If path starts with /, assume it is already a WSL path (e.g. /home/user)"
+    },
+    {
+      "source_line": 175,
+      "text": "// If we couldn't convert the working directory or it's a temp directory,"
+    },
+    {
+      "source_line": 176,
+      "text": "// and the kernel spec uses a relative path (like .venv/bin/python),"
+    },
+    {
+      "source_line": 177,
+      "text": "// we need to handle this better. For now, let's use the converted path"
+    },
+    {
+      "source_line": 178,
+      "text": "// if available, otherwise we'll rely on WSL's default home directory."
+    },
+    {
+      "source_line": 183,
+      "text": "// Set CWD for the host process to a safe location to avoid \"Directory name is invalid\""
+    },
+    {
+      "source_line": 184,
+      "text": "// if the project root is a path not supported by Windows CWD (e.g. UNC path for some tools)."
+    },
+    {
+      "source_line": 191,
+      "text": "// Build the command to run inside WSL"
+    },
+    {
+      "source_line": 192,
+      "text": "// We use bash -lc to run in a login shell for proper environment setup"
+    },
+    {
+      "source_line": 287,
+      "text": "// Give the kernel a moment to start and bind to ports."
+    },
+    {
+      "source_line": 288,
+      "text": "// WSL kernel startup can be slow, I am not sure if this is because of my testing environment"
+    },
+    {
+      "source_line": 289,
+      "text": "// or inherent to WSL. We can improve this later with better readiness checks."
+    },
+    {
+      "source_line": 509,
+      "text": "// wsl output is often UTF-16LE, but -l -q might be simpler or just ASCII compatible if not using weird charsets."
+    },
+    {
+      "source_line": 510,
+      "text": "// However, on Windows, wsl often outputs UTF-16LE."
+    },
+    {
+      "source_line": 511,
+      "text": "// We can try to detect or use from_utf16 if valid, or just use String::from_utf8_lossy and see."
+    },
+    {
+      "source_line": 512,
+      "text": "// Actually, `smol::process` on Windows might receive bytes that are UTF-16LE if wsl writes that."
+    },
+    {
+      "source_line": 513,
+      "text": "// But typically terminal output for wsl is UTF-16."
+    },
+    {
+      "source_line": 514,
+      "text": "// Let's try to parse as UTF-16LE if it looks like it (BOM or just 00 bytes)."
+    },
+    {
+      "source_line": 518,
+      "text": "// likely UTF-16LE"
+    },
+    {
+      "source_line": 549,
+      "text": "// Use local permissive struct instead of strict KernelSpecsResponse from jupyter-protocol"
+    }
+  ],
+  "adapters": "docs/wslkernel_adapters.md"
+}

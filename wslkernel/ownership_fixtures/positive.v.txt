@@ -1,0 +1,11 @@
+module main
+import wslkernel
+fn consume(spec wslkernel.WslKernelSpecification) string {return spec.name.clone()}
+fn main() {
+	spec:=wslkernel.WslKernelSpecification{name:'python',distro:'Ubuntu',kernelspec:wslkernel.JupyterKernelspec{argv:['python','-f','{connection_file}']}}
+	args:=wslkernel.quote_posix_shell_arguments(&spec.kernelspec.argv) or {panic(err)}
+	assert args=="python -f '{connection_file}'"
+	assert consume(spec.clone())=='python'
+	assert spec.distro=='Ubuntu'
+	println('borrowed WSL arguments and explicitly cloned owned kernelspec passed')
+}

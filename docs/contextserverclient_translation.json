@@ -1,0 +1,364 @@
+{
+  "module": "contextserverclient",
+  "rank": 597,
+  "source_path": "crates/context_server/src/client.rs",
+  "source_blob": "88b2f2857b299a40c093a6888dafa0499395ba49",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      630
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "is_null_value",
+      "rust_owner": "free",
+      "source_line": 79,
+      "file": "contextserverclient/wire.v",
+      "symbols": [
+        "is_null_value"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Debug for StdinPrefix",
+      "source_line": 168,
+      "file": "contextserverclient/types.v",
+      "symbols": [
+        "StdinPrefix.str"
+      ]
+    },
+    {
+      "rust": "stdio",
+      "rust_owner": "impl Client",
+      "source_line": 174,
+      "file": "contextserverclient/client.v",
+      "symbols": [
+        "stdio"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl Client",
+      "source_line": 202,
+      "file": "contextserverclient/client.v",
+      "symbols": [
+        "new_client"
+      ]
+    },
+    {
+      "rust": "handle_input",
+      "rust_owner": "impl Client",
+      "source_line": 274,
+      "file": "contextserverclient/io.v",
+      "symbols": [
+        "InputJob.handle_input"
+      ]
+    },
+    {
+      "rust": "handle_err",
+      "rust_owner": "impl Client",
+      "source_line": 322,
+      "file": "contextserverclient/io.v",
+      "symbols": [
+        "ErrorJob.handle_err"
+      ]
+    },
+    {
+      "rust": "handle_output",
+      "rust_owner": "impl Client",
+      "source_line": 332,
+      "file": "contextserverclient/io.v",
+      "symbols": [
+        "OutputJob.handle_output"
+      ]
+    },
+    {
+      "rust": "wait_for_shutdown",
+      "rust_owner": "impl Client",
+      "source_line": 360,
+      "file": "contextserverclient/client.v",
+      "symbols": [
+        "Client.wait_for_shutdown"
+      ]
+    },
+    {
+      "rust": "request",
+      "rust_owner": "impl Client",
+      "source_line": 382,
+      "file": "contextserverclient/requests.v",
+      "symbols": [
+        "Client.request",
+        "RequestFuture.poll",
+        "RequestPoll.deserialize"
+      ]
+    },
+    {
+      "rust": "request_with",
+      "rust_owner": "impl Client",
+      "source_line": 398,
+      "file": "contextserverclient/requests.v",
+      "symbols": [
+        "Client.request_with",
+        "RequestFuture.poll"
+      ]
+    },
+    {
+      "rust": "notify",
+      "rust_owner": "impl Client",
+      "source_line": 496,
+      "file": "contextserverclient/client.v",
+      "symbols": [
+        "Client.notify"
+      ]
+    },
+    {
+      "rust": "set_protocol_version",
+      "rust_owner": "impl Client",
+      "source_line": 509,
+      "file": "contextserverclient/client.v",
+      "symbols": [
+        "Client.set_protocol_version"
+      ]
+    },
+    {
+      "rust": "on_notification",
+      "rust_owner": "impl Client",
+      "source_line": 517,
+      "file": "contextserverclient/subscriptions.v",
+      "symbols": [
+        "Client.on_notification"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Display for RequestCanceled",
+      "source_line": 537,
+      "file": "contextserverclient/types.v",
+      "symbols": [
+        "RequestCanceled.str"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl fmt::Display for ContextServerId",
+      "source_line": 543,
+      "file": "contextserverclient/types.v",
+      "symbols": [
+        "ContextServerId.str"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl fmt::Debug for Client",
+      "source_line": 549,
+      "file": "contextserverclient/client.v",
+      "symbols": [
+        "Client.str"
+      ]
+    },
+    {
+      "rust": "add_handler",
+      "rust_owner": "impl NotificationSubscriptionSet",
+      "source_line": 570,
+      "file": "contextserverclient/subscriptions.v",
+      "symbols": [
+        "NotificationSubscriptionSet.add_handler"
+      ]
+    },
+    {
+      "rust": "notify",
+      "rust_owner": "impl NotificationSubscriptionSet",
+      "source_line": 594,
+      "file": "contextserverclient/subscriptions.v",
+      "symbols": [
+        "NotificationSubscriptionSet.notify"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for NotificationSubscription",
+      "source_line": 622,
+      "file": "contextserverclient/subscriptions.v",
+      "symbols": [
+        "NotificationSubscription.drop"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 32,
+      "text": "// Standard JSON-RPC error codes"
+    },
+    {
+      "source_line": 63,
+      "text": "/// Single-slot side channel for the last transport-level error. When the"
+    },
+    {
+      "source_line": 64,
+      "text": "/// output task encounters a send failure it stashes the error here and"
+    },
+    {
+      "source_line": 65,
+      "text": "/// exits; the next request to observe cancellation `.take()`s it so it"
+    },
+    {
+      "source_line": 66,
+      "text": "/// can fail with the underlying cause (e.g. \"connection refused\") instead"
+    },
+    {
+      "source_line": 67,
+      "text": "/// of a generic \"cancelled\". This is best-effort diagnostics: with"
+    },
+    {
+      "source_line": 68,
+      "text": "/// concurrent requests in flight, a single arbitrary one receives the"
+    },
+    {
+      "source_line": 69,
+      "text": "/// stashed error. Nothing may depend on it for correctness \u2014"
+    },
+    {
+      "source_line": 70,
+      "text": "/// authentication challenges are observed via [`Self::wait_for_shutdown`]"
+    },
+    {
+      "source_line": 71,
+      "text": "/// and [`Transport::auth_challenge`], which do not involve requests."
+    },
+    {
+      "source_line": 174,
+      "text": "/// Creates a new Client instance for a context server."
+    },
+    {
+      "source_line": 175,
+      "text": "///"
+    },
+    {
+      "source_line": 176,
+      "text": "/// This function initializes a new Client by spawning a child process for the context server,"
+    },
+    {
+      "source_line": 177,
+      "text": "/// setting up communication channels, and initializing handlers for input/output operations."
+    },
+    {
+      "source_line": 178,
+      "text": "/// It takes a server ID, binary information, and an async app context as input."
+    },
+    {
+      "source_line": 202,
+      "text": "/// Creates a new Client instance for a context server."
+    },
+    {
+      "source_line": 274,
+      "text": "/// Handles input from the server's stdout."
+    },
+    {
+      "source_line": 275,
+      "text": "///"
+    },
+    {
+      "source_line": 276,
+      "text": "/// This function continuously reads lines from the provided stdout stream,"
+    },
+    {
+      "source_line": 277,
+      "text": "/// parses them as JSON-RPC responses or notifications, and dispatches them"
+    },
+    {
+      "source_line": 278,
+      "text": "/// to the appropriate handlers. It processes both responses (which are matched"
+    },
+    {
+      "source_line": 279,
+      "text": "/// to pending requests) and notifications (which trigger registered handlers)."
+    },
+    {
+      "source_line": 322,
+      "text": "/// Handles the stderr output from the context server."
+    },
+    {
+      "source_line": 323,
+      "text": "/// Continuously reads and logs any error messages from the server."
+    },
+    {
+      "source_line": 332,
+      "text": "/// Handles the output to the context server's stdin."
+    },
+    {
+      "source_line": 333,
+      "text": "/// This function continuously receives messages from the outbound channel,"
+    },
+    {
+      "source_line": 334,
+      "text": "/// writes them to the server's stdin, and manages the lifecycle of response handlers."
+    },
+    {
+      "source_line": 360,
+      "text": "/// A future that resolves once the transport's output loop has terminated"
+    },
+    {
+      "source_line": 361,
+      "text": "/// \u2014 after a send failure, or when this client is dropped \u2014 yielding the"
+    },
+    {
+      "source_line": 362,
+      "text": "/// authentication challenge recorded by the transport if it shut down on a"
+    },
+    {
+      "source_line": 363,
+      "text": "/// `401 Unauthorized` response."
+    },
+    {
+      "source_line": 364,
+      "text": "///"
+    },
+    {
+      "source_line": 365,
+      "text": "/// Unlike `last_transport_error`, this does not require a request to be in"
+    },
+    {
+      "source_line": 366,
+      "text": "/// flight when the transport fails. Returns `None` if the shutdown signal"
+    },
+    {
+      "source_line": 367,
+      "text": "/// was already claimed: there is a single signal per client."
+    },
+    {
+      "source_line": 382,
+      "text": "/// Sends a JSON-RPC request to the context server and waits for a response."
+    },
+    {
+      "source_line": 383,
+      "text": "/// This function handles serialization, deserialization, timeout, and error handling."
+    },
+    {
+      "source_line": 496,
+      "text": "/// Sends a notification to the context server without expecting a response."
+    },
+    {
+      "source_line": 497,
+      "text": "/// This function serializes the notification and sends it through the outbound channel."
+    },
+    {
+      "source_line": 509,
+      "text": "/// Notify the underlying transport of the negotiated MCP protocol version"
+    },
+    {
+      "source_line": 510,
+      "text": "/// so it can stamp subsequent requests (e.g. HTTP's `MCP-Protocol-Version`"
+    },
+    {
+      "source_line": 511,
+      "text": "/// header required from 2025-06-18 onward)."
+    },
+    {
+      "source_line": 563,
+      "text": "// we have very few subscriptions at the moment"
+    }
+  ],
+  "adapters": "docs/contextserverclient_adapters.md"
+}

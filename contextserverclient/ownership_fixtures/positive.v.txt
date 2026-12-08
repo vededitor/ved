@@ -1,0 +1,12 @@
+import contextserverclient as csp
+fn main() {
+ method:='ping'.to_owned()
+ source:='{"message":"hello"}'.to_owned()
+ params:=csp.json_value(&source) or { panic(err) }
+ request:=csp.Request{id:csp.RequestId(1),method:&method,params:&params}
+ encoded:=request.encode()
+ assert encoded.contains('ping')
+ assert method=='ping' && params.text==source
+ first:=csp.server_id('shared'.to_owned());second:=first.clone()
+ assert first.str()==second.str()
+}
