@@ -1,0 +1,8 @@
+module main
+import uicallout
+fn main() {
+	value := uicallout.new_callout().title('message'.to_owned())
+	view := value.render(20)
+	value.render(20) // expected: use of moved value
+	println(view.children.len)
+}
