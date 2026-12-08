@@ -495,10 +495,7 @@ fn (mut editor Editor) ensure_visible() ! {
 		defer { drop_owned(line) }
 		offset := editor.tabs[active].document.cursor - editor.tabs[active].document.line_start(caret.row)
 		x := editor.window.caret_x(&line, editor.font_size, offset)!
-		width := fmax(24, editor.text_view_width() - 16)
-		if x < editor.tabs[active].scroll_x { editor.tabs[active].scroll_x = x }
-		if x > editor.tabs[active].scroll_x + width { editor.tabs[active].scroll_x = x - width }
-		editor.tabs[active].scroll_x = fmax(0, editor.tabs[active].scroll_x)
+		editor.tabs[active].scroll_x = editor.horizontal_offset_to_reveal(x)
 	}
 	editor.follow_cursor = false
 }

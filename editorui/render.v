@@ -26,12 +26,13 @@ pub fn (mut editor Editor) frame() ! {
 	}
 	cursor := editor.tabs[active].document.position(editor.tabs[active].document.cursor)
 	preview := if editor.prompt == .go_to_line {
-		if query := editor.line_query(cursor) { ?DisplayLine(editor.line_preview(query.location)!) } else { none }
+		if query := editor.line_query(cursor) { ?LinePreview(editor.line_preview(query.location)!) } else { none }
 	} else {
-		?DisplayLine(none)
+		?LinePreview(none)
 	}
+	scroll_x := if target := preview { target.scroll_x } else { editor.tabs[active].scroll_x }
 	lines := if target := preview {
-		mut top := editor.offset_display_line(target, -editor.visible_rows() / 2)!
+		mut top := editor.offset_display_line(target.line, -editor.visible_rows() / 2)!
 		if !editor.tabs[active].soft_wrap {
 			last_top := editor.last_page_top()!
 			if last_top.precedes(top) { top = last_top }
@@ -61,7 +62,7 @@ pub fn (mut editor Editor) frame() ! {
 	} else {
 		?editorapp.BracketMatch(none)
 	}
-	preview_row := if target := preview { target.row } else { -1 }
+	preview_row := if target := preview { target.line.row } else { -1 }
 	show_active_line := editor.theme.active_line.a > 0 && selected.start == selected.end
 	if preview_row >= 0 || show_active_line {
 		for index, line in lines {
@@ -91,18 +92,18 @@ pub fn (mut editor Editor) frame() ! {
 		end := start + text.len
 		for found in matches {
 			if found.end > start && found.start < end {
-				editor.draw_range(&text, imax(start, found.start) - start, imin(end, found.end) - start, y, editor.theme.matched, false)!
+				editor.draw_range(&text, imax(start, found.start) - start, imin(end, found.end) - start, y, scroll_x, editor.theme.matched, false)!
 			}
 		}
 		newline := line.end == line.line_end && selected.end > end
 		if selected.end > start && (selected.start < end || (selected.start == end && newline))
 			&& selected.end > selected.start {
-			editor.draw_range(&text, imax(start, selected.start) - start, imin(end, selected.end) - start, y, editor.theme.text_selection, newline)!
+			editor.draw_range(&text, imax(start, selected.start) - start, imin(end, selected.end) - start, y, scroll_x, editor.theme.text_selection, newline)!
 		}
 		if pair := brackets {
 			for offset in [pair.source, pair.target] {
 				if offset >= start && offset < end {
-					editor.draw_range(&text, offset - start, offset - start + 1, y, editor.theme.bracket_highlight, false)!
+					editor.draw_range(&text, offset - start, offset - start + 1, y, scroll_x, editor.theme.bracket_highlight, false)!
 				}
 			}
 		}
@@ -114,7 +115,7 @@ pub fn (mut editor Editor) frame() ! {
 			rgb:   editor.theme.syntax_color(it.kind)
 		})
 		defer { drop_owned(colors) }
-		editor.window.draw_colored_text(&text, viewport.x - editor.tabs[active].scroll_x,
+		editor.window.draw_colored_text(&text, viewport.x - scroll_x,
 			y + editor.text_top_padding, editor.font_size, editor.theme.buffer_foreground, &colors)!
 		caret_height := $if macos { editor.line_height } $else { editor.line_height - 3 }
 		if caret_line := caret {
@@ -134,8 +135,8 @@ pub fn (mut editor Editor) frame() ! {
 	editor.draw_gutter(&lines, cursor.row, viewport)!
 	vertical_scrollbar := editor.document_scrollbar_layout(first)
 	editor.draw_scrollbar(vertical_scrollbar.bar, .vertical)!
-	horizontal_limit := editor.horizontal_scrollbar_limit(&lines)!
-	editor.draw_scrollbar(editor.horizontal_scrollbar_layout(horizontal_limit), .horizontal)!
+	horizontal_limit := editor.horizontal_scrollbar_limit(&lines, scroll_x)!
+	editor.draw_scrollbar(editor.horizontal_scrollbar_layout(horizontal_limit, scroll_x), .horizontal)!
 	editor.draw_status_bar(cursor)!
 	if editor.prompt != .none { editor.draw_prompt()! }
 	editor.window.present()!
@@ -174,7 +175,7 @@ fn (mut editor Editor) draw_gutter(lines &[]DisplayLine, cursor_row int, viewpor
 	editor.window.pop_clip()!
 }
 
-fn (mut editor Editor) draw_range(text &string, start int, end int, y f64, color editorplatform.Color, newline bool) ! {
+fn (mut editor Editor) draw_range(text &string, start int, end int, y f64, scroll_x f64, color editorplatform.Color, newline bool) ! {
 	if end < start { return }
 	a := editor.window.caret_x(text, editor.font_size, start)!
 	b := editor.window.caret_x(text, editor.font_size, end)!
@@ -184,7 +185,7 @@ fn (mut editor Editor) draw_range(text &string, start int, end int, y f64, color
 		b - a
 	}))
 	editor.window.fill_rect(editorplatform.Rect{
-		x:      editor.text_view_left() + fmin(a, b) - editor.tabs[editor.active_tab].scroll_x
+		x:      editor.text_view_left() + fmin(a, b) - scroll_x
 		y:      y
 		width:  width
 		height: editor.line_height

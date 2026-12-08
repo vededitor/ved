@@ -20,12 +20,23 @@ fn (editor &Editor) line_query(cursor editorapp.Position) ?LineQuery {
 	return LineQuery{ location: location }
 }
 
-fn (mut editor Editor) line_preview(location editorapp.FileLocation) !DisplayLine {
-	document := &editor.tabs[editor.active_tab].document
+struct LinePreview implements Copy {
+	line     DisplayLine
+	scroll_x f64
+}
+
+fn (mut editor Editor) line_preview(location editorapp.FileLocation) !LinePreview {
+	active := editor.active_tab
+	document := &editor.tabs[active].document
 	row := clamped_location_index(location.line, document.line_count() - 1)
 	column := clamped_location_index(location.column, document.line_end(row) - document.line_start(row))
 	offset := document.offset_at(row, column) - document.line_start(row)
-	return editor.display_line(row, offset)
+	line := editor.display_line(row, offset)!
+	if editor.tabs[active].soft_wrap { return LinePreview{ line: line } }
+	text := editor.display_text(line)
+	defer { drop_owned(text) }
+	x := editor.window.caret_x(&text, editor.font_size, offset)!
+	return LinePreview{ line: line, scroll_x: editor.horizontal_offset_to_reveal(x) }
 }
 
 fn (editor &Editor) line_prompt_bounds() editorplatform.Rect {

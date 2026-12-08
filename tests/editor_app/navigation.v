@@ -351,6 +351,30 @@ fn check_go_to_line_preview() ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().cursor == 0 && editor.document().revision() == revision
 	println('editor integration: Go to Line preview, relative offsets, cancel, and Tab completion passed')
+	check_go_to_line_horizontal_preview()!
+}
+
+fn check_go_to_line_horizontal_preview() ! {
+	width := 480
+	height := 320
+	line := 'abcdef'.repeat(60)
+	mut editor := editorui.new_editor(editorapp.new_document(('${line}\n').repeat(42))!, platform.headless(width, height)!, width, height)!
+	mut preview_frame := u64(0)
+	for wheel_steps in [0.0, 3.0] {
+		editor.handle_event(&platform.Event{ kind: .scroll, x: 100, y: 170, wheel_x: wheel_steps })!
+		editor.frame()!
+		before := editor.window.pixel_checksum()!
+		send(mut editor, `l`, platform.mod_control, '')
+		send(mut editor, 0, 0, '32:240')
+		editor.frame()!
+		frame := editor.window.pixel_checksum()!
+		if wheel_steps == 0 { preview_frame = frame } else { assert frame == preview_frame }
+		assert editor.document().cursor == 0
+		send(mut editor, platform.key_escape, 0, '')
+		editor.frame()!
+		assert editor.window.pixel_checksum()! == before
+	}
+	println('editor integration: Go to Line reveals off-screen columns and restores horizontal scrolling on Escape')
 }
 
 fn check_status_line_navigation() ! {
