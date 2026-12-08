@@ -28,6 +28,39 @@ fn word_kind(text &string, at int) WordKind {
 	return .punctuation
 }
 
+fn (mut editor Editor) word_at_caret() !editorapp.SelectionRange {
+	document := &editor.tabs[editor.active_tab].document
+	cursor := document.cursor
+	row := document.position(cursor).row
+	start := document.line_start(row)
+	line := document.line(row)
+	defer { drop_owned(line) }
+	word := editor.word_range(&line, cursor - start, true)!
+	return editorapp.SelectionRange{ start: start + word.start, end: start + word.end }
+}
+
+fn (mut editor Editor) word_range(line &string, offset int, at_caret bool) !editorapp.SelectionRange {
+	stops := editor.window.grapheme_boundaries(line)!
+	defer { drop_owned(stops) }
+	last := stops.len - 1
+	mut index := 0
+	for index < last && int(stops[index + 1]) <= offset { index++ }
+	// A caret directly after a word can still select it. Mouse selection uses
+	// the grapheme the user clicked, including punctuation and whitespace.
+	if at_caret && index > 0 && int(stops[index]) == offset
+		&& (index == last || word_kind(line, int(stops[index])) != .word) {
+		index--
+	}
+	if index == last { return editorapp.SelectionRange{ start: line.len, end: line.len } }
+	kind := word_kind(line, int(stops[index]))
+	if at_caret && kind != .word { return editorapp.SelectionRange{ start: offset, end: offset } }
+	mut first := index
+	mut end := index + 1
+	for first > 0 && word_kind(line, int(stops[first - 1])) == kind { first-- }
+	for end < last && word_kind(line, int(stops[end])) == kind { end++ }
+	return editorapp.SelectionRange{ start: int(stops[first]), end: int(stops[end]) }
+}
+
 fn is_subword_boundary(text &string, left_at int, right_at int) bool {
 	left, _ := utf8.decode_rune_at(*text, left_at)
 	right, _ := utf8.decode_rune_at(*text, right_at)

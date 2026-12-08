@@ -32,6 +32,7 @@ enum EditorCommand {
 	undo
 	redo
 	find_text
+	use_selection_for_find
 	find_next
 	find_previous
 	find_project
@@ -77,6 +78,7 @@ enum EditorCommand {
 	duplicate_lines_down
 	duplicate_selection
 	select_line
+	select_word
 	select_all
 	copy
 	copy_path
@@ -103,6 +105,7 @@ fn shortcut_command(key u64, shift bool) ?EditorCommand {
 		`z` { if shift { EditorCommand.redo } else { EditorCommand.undo } }
 		`y` { .redo }
 		`f` { if shift { EditorCommand.find_project } else { EditorCommand.find_text } }
+		`e` { if !shift { ?EditorCommand(.use_selection_for_find) } else { none } }
 		`g` { if shift { EditorCommand.find_previous } else { EditorCommand.find_next } }
 		`h` { .replace }
 		`l` { if shift { EditorCommand.line_ending } else { EditorCommand.go_to_line } }
@@ -218,6 +221,7 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			editor.begin_prompt(.find, initial)
 		}
 		.find_next, .find_previous { editor.search(command == .find_previous) }
+		.use_selection_for_find { editor.use_selection_for_find()! }
 		.find_project {
 			editor.begin_project_search()
 			return
@@ -317,6 +321,14 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.duplicate_selection { editor.tabs[active].document.duplicate_selection() or { editor.report(err.msg()) } }
 		.select_line { editor.tabs[active].document.select_lines() }
+		.select_word {
+			word := editor.word_at_caret()!
+			if word.start < word.end {
+				editor.tabs[active].document.select_range(word.start, word.end)
+			} else {
+				editor.report('No word at the caret.')
+			}
+		}
 		.select_all { editor.tabs[active].document.select_all() }
 		.copy_path, .copy_relative_path {
 			editor.copy_path(command == .copy_relative_path) or { editor.report(err.msg()) }

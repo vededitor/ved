@@ -602,6 +602,16 @@ xdotool key --clearmodifiers ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Select Enclosing Brackets'
 xdotool key --clearmodifiers Return ctrl+c
 wait_for_clipboard '([value])'
+xdotool key --clearmodifiers ctrl+a
+xdotool type --clearmodifiers --delay 15 'alpha beta alpha'
+xdotool key --clearmodifiers ctrl+Home ctrl+shift+Right ctrl+e ctrl+g
+xdotool type --clearmodifiers --delay 15 'changed'
+xdotool key --clearmodifiers ctrl+a ctrl+c
+wait_for_clipboard 'alpha beta changed'
+xdotool key --clearmodifiers ctrl+Home ctrl+Right Right Right ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Select Word'
+xdotool key --clearmodifiers Return ctrl+c
+wait_for_clipboard 'beta'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

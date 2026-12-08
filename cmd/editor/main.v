@@ -32,6 +32,7 @@ fn start() ! {
 				'Ctrl+Z undo, Ctrl+Shift+Z redo, Ctrl+A select all, Ctrl+C/X/V clipboard,\n' +
 				'Ctrl+Alt+V pastes above the current or first selected line.\n' +
 				'Ctrl+F find, Ctrl+G next match, Ctrl+Shift+G previous, Ctrl+H replace,\n' +
+				'Ctrl+E uses the selected text or current word for Find.\n' +
 				'In search prompts, Ctrl+Shift+W toggles Whole Word and Ctrl+Shift+C toggles Match Case.\n' +
 				'Ctrl+Shift+F find in the project.\n' +
 				'Ctrl+L go to line. Open a file at a position with path:line[:column].\n' +

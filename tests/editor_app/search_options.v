@@ -75,3 +75,50 @@ fn check_case_insensitive_search() ! {
 	assert editor.document().text() == text
 	println('editor integration: Match Case, Unicode fold ranges, Whole Word, and replace passed')
 }
+
+fn check_use_selection_for_find() ! {
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	line := 'prefix cafe\u0301!'
+	text := line + '\nCAFE\u0301 again\ncafe\u0301 again\n' + line + '\n'
+	send(mut editor, 0, 0, text.clone())
+	revision := editor.document().revision()
+	control := platform.mod_control
+	shift := platform.mod_shift
+	send(mut editor, `f`, control, '')
+	send(mut editor, `c`, control | shift, '')
+	send(mut editor, platform.key_escape, 0, '')
+	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 13 })
+	cursor := editor.document().cursor
+	assert cursor == line.len - 1
+	send(mut editor, `e`, control, '')
+	assert editor.prompt == .none && editor.document().cursor == cursor && !editor.document().has_selection()
+	send(mut editor, `g`, control, '')
+	assert editor.document().selected_text() == 'CAFE\u0301'
+	assert editor.document().anchor == editor.document().line_start(1)
+	send(mut editor, `g`, control | shift, '')
+	assert editor.document().selected_text() == 'cafe\u0301'
+	assert editor.document().anchor == 'prefix '.len
+
+	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 12 })
+	open_command_palette(mut editor, 'select word')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().selected_text() == 'cafe\u0301'
+	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 1 })
+	send(mut editor, platform.key_end, shift, '')
+	open_command_palette(mut editor, 'use selection for find')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().selected_text() == line && editor.document().anchor == 0
+	send(mut editor, `g`, control, '')
+	assert editor.document().selected_text() == line && editor.document().anchor == editor.document().line_start(3)
+
+	send(mut editor, `a`, control, '')
+	send(mut editor, `e`, control, '')
+	assert editor.status.contains('single line') && editor.document().selected_text() == text
+	send(mut editor, `g`, control, '')
+	assert editor.document().selected_text() == line && editor.document().anchor == 0
+	send(mut editor, platform.key_end, control, '')
+	send(mut editor, `e`, control, '')
+	assert editor.status.contains('place the caret at a word')
+	assert editor.document().text() == text && editor.document().revision() == revision
+	println('editor integration: word selection and Find query seeding preserve caret, options, and undo history')
+}

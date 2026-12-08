@@ -60,6 +60,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Cut text through the end of the line | **Cut to End of Line** in the Command Palette |
 | Paste above the current or first selected line | Ctrl+Alt+V |
 | Find / next / previous | Ctrl+F / Ctrl+G / Ctrl+Shift+G; F3 / Shift+F3 also navigate |
+| Use the selection or current word for Find | Ctrl+E |
 | Find text across the project | Ctrl+Shift+F |
 | Replace | Ctrl+H; enter the query, then the replacement |
 | Replace next / all | Enter / Ctrl+Enter in the replacement field |
@@ -96,12 +97,17 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Toggle line comments | Ctrl+/ |
 | Mouse selection | Click, drag, Shift+click, double-click for a word, or triple-click for a line |
 | Select whole lines | Ctrl+I, or click or drag in the line-number gutter |
+| Select the word at the caret | **Select Word** in the Command Palette |
 | Scroll | Wheel or horizontal wheel |
 | Increase / decrease / reset editor font size | Ctrl+plus / Ctrl+minus / Ctrl+0 |
 | Quit | Ctrl+Q or the window close button |
 
 File and search prompts are keyboard-operated single-line fields. Enter submits
 and Escape cancels. Ctrl+A selects the field; clipboard shortcuts work there.
+
+**Use Selection for Find** sets the current tab’s Find query from a single-line
+selection or the word at the caret. It keeps the caret and selection in place
+and uses the tab’s current Whole Word and Match Case settings.
 
 The **Command Palette** lists editor actions and their shortcuts. Type part of
 a command name to filter the list, then use the arrow keys and Enter or click a
@@ -862,6 +868,12 @@ Document and integration tests covered nested pairs, malformed delimiters,
 Unicode text, comments and strings, and backward selections. The macOS AppKit
 suite, ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f3c0a55** at source revision `f3c0a55630bccadc32c2660716630aa436de4177`.
+
+Select Word and Use Selection for Find passed live Linux arm64 X11 checks.
+Command+E passed live AppKit input. The integration suites covered combining
+marks, caret preservation, existing search options, and multiline selection
+feedback. Ownership checks and ASan/UBSan passed with unmodified upstream
+**V 0.5.3 653e648** at source revision `653e648dd8fcd7609508b23e633553c8df625cbd`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

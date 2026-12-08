@@ -93,7 +93,7 @@ fn (mut editor Editor) mouse_hit(x f64, y f64, mode MouseSelectionMode) !MouseHi
 		if index < text.len {
 			logical := editor.tabs[active].document.line(line.row)
 			defer { drop_owned(logical) }
-			range := editor.mouse_word(&logical, line.start + index)!
+			range := editor.word_range(&logical, line.start + index, false)!
 			return MouseHit{ range: editorapp.SelectionRange{ start: start + range.start, end: start + range.end } }
 		}
 	}
@@ -102,19 +102,4 @@ fn (mut editor Editor) mouse_hit(x f64, y f64, mode MouseSelectionMode) !MouseHi
 		range: editorapp.SelectionRange{ start: offset, end: offset }
 		at_wrap_end: index == text.len && line.end < line.line_end
 	}
-}
-
-fn (mut editor Editor) mouse_word(line &string, offset int) !editorapp.SelectionRange {
-	stops := editor.window.grapheme_boundaries(line)!
-	defer { drop_owned(stops) }
-	last := stops.len - 1
-	mut index := 0
-	for index < last && int(stops[index + 1]) <= offset { index++ }
-	if index == last { return editorapp.SelectionRange{ start: line.len, end: line.len } }
-	mut first := index
-	mut end := index + 1
-	kind := word_kind(line, int(stops[index]))
-	for first > 0 && word_kind(line, int(stops[first - 1])) == kind { first-- }
-	for end < last && word_kind(line, int(stops[end])) == kind { end++ }
-	return editorapp.SelectionRange{ start: int(stops[first]), end: int(stops[end]) }
 }

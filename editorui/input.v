@@ -326,6 +326,25 @@ fn (mut editor Editor) move_vertical(rows int, extend bool) ! {
 	editor.set_display_caret(line, line.start + column, extend)
 }
 
+fn (mut editor Editor) use_selection_for_find() ! {
+	active := editor.active_tab
+	range := if editor.tabs[active].document.has_selection() {
+		editor.tabs[active].document.selection_range()
+	} else {
+		editor.word_at_caret()!
+	}
+	if range.start == range.end {
+		editor.report('Select text or place the caret at a word.')
+		return
+	}
+	document := &editor.tabs[active].document
+	if document.position(range.start).row != document.position(range.end).row {
+		editor.report('Select text on a single line for Find.')
+		return
+	}
+	editor.tabs[active].search_query = document.text_range(range.start, range.end)
+}
+
 fn (mut editor Editor) search(backwards bool) {
 	active := editor.active_tab
 	if editor.tabs[active].search_query.len == 0 {
