@@ -81,6 +81,10 @@ xdotool windowfocus --sync "$window_id"
 wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+shift+e Return
 wait_for_tab 'peer.txt *'
+xdotool key --clearmodifiers ctrl+1
+wait_for_tab roundtrip.txt
+xdotool key --clearmodifiers ctrl+9
+wait_for_tab 'peer.txt *'
 xdotool key --clearmodifiers ctrl+z ctrl+shift+e
 xdotool mousemove --window "$window_id" 38 50 click 1
 xdotool mousemove --window "$window_id" 52 74 click 1

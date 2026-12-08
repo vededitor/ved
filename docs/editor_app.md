@@ -48,7 +48,7 @@ compilation stages by default.
 ## Basic editing
 
 The shortcuts below use Ctrl and Alt on Linux and Command and Option on macOS.
-Tab switching uses the physical Ctrl key on both platforms.
+Ctrl+Tab and Ctrl+Shift+Tab use the physical Ctrl key on both platforms.
 
 | Action | Input |
 | --- | --- |
@@ -68,6 +68,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Copy the active file name | **Copy File Name** / **Copy File Name Without Extension** in the Command Palette |
 | Focus or hide project tree | Ctrl+Shift+E |
 | Switch tabs | Click a tab, Ctrl+Tab, or Ctrl+Shift+Tab |
+| Switch to a tab by position | Ctrl+1 through Ctrl+8, or Ctrl+9 for the last tab |
 | Switch to the last active tab | Ctrl+Alt+P or **Switch to Last Active Tab** in the Command Palette |
 | Close tab | Click ×, middle-click a tab, or press Ctrl+W. Closing the last tab closes the window. |
 | Reopen a closed file tab | Ctrl+Shift+T |
@@ -242,6 +243,11 @@ arrows when tabs are hidden. The picker lists all open tabs in strip order.
 Type part of a filename or path to filter the list, then press Enter or click a
 result to switch. The picker shows each file's directory for disambiguation
 and marks tabs with unsaved edits.
+
+Ctrl+1 through Ctrl+8 select tabs from left to right, including tabs hidden by
+overflow. If the requested position is past the end, the editor selects the
+last tab. Ctrl+9 always selects the last tab. The Command Palette also offers
+**Switch to First Tab** and **Switch to Last Tab**.
 
 **Switch to Last Active Tab** toggles between the two most recently active
 tabs. It uses activation order across the window, including when tabs move or
@@ -940,6 +946,11 @@ shortcut checks. Integration covered activation order after moving or
 closing tabs and preserving unsaved edits and selections. Ownership checks
 and ASan/UBSan passed with unmodified upstream **V 0.5.3 fad41e8** at source
 revision `fad41e87f4f6928a742afea777df12b099635941`.
+
+Numbered tab selection passed live macOS AppKit and Linux arm64 X11 checks.
+Integration covered hidden tabs, reordering, and preserving edits and
+selections. Ownership checks and ASan/UBSan passed with unmodified upstream
+**V 0.5.3 076d37f** at source revision `076d37f0e3a365a2edf523bf477f37d21844a12c`.
 
 Close All Tabs passed the macOS AppKit and Linux arm64 X11 suites. Integration
 checks covered canceling Save As, keeping the window open, and reopening saved

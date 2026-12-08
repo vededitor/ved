@@ -94,6 +94,13 @@ fn (mut editor Editor) cycle_tab(backwards bool) {
 	editor.activate_tab((editor.active_tab + offset) % editor.tabs.len)
 }
 
+fn (mut editor Editor) activate_tab_number(number int) {
+	last := editor.tabs.len - 1
+	index := if number == 9 { last } else { imin(number - 1, last) }
+	editor.focus_document()
+	editor.activate_tab(index)
+}
+
 fn (mut editor Editor) switch_last_active_tab() {
 	mut target := -1
 	mut latest := u64(0)

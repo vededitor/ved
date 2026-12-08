@@ -84,6 +84,10 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		editor.run_command(if shift { .previous_tab } else { .next_tab })!
 		return
 	}
+	if control && !alt && !shift && key >= `1` && key <= `9` {
+		editor.activate_tab_number(int(key - `0`))
+		return
+	}
 	active := editor.active_tab
 	editor.status = ''
 	if control || alt || key !in [editorplatform.key_up, editorplatform.key_down, editorplatform.key_page_up,

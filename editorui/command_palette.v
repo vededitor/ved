@@ -34,6 +34,8 @@ const command_specs = [
 	CommandSpec{ .recently_opened_files, 'Recently Opened Files', '' },
 	CommandSpec{ .switch_tab, 'Switch Tab', '' },
 	CommandSpec{ .switch_last_active_tab, 'Switch to Last Active Tab', 'Ctrl+Alt+P' },
+	CommandSpec{ .first_tab, 'Switch to First Tab', 'Ctrl+1' },
+	CommandSpec{ .last_tab, 'Switch to Last Tab', 'Ctrl+9' },
 	CommandSpec{ .next_tab, 'Next Tab', 'Ctrl+Tab' },
 	CommandSpec{ .previous_tab, 'Previous Tab', 'Ctrl+Shift+Tab' },
 	CommandSpec{ .move_tab_left, 'Move Tab Left', '' },

@@ -817,6 +817,55 @@ fn check_switch_last_active_tab(root &string) ! {
 	println('editor integration: switching to the last active tab follows activation order after moves and closures')
 }
 
+fn check_numbered_tabs(root &string) ! {
+	folder := os.join_path(*root, 'numbered-tabs')
+	os.mkdir_all(folder)!
+	mut paths := []string{cap: 10}
+	for number in 1 .. 11 {
+		path := os.join_path(folder, 'tab-${number}.txt')
+		os.write_file(path, 'tab ${number}')!
+		paths << path
+	}
+	mut editor := editorui.new_editor(editorapp.open_document(paths[0].clone())!, platform.headless(480, 320)!, 480, 320)!
+	enter := platform.key_enter
+	control := platform.mod_control
+	editor.open_path(paths[1].clone())!
+	send(mut editor, `1`, control, '')
+	assert editor.document().text() == 'tab 1'
+	send(mut editor, `8`, control, '')
+	assert editor.document().text() == 'tab 2'
+
+	for index in 2 .. paths.len {
+		editor.open_path(paths[index].clone())!
+	}
+	send(mut editor, `1`, control, '')
+	editor.open_path(folder.clone())!
+	send(mut editor, `1`, control, '')
+	send(mut editor, 0, 0, 'draft ')
+	send(mut editor, platform.key_right, platform.mod_shift, '')
+	assert editor.document().selected_text() == 't'
+	for number in 2 .. 9 {
+		send(mut editor, u64(`0`) + u64(number), control, '')
+		assert editor.document().text() == 'tab ${number}'
+	}
+	send(mut editor, `9`, control, '')
+	assert editor.document().text() == 'tab 10'
+	send(mut editor, `1`, control, '')
+	assert editor.document().text() == 'draft tab 1' && editor.document().selected_text() == 't'
+
+	open_command_palette(mut editor, 'Move Tab Right')
+	send(mut editor, enter, 0, '')
+	open_command_palette(mut editor, 'Switch to First Tab')
+	send(mut editor, enter, 0, '')
+	assert editor.document().text() == 'tab 2'
+	send(mut editor, `2`, control, '')
+	assert editor.document().is_dirty() && editor.document().selected_text() == 't'
+	open_command_palette(mut editor, 'Switch to Last Tab')
+	send(mut editor, enter, 0, '')
+	assert editor.document().text() == 'tab 10'
+	println('editor integration: numbered tab actions include hidden tabs, follow reordering, and preserve edits and selection')
+}
+
 fn check_recently_closed_tab_picker(root &string) ! {
 	project := os.join_path(*root, 'recent-tabs')
 	north := os.join_path(project, 'north', 'report.txt')
