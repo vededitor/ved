@@ -97,6 +97,7 @@ enum EditorCommand {
 	copy
 	copy_path
 	copy_relative_path
+	copy_file_location
 	cut
 	cut_to_end_of_line
 	paste
@@ -372,6 +373,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		.select_all { editor.tabs[active].document.select_all() }
 		.copy_path, .copy_relative_path {
 			editor.copy_path(command == .copy_relative_path) or { editor.report(err.msg()) }
+			return
+		}
+		.copy_file_location {
+			editor.copy_file_location() or { editor.report(err.msg()) }
 			return
 		}
 		.copy, .cut {

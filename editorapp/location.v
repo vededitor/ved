@@ -20,6 +20,13 @@ pub:
 	location  ?FileLocation
 }
 
+pub fn (d &Document) file_location_label(path &string) string {
+	rows := d.selected_rows()
+	first := rows.first + 1
+	if rows.first == rows.last { return '${*path}:${first}' }
+	return '${*path}:${first}-${rows.last + 1}'
+}
+
 pub fn parse_line_location(text &string) ?FileLocation {
 	parsed := gotoline.line_and_char_from_text(text) or { return none }
 	if parsed.line == 0 { return none }

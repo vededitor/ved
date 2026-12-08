@@ -438,6 +438,9 @@ fn check_copy_project_paths(root &string) ! {
 	open_command_palette(mut editor, 'copy path')
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.status.contains('Open or save a file')
+	open_command_palette(mut editor, 'copy file location')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.status == 'Open or save a file to copy its location.'
 	editor.open_path(outside.clone())!
 	send(mut editor, `a`, platform.mod_control, '')
 	open_command_palette(mut editor, 'copy relative path')
@@ -450,6 +453,9 @@ fn check_copy_project_paths(root &string) ! {
 	assert editor.status.contains('outside the project folder')
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: 34, y: 50 })!
 	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.status.contains('OS clipboard')
+	open_command_palette(mut editor, 'copy file location')
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.status.contains('OS clipboard')
 	assert editor.document().path == os.real_path(outside)

@@ -56,6 +56,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Search and run editor commands | Ctrl+Shift+P |
 | Find a file by name or path | Ctrl+P |
 | Go to line or column | Ctrl+L |
+| Copy the active file and line or selected line range | **Copy File Location** in the Command Palette |
 | Focus or hide project tree | Ctrl+Shift+E |
 | Switch tabs | Click a tab, Ctrl+Tab, or Ctrl+Shift+Tab |
 | Close tab | Click ×, middle-click a tab, or press Ctrl+W. Closing the last tab closes the window. |
@@ -258,6 +259,12 @@ Use Ctrl+L to jump within the active document. Enter a line or a
 `line:column` pair. Lines and Unicode scalar columns start at 1. The editor
 clamps an oversized line number to the last line and an oversized column to
 the end of that line.
+
+**Copy File Location** puts a location such as `src/main.v:12` or
+`src/main.v:12-15` on the clipboard. It copies the active document even when
+the sidebar has focus. Paths inside the open project are relative to its root.
+Other paths are absolute. A selection ending at the start of a line excludes
+that line.
 
 To open an existing file at a position, pass `file:line` or `file:line:column`
 on the command line or enter it with Ctrl+O. An existing path matching the
@@ -735,6 +742,12 @@ arm64. Live X11 clipboard checks covered paths copied from the palette and
 sidebar, including spaces and accented characters. The AppKit suite, ownership
 checks, and ASan/UBSan passed with unmodified upstream **V 0.5.3 856676f** at
 source revision `856676f2a797a201ecdf9ed5264ed2d941d4a5f1`.
+
+Copy File Location passed macOS and Linux arm64 application tests. Live X11
+verified a project-relative line with sidebar focus and an absolute path with
+a backward multiline selection. The macOS AppKit suite, ownership checks,
+and ASan/UBSan passed with unmodified upstream **V 0.5.3 4880318** at source
+revision `4880318f140624698fa1803fe7e0bcc3163e347b`.
 
 Save All passed application tests on macOS and Linux arm64, including canceled
 Save As, disk conflicts, and live AppKit and X11 shortcuts. Ownership checks

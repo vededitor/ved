@@ -268,6 +268,18 @@ fn test_resolve_positioned_paths_prefers_existing_colon_names() {
 	assert unparsed.location == none && os.file_name(unparsed.path) == '文.txt:5:bad'
 }
 
+fn test_file_location_label_covers_only_selected_lines() {
+	mut document := new_document('first\r\ncafé\r\n🙂\r\nlast\r\n') or { panic(err) }
+	path := 'src/文.txt'
+	document.set_cursor(document.line_end(1), false)
+	assert document.file_location_label(&path) == 'src/文.txt:2'
+	start := document.line_start(1) + 1
+	document.select_range(document.line_start(3), start)
+	assert document.file_location_label(&path) == 'src/文.txt:2-3'
+	document.select_range(start, document.line_end(3))
+	assert document.file_location_label(&path) == 'src/文.txt:2-4'
+}
+
 fn test_go_to_line_requires_positive_numeric_coordinates() {
 	for input in ['', '0', '1:0', '1:', '2:3:4', '4294967296', '-2'] {
 		assert parse_line_location(&input) == none
