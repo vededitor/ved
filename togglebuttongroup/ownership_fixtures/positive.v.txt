@@ -1,0 +1,10 @@
+module main
+import togglebuttongroup as toggle
+import buttonlike as ui
+fn main() {
+ theme:=ui.Theme{}
+ group:=toggle.single_row('owned'.to_owned(),[toggle.new_simple('label'.to_owned(),ui.no_op_callback()).into_configuration()]).render(&theme)
+ name:=group.name()
+ assert *name=='owned'
+ assert group.rows.len==1
+}

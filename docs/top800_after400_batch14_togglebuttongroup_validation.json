@@ -1,0 +1,149 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 2ca397c (direct ownership driver)",
+    "launcher_version": null,
+    "revision": "2ca397c45647f94f834dc5397c6f2c1c253552e0",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "2ca397c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "448f4c3f133f2cd960dc7a36313f2be3321dea825033ae92e333548aa73adb6c",
+    "ownership_executable_sha256": "448f4c3f133f2cd960dc7a36313f2be3321dea825033ae92e333548aa73adb6c"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch14.py": "a8e43885f5171db29535e1b4848bd8b97140eec77a8c918f3f792fc6271f5f85",
+    "scripts/audit_top800_after400_batch14.py": "6af88668fdb91d50c7df70e78c86c47f53e6bf83e1f796266553c51df234c8a2",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/togglebuttongroup_translation.json": "eadf9d9f72ccc8552d516a7644764d51770381b0fd76c9b988b65c96baafc7b3"
+  },
+  "source_audit": {
+    "rank": 477,
+    "module": "togglebuttongroup",
+    "source_path": "crates/ui/src/components/button/toggle_button.rs",
+    "source_blob": "9424ddc28fee8f9c247b88d96cc821aa8f129d5c",
+    "production_functions": 29,
+    "production_comment_tokens": 13,
+    "passed": true
+  },
+  "module": {
+    "rank": 477,
+    "module": "togglebuttongroup",
+    "source_path": "crates/ui/src/components/button/toggle_button.rs",
+    "source_blob": "9424ddc28fee8f9c247b88d96cc821aa8f129d5c",
+    "production_functions": 29,
+    "production_comment_tokens": 13,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "togglebuttongroup/behavior_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "togglebuttongroup/ownership_fixtures/escaped_name.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch14/togglebuttongroup/togglebuttongroup_escaped_name.v:7:9: error: cannot return a reference to local storage `group`",
+        "passed": true
+      },
+      {
+        "fixture": "togglebuttongroup/ownership_fixtures/moved_builder.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch14/togglebuttongroup/togglebuttongroup_moved_builder.v:8:4: error: use of moved value: `builder`; move occurs because `builder` has type `togglebuttongroup.ToggleButtonSimple`, which does not implement `Copy`; value moved into function `togglebuttongroup.ToggleButtonSimple.into_configuration`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "buttonlike": {
+        "buttonlike/builders.v": "b336bb161ac466e4fb413e096c72f0068d2b2951b0619da6157857e675236d78",
+        "buttonlike/button.v": "d8c5610999a557c0bf43d3db9f41e147bb3fae648ead2326dbfdba9b98395947",
+        "buttonlike/button_test.v": "fb3e12f44e63596618869ce8e56004f0378bf58aa5ae2dff2d4ec5349129320c",
+        "buttonlike/ownership_fixtures/builder_move.v.txt": "fa5ded31b2ae2d5f6be5776709ad6a08a4a8e5f79d4abd0d8cff99fca5bd45d5",
+        "buttonlike/ownership_fixtures/id_escape.v.txt": "cfe3b646afb5cd2eb1c4ae007774739c463f036558a70ba8baf0744d3fc61d49",
+        "buttonlike/ownership_fixtures/owner_positive.v.txt": "e6670bd2a89ccf4c5866927e2268e5d2f7c6e20e9f02764d80b4c2f50e56dbab",
+        "buttonlike/preview.v": "a8c02eb5054c0463a8dd98289d3d0ad554b1c5edec3fd4bc43209ee16b52ea2d",
+        "buttonlike/source_comments.v": "8081a0272b01819b7f1b611bdd2df83a68ad7c24c402bb3d2aece1e62dff6b7e",
+        "buttonlike/styles.v": "7bc939f4cebddd7906c335794ac776749d93540c8f26a4c302f68ff26df80c51",
+        "buttonlike/theme.v": "738d6249d3fa47e645341947104351e77793d278c0e7f7c867aebed48c3a20fe",
+        "buttonlike/ui.v": "0ada1f904eecabc119f7e5b315c3e9aed8230db7d384898e7453cea5768b22fe"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "togglebuttongroup/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "togglebuttongroup/behavior_test.v": "22b363bb69eee751130785967323e8e919a7a0cfec5b89047924edf8c2776689",
+    "togglebuttongroup/button.v": "a6355732f5278fe5ceca264804cab7dc51b17936b43fef47a8f761f68b125f9e",
+    "togglebuttongroup/group.v": "b0827cf8a16fdec6d9a533fbb4b5bbfc005b365fdcb53f923bf0fbf320252239",
+    "togglebuttongroup/ownership_fixtures/escaped_name.v.txt": "068b73d786210f3ff0a7dc0712c9b22ce2177c441058a9b0455c37ae165f7a51",
+    "togglebuttongroup/ownership_fixtures/moved_builder.v.txt": "6a7fa3b29290539513e45c26afa9f1472c5b4d99d6634f3f568d66bc520da4a3",
+    "togglebuttongroup/ownership_fixtures/positive.v.txt": "7f2895e6a2ee67500dffd2c911555c26977243b4acc667129a1e8d033ff8ba03",
+    "togglebuttongroup/preview.v": "4b664df9bc6a45ced18db9f83e39f8d35ff8c99376ce659c09babe26430feecd",
+    "togglebuttongroup/source_comments.v": "b69fd56d0d143364b461495c9e0bd0d7c1d475c65bbe378526bf6cd4ab9ae238"
+  }
+}

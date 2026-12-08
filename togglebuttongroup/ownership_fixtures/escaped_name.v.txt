@@ -1,0 +1,9 @@
+module main
+import togglebuttongroup as toggle
+import buttonlike as ui
+fn escape() &string {
+ theme:=ui.Theme{}
+ group:=toggle.single_row('owned'.to_owned(),[toggle.new_simple('label'.to_owned(),ui.no_op_callback()).into_configuration()]).render(&theme)
+ return group.name() // expected: cannot return a reference to local storage `group`
+}
+fn main() {_=escape()}

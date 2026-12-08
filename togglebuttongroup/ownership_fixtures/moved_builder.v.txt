@@ -1,0 +1,9 @@
+module main
+import togglebuttongroup as toggle
+import buttonlike as ui
+fn main() {
+ builder:=toggle.new_simple('owned'.to_owned(),ui.no_op_callback())
+ configuration:=builder.into_configuration()
+ println(configuration.selected)
+ _=builder.selected(true) // expected: use of moved value: `builder`
+}
