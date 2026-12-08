@@ -1,0 +1,9 @@
+import uibutton
+fn main(){
+ button:=uibutton.new_button('test','Test')
+ assert button.id().key()=='name:4:test'
+ assert button.id().key()=='name:4:test'
+ context:=uibutton.RenderContext{}
+ rendered:=button.render(&context)
+ assert rendered.label=='Test'
+}

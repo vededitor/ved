@@ -1,0 +1,7 @@
+import uibutton
+fn main(){
+ button:=uibutton.new_button('test','Test')
+ next:=button.disabled(true)
+ assert next.id().key()=='name:4:test'
+ assert button.id().key()=='name:4:test' // expected: use of moved value
+}
