@@ -32,6 +32,40 @@ These concrete application attachments reuse the existing translated Rust logic
 and comments. They do not increase the complete Rust-file coverage counts below
 or claim that every Zed/GPUI service has been attached to the desktop target.
 
+## Eighteen-source ownership batch after rank 400 (batch 19)
+
+This parallel batch completes **18 previously untouched sources** from the 20
+requested, at ranks **401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412,
+414, 415, 416, 419, 423, 425**. These were the available untouched, unreserved
+sources after excluding ranks 1–400 and the twenty explicitly excluded ranks.
+All selected numbers were printed before translation began.
+
+Production maps cover **749 Rust functions** and **1,030 original production
+comment tokens**. Unmodified **V 0.5.3 a00ad8d**
+(`a00ad8d85bae2603dac4efb7081d614bdf7ae6ac`) passes all eighteen production builds
+with `-ownership -gc none -no-skip-unused -W`, **120 behavior groups**,
+**25 expected ownership rejections**, and **18 imported positive controls**.
+Behavior suites, positive controls and the combined eighteen-module executable
+pass normal and **ASAN/UBSAN** runs. Leak detection is disabled; targeted native
+release, Arc/Weak lifetime and original-allocation checks remain enabled.
+
+The translations use consuming owners, explicit lifetime borrows, Arc/Weak
+handles and typed adapters for missing sibling/native services. An owning
+accessibility subtree lease and a copied scrollbar-state projection enforce safe
+access with the current unmodified compiler. Explicit destruction handles observed
+cleanup gaps. Native feature integration and complete Rust borrow-checker
+equivalence are outside these validation claims.
+
+See the [batch guide and source table](docs/top800_after400_batch19.md),
+[aggregate receipt](docs/top800_after400_batch19_validation.json),
+[selection proof](docs/top800_after400_batch19_selection_proof.json),
+[toolchain record](docs/top800_after400_batch19_toolchain.md),
+[publication proof](docs/top800_after400_batch19_publication.json), and
+[combined example](examples/top800_after400_batch19/main.v).
+The [committed coverage report](docs/top800_after400_batch19_coverage.json)
+reconciles **747 baseline + 18 this batch + 20 concurrent = 785/800 (98.125%)**.
+Translations and corrections were pushed incrementally to `main`.
+
 ## Twenty-source ownership batch after rank 400 (batch 18)
 
 This parallel batch completes **20 previously untranslated sources** at ranks
