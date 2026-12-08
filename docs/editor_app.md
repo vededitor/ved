@@ -460,7 +460,8 @@ bookmark and clear its label.
 
 **View Bookmarks** lists the marked lines in all open tabs. Filter by label,
 path, line number, or preview text. Press Enter or click a result to switch to
-its tab and jump to the marked line.
+its tab and jump to the marked line. Selecting a bookmark in a preview keeps
+the file open as a regular tab.
 
 Use **Scroll Caret to Top**, **Scroll Caret to Center**, or **Scroll Caret to
 Bottom** to reposition the view without moving the caret or selection. Bottom
@@ -1067,6 +1068,11 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+Choosing a bookmark keeps an existing preview as a regular tab. Editor
+integration, live AppKit and Linux arm64 X11, ownership checks, and ASan/UBSan
+passed with upstream **V 0.5.3 fa144ba** at source revision
+`fa144baed19c13ac3b69835447f8ed5ce4411a5a`.
 
 Opening a project search result keeps an existing preview as a regular tab.
 Editor integration, live AppKit and Linux arm64 X11, ownership checks, and

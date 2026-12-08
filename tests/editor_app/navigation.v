@@ -1289,6 +1289,46 @@ fn check_bookmark_picker(root &string) ! {
 	send(mut editor, enter, 0, '')
 	assert editor.document().path == os.real_path(path) && editor.document().position(editor.document().cursor).row == 2
 	println('editor integration: the bookmark picker filters by path and preview and jumps across tabs by keyboard or mouse')
+	$if macos { check_bookmark_picker_keeps_preview(root)! }
+}
+
+fn check_bookmark_picker_keeps_preview(root &string) ! {
+	project := os.join_path(*root, 'bookmark preview')
+	os.mkdir_all(project)!
+	first := os.join_path(project, 'a.txt')
+	second := os.join_path(project, 'b.txt')
+	os.write_file(first, 'first\nmarked text\nlast')!
+	os.write_file(second, 'another file')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 390)!, 760, 390)!
+	enter := platform.key_enter
+	control := platform.mod_control
+	label := 'first checkpoint'
+	editor.open_path(project.clone())!
+	editor.open_path(first + ':2:1')!
+	open_command_palette(mut editor, 'Toggle Bookmark With Label')
+	send(mut editor, enter, 0, '')
+	send(mut editor, 0, 0, label.clone())
+	send(mut editor, enter, 0, '')
+	send(mut editor, platform.key_home, control, '')
+	send(mut editor, `w`, control, '')
+	click_project_file(mut editor, 0, 1)!
+	assert editor.document().path == os.real_path(first) && editor.document().cursor == 0
+	send(mut editor, `1`, platform.mod_super, '')
+	assert editor.document().path.len == 0
+	open_command_palette(mut editor, 'View Bookmarks')
+	send(mut editor, enter, 0, '')
+	send(mut editor, 0, 0, label.clone())
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(first)
+	assert editor.document().cursor == editor.document().line_start(1)
+	click_project_file(mut editor, 1, 1)!
+	assert editor.document().path == os.real_path(second)
+	send(mut editor, `2`, platform.mod_super, '')
+	assert editor.document().path == os.real_path(first)
+	assert (editor.document().bookmark_label_at_caret() or { panic('Expected a bookmark label') }) == label
+	send(mut editor, `3`, platform.mod_super, '')
+	assert editor.document().path == os.real_path(second)
+	println('editor integration: choosing a bookmark keeps the preview and jumps to the marked line')
 }
 
 fn check_bookmark_labels() ! {

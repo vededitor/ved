@@ -75,6 +75,7 @@ fn (mut editor Editor) activate_bookmark_match(index int) {
 	target := editor.bookmark_picker.targets[id]
 	origin := editor.navigation_location()
 	editor.dismiss_prompt()
+	editor.promote_preview_tab(target.tab)
 	editor.activate_tab(target.tab)
 	editor.go_to_location(editorapp.FileLocation{ line: u32(target.row + 1) })
 	editor.record_navigation(origin)
