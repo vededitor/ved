@@ -1,0 +1,12 @@
+module main
+import schedulerexecutor
+fn main() {
+	task := schedulerexecutor.ready('move-only task'.clone())
+	assert task.is_ready()
+	assert task.fmt() == 'Task::Ready'
+	task.detach()
+	delayed, sender := schedulerexecutor.rendezvous[int]()
+	sender.deliver(schedulerexecutor.ready(42))
+	assert delayed.is_ready()
+	delayed.detach()
+}

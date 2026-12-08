@@ -1,0 +1,13 @@
+module main
+import schedulerexecutor as se
+import sync.arc
+struct Probe { mut: cancelled int }
+struct Native implements Drop { owner arc.Arc[Probe] }
+fn (native &Native) is_finished() bool { return false }
+fn (native &Native) debug_name() string { return 'native' }
+fn (mut native Native) poll(ctx &se.PollContext) se.Poll[int] { return se.Poll[int]{} }
+fn (mut native Native) cancel() { mut p := unsafe { native.owner.get() }; p.cancelled++ }
+fn (mut native Native) detach() {}
+fn (mut native Native) drop() { native.owner.drop() }
+fn forget(probe &arc.Arc[Probe]) { task := se.from_async_task[int](Native{ owner: probe.clone() }); assert !task.is_ready() }
+fn main() { probe := arc.new(Probe{}); forget(&probe); assert probe.get().cancelled == 1 }

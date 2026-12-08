@@ -1,0 +1,7 @@
+module main
+import schedulerexecutor
+fn main() {
+	task := schedulerexecutor.ready('move-only task'.clone())
+	task.detach()
+	assert task.is_ready() // expected: use of moved value
+}

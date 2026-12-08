@@ -1,0 +1,160 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 62aae15",
+    "launcher_version": "V 0.5.3 62aae15",
+    "revision": "62aae152803a97022b02aac7528ad01ff333ccbe",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "62aae15",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "7009102439fd126d0b8432bdc50aa6591f1394d4a8d1f8d8155c65e08d29d0e6",
+    "ownership_executable_sha256": "7009102439fd126d0b8432bdc50aa6591f1394d4a8d1f8d8155c65e08d29d0e6"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch17.py": "c410ebeea650d0273c34f2db1179b789235b8652df6e62a42ef0a977fb77beb4",
+    "scripts/audit_top800_after400_batch17.py": "6a2c3235aae5ccff5e238a04c78ce25975645128733d7797d28bcfe3a36901c0",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/schedulerexecutor_translation.json": "ab633435863d9ef345d3bfa6168ced22882ddcd0d448f59998ce1bfc5e900ccb"
+  },
+  "source_audit": {
+    "rank": 464,
+    "module": "schedulerexecutor",
+    "source_path": "crates/scheduler/src/executor.rs",
+    "source_blob": "f655a5a19b14d3b49d348bfbb0eecce539c2d341",
+    "production_functions": 49,
+    "production_comment_tokens": 130,
+    "passed": true
+  },
+  "module": {
+    "rank": 464,
+    "module": "schedulerexecutor",
+    "source_path": "crates/scheduler/src/executor.rs",
+    "source_blob": "f655a5a19b14d3b49d348bfbb0eecce539c2d341",
+    "production_functions": 49,
+    "production_comment_tokens": 130,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "schedulerexecutor/executors_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      },
+      {
+        "file": "schedulerexecutor/tasks_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      },
+      {
+        "file": "schedulerexecutor/thread_guard_test.v",
+        "behavior_groups": 1,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "schedulerexecutor/ownership_fixtures/sender_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch17/schedulerexecutor/schedulerexecutor_sender_move.v:6:2: error: use of moved value: `sender`; move occurs because `sender` has type `schedulerexecutor.RendezvousSender[int]`, which does not implement `Copy`; value moved into function `schedulerexecutor.RendezvousSender[T].deliver`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "schedulerexecutor/ownership_fixtures/task_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch17/schedulerexecutor/schedulerexecutor_task_move.v:6:9: error: use of moved value: `task`; move occurs because `task` has type `schedulerexecutor.Task[string]`, which does not implement `Copy`; value moved into function `schedulerexecutor.Task[T].detach`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "schedulerexecutor/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      },
+      {
+        "fixture": "schedulerexecutor/ownership_fixtures/positive_scope_drop.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 11
+  },
+  "fingerprints": {
+    "schedulerexecutor/adapters.v": "18195086c9d2f62885d51a953a0b773405697feb24e989ac0c0ecc7169d776a7",
+    "schedulerexecutor/comments.v": "f7081395e49e9cb812f52e82dd579df1baa81bcfb47be07a0058c4b8868d0c72",
+    "schedulerexecutor/executors.v": "819fc91e9870af63329aed47c0944872216d05445be0a3efaf1b7e136a985674",
+    "schedulerexecutor/executors_test.v": "28ac0bb6e16d6f9d8c5a48a90d01ba938e0d89d70249d5af212381e3cf20b05e",
+    "schedulerexecutor/ownership_fixtures/positive.v.txt": "9e2b1901636146b2b2f3fb2d291463fae055eb5096571d96ec6b8f86989c6291",
+    "schedulerexecutor/ownership_fixtures/positive_scope_drop.v.txt": "9187b2f99977434fd4d9dfe13af21c5079364ae2a93bcadfd400d3952791cb00",
+    "schedulerexecutor/ownership_fixtures/sender_move.v.txt": "f0b7513cac1eb82b9a58290fffbf1bc96705b82e4f8e384d666aee887b8575cd",
+    "schedulerexecutor/ownership_fixtures/task_move.v.txt": "3027734425818b32f9b05cc4da194ed719e9a983677c6e0ff71b156d241f67be",
+    "schedulerexecutor/rendezvous.v": "e69e0673a1322658d027e0513c2a8a835da00b8922e1b44ac2a557b3210e1980",
+    "schedulerexecutor/tasks.v": "e4ba74be23d9f54a9662f2fb51b46771b62e772b57a2cb5c672a63a372a41c2d",
+    "schedulerexecutor/tasks_test.v": "6d736b17e2c70e677408a3b587aa4c005bc781856776df8d7e057bcfc0be56ef",
+    "schedulerexecutor/thread_guard.v": "5cbf5ed5b8155a3ebab8873fec3871c39ccced3130219918e5a15764b851d147",
+    "schedulerexecutor/thread_guard_test.v": "6bc226bbd7c490fc6b438064877b01d7afc19cfbb1001c49791f18da85ddf162"
+  }
+}

@@ -1,0 +1,8 @@
+module main
+import schedulerexecutor
+fn main() {
+	task, sender := schedulerexecutor.rendezvous[int]()
+	sender.deliver(schedulerexecutor.ready(1))
+	sender.deliver(schedulerexecutor.ready(2)) // expected: use of moved value
+	task.detach()
+}
