@@ -692,6 +692,20 @@ xdotool key --clearmodifiers Return ctrl+c
 wait_for_clipboard 'MIXED CASE'
 xdotool key --clearmodifiers ctrl+z ctrl+z ctrl+c
 wait_for_clipboard 'MiXeD case'
+xdotool key --clearmodifiers ctrl+a
+xdotool type --clearmodifiers --delay 15 '2026 "HELLO" WORLD'
+xdotool key --clearmodifiers ctrl+a ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Convert to Title Case'
+xdotool key --clearmodifiers Return ctrl+c
+wait_for_clipboard '2026 "Hello" World'
+xdotool key --clearmodifiers ctrl+z ctrl+c
+wait_for_clipboard '2026 "HELLO" WORLD'
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Convert to Sentence Case'
+xdotool key --clearmodifiers Return ctrl+c
+wait_for_clipboard '2026 "Hello" world'
+xdotool key --clearmodifiers ctrl+z ctrl+c
+wait_for_clipboard '2026 "HELLO" WORLD'
 block_file="$test_directory/block.v"
 printf 'value := 42\n' > "$block_file"
 xdotool key --clearmodifiers ctrl+o

@@ -66,6 +66,33 @@ fn check_identifier_case_commands() ! {
 	println('editor integration: identifier case commands convert acronym and digit boundaries and undo as one edit')
 }
 
+fn check_title_and_sentence_case_commands() ! {
+	original := 'foo_bar\n2026 "HELLO" WORLD\n'
+	mut editor := editorui.new_editor(editorapp.new_document(original.clone())!, platform.headless(480, 320)!, 480, 320)!
+	control := platform.mod_control
+	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 4 })
+	caret := editor.document().cursor
+	open_command_palette(mut editor, 'Convert to Title Case')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().selected_text() == 'Foo Bar'
+	send(mut editor, `z`, control, '')
+	assert editor.document().text() == original && editor.document().cursor == caret
+	assert !editor.document().has_selection()
+
+	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 100 })
+	send(mut editor, platform.key_home, platform.mod_shift, '')
+	anchor := editor.document().anchor
+	cursor := editor.document().cursor
+	open_command_palette(mut editor, 'Convert to Sentence Case')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().selected_text() == '2026 "Hello" world'
+	assert editor.document().cursor == cursor
+	send(mut editor, `z`, control, '')
+	assert editor.document().text() == original && editor.document().anchor == anchor
+	assert editor.document().cursor == cursor && editor.document().selected_text() == '2026 "HELLO" WORLD'
+	println('editor integration: title and sentence case convert the word or selection and preserve undo')
+}
+
 fn check_case_toggle_commands() ! {
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
 	original := 'MixEd Straße'

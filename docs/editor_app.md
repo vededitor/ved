@@ -100,6 +100,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Indent / outdent the current or selected lines | `Ctrl+]` / `Ctrl+[` or **Indent Lines** / **Outdent Lines** in the Command Palette |
 | Convert leading indentation | **Convert Indentation to Spaces** / **Convert Indentation to Tabs** in the Command Palette |
 | Convert the selection or current word to uppercase or lowercase | **Convert to Uppercase** / **Convert to Lowercase** in the Command Palette |
+| Capitalize words or the start of each selected line | **Convert to Title Case** / **Convert to Sentence Case** in the Command Palette |
 | Toggle case for the whole selection or for each letter | **Toggle Case** / **Convert to Opposite Case** in the Command Palette |
 | Encode or decode Base64 text | **Convert to Base64** / **Convert from Base64** in the Command Palette |
 | Move the current line or selected lines | Alt+Up / Alt+Down |
@@ -142,6 +143,12 @@ and preserve the saved Find query.
 
 **Convert to Uppercase** and **Convert to Lowercase** leave changed text
 selected. One Undo restores the original text and caret or selection.
+
+**Convert to Title Case** capitalizes each word. **Convert to Sentence Case**
+capitalizes the first letter with case on each logical line and lowercases
+the remaining letters. Both work on the selection or the word at the caret
+and turn identifier separators such as `_` into spaces. One Undo restores
+the original text and selection.
 
 **Toggle Case** lowercases the selection or current word when it contains an
 uppercase letter and uppercases it otherwise. **Convert to Opposite Case**
@@ -1071,6 +1078,12 @@ Unicode expansions, CRLF, backward selections, and Undo. The translated editor
 core also passed ownership type checking. Validation used unmodified upstream
 **V 0.5.3 4880318** at source revision
 `4880318f140624698fa1803fe7e0bcc3163e347b`.
+
+Title and sentence case passed live Linux arm64 X11 palette and Undo checks.
+Regression tests covered accents, punctuation, leading digits, tabs, and
+backward selections in CRLF documents. The macOS AppKit suite, ownership
+checks, and ASan/UBSan passed with upstream **V 0.5.3 95e4da8** at source
+revision `95e4da818636ed97a98ad129390aa0426598043f`.
 
 Identifier case conversion passed live Linux arm64 X11 checks for all four
 palette commands and Undo. Document and integration tests covered acronym and

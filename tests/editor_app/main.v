@@ -188,6 +188,7 @@ fn main() {
 	check_transpose_characters() or { panic(err) }
 	check_convert_case() or { panic(err) }
 	check_identifier_case_commands() or { panic(err) }
+	check_title_and_sentence_case_commands() or { panic(err) }
 	check_case_toggle_commands() or { panic(err) }
 	check_select_line() or { panic(err) }
 	check_cut_line_without_clipboard() or { panic(err) }

@@ -543,6 +543,27 @@ fn test_base64_decode_rejects_invalid_input_without_editing() {
 	}
 }
 
+fn test_title_and_sentence_case_capitalize_after_punctuation_and_digits() {
+	original := ' \t«école» HTTPServer2Name  \r\n\t2026\t“CAFÉ” NEWS\r\n \t\r\n'
+	mut document := new_document(original.clone()) or { panic(err) }
+	anchor := document.len()
+	document.select_range(anchor, 0)
+	document.convert_text_case(document.selection_range(), .title) or { panic(err) }
+	title := ' \t«École» Http Server 2 Name  \r\n\t2026 “Café” News\r\n \t\r\n'
+	assert document.buffer.snapshot_value.text_with_line_endings() == title
+	assert document.cursor == 0 && document.anchor == document.len()
+	assert document.undo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == original
+	assert document.cursor == 0 && document.anchor == anchor
+
+	document.convert_text_case(document.selection_range(), .sentence) or { panic(err) }
+	sentence := ' \t«École» http server 2 name  \r\n\t2026 “Café” news\r\n \t\r\n'
+	assert document.buffer.snapshot_value.text_with_line_endings() == sentence
+	assert document.cursor == 0 && document.anchor == document.len()
+	assert document.undo() && document.redo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == sentence
+}
+
 fn test_identifier_case_preserves_line_margins_combining_marks_and_backward_selection() {
 	original := ' \tHTTPServer2Name  \n\tcafe\u0301Value\t\n \t\n  ΣΧ-ΟΣ \n'
 	mut document := new_document(original.replace('\n', '\r\n')) or { panic(err) }

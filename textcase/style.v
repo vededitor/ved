@@ -52,14 +52,16 @@ fn write_case_line(mut result strings.Builder, chars &[]rune, start int, end int
 	mut last := end
 	for last > first && utf8.is_space(chars[last - 1]) { last-- }
 
+	sentence_start := if style == .sentence { first_cased_index(chars, first, last) } else { -1 }
+	separate_whitespace := style in [.title, .sentence]
 	mut word_start := first
 	mut first_word := true
 	mut previous := rune(0)
 	for i in first .. last {
 		ch := chars[i]
-		if ch == ` ` || ch == `_` || ch == `-` {
+		if ch in [` `, `_`, `-`] || (separate_whitespace && utf8.is_space(ch)) {
 			if word_start < i {
-				write_case_word(mut result, chars, word_start, i, style, first_word)
+				write_case_word(mut result, chars, word_start, i, style, first_word, sentence_start)
 				first_word = false
 			}
 			word_start = i + 1
@@ -69,14 +71,14 @@ fn write_case_line(mut result strings.Builder, chars &[]rune, start int, end int
 		// Keep the base character's case across combining marks.
 		if unicode.is_mark(ch) { continue }
 		if word_start < i && case_boundary(chars, previous, i, last) {
-			write_case_word(mut result, chars, word_start, i, style, first_word)
+			write_case_word(mut result, chars, word_start, i, style, first_word, sentence_start)
 			first_word = false
 			word_start = i
 		}
 		previous = ch
 	}
 	if word_start < last {
-		write_case_word(mut result, chars, word_start, last, style, first_word)
+		write_case_word(mut result, chars, word_start, last, style, first_word, sentence_start)
 	}
 	for i in last .. end { result.write_rune(chars[i]) }
 }
@@ -100,7 +102,14 @@ fn case_boundary(chars &[]rune, previous rune, index int, end int) bool {
 	return false
 }
 
-fn write_case_word(mut result strings.Builder, chars &[]rune, start int, end int, style Style, first bool) {
+fn first_cased_index(chars &[]rune, start int, end int) int {
+	for index in start .. end {
+		if !unicode.is_mark(chars[index]) && editing_cased_property(chars[index]) { return index }
+	}
+	return -1
+}
+
+fn write_case_word(mut result strings.Builder, chars &[]rune, start int, end int, style Style, first bool, sentence_start int) {
 	if !first {
 		match style {
 			.snake { result.write_u8(`_`) }
@@ -109,13 +118,18 @@ fn write_case_word(mut result strings.Builder, chars &[]rune, start int, end int
 			else {}
 		}
 	}
-	mut offset := start
-	if style == .upper_camel || style == .title || (style == .lower_camel && !first)
-		|| (style == .sentence && first) {
-		write_uppercase_rune(mut result, chars[start])
-		offset++
+	capital := match style {
+		.title { first_cased_index(chars, start, end) }
+		.sentence { sentence_start }
+		.upper_camel { start }
+		.lower_camel { if first { -1 } else { start } }
+		else { -1 }
 	}
-	for index in offset .. end {
-		write_lowercase_rune(mut result, chars, index, start, end)
+	for index in start .. end {
+		if index == capital {
+			write_uppercase_rune(mut result, chars[index])
+		} else {
+			write_lowercase_rune(mut result, chars, index, start, end)
+		}
 	}
 }
