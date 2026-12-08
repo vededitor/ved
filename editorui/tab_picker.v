@@ -42,7 +42,7 @@ fn (mut editor Editor) reset_tab_matches() {
 	editor.status = ''
 }
 
-fn (mut editor Editor) activate_tab_match(index int) {
+fn (mut editor Editor) activate_tab_match(index int, keep_open bool) {
 	if index >= editor.tab_picker.matches.len { return }
 	target := editor.tab_picker.matches[index].id
 	match editor.prompt {
@@ -60,6 +60,7 @@ fn (mut editor Editor) activate_tab_match(index int) {
 			}
 		}
 		else {
+			if keep_open { editor.promote_preview_tab(target) }
 			editor.activate_tab(target)
 			editor.focus_document()
 		}
@@ -72,7 +73,7 @@ fn (mut editor Editor) activate_tab_match(index int) {
 fn (mut editor Editor) click_tab_match(x f64, y f64) {
 	layout := editor.picker_layout(editor.tab_picker.selected, picker_row_height)
 	index := layout.row_at(x, y) or { return }
-	editor.activate_tab_match(index)
+	editor.activate_tab_match(index, false)
 }
 
 fn (mut editor Editor) draw_tab_picker() ! {
@@ -126,7 +127,14 @@ fn (mut editor Editor) draw_tab_picker() ! {
 		match kind {
 			.closed_tab_picker { '↑ ↓  Select     Enter  Reopen     Esc  Close' }
 			.recent_file_picker { '↑ ↓  Select     Enter  Open     Esc  Close' }
-			else { '↑ ↓  Select     Enter  Switch     Esc  Close' }
+			else {
+				target := editor.tab_picker.matches[editor.tab_picker.selected].id
+				if editor.tabs[target].preview {
+					'Enter  Switch     Shift+Enter  Keep Open     Esc  Close'
+				} else {
+					'↑ ↓  Select     Enter  Switch     Esc  Close'
+				}
+			}
 		}
 	}
 	editor.window.draw_ui_text(&hint, left, layout.top + layout.height - 23, 12, editor.theme.muted)!

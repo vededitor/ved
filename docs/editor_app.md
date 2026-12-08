@@ -291,6 +291,7 @@ arrows when tabs are hidden. The picker lists all open tabs in strip order.
 Type part of a filename or path to filter the list, then press Enter or click a
 result to switch. The picker shows each file's directory for disambiguation,
 marks tabs with unsaved edits, and shows preview filenames in italics.
+Press **Shift+Enter** to switch to a preview and keep it open as a regular tab.
 
 Ctrl+1 through Ctrl+8 select tabs from left to right, including tabs hidden by
 overflow. If the requested position is past the end, the editor selects the
@@ -1083,6 +1084,11 @@ to place directory labels. Editor integration, live AppKit and Linux arm64
 X11, ownership checks, and ASan/UBSan passed with upstream
 **V 0.5.3 e05efe6** at source revision
 `e05efe671cf1b949d0e6cf6769bb29a4013f4579`.
+
+Shift+Enter in Switch Tab keeps the selected preview open on macOS. Editor
+integration, live AppKit and Linux arm64 X11, ownership checks, and ASan/UBSan
+passed with upstream **V 0.5.3 38ce41e** at source revision
+`38ce41e7e8cb3e37993c379d6f6cfea49216c9bc`.
 
 Keep Preview Tab works from the Command Palette and the tab context menu.
 Editor integration, live AppKit and Linux arm64 X11, ownership checks, and

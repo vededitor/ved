@@ -95,6 +95,15 @@ xdotool mousemove --window "$window_id" 335 97 mousedown 1 mousemove --window "$
 xdotool mousemove --window "$window_id" 38 50 click 1
 xdotool mousemove --window "$window_id" 52 74 click 1
 wait_for_tab nested.txt
+xdotool key --clearmodifiers ctrl+1
+wait_for_tab roundtrip.txt
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Switch Tab'
+xdotool key --clearmodifiers Return
+xdotool type --clearmodifiers --delay 15 'nested.txt'
+xdotool key --clearmodifiers shift+Return
+wait_for_tab nested.txt
+printf 'X11 application: Shift+Enter switches to a regular tab from Switch Tab\n'
 xdotool key --clearmodifiers ctrl+o
 xdotool type --clearmodifiers --delay 15 './zcomment.v:1:4'
 xdotool key --clearmodifiers Return

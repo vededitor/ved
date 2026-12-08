@@ -743,7 +743,10 @@ fn check_switch_tab(root &string) ! {
 	click_tab(mut editor, 986)
 	assert editor.prompt == .none && editor.document().path == os.real_path(first)
 	println('editor integration: switching tabs by path, keyboard, and mouse preserves tab order and supports overflow')
-	$if macos { check_switch_tab_preview_style(root)! }
+	$if macos {
+		check_switch_tab_preview_style(root)!
+		check_switch_tab_keeps_preview(root)!
+	}
 }
 
 fn check_switch_tab_preview_style(root &string) ! {
@@ -759,27 +762,68 @@ fn check_switch_tab_preview_style(root &string) ! {
 	click_project_file(mut editor, 1, 1)!
 	assert editor.document().path == os.real_path(path)
 	send(mut editor, platform.key_escape, 0, '')
-	preview := switch_tab_raster(mut editor, &name)!
+	preview := switch_tab_raster(mut editor)!
+	send(mut editor, 0, 0, name.clone())
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .none && editor.document().path == os.real_path(path)
 
 	open_command_palette(mut editor, 'Keep Preview Tab')
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .none
-	regular := switch_tab_raster(mut editor, &name)!
+	regular := switch_tab_raster(mut editor)!
 	assert preview != regular
 	println('editor integration: Switch Tab shows a preview filename in a different type style while keeping it searchable')
 }
 
-fn switch_tab_raster(mut editor editorui.Editor, name &string) !u64 {
+fn switch_tab_raster(mut editor editorui.Editor) !u64 {
 	open_command_palette(mut editor, 'Switch Tab')
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .tab_picker
-	send(mut editor, 0, 0, name.clone())
+	// Select Untitled so the footer is the same in both renders.
+	send(mut editor, platform.key_up, 0, '')
 	editor.frame()!
 	// Compare the picker after masking the tab bar's own preview styling.
 	editor.window.fill_rect(platform.Rect{ x: 0, y: 0, width: 760, height: 48 }, platform.Color{})!
 	return editor.window.pixel_checksum()
+}
+
+fn check_switch_tab_keeps_preview(root &string) ! {
+	project := os.join_path(*root, 'keep preview from switcher')
+	os.mkdir_all(project)!
+	for name in ['a.txt', 'b.txt', 'c.txt'] {
+		os.write_file(os.join_path(project, name), name)!
+	}
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 390)!, 760, 390)!
+	enter := platform.key_enter
+	shift := platform.mod_shift
+	editor.open_path(project.clone())!
+	click_project_file(mut editor, 0, 1)!
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, platform.key_end, shift, '')
+	send(mut editor, `1`, platform.mod_super, '')
+	open_command_palette(mut editor, 'Switch Tab')
+	send(mut editor, enter, 0, '')
+	send(mut editor, 0, 0, 'no such file')
+	send(mut editor, enter, shift, '')
+	assert editor.prompt == .tab_picker && editor.document().path.len == 0
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, 0, 0, 'a.txt')
+	send(mut editor, enter, shift, '')
+	assert editor.prompt == .none && editor.document().selected_text() == 'a.txt'
+
+	click_project_file(mut editor, 1, 1)!
+	assert editor.document().text() == 'b.txt'
+	send(mut editor, `2`, platform.mod_super, '')
+	assert editor.document().text() == 'a.txt' && editor.document().selected_text() == 'a.txt'
+	open_command_palette(mut editor, 'Switch Tab')
+	send(mut editor, enter, 0, '')
+	send(mut editor, 0, 0, 'b.txt')
+	send(mut editor, enter, 0, '')
+	assert editor.document().text() == 'b.txt'
+	click_project_file(mut editor, 2, 1)!
+	send(mut editor, `3`, platform.mod_super, '')
+	assert editor.document().text() == 'c.txt'
+	println('editor integration: Shift+Enter keeps the filtered preview tab and Enter switches without keeping it')
 }
 
 fn check_reopen_closed_tabs(root &string) ! {

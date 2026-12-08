@@ -290,6 +290,8 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		editorplatform.key_enter {
 			if editor.prompt == .go_to_line {
 				editor.submit_line_prompt(modifiers == editorplatform.mod_shift)
+			} else if editor.prompt == .tab_picker && modifiers == editorplatform.mod_shift {
+				editor.activate_tab_match(editor.tab_picker.selected, true)
 			} else {
 				editor.submit_prompt(control)
 			}
@@ -345,7 +347,7 @@ fn (mut editor Editor) submit_prompt(all bool) {
 		return
 	}
 	if editor.is_tab_picker() {
-		editor.activate_tab_match(editor.tab_picker.selected)
+		editor.activate_tab_match(editor.tab_picker.selected, false)
 		return
 	}
 	if editor.prompt == .bookmark_picker {

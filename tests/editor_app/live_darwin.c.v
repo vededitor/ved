@@ -1366,6 +1366,7 @@ fn check_live_project_search_keeps_preview(directory &string) ! {
 	first := os.join_path(project, 'a.txt')
 	os.write_file(first, 'before needle after')!
 	os.write_file(os.join_path(project, 'b.txt'), 'another file')!
+	os.write_file(os.join_path(project, 'c.txt'), 'last file')!
 	window := platform.open('Zed V project search preview test'.to_owned(), 740, 420)!
 	mut editor := editorui.new_editor(editorapp.new_untitled(), window, 740, 420)!
 	defer { editor.window.drop() }
@@ -1388,4 +1389,19 @@ fn check_live_project_search_keeps_preview(directory &string) ! {
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().path == os.real_path(first) && editor.document().selected_text() == 'needle'
 	println('editor integration: a project search result keeps the tab through a native AppKit preview click')
+	open_command_palette(mut editor, 'Switch Tab')
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, 0, 0, 'b.txt')
+	assert C.zp_test_post_key(c'\r', 36, 2) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none && editor.document().text() == 'another file'
+	assert C.zp_test_send_primary_click(left + 60, 98, 1, 0) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert C.zp_test_send_primary_click(left + 60, 98, 0, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
+	assert editor.document().text() == 'last file'
+	assert C.zp_test_post_key(c'3', 20, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == 'another file'
+	println('editor integration: native AppKit Shift+Enter keeps a preview from Switch Tab')
 }
