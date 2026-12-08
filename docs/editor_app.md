@@ -310,11 +310,11 @@ The editor keeps up to 20 recently closed file tabs in the current window.
 Use **Reopen Closed Tab** to reopen the latest one, or run **Recently Closed
 Tabs** from the Command Palette to search the list by filename or path. Press
 Enter or click a result to reopen it. The editor reads the current file from
-disk and restores the tab's place, caret, selection, soft wrap, and line number
-settings. If the file is already open, the editor focuses its existing
-buffer. Use **Go Back** to return to your previous location after reopening a
-tab. If opening a result fails, the picker stays open so you can choose another
-tab.
+disk and restores the tab's place, caret, selection, scroll position, soft
+wrap, and line number settings. If the file is already open, the editor
+focuses its existing buffer. Use **Go Back** to return to your previous
+location after reopening a tab. If opening a result fails, the picker stays
+open so you can choose another tab.
 
 **Recently Opened Files** lists up to 64 files opened or newly saved in the
 current window, newest first. Filter by filename or path, then press Enter or
@@ -1044,6 +1044,11 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+Reopened tabs restore their saved viewport, including when the caret was
+offscreen. Editor integration, live AppKit and Linux arm64 X11, ownership
+checks, and ASan/UBSan passed with upstream **V 0.5.3 22e5a5a** at source
+revision `22e5a5a28d7cf558c30aca05e6057da260fb2af1`.
 
 Reopen Closed Tab and the Recently Closed Tabs picker record the previous
 location in navigation history. Editor integration, live AppKit and Linux

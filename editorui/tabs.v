@@ -230,6 +230,7 @@ fn (mut editor Editor) close_tabs_to_left(keep int) {
 }
 
 fn (mut editor Editor) begin_close_tabs(action PendingAction, keep int) {
+	if editor.follow_cursor { editor.ensure_visible() or {} }
 	editor.pending = action
 	editor.tab_to_keep = keep
 	editor.tab_after_close = keep

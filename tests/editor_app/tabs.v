@@ -773,6 +773,53 @@ fn check_reopen_closed_tabs(root &string) ! {
 	send(mut editor, `t`, reopen_key, '')
 	assert editor.document().text() == 'third'
 	println('editor integration: reopened file tabs, tab order, restored selection and wrap, and discarded edits passed')
+	check_reopen_closed_tab_viewport(root)!
+}
+
+fn check_reopen_closed_tab_viewport(root &string) ! {
+	width := 480
+	height := 320
+	path := os.join_path(*root, 'reopen-viewport.txt')
+	content := '0123456789abcdef'.repeat(20)
+	mut rows := []string{cap: 60}
+	for line in 1 .. 61 { rows << 'row ${line} ${content}' }
+	os.write_file(path, rows.join('\n'))!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(width, height)!, width, height)!
+	control := platform.mod_control
+	reopen := control | platform.mod_shift
+	editor.open_path(path.clone())!
+	initial := navigation_view_checksum(mut editor, width, height)!
+	scroll := platform.Event{ kind: .scroll, x: 200, y: 160, wheel_x: 2, wheel_y: 5 }
+	editor.handle_event(&scroll)!
+	saved := navigation_view_checksum(mut editor, width, height)!
+	assert initial != saved && editor.document().cursor == 0
+	send(mut editor, `w`, control, '')
+	send(mut editor, `t`, reopen, '')
+	assert editor.document().path == os.real_path(path) && editor.document().cursor == 0
+	assert navigation_view_checksum(mut editor, width, height)! == saved
+
+	// Closing before the next frame still saves the view after a caret move.
+	send(mut editor, platform.key_end, control, '')
+	send(mut editor, `w`, control, '')
+	send(mut editor, `t`, reopen, '')
+	assert editor.document().cursor == editor.document().len()
+	at_end := navigation_view_checksum(mut editor, width, height)!
+	send(mut editor, platform.key_end, control, '')
+	assert navigation_view_checksum(mut editor, width, height)! == at_end
+
+	send(mut editor, `w`, control, '')
+	short := 'start\nshort'
+	os.write_file(path, short)!
+	open_command_palette(mut editor, 'Recently Closed Tabs')
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().text() == short && editor.document().cursor == short.len
+	shortened := navigation_view_checksum(mut editor, width, height)!
+	send(mut editor, platform.key_home, control, '')
+	editor.frame()!
+	send(mut editor, platform.key_end, control, '')
+	assert navigation_view_checksum(mut editor, width, height)! == shortened
+	println('editor integration: reopened tabs preserve a view away from the caret and recover from shorter files')
 }
 
 fn check_switch_last_active_tab(root &string) ! {

@@ -23,8 +23,10 @@ mut:
 }
 
 fn (mut editor Editor) remember_closed_tab(index int) {
+	if !editor.tabs[index].document.has_saved_file() { return }
+	// Keyboard events can close a tab before a pending caret reveal is drawn.
+	if index == editor.active_tab && editor.follow_cursor { editor.ensure_visible() or {} }
 	tab := &editor.tabs[index]
-	if !tab.document.has_saved_file() { return }
 	closed := ClosedFileTab{
 		path:              tab.document.path.clone()
 		index:             index
@@ -73,11 +75,25 @@ fn (mut editor Editor) reopen_closed_tab_at(history_index int) ! {
 		target := imin(editor.closed_tabs[history_index].index, editor.tabs.len)
 		editor.closed_tabs.delete(history_index)
 		editor.insert_tab(tab, target)
-		editor.follow_cursor = true
+		editor.clamp_reopened_viewport() or {}
 		target
 	}
 	editor.record_navigation(origin)
 	editor.remember_recent_file(index)
+}
+
+fn (mut editor Editor) clamp_reopened_viewport() ! {
+	active := editor.active_tab
+	if editor.tabs[active].scroll_row >= editor.document().line_count() {
+		top := editor.last_page_top()!
+		editor.set_display_top(top)
+	}
+	offset := editor.tabs[active].scroll_x
+	if offset > 0 {
+		lines := editor.visible_display_lines()!
+		limit := editor.horizontal_scrollbar_limit(&lines, 0)!
+		editor.set_horizontal_scroll_offset(offset, limit)
+	}
 }
 
 fn (closed &ClosedFileTab) read_tab() !Tab {
