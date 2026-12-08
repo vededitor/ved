@@ -343,6 +343,7 @@ fn check_live_compact_project(directory &string) ! {
 	assert editor.document().path == os.real_path(created) && os.read_file(created)! == ''
 	assert C.zp_test_post_key(c'd', 2, 1) != 0
 	pump_appkit(mut editor, .key_down)
+	wait_for_project_duplicate(mut editor)!
 	assert editor.prompt == .rename_project_entry
 	assert editor.document().path == os.real_path(os.join_path(os.dir(created), 'created copy.txt'))
 	send(mut editor, 0, 0, 'snapshot')

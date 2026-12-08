@@ -176,7 +176,23 @@ fn read_project_names(directory &string) ![]string {
 }
 
 fn visible_project_name(name &string) bool {
-	return *name != '.git' && utf8.validate_str(*name)
+	// A running copy publishes its destination only after staging is complete.
+	return *name != '.git' && !is_project_copy_stage(name) && utf8.validate_str(*name)
+}
+
+fn is_project_copy_stage(name &string) bool {
+	prefix := '.zed-v-copy-'
+	if !name.starts_with(prefix) { return false }
+	mut delimiter := -1
+	for index in prefix.len .. name.len {
+		byte := (*name)[index]
+		if byte == `-` && delimiter < 0 && index > prefix.len {
+			delimiter = index
+		} else if byte < `0` || byte > `9` {
+			return false
+		}
+	}
+	return delimiter >= 0 && delimiter + 1 < name.len
 }
 
 fn project_entry_type(path &string) os.FileType {

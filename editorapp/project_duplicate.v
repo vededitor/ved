@@ -2,13 +2,49 @@
 module editorapp
 
 import os
+import strings
+
+$if linux {
+	#flag -pthread
+}
 
 $if linux || macos {
 	#include "@VMODROOT/editorapp/project_duplicate.h"
-	fn C.zed_v_duplicate_project_entry(parent int, source &char, destination &char, folder int) int
+	fn C.zed_v_start_project_duplicate(parent int, source &char, stem_size int, folder int, reserved &char, reserved_size int) voidptr
+	fn C.zed_v_project_duplicate_ready(job voidptr) int
+	fn C.zed_v_project_duplicate_result(job voidptr, error_code &int) &char
+	fn C.zed_v_wait_project_duplicate(job voidptr)
+	fn C.zed_v_free_project_duplicate(job voidptr)
 }
 
-pub fn (tree &ProjectTree) duplicate_entry(index int, reserved_paths &[]string) !ProjectEntryTarget {
+pub struct ProjectDuplicate implements Owned {
+pub:
+	root        string
+	source_path string
+	folder      bool
+mut:
+	relative_parent string
+	worker ProjectDuplicateWorker
+}
+
+struct ProjectDuplicateWorker implements Owned, Drop {
+mut:
+	handle voidptr
+}
+
+@[markused]
+fn (mut worker ProjectDuplicateWorker) drop() {
+	$if linux || macos {
+		if worker.handle != unsafe { nil } {
+			// The worker owns its descriptor and input. Join at teardown
+			// so normal shutdown cannot leave a partial staging copy.
+			C.zed_v_free_project_duplicate(worker.handle)
+			worker.handle = unsafe { nil }
+		}
+	}
+}
+
+pub fn (tree &ProjectTree) begin_duplicate_entry(index int, reserved_paths &[]string) !ProjectDuplicate {
 	relative := tree.relative_entry_path(index) or { return error('Select a project file or folder to duplicate.') }
 	defer { drop_owned(relative) }
 	$if linux || macos {
@@ -23,31 +59,68 @@ pub fn (tree &ProjectTree) duplicate_entry(index int, reserved_paths &[]string) 
 		folder := tree.entries[index].folder
 		dot := if folder { -1 } else { name.last_index_u8(`.`) }
 		stem_end := if dot > 0 { dot } else { name.len }
-		name_start := relative.len - name.len
-		mut number := 0
-		for {
-			suffix := if number == 0 { ' copy'.to_owned() } else { ' copy ${number}' }
-			defer { drop_owned(suffix) }
-			candidate := relative[..name_start + stem_end] + suffix + name[stem_end..]
-			defer { drop_owned(candidate) }
-			target := tree.entry_target(&candidate)!
-			number++
-			if target.path in *reserved_paths {
-				drop_owned(target)
-				continue
-			}
-			basename := candidate[name_start..]
+		prefix := source.path[..source.path.len - name.len]
+		defer { drop_owned(prefix) }
+		mut reserved_names := strings.new_builder(0)
+		defer { unsafe { reserved_names.free() } }
+		for path in *reserved_paths {
+			if path.len <= prefix.len || !path.starts_with(prefix) { continue }
+			basename := path[prefix.len..]
 			defer { drop_owned(basename) }
-			result := C.zed_v_duplicate_project_entry(parent.fd, &char(name.str), &char(basename.str), int(folder))
-			if result == 0 { return target }
-			if result < 0 {
-				cause := os.error_posix()
-				drop_owned(target)
-				return error('Cannot duplicate ${source.path}: ${cause}')
+			if !basename.contains('/') {
+				reserved_names.write_string(basename)
+				reserved_names.write_u8(0)
 			}
-			drop_owned(target)
+		}
+		reserved := reserved_names.str()
+		defer { drop_owned(reserved) }
+		handle := C.zed_v_start_project_duplicate(parent.fd, &char(name.str), stem_end, int(folder),
+			&char(reserved.str), reserved.len)
+		if handle == unsafe { nil } {
+			return error('Cannot start copying ${source.path}: ${os.error_posix()}')
+		}
+		return ProjectDuplicate{
+			root: tree.root.clone()
+			source_path: source.path.clone()
+			folder: folder
+			relative_parent: relative[..relative.len - name.len]
+			worker: ProjectDuplicateWorker{ handle: handle }
 		}
 	} $else {
 		return error('Duplicating project entries requires macOS or Linux.')
 	}
+}
+
+pub fn (job &ProjectDuplicate) ready() bool {
+	$if linux || macos {
+		return job.worker.handle != unsafe { nil } && C.zed_v_project_duplicate_ready(job.worker.handle) != 0
+	}
+	return false
+}
+
+pub fn (job &ProjectDuplicate) result() !ProjectEntryTarget {
+	$if linux || macos {
+		if !job.ready() { return error('The project copy has not finished.') }
+		mut code := 0
+		name := C.zed_v_project_duplicate_result(job.worker.handle, &code)
+		if code != 0 {
+			return error('Cannot duplicate ${job.source_path}: ${os.posix_get_error_msg(code)}')
+		}
+		basename := unsafe { cstring_to_vstring(name) }
+		defer { drop_owned(basename) }
+		relative := job.relative_parent + basename
+		defer { drop_owned(relative) }
+		return project_entry_target(&job.root, &relative)
+	} $else {
+		return error('Duplicating project entries requires macOS or Linux.')
+	}
+}
+
+pub fn (tree &ProjectTree) duplicate_entry(index int, reserved_paths &[]string) !ProjectEntryTarget {
+	job := tree.begin_duplicate_entry(index, reserved_paths)!
+	defer { drop_owned(job) }
+	$if linux || macos {
+		C.zed_v_wait_project_duplicate(job.worker.handle)
+	}
+	return job.result()
 }

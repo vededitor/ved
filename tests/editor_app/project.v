@@ -1099,6 +1099,15 @@ fn check_project_creation(root &string) ! {
 	println('editor integration: project creation, missing folders, selected folder defaults, save, and cancel passed')
 }
 
+fn wait_for_project_duplicate(mut editor editorui.Editor) ! {
+	deadline := time.sys_mono_now() + 5_000_000_000
+	for editor.project_duplicate_pending() && time.sys_mono_now() < deadline {
+		editor.run_step()!
+		time.sleep(time.millisecond)
+	}
+	if editor.project_duplicate_pending() { return error('Timed out waiting for a project copy.') }
+}
+
 fn check_project_duplicate(root &string) ! {
 	project := os.join_path(*root, 'duplicate-project')
 	folder := os.join_path(project, 'assets')
@@ -1119,6 +1128,8 @@ fn check_project_duplicate(root &string) ! {
 		open_command_palette(mut editor, 'Duplicate Project Entry')
 		send(mut editor, platform.key_enter, 0, '')
 	}
+	assert editor.project_duplicate_pending() && editor.prompt == .none
+	wait_for_project_duplicate(mut editor)!
 	assert editor.prompt == .rename_project_entry
 	assert editor.document().path == os.real_path(os.join_path(project, 'plan copy.txt'))
 	assert editor.document().text() == 'saved' && !editor.document().is_dirty()
@@ -1136,12 +1147,25 @@ fn check_project_duplicate(root &string) ! {
 	assert editor.prompt == .project_menu
 	for _ in 0 .. 6 { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, platform.key_enter, 0, '')
+	wait_for_project_duplicate(mut editor)!
 	assert editor.prompt == .rename_project_entry
 	assert os.read_file(os.join_path(project, 'assets copy', '資料', 'example.txt'))! == 'nested copy'
 	assert editor.document().path == os.real_path(original) && editor.document().is_dirty()
 	send(mut editor, platform.key_escape, 0, '')
 	assert editor.prompt == .none && os.is_dir(os.join_path(project, 'assets copy'))
-	println('editor integration: project duplication copies saved file contents and nested folders and selects the copy for rename')
+
+	reveal_active_project_file(mut editor)
+	open_command_palette(mut editor, 'Duplicate Project Entry')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.project_duplicate_pending() && editor.prompt == .none
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, 0, 0, ' during copy')
+	wait_for_project_duplicate(mut editor)!
+	assert editor.prompt == .none && editor.document().path == os.real_path(original)
+	assert editor.document().text() == 'saved and edited during copy'
+	assert os.read_file(os.join_path(project, 'plan copy.txt'))! == 'saved'
+	println('editor integration: background duplication keeps file editing responsive and selects the copy for rename when focus stays in the sidebar')
 }
 
 fn check_project_rename(root &string) ! {

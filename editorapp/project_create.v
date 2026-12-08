@@ -22,7 +22,11 @@ mut:
 }
 
 pub fn (tree &ProjectTree) entry_target(relative &string) !ProjectEntryTarget {
-	if tree.root.len == 0 { return error('Open a project folder first.') }
+	return project_entry_target(&tree.root, relative)
+}
+
+fn project_entry_target(root &string, relative &string) !ProjectEntryTarget {
+	if root.len == 0 { return error('Open a project folder first.') }
 	check_path(relative)!
 	if relative.starts_with('/') { return error('Enter a path relative to the project folder.') }
 	parts := relative.split('/')
@@ -32,7 +36,7 @@ pub fn (tree &ProjectTree) entry_target(relative &string) !ProjectEntryTarget {
 			return error('Enter a project-relative path with a valid file or folder name.')
 		}
 	}
-	return ProjectEntryTarget{ path: os.join_path(tree.root, *relative), root: tree.root.clone(), parts: parts }
+	return ProjectEntryTarget{ path: os.join_path(*root, *relative), root: root.clone(), parts: parts }
 }
 
 fn valid_project_component(name &string) bool {

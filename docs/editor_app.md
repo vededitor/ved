@@ -758,9 +758,10 @@ Recently closed tabs also follow the new paths.
 
 Choose **Duplicate** from the sidebar menu or run **Duplicate Project Entry**
 from the Command Palette. On macOS, Cmd+D also duplicates the selected entry.
-The copy appears beside the original with ` copy` appended to its name and a
-number if needed. A file copy opens in a tab using the saved contents, and the
-copy's name is selected for editing. Escape keeps the generated name.
+The copy runs in the background and appears beside the original with ` copy`
+appended to its name and a number if needed. If you stay on the original
+selection, a file copy opens in a tab using the saved contents and the copy's
+name is selected for editing. Escape keeps the generated name.
 
 Choose **Move** from the sidebar menu or run **Move Project Entry** to move a
 file or folder. Enter the destination path relative to the project root,

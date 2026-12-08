@@ -5,7 +5,10 @@
 #include "project_rename.h"
 #include <dirent.h>
 #include <limits.h>
+#include <pthread.h>
+#include <stdatomic.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
 
@@ -188,5 +191,103 @@ static int zed_v_duplicate_project_entry(int parent, const char *source, const c
     unlinkat(parent, stage, AT_REMOVEDIR);
     errno = saved;
     return result;
+}
+
+typedef struct {
+    pthread_t thread;
+    atomic_int ready;
+    int parent;
+    int folder;
+    int stem_size;
+    int error;
+    int joined;
+    char *source;
+    char *reserved;
+    char *destination;
+} ZedVProjectDuplicate;
+
+static int zed_v_duplicate_name_reserved(const char *reserved, const char *name) {
+    for (const char *item = reserved; *item; item += strlen(item) + 1) {
+        if (strcmp(item, name) == 0) return 1;
+    }
+    return 0;
+}
+
+static void *zed_v_run_project_duplicate(void *argument) {
+    ZedVProjectDuplicate *job = argument;
+    const char *extension = job->source + job->stem_size;
+    size_t capacity = strlen(job->source) + 32;
+    for (unsigned int number = 0;; ++number) {
+        if (number == 0) {
+            snprintf(job->destination, capacity, "%.*s copy%s", job->stem_size, job->source, extension);
+        } else {
+            snprintf(job->destination, capacity, "%.*s copy %u%s", job->stem_size, job->source, number, extension);
+        }
+        if (zed_v_duplicate_name_reserved(job->reserved, job->destination)) continue;
+        int result = zed_v_duplicate_project_entry(job->parent, job->source, job->destination, job->folder);
+        if (result > 0) continue;
+        if (result < 0) job->error = errno;
+        break;
+    }
+    close(job->parent);
+    atomic_store_explicit(&job->ready, 1, memory_order_release);
+    return NULL;
+}
+
+static ZedVProjectDuplicate *zed_v_start_project_duplicate(int parent, const char *source, int stem_size,
+                                                          int folder, const char *reserved, int reserved_size) {
+    ZedVProjectDuplicate *job = calloc(1, sizeof(*job));
+    if (!job) return NULL;
+    job->parent = fcntl(parent, F_DUPFD_CLOEXEC, 0);
+    if (job->parent < 0) {
+        int error = errno;
+        free(job);
+        errno = error;
+        return NULL;
+    }
+    job->folder = folder;
+    job->stem_size = stem_size;
+    job->source = strdup(source);
+    job->reserved = malloc((size_t)reserved_size + 1);
+    job->destination = malloc(strlen(source) + 32);
+    int error = ENOMEM;
+    if (job->source && job->reserved && job->destination) {
+        memcpy(job->reserved, reserved, (size_t)reserved_size);
+        job->reserved[reserved_size] = '\0';
+        atomic_init(&job->ready, 0);
+        error = pthread_create(&job->thread, NULL, zed_v_run_project_duplicate, job);
+        if (error == 0) return job;
+    }
+    close(job->parent);
+    free(job->source);
+    free(job->reserved);
+    free(job->destination);
+    free(job);
+    errno = error;
+    return NULL;
+}
+
+static int zed_v_project_duplicate_ready(const ZedVProjectDuplicate *job) {
+    return atomic_load_explicit(&job->ready, memory_order_acquire);
+}
+
+static const char *zed_v_project_duplicate_result(const ZedVProjectDuplicate *job, int *error) {
+    *error = job->error;
+    return job->destination;
+}
+
+static void zed_v_wait_project_duplicate(ZedVProjectDuplicate *job) {
+    if (!job->joined) {
+        pthread_join(job->thread, NULL);
+        job->joined = 1;
+    }
+}
+
+static void zed_v_free_project_duplicate(ZedVProjectDuplicate *job) {
+    zed_v_wait_project_duplicate(job);
+    free(job->source);
+    free(job->reserved);
+    free(job->destination);
+    free(job);
 }
 #endif
