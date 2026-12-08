@@ -53,6 +53,14 @@ fn check_live_macos(path &string) {
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().text() == initial && editor.document().cursor == 0
 
+	assert C.zp_test_post_key(c'J', 38, 3) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == 'First lineSecond line\n'
+	assert editor.document().cursor == 'First line'.len
+	assert C.zp_test_post_key(c'z', 6, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == initial && editor.document().cursor == 0
+
 	background_save := os.join_path(os.dir(*path), 'appkit-save-all.txt')
 	editor.open_path(background_save.clone()) or { panic(err) }
 	assert C.zp_test_post_key(c'a', 0, 0) != 0

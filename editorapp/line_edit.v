@@ -104,6 +104,14 @@ pub fn (mut d Document) join_lines() ! {
 }
 
 pub fn (mut d Document) join_lines_with_highlights(mut highlights SyntaxHighlights) ! {
+	d.join_lines_impl(mut highlights, true)!
+}
+
+pub fn (mut d Document) join_lines_without_spaces(mut highlights SyntaxHighlights) ! {
+	d.join_lines_impl(mut highlights, false)!
+}
+
+fn (mut d Document) join_lines_impl(mut highlights SyntaxHighlights, insert_whitespace bool) ! {
 	if d.read_only { return error('The document is read-only.') }
 	rows := d.selected_rows()
 	last := imin(d.last_content_row(), imax(rows.first + 1, rows.last))
@@ -113,7 +121,7 @@ pub fn (mut d Document) join_lines_with_highlights(mut highlights SyntaxHighligh
 	mut marker := highlights.line_comment_for_join(text, rows.first, d.line_start(rows.first)).marker
 	mut edits := []tb.TextEdit{cap: last - rows.first}
 	first_end := d.line_end(rows.first)
-	mut needs_space := d.needs_join_separator(d.line_start(rows.first), first_end)
+	mut needs_space := insert_whitespace && d.needs_join_separator(d.line_start(rows.first), first_end)
 	mut shift := 0
 	mut cursor := 0
 	for row in rows.first .. last {
@@ -129,7 +137,7 @@ pub fn (mut d Document) join_lines_with_highlights(mut highlights SyntaxHighligh
 		cursor = start + shift
 		shift += separator.len - (end - start)
 		edits << tb.TextEdit{ range: tb.Range[int]{ start: start, end: end }, text: separator }
-		if end < next_end { needs_space = d.needs_join_separator(end, next_end) }
+		if insert_whitespace && end < next_end { needs_space = d.needs_join_separator(end, next_end) }
 	}
 	d.apply_separate_edits(edits, SelectionState{ anchor: cursor, cursor: cursor })
 }

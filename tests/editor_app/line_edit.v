@@ -59,7 +59,16 @@ fn check_join_line_comments() ! {
 	open_command_palette(mut editor, 'Join Lines')
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .none && editor.document().text() == 'value := 42 // café tastes good\n'
-	println('editor integration: Join Lines merges line comments from the keyboard and Command Palette')
+	send(mut editor, `z`, platform.mod_control, '')
+	send(mut editor, `j`, platform.mod_control | platform.mod_shift, '')
+	assert editor.document().text() == 'value := 42 // cafétastes good\n'
+	assert editor.document().cursor == 'value := 42 // café'.len
+	send(mut editor, `z`, platform.mod_control, '')
+	assert editor.document().text() == original && editor.document().cursor == 0
+	open_command_palette(mut editor, 'Join Lines Without Spaces')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'value := 42 // cafétastes good\n'
+	println('editor integration: both join commands merge line comments from the keyboard and Command Palette')
 }
 
 fn check_delete_to_line_edges() ! {

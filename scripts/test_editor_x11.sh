@@ -689,6 +689,16 @@ xdotool key --clearmodifiers ctrl+Home ctrl+j ctrl+a ctrl+c
 wait_for_clipboard '/// first second'
 xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
 wait_for_clipboard $'/// first\n  /// second'
+xdotool key --clearmodifiers ctrl+Home ctrl+shift+j ctrl+a ctrl+c
+wait_for_clipboard '/// firstsecond'
+xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
+wait_for_clipboard $'/// first\n  /// second'
+xdotool key --clearmodifiers ctrl+Home ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Join Lines Without Spaces'
+xdotool key --clearmodifiers Return ctrl+a ctrl+c
+wait_for_clipboard '/// firstsecond'
+xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
+wait_for_clipboard $'/// first\n  /// second'
 matching_file="$test_directory/match-indent.v"
 printf 'before\n    here\n' > "$matching_file"
 xdotool key --clearmodifiers ctrl+o

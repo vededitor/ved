@@ -75,6 +75,7 @@ enum EditorCommand {
 	delete_to_end_of_line
 	transpose_characters
 	join_lines
+	join_lines_without_spaces
 	sort_lines
 	sort_lines_case_insensitive
 	sort_lines_by_length
@@ -134,7 +135,7 @@ fn shortcut_command(key u64, shift bool) ?EditorCommand {
 		`]` { .indent_lines }
 		`[` { .outdent_lines }
 		`k` { if shift { ?EditorCommand(.delete_lines) } else { none } }
-		`j` { if !shift { ?EditorCommand(.join_lines) } else { none } }
+		`j` { if shift { EditorCommand.join_lines_without_spaces } else { EditorCommand.join_lines } }
 		`\\`, `|` { if shift { ?EditorCommand(.jump_to_bracket) } else { none } }
 		`a` { .select_all }
 		`i` { if !shift { ?EditorCommand(.select_line) } else { none } }
@@ -311,6 +312,11 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		.transpose_characters { editor.transpose_characters()! }
 		.join_lines {
 			editor.tabs[active].document.join_lines_with_highlights(mut editor.tabs[active].highlights) or {
+				editor.report(err.msg())
+			}
+		}
+		.join_lines_without_spaces {
+			editor.tabs[active].document.join_lines_without_spaces(mut editor.tabs[active].highlights) or {
 				editor.report(err.msg())
 			}
 		}

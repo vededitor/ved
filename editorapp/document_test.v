@@ -1006,6 +1006,29 @@ fn test_join_lines_combines_matching_doc_comments_and_preserves_crlf() {
 	assert document.buffer.snapshot_value.text_with_line_endings() == expected
 }
 
+fn test_join_lines_without_spaces_preserves_existing_spacing_and_crlf() {
+	original := '  /// café\r\n \t\r\n\t/// 🙂 \t\r\n    /// fin\r\nuntouched\r\n'
+	mut document := new_document(original.clone()) or { panic(err) }
+	document.path = 'example.rs'
+	mut highlights := SyntaxHighlights{}
+	defer { drop_owned(highlights) }
+	anchor := document.line_start(4)
+	document.select_range(anchor, 2)
+	document.join_lines_without_spaces(mut highlights) or { panic(err) }
+	expected := '  /// café🙂 \tfin\r\nuntouched\r\n'
+	assert document.buffer.snapshot_value.text_with_line_endings() == expected
+	assert document.cursor == '  /// café🙂 \t'.len && !document.has_selection()
+	assert document.undo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == original
+	assert document.anchor == anchor && document.cursor == 2
+	assert document.redo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == expected
+	document.set_cursor(document.len(), false)
+	revision := document.revision()
+	document.join_lines_without_spaces(mut highlights) or { panic(err) }
+	assert document.revision() == revision
+}
+
 fn test_join_lines_preserves_slashes_inside_strings_and_block_comments() {
 	mut literal := new_document('let text = r#"first\n// second\n// third"#;\n') or { panic(err) }
 	literal.path = 'example.rs'

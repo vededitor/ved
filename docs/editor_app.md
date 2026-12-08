@@ -102,6 +102,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Delete to a line boundary | **Delete to Beginning of Line** / **Delete to End of Line** in the Command Palette |
 | Swap neighboring characters | **Transpose Characters** in the Command Palette |
 | Join the current line with the next line, or join selected lines | Ctrl+J |
+| Join lines without inserting a space | Ctrl+Shift+J or **Join Lines Without Spaces** in the Command Palette |
 | Sort lines | **Sort Lines** in the Command Palette |
 | Sort lines ignoring case | **Sort Lines (Ignore Case)** in the Command Palette |
 | Sort lines from shortest to longest | **Sort Lines by Length** in the Command Palette |
@@ -347,8 +348,10 @@ caret in one step.
 
 Ctrl+J joins selected lines or joins the current line with the next one. It
 removes leading indentation from the joined lines and inserts a space where
-needed. A final newline stays at the end of the file. Undo restores the previous
-text and selection in one step for either command.
+needed. **Join Lines Without Spaces** uses the same line boundaries and comment
+handling, and keeps the trailing whitespace on lines that contain text. Both
+commands preserve the final newline. Undo restores the previous text and
+selection in one step.
 
 Run **Sort Lines** from the Command Palette for a case-sensitive sort of the
 selected lines. With an empty selection, it sorts the whole file and keeps the
@@ -988,6 +991,12 @@ The tests covered matching documentation comments, inline comments, literal
 slashes, CRLF, and undo. Ownership checks and ASan/UBSan passed with unmodified
 upstream **V 0.5.3 26d1e45** at source revision
 `26d1e4512bceb25be87813a85ca4639da76faaad`.
+
+Join Lines Without Spaces passed the live macOS AppKit and Linux arm64 X11
+suites, ownership checks, and ASan/UBSan with unmodified upstream
+**V 0.5.3 f5d7cde** at source revision
+`f5d7cde6873fb44bd954c45b8a2d59726f5df7c6`. Tests covered both command entry
+points, CRLF, existing whitespace, and Undo of backward selections.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

@@ -82,6 +82,7 @@ const command_specs = [
 	CommandSpec{ .delete_to_end_of_line, 'Delete to End of Line', '' },
 	CommandSpec{ .transpose_characters, 'Transpose Characters', '' },
 	CommandSpec{ .join_lines, 'Join Lines', 'Ctrl+J' },
+	CommandSpec{ .join_lines_without_spaces, 'Join Lines Without Spaces', 'Ctrl+Shift+J' },
 	CommandSpec{ .sort_lines, 'Sort Lines', '' },
 	CommandSpec{ .sort_lines_case_insensitive, 'Sort Lines (Ignore Case)', '' },
 	CommandSpec{ .sort_lines_by_length, 'Sort Lines by Length', '' },
