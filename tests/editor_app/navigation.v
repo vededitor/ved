@@ -362,6 +362,7 @@ fn check_go_to_line_preview() ! {
 	check_go_to_line_clamped_preview()!
 	check_go_to_line_relative_columns()!
 	check_go_to_line_current_column()!
+	check_go_to_line_extend_selection()!
 	check_go_to_line_wrapped_last_page()!
 	check_go_to_line_relocated_prompt()!
 }
@@ -552,6 +553,43 @@ fn check_go_to_line_current_column() ! {
 	send(mut editor, `[`, platform.mod_control | platform.mod_alt, '')
 	assert editor.document().cursor == cursor
 	println('editor integration: Go to Line previews and jumps to a Unicode column on the current line')
+}
+
+fn check_go_to_line_extend_selection() ! {
+	text := 'first\r\né中🙂 tail\r\nthird\r\nlast'
+	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(480, 320)!, 480, 320)!
+	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 3 })
+	anchor := editor.document().cursor
+	revision := editor.document().revision()
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, ':4294967295')
+	editor.frame()!
+	assert editor.document().cursor == anchor && !editor.document().has_selection()
+	send(mut editor, platform.key_enter, platform.mod_shift, '')
+	assert editor.prompt == .none && editor.document().selected_text() == '🙂 tail'
+	assert editor.document().anchor == anchor && editor.document().cursor == editor.document().line_end(1)
+
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, ':0')
+	send(mut editor, platform.key_enter, platform.mod_shift, '')
+	assert editor.prompt == .go_to_line && editor.document().selected_text() == '🙂 tail'
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, 0, 0, '-1:2')
+	send(mut editor, platform.key_enter, platform.mod_shift, '')
+	assert editor.prompt == .none && editor.document().selected_text() == 'irst\né中'
+	assert editor.document().anchor == anchor && editor.document().cursor == 1
+
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '2:2')
+	send(mut editor, platform.key_enter, 0, '')
+	assert !editor.document().has_selection()
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 1, column: 1 }
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '2-3')
+	send(mut editor, platform.key_enter, platform.mod_shift, '')
+	assert editor.prompt == .none && editor.document().selected_text() == 'é中🙂 tail\nthird\n'
+	assert editor.document().revision() == revision
+	println('editor integration: Shift+Enter in Go to Line extends or reverses selections without moving their anchor')
 }
 
 fn check_go_to_line_wrapped_last_page() ! {

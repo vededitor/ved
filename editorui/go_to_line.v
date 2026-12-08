@@ -34,6 +34,31 @@ fn (editor &Editor) line_query(cursor editorapp.Position) ?LineQuery {
 	return LineQuery{ location: location }
 }
 
+fn (mut editor Editor) submit_line_prompt(extend bool) {
+	if editor.prompt_text.len == 0 {
+		editor.dismiss_prompt()
+		editor.needs_redraw = true
+		return
+	}
+	cursor := editor.document().position(editor.document().cursor)
+	query := editor.line_query(cursor) or {
+		editor.report('Enter a positive line number, line:column, :column, ascending first-last range, or relative offset.')
+		return
+	}
+	origin := editor.navigation_location()
+	editor.dismiss_prompt()
+	editor.status = ''
+	if extend && query.location.end_line == none {
+		document := editor.document()
+		row, _ := location_rows(&query.location, document.line_count() - 1)
+		target := location_offset(document, row, query.location.column)
+		editor.reveal_selection(document.anchor, target, none)
+	} else {
+		editor.go_to_location(query.location)
+	}
+	editor.record_navigation(origin)
+}
+
 struct LinePreview implements Copy {
 	line          DisplayLine
 	last_row      int

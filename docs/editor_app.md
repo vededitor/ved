@@ -395,9 +395,11 @@ highlights every visible row in a range and pans horizontally when the
 requested column is outside the view. A range that fits stays fully visible,
 including wrapped rows. Longer ranges start at the top of the view. Near the
 end of the file, the preview and jump keep the last page filled
-where possible, including with soft wrap. Press Enter to jump. Press Escape
-or click outside the dialog to restore the original view. Use
-**Go Back** to return to the earlier caret position after a jump.
+where possible, including with soft wrap. Press Enter to jump. For a single
+destination, press Shift+Enter to select from the caret or extend an existing
+selection from its anchor. Press Escape or click outside the dialog to restore
+the original view. Use **Go Back** to return to the earlier caret position
+after a jump.
 
 **Go to Symbol in File** searches the current V or Rust buffer, including
 unsaved edits. The picker lists named functions, methods, types, and Rust
@@ -1026,6 +1028,12 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+Shift+Enter in Go to Line extends a selection to an address. Editor integration
+covers forward and backward selections and preserves the anchor when the caret
+crosses it. Live macOS AppKit and Linux arm64 X11, ownership checks, and
+ASan/UBSan passed with upstream **V 0.5.3 0bf15bd** at source revision
+`0bf15bd3937f648075d80b9e73451dacaafc046b`.
 
 Go to Line accepts `:column` on the current logical line. The parser, editor
 integration, live AppKit and Linux arm64 X11, ownership checks, and ASan/UBSan
