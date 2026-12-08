@@ -188,10 +188,10 @@ fn (mut editor Editor) caret_display_line() !DisplayLine {
 	return line
 }
 
-fn (mut editor Editor) display_caret_x(text &string, offset int) !f64 {
+fn (mut editor Editor) display_caret_x(text &string, offset int, scroll_x f64) !f64 {
 	measured := editor.window.caret_x(text, editor.font_size, offset)!
 	tab := &editor.tabs[editor.active_tab]
-	x := if tab.soft_wrap { fmin(measured, fmax(0, editor.text_view_width() - 2)) } else { measured - tab.scroll_x }
+	x := if tab.soft_wrap { fmin(measured, fmax(0, editor.text_view_width() - 2)) } else { measured - scroll_x }
 	return f64(editor.text_view_left()) + x
 }
 

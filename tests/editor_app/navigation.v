@@ -385,14 +385,15 @@ fn check_go_to_line_horizontal_preview() ! {
 	println('editor integration: Go to Line reveals off-screen columns and restores horizontal scrolling on Escape')
 }
 
-fn line_preview_checksum(mut editor editorui.Editor, query string, hide_help bool) !u64 {
+fn line_preview_checksum(mut editor editorui.Editor, query string, hide_help bool, masks ...platform.Rect) !u64 {
 	send(mut editor, `l`, platform.mod_control, '')
 	send(mut editor, 0, 0, query)
 	editor.frame()!
 	// Cover the input text for all comparisons, and mask the help text when
-	// checking that a different range changes the document preview itself.
+	// comparing the document previews alone.
 	mask_height := if hide_help { 68 } else { 38 }
 	editor.window.fill_rect(platform.Rect{ x: 44, y: 77, width: 392, height: mask_height }, platform.Color{})!
+	for mask in masks { editor.window.fill_rect(mask, platform.Color{})! }
 	checksum := editor.window.pixel_checksum()!
 	send(mut editor, platform.key_escape, 0, '')
 	return checksum
@@ -418,19 +419,20 @@ fn check_go_to_line_range_preview() ! {
 }
 
 fn check_go_to_line_clamped_preview() ! {
-	text := 'first\nsecond\né中🙂'
+	text := 'é中🙂\nsecond\né中🙂'
 	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(480, 320)!, 480, 320)!
 	last_line := line_preview_checksum(mut editor, '3', false)!
 	assert line_preview_checksum(mut editor, '4294967295', false)! == last_line
 	last_column := line_preview_checksum(mut editor, '3:4', false)!
 	assert last_column != last_line
+	assert line_preview_checksum(mut editor, '1:1', true)! != line_preview_checksum(mut editor, '1:4', true)!
 	assert line_preview_checksum(mut editor, '4294967295:4294967295', false)! == last_column
 	assert editor.document().cursor == 0
 	send(mut editor, `l`, platform.mod_control, '')
 	send(mut editor, 0, 0, '4294967295:4294967295')
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 2, column: 3 }
-	println('editor integration: Go to Line shows the clamped destination for absolute addresses')
+	println('editor integration: Go to Line marks the destination column and previews clamped addresses')
 }
 
 fn check_go_to_line_relative_columns() ! {
@@ -473,8 +475,12 @@ fn check_go_to_line_wrapped_last_page() ! {
 	assert starts.len > rows
 	last_page := starts.len - rows
 	center_column := starts[last_page + rows / 2] + 1
-	centered_preview := line_preview_checksum(mut editor, '3:${center_column}', true)!
-	assert line_preview_checksum(mut editor, '3:4294967295', true)! == centered_preview
+	row_height := editor.row_height()
+	// Pad the masks to cover antialiased pixels at fractional row boundaries.
+	center_row := platform.Rect{ x: 63, y: 47 + f64(rows / 2) * row_height, width: width - 63, height: row_height + 2 }
+	last_row := platform.Rect{ x: 63, y: 47 + f64(rows - 1) * row_height, width: width - 63, height: row_height + 2 }
+	centered_preview := line_preview_checksum(mut editor, '3:${center_column}', true, center_row, last_row)!
+	assert line_preview_checksum(mut editor, '3:4294967295', true, center_row, last_row)! == centered_preview
 	assert editor.document().selected_text() == 'first'
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == before

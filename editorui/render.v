@@ -73,12 +73,15 @@ pub fn (mut editor Editor) frame() ! {
 		}
 	}
 	editor.window.push_clip(viewport)!
-	caret := if editor.focused && !editor.project.focused && editor.caret_visible && editor.prompt == .none
+	caret := if target := preview {
+		if target.selects_range { ?DisplayLine(none) } else { ?DisplayLine(target.line) }
+	} else if editor.focused && !editor.project.focused && editor.caret_visible && editor.prompt == .none
 		&& !editor.text_drag.moved && cursor.row >= first.row && cursor.row <= last.row {
 		?DisplayLine(editor.caret_display_line()!)
 	} else {
 		?DisplayLine(none)
 	}
+	caret_offset := if target := preview { target.offset } else { editor.tabs[active].document.cursor }
 	for index, line in lines {
 		y := viewport.y + f64(index) * editor.line_height
 		text := editor.display_text(line)
@@ -115,13 +118,13 @@ pub fn (mut editor Editor) frame() ! {
 		caret_height := $if macos { editor.line_height } $else { editor.line_height - 3 }
 		if caret_line := caret {
 			if caret_line == line {
-				x := editor.display_caret_x(&text, editor.tabs[active].document.cursor - start)!
+				x := editor.display_caret_x(&text, caret_offset - start, scroll_x)!
 				editor.window.fill_rect(editorplatform.Rect{ x: x, y: y, width: 2, height: caret_height }, editor.theme.accent)!
 			}
 		}
 		if target := editor.text_drag.target {
 			if target.line == line {
-				x := editor.display_caret_x(&text, target.range.start - start)!
+				x := editor.display_caret_x(&text, target.range.start - start, scroll_x)!
 				editor.window.fill_rect(editorplatform.Rect{ x: x, y: y, width: 2, height: caret_height }, editor.theme.accent)!
 			}
 		}
