@@ -1,0 +1,119 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 de05a77",
+    "launcher_version": "V 0.5.3 de05a77",
+    "revision": "de05a774137c75386d2bac3ea7ada2a53b23bea6",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "ownership_entrypoint": "v",
+    "ownership_checker": "built_into_managed_compiler_by_update_v.sh",
+    "embedded_revision": "de05a77",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "-version and compiled @VCURRENTHASH identity probe",
+    "executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea",
+    "ownership_executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "VJOBS": "2",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch1.py": "8d3667550e3188da8dba3cb71b64e6e3acecbd46ebe46f2ab1e828ebbe29e512",
+    "scripts/audit_after800_batch1.py": "203be5b17518e7e99fba3e5a0e81f064ea2a49e271d9f85e2f12cec62b82ef1b",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/xtaskworkspace_translation.json": "961c00fbe93028e85028f1329f790b4e1958efd8637a59ba22589362f32d049d"
+  },
+  "source_audit": {
+    "rank": 806,
+    "module": "xtaskworkspace",
+    "source_path": "tooling/xtask/src/workspace.rs",
+    "source_blob": "7f87ddea582b0fdad99f4f4fbf5811822b00fc57",
+    "production_functions": 1,
+    "production_comment_tokens": 1,
+    "passed": true
+  },
+  "module": {
+    "rank": 806,
+    "module": "xtaskworkspace",
+    "source_path": "tooling/xtask/src/workspace.rs",
+    "source_blob": "7f87ddea582b0fdad99f4f4fbf5811822b00fc57",
+    "production_functions": 1,
+    "production_comment_tokens": 1,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "xtaskworkspace/workspace_test.v",
+        "behavior_groups": 3,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "xtaskworkspace/ownership_fixtures/metadata_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/after800_batch1/xtaskworkspace/xtaskworkspace_metadata_move.v:6:6: error: use of moved value: `metadata`; move occurs because `metadata` has type `xtaskworkspace.Metadata`, which does not implement `Copy`; value moved into function `xtaskworkspace.Metadata.into_json`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "xtaskworkspace/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 3
+  },
+  "fingerprints": {
+    "xtaskworkspace/ownership_fixtures/metadata_move.v.txt": "7710d56cebb669357a6cb3f099c85e06bbb9b7aef33d971a7cac60b31506ea0f",
+    "xtaskworkspace/ownership_fixtures/positive.v.txt": "5d2cc688387b0a6c089755c16e62b3c793fa4df5c2d370a75f8b3c1e941d04a6",
+    "xtaskworkspace/workspace.v": "98b36b1e24081d32d6398019450db5b1e67d18bae7a3c5d70a846a0960b6dd39",
+    "xtaskworkspace/workspace_test.v": "e73f2319de29139728a10131b87c12542d9b713e6f8351cc35ed9d36beb5f6f1"
+  }
+}
