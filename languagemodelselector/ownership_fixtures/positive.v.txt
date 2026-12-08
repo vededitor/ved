@@ -1,0 +1,12 @@
+module main
+import languagemodelselector
+import sync.arc
+fn main() {
+	mut runtime := languagemodelselector.Runtime{}
+	get_active := arc.new(languagemodelselector.GetActiveModel{})
+	picker := languagemodelselector.language_model_picker(get_active.clone(), arc.new(languagemodelselector.OnModelChanged{}), arc.new(languagemodelselector.OnToggleFavorite{}), true, arc.new(languagemodelselector.FocusToken{}), arc.new(languagemodelselector.PickerToken{}), mut runtime)
+	selector := languagemodelselector.new_selector(picker)
+	view := selector.render(&runtime)
+	assert view.model_name == 'Select a Model'
+	assert get_active.strong_count() == 2
+}

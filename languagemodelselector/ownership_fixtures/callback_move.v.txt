@@ -1,0 +1,10 @@
+module main
+import languagemodelselector
+import sync.arc
+fn main() {
+	mut runtime := languagemodelselector.Runtime{}
+	get_active := arc.new(languagemodelselector.GetActiveModel{})
+	picker := languagemodelselector.language_model_picker(get_active, arc.new(languagemodelselector.OnModelChanged{}), arc.new(languagemodelselector.OnToggleFavorite{}), true, arc.new(languagemodelselector.FocusToken{}), arc.new(languagemodelselector.PickerToken{}), mut runtime)
+	println(get_active.strong_count()) // expected: use of moved value
+	println(picker.popover)
+}

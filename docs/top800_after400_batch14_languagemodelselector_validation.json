@@ -1,0 +1,136 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 2ca397c (direct ownership driver)",
+    "launcher_version": null,
+    "revision": "2ca397c45647f94f834dc5397c6f2c1c253552e0",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "2ca397c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "448f4c3f133f2cd960dc7a36313f2be3321dea825033ae92e333548aa73adb6c",
+    "ownership_executable_sha256": "448f4c3f133f2cd960dc7a36313f2be3321dea825033ae92e333548aa73adb6c"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch14.py": "a8e43885f5171db29535e1b4848bd8b97140eec77a8c918f3f792fc6271f5f85",
+    "scripts/audit_top800_after400_batch14.py": "6af88668fdb91d50c7df70e78c86c47f53e6bf83e1f796266553c51df234c8a2",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/languagemodelselector_translation.json": "ce8c441a5f57036563cd0f5afac0b6f0b100ffc448aaae0ed61044d751488d48"
+  },
+  "source_audit": {
+    "rank": 450,
+    "module": "languagemodelselector",
+    "source_path": "crates/language_model_selector/src/language_model_selector.rs",
+    "source_blob": "2132a4e0dc3b9377d5485e48894a0c14c3cc2ab5",
+    "production_functions": 31,
+    "production_comment_tokens": 4,
+    "passed": true
+  },
+  "module": {
+    "rank": 450,
+    "module": "languagemodelselector",
+    "source_path": "crates/language_model_selector/src/language_model_selector.rs",
+    "source_blob": "2132a4e0dc3b9377d5485e48894a0c14c3cc2ab5",
+    "production_functions": 31,
+    "production_comment_tokens": 4,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "languagemodelselector/selector_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "languagemodelselector/ownership_fixtures/callback_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch14/languagemodelselector/languagemodelselector_callback_move.v:8:10: error: use of moved value: `get_active`; move occurs because `get_active` has type `arc.Arc[languagemodelselector.GetActiveModel]`, which does not implement `Copy`; value moved into function `languagemodelselector.language_model_picker`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "fuzzymatcher": {
+        "fuzzymatcher/behavior_test.v": "c1ebdfa4b55c8a843626dfd7c3acbd5dbdaaf969efab3c09eb6bf6692bc3f1a3",
+        "fuzzymatcher/generate_unicode.py": "912b666a0c8ba75268cd7735a4944d0f1615f782bdaac64751eeb977e5b02c50",
+        "fuzzymatcher/matcher.v": "6e1a4b13594200cb2418f2cd22d225b4d750ff5bee954772c42ab84caec30ed8",
+        "fuzzymatcher/ownership_fixtures/moved_matcher.v.txt": "25f6d6715eaf427ff186df00a27ae08918b7b06088fef0ca2f72dd73418250e8",
+        "fuzzymatcher/ownership_fixtures/positive.v.txt": "dc407924be2a4351715d4bda51682b1289e72d918880ffd11064683e5e04c0e8",
+        "fuzzymatcher/source_comments.v": "336e6c4ce212047d2156988e3eb1ddf192b85f6f563985acc94ebd0fd8fdd60f",
+        "fuzzymatcher/unicode_properties.v": "dd4df1260a15bd3d43a2626cd379ad84013e8b34727977adccd3e9d8c9a77fa7"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "languagemodelselector/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "languagemodelselector/ownership_fixtures/callback_move.v.txt": "f2581ed4f158da3e6155f4cbb5de2a4216e4bd0fc2babf70c28fdb1371420f13",
+    "languagemodelselector/ownership_fixtures/positive.v.txt": "5d95fdbf02fa2d26024b4726b133a421e838ce81814b43dc1a135bc73ec9669c",
+    "languagemodelselector/selector.v": "57b9b8f88ebf57f3a0050520a3ce6281d4804abe8e7c4b49929a11b7e0bc581b",
+    "languagemodelselector/selector_test.v": "dabcd6771a79015581e8bcc916466fd015d3a5f269762bb8ac7ba76dda23612b",
+    "languagemodelselector/unicode.v": "cab279dec10a24a31c937e78e42a5f4b1931b21274158a3c36e817d536d47c82"
+  }
+}
