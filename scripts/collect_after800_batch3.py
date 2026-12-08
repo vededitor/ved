@@ -45,6 +45,19 @@ def dependencies(module):
     return found - {module}
 
 
+def compiler_source_inputs(compiler):
+    """Reject extra driver/stdlib files, including files ignored by Git."""
+    directories = ['cmd/v', 'vlib']
+    extra = subprocess.check_output(['git', '-C', str(compiler.parent),
+        'ls-files', '--others', '-z', '--', *directories]).split(b'\0')
+    extra = [path.decode() for path in extra if path]
+    assert not extra, ('untracked compiler or standard-library inputs', extra)
+    trees = {name: subprocess.check_output(['git', '-C', str(compiler.parent),
+        'rev-parse', 'HEAD:' + name], text=True).strip() for name in directories}
+    return dict(checked_directories=directories, untracked_file_count=0,
+                tracked_source_trees=trees)
+
+
 def main():
     if not __debug__:
         raise RuntimeError('Gate collection requires Python assertions')
@@ -81,6 +94,7 @@ def main():
     assert compiler_identity['ownership_executable_sha256'] == compiler_hash
     for extra in [[], ['--cached']]:
         subprocess.run(['git', '-C', str(compiler.parent), 'diff', *extra, '--quiet'], check=True)
+    compiler_inputs = compiler_source_inputs(compiler)
     inputs, sources, all_scopes, rows, evidence = {}, {}, {}, [], []
     for module in names:
         row, gate, path, gate_hash = gates[module]
@@ -129,6 +143,9 @@ def main():
     example = ROOT / 'examples/after800_batch3/main.v'
     example_imports = set(re.findall(r'^import ([a-zA-Z_][\w.]*)', example.read_text(), re.M))
     assert set(names) <= example_imports, ('combined example omits selected modules', set(names) - example_imports)
+    combined_dependencies = dependencies('examples/after800_batch3')
+    assert combined_dependencies <= set(all_scopes), ('unrecorded combined example dependencies',
+        combined_dependencies - set(all_scopes))
     inputs[str(example.relative_to(ROOT))] = digest(example)
     inputs[str(Path(__file__).resolve().relative_to(ROOT))] = digest(__file__)
     source_audit = audit(args.source_root.resolve(), set())
@@ -155,6 +172,7 @@ def main():
         compiler=compiler_identity, flags=FLAGS, source_audit=source_audit,
         validation_input_fingerprints=inputs, fingerprints=sources,
         modules=rows, module_gate_evidence=evidence,
+        combined_local_dependency_scopes=sorted(combined_dependencies),
         sanitizers=dict(enabled=True, leak_detection=False))
     build = ROOT / 'build/after800_batch3/collection'
     build.mkdir(parents=True, exist_ok=True)
@@ -205,6 +223,7 @@ def main():
     assert selection == selection_identity(), 'selection changed during collection'
     assert inputs == {name: digest(ROOT / name) for name in inputs}, 'validation inputs changed'
     assert all_scopes == {name: fingerprints(name) for name in all_scopes}, 'sources/dependencies changed'
+    assert combined_dependencies == dependencies('examples/after800_batch3'), 'combined dependencies changed'
     assert all(dependencies(row['module']) == set(row['local_dependency_fingerprints']) for row in rows)
     assert all(hashes == fingerprints(name) for row in rows for name, hashes in row['local_dependency_fingerprints'].items())
     assert all(digest(Path(item['gate'])) == item['gate_sha256'] for item in evidence), 'input gates changed'
@@ -212,6 +231,9 @@ def main():
     assert revision == subprocess.check_output(['git', '-C', str(compiler.parent), 'rev-parse', 'HEAD'], text=True).strip()
     for extra in [[], ['--cached']]:
         subprocess.run(['git', '-C', str(compiler.parent), 'diff', *extra, '--quiet'], check=True)
+    assert compiler_source_inputs(compiler) == compiler_inputs, 'compiler/stdlib input scope changed'
+    report['compiler_source_input_verification'] = dict(compiler_inputs,
+        stage='before_and_after_combined_execution', tracked_sources_unchanged=True)
     report['combined'] = dict(file=str(example.relative_to(ROOT)), compile='passed', run='passed', asan_ubsan='passed')
     report['behavior_groups'] = sum(row['behavior_groups'] for row in rows)
     report['ownership_rejections'] = sum(len(row['ownership_rejections']) for row in rows)

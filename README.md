@@ -32,6 +32,37 @@ These concrete application attachments reuse the existing translated Rust logic
 and comments. They do not increase the complete Rust-file coverage counts below
 or claim that every Zed/GPUI service has been attached to the desktop target.
 
+## Approved twenty-source extension: ranks 842–861
+
+With the user's approval to extend the original top800 selection, this parallel
+batch translates the next **20 unclaimed sources** in the existing pinned
+top1000 ranking: **842, 843, 844, 845, 846, 847, 848, 849, 850, 851, 852, 853,
+854, 855, 856, 857, 858, 859, 860, 861**. The ranks were printed before translation;
+ranks 1–400 remain excluded. These additions are beyond the original 800.
+
+Production maps cover **251 Rust functions/declarations**, **187 production
+comment tokens**, and **5,796 production-section lines**. Unmodified
+**V 0.5.3 c14e93e** passes all twenty production builds with `-ownership -gc none
+-no-skip-unused -W`, **153 behavior groups**, **22 expected ownership
+rejections**, and **20 imported positive controls**. Behavior suites, positive
+controls and the combined twenty-module executable pass normal and ASAN/UBSAN
+runs. Sanitizer leak detection is disabled; targeted resource-release,
+allocation-identity, owner-count and Weak-expiry checks remain enabled.
+
+The translations preserve consuming owners, explicit borrows, shared inputs and
+callback lifetimes. Typed adapters make missing native and sibling services
+explicit. The aggregate verifies unchanged module gates, the complete combined
+dependency closure and fresh combined execution. Full desktop-service attachment
+remains separate integration work. Translations were pushed incrementally to
+`main`.
+
+See the [batch guide and full source table](docs/after800_batch3.md),
+[aggregate receipt](docs/after800_batch3_validation.json),
+[selection proof](docs/after800_batch3_selection_proof.json),
+[toolchain record](docs/after800_batch3_toolchain.md),
+[publication proof](docs/after800_batch3_publication.json), and
+[combined example](examples/after800_batch3/main.v).
+
 ## Eighteen-source ownership batch after rank 400 (batch 19)
 
 This parallel batch completes **18 previously untouched sources** from the 20

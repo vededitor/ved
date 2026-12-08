@@ -192,6 +192,14 @@ def verify(revision):
             assert compiler['revision'][:7] in compiler['launcher_version']
         assert re.fullmatch(r'[0-9a-f]{64}', compiler['executable_sha256'])
         assert compiler['executable_sha256'] == compiler['ownership_executable_sha256']
+        compiler_inputs = report['compiler_source_input_verification']
+        assert compiler_inputs['checked_directories'] == ['cmd/v', 'vlib']
+        assert compiler_inputs['untracked_file_count'] == 0
+        assert compiler_inputs['tracked_sources_unchanged'] is True
+        assert compiler_inputs['stage'] == 'before_and_after_combined_execution'
+        assert set(compiler_inputs['tracked_source_trees']) == {'cmd/v', 'vlib'}
+        assert all(re.fullmatch(r'[0-9a-f]{40}', tree)
+                   for tree in compiler_inputs['tracked_source_trees'].values())
         assert report['combined'] == dict(file=EXAMPLE, compile='passed', run='passed', asan_ubsan='passed')
         evidence = indexed(report['module_gate_evidence'])
         assert set(evidence) == set(selected)
@@ -267,6 +275,12 @@ def verify(revision):
             artifacts.update((receipt_path, f'docs/{name}_adapters.md'))
 
         assert set(report['fingerprints']) == {path for name in selected for path in scopes[name]}
+        example_imports = set(re.findall(r'^import ([a-zA-Z_][\w.]*)', snapshot.read(EXAMPLE).decode(), re.M))
+        assert set(selected) <= example_imports, ('combined example omits selected modules', set(selected) - example_imports)
+        combined_dependencies = dependencies(snapshot, 'examples/after800_batch3', directories)
+        assert combined_dependencies <= set(scopes), ('unrecorded combined example dependencies',
+            combined_dependencies - set(scopes))
+        assert report['combined_local_dependency_scopes'] == sorted(combined_dependencies)
         for name, files in scopes.items():
             complete_scope(snapshot, name, files)
         # Snapshot deliberately exposes blobs only; reject hidden gitlinks in covered directories too.
@@ -293,6 +307,8 @@ def verify(revision):
                     published_file_count=len(all_hashes), module_receipt_count=len(rows), file_sets_match=True,
                     validation_receipt=RECEIPT, validation_receipt_sha256=provenance[RECEIPT]['sha256'],
                     selection_identity=identity, compiler=compiler,
+                    compiler_source_input_verification=compiler_inputs,
+                    combined_local_dependency_scopes=sorted(combined_dependencies),
                     file_hash_map_sha256=digest(canonical(all_hashes)),
                     validation_input_file_count=len(inputs),
                     dependency_scopes=sorted(set(scopes) - set(selected)),

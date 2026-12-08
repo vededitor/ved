@@ -25,7 +25,22 @@ cancellation behavior are tested explicitly where applicable. A module is only
 marked completed after its complete source/dependency file sets and validation
 inputs match the successful gate.
 
-The final aggregate will collect those unchanged module gates and freshly build
-and run the combined example normally and with ASAN/UBSAN. It will not describe
-collected module evidence as a new run of every individual test. Immutable
-publication verification checks committed bytes against that evidence.
+The [final aggregate](after800_batch3_validation.json) verifies unchanged gates
+for all twenty modules: **153 behavior groups**, **22 expected ownership
+rejections**, and **20 imported positive controls**. It freshly builds and runs
+the combined twenty-module example normally and with ASAN/UBSAN. Collected
+module evidence is identified separately from that fresh combined execution.
+The combined C build adds `-parallel-cc` and `VJOBS=1`; the required ownership
+and no-skip-unused flags remain enabled.
+
+All **31 local module/dependency scopes** reachable from the combined example
+are covered by complete file fingerprints. Before and after aggregate execution,
+the compiler's tracked tree and executable are checked unchanged, and `cmd/v`
+and `vlib` are checked for additional untracked files without ignoring Git-ignored
+paths. The aggregate records their Git tree IDs and explicitly scopes this
+additional source-input check to combined execution.
+
+The [publication verifier](../scripts/verify_after800_batch3_publication.py)
+checks immutable committed bytes, complete scopes, all twenty module receipts,
+the combined dependency closure and selection identity against that evidence.
+No compiler patches or source changes were used to obtain these results.
