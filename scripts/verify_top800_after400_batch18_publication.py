@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify batch-16 publication identity using only an immutable commit's blobs.
+"""Verify batch-18 publication identity using only an immutable commit's blobs.
 
 Checks existing execution receipts; never compiles, contacts a remote, or reads
 source working files. The caller supplies a commit already confirmed published.

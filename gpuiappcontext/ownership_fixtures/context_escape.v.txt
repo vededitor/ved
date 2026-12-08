@@ -1,0 +1,8 @@
+module main
+import gpuiappcontext as g
+fn escape['a]() g.Context['a] {
+ app := g.new_app(g.empty_handle(), g.Bindings{})
+ view := g.entity(1, 11, g.empty_handle())
+ return g.new_context(&app, view.downgrade()) // expected: cannot return a reference to local storage
+}
+fn main() {}

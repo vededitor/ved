@@ -1,0 +1,8 @@
+module main
+import gpuiappcontext as g
+fn consume(callback g.Callback) { assert callback.capture.payload() == unsafe { nil } }
+fn main() {
+ callback := g.Callback{capture: g.empty_handle()}
+ consume(callback)
+ println(callback.capture.payload()) // expected: use of moved value
+}

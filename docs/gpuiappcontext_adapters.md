@@ -1,0 +1,40 @@
+# GPUI entity context adapters
+
+This module translates all 64 production functions and all 80 source comment tokens in `crates/gpui/src/app/context.rs` at `1ee5d079e0c70319134f3579db345be210b808bb`.
+
+## Ownership and callback representation
+
+`Context['a]` declares its App origin with the current V apostrophe lifetime syntax and retains an owned immutable snapshot of the native App handle and binding table. The origin reference is never dereferenced after construction; every operation uses the retained snapshot. `deref`/`borrow` return references tied to the Context receiver. The native App is still the same allocation, with one extra Arc reference for the context's lifetime. `Entity` owns a reference-counted native entity allocation; `WeakEntity` holds an actual `sync.arc.Weak`. Their explicit destructors release those references. A callback owns its capture through the existing `platformscheduler.NativeHandle`, whose native destructor runs once on final release. No asynchronous registration retains a borrowed context or stack capture.
+
+Rust's generic callback types and `Any` payloads are represented at the missing App/Window boundary by explicit `TypeId`, `Entity`, `Value`, `Callback`, and `Invocation` types. A native binding must use stable type identifiers and bind each callback to the corresponding concrete entity/event type. Release and event downcasts performed by this source remain local checked assertions. `Invocation` owns the native entity lease and any strong peer handles until the callback returns. The lease adapter must provide exclusive mutable access to the native entity, enforce the foreground-thread rule, and restore the entity on final guard release. The external App uses interior operations behind this lease, so the V App handle itself is borrowed immutably; `deref_mut` and `borrow_mut` require a mutable Context receiver. This adapts Rust's `&mut App` representation without exposing mutable native state as an unguarded reference.
+
+Observers, subscribers, listeners, global/window callbacks, action callbacks, and deferred updates capture weak entity handles. Processors, next-frame work, and deferred focus retain the strong handles used by the source. The `on_drop` guard owns a weak asynchronous App reference and executes its update when dropped, skipping an unavailable App or entity. Background futures are owned `Value` handles passed directly to the background executor; they do not receive a foreground App reference.
+
+The lifetime and ownership fixtures exercise the public imported APIs. Behavior tests check native destruction counters and actual weak expiration, including the temporary strong probe in `observe_global_in`, the final next-frame owner, capture cleanup, and the deferred destructor.
+
+## Native module contracts
+
+`Bindings` supplies the genuine missing App, Window, entity arena, observer registry, and executor operations. Defaults panic or return an explicit connection error. They do not fabricate success.
+
+- `register` stores the owned registration and returns one owned subscription. Its native destructor unregisters and drops the capture. Pending registrations remain inactive until their returned activation is called. `once` registrations are delivered once. Self-observation receives the native registry's current strong emitter in `Delivery.emitters`; it does not retain an extra self handle in its capture.
+- `defer_work` queues owned work in the selected effect/frame/window queue. `spawn_task` retains work until cancellation or completion, runs the callback on the requested foreground executor, and polls the owned future/result returned by it. `Task` owns the runtime task cancellation handle. The explicit priority is forwarded unchanged. `background_spawn` accepts a native Send-compatible future and result; Send enforcement belongs to that executor binding.
+- `current_window`, `window`, and `lease` implement native lookups and guards. An empty window-guard list means the window is closed or temporarily unavailable. A nonempty list owns all guards required to keep it available during the call. Release-in callbacks are delivered by the App's native release-in registry with the appropriate window context, as in the source's `App::observe_release_in` call.
+- `dispatch` implements the ten AppContext operations that go through App; background spawning has its separate executor binding. Entity constructors and reservations, leased read/update access, window results, and globals retain their actual native payloads and callback results. `as_mut` returns a lifetime-bound `Borrow` that owns both the lease and another retained native App snapshot. The host must retain the entity/native arena for the guard's lifetime. A missing `with_window` maps to an option; update/read window errors remain results.
+- `emit` moves the owned event into the native event arena and queues its emitter ID and type as an Emit effect. `focus_handle`, `focus`, and `focus_owners` bind native Focusable entities and the focus registry. `on_action` installs the owned action registration in the current dispatch tree.
+- `await_future` polls a quit callback's owned future under the App's existing shutdown timeout. The timeout/executor implementation belongs to App, outside this source.
+
+## Local logic and validation
+
+Window-bound observers resolve the entity's current mapping at delivery. If either weak entity has expired, they remove the observer; an unavailable window keeps it. Subscriber event downcasts occur after both upgrades but before window lookup. Global-in observers release their initial strong probe before leasing the window, then upgrade again inside it. The tests include a reentrant window callback that drops the last entity owner between those two steps.
+
+All five focus filters, pending activation, descendant blur identity, visibility, keystrokes, action phase, restart, optional quit future, late deferred window lookup, strong processor/frame retention, weak spawning, on-drop execution, notification, and owned event emission are local V behavior. Focus updates acquire the entity lease even when the transition is filtered, matching the source. `FocusOutEvent` stores the last previous focus ID and a real weak reference to the native focus-handle allocation.
+
+Native API bodies are not simulated as complete Zed integration. The test host implements the required contracts in process and verifies the translated decisions; the final editor still needs the concrete App/Window/executor bindings. The C fixture contains only allocation/destruction counters for tests.
+
+## Current compiler adaptations
+
+Unmodified V `076d37f0e3a365a2edf523bf477f37d21844a12c` rejects returning a context tied to a local App, but does not reject every move of an App after the constructor borrow, or every move following an unwrapped borrowed Result. The retained Context and Borrow snapshots close that storage-lifetime gap: a moved outer V owner cannot invalidate the native App used by the surviving guard. A sanitizer regression explicitly drops the original App, calls through Context, obtains a lease, drops Context, and continues using the lease before checking final native destruction. No dangling origin reference is read. This is an ownership-preserving storage adaptation, not a claim that every Rust borrow diagnostic is reproduced by the V checker.
+
+Owned work branches use separate ordinary helper functions to make each callback/lease cleanup scope explicit on this compiler. Deferred guard cleanup explicitly consumes its reconstructed App and Work owners. The normal and sanitizer suites verify final resource counts, rather than treating a successful compile as evidence of correct destruction.
+
+The unit-returning restart, quit, listener and action callbacks remain installed when their entity has expired; delivery becomes a no-op. Observers whose Rust callbacks return a keep/remove boolean retain the source's weak-upgrade removal behavior. An expired quit callback does not produce or poll an entity future.

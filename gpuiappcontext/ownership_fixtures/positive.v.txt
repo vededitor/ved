@@ -1,0 +1,19 @@
+module main
+import gpuiappcontext as g
+fn consume_app(app g.App) { assert app.owner.payload() == unsafe { nil } }
+fn consume(view g.Entity) { assert view.id == 1 }
+fn main() {
+ app := g.new_app(g.empty_handle(), g.Bindings{})
+ view := g.entity(1, 11, g.empty_handle())
+ weak := view.downgrade()
+ cx := g.new_context(&app, view.downgrade())
+ consume_app(app)
+ assert cx.entity_id() == 1
+ assert cx.deref().owner.payload() == unsafe { nil }
+ retained := cx.entity()
+ assert retained.id == 1 && weak.is_alive()
+ consume(retained)
+ drop_owned(cx)
+ consume(view)
+ assert !weak.is_alive()
+}

@@ -1,0 +1,10 @@
+module main
+import gpuiappcontext as g
+fn consume['a](cx g.Context['a]) {}
+fn main() {
+ app := g.new_app(g.empty_handle(), g.Bindings{})
+ view := g.entity(1, 11, g.empty_handle())
+ cx := g.new_context(&app, view.downgrade())
+ consume(cx)
+ println(cx.entity_id()) // expected: use of moved value
+}
