@@ -31,6 +31,12 @@ fn (editor &Editor) navigation_location() NavigationLocation {
 	return NavigationLocation{ tab_id: tab.navigation_id, caret: tab.document.caret_anchor() }
 }
 
+fn (mut editor Editor) jump_to_offset(offset int) {
+	origin := editor.navigation_location()
+	editor.reveal_location(offset)
+	editor.record_navigation(origin)
+}
+
 fn (mut editor Editor) record_navigation(origin NavigationLocation) {
 	tab := &editor.tabs[editor.active_tab]
 	if origin.tab_id == tab.navigation_id && tab.document.offset_for_anchor(&origin.caret) == tab.document.cursor {

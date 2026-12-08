@@ -38,6 +38,33 @@ fn check_file_symbol_picker(root &string) ! {
 	println('editor integration: file symbols search unsaved declarations, skip comments, and record navigation history')
 }
 
+fn check_adjacent_file_symbols(root &string) ! {
+	path := os.join_path(*root, 'adjacent-symbols.v')
+	text := 'fn first() {}\n// fn phantom() {}\nfn café() {}\n'
+	os.write_file(path, text.clone())!
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 320)!, 480, 320)!
+	revision := editor.document().revision()
+	open_command_palette(mut editor, 'Go to Previous Symbol')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().cursor == 0 && editor.status == 'No earlier symbol in this file.'
+	for expected in [editorapp.Position{ row: 0, column: 3 }, editorapp.Position{ row: 2, column: 3 }] {
+		open_command_palette(mut editor, 'Go to Next Symbol')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.document().position(editor.document().cursor) == expected
+	}
+	last := editor.document().cursor
+	open_command_palette(mut editor, 'Go to Next Symbol')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().cursor == last && editor.status == 'No later symbol in this file.'
+	open_command_palette(mut editor, 'Go to Previous Symbol')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 0, column: 3 }
+	send(mut editor, `[`, platform.mod_control | platform.mod_alt, '')
+	assert editor.document().cursor == last && editor.document().revision() == revision
+	assert editor.document().text() == text
+	println('editor integration: next and previous symbols skip comments, stop at file boundaries, and record navigation history')
+}
+
 fn check_line_navigation(root &string) ! {
 	path := os.join_path(*root, 'navigation.txt')
 	original := 'before\né中🙂 field\nlast'

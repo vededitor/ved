@@ -39,10 +39,8 @@ fn (mut editor Editor) activate_file_symbol(index int) {
 	if index >= editor.file_symbol_picker.picker.matches.len { return }
 	id := editor.file_symbol_picker.picker.matches[index].id
 	target := editor.file_symbol_picker.symbols[id].name.start
-	origin := editor.navigation_location()
 	editor.dismiss_prompt()
-	editor.reveal_location(target)
-	editor.record_navigation(origin)
+	editor.jump_to_offset(target)
 }
 
 fn (mut editor Editor) click_file_symbol(x f64, y f64) {

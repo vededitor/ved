@@ -58,6 +58,7 @@ Ctrl+Tab and Ctrl+Shift+Tab use the physical Ctrl key on both platforms.
 | Revisit a file from this session | **Recently Opened Files** in the Command Palette |
 | Go to line or column | Ctrl+L |
 | Jump to a declaration in the current V or Rust file | Ctrl+Shift+O or **Go to Symbol in File** in the Command Palette |
+| Step through declarations in the current V or Rust file | **Go to Next Symbol** / **Go to Previous Symbol** in the Command Palette |
 | Revisit earlier or later caret locations | `Ctrl+Alt+[` / `Ctrl+Alt+]` |
 | Save the current caret position to history | **Save Location** in the Command Palette |
 | Clear navigation history for this window | **Clear Navigation History** in the Command Palette |
@@ -346,6 +347,10 @@ unsaved edits. The picker lists named functions, methods, types, and Rust
 modules with their line numbers. It uses lexical highlighting to skip comments
 and strings. Select a result to jump to its name, or use **Go Back** to return
 after a jump.
+
+**Go to Next Symbol** and **Go to Previous Symbol** jump through the same
+declarations in file order. They skip the name under the caret and stop at the
+first or last declaration. Use **Go Back** to retrace those jumps.
 
 **Go Back** and **Go Forward** revisit caret locations after file opens, line
 jumps, bracket jumps, bookmark jumps, and project search results. History
@@ -1350,6 +1355,12 @@ filtering, and returning with Go Back. Document and integration tests covered
 V receivers, Rust raw identifiers, comments, strings, and unsaved declarations.
 The macOS AppKit suite, ownership checks, and ASan/UBSan passed with unmodified
 upstream **V 0.5.3 fb51fa7** at source revision `fb51fa72595d78ddf8f3e033a91c012a0096a952`.
+
+Go to Next Symbol and Go to Previous Symbol passed live Linux arm64 X11 checks.
+Document and integration tests covered file boundaries, returning with Go Back,
+and refreshing the shared symbol list after edits, Undo, and file type changes.
+The macOS AppKit suite, ownership checks, and ASan/UBSan passed with unmodified
+upstream **V 0.5.3 8a48e79** at source revision `8a48e79e3e52196743e87e62c50bf68abbf4d331`.
 
 Indentation passed the macOS AppKit and ASan/UBSan suites with **V 0.5.3 120b43f**
 at source revision `120b43f157da5579202763e6b799a4b7e33d268b`. The same compiler

@@ -666,6 +666,33 @@ fn test_file_symbols_find_rust_declarations_outside_raw_strings_and_comments() {
 	assert symbols[1].row == 5
 }
 
+fn test_adjacent_file_symbols_skip_current_names_and_refresh_after_changes() {
+	text := 'fn first() {}\n// fn hidden() {}\nfn café() {}\n'
+	mut document := new_document(text.clone()) or { panic(err) }
+	document.path = 'symbols.v'
+	mut highlights := SyntaxHighlights{}
+	first := 'fn '.len
+	last := text.index('café') or { panic('Missing test declaration.') }
+	assert (highlights.adjacent_file_symbol(&document, true) or { panic('Missing first symbol.') }) == first
+	assert highlights.adjacent_file_symbol(&document, false) == none
+	document.set_cursor(last + 1, false)
+	assert (highlights.adjacent_file_symbol(&document, false) or { panic('Missing previous symbol.') }) == first
+	assert highlights.adjacent_file_symbol(&document, true) == none
+	document.set_cursor(last + 'café'.len, false)
+	assert (highlights.adjacent_file_symbol(&document, false) or { panic('Missing last symbol.') }) == last
+
+	document.replace_range(0, 0, 'struct Inserted {}\n') or { panic(err) }
+	document.set_cursor(0, false)
+	assert (highlights.adjacent_file_symbol(&document, true) or { panic('Missing inserted symbol.') }) == 'struct '.len
+	assert highlights.file_symbols(&document).len == 3
+	assert document.undo()
+	document.set_cursor(0, false)
+	assert (highlights.adjacent_file_symbol(&document, true) or { panic('Missing restored symbol.') }) == first
+	document.path = 'symbols.txt'
+	assert highlights.adjacent_file_symbol(&document, true) == none
+	assert highlights.file_symbols(&document).len == 0
+}
+
 fn test_matching_brackets_skips_multiline_comments_and_strings() {
 	mut document := new_document('fn f() {\n  // } [\n  /* ([\n     } ] */\n  print("}")\n  items := ([foo])\n}\n') or { panic(err) }
 	document.path = 'code.v'

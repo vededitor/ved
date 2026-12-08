@@ -17,12 +17,42 @@ pub fn (d &Document) supports_file_symbols() bool {
 	return source_language(&d.path) in [.vlang, .rust]
 }
 
+pub fn (mut highlights SyntaxHighlights) file_symbols(document &Document) []FileSymbol {
+	highlights.prepare_file_symbols(document)
+	return highlights.file_symbol_cache.clone()
+}
+
+pub fn (mut highlights SyntaxHighlights) adjacent_file_symbol(document &Document, forward bool) ?int {
+	highlights.prepare_file_symbols(document)
+	cursor := document.cursor
+	limit := if forward { cursor + 1 } else { cursor }
+	mut first := 0
+	mut last := highlights.file_symbol_cache.len
+	for first < last {
+		middle := (first + last) / 2
+		if highlights.file_symbol_cache[middle].name.start < limit {
+			first = middle + 1
+		} else {
+			last = middle
+		}
+	}
+	if forward {
+		if first < highlights.file_symbol_cache.len { return highlights.file_symbol_cache[first].name.start }
+		return none
+	}
+	for index := first - 1; index >= 0; index-- {
+		name := highlights.file_symbol_cache[index].name
+		if name.end <= cursor { return name.start }
+	}
+	return none
+}
+
 // The desktop lexer supplies declaration keywords while excluding comments,
 // string literals, and substrings of identifiers.
-pub fn (mut highlights SyntaxHighlights) file_symbols(document &Document) []FileSymbol {
-	mut symbols := []FileSymbol{}
-	if !document.supports_file_symbols() { return symbols }
-	highlights.prepare(document, document.line_count())
+fn (mut highlights SyntaxHighlights) prepare_file_symbols(document &Document) {
+	highlights.prepare(document, 0)
+	if highlights.file_symbols_ready || highlights.language !in [.vlang, .rust] { return }
+	highlights.extend_lines(document, document.line_count())
 	text := &document.buffer.snapshot_value.visible_text
 	for row in 0 .. highlights.lines.len {
 		line_start := document.line_start(row)
@@ -34,11 +64,14 @@ pub fn (mut highlights SyntaxHighlights) file_symbols(document &Document) []File
 			defer { drop_owned(word) }
 			if word !in ['fn', 'struct', 'enum', 'interface', 'trait', 'union', 'type', 'mod'] { continue }
 			if symbol := highlights.symbol_declaration(document, keyword, row, word == 'fn') {
-				symbols << symbol
+				highlights.file_symbol_cache << symbol
 			}
 		}
 	}
-	return symbols
+	highlights.file_symbol_cache.sort_with_compare(fn (a &FileSymbol, b &FileSymbol) int {
+		return a.name.start - b.name.start
+	})
+	highlights.file_symbols_ready = true
 }
 
 fn (mut highlights SyntaxHighlights) symbol_declaration(document &Document, keyword SelectionRange, row int,

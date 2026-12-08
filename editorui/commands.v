@@ -9,6 +9,8 @@ enum EditorCommand {
 	open_path
 	find_file
 	go_to_file_symbol
+	go_to_next_symbol
+	go_to_previous_symbol
 	new_tab
 	new_project_file
 	new_project_folder
@@ -200,6 +202,19 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.go_to_file_symbol {
 			editor.begin_file_symbol_picker()
+			return
+		}
+		.go_to_next_symbol, .go_to_previous_symbol {
+			if !editor.tabs[active].document.supports_file_symbols() {
+				editor.report('File symbols are available in V and Rust files.')
+				return
+			}
+			forward := command == .go_to_next_symbol
+			target := editor.tabs[active].highlights.adjacent_file_symbol(&editor.tabs[active].document, forward) or {
+				editor.report(if forward { 'No later symbol in this file.' } else { 'No earlier symbol in this file.' })
+				return
+			}
+			editor.jump_to_offset(target)
 			return
 		}
 		.new_tab {

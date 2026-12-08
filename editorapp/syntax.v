@@ -52,6 +52,8 @@ mut:
 	block_comments []SelectionRange
 	quoted_ranges  []QuotedRange
 	plain_quote_rows int
+	file_symbol_cache []FileSymbol
+	file_symbols_ready bool
 	bracket_cursor int = -1
 	bracket_match  ?BracketMatch
 }
@@ -77,6 +79,8 @@ pub fn (mut highlights SyntaxHighlights) prepare(document &Document, end_row int
 		highlights.block_comments.clear()
 		highlights.quoted_ranges.clear()
 		highlights.plain_quote_rows = 0
+		highlights.file_symbol_cache.clear()
+		highlights.file_symbols_ready = false
 		highlights.bracket_cursor = -1
 		highlights.bracket_match = none
 	}
