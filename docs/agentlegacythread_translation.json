@@ -1,0 +1,120 @@
+{
+  "module": "agentlegacythread",
+  "rank": 820,
+  "source_path": "crates/agent/src/legacy_thread.rs",
+  "source_blob": "e1c933fa650a2c402fabf2c652c43d3a52957079",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      226
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "from_json",
+      "rust_owner": "impl SerializedThread",
+      "source_line": 54,
+      "file": "agentlegacythread/serialization.v",
+      "symbols": [
+        "from_json"
+      ],
+      "additional_targets": [
+        {
+          "file": "agentlegacythread/serialization.v",
+          "symbols": [
+            "decode_thread",
+            "decode_legacy_thread",
+            "decode_message",
+            "decode_tool_uses",
+            "decode_tool_results",
+            "decode_usage",
+            "decode_detailed",
+            "decode_snapshots",
+            "record"
+          ]
+        },
+        {
+          "file": "agentlegacythread/encode.v",
+          "symbols": [
+            "SerializedThread.to_json",
+            "SerializedThreadV0_1_0.to_json",
+            "LegacySerializedThread.to_json",
+            "SerializedMessage.to_json",
+            "LegacySerializedMessage.to_json",
+            "SerializedMessageSegment.to_json",
+            "SerializedCrease.to_json",
+            "encode_tool_uses",
+            "encode_tool_results",
+            "encode_detailed",
+            "encode_usage"
+          ]
+        },
+        {
+          "file": "agentlegacythread/equality.v",
+          "symbols": [
+            "SerializedThread.equals",
+            "SerializedMessage.equals"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "upgrade",
+      "rust_owner": "impl SerializedThreadV0_1_0",
+      "source_line": 88,
+      "file": "agentlegacythread/upgrade.v",
+      "symbols": [
+        "SerializedThreadV0_1_0.upgrade"
+      ]
+    },
+    {
+      "rust": "upgrade",
+      "rust_owner": "impl LegacySerializedThread",
+      "source_line": 176,
+      "file": "agentlegacythread/upgrade.v",
+      "symbols": [
+        "LegacySerializedThread.upgrade"
+      ]
+    },
+    {
+      "rust": "upgrade",
+      "rust_owner": "impl LegacySerializedMessage",
+      "source_line": 205,
+      "file": "agentlegacythread/upgrade.v",
+      "symbols": [
+        "LegacySerializedMessage.upgrade"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 80,
+      "text": "// The structure did not change, so we are reusing the latest SerializedThread."
+    },
+    {
+      "source_line": 81,
+      "text": "// When making the next version, make sure this points to SerializedThreadV0_2_0"
+    }
+  ],
+  "data_models": [
+    "DetailedSummaryState",
+    "MessageId",
+    "SerializedThread",
+    "SerializedLanguageModel",
+    "SerializedThreadV0_1_0",
+    "SerializedMessage",
+    "SerializedMessageSegment",
+    "SerializedToolUse",
+    "SerializedToolResult",
+    "LegacySerializedThread",
+    "LegacySerializedMessage",
+    "SerializedCrease"
+  ],
+  "foreign_codec_boundaries": [
+    "chrono::DateTime<Utc>",
+    "crate::ProjectSnapshot",
+    "LanguageModelToolResultContent"
+  ]
+}

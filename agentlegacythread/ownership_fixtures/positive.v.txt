@@ -1,0 +1,11 @@
+module main
+import agentlegacythread as legacy
+import languagemodelcore as model
+fn main() {
+	summary := model.shared_string('summary')
+	saved := legacy.LegacySerializedThread{summary: summary.clone(), messages: [legacy.LegacySerializedMessage{id: 1, text: 'hello'.clone()}]}
+	current := saved.upgrade()
+	assert *summary.borrow() == *current.summary.borrow()
+	assert current.version == legacy.version && current.messages[0].segments[0].text == 'hello'
+	assert summary.strong_count() == 2
+}

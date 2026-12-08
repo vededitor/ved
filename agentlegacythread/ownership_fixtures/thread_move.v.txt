@@ -1,0 +1,8 @@
+module main
+import agentlegacythread as legacy
+import languagemodelcore as model
+fn main() {
+	saved := legacy.SerializedThreadV0_1_0{saved: legacy.SerializedThread{version: legacy.version_v0_1_0, summary: model.shared_string('summary')}}
+	_ = saved.upgrade()
+	_ = saved.upgrade() // expected: use of moved value
+}
