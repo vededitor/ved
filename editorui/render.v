@@ -100,9 +100,15 @@ pub fn (mut editor Editor) frame() ! {
 	}
 	editor.window.pop_clip()!
 	editor.window.push_clip(editorplatform.Rect{ x: left, y: 48, width: 57, height: viewport.height })!
+	relative := editor.tabs[active].relative_numbers
 	for index, line in lines {
 		if line.start > 0 { continue }
-		number := (line.row + 1).str()
+		row_number := if relative && line.row != cursor.row {
+			imax(line.row - cursor.row, cursor.row - line.row)
+		} else {
+			line.row + 1
+		}
+		number := row_number.str()
 		metrics := editor.window.measure_text(&number, 12)!
 		editor.window.draw_text(&number, left + 48 - metrics.width, viewport.y + 2 + f64(index) * editor.line_height, 12, muted)!
 	}

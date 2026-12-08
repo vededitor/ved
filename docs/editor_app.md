@@ -82,6 +82,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Move or extend a selection | Arrows, Home/End, Page Up/Down; hold Shift to extend |
 | Move between the first non-whitespace character and column zero | Home |
 | Toggle soft wrap in the active tab | Ctrl+Alt+Z |
+| Toggle relative line numbers in the active tab | **Toggle Relative Line Numbers** in the Command Palette |
 | Move or extend a selection by word | Ctrl+Left/Right on Linux, Option+Left/Right on macOS. Hold Shift to extend. |
 | Move or extend a selection by subword | Ctrl+Alt+Left/Right. Hold Shift to extend. |
 | Move or extend a selection by paragraph | Ctrl+Up/Down. Hold Shift to extend. |
@@ -218,9 +219,10 @@ The editor keeps up to 20 recently closed file tabs in the current window.
 Use **Reopen Closed Tab** to reopen the latest one, or run **Recently Closed
 Tabs** from the Command Palette to search the list by filename or path. Press
 Enter or click a result to reopen it. The editor reads the current file from
-disk and restores the tab's place, caret, selection, and soft wrap setting. If
-the file is already open, the editor focuses its existing buffer. If opening a
-result fails, the picker stays open so you can choose another tab.
+disk and restores the tab's place, caret, selection, soft wrap, and relative line
+number settings. If the file is already open, the editor focuses its existing
+buffer. If opening a result fails, the picker stays open so you can choose
+another tab.
 
 Find and Replace show the current query's matches and count as you type. Each
 tab remembers its Whole Word and Match Case settings. With Whole Word enabled,
@@ -249,6 +251,11 @@ Soft wrap fits long lines to the viewport without editing the file. Up, Down,
 Page Up/Down, Home, and End use the displayed rows. The gutter and Go to Line
 still use document line numbers. Each tab starts with wrapping off and remembers
 its setting while open.
+
+With **Toggle Relative Line Numbers** enabled, the gutter shows how many
+document lines separate each line from the caret. The caret line keeps its
+absolute number. Soft-wrapped continuations have no separate number, and
+Go to Line still uses absolute numbers.
 
 Typing `(`, `[` or `{` at the end of a line or before whitespace or a separator
 inserts both brackets and places the caret between them. Type the closing
@@ -702,6 +709,12 @@ upstream **V 0.5.3 1fed6a7** at source revision
 Soft wrapping passed document and application tests, live macOS AppKit and
 Linux arm64 X11 tests, ownership checks, and ASan/UBSan with unmodified upstream
 **V 0.5.3 61e45c5** at source revision `61e45c5c9872fcb7a38da3c174da36a35698c373`.
+
+Relative line numbers passed macOS and Linux arm64 rendering tests with soft
+wrapping and reopened tabs. A live X11 check verified the gutter labels before
+and after moving the caret. The AppKit suite, ownership checks, and ASan/UBSan
+passed with unmodified upstream **V 0.5.3 b59eaa0** at source revision
+`b59eaa0cd6a157a9931b6ccf15042e5ec9f4c96b`.
 
 Open-file monitoring passed document and application tests, live macOS
 AppKit and Linux arm64 X11 tests, ownership checks, and ASan/UBSan with

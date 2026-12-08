@@ -95,6 +95,56 @@ fn check_soft_wrap(root &string) ! {
 	println('editor integration: soft wrap rendering, movement, mouse selection, scroll, resize and save passed')
 }
 
+fn check_relative_line_numbers(root &string) ! {
+	path := os.join_path(*root, 'relative-lines.txt')
+	peer := os.join_path(*root, 'relative-lines-peer.txt')
+	text := 'first\n' + 'wrap this line '.repeat(8) + '\nthird\nlast\n'
+	os.write_file(path, text)!
+	os.write_file(peer, 'peer\n')!
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 320)!, 480, 320)!
+	editor.open_path(peer)!
+	editor.open_path(path)!
+	editor.handle_event(&platform.Event{ kind: .focus, focused: false })!
+	control := platform.mod_control
+	send(mut editor, `z`, control | platform.mod_alt, '')
+	editor.go_to_location(editorapp.FileLocation{ line: 3, column: 3 })
+	send(mut editor, platform.key_home, platform.mod_shift, '')
+	assert editor.document().selected_text() == 'th'
+	editor.frame()!
+	absolute := editor.window.pixel_checksum()!
+	revision := editor.document().revision()
+	open_command_palette(mut editor, 'Toggle Relative Line Numbers')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.status == 'Relative line numbers on'
+	send(mut editor, platform.key_escape, 0, '')
+	editor.frame()!
+	relative := editor.window.pixel_checksum()!
+	assert relative != absolute && editor.document().selected_text() == 'th'
+	assert editor.document().revision() == revision && !editor.document().is_dirty()
+
+	send(mut editor, platform.key_tab, control, '')
+	assert editor.document().text() == 'peer\n'
+	open_command_palette(mut editor, 'Toggle Relative Line Numbers')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.status == 'Relative line numbers on'
+	send(mut editor, platform.key_tab, control, '')
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == relative
+
+	send(mut editor, `w`, control, '')
+	send(mut editor, `t`, control | platform.mod_shift, '')
+	assert editor.document().selected_text() == 'th'
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == relative
+	open_command_palette(mut editor, 'Toggle Relative Line Numbers')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.status == 'Relative line numbers off'
+	send(mut editor, platform.key_escape, 0, '')
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == absolute
+	println('editor integration: relative gutter numbers render across wraps and are restored per tab')
+}
+
 fn check_wrap_boundaries(mut window platform.Window) ! {
 	text := 'word e\u0301👩‍💻中 '.repeat(6)
 	stops := window.grapheme_boundaries(&text)!

@@ -57,6 +57,7 @@ enum EditorCommand {
 	reveal_project_file
 	refresh_project
 	toggle_wrap
+	toggle_relative_line_numbers
 	toggle_comment
 	toggle_block_comment
 	newline_above
@@ -307,6 +308,12 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.toggle_wrap {
 			editor.toggle_soft_wrap()
+			return
+		}
+		.toggle_relative_line_numbers {
+			relative := !editor.tabs[active].relative_numbers
+			editor.tabs[active].relative_numbers = relative
+			editor.report(if relative { 'Relative line numbers on' } else { 'Relative line numbers off' })
 			return
 		}
 		.toggle_comment { editor.tabs[active].document.toggle_line_comment() or { editor.report(err.msg()) } }

@@ -64,6 +64,7 @@ mut:
 	scroll_x          f64
 	preferred_x       f64 = -1
 	soft_wrap         bool
+	relative_numbers  bool
 	caret_at_wrap_end bool
 	wrap              WrapCache
 }
