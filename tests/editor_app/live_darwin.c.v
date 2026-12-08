@@ -341,6 +341,15 @@ fn check_live_compact_project(directory &string) ! {
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .none && editor.status.len == 0
 	assert editor.document().path == os.real_path(created) && os.read_file(created)! == ''
+	assert C.zp_test_post_key(c'd', 2, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .rename_project_entry
+	assert editor.document().path == os.real_path(os.join_path(os.dir(created), 'created copy.txt'))
+	send(mut editor, 0, 0, 'snapshot')
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none && editor.document().path == os.real_path(os.join_path(os.dir(created), 'snapshot.txt'))
+	assert os.exists(created)
 	println('editor integration: AppKit creates nested files and folders in the inline name field')
 	println('editor integration: AppKit clicks open compact rows, collapse guides, and target individual folders')
 }

@@ -1099,6 +1099,51 @@ fn check_project_creation(root &string) ! {
 	println('editor integration: project creation, missing folders, selected folder defaults, save, and cancel passed')
 }
 
+fn check_project_duplicate(root &string) ! {
+	project := os.join_path(*root, 'duplicate-project')
+	folder := os.join_path(project, 'assets')
+	os.mkdir_all(os.join_path(folder, '資料'))!
+	os.write_file(os.join_path(folder, 'index.txt'), 'assets')!
+	os.write_file(os.join_path(folder, '資料', 'example.txt'), 'nested copy')!
+	original := os.join_path(project, 'plan.txt')
+	os.write_file(original, 'saved')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 350)!, 680, 350)!
+	editor.open_path(project.clone())!
+	editor.open_path(original.clone())!
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, 0, 0, ' and edited')
+	reveal_active_project_file(mut editor)
+	$if macos {
+		send(mut editor, `d`, platform.mod_super, '')
+	} $else {
+		open_command_palette(mut editor, 'Duplicate Project Entry')
+		send(mut editor, platform.key_enter, 0, '')
+	}
+	assert editor.prompt == .rename_project_entry
+	assert editor.document().path == os.real_path(os.join_path(project, 'plan copy.txt'))
+	assert editor.document().text() == 'saved' && !editor.document().is_dirty()
+	editor.frame()!
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, 0, 0, 'snapshot.txt')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().path == os.real_path(os.join_path(project, 'snapshot.txt'))
+	send(mut editor, `2`, platform.mod_control, '')
+	assert editor.document().path == os.real_path(original)
+	assert editor.document().text() == 'saved and edited' && editor.document().is_dirty()
+	send(mut editor, `e`, platform.mod_control | platform.mod_shift, '')
+	send(mut editor, platform.key_home, 0, '')
+	send(mut editor, platform.key_f10, platform.mod_shift, '')
+	assert editor.prompt == .project_menu
+	for _ in 0 .. 6 { send(mut editor, platform.key_down, 0, '') }
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .rename_project_entry
+	assert os.read_file(os.join_path(project, 'assets copy', '資料', 'example.txt'))! == 'nested copy'
+	assert editor.document().path == os.real_path(original) && editor.document().is_dirty()
+	send(mut editor, platform.key_escape, 0, '')
+	assert editor.prompt == .none && os.is_dir(os.join_path(project, 'assets copy'))
+	println('editor integration: project duplication copies saved file contents and nested folders and selects the copy for rename')
+}
+
 fn check_project_rename(root &string) ! {
 	project := os.join_path(*root, 'rename-project')
 	os.mkdir_all(os.join_path(project, 'old'))!
@@ -1270,7 +1315,7 @@ fn check_project_menu(root &string) ! {
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 74 })!
 	assert editor.prompt == .project_menu && editor.document().text() == 'unsaved'
 	editor.frame()!
-	project_click(mut editor, project_left(editor.window.width) + 45, 117)
+	project_click(mut editor, project_left(editor.window.width) + 45, 85)
 	assert editor.prompt == .new_project_folder
 	send(mut editor, 0, 0, 'child')
 	send(mut editor, enter, 0, '')

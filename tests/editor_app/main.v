@@ -182,6 +182,7 @@ fn main() {
 	check_project_refresh(&root) or { panic(err) }
 	check_reveal_active_project_file(&root) or { panic(err) }
 	check_project_creation(&root) or { panic(err) }
+	check_project_duplicate(&root) or { panic(err) }
 	check_project_rename(&root) or { panic(err) }
 	check_project_move(&root) or { panic(err) }
 	check_project_menu(&root) or { panic(err) }

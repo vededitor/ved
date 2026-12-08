@@ -112,6 +112,42 @@ fn test_create_project_entries_with_missing_parents_and_exclusive_targets() {
 	assert tree.entries[file_row].name == 'é new.txt' && tree.entries[file_row].depth == 3
 }
 
+fn test_duplicate_project_entries_skips_collisions_and_preserves_tree_contents() {
+	root := document_test_directory()
+	defer { os.rmdir_all(root) or {} }
+	folder := os.join_path(root, 'pack.v1')
+	os.mkdir_all(os.join_path(folder, '資料')) or { panic(err) }
+	bytes := 'data\x00\xff'
+	os.write_file(os.join_path(folder, '資料', 'raw.bin'), bytes) or { panic(err) }
+	os.chmod(os.join_path(folder, '資料', 'raw.bin'), 0o750) or { panic(err) }
+	os.symlink('資料/raw.bin', os.join_path(folder, 'relative')) or { panic(err) }
+	os.symlink('absent', os.join_path(folder, 'dangling')) or { panic(err) }
+	os.write_file(os.join_path(root, 'archive.tar.gz'), 'original') or { panic(err) }
+	first_copy := os.join_path(root, 'archive.tar copy.gz')
+	os.write_file(first_copy, 'existing') or { panic(err) }
+	reserved := [os.join_path(root, 'archive.tar copy 1.gz')]
+	mut tree := open_project_tree(root.clone()) or { panic(err) }
+	source_index := tree.entries.map(it.name).index('archive.tar.gz')
+	copy := tree.duplicate_entry(source_index, &reserved) or { panic(err) }
+	defer { drop_owned(copy) }
+	assert copy.path == os.join_path(root, 'archive.tar copy 2.gz')
+	assert os.read_file(copy.path) or { panic(err) } == 'original'
+	assert os.read_file(first_copy) or { panic(err) } == 'existing'
+	assert !os.exists(reserved[0])
+	folder_copy := tree.duplicate_entry(0, &reserved) or { panic(err) }
+	defer { drop_owned(folder_copy) }
+	assert folder_copy.path == os.join_path(root, 'pack.v1 copy')
+	file_copy := os.join_path(folder_copy.path, '資料', 'raw.bin')
+	assert os.read_file(file_copy) or { panic(err) } == bytes
+	metadata := os.stat(file_copy) or { panic(err) }
+	assert metadata.mode & 0o777 == 0o750
+	assert os.readlink(os.join_path(folder_copy.path, 'relative')) or { panic(err) } == '資料/raw.bin'
+	assert os.readlink(os.join_path(folder_copy.path, 'dangling')) or { panic(err) } == 'absent'
+	row := tree.reveal_entry(&folder_copy) or { panic('Copied folder missing from project tree') }
+	assert tree.entries[row].folder && tree.entries[row].name == 'pack.v1 copy'
+	assert !(os.ls(root) or { panic(err) }).any(it.starts_with('.zed-v-copy-'))
+}
+
 fn test_project_rename_checks_names_and_preserves_expanded_branches() {
 	root := document_test_directory()
 	defer { os.rmdir_all(root) or {} }

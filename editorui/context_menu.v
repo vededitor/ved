@@ -16,6 +16,7 @@ const project_menu_items = [
 	ContextMenuItem{ .new_project_folder, 'New Folder…' },
 	ContextMenuItem{ .rename_project_entry, 'Rename…' },
 	ContextMenuItem{ .move_project_entry, 'Move…' },
+	ContextMenuItem{ .duplicate_project_entry, 'Duplicate' },
 	ContextMenuItem{ .copy_path, 'Copy Path' },
 	ContextMenuItem{ .copy_relative_path, 'Copy Relative Path' },
 ]

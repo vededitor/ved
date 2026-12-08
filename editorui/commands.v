@@ -19,6 +19,7 @@ enum EditorCommand {
 	new_tab
 	new_project_file
 	new_project_folder
+	duplicate_project_entry
 	rename_project_entry
 	move_project_entry
 	save
@@ -255,6 +256,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.new_project_file, .new_project_folder {
 			editor.begin_project_create(command == .new_project_folder, true)
+			return
+		}
+		.duplicate_project_entry {
+			editor.duplicate_project_entry() or { editor.report(err.msg()) }
 			return
 		}
 		.rename_project_entry, .move_project_entry {
