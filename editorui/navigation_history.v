@@ -9,16 +9,19 @@ const navigation_history_limit = 128
 struct NavigationLocation implements Owned {
 	tab_id   u64
 	caret    tb.Anchor
+	anchor   tb.Anchor
 mut:
 	// A closed location has a path and coordinates that can be read without
-	// the old buffer. On reopen they become an anchor in the new buffer.
-	path     string
-	position editorapp.Position
+	// the old buffer. On reopen they become anchors in the new buffer.
+	path            string
+	caret_position  editorapp.Position
+	anchor_position editorapp.Position
 }
 
 struct NavigationTarget implements Copy {
 	tab    int
-	offset int
+	cursor int
+	anchor int
 }
 
 fn (mut editor Editor) next_tab_id() u64 {
@@ -28,7 +31,11 @@ fn (mut editor Editor) next_tab_id() u64 {
 
 fn (editor &Editor) navigation_location() NavigationLocation {
 	tab := &editor.tabs[editor.active_tab]
-	return NavigationLocation{ tab_id: tab.navigation_id, caret: tab.document.caret_anchor() }
+	return NavigationLocation{
+		tab_id: tab.navigation_id
+		caret: tab.document.caret_anchor()
+		anchor: tab.document.navigation_anchor(tab.document.anchor)
+	}
 }
 
 fn (mut editor Editor) jump_to_offset(offset int) {
@@ -39,7 +46,8 @@ fn (mut editor Editor) jump_to_offset(offset int) {
 
 fn (mut editor Editor) record_navigation(origin NavigationLocation) {
 	tab := &editor.tabs[editor.active_tab]
-	if origin.tab_id == tab.navigation_id && tab.document.offset_for_anchor(&origin.caret) == tab.document.cursor {
+	if origin.tab_id == tab.navigation_id && tab.document.offset_for_anchor(&origin.caret) == tab.document.cursor
+		&& tab.document.offset_for_anchor(&origin.anchor) == tab.document.anchor {
 		return
 	}
 	push_navigation(mut editor.navigation_back, origin)
@@ -49,7 +57,7 @@ fn (mut editor Editor) record_navigation(origin NavigationLocation) {
 fn push_navigation(mut history []NavigationLocation, location NavigationLocation) {
 	last := history.len - 1
 	if last >= 0 && history[last].path.len == 0 && history[last].tab_id == location.tab_id
-		&& history[last].caret == location.caret { return }
+		&& history[last].caret == location.caret && history[last].anchor == location.anchor { return }
 	if history.len == navigation_history_limit { history.delete(0) }
 	history << location
 }
@@ -69,8 +77,10 @@ fn detach_navigation_locations(mut locations []NavigationLocation, tab &Tab) {
 			locations.delete(index)
 			continue
 		}
-		offset := tab.document.offset_for_anchor(&locations[index].caret)
-		locations[index].position = tab.document.position(offset)
+		cursor := tab.document.offset_for_anchor(&locations[index].caret)
+		anchor := tab.document.offset_for_anchor(&locations[index].anchor)
+		locations[index].caret_position = tab.document.position(cursor)
+		locations[index].anchor_position = tab.document.position(anchor)
 		locations[index].path = tab.document.path.clone()
 	}
 }
@@ -79,9 +89,13 @@ fn attach_navigation_locations(mut locations []NavigationLocation, tab &Tab, pat
 	if path.len == 0 { return }
 	for index in 0 .. locations.len {
 		if locations[index].path != *path { continue }
-		position := locations[index].position
-		offset := tab.document.offset_at(position.row, position.column)
-		locations[index] = NavigationLocation{ tab_id: tab.navigation_id, caret: tab.document.navigation_anchor(offset) }
+		caret := locations[index].caret_position
+		anchor := locations[index].anchor_position
+		locations[index] = NavigationLocation{
+			tab_id: tab.navigation_id
+			caret: tab.document.navigation_anchor(tab.document.offset_at(caret.row, caret.column))
+			anchor: tab.document.navigation_anchor(tab.document.offset_at(anchor.row, anchor.column))
+		}
 	}
 }
 
@@ -104,7 +118,12 @@ fn move_navigation_paths(mut locations []NavigationLocation, move &editorapp.Pro
 fn (mut editor Editor) resolve_navigation(location &NavigationLocation) ?NavigationTarget {
 	if location.path.len == 0 {
 		index := editor.navigation_tab_index(location.tab_id)?
-		return NavigationTarget{ tab: index, offset: editor.tabs[index].document.offset_for_anchor(&location.caret) }
+		document := &editor.tabs[index].document
+		return NavigationTarget{
+			tab: index
+			cursor: document.offset_for_anchor(&location.caret)
+			anchor: document.offset_for_anchor(&location.anchor)
+		}
 	}
 	index := if existing := editor.tab_for_path(&location.path) {
 		existing
@@ -118,8 +137,11 @@ fn (mut editor Editor) resolve_navigation(location &NavigationLocation) ?Navigat
 	// The same file may already be open through another path.
 	attach_navigation_locations(mut editor.navigation_back, tab, &location.path)
 	attach_navigation_locations(mut editor.navigation_forward, tab, &location.path)
-	offset := tab.document.offset_at(location.position.row, location.position.column)
-	return NavigationTarget{ tab: index, offset: offset }
+	return NavigationTarget{
+		tab: index
+		cursor: tab.document.offset_at(location.caret_position.row, location.caret_position.column)
+		anchor: tab.document.offset_at(location.anchor_position.row, location.anchor_position.column)
+	}
 }
 
 fn (mut editor Editor) navigate_history(backward bool) {
@@ -136,7 +158,8 @@ fn (mut editor Editor) navigate_history(backward bool) {
 		defer { drop_owned(location) }
 		target := editor.resolve_navigation(&location) or { continue }
 		if editor.tabs[target.tab].navigation_id == origin.tab_id
-			&& target.offset == editor.tabs[target.tab].document.cursor {
+			&& target.cursor == editor.tabs[target.tab].document.cursor
+			&& target.anchor == editor.tabs[target.tab].document.anchor {
 			at_current_location = true
 			continue
 		}
@@ -146,10 +169,10 @@ fn (mut editor Editor) navigate_history(backward bool) {
 			push_navigation(mut editor.navigation_back, origin)
 		}
 		editor.activate_tab(target.tab)
-		editor.reveal_location(target.offset)
+		editor.reveal_selection(target.anchor, target.cursor, none)
 		return
 	}
-	// A saved location remains usable after a history command at that caret.
+	// A saved location remains usable after a history command at the same selection.
 	if at_current_location {
 		if backward {
 			push_navigation(mut editor.navigation_back, origin)

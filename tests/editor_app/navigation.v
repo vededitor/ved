@@ -159,7 +159,7 @@ fn check_open_selected_file(root &string) ! {
 	send(mut editor, 0, 0, '!')
 	send(mut editor, `[`, platform.mod_control | platform.mod_alt, '')
 	assert editor.document().path == os.real_path(source) && editor.document().cursor == origin
-	send(mut editor, platform.key_home, platform.mod_shift, '')
+	assert editor.document().selected_text() == '"guide notes.txt:2:3"'
 	open_command_palette(mut editor, command)
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().path == os.real_path(target)
@@ -578,12 +578,20 @@ fn check_go_to_line_extend_selection() ! {
 	send(mut editor, platform.key_enter, platform.mod_shift, '')
 	assert editor.prompt == .none && editor.document().selected_text() == 'irst\né中'
 	assert editor.document().anchor == anchor && editor.document().cursor == 1
+	navigation := platform.mod_control | platform.mod_alt
+	send(mut editor, `[`, navigation, '')
+	assert editor.document().selected_text() == '🙂 tail' && editor.document().anchor == anchor
+	send(mut editor, `]`, navigation, '')
+	assert editor.document().selected_text() == 'irst\né中' && editor.document().cursor == 1
 
 	send(mut editor, `l`, platform.mod_control, '')
-	send(mut editor, 0, 0, '2:2')
+	send(mut editor, 0, 0, '1:2')
 	send(mut editor, platform.key_enter, 0, '')
-	assert !editor.document().has_selection()
-	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 1, column: 1 }
+	assert editor.document().cursor == 1 && !editor.document().has_selection()
+	send(mut editor, `[`, navigation, '')
+	assert editor.document().anchor == anchor && editor.document().cursor == 1
+	send(mut editor, `]`, navigation, '')
+	assert editor.document().cursor == 1 && !editor.document().has_selection()
 	send(mut editor, `l`, platform.mod_control, '')
 	send(mut editor, 0, 0, '2-3')
 	send(mut editor, platform.key_enter, platform.mod_shift, '')
@@ -692,7 +700,7 @@ fn check_status_line_navigation() ! {
 	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 1, column: 0 }
 	assert editor.document().revision() == revision && editor.document().line_ending_label() == 'CRLF'
 	send(mut editor, `[`, platform.mod_control | platform.mod_alt, '')
-	assert editor.document().cursor == cursor && !editor.document().has_selection()
+	assert editor.document().cursor == cursor && editor.document().anchor == anchor
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: width - 10, y: y })!
 	assert editor.prompt == .line_ending
 	send(mut editor, platform.key_escape, 0, '')
@@ -718,8 +726,9 @@ fn check_navigation_history(root &string) ! {
 	assert editor.status == 'No earlier location available.'
 
 	send(mut editor, `l`, control, '')
-	send(mut editor, 0, 0, '2:3')
+	send(mut editor, 0, 0, '2:4')
 	send(mut editor, enter, 0, '')
+	send(mut editor, platform.key_left, platform.mod_shift, '')
 	editor.open_path(south + ':2:2')!
 	south_offset := editor.document().cursor
 	open_command_palette(mut editor, 'Move Tab Left')
@@ -733,6 +742,8 @@ fn check_navigation_history(root &string) ! {
 	send(mut editor, enter, 0, '')
 	assert editor.document().path == os.real_path(north)
 	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 2, column: 2 }
+	assert editor.document().selected_text() == 'f'
+	assert editor.document().position(editor.document().anchor) == editorapp.Position{ row: 2, column: 3 }
 	open_command_palette(mut editor, 'Go Back')
 	send(mut editor, enter, 0, '')
 	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 1, column: 0 }
@@ -787,7 +798,7 @@ fn check_navigation_reopens_files(root &string) ! {
 	editor.open_path(notes + ':2:4')!
 	send(mut editor, `l`, control, '')
 	send(mut editor, 0, 0, '3:11')
-	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, platform.key_enter, platform.mod_shift, '')
 	editor.open_path(landing.clone())!
 	send(mut editor, platform.key_tab, switch_back, '')
 	assert editor.document().path == os.real_path(notes)
@@ -797,6 +808,8 @@ fn check_navigation_reopens_files(root &string) ! {
 	send(mut editor, `[`, history, '')
 	assert editor.document().path == os.real_path(notes) && editor.document().text() == 'start\ncafé line\nz'
 	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 2, column: 1 }
+	assert editor.document().position(editor.document().anchor) == editorapp.Position{ row: 1, column: 3 }
+	assert editor.document().selected_text() == 'é line\nz'
 	send(mut editor, platform.key_home, control, '')
 	send(mut editor, 0, 0, 'added\n')
 	send(mut editor, `[`, history, '')
@@ -826,7 +839,9 @@ fn check_saved_navigation_location() ! {
 	mut editor := editorui.new_editor(editorapp.new_document('first\ncafé\nlast\n')!, platform.headless(480, 320)!, 480, 320)!
 	navigation := platform.mod_control | platform.mod_alt
 	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 3 })
+	send(mut editor, platform.key_left, platform.mod_shift, '')
 	saved := editor.document().cursor
+	anchor := editor.document().anchor
 	revision := editor.document().revision()
 	was_dirty := editor.document().is_dirty()
 	for _ in 0 .. 2 {
@@ -835,7 +850,8 @@ fn check_saved_navigation_location() ! {
 		assert editor.status == 'Location saved to navigation history.'
 	}
 	send(mut editor, `[`, navigation, '')
-	assert editor.document().cursor == saved && editor.status == 'No earlier location available.'
+	assert editor.document().cursor == saved && editor.document().anchor == anchor
+	assert editor.status == 'No earlier location available.'
 	send(mut editor, `l`, platform.mod_control, '')
 	send(mut editor, `[`, navigation, '\x1b')
 	send(mut editor, platform.key_enter, 0, '')
@@ -845,15 +861,15 @@ fn check_saved_navigation_location() ! {
 	later := editor.document().cursor
 	assert later > saved
 	send(mut editor, `[`, navigation, '')
-	assert editor.document().cursor == saved
+	assert editor.document().cursor == saved && editor.document().anchor == anchor
 	open_command_palette(mut editor, 'Save Location')
 	send(mut editor, platform.key_enter, 0, '')
 	send(mut editor, `]`, navigation, '')
 	assert editor.document().cursor == later
 	send(mut editor, `[`, navigation, '')
-	assert editor.document().cursor == saved
+	assert editor.document().cursor == saved && editor.document().anchor == anchor
 	assert editor.document().revision() == revision && editor.document().is_dirty() == was_dirty
-	println('editor integration: saved caret locations survive a no-op navigation and work with Back and Forward shortcuts')
+	println('editor integration: saved selections survive a no-op navigation and work with Back and Forward shortcuts')
 }
 
 fn check_clear_navigation_history(root &string) ! {

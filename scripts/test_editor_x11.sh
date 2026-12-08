@@ -1158,8 +1158,9 @@ xdotool type --clearmodifiers --delay 15 'Open Selected File'
 xdotool key --clearmodifiers Return shift+End ctrl+c
 wait_for_tab 'guide notes.txt'
 wait_for_clipboard 'econd line'
-xdotool key --clearmodifiers ctrl+alt+bracketleft
+xdotool key --clearmodifiers ctrl+alt+bracketleft ctrl+c
 wait_for_tab selected-reference.txt
+wait_for_clipboard '"guide notes.txt:2:2"'
 xdotool key --clearmodifiers ctrl+Home Down Home shift+End ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Open Selected File'
 xdotool key --clearmodifiers Return ctrl+c

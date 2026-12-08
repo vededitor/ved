@@ -398,7 +398,7 @@ end of the file, the preview and jump keep the last page filled
 where possible, including with soft wrap. Press Enter to jump. For a single
 destination, press Shift+Enter to select from the caret or extend an existing
 selection from its anchor. Press Escape or click outside the dialog to restore
-the original view. Use **Go Back** to return to the earlier caret position
+the original view. Use **Go Back** to return to the earlier caret and selection
 after a jump.
 
 **Go to Symbol in File** searches the current V or Rust buffer, including
@@ -422,15 +422,15 @@ and the locations follow their text as later edits shift it. Undo removes the
 undone change from these stops, and Redo restores it. Disk reloads and line
 ending changes leave the list of edit locations in place.
 
-**Go Back** and **Go Forward** revisit caret locations after file opens, line
-jumps, bracket jumps, bookmark jumps, and project search results. History
-follows edits in open tabs. For a closed file, the editor reads its current
-contents and restores the remembered line and column, clamping them to the
-available text. It skips unavailable files and closed untitled tabs. A new
-jump after going back clears the forward history.
+**Go Back** and **Go Forward** revisit caret positions and selections after
+file opens, line jumps, bracket jumps, bookmark jumps, and project search
+results. Both ends of a selection follow edits in open tabs. For a closed
+file, the editor reads its current contents and clamps the remembered
+coordinates to the available text. It skips unavailable files and closed
+untitled tabs. A new jump after going back clears the forward history.
 
-Use **Save Location** to record the caret before moving through a file.
-**Go Back** returns to that position after you move the caret away.
+Use **Save Location** to record the caret and selection before moving through
+a file. **Go Back** returns to that state after you move away.
 
 **Clear Navigation History** asks for confirmation before removing Back and
 Forward locations, recently opened files, and recently closed tabs from the
@@ -1031,6 +1031,11 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+Go Back and Go Forward restore both ends of a selection, including after
+edits or reopening a file. Editor integration, live AppKit and Linux arm64
+X11, ownership checks, and ASan/UBSan passed with upstream **V 0.5.3 c63b6a9**
+at source revision `c63b6a94d6988372ab47f1345c4df90f58666e8d`.
 
 Shift+Enter in Go to Line extends a selection to an address. Editor integration
 covers forward and backward selections and preserves the anchor when the caret
