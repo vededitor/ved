@@ -16,6 +16,16 @@ Authentication requests hold weak task owners, so replacing/unregistering a
 provider cancels queued work when the task map releases its last strong owner.
 Task completion uses an atomically shared ready flag.
 
+The public methods forward resource-owning work into ordinary functions. This
+keeps implicit cleanup of provider/model leases and upgraded weak owners visible
+to the pinned ownership compiler, whose method cleanup lookup uses a different
+qualification from its checker. Retry and authentication checks bind successful
+weak upgrades to named owners and explicitly release the temporary guards before
+calling the native adapter. Public signatures and source branch ordering remain
+unchanged; no compiler patch or manual memory management is used.
+Temporary provider/model collections use private owned wrappers so an early
+selection return also releases any unselected native leases in the collection.
+
 `LanguageModel` is the typed facade for the external model value; native leases
 retain its complete capabilities, while the registry reads only model/provider
 IDs. Cloning explicitly retains those leases. Consuming model setters use an
@@ -60,3 +70,10 @@ refresh guards, cancelled queued authentication and noisy-error suppression.
 Negative ownership fixtures cover a consumed selection and escaping provider
 name; the positive control checks borrowing and shared provider identity.
 Compiler and sanitizer results are recorded separately in the batch gate.
+
+Native lifetime regressions additionally check duplicate registration, hidden
+and unauthenticated providers, catalog selection and rejected models, fallback
+recommendations, cancelled authentication and deferred refreshes. They verify
+exact provider/model owner counts, expired weak identities and one native lease
+release after the last owner. The subscription fixture explicitly disposes of
+the provider clone it does not retain.

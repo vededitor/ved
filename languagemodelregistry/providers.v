@@ -12,6 +12,10 @@ fn (mut registry LanguageModelRegistry) emit(kind EventKind, id string) {
 }
 
 pub fn (mut registry LanguageModelRegistry) register_provider(provider arc.Arc[LanguageModelProvider], mut runtime Runtime) {
+	register_provider_owned(mut registry, provider, mut runtime)
+}
+
+fn register_provider_owned(mut registry LanguageModelRegistry, provider arc.Arc[LanguageModelProvider], mut runtime Runtime) {
 	id := provider.get().id.clone()
 	runtime.subscribe_provider(provider.clone(), ProviderObserver{ registry: registry.lifetime.downgrade(), provider_id: id.clone() })
 	mut same := false
@@ -25,6 +29,10 @@ pub fn (mut registry LanguageModelRegistry) register_provider(provider arc.Arc[L
 }
 
 pub fn (mut registry LanguageModelRegistry) provider_state_changed(observer &ProviderObserver) {
+	apply_provider_state_change(mut registry, observer)
+}
+
+fn apply_provider_state_change(mut registry LanguageModelRegistry, observer &ProviderObserver) {
 	owner := observer.registry.upgrade() or { return }
 	if arc.ptr_eq(&owner, &registry.lifetime) {
 		registry.emit(.provider_state_changed, observer.provider_id.clone())
@@ -50,11 +58,16 @@ pub fn (registry &LanguageModelRegistry) providers() []arc.Arc[LanguageModelProv
 }
 
 pub fn (registry &LanguageModelRegistry) visible_providers() []arc.Arc[LanguageModelProvider] {
+	return visible_provider_owners(registry)
+}
+
+fn visible_provider_owners(registry &LanguageModelRegistry) []arc.Arc[LanguageModelProvider] {
 	mut providers := registry.providers()
 	mut result := []arc.Arc[LanguageModelProvider]{}
 	for providers.len > 0 {
 		provider := providers.pop_left()
-		if !registry.should_hide_provider(&provider.get().id) { result << provider }
+		if registry.should_hide_provider(&provider.get().id) { continue }
+		result << provider
 	}
 	return result
 }
@@ -95,6 +108,10 @@ pub fn (registry &LanguageModelRegistry) should_hide_provider(id &string) bool {
 }
 
 pub fn (registry &LanguageModelRegistry) configuration_error(model ?LanguageModel, runtime &Runtime) ?ConfigurationError {
+	return configuration_error_owned(registry, model, runtime)
+}
+
+fn configuration_error_owned(registry &LanguageModelRegistry, model ?LanguageModel, runtime &Runtime) ?ConfigurationError {
 	value := model or {
 		return ConfigurationError{
 			kind: if registry.has_authenticated_provider(runtime) {
@@ -119,6 +136,10 @@ pub fn (registry &LanguageModelRegistry) has_authenticated_provider(runtime &Run
 }
 
 pub fn (registry &LanguageModelRegistry) available_models(runtime &Runtime) []LanguageModel {
+	return available_model_owners(registry, runtime)
+}
+
+fn available_model_owners(registry &LanguageModelRegistry, runtime &Runtime) []LanguageModel {
 	mut ids := registry.provider_map.keys()
 	ids.sort()
 	mut models := []LanguageModel{}
@@ -149,6 +170,10 @@ pub fn (mut registry LanguageModelRegistry) retry_authentication(mut runtime Run
 }
 
 pub fn (mut registry LanguageModelRegistry) authenticate_providers_with_retry(retry bool, mut runtime Runtime) {
+	authenticate_provider_owners(mut registry, retry, mut runtime)
+}
+
+fn authenticate_provider_owners(mut registry LanguageModelRegistry, retry bool, mut runtime Runtime) {
 	mut providers := registry.visible_providers()
 	for providers.len > 0 {
 		provider := providers.pop_left()
@@ -169,6 +194,10 @@ pub fn (mut registry LanguageModelRegistry) authenticate_providers_with_retry(re
 }
 
 pub fn (mut registry LanguageModelRegistry) run_deferred_refreshes(mut runtime Runtime) {
+	run_deferred_refresh_owners(mut registry, mut runtime)
+}
+
+fn run_deferred_refresh_owners(mut registry LanguageModelRegistry, mut runtime Runtime) {
 	for registry.refresh_requests.len > 0 {
 		request := registry.refresh_requests.pop_left()
 		owner := request.registry.upgrade() or { continue }
@@ -187,6 +216,10 @@ pub fn (mut registry LanguageModelRegistry) take_authentication_request() ?Authe
 }
 
 pub fn (mut registry LanguageModelRegistry) complete_authentication(request AuthenticationRequest, outcome AuthenticationOutcome, mut runtime Runtime) {
+	complete_authentication_owned(mut registry, request, outcome, mut runtime)
+}
+
+fn complete_authentication_owned(mut registry LanguageModelRegistry, request AuthenticationRequest, outcome AuthenticationOutcome, mut runtime Runtime) {
 	state := request.task.upgrade() or { return }
 	owner := request.registry.upgrade() or { return }
 	if !arc.ptr_eq(&owner, &registry.lifetime) { return }
@@ -199,7 +232,14 @@ pub fn (mut registry LanguageModelRegistry) complete_authentication(request Auth
 }
 
 pub fn (mut registry LanguageModelRegistry) run_authentication(request AuthenticationRequest, mut runtime Runtime) {
-	if request.task.upgrade() == none || request.registry.upgrade() == none { return }
+	run_authentication_owned(mut registry, request, mut runtime)
+}
+
+fn run_authentication_owned(mut registry LanguageModelRegistry, request AuthenticationRequest, mut runtime Runtime) {
+	state := request.task.upgrade() or { return }
+	owner := request.registry.upgrade() or { return }
+	drop_owned(state)
+	drop_owned(owner)
 	outcome := runtime.authenticate(request.provider.get())
 	registry.complete_authentication(request, outcome, mut runtime)
 }

@@ -2,10 +2,14 @@
 module languagemodelregistry
 
 pub fn (registry &LanguageModelRegistry) select_model(selected &SelectedModel, runtime &Runtime) ?LanguageModel {
+	return select_model_owned(registry, selected, runtime)
+}
+
+fn select_model_owned(registry &LanguageModelRegistry, selected &SelectedModel, runtime &Runtime) ?LanguageModel {
 	provider := registry.provider(selected.provider_name()) or { return none }
-	mut models := runtime.provided_models(provider.get())
-	for models.len > 0 {
-		model := models.pop_left()
+	mut models := ModelOwners{ values: runtime.provided_models(provider.get()) }
+	for models.values.len > 0 {
+		model := models.values.pop_left()
 		if model.id == *selected.model_name() { return model }
 	}
 	return none
@@ -45,26 +49,34 @@ pub fn (mut registry LanguageModelRegistry) select_inline_alternative_models(alt
 }
 
 pub fn (mut registry LanguageModelRegistry) set_default_model(models []LanguageModel, runtime &Runtime) {
+	set_default_model_owned(mut registry, models, runtime)
+}
+
+fn set_default_model_owned(mut registry LanguageModelRegistry, models []LanguageModel, runtime &Runtime) {
 	assert models.len <= 1
-	previous := optional_array(registry.default_model(runtime))
-	if !same_models(&previous, &models) { registry.emit(.default_model_changed, '') }
+	previous := ModelOwners{ values: optional_array(registry.default_model(runtime)) }
+	if !same_models(&previous.values, &models) { registry.emit(.default_model_changed, '') }
 	registry.default_value = models
 }
 
 pub fn (mut registry LanguageModelRegistry) refresh_fallback_model(runtime &Runtime) {
+	refresh_fallback_model_owned(mut registry, runtime)
+}
+
+fn refresh_fallback_model_owned(mut registry LanguageModelRegistry, runtime &Runtime) {
 	if !registry.should_use_fallback || registry.fallback_value.len > 0 { return }
-	providers := registry.providers()
+	providers := ProviderOwners{ values: registry.providers() }
 	mut fallback := []LanguageModel{}
-	for index in 0 .. providers.len {
-		provider := providers[index].get()
+	for index in 0 .. providers.values.len {
+		provider := providers.values[index].get()
 		if !runtime.is_authenticated(provider) { continue }
 		if model := runtime.provider_default_model(provider) {
 			fallback << model
 			break
 		}
-		recommended := runtime.recommended_models(provider)
-		if recommended.len > 0 {
-			fallback << recommended[0].clone()
+		recommended := ModelOwners{ values: runtime.recommended_models(provider) }
+		if recommended.values.len > 0 {
+			fallback << recommended.values[0].clone()
 			break
 		}
 	}
@@ -119,16 +131,24 @@ pub fn (registry &LanguageModelRegistry) default_model(runtime &Runtime) ?Langua
 }
 
 pub fn (registry &LanguageModelRegistry) authenticated_default_model(runtime &Runtime) ?LanguageModel {
+	return authenticated_default_model_owned(registry, runtime)
+}
+
+fn authenticated_default_model_owned(registry &LanguageModelRegistry, runtime &Runtime) ?LanguageModel {
 	model := registry.default_model(runtime) or { return none }
-	providers := registry.visible_providers()
-	for index in 0 .. providers.len {
-		provider := providers[index].get()
+	providers := ProviderOwners{ values: registry.visible_providers() }
+	for index in 0 .. providers.values.len {
+		provider := providers.values[index].get()
 		if provider.id == model.provider_id && runtime.is_authenticated(provider) { return model }
 	}
 	return none
 }
 
 pub fn (registry &LanguageModelRegistry) default_fast_model(runtime &Runtime) ?LanguageModel {
+	return default_fast_model_owned(registry, runtime)
+}
+
+fn default_fast_model_owned(registry &LanguageModelRegistry, runtime &Runtime) ?LanguageModel {
 	model := registry.default_model(runtime) or { return none }
 	provider := registry.provider(&model.provider_id) or { return none }
 	return runtime.provider_default_fast_model(provider.get())

@@ -45,6 +45,17 @@ pub:
 	retained  []arc.Arc[NativeLease]
 }
 
+// Temporary native-owner collections need an owning scope, including when a
+// search returns before consuming the remaining elements.
+struct ProviderOwners implements Owned {
+	values []arc.Arc[LanguageModelProvider]
+}
+
+struct ModelOwners implements Owned {
+mut:
+	values []LanguageModel
+}
+
 pub struct RegistryLifetime {}
 
 pub struct ProviderObserver implements Owned {
