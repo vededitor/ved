@@ -91,13 +91,12 @@ pub fn (mut tree ProjectTree) toggle(index int) ! {
 	depth := tree.entries[index].depth
 	first := index + 1
 	if tree.entries[index].expanded {
-		end := tree.descendants_end(index)
-		tree.replace_entries(first, end, []ProjectEntry{})
-		tree.entries[index].expanded = false
+		tree.collapse_branch(index)
 	} else {
 		stamp := disk_stamp(&tree.entries[index].path)
 		entries := project_entries(&tree.entries[index].path, depth + 1, 0)!
-		tree.replace_entries(first, first, entries)
+		defer { drop_owned(entries) }
+		tree.replace_entries(first, first, &entries)
 		tree.entries[index].expanded = true
 		tree.entries[index].directory_stamp = stamp
 	}
@@ -113,17 +112,13 @@ pub fn (mut tree ProjectTree) load_compact_folders() {
 		if !stamp.is_directory() { continue }
 		depth := tree.entries[index].depth
 		children := project_entries(&tree.entries[index].path, depth + 1, 2) or { continue }
-		if disk_stamp(&tree.entries[index].path) != stamp {
-			drop_owned(children)
-			continue
-		}
+		defer { drop_owned(children) }
+		if disk_stamp(&tree.entries[index].path) != stamp { continue }
 		tree.entries[index].compact_stamp = stamp
 		if children.len == 1 && children[0].folder {
-			tree.replace_entries(index + 1, index + 1, children)
+			tree.replace_entries(index + 1, index + 1, &children)
 			tree.entries[index].expanded = true
 			tree.entries[index].directory_stamp = stamp
-		} else {
-			drop_owned(children)
 		}
 	}
 }
@@ -135,8 +130,7 @@ fn (tree &ProjectTree) descendants_end(index int) int {
 	return end
 }
 
-fn (mut tree ProjectTree) replace_entries(first int, end int, entries []ProjectEntry) {
-	defer { drop_owned(entries) }
+fn (mut tree ProjectTree) replace_entries(first int, end int, entries &[]ProjectEntry) {
 	mut rows := []ProjectEntry{cap: tree.entries.len - (end - first) + entries.len}
 	for index in 0 .. first {
 		rows << tree.entries[index].clone()

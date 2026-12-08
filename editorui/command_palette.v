@@ -93,6 +93,8 @@ const command_specs = [
 	CommandSpec{ .toggle_project, 'Toggle Project Sidebar', 'Ctrl+Shift+E' },
 	CommandSpec{ .reveal_project_file, 'Reveal Active File in Project', '' },
 	CommandSpec{ .refresh_project, 'Refresh Project Tree', 'F5' },
+	CommandSpec{ .expand_project_tree, 'Expand All Project Folders', '' },
+	CommandSpec{ .collapse_project_tree, 'Collapse All Project Folders', '' },
 	CommandSpec{ .toggle_wrap, 'Toggle Soft Wrap', 'Ctrl+Alt+Z' },
 	CommandSpec{ .toggle_line_numbers, 'Toggle Line Numbers', '' },
 	CommandSpec{ .toggle_relative_line_numbers, 'Toggle Relative Line Numbers', '' },

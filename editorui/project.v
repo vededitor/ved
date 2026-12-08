@@ -25,6 +25,7 @@ mut:
 	scroll_x f64
 	horizontal_extent ?f64
 	hover ?ProjectHover
+	expansion editorapp.ProjectExpansion
 }
 
 fn (mut editor Editor) open_project(root string) ! {
@@ -249,6 +250,7 @@ fn (mut editor Editor) reveal_project_selection() {
 }
 
 fn (mut editor Editor) refresh_project() {
+	editor.cancel_project_expansion()
 	editor.project.tree.refresh() or {
 		editor.report(err.msg())
 		return
@@ -261,25 +263,44 @@ fn (mut editor Editor) refresh_project() {
 	editor.needs_redraw = true
 }
 
-fn (mut editor Editor) check_project_changes() {
-	if !editor.project.visible { return }
+struct ProjectView implements Owned {
+	selected int
+	top_entry int
+	selected_path string
+	top_path string
+	reveal bool
+}
+
+fn (editor &Editor) project_view() ProjectView {
 	selected := editor.project.selected
 	top := editor.project.scroll
 	selected_row := editor.project_visible_row(selected)
 	top_entry := if top < editor.project.rows.len { editor.project.rows[top].first } else { 0 }
-	selected_path := editor.project_entry_path(selected)
-	defer { drop_owned(selected_path) }
-	top_path := editor.project_entry_path(top_entry)
-	defer { drop_owned(top_path) }
-	if !editor.project.tree.check_disk() { return }
-	editor.project.selected = editor.project_row_for_path(&selected_path, selected)
+	return ProjectView{
+		selected: selected
+		top_entry: top_entry
+		selected_path: editor.project_entry_path(selected)
+		top_path: editor.project_entry_path(top_entry)
+		reveal: selected_row >= top && selected_row < top + editor.project_rows()
+	}
+}
+
+fn (mut editor Editor) restore_project_view(view &ProjectView) {
+	editor.project.selected = editor.project_row_for_path(&view.selected_path, view.selected)
 	editor.rebuild_project_rows()
-	editor.project.scroll = editor.project_visible_row(editor.project_row_for_path(&top_path, top_entry))
-	if selected_row >= top && selected_row < top + editor.project_rows() {
+	editor.project.scroll = editor.project_visible_row(editor.project_row_for_path(&view.top_path, view.top_entry))
+	if view.reveal {
 		editor.reveal_project_selection()
 	} else {
 		editor.scroll_project(0)
 	}
+}
+
+fn (mut editor Editor) check_project_changes() {
+	if !editor.project.visible { return }
+	view := editor.project_view()
+	defer { drop_owned(view) }
+	if editor.project.tree.check_disk() { editor.restore_project_view(&view) }
 }
 
 fn (editor &Editor) project_entry_path(index int) string {
@@ -351,17 +372,21 @@ fn (mut editor Editor) click_project(x f64, y f64, modifiers u32) {
 	}
 	if index := editor.project_entry_at(x, y) {
 		editor.project.selected = index
-		editor.activate_project_entry()
+		editor.activate_project_entry(modifiers & editorplatform.mod_alt != 0)
 	}
 }
 
-fn (mut editor Editor) activate_project_entry() {
+fn (mut editor Editor) activate_project_entry(recursive bool) {
 	index := editor.project.selected
 	if index >= editor.project.tree.entries.len { return }
 	editor.status = ''
 	if editor.project.tree.entries[index].folder {
 		row := editor.project.rows[editor.project_visible_row(index)]
-		editor.toggle_project_folder(row.last)
+		if recursive {
+			editor.change_project_branch(row.last, !editor.project.tree.entries[row.last].expanded)
+		} else {
+			editor.toggle_project_folder(row.last)
+		}
 		return
 	}
 	path := editorapp.document_path(&editor.project.tree.entries[index].path) or {
@@ -372,6 +397,7 @@ fn (mut editor Editor) activate_project_entry() {
 }
 
 fn (mut editor Editor) toggle_project_folder(index int) {
+	editor.cancel_project_expansion()
 	editor.project.tree.toggle(index) or {
 		editor.report(err.msg())
 		return
@@ -382,10 +408,13 @@ fn (mut editor Editor) toggle_project_folder(index int) {
 
 fn (mut editor Editor) project_key(key u64) {
 	match key {
-		editorplatform.key_escape { editor.focus_document() }
+		editorplatform.key_escape {
+			editor.cancel_project_expansion()
+			editor.focus_document()
+		}
 		editorplatform.key_f2 { editor.begin_project_move(false) }
 		editorplatform.key_f5 { editor.refresh_project() }
-		editorplatform.key_enter { editor.activate_project_entry() }
+		editorplatform.key_enter { editor.activate_project_entry(false) }
 		editorplatform.key_up { editor.move_project_selection(-1) }
 		editorplatform.key_down { editor.move_project_selection(1) }
 		editorplatform.key_page_up { editor.move_project_selection(-editor.project_rows()) }

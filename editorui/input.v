@@ -106,6 +106,11 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		}
 		return
 	}
+	project_tree_modifier := $if macos { editorplatform.mod_super } $else { editorplatform.mod_control }
+	if editor.project.focused && modifiers == project_tree_modifier && key in [editorplatform.key_left, editorplatform.key_right] {
+		editor.change_project_branch(-1, key == editorplatform.key_right)
+		return
+	}
 	if editor.project.focused && (!control || alt) {
 		editor.project_key(key)
 		return

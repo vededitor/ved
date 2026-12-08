@@ -77,6 +77,7 @@ fn (mut tree ProjectTree) update_children(first int, end int, children &[]Projec
 	}
 	if same && count == children.len { return false }
 	mut rows := []ProjectEntry{cap: children.len}
+	defer { drop_owned(rows) }
 	for row in 0 .. children.len {
 		if children[row].folder && children[row].path in expanded {
 			start := expanded[children[row].path]
@@ -87,6 +88,6 @@ fn (mut tree ProjectTree) update_children(first int, end int, children &[]Projec
 			rows << children[row].clone()
 		}
 	}
-	tree.replace_entries(first, end, rows)
+	tree.replace_entries(first, end, &rows)
 	return true
 }

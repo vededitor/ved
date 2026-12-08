@@ -266,6 +266,72 @@ fn check_project_natural_order(root &string) ! {
 	println('editor integration: project rows sort numbered names, folders, stems, and Unicode extensions on open and refresh')
 }
 
+fn wait_for_project_expansion(mut editor editorui.Editor) ! {
+	deadline := time.sys_mono_now() + 5 * time.second
+	for editor.status == 'Expanding project folders…' && time.sys_mono_now() < deadline {
+		editor.run_step()!
+	}
+	assert editor.status == '', editor.status
+}
+
+fn check_recursive_project_expansion(root &string) ! {
+	project := os.join_path(*root, 'recursive project expansion')
+	alpha := os.join_path(project, 'alpha')
+	beta := os.join_path(project, 'beta')
+	nested := os.join_path(alpha, 'chain', '深い')
+	os.mkdir_all(nested)!
+	os.mkdir_all(os.join_path(beta, 'nested'))!
+	alpha_file := os.join_path(nested, 'deep.txt')
+	beta_file := os.join_path(beta, 'sibling.txt')
+	os.write_file(alpha_file, 'deep')!
+	os.write_file(beta_file, 'sibling')!
+	os.write_file(os.join_path(alpha, 'shallow.txt'), '')!
+	os.write_file(os.join_path(beta, 'nested', 'below.txt'), '')!
+	os.symlink(beta, os.join_path(alpha, 'directory-link'))!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 390)!, 760, 390)!
+	editor.open_path(project.clone())!
+	left := project_left(editor.window.width)
+
+	// Expand from the folder's context menu and open its deepest file.
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: left + 57, y: 50 })!
+	assert editor.prompt == .project_menu
+	for _ in 0 .. 4 { send(mut editor, platform.key_down, 0, '') }
+	send(mut editor, platform.key_enter, 0, '')
+	wait_for_project_expansion(mut editor)!
+	deep_row := $if macos { 98.0 } $else { 122.0 }
+	project_click(mut editor, left + 80, deep_row)
+	assert editor.document().path == os.real_path(alpha_file)
+
+	// Option-click collapses the same branch without disturbing the open tab.
+	editor.handle_event(&platform.Event{
+		kind: .mouse_down
+		button: 1
+		modifiers: platform.mod_alt
+		x: left + 58
+		y: 50
+	})!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1 })!
+	assert editor.document().path == os.real_path(alpha_file)
+	project_click(mut editor, left + 80, deep_row)
+	assert editor.document().path == os.real_path(alpha_file)
+
+	shortcut := $if macos { platform.mod_super } $else { platform.mod_control }
+	send(mut editor, platform.key_right, shortcut, '')
+	wait_for_project_expansion(mut editor)!
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().path == os.real_path(beta_file)
+	send(mut editor, `e`, platform.mod_control | platform.mod_shift, '')
+	send(mut editor, platform.key_left, shortcut, '')
+	// A collapse issued before the next event-loop step cancels the scan.
+	send(mut editor, platform.key_right, shortcut, '')
+	send(mut editor, platform.key_left, shortcut, '')
+	editor.run_step()!
+	project_click(mut editor, left + 80, deep_row)
+	assert editor.document().path == os.real_path(beta_file)
+	println('editor integration: project menu and shortcuts expand branches recursively and collapse without closing files')
+}
+
 fn check_compact_project_folders(root &string) ! {
 	project := os.join_path(*root, 'compact folders')
 	nested := os.join_path(project, 'alpha', 'beta', 'gamma')
@@ -1020,7 +1086,7 @@ fn check_project_menu(root &string) ! {
 	// A click near the lower edge opens a root menu within the window.
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 270 })!
 	editor.frame()!
-	project_click(mut editor, project_left(editor.window.width) + 45, 249)
+	project_click(mut editor, project_left(editor.window.width) + 45, 197)
 	assert editor.prompt == .new_project_file
 	send(mut editor, 0, 0, 'root.txt')
 	send(mut editor, enter, 0, '')

@@ -388,6 +388,31 @@ fn check_live_project_sticky_rows(directory &string) ! {
 	println('editor integration: AppKit clicks return from a pinned folder to its naturally ordered files')
 }
 
+fn check_live_recursive_project_expansion(directory &string) ! {
+	project := os.join_path(*directory, 'AppKit expand folders')
+	folder := os.join_path(project, 'source')
+	nested := os.join_path(folder, 'nested')
+	os.mkdir_all(nested)!
+	file := os.join_path(nested, 'example.txt')
+	os.write_file(file, 'nested file')!
+	os.write_file(os.join_path(folder, 'shallow.txt'), '')!
+	window := platform.open('Zed V recursive project test'.to_owned(), 740, 420)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), window, 740, 420)!
+	defer { editor.window.drop() }
+	editor.open_path(project.clone())!
+	editor.frame()!
+	assert C.zp_test_post_key(c'\uf703', 124, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	wait_for_project_expansion(mut editor)!
+	left := project_left(editor.window.width)
+	assert C.zp_test_send_primary_click(left + 72, 98, 1, 0) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert C.zp_test_send_primary_click(left + 72, 98, 0, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
+	assert editor.document().path == os.real_path(file)
+	println('editor integration: native Cmd+Right opens nested project folders')
+}
+
 fn check_live_save_panel(directory &string) ! {
 	project := os.join_path(*directory, 'save panel project')
 	os.mkdir_all(project)!

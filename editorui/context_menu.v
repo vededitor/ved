@@ -20,6 +20,11 @@ const project_menu_items = [
 	ContextMenuItem{ .copy_relative_path, 'Copy Relative Path' },
 ]
 
+const project_branch_menu_items = [
+	ContextMenuItem{ .expand_project_tree, 'Expand All' },
+	ContextMenuItem{ .collapse_project_tree, 'Collapse All' },
+]
+
 const tab_menu_items = [
 	ContextMenuItem{ .close_tab, 'Close Tab' },
 	ContextMenuItem{ .close_other_tabs, 'Close Other Tabs' },
@@ -128,7 +133,22 @@ fn (editor &Editor) is_context_menu() bool {
 fn (editor &Editor) context_menu_count() int {
 	if editor.prompt == .tab_menu { return tab_menu_items.len }
 	if editor.prompt == .document_menu { return document_menu_items.len }
-	return if editor.context_menu.target >= 0 { project_menu_items.len } else { 2 }
+	target := editor.context_menu.target
+	if target < 0 { return 2 + project_branch_menu_items.len }
+	return project_menu_items.len + if editor.project_menu_has_branch(target) { project_branch_menu_items.len } else { 0 }
+}
+
+fn (editor &Editor) project_menu_has_branch(target int) bool {
+	return target >= 0 && target < editor.project.tree.entries.len && editor.project.tree.entries[target].folder
+}
+
+fn (editor &Editor) project_menu_item(target int, index int) ContextMenuItem {
+	if target < 0 {
+		return if index < 2 { project_menu_items[index] } else { project_branch_menu_items[index - 2] }
+	}
+	if !editor.project_menu_has_branch(target) || index < 4 { return project_menu_items[index] }
+	if index < 4 + project_branch_menu_items.len { return project_branch_menu_items[index - 4] }
+	return project_menu_items[index - project_branch_menu_items.len]
 }
 
 fn (editor &Editor) context_menu_enabled(index int) bool {
@@ -172,7 +192,7 @@ fn (mut editor Editor) draw_context_menu() ! {
 		label := match editor.prompt {
 			.tab_menu { tab_menu_items[index].label.clone() }
 			.document_menu { document_menu_items[index].label.clone() }
-			else { project_menu_items[index].label.clone() }
+			else { editor.project_menu_item(editor.context_menu.target, index).label.clone() }
 		}
 		defer { drop_owned(label) }
 		color := if editor.context_menu_enabled(index) { editor.theme.foreground } else { editor.theme.muted }
@@ -236,8 +256,10 @@ fn (mut editor Editor) run_context_menu_item(index int) ! {
 		}
 		return
 	}
-	command := project_menu_items[index].command
-	if target >= 0 {
+	command := editor.project_menu_item(target, index).command
+	if command in [.expand_project_tree, .collapse_project_tree] {
+		editor.change_project_branch(target, command == .expand_project_tree)
+	} else if target >= 0 {
 		editor.run_command(command)!
 	} else {
 		editor.begin_project_create(command == .new_project_folder, false)

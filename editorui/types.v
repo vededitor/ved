@@ -165,7 +165,12 @@ pub fn (mut editor Editor) run() ! {
 // tab close may queue another confirmation for the next step.
 pub fn (mut editor Editor) run_step() ! {
 	if !editor.native_file_confirmation {
-		event := editor.window.poll(if editor.project_search_pending() { 5 } else { 30 })!
+		event := editor.window.poll(if editor.project_search_pending()
+			|| (editor.prompt == .none && editor.project_expansion_pending()) {
+			5
+		} else {
+			30
+		})!
 		editor.handle_event(&event)!
 	}
 	if editor.running && editor.native_file_confirmation {
@@ -180,6 +185,7 @@ pub fn (mut editor Editor) run_step() ! {
 	if editor.project.tree.poll_git_status(now, editor.running && editor.project.visible) {
 		editor.needs_redraw = true
 	}
+	if editor.running && editor.prompt == .none { editor.advance_project_expansion() }
 	if now - editor.last_blink >= 500 {
 		editor.last_blink = now
 		editor.caret_visible = !editor.caret_visible

@@ -86,6 +86,8 @@ enum EditorCommand {
 	toggle_project
 	reveal_project_file
 	refresh_project
+	expand_project_tree
+	collapse_project_tree
 	toggle_wrap
 	toggle_line_numbers
 	toggle_relative_line_numbers
@@ -481,6 +483,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			} else {
 				editor.report('Open a folder before refreshing the project.')
 			}
+			return
+		}
+		.expand_project_tree, .collapse_project_tree {
+			editor.change_project_branch(-1, command == .expand_project_tree)
 			return
 		}
 		.toggle_wrap {
