@@ -64,6 +64,22 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	assert editor.document().cursor > horizontal_before && editor.document().position(editor.document().cursor).row == 0
 	assert C.zp_test_send_primary_click(right, y, 0, 0) != 0
 	pump_appkit(mut editor, .mouse_up)
+
+	selected := editor.document().selected_text()
+	cursor := editor.document().cursor
+	scrollbar_x := f64(editor.window.width - 4)
+	assert C.zp_test_send_primary_click(scrollbar_x, 52, 1, 0) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert C.zp_test_send_primary_drag(scrollbar_x, bottom, 0) != 0
+	pump_appkit(mut editor, .mouse_move)
+	assert C.zp_test_send_primary_click(scrollbar_x, bottom, 0, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
+	assert editor.document().cursor == cursor && editor.document().selected_text() == selected
+	assert C.zp_test_send_primary_click(36, 54, 1, 0) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert C.zp_test_send_primary_click(36, 54, 0, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
+	assert editor.document().position(editor.document().cursor).row > 20
 	assert C.zp_test_post_key(c'w', 13, 1) != 0
 	pump_appkit(mut editor, .key_down)
 }

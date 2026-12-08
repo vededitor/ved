@@ -36,7 +36,7 @@ fn (editor &Editor) text_drag_is_current(drag TextDrag) bool {
 }
 
 fn (editor &Editor) contains_text_drop(x f64, y f64) bool {
-	return x >= editor.text_view_left() && x < editor.width && y >= text_view_top
+	return x >= editor.text_view_left() && x < editor.document_scrollbar_track().x && y >= text_view_top
 		&& y < text_view_top + editor.text_view_height()
 }
 

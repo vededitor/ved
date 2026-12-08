@@ -1266,6 +1266,20 @@ xdotool mousemove --window "$window_id" 300 66 mousedown 1 mousemove --window "$
 xdotool key --clearmodifiers ctrl+c
 scrolled_selection="$(timeout 5s xclip -selection clipboard -out)"
 [[ "$scrolled_selection" == "$baseline_selection"* && ${#scrolled_selection} -gt ${#baseline_selection} ]]
+xdotool key --clearmodifiers ctrl+o
+xdotool type --clearmodifiers --delay 15 "$drag_scroll_file"
+xdotool key --clearmodifiers Return
+wait_for_tab drag-scroll.txt
+xdotool key --clearmodifiers ctrl+Home shift+End
+xdotool mousemove --window "$window_id" 756 52 mousedown 1 mousemove --window "$window_id" 756 462 mouseup 1
+xdotool key --clearmodifiers ctrl+c
+wait_for_clipboard 'row 01'
+# Copy reveals the caret, so drag again before inspecting the final visible page.
+xdotool mousemove --window "$window_id" 756 52 mousedown 1 mousemove --window "$window_id" 756 462 mouseup 1
+xdotool mousemove --window "$window_id" 275 54 click 1
+xdotool key --clearmodifiers ctrl+c
+scrollbar_line="$(timeout 5s xclip -selection clipboard -out)"
+[[ "$scrollbar_line" =~ ^row\ [4-6][0-9]$ ]]
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

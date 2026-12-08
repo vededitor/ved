@@ -30,7 +30,7 @@ fn (editor &Editor) text_view_left() int {
 }
 
 fn (editor &Editor) text_view_width() f64 {
-	return fmax(1, f64(editor.width - editor.text_view_left() - 8))
+	return fmax(1, f64(editor.width - editor.text_view_left()) - document_scrollbar_width)
 }
 
 fn (editor &Editor) text_view_height() f64 { return fmax(1, f64(editor.height) - text_view_top - 34) }

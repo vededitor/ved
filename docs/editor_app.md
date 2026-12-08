@@ -151,7 +151,7 @@ Ctrl+Tab and Ctrl+Shift+Tab use the physical Ctrl key on both platforms.
 | Copy selected text by dragging | Hold Ctrl on Linux or Option on macOS when dropping |
 | Select whole lines | Ctrl+I, or click or drag in the line-number gutter |
 | Select the word at the caret | **Select Word** in the Command Palette |
-| Scroll | Wheel or horizontal wheel |
+| Scroll | Wheel, horizontal wheel, or vertical scrollbar |
 | Increase / decrease / reset editor font size | Ctrl+plus / Ctrl+minus / Ctrl+0 |
 | Quit | Ctrl+Q or the window close button |
 
@@ -691,6 +691,9 @@ when following file links.
 The renderer paints tabs with unsaved-change indicators, text, selection and
 search highlights, a caret, line numbers, and a status bar. The viewport scrolls
 vertically and horizontally and follows the caret after editing or navigation.
+Drag the vertical scrollbar thumb to move through the document, or click its
+track to scroll a page. The scrollbar leaves the caret and selection in place
+and works with wrapped lines.
 macOS uses Quartz and Core Text. Linux uses Cairo and Pango. Both use native font
 fallback.
 
@@ -956,6 +959,12 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+The document scrollbar passed native AppKit and live Linux arm64 X11 thumb
+drags. Integration tests covered page clicks, selection preservation, and
+the final display page of a single wrapped line. Ownership checks and
+ASan/UBSan passed with unmodified upstream **V 0.5.3 105e61f** at source
+revision `105e61fd05278725daedeb5d9471bca4322db918`.
 
 Horizontal drag autoscroll passed native AppKit view and live Linux arm64 X11
 input checks. Integration tests covered scrolling both ways, stopping at the

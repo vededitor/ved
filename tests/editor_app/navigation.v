@@ -739,6 +739,78 @@ fn check_scroll_caret_at_wrap_boundary() ! {
 	println('editor integration: scrolling to the caret keeps the correct side of a soft wrap boundary')
 }
 
+fn check_document_scrollbar() ! {
+	width := 480
+	height := 320
+	mut lines := []string{cap: 60}
+	for row in 1 .. 61 { lines << 'row ${row}' }
+	text := lines.join('\n')
+	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(width, height)!, width, height)!
+	probe := 'Mg'
+	line_height := editor.window.measure_text(&probe, 16)!.height + 4
+	rows := int((f64(height) - 82) / line_height)
+	revision := editor.document().revision()
+	x := width - 4
+	bottom := height - 37
+	send(mut editor, platform.key_end, platform.mod_shift, '')
+	assert editor.document().selected_text() == 'row 1'
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: bottom })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: bottom })!
+	assert editor.document().selected_text() == 'row 1'
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 40, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 40, y: 54 })!
+	assert editor.document().selected_text() == 'row ${rows}\n'
+
+	send(mut editor, platform.key_home, platform.mod_control, '')
+	send(mut editor, platform.key_end, platform.mod_shift, '')
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: 52 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: x, y: bottom })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: bottom })!
+	assert editor.document().selected_text() == 'row 1' && editor.document().revision() == revision
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 40, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 40, y: 54 })!
+	assert editor.document().selected_text() == 'row ${61 - rows}\n'
+
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: bottom })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: x, y: 52 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: 52 })!
+	assert editor.document().selected_text() == 'row ${61 - rows}\n'
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 40, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 40, y: 54 })!
+	assert editor.document().selected_text() == 'row 1\n' && editor.document().text() == text
+	println('editor integration: the document scrollbar pages, drags both ways, and preserves editing state')
+}
+
+fn check_wrapped_document_scrollbar() ! {
+	width := 260
+	height := 220
+	text := 'part '.repeat(90)
+	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(width, height)!, width, height)!
+	send(mut editor, `z`, platform.mod_control | platform.mod_alt, '')
+	send(mut editor, platform.key_right, platform.mod_shift, '')
+	editor.frame()!
+	starts := editor.window.wrap_starts(&text, 16, width - 74)!
+	probe := 'Mg'
+	line_height := editor.window.measure_text(&probe, 16)!.height + 4
+	rows := int((f64(height) - 82) / line_height)
+	x := width - 4
+	bottom := height - 37
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: 52 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: x, y: bottom })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: bottom })!
+	assert editor.document().selected_text() == 'p'
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 65, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 65, y: 54 })!
+	assert editor.document().cursor == starts[starts.len - rows]
+	println('editor integration: the scrollbar reaches the final display page of a single wrapped line')
+}
+
 fn check_paragraph_navigation() ! {
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(260, 280)!, 260, 280)!
 	wrapped := 'wrapped '.repeat(20)

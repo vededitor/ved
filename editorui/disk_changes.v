@@ -7,7 +7,7 @@ import editorapp
 // saw. The next poll after the interaction can apply the new disk snapshot.
 pub fn (mut editor Editor) check_disk_changes() {
 	if !editor.running || editor.prompt != .none || editor.paste_valid || editor.mouse_selection.mode != .none
-		|| editor.text_drag.active { return }
+		|| editor.text_drag.active || editor.scrollbar_grab_y != none { return }
 	editor.check_project_changes()
 	for index in 0 .. editor.tabs.len {
 		previous := editor.tabs[index].document.disk_status()
