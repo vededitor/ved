@@ -275,6 +275,7 @@ fn main() {
 			check_live_project_sticky_rows(&root) or { panic(err) }
 			check_live_recursive_project_expansion(&root) or { panic(err) }
 			check_live_project_preview_tabs(&root) or { panic(err) }
+			check_live_project_search_keeps_preview(&root) or { panic(err) }
 			check_live_save_panel(&root) or { panic(err) }
 			check_live_file_confirmations(&root) or { panic(err) }
 			check_live_macos(&live_path)

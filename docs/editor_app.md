@@ -762,8 +762,9 @@ in the sidebar that Git ignores.
 
 **Find in Project** searches for literal text. Press
 Ctrl+Shift+F, type a query, then select a result with the arrow keys or mouse.
-Enter opens the match and selects its text. The list shows up to 100 matches
-with their relative paths, line numbers, columns, and excerpts.
+Enter opens the match and selects its text. If the file was in a preview
+tab, it stays open as a regular tab. The list shows up to 100 matches with
+their relative paths, line numbers, columns, and excerpts.
 
 Project search uses the same Whole Word and Match Case shortcuts as Find and
 Replace. These settings are remembered for project searches in the window.
@@ -1064,6 +1065,11 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+Opening a project search result keeps an existing preview as a regular tab.
+Editor integration, live AppKit and Linux arm64 X11, ownership checks, and
+ASan/UBSan passed with upstream **V 0.5.3 4c62c99** at source revision
+`4c62c9916b8578daebaff8682d5a3795d729cc33`.
 
 Reopening a file already shown in a project preview keeps that tab open.
 Editor integration, live AppKit and Linux arm64 X11, ownership checks, and

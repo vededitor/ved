@@ -1288,3 +1288,33 @@ fn check_live_macos(path &string) {
 	assert !editor.running
 	println('editor integration: live AppKit input, editing, saving, undo, tab dragging and switching, tab close commands, and context menus passed')
 }
+
+fn check_live_project_search_keeps_preview(directory &string) ! {
+	project := os.join_path(*directory, 'AppKit search preview')
+	os.mkdir_all(project)!
+	first := os.join_path(project, 'a.txt')
+	os.write_file(first, 'before needle after')!
+	os.write_file(os.join_path(project, 'b.txt'), 'another file')!
+	window := platform.open('Zed V project search preview test'.to_owned(), 740, 420)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), window, 740, 420)!
+	defer { editor.window.drop() }
+	editor.open_path(project.clone())!
+	left := project_left(editor.window.width)
+	assert C.zp_test_send_primary_click(left + 60, 50, 1, 0) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert C.zp_test_send_primary_click(left + 60, 50, 0, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
+	assert editor.document().path == os.real_path(first)
+	find_project_text(mut editor, 'needle')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().selected_text() == 'needle'
+	assert C.zp_test_send_primary_click(left + 60, 74, 1, 0) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert C.zp_test_send_primary_click(left + 60, 74, 0, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
+	assert editor.document().text() == 'another file'
+	assert C.zp_test_post_key(c'2', 19, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().path == os.real_path(first) && editor.document().selected_text() == 'needle'
+	println('editor integration: a project search result keeps the tab through a native AppKit preview click')
+}

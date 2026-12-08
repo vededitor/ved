@@ -61,6 +61,31 @@ fn check_project_search_options(root &string) ! {
 	assert editor.document().position(editor.document().anchor) == editorapp.Position{ row: 1, column: 2 }
 	assert os.read_file(open_file)! == 'disk content'
 	println('editor integration: project search options, unsaved buffers, and Unicode disk matches passed')
+	$if macos { check_project_search_keeps_preview(root)! }
+}
+
+fn check_project_search_keeps_preview(root &string) ! {
+	project := os.join_path(*root, 'project search preview')
+	os.mkdir_all(project)!
+	first := os.join_path(project, 'a.txt')
+	second := os.join_path(project, 'b.txt')
+	os.write_file(first, 'before needle after\n')!
+	os.write_file(second, 'second file\n')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 390)!, 760, 390)!
+	editor.open_path(project.clone())!
+	click_project_file(mut editor, 0, 1)!
+	assert editor.document().path == os.real_path(first) && !editor.document().has_selection()
+	find_project_text(mut editor, 'needle')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().selected_text() == 'needle'
+
+	click_project_file(mut editor, 1, 1)!
+	assert editor.document().path == os.real_path(second)
+	send(mut editor, `2`, platform.mod_super, '')
+	assert editor.document().path == os.real_path(first) && editor.document().selected_text() == 'needle'
+	send(mut editor, `3`, platform.mod_super, '')
+	assert editor.document().path == os.real_path(second)
+	println('editor integration: opening a project search match keeps the existing preview tab')
 }
 
 fn check_project_text_search(root &string) ! {

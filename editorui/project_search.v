@@ -141,6 +141,7 @@ fn (mut editor Editor) open_project_match() {
 			editor.report('This match changed. Edit the query to search again.')
 			return
 		}
+		editor.promote_preview_tab(index)
 		editor.activate_tab(index)
 	} else {
 		tab := editor.read_file_tab(target, false) or {
