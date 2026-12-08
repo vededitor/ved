@@ -49,6 +49,7 @@ const command_specs = [
 	CommandSpec{ .replace, 'Replace Text', 'Ctrl+H' },
 	CommandSpec{ .go_to_line, 'Go to Line', 'Ctrl+L' },
 	CommandSpec{ .toggle_bookmark, 'Toggle Bookmark', '' },
+	CommandSpec{ .view_bookmarks, 'View Bookmarks', '' },
 	CommandSpec{ .go_to_next_bookmark, 'Go to Next Bookmark', '' },
 	CommandSpec{ .go_to_previous_bookmark, 'Go to Previous Bookmark', '' },
 	CommandSpec{ .scroll_caret_top, 'Scroll Caret to Top', '' },

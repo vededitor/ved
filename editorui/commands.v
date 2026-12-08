@@ -42,6 +42,7 @@ enum EditorCommand {
 	replace
 	go_to_line
 	toggle_bookmark
+	view_bookmarks
 	go_to_next_bookmark
 	go_to_previous_bookmark
 	scroll_caret_top
@@ -286,6 +287,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		.toggle_bookmark {
 			added := editor.tabs[active].document.toggle_bookmark()
 			editor.report(if added { 'Bookmark added.' } else { 'Bookmark removed.' })
+			return
+		}
+		.view_bookmarks {
+			editor.begin_bookmark_picker()
 			return
 		}
 		.go_to_next_bookmark, .go_to_previous_bookmark {

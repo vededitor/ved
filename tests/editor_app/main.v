@@ -179,6 +179,7 @@ fn main() {
 	check_line_indentation_commands() or { panic(err) }
 	check_line_navigation(&root) or { panic(err) }
 	check_bookmark_commands() or { panic(err) }
+	check_bookmark_picker(&root) or { panic(err) }
 	check_scroll_caret_commands() or { panic(err) }
 	check_scroll_caret_at_wrap_boundary() or { panic(err) }
 	check_paragraph_navigation() or { panic(err) }

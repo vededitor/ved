@@ -932,6 +932,21 @@ xdotool key --clearmodifiers Return ctrl+c
 wait_for_clipboard 'four'
 xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
 wait_for_clipboard $'one\ntwo\nthree\nfour'
+bookmark_list_file="$test_directory/picker-bookmarks.txt"
+printf 'another file\nviolet\n' > "$bookmark_list_file"
+xdotool key --clearmodifiers ctrl+o
+xdotool type --clearmodifiers --delay 15 "$bookmark_list_file"
+xdotool key --clearmodifiers Return
+wait_for_tab picker-bookmarks.txt
+xdotool key --clearmodifiers ctrl+Home Down ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Toggle Bookmark'
+xdotool key --clearmodifiers Return ctrl+Tab ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'View Bookmarks'
+xdotool key --clearmodifiers Return
+xdotool type --clearmodifiers --delay 15 'violet'
+xdotool key --clearmodifiers Return ctrl+c
+wait_for_tab picker-bookmarks.txt
+wait_for_clipboard 'violet'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

@@ -77,6 +77,61 @@ fn check_bookmark_commands() ! {
 	println('editor integration: bookmark commands draw a gutter marker and wrap in both directions without editing')
 }
 
+fn check_bookmark_picker(root &string) ! {
+	path := os.join_path(*root, 'north-notes.txt')
+	peer := os.join_path(*root, 'south-notes.txt')
+	os.write_file(path, 'start\nsecond\nfinish\n')!
+	os.write_file(peer, 'another file\nviolet\n')!
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 320)!, 480, 320)!
+	enter := platform.key_enter
+	open_command_palette(mut editor, 'View Bookmarks')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .bookmark_picker
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .bookmark_picker && editor.document().cursor == 0
+	send(mut editor, platform.key_escape, 0, '')
+
+	open_command_palette(mut editor, 'Toggle Bookmark')
+	send(mut editor, enter, 0, '')
+	editor.go_to_location(editorapp.FileLocation{ line: 3, column: 1 })
+	open_command_palette(mut editor, 'Toggle Bookmark')
+	send(mut editor, enter, 0, '')
+	editor.open_path(peer.clone())!
+	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 1 })
+	open_command_palette(mut editor, 'Toggle Bookmark')
+	send(mut editor, enter, 0, '')
+	editor.open_path(path.clone())!
+
+	open_command_palette(mut editor, 'View Bookmarks')
+	send(mut editor, enter, 0, '')
+	send(mut editor, 0, 0, 'unmatched')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .bookmark_picker && editor.document().path == os.real_path(path)
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, 0, 0, 'violet')
+	editor.frame()!
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(peer)
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 1, column: 0 }
+
+	open_command_palette(mut editor, 'View Bookmarks')
+	send(mut editor, enter, 0, '')
+	send(mut editor, 0, 0, 'north-notes.txt')
+	send(mut editor, platform.key_down, 0, '')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(path)
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 2, column: 0 }
+
+	open_command_palette(mut editor, 'View Bookmarks')
+	send(mut editor, enter, 0, '')
+	send(mut editor, 0, 0, 'violet')
+	editor.handle_event(&platform.Event{ kind: .mouse_down, x: 90, y: 147, button: 1 })!
+	assert editor.prompt == .none && editor.document().path == os.real_path(peer)
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 1, column: 0 }
+	assert !editor.document().is_dirty()
+	println('editor integration: the bookmark picker filters by path and preview and jumps across tabs by keyboard or mouse')
+}
+
 fn check_scroll_caret_commands() ! {
 	width := 480
 	height := 320

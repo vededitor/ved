@@ -190,6 +190,10 @@ fn (mut editor Editor) draw_prompt() ! {
 		editor.draw_tab_picker()!
 		return
 	}
+	if editor.prompt == .bookmark_picker {
+		editor.draw_bookmark_picker()!
+		return
+	}
 	if editor.prompt == .line_ending {
 		editor.draw_line_ending_menu()!
 		return

@@ -21,6 +21,7 @@ pub enum PromptKind {
 	command_palette
 	tab_picker
 	closed_tab_picker
+	bookmark_picker
 	file_picker
 	project_search
 	save_as
@@ -87,6 +88,7 @@ mut:
 	context_menu      ContextMenu
 	commands          FuzzyPicker
 	tab_picker        FuzzyPicker
+	bookmark_picker   BookmarkPicker
 	file_picker       FilePicker
 	project_search    ProjectTextSearch
 	project_search_options editorapp.SearchOptions
@@ -302,6 +304,10 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			}
 			if editor.is_tab_picker() && event.button == 1 {
 				editor.click_tab_match(event.x, event.y)
+				return
+			}
+			if editor.prompt == .bookmark_picker && event.button == 1 {
+				editor.click_bookmark_match(event.x, event.y)
 				return
 			}
 			if editor.prompt == .project_search && event.button == 1 {
