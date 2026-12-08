@@ -500,7 +500,7 @@ fn (mut editor Editor) draw_project() ! {
 				editor.window.draw_ui_text(&mark, x, y + 3, 13, editor.theme.muted)!
 			}
 		}
-		editor.draw_project_label(row, y, if open { editor.theme.accent } else { editor.theme.foreground })!
+		editor.draw_project_label(row, y, editor.project_label_color(&entry.path, open))!
 	}
 	if sticky.count > 0 {
 		y := tab_bar_height + sticky.count * project_row_height

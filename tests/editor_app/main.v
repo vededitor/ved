@@ -172,6 +172,7 @@ fn main() {
 	$if macos { check_project_sticky_rows(&root) or { panic(err) } }
 	check_auto_reveal_project_file(&root) or { panic(err) }
 	check_auto_reveal_git_ignored_file(&root) or { panic(err) }
+	check_project_git_status(&root) or { panic(err) }
 	check_project_resize(&root) or { panic(err) }
 	check_project_horizontal_scroll(&root) or { panic(err) }
 	check_project_path_tooltip(&root) or { panic(err) }

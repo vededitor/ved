@@ -691,6 +691,8 @@ files in collapsed folders can be revealed with the explicit command.
 
 The browser reads each folder when it expands, with folders listed before
 files. Names use natural order, so `file2.txt` comes before `file10.txt`.
+In a Git worktree, labels show added, modified, deleted, conflicting, and
+ignored paths. Collapsed folders show the most significant change beneath them.
 The visible sidebar checks the root and expanded folders for changes,
 keeping surviving expansions, the selection, and the scroll position as it
 updates. Use the ↻ button or F5 while the sidebar has focus to refresh the root

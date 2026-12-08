@@ -31,6 +31,7 @@ mut:
 	root_stamp     DiskStamp
 	root_available bool = true
 	layout_revision u64
+	git_scan        ProjectGitScan
 }
 
 pub fn open_project_tree(root string) !ProjectTree {

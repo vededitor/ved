@@ -177,6 +177,9 @@ pub fn (mut editor Editor) run_step() ! {
 		editor.last_disk_check = now
 		editor.check_disk_changes()
 	}
+	if editor.project.tree.poll_git_status(now, editor.running && editor.project.visible) {
+		editor.needs_redraw = true
+	}
 	if now - editor.last_blink >= 500 {
 		editor.last_blink = now
 		editor.caret_visible = !editor.caret_visible

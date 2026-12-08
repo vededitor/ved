@@ -429,6 +429,83 @@ fn check_auto_reveal_git_ignored_file(root &string) ! {
 	println('editor integration: Git ignored files stay collapsed until explicitly revealed')
 }
 
+fn run_project_test_git(root &string, args []string) ! {
+	mut process := os.new_process('/usr/bin/env'.to_owned())
+	defer { process.close() }
+	mut argv := ['git', '-C', root.clone(), '-c', 'user.name=Editor Test', '-c',
+		'user.email=editor-test@example.invalid', '-c', 'commit.gpgsign=false', '-c',
+		'core.hooksPath=/dev/null']
+	argv << args
+	process.set_args(argv)
+	process.set_redirect_stdio()
+	process.wait()
+	if process.code != 0 { return error(process.stderr_slurp()) }
+}
+
+fn check_project_git_status(root &string) ! {
+	repository := os.join_path(*root, 'Git label worktree')
+	project := os.join_path(repository, 'project')
+	branch := os.join_path(project, 'nested')
+	ignored := os.join_path(project, 'ignored')
+	os.mkdir_all(branch)!
+	os.mkdir_all(ignored)!
+	if !init_project_test_repository(&repository)! { return }
+	changed := os.join_path(branch, 'written.txt')
+	deleted := os.join_path(branch, 'deleted.txt')
+	clean := os.join_path(project, 'clean.txt')
+	renamed := os.join_path(project, 'renamed.txt')
+	rename_source := os.join_path(project, 'original.txt')
+	cache_file := os.join_path(ignored, 'cache.txt')
+	untracked := os.join_path(project, '注記\nnew.txt')
+	os.write_file(os.join_path(repository, '.gitignore'), 'ignored/\n')!
+	for path in [changed.clone(), deleted.clone(), clean.clone(), rename_source.clone(), cache_file.clone()] {
+		os.write_file(path, 'original')!
+	}
+	run_project_test_git(&repository, ['add', '.'])!
+	run_project_test_git(&repository, ['commit', '-qm', 'fixture'])!
+	os.write_file(changed, 'modified')!
+	os.write_file(untracked, 'new')!
+	os.rm(deleted)!
+	run_project_test_git(&repository, ['mv', 'project/original.txt', 'project/renamed.txt'])!
+	mut tree := editorapp.open_project_tree(project.clone())!
+	deadline := time.sys_mono_now() + 4 * time.second
+	mut completed := false
+	for time.sys_mono_now() < deadline {
+		if tree.poll_git_status(time.sys_mono_now() / 1_000_000, true) {
+			completed = true
+			break
+		}
+		time.sleep(10 * time.millisecond)
+	}
+	assert completed
+	assert tree.git_status(&changed) == .modified
+	assert tree.git_status(&branch) == .deleted
+	assert tree.git_status(&cache_file) == .ignored
+	assert tree.git_status(&untracked) == .created
+	assert tree.git_status(&clean) == .clean && tree.git_status(&renamed) == .clean
+
+	// The editor applies the worktree result while the folder stays open.
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(740, 420)!, 740, 420)!
+	editor.open_path(project.clone())!
+	editor.frame()!
+	baseline := editor.window.pixel_checksum()!
+	wait_until := time.sys_mono_now() + 4 * time.second
+	for editor.window.pixel_checksum()! == baseline && time.sys_mono_now() < wait_until {
+		editor.run_step()!
+	}
+	dirty := editor.window.pixel_checksum()!
+	assert dirty != baseline
+	run_project_test_git(&repository, ['add', '-A'])!
+	run_project_test_git(&repository, ['commit', '-qm', 'changes'])!
+	clean_deadline := time.sys_mono_now() + 4 * time.second
+	for editor.window.pixel_checksum()! == dirty && time.sys_mono_now() < clean_deadline {
+		editor.run_step()!
+	}
+	assert editor.window.pixel_checksum()! != dirty
+	assert editor.document().path.len == 0
+	println('editor integration: Git status colors appeared in an open subfolder, including changed descendants and ignored paths')
+}
+
 fn check_project_resize(root &string) ! {
 	width := 800
 	height := 300

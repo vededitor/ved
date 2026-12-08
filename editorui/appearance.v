@@ -22,6 +22,10 @@ struct EditorTheme implements Copy {
 	project_sticky_hover editorplatform.Color
 	project_guide      editorplatform.Color
 	project_guide_active editorplatform.Color
+	git_created        editorplatform.Color = editorplatform.Color{ r: 0.64, g: 0.76, b: 0.51 }
+	git_modified       editorplatform.Color = editorplatform.Color{ r: 0.87, g: 0.76, b: 0.52 }
+	git_deleted        editorplatform.Color = editorplatform.Color{ r: 0.82, g: 0.45, b: 0.47 }
+	git_ignored        editorplatform.Color = editorplatform.Color{ r: 0.53, g: 0.54, b: 0.60 }
 	text_selection     editorplatform.Color = editorplatform.Color{ r: 0.19, g: 0.34, b: 0.53 }
 	matched            editorplatform.Color = editorplatform.Color{ r: 0.36, g: 0.29, b: 0.12 }
 	bracket_highlight  editorplatform.Color = editorplatform.Color{ r: 0.23, g: 0.39, b: 0.44 }
@@ -66,6 +70,10 @@ fn macos_editor_theme(dark bool) EditorTheme {
 			project_sticky_hover: rgba(0x2a2a28ff)
 			project_guide: rgba(0xfefef31b)
 			project_guide_active: rgba(0xfffaed2d)
+			git_created: rgba(0xa1c181ff)
+			git_modified: rgba(0xdec184ff)
+			git_deleted: rgba(0xd07277ff)
+			git_ignored: rgba(0x878a98ff)
 			text_selection: rgba(0x74ade83d)
 			matched: rgba(0x74ade866)
 			bracket_highlight: rgba(0x74ade81a)
@@ -98,6 +106,10 @@ fn macos_editor_theme(dark bool) EditorTheme {
 		project_sticky_hover: rgba(0xe9e8e6ff)
 		project_guide: rgba(0x1f180021)
 		project_guide_active: rgba(0x19130029)
+		git_created: rgba(0x669f59ff)
+		git_modified: rgba(0xa48819ff)
+		git_deleted: rgba(0xd36151ff)
+		git_ignored: rgba(0x7e8086ff)
 		text_selection: rgba(0x5c78e23d)
 		matched: rgba(0x5c79e266)
 		bracket_highlight: rgba(0x5c78e225)
@@ -110,6 +122,16 @@ fn macos_editor_theme(dark bool) EditorTheme {
 		string_literal: 0x649f57
 		number: 0xad6e25
 		plain: 0x242529
+	}
+}
+
+fn (editor &Editor) project_label_color(path &string, open bool) editorplatform.Color {
+	return match editor.project.tree.git_status(path) {
+		.clean { if open { editor.theme.accent } else { editor.theme.foreground } }
+		.ignored { editor.theme.git_ignored }
+		.created { editor.theme.git_created }
+		.modified, .conflict { editor.theme.git_modified }
+		.deleted { editor.theme.git_deleted }
 	}
 }
 
