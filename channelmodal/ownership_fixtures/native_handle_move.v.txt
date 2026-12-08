@@ -1,0 +1,9 @@
+module main
+import channelmodal
+fn release(id u64) { assert id == 9 }
+fn consume(handle channelmodal.NativeHandle) { assert handle.id() == 9 }
+fn main() {
+	handle := channelmodal.native_handle(9, release)
+	consume(handle)
+	_ = handle.id() // expected: use of moved value
+}

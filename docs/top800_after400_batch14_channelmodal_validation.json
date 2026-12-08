@@ -1,0 +1,141 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 2ca397c (direct ownership driver)",
+    "launcher_version": null,
+    "revision": "2ca397c45647f94f834dc5397c6f2c1c253552e0",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "2ca397c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "448f4c3f133f2cd960dc7a36313f2be3321dea825033ae92e333548aa73adb6c",
+    "ownership_executable_sha256": "448f4c3f133f2cd960dc7a36313f2be3321dea825033ae92e333548aa73adb6c"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch14.py": "a8e43885f5171db29535e1b4848bd8b97140eec77a8c918f3f792fc6271f5f85",
+    "scripts/audit_top800_after400_batch14.py": "6af88668fdb91d50c7df70e78c86c47f53e6bf83e1f796266553c51df234c8a2",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/channelmodal_translation.json": "b2e2b6ee75ad232197081d56e6c0e3078b8c95d1e291a84b222de56f5712ecef"
+  },
+  "source_audit": {
+    "rank": 525,
+    "module": "channelmodal",
+    "source_path": "crates/collab_ui/src/collab_panel/channel_modal.rs",
+    "source_blob": "2c8f2d540d38979c6a8a5ece6e1de1c72fcfef12",
+    "production_functions": 23,
+    "production_comment_tokens": 1,
+    "passed": true
+  },
+  "module": {
+    "rank": 525,
+    "module": "channelmodal",
+    "source_path": "crates/collab_ui/src/collab_panel/channel_modal.rs",
+    "source_blob": "2c8f2d540d38979c6a8a5ece6e1de1c72fcfef12",
+    "production_functions": 23,
+    "production_comment_tokens": 1,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "channelmodal/behavior_test.v",
+        "behavior_groups": 9,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "channelmodal/ownership_fixtures/native_handle_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch14/channelmodal/channelmodal_native_handle_move.v:8:6: error: use of moved value: `handle`; move occurs because `handle` has type `channelmodal.NativeHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "fuzzymatcher": {
+        "fuzzymatcher/behavior_test.v": "c1ebdfa4b55c8a843626dfd7c3acbd5dbdaaf969efab3c09eb6bf6692bc3f1a3",
+        "fuzzymatcher/generate_unicode.py": "912b666a0c8ba75268cd7735a4944d0f1615f782bdaac64751eeb977e5b02c50",
+        "fuzzymatcher/matcher.v": "6e1a4b13594200cb2418f2cd22d225b4d750ff5bee954772c42ab84caec30ed8",
+        "fuzzymatcher/ownership_fixtures/moved_matcher.v.txt": "25f6d6715eaf427ff186df00a27ae08918b7b06088fef0ca2f72dd73418250e8",
+        "fuzzymatcher/ownership_fixtures/positive.v.txt": "dc407924be2a4351715d4bda51682b1289e72d918880ffd11064683e5e04c0e8",
+        "fuzzymatcher/source_comments.v": "336e6c4ce212047d2156988e3eb1ddf192b85f6f563985acc94ebd0fd8fdd60f",
+        "fuzzymatcher/unicode_properties.v": "dd4df1260a15bd3d43a2626cd379ad84013e8b34727977adccd3e9d8c9a77fa7"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "channelmodal/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 9
+  },
+  "fingerprints": {
+    "channelmodal/adapters.v": "d8e85ecfdd088204b54dd20991ec07862446c2761f983585be6f10cca16baefa",
+    "channelmodal/behavior_test.v": "9666676268a788ce5f1d610dcd2109d09483df526623525f15384f4e0963a764",
+    "channelmodal/members.v": "d8cef991da81c5c873df543adaa39d9b95d1a150d7b8fe69819318bca9fd4654",
+    "channelmodal/menu.v": "5bb4f05a2e75486f23bbd7f24bf121d325f38504f789fa4e75fb6c059b6c585b",
+    "channelmodal/modal.v": "066ac4ddb36b31734de2c856dd5d5dc5429ccec14fd736ea59a1861cc6eae31b",
+    "channelmodal/ownership_fixtures/native_handle_move.v.txt": "550c086ed2d56f4f6b90311e8df0564bbd9ae0c4338b2cee7994469151c801a4",
+    "channelmodal/ownership_fixtures/ownership_positive.v.txt": "ae5a1a924275eab51fcbd211756d79237f60305482f03715b816dac7cacad16b",
+    "channelmodal/search.v": "13004b16f4ad31d8220d53335443b7d3adf0cbd270db2b179d48b6beaf195d8c",
+    "channelmodal/types.v": "15ee20a7a472bb28241a3163976ca010632aa0e7121078df9f3e3017470cfd04",
+    "channelmodal/view.v": "79e60b3597a70e79190ac6a491b64f43e97bf6b50e212a7b878f0bb2f2f48357"
+  }
+}

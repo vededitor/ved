@@ -1,0 +1,14 @@
+module main
+import channelmodal
+fn release(id u64) { assert id == 9 }
+fn consume(handle channelmodal.NativeHandle) { assert handle.id() == 9 }
+fn inspect['a](handle &'a channelmodal.NativeHandle) &'a channelmodal.NativeHandle { return handle }
+fn main() {
+	handle := channelmodal.native_handle(9, release)
+	assert inspect(&handle).id() == 9
+	consume(handle.clone())
+	assert handle.strong_count() == 1
+	weak := handle.downgrade()
+	consume(handle)
+	assert weak.upgrade() == none
+}
