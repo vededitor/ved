@@ -121,6 +121,7 @@ enum EditorCommand {
 	select_inside_delimiters
 	select_around_delimiters
 	remove_enclosing_brackets
+	remove_enclosing_delimiters
 	move_lines_up
 	move_lines_down
 	duplicate_lines_up
@@ -529,6 +530,11 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.remove_enclosing_brackets {
 			editor.tabs[active].document.remove_enclosing_brackets(mut editor.tabs[active].highlights) or {
+				editor.report(err.msg())
+			}
+		}
+		.remove_enclosing_delimiters {
+			editor.tabs[active].document.remove_enclosing_delimiters(mut editor.tabs[active].highlights) or {
 				editor.report(err.msg())
 			}
 		}

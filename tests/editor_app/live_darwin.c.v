@@ -94,6 +94,14 @@ fn check_live_macos(path &string) {
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().text() == '"F"irst line\nSecond line\n'
 	assert editor.document().selected_text() == 'F'
+	open_command_palette(mut editor, 'Remove Enclosing Delimiters')
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == initial && editor.document().selected_text() == 'F'
+	assert C.zp_test_post_key(c'z', 6, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == '"F"irst line\nSecond line\n'
+	assert editor.document().selected_text() == 'F'
 	assert C.zp_test_post_key(c'z', 6, 1) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().text() == initial && editor.document().selected_text() == 'F'

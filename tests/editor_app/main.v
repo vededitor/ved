@@ -218,6 +218,7 @@ fn main() {
 	check_jump_to_enclosing_bracket(&root) or { panic(err) }
 	check_select_delimiters(&root) or { panic(err) }
 	check_remove_enclosing_brackets() or { panic(err) }
+	check_remove_enclosing_delimiters() or { panic(err) }
 	check_line_endings(&root) or { panic(err) }
 	check_soft_wrap(&root) or { panic(err) }
 	check_relative_line_numbers(&root) or { panic(err) }

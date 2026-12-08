@@ -203,3 +203,25 @@ fn check_remove_enclosing_brackets() ! {
 	assert editor.document().text() == '([café])' && editor.document().selected_text() == '[café]'
 	println('editor integration: removing enclosing brackets preserves the contents and undoes as a single edit')
 }
+
+fn check_remove_enclosing_delimiters() ! {
+	literal := '"café ]"'
+	text := '(' + literal + ')'
+	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(480, 320)!, 480, 320)!
+	open_command_palette(mut editor, 'Remove Enclosing Delimiters')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().text() == literal && editor.document().cursor == 0
+	send(mut editor, `z`, platform.mod_control, '')
+	assert editor.document().text() == text
+
+	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 4 })
+	open_command_palette(mut editor, 'Select Around Delimiters')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().selected_text() == literal
+	open_command_palette(mut editor, 'Remove Enclosing Delimiters')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().text() == '(café ])' && editor.document().selected_text() == 'café ]'
+	send(mut editor, `z`, platform.mod_control, '')
+	assert editor.document().text() == text && editor.document().selected_text() == literal
+	println('editor integration: removing delimiters unwraps quotes or brackets and restores the selection on undo')
+}

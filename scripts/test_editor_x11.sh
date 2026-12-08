@@ -672,6 +672,12 @@ xdotool key --clearmodifiers ctrl+a quotedbl ctrl+c
 wait_for_clipboard 'value'
 xdotool key --clearmodifiers ctrl+a ctrl+c
 wait_for_clipboard '"value"'
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Remove Enclosing Delimiters'
+xdotool key --clearmodifiers Return ctrl+c
+wait_for_clipboard 'value'
+xdotool key --clearmodifiers ctrl+z ctrl+c
+wait_for_clipboard '"value"'
 xdotool key --clearmodifiers ctrl+z ctrl+c
 wait_for_clipboard 'value'
 xdotool key --clearmodifiers ctrl+a

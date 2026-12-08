@@ -108,6 +108,7 @@ Ctrl+Tab and Ctrl+Shift+Tab use the physical Ctrl key on both platforms.
 | Select the contents within a bracket or quote pair | **Select Inside Delimiters** in the Command Palette |
 | Select a bracket or quote pair with its delimiters | **Select Around Delimiters** in the Command Palette |
 | Remove the enclosing bracket pair | **Remove Enclosing Brackets** in the Command Palette |
+| Remove the nearest enclosing quotes or brackets | **Remove Enclosing Delimiters** in the Command Palette |
 | New line or expand an empty bracket pair | Enter |
 | Insert a line above / below the caret's line | Ctrl+Shift+Enter / Ctrl+Enter |
 | Insert a UUID at the caret or replace the selection | **Insert UUID v4** / **Insert UUID v7** in the Command Palette |
@@ -191,9 +192,11 @@ In V and Rust files, **Join Lines** combines line comments that use the same
 `//`, `///`, or `//!` marker. For example, two `///` lines become a single
 documentation comment line. One Undo restores the original lines and selection.
 
-**Remove Enclosing Brackets** removes the innermost matching pair around the
-caret or selection, including a pair you've already selected. It leaves the
-contents in place. One Undo restores the delimiters and selection.
+**Remove Enclosing Brackets** removes the innermost matching bracket pair around
+the caret or selection. **Remove Enclosing Delimiters** can also remove quotes,
+including string literal prefixes and raw-string hashes. Both commands accept a
+pair you've already selected and keep its contents as written. One Undo restores
+the delimiters and selection.
 
 **Toggle Block Comment** removes the markers around an existing comment or
 wraps selected text in `/* … */`. With a caret outside a comment, it inserts
@@ -1200,6 +1203,12 @@ suites. The tests covered exact pair selections, nested and empty pairs,
 Unicode, CRLF, malformed delimiters, and undo. Ownership checks and ASan/UBSan
 passed with unmodified upstream **V 0.5.3 45d3a83** at source revision
 `45d3a837844652f17c2aba708ce2d3a71d327570`.
+
+Remove Enclosing Delimiters and Undo passed live macOS AppKit and Linux arm64
+X11 checks. Document and integration tests covered multiline Rust raw strings,
+empty quotes, and bracket-like characters inside quotes. Ownership checks and
+ASan/UBSan passed with unmodified upstream **V 0.5.3 a6446a4** at source revision
+`a6446a4408d367e70459549e9f69e113b34a7fbe`.
 
 Select Word and Use Selection for Find passed live Linux arm64 X11 checks.
 Command+E passed live AppKit input. The integration suites covered combining

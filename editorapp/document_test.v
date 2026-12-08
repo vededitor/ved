@@ -811,6 +811,44 @@ fn test_remove_enclosing_brackets_rejects_mismatches_and_read_only_documents() {
 	assert rejected && document.text() == '[é]' && document.cursor == 1
 }
 
+fn test_remove_enclosing_delimiters_unwraps_a_multiline_rust_raw_literal() {
+	content := 'one "#\r\ncafé [two]'
+	prefix := 'let message = ('
+	original := prefix + 'br##"' + content + '"##);'
+	expected := prefix + content + ');'
+	mut document := new_document(original.clone()) or { panic(err) }
+	document.path = 'delimiters.rs'
+	mut highlights := SyntaxHighlights{}
+	start := prefix.len
+	end := document.len() - ');'.len
+	document.select_range(end, start)
+	document.remove_enclosing_delimiters(mut highlights) or { panic(err) }
+	assert document.buffer.snapshot_value.text_with_line_endings() == expected
+	assert document.selected_text() == 'one "#\ncafé [two]'
+	assert document.cursor == start && document.anchor == end - 'br##""##'.len
+	assert document.undo() && document.buffer.snapshot_value.text_with_line_endings() == original
+	assert document.cursor == start && document.anchor == end
+	assert document.redo() && document.buffer.snapshot_value.text_with_line_endings() == expected
+	assert document.selected_text() == 'one "#\ncafé [two]'
+}
+
+fn test_remove_enclosing_delimiters_handles_empty_quotes_and_rejects_missing_pairs() {
+	mut document := new_document('("") [é)') or { panic(err) }
+	mut highlights := SyntaxHighlights{}
+	document.set_cursor(2, false)
+	document.remove_enclosing_delimiters(mut highlights) or { panic(err) }
+	assert document.text() == '() [é)' && document.cursor == 1 && !document.has_selection()
+	document.set_cursor(document.len() - 1, false)
+	revision := document.revision()
+	mut message := ''
+	document.remove_enclosing_delimiters(mut highlights) or { message = err.msg() }
+	assert message == 'No enclosing delimiter pair.' && document.revision() == revision
+	document.set_cursor(1, false)
+	document.read_only = true
+	document.remove_enclosing_delimiters(mut highlights) or { message = err.msg() }
+	assert message == 'The document is read-only.' && document.revision() == revision
+}
+
 fn test_enter_splits_a_pair_in_one_transaction_with_crlf() {
 	original := '    f({ \t })\r\nnext'
 	mut document := new_document(original.clone()) or { panic(err) }

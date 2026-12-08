@@ -128,6 +128,7 @@ const command_specs = [
 	CommandSpec{ .select_inside_delimiters, 'Select Inside Delimiters', '' },
 	CommandSpec{ .select_around_delimiters, 'Select Around Delimiters', '' },
 	CommandSpec{ .remove_enclosing_brackets, 'Remove Enclosing Brackets', '' },
+	CommandSpec{ .remove_enclosing_delimiters, 'Remove Enclosing Delimiters', '' },
 	CommandSpec{ .move_lines_up, 'Move Lines Up', 'Alt+Up' },
 	CommandSpec{ .move_lines_down, 'Move Lines Down', 'Alt+Down' },
 	CommandSpec{ .duplicate_lines_up, 'Duplicate Lines Up', 'Alt+Shift+Up' },

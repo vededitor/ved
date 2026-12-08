@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module editorapp
 
-import textbuffer as tb
-
 pub struct BracketMatch implements Copy {
 pub:
 	source int
@@ -19,6 +17,7 @@ enum EnclosingBracketMode {
 	inside
 	around
 	remove
+	remove_delimiters
 	jump
 }
 
@@ -60,17 +59,6 @@ pub fn (mut highlights SyntaxHighlights) enclosing_bracket_at_caret(document &Do
 	return pair.start
 }
 
-pub fn (mut d Document) remove_enclosing_brackets(mut highlights SyntaxHighlights) ! {
-	if d.read_only { return error('The document is read-only.') }
-	pair := highlights.find_enclosing_brackets(&d, .remove) or {
-		return error('No enclosing bracket pair.')
-	}
-	d.apply_edits_preserving_selection([
-		tb.TextEdit{ range: tb.Range[int]{ start: pair.start, end: pair.start + 1 } },
-		tb.TextEdit{ range: tb.Range[int]{ start: pair.end - 1, end: pair.end } },
-	])
-}
-
 fn (mut highlights SyntaxHighlights) find_enclosing_brackets(document &Document, mode EnclosingBracketMode) ?SelectionRange {
 	selection := if mode == .jump {
 		SelectionRange{ start: document.cursor, end: document.cursor }
@@ -80,7 +68,7 @@ fn (mut highlights SyntaxHighlights) find_enclosing_brackets(document &Document,
 	latest_opening := if mode == .jump { selection.start - 1 } else { selection.start }
 	text := &document.buffer.snapshot_value.visible_text
 	highlights.prepare(document, 0)
-	plain_quotes := mode in [.inside, .around] && highlights.language == .plain
+	plain_quotes := mode in [.inside, .around, .remove_delimiters] && highlights.language == .plain
 	mut openings := []BracketOpening{}
 	defer { drop_owned(openings) }
 	for row in 0 .. document.line_count() {
