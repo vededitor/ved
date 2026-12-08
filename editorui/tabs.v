@@ -66,12 +66,23 @@ fn (mut editor Editor) open_file(target string, allow_new bool, location ?editor
 		editor.activate_tab(index)
 		editor.focus_document()
 	} else {
-		document := if allow_new { editorapp.open_or_new_document(target)! } else { editorapp.open_document(target)! }
-		editor.add_tab(document)
+		tab := editor.read_file_tab(target, allow_new)!
+		editor.insert_tab(tab, editor.tabs.len)
+		if location == none { editor.clamp_reopened_viewport() or {} }
 	}
 	if point := location { editor.go_to_location(point) }
 	editor.record_navigation(origin)
 	editor.remember_recent_file(editor.active_tab)
+}
+
+fn (editor &Editor) read_file_tab(path string, allow_new bool) !Tab {
+	document := if allow_new { editorapp.open_or_new_document(path)! } else { editorapp.open_document(path)! }
+	if document.has_saved_file() {
+		if closed := editor.closed_tab_for_path(&document.path) {
+			return editor.closed_tabs[closed].restore_tab(document)
+		}
+	}
+	return Tab{ document: document }
 }
 
 fn (editor &Editor) tab_for_path(path &string) ?int {

@@ -319,8 +319,11 @@ picker stays open so you can choose another tab.
 **Recently Opened Files** lists up to 64 files opened or newly saved in the
 current window, newest first. Filter by filename or path, then press Enter or
 click a result. The picker switches to an existing tab or reads a closed
-file's current contents from disk. Project renames and moves update the paths
-in the list.
+file's current contents from disk. Opening a recently closed file as a
+regular tab restores its saved state, including from this picker, the
+project sidebar, or Open File. If a file link includes a line or range,
+the editor goes directly to that location. Project renames and moves
+update the paths in the list.
 
 Find and Replace show the current query's matches and count as you type. Each
 tab remembers its query, replacement text, and Whole Word and Match Case
@@ -1055,6 +1058,12 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+Opening a recently closed file restores its saved tab state while honoring
+explicit line and range addresses. Editor integration, live AppKit and Linux
+arm64 X11, ownership checks, and ASan/UBSan passed with upstream
+**V 0.5.3 8353be0** at source revision
+`8353be0115dace1600c1c9668f608cfd8e36e0d2`.
 
 Reopened tabs restore bookmarks and labels at their saved line numbers.
 Editor integration, live AppKit and Linux arm64 X11, ownership checks, and

@@ -29,6 +29,10 @@ fn check_project_search_options(root &string) ! {
 	os.write_file(disk_file, '\xef\xbb\xbfhead\r\nπ STRASSE\r\n')!
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 400)!, 760, 400)!
 	editor.open_path(project.clone())!
+	editor.open_path(disk_file.clone())!
+	open_command_palette(mut editor, 'Toggle Bookmark')
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, `w`, platform.mod_control, '')
 	editor.open_path(open_file.clone())!
 	send(mut editor, `a`, platform.mod_control, ''.to_owned())
 	send(mut editor, 0, 0, 'draft Straße Straßen STRASSE'.to_owned())
@@ -53,6 +57,7 @@ fn check_project_search_options(root &string) ! {
 	assert editor.prompt == .none && editor.document().path == os.real_path(disk_file)
 	assert editor.document().line_ending_label() == 'CRLF'
 	assert editor.document().selected_text() == 'STRASSE'
+	assert editor.document().bookmark_rows() == [0]
 	assert editor.document().position(editor.document().anchor) == editorapp.Position{ row: 1, column: 2 }
 	assert os.read_file(open_file)! == 'disk content'
 	println('editor integration: project search options, unsaved buffers, and Unicode disk matches passed')

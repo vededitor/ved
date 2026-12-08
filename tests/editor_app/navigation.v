@@ -864,6 +864,7 @@ fn check_navigation_records_reopened_tabs(root &string) ! {
 
 	send(mut editor, `w`, control, '')
 	editor.open_path(target.clone())!
+	send(mut editor, platform.key_home, control, '')
 	send(mut editor, platform.key_tab, control | shift, '')
 	send(mut editor, platform.key_home, 0, '')
 	send(mut editor, platform.key_right, shift, '')

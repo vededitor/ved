@@ -143,16 +143,16 @@ fn (mut editor Editor) open_project_match() {
 		}
 		editor.activate_tab(index)
 	} else {
-		document := editorapp.open_document(target) or {
+		tab := editor.read_file_tab(target, false) or {
 			editor.report(err.msg())
 			return
 		}
-		if !document.project_match_is_current(&result, &query, options) {
-			drop_owned(document)
+		if !tab.document.project_match_is_current(&result, &query, options) {
+			drop_owned(tab)
 			editor.report('This match changed. Edit the query to search again.')
 			return
 		}
-		editor.add_tab(document)
+		editor.insert_tab(tab, editor.tabs.len)
 	}
 	editor.dismiss_prompt()
 	editor.status = ''

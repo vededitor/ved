@@ -743,6 +743,7 @@ fn check_reopen_closed_tabs(root &string) ! {
 	editor.open_path(second.clone())!
 	send(mut editor, `w`, close_key, '')
 	editor.open_path(alias)!
+	send(mut editor, platform.key_home, close_key, '')
 	send(mut editor, 0, 0, 'unsaved ')
 	editor.open_path(third.clone())!
 	send(mut editor, `t`, reopen_key, '')
@@ -777,6 +778,7 @@ fn check_reopen_closed_tabs(root &string) ! {
 	check_reopen_read_only_tab(root)!
 	check_reopen_closed_tab_search(root)!
 	check_reopen_closed_tab_bookmarks(root)!
+	check_open_restores_recent_tab(root)!
 }
 
 fn check_reopen_closed_tab_viewport(root &string) ! {
@@ -966,6 +968,45 @@ fn check_reopen_closed_tab_bookmarks(root &string) ! {
 	println('editor integration: reopened tabs restore bookmarks and labels and skip removed rows')
 }
 
+fn check_open_restores_recent_tab(root &string) ! {
+	path := os.join_path(*root, 'open-closed-state.txt')
+	alias := os.join_path(*root, 'open-closed-state-alias.txt')
+	os.write_file(path, 'before\nalpha\nend')!
+	os.symlink(path, alias)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	control := platform.mod_control
+	editor.open_path(path + ':2:1')!
+	send(mut editor, platform.key_end, platform.mod_shift, '')
+	open_command_palette(mut editor, 'Toggle Bookmark')
+	send(mut editor, platform.key_enter, 0, '')
+	open_command_palette(mut editor, 'Toggle Read-Only Mode')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().read_only && editor.document().selected_text() == 'alpha'
+	send(mut editor, `w`, control, '')
+
+	updated := 'before\nbravo\nend'
+	os.write_file(path, updated)!
+	open_tab(mut editor, &alias)
+	assert editor.document().path == os.real_path(path) && editor.document().text() == updated
+	assert editor.document().read_only && editor.document().selected_text() == 'bravo'
+	assert editor.document().bookmark_rows() == [1]
+
+	send(mut editor, `w`, control, '')
+	editor.open_path(alias + ':3:2')!
+	assert editor.document().read_only && editor.document().bookmark_rows() == [1]
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 2, column: 1 }
+	assert !editor.document().has_selection()
+
+	send(mut editor, `w`, control, '')
+	os.rm(path)!
+	editor.open_path(path.clone())!
+	assert !editor.document().has_saved_file() && !editor.document().read_only
+	assert editor.document().text() == '' && editor.document().bookmark_rows().len == 0
+	send(mut editor, 0, 0, 'new text')
+	assert editor.document().text() == 'new text'
+	println('editor integration: ordinary open restores recent tab state, gives explicit locations precedence, and keeps missing files editable')
+}
+
 fn check_switch_last_active_tab(root &string) ! {
 	first := os.join_path(*root, 'last-active-first.txt')
 	middle := os.join_path(*root, 'last-active-middle.txt')
@@ -1110,6 +1151,7 @@ fn check_recently_closed_tab_picker(root &string) ! {
 
 	os.write_file(north, 'again')!
 	editor.open_path(north.clone())!
+	send(mut editor, platform.key_home, control, '')
 	send(mut editor, 0, 0, 'unsaved ')
 	editor.open_path(south.clone())!
 	open_command_palette(mut editor, 'recently closed tabs')
@@ -1146,13 +1188,14 @@ fn check_recently_opened_files(root &string) ! {
 	editor.open_path(north.clone())!
 	send(mut editor, 0, 0, 'unsaved ')
 	editor.open_path(south.clone())!
+	send(mut editor, platform.key_end, platform.mod_shift, '')
 	send(mut editor, `w`, control, '')
 	os.write_file(south, 'fresh')!
 	open_command_palette(mut editor, 'Recently Opened Files')
 	send(mut editor, enter, 0, '')
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.document().path == os.real_path(south)
-	assert editor.document().text() == 'fresh'
+	assert editor.document().text() == 'fresh' && editor.document().selected_text() == 'fresh'
 
 	send(mut editor, `w`, control, '')
 	os.rm(south)!

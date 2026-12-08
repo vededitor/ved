@@ -107,7 +107,12 @@ fn (mut editor Editor) clamp_reopened_viewport() ! {
 }
 
 fn (closed &ClosedFileTab) read_tab() !Tab {
-	mut document := editorapp.open_document(closed.path.clone())!
+	document := editorapp.open_document(closed.path.clone())!
+	return closed.restore_tab(document)
+}
+
+fn (closed &ClosedFileTab) restore_tab(opened editorapp.Document) Tab {
+	mut document := opened
 	anchor := document.offset_at(closed.anchor.row, closed.anchor.column)
 	cursor := document.offset_at(closed.cursor.row, closed.cursor.column)
 	document.select_range(anchor, cursor)
