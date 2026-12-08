@@ -1,0 +1,192 @@
+{
+  "module": "extensionheadless",
+  "rank": 476,
+  "source_path": "crates/extension_host/src/headless_host.rs",
+  "source_blob": "46eac31717609b99d775d7343055a88d036d5b4c",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_license": "GPL-3.0-or-later",
+  "production_ranges": [
+    [
+      1,
+      809
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl HeadlessExtensionStore",
+      "source_line": 63,
+      "file": "extensionheadless/store.v",
+      "symbols": [
+        "new_store"
+      ]
+    },
+    {
+      "rust": "sync_extensions",
+      "rust_owner": "impl HeadlessExtensionStore",
+      "source_line": 102,
+      "file": "extensionheadless/store.v",
+      "symbols": [
+        "sync_extensions"
+      ]
+    },
+    {
+      "rust": "is_loaded_content_up_to_date",
+      "rust_owner": "impl HeadlessExtensionStore",
+      "source_line": 191,
+      "file": "extensionheadless/store.v",
+      "symbols": [
+        "is_loaded_content_up_to_date"
+      ]
+    },
+    {
+      "rust": "load_extension",
+      "rust_owner": "impl HeadlessExtensionStore",
+      "source_line": 206,
+      "file": "extensionheadless/store.v",
+      "symbols": [
+        "load_extension"
+      ]
+    },
+    {
+      "rust": "prepare_extension",
+      "rust_owner": "impl HeadlessExtensionStore",
+      "source_line": 251,
+      "file": "extensionheadless/store.v",
+      "symbols": [
+        "prepare_extension"
+      ]
+    },
+    {
+      "rust": "commit_extension",
+      "rust_owner": "impl HeadlessExtensionStore",
+      "source_line": 314,
+      "file": "extensionheadless/store.v",
+      "symbols": [
+        "commit_extension"
+      ]
+    },
+    {
+      "rust": "surviving_language_config",
+      "rust_owner": "impl HeadlessExtensionStore",
+      "source_line": 438,
+      "file": "extensionheadless/store.v",
+      "symbols": [
+        "surviving_language_config"
+      ]
+    },
+    {
+      "rust": "surviving_language_server",
+      "rust_owner": "impl HeadlessExtensionStore",
+      "source_line": 448,
+      "file": "extensionheadless/store.v",
+      "symbols": [
+        "surviving_language_server"
+      ]
+    },
+    {
+      "rust": "surviving_debug_adapter",
+      "rust_owner": "impl HeadlessExtensionStore",
+      "source_line": 463,
+      "file": "extensionheadless/store.v",
+      "symbols": [
+        "surviving_debug_adapter"
+      ]
+    },
+    {
+      "rust": "surviving_debug_locator",
+      "rust_owner": "impl HeadlessExtensionStore",
+      "source_line": 477,
+      "file": "extensionheadless/store.v",
+      "symbols": [
+        "surviving_debug_locator"
+      ]
+    },
+    {
+      "rust": "uninstall_extension",
+      "rust_owner": "impl HeadlessExtensionStore",
+      "source_line": 488,
+      "file": "extensionheadless/store.v",
+      "symbols": [
+        "uninstall_extension"
+      ]
+    },
+    {
+      "rust": "install_extension",
+      "rust_owner": "impl HeadlessExtensionStore",
+      "source_line": 514,
+      "file": "extensionheadless/store.v",
+      "symbols": [
+        "install_extension"
+      ]
+    },
+    {
+      "rust": "handle_sync_extensions",
+      "rust_owner": "impl HeadlessExtensionStore",
+      "source_line": 623,
+      "file": "extensionheadless/store.v",
+      "symbols": [
+        "handle_sync_extensions"
+      ]
+    },
+    {
+      "rust": "handle_install_extension",
+      "rust_owner": "impl HeadlessExtensionStore",
+      "source_line": 664,
+      "file": "extensionheadless/store.v",
+      "symbols": [
+        "handle_install_extension"
+      ]
+    },
+    {
+      "rust": "remove_stale_uploads",
+      "rust_owner": "free",
+      "source_line": 693,
+      "file": "extensionheadless/filesystem.v",
+      "symbols": [
+        "remove_stale_uploads"
+      ]
+    },
+    {
+      "rust": "fingerprint_directory",
+      "rust_owner": "free",
+      "source_line": 736,
+      "file": "extensionheadless/filesystem.v",
+      "symbols": [
+        "fingerprint_directory"
+      ]
+    },
+    {
+      "rust": "hash_directory_contents",
+      "rust_owner": "free",
+      "source_line": 745,
+      "file": "extensionheadless/filesystem.v",
+      "symbols": [
+        "hash_directory_contents"
+      ]
+    },
+    {
+      "rust": "notify_extensions_changed",
+      "rust_owner": "free",
+      "source_line": 781,
+      "file": "extensionheadless/store.v",
+      "symbols": [
+        "notify_extensions_changed"
+      ]
+    },
+    {
+      "rust": "language_registration_from_config",
+      "rust_owner": "free",
+      "source_line": 789,
+      "file": "extensionheadless/store.v",
+      "symbols": [
+        "language_registration_from_config"
+      ]
+    }
+  ],
+  "comments": [],
+  "ownership": "Store retains Arc filesystem/runtime services, sweeper owns service handles, extension handles use true Arc sharing, operations own serialization guards, loaded snapshots clone handles and owned config data.",
+  "external_boundaries": [
+    "FileSystem supplies imported async FS; Runtime supplies native lock, manifest/TOML/Wasm loaders, scheduler and FxHasher Hash encoding; RegistryProxy supplies language/debug registries and notifications."
+  ]
+}

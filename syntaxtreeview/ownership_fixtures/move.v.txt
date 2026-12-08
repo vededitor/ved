@@ -1,0 +1,8 @@
+import syntaxtreeview
+fn take(view syntaxtreeview.SyntaxTreeView) {assert view.can_split()}
+fn main() {
+ workspace:=syntaxtreeview.new_workspace()
+ view:=syntaxtreeview.new(&workspace,100,none)
+ take(view)
+ take(view) // expected: use of moved value
+}

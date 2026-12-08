@@ -1,0 +1,7 @@
+import miniprofilerui
+fn consume(value miniprofilerui.ProfilerWindow) { assert value.timings.len==0 }
+fn main() {
+ window:=miniprofilerui.new(miniprofilerui.nanos(0),true)
+ consume(window)
+ consume(window) // expected: use of moved value
+}

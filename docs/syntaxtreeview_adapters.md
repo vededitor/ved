@@ -1,0 +1,7 @@
+# Syntax tree view (#497)
+
+The port preserves the current-versus-last-active editor distinction, editor replacement/removal, excerpt selection mapping, language-layer selection and nearest-layer preservation after reparsing, cursor descent and ancestor selection, virtualized preorder rows, field labels, ranges and anonymous-node escaping, click/reversed selection behavior, hover highlights, split cloning, toolbar layer menus, update tooltip, and command visibility.
+
+Tree-sitter and GPUI remain typed boundaries: `SyntaxLayer` supplies validated preorder nodes with parent indexes, syntax ranges and points; native parsing populates those immutable layers. `EditorData` supplies editor buffers, excerpts and selection state, and receives selection/highlight edits. Rendered view/toolbar structures carry complete rows and interaction identities; the native UI host draws them and routes click/hover events. Subscriptions are represented by owned view/editor state and explicit update methods.
+
+Editor and view handles are real `sync.arc.Arc` owners with synchronized internal state. Syntax layers are retained by Arc, and workspace backreferences use Weak. Cloning a handle shares its entity; `clone_on_split` creates a distinct view sharing the editor. Toolbar ownership retains its selected view. Last-view release hides the command; removed views clear only their own highlight key. No native pointer or lifetime bypass is used.

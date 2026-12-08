@@ -1,0 +1,8 @@
+import miniprofilerui
+fn main() {
+ mut window:=miniprofilerui.new(miniprofilerui.nanos(0),true)
+ snapshot:=window.display_timings.clone()
+ window.rebuild_display_timings(miniprofilerui.nanos(5))
+ assert snapshot.get().values.len==0
+ assert window.now_nanos(miniprofilerui.nanos(5))==miniprofilerui.nanos(5)
+}

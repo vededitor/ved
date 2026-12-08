@@ -1,0 +1,8 @@
+module main
+import extensionheadless
+fn consume(value extensionheadless.ExtensionVersion) int { return value.id.len }
+fn main() {
+	version := extensionheadless.ExtensionVersion{ id: 'a'.clone(), version: '1'.clone() }
+	println(consume(version))
+	println(version.id) // expected: use of moved value
+}

@@ -1,0 +1,9 @@
+module main
+import extensionheadless
+fn inspect(value &extensionheadless.ExtensionVersion) int { return value.id.len }
+fn main() {
+	version := extensionheadless.ExtensionVersion{ id: 'a'.clone(), version: '1'.clone() }
+	assert inspect(&version) == 1 && version.id == 'a'
+	registration := extensionheadless.language_registration_from_config(extensionheadless.LanguageConfig{ name: 'V' })
+	assert registration.load().config.name == 'V'
+}

@@ -1,0 +1,128 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 62aae15",
+    "launcher_version": "V 0.5.3 62aae15",
+    "revision": "62aae152803a97022b02aac7528ad01ff333ccbe",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "62aae15",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "7009102439fd126d0b8432bdc50aa6591f1394d4a8d1f8d8155c65e08d29d0e6",
+    "ownership_executable_sha256": "7009102439fd126d0b8432bdc50aa6591f1394d4a8d1f8d8155c65e08d29d0e6"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch17.py": "c410ebeea650d0273c34f2db1179b789235b8652df6e62a42ef0a977fb77beb4",
+    "scripts/audit_top800_after400_batch17.py": "6a2c3235aae5ccff5e238a04c78ce25975645128733d7797d28bcfe3a36901c0",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/miniprofilerui_translation.json": "ea5a74fa5f7d5b93569e3457a967e8659b1cfea9a23f42c710b8739118ad8de2"
+  },
+  "source_audit": {
+    "rank": 482,
+    "module": "miniprofilerui",
+    "source_path": "crates/miniprofiler_ui/src/miniprofiler_ui.rs",
+    "source_blob": "088080a6ac4cf6662b813a053217dc1c9f7952c0",
+    "production_functions": 24,
+    "production_comment_tokens": 6,
+    "passed": true
+  },
+  "module": {
+    "rank": 482,
+    "module": "miniprofilerui",
+    "source_path": "crates/miniprofiler_ui/src/miniprofiler_ui.rs",
+    "source_blob": "088080a6ac4cf6662b813a053217dc1c9f7952c0",
+    "production_functions": 24,
+    "production_comment_tokens": 6,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "miniprofilerui/behavior_test.v",
+        "behavior_groups": 10,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "miniprofilerui/ownership_fixtures/move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch17/miniprofilerui/miniprofilerui_move.v:6:10: error: use of moved value: `window`; move occurs because `window` has type `miniprofilerui.ProfilerWindow`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "miniprofilerui/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 10
+  },
+  "fingerprints": {
+    "miniprofilerui/behavior_test.v": "64c7e6e877565f90027884c5823d91c681eb7cceb08f137745600b6dfdd587b6",
+    "miniprofilerui/hash.v": "d6f498ca3d00be3b8baed5c429a047c319f6fc897e79ee5708be1921b398185c",
+    "miniprofilerui/ownership_fixtures/move.v.txt": "341411373780313f6d68c75ee3fbda12ff1900de5d5352be4b895a8eaead311c",
+    "miniprofilerui/ownership_fixtures/positive.v.txt": "db35c3cb4b8b45b85bc179030dc94ec7a321efb4de2e3d39ba016dda2b6e8bf6",
+    "miniprofilerui/profiler.v": "a2d3b7e77e5d38ac258a2ca5b950062e1cb5dd47e12738ef2443b8b23293d6d1",
+    "miniprofilerui/source_comments.v": "fef6dbe5f35acc3d67c1f7c75f435ab9505a818e5d5705a85e0a46f8d2706c0d"
+  }
+}
