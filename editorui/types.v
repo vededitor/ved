@@ -18,6 +18,7 @@ pub enum PromptKind {
 	move_project_entry
 	project_menu
 	tab_menu
+	document_menu
 	command_palette
 	tab_picker
 	closed_tab_picker
@@ -272,6 +273,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			editor.cancel_paste()
 			if event.button == 1 { editor.mouse_selection = MouseSelection{} }
 			secondary := is_secondary_click(event)
+			in_document_area := event.y >= 48 && event.y < editor.height - 28
 			menu_was_open := editor.is_context_menu()
 			if menu_was_open {
 				if !secondary {
@@ -290,6 +292,10 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 						editor.open_tab_menu(event.x, event.y, index)
 						return
 					}
+				}
+				if in_document_area {
+					editor.open_document_menu(event.x, event.y)!
+					return
 				}
 				if menu_was_open { return }
 			}
@@ -341,7 +347,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 				editor.click_tab_bar(event.x - editor.project_width())
 				return
 			}
-			if editor.prompt == .none && event.button == 1 && event.y >= 48 && event.y < editor.height - 28 {
+			if editor.prompt == .none && event.button == 1 && in_document_area {
 				editor.focus_document()
 				editor.begin_mouse_selection(event)!
 			}

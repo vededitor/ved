@@ -87,6 +87,7 @@ Ctrl+Tab and Ctrl+Shift+Tab use the physical Ctrl key on both platforms.
 | Restore an earlier or later caret or selection | **Undo Selection** / **Redo Selection** in the Command Palette |
 | Protect the active tab from edits | **Toggle Read-Only Mode** in the Command Palette |
 | Select all / copy / cut / paste | Ctrl+A / Ctrl+C / Ctrl+X / Ctrl+V |
+| Open the editor text menu | Right-click the text area, or Control-click on macOS |
 | Cut text through the end of the line | **Cut to End of Line** in the Command Palette |
 | Paste above the current or first selected line | Ctrl+Alt+V |
 | Paste with the current line’s indentation | **Paste with Matching Indentation** in the Command Palette |
@@ -154,6 +155,11 @@ Ctrl+Tab and Ctrl+Shift+Tab use the physical Ctrl key on both platforms.
 
 File and search prompts are keyboard-operated single-line fields. Enter submits
 and Escape cancels. Ctrl+A selects the field; clipboard shortcuts work there.
+
+The editor text menu offers **Cut**, **Copy**, **Paste**, and **Select All**.
+Opening it inside a selection keeps the selection. Elsewhere it moves the
+caret to the clicked position. Use the mouse or the arrow keys and Enter to
+choose an item. Read-only tabs disable Cut and Paste.
 
 **Use Selection for Find** sets the current tab’s Find query from a single-line
 selection or the word at the caret. It keeps the caret and selection in place
@@ -935,6 +941,12 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+The editor text context menu passed live AppKit Cut and Undo and a Linux arm64
+X11 Cut, Paste, and Save round trip. Application tests covered selection
+preservation, dismissal, and read-only actions. Ownership checks and ASan/UBSan
+passed with unmodified upstream **V 0.5.3 35deda3** at source revision
+`35deda3b6838ba4d0a03e24a062b36017bdb2ed8`.
 
 The project context menu passed application tests, live AppKit and Linux arm64
 X11 pointer and keyboard checks, and the X11 rename clipboard test. Ownership

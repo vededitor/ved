@@ -31,6 +31,13 @@ const tab_menu_items = [
 	ContextMenuItem{ .reopen_tab, 'Reopen Closed Tab' },
 ]
 
+const document_menu_items = [
+	ContextMenuItem{ .cut, 'Cut' },
+	ContextMenuItem{ .copy, 'Copy' },
+	ContextMenuItem{ .paste, 'Paste' },
+	ContextMenuItem{ .select_all, 'Select All' },
+]
+
 struct ContextMenu implements Copy {
 mut:
 	x         f64
@@ -72,13 +79,38 @@ fn (mut editor Editor) open_tab_menu_from_keyboard() {
 	editor.open_tab_menu(x, tab_bar_height, editor.active_tab)
 }
 
+fn (mut editor Editor) open_document_menu(x f64, y f64) ! {
+	editor.focus_document()
+	editor.mouse_selection = MouseSelection{}
+	active := editor.active_tab
+	hit := editor.mouse_hit(x, y, .character)!
+	offset := hit.range.start
+	selection := editor.tabs[active].document.selection_range()
+	if selection.start == selection.end || offset < selection.start || offset > selection.end {
+		editor.tabs[active].document.set_cursor(offset, false)
+		editor.tabs[active].preferred_x = -1
+		editor.tabs[active].caret_at_wrap_end = hit.at_wrap_end
+		editor.changed()
+		editor.follow_cursor = false
+	}
+	editor.context_menu = ContextMenu{ x: x, y: y }
+	editor.begin_prompt(.document_menu, ''.to_owned())
+	editor.move_context_menu_selection(-1, 1)
+}
+
 fn (editor &Editor) is_context_menu() bool {
-	return editor.prompt in [.project_menu, .tab_menu]
+	return editor.prompt in [.project_menu, .tab_menu, .document_menu]
 }
 
 fn (editor &Editor) context_menu_count() int {
 	if editor.prompt == .tab_menu { return tab_menu_items.len }
+	if editor.prompt == .document_menu { return document_menu_items.len }
 	return if editor.context_menu.target >= 0 { project_menu_items.len } else { 2 }
+}
+
+fn (editor &Editor) context_menu_enabled(index int) bool {
+	return editor.prompt != .document_menu || !editor.tabs[editor.active_tab].document.read_only
+		|| document_menu_items[index].command in [.copy, .select_all]
 }
 
 fn (editor &Editor) context_menu_bounds() editorplatform.Rect {
@@ -110,13 +142,14 @@ fn (mut editor Editor) draw_context_menu() ! {
 	for index in 0 .. editor.context_menu_count() {
 		row := context_menu_row(bounds, index)
 		if index == editor.context_menu.selected { editor.window.fill_rect(row, selection)! }
-		label := if editor.prompt == .tab_menu {
-			tab_menu_items[index].label.clone()
-		} else {
-			project_menu_items[index].label.clone()
+		label := match editor.prompt {
+			.tab_menu { tab_menu_items[index].label.clone() }
+			.document_menu { document_menu_items[index].label.clone() }
+			else { project_menu_items[index].label.clone() }
 		}
 		defer { drop_owned(label) }
-		editor.window.draw_text(&label, row.x + 8, row.y + 5, 13, foreground)!
+		color := if editor.context_menu_enabled(index) { foreground } else { muted }
+		editor.window.draw_text(&label, row.x + 8, row.y + 5, 13, color)!
 	}
 	editor.window.pop_clip()!
 }
@@ -133,24 +166,38 @@ fn (mut editor Editor) click_context_menu(x f64, y f64) ! {
 }
 
 fn (mut editor Editor) context_menu_key(key u64) ! {
-	last := editor.context_menu_count() - 1
 	match key {
 		editorplatform.key_enter { editor.run_context_menu_item(editor.context_menu.selected)! }
-		editorplatform.key_up { editor.context_menu.selected = imax(0, editor.context_menu.selected - 1) }
-		editorplatform.key_down { editor.context_menu.selected = imin(last, editor.context_menu.selected + 1) }
-		editorplatform.key_home { editor.context_menu.selected = 0 }
-		editorplatform.key_end { editor.context_menu.selected = last }
+		editorplatform.key_up { editor.move_context_menu_selection(editor.context_menu.selected, -1) }
+		editorplatform.key_down { editor.move_context_menu_selection(editor.context_menu.selected, 1) }
+		editorplatform.key_home { editor.move_context_menu_selection(-1, 1) }
+		editorplatform.key_end { editor.move_context_menu_selection(editor.context_menu_count(), -1) }
 		else { return }
 	}
 	editor.needs_redraw = true
 }
 
+fn (mut editor Editor) move_context_menu_selection(start int, step int) {
+	count := editor.context_menu_count()
+	for index := start + step; index >= 0 && index < count; index += step {
+		if editor.context_menu_enabled(index) {
+			editor.context_menu.selected = index
+			return
+		}
+	}
+}
+
 fn (mut editor Editor) run_context_menu_item(index int) ! {
-	from_tab := editor.prompt == .tab_menu
+	if !editor.context_menu_enabled(index) { return }
+	kind := editor.prompt
 	target := editor.context_menu.target
 	editor.dismiss_prompt()
 	editor.status = ''
-	if from_tab {
+	if kind == .document_menu {
+		editor.run_command(document_menu_items[index].command)!
+		return
+	}
+	if kind == .tab_menu {
 		command := tab_menu_items[index].command
 		match command {
 			.close_tab { editor.close_tab(target) }

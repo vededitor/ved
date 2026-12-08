@@ -1174,6 +1174,24 @@ wait_for_tab selected-reference.txt
 xdotool key --clearmodifiers ctrl+o ctrl+v Return ctrl+c
 wait_for_tab 'guide notes.txt'
 wait_for_clipboard $'second line\nthird line'
+menu_file="$test_directory/text-menu.txt"
+printf 'café text\n' > "$menu_file"
+xdotool key --clearmodifiers ctrl+o
+xdotool type --clearmodifiers --delay 15 "$menu_file"
+xdotool key --clearmodifiers Return
+wait_for_tab text-menu.txt
+xdotool key --clearmodifiers ctrl+Home shift+End
+xdotool mousemove --window "$window_id" 322 54 click 3
+xdotool mousemove --window "$window_id" 334 72 click 1
+wait_for_tab 'text-menu.txt *'
+wait_for_clipboard 'café text'
+xdotool key --clearmodifiers ctrl+s
+wait_for_file_bytes "$menu_file" $'\n'
+xdotool mousemove --window "$window_id" 322 54 click 3
+xdotool key --clearmodifiers Down Down Return
+wait_for_tab 'text-menu.txt *'
+xdotool key --clearmodifiers ctrl+s
+wait_for_file_bytes "$menu_file" $'café text\n'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

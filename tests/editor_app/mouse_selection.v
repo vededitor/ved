@@ -80,3 +80,44 @@ fn check_mouse_selection() ! {
 	assert editor.document().text() == text
 	println('editor integration: mouse word and line selection, gutter dragging, Unicode graphemes, and single-step selection undo/redo passed')
 }
+
+fn check_document_context_menu() ! {
+	first := 'café text'
+	text := '${first}\nSecond line\n'
+	document := editorapp.new_document(text.clone())!
+	mut editor := editorui.new_editor(document, platform.headless(480, 320)!, 480, 320)!
+	send(mut editor, platform.key_end, platform.mod_shift, '')
+	selected_x := pointer_x(mut editor, &first, 2, 3)!
+	anchor := editor.document().anchor
+	cursor := editor.document().cursor
+	$if macos {
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, modifiers: platform.mod_control, x: selected_x, y: 52 })!
+	} $else {
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: selected_x, y: 52 })!
+	}
+	assert editor.prompt == .document_menu
+	assert editor.document().anchor == anchor && editor.document().cursor == cursor
+	editor.frame()!
+	// The second row is Copy. A headless clipboard failure keeps the selection.
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: selected_x + 12, y: 98 })!
+	assert editor.prompt == .none && editor.status.contains('OS clipboard')
+	assert editor.document().selected_text() == first
+
+	second_y := 52 + editor.window.measure_text(&first, 16)!.height + 4
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: 63, y: second_y })!
+	assert editor.prompt == .document_menu && !editor.document().has_selection()
+	assert editor.document().cursor == editor.document().line_start(1)
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 10, y: 16 })!
+	assert editor.prompt == .none && editor.document().cursor == editor.document().line_start(1)
+
+	open_command_palette(mut editor, 'Toggle Read-Only Mode')
+	send(mut editor, platform.key_enter, 0, '')
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: selected_x, y: 52 })!
+	// Click the disabled Cut row, then move from Copy past disabled Paste.
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: selected_x + 12, y: 70 })!
+	assert editor.prompt == .document_menu && editor.document().text() == text
+	send(mut editor, platform.key_down, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().selected_text() == text
+	println('editor integration: text context menu handles selection, mouse routing, dismissal, and read-only actions')
+}

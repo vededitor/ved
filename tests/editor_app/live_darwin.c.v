@@ -61,6 +61,17 @@ fn check_live_macos(path &string) {
 	pump_appkit(mut editor, .key_down)
 	assert editor.status == 'No earlier location available.' && editor.document().cursor == next_line
 	editor.go_to_location(editorapp.FileLocation{ line: 1 })
+	send(mut editor, platform.key_end, platform.mod_shift, '')
+	assert C.zp_test_post_right_click(88, 52) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert editor.prompt == .document_menu && editor.document().selected_text() == 'First line'
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none && editor.document().text() == '\nSecond line\n'
+	assert C.zp_test_post_key(c'z', 6, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == initial && editor.document().selected_text() == 'First line'
+	editor.go_to_location(editorapp.FileLocation{ line: 1 })
 
 	assert C.zp_test_post_key(c']', 30, 1) != 0
 	pump_appkit(mut editor, .key_down)
