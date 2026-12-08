@@ -1,0 +1,14 @@
+module main
+import acptools
+fn main() {
+ owner := acptools.identity(7)
+ first := acptools.ActiveConnection{agent_id: 'Agent'.to_owned(), connection: owner.clone()}
+ second := first.clone()
+ assert owner.strong_count() == 3
+ assert second.agent_id == 'Agent'
+ value := acptools.JsonValue{kind: .object_, object: {'message': acptools.json_string('text'.to_owned())}}
+ cloned := value.clone()
+ assert cloned.object['message'].text == 'text'
+ id := acptools.RequestId{number: '18446744073709551615'}
+ assert id.display() == '18446744073709551615'
+}

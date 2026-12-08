@@ -1,0 +1,207 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 076d37f",
+    "launcher_version": "V 0.5.3 076d37f",
+    "revision": "076d37f0e3a365a2edf523bf477f37d21844a12c",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "076d37f",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e",
+    "ownership_executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch18.py": "288583ac9b411a55b61394bc1172ed9a3ec6cb64d87a4893a89aec1b69396fdb",
+    "scripts/audit_top800_after400_batch18.py": "5e7f8a13f90c66d0407c86f62f530f495741c5dd889dee117af7ca89f4995ea3",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/wsltransport_translation.json": "0530d84641cc23adda7b586a132b666febc3d5bf2b87df761d849176d0ad7807"
+  },
+  "source_audit": {
+    "rank": 427,
+    "module": "wsltransport",
+    "source_path": "crates/remote/src/transport/wsl.rs",
+    "source_blob": "84d53c8738a07cdffb8c25873d066188d666f0c2",
+    "production_functions": 37,
+    "production_comment_tokens": 14,
+    "passed": true
+  },
+  "module": {
+    "rank": 427,
+    "module": "wsltransport",
+    "source_path": "crates/remote/src/transport/wsl.rs",
+    "source_blob": "84d53c8738a07cdffb8c25873d066188d666f0c2",
+    "production_functions": 37,
+    "production_comment_tokens": 14,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "wsltransport/transport_test.v",
+        "behavior_groups": 10,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "wsltransport/ownership_fixtures/task_move.v.txt",
+        "line": 10,
+        "diagnostic": "build/top800_after400_batch18/wsltransport/wsltransport_task_move.v:10:10: error: use of moved value: `task`; move occurs because `task` has type `wsltransport.OutputTask`, which does not implement `Copy`; value moved into function `wsltransport.run_output_task`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "relpath": {
+        "relpath/behavior_test.v": "0904005b36f074766a92eedf16da830fcecf357544b3bf6b045c4ab38acfe159",
+        "relpath/buffer.v": "977485165ec2dec07ca352088b95e7c3eac24f03207baf11993070dd5fbd1a8f",
+        "relpath/iterators.v": "086a8a347806387b50a4a32d4f52d68934077ad8291e62ccd8452c4df15282cc",
+        "relpath/ownership_fixtures/borrow_move.v.txt": "db53a0287e2a792b6ba95765db916318fca9a9f7353b08c5cbcc8f1591816260",
+        "relpath/ownership_fixtures/move.v.txt": "3ba6a593b795132b9271a6ee28ba22a222ce5ba8f16a37ae0f7a560090d618cf",
+        "relpath/ownership_fixtures/positive.v.txt": "f72c40b4591d88823dc40e7781cb00ef2ca42f1188fe84116bd5dd89b07b42bf",
+        "relpath/path.v": "5a7daeb57e128a22ee34b2958a9707e3d69956fb894bf81cde4df53f16dd745e",
+        "relpath/source_comments.v": "4b792feda2e20a59493e2a30dc78f73b34a965ef653c40d9bae312f8cfc8041e"
+      },
+      "remotetransport": {
+        "remotetransport/behavior_test.v": "a87c160332be892c4338437de4ad3c61b4c6744d812d6d962dfc0c2e0b5d015b",
+        "remotetransport/lossy_utf8.v": "02beb740c4e3544334049dcf8a16c6e792b8a93b66f2db463451d1b500caa0c2",
+        "remotetransport/ownership_fixtures/move.v.txt": "fd0981a4d903de9649f03594c37a1ec73c644a242091d8d2b35cf0de4a0bc202",
+        "remotetransport/ownership_fixtures/positive.v.txt": "5c8eff454072fc769377ff0791b3fbb98e2dbb669ceb55fd5e677b4d21358dc8",
+        "remotetransport/source_comments.v": "7d1ca79f49e63c14b326cbedd3b7acd641a24dfa673ba91b9254a486a14b5663",
+        "remotetransport/transport.v": "bc29bb0cae6dce32c9cea732c735e4e1fca152b2e0a57df6073a45c073eb6093"
+      },
+      "shellbuilder": {
+        "shellbuilder/behavior_test.v": "5224bcc11a4b63fa3748593360ed8ab369bf9e778fc11e63d3f09541c78bcc67",
+        "shellbuilder/ownership_fixtures/builder_move.v.txt": "0390cef803d8812ec6abca0cb869eecb047edafc609f736566a90bd3e721316e",
+        "shellbuilder/ownership_fixtures/command_move.v.txt": "f8c2728a19c29b34243ba25c867b4cbe7b68d90365a92644b80206b61bf741ff",
+        "shellbuilder/ownership_fixtures/positive.v.txt": "a7d2b7e4a268cfedf97d96a0bbc9fb73b8f7cdd5ef4f579e53bfb25d9af866da",
+        "shellbuilder/ownership_fixtures/task_command_move.v.txt": "266bdc6860e2c0b8394557cba08dfb18f5244e3e574184ff8104887bfe75776c",
+        "shellbuilder/shell_builder.v": "aa9b5a4ff34ef7f7361c41cbd2ee3bd2b797b8a0ebe097d9fc6757b1b414bd80"
+      },
+      "shellutil": {
+        "shellutil/behavior_test.v": "958e02ac55579530157bade8c2d01a283f53aba215fc87eaa5063f2d17d5a637",
+        "shellutil/json.v": "2fc642c59894a98b128fa02529f0e79707564ffd28c9b94e7d529d95b7544bbe",
+        "shellutil/json_lexical_test.v": "b1010c3b99e8001bae893822f33dceaabbd4d0cf84f40a3252442be7231568fb",
+        "shellutil/json_spans.v": "d05ecf51c7b55773566d8c2eef64f488a98ea30f1b91356683b49ecf144c65e6",
+        "shellutil/ownership_fixtures/borrowed_args_escape.v.txt": "61268cb88c79b05f5244afdd0af85f6b2f644202ef44fda4de579535ec8be292",
+        "shellutil/ownership_fixtures/borrowed_quote_escape.v.txt": "72a53ea3c96b3cb77467422314f740acfa6a554292b2f6dcfec17640ae28273c",
+        "shellutil/ownership_fixtures/moved_shell.v.txt": "ab0c85ea5f14bdc331b012fa762351415df99610ea65f0be713cc5dd8dc22c7b",
+        "shellutil/ownership_fixtures/program_args_owner_escape.v.txt": "3b4ee54ccd29a55fd92173208497e1d38d58a4fafcb3cd324a3af454b1c612fe",
+        "shellutil/quoting.v": "24b898050f9b78294e5d3811a4cef076c264a71ba98f7f6a1131866f7257cb09",
+        "shellutil/runtime.v": "4b7daa6ea5dd31fcfa6f14a1225c3dd8c2dfa7c532196f39ed3cc3312ece851a",
+        "shellutil/runtime_test.v": "d62cf1138a661f2f0ffd70d0644d329e1313ee42ecdfaa479f57f94309ff00c4",
+        "shellutil/shell.v": "7a6d4c20b044ee15cc759fa5340b6735a2b0ffe08d241078abe325fb70248c86",
+        "shellutil/shlex.v": "d4bd806980899ac98ff946625ccbd2c3d6036f8ea1f0c266fd60f5bc19a42ef5",
+        "shellutil/source_comments.v": "87b852dadc715693b0b338328ba18855cbb04b2d339ef01dc570b703c07448b6",
+        "shellutil/types.v": "e6d1a992014866f25791025e08148bd5c029c5f3ff0b212e1a6b76236dcb30f4",
+        "shellutil/unicode.v": "4b42de7bc633caa6556f0c957f121ed120facdbce8ebb8140bb01808a4b00485",
+        "shellutil/variables.v": "50be338da3ce873e3e4062bbec1ceb351f9265a0a64acb33e4212a5d03b5fe02"
+      },
+      "utilcore": {
+        "utilcore/assets.v": "6c06f9648ad33e8190f01574426d1f04b5c3c67d532f74a58b17bda16f9b02d9",
+        "utilcore/assets_test.v": "32e8320e989ec26e38556b59f32f0fb09222997f0df7a0f6785c31dc30cafa01",
+        "utilcore/behavior_test.v": "fdb338b57dd67fc32f2620079a4291c3156712c0a1e1b2ffaf536776c244c70e",
+        "utilcore/cells.v": "139ad4907a53dbddf407fc666ee55ff983e232bfea5f7b17d5098d787229840a",
+        "utilcore/collections.v": "4ad7c5ebbdfd84760ff90e7eeb805eac49b3933584fb209c25515b7a1a63ea73",
+        "utilcore/json.v": "fce5e8021fe4198c434ade32e01bab40a7211dfb7915423f85c805b72200c7a3",
+        "utilcore/ownership_fixtures/text_escape.v.txt": "ef6a4f170d97e11395578a9e09762d04f301f95dafa2a5202f00c3b005fa5ff7",
+        "utilcore/ownership_fixtures/text_move.v.txt": "39f17cd147fb4401e76d5c0b3d44617cf23efb049b31d16c01b697f81cc3e4b2",
+        "utilcore/ownership_fixtures/text_positive.v.txt": "e960f3664be700109aeb7546da6f11e4d3a55a679987bee26d200ed6a9d0e3e9",
+        "utilcore/platform.v": "5d426903e71e38f19f6036ba4a0f6cbb4e5fd57299b4ff8452d8701efff52c39",
+        "utilcore/platform_test.v": "e69fcef3e81aa0be1fb35ec18b4b627ddbcfe5aedadfdbd176d555500e63586d",
+        "utilcore/source_comments.v": "ef3f556756b3fd924cf0d04e25ba2f9791775d8cd355131ceae7d5a8546163e6",
+        "utilcore/text.v": "46e479e67e9baa03c65e596a0a2fd4eaf0c0954619709f04ac9ac339d9b9145d",
+        "utilcore/unicode.v": "df19edbd12fbb9c007aa13684216d11363421f5a8f8be4ac2ab37750976a7ac0"
+      },
+      "utilpaths": {
+        "utilpaths/matcher.v": "da5382bece342d9ba4ee6cbc48c6558c9a18d51290457fcf9c76e58c4d18dce2",
+        "utilpaths/path_ops.v": "7f1b6ba2c123311d8fb8d50c926bd80446d604fd0615b33560556e4f21cf8995",
+        "utilpaths/position.v": "fc1d66ea1d3b07ac8404a1b1e6609b9dfb2d6106d9a47f087e0054eb17ac4d68",
+        "utilpaths/serialization.v": "ba0b3fd15859a92604a009e1c43fbe0a872f11ab752d20db2e5ae6560d7b5476",
+        "utilpaths/sorting.v": "3999ef91f94a0a28d16ce92349f3b477600ae7ef002f0a10d284cb15e23922fc",
+        "utilpaths/source_comments.v": "cb1cc079af5628156fa64e5d3220486a67bd26fa5df15ef9839d366efa7d60e5",
+        "utilpaths/traits.v": "f627946ee9ddbc33ea3853ffaf9447cadd91461fde1ee72dfeabb43914bf5124",
+        "utilpaths/types.v": "991cdda46260704c2772ede3df7c1fa7f64ceb285f993496ca4e81c8b59fcade",
+        "utilpaths/urls.v": "fdae3690b5c853e95d7d3e08614aa9c8ef33b9d989c7521bacdeb50d03debdbb",
+        "utilpaths/util_paths_test.v": "a38e70f51ebc75f7e87b2db8c9afc1ea5dc147bca7aa52ae3b37838fe0d3c989"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "wsltransport/ownership_fixtures/positive_command.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 10
+  },
+  "fingerprints": {
+    "wsltransport/commands.v": "bbfad5cb7747a5809d8d063aaa6612f459f00d2596ea6d3cc70984bc4d06db3c",
+    "wsltransport/connection.v": "5125158be73bd003e4397ca14e1ed66cebbe3becb29c982f1f30aaa5ce02029d",
+    "wsltransport/fixture.h": "6f8c7140193815abf93645190e68a426970876d4d4c8b0160032e01ae2714e1d",
+    "wsltransport/install.v": "b66ced19f9b5999fdfeecc3e7debe25da187629612c25d140686e1766ca19c70",
+    "wsltransport/native.v": "351021862ec4354f65b7348d342dd9b069b04ef19be93140d3f47f4bedba1781",
+    "wsltransport/ownership_fixtures/positive_command.v.txt": "f6afcfdda821cce35a21a301d01578e3b1b8d94c731458cdde9159f668a00799",
+    "wsltransport/ownership_fixtures/task_move.v.txt": "20fed7c5d47382775262983305e3d2684de9c51889f9df72de16f9e41b87c101",
+    "wsltransport/process.v": "39095af81573be5072efee736f4a689301bbe14670264f247cbc266850beef58",
+    "wsltransport/source_comments.v": "90b988b98eec9bb7c0729a89f641208f9dbaa9c73b6be7bea7e1deacab60e3c1",
+    "wsltransport/transport_test.v": "ba07fc97fd2803ae15d47221a23642b5c98bcfba2fbc1784ef8bad1f86eadeac",
+    "wsltransport/types.v": "393cabca79ed0dd05edce7823d14b3c1b5f3b4ac6d2c4650b18dfa7a7545eb7d"
+  }
+}

@@ -1,0 +1,11 @@
+module main
+import wsltransport
+fn main() {
+	options := wsltransport.WslConnectionOptions{distro_name:'Ubuntu'.to_owned()}
+	program := 'echo'.to_owned()
+	args := ['hello'.to_owned()]
+	task := wsltransport.run_wsl_command_with_output_impl(&options,&program,&args)
+	mut host := wsltransport.MissingHost{}
+	wsltransport.run_output_task(task,mut host) or {}
+	println(task.commands.len) // expected: use of moved value: `task`
+}

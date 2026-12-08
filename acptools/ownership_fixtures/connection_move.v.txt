@@ -1,0 +1,10 @@
+module main
+import acptools
+fn consume(connection acptools.ActiveConnection) {
+ assert connection.connection.get().id == 7
+}
+fn main() {
+ connection := acptools.ActiveConnection{agent_id: 'Agent'.to_owned(), connection: acptools.identity(7)}
+ consume(connection)
+ println(connection.agent_id) // expected: use of moved value: `connection.agent_id`
+}

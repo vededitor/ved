@@ -1,0 +1,19 @@
+module main
+import wsltransport
+fn owned_wsl_path_task() wsltransport.OutputTask {
+	options := wsltransport.WslConnectionOptions{distro_name:'Ubuntu'.to_owned(),user:'developer'.to_owned()}
+	path := '\\\\?\\C:\\project dir\\file'.to_owned()
+	return options.abs_windows_path_to_wsl_path(&path)
+}
+fn main() {
+	task := owned_wsl_path_task()
+	assert task.commands.len == 2
+	assert task.commands[0].args == ['--user','developer','--distribution','Ubuntu','--cd','~','--exec','wslpath','-u','C:/project dir/file']
+	assert '--exec' !in task.commands[1].args
+	options := wsltransport.WslConnectionOptions{distro_name:'Ubuntu'.to_owned()}
+	program := 'echo'.to_owned()
+	args := ['hello world'.to_owned()]
+	command := wsltransport.wsl_command_impl(&options,&program,&args,true)
+	assert command.args.last() == 'hello world'
+	assert options.distro_name == 'Ubuntu' && program == 'echo' && args[0] == 'hello world'
+}

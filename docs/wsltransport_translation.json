@@ -1,0 +1,420 @@
+{
+  "module": "wsltransport",
+  "rank": 427,
+  "source_path": "crates/remote/src/transport/wsl.rs",
+  "source_blob": "84d53c8738a07cdffb8c25873d066188d666f0c2",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      824
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "from",
+      "rust_owner": "impl From<settings_content::WslConnection> for WslConnectionOptions",
+      "source_line": 44,
+      "file": "wsltransport/types.v",
+      "symbols": [
+        "options_from"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl WslRemoteConnection",
+      "source_line": 66,
+      "file": "wsltransport/connection.v",
+      "symbols": [
+        "new_connection"
+      ]
+    },
+    {
+      "rust": "detect_platform",
+      "rust_owner": "impl WslRemoteConnection",
+      "source_line": 128,
+      "file": "wsltransport/connection.v",
+      "symbols": [
+        "WslRemoteConnection.detect_platform"
+      ]
+    },
+    {
+      "rust": "detect_os_version",
+      "rust_owner": "impl WslRemoteConnection",
+      "source_line": 134,
+      "file": "wsltransport/connection.v",
+      "symbols": [
+        "WslRemoteConnection.detect_os_version"
+      ]
+    },
+    {
+      "rust": "detect_home_dir",
+      "rust_owner": "impl WslRemoteConnection",
+      "source_line": 148,
+      "file": "wsltransport/connection.v",
+      "symbols": [
+        "WslRemoteConnection.detect_home_dir"
+      ]
+    },
+    {
+      "rust": "detect_shell",
+      "rust_owner": "impl WslRemoteConnection",
+      "source_line": 168,
+      "file": "wsltransport/connection.v",
+      "symbols": [
+        "WslRemoteConnection.detect_shell"
+      ]
+    },
+    {
+      "rust": "detect_has_wsl_interop",
+      "rust_owner": "impl WslRemoteConnection",
+      "source_line": 182,
+      "file": "wsltransport/connection.v",
+      "symbols": [
+        "WslRemoteConnection.detect_has_wsl_interop"
+      ]
+    },
+    {
+      "rust": "windows_path_to_wsl_path",
+      "rust_owner": "impl WslRemoteConnection",
+      "source_line": 196,
+      "file": "wsltransport/connection.v",
+      "symbols": [
+        "WslRemoteConnection.windows_path_to_wsl_path"
+      ]
+    },
+    {
+      "rust": "run_wsl_command_with_output",
+      "rust_owner": "impl WslRemoteConnection",
+      "source_line": 200,
+      "file": "wsltransport/connection.v",
+      "symbols": [
+        "WslRemoteConnection.run_wsl_command_with_output"
+      ]
+    },
+    {
+      "rust": "run_wsl_command",
+      "rust_owner": "impl WslRemoteConnection",
+      "source_line": 204,
+      "file": "wsltransport/connection.v",
+      "symbols": [
+        "WslRemoteConnection.run_wsl_command"
+      ]
+    },
+    {
+      "rust": "ensure_server_binary",
+      "rust_owner": "impl WslRemoteConnection",
+      "source_line": 215,
+      "file": "wsltransport/install.v",
+      "symbols": [
+        "ensure_server_binary"
+      ]
+    },
+    {
+      "rust": "upload_file",
+      "rust_owner": "impl WslRemoteConnection",
+      "source_line": 300,
+      "file": "wsltransport/install.v",
+      "symbols": [
+        "upload_file"
+      ]
+    },
+    {
+      "rust": "copy_via_wslpath_and_cp",
+      "rust_owner": "impl WslRemoteConnection",
+      "source_line": 347,
+      "file": "wsltransport/install.v",
+      "symbols": [
+        "copy_via_wslpath_and_cp"
+      ]
+    },
+    {
+      "rust": "stream_file_into_wsl",
+      "rust_owner": "impl WslRemoteConnection",
+      "source_line": 366,
+      "file": "wsltransport/install.v",
+      "symbols": [
+        "stream_file_into_wsl"
+      ]
+    },
+    {
+      "rust": "extract_and_install",
+      "rust_owner": "impl WslRemoteConnection",
+      "source_line": 417,
+      "file": "wsltransport/install.v",
+      "symbols": [
+        "extract_and_install"
+      ]
+    },
+    {
+      "rust": "start_proxy",
+      "rust_owner": "impl RemoteConnection for WslRemoteConnection",
+      "source_line": 452,
+      "file": "wsltransport/commands.v",
+      "symbols": [
+        "start_proxy"
+      ]
+    },
+    {
+      "rust": "upload_directory",
+      "rust_owner": "impl RemoteConnection for WslRemoteConnection",
+      "source_line": 509,
+      "file": "wsltransport/commands.v",
+      "symbols": [
+        "upload_directory"
+      ]
+    },
+    {
+      "rust": "kill",
+      "rust_owner": "impl RemoteConnection for WslRemoteConnection",
+      "source_line": 540,
+      "file": "wsltransport/connection.v",
+      "symbols": [
+        "WslRemoteConnection.kill"
+      ]
+    },
+    {
+      "rust": "has_been_killed",
+      "rust_owner": "impl RemoteConnection for WslRemoteConnection",
+      "source_line": 544,
+      "file": "wsltransport/connection.v",
+      "symbols": [
+        "WslRemoteConnection.has_been_killed"
+      ]
+    },
+    {
+      "rust": "shares_network_interface",
+      "rust_owner": "impl RemoteConnection for WslRemoteConnection",
+      "source_line": 548,
+      "file": "wsltransport/connection.v",
+      "symbols": [
+        "WslRemoteConnection.shares_network_interface"
+      ]
+    },
+    {
+      "rust": "build_command",
+      "rust_owner": "impl RemoteConnection for WslRemoteConnection",
+      "source_line": 552,
+      "file": "wsltransport/commands.v",
+      "symbols": [
+        "build_command"
+      ]
+    },
+    {
+      "rust": "build_stdio_command",
+      "rust_owner": "impl RemoteConnection for WslRemoteConnection",
+      "source_line": 626,
+      "file": "wsltransport/commands.v",
+      "symbols": [
+        "build_stdio_command"
+      ]
+    },
+    {
+      "rust": "build_forward_ports_command",
+      "rust_owner": "impl RemoteConnection for WslRemoteConnection",
+      "source_line": 667,
+      "file": "wsltransport/commands.v",
+      "symbols": [
+        "WslRemoteConnection.build_forward_ports_command"
+      ]
+    },
+    {
+      "rust": "connection_options",
+      "rust_owner": "impl RemoteConnection for WslRemoteConnection",
+      "source_line": 674,
+      "file": "wsltransport/connection.v",
+      "symbols": [
+        "WslRemoteConnection.connection_options"
+      ]
+    },
+    {
+      "rust": "path_style",
+      "rust_owner": "impl RemoteConnection for WslRemoteConnection",
+      "source_line": 678,
+      "file": "wsltransport/connection.v",
+      "symbols": [
+        "WslRemoteConnection.path_style"
+      ]
+    },
+    {
+      "rust": "remote_platform",
+      "rust_owner": "impl RemoteConnection for WslRemoteConnection",
+      "source_line": 682,
+      "file": "wsltransport/connection.v",
+      "symbols": [
+        "WslRemoteConnection.remote_platform"
+      ]
+    },
+    {
+      "rust": "remote_os_version",
+      "rust_owner": "impl RemoteConnection for WslRemoteConnection",
+      "source_line": 686,
+      "file": "wsltransport/connection.v",
+      "symbols": [
+        "WslRemoteConnection.remote_os_version"
+      ]
+    },
+    {
+      "rust": "shell",
+      "rust_owner": "impl RemoteConnection for WslRemoteConnection",
+      "source_line": 690,
+      "file": "wsltransport/connection.v",
+      "symbols": [
+        "WslRemoteConnection.shell"
+      ]
+    },
+    {
+      "rust": "default_system_shell",
+      "rust_owner": "impl RemoteConnection for WslRemoteConnection",
+      "source_line": 694,
+      "file": "wsltransport/connection.v",
+      "symbols": [
+        "WslRemoteConnection.default_system_shell"
+      ]
+    },
+    {
+      "rust": "has_wsl_interop",
+      "rust_owner": "impl RemoteConnection for WslRemoteConnection",
+      "source_line": 698,
+      "file": "wsltransport/connection.v",
+      "symbols": [
+        "WslRemoteConnection.has_wsl_interop"
+      ]
+    },
+    {
+      "rust": "sanitize_path",
+      "rust_owner": "free",
+      "source_line": 703,
+      "file": "wsltransport/process.v",
+      "symbols": [
+        "sanitize_path"
+      ]
+    },
+    {
+      "rust": "run_wsl_command_with_output_impl",
+      "rust_owner": "free",
+      "source_line": 715,
+      "file": "wsltransport/process.v",
+      "symbols": [
+        "run_wsl_command_with_output_impl"
+      ]
+    },
+    {
+      "rust": "abs_windows_path_to_wsl_path",
+      "rust_owner": "impl WslConnectionOptions",
+      "source_line": 734,
+      "file": "wsltransport/process.v",
+      "symbols": [
+        "WslConnectionOptions.abs_windows_path_to_wsl_path"
+      ]
+    },
+    {
+      "rust": "windows_path_to_wsl_path_impl",
+      "rust_owner": "free",
+      "source_line": 746,
+      "file": "wsltransport/process.v",
+      "symbols": [
+        "windows_path_to_wsl_path_impl"
+      ]
+    },
+    {
+      "rust": "wsl_path_to_windows_path",
+      "rust_owner": "free",
+      "source_line": 758,
+      "file": "wsltransport/process.v",
+      "symbols": [
+        "wsl_path_to_windows_path"
+      ]
+    },
+    {
+      "rust": "run_wsl_command_impl",
+      "rust_owner": "free",
+      "source_line": 770,
+      "file": "wsltransport/process.v",
+      "symbols": [
+        "run_wsl_command_impl"
+      ]
+    },
+    {
+      "rust": "wsl_command_impl",
+      "rust_owner": "free",
+      "source_line": 791,
+      "file": "wsltransport/process.v",
+      "symbols": [
+        "wsl_command_impl"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 134,
+      "text": "/// Best-effort detection of the remote OS version for telemetry. Failures",
+      "file": "wsltransport/source_comments.v"
+    },
+    {
+      "source_line": 135,
+      "text": "/// result in `None` rather than failing the connection.",
+      "file": "wsltransport/source_comments.v"
+    },
+    {
+      "source_line": 429,
+      "text": "// Build extraction script with proper error handling",
+      "file": "wsltransport/source_comments.v"
+    },
+    {
+      "source_line": 471,
+      "text": "// We don't quote the value here as it seems excessive and may result in invalid envs for the",
+      "file": "wsltransport/source_comments.v"
+    },
+    {
+      "source_line": 472,
+      "text": "// proxy server. For example, `RUST_LOG='debug'` will result in a warning \"invalid logging spec 'debug'', ignoring it\"",
+      "file": "wsltransport/source_comments.v"
+    },
+    {
+      "source_line": 473,
+      "text": "// in the proxy server. Therefore, we pass the env vars as is.",
+      "file": "wsltransport/source_comments.v"
+    },
+    {
+      "source_line": 703,
+      "text": "/// `wslpath` is a executable available in WSL, it's a linux binary.",
+      "file": "wsltransport/source_comments.v"
+    },
+    {
+      "source_line": 704,
+      "text": "/// So it doesn't support Windows style paths.",
+      "file": "wsltransport/source_comments.v"
+    },
+    {
+      "source_line": 754,
+      "text": "/// Converts a WSL/POSIX path to a Windows path using `wslpath -w`.",
+      "file": "wsltransport/source_comments.v"
+    },
+    {
+      "source_line": 755,
+      "text": "///",
+      "file": "wsltransport/source_comments.v"
+    },
+    {
+      "source_line": 756,
+      "text": "/// For example, `/home/user/project` becomes `\\\\wsl.localhost\\Ubuntu\\home\\user\\project`",
+      "file": "wsltransport/source_comments.v"
+    },
+    {
+      "source_line": 791,
+      "text": "/// Creates a new `wsl.exe` command that runs the given program with the given arguments.",
+      "file": "wsltransport/source_comments.v"
+    },
+    {
+      "source_line": 792,
+      "text": "///",
+      "file": "wsltransport/source_comments.v"
+    },
+    {
+      "source_line": 793,
+      "text": "/// If `exec` is true, the command will be executed in the WSL environment without spawning a new shell.",
+      "file": "wsltransport/source_comments.v"
+    }
+  ]
+}
