@@ -18,4 +18,8 @@ V's TOML parser implements the external front-matter parse operation. The narrow
 
 Rust `Arc<Path>` becomes `sync.arc.Arc[string]`. Cloning a path retains the same immutable allocation. `ExampleSpec` strings, arrays and option payloads are owned; mutating setters replace their owned storage. Formatting and parsing helpers borrow inputs. `FrontMatterView['a]` has named borrowed lifetimes, while decoded front matter owns independent values. The accepted ownership fixture demonstrates retained Arc clones and a live borrowed front-matter view; rejected fixtures exercise moving an example twice and escaping an Arc-backed path borrow.
 
+Methods with owned local values delegate to ordinary functions, preserving their public APIs. This makes scope cleanup visible to the pinned upstream compiler, whose checker and C backend use different module qualification for receiver-method cleanup keys. The helper functions preserve the same borrows, returns and setter transfers; they add no manual destruction or compiler changes.
+
 Behavior tests cover Unicode/path parsing, unsigned position validation, sanitization, all emitted sections, TOML defaults/escaping, parser state transitions/errors, accepted-history markers, inline/caret/less-than cursor byte offsets, sibling formatting, shared-path ownership and patch cursor round-trips.
+
+The cleanup distinction can be inspected in the pinned V [checker qualification](https://github.com/vlang/v/blob/2ca397c45647f94f834dc5397c6f2c1c253552e0/vlib/v/types/checker.v#L7233) and [C backend qualification](https://github.com/vlang/v/blob/2ca397c45647f94f834dc5397c6f2c1c253552e0/vlib/v/gen/c/fn.v#L2683).

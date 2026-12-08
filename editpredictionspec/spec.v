@@ -145,6 +145,10 @@ pub fn parse_path_list(text &string) []RecentFile {
 }
 
 pub fn (spec &ExampleSpec) filename() string {
+	return spec_filename(spec)
+}
+
+fn spec_filename(spec &ExampleSpec) string {
 	mut output := strings.new_builder(spec.name.len)
 	for ch in spec.name.runes() {
 		if ch in [` `, `:`, `~`, `^`, `?`, `*`, `[`, `\\`, `@`, `{`, `/`, `<`, `>`, `|`, `"`] {
@@ -162,6 +166,10 @@ fn fenced(mut markdown strings.Builder, info &string, text &string) {
 }
 
 pub fn (spec &ExampleSpec) to_markdown() string {
+	return spec_markdown(spec)
+}
+
+fn spec_markdown(spec &ExampleSpec) string {
 	view := spec.front_matter()
 	front := encode_front_matter(&view)
 	diff := 'diff'
@@ -283,6 +291,10 @@ pub fn from_markdown(input &string, backend &MarkdownBackend) !ExampleSpec {
 }
 
 pub fn (spec &ExampleSpec) cursor_excerpt() !(string, u64) {
+	return spec_cursor_excerpt(spec)
+}
+
+fn spec_cursor_excerpt(spec &ExampleSpec) !(string, u64) {
 	input := &spec.cursor_position
 	if inline_offset := input.index(inline_cursor_marker) {
 		return (*input)[..inline_offset] + (*input)[inline_offset + inline_cursor_marker.len..], u64(inline_offset)
@@ -320,6 +332,10 @@ pub:
 }
 
 pub fn (spec &ExampleSpec) expected_patches_with_cursor_positions() []PatchCursor {
+	return spec_expected_patches(spec)
+}
+
+fn spec_expected_patches(spec &ExampleSpec) []PatchCursor {
 	mut output := []PatchCursor{}
 	for index in 0 .. spec.expected_patches.len {
 		patch, cursor := unifieddiff.extract_cursor_from_patch(&spec.expected_patches[index])
@@ -329,6 +345,10 @@ pub fn (spec &ExampleSpec) expected_patches_with_cursor_positions() []PatchCurso
 }
 
 pub fn (mut spec ExampleSpec) set_expected_patches_with_cursor_positions(patches []PatchCursor) {
+	set_spec_expected_patches(mut spec, patches)
+}
+
+fn set_spec_expected_patches(mut spec ExampleSpec, patches []PatchCursor) {
 	mut output := []string{}
 	for index in 0 .. patches.len {
 		item := &patches[index]
