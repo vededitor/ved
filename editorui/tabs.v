@@ -27,7 +27,7 @@ pub fn (mut editor Editor) open_path(path string) ! {
 		editor.open_project(target.path.clone())!
 		return
 	}
-	editor.open_file(target.path.clone(), target.location == none, target.location)!
+	editor.open_file(target.path.clone(), target.allows_new_file(), target.location)!
 }
 
 fn (mut editor Editor) open_selected_file() ! {

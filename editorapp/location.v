@@ -16,9 +16,14 @@ pub:
 
 pub struct OpenTarget implements Owned {
 pub:
-	path      string
-	directory bool
-	location  ?FileLocation
+	path          string
+	directory     bool
+	location      ?FileLocation
+	existing_only bool
+}
+
+pub fn (target &OpenTarget) allows_new_file() bool {
+	return !target.existing_only && target.location == none
 }
 
 pub fn (d &Document) file_location_label(path &string) string {
@@ -42,6 +47,10 @@ pub fn parse_line_location(text &string) ?FileLocation {
 pub fn resolve_open_target(path &string) !OpenTarget {
 	literal := document_path(path)!
 	if path.contains(':') && !os.exists(literal) && !os.is_link(literal) {
+		if is_file_url_reference(path) {
+			drop_owned(literal)
+			return resolve_local_file_url(path)
+		}
 		if located := located_file(path) {
 			drop_owned(literal)
 			return located
@@ -122,7 +131,7 @@ fn file_reference_separator(byte u8) bool {
 }
 
 fn selected_file_target(reference &string, source_path &string, project_root &string) ?OpenTarget {
-	if os.is_abs_path(*reference) || (source_path.len == 0 && project_root.len == 0) {
+	if is_file_url_reference(reference) || os.is_abs_path(*reference) || (source_path.len == 0 && project_root.len == 0) {
 		return existing_file_target(reference)
 	}
 	if source_path.len > 0 {

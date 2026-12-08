@@ -38,6 +38,7 @@ fn start() ! {
 				'Ctrl+Shift+F find in the project.\n' +
 				'Ctrl+L go to line. Open a file at a position with path:line[:column].\n' +
 				'Open a file and select lines with path:first-last.\n' +
+				'Local file:// URLs can also open existing files and folders.\n' +
 				'Ctrl+Alt+[ goes back and Ctrl+Alt+] goes forward through caret history.\n' +
 				'Ctrl+Up/Down moves by paragraph. Add Shift to select.\n' +
 				'Ctrl+Alt+Left/Right moves by subword. Add Shift to select.\n' +
@@ -89,10 +90,10 @@ fn start() ! {
 	}
 	first_is_file := first.path.len > 0 && !first.directory
 	document := if first_is_file {
-		if first.location != none {
-			editorapp.open_document(first.path.clone())!
-		} else {
+		if first.allows_new_file() {
 			editorapp.open_or_new_document(first.path.clone())!
+		} else {
+			editorapp.open_document(first.path.clone())!
 		}
 	} else {
 		editorapp.new_untitled()

@@ -422,6 +422,11 @@ reuses an open tab and records the jump for **Go Back**.
 It accepts a bare path such as `src/main.v:12:3`, a path between Markdown link
 parentheses, or a path with spaces enclosed in quotes or backticks.
 
+Local `file://` URLs such as `file:///tmp/guide%20notes.txt` work from the
+command line, Ctrl+O, **Open Selected File**, and **Open File at Caret**. The
+editor decodes the path, accepts `localhost`, and uses the file path independently
+of any query or fragment.
+
 Home toggles between the first non-whitespace character and column zero on an
 indented line. On whitespace-only lines and wrapped continuations, it goes to
 the start of the current display row. Shift+Home extends the selection to
@@ -966,6 +971,12 @@ covered relative path precedence, tab reuse with unsaved edits, and missing
 files. The macOS AppKit suite, ownership checks, and ASan/UBSan passed with
 unmodified upstream **V 0.5.3 02638c1** at source revision
 `02638c19efbf1b9664cb534f3788be5f62916b3a`.
+
+Local file URLs passed live Linux arm64 X11 checks at the caret and headless
+CLI rendering. Document and integration tests covered percent decoding,
+localhost, literal colons, and invalid or nonlocal URLs. The macOS AppKit
+suite, ownership checks, and ASan/UBSan passed with unmodified upstream
+**V 0.5.3 f370d33** at source revision `f370d33d7385f8f17604a4f3161a21458e71cd6f`.
 
 Open File at Caret passed live Linux arm64 X11 checks for quoted paths, caret
 positioning, and Go Back. Document and integration tests covered Markdown

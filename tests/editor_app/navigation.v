@@ -184,6 +184,30 @@ fn check_open_selected_file(root &string) ! {
 	println('editor integration: opening selected paths resolves positioned references, reuses dirty tabs, and handles missing files')
 }
 
+fn check_local_file_urls(root &string) ! {
+	source := os.join_path(*root, 'url-source.txt')
+	target := os.join_path(*root, 'url target.txt')
+	url := 'file://localhost${*root}/url%20target.txt'
+	os.write_file(source, '"${url}"\nSee [notes](${url}).\n')!
+	os.write_file(target, 'target contents\n')!
+	mut editor := editorui.new_editor(editorapp.open_document(source.clone())!, platform.headless(480, 320)!, 480, 320)!
+	send(mut editor, platform.key_end, platform.mod_shift, '')
+	open_command_palette(mut editor, 'Open Selected File')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().path == os.real_path(target) && editor.document().text() == 'target contents\n'
+	send(mut editor, `[`, platform.mod_control | platform.mod_alt, '')
+	assert editor.document().path == os.real_path(source)
+	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 22 })
+	open_command_palette(mut editor, 'Open File at Caret')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().path == os.real_path(target)
+	send(mut editor, `[`, platform.mod_control | platform.mod_alt, '')
+	assert editor.document().path == os.real_path(source)
+	open_tab(mut editor, &url)
+	assert editor.document().path == os.real_path(target) && editor.document().has_saved_file()
+	println('editor integration: local file URLs work in Open File, Open Selected File, and Open File at Caret')
+}
+
 fn check_open_file_at_caret(root &string) ! {
 	source := os.join_path(*root, 'caret-path-source.md')
 	target := os.join_path(*root, 'caret-path-target.txt')

@@ -269,6 +269,36 @@ fn test_resolve_positioned_paths_prefers_existing_colon_names() {
 	assert unparsed.location == none && os.file_name(unparsed.path) == '文.txt:5:bad'
 }
 
+fn test_local_file_urls_decode_exact_filenames_and_accept_localhost() {
+	$if windows {
+		return
+	}
+	directory := document_test_directory()
+	defer { os.rmdir_all(directory) or {} }
+	file := os.join_path(directory, 'notes + 文 #?.txt')
+	os.write_file(file, 'local notes') or { panic(err) }
+	for prefix in ['file://', 'FILE://LOCALHOST'] {
+		url := '${prefix}${directory}/notes%20+%20%E6%96%87%20%23%3F.txt?ignored=1#note'
+		target := resolve_open_target(&url) or { panic(err) }
+		assert target.path == os.real_path(file) && target.location == none && !target.allows_new_file()
+	}
+	folder_url := 'file://${directory}'
+	folder := resolve_open_target(&folder_url) or { panic(err) }
+	assert folder.directory && folder.path == os.real_path(directory)
+	plain := os.join_path(directory, 'report.txt')
+	os.write_file(plain, 'ordinary file') or { panic(err) }
+	colon_url := 'file://${directory}/report.txt%3A2-3'
+	if _ := resolve_open_target(&colon_url) { assert false }
+	literal := plain + ':2-3'
+	os.write_file(literal, 'literal colon') or { panic(err) }
+	target := resolve_open_target(&colon_url) or { panic(err) }
+	assert target.path == os.real_path(literal) && target.location == none
+	for invalid in ['file://example.invalid${directory}/report.txt', 'file://localhost:1234${directory}/report.txt',
+		'file://${directory}/report.txt%00', 'file://${directory}/invalid%GG', 'file://${directory}/invalid%FF'] {
+		if _ := resolve_open_target(&invalid) { assert false }
+	}
+}
+
 fn test_copied_file_line_ranges_resolve_and_keep_literal_names_working() {
 	$if windows {
 		return
