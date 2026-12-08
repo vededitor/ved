@@ -3,7 +3,7 @@
 module acpthreadsubagents
 
 import json2
-import os
+import utilpaths
 
 pub enum PatchKind {
 	undefined
@@ -127,16 +127,29 @@ fn effective_paths(association &SubagentAssociation, parent ?&PathList) ?PathLis
 	if paths.len == 0 { return none }
 	if directories := association.additional_directories {
 		for directory in directories {
-			if directory !in paths { paths << directory.clone() }
+			if !contains_native_path(&paths, &directory) { paths << directory.clone() }
 		}
 	} else if parent_paths := parent {
 		for index in 1 .. parent_paths.ordered_paths.len {
-			if parent_paths.ordered_paths[index] !in paths {
+			if !contains_native_path(&paths, &parent_paths.ordered_paths[index]) {
 				paths << parent_paths.ordered_paths[index].clone()
 			}
 		}
 	}
 	return PathList{paths}
+}
+
+// PathBuf equality compares native components, not raw spelling. Keep the
+// first spelling and order, ignore repeated separators/internal '.', and do
+// not resolve '..' or follow links while deduplicating working directories.
+fn contains_native_path(paths &[]string, candidate &string) bool {
+	style := utilpaths.local_style()
+	right := utilpaths.path(candidate.clone(), style)
+	for path in *paths {
+		left := utilpaths.path(path.clone(), style)
+		if utilpaths.path_equal(&left, &right) { return true }
+	}
+	return false
 }
 
 pub fn update_from_v1(update UpdateV1) !UpdateV2 {
@@ -188,7 +201,8 @@ fn convert_directories_patch(paths &Patch[[]string]) Patch[[]string] {
 }
 
 pub fn absolute_path_from_v1(path string) ?string {
-	if os.is_abs_path(path) { return path }
+	parsed := utilpaths.path(path.clone(), utilpaths.local_style())
+	if utilpaths.is_absolute(&parsed) { return path }
 	eprintln('Ignoring relative subagent directory ${path}')
 	return none
 }

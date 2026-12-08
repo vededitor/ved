@@ -1,0 +1,129 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c14e93e",
+    "launcher_version": "V 0.5.3 c14e93e",
+    "revision": "c14e93ee0cdade3ba3dde2d89482a8ae28f99278",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "c14e93e",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "9b75f1da6f7f8f27393d65553b765cacca53379f84bed2be37f85c312cb73bac",
+    "ownership_executable_sha256": "9b75f1da6f7f8f27393d65553b765cacca53379f84bed2be37f85c312cb73bac"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch3.py": "e07f1d9d42926e49071af6c361ae1675aced66f882de8555b1f9bc41cb00dd12",
+    "scripts/audit_after800_batch3.py": "71e9e65656d17ebf8feff54c372a7235622870dabc11389f33569a4848f5cbe8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/ztracingweb_translation.json": "71c124d9e68a50bb82538c44bdde81e78de2c7bdb1f54341574021be00f77263"
+  },
+  "source_audit": {
+    "rank": 843,
+    "module": "ztracingweb",
+    "source_path": "crates/ztracing/src/web.rs",
+    "source_blob": "96f33b7b3ab929ae509c9542ed862647933f40a6",
+    "production_functions": 16,
+    "production_comment_tokens": 0,
+    "passed": true
+  },
+  "module": {
+    "rank": 843,
+    "module": "ztracingweb",
+    "source_path": "crates/ztracing/src/web.rs",
+    "source_blob": "96f33b7b3ab929ae509c9542ed862647933f40a6",
+    "production_functions": 16,
+    "production_comment_tokens": 0,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "ztracingweb/behavior_test.v",
+        "behavior_groups": 10,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "ztracingweb/ownership_fixtures/move.v.txt",
+        "line": 8,
+        "diagnostic": "build/after800_batch3/ztracingweb/ztracingweb_move.v:8:13: error: use of moved value: `event.name`; move occurs because `event.name` has type `string`, which does not implement `Copy`; value moved into function `ztracingweb.ReporterState.process`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "ztracingweb/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 10
+  },
+  "fingerprints": {
+    "ztracingweb/README.md": "55ee06491b3c6b21f44b279cdac6b2fcc2766462f298bd3ae50b83759c295753",
+    "ztracingweb/behavior_test.v": "7fd5d4e32c1938f2436dc84fcbff9ea2842ee306f756ddc6fe13e18e195f0f98",
+    "ztracingweb/browser.v": "9fb714f2a6fab7e90e85f4d3bb0e3368db04f49582b416649e96a2e84ca7966c",
+    "ztracingweb/events.v": "293924bf38ac7351e485836b37dfaef0f858649593b6b1854ab3e60034772228",
+    "ztracingweb/native.h": "3c2ffc0596219cb905a76de8ca11abbccffba7a3175c29100dd8f2b8892f0028",
+    "ztracingweb/ownership_fixtures/move.v.txt": "d8bad3917bcb6a109ff7b79fd2b5dd706eadacf78d6ee25f7511bec506d0089f",
+    "ztracingweb/ownership_fixtures/positive.v.txt": "6f933908a3fd9789fcd1d06a97761750e9a917d7fb0194f8cbd8119c39db82c8"
+  }
+}

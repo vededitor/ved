@@ -78,7 +78,7 @@
     "tests": [
       {
         "file": "acpthreadsubagents/behavior_test.v",
-        "behavior_groups": 4,
+        "behavior_groups": 5,
         "compile": "passed",
         "run": "passed",
         "asan_ubsan": "passed"
@@ -88,11 +88,24 @@
       {
         "fixture": "acpthreadsubagents/ownership_fixtures/move.v.txt",
         "line": 6,
-        "diagnostic": "build/after800_batch3/acpthreadsubagents_terminalsettingscore/acpthreadsubagents_move.v:6:13: error: use of moved value: `update.session_id`; move occurs because `update.session_id` has type `string`, which does not implement `Copy`; value moved into function `acpthreadsubagents.update_from_v1`; consider cloning the value",
+        "diagnostic": "build/after800_batch3/acpthreadsubagents/acpthreadsubagents_move.v:6:13: error: use of moved value: `update.session_id`; move occurs because `update.session_id` has type `string`, which does not implement `Copy`; value moved into function `acpthreadsubagents.update_from_v1`; consider cloning the value",
         "passed": true
       }
     ],
-    "local_dependency_fingerprints": {},
+    "local_dependency_fingerprints": {
+      "utilpaths": {
+        "utilpaths/matcher.v": "da5382bece342d9ba4ee6cbc48c6558c9a18d51290457fcf9c76e58c4d18dce2",
+        "utilpaths/path_ops.v": "7f1b6ba2c123311d8fb8d50c926bd80446d604fd0615b33560556e4f21cf8995",
+        "utilpaths/position.v": "fc1d66ea1d3b07ac8404a1b1e6609b9dfb2d6106d9a47f087e0054eb17ac4d68",
+        "utilpaths/serialization.v": "ba0b3fd15859a92604a009e1c43fbe0a872f11ab752d20db2e5ae6560d7b5476",
+        "utilpaths/sorting.v": "3999ef91f94a0a28d16ce92349f3b477600ae7ef002f0a10d284cb15e23922fc",
+        "utilpaths/source_comments.v": "cb1cc079af5628156fa64e5d3220486a67bd26fa5df15ef9839d366efa7d60e5",
+        "utilpaths/traits.v": "f627946ee9ddbc33ea3853ffaf9447cadd91461fde1ee72dfeabb43914bf5124",
+        "utilpaths/types.v": "991cdda46260704c2772ede3df7c1fa7f64ceb285f993496ca4e81c8b59fcade",
+        "utilpaths/urls.v": "fdae3690b5c853e95d7d3e08614aa9c8ef33b9d989c7521bacdeb50d03debdbb",
+        "utilpaths/util_paths_test.v": "a38e70f51ebc75f7e87b2db8c9afc1ea5dc147bca7aa52ae3b37838fe0d3c989"
+      }
+    },
     "test_flags": [
       "-ownership",
       "-nocache",
@@ -115,13 +128,13 @@
         "asan_ubsan": "passed"
       }
     ],
-    "behavior_groups": 4
+    "behavior_groups": 5
   },
   "fingerprints": {
-    "acpthreadsubagents/behavior_test.v": "4184599fb18d3677c4cda274368e68ed121b4ac06d326ba0ee372a5fdee291df",
+    "acpthreadsubagents/behavior_test.v": "d8622eea050b32d14cb4ebaf339111221f30daadd9e336731a8d250eab821e1b",
     "acpthreadsubagents/ownership_fixtures/move.v.txt": "c5eee6122b7e3a19cc8e0ae171808ee848064ce2ec64605e3aecaafe84ff685d",
     "acpthreadsubagents/ownership_fixtures/positive.v.txt": "bd3b372da00af5a0516460499b77038e71349e38a8f346800570f376d9b3f547",
     "acpthreadsubagents/source_comments.v": "e013aca6b1b2fc3ff4ae5cdf8d9ce9f84dbdde955720377d4d656a6ab445b8d7",
-    "acpthreadsubagents/subagents.v": "38bc76c00752c6640c582760f3f8576da68fa0794502fb524ab927bab0dad0d4"
+    "acpthreadsubagents/subagents.v": "f57b460c9c0705a90d917e4e8b102e0dc6cd3fcf774651d0e3d191c431233a77"
   }
 }

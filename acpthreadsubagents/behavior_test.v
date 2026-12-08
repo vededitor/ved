@@ -95,3 +95,20 @@ fn test_state_extensions_integer_tokens_and_metadata() {
 	undefined_state := update_from_v1(UpdateV1{}) or { panic(err) }
 	assert undefined_state.state.kind == .undefined
 }
+
+fn test_directory_dedup_uses_native_components_without_resolving_parents() {
+	association := SubagentAssociation{}
+	$if windows {
+		parent := PathList{[r'C:\project\src\', 'C:/project/src/.', r'C:\shared\\lib',
+			'C:/shared/lib', r'C:\project\src\..\src', 'C:/project/src/../src/.']}
+		result := association.effective_work_dirs(&parent) or { panic('cwd') }
+		assert result.ordered_paths == [r'C:\project\src\', r'C:\shared\\lib', r'C:\project\src\..\src']
+		assert absolute_path_from_v1(r'\relative-to-drive-root') == none
+		assert absolute_path_from_v1(r'C:relative-to-drive-cwd') == none
+	} $else {
+		parent := PathList{['/project//src/', '/project/src/.', '/shared//lib',
+			'/shared/lib', '/project/src/../src', '/project/src/../src/.']}
+		result := association.effective_work_dirs(&parent) or { panic('cwd') }
+		assert result.ordered_paths == ['/project//src/', '/shared//lib', '/project/src/../src']
+	}
+}

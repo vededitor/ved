@@ -1,0 +1,9 @@
+module main
+import ztracingweb
+fn main() {
+    mut state := ztracingweb.ReporterState{}
+    mut completed := []ztracingweb.CompletedMeasure{}
+    event := ztracingweb.Event{kind: .new_span, target: 'editor'.to_owned(), name: 'layout'.to_owned()}
+    state.process(event, mut completed)
+    println(event.name) // expected: use of moved value: `event.name`
+}

@@ -1,0 +1,11 @@
+module main
+import ztracingweb
+fn main() {
+    layer, reporter := ztracingweb.performance_layer()
+    metadata := ztracingweb.SpanMetadata{'editor'.to_owned(), 'layout'.to_owned()}
+    layer.on_new_span(1, &metadata)
+    assert metadata.name == 'layout'
+    drop_owned(reporter)
+    layer.on_close(1)
+    assert layer.dropped_event_count() == 1
+}
