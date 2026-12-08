@@ -1,0 +1,8 @@
+module main
+import helixboundary
+fn consume(s helixboundary.Snapshot) { println(s.contents()) }
+fn main() {
+	s := helixboundary.snapshot('one two'.to_owned())
+	consume(s)
+	println(s.contents()) // expected: use of moved value
+}

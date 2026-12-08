@@ -1,0 +1,127 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 62aae15",
+    "launcher_version": "V 0.5.3 62aae15",
+    "revision": "62aae152803a97022b02aac7528ad01ff333ccbe",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "62aae15",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "7009102439fd126d0b8432bdc50aa6591f1394d4a8d1f8d8155c65e08d29d0e6",
+    "ownership_executable_sha256": "7009102439fd126d0b8432bdc50aa6591f1394d4a8d1f8d8155c65e08d29d0e6"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch17.py": "c410ebeea650d0273c34f2db1179b789235b8652df6e62a42ef0a977fb77beb4",
+    "scripts/audit_top800_after400_batch17.py": "6a2c3235aae5ccff5e238a04c78ce25975645128733d7797d28bcfe3a36901c0",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/gpuiinputexample_translation.json": "a3441b44922de2a00c2a0287e113c197b77101d3030f287cf3a663bcbc4d0e4d"
+  },
+  "source_audit": {
+    "rank": 469,
+    "module": "gpuiinputexample",
+    "source_path": "crates/gpui/examples/input.rs",
+    "source_blob": "7b1a212b98fcee6063e21cccaefc7bb059651dc9",
+    "production_functions": 51,
+    "production_comment_tokens": 0,
+    "passed": true
+  },
+  "module": {
+    "rank": 469,
+    "module": "gpuiinputexample",
+    "source_path": "crates/gpui/examples/input.rs",
+    "source_blob": "7b1a212b98fcee6063e21cccaefc7bb059651dc9",
+    "production_functions": 51,
+    "production_comment_tokens": 0,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "gpuiinputexample/behavior_test.v",
+        "behavior_groups": 10,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "gpuiinputexample/ownership_fixtures/move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch17/gpuiinputexample/gpuiinputexample_move.v:8:28: error: use of moved value: `state`; move occurs because `state` has type `gpuiinputexample.PrepaintState`, which does not implement `Copy`; value moved into function `gpuiinputexample.TextElement.paint`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "gpuiinputexample/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 10
+  },
+  "fingerprints": {
+    "gpuiinputexample/behavior_test.v": "ec640aac239edc7f301b38aea0e8b759c8b828338833c379385271161b2d929a",
+    "gpuiinputexample/input.v": "7063d744acee09e3bbc840effcee755ad20ac35dfc3f4041a821003c6db87c2a",
+    "gpuiinputexample/ownership_fixtures/move.v.txt": "934f4e843e9ec24f3febbb120936fb67efee5a7da599869ce7fc32fdf64a53e0",
+    "gpuiinputexample/ownership_fixtures/positive.v.txt": "e005d19c3900626067ae5dc52edefba121d6eb26e3aa53f62e55c8c3a73c1b3e",
+    "gpuiinputexample/source_comments.v": "d979d435b4fe09f6434e59770f217588bfff2a95db6fb21dac516e3062e04d64"
+  }
+}

@@ -1,0 +1,9 @@
+import gpuiinputexample
+fn main() {
+ mut input:=gpuiinputexample.new_text_input('hello','',1)
+ element:=gpuiinputexample.TextElement{}
+ bounds:=gpuiinputexample.Bounds{height:30}
+ state:=element.prepaint(&input,bounds,20,0,gpuiinputexample.monospace_shape)
+ _=element.paint(mut input,state,bounds,30,true) or {panic(err)}
+ _=element.paint(mut input,state,bounds,30,true) or {panic(err)} // expected: use of moved value
+}

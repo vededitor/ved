@@ -1,0 +1,8 @@
+module main
+import helixboundary
+fn main() {
+	s := helixboundary.snapshot('one two'.to_owned())
+	word := helixboundary.BoundaryObject{kind:.word}
+	assert word.next_start(&s,1,false) or { panic('boundary') } == 4
+	assert *s.contents() == 'one two'
+}

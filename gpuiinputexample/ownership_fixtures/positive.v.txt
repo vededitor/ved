@@ -1,0 +1,9 @@
+import gpuiinputexample
+fn main() {
+ mut input:=gpuiinputexample.new_text_input('a😀b','',1)
+ mut host:=gpuiinputexample.InputHost{}
+ input.move_to(1,mut host)
+ input.delete(mut host)
+ assert input.content=='ab'
+ assert input.text_length_utf16()==2
+}
