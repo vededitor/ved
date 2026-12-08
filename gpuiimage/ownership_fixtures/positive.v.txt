@@ -1,0 +1,13 @@
+module main
+import gpuiimage
+import sync.arc
+fn release(_ u64){}
+fn main(){
+owner:=gpuiimage.handle(8,release)
+copy:=owner.clone()
+assert owner.id()==copy.id()
+source:=gpuiimage.source_render(arc.new(gpuiimage.RenderImage{frames:[gpuiimage.Frame{size:gpuiimage.Size{2,1},pixels:[u8(2)]}]}))
+retained:=source.clone()
+assert retained.renders[0].get().render_size(0).width==2
+assert source.renders[0].get().frame_count()==1
+}

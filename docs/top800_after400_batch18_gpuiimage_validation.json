@@ -1,0 +1,128 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 076d37f",
+    "launcher_version": "V 0.5.3 076d37f",
+    "revision": "076d37f0e3a365a2edf523bf477f37d21844a12c",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "076d37f",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e",
+    "ownership_executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch18.py": "288583ac9b411a55b61394bc1172ed9a3ec6cb64d87a4893a89aec1b69396fdb",
+    "scripts/audit_top800_after400_batch18.py": "5e7f8a13f90c66d0407c86f62f530f495741c5dd889dee117af7ca89f4995ea3",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/gpuiimage_translation.json": "ed9d99258d4d95c7a70dbfab2cef7d275fcd54886f6cc3c54734e1f23a93dde5"
+  },
+  "source_audit": {
+    "rank": 436,
+    "module": "gpuiimage",
+    "source_path": "crates/gpui/src/elements/img.rs",
+    "source_blob": "6cc5db89ab0e80be3440b9b1c3883fae563a245a",
+    "production_functions": 40,
+    "production_comment_tokens": 50,
+    "passed": true
+  },
+  "module": {
+    "rank": 436,
+    "module": "gpuiimage",
+    "source_path": "crates/gpui/src/elements/img.rs",
+    "source_blob": "6cc5db89ab0e80be3440b9b1c3883fae563a245a",
+    "production_functions": 40,
+    "production_comment_tokens": 50,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "gpuiimage/behavior_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "gpuiimage/ownership_fixtures/move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch18/gpuiimage/gpuiimage_move.v:7:9: error: use of moved value: `value.resource.value`; move occurs because `value.resource.value` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "gpuiimage/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "gpuiimage/behavior_test.v": "f0ee7ffb9aba4a87e3e9da142e51c0897100126d154ef87efd1e1893eefbcf67",
+    "gpuiimage/fixture.h": "c5df8f20e57d93e7d4f4087b193630cfdf9939f8e118d0e80361dd52362a4519",
+    "gpuiimage/image.v": "5c174960666982bb0e3853ef123c199d8e6802442aedea19b360a7b6da03ffd6",
+    "gpuiimage/ownership_fixtures/move.v.txt": "2ec8df88cd18219b78eeb3419ce4c92c4e783ec0f54dc0e24e8742bee53cb913",
+    "gpuiimage/ownership_fixtures/positive.v.txt": "2bc9e25b25d49c2b7016b6db2d3c4d85feaa92352a874829748f4ca77a76fa12",
+    "gpuiimage/source_comments.v": "ed987ce300fa64d9379d87113bc6e3d22154a20736c3e2af57ead5637405b7c9"
+  }
+}

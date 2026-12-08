@@ -1,0 +1,12 @@
+module main
+import gitsolodiff
+import sync.arc
+fn pending() gitsolodiff.OpenTask {
+ owner := arc.new(gitsolodiff.Identity{id: 9})
+ return gitsolodiff.OpenTask{state: .pending request: [gitsolodiff.OpenRequest{project: owner.clone() repository: owner.clone() workspace: owner path: 'a'.clone() project_path: 'project/a'.clone()}]}
+}
+fn main() {
+ task := pending()
+ assert task.request[0].workspace.get().id == 9
+ assert task.request[0].workspace.strong_count() == 3
+}

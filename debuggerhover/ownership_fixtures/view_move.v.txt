@@ -1,0 +1,9 @@
+module main
+import debuggerhover
+import sync.arc
+fn consume(view debuggerhover.HoverView) { assert view.nodes.len == 1 }
+fn main() {
+ view := debuggerhover.new_view(debuggerhover.HoverData{}, []arc.Weak[debuggerhover.Identity]{}, arc.new(debuggerhover.Identity{id: 1}))
+ consume(view)
+ println(view.nodes.len) // expected: use of moved value: `view`
+}

@@ -1,0 +1,12 @@
+module main
+import debuggerconsole
+import sync.arc
+fn main() {
+ owner := arc.new(debuggerconsole.Identity{id: 1})
+ request := debuggerconsole.OutputRequest{console: owner.downgrade() session: owner.clone() token: 7}
+ copied := request.clone()
+ assert copied.token == request.token && owner.strong_count() == 3
+ text := 'res'
+ range := debuggerconsole.replace_range_for_completion(&text, debuggerconsole.Anchor{offset: 3}, 'result'.bytes(), &debuggerconsole.Snapshot{text: text})
+ assert range.start.offset == 0
+}

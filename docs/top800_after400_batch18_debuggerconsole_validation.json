@@ -1,0 +1,126 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 076d37f",
+    "launcher_version": "V 0.5.3 076d37f",
+    "revision": "076d37f0e3a365a2edf523bf477f37d21844a12c",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "076d37f",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e",
+    "ownership_executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch18.py": "288583ac9b411a55b61394bc1172ed9a3ec6cb64d87a4893a89aec1b69396fdb",
+    "scripts/audit_top800_after400_batch18.py": "5e7f8a13f90c66d0407c86f62f530f495741c5dd889dee117af7ca89f4995ea3",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/debuggerconsole_translation.json": "98a25e78815d040ba9d212f74ab3acac1327af7c7aca73b485f1bc403dbc55fc"
+  },
+  "source_audit": {
+    "rank": 439,
+    "module": "debuggerconsole",
+    "source_path": "crates/debugger_ui/src/session/running/console.rs",
+    "source_blob": "12c8d883026f6aaa73aed50ae3d9c5f4c4d7b4d3",
+    "production_functions": 24,
+    "production_comment_tokens": 1,
+    "passed": true
+  },
+  "module": {
+    "rank": 439,
+    "module": "debuggerconsole",
+    "source_path": "crates/debugger_ui/src/session/running/console.rs",
+    "source_blob": "12c8d883026f6aaa73aed50ae3d9c5f4c4d7b4d3",
+    "production_functions": 24,
+    "production_comment_tokens": 1,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "debuggerconsole/console_test.v",
+        "behavior_groups": 10,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "debuggerconsole/ownership_fixtures/request_move.v.txt",
+        "line": 9,
+        "diagnostic": "build/top800_after400_batch18/debuggerconsole/debuggerconsole_request_move.v:9:10: error: use of moved value: `request`; move occurs because `request` has type `debuggerconsole.OutputRequest`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "debuggerconsole/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 10
+  },
+  "fingerprints": {
+    "debuggerconsole/console.v": "8c06c636d92e05b451aa3903eef2d1b7eafffc5cfd65e656699c89d7c86b2394",
+    "debuggerconsole/console_test.v": "9f79659f1bd79d6f84de4ec86e6e787a6de27a9a5ae5d5c0449265c8a7a810c4",
+    "debuggerconsole/ownership_fixtures/ownership_positive.v.txt": "82195d6c1fb20c1617c0e02977d180c05e769999884becf8b8f389444239e1d5",
+    "debuggerconsole/ownership_fixtures/request_move.v.txt": "493ddbb10a3481879757e3204e743967080d7c93e7be24ba94bf76ee7a5490d8"
+  }
+}

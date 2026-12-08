@@ -1,0 +1,126 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 076d37f",
+    "launcher_version": "V 0.5.3 076d37f",
+    "revision": "076d37f0e3a365a2edf523bf477f37d21844a12c",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "076d37f",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e",
+    "ownership_executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch18.py": "288583ac9b411a55b61394bc1172ed9a3ec6cb64d87a4893a89aec1b69396fdb",
+    "scripts/audit_top800_after400_batch18.py": "5e7f8a13f90c66d0407c86f62f530f495741c5dd889dee117af7ca89f4995ea3",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/debuggerhover_translation.json": "36e304069e3c278bf6db17f0438fa3f2f9019c8f63738effe6db257d860469fb"
+  },
+  "source_audit": {
+    "rank": 454,
+    "module": "debuggerhover",
+    "source_path": "crates/editor/src/debugger_hover.rs",
+    "source_blob": "02b0a2ac75843e810c5b8fc35a5d361cfa762ddb",
+    "production_functions": 29,
+    "production_comment_tokens": 2,
+    "passed": true
+  },
+  "module": {
+    "rank": 454,
+    "module": "debuggerhover",
+    "source_path": "crates/editor/src/debugger_hover.rs",
+    "source_blob": "02b0a2ac75843e810c5b8fc35a5d361cfa762ddb",
+    "production_functions": 29,
+    "production_comment_tokens": 2,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "debuggerhover/hover_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "debuggerhover/ownership_fixtures/view_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch18/debuggerhover/debuggerhover_view_move.v:8:10: error: use of moved value: `view`; move occurs because `view` has type `debuggerhover.HoverView`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "debuggerhover/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "debuggerhover/hover.v": "f48015c7aff9b9118376eed5cc044a72ed5b681ad6b6ffe3b67633d10b43db4e",
+    "debuggerhover/hover_test.v": "5dfb1e8d3d4b817433419de2067bc52bb593dd03adba37c15ffc44c9b41f6296",
+    "debuggerhover/ownership_fixtures/ownership_positive.v.txt": "fa0abb63829456c2fcf7c833a8b1e8086d9ee10f17505e52841c0a910617ec98",
+    "debuggerhover/ownership_fixtures/view_move.v.txt": "25a70bedeed5fa235ed3aca2dc4f0b68b440543f8f542bbbfcdba6b7fdb485ff"
+  }
+}

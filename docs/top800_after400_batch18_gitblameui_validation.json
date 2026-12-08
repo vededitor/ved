@@ -1,0 +1,127 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 076d37f",
+    "launcher_version": "V 0.5.3 076d37f",
+    "revision": "076d37f0e3a365a2edf523bf477f37d21844a12c",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "076d37f",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e",
+    "ownership_executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch18.py": "288583ac9b411a55b61394bc1172ed9a3ec6cb64d87a4893a89aec1b69396fdb",
+    "scripts/audit_top800_after400_batch18.py": "5e7f8a13f90c66d0407c86f62f530f495741c5dd889dee117af7ca89f4995ea3",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/gitblameui_translation.json": "c2a94dd9e5deaeaa9c95248b3e4d3c90a7dfde8beba91336eec9b05527928f6f"
+  },
+  "source_audit": {
+    "rank": 441,
+    "module": "gitblameui",
+    "source_path": "crates/git_ui/src/blame_ui.rs",
+    "source_blob": "38c079b2fd2a3f195c83db0e7393e1b525ddbff7",
+    "production_functions": 17,
+    "production_comment_tokens": 0,
+    "passed": true
+  },
+  "module": {
+    "rank": 441,
+    "module": "gitblameui",
+    "source_path": "crates/git_ui/src/blame_ui.rs",
+    "source_blob": "38c079b2fd2a3f195c83db0e7393e1b525ddbff7",
+    "production_functions": 17,
+    "production_comment_tokens": 0,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "gitblameui/blame_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "gitblameui/ownership_fixtures/request_move.v.txt",
+        "line": 9,
+        "diagnostic": "build/top800_after400_batch18/gitblameui/gitblameui_request_move.v:9:10: error: use of moved value: `request.path`; move occurs because `request.path` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "gitblameui/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "gitblameui/blame.v": "0aff68afbc6e848375db6c60a454d454922025a2e8927b29a57c699ccfd87169",
+    "gitblameui/blame_test.v": "c9581cdcf5fa947ec53dfe0c66d131754ea392ba0a227b095a98e49cbd91dc54",
+    "gitblameui/comments.v": "1523576d7b298479c1d4a2f1c62a784f14b6c79f880f8c67de34571fd8ac4da4",
+    "gitblameui/ownership_fixtures/ownership_positive.v.txt": "5025a4d5720c51f0e9467fb90046cc4ecf27961678a73578c3bc5ea57c5872ad",
+    "gitblameui/ownership_fixtures/request_move.v.txt": "8e411c3f62bdea95936948a924e0c880e19e64956f8e09ec8eecfcc043066f48"
+  }
+}

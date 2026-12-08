@@ -1,0 +1,9 @@
+module main
+import gitblameui
+import sync.arc
+fn main() {
+ owner := arc.new(gitblameui.Identity{id: 1})
+ request := gitblameui.OpenRequest{repository: owner.clone() workspace: owner.downgrade() path: 'a'.clone() revision: 'abcdef'.clone()}
+ copied := request.clone()
+ assert request.path == copied.path && owner.strong_count() == 3
+}

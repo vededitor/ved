@@ -1,0 +1,8 @@
+module main
+import gpuiimage
+fn consume(value gpuiimage.ImageSource){assert value.resource.value=="owned"}
+fn main(){
+value:=gpuiimage.source_path("owned".clone())
+consume(value)
+println(value.resource.value) // expected: use of moved value
+}

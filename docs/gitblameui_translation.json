@@ -1,0 +1,171 @@
+{
+  "module": "gitblameui",
+  "rank": 441,
+  "source_path": "crates/git_ui/src/blame_ui.rs",
+  "source_blob": "38c079b2fd2a3f195c83db0e7393e1b525ddbff7",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      798
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "format_blame_text",
+      "rust_owner": "free",
+      "source_line": 42,
+      "file": "gitblameui/blame.v",
+      "symbols": [
+        "format_blame_text"
+      ]
+    },
+    {
+      "rust": "update",
+      "rust_owner": "impl GitBlameStatus",
+      "source_line": 66,
+      "file": "gitblameui/blame.v",
+      "symbols": [
+        "update"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for GitBlameStatus",
+      "source_line": 91,
+      "file": "gitblameui/blame.v",
+      "symbols": [
+        "render_status"
+      ]
+    },
+    {
+      "rust": "set_active_pane_item",
+      "rust_owner": "impl workspace::StatusItemView for GitBlameStatus",
+      "source_line": 123,
+      "file": "gitblameui/blame.v",
+      "symbols": [
+        "set_active_pane_item"
+      ]
+    },
+    {
+      "rust": "hide_setting",
+      "rust_owner": "impl workspace::StatusItemView for GitBlameStatus",
+      "source_line": 141,
+      "file": "gitblameui/blame.v",
+      "symbols": [
+        "hide_setting"
+      ]
+    },
+    {
+      "rust": "max_author_length",
+      "rust_owner": "impl BlameRenderer for GitBlameRenderer",
+      "source_line": 147,
+      "file": "gitblameui/blame.v",
+      "symbols": [
+        "max_author_length"
+      ]
+    },
+    {
+      "rust": "max_timestamp_width",
+      "rust_owner": "impl BlameRenderer for GitBlameRenderer",
+      "source_line": 151,
+      "file": "gitblameui/blame.v",
+      "symbols": [
+        "max_timestamp_width"
+      ]
+    },
+    {
+      "rust": "blame_entry_non_text_width",
+      "rust_owner": "impl BlameRenderer for GitBlameRenderer",
+      "source_line": 163,
+      "file": "gitblameui/blame.v",
+      "symbols": [
+        "blame_entry_non_text_width"
+      ]
+    },
+    {
+      "rust": "render_blame_entry",
+      "rust_owner": "impl BlameRenderer for GitBlameRenderer",
+      "source_line": 176,
+      "file": "gitblameui/blame.v",
+      "symbols": [
+        "render_blame_entry"
+      ]
+    },
+    {
+      "rust": "render_inline_blame_entry",
+      "rust_owner": "impl BlameRenderer for GitBlameRenderer",
+      "source_line": 309,
+      "file": "gitblameui/blame.v",
+      "symbols": [
+        "render_inline_blame_entry"
+      ]
+    },
+    {
+      "rust": "render_blame_entry_popover",
+      "rust_owner": "impl BlameRenderer for GitBlameRenderer",
+      "source_line": 335,
+      "file": "gitblameui/blame.v",
+      "symbols": [
+        "render_blame_entry_popover"
+      ]
+    },
+    {
+      "rust": "open_blame_commit",
+      "rust_owner": "impl BlameRenderer for GitBlameRenderer",
+      "source_line": 551,
+      "file": "gitblameui/blame.v",
+      "symbols": [
+        "open_blame_commit"
+      ]
+    },
+    {
+      "rust": "open_blame_revision",
+      "rust_owner": "impl BlameRenderer for GitBlameRenderer",
+      "source_line": 572,
+      "file": "gitblameui/blame.v",
+      "symbols": [
+        "open_blame_revision"
+      ]
+    },
+    {
+      "rust": "deploy_blame_entry_context_menu",
+      "rust_owner": "free",
+      "source_line": 585,
+      "file": "gitblameui/blame.v",
+      "symbols": [
+        "deploy_blame_entry_context_menu"
+      ]
+    },
+    {
+      "rust": "open_buffer_blame_at_revision",
+      "rust_owner": "free",
+      "source_line": 654,
+      "file": "gitblameui/blame.v",
+      "symbols": [
+        "open_buffer_blame_at_revision"
+      ]
+    },
+    {
+      "rust": "activate_existing_blame_editor",
+      "rust_owner": "free",
+      "source_line": 755,
+      "file": "gitblameui/blame.v",
+      "symbols": [
+        "activate_existing_blame_editor"
+      ]
+    },
+    {
+      "rust": "existing_blame_editor",
+      "rust_owner": "free",
+      "source_line": 772,
+      "file": "gitblameui/blame.v",
+      "symbols": [
+        "existing_blame_editor"
+      ]
+    }
+  ],
+  "comments": [],
+  "ownership": "Shared renderer callbacks retain Arc contexts containing repository/editor owners and weak workspaces. Status observations are Drop leases. Historical-open requests move and clone Arc handles explicitly across service phases.",
+  "integration": "Native UI, timestamp/path/avatar helpers and repository/project/buffer services are typed Host adapters. Local status, rendering, menu construction, asynchronous open ordering and double-check deduplication remain implemented in V."
+}

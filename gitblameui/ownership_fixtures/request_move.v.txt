@@ -1,0 +1,10 @@
+module main
+import gitblameui
+import sync.arc
+fn consume(request gitblameui.OpenRequest) { assert request.path == 'a' }
+fn main() {
+ owner := arc.new(gitblameui.Identity{id: 1})
+ request := gitblameui.OpenRequest{repository: owner.clone() workspace: owner.downgrade() path: 'a'.clone() revision: 'abcdef'.clone()}
+ consume(request)
+ println(request.path) // expected: use of moved value: `request.path`
+}

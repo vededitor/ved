@@ -1,0 +1,10 @@
+module main
+import debuggerconsole
+import sync.arc
+fn consume(request debuggerconsole.OutputRequest) { assert request.token == 7 }
+fn main() {
+ owner := arc.new(debuggerconsole.Identity{id: 1})
+ request := debuggerconsole.OutputRequest{console: owner.downgrade() session: owner.clone() token: 7}
+ consume(request)
+ println(request.token) // expected: use of moved value: `request`
+}

@@ -1,0 +1,577 @@
+{
+  "module": "gpuiimage",
+  "rank": 436,
+  "source_path": "crates/gpui/src/elements/img.rs",
+  "source_blob": "6cc5db89ab0e80be3440b9b1c3883fae563a245a",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      727
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "is_uri",
+      "rust_owner": "free",
+      "source_line": 49,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "is_uri"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<SharedUri> for ImageSource",
+      "source_line": 54,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "source_uri"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl<'a> From<&'a str> for ImageSource",
+      "source_line": 60,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "source_str"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<String> for ImageSource",
+      "source_line": 70,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "source_string"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<SharedString> for ImageSource",
+      "source_line": 80,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "source_shared_string"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<&Path> for ImageSource",
+      "source_line": 86,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "source_path_ref"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<Arc<Path>> for ImageSource",
+      "source_line": 92,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "source_shared_path"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<PathBuf> for ImageSource",
+      "source_line": 98,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "source_path"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<Arc<RenderImage>> for ImageSource",
+      "source_line": 104,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "source_render"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<Arc<Image>> for ImageSource",
+      "source_line": 110,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "source_image"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl<F> From<F> for ImageSource\nwhere\n    F: Fn(&mut Window, &mut App) -> Option<Result<Arc<RenderImage>, ImageCacheError>> + 'static,",
+      "source_line": 119,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "source_custom"
+      ]
+    },
+    {
+      "rust": "default",
+      "rust_owner": "impl Default for ImageStyle",
+      "source_line": 133,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "default_image_style"
+      ]
+    },
+    {
+      "rust": "image_style",
+      "rust_owner": "pub trait StyledImage: Sized",
+      "source_line": 145,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "Img.image_style"
+      ]
+    },
+    {
+      "rust": "grayscale",
+      "rust_owner": "pub trait StyledImage: Sized",
+      "source_line": 148,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "Img.grayscale"
+      ]
+    },
+    {
+      "rust": "object_fit",
+      "rust_owner": "pub trait StyledImage: Sized",
+      "source_line": 154,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "Img.object_fit"
+      ]
+    },
+    {
+      "rust": "with_fallback",
+      "rust_owner": "pub trait StyledImage: Sized",
+      "source_line": 160,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "Img.with_fallback"
+      ]
+    },
+    {
+      "rust": "with_loading",
+      "rust_owner": "pub trait StyledImage: Sized",
+      "source_line": 167,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "Img.with_loading"
+      ]
+    },
+    {
+      "rust": "image_style",
+      "rust_owner": "impl StyledImage for Img",
+      "source_line": 176,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "Img.image_style"
+      ]
+    },
+    {
+      "rust": "image_style",
+      "rust_owner": "impl StyledImage for Stateful<Img>",
+      "source_line": 182,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "StatefulImg.image_style"
+      ]
+    },
+    {
+      "rust": "img",
+      "rust_owner": "free",
+      "source_line": 197,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "img"
+      ]
+    },
+    {
+      "rust": "extensions",
+      "rust_owner": "impl Img",
+      "source_line": 207,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "extensions"
+      ]
+    },
+    {
+      "rust": "image_cache",
+      "rust_owner": "impl Img",
+      "source_line": 226,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "Img.image_cache"
+      ]
+    },
+    {
+      "rust": "deref",
+      "rust_owner": "impl Deref for Stateful<Img>",
+      "source_line": 237,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "StatefulImg.deref"
+      ]
+    },
+    {
+      "rust": "deref_mut",
+      "rust_owner": "impl DerefMut for Stateful<Img>",
+      "source_line": 243,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "StatefulImg.deref_mut"
+      ]
+    },
+    {
+      "rust": "id",
+      "rust_owner": "impl Element for Img",
+      "source_line": 265,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "Img.id"
+      ]
+    },
+    {
+      "rust": "source_location",
+      "rust_owner": "impl Element for Img",
+      "source_line": 269,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "Img.source_location"
+      ]
+    },
+    {
+      "rust": "request_layout",
+      "rust_owner": "impl Element for Img",
+      "source_line": 273,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "Img.request_layout"
+      ]
+    },
+    {
+      "rust": "prepaint",
+      "rust_owner": "impl Element for Img",
+      "source_line": 431,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "Img.prepaint"
+      ]
+    },
+    {
+      "rust": "paint",
+      "rust_owner": "impl Element for Img",
+      "source_line": 457,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "Img.paint"
+      ]
+    },
+    {
+      "rust": "style",
+      "rust_owner": "impl Styled for Img",
+      "source_line": 510,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "Img.style"
+      ]
+    },
+    {
+      "rust": "interactivity",
+      "rust_owner": "impl InteractiveElement for Img",
+      "source_line": 516,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "Img.interactivity"
+      ]
+    },
+    {
+      "rust": "use_data",
+      "rust_owner": "impl ImageSource",
+      "source_line": 524,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "ImageSource.use_data"
+      ]
+    },
+    {
+      "rust": "get_data",
+      "rust_owner": "impl ImageSource",
+      "source_line": 544,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "ImageSource.get_data"
+      ]
+    },
+    {
+      "rust": "remove_asset",
+      "rust_owner": "impl ImageSource",
+      "source_line": 564,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "ImageSource.remove_asset"
+      ]
+    },
+    {
+      "rust": "load",
+      "rust_owner": "impl Asset for ImageDecoder",
+      "source_line": 594,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "decode_image"
+      ]
+    },
+    {
+      "rust": "load",
+      "rust_owner": "impl Asset for ImageAssetLoader",
+      "source_line": 611,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "load_asset"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<anyhow::Error> for ImageCacheError",
+      "source_line": 705,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "error_other"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<io::Error> for ImageCacheError",
+      "source_line": 711,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "error_io"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<usvg::Error> for ImageCacheError",
+      "source_line": 717,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "error_svg"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<image::ImageError> for ImageCacheError",
+      "source_line": 723,
+      "file": "gpuiimage/image.v",
+      "symbols": [
+        "error_image"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 27,
+      "text": "/// The delay before showing the loading state."
+    },
+    {
+      "source_line": 30,
+      "text": "/// A type alias to the resource loader that the `img()` element uses."
+    },
+    {
+      "source_line": 31,
+      "text": "///"
+    },
+    {
+      "source_line": 32,
+      "text": "/// Note: that this is only for Resources, like URLs or file paths."
+    },
+    {
+      "source_line": 33,
+      "text": "/// Custom loaders, or external images will not use this asset loader"
+    },
+    {
+      "source_line": 36,
+      "text": "/// A source of image content."
+    },
+    {
+      "source_line": 39,
+      "text": "/// The image content will be loaded from some resource location"
+    },
+    {
+      "source_line": 41,
+      "text": "/// Cached image data"
+    },
+    {
+      "source_line": 43,
+      "text": "/// Cached image data"
+    },
+    {
+      "source_line": 45,
+      "text": "/// A custom loading function to use"
+    },
+    {
+      "source_line": 124,
+      "text": "/// The style of an image element."
+    },
+    {
+      "source_line": 143,
+      "text": "/// Style an image element."
+    },
+    {
+      "source_line": 145,
+      "text": "/// Get a mutable [ImageStyle] from the element."
+    },
+    {
+      "source_line": 148,
+      "text": "/// Set the image to be displayed in grayscale."
+    },
+    {
+      "source_line": 154,
+      "text": "/// Set the object fit for the image."
+    },
+    {
+      "source_line": 160,
+      "text": "/// Set a fallback function that will be invoked to render an error view should"
+    },
+    {
+      "source_line": 161,
+      "text": "/// the image fail to load."
+    },
+    {
+      "source_line": 167,
+      "text": "/// Set a fallback function that will be invoked to render a view while the image"
+    },
+    {
+      "source_line": 168,
+      "text": "/// is still being loaded."
+    },
+    {
+      "source_line": 187,
+      "text": "/// An image element."
+    },
+    {
+      "source_line": 195,
+      "text": "/// Create a new image element."
+    },
+    {
+      "source_line": 207,
+      "text": "/// A list of all format extensions currently supported by this img element"
+    },
+    {
+      "source_line": 209,
+      "text": "// This is the list in [image::ImageFormat::from_extension] + `svg`"
+    },
+    {
+      "source_line": 216,
+      "text": "/// Sets the image cache for the current node."
+    },
+    {
+      "source_line": 217,
+      "text": "///"
+    },
+    {
+      "source_line": 218,
+      "text": "/// If the `image_cache` is not explicitly provided, the function will determine the image cache by:"
+    },
+    {
+      "source_line": 219,
+      "text": "///"
+    },
+    {
+      "source_line": 220,
+      "text": "/// 1. Checking if any ancestor node of the current node contains an `ImageCacheElement`, If such a node exists, the image cache specified by that ancestor will be used."
+    },
+    {
+      "source_line": 221,
+      "text": "/// 2. If no ancestor node contains an `ImageCacheElement`, the global image cache will be used as a fallback."
+    },
+    {
+      "source_line": 222,
+      "text": "///"
+    },
+    {
+      "source_line": 223,
+      "text": "/// This mechanism provides a flexible way to manage image caching, allowing precise control when needed,"
+    },
+    {
+      "source_line": 224,
+      "text": "/// while ensuring a default behavior when no cache is explicitly specified."
+    },
+    {
+      "source_line": 248,
+      "text": "/// The image state between frames"
+    },
+    {
+      "source_line": 255,
+      "text": "/// The image layout state between frames"
+    },
+    {
+      "source_line": 564,
+      "text": "/// Remove this image source from the asset system"
+    },
+    {
+      "source_line": 575,
+      "text": "/// Check whether this image source is present in the asset system (loading"
+    },
+    {
+      "source_line": 576,
+      "text": "/// or loaded), without fetching it."
+    },
+    {
+      "source_line": 603,
+      "text": "/// An image loader for the GPUI asset system"
+    },
+    {
+      "source_line": 616,
+      "text": "// TODO: Can we make SVGs always rescale?"
+    },
+    {
+      "source_line": 617,
+      "text": "// let scale_factor = cx.scale_factor();"
+    },
+    {
+      "source_line": 674,
+      "text": "/// An error that can occur when interacting with the image cache."
+    },
+    {
+      "source_line": 677,
+      "text": "/// Some other kind of error occurred"
+    },
+    {
+      "source_line": 680,
+      "text": "/// An error that occurred while reading the image from disk."
+    },
+    {
+      "source_line": 683,
+      "text": "/// An error that occurred while processing an image."
+    },
+    {
+      "source_line": 686,
+      "text": "/// The URI of the image."
+    },
+    {
+      "source_line": 688,
+      "text": "/// The HTTP status code."
+    },
+    {
+      "source_line": 690,
+      "text": "/// The HTTP response body."
+    },
+    {
+      "source_line": 693,
+      "text": "/// An error that occurred while processing an asset."
+    },
+    {
+      "source_line": 696,
+      "text": "/// An error that occurred while processing an image."
+    },
+    {
+      "source_line": 699,
+      "text": "/// An error that occurred while processing an SVG."
+    }
+  ]
+}

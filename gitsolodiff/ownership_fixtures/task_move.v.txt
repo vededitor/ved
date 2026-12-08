@@ -1,0 +1,8 @@
+module main
+import gitsolodiff
+fn consume(task gitsolodiff.OpenTask) { assert task.failure == 'missing' }
+fn main() {
+ task := gitsolodiff.OpenTask{state: .failed failure: 'missing'.clone()}
+ consume(task)
+ println(task.failure) // expected: use of moved value: `task.failure`
+}
