@@ -1,0 +1,8 @@
+module main
+import contexttoolregistry
+fn consume(value contexttoolregistry.ToolDefinition) { assert value.name.len > 0 }
+fn main() {
+ value := contexttoolregistry.ToolDefinition{name: 'tool'}
+ consume(value)
+ println(value.name) // expected: use of moved value
+}

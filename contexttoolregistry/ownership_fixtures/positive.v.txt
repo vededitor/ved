@@ -1,0 +1,7 @@
+module main
+import contexttoolregistry
+fn main() {
+ value := contexttoolregistry.ToolDefinition{name: 'tool'}
+ duplicate := value.clone()
+ assert value.name == duplicate.name
+}
