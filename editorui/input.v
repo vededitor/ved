@@ -32,6 +32,10 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 			else {}
 		}
 	}
+	if control && alt && !shift && key in [`[`, `]`] {
+		if editor.prompt == .none { editor.run_command(if key == `[` { .go_back } else { .go_forward })! }
+		return
+	}
 	if editor.prompt != .none {
 		editor.prompt_key(event, control && !alt, shift)!
 		return

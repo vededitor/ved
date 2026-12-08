@@ -30,6 +30,7 @@ fn (mut editor Editor) record_navigation(origin NavigationLocation) {
 }
 
 fn push_navigation(mut history []NavigationLocation, location NavigationLocation) {
+	if history.len > 0 && history.last() == location { return }
 	if history.len == navigation_history_limit { history.delete(0) }
 	history << location
 }
@@ -43,6 +44,7 @@ fn (editor &Editor) navigation_tab_index(tab_id u64) ?int {
 
 fn (mut editor Editor) navigate_history(backward bool) {
 	origin := editor.navigation_location()
+	mut at_current_location := false
 	for {
 		target := if backward {
 			if editor.navigation_back.len == 0 { break }
@@ -55,7 +57,10 @@ fn (mut editor Editor) navigate_history(backward bool) {
 		// fresh identity, even if the file path is the same.
 		index := editor.navigation_tab_index(target.tab_id) or { continue }
 		offset := editor.tabs[index].document.offset_for_anchor(&target.caret)
-		if index == editor.active_tab && offset == editor.tabs[index].document.cursor { continue }
+		if index == editor.active_tab && offset == editor.tabs[index].document.cursor {
+			at_current_location = true
+			continue
+		}
 		if backward {
 			push_navigation(mut editor.navigation_forward, origin)
 		} else {
@@ -64,6 +69,14 @@ fn (mut editor Editor) navigate_history(backward bool) {
 		editor.activate_tab(index)
 		editor.reveal_location(offset)
 		return
+	}
+	// A saved location remains usable after a history command at that caret.
+	if at_current_location {
+		if backward {
+			push_navigation(mut editor.navigation_back, origin)
+		} else {
+			push_navigation(mut editor.navigation_forward, origin)
+		}
 	}
 	editor.report(if backward { 'No earlier location in open tabs.' } else { 'No later location in open tabs.' })
 }

@@ -179,6 +179,7 @@ fn main() {
 	check_line_indentation_commands() or { panic(err) }
 	check_line_navigation(&root) or { panic(err) }
 	check_navigation_history(&root) or { panic(err) }
+	check_saved_navigation_location() or { panic(err) }
 	check_bookmark_commands() or { panic(err) }
 	check_bookmark_picker(&root) or { panic(err) }
 	check_bookmark_labels() or { panic(err) }

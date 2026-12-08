@@ -37,6 +37,7 @@ fn start() ! {
 				'In search prompts, Ctrl+Shift+W toggles Whole Word and Ctrl+Shift+C toggles Match Case.\n' +
 				'Ctrl+Shift+F find in the project.\n' +
 				'Ctrl+L go to line. Open a file at a position with path:line[:column].\n' +
+				'Ctrl+Alt+[ goes back and Ctrl+Alt+] goes forward through caret history.\n' +
 				'Ctrl+Up/Down moves by paragraph. Add Shift to select.\n' +
 				'Ctrl+Alt+Left/Right moves by subword. Add Shift to select.\n' +
 				'Ctrl+Shift+L changes line endings (LF or CRLF).\n' +
@@ -55,7 +56,8 @@ fn start() ! {
 				'Ctrl+/ toggles line comments.\n' +
 				'Ctrl+Plus and Ctrl+Minus change the editor font size. Ctrl+0 resets it.\n' +
 				'Prompt fields accept a path or text; Enter confirms, Esc cancels.'
-			println(help.replace('Ctrl+', editorplatform.shortcut_modifier() + '+'))
+			alt_key := $if macos { 'Option' } $else { 'Alt' }
+			println(help.replace_each(['Ctrl+', editorplatform.shortcut_modifier() + '+', 'Alt+', alt_key + '+']))
 			word_key := $if macos { 'Option' } $else { 'Ctrl' }
 			println('${word_key}+Left/Right moves by word. Add Shift to select.\n' +
 				'${word_key}+Backspace/Delete deletes by word.')

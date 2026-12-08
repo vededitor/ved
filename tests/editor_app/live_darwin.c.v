@@ -36,6 +36,22 @@ fn check_live_macos(path &string) {
 	mut editor := editorui.new_editor(document, window, 480, 320) or { panic(err) }
 	editor.frame() or { panic(err) }
 
+	open_command_palette(mut editor, 'Save Location')
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.status == 'Location saved to navigation history.'
+	assert C.zp_test_post_key(c'\uf701', 125, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	next_line := editor.document().line_start(1)
+	assert editor.document().cursor == next_line
+	assert C.zp_test_post_key(c'[', 33, 5) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().cursor == 0
+	assert C.zp_test_post_key(c']', 30, 5) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().cursor == next_line && editor.document().text() == initial
+	editor.go_to_location(editorapp.FileLocation{ line: 1 })
+
 	assert C.zp_test_post_key(c']', 30, 1) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().text() == '\tFirst line\nSecond line\n'

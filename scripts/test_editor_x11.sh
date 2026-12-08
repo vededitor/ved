@@ -964,14 +964,18 @@ xdotool key --clearmodifiers ctrl+l
 xdotool type --clearmodifiers --delay 15 '1'
 xdotool key --clearmodifiers Return ctrl+c
 wait_for_clipboard 'another file'
-xdotool key --clearmodifiers ctrl+shift+p
-xdotool type --clearmodifiers --delay 15 'Go Back'
-xdotool key --clearmodifiers Return ctrl+c
+xdotool key --clearmodifiers ctrl+alt+bracketleft ctrl+c
 wait_for_clipboard 'violet'
-xdotool key --clearmodifiers ctrl+shift+p
-xdotool type --clearmodifiers --delay 15 'Go Forward'
-xdotool key --clearmodifiers Return ctrl+c
+xdotool key --clearmodifiers ctrl+alt+bracketright ctrl+c
 wait_for_clipboard 'another file'
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Save Location'
+xdotool key --clearmodifiers Return Down ctrl+c
+wait_for_clipboard 'violet'
+xdotool key --clearmodifiers ctrl+alt+bracketleft ctrl+c
+wait_for_clipboard 'another file'
+xdotool key --clearmodifiers ctrl+alt+bracketright ctrl+c
+wait_for_clipboard 'violet'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

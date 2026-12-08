@@ -112,6 +112,40 @@ fn check_navigation_history(root &string) ! {
 	println('editor integration: navigation history follows edited text and tab moves, branches on new jumps, and skips closed tabs')
 }
 
+fn check_saved_navigation_location() ! {
+	mut editor := editorui.new_editor(editorapp.new_document('first\ncafé\nlast\n')!, platform.headless(480, 320)!, 480, 320)!
+	navigation := platform.mod_control | platform.mod_alt
+	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 3 })
+	saved := editor.document().cursor
+	revision := editor.document().revision()
+	was_dirty := editor.document().is_dirty()
+	for _ in 0 .. 2 {
+		open_command_palette(mut editor, 'Save Location')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.status == 'Location saved to navigation history.'
+	}
+	send(mut editor, `[`, navigation, '')
+	assert editor.document().cursor == saved && editor.status == 'No earlier location in open tabs.'
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, `[`, navigation, '\x1b')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().cursor == saved
+
+	send(mut editor, platform.key_end, 0, '')
+	later := editor.document().cursor
+	assert later > saved
+	send(mut editor, `[`, navigation, '')
+	assert editor.document().cursor == saved
+	open_command_palette(mut editor, 'Save Location')
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, `]`, navigation, '')
+	assert editor.document().cursor == later
+	send(mut editor, `[`, navigation, '')
+	assert editor.document().cursor == saved
+	assert editor.document().revision() == revision && editor.document().is_dirty() == was_dirty
+	println('editor integration: saved caret locations survive a no-op navigation and work with Back and Forward shortcuts')
+}
+
 fn check_bookmark_commands() ! {
 	text := 'first\ncafé\nthird\nlast\n'
 	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(480, 320)!, 480, 320)!

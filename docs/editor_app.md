@@ -56,7 +56,8 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Search and run editor commands | Ctrl+Shift+P |
 | Find a file by name or path | Ctrl+P |
 | Go to line or column | Ctrl+L |
-| Revisit earlier or later caret locations | **Go Back** / **Go Forward** in the Command Palette |
+| Revisit earlier or later caret locations | `Ctrl+Alt+[` / `Ctrl+Alt+]` |
+| Save the current caret position to history | **Save Location** in the Command Palette |
 | Mark a line or jump between marked lines | **Toggle Bookmark**, **Go to Next Bookmark**, or **Go to Previous Bookmark** in the Command Palette |
 | Name a bookmarked line | **Toggle Bookmark With Label** or **Edit Bookmark Label** in the Command Palette |
 | Search bookmarks across open tabs | **View Bookmarks** in the Command Palette |
@@ -311,6 +312,9 @@ the end of that line.
 opens, line jumps, bracket jumps, bookmark jumps, and project search results.
 History follows edited text and skips locations in closed tabs. A new jump
 after going back clears the forward history.
+
+Use **Save Location** to record the caret before moving through a file.
+**Go Back** returns to that position after you move the caret away.
 
 **Toggle Bookmark** marks the caret’s line in the gutter. Bookmarks belong
 to the open tab and follow the text when lines are inserted above them.
@@ -1212,6 +1216,12 @@ Live Linux arm64 X11 verified both palette commands after a line jump. The
 macOS AppKit suite, ownership checks, and ASan/UBSan passed with unmodified
 upstream **V 0.5.3 d103ebb** at source revision
 `d103ebb7618c96422e5d5c75674c92987bb186ff`.
+
+Save Location and the navigation history shortcuts passed live AppKit and
+Linux arm64 X11 checks. Integration also verified that Back at the saved
+caret keeps the location available and that an open prompt keeps its input.
+Ownership checks and ASan/UBSan passed with unmodified upstream **V 0.5.3
+fc46a3e** at source revision `fc46a3e30fab6a350704618b89d5287db973fc7c`.
 
 Indentation passed the macOS AppKit and ASan/UBSan suites with **V 0.5.3 120b43f**
 at source revision `120b43f157da5579202763e6b799a4b7e33d268b`. The same compiler
