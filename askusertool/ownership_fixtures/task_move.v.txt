@@ -1,0 +1,9 @@
+module main
+import askusertool
+import sync.arc
+fn main() {
+ task := askusertool.run(arc.new(askusertool.AskUserTool{}),askusertool.ToolInput{},askusertool.EventStream{})
+ mut host := askusertool.MissingHost{}
+ _ = askusertool.execute(task,mut host)
+ _ = askusertool.execute(task,mut host) // expected: use of moved value
+}

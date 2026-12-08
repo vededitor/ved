@@ -1,0 +1,147 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 de05a77",
+    "launcher_version": "V 0.5.3 de05a77",
+    "revision": "de05a774137c75386d2bac3ea7ada2a53b23bea6",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "ownership_entrypoint": "v",
+    "ownership_checker": "built_into_managed_compiler_by_update_v.sh",
+    "embedded_revision": "de05a77",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "-version and compiled @VCURRENTHASH identity probe",
+    "executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea",
+    "ownership_executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "VJOBS": "2",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after600_batch2.py": "f64ee6d4fa97900389ed3fc626a95ca1f24e1fed488ffa8b9e571bac6bd4d720",
+    "scripts/audit_after600_batch2.py": "903a055e6f5018bb678e60c9a3619871213dfa93e9ce1af86f1ea5e0a19ed427",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/agentregistrystore_translation.json": "a09865cfd851e5ffca17f51da37ce4cb605c81da475d4dfdbc1d3acb766b6a17"
+  },
+  "source_audit": {
+    "rank": 617,
+    "module": "agentregistrystore",
+    "source_path": "crates/project/src/agent_registry_store.rs",
+    "source_blob": "20647be10a295b30a034c5a183bb891e3b8234bf",
+    "production_functions": 32,
+    "production_comment_tokens": 21,
+    "passed": true
+  },
+  "module": {
+    "rank": 617,
+    "module": "agentregistrystore",
+    "source_path": "crates/project/src/agent_registry_store.rs",
+    "source_blob": "20647be10a295b30a034c5a183bb891e3b8234bf",
+    "production_functions": 32,
+    "production_comment_tokens": 21,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "agentregistrystore/behavior_test.v",
+        "behavior_groups": 17,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "agentregistrystore/ownership_fixtures/agents_move.v.txt",
+        "line": 10,
+        "diagnostic": "build/after600_batch2/agentregistrystore/agentregistrystore_agents_move.v:10:10: error: use of moved value: `agents`; move occurs because `agents` has type `[]agentregistrystore.RegistryAgent`, which does not implement `Copy`; value moved into function `agentregistrystore.AgentRegistryStore.set_agents`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "agentregistrystore/ownership_fixtures/entity_borrow_escape.v.txt",
+        "line": 8,
+        "diagnostic": "build/after600_batch2/agentregistrystore/agentregistrystore_entity_borrow_escape.v:8:9: error: cannot return a reference to local storage `entity`",
+        "passed": true
+      },
+      {
+        "fixture": "agentregistrystore/ownership_fixtures/service_move.v.txt",
+        "line": 10,
+        "diagnostic": "build/after600_batch2/agentregistrystore/agentregistrystore_service_move.v:10:10: error: use of moved value: `fs`; move occurs because `fs` has type `arc.Arc[agentregistrystore.Fs]`, which does not implement `Copy`; value moved into function `agentregistrystore.new_store`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "agentregistrystore/ownership_fixtures/store_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/after600_batch2/agentregistrystore/agentregistrystore_store_move.v:8:10: error: use of moved value: `store`; move occurs because `store` has type `agentregistrystore.AgentRegistryStore`, which does not implement `Copy`; value moved into function `arc.new`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "agentregistrystore/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 17
+  },
+  "fingerprints": {
+    "agentregistrystore/behavior_test.v": "3cdcb83546678f87e02681c8477846633251557cf2441fff559999c5dbf47034",
+    "agentregistrystore/debug_unicode.v": "941c43cfe27f0aae628d91a22209e982179ebff4cb138db2fec6e83e4330d9ed",
+    "agentregistrystore/diagnostics.v": "854e0ff302768516aba3595567a78c48c1ef5f6abf6e44c0ada24b0eed9cd89d",
+    "agentregistrystore/entity.v": "776777e8452c9a2857002114bd2f7cedface4f20e0458f1d78e3ca90600a4b21",
+    "agentregistrystore/missing_host.v": "90444ba1826f8249a99817c77e5cee89c4b85046ebab57cba08ba2a8e3e22386",
+    "agentregistrystore/ownership_checks/resources.h": "5fdbcd78f61b8d6f4ab72fa1172b51a7907e4c4d75b5a27e9d6c152210d17ad2",
+    "agentregistrystore/ownership_fixtures/agents_move.v.txt": "a647452f0ed0294d93d4b10d790c877f4f7f0364bbd5e4febba5c7a2c1f31daf",
+    "agentregistrystore/ownership_fixtures/entity_borrow_escape.v.txt": "303fe4fa2bf9cf3d1dd6c8295ab638c35c8ba0e1efbe0227c58df14974f2c7f9",
+    "agentregistrystore/ownership_fixtures/positive.v.txt": "d1074ef6edde10c063667b89cf50082922c4e4cbdef5cab62d852cba44b0d4c1",
+    "agentregistrystore/ownership_fixtures/service_move.v.txt": "ac070c5abdd63136d17f61ce6709666507b453848f9dcc982546156aca063687",
+    "agentregistrystore/ownership_fixtures/store_move.v.txt": "40a62868f7ff8f123c5446d9c225b12dd8fa3aea34cf0db832f88b72aafc6633",
+    "agentregistrystore/registry.v": "ec206944a1845b151d316fd71db5cf7814df4bb4024fd6c6ba6d85b4943aedc8",
+    "agentregistrystore/store.v": "4e0d778f78789e31eec0622f1e814098b2c24f77ac9f0c33fdd5e70231180a7f",
+    "agentregistrystore/types.v": "1159d9f203eecbb1fb32c70b1096aead020e1a7dc2a7e0579973ace1d740ee25"
+  }
+}

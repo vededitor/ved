@@ -1,0 +1,11 @@
+module main
+
+import agentregistrystore as registry
+
+fn escape() &registry.RegistryEntity {
+	mut app := registry.RegistryApp{}
+	entity := registry.init_test_global(mut app, []registry.RegistryAgent{})
+	return entity.get() // expected: cannot return a reference to local storage
+}
+
+fn main() { println(escape().generation) }

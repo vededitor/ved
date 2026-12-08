@@ -1,0 +1,248 @@
+{
+  "module": "askusertool",
+  "rank": 808,
+  "source_path": "crates/agent/src/tools/ask_user_tool.rs",
+  "source_blob": "bbecfda4e2aad6df9cd41d93090daab2ab0ae8ee",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      208
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "from",
+      "rust_owner": "impl From<AskUserToolOutput> for LanguageModelToolResultContent",
+      "source_line": 58,
+      "file": "askusertool/tool.v",
+      "symbols": [
+        "result_content"
+      ]
+    },
+    {
+      "rust": "kind",
+      "rust_owner": "impl AgentTool for AskUserTool",
+      "source_line": 76,
+      "file": "askusertool/tool.v",
+      "symbols": [
+        "kind"
+      ]
+    },
+    {
+      "rust": "initial_title",
+      "rust_owner": "impl AgentTool for AskUserTool",
+      "source_line": 80,
+      "file": "askusertool/tool.v",
+      "symbols": [
+        "AskUserTool.initial_title"
+      ]
+    },
+    {
+      "rust": "run",
+      "rust_owner": "impl AgentTool for AskUserTool",
+      "source_line": 91,
+      "file": "askusertool/tool.v",
+      "symbols": [
+        "run",
+        "execute"
+      ]
+    },
+    {
+      "rust": "build_schema",
+      "rust_owner": "free",
+      "source_line": 157,
+      "file": "askusertool/tool.v",
+      "symbols": [
+        "build_schema"
+      ]
+    },
+    {
+      "rust": "string_field",
+      "rust_owner": "free",
+      "source_line": 196,
+      "file": "askusertool/tool.v",
+      "symbols": [
+        "string_field"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 11,
+      "text": "/// The single-select field key used when presenting a fixed list of options.",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 13,
+      "text": "/// The free-text field key used when the user may type their own answer.",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 16,
+      "text": "/// Ask the user a question, presenting selectable options and/or a free-text",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 17,
+      "text": "/// field.",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 18,
+      "text": "///",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 19,
+      "text": "/// Use this when you need a decision or a piece of information from the user",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 20,
+      "text": "/// mid-task \u2014 for example choosing between implementation approaches, confirming",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 21,
+      "text": "/// an assumption, or supplying a value you can't infer. The question is rendered",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 22,
+      "text": "/// as a small form in the conversation, and the user's answer is returned to you",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 23,
+      "text": "/// verbatim.",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 24,
+      "text": "///",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 25,
+      "text": "/// You control the shape of the answer:",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 26,
+      "text": "/// - Provide `options` (two or more) to present clickable choices.",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 27,
+      "text": "/// - Set `allow_free_text` to `true` to let the user type their own answer. Do",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 28,
+      "text": "///   this when the listed options might not be exhaustive, or when you want a",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 29,
+      "text": "///   free-form reply with no preset options at all.",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 30,
+      "text": "///",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 31,
+      "text": "/// You must provide either at least two `options`, or set `allow_free_text` to",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 32,
+      "text": "/// `true` (or both). If both are supplied, the user may pick an option or type",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 33,
+      "text": "/// their own answer, and a typed answer takes precedence.",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 36,
+      "text": "/// The question to ask the user. Keep it short and specific.",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 38,
+      "text": "/// The answer choices to present as selectable options. Each entry is the",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 39,
+      "text": "/// exact label shown, and is returned verbatim when chosen. Provide at",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 40,
+      "text": "/// least two options, or leave empty and set `allow_free_text` to `true`.",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 43,
+      "text": "/// Whether the user may type their own free-form answer instead of (or in",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 44,
+      "text": "/// addition to) picking an option. Set to `true` when the options may not",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 45,
+      "text": "/// be exhaustive, or when you want a free-form reply.",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 125,
+      "text": "// A typed answer takes precedence over a picked option.",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 157,
+      "text": "/// Builds the elicitation form schema for a question.",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 158,
+      "text": "///",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 159,
+      "text": "/// - Presenting a fixed list of options adds a required single-select field,",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 160,
+      "text": "///   unless free text is also allowed (in which case picking is optional).",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 161,
+      "text": "/// - Allowing free text adds a text field, required only when there are no",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 162,
+      "text": "///   options to choose from.",
+      "file": "askusertool/source_comments.v"
+    },
+    {
+      "source_line": 196,
+      "text": "/// Extracts a non-empty string value for `key` from an elicitation response.",
+      "file": "askusertool/source_comments.v"
+    }
+  ]
+}

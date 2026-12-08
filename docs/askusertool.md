@@ -1,0 +1,7 @@
+# Ask-user tool translation
+
+All six production functions and 35 source comment tokens are mapped. The input defaults, title fallback, schema property order and requiredness, exact verbatim answers, free-text precedence, all dismissal/error branches, successful title update and model-facing output conversion are translated. Validation occurs after input receive and before elicitation. Strings containing only spaces remain valid answers, as in Rust.
+
+`run` consumes `sync.arc.Arc[AskUserTool]`, an input channel handle and an event-stream handle into `AskTask`; its owned `execute` continuation consumes the task. The native scheduler attaches that continuation to GPUI. `Host` supplies waiting input/elicitation operations and event updates. These are missing external modules, with explicit errors (or an unreachable mandatory event-update panic) in `MissingHost`. The adapter must retain native channel resources for the lifetime of the owned handles and preserve event-stream identity. Pure schema helpers borrow their input arrays/maps; returned labels and answers are cloned.
+
+Five behavior groups cover the original tests plus every dismissal, invalid type, blank string, receive failure and request failure. Public ownership fixtures verify shared Arc retention and prohibit task reuse after execution. This module does not itself display a native form until an elicitation host is attached.
