@@ -1,0 +1,9 @@
+module main
+import tabularparser
+fn main() {
+	mut pane := tabularparser.new_preview(tabularparser.new_editor(1), tabularparser.Subscription{})
+	job := pane.parse_from_active_editor(false, 0)
+	app := tabularparser.new_app([]tabularparser.EditorRecord{})
+	_ := job.run(&app) or { panic(err) }
+	_ := job.run(&app) or { panic(err) } // expected: use of moved value
+}

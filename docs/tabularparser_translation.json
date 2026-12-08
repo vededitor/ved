@@ -1,0 +1,256 @@
+{
+  "rank": 421,
+  "module": "tabularparser",
+  "source_path": "crates/tabular_data_preview/src/parser.rs",
+  "source_blob": "d272d088c4977253ca3477e28615107fc730e7a4",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      499
+    ],
+    [
+      921,
+      932
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "from_editor",
+      "rust_owner": "impl TabularFormat",
+      "source_line": 44,
+      "file": "tabularparser/background.v",
+      "symbols": [
+        "format_from_editor"
+      ]
+    },
+    {
+      "rust": "from_extension",
+      "rust_owner": "impl TabularFormat",
+      "source_line": 48,
+      "file": "tabularparser/types.v",
+      "symbols": [
+        "format_from_extension"
+      ]
+    },
+    {
+      "rust": "parse",
+      "rust_owner": "impl TabularFormat",
+      "source_line": 55,
+      "file": "tabularparser/types.v",
+      "symbols": [
+        "TabularFormat.parse"
+      ]
+    },
+    {
+      "rust": "editor_file_extension",
+      "rust_owner": "free",
+      "source_line": 67,
+      "file": "tabularparser/background.v",
+      "symbols": [
+        "App.editor_file_extension"
+      ]
+    },
+    {
+      "rust": "parse_from_active_editor",
+      "rust_owner": "impl TabularDataPreviewPane",
+      "source_line": 74,
+      "file": "tabularparser/background.v",
+      "symbols": [
+        "PreviewPane.parse_from_active_editor"
+      ]
+    },
+    {
+      "rust": "parse_in_background",
+      "rust_owner": "impl TabularDataPreviewPane",
+      "source_line": 86,
+      "file": "tabularparser/background.v",
+      "symbols": [
+        "PreviewPane.parse_in_background"
+      ],
+      "additional_targets": [
+        {
+          "file": "tabularparser/background.v",
+          "symbols": [
+            "ParseJob.run",
+            "ParseJob.run_with_clock",
+            "PreviewPane.apply",
+            "PreviewPane.apply_with_clock"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "from_json_lines",
+      "rust_owner": "free",
+      "source_line": 182,
+      "file": "tabularparser/json_lines.v",
+      "symbols": [
+        "from_json_lines"
+      ]
+    },
+    {
+      "rust": "compact_json",
+      "rust_owner": "free",
+      "source_line": 248,
+      "file": "tabularparser/json_lines.v",
+      "symbols": [
+        "compact_json"
+      ]
+    },
+    {
+      "rust": "from_buffer_with_delimiter",
+      "rust_owner": "free",
+      "source_line": 274,
+      "file": "tabularparser/delimited.v",
+      "symbols": [
+        "from_buffer_with_delimiter"
+      ]
+    },
+    {
+      "rust": "parse_delimited_text_with_positions",
+      "rust_owner": "free",
+      "source_line": 315,
+      "file": "tabularparser/delimited.v",
+      "symbols": [
+        "parse_delimited_text_with_positions"
+      ]
+    },
+    {
+      "rust": "create_table_row",
+      "rust_owner": "free",
+      "source_line": 478,
+      "file": "tabularparser/delimited.v",
+      "symbols": [
+        "create_table_row"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 94,
+      "text": "// Smart debouncing: check if cooldown period has already passed"
+    },
+    {
+      "source_line": 102,
+      "text": "// Cooldown already passed, parse immediately"
+    },
+    {
+      "source_line": 105,
+      "text": "// First parse, no debounce"
+    },
+    {
+      "source_line": 173,
+      "text": "// `set_contents` recomputes filters/widths/mapping and clears the loading state."
+    },
+    {
+      "source_line": 189,
+      "text": "// Ignore blank lines, but keep physical line numbers for the source gutter."
+    },
+    {
+      "source_line": 223,
+      "text": "// RawValue borrows the original text, so its span stays exact even"
+    },
+    {
+      "source_line": 224,
+      "text": "// for repeated values, escaped strings, and large numbers."
+    },
+    {
+      "source_line": 249,
+      "text": "// Reserializing through Value can round numbers. Remove only insignificant"
+    },
+    {
+      "source_line": 250,
+      "text": "// whitespace from the already validated JSON instead."
+    },
+    {
+      "source_line": 291,
+      "text": "// Calculating the longest row, as the data might have fewer headers than max row width"
+    },
+    {
+      "source_line": 296,
+      "text": "// Convert to TableCell objects with buffer positions"
+    },
+    {
+      "source_line": 315,
+      "text": "/// Parse delimited text and track byte positions for each cell"
+    },
+    {
+      "source_line": 330,
+      "text": "// 1-based line numbering"
+    },
+    {
+      "source_line": 341,
+      "text": "// Escaped quote"
+    },
+    {
+      "source_line": 344,
+      "text": "// Skip the second quote"
+    },
+    {
+      "source_line": 346,
+      "text": "// End of quoted field"
+    },
+    {
+      "source_line": 350,
+      "text": "// Start of quoted field"
+    },
+    {
+      "source_line": 353,
+      "text": "// Include the opening quote in the range"
+    },
+    {
+      "source_line": 359,
+      "text": "// Field separator"
+    },
+    {
+      "source_line": 374,
+      "text": "// Row separator (only when not inside quotes)"
+    },
+    {
+      "source_line": 385,
+      "text": "// Only add non-empty rows"
+    },
+    {
+      "source_line": 390,
+      "text": "// Add line number info for this row"
+    },
+    {
+      "source_line": 402,
+      "text": "// Newline inside quotes - preserve it"
+    },
+    {
+      "source_line": 408,
+      "text": "// Handle Windows line endings (\\r\\n): account for \\r byte, let \\n be handled next"
+    },
+    {
+      "source_line": 412,
+      "text": "// Standalone \\r"
+    },
+    {
+      "source_line": 415,
+      "text": "// Row separator (only when not inside quotes)"
+    },
+    {
+      "source_line": 423,
+      "text": "// Only add non-empty rows"
+    },
+    {
+      "source_line": 428,
+      "text": "// Add line number info for this row"
+    },
+    {
+      "source_line": 440,
+      "text": "// \\r inside quotes - preserve it"
+    },
+    {
+      "source_line": 456,
+      "text": "// Add the last field and row if not empty"
+    },
+    {
+      "source_line": 466,
+      "text": "// Add line number info for the last row"
+    }
+  ]
+}

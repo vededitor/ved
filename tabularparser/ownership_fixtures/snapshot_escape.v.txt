@@ -1,0 +1,7 @@
+module main
+import tabularparser
+fn invalid_view() &string {
+	snapshot := tabularparser.new_snapshot('header\nvalue') or { panic(err) }
+	return snapshot.text() // expected: cannot return a reference to local storage
+}
+fn main() { _ = invalid_view() }

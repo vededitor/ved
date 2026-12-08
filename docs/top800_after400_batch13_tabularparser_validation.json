@@ -1,0 +1,138 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 de05a77 (direct ownership driver)",
+    "launcher_version": null,
+    "revision": "de05a774137c75386d2bac3ea7ada2a53b23bea6",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "de05a77",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "c396c7da60208de881d8f8acee6d4e6d48fb758dfb0f2c43a98a95c081793cbe",
+    "ownership_executable_sha256": "c396c7da60208de881d8f8acee6d4e6d48fb758dfb0f2c43a98a95c081793cbe"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch13.py": "20778f29e768ec7c6b95856de9badb74b6acb09980e95fc1c3e68812df1b6956",
+    "scripts/audit_top800_after400_batch13.py": "a3dc39c6f34b48bf427cd091af177834d2794e3fd2041c09275002e5fd1b7234",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/tabularparser_translation.json": "a71d31438f8d89afa7fb7363d3342c249070775ce70623599ee7882f907d2126"
+  },
+  "source_audit": {
+    "rank": 421,
+    "module": "tabularparser",
+    "source_path": "crates/tabular_data_preview/src/parser.rs",
+    "source_blob": "d272d088c4977253ca3477e28615107fc730e7a4",
+    "production_functions": 11,
+    "production_comment_tokens": 31,
+    "passed": true
+  },
+  "module": {
+    "rank": 421,
+    "module": "tabularparser",
+    "source_path": "crates/tabular_data_preview/src/parser.rs",
+    "source_blob": "d272d088c4977253ca3477e28615107fc730e7a4",
+    "production_functions": 11,
+    "production_comment_tokens": 31,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "tabularparser/behavior_test.v",
+        "behavior_groups": 16,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "tabularparser/ownership_fixtures/extension_escape.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch13/tabularparser/tabularparser_extension_escape.v:6:9: error: cannot return a reference to local storage `app`",
+        "passed": true
+      },
+      {
+        "fixture": "tabularparser/ownership_fixtures/job_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch13/tabularparser/tabularparser_job_move.v:8:7: error: use of moved value: `job`; move occurs because `job` has type `tabularparser.ParseJob`, which does not implement `Copy`; value moved into function `tabularparser.ParseJob.run`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "tabularparser/ownership_fixtures/snapshot_escape.v.txt",
+        "line": 5,
+        "diagnostic": "build/top800_after400_batch13/tabularparser/tabularparser_snapshot_escape.v:5:9: error: cannot return a reference to local storage `snapshot`",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "tabularparser/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 16
+  },
+  "fingerprints": {
+    "tabularparser/adapters.v": "0ef857d4979b0d00ac1c73326e8c560117bcac5e680a1fb3c3f5ea4a190c1914",
+    "tabularparser/background.v": "5142955be176db12729aed34f302540d27156da3100e653ad9e45a579bca6784",
+    "tabularparser/behavior_test.v": "d99bc691bd68552b3b4dc714c297ef5c1737275b1b4df432d4519dc7c84b088d",
+    "tabularparser/delimited.v": "821171de8ffb222455c94ee82dde3787dc1b92ac71bcd58e4bd01cffa8cc6afe",
+    "tabularparser/json_lines.v": "b3bc896884003038a9f6bfdecd0995bd61894bd57781353b0f6407f050a9fbe9",
+    "tabularparser/ownership_fixtures/extension_escape.v.txt": "49452426ca22e0412efb14618716222b00988307b621329cee6be56f9a947158",
+    "tabularparser/ownership_fixtures/job_move.v.txt": "246b9c175a053efa9f4c76b3afa4da8043bdd6bed755f3c21c093d0e731302a7",
+    "tabularparser/ownership_fixtures/positive.v.txt": "3e4b3278ae9c2b55f995b118f64978c8734a08cdec399317ee8cbcdc0f5a5698",
+    "tabularparser/ownership_fixtures/snapshot_escape.v.txt": "f701d6b1b150348893663dbe7e3c45c7ee010b5f84826f3f37ebc8e5bc7535cd",
+    "tabularparser/types.v": "a7b47ce14f3c450c3552e1622ff8ea337301a4980686537081f588a836a71e9e"
+  }
+}

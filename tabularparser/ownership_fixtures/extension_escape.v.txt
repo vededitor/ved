@@ -1,0 +1,8 @@
+module main
+import tabularparser
+fn invalid_extension() &string {
+	app := tabularparser.new_app([tabularparser.editor_record(1, 'data.csv', none, true)])
+	editor := tabularparser.new_editor(1)
+	return app.editor_file_extension(&editor) or { panic('missing') } // expected: cannot return a reference to local storage
+}
+fn main() { _ = invalid_extension() }

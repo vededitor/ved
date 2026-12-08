@@ -1,0 +1,16 @@
+module main
+import tabularparser
+fn main() {
+	snapshot := tabularparser.new_snapshot('name,age\nAda,36') or { panic(err) }
+	copy := snapshot.clone()
+	borrowed := snapshot.text()
+	assert borrowed.len == 15
+	contents := tabularparser.from_buffer_with_delimiter(&copy, `,`)
+	assert contents.rows[0].cells[0].content == 'Ada'
+	app := tabularparser.new_app([tabularparser.editor_record(1, 'data.csv', snapshot.clone(), true)])
+	mut view := tabularparser.new_preview(tabularparser.new_editor(1), tabularparser.Subscription{})
+	job := view.parse_from_active_editor(false, 1)
+	completion := job.run(&app) or { panic(err) }
+	assert view.apply(completion)
+	assert snapshot.text().len == borrowed.len
+}
