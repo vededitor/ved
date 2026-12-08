@@ -233,6 +233,39 @@ fn check_auto_reveal_project_file(root &string) ! {
 	println('editor integration: project selection follows active tabs, hidden sidebars, and first saves')
 }
 
+fn check_project_natural_order(root &string) ! {
+	project := os.join_path(*root, 'natural project order')
+	os.mkdir_all(project)!
+	for name in ['file10.txt', 'file02.txt', 'file2.txt'] {
+		os.write_file(os.join_path(project, name), name)!
+	}
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 320)!, 680, 320)!
+	editor.open_path(project.clone())!
+	for index, name in ['file2.txt', 'file02.txt', 'file10.txt'] {
+		project_click(mut editor, project_left(editor.window.width) + 64, 50 + index * 24)
+		assert editor.document().text() == name
+	}
+
+	nested := os.join_path(project, 'packages')
+	os.mkdir_all(os.join_path(nested, 'group10'))!
+	os.mkdir(os.join_path(nested, 'Group2'))!
+	for name in ['文10.v', 'sample.Ö', 'README.md', 'fixture.2', '文2.v', 'sample.ä',
+		'readme.txt', 'fixture.10', '.env'] {
+		os.write_file(os.join_path(nested, name), '')!
+	}
+	mut tree := editorapp.open_project_tree(project.clone())!
+	tree.toggle(0)!
+	assert tree.entries.map(it.name) == ['packages', 'Group2', 'group10', '.env', 'fixture.10',
+		'fixture.2', 'readme.txt', 'README.md', 'sample.ä', 'sample.Ö', '文2.v', '文10.v',
+		'file2.txt', 'file02.txt', 'file10.txt']
+	os.write_file(os.join_path(nested, '文3.v'), '')!
+	assert tree.check_disk()
+	assert tree.entries[10].name == '文2.v'
+	assert tree.entries[11].name == '文3.v'
+	assert tree.entries[12].name == '文10.v'
+	println('editor integration: project rows sort numbered names, folders, stems, and Unicode extensions on open and refresh')
+}
+
 fn check_compact_project_folders(root &string) ! {
 	project := os.join_path(*root, 'compact folders')
 	nested := os.join_path(project, 'alpha', 'beta', 'gamma')

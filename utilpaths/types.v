@@ -235,6 +235,7 @@ pub enum SortMode {
 
 // Full Unicode casing is an external Rust standard-library contract. ASCII fast
 // paths stay local; callbacks must use the same Unicode version as the source.
+// The lowercase callback returns a fresh string.
 pub struct UnicodeHooks {
 pub:
 	lowercase        fn (&string) string = missing_unicode_lower

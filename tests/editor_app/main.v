@@ -166,6 +166,7 @@ fn main() {
 	$if macos { check_project_icon_rendering() or { panic(err) } }
 	check_open_relative_paths(&root) or { panic(err) }
 	check_project_browser(&root)
+	check_project_natural_order(&root) or { panic(err) }
 	$if macos { check_compact_project_folders(&root) or { panic(err) } }
 	$if macos { check_project_indent_guides(&root) or { panic(err) } }
 	$if macos { check_project_sticky_rows(&root) or { panic(err) } }

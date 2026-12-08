@@ -356,7 +356,7 @@ fn check_live_project_sticky_rows(directory &string) ! {
 	source := os.join_path(project, 'source', 'tooling')
 	os.mkdir_all(source)!
 	for index in 0 .. 20 {
-		os.write_file(os.join_path(source, 'file${index:02}.txt'), 'entry ${index}')!
+		os.write_file(os.join_path(source, 'file${index}.txt'), 'entry ${index}')!
 	}
 	window := platform.open('Zed V pinned project test'.to_owned(), 740, 420)!
 	mut editor := editorui.new_editor(editorapp.new_untitled(), window, 740, 420)!
@@ -380,7 +380,12 @@ fn check_live_project_sticky_rows(directory &string) ! {
 	assert C.zp_test_send_primary_click(left + 52, 74, 0, 0) != 0
 	pump_appkit(mut editor, .mouse_up)
 	assert editor.document().text() == 'entry 0'
-	println('editor integration: AppKit clicks return from a pinned folder to its first file')
+	assert C.zp_test_send_primary_click(left + 52, 122, 1, 0) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert C.zp_test_send_primary_click(left + 52, 122, 0, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
+	assert editor.document().text() == 'entry 2'
+	println('editor integration: AppKit clicks return from a pinned folder to its naturally ordered files')
 }
 
 fn check_live_save_panel(directory &string) ! {

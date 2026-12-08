@@ -3,6 +3,8 @@ module editorapp
 
 import encoding.utf8
 import os
+import textcase
+import utilpaths
 
 pub struct ProjectEntry implements IClone {
 pub:
@@ -35,7 +37,7 @@ pub fn open_project_tree(root string) !ProjectTree {
 	if !utf8.validate_str(root) { return error('The project path must be valid UTF-8.') }
 	stamp := disk_stamp(&root)
 	entries := project_entries(&root, 0, 0)!
-	name := os.file_name(root)
+	name := os.file_name(root.clone())
 	title := if name.len > 0 { name } else { root.clone() }
 	return ProjectTree{ root: root, title: title, entries: entries, root_stamp: stamp }
 }
@@ -165,8 +167,9 @@ fn project_entries(directory &string, depth int, limit int) ![]ProjectEntry {
 		}
 	}
 	entries.sort_with_compare(fn (a &ProjectEntry, b &ProjectEntry) int {
-		if a.folder != b.folder { return if a.folder { -1 } else { 1 } }
-		return compare_strings(&a.name, &b.name)
+		order := utilpaths.compare_rel_component(&a.name, !a.folder, &b.name, !b.folder,
+			.directories_first, .default_order, utilpaths.UnicodeHooks{ lowercase: textcase.lowercase })
+		return if order != 0 { order } else { compare_strings(&a.name, &b.name) }
 	})
 	return entries
 }

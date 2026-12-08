@@ -32,7 +32,10 @@ fn significant_start(text &string) int {
 fn fits_u128(text &string) bool {
 	start := significant_start(text)
 	max := '340282366920938463463374607431768211455'
-	return text.len - start < max.len || (text.len - start == max.len && (*text)[start..] <= max)
+	length := text.len - start
+	if length != max.len { return length < max.len }
+	significant := &(*text)[start..]
+	return *significant <= max
 }
 
 pub fn compare_numeric_segments(a &string, b &string) int {
@@ -43,9 +46,9 @@ pub fn compare_numeric_segments(a &string, b &string) int {
 		b_start := significant_start(b)
 		numeric_length := compare_int(a.len - a_start, b.len - b_start)
 		if numeric_length != 0 { return numeric_length }
-		a_significant := (*a)[a_start..]
-		b_significant := (*b)[b_start..]
-		value_order := compare_text(&a_significant, &b_significant)
+		a_significant := &(*a)[a_start..]
+		b_significant := &(*b)[b_start..]
+		value_order := compare_text(a_significant, b_significant)
 		return if value_order == 0 { length_order } else { value_order }
 	}
 	return compare_text(a, b)
@@ -64,9 +67,9 @@ pub fn natural_sort(a &string, b &string) int {
 			b_start := bi
 			for ai < a.len && ascii_digit((*a)[ai]) { ai++ }
 			for bi < b.len && ascii_digit((*b)[bi]) { bi++ }
-			a_digits := (*a)[a_start..ai]
-			b_digits := (*b)[b_start..bi]
-			order := compare_numeric_segments(&a_digits, &b_digits)
+			a_digits := &(*a)[a_start..ai]
+			b_digits := &(*b)[b_start..bi]
+			order := compare_numeric_segments(a_digits, b_digits)
 			if order != 0 { return order }
 		} else {
 			ac, asize := utf8.decode_rune_at(*a, ai)
@@ -101,7 +104,14 @@ pub fn compare_lowercase(a &string, b &string, unicode UnicodeHooks) int {
 	}
 	al := lowercase_text(a, unicode)
 	bl := lowercase_text(b, unicode)
-	return compare_text(&al, &bl)
+	result := compare_text(&al, &bl)
+	// The lowercase hook returns owned strings, but calls through the hook
+	// do not tell the ownership checker that these results are fresh.
+	unsafe {
+		al.free()
+		bl.free()
+	}
+	return result
 }
 
 pub struct StemAndExtension implements Owned {
@@ -152,7 +162,8 @@ pub fn compare_strings_no_tiebreak(a &string, b &string, order SortOrder) int {
 	return if order == .unicode { compare_text(a, b) } else { natural_sort_no_tiebreak(a, b) }
 }
 
-fn compare_rel_component(a &string, afile bool, b &string, bfile bool, mode SortMode, order SortOrder, unicode UnicodeHooks) int {
+// Compare two sibling names without splitting full relative paths.
+pub fn compare_rel_component(a &string, afile bool, b &string, bfile bool, mode SortMode, order SortOrder, unicode UnicodeHooks) int {
 	file_order := match mode {
 		.directories_first { compare_int(int(afile), int(bfile)) }
 		.files_first { compare_int(int(bfile), int(afile)) }
@@ -161,33 +172,35 @@ fn compare_rel_component(a &string, afile bool, b &string, bfile bool, mode Sort
 	if file_order != 0 { return file_order }
 	asplit := if afile { stem_and_extension(a) } else { StemAndExtension{} }
 	bsplit := if bfile { stem_and_extension(b) } else { StemAndExtension{} }
+	defer {
+		drop_owned(asplit)
+		drop_owned(bsplit)
+	}
 	if order == .extension {
 		ext_order := compare_lowercase(&asplit.extension, &bsplit.extension, unicode)
 		if ext_order != 0 { return ext_order }
 	}
-	akey := if afile { asplit.stem.clone() } else { a.clone() }
-	bkey := if bfile { bsplit.stem.clone() } else { b.clone() }
+	akey := if afile { &asplit.stem } else { a }
+	bkey := if bfile { &bsplit.stem } else { b }
 	a_present := !afile || asplit.has_stem
 	b_present := !bfile || bsplit.has_stem
 	if a_present != b_present { return compare_int(int(a_present), int(b_present)) }
 	if !a_present { return 0 }
-	mut name_order := compare_int(case_group_key(&akey, order, unicode), case_group_key(&bkey, order, unicode))
+	mut name_order := compare_int(case_group_key(akey, order, unicode), case_group_key(bkey, order, unicode))
 	if name_order == 0 {
 		name_order = if mode == .directories_first {
-			compare_strings(&akey, &bkey, order)
+			compare_strings(akey, bkey, order)
 		} else {
-			compare_strings_no_tiebreak(&akey, &bkey, order)
+			compare_strings_no_tiebreak(akey, bkey, order)
 		}
 	}
-	if name_order == 0 && mode == .mixed && afile != bfile && ascii_equal(&akey, &bkey) {
+	if name_order == 0 && mode == .mixed && afile != bfile && ascii_equal(akey, bkey) {
 		name_order = compare_int(int(afile), int(bfile))
 	}
 	if name_order != 0 { return name_order }
 	if afile && bfile {
 		if order == .unicode { return compare_text(&asplit.extension, &bsplit.extension) }
-		al := lowercase_text(&asplit.extension, unicode)
-		bl := lowercase_text(&bsplit.extension, unicode)
-		return compare_text(&al, &bl)
+		return compare_lowercase(&asplit.extension, &bsplit.extension, unicode)
 	}
 	return 0
 }
