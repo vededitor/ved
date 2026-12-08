@@ -1,0 +1,19 @@
+module main
+import languagegrammar
+fn main() {
+ source := 'highlights'
+ name := 'variable'
+ compiler := languagegrammar.new_compiler(languagegrammar.CompilerContext{fixtures: {'highlights': languagegrammar.QueryDefinition{capture_names: ['variable']}}}, languagegrammar.fixture_query_compiler)
+ native := languagegrammar.placeholder_language(42)
+ second_owner := native.clone()
+ assert native.id() == second_owner.id()
+ grammar := languagegrammar.new(languagegrammar.from_language(second_owner), compiler)
+ identity := grammar.id()
+ configured := grammar.with_highlights_query(&source) or { panic(err) }
+ assert configured.id() == identity
+ configured.set_highlight_map(languagegrammar.HighlightMap{identity: 17, entries: {u32(0): u32(8)}})
+ assert configured.highlight_id_for_name(&name) == ?u32(8)
+ snapshot := configured.highlight_map()
+ assert configured.highlight_map_matches(&snapshot)
+ assert native.id() == 42
+}

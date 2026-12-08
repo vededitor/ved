@@ -1,0 +1,382 @@
+{
+  "module": "languagegrammar",
+  "rank": 479,
+  "source_path": "crates/language_core/src/grammar.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "fc45de7706ec077da15448b9d95144a5dcd599b3",
+  "source_license": "GPL-3.0-or-later",
+  "production_ranges": [
+    [
+      1,
+      862
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl GrammarId",
+      "source_line": 18,
+      "file": "languagegrammar/types.v",
+      "symbols": [
+        "new_grammar_id"
+      ]
+    },
+    {
+      "rust": "default",
+      "rust_owner": "impl Default for GrammarId",
+      "source_line": 24,
+      "file": "languagegrammar/types.v",
+      "symbols": [
+        "default_grammar_id"
+      ]
+    },
+    {
+      "rust": "resolve",
+      "rust_owner": "impl ParseableLanguage",
+      "source_line": 48,
+      "file": "languagegrammar/types.v",
+      "symbols": [
+        "ParseableLanguage.resolve"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<tree_sitter::Language> for ParseableLanguage",
+      "source_line": 63,
+      "file": "languagegrammar/types.v",
+      "symbols": [
+        "from_language"
+      ]
+    },
+    {
+      "rust": "from_resolver",
+      "rust_owner": "impl ParseableLanguage",
+      "source_line": 70,
+      "file": "languagegrammar/types.v",
+      "symbols": [
+        "from_resolver"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Debug for ParseableLanguage",
+      "source_line": 78,
+      "file": "languagegrammar/types.v",
+      "symbols": [
+        "ParseableLanguage.str"
+      ]
+    },
+    {
+      "rust": "from_capture_name",
+      "rust_owner": "impl DebuggerTextObject",
+      "source_line": 136,
+      "file": "languagegrammar/types.v",
+      "symbols": [
+        "debugger_text_object_from_capture_name"
+      ]
+    },
+    {
+      "rust": "from_capture_name",
+      "rust_owner": "impl TextObject",
+      "source_line": 156,
+      "file": "languagegrammar/types.v",
+      "symbols": [
+        "text_object_from_capture_name"
+      ]
+    },
+    {
+      "rust": "around",
+      "rust_owner": "impl TextObject",
+      "source_line": 168,
+      "file": "languagegrammar/types.v",
+      "symbols": [
+        "TextObject.around"
+      ]
+    },
+    {
+      "rust": "populate_capture_indices",
+      "rust_owner": "free",
+      "source_line": 261,
+      "file": "languagegrammar/queries.v",
+      "symbols": [
+        "populate_capture_indices"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl Grammar",
+      "source_line": 319,
+      "file": "languagegrammar/types.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "parseable_language",
+      "rust_owner": "impl Grammar",
+      "source_line": 348,
+      "file": "languagegrammar/types.v",
+      "symbols": [
+        "Grammar.parseable_language"
+      ]
+    },
+    {
+      "rust": "id",
+      "rust_owner": "impl Grammar",
+      "source_line": 363,
+      "file": "languagegrammar/types.v",
+      "symbols": [
+        "Grammar.id"
+      ]
+    },
+    {
+      "rust": "highlight_map",
+      "rust_owner": "impl Grammar",
+      "source_line": 367,
+      "file": "languagegrammar/types.v",
+      "symbols": [
+        "Grammar.highlight_map"
+      ]
+    },
+    {
+      "rust": "highlight_map_matches",
+      "rust_owner": "impl Grammar",
+      "source_line": 371,
+      "file": "languagegrammar/types.v",
+      "symbols": [
+        "Grammar.highlight_map_matches"
+      ]
+    },
+    {
+      "rust": "highlight_id_for_name",
+      "rust_owner": "impl Grammar",
+      "source_line": 375,
+      "file": "languagegrammar/types.v",
+      "symbols": [
+        "Grammar.highlight_id_for_name"
+      ]
+    },
+    {
+      "rust": "debug_variables_config",
+      "rust_owner": "impl Grammar",
+      "source_line": 383,
+      "file": "languagegrammar/types.v",
+      "symbols": [
+        "Grammar.debug_variables_config"
+      ]
+    },
+    {
+      "rust": "with_queries",
+      "rust_owner": "impl Grammar",
+      "source_line": 387,
+      "file": "languagegrammar/queries.v",
+      "symbols": [
+        "Grammar.with_queries"
+      ]
+    },
+    {
+      "rust": "with_highlights_query",
+      "rust_owner": "impl Grammar",
+      "source_line": 455,
+      "file": "languagegrammar/queries.v",
+      "symbols": [
+        "Grammar.with_highlights_query"
+      ]
+    },
+    {
+      "rust": "with_runnable_query",
+      "rust_owner": "impl Grammar",
+      "source_line": 483,
+      "file": "languagegrammar/queries.v",
+      "symbols": [
+        "Grammar.with_runnable_query"
+      ]
+    },
+    {
+      "rust": "with_outline_query",
+      "rust_owner": "impl Grammar",
+      "source_line": 507,
+      "file": "languagegrammar/queries.v",
+      "symbols": [
+        "Grammar.with_outline_query"
+      ]
+    },
+    {
+      "rust": "with_text_object_query",
+      "rust_owner": "impl Grammar",
+      "source_line": 549,
+      "file": "languagegrammar/queries.v",
+      "symbols": [
+        "Grammar.with_text_object_query"
+      ]
+    },
+    {
+      "rust": "with_debug_variables_query",
+      "rust_owner": "impl Grammar",
+      "source_line": 576,
+      "file": "languagegrammar/queries.v",
+      "symbols": [
+        "Grammar.with_debug_variables_query"
+      ]
+    },
+    {
+      "rust": "with_brackets_query",
+      "rust_owner": "impl Grammar",
+      "source_line": 603,
+      "file": "languagegrammar/queries.v",
+      "symbols": [
+        "Grammar.with_brackets_query"
+      ]
+    },
+    {
+      "rust": "with_indents_query",
+      "rust_owner": "impl Grammar",
+      "source_line": 646,
+      "file": "languagegrammar/queries.v",
+      "symbols": [
+        "Grammar.with_indents_query"
+      ]
+    },
+    {
+      "rust": "with_injection_query",
+      "rust_owner": "impl Grammar",
+      "source_line": 687,
+      "file": "languagegrammar/queries.v",
+      "symbols": [
+        "Grammar.with_injection_query"
+      ]
+    },
+    {
+      "rust": "with_override_query",
+      "rust_owner": "impl Grammar",
+      "source_line": 761,
+      "file": "languagegrammar/queries.v",
+      "symbols": [
+        "Grammar.with_override_query"
+      ]
+    },
+    {
+      "rust": "with_redaction_query",
+      "rust_owner": "impl Grammar",
+      "source_line": 841,
+      "file": "languagegrammar/queries.v",
+      "symbols": [
+        "Grammar.with_redaction_query"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 29,
+      "text": "/// A handle that can produce a parseable [`tree_sitter::Language`] on the"
+    },
+    {
+      "source_line": 30,
+      "text": "/// current thread."
+    },
+    {
+      "source_line": 31,
+      "text": "///"
+    },
+    {
+      "source_line": 32,
+      "text": "/// On native targets a language is process-global, so the handle simply"
+    },
+    {
+      "source_line": 33,
+      "text": "/// stores it. On WebAssembly, a dynamically linked grammar's functions live"
+    },
+    {
+      "source_line": 34,
+      "text": "/// in the function table of the wasm instance that linked it, and every"
+    },
+    {
+      "source_line": 35,
+      "text": "/// thread is a separate instance — so a parseable language is only valid on"
+    },
+    {
+      "source_line": 36,
+      "text": "/// the thread that produced it, and [`tree_sitter::Language`] is `!Send`"
+    },
+    {
+      "source_line": 37,
+      "text": "/// there. The handle instead stores a thread-safe resolver that links or"
+    },
+    {
+      "source_line": 38,
+      "text": "/// looks up a copy of the grammar for whichever thread asks."
+    },
+    {
+      "source_line": 48,
+      "text": "/// A parseable language valid on the calling thread."
+    },
+    {
+      "source_line": 198,
+      "text": "/// `@run` — marks the node that identifies the runnable (e.g. the test"
+    },
+    {
+      "source_line": 199,
+      "text": "/// function name, the subtest string literal)."
+    },
+    {
+      "source_line": 201,
+      "text": "/// `@run_item` — marks one candidate runnable inside a larger grammar"
+    },
+    {
+      "source_line": 202,
+      "text": "/// match. Used by the per-match dispatch pipeline so a single tree-sitter"
+    },
+    {
+      "source_line": 203,
+      "text": "/// match can produce multiple runnables (e.g. Go table-test rows)."
+    },
+    {
+      "source_line": 205,
+      "text": "/// Any other named capture, exposed by name to language resolvers and used"
+    },
+    {
+      "source_line": 206,
+      "text": "/// to populate `RunnableRange::extra_captures`."
+    },
+    {
+      "source_line": 212,
+      "text": "/// A mapping from capture index to capture kind"
+    },
+    {
+      "source_line": 214,
+      "text": "/// `true` if the query uses `@run_item`, the marker for matches that"
+    },
+    {
+      "source_line": 215,
+      "text": "/// emit multiple runnables."
+    },
+    {
+      "source_line": 348,
+      "text": "/// A parseable [`tree_sitter::Language`] valid on the calling thread."
+    },
+    {
+      "source_line": 349,
+      "text": "///"
+    },
+    {
+      "source_line": 350,
+      "text": "/// See [`ParseableLanguage`] for why this is a resolution rather than a"
+    },
+    {
+      "source_line": 351,
+      "text": "/// field access on WebAssembly."
+    },
+    {
+      "source_line": 387,
+      "text": "/// Load all queries from `LanguageQueries` into this grammar, mutating the"
+    },
+    {
+      "source_line": 388,
+      "text": "/// associated `LanguageConfig` (the override query clears"
+    },
+    {
+      "source_line": 389,
+      "text": "/// `brackets.disabled_scopes_by_bracket_ix`)."
+    }
+  ]
+}

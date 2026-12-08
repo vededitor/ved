@@ -1,0 +1,10 @@
+module main
+import languagegrammar
+fn main() {
+ source := 'highlights'
+ compiler := languagegrammar.new_compiler(languagegrammar.CompilerContext{fixtures: {'highlights': languagegrammar.QueryDefinition{capture_names: ['variable']}}}, languagegrammar.fixture_query_compiler)
+ grammar := languagegrammar.new(languagegrammar.from_language(languagegrammar.placeholder_language(1)), compiler)
+ configured := grammar.with_highlights_query(&source) or { panic(err) }
+ assert configured.highlights_config != none
+ println(grammar.id().value) // expected: use of moved value
+}

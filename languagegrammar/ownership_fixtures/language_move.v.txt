@@ -1,0 +1,9 @@
+module main
+import languagegrammar
+fn main() {
+ handle := languagegrammar.placeholder_language(42)
+ parseable := languagegrammar.from_language(handle)
+ resolved := parseable.resolve() or { panic(err) }
+ assert resolved.id() == 42
+ println(handle.id()) // expected: use of moved value
+}
