@@ -15,6 +15,8 @@ struct MouseSelection implements Copy {
 	mode        MouseSelectionMode
 	origin      editorapp.SelectionRange
 	from_gutter bool
+mut:
+	recorded bool
 }
 
 struct MouseHit implements Copy {
@@ -36,12 +38,14 @@ fn (mut editor Editor) begin_mouse_selection(event &editorplatform.Event) ! {
 	}
 	hit := editor.mouse_hit(event.x, event.y, mode)!
 	range := hit.range
-	if mode == .character {
-		editor.tabs[active].document.set_cursor(range.start, extend)
-	} else {
-		editor.tabs[active].document.select_range(range.start, range.end)
+	anchor := if mode == .character && extend { editor.tabs[active].document.anchor } else { range.start }
+	recorded := editor.tabs[active].document.update_selection(anchor, range.end, true)
+	editor.mouse_selection = MouseSelection{
+		mode: mode
+		origin: range
+		from_gutter: from_gutter
+		recorded: recorded
 	}
-	editor.mouse_selection = MouseSelection{ mode: mode, origin: range, from_gutter: from_gutter }
 	editor.tabs[active].preferred_x = -1
 	editor.tabs[active].caret_at_wrap_end = hit.at_wrap_end
 	editor.changed()
@@ -57,13 +61,17 @@ fn (mut editor Editor) update_mouse_selection(event &editorplatform.Event) ! {
 	gesture := editor.mouse_selection
 	hit := editor.mouse_hit(event.x, event.y, gesture.mode)!
 	target := hit.range
+	mut anchor := gesture.origin.start
+	mut cursor := imax(gesture.origin.end, target.end)
 	if gesture.mode == .character {
-		editor.tabs[active].document.set_cursor(target.start, true)
+		anchor = editor.tabs[active].document.anchor
+		cursor = target.start
 	} else if target.start < gesture.origin.start {
-		editor.tabs[active].document.select_range(gesture.origin.end, target.start)
-	} else {
-		editor.tabs[active].document.select_range(gesture.origin.start, imax(gesture.origin.end, target.end))
+		anchor = gesture.origin.end
+		cursor = target.start
 	}
+	changed := editor.tabs[active].document.update_selection(anchor, cursor, !gesture.recorded)
+	editor.mouse_selection.recorded = gesture.recorded || changed
 	editor.tabs[active].caret_at_wrap_end = hit.at_wrap_end
 	editor.changed()
 	if gesture.from_gutter { editor.follow_cursor = false }

@@ -50,6 +50,8 @@ mut:
 	buffer              tb.Buffer
 	line_starts         []int
 	transaction_history map[string]TransactionHistory
+	selection_undo      []AnchoredSelection
+	selection_redo      []AnchoredSelection
 	bracket_pairs       []AutoBracketPair
 	bookmarks           []Bookmark
 	saved_text          string

@@ -99,19 +99,25 @@ pub fn (d &Document) line_ending() tb.LineEnding { return d.buffer.snapshot_valu
 pub fn (d &Document) line_ending_label() string { return d.line_ending().label() }
 
 pub fn (mut d Document) set_cursor(offset int, extend bool) {
-	d.break_undo_group()
-	d.cursor = d.clip_offset(offset)
-	if !extend { d.anchor = d.cursor }
-	d.preferred_column = -1
-	d.prune_bracket_pairs()
+	d.select_range(if extend { d.anchor } else { offset }, offset)
 }
 
 pub fn (mut d Document) select_range(start int, end int) {
+	d.update_selection(start, end, true)
+}
+
+// A mouse drag records its first change and previews subsequent positions.
+pub fn (mut d Document) update_selection(anchor int, cursor int, record_history bool) bool {
+	next_anchor := d.clip_offset(anchor)
+	next_cursor := d.clip_offset(cursor)
+	changed := next_anchor != d.anchor || next_cursor != d.cursor
+	if changed && record_history { d.remember_selection() }
 	d.break_undo_group()
-	d.anchor = d.clip_offset(start)
-	d.cursor = d.clip_offset(end)
+	d.anchor = next_anchor
+	d.cursor = next_cursor
 	d.preferred_column = -1
 	d.prune_bracket_pairs()
+	return changed
 }
 
 pub fn (mut d Document) select_all() {
@@ -143,13 +149,14 @@ pub fn (mut d Document) replace_range(start int, end int, text string) ! {
 }
 
 fn (mut d Document) replace_normalized_range(start int, end int, normalized string) {
+	cursor := start + normalized.len
 	if d.buffer.snapshot_value.visible_text[start..end] == normalized {
-		d.cursor = start + normalized.len
-		d.anchor = d.cursor
+		if d.cursor != cursor || d.anchor != cursor { d.remember_selection() }
+		d.cursor = cursor
+		d.anchor = cursor
 		drop_owned(normalized)
 		return
 	}
-	cursor := start + normalized.len
 	d.apply_edits([tb.TextEdit{ range: tb.Range[int]{ start: start, end: end }, text: normalized }],
 		SelectionState{ cursor: cursor, anchor: cursor })
 }

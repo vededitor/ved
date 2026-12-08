@@ -369,6 +369,29 @@ fn test_unicode_coordinates_and_vertical_selection() {
 	assert document.text() == 'a\né🙂\nz'
 }
 
+fn test_selection_history_restores_backward_ranges_after_text_changes() {
+	text := 'before café after'
+	prefix := 'λ '
+	start := 'before '.len
+	end := start + 'café'.len
+	mut document := new_document(text.clone()) or { panic(err) }
+	assert !document.undo_selection() && !document.redo_selection()
+	document.select_range(end, start)
+	document.set_cursor(0, false)
+	document.replace_range(0, 0, prefix.clone()) or { panic(err) }
+	revision := document.revision()
+	assert document.undo_selection()
+	assert document.anchor == end + prefix.len && document.cursor == start + prefix.len
+	assert document.selected_text() == 'café'
+	assert document.redo_selection()
+	assert document.cursor == prefix.len && !document.has_selection()
+	assert document.undo_selection()
+	document.set_cursor(document.len(), false)
+	assert !document.redo_selection()
+	assert document.text() == prefix + text && document.revision() == revision
+	assert document.undo() && document.text() == text
+}
+
 fn test_edit_history_restores_selections_and_groups_typing() {
 	mut document := new_document('alpha βeta') or { panic(err) }
 	document.select_range(6, document.len())

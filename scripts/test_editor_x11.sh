@@ -658,6 +658,14 @@ for expected in '"value"' '["value"]' '(["value"])'; do
     xdotool key --clearmodifiers Return ctrl+c
     wait_for_clipboard "$expected"
 done
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Undo Selection'
+xdotool key --clearmodifiers Return ctrl+c
+wait_for_clipboard '["value"]'
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Redo Selection'
+xdotool key --clearmodifiers Return ctrl+c
+wait_for_clipboard '(["value"])'
 xdotool key --clearmodifiers ctrl+a
 xdotool type --clearmodifiers --delay 15 'alpha beta alpha'
 xdotool key --clearmodifiers ctrl+Home ctrl+shift+Right ctrl+e ctrl+g

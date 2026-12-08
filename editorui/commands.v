@@ -36,6 +36,8 @@ enum EditorCommand {
 	quit
 	undo
 	redo
+	undo_selection
+	redo_selection
 	find_text
 	use_selection_for_find
 	find_next
@@ -283,6 +285,13 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 				editor.tabs[active].document.undo()
 			} else {
 				editor.tabs[active].document.redo()
+			}
+		}
+		.undo_selection, .redo_selection {
+			if command == .undo_selection {
+				if !editor.tabs[active].document.undo_selection() { editor.report('No earlier selection.') }
+			} else {
+				if !editor.tabs[active].document.redo_selection() { editor.report('No later selection.') }
 			}
 		}
 		.find_text {

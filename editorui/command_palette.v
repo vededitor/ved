@@ -43,6 +43,8 @@ const command_specs = [
 	CommandSpec{ .quit, 'Quit Editor', 'Ctrl+Q' },
 	CommandSpec{ .undo, 'Undo', 'Ctrl+Z' },
 	CommandSpec{ .redo, 'Redo', 'Ctrl+Shift+Z' },
+	CommandSpec{ .undo_selection, 'Undo Selection', '' },
+	CommandSpec{ .redo_selection, 'Redo Selection', '' },
 	CommandSpec{ .find_text, 'Find Text', 'Ctrl+F' },
 	CommandSpec{ .use_selection_for_find, 'Use Selection for Find', 'Ctrl+E' },
 	CommandSpec{ .find_next, 'Find Next Match', 'Ctrl+G' },

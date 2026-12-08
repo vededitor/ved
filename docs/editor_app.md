@@ -77,6 +77,7 @@ Ctrl+Tab and Ctrl+Shift+Tab use the physical Ctrl key on both platforms.
 | Change line endings | Click LF or CRLF in the status bar, or press Ctrl+Shift+L |
 | Reload the active file from disk | Ctrl+Shift+R |
 | Undo / redo | Ctrl+Z / Ctrl+Shift+Z or Ctrl+Y |
+| Restore an earlier or later caret or selection | **Undo Selection** / **Redo Selection** in the Command Palette |
 | Protect the active tab from edits | **Toggle Read-Only Mode** in the Command Palette |
 | Select all / copy / cut / paste | Ctrl+A / Ctrl+C / Ctrl+X / Ctrl+V |
 | Cut text through the end of the line | **Cut to End of Line** in the Command Palette |
@@ -202,6 +203,11 @@ text and selection.
 The **Command Palette** lists editor actions and their shortcuts. Type part of
 a command name to filter the list, then use the arrow keys and Enter or click a
 result. Escape returns to the editor or project sidebar.
+
+**Undo Selection** and **Redo Selection** restore the active tab's caret or
+selection without changing text. A mouse drag counts as one step. Earlier
+selections follow their text as edits shift it. A new selection or text edit
+clears selection redo.
 
 Open and New keep the current tabs available. Each tab retains its selection,
 scroll position, search query, and undo history. Closing a dirty tab or quitting
@@ -1175,6 +1181,12 @@ quotes through nested brackets. Document and integration tests covered complete
 multiline Rust raw literals, escaped quotes, and backward selections. The macOS
 AppKit suite, ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 ff7a340** at source revision `ff7a340d832400b3b83bd3d4e34042b79f7e5b49`.
+
+Undo Selection and Redo Selection passed live Linux arm64 X11 palette checks.
+Document and integration tests covered selection direction after an insertion,
+independent text undo, and single-step restoration after a mouse drag. The macOS
+AppKit suite, ownership checks, and ASan/UBSan passed with unmodified upstream
+**V 0.5.3 814557c** at source revision `814557c5c93beb056809a893294a3cb7b1423727`.
 
 Remove Enclosing Brackets passed the macOS AppKit and live Linux arm64 X11
 suites. The tests covered exact pair selections, nested and empty pairs,

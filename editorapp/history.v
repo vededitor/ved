@@ -8,6 +8,7 @@ import time
 // for both the text and the resulting selection.
 fn (mut d Document) apply_edits(edits []tb.TextEdit, selection SelectionState) tb.Lamport {
 	before := SelectionState{ cursor: d.cursor, anchor: d.anchor }
+	d.selection_redo.clear()
 	d.buffer.start_transaction()
 	d.buffer.edit(edits)
 	d.cursor = selection.cursor

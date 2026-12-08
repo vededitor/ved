@@ -39,6 +39,14 @@ fn check_mouse_selection() ! {
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: right_x, y: 52 })!
 	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left_x, y: 52 })!
 	assert editor.document().selected_text() == '${word}:: 👩‍💻 right'
+	revision := editor.document().revision()
+	open_command_palette(mut editor, 'Undo Selection')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().cursor == 0 && !editor.document().has_selection()
+	open_command_palette(mut editor, 'Redo Selection')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().selected_text() == '${word}:: 👩‍💻 right'
+	assert editor.document().revision() == revision
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, click_count: 2, x: punctuation_x, y: 52 })!
 	assert editor.document().selected_text() == '::'
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, click_count: 2, x: emoji_x, y: 52 })!
@@ -70,5 +78,5 @@ fn check_mouse_selection() ! {
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, click_count: 1, x: 40, y: 52 + line_height * 2 })!
 	assert editor.document().selected_text() == '\n'
 	assert editor.document().text() == text
-	println('editor integration: mouse word and line selection, gutter dragging, and Unicode graphemes passed')
+	println('editor integration: mouse word and line selection, gutter dragging, Unicode graphemes, and single-step selection undo/redo passed')
 }
