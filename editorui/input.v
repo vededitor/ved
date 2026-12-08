@@ -176,7 +176,7 @@ pub fn (mut editor Editor) go_to_location(location editorapp.FileLocation) {
 	editor.tabs[active].preferred_x = -1
 	editor.tabs[active].caret_at_wrap_end = false
 	if editor.tabs[active].soft_wrap {
-		editor.center_display_on_caret() or { editor.report(err.msg()) }
+		editor.scroll_caret_to_viewport_row(editor.visible_rows() / 2) or { editor.report(err.msg()) }
 	} else {
 		editor.tabs[active].scroll_row = imax(0, imin(row - editor.visible_rows() / 2, count - editor.visible_rows()))
 	}

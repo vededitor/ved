@@ -45,6 +45,63 @@ fn check_line_navigation(root &string) ! {
 	println('editor integration: positioned open, Unicode columns, canceled jump, clamping, and tab reuse passed')
 }
 
+fn check_scroll_caret_commands() ! {
+	width := 480
+	height := 320
+	mut lines := []string{cap: 60}
+	for row in 1 .. 61 { lines << 'row ${row}' }
+	text := lines.join('\n') + '\n'
+	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(width, height)!, width, height)!
+	probe := 'Mg'
+	line_height := editor.window.measure_text(&probe, 16)!.height + 4
+	rows := int((f64(height) - 82) / line_height)
+	revision := editor.document().revision()
+	was_dirty := editor.document().is_dirty()
+	for command, offset in {
+		'Scroll Caret to Top': 0
+		'Scroll Caret to Center': rows / 2
+		'Scroll Caret to Bottom': rows - 1
+	} {
+		editor.go_to_location(editorapp.FileLocation{ line: 30, column: 7 })
+		send(mut editor, platform.key_home, platform.mod_shift, '')
+		cursor := editor.document().cursor
+		anchor := editor.document().anchor
+		editor.handle_event(&platform.Event{ kind: .scroll, x: 120, y: 70, wheel_y: 12 })!
+		open_command_palette(mut editor, command.clone())
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.prompt == .none && editor.document().cursor == cursor && editor.document().anchor == anchor
+		assert editor.document().revision() == revision && editor.document().is_dirty() == was_dirty
+		editor.frame()!
+		editor.handle_event(&platform.Event{ kind: .mouse_down, x: 40, y: 55, button: 1 })!
+		assert editor.document().selected_text() == 'row ${30 - offset}\n'
+		editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1 })!
+	}
+	println('editor integration: scroll commands place the caret on the requested display row while preserving selection')
+}
+
+fn check_scroll_caret_at_wrap_boundary() ! {
+	width := 260
+	height := 280
+	before := 'before\n'
+	wrapped := 'part '.repeat(60)
+	text := before + wrapped + '\nafter\n'
+	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(width, height)!, width, height)!
+	starts := editor.window.wrap_starts(&wrapped, 16, width - 74)!
+	assert starts.len > 4
+	send(mut editor, `z`, platform.mod_control | platform.mod_alt, '')
+	editor.go_to_location(editorapp.FileLocation{ line: 2, column: u32(starts[3]) + 1 })
+	send(mut editor, platform.key_end, platform.mod_shift, '')
+	assert editor.document().cursor == before.len + starts[4]
+	assert editor.document().anchor == before.len + starts[3]
+	open_command_palette(mut editor, 'Scroll Caret to Top')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().cursor == before.len + starts[4]
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, x: 65, y: 55, button: 1 })!
+	assert editor.document().cursor == before.len + starts[3]
+	println('editor integration: scrolling to the caret keeps the correct side of a soft wrap boundary')
+}
+
 fn check_paragraph_navigation() ! {
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(260, 280)!, 260, 280)!
 	wrapped := 'wrapped '.repeat(20)

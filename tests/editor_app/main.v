@@ -178,6 +178,8 @@ fn main() {
 	check_indentation_backspace() or { panic(err) }
 	check_line_indentation_commands() or { panic(err) }
 	check_line_navigation(&root) or { panic(err) }
+	check_scroll_caret_commands() or { panic(err) }
+	check_scroll_caret_at_wrap_boundary() or { panic(err) }
 	check_paragraph_navigation() or { panic(err) }
 	check_project_text_search(&root) or { panic(err) }
 	check_project_search_options(&root) or { panic(err) }

@@ -864,6 +864,26 @@ xdotool key --clearmodifiers Return ctrl+s
 wait_for_file_bytes "$final_newline_file" $'first\r\ncafé\r\n'
 xdotool key --clearmodifiers ctrl+z ctrl+s
 wait_for_file_bytes "$final_newline_file" "$newline_before"
+viewport_file="$test_directory/viewport.txt"
+for line in $(seq 1 60); do printf 'row %02d\n' "$line"; done > "$viewport_file"
+xdotool key --clearmodifiers ctrl+o
+xdotool type --clearmodifiers --delay 15 "$viewport_file"
+xdotool key --clearmodifiers Return
+wait_for_tab viewport.txt
+xdotool key --clearmodifiers ctrl+l
+xdotool type --clearmodifiers --delay 15 '30:7'
+xdotool key --clearmodifiers Return shift+Home ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Scroll Caret to Top'
+xdotool key --clearmodifiers Return ctrl+c
+wait_for_clipboard 'row 30'
+xdotool mousemove --window "$window_id" 272 55 click 1
+xdotool key --clearmodifiers ctrl+c
+for attempt in $(seq 1 25); do
+    viewport_clipboard="$(timeout 1s xclip -selection clipboard -out 2>/dev/null && printf '.' || true)"
+    if [[ "$viewport_clipboard" == $'row 30\n.' ]]; then break; fi
+    sleep 0.05
+done
+[[ "$viewport_clipboard" == $'row 30\n.' ]]
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

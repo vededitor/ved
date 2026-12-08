@@ -41,6 +41,9 @@ enum EditorCommand {
 	find_project
 	replace
 	go_to_line
+	scroll_caret_top
+	scroll_caret_center
+	scroll_caret_bottom
 	move_to_previous_subword_start
 	move_to_next_subword_end
 	select_to_previous_subword_start
@@ -273,6 +276,17 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		.go_to_line {
 			cursor := editor.tabs[active].document.position(editor.tabs[active].document.cursor)
 			editor.begin_prompt(.go_to_line, '${cursor.row + 1}:${cursor.column + 1}')
+			return
+		}
+		.scroll_caret_top, .scroll_caret_center, .scroll_caret_bottom {
+			rows := editor.visible_rows()
+			row := match command {
+				.scroll_caret_center { rows / 2 }
+				.scroll_caret_bottom { rows - 1 }
+				else { 0 }
+			}
+			editor.scroll_caret_to_viewport_row(row)!
+			editor.changed()
 			return
 		}
 		.move_to_previous_subword_start, .move_to_next_subword_end, .select_to_previous_subword_start, .select_to_next_subword_end {

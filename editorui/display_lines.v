@@ -101,9 +101,9 @@ fn (mut editor Editor) scroll_display(rows int) ! {
 	editor.set_display_top(editor.offset_display_line(top, rows)!)
 }
 
-fn (mut editor Editor) center_display_on_caret() ! {
+fn (mut editor Editor) scroll_caret_to_viewport_row(row int) ! {
 	caret := editor.caret_display_line()!
-	editor.set_display_top(editor.offset_display_line(caret, -(editor.visible_rows() / 2))!)
+	editor.set_display_top(editor.offset_display_line(caret, -row)!)
 }
 
 fn (mut editor Editor) visible_display_lines() ![]DisplayLine {

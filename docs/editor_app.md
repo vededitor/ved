@@ -56,6 +56,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Search and run editor commands | Ctrl+Shift+P |
 | Find a file by name or path | Ctrl+P |
 | Go to line or column | Ctrl+L |
+| Scroll the viewport around the caret | **Scroll Caret to Top**, **Scroll Caret to Center**, or **Scroll Caret to Bottom** in the Command Palette |
 | Copy the active file and line or selected line range | **Copy File Location** in the Command Palette |
 | Copy the active file name | **Copy File Name** / **Copy File Name Without Extension** in the Command Palette |
 | Focus or hide project tree | Ctrl+Shift+E |
@@ -295,6 +296,11 @@ Use Ctrl+L to jump within the active document. Enter a line or a
 `line:column` pair. Lines and Unicode scalar columns start at 1. The editor
 clamps an oversized line number to the last line and an oversized column to
 the end of that line.
+
+Use **Scroll Caret to Top**, **Scroll Caret to Center**, or **Scroll Caret to
+Bottom** to reposition the view without moving the caret or selection. Bottom
+uses the last fully visible row. With soft wrap on, the commands use the
+displayed row that holds the caret.
 
 **Copy File Location** puts a location such as `src/main.v:12` or
 `src/main.v:12-15` on the clipboard. It copies the active document even when
@@ -1127,6 +1133,13 @@ ASan/UBSan tests with **V 0.5.3 52fdaa9** at source revision
 `52fdaa957a73b4c07a894e4a0d6d2053fb6834fc`. The same compiler exported
 ownership-checked Linux arm64 C, which Ubuntu Clang linked. The Linux integration
 suite and live X11 tests under Xvfb passed.
+
+The caret scrolling commands passed application checks for all three viewport
+positions, selection preservation, and a caret on a soft-wrap boundary. Live
+Linux arm64 X11 verified the new top row after invoking the palette command.
+The macOS AppKit suite, ownership checks, and ASan/UBSan passed with unmodified
+upstream **V 0.5.3 e994878** at source revision
+`e99487857ae55fd1d5f3c79ed6d273fc9d32d797`.
 
 Indentation passed the macOS AppKit and ASan/UBSan suites with **V 0.5.3 120b43f**
 at source revision `120b43f157da5579202763e6b799a4b7e33d268b`. The same compiler
