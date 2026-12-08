@@ -58,7 +58,7 @@ pub:
 	text string
 	cursor_editable_region_offset ?u64
 }
-pub struct PrepareExpectedPatchError {
+pub struct PrepareExpectedPatchError implements IClone {
 pub:
 	message string
 }

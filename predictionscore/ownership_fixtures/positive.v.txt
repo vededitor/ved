@@ -11,4 +11,7 @@ fn main() {
  assert other.text == patch.text
  shared := arc.new(patch)
  assert shared.get().text == 'text'
+ failure := predictionscore.PrepareExpectedPatchError{message: 'invalid patch'.to_owned()}
+ copied_failure := failure.clone()
+ assert copied_failure.msg() == failure.msg()
 }
