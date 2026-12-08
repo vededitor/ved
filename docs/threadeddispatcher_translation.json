@@ -1,0 +1,629 @@
+{
+  "module": "threadeddispatcher",
+  "rank": 506,
+  "source_path": "crates/gpui/src/platform/threaded_dispatcher.rs",
+  "source_blob": "b1fb4974df945e84a8e5fe83a0ade3967473520a",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      488
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "increment",
+      "rust_owner": "impl IdleTracker",
+      "source_line": 46,
+      "file": "threadeddispatcher/dispatcher.v",
+      "symbols": [
+        "IdleTracker.increment"
+      ]
+    },
+    {
+      "rust": "decrement",
+      "rust_owner": "impl IdleTracker",
+      "source_line": 50,
+      "file": "threadeddispatcher/dispatcher.v",
+      "symbols": [
+        "IdleTracker.decrement"
+      ]
+    },
+    {
+      "rust": "decrement_on_drop",
+      "rust_owner": "impl IdleTracker",
+      "source_line": 58,
+      "file": "threadeddispatcher/dispatcher.v",
+      "symbols": [
+        "IdleTracker.decrement_on_drop"
+      ]
+    },
+    {
+      "rust": "notify_under_lock",
+      "rust_owner": "impl IdleTracker",
+      "source_line": 64,
+      "file": "threadeddispatcher/dispatcher.v",
+      "symbols": [
+        "IdleTracker.notify_under_lock"
+      ]
+    },
+    {
+      "rust": "eq",
+      "rust_owner": "impl PartialEq for TimerEntry",
+      "source_line": 90,
+      "file": "threadeddispatcher/dispatcher.v",
+      "symbols": [
+        "TimerEntry.eq"
+      ]
+    },
+    {
+      "rust": "partial_cmp",
+      "rust_owner": "impl PartialOrd for TimerEntry",
+      "source_line": 98,
+      "file": "threadeddispatcher/dispatcher.v",
+      "symbols": [
+        "TimerEntry.partial_cmp"
+      ]
+    },
+    {
+      "rust": "cmp",
+      "rust_owner": "impl Ord for TimerEntry",
+      "source_line": 104,
+      "file": "threadeddispatcher/dispatcher.v",
+      "symbols": [
+        "TimerEntry.cmp"
+      ]
+    },
+    {
+      "rust": "default",
+      "rust_owner": "impl Default for ThreadedDispatcher",
+      "source_line": 115,
+      "file": "threadeddispatcher/dispatcher.v",
+      "symbols": [
+        "default_dispatcher"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl ThreadedDispatcher",
+      "source_line": 121,
+      "file": "threadeddispatcher/dispatcher.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "run_until_idle",
+      "rust_owner": "impl ThreadedDispatcher",
+      "source_line": 211,
+      "file": "threadeddispatcher/dispatcher.v",
+      "symbols": [
+        "ThreadedDispatcher.run_until_idle"
+      ]
+    },
+    {
+      "rust": "run_until_idle_with",
+      "rust_owner": "impl ThreadedDispatcher",
+      "source_line": 224,
+      "file": "threadeddispatcher/dispatcher.v",
+      "symbols": [
+        "ThreadedDispatcher.run_until_idle_with"
+      ]
+    },
+    {
+      "rust": "run_one_main_task",
+      "rust_owner": "impl ThreadedDispatcher",
+      "source_line": 280,
+      "file": "threadeddispatcher/dispatcher.v",
+      "symbols": [
+        "ThreadedDispatcher.run_one_main_task"
+      ]
+    },
+    {
+      "rust": "run_ready_main_tasks",
+      "rust_owner": "impl ThreadedDispatcher",
+      "source_line": 303,
+      "file": "threadeddispatcher/dispatcher.v",
+      "symbols": [
+        "ThreadedDispatcher.run_ready_main_tasks"
+      ]
+    },
+    {
+      "rust": "run_ready_main_tasks_with",
+      "rust_owner": "impl ThreadedDispatcher",
+      "source_line": 311,
+      "file": "threadeddispatcher/dispatcher.v",
+      "symbols": [
+        "ThreadedDispatcher.run_ready_main_tasks_with"
+      ]
+    },
+    {
+      "rust": "run_until_with_frames",
+      "rust_owner": "impl ThreadedDispatcher",
+      "source_line": 335,
+      "file": "threadeddispatcher/dispatcher.v",
+      "symbols": [
+        "ThreadedDispatcher.run_until_with_frames"
+      ]
+    },
+    {
+      "rust": "cancel_pending_timers",
+      "rust_owner": "impl ThreadedDispatcher",
+      "source_line": 367,
+      "file": "threadeddispatcher/dispatcher.v",
+      "symbols": [
+        "ThreadedDispatcher.cancel_pending_timers"
+      ]
+    },
+    {
+      "rust": "debug_state",
+      "rust_owner": "impl ThreadedDispatcher",
+      "source_line": 385,
+      "file": "threadeddispatcher/dispatcher.v",
+      "symbols": [
+        "ThreadedDispatcher.debug_state"
+      ]
+    },
+    {
+      "rust": "is_idle",
+      "rust_owner": "impl ThreadedDispatcher",
+      "source_line": 401,
+      "file": "threadeddispatcher/dispatcher.v",
+      "symbols": [
+        "ThreadedDispatcher.is_idle"
+      ]
+    },
+    {
+      "rust": "has_due_timer",
+      "rust_owner": "impl ThreadedDispatcher",
+      "source_line": 405,
+      "file": "threadeddispatcher/dispatcher.v",
+      "symbols": [
+        "ThreadedDispatcher.has_due_timer"
+      ]
+    },
+    {
+      "rust": "main_queue_has_work",
+      "rust_owner": "impl ThreadedDispatcher",
+      "source_line": 413,
+      "file": "threadeddispatcher/dispatcher.v",
+      "symbols": [
+        "ThreadedDispatcher.main_queue_has_work"
+      ]
+    },
+    {
+      "rust": "drain_main_queue",
+      "rust_owner": "impl ThreadedDispatcher",
+      "source_line": 417,
+      "file": "threadeddispatcher/dispatcher.v",
+      "symbols": [
+        "ThreadedDispatcher.drain_main_queue"
+      ]
+    },
+    {
+      "rust": "is_main_thread",
+      "rust_owner": "impl PlatformDispatcher for ThreadedDispatcher",
+      "source_line": 439,
+      "file": "threadeddispatcher/dispatcher.v",
+      "symbols": [
+        "ThreadedDispatcher.is_main_thread"
+      ]
+    },
+    {
+      "rust": "dispatch",
+      "rust_owner": "impl PlatformDispatcher for ThreadedDispatcher",
+      "source_line": 443,
+      "file": "threadeddispatcher/dispatcher.v",
+      "symbols": [
+        "ThreadedDispatcher.dispatch"
+      ]
+    },
+    {
+      "rust": "dispatch_on_main_thread",
+      "rust_owner": "impl PlatformDispatcher for ThreadedDispatcher",
+      "source_line": 450,
+      "file": "threadeddispatcher/dispatcher.v",
+      "symbols": [
+        "ThreadedDispatcher.dispatch_on_main_thread"
+      ]
+    },
+    {
+      "rust": "dispatch_after",
+      "rust_owner": "impl PlatformDispatcher for ThreadedDispatcher",
+      "source_line": 463,
+      "file": "threadeddispatcher/dispatcher.v",
+      "symbols": [
+        "ThreadedDispatcher.dispatch_after"
+      ]
+    },
+    {
+      "rust": "spawn_realtime",
+      "rust_owner": "impl PlatformDispatcher for ThreadedDispatcher",
+      "source_line": 475,
+      "file": "threadeddispatcher/dispatcher.v",
+      "symbols": [
+        "ThreadedDispatcher.spawn_realtime"
+      ]
+    },
+    {
+      "rust": "as_threaded",
+      "rust_owner": "impl PlatformDispatcher for ThreadedDispatcher",
+      "source_line": 484,
+      "file": "threadeddispatcher/dispatcher.v",
+      "symbols": [
+        "ThreadedDispatcher.as_threaded"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 17,
+      "text": "/// A multithreaded [`PlatformDispatcher`] for tests and benchmarks."
+    },
+    {
+      "source_line": 18,
+      "text": "///"
+    },
+    {
+      "source_line": 19,
+      "text": "/// Background tasks run in parallel on a pool of worker threads and timers fire"
+    },
+    {
+      "source_line": 20,
+      "text": "/// in real time on a dedicated timer thread, mirroring the production"
+    },
+    {
+      "source_line": 21,
+      "text": "/// dispatchers (see `LinuxDispatcher`). Main-thread tasks are queued until the"
+    },
+    {
+      "source_line": 22,
+      "text": "/// creating thread drains them via [`Self::run_until_idle`], since there is no"
+    },
+    {
+      "source_line": 23,
+      "text": "/// platform run loop pumping them."
+    },
+    {
+      "source_line": 24,
+      "text": "///"
+    },
+    {
+      "source_line": 25,
+      "text": "/// Unlike [`TestDispatcher`](crate::TestDispatcher), which runs everything on a"
+    },
+    {
+      "source_line": 26,
+      "text": "/// single thread with a virtual clock, work dispatched through this dispatcher"
+    },
+    {
+      "source_line": 27,
+      "text": "/// executes with production concurrency."
+    },
+    {
+      "source_line": 37,
+      "text": "/// Tracks how many background and timer runnables are queued or running so"
+    },
+    {
+      "source_line": 38,
+      "text": "/// [`ThreadedDispatcher::run_until_idle`] knows when to stop waiting."
+    },
+    {
+      "source_line": 58,
+      "text": "/// Returns a guard that decrements the in-flight count when dropped, so"
+    },
+    {
+      "source_line": 59,
+      "text": "/// the count stays correct even if the runnable being executed panics."
+    },
+    {
+      "source_line": 64,
+      "text": "/// Notifies waiters while holding the in-flight lock. `run_until_idle`"
+    },
+    {
+      "source_line": 65,
+      "text": "/// re-checks its wake conditions under this lock before waiting, so the"
+    },
+    {
+      "source_line": 66,
+      "text": "/// notification can't slip between its check and its wait and be lost."
+    },
+    {
+      "source_line": 105,
+      "text": "// Reversed so that the entry with the earliest due time (breaking ties"
+    },
+    {
+      "source_line": 106,
+      "text": "// by insertion order) is at the top of the max-heap."
+    },
+    {
+      "source_line": 121,
+      "text": "/// Creates a dispatcher whose main thread is the calling thread."
+    },
+    {
+      "source_line": 122,
+      "text": "///"
+    },
+    {
+      "source_line": 123,
+      "text": "/// Worker and timer threads live for the lifetime of the process; the"
+    },
+    {
+      "source_line": 124,
+      "text": "/// dispatcher is expected to be created once and reused."
+    },
+    {
+      "source_line": 178,
+      "text": "// Count the firing timer as in-flight before releasing"
+    },
+    {
+      "source_line": 179,
+      "text": "// the lock so it can spawn follow-up work that"
+    },
+    {
+      "source_line": 180,
+      "text": "// `run_until_idle` will wait for. Lock order is always"
+    },
+    {
+      "source_line": 181,
+      "text": "// timer state, then in-flight count; `run_until_idle`"
+    },
+    {
+      "source_line": 182,
+      "text": "// never takes them in the opposite order."
+    },
+    {
+      "source_line": 211,
+      "text": "/// Runs queued main thread tasks and waits until no background or timer"
+    },
+    {
+      "source_line": 212,
+      "text": "/// work is queued, running, or already due."
+    },
+    {
+      "source_line": 213,
+      "text": "///"
+    },
+    {
+      "source_line": 214,
+      "text": "/// Timers that haven't reached their due time yet are *not* waited for:"
+    },
+    {
+      "source_line": 215,
+      "text": "/// the dispatcher runs in real time and cannot skip ahead like the"
+    },
+    {
+      "source_line": 216,
+      "text": "/// `TestDispatcher`'s virtual clock, so waiting on a future timer would"
+    },
+    {
+      "source_line": 217,
+      "text": "/// block for its full real duration. Tasks sleeping on such timers are"
+    },
+    {
+      "source_line": 218,
+      "text": "/// considered idle. Must be called on the thread that created this"
+    },
+    {
+      "source_line": 219,
+      "text": "/// dispatcher."
+    },
+    {
+      "source_line": 234,
+      "text": "// Checked before taking the in-flight lock; the timer thread"
+    },
+    {
+      "source_line": 235,
+      "text": "// locks them in the opposite order, so nesting would deadlock."
+    },
+    {
+      "source_line": 237,
+      "text": "// Poll briefly: a firing timer leaves the heap just before it"
+    },
+    {
+      "source_line": 238,
+      "text": "// registers as in-flight."
+    },
+    {
+      "source_line": 247,
+      "text": "// Re-checked under the lock that `dispatch_on_main_thread`"
+    },
+    {
+      "source_line": 248,
+      "text": "// notifies under, so the notification can't be lost."
+    },
+    {
+      "source_line": 253,
+      "text": "// Main-thread sends happen before in-flight decrements, and"
+    },
+    {
+      "source_line": 254,
+      "text": "// decrements happen under this lock, so the check above"
+    },
+    {
+      "source_line": 255,
+      "text": "// observed all completed work."
+    },
+    {
+      "source_line": 258,
+      "text": "// Woken when main-thread work arrives or the in-flight count"
+    },
+    {
+      "source_line": 259,
+      "text": "// reaches zero; both notify under this lock."
+    },
+    {
+      "source_line": 264,
+      "text": "/// Drives main-thread work until `ready` returns a value."
+    },
+    {
+      "source_line": 265,
+      "text": "///"
+    },
+    {
+      "source_line": 266,
+      "text": "/// Unlike [`Self::run_until_idle`], this waits across temporary quiescence."
+    },
+    {
+      "source_line": 267,
+      "text": "/// This is required when completion can arrive from an external worker that"
+    },
+    {
+      "source_line": 268,
+      "text": "/// is not represented in the dispatcher's in-flight count."
+    },
+    {
+      "source_line": 269,
+      "text": "///"
+    },
+    {
+      "source_line": 270,
+      "text": "/// Readiness is checked before every main-thread runnable, so this returns"
+    },
+    {
+      "source_line": 271,
+      "text": "/// as soon as `ready` observes completion rather than after the queue"
+    },
+    {
+      "source_line": 272,
+      "text": "/// drains \u2014 deferred work that re-queues itself (idle sweeps, pollers)"
+    },
+    {
+      "source_line": 273,
+      "text": "/// must not extend a benchmark's measured interval past the completion it"
+    },
+    {
+      "source_line": 274,
+      "text": "/// awaits."
+    },
+    {
+      "source_line": 280,
+      "text": "/// Runs at most one queued main-thread task, returning whether one ran."
+    },
+    {
+      "source_line": 281,
+      "text": "///"
+    },
+    {
+      "source_line": 282,
+      "text": "/// Stepping tasks individually lets callers check completion between polls"
+    },
+    {
+      "source_line": 283,
+      "text": "/// even when work continually re-queues itself."
+    },
+    {
+      "source_line": 303,
+      "text": "/// Runs up to the initial queue length of main-thread tasks."
+    },
+    {
+      "source_line": 304,
+      "text": "///"
+    },
+    {
+      "source_line": 305,
+      "text": "/// Returns whether any ran. This snapshots the count, not task identities:"
+    },
+    {
+      "source_line": 306,
+      "text": "/// newly dispatched higher-priority tasks can overtake the original tasks."
+    },
+    {
+      "source_line": 311,
+      "text": "/// Runs a count-bounded ready turn, checking `should_continue` before every poll."
+    },
+    {
+      "source_line": 312,
+      "text": "/// Calls `after_poll` after each runnable returns, outside the queue lock."
+    },
+    {
+      "source_line": 349,
+      "text": "// A completion poll must not pull an unrelated animation frame"
+    },
+    {
+      "source_line": 350,
+      "text": "// into the measured operation."
+    },
+    {
+      "source_line": 367,
+      "text": "/// Cancels all pending timers so timers armed by one workload can't fire"
+    },
+    {
+      "source_line": 368,
+      "text": "/// during a later workload sharing this process-lifetime dispatcher."
+    },
+    {
+      "source_line": 369,
+      "text": "///"
+    },
+    {
+      "source_line": 370,
+      "text": "/// Dropping a timer runnable drops its completion sender, waking the task"
+    },
+    {
+      "source_line": 371,
+      "text": "/// awaiting the timer. Call [`Self::run_until_idle`] after this method to"
+    },
+    {
+      "source_line": 372,
+      "text": "/// drain any work that cancellation unblocks."
+    },
+    {
+      "source_line": 385,
+      "text": "/// Describes the dispatcher's idle-tracking state, for diagnosing"
+    },
+    {
+      "source_line": 386,
+      "text": "/// workloads that fail to reach quiescence."
+    },
+    {
+      "source_line": 397,
+      "text": "/// Whether no main-thread work is queued, no background or timer"
+    },
+    {
+      "source_line": 398,
+      "text": "/// runnables are queued or running, and no armed timer is due. Timers"
+    },
+    {
+      "source_line": 399,
+      "text": "/// that aren't due yet are ignored, as in [`Self::run_until_idle`]."
+    },
+    {
+      "source_line": 420,
+      "text": "// Lock only around the pop so runnables can re-entrantly dispatch"
+    },
+    {
+      "source_line": 421,
+      "text": "// more main-thread work through the sender while they run."
+    },
+    {
+      "source_line": 452,
+      "text": "// The main receiver lives as long as this dispatcher, so a failed"
+    },
+    {
+      "source_line": 453,
+      "text": "// send means we're mid-teardown. The runnable may wrap a !Send"
+    },
+    {
+      "source_line": 454,
+      "text": "// future, so forget it rather than dropping it on this thread"
+    },
+    {
+      "source_line": 455,
+      "text": "// (mirrors LinuxDispatcher)."
+    },
+    {
+      "source_line": 459,
+      "text": "// Wake `run_until_idle` if it's waiting for main-thread work."
+    },
+    {
+      "source_line": 476,
+      "text": "// This dispatcher does not need realtime scheduling priority; a plain"
+    },
+    {
+      "source_line": 477,
+      "text": "// thread keeps it portable."
+    }
+  ],
+  "adapters": "docs/threadeddispatcher_adapters.md"
+}

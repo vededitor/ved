@@ -1,0 +1,5 @@
+# gitcommitmodal integration and ownership
+
+`Backend` is the explicit integration contract for existing GitPanel and Workspace functions. It supplies repository operations, loading commit metadata, native dock/focus work and font changes. All modal decisions, force-amend checks, cancellation, focus-out handling, menu state, tooltip commands, title-limit warnings, signoff/hook actions and AI enablement are translated locally. The panel identity has real shared Arc ownership; dock restoration retains only a Weak handle and stops when the dock has closed. `Node` carries owned render data and typed commands for the host GPUI adapter. The host shares the commit-message buffer/selections with the panel and provides refreshed `PanelSnapshot` values. Errors from dock restoration are retained for the host logger.
+
+The exact pinned Rust function and comment mapping is in `gitcommitmodal_translation.json`. Behavior and imported ownership fixtures live beside the production implementation. Validation receipts are recorded separately after execution.

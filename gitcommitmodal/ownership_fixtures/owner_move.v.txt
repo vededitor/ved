@@ -1,0 +1,9 @@
+import gitcommitmodal
+import sync.arc
+fn consume(modal gitcommitmodal.CommitModal) { assert modal.focus_handle() == 9 }
+fn main() {
+ dock := arc.new(gitcommitmodal.DockIdentity{id:1})
+ modal := gitcommitmodal.CommitModal{git_panel:arc.new(gitcommitmodal.PanelIdentity{id:2}) restore_dock:gitcommitmodal.RestoreDock{dock:dock.downgrade()} properties:gitcommitmodal.new_properties(50,none) commit_editor_focus:9}
+ consume(modal)
+ println(modal.focus_handle()) // expected: use of moved value
+}

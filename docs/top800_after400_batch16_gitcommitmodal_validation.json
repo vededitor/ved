@@ -1,0 +1,126 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 62aae15",
+    "launcher_version": "V 0.5.3 62aae15",
+    "revision": "62aae152803a97022b02aac7528ad01ff333ccbe",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "62aae15",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365",
+    "ownership_executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch16.py": "85fd6069fcc32ae28a23857824af7a5b1a602ca613d3d4bcc1f17589d9e6a976",
+    "scripts/audit_top800_after400_batch16.py": "c8dec8db9c8206d66c6ce53d92107d152707c540d80150dc9d793208480865ef",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/gitcommitmodal_translation.json": "dc9488de4f13dfc228072674002892a66cc7bdd9edc64c56538c266973c7ebf6"
+  },
+  "source_audit": {
+    "rank": 508,
+    "module": "gitcommitmodal",
+    "source_path": "crates/git_ui/src/commit_modal.rs",
+    "source_blob": "3e59c5ff6eb9dca295751a1db5b7a6812f5dc27c",
+    "production_functions": 20,
+    "production_comment_tokens": 5,
+    "passed": true
+  },
+  "module": {
+    "rank": 508,
+    "module": "gitcommitmodal",
+    "source_path": "crates/git_ui/src/commit_modal.rs",
+    "source_blob": "3e59c5ff6eb9dca295751a1db5b7a6812f5dc27c",
+    "production_functions": 20,
+    "production_comment_tokens": 5,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "gitcommitmodal/modal_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "gitcommitmodal/ownership_fixtures/owner_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch16/agentregistryui_gitcommitmodal_gitconflictview/gitcommitmodal_owner_move.v:8:10: error: use of moved value: `modal`; move occurs because `modal` has type `gitcommitmodal.CommitModal`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "gitcommitmodal/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "gitcommitmodal/modal.v": "4568a2b547324f2e115839a6dc6a394b53219abb0af89584a7fa3fcb87ff3e96",
+    "gitcommitmodal/modal_test.v": "0c818bc45ffd02d7b346f04b7e1369e261256178188e79bc410eaf42e8811d77",
+    "gitcommitmodal/ownership_fixtures/owner_move.v.txt": "4de88abe7cf857d0b7c166d161e4039b6868bd93ab90a9d2660262a3b370c59d",
+    "gitcommitmodal/ownership_fixtures/ownership_positive.v.txt": "4155a0ef32def6dc19635c273ab9ce576e67d7ff011cb6c494119b641c01368d"
+  }
+}

@@ -1,0 +1,11 @@
+module main
+import languagemodelapi
+fn main(){
+ model:=languagemodelapi.new_model('m','M','p','P','t',100)
+ assert model.id()=='m'
+ assert model.provider_id()=='p'
+ assert model.max_input_tokens()==100
+ usage:=languagemodelapi.new_usage()
+ another:=usage.clone()
+ assert usage.read()==another.read()
+}

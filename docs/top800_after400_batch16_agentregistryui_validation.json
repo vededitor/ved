@@ -1,0 +1,126 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 62aae15",
+    "launcher_version": "V 0.5.3 62aae15",
+    "revision": "62aae152803a97022b02aac7528ad01ff333ccbe",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "62aae15",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365",
+    "ownership_executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch16.py": "85fd6069fcc32ae28a23857824af7a5b1a602ca613d3d4bcc1f17589d9e6a976",
+    "scripts/audit_top800_after400_batch16.py": "c8dec8db9c8206d66c6ce53d92107d152707c540d80150dc9d793208480865ef",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/agentregistryui_translation.json": "2cea1a11a27f07481fd0b8b6025117e6d2ad503f11980cfa39dad290ede7ca0e"
+  },
+  "source_audit": {
+    "rank": 499,
+    "module": "agentregistryui",
+    "source_path": "crates/agent_ui/src/agent_registry_ui.rs",
+    "source_blob": "ca8913886345c50d9e1c2584f7c0233db2861402",
+    "production_functions": 24,
+    "production_comment_tokens": 0,
+    "passed": true
+  },
+  "module": {
+    "rank": 499,
+    "module": "agentregistryui",
+    "source_path": "crates/agent_ui/src/agent_registry_ui.rs",
+    "source_blob": "ca8913886345c50d9e1c2584f7c0233db2861402",
+    "production_functions": 24,
+    "production_comment_tokens": 0,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "agentregistryui/registry_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "agentregistryui/ownership_fixtures/owner_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch16/agentregistryui_gitcommitmodal_gitconflictview/agentregistryui_owner_move.v:6:10: error: use of moved value: `agents`; move occurs because `agents` has type `[]agentregistryui.RegistryAgent`, which does not implement `Copy`; value moved into function `agentregistryui.new_page`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "agentregistryui/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "agentregistryui/ownership_fixtures/owner_move.v.txt": "13d04cc0056bbdfdd24b1f7a641de4f879d06d0add2131213cecb7e461b030ed",
+    "agentregistryui/ownership_fixtures/ownership_positive.v.txt": "14fa7de40d5750773c310d263d997384d9942569ab7afa15bd69ae9051802f7d",
+    "agentregistryui/registry.v": "92328b18bb4f3fd9e766b68080df404b24e26ef299ac60fe7c77ffc732404df3",
+    "agentregistryui/registry_test.v": "bd631b97054c9ef0993c7360678f9e4e3c26cd151582a9231d3c68e8f6244be4"
+  }
+}

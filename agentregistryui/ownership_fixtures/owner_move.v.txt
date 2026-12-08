@@ -1,0 +1,7 @@
+import agentregistryui
+fn main() {
+ agents := [agentregistryui.RegistryAgent{id: 'one'.to_owned() name: 'Agent'.to_owned()}]
+ page := agentregistryui.new_page(agents, map[string]agentregistryui.RegistryInstallStatus{}, []agentregistryui.Subscription{})
+ assert page.registry_agents.len == 1
+ println(agents.len) // expected: use of moved value
+}

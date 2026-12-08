@@ -1,0 +1,219 @@
+{
+  "module": "gitcommitmodal",
+  "rank": 508,
+  "source_path": "crates/git_ui/src/commit_modal.rs",
+  "source_blob": "3e59c5ff6eb9dca295751a1db5b7a6812f5dc27c",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      702
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl ModalContainerProperties",
+      "source_line": 36,
+      "file": "gitcommitmodal/modal.v",
+      "symbols": [
+        "new_properties"
+      ]
+    },
+    {
+      "rust": "editor_border_radius",
+      "rust_owner": "impl ModalContainerProperties",
+      "source_line": 59,
+      "file": "gitcommitmodal/modal.v",
+      "symbols": [
+        "editor_border_radius"
+      ]
+    },
+    {
+      "rust": "focus_handle",
+      "rust_owner": "impl Focusable for CommitModal",
+      "source_line": 74,
+      "file": "gitcommitmodal/modal.v",
+      "symbols": [
+        "focus_handle"
+      ]
+    },
+    {
+      "rust": "on_before_dismiss",
+      "rust_owner": "impl ModalView for CommitModal",
+      "source_line": 81,
+      "file": "gitcommitmodal/modal.v",
+      "symbols": [
+        "on_before_dismiss"
+      ]
+    },
+    {
+      "rust": "register",
+      "rust_owner": "impl CommitModal",
+      "source_line": 114,
+      "file": "gitcommitmodal/modal.v",
+      "symbols": [
+        "register"
+      ]
+    },
+    {
+      "rust": "toggle",
+      "rust_owner": "impl CommitModal",
+      "source_line": 123,
+      "file": "gitcommitmodal/modal.v",
+      "symbols": [
+        "toggle"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl CommitModal",
+      "source_line": 175,
+      "file": "gitcommitmodal/modal.v",
+      "symbols": [
+        "new_modal"
+      ]
+    },
+    {
+      "rust": "commit_editor_element",
+      "rust_owner": "impl CommitModal",
+      "source_line": 232,
+      "file": "gitcommitmodal/modal.v",
+      "symbols": [
+        "commit_editor_element"
+      ]
+    },
+    {
+      "rust": "render_commit_editor",
+      "rust_owner": "impl CommitModal",
+      "source_line": 238,
+      "file": "gitcommitmodal/modal.v",
+      "symbols": [
+        "render_commit_editor"
+      ]
+    },
+    {
+      "rust": "render_git_commit_menu",
+      "rust_owner": "impl CommitModal",
+      "source_line": 266,
+      "file": "gitcommitmodal/modal.v",
+      "symbols": [
+        "render_git_commit_menu"
+      ]
+    },
+    {
+      "rust": "render_footer",
+      "rust_owner": "impl CommitModal",
+      "source_line": 350,
+      "file": "gitcommitmodal/modal.v",
+      "symbols": [
+        "render_footer"
+      ]
+    },
+    {
+      "rust": "dismiss",
+      "rust_owner": "impl CommitModal",
+      "source_line": 506,
+      "file": "gitcommitmodal/modal.v",
+      "symbols": [
+        "dismiss"
+      ]
+    },
+    {
+      "rust": "on_commit",
+      "rust_owner": "impl CommitModal",
+      "source_line": 515,
+      "file": "gitcommitmodal/modal.v",
+      "symbols": [
+        "on_commit"
+      ]
+    },
+    {
+      "rust": "on_toggle_skip_hooks",
+      "rust_owner": "impl CommitModal",
+      "source_line": 530,
+      "file": "gitcommitmodal/modal.v",
+      "symbols": [
+        "on_toggle_skip_hooks"
+      ]
+    },
+    {
+      "rust": "on_amend",
+      "rust_owner": "impl CommitModal",
+      "source_line": 541,
+      "file": "gitcommitmodal/modal.v",
+      "symbols": [
+        "on_amend"
+      ]
+    },
+    {
+      "rust": "toggle_branch_selector",
+      "rust_owner": "impl CommitModal",
+      "source_line": 550,
+      "file": "gitcommitmodal/modal.v",
+      "symbols": [
+        "toggle_branch_selector"
+      ]
+    },
+    {
+      "rust": "increase_font_size",
+      "rust_owner": "impl CommitModal",
+      "source_line": 558,
+      "file": "gitcommitmodal/modal.v",
+      "symbols": [
+        "increase_font_size"
+      ]
+    },
+    {
+      "rust": "decrease_font_size",
+      "rust_owner": "impl CommitModal",
+      "source_line": 569,
+      "file": "gitcommitmodal/modal.v",
+      "symbols": [
+        "decrease_font_size"
+      ]
+    },
+    {
+      "rust": "reset_font_size",
+      "rust_owner": "impl CommitModal",
+      "source_line": 580,
+      "file": "gitcommitmodal/modal.v",
+      "symbols": [
+        "reset_font_size"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for CommitModal",
+      "source_line": 593,
+      "file": "gitcommitmodal/modal.v",
+      "symbols": [
+        "render"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 23,
+      "text": "// nate: It is a pain to get editors to size correctly and not overflow."
+    },
+    {
+      "source_line": 24,
+      "text": "//"
+    },
+    {
+      "source_line": 25,
+      "text": "// this can get replaced with a simple flex layout with more time/a more thoughtful approach."
+    },
+    {
+      "source_line": 39,
+      "text": "// Calculate width based on character width"
+    },
+    {
+      "source_line": 246,
+      "text": "// magic number for editor not to overflow the container??"
+    }
+  ],
+  "ownership": "Owning strings and collections move into UI/controller state; read paths borrow. Explicit Arc/Weak handles and subscription Drop hooks preserve shared and observer lifetimes when present.",
+  "integration": "Missing GPUI, repository, filesystem, settings, authentication and native services are typed host adapters. Current-source state transitions, rendering decisions and callback logic are translated in the module."
+}

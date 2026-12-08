@@ -1,0 +1,6 @@
+import agentregistryui
+fn main() {
+ page := agentregistryui.new_page([agentregistryui.RegistryAgent{id:'one' name:'Agent'}], map[string]agentregistryui.RegistryInstallStatus{}, []agentregistryui.Subscription{})
+ assert page.render('https://zed.dev',0,1).children.len == 2
+ assert page.registry_agents.len == 1
+}

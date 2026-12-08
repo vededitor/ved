@@ -1,0 +1,5 @@
+# agentregistryui integration and ownership
+
+The page owns a registry snapshot and status-only settings projection. It preserves case-insensitive name/ID ordering, original untrimmed nonempty searches, installed/custom distinctions, stale removal guards, virtual-list missing rows, loading/error/empty states, repository/website/license links, and observer lifetimes. `Subscription` calls the provided unsubscribe hook at drop. The host supplies registry snapshots and editor/settings observer events, persists the installation/removal actions, and renders the owned `Node` tree. A registry installation creates the same empty environment/configuration maps and absent default mode as the Rust settings mutation. The status map is not a replacement serialization of user custom configuration.
+
+The exact pinned Rust function and comment mapping is in `agentregistryui_translation.json`. Behavior and imported ownership fixtures live beside the production implementation. Validation receipts are recorded separately after execution.

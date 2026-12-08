@@ -1,0 +1,126 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 62aae15",
+    "launcher_version": "V 0.5.3 62aae15",
+    "revision": "62aae152803a97022b02aac7528ad01ff333ccbe",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "62aae15",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365",
+    "ownership_executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch16.py": "85fd6069fcc32ae28a23857824af7a5b1a602ca613d3d4bcc1f17589d9e6a976",
+    "scripts/audit_top800_after400_batch16.py": "c8dec8db9c8206d66c6ce53d92107d152707c540d80150dc9d793208480865ef",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/gitconflictview_translation.json": "aebd7a3d66deb3e0c22cc858221d0ce5b27497d9f52ce74b75d71211fabe2763"
+  },
+  "source_audit": {
+    "rank": 524,
+    "module": "gitconflictview",
+    "source_path": "crates/git_ui/src/conflict_view.rs",
+    "source_blob": "cfa823174d2e1ad993b8061fd36d3239250769c8",
+    "production_functions": 18,
+    "production_comment_tokens": 3,
+    "passed": true
+  },
+  "module": {
+    "rank": 524,
+    "module": "gitconflictview",
+    "source_path": "crates/git_ui/src/conflict_view.rs",
+    "source_blob": "cfa823174d2e1ad993b8061fd36d3239250769c8",
+    "production_functions": 18,
+    "production_comment_tokens": 3,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "gitconflictview/conflicts_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "gitconflictview/ownership_fixtures/owner_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch16/agentregistryui_gitcommitmodal_gitconflictview/gitconflictview_owner_move.v:6:10: error: use of moved value: `region.ours_branch_name`; move occurs because `region.ours_branch_name` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "gitconflictview/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "gitconflictview/conflicts.v": "9562433c56cb8df97b748079691eff63c3e23db8cac221d9a1ac46df8e6d9fd1",
+    "gitconflictview/conflicts_test.v": "c6982877894ca363121a628ba17dedf96ef9ace55b736dd9e4bfcf4a7f915a06",
+    "gitconflictview/ownership_fixtures/owner_move.v.txt": "8dd8d72e51aa2c7c658a3b2c4f5565b7d31282816659b4570f5e44d2079dac93",
+    "gitconflictview/ownership_fixtures/ownership_positive.v.txt": "c9613a95e84fafd8b37061de09025ef868308ccc32b9acaabacebf85f9ce80d4"
+  }
+}

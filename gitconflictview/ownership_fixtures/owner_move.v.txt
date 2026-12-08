@@ -1,0 +1,7 @@
+import gitconflictview
+fn consume(region gitconflictview.ConflictRegion) { assert region.ours_branch_name == 'HEAD' }
+fn main() {
+ region := gitconflictview.ConflictRegion{ours_branch_name:'HEAD'.to_owned()}
+ consume(region)
+ println(region.ours_branch_name) // expected: use of moved value
+}

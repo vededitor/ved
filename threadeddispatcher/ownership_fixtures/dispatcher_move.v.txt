@@ -1,0 +1,8 @@
+module main
+import threadeddispatcher
+fn consume(value threadeddispatcher.ThreadedDispatcher) { assert value.is_main_thread() }
+fn main() {
+	dispatcher := threadeddispatcher.new()
+	consume(dispatcher)
+	println(dispatcher.is_main_thread()) // expected: use of moved value
+}

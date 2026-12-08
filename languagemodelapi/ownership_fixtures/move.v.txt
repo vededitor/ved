@@ -1,0 +1,8 @@
+module main
+import languagemodelapi
+fn consume(value languagemodelapi.LanguageModel){println(value.id())}
+fn main(){
+ model:=languagemodelapi.new_model('m','M','p','P','t',100)
+ consume(model)
+ println(model.id()) // expected: use of moved value
+}

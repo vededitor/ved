@@ -1,0 +1,8 @@
+module main
+import threadeddispatcher
+fn main() {
+	dispatcher := threadeddispatcher.new()
+	assert dispatcher.is_main_thread()
+	assert dispatcher.is_idle()
+	dispatcher.run_until_idle()
+}

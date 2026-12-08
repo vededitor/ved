@@ -1,0 +1,11 @@
+import gitconflictview
+fn main() {
+ region := gitconflictview.ConflictRegion{ours_branch_name:'HEAD'.to_owned() theirs_branch_name:'origin'.to_owned()}
+ assert gitconflictview.render_conflict_buttons(&region,true).len == 4
+ assert gitconflictview.render_conflict_buttons(&region,false).len == 3
+ clone := region.clone()
+ assert clone.ours_branch_name == region.ours_branch_name
+ addon := gitconflictview.ConflictAddon{}
+ borrowed := addon.to_any()
+ assert borrowed.buffers.len == 0
+}

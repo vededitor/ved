@@ -1,0 +1,130 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 62aae15",
+    "launcher_version": "V 0.5.3 62aae15",
+    "revision": "62aae152803a97022b02aac7528ad01ff333ccbe",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "62aae15",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365",
+    "ownership_executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch16.py": "85fd6069fcc32ae28a23857824af7a5b1a602ca613d3d4bcc1f17589d9e6a976",
+    "scripts/audit_top800_after400_batch16.py": "c8dec8db9c8206d66c6ce53d92107d152707c540d80150dc9d793208480865ef",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/languagemodelapi_translation.json": "8ff884144a3b83d61dd5c89f548e824f1bb49749a3b25eb7235566faa60de12e"
+  },
+  "source_audit": {
+    "rank": 502,
+    "module": "languagemodelapi",
+    "source_path": "crates/language_model/src/language_model.rs",
+    "source_blob": "1777106d9ba89d7d04ce41bc02e4bb84b9a8b745",
+    "production_functions": 69,
+    "production_comment_tokens": 95,
+    "passed": true
+  },
+  "module": {
+    "rank": 502,
+    "module": "languagemodelapi",
+    "source_path": "crates/language_model/src/language_model.rs",
+    "source_blob": "1777106d9ba89d7d04ce41bc02e4bb84b9a8b745",
+    "production_functions": 69,
+    "production_comment_tokens": 95,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "languagemodelapi/behavior_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "languagemodelapi/ownership_fixtures/move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch16/languagemodelapi/languagemodelapi_move.v:7:10: error: use of moved value: `model`; move occurs because `model` has type `languagemodelapi.LanguageModel`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "languagemodelapi/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "languagemodelapi/behavior_test.v": "7a26e837e4f3d003c76d31d8dfe7474470b59869e1eccbcb8dcf954fd1f9e6b5",
+    "languagemodelapi/fixture.h": "bb8ff1348e84c411e8498918d437fcbafa53be05b1d644141066ceae4244b23d",
+    "languagemodelapi/model.v": "e7563ad9263a8afa58406068b20bccd58ce34ec2f5f5eacca39487f0a6244ea1",
+    "languagemodelapi/ownership_fixtures/move.v.txt": "8b1af9bcc1bab82afbdc1d4f3979fc63b229c226331dc0f3fdaf6cc0a8f5c6cb",
+    "languagemodelapi/ownership_fixtures/positive.v.txt": "451fc0e5fd5a7ee9a012c895c2613cc352ec80dca0b0e5947384385ddc0cffa8",
+    "languagemodelapi/provider.v": "080de28b65c15595bafc4a1ac4140149c43c16c2e1147d56fc7f6340a3162186",
+    "languagemodelapi/source_comments.v": "f1c94721ec9b3d1e59a48309f3164f8c6317fb507a70b03bc4c3b36b783e87d7",
+    "languagemodelapi/stream.v": "2ad60d136f44c803a1883256a79725ab35366875ba81b248cfcd15f1552b8ec3"
+  }
+}

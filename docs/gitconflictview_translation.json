@@ -1,0 +1,193 @@
+{
+  "module": "gitconflictview",
+  "rank": 524,
+  "source_path": "crates/git_ui/src/conflict_view.rs",
+  "source_blob": "cfa823174d2e1ad993b8061fd36d3239250769c8",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      708
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "to_any",
+      "rust_owner": "impl editor::Addon for ConflictAddon",
+      "source_line": 37,
+      "file": "gitconflictview/conflicts.v",
+      "symbols": [
+        "to_any"
+      ]
+    },
+    {
+      "rust": "to_any_mut",
+      "rust_owner": "impl editor::Addon for ConflictAddon",
+      "source_line": 41,
+      "file": "gitconflictview/conflicts.v",
+      "symbols": [
+        "to_any_mut"
+      ]
+    },
+    {
+      "rust": "register_editor",
+      "rust_owner": "free",
+      "source_line": 46,
+      "file": "gitconflictview/conflicts.v",
+      "symbols": [
+        "register_editor"
+      ]
+    },
+    {
+      "rust": "open_conflict_set_for_buffer",
+      "rust_owner": "free",
+      "source_line": 67,
+      "file": "gitconflictview/conflicts.v",
+      "symbols": [
+        "open_conflict_set_for_buffer"
+      ]
+    },
+    {
+      "rust": "buffer_ranges_updated",
+      "rust_owner": "free",
+      "source_line": 108,
+      "file": "gitconflictview/conflicts.v",
+      "symbols": [
+        "buffer_ranges_updated"
+      ]
+    },
+    {
+      "rust": "buffers_removed",
+      "rust_owner": "free",
+      "source_line": 145,
+      "file": "gitconflictview/conflicts.v",
+      "symbols": [
+        "buffers_removed"
+      ]
+    },
+    {
+      "rust": "conflicts_updated",
+      "rust_owner": "free",
+      "source_line": 166,
+      "file": "gitconflictview/conflicts.v",
+      "symbols": [
+        "conflicts_updated"
+      ]
+    },
+    {
+      "rust": "update_conflict_highlighting",
+      "rust_owner": "free",
+      "source_line": 293,
+      "file": "gitconflictview/conflicts.v",
+      "symbols": [
+        "update_conflict_highlighting"
+      ]
+    },
+    {
+      "rust": "render_conflict_buttons",
+      "rust_owner": "free",
+      "source_line": 335,
+      "file": "gitconflictview/conflicts.v",
+      "symbols": [
+        "render_conflict_buttons"
+      ]
+    },
+    {
+      "rust": "collect_conflicted_file_paths",
+      "rust_owner": "free",
+      "source_line": 457,
+      "file": "gitconflictview/conflicts.v",
+      "symbols": [
+        "collect_conflicted_file_paths"
+      ]
+    },
+    {
+      "rust": "resolve_conflict",
+      "rust_owner": "free",
+      "source_line": 485,
+      "file": "gitconflictview/conflicts.v",
+      "symbols": [
+        "resolve_conflict"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl MergeConflictIndicator",
+      "source_line": 540,
+      "file": "gitconflictview/conflicts.v",
+      "symbols": [
+        "new_indicator"
+      ]
+    },
+    {
+      "rust": "on_git_store_event",
+      "rust_owner": "impl MergeConflictIndicator",
+      "source_line": 558,
+      "file": "gitconflictview/conflicts.v",
+      "symbols": [
+        "on_git_store_event"
+      ]
+    },
+    {
+      "rust": "resolve_with_agent",
+      "rust_owner": "impl MergeConflictIndicator",
+      "source_line": 599,
+      "file": "gitconflictview/conflicts.v",
+      "symbols": [
+        "resolve_with_agent"
+      ]
+    },
+    {
+      "rust": "dismiss",
+      "rust_owner": "impl MergeConflictIndicator",
+      "source_line": 610,
+      "file": "gitconflictview/conflicts.v",
+      "symbols": [
+        "dismiss"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for MergeConflictIndicator",
+      "source_line": 617,
+      "file": "gitconflictview/conflicts.v",
+      "symbols": [
+        "MergeConflictIndicator.render"
+      ]
+    },
+    {
+      "rust": "set_active_pane_item",
+      "rust_owner": "impl StatusItemView for MergeConflictIndicator",
+      "source_line": 692,
+      "file": "gitconflictview/conflicts.v",
+      "symbols": [
+        "set_active_pane_item"
+      ]
+    },
+    {
+      "rust": "hide_setting",
+      "rust_owner": "impl StatusItemView for MergeConflictIndicator",
+      "source_line": 700,
+      "file": "gitconflictview/conflicts.v",
+      "symbols": [
+        "hide_setting"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 203,
+      "text": "// Remove obsolete highlights and blocks"
+    },
+    {
+      "source_line": 237,
+      "text": "// Add new highlights and blocks"
+    },
+    {
+      "source_line": 317,
+      "text": "// Prevent diff hunk highlighting within the entire conflict region."
+    }
+  ],
+  "ownership": "Owning strings and collections move into UI/controller state; read paths borrow. Explicit Arc/Weak handles and subscription Drop hooks preserve shared and observer lifetimes when present.",
+  "integration": "Missing GPUI, repository, filesystem, settings, authentication and native services are typed host adapters. Current-source state transitions, rendering decisions and callback logic are translated in the module."
+}
