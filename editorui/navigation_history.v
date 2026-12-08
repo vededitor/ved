@@ -61,7 +61,10 @@ fn (mut editor Editor) record_navigation(origin NavigationLocation) {
 	if origin.tab_id == tab.navigation_id && tab.document.offset_for_anchor(&origin.caret) == tab.document.cursor
 		&& tab.document.offset_for_anchor(&origin.anchor) == tab.document.anchor
 		&& editor.matches_navigation_wrap_side(origin.caret_at_wrap_end) {
-		return
+		top := editor.document().offset_for_anchor(&origin.viewport_top)
+		// Resolve any pending scroll to the caret before comparing the views.
+		if editor.follow_cursor { editor.ensure_visible() or {} }
+		if editor.matches_navigation_viewport(top, origin.scroll_x_em) { return }
 	}
 	push_navigation(mut editor.navigation_back, origin)
 	editor.navigation_forward.clear()

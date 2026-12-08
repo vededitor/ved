@@ -428,8 +428,8 @@ results. Both ends of a selection and the top visible row follow edits in open
 tabs. The caret returns to its original side of a soft wrap when that boundary
 still exists. For a closed file, the editor reads its current contents and
 clamps the remembered coordinates to the available text. It skips unavailable
-files and closed untitled tabs. A new jump after going back clears the forward
-history.
+files and closed untitled tabs. History records jumps that change only the
+view. A new jump after going back clears the forward history.
 
 Use **Save Location** to record the caret, selection, and view before moving
 through a file. **Go Back** returns to that state, including after scrolling
@@ -1038,6 +1038,12 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+Navigation history records jumps that change only the view and preserves
+Forward when the caret, selection, and view are unchanged. Editor integration,
+live AppKit and Linux arm64 X11, ownership checks, and ASan/UBSan passed with
+upstream **V 0.5.3 d0ddfe2** at source revision
+`d0ddfe27e8a483fb0b87ed775e3a8965de4263bf`.
 
 Navigation history restores the viewport across edits and reopened files.
 Editor integration, live AppKit and Linux arm64 X11, ownership checks, and

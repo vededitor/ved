@@ -833,6 +833,7 @@ fn check_navigation_history(root &string) ! {
 	assert editor.document().is_dirty()
 	println('editor integration: navigation history follows edited text and tab moves, branches on new jumps, and revisits a closed file')
 	check_navigation_restores_viewport()!
+	check_navigation_records_view_only_jumps()!
 	check_navigation_viewport_follows_edits()!
 }
 
@@ -842,13 +843,17 @@ fn navigation_view_checksum(mut editor editorui.Editor, width int, height int) !
 	return editor.window.pixel_checksum()
 }
 
-fn check_navigation_restores_viewport() ! {
-	width := 480
-	height := 320
+fn navigation_view_editor(width int, height int) !editorui.Editor {
 	mut lines := []string{cap: 60}
 	long_text := '0123456789abcdef'.repeat(20)
 	for row in 1 .. 61 { lines << 'row ${row} ${long_text}' }
-	mut editor := editorui.new_editor(editorapp.new_document(lines.join('\n'))!, platform.headless(width, height)!, width, height)!
+	return editorui.new_editor(editorapp.new_document(lines.join('\n'))!, platform.headless(width, height)!, width, height)
+}
+
+fn check_navigation_restores_viewport() ! {
+	width := 480
+	height := 320
+	mut editor := navigation_view_editor(width, height)!
 	editor.go_to_location(editorapp.FileLocation{ line: 25, column: 1 })
 	editor.frame()!
 	cursor := editor.document().cursor
@@ -867,6 +872,42 @@ fn check_navigation_restores_viewport() ! {
 	send(mut editor, `]`, navigation, '')
 	assert editor.document().cursor == cursor && navigation_view_checksum(mut editor, width, height)! == after
 	println('editor integration: navigation restores horizontal and vertical scrolling with an unchanged caret')
+}
+
+fn check_navigation_records_view_only_jumps() ! {
+	width := 480
+	height := 320
+	mut editor := navigation_view_editor(width, height)!
+	editor.go_to_location(editorapp.FileLocation{ line: 25, column: 1 })
+	centered := navigation_view_checksum(mut editor, width, height)!
+	cursor := editor.document().cursor
+	navigation := platform.mod_control | platform.mod_alt
+	for scroll in [platform.Event{ kind: .scroll, x: 200, y: 160, wheel_y: 2 },
+		platform.Event{ kind: .scroll, x: 200, y: 160, wheel_x: 2 }] {
+		editor.handle_event(&scroll)!
+		before := navigation_view_checksum(mut editor, width, height)!
+		assert before != centered && editor.document().cursor == cursor
+		send(mut editor, `l`, platform.mod_control, '')
+		send(mut editor, 0, 0, '25:1')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.document().cursor == cursor && navigation_view_checksum(mut editor, width, height)! == centered
+		send(mut editor, `[`, navigation, '')
+		assert editor.document().cursor == cursor && navigation_view_checksum(mut editor, width, height)! == before
+		send(mut editor, `]`, navigation, '')
+		assert editor.document().cursor == cursor && navigation_view_checksum(mut editor, width, height)! == centered
+	}
+
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '30')
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, `[`, navigation, '')
+	assert editor.document().cursor == cursor
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '25:1')
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, `]`, navigation, '')
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 29, column: 0 }
+	println('editor integration: viewport-only jumps are recorded and confirming an unchanged view preserves Forward')
 }
 
 fn check_navigation_viewport_follows_edits() ! {
