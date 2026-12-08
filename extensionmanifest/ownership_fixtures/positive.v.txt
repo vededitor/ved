@@ -1,0 +1,11 @@
+module main
+import extensionmanifest as em
+fn main() {
+	source := 'id="x"\nname="X"\nversion="1"\nschema_version=1\n[language_servers.py]\nlanguages=["Python"]'
+	manifest := em.parse_manifest(&source)!
+	remote := manifest.remote_load() or { panic('missing remote capability') }
+	assert remote.language_dependencies() == ['Python']
+	assert manifest.name == 'X'
+	version := manifest.version.clone()
+	assert version.text() == manifest.version.text()
+}

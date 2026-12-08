@@ -1,0 +1,309 @@
+{
+  "module": "extensionmanifest",
+  "rank": 489,
+  "source_path": "crates/extension/src/extension_manifest.rs",
+  "source_blob": "d3bf270f9b5d6493533a21e72780fc6bf357b98d",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      527
+    ],
+    [
+      709,
+      714
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "fmt",
+      "rust_owner": "impl fmt::Display for SchemaVersion",
+      "source_line": 48,
+      "file": "extensionmanifest/manifest.v",
+      "symbols": [
+        "SchemaVersion.str"
+      ]
+    },
+    {
+      "rust": "is_v0",
+      "rust_owner": "impl SchemaVersion",
+      "source_line": 58,
+      "file": "extensionmanifest/manifest.v",
+      "symbols": [
+        "SchemaVersion.is_v0"
+      ]
+    },
+    {
+      "rust": "paths",
+      "rust_owner": "impl ExtensionSnippets",
+      "source_line": 73,
+      "file": "extensionmanifest/manifest.v",
+      "symbols": [
+        "ExtensionSnippets.paths"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<&str> for ExtensionSnippets",
+      "source_line": 82,
+      "file": "extensionmanifest/manifest.v",
+      "symbols": [
+        "snippets_from_str"
+      ]
+    },
+    {
+      "rust": "provides",
+      "rust_owner": "impl ExtensionManifest",
+      "source_line": 130,
+      "file": "extensionmanifest/manifest.v",
+      "symbols": [
+        "ExtensionManifest.provides"
+      ]
+    },
+    {
+      "rust": "allow_exec",
+      "rust_owner": "impl ExtensionManifest",
+      "source_line": 168,
+      "file": "extensionmanifest/manifest.v",
+      "symbols": [
+        "ExtensionManifest.allow_exec"
+      ]
+    },
+    {
+      "rust": "allow_remote_load",
+      "rust_owner": "impl ExtensionManifest",
+      "source_line": 189,
+      "file": "extensionmanifest/manifest.v",
+      "symbols": [
+        "ExtensionManifest.allow_remote_load"
+      ]
+    },
+    {
+      "rust": "remote_load",
+      "rust_owner": "impl ExtensionManifest",
+      "source_line": 193,
+      "file": "extensionmanifest/manifest.v",
+      "symbols": [
+        "ExtensionManifest.remote_load"
+      ]
+    },
+    {
+      "rust": "language_dependencies",
+      "rust_owner": "impl RemoteLoad<'_>",
+      "source_line": 206,
+      "file": "extensionmanifest/manifest.v",
+      "symbols": [
+        "RemoteLoad.language_dependencies"
+      ]
+    },
+    {
+      "rust": "build_debug_adapter_schema_path",
+      "rust_owner": "free",
+      "source_line": 214,
+      "file": "extensionmanifest/manifest.v",
+      "symbols": [
+        "build_debug_adapter_schema_path"
+      ]
+    },
+    {
+      "rust": "languages",
+      "rust_owner": "impl LanguageServerManifestEntry",
+      "source_line": 268,
+      "file": "extensionmanifest/manifest.v",
+      "symbols": [
+        "LanguageServerManifestEntry.languages"
+      ]
+    },
+    {
+      "rust": "opt_in_languages",
+      "rust_owner": "impl LanguageServerManifestEntry",
+      "source_line": 284,
+      "file": "extensionmanifest/manifest.v",
+      "symbols": [
+        "LanguageServerManifestEntry.opt_in_languages"
+      ]
+    },
+    {
+      "rust": "is_opt_in_for",
+      "rust_owner": "impl LanguageServerManifestEntry",
+      "source_line": 289,
+      "file": "extensionmanifest/manifest.v",
+      "symbols": [
+        "LanguageServerManifestEntry.is_opt_in_for"
+      ]
+    },
+    {
+      "rust": "load",
+      "rust_owner": "impl ExtensionManifest",
+      "source_line": 324,
+      "file": "extensionmanifest/filesystem.v",
+      "symbols": [
+        "load",
+        "load_task",
+        "LoadTask.run",
+        "run_load",
+        "load_now",
+        "parse_loaded_manifest",
+        "parse_loaded_old_manifest"
+      ]
+    },
+    {
+      "rust": "populate_defaults",
+      "rust_owner": "impl ExtensionManifest",
+      "source_line": 353,
+      "file": "extensionmanifest/filesystem.v",
+      "symbols": [
+        "ExtensionManifest.populate_defaults",
+        "populate_defaults_with_fs"
+      ]
+    },
+    {
+      "rust": "manifest_from_old_manifest",
+      "rust_owner": "free",
+      "source_line": 486,
+      "file": "extensionmanifest/manifest.v",
+      "symbols": [
+        "manifest_from_old_manifest"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 22,
+      "text": "/// This is the old version of the extension manifest, from when it was `extension.json`."
+    },
+    {
+      "source_line": 43,
+      "text": "/// The schema version of the [`ExtensionManifest`]."
+    },
+    {
+      "source_line": 55,
+      "text": "/// The latest schema version supported by Zed."
+    },
+    {
+      "source_line": 63,
+      "text": "// TODO: We should change this to just always be a Vec<PathBuf> once we bump the"
+    },
+    {
+      "source_line": 64,
+      "text": "// extension.toml schema version to 2"
+    },
+    {
+      "source_line": 130,
+      "text": "/// Returns the set of features provided by the extension."
+    },
+    {
+      "source_line": 251,
+      "text": "/// Deprecated in favor of `languages`."
+    },
+    {
+      "source_line": 254,
+      "text": "/// The list of languages this language server should work with."
+    },
+    {
+      "source_line": 261,
+      "text": "/// Languages (from `languages`) for which this language server is not started"
+    },
+    {
+      "source_line": 262,
+      "text": "/// unless the user explicitly lists it in their `language_servers` setting."
+    },
+    {
+      "source_line": 268,
+      "text": "/// Returns the list of languages for the language server."
+    },
+    {
+      "source_line": 269,
+      "text": "///"
+    },
+    {
+      "source_line": 270,
+      "text": "/// Prefer this over accessing the `language` or `languages` fields directly,"
+    },
+    {
+      "source_line": 271,
+      "text": "/// as we currently support both."
+    },
+    {
+      "source_line": 272,
+      "text": "///"
+    },
+    {
+      "source_line": 273,
+      "text": "/// We can replace this with just field access for the `languages` field once"
+    },
+    {
+      "source_line": 274,
+      "text": "/// we have removed `language`."
+    },
+    {
+      "source_line": 284,
+      "text": "/// Returns the languages for which the language server is disabled by default."
+    },
+    {
+      "source_line": 289,
+      "text": "/// Returns whether the language server should only be started for the given"
+    },
+    {
+      "source_line": 290,
+      "text": "/// language when the user explicitly enables it."
+    },
+    {
+      "source_line": 313,
+      "text": "/// Manifest entry for a language model provider."
+    },
+    {
+      "source_line": 316,
+      "text": "/// Display name for the provider."
+    },
+    {
+      "source_line": 318,
+      "text": "/// Path to an SVG icon file relative to the extension root (e.g., \"icons/provider.svg\")."
+    },
+    {
+      "source_line": 353,
+      "text": "/// Fills in the parts of the manifest that are derived from the extension's"
+    },
+    {
+      "source_line": 354,
+      "text": "/// directory layout (languages, themes, icon themes, snippets, library kind)."
+    },
+    {
+      "source_line": 360,
+      "text": "// For legacy extensions on the v0 schema (aka, using `extension.json`), clear out any existing"
+    },
+    {
+      "source_line": 361,
+      "text": "// contents of the computed fields, since we don't care what the existing values are."
+    },
+    {
+      "source_line": 439,
+      "text": "// For legacy extensions on the v0 schema (aka, using `extension.json`), we want to populate the grammars in"
+    },
+    {
+      "source_line": 440,
+      "text": "// the manifest using the contents of the `grammars` directory."
+    },
+    {
+      "source_line": 710,
+      "text": "/// Requirements for the manifest format of the next schema version."
+    },
+    {
+      "source_line": 711,
+      "text": "///"
+    },
+    {
+      "source_line": 712,
+      "text": "/// These are skipped while [`SchemaVersion::CURRENT`] is below"
+    },
+    {
+      "source_line": 713,
+      "text": "/// `NEXT_SCHEMA_VERSION` and fail once it is bumped, until the manifest"
+    },
+    {
+      "source_line": 714,
+      "text": "/// format has been migrated."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+module main
+import extensionmanifest as em
+fn main() {
+	manifest := em.ExtensionManifest{id: em.shared_text('x'), version: em.shared_text('1')}
+	moved := manifest
+	println(manifest.name) // expected: use of moved value
+	assert !moved.allow_remote_load()
+}
