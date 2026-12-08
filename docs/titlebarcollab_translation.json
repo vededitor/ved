@@ -1,0 +1,134 @@
+{
+  "module": "titlebarcollab",
+  "rank": 407,
+  "source_path": "crates/title_bar/src/collab.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "42c617ecea29c0122e93a42a6faf2a5853aa3330",
+  "production_ranges": [
+    [
+      1,
+      786
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "format_stat",
+      "rust_owner": "free",
+      "source_line": 30,
+      "file": "titlebarcollab/collab.v",
+      "symbols": [
+        "format_stat"
+      ]
+    },
+    {
+      "rust": "toggle_screen_sharing",
+      "rust_owner": "free",
+      "source_line": 37,
+      "file": "titlebarcollab/collab.v",
+      "symbols": [
+        "toggle_screen_sharing"
+      ]
+    },
+    {
+      "rust": "toggle_mute",
+      "rust_owner": "free",
+      "source_line": 93,
+      "file": "titlebarcollab/collab.v",
+      "symbols": [
+        "toggle_mute"
+      ]
+    },
+    {
+      "rust": "toggle_deafen",
+      "rust_owner": "free",
+      "source_line": 113,
+      "file": "titlebarcollab/collab.v",
+      "symbols": [
+        "toggle_deafen"
+      ]
+    },
+    {
+      "rust": "render_color_ribbon",
+      "rust_owner": "free",
+      "source_line": 119,
+      "file": "titlebarcollab/collab.v",
+      "symbols": [
+        "render_color_ribbon"
+      ]
+    },
+    {
+      "rust": "render_collaborator_list",
+      "rust_owner": "impl TitleBar",
+      "source_line": 148,
+      "file": "titlebarcollab/collab.v",
+      "symbols": [
+        "TitleBar.render_collaborator_list"
+      ]
+    },
+    {
+      "rust": "render_collaborator",
+      "rust_owner": "impl TitleBar",
+      "source_line": 255,
+      "file": "titlebarcollab/collab.v",
+      "symbols": [
+        "TitleBar.render_collaborator"
+      ]
+    },
+    {
+      "rust": "render_call_controls",
+      "rust_owner": "impl TitleBar",
+      "source_line": 339,
+      "file": "titlebarcollab/controls.v",
+      "symbols": [
+        "TitleBar.render_call_controls"
+      ]
+    },
+    {
+      "rust": "render_screen_list",
+      "rust_owner": "impl TitleBar",
+      "source_line": 695,
+      "file": "titlebarcollab/controls.v",
+      "symbols": [
+        "TitleBar.render_screen_list"
+      ]
+    },
+    {
+      "rust": "pick_default_screen",
+      "rust_owner": "free",
+      "source_line": 771,
+      "file": "titlebarcollab/controls.v",
+      "symbols": [
+        "pick_default_screen"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 280,
+      "text": "// When the collaborator is not followed, still draw this wrapper div, but leave"
+    },
+    {
+      "source_line": 281,
+      "text": "// it transparent, so that it does not shift the layout when following."
+    },
+    {
+      "source_line": 293,
+      "text": "// We draw the border in a transparent color rather to avoid"
+    },
+    {
+      "source_line": 294,
+      "text": "// the layout shift that would come with adding/removing the border."
+    },
+    {
+      "source_line": 771,
+      "text": "/// Picks the screen to share when clicking on the main screen sharing button."
+    }
+  ],
+  "external_adapters": [
+    "Call/room/native-screen adapters execute deterministic host operations with injectable native functions; they do not access hardware. Screen selection errors and native errors remain distinct.",
+    "Node/canvas/popup, workspace/project/channel/worktree settings and telemetry are typed adapters. All source branch conditions, style/tooltip values and click dispatch are preserved.",
+    "Screen sharing retains owned pending tasks until run_screen_tasks; unshare occurs before scheduling and errors propagate as in the source. Screen list population is an explicit asynchronous-host boundary."
+  ],
+  "ownership": "Screen/User handles use native Arc and workspace uses native Weak. Read-only collaborator rendering borrows user payloads and room records and sorts lightweight participant indices. Native task and menu boundaries explicitly clone Screen owners. Mutable host/room parameters are exclusive. Regression tests assert Arc counts across menu activation, pending task completion, collaborator rendering and missing-room/error exits.",
+  "comment_preservation": "Every production source comment is retained in source_comments.v with exact source line; implementation comments describe V ownership and adapter changes."
+}

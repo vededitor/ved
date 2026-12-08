@@ -1,0 +1,13 @@
+module main
+import titlebarcollab as c
+import sync.arc
+fn main() {
+ screen:=arc.new(c.Screen{metadata_value:c.ScreenMetadata{id:4,label:'Owned'.to_owned()}})
+ weak:=screen.downgrade()
+ mut host:=c.Host{active_room:1,rooms:{u64(1):c.Room{id:1}}}
+ c.toggle_screen_sharing(c.ScreenRequest{source:screen.clone()},mut host)
+ c.run_screen_tasks(mut host)
+ assert host.rooms[1].shared_screen_id==?u64(4)
+ assert weak.upgrade()!=none
+ println('titlebarcollab ownership positive passed')
+}

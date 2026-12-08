@@ -1,0 +1,9 @@
+module main
+import titlebarcollab as c
+import sync.arc
+fn main() {
+ screen:=arc.new(c.Screen{metadata_value:c.ScreenMetadata{id:4}})
+ mut host:=c.Host{}
+ c.toggle_screen_sharing(c.ScreenRequest{source:screen},mut host)
+ _=screen.strong_count() // expected: use of moved value
+}
