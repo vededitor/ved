@@ -1,0 +1,10 @@
+module main
+import devcontainerapi
+fn main() {
+	config := devcontainerapi.default_config()
+	copy := config.clone()
+	assert config.name == copy.name
+	options := {'image': 'ubuntu'}
+	assert devcontainerapi.expand_template_options('\${templateOption:image}', &options) == 'ubuntu'
+	assert options['image'] == 'ubuntu'
+}

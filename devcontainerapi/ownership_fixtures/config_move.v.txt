@@ -1,0 +1,8 @@
+module main
+import devcontainerapi
+fn consume(config devcontainerapi.Config) { assert config.name.len > 0 }
+fn main() {
+	config := devcontainerapi.default_config()
+	consume(config)
+	println(config.name) // expected: use of moved value
+}
