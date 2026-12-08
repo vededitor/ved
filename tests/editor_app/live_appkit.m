@@ -142,6 +142,97 @@ int zp_test_finish_save_selection(const char *directory, const char *filename, i
     }
 }
 
+static BOOL canceled_alert;
+static NSWindow *test_editor_window(void);
+
+static NSButton *find_cancel_button(NSView *view) {
+    if ([view isKindOfClass:NSButton.class] && [((NSButton *)view).title isEqualToString:@"Cancel"]) {
+        return (NSButton *)view;
+    }
+    for (NSView *child in view.subviews) {
+        NSButton *button = find_cancel_button(child);
+        if (button) return button;
+    }
+    return nil;
+}
+
+void zp_test_schedule_alert_cancel(void) {
+    canceled_alert = NO;
+    NSTimer *timer = [NSTimer timerWithTimeInterval:0.3 repeats:NO block:^(NSTimer *timer) {
+        (void)timer;
+        NSWindow *parent = test_editor_window();
+        NSWindow *sheet = parent.attachedSheet;
+        NSButton *cancel = find_cancel_button(sheet.contentView);
+        if (cancel) {
+            canceled_alert = YES;
+            [cancel performClick:nil];
+        } else if (sheet) {
+            [parent endSheet:sheet returnCode:NSModalResponseCancel];
+        }
+    }];
+    [NSRunLoop.mainRunLoop addTimer:timer forMode:NSDefaultRunLoopMode];
+}
+
+int zp_test_did_cancel_alert(void) {
+    return canceled_alert;
+}
+
+static NSMutableArray<NSAlert *> *observed_alerts;
+static int alert_answers[2];
+static IMP begin_alert_sheet;
+static BOOL observed_sheet_parent;
+
+static void test_begin_alert_sheet(NSAlert *alert, SEL selector, NSWindow *parent,
+                                  void (^completion)(NSModalResponse)) {
+    (void)selector;
+    observed_sheet_parent &= [parent.contentView conformsToProtocol:@protocol(NSTextInputClient)];
+    NSUInteger index = observed_alerts.count;
+    [observed_alerts addObject:alert];
+    if (index >= 2 || !alert_answers[index]) {
+        completion(NSModalResponseCancel);
+    } else {
+        completion(NSAlertFirstButtonReturn + alert_answers[index] - 1);
+    }
+}
+
+void zp_test_answer_alerts(int first, int second) {
+    @autoreleasepool {
+        observed_alerts = [NSMutableArray new];
+        observed_sheet_parent = YES;
+        alert_answers[0] = first;
+        alert_answers[1] = second;
+        Method method = class_getInstanceMethod(NSAlert.class, @selector(beginSheetModalForWindow:completionHandler:));
+        begin_alert_sheet = method_setImplementation(method, (IMP)test_begin_alert_sheet);
+    }
+}
+
+int zp_test_finish_alerts(const char *primary, const char *alternate, int count, int destructive_primary) {
+    @autoreleasepool {
+        Method method = class_getInstanceMethod(NSAlert.class, @selector(beginSheetModalForWindow:completionHandler:));
+        method_setImplementation(method, begin_alert_sheet);
+        BOOL matched = observed_sheet_parent && observed_alerts.count == (NSUInteger)count;
+        for (NSAlert *alert in observed_alerts) {
+            NSArray<NSButton *> *buttons = alert.buttons;
+            if (buttons.count != (*alternate ? 3 : 2)) {
+                matched = NO;
+                break;
+            }
+            matched &= [buttons.firstObject.title isEqualToString:[NSString stringWithUTF8String:primary]];
+            if (*alternate) {
+                matched &= [buttons[1].title isEqualToString:[NSString stringWithUTF8String:alternate]];
+                matched &= alert.window.initialFirstResponder == buttons[1];
+            }
+            matched &= [buttons.lastObject.title isEqualToString:@"Cancel"];
+            matched &= [buttons.lastObject.keyEquivalent isEqualToString:@"\033"];
+            if (@available(macOS 11.0, *)) matched &= buttons.firstObject.hasDestructiveAction == !!destructive_primary;
+            NSString *confirm_key = destructive_primary ? @"" : @"\r";
+            matched &= [buttons.firstObject.keyEquivalent isEqualToString:confirm_key];
+        }
+        observed_alerts = nil;
+        return matched;
+    }
+}
+
 static NSWindow *test_editor_window(void) {
     for (NSWindow *window in NSApp.orderedWindows) {
         if ([window.contentView conformsToProtocol:@protocol(NSTextInputClient)]) return window;

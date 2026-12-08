@@ -13,6 +13,10 @@ fn (mut editor Editor) begin_prompt(kind PromptKind, text string) {
 	editor.prompt_text = text
 	editor.prompt_cursor = editor.prompt_text.len
 	editor.prompt_selected = editor.prompt_text.len > 0
+	$if macos {
+		editor.native_file_confirmation = !editor.window.is_headless() &&
+			kind in [.confirm_discard, .confirm_overwrite, .confirm_reload]
+	}
 	editor.needs_redraw = true
 }
 
@@ -68,6 +72,7 @@ fn (mut editor Editor) dismiss_prompt() {
 	if editor.prompt == .file_picker { editor.file_picker = FilePicker{} }
 	if editor.prompt == .project_search { editor.project_search = ProjectTextSearch{} }
 	editor.prompt = .none
+	editor.native_file_confirmation = false
 }
 
 fn (mut editor Editor) save_document() {
@@ -189,27 +194,24 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 	}
 	if editor.prompt == .confirm_overwrite {
 		match key {
-			121 { editor.save_as_prompt(editor.pending_save_path.clone(), true) }
-			110 {
-				editor.begin_prompt(.save_as, editor.pending_save_path.clone())
-				editor.pending_save_path = ''
-			}
+			`y` { editor.resolve_file_confirmation(.primary) }
+			`n` { editor.resolve_file_confirmation(.alternate) }
 			else {}
 		}
 		return
 	}
 	if editor.prompt == .confirm_discard {
 		match key {
-			115 { editor.save_document() }
-			100 { editor.finish_pending() }
-			99 { editor.cancel_prompt() }
+			`s` { editor.resolve_file_confirmation(.primary) }
+			`d` { editor.resolve_file_confirmation(.alternate) }
+			`c` { editor.resolve_file_confirmation(.cancel) }
 			else {}
 		}
 		return
 	}
 	if editor.prompt == .confirm_reload {
 		modifiers := editorplatform.mod_control | editorplatform.mod_super | editorplatform.mod_alt | editorplatform.mod_shift
-		if key == `r` && event.modifiers & modifiers == 0 { editor.reload_document() }
+		if key == `r` && event.modifiers & modifiers == 0 { editor.resolve_file_confirmation(.primary) }
 		return
 	}
 	if editor.prompt == .confirm_clear_navigation_history {
@@ -468,8 +470,7 @@ fn (mut editor Editor) attempt_save_as(path string, confirmed bool) bool {
 	if !confirmed && !link && os.exists(target)
 		&& (target != editor.tabs[active].document.path || !editor.tabs[active].document.has_saved_file()) {
 		editor.pending_save_path = target
-		editor.prompt = .confirm_overwrite
-		editor.needs_redraw = true
+		editor.begin_prompt(.confirm_overwrite, ''.to_owned())
 		return false
 	}
 	editor.tabs[active].document.save_as(target) or {

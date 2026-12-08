@@ -33,6 +33,12 @@ pub:
 	ascent f64
 }
 
+pub enum ConfirmationChoice {
+	cancel
+	primary
+	alternate
+}
+
 pub enum EventKind {
 	none
 	close

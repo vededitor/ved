@@ -118,6 +118,7 @@ mut:
 	prompt_text       string
 	prompt_cursor     int
 	prompt_selected   bool
+	native_file_confirmation bool
 	pending_save_path string
 	paste_waiting     bool
 	paste_valid       bool
@@ -155,19 +156,33 @@ pub fn new_editor(document editorapp.Document, window editorplatform.Window, wid
 pub fn (mut editor Editor) run() ! {
 	editor.frame()!
 	for editor.running {
+		editor.run_step()!
+	}
+}
+
+// Process one editor event or resume an already queued modal. Each confirmed
+// tab close may queue another confirmation for the next step.
+pub fn (mut editor Editor) run_step() ! {
+	if !editor.native_file_confirmation {
 		event := editor.window.poll(if editor.project_search_pending() { 5 } else { 30 })!
 		editor.handle_event(&event)!
-		now := time.sys_mono_now() / 1_000_000
-		if now - editor.last_disk_check >= 500 {
-			editor.last_disk_check = now
-			editor.check_disk_changes()
-		}
-		if now - editor.last_blink >= 500 {
-			editor.last_blink = now
-			editor.caret_visible = !editor.caret_visible
-			editor.needs_redraw = true
-		}
-		if editor.running && editor.needs_redraw { editor.frame()! }
+	}
+	if editor.running && editor.native_file_confirmation {
+		if editor.needs_redraw { editor.frame()! }
+		editor.present_file_confirmation()
+	}
+	now := time.sys_mono_now() / 1_000_000
+	if now - editor.last_disk_check >= 500 {
+		editor.last_disk_check = now
+		editor.check_disk_changes()
+	}
+	if now - editor.last_blink >= 500 {
+		editor.last_blink = now
+		editor.caret_visible = !editor.caret_visible
+		editor.needs_redraw = true
+	}
+	if editor.running && editor.needs_redraw && !editor.native_file_confirmation {
+		editor.frame()!
 	}
 }
 

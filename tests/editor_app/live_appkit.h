@@ -20,5 +20,9 @@ void zp_test_schedule_save_cancel(void);
 int zp_test_did_cancel_save_panel(void);
 void zp_test_select_save_paths(const char *first, const char *second, int count);
 int zp_test_finish_save_selection(const char *directory, const char *filename, int count);
+void zp_test_schedule_alert_cancel(void);
+int zp_test_did_cancel_alert(void);
+void zp_test_answer_alerts(int first, int second);
+int zp_test_finish_alerts(const char *primary, const char *alternate, int count, int destructive_primary);
 
 #endif

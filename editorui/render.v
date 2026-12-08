@@ -135,7 +135,7 @@ pub fn (mut editor Editor) frame() ! {
 	editor.draw_status_bar(cursor)!
 	if editor.prompt == .go_to_line {
 		editor.draw_line_prompt(cursor, preview)!
-	} else if editor.prompt != .none {
+	} else if editor.prompt != .none && !editor.native_file_confirmation {
 		editor.draw_prompt()!
 	}
 	editor.window.present()!

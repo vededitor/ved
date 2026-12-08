@@ -22,6 +22,7 @@ fn C.zp_choose_open_paths(voidptr, &char, &voidptr) int
 fn C.zp_copy_open_path(voidptr, int) &char
 fn C.zp_release_open_paths(voidptr)
 fn C.zp_choose_save_path(voidptr, &char, &char, &&char) int
+fn C.zp_confirm_file_action(voidptr, &char, &char, &char, &char, int) int
 
 // The panel yields existing paths. An empty list means the user canceled.
 pub fn (mut window Window) choose_open_paths(directory &string) ![]string {
@@ -54,4 +55,14 @@ pub fn (mut window Window) choose_save_path(directory &string, filename &string)
 	if result == 0 { return ''.to_owned() }
 	defer { unsafe { C.free(selection) } }
 	return unsafe { selection.vstring().clone() }
+}
+
+pub fn (mut window Window) confirm_file_action(message &string, detail &string, primary string, alternate string, destructive_primary bool) !ConfirmationChoice {
+	result := C.zp_confirm_file_action(window.handle, message.str, detail.str, primary.str, alternate.str, int(destructive_primary))
+	return match result {
+		0 { .cancel }
+		1 { .primary }
+		2 { .alternate }
+		else { error(native_error(window.handle)) }
+	}
 }

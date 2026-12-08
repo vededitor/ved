@@ -223,8 +223,7 @@ fn (mut editor Editor) begin_close_tabs(action PendingAction, keep int) {
 
 fn (mut editor Editor) confirm_tab_close(index int) {
 	editor.activate_tab(index)
-	editor.prompt = .confirm_discard
-	editor.needs_redraw = true
+	editor.begin_prompt(.confirm_discard, ''.to_owned())
 }
 
 fn (mut editor Editor) advance_close_tabs() {

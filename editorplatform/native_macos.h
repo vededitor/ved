@@ -42,6 +42,8 @@ int zp_choose_open_paths(void *handle, const char *directory, void **selection);
 char *zp_copy_open_path(void *selection, int index);
 void zp_release_open_paths(void *selection);
 int zp_choose_save_path(void *handle, const char *directory, const char *filename, char **selection);
+int zp_confirm_file_action(void *handle, const char *message, const char *detail,
+                           const char *primary, const char *alternate, int destructive_primary);
 int zp_clipboard_set(void *handle, const char *text, int len);
 int zp_clipboard_request(void *handle);
 int zp_write_png(void *handle, const char *path);

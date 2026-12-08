@@ -249,9 +249,10 @@ clears selection redo.
 
 Open and New keep the current tabs available. Each tab retains its selection,
 scroll position, search query, and undo history. Closing a dirty tab or quitting
-asks whether to save, discard, or cancel. Quit checks each dirty tab, and
-canceling keeps the unsaved buffers open. Save As rejects a destination
-that is already open in another tab.
+asks whether to save, discard, or cancel. On macOS a sheet attached to the
+editor window offers **Save**, **Don't Save**, and **Cancel**. Quit checks
+each dirty tab, and canceling keeps the unsaved buffers open. Save As rejects
+a destination that is already open in another tab.
 
 **Close Other Tabs** in the Command Palette closes every tab except the active
 one. It asks about unsaved changes in the tabs being closed. Cancel keeps all
@@ -773,7 +774,10 @@ On macOS, **Save As** and the first save of an untitled tab use the system
 Save panel. **Save All** also opens it for each unsaved tab that needs a path.
 Canceling stops the operation and keeps any remaining edits in their tabs.
 Use **Save to a Path** in the Command Palette to type a destination. On
-Linux, **Save As** opens that same path field.
+Linux, **Save As** opens that same path field. On macOS, replacing an existing
+destination from that field or reloading a file with unsaved changes opens a
+confirmation sheet. Press Escape to cancel or click **Replace** or **Reload** to
+confirm.
 
 Use **Toggle Read-Only Mode** to protect the active tab from editing, including
 Undo and Redo. You can still navigate, search, copy, save existing changes,

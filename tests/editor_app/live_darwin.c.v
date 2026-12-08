@@ -28,6 +28,10 @@ fn C.zp_test_schedule_save_cancel()
 fn C.zp_test_did_cancel_save_panel() int
 fn C.zp_test_select_save_paths(&char, &char, int)
 fn C.zp_test_finish_save_selection(&char, &char, int) int
+fn C.zp_test_schedule_alert_cancel()
+fn C.zp_test_did_cancel_alert() int
+fn C.zp_test_answer_alerts(int, int)
+fn C.zp_test_finish_alerts(&char, &char, int, int) int
 
 fn pump_appkit(mut editor editorui.Editor, kind platform.EventKind) {
 	deadline := time.sys_mono_now() + 5_000_000_000
@@ -288,6 +292,85 @@ fn check_live_save_panel(directory &string) ! {
 	assert editor.prompt == .none && editor.document().path == os.real_path(batch)
 	assert os.read_file(closed)! == 'close edit'
 	println('editor integration: the macOS Save panel handles first save, Save As, Save All, and saving on close')
+}
+
+fn check_live_file_confirmations(directory &string) ! {
+	project := os.join_path(*directory, 'confirmation project')
+	os.mkdir_all(project)!
+	first := os.join_path(os.real_path(project), 'first.txt')
+	second := os.join_path(os.real_path(project), 'second.txt')
+	destination := os.join_path(os.real_path(project), 'destination.txt')
+	os.write_file(first, 'first')!
+	os.write_file(second, 'second')!
+	os.write_file(destination, 'existing bytes')!
+	window := platform.open('Zed V confirmation test'.to_owned(), 480, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, window, 480, 320)!
+	command := platform.mod_super
+	send(mut editor, 0, 0, 'edited ')
+	send(mut editor, `w`, command, '')
+	assert editor.prompt == .confirm_discard
+	C.zp_test_schedule_alert_cancel()
+	editor.run_step()!
+	assert C.zp_test_did_cancel_alert() != 0
+	assert editor.running && editor.prompt == .none && editor.document().is_dirty()
+	assert editor.document().text() == 'edited first' && os.read_file(first)! == 'first'
+
+	editor.open_path(second.clone())!
+	send(mut editor, 0, 0, 'edited ')
+	open_command_palette(mut editor, 'Close All Tabs')
+	send(mut editor, platform.key_enter, 0, '')
+	C.zp_test_answer_alerts(2, 0)
+	editor.run_step()!
+	assert editor.prompt == .confirm_discard
+	editor.run_step()!
+	assert C.zp_test_finish_alerts(c'Save', c"Don't Save", 2, 0) != 0
+	assert editor.running && editor.prompt == .none && editor.status == 'Close All Tabs canceled.'
+	editor.open_path(first.clone())!
+	assert editor.document().text() == 'edited first' && os.read_file(first)! == 'first'
+	editor.open_path(second.clone())!
+	assert editor.document().text() == 'edited second' && os.read_file(second)! == 'second'
+
+	send(mut editor, `w`, command, '')
+	C.zp_test_answer_alerts(1, 0)
+	editor.run_step()!
+	assert C.zp_test_finish_alerts(c'Save', c"Don't Save", 1, 0) != 0
+	assert editor.prompt == .none && editor.document().path == first
+	assert os.read_file(second)! == 'edited second'
+
+	os.write_file(first, 'changed on disk')!
+	send(mut editor, `r`, command | platform.mod_shift, '')
+	C.zp_test_answer_alerts(1, 0)
+	editor.run_step()!
+	assert C.zp_test_finish_alerts(c'Reload', c'', 1, 1) != 0
+	assert editor.prompt == .none && editor.document().text() == 'changed on disk'
+	assert !editor.document().is_dirty()
+
+	open_command_palette(mut editor, 'Save to a Path')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .save_as
+	send(mut editor, `a`, command, '')
+	send(mut editor, 0, 0, destination.clone())
+	send(mut editor, platform.key_enter, 0, '')
+	C.zp_test_answer_alerts(2, 0)
+	editor.run_step()!
+	assert C.zp_test_finish_alerts(c'Replace', c'Choose Another Path', 1, 1) != 0
+	assert editor.prompt == .save_as && os.read_file(destination)! == 'existing bytes'
+	send(mut editor, platform.key_enter, 0, '')
+	C.zp_test_answer_alerts(1, 0)
+	editor.run_step()!
+	assert C.zp_test_finish_alerts(c'Replace', c'Choose Another Path', 1, 1) != 0
+	assert editor.prompt == .none && editor.document().path == destination
+	assert os.read_file(destination)! == 'changed on disk'
+
+	send(mut editor, 0, 0, 'discarded ')
+	assert C.zp_test_post_key(c'q', 12, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .confirm_discard
+	C.zp_test_answer_alerts(2, 0)
+	editor.run_step()!
+	assert C.zp_test_finish_alerts(c'Save', c"Don't Save", 1, 0) != 0
+	assert !editor.running && os.read_file(destination)! == 'changed on disk'
+	println('editor integration: macOS confirmation sheets handle cancel, multi-tab close, save, reload, path replacement, and quit')
 }
 
 fn check_live_macos(path &string) {

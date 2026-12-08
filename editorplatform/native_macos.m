@@ -375,14 +375,18 @@ static void set_panel_directory(NSSavePanel *panel, const char *directory) {
     }
 }
 
-static void close_path_panel(ZPHost *host, NSSavePanel *panel) {
-    [panel orderOut:nil];
+static void restore_editor_focus(ZPHost *host) {
     // The native host polls events instead of running NSApplication's window loop.
-    // Return command-key delivery to the editor after the panel closes.
+    // Return command-key delivery to the editor after the modal closes.
     if (host.window.isVisible) {
         [host.window makeKeyAndOrderFront:nil];
         [host.window makeFirstResponder:host.view];
     }
+}
+
+static void close_path_panel(ZPHost *host, NSSavePanel *panel) {
+    [panel orderOut:nil];
+    restore_editor_focus(host);
 }
 
 int zp_choose_open_paths(void *handle, const char *directory, void **selection) {
@@ -458,6 +462,55 @@ int zp_choose_save_path(void *handle, const char *directory, const char *filenam
             return -1;
         }
         return 1;
+    }
+}
+
+int zp_confirm_file_action(void *handle, const char *message, const char *detail,
+                           const char *primary, const char *alternate, int destructive_primary) {
+    ZPHost *host = host_for(handle);
+    if (!host || !host.window.isVisible || !NSThread.isMainThread || host.window.attachedSheet) {
+        fail("Cannot attach a system confirmation to the editor window");
+        return -1;
+    }
+    @autoreleasepool {
+        NSAlert *alert = [NSAlert new];
+        alert.alertStyle = NSAlertStyleWarning;
+        alert.messageText = [NSString stringWithUTF8String:message] ?: @"Confirm File Action";
+        alert.informativeText = [NSString stringWithUTF8String:detail] ?: @"";
+        NSButton *confirm = [alert addButtonWithTitle:[NSString stringWithUTF8String:primary]];
+        if (*alternate) [alert addButtonWithTitle:[NSString stringWithUTF8String:alternate]];
+        NSButton *cancel = [alert addButtonWithTitle:@"Cancel"];
+        cancel.keyEquivalent = @"\033";
+        if (destructive_primary) {
+            if (@available(macOS 11.0, *)) confirm.hasDestructiveAction = YES;
+            // Return must not trigger Reload or Replace.
+            confirm.keyEquivalent = @"";
+        }
+        if (*alternate) alert.window.initialFirstResponder = alert.buttons[1];
+
+        __block BOOL complete = NO;
+        __block NSModalResponse response = NSModalResponseCancel;
+        [alert beginSheetModalForWindow:host.window completionHandler:^(NSModalResponse result) {
+            response = result;
+            complete = YES;
+        }];
+        // The editor owns the event loop. Dispatch AppKit events until the sheet closes.
+        while (!complete && host.window.isVisible) {
+            @autoreleasepool {
+                NSDate *deadline = [NSDate dateWithTimeIntervalSinceNow:0.05];
+                NSEvent *event = [NSApp nextEventMatchingMask:NSEventMaskAny untilDate:deadline
+                                                      inMode:NSDefaultRunLoopMode dequeue:YES];
+                if (event) [NSApp sendEvent:event];
+                [NSApp updateWindows];
+            }
+        }
+        if (!complete && host.window.attachedSheet == alert.window) {
+            [host.window endSheet:alert.window returnCode:NSModalResponseCancel];
+        }
+        restore_editor_focus(host);
+        if (response == NSAlertFirstButtonReturn) return 1;
+        if (*alternate && response == NSAlertSecondButtonReturn) return 2;
+        return 0;
     }
 }
 
