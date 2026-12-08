@@ -775,6 +775,7 @@ fn check_reopen_closed_tabs(root &string) ! {
 	println('editor integration: reopened file tabs, tab order, restored selection and wrap, and discarded edits passed')
 	check_reopen_closed_tab_viewport(root)!
 	check_reopen_read_only_tab(root)!
+	check_reopen_closed_tab_search(root)!
 }
 
 fn check_reopen_closed_tab_viewport(root &string) ! {
@@ -862,6 +863,59 @@ fn check_reopen_read_only_tab(root &string) ! {
 	send(mut editor, 0, 0, 'editable ')
 	assert editor.document().text() == 'editable updated'
 	println('editor integration: reopened tabs retain read-only mode and reuse the setting of an already-open file')
+}
+
+fn check_reopen_closed_tab_search(root &string) ! {
+	path := os.join_path(*root, 'reopen-search.txt')
+	original := 'Straße STRASSE Straßen'
+	os.write_file(path, original)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	control := platform.mod_control
+	reopen := control | platform.mod_shift
+	history := control | platform.mod_alt
+	enter := platform.key_enter
+	editor.open_path(path.clone())!
+	send(mut editor, `h`, control, '')
+	send(mut editor, 0, 0, 'strasse')
+	send(mut editor, `c`, reopen, '')
+	send(mut editor, `w`, reopen, '')
+	send(mut editor, enter, 0, '')
+	send(mut editor, 0, 0, 'road')
+	send(mut editor, enter, control, '')
+	assert editor.document().text() == 'road road Straßen'
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, `z`, control, '')
+	assert editor.document().text() == original && !editor.document().is_dirty()
+	send(mut editor, platform.key_home, control, '')
+	send(mut editor, `w`, control, '')
+
+	updated := 'Straßen STRASSE Straße'
+	os.write_file(path, updated)!
+	send(mut editor, `t`, reopen, '')
+	assert editor.document().text() == updated
+	send(mut editor, `g`, find_step_modifier, '')
+	assert editor.prompt == .none && editor.document().selected_text() == 'STRASSE'
+	send(mut editor, `g`, find_step_modifier, '')
+	assert editor.document().selected_text() == 'Straße'
+	send(mut editor, `h`, control, '')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .replace_value
+	send(mut editor, enter, control, '')
+	assert editor.document().text() == 'Straßen road road'
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, `z`, control, '')
+	assert editor.document().text() == updated && !editor.document().is_dirty()
+
+	send(mut editor, platform.key_home, control, '')
+	send(mut editor, `[`, history, '')
+	assert editor.document().path.len == 0
+	send(mut editor, platform.key_tab, reopen, '')
+	send(mut editor, `w`, control, '')
+	send(mut editor, `]`, history, '')
+	assert editor.document().path == os.real_path(path)
+	send(mut editor, `g`, find_step_modifier, '')
+	assert editor.prompt == .none && editor.document().selected_text() == 'STRASSE'
+	println('editor integration: reopened tabs retain their Find query, replacement, and search options')
 }
 
 fn check_switch_last_active_tab(root &string) ! {

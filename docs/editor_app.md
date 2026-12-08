@@ -323,10 +323,11 @@ file's current contents from disk. Project renames and moves update the paths
 in the list.
 
 Find and Replace show the current query's matches and count as you type. Each
-tab remembers its Whole Word and Match Case settings. With Whole Word enabled,
-a match must have no adjacent letter, number, underscore, or combining mark.
-Match Case is on by default. Turn it off to match Unicode case variants such
-as `Straße` and `STRASSE` and replace the original text.
+tab remembers its query, replacement text, and Whole Word and Match Case
+settings, including when you reopen a recently closed tab. With Whole Word
+enabled, a match must have no adjacent letter, number, underscore, or
+combining mark. Match Case is on by default. Turn it off to match Unicode case
+variants such as `Straße` and `STRASSE` and replace the original text.
 
 The document supports insertion, selection replacement, newline, tab,
 backspace/delete, and grouped undo/redo. Cursor and deletion commands use
@@ -1048,6 +1049,11 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+Reopened tabs retain their Find query, replacement text, and search
+options. Editor integration, live AppKit and Linux arm64 X11, ownership
+checks, and ASan/UBSan passed with upstream **V 0.5.3 511db6e** at source
+revision `511db6e75ddf4ff56c317864929054dd2e639318`.
 
 Recently closed tabs retain Read-Only Mode when reopened from the picker,
 shortcut, or navigation history. Editor integration, live AppKit and Linux

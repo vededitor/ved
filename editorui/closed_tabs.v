@@ -13,6 +13,9 @@ mut:
 	index             int
 	cursor            editorapp.Position
 	anchor            editorapp.Position
+	search_query      string
+	search_options    editorapp.SearchOptions
+	replacement       string
 	scroll_row        int
 	scroll_column     int
 	scroll_x          f64
@@ -33,6 +36,9 @@ fn (mut editor Editor) remember_closed_tab(index int) {
 		index:             index
 		cursor:            tab.document.position(tab.document.cursor)
 		anchor:            tab.document.position(tab.document.anchor)
+		search_query:      tab.search_query.clone()
+		search_options:    tab.search_options
+		replacement:       tab.replacement.clone()
 		scroll_row:        tab.scroll_row
 		scroll_column:     tab.scroll_column
 		scroll_x:          tab.scroll_x
@@ -106,6 +112,9 @@ fn (closed &ClosedFileTab) read_tab() !Tab {
 	document.read_only = closed.read_only
 	return Tab{
 		document:          document
+		search_query:      closed.search_query.clone()
+		search_options:    closed.search_options
+		replacement:       closed.replacement.clone()
 		scroll_row:        closed.scroll_row
 		scroll_column:     closed.scroll_column
 		scroll_x:          closed.scroll_x
