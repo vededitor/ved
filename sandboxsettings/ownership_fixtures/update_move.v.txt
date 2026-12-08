@@ -1,0 +1,8 @@
+module main
+import sandboxsettings
+fn main() {
+	update := sandboxsettings.PermissionsUpdate{kind: .add_host, new_host: 'example.com'.to_owned()}
+	mut user := sandboxsettings.UserSettings{}
+	update.apply(mut user)
+	update.apply(mut user) // expected: use of moved value
+}

@@ -1,0 +1,142 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 de05a77",
+    "launcher_version": "V 0.5.3 de05a77",
+    "revision": "de05a774137c75386d2bac3ea7ada2a53b23bea6",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "ownership_entrypoint": "v",
+    "ownership_checker": "built_into_managed_compiler_by_update_v.sh",
+    "embedded_revision": "de05a77",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "-version and compiled @VCURRENTHASH identity probe",
+    "executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea",
+    "ownership_executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "VJOBS": "2",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after600_batch2.py": "f64ee6d4fa97900389ed3fc626a95ca1f24e1fed488ffa8b9e571bac6bd4d720",
+    "scripts/audit_after600_batch2.py": "903a055e6f5018bb678e60c9a3619871213dfa93e9ce1af86f1ea5e0a19ed427",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/sandboxsettings_translation.json": "e234d8d6906475e442fcb35f5bc7c558dadb0ea014960890c31c49167fd55ee3"
+  },
+  "source_audit": {
+    "rank": 624,
+    "module": "sandboxsettings",
+    "source_path": "crates/settings_ui/src/pages/sandbox_settings.rs",
+    "source_blob": "f758665febe752d11b0a55a40a50c97a1e02217f",
+    "production_functions": 21,
+    "production_comment_tokens": 26,
+    "passed": true
+  },
+  "module": {
+    "rank": 624,
+    "module": "sandboxsettings",
+    "source_path": "crates/settings_ui/src/pages/sandbox_settings.rs",
+    "source_blob": "f758665febe752d11b0a55a40a50c97a1e02217f",
+    "production_functions": 21,
+    "production_comment_tokens": 26,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "sandboxsettings/behavior_test.v",
+        "behavior_groups": 14,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "sandboxsettings/ownership_fixtures/row_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/after600_batch2/sandboxsettings/sandboxsettings_row_move.v:7:10: error: use of moved value: `row`; move occurs because `row` has type `sandboxsettings.Element`, which does not implement `Copy`; value moved into function `sandboxsettings.render_list_section`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "sandboxsettings/ownership_fixtures/update_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/after600_batch2/sandboxsettings/sandboxsettings_update_move.v:7:2: error: use of moved value: `update`; move occurs because `update` has type `sandboxsettings.PermissionsUpdate`, which does not implement `Copy`; value moved into function `sandboxsettings.PermissionsUpdate.apply`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "utilpaths": {
+        "utilpaths/matcher.v": "da5382bece342d9ba4ee6cbc48c6558c9a18d51290457fcf9c76e58c4d18dce2",
+        "utilpaths/path_ops.v": "7f1b6ba2c123311d8fb8d50c926bd80446d604fd0615b33560556e4f21cf8995",
+        "utilpaths/position.v": "fc1d66ea1d3b07ac8404a1b1e6609b9dfb2d6106d9a47f087e0054eb17ac4d68",
+        "utilpaths/serialization.v": "ba0b3fd15859a92604a009e1c43fbe0a872f11ab752d20db2e5ae6560d7b5476",
+        "utilpaths/sorting.v": "3999ef91f94a0a28d16ce92349f3b477600ae7ef002f0a10d284cb15e23922fc",
+        "utilpaths/source_comments.v": "cb1cc079af5628156fa64e5d3220486a67bd26fa5df15ef9839d366efa7d60e5",
+        "utilpaths/traits.v": "f627946ee9ddbc33ea3853ffaf9447cadd91461fde1ee72dfeabb43914bf5124",
+        "utilpaths/types.v": "991cdda46260704c2772ede3df7c1fa7f64ceb285f993496ca4e81c8b59fcade",
+        "utilpaths/urls.v": "fdae3690b5c853e95d7d3e08614aa9c8ef33b9d989c7521bacdeb50d03debdbb",
+        "utilpaths/util_paths_test.v": "a38e70f51ebc75f7e87b2db8c9afc1ea5dc147bca7aa52ae3b37838fe0d3c989"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "sandboxsettings/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 14
+  },
+  "fingerprints": {
+    "sandboxsettings/behavior_test.v": "02b9885673a465cd719b6044d742103c13079849b70b3831bf006ee67ad2c1e2",
+    "sandboxsettings/events.v": "11269add37e7034feba4fcb1c08246fe9d90529415cb9072117f724ee98b1249",
+    "sandboxsettings/ownership_fixtures/positive.v.txt": "816df2f8ec3d3c97f7ff2864f3de170be282ceaf55359e55a95af17645730c1a",
+    "sandboxsettings/ownership_fixtures/row_move.v.txt": "7e20033168ee625278483f6295f0dfe4e5fee5c948532ff4a5b850096a3f9d81",
+    "sandboxsettings/ownership_fixtures/update_move.v.txt": "3b6d971c91673823776b9b65ad1fcd1e098cc17b8abaacae797fd92cc1ab102d",
+    "sandboxsettings/permissions.v": "b6c32d172432e4d109053b308eac8c37f1e523cbfa804e325c51a63abc2d460f",
+    "sandboxsettings/render.v": "370f3fcfe3b37eff2d656fe62aac80f580e6fbe492be45586a6dbe78a1cf023a",
+    "sandboxsettings/types.v": "0b1c6c6362329d86d64abb15a6bd1e2e1cf5c9d5e22a5825ae2f43dd78f10c56"
+  }
+}
