@@ -319,6 +319,33 @@ fn test_resolve_selected_file_prefers_the_document_folder_and_falls_back_to_proj
 	assert absolute.path == os.real_path(project_copy) && absolute.location == none
 }
 
+fn test_file_at_caret_opens_quoted_paths_and_bare_diagnostic_ranges() {
+	root := document_test_directory()
+	defer { os.rmdir_all(root) or {} }
+	quoted_path := os.join_path(root, 'trace log.txt')
+	bare_path := os.join_path(root, 'trace.txt')
+	os.write_file(quoted_path, 'first\nsecond\n') or { panic(err) }
+	os.write_file(bare_path, 'first\nsecond\nthird\n') or { panic(err) }
+	text := '// See `trace log.txt:2:3` and (trace.txt:2-3:).'
+	mut document := new_document(text.clone()) or { panic(err) }
+	document.path = os.join_path(root, 'source.v')
+	empty := ''
+	document.set_cursor('// See `trace '.len, false)
+	quoted := document.file_at_caret(&empty) or { panic(err) }
+	assert quoted.path == os.real_path(quoted_path)
+	assert (quoted.location or { panic('Expected a location.') }) == FileLocation{ line: 2, column: 3 }
+	document.set_cursor(text.len - 2, false)
+	bare := document.file_at_caret(&empty) or { panic(err) }
+	assert bare.path == os.real_path(bare_path)
+	assert (bare.location or { panic('Expected a line range.') }) == FileLocation{ line: 2, end_line: 3 }
+	$if !windows {
+		literal_path := bare_path + ':2-3:'
+		os.write_file(literal_path, 'literal filename') or { panic(err) }
+		literal := document.file_at_caret(&empty) or { panic(err) }
+		assert literal.path == os.real_path(literal_path) && literal.location == none
+	}
+}
+
 fn test_file_location_label_covers_only_selected_lines() {
 	mut document := new_document('first\r\ncafé\r\n🙂\r\nlast\r\n') or { panic(err) }
 	path := 'src/文.txt'

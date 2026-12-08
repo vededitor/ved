@@ -16,6 +16,7 @@ const command_specs = [
 	CommandSpec{ .open_path, 'Open File or Folder', 'Ctrl+O' },
 	CommandSpec{ .find_file, 'Find File', 'Ctrl+P' },
 	CommandSpec{ .open_selected_file, 'Open Selected File', '' },
+	CommandSpec{ .open_file_at_caret, 'Open File at Caret', '' },
 	CommandSpec{ .go_to_file_symbol, 'Go to Symbol in File', 'Ctrl+Shift+O' },
 	CommandSpec{ .go_to_symbol_under_caret, 'Go to Symbol Under Caret', '' },
 	CommandSpec{ .go_to_next_symbol, 'Go to Next Symbol', '' },

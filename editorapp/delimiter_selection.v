@@ -93,25 +93,28 @@ fn (mut highlights SyntaxHighlights) extend_plain_quotes(document &Document, end
 	for row in highlights.plain_quote_rows .. imin(end_row, document.line_count()) {
 		line := document.line(row)
 		defer { drop_owned(line) }
-		line_start := document.line_start(row)
-		mut offset := 0
-		for offset < line.len {
-			quote := line[offset]
-			if quote == `\\` && offset + 1 < line.len {
-				offset += 2
-				continue
-			}
-			if is_quote_delimiter(quote) && (quote != `'` || offset == 0 || !identifier_continue(line[offset - 1])) {
-				mut state := LineSyntaxState{
-					quote: quote
-					quoted_start: line_start + offset
-					content_start: line_start + offset + 1
-				}
-				offset = string_end(&line, line_start, offset + 1, .plain, mut state, mut highlights.quoted_ranges)
-			} else {
-				offset++
-			}
-		}
+		scan_plain_quotes(&line, document.line_start(row), mut highlights.quoted_ranges)
 		highlights.plain_quote_rows = row + 1
+	}
+}
+
+fn scan_plain_quotes(line &string, line_start int, mut ranges []QuotedRange) {
+	mut offset := 0
+	for offset < line.len {
+		quote := (*line)[offset]
+		if quote == `\\` && offset + 1 < line.len {
+			offset += 2
+			continue
+		}
+		if is_quote_delimiter(quote) && (quote != `'` || offset == 0 || !identifier_continue((*line)[offset - 1])) {
+			mut state := LineSyntaxState{
+				quote: quote
+				quoted_start: line_start + offset
+				content_start: line_start + offset + 1
+			}
+			offset = string_end(line, line_start, offset + 1, .plain, mut state, mut ranges)
+		} else {
+			offset++
+		}
 	}
 }

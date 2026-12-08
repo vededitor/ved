@@ -1149,6 +1149,15 @@ wait_for_tab 'guide notes.txt'
 wait_for_clipboard $'second line\nthird line'
 xdotool key --clearmodifiers ctrl+alt+bracketleft
 wait_for_tab selected-reference.txt
+xdotool key --clearmodifiers ctrl+l
+xdotool type --clearmodifiers --delay 15 '1:10'
+xdotool key --clearmodifiers Return ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Open File at Caret'
+xdotool key --clearmodifiers Return shift+End ctrl+c
+wait_for_tab 'guide notes.txt'
+wait_for_clipboard 'econd line'
+xdotool key --clearmodifiers ctrl+alt+bracketleft
+wait_for_tab selected-reference.txt
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

@@ -69,6 +69,58 @@ pub fn resolve_selected_file(selection &string, source_path &string, project_roo
 	return error('No existing file matches the selected path.')
 }
 
+pub fn (d &Document) file_at_caret(project_root &string) !OpenTarget {
+	row := d.position(d.cursor).row
+	line := d.line(row)
+	defer { drop_owned(line) }
+	column := d.cursor - d.line_start(row)
+	mut quotes := []QuotedRange{}
+	defer { drop_owned(quotes) }
+	scan_plain_quotes(&line, 0, mut quotes)
+	for quote in quotes {
+		if quote.start > column { break }
+		if column <= quote.end {
+			if target := d.file_reference(&line, quote.content, project_root) { return target }
+			break
+		}
+	}
+	if range := bare_file_reference(&line, column) {
+		if target := d.file_reference(&line, range, project_root) { return target }
+		// Diagnostic locations and filenames in prose often end in a colon or period.
+		mut end := range.end
+		for end > range.start && line[end - 1] in [`:`, `.`] { end-- }
+		if end < range.end {
+			if target := d.file_reference(&line, SelectionRange{ start: range.start, end: end }, project_root) { return target }
+		}
+	}
+	return error('No existing file path at the caret.')
+}
+
+fn (d &Document) file_reference(line &string, range SelectionRange, project_root &string) ?OpenTarget {
+	if range.start == range.end { return none }
+	reference := (*line)[range.start..range.end]
+	target := selected_file_target(&reference, &d.path, project_root)
+	drop_owned(reference)
+	return target
+}
+
+fn bare_file_reference(line &string, column int) ?SelectionRange {
+	mut first := column
+	if first == line.len || file_reference_separator((*line)[first]) {
+		if first == 0 || file_reference_separator((*line)[first - 1]) { return none }
+		first--
+	}
+	mut end := first + 1
+	for first > 0 && !file_reference_separator((*line)[first - 1]) { first-- }
+	for end < line.len && !file_reference_separator((*line)[end]) { end++ }
+	return SelectionRange{ start: first, end: end }
+}
+
+fn file_reference_separator(byte u8) bool {
+	return byte in [` `, `\t`, `\n`, `\r`, `\v`, `\f`, `(`, `)`, `[`, `]`, `{`, `}`, `<`, `>`, `,`, `;`, `=`]
+		|| is_quote_delimiter(byte)
+}
+
 fn selected_file_target(reference &string, source_path &string, project_root &string) ?OpenTarget {
 	if os.is_abs_path(*reference) || (source_path.len == 0 && project_root.len == 0) {
 		return existing_file_target(reference)

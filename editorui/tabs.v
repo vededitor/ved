@@ -39,6 +39,12 @@ fn (mut editor Editor) open_selected_file() ! {
 	editor.open_file(target.path, false, location)!
 }
 
+fn (mut editor Editor) open_file_at_caret() ! {
+	target := editor.document().file_at_caret(&editor.project.tree.root)!
+	location := target.location
+	editor.open_file(target.path, false, location)!
+}
+
 fn (mut editor Editor) open_file(target string, allow_new bool, location ?editorapp.FileLocation) ! {
 	origin := editor.navigation_location()
 	if index := editor.tab_for_path(&target) {

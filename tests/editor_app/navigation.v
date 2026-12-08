@@ -184,6 +184,31 @@ fn check_open_selected_file(root &string) ! {
 	println('editor integration: opening selected paths resolves positioned references, reuses dirty tabs, and handles missing files')
 }
 
+fn check_open_file_at_caret(root &string) ! {
+	source := os.join_path(*root, 'caret-path-source.md')
+	target := os.join_path(*root, 'caret-path-target.txt')
+	text := 'See [the log](caret-path-target.txt:2-3)\nmissing.txt\n'
+	os.write_file(source, text.clone())!
+	os.write_file(target, 'heading\nsecond\nthird\nlast\n')!
+	mut editor := editorui.new_editor(editorapp.open_document(source.clone())!, platform.headless(480, 320)!, 480, 320)!
+	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 20 })
+	origin := editor.document().cursor
+	assert !editor.document().has_selection()
+	open_command_palette(mut editor, 'Open File at Caret')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().path == os.real_path(target) && editor.document().selected_text() == 'second\nthird\n'
+	send(mut editor, `[`, platform.mod_control | platform.mod_alt, '')
+	assert editor.document().path == os.real_path(source) && editor.document().cursor == origin
+
+	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 5 })
+	open_command_palette(mut editor, 'Open File at Caret')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.status == 'No existing file path at the caret.'
+	assert editor.document().text() == text && editor.document().path == os.real_path(source)
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 1, column: 4 }
+	println('editor integration: opening a path at the caret follows Markdown references, supports Go Back, and handles missing files')
+}
+
 fn check_open_file_line_range(root &string) ! {
 	source := os.join_path(*root, 'line-range-source.txt')
 	target := os.join_path(*root, 'line-range-target.txt')
