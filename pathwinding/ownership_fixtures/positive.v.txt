@@ -1,0 +1,11 @@
+module main
+import pathwinding
+fn consume(value pathwinding.PathTiles) { assert value.tiles().len == 0 }
+fn main() {
+	input := []pathwinding.PathCurve{}
+	owner := pathwinding.bin(&input,false,1)
+	assert owner.tiles().len == 0
+	assert owner.curves().len == 0
+	assert input.len == 0
+	consume(owner)
+}

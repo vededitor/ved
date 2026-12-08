@@ -1,0 +1,9 @@
+module main
+import pathwinding
+fn consume(value pathwinding.PathTiles) { println(value.bounds()) }
+fn main() {
+	input := []pathwinding.PathCurve{}
+	owner := pathwinding.bin(&input,false,1)
+	consume(owner)
+	println(owner.bounds()) // expected: use of moved value
+}

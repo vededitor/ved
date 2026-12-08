@@ -1,0 +1,127 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 62aae15",
+    "launcher_version": "V 0.5.3 62aae15",
+    "revision": "62aae152803a97022b02aac7528ad01ff333ccbe",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "62aae15",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "7009102439fd126d0b8432bdc50aa6591f1394d4a8d1f8d8155c65e08d29d0e6",
+    "ownership_executable_sha256": "7009102439fd126d0b8432bdc50aa6591f1394d4a8d1f8d8155c65e08d29d0e6"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch17.py": "c410ebeea650d0273c34f2db1179b789235b8652df6e62a42ef0a977fb77beb4",
+    "scripts/audit_top800_after400_batch17.py": "6a2c3235aae5ccff5e238a04c78ce25975645128733d7797d28bcfe3a36901c0",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/pathwinding_translation.json": "a6877ec76ea42956dda294f80d9ab605b342e90a3711c8ca6da776fc4b6b73f2"
+  },
+  "source_audit": {
+    "rank": 462,
+    "module": "pathwinding",
+    "source_path": "crates/gpui/src/path_winding.rs",
+    "source_blob": "5fe10dc197a24e57956ee0907115227922c11543",
+    "production_functions": 42,
+    "production_comment_tokens": 101,
+    "passed": true
+  },
+  "module": {
+    "rank": 462,
+    "module": "pathwinding",
+    "source_path": "crates/gpui/src/path_winding.rs",
+    "source_blob": "5fe10dc197a24e57956ee0907115227922c11543",
+    "production_functions": 42,
+    "production_comment_tokens": 101,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "pathwinding/behavior_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "pathwinding/ownership_fixtures/move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch17/pathwinding/pathwinding_move.v:8:10: error: use of moved value: `owner`; move occurs because `owner` has type `pathwinding.PathTiles`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "pathwinding/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "pathwinding/behavior_test.v": "fae388391878ebda9a06af009a91764486f8630cb862d9d8c4827a437f14dd11",
+    "pathwinding/ownership_fixtures/move.v.txt": "6ce70cb3fe12feda7f055d9cbe5a6ae435f4e65c0eb0a3658dd034393fc326d8",
+    "pathwinding/ownership_fixtures/positive.v.txt": "76990c97619ad1dc31329d4b214c96887ec6dec81b68478f204d54b1198ba172",
+    "pathwinding/source_comments.v": "985c866edb3ffdf5c0cf0704a06321e6481d3ab3e86ae1e9f6bf29dc5054874b",
+    "pathwinding/winding.v": "80ecba3daafabe51793b830276ac3eab36fc198fcc1043e8fffbc41e3cddfccf"
+  }
+}
