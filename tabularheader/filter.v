@@ -198,6 +198,10 @@ pub fn (mut delegate ColumnFilterDelegate) update_matches(query string) SearchTa
 }
 
 pub fn (task SearchTask) run() SearchResult {
+	return run_search_task(task)
+}
+
+fn run_search_task(task SearchTask) SearchResult {
 	matches := if task.ready {
 		[]Match{}
 	} else {
@@ -207,6 +211,10 @@ pub fn (task SearchTask) run() SearchResult {
 }
 
 pub fn (mut delegate ColumnFilterDelegate) apply_matches(result SearchResult) {
+	apply_search_result(mut delegate, result)
+}
+
+fn apply_search_result(mut delegate ColumnFilterDelegate, result SearchResult) {
 	if result.ready { return }
 	owner := result.lifetime.upgrade() or { return }
 	if !arc.ptr_eq(&owner, &delegate.lifetime) || delegate.query != result.query { return }

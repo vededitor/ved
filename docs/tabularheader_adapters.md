@@ -32,6 +32,12 @@ delegate identity. Completion checks the live owner and current query before
 replacing results. An empty-query ready task cannot overwrite the already
 rebuilt list. Borrowed natural-order and row/filter views have explicit lifetimes.
 
+Task execution and result application use ordinary owning helpers behind their
+public methods. This preserves cleanup of task candidate/cancellation handles
+and upgraded delegate identities with the pinned compiler's method cleanup
+qualification limitation. No owning handle is left behind after a ready, stale,
+foreign or expired completion.
+
 The native table-view facade retains the existing `buttonlike.NativeLease` through
 `retained_view_entity`. Its Arc clones keep the real sibling entity alive for
 picker and button callbacks; identity-only values remain available for standalone
@@ -54,3 +60,7 @@ order, footer totals, clear/dismiss actions, control-character display versus
 copy content, the complete sort cycle and popup focus/failure handling. Owned
 search and escaping native-view borrow fixtures are paired with a positive
 retained-native-view and borrowed-row control. Compiler and sanitizer outcomes live in the separate batch gate.
+
+Lifetime regressions check the candidate Arc count after each task runs, the
+delegate's strong count after accepted and rejected completions, and weak expiry
+after the last delegate owner is dropped.

@@ -113,6 +113,44 @@ fn test_actual_fuzzy_matching_cancellation_and_stale_completions() {
 	assert delegate.match_count() == 7
 }
 
+fn test_search_completion_releases_candidates_and_delegate_lifetime() {
+	mut delegate := fixture_delegate(.alpha_then_count)
+	weak := delegate.lifetime.downgrade()
+	assert delegate.string_candidates.strong_count() == 1
+	stale := delegate.update_matches('Value')
+	current := delegate.update_matches('Alpha')
+	assert delegate.string_candidates.strong_count() == 3
+	stale_result := stale.run()
+	assert delegate.string_candidates.strong_count() == 2
+	delegate.apply_matches(stale_result)
+	assert delegate.lifetime.strong_count() == 1
+	current_result := current.run()
+	assert delegate.string_candidates.strong_count() == 1
+	delegate.apply_matches(current_result)
+	assert delegate.lifetime.strong_count() == 1 && delegate.match_count() == 1
+	ready := delegate.update_matches('')
+	delegate.apply_matches(ready.run())
+	assert delegate.string_candidates.strong_count() == 1
+	assert delegate.lifetime.strong_count() == 1
+	drop_owned(delegate)
+	assert weak.upgrade() == none
+}
+
+fn test_search_completion_rejects_foreign_and_expired_delegate_owners() {
+	mut original := fixture_delegate(.alpha_then_count)
+	mut other := fixture_delegate(.alpha_then_count)
+	weak := original.lifetime.downgrade()
+	foreign := original.update_matches('Alpha').run()
+	other.apply_matches(foreign)
+	assert original.lifetime.strong_count() == 1
+	assert other.lifetime.strong_count() == 1 && other.match_count() == 7
+	late := original.update_matches('Value2').run()
+	drop_owned(original)
+	assert weak.upgrade() == none
+	other.apply_matches(late)
+	assert other.lifetime.strong_count() == 1 && other.match_count() == 7
+}
+
 fn test_refresh_preserves_order_and_count_placeholder_and_logs_errors() {
 	mut delegate := fixture_delegate(.alpha_then_count)
 	mut runtime := TestRuntime{
