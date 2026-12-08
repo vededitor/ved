@@ -47,10 +47,22 @@ pub:
 	grapheme_len int
 }
 
+struct WordTokenExtent {
+	kind WordBreakKind
+	start int
+	end int
+	grapheme_len int
+}
+
 pub fn (mut tokenizer WordBreakingTokenizer['a]) next['a]() ?WordBreakToken['a] {
-	if tokenizer.offset >= tokenizer.input.len { return none }
-	start := tokenizer.offset
-	remaining := &tokenizer.input[start..]
+	extent := next_word_extent(tokenizer.input, tokenizer.offset) or { return none }
+	tokenizer.offset = extent.end
+	return WordBreakToken['a]{extent.kind, &tokenizer.input[extent.start..extent.end], extent.grapheme_len}
+}
+
+fn next_word_extent(input &string, start int) ?WordTokenExtent {
+	if start >= input.len { return none }
+	remaining := &(*input)[start..]
 	boundaries := textrope.grapheme_boundaries(remaining)
 	if boundaries.len < 2 { return none }
 	first := &remaining[..boundaries[1]]
@@ -75,10 +87,9 @@ pub fn (mut tokenizer WordBreakingTokenizer['a]) next['a]() ?WordBreakToken['a] 
 			count++
 		}
 	}
-	tokenizer.offset += end
 	kind := if end == 1 && (*remaining)[0] == `\n` { WordBreakKind.newline }
 		else if whitespace { WordBreakKind.inline_whitespace } else { WordBreakKind.word }
-	return WordBreakToken['a]{kind, &tokenizer.input[start..start + end], count}
+	return WordTokenExtent{kind, start, start + end, count}
 }
 
 fn trim_end(text &string) string {

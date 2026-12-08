@@ -65,8 +65,17 @@ fn (s &Snapshot) line_len(row u32) int {
 fn (s &Snapshot) offset(point Point) int { assert int(point.column) <= s.line_len(point.row); return s.starts[int(point.row)] + int(point.column) }
 fn (s &Snapshot) range_text(range PointRange) string { return s.text[s.offset(range.start)..s.offset(range.end)] }
 fn (s &Snapshot) line(row u32) string { start := s.starts[int(row)]; return s.text[start..start + s.line_len(row)] }
-fn (s &Snapshot) blank(row u32) bool { text := s.line(row); return reorderpatch.rust_is_blank(&text) }
-fn (s &Snapshot) contains(point Point, text &string) bool { offset := s.offset(point); return s.text[offset..].starts_with(*text) }
+fn (s &Snapshot) blank(row u32) bool { return snapshot_is_blank(s, row) }
+fn snapshot_is_blank(s &Snapshot, row u32) bool {
+	text := s.line(row)
+	return reorderpatch.rust_is_blank(&text)
+}
+fn (s &Snapshot) contains(point Point, text &string) bool { return snapshot_contains(s, point, text) }
+fn snapshot_contains(s &Snapshot, point Point, text &string) bool {
+	offset := s.offset(point)
+	suffix := &s.text[offset..]
+	return suffix.starts_with(*text)
+}
 
 enum CommentKind { line block_line block_start block_end }
 struct CommentFormat implements IClone { kind CommentKind prefix string config BlockCommentConfig }
@@ -224,6 +233,10 @@ fn strip_prefixes(text &string, format &RowFormat, indent IndentSize, prefix &st
 }
 
 pub fn (editor &Editor) rewrap(options RewrapOptions, mut host Host) {
+	rewrap_editor(editor, options, mut host)
+}
+
+fn rewrap_editor(editor &Editor, options RewrapOptions, mut host Host) {
 	if editor.read_only || editor.single_line { return }
 	buffer := snapshot(host.snapshot_text())
 	selections := host.selections()
