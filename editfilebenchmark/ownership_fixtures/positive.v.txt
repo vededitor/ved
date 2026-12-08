@@ -1,0 +1,14 @@
+module main
+import editfilebenchmark
+fn release(_ editfilebenchmark.HandleKind,_ u64) {}
+fn main() {
+	text:='αβγx'.to_owned()
+	mut chunks:=editfilebenchmark.chunk_ends(&text,4)
+	assert chunks.next() or {0}==4
+	assert chunks.next() or {0}==7
+	assert text=='αβγx'
+	handle:=editfilebenchmark.native_handle(1,.buffer,release)
+	other:=handle.clone()
+	assert handle.strong_count()==2 && other.id()==1
+	println('benchmark chunk lifetime and Arc handle ownership passed')
+}

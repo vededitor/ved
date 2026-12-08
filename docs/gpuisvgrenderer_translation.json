@@ -1,0 +1,338 @@
+{
+  "module": "gpuisvgrenderer",
+  "rank": 428,
+  "source_path": "crates/gpui/src/svg_renderer.rs",
+  "source_blob": "686f891a26b8e1a8382de9789b2b08386a19f495",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      546
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "is_emoji_presentation",
+      "rust_owner": "free",
+      "source_line": 38,
+      "file": "gpuisvgrenderer/fonts.v",
+      "symbols": [
+        "is_emoji_presentation"
+      ]
+    },
+    {
+      "rust": "font_has_char",
+      "rust_owner": "free",
+      "source_line": 45,
+      "file": "gpuisvgrenderer/fonts.v",
+      "symbols": [
+        "font_has_char"
+      ]
+    },
+    {
+      "rust": "select_emoji_font",
+      "rust_owner": "free",
+      "source_line": 55,
+      "file": "gpuisvgrenderer/fonts.v",
+      "symbols": [
+        "select_emoji_font"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<f32> for SvgSize",
+      "source_line": 133,
+      "file": "gpuisvgrenderer/render.v",
+      "symbols": [
+        "from_scale_factor"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl SvgRenderer",
+      "source_line": 139,
+      "file": "gpuisvgrenderer/fonts.v",
+      "symbols": [
+        "new_renderer"
+      ]
+    },
+    {
+      "rust": "parse_svg",
+      "rust_owner": "impl SvgRenderer",
+      "source_line": 224,
+      "file": "gpuisvgrenderer/render.v",
+      "symbols": [
+        "SvgRenderer.parse_svg"
+      ]
+    },
+    {
+      "rust": "measure_text_width",
+      "rust_owner": "impl SvgRenderer",
+      "source_line": 229,
+      "file": "gpuisvgrenderer/render.v",
+      "symbols": [
+        "SvgRenderer.measure_text_width"
+      ]
+    },
+    {
+      "rust": "render_parsed",
+      "rust_owner": "impl SvgRenderer",
+      "source_line": 252,
+      "file": "gpuisvgrenderer/render.v",
+      "symbols": [
+        "SvgRenderer.render_parsed"
+      ]
+    },
+    {
+      "rust": "render_single_frame",
+      "rust_owner": "impl SvgRenderer",
+      "source_line": 279,
+      "file": "gpuisvgrenderer/render.v",
+      "symbols": [
+        "SvgRenderer.render_single_frame"
+      ]
+    },
+    {
+      "rust": "render_alpha_mask",
+      "rust_owner": "impl SvgRenderer",
+      "source_line": 289,
+      "file": "gpuisvgrenderer/render.v",
+      "symbols": [
+        "SvgRenderer.render_alpha_mask"
+      ]
+    },
+    {
+      "rust": "render_pixmap",
+      "rust_owner": "impl SvgRenderer",
+      "source_line": 322,
+      "file": "gpuisvgrenderer/render.v",
+      "symbols": [
+        "SvgRenderer.render_pixmap"
+      ]
+    },
+    {
+      "rust": "rasterize_tree",
+      "rust_owner": "free",
+      "source_line": 328,
+      "file": "gpuisvgrenderer/render.v",
+      "symbols": [
+        "rasterize_tree"
+      ]
+    },
+    {
+      "rust": "owned_face",
+      "rust_owner": "impl FontDatabase",
+      "source_line": 377,
+      "file": "gpuisvgrenderer/fonts.v",
+      "symbols": [
+        "FontDatabase.owned_face"
+      ]
+    },
+    {
+      "rust": "own_font_file",
+      "rust_owner": "impl FontDatabase",
+      "source_line": 393,
+      "file": "gpuisvgrenderer/fonts.v",
+      "symbols": [
+        "FontDatabase.own_font_file"
+      ]
+    },
+    {
+      "rust": "cached_fallback_face",
+      "rust_owner": "free",
+      "source_line": 441,
+      "file": "gpuisvgrenderer/fonts.v",
+      "symbols": [
+        "cached_fallback_face"
+      ]
+    },
+    {
+      "rust": "underline_width",
+      "rust_owner": "free",
+      "source_line": 469,
+      "file": "gpuisvgrenderer/render.v",
+      "symbols": [
+        "underline_width"
+      ]
+    },
+    {
+      "rust": "push_xml_escaped",
+      "rust_owner": "free",
+      "source_line": 486,
+      "file": "gpuisvgrenderer/render.v",
+      "symbols": [
+        "push_xml_escaped"
+      ]
+    },
+    {
+      "rust": "load_bundled_fonts",
+      "rust_owner": "free",
+      "source_line": 500,
+      "file": "gpuisvgrenderer/fonts.v",
+      "symbols": [
+        "load_bundled_fonts"
+      ]
+    },
+    {
+      "rust": "fix_generic_font_families",
+      "rust_owner": "free",
+      "source_line": 514,
+      "file": "gpuisvgrenderer/fonts.v",
+      "symbols": [
+        "fix_generic_font_families"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 83,
+      "text": "/// When rendering SVGs, we render them at twice the size to get a higher-quality result."
+    },
+    {
+      "source_line": 94,
+      "text": "/// A struct holding everything necessary to render SVGs."
+    },
+    {
+      "source_line": 100,
+      "text": "/// A parsed SVG document that can be rasterized at any scale."
+    },
+    {
+      "source_line": 101,
+      "text": "///"
+    },
+    {
+      "source_line": 102,
+      "text": "/// Produced by [`SvgRenderer::parse_svg`] and rasterized by"
+    },
+    {
+      "source_line": 103,
+      "text": "/// [`SvgRenderer::render_parsed`]. Parsing resolves fonts and converts text"
+    },
+    {
+      "source_line": 104,
+      "text": "/// to paths, so callers that need to rasterize the same SVG at multiple"
+    },
+    {
+      "source_line": 105,
+      "text": "/// scales should retain this value to avoid re-paying the parse cost."
+    },
+    {
+      "source_line": 108,
+      "text": "/// The font of an SVG `<text>` element, as the values of its presentation attributes."
+    },
+    {
+      "source_line": 111,
+      "text": "/// The `font-family` list."
+    },
+    {
+      "source_line": 113,
+      "text": "/// The `font-size`, in pixels."
+    },
+    {
+      "source_line": 115,
+      "text": "/// The `font-weight`."
+    },
+    {
+      "source_line": 117,
+      "text": "/// The `font-style`."
+    },
+    {
+      "source_line": 121,
+      "text": "/// The size in which to rasterize the SVG."
+    },
+    {
+      "source_line": 124,
+      "text": "/// A width in device pixels. The SVG retains its aspect ratio."
+    },
+    {
+      "source_line": 126,
+      "text": "/// An exact width and height in device pixels."
+    },
+    {
+      "source_line": 128,
+      "text": "/// A logical scaling factor to apply to the size provided by the SVG."
+    },
+    {
+      "source_line": 139,
+      "text": "/// Creates a new SVG renderer with the provided asset source."
+    },
+    {
+      "source_line": 147,
+      "text": "// Build the enriched font DB lazily on first SVG render rather than"
+    },
+    {
+      "source_line": 148,
+      "text": "// eagerly at construction time. This avoids the expensive deep-clone"
+    },
+    {
+      "source_line": 149,
+      "text": "// of the system font database for code paths that never render SVGs"
+    },
+    {
+      "source_line": 150,
+      "text": "// (e.g. tests)."
+    },
+    {
+      "source_line": 173,
+      "text": "// fontdb doesn't recognize CSS system font keywords like \"system-ui\""
+    },
+    {
+      "source_line": 174,
+      "text": "// or \"ui-sans-serif\", so fall back to sans-serif before any face."
+    },
+    {
+      "source_line": 224,
+      "text": "/// Parses SVG data into a [`ParsedSvg`] that can be rasterized at any scale."
+    },
+    {
+      "source_line": 229,
+      "text": "/// Returns the advance of `text` drawn by this renderer as a single line of SVG `<text>`."
+    },
+    {
+      "source_line": 252,
+      "text": "/// Rasterizes a previously parsed SVG into an image buffer."
+    },
+    {
+      "source_line": 279,
+      "text": "/// Renders the given bytes into an image buffer."
+    },
+    {
+      "source_line": 299,
+      "text": "// Convert the pixmap's pixels into an alpha mask."
+    },
+    {
+      "source_line": 329,
+      "text": "// Cap the size of the rendered pixmap to avoid texture allocation panics"
+    },
+    {
+      "source_line": 330,
+      "text": "// Related issue: #56466"
+    },
+    {
+      "source_line": 353,
+      "text": "// Render the SVG to a pixmap with the specified width and height."
+    },
+    {
+      "source_line": 514,
+      "text": "// fontdb defaults generic families to Microsoft fonts (\"Arial\", \"Times New Roman\")"
+    },
+    {
+      "source_line": 515,
+      "text": "// which aren't installed on most Linux systems. fontconfig normally overrides these,"
+    },
+    {
+      "source_line": 516,
+      "text": "// but when it fails the defaults remain and all generic family queries return None."
+    },
+    {
+      "source_line": 522,
+      "text": "// No serif font bundled; use sans-serif as best available fallback."
+    }
+  ],
+  "adapters": [
+    "usvg parser and font resolver callbacks",
+    "resvg rasterizer and GPUI pixel conversion",
+    "AssetSource, fontdb, ttf_parser and Unicode Emoji_Presentation property",
+    "process-shared system-font loader and filesystem reads"
+  ]
+}

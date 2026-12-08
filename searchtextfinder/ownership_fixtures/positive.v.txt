@@ -1,0 +1,8 @@
+module main
+import searchtextfinder
+fn main() {
+ seed:=searchtextfinder.QuerySeed{kind:.text,text:'a.b'.to_owned()}
+ query:=seed.clone().into_query(searchtextfinder.SearchOptions{bits:4})
+ assert query=='a\\.b'
+ assert seed.text=='a.b'
+}

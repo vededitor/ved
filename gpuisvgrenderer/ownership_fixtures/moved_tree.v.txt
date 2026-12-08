@@ -1,0 +1,9 @@
+module main
+import gpuisvgrenderer
+fn release(_ u64) {}
+fn consume(svg gpuisvgrenderer.ParsedSvg) f32 { return svg.width }
+fn main() {
+	svg := gpuisvgrenderer.parsed_svg(10, 10, gpuisvgrenderer.Group{}, 1, release)
+	assert consume(svg) == 10
+	println(svg.width) // expected: use of moved value
+}

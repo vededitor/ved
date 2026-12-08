@@ -1,0 +1,10 @@
+import deepseekprovider as provider
+import openaicompletion as core
+fn main() {
+ model:=provider.Model{kind:.v4_1_flash}
+ request:=core.LanguageModelRequest{messages:[core.LanguageModelRequestMessage{role:.user,content:[core.Content{text:'hello'.to_owned()}]}]}
+ result:=provider.into_deepseek(request,&model,20) or { panic(err) }
+ assert result.model=='deepseek-flash'
+ assert model.supports_images()
+ assert result.messages.len==1
+}

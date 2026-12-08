@@ -1,0 +1,8 @@
+module main
+import editfilebenchmark
+fn consume(fixture editfilebenchmark.EditFixture) { assert fixture.name=='owned' }
+fn main() {
+	fixture:=editfilebenchmark.EditFixture{name:'owned'}
+	consume(fixture)
+	println(fixture.name) // expected: use of moved value
+}

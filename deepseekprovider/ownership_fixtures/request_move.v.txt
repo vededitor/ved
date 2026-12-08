@@ -1,0 +1,7 @@
+import deepseekprovider as provider
+fn consume(request provider.Request) int { return request.model.len }
+fn main() {
+ request:=provider.Request{model:'deepseek-flash'.to_owned()}
+ assert consume(request)==14
+ assert consume(request)==14 // expected: use of moved value
+}

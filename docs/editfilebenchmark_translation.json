@@ -1,0 +1,296 @@
+{
+  "module": "editfilebenchmark",
+  "rank": 559,
+  "source_path": "crates/benchmarks/benches/edit_file_tool.rs",
+  "source_blob": "f364e260729f6fc5fd5357ed2447f284dc252557",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      680
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for BenchmarkHarness",
+      "source_line": 73,
+      "file": "editfilebenchmark/harness.v",
+      "symbols": [
+        "BenchmarkHarness.drop"
+      ]
+    },
+    {
+      "rust": "edit_file_tool_streaming",
+      "rust_owner": "free",
+      "source_line": 96,
+      "file": "editfilebenchmark/harness.v",
+      "symbols": [
+        "edit_file_tool_streaming"
+      ]
+    },
+    {
+      "rust": "setup_harness",
+      "rust_owner": "free",
+      "source_line": 131,
+      "file": "editfilebenchmark/harness.v",
+      "symbols": [
+        "setup_harness"
+      ]
+    },
+    {
+      "rust": "setup_editor_and_tool",
+      "rust_owner": "free",
+      "source_line": 172,
+      "file": "editfilebenchmark/harness.v",
+      "symbols": [
+        "setup_editor_and_tool"
+      ]
+    },
+    {
+      "rust": "init_context",
+      "rust_owner": "free",
+      "source_line": 299,
+      "file": "editfilebenchmark/harness.v",
+      "symbols": [
+        "init_context"
+      ]
+    },
+    {
+      "rust": "run_streamed_edit",
+      "rust_owner": "free",
+      "source_line": 334,
+      "file": "editfilebenchmark/harness.v",
+      "symbols": [
+        "run_streamed_edit"
+      ]
+    },
+    {
+      "rust": "block_on_executor",
+      "rust_owner": "free",
+      "source_line": 363,
+      "file": "editfilebenchmark/harness.v",
+      "symbols": [
+        "block_on_executor"
+      ]
+    },
+    {
+      "rust": "streamed_partial_payloads",
+      "rust_owner": "free",
+      "source_line": 378,
+      "file": "editfilebenchmark/streaming.v",
+      "symbols": [
+        "streamed_partial_payloads"
+      ]
+    },
+    {
+      "rust": "chunk_ends",
+      "rust_owner": "free",
+      "source_line": 413,
+      "file": "editfilebenchmark/streaming.v",
+      "symbols": [
+        "chunk_ends"
+      ]
+    },
+    {
+      "rust": "fixtures",
+      "rust_owner": "free",
+      "source_line": 428,
+      "file": "editfilebenchmark/fixtures.v",
+      "symbols": [
+        "fixtures"
+      ]
+    },
+    {
+      "rust": "make_fixture",
+      "rust_owner": "free",
+      "source_line": 477,
+      "file": "editfilebenchmark/fixtures.v",
+      "symbols": [
+        "make_fixture"
+      ]
+    },
+    {
+      "rust": "make_large_multi_edit_fixture",
+      "rust_owner": "free",
+      "source_line": 514,
+      "file": "editfilebenchmark/fixtures.v",
+      "symbols": [
+        "make_large_multi_edit_fixture"
+      ]
+    },
+    {
+      "rust": "large_function_lines",
+      "rust_owner": "free",
+      "source_line": 568,
+      "file": "editfilebenchmark/fixtures.v",
+      "symbols": [
+        "large_function_lines"
+      ]
+    },
+    {
+      "rust": "edit_range",
+      "rust_owner": "free",
+      "source_line": 606,
+      "file": "editfilebenchmark/fixtures.v",
+      "symbols": [
+        "edit_range"
+      ]
+    },
+    {
+      "rust": "rewrite_local_block",
+      "rust_owner": "free",
+      "source_line": 624,
+      "file": "editfilebenchmark/fixtures.v",
+      "symbols": [
+        "rewrite_local_block"
+      ]
+    },
+    {
+      "rust": "rewrite_many_small_lines",
+      "rust_owner": "free",
+      "source_line": 645,
+      "file": "editfilebenchmark/fixtures.v",
+      "symbols": [
+        "rewrite_many_small_lines"
+      ]
+    },
+    {
+      "rust": "insert_helper_blocks",
+      "rust_owner": "free",
+      "source_line": 656,
+      "file": "editfilebenchmark/fixtures.v",
+      "symbols": [
+        "insert_helper_blocks"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 66,
+      "text": "// Keeps the LSP buffer-registration handle and the fake language server alive"
+    },
+    {
+      "source_line": 67,
+      "text": "// for the lifetime of the benchmark so `didChange`/diagnostics keep flowing"
+    },
+    {
+      "source_line": 68,
+      "text": "// while edits are applied."
+    },
+    {
+      "source_line": 74,
+      "text": "// Release our handles to the entities first."
+    },
+    {
+      "source_line": 81,
+      "text": "// Close the editor window so the editor entity and the buffer handles"
+    },
+    {
+      "source_line": 82,
+      "text": "// it holds are released, then pump the executor so cancelled editor /"
+    },
+    {
+      "source_line": 83,
+      "text": "// action-log background tasks drop their captured handles before the"
+    },
+    {
+      "source_line": 84,
+      "text": "// leak detector runs on `TestAppContext` drop."
+    },
+    {
+      "source_line": 116,
+      "text": "// Return the harness as part of the output so its teardown (which has"
+    },
+    {
+      "source_line": 117,
+      "text": "// to pump the executor to release `Entity<Buffer>` handles captured by"
+    },
+    {
+      "source_line": 118,
+      "text": "// background tasks) runs in criterion's drop phase after the timer has"
+    },
+    {
+      "source_line": 119,
+      "text": "// stopped, rather than inside the timed region."
+    },
+    {
+      "source_line": 138,
+      "text": "// Let the LSP handshake, initial parse, and first layout settle before timing."
+    },
+    {
+      "source_line": 172,
+      "text": "/// Builds a project + edit tool, opens the target buffer in an editor view inside"
+    },
+    {
+      "source_line": 173,
+      "text": "/// a window, and attaches a fake Rust language server. This mirrors the real app:"
+    },
+    {
+      "source_line": 174,
+      "text": "/// the edited file is open in a pane with a language server, so each buffer edit"
+    },
+    {
+      "source_line": 175,
+      "text": "/// drives the editor's observer cascade (matching brackets, code actions, outline,"
+    },
+    {
+      "source_line": 176,
+      "text": "/// bracket colorization), a tree-sitter reparse, and an LSP `didChange` +"
+    },
+    {
+      "source_line": 177,
+      "text": "/// diagnostics round-trip \u2014 the costs that dominate a real agent edit."
+    },
+    {
+      "source_line": 228,
+      "text": "// Open the same buffer the tool will edit and register it with the language"
+    },
+    {
+      "source_line": 229,
+      "text": "// servers so edits produce `didChange` notifications."
+    },
+    {
+      "source_line": 244,
+      "text": "// Publish diagnostics on every edit, mirroring a real server reacting to"
+    },
+    {
+      "source_line": 245,
+      "text": "// `didChange`, so the editor's diagnostics path runs per edit."
+    },
+    {
+      "source_line": 262,
+      "text": "// Attach an editor view in a window and lay it out once so the viewport-gated"
+    },
+    {
+      "source_line": 263,
+      "text": "// observers (bracket colorization, selection highlights) have a visible range."
+    },
+    {
+      "source_line": 272,
+      "text": "// Lay out and paint a real frame so the editor establishes a viewport (this"
+    },
+    {
+      "source_line": 273,
+      "text": "// is what makes the viewport-gated observers like bracket colorization run)."
+    },
+    {
+      "source_line": 378,
+      "text": "/// Builds the streamed partial payloads for a (possibly multi-edit) session,"
+    },
+    {
+      "source_line": 379,
+      "text": "/// mirroring how the agent reveals one edit at a time: earlier edits stay"
+    },
+    {
+      "source_line": 380,
+      "text": "/// complete in the array while the current edit streams its `old_text` then its"
+    },
+    {
+      "source_line": 381,
+      "text": "/// `new_text` in chunks."
+    }
+  ],
+  "adapters": "docs/editfilebenchmark_adapters.md"
+}

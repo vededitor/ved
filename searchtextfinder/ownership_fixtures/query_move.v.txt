@@ -1,0 +1,8 @@
+module main
+import searchtextfinder
+fn main() {
+ seed:=searchtextfinder.QuerySeed{kind:.text,text:'owned'.to_owned()}
+ query:=seed.into_query(searchtextfinder.SearchOptions{})
+ println(query)
+ println(seed.text) // expected: use of moved value
+}
