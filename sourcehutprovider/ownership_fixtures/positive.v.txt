@@ -1,0 +1,15 @@
+module main
+import sourcehutprovider
+fn main() {
+	provider := sourcehutprovider.public_instance()
+	text := 'git@git.sr.ht:~owner/repo.git'.to_owned()
+	remote := provider.parse_remote_url(&text) or { panic('remote') }
+	copy := remote.clone()
+	first := provider.build_permalink(remote, sourcehutprovider.BuildPermalinkParams{sha: 'abc', path: 'file.rs'})
+	second := provider.build_commit_permalink(&copy, sourcehutprovider.BuildCommitPermalinkParams{sha: 'def'})
+	assert first.str().contains('repo.git/tree/abc')
+	assert second.str().contains('repo.git/commit/def')
+	assert text.contains('~owner')
+	assert copy.repo == 'repo.git'
+	assert provider.name() == 'SourceHut'
+}

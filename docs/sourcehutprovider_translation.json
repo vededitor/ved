@@ -1,0 +1,152 @@
+{
+  "module": "sourcehutprovider",
+  "rank": 854,
+  "source_path": "crates/git_hosting_providers/src/providers/sourcehut.rs",
+  "source_blob": "41011b023bef01a06138ead26d93ba447d6a4ba1",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      127
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl SourceHut",
+      "source_line": 19,
+      "file": "sourcehutprovider/provider.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "public_instance",
+      "rust_owner": "impl SourceHut",
+      "source_line": 26,
+      "file": "sourcehutprovider/provider.v",
+      "symbols": [
+        "public_instance"
+      ]
+    },
+    {
+      "rust": "from_remote_url",
+      "rust_owner": "impl SourceHut",
+      "source_line": 30,
+      "file": "sourcehutprovider/provider.v",
+      "symbols": [
+        "from_remote_url"
+      ]
+    },
+    {
+      "rust": "name",
+      "rust_owner": "impl GitHostingProvider for SourceHut",
+      "source_line": 51,
+      "file": "sourcehutprovider/provider.v",
+      "symbols": [
+        "SourceHut.name"
+      ]
+    },
+    {
+      "rust": "base_url",
+      "rust_owner": "impl GitHostingProvider for SourceHut",
+      "source_line": 55,
+      "file": "sourcehutprovider/provider.v",
+      "symbols": [
+        "SourceHut.base_url"
+      ]
+    },
+    {
+      "rust": "supports_avatars",
+      "rust_owner": "impl GitHostingProvider for SourceHut",
+      "source_line": 59,
+      "file": "sourcehutprovider/provider.v",
+      "symbols": [
+        "SourceHut.supports_avatars"
+      ]
+    },
+    {
+      "rust": "format_line_number",
+      "rust_owner": "impl GitHostingProvider for SourceHut",
+      "source_line": 63,
+      "file": "sourcehutprovider/provider.v",
+      "symbols": [
+        "SourceHut.format_line_number"
+      ]
+    },
+    {
+      "rust": "format_line_numbers",
+      "rust_owner": "impl GitHostingProvider for SourceHut",
+      "source_line": 67,
+      "file": "sourcehutprovider/provider.v",
+      "symbols": [
+        "SourceHut.format_line_numbers"
+      ]
+    },
+    {
+      "rust": "parse_remote_url",
+      "rust_owner": "impl GitHostingProvider for SourceHut",
+      "source_line": 71,
+      "file": "sourcehutprovider/provider.v",
+      "symbols": [
+        "SourceHut.parse_remote_url"
+      ]
+    },
+    {
+      "rust": "build_commit_permalink",
+      "rust_owner": "impl GitHostingProvider for SourceHut",
+      "source_line": 94,
+      "file": "sourcehutprovider/provider.v",
+      "symbols": [
+        "SourceHut.build_commit_permalink"
+      ]
+    },
+    {
+      "rust": "build_permalink",
+      "rust_owner": "impl GitHostingProvider for SourceHut",
+      "source_line": 107,
+      "file": "sourcehutprovider/provider.v",
+      "symbols": [
+        "SourceHut.build_permalink"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 36,
+      "text": "// TODO: detecting self hosted instances by checking whether \"sourcehut\" is in the url or not"
+    },
+    {
+      "source_line": 37,
+      "text": "// is not very reliable. See https://github.com/zed-industries/zed/issues/26393 for more"
+    },
+    {
+      "source_line": 38,
+      "text": "// information."
+    },
+    {
+      "source_line": 81,
+      "text": "// We don't trim the `.git` suffix here like we do elsewhere, as"
+    },
+    {
+      "source_line": 82,
+      "text": "// sourcehut treats a repo with `.git` suffix as a separate repo."
+    },
+    {
+      "source_line": 83,
+      "text": "//"
+    },
+    {
+      "source_line": 84,
+      "text": "// For example, `git@git.sr.ht:~username/repo` and `git@git.sr.ht:~username/repo.git`"
+    },
+    {
+      "source_line": 85,
+      "text": "// are two distinct repositories."
+    }
+  ],
+  "integration_boundaries": [
+    "Local typed Url and Git request records replace the missing shared URL/Git modules; URL/scp parsing delegates URL syntax to net.urllib.",
+    "Accessors return independent owned copies; build_permalink consumes remote and request as Rust does."
+  ]
+}

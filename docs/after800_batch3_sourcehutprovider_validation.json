@@ -1,0 +1,127 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c14e93e",
+    "launcher_version": "V 0.5.3 c14e93e",
+    "revision": "c14e93ee0cdade3ba3dde2d89482a8ae28f99278",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "c14e93e",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "9b75f1da6f7f8f27393d65553b765cacca53379f84bed2be37f85c312cb73bac",
+    "ownership_executable_sha256": "9b75f1da6f7f8f27393d65553b765cacca53379f84bed2be37f85c312cb73bac"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch3.py": "e07f1d9d42926e49071af6c361ae1675aced66f882de8555b1f9bc41cb00dd12",
+    "scripts/audit_after800_batch3.py": "71e9e65656d17ebf8feff54c372a7235622870dabc11389f33569a4848f5cbe8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/sourcehutprovider_translation.json": "cf514c51d3d55d07517df02f4b28eb167b77d756712cbc0eb5f11c83cc92a0cb"
+  },
+  "source_audit": {
+    "rank": 854,
+    "module": "sourcehutprovider",
+    "source_path": "crates/git_hosting_providers/src/providers/sourcehut.rs",
+    "source_blob": "41011b023bef01a06138ead26d93ba447d6a4ba1",
+    "production_functions": 11,
+    "production_comment_tokens": 8,
+    "passed": true
+  },
+  "module": {
+    "rank": 854,
+    "module": "sourcehutprovider",
+    "source_path": "crates/git_hosting_providers/src/providers/sourcehut.rs",
+    "source_blob": "41011b023bef01a06138ead26d93ba447d6a4ba1",
+    "production_functions": 11,
+    "production_comment_tokens": 8,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "sourcehutprovider/behavior_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "sourcehutprovider/ownership_fixtures/remote_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/after800_batch3/sourcehutprovider/sourcehutprovider_remote_move.v:8:10: error: use of moved value: `remote`; move occurs because `remote` has type `sourcehutprovider.ParsedGitRemote`, which does not implement `Copy`; value moved into function `sourcehutprovider.SourceHut.build_permalink`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "sourcehutprovider/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 4
+  },
+  "fingerprints": {
+    "sourcehutprovider/behavior_test.v": "2ef1ce3c5924970b4ec66a88dd5e0ebf30c573c5fef6ec44df1402de02a43456",
+    "sourcehutprovider/ownership_fixtures/positive.v.txt": "11a3abb37410b7cbe0e2e2879d91f9f7a5af0420633a99d1f67a689975851be6",
+    "sourcehutprovider/ownership_fixtures/remote_move.v.txt": "d60898d6e86340f083b66b36359b1ac4fba407e979c1098c032935e12d701453",
+    "sourcehutprovider/provider.v": "408dade6695def9c598f45bf8de7cb5e9eb784885407d312398ec928b51cd9c3",
+    "sourcehutprovider/source_comments.v": "5b01590351e0725d629e50b32ac61179a89704945c91e100fa8c21f46094b574"
+  }
+}

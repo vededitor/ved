@@ -1,0 +1,9 @@
+module main
+import sourcehutprovider
+fn main() {
+	provider := sourcehutprovider.public_instance()
+	remote := sourcehutprovider.ParsedGitRemote{owner: 'owner', repo: 'repo'}
+	url := provider.build_permalink(remote, sourcehutprovider.BuildPermalinkParams{sha: 'abc', path: 'file.rs'})
+	println(url.str())
+	println(remote.repo) // expected: use of moved value: `remote`
+}

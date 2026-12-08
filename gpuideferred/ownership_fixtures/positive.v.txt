@@ -1,0 +1,14 @@
+module main
+import gpuideferred
+fn layout(id u64, mut window gpuideferred.Window, mut app gpuideferred.App) gpuideferred.LayoutId { return id + 3 }
+fn release(id u64) {}
+fn main() {
+    mut window := gpuideferred.Window{offset: gpuideferred.Point{2, 4}}
+    mut app := gpuideferred.App{}
+    mut owner := gpuideferred.deferred(gpuideferred.AnyElement{native_id: 5, layout: layout, release: release}).priority(3)
+    assert owner.request_layout(mut window, mut app) == 8
+    owner.prepaint(mut window)
+    owner.paint()
+    assert window.draws.len == 1
+    assert window.draws[0].priority == 3
+}

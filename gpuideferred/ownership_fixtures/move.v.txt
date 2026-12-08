@@ -1,0 +1,10 @@
+module main
+import gpuideferred
+fn layout(id u64, mut window gpuideferred.Window, mut app gpuideferred.App) gpuideferred.LayoutId { return id }
+fn release(id u64) {}
+fn main() {
+    child := gpuideferred.AnyElement{native_id: 1, layout: layout, release: release}
+    owner := gpuideferred.deferred(child)
+    println(child.native_id) // expected: use of moved value: `child`
+    drop_owned(owner)
+}
