@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module editorapp
 
+import textbuffer as tb
+
 pub struct BracketMatch implements Copy {
 pub:
 	source int
@@ -42,6 +44,21 @@ pub fn (mut highlights SyntaxHighlights) matching_brackets(document &Document) ?
 }
 
 pub fn (mut highlights SyntaxHighlights) enclosing_brackets(document &Document) ?SelectionRange {
+	return highlights.find_enclosing_brackets(document, false)
+}
+
+pub fn (mut d Document) remove_enclosing_brackets(mut highlights SyntaxHighlights) ! {
+	if d.read_only { return error('The document is read-only.') }
+	pair := highlights.find_enclosing_brackets(&d, true) or {
+		return error('No enclosing bracket pair.')
+	}
+	d.apply_edits_preserving_selection([
+		tb.TextEdit{ range: tb.Range[int]{ start: pair.start, end: pair.start + 1 } },
+		tb.TextEdit{ range: tb.Range[int]{ start: pair.end - 1, end: pair.end } },
+	])
+}
+
+fn (mut highlights SyntaxHighlights) find_enclosing_brackets(document &Document, include_selected_pair bool) ?SelectionRange {
 	selection := document.selection_range()
 	text := &document.buffer.snapshot_value.visible_text
 	highlights.prepare(document, 0)
@@ -66,10 +83,10 @@ pub fn (mut highlights SyntaxHighlights) enclosing_brackets(document &Document) 
 				openings.clear()
 				continue
 			}
-			// Inner pairs close first. Ignore a pair the selection already covers.
+			// Inner pairs close first. Expansion skips a pair already selected.
 			end := offset + 1
 			if opening.offset <= selection.start && end >= selection.end && end > selection.start
-				&& (opening.offset < selection.start || end > selection.end) {
+				&& (include_selected_pair || opening.offset < selection.start || end > selection.end) {
 				return SelectionRange{ start: opening.offset, end: end }
 			}
 		}

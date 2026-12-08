@@ -82,6 +82,7 @@ enum EditorCommand {
 	trim_trailing_whitespace
 	jump_to_bracket
 	select_enclosing_brackets
+	remove_enclosing_brackets
 	move_lines_up
 	move_lines_down
 	duplicate_lines_up
@@ -333,6 +334,11 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 				}
 			} else {
 				editor.report('No larger enclosing bracket pair.')
+			}
+		}
+		.remove_enclosing_brackets {
+			editor.tabs[active].document.remove_enclosing_brackets(mut editor.tabs[active].highlights) or {
+				editor.report(err.msg())
 			}
 		}
 		.move_lines_up, .move_lines_down {

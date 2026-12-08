@@ -89,6 +89,7 @@ const command_specs = [
 	CommandSpec{ .trim_trailing_whitespace, 'Trim Trailing Whitespace', '' },
 	CommandSpec{ .jump_to_bracket, 'Jump to Matching Bracket', 'Ctrl+Shift+\\' },
 	CommandSpec{ .select_enclosing_brackets, 'Select Enclosing Brackets', '' },
+	CommandSpec{ .remove_enclosing_brackets, 'Remove Enclosing Brackets', '' },
 	CommandSpec{ .move_lines_up, 'Move Lines Up', 'Alt+Up' },
 	CommandSpec{ .move_lines_down, 'Move Lines Down', 'Alt+Down' },
 	CommandSpec{ .duplicate_lines_up, 'Duplicate Lines Up', 'Alt+Shift+Up' },

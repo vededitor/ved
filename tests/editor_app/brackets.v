@@ -96,3 +96,19 @@ fn check_bracket_navigation() ! {
 	assert editor.document().selected_text() == text && editor.document().revision() == revision
 	println('editor integration: bracket navigation and enclosing selection passed')
 }
+
+fn check_remove_enclosing_brackets() ! {
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	send(mut editor, 0, 0, '([café])')
+	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 4 })
+	open_command_palette(mut editor, 'Select Enclosing Brackets')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().selected_text() == '[café]'
+	open_command_palette(mut editor, 'Remove Enclosing Brackets')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == '(café)'
+	assert editor.document().selected_text() == 'café'
+	send(mut editor, `z`, platform.mod_control, '')
+	assert editor.document().text() == '([café])' && editor.document().selected_text() == '[café]'
+	println('editor integration: removing enclosing brackets preserves the contents and undoes as a single edit')
+}

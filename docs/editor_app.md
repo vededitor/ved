@@ -86,6 +86,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Start / end of document | Ctrl+Home / Ctrl+End |
 | Jump to the matching bracket | `Ctrl+Shift+\` |
 | Select the enclosing bracket pair | **Select Enclosing Brackets** in the Command Palette |
+| Remove the enclosing bracket pair | **Remove Enclosing Brackets** in the Command Palette |
 | New line or expand an empty bracket pair | Enter |
 | Insert a line above / below the caret's line | Ctrl+Shift+Enter / Ctrl+Enter |
 | Indent selected lines / outdent current or selected lines | Tab / Shift+Tab |
@@ -138,6 +139,10 @@ Multiline selections keep each line's leading and trailing whitespace.
 In V and Rust files, **Join Lines** combines line comments that use the same
 `//`, `///`, or `//!` marker. For example, two `///` lines become a single
 documentation comment line. One Undo restores the original lines and selection.
+
+**Remove Enclosing Brackets** removes the innermost matching pair around the
+caret or selection, including a pair you've already selected. It leaves the
+contents in place. One Undo restores the delimiters and selection.
 
 **Toggle Block Comment** removes the markers around an existing comment or
 wraps selected text in `/* … */`. With a caret outside a comment, it inserts
@@ -903,6 +908,12 @@ Document and integration tests covered nested pairs, malformed delimiters,
 Unicode text, comments and strings, and backward selections. The macOS AppKit
 suite, ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f3c0a55** at source revision `f3c0a55630bccadc32c2660716630aa436de4177`.
+
+Remove Enclosing Brackets passed the macOS AppKit and live Linux arm64 X11
+suites. The tests covered exact pair selections, nested and empty pairs,
+Unicode, CRLF, malformed delimiters, and undo. Ownership checks and ASan/UBSan
+passed with unmodified upstream **V 0.5.3 45d3a83** at source revision
+`45d3a837844652f17c2aba708ce2d3a71d327570`.
 
 Select Word and Use Selection for Find passed live Linux arm64 X11 checks.
 Command+E passed live AppKit input. The integration suites covered combining
