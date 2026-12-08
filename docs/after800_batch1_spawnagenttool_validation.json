@@ -1,0 +1,120 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 de05a77",
+    "launcher_version": "V 0.5.3 de05a77",
+    "revision": "de05a774137c75386d2bac3ea7ada2a53b23bea6",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "ownership_entrypoint": "v",
+    "ownership_checker": "built_into_managed_compiler_by_update_v.sh",
+    "embedded_revision": "de05a77",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "-version and compiled @VCURRENTHASH identity probe",
+    "executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea",
+    "ownership_executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "VJOBS": "2",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch1.py": "8d3667550e3188da8dba3cb71b64e6e3acecbd46ebe46f2ab1e828ebbe29e512",
+    "scripts/audit_after800_batch1.py": "203be5b17518e7e99fba3e5a0e81f064ea2a49e271d9f85e2f12cec62b82ef1b",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/spawnagenttool_translation.json": "17df80a52ad4f38bb86c55cd32798dc3f47d4084fd55c6b812a7f6f46e7e657d"
+  },
+  "source_audit": {
+    "rank": 810,
+    "module": "spawnagenttool",
+    "source_path": "crates/agent/src/tools/spawn_agent_tool.rs",
+    "source_blob": "d4f7cf682a115e327dc4681d7d296351b39d16ad",
+    "production_functions": 7,
+    "production_comment_tokens": 39,
+    "passed": true
+  },
+  "module": {
+    "rank": 810,
+    "module": "spawnagenttool",
+    "source_path": "crates/agent/src/tools/spawn_agent_tool.rs",
+    "source_blob": "d4f7cf682a115e327dc4681d7d296351b39d16ad",
+    "production_functions": 7,
+    "production_comment_tokens": 39,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "spawnagenttool/behavior_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "spawnagenttool/ownership_fixtures/task_move.v.txt",
+        "line": 9,
+        "diagnostic": "build/after800_batch1/spawnagenttool/spawnagenttool_task_move.v:9:29: error: use of moved value: `task`; move occurs because `task` has type `spawnagenttool.SpawnTask`, which does not implement `Copy`; value moved into function `spawnagenttool.execute`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "spawnagenttool/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 5
+  },
+  "fingerprints": {
+    "spawnagenttool/behavior_test.v": "669f36e5c8d0a101a73d1d9f2541a02865ba87ae468b1c870e1dc5a9d1ef0b4c",
+    "spawnagenttool/ownership_fixtures/positive.v.txt": "cb7a5b0ee9a0d988eeba053da0a9ac6122cdbd716d9c5a6a8c5c863a2155d06f",
+    "spawnagenttool/ownership_fixtures/task_move.v.txt": "711efbd8568bf7f5decee52a19be63bf88a51a2c841eddcb628bb75cb82d763d",
+    "spawnagenttool/source_comments.v": "636d2681accc76f3bd42d69c327d6f6f830d8c8c99c7f7c201cf091a5ca3b732",
+    "spawnagenttool/tool.v": "f2b19f7b160905980a7f21efe423b251a1896bf2f8bfeff299235e8c09ab70a2"
+  }
+}
