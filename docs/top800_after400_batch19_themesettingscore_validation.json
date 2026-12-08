@@ -1,0 +1,126 @@
+{
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a00ad8d",
+    "launcher_version": "V 0.5.3 a00ad8d",
+    "revision": "a00ad8d85bae2603dac4efb7081d614bdf7ae6ac",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "a00ad8d",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "83a7089988869015bec1c8e26ece63fae6d87381cf8b64e93125ee5288b51d89",
+    "ownership_executable_sha256": "83a7089988869015bec1c8e26ece63fae6d87381cf8b64e93125ee5288b51d89"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "status": "passed",
+  "execution_model": "verified_completed_module_gate",
+  "module": {
+    "rank": 408,
+    "module": "themesettingscore",
+    "source_path": "crates/theme_settings/src/settings.rs",
+    "source_blob": "0a587340f5b7cb3473b6a4fecaf92c3ae7f0a5aa",
+    "production_functions": 52,
+    "production_comment_tokens": 125,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "themesettingscore/settings_test.v",
+        "behavior_groups": 3,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "themesettingscore/ownership_fixtures/moved_arc.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch19/gpuistyled_themesettingscore/themesettingscore_moved_arc.v:8:6: error: use of moved value: `original`; move occurs because `original` has type `arc.Arc[themesettingscore.Theme]`, which does not implement `Copy`; value moved into function `themesettingscore.ThemeSettings.apply_theme_overrides`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "themesettingscore/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 3
+  },
+  "source_audit": {
+    "rank": 408,
+    "module": "themesettingscore",
+    "source_path": "crates/theme_settings/src/settings.rs",
+    "source_blob": "0a587340f5b7cb3473b6a4fecaf92c3ae7f0a5aa",
+    "production_functions": 52,
+    "production_comment_tokens": 125,
+    "passed": true
+  },
+  "fingerprints": {
+    "themesettingscore/ownership_fixtures/moved_arc.v.txt": "9745e3c33197c1f5a76b00901831d7c46c9b295ce0061647d6aa9772f28aed62",
+    "themesettingscore/ownership_fixtures/positive.v.txt": "1ef04bb5948e414f3ef8483367a5346cf9ec005463ec54d8927176b0d0fa0524",
+    "themesettingscore/settings.v": "f0ef5e8fbddeac7ce0aa3fc080c9b4a8294a621a5b84bfaf6e5c0fe3449992c0",
+    "themesettingscore/settings_test.v": "7701da68a0f3bc68c3976327b53e20395da4eb655d662ce9e3c5fd6f8e0b1fee",
+    "themesettingscore/source_comments.v": "ae77f53fc03ffb0cbba6e310cb1b5bea05d6b414f2d0b31f65a2d10104424541"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch19.py": "2144eb2fc7d70961e9affcb2ebd511de8c588d1068fc427cab7e8ae0f18c6951",
+    "scripts/audit_top800_after400_batch19.py": "dad89871fa41f452f14d61b5828a3bd6bf99c678a45b56f985852c1eeaed56ed",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/themesettingscore_translation.json": "4febbbf5c7c014a2357bfbb48b0ac31e25ff7a4b7c2e5878fede2aeb8614bb05"
+  }
+}

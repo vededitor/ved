@@ -1,0 +1,8 @@
+module main
+import gpuistyled
+fn main() {
+ original := gpuistyled.new().font_family('Owned'.to_owned())
+ next := original.flex()
+ _ = original.refinement // expected: use of moved value
+ println(next.refinement.opacity)
+}

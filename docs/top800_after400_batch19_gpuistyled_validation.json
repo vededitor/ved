@@ -1,0 +1,126 @@
+{
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a00ad8d",
+    "launcher_version": "V 0.5.3 a00ad8d",
+    "revision": "a00ad8d85bae2603dac4efb7081d614bdf7ae6ac",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "a00ad8d",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "83a7089988869015bec1c8e26ece63fae6d87381cf8b64e93125ee5288b51d89",
+    "ownership_executable_sha256": "83a7089988869015bec1c8e26ece63fae6d87381cf8b64e93125ee5288b51d89"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "status": "passed",
+  "execution_model": "verified_completed_module_gate",
+  "module": {
+    "rank": 425,
+    "module": "gpuistyled",
+    "source_path": "crates/gpui/src/styled.rs",
+    "source_blob": "aa77a20a44750221ee06e7cabdb6972779bf9356",
+    "production_functions": 116,
+    "production_comment_tokens": 219,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "gpuistyled/styled_test.v",
+        "behavior_groups": 3,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "gpuistyled/ownership_fixtures/moved_builder.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch19/gpuistyled_themesettingscore/gpuistyled_moved_builder.v:6:6: error: use of moved value: `original`; move occurs because `original` has type `gpuistyled.Styled`, which does not implement `Copy`; value moved into function `gpuistyled.Styled.flex`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "gpuistyled/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 3
+  },
+  "source_audit": {
+    "rank": 425,
+    "module": "gpuistyled",
+    "source_path": "crates/gpui/src/styled.rs",
+    "source_blob": "aa77a20a44750221ee06e7cabdb6972779bf9356",
+    "production_functions": 116,
+    "production_comment_tokens": 219,
+    "passed": true
+  },
+  "fingerprints": {
+    "gpuistyled/ownership_fixtures/moved_builder.v.txt": "d36851e5ab422887760b7de3626993f075b4b0aa7830dc9f04b940dff6996064",
+    "gpuistyled/ownership_fixtures/positive.v.txt": "0b67ac5c3d53f50a3e7e85102a1ebc3dca41a25d9018b5665251ac92cb97b20b",
+    "gpuistyled/source_comments.v": "521013f9b53913dac096895944b1467e998dbf5697a7cb6f6a5d04b354d5dc16",
+    "gpuistyled/styled.v": "5b74b5e415c5e4b09b115a838cc4ce9f41e05c16ac07380f57520dfb428b54c1",
+    "gpuistyled/styled_test.v": "a6fd323bb9e29afc4ba0f29eef16ba3307dc236ba9f2145258df23603c3d7db5"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch19.py": "2144eb2fc7d70961e9affcb2ebd511de8c588d1068fc427cab7e8ae0f18c6951",
+    "scripts/audit_top800_after400_batch19.py": "dad89871fa41f452f14d61b5828a3bd6bf99c678a45b56f985852c1eeaed56ed",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/gpuistyled_translation.json": "34f7fee792151ef16b9f2def4eee8315263716d2d31a55a70166ad57d9a93556"
+  }
+}

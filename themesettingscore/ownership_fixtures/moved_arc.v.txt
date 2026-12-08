@@ -1,0 +1,10 @@
+module main
+import themesettingscore as theme
+import sync.arc
+fn main() {
+ settings := theme.ThemeSettings{}
+ original := arc.new(theme.Theme{name:'Owned'})
+ result := settings.apply_theme_overrides(original,&theme.ThemeAdapters{})
+ _ = original.get() // expected: use of moved value
+ _ = result.get()
+}

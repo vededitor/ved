@@ -235,5 +235,5 @@ pub fn dispatch_action(action Action,editor &Editor,mut store ReplStore,mut runt
 fn installation_failure_message(name &string,stderr &string) string {
  lines:=stderr.split_into_lines()
  message:=if lines.len>0 {lines.last().clone()}else{'unknown error'}
- return 'Failed to install ipykernel in ${name}: ${message}'
+ return 'Failed to install ipykernel in ${*name}: ${message}'
 }

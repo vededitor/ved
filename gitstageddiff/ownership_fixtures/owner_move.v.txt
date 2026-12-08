@@ -1,0 +1,7 @@
+import gitstageddiff
+fn consume(value gitstageddiff.Subscription) {_=value}
+fn main() {
+ value:=gitstageddiff.Subscription{id:1}
+ consume(value)
+ consume(value) // expected: use of moved value
+}

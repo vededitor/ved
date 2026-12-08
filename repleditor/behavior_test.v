@@ -96,6 +96,6 @@ fn test_ipykernel_install_success_failure_and_setup_support() {
  assert store.notifications.len==2 && store.notifications[1].autohide
  job:=begin_install(spec,&editor,mut store)
  finish_install(job,InstallOutput{stderr:'trace\ninstall failed\n'},&editor,mut store,mut runtime) or {panic(err)}
- assert store.notifications.last().text.ends_with('install failed')
+ assert store.notifications.last().text=='Failed to install ipykernel in env: install failed'
  assert runtime.created==1
 }

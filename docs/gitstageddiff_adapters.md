@@ -1,0 +1,11 @@
+# Staged diff workspace item (rank 416)
+
+All 44 production functions and production comments are translated. The item owns a read-only diff over the staged base, reuses an existing workspace item, switches the active repository when necessary, and moves to a requested entry. Hunk controls unstage the anchor at the start of the hunk. Toolbar state reflects selected hunks, total hunks, selection mode, workspace availability and panel capability.
+
+The typed `DiffBackend` boundary represents the missing DiffMultibuffer, GitPanel, editor and GPUI operations. It creates native diff identities, configures the read-only editor and workspace addon, subscribes to editor events, forwards workspace/navigation/search/project-item operations, supplies mutations, and schedules focused actions. `Snapshot` supplies the already-resolved hunk intersections and line counts from those external editor services. A renderer consumes `HunkControls` and `ToolbarView`, which preserve labels, tooltips, disabled states, actions, row sizing and styling instructions.
+
+`StagedDiff` uses real `sync.arc` owners for project and diff identities. Workspace and toolbar references are `Weak`; closing an item or workspace expires them rather than retaining native UI objects. `EntityView` retains the corresponding Arc when exposing an editor or diff handle, and self views retain the entire item. Temporary upgrades are confined to ordinary owning helpers to ensure cleanup at return.
+
+`Subscription` has a custom destructor and owns an optional `ReleaseHook` interface. That hook detaches the native event subscription exactly once and retains the state required to do so. This typed hook avoids relying on an inline captured callback whose generated cleanup can precede a containing destructor in the current compiler. The compiler itself is unmodified.
+
+The staged item cannot save; its `save`, `serialize` and cleanup methods return the successful no-op results specified by Rust. `save_as` remains unreachable. All actual git mutations go through the injected backend. Behavior checks cover reuse, repository switching, read-only configuration, hunk actions, toolbar state, type views, Weak expiry, temporary owner release and subscription destruction.
