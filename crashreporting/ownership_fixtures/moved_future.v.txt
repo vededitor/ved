@@ -1,0 +1,9 @@
+module main
+import crashreporting as c
+fn consume(future c.InitFuture) { _=future }
+fn main() {
+ future:=c.init(c.InitCrashHandler{session_id:'owned'.to_owned()},c.InitCallbacks{})
+ consume(future)
+ mut env:=c.Environment{}
+ _=future.poll(mut env) // expected: use of moved value
+}

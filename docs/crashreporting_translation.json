@@ -1,0 +1,579 @@
+{
+  "module": "crashreporting",
+  "rank": 423,
+  "source_path": "crates/crashes/src/crashes.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "87d6f5c640e5fa36eedfa0ef70229ef18d3096b2",
+  "production_ranges": [
+    [
+      1,
+      744
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "force_backtrace",
+      "rust_owner": "free",
+      "source_line": 30,
+      "file": "crashreporting/runtime.v",
+      "symbols": [
+        "force_backtrace",
+        "trigger_backtrace_hook"
+      ]
+    },
+    {
+      "rust": "init",
+      "rust_owner": "free",
+      "source_line": 43,
+      "file": "crashreporting/runtime.v",
+      "symbols": [
+        "init"
+      ]
+    },
+    {
+      "rust": "connect_and_keepalive",
+      "rust_owner": "free",
+      "source_line": 63,
+      "file": "crashreporting/runtime.v",
+      "symbols": [
+        "connect_and_keepalive",
+        "InitFuture.poll",
+        "handle_crash",
+        "keepalive_step"
+      ]
+    },
+    {
+      "rust": "send_crash_server_message",
+      "rust_owner": "free",
+      "source_line": 245,
+      "file": "crashreporting/messages.v",
+      "symbols": [
+        "send_crash_server_message"
+      ]
+    },
+    {
+      "rust": "set_gpu_info",
+      "rust_owner": "free",
+      "source_line": 259,
+      "file": "crashreporting/messages.v",
+      "symbols": [
+        "set_gpu_info"
+      ]
+    },
+    {
+      "rust": "set_user_info",
+      "rust_owner": "free",
+      "source_line": 263,
+      "file": "crashreporting/messages.v",
+      "symbols": [
+        "set_user_info"
+      ]
+    },
+    {
+      "rust": "set_tag",
+      "rust_owner": "free",
+      "source_line": 276,
+      "file": "crashreporting/messages.v",
+      "symbols": [
+        "set_tag"
+      ]
+    },
+    {
+      "rust": "set_tags",
+      "rust_owner": "free",
+      "source_line": 288,
+      "file": "crashreporting/messages.v",
+      "symbols": [
+        "set_tags"
+      ]
+    },
+    {
+      "rust": "shutdown_crash_handler",
+      "rust_owner": "free",
+      "source_line": 305,
+      "file": "crashreporting/messages.v",
+      "symbols": [
+        "shutdown_crash_handler"
+      ]
+    },
+    {
+      "rust": "abort_message_address",
+      "rust_owner": "free",
+      "source_line": 328,
+      "file": "crashreporting/memory.v",
+      "symbols": [
+        "abort_message_address"
+      ]
+    },
+    {
+      "rust": "read_abort_message",
+      "rust_owner": "free",
+      "source_line": 345,
+      "file": "crashreporting/memory.v",
+      "symbols": [
+        "read_abort_message"
+      ]
+    },
+    {
+      "rust": "abort_message_read_len",
+      "rust_owner": "free",
+      "source_line": 368,
+      "file": "crashreporting/memory.v",
+      "symbols": [
+        "abort_message_read_len"
+      ]
+    },
+    {
+      "rust": "parse_abort_message",
+      "rust_owner": "free",
+      "source_line": 385,
+      "file": "crashreporting/memory.v",
+      "symbols": [
+        "parse_abort_message"
+      ]
+    },
+    {
+      "rust": "read_process_memory",
+      "rust_owner": "free",
+      "source_line": 395,
+      "file": "crashreporting/memory.v",
+      "symbols": [
+        "read_process_memory"
+      ]
+    },
+    {
+      "rust": "create_minidump_file",
+      "rust_owner": "impl minidumper::ServerHandler for CrashServer",
+      "source_line": 424,
+      "file": "crashreporting/server.v",
+      "symbols": [
+        "CrashServer.create_minidump_file"
+      ]
+    },
+    {
+      "rust": "on_minidump_created",
+      "rust_owner": "impl minidumper::ServerHandler for CrashServer",
+      "source_line": 440,
+      "file": "crashreporting/server.v",
+      "symbols": [
+        "CrashServer.on_minidump_created"
+      ]
+    },
+    {
+      "rust": "on_message",
+      "rust_owner": "impl minidumper::ServerHandler for CrashServer",
+      "source_line": 501,
+      "file": "crashreporting/server.v",
+      "symbols": [
+        "CrashServer.on_message"
+      ]
+    },
+    {
+      "rust": "on_client_disconnected",
+      "rust_owner": "impl minidumper::ServerHandler for CrashServer",
+      "source_line": 536,
+      "file": "crashreporting/server.v",
+      "symbols": [
+        "CrashServer.on_client_disconnected"
+      ]
+    },
+    {
+      "rust": "on_client_connected",
+      "rust_owner": "impl minidumper::ServerHandler for CrashServer",
+      "source_line": 540,
+      "file": "crashreporting/server.v",
+      "symbols": [
+        "CrashServer.on_client_connected"
+      ]
+    },
+    {
+      "rust": "strip_user_string_from_panic",
+      "rust_owner": "free",
+      "source_line": 546,
+      "file": "crashreporting/memory.v",
+      "symbols": [
+        "strip_user_string_from_panic"
+      ]
+    },
+    {
+      "rust": "panic_hook",
+      "rust_owner": "free",
+      "source_line": 572,
+      "file": "crashreporting/runtime.v",
+      "symbols": [
+        "panic_hook"
+      ]
+    },
+    {
+      "rust": "set_panic_thread_id",
+      "rust_owner": "free",
+      "source_line": 605,
+      "file": "crashreporting/runtime.v",
+      "symbols": [
+        "set_panic_thread_id"
+      ]
+    },
+    {
+      "rust": "suspend_all_other_threads",
+      "rust_owner": "free",
+      "source_line": 612,
+      "file": "crashreporting/runtime.v",
+      "symbols": [
+        "suspend_all_other_threads"
+      ]
+    },
+    {
+      "rust": "resume_all_other_threads",
+      "rust_owner": "free",
+      "source_line": 628,
+      "file": "crashreporting/runtime.v",
+      "symbols": [
+        "resume_all_other_threads"
+      ]
+    },
+    {
+      "rust": "spawn_crash_handler",
+      "rust_owner": "free",
+      "source_line": 645,
+      "file": "crashreporting/runtime.v",
+      "symbols": [
+        "spawn_crash_handler"
+      ]
+    },
+    {
+      "rust": "spawn_crash_handler",
+      "rust_owner": "free",
+      "source_line": 654,
+      "file": "crashreporting/runtime.v",
+      "symbols": [
+        "spawn_crash_handler",
+        "utf16_command"
+      ]
+    },
+    {
+      "rust": "crash_server",
+      "rust_owner": "free",
+      "source_line": 704,
+      "file": "crashreporting/server.v",
+      "symbols": [
+        "crash_server",
+        "ServerSession.advance",
+        "TimeoutTask.run"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 30,
+      "text": "/// Force a backtrace to be printed on panic."
+    },
+    {
+      "source_line": 36,
+      "text": "// prevent the macOS crash dialog from popping up"
+    },
+    {
+      "source_line": 43,
+      "text": "/// Install crash signal handlers and spawn the crash-handler subprocess."
+    },
+    {
+      "source_line": 44,
+      "text": "///"
+    },
+    {
+      "source_line": 45,
+      "text": "/// All work happens lazily in the returned future, so it runs on whichever"
+    },
+    {
+      "source_line": 46,
+      "text": "/// executor polls it. The keepalive task is passed to `spawn` so the caller"
+    },
+    {
+      "source_line": 47,
+      "text": "/// decides which executor to schedule it on."
+    },
+    {
+      "source_line": 63,
+      "text": "/// Spawn the crash-handler subprocess, connect the IPC client, and run the"
+    },
+    {
+      "source_line": 64,
+      "text": "/// keepalive ping loop. This is the future returned by [`init`], so it runs on"
+    },
+    {
+      "source_line": 65,
+      "text": "/// whichever executor the caller polls it with."
+    },
+    {
+      "source_line": 108,
+      "text": "// set when the first minidump request is made to avoid generating duplicate crash reports"
+    },
+    {
+      "source_line": 111,
+      "text": "// only request a minidump once"
+    },
+    {
+      "source_line": 119,
+      "text": "// on macos this \"ping\" is needed to ensure that all our"
+    },
+    {
+      "source_line": 120,
+      "text": "// `client.send_message` calls have been processed before we trigger the"
+    },
+    {
+      "source_line": 121,
+      "text": "// minidump request."
+    },
+    {
+      "source_line": 196,
+      "text": "/// The diagnostic the C runtime recorded before aborting the process, e.g."
+    },
+    {
+      "source_line": 197,
+      "text": "/// glibc's \"free(): invalid pointer\". Only present when the crash was a"
+    },
+    {
+      "source_line": 198,
+      "text": "/// runtime-initiated abort rather than a signal like SIGSEGV or a panic."
+    },
+    {
+      "source_line": 203,
+      "text": "/// Session state the crashed application attached with [`set_tag`], keyed"
+    },
+    {
+      "source_line": 204,
+      "text": "/// by Sentry submission field."
+    },
+    {
+      "source_line": 209,
+      "text": "/// Where to find the C runtime's abort diagnostic in the crashed process's"
+    },
+    {
+      "source_line": 210,
+      "text": "/// memory. Sent by the client at startup so that after a crash the server can"
+    },
+    {
+      "source_line": 211,
+      "text": "/// recover the message with `process_vm_readv`; the crashed process itself"
+    },
+    {
+      "source_line": 212,
+      "text": "/// can't safely do this work, since its heap may be corrupt and its allocator"
+    },
+    {
+      "source_line": 213,
+      "text": "/// locks may be held by the crashed thread."
+    },
+    {
+      "source_line": 235,
+      "text": "/// The Sentry field identifying the crashing user, which the uploader falls"
+    },
+    {
+      "source_line": 236,
+      "text": "/// back to filling in itself when a session never reported one."
+    },
+    {
+      "source_line": 276,
+      "text": "/// Attaches a value to every crash this session produces from now on, or clears"
+    },
+    {
+      "source_line": 277,
+      "text": "/// it when `value` is `None`. A later call with the same key replaces the"
+    },
+    {
+      "source_line": 278,
+      "text": "/// earlier value, so independent callers can each track state that changes"
+    },
+    {
+      "source_line": 279,
+      "text": "/// during a session without coordinating."
+    },
+    {
+      "source_line": 280,
+      "text": "///"
+    },
+    {
+      "source_line": 281,
+      "text": "/// `key` is the Sentry submission field to upload the value under, such as"
+    },
+    {
+      "source_line": 282,
+      "text": "/// `sentry[user][username]` or any name under `sentry[tags]`, which is why the"
+    },
+    {
+      "source_line": 283,
+      "text": "/// value reaches Sentry without the crash handler modelling what it means."
+    },
+    {
+      "source_line": 288,
+      "text": "/// Applies several tag updates as one crash-handler message, so a crash cannot"
+    },
+    {
+      "source_line": 289,
+      "text": "/// observe part of a logical state change."
+    },
+    {
+      "source_line": 305,
+      "text": "/// Requests an orderly exit from the crash-handler sidecar."
+    },
+    {
+      "source_line": 320,
+      "text": "/// glibc records the diagnostic it prints just before aborting (malloc integrity"
+    },
+    {
+      "source_line": 321,
+      "text": "/// failures like \"free(): invalid pointer\", assertion failures, stack-smashing"
+    },
+    {
+      "source_line": 322,
+      "text": "/// reports) in the private global `__abort_msg`, specifically so it can be"
+    },
+    {
+      "source_line": 323,
+      "text": "/// recovered post-mortem. Resolve its address here, in a safe context at startup."
+    },
+    {
+      "source_line": 324,
+      "text": "/// The symbol is only exported at the GLIBC_PRIVATE version, which plain `dlsym`"
+    },
+    {
+      "source_line": 325,
+      "text": "/// won't resolve, and it has no stability guarantee, so a null result (e.g. musl,"
+    },
+    {
+      "source_line": 326,
+      "text": "/// or a future glibc removing it) just disables this diagnostic."
+    },
+    {
+      "source_line": 339,
+      "text": "/// Read the crashed process's abort diagnostic. `__abort_msg` points to a"
+    },
+    {
+      "source_line": 340,
+      "text": "/// `struct abort_msg_s { unsigned int size; char msg[]; }` that glibc allocates"
+    },
+    {
+      "source_line": 341,
+      "text": "/// with mmap so that it stays intact even when the heap is corrupt. `size` is"
+    },
+    {
+      "source_line": 342,
+      "text": "/// the total byte size of that mapping (header included, rounded up to whole"
+    },
+    {
+      "source_line": 343,
+      "text": "/// pages), not the message length; the message itself is NUL-terminated."
+    },
+    {
+      "source_line": 361,
+      "text": "/// How many message bytes to read given the `size` field of glibc's"
+    },
+    {
+      "source_line": 362,
+      "text": "/// `abort_msg_s`. `size` holds the total size of the mmap'd allocation, so a"
+    },
+    {
+      "source_line": 363,
+      "text": "/// value that isn't a whole number of pages means the layout has changed and"
+    },
+    {
+      "source_line": 364,
+      "text": "/// we shouldn't trust it. Reading is capped at (one page minus the header),"
+    },
+    {
+      "source_line": 365,
+      "text": "/// which both bounds the work and ensures the read never extends past the end"
+    },
+    {
+      "source_line": 366,
+      "text": "/// of the mapping."
+    },
+    {
+      "source_line": 369,
+      "text": "// Every Linux page size (4 KiB, 16 KiB, 64 KiB, ...) is a multiple of 4 KiB."
+    },
+    {
+      "source_line": 381,
+      "text": "/// The message is NUL-terminated inside a zero-filled mapping, so truncate at"
+    },
+    {
+      "source_line": 382,
+      "text": "/// the first NUL; `trim` alone would keep the padding, since NUL is not"
+    },
+    {
+      "source_line": 383,
+      "text": "/// whitespace."
+    },
+    {
+      "source_line": 445,
+      "text": "// TODO: clean this up once https://github.com/EmbarkStudios/crash-handling/issues/101 is addressed"
+    },
+    {
+      "source_line": 469,
+      "text": "// The crashed process is still alive at this point: it stays parked in"
+    },
+    {
+      "source_line": 470,
+      "text": "// its signal handler until the server acknowledges the dump request,"
+    },
+    {
+      "source_line": 471,
+      "text": "// which happens after this callback returns."
+    },
+    {
+      "source_line": 546,
+      "text": "/// Rust's string-slicing panics embed the user's string content in the message,"
+    },
+    {
+      "source_line": 547,
+      "text": "/// e.g. \"byte index 4 is out of bounds of `a`\". Strip that suffix so we"
+    },
+    {
+      "source_line": 548,
+      "text": "/// don't upload arbitrary user text in crash reports."
+    },
+    {
+      "source_line": 551,
+      "text": "// Older rustc (pre-1.95):"
+    },
+    {
+      "source_line": 554,
+      "text": "// Newer rustc (1.95+):"
+    },
+    {
+      "source_line": 555,
+      "text": "// https://github.com/rust-lang/rust/pull/145024"
+    },
+    {
+      "source_line": 595,
+      "text": "// https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-"
+    },
+    {
+      "source_line": 596,
+      "text": "// (MORE_DATA_AVAILABLE)"
+    },
+    {
+      "source_line": 676,
+      "text": "// By default, Windows enables a \"busy\" cursor when a GUI application is launched."
+    },
+    {
+      "source_line": 677,
+      "text": "// This cursor is disabled once the application starts processing window messages."
+    },
+    {
+      "source_line": 678,
+      "text": "// Since the crash handler process doesn't process messages, this \"busy\" cursor stays enabled for a long time."
+    },
+    {
+      "source_line": 679,
+      "text": "// Disable the cursor feedback to prevent this from happening."
+    }
+  ],
+  "external_adapters": [
+    "NativeAdapters supplies process creation, IPC, signal attachment, abort requests, dlvsym/process_vm_readv, files, zstd and GPU services. The default backend records typed operations and reports unavailable native compression; it does not spawn a process, crash the application, or inspect OS memory.",
+    "InitFuture.poll retains lazy retry/timer semantics and transfers handler/child ownership into the caller-scheduled KeepaliveTask. ServerSession exposes the native server event loop and connection/ping timeout scheduling to its host.",
+    "All source platform branches are preserved under explicit Platform values, including Windows UTF-16 command line and handle closing, Linux ptracer/abort diagnostics, and macOS thread suspension/resumption.",
+    "Rust PathBuf joining and filename/extension semantics reuse utilpaths with an explicit Unix or Windows style, including drive/root/prefix and dot-component behavior."
+  ],
+  "ownership": "Client and child owners use native Arc; shutdown/connection/single-minidump/panic-thread flags use native atomic owners. InitFuture, task and IPC payload ownership is linear; mutable server borrows serialize tag batches. NativeHandle and Client implement Drop, invoke injected release callbacks and explicitly release their Atomic descendants. CreatedFile.into_dump() consumes the complete file owner. No compiler patches or custom no-GC ownership emulation are used.",
+  "comment_preservation": "Every production source comment is retained in source_comments.v with exact source line; implementation comments describe V ownership and adapter changes."
+}

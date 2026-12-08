@@ -1,0 +1,143 @@
+{
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a00ad8d",
+    "launcher_version": "V 0.5.3 a00ad8d",
+    "revision": "a00ad8d85bae2603dac4efb7081d614bdf7ae6ac",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "a00ad8d",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "83a7089988869015bec1c8e26ece63fae6d87381cf8b64e93125ee5288b51d89",
+    "ownership_executable_sha256": "83a7089988869015bec1c8e26ece63fae6d87381cf8b64e93125ee5288b51d89"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "status": "passed",
+  "execution_model": "verified_completed_module_gate",
+  "module": {
+    "rank": 423,
+    "module": "crashreporting",
+    "source_path": "crates/crashes/src/crashes.rs",
+    "source_blob": "87d6f5c640e5fa36eedfa0ef70229ef18d3096b2",
+    "production_functions": 27,
+    "production_comment_tokens": 76,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "crashreporting/crashes_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "crashreporting/ownership_fixtures/moved_future.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch19/crashreporting/crashreporting_moved_future.v:8:4: error: use of moved value: `future`; move occurs because `future` has type `crashreporting.InitFuture`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "utilpaths": {
+        "utilpaths/matcher.v": "da5382bece342d9ba4ee6cbc48c6558c9a18d51290457fcf9c76e58c4d18dce2",
+        "utilpaths/path_ops.v": "7f1b6ba2c123311d8fb8d50c926bd80446d604fd0615b33560556e4f21cf8995",
+        "utilpaths/position.v": "fc1d66ea1d3b07ac8404a1b1e6609b9dfb2d6106d9a47f087e0054eb17ac4d68",
+        "utilpaths/serialization.v": "ba0b3fd15859a92604a009e1c43fbe0a872f11ab752d20db2e5ae6560d7b5476",
+        "utilpaths/sorting.v": "3999ef91f94a0a28d16ce92349f3b477600ae7ef002f0a10d284cb15e23922fc",
+        "utilpaths/source_comments.v": "cb1cc079af5628156fa64e5d3220486a67bd26fa5df15ef9839d366efa7d60e5",
+        "utilpaths/traits.v": "f627946ee9ddbc33ea3853ffaf9447cadd91461fde1ee72dfeabb43914bf5124",
+        "utilpaths/types.v": "991cdda46260704c2772ede3df7c1fa7f64ceb285f993496ca4e81c8b59fcade",
+        "utilpaths/urls.v": "fdae3690b5c853e95d7d3e08614aa9c8ef33b9d989c7521bacdeb50d03debdbb",
+        "utilpaths/util_paths_test.v": "a38e70f51ebc75f7e87b2db8c9afc1ea5dc147bca7aa52ae3b37838fe0d3c989"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "crashreporting/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 4
+  },
+  "source_audit": {
+    "rank": 423,
+    "module": "crashreporting",
+    "source_path": "crates/crashes/src/crashes.rs",
+    "source_blob": "87d6f5c640e5fa36eedfa0ef70229ef18d3096b2",
+    "production_functions": 27,
+    "production_comment_tokens": 76,
+    "passed": true
+  },
+  "fingerprints": {
+    "crashreporting/crashes_test.v": "44da3f3640c6c6d31d943f12abebdfaea7a767c2e5ad27dc9ab1b0c5640a56a1",
+    "crashreporting/memory.v": "5d2dcbd58822d7f8dffb8744979952be93568702245b8b9df22ece1569ffa749",
+    "crashreporting/messages.v": "a433d9ca124c0c13ca40e107cf282f509ce4cb87b526cfc7f04eccc7446b5e81",
+    "crashreporting/model.v": "35ff5cfe57584b2c91d3c71f7e015267c7e74f7386def64545b547a302fa8fde",
+    "crashreporting/ownership_fixtures/moved_future.v.txt": "40efa645488903bdb0a5d6bf5e9a007c38a351ffa0ccc1a79cc59dae7a8bb354",
+    "crashreporting/ownership_fixtures/positive.v.txt": "c9fe5a10f7125b2d80f61dd5c179c89a84b97c4755e5d35f53c594240b0f5537",
+    "crashreporting/runtime.v": "aa709edd918444b6a2a7c155c5bedb7afab305b38fec5ac3071b4df49dd5a747",
+    "crashreporting/server.v": "954b801bd6fb9bacad9bfe2942845fc6c03f533b31a11328c01e5585f9def2e4",
+    "crashreporting/source_comments.v": "cccfe47c268c32c1c8cb7ab82488ba842611c690ea4fbf3bdfc7e54c78767986"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch19.py": "2144eb2fc7d70961e9affcb2ebd511de8c588d1068fc427cab7e8ae0f18c6951",
+    "scripts/audit_top800_after400_batch19.py": "dad89871fa41f452f14d61b5828a3bd6bf99c678a45b56f985852c1eeaed56ed",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/crashreporting_translation.json": "d1125ce9178792a2a83529873bee594447341e6f0ccaf35f84394ee8f374fcf1"
+  }
+}

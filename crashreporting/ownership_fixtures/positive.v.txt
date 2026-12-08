@@ -1,0 +1,13 @@
+module main
+import crashreporting as c
+import sync.arc
+fn main() {
+ client:=arc.new(c.Client{id:1})
+ mut env:=c.Environment{}
+ c.set_tag(&client,'sentry[tags][phase]','startup'.to_owned(),mut env)
+ assert client.strong_count()==1
+ mut server:=c.new_server('/logs'.to_owned())
+ server.on_message(0,env.packets[0].data.clone())
+ assert server.tags['sentry[tags][phase]']=='startup'
+ println('crashreporting ownership positive passed')
+}
