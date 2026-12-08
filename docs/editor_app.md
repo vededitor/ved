@@ -775,6 +775,9 @@ use the arrow keys and Enter to open a result. You can also click a result.
 Append `:line` or `:line:column` to jump to a location, or `:first-last` to
 select whole lines. Filenames that match the query including the suffix appear
 first and open at their current or restored caret position.
+Paste an absolute path or a local `file://` link to open an existing file,
+including one outside the project. Path suffixes such as `:12:3` and URL
+fragments such as `#L12-L15` work here too.
 On macOS, press **Option+Enter** to open the selected file in the reusable
 preview tab. Open the same result with Enter to keep it as a regular tab.
 The picker uses Zed's translated fuzzy matcher and shows the 50 best matches
@@ -1112,6 +1115,11 @@ Find File accepts line, column, and inclusive line-range suffixes. Editor
 integration, live AppKit and Linux arm64 X11, ownership checks, and ASan/UBSan
 passed with upstream **V 0.5.3 9fe6d9d** at source revision
 `9fe6d9dfcb3eeee223bf354eb22eaa1e28aa9886`.
+
+Find File opens absolute paths and local file links, including paths outside
+the project. Editor integration, live AppKit and Linux arm64 X11, ownership
+checks, and ASan/UBSan passed with upstream **V 0.5.3 137f483** at source
+revision `137f483b4fe019597468bc9315962998a5ff5e3c`.
 
 Keep Preview Tab works from the Command Palette and the tab context menu.
 Editor integration, live AppKit and Linux arm64 X11, ownership checks, and

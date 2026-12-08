@@ -142,25 +142,25 @@ fn file_reference_separator(byte u8) bool {
 
 fn selected_file_target(reference &string, source_path &string, project_root &string) ?OpenTarget {
 	if is_file_url_reference(reference) || os.is_abs_path(*reference) || (source_path.len == 0 && project_root.len == 0) {
-		return existing_file_target(reference)
+		return resolve_existing_file(reference)
 	}
 	if source_path.len > 0 {
 		parent := os.dir(*source_path)
 		path := os.join_path(parent, *reference)
 		drop_owned(parent)
-		result := existing_file_target(&path)
+		result := resolve_existing_file(&path)
 		drop_owned(path)
 		if target := result { return target }
 	}
 	if project_root.len > 0 {
 		path := os.join_path(*project_root, *reference)
 		defer { drop_owned(path) }
-		return existing_file_target(&path)
+		return resolve_existing_file(&path)
 	}
 	return none
 }
 
-fn existing_file_target(path &string) ?OpenTarget {
+pub fn resolve_existing_file(path &string) ?OpenTarget {
 	target := resolve_open_target(path) or { return none }
 	if project_entry_type(&target.path) != .regular {
 		drop_owned(target)

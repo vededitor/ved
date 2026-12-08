@@ -12,12 +12,14 @@ const picker_rows_top = 96
 
 struct FilePicker implements Owned {
 mut:
-	files    editorapp.ProjectFiles
-	search   editorapp.FileSearch
-	matches  []editorapp.FileMatch
-	matched  int
-	selected int
-	moved    bool
+	files         editorapp.ProjectFiles
+	search        editorapp.FileSearch
+	matches       []editorapp.FileMatch
+	matched       int
+	selected      int
+	moved         bool
+	direct_query  bool
+	direct_target editorapp.OpenTarget
 }
 
 fn (editor &Editor) local_search_root() string {
@@ -52,12 +54,19 @@ fn (mut editor Editor) reset_file_matches() {
 	editor.file_picker.selected = 0
 	editor.file_picker.moved = false
 	query := editor.prompt_text.trim_space()
-	editor.file_picker.search = editorapp.file_search(&query)
 	editor.status = ''
+	editor.file_picker.direct_query = os.is_abs_path(query) || editorapp.is_file_url_reference(&query)
+	if editor.file_picker.direct_query {
+		editor.file_picker.direct_target = editorapp.resolve_existing_file(&query) or { editorapp.OpenTarget{} }
+		return
+	}
+	editor.file_picker.direct_target = editorapp.OpenTarget{}
+	editor.file_picker.search = editorapp.file_search(&query)
 	editor.advance_file_picker()
 }
 
 fn (mut editor Editor) advance_file_picker() {
+	if editor.file_picker.direct_query { return }
 	if !editor.file_picker.files.scanning() && editor.file_picker.matched == editor.file_picker.files.len() { return }
 	editor.file_picker.files.scan(picker_batch)
 	first := editor.file_picker.matched
@@ -106,18 +115,34 @@ fn (mut editor Editor) move_file_match(rows int) {
 	editor.needs_redraw = true
 }
 
+fn (picker &FilePicker) result_count() int {
+	if !picker.direct_query { return picker.matches.len }
+	return if picker.direct_target.path.len > 0 { 1 } else { 0 }
+}
+
+fn (picker &FilePicker) selected_file() !editorapp.OpenTarget {
+	if picker.direct_query {
+		return editorapp.OpenTarget{
+			path: picker.direct_target.path.clone()
+			location: picker.direct_target.location
+		}
+	}
+	match_result := picker.matches[picker.selected]
+	location := if !match_result.literal { picker.search.location } else { none }
+	relative := picker.files.relative_path(match_result.id)
+	path := os.join_path(picker.files.root, relative)
+	return editorapp.OpenTarget{ path: editorapp.document_path(&path)!, location: location }
+}
+
 fn (mut editor Editor) open_file_match(preview bool) ! {
-	if editor.file_picker.matches.len == 0 { return }
-	match_result := editor.file_picker.matches[editor.file_picker.selected]
-	location := if !match_result.literal { editor.file_picker.search.location } else { none }
-	relative := editor.file_picker.files.relative_path(match_result.id)
-	path := os.join_path(editor.file_picker.files.root, relative)
-	target := editorapp.document_path(&path)!
+	if editor.file_picker.result_count() == 0 { return }
+	target := editor.file_picker.selected_file()!
+	location := target.location
 	if preview {
-		editor.open_file_preview(target, location)!
+		editor.open_file_preview(target.path, location)!
 		editor.focus_document()
 	} else {
-		editor.open_file(target, false, location)!
+		editor.open_file(target.path, false, location)!
 	}
 	editor.dismiss_prompt()
 	editor.status = ''
@@ -161,7 +186,7 @@ fn (layout PickerLayout) row_at(x f64, y f64) ?int {
 fn (mut editor Editor) click_file_picker(x f64, y f64) {
 	layout := editor.picker_layout(editor.file_picker.selected, picker_row_height)
 	index := layout.row_at(x, y) or { return }
-	if index < editor.file_picker.matches.len {
+	if index < editor.file_picker.result_count() {
 		editor.file_picker.selected = index
 		editor.file_picker.moved = true
 		editor.open_file_match(false) or { editor.report(err.msg()) }
@@ -186,20 +211,26 @@ fn (mut editor Editor) draw_file_picker() ! {
 	width := layout.width
 	title := 'Find File'
 	editor.draw_picker_header(layout, &title)!
-	end := imin(editor.file_picker.matches.len, layout.first + layout.rows)
+	count := editor.file_picker.result_count()
+	end := imin(count, layout.first + layout.rows)
 	for index in layout.first .. end {
 		y := top + picker_rows_top + (index - layout.first) * picker_row_height
 		if index == editor.file_picker.selected {
 			editor.window.fill_rect(editorplatform.Rect{ x: left + 12, y: y, width: width - 24, height: picker_row_height }, editor.theme.selection)!
 		}
-		path := editor.file_picker.files.relative_path(editor.file_picker.matches[index].id)
+		path := if editor.file_picker.direct_query {
+			editor.file_picker.direct_target.path.clone()
+		} else {
+			editor.file_picker.files.relative_path(editor.file_picker.matches[index].id)
+		}
 		editor.window.draw_ui_text(&path, left + 20, y + 3, 13, editor.theme.foreground)!
 	}
 	editor.window.pop_clip()!
-	scanning := editor.file_picker.files.scanning() || editor.file_picker.matched < editor.file_picker.files.len()
+	scanning := !editor.file_picker.direct_query && (editor.file_picker.files.scanning()
+		|| editor.file_picker.matched < editor.file_picker.files.len())
 	hint := if scanning {
 		'Searching…'
-	} else if editor.file_picker.matches.len == 0 {
+	} else if count == 0 {
 		'No matching files'
 	} else {
 		$if macos {

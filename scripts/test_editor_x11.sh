@@ -191,6 +191,16 @@ wait_for_clipboard 'ted file'
 printf 'X11 application: Find File opens a fuzzy result at its requested column\n'
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
+printf 'first\nsecond\nthird\nlast\n' > "$test_directory/direct notes.txt"
+xdotool key --clearmodifiers ctrl+p
+xdotool type --clearmodifiers --delay 15 "file://localhost$test_directory/direct%20notes.txt#L2-L3"
+xdotool key --clearmodifiers Return
+wait_for_tab 'direct notes.txt'
+xdotool key --clearmodifiers ctrl+c
+wait_for_clipboard $'second\nthird'
+printf 'X11 application: Find File opens a local link outside the project and selects its range\n'
+xdotool key --clearmodifiers ctrl+w
+wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+shift+f
 xdotool type --clearmodifiers --delay 15 'NESTED FILE'
 xdotool key --clearmodifiers --delay 100 ctrl+shift+c ctrl+shift+w Return

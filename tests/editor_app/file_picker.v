@@ -84,6 +84,7 @@ fn check_file_picker(root &string) {
 	assert editor.prompt == .none && editor.document().text() == 'edited config'
 	println('editor integration: incremental fuzzy file search, Unicode paths, duplicate names, and stale results passed')
 	check_file_picker_locations(root) or { panic(err) }
+	check_file_picker_direct_paths(root) or { panic(err) }
 	$if macos { check_file_picker_previews(root) or { panic(err) } }
 }
 
@@ -123,6 +124,42 @@ fn check_file_picker_locations(root &string) ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .file_picker && editor.document().path == os.real_path(literal)
 	println('editor integration: Find File jumps to Unicode columns, selects ranges by mouse, and prioritizes literal filenames')
+}
+
+fn check_file_picker_direct_paths(root &string) ! {
+	project := os.join_path(*root, 'direct-path-project')
+	loose := os.join_path(*root, 'loose café.txt')
+	missing := os.join_path(*root, 'missing-loose.txt')
+	os.mkdir_all(project)!
+	os.write_file(os.join_path(project, 'inside.txt'), 'project file')!
+	os.write_file(loose, 'first\nsecond\nthird\nlast\n')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	editor.open_path(project.clone())!
+
+	open_picker(mut editor, '${loose}:2:3')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(loose)
+	assert editor.document().cursor == 'first\nse'.len
+	send(mut editor, 0, 0, '+')
+
+	open_picker(mut editor, 'file://localhost${*root}/loose%20caf%C3%A9.txt#L2-L3')
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 100, y: 156 })!
+	assert editor.prompt == .none && editor.document().is_dirty()
+	assert editor.document().path == os.real_path(loose)
+	assert editor.document().selected_text() == 'se+cond\nthird\n'
+
+	open_picker(mut editor, 'file://example.test${*root}/loose%20caf%C3%A9.txt')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .file_picker && editor.document().path == os.real_path(loose)
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, 0, 0, missing.clone())
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .file_picker && !os.exists(missing)
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, 0, 0, 'inside')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'project file'
+	println('editor integration: Find File opens existing absolute paths and local links outside the project')
 }
 
 fn check_file_picker_previews(root &string) ! {

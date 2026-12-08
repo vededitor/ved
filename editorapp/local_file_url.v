@@ -35,7 +35,7 @@ pub fn (d &Document) file_location_url() !string {
 	return 'file://${url_path}#L${rows.first + 1}-L${rows.last + 1}'
 }
 
-fn is_file_url_reference(reference &string) bool {
+pub fn is_file_url_reference(reference &string) bool {
 	if reference.len < 6 || (*reference)[4] != `:` || (*reference)[5] != `/` { return false }
 	prefix := (*reference)[..4]
 	scheme := prefix.to_lower_ascii()
