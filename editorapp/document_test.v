@@ -269,6 +269,32 @@ fn test_resolve_positioned_paths_prefers_existing_colon_names() {
 	assert unparsed.location == none && os.file_name(unparsed.path) == '文.txt:5:bad'
 }
 
+fn test_copied_file_line_ranges_resolve_and_keep_literal_names_working() {
+	$if windows {
+		return
+	}
+	directory := document_test_directory()
+	defer { os.rmdir_all(directory) or {} }
+	path := os.join_path(directory, 'chapter:notes.txt')
+	os.write_file(path, 'first\nsecond\nthird\nlast\n') or { panic(err) }
+	mut document := open_document(path.clone()) or { panic(err) }
+	document.select_range(document.line_start(3), document.line_start(1))
+	label := document.file_location_label(&path)
+	assert label == path + ':2-3'
+	target := resolve_open_target(&label) or { panic(err) }
+	assert target.path == os.real_path(path)
+	assert (target.location or { panic('Expected a line range.') }) == FileLocation{ line: 2, end_line: 3 }
+
+	for invalid in ['3-2', '0-2', '1-2-3', '1-4294967296', '1- 2'] {
+		reference := path + ':' + invalid
+		target_without_range := resolve_open_target(&reference) or { panic(err) }
+		assert target_without_range.location == none && os.file_name(target_without_range.path) == os.file_name(reference)
+	}
+	os.write_file(label, 'literal filename') or { panic(err) }
+	literal := resolve_open_target(&label) or { panic(err) }
+	assert literal.path == os.real_path(label) && literal.location == none
+}
+
 fn test_resolve_selected_file_prefers_the_document_folder_and_falls_back_to_project() {
 	root := document_test_directory()
 	defer { os.rmdir_all(root) or {} }

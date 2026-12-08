@@ -179,7 +179,15 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 
 pub fn (mut editor Editor) go_to_location(location editorapp.FileLocation) {
 	document := &editor.tabs[editor.active_tab].document
-	row := clamped_location_index(location.line, document.line_count() - 1)
+	last_row := document.line_count() - 1
+	row := clamped_location_index(location.line, last_row)
+	if end_line := location.end_line {
+		end_row := imax(row, clamped_location_index(end_line, last_row))
+		anchor := document.line_start(end_row + 1)
+		cursor := document.line_start(row)
+		editor.reveal_selection(anchor, cursor)
+		return
+	}
 	line_bytes := document.line_end(row) - document.line_start(row)
 	column := clamped_location_index(location.column, line_bytes)
 	offset := document.offset_at(row, column)
@@ -187,13 +195,17 @@ pub fn (mut editor Editor) go_to_location(location editorapp.FileLocation) {
 }
 
 fn (mut editor Editor) reveal_location(offset int) {
+	editor.reveal_selection(offset, offset)
+}
+
+fn (mut editor Editor) reveal_selection(anchor int, cursor int) {
 	editor.cancel_paste()
 	editor.mouse_selection = MouseSelection{}
 	editor.focus_document()
 	active := editor.active_tab
 	count := editor.tabs[active].document.line_count()
-	row := editor.tabs[active].document.position(offset).row
-	editor.tabs[active].document.set_cursor(offset, false)
+	row := editor.tabs[active].document.position(cursor).row
+	editor.tabs[active].document.select_range(anchor, cursor)
 	editor.tabs[active].preferred_x = -1
 	editor.tabs[active].caret_at_wrap_end = false
 	if editor.tabs[active].soft_wrap {

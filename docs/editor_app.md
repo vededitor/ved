@@ -406,8 +406,10 @@ Other paths are absolute. A selection ending at the start of a line excludes
 that line.
 
 To open an existing file at a position, pass `file:line` or `file:line:column`
-on the command line or enter it with Ctrl+O. An existing path matching the
-entire input takes precedence, including filenames that contain colons.
+on the command line or enter it with Ctrl+O. Use `file:first-last` to select
+whole lines through the last named line. The caret stays at the start of the
+range. An existing path matching the entire input takes precedence, including
+filenames that contain colons.
 
 **Open Selected File** accepts the same location syntax from a selection.
 Relative paths are resolved from the current file's folder, then the project
@@ -959,6 +961,12 @@ covered relative path precedence, tab reuse with unsaved edits, and missing
 files. The macOS AppKit suite, ownership checks, and ASan/UBSan passed with
 unmodified upstream **V 0.5.3 02638c1** at source revision
 `02638c19efbf1b9664cb534f3788be5f62916b3a`.
+
+Opening file line ranges passed live Linux arm64 X11 clipboard checks and
+headless CLI rendering. Document and integration tests covered Unicode and
+CRLF selections, the end of the file, and exact filenames that contain colons.
+The macOS AppKit suite, ownership checks, and ASan/UBSan passed with unmodified
+upstream **V 0.5.3 5403eab** at source revision `5403eab4e2614fe73f9b23cb5eb6f5f6e8a85782`.
 
 Both UUID insertion commands passed live Linux arm64 X11 format and Undo
 checks. Document and integration tests covered the v7 timestamp, CRLF,

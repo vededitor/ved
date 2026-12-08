@@ -37,6 +37,7 @@ fn start() ! {
 				'In search prompts, Ctrl+Shift+W toggles Whole Word and Ctrl+Shift+C toggles Match Case.\n' +
 				'Ctrl+Shift+F find in the project.\n' +
 				'Ctrl+L go to line. Open a file at a position with path:line[:column].\n' +
+				'Open a file and select lines with path:first-last.\n' +
 				'Ctrl+Alt+[ goes back and Ctrl+Alt+] goes forward through caret history.\n' +
 				'Ctrl+Up/Down moves by paragraph. Add Shift to select.\n' +
 				'Ctrl+Alt+Left/Right moves by subword. Add Shift to select.\n' +

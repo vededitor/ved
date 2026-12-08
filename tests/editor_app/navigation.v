@@ -184,6 +184,32 @@ fn check_open_selected_file(root &string) ! {
 	println('editor integration: opening selected paths resolves positioned references, reuses dirty tabs, and handles missing files')
 }
 
+fn check_open_file_line_range(root &string) ! {
+	source := os.join_path(*root, 'line-range-source.txt')
+	target := os.join_path(*root, 'line-range-target.txt')
+	reference := 'line-range-target.txt:2-3'
+	os.write_file(source, reference.clone())!
+	os.write_file(target, 'first\r\ncafé\r\n中🙂\r\nlast')!
+	mut editor := editorui.new_editor(editorapp.open_document(source.clone())!, platform.headless(480, 320)!, 480, 320)!
+	send(mut editor, `a`, platform.mod_control, '')
+	open_command_palette(mut editor, 'Open Selected File')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().path == os.real_path(target)
+	assert editor.document().selected_text() == 'café\n中🙂\n'
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 1, column: 0 }
+	assert editor.document().line_ending_label() == 'CRLF' && !editor.document().is_dirty()
+	assert editor.document().file_location_label(&target) == target + ':2-3'
+	send(mut editor, `[`, platform.mod_control | platform.mod_alt, '')
+	assert editor.document().path == os.real_path(source) && editor.document().cursor == reference.len
+
+	through_end := target + ':3-99'
+	open_tab(mut editor, &through_end)
+	assert editor.document().path == os.real_path(target)
+	assert editor.document().selected_text() == '中🙂\nlast' && editor.document().anchor == editor.document().len()
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 2, column: 0 }
+	println('editor integration: opening copied line ranges selects whole Unicode lines and clamps at EOF')
+}
+
 fn check_line_navigation(root &string) ! {
 	path := os.join_path(*root, 'navigation.txt')
 	original := 'before\né中🙂 field\nlast'

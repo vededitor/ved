@@ -6,11 +6,12 @@ import os
 import utilpaths
 
 // External coordinates are one-based. A column counts Unicode scalars, just
-// as it does in the editor's status bar.
+// as it does in the editor's status bar. A range's end line is inclusive.
 pub struct FileLocation implements Copy {
 pub:
 	line   u32
 	column u32 = 1
+	end_line ?u32
 }
 
 pub struct OpenTarget implements Owned {
@@ -41,7 +42,10 @@ pub fn parse_line_location(text &string) ?FileLocation {
 pub fn resolve_open_target(path &string) !OpenTarget {
 	literal := document_path(path)!
 	if path.contains(':') && !os.exists(literal) && !os.is_link(literal) {
-		if located := located_file(path) { return located }
+		if located := located_file(path) {
+			drop_owned(literal)
+			return located
+		}
 	}
 	return OpenTarget{ path: literal, directory: os.is_dir(literal) }
 }
@@ -95,6 +99,7 @@ fn existing_file_target(path &string) ?OpenTarget {
 }
 
 fn located_file(path &string) ?OpenTarget {
+	if range := located_line_range(path) { return range }
 	style := if os.path_separator == '\\' { utilpaths.PathStyle.windows } else { utilpaths.PathStyle.unix }
 	parsed := utilpaths.parse_position(path, style, utilpaths.UnicodeHooks{})
 	base := &parsed.path.raw
@@ -109,7 +114,39 @@ fn located_file(path &string) ?OpenTarget {
 		if byte != `:` && (byte < `0` || byte > `9`) { return none }
 	}
 	location := parse_line_location(&suffix) or { return none }
-	resolved := document_path(base) or { return none }
-	if project_entry_type(&resolved) != .regular { return none }
+	return existing_file_at_location(base, location)
+}
+
+fn located_line_range(path &string) ?OpenTarget {
+	colon := path.last_index_u8(`:`)
+	dash := path.last_index_u8(`-`)
+	if colon <= 0 || dash <= colon + 1 || dash + 1 >= path.len { return none }
+	first := range_line_number(path, colon + 1, dash) or { return none }
+	last := range_line_number(path, dash + 1, path.len) or { return none }
+	if last < first { return none }
+	base := (*path)[..colon]
+	target := existing_file_at_location(&base, FileLocation{ line: first, end_line: last })
+	drop_owned(base)
+	return target
+}
+
+fn range_line_number(path &string, start int, end int) ?u32 {
+	mut number := u64(0)
+	for index in start .. end {
+		digit := (*path)[index]
+		if digit < `0` || digit > `9` { return none }
+		number = number * 10 + u64(digit - `0`)
+		if number > u64(4294967295) { return none }
+	}
+	if number == 0 { return none }
+	return u32(number)
+}
+
+fn existing_file_at_location(path &string, location FileLocation) ?OpenTarget {
+	resolved := document_path(path) or { return none }
+	if project_entry_type(&resolved) != .regular {
+		drop_owned(resolved)
+		return none
+	}
 	return OpenTarget{ path: resolved, location: location }
 }

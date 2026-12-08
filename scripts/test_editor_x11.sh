@@ -1129,8 +1129,8 @@ xdotool key --clearmodifiers ctrl+alt+bracketleft ctrl+c
 wait_for_clipboard 'fn use_target() { second_target() }'
 selection_source="$test_directory/selected-reference.txt"
 selection_target="$test_directory/guide notes.txt"
-printf '"guide notes.txt:2:2"\n' > "$selection_source"
-printf 'heading\nsecond line\n' > "$selection_target"
+printf '"guide notes.txt:2:2"\nguide notes.txt:2-3\n' > "$selection_source"
+printf 'heading\nsecond line\nthird line\nlast line\n' > "$selection_target"
 xdotool key --clearmodifiers ctrl+o
 xdotool type --clearmodifiers --delay 15 "$selection_source"
 xdotool key --clearmodifiers Return
@@ -1140,6 +1140,13 @@ xdotool type --clearmodifiers --delay 15 'Open Selected File'
 xdotool key --clearmodifiers Return shift+End ctrl+c
 wait_for_tab 'guide notes.txt'
 wait_for_clipboard 'econd line'
+xdotool key --clearmodifiers ctrl+alt+bracketleft
+wait_for_tab selected-reference.txt
+xdotool key --clearmodifiers ctrl+Home Down Home shift+End ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Open Selected File'
+xdotool key --clearmodifiers Return ctrl+c
+wait_for_tab 'guide notes.txt'
+wait_for_clipboard $'second line\nthird line'
 xdotool key --clearmodifiers ctrl+alt+bracketleft
 wait_for_tab selected-reference.txt
 xdotool key --clearmodifiers ctrl+q d
