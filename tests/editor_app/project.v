@@ -1418,7 +1418,7 @@ fn check_project_menu(root &string) ! {
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 74 })!
 	assert editor.prompt == .project_menu && editor.document().text() == 'unsaved'
 	editor.frame()!
-	project_click(mut editor, project_left(editor.window.width) + 45, $if macos { 57 } $else { 85 })
+	project_click(mut editor, project_left(editor.window.width) + 45, $if macos { 120 } $else { 85 })
 	assert editor.prompt == .new_project_folder
 	send(mut editor, 0, 0, 'child')
 	send(mut editor, enter, 0, '')
@@ -1458,6 +1458,48 @@ fn check_project_menu(root &string) ! {
 	editor.handle_event(&platform.Event{ kind: .focus, focused: false })!
 	assert editor.prompt == .none
 	println('editor integration: sidebar context menu targets clicked entries and the project root, supports keyboard input, and dismisses safely')
+}
+
+fn check_context_menu_scrolling(root &string) ! {
+	project := os.join_path(*root, 'short context menu')
+	folder := os.join_path(project, 'assets')
+	os.mkdir_all(folder)!
+	os.write_file(os.join_path(folder, 'notes.txt'), 'notes')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 240)!, 680, 240)!
+	editor.open_path(project.clone())!
+	x := project_left(editor.window.width) + 34
+	menu := platform.Event{ kind: .mouse_down, button: 3, x: x, y: 50 }
+	editor.handle_event(&menu)!
+	assert editor.prompt == .project_menu
+	editor.frame()!
+	initial := editor.window.pixel_checksum()!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 340, y: 80, wheel_y: 8 })!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == initial
+	editor.handle_event(&platform.Event{ kind: .scroll, x: x + 12, y: 80, wheel_y: 8 })!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! != initial
+	duplicate_y := $if macos { 152 } $else { 166 }
+	project_click(mut editor, x + 12, duplicate_y)
+	wait_for_project_duplicate(mut editor)!
+	assert editor.prompt == .rename_project_entry
+	assert os.read_file(os.join_path(project, 'assets copy', 'notes.txt'))! == 'notes'
+	send(mut editor, platform.key_escape, 0, '')
+
+	editor.handle_event(&menu)!
+	editor.frame()!
+	first_page := editor.window.pixel_checksum()!
+	send(mut editor, platform.key_end, 0, '')
+	editor.frame()!
+	assert editor.window.pixel_checksum()! != first_page
+	send(mut editor, platform.key_home, 0, '')
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == first_page
+	send(mut editor, platform.key_end, 0, '')
+	last_y := $if macos { 208 } $else { 222 }
+	project_click(mut editor, x + 12, last_y)
+	assert editor.prompt == .none && editor.status.contains('OS clipboard')
+	println('editor integration: short context menus scroll by wheel and keyboard and clicks activate the visible rows')
 }
 
 fn check_copy_project_paths(root &string) ! {

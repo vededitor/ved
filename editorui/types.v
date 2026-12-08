@@ -496,7 +496,11 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			editor.advance_document_drag_scroll()!
 		}
 		.scroll {
-			if editor.prompt in [.line_ending, .go_to_line] || editor.is_context_menu() || editor.tab_drag.moved
+			if editor.is_context_menu() {
+				editor.scroll_context_menu(event)
+				return
+			}
+			if editor.prompt in [.line_ending, .go_to_line] || editor.tab_drag.moved
 				|| editor.scrollbar_drag != none || editor.project_resize != none { return }
 			if (editor.is_inline_project_rename() || editor.project.creation_parent != none)
 				&& editor.project_contains(event.x, event.y) { return }

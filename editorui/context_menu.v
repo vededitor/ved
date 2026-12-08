@@ -54,6 +54,14 @@ mut:
 	y         f64
 	selected  int
 	target    int
+	first     int
+}
+
+struct ContextMenuLayout implements Copy {
+	bounds editorplatform.Rect
+	first  int
+	rows   int
+	count  int
 }
 
 fn is_secondary_click(event &editorplatform.Event) bool {
@@ -201,51 +209,87 @@ fn context_menu_height(count int) f64 {
 	return f64(context_menu_padding * 2 + count * context_menu_row_height)
 }
 
-fn (editor &Editor) context_menu_bounds() editorplatform.Rect {
+fn (editor &Editor) context_menu_layout() ContextMenuLayout {
+	count := editor.context_menu_count()
+	max_height := $if macos { editor.height * 3 / 4 } $else { editor.height }
+	rows := imin(count, imax(1, (max_height - 2 * context_menu_padding) / context_menu_row_height))
+	first := imin(editor.context_menu.first, count - rows)
+	selected := editor.context_menu.selected
+	visible_first := imin(selected, imax(first, selected - rows + 1))
 	width := fmin(if editor.prompt == .tab_menu { 208.0 } else { 180.0 }, f64(editor.width))
-	height := context_menu_height(editor.context_menu_count())
-	return editorplatform.Rect{
-		x: fmax(0, fmin(editor.context_menu.x, f64(editor.width) - width))
-		y: fmax(0, fmin(editor.context_menu.y, f64(editor.height) - height))
-		width: width
-		height: height
+	height := fmin(context_menu_height(rows), f64(editor.height))
+	return ContextMenuLayout{
+		bounds: editorplatform.Rect{
+			x: fmax(0, fmin(editor.context_menu.x, f64(editor.width) - width))
+			y: fmax(0, fmin(editor.context_menu.y, f64(editor.height) - height))
+			width: width
+			height: height
+		}
+		first: visible_first
+		rows: rows
+		count: count
 	}
 }
 
-fn context_menu_row(bounds editorplatform.Rect, index int) editorplatform.Rect {
+fn (layout ContextMenuLayout) row(index int) editorplatform.Rect {
+	bounds := layout.bounds
 	return editorplatform.Rect{
 		x: bounds.x + context_menu_padding
-		y: bounds.y + context_menu_padding + index * context_menu_row_height
+		y: bounds.y + context_menu_padding + (index - layout.first) * context_menu_row_height
 		width: fmax(1, bounds.width - 2 * context_menu_padding)
 		height: context_menu_row_height
 	}
 }
 
 fn (mut editor Editor) draw_context_menu() ! {
-	bounds := editor.context_menu_bounds()
+	layout := editor.context_menu_layout()
+	bounds := layout.bounds
 	editor.window.fill_rect(bounds, editor.theme.accent)!
 	editor.window.fill_rect(editorplatform.Rect{ x: bounds.x + 1, y: bounds.y + 1,
 		width: fmax(1, bounds.width - 2), height: bounds.height - 2 }, editor.theme.panel)!
 	editor.window.push_clip(bounds)!
-	for index in 0 .. editor.context_menu_count() {
-		row := context_menu_row(bounds, index)
+	for index in layout.first .. layout.first + layout.rows {
+		row := layout.row(index)
 		if index == editor.context_menu.selected { editor.window.fill_rect(row, editor.theme.selection)! }
 		item := editor.context_menu_item(index)
 		color := if editor.context_menu_enabled(index) { editor.theme.foreground } else { editor.theme.muted }
 		editor.window.draw_ui_text(&item.label, row.x + 8, row.y + 5, 13, color)!
 	}
+	if layout.rows < layout.count && bounds.height > 2 * context_menu_padding {
+		track_height := bounds.height - 2 * context_menu_padding
+		thumb := scrollbar_thumb_length(track_height, layout.rows, layout.count)
+		editor.window.fill_rect(editorplatform.Rect{
+			x: bounds.x + bounds.width - 3
+			y: bounds.y + context_menu_padding + (track_height - thumb) * layout.first / (layout.count - layout.rows)
+			width: 2
+			height: thumb
+		}, editor.theme.scrollbar)!
+	}
 	editor.window.pop_clip()!
 }
 
 fn (mut editor Editor) click_context_menu(x f64, y f64) ! {
-	bounds := editor.context_menu_bounds()
-	for index in 0 .. editor.context_menu_count() {
-		if contains_point(context_menu_row(bounds, index), x, y) {
+	layout := editor.context_menu_layout()
+	if !contains_point(layout.bounds, x, y) {
+		editor.cancel_prompt()
+		return
+	}
+	for index in layout.first .. layout.first + layout.rows {
+		if contains_point(layout.row(index), x, y) {
 			editor.run_context_menu_item(index)!
 			return
 		}
 	}
-	if !contains_point(bounds, x, y) { editor.cancel_prompt() }
+}
+
+fn (mut editor Editor) scroll_context_menu(event &editorplatform.Event) {
+	layout := editor.context_menu_layout()
+	if !contains_point(layout.bounds, event.x, event.y) { return }
+	first := imax(0, imin(layout.count - layout.rows, layout.first + int(event.wheel_y * 3)))
+	if first == layout.first { return }
+	editor.context_menu.first = first
+	editor.context_menu.selected = imax(first, imin(editor.context_menu.selected, first + layout.rows - 1))
+	editor.needs_redraw = true
 }
 
 fn (mut editor Editor) context_menu_key(key u64) ! {
@@ -265,6 +309,7 @@ fn (mut editor Editor) move_context_menu_selection(start int, step int) {
 	for index := start + step; index >= 0 && index < count; index += step {
 		if editor.context_menu_enabled(index) {
 			editor.context_menu.selected = index
+			editor.context_menu.first = editor.context_menu_layout().first
 			return
 		}
 	}
