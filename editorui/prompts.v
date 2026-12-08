@@ -73,6 +73,12 @@ fn (mut editor Editor) dismiss_prompt() {
 	if editor.prompt == .project_search { editor.project_search = ProjectTextSearch{} }
 	editor.prompt = .none
 	editor.native_file_confirmation = false
+	if editor.project.creation_parent != none {
+		editor.project.creation_parent = none
+		editor.project.rows_revision = none
+		editor.rebuild_project_rows()
+		editor.scroll_project(0)
+	}
 }
 
 fn (mut editor Editor) save_document() {
@@ -149,6 +155,9 @@ fn (mut editor Editor) prompt_text_changed() {
 		.file_symbol_picker { editor.reset_file_symbol_matches() }
 		.file_picker { editor.reset_file_matches() }
 		.project_search { editor.reset_project_search() }
+		.new_project_file, .new_project_folder {
+			if editor.project.creation_parent != none { editor.status = '' }
+		}
 		else {}
 	}
 }

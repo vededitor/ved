@@ -31,14 +31,14 @@ fn (editor &Editor) is_inline_project_rename() bool {
 	return $if macos { editor.prompt == .rename_project_entry } $else { false }
 }
 
-fn (editor &Editor) project_rename_bounds(row ProjectRow, y f64) editorplatform.Rect {
+fn (editor &Editor) project_edit_bounds(row ProjectRow, y f64) editorplatform.Rect {
 	right := f64(editor.project_left() + editor.project_width() - 4)
 	x := fmax(editor.project_left() + 4, fmin(editor.project_label_x(row) - 2, right - 32))
 	return editorplatform.Rect{ x: x, y: y + 1, width: fmax(1, right - x), height: project_row_height - 2 }
 }
 
-fn (mut editor Editor) draw_project_rename(row ProjectRow, y f64) ! {
-	bounds := editor.project_rename_bounds(row, y)
+fn (mut editor Editor) draw_project_edit_field(row ProjectRow, y f64) ! {
+	bounds := editor.project_edit_bounds(row, y)
 	editor.window.fill_rect(bounds, editor.theme.background)!
 	empty := ''
 	editor.draw_prompt_input(bounds, project_label_size, &empty)!
@@ -48,7 +48,7 @@ fn (mut editor Editor) press_project_rename(x f64, y f64) !bool {
 	hit := editor.project_row_at(y) or { return false }
 	row := editor.project.rows[hit.index]
 	if hit.sticky || editor.project.selected < row.first || editor.project.selected > row.last { return false }
-	bounds := editor.project_rename_bounds(row, tab_bar_height + hit.slot * project_row_height)
+	bounds := editor.project_edit_bounds(row, tab_bar_height + hit.slot * project_row_height)
 	if !contains_point(bounds, x, y) { return false }
 	editor.press_prompt_input(bounds, project_label_size, x)!
 	return true

@@ -304,6 +304,23 @@ fn check_live_compact_project(directory &string) ! {
 	updated := os.join_path(project, 'platform', 'mac', 'window', 'preview.txt')
 	assert editor.prompt == .none && os.exists(updated) && !os.exists(file)
 	assert editor.document().path == os.real_path(updated)
+	assert C.zp_test_post_key(c'n', 45, 5) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .new_project_folder
+	send(mut editor, 0, 0, 'tools')
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	tools := os.join_path(project, 'platform', 'tools')
+	assert editor.prompt == .none && os.is_dir(tools)
+	assert C.zp_test_post_key(c'n', 45, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .new_project_file
+	send(mut editor, 0, 0, 'created.txt')
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	created := os.join_path(tools, 'created.txt')
+	assert editor.document().path == os.real_path(created) && os.exists(created)
+	println('editor integration: AppKit Cmd+N and Cmd+Option+N create entries inline')
 	println('editor integration: AppKit clicks open compact rows, collapse guides, and target individual folders')
 }
 
@@ -494,6 +511,7 @@ fn check_live_save_panel(directory &string) ! {
 	window := platform.open('Zed V Save panel test'.to_owned(), 480, 320)!
 	mut editor := editorui.new_editor(editorapp.new_untitled(), window, 480, 320)!
 	editor.open_path(project.clone())!
+	send(mut editor, platform.key_escape, 0, '')
 	command := platform.mod_super
 	send(mut editor, `n`, command, '')
 	send(mut editor, 0, 0, 'unsaved text')

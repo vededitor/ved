@@ -75,6 +75,13 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		editor.prompt_key(event, control && !alt, shift)!
 		return
 	}
+	$if macos {
+		if editor.project.focused && key == `n`
+			&& modifiers in [editorplatform.mod_super, editorplatform.mod_super | editorplatform.mod_alt] {
+			editor.begin_project_create(alt, true)
+			return
+		}
+	}
 	if control && alt && !shift && key in [`s`, `z`, `v`] {
 		command := match key {
 			`s` { EditorCommand.save_all }

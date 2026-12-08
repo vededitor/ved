@@ -735,9 +735,11 @@ tab, including while the sidebar has focus. The second command copies
 `archive.tar.gz` as `archive.tar` and keeps names such as `.env` intact.
 
 Choose **New File** or **New Folder** from the sidebar menu, or run **New File
-in Project** or **New Folder in Project** from the Command Palette. Enter a
-path relative to the project root. The prompt starts in the selected folder
-or the selected file's parent folder when acting on a sidebar entry.
+in Project** or **New Folder in Project** from the Command Palette. With the
+macOS sidebar focused, Cmd+N starts a file and Cmd+Option+N starts a folder.
+Type the name in the new sidebar row and press Return. The row appears inside
+the selected folder or beside the selected file. On Linux, the prompt shows
+the path relative to the project root.
 The parent folder must already exist. New files open in a tab, and new folders
 are selected in the sidebar. Existing files and folders are protected from
 replacement. Creation paths cannot pass through directory symlinks.

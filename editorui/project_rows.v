@@ -41,12 +41,13 @@ fn (mut editor Editor) rebuild_project_rows() {
 		}
 		mut ancestors := []int{}
 		mut rows := []ProjectRow{cap: n}
+		creation_parent := editor.project.creation_parent or { -1 }
 		for first := 0; first < n; {
 			for ancestors.len > 0 && ends[rows[ancestors.last()].last] <= first {
 				ancestors.delete_last()
 			}
 			mut last := first
-			for last + 1 < ends[last] {
+			for last != creation_parent && last + 1 < ends[last] {
 				child := last + 1
 				if !(*entries)[child].folder || ends[child] != ends[last] { break }
 				last = child

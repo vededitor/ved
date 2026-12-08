@@ -1006,6 +1006,17 @@ fn check_project_creation(root &string) ! {
 	open_command_palette(mut editor, 'new file in project')
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.status.contains('Open a project folder')
+	$if macos {
+		empty := os.join_path(*root, 'empty create project')
+		os.mkdir(empty)!
+		editor.open_path(empty.clone())!
+		send(mut editor, `n`, platform.mod_super, '')
+		assert editor.prompt == .new_project_file
+		editor.frame()!
+		send(mut editor, 0, 0, 'canceled.txt')
+		send(mut editor, platform.key_escape, 0, '')
+		assert editor.prompt == .none && !os.exists(os.join_path(empty, 'canceled.txt'))
+	}
 	editor.open_path(project.clone())!
 	// The selected folder is initially collapsed. Creation reveals its child.
 	open_command_palette(mut editor, 'new folder in project')
@@ -1045,6 +1056,18 @@ fn check_project_creation(root &string) ! {
 	assert !os.exists(os.join_path(*root, 'escaped.txt'))
 	send(mut editor, platform.key_escape, 0, '')
 	assert editor.prompt == .none && editor.document().path == os.real_path(path)
+	$if macos {
+		// Creating on the first component of a compact path puts the file beside its child folder.
+		send(mut editor, platform.key_home, 0, '')
+		send(mut editor, platform.key_left, 0, '')
+		send(mut editor, `n`, platform.mod_super, '')
+		assert editor.prompt == .new_project_file
+		editor.frame()!
+		send(mut editor, 0, 0, 'top.txt')
+		send(mut editor, enter, 0, '')
+		assert editor.document().path == os.real_path(os.join_path(source, 'top.txt'))
+		assert !os.exists(os.join_path(nested, 'top.txt'))
+	}
 	println('editor integration: project file and folder creation, selected folder defaults, save, and cancel passed')
 }
 

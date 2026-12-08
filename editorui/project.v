@@ -18,6 +18,7 @@ mut:
 	tree     editorapp.ProjectTree
 	rows     []ProjectRow
 	rows_revision ?u64
+	creation_parent ?int
 	visible  bool
 	focused  bool
 	selected int
@@ -228,7 +229,8 @@ fn (editor &Editor) project_rows() int {
 }
 
 fn (mut editor Editor) scroll_project(rows int) {
-	last := imax(0, editor.project.rows.len - editor.project_rows())
+	count := editor.project.rows.len + if editor.project.creation_parent != none { 1 } else { 0 }
+	last := imax(0, count - editor.project_rows())
 	editor.project.scroll = imax(0, imin(last, editor.project.scroll + rows))
 	editor.needs_redraw = true
 }
@@ -503,24 +505,36 @@ fn (mut editor Editor) draw_project() ! {
 	editor.project.scroll_x = fmin(editor.project.scroll_x, limit)
 	rows_left := $if macos { left + 1 } $else { left }
 	editor.window.push_clip(editorplatform.Rect{ x: rows_left, y: tab_bar_height, width: width - 1, height: height - tab_bar_height })!
-	if editor.project.tree.entries.len == 0 {
+	if editor.project.tree.entries.len == 0 && editor.project.creation_parent == none {
 		empty := if editor.project.tree.available() { 'No files to display' } else { 'Project folder unavailable' }
 		editor.window.draw_ui_text(&empty, left + 12, tab_bar_height + 8, 13, editor.theme.muted)!
 	}
-	visible := imin(editor.project.rows.len - editor.project.scroll, editor.project_rows())
 	sticky := editor.project_sticky_rows()
+	creation_slot := if parent := editor.project.creation_parent {
+		editor.project_creation_slot(parent, sticky)
+	} else {
+		-1
+	}
+	creation_count := if creation_slot >= 0 { 1 } else { 0 }
+	visible := imin(editor.project.rows.len - editor.project.scroll + creation_count, editor.project_rows())
 	active_guide := $if macos { editor.active_project_guide() } $else { -1 }
 	hovered_guide := if hover := editor.project.hover { hover.guide } else { -1 }
 	for slot in 0 .. visible {
-		hit := editor.project_row_in_slot(slot, sticky)
-		index := hit.index
 		y := tab_bar_height + slot * project_row_height
+		if slot == creation_slot {
+			editor.window.fill_rect(editorplatform.Rect{ x: rows_left, y: y, width: width - 1, height: project_row_height }, editor.theme.selection)!
+			if parent := editor.project.creation_parent { editor.draw_project_creation(parent, y)! }
+			continue
+		}
+		row_slot := if creation_slot >= 0 && slot > creation_slot { slot - 1 } else { slot }
+		hit := editor.project_row_in_slot(row_slot, sticky)
+		index := hit.index
 		row := editor.project.rows[index]
 		entry := &editor.project.tree.entries[row.last]
 		x := editor.project_icon_x(row)
 		open := entry.path == editor.tabs[editor.active_tab].document.path
 		selected := editor.project.selected >= row.first && editor.project.selected <= row.last
-			&& (editor.project.focused || open)
+			&& ((editor.project.focused && creation_slot < 0) || open)
 		hovered := if hover := editor.project.hover { hover.row == index } else { false }
 		if selected || hovered || hit.sticky {
 			color := if selected {
@@ -547,7 +561,7 @@ fn (mut editor Editor) draw_project() ! {
 			}
 		}
 		if selected && !hit.sticky && editor.is_inline_project_rename() {
-			editor.draw_project_rename(row, y)!
+			editor.draw_project_edit_field(row, y)!
 		} else {
 			editor.draw_project_label(row, y, editor.project_label_color(&entry.path, open))!
 		}

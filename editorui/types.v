@@ -289,6 +289,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 				editor.window.resize(event.width, event.height)!
 				editor.scroll_project(0)
 				if editor.is_inline_project_rename() { editor.reveal_project_selection() }
+				editor.reveal_project_creation()
 				editor.changed()
 			}
 		}
@@ -338,6 +339,13 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			editor.cancel_paste()
 			if event.button == 1 { editor.mouse_selection = MouseSelection{} }
 			secondary := is_secondary_click(event)
+			if parent := editor.project.creation_parent {
+				if event.button == 1 && !secondary {
+					if editor.press_project_creation(parent, event.x, event.y)! { return }
+					if editor.prompt_text.len == 0 { editor.cancel_prompt() } else { editor.submit_prompt(false) }
+					if editor.prompt != .none { return }
+				}
+			}
 			if editor.is_inline_project_rename() && event.button == 1 && !secondary {
 				if editor.press_project_rename(event.x, event.y)! { return }
 				editor.submit_prompt(false)
@@ -476,7 +484,8 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 		.scroll {
 			if editor.prompt in [.line_ending, .go_to_line] || editor.is_context_menu() || editor.tab_drag.moved
 				|| editor.scrollbar_drag != none || editor.project_resize != none { return }
-			if editor.is_inline_project_rename() && editor.project_contains(event.x, event.y) { return }
+			if (editor.is_inline_project_rename() || editor.project.creation_parent != none)
+				&& editor.project_contains(event.x, event.y) { return }
 			if editor.is_picker_prompt() {
 				editor.move_prompt_result(int(event.wheel_y * 3))
 				return
