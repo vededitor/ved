@@ -71,6 +71,7 @@ Ctrl+Tab and Ctrl+Shift+Tab use the physical Ctrl key on both platforms.
 | Search bookmarks across open tabs | **View Bookmarks** in the Command Palette |
 | Scroll the viewport around the caret | **Scroll Caret to Top**, **Scroll Caret to Center**, or **Scroll Caret to Bottom** in the Command Palette |
 | Copy the active file and line or selected line range | **Copy File Location** in the Command Palette |
+| Copy a local file URL for the active line or selected lines | **Copy Local File Link** in the Command Palette |
 | Copy the active file name | **Copy File Name** / **Copy File Name Without Extension** in the Command Palette |
 | Focus or hide project tree | Ctrl+Shift+E |
 | Switch tabs | Click a tab, Ctrl+Tab, or Ctrl+Shift+Tab |
@@ -424,8 +425,11 @@ parentheses, or a path with spaces enclosed in quotes or backticks.
 
 Local `file://` URLs such as `file:///tmp/guide%20notes.txt` work from the
 command line, Ctrl+O, **Open Selected File**, and **Open File at Caret**. The
-editor decodes the path, accepts `localhost`, and uses the file path independently
-of any query or fragment.
+editor decodes the path and accepts `localhost`. Add `#L12` to jump to line 12,
+or `#L12-L15` to select lines 12 through 15. Other valid fragments and queries
+are ignored. **Copy Local File Link** copies an absolute `file://` URL for the
+active file with the current line or selected line range, including when the
+sidebar has focus. A new file must be saved before you can copy its link.
 
 Home toggles between the first non-whitespace character and column zero on an
 indented line. On whitespace-only lines and wrapped continuations, it goes to
@@ -971,6 +975,13 @@ covered relative path precedence, tab reuse with unsaved edits, and missing
 files. The macOS AppKit suite, ownership checks, and ASan/UBSan passed with
 unmodified upstream **V 0.5.3 02638c1** at source revision
 `02638c19efbf1b9664cb534f3788be5f62916b3a`.
+
+Copy Local File Link passed a live Linux arm64 X11 clipboard round trip.
+Headless CLI rendering on macOS and Linux arm64 matched the equivalent colon
+range. Document and integration tests covered Unicode filenames, backward
+CRLF selections, and unrecognized fragments. The macOS AppKit suite,
+ownership checks, and ASan/UBSan passed with unmodified upstream **V 0.5.3
+35deda3** at source revision `35deda3b6838ba4d0a03e24a062b36017bdb2ed8`.
 
 Local file URLs passed live Linux arm64 X11 checks at the caret and headless
 CLI rendering. Document and integration tests covered percent decoding,

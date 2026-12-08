@@ -188,24 +188,26 @@ fn check_local_file_urls(root &string) ! {
 	source := os.join_path(*root, 'url-source.txt')
 	target := os.join_path(*root, 'url target.txt')
 	url := 'file://localhost${*root}/url%20target.txt'
-	os.write_file(source, '"${url}"\nSee [notes](${url}).\n')!
-	os.write_file(target, 'target contents\n')!
+	range_url := '${url}#L2-L3'
+	os.write_file(source, '"${url}#L3"\nSee [notes](${range_url}).\n')!
+	os.write_file(target, 'heading\nsecond\nthird\nlast\n')!
 	mut editor := editorui.new_editor(editorapp.open_document(source.clone())!, platform.headless(480, 320)!, 480, 320)!
 	send(mut editor, platform.key_end, platform.mod_shift, '')
 	open_command_palette(mut editor, 'Open Selected File')
 	send(mut editor, platform.key_enter, 0, '')
-	assert editor.document().path == os.real_path(target) && editor.document().text() == 'target contents\n'
+	assert editor.document().path == os.real_path(target) && editor.document().position(editor.document().cursor).row == 2
+	assert !editor.document().has_selection()
 	send(mut editor, `[`, platform.mod_control | platform.mod_alt, '')
 	assert editor.document().path == os.real_path(source)
 	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 22 })
 	open_command_palette(mut editor, 'Open File at Caret')
 	send(mut editor, platform.key_enter, 0, '')
-	assert editor.document().path == os.real_path(target)
+	assert editor.document().path == os.real_path(target) && editor.document().selected_text() == 'second\nthird\n'
 	send(mut editor, `[`, platform.mod_control | platform.mod_alt, '')
 	assert editor.document().path == os.real_path(source)
-	open_tab(mut editor, &url)
-	assert editor.document().path == os.real_path(target) && editor.document().has_saved_file()
-	println('editor integration: local file URLs work in Open File, Open Selected File, and Open File at Caret')
+	open_tab(mut editor, &range_url)
+	assert editor.document().path == os.real_path(target) && editor.document().selected_text() == 'second\nthird\n'
+	println('editor integration: local file URL line fragments work in Open File, Open Selected File, and Open File at Caret')
 }
 
 fn check_open_file_at_caret(root &string) ! {

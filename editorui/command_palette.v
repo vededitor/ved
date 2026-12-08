@@ -149,6 +149,7 @@ const command_specs = [
 	CommandSpec{ .copy_path, 'Copy Path', '' },
 	CommandSpec{ .copy_relative_path, 'Copy Relative Path', '' },
 	CommandSpec{ .copy_file_location, 'Copy File Location', '' },
+	CommandSpec{ .copy_local_file_link, 'Copy Local File Link', '' },
 	CommandSpec{ .copy_file_name, 'Copy File Name', '' },
 	CommandSpec{ .copy_file_name_without_extension, 'Copy File Name Without Extension', '' },
 	CommandSpec{ .cut, 'Cut', 'Ctrl+X' },

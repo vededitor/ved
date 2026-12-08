@@ -142,6 +142,7 @@ enum EditorCommand {
 	copy_path
 	copy_relative_path
 	copy_file_location
+	copy_local_file_link
 	copy_file_name
 	copy_file_name_without_extension
 	cut
@@ -625,6 +626,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.copy_file_location {
 			editor.copy_file_location() or { editor.report(err.msg()) }
+			return
+		}
+		.copy_local_file_link {
+			editor.copy_local_file_link() or { editor.report(err.msg()) }
 			return
 		}
 		.copy_file_name, .copy_file_name_without_extension {

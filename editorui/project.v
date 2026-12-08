@@ -88,6 +88,13 @@ fn (mut editor Editor) copy_file_location() ! {
 	editor.report('Copied file location.')
 }
 
+fn (mut editor Editor) copy_local_file_link() ! {
+	link := editor.tabs[editor.active_tab].document.file_location_url()!
+	defer { drop_owned(link) }
+	editor.window.set_clipboard(&link)!
+	editor.report('Copied local file link.')
+}
+
 fn (mut editor Editor) copy_file_name(without_extension bool) ! {
 	active := editor.active_tab
 	if editor.tabs[active].document.path.len == 0 {

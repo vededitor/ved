@@ -1129,7 +1129,7 @@ xdotool key --clearmodifiers ctrl+alt+bracketleft ctrl+c
 wait_for_clipboard 'fn use_target() { second_target() }'
 selection_source="$test_directory/selected-reference.txt"
 selection_target="$test_directory/guide notes.txt"
-printf '"guide notes.txt:2:2"\nguide notes.txt:2-3\nSee (file://localhost%s/guide%%20notes.txt).\n' "$test_directory" > "$selection_source"
+printf '"guide notes.txt:2:2"\nguide notes.txt:2-3\nSee (file://localhost%s/guide%%20notes.txt#L2-L3).\n' "$test_directory" > "$selection_source"
 printf 'heading\nsecond line\nthird line\nlast line\n' > "$selection_target"
 xdotool key --clearmodifiers ctrl+o
 xdotool type --clearmodifiers --delay 15 "$selection_source"
@@ -1162,11 +1162,18 @@ xdotool key --clearmodifiers ctrl+l
 xdotool type --clearmodifiers --delay 15 '3:15'
 xdotool key --clearmodifiers Return ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Open File at Caret'
-xdotool key --clearmodifiers Return ctrl+Home ctrl+c
+xdotool key --clearmodifiers Return ctrl+c
 wait_for_tab 'guide notes.txt'
-wait_for_clipboard 'heading'
+wait_for_clipboard $'second line\nthird line'
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Copy Local File Link'
+xdotool key --clearmodifiers Return
+wait_for_clipboard "file://$test_directory/guide%20notes.txt#L2-L3"
 xdotool key --clearmodifiers ctrl+alt+bracketleft
 wait_for_tab selected-reference.txt
+xdotool key --clearmodifiers ctrl+o ctrl+v Return ctrl+c
+wait_for_tab 'guide notes.txt'
+wait_for_clipboard $'second line\nthird line'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

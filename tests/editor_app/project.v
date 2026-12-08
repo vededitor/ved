@@ -455,6 +455,9 @@ fn check_copy_project_paths(root &string) ! {
 	open_command_palette(mut editor, 'copy file location')
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.status == 'Open or save a file to copy its location.'
+	open_command_palette(mut editor, 'Copy Local File Link')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.status == 'Open or save a file to copy its link.'
 	for command in ['Copy File Name', 'Copy File Name Without Extension'] {
 		open_command_palette(mut editor, command.clone())
 		send(mut editor, enter, 0, '')
@@ -475,6 +478,9 @@ fn check_copy_project_paths(root &string) ! {
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.status.contains('OS clipboard')
 	open_command_palette(mut editor, 'copy file location')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.status.contains('OS clipboard')
+	open_command_palette(mut editor, 'Copy Local File Link')
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.status.contains('OS clipboard')
 	for command in ['Copy File Name', 'Copy File Name Without Extension'] {

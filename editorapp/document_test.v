@@ -299,6 +299,39 @@ fn test_local_file_urls_decode_exact_filenames_and_accept_localhost() {
 	}
 }
 
+fn test_local_file_location_links_round_trip_positions_and_escaped_paths() {
+	$if windows {
+		return
+	}
+	directory := document_test_directory()
+	defer { os.rmdir_all(directory) or {} }
+	path := os.join_path(directory, 'notes (文),=%#+.txt')
+	os.write_file(path, 'first\r\nsecond\r\nthird\r\nlast\r\n') or { panic(err) }
+	mut document := open_document(path.clone()) or { panic(err) }
+	document.select_range(document.line_start(3), document.line_start(1))
+	link := document.file_location_url() or { panic(err) }
+	assert link.ends_with('/notes%20%28%E6%96%87%29%2C%3D%25%23%2B.txt#L2-L3')
+	target := resolve_open_target(&link) or { panic(err) }
+	assert target.path == document.path && !target.allows_new_file()
+	assert (target.location or { panic('Expected a line range.') }) == FileLocation{ line: 2, end_line: 3 }
+
+	document.select_range(document.line_start(3) + 1, document.line_start(3) + 1)
+	line_link := document.file_location_url() or { panic(err) }
+	assert line_link.ends_with('#L4')
+	line_target := resolve_open_target(&line_link) or { panic(err) }
+	assert (line_target.location or { panic('Expected a line.') }) == FileLocation{ line: 4 }
+
+	base := link.all_before('#')
+	for fragment in ['L', 'L0', 'L3-L2', 'L2-L', 'L2-3', 'L2-L4294967296', 'L2 extra'] {
+		reference := '${base}#${fragment}'
+		unpositioned := resolve_open_target(&reference) or { panic(err) }
+		assert unpositioned.path == document.path && unpositioned.location == none
+	}
+	if _ := new_untitled().file_location_url() { assert false }
+	pending := open_or_new_document(os.join_path(directory, 'unsaved.txt')) or { panic(err) }
+	if _ := pending.file_location_url() { assert false }
+}
+
 fn test_copied_file_line_ranges_resolve_and_keep_literal_names_working() {
 	$if windows {
 		return

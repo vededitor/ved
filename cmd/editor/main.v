@@ -39,6 +39,7 @@ fn start() ! {
 				'Ctrl+L go to line. Open a file at a position with path:line[:column].\n' +
 				'Open a file and select lines with path:first-last.\n' +
 				'Local file:// URLs can also open existing files and folders.\n' +
+				'Add #L7 to jump to a line or #L7-L9 to select a range.\n' +
 				'Ctrl+Alt+[ goes back and Ctrl+Alt+] goes forward through caret history.\n' +
 				'Ctrl+Up/Down moves by paragraph. Add Shift to select.\n' +
 				'Ctrl+Alt+Left/Right moves by subword. Add Shift to select.\n' +

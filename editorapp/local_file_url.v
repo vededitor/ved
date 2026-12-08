@@ -4,7 +4,36 @@ module editorapp
 import encoding.utf8
 import net.urllib
 import os
+import strings
 import utilpaths
+
+pub fn (d &Document) file_location_url() !string {
+	if !d.has_saved_file() { return error('Open or save a file to copy its link.') }
+	if !utf8.validate_str(d.path) { return error('The file URL path must be valid UTF-8.') }
+	mut path := strings.new_builder(d.path.len)
+	defer { drop_owned(path) }
+	$if windows {
+		if d.path.len < 3 || d.path[1] != `:` { return error('A file URL must contain an absolute local drive path.') }
+		path.write_u8(`/`)
+	}
+	// Escape punctuation that can terminate a bare file reference in prose.
+	hex_digits := '0123456789ABCDEF'
+	for native_byte in d.path {
+		byte := $if windows { if native_byte == `\\` { `/` } else { native_byte } } $else { native_byte }
+		if byte.is_alnum() || byte in [`/`, `:`, `-`, `.`, `_`, `~`] {
+			path.write_u8(byte)
+		} else {
+			path.write_u8(`%`)
+			path.write_u8(hex_digits[byte >> 4])
+			path.write_u8(hex_digits[byte & 15])
+		}
+	}
+	url_path := path.str()
+	defer { drop_owned(url_path) }
+	rows := d.selected_rows()
+	if rows.first == rows.last { return 'file://${url_path}#L${rows.first + 1}' }
+	return 'file://${url_path}#L${rows.first + 1}-L${rows.last + 1}'
+}
 
 fn is_file_url_reference(reference &string) bool {
 	if reference.len < 6 || (*reference)[4] != `:` || (*reference)[5] != `/` { return false }
@@ -37,5 +66,24 @@ fn resolve_local_file_url(reference &string) !OpenTarget {
 		drop_owned(resolved)
 		return error('No existing local file or folder matches the URL.')
 	}
-	return OpenTarget{ path: resolved, directory: kind == .directory, existing_only: true }
+	return OpenTarget{
+		path: resolved
+		directory: kind == .directory
+		location: if kind == .regular { file_url_location(&url.fragment) } else { none }
+		existing_only: true
+	}
+}
+
+fn file_url_location(fragment &string) ?FileLocation {
+	if !fragment.starts_with('L') { return none }
+	dash := fragment.index_u8(`-`)
+	if dash < 0 {
+		line := range_line_number(fragment, 1, fragment.len) or { return none }
+		return FileLocation{ line: line }
+	}
+	if dash + 2 >= fragment.len || (*fragment)[dash + 1] != `L` { return none }
+	first := range_line_number(fragment, 1, dash) or { return none }
+	last := range_line_number(fragment, dash + 2, fragment.len) or { return none }
+	if last < first { return none }
+	return FileLocation{ line: first, end_line: last }
 }
