@@ -13,6 +13,7 @@ $if linux || macos {
 	fn C.zed_v_start_project_duplicate(parent int, source &char, stem_size int, folder int, reserved &char, reserved_size int) voidptr
 	fn C.zed_v_project_duplicate_ready(job voidptr) int
 	fn C.zed_v_project_duplicate_result(job voidptr, error_code &int) &char
+	fn C.zed_v_project_duplicate_parent_path(job voidptr, original &char) &char
 	fn C.zed_v_wait_project_duplicate(job voidptr)
 	fn C.zed_v_free_project_duplicate(job voidptr)
 }
@@ -108,9 +109,30 @@ pub fn (job &ProjectDuplicate) result() !ProjectEntryTarget {
 		}
 		basename := unsafe { cstring_to_vstring(name) }
 		defer { drop_owned(basename) }
-		relative := job.relative_parent + basename
-		defer { drop_owned(relative) }
-		return project_entry_target(&job.root, &relative)
+		original := os.dir(job.source_path.clone())
+		defer { drop_owned(original) }
+		native_parent := C.zed_v_project_duplicate_parent_path(job.worker.handle, &char(original.str))
+		if native_parent == unsafe { nil } {
+			return error('Created a copy but could not locate its destination. ${os.error_posix()}')
+		}
+		defer { unsafe { C.free(native_parent) } }
+		parent := unsafe { cstring_to_vstring(native_parent) }
+		defer { drop_owned(parent) }
+		if parent == original {
+			relative := job.relative_parent + basename
+			defer { drop_owned(relative) }
+			return project_entry_target(&job.root, &relative)
+		}
+		resolved_root := os.real_path(job.root.clone())
+		defer { drop_owned(resolved_root) }
+		if parent == resolved_root { return project_entry_target(&job.root, &basename) }
+		if relative_parent := project_relative_path(&resolved_root, &parent) {
+			defer { drop_owned(relative_parent) }
+			relative := os.join_path(relative_parent, basename)
+			defer { drop_owned(relative) }
+			return project_entry_target(&job.root, &relative)
+		}
+		return project_entry_target(&parent, &basename)
 	} $else {
 		return error('Duplicating project entries requires macOS or Linux.')
 	}

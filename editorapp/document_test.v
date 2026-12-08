@@ -148,6 +148,44 @@ fn test_duplicate_project_entries_skips_collisions_and_preserves_tree_contents()
 	assert !(os.ls(root) or { panic(err) }).any(it.starts_with('.zed-v-copy-'))
 }
 
+fn test_duplicate_project_entry_resolves_moved_parent() {
+	directory := document_test_directory()
+	defer { os.rmdir_all(directory) or {} }
+	root := os.join_path(directory, 'project')
+	original := os.join_path(root, 'before')
+	os.mkdir_all(original) or { panic(err) }
+	os.write_file(os.join_path(original, 'source.txt'), 'original') or { panic(err) }
+	mut tree := open_project_tree(root.clone()) or { panic(err) }
+	tree.toggle(0) or { panic(err) }
+	reserved := []string{}
+	job := tree.begin_duplicate_entry(1, &reserved) or { panic(err) }
+	defer { drop_owned(job) }
+	deadline := time.sys_mono_now() + 5 * time.second
+	for !job.ready() && time.sys_mono_now() < deadline { time.sleep(time.millisecond) }
+	assert job.ready()
+
+	moved := os.join_path(root, 'after')
+	os.rename(original, moved) or { panic(err) }
+	os.mkdir(original) or { panic(err) }
+	replacement := os.join_path(original, 'source copy.txt')
+	os.write_file(replacement, 'replacement') or { panic(err) }
+	copy := job.result() or { panic(err) }
+	defer { drop_owned(copy) }
+	assert copy.path == os.join_path(moved, 'source copy.txt')
+	assert os.read_file(copy.path) or { panic(err) } == 'original'
+	assert os.read_file(replacement) or { panic(err) } == 'replacement'
+	row := tree.reveal_entry(&copy) or { panic('Copied file missing from renamed folder') }
+	assert tree.entries[row].path == copy.path
+
+	outside := os.join_path(directory, 'outside')
+	os.rename(moved, outside) or { panic(err) }
+	external := job.result() or { panic(err) }
+	defer { drop_owned(external) }
+	assert external.path == os.real_path(os.join_path(outside, 'source copy.txt'))
+	assert os.read_file(external.path) or { panic(err) } == 'original'
+	assert tree.relative_path(&external.path) == none
+}
+
 fn test_project_rename_checks_names_and_preserves_expanded_branches() {
 	root := document_test_directory()
 	defer { os.rmdir_all(root) or {} }

@@ -69,11 +69,17 @@ fn (mut editor Editor) complete_project_duplicate(job_index int) bool {
 	}
 	defer { drop_owned(target) }
 	editor.remove_project_duplicate(job_index)
-	if !show_copy || (!folder && editor.tab_for_path(&target.path) != none) {
+	in_project := if relative := editor.project.tree.relative_path(&target.path) {
+		drop_owned(relative)
+		true
+	} else {
+		false
+	}
+	if !show_copy || !in_project || (!folder && editor.tab_for_path(&target.path) != none) {
 		if editor.prompt == .none && !editor.project_duplicate_pending() {
 			editor.report('Created copy ' + target.path)
 		}
-		return same_project
+		return same_project || in_project
 	}
 	editor.present_project_duplicate(&target, index, folder) or { editor.show_project_copy_error(err.msg()) }
 	return false

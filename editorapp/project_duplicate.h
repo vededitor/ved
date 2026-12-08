@@ -234,7 +234,6 @@ static void *zed_v_run_project_duplicate(void *argument) {
         close(staging);
         unlinkat(job->parent, stage, AT_REMOVEDIR);
     }
-    close(job->parent);
     atomic_store_explicit(&job->ready, 1, memory_order_release);
     return NULL;
 }
@@ -281,6 +280,36 @@ static const char *zed_v_project_duplicate_result(const ZedVProjectDuplicate *jo
     return job->destination;
 }
 
+static char *zed_v_project_duplicate_parent_path(const ZedVProjectDuplicate *job, const char *original) {
+    struct stat parent, candidate;
+    if (fstat(job->parent, &parent) != 0) return NULL;
+    // Keep the workspace's spelling of the path if it still names this directory.
+    if (lstat(original, &candidate) == 0 &&
+        candidate.st_dev == parent.st_dev && candidate.st_ino == parent.st_ino) {
+        return strdup(original);
+    }
+    char path[PATH_MAX + 1];
+#ifdef __APPLE__
+    if (fcntl(job->parent, F_GETPATH, path) != 0) return NULL;
+#else
+    char descriptor[64];
+    snprintf(descriptor, sizeof(descriptor), "/proc/self/fd/%d", job->parent);
+    ssize_t length = readlink(descriptor, path, sizeof(path) - 1);
+    if (length < 0) return NULL;
+    if (length == sizeof(path) - 1) {
+        errno = ENAMETOOLONG;
+        return NULL;
+    }
+    path[length] = '\0';
+#endif
+    if (path[0] == '/' && lstat(path, &candidate) == 0 &&
+        candidate.st_dev == parent.st_dev && candidate.st_ino == parent.st_ino) {
+        return strdup(path);
+    }
+    errno = ENOENT;
+    return NULL;
+}
+
 static void zed_v_wait_project_duplicate(ZedVProjectDuplicate *job) {
     if (!job->joined) {
         pthread_join(job->thread, NULL);
@@ -290,6 +319,7 @@ static void zed_v_wait_project_duplicate(ZedVProjectDuplicate *job) {
 
 static void zed_v_free_project_duplicate(ZedVProjectDuplicate *job) {
     zed_v_wait_project_duplicate(job);
+    close(job->parent);
     free(job->source);
     free(job->reserved);
     free(job->destination);

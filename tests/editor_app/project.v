@@ -1221,6 +1221,29 @@ fn check_project_duplicate_feedback(root &string) ! {
 	println('editor integration: a failed project copy stays visible through a successful copy and its rename')
 }
 
+fn check_relocated_project_duplicate(root &string) ! {
+	project := os.join_path(*root, 'duplicate-relocation-project')
+	folder := os.join_path(project, 'source')
+	os.mkdir_all(folder)!
+	os.write_file(os.join_path(folder, 'file.txt'), 'saved')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(720, 360)!, 720, 360)!
+	editor.open_path(project.clone())!
+	send(mut editor, platform.key_right, 0, '')
+	send(mut editor, platform.key_down, 0, '')
+	open_command_palette(mut editor, 'Duplicate Project Entry')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.project_duplicate_pending()
+
+	moved := os.join_path(*root, 'duplicate-relocation-project-moved')
+	os.rename(folder, moved)!
+	wait_for_project_duplicate(mut editor)!
+	copy_path := os.real_path(os.join_path(moved, 'file copy.txt'))
+	assert editor.prompt == .none && editor.document().path == ''
+	assert editor.status == 'Created copy ' + copy_path
+	assert editor.project_copy_failure() == '' && os.read_file(copy_path)! == 'saved'
+	println('editor integration: a copy published in a relocated folder reports its destination and keeps the active tab')
+}
+
 fn check_project_rename(root &string) ! {
 	project := os.join_path(*root, 'rename-project')
 	os.mkdir_all(os.join_path(project, 'old'))!
