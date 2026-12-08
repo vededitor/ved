@@ -22,6 +22,15 @@ fn project_click(mut editor editorui.Editor, x f64, y f64) {
 	editor.handle_event(&release) or { panic(err) }
 }
 
+fn open_selected_project_file(mut editor editorui.Editor) {
+	$if macos {
+		send(mut editor, ` `, 0, ' ')
+		send(mut editor, platform.key_escape, 0, '')
+	} $else {
+		send(mut editor, platform.key_enter, 0, '')
+	}
+}
+
 fn check_open_relative_paths(root &string) ! {
 	project := os.join_path(*root, 'relative path project')
 	source := os.join_path(project, 'src')
@@ -126,7 +135,7 @@ fn check_project_browser(root &string) {
 	send(mut editor, platform.key_right, 0, ''.to_owned())
 	send(mut editor, platform.key_right, 0, ''.to_owned())
 	send(mut editor, platform.key_right, 0, ''.to_owned())
-	send(mut editor, platform.key_enter, 0, ''.to_owned())
+	open_selected_project_file(mut editor)
 	assert editor.document().text() == 'abc\nsecond\n', editor.status
 	assert editor.document().path == os.real_path(sample)
 
@@ -147,7 +156,7 @@ fn check_project_browser(root &string) {
 	send(mut editor, platform.key_left, 0, ''.to_owned())
 	send(mut editor, platform.key_left, 0, ''.to_owned())
 	send(mut editor, platform.key_down, 0, ''.to_owned())
-	send(mut editor, platform.key_enter, 0, ''.to_owned())
+	open_selected_project_file(mut editor)
 	assert editor.document().text() == 'build\n'
 
 	for index in 0 .. 13 {
@@ -193,7 +202,7 @@ fn check_auto_reveal_project_file(root &string) ! {
 	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(680, 270)!, 680, 270)!
 	editor.open_path(project.clone())!
 	send(mut editor, platform.key_down, 0, '')
-	send(mut editor, platform.key_enter, 0, '')
+	open_selected_project_file(mut editor)
 	assert editor.document().path == os.real_path(second)
 	editor.open_path(target.clone())!
 	send(mut editor, platform.key_end, 0, '')
@@ -203,7 +212,7 @@ fn check_auto_reveal_project_file(root &string) ! {
 	shortcut := platform.mod_control | platform.mod_shift
 	send(mut editor, `e`, shortcut, '')
 	send(mut editor, platform.key_down, 0, '')
-	send(mut editor, platform.key_enter, 0, '')
+	open_selected_project_file(mut editor)
 	assert editor.document().path == os.real_path(neighbor)
 	send(mut editor, `e`, shortcut, '')
 	send(mut editor, `e`, shortcut, '')
@@ -213,7 +222,7 @@ fn check_auto_reveal_project_file(root &string) ! {
 	assert editor.document().path == os.real_path(target)
 	assert editor.document().text() == 'target edited' && editor.document().is_dirty()
 	send(mut editor, platform.key_down, 0, '')
-	send(mut editor, platform.key_enter, 0, '')
+	open_selected_project_file(mut editor)
 	assert editor.document().path == os.real_path(neighbor)
 
 	// A named draft joins the tree on its first save.
@@ -228,7 +237,7 @@ fn check_auto_reveal_project_file(root &string) ! {
 	assert os.read_file(draft)! == 'saved draft'
 	send(mut editor, `e`, shortcut, '')
 	send(mut editor, platform.key_down, 0, '')
-	send(mut editor, platform.key_enter, 0, '')
+	open_selected_project_file(mut editor)
 	assert editor.document().path == os.real_path(peer)
 	println('editor integration: project selection follows active tabs, hidden sidebars, and first saves')
 }
@@ -314,7 +323,7 @@ fn check_project_preview_tabs(root &string) ! {
 	assert editor.document().text() == 'd.txt'
 	// Focus stayed in the sidebar, so the arrow key selects the next row.
 	send(mut editor, platform.key_down, 0, '')
-	send(mut editor, platform.key_enter, 0, '')
+	open_selected_project_file(mut editor)
 	assert editor.document().text() == 'e.txt'
 	send(mut editor, `2`, platform.mod_super, '')
 	assert editor.document().text() == 'b.txt'
@@ -460,7 +469,7 @@ fn check_recursive_project_expansion(root &string) ! {
 	send(mut editor, platform.key_right, shortcut, '')
 	wait_for_project_expansion(mut editor)!
 	send(mut editor, platform.key_end, 0, '')
-	send(mut editor, platform.key_enter, 0, '')
+	open_selected_project_file(mut editor)
 	assert editor.document().path == os.real_path(beta_file)
 	send(mut editor, `e`, platform.mod_control | platform.mod_shift, '')
 	send(mut editor, platform.key_left, shortcut, '')
@@ -557,7 +566,7 @@ fn check_project_indent_guides(root &string) ! {
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1 })!
 	assert editor.document().path == os.real_path(file)
 	send(mut editor, platform.key_down, 0, '')
-	send(mut editor, platform.key_enter, 0, '')
+	open_selected_project_file(mut editor)
 	assert editor.document().path == os.real_path(os.join_path(source, 'sibling.txt'))
 	println('editor integration: macOS indent guides highlight branches and Option-click collapses a scrolled compact folder')
 }
@@ -901,7 +910,7 @@ fn check_project_refresh(root &string) ! {
 	editor.check_disk_changes()
 	editor.frame()!
 	assert editor.window.pixel_checksum()! != before
-	send(mut editor, platform.key_enter, 0, '')
+	open_selected_project_file(mut editor)
 	assert editor.document().text() == 'file05.txt', editor.status
 
 	// Insert rows above the viewport after scrolling. The same top file
@@ -941,7 +950,6 @@ fn check_reveal_active_project_file(root &string) ! {
 		os.write_file(os.join_path(nested, 'file${index:02}.txt'), 'filler')!
 	}
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 270)!, 680, 270)!
-	enter := platform.key_enter
 	shortcut := platform.mod_control | platform.mod_shift
 	reveal_active_project_file(mut editor)
 	assert editor.prompt == .none && editor.status.contains('Open a project folder')
@@ -965,7 +973,7 @@ fn check_reveal_active_project_file(root &string) ! {
 	assert editor.document().path == os.real_path(target)
 	send(mut editor, `e`, shortcut, '')
 	send(mut editor, platform.key_down, 0, '')
-	send(mut editor, enter, 0, '')
+	open_selected_project_file(mut editor)
 	assert editor.document().path == os.real_path(neighbor)
 	os.rm(neighbor)!
 	reveal_active_project_file(mut editor)
@@ -973,7 +981,7 @@ fn check_reveal_active_project_file(root &string) ! {
 	send(mut editor, `e`, shortcut, '')
 	send(mut editor, platform.key_home, 0, '')
 	send(mut editor, platform.key_down, 0, '')
-	send(mut editor, enter, 0, '')
+	open_selected_project_file(mut editor)
 	assert editor.document().path == os.real_path(keep)
 	editor.open_path(outside.clone())!
 	reveal_active_project_file(mut editor)
@@ -1078,7 +1086,7 @@ fn check_project_rename(root &string) ! {
 	assert editor.document().path == os.real_path(updated)
 	assert editor.document().text() == 'draft unsaved' && editor.document().is_dirty()
 	send(mut editor, platform.key_down, 0, '')
-	send(mut editor, enter, 0, '')
+	open_selected_project_file(mut editor)
 	assert editor.document().path == os.real_path(updated)
 	send(mut editor, `z`, modifier, '')
 	assert editor.document().text() == 'draft'
@@ -1090,6 +1098,7 @@ fn check_project_rename(root &string) ! {
 	editor.open_path(renamed.clone())!
 	send(mut editor, `e`, shift, '')
 	send(mut editor, platform.key_f2, 0, '')
+	send(mut editor, `a`, modifier, '')
 	send(mut editor, 0, 0, 'é renamed.txt')
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .rename_project_entry && editor.status.contains('An open tab')
@@ -1097,8 +1106,13 @@ fn check_project_rename(root &string) ! {
 	send(mut editor, platform.key_escape, 0, '')
 	send(mut editor, `w`, modifier, '')
 	send(mut editor, `e`, shift, '')
-	send(mut editor, platform.key_f2, 0, '')
-	send(mut editor, 0, 0, 'é renamed.txt')
+	$if macos {
+		send(mut editor, enter, 0, '')
+		send(mut editor, 0, 0, 'é renamed')
+	} $else {
+		send(mut editor, platform.key_f2, 0, '')
+		send(mut editor, 0, 0, 'é renamed.txt')
+	}
 	send(mut editor, enter, 0, '')
 	assert !os.exists(updated) && os.read_file(renamed)! == 'draft unsaved'
 	assert editor.document().path == os.real_path(renamed)
@@ -1170,7 +1184,7 @@ fn check_project_move(root &string) ! {
 	assert !os.exists(draft) && editor.document().text() == 'draft unsaved'
 	assert editor.document().is_dirty()
 	for _ in 0 .. 3 { send(mut editor, platform.key_down, 0, '') }
-	send(mut editor, platform.key_enter, 0, '')
+	open_selected_project_file(mut editor)
 	assert editor.document().path == os.real_path(new_draft) && editor.document().is_dirty()
 	send(mut editor, `s`, platform.mod_control, '')
 	assert os.read_file(new_draft)! == 'draft unsaved'
@@ -1219,7 +1233,8 @@ fn check_project_menu(root &string) ! {
 	for _ in 0 .. 2 { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .rename_project_entry
-	send(mut editor, 0, 0, 'renamed.txt')
+	name := $if macos { 'renamed' } $else { 'renamed.txt' }
+	send(mut editor, 0, 0, name)
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && !os.exists(target)
 	assert os.read_file(os.join_path(second, 'renamed.txt'))! == 'contents'

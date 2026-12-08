@@ -237,7 +237,7 @@ fn check_live_open_panel(directory &string) ! {
 	pump_appkit(mut editor, .key_down)
 	assert C.zp_test_post_key(c'\uf701', 125, 0) != 0
 	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	assert C.zp_test_post_key(c' ', 49, 0) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().path == os.real_path(last)
 	println('editor integration: the macOS Open panel cancels cleanly and opens literal file and folder selections')
@@ -273,8 +273,24 @@ fn check_live_compact_project(directory &string) ! {
 	pump_appkit(mut editor, .mouse_up)
 	assert editor.document().path == os.real_path(file)
 	send(mut editor, platform.key_down, 0, '')
-	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, ` `, 0, ' ')
 	assert editor.document().path == os.real_path(peer)
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .rename_project_entry
+	assert C.zp_test_post_key(c'x', 7, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'\x1b', 53, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none && os.exists(peer)
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'x', 7, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	renamed_peer := os.join_path(project, 'x.txt')
+	assert !os.exists(peer) && editor.document().path == os.real_path(renamed_peer)
 	editor.open_path(file.clone())!
 
 	assert C.zp_test_post_right_click(left + 39, 50) != 0

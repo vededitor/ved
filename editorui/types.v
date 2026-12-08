@@ -118,7 +118,7 @@ mut:
 	save_all          SaveAll
 	prompt_text       string
 	prompt_cursor     int
-	prompt_selected   bool
+	prompt_selection_end int
 	line_prompt_frame ?editorplatform.Rect
 	native_file_confirmation bool
 	pending_save_path string
@@ -288,6 +288,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 				editor.height = event.height
 				editor.window.resize(event.width, event.height)!
 				editor.scroll_project(0)
+				if editor.is_inline_project_rename() { editor.reveal_project_selection() }
 				editor.changed()
 			}
 		}
@@ -337,6 +338,11 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			editor.cancel_paste()
 			if event.button == 1 { editor.mouse_selection = MouseSelection{} }
 			secondary := is_secondary_click(event)
+			if editor.is_inline_project_rename() && event.button == 1 && !secondary {
+				if editor.press_project_rename(event.x, event.y)! { return }
+				editor.submit_prompt(false)
+				if editor.prompt != .none { return }
+			}
 			in_document_area := event.x >= editor.editor_left() && event.x < editor.editor_right()
 				&& event.y >= text_view_top && event.y < editor.height - 28
 			menu_was_open := editor.is_context_menu()
@@ -470,6 +476,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 		.scroll {
 			if editor.prompt in [.line_ending, .go_to_line] || editor.is_context_menu() || editor.tab_drag.moved
 				|| editor.scrollbar_drag != none || editor.project_resize != none { return }
+			if editor.is_inline_project_rename() && editor.project_contains(event.x, event.y) { return }
 			if editor.is_picker_prompt() {
 				editor.move_prompt_result(int(event.wheel_y * 3))
 				return

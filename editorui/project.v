@@ -420,7 +420,13 @@ fn (mut editor Editor) project_key(key u64, modifiers u32) {
 		}
 		editorplatform.key_f2 { editor.begin_project_move(false) }
 		editorplatform.key_f5 { editor.refresh_project() }
-		editorplatform.key_enter { editor.activate_project_entry(false, false) }
+		editorplatform.key_enter {
+			$if macos {
+				if modifiers == 0 { editor.begin_project_move(false) }
+			} $else {
+				editor.activate_project_entry(false, false)
+			}
+		}
 		` ` {
 			$if macos {
 				if modifiers == 0 { editor.activate_project_entry(false, true) }
@@ -540,7 +546,11 @@ fn (mut editor Editor) draw_project() ! {
 				editor.window.draw_ui_text(&mark, x, y + 3, 13, editor.theme.muted)!
 			}
 		}
-		editor.draw_project_label(row, y, editor.project_label_color(&entry.path, open))!
+		if selected && !hit.sticky && editor.is_inline_project_rename() {
+			editor.draw_project_rename(row, y)!
+		} else {
+			editor.draw_project_label(row, y, editor.project_label_color(&entry.path, open))!
+		}
 	}
 	if sticky.count > 0 {
 		y := tab_bar_height + sticky.count * project_row_height

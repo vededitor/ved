@@ -22,7 +22,7 @@ fn (mut editor Editor) begin_project_create(folder bool, use_selection bool) {
 	}
 	prefix := if use_selection { editor.project_creation_prefix() } else { ''.to_owned() }
 	editor.begin_prompt(if folder { .new_project_folder } else { .new_project_file }, prefix)
-	editor.prompt_selected = false
+	editor.prompt_selection_end = 0
 }
 
 fn (mut editor Editor) create_project_entry(relative &string, folder bool) {

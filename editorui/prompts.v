@@ -12,7 +12,7 @@ fn (mut editor Editor) begin_prompt(kind PromptKind, text string) {
 	editor.prompt = kind
 	editor.prompt_text = text
 	editor.prompt_cursor = editor.prompt_text.len
-	editor.prompt_selected = editor.prompt_text.len > 0
+	editor.prompt_selection_end = editor.prompt_text.len
 	$if macos {
 		editor.native_file_confirmation = !editor.window.is_headless() &&
 			kind in [.confirm_discard, .confirm_overwrite, .confirm_reload]
@@ -115,6 +115,16 @@ fn (mut editor Editor) reload_document() {
 	editor.report('Reloaded ' + editor.tabs[active].document.path)
 }
 
+fn (mut editor Editor) press_prompt_input(field editorplatform.Rect, size f64, x f64) ! {
+	text := editor.prompt_text.clone()
+	defer { drop_owned(text) }
+	caret := editor.window.caret_x(&text, size, editor.prompt_cursor)!
+	local_x := x - field.x - 2 + prompt_input_scroll(field.width, caret)
+	editor.prompt_cursor = editor.window.hit_test(&text, size, local_x)!
+	editor.prompt_selection_end = 0
+	editor.needs_redraw = true
+}
+
 fn (mut editor Editor) prompt_insert(text string) {
 	// Paths and search fields are single-line. Clipboard contents are not
 	// silently changed into a different path or a multiline query.
@@ -122,15 +132,11 @@ fn (mut editor Editor) prompt_insert(text string) {
 		editor.report('This field accepts one line of text.')
 		return
 	}
-	if editor.prompt_selected {
-		editor.prompt_text = text
-		editor.prompt_cursor = editor.prompt_text.len
-		editor.prompt_selected = false
-	} else {
-		offset := editor.prompt_cursor
-		editor.prompt_text = editor.prompt_text[..offset] + text + editor.prompt_text[offset..]
-		editor.prompt_cursor = offset + text.len
-	}
+	start := if editor.prompt_selection_end > 0 { 0 } else { editor.prompt_cursor }
+	end := if editor.prompt_selection_end > 0 { editor.prompt_selection_end } else { editor.prompt_cursor }
+	editor.prompt_text = editor.prompt_text[..start] + text + editor.prompt_text[end..]
+	editor.prompt_cursor = start + text.len
+	editor.prompt_selection_end = 0
 	editor.prompt_text_changed()
 	editor.needs_redraw = true
 }
@@ -246,7 +252,7 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 	if control {
 		match key {
 			97 {
-				editor.prompt_selected = true
+				editor.prompt_selection_end = editor.prompt_text.len
 				editor.needs_redraw = true
 				return
 			}
@@ -255,17 +261,14 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 				return
 			}
 			99, 120 {
-				if editor.prompt_selected {
-					text := editor.prompt_text.clone()
+				if editor.prompt_selection_end > 0 {
+					text := editor.prompt_text[..editor.prompt_selection_end].clone()
 					editor.window.set_clipboard(&text) or {
 						editor.report(err.msg())
 						return
 					}
 					if key == 120 {
-						editor.prompt_text = ''
-						editor.prompt_cursor = 0
-						editor.prompt_selected = false
-						editor.prompt_text_changed()
+						editor.prompt_insert(''.to_owned())
 					}
 				}
 				editor.needs_redraw = true
@@ -290,32 +293,34 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		}
 		editorplatform.key_home {
 			editor.prompt_cursor = 0
-			editor.prompt_selected = false
+			editor.prompt_selection_end = 0
 		}
 		editorplatform.key_end {
 			editor.prompt_cursor = editor.prompt_text.len
-			editor.prompt_selected = false
+			editor.prompt_selection_end = 0
 		}
 		editorplatform.key_left, editorplatform.key_right {
-			text := editor.prompt_text.clone()
-			direction := if key == editorplatform.key_left { -1 } else { 1 }
-			editor.prompt_cursor = editor.window.cluster_boundary(&text, editor.prompt_cursor, direction)!
-			editor.prompt_selected = false
-		}
-		editorplatform.key_backspace, editorplatform.key_delete {
-			if editor.prompt_selected {
-				editor.prompt_text = ''
-				editor.prompt_cursor = 0
-				editor.prompt_selected = false
+			left := key == editorplatform.key_left
+			if editor.is_inline_project_rename() && editor.prompt_selection_end > 0 {
+				editor.prompt_cursor = if left { 0 } else { editor.prompt_selection_end }
 			} else {
 				text := editor.prompt_text.clone()
-				direction := if key == editorplatform.key_backspace { -1 } else { 1 }
-				other := editor.window.cluster_boundary(&text, editor.prompt_cursor, direction)!
-				start := imin(other, editor.prompt_cursor)
-				end := imax(other, editor.prompt_cursor)
-				editor.prompt_text = text[..start] + text[end..]
-				editor.prompt_cursor = start
+				editor.prompt_cursor = editor.window.cluster_boundary(&text, editor.prompt_cursor, if left { -1 } else { 1 })!
 			}
+			editor.prompt_selection_end = 0
+		}
+		editorplatform.key_backspace, editorplatform.key_delete {
+			if editor.prompt_selection_end > 0 {
+				editor.prompt_insert(''.to_owned())
+				return
+			}
+			text := editor.prompt_text.clone()
+			direction := if key == editorplatform.key_backspace { -1 } else { 1 }
+			other := editor.window.cluster_boundary(&text, editor.prompt_cursor, direction)!
+			start := imin(other, editor.prompt_cursor)
+			end := imax(other, editor.prompt_cursor)
+			editor.prompt_text = text[..start] + text[end..]
+			editor.prompt_cursor = start
 			editor.prompt_text_changed()
 		}
 		else {

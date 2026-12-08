@@ -142,7 +142,7 @@ pub fn (mut editor Editor) frame() ! {
 	editor.draw_status_bar(cursor)!
 	if editor.prompt == .go_to_line {
 		editor.draw_line_prompt(cursor, preview, preview_caret)!
-	} else if editor.prompt != .none && !editor.native_file_confirmation {
+	} else if editor.prompt != .none && !editor.native_file_confirmation && !editor.is_inline_project_rename() {
 		editor.draw_prompt()!
 	}
 	editor.draw_project_tooltip()!
@@ -335,9 +335,16 @@ fn (mut editor Editor) draw_prompt_input(bounds editorplatform.Rect, size f64, p
 	caret := editor.window.caret_x(&text, size, editor.prompt_cursor)!
 	scroll := prompt_input_scroll(bounds.width, caret)
 	x := bounds.x + 2 - scroll
-	if editor.prompt_selected {
-		metrics := editor.window.measure_text(&text, size)!
-		editor.window.fill_rect(editorplatform.Rect{ x: x, y: bounds.y + 1, width: metrics.width, height: bounds.height - 6 }, editor.theme.selection)!
+	if editor.prompt_selection_end > 0 {
+		mut start := 0.0
+		end := if editor.prompt_selection_end == text.len {
+			editor.window.measure_text(&text, size)!.width
+		} else {
+			start = editor.window.caret_x(&text, size, 0)!
+			editor.window.caret_x(&text, size, editor.prompt_selection_end)!
+		}
+		editor.window.fill_rect(editorplatform.Rect{ x: x + fmin(start, end), y: bounds.y + 1,
+			width: fmax(start, end) - fmin(start, end), height: bounds.height - 6 }, editor.theme.selection)!
 	}
 	if text.len == 0 && placeholder.len > 0 {
 		editor.window.draw_text(placeholder, x, bounds.y + 3, size, editor.theme.muted)!

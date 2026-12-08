@@ -136,13 +136,7 @@ fn (mut editor Editor) press_line_prompt(x f64, y f64) ! {
 	}
 	field := line_prompt_input(bounds)
 	if !contains_point(field, x, y) { return }
-	text := editor.prompt_text.clone()
-	defer { drop_owned(text) }
-	caret := editor.window.caret_x(&text, editor.font_size, editor.prompt_cursor)!
-	local_x := x - field.x - 2 + prompt_input_scroll(field.width, caret)
-	editor.prompt_cursor = editor.window.hit_test(&text, editor.font_size, local_x)!
-	editor.prompt_selected = false
-	editor.needs_redraw = true
+	editor.press_prompt_input(field, editor.font_size, x)!
 }
 
 fn (editor &Editor) line_prompt_help(cursor editorapp.Position, preview ?LinePreview) string {

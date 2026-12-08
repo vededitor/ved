@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module editorui
 
+import editorplatform
+
 fn (mut editor Editor) begin_project_move(relocate bool) {
 	index := editor.project.selected
 	if !editor.project.focused || index >= editor.project.tree.entries.len {
@@ -12,8 +14,44 @@ fn (mut editor Editor) begin_project_move(relocate bool) {
 		path := editor.project.tree.relative_entry_path(index) or { return }
 		editor.begin_prompt(.move_project_entry, path)
 	} else {
-		editor.begin_prompt(.rename_project_entry, editor.project.tree.entries[index].name.clone())
+		entry := &editor.project.tree.entries[index]
+		stem_end := if entry.folder { -1 } else { entry.name.last_index_u8(`.`) }
+		editor.begin_prompt(.rename_project_entry, entry.name.clone())
+		$if macos {
+			if stem_end > 0 {
+				editor.prompt_selection_end = stem_end
+				editor.prompt_cursor = stem_end
+			}
+			editor.reveal_project_selection()
+		}
 	}
+}
+
+fn (editor &Editor) is_inline_project_rename() bool {
+	return $if macos { editor.prompt == .rename_project_entry } $else { false }
+}
+
+fn (editor &Editor) project_rename_bounds(row ProjectRow, y f64) editorplatform.Rect {
+	right := f64(editor.project_left() + editor.project_width() - 4)
+	x := fmax(editor.project_left() + 4, fmin(editor.project_label_x(row) - 2, right - 32))
+	return editorplatform.Rect{ x: x, y: y + 1, width: fmax(1, right - x), height: project_row_height - 2 }
+}
+
+fn (mut editor Editor) draw_project_rename(row ProjectRow, y f64) ! {
+	bounds := editor.project_rename_bounds(row, y)
+	editor.window.fill_rect(bounds, editor.theme.background)!
+	empty := ''
+	editor.draw_prompt_input(bounds, project_label_size, &empty)!
+}
+
+fn (mut editor Editor) press_project_rename(x f64, y f64) !bool {
+	hit := editor.project_row_at(y) or { return false }
+	row := editor.project.rows[hit.index]
+	if hit.sticky || editor.project.selected < row.first || editor.project.selected > row.last { return false }
+	bounds := editor.project_rename_bounds(row, tab_bar_height + hit.slot * project_row_height)
+	if !contains_point(bounds, x, y) { return false }
+	editor.press_prompt_input(bounds, project_label_size, x)!
+	return true
 }
 
 fn (mut editor Editor) move_project_entry(text &string, relocate bool) ! {

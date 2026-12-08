@@ -669,8 +669,8 @@ Highlighting follows edits, undo and redo, and changes to the file extension.
 
 Open a local folder from the command line or with **Open File or Folder**.
 Click a folder to expand or collapse it. Click a file to open it or switch to
-its existing tab. With the sidebar focused, use the arrow keys to navigate,
-Enter to open, and Escape to return to the editor.
+its existing tab. With the sidebar focused, use the arrow keys to navigate
+and Escape to return to the editor. On Linux, press Enter to open the selection.
 On macOS, click a file or select it and press Space to open it in an italic
 preview tab while keeping focus in the sidebar. Opening another preview
 reuses that tab. Space on a folder expands or collapses it. Double-click the
@@ -741,10 +741,12 @@ are selected in the sidebar. Existing files and folders are protected from
 replacement. Creation paths cannot pass through directory symlinks.
 
 Choose **Rename** from the sidebar menu, press F2 on a selected entry, or run
-**Rename Project Entry** from the Command Palette. The entry stays in its
-current folder. An existing entry cannot be replaced. Open tabs follow the renamed
-paths and keep their unsaved edits and undo history. Recently closed tabs also
-follow the new paths.
+**Rename Project Entry** from the Command Palette. On macOS, Return also
+starts a rename in the sidebar. For files, the field selects the name before
+the final extension. Press Return to apply the change or Escape to cancel.
+The entry stays in its current folder. An existing entry cannot be replaced.
+Open tabs follow the renamed paths and keep their unsaved edits and undo history.
+Recently closed tabs also follow the new paths.
 
 Choose **Move** from the sidebar menu or run **Move Project Entry** to move a
 file or folder. Enter the destination path relative to the project root,
