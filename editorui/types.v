@@ -22,6 +22,7 @@ pub enum PromptKind {
 	tab_picker
 	closed_tab_picker
 	bookmark_picker
+	bookmark_label
 	file_picker
 	project_search
 	save_as
@@ -239,7 +240,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			editor.paste_waiting = false
 			editor.paste_valid = false
 			if !accepted { return }
-			if editor.is_picker_prompt() || editor.prompt in [.open, .save_as, .find, .go_to_line,
+			if editor.is_picker_prompt() || editor.prompt in [.open, .save_as, .find, .go_to_line, .bookmark_label,
 				.replace_query, .replace_value, .new_project_file, .new_project_folder, .rename_project_entry,
 				.move_project_entry] {
 				editor.prompt_insert(event.text.clone())

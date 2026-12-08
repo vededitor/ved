@@ -3,18 +3,24 @@ module editorapp
 
 import textbuffer as tb
 
+struct Bookmark implements Owned {
+	anchor tb.Anchor
+mut:
+	label string
+}
+
 pub fn (mut d Document) toggle_bookmark() bool {
 	row := d.position(d.cursor).row
 	mut removed := false
 	// Edits can bring several marks onto one line. Toggle must clear them all.
 	for index := d.bookmarks.len - 1; index >= 0; index-- {
-		if d.bookmark_row(&d.bookmarks[index]) == row {
+		if d.bookmark_row(&d.bookmarks[index].anchor) == row {
 			d.bookmarks.delete(index)
 			removed = true
 		}
 	}
 	if removed { return false }
-	d.bookmarks << d.buffer.snapshot_value.anchor_after(d.line_start(row))
+	d.bookmarks << Bookmark{ anchor: d.buffer.snapshot_value.anchor_after(d.line_start(row)) }
 	return true
 }
 
@@ -22,9 +28,45 @@ fn (d &Document) bookmark_row(anchor &tb.Anchor) int {
 	return d.position(d.buffer.snapshot_value.offset_for_anchor(anchor)).row
 }
 
+fn (d &Document) bookmark_index(row int) ?int {
+	for index in 0 .. d.bookmarks.len {
+		if d.bookmark_row(&d.bookmarks[index].anchor) == row { return index }
+	}
+	return none
+}
+
+pub fn (d &Document) bookmark_label_at_caret() ?string {
+	row := d.position(d.cursor).row
+	index := d.bookmark_index(row)?
+	return d.bookmarks[index].label.clone()
+}
+
+// Returns true when this also creates a bookmark.
+pub fn (mut d Document) set_bookmark_label(label string) bool {
+	row := d.position(d.cursor).row
+	index := d.bookmark_index(row) or {
+		d.bookmarks << Bookmark{
+			anchor: d.buffer.snapshot_value.anchor_after(d.line_start(row))
+			label: label
+		}
+		return true
+	}
+	d.bookmarks[index].label = label
+	return false
+}
+
+pub fn (d &Document) bookmark_labels() map[int]string {
+	mut labels := map[int]string{}
+	for index in 0 .. d.bookmarks.len {
+		row := d.bookmark_row(&d.bookmarks[index].anchor)
+		if row !in labels { labels[row] = d.bookmarks[index].label.clone() }
+	}
+	return labels
+}
+
 pub fn (d &Document) bookmark_rows() []int {
 	mut rows := []int{cap: d.bookmarks.len}
-	for anchor in d.bookmarks { rows << d.bookmark_row(&anchor) }
+	for index in 0 .. d.bookmarks.len { rows << d.bookmark_row(&d.bookmarks[index].anchor) }
 	rows.sort()
 	return rows
 }

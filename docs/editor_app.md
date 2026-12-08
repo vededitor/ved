@@ -57,6 +57,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Find a file by name or path | Ctrl+P |
 | Go to line or column | Ctrl+L |
 | Mark a line or jump between marked lines | **Toggle Bookmark**, **Go to Next Bookmark**, or **Go to Previous Bookmark** in the Command Palette |
+| Name a bookmarked line | **Toggle Bookmark With Label** or **Edit Bookmark Label** in the Command Palette |
 | Search bookmarks across open tabs | **View Bookmarks** in the Command Palette |
 | Scroll the viewport around the caret | **Scroll Caret to Top**, **Scroll Caret to Center**, or **Scroll Caret to Bottom** in the Command Palette |
 | Copy the active file and line or selected line range | **Copy File Location** in the Command Palette |
@@ -310,9 +311,14 @@ to the open tab and follow the text when lines are inserted above them.
 **Go to Next Bookmark** and **Go to Previous Bookmark** jump to the start of
 the marked line and wrap around the document.
 
-**View Bookmarks** lists the marked lines in all open tabs. Filter by path,
-line number, or preview text. Press Enter or click a result to switch to its
-tab and jump to the marked line.
+**Toggle Bookmark With Label** prompts for a label when adding a bookmark and
+removes an existing bookmark on the caret’s line. **Edit Bookmark Label**
+opens the existing label for editing. Confirm an empty label to keep the
+bookmark and clear its label.
+
+**View Bookmarks** lists the marked lines in all open tabs. Filter by label,
+path, line number, or preview text. Press Enter or click a result to switch to
+its tab and jump to the marked line.
 
 Use **Scroll Caret to Top**, **Scroll Caret to Center**, or **Scroll Caret to
 Bottom** to reposition the view without moving the caret or selection. Bottom
@@ -1186,6 +1192,13 @@ keyboard and mouse selection, and empty results. Live Linux arm64 X11 verified
 jumping to a bookmark in another tab by its preview. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 dc22fff** at source revision `dc22fff7dc782a8b6d27d947703585626e320b4f`.
+
+Bookmark label tests covered edits through Undo and Redo, cancellation, Unicode
+filtering, and clearing a label while keeping the mark. Live Linux arm64 X11
+verified pasting a label and jumping to its bookmark from another tab. The
+macOS AppKit suite, ownership checks, and ASan/UBSan passed with unmodified
+upstream **V 0.5.3 e849090** at source revision
+`e849090e3dd40b4e71e425d7107c7c1b2a2f673f`.
 
 Indentation passed the macOS AppKit and ASan/UBSan suites with **V 0.5.3 120b43f**
 at source revision `120b43f157da5579202763e6b799a4b7e33d268b`. The same compiler

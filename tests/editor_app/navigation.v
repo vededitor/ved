@@ -132,6 +132,64 @@ fn check_bookmark_picker(root &string) ! {
 	println('editor integration: the bookmark picker filters by path and preview and jumps across tabs by keyboard or mouse')
 }
 
+fn check_bookmark_labels() ! {
+	mut editor := editorui.new_editor(editorapp.new_document('first\nsecond\n')!, platform.headless(480, 320)!, 480, 320)!
+	enter := platform.key_enter
+	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 3 })
+	cursor := editor.document().cursor
+	revision := editor.document().revision()
+	open_command_palette(mut editor, 'Edit Bookmark Label')
+	send(mut editor, enter, 0, '')
+	assert editor.status == 'No bookmark on this line.'
+
+	open_command_palette(mut editor, 'Toggle Bookmark With Label')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .bookmark_label
+	send(mut editor, 0, 0, 'discarded')
+	send(mut editor, platform.key_escape, 0, '')
+	assert editor.document().bookmark_rows().len == 0
+
+	open_command_palette(mut editor, 'Toggle Bookmark With Label')
+	send(mut editor, enter, 0, '')
+	send(mut editor, 0, 0, '  Résumé  ')
+	send(mut editor, enter, 0, '')
+	assert editor.status == 'Bookmark added.' && editor.document().cursor == cursor
+	assert (editor.document().bookmark_label_at_caret() or { panic('Expected a bookmark') }) == 'Résumé'
+
+	open_command_palette(mut editor, 'Edit Bookmark Label')
+	send(mut editor, enter, 0, '')
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, 0, 0, ' checkpoint')
+	send(mut editor, enter, 0, '')
+	assert editor.status == 'Bookmark label updated.'
+	assert (editor.document().bookmark_label_at_caret() or { panic('Expected a bookmark') }) == 'Résumé checkpoint'
+	editor.go_to_location(editorapp.FileLocation{ line: 1 })
+	open_command_palette(mut editor, 'View Bookmarks')
+	send(mut editor, enter, 0, '')
+	send(mut editor, 0, 0, 'Résumé checkpoint')
+	editor.frame()!
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().cursor == editor.document().line_start(1)
+
+	open_command_palette(mut editor, 'Edit Bookmark Label')
+	send(mut editor, enter, 0, '')
+	send(mut editor, platform.key_backspace, 0, '')
+	send(mut editor, enter, 0, '')
+	assert editor.document().bookmark_rows() == [1]
+	open_command_palette(mut editor, 'View Bookmarks')
+	send(mut editor, enter, 0, '')
+	send(mut editor, 0, 0, 'checkpoint')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .bookmark_picker
+	send(mut editor, platform.key_escape, 0, '')
+
+	open_command_palette(mut editor, 'Toggle Bookmark With Label')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.status == 'Bookmark removed.'
+	assert editor.document().bookmark_rows().len == 0 && editor.document().revision() == revision
+	println('editor integration: bookmark labels can be canceled, added, edited, searched, cleared, and toggled without editing text')
+}
+
 fn check_scroll_caret_commands() ! {
 	width := 480
 	height := 320

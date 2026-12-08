@@ -309,6 +309,23 @@ fn test_toggle_bookmark_clears_marks_merged_onto_the_same_line() {
 	assert !document.toggle_bookmark() && document.bookmark_rows().len == 0
 }
 
+fn test_bookmark_labels_follow_anchors_and_can_be_cleared_without_editing() {
+	mut document := new_document('first\ncafé\nlast\n') or { panic(err) }
+	document.set_cursor(document.line_start(1), false)
+	assert document.bookmark_label_at_caret() == none
+	revision := document.revision()
+	assert document.set_bookmark_label('Résumé')
+	assert document.revision() == revision
+	document.insert('inserted\n') or { panic(err) }
+	assert document.bookmark_labels()[2] == 'Résumé'
+	assert document.undo() && document.bookmark_labels()[1] == 'Résumé'
+	revision_after_undo := document.revision()
+	assert !document.set_bookmark_label('')
+	assert document.revision() == revision_after_undo
+	assert (document.bookmark_label_at_caret() or { panic('Expected a bookmark') }) == ''
+	assert document.redo() && document.bookmark_rows() == [2]
+}
+
 fn test_go_to_line_requires_positive_numeric_coordinates() {
 	for input in ['', '0', '1:0', '1:', '2:3:4', '4294967296', '-2'] {
 		assert parse_line_location(&input) == none

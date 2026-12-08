@@ -947,6 +947,19 @@ xdotool type --clearmodifiers --delay 15 'violet'
 xdotool key --clearmodifiers Return ctrl+c
 wait_for_tab picker-bookmarks.txt
 wait_for_clipboard 'violet'
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Edit Bookmark Label'
+xdotool key --clearmodifiers Return
+printf 'release-checkpoint' | xclip -selection clipboard
+xdotool key --clearmodifiers ctrl+v
+sleep 0.1
+xdotool key --clearmodifiers Return ctrl+Tab ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'View Bookmarks'
+xdotool key --clearmodifiers Return
+xdotool type --clearmodifiers --delay 15 'release-checkpoint'
+xdotool key --clearmodifiers Return ctrl+c
+wait_for_tab picker-bookmarks.txt
+wait_for_clipboard 'violet'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

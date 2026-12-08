@@ -222,6 +222,7 @@ fn (mut editor Editor) draw_prompt() ! {
 		.save_as { 'Save as' }
 		.find { 'Find text' }
 		.go_to_line { 'Go to Line' }
+		.bookmark_label { 'Bookmark Label' }
 		.replace_query { 'Replace — find text' }
 		.replace_value { 'Replace — new text' }
 		.confirm_discard { 'Save your changes?' }

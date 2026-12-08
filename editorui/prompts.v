@@ -42,7 +42,7 @@ fn (mut editor Editor) finish_pending() {
 }
 
 fn (mut editor Editor) cancel_prompt() {
-	preserve_scroll := editor.is_context_menu() || editor.is_tab_picker() || editor.prompt in [.go_to_line, .project_search, .bookmark_picker,
+	preserve_scroll := editor.is_context_menu() || editor.is_tab_picker() || editor.prompt in [.go_to_line, .project_search, .bookmark_picker, .bookmark_label,
 		.confirm_reload, .line_ending, .command_palette, .new_project_file, .new_project_folder, .rename_project_entry, .move_project_entry]
 	message := match editor.pending {
 		.save_all { 'Save All canceled. ' + editor.save_all.summary() }
@@ -314,6 +314,13 @@ fn (mut editor Editor) submit_prompt(all bool) {
 	}
 	if editor.prompt == .bookmark_picker {
 		editor.activate_bookmark_match(editor.bookmark_picker.picker.selected)
+		return
+	}
+	if editor.prompt == .bookmark_label {
+		label := editor.prompt_text.trim_space()
+		added := editor.tabs[editor.active_tab].document.set_bookmark_label(label)
+		editor.dismiss_prompt()
+		editor.report(if added { 'Bookmark added.' } else { 'Bookmark label updated.' })
 		return
 	}
 	if editor.prompt == .file_picker {

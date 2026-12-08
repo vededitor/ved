@@ -42,6 +42,8 @@ enum EditorCommand {
 	replace
 	go_to_line
 	toggle_bookmark
+	toggle_bookmark_with_label
+	edit_bookmark_label
 	view_bookmarks
 	go_to_next_bookmark
 	go_to_previous_bookmark
@@ -287,6 +289,24 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		.toggle_bookmark {
 			added := editor.tabs[active].document.toggle_bookmark()
 			editor.report(if added { 'Bookmark added.' } else { 'Bookmark removed.' })
+			return
+		}
+		.toggle_bookmark_with_label {
+			label := editor.tabs[active].document.bookmark_label_at_caret() or {
+				editor.begin_prompt(.bookmark_label, ''.to_owned())
+				return
+			}
+			drop_owned(label)
+			editor.tabs[active].document.toggle_bookmark()
+			editor.report('Bookmark removed.')
+			return
+		}
+		.edit_bookmark_label {
+			label := editor.tabs[active].document.bookmark_label_at_caret() or {
+				editor.report('No bookmark on this line.')
+				return
+			}
+			editor.begin_prompt(.bookmark_label, label)
 			return
 		}
 		.view_bookmarks {

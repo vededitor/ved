@@ -26,26 +26,34 @@ fn (mut editor Editor) begin_bookmark_picker() {
 	mut targets := []BookmarkTarget{}
 	for tab in 0 .. editor.tabs.len {
 		document := &editor.tabs[tab].document
-		rows := document.bookmark_rows()
+		labels := document.bookmark_labels()
+		defer { drop_owned(labels) }
+		if labels.len == 0 { continue }
+		mut rows := labels.keys()
 		defer { drop_owned(rows) }
-		if rows.len == 0 { continue }
+		rows.sort()
 		path := if document.path.len == 0 {
 			'Untitled (tab ${tab + 1})'
 		} else {
 			editor.project.tree.relative_path(&document.path) or { document.path.clone() }
 		}
 		defer { drop_owned(path) }
-		mut previous_row := -1
 		for row in rows {
-			if row == previous_row { continue }
-			previous_row = row
 			heading := '${path}:${row + 1}'
 			defer { drop_owned(heading) }
 			line := document.text_range(document.line_start(row), document.offset_at(row, bookmark_preview_columns))
 			defer { drop_owned(line) }
 			preview := line.trim_space()
 			defer { drop_owned(preview) }
-			candidates << fuzzymatcher.string_candidate(targets.len, '${heading} ${preview}')
+			label := labels[row].clone()
+			defer { drop_owned(label) }
+			candidates << fuzzymatcher.string_candidate(targets.len, if label.len == 0 {
+				'${heading} ${preview}'
+			} else if preview.len == 0 {
+				'${heading} ${label}'
+			} else {
+				'${heading} ${label} · ${preview}'
+			})
 			targets << BookmarkTarget{ tab: tab, row: row, heading_len: heading.len }
 		}
 	}
@@ -90,15 +98,15 @@ fn (mut editor Editor) draw_bookmark_picker() ! {
 				width: layout.width - 24, height: bookmark_row_height }, selection)!
 		}
 		id := editor.bookmark_picker.picker.matches[index].id
-		label := &editor.bookmark_picker.picker.candidates[id].text
+		text := &editor.bookmark_picker.picker.candidates[id].text
 		heading_len := editor.bookmark_picker.targets[id].heading_len
-		heading := (*label)[..heading_len]
+		heading := (*text)[..heading_len]
 		defer { drop_owned(heading) }
 		editor.window.draw_text(&heading, left, y + 3, 13, foreground)!
-		if label.len > heading_len + 1 {
-			preview := (*label)[heading_len + 1..]
-			defer { drop_owned(preview) }
-			editor.window.draw_text(&preview, left, y + 21, 12, muted)!
+		if text.len > heading_len + 1 {
+			detail := (*text)[heading_len + 1..]
+			defer { drop_owned(detail) }
+			editor.window.draw_text(&detail, left, y + 21, 12, muted)!
 		}
 	}
 	editor.window.pop_clip()!
