@@ -1,0 +1,14 @@
+module main
+import cratesiorealclient
+import sync.arc
+fn released() arc.Weak[cratesiorealclient.SharedTransport] {
+	client := cratesiorealclient.new(cratesiorealclient.shared_transport(cratesiorealclient.MissingTransport{}), cratesiorealclient.api_token('token'))
+	return client.transport_weak()
+}
+fn main() {
+	throttle := cratesiorealclient.new_throttle()
+	assert throttle.reserve(0) == 0
+	assert throttle.reserve(0) == cratesiorealclient.min_request_interval
+	weak := released()
+	assert weak.upgrade() == none
+}

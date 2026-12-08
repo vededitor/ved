@@ -1,0 +1,94 @@
+{
+  "module": "lspfoldingranges",
+  "rank": 859,
+  "source_path": "crates/project/src/lsp_store/folding_ranges.rs",
+  "source_blob": "9df23518efec126621ee1deacb199891ac113861",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      311
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "remove_server_data",
+      "rust_owner": "impl FoldingRangeData",
+      "source_line": 42,
+      "file": "lspfoldingranges/cache.v",
+      "symbols": [
+        "FoldingRangeData.remove_server_data"
+      ]
+    },
+    {
+      "rust": "evict",
+      "rust_owner": "impl FoldingRangeData",
+      "source_line": 48,
+      "file": "lspfoldingranges/cache.v",
+      "symbols": [
+        "FoldingRangeData.evict"
+      ]
+    },
+    {
+      "rust": "refresh_folding_ranges",
+      "rust_owner": "impl LspStore",
+      "source_line": 61,
+      "file": "lspfoldingranges/cache.v",
+      "symbols": [
+        "LspStore.refresh_folding_ranges"
+      ]
+    },
+    {
+      "rust": "handle_refresh_folding_ranges",
+      "rust_owner": "impl LspStore",
+      "source_line": 86,
+      "file": "lspfoldingranges/cache.v",
+      "symbols": [
+        "handle_refresh_folding_ranges"
+      ]
+    },
+    {
+      "rust": "fetch_folding_ranges",
+      "rust_owner": "impl LspStore",
+      "source_line": 98,
+      "file": "lspfoldingranges/cache.v",
+      "symbols": [
+        "LspStore.fetch_folding_ranges",
+        "execute_fetch",
+        "run_fetch",
+        "complete_fetch",
+        "await_task"
+      ]
+    },
+    {
+      "rust": "fetch_folding_ranges_for_buffer",
+      "rust_owner": "impl LspStore",
+      "source_line": 236,
+      "file": "lspfoldingranges/fetch.v",
+      "symbols": [
+        "LspStore.fetch_folding_ranges_for_buffer",
+        "fetch_remote",
+        "await_decoded",
+        "fetch_local"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 98,
+      "text": "/// Returns a task that resolves to the folding ranges for the given buffer."
+    },
+    {
+      "source_line": 99,
+      "text": "///"
+    },
+    {
+      "source_line": 100,
+      "text": "/// Caches results per buffer version so repeated calls for the same version"
+    },
+    {
+      "source_line": 101,
+      "text": "/// return immediately. Deduplicates concurrent in-flight requests."
+    }
+  ]
+}

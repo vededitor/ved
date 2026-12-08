@@ -1,0 +1,16 @@
+module main
+import lspfoldingranges as folding
+fn release(id u64) {}
+fn main() {
+    owner := folding.buffer(1, release)
+    other := owner.clone()
+    drop_owned(owner)
+    assert other.get().id == 1
+    mut data := folding.FoldingRangeData{
+        ranges: {u64(1): [folding.LspFoldingRange{collapsed_text: 'owned'.to_owned()}]}
+        fetched_servers: {u64(1): true}
+    }
+    independent := data.clone()
+    data.evict(none)
+    assert independent.ranges[1][0].collapsed_text or { '' } == 'owned'
+}

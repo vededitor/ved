@@ -20,7 +20,10 @@ def renamed(source, names, aliases):
         before, after = source[:match.start()].rstrip(), source[match.end():].lstrip()
         if word in aliases and after.startswith('.'):
             return aliases[word]
-        if word in names and not before.endswith('.'):
+        # A callback may have the same spelling as a struct field. Preserve
+        # field keys while renaming the callback value on the other side.
+        field_key = after.startswith(':') and not after.startswith(':=')
+        if word in names and not before.endswith('.') and not field_key:
             return names[word]
         return word
     return TOKEN.sub(token, source)

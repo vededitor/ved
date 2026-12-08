@@ -1,0 +1,9 @@
+module main
+import lspfoldingranges
+fn consume(value lspfoldingranges.FetchJob) { drop_owned(value) }
+fn release(id u64) {}
+fn main() {
+    job := lspfoldingranges.FetchJob{buffer: lspfoldingranges.buffer(1, release)}
+    consume(job)
+    consume(job) // expected: use of moved value: `job`
+}

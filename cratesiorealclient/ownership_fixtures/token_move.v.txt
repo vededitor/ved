@@ -1,0 +1,8 @@
+module main
+import cratesiorealclient
+fn main() {
+	token := cratesiorealclient.api_token('token')
+	first := cratesiorealclient.new(cratesiorealclient.shared_transport(cratesiorealclient.MissingTransport{}), token)
+	_ = first.transport_weak()
+	_ = cratesiorealclient.new(cratesiorealclient.shared_transport(cratesiorealclient.MissingTransport{}), token) // expected: use of moved value: `token`
+}
