@@ -1,0 +1,188 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 62aae15",
+    "launcher_version": "V 0.5.3 62aae15",
+    "revision": "62aae152803a97022b02aac7528ad01ff333ccbe",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "62aae15",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365",
+    "ownership_executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch16.py": "85fd6069fcc32ae28a23857824af7a5b1a602ca613d3d4bcc1f17589d9e6a976",
+    "scripts/audit_top800_after400_batch16.py": "c8dec8db9c8206d66c6ce53d92107d152707c540d80150dc9d793208480865ef",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/sumtreecursor_translation.json": "6a2fa6add406adbdce911642929d047a42a2a17e676aa0d2faea1fb27dba9901"
+  },
+  "source_audit": {
+    "rank": 521,
+    "module": "sumtreecursor",
+    "source_path": "crates/sum_tree/src/cursor.rs",
+    "source_blob": "06cbfd58746c29fa8b1d13f2a1ad34f50f99a005",
+    "production_functions": 57,
+    "production_comment_tokens": 9,
+    "passed": true
+  },
+  "module": {
+    "rank": 521,
+    "module": "sumtreecursor",
+    "source_path": "crates/sum_tree/src/cursor.rs",
+    "source_blob": "06cbfd58746c29fa8b1d13f2a1ad34f50f99a005",
+    "production_functions": 57,
+    "production_comment_tokens": 9,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "sumtreecursor/behavior_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "sumtreecursor/ownership_fixtures/borrowed_context_move.v.txt",
+        "line": 14,
+        "diagnostic": "build/top800_after400_batch16/sumtreecursor/sumtreecursor_borrowed_context_move.v:14:10: error: cannot move `cx` because it is borrowed by `cursor.cx`",
+        "passed": true
+      },
+      {
+        "fixture": "sumtreecursor/ownership_fixtures/borrowed_tree_move.v.txt",
+        "line": 14,
+        "diagnostic": "build/top800_after400_batch16/sumtreecursor/sumtreecursor_borrowed_tree_move.v:14:10: error: cannot move `tree` because it is borrowed by `cursor.tree`",
+        "passed": true
+      },
+      {
+        "fixture": "sumtreecursor/ownership_fixtures/cursor_clone_escape.v.txt",
+        "line": 15,
+        "diagnostic": "build/top800_after400_batch16/sumtreecursor/sumtreecursor_cursor_clone_escape.v:15:9: error: cannot return a reference to local storage `tree`",
+        "passed": true
+      },
+      {
+        "fixture": "sumtreecursor/ownership_fixtures/cursor_escape.v.txt",
+        "line": 15,
+        "diagnostic": "build/top800_after400_batch16/sumtreecursor/sumtreecursor_cursor_escape.v:15:9: error: cannot return a reference to local storage `cursor`",
+        "passed": true
+      },
+      {
+        "fixture": "sumtreecursor/ownership_fixtures/cursor_owner_escape.v.txt",
+        "line": 13,
+        "diagnostic": "build/top800_after400_batch16/sumtreecursor/sumtreecursor_cursor_owner_escape.v:13:9: error: cannot return a reference to local storage `tree`",
+        "passed": true
+      },
+      {
+        "fixture": "sumtreecursor/ownership_fixtures/filtered_escape.v.txt",
+        "line": 15,
+        "diagnostic": "build/top800_after400_batch16/sumtreecursor/sumtreecursor_filtered_escape.v:15:9: error: cannot return a reference to local storage `cursor`",
+        "passed": true
+      },
+      {
+        "fixture": "sumtreecursor/ownership_fixtures/iter_escape.v.txt",
+        "line": 14,
+        "diagnostic": "build/top800_after400_batch16/sumtreecursor/sumtreecursor_iter_escape.v:14:9: error: cannot return a reference to local storage `cursor`",
+        "passed": true
+      },
+      {
+        "fixture": "sumtreecursor/ownership_fixtures/moved_tree.v.txt",
+        "line": 13,
+        "diagnostic": "build/top800_after400_batch16/sumtreecursor/sumtreecursor_moved_tree.v:13:10: error: use of moved value: `tree`; move occurs because `tree` has type `sumtreecursor.Tree[int, int]`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "sumtreecursor/ownership_fixtures/start_escape.v.txt",
+        "line": 15,
+        "diagnostic": "build/top800_after400_batch16/sumtreecursor/sumtreecursor_start_escape.v:15:9: error: cannot return a reference to local storage `cursor`",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "sumtreecursor/ownership_fixtures/positive_cursor.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "sumtreecursor/aggregate.v": "c50be25d715de25031360938b3d7dff5f2e88ee59e6c9ff3c3588f440d813ae9",
+    "sumtreecursor/behavior_test.v": "54285fbdd009c0bf7f88ccf741746789704787192197d1e98be2a7ab22140662",
+    "sumtreecursor/cursor.v": "e19493c27226a873d482e313b53e9e7f8f84dcbf8a84aefa15c87fbcea6b0a64",
+    "sumtreecursor/iterator.v": "603d8c942b126032ea6dfb98182e74f5297d6d18c63785c557a3d2ddf8e75ba4",
+    "sumtreecursor/ownership.v": "2c2981cd4d33539447a994cdcc488b215b2428989e56d406abb52f3a73d127ca",
+    "sumtreecursor/ownership_fixtures/borrowed_context_move.v.txt": "82d84bd140e8f5b34899fc256741d647723dc28ff62b57998bb6d527999d6943",
+    "sumtreecursor/ownership_fixtures/borrowed_tree_move.v.txt": "fc9624f5cb09e9170751fa75ff3ebd2b02d870bcc34384c79e37cf838ba8b2ca",
+    "sumtreecursor/ownership_fixtures/cursor_clone_escape.v.txt": "71c33c0fd50dfec2175233323bcad9178c25269d9a47c883dd6518de8e9dd73c",
+    "sumtreecursor/ownership_fixtures/cursor_escape.v.txt": "b7b5b7d582f57cc22a2120bc2b30ec5c1fdc17a6811fadf514087fcefd6c2243",
+    "sumtreecursor/ownership_fixtures/cursor_owner_escape.v.txt": "72b97c770b838d11053a1ac73b79abe2bf4a70609c9aac9feac8b6ae4c958a7e",
+    "sumtreecursor/ownership_fixtures/filtered_escape.v.txt": "b0ebc154a7c7413fd6b2c06a7ec6a4fe0f3d7587837ea7e1a3cf79032ff689a0",
+    "sumtreecursor/ownership_fixtures/iter_escape.v.txt": "d8e0435c051d5e788fb3e0197e6b03abfafdbed9fe63bd4efc6831fb0a5a1326",
+    "sumtreecursor/ownership_fixtures/moved_tree.v.txt": "78814ee47f7b75e0223aa49c98cc6e9248ee5a712a26dba8eb47913d98c1872b",
+    "sumtreecursor/ownership_fixtures/positive_cursor.v.txt": "bece5ea678174489fa7a5f2eb79d5545feb22f46063c1d01eb626a017040d4ab",
+    "sumtreecursor/ownership_fixtures/start_escape.v.txt": "e78a1b83ca8bfe1ffb04fb94fbd0a13a9d4ef906d8b959f09467e8f93cbbdc48",
+    "sumtreecursor/search.v": "9e8a6171cdd104f0e61603b254de64c9624f80f1b7451354a140dbb4892642d4",
+    "sumtreecursor/source_comments.v": "2c3865b56ddea36bf34c073febb9ffbddaca416478237b2d011572bcc183f4b4",
+    "sumtreecursor/tree.v": "cd83463bd9a71a6bf2a83a9ac83f78f74368c60aee33b1d5e17e7bbcd504dcb5"
+  }
+}

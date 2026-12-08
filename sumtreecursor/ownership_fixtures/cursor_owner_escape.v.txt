@@ -1,0 +1,15 @@
+module main
+import sumtreecursor
+fn copy_int(value &int) int {return *value}
+fn zero(_ &int) int {return 0}
+fn add(left &int,right &int,_ &int) int {return *left+*right}
+fn ops() sumtreecursor.CursorOperations[int,int,int] {return sumtreecursor.CursorOperations[int,int,int]{clone_item:copy_int,clone_summary:copy_int,zero:zero,add:add}}
+fn dim() sumtreecursor.Dimension[int,int,int] {return sumtreecursor.Dimension[int,int,int]{zero:zero,clone_value:copy_int,add:add}}
+fn escape() sumtreecursor.TreeCursor[int,int,int,int] {
+ cx:=0 table:=ops()
+ tree:=sumtreecursor.leaf[int,int,int]([2],[2],&table,&cx)
+ mut cursor:=sumtreecursor.TreeCursor[int,int,int,int]{tree:&tree,cx:&cx,ops:ops(),dimension:dim()}
+ cursor.initialize()
+ return cursor // expected: cannot return a reference to local storage
+}
+fn main(){mut cursor:=escape();cursor.next();println(cursor.end())}

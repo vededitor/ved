@@ -1,0 +1,8 @@
+module main
+import collabdb
+fn release(_ u64) {}
+fn escape() &string {
+ guard:=collabdb.transaction_guard('owned'.to_owned(),collabdb.lock_lease(collabdb.resource_handle(1,release),release))
+ return guard.deref() // expected: cannot return a reference to local storage
+}
+fn main() {println(escape().len)}

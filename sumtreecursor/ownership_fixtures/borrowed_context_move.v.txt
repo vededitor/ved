@@ -1,0 +1,17 @@
+module main
+import sumtreecursor
+fn copy_int(value &int) int {return *value}
+fn zero(_ &string) int {return 0}
+fn add(left &int,right &int,_ &string) int {return *left+*right}
+fn ops() sumtreecursor.CursorOperations[int,int,string] {return sumtreecursor.CursorOperations[int,int,string]{clone_item:copy_int,clone_summary:copy_int,zero:zero,add:add}}
+fn dim() sumtreecursor.Dimension[int,string,int] {return sumtreecursor.Dimension[int,string,int]{zero:zero,clone_value:copy_int,add:add}}
+fn consume(context string) {assert context.len>0}
+fn main() {
+ cx:='context'.to_owned() table:=ops()
+ tree:=sumtreecursor.leaf[int,int,string]([2],[2],&table,&cx)
+ mut cursor:=sumtreecursor.TreeCursor[int,int,string,int]{tree:&tree,cx:&cx,ops:ops(),dimension:dim()}
+ cursor.initialize()
+ consume(cx) // expected: because it is borrowed
+ cursor.next()
+ assert cursor.end()==2
+}

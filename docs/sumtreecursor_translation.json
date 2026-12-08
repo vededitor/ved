@@ -1,0 +1,567 @@
+{
+  "module": "sumtreecursor",
+  "rank": 521,
+  "source_path": "crates/sum_tree/src/cursor.rs",
+  "source_blob": "06cbfd58746c29fa8b1d13f2a1ad34f50f99a005",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      861
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "index",
+      "rust_owner": "impl<'a, T: Item, D> StackEntry<'a, T, D>",
+      "source_line": 15,
+      "file": "sumtreecursor/cursor.v",
+      "symbols": [
+        "CursorStackEntry.index"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl<T: Item + fmt::Debug, D: fmt::Debug> fmt::Debug for StackEntry<'_, T, D>",
+      "source_line": 21,
+      "file": "sumtreecursor/cursor.v",
+      "symbols": [
+        "CursorStackEntry.debug"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl<T: Item + fmt::Debug, D: fmt::Debug> fmt::Debug for Cursor<'_, '_, T, D>\nwhere\n    T::Summary: fmt::Debug,",
+      "source_line": 43,
+      "file": "sumtreecursor/cursor.v",
+      "symbols": [
+        "TreeCursor.debug"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl<'a, 'b, T, D> Cursor<'a, 'b, T, D>\nwhere\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 64,
+      "file": "sumtreecursor/cursor.v",
+      "symbols": [
+        "TreeCursor.initialize"
+      ]
+    },
+    {
+      "rust": "reset",
+      "rust_owner": "impl<'a, 'b, T, D> Cursor<'a, 'b, T, D>\nwhere\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 75,
+      "file": "sumtreecursor/cursor.v",
+      "symbols": [
+        "TreeCursor.reset"
+      ]
+    },
+    {
+      "rust": "start",
+      "rust_owner": "impl<'a, 'b, T, D> Cursor<'a, 'b, T, D>\nwhere\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 82,
+      "file": "sumtreecursor/cursor.v",
+      "symbols": [
+        "TreeCursor.start"
+      ]
+    },
+    {
+      "rust": "end",
+      "rust_owner": "impl<'a, 'b, T, D> Cursor<'a, 'b, T, D>\nwhere\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 87,
+      "file": "sumtreecursor/cursor.v",
+      "symbols": [
+        "TreeCursor.end"
+      ]
+    },
+    {
+      "rust": "item",
+      "rust_owner": "impl<'a, 'b, T, D> Cursor<'a, 'b, T, D>\nwhere\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 99,
+      "file": "sumtreecursor/cursor.v",
+      "symbols": [
+        "TreeCursor.item"
+      ]
+    },
+    {
+      "rust": "item_summary",
+      "rust_owner": "impl<'a, 'b, T, D> Cursor<'a, 'b, T, D>\nwhere\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 118,
+      "file": "sumtreecursor/cursor.v",
+      "symbols": [
+        "TreeCursor.item_summary"
+      ]
+    },
+    {
+      "rust": "next_item",
+      "rust_owner": "impl<'a, 'b, T, D> Cursor<'a, 'b, T, D>\nwhere\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 139,
+      "file": "sumtreecursor/cursor.v",
+      "symbols": [
+        "TreeCursor.next_item"
+      ]
+    },
+    {
+      "rust": "next_leaf",
+      "rust_owner": "impl<'a, 'b, T, D> Cursor<'a, 'b, T, D>\nwhere\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 162,
+      "file": "sumtreecursor/cursor.v",
+      "symbols": [
+        "TreeCursor.next_leaf"
+      ]
+    },
+    {
+      "rust": "prev_item",
+      "rust_owner": "impl<'a, 'b, T, D> Cursor<'a, 'b, T, D>\nwhere\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 177,
+      "file": "sumtreecursor/cursor.v",
+      "symbols": [
+        "TreeCursor.prev_item"
+      ]
+    },
+    {
+      "rust": "prev_leaf",
+      "rust_owner": "impl<'a, 'b, T, D> Cursor<'a, 'b, T, D>\nwhere\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 200,
+      "file": "sumtreecursor/cursor.v",
+      "symbols": [
+        "TreeCursor.prev_leaf"
+      ]
+    },
+    {
+      "rust": "prev",
+      "rust_owner": "impl<'a, 'b, T, D> Cursor<'a, 'b, T, D>\nwhere\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 216,
+      "file": "sumtreecursor/cursor.v",
+      "symbols": [
+        "TreeCursor.prev"
+      ]
+    },
+    {
+      "rust": "search_backward",
+      "rust_owner": "impl<'a, 'b, T, D> Cursor<'a, 'b, T, D>\nwhere\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 221,
+      "file": "sumtreecursor/search.v",
+      "symbols": [
+        "TreeCursor.search_backward"
+      ]
+    },
+    {
+      "rust": "next",
+      "rust_owner": "impl<'a, 'b, T, D> Cursor<'a, 'b, T, D>\nwhere\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 291,
+      "file": "sumtreecursor/cursor.v",
+      "symbols": [
+        "TreeCursor.next"
+      ]
+    },
+    {
+      "rust": "search_forward",
+      "rust_owner": "impl<'a, 'b, T, D> Cursor<'a, 'b, T, D>\nwhere\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 296,
+      "file": "sumtreecursor/search.v",
+      "symbols": [
+        "TreeCursor.search_forward"
+      ]
+    },
+    {
+      "rust": "assert_did_seek",
+      "rust_owner": "impl<'a, 'b, T, D> Cursor<'a, 'b, T, D>\nwhere\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 388,
+      "file": "sumtreecursor/cursor.v",
+      "symbols": [
+        "TreeCursor.assert_did_seek"
+      ]
+    },
+    {
+      "rust": "did_seek",
+      "rust_owner": "impl<'a, 'b, T, D> Cursor<'a, 'b, T, D>\nwhere\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 395,
+      "file": "sumtreecursor/cursor.v",
+      "symbols": [
+        "TreeCursor.did_seek"
+      ]
+    },
+    {
+      "rust": "seek",
+      "rust_owner": "impl<'a, 'b, T, D> Cursor<'a, 'b, T, D>\nwhere\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 408,
+      "file": "sumtreecursor/search.v",
+      "symbols": [
+        "TreeCursor.seek"
+      ]
+    },
+    {
+      "rust": "seek_forward",
+      "rust_owner": "impl<'a, 'b, T, D> Cursor<'a, 'b, T, D>\nwhere\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 423,
+      "file": "sumtreecursor/search.v",
+      "symbols": [
+        "TreeCursor.seek_forward"
+      ]
+    },
+    {
+      "rust": "slice",
+      "rust_owner": "impl<'a, 'b, T, D> Cursor<'a, 'b, T, D>\nwhere\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 432,
+      "file": "sumtreecursor/search.v",
+      "symbols": [
+        "TreeCursor.slice"
+      ]
+    },
+    {
+      "rust": "suffix",
+      "rust_owner": "impl<'a, 'b, T, D> Cursor<'a, 'b, T, D>\nwhere\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 447,
+      "file": "sumtreecursor/search.v",
+      "symbols": [
+        "TreeCursor.suffix"
+      ]
+    },
+    {
+      "rust": "summary",
+      "rust_owner": "impl<'a, 'b, T, D> Cursor<'a, 'b, T, D>\nwhere\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 452,
+      "file": "sumtreecursor/search.v",
+      "symbols": [
+        "TreeCursor.summary"
+      ]
+    },
+    {
+      "rust": "seek_internal",
+      "rust_owner": "impl<'a, 'b, T, D> Cursor<'a, 'b, T, D>\nwhere\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 465,
+      "file": "sumtreecursor/search.v",
+      "symbols": [
+        "TreeCursor.seek_internal"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl<'a, T: Item> Iter<'a, T>",
+      "source_line": 578,
+      "file": "sumtreecursor/iterator.v",
+      "symbols": [
+        "TreeIter.initialize"
+      ]
+    },
+    {
+      "rust": "next",
+      "rust_owner": "impl<'a, T: Item> Iterator for Iter<'a, T>",
+      "source_line": 589,
+      "file": "sumtreecursor/iterator.v",
+      "symbols": [
+        "TreeIter.next"
+      ]
+    },
+    {
+      "rust": "last",
+      "rust_owner": "impl<'a, T: Item> Iterator for Iter<'a, T>",
+      "source_line": 644,
+      "file": "sumtreecursor/iterator.v",
+      "symbols": [
+        "TreeIter.last"
+      ]
+    },
+    {
+      "rust": "size_hint",
+      "rust_owner": "impl<'a, T: Item> Iterator for Iter<'a, T>",
+      "source_line": 649,
+      "file": "sumtreecursor/iterator.v",
+      "symbols": [
+        "TreeIter.size_hint"
+      ]
+    },
+    {
+      "rust": "next",
+      "rust_owner": "impl<'a, 'b, T: Item, D> Iterator for Cursor<'a, 'b, T, D>\nwhere\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 665,
+      "file": "sumtreecursor/search.v",
+      "symbols": [
+        "TreeCursor.iter_next"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl<'a, 'b, F, T: Item, D> FilterCursor<'a, 'b, F, T, D>\nwhere\n    F: FnMut(&T::Summary) -> bool,\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 690,
+      "file": "sumtreecursor/iterator.v",
+      "symbols": [
+        "FilteredTreeCursor.initialize"
+      ]
+    },
+    {
+      "rust": "start",
+      "rust_owner": "impl<'a, 'b, F, T: Item, D> FilterCursor<'a, 'b, F, T, D>\nwhere\n    F: FnMut(&T::Summary) -> bool,\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 702,
+      "file": "sumtreecursor/iterator.v",
+      "symbols": [
+        "FilteredTreeCursor.start"
+      ]
+    },
+    {
+      "rust": "end",
+      "rust_owner": "impl<'a, 'b, F, T: Item, D> FilterCursor<'a, 'b, F, T, D>\nwhere\n    F: FnMut(&T::Summary) -> bool,\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 706,
+      "file": "sumtreecursor/iterator.v",
+      "symbols": [
+        "FilteredTreeCursor.end"
+      ]
+    },
+    {
+      "rust": "item",
+      "rust_owner": "impl<'a, 'b, F, T: Item, D> FilterCursor<'a, 'b, F, T, D>\nwhere\n    F: FnMut(&T::Summary) -> bool,\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 710,
+      "file": "sumtreecursor/iterator.v",
+      "symbols": [
+        "FilteredTreeCursor.item"
+      ]
+    },
+    {
+      "rust": "item_summary",
+      "rust_owner": "impl<'a, 'b, F, T: Item, D> FilterCursor<'a, 'b, F, T, D>\nwhere\n    F: FnMut(&T::Summary) -> bool,\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 714,
+      "file": "sumtreecursor/iterator.v",
+      "symbols": [
+        "FilteredTreeCursor.item_summary"
+      ]
+    },
+    {
+      "rust": "next",
+      "rust_owner": "impl<'a, 'b, F, T: Item, D> FilterCursor<'a, 'b, F, T, D>\nwhere\n    F: FnMut(&T::Summary) -> bool,\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 718,
+      "file": "sumtreecursor/iterator.v",
+      "symbols": [
+        "FilteredTreeCursor.next"
+      ]
+    },
+    {
+      "rust": "prev",
+      "rust_owner": "impl<'a, 'b, F, T: Item, D> FilterCursor<'a, 'b, F, T, D>\nwhere\n    F: FnMut(&T::Summary) -> bool,\n    T: Item,\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 722,
+      "file": "sumtreecursor/iterator.v",
+      "symbols": [
+        "FilteredTreeCursor.prev"
+      ]
+    },
+    {
+      "rust": "next",
+      "rust_owner": "impl<'a, 'b, F, T: Item, U> Iterator for FilterCursor<'a, 'b, F, T, U>\nwhere\n    F: FnMut(&T::Summary) -> bool,\n    U: Dimension<'a, T::Summary>,",
+      "source_line": 734,
+      "file": "sumtreecursor/iterator.v",
+      "symbols": [
+        "FilteredTreeCursor.iter_next"
+      ]
+    },
+    {
+      "rust": "begin_leaf",
+      "rust_owner": "trait SeekAggregate<'a, T: Item>",
+      "source_line": 749,
+      "file": "sumtreecursor/aggregate.v",
+      "symbols": [
+        "Aggregate.begin_leaf"
+      ]
+    },
+    {
+      "rust": "end_leaf",
+      "rust_owner": "trait SeekAggregate<'a, T: Item>",
+      "source_line": 750,
+      "file": "sumtreecursor/aggregate.v",
+      "symbols": [
+        "Aggregate.end_leaf"
+      ]
+    },
+    {
+      "rust": "push_item",
+      "rust_owner": "trait SeekAggregate<'a, T: Item>",
+      "source_line": 751,
+      "file": "sumtreecursor/aggregate.v",
+      "symbols": [
+        "Aggregate.push_item"
+      ]
+    },
+    {
+      "rust": "push_tree",
+      "rust_owner": "trait SeekAggregate<'a, T: Item>",
+      "source_line": 757,
+      "file": "sumtreecursor/aggregate.v",
+      "symbols": [
+        "Aggregate.push_tree"
+      ]
+    },
+    {
+      "rust": "begin_leaf",
+      "rust_owner": "impl<T: Item> SeekAggregate<'_, T> for ()",
+      "source_line": 775,
+      "file": "sumtreecursor/aggregate.v",
+      "symbols": [
+        "Aggregate.begin_leaf"
+      ]
+    },
+    {
+      "rust": "end_leaf",
+      "rust_owner": "impl<T: Item> SeekAggregate<'_, T> for ()",
+      "source_line": 776,
+      "file": "sumtreecursor/aggregate.v",
+      "symbols": [
+        "Aggregate.end_leaf"
+      ]
+    },
+    {
+      "rust": "push_item",
+      "rust_owner": "impl<T: Item> SeekAggregate<'_, T> for ()",
+      "source_line": 777,
+      "file": "sumtreecursor/aggregate.v",
+      "symbols": [
+        "Aggregate.push_item"
+      ]
+    },
+    {
+      "rust": "push_tree",
+      "rust_owner": "impl<T: Item> SeekAggregate<'_, T> for ()",
+      "source_line": 778,
+      "file": "sumtreecursor/aggregate.v",
+      "symbols": [
+        "Aggregate.push_tree"
+      ]
+    },
+    {
+      "rust": "begin_leaf",
+      "rust_owner": "impl<T: Item> SeekAggregate<'_, T> for SliceSeekAggregate<T>",
+      "source_line": 788,
+      "file": "sumtreecursor/aggregate.v",
+      "symbols": [
+        "Aggregate.begin_leaf"
+      ]
+    },
+    {
+      "rust": "end_leaf",
+      "rust_owner": "impl<T: Item> SeekAggregate<'_, T> for SliceSeekAggregate<T>",
+      "source_line": 789,
+      "file": "sumtreecursor/aggregate.v",
+      "symbols": [
+        "Aggregate.end_leaf"
+      ]
+    },
+    {
+      "rust": "push_item",
+      "rust_owner": "impl<T: Item> SeekAggregate<'_, T> for SliceSeekAggregate<T>",
+      "source_line": 799,
+      "file": "sumtreecursor/aggregate.v",
+      "symbols": [
+        "Aggregate.push_item"
+      ]
+    },
+    {
+      "rust": "push_tree",
+      "rust_owner": "impl<T: Item> SeekAggregate<'_, T> for SliceSeekAggregate<T>",
+      "source_line": 809,
+      "file": "sumtreecursor/aggregate.v",
+      "symbols": [
+        "Aggregate.push_tree"
+      ]
+    },
+    {
+      "rust": "begin_leaf",
+      "rust_owner": "impl<'a, T: Item, D> SeekAggregate<'a, T> for SummarySeekAggregate<D>\nwhere\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 823,
+      "file": "sumtreecursor/aggregate.v",
+      "symbols": [
+        "Aggregate.begin_leaf"
+      ]
+    },
+    {
+      "rust": "end_leaf",
+      "rust_owner": "impl<'a, T: Item, D> SeekAggregate<'a, T> for SummarySeekAggregate<D>\nwhere\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 824,
+      "file": "sumtreecursor/aggregate.v",
+      "symbols": [
+        "Aggregate.end_leaf"
+      ]
+    },
+    {
+      "rust": "push_item",
+      "rust_owner": "impl<'a, T: Item, D> SeekAggregate<'a, T> for SummarySeekAggregate<D>\nwhere\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 825,
+      "file": "sumtreecursor/aggregate.v",
+      "symbols": [
+        "Aggregate.push_item"
+      ]
+    },
+    {
+      "rust": "push_tree",
+      "rust_owner": "impl<'a, T: Item, D> SeekAggregate<'a, T> for SummarySeekAggregate<D>\nwhere\n    D: Dimension<'a, T::Summary>,",
+      "source_line": 833,
+      "file": "sumtreecursor/aggregate.v",
+      "symbols": [
+        "Aggregate.push_tree"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl<D> End<D>",
+      "source_line": 846,
+      "file": "sumtreecursor/tree.v",
+      "symbols": [
+        "new_end"
+      ]
+    },
+    {
+      "rust": "cmp",
+      "rust_owner": "impl<'a, S: Summary, D: Dimension<'a, S>> SeekTarget<'a, S, D> for End<D>",
+      "source_line": 852,
+      "file": "sumtreecursor/tree.v",
+      "symbols": [
+        "End.cmp"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl<D> fmt::Debug for End<D>",
+      "source_line": 858,
+      "file": "sumtreecursor/tree.v",
+      "symbols": [
+        "End.str"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 97,
+      "text": "/// Item is None, when the list is empty, or this cursor is at the end of the list."
+    },
+    {
+      "source_line": 405,
+      "text": "/// Returns whether we found the item you were seeking for."
+    },
+    {
+      "source_line": 416,
+      "text": "/// Returns whether we found the item you were seeking for."
+    },
+    {
+      "source_line": 417,
+      "text": "///"
+    },
+    {
+      "source_line": 418,
+      "text": "/// # Panics"
+    },
+    {
+      "source_line": 419,
+      "text": "///"
+    },
+    {
+      "source_line": 420,
+      "text": "/// If we did not seek before, use seek instead in that case."
+    },
+    {
+      "source_line": 430,
+      "text": "/// Advances the cursor and returns traversed items as a tree."
+    },
+    {
+      "source_line": 462,
+      "text": "/// Returns whether we found the item you were seeking for."
+    }
+  ],
+  "adapters": "docs/sumtreecursor_adapters.md"
+}

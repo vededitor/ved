@@ -20,7 +20,10 @@ and must explicitly clone it to retain ownership. The sole-owner check rejects
 an escaped transaction before commit, matching Rust's `Arc::try_unwrap` check.
 Room locking happens before the transaction body; optional-room locking happens
 after the body identifies its room and before commit. A returned guard owns the
-lease independently of the database and `into_inner` releases that lease.
+lease independently of the database and `into_inner(guard)` consumes the guard and releases that lease. The generic
+guard implements an explicit destructor and stores its data and lease in owned
+slots, making borrowed data escape rejection visible to the compiler and allowing
+the consuming operation to transfer data without duplicating a field owner.
 
 V cannot spell Rust's `Result<Option<T>>` directly. Optional result wrappers make
 both states explicit. `OptionalTransactionGuard` stores zero or one guard in an

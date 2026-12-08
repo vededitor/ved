@@ -1,0 +1,9 @@
+module main
+import collabdb
+fn release(_ u64) {}
+fn main() {
+ guard:=collabdb.transaction_guard('owned'.to_owned(),collabdb.lock_lease(collabdb.resource_handle(1,release),release))
+ value:=collabdb.into_inner(guard)
+ assert value=='owned'
+ println(guard.deref().len) // expected: use of moved value
+}

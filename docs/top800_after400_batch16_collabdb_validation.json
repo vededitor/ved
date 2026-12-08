@@ -55,7 +55,7 @@
     "scripts/audit_top800_after400_batch16.py": "c8dec8db9c8206d66c6ce53d92107d152707c540d80150dc9d793208480865ef",
     "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
     "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
-    "docs/collabdb_translation.json": "8f2156df6cfdc85cb98f0f0ecb3b6108792cd7da14cab8ef9b353817bf1c54da"
+    "docs/collabdb_translation.json": "cf25e6aad9b5595dd0a85f85ba58bd3862d511d743516c4d3ed5d47f53b2990c"
   },
   "source_audit": {
     "rank": 572,
@@ -85,6 +85,18 @@
       }
     ],
     "ownership_rejections": [
+      {
+        "fixture": "collabdb/ownership_fixtures/guard_consumed.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch16/collabdb/collabdb_guard_consumed.v:8:10: error: use of moved value: `guard`; move occurs because `guard` has type `collabdb.TransactionGuard[string]`, which does not implement `Copy`; value moved into function `collabdb.into_inner`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "collabdb/ownership_fixtures/guard_escape.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch16/collabdb/collabdb_guard_escape.v:6:9: error: cannot return a reference to local storage `guard`",
+        "passed": true
+      },
       {
         "fixture": "collabdb/ownership_fixtures/moved_handle.v.txt",
         "line": 8,
@@ -118,12 +130,14 @@
     "behavior_groups": 7
   },
   "fingerprints": {
-    "collabdb/behavior_test.v": "094ce41e513457400ac218e38bbff85bf9be6f5f51fb2448506f0ab972dcbd14",
-    "collabdb/conversions.v": "e0b15109d58dac7eaa9d0c2eafbc59f3c3b8ec7634f419a7ec618e68f6f396b6",
-    "collabdb/database.v": "af71f4eb0142cbccb494fdfa0f18e81d3887c0256fb314641b70857079d71c27",
+    "collabdb/behavior_test.v": "06193458c13355a8530fb00b23198c183f0dcc051294fe4313f834f202722f6f",
+    "collabdb/conversions.v": "6121d4c9e6fc19bc490e7aa8c621be8070b1fe7d23fdabcb96aec12320b98810",
+    "collabdb/database.v": "3796f3e7a057a4e470653886db4f36d65edc3eb6d0a34d481c83d1bf5f4e90d4",
+    "collabdb/ownership_fixtures/guard_consumed.v.txt": "4a60d1b2847390fc63b5addf11a8780681731e63626682aca21843fbe1129001",
+    "collabdb/ownership_fixtures/guard_escape.v.txt": "b19f9e5571130ac83489a5a5a5e62803d0ed280c815b429a17fca2d40c940357",
     "collabdb/ownership_fixtures/moved_handle.v.txt": "273c3cd1dbac413e49deb54b883d3d9a317b16ee1212e1a45897cf82c6bd3a23",
     "collabdb/ownership_fixtures/positive_handle.v.txt": "2da871c168e690a04cb1384124388ecfe5b35b9d2f0aeeb18c9c93b0a72ccbed",
     "collabdb/source_comments.v": "25de7c04d39acaec272f660b1999c395cafda44270a896bde9554c9caedcbfe2",
-    "collabdb/types.v": "709402cd70eff1f9cc00d8511c13eb080875eb2c9b59e9703ad044d6ef6a5545"
+    "collabdb/types.v": "0fc8cda67eb26cd507a69a07ced447f9dd1f225481e00f073ef8f50204465af0"
   }
 }
