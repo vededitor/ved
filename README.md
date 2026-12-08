@@ -7,7 +7,7 @@ translated `textbuffer` engine to native input, text rendering, and local files.
 Build with the latest unmodified V compiler and ownership checking.
 
 ```sh
-bash scripts/build_editor.sh
+make
 ./build/zed-editor .
 ```
 
@@ -23,10 +23,13 @@ for V, Rust, and JSON. See the desktop editor guide for runtime libraries,
 shortcuts, ownership boundaries, and validation.
 [Desktop editor guide](docs/editor_app.md)
 
-The root module demonstration also compiles, links and runs with ownership
-enabled; use [the staged native build](docs/native_demo_build.md) on hosts with
-limited memory. The interactive application has a separate `cmd/editor` entry
-point and [live desktop CI](.github/workflows/editor.yml).
+Run `make native-demo` to build the root module's console demonstration at
+`build/zed_acp_thread`. The staged build requires the `timeout` command.
+[Staged native build guide](docs/native_demo_build.md)
+
+Both builds refresh the managed upstream V compiler and enable ownership
+checking. The desktop build uses the `cmd/editor` entry point.
+[Desktop CI workflow](.github/workflows/editor.yml)
 
 These concrete application attachments reuse the existing translated Rust logic
 and comments. They do not increase the complete Rust-file coverage counts below

@@ -98,22 +98,59 @@ pub type HostValue = HostUnit
 	| HostKeymapResult
 
 pub fn (value &HostValue) clone() HostValue {
+	// Borrow each concrete payload so V emits its derived clone.
 	match value {
 		HostUnit { return HostUnit{} }
 		HostBool { return HostBool{ value: value.value } }
 		HostId { return HostId{ value: value.value } }
-		HostText { return value.clone() }
-		HostOptionalText { return value.clone() }
-		HostBytes { return value.clone() }
-		HostStrings { return value.clone() }
-		HostIds { return value.clone() }
-		HostMetadata { return value.clone() }
-		HostEditor { return value.clone() }
-		HostRecord { return value.clone() }
-		HostWindowOptions { return value.clone() }
-		HostOpenPathResult { return value.clone() }
-		HostKeyBindings { return value.clone() }
-		HostKeymapResult { return value.clone() }
+		HostText {
+			payload := &(value as HostText)
+			return payload.clone()
+		}
+		HostOptionalText {
+			payload := &(value as HostOptionalText)
+			return payload.clone()
+		}
+		HostBytes {
+			payload := &(value as HostBytes)
+			return payload.clone()
+		}
+		HostStrings {
+			payload := &(value as HostStrings)
+			return payload.clone()
+		}
+		HostIds {
+			payload := &(value as HostIds)
+			return payload.clone()
+		}
+		HostMetadata {
+			payload := &(value as HostMetadata)
+			return payload.clone()
+		}
+		HostEditor {
+			payload := &(value as HostEditor)
+			return payload.clone()
+		}
+		HostRecord {
+			payload := &(value as HostRecord)
+			return payload.clone()
+		}
+		HostWindowOptions {
+			payload := &(value as HostWindowOptions)
+			return payload.clone()
+		}
+		HostOpenPathResult {
+			payload := &(value as HostOpenPathResult)
+			return payload.clone()
+		}
+		HostKeyBindings {
+			payload := &(value as HostKeyBindings)
+			return payload.clone()
+		}
+		HostKeymapResult {
+			payload := &(value as HostKeymapResult)
+			return payload.clone()
+		}
 	}
 }
 
