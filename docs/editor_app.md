@@ -443,8 +443,10 @@ with the caret in the same place.
 Forward locations, recently opened files, and recently closed tabs from the
 current window. Press **Y** to clear the lists or **Esc** to cancel.
 
-**Toggle Bookmark** marks the caret’s line in the gutter. Bookmarks belong
-to the open tab and follow the text when lines are inserted above them.
+**Toggle Bookmark** marks the caret’s line in the gutter. Bookmarks follow
+the text when lines are inserted above them in an open tab. Recently closed
+tabs restore bookmarks and labels at their saved line numbers. If the file
+has become shorter, marks beyond the last line are skipped.
 **Go to Next Bookmark** and **Go to Previous Bookmark** jump to the start of
 the marked line and wrap around the document.
 
@@ -1049,6 +1051,11 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+Reopened tabs restore bookmarks and labels at their saved line numbers.
+Editor integration, live AppKit and Linux arm64 X11, ownership checks, and
+ASan/UBSan passed with upstream **V 0.5.3 a6a4d70** at source revision
+`a6a4d70c90d7c201bf0dd0720e4be12e0b2f49bf`.
 
 Reopened tabs retain their Find query, replacement text, and search
 options. Editor integration, live AppKit and Linux arm64 X11, ownership

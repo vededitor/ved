@@ -776,6 +776,7 @@ fn check_reopen_closed_tabs(root &string) ! {
 	check_reopen_closed_tab_viewport(root)!
 	check_reopen_read_only_tab(root)!
 	check_reopen_closed_tab_search(root)!
+	check_reopen_closed_tab_bookmarks(root)!
 }
 
 fn check_reopen_closed_tab_viewport(root &string) ! {
@@ -916,6 +917,53 @@ fn check_reopen_closed_tab_search(root &string) ! {
 	send(mut editor, `g`, find_step_modifier, '')
 	assert editor.prompt == .none && editor.document().selected_text() == 'STRASSE'
 	println('editor integration: reopened tabs retain their Find query, replacement, and search options')
+}
+
+fn check_reopen_closed_tab_bookmarks(root &string) ! {
+	path := os.join_path(*root, 'reopen-bookmarks.txt')
+	os.write_file(path, 'first\nmiddle\nlast')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	control := platform.mod_control
+	reopen := control | platform.mod_shift
+	history := control | platform.mod_alt
+	enter := platform.key_enter
+	label := 'Résumé checkpoint'
+	editor.open_path(path.clone())!
+	open_command_palette(mut editor, 'Toggle Bookmark')
+	send(mut editor, enter, 0, '')
+	editor.go_to_location(editorapp.FileLocation{ line: 2 })
+	open_command_palette(mut editor, 'Toggle Bookmark With Label')
+	send(mut editor, enter, 0, '')
+	send(mut editor, 0, 0, label.clone())
+	send(mut editor, enter, 0, '')
+	editor.go_to_location(editorapp.FileLocation{ line: 3 })
+	open_command_palette(mut editor, 'Toggle Bookmark')
+	send(mut editor, enter, 0, '')
+	assert editor.document().bookmark_rows() == [0, 1, 2] && !editor.document().is_dirty()
+
+	send(mut editor, platform.key_home, control, '')
+	send(mut editor, `w`, control, '')
+	send(mut editor, `t`, reopen, '')
+	assert editor.document().bookmark_rows() == [0, 1, 2]
+
+	send(mut editor, `[`, history, '')
+	assert editor.document().path.len == 0
+	send(mut editor, platform.key_tab, reopen, '')
+	send(mut editor, `w`, control, '')
+	short := 'first\nupdated middle'
+	os.write_file(path, short)!
+	send(mut editor, `]`, history, '')
+	assert editor.document().text() == short && editor.document().bookmark_rows() == [0, 1]
+	open_command_palette(mut editor, 'View Bookmarks')
+	send(mut editor, enter, 0, '')
+	send(mut editor, 0, 0, label.clone())
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().cursor == editor.document().line_start(1)
+	assert (editor.document().bookmark_label_at_caret() or { panic('Expected a bookmark label') }) == label
+	send(mut editor, platform.key_home, control, '')
+	send(mut editor, 0, 0, 'prefix\n')
+	assert editor.document().bookmark_rows() == [1, 2]
+	println('editor integration: reopened tabs restore bookmarks and labels and skip removed rows')
 }
 
 fn check_switch_last_active_tab(root &string) ! {

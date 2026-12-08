@@ -5,7 +5,7 @@ import editorapp
 
 const closed_tab_limit = 20
 
-// Retain tab settings and view state only. Reopening a tab reads its current
+// Retain tab metadata only. Reopening a tab reads its current
 // file, including when the user discarded changes before closing it.
 struct ClosedFileTab implements Owned {
 mut:
@@ -13,6 +13,7 @@ mut:
 	index             int
 	cursor            editorapp.Position
 	anchor            editorapp.Position
+	bookmarks         map[int]string
 	search_query      string
 	search_options    editorapp.SearchOptions
 	replacement       string
@@ -36,6 +37,7 @@ fn (mut editor Editor) remember_closed_tab(index int) {
 		index:             index
 		cursor:            tab.document.position(tab.document.cursor)
 		anchor:            tab.document.position(tab.document.anchor)
+		bookmarks:         tab.document.bookmark_labels()
 		search_query:      tab.search_query.clone()
 		search_options:    tab.search_options
 		replacement:       tab.replacement.clone()
@@ -109,6 +111,7 @@ fn (closed &ClosedFileTab) read_tab() !Tab {
 	anchor := document.offset_at(closed.anchor.row, closed.anchor.column)
 	cursor := document.offset_at(closed.cursor.row, closed.cursor.column)
 	document.select_range(anchor, cursor)
+	document.restore_bookmarks(&closed.bookmarks)
 	document.read_only = closed.read_only
 	return Tab{
 		document:          document

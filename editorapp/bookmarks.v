@@ -64,6 +64,18 @@ pub fn (d &Document) bookmark_labels() map[int]string {
 	return labels
 }
 
+// Restore logical rows as anchors in the current buffer.
+pub fn (mut d Document) restore_bookmarks(labels &map[int]string) {
+	d.bookmarks.clear()
+	for row, label in labels {
+		if row < 0 || row >= d.line_count() { continue }
+		d.bookmarks << Bookmark{
+			anchor: d.buffer.snapshot_value.anchor_after(d.line_start(row))
+			label: label.clone()
+		}
+	}
+}
+
 pub fn (d &Document) bookmark_rows() []int {
 	mut rows := []int{cap: d.bookmarks.len}
 	for index in 0 .. d.bookmarks.len { rows << d.bookmark_row(&d.bookmarks[index].anchor) }
