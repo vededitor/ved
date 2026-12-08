@@ -1,0 +1,9 @@
+module main
+import livekitclient
+fn release(_ u64) {}
+fn take(value livekitclient.Handle) { assert value.id() == 1 }
+fn main() {
+	value := livekitclient.handle(livekitclient.resource(1, release), livekitclient.Sdk{})
+	take(value)
+	take(value) // expected: use of moved value
+}

@@ -53,7 +53,8 @@ def record(report_path, modules):
     if manifest['completed_source_count'] == manifest['requested_source_count']:
         manifest['status'] = 'completed'
     elif manifest['completed_source_count'] == manifest['selected_source_count']:
-        manifest['status'] = 'awaiting_scope'
+        manifest['status'] = ('continuing_authorized_extension'
+                              if manifest.get('continuation_manifest') else 'awaiting_scope')
     manifest_path.write_text(json.dumps(manifest, indent=2) + '\n')
     return produced
 
