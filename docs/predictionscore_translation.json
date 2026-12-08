@@ -1,0 +1,201 @@
+{
+  "status": "completed",
+  "module": "predictionscore",
+  "rank": 519,
+  "source_path": "crates/edit_prediction_metrics/src/prediction_score.rs",
+  "source_blob": "041d19ae7711f9aaa49daae1f42b8fd08df22d49",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      628
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "zero",
+      "rust_owner": "impl PredictionScore",
+      "source_line": 79,
+      "file": "predictionscore/score.v",
+      "symbols": [
+        "zero"
+      ]
+    },
+    {
+      "rust": "delta_chr_f_counts",
+      "rust_owner": "impl PredictionScore",
+      "source_line": 111,
+      "file": "predictionscore/score.v",
+      "symbols": [
+        "PredictionScore.delta_chr_f_counts"
+      ]
+    },
+    {
+      "rust": "exact_lines_counts",
+      "rust_owner": "impl PredictionScore",
+      "source_line": 119,
+      "file": "predictionscore/score.v",
+      "symbols": [
+        "PredictionScore.exact_lines_counts"
+      ]
+    },
+    {
+      "rust": "default",
+      "rust_owner": "impl Default for PredictionScore",
+      "source_line": 129,
+      "file": "predictionscore/score.v",
+      "symbols": [
+        "default_score"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl fmt::Display for PrepareExpectedPatchError",
+      "source_line": 147,
+      "file": "predictionscore/score.v",
+      "symbols": [
+        "PrepareExpectedPatchError.str"
+      ]
+    },
+    {
+      "rust": "prepare_expected_patches",
+      "rust_owner": "free",
+      "source_line": 154,
+      "file": "predictionscore/score.v",
+      "symbols": [
+        "prepare_expected_patches"
+      ]
+    },
+    {
+      "rust": "score_prediction",
+      "rust_owner": "free",
+      "source_line": 213,
+      "file": "predictionscore/score.v",
+      "symbols": [
+        "score_prediction"
+      ]
+    },
+    {
+      "rust": "score_against_expected_patch",
+      "rust_owner": "free",
+      "source_line": 287,
+      "file": "predictionscore/score.v",
+      "symbols": [
+        "score_against_expected_patch"
+      ]
+    },
+    {
+      "rust": "score_against_no_expected_patch",
+      "rust_owner": "free",
+      "source_line": 346,
+      "file": "predictionscore/score.v",
+      "symbols": [
+        "score_against_no_expected_patch"
+      ]
+    },
+    {
+      "rust": "zero_content_score",
+      "rust_owner": "free",
+      "source_line": 358,
+      "file": "predictionscore/score.v",
+      "symbols": [
+        "zero_content_score"
+      ]
+    },
+    {
+      "rust": "score_content_on_cursor_excerpt",
+      "rust_owner": "free",
+      "source_line": 374,
+      "file": "predictionscore/score.v",
+      "symbols": [
+        "score_content_on_cursor_excerpt"
+      ]
+    },
+    {
+      "rust": "score_content_on_context",
+      "rust_owner": "free",
+      "source_line": 411,
+      "file": "predictionscore/score.v",
+      "symbols": [
+        "score_content_on_context"
+      ]
+    },
+    {
+      "rust": "apply_patch_to_documents",
+      "rust_owner": "free",
+      "source_line": 498,
+      "file": "predictionscore/score.v",
+      "symbols": [
+        "apply_patch_to_documents"
+      ]
+    },
+    {
+      "rust": "find_hunk_document",
+      "rust_owner": "free",
+      "source_line": 519,
+      "file": "predictionscore/score.v",
+      "symbols": [
+        "find_hunk_document"
+      ]
+    },
+    {
+      "rust": "diff_for_document_hunks",
+      "rust_owner": "free",
+      "source_line": 535,
+      "file": "predictionscore/score.v",
+      "symbols": [
+        "diff_for_document_hunks"
+      ]
+    },
+    {
+      "rust": "adjust_hunk_start",
+      "rust_owner": "free",
+      "source_line": 585,
+      "file": "predictionscore/score.v",
+      "symbols": [
+        "adjust_hunk_start"
+      ]
+    },
+    {
+      "rust": "hunk_has_change",
+      "rust_owner": "free",
+      "source_line": 597,
+      "file": "predictionscore/score.v",
+      "symbols": [
+        "hunk_has_change"
+      ]
+    },
+    {
+      "rust": "path_matches",
+      "rust_owner": "free",
+      "source_line": 603,
+      "file": "predictionscore/score.v",
+      "symbols": [
+        "path_matches"
+      ]
+    },
+    {
+      "rust": "strip_first_path_component",
+      "rust_owner": "free",
+      "source_line": 608,
+      "file": "predictionscore/score.v",
+      "symbols": [
+        "strip_first_path_component"
+      ]
+    },
+    {
+      "rust": "compute_cursor_metrics",
+      "rust_owner": "free",
+      "source_line": 614,
+      "file": "predictionscore/score.v",
+      "symbols": [
+        "compute_cursor_metrics"
+      ]
+    }
+  ],
+  "comments": [],
+  "ownership_notes": [
+    "Borrowed scoring inputs use explicit apostrophe lifetimes and Arc-backed shared history. Prepared patches and result scores are owners.",
+    "Existing executable metrics, jumps, unified-diff, kept-rate and reversal sibling modules are integrated directly; only existing third-party reversal hooks remain host-supplied."
+  ]
+}

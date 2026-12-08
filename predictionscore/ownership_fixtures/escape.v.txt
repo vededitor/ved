@@ -1,0 +1,8 @@
+module main
+import predictionscore
+import sync.arc
+fn leak() &predictionscore.PreparedExpectedPatch {
+ patch := arc.new(predictionscore.PreparedExpectedPatch{patch: 'diff'.to_owned(), text: 'text'.to_owned()})
+ return patch.get() // expected: cannot return a reference to local storage
+}
+fn main() { _ = leak() }

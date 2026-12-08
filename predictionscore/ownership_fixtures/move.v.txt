@@ -1,0 +1,8 @@
+module main
+import predictionscore
+fn consume(value predictionscore.PreparedExpectedPatch) { println(value.patch) }
+fn main() {
+ patch := predictionscore.PreparedExpectedPatch{patch: "diff".to_owned(), text: "text".to_owned()}
+ consume(patch)
+ println(patch.text) // expected: use of moved value
+}

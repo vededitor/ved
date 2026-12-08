@@ -1,0 +1,180 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 2ca397c (direct ownership driver)",
+    "launcher_version": null,
+    "revision": "2ca397c45647f94f834dc5397c6f2c1c253552e0",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "2ca397c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "448f4c3f133f2cd960dc7a36313f2be3321dea825033ae92e333548aa73adb6c",
+    "ownership_executable_sha256": "448f4c3f133f2cd960dc7a36313f2be3321dea825033ae92e333548aa73adb6c"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch14.py": "a8e43885f5171db29535e1b4848bd8b97140eec77a8c918f3f792fc6271f5f85",
+    "scripts/audit_top800_after400_batch14.py": "6af88668fdb91d50c7df70e78c86c47f53e6bf83e1f796266553c51df234c8a2",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/predictionscore_translation.json": "884b7d851b636473f9365f2a63eeff3554880cbe9efe071befcc865d9bb7146a"
+  },
+  "source_audit": {
+    "rank": 519,
+    "module": "predictionscore",
+    "source_path": "crates/edit_prediction_metrics/src/prediction_score.rs",
+    "source_blob": "041d19ae7711f9aaa49daae1f42b8fd08df22d49",
+    "production_functions": 20,
+    "production_comment_tokens": 0,
+    "passed": true
+  },
+  "module": {
+    "rank": 519,
+    "module": "predictionscore",
+    "source_path": "crates/edit_prediction_metrics/src/prediction_score.rs",
+    "source_blob": "041d19ae7711f9aaa49daae1f42b8fd08df22d49",
+    "production_functions": 20,
+    "production_comment_tokens": 0,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "predictionscore/behavior_test.v",
+        "behavior_groups": 12,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "predictionscore/ownership_fixtures/escape.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch14/predictionscore/predictionscore_escape.v:6:9: error: cannot return a reference to local storage `patch`",
+        "passed": true
+      },
+      {
+        "fixture": "predictionscore/ownership_fixtures/move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch14/predictionscore/predictionscore_move.v:7:10: error: use of moved value: `patch.text`; move occurs because `patch.text` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "editreversal": {
+        "editreversal/reversal.v": "c539e59c1bb7c155d918bfbb5805cd2dba86b39aa62c69cc27ac499f65d645ab",
+        "editreversal/reversal_test.v": "91e746a8de646dc5d83dfb3e77ee52ffd4233272d0c739b770cf2b2c48778dad"
+      },
+      "keptrate": {
+        "keptrate/kept_rate.v": "4960c91ba011988dd21f4854ff01c7342a18c4930502e927fa5c5c9e05f267b5",
+        "keptrate/kept_rate_test.v": "a61a4565f29add3b95105fc708ea95917fbe16c9e43a8fc820663b0d0202b6ac",
+        "keptrate/lcs.v": "d803f77263d2d0ab61f764b736c9769b9e5d932a841f61e17199551e3d13edd2",
+        "keptrate/ownership_fixtures/moved_result.v.txt": "c9adf2467fb23052a5f008d2039a1603fef96de46f443ad2982d13201dca0b42",
+        "keptrate/ownership_fixtures/positive_borrow.v.txt": "18f1e82f1aafe71bbfd9fd2f864e4f4879817f89bfe3bb8a3e3e97998f69f36a",
+        "keptrate/source_comments.v": "3a4bed1c604318b7d224321f279aba9c952fcd2afbc3202be82706b7e4b95d06",
+        "keptrate/unicode.v": "7513fb7730f0969a3cac99f28748378006d56f96109d93ec8f1477852410090d",
+        "keptrate/units.v": "f7be4f1d740f3c5abc20e37e121c0d836f4460061900b51c8e2bdb176e5f8157"
+      },
+      "patchmetrics": {
+        "patchmetrics/adapters.v": "a73bc60a2638f4e02e1a0d95268dcce1e65cd03707b02389f3ba64cc6456315c",
+        "patchmetrics/metrics.v": "a1ed19754c5677c3ce6db9182de4defd6ac15f6b52d16bbeb11c635581bc5968",
+        "patchmetrics/metrics_test.v": "b6da47c07fabafe81f3f0140a1e01501655730d93b50561b27c7c8bc59038678",
+        "patchmetrics/ownership_fixtures/moved_counts.v.txt": "85e363b33605022df1803ddde7b4a931786ce1e2b24a207227f63e54e832b379",
+        "patchmetrics/source_comments.v": "3e3f3a2c4c85a503de8349719eea2c0adc6d9f2780a2dcaf80b34904b4639c93"
+      },
+      "predictionjumps": {
+        "predictionjumps/metrics.v": "22ec0ea6787b3ac96ae5467d2aac4c9fc4716dd9c44d6493a46b3be05bff6820",
+        "predictionjumps/metrics_test.v": "41a6d30355833d09c7c81c9bfa54d1c53bad9296bebe2e5e29e399191829f4d0",
+        "predictionjumps/ownership_fixtures/escaping_tail.v.txt": "5aa57709d98997a44911967b2020c8f70a4c1795d78dac1946658f1c8b4ba3cd",
+        "predictionjumps/ownership_fixtures/moved_excerpt.v.txt": "bcbb0d1de34e1d9af7dfefc144063e376e022c5df0494a73689b15f9c81ad153",
+        "predictionjumps/ownership_fixtures/positive_borrow.v.txt": "2917d95f89841e72ee3481ed156fef2b7eb9a1be509df7030e075dad33b70deb",
+        "predictionjumps/patch_adapter.v": "ed34a45a263c3b202c7eb73165ab09bdbe925995ad11bdeb56a6a02c05cf1537",
+        "predictionjumps/source_comments.v": "343297594a984223494657e66495ac2a01f4233ed279389d51265ab75f882368"
+      },
+      "reorderpatch": {
+        "reorderpatch/ownership_fixtures/moved_patch.v.txt": "e27c2b9f3245c24fe07583a3c5ebdfa8e298dc3cedb2d1e47040617f37e56152",
+        "reorderpatch/patch.v": "043dcd3eb2317612cb8ec9b210e1b48a6d6c82d014108aca10426dd4c8855186",
+        "reorderpatch/patch_test.v": "f97b120fcb1a88369f4d82825f59c38fb67e2d5a192ef6a6623d3fb684b7ba02",
+        "reorderpatch/source_comments.v": "61c358196e9f1d4650eac6dcce567aa73710464efe3217245c7f4b03311f2221"
+      },
+      "unifieddiff": {
+        "unifieddiff/builder.v": "e41157480cbc87c0d4c51a564781739bf25a80731a8531f31ed7295acde94b29",
+        "unifieddiff/ownership_fixtures/borrow_escape.v.txt": "0a84de35766771a15a3a361a88647e9d038839fa2781a2b45b3c0e07b5475ea6",
+        "unifieddiff/ownership_fixtures/moved_builder.v.txt": "9d1729e33bfd4b68f37c22beca39e6af840d11a5d0d299d974af7c596f3e41c7",
+        "unifieddiff/ownership_fixtures/moved_hunk.v.txt": "14c724fbb32e0ba8f3c7ee543ca38c649a1f80550124bcf9e1aca50bb74d1cda",
+        "unifieddiff/parser.v": "58780f415c4c3ee32e1682ab031e3df9d61aeeb81abfb599a78ded6234393077",
+        "unifieddiff/patch.v": "0ca53e8b9b92384c7213234149ca5baa6949abf20ab232ed4b9a7ca59c1af11d",
+        "unifieddiff/patch_test.v": "f95b86e63692836e5dba9cdc2571ffbc2a670dc17c94ae9a88e67a717a750fac",
+        "unifieddiff/source_comments.v": "ed4aafce32af284566b78b7c6ae9fb2bc726b00177a7870e62797a51d19eec4a",
+        "unifieddiff/types.v": "a68bc9b73c8f1f0d25d47c415c433dbf9ffb63f55c41d8a2452fb1369ee71e1d"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "predictionscore/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 12
+  },
+  "fingerprints": {
+    "predictionscore/behavior_test.v": "34efba6b4bd5baed4f585d04fab3defbdcb13b5f7e65c82533ef3fade693c4de",
+    "predictionscore/ownership_fixtures/escape.v.txt": "fa3b6351bbcd3de349133d3547dacff06798a84a0b81e8296d2b27ca3d34eabc",
+    "predictionscore/ownership_fixtures/move.v.txt": "cf1c9d57c2b23e9a89503977fba425ac1b740e55419a6d8e2564d9642d9877f8",
+    "predictionscore/ownership_fixtures/positive.v.txt": "7b1d98151ba3419057752ac25905c2a5f873497f5c9af1a2405b9f3c15e3084b",
+    "predictionscore/score.v": "d0f2994dd79950df1bdbdb5df44be7b1a3a54d3e3172900b13ff206b4a42582a"
+  }
+}
