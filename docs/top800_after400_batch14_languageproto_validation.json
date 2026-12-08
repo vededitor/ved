@@ -1,0 +1,147 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 2ca397c (direct ownership driver)",
+    "launcher_version": null,
+    "revision": "2ca397c45647f94f834dc5397c6f2c1c253552e0",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "2ca397c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "448f4c3f133f2cd960dc7a36313f2be3321dea825033ae92e333548aa73adb6c",
+    "ownership_executable_sha256": "448f4c3f133f2cd960dc7a36313f2be3321dea825033ae92e333548aa73adb6c"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch14.py": "a8e43885f5171db29535e1b4848bd8b97140eec77a8c918f3f792fc6271f5f85",
+    "scripts/audit_top800_after400_batch14.py": "6af88668fdb91d50c7df70e78c86c47f53e6bf83e1f796266553c51df234c8a2",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/languageproto_translation.json": "5adfcd9c946aa9f24ad22039b07cb2a718e55ba2346627e5fd845603879b10e8"
+  },
+  "source_audit": {
+    "rank": 503,
+    "module": "languageproto",
+    "source_path": "crates/language/src/proto.rs",
+    "source_blob": "42241a0a0f437cc7648814021658ad92acb16a2f",
+    "production_functions": 33,
+    "production_comment_tokens": 30,
+    "passed": true
+  },
+  "module": {
+    "rank": 503,
+    "module": "languageproto",
+    "source_path": "crates/language/src/proto.rs",
+    "source_blob": "42241a0a0f437cc7648814021658ad92acb16a2f",
+    "production_functions": 33,
+    "production_comment_tokens": 30,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "languageproto/behavior_test.v",
+        "behavior_groups": 13,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "languageproto/ownership_fixtures/escape.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch14/languageproto/languageproto_escape.v:6:9: error: cannot return a reference to local storage `selections`",
+        "passed": true
+      },
+      {
+        "fixture": "languageproto/ownership_fixtures/move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch14/languageproto/languageproto_move.v:7:53: error: use of moved value: `wire`; move occurs because `wire` has type `languageproto.ProtoOperation`, which does not implement `Copy`; value moved into function `languageproto.deserialize_operation`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "languagediagnostic": {
+        "languagediagnostic/message.v": "ff507b858a7955fa4d7ce0224255f89ef935cdad99263efa410957aa8133d345",
+        "languagediagnostic/message_test.v": "2f02197a338f56522102bc2737a817a3ae3f8b9c0d3b0d7eb97c5b94b43a5228",
+        "languagediagnostic/ownership_fixtures/message_escape.v.txt": "5d34c17ca3d9de3e52aaf61ffc117980154fe681845631f1c862e7f0511dc1e0",
+        "languagediagnostic/ownership_fixtures/message_move.v.txt": "a7ed5a562ae2d4e9d0de8bf0d944cacf7e77eb35000896a8ad39488165edeff9",
+        "languagediagnostic/ownership_fixtures/positive.v.txt": "afa5365da69cfe91623c8b293e01896ac918bf6ea6c6e376f16ee647b3883c30",
+        "languagediagnostic/ownership_fixtures/scalar_range_move.v.txt": "cb83a0567b4fd6160840b1bb473df1bb6bf57d8ff12df8ad19bfc17b03a4f891",
+        "languagediagnostic/types.v": "1437a63775e97cf9973714fe8319dea13e0e9bb42bd94713372adaf93ce479ff",
+        "languagediagnostic/wire.v": "655041600510a0519380a36f22229c1c36695cead235df829ed1a4cd501be92e"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "languageproto/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 13
+  },
+  "fingerprints": {
+    "languageproto/behavior_test.v": "3b54e84bef95b96b9d74eef55d6a936c2d884e0b6668ef01fd6648c4e99fcaa9",
+    "languageproto/deserialize.v": "030bf81a4814d08852de71e8375d39a9f34490019c5d4a3a107f289d33dc0168",
+    "languageproto/json_data.v": "1a3274fe846cc6c17c222464534249f5efac9dac067e7f95067b4e2ef7715e80",
+    "languageproto/ownership_fixtures/escape.v.txt": "59fe276678139c2ce823c2d3ba9884696a7daf4560f65061d207d2b86276b411",
+    "languageproto/ownership_fixtures/move.v.txt": "b9173daa6fe58d20068a0741d722047079c92e1ee45df3be33693c3abfa042e4",
+    "languageproto/ownership_fixtures/positive.v.txt": "278a53098a1d82e2a5942fb24b4bfa65eb61ab7e7ea39fef2890135c95126405",
+    "languageproto/serialize.v": "53ed82e0cb55e845e8528a1ce61cdbbbe35c0aabf929437c20f8d5778105a2e2",
+    "languageproto/source_comments.v": "3147bca2a96c18d09ea0b43bf2d125da17f78d58dd0569a823a12b2c5102d1ca",
+    "languageproto/types.v": "66311c7933e487769b231a995e105ceceaf198bff8d08b5c8a0f13fb64f33041"
+  }
+}

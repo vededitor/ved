@@ -1,0 +1,8 @@
+module main
+import languageproto
+import sync.arc
+fn leak() &[]languageproto.Selection {
+ selections := arc.new([]languageproto.Selection{})
+ return selections.get() // expected: cannot return a reference to local storage
+}
+fn main() { _ = leak() }

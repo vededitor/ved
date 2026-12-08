@@ -1,0 +1,20 @@
+module main
+import languageproto
+import sync.arc
+fn main() {
+ text := arc.new('replacement'.to_owned())
+ edit := languageproto.EditOperation{new_text: [text.clone()]}
+ wire := languageproto.serialize_edit_operation(&edit)
+ assert wire.new_text == ['replacement']
+ assert *text.get() == 'replacement'
+ assert text.strong_count() == 2
+ mut operations := []languageproto.ProtoOperation{}
+ for _ in 0 .. 101 { operations << languageproto.ProtoOperation{} }
+ mut chunks := languageproto.split_operations(operations)
+ first := chunks.next() or { panic('first production chunk') }
+ assert first.len == 100
+ last := chunks.next() or { panic('last production chunk') }
+ assert last.len == 1
+ terminal := chunks.next() or { panic('empty production chunk') }
+ assert terminal.len == 0 && chunks.next() == none
+}

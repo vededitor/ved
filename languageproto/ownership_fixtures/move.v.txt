@@ -1,0 +1,8 @@
+module main
+import languageproto
+fn main() {
+ wire := languageproto.ProtoOperation{variant: languageproto.ProtoUpdateCompletionTriggers{triggers: ['.'.to_owned()]}}
+ decoded := languageproto.deserialize_operation(wire, &languageproto.Adapters{}) or { panic(err) }
+ _ = languageproto.serialize_operation(&decoded)
+ _ = languageproto.lamport_timestamp_for_operation(&wire) // expected: use of moved value
+}
