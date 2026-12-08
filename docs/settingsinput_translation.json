@@ -1,0 +1,445 @@
+{
+  "rank": 555,
+  "module": "settingsinput",
+  "source_path": "crates/settings_ui/src/components/input_field.rs",
+  "source_bytes": 23808,
+  "source_lines": 598,
+  "source_blob": "155d98b7b0793cf4c601cc595966bf0bf9385d12",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      561
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl SettingsInputField",
+      "source_line": 32,
+      "file": "settingsinput/input.v",
+      "symbols": [
+        "new_field"
+      ]
+    },
+    {
+      "rust": "with_initial_text",
+      "rust_owner": "impl SettingsInputField",
+      "source_line": 57,
+      "file": "settingsinput/input.v",
+      "symbols": [
+        "with_initial_text"
+      ]
+    },
+    {
+      "rust": "with_placeholder",
+      "rust_owner": "impl SettingsInputField",
+      "source_line": 62,
+      "file": "settingsinput/input.v",
+      "symbols": [
+        "with_placeholder"
+      ]
+    },
+    {
+      "rust": "on_confirm",
+      "rust_owner": "impl SettingsInputField",
+      "source_line": 67,
+      "file": "settingsinput/input.v",
+      "symbols": [
+        "on_confirm"
+      ]
+    },
+    {
+      "rust": "display_confirm_button",
+      "rust_owner": "impl SettingsInputField",
+      "source_line": 75,
+      "file": "settingsinput/input.v",
+      "symbols": [
+        "display_confirm_button"
+      ]
+    },
+    {
+      "rust": "display_clear_button",
+      "rust_owner": "impl SettingsInputField",
+      "source_line": 80,
+      "file": "settingsinput/input.v",
+      "symbols": [
+        "display_clear_button"
+      ]
+    },
+    {
+      "rust": "clear_on_confirm",
+      "rust_owner": "impl SettingsInputField",
+      "source_line": 85,
+      "file": "settingsinput/input.v",
+      "symbols": [
+        "clear_on_confirm"
+      ]
+    },
+    {
+      "rust": "confirm_on_focus_out",
+      "rust_owner": "impl SettingsInputField",
+      "source_line": 90,
+      "file": "settingsinput/input.v",
+      "symbols": [
+        "confirm_on_focus_out"
+      ]
+    },
+    {
+      "rust": "action_slot",
+      "rust_owner": "impl SettingsInputField",
+      "source_line": 95,
+      "file": "settingsinput/input.v",
+      "symbols": [
+        "action_slot"
+      ]
+    },
+    {
+      "rust": "tab_index",
+      "rust_owner": "impl SettingsInputField",
+      "source_line": 100,
+      "file": "settingsinput/input.v",
+      "symbols": [
+        "tab_index"
+      ]
+    },
+    {
+      "rust": "with_buffer_font",
+      "rust_owner": "impl SettingsInputField",
+      "source_line": 105,
+      "file": "settingsinput/input.v",
+      "symbols": [
+        "with_buffer_font"
+      ]
+    },
+    {
+      "rust": "color",
+      "rust_owner": "impl SettingsInputField",
+      "source_line": 110,
+      "file": "settingsinput/input.v",
+      "symbols": [
+        "color"
+      ]
+    },
+    {
+      "rust": "aria_label",
+      "rust_owner": "impl SettingsInputField",
+      "source_line": 115,
+      "file": "settingsinput/input.v",
+      "symbols": [
+        "aria_label"
+      ]
+    },
+    {
+      "rust": "aria_description",
+      "rust_owner": "impl SettingsInputField",
+      "source_line": 122,
+      "file": "settingsinput/input.v",
+      "symbols": [
+        "aria_description"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl RenderOnce for SettingsInputField",
+      "source_line": 131,
+      "file": "settingsinput/input.v",
+      "symbols": [
+        "render"
+      ]
+    },
+    {
+      "rust": "text_field_a11y_state",
+      "rust_owner": "free",
+      "source_line": 363,
+      "file": "settingsinput/input.v",
+      "symbols": [
+        "text_field_a11y_state"
+      ]
+    },
+    {
+      "rust": "is_word_char",
+      "rust_owner": "free",
+      "source_line": 430,
+      "file": "settingsinput/input.v",
+      "symbols": [
+        "is_word_char"
+      ]
+    },
+    {
+      "rust": "char_index_for_byte",
+      "rust_owner": "free",
+      "source_line": 434,
+      "file": "settingsinput/input.v",
+      "symbols": [
+        "char_index_for_byte"
+      ]
+    },
+    {
+      "rust": "a11y_text_position",
+      "rust_owner": "free",
+      "source_line": 440,
+      "file": "settingsinput/input.v",
+      "symbols": [
+        "a11y_text_position"
+      ]
+    },
+    {
+      "rust": "build_a11y_text_runs",
+      "rust_owner": "free",
+      "source_line": 463,
+      "file": "settingsinput/input.v",
+      "symbols": [
+        "build_a11y_text_runs"
+      ]
+    },
+    {
+      "rust": "push_a11y_text_runs",
+      "rust_owner": "free",
+      "source_line": 541,
+      "file": "settingsinput/input.v",
+      "symbols": [
+        "push_a11y_text_runs"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 32,
+      "text": "/// Creates a new input field."
+    },
+    {
+      "source_line": 33,
+      "text": "///"
+    },
+    {
+      "source_line": 34,
+      "text": "/// The `id` must be unique among sibling elements: it keys the underlying"
+    },
+    {
+      "source_line": 35,
+      "text": "/// editor's state across frames and identifies this field in the"
+    },
+    {
+      "source_line": 36,
+      "text": "/// accessibility tree. Derive it from data unique to the setting being"
+    },
+    {
+      "source_line": 37,
+      "text": "/// edited (e.g. its JSON path)."
+    },
+    {
+      "source_line": 115,
+      "text": "/// Sets the label announced by assistive technology."
+    },
+    {
+      "source_line": 116,
+      "text": "/// Defaults to the placeholder text, if any."
+    },
+    {
+      "source_line": 122,
+      "text": "/// Sets the supplementary description announced by assistive technology"
+    },
+    {
+      "source_line": 123,
+      "text": "/// after the field's name, role, and value."
+    },
+    {
+      "source_line": 188,
+      "text": "// The cached editor keeps stale text when the setting changes underneath it, so"
+    },
+    {
+      "source_line": 189,
+      "text": "// reconcile it here, skipping focused editors with unsaved edits to avoid clobbering."
+    },
+    {
+      "source_line": 363,
+      "text": "/// Compute the shared accessibility state for a focusable wrapper around a"
+    },
+    {
+      "source_line": 364,
+      "text": "/// single-line [`Editor`]:"
+    },
+    {
+      "source_line": 365,
+      "text": "///"
+    },
+    {
+      "source_line": 366,
+      "text": "/// - The value to report via `aria_value`. While the editor is focused this"
+    },
+    {
+      "source_line": 367,
+      "text": "///   is frozen at its focus-time content: screen readers announce the full value"
+    },
+    {
+      "source_line": 368,
+      "text": "///   on every change of a focused control, which would re-read the whole content"
+    },
+    {
+      "source_line": 369,
+      "text": "///   on each keystroke. The snapshot re-syncs on blur."
+    },
+    {
+      "source_line": 370,
+      "text": "/// - A closure for `a11y_synthetic_children` exposing the editor's live text"
+    },
+    {
+      "source_line": 371,
+      "text": "///   and selection as AccessKit text runs, enabling the platform text"
+    },
+    {
+      "source_line": 372,
+      "text": "///   pattern (caret tracking, review commands, typed-character echo)."
+    },
+    {
+      "source_line": 373,
+      "text": "///"
+    },
+    {
+      "source_line": 374,
+      "text": "/// The caller must also give the element an id, a text input role (e.g."
+    },
+    {
+      "source_line": 375,
+      "text": "/// [`Role::TextInput`]), a label, and track the editor's focus handle."
+    },
+    {
+      "source_line": 376,
+      "text": "///"
+    },
+    {
+      "source_line": 377,
+      "text": "/// All work is skipped when accessibility is inactive (no assistive"
+    },
+    {
+      "source_line": 378,
+      "text": "/// technology connected), since the results are only observable through the"
+    },
+    {
+      "source_line": 379,
+      "text": "/// accessibility tree."
+    },
+    {
+      "source_line": 380,
+      "text": "///"
+    },
+    {
+      "source_line": 381,
+      "text": "/// Note: much of this may want"
+    },
+    {
+      "source_line": 426,
+      "text": "/// AccessKit's `word_starts` uses `u8` indices, so a single text run cannot"
+    },
+    {
+      "source_line": 427,
+      "text": "/// exceed this many characters. Longer text is split into multiple runs."
+    },
+    {
+      "source_line": 440,
+      "text": "/// Convert a character index into an AccessKit text position, accounting for"
+    },
+    {
+      "source_line": 441,
+      "text": "/// text that is split into multiple runs."
+    },
+    {
+      "source_line": 442,
+      "text": "///"
+    },
+    {
+      "source_line": 443,
+      "text": "/// `synthetic_node_id` maps a chunk index to the run's node id (in practice"
+    },
+    {
+      "source_line": 444,
+      "text": "/// [`A11ySubtreeBuilder::synthetic_node_id`]); it is a parameter so this"
+    },
+    {
+      "source_line": 445,
+      "text": "/// arithmetic can be property-tested without constructing a builder."
+    },
+    {
+      "source_line": 450,
+      "text": "// A position landing exactly on a chunk boundary refers to the end of the"
+    },
+    {
+      "source_line": 451,
+      "text": "// previous chunk rather than the start of the next one."
+    },
+    {
+      "source_line": 463,
+      "text": "/// Split `text` into AccessKit text runs (chunked small enough that per-run"
+    },
+    {
+      "source_line": 464,
+      "text": "/// character indices fit AccessKit's `u8`-indexed `word_starts`), and compute"
+    },
+    {
+      "source_line": 465,
+      "text": "/// the text selection for the given byte offsets."
+    },
+    {
+      "source_line": 466,
+      "text": "///"
+    },
+    {
+      "source_line": 467,
+      "text": "/// `synthetic_node_id` maps a chunk index to that run's node id. Returns the"
+    },
+    {
+      "source_line": 468,
+      "text": "/// runs in order plus the selection, leaving it to the caller to push them \u2014"
+    },
+    {
+      "source_line": 469,
+      "text": "/// this keeps the logic free of [`A11ySubtreeBuilder`] so it can be"
+    },
+    {
+      "source_line": 470,
+      "text": "/// property-tested against arbitrary strings."
+    },
+    {
+      "source_line": 471,
+      "text": "///"
+    },
+    {
+      "source_line": 472,
+      "text": "/// `selection_tail` and `selection_head` are byte offsets into `text`."
+    },
+    {
+      "source_line": 484,
+      "text": "// Build at least one (possibly empty) run so the text pattern remains"
+    },
+    {
+      "source_line": 485,
+      "text": "// supported when the field is empty."
+    },
+    {
+      "source_line": 541,
+      "text": "/// Expose the field's text content as AccessKit text runs, plus the current"
+    },
+    {
+      "source_line": 542,
+      "text": "/// selection/caret, enabling the platform's text pattern (e.g. UIA"
+    },
+    {
+      "source_line": 543,
+      "text": "/// TextPattern on Windows) so screen readers can track the caret, review the"
+    },
+    {
+      "source_line": 544,
+      "text": "/// text, and handle typed-character echo natively."
+    },
+    {
+      "source_line": 545,
+      "text": "///"
+    },
+    {
+      "source_line": 546,
+      "text": "/// `selection_tail` and `selection_head` are byte offsets into `text`."
+    }
+  ],
+  "status": "completed"
+}

@@ -1,0 +1,8 @@
+import settingsinput
+fn main(){
+ mut host:=settingsinput.FieldHost{}
+ view:=settingsinput.new_field('name').with_initial_text('text').render(mut host)
+ assert view.id=='name'
+ key:='name'
+ assert host.text(&key) or{''}=='text'
+}

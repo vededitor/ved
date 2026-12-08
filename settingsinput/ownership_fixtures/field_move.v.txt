@@ -1,0 +1,7 @@
+import settingsinput
+fn main(){
+ field:=settingsinput.new_field('name')
+ mut host:=settingsinput.FieldHost{}
+ _:=field.render(mut host)
+ _:=field.with_initial_text('second') // expected: use of moved value
+}

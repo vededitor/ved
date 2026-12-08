@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 de05a77 (direct ownership driver)",
+    "launcher_version": null,
+    "revision": "de05a774137c75386d2bac3ea7ada2a53b23bea6",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "de05a77",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "c396c7da60208de881d8f8acee6d4e6d48fb758dfb0f2c43a98a95c081793cbe",
+    "ownership_executable_sha256": "c396c7da60208de881d8f8acee6d4e6d48fb758dfb0f2c43a98a95c081793cbe"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch13.py": "20778f29e768ec7c6b95856de9badb74b6acb09980e95fc1c3e68812df1b6956",
+    "scripts/audit_top800_after400_batch13.py": "a3dc39c6f34b48bf427cd091af177834d2794e3fd2041c09275002e5fd1b7234",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/settingsinput_translation.json": "6b112fc06bd5d480613aea0f42af6c36be376b31ea657df91832adaa7e4938c0"
+  },
+  "source_audit": {
+    "rank": 555,
+    "module": "settingsinput",
+    "source_path": "crates/settings_ui/src/components/input_field.rs",
+    "source_blob": "155d98b7b0793cf4c601cc595966bf0bf9385d12",
+    "production_functions": 21,
+    "production_comment_tokens": 59,
+    "passed": true
+  },
+  "module": {
+    "rank": 555,
+    "module": "settingsinput",
+    "source_path": "crates/settings_ui/src/components/input_field.rs",
+    "source_blob": "155d98b7b0793cf4c601cc595966bf0bf9385d12",
+    "production_functions": 21,
+    "production_comment_tokens": 59,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "settingsinput/behavior_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "settingsinput/ownership_fixtures/field_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch13/settingsinput/settingsinput_field_move.v:6:5: error: use of moved value: `field`; move occurs because `field` has type `settingsinput.SettingsInputField`, which does not implement `Copy`; value moved into function `settingsinput.SettingsInputField.render`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "settingsinput/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "settingsinput/behavior_test.v": "f25fb7e66620409a2c21a7651a204aaca54978c8bbcfa649ce82018782255d79",
+    "settingsinput/input.v": "18db54389a7dfaacc429aee67ce4ab845dd834d04c6a376a6eed9dd493dd40ac",
+    "settingsinput/ownership_fixtures/field_move.v.txt": "a970fe57d3106e2049dd180f3caf834dc62b207e3b91f43d1f686c42fecf0562",
+    "settingsinput/ownership_fixtures/positive.v.txt": "1c703c4c6027a3afab7508172f57695c50145fe1794b56f93dcf7d3c9d5fb3d8",
+    "settingsinput/source_comments.v": "760e9d1bee1ffcd2bd81df442a75501b055491a4894db8dbfeccba29bd9ebe4e"
+  }
+}
