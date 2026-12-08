@@ -1,0 +1,8 @@
+module main
+import gpuitextexample as typography
+import sync.arc
+fn escaped() &arc.Arc[typography.TextContext] {
+	app := typography.new_app()
+	return app.text_context() // expected: cannot return a reference to local storage
+}
+fn main() { _ = escaped() }

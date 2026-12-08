@@ -1,0 +1,444 @@
+{
+  "module": "diagnosticset",
+  "rank": 805,
+  "source_path": "crates/language/src/diagnostic_set.rs",
+  "source_blob": "70dea04e0477dc20fc5f6bf6e7cd57326edd4f1e",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      403
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl<T> DiagnosticEntry<T>",
+      "source_line": 43,
+      "file": "diagnosticset/entries.v",
+      "symbols": [
+        "new_entry"
+      ]
+    },
+    {
+      "rust": "map_coordinates",
+      "rust_owner": "impl<T: Clone> DiagnosticEntry<T>",
+      "source_line": 53,
+      "file": "diagnosticset/entries.v",
+      "symbols": [
+        "map_coordinates"
+      ]
+    },
+    {
+      "rust": "eq",
+      "rust_owner": "impl<T: PartialEq> PartialEq<DiagnosticEntry<T>> for DiagnosticEntryRef<'_, T>",
+      "source_line": 85,
+      "file": "diagnosticset/entries.v",
+      "symbols": [
+        "ref_eq_entry"
+      ]
+    },
+    {
+      "rust": "eq",
+      "rust_owner": "impl<T: PartialEq> PartialEq<DiagnosticEntryRef<'_, T>> for DiagnosticEntry<T>",
+      "source_line": 91,
+      "file": "diagnosticset/entries.v",
+      "symbols": [
+        "entry_eq_ref"
+      ]
+    },
+    {
+      "rust": "to_owned",
+      "rust_owner": "impl<T: Clone> DiagnosticEntryRef<'_, T>",
+      "source_line": 97,
+      "file": "diagnosticset/entries.v",
+      "symbols": [
+        "DiagnosticEntryRef.to_owned"
+      ]
+    },
+    {
+      "rust": "resolve",
+      "rust_owner": "impl<'a> DiagnosticEntryRef<'a, Anchor>",
+      "source_line": 105,
+      "file": "diagnosticset/entries.v",
+      "symbols": [
+        "resolve_ref",
+        "DiagnosticHandle.borrow",
+        "DiagnosticHandle.clone"
+      ]
+    },
+    {
+      "rust": "resolve",
+      "rust_owner": "impl<'a> DiagnosticGroup<'a, Anchor>",
+      "source_line": 129,
+      "file": "diagnosticset/entries.v",
+      "symbols": [
+        "resolve_group"
+      ]
+    },
+    {
+      "rust": "to_lsp_diagnostic_stub",
+      "rust_owner": "impl DiagnosticEntry<PointUtf16>",
+      "source_line": 152,
+      "file": "diagnosticset/entries.v",
+      "symbols": [
+        "to_lsp_diagnostic_stub"
+      ]
+    },
+    {
+      "rust": "from_sorted_entries",
+      "rust_owner": "impl DiagnosticSet",
+      "source_line": 190,
+      "file": "diagnosticset/tree.v",
+      "symbols": [
+        "from_sorted_entries",
+        "build_nodes"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl DiagnosticSet",
+      "source_line": 201,
+      "file": "diagnosticset/tree.v",
+      "symbols": [
+        "new_set",
+        "map_to_anchors",
+        "compare_utf16_entries"
+      ]
+    },
+    {
+      "rust": "len",
+      "rust_owner": "impl DiagnosticSet",
+      "source_line": 220,
+      "file": "diagnosticset/tree.v",
+      "symbols": [
+        "DiagnosticSet.len"
+      ]
+    },
+    {
+      "rust": "is_empty",
+      "rust_owner": "impl DiagnosticSet",
+      "source_line": 224,
+      "file": "diagnosticset/tree.v",
+      "symbols": [
+        "DiagnosticSet.is_empty"
+      ]
+    },
+    {
+      "rust": "iter",
+      "rust_owner": "impl DiagnosticSet",
+      "source_line": 229,
+      "file": "diagnosticset/tree.v",
+      "symbols": [
+        "DiagnosticSet.iter",
+        "EntryIterator.next",
+        "EntryLease.borrow"
+      ]
+    },
+    {
+      "rust": "range",
+      "rust_owner": "impl DiagnosticSet",
+      "source_line": 234,
+      "file": "diagnosticset/tree.v",
+      "symbols": [
+        "DiagnosticSet.range",
+        "ResolvedIterator.next"
+      ]
+    },
+    {
+      "rust": "entries_in_range",
+      "rust_owner": "impl DiagnosticSet",
+      "source_line": 251,
+      "file": "diagnosticset/tree.v",
+      "symbols": [
+        "DiagnosticSet.entries_in_range",
+        "RangeIterator.next",
+        "intersects"
+      ]
+    },
+    {
+      "rust": "groups",
+      "rust_owner": "impl DiagnosticSet",
+      "source_line": 295,
+      "file": "diagnosticset/groups.v",
+      "symbols": [
+        "DiagnosticSet.groups",
+        "sort_entry_indices",
+        "sort_pending_indices"
+      ]
+    },
+    {
+      "rust": "group",
+      "rust_owner": "impl DiagnosticSet",
+      "source_line": 338,
+      "file": "diagnosticset/groups.v",
+      "symbols": [
+        "DiagnosticSet.group",
+        "GroupIterator.next"
+      ]
+    },
+    {
+      "rust": "summary",
+      "rust_owner": "impl sum_tree::Item for DiagnosticEntry<Anchor>",
+      "source_line": 354,
+      "file": "diagnosticset/tree.v",
+      "symbols": [
+        "entry_summary"
+      ]
+    },
+    {
+      "rust": "resolve",
+      "rust_owner": "impl DiagnosticEntry<Anchor>",
+      "source_line": 366,
+      "file": "diagnosticset/entries.v",
+      "symbols": [
+        "resolve_entry",
+        "DiagnosticHandle.borrow",
+        "DiagnosticHandle.clone"
+      ]
+    },
+    {
+      "rust": "zero",
+      "rust_owner": "impl sum_tree::Summary for Summary",
+      "source_line": 382,
+      "file": "diagnosticset/tree.v",
+      "symbols": [
+        "zero_summary"
+      ]
+    },
+    {
+      "rust": "add_summary",
+      "rust_owner": "impl sum_tree::Summary for Summary",
+      "source_line": 392,
+      "file": "diagnosticset/tree.v",
+      "symbols": [
+        "Summary.add_summary"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 15,
+      "text": "/// A set of diagnostics associated with a given buffer, provided"
+    },
+    {
+      "source_line": 16,
+      "text": "/// by a single language server."
+    },
+    {
+      "source_line": 17,
+      "text": "///"
+    },
+    {
+      "source_line": 18,
+      "text": "/// The diagnostics are stored in a [`SumTree`], which allows this struct"
+    },
+    {
+      "source_line": 19,
+      "text": "/// to be cheaply copied, and allows for efficient retrieval of the"
+    },
+    {
+      "source_line": 20,
+      "text": "/// diagnostics that intersect a given range of the buffer."
+    },
+    {
+      "source_line": 26,
+      "text": "/// A single diagnostic in a set. Generic over its range type, because"
+    },
+    {
+      "source_line": 27,
+      "text": "/// the diagnostics are stored internally as [`Anchor`]s, but can be"
+    },
+    {
+      "source_line": 28,
+      "text": "/// resolved to different coordinates types like [`usize`] byte offsets or"
+    },
+    {
+      "source_line": 29,
+      "text": "/// [`Point`](gpui::Point)s."
+    },
+    {
+      "source_line": 32,
+      "text": "/// The range of the buffer where the diagnostic applies."
+    },
+    {
+      "source_line": 34,
+      "text": "/// The information about the diagnostic."
+    },
+    {
+      "source_line": 36,
+      "text": "/// The related information the language server attached to the diagnostic. Its"
+    },
+    {
+      "source_line": 37,
+      "text": "/// locations are in the same coordinates as `range`, so that they are converted"
+    },
+    {
+      "source_line": 38,
+      "text": "/// and followed the same way."
+    },
+    {
+      "source_line": 53,
+      "text": "/// Converts the entry to a different buffer coordinate type, taking the related"
+    },
+    {
+      "source_line": 54,
+      "text": "/// information with it so that its locations stay in the same space as the range."
+    },
+    {
+      "source_line": 72,
+      "text": "/// A single diagnostic in a set. Generic over its range type, because"
+    },
+    {
+      "source_line": 73,
+      "text": "/// the diagnostics are stored internally as [`Anchor`]s, but can be"
+    },
+    {
+      "source_line": 74,
+      "text": "/// resolved to different coordinates types like [`usize`] byte offsets or"
+    },
+    {
+      "source_line": 75,
+      "text": "/// [`Point`](gpui::Point)s."
+    },
+    {
+      "source_line": 78,
+      "text": "/// The range of the buffer where the diagnostic applies."
+    },
+    {
+      "source_line": 80,
+      "text": "/// The information about the diagnostic."
+    },
+    {
+      "source_line": 97,
+      "text": "/// The related information is not part of a reference, so the entry is returned"
+    },
+    {
+      "source_line": 98,
+      "text": "/// without it."
+    },
+    {
+      "source_line": 105,
+      "text": "/// Converts the [DiagnosticEntry] to a different buffer coordinate type."
+    },
+    {
+      "source_line": 118,
+      "text": "/// A group of related diagnostics, ordered by their start position"
+    },
+    {
+      "source_line": 119,
+      "text": "/// in the buffer."
+    },
+    {
+      "source_line": 122,
+      "text": "/// The diagnostics."
+    },
+    {
+      "source_line": 124,
+      "text": "/// The index into `entries` where the primary diagnostic is stored."
+    },
+    {
+      "source_line": 129,
+      "text": "/// Converts the entries in this [`DiagnosticGroup`] to a different buffer coordinate type."
+    },
+    {
+      "source_line": 152,
+      "text": "/// Returns a raw LSP diagnostic used to provide diagnostic context to LSP"
+    },
+    {
+      "source_line": 153,
+      "text": "/// codeAction request. `uri` names the file this entry belongs to, which the"
+    },
+    {
+      "source_line": 154,
+      "text": "/// related information of that same file is reported against."
+    },
+    {
+      "source_line": 190,
+      "text": "/// Constructs a [DiagnosticSet] from a sequence of entries, ordered by"
+    },
+    {
+      "source_line": 191,
+      "text": "/// their position in the buffer."
+    },
+    {
+      "source_line": 201,
+      "text": "/// Constructs a [DiagnosticSet] from a sequence of entries in an arbitrary order."
+    },
+    {
+      "source_line": 220,
+      "text": "/// Returns the number of diagnostics in the set."
+    },
+    {
+      "source_line": 224,
+      "text": "/// Returns true when there are no diagnostics in this diagnostic set"
+    },
+    {
+      "source_line": 229,
+      "text": "/// Returns an iterator over the diagnostic entries in the set."
+    },
+    {
+      "source_line": 234,
+      "text": "/// Returns an iterator over the diagnostic entries that intersect the"
+    },
+    {
+      "source_line": 235,
+      "text": "/// given range of the buffer."
+    },
+    {
+      "source_line": 251,
+      "text": "/// Returns an iterator over the stored entries that intersect the given range of"
+    },
+    {
+      "source_line": 252,
+      "text": "/// the buffer, with their ranges left in the buffer's own coordinates."
+    },
+    {
+      "source_line": 295,
+      "text": "/// Adds all of this set's diagnostic groups to the given output vector."
+    },
+    {
+      "source_line": 338,
+      "text": "/// Returns all of the diagnostics in a particular diagnostic group,"
+    },
+    {
+      "source_line": 339,
+      "text": "/// in order of their position in the buffer."
+    },
+    {
+      "source_line": 366,
+      "text": "/// Converts the [DiagnosticEntry] to a different buffer coordinate type."
+    }
+  ],
+  "ownership": {
+    "entries": "Owned entries consume coordinate ranges and shared DiagnosticHandle values. map_coordinates consumes its input and retains the diagnostic payload in the output guard while mapping locations through a mutable typed context. Explicit generic Drop releases every related Arc, diagnostic guard, and coordinate range.",
+    "references": "Concrete DiagnosticHandle and EntryLease guards retain Arc owners. Their named-lifetime borrow methods reject references escaping the guard. DiagnosticEntryRef owns its coordinate range and diagnostic read guard; it safely retains the original diagnostic if returned beyond the source entry scope.",
+    "shared_tree": "DiagnosticSet clones its Arc-owned immutable entry/node arena. Lazy forward/reverse iterators retain that arena and a cloned snapshot, pruning disjoint subtrees with the source min_start/max_end summaries. Entry leases retain the arena independently of their iterator.",
+    "related_information": "Zero or one Arc in related_information represents None or Some, retaining the distinction between None and Some(empty). map_coordinates creates a new related list while cloning external-file locations and messages."
+  },
+  "external_boundaries": [
+    {
+      "dependency": "text BufferSnapshot/Anchor/FromAnchor/ToOffset",
+      "implementation": "Owned snapshot resource and typed comparison, anchor, coordinate and offset function tables. Missing functions fail explicitly. The complete local ordering/filtering/grouping logic is in this module."
+    },
+    {
+      "dependency": "crate Diagnostic and RelatedInformation",
+      "implementation": "Uses existing languagediagnostic public types and message conversion. Diagnostic clones preserve complete metadata and recursively owned JSON values."
+    },
+    {
+      "dependency": "sum_tree read-only subset",
+      "implementation": "Specialized balanced immutable interval-tree arena with Arc ownership, source Summary aggregation and lazy pruned iteration; this source performs no incremental tree mutation."
+    },
+    {
+      "dependency": "lsp range conversion",
+      "implementation": "Checked u64 coordinate-to-u32 LSP conversion and typed LSP records preserve omitted default fields."
+    }
+  ],
+  "validation": {
+    "behavior_groups": 12,
+    "ownership_positive_fixtures": 1,
+    "ownership_negative_fixtures": 5,
+    "lifetime_controls": "Weak observers verify consumed related-list and mapped-message cleanup, last-set cleanup, safe escaped diagnostic guards, and entry-lease retention after iterator destruction. Native snapshot counters verify retention while escaped range iterators exist and exactly one release on final drop. Concrete handle, lease, and summary borrow escape probes reject at the expected source line."
+  }
+}

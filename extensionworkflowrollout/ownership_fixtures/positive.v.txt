@@ -1,0 +1,10 @@
+module main
+import extensionworkflowrollout
+fn main() {
+ ci := extensionworkflowrollout.Output{expression: 'ci'}
+ shared := extensionworkflowrollout.Output{expression: 'shared'}
+ assert ci.reference() == 'ci'
+ assert ci.reference() == 'ci'
+ step := extensionworkflowrollout.sync_workflow_files(ci, shared)
+ assert step.env['REMOVED_CI'] == 'ci'
+}

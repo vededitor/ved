@@ -1,0 +1,10 @@
+module main
+import diagnosticset
+fn main() {
+ buffer:=diagnosticset.BufferSnapshot{}
+ set:=diagnosticset.from_sorted_entries([]diagnosticset.DiagnosticEntry[diagnosticset.Anchor]{},&buffer)
+ clone:=set.clone()
+ drop_owned(set)
+ println(set.len()) // expected: use of moved value
+ assert clone.is_empty()
+}

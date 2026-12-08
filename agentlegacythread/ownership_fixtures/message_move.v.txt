@@ -1,0 +1,7 @@
+module main
+import agentlegacythread as legacy
+fn main() {
+	message := legacy.LegacySerializedMessage{id: 1, text: 'owned'.clone()}
+	_ = message.upgrade()
+	_ = message.upgrade() // expected: use of moved value
+}

@@ -1,0 +1,14 @@
+module main
+import livekitclient
+fn release(_ u64) {}
+fn wait_io() ! {}
+fn detach(value livekitclient.Resource) { drop_owned(value) }
+fn ready_poll(_ &livekitclient.Resource) !livekitclient.Poll[livekitclient.Unit] {
+	return livekitclient.Poll[livekitclient.Unit]{ ready: true, values: [livekitclient.Unit{}] }
+}
+fn take(value livekitclient.Task[livekitclient.Unit]) { drop_owned(value) }
+fn main() {
+	value := livekitclient.Task[livekitclient.Unit]{ native: livekitclient.resource(1, release), poll: ready_poll, wait_io: wait_io, detach_native: detach }
+	take(value)
+	take(value) // expected: use of moved value
+}

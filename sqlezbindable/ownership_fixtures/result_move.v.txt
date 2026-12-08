@@ -1,0 +1,8 @@
+module main
+import sqlezbindable
+fn main() {
+ result := sqlezbindable.ReadResult[[]u8]{value: [u8(1), 2], next_index: 3}
+ bytes := sqlezbindable.into_value(result)
+ assert bytes.len == 2
+ println(result.next_index) // expected: use of moved value
+}

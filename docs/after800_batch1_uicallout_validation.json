@@ -1,0 +1,120 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 de05a77",
+    "launcher_version": "V 0.5.3 de05a77",
+    "revision": "de05a774137c75386d2bac3ea7ada2a53b23bea6",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "ownership_entrypoint": "v",
+    "ownership_checker": "built_into_managed_compiler_by_update_v.sh",
+    "embedded_revision": "de05a77",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "-version and compiled @VCURRENTHASH identity probe",
+    "executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea",
+    "ownership_executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "VJOBS": "2",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch1.py": "8d3667550e3188da8dba3cb71b64e6e3acecbd46ebe46f2ab1e828ebbe29e512",
+    "scripts/audit_after800_batch1.py": "203be5b17518e7e99fba3e5a0e81f064ea2a49e271d9f85e2f12cec62b82ef1b",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/uicallout_translation.json": "cfafaa65b527cfbd18c71eeed8536c415c3630d49b9e49d4a983ac3e1da808e5"
+  },
+  "source_audit": {
+    "rank": 801,
+    "module": "uicallout",
+    "source_path": "crates/ui/src/components/callout.rs",
+    "source_blob": "f2db6223b417a0b27de4aea96e155abdc273b276",
+    "production_functions": 15,
+    "production_comment_tokens": 30,
+    "passed": true
+  },
+  "module": {
+    "rank": 801,
+    "module": "uicallout",
+    "source_path": "crates/ui/src/components/callout.rs",
+    "source_blob": "f2db6223b417a0b27de4aea96e155abdc273b276",
+    "production_functions": 15,
+    "production_comment_tokens": 30,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "uicallout/behavior_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "uicallout/ownership_fixtures/builder_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/after800_batch1/uicallout/uicallout_builder_move.v:6:2: error: use of moved value: `value`; move occurs because `value` has type `uicallout.Callout`, which does not implement `Copy`; value moved into function `uicallout.Callout.render`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "uicallout/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 4
+  },
+  "fingerprints": {
+    "uicallout/behavior_test.v": "2ef7097903518c1be38f9ae00c2cfddfe43efcfaea233d2aa58128d880483a87",
+    "uicallout/callout.v": "efd9b7e3a3091188394d40f7e4df175e42a4de84a1379180cecdfb78db04e9ce",
+    "uicallout/ownership_fixtures/builder_move.v.txt": "ef50d07406bbfa0fea95af046ba87e8934b3f06f04e0ec47551f8d5bbd883c16",
+    "uicallout/ownership_fixtures/positive.v.txt": "a04bcee176822e255be7809c4bbaaa032d8bfac4a5788381030aa16eb2ad61d0",
+    "uicallout/source_comments.v": "d6bdf22162179f04faa41bc543462120b99af1fcca272e8d17f5cf4dc0d5758e"
+  }
+}

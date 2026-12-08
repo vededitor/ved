@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Record completed module gates without claiming an unfinished batch passed."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def record(report_path, modules):
+    report = json.loads(report_path.read_text())
+    manifest_path = ROOT / 'docs/after800_batch1_selection.json'
+    manifest = json.loads(manifest_path.read_text())
+    produced = []
+    for module in modules:
+        row = next(row for row in report['modules'] if row['module'] == module)
+        assert row.get('behavior_groups', 0) > 0, (module, 'gate is unfinished')
+        assert row['production_compile'] == 'passed'
+        assert all(test['compile'] == test['run'] == 'passed' for test in row['tests'])
+        assert len(row['ownership_rejections']) >= 1
+        assert all(test['passed'] for test in row['ownership_rejections'])
+        assert row.get('ownership_positive_controls')
+        assert all(test['passed'] for test in row['ownership_positive_controls'])
+        recorded = {p: digest for p, digest in report['fingerprints'].items()
+                    if p.startswith(module + '/')}
+        actual = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
+                  for p in (ROOT / module).rglob('*') if p.is_file()}
+        assert recorded == actual, (module, 'sources changed after the gate')
+        inputs = {p: digest for p, digest in report['validation_input_fingerprints'].items()
+                  if not p.startswith('docs/') or p == f'docs/{module}_translation.json'}
+        assert all(hashlib.sha256((ROOT / p).read_bytes()).hexdigest() == digest
+                   for p, digest in inputs.items()), 'validation inputs changed'
+        audit = next(row for row in report['source_audit']['modules'] if row['module'] == module)
+        receipt = dict(status='passed', execution_model='completed_module_gate',
+                       source_revision=report['source_revision'],
+                       compiler=report['compiler'], flags=report['flags'],
+                       normalized_environment=report['normalized_environment'],
+                       validation_input_fingerprints=inputs, source_audit=audit,
+                       module=row, fingerprints=recorded)
+        name = f'docs/after800_batch1_{module}_validation.json'
+        (ROOT / name).write_text(json.dumps(receipt, indent=2) + '\n')
+        selected = next(row for row in manifest['modules'] if row['module'] == module)
+        selected.update(status='completed', validation_receipt=name,
+                        production_function_count=audit['production_functions'],
+                        production_comment_count=audit['production_comment_tokens'])
+        spec = json.loads((ROOT / selected['translation_map']).read_text())
+        selected['production_lines'] = sum(last - first + 1
+                                            for first, last in spec['production_ranges'])
+        produced.append(name)
+    manifest['completed_source_count'] = sum(row['status'] == 'completed'
+                                              for row in manifest['modules'])
+    if manifest['completed_source_count'] == manifest['requested_source_count']:
+        manifest['status'] = 'completed'
+    elif manifest['completed_source_count'] == manifest['selected_source_count']:
+        manifest['status'] = 'awaiting_scope'
+    manifest_path.write_text(json.dumps(manifest, indent=2) + '\n')
+    return produced
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('report', type=Path)
+    parser.add_argument('--module', action='append', required=True)
+    args = parser.parse_args()
+    print(json.dumps(record(args.report, args.module), indent=2))

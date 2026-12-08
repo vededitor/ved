@@ -1,0 +1,129 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 de05a77",
+    "launcher_version": "V 0.5.3 de05a77",
+    "revision": "de05a774137c75386d2bac3ea7ada2a53b23bea6",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "ownership_entrypoint": "v",
+    "ownership_checker": "built_into_managed_compiler_by_update_v.sh",
+    "embedded_revision": "de05a77",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "-version and compiled @VCURRENTHASH identity probe",
+    "executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea",
+    "ownership_executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "VJOBS": "2",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch1.py": "8d3667550e3188da8dba3cb71b64e6e3acecbd46ebe46f2ab1e828ebbe29e512",
+    "scripts/audit_after800_batch1.py": "203be5b17518e7e99fba3e5a0e81f064ea2a49e271d9f85e2f12cec62b82ef1b",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/gpuitextexample_translation.json": "51d801327370790f52e4080d7b61cd692fecf33e976ca0807b94fbc5170a50fb"
+  },
+  "source_audit": {
+    "rank": 814,
+    "module": "gpuitextexample",
+    "source_path": "crates/gpui/examples/text.rs",
+    "source_blob": "7fa2a157601277cb3c0d58de045f1d5a6f21ab2e",
+    "production_functions": 21,
+    "production_comment_tokens": 0,
+    "passed": true
+  },
+  "module": {
+    "rank": 814,
+    "module": "gpuitextexample",
+    "source_path": "crates/gpui/examples/text.rs",
+    "source_blob": "7fa2a157601277cb3c0d58de045f1d5a6f21ab2e",
+    "production_functions": 21,
+    "production_comment_tokens": 0,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "gpuitextexample/behavior_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "gpuitextexample/ownership_fixtures/global_borrow_escape.v.txt",
+        "line": 6,
+        "diagnostic": "build/after800_batch1/gpuitextexample/gpuitextexample_global_borrow_escape.v:6:9: error: cannot return a reference to local storage `app`",
+        "passed": true
+      },
+      {
+        "fixture": "gpuitextexample/ownership_fixtures/specimen_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/after800_batch1/gpuitextexample/gpuitextexample_specimen_move.v:7:6: error: use of moved value: `specimen`; move occurs because `specimen` has type `gpuitextexample.Specimen`, which does not implement `Copy`; value moved into function `gpuitextexample.Specimen.scale`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "gpuitextexample/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "gpuitextexample/application.v": "13669f4d19e408eae12871408e353cf845d4654e2f31b6451dea1610d1dd3008",
+    "gpuitextexample/behavior_test.v": "b92ec57059fadbcb28f5b9fde386ff959d308c1c33f815afff19ed81d48c0429",
+    "gpuitextexample/context.v": "96af1ae57f8ede0b81f1d7e8d4603120c76af986d6e6a3b4d69a707d30b504bc",
+    "gpuitextexample/ownership_fixtures/global_borrow_escape.v.txt": "ad7a67b392517fcd9ac5440a12ac602ee1fa5a0d7004127ecdc326cd7e7ad6b8",
+    "gpuitextexample/ownership_fixtures/positive.v.txt": "6d48ac323600cac89a0ba826ccb331b2f0e8750ae5ad777f4846951094483ce4",
+    "gpuitextexample/ownership_fixtures/specimen_move.v.txt": "4f2e9eccc4ed38bc7979f4c21135305923c2c7ea7a0d05116843fbfcc4e93237",
+    "gpuitextexample/render.v": "fb002833b8103a51229092385e702e25d0d982abb658ce464e3519d2c95bf2c5",
+    "gpuitextexample/samples.v": "27f1ac7e3189dd64bf4c163969de5cfef74aafa843d16c9c9c0f28a4618cf587"
+  }
+}

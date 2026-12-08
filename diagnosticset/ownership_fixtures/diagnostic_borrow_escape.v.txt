@@ -1,0 +1,10 @@
+module main
+import diagnosticset
+import languagediagnostic
+fn leak() &languagediagnostic.Diagnostic {
+ buffer:=diagnosticset.BufferSnapshot{}
+ entry:=diagnosticset.new_entry(languagediagnostic.Range[diagnosticset.Anchor]{},languagediagnostic.Diagnostic{message:languagediagnostic.plain('local')})
+ reference:=diagnosticset.resolve_entry(&entry,&buffer,diagnosticset.anchor_from_anchor)
+ return reference.diagnostic.borrow() // expected: cannot return a reference to local storage
+}
+fn main() { println(leak().group_id) }

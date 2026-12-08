@@ -1,0 +1,244 @@
+{
+  "module": "codestralclient",
+  "rank": 802,
+  "source_path": "crates/codestral/src/codestral.rs",
+  "source_blob": "c67da8cd9ae845c5b0ee42704561488febe1be33",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      425
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "codestral_api_key_state",
+      "rust_owner": "free",
+      "source_line": 32,
+      "file": "codestralclient/client.v",
+      "symbols": [
+        "codestral_api_key_state"
+      ]
+    },
+    {
+      "rust": "codestral_api_key",
+      "rust_owner": "free",
+      "source_line": 42,
+      "file": "codestralclient/client.v",
+      "symbols": [
+        "codestral_api_key"
+      ]
+    },
+    {
+      "rust": "load_codestral_api_key",
+      "rust_owner": "free",
+      "source_line": 50,
+      "file": "codestralclient/client.v",
+      "symbols": [
+        "load_codestral_api_key"
+      ]
+    },
+    {
+      "rust": "codestral_api_url",
+      "rust_owner": "free",
+      "source_line": 58,
+      "file": "codestralclient/client.v",
+      "symbols": [
+        "codestral_api_url"
+      ]
+    },
+    {
+      "rust": "interpolate",
+      "rust_owner": "impl CurrentCompletion",
+      "source_line": 83,
+      "file": "codestralclient/client.v",
+      "symbols": [
+        "CurrentCompletion.interpolate"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl CodestralEditPredictionDelegate",
+      "source_line": 98,
+      "file": "codestralclient/client.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "fetch_completion",
+      "rust_owner": "impl CodestralEditPredictionDelegate",
+      "source_line": 106,
+      "file": "codestralclient/client.v",
+      "symbols": [
+        "fetch_completion"
+      ]
+    },
+    {
+      "rust": "name",
+      "rust_owner": "impl EditPredictionDelegate for CodestralEditPredictionDelegate",
+      "source_line": 193,
+      "file": "codestralclient/client.v",
+      "symbols": [
+        "name"
+      ]
+    },
+    {
+      "rust": "display_name",
+      "rust_owner": "impl EditPredictionDelegate for CodestralEditPredictionDelegate",
+      "source_line": 197,
+      "file": "codestralclient/client.v",
+      "symbols": [
+        "display_name"
+      ]
+    },
+    {
+      "rust": "show_predictions_in_menu",
+      "rust_owner": "impl EditPredictionDelegate for CodestralEditPredictionDelegate",
+      "source_line": 201,
+      "file": "codestralclient/client.v",
+      "symbols": [
+        "show_predictions_in_menu"
+      ]
+    },
+    {
+      "rust": "icons",
+      "rust_owner": "impl EditPredictionDelegate for CodestralEditPredictionDelegate",
+      "source_line": 205,
+      "file": "codestralclient/client.v",
+      "symbols": [
+        "CodestralEditPredictionDelegate.icons"
+      ]
+    },
+    {
+      "rust": "is_enabled",
+      "rust_owner": "impl EditPredictionDelegate for CodestralEditPredictionDelegate",
+      "source_line": 209,
+      "file": "codestralclient/client.v",
+      "symbols": [
+        "CodestralEditPredictionDelegate.is_enabled"
+      ]
+    },
+    {
+      "rust": "is_refreshing",
+      "rust_owner": "impl EditPredictionDelegate for CodestralEditPredictionDelegate",
+      "source_line": 213,
+      "file": "codestralclient/client.v",
+      "symbols": [
+        "CodestralEditPredictionDelegate.is_refreshing"
+      ]
+    },
+    {
+      "rust": "refresh",
+      "rust_owner": "impl EditPredictionDelegate for CodestralEditPredictionDelegate",
+      "source_line": 217,
+      "file": "codestralclient/client.v",
+      "symbols": [
+        "CodestralEditPredictionDelegate.refresh",
+        "run_refresh",
+        "execute_refresh",
+        "CodestralEditPredictionDelegate.complete"
+      ]
+    },
+    {
+      "rust": "accept",
+      "rust_owner": "impl EditPredictionDelegate for CodestralEditPredictionDelegate",
+      "source_line": 341,
+      "file": "codestralclient/client.v",
+      "symbols": [
+        "CodestralEditPredictionDelegate.accept"
+      ]
+    },
+    {
+      "rust": "discard",
+      "rust_owner": "impl EditPredictionDelegate for CodestralEditPredictionDelegate",
+      "source_line": 347,
+      "file": "codestralclient/client.v",
+      "symbols": [
+        "CodestralEditPredictionDelegate.discard"
+      ]
+    },
+    {
+      "rust": "suggest",
+      "rust_owner": "impl EditPredictionDelegate for CodestralEditPredictionDelegate",
+      "source_line": 353,
+      "file": "codestralclient/client.v",
+      "symbols": [
+        "CodestralEditPredictionDelegate.suggest"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 68,
+      "text": "/// Represents a completion that has been received and processed from Codestral.",
+      "file": "codestralclient/source_comments.v"
+    },
+    {
+      "source_line": 69,
+      "text": "/// This struct maintains the state needed to interpolate the completion as the user types.",
+      "file": "codestralclient/source_comments.v"
+    },
+    {
+      "source_line": 72,
+      "text": "/// The buffer snapshot at the time the completion was generated.",
+      "file": "codestralclient/source_comments.v"
+    },
+    {
+      "source_line": 73,
+      "text": "/// Used to detect changes and interpolate edits.",
+      "file": "codestralclient/source_comments.v"
+    },
+    {
+      "source_line": 75,
+      "text": "/// The edits that should be applied to transform the original text into the predicted text.",
+      "file": "codestralclient/source_comments.v"
+    },
+    {
+      "source_line": 76,
+      "text": "/// Each edit is a range in the buffer and the text to replace it with.",
+      "file": "codestralclient/source_comments.v"
+    },
+    {
+      "source_line": 78,
+      "text": "/// Preview of how the buffer will look after applying the edits.",
+      "file": "codestralclient/source_comments.v"
+    },
+    {
+      "source_line": 83,
+      "text": "/// Attempts to adjust the edits based on changes made to the buffer since the completion was generated.",
+      "file": "codestralclient/source_comments.v"
+    },
+    {
+      "source_line": 84,
+      "text": "/// Returns None if no predicted edits remain or the user's edits conflict with the predicted edits.",
+      "file": "codestralclient/source_comments.v"
+    },
+    {
+      "source_line": 106,
+      "text": "/// Uses Codestral's Fill-in-the-Middle API for code completion.",
+      "file": "codestralclient/source_comments.v"
+    },
+    {
+      "source_line": 183,
+      "text": "// Return just the completion text for insertion at cursor",
+      "file": "codestralclient/source_comments.v"
+    },
+    {
+      "source_line": 237,
+      "text": "// Check if current completion is still valid",
+      "file": "codestralclient/source_comments.v"
+    },
+    {
+      "source_line": 246,
+      "text": "// Get settings",
+      "file": "codestralclient/source_comments.v"
+    },
+    {
+      "source_line": 353,
+      "text": "/// Returns the completion suggestion, adjusted or invalidated based on user edits",
+      "file": "codestralclient/source_comments.v"
+    }
+  ]
+}

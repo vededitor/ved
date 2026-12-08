@@ -1,0 +1,9 @@
+module main
+import agentregistrystore as registry
+import sync.arc
+fn main() {
+ store := registry.new_store(arc.new(registry.Fs{}), arc.new(registry.HttpClient{}), 1, true)
+ owner := arc.new(store)
+ println(owner.strong_count())
+ println(store.agents().len) // expected: use of moved value
+}

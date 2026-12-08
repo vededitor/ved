@@ -1,0 +1,11 @@
+module main
+import xtaskworkspace
+fn cargo() !xtaskworkspace.Metadata {
+	return xtaskworkspace.Metadata{json_document: '{"packages":[]}'}
+}
+fn main() {
+	metadata := xtaskworkspace.load_workspace_with(xtaskworkspace.metadata_command(cargo)) or { panic(err) }
+	assert metadata.document().len == 15
+	assert metadata.document().len == 15
+	assert metadata.into_json() == '{"packages":[]}'
+}

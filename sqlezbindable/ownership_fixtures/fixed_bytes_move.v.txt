@@ -1,0 +1,8 @@
+module main
+import sqlezbindable
+fn main() {
+ bytes := sqlezbindable.fixed_bytes([u8(1), 2], 2) or { panic(err) }
+ holder := sqlezbindable.some(bytes)
+ assert !holder.is_none()
+ println(bytes.len()) // expected: use of moved value
+}

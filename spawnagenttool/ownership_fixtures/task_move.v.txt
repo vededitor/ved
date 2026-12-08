@@ -1,0 +1,10 @@
+module main
+import spawnagenttool
+import sync.arc
+fn main() {
+ tool := arc.new(spawnagenttool.new(arc.new(spawnagenttool.Environment{})))
+ task := spawnagenttool.run(tool,spawnagenttool.ToolInput{},spawnagenttool.EventStream{})
+ mut host := spawnagenttool.MissingHost{}
+ _ = spawnagenttool.execute(task,mut host)
+ _ = spawnagenttool.execute(task,mut host) // expected: use of moved value
+}

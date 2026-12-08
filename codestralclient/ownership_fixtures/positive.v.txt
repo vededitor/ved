@@ -1,0 +1,10 @@
+module main
+import codestralclient
+import sync.arc
+fn main() {
+ client := arc.new(codestralclient.HttpClient{})
+ delegate := codestralclient.new(client.clone())
+ assert !delegate.is_refreshing()
+ assert !delegate.is_refreshing()
+ assert client.strong_count() == 2
+}

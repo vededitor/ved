@@ -1,0 +1,122 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 de05a77",
+    "launcher_version": "V 0.5.3 de05a77",
+    "revision": "de05a774137c75386d2bac3ea7ada2a53b23bea6",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "ownership_entrypoint": "v",
+    "ownership_checker": "built_into_managed_compiler_by_update_v.sh",
+    "embedded_revision": "de05a77",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "-version and compiled @VCURRENTHASH identity probe",
+    "executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea",
+    "ownership_executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "VJOBS": "2",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch1.py": "8d3667550e3188da8dba3cb71b64e6e3acecbd46ebe46f2ab1e828ebbe29e512",
+    "scripts/audit_after800_batch1.py": "203be5b17518e7e99fba3e5a0e81f064ea2a49e271d9f85e2f12cec62b82ef1b",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/tserrorcountbench_translation.json": "3c184516588099d3bf9be3307d65a930e8534c8e899629a3f6a88e25fd9ae549"
+  },
+  "source_audit": {
+    "rank": 804,
+    "module": "tserrorcountbench",
+    "source_path": "crates/edit_prediction/benches/ts_error_count.rs",
+    "source_blob": "c6e77f609a9bb79fb9376b079184936597c188d9",
+    "production_functions": 20,
+    "production_comment_tokens": 0,
+    "passed": true
+  },
+  "module": {
+    "rank": 804,
+    "module": "tserrorcountbench",
+    "source_path": "crates/edit_prediction/benches/ts_error_count.rs",
+    "source_blob": "c6e77f609a9bb79fb9376b079184936597c188d9",
+    "production_functions": 20,
+    "production_comment_tokens": 0,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "tserrorcountbench/behavior_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "tserrorcountbench/ownership_fixtures/case_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/after800_batch1/tserrorcountbench/tserrorcountbench_case_move.v:8:10: error: use of moved value: `case`; move occurs because `case` has type `tserrorcountbench.ParsedCase`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "tserrorcountbench/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "tserrorcountbench/behavior_test.v": "c6d193994f9c5d2df0324f1af12a7dcdad061c2801ddc5d15cc8193bde2f614a",
+    "tserrorcountbench/generators.v": "8db1d52877bae459df40e59321572e8cd7a20872de3843b6ee1be1c8e8b42bb2",
+    "tserrorcountbench/ownership_checks/black_box.h": "6bd816bce58a8d3d467ed23a89547b2b5c4e694b21c8a59b4cf9f4990309a973",
+    "tserrorcountbench/ownership_checks/counters.h": "fc71f712e7ace3b925a8abc3fabb3ef1d153a15beefb032f896a4a52637e644a",
+    "tserrorcountbench/ownership_fixtures/case_move.v.txt": "6c14ad7e94985817848f91e37e2ff508789b4f5f2f65753b6a9c04f3daf96bd8",
+    "tserrorcountbench/ownership_fixtures/positive.v.txt": "9ab397d5e124ebe76edd6c93cef4cb3c929d914c310ee3a9d43a1bdd5946f633",
+    "tserrorcountbench/runtime.v": "9ca64b776de73a20c4c7a9c1a6a8d1a6962e8794dafc79d45e18e991aff885b8"
+  }
+}

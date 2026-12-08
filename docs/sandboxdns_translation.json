@@ -1,0 +1,304 @@
+{
+  "module": "sandboxdns",
+  "rank": 813,
+  "source_path": "crates/sandbox_linux/src/dns.rs",
+  "source_blob": "fc566a537de0ae1e95591a8ce2e7f7094a849167",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      346
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "is_fake",
+      "rust_owner": "free",
+      "source_line": 47,
+      "file": "sandboxdns/types.v",
+      "symbols": [
+        "is_fake"
+      ]
+    },
+    {
+      "rust": "address_for",
+      "rust_owner": "impl Names",
+      "source_line": 62,
+      "file": "sandboxdns/types.v",
+      "symbols": [
+        "Names.address_for"
+      ]
+    },
+    {
+      "rust": "name_for",
+      "rust_owner": "impl Names",
+      "source_line": 76,
+      "file": "sandboxdns/types.v",
+      "symbols": [
+        "Names.name_for"
+      ]
+    },
+    {
+      "rust": "serve_udp",
+      "rust_owner": "free",
+      "source_line": 81,
+      "file": "sandboxdns/server.v",
+      "symbols": [
+        "serve_udp",
+        "dispatch_udp",
+        "respond",
+        "Job.run"
+      ]
+    },
+    {
+      "rust": "serve_tcp",
+      "rust_owner": "free",
+      "source_line": 132,
+      "file": "sandboxdns/server.v",
+      "symbols": [
+        "serve_tcp"
+      ]
+    },
+    {
+      "rust": "serve_tcp_connection",
+      "rust_owner": "free",
+      "source_line": 158,
+      "file": "sandboxdns/server.v",
+      "symbols": [
+        "serve_tcp_connection",
+        "serve_tcp_borrowed"
+      ]
+    },
+    {
+      "rust": "answer",
+      "rust_owner": "free",
+      "source_line": 188,
+      "file": "sandboxdns/wire.v",
+      "symbols": [
+        "answer"
+      ]
+    },
+    {
+      "rust": "parse_question",
+      "rust_owner": "free",
+      "source_line": 230,
+      "file": "sandboxdns/wire.v",
+      "symbols": [
+        "parse_question"
+      ]
+    },
+    {
+      "rust": "response",
+      "rust_owner": "free",
+      "source_line": 260,
+      "file": "sandboxdns/wire.v",
+      "symbols": [
+        "response"
+      ]
+    },
+    {
+      "rust": "encode_name",
+      "rust_owner": "free",
+      "source_line": 290,
+      "file": "sandboxdns/wire.v",
+      "symbols": [
+        "encode_name"
+      ]
+    },
+    {
+      "rust": "resolve",
+      "rust_owner": "free",
+      "source_line": 300,
+      "file": "sandboxdns/resolution.v",
+      "symbols": [
+        "resolve"
+      ]
+    },
+    {
+      "rust": "exists_on_host",
+      "rust_owner": "free",
+      "source_line": 313,
+      "file": "sandboxdns/resolution.v",
+      "symbols": [
+        "exists_on_host"
+      ]
+    },
+    {
+      "rust": "reverse_lookup",
+      "rust_owner": "free",
+      "source_line": 333,
+      "file": "sandboxdns/resolution.v",
+      "symbols": [
+        "reverse_lookup"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! The sandbox's DNS server."
+    },
+    {
+      "source_line": 2,
+      "text": "//!"
+    },
+    {
+      "source_line": 3,
+      "text": "//! Every DNS query from the sandbox reaches the supervisor: port 53 of every"
+    },
+    {
+      "source_line": 4,
+      "text": "//! address in the sandbox's namespace is a socket it serves, whichever server"
+    },
+    {
+      "source_line": 5,
+      "text": "//! the command thinks it's asking. Names are answered with fake IPv4"
+    },
+    {
+      "source_line": 6,
+      "text": "//! addresses from `198.18.0.0/15` (one per name per sandbox), so a later"
+    },
+    {
+      "source_line": 7,
+      "text": "//! connection to one says which name it's for, and the policy is checked"
+    },
+    {
+      "source_line": 8,
+      "text": "//! against the name."
+    },
+    {
+      "source_line": 9,
+      "text": "//!"
+    },
+    {
+      "source_line": 10,
+      "text": "//! - A name no rule could allow doesn't exist (`NXDOMAIN`)."
+    },
+    {
+      "source_line": 11,
+      "text": "//! - A name only `Ask` rules cover gets an address without a host lookup:"
+    },
+    {
+      "source_line": 12,
+      "text": "//!   nothing about it leaves the machine before the user decides."
+    },
+    {
+      "source_line": 13,
+      "text": "//! - A name an `Allow` rule covers is looked up on the host first, so names"
+    },
+    {
+      "source_line": 14,
+      "text": "//!   that don't exist still fail to resolve."
+    },
+    {
+      "source_line": 15,
+      "text": "//!"
+    },
+    {
+      "source_line": 16,
+      "text": "//! Only `A` queries get answers: `AAAA` and other types get none, so clients"
+    },
+    {
+      "source_line": 17,
+      "text": "//! fall back to IPv4. `PTR` queries for fake addresses return their names."
+    },
+    {
+      "source_line": 33,
+      "text": "/// Short, so a fake address isn't used long after a policy change."
+    },
+    {
+      "source_line": 51,
+      "text": "/// A sandbox's fake addresses, which last as long as it does."
+    },
+    {
+      "source_line": 57,
+      "text": "/// Whether names exist on the host, as recently looked up."
+    },
+    {
+      "source_line": 100,
+      "text": "// The reply comes from the address that was asked."
+    },
+    {
+      "source_line": 112,
+      "text": "// Answering may wait for a host lookup, so answer concurrently (up"
+    },
+    {
+      "source_line": 113,
+      "text": "// to a limit)."
+    },
+    {
+      "source_line": 152,
+      "text": "// Shut down with the execution."
+    },
+    {
+      "source_line": 158,
+      "text": "/// Length-prefixed queries and answers, until the client stops."
+    },
+    {
+      "source_line": 175,
+      "text": "// Ending (or timing out, or a malformed length) closes the connection,"
+    },
+    {
+      "source_line": 176,
+      "text": "// which is all a DNS client needs to know."
+    },
+    {
+      "source_line": 184,
+      "text": "/// Where the question ends in the query."
+    },
+    {
+      "source_line": 188,
+      "text": "/// The response to one query, if it is one."
+    },
+    {
+      "source_line": 225,
+      "text": "// The name exists, but has no records of this type."
+    },
+    {
+      "source_line": 239,
+      "text": "// Longer \"labels\" are compression pointers, which questions don't use."
+    },
+    {
+      "source_line": 267,
+      "text": "// A response, with the query's opcode and \"recursion desired\", and"
+    },
+    {
+      "source_line": 268,
+      "text": "// recursion available."
+    },
+    {
+      "source_line": 279,
+      "text": "// The name: a pointer to the question's, right after the header."
+    },
+    {
+      "source_line": 300,
+      "text": "/// The fake address for `name`, if it should resolve."
+    },
+    {
+      "source_line": 333,
+      "text": "/// The name of a fake address, from its `in-addr.arpa` name."
+    }
+  ],
+  "ownership": {
+    "state": "Sandbox clones its sync.arc owner. All Names reads and writes use the same native mutex, and host lookups happen without holding that mutex.",
+    "tasks": "Owned Job captures the execution, descriptor, query and atomic in-flight counter. Named thread adapters consume a job, run it once, or drop it on failed submission.",
+    "native_resources": "Resource owns one native release callback; shared descriptors and runtime/supervisor state use Arc. Consuming TCP streams close on every return, including timeout and malformed input."
+  },
+  "external_boundaries": [
+    {
+      "dependency": "crate::supervisor and policy",
+      "implementation": "Host function table owns its context and requires name_verdict, normalize_domain, monotonic time, and host lookup adapters. Missing callbacks fail explicitly."
+    },
+    {
+      "dependency": "crate::net and native TCP/thread services",
+      "implementation": "Runtime function table owns its context. Datagram operations preserve source/destination addresses; duplicate/accept return owned descriptors; named spawn consumes Job; exact read/write methods enforce their native contracts."
+    }
+  ],
+  "validation": {
+    "behavior_groups": 11,
+    "ownership_positive_fixtures": 1,
+    "ownership_negative_fixtures": 3,
+    "native_network": "Socket and thread boundaries are deterministic test adapters; no actual sandbox network namespace is created."
+  }
+}

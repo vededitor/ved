@@ -1,0 +1,137 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 de05a77",
+    "launcher_version": "V 0.5.3 de05a77",
+    "revision": "de05a774137c75386d2bac3ea7ada2a53b23bea6",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "ownership_entrypoint": "v",
+    "ownership_checker": "built_into_managed_compiler_by_update_v.sh",
+    "embedded_revision": "de05a77",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "-version and compiled @VCURRENTHASH identity probe",
+    "executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea",
+    "ownership_executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "VJOBS": "2",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch1.py": "8d3667550e3188da8dba3cb71b64e6e3acecbd46ebe46f2ab1e828ebbe29e512",
+    "scripts/audit_after800_batch1.py": "203be5b17518e7e99fba3e5a0e81f064ea2a49e271d9f85e2f12cec62b82ef1b",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/sandboxdns_translation.json": "44aa6fdc0926188b1be5d2a0e911c6e1a58d1800420416794c6bbbca774b861a"
+  },
+  "source_audit": {
+    "rank": 813,
+    "module": "sandboxdns",
+    "source_path": "crates/sandbox_linux/src/dns.rs",
+    "source_blob": "fc566a537de0ae1e95591a8ce2e7f7094a849167",
+    "production_functions": 13,
+    "production_comment_tokens": 36,
+    "passed": true
+  },
+  "module": {
+    "rank": 813,
+    "module": "sandboxdns",
+    "source_path": "crates/sandbox_linux/src/dns.rs",
+    "source_blob": "fc566a537de0ae1e95591a8ce2e7f7094a849167",
+    "production_functions": 13,
+    "production_comment_tokens": 36,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "sandboxdns/behavior_test.v",
+        "behavior_groups": 11,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "sandboxdns/ownership_fixtures/resource_borrow_escape.v.txt",
+        "line": 6,
+        "diagnostic": "build/after800_batch1/sandboxdns/sandboxdns_resource_borrow_escape.v:6:9: error: cannot return a reference to local storage `socket`",
+        "passed": true
+      },
+      {
+        "fixture": "sandboxdns/ownership_fixtures/resource_move.v.txt",
+        "line": 9,
+        "diagnostic": "build/after800_batch1/sandboxdns/sandboxdns_resource_move.v:9:10: error: use of moved value: `socket`; move occurs because `socket` has type `sandboxdns.Resource`, which does not implement `Copy`; value moved into function `arc.new`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "sandboxdns/ownership_fixtures/sandbox_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/after800_batch1/sandboxdns/sandboxdns_sandbox_move.v:7:11: error: use of moved value: `sandbox`; move occurs because `sandbox` has type `sandboxdns.Sandbox`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "sandboxdns/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 11
+  },
+  "fingerprints": {
+    "sandboxdns/behavior_test.v": "0aeae617415a1d4d8c48a527ccd90fbe3a19cc4fbf330a845f9fae1bb646e0ff",
+    "sandboxdns/ownership_checks/runtime.h": "ad3dbd83ceaf949eccfb092e6936586f8a9d2e97bddcdb576e586fa5e49af3d0",
+    "sandboxdns/ownership_fixtures/positive.v.txt": "dc2e62afae942e68891cfde26b8ac2318dea9c30870aef22218420ed8784dbc4",
+    "sandboxdns/ownership_fixtures/resource_borrow_escape.v.txt": "f41c00ba12dded94168cdbe2152c13a4a929f760327d7d3cbbd0f267f571b330",
+    "sandboxdns/ownership_fixtures/resource_move.v.txt": "c16ebf8d5bcfc8c830922b20032f4f2f397287fb538bc65d8c7d8377d825d7d4",
+    "sandboxdns/ownership_fixtures/sandbox_move.v.txt": "47bdfa01b1efe3f4f9d281233b85349f72f36250ebf8f591b8794aae3e565181",
+    "sandboxdns/resolution.v": "12caf26ec3e5288a3b990978364f07c6c519ad732e119e165a1f403499964163",
+    "sandboxdns/server.v": "90095d97f2a821aeda4d6bdbf853434e4e51bb304563b354f3272b93b7f4ca85",
+    "sandboxdns/types.v": "695d8a3a35a7b16847c6d7997544c90a97817920196e588ec6ab61cbd1f2d8f3",
+    "sandboxdns/wire.v": "81b57240621759ae380a97c7fa3339fedca7e3b90a375449f4c0e18a26dfe605"
+  }
+}

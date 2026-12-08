@@ -1,0 +1,145 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 de05a77",
+    "launcher_version": "V 0.5.3 de05a77",
+    "revision": "de05a774137c75386d2bac3ea7ada2a53b23bea6",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "ownership_entrypoint": "v",
+    "ownership_checker": "built_into_managed_compiler_by_update_v.sh",
+    "embedded_revision": "de05a77",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "-version and compiled @VCURRENTHASH identity probe",
+    "executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea",
+    "ownership_executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "VJOBS": "2",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch1.py": "8d3667550e3188da8dba3cb71b64e6e3acecbd46ebe46f2ab1e828ebbe29e512",
+    "scripts/audit_after800_batch1.py": "203be5b17518e7e99fba3e5a0e81f064ea2a49e271d9f85e2f12cec62b82ef1b",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/sqlezthreadsafe_translation.json": "ac472d9033c4e6fcf92e6b5be8d2d2d55ba1d595265fc43bbd574a87c26469ca"
+  },
+  "source_audit": {
+    "rank": 819,
+    "module": "sqlezthreadsafe",
+    "source_path": "crates/sqlez/src/thread_safe_connection.rs",
+    "source_blob": "1de70a06636b8944ff6d6e574253405414349234",
+    "production_functions": 15,
+    "production_comment_tokens": 29,
+    "passed": true
+  },
+  "module": {
+    "rank": 819,
+    "module": "sqlezthreadsafe",
+    "source_path": "crates/sqlez/src/thread_safe_connection.rs",
+    "source_blob": "1de70a06636b8944ff6d6e574253405414349234",
+    "production_functions": 15,
+    "production_comment_tokens": 29,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "sqlezthreadsafe/behavior_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "sqlezthreadsafe/ownership_fixtures/builder_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/after800_batch1/sqlezthreadsafe/sqlezthreadsafe_builder_move.v:6:6: error: use of moved value: `builder`; move occurs because `builder` has type `sqlezthreadsafe.ThreadSafeConnectionBuilder`, which does not implement `Copy`; value moved into function `sqlezthreadsafe.ThreadSafeConnectionBuilder.with_connection_initialize_query`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "sqlezthreadsafe/ownership_fixtures/callback_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/after800_batch1/sqlezthreadsafe/sqlezthreadsafe_callback_move.v:8:23: error: use of moved value: `callback`; move occurs because `callback` has type `Callback`, which does not implement `Copy`; value moved into function `sqlezthreadsafe.ThreadSafeConnection.write`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "sqlezthreadsafe/ownership_fixtures/future_move.v.txt",
+        "line": 5,
+        "diagnostic": "build/after800_batch1/sqlezthreadsafe/sqlezthreadsafe_future_move.v:5:6: error: use of moved value: `future`; move occurs because `future` has type `sqlezthreadsafe.WriteFuture`, which does not implement `Copy`; value moved into function `sqlezthreadsafe.WriteFuture.wait`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "sqlezthreadsafe/ownership_fixtures/resource_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/after800_batch1/sqlezthreadsafe/sqlezthreadsafe_resource_move.v:7:29: error: use of moved value: `resource`; move occurs because `resource` has type `sqlezthreadsafe.Resource`, which does not implement `Copy`; value moved into function `sqlezthreadsafe.handle`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "sqlezthreadsafe/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "sqlezthreadsafe/behavior_test.v": "23e49a45ff8e77a2e8d31f244e5848b5121a2558c590e5f33f7ff29fb936b40d",
+    "sqlezthreadsafe/connection.v": "47a9d38ab394bd2c0b9f1f789acae6dad1be385ae666d9b8deeadd2d3d0f591b",
+    "sqlezthreadsafe/missing.v": "8d18301cf833940876b800f4fbeeddb4243460ffa07a2eed783fd656eb1715b6",
+    "sqlezthreadsafe/ownership_checks/counters.h": "29d114f276f232d9a96f110a8cd80900aab5d849eb3be6f980021e748666d9f2",
+    "sqlezthreadsafe/ownership_fixtures/builder_move.v.txt": "2f745aad3d046d0786898a547b58e48ae9d1ac1661efa84a5ab7f9e48b39ea0d",
+    "sqlezthreadsafe/ownership_fixtures/callback_move.v.txt": "5b41264e19c404a24b2d9b0e61c6c029330ea9429e019173880b73238640f0ca",
+    "sqlezthreadsafe/ownership_fixtures/future_move.v.txt": "d85ec1f36046f5637c8e22f806b6c0029a3a9ac91f61f263d8209fa91c1679cd",
+    "sqlezthreadsafe/ownership_fixtures/positive.v.txt": "231b0210baa1a845f8195f8e11be545e6f92995c0b51a5c35e65965d6250fc2b",
+    "sqlezthreadsafe/ownership_fixtures/resource_move.v.txt": "d702505f1bdc3958803d2aa4db3bbec3d740ef60df94b2f1ad3a35be5ded8fa8",
+    "sqlezthreadsafe/queue.v": "d59b97ee6622b74e1eabc171c802b7315be8b7ad5b32441b83cd9c415d5657d4",
+    "sqlezthreadsafe/source_comments.v": "d4532bb8942e96ed681925796eef660d7f9cf84279a3f5b4f1515803efbb0757",
+    "sqlezthreadsafe/types.v": "45fd047d84daa4a75ebbf390e0c9abfeb2c08892dc3640eff90a86fc214b99eb"
+  }
+}

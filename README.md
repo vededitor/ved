@@ -32,6 +32,36 @@ These concrete application attachments reuse the existing translated Rust logic
 and comments. They do not increase the complete Rust-file coverage counts below
 or claim that every Zed/GPUI service has been attached to the desktop target.
 
+## Twenty ownership ports after rank 600
+
+This batch completes **20 production sources that were untranslated at their
+recorded selection baselines**: ranks
+**617, 624 and 671**, plus **17 sources beyond rank 800** under the authorized
+ranking extension. The first 600 entries and all pre-existing production V files
+are unchanged. Existing partial ports at ranks 812, 815 and 818 were excluded.
+The original top800.txt is an exact byte prefix of [top1000.txt](top1000.txt).
+
+The concurrent batch at [4aafd33](https://github.com/vlang/zed.v/commit/4aafd33702ff22283fa926bed3e01adb58e74db1) independently
+added the same pinned rank 624 source as [sandboxsettingspage](sandboxsettingspage/).
+Both [sandboxsettings](sandboxsettings/) and [sandboxsettingspage](sandboxsettingspage/)
+are retained as separate modules. This batch completes **20 source translations**,
+contributing **19 additional unique Rust sources** relative to that concurrent batch.
+
+The ports map **357 production functions**, retain **409 original
+production comment tokens**, and cover **7,798 production-section Rust lines**.
+Unmodified **V 0.5.3 de05a77** passed all production builds with ownership enabled,
+**158 behavior groups**, **41 expected ownership rejections**, and
+**20 public positive controls**. Behavior suites, positive controls, and
+the combined twenty-module executable pass normal and ASAN/UBSAN runs.
+Leak detection is disabled; targeted lifetime counters check native releases.
+
+Owned jobs, Arc/Weak handles, explicit lifetimes and retaining diagnostic guards
+preserve resource lifetimes. Missing native services have typed adapters.
+See the [source-by-source report](docs/after600_batch2_all_validation.md),
+[combined receipt](docs/after600_batch2_all_validation.json), and
+[combined example](examples/after600_batch2_all/main.v).
+These links report validation; publication status is recorded separately.
+
 ## Twenty ownership ports after rank 700
 
 This parallel batch completes **20 previously untranslated sources**, selected

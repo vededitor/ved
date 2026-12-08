@@ -1,0 +1,8 @@
+module main
+import sandboxdns
+fn release(_ int) {}
+fn leak() &sandboxdns.Resource {
+ socket := sandboxdns.resource(1,release)
+ return socket.borrow() // expected: cannot return a reference to local storage
+}
+fn main() { println(leak().id) }

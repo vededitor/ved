@@ -1,0 +1,8 @@
+module main
+import gpuitextexample as typography
+fn main() {
+	app := typography.new_app()
+	specimen := typography.new_specimen(1)
+	_ = specimen.scale(2).render(16, &app)
+	_ = specimen.render(16, &app) // expected: use of moved value
+}

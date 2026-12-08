@@ -1,0 +1,7 @@
+module main
+import xtaskworkspace
+fn main() {
+	metadata := xtaskworkspace.Metadata{json_document: '{"packages":[]}'}
+	assert metadata.into_json().len > 0
+	_ = metadata.into_json() // expected: use of moved value
+}

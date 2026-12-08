@@ -1,0 +1,9 @@
+module main
+import tserrorcountbench
+import sync.arc
+fn consume(case tserrorcountbench.ParsedCase) { assert case.bytes == 10 }
+fn main() {
+	case := tserrorcountbench.ParsedCase{label: 'case', bytes: 10, snapshot: tserrorcountbench.BufferSnapshot{native: arc.new(tserrorcountbench.Native{})}}
+	consume(case)
+	consume(case) // expected: use of moved value
+}

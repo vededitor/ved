@@ -1,0 +1,9 @@
+module main
+import debugattachmodal as attach
+import sync.arc
+fn main() {
+	mut delegate := attach.new_delegate(attach.WeakWorkspace{}, attach.attach_to_process(attach.DebugConfig{}), arc.new([]attach.Candidate{}))
+	query := 'owned query'.clone()
+	_ = delegate.update_matches(query, attach.WeakPicker{})
+	println(query) // expected: use of moved value
+}

@@ -1,0 +1,168 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 de05a77",
+    "launcher_version": "V 0.5.3 de05a77",
+    "revision": "de05a774137c75386d2bac3ea7ada2a53b23bea6",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "ownership_entrypoint": "v",
+    "ownership_checker": "built_into_managed_compiler_by_update_v.sh",
+    "embedded_revision": "de05a77",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "-version and compiled @VCURRENTHASH identity probe",
+    "executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea",
+    "ownership_executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "VJOBS": "2",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch1.py": "8d3667550e3188da8dba3cb71b64e6e3acecbd46ebe46f2ab1e828ebbe29e512",
+    "scripts/audit_after800_batch1.py": "203be5b17518e7e99fba3e5a0e81f064ea2a49e271d9f85e2f12cec62b82ef1b",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/agentlegacythread_translation.json": "0e83941e21ba640f5b58c9802217ff77463cec3fc12a9650c84522bcfd845b42"
+  },
+  "source_audit": {
+    "rank": 820,
+    "module": "agentlegacythread",
+    "source_path": "crates/agent/src/legacy_thread.rs",
+    "source_blob": "e1c933fa650a2c402fabf2c652c43d3a52957079",
+    "production_functions": 4,
+    "production_comment_tokens": 2,
+    "passed": true
+  },
+  "module": {
+    "rank": 820,
+    "module": "agentlegacythread",
+    "source_path": "crates/agent/src/legacy_thread.rs",
+    "source_blob": "e1c933fa650a2c402fabf2c652c43d3a52957079",
+    "production_functions": 4,
+    "production_comment_tokens": 2,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "agentlegacythread/behavior_test.v",
+        "behavior_groups": 9,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "agentlegacythread/ownership_fixtures/message_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/after800_batch1/agentlegacythread/agentlegacythread_message_move.v:6:6: error: use of moved value: `message`; move occurs because `message` has type `agentlegacythread.LegacySerializedMessage`, which does not implement `Copy`; value moved into function `agentlegacythread.LegacySerializedMessage.upgrade`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "agentlegacythread/ownership_fixtures/thread_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/after800_batch1/agentlegacythread/agentlegacythread_thread_move.v:7:6: error: use of moved value: `saved`; move occurs because `saved` has type `agentlegacythread.SerializedThreadV0_1_0`, which does not implement `Copy`; value moved into function `agentlegacythread.SerializedThreadV0_1_0.upgrade`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "languagemodelcore": {
+        "languagemodelcore/behavior_test.v": "2ce104599b5b05cfbafa757a8095a15653e7a683e357c042d440124e850df2a6",
+        "languagemodelcore/errors.v": "b91598ce369ccb7f1b89bd2f182316ca89650757b982ab6a691ac26979041ee6",
+        "languagemodelcore/ownership_fixtures/borrow_escape.v.txt": "3322a91da3f385b04dca4092dbbb7c831442ce915c82431a3a17833923efea4d",
+        "languagemodelcore/ownership_fixtures/input_move.v.txt": "58fbcdc69acd129f13df1404ddd30a8f7b6f213c6cb482e41877fb0ee7b8b5b6",
+        "languagemodelcore/ownership_fixtures/input_positive.v.txt": "ac675a1679f5326e8331b1640d0ab29eb29d24e9131af9cf042e0444c66bcaf4",
+        "languagemodelcore/source_comments.v": "05568093b9815a4f5eacecc6e08b2320690e271def72238fbbb194cbcb081612",
+        "languagemodelcore/tool_input.v": "803b7399cd8cea9a284526ebce91019c0cd2ea1dd38cc7cd0f92f2c608c830d9",
+        "languagemodelcore/types.v": "72e7df38cee25f9e94d07e71f80445dc42f923e34ce527275b899b513b5907a7"
+      },
+      "openaiclient": {
+        "openaiclient/adapters.v": "633cf71319da45445e0462c5b9d69d79e9c50223b40448dca52fff5a62446cd4",
+        "openaiclient/behavior_test.v": "9e8eb9e08d52058d4cddcdef827a71a8215a884a57fcb53d32efcc3cd938037e",
+        "openaiclient/decode.v": "c07433ed79183b3327d656398bfffea0a9c8baf1edcf8436c9510853cee69fc7",
+        "openaiclient/json_spans.v": "e0b4cf06c0cc0daaa3ba8c31e32acab61eb023ea9b24bbde7af819601e602c99",
+        "openaiclient/models.v": "c6071d43e0630e79e676ab0f3c4d598c7b7147ff2f06fccf78e24ece0cfe30a0",
+        "openaiclient/ownership_fixtures/positive.v.txt": "7cf66b8324ab7d2c379808bd7a69cbae8c9a6544ebe92525b349a24cdd4ebd63",
+        "openaiclient/ownership_fixtures/request_move.v.txt": "da6b5161ee0433973ee210d1776dd23927098baccf65eb15d93afc4302c8f542",
+        "openaiclient/ownership_fixtures/shared_json_escape.v.txt": "46d7203d2cc63e8c6cf606e826a2d424f0a918cccf6cd1b9ad96c3dbc2d24f79",
+        "openaiclient/ownership_fixtures/stream_move.v.txt": "ad05061a904679aad1e9fcfa6ef819d5b94ad030d65afe33952e56cafd86f588",
+        "openaiclient/source_comments.v": "fb1e4f505d7086e28c58d3170c9870106e477b761a16ef9db10727d0a4448137",
+        "openaiclient/transport.v": "8ab500339f2e12170d635f84f28f626ef1cb3ac68c7a37fd5f86ad51dfaecbf2",
+        "openaiclient/types.v": "603680f2560736a46f3525ae5ed10fa1793d4a63dabc6600740ec682101853be",
+        "openaiclient/wire.v": "e3a0f5ff4b2f1e371e2be5490f29ac4d5ae696ec52f50fe0668a49bfa16021e7"
+      },
+      "settingsjson": {
+        "settingsjson/arrays.v": "18ae571303c3d7da5c017ca609340e99ed9d0fe88bd782b5209c7727b0d07f7d",
+        "settingsjson/behavior_test.v": "4dbc2f7890651b218d4c0be8a5d0e19bb1a8c6143a8e79f7bda6768749154bde",
+        "settingsjson/edit.v": "d45654de7f195f8ee2f188c3a260c7a5f198d778b62d668e17d5f6a9fd161e3b",
+        "settingsjson/format.v": "5f357f44dfdaa188a20ecb45a4fae5ac908aeec8997687b9c17b0cf7ecc1f8be",
+        "settingsjson/json.v": "471b468d918dd8bd9e4038c1ba4e7e6f64f6cd4233d52292223a0c3a4a97471a",
+        "settingsjson/ownership_fixtures/positive.v.txt": "550e7b611ea5b8e7018c8ead274d969398cfc68a597a4fa16a6bf3f36be66610",
+        "settingsjson/ownership_fixtures/text_escape.v.txt": "d273d27541904d70081bec9105c420428881d56d0ba2afb273258f49d40b40ee",
+        "settingsjson/ownership_fixtures/value_move.v.txt": "1aba454b2927506bb08cf5ee6c9489ed3e7f4a93f99118aecdf20653feb6732e",
+        "settingsjson/source_comments.v": "a712595a8773c9e80eb6225db019cad951955eb28f13f7e592a86e5b75f1fa8d",
+        "settingsjson/types.v": "17cbac47e4e8bf80f41bdba0b16c8d889a04ec3f8b2a88f03dd19e0b47d136e8"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "agentlegacythread/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 9
+  },
+  "fingerprints": {
+    "agentlegacythread/behavior_test.v": "4cbdb55db5ee2ae66a065be571582f1de6528f8888fb28a4b9935aa3ae35f9f4",
+    "agentlegacythread/encode.v": "57e124c902a6bab7374b721da10be6752b8b474033abb1c06121868b31cdf1c8",
+    "agentlegacythread/equality.v": "7844f898f6f65114f85406cf451e0d0af61496aeb57b44e40004103ea6edd3fc",
+    "agentlegacythread/ownership_fixtures/message_move.v.txt": "a06dae23dec18e41690abae998a47133aa4f8796aaffdb3c9f8fc8c80a649fc5",
+    "agentlegacythread/ownership_fixtures/positive.v.txt": "c9bce375c8a19125c8a8dc788f85be2607241ae2c4d7e4995091be9aebfb5698",
+    "agentlegacythread/ownership_fixtures/thread_move.v.txt": "8dc587349778a42319822ca66248bc4fd2b4397f01cfb10e2585f700c31aa747",
+    "agentlegacythread/serialization.v": "ed46f585aeefb9a8a0e1f80c62c7c90fa4f6843311e6a494e7859ed9e23e532e",
+    "agentlegacythread/types.v": "270270a42d4bcd2374ee6d3a52a0d7f2d40eaea3c7ed8f523935ed90ece79699",
+    "agentlegacythread/upgrade.v": "40c5f0a7f89329364739ba200340d95c7208a2916c976a98487fcb728e881d81"
+  }
+}

@@ -1,0 +1,11 @@
+module main
+
+import agentregistrystore as registry
+import sync.arc
+
+fn main() {
+	mut store := registry.new_store(arc.new(registry.Fs{}), arc.new(registry.HttpClient{}), 1, true)
+	agents := [registry.RegistryAgent(registry.RegistryNpxAgent{metadata_value: registry.RegistryAgentMetadata{id: 'one'.to_owned()}, package: 'one'})]
+	store.set_agents(agents)
+	println(agents.len) // expected: use of moved value
+}

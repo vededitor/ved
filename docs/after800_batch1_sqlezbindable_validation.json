@@ -1,0 +1,139 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 de05a77",
+    "launcher_version": "V 0.5.3 de05a77",
+    "revision": "de05a774137c75386d2bac3ea7ada2a53b23bea6",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "ownership_entrypoint": "v",
+    "ownership_checker": "built_into_managed_compiler_by_update_v.sh",
+    "embedded_revision": "de05a77",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "-version and compiled @VCURRENTHASH identity probe",
+    "executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea",
+    "ownership_executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "VJOBS": "2",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch1.py": "8d3667550e3188da8dba3cb71b64e6e3acecbd46ebe46f2ab1e828ebbe29e512",
+    "scripts/audit_after800_batch1.py": "203be5b17518e7e99fba3e5a0e81f064ea2a49e271d9f85e2f12cec62b82ef1b",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/sqlezbindable_translation.json": "558dcd9a47b48134d1c49f8d2b12de9af4e06d1b2f1e2e5c3ae457225020d19d"
+  },
+  "source_audit": {
+    "rank": 809,
+    "module": "sqlezbindable",
+    "source_path": "crates/sqlez/src/bindable.rs",
+    "source_blob": "5d067101bfad112de46aa9507da13103cb7335af",
+    "production_functions": 50,
+    "production_comment_tokens": 3,
+    "passed": true
+  },
+  "module": {
+    "rank": 809,
+    "module": "sqlezbindable",
+    "source_path": "crates/sqlez/src/bindable.rs",
+    "source_blob": "5d067101bfad112de46aa9507da13103cb7335af",
+    "production_functions": 50,
+    "production_comment_tokens": 3,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "sqlezbindable/behavior_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "sqlezbindable/ownership_fixtures/fixed_bytes_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/after800_batch1/sqlezbindable/sqlezbindable_fixed_bytes_move.v:7:10: error: use of moved value: `bytes`; move occurs because `bytes` has type `sqlezbindable.FixedBytes`, which does not implement `Copy`; value moved into function `sqlezbindable.some`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "sqlezbindable/ownership_fixtures/result_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/after800_batch1/sqlezbindable/sqlezbindable_result_move.v:7:10: error: use of moved value: `result`; move occurs because `result` has type `sqlezbindable.ReadResult[[]u8]`, which does not implement `Copy`; value moved into function `sqlezbindable.into_value`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "sqlezstatement": {
+        "sqlezstatement/ownership_fixtures/moved_column_blob.v.txt": "a7eb20d75f7fa028f9de9ecad814d179e691e9e16a3aaace8422c16142426836",
+        "sqlezstatement/ownership_fixtures/moved_column_text.v.txt": "7eb056d49e944f423e31d1c612781a7d2e1d388ef1409fe099742ad782991503",
+        "sqlezstatement/ownership_fixtures/moved_statement.v.txt": "0b01c5e2a299ca8cd7a8e40297c5b64c3a11852b46101dafbbd87e3832121d90",
+        "sqlezstatement/ownership_fixtures/positive_borrow.v.txt": "ec1aae242903d38fd2775e10a6d4ee659a15770c58344ff3e7c8917bbf3bc574",
+        "sqlezstatement/ownership_fixtures/positive_column_escape.v.txt": "a7c163010e3f1b78206c64a48edc82499c068038474ffaca99534a3960930ac5",
+        "sqlezstatement/source_comments.v": "917a87c5266a2d0f0234ef358472e91a428233623b9e2bf3566899284a16045e",
+        "sqlezstatement/sqlite_abi.h": "b2ea7cd56026bc2bf76848d5be65021ffed1f52a492671470eba74f73ce64598",
+        "sqlezstatement/statement.v": "6589533fc0d5fd9067e5e32032ec24c8ea854835b37af85d8aece26b3ae70376",
+        "sqlezstatement/statement_test.v": "89373d2f33a29db1aa0295ee879da023111c4cd1f6ee509535daf655dd2ba464"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "sqlezbindable/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "sqlezbindable/behavior_test.v": "4d4a96c1a6c942f9475c05490afbcc32619fd6e6c297ffe85859c80c4bbfc883",
+    "sqlezbindable/bindable.v": "a8a35a0d0ea04b3ead8b151a6a7b9e92f0a36f20f5f213e5877d9faa297b5e6c",
+    "sqlezbindable/ownership_fixtures/fixed_bytes_move.v.txt": "869745cfc847683a0f7c9dd3daa912ffb11fbb7cbb431b798ecaf7366cbbd3e0",
+    "sqlezbindable/ownership_fixtures/positive.v.txt": "1c93ad5d15907f8aa32f3db090780194ecf2fe01adb7010e6e9147dc3977915f",
+    "sqlezbindable/ownership_fixtures/result_move.v.txt": "6502a526d1730839005726b22213c2026c001a505d0145b10d84bd5ed760dc9b",
+    "sqlezbindable/tuples.v": "d1dfd9dddc98e443f26748c9af9855a6b78cb303ffd0b25efd0dfb066701c5f9"
+  }
+}

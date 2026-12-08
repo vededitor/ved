@@ -1,0 +1,130 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 de05a77",
+    "launcher_version": "V 0.5.3 de05a77",
+    "revision": "de05a774137c75386d2bac3ea7ada2a53b23bea6",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "ownership_entrypoint": "v",
+    "ownership_checker": "built_into_managed_compiler_by_update_v.sh",
+    "embedded_revision": "de05a77",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "-version and compiled @VCURRENTHASH identity probe",
+    "executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea",
+    "ownership_executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "VJOBS": "2",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch1.py": "8d3667550e3188da8dba3cb71b64e6e3acecbd46ebe46f2ab1e828ebbe29e512",
+    "scripts/audit_after800_batch1.py": "203be5b17518e7e99fba3e5a0e81f064ea2a49e271d9f85e2f12cec62b82ef1b",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/rustanalyzerext_translation.json": "660e39f54cae7d1ea2ee4b7f7fbd457250f48b2c1edfa32fccbdb029078bdd8f"
+  },
+  "source_audit": {
+    "rank": 811,
+    "module": "rustanalyzerext",
+    "source_path": "crates/editor/src/rust_analyzer_ext.rs",
+    "source_blob": "ec714a96f2654f9f28656a06c3de05c538cea4bf",
+    "production_functions": 8,
+    "production_comment_tokens": 1,
+    "passed": true
+  },
+  "module": {
+    "rank": 811,
+    "module": "rustanalyzerext",
+    "source_path": "crates/editor/src/rust_analyzer_ext.rs",
+    "source_blob": "ec714a96f2654f9f28656a06c3de05c538cea4bf",
+    "production_functions": 8,
+    "production_comment_tokens": 1,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "rustanalyzerext/behavior_test.v",
+        "behavior_groups": 11,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "rustanalyzerext/ownership_fixtures/borrow_escape.v.txt",
+        "line": 6,
+        "diagnostic": "build/after800_batch1/rustanalyzerext/rustanalyzerext_borrow_escape.v:6:9: error: cannot return a reference to local storage `owner`",
+        "passed": true
+      },
+      {
+        "fixture": "rustanalyzerext/ownership_fixtures/job_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/after800_batch1/rustanalyzerext/rustanalyzerext_job_move.v:8:31: error: use of moved value: `job`; move occurs because `job` has type `rustanalyzerext.Job`, which does not implement `Copy`; value moved into function `rustanalyzerext.run_detached`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "rustanalyzerext/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 11
+  },
+  "fingerprints": {
+    "rustanalyzerext/actions.v": "4931857302e9593a3d79e1c66976b4a13fd00cb930ce71544964c551df1a2b79",
+    "rustanalyzerext/behavior_test.v": "f8a007e98a65585983826c929c0bcb1ba331e06d855c616696f8c333a40d33b4",
+    "rustanalyzerext/jobs.v": "9fcc7dd369b59312f6ce59c7d0c5d0903c7f8145380c7058b2f5ed33be22f783",
+    "rustanalyzerext/missing.v": "3a48b3255458c553a56a39eb4b1a4b8d22c80fef0a3887c7e9ab34c255a227ef",
+    "rustanalyzerext/ownership_checks/counters.h": "631ef9a2683929a64dc6e591c2f926f33e0b4d15d248971b4cea0bd881fc55a8",
+    "rustanalyzerext/ownership_fixtures/borrow_escape.v.txt": "35d2c5a4890f4ec0bd85acdb0b8fd0b65243415c804e5e106f15cab1f12a4dc6",
+    "rustanalyzerext/ownership_fixtures/job_move.v.txt": "44e81c2993d2bf1afda8d85acc8daf3ba383285ce477c651866c81e14ae867f7",
+    "rustanalyzerext/ownership_fixtures/positive.v.txt": "d903196ec9b976254514818deeccf8740d3bb8b6cf07bf71f0d9ad74502e2aaf",
+    "rustanalyzerext/types.v": "6964707f98ce36920c66c0e07fb511b5f2b397340644a57a1cdf877808cc2bc5"
+  }
+}

@@ -1,0 +1,9 @@
+module main
+import debugattachmodal as attach
+import sync.arc
+fn main() {
+	intent := attach.attach_to_process(attach.DebugConfig{adapter: 'dap'.clone()})
+	first := attach.new_delegate(attach.WeakWorkspace{}, intent, arc.new([]attach.Candidate{}))
+	_ = first.placeholder_text()
+	_ = attach.new_delegate(attach.WeakWorkspace{}, intent, arc.new([]attach.Candidate{})) // expected: use of moved value
+}

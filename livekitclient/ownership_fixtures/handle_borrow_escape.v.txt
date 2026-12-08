@@ -1,0 +1,8 @@
+module main
+import livekitclient
+fn release(_ u64) {}
+fn leak() &livekitclient.Resource {
+	value := livekitclient.handle(livekitclient.resource(1, release), livekitclient.Sdk{})
+	return value.borrow_native() // expected: cannot return a reference to local storage
+}
+fn main() { println(leak().id) }

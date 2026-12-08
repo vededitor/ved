@@ -1,0 +1,277 @@
+{
+  "module": "spawnagenttool",
+  "rank": 810,
+  "source_path": "crates/agent/src/tools/spawn_agent_tool.rs",
+  "source_blob": "d4f7cf682a115e327dc4681d7d296351b39d16ad",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      305
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "deserialize_session_id",
+      "rust_owner": "free",
+      "source_line": 62,
+      "file": "spawnagenttool/tool.v",
+      "symbols": [
+        "deserialize_session_id"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<SpawnAgentToolOutput> for LanguageModelToolResultContent",
+      "source_line": 101,
+      "file": "spawnagenttool/tool.v",
+      "symbols": [
+        "result_content"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl SpawnAgentTool",
+      "source_line": 131,
+      "file": "spawnagenttool/tool.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "kind",
+      "rust_owner": "impl AgentTool for SpawnAgentTool",
+      "source_line": 142,
+      "file": "spawnagenttool/tool.v",
+      "symbols": [
+        "kind"
+      ]
+    },
+    {
+      "rust": "initial_title",
+      "rust_owner": "impl AgentTool for SpawnAgentTool",
+      "source_line": 146,
+      "file": "spawnagenttool/tool.v",
+      "symbols": [
+        "SpawnAgentTool.initial_title"
+      ]
+    },
+    {
+      "rust": "run",
+      "rust_owner": "impl AgentTool for SpawnAgentTool",
+      "source_line": 161,
+      "file": "spawnagenttool/tool.v",
+      "symbols": [
+        "run",
+        "execute"
+      ]
+    },
+    {
+      "rust": "replay",
+      "rust_owner": "impl AgentTool for SpawnAgentTool",
+      "source_line": 268,
+      "file": "spawnagenttool/tool.v",
+      "symbols": [
+        "SpawnAgentTool.replay"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 15,
+      "text": "/// Spawn a sub-agent for a well-scoped task.",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 16,
+      "text": "///",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 17,
+      "text": "/// ### Designing delegated subtasks",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 18,
+      "text": "/// - An agent does not see your conversation history. Include all relevant context (file paths, requirements, constraints) in the message.",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 19,
+      "text": "/// - Subtasks must be concrete, well-defined, and self-contained.",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 20,
+      "text": "/// - Delegated subtasks must materially advance the main task.",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 21,
+      "text": "/// - Do not duplicate work between your work and delegated subtasks.",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 22,
+      "text": "/// - Do not use this tool for tasks you could accomplish directly with one or two tool calls. For example, don't ask the agent to read a single file and return the contents, you can do this yourself.",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 23,
+      "text": "/// - When you delegate work, focus on coordinating and synthesizing results instead of duplicating the same work yourself.",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 24,
+      "text": "/// - Avoid issuing multiple delegate calls for the same unresolved subproblem unless the new delegated task is genuinely different and necessary.",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 25,
+      "text": "/// - Narrow the delegated ask to the concrete output you need next.",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 26,
+      "text": "/// - For code-edit subtasks, decompose work so each delegated task has a disjoint write set.",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 27,
+      "text": "/// - When sending a follow-up using an existing agent session_id, the agent already has the context from the previous turn. Send only a short, direct message. Do NOT repeat the original task or context.",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 28,
+      "text": "///",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 29,
+      "text": "/// ### Parallel delegation patterns",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 30,
+      "text": "/// - Run multiple independent information-seeking subtasks in parallel when you have distinct questions that can be answered independently.",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 31,
+      "text": "/// - Split implementation into disjoint codebase slices and spawn multiple agents for them in parallel when the write scopes do not overlap.",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 32,
+      "text": "/// - When a plan has multiple independent steps, prefer delegating those steps in parallel rather than serializing them unnecessarily.",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 33,
+      "text": "/// - Reuse the returned session_id when you want to follow up on the same delegated subproblem instead of creating a duplicate session.",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 34,
+      "text": "///",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 35,
+      "text": "/// ### Model selection",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 36,
+      "text": "/// - When the user requests a particular model or asks you to choose based on cost or capability, call `list_agents_and_models` first, then pass the exact `models[].id` from the native Zed agent entry (`is_native: true`) in `model`.",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 37,
+      "text": "/// - Omit `model` to use the user's configured subagent model, or the parent model when no subagent model is configured.",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 38,
+      "text": "/// - Do not silently choose a different model when an explicit model is unavailable unless the user allowed fallback.",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 39,
+      "text": "/// - A resumed session keeps its existing model, so `model` cannot be combined with `session_id`.",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 40,
+      "text": "///",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 41,
+      "text": "/// ### Output",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 42,
+      "text": "/// - You will receive only the agent's final message as output.",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 43,
+      "text": "/// - Successful calls return a session_id that you can use for follow-up messages.",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 44,
+      "text": "/// - Error results may also include a session_id if a session was already created.",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 48,
+      "text": "/// Short label displayed in the UI while the agent runs (e.g., \"Researching alternatives\")",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 50,
+      "text": "/// The prompt for the agent. For new sessions, include full context needed for the task. For follow-ups (with session_id), you can rely on the agent already having the previous message.",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 52,
+      "text": "/// Session ID of an existing agent session to continue instead of creating a new one. Omit to create a new agent.",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 55,
+      "text": "/// Optional model override. Pass the exact `models[].id` returned for the",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 56,
+      "text": "/// native Zed agent (`is_native: true`) by `list_agents_and_models`.",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 57,
+      "text": "/// Omit to preserve default behavior.",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 106,
+      "text": "// Don't show this to the model",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 115,
+      "text": "// Don't show this to the model",
+      "file": "spawnagenttool/source_comments.v"
+    },
+    {
+      "source_line": 125,
+      "text": "/// Tool that spawns an agent thread to work on a task.",
+      "file": "spawnagenttool/source_comments.v"
+    }
+  ]
+}

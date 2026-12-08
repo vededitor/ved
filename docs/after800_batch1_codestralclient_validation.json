@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 de05a77",
+    "launcher_version": "V 0.5.3 de05a77",
+    "revision": "de05a774137c75386d2bac3ea7ada2a53b23bea6",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "ownership_entrypoint": "v",
+    "ownership_checker": "built_into_managed_compiler_by_update_v.sh",
+    "embedded_revision": "de05a77",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "-version and compiled @VCURRENTHASH identity probe",
+    "executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea",
+    "ownership_executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "VJOBS": "2",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch1.py": "8d3667550e3188da8dba3cb71b64e6e3acecbd46ebe46f2ab1e828ebbe29e512",
+    "scripts/audit_after800_batch1.py": "203be5b17518e7e99fba3e5a0e81f064ea2a49e271d9f85e2f12cec62b82ef1b",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/codestralclient_translation.json": "9e233a4fbac7665227f9a8f017e6cd179301b3acc3e093cf3120eb68bbdd7c73"
+  },
+  "source_audit": {
+    "rank": 802,
+    "module": "codestralclient",
+    "source_path": "crates/codestral/src/codestral.rs",
+    "source_blob": "c67da8cd9ae845c5b0ee42704561488febe1be33",
+    "production_functions": 17,
+    "production_comment_tokens": 14,
+    "passed": true
+  },
+  "module": {
+    "rank": 802,
+    "module": "codestralclient",
+    "source_path": "crates/codestral/src/codestral.rs",
+    "source_blob": "c67da8cd9ae845c5b0ee42704561488febe1be33",
+    "production_functions": 17,
+    "production_comment_tokens": 14,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "codestralclient/behavior_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "codestralclient/ownership_fixtures/client_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/after800_batch1/codestralclient/codestralclient_client_move.v:8:26: error: use of moved value: `client`; move occurs because `client` has type `arc.Arc[codestralclient.HttpClient]`, which does not implement `Copy`; value moved into function `codestralclient.new`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "codestralclient/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 5
+  },
+  "fingerprints": {
+    "codestralclient/behavior_test.v": "4012c0591d06da635938220a61ca9c7bfce47b13eff5cbdd541625f6bd52d8a4",
+    "codestralclient/client.v": "1cc0bb621262b96571f664ba0ac54a069a4b307f932b880bf2e80a0d3210a9e9",
+    "codestralclient/ownership_fixtures/client_move.v.txt": "cc8094823357c76f44ac99dcdbcddde362e3a6fcab7e8ab654a27baee1948f22",
+    "codestralclient/ownership_fixtures/positive.v.txt": "16dd4f0f5b0b65062c589f12b25221e20ead0261d724306dd3cb078b66188f47",
+    "codestralclient/source_comments.v": "71b2a1033bb7a2af270203e834d1d125cfafb4eb7e1a9331680846e48661ece1",
+    "codestralclient/types.v": "d2b648aa3866e79070c8ac9c922bbaa45d1169195853034e74c516cd3f9c7a51"
+  }
+}

@@ -1,0 +1,9 @@
+module main
+import codestralclient
+import sync.arc
+fn main() {
+ client := arc.new(codestralclient.HttpClient{})
+ delegate := codestralclient.new(client)
+ assert !delegate.is_refreshing()
+ _ = codestralclient.new(client) // expected: use of moved value
+}

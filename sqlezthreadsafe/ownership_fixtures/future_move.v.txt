@@ -1,0 +1,7 @@
+module main
+import sqlezthreadsafe
+fn invalid(future sqlezthreadsafe.WriteFuture,mut runtime sqlezthreadsafe.Runtime) {
+	_ = future.wait(mut runtime)
+	_ = future.wait(mut runtime) // expected: use of moved value
+}
+fn main() {}

@@ -1,0 +1,120 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 de05a77",
+    "launcher_version": "V 0.5.3 de05a77",
+    "revision": "de05a774137c75386d2bac3ea7ada2a53b23bea6",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "ownership_entrypoint": "v",
+    "ownership_checker": "built_into_managed_compiler_by_update_v.sh",
+    "embedded_revision": "de05a77",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "-version and compiled @VCURRENTHASH identity probe",
+    "executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea",
+    "ownership_executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "VJOBS": "2",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch1.py": "8d3667550e3188da8dba3cb71b64e6e3acecbd46ebe46f2ab1e828ebbe29e512",
+    "scripts/audit_after800_batch1.py": "203be5b17518e7e99fba3e5a0e81f064ea2a49e271d9f85e2f12cec62b82ef1b",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/extensionworkflowrollout_translation.json": "247bbf9dd3efe433792188fd4fc404f4d3f65e808b02a8326117fec22492d9c8"
+  },
+  "source_audit": {
+    "rank": 816,
+    "module": "extensionworkflowrollout",
+    "source_path": "tooling/xtask/src/tasks/workflows/extension_workflow_rollout.rs",
+    "source_blob": "de7b681f3b385867458fbdb1957e68ddfac67c8d",
+    "production_functions": 17,
+    "production_comment_tokens": 2,
+    "passed": true
+  },
+  "module": {
+    "rank": 816,
+    "module": "extensionworkflowrollout",
+    "source_path": "tooling/xtask/src/tasks/workflows/extension_workflow_rollout.rs",
+    "source_blob": "de7b681f3b385867458fbdb1957e68ddfac67c8d",
+    "production_functions": 17,
+    "production_comment_tokens": 2,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "extensionworkflowrollout/behavior_test.v",
+        "behavior_groups": 3,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "extensionworkflowrollout/ownership_fixtures/output_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/after800_batch1/extensionworkflowrollout/extensionworkflowrollout_output_move.v:7:51: error: use of moved value: `ci`; move occurs because `ci` has type `extensionworkflowrollout.Output`, which does not implement `Copy`; value moved into function `extensionworkflowrollout.sync_workflow_files`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "extensionworkflowrollout/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 3
+  },
+  "fingerprints": {
+    "extensionworkflowrollout/behavior_test.v": "a1d8996d7496f1f501e75cfc4e52be24ccaf6d137effa94f14f0730b7cefa6ce",
+    "extensionworkflowrollout/ownership_fixtures/output_move.v.txt": "6a91a0045cd97df4d8766d6d1291442d4ac72ad3cb00e2a5fb92ef2fef9add38",
+    "extensionworkflowrollout/ownership_fixtures/positive.v.txt": "daa8249225b3f7642baf6d26ea51315dd2f2d75dcd7c7000a543c86e56a57936",
+    "extensionworkflowrollout/scripts.v": "f427e918e25098ffbe728c1769f8a1be2e443cb4235b2d52a4c3b2d84f300ea0",
+    "extensionworkflowrollout/workflow.v": "8348db92d378fe555dfe02f9dbe5587aab0eae96d6065b1f73dc3c0b5cf3c2f2"
+  }
+}
