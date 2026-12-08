@@ -1,0 +1,306 @@
+{
+  "module": "sqlezthreadsafe",
+  "rank": 819,
+  "source_path": "crates/sqlez/src/thread_safe_connection.rs",
+  "source_blob": "1de70a06636b8944ff6d6e574253405414349234",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      315
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "with_connection_initialize_query",
+      "rust_owner": "impl<M: Migrator> ThreadSafeConnectionBuilder<M>",
+      "source_line": 52,
+      "file": "sqlezthreadsafe/connection.v",
+      "symbols": [
+        "ThreadSafeConnectionBuilder.with_connection_initialize_query"
+      ]
+    },
+    {
+      "rust": "with_db_initialization_query",
+      "rust_owner": "impl<M: Migrator> ThreadSafeConnectionBuilder<M>",
+      "source_line": 60,
+      "file": "sqlezthreadsafe/connection.v",
+      "symbols": [
+        "ThreadSafeConnectionBuilder.with_db_initialization_query"
+      ]
+    },
+    {
+      "rust": "with_write_queue_constructor",
+      "rust_owner": "impl<M: Migrator> ThreadSafeConnectionBuilder<M>",
+      "source_line": 67,
+      "file": "sqlezthreadsafe/connection.v",
+      "symbols": [
+        "ThreadSafeConnectionBuilder.with_write_queue_constructor"
+      ]
+    },
+    {
+      "rust": "build",
+      "rust_owner": "impl<M: Migrator> ThreadSafeConnectionBuilder<M>",
+      "source_line": 79,
+      "file": "sqlezthreadsafe/connection.v",
+      "symbols": [
+        "ThreadSafeConnectionBuilder.build",
+        "InitializeCallback.call",
+        "initialize_database"
+      ]
+    },
+    {
+      "rust": "initialize_queues",
+      "rust_owner": "impl ThreadSafeConnection",
+      "source_line": 130,
+      "file": "sqlezthreadsafe/connection.v",
+      "symbols": [
+        "ThreadSafeConnection.initialize_queues"
+      ]
+    },
+    {
+      "rust": "builder",
+      "rust_owner": "impl ThreadSafeConnection",
+      "source_line": 143,
+      "file": "sqlezthreadsafe/connection.v",
+      "symbols": [
+        "builder"
+      ]
+    },
+    {
+      "rust": "open_file",
+      "rust_owner": "impl ThreadSafeConnection",
+      "source_line": 157,
+      "file": "sqlezthreadsafe/connection.v",
+      "symbols": [
+        "open_file"
+      ]
+    },
+    {
+      "rust": "open_shared_memory",
+      "rust_owner": "impl ThreadSafeConnection",
+      "source_line": 163,
+      "file": "sqlezthreadsafe/connection.v",
+      "symbols": [
+        "open_shared_memory"
+      ]
+    },
+    {
+      "rust": "write",
+      "rust_owner": "impl ThreadSafeConnection",
+      "source_line": 169,
+      "file": "sqlezthreadsafe/connection.v",
+      "symbols": [
+        "ThreadSafeConnection.write",
+        "execute_write",
+        "WriteFuture.wait"
+      ]
+    },
+    {
+      "rust": "create_connection",
+      "rust_owner": "impl ThreadSafeConnection",
+      "source_line": 192,
+      "file": "sqlezthreadsafe/connection.v",
+      "symbols": [
+        "create_connection",
+        "initialize_connection_query"
+      ]
+    },
+    {
+      "rust": "is_schema_lock_error",
+      "rust_owner": "free",
+      "source_line": 246,
+      "file": "sqlezthreadsafe/connection.v",
+      "symbols": [
+        "is_schema_lock_error"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl ThreadSafeConnection",
+      "source_line": 252,
+      "file": "sqlezthreadsafe/connection.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "deref",
+      "rust_owner": "impl Deref for ThreadSafeConnection",
+      "source_line": 275,
+      "file": "sqlezthreadsafe/connection.v",
+      "symbols": [
+        "ThreadSafeConnection.deref"
+      ]
+    },
+    {
+      "rust": "background_thread_queue",
+      "rust_owner": "free",
+      "source_line": 282,
+      "file": "sqlezthreadsafe/queue.v",
+      "symbols": [
+        "background_thread_queue",
+        "construct_queue",
+        "background_worker"
+      ]
+    },
+    {
+      "rust": "locking_queue",
+      "rust_owner": "free",
+      "source_line": 306,
+      "file": "sqlezthreadsafe/queue.v",
+      "symbols": [
+        "locking_queue",
+        "dispatch"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 24,
+      "text": "/// List of queues of tasks by database uri. This lets us serialize writes to the database",
+      "file": "sqlezthreadsafe/source_comments.v"
+    },
+    {
+      "source_line": 25,
+      "text": "/// and have a single worker thread per db file. This means many thread safe connections",
+      "file": "sqlezthreadsafe/source_comments.v"
+    },
+    {
+      "source_line": 26,
+      "text": "/// (possibly with different migrations) could all be communicating with the same background",
+      "file": "sqlezthreadsafe/source_comments.v"
+    },
+    {
+      "source_line": 27,
+      "text": "/// thread.",
+      "file": "sqlezthreadsafe/source_comments.v"
+    },
+    {
+      "source_line": 30,
+      "text": "/// Thread safe connection to a given database file or in memory db. This can be cloned, shared, static,",
+      "file": "sqlezthreadsafe/source_comments.v"
+    },
+    {
+      "source_line": 31,
+      "text": "/// whatever. It derefs to a synchronous connection by thread that is read only. A write capable connection",
+      "file": "sqlezthreadsafe/source_comments.v"
+    },
+    {
+      "source_line": 32,
+      "text": "/// may be accessed by passing a callback to the `write` function which will queue the callback",
+      "file": "sqlezthreadsafe/source_comments.v"
+    },
+    {
+      "source_line": 52,
+      "text": "/// Sets the query to run every time a connection is opened. This must",
+      "file": "sqlezthreadsafe/source_comments.v"
+    },
+    {
+      "source_line": 53,
+      "text": "/// be infallible (EG only use pragma statements) and not cause writes.",
+      "file": "sqlezthreadsafe/source_comments.v"
+    },
+    {
+      "source_line": 54,
+      "text": "/// to the db or it will panic.",
+      "file": "sqlezthreadsafe/source_comments.v"
+    },
+    {
+      "source_line": 60,
+      "text": "/// Queues an initialization query for the database file. This must be infallible",
+      "file": "sqlezthreadsafe/source_comments.v"
+    },
+    {
+      "source_line": 61,
+      "text": "/// but may cause changes to the database file such as with `PRAGMA journal_mode`",
+      "file": "sqlezthreadsafe/source_comments.v"
+    },
+    {
+      "source_line": 67,
+      "text": "/// Specifies how the thread safe connection should serialize writes. If provided",
+      "file": "sqlezthreadsafe/source_comments.v"
+    },
+    {
+      "source_line": 68,
+      "text": "/// the connection will call the write_queue_constructor for each database file in",
+      "file": "sqlezthreadsafe/source_comments.v"
+    },
+    {
+      "source_line": 69,
+      "text": "/// this process. The constructor is responsible for setting up a background thread or",
+      "file": "sqlezthreadsafe/source_comments.v"
+    },
+    {
+      "source_line": 70,
+      "text": "/// async task which handles queued writes with the provided connection.",
+      "file": "sqlezthreadsafe/source_comments.v"
+    },
+    {
+      "source_line": 96,
+      "text": "// Retry failed migrations in case they were run in parallel from different",
+      "file": "sqlezthreadsafe/source_comments.v"
+    },
+    {
+      "source_line": 97,
+      "text": "// processes. This gives a best attempt at migrating before bailing",
+      "file": "sqlezthreadsafe/source_comments.v"
+    },
+    {
+      "source_line": 157,
+      "text": "/// Opens a new db connection with the initialized file path. This is internal and only",
+      "file": "sqlezthreadsafe/source_comments.v"
+    },
+    {
+      "source_line": 158,
+      "text": "/// called from the deref function.",
+      "file": "sqlezthreadsafe/source_comments.v"
+    },
+    {
+      "source_line": 163,
+      "text": "/// Opens a shared memory connection using the file path as the identifier. This is internal",
+      "file": "sqlezthreadsafe/source_comments.v"
+    },
+    {
+      "source_line": 164,
+      "text": "/// and only called from the deref function.",
+      "file": "sqlezthreadsafe/source_comments.v"
+    },
+    {
+      "source_line": 173,
+      "text": "// Check and invalidate queue and maybe recreate queue",
+      "file": "sqlezthreadsafe/source_comments.v"
+    },
+    {
+      "source_line": 179,
+      "text": "// Create a one shot channel for the result of the queued write",
+      "file": "sqlezthreadsafe/source_comments.v"
+    },
+    {
+      "source_line": 180,
+      "text": "// so we can await on the result",
+      "file": "sqlezthreadsafe/source_comments.v"
+    },
+    {
+      "source_line": 238,
+      "text": "// Disallow writes on the connection. The only writes allowed for thread safe connections",
+      "file": "sqlezthreadsafe/source_comments.v"
+    },
+    {
+      "source_line": 239,
+      "text": "// are from the background thread that can serialize them.",
+      "file": "sqlezthreadsafe/source_comments.v"
+    },
+    {
+      "source_line": 252,
+      "text": "/// Special constructor for ThreadSafeConnection which disallows db initialization and migrations.",
+      "file": "sqlezthreadsafe/source_comments.v"
+    },
+    {
+      "source_line": 253,
+      "text": "/// This allows construction to be infallible and not write to the db.",
+      "file": "sqlezthreadsafe/source_comments.v"
+    }
+  ]
+}

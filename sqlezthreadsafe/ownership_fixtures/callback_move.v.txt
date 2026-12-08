@@ -1,0 +1,10 @@
+module main
+import sqlezthreadsafe as db
+struct Callback { resource db.Resource }
+fn (mut _ Callback) call(_ &db.Connection,mut _ db.Runtime) db.Value { return db.box_value(db.Unit{}) }
+fn invalid(connection &db.ThreadSafeConnection,mut runtime db.Runtime) {
+ callback := Callback{resource:db.Resource{id:7}}
+ _ = connection.write(callback,mut runtime)
+ _ = connection.write(callback,mut runtime) // expected: use of moved value
+}
+fn main() {}

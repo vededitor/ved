@@ -1,0 +1,8 @@
+module main
+import sqlezthreadsafe
+fn invalid(builder sqlezthreadsafe.ThreadSafeConnectionBuilder) {
+ next := builder.with_connection_initialize_query('PRAGMA foreign_keys=ON')
+ _ = next.with_db_initialization_query('PRAGMA journal_mode=WAL')
+ _ = builder.with_db_initialization_query('PRAGMA journal_mode=WAL') // expected: use of moved value
+}
+fn main() {}

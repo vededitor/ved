@@ -1,0 +1,8 @@
+module main
+import sqlezthreadsafe
+fn main() {
+ resource := sqlezthreadsafe.Resource{id:42}
+ owner := sqlezthreadsafe.handle(resource)
+ assert owner.id()==42
+ _ = sqlezthreadsafe.handle(resource) // expected: use of moved value
+}
