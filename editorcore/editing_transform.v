@@ -4,6 +4,7 @@ module editorcore
 import encoding.base64
 import encoding.utf8
 import rand
+import textcase
 
 // The Rust convert_case dependency is represented by this owned adapter.
 // Word boundaries are lower/upper, acronym, letter/digit, and the default
@@ -18,12 +19,16 @@ pub enum EditingCase {
 }
 
 fn editing_is_upper(ch rune) bool {
-	return editing_uppercase_property(ch)
+	return textcase.is_upper(ch)
 }
 
 fn editing_is_lower(ch rune) bool {
-	return editing_lowercase_property(ch)
+	return textcase.is_lower(ch)
 }
+
+fn editing_upper(text string) string { return textcase.uppercase(&text) }
+
+fn editing_lower(text string) string { return textcase.lowercase(&text) }
 
 fn editing_case_words(text string) []string {
 	chars := text.runes()

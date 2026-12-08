@@ -124,10 +124,7 @@ pub fn (mut d Document) insert(text string) ! {
 pub fn (mut d Document) replace_range(start int, end int, text string) ! {
 	if d.read_only { return error('The document is read-only.') }
 	validate_document_text(&text)!
-	if start < 0 || end < start || end > d.len()
-		|| d.clip_offset(start) != start || d.clip_offset(end) != end {
-		return error('The edit range is invalid or splits a UTF-8 character.')
-	}
+	d.validate_edit_range(start, end)!
 	normalized := tb.normalize_text(&text)
 	if d.buffer.snapshot_value.visible_text[start..end] == normalized {
 		d.cursor = start + normalized.len
@@ -137,6 +134,12 @@ pub fn (mut d Document) replace_range(start int, end int, text string) ! {
 	cursor := start + normalized.len
 	d.apply_edits([tb.TextEdit{ range: tb.Range[int]{ start: start, end: end }, text: normalized }],
 		SelectionState{ cursor: cursor, anchor: cursor })
+}
+
+fn (d &Document) validate_edit_range(start int, end int) ! {
+	if end < start || d.clip_offset(start) != start || d.clip_offset(end) != end {
+		return error('The edit range is invalid or splits a UTF-8 character.')
+	}
 }
 
 pub fn (mut d Document) backspace() ! {

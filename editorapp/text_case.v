@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module editorapp
+
+import textbuffer as tb
+import textcase
+
+pub fn (mut d Document) convert_case(range SelectionRange, uppercase bool) ! {
+	if d.read_only { return error('The document is read-only.') }
+	d.validate_edit_range(range.start, range.end)!
+	if range.start == range.end { return }
+	original := d.text_range(range.start, range.end)
+	defer { drop_owned(original) }
+	converted := if uppercase { textcase.uppercase(&original) } else { textcase.lowercase(&original) }
+	if original == converted {
+		drop_owned(converted)
+		return
+	}
+	end := range.start + converted.len
+	selection := if d.cursor < d.anchor {
+		SelectionState{ anchor: end, cursor: range.start }
+	} else {
+		SelectionState{ anchor: range.start, cursor: end }
+	}
+	d.apply_separate_edits([tb.TextEdit{ range: tb.Range[int]{ start: range.start, end: range.end }, text: converted }], selection)
+}

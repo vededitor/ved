@@ -60,6 +60,8 @@ enum EditorCommand {
 	newline_below
 	convert_indentation_to_spaces
 	convert_indentation_to_tabs
+	convert_to_upper_case
+	convert_to_lower_case
 	delete_lines
 	delete_to_beginning_of_line
 	delete_to_end_of_line
@@ -327,6 +329,18 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		.duplicate_selection { editor.tabs[active].document.duplicate_selection() or { editor.report(err.msg()) } }
 		.select_line { editor.tabs[active].document.select_lines() }
 		.select_word { editor.select_word_at_caret()! }
+		.convert_to_upper_case, .convert_to_lower_case {
+			range := if editor.tabs[active].document.has_selection() {
+				editor.tabs[active].document.selection_range()
+			} else {
+				editor.word_at_caret()!
+			}
+			if range.start == range.end {
+				editor.report('No word at the caret.')
+			} else {
+				editor.tabs[active].document.convert_case(range, command == .convert_to_upper_case) or { editor.report(err.msg()) }
+			}
+		}
 		.select_all { editor.tabs[active].document.select_all() }
 		.copy_path, .copy_relative_path {
 			editor.copy_path(command == .copy_relative_path) or { editor.report(err.msg()) }

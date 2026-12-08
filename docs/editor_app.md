@@ -81,6 +81,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Insert a line above / below the caret's line | Ctrl+Shift+Enter / Ctrl+Enter |
 | Indent selected lines / outdent current or selected lines | Tab / Shift+Tab |
 | Convert leading indentation | **Convert Indentation to Spaces** / **Convert Indentation to Tabs** in the Command Palette |
+| Convert the selection or current word to uppercase or lowercase | **Convert to Uppercase** / **Convert to Lowercase** in the Command Palette |
 | Move the current line or selected lines | Alt+Up / Alt+Down |
 | Duplicate lines above or below | Alt+Shift+Up / Alt+Shift+Down |
 | Duplicate the selected text or current line | **Duplicate Selection** in the Command Palette |
@@ -115,6 +116,9 @@ move the selection to another match, wrapping at the ends of the document. With
 no selection, the first invocation selects the word at the caret. Both commands
 accept multiline selections, honor the tab’s Whole Word and Match Case settings,
 and preserve the saved Find query.
+
+**Convert to Uppercase** and **Convert to Lowercase** leave changed text
+selected. One Undo restores the original text and caret or selection.
 
 The **Command Palette** lists editor actions and their shortcuts. Type part of
 a command name to filter the list, then use the arrow keys and Enter or click a
@@ -888,6 +892,13 @@ Unicode case folding, whole-word matching, and preservation of the saved Find
 query. The editor build, ownership checks, and ASan/UBSan passed with unmodified
 upstream **V 0.5.3 3c40bb1** at source revision
 `3c40bb10b5a38ef4e5df446c3d54e23280ea953f`.
+
+Uppercase and lowercase conversion passed Linux arm64 integration and live
+X11 Command Palette tests. The tests covered Unicode case expansions, CRLF
+documents, backward selections, and undo and redo. The macOS AppKit suite,
+ownership checks, and ASan/UBSan passed with unmodified upstream
+**V 0.5.3 68f8f76** at source revision
+`68f8f76644cb88b36a0edb5e31317913df9feb48`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

@@ -12,6 +12,37 @@ fn open_command_palette(mut editor editorui.Editor, query string) {
 	if query.len > 0 { send(mut editor, 0, 0, query) }
 }
 
+fn check_convert_case() ! {
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	text := '  cafe\u0301 Straße!\nİ ΟΣ ΟΣΑ\n'
+	control := platform.mod_control
+	shift := platform.mod_shift
+	send(mut editor, 0, 0, text.clone())
+	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 5 })
+	caret := editor.document().cursor
+	open_command_palette(mut editor, 'convert to uppercase')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().selected_text() == 'CAFE\u0301'
+	assert editor.document().text() == '  CAFE\u0301 Straße!\nİ ΟΣ ΟΣΑ\n'
+	send(mut editor, `z`, control, '')
+	assert editor.document().text() == text && editor.document().cursor == caret && !editor.document().has_selection()
+	send(mut editor, `z`, control | shift, '')
+	assert editor.document().selected_text() == 'CAFE\u0301'
+
+	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 9 })
+	send(mut editor, platform.key_home, shift, '')
+	assert editor.document().selected_text() == 'İ ΟΣ ΟΣΑ'
+	open_command_palette(mut editor, 'convert to lowercase')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().selected_text() == 'i\u0307 ος οσα'
+	assert editor.document().cursor == editor.document().line_start(1) && editor.document().anchor == editor.document().line_end(1)
+	send(mut editor, `z`, control, '')
+	assert editor.document().selected_text() == 'İ ΟΣ ΟΣΑ' && editor.document().cursor < editor.document().anchor
+	send(mut editor, `z`, control | shift, '')
+	assert editor.document().selected_text() == 'i\u0307 ος οσα' && editor.document().cursor < editor.document().anchor
+	println('editor integration: case conversion uses the word or selection and preserves Unicode, direction, and undo')
+}
+
 fn check_command_palette(root &string) ! {
 	path := os.join_path(*root, 'palette.txt')
 	os.write_file(path, 'first\nsecond\n')!

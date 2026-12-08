@@ -68,6 +68,8 @@ const command_specs = [
 	CommandSpec{ .newline_below, 'Newline Below', 'Ctrl+Enter' },
 	CommandSpec{ .convert_indentation_to_spaces, 'Convert Indentation to Spaces', '' },
 	CommandSpec{ .convert_indentation_to_tabs, 'Convert Indentation to Tabs', '' },
+	CommandSpec{ .convert_to_upper_case, 'Convert to Uppercase', '' },
+	CommandSpec{ .convert_to_lower_case, 'Convert to Lowercase', '' },
 	CommandSpec{ .delete_lines, 'Delete Line', 'Ctrl+Shift+K' },
 	CommandSpec{ .delete_to_beginning_of_line, 'Delete to Beginning of Line', '' },
 	CommandSpec{ .delete_to_end_of_line, 'Delete to End of Line', '' },

@@ -426,6 +426,41 @@ fn test_convert_indentation_keeps_the_caret_at_a_valid_tab_boundary() {
 	assert document.cursor == document.line_start(1) && !document.has_selection()
 }
 
+fn test_convert_case_preserves_line_endings_and_records_one_edit() {
+	mut document := new_document('préfixe ŉß\r\nsuite\r\n') or { panic(err) }
+	start := 'préfixe '.len
+	end := document.line_end(0)
+	document.set_cursor(start, false)
+	document.convert_case(SelectionRange{ start: start, end: end }, true) or { panic(err) }
+	assert document.text() == 'préfixe ʼNSS\nsuite\n'
+	assert document.line_ending_label() == 'CRLF'
+	assert document.anchor == start && document.cursor == start + 'ʼNSS'.len
+	assert document.undo()
+	assert document.text() == 'préfixe ŉß\nsuite\n'
+	assert document.cursor == start && !document.has_selection()
+	assert document.redo()
+	assert document.selected_text() == 'ʼNSS'
+	revision := document.revision()
+	document.convert_case(document.selection_range(), true) or { panic(err) }
+	assert document.revision() == revision && document.selected_text() == 'ʼNSS'
+	mut rejected := false
+	document.convert_case(SelectionRange{ start: 3, end: start }, true) or { rejected = true }
+	assert rejected
+	document.read_only = true
+	rejected = false
+	document.convert_case(document.selection_range(), false) or { rejected = true }
+	assert rejected && document.revision() == revision
+}
+
+fn test_convert_case_across_lines_handles_mappings_that_change_utf8_width() {
+	mut document := new_document('Kelvin\r\n𐐀') or { panic(err) }
+	document.select_all()
+	document.convert_case(document.selection_range(), false) or { panic(err) }
+	assert document.text() == 'kelvin\n𐐨'
+	assert document.selected_text() == document.text() && document.line_ending_label() == 'CRLF'
+	assert document.undo() && document.selected_text() == 'Kelvin\n𐐀'
+}
+
 fn test_matching_brackets_skips_multiline_comments_and_strings() {
 	mut document := new_document('fn f() {\n  // } [\n  /* ([\n     } ] */\n  print("}")\n  items := ([foo])\n}\n') or { panic(err) }
 	document.path = 'code.v'

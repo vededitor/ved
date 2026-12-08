@@ -622,6 +622,20 @@ xdotool key --clearmodifiers ctrl+a ctrl+c
 wait_for_clipboard 'apple lemon picked'
 xdotool key --clearmodifiers ctrl+g ctrl+c
 wait_for_clipboard 'lemon'
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Convert to Uppercase'
+xdotool key --clearmodifiers Return ctrl+c
+wait_for_clipboard 'LEMON'
+xdotool key --clearmodifiers ctrl+Home ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Convert to Uppercase'
+xdotool key --clearmodifiers Return ctrl+c
+wait_for_clipboard 'APPLE'
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Convert to Lowercase'
+xdotool key --clearmodifiers Return ctrl+c
+wait_for_clipboard 'apple'
+xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
+wait_for_clipboard 'APPLE LEMON picked'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi
