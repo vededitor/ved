@@ -1,0 +1,11 @@
+import securitymodal
+import sync.arc
+
+fn main() {
+	store := arc.new(securitymodal.WorktreeStore{id:1})
+	lease := arc.new(securitymodal.TaskLease{})
+	mut runtime := securitymodal.Runtime{}
+	modal := securitymodal.new_modal(store.downgrade(),none,lease,arc.new(securitymodal.ModalToken{id:2}),arc.new(securitymodal.FocusToken{id:3}),mut runtime)
+	assert modal.fade_out_background()
+	println(lease.strong_count()) // expected: use of moved value
+}

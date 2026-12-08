@@ -1,0 +1,12 @@
+import securitymodal
+import sync.arc
+
+fn main() {
+	store := arc.new(securitymodal.WorktreeStore{id:1})
+	mut runtime := securitymodal.Runtime{}
+	mut modal := securitymodal.new_modal(store.downgrade(),none,arc.new(securitymodal.TaskLease{}),arc.new(securitymodal.ModalToken{id:2}),arc.new(securitymodal.FocusToken{id:3}),mut runtime)
+	assert modal.fade_out_background()
+	view := modal.render(mut runtime)
+	assert view.empty
+	assert store.strong_count() == 1
+}

@@ -1,0 +1,273 @@
+{
+  "rank": 458,
+  "module": "securitymodal",
+  "source_path": "crates/workspace/src/security_modal.rs",
+  "source_bytes": 30554,
+  "source_lines": 744,
+  "source_blob": "5fc0daba11d53b45152498d81e42c9fb71482fd5",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      597
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "focus_handle",
+      "rust_owner": "impl Focusable for SecurityModal",
+      "source_line": 56,
+      "file": "securitymodal/security.v",
+      "symbols": [
+        "SecurityModal.focus_handle"
+      ]
+    },
+    {
+      "rust": "fade_out_background",
+      "rust_owner": "impl ModalView for SecurityModal",
+      "source_line": 64,
+      "file": "securitymodal/security.v",
+      "symbols": [
+        "SecurityModal.fade_out_background"
+      ]
+    },
+    {
+      "rust": "on_before_dismiss",
+      "rust_owner": "impl ModalView for SecurityModal",
+      "source_line": 68,
+      "file": "securitymodal/security.v",
+      "symbols": [
+        "SecurityModal.on_before_dismiss"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for SecurityModal",
+      "source_line": 95,
+      "file": "securitymodal/security.v",
+      "symbols": [
+        "SecurityModal.render"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl SecurityModal",
+      "source_line": 309,
+      "file": "securitymodal/security.v",
+      "symbols": [
+        "new_modal"
+      ]
+    },
+    {
+      "rust": "build_trust_label",
+      "rust_owner": "impl SecurityModal",
+      "source_line": 358,
+      "file": "securitymodal/security.v",
+      "symbols": [
+        "SecurityModal.build_trust_label"
+      ]
+    },
+    {
+      "rust": "path_style",
+      "rust_owner": "impl SecurityModal",
+      "source_line": 386,
+      "file": "securitymodal/security.v",
+      "symbols": [
+        "SecurityModal.path_style"
+      ]
+    },
+    {
+      "rust": "shorten_path",
+      "rust_owner": "impl SecurityModal",
+      "source_line": 393,
+      "file": "securitymodal/security.v",
+      "symbols": [
+        "SecurityModal.shorten_path"
+      ]
+    },
+    {
+      "rust": "edited_trust_scope",
+      "rust_owner": "impl SecurityModal",
+      "source_line": 405,
+      "file": "securitymodal/security.v",
+      "symbols": [
+        "SecurityModal.edited_trust_scope"
+      ]
+    },
+    {
+      "rust": "trust_and_dismiss",
+      "rust_owner": "impl SecurityModal",
+      "source_line": 420,
+      "file": "securitymodal/security.v",
+      "symbols": [
+        "SecurityModal.trust_and_dismiss"
+      ]
+    },
+    {
+      "rust": "dismiss",
+      "rust_owner": "impl SecurityModal",
+      "source_line": 467,
+      "file": "securitymodal/security.v",
+      "symbols": [
+        "SecurityModal.dismiss"
+      ]
+    },
+    {
+      "rust": "dismiss_inherited_restriction",
+      "rust_owner": "impl SecurityModal",
+      "source_line": 471,
+      "file": "securitymodal/security.v",
+      "symbols": [
+        "SecurityModal.dismiss_inherited_restriction"
+      ]
+    },
+    {
+      "rust": "stay_restricted_and_dismiss",
+      "rust_owner": "impl SecurityModal",
+      "source_line": 476,
+      "file": "securitymodal/security.v",
+      "symbols": [
+        "SecurityModal.stay_restricted_and_dismiss"
+      ]
+    },
+    {
+      "rust": "single_trustable_path",
+      "rust_owner": "impl SecurityModal",
+      "source_line": 481,
+      "file": "securitymodal/security.v",
+      "symbols": [
+        "SecurityModal.single_trustable_path"
+      ]
+    },
+    {
+      "rust": "refresh_restricted_paths",
+      "rust_owner": "impl SecurityModal",
+      "source_line": 494,
+      "file": "securitymodal/security.v",
+      "symbols": [
+        "SecurityModal.refresh_restricted_paths"
+      ]
+    },
+    {
+      "rust": "validate_trust_scope",
+      "rust_owner": "free",
+      "source_line": 532,
+      "file": "securitymodal/security.v",
+      "symbols": [
+        "validate_trust_scope"
+      ]
+    },
+    {
+      "rust": "remote_host_label",
+      "rust_owner": "free",
+      "source_line": 568,
+      "file": "securitymodal/security.v",
+      "symbols": [
+        "remote_host_label"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! A UI interface for managing the [`TrustedWorktrees`] data."
+    },
+    {
+      "source_line": 43,
+      "text": "/// Editable trust scope shown inline with the checkbox when a single"
+    },
+    {
+      "source_line": 44,
+      "text": "/// project is being prompted for; read-only until the checkbox is ticked."
+    },
+    {
+      "source_line": 88,
+      "text": "// Block dismiss via escape or clicking outside; user must pick an action"
+    },
+    {
+      "source_line": 111,
+      "text": "// The editable trust-scope field is shown only when a single project is"
+    },
+    {
+      "source_line": 112,
+      "text": "// being prompted for (Delta opens one worktree per thread)."
+    },
+    {
+      "source_line": 214,
+      "text": "// Single project: the editable scope field replaces"
+    },
+    {
+      "source_line": 215,
+      "text": "// the static folder name, inline with the checkbox."
+    },
+    {
+      "source_line": 217,
+      "text": "// Top-aligned so the field's validation error"
+    },
+    {
+      "source_line": 218,
+      "text": "// grows downward without shifting the checkbox;"
+    },
+    {
+      "source_line": 219,
+      "text": "// the checkbox sits in a fixed-height box matching"
+    },
+    {
+      "source_line": 220,
+      "text": "// the input row."
+    },
+    {
+      "source_line": 252,
+      "text": "// Zero or several projects: keep the static label."
+    },
+    {
+      "source_line": 340,
+      "text": "// Pre-fill with the single project's parent folder (today's static"
+    },
+    {
+      "source_line": 341,
+      "text": "// scope), read-only until the checkbox is ticked."
+    },
+    {
+      "source_line": 405,
+      "text": "/// The user-edited trust scope, when an editable field is shown. `Ok(None)`"
+    },
+    {
+      "source_line": 406,
+      "text": "/// means fall back to the default per-parent behavior; `Err` is a validation"
+    },
+    {
+      "source_line": 407,
+      "text": "/// message to surface on the field."
+    },
+    {
+      "source_line": 424,
+      "text": "// Invalid path: flag the field and keep the modal open."
+    },
+    {
+      "source_line": 481,
+      "text": "/// The sole untrusted, non-file project, when exactly one is being prompted"
+    },
+    {
+      "source_line": 482,
+      "text": "/// for. This is the case where the trust scope can be edited (Delta opens"
+    },
+    {
+      "source_line": 483,
+      "text": "/// one worktree per thread); with zero or several we keep the static label."
+    },
+    {
+      "source_line": 532,
+      "text": "/// Validates a user-edited trust-scope path. Returns the absolute folder to"
+    },
+    {
+      "source_line": 533,
+      "text": "/// trust when `typed` is an ancestor of (or equal to) `project`; otherwise an"
+    },
+    {
+      "source_line": 534,
+      "text": "/// error message suitable for display. A leading `~` is expanded via `home_dir`."
+    }
+  ],
+  "status": "completed"
+}
