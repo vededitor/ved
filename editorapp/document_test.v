@@ -281,6 +281,34 @@ fn test_file_location_label_covers_only_selected_lines() {
 	assert document.file_location_label(&path) == 'src/文.txt:2-4'
 }
 
+fn test_bookmarks_follow_insertions_and_wrap_in_document_order() {
+	mut document := new_document('first\r\ncafé\r\nthird\r\nlast\r\n') or { panic(err) }
+	assert document.adjacent_bookmark(false) == none
+	document.set_cursor(document.line_start(3), false)
+	assert document.toggle_bookmark()
+	document.set_cursor(document.offset_at(1, 2), false)
+	revision := document.revision()
+	assert document.toggle_bookmark()
+	assert document.revision() == revision && document.bookmark_rows() == [1, 3]
+	assert (document.adjacent_bookmark(false) or { panic('Expected next bookmark') }) == 3
+	assert (document.adjacent_bookmark(true) or { panic('Expected previous bookmark') }) == 3
+	document.set_cursor(document.line_start(1), false)
+	document.insert('inserted\n') or { panic(err) }
+	assert document.bookmark_rows() == [2, 4]
+	assert document.undo() && document.bookmark_rows() == [1, 3]
+	assert document.redo() && document.bookmark_rows() == [2, 4]
+}
+
+fn test_toggle_bookmark_clears_marks_merged_onto_the_same_line() {
+	mut document := new_document('first\nsecond\n') or { panic(err) }
+	assert document.toggle_bookmark()
+	document.set_cursor(document.line_start(1), false)
+	assert document.toggle_bookmark()
+	document.replace_range(document.line_end(0), document.line_start(1), ''.to_owned()) or { panic(err) }
+	assert document.bookmark_rows() == [0, 0]
+	assert !document.toggle_bookmark() && document.bookmark_rows().len == 0
+}
+
 fn test_go_to_line_requires_positive_numeric_coordinates() {
 	for input in ['', '0', '1:0', '1:', '2:3:4', '4294967296', '-2'] {
 		assert parse_line_location(&input) == none

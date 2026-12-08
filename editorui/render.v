@@ -96,7 +96,7 @@ pub fn (mut editor Editor) frame() ! {
 		}
 	}
 	editor.window.pop_clip()!
-	editor.draw_line_numbers(&lines, cursor.row, viewport)!
+	editor.draw_gutter(&lines, cursor.row, viewport)!
 	control := editor.line_ending_control()
 	editor.window.fill_rect(editorplatform.Rect{ x: 0, y: control.y, width: editor.width, height: control.height }, panel)!
 	disk_status := editor.tabs[active].document.disk_status()
@@ -121,14 +121,23 @@ pub fn (mut editor Editor) frame() ! {
 	editor.needs_redraw = false
 }
 
-fn (mut editor Editor) draw_line_numbers(lines &[]DisplayLine, cursor_row int, viewport editorplatform.Rect) ! {
+fn (mut editor Editor) draw_gutter(lines &[]DisplayLine, cursor_row int, viewport editorplatform.Rect) ! {
 	active := editor.active_tab
-	if editor.tabs[active].hide_line_numbers { return }
+	hidden := editor.tabs[active].hide_line_numbers
+	bookmarks := editor.tabs[active].document.bookmark_rows()
+	defer { drop_owned(bookmarks) }
+	if hidden && bookmarks.len == 0 { return }
 	left := editor.project_width()
-	editor.window.push_clip(editorplatform.Rect{ x: left, y: viewport.y, width: 57, height: viewport.height })!
+	width := fmin(57, viewport.x - left)
+	editor.window.push_clip(editorplatform.Rect{ x: left, y: viewport.y, width: width, height: viewport.height })!
 	relative := editor.tabs[active].relative_numbers
 	for index, line in lines {
 		if line.start > 0 { continue }
+		y := viewport.y + f64(index) * editor.line_height
+		if line.row in bookmarks {
+			editor.window.fill_rect(editorplatform.Rect{ x: left + 4, y: y + 4, width: 4, height: editor.line_height - 8 }, accent)!
+		}
+		if hidden { continue }
 		row_number := if relative && line.row != cursor_row {
 			imax(line.row - cursor_row, cursor_row - line.row)
 		} else {
@@ -136,7 +145,7 @@ fn (mut editor Editor) draw_line_numbers(lines &[]DisplayLine, cursor_row int, v
 		}
 		number := row_number.str()
 		metrics := editor.window.measure_text(&number, 12)!
-		editor.window.draw_text(&number, left + 48 - metrics.width, viewport.y + 2 + f64(index) * editor.line_height, 12, muted)!
+		editor.window.draw_text(&number, left + 48 - metrics.width, y + 2, 12, muted)!
 	}
 	editor.window.pop_clip()!
 }

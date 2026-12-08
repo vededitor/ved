@@ -51,6 +51,7 @@ mut:
 	line_starts         []int
 	transaction_history map[string]TransactionHistory
 	bracket_pairs       []AutoBracketPair
+	bookmarks           []tb.Anchor
 	saved_text          string
 	saved_line_ending   tb.LineEnding
 	disk_bytes          string

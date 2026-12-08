@@ -56,6 +56,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Search and run editor commands | Ctrl+Shift+P |
 | Find a file by name or path | Ctrl+P |
 | Go to line or column | Ctrl+L |
+| Mark a line or jump between marked lines | **Toggle Bookmark**, **Go to Next Bookmark**, or **Go to Previous Bookmark** in the Command Palette |
 | Scroll the viewport around the caret | **Scroll Caret to Top**, **Scroll Caret to Center**, or **Scroll Caret to Bottom** in the Command Palette |
 | Copy the active file and line or selected line range | **Copy File Location** in the Command Palette |
 | Copy the active file name | **Copy File Name** / **Copy File Name Without Extension** in the Command Palette |
@@ -302,6 +303,11 @@ Use Ctrl+L to jump within the active document. Enter a line or a
 `line:column` pair. Lines and Unicode scalar columns start at 1. The editor
 clamps an oversized line number to the last line and an oversized column to
 the end of that line.
+
+**Toggle Bookmark** marks the caret’s line in the gutter. Bookmarks belong
+to the open tab and follow the text when lines are inserted above them.
+**Go to Next Bookmark** and **Go to Previous Bookmark** jump to the start of
+the marked line and wrap around the document.
 
 Use **Scroll Caret to Top**, **Scroll Caret to Center**, or **Scroll Caret to
 Bottom** to reposition the view without moving the caret or selection. Bottom
@@ -1163,6 +1169,12 @@ Linux arm64 X11 verified the new top row after invoking the palette command.
 The macOS AppKit suite, ownership checks, and ASan/UBSan passed with unmodified
 upstream **V 0.5.3 e994878** at source revision
 `e99487857ae55fd1d5f3c79ed6d273fc9d32d797`.
+
+Bookmarks passed document and application checks for gutter rendering,
+navigation wraparound, and anchor tracking through edits and Undo. Live Linux
+arm64 X11 verified navigation to marked lines after insertion. The macOS AppKit
+suite, ownership checks, and ASan/UBSan passed with unmodified upstream
+**V 0.5.3 23855db** at source revision `23855dbe59ad14368156f7bc9419b9ef7ee64b6b`.
 
 Indentation passed the macOS AppKit and ASan/UBSan suites with **V 0.5.3 120b43f**
 at source revision `120b43f157da5579202763e6b799a4b7e33d268b`. The same compiler

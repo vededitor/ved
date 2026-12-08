@@ -912,6 +912,26 @@ xdotool key --clearmodifiers Return ctrl+s
 wait_for_file_bytes "$blank_lines_file" $'first\r\ncafé\r\nlast\r\n'
 xdotool key --clearmodifiers ctrl+z ctrl+s
 wait_for_file_bytes "$blank_lines_file" "$with_blank_lines"
+bookmarks_file="$test_directory/bookmarks.txt"
+printf 'one\ntwo\nthree\nfour\n' > "$bookmarks_file"
+xdotool key --clearmodifiers ctrl+o
+xdotool type --clearmodifiers --delay 15 "$bookmarks_file"
+xdotool key --clearmodifiers Return
+wait_for_tab bookmarks.txt
+xdotool key --clearmodifiers ctrl+Home Down ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Toggle Bookmark'
+xdotool key --clearmodifiers Return ctrl+End Up ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Toggle Bookmark'
+xdotool key --clearmodifiers Return ctrl+Home Return ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Go to Next Bookmark'
+xdotool key --clearmodifiers Return ctrl+c
+wait_for_clipboard 'two'
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Go to Previous Bookmark'
+xdotool key --clearmodifiers Return ctrl+c
+wait_for_clipboard 'four'
+xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
+wait_for_clipboard $'one\ntwo\nthree\nfour'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

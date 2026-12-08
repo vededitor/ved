@@ -41,6 +41,9 @@ enum EditorCommand {
 	find_project
 	replace
 	go_to_line
+	toggle_bookmark
+	go_to_next_bookmark
+	go_to_previous_bookmark
 	scroll_caret_top
 	scroll_caret_center
 	scroll_caret_bottom
@@ -278,6 +281,19 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		.go_to_line {
 			cursor := editor.tabs[active].document.position(editor.tabs[active].document.cursor)
 			editor.begin_prompt(.go_to_line, '${cursor.row + 1}:${cursor.column + 1}')
+			return
+		}
+		.toggle_bookmark {
+			added := editor.tabs[active].document.toggle_bookmark()
+			editor.report(if added { 'Bookmark added.' } else { 'Bookmark removed.' })
+			return
+		}
+		.go_to_next_bookmark, .go_to_previous_bookmark {
+			row := editor.tabs[active].document.adjacent_bookmark(command == .go_to_previous_bookmark) or {
+				editor.report('No bookmarks in this tab.')
+				return
+			}
+			editor.go_to_location(editorapp.FileLocation{ line: u32(row + 1) })
 			return
 		}
 		.scroll_caret_top, .scroll_caret_center, .scroll_caret_bottom {

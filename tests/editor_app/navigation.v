@@ -45,6 +45,38 @@ fn check_line_navigation(root &string) ! {
 	println('editor integration: positioned open, Unicode columns, canceled jump, clamping, and tab reuse passed')
 }
 
+fn check_bookmark_commands() ! {
+	text := 'first\ncafé\nthird\nlast\n'
+	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(480, 320)!, 480, 320)!
+	open_command_palette(mut editor, 'Go to Next Bookmark')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.status == 'No bookmarks in this tab.' && editor.document().cursor == 0
+	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 2 })
+	editor.frame()!
+	before := editor.window.pixel_checksum()!
+	revision := editor.document().revision()
+	open_command_palette(mut editor, 'Toggle Bookmark')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.status == 'Bookmark added.'
+	send(mut editor, platform.key_escape, 0, '')
+	editor.frame()!
+	assert editor.window.pixel_checksum()! != before
+	editor.go_to_location(editorapp.FileLocation{ line: 4, column: 2 })
+	open_command_palette(mut editor, 'Toggle Bookmark')
+	send(mut editor, platform.key_enter, 0, '')
+	open_command_palette(mut editor, 'Go to Next Bookmark')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 1, column: 0 }
+	open_command_palette(mut editor, 'Go to Previous Bookmark')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 3, column: 0 }
+	open_command_palette(mut editor, 'Toggle Bookmark')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.status == 'Bookmark removed.' && editor.document().bookmark_rows() == [1]
+	assert editor.document().revision() == revision && editor.document().text() == text
+	println('editor integration: bookmark commands draw a gutter marker and wrap in both directions without editing')
+}
+
 fn check_scroll_caret_commands() ! {
 	width := 480
 	height := 320
