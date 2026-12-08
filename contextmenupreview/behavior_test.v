@@ -1,5 +1,12 @@
 module contextmenupreview
 
+#include "@VMODROOT/contextmenupreview/fixture.h"
+
+fn C.cmp_focus_reset()
+fn C.cmp_focus_next() int
+fn C.cmp_focus_release()
+fn C.cmp_focus_releases() int
+
 fn release_focus(id u64) {
 	assert id == 42
 }
@@ -172,7 +179,9 @@ fn test_keyed_preview_cache_keeps_state_between_renders() {
 	}
 }
 
-fn consume_preview(value MenuPreview) { assert value.example() == .persistent }
+fn consume_preview(value MenuPreview) {
+	assert value.example() == .persistent
+}
 
 fn consume_handler(value Handler, host &Host) ! { value.run(host)! }
 
@@ -193,4 +202,29 @@ fn test_callback_keeps_entity_alive_and_releases_it() {
 	assert !weak.expired()
 	consume_handler(callback, &host)!
 	assert weak.expired()
+}
+
+fn release_partial_focus(id u64) {
+	assert id == 42
+	C.cmp_focus_release()
+}
+
+fn create_partial_focus() !FocusHandle {
+	if C.cmp_focus_next() > 2 { return error('third focus allocation failed') }
+	return new_focus(42, release_partial_focus)
+}
+
+fn test_partial_preview_initialization_releases_native_focus_owners() {
+	C.cmp_focus_reset()
+	host := Host{ create_focus: create_partial_focus, notify: notify }
+	mut cache := PreviewCache{}
+	if _ := cache.preview(&host) {
+		assert false
+	} else {
+		assert err.msg() == 'third focus allocation failed'
+	}
+	assert C.cmp_focus_releases() == 2
+	if _ := cache.example(0) {
+		assert false
+	}
 }

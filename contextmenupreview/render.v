@@ -68,9 +68,7 @@ mut:
 
 pub fn (mut cache PreviewCache) preview(host &Host) !Element {
 	if cache.previews.len == 0 {
-		mut created := []MenuPreview{}
-		for example in all_examples { created << new_preview(example, host)! }
-		cache.previews = created
+		cache.previews = create_previews(host)!
 	}
 	mut examples := []Element{}
 	for index in 0 .. cache.previews.len {
@@ -78,6 +76,18 @@ pub fn (mut cache PreviewCache) preview(host &Host) !Element {
 		examples << Element{ kind: .single_example, id: 'context-menu-preview:${preview.example().title()}', text: preview.example().title(), children: [preview.render()] }
 	}
 	return Element{ kind: .example_group, children: examples }
+}
+
+fn create_previews(host &Host) ![]MenuPreview {
+	mut created := []MenuPreview{}
+	for example in all_examples {
+		preview := new_preview(example, host) or {
+			drop_owned(created)
+			return err
+		}
+		created << preview
+	}
+	return created
 }
 
 pub fn (cache &PreviewCache) example(index int) !MenuPreview {

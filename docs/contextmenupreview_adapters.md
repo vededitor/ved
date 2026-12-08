@@ -20,6 +20,11 @@ initial owner moves away, then verify weak expiry after the callback is consumed
 Focus handles retain a native release callback and release exactly when their
 shared native owner is destroyed.
 
+Partial cache initialization uses an ordinary owning helper and explicitly drops
+already created previews if a later native focus allocation fails. A release
+counter regression verifies that both successful allocations are destroyed when
+the third one fails, and that the keyed cache remains uninitialized.
+
 The renderer and menu builders expose typed GPUI adapter data. A native host
 supplies focus allocation and notification and binds these trees to ContextMenu,
 PopoverMenu, right-click input, layout and drawing. Persistent rebuilding and
