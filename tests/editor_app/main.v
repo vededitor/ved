@@ -170,6 +170,7 @@ fn main() {
 	check_copy_project_paths(&root) or { panic(err) }
 	check_file_picker(&root)
 	check_command_palette(&root) or { panic(err) }
+	check_read_only_mode() or { panic(err) }
 	check_font_size_reset() or { panic(err) }
 	check_editor_indentation() or { panic(err) }
 	check_indentation_backspace() or { panic(err) }

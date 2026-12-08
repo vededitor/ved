@@ -61,6 +61,18 @@ fn check_live_macos(path &string) {
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().text() == initial && editor.document().cursor == 0
 
+	open_command_palette(mut editor, 'Toggle Read-Only Mode')
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().read_only
+	assert C.zp_test_post_key(c'a', 0, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == initial && editor.status == 'The document is read-only.'
+	open_command_palette(mut editor, 'Toggle Read-Only Mode')
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert !editor.document().read_only
+
 	background_save := os.join_path(os.dir(*path), 'appkit-save-all.txt')
 	editor.open_path(background_save.clone()) or { panic(err) }
 	assert C.zp_test_post_key(c'a', 0, 0) != 0

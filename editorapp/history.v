@@ -89,6 +89,12 @@ pub fn (mut d Document) break_undo_group() {
 	d.buffer.finalize_last_transaction()
 }
 
+pub fn (mut d Document) toggle_read_only() bool {
+	d.break_undo_group()
+	d.read_only = !d.read_only
+	return d.read_only
+}
+
 pub fn (mut d Document) undo() bool {
 	if d.read_only { return false }
 	d.break_undo_group()

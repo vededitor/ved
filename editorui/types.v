@@ -362,6 +362,10 @@ fn (mut editor Editor) cancel_paste() {
 }
 
 fn (mut editor Editor) request_paste(mode PasteMode) {
+	if editor.prompt == .none && editor.tabs[editor.active_tab].document.read_only {
+		editor.report('The document is read-only.')
+		return
+	}
 	if editor.paste_waiting {
 		editor.report('A clipboard request is still pending.')
 		return

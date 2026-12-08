@@ -52,6 +52,7 @@ enum EditorCommand {
 	select_to_start_of_paragraph
 	select_to_end_of_paragraph
 	line_ending
+	toggle_read_only
 	toggle_project
 	reveal_project_file
 	refresh_project
@@ -229,8 +230,17 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			editor.request_quit()
 			return
 		}
-		.undo { editor.tabs[active].document.undo() }
-		.redo { editor.tabs[active].document.redo() }
+		.undo, .redo {
+			if editor.tabs[active].document.read_only {
+				editor.report('The document is read-only.')
+				return
+			}
+			if command == .undo {
+				editor.tabs[active].document.undo()
+			} else {
+				editor.tabs[active].document.redo()
+			}
+		}
 		.find_text {
 			selected := editor.tabs[active].document.selected_text()
 			initial := if selected.len > 0 && !selected.contains('\n') {
@@ -271,6 +281,12 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.line_ending {
 			editor.open_line_ending_menu()
+			return
+		}
+		.toggle_read_only {
+			editor.cancel_paste()
+			read_only := editor.tabs[active].document.toggle_read_only()
+			editor.report(if read_only { 'Read-only mode on.' } else { 'Read-only mode off.' })
 			return
 		}
 		.toggle_project {
@@ -384,6 +400,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			return
 		}
 		.copy, .cut {
+			if command == .cut && editor.tabs[active].document.read_only {
+				editor.report('The document is read-only.')
+				return
+			}
 			has_selection := editor.tabs[active].document.has_selection()
 			text := if has_selection {
 				editor.tabs[active].document.selected_text()

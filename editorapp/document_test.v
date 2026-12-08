@@ -1454,6 +1454,19 @@ fn test_literal_find_replace_wraps_and_is_one_undo_transaction() {
 	assert document.text().contains('café')
 }
 
+fn test_read_only_replace_next_keeps_the_current_selection() {
+	mut document := new_document('before target after') or { panic(err) }
+	document.select_range('before'.len, 0)
+	assert document.toggle_read_only()
+	revision := document.revision()
+	query := 'target'
+	replacement := 'changed'
+	mut rejected := false
+	document.replace_next(&query, &replacement, SearchOptions{}) or { rejected = true }
+	assert rejected && document.revision() == revision
+	assert document.selected_text() == 'before' && document.cursor == 0
+}
+
 fn test_whole_word_matches_use_unicode_boundaries_and_update_the_preview() {
 	mut document := new_document('cafe cafe2 _cafe cafe\u0301 猫cafe cafe猫 ·cafe!\nСлово Слово_4') or { panic(err) }
 	query := 'cafe'

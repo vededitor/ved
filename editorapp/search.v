@@ -108,6 +108,7 @@ fn (d &Document) adjacent_match_range(query &string, backwards bool, options Sea
 }
 
 pub fn (mut d Document) replace_next(query &string, replacement &string, options SearchOptions) !bool {
+	if d.read_only { return error('The document is read-only.') }
 	validate_document_text(query)!
 	validate_document_text(replacement)!
 	if query.len == 0 { return false }

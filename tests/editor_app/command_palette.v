@@ -96,6 +96,47 @@ fn check_case_toggle_commands() ! {
 	println('editor integration: case toggles preserve selection direction and undo to the caret or original text')
 }
 
+fn check_read_only_mode() ! {
+	original := 'alpha\nbeta\n'
+	mut editor := editorui.new_editor(editorapp.new_document(original.clone())!, platform.headless(480, 320)!, 480, 320)!
+	control := platform.mod_control
+	shift := platform.mod_shift
+	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 6 })
+	send(mut editor, 0, 0, '!')
+	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 5 })
+	send(mut editor, platform.key_home, shift, '')
+	assert editor.document().selected_text() == 'beta'
+	revision := editor.document().revision()
+	open_command_palette(mut editor, 'Toggle Read-Only Mode')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().read_only
+	for key in [`x`, `v`, `z`] {
+		send(mut editor, u64(key), control, '')
+		assert editor.status == 'The document is read-only.'
+	}
+	send(mut editor, `z`, control | shift, '')
+	assert editor.status == 'The document is read-only.'
+	send(mut editor, 0, 0, 'blocked')
+	assert editor.status == 'The document is read-only.'
+	assert editor.document().revision() == revision && editor.document().selected_text() == 'beta'
+
+	send(mut editor, `n`, control, '')
+	assert !editor.document().read_only
+	send(mut editor, 0, 0, 'editable tab')
+	assert editor.document().text() == 'editable tab'
+	send(mut editor, platform.key_tab, control, '')
+	assert editor.document().read_only && editor.document().revision() == revision
+	open_command_palette(mut editor, 'Toggle Read-Only Mode')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && !editor.document().read_only
+	assert editor.document().selected_text() == 'beta'
+	send(mut editor, `z`, control, '')
+	assert editor.document().text() == original && editor.document().cursor == 'alpha'.len
+	send(mut editor, `z`, control | shift, '')
+	assert editor.document().text() == 'alpha!\nbeta\n'
+	println('editor integration: read-only mode protects edits per tab and keeps undo history')
+}
+
 fn check_command_palette(root &string) ! {
 	path := os.join_path(*root, 'palette.txt')
 	os.write_file(path, 'first\nsecond\n')!

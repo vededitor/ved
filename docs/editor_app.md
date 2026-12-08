@@ -66,6 +66,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Change line endings | Click LF or CRLF in the status bar, or press Ctrl+Shift+L |
 | Reload the active file from disk | Ctrl+Shift+R |
 | Undo / redo | Ctrl+Z / Ctrl+Shift+Z or Ctrl+Y |
+| Protect the active tab from edits | **Toggle Read-Only Mode** in the Command Palette |
 | Select all / copy / cut / paste | Ctrl+A / Ctrl+C / Ctrl+X / Ctrl+V |
 | Cut text through the end of the line | **Cut to End of Line** in the Command Palette |
 | Paste above the current or first selected line | Ctrl+Alt+V |
@@ -524,6 +525,11 @@ selection.
 
 ## File behavior
 
+Use **Toggle Read-Only Mode** to protect the active tab from editing, including
+Undo and Redo. You can still navigate, search, copy, save existing changes,
+and reload from disk. Run the command again to resume editing. The mode applies
+to the open tab and leaves the file's permissions intact.
+
 Opening and reloading validate UTF-8 and reject NUL-containing binary input.
 UTF-8 BOM and CRLF line endings are preserved. Opening a symbolic link records
 its resolved target. Save As rejects replacing a symbolic link.
@@ -903,6 +909,12 @@ checks. Document tests covered backward Unicode selections, CRLF, unterminated
 lines, and read-only buffers. The macOS AppKit suite, ownership checks, and
 ASan/UBSan passed with unmodified upstream **V 0.5.3 426acbc** at source revision
 `426acbccbc57094e11a7f9469f61c87ba26cf8c6`.
+
+Read-only mode passed live macOS AppKit and Linux arm64 X11 checks. Tests
+covered tab isolation, blocked edits, clipboard preservation on Cut, and Undo
+after unlocking. Ownership checks and ASan/UBSan passed with unmodified upstream
+**V 0.5.3 f39b235** at source revision
+`f39b2359ee2ca73986553831a681156b12cf28d6`.
 
 Cut to End of Line passed live Linux arm64 X11 Command Palette, clipboard,
 and undo checks, including cutting a single line break and restoring a backward

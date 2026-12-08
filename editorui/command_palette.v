@@ -59,6 +59,7 @@ const command_specs = [
 	CommandSpec{ .select_to_start_of_paragraph, 'Select to Start of Paragraph', 'Ctrl+Shift+Up' },
 	CommandSpec{ .select_to_end_of_paragraph, 'Select to End of Paragraph', 'Ctrl+Shift+Down' },
 	CommandSpec{ .line_ending, 'Change Line Endings', 'Ctrl+Shift+L' },
+	CommandSpec{ .toggle_read_only, 'Toggle Read-Only Mode', '' },
 	CommandSpec{ .toggle_project, 'Toggle Project Sidebar', 'Ctrl+Shift+E' },
 	CommandSpec{ .reveal_project_file, 'Reveal Active File in Project', '' },
 	CommandSpec{ .refresh_project, 'Refresh Project Tree', 'F5' },
