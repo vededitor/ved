@@ -9,23 +9,33 @@ pub struct FileMatch implements Copy {
 pub:
 	id    int
 	score f64
+pub mut:
+	literal bool
 }
 
 pub struct FileSearch implements Owned {
 pub mut:
-	matches []FileMatch
+	matches  []FileMatch
+	location ?FileLocation
 mut:
-	matcher   fuzzymatcher.Matcher
-	cancel    arc.Atomic[bool] = arc.new_atomic(false)
-	has_query bool
+	matcher      fuzzymatcher.Matcher
+	cancel       arc.Atomic[bool] = arc.new_atomic(false)
+	has_query    bool
+	literal_path string
 }
 
 pub fn file_search(query &string) FileSearch {
 	if query.len == 0 { return FileSearch{} }
-	return FileSearch{
-		matcher: fuzzymatcher.from_query(query, true, true)
-		has_query: true
+	mut search := FileSearch{ has_query: true }
+	if parsed := parse_path_location(query) {
+		pattern := (*query)[..parsed.path_end]
+		search.matcher = fuzzymatcher.from_query(&pattern, true, true)
+		search.location = parsed.location
+		search.literal_path = query.clone()
+	} else {
+		search.matcher = fuzzymatcher.from_query(query, true, true)
 	}
+	return search
 }
 
 // Scan shallow folders first. Keep the current directory listing between
@@ -92,4 +102,12 @@ pub fn (mut search FileSearch) match_batch(files &ProjectFiles, first int, end i
 		&files.files[first..end], mut search.matches, &search.cancel, fn (candidate &fuzzymatcher.StringCandidate, score f64, _ &[]int) FileMatch {
 		return FileMatch{ id: candidate.id, score: score }
 	})
+	if search.literal_path.len == 0 { return }
+	// An exact filename may have a suffix that looks like a location.
+	for mut found in search.matches {
+		path := &files.files[found.id].text
+		start := path.len - search.literal_path.len
+		found.literal = path.ends_with(search.literal_path)
+			&& (start == 0 || (*path)[start - 1] == os.path_separator[0])
+	}
 }

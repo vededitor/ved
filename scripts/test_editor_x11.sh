@@ -183,9 +183,12 @@ wait_for_tab moved.txt
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+p
-xdotool type --clearmodifiers --delay 15 'src/nstd'
+xdotool type --clearmodifiers --delay 15 'src/nstd:1:4'
 xdotool key --clearmodifiers Return
 wait_for_tab nested.txt
+xdotool key --clearmodifiers shift+End ctrl+c
+wait_for_clipboard 'ted file'
+printf 'X11 application: Find File opens a fuzzy result at its requested column\n'
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+shift+f

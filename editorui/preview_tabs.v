@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module editorui
 
+import editorapp
+
 fn (mut editor Editor) promote_preview_tab(index int) {
 	if !editor.tabs[index].preview { return }
 	editor.tabs[index].preview = false
@@ -16,15 +18,16 @@ fn (mut editor Editor) replaceable_preview_tab() ?int {
 	return none
 }
 
-fn (mut editor Editor) open_file_preview(path string) ! {
+fn (mut editor Editor) open_file_preview(path string, location ?editorapp.FileLocation) ! {
 	mut origin := editor.navigation_location()
 	if index := editor.tab_for_path(&path) {
 		editor.activate_tab(index)
 	} else {
 		tab := editor.read_file_tab(path, false)!
 		editor.insert_preview_tab(tab, mut origin)
-		editor.clamp_reopened_viewport() or {}
+		if location == none { editor.clamp_reopened_viewport() or {} }
 	}
+	if point := location { editor.go_to_location(point) }
 	editor.record_navigation(origin)
 	editor.remember_recent_file(editor.active_tab)
 }

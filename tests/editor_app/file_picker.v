@@ -83,7 +83,46 @@ fn check_file_picker(root &string) {
 	send(mut editor, platform.key_escape, 0, ''.to_owned())
 	assert editor.prompt == .none && editor.document().text() == 'edited config'
 	println('editor integration: incremental fuzzy file search, Unicode paths, duplicate names, and stale results passed')
+	check_file_picker_locations(root) or { panic(err) }
 	$if macos { check_file_picker_previews(root) or { panic(err) } }
+}
+
+fn check_file_picker_locations(root &string) ! {
+	project := os.join_path(*root, 'file-picker-locations')
+	folder := os.join_path(project, 'archive')
+	path := os.join_path(project, 'notes.txt')
+	literal := os.join_path(folder, 'notes.txt:4')
+	os.mkdir_all(folder)!
+	os.write_file(path, 'zero\nα🙂x\nthird\nfourth\n')!
+	os.write_file(literal, 'literal filename')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	editor.open_path(project.clone())!
+
+	open_picker(mut editor, 'ntxt:2:3')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(path)
+	assert editor.document().cursor == 'zero\nα🙂'.len && !editor.document().has_selection()
+	send(mut editor, `[`, platform.mod_control | platform.mod_alt, '')
+	assert editor.document().path.len == 0
+
+	open_picker(mut editor, 'notes.txt:2-3')
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 100, y: 156 })!
+	assert editor.prompt == .none && editor.document().selected_text() == 'α🙂x\nthird\n'
+	assert editor.document().cursor == editor.document().line_start(1)
+
+	open_picker(mut editor, 'notes.txt:99')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().cursor == editor.document().text().len
+
+	open_picker(mut editor, 'notes.txt:4')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(literal)
+	assert editor.document().cursor == 0
+
+	open_picker(mut editor, 'notes.txt:0')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .file_picker && editor.document().path == os.real_path(literal)
+	println('editor integration: Find File jumps to Unicode columns, selects ranges by mouse, and prioritizes literal filenames')
 }
 
 fn check_file_picker_previews(root &string) ! {

@@ -79,6 +79,7 @@ fn (mut picker FilePicker) add_matches() {
 	}
 	for found in picker.search.matches { picker.matches << found }
 	picker.matches.sort_with_compare(fn (a &editorapp.FileMatch, b &editorapp.FileMatch) int {
+		if a.literal != b.literal { return if a.literal { -1 } else { 1 } }
 		if a.score != b.score { return if a.score > b.score { -1 } else { 1 } }
 		return a.id - b.id
 	})
@@ -107,15 +108,16 @@ fn (mut editor Editor) move_file_match(rows int) {
 
 fn (mut editor Editor) open_file_match(preview bool) ! {
 	if editor.file_picker.matches.len == 0 { return }
-	id := editor.file_picker.matches[editor.file_picker.selected].id
-	relative := editor.file_picker.files.relative_path(id)
+	match_result := editor.file_picker.matches[editor.file_picker.selected]
+	location := if !match_result.literal { editor.file_picker.search.location } else { none }
+	relative := editor.file_picker.files.relative_path(match_result.id)
 	path := os.join_path(editor.file_picker.files.root, relative)
 	target := editorapp.document_path(&path)!
 	if preview {
-		editor.open_file_preview(target)!
+		editor.open_file_preview(target, location)!
 		editor.focus_document()
 	} else {
-		editor.open_file(target, false, none)!
+		editor.open_file(target, false, location)!
 	}
 	editor.dismiss_prompt()
 	editor.status = ''

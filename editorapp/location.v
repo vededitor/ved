@@ -14,6 +14,11 @@ pub:
 	end_line ?u32
 }
 
+struct PathLocation implements Copy {
+	path_end int
+	location FileLocation
+}
+
 pub struct OpenTarget implements Owned {
 pub:
 	path          string
@@ -165,32 +170,32 @@ fn existing_file_target(path &string) ?OpenTarget {
 }
 
 fn located_file(path &string) ?OpenTarget {
-	if range := located_line_range(path) { return range }
+	position := parse_path_location(path) or { return none }
+	base := (*path)[..position.path_end]
+	return existing_file_at_location(&base, position.location)
+}
+
+fn parse_path_location(path &string) ?PathLocation {
+	colon := path.last_index_u8(`:`)
+	if colon <= 0 { return none }
+	if range := parse_line_range(path, colon + 1) {
+		return PathLocation{ path_end: colon, location: range }
+	}
 	style := if os.path_separator == '\\' { utilpaths.PathStyle.windows } else { utilpaths.PathStyle.unix }
 	parsed := utilpaths.parse_position(path, style, utilpaths.UnicodeHooks{})
-	base := &parsed.path.raw
-	if parsed.row == none || base.len == 0 || base.len >= path.len || !path.starts_with(*base)
-		|| (*path)[base.len] != `:` {
-		return none
-	}
-	suffix := (*path)[base.len + 1..]
+	path_end := parsed.path.raw.len
+	valid := parsed.row != none && path_end > 0 && path_end < path.len
+		&& (*path)[path_end] == `:` && path.starts_with(parsed.path.raw)
+	drop_owned(parsed)
+	if !valid { return none }
+	suffix := (*path)[path_end + 1..]
 	// The translated parser accepts several diagnostic formats. Restrict this
 	// entry point to numeric colon suffixes so similar filenames remain literal.
 	for byte in suffix {
 		if byte != `:` && (byte < `0` || byte > `9`) { return none }
 	}
 	location := parse_line_location(&suffix) or { return none }
-	return existing_file_at_location(base, location)
-}
-
-fn located_line_range(path &string) ?OpenTarget {
-	colon := path.last_index_u8(`:`)
-	if colon <= 0 { return none }
-	location := parse_line_range(path, colon + 1) or { return none }
-	base := (*path)[..colon]
-	target := existing_file_at_location(&base, location)
-	drop_owned(base)
-	return target
+	return PathLocation{ path_end: path_end, location: location }
 }
 
 fn parse_line_range(text &string, start int) ?FileLocation {

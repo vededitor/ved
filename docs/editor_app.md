@@ -770,6 +770,9 @@ recently closed tabs, and expanded folders in the sidebar.
 
 Ctrl+P opens **Find File**. Type part of a filename or a relative path, then
 use the arrow keys and Enter to open a result. You can also click a result.
+Append `:line` or `:line:column` to jump to a location, or `:first-last` to
+select whole lines. Filenames that match the query including the suffix appear
+first and open at their current or restored caret position.
 On macOS, press **Option+Enter** to open the selected file in the reusable
 preview tab. Open the same result with Enter to keep it as a regular tab.
 The picker uses Zed's translated fuzzy matcher and shows the 50 best matches
@@ -1102,6 +1105,11 @@ Option+Enter in Find File opens the selected result in the macOS preview tab.
 Editor integration, live AppKit and Linux arm64 X11, ownership checks, and
 ASan/UBSan passed with upstream **V 0.5.3 589e007** at source revision
 `589e0077c88a54c048f079e31a08b42a17c32806`.
+
+Find File accepts line, column, and inclusive line-range suffixes. Editor
+integration, live AppKit and Linux arm64 X11, ownership checks, and ASan/UBSan
+passed with upstream **V 0.5.3 9fe6d9d** at source revision
+`9fe6d9dfcb3eeee223bf354eb22eaa1e28aa9886`.
 
 Keep Preview Tab works from the Command Palette and the tab context menu.
 Editor integration, live AppKit and Linux arm64 X11, ownership checks, and
