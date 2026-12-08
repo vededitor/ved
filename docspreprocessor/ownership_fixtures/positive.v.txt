@@ -12,4 +12,9 @@ fn main() {
 	assert book.items[0].chapter.content.contains('<code class="hljs">A</code>')
 	assert resources.manifest.actions[0].name == 'action'
 	assert issues.len == 0
+	path := '/docs/./page.html'.to_owned()
+	root := '/docs'.to_owned()
+	relative := docspreprocessor.pretty_path(&path, &root)
+	assert *relative == 'page.html'
+	assert path == '/docs/./page.html'
 }

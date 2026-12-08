@@ -4,6 +4,7 @@ module docspreprocessor
 import aidiscovery
 import keymapfile
 import os
+import utilpaths
 
 pub struct TitlePattern {}
 
@@ -25,15 +26,31 @@ fn (pattern &TitlePattern) find(contents &string) ?(int, int, string) {
 }
 
 pub fn pretty_path['a](path &'a string, root &string) &'a string {
-	trimmed := root.trim_right('/\\')
-	if *path == trimmed { return &path[path.len..] }
-	if path.starts_with(trimmed) && path.len > trimmed.len && (*path)[trimmed.len] in [
-		u8(`/`),
-		`\\`,
-	] {
-		return &path[trimmed.len + 1..]
+	return pretty_path_for_style(path, root, native_path_style())
+}
+
+fn native_path_style() utilpaths.PathStyle {
+	$if windows {
+		return .windows
 	}
-	return path
+	return .unix
+}
+
+// Path::strip_prefix compares complete components in the native platform's
+// syntax. Components normalize separators and nonleading dots for comparison;
+// the returned view retains interior bytes from the original borrowed path.
+fn pretty_path_for_style['a](path &'a string, root &string, style utilpaths.PathStyle) &'a string {
+	value := utilpaths.Path{ raw: path.clone(), style: style }
+	prefix := utilpaths.Path{ raw: root.clone(), style: style }
+	if !utilpaths.path_starts_with(&value, &prefix) { return path }
+	parts := utilpaths.components(&value)
+	base := utilpaths.components(&prefix)
+	if base.values.len == parts.values.len { return &path[path.len..] }
+	// Components::as_path trims ignored trailing components, while preserving
+	// the original root and leading separators when no prefix was consumed.
+	start := parts.values[base.values.len].start
+	end := parts.values.last().end
+	return &path[start..end]
 }
 
 pub fn extract_title_from_page(contents &string, path &string) !string {
@@ -77,11 +94,16 @@ fn discovery_items(book &Book) []aidiscovery.BookItem {
 			.separator { aidiscovery.BookItemKind.separator }
 		}
 		if item.kind == .chapter {
-			result << aidiscovery.BookItem{ kind: kind, name: item.chapter.name.clone(), content: item.chapter.content.clone(), source_path: if path := item.chapter.source_path {
-				?string(path.clone())
-			} else {
-				?string(none)
-			} }
+			result << aidiscovery.BookItem{
+				kind:        kind
+				name:        item.chapter.name.clone()
+				content:     item.chapter.content.clone()
+				source_path: if path := item.chapter.source_path {
+					?string(path.clone())
+				} else {
+					?string(none)
+				}
+			}
 		} else {
 			result << aidiscovery.BookItem{ kind: kind, name: item.name.clone() }
 		}
@@ -108,11 +130,17 @@ pub fn handle_postprocessing(mut context RenderContext, environment &Environment
 			// Rust DirEntry::file_type does not follow symbolic links.
 			info := os.lstat(path.clone()) or { return error('Failed to determine file type: ${err}') }
 			if info.get_filetype() == .directory { queue << path.clone() }
-			if info.get_filetype() == .regular && os.file_ext(path) == '.html' && name != 'toc.html' {
-				files << path.clone()
+			if info.get_filetype() == .regular && os.file_ext(path) == '.html' {
+				if name == 'toc.html' {
+					text := utilpaths.lossy_os(&path, native_path_style())
+					render_log(host, .info, 'Ignoring ${text}')
+				} else {
+					files << path.clone()
+				}
 			}
 		}
 	}
+	render_log(host, .info, 'Processing ${files.len} `.html` files')
 	items := discovery_items(&context.book)
 	pages := aidiscovery.docs_pages(&items)!
 	url := site_url(environment)
@@ -120,6 +148,8 @@ pub fn handle_postprocessing(mut context RenderContext, environment &Environment
 	for file in files {
 		original := os.read_file(file)!
 		mut contents := original.clone()
+		page_path := pretty_path(&file, &root_dir)
+		diagnostic_path := log_path(page_path)
 		mut description := ?string(none)
 		mut title := ?string(none)
 		if start, end, metadata := metadata_match(&contents) {
@@ -136,22 +166,23 @@ pub fn handle_postprocessing(mut context RenderContext, environment &Environment
 					'description' { description = value.text.clone() }
 					'title' { title = value.text.clone() }
 					else {
-						message := 'Unrecognized frontmatter key: ${kind} in ${*pretty_path(&file, &root_dir)}'
-						host.warning(&message)
+						render_log(host, .warning, 'Unrecognized frontmatter key: ${kind} in ${diagnostic_path}')
 					}
 				}
 			}
 			contents = contents[..start] + contents[end..]
 		}
 		meta_description := description or {
-			message := 'No meta description found for ${*pretty_path(&file, &root_dir)}'
-			host.warning(&message)
+			render_log(host, .warning, 'No meta description found for ${diagnostic_path}')
 			default_description.clone()
 		}
-		page_path := pretty_path(&file, &root_dir)
 		page_title := extract_title_from_page(&contents, page_path)!
-		meta_title := title or { default_title.clone() }
+		meta_title := title or {
+			render_log(host, .debug, 'No meta title found for ${diagnostic_path}')
+			default_title.clone()
+		}
 		full_title := page_title + ' | ' + meta_title
+		render_log(host, .trace, 'Updating ${diagnostic_path}')
 		contents = contents.replace('#description#', meta_description).replace('#amplitude_key#', environment.amplitude_key).replace('#consent_io_instance#', environment.consent_io_instance)
 		noindex := if environment.docs_channel in ['nightly', 'preview'] {
 			'<meta name="robots" content="noindex, nofollow">'

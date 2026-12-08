@@ -200,6 +200,8 @@ pub fn current_environment() Environment {
 // or rendering is synthesized when those services have not been attached.
 pub struct Host {
 pub:
+	setup_logging        fn (LogSetup)                         = default_log_setup
+	log                  fn (&LogEvent)                        = stderr_log
 	asset                fn (&string) !string                  = missing_asset
 	read_file            fn (&string) !string                  = read_file
 	warning              fn (&string)                          = warning
@@ -257,6 +259,8 @@ pub:
 }
 
 pub fn run(args &[]string, input &string, environment &Environment, host &Host) !CommandOutput {
+	host.setup_logging(.initialize)
+	host.setup_logging(.stderr_output)
 	if args.len > 0 && args[0] == 'supports' {
 		if args.len < 2 { return error('Required argument') }
 		return CommandOutput{ exit_code: if args[1] == 'not-supported' { 1 } else { 0 } }

@@ -1,0 +1,8 @@
+module main
+import docspreprocessor
+fn escape() &string {
+	path := '/docs/page.html'.to_owned()
+	root := '/docs'.to_owned()
+	return docspreprocessor.pretty_path(&path, &root) // expected: cannot return a reference to local storage
+}
+fn main() { println(*escape()) }

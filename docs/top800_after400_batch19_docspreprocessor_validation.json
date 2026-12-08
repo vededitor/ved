@@ -61,7 +61,7 @@
     "tests": [
       {
         "file": "docspreprocessor/behavior_test.v",
-        "behavior_groups": 10,
+        "behavior_groups": 12,
         "compile": "passed",
         "run": "passed",
         "asan_ubsan": "passed"
@@ -78,6 +78,12 @@
         "fixture": "docspreprocessor/ownership_fixtures/book_move.v.txt",
         "line": 7,
         "diagnostic": "build/top800_after400_batch19/docspreprocessor/docspreprocessor_book_move.v:7:10: error: use of moved value: `book`; move occurs because `book` has type `docspreprocessor.Book`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "docspreprocessor/ownership_fixtures/path_escape.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch19/docspreprocessor/docspreprocessor_path_escape.v:6:9: error: cannot return a reference to local storage `path`",
         "passed": true
       }
     ],
@@ -98,6 +104,18 @@
         "keymapfile/source_comments.v": "e36e3c72dc05fc4595123aa5bb780bcbb7111fc1e347e398e1fb461bfdd272a1",
         "keymapfile/types.v": "a98ea1f06953b2cad92df0ec87ea208958be0d48414d50be02797fc9921e8c38",
         "keymapfile/update.v": "1de8a749bc7b5fed45bd911afa40995219cfeabf5ec55b7762980661f3571782"
+      },
+      "utilpaths": {
+        "utilpaths/matcher.v": "da5382bece342d9ba4ee6cbc48c6558c9a18d51290457fcf9c76e58c4d18dce2",
+        "utilpaths/path_ops.v": "7f1b6ba2c123311d8fb8d50c926bd80446d604fd0615b33560556e4f21cf8995",
+        "utilpaths/position.v": "fc1d66ea1d3b07ac8404a1b1e6609b9dfb2d6106d9a47f087e0054eb17ac4d68",
+        "utilpaths/serialization.v": "ba0b3fd15859a92604a009e1c43fbe0a872f11ab752d20db2e5ae6560d7b5476",
+        "utilpaths/sorting.v": "3999ef91f94a0a28d16ce92349f3b477600ae7ef002f0a10d284cb15e23922fc",
+        "utilpaths/source_comments.v": "cb1cc079af5628156fa64e5d3220486a67bd26fa5df15ef9839d366efa7d60e5",
+        "utilpaths/traits.v": "f627946ee9ddbc33ea3853ffaf9447cadd91461fde1ee72dfeabb43914bf5124",
+        "utilpaths/types.v": "991cdda46260704c2772ede3df7c1fa7f64ceb285f993496ca4e81c8b59fcade",
+        "utilpaths/urls.v": "fdae3690b5c853e95d7d3e08614aa9c8ef33b9d989c7521bacdeb50d03debdbb",
+        "utilpaths/util_paths_test.v": "a38e70f51ebc75f7e87b2db8c9afc1ea5dc147bca7aa52ae3b37838fe0d3c989"
       }
     },
     "test_flags": [
@@ -122,7 +140,7 @@
         "asan_ubsan": "passed"
       }
     ],
-    "behavior_groups": 10
+    "behavior_groups": 12
   },
   "source_audit": {
     "rank": 409,
@@ -135,21 +153,23 @@
   },
   "fingerprints": {
     "docspreprocessor/actions.v": "9c433bd5e500f0f5b80896ad0e3fc843233d2b0731d2d0f5a084031dffab898d",
-    "docspreprocessor/behavior_test.v": "b2c6353af7a13b6fbefbd8dcf5ce3587552a69b4483eaa7d1419f5c60294d0d6",
+    "docspreprocessor/behavior_test.v": "c1688bce432f4568d40d6dea3e7e42fe3f2f909afd4d492431c3bbe782d686ff",
+    "docspreprocessor/logging.v": "68fb658805c47f46d92043476ca9745b66f14f44ea5ed668d71a40363c4f7e00",
     "docspreprocessor/ownership_fixtures/action_escape.v.txt": "7b6a67beda1925ea6d55c6f4ab6ed33ff5b26069761c84bff7f4daab66dc23f9",
     "docspreprocessor/ownership_fixtures/book_move.v.txt": "61fe774c2d586097d7b79ca90e253fb23c68d5126473766faf39f4e23328803a",
-    "docspreprocessor/ownership_fixtures/positive.v.txt": "a05ca4425ad3aff15424cd73d8e2febcc1c59ddac6b6f4d767b1d0d0ea17a6ab",
-    "docspreprocessor/postprocess.v": "ee00203513324d1046b712b5c7e4a9242c3e8b630db360092909dbf63915d253",
+    "docspreprocessor/ownership_fixtures/path_escape.v.txt": "20f6e4a1531c81c11ac1b90f2ec0ecd386b95b194f39b000fb962c7bc067214c",
+    "docspreprocessor/ownership_fixtures/positive.v.txt": "eb5f4a557e07d71a3d10c0f6ec40f99118171eb1a7e1c86fac953e73a67aa909",
+    "docspreprocessor/postprocess.v": "63738eb54f3c2e6901cebf8c4da10307906e5c866966058f296afbb48f723ae0",
     "docspreprocessor/preprocess.v": "309606d5fde95bd34b98c6e6743071962ad096c98c1ec8e4e1c3cdb198f2dc9e",
     "docspreprocessor/source_comments.v": "3a797dead1a384049bd3388789b1e8c83df2538137bff9d44570267a6fd887e6",
-    "docspreprocessor/types.v": "e7de215f1ebcdf302f613c1151ac21057fb894a6665869f6dfabff07fdb1c509",
-    "docspreprocessor/validator_checks.h": "6fff3087c3894234c2ad5346e2bc8c8a04f2fca25c94ba832b7fec375e9db18d"
+    "docspreprocessor/types.v": "3a352955bf0a74d23902e8b65571a2979d74a7296045b4d55b92b73d0a01a3e4",
+    "docspreprocessor/validator_checks.h": "eacd7006a22b6b5d57b032e029053cc08b4c5f67ea1a4540743639567906c664"
   },
   "validation_input_fingerprints": {
     "scripts/validate_top800_after400_batch19.py": "2144eb2fc7d70961e9affcb2ebd511de8c588d1068fc427cab7e8ae0f18c6951",
     "scripts/audit_top800_after400_batch19.py": "dad89871fa41f452f14d61b5828a3bd6bf99c678a45b56f985852c1eeaed56ed",
     "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
     "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
-    "docs/docspreprocessor_translation.json": "70552542b90867b81fc2b902eab137424402f5a66967b75a8b92f94439d5d4f1"
+    "docs/docspreprocessor_translation.json": "399da4b11b3902855c4eee21d9e39a226e245fd9b70624c536dadfd975abc31a"
   }
 }

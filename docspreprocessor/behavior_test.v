@@ -2,6 +2,7 @@ module docspreprocessor
 
 import keymapfile
 import os
+import utilpaths
 
 #include "@VMODROOT/docspreprocessor/validator_checks.h"
 
@@ -10,6 +11,10 @@ fn C.docs_validator_release(u64)
 fn C.docs_validator_count() int
 fn C.docs_record_owned_name(voidptr)
 fn C.docs_owned_name_released() int
+fn C.docs_log_reset()
+fn C.docs_log_record(int)
+fn C.docs_log_count() int
+fn C.docs_log_at(int) int
 
 fn drop_owned_resources_scope() {
 	resources := Resources{ manifest: ActionManifest{ actions: [ActionDef{ name: 'owned action'.to_owned() }] } }
@@ -270,4 +275,132 @@ fn test_borrowed_paths_title_pattern_command_supports_and_chapter_walk() {
 	mut book := make_book('text')
 	for_each_chapter_mut(mut book, uppercase_chapter)
 	assert book.items[0].chapter.content == 'TEXT'
+}
+
+fn assert_relative_path(path string, root string, expected string, style utilpaths.PathStyle) {
+	view := pretty_path_for_style(&path, &root, style)
+	assert *view == expected, '${path} relative to ${root}: ${*view}'
+	assert *pretty_path_for_style(&path, &root, style) == expected
+}
+
+fn test_pretty_path_component_matching_and_platform_rules() {
+	assert_relative_path('/docs/a.html', '', '/docs/a.html', .unix)
+	assert_relative_path('/docs//a.html', '/docs/', 'a.html', .unix)
+	assert_relative_path('/docs//./a.html', '//docs/.//', 'a.html', .unix)
+	assert_relative_path('/docs/./a//./b/./', '/docs', 'a//./b', .unix)
+	assert_relative_path('/docs/a.html', '/doc', '/docs/a.html', .unix)
+	assert_relative_path('/docs2/a', '/docs', '/docs2/a', .unix)
+	assert_relative_path('/docs/a', 'docs', '/docs/a', .unix)
+	assert_relative_path('./docs/a', 'docs', './docs/a', .unix)
+	assert_relative_path('./docs/a', './docs', 'a', .unix)
+	assert_relative_path('/docs/../a', '/docs', '../a', .unix)
+	assert_relative_path('/docs/a', '/docs/..', '/docs/a', .unix)
+	assert_relative_path(r'/docs\a', '/docs', r'/docs\a', .unix)
+	assert_relative_path(r'/docs\/a', r'/docs\', 'a', .unix)
+	assert_relative_path('/docs//', '/docs/', '', .unix)
+	assert_relative_path('/docs/a/./', '', '/docs/a', .unix)
+	assert_relative_path('//docs///a', '', '//docs///a', .unix)
+	assert_relative_path(r'C:\docs\\.\a.html', 'c:/docs/', 'a.html', .windows)
+	assert_relative_path(r'C:\Docs\a', r'c:\docs', r'C:\Docs\a', .windows)
+	assert_relative_path(r'C:\docs\a', 'C:', r'\docs\a', .windows)
+	assert_relative_path(r'C:docs\a', 'c:docs', 'a', .windows)
+	assert_relative_path(r'C:\docs\a', 'C:docs', r'C:\docs\a', .windows)
+	assert_relative_path(r'\\server\share\docs\a', '//server/share/docs', 'a', .windows)
+	assert_relative_path(r'\\SERVER\share\docs\a', r'\\server\share', r'\\SERVER\share\docs\a', .windows)
+	assert_relative_path(r'\\?\C:\docs\.\a', r'\\?\c:\docs', r'.\a', .windows)
+	assert_relative_path(r'\\?\C:\docs/a', r'\\?\c:\docs', r'\\?\C:\docs/a', .windows)
+	path := '/docs/a.html'.to_owned()
+	empty := ''.to_owned()
+	assert *pretty_path(&path, &empty) == path
+}
+
+fn fixture_log_setup(step LogSetup) {
+	C.docs_log_record(if step == .initialize { 1 } else { 2 })
+}
+
+fn fixture_logged_context(input &string) !RenderContext {
+	assert *input == 'render request'
+	C.docs_log_record(3)
+	return RenderContext{
+		book:        make_book('# Guide')
+		destination: os.join_path(os.getenv('TMPDIR'), 'docspreprocessor_logging')
+		outputs:     {
+			'zed-html': RenderOptions{ default_title: 'Zed', default_description: 'Fallback description' }
+		}
+	}
+}
+
+fn fixture_logging_render(mut context RenderContext) ! {
+	C.docs_log_record(4)
+	assert 'html' in context.outputs
+	os.mkdir_all(context.destination.clone())!
+	os.write_file(os.join_path(context.destination, 'guide.html'), '<html><head><title>Guide - Zed</title><meta content="#description#"></head><body><!-- ZED_META {"custom":"unused"} --></body></html>')!
+	os.write_file(os.join_path(context.destination, 'toc.html'), 'untouched')!
+}
+
+fn fixture_render_log(event &LogEvent) {
+	assert event.scope == 'render'
+	match event.level {
+		.info {
+			if event.message.starts_with('Ignoring ') {
+				assert event.message == 'Ignoring ' + os.join_path(os.getenv('TMPDIR'), 'docspreprocessor_logging', 'toc.html')
+				C.docs_log_record(5)
+			} else {
+				assert event.message == 'Processing 1 `.html` files'
+				C.docs_log_record(6)
+			}
+		}
+		.warning {
+			if event.message.starts_with('Unrecognized ') {
+				assert event.message == 'Unrecognized frontmatter key: custom in "guide.html"'
+				C.docs_log_record(7)
+			} else {
+				assert event.message == 'No meta description found for "guide.html"'
+				C.docs_log_record(8)
+			}
+		}
+		.debug {
+			assert event.message == 'No meta title found for "guide.html"'
+			C.docs_log_record(9)
+		}
+		.trace {
+			assert event.message == 'Updating "guide.html"'
+			C.docs_log_record(10)
+		}
+	}
+}
+
+fn test_logging_setup_scope_events_levels_and_source_order() {
+	root := os.join_path(os.getenv('TMPDIR'), 'docspreprocessor_logging')
+	defer { os.rmdir_all(root.clone()) or {} }
+	host := Host{ setup_logging: fixture_log_setup, log: fixture_render_log, parse_render_context: fixture_logged_context, render: fixture_logging_render }
+	environment := Environment{}
+	input := 'render request'
+	supports := ['supports', 'html']
+	C.docs_log_reset()
+	assert (run(&supports, &input, &environment, &host) or { panic(err) }).exit_code == 0
+	assert C.docs_log_count() == 2
+	assert C.docs_log_at(0) == 1
+	assert C.docs_log_at(1) == 2
+	bad := ['supports']
+	C.docs_log_reset()
+	if _ := run(&bad, &input, &environment, &host) {
+		assert false
+	} else {
+		assert err.msg() == 'Required argument'
+	}
+	assert C.docs_log_count() == 2
+	assert C.docs_log_at(0) == 1
+	assert C.docs_log_at(1) == 2
+	C.docs_log_reset()
+	postprocess := ['postprocess']
+	assert (run(&postprocess, &input, &environment, &host) or { panic(err) }).exit_code == 0
+	assert C.docs_log_count() == 10
+	for i in 0 .. 10 {
+		assert C.docs_log_at(i) == i + 1
+	}
+	contents := os.read_file(os.join_path(root, 'guide.html')) or { panic(err) }
+	assert contents.contains('<title>Guide | Zed</title>')
+	assert contents.contains('content="Fallback description"')
+	assert (os.read_file(os.join_path(root, 'toc.html')) or { panic(err) }) == 'untouched'
 }
