@@ -1,0 +1,209 @@
+{
+  "module": "agenttoolpicker",
+  "rank": 860,
+  "source_path": "crates/agent_ui/src/agent_configuration/tool_picker.rs",
+  "source_blob": "dc6371b0b18211c3938cfe30f612196b2d8d2a1f",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      391
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "builtin_tools",
+      "rust_owner": "impl ToolPicker",
+      "source_line": 23,
+      "file": "agenttoolpicker/picker.v",
+      "symbols": [
+        "builtin_tools"
+      ]
+    },
+    {
+      "rust": "mcp_tools",
+      "rust_owner": "impl ToolPicker",
+      "source_line": 32,
+      "file": "agenttoolpicker/picker.v",
+      "symbols": [
+        "mcp_tools"
+      ]
+    },
+    {
+      "rust": "focus_handle",
+      "rust_owner": "impl Focusable for ToolPicker",
+      "source_line": 45,
+      "file": "agenttoolpicker/picker.v",
+      "symbols": [
+        "ToolPicker.focus_handle"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for ToolPicker",
+      "source_line": 51,
+      "file": "agenttoolpicker/picker.v",
+      "symbols": [
+        "ToolPicker.render"
+      ]
+    },
+    {
+      "rust": "builtin_tools",
+      "rust_owner": "impl ToolPickerDelegate",
+      "source_line": 79,
+      "file": "agenttoolpicker/picker.v",
+      "symbols": [
+        "builtin_delegate_shared"
+      ],
+      "additional_targets": [
+        {
+          "file": "agenttoolpicker/picker.v",
+          "symbols": [
+            "builtin_delegate"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "mcp_tools",
+      "rust_owner": "impl ToolPickerDelegate",
+      "source_line": 104,
+      "file": "agenttoolpicker/picker.v",
+      "symbols": [
+        "mcp_delegate_shared"
+      ],
+      "additional_targets": [
+        {
+          "file": "agenttoolpicker/picker.v",
+          "symbols": [
+            "mcp_delegate"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl ToolPickerDelegate",
+      "source_line": 134,
+      "file": "agenttoolpicker/picker.v",
+      "symbols": [
+        "new_delegate"
+      ]
+    },
+    {
+      "rust": "name",
+      "rust_owner": "impl PickerDelegate for ToolPickerDelegate",
+      "source_line": 158,
+      "file": "agenttoolpicker/picker.v",
+      "symbols": [
+        "name"
+      ]
+    },
+    {
+      "rust": "match_count",
+      "rust_owner": "impl PickerDelegate for ToolPickerDelegate",
+      "source_line": 162,
+      "file": "agenttoolpicker/picker.v",
+      "symbols": [
+        "ToolPickerDelegate.match_count"
+      ]
+    },
+    {
+      "rust": "selected_index",
+      "rust_owner": "impl PickerDelegate for ToolPickerDelegate",
+      "source_line": 166,
+      "file": "agenttoolpicker/picker.v",
+      "symbols": [
+        "ToolPickerDelegate.selected_index"
+      ]
+    },
+    {
+      "rust": "set_selected_index",
+      "rust_owner": "impl PickerDelegate for ToolPickerDelegate",
+      "source_line": 170,
+      "file": "agenttoolpicker/picker.v",
+      "symbols": [
+        "ToolPickerDelegate.set_selected_index"
+      ]
+    },
+    {
+      "rust": "can_select",
+      "rust_owner": "impl PickerDelegate for ToolPickerDelegate",
+      "source_line": 179,
+      "file": "agenttoolpicker/picker.v",
+      "symbols": [
+        "ToolPickerDelegate.can_select"
+      ]
+    },
+    {
+      "rust": "placeholder_text",
+      "rust_owner": "impl PickerDelegate for ToolPickerDelegate",
+      "source_line": 183,
+      "file": "agenttoolpicker/picker.v",
+      "symbols": [
+        "ToolPickerDelegate.placeholder_text"
+      ]
+    },
+    {
+      "rust": "update_matches",
+      "rust_owner": "impl PickerDelegate for ToolPickerDelegate",
+      "source_line": 191,
+      "file": "agenttoolpicker/picker.v",
+      "symbols": [
+        "ToolPickerDelegate.update_matches"
+      ],
+      "additional_targets": [
+        {
+          "file": "agenttoolpicker/picker.v",
+          "symbols": [
+            "MatchTask.compute",
+            "ToolPickerDelegate.apply_matches"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "confirm",
+      "rust_owner": "impl PickerDelegate for ToolPickerDelegate",
+      "source_line": 242,
+      "file": "agenttoolpicker/picker.v",
+      "symbols": [
+        "ToolPickerDelegate.confirm"
+      ],
+      "additional_targets": [
+        {
+          "file": "agenttoolpicker/picker.v",
+          "symbols": [
+            "SettingsWrite.apply"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "dismissed",
+      "rust_owner": "impl PickerDelegate for ToolPickerDelegate",
+      "source_line": 327,
+      "file": "agenttoolpicker/picker.v",
+      "symbols": [
+        "ToolPickerDelegate.dismissed"
+      ]
+    },
+    {
+      "rust": "render_match",
+      "rust_owner": "impl PickerDelegate for ToolPickerDelegate",
+      "source_line": 333,
+      "file": "agenttoolpicker/picker.v",
+      "symbols": [
+        "ToolPickerDelegate.render_match"
+      ]
+    }
+  ],
+  "comments": [],
+  "ownership": "Canonical constructors consume existing shared name owners and clone existing shared registry server IDs without replacing their allocations. Owned delegates and immutable shared item collections, weak target upgrades, consuming background tasks/results, retained filesystem/default profile capture for settings writes, explicit resource destruction.",
+  "adapters": [
+    "Host: native Picker creation/focus, dismissal emission, asynchronous settings-file writer accepting an owned SettingsWrite.",
+    "MatchTask.compute and apply_matches expose background/UI executor phases while preserving live target and current selection semantics.",
+    "ModelSelection is an opaque lossless encoded setting value, cloned unchanged as in source.",
+    "RenderedPicker and RenderedMatch are complete typed native rendering commands."
+  ]
+}

@@ -1,0 +1,12 @@
+module main
+import agenttoolpicker
+fn release(_ u64) {}
+fn main() {
+	parent:=agenttoolpicker.resource(1,release)
+	picker:=agenttoolpicker.resource(2,release)
+	delegate:=agenttoolpicker.builtin_delegate(['read'],agenttoolpicker.resource(3,release),'p',agenttoolpicker.ProfileSettings{},&parent)
+	task:=delegate.update_matches('read',&picker)
+	result:=task.compute()
+	_ = task.compute() // expected: use of moved value: `task`
+	drop_owned(result)
+}

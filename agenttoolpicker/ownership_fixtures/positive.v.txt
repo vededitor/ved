@@ -1,0 +1,25 @@
+module main
+import agenttoolpicker
+import sync.arc
+fn release(_ u64) {}
+fn main() {
+	parent:=agenttoolpicker.resource(1,release)
+	picker:=agenttoolpicker.resource(2,release)
+	fs:=agenttoolpicker.resource(3,release)
+	weak:=fs.downgrade()
+	name:=arc.new('read'.clone())
+	weak_name:=name.downgrade()
+	mut delegate:=agenttoolpicker.builtin_delegate_shared([name],fs,'p',agenttoolpicker.ProfileSettings{},&parent)
+	retained:=weak_name.upgrade() or {panic('original shared name was not retained')}
+	assert *retained.get()=='read'
+	drop_owned(retained)
+	result:=delegate.update_matches('read',&picker).compute()
+	assert delegate.apply_matches(result,&picker)
+	assert delegate.match_count()==1 && delegate.can_select(0)
+	row:=delegate.render_match(0,true) or {panic('missing row')}
+	assert row.label=='read' && row.selected
+	drop_owned(delegate)
+	assert weak.upgrade()==none
+	assert weak_name.upgrade()==none
+	assert row.label=='read'
+}

@@ -1,0 +1,144 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c14e93e",
+    "launcher_version": "V 0.5.3 c14e93e",
+    "revision": "c14e93ee0cdade3ba3dde2d89482a8ae28f99278",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "c14e93e",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "9b75f1da6f7f8f27393d65553b765cacca53379f84bed2be37f85c312cb73bac",
+    "ownership_executable_sha256": "9b75f1da6f7f8f27393d65553b765cacca53379f84bed2be37f85c312cb73bac"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch3.py": "e07f1d9d42926e49071af6c361ae1675aced66f882de8555b1f9bc41cb00dd12",
+    "scripts/audit_after800_batch3.py": "71e9e65656d17ebf8feff54c372a7235622870dabc11389f33569a4848f5cbe8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/replsshkernel_translation.json": "bb2361ca6dc57fa5fa5d7aa5d28f12113f425b2ebbd0314e6c01575a9945d6be"
+  },
+  "source_audit": {
+    "rank": 846,
+    "module": "replsshkernel",
+    "source_path": "crates/repl/src/kernels/ssh_kernel.rs",
+    "source_blob": "c82c307c6ad2cfe02e0ec8af622b496550dcb4fa",
+    "production_functions": 10,
+    "production_comment_tokens": 5,
+    "passed": true
+  },
+  "module": {
+    "rank": 846,
+    "module": "replsshkernel",
+    "source_path": "crates/repl/src/kernels/ssh_kernel.rs",
+    "source_blob": "c82c307c6ad2cfe02e0ec8af622b496550dcb4fa",
+    "production_functions": 10,
+    "production_comment_tokens": 5,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "replsshkernel/behavior_test.v",
+        "behavior_groups": 11,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "replsshkernel/ownership_fixtures/move.v.txt",
+        "line": 14,
+        "diagnostic": "build/after800_batch3/agenttoolpicker_replsshkernel/replsshkernel_move.v:14:13: error: use of moved value: `spec.name`; move occurs because `spec.name` has type `string`, which does not implement `Copy`; value moved into function `replsshkernel.new_kernel`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "utilpaths": {
+        "utilpaths/matcher.v": "da5382bece342d9ba4ee6cbc48c6558c9a18d51290457fcf9c76e58c4d18dce2",
+        "utilpaths/path_ops.v": "7f1b6ba2c123311d8fb8d50c926bd80446d604fd0615b33560556e4f21cf8995",
+        "utilpaths/position.v": "fc1d66ea1d3b07ac8404a1b1e6609b9dfb2d6106d9a47f087e0054eb17ac4d68",
+        "utilpaths/serialization.v": "ba0b3fd15859a92604a009e1c43fbe0a872f11ab752d20db2e5ae6560d7b5476",
+        "utilpaths/sorting.v": "3999ef91f94a0a28d16ce92349f3b477600ae7ef002f0a10d284cb15e23922fc",
+        "utilpaths/source_comments.v": "cb1cc079af5628156fa64e5d3220486a67bd26fa5df15ef9839d366efa7d60e5",
+        "utilpaths/traits.v": "f627946ee9ddbc33ea3853ffaf9447cadd91461fde1ee72dfeabb43914bf5124",
+        "utilpaths/types.v": "991cdda46260704c2772ede3df7c1fa7f64ceb285f993496ca4e81c8b59fcade",
+        "utilpaths/urls.v": "fdae3690b5c853e95d7d3e08614aa9c8ef33b9d989c7521bacdeb50d03debdbb",
+        "utilpaths/util_paths_test.v": "a38e70f51ebc75f7e87b2db8c9afc1ea5dc147bca7aa52ae3b37838fe0d3c989"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "replsshkernel/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 11
+  },
+  "fingerprints": {
+    "replsshkernel/README.md": "327fe2abc79c2374eee8a486b4b4ccbe58fe6f1617aea5aecbd2931fc8aeb39a",
+    "replsshkernel/behavior_test.v": "a33a7bb3498cb4e0b408211c8f7c206401f2cc8e03cf0ae2df54b6d27e0e83a2",
+    "replsshkernel/connection_json.v": "4c6c3a70da8dd8146fc87f39c924375f564732b2a614461f8a4f765b9c295b69",
+    "replsshkernel/fixture.h": "8c0508c4446bbda3b76b1555753d87cdd03f64e5eea75b875d469b7cbb9095a6",
+    "replsshkernel/kernel.v": "cfeb9465c0fd28f70309fae7593292f513239a451ac86baef7a9a8538a41f433",
+    "replsshkernel/ownership_fixtures/move.v.txt": "1f927f7386ff62b160c5f73f763b13becd34f56f54139dfc3cbd4209f3854042",
+    "replsshkernel/ownership_fixtures/positive.v.txt": "1a03426d884b56ac9254569983cbbe53ea2c67120941dfcc693a8ab051d08cb2",
+    "replsshkernel/source_comments.v": "8729380fa75af1efaaae2bb41f79ed750145bd80252404d34993db547d92dccb",
+    "replsshkernel/types.v": "6ff5d2ec06a780abd47f82915e8e66828b1235752674d0cc4e8da9a50ec0d703"
+  }
+}

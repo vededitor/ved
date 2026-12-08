@@ -1,0 +1,148 @@
+{
+  "module": "replsshkernel",
+  "rank": 846,
+  "source_path": "crates/repl/src/kernels/ssh_kernel.rs",
+  "source_blob": "c82c307c6ad2cfe02e0ec8af622b496550dcb4fa",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      338
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl SshRunningKernel",
+      "source_line": 31,
+      "file": "replsshkernel/kernel.v",
+      "symbols": [
+        "new_kernel",
+        "KernelTask.wait",
+        "start_kernel",
+        "spawn_response",
+        "allocate_port",
+        "StreamTask.run",
+        "run_stream",
+        "wait_for_tunnel",
+        "connect_iopub"
+      ],
+      "additional_targets": [
+        {
+          "file": "replsshkernel/connection_json.v",
+          "symbols": [
+            "parse_connection_file",
+            "ConnectionDocument.port",
+            "ConnectionDocument.local",
+            "ConnectionDocument.pretty_json"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "request_tx",
+      "rust_owner": "impl RunningKernel for SshRunningKernel",
+      "source_line": 292,
+      "file": "replsshkernel/kernel.v",
+      "symbols": [
+        "SshRunningKernel.request_tx"
+      ]
+    },
+    {
+      "rust": "stdin_tx",
+      "rust_owner": "impl RunningKernel for SshRunningKernel",
+      "source_line": 296,
+      "file": "replsshkernel/kernel.v",
+      "symbols": [
+        "SshRunningKernel.stdin_tx"
+      ]
+    },
+    {
+      "rust": "working_directory",
+      "rust_owner": "impl RunningKernel for SshRunningKernel",
+      "source_line": 300,
+      "file": "replsshkernel/kernel.v",
+      "symbols": [
+        "SshRunningKernel.working_directory"
+      ]
+    },
+    {
+      "rust": "execution_state",
+      "rust_owner": "impl RunningKernel for SshRunningKernel",
+      "source_line": 304,
+      "file": "replsshkernel/kernel.v",
+      "symbols": [
+        "SshRunningKernel.execution_state"
+      ]
+    },
+    {
+      "rust": "set_execution_state",
+      "rust_owner": "impl RunningKernel for SshRunningKernel",
+      "source_line": 308,
+      "file": "replsshkernel/kernel.v",
+      "symbols": [
+        "SshRunningKernel.set_execution_state"
+      ]
+    },
+    {
+      "rust": "kernel_info",
+      "rust_owner": "impl RunningKernel for SshRunningKernel",
+      "source_line": 312,
+      "file": "replsshkernel/kernel.v",
+      "symbols": [
+        "SshRunningKernel.kernel_info"
+      ]
+    },
+    {
+      "rust": "set_kernel_info",
+      "rust_owner": "impl RunningKernel for SshRunningKernel",
+      "source_line": 316,
+      "file": "replsshkernel/kernel.v",
+      "symbols": [
+        "SshRunningKernel.set_kernel_info"
+      ]
+    },
+    {
+      "rust": "force_shutdown",
+      "rust_owner": "impl RunningKernel for SshRunningKernel",
+      "source_line": 320,
+      "file": "replsshkernel/kernel.v",
+      "symbols": [
+        "SshRunningKernel.force_shutdown",
+        "ShutdownTask.wait",
+        "wait_for_shutdown"
+      ]
+    },
+    {
+      "rust": "kill",
+      "rust_owner": "impl RunningKernel for SshRunningKernel",
+      "source_line": 335,
+      "file": "replsshkernel/kernel.v",
+      "symbols": [
+        "SshRunningKernel.kill"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 81,
+      "text": "// Setup SSH Tunneling - allocate local ports"
+    },
+    {
+      "source_line": 149,
+      "text": "// We might or might not need this, perhaps we can just wait for a second or test it this way"
+    },
+    {
+      "source_line": 162,
+      "text": "// giving the tunnel a moment to fully establish forwarding"
+    },
+    {
+      "source_line": 163,
+      "text": "// waiting same as WSL"
+    },
+    {
+      "source_line": 208,
+      "text": "// Parse connection info and create ZMQ connections"
+    }
+  ]
+}

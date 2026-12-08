@@ -1,0 +1,11 @@
+module main
+import agenttoolpicker
+import sync.arc
+fn release(_ u64) {}
+fn main() {
+	parent:=agenttoolpicker.resource(1,release)
+	names:=[arc.new('read'.clone())]
+	delegate:=agenttoolpicker.builtin_delegate_shared(names,agenttoolpicker.resource(3,release),'p',agenttoolpicker.ProfileSettings{},&parent)
+	_ = names.len // expected: use of moved value: `names`
+	drop_owned(delegate)
+}

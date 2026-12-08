@@ -1,0 +1,16 @@
+module main
+import replsshkernel as ssh
+import sync.arc
+struct Host {}
+fn release(id u64) {}
+fn (host &Host) project_client(id u64) arc.Arc[ssh.NativeLease] { return ssh.handle(3, release) }
+fn (host &Host) project_remote_client(id u64) []arc.Arc[ssh.NativeLease] { return []arc.Arc[ssh.NativeLease]{} }
+fn (host &Host) project_remote_id(id u64) ?u64 { return none }
+fn (mut host Host) new_kernel_task() ssh.NativeLease { return ssh.NativeLease{10, release} }
+fn main() {
+    mut host := Host{}
+    spec := ssh.SshRemoteKernelSpecification{name: 'python'.to_owned(), argv: ['python'.to_owned()]}
+    task := ssh.new_kernel(spec, '/work'.to_owned(), ssh.handle(1, release), ssh.handle(2, release), mut host)
+    println(spec.name) // expected: use of moved value: `spec.name`
+    drop_owned(task)
+}
