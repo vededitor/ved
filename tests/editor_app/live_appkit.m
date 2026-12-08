@@ -82,11 +82,11 @@ int zp_test_send_primary_drag(double x, double y, int option) {
     return send_pointer(x, y, 1, NSEventTypeLeftMouseDragged, YES, option ? NSEventModifierFlagOption : 0);
 }
 
-int zp_test_send_horizontal_scroll(int steps) {
+int zp_test_send_scroll(int horizontal, int vertical) {
     @autoreleasepool {
         NSView *view = NSApp.windows.firstObject.contentView;
         if (!view) return 0;
-        CGEventRef wheel = CGEventCreateScrollWheelEvent(NULL, kCGScrollEventUnitLine, 2, 0, -steps);
+        CGEventRef wheel = CGEventCreateScrollWheelEvent(NULL, kCGScrollEventUnitLine, 2, -vertical, -horizontal);
         if (!wheel) return 0;
         NSEvent *event = [NSEvent eventWithCGEvent:wheel];
         CFRelease(wheel);

@@ -821,7 +821,43 @@ fn check_document_scrollbar() ! {
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 40, y: 54 })!
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 40, y: 54 })!
 	assert editor.document().selected_text() == 'row 1\n' && editor.document().text() == text
-	println('editor integration: the document scrollbar pages, drags both ways, and preserves editing state')
+
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 120, y: 60, wheel_y: 100 })!
+	editor.frame()!
+	assert editor.document().selected_text() == 'row 1\n' && editor.document().revision() == revision
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 40, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 40, y: 54 })!
+	assert editor.document().selected_text() == 'row ${61 - rows}\n'
+
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 120, y: 60, wheel_y: -100 })!
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 40, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 40, y: 54 })!
+	assert editor.document().selected_text() == 'row 1\n'
+
+	editor.go_to_location(editorapp.FileLocation{ line: 59 })
+	open_command_palette(mut editor, 'Scroll Caret to Top')
+	send(mut editor, platform.key_enter, 0, '')
+	editor.frame()!
+	caret_at_top := editor.window.pixel_checksum()!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 120, y: 60, wheel_y: 1 })!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == caret_at_top
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 120, y: 60, wheel_y: -1 })!
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 40, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 40, y: 54 })!
+	assert editor.document().selected_text() == 'row 56\n'
+	println('editor integration: the vertical wheel and scrollbar stay within the first and last pages')
+}
+
+fn check_vertical_wheel_on_short_document() ! {
+	mut editor := editorui.new_editor(editorapp.new_document('first\nlast')!, platform.headless(260, 220)!, 260, 220)!
+	editor.frame()!
+	before := editor.window.pixel_checksum()!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 120, y: 60, wheel_y: 1 })!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == before
 }
 
 fn check_wrapped_document_scrollbar() ! {
@@ -846,7 +882,17 @@ fn check_wrapped_document_scrollbar() ! {
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 65, y: 54 })!
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 65, y: 54 })!
 	assert editor.document().cursor == starts[starts.len - rows]
-	println('editor integration: the scrollbar reaches the final display page of a single wrapped line')
+
+	send(mut editor, platform.key_home, platform.mod_control, '')
+	send(mut editor, platform.key_right, platform.mod_shift, '')
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 120, y: 60, wheel_y: 100 })!
+	editor.frame()!
+	assert editor.document().selected_text() == 'p'
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 65, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 65, y: 54 })!
+	assert editor.document().cursor == starts[starts.len - rows]
+	println('editor integration: the vertical wheel and scrollbar reach the final page of a single wrapped line')
 }
 
 fn check_horizontal_scrollbar() ! {

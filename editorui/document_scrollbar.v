@@ -46,14 +46,11 @@ fn document_scrollbar_position(line DisplayLine) f64 {
 }
 
 fn (mut editor Editor) document_scrollbar_layout(top DisplayLine) VerticalScrollbar {
-	last_row := editor.tabs[editor.active_tab].document.line_count() - 1
-	end := editor.tabs[editor.active_tab].document.line_end(last_row) - editor.tabs[editor.active_tab].document.line_start(last_row)
-	last := editor.display_line(last_row, end) or { return VerticalScrollbar{} }
-	last_top := editor.offset_display_line(last, 1 - editor.visible_rows()) or { return VerticalScrollbar{} }
+	last_top := editor.last_page_top() or { return VerticalScrollbar{} }
 	last_position := document_scrollbar_position(last_top)
 	if last_position == 0 { return VerticalScrollbar{} }
 	track := editor.document_scrollbar_track()
-	extent := f64(last_row + 1)
+	extent := f64(editor.tabs[editor.active_tab].document.line_count())
 	height := scrollbar_thumb_length(track.height, extent - last_position, extent)
 	ratio := fmin(1, document_scrollbar_position(top) / last_position)
 	return VerticalScrollbar{

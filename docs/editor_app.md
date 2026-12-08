@@ -694,8 +694,9 @@ The renderer paints tabs with unsaved-change indicators, text, selection and
 search highlights, a caret, line numbers, and a status bar. The viewport scrolls
 vertically and horizontally and follows the caret after editing or navigation.
 Drag the vertical scrollbar thumb to move through the document, or click its
-track to scroll a page. The scrollbar leaves the caret and selection in place
-and works with wrapped lines.
+track to scroll a page. The wheel, trackpad, and scrollbar all stop at the
+final full page, including when a line wraps, and preserve the caret and
+selection.
 With soft wrap off, a horizontal scrollbar appears when a visible line extends
 past the viewport. Drag its thumb or click its track to pan without moving the
 caret or selection. Horizontal wheel and trackpad scrolling stop at the right
@@ -967,6 +968,12 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+Vertical wheel scrolling passed live macOS AppKit and Linux arm64 X11 input
+checks. Integration tests covered short files, selection preservation, the
+last page of a wrapped line, and scrolling back from a caret placed near the
+end. Ownership checks and ASan/UBSan passed with unmodified upstream
+**V 0.5.3 e80356a** at source revision `e80356a3a7e669ab0cb70a6a72cd44650de5c3b3`.
 
 Bounded horizontal scrolling passed live macOS AppKit and Linux arm64 X11
 input checks. Integration tests covered short files, soft wrap, selection

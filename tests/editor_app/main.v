@@ -200,6 +200,7 @@ fn main() {
 	check_scroll_caret_commands() or { panic(err) }
 	check_scroll_caret_at_wrap_boundary() or { panic(err) }
 	check_document_scrollbar() or { panic(err) }
+	check_vertical_wheel_on_short_document() or { panic(err) }
 	check_wrapped_document_scrollbar() or { panic(err) }
 	check_horizontal_scrollbar() or { panic(err) }
 	check_horizontal_wheel() or { panic(err) }

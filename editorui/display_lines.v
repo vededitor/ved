@@ -111,10 +111,29 @@ fn (mut editor Editor) set_display_top(line DisplayLine) {
 	editor.tabs[editor.active_tab].scroll_column = line.start
 }
 
-fn (mut editor Editor) scroll_display(rows int) ! {
-	if rows == 0 { return }
+fn (mut editor Editor) last_page_top() !DisplayLine {
+	document := &editor.tabs[editor.active_tab].document
+	last_row := document.line_count() - 1
+	end := document.line_end(last_row) - document.line_start(last_row)
+	last := editor.display_line(last_row, end)!
+	return editor.offset_display_line(last, 1 - editor.visible_rows())
+}
+
+fn (mut editor Editor) scroll_display(rows int) !bool {
+	if rows == 0 { return false }
 	top := editor.first_display_line()!
-	editor.set_display_top(editor.offset_display_line(top, rows)!)
+	mut next := editor.offset_display_line(top, rows)!
+	if rows > 0 {
+		last_top := editor.last_page_top()!
+		if last_top.precedes(next) {
+			// A caret placement command can position the viewport past the last
+			// page. Only upward scrolling should move it from there.
+			next = if top.precedes(last_top) { last_top } else { top }
+		}
+	}
+	if next == top { return false }
+	editor.set_display_top(next)
+	return true
 }
 
 fn (mut editor Editor) scroll_caret_to_viewport_row(row int) ! {

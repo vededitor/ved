@@ -60,7 +60,7 @@ fn (mut editor Editor) advance_document_drag_scroll() ! {
 	}
 	now := time.sys_mono_now()
 	if now < scroll.next_tick { return }
-	vertical := editor.scroll_document_drag_vertical(scroll.vertical)!
+	vertical := editor.scroll_display(scroll.vertical)!
 	// A diagonal drag measures the new row underneath the pointer.
 	horizontal := editor.scroll_document_drag_horizontal(scroll.horizontal, scroll.y)!
 	if !vertical && !horizontal {
@@ -74,22 +74,6 @@ fn (mut editor Editor) advance_document_drag_scroll() ! {
 	} else {
 		editor.update_mouse_selection(scroll.x, scroll.y)!
 	}
-}
-
-fn (mut editor Editor) scroll_document_drag_vertical(direction int) !bool {
-	if direction == 0 { return false }
-	top := editor.first_display_line()!
-	if direction > 0 {
-		// Stop once the last display row fits without scrolling it to the top.
-		last := editor.offset_display_line(top, editor.visible_rows() - 1)!
-		if last.row == editor.tabs[editor.active_tab].document.line_count() - 1 && last.end == last.line_end {
-			return false
-		}
-	}
-	next := editor.offset_display_line(top, direction)!
-	if next == top { return false }
-	editor.set_display_top(next)
-	return true
 }
 
 fn (mut editor Editor) scroll_document_drag_horizontal(direction int, y f64) !bool {
