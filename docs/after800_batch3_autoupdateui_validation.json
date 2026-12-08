@@ -1,0 +1,131 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c14e93e",
+    "launcher_version": "V 0.5.3 c14e93e",
+    "revision": "c14e93ee0cdade3ba3dde2d89482a8ae28f99278",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "c14e93e",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "9b75f1da6f7f8f27393d65553b765cacca53379f84bed2be37f85c312cb73bac",
+    "ownership_executable_sha256": "9b75f1da6f7f8f27393d65553b765cacca53379f84bed2be37f85c312cb73bac"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch3.py": "e07f1d9d42926e49071af6c361ae1675aced66f882de8555b1f9bc41cb00dd12",
+    "scripts/audit_after800_batch3.py": "71e9e65656d17ebf8feff54c372a7235622870dabc11389f33569a4848f5cbe8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/autoupdateui_translation.json": "7110a7e53b3224d20bf1402cd56602e4dd9110c071738323c436fe53d70adcfd"
+  },
+  "source_audit": {
+    "rank": 861,
+    "module": "autoupdateui",
+    "source_path": "crates/auto_update_ui/src/auto_update_ui.rs",
+    "source_blob": "c900fc123ac6c4fe415f6ae23360a2fc305e7cea",
+    "production_functions": 13,
+    "production_comment_tokens": 3,
+    "passed": true
+  },
+  "module": {
+    "rank": 861,
+    "module": "autoupdateui",
+    "source_path": "crates/auto_update_ui/src/auto_update_ui.rs",
+    "source_blob": "c900fc123ac6c4fe415f6ae23360a2fc305e7cea",
+    "production_functions": 13,
+    "production_comment_tokens": 3,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "autoupdateui/behavior_test.v",
+        "behavior_groups": 14,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "autoupdateui/ownership_fixtures/workspace_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/after800_batch3/autoupdateui/autoupdateui_workspace_move.v:8:10: error: use of moved value: `workspace`; move occurs because `workspace` has type `autoupdateui.Handle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "autoupdateui/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 14
+  },
+  "fingerprints": {
+    "autoupdateui/announcement.v": "13ed8e50fca9f8026ac6d48e69a7ed05a97113f97f2dbe54206386eacc7226ef",
+    "autoupdateui/application.v": "ea5520fc1a02b665649d22acf04734ca4f0df7f4eb78a7ba3c48c5f07a9f5c27",
+    "autoupdateui/behavior_test.v": "a57366eb4820dd7e90221ceae9d61b8dbf0971146c5a21a393953a15359a0fa6",
+    "autoupdateui/native.v": "746cdff926db2565da9675672ca2eddb91040fa1fea4a3a7c8b97c9c5e692a7b",
+    "autoupdateui/ownership_fixtures/positive.v.txt": "17e211b4006f3da0675075029a0a6f1bd72373ee50a3376f73572f566d728ba8",
+    "autoupdateui/ownership_fixtures/workspace_move.v.txt": "e894a549977dd731c205172e3424eab440b41783ebd91ef89d3a5c0e8b9f5f6d",
+    "autoupdateui/ownership_test_abi.h": "423a116b87551dceb85eed9584cc3174b82637ecae8b3655cb0beb29c0e8c01e",
+    "autoupdateui/release_notes.v": "517cd623671503e0bd8da3eb0cd818e8ef779687be2acad2ceb517a059d81c87",
+    "autoupdateui/source_comments.v": "7e71eb4a0872cbea181f42f4e5573cee819cde6a9efc61299fb1f8c7e3873a07"
+  }
+}

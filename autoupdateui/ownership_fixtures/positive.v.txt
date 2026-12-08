@@ -1,0 +1,17 @@
+module main
+import autoupdateui
+fn release_native(_ u64) {}
+fn released_workspace() autoupdateui.WeakHandle {
+	workspace := autoupdateui.new_handle(7, .workspace, release_native)
+	copy := workspace.clone()
+	assert copy.id() == 7 && copy.native().kind == .workspace
+	return workspace.downgrade()
+}
+fn main() {
+	weak := released_workspace()
+	assert weak.upgrade() == none
+	version := autoupdateui.Version{major: 1, minor: 22, pre: 'preview.1', build: 'sha'}
+	assert version.release().str() == '1.22.0'
+	failure := autoupdateui.ReleaseNotesError{url: 'https://zed.dev/releases/stable'}
+	assert failure.primary_action().kind == .link
+}

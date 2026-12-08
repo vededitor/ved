@@ -1,0 +1,105 @@
+{
+  "module": "debuggerdropdownmenus",
+  "rank": 848,
+  "source_path": "crates/debugger_ui/src/dropdown_menus.rs",
+  "source_blob": "398ba985541e45461a10155a1af7d809a8d2b61c",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      333
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "label_element",
+      "rust_owner": "impl SessionListEntry",
+      "source_line": 20,
+      "file": "debuggerdropdownmenus/menus.v",
+      "symbols": [
+        "SessionListEntry.label_element"
+      ],
+      "additional_targets": [
+        {
+          "file": "debuggerdropdownmenus/menus.v",
+          "symbols": [
+            "label_element"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "dropdown_label",
+      "rust_owner": "impl DebugPanel",
+      "source_line": 81,
+      "file": "debuggerdropdownmenus/menus.v",
+      "symbols": [
+        "dropdown_label"
+      ]
+    },
+    {
+      "rust": "render_session_menu",
+      "rust_owner": "impl DebugPanel",
+      "source_line": 87,
+      "file": "debuggerdropdownmenus/menus.v",
+      "symbols": [
+        "DebugPanel.render_session_menu"
+      ],
+      "additional_targets": [
+        {
+          "file": "debuggerdropdownmenus/menus.v",
+          "symbols": [
+            "render_session_menu",
+            "entries_for_panel",
+            "SessionMenuEntry.activate"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "render_session_menu_entry",
+      "rust_owner": "impl DebugPanel",
+      "source_line": 220,
+      "file": "debuggerdropdownmenus/menus.v",
+      "symbols": [
+        "render_session_menu_entry"
+      ],
+      "additional_targets": [
+        {
+          "file": "debuggerdropdownmenus/menus.v",
+          "symbols": [
+            "CloseAction.click",
+            "SessionMenuEntry.render_target",
+            "session_render_target",
+            "render_session_target"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "render_thread_dropdown",
+      "rust_owner": "impl DebugPanel",
+      "source_line": 273,
+      "file": "debuggerdropdownmenus/menus.v",
+      "symbols": [
+        "DebugPanel.render_thread_dropdown"
+      ],
+      "additional_targets": [
+        {
+          "file": "debuggerdropdownmenus/menus.v",
+          "symbols": [
+            "render_thread_dropdown",
+            "ThreadMenuEntry.activate"
+          ]
+        }
+      ]
+    }
+  ],
+  "comments": [],
+  "ownership": "Arc native entity owners; independently retained weak panel/context-menu/ancestor/leaf render targets, strong session activation and running-state captures; consumed optional-session arrays; explicit aggregate cleanup and callback-upgrade release, including partial render upgrades.",
+  "adapters": [
+    "Host session/running readers, native context-menu construction, activate/close/cancel/select actions.",
+    "SessionMenu/RenderedEntry/ThreadMenu: full typed render plans for the missing native UI.",
+    "utilcore.truncate_and_trailoff: existing exact character-based truncation helper."
+  ]
+}

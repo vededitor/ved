@@ -1,0 +1,12 @@
+module main
+import debuggerdropdownmenus
+fn release(_ u64) {}
+fn main() {
+	leaf:=debuggerdropdownmenus.entity(7,release)
+	weak:=leaf.downgrade()
+	entry:=debuggerdropdownmenus.SessionListEntry{leaf:leaf.clone()}
+	drop_owned(leaf)
+	assert entry.leaf.get().id==7
+	drop_owned(entry)
+	assert weak.upgrade()==none
+}

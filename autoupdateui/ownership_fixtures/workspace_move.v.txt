@@ -1,0 +1,9 @@
+module main
+import autoupdateui
+fn release_native(_ u64) {}
+fn consume(workspace autoupdateui.Handle) { assert workspace.id() == 7 }
+fn main() {
+	workspace := autoupdateui.new_handle(7, .workspace, release_native)
+	consume(workspace)
+	println(workspace.id()) // expected: use of moved value: `workspace`
+}

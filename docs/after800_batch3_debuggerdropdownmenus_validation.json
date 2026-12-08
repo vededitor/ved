@@ -1,0 +1,145 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c14e93e",
+    "launcher_version": "V 0.5.3 c14e93e",
+    "revision": "c14e93ee0cdade3ba3dde2d89482a8ae28f99278",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "c14e93e",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "9b75f1da6f7f8f27393d65553b765cacca53379f84bed2be37f85c312cb73bac",
+    "ownership_executable_sha256": "9b75f1da6f7f8f27393d65553b765cacca53379f84bed2be37f85c312cb73bac"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch3.py": "e07f1d9d42926e49071af6c361ae1675aced66f882de8555b1f9bc41cb00dd12",
+    "scripts/audit_after800_batch3.py": "71e9e65656d17ebf8feff54c372a7235622870dabc11389f33569a4848f5cbe8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/debuggerdropdownmenus_translation.json": "0dd3349812671a1bd91c0d787bc2b0deccc4827f9e9300f1a039cad5a73c3715"
+  },
+  "source_audit": {
+    "rank": 848,
+    "module": "debuggerdropdownmenus",
+    "source_path": "crates/debugger_ui/src/dropdown_menus.rs",
+    "source_blob": "398ba985541e45461a10155a1af7d809a8d2b61c",
+    "production_functions": 5,
+    "production_comment_tokens": 0,
+    "passed": true
+  },
+  "module": {
+    "rank": 848,
+    "module": "debuggerdropdownmenus",
+    "source_path": "crates/debugger_ui/src/dropdown_menus.rs",
+    "source_blob": "398ba985541e45461a10155a1af7d809a8d2b61c",
+    "production_functions": 5,
+    "production_comment_tokens": 0,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "debuggerdropdownmenus/behavior_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "debuggerdropdownmenus/ownership_fixtures/move.v.txt",
+        "line": 7,
+        "diagnostic": "build/after800_batch3/agenttoolpicker_debuggerdropdownmenus/debuggerdropdownmenus_move.v:7:10: error: use of moved value: `entry`; move occurs because `entry` has type `debuggerdropdownmenus.SessionListEntry`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "utilcore": {
+        "utilcore/assets.v": "6c06f9648ad33e8190f01574426d1f04b5c3c67d532f74a58b17bda16f9b02d9",
+        "utilcore/assets_test.v": "32e8320e989ec26e38556b59f32f0fb09222997f0df7a0f6785c31dc30cafa01",
+        "utilcore/behavior_test.v": "fdb338b57dd67fc32f2620079a4291c3156712c0a1e1b2ffaf536776c244c70e",
+        "utilcore/cells.v": "139ad4907a53dbddf407fc666ee55ff983e232bfea5f7b17d5098d787229840a",
+        "utilcore/collections.v": "4ad7c5ebbdfd84760ff90e7eeb805eac49b3933584fb209c25515b7a1a63ea73",
+        "utilcore/json.v": "fce5e8021fe4198c434ade32e01bab40a7211dfb7915423f85c805b72200c7a3",
+        "utilcore/ownership_fixtures/text_escape.v.txt": "ef6a4f170d97e11395578a9e09762d04f301f95dafa2a5202f00c3b005fa5ff7",
+        "utilcore/ownership_fixtures/text_move.v.txt": "39f17cd147fb4401e76d5c0b3d44617cf23efb049b31d16c01b697f81cc3e4b2",
+        "utilcore/ownership_fixtures/text_positive.v.txt": "e960f3664be700109aeb7546da6f11e4d3a55a679987bee26d200ed6a9d0e3e9",
+        "utilcore/platform.v": "5d426903e71e38f19f6036ba4a0f6cbb4e5fd57299b4ff8452d8701efff52c39",
+        "utilcore/platform_test.v": "e69fcef3e81aa0be1fb35ec18b4b627ddbcfe5aedadfdbd176d555500e63586d",
+        "utilcore/source_comments.v": "ef3f556756b3fd924cf0d04e25ba2f9791775d8cd355131ceae7d5a8546163e6",
+        "utilcore/text.v": "46e479e67e9baa03c65e596a0a2fd4eaf0c0954619709f04ac9ac339d9b9145d",
+        "utilcore/unicode.v": "df19edbd12fbb9c007aa13684216d11363421f5a8f8be4ac2ab37750976a7ac0"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "debuggerdropdownmenus/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "debuggerdropdownmenus/README.md": "487be7f17d38e98fe557b23a38de20793e6cac945bdf9796c737bcd93f4835f6",
+    "debuggerdropdownmenus/behavior_test.v": "6a01781582545e790f0d32d69ba8a323aa05aedc8b105dce90b830bf0de041c2",
+    "debuggerdropdownmenus/menus.v": "65d0ae7f9637d5af95f38cf550456a86301297bebb3e4a6ee9eabd6688596ac5",
+    "debuggerdropdownmenus/ownership_checks/counters.h": "3cb919f569f175b2f5a857615bf8cd6cb481a8646f298962f09e5c9f1e81699f",
+    "debuggerdropdownmenus/ownership_fixtures/move.v.txt": "46a9e354e55f9a0ee3f5b43f7417000f91442d04318782bd45b29393d583e5ea",
+    "debuggerdropdownmenus/ownership_fixtures/positive.v.txt": "9b33982e4166c0827b2e5ffa3d1f09548d7f8896804dbb31ab445fa9f1cb0a9e"
+  }
+}

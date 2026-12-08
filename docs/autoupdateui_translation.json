@@ -1,0 +1,161 @@
+{
+  "module": "autoupdateui",
+  "rank": 861,
+  "source_path": "crates/auto_update_ui/src/auto_update_ui.rs",
+  "source_blob": "c900fc123ac6c4fe415f6ae23360a2fc305e7cea",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      373
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "init",
+      "rust_owner": "free",
+      "source_line": 35,
+      "file": "autoupdateui/application.v",
+      "symbols": [
+        "init",
+        "Application.workspace_created"
+      ]
+    },
+    {
+      "rust": "notify_release_notes_failed_to_show",
+      "rust_owner": "free",
+      "source_line": 60,
+      "file": "autoupdateui/release_notes.v",
+      "symbols": [
+        "notify_release_notes_failed_to_show"
+      ]
+    },
+    {
+      "rust": "primary_message",
+      "rust_owner": "free",
+      "source_line": 72,
+      "file": "autoupdateui/release_notes.v",
+      "symbols": [
+        "ReleaseNotesError.primary_message"
+      ]
+    },
+    {
+      "rust": "severity",
+      "rust_owner": "free",
+      "source_line": 75,
+      "file": "autoupdateui/release_notes.v",
+      "symbols": [
+        "ReleaseNotesError.severity"
+      ]
+    },
+    {
+      "rust": "primary_action",
+      "rust_owner": "free",
+      "source_line": 78,
+      "file": "autoupdateui/release_notes.v",
+      "symbols": [
+        "ReleaseNotesError.primary_action"
+      ]
+    },
+    {
+      "rust": "view_release_notes_locally",
+      "rust_owner": "free",
+      "source_line": 89,
+      "file": "autoupdateui/release_notes.v",
+      "symbols": [
+        "view_release_notes_locally",
+        "run_release_notes",
+        "run_release_notes_with_language",
+        "build_release_notes"
+      ]
+    },
+    {
+      "rust": "announcement_for_version",
+      "rust_owner": "free",
+      "source_line": 204,
+      "file": "autoupdateui/announcement.v",
+      "symbols": [
+        "announcement_for_version"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl AnnouncementToastNotification",
+      "source_line": 236,
+      "file": "autoupdateui/announcement.v",
+      "symbols": [
+        "new_announcement"
+      ]
+    },
+    {
+      "rust": "dismiss",
+      "rust_owner": "impl AnnouncementToastNotification",
+      "source_line": 243,
+      "file": "autoupdateui/announcement.v",
+      "symbols": [
+        "AnnouncementToastNotification.dismiss"
+      ]
+    },
+    {
+      "rust": "focus_handle",
+      "rust_owner": "impl Focusable for AnnouncementToastNotification",
+      "source_line": 250,
+      "file": "autoupdateui/announcement.v",
+      "symbols": [
+        "AnnouncementToastNotification.focus_handle"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for AnnouncementToastNotification",
+      "source_line": 260,
+      "file": "autoupdateui/announcement.v",
+      "symbols": [
+        "AnnouncementToastNotification.render",
+        "invoke_toast_action"
+      ]
+    },
+    {
+      "rust": "show_update_notification",
+      "rust_owner": "free",
+      "source_line": 304,
+      "file": "autoupdateui/application.v",
+      "symbols": [
+        "show_update_notification",
+        "Application.click_notification"
+      ]
+    },
+    {
+      "rust": "notify_if_app_was_updated",
+      "rust_owner": "free",
+      "source_line": 344,
+      "file": "autoupdateui/application.v",
+      "symbols": [
+        "notify_if_app_was_updated",
+        "run_notification_task",
+        "run_clear_flag"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 30,
+      "text": "/// Opens the release notes for the current version in a new tab."
+    },
+    {
+      "source_line": 344,
+      "text": "/// Shows a notification across all workspaces if an update was previously automatically installed"
+    },
+    {
+      "source_line": 345,
+      "text": "/// and this notification had not yet been shown."
+    }
+  ],
+  "integration_boundaries": [
+    "GPUI entities, native UI rendering, HTTP, language lookup, buffers, markdown previews, updater state and persistence use typed required Host capabilities. There is no success-faking production host.",
+    "Application retains unique task/subscription/presentation leases and owned request contexts. Native run_pending and click/workspace callbacks execute the complete translated asynchronous bodies and listeners; Weak workspace captures expire without extending the workspace lifetime.",
+    "Announcement render output owns its content, bullet elements and callback captures, preserving dimensions, clamping and action ordering. Release-note tasks retain client/language request handles, create the complete buffer/editor/preview pipeline, and notify or log each source failure boundary.",
+    "The workspace notification adapter retains a template for future workspaces and propagates dismissal to every presentation, matching the pinned show_app_notification helper; secondary actions keep the notification active.",
+    "Explicit builtin drop_owned ends temporary workspace snapshots and click upgrades where current upstream V omitted implicit cleanup. Native release-counter tests verify cancelled task/subscription owners and presented focus handles release exactly once; callback Weak handles expire after both pre-click and post-click workspace closure."
+  ]
+}
