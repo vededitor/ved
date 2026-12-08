@@ -1,0 +1,9 @@
+module main
+import llamacppclient
+fn inspect(request &llamacppclient.ChatCompletionRequest) int { return request.messages.len }
+fn main() {
+	request := llamacppclient.ChatCompletionRequest{ model: 'owned'.clone() }
+	assert inspect(&request) == 0 && request.model == 'owned'
+	progress := llamacppclient.LoadProgress{ current: 'text_model', value: 0.5 }
+	assert progress.progress_label() == 'Loading weights 50%'
+}

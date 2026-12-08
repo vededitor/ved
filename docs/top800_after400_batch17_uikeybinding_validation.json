@@ -1,0 +1,127 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 62aae15",
+    "launcher_version": "V 0.5.3 62aae15",
+    "revision": "62aae152803a97022b02aac7528ad01ff333ccbe",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "62aae15",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "7009102439fd126d0b8432bdc50aa6591f1394d4a8d1f8d8155c65e08d29d0e6",
+    "ownership_executable_sha256": "7009102439fd126d0b8432bdc50aa6591f1394d4a8d1f8d8155c65e08d29d0e6"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch17.py": "c410ebeea650d0273c34f2db1179b789235b8652df6e62a42ef0a977fb77beb4",
+    "scripts/audit_top800_after400_batch17.py": "6a2c3235aae5ccff5e238a04c78ce25975645128733d7797d28bcfe3a36901c0",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/uikeybinding_translation.json": "e6bf59f19a1f84725b29eb3ce1dd3d0f06da9f396094220dc92dafcad1acfb76"
+  },
+  "source_audit": {
+    "rank": 468,
+    "module": "uikeybinding",
+    "source_path": "crates/ui/src/components/keybinding.rs",
+    "source_blob": "b09748722b7e8a90e4831c121b85fb2cc6024332",
+    "production_functions": 45,
+    "production_comment_tokens": 33,
+    "passed": true
+  },
+  "module": {
+    "rank": 468,
+    "module": "uikeybinding",
+    "source_path": "crates/ui/src/components/keybinding.rs",
+    "source_blob": "b09748722b7e8a90e4831c121b85fb2cc6024332",
+    "production_functions": 45,
+    "production_comment_tokens": 33,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "uikeybinding/behavior_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "uikeybinding/ownership_fixtures/move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch17/uikeybinding/uikeybinding_move.v:7:4: error: use of moved value: `binding`; move occurs because `binding` has type `uikeybinding.KeyBinding`, which does not implement `Copy`; value moved into function `uikeybinding.KeyBinding.render`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "uikeybinding/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "uikeybinding/behavior_test.v": "ffdc9cb550858b5e5854ec85c0b34d514098c9a1c67c3ead56bce1a236a7facd",
+    "uikeybinding/keybinding.v": "475739aa7ba36f736fe3d88edfef3be965da65974ddb7138aca2843758f82728",
+    "uikeybinding/ownership_fixtures/move.v.txt": "362b26bf183868a4db1230d7adeb18ac0e151a3ccab6a7eb572d074218c2c544",
+    "uikeybinding/ownership_fixtures/positive.v.txt": "5f3080c609d4dd13ce713de79fae5e9ab2f4ca21dcf87d31f6980c506dd322b6",
+    "uikeybinding/source_comments.v": "c000f575d5ed9609082cd28d00e679b7baa8e1cc4a8c0c034dffd313ec20fd96"
+  }
+}

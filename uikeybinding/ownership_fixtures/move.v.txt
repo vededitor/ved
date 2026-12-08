@@ -1,0 +1,8 @@
+import uikeybinding
+fn main() {
+ binding:=uikeybinding.from_keystrokes([uikeybinding.Keystroke{key:'x'}],false)
+ window:=uikeybinding.BindingWindow{}
+ app:=uikeybinding.App{}
+ _=binding.render(&window,&app)
+ _=binding.keyboard_shortcut_text(&window) // expected: use of moved value
+}

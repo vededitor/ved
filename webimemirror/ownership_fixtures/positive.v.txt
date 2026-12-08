@@ -1,0 +1,9 @@
+import webimemirror
+fn main() {
+ mut mirror:=webimemirror.new(false)
+ doc:=webimemirror.Document{text:'hello',selection:webimemirror.Range{start:5,end:5}}
+ task:=mirror.schedule_sync() or {panic('task')}
+ mirror.run_scheduled(task,&doc)
+ assert mirror.value()=='hello'
+ assert mirror.is_focused()
+}

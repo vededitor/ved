@@ -1,0 +1,10 @@
+module main
+import openrouterclient
+fn inspect(request &openrouterclient.Request) int { return request.messages.len }
+fn main() {
+	request := openrouterclient.Request{ model: 'owned'.clone() }
+	assert inspect(&request) == 0
+	assert request.model == 'owned'
+	model := openrouterclient.default_model()
+	assert *model.id() == 'openrouter/auto'
+}

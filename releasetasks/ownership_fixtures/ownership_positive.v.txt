@@ -1,0 +1,9 @@
+module main
+import releasetasks
+fn main() {
+	source := releasetasks.MessageSource{value: 'owned'.to_owned()}
+	assert source.message() == 'owned'
+	context := releasetasks.ComplianceContext{kind: .scheduled, scheduled_tag: 'v1'}
+	assert context.tag_source() or { panic('missing tag') } == 'v1'
+	assert context.tag_source() or { panic('missing tag') } == 'v1'
+}

@@ -1,0 +1,321 @@
+{
+  "module": "openrouterclient",
+  "rank": 466,
+  "source_path": "crates/open_router/src/open_router.rs",
+  "source_blob": "1bc7eb368385b29f52da294394787e7258eabfc5",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_license": "GPL-3.0-or-later",
+  "production_ranges": [
+    [
+      1,
+      728
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "extract_retry_after",
+      "rust_owner": "free",
+      "source_line": 25,
+      "file": "openrouterclient/client.v",
+      "symbols": [
+        "extract_retry_after"
+      ]
+    },
+    {
+      "rust": "try_from",
+      "rust_owner": "impl TryFrom<String> for Role",
+      "source_line": 54,
+      "file": "openrouterclient/types.v",
+      "symbols": [
+        "role_from_string"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<Role> for String",
+      "source_line": 66,
+      "file": "openrouterclient/types.v",
+      "symbols": [
+        "Role.to_string"
+      ]
+    },
+    {
+      "rust": "default",
+      "rust_owner": "impl Model",
+      "source_line": 96,
+      "file": "openrouterclient/types.v",
+      "symbols": [
+        "default_model"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl Model",
+      "source_line": 111,
+      "file": "openrouterclient/types.v",
+      "symbols": [
+        "new_model"
+      ]
+    },
+    {
+      "rust": "id",
+      "rust_owner": "impl Model",
+      "source_line": 138,
+      "file": "openrouterclient/types.v",
+      "symbols": [
+        "Model.id"
+      ]
+    },
+    {
+      "rust": "display_name",
+      "rust_owner": "impl Model",
+      "source_line": 142,
+      "file": "openrouterclient/types.v",
+      "symbols": [
+        "Model.display_name"
+      ]
+    },
+    {
+      "rust": "max_token_count",
+      "rust_owner": "impl Model",
+      "source_line": 146,
+      "file": "openrouterclient/types.v",
+      "symbols": [
+        "Model.max_token_count"
+      ]
+    },
+    {
+      "rust": "max_output_tokens",
+      "rust_owner": "impl Model",
+      "source_line": 150,
+      "file": "openrouterclient/types.v",
+      "symbols": [
+        "Model.max_output_tokens"
+      ]
+    },
+    {
+      "rust": "supports_tool_calls",
+      "rust_owner": "impl Model",
+      "source_line": 154,
+      "file": "openrouterclient/types.v",
+      "symbols": [
+        "Model.supports_tool_calls"
+      ]
+    },
+    {
+      "rust": "supports_parallel_tool_calls",
+      "rust_owner": "impl Model",
+      "source_line": 158,
+      "file": "openrouterclient/types.v",
+      "symbols": [
+        "Model.supports_parallel_tool_calls"
+      ]
+    },
+    {
+      "rust": "empty",
+      "rust_owner": "impl MessageContent",
+      "source_line": 259,
+      "file": "openrouterclient/types.v",
+      "symbols": [
+        "empty_content"
+      ]
+    },
+    {
+      "rust": "push_part",
+      "rust_owner": "impl MessageContent",
+      "source_line": 263,
+      "file": "openrouterclient/types.v",
+      "symbols": [
+        "MessageContent.push_part"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<Vec<MessagePart>> for MessageContent",
+      "source_line": 281,
+      "file": "openrouterclient/types.v",
+      "symbols": [
+        "content_from_parts"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<String> for MessageContent",
+      "source_line": 296,
+      "file": "openrouterclient/types.v",
+      "symbols": [
+        "content_from_string"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<&str> for MessageContent",
+      "source_line": 302,
+      "file": "openrouterclient/types.v",
+      "symbols": [
+        "content_from_str"
+      ]
+    },
+    {
+      "rust": "stream_completion",
+      "rust_owner": "free",
+      "source_line": 425,
+      "file": "openrouterclient/client.v",
+      "symbols": [
+        "stream_completion"
+      ]
+    },
+    {
+      "rust": "completion_headers",
+      "rust_owner": "free",
+      "source_line": 462,
+      "file": "openrouterclient/client.v",
+      "symbols": [
+        "completion_headers"
+      ]
+    },
+    {
+      "rust": "list_models",
+      "rust_owner": "free",
+      "source_line": 480,
+      "file": "openrouterclient/client.v",
+      "symbols": [
+        "list_models"
+      ]
+    },
+    {
+      "rust": "from_chat_completion_request_error",
+      "rust_owner": "impl OpenRouterError",
+      "source_line": 616,
+      "file": "openrouterclient/client.v",
+      "symbols": [
+        "from_chat_completion_request_error"
+      ]
+    },
+    {
+      "rust": "retry_after_with_rate_limit_default",
+      "rust_owner": "free",
+      "source_line": 643,
+      "file": "openrouterclient/client.v",
+      "symbols": [
+        "retry_after_with_rate_limit_default"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<OpenRouterError> for language_model_core::LanguageModelCompletionError",
+      "source_line": 683,
+      "file": "openrouterclient/client.v",
+      "symbols": [
+        "error_to_completion"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<ApiError> for language_model_core::LanguageModelCompletionError",
+      "source_line": 703,
+      "file": "openrouterclient/client.v",
+      "symbols": [
+        "api_error_to_completion"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 315,
+      "text": "/// Anthropic's default ephemeral TTL (currently 5 minutes). Refreshes for"
+    },
+    {
+      "source_line": 316,
+      "text": "/// free on every cache hit."
+    },
+    {
+      "source_line": 319,
+      "text": "/// Anthropic's extended ephemeral TTL (currently 1 hour). Costs 2x base"
+    },
+    {
+      "source_line": 320,
+      "text": "/// input tokens to write, but persists across longer idle gaps."
+    },
+    {
+      "source_line": 329,
+      "text": "/// Omitting this field uses the API's default 5-minute TTL."
+    },
+    {
+      "source_line": 519,
+      "text": "// OpenRouter returns display names in the format \"provider_name: model_name\"."
+    },
+    {
+      "source_line": 520,
+      "text": "// When displayed in the UI, these names can get truncated from the right."
+    },
+    {
+      "source_line": 521,
+      "text": "// Since users typically already know the provider, we extract just the model name"
+    },
+    {
+      "source_line": 522,
+      "text": "// portion (after the colon) to create a more concise and user-friendly label"
+    },
+    {
+      "source_line": 523,
+      "text": "// for the model dropdown in the agent panel."
+    },
+    {
+      "source_line": 596,
+      "text": "/// Failed to construct the HTTP request body"
+    },
+    {
+      "source_line": 599,
+      "text": "/// Failed to send the HTTP request"
+    },
+    {
+      "source_line": 602,
+      "text": "/// Failed to deserialize the response from JSON"
+    },
+    {
+      "source_line": 605,
+      "text": "/// Failed to read from response stream"
+    },
+    {
+      "source_line": 608,
+      "text": "/// API returned an error response"
+    },
+    {
+      "source_line": 611,
+      "text": "/// The shared Chat Completions transport failed."
+    },
+    {
+      "source_line": 643,
+      "text": "/// OpenRouter reports a rate limit's reset time via `X-RateLimit-Reset` when"
+    },
+    {
+      "source_line": 644,
+      "text": "/// present, but omits it on some rate-limited responses; a minute is a"
+    },
+    {
+      "source_line": 645,
+      "text": "/// reasonable default backoff for those."
+    },
+    {
+      "source_line": 671,
+      "text": "/// The HTTP status remains distinct from the provider's numeric error code"
+    },
+    {
+      "source_line": 672,
+      "text": "/// because OpenRouter can report different values for them, and streaming"
+    },
+    {
+      "source_line": 673,
+      "text": "/// errors do not have their own HTTP response."
+    },
+    {
+      "source_line": 680,
+      "text": "// -- Conversions to `language_model_core` types --"
+    }
+  ],
+  "ownership": "Owned request payloads move; model/decoder inputs borrow; shared reasoning JSON uses sync.arc through openaiclient.SharedJson; transport stream owns its response body.",
+  "external_boundaries": [
+    "openaiclient.HttpClient supplies imported HTTP transport; EventDecoder supplies language_model_core event deserialization; CompletionCore supplies shared error classification. Provider keeps validated settings JSON."
+  ]
+}

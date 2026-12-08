@@ -1,0 +1,7 @@
+# Browser IME mirror (#491)
+
+The port keeps UTF-16 mirror alignment, contextual windows, edge margins, editable-range clipping, composition deferral, pending selection import protection, rejected import recovery, selection-only moves, baseline adoption without echo writes, and full window reconstruction. All element fields remain private. Configuration, focus, virtual keyboard, removal, and input state accessors preserve the source's behavior.
+
+`Textarea` is a typed DOM adapter state. A native browser host maps its attributes and style to an actual textarea and delivers browser-originated mutations through `observe_browser_edit`. Programmatic value and selection changes happen only in private `sync`; write counters permit regression tests. `Document` and `text_for_range` implement the GPUI input-handler boundary with explicit adjusted UTF-16 ranges.
+
+`schedule_sync` returns one owned `SyncTask` ticket for the next event-loop turn, coalescing subsequent requests. The host calls `run_scheduled` only after the gesture dispatch completes. Removal invalidates pending tickets; consumed tickets cannot be reused under `-ownership`. The host owns the mirror while it owns its event loop, avoiding dangling callback references. `event_target` returns a named borrowed reference tied to the mirror. Tests cover coalescing, stale hints, editable clipping, Unicode, no-write adoption, and cancellation.

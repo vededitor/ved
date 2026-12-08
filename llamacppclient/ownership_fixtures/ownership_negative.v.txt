@@ -1,0 +1,8 @@
+module main
+import llamacppclient
+fn consume(request llamacppclient.ChatCompletionRequest) int { return request.messages.len }
+fn main() {
+	request := llamacppclient.ChatCompletionRequest{ model: 'owned'.clone() }
+	println(consume(request))
+	println(request.model) // expected: use of moved value
+}

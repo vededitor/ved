@@ -1,0 +1,451 @@
+{
+  "module": "llamacppclient",
+  "rank": 474,
+  "source_path": "crates/llama_cpp/src/llama_cpp.rs",
+  "source_blob": "c6df2797d504d3e19868e718969827fb0acaf7ba",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_license": "GPL-3.0-or-later",
+  "production_ranges": [
+    [
+      1,
+      618
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl Model",
+      "source_line": 33,
+      "file": "llamacppclient/types.v",
+      "symbols": [
+        "new_model"
+      ]
+    },
+    {
+      "rust": "display_name",
+      "rust_owner": "impl Model",
+      "source_line": 51,
+      "file": "llamacppclient/types.v",
+      "symbols": [
+        "Model.display_name"
+      ]
+    },
+    {
+      "rust": "push_part",
+      "rust_owner": "impl MessageContent",
+      "source_line": 108,
+      "file": "llamacppclient/types.v",
+      "symbols": [
+        "MessageContent.push_part"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<Vec<MessagePart>> for MessageContent",
+      "source_line": 124,
+      "file": "llamacppclient/types.v",
+      "symbols": [
+        "content_from_parts"
+      ]
+    },
+    {
+      "rust": "is_router_entry",
+      "rust_owner": "impl ModelEntry",
+      "source_line": 221,
+      "file": "llamacppclient/types.v",
+      "symbols": [
+        "ModelEntry.is_router_entry"
+      ]
+    },
+    {
+      "rust": "is_loaded",
+      "rust_owner": "impl ModelEntry",
+      "source_line": 226,
+      "file": "llamacppclient/types.v",
+      "symbols": [
+        "ModelEntry.is_loaded"
+      ]
+    },
+    {
+      "rust": "is_loading",
+      "rust_owner": "impl ModelEntry",
+      "source_line": 234,
+      "file": "llamacppclient/types.v",
+      "symbols": [
+        "ModelEntry.is_loading"
+      ]
+    },
+    {
+      "rust": "supports_images_hint",
+      "rust_owner": "impl ModelEntry",
+      "source_line": 241,
+      "file": "llamacppclient/types.v",
+      "symbols": [
+        "ModelEntry.supports_images_hint"
+      ]
+    },
+    {
+      "rust": "context_length",
+      "rust_owner": "impl Props",
+      "source_line": 282,
+      "file": "llamacppclient/types.v",
+      "symbols": [
+        "Props.context_length"
+      ]
+    },
+    {
+      "rust": "supports_images",
+      "rust_owner": "impl Props",
+      "source_line": 290,
+      "file": "llamacppclient/types.v",
+      "symbols": [
+        "Props.supports_images"
+      ]
+    },
+    {
+      "rust": "supports_tools",
+      "rust_owner": "impl Props",
+      "source_line": 296,
+      "file": "llamacppclient/types.v",
+      "symbols": [
+        "Props.supports_tools"
+      ]
+    },
+    {
+      "rust": "supports_thinking",
+      "rust_owner": "impl Props",
+      "source_line": 302,
+      "file": "llamacppclient/types.v",
+      "symbols": [
+        "Props.supports_thinking"
+      ]
+    },
+    {
+      "rust": "stage_label",
+      "rust_owner": "impl LoadProgress",
+      "source_line": 373,
+      "file": "llamacppclient/types.v",
+      "symbols": [
+        "LoadProgress.stage_label"
+      ]
+    },
+    {
+      "rust": "progress_label",
+      "rust_owner": "impl LoadProgress",
+      "source_line": 386,
+      "file": "llamacppclient/types.v",
+      "symbols": [
+        "LoadProgress.progress_label"
+      ]
+    },
+    {
+      "rust": "changes_model_state",
+      "rust_owner": "impl ModelEvent",
+      "source_line": 399,
+      "file": "llamacppclient/types.v",
+      "symbols": [
+        "ModelEvent.changes_model_state"
+      ]
+    },
+    {
+      "rust": "load_failure",
+      "rust_owner": "impl ModelEvent",
+      "source_line": 412,
+      "file": "llamacppclient/types.v",
+      "symbols": [
+        "ModelEvent.load_failure"
+      ]
+    },
+    {
+      "rust": "load_progress",
+      "rust_owner": "impl ModelEvent",
+      "source_line": 422,
+      "file": "llamacppclient/types.v",
+      "symbols": [
+        "ModelEvent.load_progress"
+      ]
+    },
+    {
+      "rust": "stream_chat_completion",
+      "rust_owner": "free",
+      "source_line": 440,
+      "file": "llamacppclient/client.v",
+      "symbols": [
+        "stream_chat_completion"
+      ]
+    },
+    {
+      "rust": "get_models",
+      "rust_owner": "free",
+      "source_line": 495,
+      "file": "llamacppclient/client.v",
+      "symbols": [
+        "get_models"
+      ]
+    },
+    {
+      "rust": "get_props",
+      "rust_owner": "free",
+      "source_line": 529,
+      "file": "llamacppclient/client.v",
+      "symbols": [
+        "get_props"
+      ]
+    },
+    {
+      "rust": "stream_model_events",
+      "rust_owner": "free",
+      "source_line": 575,
+      "file": "llamacppclient/client.v",
+      "symbols": [
+        "stream_model_events"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 19,
+      "text": "/// A model exposed to the rest of Zed, after merging API discovery with"
+    },
+    {
+      "source_line": 20,
+      "text": "/// user-configured overrides."
+    },
+    {
+      "source_line": 190,
+      "text": "/// Asks the server to include a final `usage` chunk in the stream."
+    },
+    {
+      "source_line": 196,
+      "text": "/// Response of `GET /v1/models`."
+    },
+    {
+      "source_line": 197,
+      "text": "///"
+    },
+    {
+      "source_line": 198,
+      "text": "/// In single-model mode `data` has exactly one entry describing the loaded"
+    },
+    {
+      "source_line": 199,
+      "text": "/// model; in router mode it lists every model the server knows about."
+    },
+    {
+      "source_line": 209,
+      "text": "/// Present in single-model mode; carries context information."
+    },
+    {
+      "source_line": 212,
+      "text": "/// Present in router mode; reports the modalities the model accepts."
+    },
+    {
+      "source_line": 215,
+      "text": "/// Present in router mode; reports whether the model is currently loaded."
+    },
+    {
+      "source_line": 221,
+      "text": "/// Whether this entry came from a server running in router mode."
+    },
+    {
+      "source_line": 226,
+      "text": "/// Whether the model is loaded and can be probed for capabilities without"
+    },
+    {
+      "source_line": 227,
+      "text": "/// triggering a (potentially expensive) load."
+    },
+    {
+      "source_line": 234,
+      "text": "/// Whether the model is currently loading, so a progress label applies."
+    },
+    {
+      "source_line": 250,
+      "text": "/// The runtime per-slot context size."
+    },
+    {
+      "source_line": 253,
+      "text": "/// The context size the model was trained with."
+    },
+    {
+      "source_line": 266,
+      "text": "/// One of `loaded`, `loading`, `unloaded`, `downloading`, `downloaded`, `sleeping`."
+    },
+    {
+      "source_line": 270,
+      "text": "/// Response of `GET /props`, describing the loaded model."
+    },
+    {
+      "source_line": 282,
+      "text": "/// The runtime context length the loaded model was configured with."
+    },
+    {
+      "source_line": 323,
+      "text": "/// llama.cpp's `/props` reports both of these keys, so we read them into"
+    },
+    {
+      "source_line": 324,
+      "text": "/// separate fields (aliasing one to the other would be a serde duplicate-field"
+    },
+    {
+      "source_line": 325,
+      "text": "/// error) and treat either being true as tool support. `supports_tools` is the"
+    },
+    {
+      "source_line": 326,
+      "text": "/// older name; some builds report only one of the two."
+    },
+    {
+      "source_line": 335,
+      "text": "/// An event from the router's `/models/sse` feed, which the provider subscribes"
+    },
+    {
+      "source_line": 336,
+      "text": "/// to so model capabilities stay current as models load and unload. `model` is"
+    },
+    {
+      "source_line": 337,
+      "text": "/// `*` for events that aren't about a single model (e.g. the list reloading)."
+    },
+    {
+      "source_line": 351,
+      "text": "/// Present on an `unloaded` status; non-zero means the model failed to load."
+    },
+    {
+      "source_line": 354,
+      "text": "/// Present on a `loading` status, reporting per-stage load progress."
+    },
+    {
+      "source_line": 359,
+      "text": "/// Per-stage load progress carried by a `loading` event. A model loads its"
+    },
+    {
+      "source_line": 360,
+      "text": "/// stages in order (the text model, plus an optional draft and/or multimodal"
+    },
+    {
+      "source_line": 361,
+      "text": "/// projector), each reporting a `0.0..=1.0` fraction."
+    },
+    {
+      "source_line": 373,
+      "text": "/// A human label for the stage currently loading, matching the llama.cpp"
+    },
+    {
+      "source_line": 374,
+      "text": "/// WebUI's labels. We report the current stage's own `value` rather than a"
+    },
+    {
+      "source_line": 375,
+      "text": "/// blended overall percentage (as the WebUI does), so each stage runs"
+    },
+    {
+      "source_line": 376,
+      "text": "/// `0\u2192100%` and the label says which stage it is."
+    },
+    {
+      "source_line": 386,
+      "text": "/// The full load-status label shown in the model selector, e.g."
+    },
+    {
+      "source_line": 387,
+      "text": "/// `\"Loading weights 42%\"`: the current stage plus its own progress rounded"
+    },
+    {
+      "source_line": 388,
+      "text": "/// to a percentage."
+    },
+    {
+      "source_line": 399,
+      "text": "/// Whether this event means the set of models or their loaded state changed,"
+    },
+    {
+      "source_line": 400,
+      "text": "/// so the provider should re-run discovery. Intermediate `loading` progress"
+    },
+    {
+      "source_line": 401,
+      "text": "/// ticks return `false` \u2014 only terminal load/unload and list changes matter."
+    },
+    {
+      "source_line": 412,
+      "text": "/// The non-zero exit code of a failed load, if this event reports one."
+    },
+    {
+      "source_line": 422,
+      "text": "/// This event's load progress if it is a loading event carrying usable stage"
+    },
+    {
+      "source_line": 423,
+      "text": "/// data, else `None`."
+    },
+    {
+      "source_line": 430,
+      "text": "// The server also emits bare stage-transition markers (e.g."
+    },
+    {
+      "source_line": 431,
+      "text": "// `{\"stage\": \"mmproj_model\"}`) with no `stages`/`current`/`value`. Skip"
+    },
+    {
+      "source_line": 432,
+      "text": "// them so the indicator holds its last value rather than dropping to 0%."
+    },
+    {
+      "source_line": 495,
+      "text": "/// Lists the models the server is serving via `GET /v1/models`."
+    },
+    {
+      "source_line": 529,
+      "text": "/// Fetches `GET /props` to discover the loaded model's capabilities."
+    },
+    {
+      "source_line": 530,
+      "text": "///"
+    },
+    {
+      "source_line": 531,
+      "text": "/// In router mode `model` selects which model instance to query; passing"
+    },
+    {
+      "source_line": 532,
+      "text": "/// `None` queries the single loaded model in single-model mode."
+    },
+    {
+      "source_line": 540,
+      "text": "// Router-mode `/props` takes a `model` query parameter selecting which"
+    },
+    {
+      "source_line": 541,
+      "text": "// instance to describe. Model ids contain `/` and `:` (e.g."
+    },
+    {
+      "source_line": 542,
+      "text": "// `unsloth/Qwen3.5-2B-GGUF:Q4_1`), so the value is URL-encoded."
+    },
+    {
+      "source_line": 575,
+      "text": "/// Opens the router's `GET /models/sse` event stream. Each item is one parsed"
+    },
+    {
+      "source_line": 576,
+      "text": "/// event; the stream ends when the connection closes. Only available on builds"
+    },
+    {
+      "source_line": 577,
+      "text": "/// that expose `/models/sse` (router mode)."
+    },
+    {
+      "source_line": 610,
+      "text": "// Each event is a single `data:` line carrying the JSON envelope;"
+    },
+    {
+      "source_line": 611,
+      "text": "// other SSE lines (comments, blank separators) are ignored."
+    }
+  ],
+  "ownership": "Requests move; borrowed model/capability inputs remain usable; HTTP futures and streams own their bodies; optional borrowed progress materializes an independent snapshot.",
+  "external_boundaries": [
+    "Typed HttpClient/ResponseFuture/ResponseBody bridge imported async HTTP services; EventDecoder bridges common language_model_core event schema."
+  ]
+}

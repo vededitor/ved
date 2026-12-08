@@ -1,0 +1,8 @@
+module main
+import openrouterclient
+fn consume(request openrouterclient.Request) int { return request.messages.len }
+fn main() {
+	request := openrouterclient.Request{ model: 'owned'.clone() }
+	println(consume(request))
+	println(request.model) // expected: use of moved value
+}

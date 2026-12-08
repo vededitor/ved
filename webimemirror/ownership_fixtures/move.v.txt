@@ -1,0 +1,8 @@
+import webimemirror
+fn main() {
+ mut mirror:=webimemirror.new(false)
+ task:=mirror.schedule_sync() or {return}
+ doc:=webimemirror.Document{}
+ mirror.run_scheduled(task,&doc)
+ mirror.run_scheduled(task,&doc) // expected: use of moved value
+}

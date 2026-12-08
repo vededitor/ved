@@ -1,0 +1,8 @@
+import uikeybinding
+fn main() {
+ binding:=uikeybinding.from_keystrokes([uikeybinding.Keystroke{key:'x'}],false)
+ clone:=binding.clone()
+ window:=uikeybinding.BindingWindow{}
+ assert binding.keyboard_shortcut_text(&window) or {''} == 'X'
+ assert clone.keyboard_shortcut_text(&window) or {''} == 'X'
+}

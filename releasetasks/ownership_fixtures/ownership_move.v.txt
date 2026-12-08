@@ -1,0 +1,7 @@
+module main
+import releasetasks
+fn main() {
+	source := releasetasks.MessageSource{value: 'owned'.to_owned()}
+	println(source.message())
+	println(source.value) // expected: use of moved value
+}

@@ -1,0 +1,144 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 62aae15",
+    "launcher_version": "V 0.5.3 62aae15",
+    "revision": "62aae152803a97022b02aac7528ad01ff333ccbe",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "62aae15",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "7009102439fd126d0b8432bdc50aa6591f1394d4a8d1f8d8155c65e08d29d0e6",
+    "ownership_executable_sha256": "7009102439fd126d0b8432bdc50aa6591f1394d4a8d1f8d8155c65e08d29d0e6"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch17.py": "c410ebeea650d0273c34f2db1179b789235b8652df6e62a42ef0a977fb77beb4",
+    "scripts/audit_top800_after400_batch17.py": "6a2c3235aae5ccff5e238a04c78ce25975645128733d7797d28bcfe3a36901c0",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/llamacppclient_translation.json": "affedf6a844332df0c11ef77346f60c9bba6db1e6c141b288348d47367a1daba"
+  },
+  "source_audit": {
+    "rank": 474,
+    "module": "llamacppclient",
+    "source_path": "crates/llama_cpp/src/llama_cpp.rs",
+    "source_blob": "c6df2797d504d3e19868e718969827fb0acaf7ba",
+    "production_functions": 21,
+    "production_comment_tokens": 60,
+    "passed": true
+  },
+  "module": {
+    "rank": 474,
+    "module": "llamacppclient",
+    "source_path": "crates/llama_cpp/src/llama_cpp.rs",
+    "source_blob": "c6df2797d504d3e19868e718969827fb0acaf7ba",
+    "production_functions": 21,
+    "production_comment_tokens": 60,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "llamacppclient/behavior_test.v",
+        "behavior_groups": 3,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "llamacppclient/ownership_fixtures/ownership_negative.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch17/llamacppclient/llamacppclient_ownership_negative.v:7:10: error: use of moved value: `request.model`; move occurs because `request.model` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "openaiclient": {
+        "openaiclient/adapters.v": "633cf71319da45445e0462c5b9d69d79e9c50223b40448dca52fff5a62446cd4",
+        "openaiclient/behavior_test.v": "9e8eb9e08d52058d4cddcdef827a71a8215a884a57fcb53d32efcc3cd938037e",
+        "openaiclient/decode.v": "c07433ed79183b3327d656398bfffea0a9c8baf1edcf8436c9510853cee69fc7",
+        "openaiclient/json_spans.v": "e0b4cf06c0cc0daaa3ba8c31e32acab61eb023ea9b24bbde7af819601e602c99",
+        "openaiclient/models.v": "c6071d43e0630e79e676ab0f3c4d598c7b7147ff2f06fccf78e24ece0cfe30a0",
+        "openaiclient/ownership_fixtures/positive.v.txt": "7cf66b8324ab7d2c379808bd7a69cbae8c9a6544ebe92525b349a24cdd4ebd63",
+        "openaiclient/ownership_fixtures/request_move.v.txt": "da6b5161ee0433973ee210d1776dd23927098baccf65eb15d93afc4302c8f542",
+        "openaiclient/ownership_fixtures/shared_json_escape.v.txt": "46d7203d2cc63e8c6cf606e826a2d424f0a918cccf6cd1b9ad96c3dbc2d24f79",
+        "openaiclient/ownership_fixtures/stream_move.v.txt": "ad05061a904679aad1e9fcfa6ef819d5b94ad030d65afe33952e56cafd86f588",
+        "openaiclient/source_comments.v": "fb1e4f505d7086e28c58d3170c9870106e477b761a16ef9db10727d0a4448137",
+        "openaiclient/transport.v": "8ab500339f2e12170d635f84f28f626ef1cb3ac68c7a37fd5f86ad51dfaecbf2",
+        "openaiclient/types.v": "603680f2560736a46f3525ae5ed10fa1793d4a63dabc6600740ec682101853be",
+        "openaiclient/wire.v": "e3a0f5ff4b2f1e371e2be5490f29ac4d5ae696ec52f50fe0668a49bfa16021e7"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "llamacppclient/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 3
+  },
+  "fingerprints": {
+    "llamacppclient/behavior_test.v": "582fb9ae466811577a86d493f80040b89c89b4eb5bddfceef62c1af2ea93f577",
+    "llamacppclient/client.v": "e57a862baec17a630ec9b10c0d1a5572ebf6f5218a3629e78c7c335340a9befc",
+    "llamacppclient/ownership_fixtures/ownership_negative.v.txt": "71cb16db8867c710e18fb0f4c0f3a26ac084bc2fd3ce65148ffd30ea97a72634",
+    "llamacppclient/ownership_fixtures/ownership_positive.v.txt": "477fc90dbec716c3140736efe9a0da6794fe84489a985feb7911057ab0d07669",
+    "llamacppclient/source_comments.v": "b072ae82c7d7305d6748ced4e9a0eef892638cd8b93516ea5f4ffc924bddd1d8",
+    "llamacppclient/types.v": "cc4b3792c3338fa5296908d50d4cc5035d0afb579b9888323d6137ec6f173871"
+  }
+}

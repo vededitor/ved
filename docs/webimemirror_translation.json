@@ -1,0 +1,976 @@
+{
+  "module": "webimemirror",
+  "rank": 491,
+  "source_path": "crates/gpui_web/src/ime_mirror.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "5cb08b5a29699d49f93bdf658d1365a1cc8b4fd8",
+  "source_license": "GPL-3.0-or-later",
+  "production_ranges": [
+    [
+      1,
+      618
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl ImeMirror",
+      "source_line": 87,
+      "file": "webimemirror/mirror.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "apply_configuration",
+      "rust_owner": "impl ImeMirror",
+      "source_line": 140,
+      "file": "webimemirror/mirror.v",
+      "symbols": [
+        "apply_configuration"
+      ]
+    },
+    {
+      "rust": "event_target",
+      "rust_owner": "impl ImeMirror",
+      "source_line": 181,
+      "file": "webimemirror/mirror.v",
+      "symbols": [
+        "event_target"
+      ]
+    },
+    {
+      "rust": "focus",
+      "rust_owner": "impl ImeMirror",
+      "source_line": 185,
+      "file": "webimemirror/mirror.v",
+      "symbols": [
+        "focus"
+      ]
+    },
+    {
+      "rust": "focus_element",
+      "rust_owner": "impl ImeMirror",
+      "source_line": 189,
+      "file": "webimemirror/mirror.v",
+      "symbols": [
+        "focus_element"
+      ]
+    },
+    {
+      "rust": "is_focused",
+      "rust_owner": "impl ImeMirror",
+      "source_line": 199,
+      "file": "webimemirror/mirror.v",
+      "symbols": [
+        "is_focused"
+      ]
+    },
+    {
+      "rust": "blur",
+      "rust_owner": "impl ImeMirror",
+      "source_line": 207,
+      "file": "webimemirror/mirror.v",
+      "symbols": [
+        "blur"
+      ]
+    },
+    {
+      "rust": "virtual_keyboard_enabled",
+      "rust_owner": "impl ImeMirror",
+      "source_line": 211,
+      "file": "webimemirror/mirror.v",
+      "symbols": [
+        "virtual_keyboard_enabled"
+      ]
+    },
+    {
+      "rust": "set_read_only",
+      "rust_owner": "impl ImeMirror",
+      "source_line": 215,
+      "file": "webimemirror/mirror.v",
+      "symbols": [
+        "set_read_only"
+      ]
+    },
+    {
+      "rust": "set_virtual_keyboard_enabled",
+      "rust_owner": "impl ImeMirror",
+      "source_line": 219,
+      "file": "webimemirror/mirror.v",
+      "symbols": [
+        "set_virtual_keyboard_enabled"
+      ]
+    },
+    {
+      "rust": "remove",
+      "rust_owner": "impl ImeMirror",
+      "source_line": 228,
+      "file": "webimemirror/mirror.v",
+      "symbols": [
+        "remove"
+      ]
+    },
+    {
+      "rust": "value",
+      "rust_owner": "impl ImeMirror",
+      "source_line": 233,
+      "file": "webimemirror/mirror.v",
+      "symbols": [
+        "value"
+      ]
+    },
+    {
+      "rust": "selection_start",
+      "rust_owner": "impl ImeMirror",
+      "source_line": 237,
+      "file": "webimemirror/mirror.v",
+      "symbols": [
+        "selection_start"
+      ]
+    },
+    {
+      "rust": "element_selection_end",
+      "rust_owner": "impl ImeMirror",
+      "source_line": 241,
+      "file": "webimemirror/mirror.v",
+      "symbols": [
+        "element_selection_end"
+      ]
+    },
+    {
+      "rust": "stored_text",
+      "rust_owner": "impl ImeMirror",
+      "source_line": 245,
+      "file": "webimemirror/mirror.v",
+      "symbols": [
+        "stored_text"
+      ]
+    },
+    {
+      "rust": "stored_selection",
+      "rust_owner": "impl ImeMirror",
+      "source_line": 249,
+      "file": "webimemirror/mirror.v",
+      "symbols": [
+        "stored_selection"
+      ]
+    },
+    {
+      "rust": "adopt_element_state",
+      "rust_owner": "impl ImeMirror",
+      "source_line": 253,
+      "file": "webimemirror/mirror.v",
+      "symbols": [
+        "adopt_element_state"
+      ]
+    },
+    {
+      "rust": "reject_selection_import",
+      "rust_owner": "impl ImeMirror",
+      "source_line": 270,
+      "file": "webimemirror/mirror.v",
+      "symbols": [
+        "reject_selection_import"
+      ]
+    },
+    {
+      "rust": "schedule_sync",
+      "rust_owner": "impl ImeMirror",
+      "source_line": 277,
+      "file": "webimemirror/mirror.v",
+      "symbols": [
+        "schedule_sync"
+      ]
+    },
+    {
+      "rust": "sync",
+      "rust_owner": "impl ImeMirror",
+      "source_line": 307,
+      "file": "webimemirror/mirror.v",
+      "symbols": [
+        "sync"
+      ]
+    },
+    {
+      "rust": "move_selection_within_window",
+      "rust_owner": "free",
+      "source_line": 445,
+      "file": "webimemirror/mirror.v",
+      "symbols": [
+        "move_selection_within_window"
+      ]
+    },
+    {
+      "rust": "is_consistent",
+      "rust_owner": "free",
+      "source_line": 532,
+      "file": "webimemirror/mirror.v",
+      "symbols": [
+        "is_consistent"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! The hidden `<textarea>` that connects browser IMEs to GPUI."
+    },
+    {
+      "source_line": 2,
+      "text": "//!"
+    },
+    {
+      "source_line": 3,
+      "text": "//! IMEs (software keyboards, composition engines) decide what backspace,"
+    },
+    {
+      "source_line": 4,
+      "text": "//! autocorrect, and suggestions mean by inspecting the focused editable"
+    },
+    {
+      "source_line": 5,
+      "text": "//! element's value and selection. This module owns that element and keeps a"
+    },
+    {
+      "source_line": 6,
+      "text": "//! window of the document's text mirrored into it, so IME edits arrive as"
+    },
+    {
+      "source_line": 7,
+      "text": "//! interpretable events instead of operations against an empty field."
+    },
+    {
+      "source_line": 8,
+      "text": "//!"
+    },
+    {
+      "source_line": 9,
+      "text": "//! The element's value and selection are only ever written by [`sync`],"
+    },
+    {
+      "source_line": 10,
+      "text": "//! reached through [`ImeMirror::schedule_sync`]: every write is observed by"
+    },
+    {
+      "source_line": 11,
+      "text": "//! the IME and makes the browser restart the IME's input connection, so"
+    },
+    {
+      "source_line": 12,
+      "text": "//! writes must be coalesced to at most one per browser event-loop turn,"
+    },
+    {
+      "source_line": 13,
+      "text": "//! landing only after the current gesture's events have all dispatched."
+    },
+    {
+      "source_line": 14,
+      "text": "//! Keeping the element and its write path private to this module makes that"
+    },
+    {
+      "source_line": 15,
+      "text": "//! discipline a compile-time guarantee rather than a convention."
+    },
+    {
+      "source_line": 25,
+      "text": "/// UTF-16 code units of document text mirrored on each side of the"
+    },
+    {
+      "source_line": 26,
+      "text": "/// selection."
+    },
+    {
+      "source_line": 27,
+      "text": "///"
+    },
+    {
+      "source_line": 28,
+      "text": "/// There is no demand-driven protocol to size this against: an IME's"
+    },
+    {
+      "source_line": 29,
+      "text": "/// context requests (e.g. Android's `getTextBeforeCursor`) are answered by"
+    },
+    {
+      "source_line": 30,
+      "text": "/// the browser from the element's current state, invisibly to the page, so"
+    },
+    {
+      "source_line": 31,
+      "text": "/// the window must be provisioned ahead of time. The lower bound is what"
+    },
+    {
+      "source_line": 32,
+      "text": "/// IMEs actually read — sentence-scale context, on the order of a hundred"
+    },
+    {
+      "source_line": 33,
+      "text": "/// units. The upper bound is that the window size is a per-keystroke cost,"
+    },
+    {
+      "source_line": 34,
+      "text": "/// not a one-time cost: every imported edit diffs the element's full value"
+    },
+    {
+      "source_line": 35,
+      "text": "/// against the stored mirror, and every rebuild writes the full window into"
+    },
+    {
+      "source_line": 36,
+      "text": "/// the element and re-snapshots it across the browser–IME boundary, all on"
+    },
+    {
+      "source_line": 37,
+      "text": "/// the main thread between frames. An IME that would read further than the"
+    },
+    {
+      "source_line": 38,
+      "text": "/// window simply sees text truncated at the window's edge — the same thing"
+    },
+    {
+      "source_line": 39,
+      "text": "/// it sees near the start of any short field — so oversizing buys nothing."
+    },
+    {
+      "source_line": 42,
+      "text": "/// The element is left alone until the selection gets this close to the"
+    },
+    {
+      "source_line": 43,
+      "text": "/// mirrored window's edge (unless it desynchronizes outright). Must exceed"
+    },
+    {
+      "source_line": 44,
+      "text": "/// the span an IME plausibly reads or edits around the caret within a"
+    },
+    {
+      "source_line": 45,
+      "text": "/// single gesture (a long word plus autocorrect lookback); beyond that,"
+    },
+    {
+      "source_line": 46,
+      "text": "/// recentering lazily is strictly better, because every recenter is an"
+    },
+    {
+      "source_line": 47,
+      "text": "/// element write and therefore an IME restart."
+    },
+    {
+      "source_line": 50,
+      "text": "/// The hidden `<textarea>` IMEs edit, plus the bookkeeping that relates it"
+    },
+    {
+      "source_line": 51,
+      "text": "/// to the document."
+    },
+    {
+      "source_line": 52,
+      "text": "///"
+    },
+    {
+      "source_line": 53,
+      "text": "/// The element and every value/selection write on it are private to this"
+    },
+    {
+      "source_line": 54,
+      "text": "/// module; other code interacts through read accessors, focus and"
+    },
+    {
+      "source_line": 55,
+      "text": "/// virtual-keyboard control, and [`ImeMirror::schedule_sync`]."
+    },
+    {
+      "source_line": 58,
+      "text": "/// The mirror text most recently synced to (or observed in) the hidden"
+    },
+    {
+      "source_line": 59,
+      "text": "/// element. `input` events diff the element's new value against this to"
+    },
+    {
+      "source_line": 60,
+      "text": "/// recover what edit the IME performed."
+    },
+    {
+      "source_line": 62,
+      "text": "/// The element's selection (in element-local UTF-16 offsets) as of the"
+    },
+    {
+      "source_line": 63,
+      "text": "/// last sync or imported edit. Gives IME edits their position relative"
+    },
+    {
+      "source_line": 64,
+      "text": "/// to the caret; deliberately element-local, never document"
+    },
+    {
+      "source_line": 65,
+      "text": "/// coordinates, which go stale in a collaborative document."
+    },
+    {
+      "source_line": 67,
+      "text": "/// Document offset where the mirror window starts — as a *hint only*."
+    },
+    {
+      "source_line": 68,
+      "text": "/// It is never trusted for edits: every use first re-verifies the"
+    },
+    {
+      "source_line": 69,
+      "text": "/// stored window text against the document at this alignment, so a"
+    },
+    {
+      "source_line": 70,
+      "text": "/// stale hint costs a window rebuild instead of a misplaced edit."
+    },
+    {
+      "source_line": 72,
+      "text": "/// Whether a coalesced sync is already scheduled for the next task."
+    },
+    {
+      "source_line": 73,
+      "text": "/// Multiple sync requests within one gesture must collapse into a"
+    },
+    {
+      "source_line": 74,
+      "text": "/// single element write after the gesture: keyboards sample the field"
+    },
+    {
+      "source_line": 75,
+      "text": "/// between writes, and a mid-gesture barrage desynchronizes their word"
+    },
+    {
+      "source_line": 76,
+      "text": "/// model."
+    },
+    {
+      "source_line": 78,
+      "text": "/// Whether the `selectionchange` import saw an element selection move"
+    },
+    {
+      "source_line": 79,
+      "text": "/// it could not apply (the app selection changed underneath). Sync"
+    },
+    {
+      "source_line": 80,
+      "text": "/// normally defers to a pending import when the element's live"
+    },
+    {
+      "source_line": 81,
+      "text": "/// selection has moved; a rejected import means no import is coming,"
+    },
+    {
+      "source_line": 82,
+      "text": "/// so the next sync must reassert the app's state instead of waiting."
+    },
+    {
+      "source_line": 92,
+      "text": "// A textarea rather than an input: single-line inputs silently strip"
+    },
+    {
+      "source_line": 93,
+      "text": "// newlines from assigned values, which would make the mirror text"
+    },
+    {
+      "source_line": 94,
+      "text": "// disagree with what was written into it."
+    },
+    {
+      "source_line": 107,
+      "text": "// Android Chrome zooms the visual viewport onto a focused text input"
+    },
+    {
+      "source_line": 108,
+      "text": "// whose font is smaller than 16px; with page zoom disabled the user"
+    },
+    {
+      "source_line": 109,
+      "text": "// can never zoom back out, so keep the hidden IME input at 16px."
+    },
+    {
+      "source_line": 114,
+      "text": "// The element must stay focused to receive hardware-key and IME"
+    },
+    {
+      "source_line": 115,
+      "text": "// events, but on touch-first devices a focused *editable* element"
+    },
+    {
+      "source_line": 116,
+      "text": "// invites the browser to summon the virtual keyboard on the next"
+    },
+    {
+      "source_line": 117,
+      "text": "// user gesture — including a scroll. Suppress the virtual keyboard"
+    },
+    {
+      "source_line": 118,
+      "text": "// until an editable tap, without disabling hardware IME composition."
+    },
+    {
+      "source_line": 133,
+      "text": "// Until an input handler asks otherwise, the element is an IME"
+    },
+    {
+      "source_line": 134,
+      "text": "// conduit, not a form field: browser-side text assistance would"
+    },
+    {
+      "source_line": 135,
+      "text": "// mutate it behind the app's back."
+    },
+    {
+      "source_line": 140,
+      "text": "/// Maps a [`TextInputConfiguration`] onto the element's text-assistance"
+    },
+    {
+      "source_line": 141,
+      "text": "/// attributes. Callers must only invoke this on actual configuration"
+    },
+    {
+      "source_line": 142,
+      "text": "/// changes (GPUI diffs before forwarding): mutating the focused element"
+    },
+    {
+      "source_line": 143,
+      "text": "/// can restart the IME's input connection."
+    },
+    {
+      "source_line": 190,
+      "text": "// The hidden mirror is not a scroll target: revealing its caret can"
+    },
+    {
+      "source_line": 191,
+      "text": "// pan Android Chrome's visual viewport when the keyboard opens."
+    },
+    {
+      "source_line": 253,
+      "text": "/// Adopts the element's current value and selection as the mirror"
+    },
+    {
+      "source_line": 254,
+      "text": "/// baseline without writing to the element. Used when the browser"
+    },
+    {
+      "source_line": 255,
+      "text": "/// itself applied an edit (an imported IME edit, a composition commit):"
+    },
+    {
+      "source_line": 256,
+      "text": "/// the element is already what the IME expects, and echoing a write"
+    },
+    {
+      "source_line": 257,
+      "text": "/// back would restart the IME mid-gesture."
+    },
+    {
+      "source_line": 270,
+      "text": "/// Records that an element selection move could not be imported, so"
+    },
+    {
+      "source_line": 271,
+      "text": "/// the next sync reasserts the app's state rather than deferring to an"
+    },
+    {
+      "source_line": 272,
+      "text": "/// import that is no longer coming."
+    },
+    {
+      "source_line": 277,
+      "text": "/// Schedules a coalesced sync of the mirror for the next task."
+    },
+    {
+      "source_line": 278,
+      "text": "///"
+    },
+    {
+      "source_line": 279,
+      "text": "/// Event handlers must not write to the mirror element mid-gesture:"
+    },
+    {
+      "source_line": 280,
+      "text": "/// every write (value, selection) is observed by the IME, and a"
+    },
+    {
+      "source_line": 281,
+      "text": "/// sequence of writes inside one gesture desynchronizes its model of"
+    },
+    {
+      "source_line": 282,
+      "text": "/// the field (every native-behaving reference — a plain textarea —"
+    },
+    {
+      "source_line": 283,
+      "text": "/// performs at most one such change per gesture). Deferring to a"
+    },
+    {
+      "source_line": 284,
+      "text": "/// zero-delay timeout coalesces all sync requests from one gesture into"
+    },
+    {
+      "source_line": 285,
+      "text": "/// a single write that lands after the browser has finished processing"
+    },
+    {
+      "source_line": 286,
+      "text": "/// the gesture's events."
+    },
+    {
+      "source_line": 287,
+      "text": "///"
+    },
+    {
+      "source_line": 288,
+      "text": "/// `sync` is deliberately nested here so that scheduling is the only"
+    },
+    {
+      "source_line": 289,
+      "text": "/// way to reach it: a direct synchronous call would reintroduce the"
+    },
+    {
+      "source_line": 290,
+      "text": "/// mid-gesture writes this indirection exists to prevent."
+    },
+    {
+      "source_line": 307,
+      "text": "/// Mirrors the text surrounding the selection into the hidden"
+    },
+    {
+      "source_line": 308,
+      "text": "/// element."
+    },
+    {
+      "source_line": 309,
+      "text": "///"
+    },
+    {
+      "source_line": 310,
+      "text": "/// With an empty element, Gboard deletes against its private buffer"
+    },
+    {
+      "source_line": 311,
+      "text": "/// (the keypress reaches the page only as an `\"Unidentified\"`"
+    },
+    {
+      "source_line": 312,
+      "text": "/// placeholder) and its suggestion strip has no context. Mirroring"
+    },
+    {
+      "source_line": 313,
+      "text": "/// a window of real text makes those operations arrive as"
+    },
+    {
+      "source_line": 314,
+      "text": "/// interpretable `beforeinput` events."
+    },
+    {
+      "source_line": 315,
+      "text": "///"
+    },
+    {
+      "source_line": 316,
+      "text": "/// All offsets are UTF-16 code units on both sides: GPUI's"
+    },
+    {
+      "source_line": 317,
+      "text": "/// input-handler protocol and JavaScript string indexing agree by"
+    },
+    {
+      "source_line": 318,
+      "text": "/// construction."
+    },
+    {
+      "source_line": 319,
+      "text": "///"
+    },
+    {
+      "source_line": 320,
+      "text": "/// Writing to the element is a last resort: any rewrite of its"
+    },
+    {
+      "source_line": 321,
+      "text": "/// value or selection makes the browser restart the IME's input"
+    },
+    {
+      "source_line": 322,
+      "text": "/// connection, which resets the keyboard's state — fatal in the"
+    },
+    {
+      "source_line": 323,
+      "text": "/// middle of a keyboard's multi-step edit sequence (suggestion"
+    },
+    {
+      "source_line": 324,
+      "text": "/// picks arrive as delete-then-insert pairs). After an imported"
+    },
+    {
+      "source_line": 325,
+      "text": "/// edit, the element already *is* a faithful — if off-center —"
+    },
+    {
+      "source_line": 326,
+      "text": "/// window of the document, so this first verifies the element"
+    },
+    {
+      "source_line": 327,
+      "text": "/// against the document at its current alignment and skips every"
+    },
+    {
+      "source_line": 328,
+      "text": "/// write while that holds. The window is rebuilt only when the app"
+    },
+    {
+      "source_line": 329,
+      "text": "/// changed independently (caret moved by tap or keybinding, remote"
+    },
+    {
+      "source_line": 330,
+      "text": "/// edit inside the window) or the selection drifted too close to"
+    },
+    {
+      "source_line": 331,
+      "text": "/// the window's edge to give the IME context."
+    },
+    {
+      "source_line": 337,
+      "text": "// A live element selection that differs from the stored baseline"
+    },
+    {
+      "source_line": 338,
+      "text": "// while the value still matches is an IME-driven selection move"
+    },
+    {
+      "source_line": 339,
+      "text": "// whose `selectionchange` import hasn't dispatched yet (the event"
+    },
+    {
+      "source_line": 340,
+      "text": "// is asynchronous, and this sync may run first). The element owns"
+    },
+    {
+      "source_line": 341,
+      "text": "// the selection until that import runs: writing now would clobber"
+    },
+    {
+      "source_line": 342,
+      "text": "// an in-progress gesture, e.g. Android's slide-on-backspace"
+    },
+    {
+      "source_line": 343,
+      "text": "// growing its selection. The import reconciles the two sides and"
+    },
+    {
+      "source_line": 344,
+      "text": "// schedules a fresh sync when it cannot adopt the move."
+    },
+    {
+      "source_line": 365,
+      "text": "// The mirrored window never crosses the handler's editable"
+    },
+    {
+      "source_line": 366,
+      "text": "// range: everything in the element is reachable by multi-step"
+    },
+    {
+      "source_line": 367,
+      "text": "// IME edit gestures (word deletion, autocorrect rewrites), so"
+    },
+    {
+      "source_line": 368,
+      "text": "// text outside the range must not be mirrored at all. The IME"
+    },
+    {
+      "source_line": 369,
+      "text": "// sees the range's edges as the field's edges."
+    },
+    {
+      "source_line": 383,
+      "text": "// A caret move within the existing window (a tap into nearby"
+    },
+    {
+      "source_line": 384,
+      "text": "// text) must update only the element's selection, like a native"
+    },
+    {
+      "source_line": 385,
+      "text": "// tap in a plain textarea. Rewriting the value restarts the IME"
+    },
+    {
+      "source_line": 386,
+      "text": "// connection, which desynchronizes the keyboard's word model"
+    },
+    {
+      "source_line": 387,
+      "text": "// right when it is about to act on the tapped word."
+    },
+    {
+      "source_line": 431,
+      "text": "// Read the selection back rather than trusting the computed"
+    },
+    {
+      "source_line": 432,
+      "text": "// values: the browser clamps out-of-bounds positions, and a"
+    },
+    {
+      "source_line": 433,
+      "text": "// stored selection the element doesn't actually have would"
+    },
+    {
+      "source_line": 434,
+      "text": "// corrupt the next diff."
+    },
+    {
+      "source_line": 445,
+      "text": "/// Attempts to represent a changed app selection as a pure element"
+    },
+    {
+      "source_line": 446,
+      "text": "/// selection move within the existing mirror window."
+    },
+    {
+      "source_line": 447,
+      "text": "///"
+    },
+    {
+      "source_line": 448,
+      "text": "/// The stored window-start hint is re-verified textually against the"
+    },
+    {
+      "source_line": 449,
+      "text": "/// document before use, so a stale hint (remote edit, any drift) fails"
+    },
+    {
+      "source_line": 450,
+      "text": "/// verification and falls through to a full window rebuild rather than"
+    },
+    {
+      "source_line": 451,
+      "text": "/// mispositioning the selection."
+    },
+    {
+      "source_line": 466,
+      "text": "// The new selection must sit inside the window with enough context"
+    },
+    {
+      "source_line": 467,
+      "text": "// on both sides — except where the window is pinned to a boundary (of"
+    },
+    {
+      "source_line": 468,
+      "text": "// the document or of the editable range), where less context is all"
+    },
+    {
+      "source_line": 469,
+      "text": "// the context there is. This is the common case: a chat thread's"
+    },
+    {
+      "source_line": 470,
+      "text": "// caret usually sits at the end of the document, where the window has"
+    },
+    {
+      "source_line": 471,
+      "text": "// no right margin at all."
+    },
+    {
+      "source_line": 472,
+      "text": "// A window that leaks outside the editable range mirrors text the IME"
+    },
+    {
+      "source_line": 473,
+      "text": "// must not reach, however consistent it is."
+    },
+    {
+      "source_line": 491,
+      "text": "// Verify the hint: the stored window text must still equal the"
+    },
+    {
+      "source_line": 492,
+      "text": "// document at this alignment. Asking for one unit extra also"
+    },
+    {
+      "source_line": 493,
+      "text": "// determines whether the window reaches the document's end, which"
+    },
+    {
+      "source_line": 494,
+      "text": "// excuses a missing right margin, as does reaching the editable"
+    },
+    {
+      "source_line": 495,
+      "text": "// range's end."
+    },
+    {
+      "source_line": 532,
+      "text": "/// Whether the hidden element, at its current window alignment, is still"
+    },
+    {
+      "source_line": 533,
+      "text": "/// an accurate mirror of the document around the app selection with"
+    },
+    {
+      "source_line": 534,
+      "text": "/// enough context on both sides. When this holds, a sync must not touch"
+    },
+    {
+      "source_line": 535,
+      "text": "/// the element (see [`sync`] on why writes are harmful)."
+    },
+    {
+      "source_line": 552,
+      "text": "// The element's real selection must match what we believe it is."
+    },
+    {
+      "source_line": 558,
+      "text": "// Enough context on both sides of the selection, unless the window"
+    },
+    {
+      "source_line": 559,
+      "text": "// is pinned to a boundary of the document or of the editable range"
+    },
+    {
+      "source_line": 560,
+      "text": "// (start of window at the left boundary, or window end at the right"
+    },
+    {
+      "source_line": 561,
+      "text": "// boundary — the document's approximated by the stored window being"
+    },
+    {
+      "source_line": 562,
+      "text": "// shorter than requested on that side)."
+    },
+    {
+      "source_line": 567,
+      "text": "// A window that leaks outside the editable range mirrors text the IME"
+    },
+    {
+      "source_line": 568,
+      "text": "// must not reach, however consistent it is."
+    },
+    {
+      "source_line": 582,
+      "text": "// Verify the window genuinely reaches the end of the document"
+    },
+    {
+      "source_line": 583,
+      "text": "// by asking for one unit past the stored window."
+    },
+    {
+      "source_line": 597,
+      "text": "// The stored window must still equal the document at this alignment"
+    },
+    {
+      "source_line": 598,
+      "text": "// (a remote edit inside the window invalidates it), and the element"
+    },
+    {
+      "source_line": 599,
+      "text": "// must still hold exactly the stored text."
+    },
+    {
+      "source_line": 616,
+      "text": "// The element selection corresponds to the app selection end too?"
+    }
+  ]
+}
