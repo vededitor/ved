@@ -1,0 +1,9 @@
+module main
+import lspextcommand
+fn take(command lspextcommand.Command) {assert command.check_capabilities()}
+fn main() {
+	command := lspextcommand.Command{kind:.expand_macro,server_id:2}
+	assert command.display_name()=='Expand macro'
+	assert command.language_server_to_query()==2
+	take(command)
+}

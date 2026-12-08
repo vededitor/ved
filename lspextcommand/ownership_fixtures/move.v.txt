@@ -1,0 +1,8 @@
+module main
+import lspextcommand
+fn take(command lspextcommand.Command) {println(command.display_name())}
+fn main() {
+	command := lspextcommand.Command{kind:.expand_macro}
+	take(command)
+	println(command.display_name()) // expected: use of moved value
+}

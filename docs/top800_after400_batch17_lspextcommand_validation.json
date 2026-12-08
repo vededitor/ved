@@ -1,0 +1,187 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 62aae15",
+    "launcher_version": "V 0.5.3 62aae15",
+    "revision": "62aae152803a97022b02aac7528ad01ff333ccbe",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "62aae15",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "7009102439fd126d0b8432bdc50aa6591f1394d4a8d1f8d8155c65e08d29d0e6",
+    "ownership_executable_sha256": "7009102439fd126d0b8432bdc50aa6591f1394d4a8d1f8d8155c65e08d29d0e6"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch17.py": "c410ebeea650d0273c34f2db1179b789235b8652df6e62a42ef0a977fb77beb4",
+    "scripts/audit_top800_after400_batch17.py": "6a2c3235aae5ccff5e238a04c78ce25975645128733d7797d28bcfe3a36901c0",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/lspextcommand_translation.json": "c203c132272b6864aa454d73dca1d5cb1755b43f0a3927cfb98b58f8b1e4922f"
+  },
+  "source_audit": {
+    "rank": 490,
+    "module": "lspextcommand",
+    "source_path": "crates/project/src/lsp_store/lsp_ext_command.rs",
+    "source_blob": "6665730190e0026f0c266f2c37885c0923d175cb",
+    "production_functions": 53,
+    "production_comment_tokens": 44,
+    "passed": true
+  },
+  "module": {
+    "rank": 490,
+    "module": "lspextcommand",
+    "source_path": "crates/project/src/lsp_store/lsp_ext_command.rs",
+    "source_blob": "6665730190e0026f0c266f2c37885c0923d175cb",
+    "production_functions": 53,
+    "production_comment_tokens": 44,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "lspextcommand/behavior_test.v",
+        "behavior_groups": 12,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "lspextcommand/ownership_fixtures/move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch17/lspextcommand/lspextcommand_move.v:7:10: error: use of moved value: `command`; move occurs because `command` has type `lspextcommand.Command`, which does not implement `Copy`; value moved into function `take`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "lspcommand": {
+        "lspcommand/borrow_views.v": "5717d0317d1955b0acdb63654c3620fc83bbe23fd6333aea9ab5a80ba8d66ef7",
+        "lspcommand/buffer.v": "d5a4fba3ba71e6d603947da9f8c99cf11ba9fdaa8a53def1abb2ad6537782d5d",
+        "lspcommand/call_hierarchy_owner.v": "454575bf5dc7588f3ab63878098dd939393275d926cc3c4d2432f4b0e53673ba",
+        "lspcommand/commands.v": "c86e6779a3e5279388ab0624ea4fd680cc9223ac98acd1820e92dd4f8b6ab0d5",
+        "lspcommand/commands_test.v": "bdca0474ea7e210a4a38b6a13e361d318958ee849354eff0887044fc5ec8b898",
+        "lspcommand/completion_inlay_test.v": "104611aa07b41436d4d07783b5b0df3e0b83e9a07ca7485a1b9e81acf4d7d1a5",
+        "lspcommand/completions.v": "ba34f90470f3b018ecc1ac67037067e98ec8536a23f87670d2d0cd8016d0d31f",
+        "lspcommand/diagnostics.v": "c2b919266cc00de8c7372476de5af19b64fb3c65318a076b6f62c7e2ef9698eb",
+        "lspcommand/example.v": "70c9575a94e1e33b89fc27908af030a9e2f8bec060d668a59d11c4c19c14a84b",
+        "lspcommand/host.v": "fdf22b90a1311d473161923732ea11f182134acba10f9df89312e0e91aed6d43",
+        "lspcommand/inlay.v": "551640c290e6bb36839e6020f9b08b41797f5e857600219b8ed60d1dc15bdcd7",
+        "lspcommand/language.v": "dcf8850906d4e6e4895a208d047d4bcb9d085b499fa507137faf85d74e728157",
+        "lspcommand/locations.v": "fbe9a2f56cf7aa91d2a4257829b35df9be1a9f03d37497ec0a66ae12d10bc8a5",
+        "lspcommand/names.v": "0d8ff89714237e5cb85c14e17c39186057bdff28c00d07db816957bde0d15382",
+        "lspcommand/ownership_test.v": "f7c1a9a92fa9601bfdc06dc00df73711f4c1f3b00ff89081eb6b5887ad14f798",
+        "lspcommand/proto_responses.v": "e0cef7308fece0805d99893dc6181aaee2b79cd1afbb690ad034a9c63e04ca1a",
+        "lspcommand/protocol.v": "92da1fd8f034d56f4f24e70bb3ae1e24388611823da075c5f4698e1dd366795f",
+        "lspcommand/public_views_test.v": "3f0d6ebeb8d95e5636934fb322f49b1c40774a9800664f22d2d7203a22eeac91",
+        "lspcommand/responses.v": "7401c367dab5edc476a81268cda6d4ed81cadddac255b310bad1368e29e79f38",
+        "lspcommand/responses_test.v": "591dc919e6c242726ff1ab20a34c41a7479361416aa31707cf4f2e7f964c5df6",
+        "lspcommand/source_comments.v": "49154bd94d1ce8eb0214be3961b80c4d945e7dddb819111fbcab3fc53f9672ec",
+        "lspcommand/types.v": "d8db55c6a0eb57aa5836cf02a38c06a65681fa89989f14d3b484040fb9dfee4d"
+      },
+      "shellutil": {
+        "shellutil/behavior_test.v": "958e02ac55579530157bade8c2d01a283f53aba215fc87eaa5063f2d17d5a637",
+        "shellutil/json.v": "2fc642c59894a98b128fa02529f0e79707564ffd28c9b94e7d529d95b7544bbe",
+        "shellutil/json_lexical_test.v": "b1010c3b99e8001bae893822f33dceaabbd4d0cf84f40a3252442be7231568fb",
+        "shellutil/json_spans.v": "d05ecf51c7b55773566d8c2eef64f488a98ea30f1b91356683b49ecf144c65e6",
+        "shellutil/ownership_fixtures/borrowed_args_escape.v.txt": "61268cb88c79b05f5244afdd0af85f6b2f644202ef44fda4de579535ec8be292",
+        "shellutil/ownership_fixtures/borrowed_quote_escape.v.txt": "72a53ea3c96b3cb77467422314f740acfa6a554292b2f6dcfec17640ae28273c",
+        "shellutil/ownership_fixtures/moved_shell.v.txt": "ab0c85ea5f14bdc331b012fa762351415df99610ea65f0be713cc5dd8dc22c7b",
+        "shellutil/ownership_fixtures/program_args_owner_escape.v.txt": "3b4ee54ccd29a55fd92173208497e1d38d58a4fafcb3cd324a3af454b1c612fe",
+        "shellutil/quoting.v": "24b898050f9b78294e5d3811a4cef076c264a71ba98f7f6a1131866f7257cb09",
+        "shellutil/runtime.v": "4b7daa6ea5dd31fcfa6f14a1225c3dd8c2dfa7c532196f39ed3cc3312ece851a",
+        "shellutil/runtime_test.v": "d62cf1138a661f2f0ffd70d0644d329e1313ee42ecdfaa479f57f94309ff00c4",
+        "shellutil/shell.v": "7a6d4c20b044ee15cc759fa5340b6735a2b0ffe08d241078abe325fb70248c86",
+        "shellutil/shlex.v": "d4bd806980899ac98ff946625ccbd2c3d6036f8ea1f0c266fd60f5bc19a42ef5",
+        "shellutil/source_comments.v": "87b852dadc715693b0b338328ba18855cbb04b2d339ef01dc570b703c07448b6",
+        "shellutil/types.v": "e6d1a992014866f25791025e08148bd5c029c5f3ff0b212e1a6b76236dcb30f4",
+        "shellutil/unicode.v": "4b42de7bc633caa6556f0c957f121ed120facdbce8ebb8140bb01808a4b00485",
+        "shellutil/variables.v": "50be338da3ce873e3e4062bbec1ceb351f9265a0a64acb33e4212a5d03b5fe02"
+      },
+      "tasktemplate": {
+        "tasktemplate/behavior_test.v": "fc0d29052a370164b723bb154be5e54b731962fea6b85aaf03e5aef598d8d927",
+        "tasktemplate/json.v": "623618027a6ace91f57c8b9a9eeeefd994f8a2f673fcf98ecbf728ce6f8f56ae",
+        "tasktemplate/json_guard.v": "bf6dab9cdfee89468c91539631ce3744bb1a8cef6bd60143a20109083bd0939b",
+        "tasktemplate/json_test.v": "c38066c8b537625934e42fa63f3f7077b7bec84866270dafbc959fae9e27e229",
+        "tasktemplate/ownership_fixtures/moved_template.v.txt": "e888d203819d1e622bc51e041e0a25f8c21ab76dad50d5c4db551b3f3555116c",
+        "tasktemplate/ownership_fixtures/moved_variable_map.v.txt": "15738a5270d79353aad3167e1fb9302b00c462834795bfad3591d74121f91c29",
+        "tasktemplate/schema.v": "fd9f2ff7ca001013f72869dc111a0d02e5b44fdb2e4b60d52807ed83a9068e0b",
+        "tasktemplate/source_comments.v": "d6ad898f626d472c6b66fac78bc23356eef3f4c294872ced791986694cd569e8",
+        "tasktemplate/substitution.v": "66add354c022cb790dfe052f9c243767538629d42405f6089ea1143773d1ca88",
+        "tasktemplate/task_template.v": "e487880ee45b26e338a0566e88bd30ea400e680e53fbfaa843e392d8ad64a08d",
+        "tasktemplate/tasks.schema.json": "b356f5b04d24ce33b0c419ca33286be338a993e776541682bcee802a57a6eabc",
+        "tasktemplate/types.v": "cd5da6651dac4cb29df9eb54ffd9455cae51a8c5e041e7294477faa89f85675b",
+        "tasktemplate/unicode.v": "e98d122440dce3811b03fda04f3d50baef87029c1f5835b1c56302cbf1e2c867",
+        "tasktemplate/unicode_test.v": "86afa09dea16eabec473e9a01d0f45cf01fda9a76bce550ca84df9b50581b020"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "lspextcommand/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 12
+  },
+  "fingerprints": {
+    "lspextcommand/behavior_test.v": "12c426d7a834883e0802079ad31df5439dbb3c7a67dfbd20ae09bab8b220ce41",
+    "lspextcommand/commands.v": "6ebcb86b9b8e97933ff702692c08aa455905917bbcee2a361ae70c3da73b0c8d",
+    "lspextcommand/ownership_fixtures/move.v.txt": "af41bc25920139d4e6a527bf7a6dc85f81684295df5eda7544c8897ad8c77582",
+    "lspextcommand/ownership_fixtures/positive.v.txt": "329c72cda2457b8ea9bcaaeb932c710f58b51d8012ac042bc098c159fdef973f",
+    "lspextcommand/source_comments.v": "b565a294a6fa5adeb53c378cab079b958bd853334bf078709161077e58022005"
+  }
+}
