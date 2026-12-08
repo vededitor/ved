@@ -1,0 +1,9 @@
+import workflowsteps
+fn main() {
+ name := 'test'.to_owned()
+ command := 'echo build'.to_owned()
+ step := workflowsteps.named_bash(&name, &command)
+ assert name == 'test'
+ assert command == 'echo build'
+ assert step.run == 'echo build'
+}

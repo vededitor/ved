@@ -1,0 +1,218 @@
+{
+  "rank": 414,
+  "module": "repleditor",
+  "source_path": "crates/repl/src/repl_editor.rs",
+  "source_bytes": 34032,
+  "source_lines": 1081,
+  "source_blob": "1a8c3b72f9349475a27d4be32dace1456abfa08a",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      677
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "assign_kernelspec",
+      "rust_owner": "free",
+      "source_line": 21,
+      "file": "repleditor/editor.v",
+      "symbols": [
+        "assign_kernelspec"
+      ]
+    },
+    {
+      "rust": "install_ipykernel_and_assign",
+      "rust_owner": "free",
+      "source_line": 77,
+      "file": "repleditor/editor.v",
+      "symbols": [
+        "install_ipykernel_and_assign"
+      ]
+    },
+    {
+      "rust": "run",
+      "rust_owner": "free",
+      "source_line": 203,
+      "file": "repleditor/editor.v",
+      "symbols": [
+        "run"
+      ]
+    },
+    {
+      "rust": "worktree_id_for_editor",
+      "rust_owner": "free",
+      "source_line": 313,
+      "file": "repleditor/editor.v",
+      "symbols": [
+        "worktree_id_for_editor"
+      ]
+    },
+    {
+      "rust": "session",
+      "rust_owner": "free",
+      "source_line": 326,
+      "file": "repleditor/editor.v",
+      "symbols": [
+        "session"
+      ]
+    },
+    {
+      "rust": "clear_outputs",
+      "rust_owner": "free",
+      "source_line": 361,
+      "file": "repleditor/editor.v",
+      "symbols": [
+        "clear_outputs"
+      ]
+    },
+    {
+      "rust": "clear_current_output",
+      "rust_owner": "free",
+      "source_line": 373,
+      "file": "repleditor/editor.v",
+      "symbols": [
+        "clear_current_output"
+      ]
+    },
+    {
+      "rust": "interrupt",
+      "rust_owner": "free",
+      "source_line": 391,
+      "file": "repleditor/editor.v",
+      "symbols": [
+        "interrupt"
+      ]
+    },
+    {
+      "rust": "shutdown",
+      "rust_owner": "free",
+      "source_line": 404,
+      "file": "repleditor/editor.v",
+      "symbols": [
+        "shutdown"
+      ]
+    },
+    {
+      "rust": "restart",
+      "rust_owner": "free",
+      "source_line": 416,
+      "file": "repleditor/editor.v",
+      "symbols": [
+        "restart"
+      ]
+    },
+    {
+      "rust": "setup_editor_session_actions",
+      "rust_owner": "free",
+      "source_line": 436,
+      "file": "repleditor/editor.v",
+      "symbols": [
+        "setup_editor_session_actions"
+      ]
+    },
+    {
+      "rust": "cell_range",
+      "rust_owner": "free",
+      "source_line": 503,
+      "file": "repleditor/ranges.v",
+      "symbols": [
+        "cell_range"
+      ]
+    },
+    {
+      "rust": "jupytext_cells",
+      "rust_owner": "free",
+      "source_line": 511,
+      "file": "repleditor/ranges.v",
+      "symbols": [
+        "jupytext_cells"
+      ]
+    },
+    {
+      "rust": "runnable_ranges",
+      "rust_owner": "free",
+      "source_line": 577,
+      "file": "repleditor/ranges.v",
+      "symbols": [
+        "runnable_ranges"
+      ]
+    },
+    {
+      "rust": "markdown_code_blocks",
+      "rust_owner": "free",
+      "source_line": 637,
+      "file": "repleditor/ranges.v",
+      "symbols": [
+        "markdown_code_blocks"
+      ]
+    },
+    {
+      "rust": "language_supported",
+      "rust_owner": "free",
+      "source_line": 653,
+      "file": "repleditor/ranges.v",
+      "symbols": [
+        "language_supported"
+      ]
+    },
+    {
+      "rust": "get_language",
+      "rust_owner": "free",
+      "source_line": 662,
+      "file": "repleditor/editor.v",
+      "symbols": [
+        "get_language"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! REPL operations on an [`Editor`]."
+    },
+    {
+      "source_line": 42,
+      "text": "// Drop previous session, start new one"
+    },
+    {
+      "source_line": 351,
+      "text": "// For language_supported, need to check available kernels for language"
+    },
+    {
+      "source_line": 511,
+      "text": "// Returns the ranges of the snippets in the buffer and the next point for moving the cursor to"
+    },
+    {
+      "source_line": 560,
+      "text": "// Return our snippets as well as the next point for moving the cursor to"
+    },
+    {
+      "source_line": 566,
+      "text": "// Go to the end of the buffer (no more jupytext cells found)"
+    },
+    {
+      "source_line": 595,
+      "text": "// Check if the snippet range is entirely blank, if so, skip forward to find code"
+    },
+    {
+      "source_line": 600,
+      "text": "// Search forward for the next non-blank line"
+    },
+    {
+      "source_line": 608,
+      "text": "// Found a non-blank line, find the extent of this cell"
+    },
+    {
+      "source_line": 637,
+      "text": "// We allow markdown code blocks to end in a trailing newline in order to render the output"
+    },
+    {
+      "source_line": 638,
+      "text": "// below the final code fence. This is different than our behavior for selections and Jupytext cells."
+    }
+  ],
+  "ownership": "Owned state snapshots, requests and task payloads; borrowed &T parameters/receivers; explicit independent clone calls. Mutable borrows expose state transitions; no shared mutable aliases or ownership bypasses.",
+  "adapters": "docs/repleditor_adapters.md"
+}

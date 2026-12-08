@@ -1,0 +1,6 @@
+import trustedworktrees
+fn consume(value trustedworktrees.TrustedWorktreesStore) { _ = value }
+fn main() { value := trustedworktrees.new_store([]trustedworktrees.DbPaths{})
+ consume(value)
+ consume(value) // expected: use of moved value
+}

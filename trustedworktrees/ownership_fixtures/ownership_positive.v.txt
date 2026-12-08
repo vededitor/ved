@@ -1,0 +1,6 @@
+import trustedworktrees
+fn observe(value &trustedworktrees.TrustedWorktreesStore) { println(value.has_restricted_worktrees(1)) }
+fn main() { value := trustedworktrees.new_store([]trustedworktrees.DbPaths{})
+ observe(&value)
+ observe(&value)
+}

@@ -1,0 +1,1233 @@
+{
+  "module": "workflowsteps",
+  "rank": 411,
+  "source_path": "tooling/xtask/src/tasks/workflows/steps.rs",
+  "source_blob": "d1c1a1bac5d49d97db551dbce090d4415f010ec7",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      1156
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "use_clang",
+      "rust_owner": "free",
+      "source_line": 10,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "use_clang"
+      ]
+    },
+    {
+      "rust": "cargo_nextest",
+      "rust_owner": "free",
+      "source_line": 23,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "cargo_nextest"
+      ]
+    },
+    {
+      "rust": "with_filter_expr",
+      "rust_owner": "impl Nextest",
+      "source_line": 32,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "Nextest.with_filter_expr"
+      ]
+    },
+    {
+      "rust": "with_changed_packages_filter",
+      "rust_owner": "impl Nextest",
+      "source_line": 39,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "Nextest.with_changed_packages_filter"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<Nextest> for Step<Run>",
+      "source_line": 50,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "Nextest.into_step"
+      ]
+    },
+    {
+      "rust": "with_full_history",
+      "rust_owner": "impl CheckoutStep",
+      "source_line": 75,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "CheckoutStep.with_full_history"
+      ]
+    },
+    {
+      "rust": "with_custom_name",
+      "rust_owner": "impl CheckoutStep",
+      "source_line": 80,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "CheckoutStep.with_custom_name"
+      ]
+    },
+    {
+      "rust": "with_custom_fetch_depth",
+      "rust_owner": "impl CheckoutStep",
+      "source_line": 85,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "CheckoutStep.with_custom_fetch_depth"
+      ]
+    },
+    {
+      "rust": "with_deep_history_on_non_main",
+      "rust_owner": "impl CheckoutStep",
+      "source_line": 90,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "CheckoutStep.with_deep_history_on_non_main"
+      ]
+    },
+    {
+      "rust": "with_token",
+      "rust_owner": "impl CheckoutStep",
+      "source_line": 95,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "CheckoutStep.with_token"
+      ]
+    },
+    {
+      "rust": "with_path",
+      "rust_owner": "impl CheckoutStep",
+      "source_line": 100,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "CheckoutStep.with_path"
+      ]
+    },
+    {
+      "rust": "with_repository",
+      "rust_owner": "impl CheckoutStep",
+      "source_line": 105,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "CheckoutStep.with_repository"
+      ]
+    },
+    {
+      "rust": "with_ref",
+      "rust_owner": "impl CheckoutStep",
+      "source_line": 110,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "CheckoutStep.with_ref"
+      ]
+    },
+    {
+      "rust": "with_fetch_tags",
+      "rust_owner": "impl CheckoutStep",
+      "source_line": 115,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "CheckoutStep.with_fetch_tags"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<CheckoutStep> for Step<Use>",
+      "source_line": 122,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "CheckoutStep.into_step"
+      ]
+    },
+    {
+      "rust": "checkout_repo",
+      "rust_owner": "free",
+      "source_line": 149,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "checkout_repo"
+      ]
+    },
+    {
+      "rust": "harden_runner",
+      "rust_owner": "free",
+      "source_line": 153,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "harden_runner"
+      ]
+    },
+    {
+      "rust": "setup_pnpm",
+      "rust_owner": "free",
+      "source_line": 163,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "setup_pnpm"
+      ]
+    },
+    {
+      "rust": "setup_node",
+      "rust_owner": "free",
+      "source_line": 172,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "setup_node"
+      ]
+    },
+    {
+      "rust": "setup_sentry",
+      "rust_owner": "free",
+      "source_line": 183,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "setup_sentry"
+      ]
+    },
+    {
+      "rust": "prettier",
+      "rust_owner": "free",
+      "source_line": 192,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "prettier"
+      ]
+    },
+    {
+      "rust": "cargo_fmt",
+      "rust_owner": "free",
+      "source_line": 196,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "cargo_fmt"
+      ]
+    },
+    {
+      "rust": "install_cargo_edit",
+      "rust_owner": "free",
+      "source_line": 200,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "install_cargo_edit"
+      ]
+    },
+    {
+      "rust": "taiki_install_action",
+      "rust_owner": "free",
+      "source_line": 204,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "taiki_install_action"
+      ]
+    },
+    {
+      "rust": "cargo_install_nextest",
+      "rust_owner": "free",
+      "source_line": 214,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "cargo_install_nextest"
+      ]
+    },
+    {
+      "rust": "setup_cargo_config",
+      "rust_owner": "free",
+      "source_line": 218,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "setup_cargo_config"
+      ]
+    },
+    {
+      "rust": "cleanup_cargo_config",
+      "rust_owner": "free",
+      "source_line": 232,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "cleanup_cargo_config"
+      ]
+    },
+    {
+      "rust": "clear_target_dir_if_large",
+      "rust_owner": "free",
+      "source_line": 245,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "clear_target_dir_if_large"
+      ]
+    },
+    {
+      "rust": "clippy",
+      "rust_owner": "free",
+      "source_line": 253,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "clippy"
+      ]
+    },
+    {
+      "rust": "install_rustup_target",
+      "rust_owner": "free",
+      "source_line": 263,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "install_rustup_target"
+      ]
+    },
+    {
+      "rust": "cache_rust_dependencies_namespace",
+      "rust_owner": "free",
+      "source_line": 267,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "cache_rust_dependencies_namespace"
+      ]
+    },
+    {
+      "rust": "setup_sccache",
+      "rust_owner": "free",
+      "source_line": 277,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "setup_sccache"
+      ]
+    },
+    {
+      "rust": "show_sccache_stats",
+      "rust_owner": "free",
+      "source_line": 288,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "show_sccache_stats"
+      ]
+    },
+    {
+      "rust": "cache_nix_dependencies_namespace",
+      "rust_owner": "free",
+      "source_line": 300,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "cache_nix_dependencies_namespace"
+      ]
+    },
+    {
+      "rust": "cache_nix_store_macos",
+      "rust_owner": "free",
+      "source_line": 309,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "cache_nix_store_macos"
+      ]
+    },
+    {
+      "rust": "setup_linux",
+      "rust_owner": "free",
+      "source_line": 321,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "setup_linux"
+      ]
+    },
+    {
+      "rust": "download_wasi_sdk",
+      "rust_owner": "free",
+      "source_line": 325,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "download_wasi_sdk"
+      ]
+    },
+    {
+      "rust": "install_linux_dependencies",
+      "rust_owner": "free",
+      "source_line": 329,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "install_linux_dependencies"
+      ]
+    },
+    {
+      "rust": "script",
+      "rust_owner": "free",
+      "source_line": 333,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "script"
+      ]
+    },
+    {
+      "rust": "repository_owner_guard_expression",
+      "rust_owner": "free",
+      "source_line": 358,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "repository_owner_guard_expression"
+      ]
+    },
+    {
+      "rust": "with_repository_owner_guard",
+      "rust_owner": "pub trait CommonJobConditions: Sized",
+      "source_line": 367,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "Job.with_repository_owner_guard"
+      ]
+    },
+    {
+      "rust": "with_repository_owner_guard",
+      "rust_owner": "impl CommonJobConditions for Job",
+      "source_line": 371,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "Job.with_repository_owner_guard"
+      ]
+    },
+    {
+      "rust": "with_minimal_permissions",
+      "rust_owner": "pub trait CommonPermissionSets: Sized",
+      "source_line": 377,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "Workflow.with_minimal_permissions"
+      ]
+    },
+    {
+      "rust": "with_minimal_permissions",
+      "rust_owner": "impl CommonPermissionSets for Workflow",
+      "source_line": 381,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "Workflow.with_minimal_permissions"
+      ]
+    },
+    {
+      "rust": "release_job",
+      "rust_owner": "free",
+      "source_line": 386,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "release_job"
+      ]
+    },
+    {
+      "rust": "dependant_job",
+      "rust_owner": "free",
+      "source_line": 392,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "dependant_job"
+      ]
+    },
+    {
+      "rust": "map",
+      "rust_owner": "pub trait FluentBuilder",
+      "source_line": 411,
+      "file": "workflowsteps/model.v",
+      "symbols": [
+        "builder_map"
+      ]
+    },
+    {
+      "rust": "when",
+      "rust_owner": "pub trait FluentBuilder",
+      "source_line": 419,
+      "file": "workflowsteps/model.v",
+      "symbols": [
+        "builder_when"
+      ]
+    },
+    {
+      "rust": "when_else",
+      "rust_owner": "pub trait FluentBuilder",
+      "source_line": 427,
+      "file": "workflowsteps/model.v",
+      "symbols": [
+        "builder_when_else"
+      ]
+    },
+    {
+      "rust": "when_some",
+      "rust_owner": "pub trait FluentBuilder",
+      "source_line": 440,
+      "file": "workflowsteps/model.v",
+      "symbols": [
+        "builder_when_some"
+      ]
+    },
+    {
+      "rust": "when_none",
+      "rust_owner": "pub trait FluentBuilder",
+      "source_line": 453,
+      "file": "workflowsteps/model.v",
+      "symbols": [
+        "builder_when_none"
+      ]
+    },
+    {
+      "rust": "uses",
+      "rust_owner": "free",
+      "source_line": 467,
+      "file": "workflowsteps/model.v",
+      "symbols": [
+        "named_uses"
+      ]
+    },
+    {
+      "rust": "bash",
+      "rust_owner": "free",
+      "source_line": 474,
+      "file": "workflowsteps/model.v",
+      "symbols": [
+        "named_bash"
+      ]
+    },
+    {
+      "rust": "pwsh",
+      "rust_owner": "free",
+      "source_line": 481,
+      "file": "workflowsteps/model.v",
+      "symbols": [
+        "named_pwsh"
+      ]
+    },
+    {
+      "rust": "run",
+      "rust_owner": "free",
+      "source_line": 488,
+      "file": "workflowsteps/model.v",
+      "symbols": [
+        "named_run"
+      ]
+    },
+    {
+      "rust": "workflow",
+      "rust_owner": "free",
+      "source_line": 498,
+      "file": "workflowsteps/model.v",
+      "symbols": [
+        "named_workflow"
+      ]
+    },
+    {
+      "rust": "job",
+      "rust_owner": "free",
+      "source_line": 517,
+      "file": "workflowsteps/model.v",
+      "symbols": [
+        "named_job"
+      ]
+    },
+    {
+      "rust": "function_name",
+      "rust_owner": "free",
+      "source_line": 526,
+      "file": "workflowsteps/model.v",
+      "symbols": [
+        "function_name"
+      ]
+    },
+    {
+      "rust": "with_zippy_git_identity",
+      "rust_owner": "pub(crate) trait ZippyGitIdentity",
+      "source_line": 557,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "Step.with_zippy_git_identity"
+      ]
+    },
+    {
+      "rust": "with_zippy_git_identity",
+      "rust_owner": "impl ZippyGitIdentity for Step<Run>",
+      "source_line": 561,
+      "file": "workflowsteps/factories.v",
+      "symbols": [
+        "Step.with_zippy_git_identity"
+      ]
+    },
+    {
+      "rust": "as_str",
+      "rust_owner": "impl ResultEncoding",
+      "source_line": 580,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "ResultEncoding.as_str"
+      ]
+    },
+    {
+      "rust": "custom_name",
+      "rust_owner": "impl GitHubScriptStep",
+      "source_line": 599,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "GitHubScriptStep.custom_name"
+      ]
+    },
+    {
+      "rust": "id",
+      "rust_owner": "impl GitHubScriptStep",
+      "source_line": 604,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "GitHubScriptStep.id"
+      ]
+    },
+    {
+      "rust": "result_encoding",
+      "rust_owner": "impl GitHubScriptStep",
+      "source_line": 609,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "GitHubScriptStep.result_encoding"
+      ]
+    },
+    {
+      "rust": "token",
+      "rust_owner": "impl GitHubScriptStep",
+      "source_line": 614,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "GitHubScriptStep.token"
+      ]
+    },
+    {
+      "rust": "env",
+      "rust_owner": "impl GitHubScriptStep",
+      "source_line": 619,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "GitHubScriptStep.env"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<GitHubScriptStep> for Step<Use>",
+      "source_line": 626,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "GitHubScriptStep.into_step"
+      ]
+    },
+    {
+      "rust": "github_script",
+      "rust_owner": "free",
+      "source_line": 646,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "github_script"
+      ]
+    },
+    {
+      "rust": "as_str",
+      "rust_owner": "impl IfNoFilesFound",
+      "source_line": 662,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "IfNoFilesFound.as_str"
+      ]
+    },
+    {
+      "rust": "if_no_files_found",
+      "rust_owner": "impl UploadArtifactStep",
+      "source_line": 683,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "UploadArtifactStep.if_no_files_found"
+      ]
+    },
+    {
+      "rust": "retention_days",
+      "rust_owner": "impl UploadArtifactStep",
+      "source_line": 688,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "UploadArtifactStep.retention_days"
+      ]
+    },
+    {
+      "rust": "if_condition",
+      "rust_owner": "impl UploadArtifactStep",
+      "source_line": 693,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "UploadArtifactStep.if_condition"
+      ]
+    },
+    {
+      "rust": "overwrite",
+      "rust_owner": "impl UploadArtifactStep",
+      "source_line": 698,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "UploadArtifactStep.overwrite"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<UploadArtifactStep> for Step<Use>",
+      "source_line": 705,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "UploadArtifactStep.into_step"
+      ]
+    },
+    {
+      "rust": "upload_artifact",
+      "rust_owner": "free",
+      "source_line": 725,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "upload_artifact"
+      ]
+    },
+    {
+      "rust": "artifact_name",
+      "rust_owner": "impl DownloadArtifactStep",
+      "source_line": 745,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "DownloadArtifactStep.artifact_name"
+      ]
+    },
+    {
+      "rust": "path",
+      "rust_owner": "impl DownloadArtifactStep",
+      "source_line": 750,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "DownloadArtifactStep.path"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<DownloadArtifactStep> for Step<Use>",
+      "source_line": 757,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "DownloadArtifactStep.into_step"
+      ]
+    },
+    {
+      "rust": "download_artifact",
+      "rust_owner": "free",
+      "source_line": 769,
+      "file": "workflowsteps/builders.v",
+      "symbols": [
+        "download_artifact"
+      ]
+    },
+    {
+      "rust": "environment_name",
+      "rust_owner": "impl TokenPermissions",
+      "source_line": 789,
+      "file": "workflowsteps/tokens.v",
+      "symbols": [
+        "TokenPermissions.environment_name"
+      ]
+    },
+    {
+      "rust": "for_repository",
+      "rust_owner": "impl<'a, Permissions> GenerateAppToken<'a, Unset, Permissions>",
+      "source_line": 811,
+      "file": "workflowsteps/tokens.v",
+      "symbols": [
+        "GenerateAppToken.for_repository"
+      ]
+    },
+    {
+      "rust": "with_permissions",
+      "rust_owner": "impl<'a, Target> GenerateAppToken<'a, Target, Unset>",
+      "source_line": 826,
+      "file": "workflowsteps/tokens.v",
+      "symbols": [
+        "GenerateAppToken.with_permissions"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl<'a> From<GenerateAppToken<'a, RepositoryTarget, Vec<(TokenPermissions, Level)>>>\n    for (Step<Use>, StepOutput)",
+      "source_line": 843,
+      "file": "workflowsteps/tokens.v",
+      "symbols": [
+        "token_step"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl RepositoryTarget",
+      "source_line": 877,
+      "file": "workflowsteps/tokens.v",
+      "symbols": [
+        "repository_target"
+      ]
+    },
+    {
+      "rust": "current",
+      "rust_owner": "impl RepositoryTarget",
+      "source_line": 884,
+      "file": "workflowsteps/tokens.v",
+      "symbols": [
+        "current_repository"
+      ]
+    },
+    {
+      "rust": "generate_token",
+      "rust_owner": "free",
+      "source_line": 892,
+      "file": "workflowsteps/tokens.v",
+      "symbols": [
+        "generate_token"
+      ]
+    },
+    {
+      "rust": "authenticate_as_zippy",
+      "rust_owner": "free",
+      "source_line": 899,
+      "file": "workflowsteps/tokens.v",
+      "symbols": [
+        "authenticate_as_zippy"
+      ]
+    },
+    {
+      "rust": "generate_token_with_job_name",
+      "rust_owner": "free",
+      "source_line": 903,
+      "file": "workflowsteps/tokens.v",
+      "symbols": [
+        "generate_token_with_job_name"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl BotCommitStep",
+      "source_line": 924,
+      "file": "workflowsteps/tokens.v",
+      "symbols": [
+        "bot_commit"
+      ]
+    },
+    {
+      "rust": "with_files",
+      "rust_owner": "impl BotCommitStep",
+      "source_line": 933,
+      "file": "workflowsteps/tokens.v",
+      "symbols": [
+        "BotCommitStep.with_files"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<BotCommitStep> for Step<Use>",
+      "source_line": 942,
+      "file": "workflowsteps/tokens.v",
+      "symbols": [
+        "BotCommitStep.into_step"
+      ]
+    },
+    {
+      "rust": "tag",
+      "rust_owner": "impl GitRef",
+      "source_line": 963,
+      "file": "workflowsteps/tokens.v",
+      "symbols": [
+        "tag"
+      ]
+    },
+    {
+      "rust": "branch",
+      "rust_owner": "impl GitRef",
+      "source_line": 967,
+      "file": "workflowsteps/tokens.v",
+      "symbols": [
+        "branch"
+      ]
+    },
+    {
+      "rust": "create_ref_path",
+      "rust_owner": "impl GitRef",
+      "source_line": 971,
+      "file": "workflowsteps/tokens.v",
+      "symbols": [
+        "GitRef.create_ref_path"
+      ]
+    },
+    {
+      "rust": "update_ref_path",
+      "rust_owner": "impl GitRef",
+      "source_line": 978,
+      "file": "workflowsteps/tokens.v",
+      "symbols": [
+        "GitRef.update_ref_path"
+      ]
+    },
+    {
+      "rust": "kind",
+      "rust_owner": "impl GitRef",
+      "source_line": 985,
+      "file": "workflowsteps/tokens.v",
+      "symbols": [
+        "GitRef.kind"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl<T: ToString> From<T> for RefSha",
+      "source_line": 1011,
+      "file": "workflowsteps/tokens.v",
+      "symbols": [
+        "custom_sha"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<RefOp> for Step<Use>",
+      "source_line": 1017,
+      "file": "workflowsteps/tokens.v",
+      "symbols": [
+        "RefOp.into_step"
+      ]
+    },
+    {
+      "rust": "create_ref",
+      "rust_owner": "free",
+      "source_line": 1050,
+      "file": "workflowsteps/tokens.v",
+      "symbols": [
+        "create_ref"
+      ]
+    },
+    {
+      "rust": "update_ref",
+      "rust_owner": "free",
+      "source_line": 1063,
+      "file": "workflowsteps/tokens.v",
+      "symbols": [
+        "update_ref"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl CreatePrStep",
+      "source_line": 1092,
+      "file": "workflowsteps/tokens.v",
+      "symbols": [
+        "create_pr"
+      ]
+    },
+    {
+      "rust": "with_body",
+      "rust_owner": "impl CreatePrStep",
+      "source_line": 1105,
+      "file": "workflowsteps/tokens.v",
+      "symbols": [
+        "CreatePrStep.with_body"
+      ]
+    },
+    {
+      "rust": "with_assignee",
+      "rust_owner": "impl CreatePrStep",
+      "source_line": 1112,
+      "file": "workflowsteps/tokens.v",
+      "symbols": [
+        "CreatePrStep.with_assignee"
+      ]
+    },
+    {
+      "rust": "with_labels",
+      "rust_owner": "impl CreatePrStep",
+      "source_line": 1119,
+      "file": "workflowsteps/tokens.v",
+      "symbols": [
+        "CreatePrStep.with_labels"
+      ]
+    },
+    {
+      "rust": "with_path",
+      "rust_owner": "impl CreatePrStep",
+      "source_line": 1126,
+      "file": "workflowsteps/tokens.v",
+      "symbols": [
+        "CreatePrStep.with_path"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<CreatePrStep> for Step<Use>",
+      "source_line": 1135,
+      "file": "workflowsteps/tokens.v",
+      "symbols": [
+        "CreatePrStep.into_step"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 18,
+      "text": "// https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstepsshell"
+    },
+    {
+      "source_line": 90,
+      "text": "/// Sets `fetch-depth` to `2` on the main branch and `350` on all other branches."
+    },
+    {
+      "source_line": 127,
+      "text": "// v5.0.1"
+    },
+    {
+      "source_line": 129,
+      "text": "// prevent checkout action from running `git clean -ffdx` which"
+    },
+    {
+      "source_line": 130,
+      "text": "// would delete the target directory"
+    },
+    {
+      "source_line": 153,
+      "text": "// Audit mode: logs egress, blocks nothing. Namespace requires v2.19.0+."
+    },
+    {
+      "source_line": 158,
+      "text": "// v2.19.4"
+    },
+    {
+      "source_line": 167,
+      "text": "// v4.4.0"
+    },
+    {
+      "source_line": 176,
+      "text": "// v6.4"
+    },
+    {
+      "source_line": 209,
+      "text": "// v2.84.0"
+    },
+    {
+      "source_line": 271,
+      "text": "// v1"
+    },
+    {
+      "source_line": 290,
+      "text": "// Use $env:RUSTC_WRAPPER (absolute path) because GITHUB_PATH changes"
+    },
+    {
+      "source_line": 291,
+      "text": "// don't take effect until the next step in PowerShell."
+    },
+    {
+      "source_line": 292,
+      "text": "// Check if RUSTC_WRAPPER is set first (it won't be for fork PRs without secrets)."
+    },
+    {
+      "source_line": 304,
+      "text": "// v1"
+    },
+    {
+      "source_line": 310,
+      "text": "// On macOS, `/nix` is on a read-only root filesystem so nscloud's `cache: nix`"
+    },
+    {
+      "source_line": 311,
+      "text": "// cannot mount or symlink there. Instead we cache a user-writable directory and"
+    },
+    {
+      "source_line": 312,
+      "text": "// use nix-store --import/--export in separate steps to transfer store paths."
+    },
+    {
+      "source_line": 316,
+      "text": "// v1"
+    },
+    {
+      "source_line": 346,
+      "text": "// impl NamedJob {"
+    },
+    {
+      "source_line": 347,
+      "text": "//     pub fn map(self, f: impl FnOnce(Job) -> Job) -> Self {"
+    },
+    {
+      "source_line": 348,
+      "text": "//         NamedJob {"
+    },
+    {
+      "source_line": 349,
+      "text": "//             name: self.name,"
+    },
+    {
+      "source_line": 350,
+      "text": "//             job: f(self.job),"
+    },
+    {
+      "source_line": 351,
+      "text": "//         }"
+    },
+    {
+      "source_line": 352,
+      "text": "//     }"
+    },
+    {
+      "source_line": 353,
+      "text": "// }"
+    },
+    {
+      "source_line": 406,
+      "text": "/// A helper trait for building complex objects with imperative conditionals in a fluent style."
+    },
+    {
+      "source_line": 407,
+      "text": "/// Copied from GPUI to avoid adding GPUI as dependency"
+    },
+    {
+      "source_line": 408,
+      "text": "/// todo(ci) just put this in gh-workflow"
+    },
+    {
+      "source_line": 411,
+      "text": "/// Imperatively modify self with the given closure."
+    },
+    {
+      "source_line": 419,
+      "text": "/// Conditionally modify self with the given closure."
+    },
+    {
+      "source_line": 427,
+      "text": "/// Conditionally modify self with the given closure."
+    },
+    {
+      "source_line": 440,
+      "text": "/// Conditionally unwrap and modify self with the given closure, if the given option is Some."
+    },
+    {
+      "source_line": 453,
+      "text": "/// Conditionally unwrap and modify self with the given closure, if the given option is None."
+    },
+    {
+      "source_line": 462,
+      "text": "// (janky) helper to generate steps with a name that corresponds"
+    },
+    {
+      "source_line": 463,
+      "text": "// to the name of the calling function."
+    },
+    {
+      "source_line": 467,
+      "text": "/// Returns a uses step with the same name as the enclosing function."
+    },
+    {
+      "source_line": 468,
+      "text": "/// (You shouldn't inline this function into the workflow definition, you must"
+    },
+    {
+      "source_line": 469,
+      "text": "/// wrap it in a new function.)"
+    },
+    {
+      "source_line": 474,
+      "text": "/// Returns a bash-script step with the same name as the enclosing function."
+    },
+    {
+      "source_line": 475,
+      "text": "/// (You shouldn't inline this function into the workflow definition, you must"
+    },
+    {
+      "source_line": 476,
+      "text": "/// wrap it in a new function.)"
+    },
+    {
+      "source_line": 481,
+      "text": "/// Returns a pwsh-script step with the same name as the enclosing function."
+    },
+    {
+      "source_line": 482,
+      "text": "/// (You shouldn't inline this function into the workflow definition, you must"
+    },
+    {
+      "source_line": 483,
+      "text": "/// wrap it in a new function.)"
+    },
+    {
+      "source_line": 488,
+      "text": "/// Runs the command in either powershell or bash, depending on platform."
+    },
+    {
+      "source_line": 489,
+      "text": "/// (You shouldn't inline this function into the workflow definition, you must"
+    },
+    {
+      "source_line": 490,
+      "text": "/// wrap it in a new function.)"
+    },
+    {
+      "source_line": 498,
+      "text": "/// Returns a Workflow with the same name as the enclosing module with default"
+    },
+    {
+      "source_line": 499,
+      "text": "/// set for the running shell."
+    },
+    {
+      "source_line": 517,
+      "text": "/// Returns a Job with the same name as the enclosing function."
+    },
+    {
+      "source_line": 518,
+      "text": "/// (note job names may not contain `::`)"
+    },
+    {
+      "source_line": 526,
+      "text": "/// Returns the function name N callers above in the stack"
+    },
+    {
+      "source_line": 527,
+      "text": "/// (typically 1)."
+    },
+    {
+      "source_line": 528,
+      "text": "/// This only works because xtask always runs debug builds."
+    },
+    {
+      "source_line": 569,
+      "text": "// v7"
+    },
+    {
+      "source_line": 570,
+      "text": "// v7.0.1"
+    },
+    {
+      "source_line": 571,
+      "text": "// v8.0.1"
+    },
+    {
+      "source_line": 776,
+      "text": "/// Non-exhaustive list of the permissions to be set for a GitHub app token."
+    },
+    {
+      "source_line": 777,
+      "text": "///"
+    },
+    {
+      "source_line": 778,
+      "text": "/// See https://github.com/actions/create-github-app-token?tab=readme-ov-file#permission-permission-name"
+    },
+    {
+      "source_line": 779,
+      "text": "/// and beyond for a full list of available permissions."
+    },
+    {
+      "source_line": 947,
+      "text": "// v2.3.0"
+    },
+    {
+      "source_line": 1140,
+      "text": "// v7"
+    }
+  ],
+  "ownership": "Builder values move into fluent transformations. String inputs borrow; outputs own copied strings. App-token credentials have explicit named lifetimes and compile-time target/permissions typestate. Missing gh_workflow/vars/runners modules use typed data adapters.",
+  "adapters": "docs/workflowsteps_adapters.md"
+}

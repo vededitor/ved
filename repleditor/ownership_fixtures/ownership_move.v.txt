@@ -1,0 +1,6 @@
+import repleditor
+fn consume(value repleditor.Editor) { _ = value }
+fn main() { value := repleditor.Editor{id:7}
+ consume(value)
+ consume(value) // expected: use of moved value
+}
