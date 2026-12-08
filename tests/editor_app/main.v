@@ -177,6 +177,7 @@ fn main() {
 	check_project_text_search(&root) or { panic(err) }
 	check_project_search_options(&root) or { panic(err) }
 	check_line_edit_keys() or { panic(err) }
+	check_join_line_comments() or { panic(err) }
 	check_delete_to_line_edges() or { panic(err) }
 	check_transpose_characters() or { panic(err) }
 	check_convert_case() or { panic(err) }

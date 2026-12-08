@@ -81,6 +81,21 @@ fn (mut highlights SyntaxHighlights) extend_lines(document &Document, end_row in
 	}
 }
 
+fn (highlights &SyntaxHighlights) first_block_comment_after(offset int) ?SelectionRange {
+	mut first := 0
+	mut last := highlights.block_comments.len
+	for first < last {
+		middle := (first + last) / 2
+		if highlights.block_comments[middle].end <= offset {
+			first = middle + 1
+		} else {
+			last = middle
+		}
+	}
+	if first == highlights.block_comments.len { return none }
+	return highlights.block_comments[first]
+}
+
 pub fn (highlights &SyntaxHighlights) line(row int) []SyntaxSpan {
 	if row < 0 || row >= highlights.lines.len { return []SyntaxSpan{} }
 	return highlights.lines[row].clone()

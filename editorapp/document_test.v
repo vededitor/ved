@@ -938,6 +938,37 @@ fn test_join_lines_keeps_existing_spacing_and_final_newline() {
 	assert document.undo() && document.text() == 'first \t\n second\n'
 }
 
+fn test_join_lines_combines_matching_doc_comments_and_preserves_crlf() {
+	original := '  /// café\r\n \t\r\n   ///\r\n\t///🙂\r\n  // note\r\nkept\r\n'
+	mut document := new_document(original.clone()) or { panic(err) }
+	document.path = 'example.rs'
+	anchor := document.line_start(5)
+	document.select_range(anchor, 2)
+	document.join_lines() or { panic(err) }
+	expected := '  /// café 🙂 // note\r\nkept\r\n'
+	assert document.buffer.snapshot_value.text_with_line_endings() == expected
+	assert !document.has_selection() && document.cursor == '  /// café 🙂'.len
+	assert document.undo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == original
+	assert document.anchor == anchor && document.cursor == 2
+	assert document.redo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == expected
+}
+
+fn test_join_lines_preserves_slashes_inside_strings_and_block_comments() {
+	mut literal := new_document('let text = r#"first\n// second\n// third"#;\n') or { panic(err) }
+	literal.path = 'example.rs'
+	literal.select_all()
+	literal.join_lines() or { panic(err) }
+	assert literal.text() == 'let text = r#"first // second // third"#;\n'
+
+	mut comment := new_document('/* block\n// first\n// second\n*/\n') or { panic(err) }
+	comment.path = 'example.v'
+	comment.select_all()
+	comment.join_lines() or { panic(err) }
+	assert comment.text() == '/* block // first // second */\n'
+}
+
 fn test_paste_above_line_preserves_selection_and_line_endings() {
 	original := 'top\r\nβeta\r\nlast'
 	mut document := new_document(original.clone()) or { panic(err) }

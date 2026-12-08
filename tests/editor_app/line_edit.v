@@ -46,6 +46,22 @@ fn check_line_edit_keys() ! {
 	println('editor integration: line editing commands, duplicate removal, caret tracking, and undo passed')
 }
 
+fn check_join_line_comments() ! {
+	original := 'value := 42 // café\n  // tastes good\n'
+	mut document := editorapp.new_document(original.clone())!
+	document.path = 'join-comments.v'
+	mut editor := editorui.new_editor(document, platform.headless(480, 320)!, 480, 320)!
+	send(mut editor, `j`, platform.mod_control, '')
+	assert editor.document().text() == 'value := 42 // café tastes good\n'
+	assert editor.document().cursor == 'value := 42 // café'.len
+	send(mut editor, `z`, platform.mod_control, '')
+	assert editor.document().text() == original && editor.document().cursor == 0
+	open_command_palette(mut editor, 'Join Lines')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'value := 42 // café tastes good\n'
+	println('editor integration: Join Lines merges line comments from the keyboard and Command Palette')
+}
+
 fn check_delete_to_line_edges() ! {
 	prefix := 'prefix '.repeat(12)
 	original := 'first\n${prefix}a\u0301🙂 tail\nlast\n'

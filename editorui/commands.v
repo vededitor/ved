@@ -301,7 +301,11 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			editor.remove_to_line_edge(command)!
 		}
 		.transpose_characters { editor.transpose_characters()! }
-		.join_lines { editor.tabs[active].document.join_lines() or { editor.report(err.msg()) } }
+		.join_lines {
+			editor.tabs[active].document.join_lines_with_highlights(mut editor.tabs[active].highlights) or {
+				editor.report(err.msg())
+			}
+		}
 		.sort_lines { editor.tabs[active].document.sort_lines() or { editor.report(err.msg()) } }
 		.sort_lines_case_insensitive {
 			editor.tabs[active].document.sort_lines_case_insensitive() or { editor.report(err.msg()) }

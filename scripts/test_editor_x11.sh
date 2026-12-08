@@ -664,7 +664,18 @@ xdotool key --clearmodifiers Return ctrl+a ctrl+c
 wait_for_clipboard 'value := 42'
 xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
 wait_for_clipboard '/* value := 42 */'
-xdotool key --clearmodifiers ctrl+shift+z ctrl+q d
+xdotool key --clearmodifiers ctrl+shift+z
+join_file="$test_directory/join-comments.rs"
+printf '/// first\n  /// second\n' > "$join_file"
+xdotool key --clearmodifiers ctrl+o
+xdotool type --clearmodifiers --delay 15 "$join_file"
+xdotool key --clearmodifiers Return
+wait_for_tab join-comments.rs
+xdotool key --clearmodifiers ctrl+Home ctrl+j ctrl+a ctrl+c
+wait_for_clipboard '/// first second'
+xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
+wait_for_clipboard $'/// first\n  /// second'
+xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi
     sleep 0.05

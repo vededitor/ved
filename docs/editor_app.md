@@ -135,6 +135,10 @@ and **Convert to Pascal Case** use the same selection and Undo behavior.
 For example, `HTTPServer2Name` becomes `http_server_2_name` in snake case.
 Multiline selections keep each line's leading and trailing whitespace.
 
+In V and Rust files, **Join Lines** combines line comments that use the same
+`//`, `///`, or `//!` marker. For example, two `///` lines become a single
+documentation comment line. One Undo restores the original lines and selection.
+
 **Toggle Block Comment** removes the markers around an existing comment or
 wraps selected text in `/* … */`. With a caret outside a comment, it inserts
 an empty comment and places the caret inside. One Undo restores the original
@@ -932,6 +936,12 @@ The document tests covered multiline comments, nested delimiters, V's
 `//*/` idiom, Rust strings, backward selections, and CRLF. Ownership checks
 and ASan/UBSan passed with unmodified upstream **V 0.5.3 fbd598e** at source
 revision `fbd598e6a08cd5d7d568510f2495b5dd9aeee584`.
+
+Joining line comments passed the macOS AppKit and live Linux arm64 X11 suites.
+The tests covered matching documentation comments, inline comments, literal
+slashes, CRLF, and undo. Ownership checks and ASan/UBSan passed with unmodified
+upstream **V 0.5.3 26d1e45** at source revision
+`26d1e4512bceb25be87813a85ca4639da76faaad`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

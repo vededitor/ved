@@ -133,18 +133,7 @@ fn (mut highlights SyntaxHighlights) block_comment_at(document &Document, select
 		highlights.extend_lines(document, highlights.lines.len + 1)
 	}
 
-	mut first := 0
-	mut last := highlights.block_comments.len
-	for first < last {
-		middle := (first + last) / 2
-		if highlights.block_comments[middle].end <= selection.start {
-			first = middle + 1
-		} else {
-			last = middle
-		}
-	}
-	if first == highlights.block_comments.len { return none }
-	comment := highlights.block_comments[first]
+	comment := highlights.first_block_comment_after(selection.start) or { return none }
 	if comment.start <= selection.start && comment.end >= selection.end { return comment }
 	text := &document.buffer.snapshot_value.visible_text
 	if selection.start <= comment.start && comment.end <= selection.end
@@ -179,4 +168,51 @@ fn (mut d Document) remove_block_comment(comment SelectionRange, language Source
 		tb.TextEdit{ range: tb.Range[int]{ start: comment.start, end: start } },
 		tb.TextEdit{ range: tb.Range[int]{ start: end, end: comment.end } },
 	])
+}
+
+enum JoinCommentMarker {
+	none
+	ordinary
+	outer_doc
+	inner_doc
+	decorative
+}
+
+struct JoinLineComment implements Copy {
+	marker     JoinCommentMarker
+	start      int
+	body_start int
+}
+
+fn (highlights &SyntaxHighlights) line_comment_for_join(text &string, row int, line_start int) JoinLineComment {
+	if row >= highlights.lines.len || highlights.lines[row].len == 0 {
+		return JoinLineComment{}
+	}
+	span := highlights.lines[row].last()
+	start := line_start + span.start
+	if span.kind != .comment || syntax_byte(text, start) != `/` || syntax_byte(text, start + 1) != `/` {
+		return JoinLineComment{}
+	}
+	// A block comment can contain a line that starts with //.
+	if comment := highlights.first_block_comment_after(start) {
+		if comment.start <= start { return JoinLineComment{} }
+	}
+	if highlights.state.comment_depth > 0 && highlights.state.comment_start <= start {
+		return JoinLineComment{}
+	}
+
+	marker := match syntax_byte(text, start + 2) {
+		`!` { JoinCommentMarker.inner_doc }
+		`/` {
+			if syntax_byte(text, start + 3) == `/` {
+				JoinCommentMarker.decorative
+			} else {
+				JoinCommentMarker.outer_doc
+			}
+		}
+		else { JoinCommentMarker.ordinary }
+	}
+	mut body_start := start + if marker == .ordinary { 2 } else { 3 }
+	if syntax_byte(text, body_start) == ` ` { body_start++ }
+	return JoinLineComment{ marker: marker, start: start, body_start: body_start }
 }

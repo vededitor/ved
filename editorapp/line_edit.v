@@ -98,10 +98,19 @@ pub fn (mut d Document) delete_lines() ! {
 }
 
 pub fn (mut d Document) join_lines() ! {
+	mut highlights := SyntaxHighlights{}
+	defer { drop_owned(highlights) }
+	d.join_lines_with_highlights(mut highlights)!
+}
+
+pub fn (mut d Document) join_lines_with_highlights(mut highlights SyntaxHighlights) ! {
 	if d.read_only { return error('The document is read-only.') }
 	rows := d.selected_rows()
 	last := imin(d.last_content_row(), imax(rows.first + 1, rows.last))
 	if last <= rows.first { return }
+	highlights.prepare(&d, last + 1)
+	text := &d.buffer.snapshot_value.visible_text
+	mut marker := highlights.line_comment_for_join(text, rows.first, d.line_start(rows.first)).marker
 	mut edits := []tb.TextEdit{cap: last - rows.first}
 	first_end := d.line_end(rows.first)
 	mut needs_space := d.needs_join_separator(d.line_start(rows.first), first_end)
@@ -109,8 +118,13 @@ pub fn (mut d Document) join_lines() ! {
 	mut cursor := 0
 	for row in rows.first .. last {
 		start := d.line_end(row)
-		end := d.line_indentation(row + 1).end
+		mut end := d.line_indentation(row + 1).end
 		next_end := d.line_end(row + 1)
+		next_comment := highlights.line_comment_for_join(text, row + 1, d.line_start(row + 1))
+		if marker !in [.none, .decorative] && next_comment.marker == marker && next_comment.start == end {
+			end = next_comment.body_start
+		}
+		if marker == .none { marker = next_comment.marker }
 		separator := if end < next_end && needs_space { ' '.to_owned() } else { ''.to_owned() }
 		cursor = start + shift
 		shift += separator.len - (end - start)
