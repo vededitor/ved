@@ -1,0 +1,263 @@
+{
+  "module": "editorclipboard",
+  "rank": 481,
+  "source_path": "crates/editor/src/clipboard.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "35977107376af0df850466c383937393e4a471d1",
+  "source_license": "GPL-3.0-or-later",
+  "production_ranges": [
+    [
+      1,
+      763
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "for_buffer",
+      "rust_owner": "impl ClipboardSelection",
+      "source_line": 19,
+      "file": "editorclipboard/clipboard.v",
+      "symbols": [
+        "for_buffer"
+      ]
+    },
+    {
+      "rust": "do_paste",
+      "rust_owner": "impl Editor",
+      "source_line": 60,
+      "file": "editorclipboard/clipboard.v",
+      "symbols": [
+        "Editor.do_paste"
+      ]
+    },
+    {
+      "rust": "paste",
+      "rust_owner": "impl Editor",
+      "source_line": 252,
+      "file": "editorclipboard/clipboard.v",
+      "symbols": [
+        "Editor.paste"
+      ]
+    },
+    {
+      "rust": "paste_item",
+      "rust_owner": "impl Editor",
+      "source_line": 258,
+      "file": "editorclipboard/clipboard.v",
+      "symbols": [
+        "Editor.paste_item"
+      ]
+    },
+    {
+      "rust": "insert_image_snippet",
+      "rust_owner": "impl Editor",
+      "source_line": 340,
+      "file": "editorclipboard/clipboard.v",
+      "symbols": [
+        "Editor.insert_image_snippet"
+      ]
+    },
+    {
+      "rust": "cut_common",
+      "rust_owner": "impl Editor",
+      "source_line": 360,
+      "file": "editorclipboard/clipboard.v",
+      "symbols": [
+        "Editor.cut_common"
+      ]
+    },
+    {
+      "rust": "cut",
+      "rust_owner": "impl Editor",
+      "source_line": 418,
+      "file": "editorclipboard/clipboard.v",
+      "symbols": [
+        "Editor.cut"
+      ]
+    },
+    {
+      "rust": "kill_ring_cut",
+      "rust_owner": "impl Editor",
+      "source_line": 426,
+      "file": "editorclipboard/clipboard.v",
+      "symbols": [
+        "Editor.kill_ring_cut"
+      ]
+    },
+    {
+      "rust": "kill_ring_yank",
+      "rust_owner": "impl Editor",
+      "source_line": 514,
+      "file": "editorclipboard/clipboard.v",
+      "symbols": [
+        "Editor.kill_ring_yank"
+      ]
+    },
+    {
+      "rust": "copy_and_trim",
+      "rust_owner": "impl Editor",
+      "source_line": 532,
+      "file": "editorclipboard/clipboard.v",
+      "symbols": [
+        "Editor.copy_and_trim"
+      ]
+    },
+    {
+      "rust": "copy",
+      "rust_owner": "impl Editor",
+      "source_line": 541,
+      "file": "editorclipboard/clipboard.v",
+      "symbols": [
+        "Editor.copy"
+      ]
+    },
+    {
+      "rust": "diff_clipboard_with_selection",
+      "rust_owner": "impl Editor",
+      "source_line": 545,
+      "file": "editorclipboard/clipboard.v",
+      "symbols": [
+        "Editor.diff_clipboard_with_selection"
+      ]
+    },
+    {
+      "rust": "do_copy",
+      "rust_owner": "impl Editor",
+      "source_line": 581,
+      "file": "editorclipboard/clipboard.v",
+      "symbols": [
+        "Editor.do_copy"
+      ]
+    },
+    {
+      "rust": "kill_ring_metadata_for_text",
+      "rust_owner": "free",
+      "source_line": 693,
+      "file": "editorclipboard/clipboard.v",
+      "symbols": [
+        "kill_ring_metadata_for_text"
+      ]
+    },
+    {
+      "rust": "edit_for_markdown_paste",
+      "rust_owner": "free",
+      "source_line": 713,
+      "file": "editorclipboard/clipboard.v",
+      "symbols": [
+        "edit_for_markdown_paste"
+      ]
+    },
+    {
+      "rust": "unused_image_path",
+      "rust_owner": "free",
+      "source_line": 733,
+      "file": "editorclipboard/clipboard.v",
+      "symbols": [
+        "unused_image_path"
+      ]
+    },
+    {
+      "rust": "is_standalone_url",
+      "rust_owner": "free",
+      "source_line": 753,
+      "file": "editorclipboard/clipboard.v",
+      "symbols": [
+        "is_standalone_url"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 6,
+      "text": "/// The number of bytes in this selection."
+    },
+    {
+      "source_line": 8,
+      "text": "/// Whether this was a full-line selection."
+    },
+    {
+      "source_line": 10,
+      "text": "/// The indentation of the first line when this content was originally copied."
+    },
+    {
+      "source_line": 126,
+      "text": "// If the corresponding selection was empty when this slice of the"
+    },
+    {
+      "source_line": 127,
+      "text": "// clipboard text was written, then the entire line containing the"
+    },
+    {
+      "source_line": 128,
+      "text": "// selection was copied. If this selection is also currently empty,"
+    },
+    {
+      "source_line": 129,
+      "text": "// then paste the line before the current line of the buffer."
+    },
+    {
+      "source_line": 196,
+      "text": "// When pasting text without metadata (e.g. copied from an"
+    },
+    {
+      "source_line": 197,
+      "text": "// external editor using multiple cursors) and the number of"
+    },
+    {
+      "source_line": 198,
+      "text": "// lines matches the number of selections, distribute one"
+    },
+    {
+      "source_line": 199,
+      "text": "// line per cursor instead of pasting the whole text at each."
+    },
+    {
+      "source_line": 241,
+      "text": "//   🤔                 |    ..     | show_in_menu |"
+    },
+    {
+      "source_line": 242,
+      "text": "// | ..                  |   true        true"
+    },
+    {
+      "source_line": 243,
+      "text": "// | had_edit_prediction |   false       true"
+    },
+    {
+      "source_line": 318,
+      "text": "// stop clipboard handling when the snippet is inserted"
+    },
+    {
+      "source_line": 601,
+      "text": "// We're on the last line without a trailing newline."
+    },
+    {
+      "source_line": 602,
+      "text": "// Copy to the end of the line and add a newline afterwards."
+    },
+    {
+      "source_line": 733,
+      "text": "/// Returns a filename of the form `image.{extension}` (or `image_{N}.{extension}`"
+    },
+    {
+      "source_line": 734,
+      "text": "/// if taken) that does not collide with an existing entry in `dir_rel_path`,"
+    },
+    {
+      "source_line": 735,
+      "text": "/// along with the full path of the candidate file."
+    },
+    {
+      "source_line": 753,
+      "text": "/// Whether `text` consists solely of a single URL, as opposed to merely"
+    },
+    {
+      "source_line": 754,
+      "text": "/// starting with a scheme-like prefix (e.g. a commit message like"
+    },
+    {
+      "source_line": 755,
+      "text": "/// `editor: Fix ...`, which `url::Url::parse` would accept)."
+    }
+  ]
+}

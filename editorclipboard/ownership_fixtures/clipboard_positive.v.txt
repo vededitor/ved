@@ -1,0 +1,12 @@
+module main
+import editorclipboard
+fn consume(editor editorclipboard.Editor) int {return editor.contents().len}
+fn main() {
+	mut editor:=editorclipboard.new_editor('owned'.to_owned(),[editorclipboard.Selection{start:0,end:5}])
+	assert *editor.contents()=='owned'
+	text:='retained'
+	editor.do_paste(&text,none,true,&editorclipboard.Services{})
+	assert *editor.contents()=='retained'
+	assert text=='retained'
+	assert consume(editor)==8
+}

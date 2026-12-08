@@ -1,0 +1,8 @@
+module main
+import editorclipboard
+fn consume(editor editorclipboard.Editor) int {return editor.contents().len}
+fn main() {
+	editor:=editorclipboard.new_editor('owned'.to_owned(),[editorclipboard.Selection{}])
+	assert consume(editor)==5
+	println(editor.contents().len) // expected: use of moved value
+}
