@@ -1,0 +1,7 @@
+module main
+import vimdigraph
+fn invalid_view() &[]vimdigraph.Digraph {
+	table := vimdigraph.new_table()
+	return table.values() // expected: cannot return a reference to local storage
+}
+fn main() { _ = invalid_view() }

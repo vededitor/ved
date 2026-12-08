@@ -1,0 +1,11 @@
+module main
+import vimdigraph
+fn main() {
+	table := vimdigraph.new_table()
+	copy := table.clone()
+	view := table.values()
+	assert table.len() == copy.len()
+	assert (*view)[0].codepoint == 0
+	ligature := vimdigraph.lookup(`f`, `f`) or { panic('missing') }
+	assert ligature == 0xfb00
+}

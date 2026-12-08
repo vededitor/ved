@@ -1,0 +1,8 @@
+module main
+import vimdigraph
+fn consume(table vimdigraph.DigraphTable) int { return table.len() }
+fn main() {
+	table := vimdigraph.new_table()
+	assert consume(table) == 1363
+	println(table.len()) // expected: use of moved value
+}
