@@ -1275,6 +1275,41 @@ fn test_trim_whole_file_clamps_caret_at_unterminated_end() {
 	assert document.cursor == original.len
 }
 
+fn test_backspace_steps_through_space_indentation_and_joins_at_column_zero() {
+	original := 'head\r\n      café\r\n'
+	mut document := new_document(original.clone()) or { panic(err) }
+	line_start := document.line_start(1)
+	document.set_cursor(line_start + 6, false)
+	document.backspace() or { panic(err) }
+	assert document.text() == 'head\n    café\n' && document.cursor == line_start + 4
+	assert document.undo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == original
+	assert document.cursor == line_start + 6
+	assert document.redo()
+	document.backspace() or { panic(err) }
+	assert document.text() == 'head\ncafé\n' && document.cursor == line_start
+	document.backspace() or { panic(err) }
+	assert document.buffer.snapshot_value.text_with_line_endings() == 'headcafé\r\n'
+	assert document.cursor == 'head'.len
+}
+
+fn test_backspace_uses_visual_stops_for_mixed_indentation_and_deletes_exact_selections() {
+	original := ' \t  café'
+	mut document := new_document(original.clone()) or { panic(err) }
+	document.set_cursor(4, false)
+	document.backspace() or { panic(err) }
+	assert document.text() == ' \tcafé' && document.cursor == 2
+	document.backspace() or { panic(err) }
+	assert document.text() == 'café' && document.cursor == 0
+
+	mut selected := new_document(original.clone()) or { panic(err) }
+	selected.select_range(4, 3)
+	selected.backspace() or { panic(err) }
+	assert selected.text() == ' \t café' && selected.cursor == 3 && !selected.has_selection()
+	assert selected.undo() && selected.text() == original
+	assert selected.cursor == 3 && selected.anchor == 4
+}
+
 fn test_indent_current_line_follows_document_style_and_preserves_caret() {
 	original := '    first\r\ncafé\r\n'
 	mut document := new_document(original.clone()) or { panic(err) }

@@ -83,6 +83,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Move or extend a selection by word | Ctrl+Left/Right on Linux, Option+Left/Right on macOS. Hold Shift to extend. |
 | Move or extend a selection by subword | Ctrl+Alt+Left/Right. Hold Shift to extend. |
 | Move or extend a selection by paragraph | Ctrl+Up/Down. Hold Shift to extend. |
+| Delete leading indentation to the previous tab stop | Backspace |
 | Delete by word | Ctrl+Backspace/Delete on Linux, Option+Backspace/Delete on macOS |
 | Start / end of document | Ctrl+Home / Ctrl+End |
 | Jump to the matching bracket | `Ctrl+Shift+\` |
@@ -302,6 +303,10 @@ selection direction and undo or redo as a single change.
 
 **Indent Lines** and **Outdent Lines** also act on the caret's line when the
 selection is empty. They preserve the caret's position within the line's text.
+
+Backspace in leading whitespace deletes to the previous four-column tab stop.
+The same stops apply to spaces, tabs, and mixed indentation. At the start of a
+later line, Backspace joins it with the preceding line.
 
 A level is one tab on tab-indented lines or four spaces on space-indented lines.
 An unindented line follows the first indented nonblank line in the document and
@@ -901,6 +906,12 @@ arm64 X11 checks. Document and integration tests covered the caret's line,
 backward selections, mixed tabs and spaces, CRLF, and undo. Ownership checks
 and ASan/UBSan passed with unmodified upstream **V 0.5.3 32a3e33** at source
 revision `32a3e339e588a0ad626c4f5ab0c0442d182fb5c1`.
+
+Indentation-aware Backspace passed live macOS AppKit and Linux arm64 X11 tests.
+Document tests covered four-column stops, mixed indentation, exact selection
+deletion, CRLF, and undo. Ownership checks and ASan/UBSan passed with unmodified
+upstream **V 0.5.3 259c654** at source revision
+`259c6545b93dcf777a71a74949ddd5695c37412a`.
 
 Indentation conversion passed live Linux arm64 X11 Command Palette and undo
 checks. The macOS and Linux integration suites measured matching tab and space

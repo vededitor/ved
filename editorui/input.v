@@ -256,7 +256,13 @@ fn (mut editor Editor) delete_cluster(direction int) ! {
 	if editor.tabs[active].document.has_selection() {
 		editor.tabs[active].document.insert(''.to_owned()) or { editor.report(err.msg()) }
 	} else {
-		target := editor.cluster_target(direction)!
+		target := if direction < 0 {
+			editor.tabs[active].document.previous_indentation_stop() or {
+				editor.cluster_target(direction)!
+			}
+		} else {
+			editor.cluster_target(direction)!
+		}
 		start := imin(target, editor.tabs[active].document.cursor)
 		end := imax(target, editor.tabs[active].document.cursor)
 		editor.tabs[active].document.replace_range(start, end, ''.to_owned()) or { editor.report(err.msg()) }

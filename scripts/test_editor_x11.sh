@@ -704,6 +704,10 @@ xdotool key --clearmodifiers ctrl+a ctrl+c
 wait_for_clipboard $'before\n    café\n      more\n\n    tail'
 xdotool key --clearmodifiers ctrl+z ctrl+c
 wait_for_clipboard 'here'
+xdotool key --clearmodifiers ctrl+Home Down End Home BackSpace ctrl+a ctrl+c
+wait_for_clipboard $'before\nhere'
+xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
+wait_for_clipboard $'before\n    here'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

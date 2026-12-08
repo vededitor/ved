@@ -149,7 +149,7 @@ fn (d &Document) validate_edit_range(start int, end int) ! {
 pub fn (mut d Document) backspace() ! {
 	range := d.selection_range()
 	start := if range.start == range.end {
-		d.previous_cursor_boundary(range.start)
+		d.previous_indentation_stop() or { d.previous_cursor_boundary(range.start) }
 	} else {
 		range.start
 	}

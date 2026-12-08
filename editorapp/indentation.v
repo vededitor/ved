@@ -115,10 +115,31 @@ pub fn (mut d Document) convert_indentation(use_tabs bool) ! {
 fn indentation_columns(text &string, start int, end int) int {
 	mut columns := 0
 	for offset in start .. end {
-		byte := (*text)[offset]
-		columns += if byte == `\t` { indent_width - columns % indent_width } else { 1 }
+		columns = next_indentation_column(columns, (*text)[offset])
 	}
 	return columns
+}
+
+fn next_indentation_column(column int, byte u8) int {
+	return if byte == `\t` { column + indent_width - column % indent_width } else { column + 1 }
+}
+
+// The stop is a byte boundary in the leading whitespace of the logical line.
+pub fn (d &Document) previous_indentation_stop() ?int {
+	if d.has_selection() { return none }
+	cursor := d.clip_offset(d.cursor)
+	text := &d.buffer.snapshot_value.visible_text
+	mut start := cursor
+	for start > 0 && (*text)[start - 1] in [` `, `\t`] { start-- }
+	if start == cursor || (start > 0 && (*text)[start - 1] != `\n`) { return none }
+
+	mut column := 0
+	mut stop := start
+	for offset in start .. cursor {
+		if column % indent_width == 0 { stop = offset }
+		column = next_indentation_column(column, (*text)[offset])
+	}
+	return stop
 }
 
 fn (d &Document) converted_indentation_offset(offset int, edits &[]tb.TextEdit, use_tabs bool) int {

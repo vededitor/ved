@@ -66,6 +66,21 @@ fn check_editor_indentation() ! {
 	println('editor integration: Home and Shift+Home toggle indentation, handle blank lines, and preserve undo history')
 }
 
+fn check_indentation_backspace() ! {
+	original := ' \t  café\n'
+	document := editorapp.new_document(original.clone())!
+	mut editor := editorui.new_editor(document, platform.headless(480, 320)!, 480, 320)!
+	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 5 })
+	send(mut editor, platform.key_backspace, 0, '')
+	assert editor.document().text() == ' \tcafé\n' && editor.document().cursor == 2
+	send(mut editor, `z`, platform.mod_control, '')
+	assert editor.document().text() == original && editor.document().cursor == 4
+	send(mut editor, `z`, platform.mod_control | platform.mod_shift, '')
+	send(mut editor, platform.key_backspace, 0, '')
+	assert editor.document().text() == 'café\n' && editor.document().cursor == 0
+	println('editor integration: Backspace removes leading whitespace to the previous visual tab stop')
+}
+
 fn check_line_indentation_commands() ! {
 	original := '  café\n\t🙂\nlast'
 	mut document := editorapp.new_document(original.clone())!
