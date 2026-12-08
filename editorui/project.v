@@ -132,7 +132,32 @@ fn (mut editor Editor) focus_document() {
 }
 
 fn (editor &Editor) project_width() int {
-	return if editor.project.visible { imin(236, editor.width * 2 / 5) } else { 0 }
+	default_width := $if macos { 240 } $else { 236 }
+	return if editor.project.visible { imin(default_width, editor.width * 2 / 5) } else { 0 }
+}
+
+fn (editor &Editor) project_left() int {
+	$if macos {
+		return editor.editor_right()
+	} $else {
+		return 0
+	}
+}
+
+fn (editor &Editor) editor_left() int {
+	$if macos {
+		return 0
+	} $else {
+		return editor.project_width()
+	}
+}
+
+fn (editor &Editor) editor_right() int {
+	$if macos {
+		return editor.width - editor.project_width()
+	} $else {
+		return editor.width
+	}
 }
 
 fn (editor &Editor) project_rows() int {
@@ -211,7 +236,8 @@ fn (editor &Editor) project_row_for_path(path &string, fallback int) int {
 }
 
 fn (editor &Editor) project_contains(x f64, y f64) bool {
-	return x >= 0 && x < editor.project_width() && y >= 0 && y < editor.height - 27
+	left := editor.project_left()
+	return x >= left && x < left + editor.project_width() && y >= 0 && y < editor.height - 27
 }
 
 fn (editor &Editor) project_row_at(y f64) ?int {
@@ -225,7 +251,7 @@ fn (editor &Editor) project_row_at(y f64) ?int {
 fn (mut editor Editor) click_project(x f64, y f64) {
 	editor.focus_project()
 	if y < tab_bar_height {
-		if x >= editor.project_width() - project_refresh_width { editor.refresh_project() }
+		if x >= editor.project_left() + editor.project_width() - project_refresh_width { editor.refresh_project() }
 		return
 	}
 	if index := editor.project_row_at(y) {
@@ -306,39 +332,42 @@ fn (mut editor Editor) select_project_child() {
 fn (mut editor Editor) draw_project() ! {
 	width := editor.project_width()
 	if width <= 0 { return }
+	left := editor.project_left()
+	border_x := $if macos { left } $else { width - 1 }
 	height := f64(editor.height - 27)
 	if height <= 0 { return }
-	editor.window.fill_rect(editorplatform.Rect{ width: width, height: height }, panel)!
-	editor.window.fill_rect(editorplatform.Rect{ x: width - 1, width: 1, height: height }, background)!
-	editor.window.push_clip(editorplatform.Rect{ width: imax(1, width - project_refresh_width), height: tab_bar_height })!
+	editor.window.fill_rect(editorplatform.Rect{ x: left, width: width, height: height }, editor.theme.panel)!
+	editor.window.push_clip(editorplatform.Rect{ x: left, width: imax(1, width - project_refresh_width), height: tab_bar_height })!
 	title := editor.project.tree.title.clone()
-	editor.window.draw_text(&title, 12, 10, 13, foreground)!
+	editor.window.draw_ui_text(&title, left + 12, 10, 13, editor.theme.foreground)!
 	editor.window.pop_clip()!
 	refresh := '↻'
 	if width >= project_refresh_width {
-		editor.window.draw_text(&refresh, width - project_refresh_width + 8, 8, 16, muted)!
+		editor.window.draw_ui_text(&refresh, left + width - project_refresh_width + 8, 8, 16, editor.theme.muted)!
 	}
+	editor.window.fill_rect(editorplatform.Rect{ x: border_x, width: 1, height: height }, editor.theme.border)!
 	if height <= tab_bar_height { return }
-	editor.window.push_clip(editorplatform.Rect{ y: tab_bar_height, width: width - 1, height: height - tab_bar_height })!
+	rows_left := $if macos { left + 1 } $else { left }
+	editor.window.push_clip(editorplatform.Rect{ x: rows_left, y: tab_bar_height, width: width - 1, height: height - tab_bar_height })!
 	if editor.project.tree.entries.len == 0 {
 		empty := if editor.project.tree.available() { 'No files to display' } else { 'Project folder unavailable' }
-		editor.window.draw_text(&empty, 12, tab_bar_height + 8, 13, muted)!
+		editor.window.draw_ui_text(&empty, left + 12, tab_bar_height + 8, 13, editor.theme.muted)!
 	}
 	last := imin(editor.project.tree.entries.len, editor.project.scroll + editor.project_rows())
 	for index in editor.project.scroll .. last {
 		y := tab_bar_height + (index - editor.project.scroll) * project_row_height
-		x := 12 + f64(editor.project.tree.entries[index].depth) * 14
+		x := left + 12 + f64(editor.project.tree.entries[index].depth) * 14
 		selected := index == editor.project.selected
 		if selected && editor.project.focused {
-			editor.window.fill_rect(editorplatform.Rect{ y: y, width: width - 1, height: project_row_height }, selection)!
+			editor.window.fill_rect(editorplatform.Rect{ x: rows_left, y: y, width: width - 1, height: project_row_height }, editor.theme.selection)!
 		}
 		if editor.project.tree.entries[index].folder {
 			mark := if editor.project.tree.entries[index].expanded { '▾' } else { '▸' }
-			editor.window.draw_text(&mark, x, y + 3, 13, muted)!
+			editor.window.draw_ui_text(&mark, x, y + 3, 13, editor.theme.muted)!
 		}
 		name := editor.project.tree.entries[index].name.clone()
 		open := editor.project.tree.entries[index].path == editor.tabs[editor.active_tab].document.path
-		editor.window.draw_text(&name, x + 16, y + 3, 13, if open { accent } else { foreground })!
+		editor.window.draw_ui_text(&name, x + 16, y + 3, 13, if open { editor.theme.accent } else { editor.theme.foreground })!
 	}
 	editor.window.pop_clip()!
 }

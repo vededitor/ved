@@ -19,7 +19,7 @@ mut:
 
 fn (mut editor Editor) schedule_document_drag_scroll(x f64, y f64, modifiers u32) {
 	height := editor.text_view_height()
-	in_editor := x >= editor.project_width() && x < editor.width
+	in_editor := x >= editor.editor_left() && x < editor.editor_right()
 	vertical_edge := fmin(document_drag_scroll_edge, height / 3)
 	vertical := if !in_editor {
 		0

@@ -6,6 +6,14 @@ import editorplatform as platform
 import editorui
 import os
 
+fn project_left(width int) f64 {
+	$if macos {
+		return f64(width) - if width * 2 / 5 < 240 { f64(width * 2 / 5) } else { 240.0 }
+	} $else {
+		return 0
+	}
+}
+
 fn project_click(mut editor editorui.Editor, x f64, y f64) {
 	event := platform.Event{ kind: .mouse_down, button: 1, x: x, y: y }
 	editor.handle_event(&event) or { panic(err) }
@@ -37,7 +45,7 @@ fn check_project_browser(root &string) {
 	assert editor.document().text() == 'unsaved'
 	// Source comes before dotfiles. The link to the root and Git metadata
 	// would both sort ahead of it if they could be expanded here.
-	project_click(mut editor, 34, 50)
+	project_click(mut editor, project_left(editor.window.width) + 34, 50)
 	send(mut editor, platform.key_right, 0, ''.to_owned())
 	send(mut editor, platform.key_right, 0, ''.to_owned())
 	send(mut editor, platform.key_right, 0, ''.to_owned())
@@ -47,11 +55,12 @@ fn check_project_browser(root &string) {
 
 	// The editor's horizontal offset and tab hit targets follow the sidebar.
 	prefix := 'ab'
-	width := editor.window.caret_x(&prefix, 16, prefix.len) or { panic(err) }
-	project_click(mut editor, 236 + 64 + width, 52)
+	width := editor.window.caret_x(&prefix, editorui.default_editor_font_size, prefix.len) or { panic(err) }
+	pane_left := $if macos { 0 } $else { 236 }
+	project_click(mut editor, pane_left + 64 + width, 52)
 	assert editor.document().cursor == 2
 	send(mut editor, 0, 0, '!'.to_owned())
-	project_click(mut editor, 250, 16)
+	project_click(mut editor, pane_left + 14, 16)
 	assert editor.document().text() == 'unsaved'
 	send(mut editor, `e`, platform.mod_control | platform.mod_shift, ''.to_owned())
 	send(mut editor, 0, 0, 'ignored'.to_owned())
@@ -70,12 +79,12 @@ fn check_project_browser(root &string) {
 	}
 	send(mut editor, `e`, platform.mod_control | platform.mod_shift, ''.to_owned())
 	send(mut editor, platform.key_f5, 0, ''.to_owned())
-	wheel := platform.Event{ kind: .scroll, x: 30, y: 60, wheel_y: 1 }
+	wheel := platform.Event{ kind: .scroll, x: project_left(editor.window.width) + 30, y: 60, wheel_y: 1 }
 	editor.handle_event(&wheel) or { panic(err) }
-	project_click(mut editor, 34, 50)
+	project_click(mut editor, project_left(editor.window.width) + 34, 50)
 	assert editor.document().text() == 'file01.txt'
 	os.rm(os.join_path(project, 'file02.txt')) or { panic(err) }
-	project_click(mut editor, 34, 74)
+	project_click(mut editor, project_left(editor.window.width) + 34, 74)
 	assert editor.status.contains('file02.txt')
 	assert editor.document().text() == 'file01.txt'
 
@@ -98,7 +107,7 @@ fn check_project_refresh(root &string) ! {
 	}
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(800, 270)!, 800, 270)!
 	editor.open_path(project.clone())!
-	project_click(mut editor, 34, 50)
+	project_click(mut editor, project_left(editor.window.width) + 34, 50)
 	for _ in 0 .. 6 { send(mut editor, platform.key_down, 0, '') }
 	editor.frame()!
 	before := editor.window.pixel_checksum()!
@@ -113,11 +122,11 @@ fn check_project_refresh(root &string) ! {
 	// Insert rows above the viewport after scrolling. The same top file
 	// should still be under the first row's mouse target.
 	send(mut editor, `e`, platform.mod_control | platform.mod_shift, '')
-	editor.handle_event(&platform.Event{ kind: .scroll, x: 30, y: 60, wheel_y: 1 })!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: project_left(editor.window.width) + 30, y: 60, wheel_y: 1 })!
 	os.mkdir(os.join_path(project, 'alpha'))!
 	os.write_file(os.join_path(source, 'b.txt'), 'another')!
 	editor.check_disk_changes()
-	project_click(mut editor, 34, 50)
+	project_click(mut editor, project_left(editor.window.width) + 34, 50)
 	assert editor.document().text() == 'file01.txt', editor.status
 	println('editor integration: live project changes preserve the selected path and scroll position')
 }
@@ -165,7 +174,7 @@ fn check_reveal_active_project_file(root &string) ! {
 	assert editor.document().selected_text() == 'd'
 	editor.frame()!
 	// The selected file is below the first viewport and lands on the last row.
-	project_click(mut editor, 55, 217)
+	project_click(mut editor, project_left(editor.window.width) + 55, 217)
 	assert editor.document().path == os.real_path(target)
 	send(mut editor, `e`, shortcut, '')
 	send(mut editor, platform.key_down, 0, '')
@@ -400,17 +409,17 @@ fn check_project_menu(root &string) ! {
 	send(mut editor, 0, 0, 'unsaved')
 	editor.open_path(project.clone())!
 	enter := platform.key_enter
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: 34, y: 74 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 74 })!
 	assert editor.prompt == .project_menu && editor.document().text() == 'unsaved'
 	editor.frame()!
-	project_click(mut editor, 45, 117)
+	project_click(mut editor, project_left(editor.window.width) + 45, 117)
 	assert editor.prompt == .new_project_folder
 	send(mut editor, 0, 0, 'child')
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && os.is_dir(os.join_path(second, 'child'))
 	assert !os.exists(os.join_path(project, 'a', 'child'))
 
-	file_click := platform.Event{ kind: .mouse_down, button: 3, x: 34, y: 120 }
+	file_click := platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 120 }
 	editor.handle_event(&file_click)!
 	project_click(mut editor, 330, 130)
 	assert editor.prompt == .none && editor.document().text() == 'unsaved'
@@ -424,9 +433,9 @@ fn check_project_menu(root &string) ! {
 	assert os.read_file(os.join_path(second, 'renamed.txt'))! == 'contents'
 
 	// A click near the lower edge opens a root menu within the window.
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: 34, y: 270 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 270 })!
 	editor.frame()!
-	project_click(mut editor, 45, 249)
+	project_click(mut editor, project_left(editor.window.width) + 45, 249)
 	assert editor.prompt == .new_project_file
 	send(mut editor, 0, 0, 'root.txt')
 	send(mut editor, enter, 0, '')
@@ -476,7 +485,7 @@ fn check_copy_project_paths(root &string) ! {
 	open_command_palette(mut editor, 'copy relative path')
 	send(mut editor, enter, 0, '')
 	assert editor.status.contains('outside the project folder')
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: 34, y: 50 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 50 })!
 	send(mut editor, platform.key_end, 0, '')
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.status.contains('OS clipboard')

@@ -65,7 +65,7 @@ fn (mut editor Editor) open_project_menu_from_keyboard() {
 	index := editor.project.selected
 	y := tab_bar_height + (index - editor.project.scroll + 1) * project_row_height
 	entry := if index < editor.project.tree.entries.len { ?int(index) } else { none }
-	editor.open_project_menu(12, y, entry)
+	editor.open_project_menu(editor.project_left() + 12, y, entry)
 }
 
 fn (mut editor Editor) open_tab_menu(x f64, y f64, index int) {
@@ -75,7 +75,7 @@ fn (mut editor Editor) open_tab_menu(x f64, y f64, index int) {
 
 fn (mut editor Editor) open_tab_menu_from_keyboard() {
 	layout := editor.tab_layout()
-	x := editor.project_width() + (editor.active_tab - layout.first) * layout.width
+	x := editor.editor_left() + (editor.active_tab - layout.first) * layout.width
 	editor.open_tab_menu(x, tab_bar_height, editor.active_tab)
 }
 
@@ -162,21 +162,21 @@ fn context_menu_row(bounds editorplatform.Rect, index int) editorplatform.Rect {
 
 fn (mut editor Editor) draw_context_menu() ! {
 	bounds := editor.context_menu_bounds()
-	editor.window.fill_rect(bounds, accent)!
+	editor.window.fill_rect(bounds, editor.theme.accent)!
 	editor.window.fill_rect(editorplatform.Rect{ x: bounds.x + 1, y: bounds.y + 1,
-		width: fmax(1, bounds.width - 2), height: bounds.height - 2 }, panel)!
+		width: fmax(1, bounds.width - 2), height: bounds.height - 2 }, editor.theme.panel)!
 	editor.window.push_clip(bounds)!
 	for index in 0 .. editor.context_menu_count() {
 		row := context_menu_row(bounds, index)
-		if index == editor.context_menu.selected { editor.window.fill_rect(row, selection)! }
+		if index == editor.context_menu.selected { editor.window.fill_rect(row, editor.theme.selection)! }
 		label := match editor.prompt {
 			.tab_menu { tab_menu_items[index].label.clone() }
 			.document_menu { document_menu_items[index].label.clone() }
 			else { project_menu_items[index].label.clone() }
 		}
 		defer { drop_owned(label) }
-		color := if editor.context_menu_enabled(index) { foreground } else { muted }
-		editor.window.draw_text(&label, row.x + 8, row.y + 5, 13, color)!
+		color := if editor.context_menu_enabled(index) { editor.theme.foreground } else { editor.theme.muted }
+		editor.window.draw_ui_text(&label, row.x + 8, row.y + 5, 13, color)!
 	}
 	editor.window.pop_clip()!
 }

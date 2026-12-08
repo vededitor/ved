@@ -26,11 +26,11 @@ fn (line DisplayLine) precedes(other DisplayLine) bool {
 
 fn (editor &Editor) text_view_left() int {
 	inset := if editor.tabs[editor.active_tab].hide_line_numbers { 12 } else { 64 }
-	return editor.project_width() + inset
+	return editor.editor_left() + inset
 }
 
 fn (editor &Editor) text_view_width() f64 {
-	return fmax(1, f64(editor.width - editor.text_view_left()) - document_scrollbar_width)
+	return fmax(1, f64(editor.editor_right() - editor.text_view_left()) - document_scrollbar_width)
 }
 
 fn (editor &Editor) text_view_height() f64 { return fmax(1, f64(editor.height) - text_view_top - 34) }

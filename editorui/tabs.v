@@ -352,51 +352,59 @@ fn (editor &Editor) tab_title(index int) string {
 
 fn (mut editor Editor) draw_tabs() ! {
 	layout := editor.tab_layout()
-	left := editor.project_width()
-	pane_width := editor.width - left
+	left := editor.editor_left()
+	pane_width := editor.editor_right() - left
 	close_mark := '×'
 	previous_mark := '‹'
 	next_mark := '›'
-	editor.window.fill_rect(editorplatform.Rect{ x: left, width: pane_width, height: tab_bar_height }, panel)!
+	editor.window.fill_rect(editorplatform.Rect{ x: left, width: pane_width, height: tab_bar_height }, editor.theme.panel)!
+	$if macos {
+		editor.window.fill_rect(editorplatform.Rect{ x: left, y: tab_bar_height - 1, width: pane_width, height: 1 }, editor.theme.border)!
+	}
 	for slot in 0 .. layout.count {
 		index := layout.first + slot
 		x := f64(left + slot * layout.width)
 		active := index == editor.active_tab
 		if active {
-			editor.window.fill_rect(editorplatform.Rect{ x: x, width: layout.width, height: tab_bar_height }, background)!
-			editor.window.fill_rect(editorplatform.Rect{ x: x, y: tab_bar_height - 2, width: layout.width, height: 2 }, accent)!
+			editor.window.fill_rect(editorplatform.Rect{ x: x, width: layout.width, height: tab_bar_height }, editor.theme.background)!
+			$if !macos {
+				editor.window.fill_rect(editorplatform.Rect{ x: x, y: tab_bar_height - 2, width: layout.width, height: 2 }, editor.theme.accent)!
+			}
+		}
+		$if macos {
+			editor.window.fill_rect(editorplatform.Rect{ x: x + layout.width - 1, width: 1, height: tab_bar_height }, editor.theme.border)!
 		}
 		title := editor.tab_title(index)
 		dirty := editor.tabs[index].document.is_dirty()
 		warning := editor.tabs[index].document.disk_status() != .current
 		reserved := if dirty && warning { 61 } else if dirty || warning { 48 } else { tab_close_width }
 		editor.window.push_clip(editorplatform.Rect{ x: x, width: fmax(1, layout.width - reserved), height: tab_bar_height })!
-		editor.window.draw_text(&title, x + 12, 10, 13, if active { foreground } else { muted })!
+		editor.window.draw_ui_text(&title, x + 12, 10, 13, if active { editor.theme.foreground } else { editor.theme.muted })!
 		editor.window.pop_clip()!
 		if (dirty || warning) && layout.width > reserved {
 			mark := if dirty && warning { '• !' } else if dirty { '•' } else { '!' }
-			editor.window.draw_text(&mark, x + layout.width - reserved + 5, 9, 14, if warning { disk_warning_color } else { accent })!
+			editor.window.draw_ui_text(&mark, x + layout.width - reserved + 5, 9, 14, if warning { editor.theme.disk_warning_color } else { editor.theme.accent })!
 		}
 		if layout.width > tab_close_width {
-			editor.window.draw_text(&close_mark, x + layout.width - 20, 9, 14, muted)!
+			editor.window.draw_ui_text(&close_mark, x + layout.width - 20, 9, 14, editor.theme.muted)!
 		}
 	}
 	if layout.arrows_x < pane_width {
 		previous := if editor.tab_drag.moved { layout.first > 0 } else { editor.active_tab > 0 }
 		next := if editor.tab_drag.moved { layout.first + layout.count < editor.tabs.len } else { editor.active_tab + 1 < editor.tabs.len }
-		editor.window.draw_text(&previous_mark, left + layout.arrows_x + 9, 8, 16,
-			if editor.tab_drag.scroll_direction < 0 { accent } else if previous { foreground } else { muted })!
-		editor.window.draw_text(&next_mark, left + layout.arrows_x + tab_control_width + 9, 8, 16,
-			if editor.tab_drag.scroll_direction > 0 { accent } else if next { foreground } else { muted })!
+		editor.window.draw_ui_text(&previous_mark, left + layout.arrows_x + 9, 8, 16,
+			if editor.tab_drag.scroll_direction < 0 { editor.theme.accent } else if previous { editor.theme.foreground } else { editor.theme.muted })!
+		editor.window.draw_ui_text(&next_mark, left + layout.arrows_x + tab_control_width + 9, 8, 16,
+			if editor.tab_drag.scroll_direction > 0 { editor.theme.accent } else if next { editor.theme.foreground } else { editor.theme.muted })!
 		list_x := layout.arrows_x + 2 * tab_control_width
 		if list_x < pane_width {
 			list_mark := '▾'
-			editor.window.draw_text(&list_mark, left + list_x + 9, 8, 16, foreground)!
+			editor.window.draw_ui_text(&list_mark, left + list_x + 9, 8, 16, editor.theme.foreground)!
 		}
 	}
 	if editor.tab_drag.boundary >= 0 {
 		x := left + (editor.tab_drag.boundary - layout.first) * layout.width
 		editor.window.fill_rect(editorplatform.Rect{ x: fmax(left, x - 1), y: 3,
-			width: 2, height: tab_bar_height - 6 }, accent)!
+			width: 2, height: tab_bar_height - 6 }, editor.theme.accent)!
 	}
 }

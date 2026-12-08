@@ -19,6 +19,7 @@ fn C.zp_test_send_scroll(int, int) int
 fn C.zp_test_post_right_click(f64, f64) int
 fn C.zp_test_post_middle_click(f64, f64, int) int
 fn C.zp_test_request_close() int
+fn C.zp_test_set_dark_appearance(int) int
 
 fn pump_appkit(mut editor editorui.Editor, kind platform.EventKind) {
 	deadline := time.sys_mono_now() + 5_000_000_000
@@ -52,9 +53,7 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	send(mut editor, platform.key_home, platform.mod_control, '')
 	editor.frame() or { panic(err) }
 	right := f64(editor.window.width - 10)
-	probe := 'Mg'
-	metrics := editor.window.measure_text(&probe, 16) or { panic(err) }
-	y := 48 + (metrics.height + 4) * 0.75
+	y := 48 + editor.row_height() * 0.75
 	assert C.zp_test_send_primary_click(64, y, 1, 0) != 0
 	pump_appkit(mut editor, .mouse_down)
 	assert C.zp_test_send_primary_drag(right, y, 0) != 0
@@ -138,13 +137,37 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	pump_appkit(mut editor, .key_down)
 }
 
+fn check_live_macos_appearance(mut editor editorui.Editor, directory &string) ! {
+	narrow := 'iiii'
+	wide := 'MMMM'
+	size := editorui.default_editor_font_size
+	assert size == 15 && editor.row_height() > 24.26 && editor.row_height() < 24.28
+	assert editor.window.measure_text(&narrow, size)!.width == editor.window.measure_text(&wide, size)!.width
+	assert editor.window.measure_ui_text(&narrow, size)!.width < editor.window.measure_ui_text(&wide, size)!.width
+	assert C.zp_test_set_dark_appearance(0) != 0
+	assert !editor.window.prefers_dark_appearance()
+	editor.frame()!
+	light := os.join_path(*directory, 'light.png')
+	editor.window.save_png(&light)!
+	assert C.zp_test_set_dark_appearance(1) != 0
+	assert editor.window.prefers_dark_appearance()
+	editor.frame()!
+	dark := os.join_path(*directory, 'dark.png')
+	editor.window.save_png(&dark)!
+	assert os.read_bytes(dark)! != os.read_bytes(light)!
+	assert C.zp_test_set_dark_appearance(-1) != 0
+	editor.frame()!
+	println('editor integration: AppKit switches light and dark editor appearance and uses distinct buffer and UI fonts')
+}
+
 fn check_live_macos(path &string) {
 	initial := 'First line\nSecond line\n'
 	os.write_file(path.clone(), initial) or { panic(err) }
 	document := editorapp.open_document(path.clone()) or { panic(err) }
 	window := platform.open('Zed V AppKit smoke test'.to_owned(), 480, 320) or { panic(err) }
 	mut editor := editorui.new_editor(document, window, 480, 320) or { panic(err) }
-	editor.frame() or { panic(err) }
+	directory := os.dir(*path)
+	check_live_macos_appearance(mut editor, &directory) or { panic(err) }
 
 	open_command_palette(mut editor, 'Save Location')
 	assert C.zp_test_post_key(c'\r', 36, 0) != 0
@@ -348,7 +371,7 @@ fn check_live_macos(path &string) {
 	os.rm(other) or { panic(err) }
 
 	probe := 'First l'
-	default_metrics := editor.window.measure_text(&probe, 16) or { panic(err) }
+	default_metrics := editor.window.measure_text(&probe, editorui.default_editor_font_size) or { panic(err) }
 	zoom_click_x := 64 + default_metrics.width
 	for _ in 0 .. 12 {
 		assert C.zp_test_post_key(c'=', 24, 1) != 0
@@ -384,9 +407,7 @@ fn check_live_macos(path &string) {
 	assert C.zp_test_post_click(81, 54, 3, 0) != 0
 	pump_appkit(mut editor, .mouse_up)
 
-	line_probe := 'Mg'
-	line_metrics := editor.window.measure_text(&line_probe, 16) or { panic(err) }
-	gutter_y := 58 + line_metrics.height
+	gutter_y := 54 + editor.row_height()
 	assert C.zp_test_post_click(36, gutter_y, 2, 1) != 0
 	pump_appkit(mut editor, .mouse_down)
 	assert editor.document().selected_text() == 'Second line\n'
@@ -705,7 +726,7 @@ fn check_live_macos(path &string) {
 	source := os.join_path(project, 'src')
 	os.mkdir_all(source) or { panic(err) }
 	editor.open_path(project.clone()) or { panic(err) }
-	assert C.zp_test_post_right_click(32, 50) != 0
+	assert C.zp_test_post_right_click(project_left(editor.window.width) + 32, 50) != 0
 	pump_appkit(mut editor, .mouse_down)
 	assert editor.prompt == .project_menu && editor.document().is_dirty()
 	assert C.zp_test_post_key(c'\uf701', 125, 0) != 0
@@ -724,7 +745,7 @@ fn check_live_macos(path &string) {
 	assert C.zp_test_post_key(c'\x1b', 53, 0) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .none
-	assert C.zp_test_post_right_click(250, 16) != 0
+	assert C.zp_test_post_right_click(58, 16) != 0
 	pump_appkit(mut editor, .mouse_down)
 	assert editor.prompt == .tab_menu
 	for _ in 0 .. 4 {
@@ -740,21 +761,21 @@ fn check_live_macos(path &string) {
 	assert C.zp_test_post_key(c't', 17, 3) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().text() == 'external\n'
-	assert C.zp_test_post_click(250, 16, 2, 1) != 0
+	assert C.zp_test_post_click(58, 16, 2, 1) != 0
 	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_post_drag(438, 16) != 0
+	assert C.zp_test_post_drag(246, 16) != 0
 	pump_appkit(mut editor, .mouse_move)
 	time.sleep(230 * time.millisecond)
 	pump_appkit(mut editor, .none)
-	assert C.zp_test_post_drag(350, 16) != 0
+	assert C.zp_test_post_drag(158, 16) != 0
 	pump_appkit(mut editor, .mouse_move)
-	assert C.zp_test_post_click(350, 16, 2, 0) != 0
+	assert C.zp_test_post_click(158, 16, 2, 0) != 0
 	pump_appkit(mut editor, .mouse_up)
 	assert editor.document().text() == 'external\n'
-	assert C.zp_test_post_click(466, 16, 2, 1) != 0
+	assert C.zp_test_post_click(274, 16, 2, 1) != 0
 	pump_appkit(mut editor, .mouse_down)
 	assert editor.prompt == .tab_picker
-	assert C.zp_test_post_click(466, 16, 2, 0) != 0
+	assert C.zp_test_post_click(274, 16, 2, 0) != 0
 	pump_appkit(mut editor, .mouse_up)
 	assert C.zp_test_post_key(c'\uf700', 126, 0) != 0
 	pump_appkit(mut editor, .key_down)

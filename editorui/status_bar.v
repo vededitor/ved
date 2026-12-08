@@ -9,7 +9,7 @@ fn status_location_label(cursor editorapp.Position) string {
 }
 
 fn (mut editor Editor) status_location_control(label &string, ending editorplatform.Rect) !editorplatform.Rect {
-	metrics := editor.window.measure_text(label, 12)!
+	metrics := editor.window.measure_ui_text(label, 12)!
 	width := fmin(metrics.width + 20, ending.x / 2)
 	return editorplatform.Rect{ x: ending.x - width, y: ending.y, width: width, height: ending.height }
 }
@@ -19,7 +19,10 @@ fn (mut editor Editor) draw_status_bar(cursor editorapp.Position) ! {
 	label := status_location_label(cursor)
 	defer { drop_owned(label) }
 	location := editor.status_location_control(&label, ending)!
-	editor.window.fill_rect(editorplatform.Rect{ x: 0, y: ending.y, width: editor.width, height: ending.height }, panel)!
+	editor.window.fill_rect(editorplatform.Rect{ x: 0, y: ending.y, width: editor.width, height: ending.height }, editor.theme.status_background)!
+	$if macos {
+		editor.window.fill_rect(editorplatform.Rect{ y: ending.y, width: editor.width, height: 1 }, editor.theme.border)!
+	}
 	document := &editor.tabs[editor.active_tab].document
 	disk_status := document.disk_status()
 	status := if editor.status.len > 0 {
@@ -34,13 +37,13 @@ fn (mut editor Editor) draw_status_bar(cursor editorapp.Position) ! {
 	defer { drop_owned(status) }
 	if location.x > 0 {
 		editor.window.push_clip(editorplatform.Rect{ x: 0, y: ending.y, width: location.x, height: ending.height })!
-		editor.window.draw_text(&status, 16, ending.y + 6, 12, muted)!
+		editor.window.draw_ui_text(&status, 16, ending.y + 6, 12, editor.theme.muted)!
 		editor.window.pop_clip()!
 	}
 	if location.width > 0 {
 		editor.window.push_clip(location)!
-		editor.window.fill_rect(editorplatform.Rect{ x: location.x, y: location.y + 4, width: 1, height: location.height - 8 }, background)!
-		editor.window.draw_text(&label, location.x + fmin(10, location.width / 4), location.y + 6, 12, foreground)!
+		editor.window.fill_rect(editorplatform.Rect{ x: location.x, y: location.y + 4, width: 1, height: location.height - 8 }, editor.theme.border)!
+		editor.window.draw_ui_text(&label, location.x + fmin(10, location.width / 4), location.y + 6, 12, editor.theme.foreground)!
 		editor.window.pop_clip()!
 	}
 	editor.draw_line_ending_control(ending)!

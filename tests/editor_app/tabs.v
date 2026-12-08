@@ -388,16 +388,18 @@ fn check_tab_menu(root &string) ! {
 	editor.open_path(second.clone())!
 	editor.open_path(third.clone())!
 	// With the sidebar and overflow arrows visible, the first visible tab is the second file.
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: 650, y: 16 })!
+	pane_left := $if macos { 0 } $else { 236 }
+	overflow_x := $if macos { 410 } $else { 650 }
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: overflow_x, y: 16 })!
 	assert editor.prompt == .none && editor.document().path == os.real_path(third)
-	secondary := platform.Event{ kind: .mouse_down, button: 3, x: 260, y: 16 }
+	secondary := platform.Event{ kind: .mouse_down, button: 3, x: pane_left + 24, y: 16 }
 	editor.handle_event(&secondary)!
 	assert editor.prompt == .tab_menu && editor.document().path == os.real_path(third)
 	editor.frame()!
 	send(mut editor, platform.key_escape, 0, '')
 	assert editor.prompt == .none && editor.document().path == os.real_path(third)
 	editor.handle_event(&secondary)!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 274, y: 62 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: pane_left + 38, y: 62 })!
 	assert editor.prompt == .confirm_discard && editor.document().text() == 'edited first'
 	send(mut editor, `d`, 0, '')
 	assert editor.prompt == .none && editor.document().path == os.real_path(second)
@@ -435,15 +437,17 @@ fn check_middle_click_close(root &string) ! {
 	editor.open_path(third.clone())!
 
 	// The sidebar, overflow arrows and document area are outside the tab cells.
+	pane_left := $if macos { 0 } $else { 236 }
+	overflow_x := $if macos { 410 } $else { 650 }
 	for event in [
-		platform.Event{ kind: .mouse_down, button: 2, x: 30, y: 16 },
-		platform.Event{ kind: .mouse_down, button: 2, x: 650, y: 16 },
-		platform.Event{ kind: .mouse_down, button: 2, x: 260, y: 60 },
+		platform.Event{ kind: .mouse_down, button: 2, x: project_left(editor.window.width) + 30, y: 16 },
+		platform.Event{ kind: .mouse_down, button: 2, x: overflow_x, y: 16 },
+		platform.Event{ kind: .mouse_down, button: 2, x: pane_left + 24, y: 60 },
 	] {
 		editor.handle_event(event)!
 		assert editor.prompt == .none && editor.document().text() == 'third'
 	}
-	middle := platform.Event{ kind: .mouse_down, button: 2, x: 260, y: 16 }
+	middle := platform.Event{ kind: .mouse_down, button: 2, x: pane_left + 24, y: 16 }
 	editor.handle_event(&middle)!
 	assert editor.prompt == .confirm_discard && editor.document().text() == 'edit second'
 	send(mut editor, platform.key_escape, 0, '')
@@ -675,15 +679,17 @@ fn check_switch_tab(root &string) ! {
 	assert editor.prompt == .none && editor.document().path.len == 0
 	assert editor.document().is_dirty() && editor.document().text() == 'scratch'
 
-	click_tab(mut editor, 408)
+	dock_offset := project_left(editor.window.width) - editor.window.width
+	controls_shift := $if macos { int(dock_offset) } $else { 0 }
+	click_tab(mut editor, 408 + controls_shift)
 	assert editor.prompt == .none && editor.document().path == os.real_path(first)
-	click_tab(mut editor, 436)
+	click_tab(mut editor, 436 + controls_shift)
 	assert editor.prompt == .none && editor.document().text() == 'scratch'
-	click_tab(mut editor, 466)
+	click_tab(mut editor, 466 + controls_shift)
 	assert editor.prompt == .tab_picker && editor.document().text() == 'scratch'
 	send(mut editor, platform.key_escape, 0, '')
 	assert editor.prompt == .none && editor.document().text() == 'scratch'
-	click_tab(mut editor, 466)
+	click_tab(mut editor, 466 + controls_shift)
 	assert editor.prompt == .tab_picker
 	send(mut editor, 0, 0, 'south/report')
 	editor.frame()!

@@ -252,24 +252,24 @@ fn (mut editor Editor) draw_command_palette() ! {
 	for index in layout.first .. end {
 		y := layout.top + picker_rows_top + (index - layout.first) * picker_row_height
 		if index == editor.commands.selected {
-			editor.window.fill_rect(editorplatform.Rect{ x: layout.left + 12, y: y, width: layout.width - 24, height: picker_row_height }, selection)!
+			editor.window.fill_rect(editorplatform.Rect{ x: layout.left + 12, y: y, width: layout.width - 24, height: picker_row_height }, editor.theme.selection)!
 		}
 		spec := &command_specs[editor.commands.matches[index].id]
 		mut right := layout.left + layout.width - 20
 		if layout.width >= 360 && spec.shortcut.len > 0 {
 			shortcut := command_shortcut(spec)
 			defer { unsafe { shortcut.free() } }
-			metrics := editor.window.measure_text(&shortcut, 12)!
+			metrics := editor.window.measure_ui_text(&shortcut, 12)!
 			right -= metrics.width
-			editor.window.draw_text(&shortcut, right, y + 4, 12, muted)!
+			editor.window.draw_ui_text(&shortcut, right, y + 4, 12, editor.theme.muted)!
 			right -= 12
 		}
 		left := layout.left + 20
 		editor.window.push_clip(editorplatform.Rect{ x: left, y: y, width: fmax(1, right - left), height: picker_row_height })!
-		editor.window.draw_text(&spec.label, left, y + 3, 13, foreground)!
+		editor.window.draw_ui_text(&spec.label, left, y + 3, 13, editor.theme.foreground)!
 		editor.window.pop_clip()!
 	}
 	editor.window.pop_clip()!
 	hint := if end == 0 { 'No matching commands' } else { '↑ ↓  Select     Enter  Run     Esc  Close' }
-	editor.window.draw_text(&hint, layout.left + 20, layout.top + layout.height - 23, 12, muted)!
+	editor.window.draw_ui_text(&hint, layout.left + 20, layout.top + layout.height - 23, 12, editor.theme.muted)!
 }

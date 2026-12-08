@@ -11,5 +11,6 @@ int zp_test_send_scroll(int horizontal, int vertical);
 int zp_test_post_right_click(double x, double y);
 int zp_test_post_middle_click(double x, double y, int pressed);
 int zp_test_request_close(void);
+int zp_test_set_dark_appearance(int dark);
 
 #endif

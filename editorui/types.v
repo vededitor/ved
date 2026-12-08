@@ -7,7 +7,7 @@ import editorapp
 import editorplatform
 import time
 
-const default_editor_font_size = 16.0
+pub const default_editor_font_size = $if macos { 15.0 } $else { 16.0 }
 
 pub enum PromptKind {
 	none
@@ -123,8 +123,10 @@ mut:
 	paste_mode        PasteMode
 	width             int
 	height            int
+	theme             EditorTheme
 	font_size         f64 = default_editor_font_size
 	line_height       f64 = 24
+	text_top_padding  f64
 	mouse_selection   MouseSelection
 	focused           bool = true
 	caret_visible     bool = true
@@ -139,6 +141,7 @@ pub fn new_editor(document editorapp.Document, window editorplatform.Window, wid
 		$compile_error('The desktop editor requires V -ownership')
 	}
 	mut editor := Editor{ tabs: [Tab{ document: document }], window: window, width: width, height: height }
+	editor.window.set_editor_fonts()!
 	editor.set_font_size(default_editor_font_size)!
 	editor.note_tab_activation()
 	editor.remember_recent_file(editor.active_tab)
@@ -166,6 +169,10 @@ pub fn (mut editor Editor) run() ! {
 	}
 }
 
+pub fn (editor &Editor) row_height() f64 {
+	return editor.line_height
+}
+
 fn (mut editor Editor) set_font_size(size f64) ! {
 	probe := 'Mg'
 	metrics := editor.window.measure_text(&probe, size)!
@@ -185,7 +192,10 @@ fn (mut editor Editor) set_font_size(size f64) ! {
 		}
 	}
 	editor.font_size = size
-	editor.line_height = metrics.height + 4
+	editor.line_height = editor_row_height(size, metrics)
+	$if macos {
+		editor.text_top_padding = fmax(0, (editor.line_height - metrics.height) / 2)
+	}
 }
 
 fn imax(a int, b int) int { return if a > b { a } else { b } }
@@ -288,7 +298,8 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			editor.cancel_paste()
 			if event.button == 1 { editor.mouse_selection = MouseSelection{} }
 			secondary := is_secondary_click(event)
-			in_document_area := event.y >= 48 && event.y < editor.height - 28
+			in_document_area := event.x >= editor.editor_left() && event.x < editor.editor_right()
+				&& event.y >= text_view_top && event.y < editor.height - 28
 			menu_was_open := editor.is_context_menu()
 			if menu_was_open {
 				if !secondary {
@@ -303,7 +314,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 					return
 				}
 				if event.y >= 0 && event.y < tab_bar_height {
-					if index := editor.tab_layout().tab_at(event.x - editor.project_width()) {
+					if index := editor.tab_layout().tab_at(event.x - editor.editor_left()) {
 						editor.open_tab_menu(event.x, event.y, index)
 						return
 					}
@@ -315,7 +326,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 				if menu_was_open { return }
 			}
 			if editor.prompt == .none && event.button == 2 && event.y >= 0 && event.y < tab_bar_height {
-				if index := editor.tab_layout().tab_at(event.x - editor.project_width()) {
+				if index := editor.tab_layout().tab_at(event.x - editor.editor_left()) {
 					editor.close_tab(index)
 				}
 				return
@@ -355,7 +366,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			}
 			if editor.prompt == .none && event.button == 1 && event.y >= 0 && event.y < tab_bar_height {
 				editor.focus_document()
-				editor.click_tab_bar(event.x - editor.project_width())
+				editor.click_tab_bar(event.x - editor.editor_left())
 				return
 			}
 			if editor.prompt == .none && event.button == 1 && !secondary
@@ -375,7 +386,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 				} else if editor.text_drag.active {
 					editor.finish_text_drag(event.x, event.y, event.modifiers)!
 				} else {
-					editor.finish_tab_drag(event.x - editor.project_width(), event.y)
+					editor.finish_tab_drag(event.x - editor.editor_left(), event.y)
 				}
 			}
 		}
@@ -383,7 +394,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			if editor.scrollbar_drag != none {
 				editor.drag_document_scrollbar(event.x, event.y)!
 			} else if editor.prompt == .none && editor.tab_drag.source >= 0 {
-				editor.update_tab_drag(event.x - editor.project_width(), event.y)
+				editor.update_tab_drag(event.x - editor.editor_left(), event.y)
 			} else if editor.text_drag.active {
 				editor.update_text_drag(event.x, event.y, event.modifiers)!
 			} else if editor.mouse_selection.mode != .none && editor.prompt == .none {

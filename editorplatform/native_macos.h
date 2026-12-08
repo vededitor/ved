@@ -10,16 +10,24 @@ void zp_close(void *handle);
 int zp_poll(void *handle, int wait_ms, zp_event *event);
 void zp_event_clear(zp_event *event);
 int zp_resize(void *handle, int width, int height);
+int zp_set_editor_fonts(void *handle, const uint8_t *mono, int mono_len,
+                        const uint8_t *sans, int sans_len);
+int zp_dark_appearance(void *handle);
+void zp_set_titlebar_background(void *handle, double r, double g, double b);
 int zp_begin_frame(void *handle, double r, double g, double b, double a);
 int zp_fill_rect(void *handle, double x, double y, double w, double h,
                  double r, double g, double b, double a);
 int zp_draw_text(void *handle, const char *text, int len, double x, double y,
                  double size, double r, double g, double b, double a);
+int zp_draw_ui_text(void *handle, const char *text, int len, double x, double y,
+                    double size, double r, double g, double b, double a);
 int zp_draw_colored_text(void *handle, const char *text, int len, double x, double y,
                         double size, double r, double g, double b, double a,
                         const zp_text_color *colors, int count);
 int zp_measure(void *handle, const char *text, int len, double size,
                double *width, double *height, double *ascent);
+int zp_measure_ui_text(void *handle, const char *text, int len, double size,
+                       double *width, double *height, double *ascent);
 int zp_hit_test(void *handle, const char *text, int len, double size, double x);
 double zp_caret_x(void *handle, const char *text, int len, double size, int offset);
 int zp_cluster_boundary(void *handle, const char *text, int len, int offset, int direction);

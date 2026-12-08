@@ -16,10 +16,10 @@ fn contains_point(rect editorplatform.Rect, x f64, y f64) bool {
 }
 
 fn (mut editor Editor) draw_line_ending_control(control editorplatform.Rect) ! {
-	editor.window.fill_rect(editorplatform.Rect{ x: control.x, y: control.y + 4, width: 1, height: control.height - 8 }, background)!
+	editor.window.fill_rect(editorplatform.Rect{ x: control.x, y: control.y + 4, width: 1, height: control.height - 8 }, editor.theme.background)!
 	label := editor.tabs[editor.active_tab].document.line_ending_label()
-	metrics := editor.window.measure_text(&label, 12)!
-	editor.window.draw_text(&label, control.x + (control.width - metrics.width) / 2, control.y + 6, 12, foreground)!
+	metrics := editor.window.measure_ui_text(&label, 12)!
+	editor.window.draw_ui_text(&label, control.x + (control.width - metrics.width) / 2, control.y + 6, 12, editor.theme.foreground)!
 }
 
 fn (mut editor Editor) open_line_ending_menu() {
@@ -40,19 +40,19 @@ fn line_ending_row(menu editorplatform.Rect, index int) editorplatform.Rect {
 
 fn (mut editor Editor) draw_line_ending_menu() ! {
 	menu := editor.line_ending_menu()
-	editor.window.fill_rect(editorplatform.Rect{ x: menu.x - 1, y: menu.y - 1, width: menu.width + 2, height: menu.height + 2 }, accent)!
-	editor.window.fill_rect(menu, panel)!
+	editor.window.fill_rect(editorplatform.Rect{ x: menu.x - 1, y: menu.y - 1, width: menu.width + 2, height: menu.height + 2 }, editor.theme.accent)!
+	editor.window.fill_rect(menu, editor.theme.panel)!
 	editor.window.push_clip(menu)!
 	title := 'Line endings'
-	editor.window.draw_text(&title, menu.x + 12, menu.y + 8, 14, foreground)!
+	editor.window.draw_ui_text(&title, menu.x + 12, menu.y + 8, 14, editor.theme.foreground)!
 	current := editor.tabs[editor.active_tab].document.line_ending()
 	for index, ending in [tb.LineEnding.unix, .windows] {
 		row := line_ending_row(menu, index)
-		if ending == current { editor.window.fill_rect(row, selection)! }
+		if ending == current { editor.window.fill_rect(row, editor.theme.selection)! }
 		label := if ending == .unix { 'LF (Unix)' } else { 'CRLF (Windows)' }
 		key := if ending == .unix { 'L' } else { 'C' }
-		editor.window.draw_text(&label, row.x + 8, row.y + 6, 13, foreground)!
-		editor.window.draw_text(&key, row.x + row.width - 18, row.y + 6, 13, muted)!
+		editor.window.draw_ui_text(&label, row.x + 8, row.y + 6, 13, editor.theme.foreground)!
+		editor.window.draw_ui_text(&key, row.x + row.width - 18, row.y + 6, 13, editor.theme.muted)!
 	}
 	editor.window.pop_clip()!
 }

@@ -18,10 +18,10 @@ fn check_soft_wrap(root &string) ! {
 	window := platform.headless(width, height)!
 	mut editor := editorui.new_editor(document, window, width, height)!
 	check_wrap_boundaries(mut editor.window)!
-	starts := editor.window.wrap_starts(&line, 16, width - 74)!
+	starts := editor.window.wrap_starts(&line, editorui.default_editor_font_size, width - 74)!
 	assert starts.len > 5
-	probe := 'Mg'
-	line_height := editor.window.measure_text(&probe, 16)!.height + 4
+
+	line_height := editor.row_height()
 	editor.frame()!
 	before := editor.window.pixel_checksum()!
 	wrap_key := platform.mod_control | platform.mod_alt
@@ -154,8 +154,8 @@ fn check_toggle_line_numbers(root &string) ! {
 	os.write_file(path, wrapped + '\nlast\n')!
 	os.write_file(peer, 'peer\n')!
 	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(width, height)!, width, height)!
-	shown := editor.window.wrap_starts(&wrapped, 16, width - 74)!
-	hidden := editor.window.wrap_starts(&wrapped, 16, width - 22)!
+	shown := editor.window.wrap_starts(&wrapped, editorui.default_editor_font_size, width - 74)!
+	hidden := editor.window.wrap_starts(&wrapped, editorui.default_editor_font_size, width - 22)!
 	assert shown.len > 1 && hidden.len > 1 && hidden[1] > shown[1]
 	control := platform.mod_control
 	send(mut editor, `z`, control | platform.mod_alt, '')

@@ -28,7 +28,7 @@ struct ScrollbarDrag implements Copy {
 
 fn (editor &Editor) document_scrollbar_track() editorplatform.Rect {
 	return editorplatform.Rect{
-		x: fmax(0, f64(editor.width) - document_scrollbar_width)
+		x: fmax(editor.editor_left(), f64(editor.editor_right()) - document_scrollbar_width)
 		y: text_view_top
 		width: fmin(document_scrollbar_width, editor.width)
 		height: editor.text_view_height()
@@ -69,7 +69,9 @@ fn (mut editor Editor) document_scrollbar_layout(top DisplayLine) VerticalScroll
 
 fn (mut editor Editor) draw_scrollbar(bar DocumentScrollbar, axis ScrollbarAxis) ! {
 	if bar.thumb.width == 0 || bar.thumb.height == 0 { return }
-	editor.window.fill_rect(bar.track, panel)!
+	$if !macos {
+		editor.window.fill_rect(bar.track, editor.theme.panel)!
+	}
 	dragging := if drag := editor.scrollbar_drag { drag.axis == axis } else { false }
 	x_inset := if axis == .vertical { fmin(1, bar.thumb.width / 4) } else { 0 }
 	y_inset := if axis == .horizontal { fmin(1, bar.thumb.height / 4) } else { 0 }
@@ -78,7 +80,7 @@ fn (mut editor Editor) draw_scrollbar(bar DocumentScrollbar, axis ScrollbarAxis)
 		y: bar.thumb.y + y_inset
 		width: bar.thumb.width - 2 * x_inset
 		height: bar.thumb.height - 2 * y_inset
-	}, if dragging { accent } else { muted })!
+	}, if dragging { editor.theme.accent } else { editor.theme.scrollbar })!
 }
 
 fn (mut editor Editor) press_document_scrollbar(x f64, y f64) !bool {

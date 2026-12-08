@@ -726,8 +726,8 @@ fn check_scroll_caret_commands() ! {
 	for row in 1 .. 61 { lines << 'row ${row}' }
 	text := lines.join('\n') + '\n'
 	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(width, height)!, width, height)!
-	probe := 'Mg'
-	line_height := editor.window.measure_text(&probe, 16)!.height + 4
+
+	line_height := editor.row_height()
 	rows := int((f64(height) - 82) / line_height)
 	revision := editor.document().revision()
 	was_dirty := editor.document().is_dirty()
@@ -760,7 +760,7 @@ fn check_scroll_caret_at_wrap_boundary() ! {
 	wrapped := 'part '.repeat(60)
 	text := before + wrapped + '\nafter\n'
 	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(width, height)!, width, height)!
-	starts := editor.window.wrap_starts(&wrapped, 16, width - 74)!
+	starts := editor.window.wrap_starts(&wrapped, editorui.default_editor_font_size, width - 74)!
 	assert starts.len > 4
 	send(mut editor, `z`, platform.mod_control | platform.mod_alt, '')
 	editor.go_to_location(editorapp.FileLocation{ line: 2, column: u32(starts[3]) + 1 })
@@ -784,8 +784,8 @@ fn check_document_scrollbar() ! {
 	for row in 1 .. 61 { lines << 'row ${row}' }
 	text := lines.join('\n')
 	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(width, height)!, width, height)!
-	probe := 'Mg'
-	line_height := editor.window.measure_text(&probe, 16)!.height + 4
+
+	line_height := editor.row_height()
 	rows := int((f64(height) - 82) / line_height)
 	revision := editor.document().revision()
 	x := width - 4
@@ -868,9 +868,9 @@ fn check_wrapped_document_scrollbar() ! {
 	send(mut editor, `z`, platform.mod_control | platform.mod_alt, '')
 	send(mut editor, platform.key_right, platform.mod_shift, '')
 	editor.frame()!
-	starts := editor.window.wrap_starts(&text, 16, width - 74)!
-	probe := 'Mg'
-	line_height := editor.window.measure_text(&probe, 16)!.height + 4
+	starts := editor.window.wrap_starts(&text, editorui.default_editor_font_size, width - 74)!
+
+	line_height := editor.row_height()
 	rows := int((f64(height) - 82) / line_height)
 	x := width - 4
 	bottom := height - 37
@@ -913,7 +913,7 @@ fn check_horizontal_scrollbar() ! {
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 64, y: 54 })!
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: 54 })!
 	page := f64(width - 72 - 16)
-	assert editor.document().cursor == editor.window.hit_test(&line, 16, page)!
+	assert editor.document().cursor == editor.window.hit_test(&line, editorui.default_editor_font_size, page)!
 
 	send(mut editor, platform.key_home, platform.mod_control, '')
 	send(mut editor, platform.key_right, platform.mod_shift, '')

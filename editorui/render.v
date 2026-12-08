@@ -5,19 +5,13 @@ module editorui
 import editorapp
 import editorplatform
 
-const background = editorplatform.Color{ r: 0.075, g: 0.085, b: 0.11 }
-const panel = editorplatform.Color{ r: 0.115, g: 0.13, b: 0.165 }
-const foreground = editorplatform.Color{ r: 0.88, g: 0.9, b: 0.94 }
-const muted = editorplatform.Color{ r: 0.53, g: 0.59, b: 0.68 }
-const accent = editorplatform.Color{ r: 0.34, g: 0.76, b: 0.9 }
-const selection = editorplatform.Color{ r: 0.19, g: 0.34, b: 0.53 }
-const matched = editorplatform.Color{ r: 0.36, g: 0.29, b: 0.12 }
-const bracket_highlight = editorplatform.Color{ r: 0.23, g: 0.39, b: 0.44 }
-const disk_warning_color = editorplatform.Color{ r: 0.93, g: 0.68, b: 0.35 }
-
 pub fn (mut editor Editor) frame() ! {
 	if editor.follow_cursor { editor.ensure_visible()! }
-	editor.window.begin_frame(background)!
+	$if macos {
+		editor.theme = macos_editor_theme(editor.window.prefers_dark_appearance())
+		editor.window.set_titlebar_background(if editor.focused { editor.theme.title_background } else { editor.theme.inactive_title })
+	}
+	editor.window.begin_frame(editor.theme.background)!
 	active := editor.active_tab
 	title := editor.tab_title(active) + (if editor.tabs[active].document.is_dirty() { ' *' } else { '' })
 	window_title := 'Zed V — ' + title
@@ -32,7 +26,6 @@ pub fn (mut editor Editor) frame() ! {
 	}
 	lines := editor.visible_display_lines()!
 	defer { drop_owned(lines) }
-	editor.window.push_clip(viewport)!
 	query := if editor.prompt in [.find, .replace_query] {
 		editor.prompt_text.clone()
 	} else {
@@ -54,6 +47,19 @@ pub fn (mut editor Editor) frame() ! {
 		?editorapp.BracketMatch(none)
 	}
 	cursor := editor.tabs[active].document.position(editor.tabs[active].document.cursor)
+	if editor.theme.active_line.a > 0 && selected.start == selected.end {
+		for index, line in lines {
+			if line.row != cursor.row { continue }
+			y := viewport.y + f64(index) * editor.line_height
+			editor.window.fill_rect(editorplatform.Rect{
+				x: editor.editor_left()
+				y: y
+				width: viewport.x + viewport.width - editor.editor_left()
+				height: fmax(0, fmin(editor.line_height, viewport.y + viewport.height - y))
+			}, editor.theme.active_line)!
+		}
+	}
+	editor.window.push_clip(viewport)!
 	caret := if editor.focused && !editor.project.focused && editor.caret_visible && editor.prompt == .none
 		&& !editor.text_drag.moved && cursor.row >= first.row && cursor.row <= last.row {
 		?DisplayLine(editor.caret_display_line()!)
@@ -68,18 +74,18 @@ pub fn (mut editor Editor) frame() ! {
 		end := start + text.len
 		for found in matches {
 			if found.end > start && found.start < end {
-				editor.draw_range(&text, imax(start, found.start) - start, imin(end, found.end) - start, y, matched, false)!
+				editor.draw_range(&text, imax(start, found.start) - start, imin(end, found.end) - start, y, editor.theme.matched, false)!
 			}
 		}
 		newline := line.end == line.line_end && selected.end > end
 		if selected.end > start && (selected.start < end || (selected.start == end && newline))
 			&& selected.end > selected.start {
-			editor.draw_range(&text, imax(start, selected.start) - start, imin(end, selected.end) - start, y, selection, newline)!
+			editor.draw_range(&text, imax(start, selected.start) - start, imin(end, selected.end) - start, y, editor.theme.text_selection, newline)!
 		}
 		if pair := brackets {
 			for offset in [pair.source, pair.target] {
 				if offset >= start && offset < end {
-					editor.draw_range(&text, offset - start, offset - start + 1, y, bracket_highlight, false)!
+					editor.draw_range(&text, offset - start, offset - start + 1, y, editor.theme.bracket_highlight, false)!
 				}
 			}
 		}
@@ -88,20 +94,22 @@ pub fn (mut editor Editor) frame() ! {
 		colors := spans.map(editorplatform.TextColor{
 			start: imax(line.start, it.start) - line.start
 			end:   imin(line.end, it.end) - line.start
-			rgb:   syntax_color(it.kind)
+			rgb:   editor.theme.syntax_color(it.kind)
 		})
 		defer { drop_owned(colors) }
-		editor.window.draw_colored_text(&text, viewport.x - editor.tabs[active].scroll_x, y, editor.font_size, foreground, &colors)!
+		editor.window.draw_colored_text(&text, viewport.x - editor.tabs[active].scroll_x,
+			y + editor.text_top_padding, editor.font_size, editor.theme.buffer_foreground, &colors)!
+		caret_height := $if macos { editor.line_height } $else { editor.line_height - 3 }
 		if caret_line := caret {
 			if caret_line == line {
 				x := editor.display_caret_x(&text, editor.tabs[active].document.cursor - start)!
-				editor.window.fill_rect(editorplatform.Rect{ x: x, y: y, width: 2, height: editor.line_height - 3 }, accent)!
+				editor.window.fill_rect(editorplatform.Rect{ x: x, y: y, width: 2, height: caret_height }, editor.theme.accent)!
 			}
 		}
 		if target := editor.text_drag.target {
 			if target.line == line {
 				x := editor.display_caret_x(&text, target.range.start - start)!
-				editor.window.fill_rect(editorplatform.Rect{ x: x, y: y, width: 2, height: editor.line_height - 3 }, accent)!
+				editor.window.fill_rect(editorplatform.Rect{ x: x, y: y, width: 2, height: caret_height }, editor.theme.accent)!
 			}
 		}
 	}
@@ -123,7 +131,7 @@ fn (mut editor Editor) draw_gutter(lines &[]DisplayLine, cursor_row int, viewpor
 	bookmarks := editor.tabs[active].document.bookmark_rows()
 	defer { drop_owned(bookmarks) }
 	if hidden && bookmarks.len == 0 { return }
-	left := editor.project_width()
+	left := editor.editor_left()
 	width := fmin(57, viewport.x - left)
 	editor.window.push_clip(editorplatform.Rect{ x: left, y: viewport.y, width: width, height: viewport.height })!
 	relative := editor.tabs[active].relative_numbers
@@ -131,7 +139,7 @@ fn (mut editor Editor) draw_gutter(lines &[]DisplayLine, cursor_row int, viewpor
 		if line.start > 0 { continue }
 		y := viewport.y + f64(index) * editor.line_height
 		if line.row in bookmarks {
-			editor.window.fill_rect(editorplatform.Rect{ x: left + 4, y: y + 4, width: 4, height: editor.line_height - 8 }, accent)!
+			editor.window.fill_rect(editorplatform.Rect{ x: left + 4, y: y + 4, width: 4, height: editor.line_height - 8 }, editor.theme.accent)!
 		}
 		if hidden { continue }
 		row_number := if relative && line.row != cursor_row {
@@ -140,20 +148,13 @@ fn (mut editor Editor) draw_gutter(lines &[]DisplayLine, cursor_row int, viewpor
 			line.row + 1
 		}
 		number := row_number.str()
-		metrics := editor.window.measure_text(&number, 12)!
-		editor.window.draw_text(&number, left + 48 - metrics.width, y + 2, 12, muted)!
+		size := $if macos { editor.font_size } $else { 12.0 }
+		top := $if macos { editor.text_top_padding } $else { 2.0 }
+		color := if line.row == cursor_row { editor.theme.active_line_number } else { editor.theme.line_number }
+		metrics := editor.window.measure_text(&number, size)!
+		editor.window.draw_text(&number, left + 48 - metrics.width, y + top, size, color)!
 	}
 	editor.window.pop_clip()!
-}
-
-fn syntax_color(kind editorapp.SyntaxKind) u32 {
-	return match kind {
-		.keyword { u32(0xc7a5fa) }
-		.comment { u32(0x8297a9) }
-		.string_literal { u32(0xa9cc93) }
-		.number { u32(0xe6b37b) }
-		.plain { u32(0xe0e6ef) }
-	}
 }
 
 fn (mut editor Editor) draw_range(text &string, start int, end int, y f64, color editorplatform.Color, newline bool) ! {
@@ -211,8 +212,8 @@ fn (mut editor Editor) draw_prompt() ! {
 	top := fmax(48, f64(editor.height) * 0.25)
 	search_prompt := editor.is_buffer_search_prompt()
 	height := if search_prompt { 179 } else { 161 }
-	editor.window.fill_rect(editorplatform.Rect{ x: left - 1, y: top - 1, width: width + 2, height: height + 2 }, accent)!
-	editor.window.fill_rect(editorplatform.Rect{ x: left, y: top, width: width, height: height }, panel)!
+	editor.window.fill_rect(editorplatform.Rect{ x: left - 1, y: top - 1, width: width + 2, height: height + 2 }, editor.theme.accent)!
+	editor.window.fill_rect(editorplatform.Rect{ x: left, y: top, width: width, height: height }, editor.theme.panel)!
 	title := match editor.prompt {
 		.open { 'Open file or folder' }
 		.new_project_file { 'New File in Project' }
@@ -231,14 +232,14 @@ fn (mut editor Editor) draw_prompt() ! {
 		.confirm_clear_navigation_history { 'Clear history?' }
 		else { '' }
 	}
-	editor.window.draw_text(&title, left + 20, top + 16, 17, foreground)!
+	editor.window.draw_ui_text(&title, left + 20, top + 16, 17, editor.theme.foreground)!
 	if editor.prompt == .confirm_clear_navigation_history {
 		lines := ['Back and Forward locations', 'Recently opened files', 'Recently closed tabs']!
 		for index in 0 .. lines.len {
-			editor.window.draw_text(&lines[index], left + 20, top + 48 + 18 * index, 12, muted)!
+			editor.window.draw_ui_text(&lines[index], left + 20, top + 48 + 18 * index, 12, editor.theme.muted)!
 		}
 		choices := 'Y  Clear history     Esc  Cancel'
-		editor.window.draw_text(&choices, left + 20, top + 115, 13, foreground)!
+		editor.window.draw_ui_text(&choices, left + 20, top + 115, 13, editor.theme.foreground)!
 		return
 	}
 	if editor.prompt in [.confirm_discard, .confirm_reload] {
@@ -249,18 +250,18 @@ fn (mut editor Editor) draw_prompt() ! {
 			'S  Save       D  Discard       Esc  Cancel'
 		}
 		editor.window.push_clip(editorplatform.Rect{ x: left + 20, y: top + 52, width: width - 40, height: 36 })!
-		editor.window.draw_text(&message, left + 20, top + 56, 14, muted)!
+		editor.window.draw_ui_text(&message, left + 20, top + 56, 14, editor.theme.muted)!
 		editor.window.pop_clip()!
-		editor.window.draw_text(&choices, left + 20, top + 106, 14, foreground)!
+		editor.window.draw_ui_text(&choices, left + 20, top + 106, 14, editor.theme.foreground)!
 		return
 	}
 	if editor.prompt == .confirm_overwrite {
 		message := editor.pending_save_path.clone()
 		choices := 'Y  Replace       N  Choose another path       Esc  Cancel'
 		editor.window.push_clip(editorplatform.Rect{ x: left + 20, y: top + 52, width: width - 40, height: 36 })!
-		editor.window.draw_text(&message, left + 20, top + 56, 14, muted)!
+		editor.window.draw_ui_text(&message, left + 20, top + 56, 14, editor.theme.muted)!
 		editor.window.pop_clip()!
-		editor.window.draw_text(&choices, left + 20, top + 106, 13, foreground)!
+		editor.window.draw_ui_text(&choices, left + 20, top + 106, 13, editor.theme.foreground)!
 		return
 	}
 	editor.draw_prompt_field(left, top, width)!
@@ -278,7 +279,7 @@ fn (mut editor Editor) draw_prompt() ! {
 	} else {
 		'Enter  Confirm     Esc  Cancel     ${modifier}+V  Paste'
 	}
-	editor.window.draw_text(&hint, left + 20, top + 108, 12, muted)!
+	editor.window.draw_ui_text(&hint, left + 20, top + 108, 12, editor.theme.muted)!
 	if search_prompt {
 		active := editor.active_tab
 		count := editor.tabs[active].search_highlights.count()
@@ -286,8 +287,8 @@ fn (mut editor Editor) draw_prompt() ! {
 		whole_word, case_hint := search_option_labels(editor.tabs[active].search_options, modifier)
 		word_hint := '${count} ${noun}   ·   ${whole_word}'
 		editor.window.push_clip(editorplatform.Rect{ x: left + 20, y: top + 132, width: width - 40, height: 44 })!
-		editor.window.draw_text(&word_hint, left + 20, top + 132, 12, muted)!
-		editor.window.draw_text(&case_hint, left + 20, top + 151, 12, muted)!
+		editor.window.draw_ui_text(&word_hint, left + 20, top + 132, 12, editor.theme.muted)!
+		editor.window.draw_ui_text(&case_hint, left + 20, top + 151, 12, editor.theme.muted)!
 		editor.window.pop_clip()!
 	}
 }
@@ -299,16 +300,16 @@ fn search_option_labels(options editorapp.SearchOptions, modifier string) (strin
 }
 
 fn (mut editor Editor) draw_prompt_field(left f64, top f64, width f64) ! {
-	editor.window.fill_rect(editorplatform.Rect{ x: left + 16, y: top + 51, width: width - 32, height: 39 }, background)!
+	editor.window.fill_rect(editorplatform.Rect{ x: left + 16, y: top + 51, width: width - 32, height: 39 }, editor.theme.background)!
 	editor.window.push_clip(editorplatform.Rect{ x: left + 20, y: top + 54, width: width - 40, height: 33 })!
 	text := editor.prompt_text.clone()
 	caret := editor.window.caret_x(&text, 16, editor.prompt_cursor)!
 	scroll := fmax(0, caret - width + 70)
 	if editor.prompt_selected {
 		metrics := editor.window.measure_text(&text, 16)!
-		editor.window.fill_rect(editorplatform.Rect{ x: left + 22 - scroll, y: top + 55, width: metrics.width, height: 27 }, selection)!
+		editor.window.fill_rect(editorplatform.Rect{ x: left + 22 - scroll, y: top + 55, width: metrics.width, height: 27 }, editor.theme.selection)!
 	}
-	editor.window.draw_text(&text, left + 22 - scroll, top + 57, 16, foreground)!
-	editor.window.fill_rect(editorplatform.Rect{ x: left + 22 + caret - scroll, y: top + 57, width: 2, height: 25 }, accent)!
+	editor.window.draw_text(&text, left + 22 - scroll, top + 57, 16, editor.theme.foreground)!
+	editor.window.fill_rect(editorplatform.Rect{ x: left + 22 + caret - scroll, y: top + 57, width: 2, height: 25 }, editor.theme.accent)!
 	editor.window.pop_clip()!
 }

@@ -1,0 +1,53 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module editorplatform
+
+pub fn (mut window Window) set_editor_fonts() ! {
+	$if macos {
+		mono := $embed_file('@VMODROOT/editorplatform/fonts/lilex/Lilex-Regular.ttf')
+		sans := $embed_file('@VMODROOT/editorplatform/fonts/ibm-plex-sans/IBMPlexSans-Regular.ttf')
+		mono_data := mono.data()
+		sans_data := sans.data()
+		if C.zp_set_editor_fonts(window.handle, mono_data, mono.len, sans_data, sans.len) == 0 {
+			return error(native_error(window.handle))
+		}
+	}
+}
+
+pub fn (window &Window) prefers_dark_appearance() bool {
+	$if macos {
+		return C.zp_dark_appearance(window.handle) != 0
+	} $else {
+		return true
+	}
+}
+
+pub fn (mut window Window) set_titlebar_background(color Color) {
+	$if macos {
+		C.zp_set_titlebar_background(window.handle, color.r, color.g, color.b)
+	}
+}
+
+pub fn (mut window Window) draw_ui_text(text &string, x f64, y f64, font_size f64, color Color) ! {
+	$if macos {
+		if C.zp_draw_ui_text(window.handle, text.str, text.len, x, y, font_size,
+			color.r, color.g, color.b, color.a) == 0 {
+			return error(native_error(window.handle))
+		}
+	} $else {
+		window.draw_text(text, x, y, font_size, color)!
+	}
+}
+
+pub fn (mut window Window) measure_ui_text(text &string, font_size f64) !Metrics {
+	$if macos {
+		mut width := f64(0)
+		mut height := f64(0)
+		mut ascent := f64(0)
+		if C.zp_measure_ui_text(window.handle, text.str, text.len, font_size, &width, &height, &ascent) == 0 {
+			return error(native_error(window.handle))
+		}
+		return Metrics{ width: width, height: height, ascent: ascent }
+	} $else {
+		return window.measure_text(text, font_size)
+	}
+}

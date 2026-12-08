@@ -90,7 +90,7 @@ fn (mut editor Editor) draw_tab_picker() ! {
 		y := layout.top + picker_rows_top + (index - layout.first) * picker_row_height
 		if index == editor.tab_picker.selected {
 			editor.window.fill_rect(editorplatform.Rect{ x: layout.left + 12, y: y,
-				width: layout.width - 24, height: picker_row_height }, selection)!
+				width: layout.width - 24, height: picker_row_height }, editor.theme.selection)!
 		}
 		id := editor.tab_picker.matches[index].id
 		label := &editor.tab_picker.candidates[id].text
@@ -98,14 +98,14 @@ fn (mut editor Editor) draw_tab_picker() ! {
 		defer { drop_owned(name) }
 		if kind == .tab_picker && editor.tabs[id].document.is_dirty() {
 			mark := '•'
-			editor.window.draw_text(&mark, left, y + 3, 13, accent)!
+			editor.window.draw_ui_text(&mark, left, y + 3, 13, editor.theme.accent)!
 		}
-		editor.window.draw_text(&name, left + 14, y + 3, 13, foreground)!
+		editor.window.draw_ui_text(&name, left + 14, y + 3, 13, editor.theme.foreground)!
 		if name.len < label.len {
 			directory := os.dir(*label)
 			defer { drop_owned(directory) }
-			metrics := editor.window.measure_text(&name, 13)!
-			editor.window.draw_text(&directory, left + 26 + metrics.width, y + 4, 12, muted)!
+			metrics := editor.window.measure_ui_text(&name, 13)!
+			editor.window.draw_ui_text(&directory, left + 26 + metrics.width, y + 4, 12, editor.theme.muted)!
 		}
 	}
 	editor.window.pop_clip()!
@@ -120,5 +120,5 @@ fn (mut editor Editor) draw_tab_picker() ! {
 			else { '↑ ↓  Select     Enter  Switch     Esc  Close' }
 		}
 	}
-	editor.window.draw_text(&hint, left, layout.top + layout.height - 23, 12, muted)!
+	editor.window.draw_ui_text(&hint, left, layout.top + layout.height - 23, 12, editor.theme.muted)!
 }

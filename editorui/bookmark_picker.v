@@ -97,18 +97,18 @@ fn (mut editor Editor) draw_bookmark_picker() ! {
 		y := layout.top + picker_rows_top + (index - layout.first) * bookmark_row_height
 		if index == selected {
 			editor.window.fill_rect(editorplatform.Rect{ x: layout.left + 12, y: y,
-				width: layout.width - 24, height: bookmark_row_height }, selection)!
+				width: layout.width - 24, height: bookmark_row_height }, editor.theme.selection)!
 		}
 		id := editor.bookmark_picker.picker.matches[index].id
 		text := &editor.bookmark_picker.picker.candidates[id].text
 		heading_len := editor.bookmark_picker.targets[id].heading_len
 		heading := (*text)[..heading_len]
 		defer { drop_owned(heading) }
-		editor.window.draw_text(&heading, left, y + 3, 13, foreground)!
+		editor.window.draw_ui_text(&heading, left, y + 3, 13, editor.theme.foreground)!
 		if text.len > heading_len + 1 {
 			detail := (*text)[heading_len + 1..]
 			defer { drop_owned(detail) }
-			editor.window.draw_text(&detail, left, y + 21, 12, muted)!
+			editor.window.draw_ui_text(&detail, left, y + 21, 12, editor.theme.muted)!
 		}
 	}
 	editor.window.pop_clip()!
@@ -119,5 +119,5 @@ fn (mut editor Editor) draw_bookmark_picker() ! {
 	} else {
 		'↑ ↓  Select     Enter  Jump     Esc  Close'
 	}
-	editor.window.draw_text(&hint, left, layout.top + layout.height - 23, 12, muted)!
+	editor.window.draw_ui_text(&hint, left, layout.top + layout.height - 23, 12, editor.theme.muted)!
 }

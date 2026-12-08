@@ -171,9 +171,9 @@ fn (mut editor Editor) draw_picker_header(layout PickerLayout, title &string) ! 
 	left := layout.left
 	top := layout.top
 	width := layout.width
-	editor.window.fill_rect(editorplatform.Rect{ x: left - 1, y: top - 1, width: width + 2, height: layout.height + 2 }, accent)!
-	editor.window.fill_rect(editorplatform.Rect{ x: left, y: top, width: width, height: layout.height }, panel)!
-	editor.window.draw_text(title, left + 20, top + 16, 17, foreground)!
+	editor.window.fill_rect(editorplatform.Rect{ x: left - 1, y: top - 1, width: width + 2, height: layout.height + 2 }, editor.theme.accent)!
+	editor.window.fill_rect(editorplatform.Rect{ x: left, y: top, width: width, height: layout.height }, editor.theme.panel)!
+	editor.window.draw_ui_text(title, left + 20, top + 16, 17, editor.theme.foreground)!
 	editor.draw_prompt_field(left, top, width)!
 	editor.window.push_clip(editorplatform.Rect{ x: left + 12, y: top + picker_rows_top, width: width - 24, height: layout.rows * layout.row_height })!
 }
@@ -189,10 +189,10 @@ fn (mut editor Editor) draw_file_picker() ! {
 	for index in layout.first .. end {
 		y := top + picker_rows_top + (index - layout.first) * picker_row_height
 		if index == editor.file_picker.selected {
-			editor.window.fill_rect(editorplatform.Rect{ x: left + 12, y: y, width: width - 24, height: picker_row_height }, selection)!
+			editor.window.fill_rect(editorplatform.Rect{ x: left + 12, y: y, width: width - 24, height: picker_row_height }, editor.theme.selection)!
 		}
 		path := editor.file_picker.files.relative_path(editor.file_picker.matches[index].id)
-		editor.window.draw_text(&path, left + 20, y + 3, 13, foreground)!
+		editor.window.draw_ui_text(&path, left + 20, y + 3, 13, editor.theme.foreground)!
 	}
 	editor.window.pop_clip()!
 	scanning := editor.file_picker.files.scanning() || editor.file_picker.matched < editor.file_picker.files.len()
@@ -203,5 +203,5 @@ fn (mut editor Editor) draw_file_picker() ! {
 	} else {
 		'↑ ↓  Select     Enter  Open     Esc  Close'
 	}
-	editor.window.draw_text(&hint, left + 20, top + layout.height - 23, 12, muted)!
+	editor.window.draw_ui_text(&hint, left + 20, top + layout.height - 23, 12, editor.theme.muted)!
 }

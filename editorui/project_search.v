@@ -174,11 +174,11 @@ fn (mut editor Editor) draw_project_search() ! {
 		result := &editor.project_search.matches[index]
 		y := layout.top + picker_rows_top + (index - layout.first) * layout.row_height
 		if index == editor.project_search.selected {
-			editor.window.fill_rect(editorplatform.Rect{ x: layout.left + 12, y: y, width: layout.width - 24, height: layout.row_height }, selection)!
+			editor.window.fill_rect(editorplatform.Rect{ x: layout.left + 12, y: y, width: layout.width - 24, height: layout.row_height }, editor.theme.selection)!
 		}
 		path := '${result.path}:${result.location.line}:${result.location.column}'
-		editor.window.draw_text(&path, layout.left + 20, y + 2, 12, muted)!
-		editor.window.draw_text(&result.excerpt, layout.left + 20, y + 19, 13, foreground)!
+		editor.window.draw_ui_text(&path, layout.left + 20, y + 2, 12, editor.theme.muted)!
+		editor.window.draw_ui_text(&result.excerpt, layout.left + 20, y + 19, 13, editor.theme.foreground)!
 	}
 	editor.window.pop_clip()!
 	count := editor.project_search.matches.len
@@ -196,8 +196,8 @@ fn (mut editor Editor) draw_project_search() ! {
 	footer_top := layout.top + layout.height - 58
 	whole_word, match_case := search_option_labels(editor.project_search_options, editorplatform.shortcut_modifier())
 	editor.window.push_clip(editorplatform.Rect{ x: layout.left + 20, y: footer_top, width: fmax(1, layout.width - 40), height: 56 })!
-	editor.window.draw_text(&hint, layout.left + 20, footer_top + 3, 12, muted)!
-	editor.window.draw_text(&whole_word, layout.left + 20, footer_top + 21, 12, muted)!
-	editor.window.draw_text(&match_case, layout.left + 20, footer_top + 39, 12, muted)!
+	editor.window.draw_ui_text(&hint, layout.left + 20, footer_top + 3, 12, editor.theme.muted)!
+	editor.window.draw_ui_text(&whole_word, layout.left + 20, footer_top + 21, 12, editor.theme.muted)!
+	editor.window.draw_ui_text(&match_case, layout.left + 20, footer_top + 39, 12, editor.theme.muted)!
 	editor.window.pop_clip()!
 }

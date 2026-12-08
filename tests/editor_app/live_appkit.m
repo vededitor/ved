@@ -112,3 +112,16 @@ int zp_test_request_close(void) {
         return 1;
     }
 }
+
+int zp_test_set_dark_appearance(int dark) {
+    @autoreleasepool {
+        NSWindow *window = NSApp.windows.firstObject;
+        if (!window) return 0;
+        if (dark < 0) {
+            window.appearance = nil;
+        } else {
+            window.appearance = [NSAppearance appearanceNamed:dark ? NSAppearanceNameDarkAqua : NSAppearanceNameAqua];
+        }
+        return 1;
+    }
+}

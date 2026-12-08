@@ -88,7 +88,7 @@ fn (mut editor Editor) draw_file_symbol_picker() ! {
 		y := layout.top + picker_rows_top + (index - layout.first) * picker_row_height
 		if index == selected {
 			editor.window.fill_rect(editorplatform.Rect{ x: layout.left + 12, y: y,
-				width: layout.width - 24, height: picker_row_height }, selection)!
+				width: layout.width - 24, height: picker_row_height }, editor.theme.selection)!
 		}
 		id := editor.file_symbol_picker.picker.matches[index].id
 		symbol := editor.file_symbol_picker.symbols[id]
@@ -96,12 +96,12 @@ fn (mut editor Editor) draw_file_symbol_picker() ! {
 		defer { drop_owned(kind) }
 		detail := '${kind} · ${symbol.row + 1}'
 		defer { drop_owned(detail) }
-		metrics := editor.window.measure_text(&detail, 12)!
+		metrics := editor.window.measure_ui_text(&detail, 12)!
 		right := layout.left + layout.width - 20 - metrics.width
-		editor.window.draw_text(&detail, right, y + 4, 12, muted)!
+		editor.window.draw_ui_text(&detail, right, y + 4, 12, editor.theme.muted)!
 		editor.window.push_clip(editorplatform.Rect{ x: left, y: y, width: fmax(1, right - left - 12), height: picker_row_height })!
 		name := &editor.file_symbol_picker.picker.candidates[id].text
-		editor.window.draw_text(name, left, y + 3, 13, foreground)!
+		editor.window.draw_ui_text(name, left, y + 3, 13, editor.theme.foreground)!
 		editor.window.pop_clip()!
 	}
 	editor.window.pop_clip()!
@@ -112,5 +112,5 @@ fn (mut editor Editor) draw_file_symbol_picker() ! {
 	} else {
 		'↑ ↓  Select     Enter  Jump     Esc  Close'
 	}
-	editor.window.draw_text(&hint, left, layout.top + layout.height - 23, 12, muted)!
+	editor.window.draw_ui_text(&hint, left, layout.top + layout.height - 23, 12, editor.theme.muted)!
 }

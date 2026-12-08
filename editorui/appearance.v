@@ -1,0 +1,117 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module editorui
+
+import editorapp
+import editorplatform
+
+struct EditorTheme implements Copy {
+	background         editorplatform.Color = editorplatform.Color{ r: 0.075, g: 0.085, b: 0.11 }
+	panel              editorplatform.Color = editorplatform.Color{ r: 0.115, g: 0.13, b: 0.165 }
+	status_background  editorplatform.Color = editorplatform.Color{ r: 0.115, g: 0.13, b: 0.165 }
+	title_background   editorplatform.Color
+	inactive_title     editorplatform.Color
+	border             editorplatform.Color = editorplatform.Color{ r: 0.075, g: 0.085, b: 0.11 }
+	foreground         editorplatform.Color = editorplatform.Color{ r: 0.88, g: 0.9, b: 0.94 }
+	buffer_foreground  editorplatform.Color = editorplatform.Color{ r: 0.88, g: 0.9, b: 0.94 }
+	muted              editorplatform.Color = editorplatform.Color{ r: 0.53, g: 0.59, b: 0.68 }
+	scrollbar          editorplatform.Color = editorplatform.Color{ r: 0.53, g: 0.59, b: 0.68 }
+	accent             editorplatform.Color = editorplatform.Color{ r: 0.34, g: 0.76, b: 0.9 }
+	selection          editorplatform.Color = editorplatform.Color{ r: 0.19, g: 0.34, b: 0.53 }
+	text_selection     editorplatform.Color = editorplatform.Color{ r: 0.19, g: 0.34, b: 0.53 }
+	matched            editorplatform.Color = editorplatform.Color{ r: 0.36, g: 0.29, b: 0.12 }
+	bracket_highlight  editorplatform.Color = editorplatform.Color{ r: 0.23, g: 0.39, b: 0.44 }
+	disk_warning_color editorplatform.Color = editorplatform.Color{ r: 0.93, g: 0.68, b: 0.35 }
+	line_number        editorplatform.Color = editorplatform.Color{ r: 0.53, g: 0.59, b: 0.68 }
+	active_line_number editorplatform.Color = editorplatform.Color{ r: 0.53, g: 0.59, b: 0.68 }
+	active_line        editorplatform.Color = editorplatform.Color{ a: 0 }
+	keyword            u32 = 0xc7a5fa
+	comment            u32 = 0x8297a9
+	string_literal     u32 = 0xa9cc93
+	number             u32 = 0xe6b37b
+	plain              u32 = 0xe0e6ef
+}
+
+fn rgba(value u32) editorplatform.Color {
+	return editorplatform.Color{
+		r: f64((value >> 24) & 255) / 255
+		g: f64((value >> 16) & 255) / 255
+		b: f64((value >> 8) & 255) / 255
+		a: f64(value & 255) / 255
+	}
+}
+
+// One Light and One Dark values from Zed v1.31.0, assets/themes/one/one.json.
+fn macos_editor_theme(dark bool) EditorTheme {
+	if dark {
+		return EditorTheme{
+			background: rgba(0x282c33ff)
+			panel: rgba(0x2f343eff)
+			status_background: rgba(0x3b414dff)
+			title_background: rgba(0x3b414dff)
+			inactive_title: rgba(0x2e343eff)
+			border: rgba(0x464b57ff)
+			foreground: rgba(0xdce0e5ff)
+			buffer_foreground: rgba(0xacb2beff)
+			muted: rgba(0xa9afbcff)
+			scrollbar: rgba(0xc8ccd44c)
+			accent: rgba(0x74ade8ff)
+			selection: rgba(0x454a56ff)
+			text_selection: rgba(0x74ade83d)
+			matched: rgba(0x74ade866)
+			bracket_highlight: rgba(0x74ade81a)
+			disk_warning_color: rgba(0xdec184ff)
+			line_number: rgba(0x4e5a5fff)
+			active_line_number: rgba(0xd0d4daff)
+			active_line: rgba(0x2f343ebf)
+			keyword: 0xb477cf
+			comment: 0x5d636f
+			string_literal: 0xa1c181
+			number: 0xbf956a
+			plain: 0xacb2be
+		}
+	}
+	return EditorTheme{
+		background: rgba(0xfafafaff)
+		panel: rgba(0xebebecff)
+		status_background: rgba(0xdcdcddff)
+		title_background: rgba(0xdcdcddff)
+		inactive_title: rgba(0xebebecff)
+		border: rgba(0xc9c9caff)
+		foreground: rgba(0x242529ff)
+		buffer_foreground: rgba(0x242529ff)
+		muted: rgba(0x58585aff)
+		scrollbar: rgba(0x383a414c)
+		accent: rgba(0x5c78e2ff)
+		selection: rgba(0xcacacaff)
+		text_selection: rgba(0x5c78e23d)
+		matched: rgba(0x5c79e266)
+		bracket_highlight: rgba(0x5c78e225)
+		disk_warning_color: rgba(0xa48819ff)
+		line_number: rgba(0xb4b4bbff)
+		active_line_number: rgba(0x44454bff)
+		active_line: rgba(0xebebecbf)
+		keyword: 0xa449ab
+		comment: 0xa2a3a7
+		string_literal: 0x649f57
+		number: 0xad6e25
+		plain: 0x242529
+	}
+}
+
+fn (theme &EditorTheme) syntax_color(kind editorapp.SyntaxKind) u32 {
+	return match kind {
+		.keyword { theme.keyword }
+		.comment { theme.comment }
+		.string_literal { theme.string_literal }
+		.number { theme.number }
+		.plain { theme.plain }
+	}
+}
+
+fn editor_row_height(size f64, metrics editorplatform.Metrics) f64 {
+	$if macos {
+		return size * 1.618
+	} $else {
+		return metrics.height + 4
+	}
+}

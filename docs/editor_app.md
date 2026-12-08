@@ -45,6 +45,23 @@ directory falls back to `build/tmp` inside the repository.
 The [combined demonstration build](native_demo_build.md) separates the V and C
 compilation stages by default.
 
+## macOS appearance
+
+The editor follows the window's light or dark appearance using the One Light
+and One Dark colors from Zed 1.31.0. The buffer uses Lilex at 15 points with
+1.618× line spacing. Interface labels use IBM Plex Sans. The Project sidebar
+opens on the right, with a default width of 240 points.
+[Zed 1.31.0 defaults](https://github.com/zed-industries/zed/blob/v1.31.0/assets/settings/default.json)
+[One theme colors](https://github.com/zed-industries/zed/blob/v1.31.0/assets/themes/one/one.json)
+[Font notices](../editorplatform/fonts/README.md)
+
+The macOS AppKit suite checks both appearances, text metrics, and window input.
+The editor integration suite covers nested project browsing, search, and
+multi-file editing. These suites, the AppKit AddressSanitizer and
+UndefinedBehaviorSanitizer run, and the Linux arm64 X11 suite passed with
+unmodified V 0.5.3 at revision
+`e80356a3a7e669ab0cb70a6a72cd44650de5c3b3` and `-ownership` enabled.
+
 ## Basic editing
 
 The shortcuts below use Ctrl and Alt on Linux and Command and Option on macOS.
