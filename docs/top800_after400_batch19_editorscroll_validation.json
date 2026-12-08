@@ -1,0 +1,137 @@
+{
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a00ad8d",
+    "launcher_version": "V 0.5.3 a00ad8d",
+    "revision": "a00ad8d85bae2603dac4efb7081d614bdf7ae6ac",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "a00ad8d",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "83a7089988869015bec1c8e26ece63fae6d87381cf8b64e93125ee5288b51d89",
+    "ownership_executable_sha256": "83a7089988869015bec1c8e26ece63fae6d87381cf8b64e93125ee5288b51d89"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "status": "passed",
+  "execution_model": "verified_completed_module_gate",
+  "module": {
+    "rank": 410,
+    "module": "editorscroll",
+    "source_path": "crates/editor/src/scroll.rs",
+    "source_blob": "7277aa1e19d69dc5f54e31f135295da03b78f091",
+    "production_functions": 63,
+    "production_comment_tokens": 35,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "editorscroll/scroll_test.v",
+        "behavior_groups": 14,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "editorscroll/ownership_fixtures/ownership_borrow.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch19/editorscroll/editorscroll_ownership_borrow.v:6:2: error: cannot borrow `manager` as mutable because it is also borrowed as immutable; previous borrow by `view`",
+        "passed": true
+      },
+      {
+        "fixture": "editorscroll/ownership_fixtures/ownership_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch19/editorscroll/editorscroll_ownership_move.v:7:10: error: use of moved value: `owner`; move occurs because `owner` has type `editorscroll.SharedAnchorEntity`, which does not implement `Copy`; value moved into function `editorscroll.ScrollManager.set_shared_scroll_anchor`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "editorscroll/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 14
+  },
+  "source_audit": {
+    "rank": 410,
+    "module": "editorscroll",
+    "source_path": "crates/editor/src/scroll.rs",
+    "source_blob": "7277aa1e19d69dc5f54e31f135295da03b78f091",
+    "production_functions": 63,
+    "production_comment_tokens": 35,
+    "passed": true
+  },
+  "fingerprints": {
+    "editorscroll/anchor.v": "a75b4b29bc21a3fe9fa6aaf7d1538b7e83ad73b22cc1c35289d3127921add7c2",
+    "editorscroll/context.v": "e4553ace03ba0d49639d35bc4fc99e61530f098eddb68fd6594cf9fc0bc099ce",
+    "editorscroll/editor.v": "42982bf05fb0ebb5bed6b4f7bcccbf23b769979bf4a49c48ab6f5d3bd16e00dc",
+    "editorscroll/manager.v": "8345bd6349804eb976a199afadf4f81bfa11e39e292c8d52195a1988d1bbd5cc",
+    "editorscroll/ownership_fixtures/ownership_borrow.v.txt": "d216fba5ede4f77a11046e5bd9f394ccb7ac7ea42faa0ddebe68d22ff976a625",
+    "editorscroll/ownership_fixtures/ownership_move.v.txt": "7c2819b6564f0312d03a5f07e5f8e635185e281f5aaa89af2517e1187e0d2104",
+    "editorscroll/ownership_fixtures/ownership_positive.v.txt": "75246775e0c2a4a46d2fcc79c4f4b67b32d4c1a07e2478f46db39e2b75c8ce2a",
+    "editorscroll/scroll_test.v": "b127c3f266f46ac25f657bff0e2381622480a599fa4c2f27bba83116cba9c70d",
+    "editorscroll/source_comments.v": "69755f999f77ed541013819c1b4a429278b3ecb75144776c92b43759145f8e8d",
+    "editorscroll/types.v": "81c75187b216154bfc178287b4d0ddef3503edbba4e556db0417a9d21b29afd2"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch19.py": "2144eb2fc7d70961e9affcb2ebd511de8c588d1068fc427cab7e8ae0f18c6951",
+    "scripts/audit_top800_after400_batch19.py": "dad89871fa41f452f14d61b5828a3bd6bf99c678a45b56f985852c1eeaed56ed",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/editorscroll_translation.json": "1d590d4a0de02ac9d76bc1a77922fc83e1f784decac18ff9a64ce6076bb38f4b"
+  }
+}

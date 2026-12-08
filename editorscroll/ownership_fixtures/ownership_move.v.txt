@@ -1,0 +1,8 @@
+import editorscroll
+fn main() {
+ context:=editorscroll.EditorContext{}
+ mut manager:=editorscroll.new_scroll_manager(&context)
+ owner:=editorscroll.new_shared_anchor(editorscroll.SharedScrollAnchor{})
+ manager.set_shared_scroll_anchor(owner)
+ println(owner.read()) // expected: use of moved value
+}

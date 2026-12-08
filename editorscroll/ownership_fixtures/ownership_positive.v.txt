@@ -1,0 +1,15 @@
+import editorscroll
+fn main() {
+ mut context:=editorscroll.EditorContext{}
+ mut manager:=editorscroll.new_scroll_manager(&context)
+ owner:=editorscroll.new_shared_anchor(editorscroll.SharedScrollAnchor{})
+ manager.set_shared_scroll_anchor(owner.clone())
+ assert owner.strong_count()==2
+ manager.set_hovered_scroll_thumb_axis(.horizontal,mut context)
+ state:=manager.active_scrollbar_state() or {panic('missing')}
+ manager.set_dragged_scroll_thumb_axis(.vertical,mut context)
+ assert state.axis==.horizontal
+ assert state.thumb_state==.hovered
+ assert manager.dragging_scrollbar_axis() or {editorscroll.Axis.horizontal} == .vertical
+ assert owner.read().scroll_anchor.offset.x==0
+}

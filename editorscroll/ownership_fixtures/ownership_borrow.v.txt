@@ -1,0 +1,8 @@
+import editorscroll
+fn main() {
+ context:=editorscroll.EditorContext{}
+ mut manager:=editorscroll.new_scroll_manager(&context)
+ view:=&manager
+ manager.set_forbid_vertical_scroll(true) // expected: cannot borrow `manager` as mutable
+ println(view.forbid_vertical_scroll())
+}
