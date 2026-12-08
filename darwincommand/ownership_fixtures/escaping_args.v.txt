@@ -1,0 +1,7 @@
+import darwincommand
+fn escape() &[]string {
+ program:='echo'
+ command:=darwincommand.new_command(&program)
+ return command.get_args() // expected: cannot return a reference to local storage
+}
+fn main() {println(escape().len)}

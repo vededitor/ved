@@ -1,0 +1,130 @@
+{
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a00ad8d",
+    "launcher_version": "V 0.5.3 a00ad8d",
+    "revision": "a00ad8d85bae2603dac4efb7081d614bdf7ae6ac",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "a00ad8d",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "83a7089988869015bec1c8e26ece63fae6d87381cf8b64e93125ee5288b51d89",
+    "ownership_executable_sha256": "83a7089988869015bec1c8e26ece63fae6d87381cf8b64e93125ee5288b51d89"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "status": "passed",
+  "execution_model": "verified_completed_module_gate",
+  "module": {
+    "rank": 412,
+    "module": "projectsearchquery",
+    "source_path": "crates/project/src/search.rs",
+    "source_blob": "af6ea929c12fc7ee0975e6bdd6b74dc2a0aac290",
+    "production_functions": 43,
+    "production_comment_tokens": 52,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "projectsearchquery/query_test.v",
+        "behavior_groups": 12,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "projectsearchquery/ownership_fixtures/ownership_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch19/projectsearchquery/projectsearchquery_ownership_move.v:6:10: error: use of moved value: `query`; move occurs because `query` has type `projectsearchquery.SearchQuery`, which does not implement `Copy`; value moved into function `projectsearchquery.SearchQuery.with_replacement`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "projectsearchquery/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 12
+  },
+  "source_audit": {
+    "rank": 412,
+    "module": "projectsearchquery",
+    "source_path": "crates/project/src/search.rs",
+    "source_blob": "af6ea929c12fc7ee0975e6bdd6b74dc2a0aac290",
+    "production_functions": 43,
+    "production_comment_tokens": 52,
+    "passed": true
+  },
+  "fingerprints": {
+    "projectsearchquery/native_regex.v": "cf6190015d697fb9749118d4fdb3b11cffb062473f84c4d5765a7124a8ded8a1",
+    "projectsearchquery/ownership_fixtures/ownership_move.v.txt": "9b8c5e4f53b7dae7d601abb9044dd48d3877a8a3a77d02569cc316f1eaf9d5c5",
+    "projectsearchquery/ownership_fixtures/ownership_positive.v.txt": "e14df49e0c8c0689b2433400e0337342235e718eeded0604e08dc0b6f13b7191",
+    "projectsearchquery/query.v": "d78238850269cde9737ec1ff9804c9f3ea43dfa5147c5f6d60fbd5cadc1a1759",
+    "projectsearchquery/query_test.v": "7dd207530592606f3a476edf45551a7fa5e5caf936432c6662a88d4825096907",
+    "projectsearchquery/replacement.v": "c7316b517bdf459935b65f5c4d21cbe1730bfea70f1cad9b680438a46900445a",
+    "projectsearchquery/source_comments.v": "f05abe2cb2faeb1d1af48c4e9351011fea0c6a6382c8c85f7801f2ac33d986f5",
+    "projectsearchquery/stream.v": "e593fb4c4b3376037ba4a1f5ee2ec4fb17a397385378ef48b814c19d2c949ed4",
+    "projectsearchquery/types.v": "d8666077b7d10cbe9125153bf59050d180cda2559f54211756cbc635bb0b8fd7"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch19.py": "2144eb2fc7d70961e9affcb2ebd511de8c588d1068fc427cab7e8ae0f18c6951",
+    "scripts/audit_top800_after400_batch19.py": "dad89871fa41f452f14d61b5828a3bd6bf99c678a45b56f985852c1eeaed56ed",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/projectsearchquery_translation.json": "acaa872dbe3b8bf577afc90606f49ae01dbe81ddbd01e09f187aed8666448503"
+  }
+}

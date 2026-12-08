@@ -1,0 +1,9 @@
+import projectsearchquery
+fn main() {
+ query := projectsearchquery.text('needle'.to_owned(), projectsearchquery.QueryOptions{}) or { panic(err) }
+ view := query.as_str()
+ content := 'needle and needle'.to_owned()
+ assert query.search_str(&content).len == 2
+ assert *view == 'needle'
+ assert content == 'needle and needle'
+}

@@ -1,0 +1,9 @@
+module main
+import componentpreview as p
+fn main() {
+ mut host:=p.Host{}
+ page:=p.new_page(p.ComponentMetadata{id:'Owned'.to_owned(),name:'Owned'.to_owned()},0)
+ node:=page.render(mut host)
+ assert node.kind=='vertical'
+ println('componentpreview ownership positive passed')
+}

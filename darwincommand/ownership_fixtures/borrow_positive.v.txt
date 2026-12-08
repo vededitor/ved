@@ -1,0 +1,10 @@
+import darwincommand
+fn main() {
+ program:='echo'.repeat(1)
+ mut command:=darwincommand.new_command(&program)
+ argument:='hello'.repeat(1)
+ command.arg(&argument)
+ assert *command.get_program()=='echo'
+ args:=command.get_args()
+ assert args.len==1 && (*args)[0]=='hello'
+}

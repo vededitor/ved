@@ -1,0 +1,8 @@
+import darwincommand
+fn consume(command darwincommand.Command) {assert command.get_program().len>0}
+fn main() {
+ program:='echo'
+ command:=darwincommand.new_command(&program)
+ consume(command)
+ consume(command) // expected: use of moved value
+}

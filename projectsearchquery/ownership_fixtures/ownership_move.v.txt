@@ -1,0 +1,7 @@
+import projectsearchquery
+fn main() {
+ query := projectsearchquery.text('needle'.to_owned(), projectsearchquery.QueryOptions{}) or { panic(err) }
+ replacement := query.with_replacement('new'.to_owned())
+ println(replacement.is_empty())
+ println(query.is_empty()) // expected: use of moved value
+}

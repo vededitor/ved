@@ -1,0 +1,9 @@
+module main
+import settingsnumberfield as n
+fn main() {
+ mut window:=n.Window{}
+ field:=n.new('owned'.to_owned(),n.unsigned_number(.u64,9),mut window)
+ rendered:=field.aria_label('Count'.to_owned()).render(mut window)
+ assert rendered.node.role=='spin_button'
+ println('settingsnumberfield ownership positive passed')
+}

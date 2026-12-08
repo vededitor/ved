@@ -1,0 +1,134 @@
+{
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a00ad8d",
+    "launcher_version": "V 0.5.3 a00ad8d",
+    "revision": "a00ad8d85bae2603dac4efb7081d614bdf7ae6ac",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "a00ad8d",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "83a7089988869015bec1c8e26ece63fae6d87381cf8b64e93125ee5288b51d89",
+    "ownership_executable_sha256": "83a7089988869015bec1c8e26ece63fae6d87381cf8b64e93125ee5288b51d89"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "status": "passed",
+  "execution_model": "verified_completed_module_gate",
+  "module": {
+    "rank": 401,
+    "module": "darwincommand",
+    "source_path": "crates/util/src/command/darwin.rs",
+    "source_blob": "7b47795efa9626a6068fc8a8ef3ccb4757cf9661",
+    "production_functions": 33,
+    "production_comment_tokens": 26,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "darwincommand/behavior_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "darwincommand/ownership_fixtures/escaping_args.v.txt",
+        "line": 5,
+        "diagnostic": "build/top800_after400_batch19/darwincommand/darwincommand_escaping_args.v:5:9: error: cannot return a reference to local storage `command`",
+        "passed": true
+      },
+      {
+        "fixture": "darwincommand/ownership_fixtures/moved_command.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch19/darwincommand/darwincommand_moved_command.v:7:10: error: use of moved value: `command`; move occurs because `command` has type `darwincommand.Command`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "darwincommand/ownership_fixtures/borrow_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "source_audit": {
+    "rank": 401,
+    "module": "darwincommand",
+    "source_path": "crates/util/src/command/darwin.rs",
+    "source_blob": "7b47795efa9626a6068fc8a8ef3ccb4757cf9661",
+    "production_functions": 33,
+    "production_comment_tokens": 26,
+    "passed": true
+  },
+  "fingerprints": {
+    "darwincommand/behavior_test.v": "e3831aa78982f95825aa19f841c9cff424df269521cec4a201db5f584a687460",
+    "darwincommand/command.v": "9f006ef28bf09c7fa6e6c3fbcdeb1aaff6e8d654624b99695ad3013f9a1acd9e",
+    "darwincommand/ownership_fixtures/borrow_positive.v.txt": "07e8a7e681cf9a0d26277d69efde8ae2e5546265e575b98e529baa316722c361",
+    "darwincommand/ownership_fixtures/escaping_args.v.txt": "f032be3c804cb39af716aad99d147057b5f8f2ff7a94d3eebc785c3f52487046",
+    "darwincommand/ownership_fixtures/moved_command.v.txt": "42067a12ee129d21605d031e6f689fec438011dc88c2b03698dcdee2df1d7734",
+    "darwincommand/source_comments.v": "c77933f02a167aff850bc83854f5005c93943d9742dee2961f10b5b6a5bc8b0f",
+    "darwincommand/spawn.v": "eeca7380b1b5225ee93e428cc998403e3b4bf48583603e50be1286f0ef6b0fe0"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch19.py": "2144eb2fc7d70961e9affcb2ebd511de8c588d1068fc427cab7e8ae0f18c6951",
+    "scripts/audit_top800_after400_batch19.py": "dad89871fa41f452f14d61b5828a3bd6bf99c678a45b56f985852c1eeaed56ed",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/darwincommand_translation.json": "5893137d53b1c7ae265fd2074fe171006305b5b228be0073fb127a62b057d148"
+  }
+}

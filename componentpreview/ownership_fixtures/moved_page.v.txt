@@ -1,0 +1,9 @@
+module main
+import componentpreview as p
+fn main() {
+ mut host:=p.Host{}
+ page:=p.new_page(p.ComponentMetadata{id:'Owned'.to_owned()},0)
+ node:=page.render(mut host)
+ _=page.reset_key // expected: use of moved value
+ _=node.kind
+}
