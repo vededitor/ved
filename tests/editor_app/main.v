@@ -181,6 +181,7 @@ fn main() {
 	check_indentation_backspace() or { panic(err) }
 	check_line_indentation_commands() or { panic(err) }
 	check_line_navigation(&root) or { panic(err) }
+	check_status_line_navigation() or { panic(err) }
 	check_open_selected_file(&root) or { panic(err) }
 	check_local_file_urls(&root) or { panic(err) }
 	check_open_file_at_caret(&root) or { panic(err) }

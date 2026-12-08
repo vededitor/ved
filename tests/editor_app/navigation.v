@@ -300,6 +300,44 @@ fn check_line_navigation(root &string) ! {
 	println('editor integration: positioned open, Unicode columns, canceled jump, clamping, and tab reuse passed')
 }
 
+fn check_status_line_navigation() ! {
+	width := 480
+	height := 320
+	mut editor := editorui.new_editor(editorapp.new_document('first\r\né中🙂 field\r\nthird\r\nlast')!, platform.headless(width, height)!, width, height)!
+	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 3 })
+	send(mut editor, platform.key_left, platform.mod_shift, '')
+	cursor := editor.document().cursor
+	anchor := editor.document().anchor
+	revision := editor.document().revision()
+	editor.status = 'Location saved to navigation history.'
+	editor.frame()!
+	y := height - 13
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: width - 74, y: y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: width - 74, y: y })!
+	assert editor.prompt == .go_to_line
+	assert editor.document().cursor == cursor && editor.document().anchor == anchor
+	send(mut editor, 0, 0, '3-2')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .go_to_line && editor.status.contains('ascending first-last')
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, 0, 0, '2-3')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none
+	assert editor.document().selected_text() == 'é中🙂 field\nthird\n'
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 1, column: 0 }
+	assert editor.document().revision() == revision && editor.document().line_ending_label() == 'CRLF'
+	send(mut editor, `[`, platform.mod_control | platform.mod_alt, '')
+	assert editor.document().cursor == cursor && !editor.document().has_selection()
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: width - 10, y: y })!
+	assert editor.prompt == .line_ending
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '3-4294967295')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().selected_text() == 'third\nlast'
+	println('editor integration: clicking the caret position opens Go to Line and selects whole line ranges')
+}
+
 fn check_navigation_history(root &string) ! {
 	north := os.join_path(*root, 'history-north.txt')
 	south := os.join_path(*root, 'history-south.txt')

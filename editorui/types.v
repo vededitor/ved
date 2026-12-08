@@ -324,11 +324,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 				editor.click_line_ending_menu(event.x, event.y)
 				return
 			}
-			if event.button == 1 && editor.prompt == .none
-				&& contains_point(editor.line_ending_control(), event.x, event.y) {
-				editor.open_line_ending_menu()
-				return
-			}
+			if event.button == 1 && editor.prompt == .none && editor.press_status_bar(event.x, event.y)! { return }
 			if editor.prompt == .file_picker && event.button == 1 {
 				editor.click_file_picker(event.x, event.y)
 				return

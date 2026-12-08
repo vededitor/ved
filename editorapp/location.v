@@ -34,6 +34,11 @@ pub fn (d &Document) file_location_label(path &string) string {
 }
 
 pub fn parse_line_location(text &string) ?FileLocation {
+	if text.contains('-') {
+		trimmed := text.trim_space()
+		defer { drop_owned(trimmed) }
+		return parse_line_range(&trimmed, 0)
+	}
 	parsed := gotoline.line_and_char_from_text(text) or { return none }
 	if parsed.line == 0 { return none }
 	if column := parsed.character {
@@ -180,15 +185,21 @@ fn located_file(path &string) ?OpenTarget {
 
 fn located_line_range(path &string) ?OpenTarget {
 	colon := path.last_index_u8(`:`)
-	dash := path.last_index_u8(`-`)
-	if colon <= 0 || dash <= colon + 1 || dash + 1 >= path.len { return none }
-	first := range_line_number(path, colon + 1, dash) or { return none }
-	last := range_line_number(path, dash + 1, path.len) or { return none }
-	if last < first { return none }
+	if colon <= 0 { return none }
+	location := parse_line_range(path, colon + 1) or { return none }
 	base := (*path)[..colon]
-	target := existing_file_at_location(&base, FileLocation{ line: first, end_line: last })
+	target := existing_file_at_location(&base, location)
 	drop_owned(base)
 	return target
+}
+
+fn parse_line_range(text &string, start int) ?FileLocation {
+	dash := text.last_index_u8(`-`)
+	if dash <= start || dash + 1 >= text.len { return none }
+	first := range_line_number(text, start, dash) or { return none }
+	last := range_line_number(text, dash + 1, text.len) or { return none }
+	if last < first { return none }
+	return FileLocation{ line: first, end_line: last }
 }
 
 fn range_line_number(path &string, start int, end int) ?u32 {

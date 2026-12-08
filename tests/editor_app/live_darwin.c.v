@@ -97,6 +97,22 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	assert C.zp_test_send_primary_click(36, 54, 0, 0) != 0
 	pump_appkit(mut editor, .mouse_up)
 	assert editor.document().position(editor.document().cursor).row > 20
+	status_x := f64(editor.window.width - 74)
+	status_y := f64(editor.window.height - 13)
+	assert C.zp_test_send_primary_click(status_x, status_y, 1, 0) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert C.zp_test_send_primary_click(status_x, status_y, 0, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
+	assert editor.prompt == .go_to_line
+	assert C.zp_test_post_key(c'2', 19, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'-', 27, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'3', 20, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none && editor.document().selected_text() == 'scroll row\nscroll row\n'
 	assert C.zp_test_post_key(c'w', 13, 1) != 0
 	pump_appkit(mut editor, .key_down)
 }

@@ -1292,6 +1292,14 @@ xdotool mousemove --window "$window_id" 304 470 mousedown 1 mousemove --window "
 xdotool mousemove --window "$window_id" 748 66 click 1
 xdotool key --clearmodifiers shift+Left ctrl+c
 wait_for_clipboard '9'
+xdotool key --clearmodifiers ctrl+o
+xdotool type --clearmodifiers --delay 15 "$drag_scroll_file"
+xdotool key --clearmodifiers Return
+wait_for_tab drag-scroll.txt
+xdotool mousemove --window "$window_id" 686 487 click 1
+xdotool type --clearmodifiers --delay 15 '2-3'
+xdotool key --clearmodifiers Return ctrl+c
+wait_for_clipboard $'row 02\nrow 03'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

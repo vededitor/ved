@@ -384,7 +384,7 @@ fn (mut editor Editor) submit_prompt(all bool) {
 		}
 		.go_to_line {
 			location := editorapp.parse_line_location(&text) or {
-				editor.report('Enter a positive line number or a line:column pair.')
+				editor.report('Enter a positive line number, line:column, or ascending first-last range.')
 				return
 			}
 			origin := editor.navigation_location()

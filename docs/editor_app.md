@@ -58,7 +58,7 @@ Ctrl+Tab and Ctrl+Shift+Tab use the physical Ctrl key on both platforms.
 | Search and run editor commands | Ctrl+Shift+P |
 | Find a file by name or path | Ctrl+P |
 | Revisit a file from this session | **Recently Opened Files** in the Command Palette |
-| Go to line or column | Ctrl+L |
+| Go to line, column, or range | Ctrl+L or click Ln / Col in the status bar |
 | Jump to a declaration in the current V or Rust file | Ctrl+Shift+O or **Go to Symbol in File** in the Command Palette |
 | Look up the name at the caret in the current V or Rust file | **Go to Symbol Under Caret** in the Command Palette |
 | Step through declarations in the current V or Rust file | **Go to Next Symbol** / **Go to Previous Symbol** in the Command Palette |
@@ -363,10 +363,12 @@ The editor highlights matching `()`, `[]`, and `{}` alongside the caret.
 In V, Rust, and JSON files, the lexer skips brackets inside recognized strings
 and comments.
 
-Use Ctrl+L to jump within the active document. Enter a line or a
-`line:column` pair. Lines and Unicode scalar columns start at 1. The editor
-clamps an oversized line number to the last line and an oversized column to
-the end of that line.
+Click **Ln / Col** in the status bar or press Ctrl+L to open **Go to Line**
+with the current caret position filled in. Enter a line number, a
+`line:column` pair, or a range like `12-15` to select whole lines, including
+both endpoints. Lines and Unicode scalar columns start at 1. The editor
+clamps oversized line numbers to the last line and oversized columns to the
+end of the line. Use **Go Back** to return to the earlier caret position.
 
 **Go to Symbol in File** searches the current V or Rust buffer, including
 unsaved edits. The picker lists named functions, methods, types, and Rust
@@ -963,6 +965,12 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+Status bar navigation and inclusive line ranges passed live macOS AppKit and
+Linux arm64 X11 input checks. Integration tests covered CRLF, Unicode, invalid
+ranges, and navigation history. Ownership checks and ASan/UBSan passed with
+unmodified upstream **V 0.5.3 c14e93e** at source revision
+`c14e93ee0cdade3ba3dde2d89482a8ae28f99278`.
 
 The horizontal scrollbar passed native AppKit and live Linux arm64 X11 thumb
 drags. Integration tests covered page clicks, selection preservation, soft

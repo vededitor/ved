@@ -37,7 +37,7 @@ fn start() ! {
 				'Ctrl+Alt+G finds the next occurrence of the selection. Add Shift to go back.\n' +
 				'In search prompts, Ctrl+Shift+W toggles Whole Word and Ctrl+Shift+C toggles Match Case.\n' +
 				'Ctrl+Shift+F find in the project.\n' +
-				'Ctrl+L go to line. Open a file at a position with path:line[:column].\n' +
+				'Ctrl+L goes to a line, line:column, or first-last range. Open a file at a position with path:line[:column].\n' +
 				'Open a file and select lines with path:first-last.\n' +
 				'Local file:// URLs can also open existing files and folders.\n' +
 				'Add #L7 to jump to a line or #L7-L9 to select a range.\n' +

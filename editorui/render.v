@@ -111,25 +111,7 @@ pub fn (mut editor Editor) frame() ! {
 	editor.draw_scrollbar(vertical_scrollbar.bar, .vertical)!
 	horizontal_limit := editor.horizontal_scrollbar_limit(&lines)!
 	editor.draw_scrollbar(editor.horizontal_scrollbar_layout(horizontal_limit), .horizontal)!
-	control := editor.line_ending_control()
-	editor.window.fill_rect(editorplatform.Rect{ x: 0, y: control.y, width: editor.width, height: control.height }, panel)!
-	disk_status := editor.tabs[active].document.disk_status()
-	status := if editor.status.len > 0 {
-		editor.status.clone()
-	} else if disk_status != .current {
-		disk_status_message(disk_status)
-	} else {
-		'UTF-8    Ln ' + (cursor.row + 1).str() +
-			', Col ' + (cursor.column + 1).str() + (if editor.tabs[active].document.read_only {
-			'    Read-only'
-		} else {
-			''
-		})
-	}
-	editor.window.push_clip(editorplatform.Rect{ x: 0, y: control.y, width: fmax(1, control.x), height: control.height })!
-	editor.window.draw_text(&status, 16, control.y + 6, 12, muted)!
-	editor.window.pop_clip()!
-	editor.draw_line_ending_control(control)!
+	editor.draw_status_bar(cursor)!
 	if editor.prompt != .none { editor.draw_prompt()! }
 	editor.window.present()!
 	editor.needs_redraw = false
@@ -286,7 +268,7 @@ fn (mut editor Editor) draw_prompt() ! {
 	hint := if editor.prompt == .replace_value {
 		'Enter  Replace next     ${modifier}+Enter  Replace all     Esc  Close'
 	} else if editor.prompt == .go_to_line {
-		'Line or line:column     Enter  Go     Esc  Cancel'
+		'Line, line:column, or first-last   Enter  Go   Esc  Cancel'
 	} else if editor.prompt in [.new_project_file, .new_project_folder] {
 		'Project-relative path     Enter  Create     Esc  Cancel'
 	} else if editor.prompt == .rename_project_entry {

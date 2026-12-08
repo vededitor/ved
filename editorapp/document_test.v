@@ -516,7 +516,8 @@ fn test_bookmark_labels_follow_anchors_and_can_be_cleared_without_editing() {
 }
 
 fn test_go_to_line_requires_positive_numeric_coordinates() {
-	for input in ['', '0', '1:0', '1:', '2:3:4', '4294967296', '-2'] {
+	for input in ['', '0', '1:0', '1:', '2:3:4', '4294967296', '-2', '2-', '0-2', '3-2',
+		'2-4294967296', '2-3:1', '2 - 3'] {
 		assert parse_line_location(&input) == none
 	}
 	line := '2'
@@ -525,6 +526,16 @@ fn test_go_to_line_requires_positive_numeric_coordinates() {
 	assert (parse_line_location(&with_column) or { panic('Expected a line and column') }) == FileLocation{
 		line: 2
 		column: 3
+	}
+	line_range := ' 2-4294967295 '
+	assert (parse_line_location(&line_range) or { panic('Expected a line range') }) == FileLocation{
+		line: 2
+		end_line: 4294967295
+	}
+	single_line := '3-3'
+	assert (parse_line_location(&single_line) or { panic('Expected a single-line range') }) == FileLocation{
+		line: 3
+		end_line: 3
 	}
 }
 
