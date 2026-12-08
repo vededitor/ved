@@ -229,12 +229,20 @@ pub fn (mut host FieldHost) remove(key &string) {
 pub fn (mut host FieldHost) flush_deferred() {
 	for host.deferred.len > 0 {
 		item := host.deferred.pop_left()
-		strong := item.owner.upgrade() or { continue }
-		for i in 0 .. host.states.len {
-			if host.states[i].owner.get().id == strong.get().id {
-				host.states[i].text = item.text.clone()
-				break
-			}
+		apply_deferred(item, mut host)
+	}
+}
+
+fn apply_deferred(item DeferredText, mut host FieldHost) {
+	strong := item.owner.upgrade() or { return }
+	apply_live_deferred(strong, &item.text, mut host)
+}
+
+fn apply_live_deferred(owner arc.Arc[EditorToken], text &string, mut host FieldHost) {
+	for i in 0 .. host.states.len {
+		if host.states[i].owner.get().id == owner.get().id {
+			host.states[i].text = text.clone()
+			break
 		}
 	}
 }
@@ -243,9 +251,12 @@ pub fn (mut host FieldHost) focus_out(key &string, mut sink ConfirmSink) {
 	i := host.index(key) or { return }
 	host.states[i].focused = false
 	if host.states[i].focusout_handler != none {
-		handler := host.states[i].focusout_handler.clone()
-		sink.confirm(handler.get().id, host.states[i].text.clone())
+		invoke_confirm(host.states[i].focusout_handler.clone(), host.states[i].text.clone(), mut sink)
 	}
+}
+
+fn invoke_confirm(handler arc.Arc[ConfirmHandler], value ?string, mut sink ConfirmSink) {
+	sink.confirm(handler.get().id, value)
 }
 
 pub struct A11yState {
@@ -280,7 +291,7 @@ pub enum ActionKind {
 	set_value
 }
 
-pub struct FieldAction {
+pub struct FieldAction implements IClone {
 	editor           arc.Weak[EditorToken]
 	handler          ?arc.Arc[ConfirmHandler]
 	kind             ActionKind
@@ -289,6 +300,10 @@ pub struct FieldAction {
 
 pub fn (action &FieldAction) dispatch(mut host FieldHost, value ?string, mut sink ConfirmSink) bool {
 	strong := action.editor.upgrade() or { return false }
+	return dispatch_to_editor(strong, action, mut host, value, mut sink)
+}
+
+fn dispatch_to_editor(strong arc.Arc[EditorToken], action &FieldAction, mut host FieldHost, value ?string, mut sink ConfirmSink) bool {
 	mut index := -1
 	for i in 0 .. host.states.len {
 		if host.states[i].owner.get().id == strong.get().id {
@@ -306,9 +321,12 @@ pub fn (action &FieldAction) dispatch(mut host FieldHost, value ?string, mut sin
 		host.states[index].text = text.clone()
 	}
 	if action.handler != none {
-		handler := action.handler.clone()
 		text := host.states[index].text.clone()
-		sink.confirm(handler.get().id, if text.len > 0 { ?string(text.clone()) } else { none })
+		invoke_confirm(action.handler.clone(), if text.len > 0 {
+			?string(text.clone())
+		} else {
+			none
+		}, mut sink)
 		if action.kind == .confirm && action.clear_on_confirm { host.states[index].text = '' }
 	}
 	return true
@@ -362,40 +380,38 @@ pub fn (field SettingsInputField) on_confirm(handler ConfirmHandler) SettingsInp
 }
 
 pub fn (field SettingsInputField) render(mut host FieldHost) RenderedField {
-	mut owned := field
-	key := owned.id.clone()
+	key := field.id.clone()
 	mut index := host.index(&key) or { -1 }
 	if index < 0 {
 		host.next_id++
 		mut focusout := ?arc.Arc[ConfirmHandler](none)
-		if owned.confirm != none {
-			handler := owned.confirm.clone()
-			if owned.confirm_on_blur || (!owned.show_confirm && !owned.show_clear && !owned.clear_after_confirm) {
-				focusout = handler.clone()
+		if field.confirm != none {
+			if field.confirm_on_blur || (!field.show_confirm && !field.show_clear && !field.clear_after_confirm) {
+				focusout = field.confirm.clone()
 			}
 		}
 		host.states << EditorState{
 			key:              key.clone()
 			owner:            arc.new(EditorToken{ id: host.next_id })
-			text:             if owned.initial_text != none {
-				owned.initial_text.clone()
+			text:             if field.initial_text != none {
+				field.initial_text.clone()
 			} else {
 				''
 			}
-			synced_text:      if owned.initial_text != none {
-				?string(owned.initial_text.clone())
+			synced_text:      if field.initial_text != none {
+				?string(field.initial_text.clone())
 			} else {
 				none
 			}
-			placeholder:      if owned.placeholder != none {
-				?string(owned.placeholder.clone())
+			placeholder:      if field.placeholder != none {
+				?string(field.placeholder.clone())
 			} else {
 				none
 			}
 			focusout_handler: focusout
-			buffer_font:      owned.use_buffer_font
-			color:            if owned.color_value != none {
-				?string(owned.color_value.clone())
+			buffer_font:      field.use_buffer_font
+			color:            if field.color_value != none {
+				?string(field.color_value.clone())
 			} else {
 				none
 			}
@@ -406,7 +422,7 @@ pub fn (field SettingsInputField) render(mut host FieldHost) RenderedField {
 	text := host.states[index].text.clone()
 	// The cached editor keeps stale text when the setting changes underneath it, so
 	// reconcile it here, skipping focused editors with unsaved edits to avoid clobbering.
-	if owned.initial_text != host.states[index].synced_text {
+	if field.initial_text != host.states[index].synced_text {
 		synced := if host.states[index].synced_text != none {
 			host.states[index].synced_text.clone()
 		} else {
@@ -414,51 +430,51 @@ pub fn (field SettingsInputField) render(mut host FieldHost) RenderedField {
 		}
 		unsaved := text != synced
 		if !focused || !unsaved {
-			host.states[index].synced_text = if owned.initial_text != none {
-				?string(owned.initial_text.clone())
+			host.states[index].synced_text = if field.initial_text != none {
+				?string(field.initial_text.clone())
 			} else {
 				none
 			}
 			host.deferred << DeferredText{
 				owner: host.states[index].owner.downgrade()
-				text:  if owned.initial_text != none {
-					owned.initial_text.clone()
+				text:  if field.initial_text != none {
+					field.initial_text.clone()
 				} else {
 					''
 				}
 			}
 		}
 	}
-	editor := host.states[index].owner.clone()
-	label := if owned.aria_label_value != none {
-		?string(owned.aria_label_value.clone())
-	} else if owned.placeholder != none {
-		?string(owned.placeholder.clone())
+	label := if field.aria_label_value != none {
+		?string(field.aria_label_value.clone())
+	} else if field.placeholder != none {
+		?string(field.placeholder.clone())
 	} else {
 		none
 	}
 
 	empty := text.trim_space().len == 0
 	a11y := text_field_a11y_state(&key, mut host)
-	return RenderedField{
+	editor := &host.states[index].owner
+	view := RenderedField{
 		editor:           editor.clone()
 		id:               key
 		label:            label
-		description:      if owned.aria_description_value != none {
-			?string(owned.aria_description_value.clone())
+		description:      if field.aria_description_value != none {
+			?string(field.aria_description_value.clone())
 		} else {
 			none
 		}
-		placeholder:      if owned.placeholder != none {
-			?string(owned.placeholder.clone())
+		placeholder:      if field.placeholder != none {
+			?string(field.placeholder.clone())
 		} else {
 			none
 		}
 		a11y:             a11y
 		focused:          focused
-		confirm_visible:  owned.show_confirm && !empty && focused
-		clear_visible:    owned.show_clear && !empty && focused
-		tab_index:        owned.tab_index_value
+		confirm_visible:  field.show_confirm && !empty && focused
+		clear_visible:    field.show_clear && !empty && focused
+		tab_index:        field.tab_index_value
 		use_buffer_font:  host.states[index].buffer_font
 		font_size_rems:   if host.states[index].buffer_font { ?f32(0.75) } else { none }
 		color:            if host.states[index].color != none {
@@ -466,28 +482,34 @@ pub fn (field SettingsInputField) render(mut host FieldHost) RenderedField {
 		} else {
 			none
 		}
-		action_slot:      owned.action_slot_value
+		action_slot:      if field.action_slot_value != none {
+			?string(field.action_slot_value.clone())
+		} else {
+			none
+		}
 		confirm_action:   FieldAction{
 			editor:           editor.downgrade()
-			handler:          if owned.confirm != none {
-				?arc.Arc[ConfirmHandler](owned.confirm.clone())
+			handler:          if field.confirm != none {
+				?arc.Arc[ConfirmHandler](field.confirm.clone())
 			} else {
 				none
 			}
 			kind:             .confirm
-			clear_on_confirm: owned.clear_after_confirm
+			clear_on_confirm: field.clear_after_confirm
 		}
 		clear_action:     FieldAction{ editor: editor.downgrade(), kind: .clear }
 		set_value_action: FieldAction{
 			editor:  editor.downgrade()
-			handler: if owned.confirm != none {
-				?arc.Arc[ConfirmHandler](owned.confirm.clone())
+			handler: if field.confirm != none {
+				?arc.Arc[ConfirmHandler](field.confirm.clone())
 			} else {
 				none
 			}
 			kind:    .set_value
 		}
 	}
+	drop_owned(field)
+	return view
 }
 
 pub fn (field SettingsInputField) with_initial_text(value string) SettingsInputField {

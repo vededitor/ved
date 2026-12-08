@@ -50,8 +50,10 @@ fn test_empty_runs_and_non_boundary_offsets() {
 fn test_keyed_reconciliation_preserves_focused_edits() {
 	mut host := FieldHost{}
 	key := 'setting'
-	first := new_field(key.clone()).with_initial_text('old').render(mut host)
+	first := new_field(key.clone()).with_initial_text('old').action_slot('delete'.repeat(2)).render(mut host)
 	assert first.editor.get().id == 1
+	assert first.editor.strong_count() == 2
+	assert first.action_slot or { '' } == 'deletedelete'
 	host.set_focused(&key, true)
 	host.set_text(&key, 'unsaved')
 	second := new_field(key.clone()).with_initial_text('remote').render(mut host)
@@ -61,7 +63,9 @@ fn test_keyed_reconciliation_preserves_focused_edits() {
 	host.set_focused(&key, false)
 	_ := new_field(key.clone()).with_initial_text('remote').render(mut host)
 	assert host.text(&key) or { '' } == 'unsaved'
+	owners_before_flush := first.editor.strong_count()
 	host.flush_deferred()
+	assert first.editor.strong_count() == owners_before_flush
 	assert host.text(&key) or { '' } == 'remote'
 	_ := new_field(key.clone()).with_initial_text('remote').render(mut host)
 	host.flush_deferred()
@@ -99,7 +103,11 @@ fn test_confirm_clear_and_accessibility_events() {
 	host.set_text(&key, 'value')
 	view := new_field(key.clone()).on_confirm(ConfirmHandler{ id: 9 }).display_clear_button().display_confirm_button().clear_on_confirm().render(mut host)
 	assert view.confirm_visible && view.clear_visible
+	assert first.editor.strong_count() == 3
+	assert confirm_handler_count(&view.confirm_action) == 2
 	assert view.confirm_action.dispatch(mut host, none, mut sink)
+	assert first.editor.strong_count() == 3
+	assert confirm_handler_count(&view.confirm_action) == 2
 	assert sink.records.len == 1
 	assert sink.records[0].value or { '' } == 'value'
 	assert host.text(&key) or { 'x' } == ''
@@ -110,24 +118,31 @@ fn test_confirm_clear_and_accessibility_events() {
 	assert sink.records.len == 2
 	assert first.set_value_action.dispatch(mut host, '', mut sink)
 	assert sink.records[2].value == none
+	assert !first.set_value_action.dispatch(mut host, none, mut sink)
+	assert first.editor.strong_count() == 3
+	assert confirm_handler_count(&first.confirm_action) == 2
 }
 
 fn test_focus_out_keeps_empty_some_and_handler_alive() {
 	mut host := FieldHost{}
 	mut sink := Recorder{}
 	key := 'plain'
-	_ := new_field(key.clone()).on_confirm(ConfirmHandler{ id: 42 }).render(mut host)
+	view := new_field(key.clone()).on_confirm(ConfirmHandler{ id: 42 }).render(mut host)
+	assert confirm_handler_count(&view.confirm_action) == 3
 	host.focus_out(&key, mut sink)
 	host.focus_out(&key, mut sink)
 	assert sink.records.len == 2
 	assert sink.records[0].value != none
 	assert sink.records[0].value or { 'fallback' } == ''
 	assert sink.records[1].id == 42
+	assert confirm_handler_count(&view.confirm_action) == 3
 }
 
 fn detached_action(mut host FieldHost) FieldAction {
 	view := new_field('gone').on_confirm(ConfirmHandler{ id: 9 }).render(mut host)
-	return view.confirm_action
+	mut sink := Recorder{}
+	assert view.confirm_action.dispatch(mut host, none, mut sink)
+	return view.confirm_action.clone()
 }
 
 fn test_weak_actions_do_not_revive_removed_editors() {
@@ -136,6 +151,12 @@ fn test_weak_actions_do_not_revive_removed_editors() {
 	action := detached_action(mut host)
 	key := 'gone'
 	host.remove(&key)
+	assert action.editor.upgrade() == none
 	assert !action.dispatch(mut host, none, mut sink)
 	assert sink.records.len == 0
+}
+
+fn confirm_handler_count(action &FieldAction) u64 {
+	if action.handler != none { return action.handler.strong_count() }
+	return 0
 }
