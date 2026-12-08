@@ -218,6 +218,7 @@ fn (mut editor Editor) close_tab(index int) {
 }
 
 fn (mut editor Editor) close_other_tabs(keep int) {
+	editor.promote_preview_tab(keep)
 	if editor.tabs.len <= 1 {
 		editor.report('No other tabs to close.')
 		return

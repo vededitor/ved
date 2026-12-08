@@ -217,8 +217,11 @@ static uint64_t key_code(NSEvent *event) {
     if (bytes.length) {
         // ASCII letters also identify the editor's single-key prompt choices.
         uint64_t key = bytes.length == 1 ? *(const uint8_t *)bytes.bytes : 0;
+        BOOL direct = !composed && key != 0 && key == self.inputCharacter;
+        // Space is a sidebar shortcut when pressed without modifiers.
+        unsigned int space_modifiers = direct && key == ' ' ? self.inputKey.modifiers : 0;
         [self.host queue:(zp_event){.kind = ZP_KEY, .key = key,
-            .direct_text = !composed && key != 0 && key == self.inputCharacter} text:bytes];
+            .modifiers = space_modifiers, .direct_text = direct} text:bytes];
     }
 }
 

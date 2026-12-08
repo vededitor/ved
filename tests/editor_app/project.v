@@ -331,6 +331,41 @@ fn check_project_preview_tabs(root &string) ! {
 	assert editor.document().text() == 'b.txt' && editor.document().cursor == 1
 	println('editor integration: macOS previews reuse a tab, restore history and view state, and keep explicit opens and edits')
 	check_reopened_project_preview(root)!
+	check_project_keyboard_previews(root)!
+}
+
+fn check_project_keyboard_previews(root &string) ! {
+	project := os.join_path(*root, 'keyboard preview project')
+	nested := os.join_path(project, 'source', '工具')
+	os.mkdir_all(nested)!
+	first := os.join_path(nested, 'Plan2.md')
+	second := os.join_path(nested, 'Plan10.md')
+	os.write_file(first, 'second plan')!
+	os.write_file(second, 'tenth plan')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 390)!, 760, 390)!
+	editor.open_path(project.clone())!
+	send(mut editor, ` `, 0, ' ')
+	send(mut editor, platform.key_down, 0, '')
+	send(mut editor, ` `, platform.mod_shift, ' ')
+	assert editor.document().path.len == 0 && editor.document().text() == ''
+	send(mut editor, ` `, 0, ' ')
+	assert editor.document().path == os.real_path(first)
+	send(mut editor, platform.key_down, 0, '')
+	send(mut editor, ` `, 0, ' ')
+	assert editor.document().path == os.real_path(second)
+	send(mut editor, `2`, platform.mod_super, '')
+	assert editor.document().path == os.real_path(second)
+
+	open_command_palette(mut editor, 'Close Other Tabs')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().text() == 'tenth plan'
+	send(mut editor, `e`, platform.mod_super | platform.mod_shift, '')
+	send(mut editor, platform.key_up, 0, '')
+	send(mut editor, ` `, 0, ' ')
+	assert editor.document().path == os.real_path(first)
+	send(mut editor, `1`, platform.mod_super, '')
+	assert editor.document().path == os.real_path(second)
+	println('editor integration: Space previews files in a nested Unicode project and Close Other Tabs keeps the surviving preview')
 }
 
 fn check_reopened_project_preview(root &string) ! {

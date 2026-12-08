@@ -112,7 +112,7 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		return
 	}
 	if editor.project.focused && (!control || alt) {
-		editor.project_key(key)
+		editor.project_key(key, modifiers)
 		return
 	}
 	if control && alt && key == `g` {

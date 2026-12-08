@@ -412,7 +412,7 @@ fn (mut editor Editor) toggle_project_folder(index int) {
 	editor.reveal_project_selection()
 }
 
-fn (mut editor Editor) project_key(key u64) {
+fn (mut editor Editor) project_key(key u64, modifiers u32) {
 	match key {
 		editorplatform.key_escape {
 			editor.cancel_project_expansion()
@@ -421,6 +421,11 @@ fn (mut editor Editor) project_key(key u64) {
 		editorplatform.key_f2 { editor.begin_project_move(false) }
 		editorplatform.key_f5 { editor.refresh_project() }
 		editorplatform.key_enter { editor.activate_project_entry(false, false) }
+		` ` {
+			$if macos {
+				if modifiers == 0 { editor.activate_project_entry(false, true) }
+			}
+		}
 		editorplatform.key_up { editor.move_project_selection(-1) }
 		editorplatform.key_down { editor.move_project_selection(1) }
 		editorplatform.key_page_up { editor.move_project_selection(-editor.project_rows()) }

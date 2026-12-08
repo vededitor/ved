@@ -670,9 +670,11 @@ Open a local folder from the command line or with **Open File or Folder**.
 Click a folder to expand or collapse it. Click a file to open it or switch to
 its existing tab. With the sidebar focused, use the arrow keys to navigate,
 Enter to open, and Escape to return to the editor.
-On macOS, clicking a file opens it in an italic preview tab and keeps focus
-in the sidebar. Clicking another unopened file reuses that tab. Double-click
-the file or its tab to keep it open, or edit the file to keep it automatically.
+On macOS, click a file or select it and press Space to open it in an italic
+preview tab while keeping focus in the sidebar. Opening another preview
+reuses that tab. Space on a folder expands or collapses it. Double-click the
+file or its tab, edit the file, or use **Close Other Tabs** on the preview to
+keep it open.
 Back and Forward reuse the preview tab when they reopen a previewed file.
 A preview of a recently closed file restores its saved tab state. Reopening
 that file from the closed-tab history keeps the existing preview open.

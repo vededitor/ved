@@ -447,7 +447,23 @@ fn check_live_project_preview_tabs(directory &string) ! {
 	assert C.zp_test_post_key(c']', 30, 5) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().text() == 'b.txt'
-	println('editor integration: native AppKit clicks and navigation history reuse the project preview tab')
+	assert C.zp_test_post_key(c'e', 14, 3) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'\uf701', 125, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c' ', 49, 2) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == 'b.txt'
+	assert C.zp_test_post_key(c' ', 49, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == 'c.txt'
+	assert C.zp_test_post_key(c'2', 19, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == 'c.txt'
+	assert C.zp_test_post_key(c' ', 49, 2) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == ' c.txt'
+	println('editor integration: AppKit clicks, Space, and navigation history reuse the project preview tab')
 }
 
 fn check_live_save_panel(directory &string) ! {
