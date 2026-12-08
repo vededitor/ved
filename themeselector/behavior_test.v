@@ -47,6 +47,7 @@ fn test_dynamic_preview_retains_original_opposing_theme() {
 	assert runtime.settings.theme.light == 'Light'
 	assert runtime.settings.theme.mode == .system
 	delegate.dismissed(mut runtime)
+	assert owner.strong_count() == 1
 	assert runtime.settings.theme.dark == 'Dark A'
 	assert runtime.dismiss_events == [u64(1)]
 }
@@ -82,6 +83,7 @@ fn test_confirm_persists_and_prevents_revert() {
 	mut delegate := new_delegate(owner.downgrade(), filesystem.clone(), none, original_theme(&runtime), &runtime)
 	delegate.set_selected_index(1, mut runtime)
 	delegate.confirm(mut runtime)
+	assert owner.strong_count() == 1
 	assert runtime.pending_saves.len == 1
 	assert filesystem.strong_count() == 3
 	runtime.run_pending_saves()

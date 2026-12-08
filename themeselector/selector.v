@@ -344,12 +344,16 @@ pub fn (mut delegate ThemeSelectorDelegate) confirm(mut runtime Runtime) {
 	runtime.telemetry_values << theme.name.clone()
 	runtime.telemetry_events << TelemetryEvent{ value: theme.name.clone() }
 	runtime.pending_saves << SaveTask{ filesystem: delegate.filesystem.clone(), request: SaveRequest{ theme_name: theme.name.clone(), appearance: theme.appearance, system_appearance: runtime.system_appearance } }
-	if selector := delegate.selector.upgrade() { runtime.dismiss_events << selector.get().id }
+	if selector := delegate.selector.upgrade() { emit_dismiss_event(selector, mut runtime) }
 }
 
 pub fn (mut delegate ThemeSelectorDelegate) dismissed(mut runtime Runtime) {
 	delegate.revert_theme(mut runtime)
-	if selector := delegate.selector.upgrade() { runtime.dismiss_events << selector.get().id }
+	if selector := delegate.selector.upgrade() { emit_dismiss_event(selector, mut runtime) }
+}
+
+fn emit_dismiss_event(selector arc.Arc[SelectorToken], mut runtime Runtime) {
+	runtime.dismiss_events << selector.get().id
 }
 
 pub fn (delegate &ThemeSelectorDelegate) selected_index() int {

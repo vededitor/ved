@@ -20,6 +20,8 @@ calls its supplied writer; `run_pending_saves` provides deterministic execution.
 The default writer reports unavailability.
 A live weak selector is required to emit dismissal. Preview updates only the
 in-memory settings and retains the original opposite-appearance theme.
+The upgraded selector transfers into an owning event helper so it is released
+after notification; reference-count assertions cover both confirm and dismiss.
 
 Action dispatch creates an owning `ModalRequest` with the cloned workspace
 filesystem and action filter. The native workspace consumes that request after
@@ -27,3 +29,9 @@ ensuring an active workspace and uses `build_theme_selector` for the theme modal
 the icon-theme request is explicitly delegated to that separate module. The
 selector retains uniform-list configuration. Footer records preserve the exact
 layout and button metadata, with URL and extension actions crossing `FooterHost`.
+
+`FileSystem.write` and `FileSystem.release` are native or host-managed callback
+hooks keyed by the filesystem ID. The filesystem's `Drop` releases the native
+resource. A host supplying captured V callbacks must keep their explicit closure
+lifetime alive through all calls, including the final release, and dispose it
+afterward; the filesystem does not own arbitrary captured-function allocations.
