@@ -10,19 +10,23 @@ struct NavigationLocation implements Owned {
 	tab_id            u64
 	caret             tb.Anchor
 	anchor            tb.Anchor
+	viewport_top      tb.Anchor
+	scroll_x_em       ?f64
 	caret_at_wrap_end bool
 mut:
 	// A closed location has a path and coordinates that can be read without
 	// the old buffer. On reopen they become anchors in the new buffer.
-	path            string
-	caret_position  editorapp.Position
-	anchor_position editorapp.Position
+	path              string
+	caret_position    editorapp.Position
+	anchor_position   editorapp.Position
+	viewport_position editorapp.Position
 }
 
 struct NavigationTarget implements Copy {
-	tab    int
-	cursor int
-	anchor int
+	tab          int
+	cursor       int
+	anchor       int
+	viewport_top int
 }
 
 fn (mut editor Editor) next_tab_id() u64 {
@@ -31,12 +35,17 @@ fn (mut editor Editor) next_tab_id() u64 {
 }
 
 fn (mut editor Editor) navigation_location() NavigationLocation {
+	// A command can follow a caret move before the next frame has scrolled to it.
+	if editor.follow_cursor { editor.ensure_visible() or {} }
+	top := editor.first_display_line() or { DisplayLine{} }
 	wrap_end := editor.tabs[editor.active_tab].caret_at_wrap_end && editor.caret_is_at_wrap_boundary()
 	tab := &editor.tabs[editor.active_tab]
 	return NavigationLocation{
 		tab_id: tab.navigation_id
 		caret: tab.document.caret_anchor()
 		anchor: tab.document.navigation_anchor(tab.document.anchor)
+		viewport_top: tab.document.navigation_anchor(tab.document.line_start(top.row) + top.start)
+		scroll_x_em: if tab.soft_wrap { none } else { ?f64(tab.scroll_x / editor.font_size) }
 		caret_at_wrap_end: wrap_end
 	}
 }
@@ -62,6 +71,7 @@ fn push_navigation(mut history []NavigationLocation, location NavigationLocation
 	last := history.len - 1
 	if last >= 0 && history[last].path.len == 0 && history[last].tab_id == location.tab_id
 		&& history[last].caret == location.caret && history[last].anchor == location.anchor
+		&& history[last].viewport_top == location.viewport_top && history[last].scroll_x_em == location.scroll_x_em
 		&& history[last].caret_at_wrap_end == location.caret_at_wrap_end { return }
 	if history.len == navigation_history_limit { history.delete(0) }
 	history << location
@@ -86,6 +96,8 @@ fn detach_navigation_locations(mut locations []NavigationLocation, tab &Tab) {
 		anchor := tab.document.offset_for_anchor(&locations[index].anchor)
 		locations[index].caret_position = tab.document.position(cursor)
 		locations[index].anchor_position = tab.document.position(anchor)
+		top := tab.document.offset_for_anchor(&locations[index].viewport_top)
+		locations[index].viewport_position = tab.document.position(top)
 		locations[index].path = tab.document.path.clone()
 	}
 }
@@ -96,10 +108,13 @@ fn attach_navigation_locations(mut locations []NavigationLocation, tab &Tab, pat
 		if locations[index].path != *path { continue }
 		caret := locations[index].caret_position
 		anchor := locations[index].anchor_position
+		top := locations[index].viewport_position
 		locations[index] = NavigationLocation{
 			tab_id: tab.navigation_id
 			caret: tab.document.navigation_anchor(tab.document.offset_at(caret.row, caret.column))
 			anchor: tab.document.navigation_anchor(tab.document.offset_at(anchor.row, anchor.column))
+			viewport_top: tab.document.navigation_anchor(tab.document.offset_at(top.row, top.column))
+			scroll_x_em: locations[index].scroll_x_em
 			caret_at_wrap_end: locations[index].caret_at_wrap_end
 		}
 	}
@@ -129,6 +144,7 @@ fn (mut editor Editor) resolve_navigation(location &NavigationLocation) ?Navigat
 			tab: index
 			cursor: document.offset_for_anchor(&location.caret)
 			anchor: document.offset_for_anchor(&location.anchor)
+			viewport_top: document.offset_for_anchor(&location.viewport_top)
 		}
 	}
 	index := if existing := editor.tab_for_path(&location.path) {
@@ -147,11 +163,43 @@ fn (mut editor Editor) resolve_navigation(location &NavigationLocation) ?Navigat
 		tab: index
 		cursor: tab.document.offset_at(location.caret_position.row, location.caret_position.column)
 		anchor: tab.document.offset_at(location.anchor_position.row, location.anchor_position.column)
+		viewport_top: tab.document.offset_at(location.viewport_position.row, location.viewport_position.column)
 	}
 }
 
 fn (mut editor Editor) matches_navigation_wrap_side(saved_wrap_end bool) bool {
 	return saved_wrap_end == editor.tabs[editor.active_tab].caret_at_wrap_end || !editor.caret_is_at_wrap_boundary()
+}
+
+fn (mut editor Editor) navigation_display_top(offset int) !DisplayLine {
+	document := editor.document()
+	row := document.position(offset).row
+	return editor.display_line(row, offset - document.line_start(row))
+}
+
+fn (editor &Editor) navigation_scroll_x(scroll_x_em ?f64) f64 {
+	tab := &editor.tabs[editor.active_tab]
+	if tab.soft_wrap { return 0.0 }
+	saved := scroll_x_em or { return tab.scroll_x }
+	return saved * editor.font_size
+}
+
+fn (mut editor Editor) matches_navigation_viewport(offset int, scroll_x_em ?f64) bool {
+	delta := editor.navigation_scroll_x(scroll_x_em) - editor.tabs[editor.active_tab].scroll_x
+	if delta < -0.5 || delta > 0.5 { return false }
+	top := editor.navigation_display_top(offset) or { return true }
+	current := editor.first_display_line() or { return true }
+	return top == current
+}
+
+fn (mut editor Editor) restore_navigation_viewport(offset int, scroll_x_em ?f64) {
+	top := editor.navigation_display_top(offset) or { return }
+	if scroll_x_em == none && !editor.tabs[editor.active_tab].soft_wrap {
+		editor.ensure_visible() or {}
+	}
+	editor.set_display_top(top)
+	editor.tabs[editor.active_tab].scroll_x = editor.navigation_scroll_x(scroll_x_em)
+	editor.follow_cursor = false
 }
 
 fn (mut editor Editor) navigate_history(backward bool) {
@@ -170,7 +218,8 @@ fn (mut editor Editor) navigate_history(backward bool) {
 		if editor.tabs[target.tab].navigation_id == origin.tab_id
 			&& target.cursor == editor.tabs[target.tab].document.cursor
 			&& target.anchor == editor.tabs[target.tab].document.anchor
-			&& editor.matches_navigation_wrap_side(location.caret_at_wrap_end) {
+			&& editor.matches_navigation_wrap_side(location.caret_at_wrap_end)
+			&& editor.matches_navigation_viewport(target.viewport_top, location.scroll_x_em) {
 			at_current_location = true
 			continue
 		}
@@ -181,9 +230,10 @@ fn (mut editor Editor) navigate_history(backward bool) {
 		}
 		editor.activate_tab(target.tab)
 		editor.reveal_selection(target.anchor, target.cursor, none, location.caret_at_wrap_end)
+		editor.restore_navigation_viewport(target.viewport_top, location.scroll_x_em)
 		return
 	}
-	// A saved location remains usable after a history command at the same selection.
+	// Keep a saved location available when the selection and view already match.
 	if at_current_location {
 		if backward {
 			push_navigation(mut editor.navigation_back, origin)

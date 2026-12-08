@@ -832,6 +832,73 @@ fn check_navigation_history(root &string) ! {
 	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 3, column: 0 }
 	assert editor.document().is_dirty()
 	println('editor integration: navigation history follows edited text and tab moves, branches on new jumps, and revisits a closed file')
+	check_navigation_restores_viewport()!
+	check_navigation_viewport_follows_edits()!
+}
+
+fn navigation_view_checksum(mut editor editorui.Editor, width int, height int) !u64 {
+	editor.frame()!
+	editor.window.fill_rect(platform.Rect{ x: 0, y: height - 32, width: width, height: 32 }, platform.Color{})!
+	return editor.window.pixel_checksum()
+}
+
+fn check_navigation_restores_viewport() ! {
+	width := 480
+	height := 320
+	mut lines := []string{cap: 60}
+	long_text := '0123456789abcdef'.repeat(20)
+	for row in 1 .. 61 { lines << 'row ${row} ${long_text}' }
+	mut editor := editorui.new_editor(editorapp.new_document(lines.join('\n'))!, platform.headless(width, height)!, width, height)!
+	editor.go_to_location(editorapp.FileLocation{ line: 25, column: 1 })
+	editor.frame()!
+	cursor := editor.document().cursor
+	scroll := platform.Event{ kind: .scroll, x: 200, y: 160, wheel_x: 2, wheel_y: 2 }
+	editor.handle_event(&scroll)!
+	before := navigation_view_checksum(mut editor, width, height)!
+	open_command_palette(mut editor, 'Save Location')
+	send(mut editor, platform.key_enter, 0, '')
+	editor.handle_event(&scroll)!
+	after := navigation_view_checksum(mut editor, width, height)!
+	assert before != after && editor.document().cursor == cursor
+
+	navigation := platform.mod_control | platform.mod_alt
+	send(mut editor, `[`, navigation, '')
+	assert editor.document().cursor == cursor && navigation_view_checksum(mut editor, width, height)! == before
+	send(mut editor, `]`, navigation, '')
+	assert editor.document().cursor == cursor && navigation_view_checksum(mut editor, width, height)! == after
+	println('editor integration: navigation restores horizontal and vertical scrolling with an unchanged caret')
+}
+
+fn check_navigation_viewport_follows_edits() ! {
+	width := 480
+	height := 320
+	prefix := 'before\n'
+	added := 'inserted line\n'
+	wrapped := 'part '.repeat(100)
+	text := prefix + wrapped + '\nafter\n'
+	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(width, height)!, width, height)!
+	starts := editor.window.wrap_starts(&wrapped, editorui.default_editor_font_size, width - 74)!
+	assert starts.len > 5
+	navigation := platform.mod_control | platform.mod_alt
+	send(mut editor, `z`, navigation, '')
+	editor.go_to_location(editorapp.FileLocation{ line: 2, column: u32(starts[3]) + 1 })
+	open_command_palette(mut editor, 'Scroll Caret to Top')
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, platform.key_down, 0, '')
+	assert editor.document().cursor == prefix.len + starts[4]
+	editor.frame()!
+
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '1')
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, 0, 0, added.clone())
+	send(mut editor, `[`, navigation, '')
+	assert editor.document().cursor == added.len + prefix.len + starts[4]
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, x: 65, y: 54, button: 1 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, x: 65, y: 54, button: 1 })!
+	assert editor.document().cursor == added.len + prefix.len + starts[3]
+	println('editor integration: navigation restores the same top wrapped row after edits above it')
 }
 
 fn check_navigation_reopens_files(root &string) ! {
@@ -849,6 +916,8 @@ fn check_navigation_reopens_files(root &string) ! {
 	send(mut editor, `l`, control, '')
 	send(mut editor, 0, 0, '3:11')
 	send(mut editor, platform.key_enter, platform.mod_shift, '')
+	open_command_palette(mut editor, 'Scroll Caret to Top')
+	send(mut editor, platform.key_enter, 0, '')
 	editor.open_path(landing.clone())!
 	send(mut editor, platform.key_tab, switch_back, '')
 	assert editor.document().path == os.real_path(notes)
@@ -860,6 +929,10 @@ fn check_navigation_reopens_files(root &string) ! {
 	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 2, column: 1 }
 	assert editor.document().position(editor.document().anchor) == editorapp.Position{ row: 1, column: 3 }
 	assert editor.document().selected_text() == 'é line\nz'
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, x: 65, y: 54, button: 1 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, x: 65, y: 54, button: 1 })!
+	assert editor.document().cursor == editor.document().line_start(2)
 	send(mut editor, platform.key_home, control, '')
 	send(mut editor, 0, 0, 'added\n')
 	send(mut editor, `[`, history, '')
@@ -882,7 +955,7 @@ fn check_navigation_reopens_files(root &string) ! {
 	os.rm(notes)!
 	send(mut editor, `[`, history, '')
 	assert editor.document().path == os.real_path(start) && !os.exists(notes)
-	println('editor integration: closed navigation reads current files, clamps and reanchors positions, and skips missing files')
+	println('editor integration: closed navigation restores the viewport, clamps and reanchors positions, and skips missing files')
 }
 
 fn check_saved_navigation_location() ! {
