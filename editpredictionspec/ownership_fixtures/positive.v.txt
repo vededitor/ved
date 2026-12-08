@@ -1,0 +1,11 @@
+module main
+import editpredictionspec
+import sync.arc
+fn main() {
+ spec := editpredictionspec.new_spec()
+ other := spec.cursor_path.clone()
+ assert arc.ptr_eq(&other, &spec.cursor_path)
+ assert other.strong_count() == 2
+ view := spec.front_matter()
+ assert view.repository_url.len == 0
+}

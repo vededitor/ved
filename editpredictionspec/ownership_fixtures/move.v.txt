@@ -1,0 +1,8 @@
+module main
+import editpredictionspec
+fn consume(value editpredictionspec.ExampleSpec) { assert value.name.len == 0 }
+fn main() {
+ value := editpredictionspec.new_spec()
+ consume(value)
+ println(value.name) // expected: use of moved value
+}

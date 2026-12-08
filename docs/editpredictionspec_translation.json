@@ -1,0 +1,224 @@
+{
+  "status": "completed",
+  "module": "editpredictionspec",
+  "rank": 451,
+  "source_path": "crates/edit_prediction/src/example_spec.rs",
+  "source_blob": "bd377570b4cb4b0cf40b0b5bfabae3bd5543674c",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      509
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "write_path_list",
+      "rust_owner": "free",
+      "source_line": 76,
+      "file": "editpredictionspec/spec.v",
+      "symbols": [
+        "write_path_list"
+      ]
+    },
+    {
+      "rust": "parse_path_list",
+      "rust_owner": "free",
+      "source_line": 95,
+      "file": "editpredictionspec/spec.v",
+      "symbols": [
+        "parse_path_list"
+      ]
+    },
+    {
+      "rust": "is_false",
+      "rust_owner": "free",
+      "source_line": 122,
+      "file": "editpredictionspec/spec.v",
+      "symbols": [
+        "is_false"
+      ]
+    },
+    {
+      "rust": "filename",
+      "rust_owner": "impl ExampleSpec",
+      "source_line": 127,
+      "file": "editpredictionspec/spec.v",
+      "symbols": [
+        "ExampleSpec.filename"
+      ]
+    },
+    {
+      "rust": "to_markdown",
+      "rust_owner": "impl ExampleSpec",
+      "source_line": 139,
+      "file": "editpredictionspec/spec.v",
+      "symbols": [
+        "ExampleSpec.to_markdown"
+      ]
+    },
+    {
+      "rust": "from_markdown",
+      "rust_owner": "impl ExampleSpec",
+      "source_line": 252,
+      "file": "editpredictionspec/spec.v",
+      "symbols": [
+        "from_markdown"
+      ]
+    },
+    {
+      "rust": "cursor_excerpt",
+      "rust_owner": "impl ExampleSpec",
+      "source_line": 412,
+      "file": "editpredictionspec/spec.v",
+      "symbols": [
+        "ExampleSpec.cursor_excerpt"
+      ]
+    },
+    {
+      "rust": "set_cursor_excerpt",
+      "rust_owner": "impl ExampleSpec",
+      "source_line": 470,
+      "file": "editpredictionspec/spec.v",
+      "symbols": [
+        "ExampleSpec.set_cursor_excerpt"
+      ]
+    },
+    {
+      "rust": "expected_patches_with_cursor_positions",
+      "rust_owner": "impl ExampleSpec",
+      "source_line": 484,
+      "file": "editpredictionspec/spec.v",
+      "symbols": [
+        "ExampleSpec.expected_patches_with_cursor_positions"
+      ]
+    },
+    {
+      "rust": "set_expected_patches_with_cursor_positions",
+      "rust_owner": "impl ExampleSpec",
+      "source_line": 499,
+      "file": "editpredictionspec/spec.v",
+      "symbols": [
+        "ExampleSpec.set_expected_patches_with_cursor_positions"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 56,
+      "text": "/// Metadata for examples sourced from production telemetry (rejected predictions)."
+    },
+    {
+      "source_line": 127,
+      "text": "/// Generate a sanitized filename for this example."
+    },
+    {
+      "source_line": 139,
+      "text": "/// Format this example spec as markdown."
+    },
+    {
+      "source_line": 252,
+      "text": "/// Parse an example spec from markdown."
+    },
+    {
+      "source_line": 412,
+      "text": "/// Returns the excerpt of text around the cursor, and the offset of the cursor within that"
+    },
+    {
+      "source_line": 413,
+      "text": "/// excerpt."
+    },
+    {
+      "source_line": 414,
+      "text": "///"
+    },
+    {
+      "source_line": 415,
+      "text": "/// The cursor's position is marked with a special comment that appears"
+    },
+    {
+      "source_line": 416,
+      "text": "/// below the cursor line, which contains the string `[CURSOR_POSITION]`,"
+    },
+    {
+      "source_line": 417,
+      "text": "/// preceded by an arrow marking the cursor's column. The arrow can be"
+    },
+    {
+      "source_line": 418,
+      "text": "/// either:"
+    },
+    {
+      "source_line": 419,
+      "text": "/// - `^` - The cursor column is at the position of the `^` character (pointing up to the cursor)"
+    },
+    {
+      "source_line": 420,
+      "text": "/// - `<` - The cursor column is at the first non-whitespace character on that line."
+    },
+    {
+      "source_line": 424,
+      "text": "// Check for inline cursor marker first"
+    },
+    {
+      "source_line": 459,
+      "text": "// The cursor is on the line above the marker line."
+    },
+    {
+      "source_line": 470,
+      "text": "/// Sets the cursor position excerpt from a plain excerpt and cursor byte offset."
+    },
+    {
+      "source_line": 471,
+      "text": "///"
+    },
+    {
+      "source_line": 472,
+      "text": "/// The `line_comment_prefix` is used to format the marker line as a comment."
+    },
+    {
+      "source_line": 473,
+      "text": "/// If the cursor column is less than the comment prefix length, the `<` format is used."
+    },
+    {
+      "source_line": 474,
+      "text": "/// Otherwise, the `^` format is used."
+    },
+    {
+      "source_line": 484,
+      "text": "/// Returns all of the possible expected patches for this example, each with an optional"
+    },
+    {
+      "source_line": 485,
+      "text": "/// cursor offset."
+    },
+    {
+      "source_line": 486,
+      "text": "///"
+    },
+    {
+      "source_line": 487,
+      "text": "/// The cursor offset is an offset within the new text (after applying the patch), relative"
+    },
+    {
+      "source_line": 488,
+      "text": "/// to the start of the hunk."
+    },
+    {
+      "source_line": 489,
+      "text": "///"
+    },
+    {
+      "source_line": 490,
+      "text": "/// In the serialized representation of this example, the cursor position is represented"
+    },
+    {
+      "source_line": 491,
+      "text": "/// using an inline `<|user_cursor|>` marker in an added diff line."
+    }
+  ],
+  "ownership_notes": [
+    "Arc<Path> becomes Arc[string] for immutable UTF-8 paths; explicit clones retain shared ownership. Owned strings and collections move across API boundaries; methods borrow their inputs.",
+    "FrontMatterView uses apostrophe lifetimes for borrowed serialization fields. The Markdown parser is an explicit typed external dependency; all source event handling remains local."
+  ]
+}
