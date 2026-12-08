@@ -1,0 +1,9 @@
+module main
+import relpath
+fn main() {
+	borrowed_literal_1 := 'a/b'
+	path := relpath.buffer_from_str(&borrowed_literal_1)!
+	moved := path
+	println(path.text()) // expected: use of moved value
+	assert moved.text() == 'a/b'
+}

@@ -1,0 +1,19 @@
+module main
+import relpath
+fn main() {
+	borrowed_literal_1 := 'a/b/c'
+	path := relpath.buffer_from_str(&borrowed_literal_1)!
+	view := path.as_rel_path()
+	mut components := view.components()
+	assert (components.next() or { panic('missing first') }).text() == 'a'
+	assert (components.next_back() or { panic('missing last') }).text() == 'c'
+	assert path.text() == 'a/b/c'
+	cloned := view.to_owned()
+	assert cloned.text() == path.text()
+	tail := view.last_n_components(2) or { panic('missing tail') }
+	unix_reference := tail.as_unix_str()
+	std_reference := tail.as_std_path()
+	assert *unix_reference == 'b/c'
+	assert *std_reference == 'b/c'
+	assert path.text() == 'a/b/c'
+}

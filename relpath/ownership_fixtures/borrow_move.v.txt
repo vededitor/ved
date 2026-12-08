@@ -1,0 +1,11 @@
+module main
+import relpath
+fn main() {
+	text := 'a/b'
+	path := relpath.buffer_from_str(&text)!
+	borrowed := &path
+	view := borrowed.as_rel_path()
+	moved := path // expected: cannot move
+	println(view.text())
+	println(moved.text())
+}
