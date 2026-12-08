@@ -731,6 +731,10 @@ file tab menu. With the sidebar focused, press Option+Cmd+R to reveal the
 selection. The Command Palette uses the sidebar selection when it has focus
 and the active file otherwise.
 
+On macOS, choose **Open in Default App** from a sidebar entry's menu or the
+Command Palette while the sidebar has focus. Control+Shift+Return opens the
+selected file or folder through macOS.
+
 Use **Copy Path** or **Copy Relative Path** to copy a file or folder path as
 plain text. The sidebar menu uses the entry you clicked. The Command Palette
 uses the selected sidebar entry while the sidebar has focus and the active

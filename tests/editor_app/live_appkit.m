@@ -27,6 +27,32 @@ int zp_test_finish_finder_selection(const char *path) {
     return matches;
 }
 
+static NSURL *default_app_url;
+static IMP default_app_open;
+static BOOL default_app_accepted;
+
+static BOOL capture_default_app_open(id receiver, SEL selector, NSURL *url) {
+    (void)receiver;
+    (void)selector;
+    default_app_url = url;
+    return default_app_accepted;
+}
+
+void zp_test_capture_default_app_open(int accepted) {
+    default_app_accepted = accepted != 0;
+    Method open = class_getInstanceMethod(NSWorkspace.class, @selector(openURL:));
+    default_app_open = method_setImplementation(open, (IMP)capture_default_app_open);
+}
+
+int zp_test_finish_default_app_open(const char *path) {
+    Method open = class_getInstanceMethod(NSWorkspace.class, @selector(openURL:));
+    method_setImplementation(open, default_app_open);
+    const char *actual = default_app_url.fileSystemRepresentation;
+    BOOL matches = path ? default_app_url.isFileURL && actual && !strcmp(actual, path) : default_app_url == nil;
+    default_app_url = nil;
+    return matches;
+}
+
 static BOOL canceled_path_panel;
 
 static void schedule_path_panel_cancel(Class panel_class) {

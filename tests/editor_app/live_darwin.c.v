@@ -23,6 +23,8 @@ fn C.zp_test_request_close() int
 fn C.zp_test_set_dark_appearance(int) int
 fn C.zp_test_capture_finder_selection()
 fn C.zp_test_finish_finder_selection(&char) int
+fn C.zp_test_capture_default_app_open(int)
+fn C.zp_test_finish_default_app_open(&char) int
 fn C.zp_test_schedule_open_cancel()
 fn C.zp_test_did_cancel_open_panel() int
 fn C.zp_test_select_open_paths(&char, &char, &char)
@@ -216,11 +218,61 @@ fn check_live_reveal_in_finder(directory &string) ! {
 	pump_appkit(mut editor, .mouse_down)
 	assert editor.prompt == .project_menu
 	C.zp_test_capture_finder_selection()
-	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, platform.key_home, 0, '')
+	for _ in 0 .. 2 { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, platform.key_enter, 0, '')
 	assert C.zp_test_finish_finder_selection(folder.str) != 0
 	assert editor.document().path == second
 	println('editor integration: Reveal in Finder sends the project root, nested folder, active file, and clicked tab path to AppKit')
+}
+
+fn check_live_open_in_default_app(directory &string) ! {
+	project := os.join_path(*directory, 'default app project')
+	os.mkdir(project)!
+	root := os.real_path(project)
+	notes := os.join_path(root, 'notes.txt')
+	os.write_file(notes, 'saved')!
+	mut editor := editorui.new_editor(editorapp.open_document(notes.clone())!, platform.open('Open in Default App', 760, 390)!, 760, 390)!
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, 0, 0, ' and edited')
+	editor.open_path(root.clone())!
+	editor.frame()!
+	C.zp_test_capture_default_app_open(1)
+	assert C.zp_test_post_key(c'\r', 36, 10) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_finish_default_app_open(notes.str) != 0
+	assert editor.document().text() == 'saved and edited' && editor.document().is_dirty()
+	assert os.read_file(notes.clone())! == 'saved'
+
+	folder := os.join_path(root, 'src', '資料')
+	os.mkdir_all(folder)!
+	asset := os.join_path(folder, 'report #50%.pdf')
+	os.write_file(asset, 'fixture')!
+	editor.check_disk_changes()
+	send(mut editor, platform.key_home, 0, '')
+	send(mut editor, platform.key_right, 0, '')
+	editor.frame()!
+	assert C.zp_test_post_right_click(project_left(editor.window.width) + 54, 74) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert editor.prompt == .project_menu
+	C.zp_test_capture_default_app_open(1)
+	for _ in 0 .. 3 { send(mut editor, platform.key_down, 0, '') }
+	send(mut editor, platform.key_enter, 0, '')
+	assert C.zp_test_finish_default_app_open(asset.str) != 0
+	assert editor.document().path == notes && editor.document().is_dirty()
+
+	open_command_palette(mut editor, 'Open in Default App')
+	C.zp_test_capture_default_app_open(0)
+	send(mut editor, platform.key_enter, 0, '')
+	assert C.zp_test_finish_default_app_open(asset.str) != 0
+	assert editor.status.contains(asset) && editor.status.contains('macOS could not open this item')
+
+	os.rm(asset.clone())!
+	C.zp_test_capture_default_app_open(1)
+	send(mut editor, platform.key_enter, platform.mod_control | platform.mod_shift, '')
+	assert C.zp_test_finish_default_app_open(unsafe { nil }) != 0
+	assert editor.status.contains(asset)
+	println('editor integration: Open in Default App passes sidebar paths to AppKit, preserves edits, and reports unavailable files and failed launches')
 }
 
 fn check_live_open_panel(directory &string) ! {

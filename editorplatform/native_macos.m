@@ -398,6 +398,16 @@ int zp_reveal_in_finder(const char *path) {
     }
 }
 
+int zp_open_in_default_app(const char *path) {
+    if (!NSThread.isMainThread) return fail("Opening a file with macOS requires the main thread");
+    @autoreleasepool {
+        NSURL *url = [NSURL fileURLWithFileSystemRepresentation:path isDirectory:NO relativeToURL:nil];
+        if (!url) return fail("Cannot create a file URL for macOS");
+        if (![NSWorkspace.sharedWorkspace openURL:url]) return fail("macOS could not open this item");
+        return 1;
+    }
+}
+
 static void set_panel_directory(NSSavePanel *panel, const char *directory) {
     if (*directory) {
         panel.directoryURL = [NSURL fileURLWithFileSystemRepresentation:directory

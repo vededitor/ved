@@ -46,6 +46,7 @@ const document_menu_items = [
 ]
 
 const finder_menu_item = ContextMenuItem{ .reveal_in_finder, 'Reveal in Finder' }
+const default_app_menu_item = ContextMenuItem{ .open_in_default_app, 'Open in Default App' }
 
 struct ContextMenu implements Copy {
 mut:
@@ -138,7 +139,7 @@ fn (editor &Editor) context_menu_count() int {
 	count := editor.context_menu_base_count()
 	$if macos {
 		if editor.prompt == .project_menu && editor.project.tree.root.len > 0 {
-			return count + 1
+			return count + if editor.context_menu.target >= 0 { 2 } else { 1 }
 		}
 		if editor.prompt == .tab_menu && editor.tabs[editor.context_menu.target].document.has_saved_file() {
 			return count + 1
@@ -175,8 +176,15 @@ fn (editor &Editor) project_menu_item(target int, index int) ContextMenuItem {
 }
 
 fn (editor &Editor) context_menu_item(index int) ContextMenuItem {
-	if index == editor.context_menu_base_count() { return finder_menu_item }
 	target := editor.context_menu.target
+	$if macos {
+		if editor.prompt == .project_menu && target >= 0 && index >= 2 {
+			if index == 2 { return finder_menu_item }
+			if index == 3 { return default_app_menu_item }
+			return editor.project_menu_item(target, index - 2)
+		}
+	}
+	if index == editor.context_menu_base_count() { return finder_menu_item }
 	return match editor.prompt {
 		.tab_menu { tab_menu_items[editor.tab_menu_start(target) + index] }
 		.document_menu { document_menu_items[index] }

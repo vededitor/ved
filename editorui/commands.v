@@ -88,6 +88,7 @@ enum EditorCommand {
 	toggle_project
 	reveal_project_file
 	reveal_in_finder
+	open_in_default_app
 	refresh_project
 	expand_project_tree
 	collapse_project_tree
@@ -490,6 +491,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.reveal_in_finder {
 			editor.reveal_current_path_in_finder()
+			return
+		}
+		.open_in_default_app {
+			editor.open_project_entry_in_default_app() or { editor.report(err.msg()) }
 			return
 		}
 		.refresh_project {

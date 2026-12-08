@@ -445,7 +445,8 @@ fn check_recursive_project_expansion(root &string) ! {
 	// Expand from the folder's context menu and open its deepest file.
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: left + 57, y: 50 })!
 	assert editor.prompt == .project_menu
-	for _ in 0 .. 4 { send(mut editor, platform.key_down, 0, '') }
+	expand_item := $if macos { 6 } $else { 4 }
+	for _ in 0 .. expand_item { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, platform.key_enter, 0, '')
 	wait_for_project_expansion(mut editor)!
 	deep_row := $if macos { 98.0 } $else { 122.0 }
@@ -1145,7 +1146,8 @@ fn check_project_duplicate(root &string) ! {
 	send(mut editor, platform.key_home, 0, '')
 	send(mut editor, platform.key_f10, platform.mod_shift, '')
 	assert editor.prompt == .project_menu
-	for _ in 0 .. 6 { send(mut editor, platform.key_down, 0, '') }
+	duplicate_item := $if macos { 8 } $else { 6 }
+	for _ in 0 .. duplicate_item { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, platform.key_enter, 0, '')
 	wait_for_project_duplicate(mut editor)!
 	assert editor.prompt == .rename_project_entry
@@ -1372,7 +1374,8 @@ fn check_project_move(root &string) ! {
 	$if macos { send(mut editor, platform.key_left, 0, '') }
 
 	send(mut editor, platform.key_f10, platform.mod_shift, '')
-	for _ in 0 .. 3 { send(mut editor, platform.key_down, 0, '') }
+	move_item := $if macos { 5 } $else { 3 }
+	for _ in 0 .. move_item { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .move_project_entry
 	send(mut editor, 0, 0, relative)
@@ -1427,7 +1430,8 @@ fn check_project_menu(root &string) ! {
 	project_click(mut editor, 330, 130)
 	assert editor.prompt == .none && editor.document().text() == 'unsaved'
 	editor.handle_event(&file_click)!
-	for _ in 0 .. 2 { send(mut editor, platform.key_down, 0, '') }
+	rename_item := $if macos { 4 } $else { 2 }
+	for _ in 0 .. rename_item { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .rename_project_entry
 	name := $if macos { 'renamed' } $else { 'renamed.txt' }
@@ -1491,7 +1495,6 @@ fn check_copy_project_paths(root &string) ! {
 	assert editor.status.contains('outside the project folder')
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 50 })!
 	send(mut editor, platform.key_end, 0, '')
-	$if macos { send(mut editor, platform.key_up, 0, '') }
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.status.contains('OS clipboard')
 	open_command_palette(mut editor, 'copy file location')
