@@ -11,7 +11,7 @@ On macOS, install the Apple Command Line Tools. On Linux, install X11 or
 XWayland, Cairo, Pango, and fonts.
 
 ```sh
-bash scripts/build_editor.sh
+make
 ./build/zed-editor .
 ```
 
@@ -23,18 +23,23 @@ without file arguments starts with an untitled tab.
 On Debian or Ubuntu, runtime packages include `libx11-6`, `libcairo2`,
 `libpango-1.0-0`, `libpangocairo-1.0-0`, and `fonts-dejavu-core`.
 
-`build_editor.sh` refreshes the managed V checkout with `scripts/update_v.sh`
-unless `V_COMPILER` explicitly names an already refreshed compiler:
+`make` and `scripts/build_editor.sh` use `v` on `PATH` or the compiler selected
+by `V_COMPILER`. Update an installed compiler with `v up` and
+`v -prod -d ownership self` before building. To select the managed compiler
+after refreshing it with `scripts/update_v.sh`, use its absolute path:
 
 ```sh
-V_COMPILER="$PWD/build/toolchain/v/v" bash scripts/build_editor.sh
+make V_COMPILER="$PWD/build/toolchain/v/v"
 ```
 
-No compiler patches, historical pins, or disabled ownership checks are used.
+`make CC=tcc` selects TinyCC. On macOS, Clang compiles the Objective-C AppKit
+bridge for TinyCC to link. Keep `build/libzed-appkit.dylib` next to
+`build/zed-editor` when running that build.
+
 Build scripts retain a usable `TMPDIR`; a missing or inaccessible temporary
 directory falls back to `build/tmp` inside the repository.
-The independent [combined demonstration build](native_demo_build.md) runs the
-complete root executable with separate V and C compilation stages.
+The [combined demonstration build](native_demo_build.md) separates the V and C
+compilation stages by default.
 
 ## Basic editing
 

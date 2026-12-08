@@ -6,10 +6,20 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 if [[ ! -d "$TMPDIR" || ! -w "$TMPDIR" || ! -x "$TMPDIR" ]]; then
     export TMPDIR="$PWD/build/tmp"
 fi
-if [[ -z "${V_COMPILER:-}" ]]; then
-    bash scripts/update_v.sh
-    V_COMPILER="$PWD/build/toolchain/v/v"
-fi
+V_COMPILER="${V_COMPILER:-v}"
 "$V_COMPILER" -version
-"$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -o build/zed-editor cmd/editor
+v_flags=(-ownership -enable-globals -nocache -no-parallel)
+if [[ -n "${CC:-}" ]]; then
+    v_flags+=(-cc "$CC" -no-retry-compilation)
+    case "$(uname -s):${CC##*/}" in
+        Darwin:tcc|Darwin:tcc.exe|Darwin:tinyc|Darwin:tinycc|Darwin:*-tcc)
+            # TinyCC links the AppKit bridge as a library. Clang compiles its Objective-C source.
+            xcrun clang -dynamiclib -fobjc-arc editorplatform/native_macos.m \
+                -framework AppKit -framework CoreText -framework CoreGraphics -framework ImageIO \
+                -Wl,-install_name,@loader_path/libzed-appkit.dylib -o build/libzed-appkit.dylib
+            v_flags+=(-d zed_appkit_dylib)
+            ;;
+    esac
+fi
+"$V_COMPILER" "${v_flags[@]}" -o build/zed-editor cmd/editor
 printf 'Built %s/build/zed-editor\n' "$PWD"

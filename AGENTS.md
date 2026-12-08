@@ -1,10 +1,10 @@
 # Compiler policy
 
-- Always build and validate with the latest unmodified upstream V compiler.
-  Run `bash scripts/update_v.sh` to refresh the managed compiler at
-  `build/toolchain/v/v`, then set `V_COMPILER` to its absolute path when using
-  focused build or test scripts. An existing external V installation must be
-  updated with `v up` before use.
+- Always build and validate with the latest unmodified upstream V compiler
+  built with `-prod -d ownership`. Update an installed V with `v up`, then run
+  `v -prod -d ownership self`. For the managed compiler used in CI, run
+  `bash scripts/update_v.sh` and set `V_COMPILER` to the absolute path to
+  `build/toolchain/v/v` for focused build and test scripts.
 - Use current V syntax, including apostrophe lifetimes (`'a`, `&'a T`, and
   `Type['a]`). Keep ownership checking enabled with `-ownership`.
 - Compiler revisions, patches and validation reports under `docs/` and

@@ -5,21 +5,23 @@ Use the staged build when the combined V and C compiler processes exceed the
 available memory:
 
 ```sh
-bash scripts/build_native_demo.sh
+make native-demo
 timeout 60s ./build/zed_acp_thread
 ```
 
-Without `V_COMPILER`, the build script refreshes the managed compiler through
-`scripts/update_v.sh`. After a compiler refresh, an explicit path avoids a
-second update:
+The build uses `v` on `PATH` or the compiler selected by `V_COMPILER`. Use the
+latest unmodified upstream V built with `-prod -d ownership`.
 
 ```sh
-V_COMPILER="$PWD/build/toolchain/v/v" bash scripts/build_native_demo.sh
+make native-demo CC=tcc
 ```
 
-Both compilation stages have a 900-second timeout. Set `NATIVE_BUILD_TIMEOUT`
-to another `timeout` duration if the host needs more time. `CC` selects the C
-compiler and defaults to `gcc`.
+`CC` defaults to `gcc`. With TinyCC, V compiles and links directly so it can
+select the bundled compiler and apply the platform's linking and signing
+steps. Upstream V rejects combining `-prod` and `-cc tcc` when compiling the
+application. Each build command has a 900-second timeout. Set
+`NATIVE_BUILD_TIMEOUT` to a different `timeout` duration if the host needs more
+time.
 
 ## Why the stages are separate
 

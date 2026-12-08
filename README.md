@@ -4,9 +4,12 @@
 
 The desktop editor runs on macOS and Linux X11/XWayland. It connects the
 translated `textbuffer` engine to native input, text rendering, and local files.
-Build with the latest unmodified V compiler and ownership checking.
+Build with the latest unmodified upstream V. The `v.mod` manifest requires V
+itself to be built with `-prod`. Include `-d ownership` when rebuilding V so it
+can run the project's ownership checker.
 
 ```sh
+v up && v -prod -d ownership self
 make
 ./build/zed-editor .
 ```
@@ -27,8 +30,11 @@ Run `make native-demo` to build the root module's console demonstration at
 `build/zed_acp_thread`. The staged build requires the `timeout` command.
 [Staged native build guide](docs/native_demo_build.md)
 
-Both builds refresh the managed upstream V compiler and enable ownership
-checking. The desktop build uses the `cmd/editor` entry point.
+Both builds use `v` on `PATH` by default and enable ownership checking. Set
+`V_COMPILER` to select another up-to-date upstream installation. Use
+`make CC=tcc` for the desktop editor or `make native-demo CC=tcc` for the
+console demo. On macOS the TinyCC desktop build uses Clang for the AppKit
+bridge and places `libzed-appkit.dylib` next to `zed-editor`.
 [Desktop CI workflow](.github/workflows/editor.yml)
 
 These concrete application attachments reuse the existing translated Rust logic
@@ -1924,7 +1930,8 @@ Always use the latest unmodified compiler from the default branch of
 [vlang/v](https://github.com/vlang/v). This repository follows current V syntax,
 including apostrophe lifetimes: `'a`, `&'a T`, and `Type['a]`.
 
-Refresh the repository-managed compiler before building or testing:
+For CI or focused scripts that use the repository-managed compiler, refresh it
+before building or testing:
 
 ```sh
 bash scripts/update_v.sh
@@ -1937,10 +1944,10 @@ production mode, and prints its exact source revision and version. It stores
 the checkout under ignored build output. Pass `-ownership` to enable ownership
 checking when compiling the project.
 
-If V is already installed elsewhere, run `v up` and `v -prod self` before using
-its absolute path as `V_COMPILER`. With no override, `scripts/build.sh` refreshes
-the managed compiler automatically. Refresh the compiler before each new
-validation session.
+For an installed compiler, run `v up` and `v -prod -d ownership self` before
+building or testing. `make` uses that installation from `PATH` or an explicit
+`V_COMPILER`. The legacy `scripts/build.sh` refreshes the managed compiler when
+`V_COMPILER` is unset.
 
 [Latest V CI](.github/workflows/latest-v.yml) checks the combined application,
 all nine modules migrated to current lifetimes and their native regressions, and public ownership boundaries
