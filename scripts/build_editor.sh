@@ -8,10 +8,23 @@ if [[ ! -d "$TMPDIR" || ! -w "$TMPDIR" || ! -x "$TMPDIR" ]]; then
 fi
 V_COMPILER="$(bash scripts/select_v.sh)"
 "$V_COMPILER" -version
+
+host_os="$(uname -s)"
+cc="${CC:-}"
+v_c_options='(^|[[:space:]])(-prod|-cc)([[:space:]]|$)'
+if [[ -z "$cc" && "$host_os" == Darwin && ! ${VFLAGS:-} =~ $v_c_options ]]; then
+    v_root="$("$V_COMPILER" env VROOT)"
+    bundled_tcc="$v_root/thirdparty/tcc/tcc.exe"
+    if [[ -x "$bundled_tcc" ]] && "$bundled_tcc" -v >/dev/null 2>&1; then
+        cc="$bundled_tcc"
+    fi
+fi
+
 v_flags=(-ownership -enable-globals -nocache -no-parallel)
-if [[ -n "${CC:-}" ]]; then
-    v_flags+=(-cc "$CC" -no-retry-compilation)
-    case "$(uname -s):${CC##*/}" in
+if [[ -n "$cc" ]]; then
+    printf 'Editor C compiler: %s\n' "$cc"
+    v_flags+=(-cc "$cc" -no-retry-compilation)
+    case "$host_os:${cc##*/}" in
         Darwin:tcc|Darwin:tcc.exe|Darwin:tinyc|Darwin:tinycc|Darwin:*-tcc)
             # TinyCC links the AppKit bridge as a library. Clang compiles its Objective-C source.
             xcrun clang -dynamiclib -fobjc-arc editorplatform/native_macos.m \

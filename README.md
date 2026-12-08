@@ -33,10 +33,11 @@ Both builds prefer `v` on `PATH` and enable ownership checking. If that V is
 missing or lacks the upstream `unicode` module, the build refreshes unmodified
 upstream V under `build/toolchain/v`. Set `V_COMPILER` to select a specific
 installation. To refresh an installed upstream V, run
-`v up && v -prod -d ownership self`. Use
-`make CC=tcc` for the desktop editor or `make native-demo CC=tcc` for the
-console demo. On macOS the TinyCC desktop build uses Clang for the AppKit
-bridge and places `libzed-appkit.dylib` next to `zed-editor`.
+`v up && v -prod -d ownership self`. The desktop build on macOS uses V's
+bundled TinyCC when available. Clang builds the AppKit bridge as
+`libzed-appkit.dylib` next to `zed-editor`. Use `make CC=clang` to select Clang
+for the full desktop build or `make native-demo CC=tcc` to select TinyCC for
+the console demo.
 [Desktop CI workflow](.github/workflows/editor.yml)
 
 These concrete application attachments reuse the existing translated Rust logic

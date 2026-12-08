@@ -33,9 +33,12 @@ specific installation:
 make V_COMPILER="$PWD/build/toolchain/v/v"
 ```
 
-`make CC=tcc` selects TinyCC. On macOS, Clang compiles the Objective-C AppKit
-bridge for TinyCC to link. Keep `build/libzed-appkit.dylib` next to
-`build/zed-editor` when running that build.
+On macOS, `make` selects V's bundled TinyCC when it is available. Clang
+compiles the Objective-C AppKit bridge for TinyCC to link. Keep
+`build/libzed-appkit.dylib` next to `build/zed-editor` when running that build.
+`make CC=clang` selects Clang for the full build, and `make CC=tcc` explicitly
+selects TinyCC. V can build its ownership checker on first use if the selected
+compiler was built without `-d ownership`.
 
 Build scripts retain a usable `TMPDIR`; a missing or inaccessible temporary
 directory falls back to `build/tmp` inside the repository.
