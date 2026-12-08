@@ -55,10 +55,13 @@ pub fn (mut tree ProjectTree) refresh() ! {
 pub fn (tree &ProjectTree) revision() u64 { return tree.layout_revision }
 
 pub fn (tree &ProjectTree) relative_path(path &string) ?string {
-	root := &tree.root
+	return project_relative_path(&tree.root, path)
+}
+
+fn project_relative_path(root &string, path &string) ?string {
 	if root.len == 0 || path.len <= root.len || !path.starts_with(*root) { return none }
-	if root.ends_with('/') { return (*path)[root.len..] }
-	if (*path)[root.len] != `/` || path.len == root.len + 1 { return none }
+	if root.ends_with(os.path_separator) { return (*path)[root.len..] }
+	if (*path)[root.len] != os.path_separator[0] || path.len == root.len + 1 { return none }
 	return (*path)[root.len + 1..]
 }
 

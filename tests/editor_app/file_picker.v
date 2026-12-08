@@ -85,6 +85,7 @@ fn check_file_picker(root &string) {
 	println('editor integration: incremental fuzzy file search, Unicode paths, duplicate names, and stale results passed')
 	check_file_picker_locations(root) or { panic(err) }
 	check_file_picker_direct_paths(root) or { panic(err) }
+	check_file_picker_recent_paths(root) or { panic(err) }
 	$if macos { check_file_picker_previews(root) or { panic(err) } }
 }
 
@@ -160,6 +161,55 @@ fn check_file_picker_direct_paths(root &string) ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .none && editor.document().text() == 'project file'
 	println('editor integration: Find File opens existing absolute paths and local links outside the project')
+}
+
+fn check_file_picker_recent_paths(root &string) ! {
+	project := os.join_path(*root, 'file-picker-recency')
+	older := os.join_path(project, 'z-history', 'a', 'report.txt')
+	newer := os.join_path(project, 'z-history', 'z', 'report.txt')
+	missing := os.join_path(project, 'removed.txt')
+	outside := os.join_path(*root, 'file-picker-recency-peer.txt')
+	browse := os.join_path(project, 'a-browse.txt')
+	os.mkdir_all(os.dir(older))!
+	os.mkdir_all(os.dir(newer))!
+	for index in 0 .. 260 {
+		os.write_file(os.join_path(project, 'noise${index:03}.txt'), '')!
+	}
+	os.write_file(older, 'older')!
+	os.write_file(newer, 'newer')!
+	os.write_file(missing, 'removed')!
+	os.write_file(outside, 'outside')!
+	os.write_file(browse, 'browse')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	editor.open_path(project.clone())!
+	editor.open_path(older.clone())!
+	editor.open_path(newer.clone())!
+	send(mut editor, 0, 0, 'unsaved ')
+	editor.open_path(missing.clone())!
+	send(mut editor, `w`, platform.mod_control, '')
+	os.rm(missing)!
+	editor.open_path(outside.clone())!
+
+	open_picker(mut editor, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(newer)
+	assert editor.document().text() == 'unsaved newer' && editor.document().is_dirty()
+
+	open_picker(mut editor, 'history/report')
+	finish_file_scan(mut editor)
+	for _ in 0 .. 3 { send(mut editor, platform.key_down, 0, '') }
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(older)
+
+	open_picker(mut editor, 'no such file')
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, platform.key_backspace, 0, '')
+	finish_file_scan(mut editor)
+	send(mut editor, platform.key_down, 0, '')
+	send(mut editor, platform.key_down, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(browse)
+	println('editor integration: Find File shows local recent files first and lists each file once')
 }
 
 fn check_file_picker_previews(root &string) ! {

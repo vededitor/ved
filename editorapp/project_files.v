@@ -44,12 +44,13 @@ pub struct ProjectFiles implements Owned {
 pub:
 	root string
 mut:
-	folders     []string
-	next_folder int
-	folder      string
-	names       []string
-	next_name   int
-	files       []fuzzymatcher.StringCandidate
+	folders      []string
+	next_folder  int
+	folder       string
+	names        []string
+	next_name    int
+	files        []fuzzymatcher.StringCandidate
+	seeded_paths map[string]bool
 }
 
 pub fn project_files(root string) !ProjectFiles {
@@ -65,6 +66,32 @@ pub fn (files &ProjectFiles) scanning() bool {
 pub fn (files &ProjectFiles) len() int { return files.files.len }
 
 pub fn (files &ProjectFiles) relative_path(id int) string { return files.files[id].text.clone() }
+
+pub fn (mut files ProjectFiles) seed_recent_paths(paths &[]string) {
+	for index := paths.len - 1; index >= 0; index-- {
+		path := &(*paths)[index]
+		relative := project_relative_path(&files.root, path) or { continue }
+		if relative in files.seeded_paths || !visible_recent_file(path, &relative) {
+			drop_owned(relative)
+			continue
+		}
+		files.seeded_paths[relative.clone()] = true
+		files.files << fuzzymatcher.string_candidate(files.files.len, relative)
+	}
+}
+
+fn visible_recent_file(path &string, relative &string) bool {
+	parts := relative.split(os.path_separator)
+	defer { drop_owned(parts) }
+	for index in 0 .. parts.len {
+		if !visible_project_name(&parts[index]) { return false }
+	}
+	// A formerly local ancestor may have been replaced with a symlink.
+	if project_entry_type(path) != .regular { return false }
+	canonical := os.real_path(*path)
+	defer { unsafe { canonical.free() } }
+	return canonical == *path
+}
 
 pub fn (mut files ProjectFiles) scan(budget int) {
 	for _ in 0 .. budget {
@@ -82,6 +109,10 @@ pub fn (mut files ProjectFiles) scan(budget int) {
 		files.next_name++
 		if !visible_project_name(name) { continue }
 		relative := os.join_path(files.folder, *name)
+		if relative in files.seeded_paths {
+			drop_owned(relative)
+			continue
+		}
 		path := os.join_path(files.root, relative)
 		match project_entry_type(&path) {
 			.directory { files.folders << relative }

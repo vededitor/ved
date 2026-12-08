@@ -774,6 +774,8 @@ recently closed tabs, and expanded folders in the sidebar.
 
 Ctrl+P opens **Find File**. Type part of a filename or a relative path, then
 use the arrow keys and Enter to open a result. You can also click a result.
+With the query empty, recently opened files in the search folder appear first,
+newest first. You can reopen them while the folder scan is still running.
 Append `:line` or `:line:column` to jump to a location, or `:first-last` to
 select whole lines. Filenames that match the query including the suffix appear
 first and open at their current or restored caret position.
@@ -1122,6 +1124,11 @@ Find File opens absolute paths and local file links, including paths outside
 the project. Editor integration, live AppKit and Linux arm64 X11, ownership
 checks, and ASan/UBSan passed with upstream **V 0.5.3 137f483** at source
 revision `137f483b4fe019597468bc9315962998a5ff5e3c`.
+
+Find File shows recently opened files in the search folder as soon as the
+picker opens. Editor integration, live AppKit and Linux arm64 X11, ownership
+checks, and ASan/UBSan passed with upstream **V 0.5.3 a7d80d8** at source
+revision `a7d80d84890025b4bf8740968672cea533dc7539`.
 
 Keep Preview Tab works from the Command Palette and the tab context menu.
 Editor integration, live AppKit and Linux arm64 X11, ownership checks, and

@@ -38,10 +38,11 @@ fn (mut editor Editor) begin_file_picker() {
 		editor.begin_prompt(.open, ''.to_owned())
 		return
 	}
-	files := editorapp.project_files(root) or {
+	mut files := editorapp.project_files(root) or {
 		editor.report(err.msg())
 		return
 	}
+	files.seed_recent_paths(&editor.recent_files)
 	editor.file_picker = FilePicker{ files: files }
 	editor.begin_prompt(.file_picker, ''.to_owned())
 	editor.status = ''

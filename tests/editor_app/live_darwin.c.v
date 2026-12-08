@@ -568,6 +568,16 @@ fn check_live_project_preview_tabs(directory &string) ! {
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().text() == 'b.txt'
 	println('editor integration: native AppKit Option+Enter opens absolute Find File locations in the reusable preview')
+	assert C.zp_test_post_key(c'1', 18, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().path.len == 0
+	assert C.zp_test_post_key(c'p', 35, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .file_picker
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none && editor.document().text() == 'b.txt'
+	println('editor integration: native AppKit Find File reopens the newest recent file with an empty query')
 }
 
 fn check_live_save_panel(directory &string) ! {
