@@ -1,0 +1,154 @@
+{
+  "module": "cursorposition",
+  "rank": 847,
+  "source_path": "crates/go_to_line/src/cursor_position.rs",
+  "source_blob": "29f1c0af1384ea6d3a9127c007123ac33b477c52",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      328
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "at_selection_end",
+      "rust_owner": "impl UserCaretPosition",
+      "source_line": 40,
+      "file": "cursorposition/cursor.v",
+      "symbols": [
+        "at_selection_end"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl CursorPosition",
+      "source_line": 70,
+      "file": "cursorposition/cursor.v",
+      "symbols": [
+        "new_cursor"
+      ]
+    },
+    {
+      "rust": "update_position",
+      "rust_owner": "impl CursorPosition",
+      "source_line": 81,
+      "file": "cursorposition/cursor.v",
+      "symbols": [
+        "CursorPosition.update_position"
+      ],
+      "additional_targets": [
+        {
+          "file": "cursorposition/cursor.v",
+          "symbols": [
+            "CursorPosition.poll",
+            "CursorPosition.timer_elapsed",
+            "apply_snapshot"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "write_position",
+      "rust_owner": "impl CursorPosition",
+      "source_line": 157,
+      "file": "cursorposition/cursor.v",
+      "symbols": [
+        "CursorPosition.write_position"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for CursorPosition",
+      "source_line": 211,
+      "file": "cursorposition/cursor.v",
+      "symbols": [
+        "CursorPosition.render"
+      ],
+      "additional_targets": [
+        {
+          "file": "cursorposition/cursor.v",
+          "symbols": [
+            "CursorButton.click"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "set_active_pane_item",
+      "rust_owner": "impl StatusItemView for CursorPosition",
+      "source_line": 269,
+      "file": "cursorposition/cursor.v",
+      "symbols": [
+        "CursorPosition.set_active_pane_item"
+      ],
+      "additional_targets": [
+        {
+          "file": "cursorposition/cursor.v",
+          "symbols": [
+            "CursorPosition.editor_event"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "hide_setting",
+      "rust_owner": "impl StatusItemView for CursorPosition",
+      "source_line": 299,
+      "file": "cursorposition/cursor.v",
+      "symbols": [
+        "CursorPosition.hide_setting"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<settings::LineIndicatorFormat> for LineIndicatorFormat",
+      "source_line": 316,
+      "file": "cursorposition/cursor.v",
+      "symbols": [
+        "from_format"
+      ]
+    },
+    {
+      "rust": "from_settings",
+      "rust_owner": "impl Settings for LineIndicatorFormat",
+      "source_line": 325,
+      "file": "cursorposition/cursor.v",
+      "symbols": [
+        "from_settings"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 29,
+      "text": "/// A position in the editor, where user's caret is located at."
+    },
+    {
+      "source_line": 30,
+      "text": "/// Lines are never zero as there is always at least one line in the editor."
+    },
+    {
+      "source_line": 31,
+      "text": "/// Characters may start with zero as the caret may be at the beginning of a line, but all editors start counting characters from 1,"
+    },
+    {
+      "source_line": 32,
+      "text": "/// where \"1\" will mean \"before the first character\"."
+    },
+    {
+      "source_line": 164,
+      "text": "// Do not write out anything if we have just one empty selection."
+    },
+    {
+      "source_line": 178,
+      "text": "// Nothing to display."
+    }
+  ],
+  "adapters": [
+    "Host: GPUI spawn/timer/subscription/focus/notification, live editor snapshots and workspace/modal access.",
+    "MultiBufferSnapshot: pinned UTF-8 text plus resolved underlying-buffer caret mappings; summary counting remains in this module.",
+    "Pollable cancellable task state machine: host drives spawn and exact Duration timer completion; replacing/dropping an unfinished task cancels its ID.",
+    "Owned resource leases for subscription/focus; weak editor/workspace/cursor event targets."
+  ]
+}

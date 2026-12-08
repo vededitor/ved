@@ -1,0 +1,14 @@
+module main
+import cursorposition
+fn release(_ u64) {}
+fn main() {
+	workspace := cursorposition.resource(1,release)
+	weak := workspace.downgrade()
+	cursor := cursorposition.new_cursor(&workspace)
+	drop_owned(workspace)
+	assert weak.upgrade() == none
+	assert cursor.position() == none
+	delimiter := ':'
+	rendered := cursor.render(true,.long,&delimiter)
+	assert rendered.buttons.len == 0
+}

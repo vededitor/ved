@@ -1,0 +1,120 @@
+{
+  "module": "sqlezmigrations",
+  "rank": 845,
+  "source_path": "crates/sqlez/src/migrations.rs",
+  "source_blob": "69dba7f0ad632de97b5b4b31afc4189de7290267",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      152
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "eager_exec",
+      "rust_owner": "impl Connection",
+      "source_line": 16,
+      "file": "sqlezmigrations/migrations.v",
+      "symbols": [
+        "Connection.eager_exec",
+        "eager_exec_impl"
+      ]
+    },
+    {
+      "rust": "migrate",
+      "rust_owner": "impl Connection",
+      "source_line": 33,
+      "file": "sqlezmigrations/migrations.v",
+      "symbols": [
+        "Connection.migrate",
+        "migrate_impl"
+      ]
+    },
+    {
+      "rust": "delete_rows_with_orphaned_foreign_key_references",
+      "rust_owner": "impl Connection",
+      "source_line": 112,
+      "file": "sqlezmigrations/migrations.v",
+      "symbols": [
+        "Connection.delete_rows_with_orphaned_foreign_key_references",
+        "delete_orphans"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "// Migrations are constructed by domain, and stored in a table in the connection db with domain name,"
+    },
+    {
+      "source_line": 2,
+      "text": "// effected tables, actual query text, and order."
+    },
+    {
+      "source_line": 3,
+      "text": "// If a migration is run and any of the query texts don't match, the app panics on startup (maybe fallback"
+    },
+    {
+      "source_line": 4,
+      "text": "// to creating a new db?)"
+    },
+    {
+      "source_line": 5,
+      "text": "// Otherwise any missing migrations are run on the connection"
+    },
+    {
+      "source_line": 33,
+      "text": "/// Migrate the database, for the given domain."
+    },
+    {
+      "source_line": 34,
+      "text": "/// Note: Unlike everything else in SQLez, migrations are run eagerly, without first"
+    },
+    {
+      "source_line": 35,
+      "text": "/// preparing the SQL statements. This makes it possible to do multi-statement schema"
+    },
+    {
+      "source_line": 36,
+      "text": "/// updates in a single string without running into prepare errors."
+    },
+    {
+      "source_line": 44,
+      "text": "// Setup the migrations table unconditionally"
+    },
+    {
+      "source_line": 73,
+      "text": "// Reformat completed migrations with the current `sqlformat` version, so that past migrations stored"
+    },
+    {
+      "source_line": 74,
+      "text": "// conform to the new formatting rules."
+    },
+    {
+      "source_line": 81,
+      "text": "// Migration already run. Continue"
+    },
+    {
+      "source_line": 112,
+      "text": "/// Delete any rows that were orphaned by a migration. This is needed"
+    },
+    {
+      "source_line": 113,
+      "text": "/// because we disable foreign key constraints during migrations, so"
+    },
+    {
+      "source_line": 114,
+      "text": "/// that it's possible to re-create a table with the same name, without"
+    },
+    {
+      "source_line": 115,
+      "text": "/// deleting all associated data."
+    }
+  ],
+  "integration_boundaries": [
+    "Native SQLite Connection/query/savepoint adapters execute actual SQL with bound parameters and owned row copies. SQLite handles finalize and close on Drop.",
+    "Missing sqlformat is an explicit SqlFormatter callback; missing_formatter fails instead of approximating migration identity. Mutation approval is a borrowed mutable typed MigrationChangePolicy.",
+    "Ordinary free-function implementations ensure local statement/row owners clean up with current V; native close observer proves successful final close exactly once."
+  ]
+}

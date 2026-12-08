@@ -1,0 +1,14 @@
+module main
+import sqlezmigrations
+fn format_sql(query_text &string) !string { return query_text.clone() }
+fn main() {
+	connection := sqlezmigrations.open_memory(format_sql) or { panic(err) }
+	mut policy := sqlezmigrations.RejectChanges{}
+	domain := 'fixture'.to_owned()
+	migrations := ['CREATE TABLE data(id INTEGER)'.to_owned()]
+	connection.migrate(&domain, &migrations, mut policy) or { panic(err) }
+	connection.migrate(&domain, &migrations, mut policy) or { panic(err) }
+	assert domain == 'fixture' && migrations.len == 1
+	observer := connection.close_observer()
+	assert observer.load() == 0
+}

@@ -1,0 +1,10 @@
+module main
+import cursorposition
+fn release(_ u64) {}
+fn main() {
+	workspace := cursorposition.resource(1,release)
+	cursor := cursorposition.new_cursor(&workspace)
+	moved := cursor
+	println(cursor.position()) // expected: use of moved value: `cursor`
+	println(moved.position())
+}

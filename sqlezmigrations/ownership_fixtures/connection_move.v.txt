@@ -1,0 +1,10 @@
+module main
+import sqlezmigrations
+struct ConnectionOwner { connection sqlezmigrations.Connection }
+fn format_sql(query_text &string) !string { return query_text.clone() }
+fn main() {
+	connection := sqlezmigrations.open_memory(format_sql) or { panic(err) }
+	owner := ConnectionOwner{connection: connection}
+	owner.connection.last_error() or { panic(err) }
+	connection.last_error() or { panic(err) } // expected: use of moved value: `connection`
+}

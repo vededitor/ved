@@ -1,0 +1,129 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c14e93e",
+    "launcher_version": "V 0.5.3 c14e93e",
+    "revision": "c14e93ee0cdade3ba3dde2d89482a8ae28f99278",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "c14e93e",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "9b75f1da6f7f8f27393d65553b765cacca53379f84bed2be37f85c312cb73bac",
+    "ownership_executable_sha256": "9b75f1da6f7f8f27393d65553b765cacca53379f84bed2be37f85c312cb73bac"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch3.py": "e07f1d9d42926e49071af6c361ae1675aced66f882de8555b1f9bc41cb00dd12",
+    "scripts/audit_after800_batch3.py": "71e9e65656d17ebf8feff54c372a7235622870dabc11389f33569a4848f5cbe8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/sqlezmigrations_translation.json": "12dd88ef9f5388cbf6b9e3c502a69ca730788a5dd44d14a80e8412da8daf6180"
+  },
+  "source_audit": {
+    "rank": 845,
+    "module": "sqlezmigrations",
+    "source_path": "crates/sqlez/src/migrations.rs",
+    "source_blob": "69dba7f0ad632de97b5b4b31afc4189de7290267",
+    "production_functions": 3,
+    "production_comment_tokens": 17,
+    "passed": true
+  },
+  "module": {
+    "rank": 845,
+    "module": "sqlezmigrations",
+    "source_path": "crates/sqlez/src/migrations.rs",
+    "source_blob": "69dba7f0ad632de97b5b4b31afc4189de7290267",
+    "production_functions": 3,
+    "production_comment_tokens": 17,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "sqlezmigrations/behavior_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "sqlezmigrations/ownership_fixtures/connection_move.v.txt",
+        "line": 9,
+        "diagnostic": "build/after800_batch3/cursorposition_sqlezmigrations/sqlezmigrations_connection_move.v:9:2: error: use of moved value: `connection`; move occurs because `connection` has type `sqlezmigrations.Connection`, which does not implement `Copy`; value moved to `owner.connection`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "sqlezmigrations/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "sqlezmigrations/behavior_test.v": "49fd170db162fb7099c0b6d53df7c79b861e6cba34fb77247dbe609c3bbe030b",
+    "sqlezmigrations/connection.v": "1859948f2bcd7110df3ebb4cc8b201e4f5401f7a238603ec4d988b5899240e5b",
+    "sqlezmigrations/migrations.v": "41a73f303f4a706ffab9004ee396c71b3adaa533d708ff4e59ea613f65773ef9",
+    "sqlezmigrations/ownership_fixtures/connection_move.v.txt": "272a3c904e682421191b29d91325a1343bbe5ab7936d76cfb016c3dff5674332",
+    "sqlezmigrations/ownership_fixtures/positive.v.txt": "fd19d86561d55d14b4a403b6059347ef61921df414113b2974ab86ee0d582b1d",
+    "sqlezmigrations/source_comments.v": "457636ffaafde0c13954723b5fd3bc9079137ed4864cbbdccfd5567ccf53be6d",
+    "sqlezmigrations/sqlite_abi.h": "3f9197bbe26549c27056eb0593a952db22001434bdc766f62df4a7f7f2d52468"
+  }
+}

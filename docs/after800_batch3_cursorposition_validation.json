@@ -1,0 +1,139 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c14e93e",
+    "launcher_version": "V 0.5.3 c14e93e",
+    "revision": "c14e93ee0cdade3ba3dde2d89482a8ae28f99278",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "c14e93e",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "9b75f1da6f7f8f27393d65553b765cacca53379f84bed2be37f85c312cb73bac",
+    "ownership_executable_sha256": "9b75f1da6f7f8f27393d65553b765cacca53379f84bed2be37f85c312cb73bac"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch3.py": "e07f1d9d42926e49071af6c361ae1675aced66f882de8555b1f9bc41cb00dd12",
+    "scripts/audit_after800_batch3.py": "71e9e65656d17ebf8feff54c372a7235622870dabc11389f33569a4848f5cbe8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/cursorposition_translation.json": "c1034154897d5c70a7bbc51add429f32ac2bacabc12e52226c6fdff6a1a13b43"
+  },
+  "source_audit": {
+    "rank": 847,
+    "module": "cursorposition",
+    "source_path": "crates/go_to_line/src/cursor_position.rs",
+    "source_blob": "29f1c0af1384ea6d3a9127c007123ac33b477c52",
+    "production_functions": 9,
+    "production_comment_tokens": 6,
+    "passed": true
+  },
+  "module": {
+    "rank": 847,
+    "module": "cursorposition",
+    "source_path": "crates/go_to_line/src/cursor_position.rs",
+    "source_blob": "29f1c0af1384ea6d3a9127c007123ac33b477c52",
+    "production_functions": 9,
+    "production_comment_tokens": 6,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "cursorposition/behavior_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "cursorposition/ownership_fixtures/move.v.txt",
+        "line": 8,
+        "diagnostic": "build/after800_batch3/cursorposition_sqlezmigrations/cursorposition_move.v:8:10: error: use of moved value: `cursor`; move occurs because `cursor` has type `cursorposition.CursorPosition`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "uiicon": {
+        "uiicon/README.md": "6744aef4e0789be369938f6b8fe067a10f19bae708b84915f5c64d4cb9d83ec8",
+        "uiicon/behavior_test.v": "67645d504b6c5cabd65a13a4dd59f835d31e72bc41dc2739196f8a59b3efef09",
+        "uiicon/icon.v": "62bca1d57c96a578206d7dde0094dcbffb2bfbeed8ef99d958df37e75b6740c6",
+        "uiicon/ownership_checks/counters.h": "df63bc316a95452258ba298336a260c6e6549e942a7f65ccf41076aaca2e962b",
+        "uiicon/ownership_fixtures/builder_move.v.txt": "e142a24241212320fdff5b9d1c72092f1fc554b2c9116f27014b3c48486aac9d",
+        "uiicon/ownership_fixtures/positive.v.txt": "2a5149f90f88e541fc117be2d2f45cf71d863b33e71847d4f499ff73be934bba",
+        "uiicon/source_comments.v": "cd9c8da4565b370609bb7bd6d65187e0af1e9df713eb6881065b5bbac43e0935"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "cursorposition/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "cursorposition/README.md": "558656f570159e98a596d48e00e336ebc5287a52c2815b31912c47926d288b37",
+    "cursorposition/behavior_test.v": "565a2276e7e3a1a133259d40a0427c3586a993516bda26bae8fdbf2e63eea6bf",
+    "cursorposition/cursor.v": "dee516587458bf3b5f1c26d592f541734ba539b9b14641050dacea0a98e7485f",
+    "cursorposition/ownership_checks/counters.h": "701f9f2b8bd09944e321097882fdbb79a64d4be53dccdd2fc6ab2009ca17c244",
+    "cursorposition/ownership_fixtures/move.v.txt": "a1a9fb0370f29b6b5b21fce8a7ba286e2f079aade64a08ceb6a03cdf94613cf9",
+    "cursorposition/ownership_fixtures/positive.v.txt": "cbcc56ae073fa5a937d335820b72abde5c6922b2f0e9eaf8a9e3a777ef31e960",
+    "cursorposition/source_comments.v": "1ddac922b30161679d2d64621a1217dbf531da6b0a0e000a06be2ef69cc93ac7"
+  }
+}
