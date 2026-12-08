@@ -1,0 +1,11 @@
+import gitstashpicker
+import sync.arc
+fn main() {
+	repo := arc.new(gitstashpicker.Repository{id:1})
+	workspace := arc.new(gitstashpicker.Workspace{id:2})
+	mut runtime := gitstashpicker.Runtime{}
+	mut list := gitstashpicker.new_list(repo.clone(),workspace.downgrade(),34,arc.new(gitstashpicker.ListToken{id:10}),arc.new(gitstashpicker.PickerToken{id:20}),arc.new(gitstashpicker.FocusToken{id:30}),mut runtime)
+	task := runtime.initial_loads.pop_left()
+	assert task.complete(mut list,mut runtime)
+	assert list.delegate.match_count() == 0 && repo.strong_count() == 2
+}

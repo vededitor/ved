@@ -1,0 +1,135 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 2ca397c (direct ownership driver)",
+    "launcher_version": null,
+    "revision": "2ca397c45647f94f834dc5397c6f2c1c253552e0",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "2ca397c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "448f4c3f133f2cd960dc7a36313f2be3321dea825033ae92e333548aa73adb6c",
+    "ownership_executable_sha256": "448f4c3f133f2cd960dc7a36313f2be3321dea825033ae92e333548aa73adb6c"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch14.py": "a8e43885f5171db29535e1b4848bd8b97140eec77a8c918f3f792fc6271f5f85",
+    "scripts/audit_top800_after400_batch14.py": "6af88668fdb91d50c7df70e78c86c47f53e6bf83e1f796266553c51df234c8a2",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/gitstashpicker_translation.json": "606ccc7178992ca3cb8cd69ce46d6ead3227e38f32f3b555458ed5102265a79c"
+  },
+  "source_audit": {
+    "rank": 517,
+    "module": "gitstashpicker",
+    "source_path": "crates/git_ui/src/stash_picker.rs",
+    "source_blob": "477f3fab157653bc42798a401632607aa7af5eb0",
+    "production_functions": 27,
+    "production_comment_tokens": 2,
+    "passed": true
+  },
+  "module": {
+    "rank": 517,
+    "module": "gitstashpicker",
+    "source_path": "crates/git_ui/src/stash_picker.rs",
+    "source_blob": "477f3fab157653bc42798a401632607aa7af5eb0",
+    "production_functions": 27,
+    "production_comment_tokens": 2,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "gitstashpicker/stash_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "gitstashpicker/ownership_fixtures/repository_move.v.txt",
+        "line": 9,
+        "diagnostic": "build/top800_after400_batch14/gitstashpicker/gitstashpicker_repository_move.v:9:10: error: use of moved value: `repo`; move occurs because `repo` has type `arc.Arc[gitstashpicker.Repository]`, which does not implement `Copy`; value moved into function `gitstashpicker.new_list`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "fuzzymatcher": {
+        "fuzzymatcher/behavior_test.v": "c1ebdfa4b55c8a843626dfd7c3acbd5dbdaaf969efab3c09eb6bf6692bc3f1a3",
+        "fuzzymatcher/generate_unicode.py": "912b666a0c8ba75268cd7735a4944d0f1615f782bdaac64751eeb977e5b02c50",
+        "fuzzymatcher/matcher.v": "6e1a4b13594200cb2418f2cd22d225b4d750ff5bee954772c42ab84caec30ed8",
+        "fuzzymatcher/ownership_fixtures/moved_matcher.v.txt": "25f6d6715eaf427ff186df00a27ae08918b7b06088fef0ca2f72dd73418250e8",
+        "fuzzymatcher/ownership_fixtures/positive.v.txt": "dc407924be2a4351715d4bda51682b1289e72d918880ffd11064683e5e04c0e8",
+        "fuzzymatcher/source_comments.v": "336e6c4ce212047d2156988e3eb1ddf192b85f6f563985acc94ebd0fd8fdd60f",
+        "fuzzymatcher/unicode_properties.v": "dd4df1260a15bd3d43a2626cd379ad84013e8b34727977adccd3e9d8c9a77fa7"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "gitstashpicker/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "gitstashpicker/ownership_fixtures/positive.v.txt": "956762c8bb1e10376b9a8d63a5ec60801a1745b529dc889b6d909eb751356085",
+    "gitstashpicker/ownership_fixtures/repository_move.v.txt": "34df92a38eb7e10ad0e9fc3c6a0a5d8828950e409ed57c81458b68fdb72cd38b",
+    "gitstashpicker/stash.v": "18867fed90a2b11391f859053a2bc84542035c9d3b56320e17bdd61bff6904c4",
+    "gitstashpicker/stash_test.v": "36f709cd2b1f0062d42bc7bc518d3f81d34028e0a2336c5cc0430d0081d1ec58"
+  }
+}
