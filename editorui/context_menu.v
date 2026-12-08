@@ -81,18 +81,41 @@ fn (mut editor Editor) open_tab_menu_from_keyboard() {
 
 fn (mut editor Editor) open_document_menu(x f64, y f64) ! {
 	editor.focus_document()
-	editor.mouse_selection = MouseSelection{}
 	active := editor.active_tab
 	hit := editor.mouse_hit(x, y, .character)!
 	offset := hit.range.start
-	selection := editor.tabs[active].document.selection_range()
-	if selection.start == selection.end || offset < selection.start || offset > selection.end {
+	range := editor.tabs[active].document.selection_range()
+	if range.start == range.end || offset < range.start || offset > range.end {
 		editor.tabs[active].document.set_cursor(offset, false)
 		editor.tabs[active].preferred_x = -1
 		editor.tabs[active].caret_at_wrap_end = hit.at_wrap_end
 		editor.changed()
 		editor.follow_cursor = false
 	}
+	editor.begin_document_menu(x, y)
+}
+
+fn (mut editor Editor) open_document_menu_at_caret() ! {
+	editor.focus_document()
+	editor.ensure_visible()!
+	caret := editor.caret_display_line()!
+	lines := editor.visible_display_lines()!
+	defer { drop_owned(lines) }
+	row := imax(0, lines.index(caret))
+	text := editor.display_text(caret)
+	defer { drop_owned(text) }
+	document := &editor.tabs[editor.active_tab].document
+	offset := document.cursor - document.line_start(caret.row) - caret.start
+	x := editor.display_caret_x(&text, offset)!
+	top := 48 + f64(row) * editor.line_height
+	below := top + editor.line_height
+	height := context_menu_height(document_menu_items.len)
+	y := if below + height <= editor.height { below } else { top - height }
+	editor.begin_document_menu(x, y)
+}
+
+fn (mut editor Editor) begin_document_menu(x f64, y f64) {
+	editor.mouse_selection = MouseSelection{}
 	editor.context_menu = ContextMenu{ x: x, y: y }
 	editor.begin_prompt(.document_menu, ''.to_owned())
 	editor.move_context_menu_selection(-1, 1)
@@ -113,9 +136,13 @@ fn (editor &Editor) context_menu_enabled(index int) bool {
 		|| document_menu_items[index].command in [.copy, .select_all]
 }
 
+fn context_menu_height(count int) f64 {
+	return f64(context_menu_padding * 2 + count * context_menu_row_height)
+}
+
 fn (editor &Editor) context_menu_bounds() editorplatform.Rect {
 	width := fmin(if editor.prompt == .tab_menu { 208.0 } else { 180.0 }, f64(editor.width))
-	height := f64(context_menu_padding * 2 + editor.context_menu_count() * context_menu_row_height)
+	height := context_menu_height(editor.context_menu_count())
 	return editorplatform.Rect{
 		x: fmax(0, fmin(editor.context_menu.x, f64(editor.width) - width))
 		y: fmax(0, fmin(editor.context_menu.y, f64(editor.height) - height))

@@ -1187,11 +1187,31 @@ wait_for_tab 'text-menu.txt *'
 wait_for_clipboard 'café text'
 xdotool key --clearmodifiers ctrl+s
 wait_for_file_bytes "$menu_file" $'\n'
-xdotool mousemove --window "$window_id" 322 54 click 3
-xdotool key --clearmodifiers Down Down Return
+xdotool key --clearmodifiers Menu Down Down Return
 wait_for_tab 'text-menu.txt *'
 xdotool key --clearmodifiers ctrl+s
 wait_for_file_bytes "$menu_file" $'café text\n'
+printf 'clipboard sentinel' | xclip -selection clipboard -in
+# Send the physical F10 keycode because xdotool's keysym lookup can add Alt.
+f10_keycode="$(python3 - <<'PY'
+import ctypes
+
+x11 = ctypes.CDLL('libX11.so.6')
+x11.XOpenDisplay.argtypes = [ctypes.c_char_p]
+x11.XOpenDisplay.restype = ctypes.c_void_p
+x11.XKeysymToKeycode.argtypes = [ctypes.c_void_p, ctypes.c_ulong]
+x11.XKeysymToKeycode.restype = ctypes.c_ubyte
+x11.XCloseDisplay.argtypes = [ctypes.c_void_p]
+display = x11.XOpenDisplay(None)
+assert display, 'Cannot open the X11 display'
+keycode = x11.XKeysymToKeycode(display, 0xffc7)
+x11.XCloseDisplay(display)
+assert keycode, 'F10 is missing from the X11 keymap'
+print(keycode)
+PY
+)"
+xdotool key --clearmodifiers ctrl+Home shift+End "ctrl+shift+$f10_keycode" Down Return
+wait_for_clipboard 'café text'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi
@@ -1200,4 +1220,4 @@ done
 if kill -0 "$editor_pid" 2>/dev/null; then printf 'Editor failed to close.\n' >&2; exit 1; fi
 wait "$editor_pid"
 editor_pid=""
-printf 'X11 application: project browsing, refresh, active file reveal, project and tab context menus, path copy, file creation, rename and move, search, tabs, navigation, line editing, clipboard, Save and Save All, undo, resize and close passed\n'
+printf 'X11 application: project browsing, refresh, active file reveal, context menus, path copy, file creation, rename and move, search, tabs, navigation, line editing, clipboard, Save and Save All, undo, resize and close passed\n'

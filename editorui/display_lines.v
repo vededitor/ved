@@ -147,6 +147,13 @@ fn (mut editor Editor) caret_display_line() !DisplayLine {
 	return line
 }
 
+fn (mut editor Editor) display_caret_x(text &string, offset int) !f64 {
+	measured := editor.window.caret_x(text, editor.font_size, offset)!
+	tab := &editor.tabs[editor.active_tab]
+	x := if tab.soft_wrap { fmin(measured, fmax(0, editor.text_view_width() - 2)) } else { measured - tab.scroll_x }
+	return f64(editor.text_view_left()) + x
+}
+
 fn (mut editor Editor) set_display_caret(line DisplayLine, column int, extend bool) {
 	active := editor.active_tab
 	editor.tabs[active].document.set_cursor(editor.tabs[active].document.line_start(line.row) + column, extend)

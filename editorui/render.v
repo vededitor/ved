@@ -89,9 +89,8 @@ pub fn (mut editor Editor) frame() ! {
 		editor.window.draw_colored_text(&text, viewport.x - editor.tabs[active].scroll_x, y, editor.font_size, foreground, &colors)!
 		if caret_line := caret {
 			if caret_line == line {
-				x := editor.window.caret_x(&text, editor.font_size, editor.tabs[active].document.cursor - start)!
-				local_x := if editor.tabs[active].soft_wrap { fmin(x, fmax(0, viewport.width - 2)) } else { x - editor.tabs[active].scroll_x }
-				editor.window.fill_rect(editorplatform.Rect{ x: viewport.x + local_x, y: y, width: 2, height: editor.line_height - 3 }, accent)!
+				x := editor.display_caret_x(&text, editor.tabs[active].document.cursor - start)!
+				editor.window.fill_rect(editorplatform.Rect{ x: x, y: y, width: 2, height: editor.line_height - 3 }, accent)!
 			}
 		}
 	}

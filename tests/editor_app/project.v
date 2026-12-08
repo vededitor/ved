@@ -435,6 +435,9 @@ fn check_project_menu(root &string) ! {
 	send(mut editor, `e`, platform.mod_control | platform.mod_shift, '')
 	send(mut editor, platform.key_f10, platform.mod_shift, '')
 	assert editor.prompt == .project_menu
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, platform.key_menu, 0, '')
+	assert editor.prompt == .project_menu
 	editor.handle_event(&platform.Event{ kind: .focus, focused: false })!
 	assert editor.prompt == .none
 	println('editor integration: sidebar context menu targets clicked entries and the project root, supports keyboard input, and dismisses safely')

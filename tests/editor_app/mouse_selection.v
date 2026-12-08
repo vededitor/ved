@@ -119,5 +119,35 @@ fn check_document_context_menu() ! {
 	send(mut editor, platform.key_down, 0, '')
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .none && editor.document().selected_text() == text
-	println('editor integration: text context menu handles selection, mouse routing, dismissal, and read-only actions')
+
+	editor.go_to_location(editorapp.FileLocation{ line: 1 })
+	send(mut editor, platform.key_end, platform.mod_shift, '')
+	open_command_palette(mut editor, 'Open Editor Context Menu')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .document_menu && editor.document().selected_text() == first
+	editor.frame()!
+	// The menu opens below the caret at the end of the first display row.
+	caret_x := 64 + editor.window.caret_x(&first, 16, first.len)!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: caret_x + 12, y: second_y + 42 })!
+	assert editor.prompt == .none && editor.status.contains('OS clipboard')
+	assert editor.document().anchor == anchor && editor.document().cursor == cursor
+	println('editor integration: text context menu preserves selection and routes mouse, palette, and read-only actions')
+}
+
+fn check_keyboard_context_menu_at_wrap_boundary() ! {
+	text := 'soft wrap '.repeat(16)
+	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(260, 240)!, 260, 240)!
+	send(mut editor, `z`, platform.mod_control | platform.mod_alt, '')
+	send(mut editor, platform.key_end, platform.mod_shift, '')
+	anchor := editor.document().anchor
+	cursor := editor.document().cursor
+	assert anchor == 0 && cursor > 0 && cursor < text.len
+	send(mut editor, platform.key_f10, platform.mod_control | platform.mod_shift, '')
+	editor.frame()!
+	assert editor.prompt == .document_menu
+	assert editor.document().anchor == anchor && editor.document().cursor == cursor
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, platform.key_home, 0, '')
+	assert editor.prompt == .none && editor.document().cursor == 0
+	println('editor integration: keyboard context menu preserves the caret at a soft wrap boundary')
 }

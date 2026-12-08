@@ -9,6 +9,7 @@ enum EditorCommand {
 	open_path
 	open_selected_file
 	open_file_at_caret
+	open_document_context_menu
 	find_file
 	go_to_file_symbol
 	go_to_symbol_under_caret
@@ -208,6 +209,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.open_file_at_caret {
 			editor.open_file_at_caret() or { editor.report(err.msg()) }
+			return
+		}
+		.open_document_context_menu {
+			editor.open_document_menu_at_caret()!
 			return
 		}
 		.find_file {

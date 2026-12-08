@@ -28,6 +28,7 @@ fn start() ! {
 			help := 'Usage: zed-editor [path ...]\n       zed-editor --render output.png [path ...]\n\n' +
 				'Shortcuts: Ctrl+O open file or folder, Ctrl+Shift+E focus or hide the project,\n' +
 				'Ctrl+Shift+P opens the Command Palette.\n' +
+				'Ctrl+Shift+F10 opens the editor context menu.\n' +
 				'Ctrl+P find file, Ctrl+N new, Ctrl+S save, Ctrl+Shift+S save as,\n' +
 				'Ctrl+Z undo, Ctrl+Shift+Z redo, Ctrl+A select all, Ctrl+C/X/V clipboard,\n' +
 				'Ctrl+Alt+V pastes above the current or first selected line.\n' +

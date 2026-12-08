@@ -87,7 +87,7 @@ Ctrl+Tab and Ctrl+Shift+Tab use the physical Ctrl key on both platforms.
 | Restore an earlier or later caret or selection | **Undo Selection** / **Redo Selection** in the Command Palette |
 | Protect the active tab from edits | **Toggle Read-Only Mode** in the Command Palette |
 | Select all / copy / cut / paste | Ctrl+A / Ctrl+C / Ctrl+X / Ctrl+V |
-| Open the editor text menu | Right-click the text area, or Control-click on macOS |
+| Open the editor text menu | Ctrl+Shift+F10, **Open Editor Context Menu** in the Command Palette, or right-click the text area |
 | Cut text through the end of the line | **Cut to End of Line** in the Command Palette |
 | Paste above the current or first selected line | Ctrl+Alt+V |
 | Paste with the current line’s indentation | **Paste with Matching Indentation** in the Command Palette |
@@ -157,9 +157,12 @@ File and search prompts are keyboard-operated single-line fields. Enter submits
 and Escape cancels. Ctrl+A selects the field; clipboard shortcuts work there.
 
 The editor text menu offers **Cut**, **Copy**, **Paste**, and **Select All**.
-Opening it inside a selection keeps the selection. Elsewhere it moves the
-caret to the clicked position. Use the mouse or the arrow keys and Enter to
-choose an item. Read-only tabs disable Cut and Paste.
+Keyboard access opens the menu at the caret and keeps the current selection.
+On Linux you can also use the Menu key, which opens the sidebar menu when
+the sidebar has focus. On macOS you can also Control-click the text area.
+A click inside the selection keeps it. Elsewhere it moves the caret to the
+clicked position. Use the mouse or the arrow keys and Enter to choose an
+item. Read-only tabs disable Cut and Paste.
 
 **Use Selection for Find** sets the current tab’s Find query from a single-line
 selection or the word at the caret. It keeps the caret and selection in place
@@ -941,6 +944,13 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+Keyboard access to the editor context menu passed live AppKit and Linux arm64
+X11 checks. The Linux Menu key pasted into the document, and Ctrl+Shift+F10
+copied selected text. Integration tests covered menu placement, soft-wrap
+boundaries, and sidebar focus. Ownership checks and ASan/UBSan passed with
+unmodified upstream **V 0.5.3 7c46e01** at source revision
+`7c46e01540dafe5a10b35348e4b31497ffacb533`.
 
 The editor text context menu passed live AppKit Cut and Undo and a Linux arm64
 X11 Cut, Paste, and Save round trip. Application tests covered selection
