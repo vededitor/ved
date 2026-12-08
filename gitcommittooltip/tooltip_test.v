@@ -52,9 +52,19 @@ fn test_avatar_guard_cache_key_sizes_and_async_asset_lifetime() {
 	runtime.complete_asset(&asset, url.clone())
 	assert avatar.avatar(mut runtime) or { '' } == url
 	assert runtime.asset_requests.len == 1
+	details := CommitDetails{ sha: sha.clone(), author_email: 'mail@example.com', message: ParsedCommitMessage{ remote: remote.clone() } }
+	borrowed := avatar_from_details(&details)
+	assert (borrowed.avatar(mut runtime) or { '' }) == url
+	loaded_view := borrowed.render(mut runtime)
+	assert !loaded_view.fallback && (loaded_view.url or { '' }) == url
+	assert retains_remote_url(&details)
+
 	unsupported := GitRemote{ host_name: 'unsupported' }
 	other := new_avatar(&sha, 'mail', &unsupported)
 	assert other.avatar(mut runtime) == none && runtime.asset_requests.len == 1
+	missing_client := arc.new(HttpClient{})
+	missing_task := load(asset.clone(), missing_client.clone())
+	assert missing_task.run() == none && missing_client.strong_count() == 1
 }
 
 fn test_tooltip_render_message_summary_and_actions() {
@@ -152,8 +162,8 @@ fn test_fetch_askpass_success_errors_cancellation_and_expiry() {
 	assert runtime.fetch_started.len == 1 && runtime.window_refreshes == 2
 	runtime.repository_states[1] = .idle
 	failing := fetch_unshallow(repo.clone(), workspace.downgrade(), mut runtime)
-	failing.complete(FetchResult{ error_message: 'remote failed' }, mut runtime) or { assert err.msg() == 'git fetch --unshallow failed' }
-	assert runtime.toasts.last().error && runtime.toasts.last().operation == 'fetch --unshallow'
+	failing.complete(FetchResult{ error_message: 'remote failed'.clone() }, mut runtime) or { assert err.msg() == 'git fetch --unshallow failed' }
+	assert runtime.toasts.last().error && runtime.toasts.last().operation == 'fetch --unshallow' && runtime.toasts.last().message == 'remote failed'
 	runtime.repository_states[1] = .idle
 	cancelled := fetch_unshallow(repo.clone(), workspace.downgrade(), mut runtime)
 	cancelled.complete(FetchResult{ canceled: true }, mut runtime) or { assert err.msg() == 'git fetch --unshallow failed' }
@@ -162,4 +172,13 @@ fn test_fetch_askpass_success_errors_cancellation_and_expiry() {
 	expired := fetch_unshallow(repo.clone(), dead_workspace(), mut runtime)
 	expired.complete(FetchResult{ error_message: 'ignored after workspace drop' }, mut runtime) or { panic(err) }
 	assert runtime.toasts.len == before && repo.strong_count() == 1 && workspace.strong_count() == 1
+}
+
+fn retains_remote_url(details &CommitDetails) bool {
+	if details.message != none {
+		if details.message.remote != none {
+			return details.message.remote.repository_url == 'https://example.com'
+		}
+	}
+	return false
 }

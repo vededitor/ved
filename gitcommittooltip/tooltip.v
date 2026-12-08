@@ -179,9 +179,14 @@ pub fn (avatar &CommitAvatar['a]) avatar['a](mut runtime Runtime) ?string {
 }
 
 fn use_avatar(remote &GitRemote, sha &string, email ?string, mut runtime Runtime) ?string {
-	if !remote.supports_avatars { return none }
+	if !remote.supports_avatars {
+		drop_owned(email)
+		return none
+	}
 	asset := new_avatar_asset(remote.clone(), sha.clone(), email)
-	return runtime.use_asset(&asset)
+	url := runtime.use_asset(&asset)
+	drop_owned(asset)
+	return url
 }
 
 pub struct CommitAvatarAsset implements Owned, IClone {
@@ -208,7 +213,10 @@ pub:
 
 fn no_release(_ u64) {}
 
-fn unavailable_avatar(_ u64, _ &GitRemote, _ &string, _ ?string) ?string { return none }
+fn unavailable_avatar(_ u64, _ &GitRemote, _ &string, email ?string) ?string {
+	drop_owned(email)
+	return none
+}
 
 pub fn (mut client HttpClient) drop() { client.release(client.id) }
 
@@ -493,9 +501,11 @@ pub:
 }
 
 pub fn (tooltip &CommitTooltip) render(mut runtime Runtime) RenderedTooltip {
-	avatar := avatar_from_details(&tooltip.commit).render(mut runtime)
+	avatar_source := avatar_from_details(&tooltip.commit)
+	avatar := avatar_source.render(mut runtime)
+	drop_owned(avatar_source)
 	short := if tooltip.commit.sha.len >= short_sha_length && (tooltip.commit.sha.len == short_sha_length || (tooltip.commit.sha[short_sha_length] & 0xc0) != 0x80) {
-		tooltip.commit.sha[..short_sha_length].clone()
+		tooltip.commit.sha[..short_sha_length]
 	} else {
 		tooltip.commit.sha.clone()
 	}
@@ -541,7 +551,9 @@ fn trim_end_unicode(text &string) string {
 	runes := text.runes()
 	mut end := runes.len
 	for end > 0 && unicode.is_space(runes[end - 1]) { end-- }
-	return runes[..end].string()
+	result := runes[..end].string()
+	drop_owned(runes)
+	return result
 }
 
 pub enum TooltipAction {
@@ -618,9 +630,11 @@ pub:
 
 pub fn (task FetchTask) complete(result FetchResult, mut runtime Runtime) ! {
 	finish_fetch(&task, &result, mut runtime) or {
+		drop_owned(result)
 		drop_owned(task)
 		return err
 	}
+	drop_owned(result)
 	drop_owned(task)
 }
 
@@ -658,9 +672,12 @@ fn use_details_avatar(details &CommitDetails, sha &string, email ?string, mut ru
 	if details.message != none {
 		if details.message.remote != none {
 			remote := details.message.remote.clone()
-			return use_avatar(&remote, sha, email, mut runtime)
+			url := use_avatar(&remote, sha, email, mut runtime)
+			drop_owned(remote)
+			return url
 		}
 	}
+	drop_owned(email)
 	return none
 }
 
@@ -675,8 +692,12 @@ fn message_pull_request(commit &CommitDetails) ?PullRequest {
 
 fn message_subject(commit &CommitDetails) string {
 	text := message_text(commit)
-	first := text.split('\n')[0]
-	return trim_end_unicode(&first)
+	parts := text.split('\n')
+	first := parts[0].clone()
+	result := trim_end_unicode(&first)
+	drop_owned(first)
+	drop_owned(parts)
+	return result
 }
 
 fn (tooltip &CommitTooltip) cloned_reveal_file() ?string {
