@@ -670,6 +670,8 @@ Use Left and Right to select a path component within the row. Right-click a
 component to act on that folder.
 Indent guides connect nested rows on macOS and highlight the selected branch.
 Option-click a guide to collapse its folder.
+Parent folders pin to the top as you scroll through a branch. Click a pinned
+folder to scroll back to it.
 Drag the divider between the sidebar and editor to change the sidebar's width.
 The window remembers the chosen width when you hide and reopen the sidebar.
 Scroll sideways over the sidebar or drag its horizontal scrollbar to read

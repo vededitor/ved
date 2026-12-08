@@ -24,7 +24,7 @@ fn (mut editor Editor) clear_project_hover() {
 	editor.needs_redraw = true
 }
 
-fn (editor &Editor) hoverable_project_row(x f64, y f64) ?int {
+fn (editor &Editor) hoverable_project_row(x f64, y f64) ?ProjectRowHit {
 	if !editor.focused || editor.prompt != .none || !editor.project_contains(x, y) { return none }
 	if extent := editor.project.horizontal_extent {
 		if extent > editor.project_width() && contains_point(editor.project_scrollbar_track(), x, y) {
@@ -39,12 +39,13 @@ fn (mut editor Editor) track_project_hover(event &editorplatform.Event) {
 		editor.clear_project_hover()
 		return
 	}
-	row := editor.hoverable_project_row(event.x, event.y) or {
+	hit := editor.hoverable_project_row(event.x, event.y) or {
 		editor.clear_project_hover()
 		return
 	}
+	row := hit.index
 	guide := $if macos {
-		editor.project_guide_at(row, event.x, event.y) or { -1 }
+		if hit.sticky { -1 } else { editor.project_guide_at(row, event.x, event.y) or { -1 } }
 	} $else {
 		-1
 	}
@@ -71,8 +72,8 @@ fn (mut editor Editor) track_project_hover(event &editorplatform.Event) {
 
 fn (mut editor Editor) advance_project_hover(now i64) {
 	hover := editor.project.hover or { return }
-	row := editor.hoverable_project_row(hover.x, hover.y) or { -1 }
-	if row != hover.row {
+	hit := editor.hoverable_project_row(hover.x, hover.y) or { ProjectRowHit{ index: -1 } }
+	if hit.index != hover.row {
 		editor.clear_project_hover()
 	} else if !hover.show_path && now - hover.started_at >= project_tooltip_delay_ms {
 		editor.project.hover = ProjectHover{ ...hover, show_path: true }
@@ -93,12 +94,12 @@ fn project_tooltip_path(path &string) string {
 fn (mut editor Editor) draw_project_tooltip() ! {
 	hover := editor.project.hover or { return }
 	if !hover.show_path { return }
-	row := editor.hoverable_project_row(hover.x, hover.y) or { return }
-	if row != hover.row { return }
+	hit := editor.hoverable_project_row(hover.x, hover.y) or { return }
+	if hit.index != hover.row { return }
 	max_width := fmin(288, f64(editor.width - 32))
 	max_rows := (editor.height - 24) / project_tooltip_line_height
 	if max_width <= 0 || max_rows < 2 { return }
-	entry := &editor.project.tree.entries[editor.project.rows[row].last]
+	entry := &editor.project.tree.entries[editor.project.rows[hit.index].last]
 	path := project_tooltip_path(&entry.path)
 	defer { drop_owned(path) }
 	starts := editor.window.wrap_ui_starts(&path, project_tooltip_font_size, max_width)!

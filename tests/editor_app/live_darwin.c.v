@@ -351,6 +351,38 @@ fn check_live_project_tooltip(directory &string) ! {
 	println('editor integration: AppKit pointer motion shows and dismisses the project path tooltip')
 }
 
+fn check_live_project_sticky_rows(directory &string) ! {
+	project := os.join_path(*directory, 'AppKit pinned parents')
+	source := os.join_path(project, 'source', 'tooling')
+	os.mkdir_all(source)!
+	for index in 0 .. 20 {
+		os.write_file(os.join_path(source, 'file${index:02}.txt'), 'entry ${index}')!
+	}
+	window := platform.open('Zed V pinned project test'.to_owned(), 740, 420)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), window, 740, 420)!
+	defer { editor.window.drop() }
+	editor.open_path(project.clone())!
+	left := project_left(editor.window.width)
+	// Expand through AppKit and scroll several rows out of view.
+	assert C.zp_test_send_primary_click(left + 52, 50, 1, 0) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert C.zp_test_send_primary_click(left + 52, 50, 0, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
+	editor.handle_event(&platform.Event{ kind: .scroll, x: left + 52, y: 100, wheel_y: 2 })!
+	editor.frame()!
+	assert C.zp_test_send_primary_click(left + 52, 50, 1, 0) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert C.zp_test_send_primary_click(left + 52, 50, 0, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
+	assert editor.document().path.len == 0
+	assert C.zp_test_send_primary_click(left + 52, 74, 1, 0) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert C.zp_test_send_primary_click(left + 52, 74, 0, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
+	assert editor.document().text() == 'entry 0'
+	println('editor integration: AppKit clicks return from a pinned folder to its first file')
+}
+
 fn check_live_save_panel(directory &string) ! {
 	project := os.join_path(*directory, 'save panel project')
 	os.mkdir_all(project)!

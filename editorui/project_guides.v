@@ -13,6 +13,10 @@ fn (editor &Editor) active_project_guide() int {
 	return (*rows)[selected].parent
 }
 
+fn (editor &Editor) project_guide_x(depth int) f64 {
+	return f64(editor.project_left() + 15 + depth * macos_project_indent) - editor.project.scroll_x
+}
+
 // Split the guide into visible row segments so it paints over row backgrounds
 // and keeps its endpoints when the rest of the branch scrolls out of view.
 fn (editor &Editor) project_guide_bounds(index int, parent int) editorplatform.Rect {
@@ -22,10 +26,21 @@ fn (editor &Editor) project_guide_bounds(index int, parent int) editorplatform.R
 	top := if index > 0 && (*rows)[index - 1].depth > depth { 0 } else { 4 }
 	bottom := if index + 1 < rows.len && (*rows)[index + 1].depth > depth { 0 } else { 4 }
 	return editorplatform.Rect{
-		x: f64(editor.project_left() + 15 + depth * macos_project_indent) - editor.project.scroll_x
+		x: editor.project_guide_x(depth)
 		y: y + top
 		width: 1
 		height: project_row_height - top - bottom
+	}
+}
+
+fn (mut editor Editor) draw_sticky_project_guides(row ProjectRow, y f64) ! {
+	for depth in 0 .. row.depth {
+		editor.window.fill_rect(editorplatform.Rect{
+			x: editor.project_guide_x(depth)
+			y: y
+			width: 1
+			height: project_row_height
+		}, editor.theme.project_guide)!
 	}
 }
 

@@ -241,6 +241,11 @@ fn (mut editor Editor) reveal_project_selection() {
 		editor.project.scroll = selected - editor.project_rows() + 1
 	}
 	editor.scroll_project(0)
+	for editor.project.scroll > 0 {
+		sticky := editor.project_sticky_rows()
+		if selected >= editor.project.scroll + sticky.count { break }
+		editor.project.scroll = imax(0, imin(editor.project.scroll - 1, selected - sticky.count))
+	}
 }
 
 fn (mut editor Editor) refresh_project() {
@@ -307,21 +312,20 @@ fn (editor &Editor) project_contains(x f64, y f64) bool {
 	return x >= left && x < left + editor.project_width() && y >= 0 && y < editor.height - 27
 }
 
-fn (editor &Editor) project_row_at(y f64) ?int {
+fn (editor &Editor) project_row_at(y f64) ?ProjectRowHit {
 	if y < tab_bar_height { return none }
-	row := int(y - tab_bar_height) / project_row_height
-	index := editor.project.scroll + row
-	if row >= editor.project_rows() || index >= editor.project.rows.len { return none }
-	return index
+	slot := int(y - tab_bar_height) / project_row_height
+	if slot >= editor.project_rows() || editor.project.scroll + slot >= editor.project.rows.len { return none }
+	return editor.project_row_in_slot(slot, editor.project_sticky_rows())
 }
 
 fn (mut editor Editor) project_entry_at(x f64, y f64) ?int {
-	index := editor.project_row_at(y) or { return none }
+	hit := editor.project_row_at(y) or { return none }
 	if editor.project.scroll_x > 0 {
 		limit := editor.project_horizontal_limit() or { return none }
 		editor.project.scroll_x = fmin(editor.project.scroll_x, limit)
 	}
-	return editor.project_component_at(editor.project.rows[index], x)
+	return editor.project_component_at(editor.project.rows[hit.index], x)
 }
 
 fn (mut editor Editor) click_project(x f64, y f64, modifiers u32) {
@@ -330,14 +334,18 @@ fn (mut editor Editor) click_project(x f64, y f64, modifiers u32) {
 		if x >= editor.project_left() + editor.project_width() - project_refresh_width { editor.refresh_project() }
 		return
 	}
+	hit := editor.project_row_at(y) or { return }
+	if hit.sticky {
+		editor.project.scroll = hit.index - hit.slot
+		editor.scroll_project(0)
+		return
+	}
 	$if macos {
 		if modifiers & editorplatform.mod_alt != 0 {
-			if row := editor.project_row_at(y) {
-				if parent := editor.project_guide_at(row, x, y) {
-					editor.select_project_row(parent)
-					editor.toggle_project_folder(editor.project.selected)
-					return
-				}
+			if parent := editor.project_guide_at(hit.index, x, y) {
+				editor.select_project_row(parent)
+				editor.toggle_project_folder(editor.project.selected)
+				return
 			}
 		}
 	}
@@ -453,25 +461,37 @@ fn (mut editor Editor) draw_project() ! {
 		empty := if editor.project.tree.available() { 'No files to display' } else { 'Project folder unavailable' }
 		editor.window.draw_ui_text(&empty, left + 12, tab_bar_height + 8, 13, editor.theme.muted)!
 	}
-	last := imin(editor.project.rows.len, editor.project.scroll + editor.project_rows())
+	visible := imin(editor.project.rows.len - editor.project.scroll, editor.project_rows())
+	sticky := editor.project_sticky_rows()
 	active_guide := $if macos { editor.active_project_guide() } $else { -1 }
 	hovered_guide := if hover := editor.project.hover { hover.guide } else { -1 }
-	for index in editor.project.scroll .. last {
-		y := tab_bar_height + (index - editor.project.scroll) * project_row_height
+	for slot in 0 .. visible {
+		hit := editor.project_row_in_slot(slot, sticky)
+		index := hit.index
+		y := tab_bar_height + slot * project_row_height
 		row := editor.project.rows[index]
 		entry := &editor.project.tree.entries[row.last]
 		x := editor.project_icon_x(row)
-		selected := editor.project.selected >= row.first && editor.project.selected <= row.last
 		open := entry.path == editor.tabs[editor.active_tab].document.path
-		if selected && (editor.project.focused || open) {
-			editor.window.fill_rect(editorplatform.Rect{ x: rows_left, y: y, width: width - 1, height: project_row_height }, editor.theme.selection)!
-		} else if hover := editor.project.hover {
-			if hover.row == index {
-				editor.window.fill_rect(editorplatform.Rect{ x: rows_left, y: y, width: width - 1, height: project_row_height }, editor.theme.project_hover)!
+		selected := editor.project.selected >= row.first && editor.project.selected <= row.last
+			&& (editor.project.focused || open)
+		hovered := if hover := editor.project.hover { hover.row == index } else { false }
+		if selected || hovered || hit.sticky {
+			color := if selected {
+				editor.theme.selection
+			} else if hit.sticky {
+				if hovered { editor.theme.project_sticky_hover } else { editor.theme.project_sticky }
+			} else {
+				editor.theme.project_hover
 			}
+			editor.window.fill_rect(editorplatform.Rect{ x: rows_left, y: y, width: width - 1, height: project_row_height }, color)!
 		}
 		$if macos {
-			editor.draw_project_guides(index, active_guide, hovered_guide)!
+			if hit.sticky {
+				editor.draw_sticky_project_guides(row, y)!
+			} else {
+				editor.draw_project_guides(index, active_guide, hovered_guide)!
+			}
 			editor.window.draw_project_icon(&entry.name, entry.folder, entry.expanded, x,
 				y + (project_row_height - 16) / 2, editor.theme.muted)!
 		} $else {
@@ -481,6 +501,10 @@ fn (mut editor Editor) draw_project() ! {
 			}
 		}
 		editor.draw_project_label(row, y, if open { editor.theme.accent } else { editor.theme.foreground })!
+	}
+	if sticky.count > 0 {
+		y := tab_bar_height + sticky.count * project_row_height
+		editor.window.fill_rect(editorplatform.Rect{ x: rows_left, y: y, width: width - 1, height: 2 }, rgba(0x00000019))!
 	}
 	editor.window.pop_clip()!
 	editor.draw_scrollbar(editor.project_horizontal_scrollbar(limit), .project_horizontal)!

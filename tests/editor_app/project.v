@@ -312,7 +312,7 @@ fn check_project_indent_guides(root &string) ! {
 		button: 1
 		modifiers: platform.mod_alt
 		x: left + 35 - 8
-		y: 50
+		y: 98
 	})!
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1 })!
 	assert editor.document().path == os.real_path(file)
@@ -320,6 +320,51 @@ fn check_project_indent_guides(root &string) ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().path == os.real_path(os.join_path(source, 'sibling.txt'))
 	println('editor integration: macOS indent guides highlight branches and Option-click collapses a scrolled compact folder')
+}
+
+fn check_project_sticky_rows(root &string) ! {
+	project := os.join_path(*root, 'pinned project parents')
+	source := os.join_path(project, 'source')
+	nested := os.join_path(source, '工具', 'core')
+	os.mkdir_all(nested)!
+	os.write_file(os.join_path(source, 'sibling.txt'), '')!
+	for index in 0 .. 15 {
+		os.write_file(os.join_path(nested, 'file${index:02}.txt'), 'entry ${index}')!
+	}
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 320)!, 680, 320)!
+	editor.open_path(project.clone())!
+	left := project_left(editor.window.width)
+	project_click(mut editor, left + 64, 50)
+	project_click(mut editor, left + 64, 74)
+	wheel := platform.Event{ kind: .scroll, x: left + 64, y: 100, wheel_y: 1 }
+	editor.handle_event(&wheel)!
+	editor.frame()!
+	// Clicking the second pinned row returns to the expanded compact folder.
+	project_click(mut editor, left + 49, 74)
+	assert editor.document().path.len == 0
+	project_click(mut editor, left + 64, 98)
+	assert editor.document().text() == 'entry 0'
+
+	// The row under the context menu is the pinned parent, even if the
+	// actual list row at the same position is a file.
+	editor.handle_event(&wheel)!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: left + 32, y: 74 })!
+	assert editor.prompt == .project_menu
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, platform.key_f2, 0, '')
+	assert editor.prompt == .rename_project_entry
+	send(mut editor, 0, 0, 'renamed')
+	send(mut editor, platform.key_enter, 0, '')
+	renamed := os.join_path(source, '工具', 'renamed')
+	assert os.is_dir(renamed) && !os.exists(nested)
+	assert editor.document().path == os.real_path(os.join_path(renamed, 'file00.txt'))
+
+	// Keyboard reveal must scroll a file clear of the pinned header.
+	editor.handle_event(&wheel)!
+	reveal_active_project_file(mut editor)
+	project_click(mut editor, left + 70, 98)
+	assert editor.document().path == os.real_path(os.join_path(renamed, 'file00.txt'))
+	println('editor integration: macOS pinned parents follow compact folders, context actions, and keyboard reveal')
 }
 
 fn init_project_test_repository(project &string) !bool {
@@ -543,14 +588,16 @@ fn check_project_refresh(root &string) ! {
 	assert editor.document().text() == 'file05.txt', editor.status
 
 	// Insert rows above the viewport after scrolling. The same top file
-	// should still be under the first row's mouse target.
+	// should still be behind the pinned parent header.
 	send(mut editor, `e`, platform.mod_control | platform.mod_shift, '')
 	editor.handle_event(&platform.Event{ kind: .scroll, x: project_left(editor.window.width) + 30, y: 60, wheel_y: 1 })!
 	os.mkdir(os.join_path(project, 'alpha'))!
 	os.write_file(os.join_path(source, 'b.txt'), 'another')!
 	editor.check_disk_changes()
-	project_click(mut editor, project_left(editor.window.width) + 34, 50)
-	assert editor.document().text() == 'file01.txt', editor.status
+	y := $if macos { 74.0 } $else { 50.0 }
+	expected := $if macos { 'file02.txt' } $else { 'file01.txt' }
+	project_click(mut editor, project_left(editor.window.width) + 34, y)
+	assert editor.document().text() == expected, editor.status
 	println('editor integration: live project changes preserve the selected path and scroll position')
 }
 
