@@ -50,7 +50,7 @@ pub fn (mut editor Editor) frame() ! {
 	}
 	cursor := editor.tabs[active].document.position(editor.tabs[active].document.cursor)
 	caret := if editor.focused && !editor.project.focused && editor.caret_visible && editor.prompt == .none
-		&& cursor.row >= first.row && cursor.row <= last.row {
+		&& !editor.text_drag.moved && cursor.row >= first.row && cursor.row <= last.row {
 		?DisplayLine(editor.caret_display_line()!)
 	} else {
 		?DisplayLine(none)
@@ -90,6 +90,12 @@ pub fn (mut editor Editor) frame() ! {
 		if caret_line := caret {
 			if caret_line == line {
 				x := editor.display_caret_x(&text, editor.tabs[active].document.cursor - start)!
+				editor.window.fill_rect(editorplatform.Rect{ x: x, y: y, width: 2, height: editor.line_height - 3 }, accent)!
+			}
+		}
+		if target := editor.text_drag.target {
+			if target.line == line {
+				x := editor.display_caret_x(&text, target.range.start - start)!
 				editor.window.fill_rect(editorplatform.Rect{ x: x, y: y, width: 2, height: editor.line_height - 3 }, accent)!
 			}
 		}
@@ -163,7 +169,7 @@ fn (mut editor Editor) draw_range(text &string, start int, end int, y f64, color
 	if end < start { return }
 	a := editor.window.caret_x(text, editor.font_size, start)!
 	b := editor.window.caret_x(text, editor.font_size, end)!
-	width := fmax(if newline { editor.font_size * 0.6 } else { 0 }, (if a > b {
+	width := fmax(if newline { editor.line_break_selection_width() } else { 0 }, (if a > b {
 		a - b
 	} else {
 		b - a

@@ -222,6 +222,7 @@ fn main() {
 	check_mouse_selection() or { panic(err) }
 	check_document_context_menu() or { panic(err) }
 	check_keyboard_context_menu_at_wrap_boundary() or { panic(err) }
+	check_text_drag() or { panic(err) }
 	check_bracket_keys() or { panic(err) }
 	check_quote_wrapping() or { panic(err) }
 	check_bracket_navigation() or { panic(err) }

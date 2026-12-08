@@ -269,6 +269,36 @@ fn test_resolve_positioned_paths_prefers_existing_colon_names() {
 	assert unparsed.location == none && os.file_name(unparsed.path) == '文.txt:5:bad'
 }
 
+fn test_move_selected_text_preserves_direction_history_and_intervening_anchors() {
+	word := 'cafe\u0301 👩‍💻'
+	text := 'éfirst\r\n${word}\r\nmiddle\r\nlast\r\n'
+	mut document := new_document(text) or { panic(err) }
+	original := document.text()
+	start := document.line_start(1)
+	end := document.line_end(1)
+	document.select_range(end, start)
+	anchor := document.navigation_anchor(document.line_start(2) + 2)
+	revision := document.revision()
+	assert !(document.move_selected_text(start) or { panic(err) })
+	assert !(document.move_selected_text(end) or { panic(err) })
+	if _ := document.move_selected_text(1) { assert false }
+	assert document.revision() == revision && document.selected_text() == word
+
+	assert document.move_selected_text(document.line_start(3)) or { panic(err) }
+	assert document.text() == 'éfirst\n\nmiddle\n${word}last\n'
+	assert document.selected_text() == word && document.cursor == document.line_start(3)
+	assert document.offset_for_anchor(&anchor) == document.line_start(2) + 2
+	assert document.line_ending_label() == 'CRLF'
+	assert document.undo() && document.text() == original && document.anchor == end && document.cursor == start
+	assert document.redo() && document.selected_text() == word && document.cursor < document.anchor
+	assert document.move_selected_text(0) or { panic(err) }
+	assert document.text() == '${word}éfirst\n\nmiddle\nlast\n'
+	assert document.cursor == 0 && document.anchor == word.len
+	document.read_only = true
+	if _ := document.move_selected_text(document.len()) { assert false }
+	assert document.cursor == 0 && document.anchor == word.len
+}
+
 fn test_local_file_urls_decode_exact_filenames_and_accept_localhost() {
 	$if windows {
 		return

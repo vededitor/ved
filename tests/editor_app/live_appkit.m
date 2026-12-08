@@ -26,7 +26,7 @@ int zp_test_post_key(const char *characters, unsigned int virtual_key, int flags
     }
 }
 
-static int post_pointer(double x, double y, int count, NSEventType type) {
+static int send_pointer(double x, double y, int count, NSEventType type, BOOL directlyToView) {
     @autoreleasepool {
         NSWindow *window = NSApp.windows.firstObject;
         if (!window) return 0;
@@ -50,25 +50,42 @@ static int post_pointer(double x, double y, int count, NSEventType type) {
             event = [NSEvent eventWithCGEvent:pointer];
             if (!event) return 0;
         }
-        [NSApp postEvent:event atStart:NO];
+        if (!directlyToView) {
+            [NSApp postEvent:event atStart:NO];
+        } else if (type == NSEventTypeLeftMouseDown) {
+            [view mouseDown:event];
+        } else if (type == NSEventTypeLeftMouseDragged) {
+            [view mouseDragged:event];
+        } else {
+            [view mouseUp:event];
+        }
         return 1;
     }
 }
 
 int zp_test_post_click(double x, double y, int count, int pressed) {
-    return post_pointer(x, y, count, pressed ? NSEventTypeLeftMouseDown : NSEventTypeLeftMouseUp);
+    return send_pointer(x, y, count, pressed ? NSEventTypeLeftMouseDown : NSEventTypeLeftMouseUp, NO);
 }
 
 int zp_test_post_drag(double x, double y) {
-    return post_pointer(x, y, 1, NSEventTypeLeftMouseDragged);
+    return send_pointer(x, y, 1, NSEventTypeLeftMouseDragged, NO);
+}
+
+int zp_test_send_primary_click(double x, double y, int pressed) {
+    // NSWindow can consume a synthetic first click to activate the window.
+    return send_pointer(x, y, 1, pressed ? NSEventTypeLeftMouseDown : NSEventTypeLeftMouseUp, YES);
+}
+
+int zp_test_send_primary_drag(double x, double y) {
+    return send_pointer(x, y, 1, NSEventTypeLeftMouseDragged, YES);
 }
 
 int zp_test_post_right_click(double x, double y) {
-    return post_pointer(x, y, 1, NSEventTypeRightMouseDown);
+    return send_pointer(x, y, 1, NSEventTypeRightMouseDown, NO);
 }
 
 int zp_test_post_middle_click(double x, double y, int pressed) {
-    return post_pointer(x, y, 1, pressed ? NSEventTypeOtherMouseDown : NSEventTypeOtherMouseUp);
+    return send_pointer(x, y, 1, pressed ? NSEventTypeOtherMouseDown : NSEventTypeOtherMouseUp, NO);
 }
 
 int zp_test_request_close(void) {

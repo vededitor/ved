@@ -96,6 +96,7 @@ mut:
 	navigation_back   []NavigationLocation
 	navigation_forward []NavigationLocation
 	tab_drag          TabDrag
+	text_drag         TextDrag
 	project           ProjectSidebar
 	context_menu      ContextMenu
 	commands          FuzzyPicker
@@ -221,12 +222,14 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 		}
 		.close {
 			editor.cancel_tab_drag()
+			editor.cancel_text_drag()
 			editor.request_quit()
 		}
 		.expose { editor.needs_redraw = true }
 		.resize {
 			if event.width > 0 && event.height > 0 {
 				editor.cancel_tab_drag()
+				editor.cancel_text_drag()
 				editor.width = event.width
 				editor.height = event.height
 				editor.window.resize(event.width, event.height)!
@@ -237,6 +240,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 		.focus {
 			editor.focused = event.focused
 			editor.mouse_selection = MouseSelection{}
+			editor.cancel_text_drag()
 			if !event.focused { editor.cancel_tab_drag() }
 			if !event.focused && editor.is_context_menu() { editor.cancel_prompt() }
 			editor.changed()
@@ -270,6 +274,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 		}
 		.mouse_down {
 			editor.cancel_tab_drag()
+			editor.cancel_text_drag()
 			editor.cancel_paste()
 			if event.button == 1 { editor.mouse_selection = MouseSelection{} }
 			secondary := is_secondary_click(event)
@@ -355,12 +360,18 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 		.mouse_up {
 			if event.button == 1 {
 				editor.mouse_selection = MouseSelection{}
-				editor.finish_tab_drag(event.x - editor.project_width(), event.y)
+				if editor.text_drag.active {
+					editor.finish_text_drag(event.x, event.y)!
+				} else {
+					editor.finish_tab_drag(event.x - editor.project_width(), event.y)
+				}
 			}
 		}
 		.mouse_move {
 			if editor.prompt == .none && editor.tab_drag.source >= 0 {
 				editor.update_tab_drag(event.x - editor.project_width(), event.y)
+			} else if editor.text_drag.active {
+				editor.update_text_drag(event.x, event.y)!
 			} else if editor.mouse_selection.mode != .none && editor.prompt == .none {
 				editor.update_mouse_selection(event)!
 			}

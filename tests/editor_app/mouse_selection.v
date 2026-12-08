@@ -151,3 +151,68 @@ fn check_keyboard_context_menu_at_wrap_boundary() ! {
 	assert editor.prompt == .none && editor.document().cursor == 0
 	println('editor integration: keyboard context menu preserves the caret at a soft wrap boundary')
 }
+
+fn check_text_drag() ! {
+	first := 'café'
+	text := '${first}\nmiddle\nlast\n'
+	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(480, 320)!, 480, 320)!
+	send(mut editor, platform.key_end, platform.mod_shift, '')
+	source_x := pointer_x(mut editor, &first, 3, first.len)!
+	line_height := editor.window.measure_text(&first, 16)!.height + 4
+	down := platform.Event{ kind: .mouse_down, button: 1, click_count: 1, x: source_x, y: 52 }
+	motion := platform.Event{ kind: .mouse_move, x: 64, y: 52 + 2 * line_height }
+	release := platform.Event{ kind: .mouse_up, button: 1, x: motion.x, y: motion.y }
+	editor.frame()!
+	before := editor.window.pixel_checksum()!
+	editor.handle_event(&down)!
+	assert editor.document().selected_text() == first
+	editor.handle_event(&motion)!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! != before
+	assert editor.document().text() == text && editor.document().selected_text() == first
+	editor.handle_event(&release)!
+	assert editor.document().text() == '\nmiddle\n${first}last\n'
+	assert editor.document().selected_text() == first
+	send(mut editor, `z`, platform.mod_control, '')
+	assert editor.document().text() == text && editor.document().selected_text() == first
+	send(mut editor, `z`, platform.mod_control | platform.mod_shift, '')
+	assert editor.document().text() == '\nmiddle\n${first}last\n'
+	send(mut editor, `z`, platform.mod_control, '')
+
+	editor.handle_event(&down)!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 64, y: 52 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: 52 })!
+	assert editor.document().text() == text && editor.document().selected_text() == first
+	editor.handle_event(&down)!
+	editor.handle_event(&motion)!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: 16 })!
+	assert editor.document().text() == text && editor.document().selected_text() == first
+	editor.handle_event(&down)!
+	editor.handle_event(&motion)!
+	send(mut editor, platform.key_escape, 0, '')
+	editor.handle_event(&release)!
+	assert editor.document().text() == text && editor.document().selected_text() == first
+
+	editor.handle_event(&down)!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: down.x + 1, y: down.y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: down.x + 1, y: down.y })!
+	assert editor.document().text() == text && !editor.document().has_selection()
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, platform.key_right, platform.mod_shift, '')
+	assert editor.document().selected_text() == '\n'
+	break_x := 66 + editor.window.caret_x(&first, 16, first.len)!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, click_count: 1, x: break_x, y: 52 })!
+	editor.handle_event(&motion)!
+	editor.handle_event(&release)!
+	assert editor.document().text() == '${first}middle\n\nlast\n' && editor.document().selected_text() == '\n'
+	send(mut editor, `z`, platform.mod_control, '')
+	editor.go_to_location(editorapp.FileLocation{ line: 1 })
+	send(mut editor, platform.key_end, platform.mod_shift, '')
+	open_command_palette(mut editor, 'Toggle Read-Only Mode')
+	send(mut editor, platform.key_enter, 0, '')
+	editor.handle_event(&down)!
+	editor.handle_event(&motion)!
+	editor.handle_event(&release)!
+	assert editor.document().text() == text && editor.document().read_only
+	println('editor integration: dragging text previews the drop and handles undo, cancellation, simple clicks, and read-only mode')
+}

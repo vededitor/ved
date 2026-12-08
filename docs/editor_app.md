@@ -147,6 +147,7 @@ Ctrl+Tab and Ctrl+Shift+Tab use the physical Ctrl key on both platforms.
 | Toggle line comments | Ctrl+/ |
 | Toggle block comments in V and Rust | **Toggle Block Comment** in the Command Palette |
 | Mouse selection | Click, drag, Shift+click, double-click for a word, or triple-click for a line |
+| Move selected text | Drag it to a new position in the same document |
 | Select whole lines | Ctrl+I, or click or drag in the line-number gutter |
 | Select the word at the caret | **Select Word** in the Command Palette |
 | Scroll | Wheel or horizontal wheel |
@@ -319,6 +320,10 @@ drawing. Double-click and drag selects whole words, punctuation runs, or
 whitespace runs. Triple-click and drag selects whole lines and their line breaks.
 Click or drag in the gutter to select whole lines, including their line breaks.
 Clicking beside a wrapped row selects the full document line.
+
+Drag selected text to move it within the document. An insertion bar previews
+the destination. The moved text stays selected, and one Undo restores its
+original position and selection. Press Escape to cancel the drag.
 
 Press Ctrl+I or run **Select Line** from the Command Palette to select the
 current line or expand a selection to whole lines. Press it again to extend
@@ -944,6 +949,12 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+Dragging selected text passed the native AppKit view test and live Linux arm64
+X11 Drag, Save, and Undo checks. Document and integration tests covered Unicode,
+line-break selections, backward selections, cancellation, and read-only mode.
+Ownership checks and ASan/UBSan passed with unmodified upstream **V 0.5.3
+f49c872** at source revision `f49c872fa97f91c80af9aa9cd0a442b061ce7485`.
 
 Keyboard access to the editor context menu passed live AppKit and Linux arm64
 X11 checks. The Linux Menu key pasted into the document, and Ctrl+Shift+F10

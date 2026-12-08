@@ -31,6 +31,8 @@ fn (editor &Editor) text_view_width() f64 {
 	return fmax(1, f64(editor.width - editor.text_view_left() - 8))
 }
 
+fn (editor &Editor) line_break_selection_width() f64 { return editor.font_size * 0.6 }
+
 fn (mut editor Editor) display_line(row int, column int) !DisplayLine {
 	active := editor.active_tab
 	line_end := editor.tabs[active].document.line_end(row) - editor.tabs[active].document.line_start(row)

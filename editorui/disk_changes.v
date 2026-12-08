@@ -6,7 +6,8 @@ import editorapp
 // Keep pending gestures and modal decisions tied to the document the user
 // saw. The next poll after the interaction can apply the new disk snapshot.
 pub fn (mut editor Editor) check_disk_changes() {
-	if !editor.running || editor.prompt != .none || editor.paste_valid || editor.mouse_selection.mode != .none { return }
+	if !editor.running || editor.prompt != .none || editor.paste_valid || editor.mouse_selection.mode != .none
+		|| editor.text_drag.active { return }
 	editor.check_project_changes()
 	for index in 0 .. editor.tabs.len {
 		previous := editor.tabs[index].document.disk_status()

@@ -1212,6 +1212,20 @@ PY
 )"
 xdotool key --clearmodifiers ctrl+Home shift+End "ctrl+shift+$f10_keycode" Down Return
 wait_for_clipboard 'café text'
+drag_file="$test_directory/text-drag.txt"
+printf 'café move\nsecond\n' > "$drag_file"
+xdotool key --clearmodifiers ctrl+shift+e ctrl+o
+xdotool type --clearmodifiers --delay 15 "$drag_file"
+xdotool key --clearmodifiers Return
+wait_for_tab text-drag.txt
+xdotool key --clearmodifiers ctrl+0 ctrl+Home shift+End
+xdotool mousemove --window "$window_id" 322 54 mousedown 1 sleep 0.1 mousemove --window "$window_id" 300 82 sleep 0.1 mouseup 1
+wait_for_tab 'text-drag.txt *'
+xdotool key --clearmodifiers ctrl+c ctrl+s
+wait_for_clipboard 'café move'
+wait_for_file_bytes "$drag_file" $'\ncafé movesecond\n'
+xdotool key --clearmodifiers ctrl+z ctrl+s
+wait_for_file_bytes "$drag_file" $'café move\nsecond\n'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

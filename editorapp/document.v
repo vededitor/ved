@@ -141,6 +141,28 @@ pub fn (mut d Document) insert(text string) ! {
 	d.replace_range(range.start, range.end, text)!
 }
 
+// The drop offset is measured in the original document. Keep the edits
+// separate so anchors in the text between the source and drop remain intact.
+pub fn (mut d Document) move_selected_text(offset int) !bool {
+	range := d.selection_range()
+	if range.start == range.end || (offset >= range.start && offset <= range.end) { return false }
+	if d.read_only { return error('The document is read-only.') }
+	d.validate_edit_range(offset, offset)!
+	length := range.end - range.start
+	backward := d.cursor < d.anchor
+	start := if offset < range.start { offset } else { offset - length }
+	selection := SelectionState{
+		anchor: if backward { start + length } else { start }
+		cursor: if backward { start } else { start + length }
+	}
+	mut edits := []tb.TextEdit{len: 2}
+	insertion := if offset < range.start { 0 } else { 1 }
+	edits[insertion] = tb.TextEdit{ range: tb.Range[int]{ start: offset, end: offset }, text: d.selected_text() }
+	edits[1 - insertion] = tb.TextEdit{ range: tb.Range[int]{ start: range.start, end: range.end }, text: ''.to_owned() }
+	d.apply_separate_edits(edits, selection)
+	return true
+}
+
 pub fn (mut d Document) replace_range(start int, end int, text string) ! {
 	if d.read_only { return error('The document is read-only.') }
 	validate_document_text(&text)!

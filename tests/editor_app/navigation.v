@@ -734,6 +734,7 @@ fn check_scroll_caret_at_wrap_boundary() ! {
 	assert editor.prompt == .none && editor.document().cursor == before.len + starts[4]
 	editor.frame()!
 	editor.handle_event(&platform.Event{ kind: .mouse_down, x: 65, y: 55, button: 1 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, x: 65, y: 55, button: 1 })!
 	assert editor.document().cursor == before.len + starts[3]
 	println('editor integration: scrolling to the caret keeps the correct side of a soft wrap boundary')
 }

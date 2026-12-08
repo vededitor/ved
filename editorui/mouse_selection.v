@@ -22,6 +22,8 @@ mut:
 struct MouseHit implements Copy {
 	range       editorapp.SelectionRange
 	at_wrap_end bool
+	line        DisplayLine
+	glyph       int = -1
 }
 
 fn (mut editor Editor) begin_mouse_selection(event &editorplatform.Event) ! {
@@ -36,7 +38,25 @@ fn (mut editor Editor) begin_mouse_selection(event &editorplatform.Event) ! {
 	} else {
 		MouseSelectionMode.character
 	}
-	hit := editor.mouse_hit(event.x, event.y, mode)!
+	can_drag := mode == .character && event.modifiers & (editorplatform.mod_shift | editorplatform.mod_control
+		| editorplatform.mod_super | editorplatform.mod_alt) == 0 && !editor.tabs[active].document.read_only
+		&& editor.tabs[active].document.has_selection() && event.x >= editor.text_view_left()
+	hit := editor.mouse_hit(event.x, event.y, mode, can_drag)!
+	if can_drag {
+		selected := editor.tabs[active].document.selection_range()
+		if hit.glyph >= selected.start && hit.glyph < selected.end {
+			editor.text_drag = TextDrag{
+				active: true
+				activation: editor.tabs[active].last_activation
+				revision: editor.tabs[active].document.revision()
+				source: selected
+				origin: hit
+				x: event.x
+				y: event.y
+			}
+			return
+		}
+	}
 	range := hit.range
 	anchor := if mode == .character && extend { editor.tabs[active].document.anchor } else { range.start }
 	recorded := editor.tabs[active].document.update_selection(anchor, range.end, true)
@@ -59,7 +79,7 @@ fn (mut editor Editor) update_mouse_selection(event &editorplatform.Event) ! {
 	if event.y < 48 { editor.scroll_display(-1)! }
 	if event.y >= editor.height - 28 { editor.scroll_display(1)! }
 	gesture := editor.mouse_selection
-	hit := editor.mouse_hit(event.x, event.y, gesture.mode)!
+	hit := editor.mouse_hit(event.x, event.y, gesture.mode, false)!
 	target := hit.range
 	mut anchor := gesture.origin.start
 	mut cursor := imax(gesture.origin.end, target.end)
@@ -77,7 +97,7 @@ fn (mut editor Editor) update_mouse_selection(event &editorplatform.Event) ! {
 	if gesture.from_gutter { editor.follow_cursor = false }
 }
 
-fn (mut editor Editor) mouse_hit(x f64, y f64, mode MouseSelectionMode) !MouseHit {
+fn (mut editor Editor) mouse_hit(x f64, y f64, mode MouseSelectionMode, locate_glyph bool) !MouseHit {
 	active := editor.active_tab
 	top := editor.first_display_line()!
 	line := editor.offset_display_line(top, int(fmax(0, y - 48) / editor.line_height))!
@@ -88,26 +108,37 @@ fn (mut editor Editor) mouse_hit(x f64, y f64, mode MouseSelectionMode) !MouseHi
 	text := editor.display_text(line)
 	defer { drop_owned(text) }
 	local_x := fmax(0, x - editor.text_view_left() + editor.tabs[active].scroll_x)
-	mut index := editor.window.hit_test(&text, editor.font_size, local_x)!
-	if mode == .word {
+	index := editor.window.hit_test(&text, editor.font_size, local_x)!
+	mut glyph := -1
+	if mode == .word || locate_glyph {
 		// A click on the trailing half of a grapheme can resolve to the next
 		// insertion point. Find the glyph hit in the displayed fragment.
+		glyph = index
 		if index > 0 {
 			previous := editor.window.cluster_boundary(&text, index, -1)!
 			left := editor.window.caret_x(&text, editor.font_size, previous)!
 			right := editor.window.caret_x(&text, editor.font_size, index)!
-			if local_x >= fmin(left, right) && local_x < fmax(left, right) { index = previous }
+			if local_x >= fmin(left, right) && local_x < fmax(left, right) { glyph = previous }
 		}
-		if index < text.len {
+		if mode == .word && glyph < text.len {
 			logical := editor.tabs[active].document.line(line.row)
 			defer { drop_owned(logical) }
-			range := editor.word_range(&logical, line.start + index, false)!
+			range := editor.word_range(&logical, line.start + glyph, false)!
 			return MouseHit{ range: editorapp.SelectionRange{ start: start + range.start, end: start + range.end } }
+		}
+		if glyph == text.len {
+			glyph = -1
+			if locate_glyph && line.end == line.line_end && line.row + 1 < editor.tabs[active].document.line_count() {
+				line_end_x := editor.window.caret_x(&text, editor.font_size, index)!
+				if local_x >= line_end_x && local_x < line_end_x + editor.line_break_selection_width() { glyph = index }
+			}
 		}
 	}
 	offset := start + line.start + index
 	return MouseHit{
 		range: editorapp.SelectionRange{ start: offset, end: offset }
 		at_wrap_end: index == text.len && line.end < line.line_end
+		line: line
+		glyph: if glyph >= 0 { start + line.start + glyph } else { -1 }
 	}
 }

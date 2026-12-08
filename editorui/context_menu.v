@@ -82,7 +82,7 @@ fn (mut editor Editor) open_tab_menu_from_keyboard() {
 fn (mut editor Editor) open_document_menu(x f64, y f64) ! {
 	editor.focus_document()
 	active := editor.active_tab
-	hit := editor.mouse_hit(x, y, .character)!
+	hit := editor.mouse_hit(x, y, .character, false)!
 	offset := hit.range.start
 	range := editor.tabs[active].document.selection_range()
 	if range.start == range.end || offset < range.start || offset > range.end {
