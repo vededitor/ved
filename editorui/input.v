@@ -76,6 +76,10 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		return
 	}
 	$if macos {
+		if editor.project.focused && key == `f` && modifiers == (editorplatform.mod_super | editorplatform.mod_alt | editorplatform.mod_shift) {
+			editor.run_command(.find_in_folder)!
+			return
+		}
 		if editor.project.focused && key == editorplatform.key_enter
 			&& modifiers == (editorplatform.mod_control | editorplatform.mod_shift) {
 			editor.run_command(.open_in_default_app)!

@@ -56,6 +56,7 @@ enum EditorCommand {
 	find_next_selection_occurrence
 	find_previous_selection_occurrence
 	find_project
+	find_in_folder
 	replace
 	go_to_line
 	go_to_previous_change
@@ -377,7 +378,11 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.use_selection_for_find { editor.use_selection_for_find()! }
 		.find_project {
-			editor.begin_project_search()
+			editor.begin_project_search(editor.local_search_root(), ''.to_owned())
+			return
+		}
+		.find_in_folder {
+			editor.begin_project_folder_search()
 			return
 		}
 		.replace { editor.begin_prompt(.replace_query, editor.tabs[active].search_query.clone()) }

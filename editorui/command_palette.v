@@ -63,6 +63,7 @@ const command_specs = [
 	CommandSpec{ .find_next_selection_occurrence, 'Find Next Occurrence of Selection', 'Ctrl+Alt+G' },
 	CommandSpec{ .find_previous_selection_occurrence, 'Find Previous Occurrence of Selection', 'Ctrl+Alt+Shift+G' },
 	CommandSpec{ .find_project, 'Find in Project', 'Ctrl+Shift+F' },
+	CommandSpec{ .find_in_folder, 'Find in Folder', '' },
 	CommandSpec{ .replace, 'Replace Text', 'Ctrl+H' },
 	CommandSpec{ .go_to_line, 'Go to Line', 'Ctrl+L' },
 	CommandSpec{ .go_to_previous_change, 'Go to Previous Change', '' },
@@ -190,7 +191,7 @@ fn (mut editor Editor) begin_command_palette() {
 		$if !macos {
 			if spec.command in [.reveal_in_finder, .open_in_default_app] { continue }
 		}
-		if spec.command == .open_in_default_app && !editor.project.focused { continue }
+		if spec.command in [.open_in_default_app, .find_in_folder] && !editor.project.focused { continue }
 		if spec.command == .keep_preview_tab && !editor.tabs[editor.active_tab].preview { continue }
 		candidates << fuzzymatcher.string_candidate(id, spec.label.clone())
 	}

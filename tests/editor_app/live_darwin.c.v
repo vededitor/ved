@@ -1555,6 +1555,34 @@ fn check_live_macos(path &string) {
 	println('editor integration: live AppKit input, editing, saving, undo, tab dragging and switching, tab close commands, and context menus passed')
 }
 
+fn check_live_folder_search(directory &string) ! {
+	project := os.join_path(*directory, 'AppKit folder search')
+	folder := os.join_path(project, 'src')
+	os.mkdir_all(folder)!
+	inside := os.join_path(folder, 'inside.txt')
+	outside := os.join_path(project, 'outside.txt')
+	os.write_file(inside, 'needle inside')!
+	os.write_file(outside, 'needle outside')!
+	window := platform.open('Zed V folder search test', 740, 420)!
+	mut editor := editorui.new_editor(editorapp.open_document(outside.clone())!, window, 740, 420)!
+	editor.open_path(project.clone())!
+	editor.frame()!
+	left := project_left(editor.window.width)
+	assert C.zp_test_send_primary_click(left + 20, 50, 1, 0) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert C.zp_test_send_primary_click(left + 20, 50, 0, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
+	assert C.zp_test_post_key(c'f', 3, 7) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .project_search
+	send(mut editor, 0, 0, 'needle')
+	settle_project_search(mut editor)
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none && editor.document().path == os.real_path(inside)
+	println('editor integration: the native macOS folder search shortcut opens a match from the selected sidebar folder')
+}
+
 fn check_live_project_search_keeps_preview(directory &string) ! {
 	project := os.join_path(*directory, 'AppKit search preview')
 	os.mkdir_all(project)!

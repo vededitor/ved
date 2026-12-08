@@ -1146,7 +1146,7 @@ fn check_project_duplicate(root &string) ! {
 	send(mut editor, platform.key_home, 0, '')
 	send(mut editor, platform.key_f10, platform.mod_shift, '')
 	assert editor.prompt == .project_menu
-	duplicate_item := $if macos { 8 } $else { 6 }
+	duplicate_item := $if macos { 9 } $else { 7 }
 	for _ in 0 .. duplicate_item { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, platform.key_enter, 0, '')
 	wait_for_project_duplicate(mut editor)!
@@ -1418,7 +1418,7 @@ fn check_project_menu(root &string) ! {
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 74 })!
 	assert editor.prompt == .project_menu && editor.document().text() == 'unsaved'
 	editor.frame()!
-	project_click(mut editor, project_left(editor.window.width) + 45, $if macos { 120 } $else { 85 })
+	project_click(mut editor, project_left(editor.window.width) + 45, $if macos { 120 } $else { 57 })
 	assert editor.prompt == .new_project_folder
 	send(mut editor, 0, 0, 'child')
 	send(mut editor, enter, 0, '')

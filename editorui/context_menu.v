@@ -26,6 +26,8 @@ const project_branch_menu_items = [
 	ContextMenuItem{ .collapse_project_tree, 'Collapse All' },
 ]
 
+const find_in_folder_menu_item = ContextMenuItem{ .find_in_folder, 'Find in Folder…' }
+
 const tab_menu_items = [
 	ContextMenuItem{ .keep_preview_tab, 'Keep Preview Tab' },
 	ContextMenuItem{ .close_tab, 'Close Tab' },
@@ -163,7 +165,7 @@ fn (editor &Editor) context_menu_base_count() int {
 	if editor.prompt == .document_menu { return document_menu_items.len }
 	target := editor.context_menu.target
 	if target < 0 { return 2 + project_branch_menu_items.len }
-	return project_menu_items.len + if editor.project_menu_has_branch(target) { project_branch_menu_items.len } else { 0 }
+	return project_menu_items.len + if editor.project_menu_has_branch(target) { project_branch_menu_items.len + 1 } else { 0 }
 }
 
 fn (editor &Editor) tab_menu_start(target int) int {
@@ -180,7 +182,8 @@ fn (editor &Editor) project_menu_item(target int, index int) ContextMenuItem {
 	}
 	if !editor.project_menu_has_branch(target) || index < 4 { return project_menu_items[index] }
 	if index < 4 + project_branch_menu_items.len { return project_branch_menu_items[index - 4] }
-	return project_menu_items[index - project_branch_menu_items.len]
+	if index == 4 + project_branch_menu_items.len { return find_in_folder_menu_item }
+	return project_menu_items[index - project_branch_menu_items.len - 1]
 }
 
 fn (editor &Editor) context_menu_item(index int) ContextMenuItem {

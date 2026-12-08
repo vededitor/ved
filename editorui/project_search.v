@@ -11,16 +11,16 @@ const project_search_row_height = 42
 
 struct ProjectTextSearch implements Owned {
 mut:
-	files     editorapp.ProjectFiles
-	matches   []editorapp.ProjectTextMatch
-	seen      map[string]bool
-	next_tab  int
-	next_file int
-	selected  int
+	files        editorapp.ProjectFiles
+	folder_label string
+	matches      []editorapp.ProjectTextMatch
+	seen         map[string]bool
+	next_tab     int
+	next_file    int
+	selected     int
 }
 
-fn (mut editor Editor) begin_project_search() {
-	root := editor.local_search_root()
+fn (mut editor Editor) begin_project_search(root string, folder_label string) {
 	if root.len == 0 || !os.is_dir(root) {
 		editor.report('Open a folder to search its files.')
 		return
@@ -29,11 +29,23 @@ fn (mut editor Editor) begin_project_search() {
 		editor.report(err.msg())
 		return
 	}
-	editor.project_search = ProjectTextSearch{ files: files }
+	editor.project_search = ProjectTextSearch{ files: files, folder_label: folder_label }
 	selected := editor.document().selected_text()
 	initial := if selected.contains('\n') { ''.to_owned() } else { selected.clone() }
 	editor.begin_prompt(.project_search, initial)
 	editor.status = ''
+}
+
+fn (mut editor Editor) begin_project_folder_search() {
+	index := editor.project.selected
+	if !editor.project.focused || index < 0 || index >= editor.project.tree.entries.len {
+		editor.report('Select a file or folder in the project sidebar first.')
+		return
+	}
+	entry := &editor.project.tree.entries[index]
+	folder := if entry.folder { entry.path.clone() } else { os.dir(entry.path) }
+	label := editor.project.tree.relative_path(&folder) or { editor.project.tree.title.clone() }
+	editor.begin_project_search(folder, label)
 }
 
 fn (mut editor Editor) reset_project_search() {
@@ -156,6 +168,7 @@ fn (mut editor Editor) open_project_match() {
 		editor.insert_tab(tab, editor.tabs.len)
 	}
 	editor.dismiss_prompt()
+	editor.focus_document()
 	editor.status = ''
 	editor.go_to_location(result.location)
 	active := editor.active_tab
@@ -168,7 +181,12 @@ fn (mut editor Editor) open_project_match() {
 
 fn (mut editor Editor) draw_project_search() ! {
 	layout := editor.picker_layout(editor.project_search.selected, project_search_row_height)
-	title := 'Find in Project'
+	title := if editor.project_search.folder_label.len > 0 {
+		'Find in Folder · ${editor.project_search.folder_label}'
+	} else {
+		'Find in Project'.to_owned()
+	}
+	defer { drop_owned(title) }
 	editor.draw_picker_header(layout, &title)!
 	end := imin(editor.project_search.matches.len, layout.first + layout.rows)
 	for index in layout.first .. end {

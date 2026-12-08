@@ -227,6 +227,7 @@ fn main() {
 	check_paragraph_navigation() or { panic(err) }
 	check_project_text_search(&root) or { panic(err) }
 	check_project_search_options(&root) or { panic(err) }
+	check_project_folder_search(&root) or { panic(err) }
 	check_line_edit_keys() or { panic(err) }
 	check_ensure_final_newline() or { panic(err) }
 	check_remove_blank_lines() or { panic(err) }
@@ -282,6 +283,7 @@ fn main() {
 			check_live_recursive_project_expansion(&root) or { panic(err) }
 			check_live_project_preview_tabs(&root) or { panic(err) }
 			check_live_project_search_keeps_preview(&root) or { panic(err) }
+			check_live_folder_search(&root) or { panic(err) }
 			check_live_save_panel(&root) or { panic(err) }
 			check_live_file_confirmations(&root) or { panic(err) }
 			check_live_macos(&live_path)

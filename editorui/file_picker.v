@@ -274,7 +274,9 @@ fn (mut editor Editor) draw_picker_header(layout PickerLayout, title &string) ! 
 	width := layout.width
 	editor.window.fill_rect(editorplatform.Rect{ x: left - 1, y: top - 1, width: width + 2, height: layout.height + 2 }, editor.theme.accent)!
 	editor.window.fill_rect(editorplatform.Rect{ x: left, y: top, width: width, height: layout.height }, editor.theme.panel)!
+	editor.window.push_clip(editorplatform.Rect{ x: left + 20, y: top + 12, width: width - 40, height: 26 })!
 	editor.window.draw_ui_text(title, left + 20, top + 16, 17, editor.theme.foreground)!
+	editor.window.pop_clip()!
 	editor.draw_prompt_field(left, top, width)!
 	editor.window.push_clip(editorplatform.Rect{ x: left + 12, y: top + picker_rows_top, width: width - 24, height: layout.rows * layout.row_height })!
 }

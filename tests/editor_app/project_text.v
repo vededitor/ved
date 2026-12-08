@@ -20,6 +20,67 @@ fn settle_project_search(mut editor editorui.Editor) {
 	}
 }
 
+fn check_project_folder_search(root &string) ! {
+	project := os.join_path(*root, 'folder search project')
+	folder := os.join_path(project, 'lib')
+	nested := os.join_path(folder, '資料')
+	sibling := os.join_path(project, 'library')
+	os.mkdir_all(nested)!
+	os.mkdir(sibling)!
+	buffer := os.join_path(folder, 'draft.txt')
+	disk := os.join_path(nested, 'notes.txt')
+	outside := os.join_path(sibling, 'outside.txt')
+	os.write_file(buffer, 'saved')!
+	os.write_file(disk, 'needle on disk')!
+	os.write_file(outside, 'needle outside-only')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 400)!, 760, 400)!
+	editor.open_path(project.clone())!
+	editor.open_path(buffer.clone())!
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, 0, 0, ' needle unsaved')
+	editor.open_path(outside.clone())!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 50 })!
+	assert editor.prompt == .project_menu
+	item := $if macos { 8 } $else { 6 }
+	for _ in 0 .. item { send(mut editor, platform.key_down, 0, '') }
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .project_search
+	send(mut editor, 0, 0, 'outside-only')
+	settle_project_search(mut editor)
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .project_search
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, 0, 0, 'needle')
+	settle_project_search(mut editor)
+	editor.frame()!
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(buffer)
+	assert editor.document().is_dirty() && editor.document().selected_text() == 'needle'
+
+	reveal_active_project_file(mut editor)
+	$if macos {
+		send(mut editor, `f`, platform.mod_super | platform.mod_alt | platform.mod_shift, '')
+	} $else {
+		open_command_palette(mut editor, 'Find in Folder')
+		send(mut editor, platform.key_enter, 0, '')
+	}
+	assert editor.prompt == .project_search
+	settle_project_search(mut editor)
+	send(mut editor, platform.key_page_down, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(disk)
+	assert editor.document().selected_text() == 'needle'
+	reveal_active_project_file(mut editor)
+	open_command_palette(mut editor, 'Find in Folder')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .project_search
+	settle_project_search(mut editor)
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, 0, 0, 'found')
+	assert editor.prompt == .none && editor.document().text() == 'found on disk'
+	println('editor integration: folder search includes nested disk files and unsaved buffers while excluding sibling folders')
+}
+
 fn check_project_search_options(root &string) ! {
 	project := os.join_path(*root, 'project-search-options')
 	os.mkdir_all(project)!

@@ -825,6 +825,11 @@ contribute their current buffers, including unsaved edits to named files.
 Disk search reads regular UTF-8 files up to 4 MiB and stays within the root
 when following file links.
 
+Choose **Find in Folder…** from a sidebar folder's menu to search that folder
+and its descendants. On macOS, Command+Option+Shift+F uses the selected folder
+or the selected file's parent. **Find in Folder** in the Command Palette
+uses the same selection while the sidebar has focus.
+
 ## Rendering and clipboard
 
 The renderer paints tabs with unsaved-change indicators, text, selection and
