@@ -1,0 +1,126 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 62aae15",
+    "launcher_version": "V 0.5.3 62aae15",
+    "revision": "62aae152803a97022b02aac7528ad01ff333ccbe",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "62aae15",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365",
+    "ownership_executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch16.py": "85fd6069fcc32ae28a23857824af7a5b1a602ca613d3d4bcc1f17589d9e6a976",
+    "scripts/audit_top800_after400_batch16.py": "c8dec8db9c8206d66c6ce53d92107d152707c540d80150dc9d793208480865ef",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/onboardingbasics_translation.json": "29deddf172fc2bb0612589b1ed31ffbe034ada664939ecd2476e17b136f20490"
+  },
+  "source_audit": {
+    "rank": 498,
+    "module": "onboardingbasics",
+    "source_path": "crates/onboarding/src/basics_page.rs",
+    "source_blob": "840d930681e85f77e5c5df6c59cf679d913e5413",
+    "production_functions": 16,
+    "production_comment_tokens": 4,
+    "passed": true
+  },
+  "module": {
+    "rank": 498,
+    "module": "onboardingbasics",
+    "source_path": "crates/onboarding/src/basics_page.rs",
+    "source_blob": "840d930681e85f77e5c5df6c59cf679d913e5413",
+    "production_functions": 16,
+    "production_comment_tokens": 4,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "onboardingbasics/basics_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "onboardingbasics/ownership_fixtures/owner_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch16/onboardingbasics/onboardingbasics_owner_move.v:7:10: error: use of moved value: `page`; move occurs because `page` has type `onboardingbasics.Node`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "onboardingbasics/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "onboardingbasics/basics.v": "1b8ed910bf05e2c30eceb3bdbc4e4080ab9eadc0482380eeea845f98d859200a",
+    "onboardingbasics/basics_test.v": "fc67db59772646f1cbf87718d33c67b9f90d04b4b8e7853335a9a3a2841121d6",
+    "onboardingbasics/ownership_fixtures/owner_move.v.txt": "ff62bc2ae0d76732400cb218262cbfebaaaef06e67dc1b4418f76170918eae60",
+    "onboardingbasics/ownership_fixtures/ownership_positive.v.txt": "110a4e0847f06bb4959613b7252326899e1fc6ff0b7220ad3ee4ba7a2529ce8b"
+  }
+}

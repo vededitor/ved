@@ -1,0 +1,8 @@
+import onboardingbasics
+fn consume(node onboardingbasics.Node) { assert node.kind.len > 0 }
+fn main() {
+ cx := onboardingbasics.Context{}
+ page := onboardingbasics.render_basics_page(&cx)
+ consume(page)
+ println(page.id) // expected: use of moved value
+}

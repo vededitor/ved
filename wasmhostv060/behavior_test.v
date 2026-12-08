@@ -47,3 +47,12 @@ fn test_mapped_task_keeps_guest_errors_distinct() {
  assert result.state==.failed
  assert result.message.contains('extension must be updated')
 }
+#include "@VMODROOT/wasmhostv060/fixture.h"
+fn C.wasm060_reset()
+fn C.wasm060_release(u64)
+fn C.wasm060_release_count() int
+fn record_release(id u64){C.wasm060_release(id)}
+fn pending_tcp(_ &Handle) CallPoll[LatestTcpArguments]{return CallPoll[LatestTcpArguments]{state:.pending}}
+fn cancellation_scope(){mut future:=mapped[LatestTcpArguments,TcpArguments](task[LatestTcpArguments](handle(1,record_release),pending_tcp),tcp_arguments_from_latest);assert future.poll().state==.pending}
+fn handle_scope(){owner:=handle(1,record_release);copy:=owner.clone();assert owner.owner.strong_count()==2;assert copy.id()==1}
+fn test_pending_cancellation_and_last_shared_release(){C.wasm060_reset();cancellation_scope();assert C.wasm060_release_count()==1;handle_scope();assert C.wasm060_release_count()==2}

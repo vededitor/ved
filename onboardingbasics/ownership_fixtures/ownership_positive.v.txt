@@ -1,0 +1,8 @@
+import onboardingbasics
+fn main() {
+ cx := onboardingbasics.Context{}
+ page := onboardingbasics.render_basics_page(&cx)
+ assert page.children.len == 8
+ assert onboardingbasics.render_basics_page(&cx).children.len == 8
+ assert page.id == 'basics-page'
+}
