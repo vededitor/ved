@@ -49,6 +49,20 @@ fn (editor &Editor) horizontal_scrollbar_layout(limit f64) DocumentScrollbar {
 	}
 }
 
+fn (mut editor Editor) scroll_horizontal(steps f64) ! {
+	active := editor.active_tab
+	if steps == 0 || editor.tabs[active].soft_wrap { return }
+	current := editor.tabs[active].scroll_x
+	limit := if steps > 0 {
+		lines := editor.visible_display_lines()!
+		defer { drop_owned(lines) }
+		editor.horizontal_scrollbar_limit(&lines)!
+	} else {
+		current
+	}
+	editor.set_horizontal_scroll_offset(current + steps * 40, limit)
+}
+
 fn (mut editor Editor) press_horizontal_scrollbar(x f64, y f64) !bool {
 	if editor.tabs[editor.active_tab].soft_wrap { return false }
 	lines := editor.visible_display_lines()!
@@ -65,7 +79,7 @@ fn (mut editor Editor) press_horizontal_scrollbar(x f64, y f64) !bool {
 	} else {
 		page := fmax(1, bar.track.width - 16)
 		direction := if x < bar.thumb.x { -page } else { page }
-		editor.set_horizontal_scrollbar_offset(editor.tabs[editor.active_tab].scroll_x + direction, limit)
+		editor.set_horizontal_scroll_offset(editor.tabs[editor.active_tab].scroll_x + direction, limit)
 	}
 	editor.follow_cursor = false
 	editor.needs_redraw = true
@@ -77,11 +91,11 @@ fn (mut editor Editor) drag_horizontal_scrollbar(x f64, drag ScrollbarDrag) {
 	travel := bar.track.width - bar.thumb.width
 	if travel <= 0 { return }
 	ratio := (x - drag.grab_offset - bar.track.x) / travel
-	editor.set_horizontal_scrollbar_offset(ratio * drag.horizontal_limit, drag.horizontal_limit)
+	editor.set_horizontal_scroll_offset(ratio * drag.horizontal_limit, drag.horizontal_limit)
 	editor.follow_cursor = false
 	editor.needs_redraw = true
 }
 
-fn (mut editor Editor) set_horizontal_scrollbar_offset(offset f64, limit f64) {
+fn (mut editor Editor) set_horizontal_scroll_offset(offset f64, limit f64) {
 	editor.tabs[editor.active_tab].scroll_x = fmax(0, fmin(limit, offset))
 }

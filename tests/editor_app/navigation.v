@@ -893,6 +893,7 @@ fn check_horizontal_scrollbar() ! {
 	send(mut editor, `z`, platform.mod_control | platform.mod_alt, '')
 	editor.frame()!
 	wrapped_frame := editor.window.pixel_checksum()!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 140, y: 58, wheel_x: 100 })!
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: left, y: bar_y })!
 	editor.handle_event(&platform.Event{ kind: .mouse_move, x: right, y: bar_y })!
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: right, y: bar_y })!
@@ -901,12 +902,50 @@ fn check_horizontal_scrollbar() ! {
 	println('editor integration: the horizontal scrollbar pages and drags without editing, and hides under soft wrap')
 }
 
+fn check_horizontal_wheel() ! {
+	width := 260
+	height := 220
+	rightward := platform.Event{ kind: .scroll, x: 140, y: 58, wheel_x: 100 }
+	mut short := editorui.new_editor(editorapp.new_document('short')!, platform.headless(width, height)!, width, height)!
+	short.frame()!
+	short_frame := short.window.pixel_checksum()!
+	short.handle_event(&rightward)!
+	short.frame()!
+	assert short.window.pixel_checksum()! == short_frame
+
+	line := 'left' + '0123456789'.repeat(16) + 'right'
+	mut editor := editorui.new_editor(editorapp.new_document(line.clone())!, platform.headless(width, height)!, width, height)!
+	revision := editor.document().revision()
+	send(mut editor, platform.key_right, platform.mod_shift, '')
+	editor.frame()!
+	left_frame := editor.window.pixel_checksum()!
+	editor.handle_event(&rightward)!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! != left_frame
+	assert editor.document().selected_text() == 'l' && editor.document().revision() == revision
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 64, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: 54 })!
+	assert editor.document().cursor > line.len / 2 && editor.document().cursor < line.len
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 140, y: 58, wheel_x: -100 })!
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 64, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: 54 })!
+	assert editor.document().cursor == 0
+	println('editor integration: the horizontal wheel stops at the visible text and preserves the selection')
+}
+
 fn check_horizontal_scrollbar_returns_from_empty_space() ! {
 	height := 220
-	mut editor := editorui.new_editor(editorapp.new_document('short')!, platform.headless(260, height)!, 260, height)!
+	text := '0123456789'.repeat(16) + '\n' + 'short\n'.repeat(16)
+	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(260, height)!, 260, height)!
 	editor.frame()!
 	editor.handle_event(&platform.Event{ kind: .scroll, x: 140, y: 58, wheel_x: 8 })!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 140, y: 58, wheel_y: 1 })!
 	editor.frame()!
+	short_page := editor.window.pixel_checksum()!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 140, y: 58, wheel_x: 8 })!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == short_page
 	bar_y := height - 28
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 248, y: bar_y })!
 	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 64, y: bar_y })!
@@ -914,7 +953,8 @@ fn check_horizontal_scrollbar_returns_from_empty_space() ! {
 	editor.frame()!
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 64, y: 54 })!
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: 54 })!
-	assert editor.document().cursor == 0 && editor.document().text() == 'short'
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 3, column: 0 }
+	assert editor.document().text() == text
 }
 
 fn check_paragraph_navigation() ! {

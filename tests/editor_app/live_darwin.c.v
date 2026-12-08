@@ -15,6 +15,7 @@ fn C.zp_test_post_click(f64, f64, int, int) int
 fn C.zp_test_post_drag(f64, f64) int
 fn C.zp_test_send_primary_click(f64, f64, int, int) int
 fn C.zp_test_send_primary_drag(f64, f64, int) int
+fn C.zp_test_send_horizontal_scroll(int) int
 fn C.zp_test_post_right_click(f64, f64) int
 fn C.zp_test_post_middle_click(f64, f64, int) int
 fn C.zp_test_request_close() int
@@ -64,6 +65,16 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	assert editor.document().cursor > horizontal_before && editor.document().position(editor.document().cursor).row == 0
 	assert C.zp_test_send_primary_click(right, y, 0, 0) != 0
 	pump_appkit(mut editor, .mouse_up)
+
+	send(mut editor, platform.key_home, platform.mod_control, '')
+	editor.frame() or { panic(err) }
+	assert C.zp_test_send_horizontal_scroll(100) != 0
+	pump_appkit(mut editor, .scroll)
+	assert C.zp_test_send_primary_click(64, y, 1, 0) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert C.zp_test_send_primary_click(64, y, 0, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
+	assert editor.document().cursor > long_line.len / 2 && editor.document().cursor < long_line.len
 
 	send(mut editor, platform.key_home, platform.mod_control, '')
 	send(mut editor, platform.key_right, platform.mod_shift, '')

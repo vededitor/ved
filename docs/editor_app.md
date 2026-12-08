@@ -698,7 +698,9 @@ track to scroll a page. The scrollbar leaves the caret and selection in place
 and works with wrapped lines.
 With soft wrap off, a horizontal scrollbar appears when a visible line extends
 past the viewport. Drag its thumb or click its track to pan without moving the
-caret or selection.
+caret or selection. Horizontal wheel and trackpad scrolling stop at the right
+edge of the longest visible line. If you scroll down to shorter lines, you
+can still pan back to the left.
 
 macOS uses Quartz and Core Text. Linux uses Cairo and Pango. Both use native font
 fallback.
@@ -965,6 +967,12 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+Bounded horizontal scrolling passed live macOS AppKit and Linux arm64 X11
+input checks. Integration tests covered short files, soft wrap, selection
+preservation, and panning back after scrolling to shorter lines. Ownership
+checks and ASan/UBSan passed with unmodified upstream **V 0.5.3 d22dc2b** at
+source revision `d22dc2bc6a8d4893d3342625dc001a31c80103b8`.
 
 Status bar navigation and inclusive line ranges passed live macOS AppKit and
 Linux arm64 X11 input checks. Integration tests covered CRLF, Unicode, invalid

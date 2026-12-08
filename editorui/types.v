@@ -404,9 +404,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 				return
 			}
 			editor.scroll_display(int(event.wheel_y * 3))!
-			if !editor.tabs[active].soft_wrap {
-				editor.tabs[active].scroll_x = fmax(0, editor.tabs[active].scroll_x + event.wheel_x * 40)
-			}
+			editor.scroll_horizontal(event.wheel_x)!
 			editor.needs_redraw = true
 			editor.follow_cursor = false
 		}

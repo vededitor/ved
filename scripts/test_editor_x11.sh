@@ -1292,6 +1292,17 @@ xdotool mousemove --window "$window_id" 304 470 mousedown 1 mousemove --window "
 xdotool mousemove --window "$window_id" 748 66 click 1
 xdotool key --clearmodifiers shift+Left ctrl+c
 wait_for_clipboard '9'
+xdotool key --clearmodifiers ctrl+Home
+xdotool mousemove --window "$window_id" 304 470 mousedown 1 mousemove --window "$window_id" 756 470 mouseup 1
+xdotool mousemove --window "$window_id" 304 66 click 1
+xdotool key --clearmodifiers shift+End ctrl+c
+scrollbar_suffix="$(timeout 5s xclip -selection clipboard -out)"
+[[ "$scrollbar_suffix" =~ ^[0-9]+$ && ${#scrollbar_suffix} -gt 10 && ${#scrollbar_suffix} -lt 240 ]]
+xdotool key --clearmodifiers ctrl+Home
+printf 'wheel clipboard sentinel' | xclip -selection clipboard -in
+xdotool mousemove --window "$window_id" 304 66 click --repeat 80 --delay 10 7 click 1
+xdotool key --clearmodifiers shift+End ctrl+c
+wait_for_clipboard "$scrollbar_suffix"
 xdotool key --clearmodifiers ctrl+o
 xdotool type --clearmodifiers --delay 15 "$drag_scroll_file"
 xdotool key --clearmodifiers Return
