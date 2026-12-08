@@ -24,7 +24,12 @@ pub fn (mut editor Editor) frame() ! {
 	if !editor.window.is_headless() { editor.window.set_title(&window_title)! }
 	editor.draw_tabs()!
 	editor.draw_project()!
-	viewport := editorplatform.Rect{ x: editor.text_view_left(), y: 48, width: editor.text_view_width(), height: fmax(1, f64(editor.height) - 82) }
+	viewport := editorplatform.Rect{
+		x: editor.text_view_left()
+		y: text_view_top
+		width: editor.text_view_width()
+		height: editor.text_view_height()
+	}
 	lines := editor.visible_display_lines()!
 	defer { drop_owned(lines) }
 	editor.window.push_clip(viewport)!

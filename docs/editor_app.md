@@ -327,6 +327,10 @@ Option on macOS when dropping to copy it. An insertion bar previews the
 destination, and the dropped text stays selected. One Undo restores the
 original text and selection. Press Escape to cancel the drag.
 
+Hold the pointer near the top or bottom of the editor while selecting,
+moving, or copying text to scroll through the document. The selection or
+insertion bar follows the newly revealed rows while you hold the pointer there.
+
 Press Ctrl+I or run **Select Line** from the Command Palette to select the
 current line or expand a selection to whole lines. Press it again to extend
 the selection by one line in its current direction.
@@ -951,6 +955,12 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+Drag autoscroll passed native AppKit view and live Linux arm64 X11 input
+checks with a stationary pointer at the edge. Integration tests covered both
+directions, stopping on release, and copying to a newly revealed soft-wrap
+row. Ownership checks and ASan/UBSan passed with unmodified upstream **V
+0.5.3 a013dbb** at source revision `a013dbbd0953e2462640fce0508f65da0e9cc27b`.
 
 Copying selected text by dragging passed the native AppKit Option-drag test
 and live Linux arm64 X11 Ctrl-drag, Save, and Undo checks. Integration tests

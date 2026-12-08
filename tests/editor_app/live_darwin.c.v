@@ -30,6 +30,26 @@ fn pump_appkit(mut editor editorui.Editor, kind platform.EventKind) {
 	panic('Missing AppKit event: ${kind}')
 }
 
+fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
+	fixture := os.join_path(os.dir(*path), 'appkit-drag-scroll.txt')
+	os.write_file(fixture, 'scroll row\n'.repeat(40)) or { panic(err) }
+	editor.open_path(fixture.clone()) or { panic(err) }
+	editor.frame() or { panic(err) }
+	bottom := f64(editor.window.height - 36)
+	assert C.zp_test_send_primary_click(64, 52, 1, 0) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert C.zp_test_send_primary_drag(64, bottom, 0) != 0
+	pump_appkit(mut editor, .mouse_move)
+	before := editor.document().cursor
+	time.sleep(130 * time.millisecond)
+	pump_appkit(mut editor, .none)
+	assert editor.document().cursor > before && editor.document().anchor == 0
+	assert C.zp_test_send_primary_click(64, bottom, 0, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
+	assert C.zp_test_post_key(c'w', 13, 1) != 0
+	pump_appkit(mut editor, .key_down)
+}
+
 fn check_live_macos(path &string) {
 	initial := 'First line\nSecond line\n'
 	os.write_file(path.clone(), initial) or { panic(err) }
@@ -312,6 +332,8 @@ fn check_live_macos(path &string) {
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().text() == initial && editor.document().selected_text() == 'First line'
 	editor.go_to_location(editorapp.FileLocation{ line: 1, end_line: 2 })
+	check_live_selection_drag_scroll(mut editor, path)
+	assert editor.document().text() == initial && editor.document().selected_text() == initial
 
 	assert C.zp_test_post_key(c'n', 45, 1) != 0
 	pump_appkit(mut editor, .key_down)

@@ -4,6 +4,7 @@ module main
 import editorapp
 import editorplatform as platform
 import editorui
+import time
 
 fn pointer_x(mut editor editorui.Editor, line &string, start int, end int) !f64 {
 	left := editor.window.caret_x(line, 16, start)!
@@ -250,4 +251,71 @@ fn check_text_drag_copy() ! {
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: second_y })!
 	assert editor.document().text() == '\n${first}last\n' && editor.document().selected_text() == first
 	println('editor integration: copy-drag supports adjacent drops and reads the modifier at release')
+}
+
+fn hold_document_drag(mut editor editorui.Editor, ticks int) ! {
+	for _ in 0 .. ticks {
+		time.sleep(125 * time.millisecond)
+		editor.handle_event(&platform.Event{})!
+		editor.frame()!
+	}
+}
+
+fn check_selection_drag_scroll() ! {
+	height := 230
+	text := 'scroll row\n'.repeat(40)
+	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(480, height)!, 480, height)!
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 64, y: 52 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 64, y: height - 36 })!
+	initial_row := editor.document().position(editor.document().cursor).row
+	hold_document_drag(mut editor, 3)!
+	assert editor.document().position(editor.document().cursor).row == initial_row + 3
+	assert editor.document().anchor == 0
+
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 64, y: 100 })!
+	center := editor.document().cursor
+	hold_document_drag(mut editor, 1)!
+	assert editor.document().cursor == center
+
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 64, y: 49 })!
+	upper_row := editor.document().position(editor.document().cursor).row
+	hold_document_drag(mut editor, 2)!
+	assert editor.document().position(editor.document().cursor).row == upper_row - 2
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: 49 })!
+	editor.frame()!
+	last_frame := editor.window.pixel_checksum()!
+	hold_document_drag(mut editor, 1)!
+	assert editor.window.pixel_checksum()! == last_frame
+	assert editor.document().text() == text && editor.document().anchor == 0
+	println('editor integration: selection drags scroll both edges while held and stop after leaving the edge or releasing')
+}
+
+fn check_wrapped_text_drag_scroll() ! {
+	width := 260
+	height := 220
+	source := 'copy me'
+	wrapped := 'part '.repeat(90)
+	text := '${source}\n${wrapped}\n'
+	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(width, height)!, width, height)!
+	send(mut editor, `z`, platform.mod_control | platform.mod_alt, '')
+	send(mut editor, platform.key_end, platform.mod_shift, '')
+	editor.frame()!
+	starts := editor.window.wrap_starts(&wrapped, 16, width - 74)!
+	line_height := editor.window.measure_text(&source, 16)!.height + 4
+	bottom := height - 36
+	edge_row := int((f64(bottom) - 48) / line_height)
+	modifier := $if macos { platform.mod_alt } $else { platform.mod_control }
+	x := pointer_x(mut editor, &source, 1, 2)!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: 52, modifiers: modifier })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 64, y: bottom, modifiers: modifier })!
+	hold_document_drag(mut editor, 3)!
+	assert editor.document().text() == text && editor.document().selected_text() == source
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: bottom, modifiers: modifier })!
+	insert_at := source.len + 1 + starts[edge_row + 2]
+	assert editor.document().anchor == insert_at && editor.document().selected_text() == source
+	assert editor.document().text() == text[..insert_at] + source + text[insert_at..]
+	send(mut editor, `z`, platform.mod_control, '')
+	assert editor.document().text() == text && editor.document().selected_text() == source
+	println('editor integration: text dragged past the viewport copies to the scrolled soft-wrap row')
 }

@@ -36,7 +36,8 @@ fn (editor &Editor) text_drag_is_current(drag TextDrag) bool {
 }
 
 fn (editor &Editor) contains_text_drop(x f64, y f64) bool {
-	return x >= editor.text_view_left() && x < editor.width && y >= 48 && y < editor.height - 28
+	return x >= editor.text_view_left() && x < editor.width && y >= text_view_top
+		&& y < text_view_top + editor.text_view_height()
 }
 
 fn (mut editor Editor) update_text_drag(x f64, y f64, modifiers u32) ! {
@@ -49,14 +50,18 @@ fn (mut editor Editor) update_text_drag(x f64, y f64, modifiers u32) ! {
 	dy := y - drag.y
 	if !drag.moved && dx * dx + dy * dy < text_drag_threshold * text_drag_threshold { return }
 	editor.text_drag.moved = true
+	editor.schedule_document_drag_scroll(x, y, modifiers)
+	editor.update_text_drop_preview(x, y, modifiers)!
+}
+
+fn (mut editor Editor) update_text_drop_preview(x f64, y f64, modifiers u32) ! {
 	editor.text_drag.target = none
 	editor.follow_cursor = false
 	editor.needs_redraw = true
-	if y < 48 { editor.scroll_display(-1)! }
-	if y >= editor.height - 28 { editor.scroll_display(1)! }
 	if editor.contains_text_drop(x, y) {
 		hit := editor.mouse_hit(x, y, .character, false)!
-		if modifiers & text_drag_copy_modifier() != 0 || hit.range.start < drag.source.start || hit.range.start > drag.source.end {
+		source := editor.text_drag.source
+		if modifiers & text_drag_copy_modifier() != 0 || hit.range.start < source.start || hit.range.start > source.end {
 			editor.text_drag.target = hit
 		}
 	}

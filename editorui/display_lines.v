@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module editorui
 
+const text_view_top = 48.0
+
 // Display fragments use byte columns relative to a document line. Splitting a
 // line on screen never changes the document offsets used for editing or saving.
 struct DisplayLine implements Copy {
@@ -30,6 +32,8 @@ fn (editor &Editor) text_view_left() int {
 fn (editor &Editor) text_view_width() f64 {
 	return fmax(1, f64(editor.width - editor.text_view_left() - 8))
 }
+
+fn (editor &Editor) text_view_height() f64 { return fmax(1, f64(editor.height) - text_view_top - 34) }
 
 fn (editor &Editor) line_break_selection_width() f64 { return editor.font_size * 0.6 }
 

@@ -97,6 +97,7 @@ mut:
 	navigation_forward []NavigationLocation
 	tab_drag          TabDrag
 	text_drag         TextDrag
+	document_drag_scroll DocumentDragScroll
 	project           ProjectSidebar
 	context_menu      ContextMenu
 	commands          FuzzyPicker
@@ -195,7 +196,7 @@ fn fmax(a f64, b f64) f64 { return if a > b { a } else { b } }
 fn fmin(a f64, b f64) f64 { return if a < b { a } else { b } }
 
 fn (editor &Editor) visible_rows() int {
-	return imax(1, int((f64(editor.height) - 82) / editor.line_height))
+	return imax(1, int(editor.text_view_height() / editor.line_height))
 }
 
 fn (mut editor Editor) changed() {
@@ -219,8 +220,10 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			if editor.prompt == .file_picker { editor.advance_file_picker() }
 			if editor.prompt == .project_search { editor.advance_project_search() }
 			editor.advance_tab_drag_scroll()
+			editor.advance_document_drag_scroll()!
 		}
 		.close {
+			editor.document_drag_scroll = DocumentDragScroll{}
 			editor.cancel_tab_drag()
 			editor.cancel_text_drag()
 			editor.request_quit()
@@ -230,6 +233,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			if event.width > 0 && event.height > 0 {
 				editor.cancel_tab_drag()
 				editor.cancel_text_drag()
+				editor.document_drag_scroll = DocumentDragScroll{}
 				editor.width = event.width
 				editor.height = event.height
 				editor.window.resize(event.width, event.height)!
@@ -273,6 +277,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			}
 		}
 		.mouse_down {
+			editor.document_drag_scroll = DocumentDragScroll{}
 			editor.cancel_tab_drag()
 			editor.cancel_text_drag()
 			editor.cancel_paste()
@@ -359,6 +364,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 		}
 		.mouse_up {
 			if event.button == 1 {
+				editor.document_drag_scroll = DocumentDragScroll{}
 				editor.mouse_selection = MouseSelection{}
 				if editor.text_drag.active {
 					editor.finish_text_drag(event.x, event.y, event.modifiers)!
@@ -373,8 +379,10 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			} else if editor.text_drag.active {
 				editor.update_text_drag(event.x, event.y, event.modifiers)!
 			} else if editor.mouse_selection.mode != .none && editor.prompt == .none {
-				editor.update_mouse_selection(event)!
+				editor.schedule_document_drag_scroll(event.x, event.y, event.modifiers)
+				editor.update_mouse_selection(event.x, event.y)!
 			}
+			editor.advance_document_drag_scroll()!
 		}
 		.scroll {
 			if editor.prompt == .line_ending || editor.is_context_menu() || editor.tab_drag.moved { return }
