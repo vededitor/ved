@@ -1,0 +1,10 @@
+module main
+import zedactions
+fn consume(value zedactions.OpenBrowser) string { return value.url.str() }
+fn main() {
+	action := zedactions.OpenBrowser{url: zedactions.shared_text('https://zed.dev'.clone())}
+	assert consume(action.clone()) == 'https://zed.dev'
+	assert action.url.str() == 'https://zed.dev'
+	assert action.url.strong_count() == 1
+	assert zedactions.find().focus
+}

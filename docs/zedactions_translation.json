@@ -1,0 +1,891 @@
+{
+  "module": "zedactions",
+  "rank": 465,
+  "source_path": "crates/zed_actions/src/lib.rs",
+  "source_blob": "c6e640c3ae562acf21832fa77fc5c53d504ca42d",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      993
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "init",
+      "rust_owner": "free",
+      "source_line": 6,
+      "file": "zedactions/behavior.v",
+      "symbols": [
+        "init_actions"
+      ]
+    },
+    {
+      "rust": "find",
+      "rust_owner": "free",
+      "source_line": 531,
+      "file": "zedactions/behavior.v",
+      "symbols": [
+        "find"
+      ]
+    },
+    {
+      "rust": "replace",
+      "rust_owner": "free",
+      "source_line": 539,
+      "file": "zedactions/behavior.v",
+      "symbols": [
+        "replace"
+      ]
+    },
+    {
+      "rust": "modal",
+      "rust_owner": "impl Spawn",
+      "source_line": 759,
+      "file": "zedactions/behavior.v",
+      "symbols": [
+        "modal"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 6,
+      "text": "// If the zed binary doesn't use anything in this crate, it will be optimized away"
+    },
+    {
+      "source_line": 7,
+      "text": "// and the actions won't initialize. So we just provide an empty initialization function"
+    },
+    {
+      "source_line": 8,
+      "text": "// to be called from main."
+    },
+    {
+      "source_line": 9,
+      "text": "//"
+    },
+    {
+      "source_line": 10,
+      "text": "// These may provide relevant context:"
+    },
+    {
+      "source_line": 11,
+      "text": "// https://github.com/rust-lang/rust/issues/47384"
+    },
+    {
+      "source_line": 12,
+      "text": "// https://github.com/mmastrac/rust-ctor/issues/280"
+    },
+    {
+      "source_line": 15,
+      "text": "/// Opens a URL in the system's default web browser."
+    },
+    {
+      "source_line": 23,
+      "text": "/// Opens a zed:// URL within the application."
+    },
+    {
+      "source_line": 31,
+      "text": "/// Opens the keymap to either add a keybinding or change an existing one"
+    },
+    {
+      "source_line": 41,
+      "text": "/// Opens the settings editor."
+    },
+    {
+      "source_line": 44,
+      "text": "/// Opens the settings JSON file."
+    },
+    {
+      "source_line": 47,
+      "text": "/// Opens project-specific settings."
+    },
+    {
+      "source_line": 50,
+      "text": "/// Opens the project tasks configuration."
+    },
+    {
+      "source_line": 52,
+      "text": "/// Opens the project tasks configuration with worktree setup guidance."
+    },
+    {
+      "source_line": 54,
+      "text": "/// Opens the default keymap file."
+    },
+    {
+      "source_line": 56,
+      "text": "/// Opens the user keymap file."
+    },
+    {
+      "source_line": 59,
+      "text": "/// Opens the keymap editor."
+    },
+    {
+      "source_line": 62,
+      "text": "/// Opens account settings."
+    },
+    {
+      "source_line": 64,
+      "text": "/// Opens server settings."
+    },
+    {
+      "source_line": 66,
+      "text": "/// Quits the application."
+    },
+    {
+      "source_line": 68,
+      "text": "/// Shows information about Zed."
+    },
+    {
+      "source_line": 70,
+      "text": "/// Opens the documentation website."
+    },
+    {
+      "source_line": 72,
+      "text": "/// Views open source licenses."
+    },
+    {
+      "source_line": 74,
+      "text": "/// Opens the Zed status page."
+    },
+    {
+      "source_line": 76,
+      "text": "/// Opens the Zed merch store."
+    },
+    {
+      "source_line": 78,
+      "text": "/// Opens the telemetry log."
+    },
+    {
+      "source_line": 80,
+      "text": "/// Opens the performance profiler."
+    },
+    {
+      "source_line": 82,
+      "text": "/// Opens the onboarding view."
+    },
+    {
+      "source_line": 84,
+      "text": "/// Shows the auto-update notification for testing."
+    },
+    {
+      "source_line": 102,
+      "text": "/// Opens the extensions management interface."
+    },
+    {
+      "source_line": 107,
+      "text": "/// Filters the extensions page down to extensions that are in the specified category."
+    },
+    {
+      "source_line": 110,
+      "text": "/// Focuses just the extension with the specified ID."
+    },
+    {
+      "source_line": 115,
+      "text": "/// Opens the ACP registry."
+    },
+    {
+      "source_line": 121,
+      "text": "/// Show call diagnostics and connection quality statistics."
+    },
+    {
+      "source_line": 127,
+      "text": "/// Decreases the font size in the editor buffer."
+    },
+    {
+      "source_line": 136,
+      "text": "/// Increases the font size in the editor buffer."
+    },
+    {
+      "source_line": 145,
+      "text": "/// Opens the settings editor at a specific path."
+    },
+    {
+      "source_line": 150,
+      "text": "/// A path to a specific setting (e.g. `theme.mode`)"
+    },
+    {
+      "source_line": 152,
+      "text": "/// The settings file to select before opening `path`. When omitted, the"
+    },
+    {
+      "source_line": 153,
+      "text": "/// existing settings file selection is preserved."
+    },
+    {
+      "source_line": 162,
+      "text": "/// A settings page title (e.g. `AI`)."
+    },
+    {
+      "source_line": 164,
+      "text": "/// The settings file to select before opening `page`. When omitted, the"
+    },
+    {
+      "source_line": 165,
+      "text": "/// existing settings file selection is preserved."
+    },
+    {
+      "source_line": 170,
+      "text": "/// `OpenSettingsAt` path of the agent skills page in the settings UI."
+    },
+    {
+      "source_line": 173,
+      "text": "/// `OpenSettingsAt` path of the agent sandbox permissions page in the settings"
+    },
+    {
+      "source_line": 174,
+      "text": "/// UI."
+    },
+    {
+      "source_line": 184,
+      "text": "/// Resets the buffer font size to the default value."
+    },
+    {
+      "source_line": 193,
+      "text": "/// Decreases the font size of the user interface."
+    },
+    {
+      "source_line": 202,
+      "text": "/// Increases the font size of the user interface."
+    },
+    {
+      "source_line": 211,
+      "text": "/// Resets the UI font size to the default value."
+    },
+    {
+      "source_line": 220,
+      "text": "/// Resets all zoom levels (UI and buffer font sizes, including in the agent panel) to their default values."
+    },
+    {
+      "source_line": 234,
+      "text": "/// Moves cursor up."
+    },
+    {
+      "source_line": 236,
+      "text": "/// Moves cursor down."
+    },
+    {
+      "source_line": 238,
+      "text": "/// Reveals the current file in the system file manager."
+    },
+    {
+      "source_line": 250,
+      "text": "/// Toggles the developer inspector for debugging UI elements."
+    },
+    {
+      "source_line": 252,
+      "text": "/// Cycles the debug frame-time overlay between hidden, current"
+    },
+    {
+      "source_line": 253,
+      "text": "/// frame-time, and detailed frame-time statistics."
+    },
+    {
+      "source_line": 255,
+      "text": "/// Resets the debug frame-time overlay's statistics, except for the"
+    },
+    {
+      "source_line": 256,
+      "text": "/// total frame count."
+    },
+    {
+      "source_line": 258,
+      "text": "/// Opens the key context view for debugging keybindings."
+    },
+    {
+      "source_line": 270,
+      "text": "/// Simulates a disconnection from the remote server for testing purposes."
+    },
+    {
+      "source_line": 271,
+      "text": "/// This will trigger the reconnection logic."
+    },
+    {
+      "source_line": 273,
+      "text": "/// Simulates a timeout/slow connection to the remote server for testing purposes."
+    },
+    {
+      "source_line": 274,
+      "text": "/// This will cause heartbeat failures and trigger reconnection."
+    },
+    {
+      "source_line": 276,
+      "text": "/// Simulates a timeout/slow connection to the remote server for testing purposes."
+    },
+    {
+      "source_line": 277,
+      "text": "/// This will cause heartbeat failures and attempting a reconnection while having exhausted all attempts."
+    },
+    {
+      "source_line": 293,
+      "text": "/// Opens the selected file with the system's default application."
+    },
+    {
+      "source_line": 300,
+      "text": "/// Describes which ref to base a new git worktree on. The worktree is"
+    },
+    {
+      "source_line": 301,
+      "text": "/// always created in a detached HEAD state; users can opt into creating"
+    },
+    {
+      "source_line": 302,
+      "text": "/// a branch afterwards from the worktree itself."
+    },
+    {
+      "source_line": 306,
+      "text": "/// Create a detached worktree from the current HEAD."
+    },
+    {
+      "source_line": 309,
+      "text": "/// Create a detached worktree at the tip of an existing branch."
+    },
+    {
+      "source_line": 311,
+      "text": "/// Create a detached worktree at the tip of a remote-tracking branch."
+    },
+    {
+      "source_line": 318,
+      "text": "/// Creates a new git worktree and switches the workspace to it."
+    },
+    {
+      "source_line": 319,
+      "text": "/// Dispatched by the unified worktree picker when the user selects a \"Create new worktree\" entry."
+    },
+    {
+      "source_line": 324,
+      "text": "/// When this is None, Zed will randomly generate a worktree name."
+    },
+    {
+      "source_line": 329,
+      "text": "/// Switches the workspace to an existing linked worktree."
+    },
+    {
+      "source_line": 330,
+      "text": "/// Dispatched by the unified worktree picker when the user selects an existing worktree."
+    },
+    {
+      "source_line": 339,
+      "text": "/// Opens an existing worktree in a new window."
+    },
+    {
+      "source_line": 340,
+      "text": "/// Dispatched by the worktree picker's \"Open in New Window\" button."
+    },
+    {
+      "source_line": 354,
+      "text": "/// Checks out a different git branch."
+    },
+    {
+      "source_line": 356,
+      "text": "/// Switches to a different git branch."
+    },
+    {
+      "source_line": 358,
+      "text": "/// Selects a different repository."
+    },
+    {
+      "source_line": 360,
+      "text": "/// Create a git remote."
+    },
+    {
+      "source_line": 362,
+      "text": "/// Opens the git branch selector."
+    },
+    {
+      "source_line": 365,
+      "text": "/// Shows uncommitted changes across the project."
+    },
+    {
+      "source_line": 367,
+      "text": "/// Shows unstaged changes across the project."
+    },
+    {
+      "source_line": 369,
+      "text": "/// Shows staged changes across the project."
+    },
+    {
+      "source_line": 371,
+      "text": "/// Opens the git stash selector."
+    },
+    {
+      "source_line": 373,
+      "text": "/// Opens the git worktree selector."
+    },
+    {
+      "source_line": 375,
+      "text": "/// Creates a pull request for the current branch."
+    },
+    {
+      "source_line": 387,
+      "text": "/// Runs the action associated with a toast notification."
+    },
+    {
+      "source_line": 399,
+      "text": "/// Toggles the command palette."
+    },
+    {
+      "source_line": 411,
+      "text": "/// Opens the Project Search Picker."
+    },
+    {
+      "source_line": 423,
+      "text": "/// Toggles the project panel."
+    },
+    {
+      "source_line": 425,
+      "text": "/// Toggles focus on the project panel."
+    },
+    {
+      "source_line": 436,
+      "text": "/// Opens email client to send feedback to Zed support."
+    },
+    {
+      "source_line": 438,
+      "text": "/// Opens the bug report form."
+    },
+    {
+      "source_line": 440,
+      "text": "/// Opens the feature request form."
+    },
+    {
+      "source_line": 457,
+      "text": "/// Toggles the theme selector interface."
+    },
+    {
+      "source_line": 462,
+      "text": "/// A list of theme names to filter the theme selector down to."
+    },
+    {
+      "source_line": 472,
+      "text": "/// Toggles the icon theme selector interface."
+    },
+    {
+      "source_line": 477,
+      "text": "/// A list of icon theme names to filter the theme selector down to."
+    },
+    {
+      "source_line": 485,
+      "text": "/// Opens a new project search filtered down to the given directory."
+    },
+    {
+      "source_line": 486,
+      "text": "///"
+    },
+    {
+      "source_line": 487,
+      "text": "/// An internal forwarding action: the user-facing, keybindable entry"
+    },
+    {
+      "source_line": 488,
+      "text": "/// point is `project_panel::NewSearchInDirectory`, which resolves the"
+    },
+    {
+      "source_line": 489,
+      "text": "/// selected directory and dispatches this action with it."
+    },
+    {
+      "source_line": 499,
+      "text": "/// Focuses on the search input field."
+    },
+    {
+      "source_line": 501,
+      "text": "/// Selects the next search match."
+    },
+    {
+      "source_line": 503,
+      "text": "/// Selects the previous search match."
+    },
+    {
+      "source_line": 505,
+      "text": "/// Toggles case-sensitive search."
+    },
+    {
+      "source_line": 507,
+      "text": "/// Toggles searching in ignored files."
+    },
+    {
+      "source_line": 517,
+      "text": "/// Opens the buffer search interface with the specified configuration."
+    },
+    {
+      "source_line": 551,
+      "text": "/// Deploys the search and replace interface."
+    },
+    {
+      "source_line": 553,
+      "text": "/// Dismisses the search bar."
+    },
+    {
+      "source_line": 555,
+      "text": "/// Focuses back on the editor."
+    },
+    {
+      "source_line": 557,
+      "text": "/// Sets the search query from the selection or word under cursor."
+    },
+    {
+      "source_line": 580,
+      "text": "/// Opens the agent settings UI."
+    },
+    {
+      "source_line": 583,
+      "text": "/// Opens the agent onboarding modal."
+    },
+    {
+      "source_line": 585,
+      "text": "/// Resets the agent onboarding state."
+    },
+    {
+      "source_line": 587,
+      "text": "/// Starts a chat conversation with the agent."
+    },
+    {
+      "source_line": 589,
+      "text": "/// Toggles the language model selector dropdown."
+    },
+    {
+      "source_line": 592,
+      "text": "/// Cycles through favorited models in the ACP model selector."
+    },
+    {
+      "source_line": 594,
+      "text": "/// Triggers re-authentication on Gemini"
+    },
+    {
+      "source_line": 596,
+      "text": "/// Logs out of the current external agent"
+    },
+    {
+      "source_line": 598,
+      "text": "/// Add the current selection as context for threads in the agent panel."
+    },
+    {
+      "source_line": 601,
+      "text": "/// Resets the agent panel zoom levels (agent UI and buffer font sizes)."
+    },
+    {
+      "source_line": 603,
+      "text": "/// Pastes clipboard content without any formatting."
+    },
+    {
+      "source_line": 608,
+      "text": "/// Selects the agent used for new threads in the agent panel, without"
+    },
+    {
+      "source_line": 609,
+      "text": "/// opening the panel. The selected agent is launched the next time the"
+    },
+    {
+      "source_line": 610,
+      "text": "/// panel is opened."
+    },
+    {
+      "source_line": 615,
+      "text": "/// The id of the agent to select."
+    },
+    {
+      "source_line": 619,
+      "text": "/// Opens a new agent thread with the provided branch diff for review."
+    },
+    {
+      "source_line": 624,
+      "text": "/// The full text of the diff to review."
+    },
+    {
+      "source_line": 626,
+      "text": "/// The base ref that the diff was computed against (e.g. \"main\")."
+    },
+    {
+      "source_line": 630,
+      "text": "/// A single merge conflict region extracted from a file."
+    },
+    {
+      "source_line": 639,
+      "text": "/// Opens a new agent thread to resolve specific merge conflicts."
+    },
+    {
+      "source_line": 644,
+      "text": "/// Individual conflicts with their full text."
+    },
+    {
+      "source_line": 648,
+      "text": "/// Opens a new agent thread to resolve merge conflicts in the given file paths."
+    },
+    {
+      "source_line": 653,
+      "text": "/// File paths with unresolved conflicts (for project-wide resolution)."
+    },
+    {
+      "source_line": 666,
+      "text": "/// Toggles the agent panel."
+    },
+    {
+      "source_line": 671,
+      "text": "/// Opens the skill creator window for creating a new skill."
+    },
+    {
+      "source_line": 673,
+      "text": "/// Opens the skill creator window to import a skill from a GitHub URL."
+    },
+    {
+      "source_line": 675,
+      "text": "/// Opens the user-global AGENTS.md rules file."
+    },
+    {
+      "source_line": 678,
+      "text": "/// Opens the project AGENTS.md rules file."
+    },
+    {
+      "source_line": 681,
+      "text": "/// Opens the skills manager in the settings window."
+    },
+    {
+      "source_line": 687,
+      "text": "/// Deploys the assistant interface with the specified configuration."
+    },
+    {
+      "source_line": 696,
+      "text": "/// Opens the recent projects interface."
+    },
+    {
+      "source_line": 705,
+      "text": "/// Creates a project from a selected template."
+    },
+    {
+      "source_line": 716,
+      "text": "/// Opens the dev container connection modal."
+    },
+    {
+      "source_line": 722,
+      "text": "/// Where to spawn the task in the UI."
+    },
+    {
+      "source_line": 726,
+      "text": "/// In the central pane group, \"main\" editor area."
+    },
+    {
+      "source_line": 728,
+      "text": "/// In the terminal dock, \"regular\" terminal items' place."
+    },
+    {
+      "source_line": 733,
+      "text": "/// Spawns a task with name or opens tasks modal."
+    },
+    {
+      "source_line": 738,
+      "text": "/// Spawns a task by the name given."
+    },
+    {
+      "source_line": 744,
+      "text": "/// Spawns a task by the tag given."
+    },
+    {
+      "source_line": 750,
+      "text": "/// Spawns a task via modal's selection."
+    },
+    {
+      "source_line": 752,
+      "text": "/// Selected task's `reveal_target` property override."
+    },
+    {
+      "source_line": 766,
+      "text": "/// Reruns the last task."
+    },
+    {
+      "source_line": 771,
+      "text": "/// Controls whether the task context is reevaluated prior to execution of a task."
+    },
+    {
+      "source_line": 772,
+      "text": "/// If it is not, environment variables such as ZED_COLUMN, ZED_FILE are gonna be the same as in the last execution of a task"
+    },
+    {
+      "source_line": 773,
+      "text": "/// If it is, these variables will be updated to reflect current state of editor at the time task::Rerun is executed."
+    },
+    {
+      "source_line": 774,
+      "text": "/// default: false"
+    },
+    {
+      "source_line": 777,
+      "text": "/// Overrides `allow_concurrent_runs` property of the task being reran."
+    },
+    {
+      "source_line": 778,
+      "text": "/// Default: null"
+    },
+    {
+      "source_line": 781,
+      "text": "/// Overrides `use_new_terminal` property of the task being reran."
+    },
+    {
+      "source_line": 782,
+      "text": "/// Default: null"
+    },
+    {
+      "source_line": 786,
+      "text": "/// If present, rerun the task with this ID, otherwise rerun the last task."
+    },
+    {
+      "source_line": 803,
+      "text": "/// A pointer to outline::toggle function, exposed here to sewer the breadcrumbs <-> outline dependency."
+    },
+    {
+      "source_line": 810,
+      "text": "/// Opens the Zed Predict onboarding modal."
+    },
+    {
+      "source_line": 824,
+      "text": "/// Toggles the debug panel."
+    },
+    {
+      "source_line": 826,
+      "text": "/// Toggles focus on the debug panel."
+    },
+    {
+      "source_line": 835,
+      "text": "/// Toggles the enabled state of a breakpoint."
+    },
+    {
+      "source_line": 837,
+      "text": "/// Removes a breakpoint."
+    },
+    {
+      "source_line": 839,
+      "text": "/// Opens the project debug tasks configuration."
+    },
+    {
+      "source_line": 850,
+      "text": "/// Opens the default keymap file."
+    },
+    {
+      "source_line": 862,
+      "text": "// `debug_assertions` makes the actions visible for the docs preprocessor"
+    },
+    {
+      "source_line": 869,
+      "text": "/// Opens a folder inside Wsl."
+    },
+    {
+      "source_line": 878,
+      "text": "/// Open a wsl distro."
+    },
+    {
+      "source_line": 895,
+      "text": "/// Opens a markdown preview for the current file."
+    },
+    {
+      "source_line": 897,
+      "text": "/// Opens a markdown preview in a split pane."
+    },
+    {
+      "source_line": 909,
+      "text": "/// Opens an SVG preview for the current file."
+    },
+    {
+      "source_line": 911,
+      "text": "/// Opens an SVG preview in a split pane."
+    },
+    {
+      "source_line": 923,
+      "text": "/// Toggles the thread switcher popup when the sidebar is focused."
+    },
+    {
+      "source_line": 935,
+      "text": "/// Moves focus to the sidebar's search/filter editor."
+    },
+    {
+      "source_line": 947,
+      "text": "/// Opens a Jupyter notebook file."
+    },
+    {
+      "source_line": 949,
+      "text": "/// Runs all cells in the notebook."
+    },
+    {
+      "source_line": 951,
+      "text": "/// Runs the current cell and stays on it."
+    },
+    {
+      "source_line": 953,
+      "text": "/// Runs the current cell and advances to the next cell."
+    },
+    {
+      "source_line": 955,
+      "text": "/// Clears all cell outputs."
+    },
+    {
+      "source_line": 957,
+      "text": "/// Moves the current cell up."
+    },
+    {
+      "source_line": 959,
+      "text": "/// Moves the current cell down."
+    },
+    {
+      "source_line": 961,
+      "text": "/// Adds a new markdown cell."
+    },
+    {
+      "source_line": 963,
+      "text": "/// Adds a new code cell."
+    },
+    {
+      "source_line": 965,
+      "text": "/// Deletes the current cell."
+    },
+    {
+      "source_line": 967,
+      "text": "/// Restarts the kernel."
+    },
+    {
+      "source_line": 969,
+      "text": "/// Interrupts the current execution."
+    },
+    {
+      "source_line": 971,
+      "text": "/// Move down in cells."
+    },
+    {
+      "source_line": 973,
+      "text": "/// Move up in cells."
+    },
+    {
+      "source_line": 975,
+      "text": "/// Enters the current cell's editor (edit mode)."
+    },
+    {
+      "source_line": 977,
+      "text": "/// Exits the cell editor and returns to cell command mode."
+    },
+    {
+      "source_line": 989,
+      "text": "/// Toggles focus on the git panel."
+    }
+  ],
+  "targets": [
+    {
+      "kind": "macro_expansion",
+      "file": "zedactions/actions.v",
+      "action_types": 150,
+      "unit_actions": 114,
+      "registered_without_platform_condition": 146,
+      "conditionally_registered": 2,
+      "unregistered_internal_actions": 2
+    },
+    {
+      "kind": "data_declarations",
+      "file": "zedactions/types.v",
+      "structs": 37
+    },
+    {
+      "kind": "once_lock_adapter",
+      "file": "zedactions/outline.v"
+    }
+  ],
+  "adapters": "docs/zedactions_adapters.md"
+}

@@ -1,0 +1,5804 @@
+{
+  "structs": [
+    {
+      "rust_name": "OpenBrowser",
+      "module": [],
+      "name": "OpenBrowser",
+      "fields": [
+        {
+          "name": "url",
+          "type": "Arc<str>",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Opens a URL in the system's default web browser.",
+      "deny_unknown": true,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenBrowser"
+    },
+    {
+      "rust_name": "OpenZedUrl",
+      "module": [],
+      "name": "OpenZedUrl",
+      "fields": [
+        {
+          "name": "url",
+          "type": "Arc<str>",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Opens a zed:// URL within the application.",
+      "deny_unknown": true,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenZedUrl"
+    },
+    {
+      "rust_name": "ChangeKeybinding",
+      "module": [],
+      "name": "ChangeKeybinding",
+      "fields": [
+        {
+          "name": "action",
+          "type": "String",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Opens the keymap to either add a keybinding or change an existing one",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": true,
+      "no_register": true,
+      "qualified_name": "zed::ChangeKeybinding"
+    },
+    {
+      "rust_name": "Extensions",
+      "module": [],
+      "name": "Extensions",
+      "fields": [
+        {
+          "name": "category_filter",
+          "type": "Option<ExtensionCategoryFilter>",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": "Filters the extensions page down to extensions that are in the specified category."
+        },
+        {
+          "name": "id",
+          "type": "Option<String>",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": "Focuses just the extension with the specified ID."
+        }
+      ],
+      "action": true,
+      "documentation": "Opens the extensions management interface.",
+      "deny_unknown": true,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::Extensions"
+    },
+    {
+      "rust_name": "AcpRegistry",
+      "module": [],
+      "name": "AcpRegistry",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the ACP registry.",
+      "deny_unknown": true,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::AcpRegistry"
+    },
+    {
+      "rust_name": "ShowCallStats",
+      "module": [],
+      "name": "ShowCallStats",
+      "fields": [],
+      "action": true,
+      "documentation": "Show call diagnostics and connection quality statistics.",
+      "deny_unknown": true,
+      "namespace": "collab",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "collab::ShowCallStats"
+    },
+    {
+      "rust_name": "DecreaseBufferFontSize",
+      "module": [],
+      "name": "DecreaseBufferFontSize",
+      "fields": [
+        {
+          "name": "persist",
+          "type": "bool",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Decreases the font size in the editor buffer.",
+      "deny_unknown": true,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::DecreaseBufferFontSize"
+    },
+    {
+      "rust_name": "IncreaseBufferFontSize",
+      "module": [],
+      "name": "IncreaseBufferFontSize",
+      "fields": [
+        {
+          "name": "persist",
+          "type": "bool",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Increases the font size in the editor buffer.",
+      "deny_unknown": true,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::IncreaseBufferFontSize"
+    },
+    {
+      "rust_name": "OpenSettingsAt",
+      "module": [],
+      "name": "OpenSettingsAt",
+      "fields": [
+        {
+          "name": "path",
+          "type": "String",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": "A path to a specific setting (e.g. `theme.mode`)"
+        },
+        {
+          "name": "target",
+          "type": "Option<OpenSettingsAtTarget>",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": "The settings file to select before opening `path`. When omitted, the\nexisting settings file selection is preserved."
+        }
+      ],
+      "action": true,
+      "documentation": "Opens the settings editor at a specific path.",
+      "deny_unknown": true,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenSettingsAt"
+    },
+    {
+      "rust_name": "OpenSettingsPage",
+      "module": [],
+      "name": "OpenSettingsPage",
+      "fields": [
+        {
+          "name": "page",
+          "type": "String",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": "A settings page title (e.g. `AI`)."
+        },
+        {
+          "name": "target",
+          "type": "Option<OpenSettingsAtTarget>",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": "The settings file to select before opening `page`. When omitted, the\nexisting settings file selection is preserved."
+        }
+      ],
+      "action": true,
+      "documentation": "",
+      "deny_unknown": true,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenSettingsPage"
+    },
+    {
+      "rust_name": "ResetBufferFontSize",
+      "module": [],
+      "name": "ResetBufferFontSize",
+      "fields": [
+        {
+          "name": "persist",
+          "type": "bool",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Resets the buffer font size to the default value.",
+      "deny_unknown": true,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::ResetBufferFontSize"
+    },
+    {
+      "rust_name": "DecreaseUiFontSize",
+      "module": [],
+      "name": "DecreaseUiFontSize",
+      "fields": [
+        {
+          "name": "persist",
+          "type": "bool",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Decreases the font size of the user interface.",
+      "deny_unknown": true,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::DecreaseUiFontSize"
+    },
+    {
+      "rust_name": "IncreaseUiFontSize",
+      "module": [],
+      "name": "IncreaseUiFontSize",
+      "fields": [
+        {
+          "name": "persist",
+          "type": "bool",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Increases the font size of the user interface.",
+      "deny_unknown": true,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::IncreaseUiFontSize"
+    },
+    {
+      "rust_name": "ResetUiFontSize",
+      "module": [],
+      "name": "ResetUiFontSize",
+      "fields": [
+        {
+          "name": "persist",
+          "type": "bool",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Resets the UI font size to the default value.",
+      "deny_unknown": true,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::ResetUiFontSize"
+    },
+    {
+      "rust_name": "ResetAllZoom",
+      "module": [],
+      "name": "ResetAllZoom",
+      "fields": [
+        {
+          "name": "persist",
+          "type": "bool",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Resets all zoom levels (UI and buffer font sizes, including in the agent panel) to their default values.",
+      "deny_unknown": true,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::ResetAllZoom"
+    },
+    {
+      "rust_name": "CreateWorktree",
+      "module": [],
+      "name": "CreateWorktree",
+      "fields": [
+        {
+          "name": "worktree_name",
+          "type": "Option<String>",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": "When this is None, Zed will randomly generate a worktree name."
+        },
+        {
+          "name": "branch_target",
+          "type": "NewWorktreeBranchTarget",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Creates a new git worktree and switches the workspace to it.\nDispatched by the unified worktree picker when the user selects a \"Create new worktree\" entry.",
+      "deny_unknown": true,
+      "namespace": "git",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git::CreateWorktree"
+    },
+    {
+      "rust_name": "SwitchWorktree",
+      "module": [],
+      "name": "SwitchWorktree",
+      "fields": [
+        {
+          "name": "path",
+          "type": "PathBuf",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        },
+        {
+          "name": "display_name",
+          "type": "String",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Switches the workspace to an existing linked worktree.\nDispatched by the unified worktree picker when the user selects an existing worktree.",
+      "deny_unknown": true,
+      "namespace": "git",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git::SwitchWorktree"
+    },
+    {
+      "rust_name": "OpenWorktreeInNewWindow",
+      "module": [],
+      "name": "OpenWorktreeInNewWindow",
+      "fields": [
+        {
+          "name": "path",
+          "type": "PathBuf",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Opens an existing worktree in a new window.\nDispatched by the worktree picker's \"Open in New Window\" button.",
+      "deny_unknown": true,
+      "namespace": "git",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git::OpenWorktreeInNewWindow"
+    },
+    {
+      "rust_name": "Toggle",
+      "module": [
+        "theme_selector"
+      ],
+      "name": "ThemeSelectorToggle",
+      "fields": [
+        {
+          "name": "themes_filter",
+          "type": "Option<Vec<String>>",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": "A list of theme names to filter the theme selector down to."
+        }
+      ],
+      "action": true,
+      "documentation": "Toggles the theme selector interface.",
+      "deny_unknown": true,
+      "namespace": "theme_selector",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "theme_selector::Toggle"
+    },
+    {
+      "rust_name": "Toggle",
+      "module": [
+        "icon_theme_selector"
+      ],
+      "name": "IconThemeSelectorToggle",
+      "fields": [
+        {
+          "name": "themes_filter",
+          "type": "Option<Vec<String>>",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": "A list of icon theme names to filter the theme selector down to."
+        }
+      ],
+      "action": true,
+      "documentation": "Toggles the icon theme selector interface.",
+      "deny_unknown": true,
+      "namespace": "icon_theme_selector",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "icon_theme_selector::Toggle"
+    },
+    {
+      "rust_name": "NewSearchInDirectory",
+      "module": [
+        "search"
+      ],
+      "name": "SearchNewSearchInDirectory",
+      "fields": [
+        {
+          "name": "directory",
+          "type": "String",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Opens a new project search filtered down to the given directory.\n\nAn internal forwarding action: the user-facing, keybindable entry\npoint is `project_panel::NewSearchInDirectory`, which resolves the\nselected directory and dispatches this action with it.",
+      "deny_unknown": false,
+      "namespace": "search",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": true,
+      "no_register": true,
+      "qualified_name": "search::NewSearchInDirectory"
+    },
+    {
+      "rust_name": "Deploy",
+      "module": [
+        "buffer_search"
+      ],
+      "name": "BufferSearchDeploy",
+      "fields": [
+        {
+          "name": "focus",
+          "type": "bool",
+          "default": true,
+          "default_true": true,
+          "skip": false,
+          "documentation": ""
+        },
+        {
+          "name": "replace_enabled",
+          "type": "bool",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        },
+        {
+          "name": "selection_search_enabled",
+          "type": "bool",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Opens the buffer search interface with the specified configuration.",
+      "deny_unknown": true,
+      "namespace": "buffer_search",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "buffer_search::Deploy"
+    },
+    {
+      "rust_name": "Toggle",
+      "module": [
+        "settings_profile_selector"
+      ],
+      "name": "SettingsProfileSelectorToggle",
+      "fields": [],
+      "action": true,
+      "documentation": "",
+      "deny_unknown": false,
+      "namespace": "settings_profile_selector",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "settings_profile_selector::Toggle"
+    },
+    {
+      "rust_name": "SelectAgent",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentSelectAgent",
+      "fields": [
+        {
+          "name": "agent",
+          "type": "String",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": "The id of the agent to select."
+        }
+      ],
+      "action": true,
+      "documentation": "Selects the agent used for new threads in the agent panel, without\nopening the panel. The selected agent is launched the next time the\npanel is opened.",
+      "deny_unknown": true,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::SelectAgent"
+    },
+    {
+      "rust_name": "ReviewBranchDiff",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentReviewBranchDiff",
+      "fields": [
+        {
+          "name": "diff_text",
+          "type": "SharedString",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": "The full text of the diff to review."
+        },
+        {
+          "name": "base_ref",
+          "type": "SharedString",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": "The base ref that the diff was computed against (e.g. \"main\")."
+        }
+      ],
+      "action": true,
+      "documentation": "Opens a new agent thread with the provided branch diff for review.",
+      "deny_unknown": true,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::ReviewBranchDiff"
+    },
+    {
+      "rust_name": "ConflictContent",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentConflictContent",
+      "fields": [
+        {
+          "name": "file_path",
+          "type": "String",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        },
+        {
+          "name": "conflict_text",
+          "type": "String",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        },
+        {
+          "name": "ours_branch_name",
+          "type": "String",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        },
+        {
+          "name": "theirs_branch_name",
+          "type": "String",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": false,
+      "documentation": "A single merge conflict region extracted from a file.",
+      "deny_unknown": false,
+      "namespace": "",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false
+    },
+    {
+      "rust_name": "ResolveConflictsWithAgent",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentResolveConflictsWithAgent",
+      "fields": [
+        {
+          "name": "conflicts",
+          "type": "Vec<ConflictContent>",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": "Individual conflicts with their full text."
+        }
+      ],
+      "action": true,
+      "documentation": "Opens a new agent thread to resolve specific merge conflicts.",
+      "deny_unknown": true,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::ResolveConflictsWithAgent"
+    },
+    {
+      "rust_name": "ResolveConflictedFilesWithAgent",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentResolveConflictedFilesWithAgent",
+      "fields": [
+        {
+          "name": "conflicted_file_paths",
+          "type": "Vec<String>",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": "File paths with unresolved conflicts (for project-wide resolution)."
+        }
+      ],
+      "action": true,
+      "documentation": "Opens a new agent thread to resolve merge conflicts in the given file paths.",
+      "deny_unknown": true,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::ResolveConflictedFilesWithAgent"
+    },
+    {
+      "rust_name": "InlineAssist",
+      "module": [
+        "assistant"
+      ],
+      "name": "AssistantInlineAssist",
+      "fields": [
+        {
+          "name": "prompt",
+          "type": "Option<String>",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Deploys the assistant interface with the specified configuration.",
+      "deny_unknown": true,
+      "namespace": "assistant",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "assistant::InlineAssist"
+    },
+    {
+      "rust_name": "OpenRecent",
+      "module": [],
+      "name": "OpenRecent",
+      "fields": [
+        {
+          "name": "create_new_window",
+          "type": "Option<bool>",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Opens the recent projects interface.",
+      "deny_unknown": true,
+      "namespace": "projects",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "projects::OpenRecent"
+    },
+    {
+      "rust_name": "OpenRemote",
+      "module": [],
+      "name": "OpenRemote",
+      "fields": [
+        {
+          "name": "from_existing_connection",
+          "type": "bool",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        },
+        {
+          "name": "create_new_window",
+          "type": "Option<bool>",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Creates a project from a selected template.",
+      "deny_unknown": true,
+      "namespace": "projects",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "projects::OpenRemote"
+    },
+    {
+      "rust_name": "OpenDevContainer",
+      "module": [],
+      "name": "OpenDevContainer",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the dev container connection modal.",
+      "deny_unknown": true,
+      "namespace": "projects",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "projects::OpenDevContainer"
+    },
+    {
+      "rust_name": "Rerun",
+      "module": [],
+      "name": "Rerun",
+      "fields": [
+        {
+          "name": "reevaluate_context",
+          "type": "bool",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": "Controls whether the task context is reevaluated prior to execution of a task.\nIf it is not, environment variables such as ZED_COLUMN, ZED_FILE are gonna be the same as in the last execution of a task\nIf it is, these variables will be updated to reflect current state of editor at the time task::Rerun is executed.\ndefault: false"
+        },
+        {
+          "name": "allow_concurrent_runs",
+          "type": "Option<bool>",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": "Overrides `allow_concurrent_runs` property of the task being reran.\nDefault: null"
+        },
+        {
+          "name": "use_new_terminal",
+          "type": "Option<bool>",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": "Overrides `use_new_terminal` property of the task being reran.\nDefault: null"
+        },
+        {
+          "name": "task_id",
+          "type": "Option<String>",
+          "default": false,
+          "default_true": false,
+          "skip": true,
+          "documentation": "If present, rerun the task with this ID, otherwise rerun the last task."
+        }
+      ],
+      "action": true,
+      "documentation": "Reruns the last task.",
+      "deny_unknown": true,
+      "namespace": "task",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "task::Rerun"
+    },
+    {
+      "rust_name": "WslConnectionOptions",
+      "module": [],
+      "name": "WslConnectionOptions",
+      "fields": [
+        {
+          "name": "distro_name",
+          "type": "String",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        },
+        {
+          "name": "user",
+          "type": "Option<String>",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": false,
+      "documentation": "",
+      "deny_unknown": false,
+      "namespace": "",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false
+    },
+    {
+      "rust_name": "OpenFolderInWsl",
+      "module": [
+        "wsl_actions"
+      ],
+      "name": "WslActionsOpenFolderInWsl",
+      "fields": [
+        {
+          "name": "create_new_window",
+          "type": "Option<bool>",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Opens a folder inside Wsl.",
+      "deny_unknown": true,
+      "namespace": "projects",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "projects::OpenFolderInWsl"
+    },
+    {
+      "rust_name": "OpenWsl",
+      "module": [
+        "wsl_actions"
+      ],
+      "name": "WslActionsOpenWsl",
+      "fields": [
+        {
+          "name": "create_new_window",
+          "type": "Option<bool>",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Open a wsl distro.",
+      "deny_unknown": true,
+      "namespace": "projects",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "projects::OpenWsl"
+    },
+    {
+      "rust_name": "ToggleThreadSwitcher",
+      "module": [
+        "agents_sidebar"
+      ],
+      "name": "AgentsSidebarToggleThreadSwitcher",
+      "fields": [
+        {
+          "name": "select_last",
+          "type": "bool",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Toggles the thread switcher popup when the sidebar is focused.",
+      "deny_unknown": true,
+      "namespace": "agents_sidebar",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agents_sidebar::ToggleThreadSwitcher"
+    }
+  ],
+  "units": [
+    {
+      "rust_name": "OpenSettings",
+      "module": [],
+      "name": "ZedOpenSettings",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the settings editor.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [
+        "zed_actions::OpenSettingsEditor"
+      ],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenSettings"
+    },
+    {
+      "rust_name": "OpenSettingsFile",
+      "module": [],
+      "name": "ZedOpenSettingsFile",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the settings JSON file.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [
+        "zed_actions::OpenSettings"
+      ],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenSettingsFile"
+    },
+    {
+      "rust_name": "OpenProjectSettings",
+      "module": [],
+      "name": "ZedOpenProjectSettings",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens project-specific settings.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [
+        "zed_actions::OpenProjectSettings"
+      ],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenProjectSettings"
+    },
+    {
+      "rust_name": "OpenProjectTasks",
+      "module": [],
+      "name": "ZedOpenProjectTasks",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the project tasks configuration.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenProjectTasks"
+    },
+    {
+      "rust_name": "OpenWorktreeSetupTasks",
+      "module": [],
+      "name": "ZedOpenWorktreeSetupTasks",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the project tasks configuration with worktree setup guidance.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenWorktreeSetupTasks"
+    },
+    {
+      "rust_name": "OpenDefaultKeymap",
+      "module": [],
+      "name": "ZedOpenDefaultKeymap",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the default keymap file.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenDefaultKeymap"
+    },
+    {
+      "rust_name": "OpenKeymapFile",
+      "module": [],
+      "name": "ZedOpenKeymapFile",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the user keymap file.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [
+        "zed_actions::OpenKeymap"
+      ],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenKeymapFile"
+    },
+    {
+      "rust_name": "OpenKeymap",
+      "module": [],
+      "name": "ZedOpenKeymap",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the keymap editor.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [
+        "zed_actions::OpenKeymapEditor"
+      ],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenKeymap"
+    },
+    {
+      "rust_name": "OpenAccountSettings",
+      "module": [],
+      "name": "ZedOpenAccountSettings",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens account settings.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenAccountSettings"
+    },
+    {
+      "rust_name": "OpenServerSettings",
+      "module": [],
+      "name": "ZedOpenServerSettings",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens server settings.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenServerSettings"
+    },
+    {
+      "rust_name": "Quit",
+      "module": [],
+      "name": "ZedQuit",
+      "fields": [],
+      "action": true,
+      "documentation": "Quits the application.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::Quit"
+    },
+    {
+      "rust_name": "About",
+      "module": [],
+      "name": "ZedAbout",
+      "fields": [],
+      "action": true,
+      "documentation": "Shows information about Zed.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::About"
+    },
+    {
+      "rust_name": "OpenDocs",
+      "module": [],
+      "name": "ZedOpenDocs",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the documentation website.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenDocs"
+    },
+    {
+      "rust_name": "OpenLicenses",
+      "module": [],
+      "name": "ZedOpenLicenses",
+      "fields": [],
+      "action": true,
+      "documentation": "Views open source licenses.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenLicenses"
+    },
+    {
+      "rust_name": "OpenStatusPage",
+      "module": [],
+      "name": "ZedOpenStatusPage",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the Zed status page.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenStatusPage"
+    },
+    {
+      "rust_name": "GetMerch",
+      "module": [],
+      "name": "ZedGetMerch",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the Zed merch store.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::GetMerch"
+    },
+    {
+      "rust_name": "OpenTelemetryLog",
+      "module": [],
+      "name": "ZedOpenTelemetryLog",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the telemetry log.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenTelemetryLog"
+    },
+    {
+      "rust_name": "OpenPerformanceProfiler",
+      "module": [],
+      "name": "ZedOpenPerformanceProfiler",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the performance profiler.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenPerformanceProfiler"
+    },
+    {
+      "rust_name": "OpenOnboarding",
+      "module": [],
+      "name": "ZedOpenOnboarding",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the onboarding view.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenOnboarding"
+    },
+    {
+      "rust_name": "ShowUpdateNotification",
+      "module": [],
+      "name": "ZedShowUpdateNotification",
+      "fields": [],
+      "action": true,
+      "documentation": "Shows the auto-update notification for testing.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::ShowUpdateNotification"
+    },
+    {
+      "rust_name": "MoveUp",
+      "module": [
+        "editor"
+      ],
+      "name": "EditorMoveUp",
+      "fields": [],
+      "action": true,
+      "documentation": "Moves cursor up.",
+      "deny_unknown": false,
+      "namespace": "editor",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "editor::MoveUp"
+    },
+    {
+      "rust_name": "MoveDown",
+      "module": [
+        "editor"
+      ],
+      "name": "EditorMoveDown",
+      "fields": [],
+      "action": true,
+      "documentation": "Moves cursor down.",
+      "deny_unknown": false,
+      "namespace": "editor",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "editor::MoveDown"
+    },
+    {
+      "rust_name": "RevealInFileManager",
+      "module": [
+        "editor"
+      ],
+      "name": "EditorRevealInFileManager",
+      "fields": [],
+      "action": true,
+      "documentation": "Reveals the current file in the system file manager.",
+      "deny_unknown": false,
+      "namespace": "editor",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "editor::RevealInFileManager"
+    },
+    {
+      "rust_name": "ToggleInspector",
+      "module": [
+        "dev"
+      ],
+      "name": "DevToggleInspector",
+      "fields": [],
+      "action": true,
+      "documentation": "Toggles the developer inspector for debugging UI elements.",
+      "deny_unknown": false,
+      "namespace": "dev",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "dev::ToggleInspector"
+    },
+    {
+      "rust_name": "ToggleFpsOverlay",
+      "module": [
+        "dev"
+      ],
+      "name": "DevToggleFpsOverlay",
+      "fields": [],
+      "action": true,
+      "documentation": "Cycles the debug frame-time overlay between hidden, current\nframe-time, and detailed frame-time statistics.",
+      "deny_unknown": false,
+      "namespace": "dev",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "dev::ToggleFpsOverlay"
+    },
+    {
+      "rust_name": "ResetFrameOverlayStats",
+      "module": [
+        "dev"
+      ],
+      "name": "DevResetFrameOverlayStats",
+      "fields": [],
+      "action": true,
+      "documentation": "Resets the debug frame-time overlay's statistics, except for the\ntotal frame count.",
+      "deny_unknown": false,
+      "namespace": "dev",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "dev::ResetFrameOverlayStats"
+    },
+    {
+      "rust_name": "OpenKeyContextView",
+      "module": [
+        "dev"
+      ],
+      "name": "DevOpenKeyContextView",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the key context view for debugging keybindings.",
+      "deny_unknown": false,
+      "namespace": "dev",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "dev::OpenKeyContextView"
+    },
+    {
+      "rust_name": "SimulateDisconnect",
+      "module": [
+        "remote_debug"
+      ],
+      "name": "RemoteDebugSimulateDisconnect",
+      "fields": [],
+      "action": true,
+      "documentation": "Simulates a disconnection from the remote server for testing purposes.\nThis will trigger the reconnection logic.",
+      "deny_unknown": false,
+      "namespace": "remote_debug",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "remote_debug::SimulateDisconnect"
+    },
+    {
+      "rust_name": "SimulateTimeout",
+      "module": [
+        "remote_debug"
+      ],
+      "name": "RemoteDebugSimulateTimeout",
+      "fields": [],
+      "action": true,
+      "documentation": "Simulates a timeout/slow connection to the remote server for testing purposes.\nThis will cause heartbeat failures and trigger reconnection.",
+      "deny_unknown": false,
+      "namespace": "remote_debug",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "remote_debug::SimulateTimeout"
+    },
+    {
+      "rust_name": "SimulateTimeoutExhausted",
+      "module": [
+        "remote_debug"
+      ],
+      "name": "RemoteDebugSimulateTimeoutExhausted",
+      "fields": [],
+      "action": true,
+      "documentation": "Simulates a timeout/slow connection to the remote server for testing purposes.\nThis will cause heartbeat failures and attempting a reconnection while having exhausted all attempts.",
+      "deny_unknown": false,
+      "namespace": "remote_debug",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "remote_debug::SimulateTimeoutExhausted"
+    },
+    {
+      "rust_name": "CopyPath",
+      "module": [
+        "workspace"
+      ],
+      "name": "WorkspaceCopyPath",
+      "fields": [],
+      "action": true,
+      "documentation": "",
+      "deny_unknown": false,
+      "namespace": "workspace",
+      "custom_name": "",
+      "aliases": [
+        "editor::CopyPath",
+        "outline_panel::CopyPath",
+        "project_panel::CopyPath"
+      ],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "workspace::CopyPath"
+    },
+    {
+      "rust_name": "CopyRelativePath",
+      "module": [
+        "workspace"
+      ],
+      "name": "WorkspaceCopyRelativePath",
+      "fields": [],
+      "action": true,
+      "documentation": "",
+      "deny_unknown": false,
+      "namespace": "workspace",
+      "custom_name": "",
+      "aliases": [
+        "editor::CopyRelativePath",
+        "outline_panel::CopyRelativePath",
+        "project_panel::CopyRelativePath"
+      ],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "workspace::CopyRelativePath"
+    },
+    {
+      "rust_name": "OpenWithSystem",
+      "module": [
+        "workspace"
+      ],
+      "name": "WorkspaceOpenWithSystem",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the selected file with the system's default application.",
+      "deny_unknown": false,
+      "namespace": "workspace",
+      "custom_name": "",
+      "aliases": [
+        "project_panel::OpenWithSystem"
+      ],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "workspace::OpenWithSystem"
+    },
+    {
+      "rust_name": "CheckoutBranch",
+      "module": [
+        "git"
+      ],
+      "name": "GitCheckoutBranch",
+      "fields": [],
+      "action": true,
+      "documentation": "Checks out a different git branch.",
+      "deny_unknown": false,
+      "namespace": "git",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git::CheckoutBranch"
+    },
+    {
+      "rust_name": "Switch",
+      "module": [
+        "git"
+      ],
+      "name": "GitSwitch",
+      "fields": [],
+      "action": true,
+      "documentation": "Switches to a different git branch.",
+      "deny_unknown": false,
+      "namespace": "git",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git::Switch"
+    },
+    {
+      "rust_name": "SelectRepo",
+      "module": [
+        "git"
+      ],
+      "name": "GitSelectRepo",
+      "fields": [],
+      "action": true,
+      "documentation": "Selects a different repository.",
+      "deny_unknown": false,
+      "namespace": "git",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git::SelectRepo"
+    },
+    {
+      "rust_name": "CreateRemote",
+      "module": [
+        "git"
+      ],
+      "name": "GitCreateRemote",
+      "fields": [],
+      "action": true,
+      "documentation": "Create a git remote.",
+      "deny_unknown": false,
+      "namespace": "git",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git::CreateRemote"
+    },
+    {
+      "rust_name": "Branch",
+      "module": [
+        "git"
+      ],
+      "name": "GitBranch",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the git branch selector.",
+      "deny_unknown": false,
+      "namespace": "git",
+      "custom_name": "",
+      "aliases": [
+        "branches::OpenRecent"
+      ],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git::Branch"
+    },
+    {
+      "rust_name": "ViewUncommittedChanges",
+      "module": [
+        "git"
+      ],
+      "name": "GitViewUncommittedChanges",
+      "fields": [],
+      "action": true,
+      "documentation": "Shows uncommitted changes across the project.",
+      "deny_unknown": false,
+      "namespace": "git",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git::ViewUncommittedChanges"
+    },
+    {
+      "rust_name": "ViewUnstagedChanges",
+      "module": [
+        "git"
+      ],
+      "name": "GitViewUnstagedChanges",
+      "fields": [],
+      "action": true,
+      "documentation": "Shows unstaged changes across the project.",
+      "deny_unknown": false,
+      "namespace": "git",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git::ViewUnstagedChanges"
+    },
+    {
+      "rust_name": "ViewStagedChanges",
+      "module": [
+        "git"
+      ],
+      "name": "GitViewStagedChanges",
+      "fields": [],
+      "action": true,
+      "documentation": "Shows staged changes across the project.",
+      "deny_unknown": false,
+      "namespace": "git",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git::ViewStagedChanges"
+    },
+    {
+      "rust_name": "ViewStash",
+      "module": [
+        "git"
+      ],
+      "name": "GitViewStash",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the git stash selector.",
+      "deny_unknown": false,
+      "namespace": "git",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git::ViewStash"
+    },
+    {
+      "rust_name": "Worktree",
+      "module": [
+        "git"
+      ],
+      "name": "GitWorktree",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the git worktree selector.",
+      "deny_unknown": false,
+      "namespace": "git",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git::Worktree"
+    },
+    {
+      "rust_name": "CreatePullRequest",
+      "module": [
+        "git"
+      ],
+      "name": "GitCreatePullRequest",
+      "fields": [],
+      "action": true,
+      "documentation": "Creates a pull request for the current branch.",
+      "deny_unknown": false,
+      "namespace": "git",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git::CreatePullRequest"
+    },
+    {
+      "rust_name": "RunAction",
+      "module": [
+        "toast"
+      ],
+      "name": "ToastRunAction",
+      "fields": [],
+      "action": true,
+      "documentation": "Runs the action associated with a toast notification.",
+      "deny_unknown": false,
+      "namespace": "toast",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "toast::RunAction"
+    },
+    {
+      "rust_name": "Toggle",
+      "module": [
+        "command_palette"
+      ],
+      "name": "CommandPaletteToggle",
+      "fields": [],
+      "action": true,
+      "documentation": "Toggles the command palette.",
+      "deny_unknown": false,
+      "namespace": "command_palette",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "command_palette::Toggle"
+    },
+    {
+      "rust_name": "Toggle",
+      "module": [
+        "text_finder"
+      ],
+      "name": "TextFinderToggle",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the Project Search Picker.",
+      "deny_unknown": false,
+      "namespace": "text_finder",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "text_finder::Toggle"
+    },
+    {
+      "rust_name": "Toggle",
+      "module": [
+        "project_panel"
+      ],
+      "name": "ProjectPanelToggle",
+      "fields": [],
+      "action": true,
+      "documentation": "Toggles the project panel.",
+      "deny_unknown": false,
+      "namespace": "project_panel",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "project_panel::Toggle"
+    },
+    {
+      "rust_name": "ToggleFocus",
+      "module": [
+        "project_panel"
+      ],
+      "name": "ProjectPanelToggleFocus",
+      "fields": [],
+      "action": true,
+      "documentation": "Toggles focus on the project panel.",
+      "deny_unknown": false,
+      "namespace": "project_panel",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "project_panel::ToggleFocus"
+    },
+    {
+      "rust_name": "EmailZed",
+      "module": [
+        "feedback"
+      ],
+      "name": "FeedbackEmailZed",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens email client to send feedback to Zed support.",
+      "deny_unknown": false,
+      "namespace": "feedback",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "feedback::EmailZed"
+    },
+    {
+      "rust_name": "FileBugReport",
+      "module": [
+        "feedback"
+      ],
+      "name": "FeedbackFileBugReport",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the bug report form.",
+      "deny_unknown": false,
+      "namespace": "feedback",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "feedback::FileBugReport"
+    },
+    {
+      "rust_name": "RequestFeature",
+      "module": [
+        "feedback"
+      ],
+      "name": "FeedbackRequestFeature",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the feature request form.",
+      "deny_unknown": false,
+      "namespace": "feedback",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "feedback::RequestFeature"
+    },
+    {
+      "rust_name": "ToggleMode",
+      "module": [
+        "theme"
+      ],
+      "name": "ThemeToggleMode",
+      "fields": [],
+      "action": true,
+      "documentation": "",
+      "deny_unknown": false,
+      "namespace": "theme",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "theme::ToggleMode"
+    },
+    {
+      "rust_name": "FocusSearch",
+      "module": [
+        "search"
+      ],
+      "name": "SearchFocusSearch",
+      "fields": [],
+      "action": true,
+      "documentation": "Focuses on the search input field.",
+      "deny_unknown": false,
+      "namespace": "search",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "search::FocusSearch"
+    },
+    {
+      "rust_name": "SelectNextMatch",
+      "module": [
+        "search"
+      ],
+      "name": "SearchSelectNextMatch",
+      "fields": [],
+      "action": true,
+      "documentation": "Selects the next search match.",
+      "deny_unknown": false,
+      "namespace": "search",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "search::SelectNextMatch"
+    },
+    {
+      "rust_name": "SelectPreviousMatch",
+      "module": [
+        "search"
+      ],
+      "name": "SearchSelectPreviousMatch",
+      "fields": [],
+      "action": true,
+      "documentation": "Selects the previous search match.",
+      "deny_unknown": false,
+      "namespace": "search",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "search::SelectPreviousMatch"
+    },
+    {
+      "rust_name": "ToggleCaseSensitive",
+      "module": [
+        "search"
+      ],
+      "name": "SearchToggleCaseSensitive",
+      "fields": [],
+      "action": true,
+      "documentation": "Toggles case-sensitive search.",
+      "deny_unknown": false,
+      "namespace": "search",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "search::ToggleCaseSensitive"
+    },
+    {
+      "rust_name": "ToggleIncludeIgnored",
+      "module": [
+        "search"
+      ],
+      "name": "SearchToggleIncludeIgnored",
+      "fields": [],
+      "action": true,
+      "documentation": "Toggles searching in ignored files.",
+      "deny_unknown": false,
+      "namespace": "search",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "search::ToggleIncludeIgnored"
+    },
+    {
+      "rust_name": "DeployReplace",
+      "module": [
+        "buffer_search"
+      ],
+      "name": "BufferSearchDeployReplace",
+      "fields": [],
+      "action": true,
+      "documentation": "Deploys the search and replace interface.",
+      "deny_unknown": false,
+      "namespace": "buffer_search",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "buffer_search::DeployReplace"
+    },
+    {
+      "rust_name": "Dismiss",
+      "module": [
+        "buffer_search"
+      ],
+      "name": "BufferSearchDismiss",
+      "fields": [],
+      "action": true,
+      "documentation": "Dismisses the search bar.",
+      "deny_unknown": false,
+      "namespace": "buffer_search",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "buffer_search::Dismiss"
+    },
+    {
+      "rust_name": "FocusEditor",
+      "module": [
+        "buffer_search"
+      ],
+      "name": "BufferSearchFocusEditor",
+      "fields": [],
+      "action": true,
+      "documentation": "Focuses back on the editor.",
+      "deny_unknown": false,
+      "namespace": "buffer_search",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "buffer_search::FocusEditor"
+    },
+    {
+      "rust_name": "UseSelectionForFind",
+      "module": [
+        "buffer_search"
+      ],
+      "name": "BufferSearchUseSelectionForFind",
+      "fields": [],
+      "action": true,
+      "documentation": "Sets the search query from the selection or word under cursor.",
+      "deny_unknown": false,
+      "namespace": "buffer_search",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "buffer_search::UseSelectionForFind"
+    },
+    {
+      "rust_name": "OpenSettings",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentOpenSettings",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the agent settings UI.",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [
+        "agent::OpenConfiguration"
+      ],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::OpenSettings"
+    },
+    {
+      "rust_name": "OpenOnboardingModal",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentOpenOnboardingModal",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the agent onboarding modal.",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::OpenOnboardingModal"
+    },
+    {
+      "rust_name": "ResetOnboarding",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentResetOnboarding",
+      "fields": [],
+      "action": true,
+      "documentation": "Resets the agent onboarding state.",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::ResetOnboarding"
+    },
+    {
+      "rust_name": "Chat",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentChat",
+      "fields": [],
+      "action": true,
+      "documentation": "Starts a chat conversation with the agent.",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::Chat"
+    },
+    {
+      "rust_name": "ToggleModelSelector",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentToggleModelSelector",
+      "fields": [],
+      "action": true,
+      "documentation": "Toggles the language model selector dropdown.",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [
+        "assistant::ToggleModelSelector",
+        "assistant2::ToggleModelSelector"
+      ],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::ToggleModelSelector"
+    },
+    {
+      "rust_name": "CycleFavoriteModels",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentCycleFavoriteModels",
+      "fields": [],
+      "action": true,
+      "documentation": "Cycles through favorited models in the ACP model selector.",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::CycleFavoriteModels"
+    },
+    {
+      "rust_name": "ReauthenticateAgent",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentReauthenticateAgent",
+      "fields": [],
+      "action": true,
+      "documentation": "Triggers re-authentication on Gemini",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::ReauthenticateAgent"
+    },
+    {
+      "rust_name": "LogoutAgent",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentLogoutAgent",
+      "fields": [],
+      "action": true,
+      "documentation": "Logs out of the current external agent",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::LogoutAgent"
+    },
+    {
+      "rust_name": "AddSelectionToThread",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentAddSelectionToThread",
+      "fields": [],
+      "action": true,
+      "documentation": "Add the current selection as context for threads in the agent panel.",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [
+        "assistant::QuoteSelection",
+        "agent::QuoteSelection"
+      ],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::AddSelectionToThread"
+    },
+    {
+      "rust_name": "ResetAgentZoom",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentResetAgentZoom",
+      "fields": [],
+      "action": true,
+      "documentation": "Resets the agent panel zoom levels (agent UI and buffer font sizes).",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::ResetAgentZoom"
+    },
+    {
+      "rust_name": "PasteRaw",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentPasteRaw",
+      "fields": [],
+      "action": true,
+      "documentation": "Pastes clipboard content without any formatting.",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::PasteRaw"
+    },
+    {
+      "rust_name": "Toggle",
+      "module": [
+        "assistant"
+      ],
+      "name": "AgentToggle",
+      "fields": [],
+      "action": true,
+      "documentation": "Toggles the agent panel.",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::Toggle"
+    },
+    {
+      "rust_name": "ToggleFocus",
+      "module": [
+        "assistant"
+      ],
+      "name": "AgentToggleFocus",
+      "fields": [],
+      "action": true,
+      "documentation": "",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [
+        "assistant::ToggleFocus"
+      ],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::ToggleFocus"
+    },
+    {
+      "rust_name": "FocusAgent",
+      "module": [
+        "assistant"
+      ],
+      "name": "AgentFocusAgent",
+      "fields": [],
+      "action": true,
+      "documentation": "",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::FocusAgent"
+    },
+    {
+      "rust_name": "OpenSkillCreator",
+      "module": [
+        "assistant"
+      ],
+      "name": "AgentOpenSkillCreator",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the skill creator window for creating a new skill.",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::OpenSkillCreator"
+    },
+    {
+      "rust_name": "CreateSkillFromUrl",
+      "module": [
+        "assistant"
+      ],
+      "name": "AgentCreateSkillFromUrl",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the skill creator window to import a skill from a GitHub URL.",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::CreateSkillFromUrl"
+    },
+    {
+      "rust_name": "OpenGlobalAgentsMdRules",
+      "module": [
+        "assistant"
+      ],
+      "name": "AgentOpenGlobalAgentsMdRules",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the user-global AGENTS.md rules file.",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "OpenGlobalAGENTS.mdRules",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::OpenGlobalAGENTS.mdRules"
+    },
+    {
+      "rust_name": "OpenProjectAgentsMdRules",
+      "module": [
+        "assistant"
+      ],
+      "name": "AgentOpenProjectAgentsMdRules",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the project AGENTS.md rules file.",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "OpenProjectAGENTS.mdRules",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::OpenProjectAGENTS.mdRules"
+    },
+    {
+      "rust_name": "ManageSkills",
+      "module": [
+        "assistant"
+      ],
+      "name": "AgentManageSkills",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the skills manager in the settings window.",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [
+        "agent::OpenRulesLibrary",
+        "assistant::OpenRulesLibrary",
+        "assistant::DeployPromptLibrary"
+      ],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::ManageSkills"
+    },
+    {
+      "rust_name": "ToggleOutline",
+      "module": [
+        "outline"
+      ],
+      "name": "OutlineToggleOutline",
+      "fields": [],
+      "action": true,
+      "documentation": "",
+      "deny_unknown": false,
+      "namespace": "outline",
+      "custom_name": "Toggle",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "outline::Toggle"
+    },
+    {
+      "rust_name": "OpenZedPredictOnboarding",
+      "module": [],
+      "name": "ZedPredictOnboardingOpenZedPredictOnboarding",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the Zed Predict onboarding modal.",
+      "deny_unknown": false,
+      "namespace": "zed_predict_onboarding",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed_predict_onboarding::OpenZedPredictOnboarding"
+    },
+    {
+      "rust_name": "ShowIncomingCalls",
+      "module": [],
+      "name": "CallHierarchyShowIncomingCalls",
+      "fields": [],
+      "action": true,
+      "documentation": "",
+      "deny_unknown": false,
+      "namespace": "call_hierarchy",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "call_hierarchy::ShowIncomingCalls"
+    },
+    {
+      "rust_name": "ShowOutgoingCalls",
+      "module": [],
+      "name": "CallHierarchyShowOutgoingCalls",
+      "fields": [],
+      "action": true,
+      "documentation": "",
+      "deny_unknown": false,
+      "namespace": "call_hierarchy",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "call_hierarchy::ShowOutgoingCalls"
+    },
+    {
+      "rust_name": "ToggleDirection",
+      "module": [],
+      "name": "CallHierarchyToggleDirection",
+      "fields": [],
+      "action": true,
+      "documentation": "",
+      "deny_unknown": false,
+      "namespace": "call_hierarchy",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "call_hierarchy::ToggleDirection"
+    },
+    {
+      "rust_name": "Toggle",
+      "module": [
+        "debug_panel"
+      ],
+      "name": "DebugPanelToggle",
+      "fields": [],
+      "action": true,
+      "documentation": "Toggles the debug panel.",
+      "deny_unknown": false,
+      "namespace": "debug_panel",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "debug_panel::Toggle"
+    },
+    {
+      "rust_name": "ToggleFocus",
+      "module": [
+        "debug_panel"
+      ],
+      "name": "DebugPanelToggleFocus",
+      "fields": [],
+      "action": true,
+      "documentation": "Toggles focus on the debug panel.",
+      "deny_unknown": false,
+      "namespace": "debug_panel",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "debug_panel::ToggleFocus"
+    },
+    {
+      "rust_name": "ToggleEnableBreakpoint",
+      "module": [],
+      "name": "DebuggerToggleEnableBreakpoint",
+      "fields": [],
+      "action": true,
+      "documentation": "Toggles the enabled state of a breakpoint.",
+      "deny_unknown": false,
+      "namespace": "debugger",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "debugger::ToggleEnableBreakpoint"
+    },
+    {
+      "rust_name": "UnsetBreakpoint",
+      "module": [],
+      "name": "DebuggerUnsetBreakpoint",
+      "fields": [],
+      "action": true,
+      "documentation": "Removes a breakpoint.",
+      "deny_unknown": false,
+      "namespace": "debugger",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "debugger::UnsetBreakpoint"
+    },
+    {
+      "rust_name": "OpenProjectDebugTasks",
+      "module": [],
+      "name": "DebuggerOpenProjectDebugTasks",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the project debug tasks configuration.",
+      "deny_unknown": false,
+      "namespace": "debugger",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "debugger::OpenProjectDebugTasks"
+    },
+    {
+      "rust_name": "OpenDefaultKeymap",
+      "module": [
+        "vim"
+      ],
+      "name": "VimOpenDefaultKeymap",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the default keymap file.",
+      "deny_unknown": false,
+      "namespace": "vim",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "vim::OpenDefaultKeymap"
+    },
+    {
+      "rust_name": "OpenPreview",
+      "module": [
+        "preview",
+        "markdown"
+      ],
+      "name": "MarkdownOpenPreview",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens a markdown preview for the current file.",
+      "deny_unknown": false,
+      "namespace": "markdown",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "markdown::OpenPreview"
+    },
+    {
+      "rust_name": "OpenPreviewToTheSide",
+      "module": [
+        "preview",
+        "markdown"
+      ],
+      "name": "MarkdownOpenPreviewToTheSide",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens a markdown preview in a split pane.",
+      "deny_unknown": false,
+      "namespace": "markdown",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "markdown::OpenPreviewToTheSide"
+    },
+    {
+      "rust_name": "OpenPreview",
+      "module": [
+        "preview",
+        "svg"
+      ],
+      "name": "SvgOpenPreview",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens an SVG preview for the current file.",
+      "deny_unknown": false,
+      "namespace": "svg",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "svg::OpenPreview"
+    },
+    {
+      "rust_name": "OpenPreviewToTheSide",
+      "module": [
+        "preview",
+        "svg"
+      ],
+      "name": "SvgOpenPreviewToTheSide",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens an SVG preview in a split pane.",
+      "deny_unknown": false,
+      "namespace": "svg",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "svg::OpenPreviewToTheSide"
+    },
+    {
+      "rust_name": "FocusSidebarFilter",
+      "module": [
+        "agents_sidebar"
+      ],
+      "name": "AgentsSidebarFocusSidebarFilter",
+      "fields": [],
+      "action": true,
+      "documentation": "Moves focus to the sidebar's search/filter editor.",
+      "deny_unknown": false,
+      "namespace": "agents_sidebar",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agents_sidebar::FocusSidebarFilter"
+    },
+    {
+      "rust_name": "OpenNotebook",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookOpenNotebook",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens a Jupyter notebook file.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::OpenNotebook"
+    },
+    {
+      "rust_name": "RunAll",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookRunAll",
+      "fields": [],
+      "action": true,
+      "documentation": "Runs all cells in the notebook.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::RunAll"
+    },
+    {
+      "rust_name": "Run",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookRun",
+      "fields": [],
+      "action": true,
+      "documentation": "Runs the current cell and stays on it.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::Run"
+    },
+    {
+      "rust_name": "RunAndAdvance",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookRunAndAdvance",
+      "fields": [],
+      "action": true,
+      "documentation": "Runs the current cell and advances to the next cell.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::RunAndAdvance"
+    },
+    {
+      "rust_name": "ClearOutputs",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookClearOutputs",
+      "fields": [],
+      "action": true,
+      "documentation": "Clears all cell outputs.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::ClearOutputs"
+    },
+    {
+      "rust_name": "MoveCellUp",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookMoveCellUp",
+      "fields": [],
+      "action": true,
+      "documentation": "Moves the current cell up.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::MoveCellUp"
+    },
+    {
+      "rust_name": "MoveCellDown",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookMoveCellDown",
+      "fields": [],
+      "action": true,
+      "documentation": "Moves the current cell down.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::MoveCellDown"
+    },
+    {
+      "rust_name": "AddMarkdownBlock",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookAddMarkdownBlock",
+      "fields": [],
+      "action": true,
+      "documentation": "Adds a new markdown cell.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::AddMarkdownBlock"
+    },
+    {
+      "rust_name": "AddCodeBlock",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookAddCodeBlock",
+      "fields": [],
+      "action": true,
+      "documentation": "Adds a new code cell.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::AddCodeBlock"
+    },
+    {
+      "rust_name": "DeleteCell",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookDeleteCell",
+      "fields": [],
+      "action": true,
+      "documentation": "Deletes the current cell.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::DeleteCell"
+    },
+    {
+      "rust_name": "RestartKernel",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookRestartKernel",
+      "fields": [],
+      "action": true,
+      "documentation": "Restarts the kernel.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::RestartKernel"
+    },
+    {
+      "rust_name": "InterruptKernel",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookInterruptKernel",
+      "fields": [],
+      "action": true,
+      "documentation": "Interrupts the current execution.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::InterruptKernel"
+    },
+    {
+      "rust_name": "NotebookMoveDown",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookNotebookMoveDown",
+      "fields": [],
+      "action": true,
+      "documentation": "Move down in cells.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::NotebookMoveDown"
+    },
+    {
+      "rust_name": "NotebookMoveUp",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookNotebookMoveUp",
+      "fields": [],
+      "action": true,
+      "documentation": "Move up in cells.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::NotebookMoveUp"
+    },
+    {
+      "rust_name": "EnterEditMode",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookEnterEditMode",
+      "fields": [],
+      "action": true,
+      "documentation": "Enters the current cell's editor (edit mode).",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::EnterEditMode"
+    },
+    {
+      "rust_name": "EnterCommandMode",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookEnterCommandMode",
+      "fields": [],
+      "action": true,
+      "documentation": "Exits the cell editor and returns to cell command mode.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::EnterCommandMode"
+    },
+    {
+      "rust_name": "ToggleFocus",
+      "module": [
+        "git_panel"
+      ],
+      "name": "GitPanelToggleFocus",
+      "fields": [],
+      "action": true,
+      "documentation": "Toggles focus on the git panel.",
+      "deny_unknown": false,
+      "namespace": "git_panel",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git_panel::ToggleFocus"
+    }
+  ],
+  "actions": [
+    {
+      "rust_name": "OpenBrowser",
+      "module": [],
+      "name": "OpenBrowser",
+      "fields": [
+        {
+          "name": "url",
+          "type": "Arc<str>",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Opens a URL in the system's default web browser.",
+      "deny_unknown": true,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenBrowser"
+    },
+    {
+      "rust_name": "OpenZedUrl",
+      "module": [],
+      "name": "OpenZedUrl",
+      "fields": [
+        {
+          "name": "url",
+          "type": "Arc<str>",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Opens a zed:// URL within the application.",
+      "deny_unknown": true,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenZedUrl"
+    },
+    {
+      "rust_name": "ChangeKeybinding",
+      "module": [],
+      "name": "ChangeKeybinding",
+      "fields": [
+        {
+          "name": "action",
+          "type": "String",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Opens the keymap to either add a keybinding or change an existing one",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": true,
+      "no_register": true,
+      "qualified_name": "zed::ChangeKeybinding"
+    },
+    {
+      "rust_name": "Extensions",
+      "module": [],
+      "name": "Extensions",
+      "fields": [
+        {
+          "name": "category_filter",
+          "type": "Option<ExtensionCategoryFilter>",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": "Filters the extensions page down to extensions that are in the specified category."
+        },
+        {
+          "name": "id",
+          "type": "Option<String>",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": "Focuses just the extension with the specified ID."
+        }
+      ],
+      "action": true,
+      "documentation": "Opens the extensions management interface.",
+      "deny_unknown": true,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::Extensions"
+    },
+    {
+      "rust_name": "AcpRegistry",
+      "module": [],
+      "name": "AcpRegistry",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the ACP registry.",
+      "deny_unknown": true,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::AcpRegistry"
+    },
+    {
+      "rust_name": "ShowCallStats",
+      "module": [],
+      "name": "ShowCallStats",
+      "fields": [],
+      "action": true,
+      "documentation": "Show call diagnostics and connection quality statistics.",
+      "deny_unknown": true,
+      "namespace": "collab",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "collab::ShowCallStats"
+    },
+    {
+      "rust_name": "DecreaseBufferFontSize",
+      "module": [],
+      "name": "DecreaseBufferFontSize",
+      "fields": [
+        {
+          "name": "persist",
+          "type": "bool",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Decreases the font size in the editor buffer.",
+      "deny_unknown": true,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::DecreaseBufferFontSize"
+    },
+    {
+      "rust_name": "IncreaseBufferFontSize",
+      "module": [],
+      "name": "IncreaseBufferFontSize",
+      "fields": [
+        {
+          "name": "persist",
+          "type": "bool",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Increases the font size in the editor buffer.",
+      "deny_unknown": true,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::IncreaseBufferFontSize"
+    },
+    {
+      "rust_name": "OpenSettingsAt",
+      "module": [],
+      "name": "OpenSettingsAt",
+      "fields": [
+        {
+          "name": "path",
+          "type": "String",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": "A path to a specific setting (e.g. `theme.mode`)"
+        },
+        {
+          "name": "target",
+          "type": "Option<OpenSettingsAtTarget>",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": "The settings file to select before opening `path`. When omitted, the\nexisting settings file selection is preserved."
+        }
+      ],
+      "action": true,
+      "documentation": "Opens the settings editor at a specific path.",
+      "deny_unknown": true,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenSettingsAt"
+    },
+    {
+      "rust_name": "OpenSettingsPage",
+      "module": [],
+      "name": "OpenSettingsPage",
+      "fields": [
+        {
+          "name": "page",
+          "type": "String",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": "A settings page title (e.g. `AI`)."
+        },
+        {
+          "name": "target",
+          "type": "Option<OpenSettingsAtTarget>",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": "The settings file to select before opening `page`. When omitted, the\nexisting settings file selection is preserved."
+        }
+      ],
+      "action": true,
+      "documentation": "",
+      "deny_unknown": true,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenSettingsPage"
+    },
+    {
+      "rust_name": "ResetBufferFontSize",
+      "module": [],
+      "name": "ResetBufferFontSize",
+      "fields": [
+        {
+          "name": "persist",
+          "type": "bool",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Resets the buffer font size to the default value.",
+      "deny_unknown": true,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::ResetBufferFontSize"
+    },
+    {
+      "rust_name": "DecreaseUiFontSize",
+      "module": [],
+      "name": "DecreaseUiFontSize",
+      "fields": [
+        {
+          "name": "persist",
+          "type": "bool",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Decreases the font size of the user interface.",
+      "deny_unknown": true,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::DecreaseUiFontSize"
+    },
+    {
+      "rust_name": "IncreaseUiFontSize",
+      "module": [],
+      "name": "IncreaseUiFontSize",
+      "fields": [
+        {
+          "name": "persist",
+          "type": "bool",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Increases the font size of the user interface.",
+      "deny_unknown": true,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::IncreaseUiFontSize"
+    },
+    {
+      "rust_name": "ResetUiFontSize",
+      "module": [],
+      "name": "ResetUiFontSize",
+      "fields": [
+        {
+          "name": "persist",
+          "type": "bool",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Resets the UI font size to the default value.",
+      "deny_unknown": true,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::ResetUiFontSize"
+    },
+    {
+      "rust_name": "ResetAllZoom",
+      "module": [],
+      "name": "ResetAllZoom",
+      "fields": [
+        {
+          "name": "persist",
+          "type": "bool",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Resets all zoom levels (UI and buffer font sizes, including in the agent panel) to their default values.",
+      "deny_unknown": true,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::ResetAllZoom"
+    },
+    {
+      "rust_name": "CreateWorktree",
+      "module": [],
+      "name": "CreateWorktree",
+      "fields": [
+        {
+          "name": "worktree_name",
+          "type": "Option<String>",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": "When this is None, Zed will randomly generate a worktree name."
+        },
+        {
+          "name": "branch_target",
+          "type": "NewWorktreeBranchTarget",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Creates a new git worktree and switches the workspace to it.\nDispatched by the unified worktree picker when the user selects a \"Create new worktree\" entry.",
+      "deny_unknown": true,
+      "namespace": "git",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git::CreateWorktree"
+    },
+    {
+      "rust_name": "SwitchWorktree",
+      "module": [],
+      "name": "SwitchWorktree",
+      "fields": [
+        {
+          "name": "path",
+          "type": "PathBuf",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        },
+        {
+          "name": "display_name",
+          "type": "String",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Switches the workspace to an existing linked worktree.\nDispatched by the unified worktree picker when the user selects an existing worktree.",
+      "deny_unknown": true,
+      "namespace": "git",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git::SwitchWorktree"
+    },
+    {
+      "rust_name": "OpenWorktreeInNewWindow",
+      "module": [],
+      "name": "OpenWorktreeInNewWindow",
+      "fields": [
+        {
+          "name": "path",
+          "type": "PathBuf",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Opens an existing worktree in a new window.\nDispatched by the worktree picker's \"Open in New Window\" button.",
+      "deny_unknown": true,
+      "namespace": "git",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git::OpenWorktreeInNewWindow"
+    },
+    {
+      "rust_name": "Toggle",
+      "module": [
+        "theme_selector"
+      ],
+      "name": "ThemeSelectorToggle",
+      "fields": [
+        {
+          "name": "themes_filter",
+          "type": "Option<Vec<String>>",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": "A list of theme names to filter the theme selector down to."
+        }
+      ],
+      "action": true,
+      "documentation": "Toggles the theme selector interface.",
+      "deny_unknown": true,
+      "namespace": "theme_selector",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "theme_selector::Toggle"
+    },
+    {
+      "rust_name": "Toggle",
+      "module": [
+        "icon_theme_selector"
+      ],
+      "name": "IconThemeSelectorToggle",
+      "fields": [
+        {
+          "name": "themes_filter",
+          "type": "Option<Vec<String>>",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": "A list of icon theme names to filter the theme selector down to."
+        }
+      ],
+      "action": true,
+      "documentation": "Toggles the icon theme selector interface.",
+      "deny_unknown": true,
+      "namespace": "icon_theme_selector",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "icon_theme_selector::Toggle"
+    },
+    {
+      "rust_name": "NewSearchInDirectory",
+      "module": [
+        "search"
+      ],
+      "name": "SearchNewSearchInDirectory",
+      "fields": [
+        {
+          "name": "directory",
+          "type": "String",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Opens a new project search filtered down to the given directory.\n\nAn internal forwarding action: the user-facing, keybindable entry\npoint is `project_panel::NewSearchInDirectory`, which resolves the\nselected directory and dispatches this action with it.",
+      "deny_unknown": false,
+      "namespace": "search",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": true,
+      "no_register": true,
+      "qualified_name": "search::NewSearchInDirectory"
+    },
+    {
+      "rust_name": "Deploy",
+      "module": [
+        "buffer_search"
+      ],
+      "name": "BufferSearchDeploy",
+      "fields": [
+        {
+          "name": "focus",
+          "type": "bool",
+          "default": true,
+          "default_true": true,
+          "skip": false,
+          "documentation": ""
+        },
+        {
+          "name": "replace_enabled",
+          "type": "bool",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        },
+        {
+          "name": "selection_search_enabled",
+          "type": "bool",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Opens the buffer search interface with the specified configuration.",
+      "deny_unknown": true,
+      "namespace": "buffer_search",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "buffer_search::Deploy"
+    },
+    {
+      "rust_name": "Toggle",
+      "module": [
+        "settings_profile_selector"
+      ],
+      "name": "SettingsProfileSelectorToggle",
+      "fields": [],
+      "action": true,
+      "documentation": "",
+      "deny_unknown": false,
+      "namespace": "settings_profile_selector",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "settings_profile_selector::Toggle"
+    },
+    {
+      "rust_name": "SelectAgent",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentSelectAgent",
+      "fields": [
+        {
+          "name": "agent",
+          "type": "String",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": "The id of the agent to select."
+        }
+      ],
+      "action": true,
+      "documentation": "Selects the agent used for new threads in the agent panel, without\nopening the panel. The selected agent is launched the next time the\npanel is opened.",
+      "deny_unknown": true,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::SelectAgent"
+    },
+    {
+      "rust_name": "ReviewBranchDiff",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentReviewBranchDiff",
+      "fields": [
+        {
+          "name": "diff_text",
+          "type": "SharedString",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": "The full text of the diff to review."
+        },
+        {
+          "name": "base_ref",
+          "type": "SharedString",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": "The base ref that the diff was computed against (e.g. \"main\")."
+        }
+      ],
+      "action": true,
+      "documentation": "Opens a new agent thread with the provided branch diff for review.",
+      "deny_unknown": true,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::ReviewBranchDiff"
+    },
+    {
+      "rust_name": "ResolveConflictsWithAgent",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentResolveConflictsWithAgent",
+      "fields": [
+        {
+          "name": "conflicts",
+          "type": "Vec<ConflictContent>",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": "Individual conflicts with their full text."
+        }
+      ],
+      "action": true,
+      "documentation": "Opens a new agent thread to resolve specific merge conflicts.",
+      "deny_unknown": true,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::ResolveConflictsWithAgent"
+    },
+    {
+      "rust_name": "ResolveConflictedFilesWithAgent",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentResolveConflictedFilesWithAgent",
+      "fields": [
+        {
+          "name": "conflicted_file_paths",
+          "type": "Vec<String>",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": "File paths with unresolved conflicts (for project-wide resolution)."
+        }
+      ],
+      "action": true,
+      "documentation": "Opens a new agent thread to resolve merge conflicts in the given file paths.",
+      "deny_unknown": true,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::ResolveConflictedFilesWithAgent"
+    },
+    {
+      "rust_name": "InlineAssist",
+      "module": [
+        "assistant"
+      ],
+      "name": "AssistantInlineAssist",
+      "fields": [
+        {
+          "name": "prompt",
+          "type": "Option<String>",
+          "default": false,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Deploys the assistant interface with the specified configuration.",
+      "deny_unknown": true,
+      "namespace": "assistant",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "assistant::InlineAssist"
+    },
+    {
+      "rust_name": "OpenRecent",
+      "module": [],
+      "name": "OpenRecent",
+      "fields": [
+        {
+          "name": "create_new_window",
+          "type": "Option<bool>",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Opens the recent projects interface.",
+      "deny_unknown": true,
+      "namespace": "projects",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "projects::OpenRecent"
+    },
+    {
+      "rust_name": "OpenRemote",
+      "module": [],
+      "name": "OpenRemote",
+      "fields": [
+        {
+          "name": "from_existing_connection",
+          "type": "bool",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        },
+        {
+          "name": "create_new_window",
+          "type": "Option<bool>",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Creates a project from a selected template.",
+      "deny_unknown": true,
+      "namespace": "projects",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "projects::OpenRemote"
+    },
+    {
+      "rust_name": "OpenDevContainer",
+      "module": [],
+      "name": "OpenDevContainer",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the dev container connection modal.",
+      "deny_unknown": true,
+      "namespace": "projects",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "projects::OpenDevContainer"
+    },
+    {
+      "rust_name": "Rerun",
+      "module": [],
+      "name": "Rerun",
+      "fields": [
+        {
+          "name": "reevaluate_context",
+          "type": "bool",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": "Controls whether the task context is reevaluated prior to execution of a task.\nIf it is not, environment variables such as ZED_COLUMN, ZED_FILE are gonna be the same as in the last execution of a task\nIf it is, these variables will be updated to reflect current state of editor at the time task::Rerun is executed.\ndefault: false"
+        },
+        {
+          "name": "allow_concurrent_runs",
+          "type": "Option<bool>",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": "Overrides `allow_concurrent_runs` property of the task being reran.\nDefault: null"
+        },
+        {
+          "name": "use_new_terminal",
+          "type": "Option<bool>",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": "Overrides `use_new_terminal` property of the task being reran.\nDefault: null"
+        },
+        {
+          "name": "task_id",
+          "type": "Option<String>",
+          "default": false,
+          "default_true": false,
+          "skip": true,
+          "documentation": "If present, rerun the task with this ID, otherwise rerun the last task."
+        }
+      ],
+      "action": true,
+      "documentation": "Reruns the last task.",
+      "deny_unknown": true,
+      "namespace": "task",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "task::Rerun"
+    },
+    {
+      "rust_name": "OpenFolderInWsl",
+      "module": [
+        "wsl_actions"
+      ],
+      "name": "WslActionsOpenFolderInWsl",
+      "fields": [
+        {
+          "name": "create_new_window",
+          "type": "Option<bool>",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Opens a folder inside Wsl.",
+      "deny_unknown": true,
+      "namespace": "projects",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "projects::OpenFolderInWsl"
+    },
+    {
+      "rust_name": "OpenWsl",
+      "module": [
+        "wsl_actions"
+      ],
+      "name": "WslActionsOpenWsl",
+      "fields": [
+        {
+          "name": "create_new_window",
+          "type": "Option<bool>",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Open a wsl distro.",
+      "deny_unknown": true,
+      "namespace": "projects",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "projects::OpenWsl"
+    },
+    {
+      "rust_name": "ToggleThreadSwitcher",
+      "module": [
+        "agents_sidebar"
+      ],
+      "name": "AgentsSidebarToggleThreadSwitcher",
+      "fields": [
+        {
+          "name": "select_last",
+          "type": "bool",
+          "default": true,
+          "default_true": false,
+          "skip": false,
+          "documentation": ""
+        }
+      ],
+      "action": true,
+      "documentation": "Toggles the thread switcher popup when the sidebar is focused.",
+      "deny_unknown": true,
+      "namespace": "agents_sidebar",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agents_sidebar::ToggleThreadSwitcher"
+    },
+    {
+      "rust_name": "OpenSettings",
+      "module": [],
+      "name": "ZedOpenSettings",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the settings editor.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [
+        "zed_actions::OpenSettingsEditor"
+      ],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenSettings"
+    },
+    {
+      "rust_name": "OpenSettingsFile",
+      "module": [],
+      "name": "ZedOpenSettingsFile",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the settings JSON file.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [
+        "zed_actions::OpenSettings"
+      ],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenSettingsFile"
+    },
+    {
+      "rust_name": "OpenProjectSettings",
+      "module": [],
+      "name": "ZedOpenProjectSettings",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens project-specific settings.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [
+        "zed_actions::OpenProjectSettings"
+      ],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenProjectSettings"
+    },
+    {
+      "rust_name": "OpenProjectTasks",
+      "module": [],
+      "name": "ZedOpenProjectTasks",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the project tasks configuration.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenProjectTasks"
+    },
+    {
+      "rust_name": "OpenWorktreeSetupTasks",
+      "module": [],
+      "name": "ZedOpenWorktreeSetupTasks",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the project tasks configuration with worktree setup guidance.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenWorktreeSetupTasks"
+    },
+    {
+      "rust_name": "OpenDefaultKeymap",
+      "module": [],
+      "name": "ZedOpenDefaultKeymap",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the default keymap file.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenDefaultKeymap"
+    },
+    {
+      "rust_name": "OpenKeymapFile",
+      "module": [],
+      "name": "ZedOpenKeymapFile",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the user keymap file.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [
+        "zed_actions::OpenKeymap"
+      ],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenKeymapFile"
+    },
+    {
+      "rust_name": "OpenKeymap",
+      "module": [],
+      "name": "ZedOpenKeymap",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the keymap editor.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [
+        "zed_actions::OpenKeymapEditor"
+      ],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenKeymap"
+    },
+    {
+      "rust_name": "OpenAccountSettings",
+      "module": [],
+      "name": "ZedOpenAccountSettings",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens account settings.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenAccountSettings"
+    },
+    {
+      "rust_name": "OpenServerSettings",
+      "module": [],
+      "name": "ZedOpenServerSettings",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens server settings.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenServerSettings"
+    },
+    {
+      "rust_name": "Quit",
+      "module": [],
+      "name": "ZedQuit",
+      "fields": [],
+      "action": true,
+      "documentation": "Quits the application.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::Quit"
+    },
+    {
+      "rust_name": "About",
+      "module": [],
+      "name": "ZedAbout",
+      "fields": [],
+      "action": true,
+      "documentation": "Shows information about Zed.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::About"
+    },
+    {
+      "rust_name": "OpenDocs",
+      "module": [],
+      "name": "ZedOpenDocs",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the documentation website.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenDocs"
+    },
+    {
+      "rust_name": "OpenLicenses",
+      "module": [],
+      "name": "ZedOpenLicenses",
+      "fields": [],
+      "action": true,
+      "documentation": "Views open source licenses.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenLicenses"
+    },
+    {
+      "rust_name": "OpenStatusPage",
+      "module": [],
+      "name": "ZedOpenStatusPage",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the Zed status page.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenStatusPage"
+    },
+    {
+      "rust_name": "GetMerch",
+      "module": [],
+      "name": "ZedGetMerch",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the Zed merch store.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::GetMerch"
+    },
+    {
+      "rust_name": "OpenTelemetryLog",
+      "module": [],
+      "name": "ZedOpenTelemetryLog",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the telemetry log.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenTelemetryLog"
+    },
+    {
+      "rust_name": "OpenPerformanceProfiler",
+      "module": [],
+      "name": "ZedOpenPerformanceProfiler",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the performance profiler.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenPerformanceProfiler"
+    },
+    {
+      "rust_name": "OpenOnboarding",
+      "module": [],
+      "name": "ZedOpenOnboarding",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the onboarding view.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::OpenOnboarding"
+    },
+    {
+      "rust_name": "ShowUpdateNotification",
+      "module": [],
+      "name": "ZedShowUpdateNotification",
+      "fields": [],
+      "action": true,
+      "documentation": "Shows the auto-update notification for testing.",
+      "deny_unknown": false,
+      "namespace": "zed",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed::ShowUpdateNotification"
+    },
+    {
+      "rust_name": "MoveUp",
+      "module": [
+        "editor"
+      ],
+      "name": "EditorMoveUp",
+      "fields": [],
+      "action": true,
+      "documentation": "Moves cursor up.",
+      "deny_unknown": false,
+      "namespace": "editor",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "editor::MoveUp"
+    },
+    {
+      "rust_name": "MoveDown",
+      "module": [
+        "editor"
+      ],
+      "name": "EditorMoveDown",
+      "fields": [],
+      "action": true,
+      "documentation": "Moves cursor down.",
+      "deny_unknown": false,
+      "namespace": "editor",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "editor::MoveDown"
+    },
+    {
+      "rust_name": "RevealInFileManager",
+      "module": [
+        "editor"
+      ],
+      "name": "EditorRevealInFileManager",
+      "fields": [],
+      "action": true,
+      "documentation": "Reveals the current file in the system file manager.",
+      "deny_unknown": false,
+      "namespace": "editor",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "editor::RevealInFileManager"
+    },
+    {
+      "rust_name": "ToggleInspector",
+      "module": [
+        "dev"
+      ],
+      "name": "DevToggleInspector",
+      "fields": [],
+      "action": true,
+      "documentation": "Toggles the developer inspector for debugging UI elements.",
+      "deny_unknown": false,
+      "namespace": "dev",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "dev::ToggleInspector"
+    },
+    {
+      "rust_name": "ToggleFpsOverlay",
+      "module": [
+        "dev"
+      ],
+      "name": "DevToggleFpsOverlay",
+      "fields": [],
+      "action": true,
+      "documentation": "Cycles the debug frame-time overlay between hidden, current\nframe-time, and detailed frame-time statistics.",
+      "deny_unknown": false,
+      "namespace": "dev",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "dev::ToggleFpsOverlay"
+    },
+    {
+      "rust_name": "ResetFrameOverlayStats",
+      "module": [
+        "dev"
+      ],
+      "name": "DevResetFrameOverlayStats",
+      "fields": [],
+      "action": true,
+      "documentation": "Resets the debug frame-time overlay's statistics, except for the\ntotal frame count.",
+      "deny_unknown": false,
+      "namespace": "dev",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "dev::ResetFrameOverlayStats"
+    },
+    {
+      "rust_name": "OpenKeyContextView",
+      "module": [
+        "dev"
+      ],
+      "name": "DevOpenKeyContextView",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the key context view for debugging keybindings.",
+      "deny_unknown": false,
+      "namespace": "dev",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "dev::OpenKeyContextView"
+    },
+    {
+      "rust_name": "SimulateDisconnect",
+      "module": [
+        "remote_debug"
+      ],
+      "name": "RemoteDebugSimulateDisconnect",
+      "fields": [],
+      "action": true,
+      "documentation": "Simulates a disconnection from the remote server for testing purposes.\nThis will trigger the reconnection logic.",
+      "deny_unknown": false,
+      "namespace": "remote_debug",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "remote_debug::SimulateDisconnect"
+    },
+    {
+      "rust_name": "SimulateTimeout",
+      "module": [
+        "remote_debug"
+      ],
+      "name": "RemoteDebugSimulateTimeout",
+      "fields": [],
+      "action": true,
+      "documentation": "Simulates a timeout/slow connection to the remote server for testing purposes.\nThis will cause heartbeat failures and trigger reconnection.",
+      "deny_unknown": false,
+      "namespace": "remote_debug",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "remote_debug::SimulateTimeout"
+    },
+    {
+      "rust_name": "SimulateTimeoutExhausted",
+      "module": [
+        "remote_debug"
+      ],
+      "name": "RemoteDebugSimulateTimeoutExhausted",
+      "fields": [],
+      "action": true,
+      "documentation": "Simulates a timeout/slow connection to the remote server for testing purposes.\nThis will cause heartbeat failures and attempting a reconnection while having exhausted all attempts.",
+      "deny_unknown": false,
+      "namespace": "remote_debug",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "remote_debug::SimulateTimeoutExhausted"
+    },
+    {
+      "rust_name": "CopyPath",
+      "module": [
+        "workspace"
+      ],
+      "name": "WorkspaceCopyPath",
+      "fields": [],
+      "action": true,
+      "documentation": "",
+      "deny_unknown": false,
+      "namespace": "workspace",
+      "custom_name": "",
+      "aliases": [
+        "editor::CopyPath",
+        "outline_panel::CopyPath",
+        "project_panel::CopyPath"
+      ],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "workspace::CopyPath"
+    },
+    {
+      "rust_name": "CopyRelativePath",
+      "module": [
+        "workspace"
+      ],
+      "name": "WorkspaceCopyRelativePath",
+      "fields": [],
+      "action": true,
+      "documentation": "",
+      "deny_unknown": false,
+      "namespace": "workspace",
+      "custom_name": "",
+      "aliases": [
+        "editor::CopyRelativePath",
+        "outline_panel::CopyRelativePath",
+        "project_panel::CopyRelativePath"
+      ],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "workspace::CopyRelativePath"
+    },
+    {
+      "rust_name": "OpenWithSystem",
+      "module": [
+        "workspace"
+      ],
+      "name": "WorkspaceOpenWithSystem",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the selected file with the system's default application.",
+      "deny_unknown": false,
+      "namespace": "workspace",
+      "custom_name": "",
+      "aliases": [
+        "project_panel::OpenWithSystem"
+      ],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "workspace::OpenWithSystem"
+    },
+    {
+      "rust_name": "CheckoutBranch",
+      "module": [
+        "git"
+      ],
+      "name": "GitCheckoutBranch",
+      "fields": [],
+      "action": true,
+      "documentation": "Checks out a different git branch.",
+      "deny_unknown": false,
+      "namespace": "git",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git::CheckoutBranch"
+    },
+    {
+      "rust_name": "Switch",
+      "module": [
+        "git"
+      ],
+      "name": "GitSwitch",
+      "fields": [],
+      "action": true,
+      "documentation": "Switches to a different git branch.",
+      "deny_unknown": false,
+      "namespace": "git",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git::Switch"
+    },
+    {
+      "rust_name": "SelectRepo",
+      "module": [
+        "git"
+      ],
+      "name": "GitSelectRepo",
+      "fields": [],
+      "action": true,
+      "documentation": "Selects a different repository.",
+      "deny_unknown": false,
+      "namespace": "git",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git::SelectRepo"
+    },
+    {
+      "rust_name": "CreateRemote",
+      "module": [
+        "git"
+      ],
+      "name": "GitCreateRemote",
+      "fields": [],
+      "action": true,
+      "documentation": "Create a git remote.",
+      "deny_unknown": false,
+      "namespace": "git",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git::CreateRemote"
+    },
+    {
+      "rust_name": "Branch",
+      "module": [
+        "git"
+      ],
+      "name": "GitBranch",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the git branch selector.",
+      "deny_unknown": false,
+      "namespace": "git",
+      "custom_name": "",
+      "aliases": [
+        "branches::OpenRecent"
+      ],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git::Branch"
+    },
+    {
+      "rust_name": "ViewUncommittedChanges",
+      "module": [
+        "git"
+      ],
+      "name": "GitViewUncommittedChanges",
+      "fields": [],
+      "action": true,
+      "documentation": "Shows uncommitted changes across the project.",
+      "deny_unknown": false,
+      "namespace": "git",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git::ViewUncommittedChanges"
+    },
+    {
+      "rust_name": "ViewUnstagedChanges",
+      "module": [
+        "git"
+      ],
+      "name": "GitViewUnstagedChanges",
+      "fields": [],
+      "action": true,
+      "documentation": "Shows unstaged changes across the project.",
+      "deny_unknown": false,
+      "namespace": "git",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git::ViewUnstagedChanges"
+    },
+    {
+      "rust_name": "ViewStagedChanges",
+      "module": [
+        "git"
+      ],
+      "name": "GitViewStagedChanges",
+      "fields": [],
+      "action": true,
+      "documentation": "Shows staged changes across the project.",
+      "deny_unknown": false,
+      "namespace": "git",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git::ViewStagedChanges"
+    },
+    {
+      "rust_name": "ViewStash",
+      "module": [
+        "git"
+      ],
+      "name": "GitViewStash",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the git stash selector.",
+      "deny_unknown": false,
+      "namespace": "git",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git::ViewStash"
+    },
+    {
+      "rust_name": "Worktree",
+      "module": [
+        "git"
+      ],
+      "name": "GitWorktree",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the git worktree selector.",
+      "deny_unknown": false,
+      "namespace": "git",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git::Worktree"
+    },
+    {
+      "rust_name": "CreatePullRequest",
+      "module": [
+        "git"
+      ],
+      "name": "GitCreatePullRequest",
+      "fields": [],
+      "action": true,
+      "documentation": "Creates a pull request for the current branch.",
+      "deny_unknown": false,
+      "namespace": "git",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git::CreatePullRequest"
+    },
+    {
+      "rust_name": "RunAction",
+      "module": [
+        "toast"
+      ],
+      "name": "ToastRunAction",
+      "fields": [],
+      "action": true,
+      "documentation": "Runs the action associated with a toast notification.",
+      "deny_unknown": false,
+      "namespace": "toast",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "toast::RunAction"
+    },
+    {
+      "rust_name": "Toggle",
+      "module": [
+        "command_palette"
+      ],
+      "name": "CommandPaletteToggle",
+      "fields": [],
+      "action": true,
+      "documentation": "Toggles the command palette.",
+      "deny_unknown": false,
+      "namespace": "command_palette",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "command_palette::Toggle"
+    },
+    {
+      "rust_name": "Toggle",
+      "module": [
+        "text_finder"
+      ],
+      "name": "TextFinderToggle",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the Project Search Picker.",
+      "deny_unknown": false,
+      "namespace": "text_finder",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "text_finder::Toggle"
+    },
+    {
+      "rust_name": "Toggle",
+      "module": [
+        "project_panel"
+      ],
+      "name": "ProjectPanelToggle",
+      "fields": [],
+      "action": true,
+      "documentation": "Toggles the project panel.",
+      "deny_unknown": false,
+      "namespace": "project_panel",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "project_panel::Toggle"
+    },
+    {
+      "rust_name": "ToggleFocus",
+      "module": [
+        "project_panel"
+      ],
+      "name": "ProjectPanelToggleFocus",
+      "fields": [],
+      "action": true,
+      "documentation": "Toggles focus on the project panel.",
+      "deny_unknown": false,
+      "namespace": "project_panel",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "project_panel::ToggleFocus"
+    },
+    {
+      "rust_name": "EmailZed",
+      "module": [
+        "feedback"
+      ],
+      "name": "FeedbackEmailZed",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens email client to send feedback to Zed support.",
+      "deny_unknown": false,
+      "namespace": "feedback",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "feedback::EmailZed"
+    },
+    {
+      "rust_name": "FileBugReport",
+      "module": [
+        "feedback"
+      ],
+      "name": "FeedbackFileBugReport",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the bug report form.",
+      "deny_unknown": false,
+      "namespace": "feedback",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "feedback::FileBugReport"
+    },
+    {
+      "rust_name": "RequestFeature",
+      "module": [
+        "feedback"
+      ],
+      "name": "FeedbackRequestFeature",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the feature request form.",
+      "deny_unknown": false,
+      "namespace": "feedback",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "feedback::RequestFeature"
+    },
+    {
+      "rust_name": "ToggleMode",
+      "module": [
+        "theme"
+      ],
+      "name": "ThemeToggleMode",
+      "fields": [],
+      "action": true,
+      "documentation": "",
+      "deny_unknown": false,
+      "namespace": "theme",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "theme::ToggleMode"
+    },
+    {
+      "rust_name": "FocusSearch",
+      "module": [
+        "search"
+      ],
+      "name": "SearchFocusSearch",
+      "fields": [],
+      "action": true,
+      "documentation": "Focuses on the search input field.",
+      "deny_unknown": false,
+      "namespace": "search",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "search::FocusSearch"
+    },
+    {
+      "rust_name": "SelectNextMatch",
+      "module": [
+        "search"
+      ],
+      "name": "SearchSelectNextMatch",
+      "fields": [],
+      "action": true,
+      "documentation": "Selects the next search match.",
+      "deny_unknown": false,
+      "namespace": "search",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "search::SelectNextMatch"
+    },
+    {
+      "rust_name": "SelectPreviousMatch",
+      "module": [
+        "search"
+      ],
+      "name": "SearchSelectPreviousMatch",
+      "fields": [],
+      "action": true,
+      "documentation": "Selects the previous search match.",
+      "deny_unknown": false,
+      "namespace": "search",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "search::SelectPreviousMatch"
+    },
+    {
+      "rust_name": "ToggleCaseSensitive",
+      "module": [
+        "search"
+      ],
+      "name": "SearchToggleCaseSensitive",
+      "fields": [],
+      "action": true,
+      "documentation": "Toggles case-sensitive search.",
+      "deny_unknown": false,
+      "namespace": "search",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "search::ToggleCaseSensitive"
+    },
+    {
+      "rust_name": "ToggleIncludeIgnored",
+      "module": [
+        "search"
+      ],
+      "name": "SearchToggleIncludeIgnored",
+      "fields": [],
+      "action": true,
+      "documentation": "Toggles searching in ignored files.",
+      "deny_unknown": false,
+      "namespace": "search",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "search::ToggleIncludeIgnored"
+    },
+    {
+      "rust_name": "DeployReplace",
+      "module": [
+        "buffer_search"
+      ],
+      "name": "BufferSearchDeployReplace",
+      "fields": [],
+      "action": true,
+      "documentation": "Deploys the search and replace interface.",
+      "deny_unknown": false,
+      "namespace": "buffer_search",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "buffer_search::DeployReplace"
+    },
+    {
+      "rust_name": "Dismiss",
+      "module": [
+        "buffer_search"
+      ],
+      "name": "BufferSearchDismiss",
+      "fields": [],
+      "action": true,
+      "documentation": "Dismisses the search bar.",
+      "deny_unknown": false,
+      "namespace": "buffer_search",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "buffer_search::Dismiss"
+    },
+    {
+      "rust_name": "FocusEditor",
+      "module": [
+        "buffer_search"
+      ],
+      "name": "BufferSearchFocusEditor",
+      "fields": [],
+      "action": true,
+      "documentation": "Focuses back on the editor.",
+      "deny_unknown": false,
+      "namespace": "buffer_search",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "buffer_search::FocusEditor"
+    },
+    {
+      "rust_name": "UseSelectionForFind",
+      "module": [
+        "buffer_search"
+      ],
+      "name": "BufferSearchUseSelectionForFind",
+      "fields": [],
+      "action": true,
+      "documentation": "Sets the search query from the selection or word under cursor.",
+      "deny_unknown": false,
+      "namespace": "buffer_search",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "buffer_search::UseSelectionForFind"
+    },
+    {
+      "rust_name": "OpenSettings",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentOpenSettings",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the agent settings UI.",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [
+        "agent::OpenConfiguration"
+      ],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::OpenSettings"
+    },
+    {
+      "rust_name": "OpenOnboardingModal",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentOpenOnboardingModal",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the agent onboarding modal.",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::OpenOnboardingModal"
+    },
+    {
+      "rust_name": "ResetOnboarding",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentResetOnboarding",
+      "fields": [],
+      "action": true,
+      "documentation": "Resets the agent onboarding state.",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::ResetOnboarding"
+    },
+    {
+      "rust_name": "Chat",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentChat",
+      "fields": [],
+      "action": true,
+      "documentation": "Starts a chat conversation with the agent.",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::Chat"
+    },
+    {
+      "rust_name": "ToggleModelSelector",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentToggleModelSelector",
+      "fields": [],
+      "action": true,
+      "documentation": "Toggles the language model selector dropdown.",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [
+        "assistant::ToggleModelSelector",
+        "assistant2::ToggleModelSelector"
+      ],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::ToggleModelSelector"
+    },
+    {
+      "rust_name": "CycleFavoriteModels",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentCycleFavoriteModels",
+      "fields": [],
+      "action": true,
+      "documentation": "Cycles through favorited models in the ACP model selector.",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::CycleFavoriteModels"
+    },
+    {
+      "rust_name": "ReauthenticateAgent",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentReauthenticateAgent",
+      "fields": [],
+      "action": true,
+      "documentation": "Triggers re-authentication on Gemini",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::ReauthenticateAgent"
+    },
+    {
+      "rust_name": "LogoutAgent",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentLogoutAgent",
+      "fields": [],
+      "action": true,
+      "documentation": "Logs out of the current external agent",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::LogoutAgent"
+    },
+    {
+      "rust_name": "AddSelectionToThread",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentAddSelectionToThread",
+      "fields": [],
+      "action": true,
+      "documentation": "Add the current selection as context for threads in the agent panel.",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [
+        "assistant::QuoteSelection",
+        "agent::QuoteSelection"
+      ],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::AddSelectionToThread"
+    },
+    {
+      "rust_name": "ResetAgentZoom",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentResetAgentZoom",
+      "fields": [],
+      "action": true,
+      "documentation": "Resets the agent panel zoom levels (agent UI and buffer font sizes).",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::ResetAgentZoom"
+    },
+    {
+      "rust_name": "PasteRaw",
+      "module": [
+        "agent"
+      ],
+      "name": "AgentPasteRaw",
+      "fields": [],
+      "action": true,
+      "documentation": "Pastes clipboard content without any formatting.",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::PasteRaw"
+    },
+    {
+      "rust_name": "Toggle",
+      "module": [
+        "assistant"
+      ],
+      "name": "AgentToggle",
+      "fields": [],
+      "action": true,
+      "documentation": "Toggles the agent panel.",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::Toggle"
+    },
+    {
+      "rust_name": "ToggleFocus",
+      "module": [
+        "assistant"
+      ],
+      "name": "AgentToggleFocus",
+      "fields": [],
+      "action": true,
+      "documentation": "",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [
+        "assistant::ToggleFocus"
+      ],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::ToggleFocus"
+    },
+    {
+      "rust_name": "FocusAgent",
+      "module": [
+        "assistant"
+      ],
+      "name": "AgentFocusAgent",
+      "fields": [],
+      "action": true,
+      "documentation": "",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::FocusAgent"
+    },
+    {
+      "rust_name": "OpenSkillCreator",
+      "module": [
+        "assistant"
+      ],
+      "name": "AgentOpenSkillCreator",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the skill creator window for creating a new skill.",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::OpenSkillCreator"
+    },
+    {
+      "rust_name": "CreateSkillFromUrl",
+      "module": [
+        "assistant"
+      ],
+      "name": "AgentCreateSkillFromUrl",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the skill creator window to import a skill from a GitHub URL.",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::CreateSkillFromUrl"
+    },
+    {
+      "rust_name": "OpenGlobalAgentsMdRules",
+      "module": [
+        "assistant"
+      ],
+      "name": "AgentOpenGlobalAgentsMdRules",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the user-global AGENTS.md rules file.",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "OpenGlobalAGENTS.mdRules",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::OpenGlobalAGENTS.mdRules"
+    },
+    {
+      "rust_name": "OpenProjectAgentsMdRules",
+      "module": [
+        "assistant"
+      ],
+      "name": "AgentOpenProjectAgentsMdRules",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the project AGENTS.md rules file.",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "OpenProjectAGENTS.mdRules",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::OpenProjectAGENTS.mdRules"
+    },
+    {
+      "rust_name": "ManageSkills",
+      "module": [
+        "assistant"
+      ],
+      "name": "AgentManageSkills",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the skills manager in the settings window.",
+      "deny_unknown": false,
+      "namespace": "agent",
+      "custom_name": "",
+      "aliases": [
+        "agent::OpenRulesLibrary",
+        "assistant::OpenRulesLibrary",
+        "assistant::DeployPromptLibrary"
+      ],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agent::ManageSkills"
+    },
+    {
+      "rust_name": "ToggleOutline",
+      "module": [
+        "outline"
+      ],
+      "name": "OutlineToggleOutline",
+      "fields": [],
+      "action": true,
+      "documentation": "",
+      "deny_unknown": false,
+      "namespace": "outline",
+      "custom_name": "Toggle",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "outline::Toggle"
+    },
+    {
+      "rust_name": "OpenZedPredictOnboarding",
+      "module": [],
+      "name": "ZedPredictOnboardingOpenZedPredictOnboarding",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the Zed Predict onboarding modal.",
+      "deny_unknown": false,
+      "namespace": "zed_predict_onboarding",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "zed_predict_onboarding::OpenZedPredictOnboarding"
+    },
+    {
+      "rust_name": "ShowIncomingCalls",
+      "module": [],
+      "name": "CallHierarchyShowIncomingCalls",
+      "fields": [],
+      "action": true,
+      "documentation": "",
+      "deny_unknown": false,
+      "namespace": "call_hierarchy",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "call_hierarchy::ShowIncomingCalls"
+    },
+    {
+      "rust_name": "ShowOutgoingCalls",
+      "module": [],
+      "name": "CallHierarchyShowOutgoingCalls",
+      "fields": [],
+      "action": true,
+      "documentation": "",
+      "deny_unknown": false,
+      "namespace": "call_hierarchy",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "call_hierarchy::ShowOutgoingCalls"
+    },
+    {
+      "rust_name": "ToggleDirection",
+      "module": [],
+      "name": "CallHierarchyToggleDirection",
+      "fields": [],
+      "action": true,
+      "documentation": "",
+      "deny_unknown": false,
+      "namespace": "call_hierarchy",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "call_hierarchy::ToggleDirection"
+    },
+    {
+      "rust_name": "Toggle",
+      "module": [
+        "debug_panel"
+      ],
+      "name": "DebugPanelToggle",
+      "fields": [],
+      "action": true,
+      "documentation": "Toggles the debug panel.",
+      "deny_unknown": false,
+      "namespace": "debug_panel",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "debug_panel::Toggle"
+    },
+    {
+      "rust_name": "ToggleFocus",
+      "module": [
+        "debug_panel"
+      ],
+      "name": "DebugPanelToggleFocus",
+      "fields": [],
+      "action": true,
+      "documentation": "Toggles focus on the debug panel.",
+      "deny_unknown": false,
+      "namespace": "debug_panel",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "debug_panel::ToggleFocus"
+    },
+    {
+      "rust_name": "ToggleEnableBreakpoint",
+      "module": [],
+      "name": "DebuggerToggleEnableBreakpoint",
+      "fields": [],
+      "action": true,
+      "documentation": "Toggles the enabled state of a breakpoint.",
+      "deny_unknown": false,
+      "namespace": "debugger",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "debugger::ToggleEnableBreakpoint"
+    },
+    {
+      "rust_name": "UnsetBreakpoint",
+      "module": [],
+      "name": "DebuggerUnsetBreakpoint",
+      "fields": [],
+      "action": true,
+      "documentation": "Removes a breakpoint.",
+      "deny_unknown": false,
+      "namespace": "debugger",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "debugger::UnsetBreakpoint"
+    },
+    {
+      "rust_name": "OpenProjectDebugTasks",
+      "module": [],
+      "name": "DebuggerOpenProjectDebugTasks",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the project debug tasks configuration.",
+      "deny_unknown": false,
+      "namespace": "debugger",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "debugger::OpenProjectDebugTasks"
+    },
+    {
+      "rust_name": "OpenDefaultKeymap",
+      "module": [
+        "vim"
+      ],
+      "name": "VimOpenDefaultKeymap",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens the default keymap file.",
+      "deny_unknown": false,
+      "namespace": "vim",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "vim::OpenDefaultKeymap"
+    },
+    {
+      "rust_name": "OpenPreview",
+      "module": [
+        "preview",
+        "markdown"
+      ],
+      "name": "MarkdownOpenPreview",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens a markdown preview for the current file.",
+      "deny_unknown": false,
+      "namespace": "markdown",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "markdown::OpenPreview"
+    },
+    {
+      "rust_name": "OpenPreviewToTheSide",
+      "module": [
+        "preview",
+        "markdown"
+      ],
+      "name": "MarkdownOpenPreviewToTheSide",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens a markdown preview in a split pane.",
+      "deny_unknown": false,
+      "namespace": "markdown",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "markdown::OpenPreviewToTheSide"
+    },
+    {
+      "rust_name": "OpenPreview",
+      "module": [
+        "preview",
+        "svg"
+      ],
+      "name": "SvgOpenPreview",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens an SVG preview for the current file.",
+      "deny_unknown": false,
+      "namespace": "svg",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "svg::OpenPreview"
+    },
+    {
+      "rust_name": "OpenPreviewToTheSide",
+      "module": [
+        "preview",
+        "svg"
+      ],
+      "name": "SvgOpenPreviewToTheSide",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens an SVG preview in a split pane.",
+      "deny_unknown": false,
+      "namespace": "svg",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "svg::OpenPreviewToTheSide"
+    },
+    {
+      "rust_name": "FocusSidebarFilter",
+      "module": [
+        "agents_sidebar"
+      ],
+      "name": "AgentsSidebarFocusSidebarFilter",
+      "fields": [],
+      "action": true,
+      "documentation": "Moves focus to the sidebar's search/filter editor.",
+      "deny_unknown": false,
+      "namespace": "agents_sidebar",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "agents_sidebar::FocusSidebarFilter"
+    },
+    {
+      "rust_name": "OpenNotebook",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookOpenNotebook",
+      "fields": [],
+      "action": true,
+      "documentation": "Opens a Jupyter notebook file.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::OpenNotebook"
+    },
+    {
+      "rust_name": "RunAll",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookRunAll",
+      "fields": [],
+      "action": true,
+      "documentation": "Runs all cells in the notebook.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::RunAll"
+    },
+    {
+      "rust_name": "Run",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookRun",
+      "fields": [],
+      "action": true,
+      "documentation": "Runs the current cell and stays on it.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::Run"
+    },
+    {
+      "rust_name": "RunAndAdvance",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookRunAndAdvance",
+      "fields": [],
+      "action": true,
+      "documentation": "Runs the current cell and advances to the next cell.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::RunAndAdvance"
+    },
+    {
+      "rust_name": "ClearOutputs",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookClearOutputs",
+      "fields": [],
+      "action": true,
+      "documentation": "Clears all cell outputs.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::ClearOutputs"
+    },
+    {
+      "rust_name": "MoveCellUp",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookMoveCellUp",
+      "fields": [],
+      "action": true,
+      "documentation": "Moves the current cell up.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::MoveCellUp"
+    },
+    {
+      "rust_name": "MoveCellDown",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookMoveCellDown",
+      "fields": [],
+      "action": true,
+      "documentation": "Moves the current cell down.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::MoveCellDown"
+    },
+    {
+      "rust_name": "AddMarkdownBlock",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookAddMarkdownBlock",
+      "fields": [],
+      "action": true,
+      "documentation": "Adds a new markdown cell.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::AddMarkdownBlock"
+    },
+    {
+      "rust_name": "AddCodeBlock",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookAddCodeBlock",
+      "fields": [],
+      "action": true,
+      "documentation": "Adds a new code cell.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::AddCodeBlock"
+    },
+    {
+      "rust_name": "DeleteCell",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookDeleteCell",
+      "fields": [],
+      "action": true,
+      "documentation": "Deletes the current cell.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::DeleteCell"
+    },
+    {
+      "rust_name": "RestartKernel",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookRestartKernel",
+      "fields": [],
+      "action": true,
+      "documentation": "Restarts the kernel.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::RestartKernel"
+    },
+    {
+      "rust_name": "InterruptKernel",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookInterruptKernel",
+      "fields": [],
+      "action": true,
+      "documentation": "Interrupts the current execution.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::InterruptKernel"
+    },
+    {
+      "rust_name": "NotebookMoveDown",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookNotebookMoveDown",
+      "fields": [],
+      "action": true,
+      "documentation": "Move down in cells.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::NotebookMoveDown"
+    },
+    {
+      "rust_name": "NotebookMoveUp",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookNotebookMoveUp",
+      "fields": [],
+      "action": true,
+      "documentation": "Move up in cells.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::NotebookMoveUp"
+    },
+    {
+      "rust_name": "EnterEditMode",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookEnterEditMode",
+      "fields": [],
+      "action": true,
+      "documentation": "Enters the current cell's editor (edit mode).",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::EnterEditMode"
+    },
+    {
+      "rust_name": "EnterCommandMode",
+      "module": [
+        "notebook"
+      ],
+      "name": "NotebookEnterCommandMode",
+      "fields": [],
+      "action": true,
+      "documentation": "Exits the cell editor and returns to cell command mode.",
+      "deny_unknown": false,
+      "namespace": "notebook",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "notebook::EnterCommandMode"
+    },
+    {
+      "rust_name": "ToggleFocus",
+      "module": [
+        "git_panel"
+      ],
+      "name": "GitPanelToggleFocus",
+      "fields": [],
+      "action": true,
+      "documentation": "Toggles focus on the git panel.",
+      "deny_unknown": false,
+      "namespace": "git_panel",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "qualified_name": "git_panel::ToggleFocus"
+    },
+    {
+      "name": "Spawn",
+      "rust_name": "Spawn",
+      "action": true,
+      "module": [],
+      "fields": [
+        {}
+      ],
+      "namespace": "task",
+      "custom_name": "",
+      "aliases": [],
+      "no_json": false,
+      "no_register": false,
+      "documentation": "Spawns a task with name or opens tasks modal.",
+      "qualified_name": "task::Spawn"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 2ca397c (direct ownership driver)",
+    "launcher_version": null,
+    "revision": "2ca397c45647f94f834dc5397c6f2c1c253552e0",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "2ca397c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "448f4c3f133f2cd960dc7a36313f2be3321dea825033ae92e333548aa73adb6c",
+    "ownership_executable_sha256": "448f4c3f133f2cd960dc7a36313f2be3321dea825033ae92e333548aa73adb6c"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch14.py": "a8e43885f5171db29535e1b4848bd8b97140eec77a8c918f3f792fc6271f5f85",
+    "scripts/audit_top800_after400_batch14.py": "6af88668fdb91d50c7df70e78c86c47f53e6bf83e1f796266553c51df234c8a2",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/zedactions_translation.json": "5f41f32bb933ea7d7f25cb1684e42f1adeafb30fa499ef64b7c0d9ab5e115db3"
+  },
+  "source_audit": {
+    "rank": 465,
+    "module": "zedactions",
+    "source_path": "crates/zed_actions/src/lib.rs",
+    "source_blob": "c6e640c3ae562acf21832fa77fc5c53d504ca42d",
+    "production_functions": 4,
+    "production_comment_tokens": 204,
+    "passed": true
+  },
+  "module": {
+    "rank": 465,
+    "module": "zedactions",
+    "source_path": "crates/zed_actions/src/lib.rs",
+    "source_blob": "c6e640c3ae562acf21832fa77fc5c53d504ca42d",
+    "production_functions": 4,
+    "production_comment_tokens": 204,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "zedactions/behavior_test.v",
+        "behavior_groups": 11,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "zedactions/ownership_fixtures/action_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch14/zedactions/zedactions_action_move.v:7:6: error: use of moved value: `action`; move occurs because `action` has type `zedactions.OpenBrowser`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "gpuiactions": {
+        "gpuiactions/actions.v": "cd4922772fda2c3a282bd3dbbfb472ab853e04025c0408ee4583ddb00aadaf1e",
+        "gpuiactions/actions_test.v": "5b03be4850841fde416bf154bd0f87ad087bcf5bd3eef9d1a8084bf7fa06b0ce",
+        "gpuiactions/adapters.v": "f039462fb675c4a280d6daf63085e0d399bc7b9b04ba1dac6346c2457fa5540f",
+        "gpuiactions/ownership_fixtures/action_escape.v.txt": "83cee024e843c902ede31392bed84baf9ebc0e2a24f6ab2ffa4adabc18e25594",
+        "gpuiactions/ownership_fixtures/names_escape.v.txt": "c7ef700c7f7e6e11e4cbb86935092507d2437f6d0aef25ca8545ad8275e188df",
+        "gpuiactions/ownership_fixtures/positive.v.txt": "d06340f52135c0acf868c837210d074e4f74e28839714d09acf594efa6c87d99",
+        "gpuiactions/ownership_fixtures/registry_move.v.txt": "1f5d7f3ac22a5bd287d2ab2a1be807b60f77612ea49193ca4658a4e4ed8f3057",
+        "gpuiactions/registry.v": "be567abb0a545cc2d747d8567d6e3d5bf0d3bf5fb258f4e13a30ef7c4518f7c2",
+        "gpuiactions/source_comments.v": "92f326294d2369cfc9da0e8f9c08d35c05bbf3184d3ebdab9af8eee444f310fd"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "zedactions/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 11
+  },
+  "fingerprints": {
+    "zedactions/action_metadata.json": "8b25075430b309c4c0a6b8c68e4db56433ef6121fb6780b469240aaae5280475",
+    "zedactions/actions.v": "4efee9d0979096668080af4dfa940884b30f40583ab4d36ec59aa1255c2ee261",
+    "zedactions/behavior.v": "5f449eec16ed8ede83926ac3049fd8726023e63b685abe5bbe91ca4b7397e082",
+    "zedactions/behavior_test.v": "b5cc95510b508667849dbc537a82054cebcaca0d4820eab5811c2cbd51031f82",
+    "zedactions/codecs.v": "ef913203a2c6c40f61dd7c8664db52f6655cbd71c33d70c80cef802d9657d47b",
+    "zedactions/generate_types.py": "a4a3e6118f99398bdb99aced23e22687965dd5acb61bc1f8c8df9dfd103a10ad",
+    "zedactions/json_helpers.v": "7f8cd17be1c8e01459d37d7dc83bf8b1a5b644a20f3ef1e622c55ac43ef067c8",
+    "zedactions/json_spans.v": "3249e1be4a928232f46f1694fcae26386aca8387cd2f60d2624d3df28068732d",
+    "zedactions/outline.v": "45ec928bbeda3ab8d5856dab0bd2e8254698bd721fa82dbbdcf76c0edd37782d",
+    "zedactions/ownership_fixtures/action_move.v.txt": "fd31c0938e7ad248a3cabcdd670bd292399a72e373d4481463977446422e44a3",
+    "zedactions/ownership_fixtures/ownership_positive.v.txt": "bef1c6cdf409f0e14764d2cb56dd934236f309ecd57ec4c7470ea89f98b6c9f4",
+    "zedactions/schema.v": "4c232ec68c436bfcd14d6a8f23316ff8271300b920b59c851f16a63f153fd117",
+    "zedactions/source_comments.v": "57f3c005e7f9bc6cf8e21cda56cd19bd81e55f5527ef99dfa0fbdd235d813777",
+    "zedactions/types.v": "9f6cd7c8412935f49b796fb3ac6d176a9881ea8dcc8ecf92426bbf8e952cabb7"
+  }
+}

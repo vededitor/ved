@@ -1,0 +1,8 @@
+module main
+import zedactions
+fn consume(value zedactions.OpenBrowser) string { return value.url.str() }
+fn main() {
+	action := zedactions.OpenBrowser{url: zedactions.shared_text('https://zed.dev'.clone())}
+	assert consume(action) == 'https://zed.dev'
+	_ = action.url.str() // expected: use of moved value
+}
