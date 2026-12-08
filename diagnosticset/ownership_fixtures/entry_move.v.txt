@@ -1,0 +1,14 @@
+module main
+import diagnosticset
+import languagediagnostic
+fn map_range(mut calls int,range &languagediagnostic.Range[u64]) languagediagnostic.Range[int] {
+ calls++
+ return languagediagnostic.Range[int]{start:int(range.start),end:int(range.end)}
+}
+fn main() {
+ entry:=diagnosticset.new_entry(languagediagnostic.Range[u64]{start:1,end:2},languagediagnostic.Diagnostic{message:languagediagnostic.plain('moved')})
+ mut calls:=0
+ mapped:=diagnosticset.map_coordinates(entry,mut calls,map_range)
+ assert mapped.range.start==1
+ println(entry.range.start) // expected: use of moved value
+}

@@ -1,0 +1,8 @@
+module main
+import diagnosticset
+fn leak() &diagnosticset.Summary {
+ buffer:=diagnosticset.BufferSnapshot{}
+ set:=diagnosticset.from_sorted_entries([]diagnosticset.DiagnosticEntry[diagnosticset.Anchor]{},&buffer)
+ return set.summary() // expected: cannot return a reference to local storage
+}
+fn main() { println(leak().count) }

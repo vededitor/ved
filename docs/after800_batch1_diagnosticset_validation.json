@@ -1,0 +1,163 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 de05a77",
+    "launcher_version": "V 0.5.3 de05a77",
+    "revision": "de05a774137c75386d2bac3ea7ada2a53b23bea6",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "ownership_entrypoint": "v",
+    "ownership_checker": "built_into_managed_compiler_by_update_v.sh",
+    "embedded_revision": "de05a77",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "-version and compiled @VCURRENTHASH identity probe",
+    "executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea",
+    "ownership_executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "VJOBS": "2",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch1.py": "8d3667550e3188da8dba3cb71b64e6e3acecbd46ebe46f2ab1e828ebbe29e512",
+    "scripts/audit_after800_batch1.py": "203be5b17518e7e99fba3e5a0e81f064ea2a49e271d9f85e2f12cec62b82ef1b",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/diagnosticset_translation.json": "0732a584fbd20f513dbf47f1d51293f3e0b3e9ffc8fd7c79a661228dd545e5df"
+  },
+  "source_audit": {
+    "rank": 805,
+    "module": "diagnosticset",
+    "source_path": "crates/language/src/diagnostic_set.rs",
+    "source_blob": "70dea04e0477dc20fc5f6bf6e7cd57326edd4f1e",
+    "production_functions": 21,
+    "production_comment_tokens": 48,
+    "passed": true
+  },
+  "module": {
+    "rank": 805,
+    "module": "diagnosticset",
+    "source_path": "crates/language/src/diagnostic_set.rs",
+    "source_blob": "70dea04e0477dc20fc5f6bf6e7cd57326edd4f1e",
+    "production_functions": 21,
+    "production_comment_tokens": 48,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "diagnosticset/behavior_test.v",
+        "behavior_groups": 12,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "diagnosticset/ownership_fixtures/diagnostic_borrow_escape.v.txt",
+        "line": 8,
+        "diagnostic": "build/after800_batch1/diagnosticset/diagnosticset_diagnostic_borrow_escape.v:8:9: error: cannot return a reference to local storage `reference`",
+        "passed": true
+      },
+      {
+        "fixture": "diagnosticset/ownership_fixtures/entry_move.v.txt",
+        "line": 13,
+        "diagnostic": "build/after800_batch1/diagnosticset/diagnosticset_entry_move.v:13:10: error: use of moved value: `entry`; move occurs because `entry` has type `diagnosticset.DiagnosticEntry[u64]`, which does not implement `Copy`; value moved into function `diagnosticset.map_coordinates`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "diagnosticset/ownership_fixtures/lease_borrow_escape.v.txt",
+        "line": 12,
+        "diagnostic": "build/after800_batch1/diagnosticset/diagnosticset_lease_borrow_escape.v:12:9: error: cannot return a reference to local storage `lease`",
+        "passed": true
+      },
+      {
+        "fixture": "diagnosticset/ownership_fixtures/set_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/after800_batch1/diagnosticset/diagnosticset_set_move.v:8:10: error: use of moved value: `set`; move occurs because `set` has type `diagnosticset.DiagnosticSet`, which does not implement `Copy`; value moved into function `drop_owned`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "diagnosticset/ownership_fixtures/summary_borrow_escape.v.txt",
+        "line": 6,
+        "diagnostic": "build/after800_batch1/diagnosticset/diagnosticset_summary_borrow_escape.v:6:9: error: cannot return a reference to local storage `set`",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "languagediagnostic": {
+        "languagediagnostic/message.v": "ff507b858a7955fa4d7ce0224255f89ef935cdad99263efa410957aa8133d345",
+        "languagediagnostic/message_test.v": "2f02197a338f56522102bc2737a817a3ae3f8b9c0d3b0d7eb97c5b94b43a5228",
+        "languagediagnostic/ownership_fixtures/message_escape.v.txt": "5d34c17ca3d9de3e52aaf61ffc117980154fe681845631f1c862e7f0511dc1e0",
+        "languagediagnostic/ownership_fixtures/message_move.v.txt": "a7ed5a562ae2d4e9d0de8bf0d944cacf7e77eb35000896a8ad39488165edeff9",
+        "languagediagnostic/ownership_fixtures/positive.v.txt": "afa5365da69cfe91623c8b293e01896ac918bf6ea6c6e376f16ee647b3883c30",
+        "languagediagnostic/ownership_fixtures/scalar_range_move.v.txt": "cb83a0567b4fd6160840b1bb473df1bb6bf57d8ff12df8ad19bfc17b03a4f891",
+        "languagediagnostic/types.v": "1437a63775e97cf9973714fe8319dea13e0e9bb42bd94713372adaf93ce479ff",
+        "languagediagnostic/wire.v": "655041600510a0519380a36f22229c1c36695cead235df829ed1a4cd501be92e"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "diagnosticset/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 12
+  },
+  "fingerprints": {
+    "diagnosticset/behavior_test.v": "b603d0346c7f543cfa907a6b20befa588d055ec5621a94f4559ed987c8bea9a4",
+    "diagnosticset/coordinates.v": "ad960d123a1935347d53187c99ca0024bc9055912429c083350ddf79f225df86",
+    "diagnosticset/entries.v": "6688aeb38907427aa9f12c83421a4fedb7b9e1bccaa4a8d7ab5a4ec344b14630",
+    "diagnosticset/groups.v": "cc0fec19808a0bbe0abf5509246ce3ec3cfe8c90c8b837d5ef6fa14f6e2633cc",
+    "diagnosticset/ownership_checks/snapshot.h": "3ccc48656b2b08f95ccd62994029f74aa71e82e3e5d4226eebc75aaed43877dd",
+    "diagnosticset/ownership_fixtures/diagnostic_borrow_escape.v.txt": "a77bdefa49e7e8530118dba3af338fd415022bfef1fdcf71a6c4b61d90e6ed36",
+    "diagnosticset/ownership_fixtures/entry_move.v.txt": "60f9eaca01874c78c1a21a387c6ab41241d4c9468ccc295d8a4e32506a90906a",
+    "diagnosticset/ownership_fixtures/lease_borrow_escape.v.txt": "af4e10696ba37da87f039b80802cc9915788e5ab7cd06b3e96406d2b283db7e4",
+    "diagnosticset/ownership_fixtures/positive.v.txt": "8f153d3d2cdbb46dfa1b7741b4f6ad741495565a1a987971ee7809a244e62246",
+    "diagnosticset/ownership_fixtures/set_move.v.txt": "3a2a21d2a7a87e429575441001b5adf91bf5e2657fbf0b75f491728bf1347bb8",
+    "diagnosticset/ownership_fixtures/summary_borrow_escape.v.txt": "b52423b2d8021e022ee8ede05b13ccbdc291d1c5c86821a4f1b856202a86d400",
+    "diagnosticset/source_comments.v": "42de0709b55c487ee91ff75c2d1a06d43958a7682af359d583bea0284de4fdb8",
+    "diagnosticset/tree.v": "634fdb9a285b7642e9d64e641b8ed3e6d6fa4059b143710a5ef5dfbbd5910876"
+  }
+}

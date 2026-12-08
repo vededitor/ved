@@ -1,0 +1,14 @@
+module main
+import diagnosticset
+import languagediagnostic
+fn leak() &diagnosticset.DiagnosticEntry[diagnosticset.Anchor] {
+ buffer:=diagnosticset.BufferSnapshot{}
+ entry:=diagnosticset.new_entry(languagediagnostic.Range[diagnosticset.Anchor]{},languagediagnostic.Diagnostic{message:languagediagnostic.plain('local')})
+ mut entries:=[]diagnosticset.DiagnosticEntry[diagnosticset.Anchor]{}
+ entries << entry
+ set:=diagnosticset.from_sorted_entries(entries,&buffer)
+ mut iterator:=set.iter()
+ lease:=iterator.next() or { panic('entry') }
+ return lease.borrow() // expected: cannot return a reference to local storage
+}
+fn main() { println(leak().range.start.offset) }
