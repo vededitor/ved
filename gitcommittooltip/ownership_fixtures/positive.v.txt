@@ -1,0 +1,11 @@
+import gitcommittooltip
+import sync.arc
+fn main() {
+	repo := arc.new(gitcommittooltip.Repository{id:1})
+	workspace := arc.new(gitcommittooltip.Workspace{id:2})
+	tooltip := gitcommittooltip.new_tooltip(gitcommittooltip.CommitDetails{sha:'abc'},repo.clone(),workspace.downgrade())
+	mut runtime := gitcommittooltip.Runtime{}
+	view := tooltip.render(mut runtime)
+	assert view.short_sha == 'abc'
+	assert repo.strong_count() == 3
+}

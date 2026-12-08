@@ -1,0 +1,125 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 2ca397c (direct ownership driver)",
+    "launcher_version": null,
+    "revision": "2ca397c45647f94f834dc5397c6f2c1c253552e0",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "2ca397c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "448f4c3f133f2cd960dc7a36313f2be3321dea825033ae92e333548aa73adb6c",
+    "ownership_executable_sha256": "448f4c3f133f2cd960dc7a36313f2be3321dea825033ae92e333548aa73adb6c"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch14.py": "a8e43885f5171db29535e1b4848bd8b97140eec77a8c918f3f792fc6271f5f85",
+    "scripts/audit_top800_after400_batch14.py": "6af88668fdb91d50c7df70e78c86c47f53e6bf83e1f796266553c51df234c8a2",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/gitcommittooltip_translation.json": "8cafedcb891b19d49e50c42c1e7cd49e244829a1d3321274c6f551bcb10053b8"
+  },
+  "source_audit": {
+    "rank": 544,
+    "module": "gitcommittooltip",
+    "source_path": "crates/git_ui/src/commit_tooltip.rs",
+    "source_blob": "61fbfa2edb22b1e1c4fe45d1cc8d0264c633f13c",
+    "production_functions": 16,
+    "production_comment_tokens": 7,
+    "passed": true
+  },
+  "module": {
+    "rank": 544,
+    "module": "gitcommittooltip",
+    "source_path": "crates/git_ui/src/commit_tooltip.rs",
+    "source_blob": "61fbfa2edb22b1e1c4fe45d1cc8d0264c633f13c",
+    "production_functions": 16,
+    "production_comment_tokens": 7,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "gitcommittooltip/tooltip_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "gitcommittooltip/ownership_fixtures/repository_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch14/gitcommittooltip/gitcommittooltip_repository_move.v:8:10: error: use of moved value: `repo`; move occurs because `repo` has type `arc.Arc[gitcommittooltip.Repository]`, which does not implement `Copy`; value moved into function `gitcommittooltip.new_tooltip`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "gitcommittooltip/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "gitcommittooltip/ownership_fixtures/positive.v.txt": "05f57f4732ff71262e4289016b2ff49fc3e3c43d4afc2637a6f032b929af57b6",
+    "gitcommittooltip/ownership_fixtures/repository_move.v.txt": "56d957a73449f8925e0f18c5d1b7f9ae8ebfdb6b1baf7186f0634917c73d5a33",
+    "gitcommittooltip/tooltip.v": "17c4f82c57797692fc83f071ec614cc90215cf491bc632952b863e65c3951149",
+    "gitcommittooltip/tooltip_test.v": "059170cff848e778fffa3a9187de4ef432167f3865736943480023a00b568492"
+  }
+}

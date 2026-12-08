@@ -1,0 +1,9 @@
+import gitcommittooltip
+import sync.arc
+fn main() {
+	repo := arc.new(gitcommittooltip.Repository{id:1})
+	workspace := arc.new(gitcommittooltip.Workspace{id:2})
+	tooltip := gitcommittooltip.new_tooltip(gitcommittooltip.CommitDetails{sha:'abc'},repo,workspace.downgrade())
+	assert tooltip.commit.sha == 'abc'
+	println(repo.strong_count()) // expected: use of moved value
+}

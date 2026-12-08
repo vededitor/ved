@@ -1,0 +1,192 @@
+{
+  "rank": 544,
+  "module": "gitcommittooltip",
+  "source_path": "crates/git_ui/src/commit_tooltip.rs",
+  "source_bytes": 24441,
+  "source_lines": 641,
+  "source_blob": "61fbfa2edb22b1e1c4fe45d1cc8d0264c633f13c",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      641
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "commit_tag_chips",
+      "rust_owner": "free",
+      "source_line": 38,
+      "file": "gitcommittooltip/tooltip.v",
+      "symbols": [
+        "commit_tag_chips"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl<'a> CommitAvatar<'a>",
+      "source_line": 90,
+      "file": "gitcommittooltip/tooltip.v",
+      "symbols": [
+        "new_avatar"
+      ]
+    },
+    {
+      "rust": "from_commit_details",
+      "rust_owner": "impl<'a> CommitAvatar<'a>",
+      "source_line": 103,
+      "file": "gitcommittooltip/tooltip.v",
+      "symbols": [
+        "avatar_from_details"
+      ]
+    },
+    {
+      "rust": "size",
+      "rust_owner": "impl<'a> CommitAvatar<'a>",
+      "source_line": 115,
+      "file": "gitcommittooltip/tooltip.v",
+      "symbols": [
+        "CommitAvatar.size"
+      ]
+    },
+    {
+      "rust": "rendered_size",
+      "rust_owner": "impl<'a> CommitAvatar<'a>",
+      "source_line": 120,
+      "file": "gitcommittooltip/tooltip.v",
+      "symbols": [
+        "rendered_size"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl<'a> CommitAvatar<'a>",
+      "source_line": 124,
+      "file": "gitcommittooltip/tooltip.v",
+      "symbols": [
+        "CommitAvatar.render"
+      ]
+    },
+    {
+      "rust": "avatar",
+      "rust_owner": "impl<'a> CommitAvatar<'a>",
+      "source_line": 152,
+      "file": "gitcommittooltip/tooltip.v",
+      "symbols": [
+        "CommitAvatar.avatar"
+      ]
+    },
+    {
+      "rust": "hash",
+      "rust_owner": "impl Hash for CommitAvatarAsset",
+      "source_line": 181,
+      "file": "gitcommittooltip/tooltip.v",
+      "symbols": [
+        "CommitAvatarAsset.hash"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl CommitAvatarAsset",
+      "source_line": 188,
+      "file": "gitcommittooltip/tooltip.v",
+      "symbols": [
+        "new_avatar_asset"
+      ]
+    },
+    {
+      "rust": "load",
+      "rust_owner": "impl Asset for CommitAvatarAsset",
+      "source_line": 201,
+      "file": "gitcommittooltip/tooltip.v",
+      "symbols": [
+        "load"
+      ]
+    },
+    {
+      "rust": "blame_entry",
+      "rust_owner": "impl CommitTooltip",
+      "source_line": 227,
+      "file": "gitcommittooltip/tooltip.v",
+      "symbols": [
+        "blame_entry"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl CommitTooltip",
+      "source_line": 262,
+      "file": "gitcommittooltip/tooltip.v",
+      "symbols": [
+        "new_tooltip"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for CommitTooltip",
+      "source_line": 292,
+      "file": "gitcommittooltip/tooltip.v",
+      "symbols": [
+        "CommitTooltip.render"
+      ]
+    },
+    {
+      "rust": "blame_entry_timestamp",
+      "rust_owner": "free",
+      "source_line": 477,
+      "file": "gitcommittooltip/tooltip.v",
+      "symbols": [
+        "blame_entry_timestamp"
+      ]
+    },
+    {
+      "rust": "shallow_boundary_notice",
+      "rust_owner": "free",
+      "source_line": 488,
+      "file": "gitcommittooltip/tooltip.v",
+      "symbols": [
+        "shallow_boundary_notice"
+      ]
+    },
+    {
+      "rust": "fetch_unshallow",
+      "rust_owner": "free",
+      "source_line": 568,
+      "file": "gitcommittooltip/tooltip.v",
+      "symbols": [
+        "fetch_unshallow"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 153,
+      "text": "// Bail early if the email isn't available yet. Without it,"
+    },
+    {
+      "source_line": 154,
+      "text": "// the GitHub provider skips the fast CDN path and falls back"
+    },
+    {
+      "source_line": 155,
+      "text": "// to an unauthenticated per-commit API call that is slow and"
+    },
+    {
+      "source_line": 156,
+      "text": "// rate-limited. Worse, a failed lookup gets permanently"
+    },
+    {
+      "source_line": 157,
+      "text": "// cached under the key (sha, host) \u2014 so even when the email"
+    },
+    {
+      "source_line": 158,
+      "text": "// arrives on a later render, the cached None shadows the"
+    },
+    {
+      "source_line": 159,
+      "text": "// fast path forever."
+    }
+  ],
+  "status": "completed"
+}
