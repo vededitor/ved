@@ -11,6 +11,9 @@ struct LineQuery implements Copy {
 }
 
 fn (editor &Editor) line_query(cursor editorapp.Position) ?LineQuery {
+	if column := gotoline.column_only_from_text(&editor.prompt_text) {
+		return LineQuery{ location: editorapp.FileLocation{ line: u32(cursor.row + 1), column: column } }
+	}
 	if offset := gotoline.relative_line_offset_from_text(&editor.prompt_text) {
 		separator := editor.prompt_text.index_u8(gotoline.file_row_column_delimiter)
 		column := if separator >= 0 {
@@ -140,7 +143,7 @@ fn (editor &Editor) line_prompt_help(cursor editorapp.Position, preview ?LinePre
 		return 'Go to line ${line}'
 	}
 	if editor.prompt_text.len > 0 {
-		return 'Enter a line, line:column, range, or relative offset.'
+		return 'Try 12, 12:3, :3, 12-15, or +5.'
 	}
 	count := editor.tabs[editor.active_tab].document.line_count()
 	return 'Current Line: ${cursor.row + 1} of ${count} (column ${cursor.column + 1})'

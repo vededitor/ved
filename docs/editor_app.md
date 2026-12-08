@@ -383,10 +383,11 @@ and comments.
 
 Click **Ln / Col** in the status bar or press Ctrl+L to open **Go to Line**.
 On macOS, the physical Ctrl+G shortcut also opens it. Tab fills in the
-current caret position. Enter a line number, a `line:column` pair, a range
-like `12-15` to select whole lines, or an offset like `+5` or `-3` relative
-to the current line. Use `+5:3` to jump five lines down to column 3. Relative
-offsets stop at the first or last line if they reach beyond the document.
+current caret position. Enter a line number, a `line:column` pair, `:column`
+to stay on the current line, or a range like `12-15` to select whole lines.
+Offsets like `+5` and `-3` are relative to the current line. Use `+5:3` to jump
+five lines down to column 3. Relative offsets stop at the first or last line
+if they reach beyond the document.
 Lines and Unicode scalar columns start at 1. A preview caret marks the exact
 destination as you type. The dialog moves aside when space allows and shows
 the actual line and column if the address exceeds the document. The preview
@@ -1025,6 +1026,11 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+Go to Line accepts `:column` on the current logical line. The parser, editor
+integration, live AppKit and Linux arm64 X11, ownership checks, and ASan/UBSan
+passed with upstream **V 0.5.3 3cbe9bf** at source revision
+`3cbe9bfe6a360de14762c34c516716442bcf82f8`.
 
 Go to Line keeps fitting ranges in view, including wrapped ends, and starts
 longer ranges at the top. Editor integration, live AppKit and Linux arm64 X11,

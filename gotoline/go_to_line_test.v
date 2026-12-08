@@ -210,6 +210,16 @@ fn test_absolute_parser_retains_row_when_column_is_invalid() {
 	}
 }
 
+fn test_column_only_parser_accepts_positive_columns_and_unicode_whitespace() {
+	input := '\u2003: 12\u3000'
+	assert column_only_from_text(&input) or { panic('missing column') } == 12
+	max := ':4294967295'
+	assert column_only_from_text(&max) or { panic('missing maximum column') } == u32(0xffffffff)
+	for invalid in ['', '12', '1:2', '+1:2', ':', ':0', ':x', ':-2', ':2:3', ':4294967296'] {
+		assert column_only_from_text(&invalid) == none
+	}
+}
+
 fn expired_action() RegisteredToggle {
 	editor := handle(1)
 	return RegisteredToggle{ editor: editor.downgrade() }

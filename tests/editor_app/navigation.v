@@ -361,6 +361,7 @@ fn check_go_to_line_preview() ! {
 	check_go_to_line_fitting_wrapped_range()!
 	check_go_to_line_clamped_preview()!
 	check_go_to_line_relative_columns()!
+	check_go_to_line_current_column()!
 	check_go_to_line_wrapped_last_page()!
 	check_go_to_line_relocated_prompt()!
 }
@@ -520,6 +521,39 @@ fn check_go_to_line_relative_columns() ! {
 	println('editor integration: relative Go to Line previews and accepts Unicode columns and rejects invalid columns')
 }
 
+fn check_go_to_line_current_column() ! {
+	text := 'first\r\nmiddle\r\né中🙂\r\nlast'
+	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(480, 320)!, 480, 320)!
+	editor.go_to_location(editorapp.FileLocation{ line: 3, column: 2 })
+	send(mut editor, platform.key_left, platform.mod_shift, '')
+	cursor := editor.document().cursor
+	anchor := editor.document().anchor
+	editor.frame()!
+	before := editor.window.pixel_checksum()!
+	prompt_y := line_prompt_y_below_third_row(&editor)
+	assert line_preview_checksum(mut editor, ':3', prompt_y, false)! == line_preview_checksum(mut editor, '3:3', prompt_y, false)!
+	assert line_preview_checksum(mut editor, ':4294967295', prompt_y, false)! == line_preview_checksum(mut editor, '3:4', prompt_y, false)!
+	assert editor.document().cursor == cursor && editor.document().anchor == anchor
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == before
+	for invalid in [':', ':0', ':word', ':2:3'] {
+		send(mut editor, `l`, platform.mod_control, '')
+		send(mut editor, 0, 0, invalid)
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.prompt == .go_to_line
+		assert editor.document().cursor == cursor && editor.document().anchor == anchor
+		send(mut editor, platform.key_escape, 0, '')
+	}
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, ':3')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 2, column: 2 }
+	send(mut editor, `[`, platform.mod_control | platform.mod_alt, '')
+	assert editor.document().cursor == cursor
+	println('editor integration: Go to Line previews and jumps to a Unicode column on the current line')
+}
+
 fn check_go_to_line_wrapped_last_page() ! {
 	width := 480
 	height := 320
@@ -553,6 +587,10 @@ fn check_go_to_line_wrapped_last_page() ! {
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 65, y: 54 })!
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 65, y: 54 })!
 	assert editor.document().cursor == prefix.len + starts[last_page]
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, ':3')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 2, column: 2 }
 	println('editor integration: Go to Line previews and jumps to the last full wrapped page')
 }
 

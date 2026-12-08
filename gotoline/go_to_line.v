@@ -208,6 +208,16 @@ pub fn parse_line_column(input &string) ?u32 {
 	return parse_u32(&column)
 }
 
+pub fn column_only_from_text(input &string) ?u32 {
+	if !input.contains(':') { return none }
+	trimmed := rust_trim(input)
+	if !trimmed.starts_with(':') { return none }
+	column_text := trimmed[1..]
+	column := parse_line_column(&column_text) or { return none }
+	if column == 0 { return none }
+	return column
+}
+
 pub fn relative_line_from_text(input &string) ?int {
 	offset := relative_line_offset_from_text(input) or { return none }
 	// Preserve the translated modal's 32-bit conversion.

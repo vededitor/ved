@@ -398,7 +398,7 @@ fn (mut editor Editor) submit_prompt(all bool) {
 			}
 			cursor := editor.document().position(editor.document().cursor)
 			query := editor.line_query(cursor) or {
-				editor.report('Enter a positive line number, line:column, ascending first-last range, or relative offset.')
+				editor.report('Enter a positive line number, line:column, :column, ascending first-last range, or relative offset.')
 				return
 			}
 			origin := editor.navigation_location()
