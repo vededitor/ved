@@ -1160,11 +1160,13 @@ fn check_project_duplicate(root &string) ! {
 	assert editor.project_duplicate_pending() && editor.prompt == .none
 	open_command_palette(mut editor, 'Duplicate Project Entry')
 	send(mut editor, platform.key_enter, 0, '')
-	assert editor.status == 'Copying 2 project entries…'
+	assert editor.project_duplicate_progress() == 'Copying 2 project entries…'
 	send(mut editor, platform.key_escape, 0, '')
 	send(mut editor, platform.key_end, 0, '')
 	send(mut editor, 0, 0, ' during copy')
+	assert editor.project_duplicate_progress() == 'Copying 2 project entries…'
 	wait_for_project_duplicate(mut editor)!
+	assert editor.project_duplicate_progress() == ''
 	assert editor.prompt == .none && editor.document().path == os.real_path(original)
 	assert editor.document().text() == 'saved and edited during copy'
 	assert os.read_file(os.join_path(project, 'plan copy.txt'))! == 'saved'
@@ -1177,12 +1179,46 @@ fn check_project_duplicate(root &string) ! {
 	reveal_active_project_file(mut editor)
 	open_command_palette(mut editor, 'Duplicate Project Entry')
 	send(mut editor, platform.key_enter, 0, '')
-	assert editor.status == 'Copying 2 project entries…'
+	assert editor.project_duplicate_progress() == 'Copying 2 project entries…'
 	wait_for_project_duplicate(mut editor)!
 	assert editor.prompt == .rename_project_entry
 	assert editor.document().path == os.real_path(os.join_path(project, 'snapshot copy.txt'))
 	assert os.read_file(os.join_path(project, 'plan copy 2.txt'))! == 'saved'
 	println('editor integration: concurrent project duplicates keep editing responsive and offer rename for the latest copy')
+}
+
+fn check_project_duplicate_feedback(root &string) ! {
+	project := os.join_path(*root, 'duplicate-feedback-project')
+	os.mkdir_all(project)!
+	missing := os.join_path(project, 'a-missing.txt')
+	original := os.join_path(project, 'b-working.txt')
+	os.write_file(missing, 'stale sidebar entry')!
+	os.write_file(original, 'saved')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(720, 360)!, 720, 360)!
+	editor.open_path(project.clone())!
+	send(mut editor, platform.key_home, 0, '')
+	os.rm(missing)!
+	// The sidebar still shows the deleted source until its next disk check.
+	open_command_palette(mut editor, 'Duplicate Project Entry')
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, platform.key_end, 0, '')
+	open_command_palette(mut editor, 'Duplicate Project Entry')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.project_duplicate_progress() == 'Copying 2 project entries…'
+	wait_for_project_duplicate(mut editor)!
+
+	copy_path := os.join_path(project, 'b-working copy.txt')
+	assert editor.prompt == .rename_project_entry && os.read_file(copy_path)! == 'saved'
+	failure := editor.project_copy_failure()
+	assert failure.contains('Cannot duplicate') && failure.contains('a-missing.txt')
+	assert editor.project_duplicate_progress() == ''
+	editor.frame()!
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, 0, 0, 'renamed.txt')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && os.read_file(os.join_path(project, 'renamed.txt'))! == 'saved'
+	assert editor.project_copy_failure() == failure
+	println('editor integration: a failed project copy stays visible through a successful copy and its rename')
 }
 
 fn check_project_rename(root &string) ! {

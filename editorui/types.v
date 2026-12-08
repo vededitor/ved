@@ -103,6 +103,8 @@ mut:
 	project           ProjectSidebar
 	project_duplicates []editorapp.ProjectDuplicate
 	follow_project_duplicate ?int
+	project_copy_error string
+	project_copy_error_bounds ?editorplatform.Rect
 	project_preferred_width ?int
 	project_resize    ?ProjectResize
 	context_menu      ContextMenu
@@ -339,6 +341,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			}
 		}
 		.mouse_down {
+			if editor.press_project_copy_error(event) { return }
 			editor.document_drag_scroll = DocumentDragScroll{}
 			editor.end_project_resize()
 			editor.cancel_document_scrollbar_drag()

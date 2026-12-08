@@ -763,6 +763,8 @@ appended to the name and a number if needed. You can start another copy while
 one is running. If you stay on the latest request's original selection, a file
 copy opens in a tab using the saved contents and the copy's name is selected
 for editing. Escape keeps the generated name.
+The status bar tracks copies in progress, and a failed copy opens a
+dismissible notification.
 
 Choose **Move** from the sidebar menu or run **Move Project Entry** to move a
 file or folder. Enter the destination path relative to the project root,

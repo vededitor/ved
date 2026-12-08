@@ -146,6 +146,7 @@ pub fn (mut editor Editor) frame() ! {
 		editor.draw_prompt()!
 	}
 	editor.draw_project_tooltip()!
+	editor.draw_project_copy_error()!
 	editor.window.present()!
 	editor.needs_redraw = false
 }

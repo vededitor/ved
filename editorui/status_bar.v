@@ -35,8 +35,19 @@ fn (mut editor Editor) draw_status_bar(cursor editorapp.Position) ! {
 		'UTF-8'.to_owned()
 	}
 	defer { drop_owned(status) }
-	if location.x > 0 {
-		editor.window.push_clip(editorplatform.Rect{ x: 0, y: ending.y, width: location.x, height: ending.height })!
+	progress := editor.project_duplicate_progress()
+	defer { drop_owned(progress) }
+	mut status_width := location.x
+	if progress.len > 0 && location.x > 0 {
+		metrics := editor.window.measure_ui_text(&progress, 12)!
+		width := fmin(metrics.width + 20, location.x)
+		status_width -= width
+		editor.window.push_clip(editorplatform.Rect{ x: status_width, y: ending.y, width: width, height: ending.height })!
+		editor.window.draw_ui_text(&progress, status_width + 10, ending.y + 6, 12, editor.theme.muted)!
+		editor.window.pop_clip()!
+	}
+	if status_width > 0 {
+		editor.window.push_clip(editorplatform.Rect{ x: 0, y: ending.y, width: status_width, height: ending.height })!
 		editor.window.draw_ui_text(&status, 16, ending.y + 6, 12, editor.theme.muted)!
 		editor.window.pop_clip()!
 	}

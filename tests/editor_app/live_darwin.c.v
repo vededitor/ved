@@ -345,7 +345,7 @@ fn check_live_compact_project(directory &string) ! {
 	pump_appkit(mut editor, .key_down)
 	assert C.zp_test_post_key(c'd', 2, 1) != 0
 	pump_appkit(mut editor, .key_down)
-	assert editor.status == 'Copying 2 project entries…'
+	assert editor.project_duplicate_progress() == 'Copying 2 project entries…'
 	wait_for_project_duplicate(mut editor)!
 	assert editor.prompt == .rename_project_entry
 	unnumbered_copy := os.join_path(os.dir(created), 'created copy.txt')
@@ -359,6 +359,24 @@ fn check_live_compact_project(directory &string) ! {
 	assert os.exists(created)
 	assert os.exists(unnumbered_copy) != os.exists(numbered_copy)
 	println('editor integration: native AppKit accepts overlapping duplicate commands and opens one rename field')
+	editor.open_path(created.clone())!
+	reveal_active_project_file(mut editor)
+	os.rm(created)!
+	assert C.zp_test_post_key(c'd', 2, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	wait_for_project_duplicate(mut editor)!
+	failure := editor.project_copy_failure()
+	assert editor.prompt == .none && failure.contains('Cannot duplicate') && failure.contains('created.txt')
+	editor.frame()!
+	lines := editor.window.wrap_ui_starts(&failure, 13, 400)!
+	close_y := editor.window.height - 27 - 12 - (lines.len * 17 + 24) + 16
+	close_x := editor.window.width - 28
+	assert C.zp_test_send_primary_click(close_x, close_y, 1, 0) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert C.zp_test_send_primary_click(close_x, close_y, 0, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
+	assert editor.project_copy_failure().len == 0
+	println('editor integration: native AppKit dismisses a background copy failure without opening another entry')
 	println('editor integration: AppKit creates nested files and folders in the inline name field')
 	println('editor integration: AppKit clicks open compact rows, collapse guides, and target individual folders')
 }

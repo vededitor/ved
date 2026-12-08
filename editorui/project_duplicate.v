@@ -7,6 +7,14 @@ pub fn (editor &Editor) project_duplicate_pending() bool {
 	return editor.project_duplicates.len > 0
 }
 
+pub fn (editor &Editor) project_duplicate_progress() string {
+	return match editor.project_duplicates.len {
+		0 { ''.to_owned() }
+		1 { 'Copying project entry…'.to_owned() }
+		else { 'Copying ${editor.project_duplicates.len} project entries…' }
+	}
+}
+
 fn (mut editor Editor) duplicate_project_entry() ! {
 	index := editor.project.selected
 	if !editor.project.focused || index >= editor.project.tree.entries.len {
@@ -21,9 +29,8 @@ fn (mut editor Editor) duplicate_project_entry() ! {
 	}
 	job := editor.project.tree.begin_duplicate_entry(index, &reserved_paths)!
 	editor.project_duplicates << job
-	count := editor.project_duplicates.len
-	editor.follow_project_duplicate = count - 1
-	editor.report(if count == 1 { 'Copying project entry…' } else { 'Copying ${count} project entries…' })
+	editor.follow_project_duplicate = editor.project_duplicates.len - 1
+	editor.needs_redraw = true
 }
 
 fn (mut editor Editor) advance_project_duplicates() {
@@ -44,6 +51,7 @@ fn (mut editor Editor) remove_project_duplicate(job_index int) {
 		}
 	}
 	editor.project_duplicates.delete(job_index)
+	editor.needs_redraw = true
 }
 
 fn (mut editor Editor) complete_project_duplicate(job_index int) bool {
@@ -56,16 +64,18 @@ fn (mut editor Editor) complete_project_duplicate(job_index int) bool {
 	folder := editor.project_duplicates[job_index].folder
 	target := editor.project_duplicates[job_index].result() or {
 		editor.remove_project_duplicate(job_index)
-		if editor.prompt == .none { editor.report(err.msg()) }
+		editor.show_project_copy_error(err.msg())
 		return false
 	}
 	defer { drop_owned(target) }
 	editor.remove_project_duplicate(job_index)
 	if !show_copy || (!folder && editor.tab_for_path(&target.path) != none) {
-		if editor.prompt == .none { editor.report('Created copy ' + target.path) }
+		if editor.prompt == .none && !editor.project_duplicate_pending() {
+			editor.report('Created copy ' + target.path)
+		}
 		return same_project
 	}
-	editor.present_project_duplicate(&target, index, folder) or { editor.report(err.msg()) }
+	editor.present_project_duplicate(&target, index, folder) or { editor.show_project_copy_error(err.msg()) }
 	return false
 }
 
@@ -87,5 +97,5 @@ fn (mut editor Editor) present_project_duplicate(target &editorapp.ProjectEntryT
 	editor.rebuild_project_rows()
 	editor.reveal_project_selection()
 	editor.begin_project_move(false)
-	if open_error.len > 0 { editor.report(open_error) }
+	if open_error.len > 0 { editor.show_project_copy_error(open_error) }
 }
