@@ -1035,6 +1035,11 @@ and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
 
+Go to Line's Shift+Enter works with Caps Lock and Num Lock enabled on X11.
+Editor integration, live AppKit and Linux arm64 X11, ownership checks, and
+ASan/UBSan passed with upstream **V 0.5.3 3aaf658** at source revision
+`3aaf6580c3963254a9872d53493640ccad4130f7`.
+
 Go Back and Go Forward preserve the caret's side of a soft wrap when the
 boundary still exists. Editor integration, live AppKit and Linux arm64 X11,
 ownership checks, and ASan/UBSan passed with upstream **V 0.5.3 c63b6a9** at

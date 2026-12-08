@@ -180,6 +180,7 @@ fn toggled_search_options(options editorapp.SearchOptions, key u64) editorapp.Se
 
 fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shift bool) ! {
 	key := lower_key(event.key)
+	modifiers := event.modifiers & shortcut_modifier_mask
 	if key == editorplatform.key_escape {
 		editor.cancel_prompt()
 		return
@@ -210,13 +211,11 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		return
 	}
 	if editor.prompt == .confirm_reload {
-		modifiers := editorplatform.mod_control | editorplatform.mod_super | editorplatform.mod_alt | editorplatform.mod_shift
-		if key == `r` && event.modifiers & modifiers == 0 { editor.resolve_file_confirmation(.primary) }
+		if key == `r` && modifiers == 0 { editor.resolve_file_confirmation(.primary) }
 		return
 	}
 	if editor.prompt == .confirm_clear_navigation_history {
-		modifiers := editorplatform.mod_control | editorplatform.mod_super | editorplatform.mod_alt | editorplatform.mod_shift
-		if key == `y` && event.modifiers & modifiers == 0 { editor.clear_navigation_history() }
+		if key == `y` && modifiers == 0 { editor.clear_navigation_history() }
 		return
 	}
 	if control && shift && key in [`c`, `w`] && (editor.is_buffer_search_prompt() || editor.prompt == .project_search) {
@@ -278,7 +277,7 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 	match key {
 		editorplatform.key_enter {
 			if editor.prompt == .go_to_line {
-				editor.submit_line_prompt(event.modifiers == editorplatform.mod_shift)
+				editor.submit_line_prompt(modifiers == editorplatform.mod_shift)
 			} else {
 				editor.submit_prompt(control)
 			}

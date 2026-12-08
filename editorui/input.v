@@ -6,6 +6,9 @@ module editorui
 import editorapp
 import editorplatform
 
+// X11 key events also carry lock and pointer-button state.
+const shortcut_modifier_mask = editorplatform.mod_shift | editorplatform.mod_control | editorplatform.mod_alt | editorplatform.mod_super
+
 fn lower_key(key u64) u64 { return if key >= 65 && key <= 90 { key + 32 } else { key } }
 
 fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
@@ -20,16 +23,17 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 	editor.cancel_tab_drag()
 	editor.cancel_text_drag()
 	editor.mouse_selection = MouseSelection{}
-	shift := event.modifiers & editorplatform.mod_shift != 0
-	control := event.modifiers & (editorplatform.mod_control | editorplatform.mod_super) != 0
-	alt := event.modifiers & editorplatform.mod_alt != 0
+	modifiers := event.modifiers & shortcut_modifier_mask
+	shift := modifiers & editorplatform.mod_shift != 0
+	control := modifiers & (editorplatform.mod_control | editorplatform.mod_super) != 0
+	alt := modifiers & editorplatform.mod_alt != 0
 	key := lower_key(event.key)
 	// Saving an existing document does not change a pending paste's target.
 	// Save As invalidates it when it opens its prompt, like other context moves.
 	paste_key := key == `v` && (!alt || (!shift && editor.prompt == .none))
 	if !(control && (paste_key || (!alt && key == `s`))) { editor.cancel_paste() }
 	$if macos {
-		if key == `g` && event.modifiers == editorplatform.mod_control {
+		if key == `g` && modifiers == editorplatform.mod_control {
 			match editor.prompt {
 				.none {
 					editor.run_command(.go_to_line)!

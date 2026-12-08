@@ -243,6 +243,11 @@ xdotool type --clearmodifiers --delay 15 '1:4'
 xdotool key --clearmodifiers Return shift+Right ctrl+c
 clipboard="$(timeout 5s xclip -selection clipboard -out)"
 [[ "$clipboard" == 'g' ]]
+xdotool key --clearmodifiers Home ctrl+l
+xdotool type --clearmodifiers --delay 15 ':4'
+xdotool key Caps_Lock Num_Lock shift+Return Num_Lock Caps_Lock
+xdotool key --clearmodifiers ctrl+c
+wait_for_clipboard 'ori'
 xdotool key --clearmodifiers ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Select All'
 xdotool key --clearmodifiers Return ctrl+c

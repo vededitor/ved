@@ -566,7 +566,9 @@ fn check_go_to_line_extend_selection() ! {
 	send(mut editor, 0, 0, ':4294967295')
 	editor.frame()!
 	assert editor.document().cursor == anchor && !editor.document().has_selection()
-	send(mut editor, platform.key_enter, platform.mod_shift, '')
+	// X11 commonly reports Caps Lock in LockMask and Num Lock in Mod2Mask.
+	x11_lock_state := u32(2 | 16)
+	send(mut editor, platform.key_enter, platform.mod_shift | x11_lock_state, '')
 	assert editor.prompt == .none && editor.document().selected_text() == '🙂 tail'
 	assert editor.document().anchor == anchor && editor.document().cursor == editor.document().line_end(1)
 
@@ -587,7 +589,7 @@ fn check_go_to_line_extend_selection() ! {
 
 	send(mut editor, `l`, platform.mod_control, '')
 	send(mut editor, 0, 0, '1:2')
-	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, platform.key_enter, platform.mod_control | platform.mod_shift | x11_lock_state, '')
 	assert editor.document().cursor == 1 && !editor.document().has_selection()
 	send(mut editor, `[`, navigation, '')
 	assert editor.document().anchor == anchor && editor.document().cursor == 1
@@ -598,7 +600,7 @@ fn check_go_to_line_extend_selection() ! {
 	send(mut editor, platform.key_enter, platform.mod_shift, '')
 	assert editor.prompt == .none && editor.document().selected_text() == 'é中🙂 tail\nthird\n'
 	assert editor.document().revision() == revision
-	println('editor integration: Shift+Enter in Go to Line extends or reverses selections without moving their anchor')
+	println('editor integration: Shift+Enter extends selections with X11 lock state and preserves their anchor')
 }
 
 fn check_go_to_line_wrapped_last_page() ! {
