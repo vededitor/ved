@@ -39,6 +39,15 @@ fn (mut editor Editor) word_at_caret() !editorapp.SelectionRange {
 	return editorapp.SelectionRange{ start: start + word.start, end: start + word.end }
 }
 
+fn (mut editor Editor) select_word_at_caret() ! {
+	word := editor.word_at_caret()!
+	if word.start < word.end {
+		editor.tabs[editor.active_tab].document.select_range(word.start, word.end)
+	} else {
+		editor.report('No word at the caret.')
+	}
+}
+
 fn (mut editor Editor) word_range(line &string, offset int, at_caret bool) !editorapp.SelectionRange {
 	stops := editor.window.grapheme_boundaries(line)!
 	defer { drop_owned(stops) }

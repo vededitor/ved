@@ -35,6 +35,8 @@ enum EditorCommand {
 	use_selection_for_find
 	find_next
 	find_previous
+	find_next_selection_occurrence
+	find_previous_selection_occurrence
 	find_project
 	replace
 	go_to_line
@@ -221,6 +223,9 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			editor.begin_prompt(.find, initial)
 		}
 		.find_next, .find_previous { editor.search(command == .find_previous) }
+		.find_next_selection_occurrence, .find_previous_selection_occurrence {
+			editor.find_selection_occurrence(command == .find_previous_selection_occurrence)!
+		}
 		.use_selection_for_find { editor.use_selection_for_find()! }
 		.find_project {
 			editor.begin_project_search()
@@ -321,14 +326,7 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.duplicate_selection { editor.tabs[active].document.duplicate_selection() or { editor.report(err.msg()) } }
 		.select_line { editor.tabs[active].document.select_lines() }
-		.select_word {
-			word := editor.word_at_caret()!
-			if word.start < word.end {
-				editor.tabs[active].document.select_range(word.start, word.end)
-			} else {
-				editor.report('No word at the caret.')
-			}
-		}
+		.select_word { editor.select_word_at_caret()! }
 		.select_all { editor.tabs[active].document.select_all() }
 		.copy_path, .copy_relative_path {
 			editor.copy_path(command == .copy_relative_path) or { editor.report(err.msg()) }

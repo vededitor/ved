@@ -71,29 +71,40 @@ pub fn (d &Document) matches(query &string, options SearchOptions) []SelectionRa
 }
 
 pub fn (mut d Document) find_next(query &string, backwards bool, options SearchOptions) bool {
+	found := d.adjacent_match_range(query, backwards, options) or { return false }
+	d.select_range(found.start, found.end)
+	return true
+}
+
+pub fn (mut d Document) find_selection_occurrence(backwards bool, options SearchOptions) bool {
+	if !d.has_selection() { return false }
+	query := d.selected_text()
+	defer { drop_owned(query) }
+	found := d.adjacent_match_range(&query, backwards, options) or { return false }
+	if found == d.selection_range() { return false }
+	if d.cursor < d.anchor {
+		d.select_range(found.end, found.start)
+	} else {
+		d.select_range(found.start, found.end)
+	}
+	return true
+}
+
+fn (d &Document) adjacent_match_range(query &string, backwards bool, options SearchOptions) ?SelectionRange {
 	matches := d.matches(query, options)
 	defer { drop_owned(matches) }
-	if matches.len == 0 { return false }
+	if matches.len == 0 { return none }
 	range := d.selection_range()
 	if backwards {
 		for i := matches.len - 1; i >= 0; i-- {
-			if matches[i].end <= range.start {
-				d.select_range(matches[i].start, matches[i].end)
-				return true
-			}
+			if matches[i].end <= range.start { return matches[i] }
 		}
-		last := matches[matches.len - 1]
-		d.select_range(last.start, last.end)
-	} else {
-		for found in matches {
-			if found.start >= range.end {
-				d.select_range(found.start, found.end)
-				return true
-			}
-		}
-		d.select_range(matches[0].start, matches[0].end)
+		return matches[matches.len - 1]
 	}
-	return true
+	for found in matches {
+		if found.start >= range.end { return found }
+	}
+	return matches[0]
 }
 
 pub fn (mut d Document) replace_next(query &string, replacement &string, options SearchOptions) !bool {

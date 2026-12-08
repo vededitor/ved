@@ -61,6 +61,10 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		editor.project_key(key)
 		return
 	}
+	if control && alt && key == `g` {
+		editor.run_command(if shift { .find_previous_selection_occurrence } else { .find_next_selection_occurrence })!
+		return
+	}
 	if control && alt && key in [editorplatform.key_left, editorplatform.key_right] {
 		editor.run_command(subword_move_command(key == editorplatform.key_right, shift))!
 		return
@@ -354,5 +358,17 @@ fn (mut editor Editor) search(backwards bool) {
 	query := editor.tabs[active].search_query.clone()
 	if !editor.tabs[active].document.find_next(&query, backwards, editor.tabs[active].search_options) {
 		editor.report('No matches for "' + query + '".')
+	}
+}
+
+fn (mut editor Editor) find_selection_occurrence(backwards bool) ! {
+	active := editor.active_tab
+	if !editor.tabs[active].document.has_selection() {
+		editor.select_word_at_caret()!
+		return
+	}
+	options := editor.tabs[active].search_options
+	if !editor.tabs[active].document.find_selection_occurrence(backwards, options) {
+		editor.report('No other occurrence of the selection.')
 	}
 }

@@ -612,6 +612,16 @@ xdotool key --clearmodifiers ctrl+Home ctrl+Right Right Right ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Select Word'
 xdotool key --clearmodifiers Return ctrl+c
 wait_for_clipboard 'beta'
+xdotool key --clearmodifiers ctrl+a
+xdotool type --clearmodifiers --delay 15 'apple lemon apple'
+xdotool key --clearmodifiers ctrl+Home ctrl+f ctrl+a
+xdotool type --clearmodifiers --delay 15 'lemon'
+xdotool key --clearmodifiers Return ctrl+Home ctrl+alt+g ctrl+alt+g
+xdotool type --clearmodifiers --delay 15 'picked'
+xdotool key --clearmodifiers ctrl+a ctrl+c
+wait_for_clipboard 'apple lemon picked'
+xdotool key --clearmodifiers ctrl+g ctrl+c
+wait_for_clipboard 'lemon'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

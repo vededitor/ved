@@ -61,6 +61,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Paste above the current or first selected line | Ctrl+Alt+V |
 | Find / next / previous | Ctrl+F / Ctrl+G / Ctrl+Shift+G; F3 / Shift+F3 also navigate |
 | Use the selection or current word for Find | Ctrl+E |
+| Find the next / previous occurrence of selected text | Ctrl+Alt+G / Ctrl+Alt+Shift+G |
 | Find text across the project | Ctrl+Shift+F |
 | Replace | Ctrl+H; enter the query, then the replacement |
 | Replace next / all | Enter / Ctrl+Enter in the replacement field |
@@ -108,6 +109,12 @@ and Escape cancels. Ctrl+A selects the field; clipboard shortcuts work there.
 **Use Selection for Find** sets the current tab’s Find query from a single-line
 selection or the word at the caret. It keeps the caret and selection in place
 and uses the tab’s current Whole Word and Match Case settings.
+
+**Find Next Occurrence of Selection** and **Find Previous Occurrence of Selection**
+move the selection to another match, wrapping at the ends of the document. With
+no selection, the first invocation selects the word at the caret. Both commands
+accept multiline selections, honor the tab’s Whole Word and Match Case settings,
+and preserve the saved Find query.
 
 The **Command Palette** lists editor actions and their shortcuts. Type part of
 a command name to filter the list, then use the arrow keys and Enter or click a
@@ -874,6 +881,13 @@ Command+E passed live AppKit input. The integration suites covered combining
 marks, caret preservation, existing search options, and multiline selection
 feedback. Ownership checks and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 653e648** at source revision `653e648dd8fcd7609508b23e633553c8df625cbd`.
+
+Selection occurrence navigation passed live macOS AppKit and Linux arm64 X11
+checks. Integration tests covered wraparound, backward multiline selections,
+Unicode case folding, whole-word matching, and preservation of the saved Find
+query. The editor build, ownership checks, and ASan/UBSan passed with unmodified
+upstream **V 0.5.3 3c40bb1** at source revision
+`3c40bb10b5a38ef4e5df446c3d54e23280ea953f`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

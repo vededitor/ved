@@ -43,6 +43,8 @@ const command_specs = [
 	CommandSpec{ .use_selection_for_find, 'Use Selection for Find', 'Ctrl+E' },
 	CommandSpec{ .find_next, 'Find Next Match', 'Ctrl+G' },
 	CommandSpec{ .find_previous, 'Find Previous Match', 'Ctrl+Shift+G' },
+	CommandSpec{ .find_next_selection_occurrence, 'Find Next Occurrence of Selection', 'Ctrl+Alt+G' },
+	CommandSpec{ .find_previous_selection_occurrence, 'Find Previous Occurrence of Selection', 'Ctrl+Alt+Shift+G' },
 	CommandSpec{ .find_project, 'Find in Project', 'Ctrl+Shift+F' },
 	CommandSpec{ .replace, 'Replace Text', 'Ctrl+H' },
 	CommandSpec{ .go_to_line, 'Go to Line', 'Ctrl+L' },

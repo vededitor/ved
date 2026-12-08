@@ -122,3 +122,50 @@ fn check_use_selection_for_find() ! {
 	assert editor.document().text() == text && editor.document().revision() == revision
 	println('editor integration: word selection and Find query seeding preserve caret, options, and undo history')
 }
+
+fn check_selection_occurrence() ! {
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	text := 'Straße\nfruit\nSTRASSE\nfruit\nStraße\nfruit\nStraßen\nunique\n'
+	control := platform.mod_control
+	shift := platform.mod_shift
+	occurrence := control | platform.mod_alt
+	send(mut editor, 0, 0, text.clone())
+	revision := editor.document().revision()
+	send(mut editor, platform.key_home, control, '')
+	send(mut editor, `f`, control, '')
+	send(mut editor, 0, 0, 'fruit'.to_owned())
+	send(mut editor, `c`, control | shift, '')
+	send(mut editor, `w`, control | shift, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().selected_text() == 'fruit'
+
+	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 1 })
+	send(mut editor, `g`, occurrence, '')
+	assert editor.document().selected_text() == 'Straße' && editor.document().anchor == 0
+	send(mut editor, `g`, occurrence, '')
+	assert editor.document().selected_text() == 'STRASSE' && editor.document().anchor == editor.document().line_start(2)
+	send(mut editor, `g`, occurrence | shift, '')
+	assert editor.document().anchor == 0
+	send(mut editor, `g`, occurrence | shift, '')
+	assert editor.document().anchor == editor.document().line_start(4)
+	send(mut editor, `g`, occurrence, '')
+	assert editor.document().anchor == 0
+
+	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 6 })
+	send(mut editor, platform.key_home, shift, '')
+	send(mut editor, platform.key_up, shift, '')
+	assert editor.document().selected_text() == 'Straße\nfruit' && editor.document().cursor == 0
+	open_command_palette(mut editor, 'find next occurrence of selection')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().selected_text() == 'STRASSE\nfruit'
+	assert editor.document().cursor == editor.document().line_start(2) && editor.document().anchor == editor.document().line_end(3)
+	send(mut editor, `g`, control, '')
+	assert editor.document().selected_text() == 'fruit' && editor.document().anchor == editor.document().line_start(5)
+
+	editor.go_to_location(editorapp.FileLocation{ line: 8, column: 1 })
+	send(mut editor, `g`, occurrence, '')
+	send(mut editor, `g`, occurrence, '')
+	assert editor.status.contains('No other occurrence') && editor.document().selected_text() == 'unique'
+	assert editor.document().text() == text && editor.document().revision() == revision
+	println('editor integration: selection occurrence navigation wraps, preserves direction, and uses the tab search options')
+}
