@@ -1,0 +1,4 @@
+module main
+import webplatform
+fn release(_ u64){}
+fn main(){owner:=webplatform.handle(8,release);other:=owner.clone();assert owner.owners()==2&&other.id()==8;assert webplatform.cursor_css(.closed_hand)=='grabbing'}

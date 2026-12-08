@@ -1,0 +1,7 @@
+module main
+import gpuiinteractive
+fn escaped() &[]string {
+ owner := gpuiinteractive.ExternalPaths{values:['owned'.clone()]}
+ return owner.paths() // expected: cannot return a reference to local storage
+}
+fn main() { println(escaped().len) }

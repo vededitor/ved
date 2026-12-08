@@ -1,0 +1,10 @@
+module main
+import extensioncard
+import sync.arc
+fn main() {
+ manifest := arc.new(extensioncard.Manifest{id: arc.new('id'.clone()) version: arc.new('1'.clone())})
+ card := extensioncard.manifest(manifest, &extensioncard.ExtensionStatus{}, .installed)
+ rendered := extensioncard.render(card)
+ println(card.actions.len) // expected: use of moved value: `card`
+ println(rendered.tree.kind)
+}

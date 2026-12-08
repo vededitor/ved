@@ -1,0 +1,12 @@
+module main
+import gpuiinteractive
+fn main() {
+ owner := gpuiinteractive.ExternalPaths{values:['owned'.clone()]}
+ borrowed := owner.paths()
+ assert (*borrowed)[0] == 'owned'
+ assert owner.paths().len == 1
+ event := gpuiinteractive.KeyDownEvent{keystroke:gpuiinteractive.Keystroke{key:'a'.clone()}}
+ input := event.to_platform_input()
+ assert input.kind_name() == 'key_down'
+ assert (input.keyboard_event() or { panic('key') }).kind_name() == 'key_down'
+}

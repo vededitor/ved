@@ -1,0 +1,9 @@
+module main
+import extensioncard
+import sync.arc
+fn main() {
+ manifest := arc.new(extensioncard.Manifest{id: arc.new('id'.clone()) version: arc.new('1'.clone())})
+ card := extensioncard.manifest(manifest, &extensioncard.ExtensionStatus{}, .installed)
+ rendered := extensioncard.render(card)
+ assert rendered.card.actions[0].label == 'Uninstall'
+}

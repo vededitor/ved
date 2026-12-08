@@ -1,0 +1,141 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 076d37f",
+    "launcher_version": "V 0.5.3 076d37f",
+    "revision": "076d37f0e3a365a2edf523bf477f37d21844a12c",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "076d37f",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e",
+    "ownership_executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch18.py": "288583ac9b411a55b61394bc1172ed9a3ec6cb64d87a4893a89aec1b69396fdb",
+    "scripts/audit_top800_after400_batch18.py": "5e7f8a13f90c66d0407c86f62f530f495741c5dd889dee117af7ca89f4995ea3",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/gpuiinteractive_translation.json": "5f3e95a6d6a1044c34e95477d0f5f2f0c74a882fbd01ab13294e78df1ed326cd"
+  },
+  "source_audit": {
+    "rank": 429,
+    "module": "gpuiinteractive",
+    "source_path": "crates/gpui/src/interactive.rs",
+    "source_blob": "cfb1410c78830fde3f501c303c72d3251a2ec0e9",
+    "production_functions": 44,
+    "production_comment_tokens": 230,
+    "passed": true
+  },
+  "module": {
+    "rank": 429,
+    "module": "gpuiinteractive",
+    "source_path": "crates/gpui/src/interactive.rs",
+    "source_blob": "cfb1410c78830fde3f501c303c72d3251a2ec0e9",
+    "production_functions": 44,
+    "production_comment_tokens": 230,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "gpuiinteractive/behavior_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "gpuiinteractive/ownership_fixtures/borrow_escape.v.txt",
+        "line": 5,
+        "diagnostic": "build/top800_after400_batch18/gpuiinteractive/gpuiinteractive_borrow_escape.v:5:9: error: cannot return a reference to local storage `owner`",
+        "passed": true
+      },
+      {
+        "fixture": "gpuiinteractive/ownership_fixtures/input_borrow_escape.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch18/gpuiinteractive/gpuiinteractive_input_borrow_escape.v:6:9: error: cannot return a reference to local storage `input`",
+        "passed": true
+      },
+      {
+        "fixture": "gpuiinteractive/ownership_fixtures/move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch18/gpuiinteractive/gpuiinteractive_move.v:7:10: error: use of moved value: `value`; move occurs because `value` has type `gpuiinteractive.ExternalPaths`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "gpuiinteractive/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 5
+  },
+  "fingerprints": {
+    "gpuiinteractive/behavior_test.v": "b920ec9607668ad3d258c296a5a5fbd9094e89985a5e0715a825a735e237c7c1",
+    "gpuiinteractive/input.v": "8877df93f37c9e5163fac07edb2040dd93ad63481ece5c0f33476c52d03f5161",
+    "gpuiinteractive/ownership_fixtures/borrow_escape.v.txt": "624d20da434f196dddb30761f0655fa1add8de12357c1d5062bf5c85bf20a0ec",
+    "gpuiinteractive/ownership_fixtures/input_borrow_escape.v.txt": "a5dd01417d4ebbf70c20076d0fffdcecb5741d7b6a64c80a2145617888a598d2",
+    "gpuiinteractive/ownership_fixtures/move.v.txt": "13369bac53431b34e550ce86f53daea4296be6b3d4968ed932cf7e6254489974",
+    "gpuiinteractive/ownership_fixtures/positive.v.txt": "5ad8af8d058145f049b62f804618ce7cfa67fe77a293d2c013cfab70ef3f8731",
+    "gpuiinteractive/source_comments.v": "32501e2d10e25f45c8dd2a8ee1e4bb60d608204b84180ebbd6bebee77d92cddc"
+  }
+}

@@ -1,0 +1,11 @@
+module main
+import gpuiinteractive
+fn escaped() ?&gpuiinteractive.PlatformInput {
+ key := gpuiinteractive.KeyDownEvent{keystroke:gpuiinteractive.Keystroke{key:'owned keystroke'.clone()}}
+ input := key.to_platform_input()
+ return input.keyboard_event() // expected: cannot return a reference to local storage
+}
+fn main() {
+ value := escaped() or { panic('missing event') }
+ println(value.kind_name())
+}

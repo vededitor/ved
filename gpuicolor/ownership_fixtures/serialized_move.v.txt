@@ -1,0 +1,8 @@
+module main
+import gpuicolor
+fn main() {
+	text := gpuicolor.red().serialize()
+	transferred := text
+	assert transferred.value == '#ff0000ff'
+	println(text.value) // expected: use of moved value: `text`
+}

@@ -1,0 +1,16 @@
+module main
+import gpuicolor
+fn main() {
+	text := '#f09'.clone()
+	color := gpuicolor.parse_rgba(&text) or { panic(err) }
+	assert text == '#f09'
+	copy := color
+	assert color == copy
+	serialized := color.serialize()
+	retained := serialized.clone()
+	moved := serialized
+	assert retained == moved && moved.value == '#ff0099ff'
+	mut pixels := [u8(64), 32, 16, 128]
+	gpuicolor.swap_rgba_pa_to_bgra(mut pixels)
+	assert pixels == [u8(31), 63, 127, 128]
+}

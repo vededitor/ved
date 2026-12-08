@@ -1,0 +1,128 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 076d37f",
+    "launcher_version": "V 0.5.3 076d37f",
+    "revision": "076d37f0e3a365a2edf523bf477f37d21844a12c",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "076d37f",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e",
+    "ownership_executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch18.py": "288583ac9b411a55b61394bc1172ed9a3ec6cb64d87a4893a89aec1b69396fdb",
+    "scripts/audit_top800_after400_batch18.py": "5e7f8a13f90c66d0407c86f62f530f495741c5dd889dee117af7ca89f4995ea3",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/webplatform_translation.json": "53e127889076346c03b86d81f4361745adc00ee027f377f3cea699514080990f"
+  },
+  "source_audit": {
+    "rank": 448,
+    "module": "webplatform",
+    "source_path": "crates/gpui_web/src/platform.rs",
+    "source_blob": "b496aa4f2b57f71a8653e4adafbddb52078a10e2",
+    "production_functions": 74,
+    "production_comment_tokens": 41,
+    "passed": true
+  },
+  "module": {
+    "rank": 448,
+    "module": "webplatform",
+    "source_path": "crates/gpui_web/src/platform.rs",
+    "source_blob": "b496aa4f2b57f71a8653e4adafbddb52078a10e2",
+    "production_functions": 74,
+    "production_comment_tokens": 41,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "webplatform/behavior_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "webplatform/ownership_fixtures/move.v.txt",
+        "line": 5,
+        "diagnostic": "build/top800_after400_batch18/webplatform/webplatform_move.v:5:71: error: use of moved value: `value`; move occurs because `value` has type `webplatform.Handle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "webplatform/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "webplatform/behavior_test.v": "a1579c33561048c668df51647f6378a763871521e1d43fe6f66a1269ea268c7f",
+    "webplatform/fixture.h": "728ce98bde86a786e1222749997a7d0a149b2319775080f9e41c65c96e2408ef",
+    "webplatform/ownership_fixtures/move.v.txt": "c1c5b46133f778de57234fa877b137aa96c79f6b9f5025f99368a1997b0a5de2",
+    "webplatform/ownership_fixtures/positive.v.txt": "1e444c89cdf301fd6e5d36e86a3fbb162b4ae964b405a2a8345c3629122886f6",
+    "webplatform/platform.v": "941174c6183052a6f5d4e5c8f14fd235972f264d76d17f5313220336214dc6f6",
+    "webplatform/source_comments.v": "49748d2bc08369e81b7d6a62fba92143be034b2751847c715aa1b107803d9974"
+  }
+}

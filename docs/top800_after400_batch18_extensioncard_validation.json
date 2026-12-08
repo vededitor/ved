@@ -1,0 +1,127 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 076d37f",
+    "launcher_version": "V 0.5.3 076d37f",
+    "revision": "076d37f0e3a365a2edf523bf477f37d21844a12c",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "076d37f",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e",
+    "ownership_executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch18.py": "288583ac9b411a55b61394bc1172ed9a3ec6cb64d87a4893a89aec1b69396fdb",
+    "scripts/audit_top800_after400_batch18.py": "5e7f8a13f90c66d0407c86f62f530f495741c5dd889dee117af7ca89f4995ea3",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/extensioncard_translation.json": "fddff6f24e259266e3a5e5c457bf114036f9608aaa1fdf862932b9bdc39f3bbe"
+  },
+  "source_audit": {
+    "rank": 457,
+    "module": "extensioncard",
+    "source_path": "crates/extensions_ui/src/components/extension_card.rs",
+    "source_blob": "c458512a560ed898a5b047945c726a28abb6f682",
+    "production_functions": 27,
+    "production_comment_tokens": 6,
+    "passed": true
+  },
+  "module": {
+    "rank": 457,
+    "module": "extensioncard",
+    "source_path": "crates/extensions_ui/src/components/extension_card.rs",
+    "source_blob": "c458512a560ed898a5b047945c726a28abb6f682",
+    "production_functions": 27,
+    "production_comment_tokens": 6,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "extensioncard/card_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "extensioncard/ownership_fixtures/card_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch18/extensioncard/extensioncard_card_move.v:8:10: error: use of moved value: `card`; move occurs because `card` has type `extensioncard.ExtensionCard`, which does not implement `Copy`; value moved into function `extensioncard.render`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "extensioncard/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "extensioncard/card.v": "2beae4a2658e7c9585646676f989eb666c0dfe145c17e0c5c1a5451e2d0bd179",
+    "extensioncard/card_test.v": "2bdf8ab60b921414186672ab273ecc8bfeeb19348c55b8c3cdf1444bd8bf49f5",
+    "extensioncard/comments.v": "71f581ce0e9e3d478ba37340c9f66ad70ed353ca84a6b1bfd479a534fbaa3462",
+    "extensioncard/ownership_fixtures/card_move.v.txt": "7239efb1d1ea5f3260121d7f0800e22cbe69d715fb77d023c9159f7d7505b9ed",
+    "extensioncard/ownership_fixtures/ownership_positive.v.txt": "4827c91ebdfe9fbb52998d9f219c84a777a1acd7e95356af099978edb4e27d55"
+  }
+}

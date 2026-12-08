@@ -1,0 +1,8 @@
+module main
+import gpuiinteractive
+fn consume(value gpuiinteractive.ExternalPaths) { assert value.paths().len == 1 }
+fn main() {
+ value := gpuiinteractive.ExternalPaths{values:['owned'.clone()]}
+ consume(value)
+ println(value.paths().len) // expected: use of moved value
+}

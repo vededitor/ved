@@ -1,0 +1,1333 @@
+{
+  "module": "gpuiinteractive",
+  "rank": 429,
+  "source_path": "crates/gpui/src/interactive.rs",
+  "source_blob": "cfb1410c78830fde3f501c303c72d3251a2ec0e9",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      897
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "to_platform_input",
+      "rust_owner": "pub trait InputEvent: Sealed + 'static",
+      "source_line": 10,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "platform_input"
+      ]
+    },
+    {
+      "rust": "to_platform_input",
+      "rust_owner": "impl InputEvent for KeyDownEvent",
+      "source_line": 39,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "KeyDownEvent.to_platform_input"
+      ]
+    },
+    {
+      "rust": "to_platform_input",
+      "rust_owner": "impl InputEvent for KeyUpEvent",
+      "source_line": 54,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "KeyUpEvent.to_platform_input"
+      ]
+    },
+    {
+      "rust": "to_platform_input",
+      "rust_owner": "impl InputEvent for ModifiersChangedEvent",
+      "source_line": 71,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "ModifiersChangedEvent.to_platform_input"
+      ]
+    },
+    {
+      "rust": "deref",
+      "rust_owner": "impl Deref for ModifiersChangedEvent",
+      "source_line": 80,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "ModifiersChangedEvent.deref"
+      ]
+    },
+    {
+      "rust": "to_platform_input",
+      "rust_owner": "impl InputEvent for TouchEvent",
+      "source_line": 141,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "TouchEvent.to_platform_input"
+      ]
+    },
+    {
+      "rust": "to_platform_input",
+      "rust_owner": "impl InputEvent for MouseDownEvent",
+      "source_line": 167,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "MouseDownEvent.to_platform_input"
+      ]
+    },
+    {
+      "rust": "is_focusing",
+      "rust_owner": "impl MouseDownEvent",
+      "source_line": 174,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "MouseDownEvent.is_focusing"
+      ]
+    },
+    {
+      "rust": "to_platform_input",
+      "rust_owner": "impl InputEvent for MouseUpEvent",
+      "source_line": 201,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "MouseUpEvent.to_platform_input"
+      ]
+    },
+    {
+      "rust": "is_focusing",
+      "rust_owner": "impl MouseUpEvent",
+      "source_line": 209,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "MouseUpEvent.is_focusing"
+      ]
+    },
+    {
+      "rust": "to_platform_input",
+      "rust_owner": "impl InputEvent for MousePressureEvent",
+      "source_line": 256,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "MousePressureEvent.to_platform_input"
+      ]
+    },
+    {
+      "rust": "default",
+      "rust_owner": "impl Default for ClickEvent",
+      "source_line": 300,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "default_click_event"
+      ]
+    },
+    {
+      "rust": "modifiers",
+      "rust_owner": "impl ClickEvent",
+      "source_line": 306,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "ClickEvent.modifiers"
+      ]
+    },
+    {
+      "rust": "position",
+      "rust_owner": "impl ClickEvent",
+      "source_line": 323,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "ClickEvent.position"
+      ]
+    },
+    {
+      "rust": "mouse_position",
+      "rust_owner": "impl ClickEvent",
+      "source_line": 336,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "ClickEvent.mouse_position"
+      ]
+    },
+    {
+      "rust": "is_right_click",
+      "rust_owner": "impl ClickEvent",
+      "source_line": 349,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "ClickEvent.is_right_click"
+      ]
+    },
+    {
+      "rust": "is_middle_click",
+      "rust_owner": "impl ClickEvent",
+      "source_line": 363,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "ClickEvent.is_middle_click"
+      ]
+    },
+    {
+      "rust": "is_secondary",
+      "rust_owner": "impl ClickEvent",
+      "source_line": 377,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "ClickEvent.is_secondary"
+      ]
+    },
+    {
+      "rust": "standard_click",
+      "rust_owner": "impl ClickEvent",
+      "source_line": 391,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "ClickEvent.standard_click"
+      ]
+    },
+    {
+      "rust": "first_focus",
+      "rust_owner": "impl ClickEvent",
+      "source_line": 406,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "ClickEvent.first_focus"
+      ]
+    },
+    {
+      "rust": "click_count",
+      "rust_owner": "impl ClickEvent",
+      "source_line": 419,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "ClickEvent.click_count"
+      ]
+    },
+    {
+      "rust": "is_keyboard",
+      "rust_owner": "impl ClickEvent",
+      "source_line": 432,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "ClickEvent.is_keyboard"
+      ]
+    },
+    {
+      "rust": "all",
+      "rust_owner": "impl MouseButton",
+      "source_line": 469,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "mouse_buttons"
+      ]
+    },
+    {
+      "rust": "to_platform_input",
+      "rust_owner": "impl InputEvent for MouseMoveEvent",
+      "source_line": 507,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "MouseMoveEvent.to_platform_input"
+      ]
+    },
+    {
+      "rust": "dragging",
+      "rust_owner": "impl MouseMoveEvent",
+      "source_line": 514,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "MouseMoveEvent.dragging"
+      ]
+    },
+    {
+      "rust": "to_platform_input",
+      "rust_owner": "impl InputEvent for ScrollEvent",
+      "source_line": 559,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "ScrollEvent.to_platform_input"
+      ]
+    },
+    {
+      "rust": "deref",
+      "rust_owner": "impl Deref for ScrollEvent",
+      "source_line": 568,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "ScrollEvent.deref"
+      ]
+    },
+    {
+      "rust": "default",
+      "rust_owner": "impl Default for ScrollDelta",
+      "source_line": 583,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "default_scroll_delta"
+      ]
+    },
+    {
+      "rust": "to_platform_input",
+      "rust_owner": "impl InputEvent for PinchEvent",
+      "source_line": 610,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "PinchEvent.to_platform_input"
+      ]
+    },
+    {
+      "rust": "deref",
+      "rust_owner": "impl Deref for PinchEvent",
+      "source_line": 620,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "PinchEvent.deref"
+      ]
+    },
+    {
+      "rust": "precise",
+      "rust_owner": "impl ScrollDelta",
+      "source_line": 626,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "ScrollDelta.precise"
+      ]
+    },
+    {
+      "rust": "pixel_delta",
+      "rust_owner": "impl ScrollDelta",
+      "source_line": 634,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "ScrollDelta.pixel_delta"
+      ]
+    },
+    {
+      "rust": "coalesce",
+      "rust_owner": "impl ScrollDelta",
+      "source_line": 642,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "ScrollDelta.coalesce"
+      ]
+    },
+    {
+      "rust": "to_platform_input",
+      "rust_owner": "impl InputEvent for MouseExitEvent",
+      "source_line": 698,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "MouseExitEvent.to_platform_input"
+      ]
+    },
+    {
+      "rust": "deref",
+      "rust_owner": "impl Deref for MouseExitEvent",
+      "source_line": 708,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "MouseExitEvent.deref"
+      ]
+    },
+    {
+      "rust": "paths",
+      "rust_owner": "impl ExternalPaths",
+      "source_line": 718,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "ExternalPaths.paths"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl FileDragPaths",
+      "source_line": 738,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "file_drag_paths"
+      ]
+    },
+    {
+      "rust": "entries",
+      "rust_owner": "impl FileDragPaths",
+      "source_line": 743,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "FileDragPaths.entries"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for ExternalPaths",
+      "source_line": 750,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "ExternalPaths.render"
+      ]
+    },
+    {
+      "rust": "to_platform_input",
+      "rust_owner": "impl InputEvent for FileDropEvent",
+      "source_line": 784,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "FileDropEvent.to_platform_input"
+      ]
+    },
+    {
+      "rust": "mouse_event",
+      "rust_owner": "impl PlatformInput",
+      "source_line": 827,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "PlatformInput.mouse_event"
+      ]
+    },
+    {
+      "rust": "keyboard_event",
+      "rust_owner": "impl PlatformInput",
+      "source_line": 847,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "PlatformInput.keyboard_event"
+      ]
+    },
+    {
+      "rust": "kind_name",
+      "rust_owner": "impl PlatformInput",
+      "source_line": 867,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "PlatformInput.kind_name"
+      ]
+    },
+    {
+      "rust": "touch_event",
+      "rust_owner": "impl PlatformInput",
+      "source_line": 889,
+      "file": "gpuiinteractive/input.v",
+      "symbols": [
+        "PlatformInput.touch_event"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 8,
+      "text": "/// An event from a platform input source."
+    },
+    {
+      "source_line": 10,
+      "text": "/// Convert this event into the platform input enum."
+    },
+    {
+      "source_line": 14,
+      "text": "/// A key event from the platform."
+    },
+    {
+      "source_line": 17,
+      "text": "/// A mouse event from the platform."
+    },
+    {
+      "source_line": 20,
+      "text": "/// A gesture event from the platform."
+    },
+    {
+      "source_line": 23,
+      "text": "/// The key down event equivalent for the platform."
+    },
+    {
+      "source_line": 26,
+      "text": "/// The keystroke that was generated."
+    },
+    {
+      "source_line": 29,
+      "text": "/// Whether the key is currently held down."
+    },
+    {
+      "source_line": 32,
+      "text": "/// Whether to prefer character input over keybindings for this keystroke."
+    },
+    {
+      "source_line": 33,
+      "text": "/// In some cases, like AltGr on Windows, modifiers are significant for character input."
+    },
+    {
+      "source_line": 45,
+      "text": "/// The key up event equivalent for the platform."
+    },
+    {
+      "source_line": 48,
+      "text": "/// The keystroke that was released."
+    },
+    {
+      "source_line": 60,
+      "text": "/// The modifiers changed event equivalent for the platform."
+    },
+    {
+      "source_line": 63,
+      "text": "/// The new state of the modifier keys"
+    },
+    {
+      "source_line": 65,
+      "text": "/// The new state of the capslock key"
+    },
+    {
+      "source_line": 85,
+      "text": "/// The phase of a touch motion event."
+    },
+    {
+      "source_line": 86,
+      "text": "/// Based on the winit enum of the same name."
+    },
+    {
+      "source_line": 89,
+      "text": "/// The touch started."
+    },
+    {
+      "source_line": 91,
+      "text": "/// The touch event is moving."
+    },
+    {
+      "source_line": 94,
+      "text": "/// The touch phase has ended"
+    },
+    {
+      "source_line": 96,
+      "text": "/// The touch was cancelled: the system took it and it will not end"
+    },
+    {
+      "source_line": 97,
+      "text": "/// normally. Consumers must fully unwind any in-progress interaction,"
+    },
+    {
+      "source_line": 98,
+      "text": "/// treating the touch as if it never committed."
+    },
+    {
+      "source_line": 102,
+      "text": "/// Identifies one touch (finger or stylus contact) for its lifetime, from"
+    },
+    {
+      "source_line": 103,
+      "text": "/// [`TouchPhase::Started`] through [`TouchPhase::Ended`] or"
+    },
+    {
+      "source_line": 104,
+      "text": "/// [`TouchPhase::Cancelled`]."
+    },
+    {
+      "source_line": 105,
+      "text": "///"
+    },
+    {
+      "source_line": 106,
+      "text": "/// The value is opaque and assigned by the platform. A platform window must"
+    },
+    {
+      "source_line": 107,
+      "text": "/// not reuse an identifier for a later touch."
+    },
+    {
+      "source_line": 111,
+      "text": "/// A raw touch event from the platform."
+    },
+    {
+      "source_line": 112,
+      "text": "///"
+    },
+    {
+      "source_line": 113,
+      "text": "///"
+    },
+    {
+      "source_line": 114,
+      "text": "/// Dispatch contract (core implementation pending): a touch is hit-tested"
+    },
+    {
+      "source_line": 115,
+      "text": "/// once, at [`TouchPhase::Started`], occlusion-aware; all subsequent events"
+    },
+    {
+      "source_line": 116,
+      "text": "/// for the same [`TouchId`] are delivered to the elements under the starting"
+    },
+    {
+      "source_line": 117,
+      "text": "/// position, even after the touch moves outside them."
+    },
+    {
+      "source_line": 120,
+      "text": "/// Which touch this event belongs to."
+    },
+    {
+      "source_line": 122,
+      "text": "/// The phase of the touch."
+    },
+    {
+      "source_line": 124,
+      "text": "/// The position of the touch in window coordinates."
+    },
+    {
+      "source_line": 126,
+      "text": "/// Where the platform predicts the touch will be roughly one frame from"
+    },
+    {
+      "source_line": 127,
+      "text": "/// now, in the same coordinate space as `position`, when the platform"
+    },
+    {
+      "source_line": 128,
+      "text": "/// offers a prediction for a [`TouchPhase::Moved`] event."
+    },
+    {
+      "source_line": 129,
+      "text": "///"
+    },
+    {
+      "source_line": 130,
+      "text": "/// Best-effort latency compensation only: it may influence how far a"
+    },
+    {
+      "source_line": 131,
+      "text": "/// recognized pan scrolls within a frame, but never hit testing, gesture"
+    },
+    {
+      "source_line": 132,
+      "text": "/// classification, or velocity estimation, and any error it introduces"
+    },
+    {
+      "source_line": 133,
+      "text": "/// must be corrected by later events for the same touch."
+    },
+    {
+      "source_line": 135,
+      "text": "/// Normalized touch force in `0.0..=1.0`, if the hardware reports it."
+    },
+    {
+      "source_line": 146,
+      "text": "/// A mouse down event from the platform"
+    },
+    {
+      "source_line": 149,
+      "text": "/// Which mouse button was pressed."
+    },
+    {
+      "source_line": 152,
+      "text": "/// The position of the mouse on the window."
+    },
+    {
+      "source_line": 155,
+      "text": "/// The modifiers that were held down when the mouse was pressed."
+    },
+    {
+      "source_line": 158,
+      "text": "/// The number of times the button has been clicked."
+    },
+    {
+      "source_line": 161,
+      "text": "/// Whether this is the first, focusing click."
+    },
+    {
+      "source_line": 174,
+      "text": "/// Returns true if this mouse up event should focus the element."
+    },
+    {
+      "source_line": 183,
+      "text": "/// A mouse up event from the platform"
+    },
+    {
+      "source_line": 186,
+      "text": "/// Which mouse button was released."
+    },
+    {
+      "source_line": 189,
+      "text": "/// The position of the mouse on the window."
+    },
+    {
+      "source_line": 192,
+      "text": "/// The modifiers that were held down when the mouse was released."
+    },
+    {
+      "source_line": 195,
+      "text": "/// The number of times the button has been clicked."
+    },
+    {
+      "source_line": 209,
+      "text": "/// Returns true if this mouse up event should focus the element."
+    },
+    {
+      "source_line": 218,
+      "text": "/// A click event, generated when a mouse button is pressed and released."
+    },
+    {
+      "source_line": 221,
+      "text": "/// The mouse event when the button was pressed."
+    },
+    {
+      "source_line": 224,
+      "text": "/// The mouse event when the button was released."
+    },
+    {
+      "source_line": 228,
+      "text": "/// The stage of a pressure click event."
+    },
+    {
+      "source_line": 231,
+      "text": "/// No pressure."
+    },
+    {
+      "source_line": 234,
+      "text": "/// Normal click pressure."
+    },
+    {
+      "source_line": 236,
+      "text": "/// High pressure, enough to trigger a force click."
+    },
+    {
+      "source_line": 240,
+      "text": "/// A mouse pressure event from the platform. Generated when a force-sensitive trackpad is pressed hard."
+    },
+    {
+      "source_line": 241,
+      "text": "/// Currently only implemented for macOS trackpads."
+    },
+    {
+      "source_line": 244,
+      "text": "/// Pressure of the current stage as a float between 0 and 1"
+    },
+    {
+      "source_line": 246,
+      "text": "/// The pressure stage of the event."
+    },
+    {
+      "source_line": 248,
+      "text": "/// The position of the mouse on the window."
+    },
+    {
+      "source_line": 250,
+      "text": "/// The modifiers that were held down when the mouse pressure changed."
+    },
+    {
+      "source_line": 262,
+      "text": "/// A click event that was generated by a keyboard button being pressed and released."
+    },
+    {
+      "source_line": 265,
+      "text": "/// The keyboard button that was pressed to trigger the click."
+    },
+    {
+      "source_line": 268,
+      "text": "/// The bounds of the element that was clicked."
+    },
+    {
+      "source_line": 272,
+      "text": "/// A click event that was generated by a recognized tap gesture on a touch"
+    },
+    {
+      "source_line": 273,
+      "text": "/// screen."
+    },
+    {
+      "source_line": 276,
+      "text": "/// The position of the tap in window coordinates."
+    },
+    {
+      "source_line": 278,
+      "text": "/// The number of consecutive taps at this location (double tap = 2),"
+    },
+    {
+      "source_line": 279,
+      "text": "/// analogous to the mouse `click_count`."
+    },
+    {
+      "source_line": 281,
+      "text": "/// Whether this was a long press rather than a tap. Long presses are"
+    },
+    {
+      "source_line": 282,
+      "text": "/// touch's secondary activation: they are delivered to aux-click"
+    },
+    {
+      "source_line": 283,
+      "text": "/// listeners alongside right clicks, not to primary click listeners."
+    },
+    {
+      "source_line": 287,
+      "text": "/// A click event, generated when a mouse button or keyboard button is pressed and released,"
+    },
+    {
+      "source_line": 288,
+      "text": "/// or when a tap gesture is recognized on a touch screen."
+    },
+    {
+      "source_line": 291,
+      "text": "/// A click event trigger by a mouse button being pressed and released."
+    },
+    {
+      "source_line": 293,
+      "text": "/// A click event trigger by a keyboard button being pressed and released."
+    },
+    {
+      "source_line": 295,
+      "text": "/// A click event triggered by a recognized tap gesture on a touch screen."
+    },
+    {
+      "source_line": 306,
+      "text": "/// Returns the modifiers that were held during the click event"
+    },
+    {
+      "source_line": 307,
+      "text": "///"
+    },
+    {
+      "source_line": 308,
+      "text": "/// `Keyboard`: The keyboard click events never have modifiers."
+    },
+    {
+      "source_line": 309,
+      "text": "/// `Mouse`: Modifiers that were held during the mouse key up event."
+    },
+    {
+      "source_line": 312,
+      "text": "// Click events are only generated from keyboard events _without any modifiers_, so we know the modifiers are always Default"
+    },
+    {
+      "source_line": 314,
+      "text": "// Click events on the web only reflect the modifiers for the keyup event,"
+    },
+    {
+      "source_line": 315,
+      "text": "// tested via observing the behavior of the `ClickEvent.shiftKey` field in Chrome 138"
+    },
+    {
+      "source_line": 316,
+      "text": "// under various combinations of modifiers and keyUp / keyDown events."
+    },
+    {
+      "source_line": 318,
+      "text": "// Touch screens have no modifier keys."
+    },
+    {
+      "source_line": 323,
+      "text": "/// Returns the position of the click event"
+    },
+    {
+      "source_line": 324,
+      "text": "///"
+    },
+    {
+      "source_line": 325,
+      "text": "/// `Keyboard`: The bottom left corner of the clicked hitbox"
+    },
+    {
+      "source_line": 326,
+      "text": "/// `Mouse`: The position of the mouse when the button was released."
+    },
+    {
+      "source_line": 327,
+      "text": "/// `Touch`: The position of the tap."
+    },
+    {
+      "source_line": 336,
+      "text": "/// Returns the mouse position of the click event"
+    },
+    {
+      "source_line": 337,
+      "text": "///"
+    },
+    {
+      "source_line": 338,
+      "text": "/// `Keyboard`: None"
+    },
+    {
+      "source_line": 339,
+      "text": "/// `Mouse`: The position of the mouse when the button was released."
+    },
+    {
+      "source_line": 340,
+      "text": "/// `Touch`: None, touches are not mouse input and there is no cursor."
+    },
+    {
+      "source_line": 349,
+      "text": "/// Returns if this was a right click"
+    },
+    {
+      "source_line": 350,
+      "text": "///"
+    },
+    {
+      "source_line": 351,
+      "text": "/// `Keyboard`: false"
+    },
+    {
+      "source_line": 352,
+      "text": "/// `Mouse`: Whether the right button was pressed and released"
+    },
+    {
+      "source_line": 363,
+      "text": "/// Returns if this was a middle click"
+    },
+    {
+      "source_line": 364,
+      "text": "///"
+    },
+    {
+      "source_line": 365,
+      "text": "/// `Keyboard`: false"
+    },
+    {
+      "source_line": 366,
+      "text": "/// `Mouse`: Whether the middle button was pressed and released"
+    },
+    {
+      "source_line": 377,
+      "text": "/// Returns whether the click is a secondary activation, i.e. a context"
+    },
+    {
+      "source_line": 378,
+      "text": "/// menu trigger: a right click from a mouse (macOS ctrl-clicks arrive"
+    },
+    {
+      "source_line": 379,
+      "text": "/// already converted to right clicks by the platform layer), or a long"
+    },
+    {
+      "source_line": 380,
+      "text": "/// press on a touch screen."
+    },
+    {
+      "source_line": 391,
+      "text": "/// Returns whether the click was a standard click"
+    },
+    {
+      "source_line": 392,
+      "text": "///"
+    },
+    {
+      "source_line": 393,
+      "text": "/// `Keyboard`: Always true"
+    },
+    {
+      "source_line": 394,
+      "text": "/// `Mouse`: Left button pressed and released"
+    },
+    {
+      "source_line": 395,
+      "text": "/// `Touch`: A tap, but not a long press"
+    },
+    {
+      "source_line": 406,
+      "text": "/// Returns whether the click focused the element"
+    },
+    {
+      "source_line": 407,
+      "text": "///"
+    },
+    {
+      "source_line": 408,
+      "text": "/// `Keyboard`: false, keyboard clicks only work if an element is already focused"
+    },
+    {
+      "source_line": 409,
+      "text": "/// `Mouse`: Whether this was the first focusing click"
+    },
+    {
+      "source_line": 410,
+      "text": "/// `Touch`: false, mobile windows are already active when tappable"
+    },
+    {
+      "source_line": 419,
+      "text": "/// Returns the click count of the click event"
+    },
+    {
+      "source_line": 420,
+      "text": "///"
+    },
+    {
+      "source_line": 421,
+      "text": "/// `Keyboard`: Always 1"
+    },
+    {
+      "source_line": 422,
+      "text": "/// `Mouse`: Count of clicks from MouseUpEvent"
+    },
+    {
+      "source_line": 423,
+      "text": "/// `Touch`: Count of consecutive taps"
+    },
+    {
+      "source_line": 432,
+      "text": "/// Returns whether the click event is generated by a keyboard event"
+    },
+    {
+      "source_line": 441,
+      "text": "/// An enum representing the keyboard button that was pressed for a click event."
+    },
+    {
+      "source_line": 444,
+      "text": "/// Enter key was clicked"
+    },
+    {
+      "source_line": 447,
+      "text": "/// Space key was clicked"
+    },
+    {
+      "source_line": 451,
+      "text": "/// An enum representing the mouse button that was pressed."
+    },
+    {
+      "source_line": 454,
+      "text": "/// The left mouse button."
+    },
+    {
+      "source_line": 458,
+      "text": "/// The right mouse button."
+    },
+    {
+      "source_line": 461,
+      "text": "/// The middle mouse button."
+    },
+    {
+      "source_line": 464,
+      "text": "/// A navigation button, such as back or forward."
+    },
+    {
+      "source_line": 469,
+      "text": "/// Get all the mouse buttons in a list."
+    },
+    {
+      "source_line": 481,
+      "text": "/// A navigation direction, such as back or forward."
+    },
+    {
+      "source_line": 484,
+      "text": "/// The back button."
+    },
+    {
+      "source_line": 488,
+      "text": "/// The forward button."
+    },
+    {
+      "source_line": 492,
+      "text": "/// A mouse move event from the platform."
+    },
+    {
+      "source_line": 495,
+      "text": "/// The position of the mouse on the window."
+    },
+    {
+      "source_line": 498,
+      "text": "/// The mouse button that was pressed, if any."
+    },
+    {
+      "source_line": 501,
+      "text": "/// The modifiers that were held down when the mouse was moved."
+    },
+    {
+      "source_line": 514,
+      "text": "/// Returns true if the left mouse button is currently held down."
+    },
+    {
+      "source_line": 520,
+      "text": "/// One step of scrolling from a mouse wheel, trackpad, or touch pan."
+    },
+    {
+      "source_line": 523,
+      "text": "/// The position the scroll targets. For touch pans this is where the pan"
+    },
+    {
+      "source_line": 524,
+      "text": "/// started, so the whole gesture stays with the container it began on."
+    },
+    {
+      "source_line": 527,
+      "text": "/// The change in scroll position for this event."
+    },
+    {
+      "source_line": 530,
+      "text": "/// The modifiers that were held down when the scroll happened."
+    },
+    {
+      "source_line": 533,
+      "text": "/// The phase of the scroll gesture."
+    },
+    {
+      "source_line": 536,
+      "text": "/// The kind of input that produced this scroll."
+    },
+    {
+      "source_line": 540,
+      "text": "/// The former name of [`ScrollEvent`]."
+    },
+    {
+      "source_line": 544,
+      "text": "/// The kind of input that produced a [`ScrollEvent`]."
+    },
+    {
+      "source_line": 547,
+      "text": "/// A scroll the platform reported from a pointing device, such as a mouse"
+    },
+    {
+      "source_line": 548,
+      "text": "/// wheel or a trackpad. [`ScrollDelta::precise`] tells continuous devices"
+    },
+    {
+      "source_line": 549,
+      "text": "/// apart from wheel notches."
+    },
+    {
+      "source_line": 552,
+      "text": "/// A pan of a finger on a touchscreen, recognized by GPUI, including the"
+    },
+    {
+      "source_line": 553,
+      "text": "/// momentum GPUI synthesizes after the finger lifts."
+    },
+    {
+      "source_line": 573,
+      "text": "/// The scroll delta for a [`ScrollEvent`]."
+    },
+    {
+      "source_line": 576,
+      "text": "/// An exact scroll delta in pixels."
+    },
+    {
+      "source_line": 578,
+      "text": "/// An inexact scroll delta in lines."
+    },
+    {
+      "source_line": 588,
+      "text": "/// A pinch gesture event from the platform, generated when the user performs"
+    },
+    {
+      "source_line": 589,
+      "text": "/// a pinch-to-zoom gesture (typically on a trackpad)."
+    },
+    {
+      "source_line": 590,
+      "text": "///"
+    },
+    {
+      "source_line": 593,
+      "text": "/// The position of the pinch center on the window."
+    },
+    {
+      "source_line": 596,
+      "text": "/// The zoom delta for this event."
+    },
+    {
+      "source_line": 597,
+      "text": "/// Positive values indicate zooming in, negative values indicate zooming out."
+    },
+    {
+      "source_line": 598,
+      "text": "/// For example, 0.1 represents a 10% zoom increase."
+    },
+    {
+      "source_line": 601,
+      "text": "/// The modifiers that were held down during the pinch gesture."
+    },
+    {
+      "source_line": 604,
+      "text": "/// The phase of the pinch gesture."
+    },
+    {
+      "source_line": 626,
+      "text": "/// Returns true if this is a precise scroll delta in pixels."
+    },
+    {
+      "source_line": 634,
+      "text": "/// Converts this scroll event into exact pixels."
+    },
+    {
+      "source_line": 642,
+      "text": "/// Combines two scroll deltas into one."
+    },
+    {
+      "source_line": 643,
+      "text": "/// If the signs of the deltas are the same (both positive or both negative),"
+    },
+    {
+      "source_line": 644,
+      "text": "/// the deltas are added together. If the signs are opposite, the second delta"
+    },
+    {
+      "source_line": 645,
+      "text": "/// (other) is used, effectively overriding the first delta."
+    },
+    {
+      "source_line": 685,
+      "text": "/// A mouse exit event from the platform, generated when the mouse leaves the window."
+    },
+    {
+      "source_line": 688,
+      "text": "/// The position of the mouse relative to the window."
+    },
+    {
+      "source_line": 690,
+      "text": "/// The mouse button that was pressed, if any."
+    },
+    {
+      "source_line": 692,
+      "text": "/// The modifiers that were held down when the mouse was moved."
+    },
+    {
+      "source_line": 713,
+      "text": "/// A collection of paths from the platform, such as from a file drop."
+    },
+    {
+      "source_line": 718,
+      "text": "/// Convert this collection of paths into a slice."
+    },
+    {
+      "source_line": 724,
+      "text": "/// Data offered to the platform when an internal drag leaves the window and is"
+    },
+    {
+      "source_line": 725,
+      "text": "/// promoted to a native drag session."
+    },
+    {
+      "source_line": 728,
+      "text": "/// Real on-disk paths, handed to the platform as an outbound file drag."
+    },
+    {
+      "source_line": 732,
+      "text": "/// Paths handed to the platform for a native file drag. Directory metadata is"
+    },
+    {
+      "source_line": 733,
+      "text": "/// provided by the caller to avoid querying it when the platform drag starts."
+    },
+    {
+      "source_line": 738,
+      "text": "/// Creates a native file-drag payload from paths paired with whether each path is a directory."
+    },
+    {
+      "source_line": 743,
+      "text": "/// The dragged paths, each paired with whether it is a directory."
+    },
+    {
+      "source_line": 751,
+      "text": "// the platform will render icons for the dragged files"
+    },
+    {
+      "source_line": 756,
+      "text": "/// A file drop event from the platform, generated when files are dragged and dropped onto the window."
+    },
+    {
+      "source_line": 759,
+      "text": "/// The files have entered the window."
+    },
+    {
+      "source_line": 761,
+      "text": "/// The position of the mouse relative to the window."
+    },
+    {
+      "source_line": 763,
+      "text": "/// The paths of the files that are being dragged."
+    },
+    {
+      "source_line": 766,
+      "text": "/// The files are being dragged over the window"
+    },
+    {
+      "source_line": 768,
+      "text": "/// The position of the mouse relative to the window."
+    },
+    {
+      "source_line": 771,
+      "text": "/// The files have been dropped onto the window."
+    },
+    {
+      "source_line": 773,
+      "text": "/// The position of the mouse relative to the window."
+    },
+    {
+      "source_line": 776,
+      "text": "/// The user has stopped dragging the files over the window."
+    },
+    {
+      "source_line": 778,
+      "text": "/// The platform-owned drag session has ended."
+    },
+    {
+      "source_line": 790,
+      "text": "/// An enum corresponding to all kinds of platform input events."
+    },
+    {
+      "source_line": 793,
+      "text": "/// A key was pressed."
+    },
+    {
+      "source_line": 795,
+      "text": "/// A key was released."
+    },
+    {
+      "source_line": 797,
+      "text": "/// The keyboard modifiers were changed."
+    },
+    {
+      "source_line": 799,
+      "text": "/// The mouse was pressed."
+    },
+    {
+      "source_line": 801,
+      "text": "/// The mouse was released."
+    },
+    {
+      "source_line": 803,
+      "text": "/// Mouse pressure."
+    },
+    {
+      "source_line": 805,
+      "text": "/// The mouse was moved."
+    },
+    {
+      "source_line": 807,
+      "text": "/// The mouse exited the window."
+    },
+    {
+      "source_line": 809,
+      "text": "/// A mouse wheel or trackpad scrolled. Touch pans reach the window as"
+    },
+    {
+      "source_line": 810,
+      "text": "/// [`PlatformInput::Touch`] and are recognized into scrolls by GPUI."
+    },
+    {
+      "source_line": 812,
+      "text": "/// A pinch gesture was performed."
+    },
+    {
+      "source_line": 814,
+      "text": "/// A long-press gesture recognized from touch input."
+    },
+    {
+      "source_line": 816,
+      "text": "/// A direct touch drag claimed by an element."
+    },
+    {
+      "source_line": 818,
+      "text": "/// A back-navigation gesture recognized by the platform."
+    },
+    {
+      "source_line": 820,
+      "text": "/// Files were dragged and dropped onto the window."
+    },
+    {
+      "source_line": 822,
+      "text": "/// A raw touch event on a touch screen."
+    },
+    {
+      "source_line": 867,
+      "text": "/// A short static name for this input's variant, for diagnostics and"
+    },
+    {
+      "source_line": 868,
+      "text": "/// telemetry."
+    },
+    {
+      "source_line": 889,
+      "text": "/// Returns the touch event contained in this input, if any."
+    }
+  ]
+}
