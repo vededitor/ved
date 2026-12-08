@@ -223,6 +223,10 @@ pub fn dedup_db_operations(operations []DbOperation) []DbOperation {
 }
 
 pub fn (mut store TerminalThreadMetadataStore) reload(task meta.SharedTask) {
+	reload_metadata_store(mut store, task)
+}
+
+fn reload_metadata_store(mut store TerminalThreadMetadataStore, task meta.SharedTask) {
 	store.reload_handles.clear()
 	store.reload_handles << task.clone()
 	store.pending_reload_handles << task.clone()

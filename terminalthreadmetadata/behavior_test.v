@@ -2,6 +2,13 @@ module terminalthreadmetadata
 
 import threadmetadatastore as meta
 
+#include "@VMODROOT/terminalthreadmetadata/fixture.h"
+
+fn C.ttm_record_release(u64)
+fn C.ttm_release_count(u64) int
+
+fn record_native_release(_ meta.NativeKind, id u64) { C.ttm_record_release(id) }
+
 fn fixture_id(value u8) TerminalId {
 	return TerminalId(meta.ThreadId{ bytes: [16]u8{init: value} })
 }
@@ -179,4 +186,67 @@ fn test_reload_success_failure_and_global_idempotence() {
 	init(mut registry, meta.native_handle(1, .store, no_native_release))
 	init_global(mut registry, meta.native_handle(2, .store, no_native_release))
 	assert global(&registry).id == 1
+}
+
+struct NativeTaskRuntime {
+mut:
+	fail  bool
+	calls int
+}
+
+fn (mut runtime NativeTaskRuntime) execute(connection &meta.NativeHandle, plan &meta.SqlPlan) ![]meta.SqlRow {
+	assert connection.kind == .database && plan.output == .metadata
+	runtime.calls++
+	if runtime.fail { return error('database unavailable') }
+	return []meta.SqlRow{}
+}
+
+fn test_database_task_releases_connection_on_success_and_error() {
+	owner := meta.native_handle(10, .database, record_native_release)
+	weak := meta.downgrade(&owner)
+	db := TerminalThreadMetadataDb{ connection: owner.clone() }
+	mut runtime := NativeTaskRuntime{}
+	request := db.list(1)
+	assert meta.native_owner_count(&owner) == 3
+	rows := request.run(mut runtime) or { panic(err) }
+	assert rows.len == 0 && runtime.calls == 1
+	assert meta.native_owner_count(&owner) == 2
+	runtime.fail = true
+	failed := db.list(2)
+	if _ := failed.run(mut runtime) {
+		assert false
+	} else {
+		assert err.msg() == 'database unavailable'
+	}
+	assert runtime.calls == 2 && meta.native_owner_count(&owner) == 2
+	drop_owned(db)
+	assert meta.native_owner_count(&owner) == 1
+	drop_owned(owner)
+	assert !meta.weak_alive(&weak) && C.ttm_release_count(10) == 1
+}
+
+fn test_reload_consumes_original_task_and_releases_retained_native_owners() {
+	first := meta.native_handle(13, .operation_task, record_native_release)
+	second := meta.native_handle(14, .operation_task, record_native_release)
+	first_weak := meta.downgrade(&first)
+	second_weak := meta.downgrade(&second)
+	mut store := new_store(TerminalThreadMetadataDb{ connection: meta.native_handle(11, .database, record_native_release) },
+		meta.native_handle(12, .operation_task, record_native_release),
+		meta.shared_task(first.clone()))
+	assert meta.native_owner_count(&first) == 3
+	store.reload(meta.shared_task(second.clone()))
+	assert meta.native_owner_count(&first) == 2
+	assert meta.native_owner_count(&second) == 3
+	adapters := meta.SiblingAdapters{}
+	store.complete_reload(13, &meta.SqlReply{ status: .ready }, &adapters)
+	assert meta.native_owner_count(&first) == 1
+	store.complete_reload(14, &meta.SqlReply{ status: .failed, error: 'offline' }, &adapters)
+	assert meta.native_owner_count(&second) == 2
+	drop_owned(store)
+	assert meta.native_owner_count(&second) == 1
+	assert C.ttm_release_count(11) == 1 && C.ttm_release_count(12) == 1
+	drop_owned(first)
+	drop_owned(second)
+	assert !meta.weak_alive(&first_weak) && !meta.weak_alive(&second_weak)
+	assert C.ttm_release_count(13) == 1 && C.ttm_release_count(14) == 1
 }

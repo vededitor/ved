@@ -30,6 +30,10 @@ mut:
 }
 
 pub fn (task DatabaseTask) run(mut runtime DatabaseRuntime) ![]meta.SqlRow {
+	return run_database_task(task, mut runtime)!
+}
+
+fn run_database_task(task DatabaseTask, mut runtime DatabaseRuntime) ![]meta.SqlRow {
 	return runtime.execute(&task.connection, &task.plan)!
 }
 

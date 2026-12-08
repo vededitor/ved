@@ -32,6 +32,13 @@ replacement, remote-filtering and index-maintenance rules are preserved.
 execute statements and bindings in order, propagate prepare/bind/execute errors,
 and return decoded `SqlRow` values.
 
+`DatabaseTask.run` delegates the consumed task to an ordinary owning helper so
+the pinned ownership compiler releases its native connection on success and
+error. `reload` similarly delegates its consumed shared task: the store retains
+the two intended clones and the original argument is released at helper exit.
+This avoids the compiler's method cleanup qualification mismatch while keeping
+the public API and task completion behavior unchanged.
+
 The store retains the background operation-task lease and an unbounded owned
 operation queue. `next_db_operation` drains and deduplicates the pending batch,
 keeping the latest operation per terminal, and admits one SQL operation at a
@@ -58,3 +65,7 @@ admission, SQL bindings/round trips, malformed rows and reload success/failure.
 Ownership fixtures cover a consumed metadata value and escaping title borrow,
 with a positive borrowed-title/path and cloned-metadata control. Validation
 results are recorded separately by the batch gate.
+
+Native lifetime regressions check connection ownership during successful and
+failed execution, overlapping reload retention, expired weak task handles and
+exactly one release of each database, operation-task and reload-task resource.
