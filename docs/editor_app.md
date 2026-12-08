@@ -100,6 +100,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Convert leading indentation | **Convert Indentation to Spaces** / **Convert Indentation to Tabs** in the Command Palette |
 | Convert the selection or current word to uppercase or lowercase | **Convert to Uppercase** / **Convert to Lowercase** in the Command Palette |
 | Toggle case for the whole selection or for each letter | **Toggle Case** / **Convert to Opposite Case** in the Command Palette |
+| Encode or decode Base64 text | **Convert to Base64** / **Convert from Base64** in the Command Palette |
 | Move the current line or selected lines | Alt+Up / Alt+Down |
 | Duplicate lines above or below | Alt+Shift+Up / Alt+Shift+Down |
 | Duplicate the selected text or current line | **Duplicate Selection** in the Command Palette |
@@ -149,6 +150,12 @@ leave the changed text selected and undo in one step.
 and **Convert to Pascal Case** use the same selection and Undo behavior.
 For example, `HTTPServer2Name` becomes `http_server_2_name` in snake case.
 Multiline selections keep each line's leading and trailing whitespace.
+
+**Convert to Base64** encodes selected text or the word at the caret. Multiline
+text is encoded with LF line breaks. **Convert from Base64** decodes selected
+text or the Base64 token at the caret. It accepts standard Base64 without
+whitespace and requires UTF-8 text without NUL bytes. Both commands select the
+result and undo in one step.
 
 **Insert UUID v4** generates a random identifier. **Insert UUID v7** includes
 the creation time in milliseconds. Both use operating system randomness and
@@ -785,6 +792,12 @@ checks. Document and integration tests covered the v7 timestamp, CRLF,
 backward selections, and read-only tabs. The macOS AppKit suite, ownership
 checks, and ASan/UBSan passed with unmodified upstream **V 0.5.3 6a32341**
 at source revision `6a3234115944f0446e9af6c1001c734bdec0bb54`.
+
+Both Base64 commands passed live Linux arm64 X11 palette and Undo checks.
+Document and integration tests covered padded tokens, Unicode, CRLF, and
+rejection of malformed input and binary output. The macOS AppKit suite,
+ownership checks, and ASan/UBSan passed with unmodified upstream
+**V 0.5.3 bf9255b** at source revision `bf9255bd217f9ba7f6ca27bb5cf452b6e7aae91f`.
 
 Save All passed application tests on macOS and Linux arm64, including canceled
 Save As, disk conflicts, and live AppKit and X11 shortcuts. Ownership checks

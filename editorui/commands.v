@@ -76,6 +76,8 @@ enum EditorCommand {
 	convert_to_kebab_case
 	convert_to_camel_case
 	convert_to_pascal_case
+	convert_to_base64
+	convert_from_base64
 	delete_lines
 	delete_to_beginning_of_line
 	delete_to_end_of_line
@@ -402,6 +404,21 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		.convert_to_kebab_case { editor.convert_text_case(.kebab)! }
 		.convert_to_camel_case { editor.convert_text_case(.lower_camel)! }
 		.convert_to_pascal_case { editor.convert_text_case(.upper_camel)! }
+		.convert_to_base64, .convert_from_base64 {
+			decode := command == .convert_from_base64
+			range := if editor.tabs[active].document.has_selection() {
+				editor.tabs[active].document.selection_range()
+			} else if decode {
+				editor.tabs[active].document.base64_range_at_caret()
+			} else {
+				editor.word_at_caret()!
+			}
+			if range.start == range.end {
+				editor.report(if decode { 'No Base64 text at the caret.' } else { 'No word at the caret.' })
+				return
+			}
+			editor.tabs[active].document.convert_base64(range, decode) or { editor.report(err.msg()) }
+		}
 		.select_all { editor.tabs[active].document.select_all() }
 		.copy_path, .copy_relative_path {
 			editor.copy_path(command == .copy_relative_path) or { editor.report(err.msg()) }

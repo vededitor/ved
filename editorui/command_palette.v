@@ -83,6 +83,8 @@ const command_specs = [
 	CommandSpec{ .convert_to_kebab_case, 'Convert to Kebab Case', '' },
 	CommandSpec{ .convert_to_camel_case, 'Convert to Camel Case', '' },
 	CommandSpec{ .convert_to_pascal_case, 'Convert to Pascal Case', '' },
+	CommandSpec{ .convert_to_base64, 'Convert to Base64', '' },
+	CommandSpec{ .convert_from_base64, 'Convert from Base64', '' },
 	CommandSpec{ .delete_lines, 'Delete Line', 'Ctrl+Shift+K' },
 	CommandSpec{ .delete_to_beginning_of_line, 'Delete to Beginning of Line', '' },
 	CommandSpec{ .delete_to_end_of_line, 'Delete to End of Line', '' },

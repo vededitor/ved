@@ -168,6 +168,31 @@ fn check_insert_uuid_commands() ! {
 	println('editor integration: both UUID commands preserve line endings and restore a backward selection on undo')
 }
 
+fn check_base64_commands() ! {
+	original := '  café!\n8J+RqeKAjfCfkrs=\n/w==\n'
+	mut editor := editorui.new_editor(editorapp.new_document(original.clone())!, platform.headless(480, 320)!, 480, 320)!
+	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 5 })
+	caret := editor.document().cursor
+	open_command_palette(mut editor, 'Convert to Base64')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().selected_text() == 'Y2Fmw6k='
+	send(mut editor, `z`, platform.mod_control, '')
+	assert editor.document().text() == original && editor.document().cursor == caret
+
+	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 17 })
+	open_command_palette(mut editor, 'Convert from Base64')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().selected_text() == '👩‍💻'
+	send(mut editor, `z`, platform.mod_control, '')
+	assert editor.document().text() == original
+	editor.go_to_location(editorapp.FileLocation{ line: 3, column: 1 })
+	open_command_palette(mut editor, 'Convert from Base64')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.status == 'The editor requires valid UTF-8 text.'
+	assert editor.document().text() == original && !editor.document().has_selection()
+	println('editor integration: Base64 commands encode words, decode padded tokens, and reject invalid UTF-8')
+}
+
 fn check_command_palette(root &string) ! {
 	path := os.join_path(*root, 'palette.txt')
 	os.write_file(path, 'first\nsecond\n')!

@@ -27,6 +27,7 @@ pub fn LineEnding.detect(text &string) LineEnding {
 
 pub fn normalize_text(text &string) string {
 	mut bytes := []u8{cap: text.len}
+	defer { drop_owned(bytes) }
 	mut i := 0
 	for i < text.len {
 		if (*text)[i] == `\r` {
@@ -37,7 +38,7 @@ pub fn normalize_text(text &string) string {
 		}
 		i++
 	}
-	return bytes.bytestr()
+	return (&bytes).bytestr()
 }
 
 pub fn LineEnding.normalize(text string) string { return normalize_text(&text) }

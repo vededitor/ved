@@ -514,6 +514,35 @@ fn test_opposite_and_toggle_case_use_unicode_mappings_and_preserve_selection() {
 	assert document.undo() && document.selected_text() == original
 }
 
+fn test_base64_conversion_normalizes_decoded_line_breaks_and_keeps_selection_direction() {
+	encoded := 'Y2Fmw6kNCuWApA0K'
+	mut document := new_document('prefix ${encoded}suffix\r\n') or { panic(err) }
+	start := 'prefix '.len
+	anchor := start + encoded.len
+	document.select_range(anchor, start)
+	document.convert_base64(document.selection_range(), true) or { panic(err) }
+	assert document.text() == 'prefix café\n値\nsuffix\n'
+	assert document.line_ending_label() == 'CRLF'
+	assert document.selected_text() == 'café\n値\n' && document.cursor == start
+	document.convert_base64(document.selection_range(), false) or { panic(err) }
+	assert document.selected_text() == 'Y2Fmw6kK5YCkCg==' && document.cursor == start
+	assert document.undo() && document.selected_text() == 'café\n値\n'
+	assert document.undo() && document.selected_text() == encoded
+	assert document.anchor == anchor && document.cursor == start
+}
+
+fn test_base64_decode_rejects_invalid_input_without_editing() {
+	for invalid in ['!!!!', 'aGVs bG8=', 'YR==', '/w==', 'AA=='] {
+		mut document := new_document(invalid.clone()) or { panic(err) }
+		document.select_range(invalid.len, 0)
+		revision := document.revision()
+		mut rejected := false
+		document.convert_base64(document.selection_range(), true) or { rejected = true }
+		assert rejected && document.revision() == revision && !document.undo()
+		assert document.selected_text() == invalid && document.cursor == 0
+	}
+}
+
 fn test_identifier_case_preserves_line_margins_combining_marks_and_backward_selection() {
 	original := ' \tHTTPServer2Name  \n\tcafe\u0301Value\t\n \t\n  ΣΧ-ΟΣ \n'
 	mut document := new_document(original.replace('\n', '\r\n')) or { panic(err) }

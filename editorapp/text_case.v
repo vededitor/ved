@@ -15,7 +15,11 @@ pub fn (mut d Document) convert_text_case(range SelectionRange, style textcase.S
 	original := d.text_range(range.start, range.end)
 	defer { drop_owned(original) }
 	converted := textcase.convert(&original, style)
-	if original == converted {
+	d.replace_transformed_text(range, &original, converted)
+}
+
+fn (mut d Document) replace_transformed_text(range SelectionRange, original &string, converted string) {
+	if *original == converted {
 		drop_owned(converted)
 		return
 	}

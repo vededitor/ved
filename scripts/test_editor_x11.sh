@@ -787,6 +787,22 @@ for version in 4 7; do
     xdotool key --clearmodifiers ctrl+z ctrl+c
     wait_for_clipboard 'replace me'
 done
+base64_file="$test_directory/base64.txt"
+printf 'café\n8J+RqeKAjfCfkrs=\n' > "$base64_file"
+xdotool key --clearmodifiers ctrl+o
+xdotool type --clearmodifiers --delay 15 "$base64_file"
+xdotool key --clearmodifiers Return
+wait_for_tab base64.txt
+xdotool key --clearmodifiers ctrl+Home ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Convert to Base64'
+xdotool key --clearmodifiers Return ctrl+c
+wait_for_clipboard 'Y2Fmw6k='
+xdotool key --clearmodifiers ctrl+z ctrl+End Up End ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Convert from Base64'
+xdotool key --clearmodifiers Return ctrl+c
+wait_for_clipboard '👩‍💻'
+xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
+wait_for_clipboard $'café\n8J+RqeKAjfCfkrs='
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi
