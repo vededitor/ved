@@ -16,6 +16,7 @@ fn release_test(id u64){C.rpc_release(id)}
 fn no_release(_ u64){}
 fn fixture_request(_ &Handle,envelope Envelope,_ &string) !Envelope{
  if C.rpc_failed()==2{return error('offline')}
+ if envelope.message_type=='LspQuery' && envelope.payload=='hover-query'{assert envelope.lsp_request_type=='GetHover'}
  return Envelope{message_type:if envelope.message_type=='LspQuery'{'Ack'}else{'Response'},payload:envelope.payload.clone()}
 }
 fn fixture_send(_ &Handle,envelope Envelope,_ &string) !{C.rpc_send(int(envelope.message_type=='Error'),int(envelope.message_type=='EndStream'),envelope.responding_to or{u32(0)})}
@@ -32,7 +33,7 @@ fn test_request_routing_flags_and_wrong_type(){
 }
 fn test_lsp_ids_response_metadata_timeout_and_failure(){
  C.rpc_reset();client:=make_client()
- mut first:=client.request_lsp(1,none,10,Envelope{message_type:'GetHover'},'GetHoverResponse')
+ mut first:=client.request_lsp(1,none,10,Envelope{message_type:'GetHover',payload:'hover-query'},'GetHoverResponse')
  mut second:=client.request_lsp(1,none,10,Envelope{message_type:'GetHover'},'GetHoverResponse')
  assert second.request_id==first.request_id+1 && client.pending_count()==2
  assert first.poll(0).kind==.pending

@@ -2,7 +2,7 @@ module gitunstageddiff
 
 import sync.arc
 
-struct Backend {]
+struct Backend {
 	mut:
 	created int
 	repo ?u64

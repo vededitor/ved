@@ -2,7 +2,7 @@ module gitconflictview
 
 import sync.arc
 
-struct Store {]
+struct Store {
 	mut:
 	set arc.Arc[ConflictSet]
 	open_count int

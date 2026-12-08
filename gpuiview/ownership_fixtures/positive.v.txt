@@ -1,0 +1,4 @@
+module main
+import gpuiview
+fn release(_ u64){}
+fn main(){value:=gpuiview.handle(1,release);copy:=value.clone();assert value.id()==copy.id();mut view:=gpuiview.new_view_element(gpuiview.EmptyView{});mut window:=gpuiview.Window{};mut cx:=gpuiview.App{};mut layout:=view.request_layout(mut window,mut cx);mut painted:=view.prepaint(none,gpuiview.Bounds{},mut layout.elements,mut window,mut cx);view.paint(none,mut painted,mut window,mut cx)}

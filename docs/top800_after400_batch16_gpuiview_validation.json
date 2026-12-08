@@ -1,0 +1,138 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 62aae15",
+    "launcher_version": "V 0.5.3 62aae15",
+    "revision": "62aae152803a97022b02aac7528ad01ff333ccbe",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "62aae15",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365",
+    "ownership_executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch16.py": "85fd6069fcc32ae28a23857824af7a5b1a602ca613d3d4bcc1f17589d9e6a976",
+    "scripts/audit_top800_after400_batch16.py": "c8dec8db9c8206d66c6ce53d92107d152707c540d80150dc9d793208480865ef",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/gpuiview_translation.json": "d0b7610b339afae3bfc91793df9c7e94dcaf3979d4e1bf05d90f1f0c5ae3c62b"
+  },
+  "source_audit": {
+    "rank": 564,
+    "module": "gpuiview",
+    "source_path": "crates/gpui/src/view.rs",
+    "source_blob": "733373aac182f14cbd4d3c119a59d2386f173e4d",
+    "production_functions": 43,
+    "production_comment_tokens": 85,
+    "passed": true
+  },
+  "module": {
+    "rank": 564,
+    "module": "gpuiview",
+    "source_path": "crates/gpui/src/view.rs",
+    "source_blob": "733373aac182f14cbd4d3c119a59d2386f173e4d",
+    "production_functions": 43,
+    "production_comment_tokens": 85,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "gpuiview/behavior_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "gpuiview/ownership_fixtures/downcast_move.v.txt",
+        "line": 11,
+        "diagnostic": "build/top800_after400_batch16/gpuiview/gpuiview_downcast_move.v:11:10: error: use of moved value: `view`; move occurs because `view` has type `gpuiview.AnyView`, which does not implement `Copy`; value moved into function `gpuiview.downcast_view`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "gpuiview/ownership_fixtures/move.v.txt",
+        "line": 5,
+        "diagnostic": "build/top800_after400_batch16/gpuiview/gpuiview_move.v:5:68: error: use of moved value: `value`; move occurs because `value` has type `gpuiview.Handle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "gpuiview/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "gpuiview/behavior_test.v": "650eca13dc81d6312d35c22285085daaaa41d2d4fce97708827b77eb9b92fb8c",
+    "gpuiview/boxing.v": "6c25d2ceeff871e61064a8dc1541d44f8578aa005e979700f6f02b11c1dc9463",
+    "gpuiview/fixture.h": "580281bc91aeabdc941aa5187f9bd9b7d66e82cb040a6edf6dd1cdedb1ec6716",
+    "gpuiview/ownership_fixtures/downcast_move.v.txt": "cabcbd44237ff98ac00b3b5db1747d37d54eccab6c9c5132a0beabefa45069e6",
+    "gpuiview/ownership_fixtures/move.v.txt": "12404d1ad52187093db8770d3c9962a2ce8d51b5cde412448f5f74c5b2c6d34c",
+    "gpuiview/ownership_fixtures/positive.v.txt": "e32982e22e30b57b41e224f4e72248cb2169b873c981223af6e3609d9755cd00",
+    "gpuiview/phases.v": "83d99d87a9e994b02c38bea213cd47e2195057798551a24bc7eb8ee88eba26e4",
+    "gpuiview/source_comments.v": "b512140a31397fbd486b07f215c01078261f33f42f2ca7a55fb28f752d3218c1",
+    "gpuiview/types.v": "1218562aa2f68a168fa8afb2645a9872d9f299ec82b8885734f4e386926c57c2",
+    "gpuiview/views.v": "17333d30dd9a9bd33a37debbb09df4fb8771513f902f1b1b6c3e7c36019b3199"
+  }
+}

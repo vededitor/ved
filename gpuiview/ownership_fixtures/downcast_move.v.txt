@@ -1,0 +1,12 @@
+module main
+import gpuiview
+struct Tagged {}
+fn release(_ u64){}
+fn render(_ &gpuiview.EntityData,mut _ gpuiview.Window,mut _ gpuiview.App) gpuiview.AnyElement{return gpuiview.empty_element()}
+fn main(){
+ entity:=gpuiview.new_entity[Tagged](1,gpuiview.handle(1,release),render)
+ view:=gpuiview.any_view_from(entity)
+ result:=gpuiview.downcast_view[Tagged](view)
+ assert result.typed.len==1
+ println(view.entity_id()) // expected: use of moved value
+}

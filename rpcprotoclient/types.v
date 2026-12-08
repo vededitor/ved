@@ -6,7 +6,7 @@ import sync.arc
 pub struct Metadata {pub: sender_id ?u64 original_sender_id ?u64 message_id u32 received_at i64}
 pub struct Envelope implements IClone {pub mut:
  message_type string payload string id u32 responding_to ?u32 remote_entity_id u64 metadata Metadata
- project_id u64 server_id ?u64 lsp_request_id u64 peer_id ?u64 responses []ServerResponse
+ project_id u64 server_id ?u64 lsp_request_id u64 lsp_request_type string peer_id ?u64 responses []ServerResponse
 }
 pub struct ServerResponse implements IClone {pub: server_id u64 response ?ResponsePayload}
 pub struct ResponsePayload implements IClone {pub: kind LspResponseKind message_type string payload string}

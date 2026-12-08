@@ -2,7 +2,7 @@ module gitcommitmodal
 
 import sync.arc
 
-struct RecordingBackend {]
+struct RecordingBackend {
 	mut:
 	modal_open bool
 	amend_pending bool

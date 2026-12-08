@@ -64,7 +64,7 @@ pub:
 
 // Missing GitPanel/Workspace methods are typed host calls. UI code below owns
 // every decision; the host supplies repository I/O and native focus/dock work.
-pub interface Backend {]
+pub interface Backend {
 	mut:
 	set_modal_open(open bool)
 	set_amend_pending(enabled bool)

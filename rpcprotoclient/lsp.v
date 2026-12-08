@@ -35,7 +35,7 @@ pub fn (mut future LspFuture) drop(){if owner:=remove_request(&future.registry,f
 pub fn (client &AnyProtoClient) request_lsp(project_id u64,server_id ?u64,timeout_ms i64,request Envelope,expected_response string) LspFuture{return request_lsp_impl(client,project_id,server_id,timeout_ms,request,expected_response)}
 fn request_lsp_impl(client &AnyProtoClient,project_id u64,server_id ?u64,timeout_ms i64,request Envelope,expected_response string) LspFuture {
  state:=client.owner.get();registry:=state.registry.clone();id,pending:=register_request(&registry)
- query:=Envelope{message_type:'LspQuery',payload:request.payload.clone(),project_id:project_id,server_id:server_id,lsp_request_id:id}
+ query:=Envelope{message_type:'LspQuery',payload:request.payload.clone(),lsp_request_type:request.message_type.clone(),project_id:project_id,server_id:server_id,lsp_request_id:id}
  expected_ack:='Ack'
  if _:=client.request(query,&expected_ack){}else{if removed:=remove_request(&registry,id){drop_owned(removed)};complete_pending(&pending,none,'sending LSP proto request: '+err.msg(),false)}
  return LspFuture{registry:registry,pending:pending,request_id:id,expected:expected_response,deadline_ms:state.client.get().now_ms()+timeout_ms}

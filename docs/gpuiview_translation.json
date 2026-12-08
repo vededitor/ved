@@ -1,0 +1,744 @@
+{
+  "module": "gpuiview",
+  "rank": 564,
+  "source_path": "crates/gpui/src/view.rs",
+  "source_blob": "733373aac182f14cbd4d3c119a59d2386f173e4d",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      667
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "from",
+      "rust_owner": "impl<V: Render> From<Entity<V>> for AnyView",
+      "source_line": 31,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "any_view_from"
+      ]
+    },
+    {
+      "rust": "cached",
+      "rust_owner": "impl AnyView",
+      "source_line": 41,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "AnyView.cached"
+      ]
+    },
+    {
+      "rust": "downgrade",
+      "rust_owner": "impl AnyView",
+      "source_line": 50,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "AnyView.downgrade"
+      ]
+    },
+    {
+      "rust": "downcast",
+      "rust_owner": "impl AnyView",
+      "source_line": 59,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "downcast_view"
+      ]
+    },
+    {
+      "rust": "entity_type",
+      "rust_owner": "impl AnyView",
+      "source_line": 72,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "AnyView.entity_type"
+      ]
+    },
+    {
+      "rust": "entity_id",
+      "rust_owner": "impl AnyView",
+      "source_line": 77,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "AnyView.entity_id"
+      ]
+    },
+    {
+      "rust": "eq",
+      "rust_owner": "impl PartialEq for AnyView",
+      "source_line": 84,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "AnyView.equals"
+      ]
+    },
+    {
+      "rust": "entity_id",
+      "rust_owner": "impl View for AnyView",
+      "source_line": 95,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "AnyView.view_id"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl View for AnyView",
+      "source_line": 100,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "AnyView.render"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl View for AnyView",
+      "source_line": 107,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "render_any_owned"
+      ]
+    },
+    {
+      "rust": "into_element",
+      "rust_owner": "impl<V: 'static + Render> IntoElement for Entity<V>",
+      "source_line": 115,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "Entity.into_element"
+      ]
+    },
+    {
+      "rust": "into_any_element",
+      "rust_owner": "impl<V: 'static + Render> IntoElement for Entity<V>",
+      "source_line": 120,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "Entity.into_any_element"
+      ]
+    },
+    {
+      "rust": "into_element",
+      "rust_owner": "impl IntoElement for AnyView",
+      "source_line": 128,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "AnyView.into_element"
+      ]
+    },
+    {
+      "rust": "upgrade",
+      "rust_owner": "impl AnyWeakView",
+      "source_line": 142,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "AnyWeakView.upgrade"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl<V: 'static + Render> From<WeakEntity<V>> for AnyWeakView",
+      "source_line": 154,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "any_weak_view_from"
+      ]
+    },
+    {
+      "rust": "eq",
+      "rust_owner": "impl PartialEq for AnyWeakView",
+      "source_line": 164,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "AnyWeakView.equals"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Debug for AnyWeakView",
+      "source_line": 170,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "AnyWeakView.debug"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "free",
+      "source_line": 180,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "render_typed_any"
+      ]
+    },
+    {
+      "rust": "entity_id",
+      "rust_owner": "pub trait View: 'static + Sized",
+      "source_line": 209,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "AnyView.view_id"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "pub trait View: 'static + Sized",
+      "source_line": 219,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "render_view"
+      ]
+    },
+    {
+      "rust": "entity_id",
+      "rust_owner": "impl<T: RenderOnce> View for T",
+      "source_line": 225,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "RenderOnceView.view_id"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl<T: RenderOnce> View for T",
+      "source_line": 230,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "RenderOnceView.render"
+      ]
+    },
+    {
+      "rust": "entity_id",
+      "rust_owner": "impl<T: Render> View for Entity<T>",
+      "source_line": 237,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "Entity.view_id"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl<T: Render> View for Entity<T>",
+      "source_line": 242,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "Entity.render"
+      ]
+    },
+    {
+      "rust": "cached",
+      "rust_owner": "impl<T: Render> Entity<T>",
+      "source_line": 258,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "Entity.cached"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl<V: View> ViewElement<V>",
+      "source_line": 279,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "new_view_element"
+      ]
+    },
+    {
+      "rust": "with_type_name",
+      "rust_owner": "impl<V: View> ViewElement<V>",
+      "source_line": 287,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "view_element_with_type_name"
+      ]
+    },
+    {
+      "rust": "cached",
+      "rust_owner": "impl<V: View> ViewElement<V>",
+      "source_line": 300,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "ViewElement.cached"
+      ]
+    },
+    {
+      "rust": "render_view",
+      "rust_owner": "free",
+      "source_line": 333,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "render_view"
+      ]
+    },
+    {
+      "rust": "render_view",
+      "rust_owner": "free",
+      "source_line": 340,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "render_view"
+      ]
+    },
+    {
+      "rust": "render_view_impl",
+      "rust_owner": "free",
+      "source_line": 342,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "render_view_impl"
+      ]
+    },
+    {
+      "rust": "id",
+      "rust_owner": "impl<V: View> Element for ViewElement<V>",
+      "source_line": 353,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "ViewElement.id"
+      ]
+    },
+    {
+      "rust": "source_location",
+      "rust_owner": "impl<V: View> Element for ViewElement<V>",
+      "source_line": 357,
+      "file": "gpuiview/views.v",
+      "symbols": [
+        "ViewElement.source_location"
+      ]
+    },
+    {
+      "rust": "request_layout",
+      "rust_owner": "impl<V: View> Element for ViewElement<V>",
+      "source_line": 365,
+      "file": "gpuiview/phases.v",
+      "symbols": [
+        "ViewElement.request_layout"
+      ]
+    },
+    {
+      "rust": "prepaint",
+      "rust_owner": "impl<V: View> Element for ViewElement<V>",
+      "source_line": 399,
+      "file": "gpuiview/phases.v",
+      "symbols": [
+        "ViewElement.prepaint"
+      ]
+    },
+    {
+      "rust": "paint",
+      "rust_owner": "impl<V: View> Element for ViewElement<V>",
+      "source_line": 434,
+      "file": "gpuiview/phases.v",
+      "symbols": [
+        "ViewElement.paint"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for EmptyView",
+      "source_line": 473,
+      "file": "gpuiview/phases.v",
+      "symbols": [
+        "EmptyView.render"
+      ]
+    },
+    {
+      "rust": "request_layout_view",
+      "rust_owner": "free",
+      "source_line": 479,
+      "file": "gpuiview/phases.v",
+      "symbols": [
+        "request_layout_view"
+      ]
+    },
+    {
+      "rust": "request_layout_component",
+      "rust_owner": "free",
+      "source_line": 505,
+      "file": "gpuiview/phases.v",
+      "symbols": [
+        "request_layout_component"
+      ]
+    },
+    {
+      "rust": "prepaint_view",
+      "rust_owner": "free",
+      "source_line": 519,
+      "file": "gpuiview/phases.v",
+      "symbols": [
+        "prepaint_view"
+      ]
+    },
+    {
+      "rust": "prepaint_component",
+      "rust_owner": "free",
+      "source_line": 594,
+      "file": "gpuiview/phases.v",
+      "symbols": [
+        "prepaint_component"
+      ]
+    },
+    {
+      "rust": "paint_view",
+      "rust_owner": "free",
+      "source_line": 607,
+      "file": "gpuiview/phases.v",
+      "symbols": [
+        "paint_view"
+      ]
+    },
+    {
+      "rust": "paint_component",
+      "rust_owner": "free",
+      "source_line": 658,
+      "file": "gpuiview/phases.v",
+      "symbols": [
+        "paint_component"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 18,
+      "text": "/// A dynamically-typed view handle that can be downcast to a specific `Entity<V>`."
+    },
+    {
+      "source_line": 19,
+      "text": "///"
+    },
+    {
+      "source_line": 20,
+      "text": "/// This is the type-erased counterpart to [`ViewElement`]: it holds an entity plus"
+    },
+    {
+      "source_line": 21,
+      "text": "/// a function pointer to its render, and is itself a [`View`], so embedding it as an"
+    },
+    {
+      "source_line": 22,
+      "text": "/// element goes through the same [`ViewElement`] machinery as any other view."
+    },
+    {
+      "source_line": 41,
+      "text": "/// Embed this view as a cached [`ViewElement`] laid out at `style`."
+    },
+    {
+      "source_line": 42,
+      "text": "///"
+    },
+    {
+      "source_line": 43,
+      "text": "/// The rendered subtree is recycled from the previous frame unless"
+    },
+    {
+      "source_line": 44,
+      "text": "/// [Context::notify] was called on the backing entity since it was rendered"
+    },
+    {
+      "source_line": 45,
+      "text": "/// (or [Window::refresh] is called, which ignores caching)."
+    },
+    {
+      "source_line": 50,
+      "text": "/// Convert this to a weak handle."
+    },
+    {
+      "source_line": 59,
+      "text": "/// Convert this to a [Entity] of a specific type."
+    },
+    {
+      "source_line": 60,
+      "text": "/// If this handle does not contain a view of the specified type, returns itself in an `Err` variant."
+    },
+    {
+      "source_line": 72,
+      "text": "/// Gets the [TypeId] of the underlying view."
+    },
+    {
+      "source_line": 77,
+      "text": "/// The [`EntityId`] of this view."
+    },
+    {
+      "source_line": 91,
+      "text": "/// `AnyView` is the type-erased [`View`]: its `render` is a function pointer rather"
+    },
+    {
+      "source_line": 92,
+      "text": "/// than a concrete type, but it participates in the reactive graph exactly like any"
+    },
+    {
+      "source_line": 93,
+      "text": "/// other view via [`ViewElement`]."
+    },
+    {
+      "source_line": 104,
+      "text": "// The stored function pointer was captured from the original binary, so it must be looked up"
+    },
+    {
+      "source_line": 105,
+      "text": "// in the jump table to reach the patched render."
+    },
+    {
+      "source_line": 134,
+      "text": "/// A weak, dynamically-typed view handle."
+    },
+    {
+      "source_line": 142,
+      "text": "/// Upgrade to a strong `AnyView` handle, if the view is still alive."
+    },
+    {
+      "source_line": 186,
+      "text": "// Record the view's Render type name so the accessibility debug dump can"
+    },
+    {
+      "source_line": 187,
+      "text": "// attribute nodes to the view that produced them."
+    },
+    {
+      "source_line": 197,
+      "text": "/// A renderable that participates in GPUI's reactive graph \u2014 the unifying model"
+    },
+    {
+      "source_line": 198,
+      "text": "/// behind [`Render`] and [`RenderOnce`]."
+    },
+    {
+      "source_line": 199,
+      "text": "///"
+    },
+    {
+      "source_line": 200,
+      "text": "/// When `entity_id()` returns `Some`, that id becomes the view's identity: it gets"
+    },
+    {
+      "source_line": 201,
+      "text": "/// a unique element-id space (so internal `use_state` / `.id(..)` never collide"
+    },
+    {
+      "source_line": 202,
+      "text": "/// across siblings) and `cx.notify()` on that entity re-renders only this view's"
+    },
+    {
+      "source_line": 203,
+      "text": "/// subtree. `None` behaves like a stateless component."
+    },
+    {
+      "source_line": 204,
+      "text": "///"
+    },
+    {
+      "source_line": 205,
+      "text": "/// You rarely implement `View` directly. `Entity<T: Render>` and any `T: RenderOnce`"
+    },
+    {
+      "source_line": 206,
+      "text": "/// get a blanket impl below; implement it by hand only when a component needs both"
+    },
+    {
+      "source_line": 207,
+      "text": "/// parent-supplied props *and* a backing entity for identity."
+    },
+    {
+      "source_line": 209,
+      "text": "/// This view's identity, if it has one. A view typically holds the backing"
+    },
+    {
+      "source_line": 210,
+      "text": "/// entity as a field and returns its [`EntityId`] here."
+    },
+    {
+      "source_line": 211,
+      "text": "///"
+    },
+    {
+      "source_line": 212,
+      "text": "/// The id becomes this view's [`ElementId`], so two views keyed on the same"
+    },
+    {
+      "source_line": 213,
+      "text": "/// entity must not be rendered at the same position in the element tree"
+    },
+    {
+      "source_line": 214,
+      "text": "/// (e.g. as siblings under the same parent): their internal element state"
+    },
+    {
+      "source_line": 215,
+      "text": "/// (`use_state`, scroll offsets, etc.) would silently collide. Nesting is"
+    },
+    {
+      "source_line": 216,
+      "text": "/// fine \u2014 the id is scoped by the parent path."
+    },
+    {
+      "source_line": 219,
+      "text": "/// Render this view into an element tree, consuming `self`."
+    },
+    {
+      "source_line": 223,
+      "text": "/// A stateless component (`RenderOnce`) is a `View` with no identity."
+    },
+    {
+      "source_line": 235,
+      "text": "/// An entity that renders itself (`Render`) is a `View` keyed on its own id."
+    },
+    {
+      "source_line": 250,
+      "text": "/// Embed this entity as a cached [`ViewElement`] laid out at `style`."
+    },
+    {
+      "source_line": 251,
+      "text": "///"
+    },
+    {
+      "source_line": 252,
+      "text": "/// The rendered subtree is reused until the entity is notified (or the"
+    },
+    {
+      "source_line": 253,
+      "text": "/// cached bounds / text style change). Caching requires a definite size:"
+    },
+    {
+      "source_line": 254,
+      "text": "/// a cached view is laid out from `style` and is *not* measured from its"
+    },
+    {
+      "source_line": 255,
+      "text": "/// contents. Use [`ViewElement::new`] (or `.child(entity)`) for the"
+    },
+    {
+      "source_line": 256,
+      "text": "/// uncached case."
+    },
+    {
+      "source_line": 263,
+      "text": "/// The element type for [`View`] implementations. Wraps a `View` and hooks it"
+    },
+    {
+      "source_line": 264,
+      "text": "/// into layout, prepaint, and paint. Constructed via [`ViewElement::new`]."
+    },
+    {
+      "source_line": 277,
+      "text": "/// Wrap a [`View`] as an element."
+    },
+    {
+      "source_line": 283,
+      "text": "/// Wraps a view whose draw time profiling attributes to `view_type_name`,"
+    },
+    {
+      "source_line": 284,
+      "text": "/// such as an entity's type rather than [`Entity`]'s."
+    },
+    {
+      "source_line": 300,
+      "text": "/// Enable caching of this view's rendered subtree, laid out at `style`."
+    },
+    {
+      "source_line": 301,
+      "text": "/// The composer supplies the layout style because caching skips rendering"
+    },
+    {
+      "source_line": 302,
+      "text": "/// the contents to measure them."
+    },
+    {
+      "source_line": 303,
+      "text": "///"
+    },
+    {
+      "source_line": 304,
+      "text": "/// Crate-private on purpose: caching is only sound for entity-backed views,"
+    },
+    {
+      "source_line": 305,
+      "text": "/// where [`Context::notify`] is the contract that busts the cache. A stateless"
+    },
+    {
+      "source_line": 306,
+      "text": "/// view has no such contract, so a frozen subtree could never be invalidated."
+    },
+    {
+      "source_line": 307,
+      "text": "/// Reach this through [`Entity::cached`] or [`AnyView::cached`], which are"
+    },
+    {
+      "source_line": 308,
+      "text": "/// entity-backed by construction."
+    },
+    {
+      "source_line": 319,
+      "text": "/// The entities the view accessed while it was last drawn, in any phase,"
+    },
+    {
+      "source_line": 320,
+      "text": "/// restored when its prepaint is reused so the window stays subscribed."
+    },
+    {
+      "source_line": 337,
+      "text": "/// Every view and component render passes through this hot-patchable boundary, so the"
+    },
+    {
+      "source_line": 338,
+      "text": "/// patched code for that render and everything it calls runs on the next frame."
+    },
+    {
+      "source_line": 373,
+      "text": "// Stateful path: create a reactive boundary."
+    },
+    {
+      "source_line": 392,
+      "text": "// Stateless path: isolate subtree via type name (no entity identity)."
+    },
+    {
+      "source_line": 409,
+      "text": "// Stateful path."
+    },
+    {
+      "source_line": 429,
+      "text": "// Stateless path: just prepaint the element."
+    },
+    {
+      "source_line": 445,
+      "text": "// Stateful path."
+    },
+    {
+      "source_line": 463,
+      "text": "// Stateless path: just paint the element."
+    },
+    {
+      "source_line": 469,
+      "text": "/// A view that renders nothing"
+    },
+    {
+      "source_line": 542,
+      "text": "// Opacity is compared by bits so that a NaN opacity still matches itself"
+    },
+    {
+      "source_line": 543,
+      "text": "// and the view keeps using its cache."
+    },
+    {
+      "source_line": 626,
+      "text": "// Prepaint can only predict the opacity paint applies: an ancestor's"
+    },
+    {
+      "source_line": 627,
+      "text": "// hover or drag-over style depends on this frame's hit test, which"
+    },
+    {
+      "source_line": 628,
+      "text": "// isn't known until prepaint finishes. The key records what was"
+    },
+    {
+      "source_line": 629,
+      "text": "// actually painted, and output replayed under a different opacity is"
+    },
+    {
+      "source_line": 630,
+      "text": "// redrawn on the next frame."
+    }
+  ]
+}

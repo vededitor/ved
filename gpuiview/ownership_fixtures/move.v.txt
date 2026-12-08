@@ -1,0 +1,6 @@
+module main
+import gpuiview
+fn consume(value gpuiview.Handle){assert value.id()==1}
+fn release(_ u64){}
+fn main(){value:=gpuiview.handle(1,release);consume(value);println(value.id()) // expected: use of moved value
+}

@@ -113,7 +113,7 @@ pub mut:
 	diagnostics []string
 }
 
-pub interface ConflictStore {]
+pub interface ConflictStore {
 	mut:
 	open_conflict_set(buffer_id u64) !arc.Arc[ConflictSet]
 	subscribe(buffer_id u64) Subscription
