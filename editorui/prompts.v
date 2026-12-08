@@ -74,7 +74,7 @@ fn (mut editor Editor) save_document() {
 		editor.begin_prompt(.save_as, ''.to_owned())
 		return
 	}
-	editor.tabs[active].document.save() or {
+	editor.save_tab(active) or {
 		editor.report(err.msg())
 		return
 	}
@@ -131,7 +131,7 @@ fn (mut editor Editor) prompt_insert(text string) {
 fn (mut editor Editor) prompt_text_changed() {
 	match editor.prompt {
 		.command_palette { editor.reset_command_matches() }
-		.tab_picker, .closed_tab_picker { editor.reset_tab_matches() }
+		.tab_picker, .closed_tab_picker, .recent_file_picker { editor.reset_tab_matches() }
 		.bookmark_picker { editor.reset_bookmark_matches() }
 		.file_picker { editor.reset_file_matches() }
 		.project_search { editor.reset_project_search() }
@@ -142,7 +142,7 @@ fn (mut editor Editor) prompt_text_changed() {
 fn (mut editor Editor) move_prompt_result(rows int) {
 	match editor.prompt {
 		.command_palette { editor.commands.move_selection(rows) }
-		.tab_picker, .closed_tab_picker { editor.tab_picker.move_selection(rows) }
+		.tab_picker, .closed_tab_picker, .recent_file_picker { editor.tab_picker.move_selection(rows) }
 		.bookmark_picker { editor.bookmark_picker.picker.move_selection(rows) }
 		.file_picker { editor.move_file_match(rows) }
 		.project_search { editor.move_project_match(rows) }
@@ -447,6 +447,7 @@ fn (mut editor Editor) save_as_prompt(path string, confirmed bool) {
 		editor.report(err.msg())
 		return
 	}
+	editor.remember_recent_file(active)
 	editor.prompt = .none
 	editor.report('Saved ' + editor.tabs[editor.active_tab].document.path)
 	if editor.pending != .none { editor.finish_pending() }

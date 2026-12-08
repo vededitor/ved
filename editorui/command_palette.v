@@ -31,6 +31,7 @@ const command_specs = [
 	CommandSpec{ .close_all_tabs, 'Close All Tabs', '' },
 	CommandSpec{ .reopen_tab, 'Reopen Closed Tab', 'Ctrl+Shift+T' },
 	CommandSpec{ .recently_closed_tabs, 'Recently Closed Tabs', '' },
+	CommandSpec{ .recently_opened_files, 'Recently Opened Files', '' },
 	CommandSpec{ .switch_tab, 'Switch Tab', '' },
 	CommandSpec{ .next_tab, 'Next Tab', 'Ctrl+Tab' },
 	CommandSpec{ .previous_tab, 'Previous Tab', 'Ctrl+Shift+Tab' },

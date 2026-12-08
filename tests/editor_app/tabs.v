@@ -826,3 +826,61 @@ fn check_recently_closed_tab_picker(root &string) ! {
 	assert editor.status.contains('No closed file tabs')
 	println('editor integration: Recently Closed Tabs filters by path, restores selections, and preserves history on failed open')
 }
+
+fn check_recently_opened_files(root &string) ! {
+	project := os.join_path(*root, 'recent-files')
+	north := os.join_path(project, 'north', 'report.txt')
+	south := os.join_path(project, 'south', 'report.txt')
+	keep := os.join_path(project, 'keep.txt')
+	proposed := os.join_path(project, 'proposed.txt')
+	os.mkdir_all(os.dir(north))!
+	os.mkdir_all(os.dir(south))!
+	os.write_file(north, 'north')!
+	os.write_file(south, 'south')!
+	os.write_file(keep, 'keep')!
+	mut editor := editorui.new_editor(editorapp.open_document(keep.clone())!, platform.headless(480, 320)!, 480, 320)!
+	enter := platform.key_enter
+	control := platform.mod_control
+	editor.open_path(project.clone())!
+	editor.open_path(proposed.clone())!
+	open_command_palette(mut editor, 'Recently Opened Files')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .recent_file_picker
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(keep)
+
+	editor.open_path(north.clone())!
+	send(mut editor, 0, 0, 'unsaved ')
+	editor.open_path(south.clone())!
+	send(mut editor, `w`, control, '')
+	os.write_file(south, 'fresh')!
+	open_command_palette(mut editor, 'Recently Opened Files')
+	send(mut editor, enter, 0, '')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(south)
+	assert editor.document().text() == 'fresh'
+
+	send(mut editor, `w`, control, '')
+	os.rm(south)!
+	open_command_palette(mut editor, 'Recently Opened Files')
+	send(mut editor, enter, 0, '')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .recent_file_picker && editor.status.contains('report.txt')
+	assert !os.exists(south)
+	send(mut editor, 0, 0, 'north/report')
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 82, y: 127 })!
+	assert editor.prompt == .none && editor.document().path == os.real_path(north)
+	assert editor.document().text() == 'unsaved north' && editor.document().is_dirty()
+
+	editor.open_path(proposed.clone())!
+	send(mut editor, 0, 0, 'first save')
+	send(mut editor, `s`, control, '')
+	send(mut editor, `w`, control, '')
+	open_command_palette(mut editor, 'Recently Opened Files')
+	send(mut editor, enter, 0, '')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(proposed)
+	assert editor.document().text() == 'first save'
+	println('editor integration: Recently Opened Files orders and filters paths, preserves live edits, and opens files from disk')
+}

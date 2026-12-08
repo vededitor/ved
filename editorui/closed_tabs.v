@@ -62,6 +62,7 @@ fn (mut editor Editor) reopen_closed_tab_at(history_index int) ! {
 		editor.closed_tabs.delete(history_index)
 		editor.activate_tab(index)
 		editor.focus_document()
+		editor.remember_recent_file(index)
 		return
 	}
 	mut tab := editor.closed_tabs[history_index].read_tab()!
@@ -72,6 +73,7 @@ fn (mut editor Editor) reopen_closed_tab_at(history_index int) ! {
 	if index <= editor.active_tab { editor.active_tab++ }
 	editor.activate_tab(index)
 	editor.follow_cursor = true
+	editor.remember_recent_file(index)
 }
 
 fn (closed &ClosedFileTab) read_tab() !Tab {

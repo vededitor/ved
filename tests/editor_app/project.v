@@ -372,6 +372,11 @@ fn check_project_move(root &string) ! {
 	assert os.read_file(new_draft)! == 'draft unsaved'
 	send(mut editor, `t`, shortcut, '')
 	assert editor.document().path == os.real_path(os.join_path(destination, 'moved', 'nested', 'closed.txt'))
+	open_command_palette(mut editor, 'Recently Opened Files')
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, 0, 0, 'inside/moved/nested/draft')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(new_draft)
 	println('editor integration: moves follow the project destination, retain open and closed tabs, and preserve expanded branches')
 }
 

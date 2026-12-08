@@ -21,6 +21,7 @@ pub enum PromptKind {
 	command_palette
 	tab_picker
 	closed_tab_picker
+	recent_file_picker
 	bookmark_picker
 	bookmark_label
 	file_picker
@@ -84,6 +85,7 @@ pub mut:
 mut:
 	tabs              []Tab
 	closed_tabs       []ClosedFileTab
+	recent_files      []string
 	active_tab        int
 	last_tab_id       u64
 	navigation_back   []NavigationLocation
@@ -129,6 +131,7 @@ pub fn new_editor(document editorapp.Document, window editorplatform.Window, wid
 	}
 	mut editor := Editor{ tabs: [Tab{ document: document }], window: window, width: width, height: height }
 	editor.set_font_size(default_editor_font_size)!
+	editor.remember_recent_file(editor.active_tab)
 	editor.last_blink = time.sys_mono_now() / 1_000_000
 	editor.last_disk_check = editor.last_blink
 	return editor

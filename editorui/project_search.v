@@ -162,6 +162,7 @@ fn (mut editor Editor) open_project_match() {
 	editor.record_navigation(origin)
 	editor.tabs[active].search_query = query
 	editor.tabs[active].search_options = options
+	editor.remember_recent_file(active)
 }
 
 fn (mut editor Editor) draw_project_search() ! {

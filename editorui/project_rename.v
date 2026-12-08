@@ -55,6 +55,18 @@ fn (mut editor Editor) move_project_entry(text &string, relocate bool) ! {
 			editor.closed_tabs[row].path = path
 		}
 	}
+	for row := editor.recent_files.len - 1; row >= 0; row-- {
+		if path := move.retarget(&editor.recent_files[row], &destination) {
+			editor.recent_files[row] = path
+		}
+		// A destination that was opened earlier may already be in the list.
+		for newer in row + 1 .. editor.recent_files.len {
+			if editor.recent_files[row] == editor.recent_files[newer] {
+				editor.recent_files.delete(row)
+				break
+			}
+		}
+	}
 	editor.dismiss_prompt()
 	editor.reveal_project_selection()
 	editor.report(if relocate { 'Moved to ' + destination } else { 'Renamed to ' + destination })

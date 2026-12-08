@@ -976,6 +976,22 @@ xdotool key --clearmodifiers ctrl+alt+bracketleft ctrl+c
 wait_for_clipboard 'another file'
 xdotool key --clearmodifiers ctrl+alt+bracketright ctrl+c
 wait_for_clipboard 'violet'
+recent_file="$test_directory/opened-again.txt"
+printf 'old contents\n' > "$recent_file"
+xdotool key --clearmodifiers ctrl+o
+xdotool type --clearmodifiers --delay 15 "$recent_file"
+xdotool key --clearmodifiers Return
+wait_for_tab opened-again.txt
+xdotool key --clearmodifiers ctrl+w
+wait_for_tab picker-bookmarks.txt
+printf 'current contents\n' > "$recent_file"
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Recently Opened Files'
+xdotool key --clearmodifiers Return
+xdotool type --clearmodifiers --delay 15 'opened-again'
+xdotool key --clearmodifiers Return ctrl+c
+wait_for_tab opened-again.txt
+wait_for_clipboard 'current contents'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

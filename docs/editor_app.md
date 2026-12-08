@@ -55,6 +55,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Open file or folder / new document | Ctrl+O / Ctrl+N |
 | Search and run editor commands | Ctrl+Shift+P |
 | Find a file by name or path | Ctrl+P |
+| Revisit a file from this session | **Recently Opened Files** in the Command Palette |
 | Go to line or column | Ctrl+L |
 | Revisit earlier or later caret locations | `Ctrl+Alt+[` / `Ctrl+Alt+]` |
 | Save the current caret position to history | **Save Location** in the Command Palette |
@@ -253,6 +254,12 @@ disk and restores the tab's place, caret, selection, soft wrap, and line number
 settings. If the file is already open, the editor focuses its existing
 buffer. If opening a result fails, the picker stays open so you can choose
 another tab.
+
+**Recently Opened Files** lists up to 64 files opened or newly saved in the
+current window, newest first. Filter by filename or path, then press Enter or
+click a result. The picker switches to an existing tab or reads a closed
+file's current contents from disk. Project renames and moves update the paths
+in the list.
 
 Find and Replace show the current query's matches and count as you type. Each
 tab remembers its Whole Word and Match Case settings. With Whole Word enabled,
@@ -936,6 +943,13 @@ Integration checks covered choosing an older entry, restoring the selection,
 and preserving history when an open fails. Ownership and ASan/UBSan checks
 passed with unmodified upstream **V 0.5.3 a7c50b8** at source revision
 `a7c50b874c41ec6bb93032c9a63619e35b6051ce`.
+
+Recently Opened Files passed integration checks for recency order, duplicate
+filenames, project moves, and preserving unsaved edits in an existing tab.
+Live Linux arm64 X11 verified that reopening loads the file's current
+contents. The macOS AppKit suite, ownership checks, and ASan/UBSan passed with
+unmodified upstream **V 0.5.3 6011244** at source revision
+`60112447136275bc14747cfc21191291da503eca`.
 
 The tab overflow button passed the macOS AppKit and Linux arm64 X11 suites.
 Integration checks covered opening hidden tabs, navigating with both arrows,

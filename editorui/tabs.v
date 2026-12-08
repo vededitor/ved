@@ -41,6 +41,7 @@ fn (mut editor Editor) open_file(target string, allow_new bool, location ?editor
 	}
 	if point := location { editor.go_to_location(point) }
 	editor.record_navigation(origin)
+	editor.remember_recent_file(editor.active_tab)
 }
 
 fn (editor &Editor) tab_for_path(path &string) ?int {

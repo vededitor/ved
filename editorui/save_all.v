@@ -30,7 +30,7 @@ fn (mut editor Editor) advance_save_all() {
 			editor.report('Choose a path to continue Save All.')
 			return
 		}
-		editor.tabs[index].document.save() or {
+		editor.save_tab(index) or {
 			editor.pending = .none
 			editor.activate_tab(index)
 			name := document_title(&editor.tabs[index].document)
