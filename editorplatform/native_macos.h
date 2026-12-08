@@ -32,6 +32,8 @@ int zp_measure(void *handle, const char *text, int len, double size,
                double *width, double *height, double *ascent);
 int zp_measure_ui_text(void *handle, const char *text, int len, double size,
                        double *width, double *height, double *ascent);
+int zp_measure_ui_italic_text(void *handle, const char *text, int len, double size,
+                              double *width, double *height, double *ascent);
 int zp_hit_test(void *handle, const char *text, int len, double size, double x);
 double zp_caret_x(void *handle, const char *text, int len, double size, int offset);
 int zp_cluster_boundary(void *handle, const char *text, int len, int offset, int direction);

@@ -52,11 +52,24 @@ pub fn (mut window Window) draw_ui_text(text &string, x f64, y f64, font_size f6
 }
 
 pub fn (mut window Window) measure_ui_text(text &string, font_size f64) !Metrics {
+	return window.measure_interface_text(text, font_size, false)
+}
+
+pub fn (mut window Window) measure_ui_italic_text(text &string, font_size f64) !Metrics {
+	return window.measure_interface_text(text, font_size, true)
+}
+
+fn (mut window Window) measure_interface_text(text &string, font_size f64, italic bool) !Metrics {
 	$if macos {
 		mut width := f64(0)
 		mut height := f64(0)
 		mut ascent := f64(0)
-		if C.zp_measure_ui_text(window.handle, text.str, text.len, font_size, &width, &height, &ascent) == 0 {
+		measured := if italic {
+			C.zp_measure_ui_italic_text(window.handle, text.str, text.len, font_size, &width, &height, &ascent)
+		} else {
+			C.zp_measure_ui_text(window.handle, text.str, text.len, font_size, &width, &height, &ascent)
+		}
+		if measured == 0 {
 			return error(native_error(window.handle))
 		}
 		return Metrics{ width: width, height: height, ascent: ascent }

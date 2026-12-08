@@ -100,11 +100,20 @@ fn (mut editor Editor) draw_tab_picker() ! {
 			mark := '•'
 			editor.window.draw_ui_text(&mark, left, y + 3, 13, editor.theme.accent)!
 		}
-		editor.window.draw_ui_text(&name, left + 14, y + 3, 13, editor.theme.foreground)!
+		preview := kind == .tab_picker && editor.tabs[id].preview
+		if preview {
+			editor.window.draw_ui_italic_text(&name, left + 14, y + 3, 13, editor.theme.foreground)!
+		} else {
+			editor.window.draw_ui_text(&name, left + 14, y + 3, 13, editor.theme.foreground)!
+		}
 		if name.len < label.len {
 			directory := os.dir(*label)
 			defer { drop_owned(directory) }
-			metrics := editor.window.measure_ui_text(&name, 13)!
+			metrics := if preview {
+				editor.window.measure_ui_italic_text(&name, 13)!
+			} else {
+				editor.window.measure_ui_text(&name, 13)!
+			}
 			editor.window.draw_ui_text(&directory, left + 26 + metrics.width, y + 4, 12, editor.theme.muted)!
 		}
 	}

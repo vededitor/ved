@@ -855,6 +855,11 @@ int zp_measure_ui_text(void *handle, const char *text, int len, double size,
     return measure_text(host_for(handle), text, len, size, ZP_FONT_UI, width, height, ascent);
 }
 
+int zp_measure_ui_italic_text(void *handle, const char *text, int len, double size,
+                              double *width, double *height, double *ascent) {
+    return measure_text(host_for(handle), text, len, size, ZP_FONT_UI_ITALIC, width, height, ascent);
+}
+
 // Foundation and Core Text index UTF-16. The V document indexes UTF-8 bytes.
 static NSUInteger utf16_offset(const char *text, int len, int offset) {
     if (offset >= 0 && offset <= len && (offset == len || (text[offset] & 0xc0) != 0x80)) {

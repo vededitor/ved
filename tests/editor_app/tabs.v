@@ -743,6 +743,43 @@ fn check_switch_tab(root &string) ! {
 	click_tab(mut editor, 986)
 	assert editor.prompt == .none && editor.document().path == os.real_path(first)
 	println('editor integration: switching tabs by path, keyboard, and mouse preserves tab order and supports overflow')
+	$if macos { check_switch_tab_preview_style(root)! }
+}
+
+fn check_switch_tab_preview_style(root &string) ! {
+	project := os.join_path(*root, 'preview switcher')
+	folder := os.join_path(project, 'notes')
+	name := 'Wide Preview Sample.txt'
+	path := os.join_path(folder, name)
+	os.mkdir_all(folder)!
+	os.write_file(path, 'A document in the preview tab')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 460)!, 760, 460)!
+	editor.open_path(project.clone())!
+	click_project_file(mut editor, 0, 1)!
+	click_project_file(mut editor, 1, 1)!
+	assert editor.document().path == os.real_path(path)
+	send(mut editor, platform.key_escape, 0, '')
+	preview := switch_tab_raster(mut editor, &name)!
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(path)
+
+	open_command_palette(mut editor, 'Keep Preview Tab')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none
+	regular := switch_tab_raster(mut editor, &name)!
+	assert preview != regular
+	println('editor integration: Switch Tab shows a preview filename in a different type style while keeping it searchable')
+}
+
+fn switch_tab_raster(mut editor editorui.Editor, name &string) !u64 {
+	open_command_palette(mut editor, 'Switch Tab')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .tab_picker
+	send(mut editor, 0, 0, name.clone())
+	editor.frame()!
+	// Compare the picker after masking the tab bar's own preview styling.
+	editor.window.fill_rect(platform.Rect{ x: 0, y: 0, width: 760, height: 48 }, platform.Color{})!
+	return editor.window.pixel_checksum()
 }
 
 fn check_reopen_closed_tabs(root &string) ! {
