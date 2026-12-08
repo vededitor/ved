@@ -1,0 +1,16 @@
+module main
+import uichoicecard
+fn clicked(capture &uichoicecard.ClickCapture, event &uichoicecard.ClickEvent, mut window uichoicecard.Window, mut app uichoicecard.App) ! {
+	assert capture.text == 'capture'
+	window.native_id += u64(event.count)
+	app.native_id++
+}
+fn main() {
+	handler := uichoicecard.click_handler(uichoicecard.ClickCapture{text: 'capture'.to_owned()}, clicked)
+	view := uichoicecard.radio('choice'.to_owned(), 'Owned choice'.to_owned(), true).description('Details'.to_owned()).on_click(handler).render(uichoicecard.Theme{}, uichoicecard.Metrics{checkbox_container_size: 16, spacing_3: 12})
+	assert view.selected && view.label == 'Owned choice' && view.cursor_pointer
+	mut window := uichoicecard.Window{}
+	mut app := uichoicecard.App{}
+	assert view.dispatch(&uichoicecard.ClickEvent{count: 2}, mut window, mut app) or { panic(err) }
+	assert window.native_id == 2 && app.native_id == 1
+}

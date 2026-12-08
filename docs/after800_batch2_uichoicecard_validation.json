@@ -1,0 +1,131 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 8d066e9",
+    "launcher_version": "V 0.5.3 8d066e9",
+    "revision": "8d066e97cb21fc51677333ad2e032fb7c92d7c1c",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "ownership_entrypoint": "v",
+    "ownership_checker": "built_into_managed_compiler_by_update_v.sh",
+    "embedded_revision": "8d066e9",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "-version and compiled @VCURRENTHASH identity probe",
+    "executable_sha256": "ffa976abf1197f1a1a7718028057a10d12469ff12730b9367741cab179aacf0a",
+    "ownership_executable_sha256": "ffa976abf1197f1a1a7718028057a10d12469ff12730b9367741cab179aacf0a"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "VJOBS": "2",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch2.py": "92a43fea2f76ed4e18e8e6bc967b43d95562bb941755dd28e0f370df3c0d548d",
+    "scripts/audit_after800_batch2.py": "a1256e55c1eb98d3c822473eec8823c5b6f9dc4f8b30ff6ceb932fbb1495c709",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/uichoicecard_translation.json": "b8838ca3a9e896eb8fc57324b432f1f0d3153fffe97131c986a8a2d70b433301"
+  },
+  "source_audit": {
+    "rank": 838,
+    "module": "uichoicecard",
+    "source_path": "crates/ui/src/components/choice_card.rs",
+    "source_blob": "c3a1c402c5af3956265820bc644b84e72d3178f0",
+    "production_functions": 11,
+    "production_comment_tokens": 16,
+    "production_macro_arms": 0,
+    "passed": true
+  },
+  "module": {
+    "rank": 838,
+    "module": "uichoicecard",
+    "source_path": "crates/ui/src/components/choice_card.rs",
+    "source_blob": "c3a1c402c5af3956265820bc644b84e72d3178f0",
+    "production_functions": 11,
+    "production_comment_tokens": 16,
+    "production_macro_arms": 0,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "uichoicecard/behavior_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "uichoicecard/ownership_fixtures/builder_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/after800_batch2/uichoicecard/uichoicecard_builder_move.v:6:2: error: use of moved value: `card`; move occurs because `card` has type `uichoicecard.ChoiceCard`, which does not implement `Copy`; value moved into function `uichoicecard.ChoiceCard.render`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "uichoicecard/ownership_fixtures/handler_borrow_escape.v.txt",
+        "line": 6,
+        "diagnostic": "build/after800_batch2/uichoicecard/uichoicecard_handler_borrow_escape.v:6:9: error: cannot return a reference to local storage `handler`",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "uichoicecard/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 5
+  },
+  "fingerprints": {
+    "uichoicecard/behavior_test.v": "ecb702ae57a9c9b9b21a3acb21e3d3313b9ede72792628d7cbc57297a828a9f4",
+    "uichoicecard/card.v": "55dc5357d982e356db9da87b1053781cf50049dde947d3708e338086d66db206",
+    "uichoicecard/ownership_checks/counters.h": "eac3f89bb88d13cab2f68ac346b7fd4e0f4c92d89f499e7251bd579dee1e6562",
+    "uichoicecard/ownership_fixtures/builder_move.v.txt": "ce7cf4b2ef283ddf0cc75f713923be0a291dbda0896c3dacb05eee076005ea34",
+    "uichoicecard/ownership_fixtures/handler_borrow_escape.v.txt": "056a11d8b78f3f11a8c6efef20a903ee9d5228de92f2dbff7687da5317383c50",
+    "uichoicecard/ownership_fixtures/positive.v.txt": "ccff53751f032555dff347ef940b3eeb013631300a599512674c785de13a0c06",
+    "uichoicecard/preview.v": "dfe8c223de8af77e5d962731f04dca9ad97c53d2b3932bca9c8ebc50877814a9",
+    "uichoicecard/types.v": "46ee5960bfd7a4a351ef731c3ee3f84f9317677a4b041269d96fd809d8450b45"
+  }
+}

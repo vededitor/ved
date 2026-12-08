@@ -1,0 +1,8 @@
+module main
+import uichoicecard
+fn main() {
+	card := uichoicecard.radio('id'.to_owned(), 'Choice'.to_owned(), true)
+	view := card.render(uichoicecard.Theme{}, uichoicecard.Metrics{})
+	card.render(uichoicecard.Theme{}, uichoicecard.Metrics{}) // expected: use of moved value
+	println(view.label)
+}

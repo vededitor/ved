@@ -1,0 +1,8 @@
+module main
+import uichoicecard
+fn clicked(_ &uichoicecard.ClickCapture, _ &uichoicecard.ClickEvent, mut _ uichoicecard.Window, mut _ uichoicecard.App) ! {}
+fn escaped() &uichoicecard.ClickCapture {
+	handler := uichoicecard.click_handler(uichoicecard.ClickCapture{text: 'owned'.to_owned()}, clicked)
+	return handler.borrow() // expected: cannot return a reference to local storage
+}
+fn main() { _ = escaped() }
