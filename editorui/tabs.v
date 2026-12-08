@@ -30,6 +30,21 @@ pub fn (mut editor Editor) open_path(path string) ! {
 	editor.open_file(target.path.clone(), target.allows_new_file(), target.location)!
 }
 
+fn (mut editor Editor) open_typed_path(path string) ! {
+	if path !in ['.', '..'] && !path.starts_with('./') && !path.starts_with('../') {
+		editor.open_path(path)!
+		return
+	}
+	base := if editor.document().path.len > 0 {
+		os.dir(editor.document().path)
+	} else if editor.project.tree.root.len > 0 {
+		editor.project.tree.root.clone()
+	} else {
+		os.getwd()
+	}
+	editor.open_path('${base}${os.path_separator}${path}')!
+}
+
 fn (mut editor Editor) open_selected_file() ! {
 	document := editor.document()
 	selected_path := document.selected_text()

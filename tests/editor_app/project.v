@@ -21,6 +21,82 @@ fn project_click(mut editor editorui.Editor, x f64, y f64) {
 	editor.handle_event(&release) or { panic(err) }
 }
 
+fn check_open_relative_paths(root &string) ! {
+	project := os.join_path(*root, 'relative path project')
+	source := os.join_path(project, 'src')
+	nested := os.join_path(source, 'nested')
+	os.mkdir_all(nested)!
+	active := os.join_path(nested, 'working.txt')
+	sibling := os.join_path(nested, 'mémo notes.txt')
+	literal := sibling + ':2'
+	parent := os.join_path(source, 'guide.txt')
+	root_file := os.join_path(project, 'working.txt')
+	working_file := os.join_path(*root, 'working.txt')
+	os.write_file(active, 'nested')!
+	os.write_file(sibling, 'first\n東京\nlast\n')!
+	os.write_file(literal, 'literal colon')!
+	os.write_file(parent, 'first\nsecond\nthird\nlast\n')!
+	os.write_file(root_file, 'project root')!
+	os.write_file(working_file, 'working directory')!
+
+	old_directory := os.getwd()
+	os.chdir(*root)!
+	defer { os.chdir(old_directory) or { panic(err) } }
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(640, 420)!, 640, 420)!
+	relative_working := './working.txt'
+	open_tab(mut editor, &relative_working)
+	assert editor.document().path == os.real_path(working_file)
+	editor.open_path(active.clone())!
+	positioned := './mémo notes.txt:2:2'
+	open_tab(mut editor, &positioned)
+	assert editor.document().path == os.real_path(sibling)
+	assert editor.document().cursor == 'first\n東'.len
+	with_colon := './mémo notes.txt:2'
+	open_tab(mut editor, &with_colon)
+	assert editor.document().path == os.real_path(literal)
+	assert editor.document().text() == 'literal colon'
+
+	editor.open_path(project.clone())!
+	with_range := '..//guide.txt:2-3'
+	open_tab(mut editor, &with_range)
+	assert editor.document().path == os.real_path(parent)
+	assert editor.document().selected_text() == 'second\nthird\n'
+	bare := 'working.txt'
+	open_tab(mut editor, &bare)
+	assert editor.document().path == os.real_path(working_file)
+	editor.open_path(active.clone())!
+	draft := './draft.txt'
+	draft_destination := os.join_path(os.real_path(nested), 'draft.txt')
+	open_tab(mut editor, &draft)
+	assert editor.document().path == draft_destination && !os.exists(draft_destination)
+	open_tab(mut editor, &relative_working)
+	assert editor.document().path == os.real_path(active)
+	open_tab(mut editor, &draft)
+	send(mut editor, 0, 0, 'new draft')
+	send(mut editor, `s`, platform.mod_control, '')
+	assert os.read_file(draft_destination)! == 'new draft'
+	editor.open_path(relative_working.clone())!
+	assert editor.document().path == os.real_path(working_file)
+
+	send(mut editor, `n`, platform.mod_control, '')
+	open_tab(mut editor, &relative_working)
+	assert editor.document().path == os.real_path(root_file)
+	editor.open_path(active.clone())!
+	active_directory := '.'
+	open_tab(mut editor, &active_directory)
+	send(mut editor, `n`, platform.mod_control, '')
+	open_tab(mut editor, &relative_working)
+	assert editor.document().path == os.real_path(active)
+	parent_directory := '..'
+	open_tab(mut editor, &parent_directory)
+	assert editor.document().path == os.real_path(active)
+	send(mut editor, `n`, platform.mod_control, '')
+	relative_guide := './guide.txt'
+	open_tab(mut editor, &relative_guide)
+	assert editor.document().path == os.real_path(parent)
+	println('editor integration: typed relative paths follow the active file, project, or working directory')
+}
+
 fn check_project_browser(root &string) {
 	project := os.join_path(*root, 'project')
 	source := os.join_path(project, 'src')

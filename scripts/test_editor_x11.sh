@@ -94,6 +94,12 @@ xdotool mousemove --window "$window_id" 335 97 mousedown 1 mousemove --window "$
 xdotool mousemove --window "$window_id" 38 50 click 1
 xdotool mousemove --window "$window_id" 52 74 click 1
 wait_for_tab nested.txt
+xdotool key --clearmodifiers ctrl+o
+xdotool type --clearmodifiers --delay 15 './zcomment.v:1:4'
+xdotool key --clearmodifiers Return
+wait_for_tab zcomment.v
+xdotool key --clearmodifiers ctrl+w
+wait_for_tab nested.txt
 xdotool key --clearmodifiers ctrl+shift+e F5 ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Reveal Active File in Project'
 xdotool key --clearmodifiers Return Down Return

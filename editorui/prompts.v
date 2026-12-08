@@ -368,7 +368,7 @@ fn (mut editor Editor) submit_prompt(all bool) {
 				editor.report('Enter a file or folder path.')
 				return
 			}
-			editor.open_path(text) or {
+			editor.open_typed_path(text) or {
 				editor.report(err.msg())
 				return
 			}

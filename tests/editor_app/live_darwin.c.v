@@ -175,8 +175,9 @@ fn check_live_macos_appearance(mut editor editorui.Editor, directory &string) ! 
 fn check_live_open_panel(directory &string) ! {
 	seed := os.join_path(*directory, 'open-panel-seed.txt')
 	folder := os.join_path(*directory, 'open panel project')
-	os.mkdir_all(folder)!
-	first := os.join_path(folder, '東京:2.txt')
+	nested := os.join_path(folder, 'nested')
+	os.mkdir_all(nested)!
+	first := os.join_path(nested, '東京:2.txt')
 	last := os.join_path(folder, 'last.txt')
 	os.write_file(seed, 'original')!
 	os.write_file(first, 'first chosen file')!
@@ -220,7 +221,7 @@ fn check_live_open_panel(directory &string) ! {
 	open_command_palette(mut editor, 'Open or Create by Path')
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .open
-	send(mut editor, 0, 0, last + ':1:2')
+	send(mut editor, 0, 0, '../last.txt:1:2')
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().path == os.real_path(last) && editor.document().cursor == 1
 	println('editor integration: the macOS Open panel cancels cleanly and opens literal file and folder selections')

@@ -462,6 +462,10 @@ root. The panel starts at the current project's root or the active file's
 folder when available.
 **Open or Create by Path** in the Command Palette accepts a typed path.
 On Linux, Ctrl+O opens that same path field.
+In the typed field, `./` starts from the active file's folder and `../` starts
+one folder above it. With an untitled tab, they use the project root or the
+editor's working directory as the starting point. Enter `.` or `..` to open
+that folder in the sidebar.
 
 To open an existing file at a position, pass `file:line` or `file:line:column`
 on the command line or enter it in **Open or Create by Path**. Use
