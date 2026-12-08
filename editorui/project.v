@@ -24,6 +24,7 @@ mut:
 	scroll   int
 	scroll_x f64
 	horizontal_extent ?f64
+	hover ?ProjectHover
 }
 
 fn (mut editor Editor) open_project(root string) ! {
@@ -306,11 +307,16 @@ fn (editor &Editor) project_contains(x f64, y f64) bool {
 	return x >= left && x < left + editor.project_width() && y >= 0 && y < editor.height - 27
 }
 
-fn (mut editor Editor) project_entry_at(x f64, y f64) ?int {
+fn (editor &Editor) project_row_at(y f64) ?int {
 	if y < tab_bar_height { return none }
 	row := int(y - tab_bar_height) / project_row_height
 	index := editor.project.scroll + row
 	if row >= editor.project_rows() || index >= editor.project.rows.len { return none }
+	return index
+}
+
+fn (mut editor Editor) project_entry_at(x f64, y f64) ?int {
+	index := editor.project_row_at(y) or { return none }
 	if editor.project.scroll_x > 0 {
 		limit := editor.project_horizontal_limit() or { return none }
 		editor.project.scroll_x = fmin(editor.project.scroll_x, limit)
@@ -446,6 +452,10 @@ fn (mut editor Editor) draw_project() ! {
 		open := entry.path == editor.tabs[editor.active_tab].document.path
 		if selected && (editor.project.focused || open) {
 			editor.window.fill_rect(editorplatform.Rect{ x: rows_left, y: y, width: width - 1, height: project_row_height }, editor.theme.selection)!
+		} else if hover := editor.project.hover {
+			if hover.row == index {
+				editor.window.fill_rect(editorplatform.Rect{ x: rows_left, y: y, width: width - 1, height: project_row_height }, editor.theme.project_hover)!
+			}
 		}
 		$if macos {
 			editor.window.draw_project_icon(&entry.name, entry.folder, entry.expanded, x,

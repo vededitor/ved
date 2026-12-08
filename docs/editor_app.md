@@ -669,6 +669,8 @@ Drag the divider between the sidebar and editor to change the sidebar's width.
 The window remembers the chosen width when you hide and reopen the sidebar.
 Scroll sideways over the sidebar or drag its horizontal scrollbar to read
 long filenames and compact paths.
+Rest the pointer on a row for a moment to see its full path. On a compact
+folder row the tooltip shows the path to the deepest folder.
 
 With a project open, run **Reveal Active File in Project** from the Command
 Palette to show the sidebar, expand the active file's parent folders, and

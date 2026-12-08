@@ -53,6 +53,7 @@ pub enum EventKind {
 	expose
 	// A rejected clipboard or IME input is recoverable; text owns the message.
 	input_error
+	mouse_leave
 }
 
 // Events own committed text; they never borrow a reused native input buffer.

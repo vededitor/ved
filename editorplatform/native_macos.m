@@ -53,6 +53,7 @@ const char *zp_error(void *handle) {
 @property(nonatomic) NSRange markedSelection;
 @property(nonatomic) zp_event inputKey;
 @property(nonatomic) uint8_t inputCharacter;
+@property(nonatomic, strong) NSTrackingArea *pointerTracking;
 @end
 
 @implementation ZPHost
@@ -140,6 +141,16 @@ static uint64_t key_code(NSEvent *event) {
 
 - (BOOL)acceptsFirstResponder { return YES; }
 - (BOOL)isOpaque { return YES; }
+
+- (void)updateTrackingAreas {
+    [super updateTrackingAreas];
+    if (self.pointerTracking) [self removeTrackingArea:self.pointerTracking];
+    NSTrackingAreaOptions options = NSTrackingMouseEnteredAndExited | NSTrackingMouseMoved |
+                                     NSTrackingActiveInKeyWindow | NSTrackingInVisibleRect;
+    self.pointerTracking = [[NSTrackingArea alloc] initWithRect:NSZeroRect options:options
+                                                         owner:self userInfo:nil];
+    [self addTrackingArea:self.pointerTracking];
+}
 
 - (void)dealloc {
     if (_image) CGImageRelease(_image);
@@ -254,6 +265,9 @@ static uint64_t key_code(NSEvent *event) {
     [self queuePointer:event kind:ZP_MOUSE_DOWN button:1];
 }
 - (void)mouseDragged:(NSEvent *)event { [self queuePointer:event kind:ZP_MOUSE_MOVE button:1]; }
+- (void)mouseEntered:(NSEvent *)event { [self queuePointer:event kind:ZP_MOUSE_MOVE button:0]; }
+- (void)mouseMoved:(NSEvent *)event { [self queuePointer:event kind:ZP_MOUSE_MOVE button:0]; }
+- (void)mouseExited:(NSEvent *)event { [self queuePointer:event kind:ZP_MOUSE_LEAVE button:0]; }
 - (void)mouseUp:(NSEvent *)event { [self queuePointer:event kind:ZP_MOUSE_UP button:1]; }
 - (void)otherMouseDown:(NSEvent *)event {
     if (event.buttonNumber != 2) return;
@@ -340,6 +354,7 @@ void *zp_open(const char *title, int width, int height, int headless) {
                 return NULL;
             }
             host.window.releasedWhenClosed = NO;
+            host.window.acceptsMouseMovedEvents = YES;
             host.window.minSize = NSMakeSize(320, 255);
             host.window.title = [NSString stringWithUTF8String:title] ?: @"Zed V";
             host.view = [[ZPView alloc] initWithFrame:frame];
@@ -922,7 +937,7 @@ int zp_grapheme_boundaries(void *handle, const char *text, int len, int32_t *off
 }
 
 int zp_wrap_starts(void *handle, const char *text, int len, double size, double width,
-                   int32_t *offsets, int capacity) {
+                   int32_t *offsets, int capacity, int ui_font) {
     ZPHost *host = host_for(handle);
     if (!host) return -1;
     if (!isfinite(width) || width <= 0) {
@@ -931,7 +946,7 @@ int zp_wrap_starts(void *handle, const char *text, int len, double size, double 
     }
     @autoreleasepool {
         NSString *decoded = decode(text, len);
-        NSDictionary *attributes = text_attributes(host, size, NO);
+        NSDictionary *attributes = text_attributes(host, size, ui_font != 0);
         if (!decoded || !attributes) return -1;
         NSAttributedString *line = [[NSAttributedString alloc] initWithString:decoded attributes:attributes];
         CTTypesetterRef typesetter = CTTypesetterCreateWithAttributedString((__bridge CFAttributedStringRef)line);

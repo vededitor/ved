@@ -13,6 +13,7 @@ import time
 fn C.zp_test_post_key(&char, u32, int) int
 fn C.zp_test_post_click(f64, f64, int, int) int
 fn C.zp_test_post_drag(f64, f64) int
+fn C.zp_test_post_mouse_move(f64, f64) int
 fn C.zp_test_send_primary_click(f64, f64, int, int) int
 fn C.zp_test_send_primary_drag(f64, f64, int) int
 fn C.zp_test_send_scroll(int, int) int
@@ -308,6 +309,35 @@ fn check_live_project_horizontal_scroll(directory &string) ! {
 	send(mut editor, 0, 0, 'still focused')
 	assert editor.document().text() == 'still focused'
 	println('editor integration: AppKit sidebar scrollbar drags preserve editor focus and selection')
+}
+
+fn check_live_project_tooltip(directory &string) ! {
+	project := os.join_path(*directory, 'AppKit project path tooltip')
+	nested := os.join_path(project, 'source tree with an intentionally long directory name', 'nested')
+	os.mkdir_all(nested)!
+	os.write_file(os.join_path(nested, 'note.txt'), 'note')!
+	window := platform.open('Zed V project tooltip test'.to_owned(), 740, 420)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), window, 740, 420)!
+	defer { editor.window.drop() }
+	editor.open_path(project.clone())!
+	editor.frame()!
+	before := os.join_path(*directory, 'project-before-hover.png')
+	editor.window.save_png(&before)!
+	left := project_left(editor.window.width)
+	assert C.zp_test_post_mouse_move(left + 52, 50) != 0
+	pump_appkit(mut editor, .mouse_move)
+	time.sleep(1600 * time.millisecond)
+	editor.run_step()!
+	visible := os.join_path(*directory, 'project-path-tooltip.png')
+	editor.window.save_png(&visible)!
+	assert os.read_bytes(visible)! != os.read_bytes(before)!
+	assert C.zp_test_post_mouse_move(left - 40, 50) != 0
+	pump_appkit(mut editor, .mouse_move)
+	after := os.join_path(*directory, 'project-after-hover.png')
+	editor.window.save_png(&after)!
+	assert os.read_bytes(after)! == os.read_bytes(before)!
+	assert editor.document().path.len == 0 && editor.prompt == .none
+	println('editor integration: AppKit pointer motion shows and dismisses the project path tooltip')
 }
 
 fn check_live_save_panel(directory &string) ! {

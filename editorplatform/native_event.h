@@ -9,7 +9,8 @@
 // Corresponds to editorplatform.EventKind.
 enum zp_event_kind {
     ZP_NONE, ZP_CLOSE, ZP_RESIZE, ZP_FOCUS, ZP_KEY, ZP_MOUSE_DOWN,
-    ZP_MOUSE_UP, ZP_MOUSE_MOVE, ZP_SCROLL, ZP_CLIPBOARD, ZP_EXPOSE, ZP_INPUT_ERROR
+    ZP_MOUSE_UP, ZP_MOUSE_MOVE, ZP_SCROLL, ZP_CLIPBOARD, ZP_EXPOSE, ZP_INPUT_ERROR,
+    ZP_MOUSE_LEAVE
 };
 
 typedef struct zp_event {

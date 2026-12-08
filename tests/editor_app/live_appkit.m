@@ -311,6 +311,10 @@ int zp_test_post_drag(double x, double y) {
     return send_pointer(x, y, 1, NSEventTypeLeftMouseDragged, NO, 0);
 }
 
+int zp_test_post_mouse_move(double x, double y) {
+    return send_pointer(x, y, 0, NSEventTypeMouseMoved, NO, 0);
+}
+
 int zp_test_send_primary_click(double x, double y, int pressed, int option) {
     // NSWindow can consume a synthetic first click to activate the window.
     return send_pointer(x, y, 1, pressed ? NSEventTypeLeftMouseDown : NSEventTypeLeftMouseUp,

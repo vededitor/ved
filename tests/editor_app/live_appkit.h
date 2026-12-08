@@ -5,6 +5,7 @@
 int zp_test_post_key(const char *characters, unsigned int virtual_key, int flags);
 int zp_test_post_click(double x, double y, int count, int pressed);
 int zp_test_post_drag(double x, double y);
+int zp_test_post_mouse_move(double x, double y);
 int zp_test_send_primary_click(double x, double y, int pressed, int option);
 int zp_test_send_primary_drag(double x, double y, int option);
 int zp_test_send_scroll(int horizontal, int vertical);

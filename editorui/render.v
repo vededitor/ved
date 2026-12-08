@@ -145,6 +145,7 @@ pub fn (mut editor Editor) frame() ! {
 	} else if editor.prompt != .none && !editor.native_file_confirmation {
 		editor.draw_prompt()!
 	}
+	editor.draw_project_tooltip()!
 	editor.window.present()!
 	editor.needs_redraw = false
 }

@@ -35,7 +35,7 @@ double zp_caret_x(void *handle, const char *text, int len, double size, int offs
 int zp_cluster_boundary(void *handle, const char *text, int len, int offset, int direction);
 int zp_grapheme_boundaries(void *handle, const char *text, int len, int32_t *offsets);
 int zp_wrap_starts(void *handle, const char *text, int len, double size, double width,
-                   int32_t *offsets, int capacity);
+                   int32_t *offsets, int capacity, int ui_font);
 int zp_clip(void *handle, double x, double y, double width, double height);
 int zp_unclip(void *handle);
 int zp_present(void *handle);

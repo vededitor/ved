@@ -27,6 +27,7 @@ fn (mut editor Editor) rebuild_project_rows() {
 	}
 	editor.project.rows_revision = revision
 	editor.project.horizontal_extent = none
+	editor.clear_project_hover()
 	$if macos {
 		entries := &editor.project.tree.entries
 		n := entries.len

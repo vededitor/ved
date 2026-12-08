@@ -48,6 +48,9 @@ $if !linux && !macos {
 	pub fn (mut _ Window) wrap_starts(_ &string, _ f64, _ f64) ![]i32 {
 		return error('missing native editor platform adapter: wrap_starts')
 	}
+	pub fn (mut _ Window) wrap_ui_starts(_ &string, _ f64, _ f64) ![]i32 {
+		return error('missing native editor platform adapter: wrap_ui_starts')
+	}
 	pub fn (mut _ Window) push_clip(_ Rect) ! {
 		return error('missing native editor platform adapter: push_clip')
 	}

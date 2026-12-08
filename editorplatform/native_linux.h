@@ -255,7 +255,7 @@ static void *zp_open(const char*title,int width,int height,int headless) {
   unsigned long process_id=(unsigned long)getpid();
   h->XChangeProperty(h->display,h->window,net_pid,6,32,0,(unsigned char*)&process_id,1);
   h->XSetWMProtocols(h->display,h->window,&h->wm_delete,1);
-  h->XSelectInput(h->display,h->window,(1L<<0)|(1L<<2)|(1L<<3)|(1L<<6)|(1L<<15)|(1L<<17)|(1L<<21)|(1L<<22));
+  h->XSelectInput(h->display,h->window,(1L<<0)|(1L<<2)|(1L<<3)|(1L<<5)|(1L<<6)|(1L<<15)|(1L<<17)|(1L<<21)|(1L<<22));
   if(!zp_title(h,title))goto fail;
   h->im=h->XOpenIM(h->display,NULL,NULL,NULL);
   if(h->im)h->ic=h->XCreateIC(h->im,"inputStyle",0x408L,"clientWindow",h->window,"focusWindow",h->window,NULL);
@@ -431,7 +431,8 @@ static int zp_grapheme_boundaries(void *ptr, const char *text, int len, int32_t 
  return written;
 }
 static int zp_wrap_starts(void *ptr, const char *text, int len, double size, double width,
-                          int32_t *offsets, int capacity) {
+                          int32_t *offsets, int capacity, int ui_font) {
+ (void)ui_font;
  zp_host *h = (zp_host *)ptr;
  if (!isfinite(width) || width <= 0 || width > 2097151.0) {
   zp_fail(h,"Invalid line wrap width");
@@ -710,7 +711,10 @@ static int zp_poll(void*ptr,int wait_ms,zp_event*out) {
    case 5:if(event.xbutton.button>=4 && event.xbutton.button<=7)continue;out->kind=6;out->x=event.xbutton.x;out->y=event.xbutton.y;out->modifiers=event.xbutton.state;out->button=(int)event.xbutton.button;return 1;
    case 6:
     if(h->click_count && !zp_near_click(h,event.xmotion.x,event.xmotion.y))h->click_count=0;
-    out->kind=7;out->x=event.xmotion.x;out->y=event.xmotion.y;out->modifiers=event.xmotion.state;return 1;
+    out->kind=7;out->x=event.xmotion.x;out->y=event.xmotion.y;out->modifiers=event.xmotion.state;
+    out->button=(event.xmotion.state & (1U<<8)) ? 1 : (event.xmotion.state & (1U<<9)) ? 2 : (event.xmotion.state & (1U<<10)) ? 3 : 0;
+    return 1;
+   case 8:out->kind=ZP_MOUSE_LEAVE;return 1;
    case 9:if(h->ic)h->XSetICFocus(h->ic);out->kind=3;out->focused=1;return 1;
    case 10:if(h->ic)h->XUnsetICFocus(h->ic);h->click_count=0;out->kind=3;out->focused=0;return 1;
    case 12:if(event.xexpose.count==0){out->kind=10;return 1;}continue;

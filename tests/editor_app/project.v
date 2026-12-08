@@ -5,6 +5,7 @@ import editorapp
 import editorplatform as platform
 import editorui
 import os
+import time
 
 fn project_left(width int) f64 {
 	$if macos {
@@ -435,6 +436,43 @@ fn check_scrolled_compact_project_component(root &string) ! {
 	assert editor.prompt == .none && !os.exists(middle)
 	assert os.is_dir(os.join_path(first, 'renamed', 'leaf'))
 	println('editor integration: scrolled macOS compact folders target the component under the pointer')
+}
+
+fn check_project_path_tooltip(root &string) ! {
+	project := os.join_path(*root, 'project path tooltips')
+	os.mkdir_all(project)!
+	name := '01-詳細-project-configuration-for-local-development-instructions.txt'
+	os.write_file(os.join_path(project, name), '')!
+	os.write_file(os.join_path(project, 'short.txt'), '')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(640, 320)!, 640, 320)!
+	editor.open_path(project.clone())!
+	editor.frame()!
+	baseline := editor.window.pixel_checksum()!
+	left := project_left(editor.window.width)
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 50, y: 50 })!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == baseline
+	time.sleep(750 * time.millisecond)
+	editor.run_step()!
+	assert editor.window.pixel_checksum()! == baseline
+	// Motion within the row retains its original hover delay.
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 65, y: 52 })!
+	time.sleep(850 * time.millisecond)
+	editor.run_step()!
+	assert editor.window.pixel_checksum()! != baseline
+	editor.handle_event(&platform.Event{ kind: .mouse_leave })!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == baseline
+
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 50, y: 74 })!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: left + 50, y: 74, wheel_x: 100 })!
+	editor.frame()!
+	panned := editor.window.pixel_checksum()!
+	time.sleep(1600 * time.millisecond)
+	editor.run_step()!
+	assert editor.window.pixel_checksum()! == panned
+	assert editor.document().path.len == 0 && editor.prompt == .none
+	println('editor integration: project path tooltips respect the hover delay, pointer leave, and scrolling')
 }
 
 fn check_project_refresh(root &string) ! {

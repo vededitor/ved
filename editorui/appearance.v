@@ -17,6 +17,7 @@ struct EditorTheme implements Copy {
 	scrollbar          editorplatform.Color = editorplatform.Color{ r: 0.53, g: 0.59, b: 0.68 }
 	accent             editorplatform.Color = editorplatform.Color{ r: 0.34, g: 0.76, b: 0.9 }
 	selection          editorplatform.Color = editorplatform.Color{ r: 0.19, g: 0.34, b: 0.53 }
+	project_hover      editorplatform.Color = editorplatform.Color{ r: 0.17, g: 0.19, b: 0.23 }
 	text_selection     editorplatform.Color = editorplatform.Color{ r: 0.19, g: 0.34, b: 0.53 }
 	matched            editorplatform.Color = editorplatform.Color{ r: 0.36, g: 0.29, b: 0.12 }
 	bracket_highlight  editorplatform.Color = editorplatform.Color{ r: 0.23, g: 0.39, b: 0.44 }
@@ -56,6 +57,7 @@ fn macos_editor_theme(dark bool) EditorTheme {
 			scrollbar: rgba(0xc8ccd44c)
 			accent: rgba(0x74ade8ff)
 			selection: rgba(0x454a56ff)
+			project_hover: rgba(0x363c46ff)
 			text_selection: rgba(0x74ade83d)
 			matched: rgba(0x74ade866)
 			bracket_highlight: rgba(0x74ade81a)
@@ -83,6 +85,7 @@ fn macos_editor_theme(dark bool) EditorTheme {
 		scrollbar: rgba(0x383a414c)
 		accent: rgba(0x5c78e2ff)
 		selection: rgba(0xcacacaff)
+		project_hover: rgba(0xdfdfe0ff)
 		text_selection: rgba(0x5c78e23d)
 		matched: rgba(0x5c79e266)
 		bracket_highlight: rgba(0x5c78e225)

@@ -182,6 +182,7 @@ pub fn (mut editor Editor) run_step() ! {
 		editor.caret_visible = !editor.caret_visible
 		editor.needs_redraw = true
 	}
+	editor.advance_project_hover(now)
 	if editor.running && editor.needs_redraw && !editor.native_file_confirmation {
 		editor.frame()!
 	}
@@ -244,6 +245,9 @@ fn (mut editor Editor) report(message string) {
 // before releasing its reusable event storage.
 pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 	active := editor.active_tab
+	if event.kind in [.close, .resize, .focus, .key_down, .mouse_down, .scroll, .mouse_leave] {
+		editor.clear_project_hover()
+	}
 	match event.kind {
 		.none {
 			if editor.prompt == .file_picker { editor.advance_file_picker() }
@@ -434,6 +438,8 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			} else if editor.mouse_selection.mode != .none && editor.prompt == .none {
 				editor.schedule_document_drag_scroll(event.x, event.y, event.modifiers)
 				editor.update_mouse_selection(event.x, event.y)!
+			} else {
+				editor.track_project_hover(event)
 			}
 			editor.advance_document_drag_scroll()!
 		}
@@ -454,6 +460,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			editor.needs_redraw = true
 			editor.follow_cursor = false
 		}
+		.mouse_leave {}
 	}
 }
 
