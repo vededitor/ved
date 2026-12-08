@@ -1,0 +1,13 @@
+module main
+import deploydocsworkflow
+import workflowsteps
+fn main() {
+	deps := deploydocsworkflow.Dependencies{linux_xl: 'runner', cloudflare_api_token: 'token', cloudflare_account_id: 'account'}
+	job := deploydocsworkflow.Job{}
+	copy := job.clone()
+	output := workflowsteps.StepOutput{'resolve', 'project'}
+	built := deploydocsworkflow.docs_deploy_steps(job, &output, &deps)
+	assert built.configuration.steps.len == 4
+	assert copy.configuration.steps.len == 0
+	assert output.output == 'project' && deps.cloudflare_api_token == 'token'
+}

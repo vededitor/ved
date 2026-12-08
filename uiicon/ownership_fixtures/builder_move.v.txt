@@ -1,0 +1,8 @@
+module main
+import uiicon
+fn main() {
+	icon := uiicon.from_path('icons/star.svg'.clone())
+	sized := icon.size(uiicon.IconSize{kind: .small})
+	_ = icon.render(&uiicon.Theme{}) // expected: use of moved value: `icon`
+	_ = sized.render(&uiicon.Theme{})
+}

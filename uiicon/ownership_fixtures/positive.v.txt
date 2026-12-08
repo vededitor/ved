@@ -1,0 +1,15 @@
+module main
+import uiicon
+fn main() {
+	icon := uiicon.from_path('icons/retained.svg'.clone())
+	weak := icon.source_weak()
+	copy := icon.clone()
+	first := icon.size(uiicon.IconSize{kind: .small}).render(&uiicon.Theme{})
+	second := copy.render(&uiicon.Theme{})
+	assert first.source.get().path == 'icons/retained.svg'
+	assert second.size_rems == 1 && first.size_rems == 0.875
+	drop_owned(first)
+	assert second.source.strong_count() == 1
+	drop_owned(second)
+	assert weak.upgrade() == none
+}

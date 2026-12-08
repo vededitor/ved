@@ -1,0 +1,220 @@
+{
+  "module": "deploydocsworkflow",
+  "rank": 842,
+  "source_path": "tooling/xtask/src/tasks/workflows/deploy_docs.rs",
+  "source_blob": "507261ddec69a7b068a6f3b5b380878bc22d213d",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      376
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "site_url",
+      "rust_owner": "impl DocsChannel",
+      "source_line": 24,
+      "file": "deploydocsworkflow/workflow.v",
+      "symbols": [
+        "DocsChannel.site_url"
+      ]
+    },
+    {
+      "rust": "project_name",
+      "rust_owner": "impl DocsChannel",
+      "source_line": 32,
+      "file": "deploydocsworkflow/workflow.v",
+      "symbols": [
+        "DocsChannel.project_name"
+      ]
+    },
+    {
+      "rust": "channel_name",
+      "rust_owner": "impl DocsChannel",
+      "source_line": 40,
+      "file": "deploydocsworkflow/workflow.v",
+      "symbols": [
+        "DocsChannel.channel_name"
+      ]
+    },
+    {
+      "rust": "lychee_link_check",
+      "rust_owner": "free",
+      "source_line": 49,
+      "file": "deploydocsworkflow/workflow.v",
+      "symbols": [
+        "lychee_link_check"
+      ]
+    },
+    {
+      "rust": "install_mdbook",
+      "rust_owner": "free",
+      "source_line": 63,
+      "file": "deploydocsworkflow/workflow.v",
+      "symbols": [
+        "install_mdbook"
+      ]
+    },
+    {
+      "rust": "build_docs_book",
+      "rust_owner": "free",
+      "source_line": 72,
+      "file": "deploydocsworkflow/workflow.v",
+      "symbols": [
+        "build_docs_book"
+      ]
+    },
+    {
+      "rust": "docs_build_steps",
+      "rust_owner": "free",
+      "source_line": 81,
+      "file": "deploydocsworkflow/workflow.v",
+      "symbols": [
+        "docs_build_steps"
+      ]
+    },
+    {
+      "rust": "docs_deploy_steps",
+      "rust_owner": "free",
+      "source_line": 110,
+      "file": "deploydocsworkflow/workflow.v",
+      "symbols": [
+        "docs_deploy_steps"
+      ]
+    },
+    {
+      "rust": "deploy_to_cf_pages",
+      "rust_owner": "free",
+      "source_line": 111,
+      "file": "deploydocsworkflow/workflow.v",
+      "symbols": [
+        "deploy_to_cf_pages"
+      ]
+    },
+    {
+      "rust": "upload_install_script",
+      "rust_owner": "free",
+      "source_line": 128,
+      "file": "deploydocsworkflow/workflow.v",
+      "symbols": [
+        "upload_install_script"
+      ]
+    },
+    {
+      "rust": "deploy_docs_worker",
+      "rust_owner": "free",
+      "source_line": 142,
+      "file": "deploydocsworkflow/workflow.v",
+      "symbols": [
+        "deploy_docs_worker"
+      ]
+    },
+    {
+      "rust": "upload_wrangler_logs",
+      "rust_owner": "free",
+      "source_line": 153,
+      "file": "deploydocsworkflow/workflow.v",
+      "symbols": [
+        "upload_wrangler_logs"
+      ]
+    },
+    {
+      "rust": "check_docs",
+      "rust_owner": "free",
+      "source_line": 164,
+      "file": "deploydocsworkflow/workflow.v",
+      "symbols": [
+        "check_docs"
+      ]
+    },
+    {
+      "rust": "resolve_channel_step",
+      "rust_owner": "free",
+      "source_line": 176,
+      "file": "deploydocsworkflow/workflow.v",
+      "symbols": [
+        "resolve_channel_step"
+      ]
+    },
+    {
+      "rust": "docs_job",
+      "rust_owner": "free",
+      "source_line": 231,
+      "file": "deploydocsworkflow/workflow.v",
+      "symbols": [
+        "docs_job"
+      ]
+    },
+    {
+      "rust": "deploy_docs_workflow_call",
+      "rust_owner": "free",
+      "source_line": 253,
+      "file": "deploydocsworkflow/workflow.v",
+      "symbols": [
+        "deploy_docs_workflow_call"
+      ]
+    },
+    {
+      "rust": "deploy_docs_job",
+      "rust_owner": "free",
+      "source_line": 298,
+      "file": "deploydocsworkflow/workflow.v",
+      "symbols": [
+        "deploy_docs_job"
+      ]
+    },
+    {
+      "rust": "deploy_docs",
+      "rust_owner": "free",
+      "source_line": 312,
+      "file": "deploydocsworkflow/workflow.v",
+      "symbols": [
+        "deploy_docs"
+      ]
+    },
+    {
+      "rust": "deploy_nightly_docs",
+      "rust_owner": "free",
+      "source_line": 368,
+      "file": "deploydocsworkflow/workflow.v",
+      "symbols": [
+        "deploy_nightly_docs"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 54,
+      "text": "// v2.4.1"
+    },
+    {
+      "source_line": 67,
+      "text": "// v2"
+    },
+    {
+      "source_line": 116,
+      "text": "// v3"
+    },
+    {
+      "source_line": 133,
+      "text": "// v3"
+    },
+    {
+      "source_line": 147,
+      "text": "// v3"
+    },
+    {
+      "source_line": 264,
+      "text": "// Pinned to a commit rather than the mutable `main` ref (supply-chain hardening)."
+    },
+    {
+      "source_line": 265,
+      "text": "// Same-repo reusable workflow; bump via Dependabot or alongside deploy_docs.yml changes."
+    }
+  ],
+  "integration_boundaries": [
+    "Reuses translated workflowsteps helper actions, release job defaults, conditions, clang setup, checkout builder and Linux dependencies.",
+    "Typed gh_workflow event/job/workflow records preserve all target fields. Missing vars/runners constants are supplied through borrowed Dependencies. Workflow construction never deploys anything."
+  ]
+}
