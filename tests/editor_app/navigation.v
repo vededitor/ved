@@ -347,7 +347,11 @@ fn check_go_to_line_preview() ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 51, column: 0 }
 	send(mut editor, key, platform.mod_control, '')
-	send(mut editor, 0, 0, '-1000')
+	send(mut editor, 0, 0, '+4294967295')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 61, column: 0 }
+	send(mut editor, key, platform.mod_control, '')
+	send(mut editor, 0, 0, '-4294967295')
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().cursor == 0 && editor.document().revision() == revision
 	println('editor integration: Go to Line preview, relative offsets, cancel, and Tab completion passed')

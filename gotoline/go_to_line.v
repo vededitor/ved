@@ -204,6 +204,13 @@ fn parse_u32(input &string) ?u32 {
 }
 
 pub fn relative_line_from_text(input &string) ?int {
+	offset := relative_line_offset_from_text(input) or { return none }
+	// Preserve the translated modal's 32-bit conversion.
+	return signed_i32(u32(offset))
+}
+
+// Keep the typed direction for the full range of accepted magnitudes.
+pub fn relative_line_offset_from_text(input &string) ?i64 {
 	trimmed := rust_trim(input)
 	mut direction := u8(0)
 	mut start := 0
@@ -221,13 +228,8 @@ pub fn relative_line_from_text(input &string) ?int {
 	for end < trimmed.len && trimmed[end] != file_row_column_delimiter { end++ }
 	part := trimmed[start..end]
 	line := rust_trim(&part)
-	value := parse_u32(&line) or { return none }
-	// Preserve the source's u32-to-i32 bit cast. Unsigned negation avoids C UB.
-	return if direction == `+` || direction == `f` || direction == `F` {
-		signed_i32(value)
-	} else {
-		signed_i32(u32(0) - value)
-	}
+	value := i64(parse_u32(&line) or { return none })
+	return if direction == `+` || direction == `f` || direction == `F` { value } else { -value }
 }
 
 fn signed_i32(value u32) int {

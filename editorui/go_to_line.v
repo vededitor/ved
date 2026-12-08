@@ -7,14 +7,15 @@ import gotoline
 
 struct LineQuery implements Copy {
 	location editorapp.FileLocation
-	relative ?int
+	relative bool
 }
 
 fn (editor &Editor) line_query(cursor editorapp.Position) ?LineQuery {
-	if offset := gotoline.relative_line_from_text(&editor.prompt_text) {
-		target := i64(cursor.row) + 1 + i64(offset)
-		line := if target < 1 { u32(1) } else if target > 0xffffffff { u32(0xffffffff) } else { u32(target) }
-		return LineQuery{ location: editorapp.FileLocation{ line: line }, relative: offset }
+	if offset := gotoline.relative_line_offset_from_text(&editor.prompt_text) {
+		target := i64(cursor.row) + 1 + offset
+		last := editor.document().line_count()
+		line := if target < 1 { u32(1) } else if target > i64(last) { u32(last) } else { u32(target) }
+		return LineQuery{ location: editorapp.FileLocation{ line: line }, relative: true }
 	}
 	location := editorapp.parse_line_location(&editor.prompt_text) or { return none }
 	return LineQuery{ location: location }
@@ -71,7 +72,8 @@ fn (mut editor Editor) press_line_prompt(x f64, y f64) ! {
 fn (editor &Editor) line_prompt_help(cursor editorapp.Position) string {
 	if query := editor.line_query(cursor) {
 		location := query.location
-		if offset := query.relative {
+		if query.relative {
+			offset := i64(location.line) - i64(cursor.row) - 1
 			sign := if offset >= 0 { '+' } else { '' }
 			return 'Go to line ${location.line} (${sign}${offset} from current)'
 		}

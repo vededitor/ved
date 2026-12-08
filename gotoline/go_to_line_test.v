@@ -179,13 +179,17 @@ fn test_relative_parser_last_direction_unicode_trim_and_integer_limits() {
 	inputs := ['+12', '-3', 'f2', 'B4', '+-+fB5', '  ++ 7:99 ', '\u2003+8\u00a0', '+4294967295',
 		'-4294967295', '-2147483648']
 	expected := [12, -3, 2, -4, -5, 7, 8, -1, 1, int(-2147483647 - 1)]
+	wide_expected := [i64(12), -3, 2, -4, -5, 7, 8, 4294967295, -4294967295, -2147483648]
 	for i in 0 .. inputs.len {
 		actual := relative_line_from_text(&inputs[i]) or { panic('invalid relative input') }
 		assert actual == expected[i]
+		wide := relative_line_offset_from_text(&inputs[i]) or { panic('invalid relative offset') }
+		assert wide == wide_expected[i]
 	}
 	invalid := ['', '+', '12', 'f-  ', '+4294967296', 'x+2', '+1.5', '+-2x']
 	for i in 0 .. invalid.len {
 		assert relative_line_from_text(&invalid[i]) == none
+		assert relative_line_offset_from_text(&invalid[i]) == none
 	}
 }
 
