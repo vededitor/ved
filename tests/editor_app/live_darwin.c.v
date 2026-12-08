@@ -279,6 +279,37 @@ fn check_live_compact_project(directory &string) ! {
 	println('editor integration: AppKit clicks open compact rows and select the folder under the pointer')
 }
 
+fn check_live_project_horizontal_scroll(directory &string) ! {
+	project := os.join_path(*directory, 'AppKit wide sidebar')
+	os.mkdir_all(project)!
+	os.write_file(os.join_path(project, 'long-document-name-for-project-sidebar.txt'), '')!
+	window := platform.open('Zed V project scrollbar test'.to_owned(), 740, 420)!
+	mut editor := editorui.new_editor(editorapp.new_document('editor text')!, window, 740, 420)!
+	defer { editor.window.drop() }
+	editor.open_path(project.clone())!
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, `a`, platform.mod_super, '')
+	editor.frame()!
+	initial := os.join_path(*directory, 'sidebar-before-drag.png')
+	editor.window.save_png(&initial)!
+	left := project_left(editor.window.width)
+	y := f64(editor.window.height - 31)
+	end := f64(editor.window.width - 12)
+	assert C.zp_test_send_primary_click(left + 14, y, 1, 0) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert C.zp_test_send_primary_drag(end, y, 0) != 0
+	pump_appkit(mut editor, .mouse_move)
+	assert C.zp_test_send_primary_click(end, y, 0, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
+	panned := os.join_path(*directory, 'sidebar-after-drag.png')
+	editor.window.save_png(&panned)!
+	assert os.read_bytes(panned)! != os.read_bytes(initial)!
+	assert editor.document().selected_text() == 'editor text'
+	send(mut editor, 0, 0, 'still focused')
+	assert editor.document().text() == 'still focused'
+	println('editor integration: AppKit sidebar scrollbar drags preserve editor focus and selection')
+}
+
 fn check_live_save_panel(directory &string) ! {
 	project := os.join_path(*directory, 'save panel project')
 	os.mkdir_all(project)!

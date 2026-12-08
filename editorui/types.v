@@ -389,6 +389,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			}
 			if editor.prompt == .none && event.button == 1 && editor.project_contains(event.x, event.y) {
 				if editor.start_project_resize(event.x) { return }
+				if editor.press_project_scrollbar(event.x, event.y)! { return }
 				editor.click_project(event.x, event.y)
 				return
 			}
@@ -445,6 +446,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			}
 			if editor.prompt == .none && editor.project_contains(event.x, event.y) {
 				editor.scroll_project(int(event.wheel_y * 3))
+				editor.scroll_project_horizontal(event.wheel_x)!
 				return
 			}
 			editor.scroll_display(int(event.wheel_y * 3))!

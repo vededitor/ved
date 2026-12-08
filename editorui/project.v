@@ -17,10 +17,13 @@ struct ProjectSidebar implements Owned {
 mut:
 	tree     editorapp.ProjectTree
 	rows     []ProjectRow
+	rows_revision ?u64
 	visible  bool
 	focused  bool
 	selected int
 	scroll   int
+	scroll_x f64
+	horizontal_extent ?f64
 }
 
 fn (mut editor Editor) open_project(root string) ! {
@@ -246,6 +249,7 @@ fn (mut editor Editor) refresh_project() {
 	}
 	editor.project.selected = 0
 	editor.project.scroll = 0
+	editor.project.scroll_x = 0
 	editor.rebuild_project_rows()
 	editor.status = ''
 	editor.needs_redraw = true
@@ -307,6 +311,10 @@ fn (mut editor Editor) project_entry_at(x f64, y f64) ?int {
 	row := int(y - tab_bar_height) / project_row_height
 	index := editor.project.scroll + row
 	if row >= editor.project_rows() || index >= editor.project.rows.len { return none }
+	if editor.project.scroll_x > 0 {
+		limit := editor.project_horizontal_limit() or { return none }
+		editor.project.scroll_x = fmin(editor.project.scroll_x, limit)
+	}
 	return editor.project_component_at(editor.project.rows[index], x)
 }
 
@@ -420,6 +428,8 @@ fn (mut editor Editor) draw_project() ! {
 	border := if editor.project_resize != none { editor.theme.accent } else { editor.theme.border }
 	editor.window.fill_rect(editorplatform.Rect{ x: border_x, width: 1, height: height }, border)!
 	if height <= tab_bar_height { return }
+	limit := editor.project_horizontal_limit()!
+	editor.project.scroll_x = fmin(editor.project.scroll_x, limit)
 	rows_left := $if macos { left + 1 } $else { left }
 	editor.window.push_clip(editorplatform.Rect{ x: rows_left, y: tab_bar_height, width: width - 1, height: height - tab_bar_height })!
 	if editor.project.tree.entries.len == 0 {
@@ -449,4 +459,5 @@ fn (mut editor Editor) draw_project() ! {
 		editor.draw_project_label(row, y, if open { editor.theme.accent } else { editor.theme.foreground })!
 	}
 	editor.window.pop_clip()!
+	editor.draw_scrollbar(editor.project_horizontal_scrollbar(limit), .project_horizontal)!
 }

@@ -170,6 +170,8 @@ fn main() {
 	check_auto_reveal_project_file(&root) or { panic(err) }
 	check_auto_reveal_git_ignored_file(&root) or { panic(err) }
 	check_project_resize(&root) or { panic(err) }
+	check_project_horizontal_scroll(&root) or { panic(err) }
+	$if macos { check_scrolled_compact_project_component(&root) or { panic(err) } }
 	check_project_refresh(&root) or { panic(err) }
 	check_reveal_active_project_file(&root) or { panic(err) }
 	check_project_creation(&root) or { panic(err) }
@@ -261,6 +263,7 @@ fn main() {
 			live_path := os.join_path(root, 'appkit.v')
 			check_live_open_panel(&root) or { panic(err) }
 			check_live_compact_project(&root) or { panic(err) }
+			check_live_project_horizontal_scroll(&root) or { panic(err) }
 			check_live_save_panel(&root) or { panic(err) }
 			check_live_file_confirmations(&root) or { panic(err) }
 			check_live_macos(&live_path)

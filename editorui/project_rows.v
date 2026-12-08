@@ -3,6 +3,8 @@ module editorui
 
 import editorplatform
 
+const project_label_size = 13.0
+
 struct ProjectRow implements Copy {
 	first int
 	last  int
@@ -18,6 +20,14 @@ fn (mut editor Editor) rebuild_project_rows() {
 		defer { drop_owned(path) }
 		editor.project.tree.load_compact_folders()
 		editor.project.selected = editor.project_row_for_path(&path, selected)
+	}
+	revision := editor.project.tree.revision()
+	if previous := editor.project.rows_revision {
+		if previous == revision { return }
+	}
+	editor.project.rows_revision = revision
+	editor.project.horizontal_extent = none
+	$if macos {
 		entries := &editor.project.tree.entries
 		n := entries.len
 		mut ends := []int{len: n}
@@ -76,7 +86,7 @@ fn (mut editor Editor) move_project_selection(rows int) {
 
 fn (editor &Editor) project_icon_x(row ProjectRow) f64 {
 	indent := $if macos { 20 } $else { 14 }
-	return f64(editor.project_left() + 12 + row.depth * indent)
+	return f64(editor.project_left() + 12 + row.depth * indent) - editor.project.scroll_x
 }
 
 fn (editor &Editor) project_label_x(row ProjectRow) f64 {
@@ -88,10 +98,10 @@ fn (mut editor Editor) project_component_at(row ProjectRow, x f64) int {
 	mut left := editor.project_label_x(row)
 	if row.first == row.last || x < left { return row.last }
 	separator := '/'
-	gap := editor.window.measure_ui_text(&separator, 13) or { return row.last }
+	gap := editor.window.measure_ui_text(&separator, project_label_size) or { return row.last }
 	for index in row.first .. row.last {
 		label := &editor.project.tree.entries[index].name
-		metrics := editor.window.measure_ui_text(label, 13) or { return row.last }
+		metrics := editor.window.measure_ui_text(label, project_label_size) or { return row.last }
 		left += metrics.width + gap.width
 		if x < left { return index }
 	}
@@ -101,21 +111,21 @@ fn (mut editor Editor) project_component_at(row ProjectRow, x f64) int {
 fn (mut editor Editor) draw_project_label(row ProjectRow, y f64, color editorplatform.Color) ! {
 	mut x := editor.project_label_x(row)
 	if row.first == row.last {
-		editor.window.draw_ui_text(&editor.project.tree.entries[row.last].name, x, y + 3, 13, color)!
+		editor.window.draw_ui_text(&editor.project.tree.entries[row.last].name, x, y + 3, project_label_size, color)!
 		return
 	}
 	separator := '/'
-	gap := editor.window.measure_ui_text(&separator, 13)!
+	gap := editor.window.measure_ui_text(&separator, project_label_size)!
 	for index in row.first .. row.last + 1 {
 		label := &editor.project.tree.entries[index].name
-		editor.window.draw_ui_text(label, x, y + 3, 13, color)!
-		metrics := editor.window.measure_ui_text(label, 13)!
+		editor.window.draw_ui_text(label, x, y + 3, project_label_size, color)!
+		metrics := editor.window.measure_ui_text(label, project_label_size)!
 		if editor.project.focused && editor.project.selected == index {
 			editor.window.fill_rect(editorplatform.Rect{ x: x, y: y + 19, width: metrics.width, height: 1 }, color)!
 		}
 		x += metrics.width
 		if index < row.last {
-			editor.window.draw_ui_text(&separator, x, y + 3, 13, color)!
+			editor.window.draw_ui_text(&separator, x, y + 3, project_label_size, color)!
 			x += gap.width
 		}
 	}

@@ -28,6 +28,7 @@ pub mut:
 mut:
 	root_stamp     DiskStamp
 	root_available bool = true
+	layout_revision u64
 }
 
 pub fn open_project_tree(root string) !ProjectTree {
@@ -43,9 +44,12 @@ pub fn (mut tree ProjectTree) refresh() ! {
 	stamp := disk_stamp(&tree.root)
 	entries := project_entries(&tree.root, 0, 0)!
 	tree.entries = entries
+	tree.layout_revision++
 	tree.root_stamp = stamp
 	tree.root_available = true
 }
+
+pub fn (tree &ProjectTree) revision() u64 { return tree.layout_revision }
 
 pub fn (tree &ProjectTree) relative_path(path &string) ?string {
 	root := &tree.root
@@ -141,6 +145,7 @@ fn (mut tree ProjectTree) replace_entries(first int, end int, entries []ProjectE
 		rows << tree.entries[index].clone()
 	}
 	tree.entries = rows
+	tree.layout_revision++
 }
 
 fn project_entries(directory &string, depth int, limit int) ![]ProjectEntry {

@@ -341,6 +341,102 @@ fn check_project_resize(root &string) ! {
 	println('editor integration: resizing the sidebar preserves the selection and updates project hit targets')
 }
 
+fn check_project_horizontal_scroll(root &string) ! {
+	width := 680
+	height := 320
+	project := os.join_path(*root, 'wide project labels')
+	os.mkdir_all(project)!
+	long_path := os.join_path(project, 'long-document-name-for-project-sidebar.txt')
+	os.write_file(long_path, 'project file')!
+	os.write_file(os.join_path(project, 'short.txt'), '')!
+	mut editor := editorui.new_editor(editorapp.new_document('selected text')!, platform.headless(width, height)!, width, height)!
+	send(mut editor, `a`, platform.mod_control, '')
+	editor.open_path(project.clone())!
+	editor.frame()!
+	left := project_left(width)
+	baseline := editor.window.pixel_checksum()!
+	right := platform.Event{ kind: .scroll, x: left + 48, y: 50, wheel_x: 1000 }
+	back := platform.Event{ kind: .scroll, x: left + 48, y: 50, wheel_x: -1000 }
+	editor.handle_event(&right)!
+	editor.frame()!
+	panned := editor.window.pixel_checksum()!
+	assert panned != baseline
+	editor.handle_event(&right)!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == panned
+	editor.handle_event(&back)!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == baseline
+
+	// Dragging the thumb beyond the track gives the same endpoint as the wheel.
+	track_y := f64(height - 31)
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: left + 14, y: track_y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 260, y: track_y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: left + 260, y: track_y })!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == panned
+	project_click(mut editor, left + 14, track_y)
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == baseline
+	assert editor.document().selected_text() == 'selected text'
+
+	// Widening the sidebar clamps the existing offset when every row fits.
+	editor.handle_event(&right)!
+	divider := $if macos { left + 1 } $else { 235.0 }
+	wider := $if macos { divider - 173 } $else { divider + 173 }
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: divider, y: 90 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: wider, y: 90 })!
+	editor.frame()!
+	resized := editor.window.pixel_checksum()!
+	editor.handle_event(&right)!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == resized
+
+	// Removing the widest row invalidates the measured extent after a refresh.
+	current_divider := $if macos { 273.0 } $else { 407.0 }
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: current_divider, y: 90 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: divider, y: 90 })!
+	editor.handle_event(&right)!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! != resized
+	os.rm(long_path)!
+	editor.check_disk_changes()
+	editor.frame()!
+	shortened := editor.window.pixel_checksum()!
+	editor.handle_event(&right)!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == shortened
+	println('editor integration: project horizontal wheel and thumb scroll clamp after resize and disk changes')
+}
+
+fn check_scrolled_compact_project_component(root &string) ! {
+	project := os.join_path(*root, 'wide compact folders')
+	first := os.join_path(project, 'long-parent-directory-with-nested-project-content')
+	middle := os.join_path(first, 'long-folder-for-editor-and-tool-configuration')
+	leaf := os.join_path(middle, 'leaf')
+	os.mkdir_all(leaf)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 320)!, 680, 320)!
+	editor.open_path(project.clone())!
+	editor.frame()!
+	left := project_left(editor.window.width)
+	editor.handle_event(&platform.Event{ kind: .scroll, x: left + 48, y: 50, wheel_x: 1000 })!
+	label := 'leaf'
+	delimiter := '/'
+	leaf_width := editor.window.measure_ui_text(&label, 13)!.width
+	slash_width := editor.window.measure_ui_text(&delimiter, 13)!.width
+	middle_x := f64(editor.window.width) - 12 - leaf_width - slash_width - 6
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: middle_x, y: 50 })!
+	assert editor.prompt == .project_menu
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, platform.key_f2, 0, '')
+	assert editor.prompt == .rename_project_entry
+	send(mut editor, 0, 0, 'renamed')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && !os.exists(middle)
+	assert os.is_dir(os.join_path(first, 'renamed', 'leaf'))
+	println('editor integration: scrolled macOS compact folders target the component under the pointer')
+}
+
 fn check_project_refresh(root &string) ! {
 	project := os.join_path(*root, 'live-project')
 	source := os.join_path(project, 'src')

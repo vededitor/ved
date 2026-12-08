@@ -8,6 +8,7 @@ const document_scrollbar_width = 8.0
 enum ScrollbarAxis {
 	vertical
 	horizontal
+	project_horizontal
 }
 
 struct DocumentScrollbar implements Copy {
@@ -69,12 +70,14 @@ fn (mut editor Editor) document_scrollbar_layout(top DisplayLine) VerticalScroll
 
 fn (mut editor Editor) draw_scrollbar(bar DocumentScrollbar, axis ScrollbarAxis) ! {
 	if bar.thumb.width == 0 || bar.thumb.height == 0 { return }
-	$if !macos {
+	if axis == .project_horizontal {
 		editor.window.fill_rect(bar.track, editor.theme.panel)!
+	} else {
+		$if !macos { editor.window.fill_rect(bar.track, editor.theme.panel)! }
 	}
 	dragging := if drag := editor.scrollbar_drag { drag.axis == axis } else { false }
 	x_inset := if axis == .vertical { fmin(1, bar.thumb.width / 4) } else { 0 }
-	y_inset := if axis == .horizontal { fmin(1, bar.thumb.height / 4) } else { 0 }
+	y_inset := if axis != .vertical { fmin(1, bar.thumb.height / 4) } else { 0 }
 	editor.window.fill_rect(editorplatform.Rect{
 		x: bar.thumb.x + x_inset
 		y: bar.thumb.y + y_inset
@@ -109,6 +112,10 @@ fn (mut editor Editor) drag_document_scrollbar(x f64, y f64) ! {
 	drag := editor.scrollbar_drag or { return }
 	if drag.axis == .horizontal {
 		editor.drag_horizontal_scrollbar(x, drag)
+		return
+	}
+	if drag.axis == .project_horizontal {
+		editor.drag_project_scrollbar(x, drag)
 		return
 	}
 	top := editor.first_display_line()!

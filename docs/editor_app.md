@@ -666,6 +666,8 @@ Use Left and Right to select a path component within the row. Right-click a
 component to act on that folder.
 Drag the divider between the sidebar and editor to change the sidebar's width.
 The window remembers the chosen width when you hide and reopen the sidebar.
+Scroll sideways over the sidebar or drag its horizontal scrollbar to read
+long filenames and compact paths.
 
 With a project open, run **Reveal Active File in Project** from the Command
 Palette to show the sidebar, expand the active file's parent folders, and
