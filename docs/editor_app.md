@@ -312,8 +312,9 @@ Tabs** from the Command Palette to search the list by filename or path. Press
 Enter or click a result to reopen it. The editor reads the current file from
 disk and restores the tab's place, caret, selection, soft wrap, and line number
 settings. If the file is already open, the editor focuses its existing
-buffer. If opening a result fails, the picker stays open so you can choose
-another tab.
+buffer. Use **Go Back** to return to your previous location after reopening a
+tab. If opening a result fails, the picker stays open so you can choose another
+tab.
 
 **Recently Opened Files** lists up to 64 files opened or newly saved in the
 current window, newest first. Filter by filename or path, then press Enter or
@@ -1043,6 +1044,12 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+Reopen Closed Tab and the Recently Closed Tabs picker record the previous
+location in navigation history. Editor integration, live AppKit and Linux
+arm64 X11, ownership checks, and ASan/UBSan passed with upstream
+**V 0.5.3 31797b3** at source revision
+`31797b30efa18fc99a532e91a954c8689a93b061`.
 
 Navigation history reopens recently closed tabs with their saved wrap and
 line-number settings. Editor integration, live AppKit and Linux arm64 X11,

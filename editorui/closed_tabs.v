@@ -62,18 +62,21 @@ fn (mut editor Editor) reopen_closed_tab() ! {
 }
 
 fn (mut editor Editor) reopen_closed_tab_at(history_index int) ! {
-	if index := editor.tab_for_path(&editor.closed_tabs[history_index].path) {
+	origin := editor.navigation_location()
+	index := if existing := editor.tab_for_path(&editor.closed_tabs[history_index].path) {
 		editor.closed_tabs.delete(history_index)
-		editor.activate_tab(index)
+		editor.activate_tab(existing)
 		editor.focus_document()
-		editor.remember_recent_file(index)
-		return
+		existing
+	} else {
+		tab := editor.closed_tabs[history_index].read_tab()!
+		target := imin(editor.closed_tabs[history_index].index, editor.tabs.len)
+		editor.closed_tabs.delete(history_index)
+		editor.insert_tab(tab, target)
+		editor.follow_cursor = true
+		target
 	}
-	tab := editor.closed_tabs[history_index].read_tab()!
-	index := imin(editor.closed_tabs[history_index].index, editor.tabs.len)
-	editor.closed_tabs.delete(history_index)
-	editor.insert_tab(tab, index)
-	editor.follow_cursor = true
+	editor.record_navigation(origin)
 	editor.remember_recent_file(index)
 }
 

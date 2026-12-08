@@ -835,6 +835,48 @@ fn check_navigation_history(root &string) ! {
 	check_navigation_restores_viewport()!
 	check_navigation_records_view_only_jumps()!
 	check_navigation_viewport_follows_edits()!
+	check_navigation_records_reopened_tabs(root)!
+}
+
+fn check_navigation_records_reopened_tabs(root &string) ! {
+	source := os.join_path(*root, 'reopen-history-source.txt')
+	target := os.join_path(*root, 'reopen-history-target.txt')
+	os.write_file(source, 'north\nsouth\n')!
+	os.write_file(target, 'target')!
+	mut editor := editorui.new_editor(editorapp.open_document(source.clone())!, platform.headless(480, 320)!, 480, 320)!
+	control := platform.mod_control
+	shift := platform.mod_shift
+	history := control | platform.mod_alt
+	enter := platform.key_enter
+
+	editor.open_path(target.clone())!
+	send(mut editor, `a`, control, '')
+	send(mut editor, `w`, control, '')
+	send(mut editor, platform.key_down, 0, '')
+	send(mut editor, platform.key_end, shift, '')
+	assert editor.document().selected_text() == 'south'
+	send(mut editor, `t`, control | shift, '')
+	assert editor.document().path == os.real_path(target) && editor.document().selected_text() == 'target'
+	send(mut editor, `[`, history, '')
+	assert editor.document().path == os.real_path(source) && editor.document().selected_text() == 'south'
+	send(mut editor, `]`, history, '')
+	assert editor.document().path == os.real_path(target) && editor.document().selected_text() == 'target'
+
+	send(mut editor, `w`, control, '')
+	editor.open_path(target.clone())!
+	send(mut editor, platform.key_tab, control | shift, '')
+	send(mut editor, platform.key_home, 0, '')
+	send(mut editor, platform.key_right, shift, '')
+	assert editor.document().path == os.real_path(source) && editor.document().selected_text() == 's'
+	open_command_palette(mut editor, 'Recently Closed Tabs')
+	send(mut editor, enter, 0, '')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(target)
+	send(mut editor, `[`, history, '')
+	assert editor.document().path == os.real_path(source) && editor.document().selected_text() == 's'
+	send(mut editor, `]`, history, '')
+	assert editor.document().path == os.real_path(target) && !editor.document().has_selection()
+	println('editor integration: reopening a tab records Back and Forward locations from the shortcut and picker')
 }
 
 fn navigation_view_checksum(mut editor editorui.Editor, width int, height int) !u64 {
