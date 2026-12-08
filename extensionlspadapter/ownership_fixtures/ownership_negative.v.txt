@@ -1,0 +1,8 @@
+module main
+import extensionlspadapter
+fn take(value extensionlspadapter.LspCompletion) int { return value.label.len }
+fn main() {
+	completion := extensionlspadapter.LspCompletion{ label: 'move'.clone() }
+	println(take(completion))
+	println(completion.label) // expected: use of moved value
+}

@@ -1,0 +1,8 @@
+module main
+import replkernels
+fn main() {
+	spec := replkernels.PythonEnvKernelSpecification{name: 'A', path: '/python', environment_kind: 'uv'}
+	assert spec.is_uv()
+	assert spec.as_local_spec().path == '/python'
+	assert spec.is_uv()
+}

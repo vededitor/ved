@@ -1,0 +1,127 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 62aae15",
+    "launcher_version": "V 0.5.3 62aae15",
+    "revision": "62aae152803a97022b02aac7528ad01ff333ccbe",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "62aae15",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "7009102439fd126d0b8432bdc50aa6591f1394d4a8d1f8d8155c65e08d29d0e6",
+    "ownership_executable_sha256": "7009102439fd126d0b8432bdc50aa6591f1394d4a8d1f8d8155c65e08d29d0e6"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch17.py": "c410ebeea650d0273c34f2db1179b789235b8652df6e62a42ef0a977fb77beb4",
+    "scripts/audit_top800_after400_batch17.py": "6a2c3235aae5ccff5e238a04c78ce25975645128733d7797d28bcfe3a36901c0",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/predictionrunner_translation.json": "c2f9cddbf6f4bc6dcccb5bf0961c1381bd5483032ad24f7a8c5c1ff645c4f8c3"
+  },
+  "source_audit": {
+    "rank": 480,
+    "module": "predictionrunner",
+    "source_path": "crates/edit_prediction_cli/src/predict.rs",
+    "source_blob": "f2e86ef1a59f30ba6a2c15a45480d1a2759a3414",
+    "production_functions": 9,
+    "production_comment_tokens": 11,
+    "passed": true
+  },
+  "module": {
+    "rank": 480,
+    "module": "predictionrunner",
+    "source_path": "crates/edit_prediction_cli/src/predict.rs",
+    "source_blob": "f2e86ef1a59f30ba6a2c15a45480d1a2759a3414",
+    "production_functions": 9,
+    "production_comment_tokens": 11,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "predictionrunner/predict_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "predictionrunner/ownership_fixtures/ownership_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch17/predictionrunner/predictionrunner_ownership_move.v:7:10: error: use of moved value: `value.input`; move occurs because `value.input` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "predictionrunner/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 5
+  },
+  "fingerprints": {
+    "predictionrunner/comments.v": "8440d237ba2dcad6aa078468e3d0cd51077fdac920d5750de433b403d4afda9d",
+    "predictionrunner/ownership_fixtures/ownership_move.v.txt": "c3aba38ca3ada398a8ec4183083a238f894a3e0f73827316754c76e1877f5026",
+    "predictionrunner/ownership_fixtures/ownership_positive.v.txt": "03c8712e12fe37b1d1de9ebb7ad02caf209d47fcc766990529caaeffc18ec705",
+    "predictionrunner/predict.v": "21bf607b107b6111961b788009a6d85907f0c2ec6ef5758e5e78f5ed98fa8740",
+    "predictionrunner/predict_test.v": "db1ae408eca3caa6137add6d160faa6e18fadcdf14308a25fe4186933378964f"
+  }
+}

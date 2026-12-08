@@ -1,0 +1,8 @@
+module main
+import extensionlspadapter
+fn inspect(value &extensionlspadapter.LspCompletion) int { return value.label.len }
+fn main() {
+	completion := extensionlspadapter.LspCompletion{ label: 'keep'.clone() }
+	assert inspect(&completion) == 4 && completion.label == 'keep'
+	assert extensionlspadapter.lsp_completion_item_kind_to_extension(3).kind == .function_
+}

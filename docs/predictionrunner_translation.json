@@ -1,0 +1,144 @@
+{
+  "module": "predictionrunner",
+  "rank": 480,
+  "source_path": "crates/edit_prediction_cli/src/predict.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "f2e86ef1a59f30ba6a2c15a45480d1a2759a3414",
+  "source_license": "GPL-3.0-or-later",
+  "production_ranges": [
+    [
+      1,
+      822
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "run_prediction",
+      "rust_owner": "free",
+      "source_line": 33,
+      "file": "predictionrunner/predict.v",
+      "symbols": [
+        "run_prediction"
+      ]
+    },
+    {
+      "rust": "predict_teacher",
+      "rust_owner": "free",
+      "source_line": 341,
+      "file": "predictionrunner/predict.v",
+      "symbols": [
+        "predict_teacher"
+      ]
+    },
+    {
+      "rust": "predict_anthropic",
+      "rust_owner": "free",
+      "source_line": 375,
+      "file": "predictionrunner/predict.v",
+      "symbols": [
+        "predict_anthropic"
+      ]
+    },
+    {
+      "rust": "predict_openai",
+      "rust_owner": "free",
+      "source_line": 498,
+      "file": "predictionrunner/predict.v",
+      "symbols": [
+        "predict_openai"
+      ]
+    },
+    {
+      "rust": "predict_baseten",
+      "rust_owner": "free",
+      "source_line": 623,
+      "file": "predictionrunner/predict.v",
+      "symbols": [
+        "predict_baseten"
+      ]
+    },
+    {
+      "rust": "sync_batches",
+      "rust_owner": "free",
+      "source_line": 708,
+      "file": "predictionrunner/predict.v",
+      "symbols": [
+        "sync_batches"
+      ]
+    },
+    {
+      "rust": "reprocess_after_batch_wait",
+      "rust_owner": "free",
+      "source_line": 738,
+      "file": "predictionrunner/predict.v",
+      "symbols": [
+        "reprocess_after_batch_wait"
+      ]
+    },
+    {
+      "rust": "wait_for_batches",
+      "rust_owner": "free",
+      "source_line": 779,
+      "file": "predictionrunner/predict.v",
+      "symbols": [
+        "wait_for_batches"
+      ]
+    },
+    {
+      "rust": "pending_batch_count",
+      "rust_owner": "free",
+      "source_line": 801,
+      "file": "predictionrunner/predict.v",
+      "symbols": [
+        "pending_batch_count"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 172,
+      "text": "// If user specified a non-default Zeta2 version, configure raw endpoint."
+    },
+    {
+      "source_line": 173,
+      "text": "// ZED_ZETA_MODEL env var is optional."
+    },
+    {
+      "source_line": 421,
+      "text": "// Request stashed for batched processing"
+    },
+    {
+      "source_line": 458,
+      "text": "// A teacher response can parse as text yet describe an invalid edit"
+    },
+    {
+      "source_line": 459,
+      "text": "// (e.g. an edit span crossing non-contiguous snippets, or a truncated"
+    },
+    {
+      "source_line": 460,
+      "text": "// span). Record the rejection on the prediction instead of propagating"
+    },
+    {
+      "source_line": 461,
+      "text": "// it: the raw output is preserved for `parse-output`/inspection, and a"
+    },
+    {
+      "source_line": 462,
+      "text": "// single bad example no longer aborts an entire (already paid for) batch."
+    },
+    {
+      "source_line": 539,
+      "text": "// Request stashed for batched processing"
+    },
+    {
+      "source_line": 586,
+      "text": "// See `predict_anthropic`: an unparseable/invalid teacher edit is"
+    },
+    {
+      "source_line": 587,
+      "text": "// recorded as a per-prediction error rather than aborting the batch."
+    }
+  ],
+  "ownership": "Shared services are retained with sync.arc; examples and outputs move by value, snapshots clone independently, read-only parser and request arguments borrow. Async/native functionality uses typed injectable service callbacks."
+}

@@ -1,0 +1,8 @@
+module main
+import predictionrunner
+fn inspect(value &predictionrunner.Prompt) int { return value.input.len }
+fn main() {
+	value := predictionrunner.Prompt{input: 'owned'.to_owned()}
+	assert inspect(&value) == 5
+	assert value.clone().input == value.input
+}

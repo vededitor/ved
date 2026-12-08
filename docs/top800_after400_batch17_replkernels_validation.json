@@ -1,0 +1,127 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 62aae15",
+    "launcher_version": "V 0.5.3 62aae15",
+    "revision": "62aae152803a97022b02aac7528ad01ff333ccbe",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "62aae15",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "7009102439fd126d0b8432bdc50aa6591f1394d4a8d1f8d8155c65e08d29d0e6",
+    "ownership_executable_sha256": "7009102439fd126d0b8432bdc50aa6591f1394d4a8d1f8d8155c65e08d29d0e6"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch17.py": "c410ebeea650d0273c34f2db1179b789235b8652df6e62a42ef0a977fb77beb4",
+    "scripts/audit_top800_after400_batch17.py": "6a2c3235aae5ccff5e238a04c78ce25975645128733d7797d28bcfe3a36901c0",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/replkernels_translation.json": "ae85d80b774f5ac68f8e3abdfc567d419735dd42be690089c10633e2ab8fb4d5"
+  },
+  "source_audit": {
+    "rank": 470,
+    "module": "replkernels",
+    "source_path": "crates/repl/src/kernels/mod.rs",
+    "source_blob": "31e22191e67b89bccff01c34632f64a15b90a5b0",
+    "production_functions": 36,
+    "production_comment_tokens": 7,
+    "passed": true
+  },
+  "module": {
+    "rank": 470,
+    "module": "replkernels",
+    "source_path": "crates/repl/src/kernels/mod.rs",
+    "source_blob": "31e22191e67b89bccff01c34632f64a15b90a5b0",
+    "production_functions": 36,
+    "production_comment_tokens": 7,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "replkernels/kernels_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "replkernels/ownership_fixtures/ownership_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch17/replkernels/replkernels_ownership_move.v:7:10: error: use of moved value: `value.content`; move occurs because `value.content` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "replkernels/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "replkernels/comments.v": "95b2ef026582e50db618cf1fb2443a301d36286566efbee0ee594dcb175989a7",
+    "replkernels/kernels.v": "f0cae082c8e12b8a9b48313c791b2a28e289f01f255645f5e50a42b5b9f3f916",
+    "replkernels/kernels_test.v": "5d1255347396c91f7b93064962cb12276e9ee222c92039e5b4c8c5459f94967d",
+    "replkernels/ownership_fixtures/ownership_move.v.txt": "d8c5e1f15b8f8bb6b06bb351e6ce1504bf981e533e9edac7485db38d3ae6898d",
+    "replkernels/ownership_fixtures/ownership_positive.v.txt": "fbf77f91af6ae427569e2d7c9010356416a3b80d2f7747198ad1d959977a99d4"
+  }
+}

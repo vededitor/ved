@@ -1,0 +1,128 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 62aae15",
+    "launcher_version": "V 0.5.3 62aae15",
+    "revision": "62aae152803a97022b02aac7528ad01ff333ccbe",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "62aae15",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "7009102439fd126d0b8432bdc50aa6591f1394d4a8d1f8d8155c65e08d29d0e6",
+    "ownership_executable_sha256": "7009102439fd126d0b8432bdc50aa6591f1394d4a8d1f8d8155c65e08d29d0e6"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch17.py": "c410ebeea650d0273c34f2db1179b789235b8652df6e62a42ef0a977fb77beb4",
+    "scripts/audit_top800_after400_batch17.py": "6a2c3235aae5ccff5e238a04c78ce25975645128733d7797d28bcfe3a36901c0",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/extensionlspadapter_translation.json": "82d2f13fd4fec580d9f25fc9608c0c552e2d1361b9f384938caa83e57cf63ea3"
+  },
+  "source_audit": {
+    "rank": 484,
+    "module": "extensionlspadapter",
+    "source_path": "crates/language_extension/src/extension_lsp_adapter.rs",
+    "source_blob": "ae9d1340432f97b7597755160fbc1a270976147f",
+    "production_functions": 32,
+    "production_comment_tokens": 16,
+    "passed": true
+  },
+  "module": {
+    "rank": 484,
+    "module": "extensionlspadapter",
+    "source_path": "crates/language_extension/src/extension_lsp_adapter.rs",
+    "source_blob": "ae9d1340432f97b7597755160fbc1a270976147f",
+    "production_functions": 32,
+    "production_comment_tokens": 16,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "extensionlspadapter/behavior_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "extensionlspadapter/ownership_fixtures/ownership_negative.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch17/extensionlspadapter/extensionlspadapter_ownership_negative.v:7:10: error: use of moved value: `completion.label`; move occurs because `completion.label` has type `string`, which does not implement `Copy`; value moved into function `take`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "extensionlspadapter/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 4
+  },
+  "fingerprints": {
+    "extensionlspadapter/adapter.v": "359ae467b80aa77426ce4acbf28160376d06444b55b9d0274f2194cdae4d1363",
+    "extensionlspadapter/behavior_test.v": "202bf1900b1a3392a8780fb2eddc2c6bcaee2e3236a239d41b5f1b5d6ba42d48",
+    "extensionlspadapter/labels.v": "0d964a60e1207647f6c4a1e4d349cc4b5e92cc62e535cb79886a3d80e0bfff84",
+    "extensionlspadapter/ownership_fixtures/ownership_negative.v.txt": "2bbd251962240ab4e7f295c4376437f0ac58a657c0130af1bb61362cfe9719ab",
+    "extensionlspadapter/ownership_fixtures/ownership_positive.v.txt": "0de22b4ef8870c9c40e6f54bede80ab05af2cf6562e64c0c1c254ad0a2a79102",
+    "extensionlspadapter/source_comments.v": "8771457110917846f8c96287c744b8455abbaa45956b5e24f937c65519d5bbbf"
+  }
+}

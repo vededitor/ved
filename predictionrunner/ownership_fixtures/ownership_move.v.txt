@@ -1,0 +1,8 @@
+module main
+import predictionrunner
+fn consume(value predictionrunner.Prompt) { println(value.input) }
+fn main() {
+	value := predictionrunner.Prompt{input: 'owned'.to_owned()}
+	consume(value)
+	println(value.input) // expected: use of moved value
+}

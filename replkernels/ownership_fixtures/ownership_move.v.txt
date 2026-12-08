@@ -1,0 +1,8 @@
+module main
+import replkernels
+fn consume(value replkernels.Message) { println(value.content) }
+fn main() {
+	value := replkernels.Message{content: 'owned'.to_owned()}
+	consume(value)
+	println(value.content) // expected: use of moved value
+}
