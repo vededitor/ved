@@ -1,0 +1,219 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 076d37f",
+    "launcher_version": "V 0.5.3 076d37f",
+    "revision": "076d37f0e3a365a2edf523bf477f37d21844a12c",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "076d37f",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e",
+    "ownership_executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch18.py": "288583ac9b411a55b61394bc1172ed9a3ec6cb64d87a4893a89aec1b69396fdb",
+    "scripts/audit_top800_after400_batch18.py": "5e7f8a13f90c66d0407c86f62f530f495741c5dd889dee117af7ca89f4995ea3",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/predictionsynthesis_translation.json": "b21faa187003b530c5b4277e7bdee4820f0d91dd54e702831c7347e0115595db"
+  },
+  "source_audit": {
+    "rank": 435,
+    "module": "predictionsynthesis",
+    "source_path": "crates/edit_prediction_cli/src/synthesize.rs",
+    "source_blob": "29ad6b103af4ac9bba3532e0b719e225c7b48c7b",
+    "production_functions": 28,
+    "production_comment_tokens": 47,
+    "passed": true
+  },
+  "module": {
+    "rank": 435,
+    "module": "predictionsynthesis",
+    "source_path": "crates/edit_prediction_cli/src/synthesize.rs",
+    "source_blob": "29ad6b103af4ac9bba3532e0b719e225c7b48c7b",
+    "production_functions": 28,
+    "production_comment_tokens": 47,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "predictionsynthesis/synthesis_test.v",
+        "behavior_groups": 9,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "predictionsynthesis/ownership_fixtures/configuration_move.v.txt",
+        "line": 11,
+        "diagnostic": "build/top800_after400_batch18/predictionsynthesis/predictionsynthesis_configuration_move.v:11:10: error: use of moved value: `config`; move occurs because `config` has type `predictionsynthesis.SynthesizeConfig`, which does not implement `Copy`; value moved into function `predictionsynthesis.run_synthesize`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "anthropicclient": {
+        "anthropicclient/behavior_test.v": "7e7f17ec0580c2fab95bf982e4aad786495fff91af4e8b049c243ffd9a3501f8",
+        "anthropicclient/http.v": "06589d226aa5c158a4c1740d49e99d3ea5c56e6f33453732f3f69a49f41f96bd",
+        "anthropicclient/lifetime_counters.h": "b57e1becc9282f7e6d0252ea61e284ee9e4468e3728556a38f4efee9b6d9d131",
+        "anthropicclient/models.v": "a08216c462de0d8dfae4c022b5dec27698b8b9c1a6f0533dc955b6ec49590457",
+        "anthropicclient/ownership_fixtures/model_escape.v.txt": "5da4e93b57c357ae698281d8db2d0fbb66a4a68965fc89c65fb85550c3ba3bff",
+        "anthropicclient/ownership_fixtures/positive.v.txt": "15e4171be959f48af1571e8f5da794a5a3af1f23730350fd501bb4f43e8f1ef4",
+        "anthropicclient/ownership_fixtures/request_move.v.txt": "5c4209e88fa1e8fb5c8b294ac7616946f907156005bf1c64f90123b6b462d71d",
+        "anthropicclient/requests_errors.v": "c685f5c841538c779d3a49e76ce994c0cd16c7de6e1462681eec6a15ef2f3846",
+        "anthropicclient/source_comments.v": "4c8c7b563a8ae26e6dfdeff2ab60be9dc4105fcdc9f724a747689bd75bb4b857",
+        "anthropicclient/types.v": "efac803866ce744f7c33db2cc5f1e571a484d3e191a4a82c53790f8c0106f3fa"
+      },
+      "editpredictionspec": {
+        "editpredictionspec/behavior_test.v": "e40546f51e045317163ba11e7e17c31f1c4c1795723041e41a730d5cc6b23ede",
+        "editpredictionspec/markdown_adapter.v": "468eac9d6bca37b2978b3f6ba8dfe1047947c9c7cbd6709a06fecf5019e1d045",
+        "editpredictionspec/ownership_fixtures/escape.v.txt": "69101caac1373d2130e8e74b339be7617839e19975f193c1267f34a87838e335",
+        "editpredictionspec/ownership_fixtures/move.v.txt": "4859beea182a5143e268f0840b6d16ab5de65c11c146684ec0c5cd42b28e260c",
+        "editpredictionspec/ownership_fixtures/positive.v.txt": "ae5ef54dd2f4b851f2b17641893121051e1aa45c4883dd71ec14e42f9b2518fe",
+        "editpredictionspec/source_comments.v": "db356ee0bc1764fb9004f3e86c834d1c777293c949cdb93edadf627127b9418e",
+        "editpredictionspec/spec.v": "6f2c82fe2f232b79ec5acbdaab4651848eb66c82d1b90c76d02fcbba9998959c",
+        "editpredictionspec/toml.v": "61e88b9a2fa45eed0ec95117bbf27afcd28812b3705a58454eab4b8175f5cc76"
+      },
+      "pathcomponents": {
+        "pathcomponents/components.v": "99e7270f40194e04ad637b5288cfe2c06a9fe139ed3aa5fc902268a3f6a421dc",
+        "pathcomponents/components_test.v": "585b8006ed67f5522c02c884ee1928ca8b48ab38c852c6d491dc25abcc1bfa83",
+        "pathcomponents/ownership_fixtures/iterator_move.v.txt": "702a634cd3c2960ba5b18d202255a56af8000eec5e85a3a0137a4650a79576f3",
+        "pathcomponents/ownership_fixtures/path_escape.v.txt": "20c3c29f5ddd1523ae0fd38398c2ba17911097f765de216b02a5f2210f76b5df",
+        "pathcomponents/ownership_fixtures/positive.v.txt": "3f0015f5da270fcbc50136a4e107ae92e0711ea770d8daad67117b6f1aecbdd5",
+        "pathcomponents/source_comments.v": "fa50dfd6ddb3ebae644ac0a36397b0bb5a0177fabb8ed457895d1f68558fdc38",
+        "pathcomponents/style.v": "05d1dc15d2920b4cf56e2df865d649f6e7a751d8f36822fbe61c6009bad3fdbb"
+      },
+      "predictionanthropic": {
+        "predictionanthropic/batches.v": "47da9b30bc6e86ea17c97e3bf7848160ff51023ef93553b3d550508458498669",
+        "predictionanthropic/client.v": "49b0407b1a9268a21afb997e247832e2402a5a297815a0bbf47bcb6f5deb5781",
+        "predictionanthropic/client_test.v": "9308c6d6b35218c4a7bf9aed017f38ac57460e36e593a320f1da674d5e750295",
+        "predictionanthropic/hash.v": "32f1d80b749b5676b516e18ffb85744eccc58b334ebee8b480840a429288f1fb",
+        "predictionanthropic/missing_host.v": "8cac603e7bdee4244096fcee51437a7a8209ac18513bc3ee3ea9005dd359e3d5",
+        "predictionanthropic/ownership_fixtures/message_move.v.txt": "1cd7ce1a154dfc0250c1f0a66d7bfe5ce5b3966ff49c43e0eede5be5bfc4137f",
+        "predictionanthropic/ownership_fixtures/positive_request.v.txt": "8cbac92ed5fdc4a002c920b8ba26507b9f24cfb392591c74c78a5b8fd878ff0d",
+        "predictionanthropic/test_release.h": "a2822ac4fe6eb9568431c3666b042573052d6ba353f376dc8cfce7c86a5697a2",
+        "predictionanthropic/types.v": "c8d52bc50901e8a78e1dcee873a861f50e3fc40e46acc904b6f49a932ef2486a"
+      },
+      "predictiondatacollection": {
+        "predictiondatacollection/adapters.v": "6214be9afcaaaaae31d25714bafa4c5bf9f38388dad7ac767d07a0257d01a03c",
+        "predictiondatacollection/capture.v": "34fcb05b6e9243b5a978e7e56177733a8b5db6f12b9f64676f089fd6c1d7224d",
+        "predictiondatacollection/diff.v": "1a5d9b2a740cff43381e41474c8a23a7be133e576190346bda5f0c280dcfdeef",
+        "predictiondatacollection/format.v": "7b38e17badead0fa570f095ca4b69bf67e685924b7251b489e37ccb3bac2a746",
+        "predictiondatacollection/format_behavior_test.v": "740b7e9acec92ad1dcca3c0299a84117a77e9de451564f0e629d637ef3541fe9",
+        "predictiondatacollection/ownership_fixtures/error_escape.v.txt": "251c536d3691d32a4974bf7c8d329e113e31d32f5184f62c36ec1511287241b3",
+        "predictiondatacollection/ownership_fixtures/positive.v.txt": "04183cc1192c893caeaf4f70b155833598b362d5945dcdbfa7f946ca5956c523",
+        "predictiondatacollection/ownership_fixtures/range_move.v.txt": "31946e4ab5a2b6fbc37ed71e3aaaed26ed10dd545904eb213ab6fa81833bb023",
+        "predictiondatacollection/ownership_fixtures/result_move.v.txt": "392de05e3c66204b6286948a164be4d44e9a10844ff362af87c7ea838f80480f",
+        "predictiondatacollection/ownership_fixtures/snapshot_escape.v.txt": "5ba237d3d99a371e884919cc3447476ce2fa77f31bb2f59303b1a7be1410d893",
+        "predictiondatacollection/ownership_fixtures/task_move.v.txt": "59e3aa41f0f6a553ca8ae0965d0426242776047c0e3738937e32b88ab9e810c6",
+        "predictiondatacollection/paths.v": "418aaf972538ce87c4053b9cfd80b4444cdc1da3011c85adeac909f3e8df83c5",
+        "predictiondatacollection/results.v": "b2ed7d8439179598aca6ef8ee2ac5deed26043c50083b849aa93c04159b17125",
+        "predictiondatacollection/tasks.v": "0222e5200fb3c9b06fd1d2d1d8ad244bf83ed3ae01ded1ddcbb0c4daf2a28c67",
+        "predictiondatacollection/test_host_test.v": "ba3f6b5deb6b61a1ddd1874fc721e685d6ff17c61103955c859a30f18b13922d",
+        "predictiondatacollection/types.v": "e77d8abfe081b59ee70181b8ec62a7332d122692577977687bfe82d2500beaf0"
+      },
+      "predictionudiff": {
+        "predictionudiff/ownership_fixtures/moved_opened_buffers.v.txt": "7a95c8ee1e841bcdbc5a1c22bc4bf757064a6408682a29673de18e8b96d71162",
+        "predictionudiff/ownership_fixtures/positive_borrow.v.txt": "0372a039c195ffebd8ec8db7e56e307f50a6d8d4a8b4ad7141c95e7d656fb0b0",
+        "predictionudiff/source_comments.v": "c4c5e47316d98f2c7bf36e061e5f5e931824fabcc50c0abfd717e548de9541c2",
+        "predictionudiff/udiff.v": "1654cdfe6b483ae060da9667b4e39622bf9ce05171924e2dd527358d413addf6",
+        "predictionudiff/udiff_test.v": "d16a24cd34d995e03b424e614a7d23b8ec16668a7cf0afe22b867f24ce2e4b0e"
+      },
+      "reorderpatch": {
+        "reorderpatch/ownership_fixtures/moved_patch.v.txt": "e27c2b9f3245c24fe07583a3c5ebdfa8e298dc3cedb2d1e47040617f37e56152",
+        "reorderpatch/patch.v": "043dcd3eb2317612cb8ec9b210e1b48a6d6c82d014108aca10426dd4c8855186",
+        "reorderpatch/patch_test.v": "f97b120fcb1a88369f4d82825f59c38fb67e2d5a192ef6a6623d3fb684b7ba02",
+        "reorderpatch/source_comments.v": "61c358196e9f1d4650eac6dcce567aa73710464efe3217245c7f4b03311f2221"
+      },
+      "unifieddiff": {
+        "unifieddiff/builder.v": "e41157480cbc87c0d4c51a564781739bf25a80731a8531f31ed7295acde94b29",
+        "unifieddiff/ownership_fixtures/borrow_escape.v.txt": "0a84de35766771a15a3a361a88647e9d038839fa2781a2b45b3c0e07b5475ea6",
+        "unifieddiff/ownership_fixtures/moved_builder.v.txt": "9d1729e33bfd4b68f37c22beca39e6af840d11a5d0d299d974af7c596f3e41c7",
+        "unifieddiff/ownership_fixtures/moved_hunk.v.txt": "14c724fbb32e0ba8f3c7ee543ca38c649a1f80550124bcf9e1aca50bb74d1cda",
+        "unifieddiff/parser.v": "58780f415c4c3ee32e1682ab031e3df9d61aeeb81abfb599a78ded6234393077",
+        "unifieddiff/patch.v": "0ca53e8b9b92384c7213234149ca5baa6949abf20ab232ed4b9a7ca59c1af11d",
+        "unifieddiff/patch_test.v": "f95b86e63692836e5dba9cdc2571ffbc2a670dc17c94ae9a88e67a717a750fac",
+        "unifieddiff/source_comments.v": "ed4aafce32af284566b78b7c6ae9fb2bc726b00177a7870e62797a51d19eec4a",
+        "unifieddiff/types.v": "a68bc9b73c8f1f0d25d47c415c433dbf9ffb63f55c41d8a2452fb1369ee71e1d"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "predictionsynthesis/ownership_fixtures/positive_parser.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 9
+  },
+  "fingerprints": {
+    "predictionsynthesis/example.v": "7f8cc2720c4f00515c504d891137f780e65b142e7a554669499093d431b27eb5",
+    "predictionsynthesis/fixture.h": "552a623c5285284cedf39f251ae457d5406f98b891007c9df7a559b1e03be941",
+    "predictionsynthesis/native.v": "56de564cb62abefa47736e743c62e0b6cf2113210caa97d52a60423c909f1aba",
+    "predictionsynthesis/ownership_fixtures/configuration_move.v.txt": "2524dad1e5b0c4dedce6a1e0f8df47c7d3617f8449c9029495866fddc3578618",
+    "predictionsynthesis/ownership_fixtures/positive_parser.v.txt": "ec53a1b5485e0bc7824baaaf5d1a942d8fdf4d9932bb1d783bd3df25e83100a6",
+    "predictionsynthesis/parsing.v": "739f354f358b41e177ed07c7356a181019da35c701536e8497976512d1da1ea2",
+    "predictionsynthesis/prompt.v": "bd9efbbad78bf9e2022fc9e6a88909a2913854f5cd48ad9fa8bcae8b64845c86",
+    "predictionsynthesis/runner.v": "01113f6d1943e9c0896d30d64800318dedf4c8e7c97364742afdb0709abb6394",
+    "predictionsynthesis/source_comments.v": "5933ea27314157632108d028adf9df061bc076f57c8d4c54e6372f70409d5f88",
+    "predictionsynthesis/state.v": "7b9b9b112e18ae88cf119dbf111b13af292dfb67accd97ce300ec9179f039d21",
+    "predictionsynthesis/synthesis_test.v": "90ba06f8ced3c9a886db295918aa3a57d38aabd4062641e69f82483526d6484b",
+    "predictionsynthesis/types.v": "f7c05307829ba31f16aa64d8c68308c56b9f8d7361998b90c7bc4ecf9f0a49be"
+  }
+}

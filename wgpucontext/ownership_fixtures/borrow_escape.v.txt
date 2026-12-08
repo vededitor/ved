@@ -1,0 +1,6 @@
+module main
+import wgpucontext
+fn escape() &wgpucontext.DeviceErrorState{context:=wgpucontext.WgpuContext{instance:wgpucontext.empty_handle(),adapter:wgpucontext.Adapter{handle:wgpucontext.empty_handle()},device:wgpucontext.empty_handle(),queue:wgpucontext.empty_handle(),error_state:wgpucontext.new_device_error_state()}
+return context.errors() // expected: cannot return a reference to local storage
+}
+fn main(){println(escape().device_lost())}

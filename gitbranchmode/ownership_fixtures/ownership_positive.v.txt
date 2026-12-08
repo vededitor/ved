@@ -1,0 +1,14 @@
+module main
+import gitbranchmode
+fn main() {
+ mut base := gitbranchmode.new_branch_base()
+ assert base.is_resolving() && base.needs_lookup()
+ held := base.default_lookup.clone()
+ assert held.strong_count() == 2
+ base.default_branch = gitbranchmode.DefaultBranch{kind: .found, name: 'main'.to_owned()}
+ assert base.effective() == ?string('main')
+ assert !base.needs_lookup_to_decide()
+ weak := held.downgrade()
+ upgraded := weak.upgrade() or { panic('lost shared lookup') }
+ assert upgraded.strong_count() == 3
+}

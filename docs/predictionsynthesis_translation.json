@@ -1,0 +1,504 @@
+{
+  "module": "predictionsynthesis",
+  "rank": 435,
+  "source_path": "crates/edit_prediction_cli/src/synthesize.rs",
+  "source_blob": "29ad6b103af4ac9bba3532e0b719e225c7b48c7b",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      964
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "load",
+      "rust_owner": "impl SynthesizeState",
+      "source_line": 46,
+      "file": "predictionsynthesis/state.v",
+      "symbols": [
+        "load"
+      ]
+    },
+    {
+      "rust": "save",
+      "rust_owner": "impl SynthesizeState",
+      "source_line": 53,
+      "file": "predictionsynthesis/state.v",
+      "symbols": [
+        "SynthesizeState.save"
+      ]
+    },
+    {
+      "rust": "take_repo_state",
+      "rust_owner": "impl SynthesizeState",
+      "source_line": 59,
+      "file": "predictionsynthesis/state.v",
+      "symbols": [
+        "SynthesizeState.take_repo_state"
+      ]
+    },
+    {
+      "rust": "merge_repo_state",
+      "rust_owner": "impl SynthesizeState",
+      "source_line": 63,
+      "file": "predictionsynthesis/state.v",
+      "symbols": [
+        "SynthesizeState.merge_repo_state"
+      ]
+    },
+    {
+      "rust": "is_processed",
+      "rust_owner": "impl RepoState",
+      "source_line": 69,
+      "file": "predictionsynthesis/state.v",
+      "symbols": [
+        "RepoState.is_processed"
+      ]
+    },
+    {
+      "rust": "mark_processed",
+      "rust_owner": "impl RepoState",
+      "source_line": 73,
+      "file": "predictionsynthesis/state.v",
+      "symbols": [
+        "RepoState.mark_processed"
+      ]
+    },
+    {
+      "rust": "run_synthesize",
+      "rust_owner": "free",
+      "source_line": 97,
+      "file": "predictionsynthesis/runner.v",
+      "symbols": [
+        "run_synthesize"
+      ]
+    },
+    {
+      "rust": "synthesize_repo",
+      "rust_owner": "free",
+      "source_line": 161,
+      "file": "predictionsynthesis/runner.v",
+      "symbols": [
+        "synthesize_repo"
+      ]
+    },
+    {
+      "rust": "repo_name_from_url",
+      "rust_owner": "free",
+      "source_line": 261,
+      "file": "predictionsynthesis/parsing.v",
+      "symbols": [
+        "repo_name_from_url"
+      ]
+    },
+    {
+      "rust": "truncate_message",
+      "rust_owner": "free",
+      "source_line": 269,
+      "file": "predictionsynthesis/parsing.v",
+      "symbols": [
+        "truncate_message"
+      ]
+    },
+    {
+      "rust": "should_skip_commit",
+      "rust_owner": "free",
+      "source_line": 278,
+      "file": "predictionsynthesis/parsing.v",
+      "symbols": [
+        "should_skip_commit"
+      ]
+    },
+    {
+      "rust": "is_non_code_commit",
+      "rust_owner": "free",
+      "source_line": 290,
+      "file": "predictionsynthesis/parsing.v",
+      "symbols": [
+        "is_non_code_commit"
+      ]
+    },
+    {
+      "rust": "is_rename_commit",
+      "rust_owner": "free",
+      "source_line": 314,
+      "file": "predictionsynthesis/parsing.v",
+      "symbols": [
+        "is_rename_commit"
+      ]
+    },
+    {
+      "rust": "list_commits",
+      "rust_owner": "free",
+      "source_line": 320,
+      "file": "predictionsynthesis/runner.v",
+      "symbols": [
+        "list_commits"
+      ]
+    },
+    {
+      "rust": "build_prompt",
+      "rust_owner": "free",
+      "source_line": 371,
+      "file": "predictionsynthesis/prompt.v",
+      "symbols": [
+        "build_prompt"
+      ]
+    },
+    {
+      "rust": "analyze_commit",
+      "rust_owner": "free",
+      "source_line": 515,
+      "file": "predictionsynthesis/runner.v",
+      "symbols": [
+        "analyze_commit"
+      ]
+    },
+    {
+      "rust": "parse_claude_response",
+      "rust_owner": "free",
+      "source_line": 556,
+      "file": "predictionsynthesis/parsing.v",
+      "symbols": [
+        "parse_claude_response"
+      ]
+    },
+    {
+      "rust": "extract_section",
+      "rust_owner": "free",
+      "source_line": 598,
+      "file": "predictionsynthesis/parsing.v",
+      "symbols": [
+        "extract_section"
+      ]
+    },
+    {
+      "rust": "extract_diff_block",
+      "rust_owner": "free",
+      "source_line": 612,
+      "file": "predictionsynthesis/parsing.v",
+      "symbols": [
+        "extract_diff_block"
+      ]
+    },
+    {
+      "rust": "split_into_hunks",
+      "rust_owner": "free",
+      "source_line": 660,
+      "file": "predictionsynthesis/parsing.v",
+      "symbols": [
+        "split_into_hunks"
+      ]
+    },
+    {
+      "rust": "build_example",
+      "rust_owner": "free",
+      "source_line": 720,
+      "file": "predictionsynthesis/example.v",
+      "symbols": [
+        "build_example"
+      ]
+    },
+    {
+      "rust": "extract_file_from_hunk",
+      "rust_owner": "free",
+      "source_line": 806,
+      "file": "predictionsynthesis/parsing.v",
+      "symbols": [
+        "extract_file_from_hunk"
+      ]
+    },
+    {
+      "rust": "ensure_diff_header",
+      "rust_owner": "free",
+      "source_line": 819,
+      "file": "predictionsynthesis/parsing.v",
+      "symbols": [
+        "ensure_diff_header"
+      ]
+    },
+    {
+      "rust": "apply_edit_history_to_content",
+      "rust_owner": "free",
+      "source_line": 827,
+      "file": "predictionsynthesis/example.v",
+      "symbols": [
+        "apply_edit_history_to_content"
+      ]
+    },
+    {
+      "rust": "extract_file_diff_from_combined",
+      "rust_owner": "free",
+      "source_line": 844,
+      "file": "predictionsynthesis/parsing.v",
+      "symbols": [
+        "extract_file_diff_from_combined"
+      ]
+    },
+    {
+      "rust": "extract_cursor_excerpt",
+      "rust_owner": "free",
+      "source_line": 874,
+      "file": "predictionsynthesis/parsing.v",
+      "symbols": [
+        "extract_cursor_excerpt"
+      ]
+    },
+    {
+      "rust": "line_comment_prefix",
+      "rust_owner": "free",
+      "source_line": 930,
+      "file": "predictionsynthesis/parsing.v",
+      "symbols": [
+        "line_comment_prefix"
+      ]
+    },
+    {
+      "rust": "format_rejected_example",
+      "rust_owner": "free",
+      "source_line": 945,
+      "file": "predictionsynthesis/parsing.v",
+      "symbols": [
+        "format_rejected_example"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 27,
+      "text": "/// Number of examples to generate per repository",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 88,
+      "text": "/// Claude's response parsed into structured form",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 107,
+      "text": "// Create \"latest_failed\" symlink pointing to this run's failed directory",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 213,
+      "text": "// Single Claude call to identify and copy hunks",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 230,
+      "text": "// Validate and build the example",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 349,
+      "text": "// Get standard diff (for skip checks)",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 354,
+      "text": "// Get expanded diff with 30 lines of context",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 539,
+      "text": "// Extract text content from response",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 557,
+      "text": "// Check for NO_PATTERN",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 562,
+      "text": "// Parse NAME",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 569,
+      "text": "// Parse ANALYSIS section (Claude's planning) - this is the primary reasoning",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 577,
+      "text": "// Parse EDIT_HISTORY diff block",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 580,
+      "text": "// Parse EXPECTED_PATCH diff block",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 619,
+      "text": "// Find where the next major section starts (to bound our search)",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 629,
+      "text": "// Collect all ```diff blocks in this section",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 644,
+      "text": "// Split this block into hunks (in case multiple hunks in one block)",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 660,
+      "text": "/// Split a diff block into individual hunks, preserving file headers",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 669,
+      "text": "// Start of file header - flush previous hunk",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 688,
+      "text": "// New hunk - flush previous",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 706,
+      "text": "// Flush final hunk",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 720,
+      "text": "/// Validate Claude's output by applying diffs and build the ExampleSpec",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 727,
+      "text": "// Validate expected patch hunks",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 735,
+      "text": "// Parse the expected patch to determine cursor file",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 740,
+      "text": "// Get the file content before the commit",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 748,
+      "text": "// Build edit history diff from Claude's hunks",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 751,
+      "text": "// Apply edit history to get intermediate state (validates edit history)",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 755,
+      "text": "// Validate expected patch applies to intermediate state",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 760,
+      "text": "// Find where the expected patch edits would apply in the intermediate state",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 769,
+      "text": "// Use the start of the first edit for cursor positioning",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 772,
+      "text": "// Extract excerpt around the edit location",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 775,
+      "text": "// Build the ExampleSpec and use set_cursor_excerpt to format with comment marker",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 806,
+      "text": "/// Extract file path from a hunk (looks for --- a/path or +++ b/path)",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 819,
+      "text": "/// Ensure a hunk has proper file headers",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 827,
+      "text": "/// Apply edit history to file content, only if hunks affect this file",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 833,
+      "text": "// Extract just the hunks for this file from the edit history",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 844,
+      "text": "/// Extract hunks for a specific file from a combined diff",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 874,
+      "text": "/// Extract a cursor position excerpt from content around a byte offset.",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 875,
+      "text": "/// Returns the excerpt and the cursor offset within the excerpt.",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 880,
+      "text": "// Find the line containing the cursor",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 890,
+      "text": "// Get context lines before",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 894,
+      "text": "// Get context lines after",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 902,
+      "text": "// The line containing the cursor",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 906,
+      "text": "// Build the excerpt",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 912,
+      "text": "// Track where cursor will be in the excerpt",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 914,
+      "text": "// Line containing cursor",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 922,
+      "text": "// Trim trailing newline",
+      "file": "predictionsynthesis/source_comments.v"
+    },
+    {
+      "source_line": 930,
+      "text": "/// Get the line comment prefix for a file based on its extension",
+      "file": "predictionsynthesis/source_comments.v"
+    }
+  ]
+}

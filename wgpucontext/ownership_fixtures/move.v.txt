@@ -1,0 +1,6 @@
+module main
+import wgpucontext
+fn consume(state wgpucontext.DeviceErrorState){assert !state.device_lost()}
+fn main(){state:=wgpucontext.new_device_error_state();consume(state)
+println(state.device_lost()) // expected: use of moved value
+}

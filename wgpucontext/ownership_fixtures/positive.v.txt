@@ -1,0 +1,3 @@
+module main
+import wgpucontext
+fn main(){state:=wgpucontext.new_device_error_state();retained:=state.clone();mut first:=wgpucontext.ErrorCursor{};mut second:=wgpucontext.ErrorCursor{};state.record("owned error".clone());if value:=state.observe_error(mut first){assert value.message=="owned error"}else{assert false};if value:=retained.observe_error(mut second){assert value.message=="owned error"}else{assert false};assert state.observe_error(mut first)==none;assert state.owners()==2}

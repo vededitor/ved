@@ -1,0 +1,12 @@
+module main
+import predictionsynthesis
+import predictionanthropic
+fn main() {
+	config := predictionsynthesis.SynthesizeConfig{repo_urls:['repo'.to_owned()],output_dir:'out'.to_owned()}
+	paths := predictionsynthesis.Paths{}
+	mut host := predictionsynthesis.MissingHost{}
+	mut llm := predictionanthropic.MissingHost{}
+	mut scheduler := predictionsynthesis.MissingScheduler{}
+	predictionsynthesis.run_synthesize(config,&paths,mut host,mut llm,mut scheduler)!
+	println(config.repo_urls) // expected: use of moved value: `config`
+}

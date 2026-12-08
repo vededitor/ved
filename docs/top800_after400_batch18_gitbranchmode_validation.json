@@ -1,0 +1,127 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 076d37f",
+    "launcher_version": "V 0.5.3 076d37f",
+    "revision": "076d37f0e3a365a2edf523bf477f37d21844a12c",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "076d37f",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e",
+    "ownership_executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch18.py": "288583ac9b411a55b61394bc1172ed9a3ec6cb64d87a4893a89aec1b69396fdb",
+    "scripts/audit_top800_after400_batch18.py": "5e7f8a13f90c66d0407c86f62f530f495741c5dd889dee117af7ca89f4995ea3",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/gitbranchmode_translation.json": "1dd2eae4f38140c58f57bf446ec96dfded7ca43e8f4691ca1b7be5f42f0fa0fa"
+  },
+  "source_audit": {
+    "rank": 433,
+    "module": "gitbranchmode",
+    "source_path": "crates/git_ui/src/git_panel/branch_mode.rs",
+    "source_blob": "5caee10b2076c7fba9b7001ecd0cce45770d2634",
+    "production_functions": 45,
+    "production_comment_tokens": 66,
+    "passed": true
+  },
+  "module": {
+    "rank": 433,
+    "module": "gitbranchmode",
+    "source_path": "crates/git_ui/src/git_panel/branch_mode.rs",
+    "source_blob": "5caee10b2076c7fba9b7001ecd0cce45770d2634",
+    "production_functions": 45,
+    "production_comment_tokens": 66,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "gitbranchmode/branch_test.v",
+        "behavior_groups": 10,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "gitbranchmode/ownership_fixtures/base_move.v.txt",
+        "line": 9,
+        "diagnostic": "build/top800_after400_batch18/gitbranchmode/gitbranchmode_base_move.v:9:10: error: use of moved value: `base`; move occurs because `base` has type `gitbranchmode.BranchBase`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "gitbranchmode/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 10
+  },
+  "fingerprints": {
+    "gitbranchmode/branch.v": "0034e18c4219962468813f93ae85f764db78495dfc492682d573b8faba7b0f49",
+    "gitbranchmode/branch_test.v": "c7beca30950db335052bcb20234b7a57b16878794db38a93eb2178b3d769612d",
+    "gitbranchmode/comments.v": "338bfc0a3448be2d3a4a654e57b617568dc0d6328c25055beca155ca4885cee1",
+    "gitbranchmode/ownership_fixtures/base_move.v.txt": "4414da967a277af420990d56522f0ac53b2e0d82c76571655a5073f7520d468e",
+    "gitbranchmode/ownership_fixtures/ownership_positive.v.txt": "3b206743dc49f56943784596e1c0407631335854bc31cb7b12a44a5aac740588"
+  }
+}

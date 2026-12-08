@@ -1,0 +1,147 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 076d37f",
+    "launcher_version": "V 0.5.3 076d37f",
+    "revision": "076d37f0e3a365a2edf523bf477f37d21844a12c",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "076d37f",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e",
+    "ownership_executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch18.py": "288583ac9b411a55b61394bc1172ed9a3ec6cb64d87a4893a89aec1b69396fdb",
+    "scripts/audit_top800_after400_batch18.py": "5e7f8a13f90c66d0407c86f62f530f495741c5dd889dee117af7ca89f4995ea3",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/wgpucontext_translation.json": "6bf8910eef67cd226562e56fcdeb37af0e8dd71c390a95bb1e2fe19884e0c52c"
+  },
+  "source_audit": {
+    "rank": 446,
+    "module": "wgpucontext",
+    "source_path": "crates/gpui_wgpu/src/wgpu_context.rs",
+    "source_blob": "b7e545372daa696d83b98b018167aff2650c9a8f",
+    "production_functions": 32,
+    "production_comment_tokens": 52,
+    "passed": true
+  },
+  "module": {
+    "rank": 446,
+    "module": "wgpucontext",
+    "source_path": "crates/gpui_wgpu/src/wgpu_context.rs",
+    "source_blob": "b7e545372daa696d83b98b018167aff2650c9a8f",
+    "production_functions": 32,
+    "production_comment_tokens": 52,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "wgpucontext/behavior_test.v",
+        "behavior_groups": 9,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "wgpucontext/ownership_fixtures/borrow_escape.v.txt",
+        "line": 4,
+        "diagnostic": "build/top800_after400_batch18/wgpucontext/wgpucontext_borrow_escape.v:4:8: error: cannot return a reference to local storage `context`",
+        "passed": true
+      },
+      {
+        "fixture": "wgpucontext/ownership_fixtures/move.v.txt",
+        "line": 5,
+        "diagnostic": "build/top800_after400_batch18/wgpucontext/wgpucontext_move.v:5:9: error: use of moved value: `state`; move occurs because `state` has type `wgpucontext.DeviceErrorState`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "platformscheduler": {
+        "platformscheduler/adapters.v": "c05fcd57353103012c337f0ad28a7ede64e5f02daee8f8cbf66f9f3250b83e1e",
+        "platformscheduler/behavior_test.v": "177b13a203437d4f952f317cc83c72e068680be67762007a156733c860f5f9ac",
+        "platformscheduler/ownership_fixtures/clock_escape.v.txt": "22af19d5bbbf1b937632ae7e9e1414d455c0d535f7ae2650813107f7ff3929bf",
+        "platformscheduler/ownership_fixtures/positive.v.txt": "4e07d2edf760eab222b48c86158539e8450d64e2c2fb6df3734c52666e89956c",
+        "platformscheduler/ownership_fixtures/scheduler_move.v.txt": "dad80dfdd556f020ee4e11f0f6920a12288690bfd29df302e4e6f42aef068991",
+        "platformscheduler/scheduler.v": "5f368c096d256343a7c52e5107a44602f6b4e4839c0512040a792c0d92bd6ca9",
+        "platformscheduler/source_comments.v": "edea6780225d6d6fcf46252dd59f27671121ffdbe355eb1b3864696fa74c89c5"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "wgpucontext/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 9
+  },
+  "fingerprints": {
+    "wgpucontext/behavior_test.v": "86b1d46ef45a96cafab2efcd670dea9450bbb8a5e9bf99350644d8b0509303e8",
+    "wgpucontext/context.v": "2d52a9a298f94557f0ed7ec195f533f9bc29e9029d1775da961b651884891193",
+    "wgpucontext/fixture.h": "3c3a7b44f612d41b02bfbd25ae2b257a89094bc1c978bc5f8514384021775fc5",
+    "wgpucontext/native_mutex.h": "5293c3ee27a6aaf68210ef48a4aba4f6f88dc1be98922a500c80865e6e282712",
+    "wgpucontext/ownership_fixtures/borrow_escape.v.txt": "d986342c163b1b7182444c0e27c2b7fe6e8dda1219b4f67b0f27f7dd5b4303da",
+    "wgpucontext/ownership_fixtures/move.v.txt": "76f7b559dd5e73308e509db3f52f3377e9055813bba5ec0be05720c0e15f4483",
+    "wgpucontext/ownership_fixtures/positive.v.txt": "b0270b1905db8fd225fe59b4f52a1e9cf9e9b30be5ea5b2fb5b881f449867312",
+    "wgpucontext/source_comments.v": "5b095d148169535338958068ec7ab6427cc3eb6a7ec6ff268a25ad0b339934b2",
+    "wgpucontext/types.v": "e5b2de2494d1273ee5672b641895244e6035a06435ee5e4b08c6a86dce7ee940"
+  }
+}

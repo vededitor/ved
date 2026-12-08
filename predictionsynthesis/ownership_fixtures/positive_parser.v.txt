@@ -1,0 +1,12 @@
+module main
+import predictionsynthesis
+fn main() {
+	diff := '--- a/a.py\n+++ b/a.py\n@@ -1 +1 @@\n-before\n+after'.to_owned()
+	hunks := predictionsynthesis.split_into_hunks(&diff)
+	assert hunks.len == 1 && diff.contains('-before')
+	path := predictionsynthesis.extract_file_from_hunk(&hunks[0]) or {panic('missing path')}
+	assert path == 'a.py'
+	text := 'one\ntwo\nthree'.to_owned()
+	excerpt,offset := predictionsynthesis.extract_cursor_excerpt(&text,4)!
+	assert excerpt == text && offset == 4
+}

@@ -1,0 +1,10 @@
+module main
+import gitbranchmode
+fn consume(base gitbranchmode.BranchBase) {
+ assert base.default_lookup.get().id == 0
+}
+fn main() {
+ base := gitbranchmode.new_branch_base()
+ consume(base)
+ println(base.default_lookup_count) // expected: use of moved value: `base`
+}
