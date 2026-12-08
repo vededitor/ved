@@ -16,7 +16,7 @@ fn (mut editor Editor) replaceable_preview_tab() ?int {
 	return none
 }
 
-fn (mut editor Editor) open_project_preview(path string) ! {
+fn (mut editor Editor) open_file_preview(path string) ! {
 	mut origin := editor.navigation_location()
 	if index := editor.tab_for_path(&path) {
 		editor.activate_tab(index)
@@ -25,7 +25,6 @@ fn (mut editor Editor) open_project_preview(path string) ! {
 		editor.insert_preview_tab(tab, mut origin)
 		editor.clamp_reopened_viewport() or {}
 	}
-	editor.focus_project()
 	editor.record_navigation(origin)
 	editor.remember_recent_file(editor.active_tab)
 }

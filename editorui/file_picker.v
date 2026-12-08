@@ -105,18 +105,17 @@ fn (mut editor Editor) move_file_match(rows int) {
 	editor.needs_redraw = true
 }
 
-fn (mut editor Editor) open_file_match() {
+fn (mut editor Editor) open_file_match(preview bool) ! {
 	if editor.file_picker.matches.len == 0 { return }
 	id := editor.file_picker.matches[editor.file_picker.selected].id
 	relative := editor.file_picker.files.relative_path(id)
 	path := os.join_path(editor.file_picker.files.root, relative)
-	target := editorapp.document_path(&path) or {
-		editor.report(err.msg())
-		return
-	}
-	editor.open_file(target, false, none) or {
-		editor.report(err.msg())
-		return
+	target := editorapp.document_path(&path)!
+	if preview {
+		editor.open_file_preview(target)!
+		editor.focus_document()
+	} else {
+		editor.open_file(target, false, none)!
 	}
 	editor.dismiss_prompt()
 	editor.status = ''
@@ -163,7 +162,7 @@ fn (mut editor Editor) click_file_picker(x f64, y f64) {
 	if index < editor.file_picker.matches.len {
 		editor.file_picker.selected = index
 		editor.file_picker.moved = true
-		editor.open_file_match()
+		editor.open_file_match(false) or { editor.report(err.msg()) }
 	}
 }
 
@@ -201,7 +200,11 @@ fn (mut editor Editor) draw_file_picker() ! {
 	} else if editor.file_picker.matches.len == 0 {
 		'No matching files'
 	} else {
-		'↑ ↓  Select     Enter  Open     Esc  Close'
+		$if macos {
+			'Enter  Open     Option+Enter  Preview     Esc  Close'
+		} $else {
+			'↑ ↓  Select     Enter  Open     Esc  Close'
+		}
 	}
 	editor.window.draw_ui_text(&hint, left + 20, top + layout.height - 23, 12, editor.theme.muted)!
 }

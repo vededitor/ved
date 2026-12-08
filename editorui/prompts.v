@@ -292,6 +292,9 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 				editor.submit_line_prompt(modifiers == editorplatform.mod_shift)
 			} else if editor.prompt == .tab_picker && modifiers == editorplatform.mod_shift {
 				editor.activate_tab_match(editor.tab_picker.selected, true)
+			} else if editor.prompt == .file_picker {
+				preview := $if macos { modifiers == editorplatform.mod_alt } $else { false }
+				editor.open_file_match(preview) or { editor.report(err.msg()) }
 			} else {
 				editor.submit_prompt(control)
 			}
@@ -363,10 +366,6 @@ fn (mut editor Editor) submit_prompt(all bool) {
 		added := editor.tabs[editor.active_tab].document.set_bookmark_label(label)
 		editor.dismiss_prompt()
 		editor.report(if added { 'Bookmark added.' } else { 'Bookmark label updated.' })
-		return
-	}
-	if editor.prompt == .file_picker {
-		editor.open_file_match()
 		return
 	}
 	if editor.prompt == .project_search {

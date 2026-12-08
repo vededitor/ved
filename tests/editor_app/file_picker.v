@@ -83,4 +83,50 @@ fn check_file_picker(root &string) {
 	send(mut editor, platform.key_escape, 0, ''.to_owned())
 	assert editor.prompt == .none && editor.document().text() == 'edited config'
 	println('editor integration: incremental fuzzy file search, Unicode paths, duplicate names, and stale results passed')
+	$if macos { check_file_picker_previews(root) or { panic(err) } }
+}
+
+fn check_file_picker_previews(root &string) ! {
+	project := os.join_path(*root, 'file-picker-previews')
+	os.mkdir_all(project)!
+	for name in ['a.txt', 'b.txt', 'c.txt', 'obsolete.txt'] {
+		os.write_file(os.join_path(project, name), name)!
+	}
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	editor.open_path(project.clone())!
+	enter := platform.key_enter
+	alt := platform.mod_alt
+
+	open_picker(mut editor, 'no such file')
+	send(mut editor, enter, alt, '')
+	assert editor.prompt == .file_picker && editor.document().path.len == 0
+	send(mut editor, platform.key_escape, 0, '')
+	for name in ['a.txt', 'b.txt'] {
+		open_picker(mut editor, name.clone())
+		send(mut editor, enter, alt, '')
+		assert editor.prompt == .none && editor.document().text() == name
+	}
+	send(mut editor, `2`, platform.mod_super, '')
+	assert editor.document().text() == 'b.txt'
+
+	open_picker(mut editor, 'b.txt')
+	send(mut editor, enter, 0, '')
+	open_picker(mut editor, 'c.txt')
+	send(mut editor, enter, alt, '')
+	assert editor.document().text() == 'c.txt'
+	send(mut editor, `2`, platform.mod_super, '')
+	assert editor.document().text() == 'b.txt'
+	send(mut editor, 0, 0, 'edited ')
+	open_picker(mut editor, 'b.txt')
+	send(mut editor, enter, alt, '')
+	assert editor.document().text() == 'edited b.txt' && editor.document().is_dirty()
+
+	open_picker(mut editor, 'obsolete.txt')
+	os.rm(os.join_path(project, 'obsolete.txt'))!
+	send(mut editor, enter, alt, '')
+	assert editor.prompt == .file_picker && editor.status.contains('obsolete.txt')
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, `3`, platform.mod_super, '')
+	assert editor.document().text() == 'c.txt'
+	println('editor integration: Find File previews reuse one tab, keep explicitly opened files, and report stale results')
 }

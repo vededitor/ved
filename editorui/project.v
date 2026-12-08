@@ -398,7 +398,11 @@ fn (mut editor Editor) activate_project_entry(recursive bool, preview bool) {
 		return
 	}
 	if preview {
-		editor.open_project_preview(path) or { editor.report(err.msg()) }
+		editor.open_file_preview(path) or {
+			editor.report(err.msg())
+			return
+		}
+		editor.focus_project()
 	} else {
 		editor.open_file(path, false, none) or { editor.report(err.msg()) }
 	}

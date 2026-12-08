@@ -518,6 +518,19 @@ fn check_live_project_preview_tabs(directory &string) ! {
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().text() == ' c.txt'
 	println('editor integration: AppKit clicks, Space, and navigation history reuse the project preview tab')
+	for name in ['a.txt', 'b.txt'] {
+		assert C.zp_test_post_key(c'p', 35, 1) != 0
+		pump_appkit(mut editor, .key_down)
+		assert editor.prompt == .file_picker
+		send(mut editor, 0, 0, name.clone())
+		assert C.zp_test_post_key(c'\r', 36, 4) != 0
+		pump_appkit(mut editor, .key_down)
+		assert editor.prompt == .none && editor.document().text() == name
+	}
+	assert C.zp_test_post_key(c'3', 20, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == 'b.txt'
+	println('editor integration: native AppKit Option+Enter reuses the preview tab from Find File')
 }
 
 fn check_live_save_panel(directory &string) ! {
