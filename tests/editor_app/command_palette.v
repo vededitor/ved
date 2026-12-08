@@ -43,6 +43,29 @@ fn check_convert_case() ! {
 	println('editor integration: case conversion uses the word or selection and preserves Unicode, direction, and undo')
 }
 
+fn check_identifier_case_commands() ! {
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	original := 'HTTPServer2Name'
+	send(mut editor, 0, 0, original.clone())
+	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 5 })
+	caret := editor.document().cursor
+	for command, expected in {
+		'Convert to Snake Case': 'http_server_2_name'
+		'Convert to Kebab Case': 'http-server-2-name'
+		'Convert to Camel Case': 'httpServer2Name'
+		'Convert to Pascal Case': 'HttpServer2Name'
+	} {
+		open_command_palette(mut editor, command.clone())
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.prompt == .none && editor.document().text() == expected
+		assert editor.document().selected_text() == expected
+		send(mut editor, `z`, platform.mod_control, '')
+		assert editor.document().text() == original
+		assert editor.document().cursor == caret && !editor.document().has_selection()
+	}
+	println('editor integration: identifier case commands convert acronym and digit boundaries and undo as one edit')
+}
+
 fn check_command_palette(root &string) ! {
 	path := os.join_path(*root, 'palette.txt')
 	os.write_file(path, 'first\nsecond\n')!

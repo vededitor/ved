@@ -12,113 +12,117 @@ pub fn uppercase(text &string) string {
 	mut result := strings.new_builder(text.len)
 	defer { drop_owned(result) }
 	for ch in chars {
-		match ch {
-			rune(0xdf) { result.write_string('SS') }
-			rune(0x149) { result.write_string('\u02bcN') }
-			rune(0x1f0) { result.write_string('J\u030c') }
-			rune(0x390) { result.write_string('\u0399\u0308\u0301') }
-			rune(0x3b0) { result.write_string('\u03a5\u0308\u0301') }
-			rune(0x587) { result.write_string('\u0535\u0552') }
-			rune(0x1e96) { result.write_string('H\u0331') }
-			rune(0x1e97) { result.write_string('T\u0308') }
-			rune(0x1e98) { result.write_string('W\u030a') }
-			rune(0x1e99) { result.write_string('Y\u030a') }
-			rune(0x1e9a) { result.write_string('A\u02be') }
-			rune(0x1f50) { result.write_string('\u03a5\u0313') }
-			rune(0x1f52) { result.write_string('\u03a5\u0313\u0300') }
-			rune(0x1f54) { result.write_string('\u03a5\u0313\u0301') }
-			rune(0x1f56) { result.write_string('\u03a5\u0313\u0342') }
-			rune(0x1f80) { result.write_string('\u1f08\u0399') }
-			rune(0x1f81) { result.write_string('\u1f09\u0399') }
-			rune(0x1f82) { result.write_string('\u1f0a\u0399') }
-			rune(0x1f83) { result.write_string('\u1f0b\u0399') }
-			rune(0x1f84) { result.write_string('\u1f0c\u0399') }
-			rune(0x1f85) { result.write_string('\u1f0d\u0399') }
-			rune(0x1f86) { result.write_string('\u1f0e\u0399') }
-			rune(0x1f87) { result.write_string('\u1f0f\u0399') }
-			rune(0x1f88) { result.write_string('\u1f08\u0399') }
-			rune(0x1f89) { result.write_string('\u1f09\u0399') }
-			rune(0x1f8a) { result.write_string('\u1f0a\u0399') }
-			rune(0x1f8b) { result.write_string('\u1f0b\u0399') }
-			rune(0x1f8c) { result.write_string('\u1f0c\u0399') }
-			rune(0x1f8d) { result.write_string('\u1f0d\u0399') }
-			rune(0x1f8e) { result.write_string('\u1f0e\u0399') }
-			rune(0x1f8f) { result.write_string('\u1f0f\u0399') }
-			rune(0x1f90) { result.write_string('\u1f28\u0399') }
-			rune(0x1f91) { result.write_string('\u1f29\u0399') }
-			rune(0x1f92) { result.write_string('\u1f2a\u0399') }
-			rune(0x1f93) { result.write_string('\u1f2b\u0399') }
-			rune(0x1f94) { result.write_string('\u1f2c\u0399') }
-			rune(0x1f95) { result.write_string('\u1f2d\u0399') }
-			rune(0x1f96) { result.write_string('\u1f2e\u0399') }
-			rune(0x1f97) { result.write_string('\u1f2f\u0399') }
-			rune(0x1f98) { result.write_string('\u1f28\u0399') }
-			rune(0x1f99) { result.write_string('\u1f29\u0399') }
-			rune(0x1f9a) { result.write_string('\u1f2a\u0399') }
-			rune(0x1f9b) { result.write_string('\u1f2b\u0399') }
-			rune(0x1f9c) { result.write_string('\u1f2c\u0399') }
-			rune(0x1f9d) { result.write_string('\u1f2d\u0399') }
-			rune(0x1f9e) { result.write_string('\u1f2e\u0399') }
-			rune(0x1f9f) { result.write_string('\u1f2f\u0399') }
-			rune(0x1fa0) { result.write_string('\u1f68\u0399') }
-			rune(0x1fa1) { result.write_string('\u1f69\u0399') }
-			rune(0x1fa2) { result.write_string('\u1f6a\u0399') }
-			rune(0x1fa3) { result.write_string('\u1f6b\u0399') }
-			rune(0x1fa4) { result.write_string('\u1f6c\u0399') }
-			rune(0x1fa5) { result.write_string('\u1f6d\u0399') }
-			rune(0x1fa6) { result.write_string('\u1f6e\u0399') }
-			rune(0x1fa7) { result.write_string('\u1f6f\u0399') }
-			rune(0x1fa8) { result.write_string('\u1f68\u0399') }
-			rune(0x1fa9) { result.write_string('\u1f69\u0399') }
-			rune(0x1faa) { result.write_string('\u1f6a\u0399') }
-			rune(0x1fab) { result.write_string('\u1f6b\u0399') }
-			rune(0x1fac) { result.write_string('\u1f6c\u0399') }
-			rune(0x1fad) { result.write_string('\u1f6d\u0399') }
-			rune(0x1fae) { result.write_string('\u1f6e\u0399') }
-			rune(0x1faf) { result.write_string('\u1f6f\u0399') }
-			rune(0x1fb2) { result.write_string('\u1fba\u0399') }
-			rune(0x1fb3) { result.write_string('\u0391\u0399') }
-			rune(0x1fb4) { result.write_string('\u0386\u0399') }
-			rune(0x1fb6) { result.write_string('\u0391\u0342') }
-			rune(0x1fb7) { result.write_string('\u0391\u0342\u0399') }
-			rune(0x1fbc) { result.write_string('\u0391\u0399') }
-			rune(0x1fc2) { result.write_string('\u1fca\u0399') }
-			rune(0x1fc3) { result.write_string('\u0397\u0399') }
-			rune(0x1fc4) { result.write_string('\u0389\u0399') }
-			rune(0x1fc6) { result.write_string('\u0397\u0342') }
-			rune(0x1fc7) { result.write_string('\u0397\u0342\u0399') }
-			rune(0x1fcc) { result.write_string('\u0397\u0399') }
-			rune(0x1fd2) { result.write_string('\u0399\u0308\u0300') }
-			rune(0x1fd3) { result.write_string('\u0399\u0308\u0301') }
-			rune(0x1fd6) { result.write_string('\u0399\u0342') }
-			rune(0x1fd7) { result.write_string('\u0399\u0308\u0342') }
-			rune(0x1fe2) { result.write_string('\u03a5\u0308\u0300') }
-			rune(0x1fe3) { result.write_string('\u03a5\u0308\u0301') }
-			rune(0x1fe4) { result.write_string('\u03a1\u0313') }
-			rune(0x1fe6) { result.write_string('\u03a5\u0342') }
-			rune(0x1fe7) { result.write_string('\u03a5\u0308\u0342') }
-			rune(0x1ff2) { result.write_string('\u1ffa\u0399') }
-			rune(0x1ff3) { result.write_string('\u03a9\u0399') }
-			rune(0x1ff4) { result.write_string('\u038f\u0399') }
-			rune(0x1ff6) { result.write_string('\u03a9\u0342') }
-			rune(0x1ff7) { result.write_string('\u03a9\u0342\u0399') }
-			rune(0x1ffc) { result.write_string('\u03a9\u0399') }
-			rune(0xfb00) { result.write_string('FF') }
-			rune(0xfb01) { result.write_string('FI') }
-			rune(0xfb02) { result.write_string('FL') }
-			rune(0xfb03) { result.write_string('FFI') }
-			rune(0xfb04) { result.write_string('FFL') }
-			rune(0xfb05) { result.write_string('ST') }
-			rune(0xfb06) { result.write_string('ST') }
-			rune(0xfb13) { result.write_string('\u0544\u0546') }
-			rune(0xfb14) { result.write_string('\u0544\u0535') }
-			rune(0xfb15) { result.write_string('\u0544\u053b') }
-			rune(0xfb16) { result.write_string('\u054e\u0546') }
-			rune(0xfb17) { result.write_string('\u0544\u053d') }
-			else { result.write_rune(unicode.to_upper(ch)) }
-		}
+		write_uppercase_rune(mut result, ch)
 	}
 	return result.str()
+}
+
+fn write_uppercase_rune(mut result strings.Builder, ch rune) {
+	match ch {
+		rune(0xdf) { result.write_string('SS') }
+		rune(0x149) { result.write_string('\u02bcN') }
+		rune(0x1f0) { result.write_string('J\u030c') }
+		rune(0x390) { result.write_string('\u0399\u0308\u0301') }
+		rune(0x3b0) { result.write_string('\u03a5\u0308\u0301') }
+		rune(0x587) { result.write_string('\u0535\u0552') }
+		rune(0x1e96) { result.write_string('H\u0331') }
+		rune(0x1e97) { result.write_string('T\u0308') }
+		rune(0x1e98) { result.write_string('W\u030a') }
+		rune(0x1e99) { result.write_string('Y\u030a') }
+		rune(0x1e9a) { result.write_string('A\u02be') }
+		rune(0x1f50) { result.write_string('\u03a5\u0313') }
+		rune(0x1f52) { result.write_string('\u03a5\u0313\u0300') }
+		rune(0x1f54) { result.write_string('\u03a5\u0313\u0301') }
+		rune(0x1f56) { result.write_string('\u03a5\u0313\u0342') }
+		rune(0x1f80) { result.write_string('\u1f08\u0399') }
+		rune(0x1f81) { result.write_string('\u1f09\u0399') }
+		rune(0x1f82) { result.write_string('\u1f0a\u0399') }
+		rune(0x1f83) { result.write_string('\u1f0b\u0399') }
+		rune(0x1f84) { result.write_string('\u1f0c\u0399') }
+		rune(0x1f85) { result.write_string('\u1f0d\u0399') }
+		rune(0x1f86) { result.write_string('\u1f0e\u0399') }
+		rune(0x1f87) { result.write_string('\u1f0f\u0399') }
+		rune(0x1f88) { result.write_string('\u1f08\u0399') }
+		rune(0x1f89) { result.write_string('\u1f09\u0399') }
+		rune(0x1f8a) { result.write_string('\u1f0a\u0399') }
+		rune(0x1f8b) { result.write_string('\u1f0b\u0399') }
+		rune(0x1f8c) { result.write_string('\u1f0c\u0399') }
+		rune(0x1f8d) { result.write_string('\u1f0d\u0399') }
+		rune(0x1f8e) { result.write_string('\u1f0e\u0399') }
+		rune(0x1f8f) { result.write_string('\u1f0f\u0399') }
+		rune(0x1f90) { result.write_string('\u1f28\u0399') }
+		rune(0x1f91) { result.write_string('\u1f29\u0399') }
+		rune(0x1f92) { result.write_string('\u1f2a\u0399') }
+		rune(0x1f93) { result.write_string('\u1f2b\u0399') }
+		rune(0x1f94) { result.write_string('\u1f2c\u0399') }
+		rune(0x1f95) { result.write_string('\u1f2d\u0399') }
+		rune(0x1f96) { result.write_string('\u1f2e\u0399') }
+		rune(0x1f97) { result.write_string('\u1f2f\u0399') }
+		rune(0x1f98) { result.write_string('\u1f28\u0399') }
+		rune(0x1f99) { result.write_string('\u1f29\u0399') }
+		rune(0x1f9a) { result.write_string('\u1f2a\u0399') }
+		rune(0x1f9b) { result.write_string('\u1f2b\u0399') }
+		rune(0x1f9c) { result.write_string('\u1f2c\u0399') }
+		rune(0x1f9d) { result.write_string('\u1f2d\u0399') }
+		rune(0x1f9e) { result.write_string('\u1f2e\u0399') }
+		rune(0x1f9f) { result.write_string('\u1f2f\u0399') }
+		rune(0x1fa0) { result.write_string('\u1f68\u0399') }
+		rune(0x1fa1) { result.write_string('\u1f69\u0399') }
+		rune(0x1fa2) { result.write_string('\u1f6a\u0399') }
+		rune(0x1fa3) { result.write_string('\u1f6b\u0399') }
+		rune(0x1fa4) { result.write_string('\u1f6c\u0399') }
+		rune(0x1fa5) { result.write_string('\u1f6d\u0399') }
+		rune(0x1fa6) { result.write_string('\u1f6e\u0399') }
+		rune(0x1fa7) { result.write_string('\u1f6f\u0399') }
+		rune(0x1fa8) { result.write_string('\u1f68\u0399') }
+		rune(0x1fa9) { result.write_string('\u1f69\u0399') }
+		rune(0x1faa) { result.write_string('\u1f6a\u0399') }
+		rune(0x1fab) { result.write_string('\u1f6b\u0399') }
+		rune(0x1fac) { result.write_string('\u1f6c\u0399') }
+		rune(0x1fad) { result.write_string('\u1f6d\u0399') }
+		rune(0x1fae) { result.write_string('\u1f6e\u0399') }
+		rune(0x1faf) { result.write_string('\u1f6f\u0399') }
+		rune(0x1fb2) { result.write_string('\u1fba\u0399') }
+		rune(0x1fb3) { result.write_string('\u0391\u0399') }
+		rune(0x1fb4) { result.write_string('\u0386\u0399') }
+		rune(0x1fb6) { result.write_string('\u0391\u0342') }
+		rune(0x1fb7) { result.write_string('\u0391\u0342\u0399') }
+		rune(0x1fbc) { result.write_string('\u0391\u0399') }
+		rune(0x1fc2) { result.write_string('\u1fca\u0399') }
+		rune(0x1fc3) { result.write_string('\u0397\u0399') }
+		rune(0x1fc4) { result.write_string('\u0389\u0399') }
+		rune(0x1fc6) { result.write_string('\u0397\u0342') }
+		rune(0x1fc7) { result.write_string('\u0397\u0342\u0399') }
+		rune(0x1fcc) { result.write_string('\u0397\u0399') }
+		rune(0x1fd2) { result.write_string('\u0399\u0308\u0300') }
+		rune(0x1fd3) { result.write_string('\u0399\u0308\u0301') }
+		rune(0x1fd6) { result.write_string('\u0399\u0342') }
+		rune(0x1fd7) { result.write_string('\u0399\u0308\u0342') }
+		rune(0x1fe2) { result.write_string('\u03a5\u0308\u0300') }
+		rune(0x1fe3) { result.write_string('\u03a5\u0308\u0301') }
+		rune(0x1fe4) { result.write_string('\u03a1\u0313') }
+		rune(0x1fe6) { result.write_string('\u03a5\u0342') }
+		rune(0x1fe7) { result.write_string('\u03a5\u0308\u0342') }
+		rune(0x1ff2) { result.write_string('\u1ffa\u0399') }
+		rune(0x1ff3) { result.write_string('\u03a9\u0399') }
+		rune(0x1ff4) { result.write_string('\u038f\u0399') }
+		rune(0x1ff6) { result.write_string('\u03a9\u0342') }
+		rune(0x1ff7) { result.write_string('\u03a9\u0342\u0399') }
+		rune(0x1ffc) { result.write_string('\u03a9\u0399') }
+		rune(0xfb00) { result.write_string('FF') }
+		rune(0xfb01) { result.write_string('FI') }
+		rune(0xfb02) { result.write_string('FL') }
+		rune(0xfb03) { result.write_string('FFI') }
+		rune(0xfb04) { result.write_string('FFL') }
+		rune(0xfb05) { result.write_string('ST') }
+		rune(0xfb06) { result.write_string('ST') }
+		rune(0xfb13) { result.write_string('\u0544\u0546') }
+		rune(0xfb14) { result.write_string('\u0544\u0535') }
+		rune(0xfb15) { result.write_string('\u0544\u053b') }
+		rune(0xfb16) { result.write_string('\u054e\u0546') }
+		rune(0xfb17) { result.write_string('\u0544\u053d') }
+		else { result.write_rune(unicode.to_upper(ch)) }
+	}
 }
 
 pub fn lowercase(text &string) string {
@@ -126,29 +130,32 @@ pub fn lowercase(text &string) string {
 	defer { drop_owned(chars) }
 	mut result := strings.new_builder(text.len)
 	defer { drop_owned(result) }
-	for index, ch in chars {
-		if ch == rune(0x03a3) {
+	for i in 0 .. chars.len {
+		write_lowercase_rune(mut result, &chars, i, 0, chars.len)
+	}
+	return result.str()
+}
+
+fn write_lowercase_rune(mut result strings.Builder, chars &[]rune, index int, start int, end int) {
+	match chars[index] {
+		rune(0x03a3) {
 			mut before := false
 			mut after := false
-			for i := index - 1; i >= 0; i-- {
+			for i := index - 1; i >= start; i-- {
 				if editing_case_ignorable(chars[i]) { continue }
 				before = editing_cased_property(chars[i])
 				break
 			}
-			for i := index + 1; i < chars.len; i++ {
+			for i in index + 1 .. end {
 				if editing_case_ignorable(chars[i]) { continue }
 				after = editing_cased_property(chars[i])
 				break
 			}
 			result.write_rune(if before && !after { `ς` } else { `σ` })
-			continue
 		}
-		match ch {
-			rune(0x130) { result.write_string('i\u0307') }
-			else { result.write_rune(unicode.to_lower(ch)) }
-		}
+		rune(0x130) { result.write_string('i\u0307') }
+		else { result.write_rune(unicode.to_lower(chars[index])) }
 	}
-	return result.str()
 }
 
 fn editing_case_ignorable(ch rune) bool {

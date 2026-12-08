@@ -6,105 +6,15 @@ import encoding.utf8
 import rand
 import textcase
 
-// The Rust convert_case dependency is represented by this owned adapter.
-// Word boundaries are lower/upper, acronym, letter/digit, and the default
-// space, underscore, and hyphen separators; original line margins survive.
-pub enum EditingCase {
-	title
-	snake
-	kebab
-	upper_camel
-	lower_camel
-	sentence
-}
+pub type EditingCase = textcase.Style
 
 fn editing_is_upper(ch rune) bool {
 	return textcase.is_upper(ch)
 }
 
-fn editing_is_lower(ch rune) bool {
-	return textcase.is_lower(ch)
-}
-
 fn editing_upper(text string) string { return textcase.uppercase(&text) }
 
 fn editing_lower(text string) string { return textcase.lowercase(&text) }
-
-fn editing_case_words(text string) []string {
-	chars := text.runes()
-	mut words := []string{}
-	mut current := []rune{}
-	for i, ch in chars {
-		if ch == ` ` || ch == `_` || ch == `-` {
-			if current.len > 0 {
-				words << current.clone().string()
-				current.clear()
-			}
-			continue
-		}
-		if i > 0 && current.len > 0 {
-			previous := chars[i - 1]
-			previous_digit := previous >= `0` && previous <= `9`
-			digit := ch >= `0` && ch <= `9`
-			letter_to_digit := digit && (editing_is_upper(previous) || editing_is_lower(previous))
-			digit_to_letter := previous_digit && (editing_is_upper(ch) || editing_is_lower(ch))
-			lower_to_upper := editing_is_lower(previous) && editing_is_upper(ch)
-			acronym_end := editing_is_upper(previous) && editing_is_upper(ch) && i + 1 < chars.len && editing_is_lower(chars[i + 1])
-			if letter_to_digit || digit_to_letter || lower_to_upper || acronym_end {
-				words << current.clone().string()
-				current.clear()
-			}
-		}
-		current << ch
-	}
-	if current.len > 0 { words << current.clone().string() }
-	return words
-}
-
-fn editing_capitalize(text string) string {
-	chars := text.runes()
-	if chars.len == 0 { return '' }
-	return editing_upper(chars[0].str()) + editing_lower(chars[1..].string())
-}
-
-fn editing_case(text string, style EditingCase) string {
-	words := editing_case_words(text)
-	mut result := []string{}
-	for i, word in words {
-		result << match style {
-			.title, .upper_camel { editing_capitalize(word) }
-			.lower_camel {
-				if i == 0 { editing_lower(word) } else { editing_capitalize(word) }
-			}
-			.sentence {
-				if i == 0 { editing_capitalize(word) } else { editing_lower(word) }
-			}
-			else { editing_lower(word) }
-		}
-	}
-	separator := match style {
-		.title, .sentence { ' ' }
-		.snake { '_' }
-		.kebab { '-' }
-		else { '' }
-	}
-	return result.join(separator)
-}
-
-// editor.rs:7382. Whitespace preservation is per line, not over the whole
-// selection. This also preserves empty and whitespace-only lines verbatim.
-fn editing_convert_text_case(text string, style EditingCase) string {
-	mut lines := []string{}
-	for line in text.split('\n') {
-		chars := line.runes()
-		mut start := 0
-		for start < chars.len && utf8.is_space(chars[start]) { start++ }
-		mut end := chars.len
-		for end > start && utf8.is_space(chars[end - 1]) { end-- }
-		lines << chars[..start].string() + editing_case(chars[start..end].string(), style) + chars[end..].string()
-	}
-	return lines.join('\n')
-}
 
 // editor.rs:7442. Strictly overlapping ranges coalesce; touching words remain
 // separate selections. Anchors are captured before the edit batch.
@@ -365,27 +275,27 @@ pub fn (mut e Editor) convert_to_lower_case(mut window EditorWindow, mut cx Edit
 }
 
 pub fn (mut e Editor) convert_to_title_case(mut window EditorWindow, mut cx EditorContext) {
-	e.manipulate_text(fn (s string) string { return editing_convert_text_case(s, .title) }, mut window, mut cx)
+	e.manipulate_text(fn (s string) string { return textcase.convert(&s, .title) }, mut window, mut cx)
 }
 
 pub fn (mut e Editor) convert_to_snake_case(mut window EditorWindow, mut cx EditorContext) {
-	e.manipulate_text(fn (s string) string { return editing_convert_text_case(s, .snake) }, mut window, mut cx)
+	e.manipulate_text(fn (s string) string { return textcase.convert(&s, .snake) }, mut window, mut cx)
 }
 
 pub fn (mut e Editor) convert_to_kebab_case(mut window EditorWindow, mut cx EditorContext) {
-	e.manipulate_text(fn (s string) string { return editing_convert_text_case(s, .kebab) }, mut window, mut cx)
+	e.manipulate_text(fn (s string) string { return textcase.convert(&s, .kebab) }, mut window, mut cx)
 }
 
 pub fn (mut e Editor) convert_to_upper_camel_case(mut window EditorWindow, mut cx EditorContext) {
-	e.manipulate_text(fn (s string) string { return editing_convert_text_case(s, .upper_camel) }, mut window, mut cx)
+	e.manipulate_text(fn (s string) string { return textcase.convert(&s, .upper_camel) }, mut window, mut cx)
 }
 
 pub fn (mut e Editor) convert_to_lower_camel_case(mut window EditorWindow, mut cx EditorContext) {
-	e.manipulate_text(fn (s string) string { return editing_convert_text_case(s, .lower_camel) }, mut window, mut cx)
+	e.manipulate_text(fn (s string) string { return textcase.convert(&s, .lower_camel) }, mut window, mut cx)
 }
 
 pub fn (mut e Editor) convert_to_sentence_case(mut window EditorWindow, mut cx EditorContext) {
-	e.manipulate_text(fn (s string) string { return editing_convert_text_case(s, .sentence) }, mut window, mut cx)
+	e.manipulate_text(fn (s string) string { return textcase.convert(&s, .sentence) }, mut window, mut cx)
 }
 
 pub fn (mut e Editor) convert_to_opposite_case(mut window EditorWindow, mut cx EditorContext) {

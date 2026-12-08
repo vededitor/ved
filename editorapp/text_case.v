@@ -5,12 +5,16 @@ import textbuffer as tb
 import textcase
 
 pub fn (mut d Document) convert_case(range SelectionRange, uppercase bool) ! {
+	d.convert_text_case(range, if uppercase { .uppercase } else { .lowercase })!
+}
+
+pub fn (mut d Document) convert_text_case(range SelectionRange, style textcase.Style) ! {
 	if d.read_only { return error('The document is read-only.') }
 	d.validate_edit_range(range.start, range.end)!
 	if range.start == range.end { return }
 	original := d.text_range(range.start, range.end)
 	defer { drop_owned(original) }
-	converted := if uppercase { textcase.uppercase(&original) } else { textcase.lowercase(&original) }
+	converted := textcase.convert(&original, style)
 	if original == converted {
 		drop_owned(converted)
 		return

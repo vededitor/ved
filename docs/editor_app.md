@@ -120,6 +120,11 @@ and preserve the saved Find query.
 **Convert to Uppercase** and **Convert to Lowercase** leave changed text
 selected. One Undo restores the original text and caret or selection.
 
+**Convert to Snake Case**, **Convert to Kebab Case**, **Convert to Camel Case**,
+and **Convert to Pascal Case** use the same selection and Undo behavior.
+For example, `HTTPServer2Name` becomes `http_server_2_name` in snake case.
+Multiline selections keep each line's leading and trailing whitespace.
+
 The **Command Palette** lists editor actions and their shortcuts. Type part of
 a command name to filter the list, then use the arrow keys and Enter or click a
 result. Escape returns to the editor or project sidebar.
@@ -899,6 +904,13 @@ documents, backward selections, and undo and redo. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 68f8f76** at source revision
 `68f8f76644cb88b36a0edb5e31317913df9feb48`.
+
+Identifier case conversion passed live Linux arm64 X11 checks for all four
+palette commands and Undo. Document and integration tests covered acronym and
+digit boundaries, combining marks, CRLF documents, and backward selections.
+The macOS AppKit suite, ownership checks, and ASan/UBSan passed with unmodified
+upstream **V 0.5.3 7d02ab2** at source revision
+`7d02ab2a96a062e34d64a5f0013309f479e7b9d2`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

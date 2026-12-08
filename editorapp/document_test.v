@@ -461,6 +461,20 @@ fn test_convert_case_across_lines_handles_mappings_that_change_utf8_width() {
 	assert document.undo() && document.selected_text() == 'Kelvin\n𐐀'
 }
 
+fn test_identifier_case_preserves_line_margins_combining_marks_and_backward_selection() {
+	original := ' \tHTTPServer2Name  \n\tcafe\u0301Value\t\n \t\n  ΣΧ-ΟΣ \n'
+	mut document := new_document(original.replace('\n', '\r\n')) or { panic(err) }
+	document.select_range(document.len(), 0)
+	document.convert_text_case(document.selection_range(), .snake) or { panic(err) }
+	expected := ' \thttp_server_2_name  \n\tcafe\u0301_value\t\n \t\n  σχ_ος \n'
+	assert document.text() == expected && document.selected_text() == expected
+	assert document.cursor == 0 && document.anchor == expected.len
+	assert document.line_ending_label() == 'CRLF'
+	assert document.undo() && document.selected_text() == original
+	assert document.cursor == 0 && document.anchor == original.len
+	assert document.redo() && document.selected_text() == expected
+}
+
 fn test_matching_brackets_skips_multiline_comments_and_strings() {
 	mut document := new_document('fn f() {\n  // } [\n  /* ([\n     } ] */\n  print("}")\n  items := ([foo])\n}\n') or { panic(err) }
 	document.path = 'code.v'
