@@ -1,0 +1,9 @@
+module main
+import copilotresponses
+import sync.arc
+fn main() {
+ request := copilotresponses.Request{model:'model'.to_owned()}
+ mut host := copilotresponses.MissingHost{}
+ _ := copilotresponses.stream_response(arc.new(copilotresponses.HttpClient{}),'t','url',request,false,copilotresponses.ChatLocation{},mut host) or { copilotresponses.EventStream{} }
+ println(request.json()) // expected: use of moved value
+}

@@ -1,0 +1,122 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 de05a77",
+    "launcher_version": "V 0.5.3 de05a77",
+    "revision": "de05a774137c75386d2bac3ea7ada2a53b23bea6",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "ownership_entrypoint": "v",
+    "ownership_checker": "built_into_managed_compiler_by_update_v.sh",
+    "embedded_revision": "de05a77",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "-version and compiled @VCURRENTHASH identity probe",
+    "executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea",
+    "ownership_executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "VJOBS": "2",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch1.py": "8d3667550e3188da8dba3cb71b64e6e3acecbd46ebe46f2ab1e828ebbe29e512",
+    "scripts/audit_after800_batch1.py": "203be5b17518e7e99fba3e5a0e81f064ea2a49e271d9f85e2f12cec62b82ef1b",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/copilotresponses_translation.json": "7dcf710be849cf021281cfeccc5f36ccb8c9c0f62a744f7e9a375f5b36b887c2"
+  },
+  "source_audit": {
+    "rank": 817,
+    "module": "copilotresponses",
+    "source_path": "crates/copilot_chat/src/responses.rs",
+    "source_blob": "597b058146e425b9a49d9f5f39e51357bdef9fdf",
+    "production_functions": 1,
+    "production_comment_tokens": 2,
+    "passed": true
+  },
+  "module": {
+    "rank": 817,
+    "module": "copilotresponses",
+    "source_path": "crates/copilot_chat/src/responses.rs",
+    "source_blob": "597b058146e425b9a49d9f5f39e51357bdef9fdf",
+    "production_functions": 1,
+    "production_comment_tokens": 2,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "copilotresponses/behavior_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "copilotresponses/ownership_fixtures/request_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/after800_batch1/copilotresponses/copilotresponses_request_move.v:8:10: error: use of moved value: `request`; move occurs because `request` has type `copilotresponses.Request`, which does not implement `Copy`; value moved into function `copilotresponses.stream_response`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "copilotresponses/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "copilotresponses/behavior_test.v": "4600f1859c5ac4d414cdea8407a8138415b01c8ad8f940dde9c0bb2b75f96176",
+    "copilotresponses/decode.v": "0454838a79f449119e359aed73138f0cfa558b6529dd2e1c3933a84005553c96",
+    "copilotresponses/encode.v": "429bfd4003317350dae5af79c24069dcf049cf5cc22d0533a3294dd890de5e00",
+    "copilotresponses/ownership_fixtures/positive.v.txt": "ce3ff73c5dfd02f2d1ae567c2809c45e970dcf2873ca24b6cd07e7e8abd91b15",
+    "copilotresponses/ownership_fixtures/request_move.v.txt": "49e2284861e0a01dd5fefe62333a2af53272939865628f0a5b2f69f11cc4e063",
+    "copilotresponses/stream.v": "44000d4d97a177e8aaf380363a2aff4e2394decc6b96b9d614d9e44bee0ceae8",
+    "copilotresponses/types.v": "04bc3f283d6c92cc1e10a7790f66b4935d50805f2d186fd67e2d98c58ab7aa58"
+  }
+}
