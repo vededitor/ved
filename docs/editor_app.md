@@ -385,9 +385,10 @@ On macOS, the physical Ctrl+G shortcut also opens it. Tab fills in the
 current caret position. Enter a line number, a `line:column` pair, a range
 like `12-15` to select whole lines, or an offset like `+5` or `-3` relative
 to the current line. Lines and Unicode scalar columns start at 1. The
-editor previews the destination as you type and pans horizontally when the
-requested column is outside the view. Press Enter to jump, or press
-Escape or click outside the dialog to restore the original view. Use
+editor previews the destination as you type. It highlights every visible row
+in a range and pans horizontally when the requested column is outside the view.
+Press Enter to jump. Press Escape or click outside the dialog to restore the
+original view. Use
 **Go Back** to return to the earlier caret position after a jump.
 
 **Go to Symbol in File** searches the current V or Rust buffer, including
@@ -990,6 +991,11 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+Go to Line range previews passed macOS and Linux arm64 integration checks for
+wrapped rows and ranges extending past the end of a file. AppKit, X11,
+ownership, and ASan/UBSan checks passed with unmodified upstream
+**V 0.5.3 144d3f4** at source revision `144d3f41ac0c363bbc10410431baeabf3637f2cf`.
 
 Go to Line's horizontal preview passed the macOS and Linux arm64 integration
 checks for off-screen columns and restoring the viewport on Escape. Live

@@ -213,10 +213,8 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 
 pub fn (mut editor Editor) go_to_location(location editorapp.FileLocation) {
 	document := &editor.tabs[editor.active_tab].document
-	last_row := document.line_count() - 1
-	row := clamped_location_index(location.line, last_row)
-	if end_line := location.end_line {
-		end_row := imax(row, clamped_location_index(end_line, last_row))
+	row, end_row := location_rows(&location, document.line_count() - 1)
+	if location.end_line != none {
 		anchor := document.line_start(end_row + 1)
 		cursor := document.line_start(row)
 		editor.reveal_selection(anchor, cursor)
@@ -253,6 +251,14 @@ fn (mut editor Editor) reveal_selection(anchor int, cursor int) {
 fn clamped_location_index(one_based u32, last int) int {
 	index := i64(one_based) - 1
 	return if index > i64(last) { last } else { imax(0, int(index)) }
+}
+
+fn location_rows(location &editorapp.FileLocation, last int) (int, int) {
+	first := clamped_location_index(location.line, last)
+	if end_line := location.end_line {
+		return first, imax(first, clamped_location_index(end_line, last))
+	}
+	return first, first
 }
 
 fn (mut editor Editor) cluster_target(direction int) !int {

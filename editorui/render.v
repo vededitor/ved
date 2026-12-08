@@ -62,11 +62,10 @@ pub fn (mut editor Editor) frame() ! {
 	} else {
 		?editorapp.BracketMatch(none)
 	}
-	preview_row := if target := preview { target.line.row } else { -1 }
 	show_active_line := editor.theme.active_line.a > 0 && selected.start == selected.end
-	if preview_row >= 0 || show_active_line {
+	if preview != none || show_active_line {
 		for index, line in lines {
-			is_preview := line.row == preview_row
+			is_preview := if target := preview { line.row >= target.line.row && line.row <= target.last_row } else { false }
 			if !is_preview && (!show_active_line || line.row != cursor.row) { continue }
 			y := viewport.y + f64(index) * editor.line_height
 			editor.window.fill_rect(editorplatform.Rect{

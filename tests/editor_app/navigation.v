@@ -352,6 +352,7 @@ fn check_go_to_line_preview() ! {
 	assert editor.document().cursor == 0 && editor.document().revision() == revision
 	println('editor integration: Go to Line preview, relative offsets, cancel, and Tab completion passed')
 	check_go_to_line_horizontal_preview()!
+	check_go_to_line_range_preview()!
 }
 
 fn check_go_to_line_horizontal_preview() ! {
@@ -375,6 +376,38 @@ fn check_go_to_line_horizontal_preview() ! {
 		assert editor.window.pixel_checksum()! == before
 	}
 	println('editor integration: Go to Line reveals off-screen columns and restores horizontal scrolling on Escape')
+}
+
+fn line_range_preview_checksum(mut editor editorui.Editor, range string, hide_help bool) !u64 {
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, range)
+	editor.frame()!
+	// Cover the input text for all comparisons, and mask the help text when
+	// checking that a different range changes the document preview itself.
+	mask_height := if hide_help { 68 } else { 38 }
+	editor.window.fill_rect(platform.Rect{ x: 44, y: 77, width: 392, height: mask_height }, platform.Color{})!
+	checksum := editor.window.pixel_checksum()!
+	send(mut editor, platform.key_escape, 0, '')
+	return checksum
+}
+
+fn check_go_to_line_range_preview() ! {
+	wrapped := 'wrapped '.repeat(10)
+	text := 'first\n${wrapped}\nthird\nfourth\nlast'
+	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(480, 320)!, 480, 320)!
+	send(mut editor, `z`, platform.mod_control | platform.mod_alt, '')
+	send(mut editor, platform.key_end, platform.mod_shift, '')
+	editor.frame()!
+	before := editor.window.pixel_checksum()!
+	single_line := line_range_preview_checksum(mut editor, '2-2', true)!
+	whole_range := line_range_preview_checksum(mut editor, '2-5', true)!
+	assert whole_range != single_line
+	through_end := line_range_preview_checksum(mut editor, '2-5', false)!
+	assert line_range_preview_checksum(mut editor, '2-4294967295', false)! == through_end
+	assert editor.document().selected_text() == 'first'
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == before
+	println('editor integration: Go to Line highlights the visible range and clamps it at the last line')
 }
 
 fn check_status_line_navigation() ! {

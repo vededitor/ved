@@ -22,21 +22,22 @@ fn (editor &Editor) line_query(cursor editorapp.Position) ?LineQuery {
 
 struct LinePreview implements Copy {
 	line     DisplayLine
+	last_row int
 	scroll_x f64
 }
 
 fn (mut editor Editor) line_preview(location editorapp.FileLocation) !LinePreview {
 	active := editor.active_tab
 	document := &editor.tabs[active].document
-	row := clamped_location_index(location.line, document.line_count() - 1)
+	row, last_row := location_rows(&location, document.line_count() - 1)
 	column := clamped_location_index(location.column, document.line_end(row) - document.line_start(row))
 	offset := document.offset_at(row, column) - document.line_start(row)
 	line := editor.display_line(row, offset)!
-	if editor.tabs[active].soft_wrap { return LinePreview{ line: line } }
+	if editor.tabs[active].soft_wrap { return LinePreview{ line: line, last_row: last_row } }
 	text := editor.display_text(line)
 	defer { drop_owned(text) }
 	x := editor.window.caret_x(&text, editor.font_size, offset)!
-	return LinePreview{ line: line, scroll_x: editor.horizontal_offset_to_reveal(x) }
+	return LinePreview{ line: line, last_row: last_row, scroll_x: editor.horizontal_offset_to_reveal(x) }
 }
 
 fn (editor &Editor) line_prompt_bounds() editorplatform.Rect {
@@ -74,8 +75,10 @@ fn (editor &Editor) line_prompt_help(cursor editorapp.Position) string {
 			sign := if offset >= 0 { '+' } else { '' }
 			return 'Go to line ${location.line} (${sign}${offset} from current)'
 		}
-		if end := location.end_line {
-			return 'Select lines ${location.line}–${end}'
+		if location.end_line != none {
+			first, last := location_rows(&location, editor.document().line_count() - 1)
+			if first == last { return 'Select line ${first + 1}' }
+			return 'Select lines ${first + 1}–${last + 1}'
 		}
 		if editor.prompt_text.contains(':') {
 			return 'Go to line ${location.line}, character ${location.column}'
