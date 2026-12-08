@@ -1,0 +1,9 @@
+# Extension builder translation
+
+All thirteen production functions and their source comments are retained. The V implementation preserves Rust/C command construction, target installation, git checkout/fetch precedence, grammar freshness rules, explicit and cached WASI SDK selection, version checks, download/extraction/cleanup order, component custom-section filtering, and manifest API-version propagation.
+
+`ExtensionBuilder` owns its cache path and an `arc.Arc[Host]`. Clone is explicit and increments shared ownership; functions borrow builders, paths and manifests, while mutation uses `mut`. `CompilationPlan` owns a builder clone and a manifest snapshot. Its executor hook corresponds to `try_join_all` or `buffered(limit)` in the missing futures runtime; integrations must honor bounded/unbounded concurrency, call `resolve_sdk()` once as a shared lazy task when grammar jobs need it, and fail/cancel remaining jobs on errors. Each `run_job` contains the translated Rust or grammar task body. The default executor reports unavailable rather than running a fabricated successful build.
+
+Typed host boundaries cover filesystem/process execution, HTTP streaming to a temporary file, Cargo TOML parsing, heck's snake-case conversion, the wasmparser event stream and extension-version parsing. Defaults fail explicitly. The HTTP hook receives follow-redirects and must open the response, create/truncate the archive, stream it, and release the file before returning. The source's create-file/copy error context belongs at that adapter boundary.
+
+Wasm parser events retain section IDs and input byte ranges. The local stripping algorithm keeps the source's four custom-section classes, rebuilds nested module/component headers and section lengths using unsigned LEB128, and preserves raw sections. Parser validation remains the parser adapter's responsibility; no byte ranges or parse success are invented.

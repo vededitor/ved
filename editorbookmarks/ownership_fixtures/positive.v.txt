@@ -1,0 +1,14 @@
+module main
+import editorbookmarks
+import projectbookmarkstore
+import sync.arc
+fn release(_ u64) {}
+fn subscription() !projectbookmarkstore.Buffer {return projectbookmarkstore.new_buffer(2,release)}
+fn main() {
+ native:=arc.new(projectbookmarkstore.Host{subscribe_worktree:subscription})
+ store:=editorbookmarks.share_store(projectbookmarkstore.new_store(native) or {panic(err)})
+ mut editor:=editorbookmarks.new_editor(arc.new(editorbookmarks.Host{}),store.clone())
+ editor.set_show_bookmarks(true)
+ assert (editor.show_bookmarks or {panic('show')})==true
+ assert store.strong_count()>=2
+}

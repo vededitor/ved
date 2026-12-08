@@ -1,0 +1,8 @@
+module main
+import extensioncli
+fn consume(value extensioncli.Manifest) { assert value.name=='owned' }
+fn main() {
+	manifest:=extensioncli.Manifest{name:'owned'}
+	consume(manifest)
+	println(manifest.name) // expected: use of moved value
+}

@@ -1,0 +1,9 @@
+# Extension packaging CLI translation
+
+All ten production functions and four source comments are mapped. The pipeline preserves path setup, release/unbounded compilation options, manifest/feature checks, grammar/language/theme/snippet/schema validation, archive creation, manifest emission and removal ordering. Unicode whitespace and character counts are used for manifest validation. Feature precedence and deprecated slash-command diagnostics retain the source behavior.
+
+`Host` provides typed adapters for the missing extension builder/manifest loader, filesystem, WasmStore and tree-sitter, semantic-token/task/theme/snippet parsing, and process execution. Unavailable services fail explicitly. QueryFile's ten known file names are represented by the same finite list used by the existing extension-host port. The snippets callback returns all individual conversion errors after parsing; the port owns pluralization and aggregate diagnostics.
+
+The host is an `arc.Arc[Host]`; validation functions borrow it. Schema jobs receive explicit Arc clones and own their adapter metadata/path values. The `join_schema_checks` hook is the typed placeholder for `futures::try_join_all`: an executor must start jobs concurrently, propagate failures, and cancel pending work. Each job retains the fully translated path, load, and JSON validation logic. The default reports the unavailable executor; tests provide a deterministic serial executor. A native thread-array implementation was rejected by unmodified upstream V due to a missing generated clone helper, so no compiler patch or silent scheduling substitute is used. Native executor and parser handles remain host integration boundaries.
+
+Host writes must use the source operation's whole-file write semantics; `remove_dir` receives recursive and ignore-if-missing flags separately. Process commands, arguments and working directory are provided as structured values and are never passed through a shell.

@@ -1,0 +1,14 @@
+module main
+import editorbookmarks
+import projectbookmarkstore
+import sync.arc
+fn release(_ u64) {}
+fn subscription() !projectbookmarkstore.Buffer {return projectbookmarkstore.new_buffer(2,release)}
+fn consume(editor editorbookmarks.Editor) {assert editor.project_present}
+fn main() {
+ host:=arc.new(projectbookmarkstore.Host{subscribe_worktree:subscription})
+ store:=editorbookmarks.share_store(projectbookmarkstore.new_store(host) or {panic(err)})
+ editor:=editorbookmarks.new_editor(arc.new(editorbookmarks.Host{}),store)
+ consume(editor)
+ println(editor.notifications) // expected: use of moved value
+}

@@ -1,0 +1,236 @@
+{
+  "module": "extensionbuilder",
+  "rank": 473,
+  "source_path": "crates/extension/src/extension_builder.rs",
+  "source_blob": "6aeef59f62e4d95b55863af39ab900ea5569880f",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      675
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "dev",
+      "rust_owner": "impl CompileExtensionOptions",
+      "source_line": 63,
+      "file": "extensionbuilder/types.v",
+      "symbols": [
+        "dev"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl ExtensionBuilder",
+      "source_line": 82,
+      "file": "extensionbuilder/types.v",
+      "symbols": [
+        "new_builder"
+      ]
+    },
+    {
+      "rust": "compile_extension",
+      "rust_owner": "impl ExtensionBuilder",
+      "source_line": 89,
+      "file": "extensionbuilder/build.v",
+      "symbols": [
+        "ExtensionBuilder.compile_extension"
+      ]
+    },
+    {
+      "rust": "compile_rust_extension",
+      "rust_owner": "impl ExtensionBuilder",
+      "source_line": 201,
+      "file": "extensionbuilder/build.v",
+      "symbols": [
+        "ExtensionBuilder.compile_rust_extension"
+      ]
+    },
+    {
+      "rust": "compile_grammar",
+      "rust_owner": "impl ExtensionBuilder",
+      "source_line": 270,
+      "file": "extensionbuilder/build.v",
+      "symbols": [
+        "ExtensionBuilder.compile_grammar"
+      ]
+    },
+    {
+      "rust": "checkout_repo",
+      "rust_owner": "impl ExtensionBuilder",
+      "source_line": 335,
+      "file": "extensionbuilder/build.v",
+      "symbols": [
+        "ExtensionBuilder.checkout_repo"
+      ]
+    },
+    {
+      "rust": "install_rust_wasm_target_if_needed",
+      "rust_owner": "impl ExtensionBuilder",
+      "source_line": 408,
+      "file": "extensionbuilder/build.v",
+      "symbols": [
+        "ExtensionBuilder.install_rust_wasm_target_if_needed"
+      ]
+    },
+    {
+      "rust": "install_wasi_sdk_if_needed",
+      "rust_owner": "impl ExtensionBuilder",
+      "source_line": 449,
+      "file": "extensionbuilder/sdk.v",
+      "symbols": [
+        "ExtensionBuilder.install_wasi_sdk_if_needed"
+      ]
+    },
+    {
+      "rust": "update_wasi_sdk_if_needed",
+      "rust_owner": "impl ExtensionBuilder",
+      "source_line": 485,
+      "file": "extensionbuilder/sdk.v",
+      "symbols": [
+        "ExtensionBuilder.update_wasi_sdk_if_needed"
+      ]
+    },
+    {
+      "rust": "strip_custom_sections",
+      "rust_owner": "impl ExtensionBuilder",
+      "source_line": 563,
+      "file": "extensionbuilder/wasm.v",
+      "symbols": [
+        "ExtensionBuilder.strip_custom_sections"
+      ]
+    },
+    {
+      "rust": "file_newer_than_deps",
+      "rust_owner": "free",
+      "source_line": 633,
+      "file": "extensionbuilder/sdk.v",
+      "symbols": [
+        "file_newer_than_deps"
+      ]
+    },
+    {
+      "rust": "wasi_sdk_clang_path",
+      "rust_owner": "free",
+      "source_line": 656,
+      "file": "extensionbuilder/sdk.v",
+      "symbols": [
+        "wasi_sdk_clang_path"
+      ]
+    },
+    {
+      "rust": "installed_wasi_sdk_version",
+      "rust_owner": "free",
+      "source_line": 662,
+      "file": "extensionbuilder/sdk.v",
+      "symbols": [
+        "installed_wasi_sdk_version"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 26,
+      "text": "/// Currently, we compile with Rust's `wasm32-wasip2` target, which works with WASI `preview2` and the component model."
+    },
+    {
+      "source_line": 29,
+      "text": "/// Compiling Tree-sitter parsers from C to WebAssembly requires a compiler,"
+    },
+    {
+      "source_line": 30,
+      "text": "/// a WASI sysroot, and compiler runtime libraries, provided by `wasi-sdk`."
+    },
+    {
+      "source_line": 219,
+      "text": "// WASI builds do not work with sccache and just stuck, so disable it."
+    },
+    {
+      "source_line": 241,
+      "text": "// The wasm32-wasip2 target normalizes `-` in package names to `_` in the resulting `.wasm` file."
+    },
+    {
+      "source_line": 301,
+      "text": "// Skip recompiling if the WASM object is already newer than the source files"
+    },
+    {
+      "source_line": 312,
+      "text": "// An explicit maximum lets a browser loader make this imported memory"
+    },
+    {
+      "source_line": 313,
+      "text": "// shared by changing only its flags, without altering its limits."
+    },
+    {
+      "source_line": 512,
+      "text": "// Write the response to a temporary file"
+    },
+    {
+      "source_line": 526,
+      "text": "// Shell out to tar to extract the archive"
+    },
+    {
+      "source_line": 544,
+      "text": "// Clean up the temporary tar.gz file"
+    },
+    {
+      "source_line": 563,
+      "text": "// This was adapted from:"
+    },
+    {
+      "source_line": 564,
+      "text": "// https://github.com/bytecodealliance/wasm-tools/blob/e8809bb17fcf69aa8c85cd5e6db7cff5cf36b1de/src/bin/wasm-tools/strip.rs"
+    },
+    {
+      "source_line": 569,
+      "text": "// Default strip everything but:"
+    },
+    {
+      "source_line": 570,
+      "text": "// * the `name` section"
+    },
+    {
+      "source_line": 571,
+      "text": "// * any `component-type` sections"
+    },
+    {
+      "source_line": 572,
+      "text": "// * the `dylink.0` section"
+    },
+    {
+      "source_line": 573,
+      "text": "// * our custom version section"
+    },
+    {
+      "source_line": 586,
+      "text": "// Track nesting depth, so that we don't mess with inner producer sections:"
+    },
+    {
+      "source_line": 633,
+      "text": "/// Returns `true` if the target exists and its last modified time is greater than that"
+    },
+    {
+      "source_line": 634,
+      "text": "/// of each dependency which exists (i.e., dependency paths which do not exist are ignored)."
+    },
+    {
+      "source_line": 635,
+      "text": "///"
+    },
+    {
+      "source_line": 636,
+      "text": "/// # Errors"
+    },
+    {
+      "source_line": 637,
+      "text": "///"
+    },
+    {
+      "source_line": 638,
+      "text": "/// Returns `Err` if any of the underlying file I/O operations fail."
+    }
+  ],
+  "adapters": "docs/extensionbuilder_adapters.md"
+}

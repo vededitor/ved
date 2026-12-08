@@ -1,0 +1,8 @@
+module main
+import extensionbuilder
+fn consume(builder extensionbuilder.ExtensionBuilder) { assert builder.cache_dir=='/cache' }
+fn main() {
+	builder:=extensionbuilder.new_builder(extensionbuilder.shared_host(extensionbuilder.Host{}),'/cache')
+	consume(builder)
+	println(builder.cache_dir) // expected: use of moved value
+}

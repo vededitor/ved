@@ -1,0 +1,14 @@
+module main
+import extensioncli
+fn main() {
+	manifest:=extensioncli.Manifest{snippets:['lang/snippets.json']}
+	path:='/extension'
+	context:=extensioncli.new_testing_context(&manifest,&path)
+	known:='/extension/lang/snippets.json'
+	assert context.is_known_resource(&known)
+	assert manifest.snippets.len==1
+	host:=extensioncli.shared_host(extensioncli.Host{})
+	other:=host.clone()
+	assert host.strong_count()==2 && other.strong_count()==2
+	println('extension CLI borrow and shared-host ownership passed')
+}

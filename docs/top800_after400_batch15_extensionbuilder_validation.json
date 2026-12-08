@@ -1,0 +1,130 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 1a6b628",
+    "launcher_version": "V 0.5.3 1a6b628",
+    "revision": "1a6b62893f0be4b3079e3daf531c76c025b4d09d",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "1a6b628",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "0dbb201e7f923df5a53ef91d95be7e109ab541c968d8c53dadc1aeafe6d7a47f",
+    "ownership_executable_sha256": "0dbb201e7f923df5a53ef91d95be7e109ab541c968d8c53dadc1aeafe6d7a47f"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch15.py": "7d4615244beeb7d02baee5cafcf588645a54fc00d1fe2de930398f53f1676080",
+    "scripts/audit_top800_after400_batch15.py": "8f1074e2eac751b4cadd1275592fed50c28a9a316d0139342a6c743865e915c2",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/extensionbuilder_translation.json": "6444417dc843966438f963ec86ead859ffa4e0f7d17571f4ab0d014124a02e9a"
+  },
+  "source_audit": {
+    "rank": 473,
+    "module": "extensionbuilder",
+    "source_path": "crates/extension/src/extension_builder.rs",
+    "source_blob": "6aeef59f62e4d95b55863af39ab900ea5569880f",
+    "production_functions": 13,
+    "production_comment_tokens": 25,
+    "passed": true
+  },
+  "module": {
+    "rank": 473,
+    "module": "extensionbuilder",
+    "source_path": "crates/extension/src/extension_builder.rs",
+    "source_blob": "6aeef59f62e4d95b55863af39ab900ea5569880f",
+    "production_functions": 13,
+    "production_comment_tokens": 25,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "extensionbuilder/behavior_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "extensionbuilder/ownership_fixtures/use_after_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch15/extensionbuilder/extensionbuilder_use_after_move.v:7:10: error: use of moved value: `builder`; move occurs because `builder` has type `extensionbuilder.ExtensionBuilder`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "extensionbuilder/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "extensionbuilder/behavior_test.v": "ce9220ab82498c3bbd4b15885f21cf3fb8a436de5ae94555aedf80665c1f2db6",
+    "extensionbuilder/build.v": "345ea6e32c9a5a7cf017156b3a8bf06d2d221a8daacf3bfec5aaa01fea113c64",
+    "extensionbuilder/ownership_fixtures/positive.v.txt": "7c95d5ffa9646d7094fff12bd449c925b72e046b61837e76b60b540ed0f5c7b0",
+    "extensionbuilder/ownership_fixtures/use_after_move.v.txt": "b324d11e3a69b770ab3ed6fa89726df08e7e925629f878ea1a00d570d3ffb083",
+    "extensionbuilder/sdk.v": "a8c8440c2424f0600fb32d33cdf109a10dc1d698a1e3a30e964612c2cd7b9234",
+    "extensionbuilder/source_comments.v": "ba51b28580e2070e629ce17f84565b778b8f1bb29354a7a1deaba110f38d22fc",
+    "extensionbuilder/types.v": "4981c32d88091eb9d7098bf02367f70ff4b495827de20b0f3ef13390dc33106e",
+    "extensionbuilder/wasm.v": "199e26e89ac13b57507f7d598e9bdf65eeeebbc1da8938e80115f30d543c62f4"
+  }
+}

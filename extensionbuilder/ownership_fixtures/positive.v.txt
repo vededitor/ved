@@ -1,0 +1,10 @@
+module main
+import extensionbuilder
+fn main() {
+	builder:=extensionbuilder.new_builder(extensionbuilder.shared_host(extensionbuilder.Host{}),'/cache')
+	other:=builder.clone()
+	assert builder.host.strong_count()==2
+	assert other.cache_dir=='/cache'
+	assert extensionbuilder.dev().max_concurrency.limit==3
+	println('extension builder explicit shared ownership passed')
+}

@@ -1,0 +1,8 @@
+import predictionopenaiclient as client
+fn release(_ u64) {}
+fn consume(value client.PlainOpenAiClient) int { return value.api_key.len }
+fn main() {
+ value:=client.PlainOpenAiClient{http_client:client.resource(1,release),api_key:'secret'.to_owned()}
+ assert consume(value)==6
+ assert consume(value)==6 // expected: use of moved value
+}
