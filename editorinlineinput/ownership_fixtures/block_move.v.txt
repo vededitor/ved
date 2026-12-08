@@ -1,0 +1,8 @@
+module main
+import editorinlineinput
+fn release(_ u64) {}
+fn main() {
+	input := editorinlineinput.handle(1, release)
+	_ = editorinlineinput.render_inline_input_block(input, []editorinlineinput.RenderedPreview{})
+	println(input.get().id) // expected: use of moved value: `input`
+}

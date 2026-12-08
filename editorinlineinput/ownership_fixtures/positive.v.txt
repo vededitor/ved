@@ -1,0 +1,14 @@
+module main
+import editorinlineinput
+fn release(_ u64) {}
+fn main() {
+	preview := editorinlineinput.InlineInputPreview{text: 'first\nsecond\nthird'.clone()}
+	shown := preview.display_text(2)
+	assert shown.text == 'first\nsecond\n… +1 more line' && shown.height_in_lines == 3
+	input := editorinlineinput.handle(1, release)
+	retained := input.clone()
+	block := editorinlineinput.render_inline_input_block(input, []editorinlineinput.RenderedPreview{})
+	assert retained.strong_count() == 2
+	drop_owned(block)
+	assert retained.strong_count() == 1
+}

@@ -1,0 +1,166 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c14e93e",
+    "launcher_version": "V 0.5.3 c14e93e",
+    "revision": "c14e93ee0cdade3ba3dde2d89482a8ae28f99278",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "c14e93e",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "9b75f1da6f7f8f27393d65553b765cacca53379f84bed2be37f85c312cb73bac",
+    "ownership_executable_sha256": "9b75f1da6f7f8f27393d65553b765cacca53379f84bed2be37f85c312cb73bac"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch3.py": "e07f1d9d42926e49071af6c361ae1675aced66f882de8555b1f9bc41cb00dd12",
+    "scripts/audit_after800_batch3.py": "71e9e65656d17ebf8feff54c372a7235622870dabc11389f33569a4848f5cbe8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/editorinlineinput_translation.json": "ea1ef71aed504310addaa54adc63e42261aa2a9be8e34b0a3c06588c6874e969"
+  },
+  "source_audit": {
+    "rank": 850,
+    "module": "editorinlineinput",
+    "source_path": "crates/editor/src/inline_input.rs",
+    "source_blob": "6d73219017ddfda3de4a244b31560bb36413f5ba",
+    "production_functions": 13,
+    "production_comment_tokens": 0,
+    "passed": true
+  },
+  "module": {
+    "rank": 850,
+    "module": "editorinlineinput",
+    "source_path": "crates/editor/src/inline_input.rs",
+    "source_blob": "6d73219017ddfda3de4a244b31560bb36413f5ba",
+    "production_functions": 13,
+    "production_comment_tokens": 0,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "editorinlineinput/behavior_test.v",
+        "behavior_groups": 10,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "editorinlineinput/ownership_fixtures/block_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/after800_batch3/editorinlineinput/editorinlineinput_block_move.v:7:10: error: use of moved value: `input`; move occurs because `input` has type `arc.Arc[editorinlineinput.Resource]`, which does not implement `Copy`; value moved into function `editorinlineinput.render_inline_input_block`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "boundstree": {
+        "boundstree/LICENSE-APACHE": "752daf2fb234ca4a1fa372c073fe127f44b7b90fd2529ae44273a64f9d53da7a",
+        "boundstree/behavior_test.v": "ce78828325ccbb8152616ec7ab6daa74cbf179f0e54e5abbd705f8d3334d10da",
+        "boundstree/bounds_tree.v": "26a3984c55f088a2ae0c99e8573e4489517a092da1716b9927cfe8dfab0e6a4b",
+        "boundstree/ownership_fixtures/moved_tree.v.txt": "4c5a67ca209e4a4b42004ca3186a8c982b9d7dbac513f7911c9166f52fc48497",
+        "boundstree/source_comments.v": "1beba35de661cc6045f5fdc5ad2f4fd5cba1e2e3262611b34dd9c833334b66a5"
+      },
+      "gpuiscene": {
+        "gpuiscene/behavior_test.v": "2cb9fa846ac15f48649ba43e17aef5a15431f8a787adcbed62fa7c761e00d03b",
+        "gpuiscene/ownership_fixtures/borrow_positive.v.txt": "2272a40dba14d4337e28f216db16892a52fd76437324e8df82e22df167f8e079",
+        "gpuiscene/ownership_fixtures/escaped_batches.v.txt": "b5a29f44b9baa7680bc985e8d27d7b4f4d30980d5bf6803682070ebcb2174f63",
+        "gpuiscene/ownership_fixtures/moved_scene.v.txt": "f39327499cfa1e1a5460e7129033abe7eaf0d48990164e242d36ab8bdc4fcc3f",
+        "gpuiscene/scene.v": "e796c2ea434a9b05eeb94a45f19b2605caa502279670e692af542a5bf99b7c04",
+        "gpuiscene/source_comments.v": "3bf8bac5204060a2804ba8565206bbe08ba934b05c0ab6f4b62d87526c3d4bac",
+        "gpuiscene/types.v": "c2c348becc1ff5f41045779b5475b0fc64a059df9d7ec8bffe6e3b2d88564daa"
+      },
+      "gpuistyle": {
+        "gpuistyle/behavior_test.v": "8f1c901ad3bdecb9bd9f92a5cb7c5b5f0ac8d36336d48d6b08165eb953147092",
+        "gpuistyle/ownership_fixtures/borrow_positive.v.txt": "d82b9590dfaac79615e7efd810ba6163c5123d0d97cbdd9a29941917a51711af",
+        "gpuistyle/ownership_fixtures/escaped_text_style.v.txt": "e7c8a25d3dff51cab7a13c4b64708a68575ff8c52aa7475f2be3a8bb69649d51",
+        "gpuistyle/ownership_fixtures/moved_text_style.v.txt": "2e208a2f5b41e4b97d31f9f026798742ef20bc4a17523b5f9a45d640372167d5",
+        "gpuistyle/source_comments.v": "64d2d4d81d0ba2c3efa55496156cb7e0935c9affcf9a2d3901f46667bf856858",
+        "gpuistyle/style.v": "ca31df0971dfc2648c64a675c3a8b671b8db0c88d7130683e922adbc4ba8c45e",
+        "gpuistyle/types.v": "f0e8eccf4439488856088d31f747bc3e5c16ff329655792cc382d8d12f273a8f"
+      },
+      "gpuitaffy": {
+        "gpuitaffy/behavior_test.v": "303da007f8b48b0874952b496c1b8457788d1140cf26d7381f40b30c1cac085e",
+        "gpuitaffy/conversions.v": "c79c7212d28d794b1aeb1f8ef51f48dfb76b20dc0d03c44de743da19f2868cb4",
+        "gpuitaffy/engine.v": "3f984f7f64ec901c40b66ee502f0babfe2c3ea837ac83b908df495ecb6c69063",
+        "gpuitaffy/ownership_fixtures/borrow_positive.v.txt": "c41764d3b4a89fb4c97ee6517eb23a203cbb570e92086b795d7e87b527633563",
+        "gpuitaffy/ownership_fixtures/escaped_slice.v.txt": "120c9600be70e1918983993a66ef426b66cf5676e68809d92944f3df792be584",
+        "gpuitaffy/ownership_fixtures/moved_engine.v.txt": "a4d6805d9e2902481afb9ea105d338f27413ceaec761227fbeb9069902184577",
+        "gpuitaffy/source_comments.v": "c5ce154e41fbe32ae777123d7a1be38646a984e01e11384bc21d98bacb416666",
+        "gpuitaffy/types.v": "fa2fdb399d5dbe2ed450d1c731c7218c93d092130f150c16f68fe264147b640f"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "editorinlineinput/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 10
+  },
+  "fingerprints": {
+    "editorinlineinput/README.md": "a1d16b8a835c8d1e88e649739529ab9c10be1d638ead4ff57bd814fc752a7336",
+    "editorinlineinput/behavior_test.v": "250613e55e7b61dc6f3b1518da3f681d43ab43e3fe718a9029a7a768b1aef9e1",
+    "editorinlineinput/input.v": "138dba2feebeb2e1e285a6adbe8437dc069912fcda7066594ed69bc138c65a2f",
+    "editorinlineinput/ownership_checks/fixture.h": "650e19add69b544022440f513fc5a8bedaee655e5e8c1b6a6a1d91c6344ab2d3",
+    "editorinlineinput/ownership_fixtures/block_move.v.txt": "dd22a9ad1ba54af0e5849962c739acedb76e59c5a69ce6ed2f7595bed0fe4888",
+    "editorinlineinput/ownership_fixtures/positive.v.txt": "abd6c7d467138efb6f8f5fb0795cc4cc61eb27b8a21f7d43dc5725349922180c",
+    "editorinlineinput/preview.v": "69bd1165ffc0a8f2bd8b2ace13c9b433238d1a8d43718d5d5533e97c48e977b5",
+    "editorinlineinput/types.v": "51b7005c89cc33aed7a02871396baeecd367bdfe676085c2f8314b2dc8dc7d96"
+  }
+}
