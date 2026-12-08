@@ -161,6 +161,8 @@ fn test_long_short_text_hidden_button_and_click() {
 	assert long.buttons[0].aria_label == 'Line 2, column 2'
 	assert long.buttons[0].context.len == 1 && long.buttons[0].tab_index == 0
 	long.buttons[0].click(&host) or { panic(err) }
+	assert cursor.lifetime.strong_count() == 1
+	assert workspace.strong_count() == 1
 	assert C.cursor_count(3) == 1 && C.cursor_released(300) == 1
 	short := cursor.render(true, .short, &delimiter)
 	assert short.buttons[0].text == '2:2 (2 s, 2 l, 4 c)'

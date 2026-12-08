@@ -16,7 +16,9 @@ timer_elapsed after the exact Duration when a non-singleton editor requires
 debouncing. A non-editor pane clears the displayed position and subscription
 without cancelling an existing update for a still-live editor, matching Rust.
 
-The current compiler requires the owning render body in a free helper to ensure
-temporary cleanup. Tests assert focus and subscription release, expired targets,
+The current compiler requires the owning render and click bodies in free helpers
+to ensure temporary cleanup. Click guards release upgraded cursor and workspace
+owners explicitly. Post-click strong-count assertions detect accidental retention.
+Tests assert focus and subscription release, expired targets,
 task ordering, Unicode positions and rendering behavior. Attaching the callbacks
 to the GPUI event loop remains integration work.

@@ -1,0 +1,9 @@
+module main
+import agentglobalskills
+import sync.arc
+fn main() {
+	project := agentglobalskills.Project{resource: arc.new(agentglobalskills.NativeResource{})}
+	task := agentglobalskills.load_remote_global_skills(&project)
+	_ = task.wait()
+	_ = task.wait() // expected: use of moved value: `task`
+}

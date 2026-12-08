@@ -1,0 +1,163 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c14e93e",
+    "launcher_version": "V 0.5.3 c14e93e",
+    "revision": "c14e93ee0cdade3ba3dde2d89482a8ae28f99278",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "c14e93e",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "9b75f1da6f7f8f27393d65553b765cacca53379f84bed2be37f85c312cb73bac",
+    "ownership_executable_sha256": "9b75f1da6f7f8f27393d65553b765cacca53379f84bed2be37f85c312cb73bac"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch3.py": "e07f1d9d42926e49071af6c361ae1675aced66f882de8555b1f9bc41cb00dd12",
+    "scripts/audit_after800_batch3.py": "71e9e65656d17ebf8feff54c372a7235622870dabc11389f33569a4848f5cbe8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/agentglobalskills_translation.json": "f4234cac07e85fc82b69bf974574ab1106c194689165850a836c5eab3f082b38"
+  },
+  "source_audit": {
+    "rank": 856,
+    "module": "agentglobalskills",
+    "source_path": "crates/agent/src/global_skills.rs",
+    "source_blob": "cad85385755a2464f4efb4ad0edf275be9e8c7d9",
+    "production_functions": 20,
+    "production_comment_tokens": 30,
+    "passed": true
+  },
+  "module": {
+    "rank": 856,
+    "module": "agentglobalskills",
+    "source_path": "crates/agent/src/global_skills.rs",
+    "source_blob": "cad85385755a2464f4efb4ad0edf275be9e8c7d9",
+    "production_functions": 20,
+    "production_comment_tokens": 30,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "agentglobalskills/behavior_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "agentglobalskills/ownership_fixtures/task_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/after800_batch3/agentglobalskills/agentglobalskills_task_move.v:8:6: error: use of moved value: `task`; move occurs because `task` has type `agentglobalskills.LoadTask`, which does not implement `Copy`; value moved into function `agentglobalskills.LoadTask.wait`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "agentskills": {
+        "agentskills/behavior_test.v": "ad9089dc9d0c17a2cf68cead9c1e7fe86087499af68921ca4d9eab6fc7f91593",
+        "agentskills/builtin/create-skill/SKILL.md": "290a2c992e1091f9d4cbcdd076b92f073e95839acedf52bc224671f28e7e8c29",
+        "agentskills/filesystem.v": "79def693c600788a38b490f9e4269a28e07730c1d75d512e0dce22ce72f99453",
+        "agentskills/ownership_fixtures/body_escape.v.txt": "a9abafb69ca90e46d2f944794854858d30d0d5fd99f2e39d9f96121e3a90342c",
+        "agentskills/ownership_fixtures/body_positive.v.txt": "15c121a35bfd4b998bdbb7ebcf1609f61f4b46c9ce914745879a581b3d0cfd0c",
+        "agentskills/ownership_fixtures/proto_move.v.txt": "64f15e90175b82b35ac2f856344300f5fda68774d1a7a5f378a8b247275558b9",
+        "agentskills/ownership_fixtures/proto_positive.v.txt": "75fd0935ee2bc93cd09b27446c411fa6f6a85aec472ea261cedda535d0315f7d",
+        "agentskills/ownership_fixtures/result_payload_private.v.txt": "66b694e4d30a8a8640bce9ead46ff5e5f5b4308f595db29fafbe6c3189c105c1",
+        "agentskills/ownership_fixtures/result_positive.v.txt": "903312ab20d28f3c6c6507a0d659bbcbf4ab84e712dccdebb744141905517b3f",
+        "agentskills/ownership_fixtures/source_escape.v.txt": "136af8f92914ef7a04f4105a006e62eac61e2776cb4ac85c4123edfac2163768",
+        "agentskills/ownership_fixtures/source_positive.v.txt": "4352506d30725ddba5db61e41dd57277a72f0c9c75a595a61af5a14b8cfbfb57",
+        "agentskills/parsing.v": "f1c6c112b4b715a5948d19084c75184b928add7d3d90b49c4291073a219fcdfb",
+        "agentskills/path_components.v": "d837f3e41a0eecc4fdd71f235b9d950c2ee7cc43f652cbf85c639051d0884af4",
+        "agentskills/paths_and_sharing.v": "92562e0df2e178b6a6357c9d510bd93694d8db91440558af31afcb18fa511147",
+        "agentskills/share_url.v": "d68f1d36e4f31b8046e730d5b31b25fbaa4dd89193378475d1a6f47a3b59899b",
+        "agentskills/share_url_test.v": "757732f3362ec6a7ae29d3b6001303541068a4866acac7e4e7039ca93bcb93a8",
+        "agentskills/source_comments.v": "76de2f8f323fb64ee1a983a6fe497137a638f9b7b25ecc8d820f09e4f5337510",
+        "agentskills/types.v": "0aed5ef901c311929ddb4fb48fb355b62214fb44ab48c8fa6a2ae78031df76f3"
+      },
+      "utilpaths": {
+        "utilpaths/matcher.v": "da5382bece342d9ba4ee6cbc48c6558c9a18d51290457fcf9c76e58c4d18dce2",
+        "utilpaths/path_ops.v": "7f1b6ba2c123311d8fb8d50c926bd80446d604fd0615b33560556e4f21cf8995",
+        "utilpaths/position.v": "fc1d66ea1d3b07ac8404a1b1e6609b9dfb2d6106d9a47f087e0054eb17ac4d68",
+        "utilpaths/serialization.v": "ba0b3fd15859a92604a009e1c43fbe0a872f11ab752d20db2e5ae6560d7b5476",
+        "utilpaths/sorting.v": "3999ef91f94a0a28d16ce92349f3b477600ae7ef002f0a10d284cb15e23922fc",
+        "utilpaths/source_comments.v": "cb1cc079af5628156fa64e5d3220486a67bd26fa5df15ef9839d366efa7d60e5",
+        "utilpaths/traits.v": "f627946ee9ddbc33ea3853ffaf9447cadd91461fde1ee72dfeabb43914bf5124",
+        "utilpaths/types.v": "991cdda46260704c2772ede3df7c1fa7f64ceb285f993496ca4e81c8b59fcade",
+        "utilpaths/urls.v": "fdae3690b5c853e95d7d3e08614aa9c8ef33b9d989c7521bacdeb50d03debdbb",
+        "utilpaths/util_paths_test.v": "a38e70f51ebc75f7e87b2db8c9afc1ea5dc147bca7aa52ae3b37838fe0d3c989"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "agentglobalskills/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "agentglobalskills/README.md": "65867c329f342c6af61e21e9456dbd03b976d41fe1068876f97e6338f83e7539",
+    "agentglobalskills/behavior_test.v": "1cce12696b1edc9f7b92de4475ddbf99e34a9ec909b8187e4b984b21aca06574",
+    "agentglobalskills/global_skills.v": "c8bc33629e07dd6a3f037bc20d261b6e5e58b06d143d9dfe3f81cdbd3c0c2c7f",
+    "agentglobalskills/ownership_checks/counters.h": "8be13f6e04b2f7f6380f7a5def027d3c02a5a142187555e57b6bc7cd66783d0e",
+    "agentglobalskills/ownership_fixtures/positive.v.txt": "d3b285fa0a987314d460a21b254a23acd9c8c9f6e40feedc9388aef9cb7e2932",
+    "agentglobalskills/ownership_fixtures/task_move.v.txt": "c68234532dfb4751f8041131585e7d20c18701ddd9ceb720504d9b13e57766c2",
+    "agentglobalskills/source_comments.v": "9a905c29f87e1b4bd797bd84685872216790bcbd37d6a50253ef04b187333cb3",
+    "agentglobalskills/types.v": "ae093a893c97192163ac45669f6651125f592d737c69f98685833ff77d3efe72"
+  }
+}

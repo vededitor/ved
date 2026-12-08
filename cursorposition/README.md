@@ -21,7 +21,8 @@ settings mutation, and click-time workspace lookup are implemented here.
 Native resource handles release exactly once when their final owner disappears.
 
 Rendering retains focus handles for tooltip use but weakly targets the cursor
-and workspace for clicks. A helper function contains the owning render body:
-the current V backend omitted cleanup for owning temporaries in the borrowed
-receiver version. Behavior tests verify source/focus/subscription lifetime,
+and workspace for clicks. Helper functions contain the owning render and click bodies:
+the current V backend omitted cleanup for owning temporaries in borrowed
+receiver methods. Click guards explicitly release the upgraded cursor and
+workspace after the callback, including its early returns. Behavior tests verify source/focus/subscription lifetime,
 expired targets, cancellation, formatting, Unicode positions, and mode changes.

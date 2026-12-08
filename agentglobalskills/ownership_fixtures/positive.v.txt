@@ -1,0 +1,17 @@
+module main
+import agentglobalskills
+import agentskills
+import sync.arc
+fn main() {
+	project := agentglobalskills.Project{resource: arc.new(agentglobalskills.NativeResource{})}
+	task := agentglobalskills.load_remote_global_skills(&project)
+	results := task.wait()
+	assert results.len == 1
+	item := &results[0]
+	if item is agentskills.SkillLoadError {
+		assert item.path == '~/.agents/skills'
+		assert item.message.ends_with('project has no remote server')
+	} else { assert false }
+	path := agentglobalskills.GlobalSkillPath{path: '/skills/one'.clone()}
+	assert path.into_descendant() or { panic('missing path') } == '/skills/one'
+}

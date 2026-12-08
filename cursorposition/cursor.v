@@ -400,9 +400,14 @@ fn render_cursor(cursor &CursorPosition, show_button bool, format LineIndicatorF
 }
 
 pub fn (button &CursorButton) click(host &Host) ! {
+	click_button(button, host)!
+}
+
+fn click_button(button &CursorButton, host &Host) ! {
 	owner := button.owner.upgrade() or { return }
-	_ = owner
+	defer { drop_owned(owner) }
 	workspace := button.workspace.upgrade() or { return }
+	defer { drop_owned(workspace) }
 	editor := host.active_editor(workspace.get().token) or { return }
 	buffer := host.active_buffer(editor.get().token) or { return }
 	host.toggle_modal(editor, buffer)!
