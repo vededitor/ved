@@ -182,6 +182,7 @@ fn main() {
 	check_navigation_history(&root) or { panic(err) }
 	check_navigation_reopens_files(&root) or { panic(err) }
 	check_saved_navigation_location() or { panic(err) }
+	check_clear_navigation_history(&root) or { panic(err) }
 	check_bookmark_commands() or { panic(err) }
 	check_bookmark_picker(&root) or { panic(err) }
 	check_bookmark_labels() or { panic(err) }

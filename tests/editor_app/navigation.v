@@ -198,6 +198,86 @@ fn check_saved_navigation_location() ! {
 	println('editor integration: saved caret locations survive a no-op navigation and work with Back and Forward shortcuts')
 }
 
+fn check_clear_navigation_history(root &string) ! {
+	main_path := os.join_path(*root, 'clear-history-main.txt')
+	other := os.join_path(*root, 'clear-history-open.txt')
+	closed := os.join_path(*root, 'clear-history-closed.txt')
+	os.write_file(main_path, 'first\nsecond\nthird\n')!
+	os.write_file(other, 'open tab')!
+	os.write_file(closed, 'closed tab')!
+	mut editor := editorui.new_editor(editorapp.open_document(main_path.clone())!, platform.headless(480, 320)!, 480, 320)!
+	enter := platform.key_enter
+	control := platform.mod_control
+	history := control | platform.mod_alt
+	editor.open_path(other.clone())!
+	editor.open_path(closed.clone())!
+	open_command_palette(mut editor, 'Save Location')
+	send(mut editor, enter, 0, '')
+	send(mut editor, `w`, control, '')
+	editor.open_path(main_path.clone())!
+	for location in ['2', '3'] {
+		send(mut editor, `l`, control, '')
+		send(mut editor, 0, 0, location.clone())
+		send(mut editor, enter, 0, '')
+	}
+	send(mut editor, `[`, history, '')
+	assert editor.document().position(editor.document().cursor).row == 1
+	open_command_palette(mut editor, 'Toggle Bookmark')
+	send(mut editor, enter, 0, '')
+	send(mut editor, 0, 0, 'unsaved ')
+
+	open_command_palette(mut editor, 'Clear Navigation History')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .confirm_clear_navigation_history
+	editor.frame()!
+	send(mut editor, enter, 0, '')
+	send(mut editor, `y`, control, '')
+	assert editor.prompt == .confirm_clear_navigation_history
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, `]`, history, '')
+	assert editor.document().position(editor.document().cursor).row == 2
+	send(mut editor, `[`, history, '')
+	assert editor.document().position(editor.document().cursor).row == 1
+	send(mut editor, platform.key_right, platform.mod_shift, '')
+	assert editor.document().has_selection()
+	cursor := editor.document().cursor
+	anchor := editor.document().anchor
+	revision := editor.document().revision()
+
+	open_command_palette(mut editor, 'Clear Navigation History')
+	send(mut editor, enter, 0, '')
+	send(mut editor, `y`, 0, '')
+	assert editor.prompt == .none && editor.status == 'Navigation history cleared.'
+	assert editor.document().path == os.real_path(main_path)
+	assert editor.document().text() == 'first\nunsaved second\nthird\n'
+	assert editor.document().revision() == revision && editor.document().is_dirty()
+	assert editor.document().cursor == cursor && editor.document().anchor == anchor
+	assert editor.document().bookmark_rows() == [1]
+	assert os.read_file(closed)! == 'closed tab'
+
+	send(mut editor, `[`, history, '')
+	assert editor.status == 'No earlier location available.'
+	send(mut editor, `]`, history, '')
+	assert editor.status == 'No later location available.'
+	open_command_palette(mut editor, 'Recently Opened Files')
+	send(mut editor, enter, 0, '')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .recent_file_picker
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, `t`, control | platform.mod_shift, '')
+	assert editor.status == 'No closed file tabs to reopen.'
+	open_command_palette(mut editor, 'Clear Navigation History')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.status == 'Navigation history is already empty.'
+
+	send(mut editor, platform.key_tab, control, '')
+	assert editor.document().path == os.real_path(other) && editor.document().text() == 'open tab'
+	editor.open_path(main_path.clone())!
+	send(mut editor, `[`, history, '')
+	assert editor.document().path == os.real_path(other)
+	println('editor integration: clearing navigation history requires confirmation, preserves open editor state, and allows new history')
+}
+
 fn check_bookmark_commands() ! {
 	text := 'first\ncafé\nthird\nlast\n'
 	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(480, 320)!, 480, 320)!

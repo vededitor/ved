@@ -45,6 +45,7 @@ enum EditorCommand {
 	go_back
 	go_forward
 	save_location
+	clear_navigation_history
 	toggle_bookmark
 	toggle_bookmark_with_label
 	edit_bookmark_label
@@ -302,6 +303,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			location := editor.navigation_location()
 			push_navigation(mut editor.navigation_back, location)
 			editor.report('Location saved to navigation history.')
+			return
+		}
+		.clear_navigation_history {
+			editor.request_clear_navigation_history()
 			return
 		}
 		.toggle_bookmark {

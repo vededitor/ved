@@ -42,8 +42,9 @@ fn (mut editor Editor) finish_pending() {
 }
 
 fn (mut editor Editor) cancel_prompt() {
-	preserve_scroll := editor.is_context_menu() || editor.is_tab_picker() || editor.prompt in [.go_to_line, .project_search, .bookmark_picker, .bookmark_label,
-		.confirm_reload, .line_ending, .command_palette, .new_project_file, .new_project_folder, .rename_project_entry, .move_project_entry]
+	preserve_scroll := editor.is_context_menu() || editor.is_tab_picker() || editor.prompt in [
+		.go_to_line, .project_search, .bookmark_picker, .bookmark_label, .confirm_reload, .confirm_clear_navigation_history,
+		.line_ending, .command_palette, .new_project_file, .new_project_folder, .rename_project_entry, .move_project_entry]
 	message := match editor.pending {
 		.save_all { 'Save All canceled. ' + editor.save_all.summary() }
 		.close_other_tabs { 'Close Other Tabs canceled.'.to_owned() }
@@ -206,6 +207,11 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 	if editor.prompt == .confirm_reload {
 		modifiers := editorplatform.mod_control | editorplatform.mod_super | editorplatform.mod_alt | editorplatform.mod_shift
 		if key == `r` && event.modifiers & modifiers == 0 { editor.reload_document() }
+		return
+	}
+	if editor.prompt == .confirm_clear_navigation_history {
+		modifiers := editorplatform.mod_control | editorplatform.mod_super | editorplatform.mod_alt | editorplatform.mod_shift
+		if key == `y` && event.modifiers & modifiers == 0 { editor.clear_navigation_history() }
 		return
 	}
 	if control && shift && key in [`c`, `w`] && (editor.is_buffer_search_prompt() || editor.prompt == .project_search) {

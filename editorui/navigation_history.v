@@ -153,3 +153,21 @@ fn (mut editor Editor) navigate_history(backward bool) {
 	}
 	editor.report(if backward { 'No earlier location available.' } else { 'No later location available.' })
 }
+
+fn (mut editor Editor) request_clear_navigation_history() {
+	if editor.navigation_back.len == 0 && editor.navigation_forward.len == 0
+		&& editor.recent_files.len == 0 && editor.closed_tabs.len == 0 {
+		editor.report('Navigation history is already empty.')
+		return
+	}
+	editor.begin_prompt(.confirm_clear_navigation_history, ''.to_owned())
+}
+
+fn (mut editor Editor) clear_navigation_history() {
+	editor.navigation_back.clear()
+	editor.navigation_forward.clear()
+	editor.recent_files.clear()
+	editor.closed_tabs.clear()
+	editor.dismiss_prompt()
+	editor.report('Navigation history cleared.')
+}

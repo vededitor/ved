@@ -34,6 +34,7 @@ pub enum PromptKind {
 	confirm_discard
 	confirm_overwrite
 	confirm_reload
+	confirm_clear_navigation_history
 	line_ending
 }
 

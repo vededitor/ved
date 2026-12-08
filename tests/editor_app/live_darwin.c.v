@@ -50,6 +50,16 @@ fn check_live_macos(path &string) {
 	assert C.zp_test_post_key(c']', 30, 5) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().cursor == next_line && editor.document().text() == initial
+	open_command_palette(mut editor, 'Clear Navigation History')
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .confirm_clear_navigation_history
+	assert C.zp_test_post_key(c'y', 16, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.status == 'Navigation history cleared.' && editor.document().cursor == next_line
+	assert C.zp_test_post_key(c'[', 33, 5) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.status == 'No earlier location available.' && editor.document().cursor == next_line
 	editor.go_to_location(editorapp.FileLocation{ line: 1 })
 
 	assert C.zp_test_post_key(c']', 30, 1) != 0

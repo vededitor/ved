@@ -52,6 +52,7 @@ const command_specs = [
 	CommandSpec{ .go_back, 'Go Back', 'Ctrl+Alt+[' },
 	CommandSpec{ .go_forward, 'Go Forward', 'Ctrl+Alt+]' },
 	CommandSpec{ .save_location, 'Save Location', '' },
+	CommandSpec{ .clear_navigation_history, 'Clear Navigation History', '' },
 	CommandSpec{ .toggle_bookmark, 'Toggle Bookmark', '' },
 	CommandSpec{ .toggle_bookmark_with_label, 'Toggle Bookmark With Label', '' },
 	CommandSpec{ .edit_bookmark_label, 'Edit Bookmark Label', '' },

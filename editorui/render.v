@@ -228,9 +228,19 @@ fn (mut editor Editor) draw_prompt() ! {
 		.confirm_discard { 'Save your changes?' }
 		.confirm_overwrite { 'Replace the existing file?' }
 		.confirm_reload { 'Discard changes and reload?' }
+		.confirm_clear_navigation_history { 'Clear history?' }
 		else { '' }
 	}
 	editor.window.draw_text(&title, left + 20, top + 16, 17, foreground)!
+	if editor.prompt == .confirm_clear_navigation_history {
+		lines := ['Back and Forward locations', 'Recently opened files', 'Recently closed tabs']!
+		for index in 0 .. lines.len {
+			editor.window.draw_text(&lines[index], left + 20, top + 48 + 18 * index, 12, muted)!
+		}
+		choices := 'Y  Clear history     Esc  Cancel'
+		editor.window.draw_text(&choices, left + 20, top + 115, 13, foreground)!
+		return
+	}
 	if editor.prompt in [.confirm_discard, .confirm_reload] {
 		message := editor.tab_title(editor.active_tab)
 		choices := if editor.prompt == .confirm_reload {
