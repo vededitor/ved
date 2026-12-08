@@ -1,0 +1,7 @@
+module main
+import terminalthreadmetadata as terminal
+fn escape() &string {
+ title:='⚡ command'.to_owned()
+ return terminal.terminal_title_without_prefix(&title) // expected: cannot return a reference to local storage `title`
+}
+fn main() {_=escape()}

@@ -1,0 +1,8 @@
+module main
+import terminalthreadmetadata as terminal
+fn main() {
+ metadata:=terminal.TerminalThreadMetadata{title:'owned'.to_owned()}
+ operation:=terminal.upsert_operation(metadata)
+ println(operation.id())
+ _=metadata.display_title() // expected: use of moved value: `metadata`
+}

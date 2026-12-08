@@ -1,0 +1,149 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 2ca397c (direct ownership driver)",
+    "launcher_version": null,
+    "revision": "2ca397c45647f94f834dc5397c6f2c1c253552e0",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "2ca397c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "448f4c3f133f2cd960dc7a36313f2be3321dea825033ae92e333548aa73adb6c",
+    "ownership_executable_sha256": "448f4c3f133f2cd960dc7a36313f2be3321dea825033ae92e333548aa73adb6c"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch14.py": "a8e43885f5171db29535e1b4848bd8b97140eec77a8c918f3f792fc6271f5f85",
+    "scripts/audit_top800_after400_batch14.py": "6af88668fdb91d50c7df70e78c86c47f53e6bf83e1f796266553c51df234c8a2",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/terminalthreadmetadata_translation.json": "9dd0a46df846d8236729c6eebb3158575b00307f140c4d4bd4ff4b4b1fa261af"
+  },
+  "source_audit": {
+    "rank": 461,
+    "module": "terminalthreadmetadata",
+    "source_path": "crates/agent_ui/src/terminal_thread_metadata_store.rs",
+    "source_blob": "a6b11a0a731c5b941739a5ac36d43fa84781a988",
+    "production_functions": 33,
+    "production_comment_tokens": 0,
+    "passed": true
+  },
+  "module": {
+    "rank": 461,
+    "module": "terminalthreadmetadata",
+    "source_path": "crates/agent_ui/src/terminal_thread_metadata_store.rs",
+    "source_blob": "a6b11a0a731c5b941739a5ac36d43fa84781a988",
+    "production_functions": 33,
+    "production_comment_tokens": 0,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "terminalthreadmetadata/behavior_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "terminalthreadmetadata/ownership_fixtures/escaped_title.v.txt",
+        "line": 5,
+        "diagnostic": "build/top800_after400_batch14/terminalthreadmetadata/terminalthreadmetadata_escaped_title.v:5:9: error: cannot return a reference to local storage `title`",
+        "passed": true
+      },
+      {
+        "fixture": "terminalthreadmetadata/ownership_fixtures/moved_metadata.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch14/terminalthreadmetadata/terminalthreadmetadata_moved_metadata.v:7:4: error: use of moved value: `metadata`; move occurs because `metadata` has type `terminalthreadmetadata.TerminalThreadMetadata`, which does not implement `Copy`; value moved into function `terminalthreadmetadata.upsert_operation`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "threadmetadatastore": {
+        "threadmetadatastore/behavior_test.v": "ac85332ee45d004b550730c6767ff295b767e4dafa55260fb2a484f9de1ad5d1",
+        "threadmetadatastore/database.v": "9fafaf9070fb98d7739bfe407c916d47c416d2c079f94b9729901219f3d17930",
+        "threadmetadatastore/example.v": "94ca4fa6caf6df974a7f06a8294e86aaa6bf582a40832c02b7cc2d085239b652",
+        "threadmetadatastore/migrations.v": "636c027b3cefe54d495f2c4ecce267dca715c5169f546de9e54656f15dd422ae",
+        "threadmetadatastore/ownership.v": "59304e091ed93bf2875bda56866671781e458e0c9e5bdbb6f4b39ac8632e4a79",
+        "threadmetadatastore/path_adapter.v": "39972995b55e73cbcf02f386a24b2ce326c86ddfd4774cf277d3675d7f27ab3c",
+        "threadmetadatastore/paths.v": "2e3f00b6f6cffa201ae699e1fad925b343742ec7a4c47f6828aa3fa3aebebd24",
+        "threadmetadatastore/schema.v": "0268d2bf1bca80f1ff762d82b5b9d8aaeae48f83fb73c86d1ea046706301dca6",
+        "threadmetadatastore/source_comments.v": "d62604e1b5739811e78bf4f07633287e6b953b844a4f333733cc0396e9864f23",
+        "threadmetadatastore/store.v": "3988e2ba73d068766c9b9bda57477278e6d3d4d99b300736466f68099baece78",
+        "threadmetadatastore/types.v": "51b6024ee990c399915c72938dabc9f37a6bf395fde2093affd7412a0cef7e52"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "terminalthreadmetadata/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "terminalthreadmetadata/behavior_test.v": "a2350c77af5f9d2238b60654b89105d1dbaea043d938a875058dadd46b7ad1ef",
+    "terminalthreadmetadata/database.v": "30b4992c407db4a1fc85d20818faa9213dae5bd94eb5a1a9133675ec397d357e",
+    "terminalthreadmetadata/ownership_fixtures/escaped_title.v.txt": "829960364108d39b534aa584083233f160ee8f75562819ce9170fd0c5a20c57e",
+    "terminalthreadmetadata/ownership_fixtures/moved_metadata.v.txt": "c0c1df6c7cc133d720d7fba38d3fb066eb29e092d12adfb5969201672d04315a",
+    "terminalthreadmetadata/ownership_fixtures/positive.v.txt": "d54d3874bd90f9f24087e7cae0a671509845eb6f7d084e4beb2954e5397157e2",
+    "terminalthreadmetadata/source_comments.v": "e500d06bfc39cf2772f9882d03dd85c918622bc4a48a331da4235b154f4ba325",
+    "terminalthreadmetadata/store.v": "ba9f4c3e1d93d687ddef65485566f49ad0092dbbdc10da30d1af18b43b1d21fa",
+    "terminalthreadmetadata/types.v": "33b00c49afa5983803b839642f0b20c892ea74b1fcf6eefb3dfa0d1e8ce3820c"
+  }
+}

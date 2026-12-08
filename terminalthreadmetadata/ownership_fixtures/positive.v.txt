@@ -1,0 +1,14 @@
+module main
+import terminalthreadmetadata as terminal
+import threadmetadatastore as meta
+fn main() {
+ title:='⚡ command'.to_owned()
+ borrowed:=terminal.terminal_title_without_prefix(&title)
+ assert *borrowed=='command'
+ folders:=meta.path_list(['/project'.to_owned()])
+ metadata:=terminal.TerminalThreadMetadata{title:title.clone(),worktree_paths:meta.worktree_paths_from_folder_paths(&folders)}
+ paths:=metadata.folder_paths()
+ assert meta.paths_copy(paths)==['/project']
+ cloned:=metadata.clone()
+ assert cloned.display_title()==title
+}
