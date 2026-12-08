@@ -1,0 +1,525 @@
+{
+  "module": "sqlezbindable",
+  "rank": 809,
+  "source_path": "crates/sqlez/src/bindable.rs",
+  "source_blob": "5d067101bfad112de46aa9507da13103cb7335af",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      466
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "column_count",
+      "rust_owner": "pub trait StaticColumnCount",
+      "source_line": 12,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "column_count"
+      ]
+    },
+    {
+      "rust": "bind",
+      "rust_owner": "pub trait Bind",
+      "source_line": 19,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "bind"
+      ]
+    },
+    {
+      "rust": "column",
+      "rust_owner": "pub trait Column: Sized",
+      "source_line": 23,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "column"
+      ]
+    },
+    {
+      "rust": "bind",
+      "rust_owner": "impl Bind for bool",
+      "source_line": 28,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "bind_bool"
+      ]
+    },
+    {
+      "rust": "column",
+      "rust_owner": "impl Column for bool",
+      "source_line": 36,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "column_bool"
+      ]
+    },
+    {
+      "rust": "bind",
+      "rust_owner": "impl Bind for &[u8]",
+      "source_line": 45,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "bind_bytes"
+      ]
+    },
+    {
+      "rust": "bind",
+      "rust_owner": "impl<const C: usize> Bind for &[u8; C]",
+      "source_line": 55,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "bind_fixed_bytes"
+      ]
+    },
+    {
+      "rust": "column",
+      "rust_owner": "impl<const C: usize> Column for [u8; C]",
+      "source_line": 64,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "column_fixed_bytes"
+      ]
+    },
+    {
+      "rust": "bind",
+      "rust_owner": "impl Bind for Vec<u8>",
+      "source_line": 73,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "bind_byte_vector"
+      ]
+    },
+    {
+      "rust": "column",
+      "rust_owner": "impl Column for Vec<u8>",
+      "source_line": 82,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "column_byte_vector"
+      ]
+    },
+    {
+      "rust": "bind",
+      "rust_owner": "impl Bind for f64",
+      "source_line": 93,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "bind_f64"
+      ]
+    },
+    {
+      "rust": "column",
+      "rust_owner": "impl Column for f64",
+      "source_line": 102,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "column_f64"
+      ]
+    },
+    {
+      "rust": "bind",
+      "rust_owner": "impl Bind for f32",
+      "source_line": 113,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "bind_f32"
+      ]
+    },
+    {
+      "rust": "column",
+      "rust_owner": "impl Column for f32",
+      "source_line": 122,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "column_f32"
+      ]
+    },
+    {
+      "rust": "bind",
+      "rust_owner": "impl Bind for i32",
+      "source_line": 134,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "bind_i32"
+      ]
+    },
+    {
+      "rust": "column",
+      "rust_owner": "impl Column for i32",
+      "source_line": 144,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "column_i32"
+      ]
+    },
+    {
+      "rust": "bind",
+      "rust_owner": "impl Bind for i64",
+      "source_line": 152,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "bind_i64"
+      ]
+    },
+    {
+      "rust": "column",
+      "rust_owner": "impl Column for i64",
+      "source_line": 161,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "column_i64"
+      ]
+    },
+    {
+      "rust": "bind",
+      "rust_owner": "impl Bind for u64",
+      "source_line": 169,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "bind_u64"
+      ]
+    },
+    {
+      "rust": "column",
+      "rust_owner": "impl Column for u64",
+      "source_line": 178,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "column_u64"
+      ]
+    },
+    {
+      "rust": "bind",
+      "rust_owner": "impl Bind for u32",
+      "source_line": 186,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "bind_u32"
+      ]
+    },
+    {
+      "rust": "column",
+      "rust_owner": "impl Column for u32",
+      "source_line": 194,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "column_u32"
+      ]
+    },
+    {
+      "rust": "bind",
+      "rust_owner": "impl Bind for u16",
+      "source_line": 202,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "bind_u16"
+      ]
+    },
+    {
+      "rust": "column",
+      "rust_owner": "impl Column for u16",
+      "source_line": 210,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "column_u16"
+      ]
+    },
+    {
+      "rust": "bind",
+      "rust_owner": "impl Bind for usize",
+      "source_line": 218,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "bind_usize"
+      ]
+    },
+    {
+      "rust": "column",
+      "rust_owner": "impl Column for usize",
+      "source_line": 226,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "column_usize"
+      ]
+    },
+    {
+      "rust": "bind",
+      "rust_owner": "impl Bind for &str",
+      "source_line": 234,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "bind_str"
+      ]
+    },
+    {
+      "rust": "bind",
+      "rust_owner": "impl Bind for Arc<str>",
+      "source_line": 242,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "bind_arc_str"
+      ]
+    },
+    {
+      "rust": "bind",
+      "rust_owner": "impl Bind for String",
+      "source_line": 250,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "bind_string"
+      ]
+    },
+    {
+      "rust": "column",
+      "rust_owner": "impl Column for Arc<str>",
+      "source_line": 257,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "column_arc_str"
+      ]
+    },
+    {
+      "rust": "column",
+      "rust_owner": "impl Column for String",
+      "source_line": 264,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "column_string"
+      ]
+    },
+    {
+      "rust": "column_count",
+      "rust_owner": "impl<T: StaticColumnCount> StaticColumnCount for Option<T>",
+      "source_line": 271,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "optional_column_count"
+      ]
+    },
+    {
+      "rust": "bind",
+      "rust_owner": "impl<T: Bind + StaticColumnCount> Bind for Option<T>",
+      "source_line": 276,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "bind_optional"
+      ]
+    },
+    {
+      "rust": "column",
+      "rust_owner": "impl<T: Column + StaticColumnCount> Column for Option<T>",
+      "source_line": 290,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "column_optional"
+      ]
+    },
+    {
+      "rust": "column_count",
+      "rust_owner": "impl<T: StaticColumnCount, const COUNT: usize> StaticColumnCount for [T; COUNT]",
+      "source_line": 300,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "array_column_count"
+      ]
+    },
+    {
+      "rust": "bind",
+      "rust_owner": "impl<T: Bind, const COUNT: usize> Bind for [T; COUNT]",
+      "source_line": 305,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "bind_array"
+      ]
+    },
+    {
+      "rust": "bind",
+      "rust_owner": "impl Bind for &Path",
+      "source_line": 317,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "bind_path"
+      ]
+    },
+    {
+      "rust": "bind",
+      "rust_owner": "impl Bind for Arc<Path>",
+      "source_line": 326,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "bind_arc_path"
+      ]
+    },
+    {
+      "rust": "column",
+      "rust_owner": "impl Column for Arc<Path>",
+      "source_line": 331,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "column_arc_path"
+      ]
+    },
+    {
+      "rust": "bind",
+      "rust_owner": "impl Bind for PathBuf",
+      "source_line": 341,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "bind_pathbuf"
+      ]
+    },
+    {
+      "rust": "column",
+      "rust_owner": "impl Column for PathBuf",
+      "source_line": 347,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "column_pathbuf"
+      ]
+    },
+    {
+      "rust": "column_count",
+      "rust_owner": "impl StaticColumnCount for uuid::Uuid",
+      "source_line": 355,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "uuid_column_count"
+      ]
+    },
+    {
+      "rust": "bind",
+      "rust_owner": "impl Bind for uuid::Uuid",
+      "source_line": 361,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "bind_uuid"
+      ]
+    },
+    {
+      "rust": "column",
+      "rust_owner": "impl Column for uuid::Uuid",
+      "source_line": 367,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "column_uuid"
+      ]
+    },
+    {
+      "rust": "column_count",
+      "rust_owner": "impl StaticColumnCount for ()",
+      "source_line": 374,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "unit_column_count"
+      ]
+    },
+    {
+      "rust": "bind",
+      "rust_owner": "impl Bind for ()",
+      "source_line": 380,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "bind_unit"
+      ]
+    },
+    {
+      "rust": "column",
+      "rust_owner": "impl Column for ()",
+      "source_line": 386,
+      "file": "sqlezbindable/bindable.v",
+      "symbols": [
+        "column_unit"
+      ]
+    },
+    {
+      "rust": "column_count",
+      "rust_owner": "free",
+      "source_line": 394,
+      "file": "sqlezbindable/tuples.v",
+      "symbols": [
+        "tuple2_column_count",
+        "tuple3_column_count",
+        "tuple4_column_count",
+        "tuple5_column_count",
+        "tuple6_column_count",
+        "tuple7_column_count",
+        "tuple8_column_count",
+        "tuple9_column_count",
+        "tuple10_column_count"
+      ]
+    },
+    {
+      "rust": "bind",
+      "rust_owner": "free",
+      "source_line": 402,
+      "file": "sqlezbindable/tuples.v",
+      "symbols": [
+        "bind_tuple2",
+        "bind_tuple3",
+        "bind_tuple4",
+        "bind_tuple5",
+        "bind_tuple6",
+        "bind_tuple7",
+        "bind_tuple8",
+        "bind_tuple9",
+        "bind_tuple10"
+      ]
+    },
+    {
+      "rust": "column",
+      "rust_owner": "free",
+      "source_line": 411,
+      "file": "sqlezbindable/tuples.v",
+      "symbols": [
+        "column_tuple2",
+        "column_tuple3",
+        "column_tuple4",
+        "column_tuple5",
+        "column_tuple6",
+        "column_tuple7",
+        "column_tuple8",
+        "column_tuple9",
+        "column_tuple10"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 10,
+      "text": "/// Define the number of columns that a type occupies in a query/database"
+    },
+    {
+      "source_line": 17,
+      "text": "/// Bind values of different types to placeholders in a prepared SQL statement."
+    },
+    {
+      "source_line": 378,
+      "text": "/// Unit impls do nothing. This simplifies query macros"
+    }
+  ],
+  "ownership": {
+    "borrowed_inputs": "All bind functions borrow their inputs and Statement. Column functions mutably borrow the Statement and return owned ReadResult snapshots.",
+    "owned_values": "ReadResult, Optional, FixedBytes, PathBuf, and tuple rows move under -ownership. Arc strings and paths explicitly share ownership.",
+    "generic_adaptation": "Codec carries the Rust trait methods and column width. Const generic byte extents are validated by FixedBytes. V supports nine type parameters: the ten-element heterogeneous row is represented as two typed Tuple5 halves."
+  },
+  "external_boundaries": [
+    {
+      "dependency": "sqlez::statement",
+      "implementation": "Existing sqlezstatement native SQLite ownership adapter."
+    },
+    {
+      "dependency": "path::try_from_bytes",
+      "implementation": "Raw bytes preserved on Unix. Windows conversion requires an explicit decoder; the default reports the missing adapter."
+    }
+  ],
+  "validation": {
+    "behavior_groups": 7,
+    "ownership_positive_fixtures": 1,
+    "ownership_negative_fixtures": 2,
+    "compiler_policy": "Latest unmodified managed compiler, -ownership -gc none -no-skip-unused; focused gate also runs address/undefined sanitizers."
+  }
+}
