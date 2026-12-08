@@ -1,0 +1,11 @@
+module main
+import contextmenupreview
+fn release(_ u64) {}
+fn focus() !contextmenupreview.FocusHandle { return contextmenupreview.new_focus(1, release) }
+fn consume(_ contextmenupreview.MenuPreview) {}
+fn main() {
+	host := contextmenupreview.Host{create_focus: focus}
+	preview := contextmenupreview.new_preview(.standard, &host)!
+	consume(preview)
+	_ = preview.values() // expected: use of moved value
+}

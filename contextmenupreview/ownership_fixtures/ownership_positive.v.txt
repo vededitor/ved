@@ -1,0 +1,16 @@
+module main
+import contextmenupreview
+fn release(_ u64) {}
+fn focus() !contextmenupreview.FocusHandle { return contextmenupreview.new_focus(1, release) }
+fn notify(_ u64) ! {}
+fn consume(value contextmenupreview.MenuPreview) { assert value.example() == .persistent }
+fn main() {
+	host := contextmenupreview.Host{create_focus: focus, notify: notify}
+	preview := contextmenupreview.new_preview(.persistent, &host)!
+	consume(preview.clone())
+	assert preview.strong_count() == 1
+	menu := contextmenupreview.open_menu(&preview, .dense, none)
+	menu.items[1].confirm(&host)!
+	assert preview.values().archived
+	assert preview.values().confirmations == 1
+}
