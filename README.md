@@ -32,6 +32,36 @@ These concrete application attachments reuse the existing translated Rust logic
 and comments. They do not increase the complete Rust-file coverage counts below
 or claim that every Zed/GPUI service has been attached to the desktop target.
 
+## Twenty-source ownership batch after rank 400 (batch 18)
+
+This parallel batch completes **20 previously untranslated sources** at ranks
+**427, 429, 431, 433, 435, 436, 439, 440, 441, 444, 445, 446, 447, 448, 454, 455, 456, 457, 459, 460**. Ranks 1–400 were excluded, and the selected numbers were printed before translation began.
+Exact production maps cover **753 Rust functions/declarations**, **814 original production comment tokens**, and **17,129 production-section Rust lines**.
+
+Unmodified **V 0.5.3 076d37f** passes all twenty production builds with
+`-ownership -gc none -no-skip-unused -W`, **169 behavior groups**,
+**27 expected ownership rejections**, and **20 imported positive controls**.
+Behavior suites, positive controls, and the combined twenty-module program pass
+normally and under **ASAN/UBSAN**. Leak detection is disabled; targeted final-release,
+Weak-expiry, cancellation, callback-lifetime, and native-resource assertions remain enabled.
+
+The ports use explicit owners, current lifetime syntax, Arc/Weak handles, and typed
+adapters for missing services. Where the current checker accepts an unsafe borrowed
+storage pattern, the public port representation retains the underlying owner or
+returns independently owned text. These storage adaptations and the remaining
+native integration contracts are documented per module. No compiler patches or
+downgrades were used; this validation does not claim complete Rust borrow-checker equivalence.
+
+See the [batch guide and source table](docs/top800_after400_batch18.md),
+[aggregate receipt](docs/top800_after400_batch18_validation.json),
+[selection proof](docs/top800_after400_batch18_selection_proof.json),
+[toolchain record](docs/top800_after400_batch18_toolchain.md),
+[publication proof](docs/top800_after400_batch18_publication.json), and
+[combined example](examples/top800_after400_batch18/main.v).
+The [coverage report](docs/top800_after400_batch18_coverage.json) reconciles
+**747 baseline + 20 this batch + 17 concurrent = 784/800 (98%)**.
+Validated translations and integration corrections were pushed incrementally to `main`.
+
 ## Twenty-source ownership batch after rank 400 (batch 16)
 
 This parallel batch completes **20 previously untranslated sources** at ranks
