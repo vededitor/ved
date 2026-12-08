@@ -1,0 +1,10 @@
+module main
+import gpuiexecutor
+struct Work {}
+fn (_ Work) run() ! {}
+fn (_ Work) cancel() {}
+fn escape['a](executor &gpuiexecutor.BackgroundExecutor) gpuiexecutor.Scope['a, Work] {
+ anchor := gpuiexecutor.ScopeAnchor{}
+ return executor.scoped(&anchor, []gpuiexecutor.ScopedJob[Work]{}) // expected: local storage
+}
+fn main() {}

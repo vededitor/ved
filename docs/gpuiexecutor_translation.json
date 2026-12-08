@@ -1,0 +1,708 @@
+{
+  "module": "gpuiexecutor",
+  "rank": 582,
+  "source_path": "crates/gpui/src/executor.rs",
+  "source_blob": "18f45e7aac51710db5ed4a894454fdd6f3cc6a8c",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      559
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "spawn",
+      "rust_owner": "impl SendForegroundExecutor",
+      "source_line": 44,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "SendForegroundExecutor.spawn"
+      ]
+    },
+    {
+      "rust": "detach_and_log_err",
+      "rust_owner": "pub trait TaskExt<T, E>",
+      "source_line": 56,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "detach_and_log_err"
+      ]
+    },
+    {
+      "rust": "detach_and_log_err_with_backtrace",
+      "rust_owner": "pub trait TaskExt<T, E>",
+      "source_line": 58,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "detach_and_log_err_with_backtrace"
+      ]
+    },
+    {
+      "rust": "detach_and_log_err",
+      "rust_owner": "impl<T, E> TaskExt<T, E> for Task<Result<T, E>>\nwhere\n    T: 'static,\n    E: 'static + std::fmt::Display + std::fmt::Debug,",
+      "source_line": 69,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "detach_and_log_err"
+      ]
+    },
+    {
+      "rust": "detach_and_log_err_with_backtrace",
+      "rust_owner": "impl<T, E> TaskExt<T, E> for Task<Result<T, E>>\nwhere\n    T: 'static,\n    E: 'static + std::fmt::Display + std::fmt::Debug,",
+      "source_line": 77,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "detach_and_log_err_with_backtrace"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl BackgroundExecutor",
+      "source_line": 86,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "new_background"
+      ]
+    },
+    {
+      "rust": "scheduler_executor",
+      "rust_owner": "impl BackgroundExecutor",
+      "source_line": 104,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "BackgroundExecutor.scheduler_executor"
+      ]
+    },
+    {
+      "rust": "prevent_app_nap",
+      "rust_owner": "impl BackgroundExecutor",
+      "source_line": 111,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "BackgroundExecutor.prevent_app_nap"
+      ]
+    },
+    {
+      "rust": "spawn",
+      "rust_owner": "impl BackgroundExecutor",
+      "source_line": 120,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "BackgroundExecutor.spawn"
+      ]
+    },
+    {
+      "rust": "spawn_with_priority",
+      "rust_owner": "impl BackgroundExecutor",
+      "source_line": 132,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "BackgroundExecutor.spawn_with_priority"
+      ]
+    },
+    {
+      "rust": "scoped",
+      "rust_owner": "impl BackgroundExecutor",
+      "source_line": 152,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "BackgroundExecutor.scoped"
+      ]
+    },
+    {
+      "rust": "scoped_priority",
+      "rust_owner": "impl BackgroundExecutor",
+      "source_line": 173,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "BackgroundExecutor.scoped_priority",
+        "Scope.start",
+        "wait_scope",
+        "Scope.finish"
+      ]
+    },
+    {
+      "rust": "now",
+      "rust_owner": "impl BackgroundExecutor",
+      "source_line": 188,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "BackgroundExecutor.now"
+      ]
+    },
+    {
+      "rust": "timer",
+      "rust_owner": "impl BackgroundExecutor",
+      "source_line": 200,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "BackgroundExecutor.timer"
+      ]
+    },
+    {
+      "rust": "num_cpus",
+      "rust_owner": "impl BackgroundExecutor",
+      "source_line": 277,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "BackgroundExecutor.num_cpus"
+      ]
+    },
+    {
+      "rust": "is_main_thread",
+      "rust_owner": "impl BackgroundExecutor",
+      "source_line": 296,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "BackgroundExecutor.is_main_thread"
+      ]
+    },
+    {
+      "rust": "is_test",
+      "rust_owner": "impl BackgroundExecutor",
+      "source_line": 301,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "BackgroundExecutor.is_test"
+      ]
+    },
+    {
+      "rust": "dispatcher",
+      "rust_owner": "impl BackgroundExecutor",
+      "source_line": 311,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "BackgroundExecutor.dispatcher"
+      ]
+    },
+    {
+      "rust": "to_send",
+      "rust_owner": "impl ForegroundExecutor",
+      "source_line": 317,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "ForegroundExecutor.to_send"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl ForegroundExecutor",
+      "source_line": 324,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "new_foreground",
+        "LocalDispatch.dispatch"
+      ]
+    },
+    {
+      "rust": "spawn",
+      "rust_owner": "impl ForegroundExecutor",
+      "source_line": 378,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "ForegroundExecutor.spawn"
+      ]
+    },
+    {
+      "rust": "spawn_with_priority",
+      "rust_owner": "impl ForegroundExecutor",
+      "source_line": 387,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "ForegroundExecutor.spawn_with_priority"
+      ]
+    },
+    {
+      "rust": "spawn_when_idle",
+      "rust_owner": "impl ForegroundExecutor",
+      "source_line": 409,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "ForegroundExecutor.spawn_when_idle",
+        "IdleDispatch.dispatch"
+      ]
+    },
+    {
+      "rust": "idle_time_remaining",
+      "rust_owner": "impl ForegroundExecutor",
+      "source_line": 430,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "ForegroundExecutor.idle_time_remaining"
+      ]
+    },
+    {
+      "rust": "block_test",
+      "rust_owner": "impl ForegroundExecutor",
+      "source_line": 442,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "ForegroundExecutor.block_test"
+      ]
+    },
+    {
+      "rust": "block_on",
+      "rust_owner": "impl ForegroundExecutor",
+      "source_line": 464,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "ForegroundExecutor.block_on"
+      ]
+    },
+    {
+      "rust": "block_with_timeout",
+      "rust_owner": "impl ForegroundExecutor",
+      "source_line": 470,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "ForegroundExecutor.block_with_timeout"
+      ]
+    },
+    {
+      "rust": "dispatcher",
+      "rust_owner": "impl ForegroundExecutor",
+      "source_line": 479,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "ForegroundExecutor.dispatcher"
+      ]
+    },
+    {
+      "rust": "scheduler_executor",
+      "rust_owner": "impl ForegroundExecutor",
+      "source_line": 484,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "ForegroundExecutor.scheduler_executor"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl<'a> Scope<'a>",
+      "source_line": 502,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "new_scope"
+      ]
+    },
+    {
+      "rust": "num_cpus",
+      "rust_owner": "impl<'a> Scope<'a>",
+      "source_line": 514,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "Scope.num_cpus"
+      ]
+    },
+    {
+      "rust": "spawn",
+      "rust_owner": "impl<'a> Scope<'a>",
+      "source_line": 521,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "scope_spawn"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for Scope<'_>",
+      "source_line": 544,
+      "file": "gpuiexecutor/executor.v",
+      "symbols": [
+        "Scope.drop"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 16,
+      "text": "/// A pointer to the executor that is currently running,"
+    },
+    {
+      "source_line": 17,
+      "text": "/// for spawning background tasks."
+    },
+    {
+      "source_line": 24,
+      "text": "/// A pointer to the executor that is currently running,"
+    },
+    {
+      "source_line": 25,
+      "text": "/// for spawning tasks on the main thread."
+    },
+    {
+      "source_line": 35,
+      "text": "/// A thread-safe handle for spawning `Send` futures on the main thread."
+    },
+    {
+      "source_line": 42,
+      "text": "/// Enqueues a future to run on the main thread, even when submitted from another thread."
+    },
+    {
+      "source_line": 52,
+      "text": "/// Extension trait for `Task<Result<T, E>>` that adds `detach_and_log_err` with an `&App` context."
+    },
+    {
+      "source_line": 53,
+      "text": "///"
+    },
+    {
+      "source_line": 54,
+      "text": "/// This trait is automatically implemented for all `Task<Result<T, E>>` types."
+    },
+    {
+      "source_line": 56,
+      "text": "/// Run the task to completion in the background and log any errors that occur."
+    },
+    {
+      "source_line": 58,
+      "text": "/// Like [`Self::detach_and_log_err`], but uses `{:?}` formatting on failure so `anyhow::Error`"
+    },
+    {
+      "source_line": 59,
+      "text": "/// values emit their full backtrace. Prefer `detach_and_log_err` unless a backtrace is wanted."
+    },
+    {
+      "source_line": 86,
+      "text": "/// Creates a new BackgroundExecutor from the given PlatformDispatcher."
+    },
+    {
+      "source_line": 104,
+      "text": "/// Returns the underlying scheduler::BackgroundExecutor."
+    },
+    {
+      "source_line": 105,
+      "text": "///"
+    },
+    {
+      "source_line": 106,
+      "text": "/// This is used by Ex to pass the executor to thread/worktree code."
+    },
+    {
+      "source_line": 111,
+      "text": "/// Prevents App Nap-style throttling while the returned guard is held."
+    },
+    {
+      "source_line": 112,
+      "text": "///"
+    },
+    {
+      "source_line": 113,
+      "text": "/// This does not prevent the system from entering idle sleep."
+    },
+    {
+      "source_line": 118,
+      "text": "/// Enqueues the given future to be run to completion on a background thread."
+    },
+    {
+      "source_line": 127,
+      "text": "/// Enqueues the given future to be run to completion on a background thread with the given priority."
+    },
+    {
+      "source_line": 128,
+      "text": "///"
+    },
+    {
+      "source_line": 129,
+      "text": "/// When `Priority::RealtimeAudio` is used, the task runs on a dedicated thread with"
+    },
+    {
+      "source_line": 130,
+      "text": "/// realtime scheduling priority, suitable for audio processing."
+    },
+    {
+      "source_line": 147,
+      "text": "/// Runs background tasks that may borrow from their environment and waits for all of them to complete."
+    },
+    {
+      "source_line": 148,
+      "text": "///"
+    },
+    {
+      "source_line": 149,
+      "text": "/// Dropping the returned future cancels its tasks and synchronously waits for their futures to"
+    },
+    {
+      "source_line": 150,
+      "text": "/// be destroyed before returning."
+    },
+    {
+      "source_line": 167,
+      "text": "/// Runs prioritized background tasks that may borrow from their environment and waits for all"
+    },
+    {
+      "source_line": 168,
+      "text": "/// of them to complete."
+    },
+    {
+      "source_line": 169,
+      "text": "///"
+    },
+    {
+      "source_line": 170,
+      "text": "/// Dropping the returned future cancels its tasks and synchronously waits for their futures to"
+    },
+    {
+      "source_line": 171,
+      "text": "/// be destroyed before returning."
+    },
+    {
+      "source_line": 188,
+      "text": "/// Get the current time."
+    },
+    {
+      "source_line": 189,
+      "text": "///"
+    },
+    {
+      "source_line": 190,
+      "text": "/// Calling this instead of `std::time::Instant::now` allows the use"
+    },
+    {
+      "source_line": 191,
+      "text": "/// of fake timers in tests."
+    },
+    {
+      "source_line": 196,
+      "text": "/// Returns a task that will complete after the given duration."
+    },
+    {
+      "source_line": 197,
+      "text": "/// Depending on other concurrent tasks the elapsed duration may be longer"
+    },
+    {
+      "source_line": 198,
+      "text": "/// than requested."
+    },
+    {
+      "source_line": 207,
+      "text": "/// In tests, run an arbitrary number of tasks (determined by the SEED environment variable)"
+    },
+    {
+      "source_line": 213,
+      "text": "/// In tests, move time forward. This does not run any tasks, but does make `timer`s ready."
+    },
+    {
+      "source_line": 219,
+      "text": "/// In tests, run one task."
+    },
+    {
+      "source_line": 225,
+      "text": "/// In tests, run tasks until the scheduler would park."
+    },
+    {
+      "source_line": 226,
+      "text": "///"
+    },
+    {
+      "source_line": 227,
+      "text": "/// Under the scheduler-backed test dispatcher, `tick()` will not advance the clock, so a pending"
+    },
+    {
+      "source_line": 228,
+      "text": "/// timer can keep `has_pending_tasks()` true even after all currently-runnable tasks have been"
+    },
+    {
+      "source_line": 229,
+      "text": "/// drained. To preserve the historical semantics that tests relied on (drain all work that can"
+    },
+    {
+      "source_line": 230,
+      "text": "/// make progress), we advance the clock to the next timer when no runnable tasks remain."
+    },
+    {
+      "source_line": 237,
+      "text": "/// In tests, prevents `run_until_parked` from panicking if there are outstanding tasks."
+    },
+    {
+      "source_line": 251,
+      "text": "/// Sets the range of ticks to run before timing out in block_on."
+    },
+    {
+      "source_line": 261,
+      "text": "/// Undoes the effect of [`Self::allow_parking`]."
+    },
+    {
+      "source_line": 271,
+      "text": "/// In tests, returns the rng used by the dispatcher."
+    },
+    {
+      "source_line": 277,
+      "text": "/// How many CPUs are available to the dispatcher."
+    },
+    {
+      "source_line": 286,
+      "text": "/// Override the number of CPUs reported by this executor in tests."
+    },
+    {
+      "source_line": 287,
+      "text": "/// Panics if not called on a test executor."
+    },
+    {
+      "source_line": 296,
+      "text": "/// Whether we're on the main thread."
+    },
+    {
+      "source_line": 301,
+      "text": "/// Whether this executor runs on the deterministic test scheduler."
+    },
+    {
+      "source_line": 302,
+      "text": "///"
+    },
+    {
+      "source_line": 303,
+      "text": "/// Available in every build. Use it, rather than `cfg(feature ="
+    },
+    {
+      "source_line": 304,
+      "text": "/// \"test-support\")`, for behavior that must differ under tests, so that"
+    },
+    {
+      "source_line": 305,
+      "text": "/// compiling `test-support` into an application doesn't change it."
+    },
+    {
+      "source_line": 317,
+      "text": "/// Creates a thread-safe handle that submits `Send` futures to this foreground executor."
+    },
+    {
+      "source_line": 324,
+      "text": "/// Creates a new ForegroundExecutor from the given PlatformDispatcher."
+    },
+    {
+      "source_line": 363,
+      "text": "// The deterministic test scheduler does not invoke GPUI's task profiler"
+    },
+    {
+      "source_line": 364,
+      "text": "// hooks, so an increment here would have no matching decrement."
+    },
+    {
+      "source_line": 376,
+      "text": "/// Enqueues the given Task to run on the main thread."
+    },
+    {
+      "source_line": 385,
+      "text": "/// Enqueues the given Task to run on the main thread with the given priority."
+    },
+    {
+      "source_line": 395,
+      "text": "// Priority is ignored for foreground tasks - they run in order on the main thread"
+    },
+    {
+      "source_line": 399,
+      "text": "/// On platforms with dedicated support, enqueues the given future to run"
+    },
+    {
+      "source_line": 400,
+      "text": "/// on the main thread during platform idle time. Without a `timeout`,"
+    },
+    {
+      "source_line": 401,
+      "text": "/// polls may be deferred indefinitely while the platform stays busy;"
+    },
+    {
+      "source_line": 402,
+      "text": "/// with one, a poll still waiting after that long runs as ordinary main-thread work."
+    },
+    {
+      "source_line": 403,
+      "text": "/// Each poll occupies part of one idle slice, so long synchronous stretches"
+    },
+    {
+      "source_line": 404,
+      "text": "/// should bound themselves against [`Self::idle_time_remaining`] and yield."
+    },
+    {
+      "source_line": 405,
+      "text": "///"
+    },
+    {
+      "source_line": 406,
+      "text": "/// On platforms without dedicated support, schedules the given future to run"
+    },
+    {
+      "source_line": 407,
+      "text": "/// with a low priority, ignoring `timeout`."
+    },
+    {
+      "source_line": 430,
+      "text": "/// The time remaining in the current idle slice, when called from a task"
+    },
+    {
+      "source_line": 431,
+      "text": "/// spawned via [`Self::spawn_when_idle`] on a platform that meters idle"
+    },
+    {
+      "source_line": 432,
+      "text": "/// time. `None` when idle time is unmetered (or the caller is not inside"
+    },
+    {
+      "source_line": 433,
+      "text": "/// an idle slice); work that must bound itself should then fall back to a"
+    },
+    {
+      "source_line": 434,
+      "text": "/// budget of its own."
+    },
+    {
+      "source_line": 439,
+      "text": "/// Used by the test harness to run an async test in a synchronous fashion."
+    },
+    {
+      "source_line": 453,
+      "text": "// In async GPUI tests, we must allow foreground tasks scheduled by the test itself"
+    },
+    {
+      "source_line": 454,
+      "text": "// (which are associated with the test session) to make progress while we block."
+    },
+    {
+      "source_line": 455,
+      "text": "// Otherwise, awaiting futures that depend on same-session foreground work can deadlock."
+    },
+    {
+      "source_line": 461,
+      "text": "/// Block the current thread until the given future resolves."
+    },
+    {
+      "source_line": 462,
+      "text": "/// Consider using `block_with_timeout` instead."
+    },
+    {
+      "source_line": 468,
+      "text": "/// Block the current thread until the given future resolves or the timeout elapses."
+    },
+    {
+      "source_line": 489,
+      "text": "/// Scope manages a set of tasks that are enqueued and waited on together. See [`BackgroundExecutor::scoped`]."
+    },
+    {
+      "source_line": 514,
+      "text": "/// How many CPUs are available to the dispatcher."
+    },
+    {
+      "source_line": 519,
+      "text": "/// Spawn a future into this scope."
+    },
+    {
+      "source_line": 527,
+      "text": "// SAFETY: The 'a lifetime is guaranteed to outlive any of these futures because"
+    },
+    {
+      "source_line": 528,
+      "text": "// dropping this `Scope` blocks until all of the futures have resolved."
+    },
+    {
+      "source_line": 547,
+      "text": "// Wait until the channel is closed, which means that all of the spawned"
+    },
+    {
+      "source_line": 548,
+      "text": "// futures have resolved."
+    }
+  ],
+  "adapters": "docs/gpuiexecutor_adapters.md"
+}

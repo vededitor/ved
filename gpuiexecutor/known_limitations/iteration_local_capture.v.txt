@@ -1,0 +1,11 @@
+module main
+import gpuiexecutor
+struct Work['a] { value &'a string }
+fn (work &Work['a]) run['a]() ! {assert work.value.len>0}
+fn (_ &Work['a]) cancel['a]() {}
+fn escape['a](executor &gpuiexecutor.BackgroundExecutor,anchor &'a gpuiexecutor.ScopeAnchor,outside &'a string) gpuiexecutor.Scope['a,Work['a]]{
+ outer_payload:=Work{value:outside};outer_job:=gpuiexecutor.ScopedJob{work:outer_payload,anchor:anchor};mut scope:=executor.scoped(anchor,[outer_job])
+ for i in 0..2 {value:='inner'.to_owned();payload:=Work{value:&value};job:=gpuiexecutor.ScopedJob{work:payload,anchor:anchor};scope=gpuiexecutor.scope_spawn(scope,job);assert i>=0}
+ return scope
+}
+fn main(){}

@@ -1,0 +1,8 @@
+module main
+import gpuiexecutor
+fn consume(future gpuiexecutor.Future) { assert future.value.resource.strong_count() == 1 }
+fn main() {
+ future := gpuiexecutor.empty_future()
+ consume(future)
+ consume(future) // expected: use of moved value
+}

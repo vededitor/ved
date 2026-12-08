@@ -1,0 +1,16 @@
+module main
+import gpuiexecutor
+struct Work['a] { value &'a string }
+fn (work &Work['a]) run['a]() ! { assert *work.value == 'captured' }
+fn (_ &Work['a]) cancel['a]() {}
+fn consume(value string) { assert value.len > 0 }
+fn run(executor &gpuiexecutor.BackgroundExecutor) {
+ anchor := gpuiexecutor.ScopeAnchor{}
+ value := 'captured'.clone()
+ payload := Work{&value}
+ job := gpuiexecutor.ScopedJob{work: payload, anchor: &anchor}
+ future := executor.scoped(&anchor,[job])
+ consume(value) // expected: cannot move
+ gpuiexecutor.wait_scope(future) or {panic(err)}
+}
+fn main() {}
