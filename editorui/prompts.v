@@ -294,7 +294,9 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 				editor.activate_tab_match(editor.tab_picker.selected, true)
 			} else if editor.prompt == .file_picker {
 				preview := $if macos { modifiers == editorplatform.mod_alt } $else { false }
-				mode := if preview {
+				mode := if modifiers == 0 && editor.file_picker.marked.len > 0 {
+					FilePickerOpenMode.marked
+				} else if preview {
 					FilePickerOpenMode.preview
 				} else if modifiers == editorplatform.mod_shift {
 					FilePickerOpenMode.open_and_continue
@@ -307,7 +309,9 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 			}
 		}
 		editorplatform.key_tab {
-			if editor.prompt == .go_to_line && editor.prompt_text.len == 0 && !control && !shift {
+			if editor.prompt == .file_picker && modifiers == 0 {
+				editor.toggle_file_mark()
+			} else if editor.prompt == .go_to_line && editor.prompt_text.len == 0 && !control && !shift {
 				cursor := editor.document().position(editor.document().cursor)
 				editor.prompt_insert('${cursor.row + 1}:${cursor.column + 1}')
 			}

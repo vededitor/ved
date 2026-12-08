@@ -14,6 +14,7 @@ enum FilePickerOpenMode {
 	regular
 	preview
 	open_and_continue
+	marked
 }
 
 struct FilePicker implements Owned {
@@ -21,6 +22,7 @@ mut:
 	files         editorapp.ProjectFiles
 	search        editorapp.FileSearch
 	matches       []editorapp.FileMatch
+	marked        []editorapp.FileMatch
 	matched       int
 	selected      int
 	moved         bool
@@ -57,6 +59,7 @@ fn (mut editor Editor) begin_file_picker() {
 
 fn (mut editor Editor) reset_file_matches() {
 	editor.file_picker.matches = []editorapp.FileMatch{}
+	editor.file_picker.marked.clear()
 	editor.file_picker.matched = 0
 	editor.file_picker.selected = 0
 	editor.file_picker.moved = false
@@ -122,6 +125,24 @@ fn (mut editor Editor) move_file_match(rows int) {
 	editor.needs_redraw = true
 }
 
+fn (picker &FilePicker) marked_index(id int) ?int {
+	for index, result in picker.marked {
+		if result.id == id { return index }
+	}
+	return none
+}
+
+fn (mut editor Editor) toggle_file_mark() {
+	if editor.file_picker.matches.len == 0 { return }
+	result := editor.file_picker.matches[editor.file_picker.selected]
+	if index := editor.file_picker.marked_index(result.id) {
+		editor.file_picker.marked.delete(index)
+	} else {
+		editor.file_picker.marked << result
+	}
+	editor.move_file_match(1)
+}
+
 fn (picker &FilePicker) result_count() int {
 	if !picker.direct_query { return picker.matches.len }
 	return if picker.direct_target.path.len > 0 { 1 } else { 0 }
@@ -134,24 +155,57 @@ fn (picker &FilePicker) selected_file() !editorapp.OpenTarget {
 			location: picker.direct_target.location
 		}
 	}
-	match_result := picker.matches[picker.selected]
+	return picker.indexed_file(picker.matches[picker.selected])
+}
+
+fn (picker &FilePicker) indexed_file(match_result editorapp.FileMatch) !editorapp.OpenTarget {
 	location := if !match_result.literal { picker.search.location } else { none }
 	relative := picker.files.relative_path(match_result.id)
 	path := os.join_path(picker.files.root, relative)
 	return editorapp.OpenTarget{ path: editorapp.document_path(&path)!, location: location }
 }
 
-fn (mut editor Editor) open_file_match(mode FilePickerOpenMode) ! {
-	if editor.file_picker.result_count() == 0 { return }
-	target := editor.file_picker.selected_file()!
+fn (mut editor Editor) open_marked_file(result editorapp.FileMatch) ! {
+	target := editor.file_picker.indexed_file(result)!
 	location := target.location
-	if mode == .preview {
-		editor.open_file_preview(target.path, location)!
-		editor.focus_document()
+	editor.open_file(target.path, false, location)!
+}
+
+fn (mut editor Editor) open_marked_files() ! {
+	mut failed := []editorapp.FileMatch{}
+	mut first_error := ''
+	for index in 0 .. editor.file_picker.marked.len {
+		result := editor.file_picker.marked[index]
+		editor.open_marked_file(result) or {
+			failed << result
+			if first_error.len == 0 { first_error = err.msg() }
+		}
+	}
+	editor.file_picker.marked = failed
+	if first_error.len > 0 { return error(first_error) }
+}
+
+fn (mut editor Editor) open_file_match(mode FilePickerOpenMode) ! {
+	if mode == .marked {
+		editor.open_marked_files()!
 	} else {
-		editor.open_file(target.path, false, location)!
+		if editor.file_picker.result_count() == 0 { return }
+		target := editor.file_picker.selected_file()!
+		location := target.location
+		if mode == .preview {
+			editor.open_file_preview(target.path, location)!
+			editor.focus_document()
+		} else {
+			editor.open_file(target.path, false, location)!
+		}
 	}
 	if mode == .open_and_continue {
+		if editor.file_picker.marked.len > 0 {
+			result := editor.file_picker.matches[editor.file_picker.selected]
+			if index := editor.file_picker.marked_index(result.id) {
+				editor.file_picker.marked.delete(index)
+			}
+		}
 		editor.move_file_match(1)
 	} else {
 		editor.dismiss_prompt()
@@ -223,37 +277,57 @@ fn (mut editor Editor) draw_file_picker() ! {
 	title := 'Find File'
 	editor.draw_picker_header(layout, &title)!
 	count := editor.file_picker.result_count()
+	marked_count := editor.file_picker.marked.len
 	end := imin(count, layout.first + layout.rows)
 	for index in layout.first .. end {
 		y := top + picker_rows_top + (index - layout.first) * picker_row_height
 		if index == editor.file_picker.selected {
 			editor.window.fill_rect(editorplatform.Rect{ x: left + 12, y: y, width: width - 24, height: picker_row_height }, editor.theme.selection)!
 		}
+		if marked_count > 0
+			&& editor.file_picker.marked_index(editor.file_picker.matches[index].id) != none {
+			mark := '✓'
+			editor.window.draw_ui_text(&mark, left + 15, y + 3, 13, editor.theme.accent)!
+		}
 		path := if editor.file_picker.direct_query {
 			editor.file_picker.direct_target.path.clone()
 		} else {
 			editor.file_picker.files.relative_path(editor.file_picker.matches[index].id)
 		}
-		editor.window.draw_ui_text(&path, left + 20, y + 3, 13, editor.theme.foreground)!
+		x := left + if marked_count > 0 { 32 } else { 20 }
+		editor.window.draw_ui_text(&path, x, y + 3, 13, editor.theme.foreground)!
 	}
 	editor.window.pop_clip()!
 	scanning := !editor.file_picker.direct_query && (editor.file_picker.files.scanning()
 		|| editor.file_picker.matched < editor.file_picker.files.len())
-	hint := if scanning {
+	hint := if marked_count > 0 {
+		'${marked_count} marked   Enter  Open   Tab  Toggle'
+	} else if scanning {
 		'Searching…'
 	} else if count == 0 {
 		'No matching files'
 	} else {
 		full_hint := $if macos {
-			'Enter  Open     Shift+Enter  Open and Continue     Option+Enter  Preview     Esc  Close'
+			if editor.file_picker.direct_query {
+				'Enter  Open     Shift+Enter  Open and Continue     Option+Enter  Preview     Esc  Close'
+			} else {
+				'Tab  Mark     Enter  Open     Shift+Enter  Open and Continue     Option+Enter  Preview     Esc  Close'
+			}
 		} $else {
-			'Enter  Open     Shift+Enter  Open and Continue     Esc  Close'
+			if editor.file_picker.direct_query {
+				'Enter  Open     Shift+Enter  Open and Continue     Esc  Close'
+			} else {
+				'Tab  Mark     Enter  Open     Shift+Enter  Open and Continue     Esc  Close'
+			}
 		}
 		if editor.window.measure_ui_text(&full_hint, 12)!.width <= width - 40 {
 			full_hint
+		} else if !editor.file_picker.direct_query {
+			'Tab  Mark     Shift+Enter  Open & Stay'
 		} else {
 			'Shift+Enter  Open and Continue'
 		}
 	}
+	defer { unsafe { hint.free() } }
 	editor.window.draw_ui_text(&hint, left + 20, top + layout.height - 23, 12, editor.theme.muted)!
 }

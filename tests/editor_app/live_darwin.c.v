@@ -693,6 +693,23 @@ fn check_live_project_preview_tabs(directory &string) ! {
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .none && editor.document().text() == 'b.txt'
 	println('editor integration: native AppKit Shift+Enter keeps Find File open for the next query')
+	os.write_file(os.join_path(project, 'batch-a.txt'), 'first marked file')!
+	os.write_file(os.join_path(project, 'batch-b.txt'), 'second marked file')!
+	assert C.zp_test_post_key(c'p', 35, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	send(mut editor, 0, 0, 'batch')
+	for _ in 0 .. 2 {
+		assert C.zp_test_post_key(c'\t', 48, 0) != 0
+		pump_appkit(mut editor, .key_down)
+	}
+	assert editor.prompt == .file_picker && editor.document().text() == 'b.txt'
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none && editor.document().text() == 'second marked file'
+	assert C.zp_test_post_key(c'w', 13, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == 'first marked file'
+	println('editor integration: native AppKit Tab marks two Find File results and Enter opens both')
 }
 
 fn check_live_save_panel(directory &string) ! {

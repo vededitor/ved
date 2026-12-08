@@ -87,6 +87,7 @@ fn check_file_picker(root &string) {
 	check_file_picker_direct_paths(root) or { panic(err) }
 	check_file_picker_recent_paths(root) or { panic(err) }
 	check_file_picker_open_and_continue(root) or { panic(err) }
+	check_file_picker_marked_results(root) or { panic(err) }
 	$if macos { check_file_picker_previews(root) or { panic(err) } }
 }
 
@@ -254,6 +255,52 @@ fn check_file_picker_open_and_continue(root &string) ! {
 	send(mut editor, `9`, platform.mod_control, '')
 	assert editor.document().text() == 'header\nnotes-d.txt\n'
 	println('editor integration: Find File opens successive results, retries stale files, and keeps opened tabs')
+}
+
+fn check_file_picker_marked_results(root &string) ! {
+	project := os.join_path(*root, 'file-picker-marked')
+	os.mkdir_all(project)!
+	for name in ['selection-a.txt', 'selection-b.txt', 'selection-c.txt', 'selection-d.txt'] {
+		os.write_file(os.join_path(project, name), 'header\n${name}\n')!
+	}
+	second := os.join_path(project, 'selection-b.txt')
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	editor.open_path(project.clone())!
+	tab := platform.key_tab
+	enter := platform.key_enter
+
+	open_picker(mut editor, 'selection:2:2')
+	for _ in 0 .. 3 { send(mut editor, tab, 0, '') }
+	assert editor.prompt == .file_picker && editor.document().path.len == 0
+	os.rm(second)!
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .file_picker && editor.status.contains('selection-b.txt')
+	assert editor.document().text() == 'header\nselection-c.txt\n'
+	assert editor.document().cursor == 'header\ns'.len
+
+	os.write_file(second, 'header\nselection-b.txt\n')!
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(second)
+	assert editor.document().cursor == 'header\ns'.len
+	send(mut editor, `2`, platform.mod_control, '')
+	assert editor.document().text() == 'header\nselection-a.txt\n'
+	send(mut editor, `3`, platform.mod_control, '')
+	assert editor.document().text() == 'header\nselection-c.txt\n'
+
+	open_picker(mut editor, 'selection')
+	send(mut editor, tab, 0, '')
+	send(mut editor, platform.key_up, 0, '')
+	send(mut editor, tab, 0, '')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'header\nselection-c.txt\n'
+
+	open_picker(mut editor, 'selection-a')
+	send(mut editor, tab, 0, '')
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, 0, 0, 'selection-d')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'header\nselection-d.txt\n'
+	println('editor integration: Find File opens marked results in order and retains failed marks for retry')
 }
 
 fn check_file_picker_previews(root &string) ! {
