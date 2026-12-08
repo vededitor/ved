@@ -357,6 +357,8 @@ fn check_go_to_line_preview() ! {
 	println('editor integration: Go to Line preview, relative offsets, cancel, and Tab completion passed')
 	check_go_to_line_horizontal_preview()!
 	check_go_to_line_range_preview()!
+	check_go_to_line_fitting_ranges()!
+	check_go_to_line_fitting_wrapped_range()!
 	check_go_to_line_clamped_preview()!
 	check_go_to_line_relative_columns()!
 	check_go_to_line_wrapped_last_page()!
@@ -422,6 +424,56 @@ fn check_go_to_line_range_preview() ! {
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == before
 	println('editor integration: Go to Line highlights the visible range and clamps it at the last line')
+}
+
+fn check_go_to_line_fitting_ranges() ! {
+	width := 480
+	height := 320
+	text := 'line contents\n'.repeat(70)
+	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(width, height)!, width, height)!
+	rows := int((f64(height) - 82) / editor.row_height())
+	first := 20
+	nearly_full := '${first + 1}-${first + rows - 1}'
+	full := '${first + 1}-${first + rows}'
+	// Both ends are beyond the old centered viewport. Fitting them gives
+	// each preview a different top row.
+	assert line_preview_checksum(mut editor, nearly_full, 80, true)! != line_preview_checksum(mut editor, full, 80, true)!
+	assert editor.document().cursor == 0
+
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '${first + 1}-${first + 2 * rows}')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().cursor == editor.document().line_start(first)
+	assert editor.document().anchor == editor.document().line_start(first + 2 * rows)
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 65, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 65, y: 54 })!
+	assert editor.document().cursor == editor.document().line_start(first)
+	println('editor integration: Go to Line brings fitting range ends into view and starts longer ranges at the top')
+}
+
+fn check_go_to_line_fitting_wrapped_range() ! {
+	width := 480
+	height := 320
+	last := 40
+	wrapped := 'wrapped '.repeat(17)
+	text := 'before\n'.repeat(last) + wrapped + '\n' + 'after\n'.repeat(25)
+	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(width, height)!, width, height)!
+	send(mut editor, `z`, platform.mod_control | platform.mod_alt, '')
+	starts := editor.window.wrap_starts(&wrapped, editorui.default_editor_font_size, width - 74)!
+	rows := int((f64(height) - 82) / editor.row_height())
+	assert starts.len > 1 && starts.len < rows - 1
+	first := last - (rows - 1 - starts.len)
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '${first + 1}-${last + 1}')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().cursor == editor.document().line_start(first)
+	assert editor.document().anchor == editor.document().line_start(last + 1)
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 65, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 65, y: 54 })!
+	assert editor.document().cursor == editor.document().line_start(first - 1)
+	println('editor integration: Go to Line fits the wrapped end of a range with one preceding row')
 }
 
 fn check_go_to_line_clamped_preview() ! {

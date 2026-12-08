@@ -217,17 +217,17 @@ pub fn (mut editor Editor) go_to_location(location editorapp.FileLocation) {
 	if location.end_line != none {
 		anchor := document.line_start(end_row + 1)
 		cursor := document.line_start(row)
-		editor.reveal_selection(anchor, cursor)
+		editor.reveal_selection(anchor, cursor, end_row)
 		return
 	}
 	editor.reveal_location(location_offset(document, row, location.column))
 }
 
 fn (mut editor Editor) reveal_location(offset int) {
-	editor.reveal_selection(offset, offset)
+	editor.reveal_selection(offset, offset, none)
 }
 
-fn (mut editor Editor) reveal_selection(anchor int, cursor int) {
+fn (mut editor Editor) reveal_selection(anchor int, cursor int, range_end ?int) {
 	editor.cancel_paste()
 	editor.mouse_selection = MouseSelection{}
 	editor.focus_document()
@@ -240,7 +240,7 @@ fn (mut editor Editor) reveal_selection(anchor int, cursor int) {
 		editor.report(err.msg())
 		return
 	}
-	top := editor.navigation_top(target) or {
+	top := editor.navigation_top(target, range_end) or {
 		editor.report(err.msg())
 		return
 	}

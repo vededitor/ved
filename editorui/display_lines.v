@@ -119,10 +119,22 @@ fn (mut editor Editor) last_page_top() !DisplayLine {
 	return editor.offset_display_line(last, 1 - editor.visible_rows())
 }
 
-fn (mut editor Editor) navigation_top(target DisplayLine) !DisplayLine {
-	top := editor.offset_display_line(target, -(editor.visible_rows() / 2))!
+fn (mut editor Editor) navigation_top(target DisplayLine, range_end ?int) !DisplayLine {
+	rows := editor.visible_rows()
+	centered := editor.offset_display_line(target, -(rows / 2))!
 	last_top := editor.last_page_top()!
-	return if last_top.precedes(top) { last_top } else { top }
+	top := if last_top.precedes(centered) { last_top } else { centered }
+	if row := range_end {
+		document := &editor.tabs[editor.active_tab].document
+		end := document.line_end(row) - document.line_start(row)
+		last := editor.display_line(row, end)!
+		fit_top := editor.offset_display_line(last, 1 - rows)!
+		if top.precedes(fit_top) {
+			// An oversized range begins at the top of the viewport.
+			return if target.precedes(fit_top) { target } else { fit_top }
+		}
+	}
+	return top
 }
 
 fn (mut editor Editor) scroll_display(rows int) !bool {

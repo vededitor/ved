@@ -32,7 +32,8 @@ pub fn (mut editor Editor) frame() ! {
 	}
 	scroll_x := if target := preview { target.scroll_x } else { editor.tabs[active].scroll_x }
 	lines := if target := preview {
-		top := editor.navigation_top(target.line)!
+		range_end := if target.selects_range { ?int(target.last_row) } else { none }
+		top := editor.navigation_top(target.line, range_end)!
 		editor.display_lines_from(top)!
 	} else {
 		editor.visible_display_lines()!

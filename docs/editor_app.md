@@ -391,8 +391,9 @@ Lines and Unicode scalar columns start at 1. A preview caret marks the exact
 destination as you type. The dialog moves aside when space allows and shows
 the actual line and column if the address exceeds the document. The preview
 highlights every visible row in a range and pans horizontally when the
-requested column is outside the view.
-Near the end of the file, the preview and jump keep the last page filled
+requested column is outside the view. A range that fits stays fully visible,
+including wrapped rows. Longer ranges start at the top of the view. Near the
+end of the file, the preview and jump keep the last page filled
 where possible, including with soft wrap. Press Enter to jump. Press Escape
 or click outside the dialog to restore the original view. Use
 **Go Back** to return to the earlier caret position after a jump.
@@ -1020,6 +1021,11 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+Go to Line keeps fitting ranges in view, including wrapped ends, and starts
+longer ranges at the top. Editor integration, live AppKit and Linux arm64 X11,
+ownership checks, and ASan/UBSan passed with upstream **V 0.5.3 7021227** at
+source revision `702122733e5015a43332f29c10617831a564b2f0`.
 
 The Go to Line dialog moves aside when it would cover the preview caret.
 Editor integration tests cover clicking the moved field and dismissing it
