@@ -2869,3 +2869,65 @@ The `gpuiplatform` hash helpers preserve the contracts of **rustc-hash 2.1.3** (
 The [after-300 batch](docs/top400_after300.md) translates ten previously untranslated sources at ranks 302, 306, 307, 312, 323, 331, 334, 358, 383, and 400. Its source inventory maps 192 production functions and preserves all 578 indexed production comment tokens. The first 300 entries are outside this batch's translation scope.
 
 All ten modules compile with unmodified upstream V in `-ownership` mode. The [recorded validation](docs/top400_after300_validation.json) covers 97 behavior groups, 16 expected ownership rejections, and a [combined executable](examples/top400_after300/main.v), with GCC AddressSanitizer and UndefinedBehaviorSanitizer. Native text, GUI, scheduling, platform formatting, and external diff engines use the typed adapter contracts described in the guide. The GPUI bounds-tree translation retains its Apache-2.0 license; the guide records the other source and Unicode attributions.
+
+## Twenty-source ownership batch after rank 400 (batch 13)
+
+This parallel batch translates **20 previously untranslated sources** from
+`top800.txt`, at ranks **421–624**, with ranks 1–400 excluded. Selection was
+checked against prior translations, completion claims and reservations at an
+immutable baseline. Complete production mappings cover **481 Rust functions**,
+**1,029 original production comment tokens**, and the full **1,363-entry Vim
+digraph table**, including its source order.
+
+| Rank | V module |
+| ---: | --- |
+| 421 | `tabularparser` |
+| 426 | `themecolors` |
+| 430 | `keymapcontext` |
+| 432 | `vimdigraph` |
+| 485 | `relpath` |
+| 489 | `extensionmanifest` |
+| 493 | `gpuispring` |
+| 501 | `remotetransport` |
+| 514 | `languagemodelrequest` |
+| 518 | `devcontainerapi` |
+| 533 | `gpuisvg` |
+| 549 | `uibutton` |
+| 555 | `settingsinput` |
+| 556 | `themeselector` |
+| 560 | `contexttoolregistry` |
+| 567 | `lspcodelens` |
+| 570 | `lspdocumentlinks` |
+| 575 | `uilistitem` |
+| 596 | `wasmhostv010` |
+| 624 | `sandboxsettingspage` |
+
+Validation uses production-built, unmodified **V 0.5.3 de05a774**
+(`de05a774137c75386d2bac3ea7ada2a53b23bea6`) through its documented
+`v_ownership` entry point, with `-ownership -gc none -no-skip-unused`.
+The [aggregate validation report](docs/top800_after400_batch13_validation.json)
+passes all **20 production modules**, **160 behavior groups** with normal and
+ASAN/UBSAN execution, **28 expected ownership rejections**, and **20 imported
+positive controls** with normal and sanitizer execution. The combined example
+also passes normal and sanitizer builds and execution. Collection verifies every
+module gate's current source/dependency/compiler fingerprints before its fresh
+combined run.
+
+The [committed-tree coverage audit](docs/top800_after400_batch13_coverage.json)
+accepts all twenty additions and records **665/800** ranked sources completed
+(**83.125%**). No existing V source file was modified.
+
+Owned moves, named borrows, explicit snapshots, real Arc/Weak handles and Drop
+cleanup retain ownership and resource lifetimes. Missing native and sibling
+services use typed placeholders and adapter contracts for GPUI, process I/O,
+LSP/MCP, Wasmtime, HTTP and archive operations. Native GUI integration remains
+separate. The guide records the current compiler's borrowed-view loan and owned-field
+extraction limitations;
+leak detection is disabled, with resource checks using exact owner counts,
+native-release counters and Weak expiry.
+
+See the [batch guide and source mappings](docs/top800_after400_batch13.md),
+[selection manifest](docs/top800_after400_batch13_selection.json),
+[selection proof](docs/top800_after400_batch13_selection_proof.json),
+[toolchain record](docs/top800_after400_batch13_toolchain.md), and
+[combined example](examples/top800_after400_batch13/main.v).

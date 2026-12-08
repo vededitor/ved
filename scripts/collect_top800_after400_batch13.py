@@ -160,12 +160,18 @@ def main():
     Path(env['TMPDIR']).mkdir(parents=True, exist_ok=True)
     env['ASAN_OPTIONS'] = 'detect_leaks=0'
     env['UBSAN_OPTIONS'] = 'halt_on_error=1:print_stacktrace=1'
+    # Split the combined C output into upstream-managed translation units,
+    # while compiling only one native unit at a time on the constrained host.
+    env['VJOBS'] = '1'
     env['V_SKIP_VVMRC'] = '1'
     for name in NORMALIZED_EMPTY:
         env[name] = ''
     report['normalized_environment'] = {name: env[name] for name in
         [*NORMALIZED_EMPTY, 'V_SKIP_VVMRC', 'ASAN_OPTIONS', 'UBSAN_OPTIONS']}
     assert all(gates[name][1]['normalized_environment'] == report['normalized_environment'] for name in names)
+    combined_flags = [*FLAGS, '-parallel-cc']
+    report['combined_flags'] = combined_flags
+    report['combined_environment'] = {'VJOBS': env['VJOBS']}
 
     def save():
         args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -186,7 +192,7 @@ def main():
     for sanitized in [False, True]:
         label = 'combined_sanitizers' if sanitized else 'combined'
         executable = build / label
-        flags = [*FLAGS]
+        flags = [*combined_flags]
         if sanitized:
             flags += ['-cflags', '-fsanitize=address,undefined -fno-omit-frame-pointer',
                       '-ldflags', '-fsanitize=address,undefined']
