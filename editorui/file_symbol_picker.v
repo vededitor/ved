@@ -18,6 +18,33 @@ fn (mut editor Editor) begin_file_symbol_picker() {
 		return
 	}
 	symbols := editor.tabs[active].highlights.file_symbols(&editor.tabs[active].document)
+	editor.open_file_symbol_picker(symbols)
+}
+
+fn (mut editor Editor) go_to_symbol_under_caret() ! {
+	active := editor.active_tab
+	if !editor.tabs[active].document.supports_file_symbols() {
+		editor.report('File symbols are available in V and Rust files.')
+		return
+	}
+	word := editor.word_at_caret()!
+	symbols := editor.tabs[active].highlights.file_symbols_matching_word(&editor.tabs[active].document, word)
+	if symbols.len == 0 {
+		drop_owned(symbols)
+		editor.report('No matching declaration in this file.')
+		return
+	}
+	if symbols.len == 1 {
+		target := symbols[0].name.start
+		drop_owned(symbols)
+		editor.jump_to_offset(target)
+		return
+	}
+	editor.open_file_symbol_picker(symbols)
+}
+
+fn (mut editor Editor) open_file_symbol_picker(symbols []editorapp.FileSymbol) {
+	active := editor.active_tab
 	mut candidates := []fuzzymatcher.StringCandidate{cap: symbols.len}
 	for id, symbol in symbols {
 		name := editor.tabs[active].document.text_range(symbol.name.start, symbol.name.end)

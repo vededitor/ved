@@ -9,6 +9,7 @@ enum EditorCommand {
 	open_path
 	find_file
 	go_to_file_symbol
+	go_to_symbol_under_caret
 	go_to_next_symbol
 	go_to_previous_symbol
 	new_tab
@@ -204,6 +205,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.go_to_file_symbol {
 			editor.begin_file_symbol_picker()
+			return
+		}
+		.go_to_symbol_under_caret {
+			editor.go_to_symbol_under_caret()!
 			return
 		}
 		.go_to_next_symbol, .go_to_previous_symbol {

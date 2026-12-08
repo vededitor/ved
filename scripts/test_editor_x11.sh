@@ -1080,7 +1080,7 @@ xdotool key --clearmodifiers ctrl+alt+p ctrl+c
 wait_for_tab navigation-landing.txt
 wait_for_clipboard 'landing contents'
 symbol_file="$test_directory/file-symbols.v"
-printf 'fn first_target() {}\n// fn phantom() {}\nfn second_target() {}\n' > "$symbol_file"
+printf 'fn first_target() {}\n// fn phantom() {}\nfn second_target() {}\nfn use_target() { second_target() }\n' > "$symbol_file"
 xdotool key --clearmodifiers ctrl+o
 xdotool type --clearmodifiers --delay 15 "$symbol_file"
 xdotool key --clearmodifiers Return
@@ -1119,6 +1119,14 @@ xdotool type --clearmodifiers --delay 15 'Go to Next Change'
 xdotool key --clearmodifiers Return ctrl+c
 wait_for_clipboard 'second fn second_target() {}'
 xdotool key --clearmodifiers ctrl+z ctrl+z
+xdotool key --clearmodifiers ctrl+l
+xdotool type --clearmodifiers --delay 15 '4:20'
+xdotool key --clearmodifiers Return ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Go to Symbol Under Caret'
+xdotool key --clearmodifiers Return ctrl+c
+wait_for_clipboard 'fn second_target() {}'
+xdotool key --clearmodifiers ctrl+alt+bracketleft ctrl+c
+wait_for_clipboard 'fn use_target() { second_target() }'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

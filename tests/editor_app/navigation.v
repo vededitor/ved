@@ -38,6 +38,51 @@ fn check_file_symbol_picker(root &string) ! {
 	println('editor integration: file symbols search unsaved declarations, skip comments, and record navigation history')
 }
 
+fn check_symbol_under_caret(root &string) ! {
+	path := os.join_path(*root, 'symbol-under-caret.rs')
+	text := 'fn café() {}\n// café\nstruct Alpha;\nstruct Beta;\nimpl Alpha { fn write(&self) {} }\nimpl Beta { fn write(&self) {} }\nfn call() {\n    café();\n    item.write();\n    let text = "café";\n    r#yield();\n}\nfn r#yield() {}\n'
+	os.write_file(path, text.clone())!
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 320)!, 480, 320)!
+	command := 'Go to Symbol Under Caret'
+	revision := editor.document().revision()
+	editor.go_to_location(editorapp.FileLocation{ line: 8, column: 7 })
+	origin := editor.document().cursor
+	open_command_palette(mut editor, command)
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().cursor == 'fn '.len && editor.prompt == .none
+	send(mut editor, `[`, platform.mod_control | platform.mod_alt, '')
+	assert editor.document().cursor == origin
+
+	for location in [editorapp.FileLocation{ line: 2, column: 5 }, editorapp.FileLocation{ line: 10, column: 18 }] {
+		editor.go_to_location(location)
+		before := editor.document().cursor
+		open_command_palette(mut editor, command)
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.status == 'No matching declaration in this file.' && editor.document().cursor == before
+	}
+
+	editor.go_to_location(editorapp.FileLocation{ line: 9, column: 12 })
+	open_command_palette(mut editor, command)
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .file_symbol_picker
+	send(mut editor, 0, 0, 'café')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .file_symbol_picker
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, 0, 0, 'write')
+	send(mut editor, platform.key_down, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 5, column: 15 }
+
+	editor.go_to_location(editorapp.FileLocation{ line: 11, column: 6 })
+	open_command_palette(mut editor, command)
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 12, column: 3 }
+	assert editor.document().text() == text && editor.document().revision() == revision
+	println('editor integration: symbol lookup jumps from code, ignores comments and strings, and lists ambiguous declarations')
+}
+
 fn check_adjacent_file_symbols(root &string) ! {
 	path := os.join_path(*root, 'adjacent-symbols.v')
 	text := 'fn first() {}\n// fn phantom() {}\nfn café() {}\n'

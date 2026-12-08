@@ -704,6 +704,22 @@ fn test_file_symbols_find_rust_declarations_outside_raw_strings_and_comments() {
 	assert symbols[1].row == 5
 }
 
+fn test_file_symbol_lookup_prefers_a_matching_v_qualifier() {
+	text := 'fn C.read()\nfn read() {}\nfn run() { C.read(); reader.read(); }\n'
+	mut document := new_document(text.clone()) or { panic(err) }
+	document.path = 'lookup.v'
+	mut highlights := SyntaxHighlights{}
+	for prefix, expected in {
+		'C.read();': 'C.read'
+		'reader.read();': 'read'
+	} {
+		start := (text.index(prefix) or { panic('Missing symbol usage.') }) + prefix.len - 'read();'.len
+		matches := highlights.file_symbols_matching_word(&document, SelectionRange{ start: start, end: start + 'read'.len })
+		assert matches.len == 1
+		assert document.text_range(matches[0].name.start, matches[0].name.end) == expected
+	}
+}
+
 fn test_adjacent_file_symbols_skip_current_names_and_refresh_after_changes() {
 	text := 'fn first() {}\n// fn hidden() {}\nfn café() {}\n'
 	mut document := new_document(text.clone()) or { panic(err) }

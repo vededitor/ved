@@ -182,6 +182,7 @@ fn main() {
 	check_line_indentation_commands() or { panic(err) }
 	check_line_navigation(&root) or { panic(err) }
 	check_file_symbol_picker(&root) or { panic(err) }
+	check_symbol_under_caret(&root) or { panic(err) }
 	check_adjacent_file_symbols(&root) or { panic(err) }
 	check_change_navigation() or { panic(err) }
 	check_navigation_history(&root) or { panic(err) }

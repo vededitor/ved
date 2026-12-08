@@ -22,6 +22,61 @@ pub fn (mut highlights SyntaxHighlights) file_symbols(document &Document) []File
 	return highlights.file_symbol_cache.clone()
 }
 
+pub fn (mut highlights SyntaxHighlights) file_symbols_matching_word(document &Document, word SelectionRange) []FileSymbol {
+	if word.start < 0 || word.start >= word.end || word.end > document.len() || !document.supports_file_symbols() {
+		return []FileSymbol{}
+	}
+	text := &document.buffer.snapshot_value.visible_text
+	if !identifier_start(syntax_byte(text, word.start)) { return []FileSymbol{} }
+	row := document.position(word.start).row
+	line_start := document.line_start(row)
+	highlights.prepare(document, row + 1)
+	column := word.start - line_start
+	span := highlights.first_overlapping_span(row, column)
+	if span < highlights.lines[row].len && highlights.lines[row][span].start <= column { return []FileSymbol{} }
+	if highlights.language == .rust && word.start > line_start && (*text)[word.start - 1] == `'` { return []FileSymbol{} }
+
+	highlights.prepare_file_symbols(document)
+	if highlights.language == .vlang {
+		if qualified := qualified_symbol_word(text, word, line_start) {
+			matches := highlights.file_symbols_named(text, qualified)
+			if matches.len > 0 { return matches }
+			drop_owned(matches)
+		}
+	}
+	name := if highlights.language == .rust && word.end == word.start + 1 && (*text)[word.start] == `r`
+		&& syntax_byte(text, word.end) == `#` && identifier_start(syntax_byte(text, word.end + 1)) {
+		SelectionRange{ start: word.end + 1, end: identifier_end(text, word.end + 1) }
+	} else {
+		word
+	}
+	return highlights.file_symbols_named(text, name)
+}
+
+fn qualified_symbol_word(text &string, word SelectionRange, line_start int) ?SelectionRange {
+	if word.start < line_start + 2 || (*text)[word.start - 1] != `.` { return none }
+	dot := word.start - 1
+	mut start := dot
+	for start > line_start && identifier_continue((*text)[start - 1]) { start-- }
+	if start == dot || !identifier_start((*text)[start]) { return none }
+	return SelectionRange{ start: start, end: word.end }
+}
+
+fn (highlights &SyntaxHighlights) file_symbols_named(text &string, name SelectionRange) []FileSymbol {
+	query := (*text)[name.start..name.end]
+	defer { drop_owned(query) }
+	mut matches := []FileSymbol{}
+	for symbol in highlights.file_symbol_cache {
+		mut start := symbol.name.start
+		if highlights.language == .rust && (*text)[start] == `r` && syntax_byte(text, start + 1) == `#` { start += 2 }
+		if symbol.name.end - start != query.len { continue }
+		spelling := (*text)[start..symbol.name.end]
+		defer { drop_owned(spelling) }
+		if spelling == query { matches << symbol }
+	}
+	return matches
+}
+
 pub fn (mut highlights SyntaxHighlights) adjacent_file_symbol(document &Document, forward bool) ?int {
 	highlights.prepare_file_symbols(document)
 	cursor := document.cursor

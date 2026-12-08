@@ -58,6 +58,7 @@ Ctrl+Tab and Ctrl+Shift+Tab use the physical Ctrl key on both platforms.
 | Revisit a file from this session | **Recently Opened Files** in the Command Palette |
 | Go to line or column | Ctrl+L |
 | Jump to a declaration in the current V or Rust file | Ctrl+Shift+O or **Go to Symbol in File** in the Command Palette |
+| Look up the name at the caret in the current V or Rust file | **Go to Symbol Under Caret** in the Command Palette |
 | Step through declarations in the current V or Rust file | **Go to Next Symbol** / **Go to Previous Symbol** in the Command Palette |
 | Revisit edits in the active tab | **Go to Previous Change** / **Go to Next Change** in the Command Palette |
 | Revisit earlier or later caret locations | `Ctrl+Alt+[` / `Ctrl+Alt+]` |
@@ -348,6 +349,11 @@ unsaved edits. The picker lists named functions, methods, types, and Rust
 modules with their line numbers. It uses lexical highlighting to skip comments
 and strings. Select a result to jump to its name, or use **Go Back** to return
 after a jump.
+
+**Go to Symbol Under Caret** looks up the identifier under the caret by its
+exact name among declarations in the current V or Rust buffer. One match jumps
+directly to the declaration. When several match, the picker lists them with
+their line numbers.
 
 **Go to Next Symbol** and **Go to Previous Symbol** jump through the same
 declarations in file order. They skip the name under the caret and stop at the
@@ -1362,6 +1368,12 @@ filtering, and returning with Go Back. Document and integration tests covered
 V receivers, Rust raw identifiers, comments, strings, and unsaved declarations.
 The macOS AppKit suite, ownership checks, and ASan/UBSan passed with unmodified
 upstream **V 0.5.3 fb51fa7** at source revision `fb51fa72595d78ddf8f3e033a91c012a0096a952`.
+
+Go to Symbol Under Caret passed live Linux arm64 X11 checks for the declaration
+jump and Go Back. Document and integration tests covered V qualifiers, Rust
+raw identifiers, duplicate declarations, and ignoring comments and strings.
+The macOS AppKit suite, ownership checks, and ASan/UBSan passed with unmodified
+upstream **V 0.5.3 02638c1** at source revision `02638c19efbf1b9664cb534f3788be5f62916b3a`.
 
 Go to Next Symbol and Go to Previous Symbol passed live Linux arm64 X11 checks.
 Document and integration tests covered file boundaries, returning with Go Back,
