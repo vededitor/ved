@@ -413,6 +413,29 @@ fn check_live_recursive_project_expansion(directory &string) ! {
 	println('editor integration: native Cmd+Right opens nested project folders')
 }
 
+fn check_live_project_preview_tabs(directory &string) ! {
+	project := os.join_path(*directory, 'AppKit preview tabs')
+	os.mkdir_all(project)!
+	for name in ['a.txt', 'b.txt', 'c.txt'] {
+		os.write_file(os.join_path(project, name), name)!
+	}
+	window := platform.open('Zed V project preview test'.to_owned(), 740, 420)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), window, 740, 420)!
+	defer { editor.window.drop() }
+	editor.open_path(project.clone())!
+	left := project_left(editor.window.width)
+	for y in [50.0, 74.0] {
+		assert C.zp_test_send_primary_click(left + 60, y, 1, 0) != 0
+		pump_appkit(mut editor, .mouse_down)
+		assert C.zp_test_send_primary_click(left + 60, y, 0, 0) != 0
+		pump_appkit(mut editor, .mouse_up)
+	}
+	assert C.zp_test_post_key(c'2', 19, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == 'b.txt'
+	println('editor integration: native AppKit single-clicks reuse the project preview tab')
+}
+
 fn check_live_save_panel(directory &string) ! {
 	project := os.join_path(*directory, 'save panel project')
 	os.mkdir_all(project)!

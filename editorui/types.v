@@ -61,6 +61,7 @@ struct Tab implements Owned {
 mut:
 	navigation_id     u64
 	last_activation   u64
+	preview           bool
 	document          editorapp.Document
 	highlights        editorapp.SyntaxHighlights
 	search_query      string
@@ -239,6 +240,9 @@ fn (editor &Editor) visible_rows() int {
 }
 
 fn (mut editor Editor) changed() {
+	if editor.tabs[editor.active_tab].preview && editor.document().is_dirty() {
+		editor.tabs[editor.active_tab].preview = false
+	}
 	editor.needs_redraw = true
 	editor.follow_cursor = true
 	editor.caret_visible = true
@@ -367,6 +371,17 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 				}
 				return
 			}
+			$if macos {
+				if editor.prompt == .none && event.button == 2 && editor.project_contains(event.x, event.y) {
+					if index := editor.project_entry_at(event.x, event.y) {
+						if !editor.project.tree.entries[index].folder {
+							editor.project.selected = index
+							editor.activate_project_entry(false, false)
+						}
+					}
+					return
+				}
+			}
 			if event.button == 1 && editor.prompt == .line_ending {
 				editor.click_line_ending_menu(event.x, event.y)
 				return
@@ -403,12 +418,12 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			if editor.prompt == .none && event.button == 1 && editor.project_contains(event.x, event.y) {
 				if editor.start_project_resize(event.x) { return }
 				if editor.press_project_scrollbar(event.x, event.y)! { return }
-				editor.click_project(event.x, event.y, event.modifiers)
+				editor.click_project(event)
 				return
 			}
 			if editor.prompt == .none && event.button == 1 && event.y >= 0 && event.y < tab_bar_height {
 				editor.focus_document()
-				editor.click_tab_bar(event.x - editor.editor_left())
+				editor.click_tab_bar(event.x - editor.editor_left(), event.click_count > 1)
 				return
 			}
 			if editor.prompt == .none && event.button == 1 && !secondary

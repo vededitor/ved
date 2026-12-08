@@ -349,7 +349,8 @@ fn (mut editor Editor) project_entry_at(x f64, y f64) ?int {
 	return editor.project_component_at(editor.project.rows[hit.index], x)
 }
 
-fn (mut editor Editor) click_project(x f64, y f64, modifiers u32) {
+fn (mut editor Editor) click_project(event &editorplatform.Event) {
+	x, y, modifiers := event.x, event.y, event.modifiers
 	editor.focus_project()
 	if y < tab_bar_height {
 		if x >= editor.project_left() + editor.project_width() - project_refresh_width { editor.refresh_project() }
@@ -372,11 +373,12 @@ fn (mut editor Editor) click_project(x f64, y f64, modifiers u32) {
 	}
 	if index := editor.project_entry_at(x, y) {
 		editor.project.selected = index
-		editor.activate_project_entry(modifiers & editorplatform.mod_alt != 0)
+		preview := $if macos { event.click_count == 1 } $else { false }
+		editor.activate_project_entry(modifiers & editorplatform.mod_alt != 0, preview)
 	}
 }
 
-fn (mut editor Editor) activate_project_entry(recursive bool) {
+fn (mut editor Editor) activate_project_entry(recursive bool, preview bool) {
 	index := editor.project.selected
 	if index >= editor.project.tree.entries.len { return }
 	editor.status = ''
@@ -393,7 +395,11 @@ fn (mut editor Editor) activate_project_entry(recursive bool) {
 		editor.report(err.msg())
 		return
 	}
-	editor.open_file(path, false, none) or { editor.report(err.msg()) }
+	if preview {
+		editor.open_project_preview(path) or { editor.report(err.msg()) }
+	} else {
+		editor.open_file(path, false, none) or { editor.report(err.msg()) }
+	}
 }
 
 fn (mut editor Editor) toggle_project_folder(index int) {
@@ -414,7 +420,7 @@ fn (mut editor Editor) project_key(key u64) {
 		}
 		editorplatform.key_f2 { editor.begin_project_move(false) }
 		editorplatform.key_f5 { editor.refresh_project() }
-		editorplatform.key_enter { editor.activate_project_entry(false) }
+		editorplatform.key_enter { editor.activate_project_entry(false, false) }
 		editorplatform.key_up { editor.move_project_selection(-1) }
 		editorplatform.key_down { editor.move_project_selection(1) }
 		editorplatform.key_page_up { editor.move_project_selection(-editor.project_rows()) }

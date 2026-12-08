@@ -40,6 +40,7 @@ const char *zp_error(void *handle) {
 @property(nonatomic, strong) NSMutableArray<ZPQueuedEvent *> *events;
 @property(nonatomic, strong) id editorFont;
 @property(nonatomic, strong) id interfaceFont;
+@property(nonatomic, strong) id interfaceItalicFont;
 @property(nonatomic, strong) NSMutableDictionary<NSString *, NSImage *> *sidebarIcons;
 - (void)queue:(zp_event)event text:(NSData *)text;
 @end
@@ -571,18 +572,21 @@ int zp_resize(void *handle, int width, int height) {
 }
 
 int zp_set_editor_fonts(void *handle, const uint8_t *mono, int mono_len,
-                        const uint8_t *sans, int sans_len) {
+                        const uint8_t *sans, int sans_len, const uint8_t *italic, int italic_len) {
     ZPHost *host = host_for(handle);
-    if (!host || !mono || mono_len <= 0 || !sans || sans_len <= 0)
+    if (!host || !mono || mono_len <= 0 || !sans || sans_len <= 0 || !italic || italic_len <= 0)
         return fail("Missing embedded editor fonts");
     @autoreleasepool {
         NSData *mono_data = [NSData dataWithBytes:mono length:mono_len];
         NSData *sans_data = [NSData dataWithBytes:sans length:sans_len];
+        NSData *italic_data = [NSData dataWithBytes:italic length:italic_len];
         id editor_font = CFBridgingRelease(CTFontManagerCreateFontDescriptorFromData((__bridge CFDataRef)mono_data));
         id interface_font = CFBridgingRelease(CTFontManagerCreateFontDescriptorFromData((__bridge CFDataRef)sans_data));
-        if (!editor_font || !interface_font) return fail("Cannot load embedded editor fonts");
+        id italic_font = CFBridgingRelease(CTFontManagerCreateFontDescriptorFromData((__bridge CFDataRef)italic_data));
+        if (!editor_font || !interface_font || !italic_font) return fail("Cannot load embedded editor fonts");
         host.editorFont = editor_font;
         host.interfaceFont = interface_font;
+        host.interfaceItalicFont = italic_font;
         return 1;
     }
 }
@@ -712,12 +716,15 @@ static NSUInteger advance_utf16(const char *text, int *offset, NSUInteger index,
     return index;
 }
 
-static NSDictionary *text_attributes(ZPHost *host, double size, BOOL interface) {
+typedef enum { ZP_FONT_EDITOR, ZP_FONT_UI, ZP_FONT_UI_ITALIC } zp_font_kind;
+
+static NSDictionary *text_attributes(ZPHost *host, double size, zp_font_kind kind) {
     if (!isfinite(size) || size <= 0 || size > 512) {
         fail("Invalid font size");
         return nil;
     }
-    id descriptor = interface ? host.interfaceFont : host.editorFont;
+    id descriptor = kind == ZP_FONT_EDITOR ? host.editorFont :
+                    kind == ZP_FONT_UI_ITALIC ? host.interfaceItalicFont : host.interfaceFont;
     id font = descriptor
         ? CFBridgingRelease(CTFontCreateWithFontDescriptor((__bridge CTFontDescriptorRef)descriptor, size, NULL))
         : [NSFont monospacedSystemFontOfSize:size weight:NSFontWeightRegular];
@@ -736,10 +743,10 @@ static NSDictionary *text_attributes(ZPHost *host, double size, BOOL interface) 
     return @{NSFontAttributeName: font, NSParagraphStyleAttributeName: paragraph};
 }
 
-static CTLineRef colored_layout(ZPHost *host, NSString *text, double size, BOOL interface, const char *utf8,
+static CTLineRef colored_layout(ZPHost *host, NSString *text, double size, zp_font_kind kind, const char *utf8,
                                 const zp_text_color *colors, int count, CGColorRef base_color) {
     if (!text) return NULL;
-    NSMutableDictionary *attributes = [text_attributes(host, size, interface) mutableCopy];
+    NSMutableDictionary *attributes = [text_attributes(host, size, kind) mutableCopy];
     if (!attributes) return NULL;
     // A colored glyph run can change the CGContext fill before the next run.
     // Set an explicit base foreground whenever the line has color overrides.
@@ -771,12 +778,12 @@ static CTLineRef colored_layout(ZPHost *host, NSString *text, double size, BOOL 
     return line;
 }
 
-static CTLineRef layout(ZPHost *host, NSString *text, double size, BOOL interface) {
-    return colored_layout(host, text, size, interface, NULL, NULL, 0, NULL);
+static CTLineRef layout(ZPHost *host, NSString *text, double size, zp_font_kind kind) {
+    return colored_layout(host, text, size, kind, NULL, NULL, 0, NULL);
 }
 
 static int draw_text(ZPHost *host, const char *text, int len, double x, double y,
-                     double size, double r, double g, double b, double a, BOOL interface,
+                     double size, double r, double g, double b, double a, zp_font_kind kind,
                      const zp_text_color *colors, int count) {
     if (!host) return 0;
     @autoreleasepool {
@@ -786,7 +793,7 @@ static int draw_text(ZPHost *host, const char *text, int len, double x, double y
             base_color = CGColorCreate(CGBitmapContextGetColorSpace(host->canvas), components);
             if (!base_color) return fail("Cannot allocate Core Text foreground color");
         }
-        CTLineRef line = colored_layout(host, decode(text, len), size, interface, text, colors, count, base_color);
+        CTLineRef line = colored_layout(host, decode(text, len), size, kind, text, colors, count, base_color);
         if (base_color) CGColorRelease(base_color);
         if (!line) return 0;
         CGFloat ascent;
@@ -802,7 +809,7 @@ static int draw_text(ZPHost *host, const char *text, int len, double x, double y
 int zp_draw_colored_text(void *handle, const char *text, int len, double x, double y,
                         double size, double r, double g, double b, double a,
                         const zp_text_color *colors, int count) {
-    return draw_text(host_for(handle), text, len, x, y, size, r, g, b, a, NO, colors, count);
+    return draw_text(host_for(handle), text, len, x, y, size, r, g, b, a, ZP_FONT_EDITOR, colors, count);
 }
 
 int zp_draw_text(void *handle, const char *text, int len, double x, double y,
@@ -812,14 +819,19 @@ int zp_draw_text(void *handle, const char *text, int len, double x, double y,
 
 int zp_draw_ui_text(void *handle, const char *text, int len, double x, double y,
                     double size, double r, double g, double b, double a) {
-    return draw_text(host_for(handle), text, len, x, y, size, r, g, b, a, YES, NULL, 0);
+    return draw_text(host_for(handle), text, len, x, y, size, r, g, b, a, ZP_FONT_UI, NULL, 0);
 }
 
-static int measure_text(ZPHost *host, const char *text, int len, double size, BOOL interface,
+int zp_draw_ui_italic_text(void *handle, const char *text, int len, double x, double y,
+                           double size, double r, double g, double b, double a) {
+    return draw_text(host_for(handle), text, len, x, y, size, r, g, b, a, ZP_FONT_UI_ITALIC, NULL, 0);
+}
+
+static int measure_text(ZPHost *host, const char *text, int len, double size, zp_font_kind kind,
                         double *width, double *height, double *ascent) {
     if (!host) return 0;
     @autoreleasepool {
-        CTLineRef line = layout(host, decode(text, len), size, interface);
+        CTLineRef line = layout(host, decode(text, len), size, kind);
         if (!line) return 0;
         CGFloat line_ascent, descent, leading;
         *width = CTLineGetTypographicBounds(line, &line_ascent, &descent, &leading);
@@ -832,12 +844,12 @@ static int measure_text(ZPHost *host, const char *text, int len, double size, BO
 
 int zp_measure(void *handle, const char *text, int len, double size,
                double *width, double *height, double *ascent) {
-    return measure_text(host_for(handle), text, len, size, NO, width, height, ascent);
+    return measure_text(host_for(handle), text, len, size, ZP_FONT_EDITOR, width, height, ascent);
 }
 
 int zp_measure_ui_text(void *handle, const char *text, int len, double size,
                        double *width, double *height, double *ascent) {
-    return measure_text(host_for(handle), text, len, size, YES, width, height, ascent);
+    return measure_text(host_for(handle), text, len, size, ZP_FONT_UI, width, height, ascent);
 }
 
 // Foundation and Core Text index UTF-16. The V document indexes UTF-8 bytes.
@@ -860,7 +872,7 @@ double zp_caret_x(void *handle, const char *text, int len, double size, int offs
     @autoreleasepool {
         NSUInteger index = utf16_offset(text, len, offset);
         if (index == NSNotFound) return -1.0e200;
-        CTLineRef line = layout(host, decode(text, len), size, NO);
+        CTLineRef line = layout(host, decode(text, len), size, ZP_FONT_EDITOR);
         if (!line) return -1.0e200;
         CGFloat x = CTLineGetOffsetForStringIndex(line, index, NULL);
         CFRelease(line);
@@ -877,7 +889,7 @@ int zp_hit_test(void *handle, const char *text, int len, double size, double x) 
     }
     @autoreleasepool {
         NSString *decoded = decode(text, len);
-        CTLineRef line = layout(host, decoded, size, NO);
+        CTLineRef line = layout(host, decoded, size, ZP_FONT_EDITOR);
         if (!line) return -1;
         CFIndex index = CTLineGetStringIndexForPosition(line, CGPointMake(x, 0));
         if (index == kCFNotFound) index = x <= 0 ? 0 : decoded.length;
@@ -946,7 +958,7 @@ int zp_wrap_starts(void *handle, const char *text, int len, double size, double 
     }
     @autoreleasepool {
         NSString *decoded = decode(text, len);
-        NSDictionary *attributes = text_attributes(host, size, ui_font != 0);
+        NSDictionary *attributes = text_attributes(host, size, ui_font ? ZP_FONT_UI : ZP_FONT_EDITOR);
         if (!decoded || !attributes) return -1;
         NSAttributedString *line = [[NSAttributedString alloc] initWithString:decoded attributes:attributes];
         CTTypesetterRef typesetter = CTTypesetterCreateWithAttributedString((__bridge CFAttributedStringRef)line);

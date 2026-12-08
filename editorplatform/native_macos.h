@@ -11,7 +11,7 @@ int zp_poll(void *handle, int wait_ms, zp_event *event);
 void zp_event_clear(zp_event *event);
 int zp_resize(void *handle, int width, int height);
 int zp_set_editor_fonts(void *handle, const uint8_t *mono, int mono_len,
-                        const uint8_t *sans, int sans_len);
+                        const uint8_t *sans, int sans_len, const uint8_t *italic, int italic_len);
 int zp_dark_appearance(void *handle);
 void zp_set_titlebar_background(void *handle, double r, double g, double b);
 int zp_begin_frame(void *handle, double r, double g, double b, double a);
@@ -23,6 +23,8 @@ int zp_draw_text(void *handle, const char *text, int len, double x, double y,
                  double size, double r, double g, double b, double a);
 int zp_draw_ui_text(void *handle, const char *text, int len, double x, double y,
                     double size, double r, double g, double b, double a);
+int zp_draw_ui_italic_text(void *handle, const char *text, int len, double x, double y,
+                           double size, double r, double g, double b, double a);
 int zp_draw_colored_text(void *handle, const char *text, int len, double x, double y,
                         double size, double r, double g, double b, double a,
                         const zp_text_color *colors, int count);

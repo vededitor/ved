@@ -13,10 +13,11 @@ $if zed_appkit_dylib ? {
 }
 #include "@VMODROOT/editorplatform/native_macos.h"
 
-fn C.zp_set_editor_fonts(voidptr, &u8, int, &u8, int) int
+fn C.zp_set_editor_fonts(voidptr, &u8, int, &u8, int, &u8, int) int
 fn C.zp_dark_appearance(voidptr) int
 fn C.zp_set_titlebar_background(voidptr, f64, f64, f64)
 fn C.zp_draw_ui_text(voidptr, &char, int, f64, f64, f64, f64, f64, f64, f64) int
+fn C.zp_draw_ui_italic_text(voidptr, &char, int, f64, f64, f64, f64, f64, f64, f64) int
 fn C.zp_measure_ui_text(voidptr, &char, int, f64, &f64, &f64, &f64) int
 fn C.zp_choose_open_paths(voidptr, &char, &voidptr) int
 fn C.zp_copy_open_path(voidptr, int) &char

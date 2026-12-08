@@ -95,14 +95,18 @@ fn detach_navigation_locations(mut locations []NavigationLocation, tab &Tab) {
 			locations.delete(index)
 			continue
 		}
-		cursor := tab.document.offset_for_anchor(&locations[index].caret)
-		anchor := tab.document.offset_for_anchor(&locations[index].anchor)
-		locations[index].caret_position = tab.document.position(cursor)
-		locations[index].anchor_position = tab.document.position(anchor)
-		top := tab.document.offset_for_anchor(&locations[index].viewport_top)
-		locations[index].viewport_position = tab.document.position(top)
-		locations[index].path = tab.document.path.clone()
+		locations[index].detach_from_tab(tab)
 	}
+}
+
+fn (mut location NavigationLocation) detach_from_tab(tab &Tab) {
+	cursor := tab.document.offset_for_anchor(&location.caret)
+	anchor := tab.document.offset_for_anchor(&location.anchor)
+	top := tab.document.offset_for_anchor(&location.viewport_top)
+	location.caret_position = tab.document.position(cursor)
+	location.anchor_position = tab.document.position(anchor)
+	location.viewport_position = tab.document.position(top)
+	location.path = tab.document.path.clone()
 }
 
 fn attach_navigation_locations(mut locations []NavigationLocation, tab &Tab, path &string) {

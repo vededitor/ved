@@ -5,11 +5,24 @@ pub fn (mut window Window) set_editor_fonts() ! {
 	$if macos {
 		mono := $embed_file('@VMODROOT/editorplatform/fonts/lilex/Lilex-Regular.ttf')
 		sans := $embed_file('@VMODROOT/editorplatform/fonts/ibm-plex-sans/IBMPlexSans-Regular.ttf')
+		italic := $embed_file('@VMODROOT/editorplatform/fonts/ibm-plex-sans/IBMPlexSans-Italic.ttf')
 		mono_data := mono.data()
 		sans_data := sans.data()
-		if C.zp_set_editor_fonts(window.handle, mono_data, mono.len, sans_data, sans.len) == 0 {
+		italic_data := italic.data()
+		if C.zp_set_editor_fonts(window.handle, mono_data, mono.len, sans_data, sans.len, italic_data, italic.len) == 0 {
 			return error(native_error(window.handle))
 		}
+	}
+}
+
+pub fn (mut window Window) draw_ui_italic_text(text &string, x f64, y f64, font_size f64, color Color) ! {
+	$if macos {
+		if C.zp_draw_ui_italic_text(window.handle, text.str, text.len, x, y, font_size,
+			color.r, color.g, color.b, color.a) == 0 {
+			return error(native_error(window.handle))
+		}
+	} $else {
+		window.draw_ui_text(text, x, y, font_size, color)!
 	}
 }
 

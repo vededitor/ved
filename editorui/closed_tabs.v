@@ -28,7 +28,7 @@ mut:
 }
 
 fn (mut editor Editor) remember_closed_tab(index int) {
-	if !editor.tabs[index].document.has_saved_file() { return }
+	if editor.tabs[index].preview || !editor.tabs[index].document.has_saved_file() { return }
 	// Keyboard events can close a tab before a pending caret reveal is drawn.
 	if index == editor.active_tab && editor.follow_cursor { editor.ensure_visible() or {} }
 	tab := &editor.tabs[index]

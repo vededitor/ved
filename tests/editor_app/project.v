@@ -266,6 +266,62 @@ fn check_project_natural_order(root &string) ! {
 	println('editor integration: project rows sort numbered names, folders, stems, and Unicode extensions on open and refresh')
 }
 
+fn click_project_file(mut editor editorui.Editor, row int, count int) ! {
+	editor.handle_event(&platform.Event{
+		kind: .mouse_down
+		button: 1
+		click_count: count
+		x: project_left(editor.window.width) + 64
+		y: 50 + row * 24
+	})!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1 })!
+}
+
+fn check_project_preview_tabs(root &string) ! {
+	project := os.join_path(*root, 'project preview tabs')
+	os.mkdir_all(project)!
+	for name in ['a.txt', 'b.txt', 'c.txt', 'd.txt', 'e.txt'] {
+		os.write_file(os.join_path(project, name), name)!
+	}
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 390)!, 760, 390)!
+	editor.open_path(project.clone())!
+	click_project_file(mut editor, 0, 1)!
+	assert editor.document().text() == 'a.txt'
+	click_project_file(mut editor, 1, 1)!
+	send(mut editor, `2`, platform.mod_super, '')
+	assert editor.document().text() == 'b.txt'
+	send(mut editor, `[`, platform.mod_super | platform.mod_alt, '')
+	assert editor.document().text() == 'a.txt'
+
+	// An explicit open keeps B, and the edit keeps C when D is previewed.
+	click_project_file(mut editor, 1, 2)!
+	click_project_file(mut editor, 2, 1)!
+	project_click(mut editor, 64, 50)
+	send(mut editor, platform.key_home, 0, '')
+	send(mut editor, 0, 0, 'edit ')
+	assert editor.document().is_dirty()
+	click_project_file(mut editor, 3, 1)!
+	assert editor.document().text() == 'd.txt'
+	// Focus stayed in the sidebar, so the arrow key selects the next row.
+	send(mut editor, platform.key_down, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().text() == 'e.txt'
+	send(mut editor, `2`, platform.mod_super, '')
+	assert editor.document().text() == 'b.txt'
+	send(mut editor, `4`, platform.mod_super, '')
+	assert editor.document().path == os.real_path(os.join_path(project, 'c.txt'))
+	assert editor.document().text() == 'edit c.txt' && editor.document().is_dirty()
+
+	// A previously closed permanent tab restores its state when previewed.
+	send(mut editor, `2`, platform.mod_super, '')
+	send(mut editor, platform.key_home, 0, '')
+	send(mut editor, platform.key_right, 0, '')
+	send(mut editor, `w`, platform.mod_super, '')
+	click_project_file(mut editor, 1, 1)!
+	assert editor.document().text() == 'b.txt' && editor.document().cursor == 1
+	println('editor integration: macOS previews reuse a tab, restore history and view state, and keep explicit opens and edits')
+}
+
 fn wait_for_project_expansion(mut editor editorui.Editor) ! {
 	deadline := time.sys_mono_now() + 5 * time.second
 	for editor.status == 'Expanding project folders…' && time.sys_mono_now() < deadline {

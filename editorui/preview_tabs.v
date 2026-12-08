@@ -1,0 +1,49 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module editorui
+
+fn (mut editor Editor) promote_preview_tab(index int) {
+	if !editor.tabs[index].preview { return }
+	editor.tabs[index].preview = false
+	editor.needs_redraw = true
+}
+
+fn (mut editor Editor) replaceable_preview_tab() ?int {
+	for index in 0 .. editor.tabs.len {
+		if !editor.tabs[index].preview { continue }
+		if !editor.tabs[index].document.is_dirty() { return index }
+		editor.promote_preview_tab(index)
+	}
+	return none
+}
+
+fn (mut editor Editor) open_project_preview(path string) ! {
+	mut origin := editor.navigation_location()
+	if index := editor.tab_for_path(&path) {
+		editor.activate_tab(index)
+	} else {
+		mut preview := editor.read_file_tab(path, false)!
+		preview.preview = true
+		if index := editor.replaceable_preview_tab() {
+			if origin.tab_id == editor.tabs[index].navigation_id {
+				origin.detach_from_tab(&editor.tabs[index])
+			}
+			detach_navigation_locations(mut editor.navigation_back, &editor.tabs[index])
+			detach_navigation_locations(mut editor.navigation_forward, &editor.tabs[index])
+			preview.navigation_id = editor.next_tab_id()
+			editor.tabs[index] = preview
+			editor.attach_navigation_for_tab(index)
+			if index == editor.active_tab {
+				editor.note_tab_activation()
+				editor.tab_changed()
+			} else {
+				editor.activate_tab(index)
+			}
+		} else {
+			editor.insert_tab(preview, editor.tabs.len)
+		}
+		editor.clamp_reopened_viewport() or {}
+	}
+	editor.focus_project()
+	editor.record_navigation(origin)
+	editor.remember_recent_file(editor.active_tab)
+}

@@ -63,6 +63,7 @@ fn (mut editor Editor) open_file_at_caret() ! {
 fn (mut editor Editor) open_file(target string, allow_new bool, location ?editorapp.FileLocation) ! {
 	origin := editor.navigation_location()
 	if index := editor.tab_for_path(&target) {
+		editor.promote_preview_tab(index)
 		editor.activate_tab(index)
 		editor.focus_document()
 	} else {
@@ -340,7 +341,7 @@ fn (layout TabLayout) tab_at(x f64) ?int {
 	return layout.first + slot
 }
 
-fn (mut editor Editor) click_tab_bar(x f64) {
+fn (mut editor Editor) click_tab_bar(x f64, keep_open bool) {
 	if x < 0 || x >= editor.width - editor.project_width() { return }
 	layout := editor.tab_layout()
 	if x >= layout.arrows_x {
@@ -360,6 +361,7 @@ fn (mut editor Editor) click_tab_bar(x f64) {
 	if layout.width > tab_close_width && int(x) % layout.width >= layout.width - tab_close_width {
 		editor.close_tab(index)
 	} else {
+		if keep_open { editor.promote_preview_tab(index) }
 		editor.activate_tab(index)
 		editor.tab_drag = TabDrag{ source: index, start_x: x, first: layout.first }
 	}
@@ -408,11 +410,17 @@ fn (mut editor Editor) draw_tabs() ! {
 			editor.window.fill_rect(editorplatform.Rect{ x: x + layout.width - 1, width: 1, height: tab_bar_height }, editor.theme.border)!
 		}
 		title := editor.tab_title(index)
+		defer { drop_owned(title) }
 		dirty := editor.tabs[index].document.is_dirty()
 		warning := editor.tabs[index].document.disk_status() != .current
 		reserved := if dirty && warning { 61 } else if dirty || warning { 48 } else { tab_close_width }
 		editor.window.push_clip(editorplatform.Rect{ x: x, width: fmax(1, layout.width - reserved), height: tab_bar_height })!
-		editor.window.draw_ui_text(&title, x + 12, 10, 13, if active { editor.theme.foreground } else { editor.theme.muted })!
+		color := if active { editor.theme.foreground } else { editor.theme.muted }
+		if editor.tabs[index].preview {
+			editor.window.draw_ui_italic_text(&title, x + 12, 10, 13, color)!
+		} else {
+			editor.window.draw_ui_text(&title, x + 12, 10, 13, color)!
+		}
 		editor.window.pop_clip()!
 		if (dirty || warning) && layout.width > reserved {
 			mark := if dirty && warning { '• !' } else if dirty { '•' } else { '!' }

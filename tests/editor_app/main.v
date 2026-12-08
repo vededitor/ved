@@ -167,6 +167,7 @@ fn main() {
 	check_open_relative_paths(&root) or { panic(err) }
 	check_project_browser(&root)
 	check_project_natural_order(&root) or { panic(err) }
+	$if macos { check_project_preview_tabs(&root) or { panic(err) } }
 	check_recursive_project_expansion(&root) or { panic(err) }
 	$if macos { check_compact_project_folders(&root) or { panic(err) } }
 	$if macos { check_project_indent_guides(&root) or { panic(err) } }
@@ -273,6 +274,7 @@ fn main() {
 			check_live_project_tooltip(&root) or { panic(err) }
 			check_live_project_sticky_rows(&root) or { panic(err) }
 			check_live_recursive_project_expansion(&root) or { panic(err) }
+			check_live_project_preview_tabs(&root) or { panic(err) }
 			check_live_save_panel(&root) or { panic(err) }
 			check_live_file_confirmations(&root) or { panic(err) }
 			check_live_macos(&live_path)
