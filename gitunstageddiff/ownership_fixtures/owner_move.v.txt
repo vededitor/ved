@@ -1,0 +1,9 @@
+import gitunstageddiff
+import sync.arc
+fn main() {
+ workspace := arc.new(gitunstageddiff.WorkspaceIdentity{id:1})
+ diff := arc.new(gitunstageddiff.DiffIdentity{id:2})
+ view := gitunstageddiff.from_diff(diff,arc.new(gitunstageddiff.ProjectIdentity{id:3}),&workspace,gitunstageddiff.Subscription{})
+ assert view.can_split()
+ println(diff.strong_count()) // expected: use of moved value
+}

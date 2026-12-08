@@ -1,0 +1,129 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 62aae15",
+    "launcher_version": "V 0.5.3 62aae15",
+    "revision": "62aae152803a97022b02aac7528ad01ff333ccbe",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "62aae15",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365",
+    "ownership_executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch16.py": "85fd6069fcc32ae28a23857824af7a5b1a602ca613d3d4bcc1f17589d9e6a976",
+    "scripts/audit_top800_after400_batch16.py": "c8dec8db9c8206d66c6ce53d92107d152707c540d80150dc9d793208480865ef",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/rpcprotoclient_translation.json": "e04bb03c1009d1c6ec347bae8f57841d13741ba7246c964f62d55f1e3b0f6c7d"
+  },
+  "source_audit": {
+    "rank": 513,
+    "module": "rpcprotoclient",
+    "source_path": "crates/rpc/src/proto_client.rs",
+    "source_blob": "0e1ee50bb58f1f40d3c988518968077e1b965b6b",
+    "production_functions": 30,
+    "production_comment_tokens": 3,
+    "passed": true
+  },
+  "module": {
+    "rank": 513,
+    "module": "rpcprotoclient",
+    "source_path": "crates/rpc/src/proto_client.rs",
+    "source_blob": "0e1ee50bb58f1f40d3c988518968077e1b965b6b",
+    "production_functions": 30,
+    "production_comment_tokens": 3,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "rpcprotoclient/behavior_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "rpcprotoclient/ownership_fixtures/move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch16/rpcprotoclient/rpcprotoclient_move.v:7:10: error: use of moved value: `envelope.message_type`; move occurs because `envelope.message_type` has type `string`, which does not implement `Copy`; value moved into function `take`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "rpcprotoclient/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "rpcprotoclient/behavior_test.v": "37f2f71e2dfc77dc765e43f6eea8b989210c07e4c740e62ccb5f7f6c9451a185",
+    "rpcprotoclient/fixture.h": "2326d229e21d2112e9698082be1c2fbefa7161340b002e387da112a05fa89cf1",
+    "rpcprotoclient/handlers.v": "f6a37c673128765f49be143ec0b8f17323a080670c7c0b0114b6090f3f46e15f",
+    "rpcprotoclient/lsp.v": "270379cb83d298b46cb30f725c151e1ce06dcbe8da54632410349d9bdd82f6d9",
+    "rpcprotoclient/ownership_fixtures/move.v.txt": "5e6dd796b1a4e440d45a08ce4599df08c729e56cb417b6baaeb05fb851f9e546",
+    "rpcprotoclient/ownership_fixtures/positive.v.txt": "f7e368ea001693a685048f92bd0500769e26a2c8fa5fa3d488321ab893265267",
+    "rpcprotoclient/types.v": "6ecd491f663ce4244d3aa144572b50e367e805bddb221134989961c207cea2dd"
+  }
+}

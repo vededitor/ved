@@ -1,0 +1,134 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 62aae15",
+    "launcher_version": "V 0.5.3 62aae15",
+    "revision": "62aae152803a97022b02aac7528ad01ff333ccbe",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "62aae15",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365",
+    "ownership_executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch16.py": "85fd6069fcc32ae28a23857824af7a5b1a602ca613d3d4bcc1f17589d9e6a976",
+    "scripts/audit_top800_after400_batch16.py": "c8dec8db9c8206d66c6ce53d92107d152707c540d80150dc9d793208480865ef",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/onboardingflow_translation.json": "b9339e9653c5e5c3ac2ed0fa67d2e38cc917b9c85d1a56deb6aa6263393594b0"
+  },
+  "source_audit": {
+    "rank": 532,
+    "module": "onboardingflow",
+    "source_path": "crates/onboarding/src/onboarding.rs",
+    "source_blob": "c84c7ad9a5a7e00ab8e13e97c2c4413efd247418",
+    "production_functions": 27,
+    "production_comment_tokens": 8,
+    "passed": true
+  },
+  "module": {
+    "rank": 532,
+    "module": "onboardingflow",
+    "source_path": "crates/onboarding/src/onboarding.rs",
+    "source_blob": "c84c7ad9a5a7e00ab8e13e97c2c4413efd247418",
+    "production_functions": 27,
+    "production_comment_tokens": 8,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "onboardingflow/onboarding_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "onboardingflow/ownership_fixtures/owner_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch16/gitcommitmodal_gitunstageddiff_onboardingflow/onboardingflow_owner_move.v:8:10: error: use of moved value: `user`; move occurs because `user` has type `arc.Arc[onboardingflow.UserStoreIdentity]`, which does not implement `Copy`; value moved to `page.user_store`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "onboardingbasics": {
+        "onboardingbasics/basics.v": "1b8ed910bf05e2c30eceb3bdbc4e4080ab9eadc0482380eeea845f98d859200a",
+        "onboardingbasics/basics_test.v": "fc67db59772646f1cbf87718d33c67b9f90d04b4b8e7853335a9a3a2841121d6",
+        "onboardingbasics/ownership_fixtures/owner_move.v.txt": "ff62bc2ae0d76732400cb218262cbfebaaaef06e67dc1b4418f76170918eae60",
+        "onboardingbasics/ownership_fixtures/ownership_positive.v.txt": "110a4e0847f06bb4959613b7252326899e1fc6ff0b7220ad3ee4ba7a2529ce8b"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "onboardingflow/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "onboardingflow/comments.v": "114daae10243419bb4289b708b698d4bd5408e03df4e4b3f8561f58d0cfea1e3",
+    "onboardingflow/onboarding.v": "586e6ab821f731317dcdd88c849cd5a2547f53cd3feed9c90b21a123c5e07e5c",
+    "onboardingflow/onboarding_test.v": "5cedf3c0a3a915f343d03ea70fbc1c52249191e64bb0e3510f0982e294e4d80e",
+    "onboardingflow/ownership_fixtures/owner_move.v.txt": "153daa458ffb13a77266e2e3304d5d30eb55a110f1f64444f9ef7f884e0a7264",
+    "onboardingflow/ownership_fixtures/ownership_positive.v.txt": "56849e1909b1d75ef69870e042d5b0881a92cd09dc005569c91e9e5ab5c161fc"
+  }
+}

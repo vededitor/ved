@@ -1,0 +1,299 @@
+{
+  "module": "rpcprotoclient",
+  "rank": 513,
+  "source_path": "crates/rpc/src/proto_client.rs",
+  "source_blob": "0e1ee50bb58f1f40d3c988518968077e1b965b6b",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      703
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Debug for State",
+      "source_line": 50,
+      "file": "rpcprotoclient/types.v",
+      "symbols": [
+        "AnyProtoClient.debug"
+      ]
+    },
+    {
+      "rust": "request",
+      "rust_owner": "pub trait ProtoClient: Send + Sync",
+      "source_line": 59,
+      "file": "rpcprotoclient/types.v",
+      "symbols": [
+        "Transport.request"
+      ]
+    },
+    {
+      "rust": "request_stream",
+      "rust_owner": "pub trait ProtoClient: Send + Sync",
+      "source_line": 65,
+      "file": "rpcprotoclient/types.v",
+      "symbols": [
+        "Transport.request_stream"
+      ]
+    },
+    {
+      "rust": "send",
+      "rust_owner": "pub trait ProtoClient: Send + Sync",
+      "source_line": 79,
+      "file": "rpcprotoclient/types.v",
+      "symbols": [
+        "Transport.send"
+      ]
+    },
+    {
+      "rust": "send_response",
+      "rust_owner": "pub trait ProtoClient: Send + Sync",
+      "source_line": 81,
+      "file": "rpcprotoclient/types.v",
+      "symbols": [
+        "Transport.send_response"
+      ]
+    },
+    {
+      "rust": "message_handler_set",
+      "rust_owner": "pub trait ProtoClient: Send + Sync",
+      "source_line": 83,
+      "file": "rpcprotoclient/types.v",
+      "symbols": [
+        "Transport.message_handler_set"
+      ]
+    },
+    {
+      "rust": "is_via_collab",
+      "rust_owner": "pub trait ProtoClient: Send + Sync",
+      "source_line": 85,
+      "file": "rpcprotoclient/types.v",
+      "symbols": [
+        "Transport.is_via_collab"
+      ]
+    },
+    {
+      "rust": "has_wsl_interop",
+      "rust_owner": "pub trait ProtoClient: Send + Sync",
+      "source_line": 86,
+      "file": "rpcprotoclient/types.v",
+      "symbols": [
+        "Transport.has_wsl_interop"
+      ]
+    },
+    {
+      "rust": "clear",
+      "rust_owner": "impl ProtoMessageHandlerSet",
+      "source_line": 110,
+      "file": "rpcprotoclient/handlers.v",
+      "symbols": [
+        "Router.clear"
+      ]
+    },
+    {
+      "rust": "add_message_handler",
+      "rust_owner": "impl ProtoMessageHandlerSet",
+      "source_line": 117,
+      "file": "rpcprotoclient/handlers.v",
+      "symbols": [
+        "Router.add_message_handler"
+      ]
+    },
+    {
+      "rust": "add_entity_message_handler",
+      "rust_owner": "impl ProtoMessageHandlerSet",
+      "source_line": 131,
+      "file": "rpcprotoclient/handlers.v",
+      "symbols": [
+        "Router.add_entity_message_handler"
+      ]
+    },
+    {
+      "rust": "handle_message",
+      "rust_owner": "impl ProtoMessageHandlerSet",
+      "source_line": 149,
+      "file": "rpcprotoclient/handlers.v",
+      "symbols": [
+        "Router.handle_message"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Debug for EntityMessageSubscriber",
+      "source_line": 186,
+      "file": "rpcprotoclient/handlers.v",
+      "symbols": [
+        "EntityMessageSubscriber.debug"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl<T> From<Arc<T>> for AnyProtoClient\nwhere\n    T: ProtoClient + 'static,",
+      "source_line": 209,
+      "file": "rpcprotoclient/types.v",
+      "symbols": [
+        "client_from"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl AnyProtoClient",
+      "source_line": 215,
+      "file": "rpcprotoclient/types.v",
+      "symbols": [
+        "new_client"
+      ]
+    },
+    {
+      "rust": "is_via_collab",
+      "rust_owner": "impl AnyProtoClient",
+      "source_line": 225,
+      "file": "rpcprotoclient/types.v",
+      "symbols": [
+        "AnyProtoClient.is_via_collab"
+      ]
+    },
+    {
+      "rust": "request",
+      "rust_owner": "impl AnyProtoClient",
+      "source_line": 229,
+      "file": "rpcprotoclient/types.v",
+      "symbols": [
+        "AnyProtoClient.request"
+      ]
+    },
+    {
+      "rust": "request_stream",
+      "rust_owner": "impl AnyProtoClient",
+      "source_line": 241,
+      "file": "rpcprotoclient/types.v",
+      "symbols": [
+        "AnyProtoClient.request_stream"
+      ]
+    },
+    {
+      "rust": "send",
+      "rust_owner": "impl AnyProtoClient",
+      "source_line": 258,
+      "file": "rpcprotoclient/types.v",
+      "symbols": [
+        "AnyProtoClient.send"
+      ]
+    },
+    {
+      "rust": "send_response",
+      "rust_owner": "impl AnyProtoClient",
+      "source_line": 263,
+      "file": "rpcprotoclient/types.v",
+      "symbols": [
+        "AnyProtoClient.send_response"
+      ]
+    },
+    {
+      "rust": "request_lsp",
+      "rust_owner": "impl AnyProtoClient",
+      "source_line": 268,
+      "file": "rpcprotoclient/lsp.v",
+      "symbols": [
+        "AnyProtoClient.request_lsp"
+      ]
+    },
+    {
+      "rust": "send_lsp_response",
+      "rust_owner": "impl AnyProtoClient",
+      "source_line": 339,
+      "file": "rpcprotoclient/lsp.v",
+      "symbols": [
+        "AnyProtoClient.send_lsp_response"
+      ]
+    },
+    {
+      "rust": "handle_lsp_response",
+      "rust_owner": "impl AnyProtoClient",
+      "source_line": 360,
+      "file": "rpcprotoclient/lsp.v",
+      "symbols": [
+        "AnyProtoClient.handle_lsp_response"
+      ]
+    },
+    {
+      "rust": "add_request_handler",
+      "rust_owner": "impl AnyProtoClient",
+      "source_line": 452,
+      "file": "rpcprotoclient/handlers.v",
+      "symbols": [
+        "AnyProtoClient.add_request_handler"
+      ]
+    },
+    {
+      "rust": "add_entity_request_handler",
+      "rust_owner": "impl AnyProtoClient",
+      "source_line": 488,
+      "file": "rpcprotoclient/handlers.v",
+      "symbols": [
+        "AnyProtoClient.add_entity_request_handler"
+      ]
+    },
+    {
+      "rust": "add_entity_stream_request_handler",
+      "rust_owner": "impl AnyProtoClient",
+      "source_line": 534,
+      "file": "rpcprotoclient/handlers.v",
+      "symbols": [
+        "AnyProtoClient.add_entity_stream_request_handler"
+      ]
+    },
+    {
+      "rust": "add_entity_message_handler",
+      "rust_owner": "impl AnyProtoClient",
+      "source_line": 596,
+      "file": "rpcprotoclient/handlers.v",
+      "symbols": [
+        "AnyProtoClient.add_entity_message_handler"
+      ]
+    },
+    {
+      "rust": "subscribe_to_entity",
+      "rust_owner": "impl AnyProtoClient",
+      "source_line": 628,
+      "file": "rpcprotoclient/handlers.v",
+      "symbols": [
+        "AnyProtoClient.subscribe_to_entity"
+      ]
+    },
+    {
+      "rust": "has_wsl_interop",
+      "rust_owner": "impl AnyProtoClient",
+      "source_line": 647,
+      "file": "rpcprotoclient/types.v",
+      "symbols": [
+        "AnyProtoClient.has_wsl_interop"
+      ]
+    },
+    {
+      "rust": "to_any_envelope",
+      "rust_owner": "free",
+      "source_line": 652,
+      "file": "rpcprotoclient/types.v",
+      "symbols": [
+        "to_any_envelope"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 565,
+      "text": "// An Error response is itself a terminal stream frame on"
+    },
+    {
+      "source_line": 566,
+      "text": "// both transports (Peer and ChannelClient), so we don't"
+    },
+    {
+      "source_line": 567,
+      "text": "// need to follow it with an EndStream."
+    }
+  ]
+}

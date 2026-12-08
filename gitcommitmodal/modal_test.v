@@ -25,6 +25,8 @@ fn (mut b RecordingBackend) set_amend_pending(enabled bool) { b.amend_pending = 
 fn (mut b RecordingBackend) load_last_commit_message() { b.loaded_message = true }
 fn (mut b RecordingBackend) load_local_committer() { b.loaded_committer = true }
 fn (mut b RecordingBackend) open_git_panel() { b.opened = true }
+fn (mut b RecordingBackend) toggle_modal() {}
+fn (mut b RecordingBackend) toggle_amend_pending() { b.amend_pending = !b.amend_pending }
 fn (mut b RecordingBackend) restore_dock(_ u64, index ?int, open bool) ! { b.restored = true; b.restored_index = index; b.restored_open = open }
 fn (mut b RecordingBackend) commit(_ u64) bool { b.commits++; return b.commit_result }
 fn (mut b RecordingBackend) amend(_ u64) bool { return b.amend_result }
@@ -57,6 +59,7 @@ fn test_force_modes_respect_existing_commit_and_restore_dock() {
 	mut modal := make_modal(&dock, &PanelSnapshot{}, mut backend)
 	assert modal.on_before_dismiss(mut backend)
 	assert backend.restored && (backend.restored_index or { -1 }) == 2 && !backend.restored_open
+	assert dock.strong_count() == 1
 	assert !backend.modal_open
 }
 
@@ -117,4 +120,18 @@ fn test_ai_dispatch_disabled_and_weak_dock_does_not_keep_it_alive() {
 fn expired_dock_modal(mut backend RecordingBackend) CommitModal {
 	dock := arc.new(DockIdentity{id: 8})
 	return make_modal(&dock, &PanelSnapshot{}, mut backend)
+}
+
+fn test_menu_amend_and_button_commit_differ_from_keyboard_actions() {
+	mut backend := RecordingBackend{}
+	dock := arc.new(DockIdentity{id: 3})
+	mut modal := make_modal(&dock, &PanelSnapshot{}, mut backend)
+	menu := modal.render_git_commit_menu('menu', false, &PanelSnapshot{has_previous_commit: true})
+	assert menu.children[0].action == .toggle_amend
+	modal.dispatch(menu.children[0].action, &PanelSnapshot{}, false, mut backend)
+	assert backend.amend_pending && !modal.dismissed
+	assert backend.commits == 0
+	modal.dispatch(.click_commit, &PanelSnapshot{}, false, mut backend)
+	assert backend.commits == 1 && modal.dismissed
+	assert modal.telemetry[0] == 'Git Committed:Git Modal'
 }

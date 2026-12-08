@@ -1,0 +1,12 @@
+import gitunstageddiff
+import sync.arc
+fn main() {
+ workspace := arc.new(gitunstageddiff.WorkspaceIdentity{id:1})
+ diff := arc.new(gitunstageddiff.DiffIdentity{id:2 focus:8})
+ view := gitunstageddiff.from_diff(diff.clone(),arc.new(gitunstageddiff.ProjectIdentity{id:3}),&workspace,gitunstageddiff.Subscription{})
+ assert view.focus_handle() == 8
+ assert diff.strong_count() == 2
+ alias := view.render()
+ assert alias.get().id == 2
+ assert view.focus_handle() == 8
+}

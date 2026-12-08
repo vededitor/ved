@@ -1,0 +1,5 @@
+# gitunstageddiff integration and ownership
+
+`DiffBackend` supplies functions owned by DiffMultibuffer, Editor, GitPanel and Workspace. The port preserves index-based read/write construction, existing-item reuse and repository switching, all forwarding Item/SerializableItem behavior, ownership on split, staged/restorable-hunk button decisions, disabled new-file restoration, toolbar selection behavior and deferred navigation. Diff/project handles use Arc; workspace/toolbar handles use Weak. Type views carry an owning alias. `Snapshot.selected_hunks` is supplied by the existing editor range-to-hunk lookup; it must correspond to `selected_ranges`. `HunkControls` and `ToolbarView` contain owned render data for GPUI, including typed click actions. Subscription callbacks release at drop. Save-as preserves the original unreachable panic.
+
+The exact pinned Rust function and comment mapping is in `gitunstageddiff_translation.json`. Behavior and imported ownership fixtures live beside the production implementation. Validation receipts are recorded separately after execution.

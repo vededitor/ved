@@ -1,0 +1,9 @@
+module main
+import rpcprotoclient
+fn release(_ u64){}
+fn main(){
+ owner:=rpcprotoclient.entity('Buffer',rpcprotoclient.handle(10,release))
+ weak:=owner.downgrade()
+ upgraded:=weak.upgrade() or{panic('live')}
+ assert upgraded.id()==owner.id()
+}

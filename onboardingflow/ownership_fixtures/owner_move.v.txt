@@ -1,0 +1,9 @@
+import onboardingflow
+import sync.arc
+fn main() {
+ workspace := arc.new(onboardingflow.WorkspaceIdentity{id:1})
+ user := arc.new(onboardingflow.UserStoreIdentity{id:2})
+ page := onboardingflow.Onboarding{workspace:workspace.downgrade() focus:3 user_store:user settings_subscription:onboardingflow.Subscription{}}
+ assert page.can_split()
+ println(user.strong_count()) // expected: use of moved value
+}

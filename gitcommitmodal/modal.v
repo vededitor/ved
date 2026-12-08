@@ -26,7 +26,7 @@ pub fn (properties &ModalContainerProperties) editor_border_radius() f32 {
 }
 
 pub enum ForceMode { amend commit }
-pub enum CommandKind { commit amend signoff skip_hooks generate_message branch increase_font decrease_font reset_font focus_editor cancel }
+pub enum CommandKind { none commit click_commit amend toggle_amend signoff skip_hooks generate_message branch increase_font decrease_font reset_font focus_editor cancel }
 pub struct PanelIdentity { pub: id u64 }
 pub struct DockIdentity { pub: id u64 }
 
@@ -71,6 +71,8 @@ pub interface Backend {]
 	load_last_commit_message()
 	load_local_committer()
 	open_git_panel()
+	toggle_modal()
+	toggle_amend_pending()
 	restore_dock(id u64, active_index ?int, open bool) !
 	commit(focus u64) bool
 	amend(focus u64) bool
@@ -118,13 +120,16 @@ pub:
 
 pub fn (modal &CommitModal) focus_handle() u64 { return modal.commit_editor_focus }
 
-pub fn (mut modal CommitModal) on_before_dismiss(mut backend Backend) bool {
+pub fn (mut modal CommitModal) on_before_dismiss(mut backend Backend) bool { return restore_modal_dock(mut modal, mut backend) }
+
+fn restore_modal_dock(mut modal CommitModal, mut backend Backend) bool {
 	backend.set_modal_open(false)
 	if dock := modal.restore_dock.dock.upgrade() {
 		backend.restore_dock(dock.get().id, modal.restore_dock.active_index, modal.restore_dock.is_open) or { modal.errors << err.msg() }
 	}
 	return true
 }
+
 
 pub fn register() []CommandKind { return [.commit, .amend] }
 
@@ -139,6 +144,7 @@ pub fn toggle(panel_present bool, force_mode ?ForceMode, snapshot &PanelSnapshot
 	backend.set_modal_open(true)
 	backend.load_local_committer()
 	backend.open_git_panel()
+	backend.toggle_modal()
 	return true
 }
 
@@ -165,7 +171,7 @@ pub fn (modal &CommitModal) render_commit_editor(line_height f32, snapshot &Pane
 
 pub fn (modal &CommitModal) render_git_commit_menu(id string, disabled bool, snapshot &PanelSnapshot) Node {
 	mut entries := []Node{}
-	if snapshot.has_previous_commit { entries << Node{kind: 'toggle-entry' text: 'Amend' selected: snapshot.amend_pending action: .amend} }
+	if snapshot.has_previous_commit { entries << Node{kind: 'toggle-entry' text: 'Amend' selected: snapshot.amend_pending action: .toggle_amend} }
 	entries << Node{kind: 'toggle-entry' text: 'Signoff' selected: snapshot.signoff_enabled action: .signoff}
 	entries << Node{kind: 'toggle-entry' text: 'Skip Hooks' selected: snapshot.skip_hooks_enabled action: .skip_hooks tooltip: 'git commit --no-verify' style: 'documentation-left'}
 	return Node{kind: 'popover' id: id style: 'top-right offset-y-2 rounded-right' disabled: disabled selected: modal.menu_deployed children: entries}
@@ -180,7 +186,7 @@ pub fn (modal &CommitModal) render_footer(snapshot &PanelSnapshot, cancel_keybin
 	if keybinding := cancel_keybinding { right << Node{kind: 'keybinding-hint' text: '${keybinding} Cancel' style: 'editor-background' action: .cancel} }
 	command := 'git commit${if snapshot.amend_pending { ' --amend' } else { '' }}${if snapshot.signoff_enabled { ' --signoff' } else { '' }}${if snapshot.skip_hooks_enabled { ' --no-verify' } else { '' }}'
 	tooltip := if snapshot.can_commit { '${snapshot.tooltip}\n${command}' } else { snapshot.tooltip.clone() }
-	right << Node{kind: 'split-button' children: [Node{kind: 'button' id: 'split-button-left-${snapshot.commit_label}' text: snapshot.commit_label.clone() style: 'rounded-left modal-surface compact small-label' disabled: !snapshot.can_commit tooltip: tooltip action: .commit}, modal.render_git_commit_menu('split-button-right-${snapshot.commit_label}', snapshot.is_generating, snapshot)]}
+	right << Node{kind: 'split-button' children: [Node{kind: 'button' id: 'split-button-left-${snapshot.commit_label}' text: snapshot.commit_label.clone() style: 'rounded-left modal-surface compact small-label' disabled: !snapshot.can_commit tooltip: tooltip action: .click_commit}, modal.render_git_commit_menu('split-button-right-${snapshot.commit_label}', snapshot.is_generating, snapshot)]}
 	return Node{kind: 'row' id: 'commit_editor_footer' style: 'full-width gap-1 flex-none justify-between' height: modal.properties.footer_height children: [Node{kind: 'row' style: 'gap-1 flex-shrink overflow-x-hidden' children: left}, Node{kind: 'row' style: 'gap-4' children: right}]}
 }
 
@@ -223,6 +229,9 @@ pub fn (modal &CommitModal) render(line_height f32, max_title_length int, disabl
 
 pub fn (mut modal CommitModal) dispatch(action CommandKind, snapshot &PanelSnapshot, disable_ai bool, mut backend Backend) {
 	match action {
+		.none {}
+		.click_commit { modal.click_commit(CommitOptions{amend: snapshot.amend_pending signoff: snapshot.signoff_enabled no_verify: snapshot.skip_hooks_enabled}, mut backend) }
+		.toggle_amend { backend.toggle_amend_pending() }
 		.commit { modal.on_commit(snapshot.amend_pending, mut backend) }
 		.amend { modal.on_amend(mut backend) }
 		.signoff { backend.toggle_signoff() }

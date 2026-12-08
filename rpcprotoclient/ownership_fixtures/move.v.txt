@@ -1,0 +1,8 @@
+module main
+import rpcprotoclient
+fn take(value rpcprotoclient.Envelope){println(value.message_type)}
+fn main(){
+ envelope:=rpcprotoclient.Envelope{message_type:'Request'.to_owned()}
+ take(envelope)
+ println(envelope.message_type) // expected: use of moved value
+}
