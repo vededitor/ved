@@ -106,6 +106,7 @@ fn (mut editor Editor) activate_tab(index int) {
 fn (mut editor Editor) note_tab_activation() {
 	editor.tab_activation_clock++
 	editor.tabs[editor.active_tab].last_activation = editor.tab_activation_clock
+	editor.reveal_activated_project_file()
 }
 
 fn (mut editor Editor) tab_changed() {

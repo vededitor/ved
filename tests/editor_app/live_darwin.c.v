@@ -177,6 +177,7 @@ fn check_live_open_panel(directory &string) ! {
 	folder := os.join_path(*directory, 'open panel project')
 	nested := os.join_path(folder, 'nested')
 	os.mkdir_all(nested)!
+	init_project_test_repository(&folder)!
 	first := os.join_path(nested, '東京:2.txt')
 	last := os.join_path(folder, 'last.txt')
 	os.write_file(seed, 'original')!
@@ -224,6 +225,20 @@ fn check_live_open_panel(directory &string) ! {
 	send(mut editor, 0, 0, '../last.txt:1:2')
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().path == os.real_path(last) && editor.document().cursor == 1
+
+	// Reopen a collapsed branch by activating its tab with AppKit input.
+	send(mut editor, `e`, platform.mod_super | platform.mod_shift, '')
+	send(mut editor, platform.key_f5, 0, '')
+	assert C.zp_test_post_key(c'2', 19, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().path == os.real_path(first)
+	assert C.zp_test_post_key(c'e', 14, 3) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'\uf701', 125, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().path == os.real_path(last)
 	println('editor integration: the macOS Open panel cancels cleanly and opens literal file and folder selections')
 }
 

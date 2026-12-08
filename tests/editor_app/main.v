@@ -166,6 +166,8 @@ fn main() {
 	$if macos { check_project_icon_rendering() or { panic(err) } }
 	check_open_relative_paths(&root) or { panic(err) }
 	check_project_browser(&root)
+	check_auto_reveal_project_file(&root) or { panic(err) }
+	check_auto_reveal_git_ignored_file(&root) or { panic(err) }
 	check_project_resize(&root) or { panic(err) }
 	check_project_refresh(&root) or { panic(err) }
 	check_reveal_active_project_file(&root) or { panic(err) }

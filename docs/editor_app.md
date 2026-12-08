@@ -664,6 +664,10 @@ The window remembers the chosen width when you hide and reopen the sidebar.
 With a project open, run **Reveal Active File in Project** from the Command
 Palette to show the sidebar, expand the active file's parent folders, and
 move the sidebar selection to the file. Other expanded folders stay open.
+Opening or switching to a project file also selects it in the tree and
+scrolls it into view without moving keyboard focus. A closed sidebar keeps
+its selection ready for when you reopen it. When Git is available, ignored
+files in collapsed folders can be revealed with the explicit command.
 
 The browser reads each folder when it expands, with folders listed before
 files. The visible sidebar checks the root and expanded folders for changes,

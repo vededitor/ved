@@ -26,6 +26,7 @@ fn (mut editor Editor) open_project(root string) ! {
 	if root != editor.project.tree.root {
 		tree := editorapp.open_project_tree(root)!
 		editor.project = ProjectSidebar{ tree: tree }
+		editor.reveal_activated_project_file()
 	}
 	editor.project.visible = true
 	editor.focus_project()
@@ -58,6 +59,15 @@ fn (mut editor Editor) reveal_active_file_in_project() ! {
 	editor.project.visible = true
 	editor.project.selected = index
 	editor.focus_project()
+	editor.reveal_project_selection()
+}
+
+fn (mut editor Editor) reveal_activated_project_file() {
+	if editor.project.tree.root.len == 0 || !editor.document().has_saved_file() { return }
+	path := editor.document().path.clone()
+	defer { drop_owned(path) }
+	index := editor.project.tree.reveal_activated_file(&path) or { return }
+	editor.project.selected = index
 	editor.reveal_project_selection()
 }
 
@@ -400,7 +410,8 @@ fn (mut editor Editor) draw_project() ! {
 		entry := &editor.project.tree.entries[index]
 		x := left + 12 + f64(entry.depth * indent)
 		selected := index == editor.project.selected
-		if selected && editor.project.focused {
+		open := entry.path == editor.tabs[editor.active_tab].document.path
+		if selected && (editor.project.focused || open) {
 			editor.window.fill_rect(editorplatform.Rect{ x: rows_left, y: y, width: width - 1, height: project_row_height }, editor.theme.selection)!
 		}
 		$if macos {
@@ -412,7 +423,6 @@ fn (mut editor Editor) draw_project() ! {
 				editor.window.draw_ui_text(&mark, x, y + 3, 13, editor.theme.muted)!
 			}
 		}
-		open := entry.path == editor.tabs[editor.active_tab].document.path
 		editor.window.draw_ui_text(&entry.name, x + label_offset, y + 3, 13, if open { editor.theme.accent } else { editor.theme.foreground })!
 	}
 	editor.window.pop_clip()!

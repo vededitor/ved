@@ -478,6 +478,7 @@ fn (mut editor Editor) attempt_save_as(path string, confirmed bool) bool {
 		return false
 	}
 	editor.remember_recent_file(active)
+	editor.reveal_activated_project_file()
 	editor.prompt = .none
 	editor.report('Saved ' + editor.tabs[editor.active_tab].document.path)
 	return true

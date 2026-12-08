@@ -173,6 +173,94 @@ fn check_project_browser(root &string) {
 	println('editor integration: folder browsing, expansion, refresh, scrolling and tab isolation passed')
 }
 
+fn check_auto_reveal_project_file(root &string) ! {
+	project := os.join_path(*root, 'auto reveal project')
+	nested := os.join_path(project, 'src', 'nested')
+	os.mkdir_all(nested)!
+	init_project_test_repository(&project)!
+	first := os.join_path(project, 'a.txt')
+	second := os.join_path(project, 'b.txt')
+	target := os.join_path(nested, 'target.txt')
+	neighbor := os.join_path(nested, 'z-neighbor.txt')
+	os.write_file(first, 'first')!
+	os.write_file(second, 'second')!
+	os.write_file(target, 'target')!
+	os.write_file(neighbor, 'neighbor')!
+	for index in 0 .. 15 {
+		os.write_file(os.join_path(nested, 'file${index:02}.txt'), '')!
+	}
+	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(680, 270)!, 680, 270)!
+	editor.open_path(project.clone())!
+	send(mut editor, platform.key_down, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().path == os.real_path(second)
+	editor.open_path(target.clone())!
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, 0, 0, ' edited')
+	assert editor.document().text() == 'target edited'
+
+	shortcut := platform.mod_control | platform.mod_shift
+	send(mut editor, `e`, shortcut, '')
+	send(mut editor, platform.key_down, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().path == os.real_path(neighbor)
+	send(mut editor, `e`, shortcut, '')
+	send(mut editor, `e`, shortcut, '')
+	editor.open_path(target.clone())!
+	send(mut editor, `e`, shortcut, '')
+	editor.frame()!
+	assert editor.document().path == os.real_path(target)
+	assert editor.document().text() == 'target edited' && editor.document().is_dirty()
+	send(mut editor, platform.key_down, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().path == os.real_path(neighbor)
+
+	// A named draft joins the tree on its first save.
+	new_folder := os.join_path(project, 'new')
+	os.mkdir(new_folder)!
+	draft := os.join_path(new_folder, 'draft.txt')
+	peer := os.join_path(new_folder, 'peer.txt')
+	os.write_file(peer, 'peer')!
+	editor.open_path(draft.clone())!
+	send(mut editor, 0, 0, 'saved draft')
+	send(mut editor, `s`, platform.mod_control, '')
+	assert os.read_file(draft)! == 'saved draft'
+	send(mut editor, `e`, shortcut, '')
+	send(mut editor, platform.key_down, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().path == os.real_path(peer)
+	println('editor integration: project selection follows active tabs, hidden sidebars, and first saves')
+}
+
+fn init_project_test_repository(project &string) !bool {
+	mut init := os.new_process('/usr/bin/env'.to_owned())
+	defer { init.close() }
+	init.set_args(['git', '-C', (*project).clone(), 'init', '-q'])
+	init.set_redirect_stdio()
+	init.wait()
+	if init.code == 127 { return false }
+	if init.code != 0 { return error(init.stderr_slurp()) }
+	return true
+}
+
+fn check_auto_reveal_git_ignored_file(root &string) ! {
+	project := os.join_path(*root, 'auto reveal Git worktree')
+	ignored_folder := os.join_path(project, 'ignored')
+	os.mkdir_all(ignored_folder)!
+	if !init_project_test_repository(&project)! { return }
+	os.write_file(os.join_path(project, '.gitignore'), 'ignored/\n')!
+	path := os.join_path(ignored_folder, ':cache[1].txt')
+	os.write_file(path, '')!
+	canonical_path := os.real_path(path)
+	mut tree := editorapp.open_project_tree(os.real_path(project))!
+	assert tree.reveal_activated_file(&canonical_path) == none
+	assert tree.entries.len == 2 && !tree.entries[0].expanded
+	row := tree.reveal_file(&canonical_path)!
+	assert tree.entries[row].path == canonical_path
+	assert (tree.reveal_activated_file(&canonical_path) or { panic('Expected a visible row') }) == row
+	println('editor integration: Git ignored files stay collapsed until explicitly revealed')
+}
+
 fn check_project_resize(root &string) ! {
 	width := 800
 	height := 300
@@ -385,6 +473,7 @@ fn check_project_rename(root &string) ! {
 	send(mut editor, platform.key_end, 0, '')
 	send(mut editor, 0, 0, ' unsaved')
 	send(mut editor, `e`, shift, '')
+	send(mut editor, platform.key_home, 0, '')
 	open_command_palette(mut editor, 'rename project entry')
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .rename_project_entry
@@ -455,6 +544,7 @@ fn check_project_move(root &string) ! {
 	send(mut editor, 0, 0, ' unsaved')
 	shortcut := platform.mod_control | platform.mod_shift
 	send(mut editor, `e`, shortcut, '')
+	send(mut editor, platform.key_home, 0, '')
 	open_command_palette(mut editor, 'move project entry')
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .move_project_entry
@@ -479,6 +569,7 @@ fn check_project_move(root &string) ! {
 	send(mut editor, platform.key_escape, 0, '')
 	send(mut editor, `w`, platform.mod_control, '')
 	send(mut editor, `e`, shortcut, '')
+	send(mut editor, platform.key_home, 0, '')
 
 	send(mut editor, platform.key_f10, platform.mod_shift, '')
 	for _ in 0 .. 3 { send(mut editor, platform.key_down, 0, '') }

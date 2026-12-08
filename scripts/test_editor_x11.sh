@@ -20,6 +20,7 @@ test_file="$test_directory/roundtrip.txt"
 peer_file="$test_directory/peer.txt"
 project_directory="$test_directory/project espace-é"
 mkdir -p "$project_directory/src"
+if command -v git >/dev/null; then git -C "$project_directory" init -q; fi
 printf 'original\n' > "$test_file"
 printf 'peer tab\n' > "$peer_file"
 printf 'nested file\n' > "$project_directory/src/nested.txt"
@@ -97,6 +98,12 @@ wait_for_tab nested.txt
 xdotool key --clearmodifiers ctrl+o
 xdotool type --clearmodifiers --delay 15 './zcomment.v:1:4'
 xdotool key --clearmodifiers Return
+wait_for_tab zcomment.v
+xdotool key --clearmodifiers ctrl+w
+wait_for_tab nested.txt
+xdotool key --clearmodifiers ctrl+shift+e F5 ctrl+1 ctrl+9
+wait_for_tab nested.txt
+xdotool key --clearmodifiers ctrl+shift+e Down Return
 wait_for_tab zcomment.v
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab nested.txt

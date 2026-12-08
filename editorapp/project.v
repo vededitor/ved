@@ -65,6 +65,19 @@ pub fn (mut tree ProjectTree) reveal_file(path &string) !int {
 	return row
 }
 
+// A visible row can be selected directly. Expand a hidden path only when it
+// belongs to the project and Git does not mark it ignored.
+pub fn (mut tree ProjectTree) reveal_activated_file(path &string) ?int {
+	relative := tree.relative_path(path) or { return none }
+	defer { drop_owned(relative) }
+	if project_entry_type(path) != .regular { return none }
+	for index, entry in tree.entries {
+		if !entry.folder && entry.path == *path { return index }
+	}
+	if git_ignores_project_file(path) { return none }
+	return tree.reveal_file(path) or { return none }
+}
+
 pub fn (mut tree ProjectTree) toggle(index int) ! {
 	if index < 0 || index >= tree.entries.len || !tree.entries[index].folder { return }
 	depth := tree.entries[index].depth
