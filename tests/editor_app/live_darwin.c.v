@@ -242,6 +242,43 @@ fn check_live_open_panel(directory &string) ! {
 	println('editor integration: the macOS Open panel cancels cleanly and opens literal file and folder selections')
 }
 
+fn check_live_compact_project(directory &string) ! {
+	project := os.join_path(*directory, 'AppKit compact folders')
+	nested := os.join_path(project, 'core', 'mac', 'window')
+	os.mkdir_all(nested)!
+	os.mkdir(os.join_path(project, 'docs'))!
+	file := os.join_path(nested, 'preview.txt')
+	os.write_file(file, 'preview')!
+	window := platform.open('Zed V compact project test'.to_owned(), 740, 420)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), window, 740, 420)!
+	defer { editor.window.drop() }
+	editor.open_path(project.clone())!
+	editor.frame()!
+	left := project_left(editor.window.width)
+	assert C.zp_test_send_primary_click(left + 20, 50, 1, 0) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert C.zp_test_send_primary_click(left + 20, 50, 0, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
+	assert C.zp_test_send_primary_click(left + 20, 74, 1, 0) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert C.zp_test_send_primary_click(left + 20, 74, 0, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
+	assert editor.document().path == os.real_path(file)
+
+	assert C.zp_test_post_right_click(left + 39, 50) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert editor.prompt == .project_menu
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, platform.key_f2, 0, '')
+	assert editor.prompt == .rename_project_entry
+	send(mut editor, 0, 0, 'platform')
+	send(mut editor, platform.key_enter, 0, '')
+	updated := os.join_path(project, 'platform', 'mac', 'window', 'preview.txt')
+	assert editor.prompt == .none && os.exists(updated) && !os.exists(file)
+	assert editor.document().path == os.real_path(updated)
+	println('editor integration: AppKit clicks open compact rows and select the folder under the pointer')
+}
+
 fn check_live_save_panel(directory &string) ! {
 	project := os.join_path(*directory, 'save panel project')
 	os.mkdir_all(project)!

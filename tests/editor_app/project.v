@@ -232,6 +232,50 @@ fn check_auto_reveal_project_file(root &string) ! {
 	println('editor integration: project selection follows active tabs, hidden sidebars, and first saves')
 }
 
+fn check_compact_project_folders(root &string) ! {
+	project := os.join_path(*root, 'compact folders')
+	nested := os.join_path(project, 'alpha', 'beta', 'gamma')
+	os.mkdir_all(nested)!
+	file := os.join_path(nested, 'notes.txt')
+	os.write_file(file, 'notes')!
+	os.write_file(os.join_path(project, 'z-other.txt'), 'other')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 320)!, 680, 320)!
+	editor.open_path(project.clone())!
+	editor.frame()!
+	x := project_left(editor.window.width) + 20
+	project_click(mut editor, x, 50)
+	project_click(mut editor, x, 74)
+	assert editor.document().path == os.real_path(file)
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, 0, 0, ' edit')
+
+	send(mut editor, `e`, platform.mod_control | platform.mod_shift, '')
+	send(mut editor, platform.key_home, 0, '')
+	send(mut editor, platform.key_left, 0, '')
+	send(mut editor, platform.key_f2, 0, '')
+	assert editor.prompt == .rename_project_entry
+	send(mut editor, 0, 0, 'renamed')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && !os.exists(nested)
+	updated := os.join_path(project, 'alpha', 'renamed')
+	updated_file := os.join_path(updated, 'gamma', 'notes.txt')
+	assert editor.document().path == os.real_path(updated_file)
+	assert editor.document().text() == 'notes edit' && editor.document().is_dirty()
+
+	// The extra child splits the compact row after the renamed directory.
+	peer := os.join_path(updated, 'peer.txt')
+	os.write_file(peer, 'peer')!
+	editor.check_disk_changes()
+	editor.frame()!
+	project_click(mut editor, x, 98)
+	assert editor.document().path == os.real_path(updated_file)
+	os.rm(peer)!
+	editor.check_disk_changes()
+	project_click(mut editor, x, 74)
+	assert editor.document().path == os.real_path(updated_file)
+	println('editor integration: macOS compact folders open, rename individual components, and refold after disk changes')
+}
+
 fn init_project_test_repository(project &string) !bool {
 	mut init := os.new_process('/usr/bin/env'.to_owned())
 	defer { init.close() }
@@ -545,6 +589,7 @@ fn check_project_move(root &string) ! {
 	shortcut := platform.mod_control | platform.mod_shift
 	send(mut editor, `e`, shortcut, '')
 	send(mut editor, platform.key_home, 0, '')
+	$if macos { send(mut editor, platform.key_left, 0, '') }
 	open_command_palette(mut editor, 'move project entry')
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .move_project_entry
@@ -570,6 +615,7 @@ fn check_project_move(root &string) ! {
 	send(mut editor, `w`, platform.mod_control, '')
 	send(mut editor, `e`, shortcut, '')
 	send(mut editor, platform.key_home, 0, '')
+	$if macos { send(mut editor, platform.key_left, 0, '') }
 
 	send(mut editor, platform.key_f10, platform.mod_shift, '')
 	for _ in 0 .. 3 { send(mut editor, platform.key_down, 0, '') }

@@ -332,7 +332,8 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			}
 			if editor.prompt == .none && secondary {
 				if editor.project_contains(event.x, event.y) {
-					editor.open_project_menu(event.x, event.y, editor.project_row_at(event.y))
+					entry := editor.project_entry_at(event.x, event.y)
+					editor.open_project_menu(event.x, event.y, entry)
 					return
 				}
 				if event.y >= 0 && event.y < tab_bar_height {

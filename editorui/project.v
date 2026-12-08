@@ -16,6 +16,7 @@ struct ProjectResize implements Copy {
 struct ProjectSidebar implements Owned {
 mut:
 	tree     editorapp.ProjectTree
+	rows     []ProjectRow
 	visible  bool
 	focused  bool
 	selected int
@@ -26,6 +27,7 @@ fn (mut editor Editor) open_project(root string) ! {
 	if root != editor.project.tree.root {
 		tree := editorapp.open_project_tree(root)!
 		editor.project = ProjectSidebar{ tree: tree }
+		editor.rebuild_project_rows()
 		editor.reveal_activated_project_file()
 	}
 	editor.project.visible = true
@@ -55,9 +57,13 @@ fn (mut editor Editor) reveal_active_file_in_project() ! {
 	path := editor.tabs[editor.active_tab].document.path.clone()
 	defer { drop_owned(path) }
 	if path.len == 0 { return error('Open or save a file to reveal it in the project.') }
-	index := editor.project.tree.reveal_file(&path)!
+	index := editor.project.tree.reveal_file(&path) or {
+		editor.rebuild_project_rows()
+		return err
+	}
 	editor.project.visible = true
 	editor.project.selected = index
+	editor.rebuild_project_rows()
 	editor.focus_project()
 	editor.reveal_project_selection()
 }
@@ -66,8 +72,12 @@ fn (mut editor Editor) reveal_activated_project_file() {
 	if editor.project.tree.root.len == 0 || !editor.document().has_saved_file() { return }
 	path := editor.document().path.clone()
 	defer { drop_owned(path) }
-	index := editor.project.tree.reveal_activated_file(&path) or { return }
+	index := editor.project.tree.reveal_activated_file(&path) or {
+		editor.rebuild_project_rows()
+		return
+	}
 	editor.project.selected = index
+	editor.rebuild_project_rows()
 	editor.reveal_project_selection()
 }
 
@@ -213,14 +223,14 @@ fn (editor &Editor) project_rows() int {
 }
 
 fn (mut editor Editor) scroll_project(rows int) {
-	last := imax(0, editor.project.tree.entries.len - editor.project_rows())
+	last := imax(0, editor.project.rows.len - editor.project_rows())
 	editor.project.scroll = imax(0, imin(last, editor.project.scroll + rows))
 	editor.needs_redraw = true
 }
 
 fn (mut editor Editor) reveal_project_selection() {
 	editor.project.selected = imax(0, imin(editor.project.tree.entries.len - 1, editor.project.selected))
-	selected := editor.project.selected
+	selected := editor.project_visible_row(editor.project.selected)
 	if selected < editor.project.scroll {
 		editor.project.scroll = selected
 	} else if selected >= editor.project.scroll + editor.project_rows() {
@@ -236,6 +246,7 @@ fn (mut editor Editor) refresh_project() {
 	}
 	editor.project.selected = 0
 	editor.project.scroll = 0
+	editor.rebuild_project_rows()
 	editor.status = ''
 	editor.needs_redraw = true
 }
@@ -244,14 +255,17 @@ fn (mut editor Editor) check_project_changes() {
 	if !editor.project.visible { return }
 	selected := editor.project.selected
 	top := editor.project.scroll
+	selected_row := editor.project_visible_row(selected)
+	top_entry := if top < editor.project.rows.len { editor.project.rows[top].first } else { 0 }
 	selected_path := editor.project_entry_path(selected)
 	defer { drop_owned(selected_path) }
-	top_path := editor.project_entry_path(top)
+	top_path := editor.project_entry_path(top_entry)
 	defer { drop_owned(top_path) }
 	if !editor.project.tree.check_disk() { return }
 	editor.project.selected = editor.project_row_for_path(&selected_path, selected)
-	editor.project.scroll = editor.project_row_for_path(&top_path, top)
-	if selected >= top && selected < top + editor.project_rows() {
+	editor.rebuild_project_rows()
+	editor.project.scroll = editor.project_visible_row(editor.project_row_for_path(&top_path, top_entry))
+	if selected_row >= top && selected_row < top + editor.project_rows() {
 		editor.reveal_project_selection()
 	} else {
 		editor.scroll_project(0)
@@ -288,12 +302,12 @@ fn (editor &Editor) project_contains(x f64, y f64) bool {
 	return x >= left && x < left + editor.project_width() && y >= 0 && y < editor.height - 27
 }
 
-fn (editor &Editor) project_row_at(y f64) ?int {
+fn (mut editor Editor) project_entry_at(x f64, y f64) ?int {
 	if y < tab_bar_height { return none }
 	row := int(y - tab_bar_height) / project_row_height
 	index := editor.project.scroll + row
-	if row >= editor.project_rows() || index >= editor.project.tree.entries.len { return none }
-	return index
+	if row >= editor.project_rows() || index >= editor.project.rows.len { return none }
+	return editor.project_component_at(editor.project.rows[index], x)
 }
 
 fn (mut editor Editor) click_project(x f64, y f64) {
@@ -302,7 +316,7 @@ fn (mut editor Editor) click_project(x f64, y f64) {
 		if x >= editor.project_left() + editor.project_width() - project_refresh_width { editor.refresh_project() }
 		return
 	}
-	if index := editor.project_row_at(y) {
+	if index := editor.project_entry_at(x, y) {
 		editor.project.selected = index
 		editor.activate_project_entry()
 	}
@@ -313,7 +327,8 @@ fn (mut editor Editor) activate_project_entry() {
 	if index >= editor.project.tree.entries.len { return }
 	editor.status = ''
 	if editor.project.tree.entries[index].folder {
-		editor.toggle_project_folder(index)
+		row := editor.project.rows[editor.project_visible_row(index)]
+		editor.toggle_project_folder(row.last)
 		return
 	}
 	path := editorapp.document_path(&editor.project.tree.entries[index].path) or {
@@ -328,6 +343,7 @@ fn (mut editor Editor) toggle_project_folder(index int) {
 		editor.report(err.msg())
 		return
 	}
+	editor.rebuild_project_rows()
 	editor.reveal_project_selection()
 }
 
@@ -337,12 +353,12 @@ fn (mut editor Editor) project_key(key u64) {
 		editorplatform.key_f2 { editor.begin_project_move(false) }
 		editorplatform.key_f5 { editor.refresh_project() }
 		editorplatform.key_enter { editor.activate_project_entry() }
-		editorplatform.key_up { editor.project.selected-- }
-		editorplatform.key_down { editor.project.selected++ }
-		editorplatform.key_page_up { editor.project.selected -= editor.project_rows() }
-		editorplatform.key_page_down { editor.project.selected += editor.project_rows() }
-		editorplatform.key_home { editor.project.selected = 0 }
-		editorplatform.key_end { editor.project.selected = editor.project.tree.entries.len - 1 }
+		editorplatform.key_up { editor.move_project_selection(-1) }
+		editorplatform.key_down { editor.move_project_selection(1) }
+		editorplatform.key_page_up { editor.move_project_selection(-editor.project_rows()) }
+		editorplatform.key_page_down { editor.move_project_selection(editor.project_rows()) }
+		editorplatform.key_home { editor.select_project_row(0) }
+		editorplatform.key_end { editor.select_project_row(editor.project.rows.len - 1) }
 		editorplatform.key_left { editor.select_project_parent() }
 		editorplatform.key_right { editor.select_project_child() }
 		else { return }
@@ -353,8 +369,13 @@ fn (mut editor Editor) project_key(key u64) {
 fn (mut editor Editor) select_project_parent() {
 	index := editor.project.selected
 	if index >= editor.project.tree.entries.len { return }
-	if editor.project.tree.entries[index].expanded {
-		editor.toggle_project_folder(index)
+	row := editor.project.rows[editor.project_visible_row(index)]
+	if index > row.first {
+		editor.project.selected--
+		return
+	}
+	if editor.project.tree.entries[row.last].expanded {
+		editor.toggle_project_folder(row.last)
 		return
 	}
 	depth := editor.project.tree.entries[index].depth
@@ -369,7 +390,10 @@ fn (mut editor Editor) select_project_parent() {
 fn (mut editor Editor) select_project_child() {
 	index := editor.project.selected
 	if index >= editor.project.tree.entries.len || !editor.project.tree.entries[index].folder { return }
-	if !editor.project.tree.entries[index].expanded {
+	row := editor.project.rows[editor.project_visible_row(index)]
+	if index < row.last {
+		editor.project.selected++
+	} else if !editor.project.tree.entries[index].expanded {
 		editor.toggle_project_folder(index)
 	} else if index + 1 < editor.project.tree.entries.len
 		&& editor.project.tree.entries[index + 1].depth > editor.project.tree.entries[index].depth {
@@ -402,14 +426,13 @@ fn (mut editor Editor) draw_project() ! {
 		empty := if editor.project.tree.available() { 'No files to display' } else { 'Project folder unavailable' }
 		editor.window.draw_ui_text(&empty, left + 12, tab_bar_height + 8, 13, editor.theme.muted)!
 	}
-	last := imin(editor.project.tree.entries.len, editor.project.scroll + editor.project_rows())
-	indent := $if macos { 20 } $else { 14 }
-	label_offset := $if macos { 22 } $else { 16 }
+	last := imin(editor.project.rows.len, editor.project.scroll + editor.project_rows())
 	for index in editor.project.scroll .. last {
 		y := tab_bar_height + (index - editor.project.scroll) * project_row_height
-		entry := &editor.project.tree.entries[index]
-		x := left + 12 + f64(entry.depth * indent)
-		selected := index == editor.project.selected
+		row := editor.project.rows[index]
+		entry := &editor.project.tree.entries[row.last]
+		x := editor.project_icon_x(row)
+		selected := editor.project.selected >= row.first && editor.project.selected <= row.last
 		open := entry.path == editor.tabs[editor.active_tab].document.path
 		if selected && (editor.project.focused || open) {
 			editor.window.fill_rect(editorplatform.Rect{ x: rows_left, y: y, width: width - 1, height: project_row_height }, editor.theme.selection)!
@@ -423,7 +446,7 @@ fn (mut editor Editor) draw_project() ! {
 				editor.window.draw_ui_text(&mark, x, y + 3, 13, editor.theme.muted)!
 			}
 		}
-		editor.window.draw_ui_text(&entry.name, x + label_offset, y + 3, 13, if open { editor.theme.accent } else { editor.theme.foreground })!
+		editor.draw_project_label(row, y, if open { editor.theme.accent } else { editor.theme.foreground })!
 	}
 	editor.window.pop_clip()!
 }

@@ -44,8 +44,9 @@ fn (mut editor Editor) create_project_entry(relative &string, folder bool) {
 	editor.focus_project()
 	if index := editor.project.tree.reveal_entry(&target) {
 		editor.project.selected = index
-		editor.reveal_project_selection()
 	}
+	editor.rebuild_project_rows()
+	editor.reveal_project_selection()
 	if folder {
 		editor.report('Created folder ' + target.path)
 	} else {

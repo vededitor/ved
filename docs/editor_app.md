@@ -661,6 +661,9 @@ Enter to open, and Escape to return to the editor.
 On macOS, the sidebar uses the built-in Zed file and folder icons. Folder
 icons show whether the folder is open, and each nesting level adds 20 points
 of indentation.
+Folders with a single child folder share one row, such as `src/tools/bin`.
+Use Left and Right to select a path component within the row. Right-click a
+component to act on that folder.
 Drag the divider between the sidebar and editor to change the sidebar's width.
 The window remembers the chosen width when you hide and reopen the sidebar.
 

@@ -63,7 +63,7 @@ fn (mut editor Editor) open_project_menu(x f64, y f64, entry ?int) {
 fn (mut editor Editor) open_project_menu_from_keyboard() {
 	editor.reveal_project_selection()
 	index := editor.project.selected
-	y := tab_bar_height + (index - editor.project.scroll + 1) * project_row_height
+	y := tab_bar_height + (editor.project_visible_row(index) - editor.project.scroll + 1) * project_row_height
 	entry := if index < editor.project.tree.entries.len { ?int(index) } else { none }
 	editor.open_project_menu(editor.project_left() + 12, y, entry)
 }

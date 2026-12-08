@@ -1,0 +1,122 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module editorui
+
+import editorplatform
+
+struct ProjectRow implements Copy {
+	first int
+	last  int
+	depth int
+}
+
+// A displayed row can span several tree entries. Keep selection in terms of
+// real entries so file operations continue to act on an individual folder.
+fn (mut editor Editor) rebuild_project_rows() {
+	$if macos {
+		selected := editor.project.selected
+		path := editor.project_entry_path(selected)
+		defer { drop_owned(path) }
+		editor.project.tree.load_compact_folders()
+		editor.project.selected = editor.project_row_for_path(&path, selected)
+		entries := &editor.project.tree.entries
+		n := entries.len
+		mut ends := []int{len: n}
+		for first := n - 1; first >= 0; first-- {
+			mut end := first + 1
+			for end < n && (*entries)[end].depth > (*entries)[first].depth { end = ends[end] }
+			ends[first] = end
+		}
+		mut ancestors := []int{}
+		mut rows := []ProjectRow{cap: n}
+		for first := 0; first < n; {
+			for ancestors.len > 0 && ancestors.last() <= first { ancestors.delete_last() }
+			mut last := first
+			for last + 1 < ends[last] {
+				child := last + 1
+				if !(*entries)[child].folder || ends[child] != ends[last] { break }
+				last = child
+			}
+			rows << ProjectRow{ first: first, last: last, depth: ancestors.len }
+			if last + 1 < ends[last] { ancestors << ends[last] }
+			first = last + 1
+		}
+		editor.project.rows = rows
+	} $else {
+		mut rows := []ProjectRow{cap: editor.project.tree.entries.len}
+		for index, entry in editor.project.tree.entries {
+			rows << ProjectRow{ first: index, last: index, depth: entry.depth }
+		}
+		editor.project.rows = rows
+	}
+}
+
+fn (editor &Editor) project_visible_row(entry int) int {
+	mut first := 0
+	mut end := editor.project.rows.len
+	for first < end {
+		middle := first + (end - first) / 2
+		if editor.project.rows[middle].last < entry {
+			first = middle + 1
+		} else {
+			end = middle
+		}
+	}
+	return imax(0, imin(first, editor.project.rows.len - 1))
+}
+
+fn (mut editor Editor) select_project_row(row int) {
+	if editor.project.rows.len == 0 { return }
+	index := imax(0, imin(row, editor.project.rows.len - 1))
+	editor.project.selected = editor.project.rows[index].last
+}
+
+fn (mut editor Editor) move_project_selection(rows int) {
+	editor.select_project_row(editor.project_visible_row(editor.project.selected) + rows)
+}
+
+fn (editor &Editor) project_icon_x(row ProjectRow) f64 {
+	indent := $if macos { 20 } $else { 14 }
+	return f64(editor.project_left() + 12 + row.depth * indent)
+}
+
+fn (editor &Editor) project_label_x(row ProjectRow) f64 {
+	offset := $if macos { 22 } $else { 16 }
+	return editor.project_icon_x(row) + offset
+}
+
+fn (mut editor Editor) project_component_at(row ProjectRow, x f64) int {
+	mut left := editor.project_label_x(row)
+	if row.first == row.last || x < left { return row.last }
+	separator := '/'
+	gap := editor.window.measure_ui_text(&separator, 13) or { return row.last }
+	for index in row.first .. row.last {
+		label := &editor.project.tree.entries[index].name
+		metrics := editor.window.measure_ui_text(label, 13) or { return row.last }
+		left += metrics.width + gap.width
+		if x < left { return index }
+	}
+	return row.last
+}
+
+fn (mut editor Editor) draw_project_label(row ProjectRow, y f64, color editorplatform.Color) ! {
+	mut x := editor.project_label_x(row)
+	if row.first == row.last {
+		editor.window.draw_ui_text(&editor.project.tree.entries[row.last].name, x, y + 3, 13, color)!
+		return
+	}
+	separator := '/'
+	gap := editor.window.measure_ui_text(&separator, 13)!
+	for index in row.first .. row.last + 1 {
+		label := &editor.project.tree.entries[index].name
+		editor.window.draw_ui_text(label, x, y + 3, 13, color)!
+		metrics := editor.window.measure_ui_text(label, 13)!
+		if editor.project.focused && editor.project.selected == index {
+			editor.window.fill_rect(editorplatform.Rect{ x: x, y: y + 19, width: metrics.width, height: 1 }, color)!
+		}
+		x += metrics.width
+		if index < row.last {
+			editor.window.draw_ui_text(&separator, x, y + 3, 13, color)!
+			x += gap.width
+		}
+	}
+}

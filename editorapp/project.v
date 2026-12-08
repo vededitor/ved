@@ -14,6 +14,7 @@ pub mut:
 	expanded bool
 mut:
 	directory_stamp DiskStamp
+	compact_stamp ?DiskStamp
 }
 
 // Visible children follow their parent in the array. Collapsing a folder
@@ -32,7 +33,7 @@ mut:
 pub fn open_project_tree(root string) !ProjectTree {
 	if !utf8.validate_str(root) { return error('The project path must be valid UTF-8.') }
 	stamp := disk_stamp(&root)
-	entries := project_entries(&root, 0)!
+	entries := project_entries(&root, 0, 0)!
 	name := os.file_name(root)
 	title := if name.len > 0 { name } else { root.clone() }
 	return ProjectTree{ root: root, title: title, entries: entries, root_stamp: stamp }
@@ -40,7 +41,7 @@ pub fn open_project_tree(root string) !ProjectTree {
 
 pub fn (mut tree ProjectTree) refresh() ! {
 	stamp := disk_stamp(&tree.root)
-	entries := project_entries(&tree.root, 0)!
+	entries := project_entries(&tree.root, 0, 0)!
 	tree.entries = entries
 	tree.root_stamp = stamp
 	tree.root_available = true
@@ -88,10 +89,35 @@ pub fn (mut tree ProjectTree) toggle(index int) ! {
 		tree.entries[index].expanded = false
 	} else {
 		stamp := disk_stamp(&tree.entries[index].path)
-		entries := project_entries(&tree.entries[index].path, depth + 1)!
+		entries := project_entries(&tree.entries[index].path, depth + 1, 0)!
 		tree.replace_entries(first, first, entries)
 		tree.entries[index].expanded = true
 		tree.entries[index].directory_stamp = stamp
+	}
+}
+
+// Load sole directory children so the sidebar can combine their path
+// components into one row while retaining an entry for each directory.
+pub fn (mut tree ProjectTree) load_compact_folders() {
+	for index := 0; index < tree.entries.len; index++ {
+		if !tree.entries[index].folder || tree.entries[index].expanded
+			|| tree.entries[index].compact_stamp != none { continue }
+		stamp := disk_stamp(&tree.entries[index].path)
+		if !stamp.is_directory() { continue }
+		depth := tree.entries[index].depth
+		children := project_entries(&tree.entries[index].path, depth + 1, 2) or { continue }
+		if disk_stamp(&tree.entries[index].path) != stamp {
+			drop_owned(children)
+			continue
+		}
+		tree.entries[index].compact_stamp = stamp
+		if children.len == 1 && children[0].folder {
+			tree.replace_entries(index + 1, index + 1, children)
+			tree.entries[index].expanded = true
+			tree.entries[index].directory_stamp = stamp
+		} else {
+			drop_owned(children)
+		}
 	}
 }
 
@@ -117,10 +143,10 @@ fn (mut tree ProjectTree) replace_entries(first int, end int, entries []ProjectE
 	tree.entries = rows
 }
 
-fn project_entries(directory &string, depth int) ![]ProjectEntry {
+fn project_entries(directory &string, depth int, limit int) ![]ProjectEntry {
 	names := read_project_names(directory)!
 	defer { drop_owned(names) }
-	mut entries := []ProjectEntry{cap: names.len}
+	mut entries := []ProjectEntry{cap: if limit > 0 && limit < names.len { limit } else { names.len }}
 	for index in 0 .. names.len {
 		name := &names[index]
 		if !visible_project_name(name) { continue }
@@ -128,6 +154,7 @@ fn project_entries(directory &string, depth int) ![]ProjectEntry {
 		kind := project_entry_type(&path)
 		if kind in [.directory, .regular] {
 			entries << ProjectEntry{ path: path, name: name.clone(), depth: depth, folder: kind == .directory }
+			if entries.len == limit { break }
 		} else {
 			drop_owned(path)
 		}

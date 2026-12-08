@@ -12,7 +12,14 @@ pub fn (mut tree ProjectTree) check_disk() bool {
 	if tree.root.len == 0 { return false }
 	mut changed := tree.check_directory(-1, false)
 	for index := 0; index < tree.entries.len; index++ {
-		if tree.entries[index].expanded && tree.check_directory(index, false) { changed = true }
+		if tree.entries[index].expanded {
+			if tree.check_directory(index, false) { changed = true }
+		} else if stamp := tree.entries[index].compact_stamp {
+			if disk_stamp(&tree.entries[index].path) != stamp {
+				tree.entries[index].compact_stamp = none
+				changed = true
+			}
+		}
 	}
 	return changed
 }
@@ -27,7 +34,7 @@ fn (mut tree ProjectTree) check_directory(index int, force bool) bool {
 	depth := if root { 0 } else { tree.entries[index].depth + 1 }
 	mut available := stamp.is_directory()
 	children := if available {
-		project_entries(&path, depth) or {
+		project_entries(&path, depth, 0) or {
 			available = false
 			[]ProjectEntry{}
 		}
