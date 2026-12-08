@@ -33,6 +33,7 @@ const command_specs = [
 	CommandSpec{ .save_as, 'Save As', 'Ctrl+Shift+S' },
 	CommandSpec{ .save_as_path, 'Save to a Path', '' },
 	CommandSpec{ .reload, 'Reload File', 'Ctrl+Shift+R' },
+	CommandSpec{ .keep_preview_tab, 'Keep Preview Tab', '' },
 	CommandSpec{ .close_tab, 'Close Tab', 'Ctrl+W' },
 	CommandSpec{ .close_other_tabs, 'Close Other Tabs', '' },
 	CommandSpec{ .close_tabs_to_right, 'Close Tabs to the Right', '' },
@@ -182,7 +183,9 @@ mut:
 fn (mut editor Editor) begin_command_palette() {
 	mut candidates := []fuzzymatcher.StringCandidate{cap: command_specs.len}
 	for id in 0 .. command_specs.len {
-		candidates << fuzzymatcher.string_candidate(id, command_specs[id].label.clone())
+		spec := &command_specs[id]
+		if spec.command == .keep_preview_tab && !editor.tabs[editor.active_tab].preview { continue }
+		candidates << fuzzymatcher.string_candidate(id, spec.label.clone())
 	}
 	editor.commands = FuzzyPicker{ candidates: candidates }
 	editor.status = ''

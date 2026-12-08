@@ -26,6 +26,7 @@ const project_branch_menu_items = [
 ]
 
 const tab_menu_items = [
+	ContextMenuItem{ .keep_preview_tab, 'Keep Preview Tab' },
 	ContextMenuItem{ .close_tab, 'Close Tab' },
 	ContextMenuItem{ .close_other_tabs, 'Close Other Tabs' },
 	ContextMenuItem{ .close_tabs_to_right, 'Close Tabs to the Right' },
@@ -131,11 +132,17 @@ fn (editor &Editor) is_context_menu() bool {
 }
 
 fn (editor &Editor) context_menu_count() int {
-	if editor.prompt == .tab_menu { return tab_menu_items.len }
+	if editor.prompt == .tab_menu {
+		return tab_menu_items.len - editor.tab_menu_start(editor.context_menu.target)
+	}
 	if editor.prompt == .document_menu { return document_menu_items.len }
 	target := editor.context_menu.target
 	if target < 0 { return 2 + project_branch_menu_items.len }
 	return project_menu_items.len + if editor.project_menu_has_branch(target) { project_branch_menu_items.len } else { 0 }
+}
+
+fn (editor &Editor) tab_menu_start(target int) int {
+	return if editor.tabs[target].preview { 0 } else { 1 }
 }
 
 fn (editor &Editor) project_menu_has_branch(target int) bool {
@@ -190,7 +197,7 @@ fn (mut editor Editor) draw_context_menu() ! {
 		row := context_menu_row(bounds, index)
 		if index == editor.context_menu.selected { editor.window.fill_rect(row, editor.theme.selection)! }
 		label := match editor.prompt {
-			.tab_menu { tab_menu_items[index].label.clone() }
+			.tab_menu { tab_menu_items[editor.tab_menu_start(editor.context_menu.target) + index].label.clone() }
 			.document_menu { document_menu_items[index].label.clone() }
 			else { editor.project_menu_item(editor.context_menu.target, index).label.clone() }
 		}
@@ -245,8 +252,9 @@ fn (mut editor Editor) run_context_menu_item(index int) ! {
 		return
 	}
 	if kind == .tab_menu {
-		command := tab_menu_items[index].command
+		command := tab_menu_items[editor.tab_menu_start(target) + index].command
 		match command {
+			.keep_preview_tab { editor.promote_preview_tab(target) }
 			.close_tab { editor.close_tab(target) }
 			.close_other_tabs { editor.close_other_tabs(target) }
 			.close_tabs_to_right { editor.close_tabs_to_right(target) }

@@ -26,6 +26,7 @@ enum EditorCommand {
 	save_as
 	save_as_path
 	reload
+	keep_preview_tab
 	close_tab
 	close_other_tabs
 	close_tabs_to_right
@@ -273,6 +274,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		.reload {
 			editor.focus_document()
 			editor.request_reload()
+			return
+		}
+		.keep_preview_tab {
+			editor.promote_preview_tab(active)
 			return
 		}
 		.close_tab {

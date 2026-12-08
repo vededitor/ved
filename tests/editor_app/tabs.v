@@ -419,6 +419,48 @@ fn check_tab_menu(root &string) ! {
 	send(mut editor, platform.key_tab, platform.mod_control, '')
 	assert editor.document().path == os.real_path(first)
 	println('editor integration: the tab context menu targets inactive tabs and supports mouse and keyboard actions')
+	$if macos { check_keep_preview_tab(root)! }
+}
+
+fn check_keep_preview_tab(root &string) ! {
+	project := os.join_path(*root, 'keep preview tab')
+	os.mkdir_all(project)!
+	for name in ['a.txt', 'b.txt', 'c.txt'] {
+		os.write_file(os.join_path(project, name), name)!
+	}
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 390)!, 760, 390)!
+	enter := platform.key_enter
+	editor.open_path(project.clone())!
+	click_project_file(mut editor, 0, 1)!
+	assert editor.document().text() == 'a.txt'
+	send(mut editor, `1`, platform.mod_super, '')
+	open_command_palette(mut editor, 'Keep Preview Tab')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .command_palette && editor.document().path.len == 0
+	send(mut editor, platform.key_escape, 0, '')
+
+	// Keep the second tab through its context menu while the first stays active.
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: 208, y: 16 })!
+	assert editor.prompt == .tab_menu && editor.document().path.len == 0
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 224, y: 33 })!
+	assert editor.prompt == .none && editor.document().path.len == 0
+	click_project_file(mut editor, 1, 1)!
+	assert editor.document().text() == 'b.txt'
+	send(mut editor, `2`, platform.mod_super, '')
+	assert editor.document().text() == 'a.txt'
+
+	send(mut editor, `3`, platform.mod_super, '')
+	assert editor.document().text() == 'b.txt'
+	send(mut editor, platform.key_end, platform.mod_shift, '')
+	open_command_palette(mut editor, 'Keep Preview Tab')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().selected_text() == 'b.txt'
+	click_project_file(mut editor, 2, 1)!
+	assert editor.document().text() == 'c.txt'
+	send(mut editor, `3`, platform.mod_super, '')
+	assert editor.document().text() == 'b.txt' && editor.document().selected_text() == 'b.txt'
+	println('editor integration: Keep Preview Tab works from the palette and on an inactive tab from its context menu')
 }
 
 fn check_middle_click_close(root &string) ! {

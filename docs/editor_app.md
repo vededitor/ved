@@ -676,6 +676,8 @@ preview tab while keeping focus in the sidebar. Opening another preview
 reuses that tab. Space on a folder expands or collapses it. Double-click the
 file or its tab, edit the file, or use **Close Other Tabs** on the preview to
 keep it open.
+Choose **Keep Preview Tab** from its context menu, or run the command from
+the Command Palette while the preview is active.
 Back and Forward reuse the preview tab when they reopen a previewed file.
 A preview of a recently closed file restores its saved tab state. Reopening
 that file from the closed-tab history keeps the existing preview open.
@@ -1070,6 +1072,11 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+Keep Preview Tab works from the Command Palette and the tab context menu.
+Editor integration, live AppKit and Linux arm64 X11, ownership checks, and
+ASan/UBSan passed with upstream **V 0.5.3 bbf9c8e** at source revision
+`bbf9c8e3d119195e52475938a5d02ade4df08c94`.
 
 Choosing a bookmark keeps an existing preview as a regular tab. Editor
 integration, live AppKit and Linux arm64 X11, ownership checks, and ASan/UBSan
