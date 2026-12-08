@@ -1,0 +1,189 @@
+{
+  "module": "debugattachmodal",
+  "rank": 807,
+  "source_path": "crates/debugger_ui/src/attach_modal.rs",
+  "source_blob": "cd7705f0e7323e33dea4c59d7f78d927e988f0f2",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      442
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl AttachModalDelegate",
+      "source_line": 43,
+      "file": "debugattachmodal/types.v",
+      "symbols": [
+        "new_delegate"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl AttachModal",
+      "source_line": 65,
+      "file": "debugattachmodal/modal.v",
+      "symbols": [
+        "new_attach_modal"
+      ],
+      "additional_targets": [
+        {
+          "file": "debugattachmodal/tasks.v",
+          "symbols": [
+            "LoadProcessesTask.run",
+            "LoadedProcesses.apply",
+            "LoadProcessesTask.run_and_apply"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "with_processes",
+      "rust_owner": "impl AttachModal",
+      "source_line": 92,
+      "file": "debugattachmodal/modal.v",
+      "symbols": [
+        "with_processes"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for AttachModal",
+      "source_line": 118,
+      "file": "debugattachmodal/modal.v",
+      "symbols": [
+        "AttachModal.render"
+      ]
+    },
+    {
+      "rust": "focus_handle",
+      "rust_owner": "impl Focusable for AttachModal",
+      "source_line": 129,
+      "file": "debugattachmodal/modal.v",
+      "symbols": [
+        "AttachModal.focus_handle"
+      ]
+    },
+    {
+      "rust": "name",
+      "rust_owner": "impl PickerDelegate for AttachModalDelegate",
+      "source_line": 139,
+      "file": "debugattachmodal/types.v",
+      "symbols": [
+        "name"
+      ]
+    },
+    {
+      "rust": "match_count",
+      "rust_owner": "impl PickerDelegate for AttachModalDelegate",
+      "source_line": 143,
+      "file": "debugattachmodal/types.v",
+      "symbols": [
+        "Delegate.match_count"
+      ]
+    },
+    {
+      "rust": "selected_index",
+      "rust_owner": "impl PickerDelegate for AttachModalDelegate",
+      "source_line": 147,
+      "file": "debugattachmodal/types.v",
+      "symbols": [
+        "Delegate.selected_index"
+      ]
+    },
+    {
+      "rust": "set_selected_index",
+      "rust_owner": "impl PickerDelegate for AttachModalDelegate",
+      "source_line": 151,
+      "file": "debugattachmodal/types.v",
+      "symbols": [
+        "Delegate.set_selected_index"
+      ]
+    },
+    {
+      "rust": "placeholder_text",
+      "rust_owner": "impl PickerDelegate for AttachModalDelegate",
+      "source_line": 160,
+      "file": "debugattachmodal/types.v",
+      "symbols": [
+        "Delegate.placeholder_text"
+      ]
+    },
+    {
+      "rust": "update_matches",
+      "rust_owner": "impl PickerDelegate for AttachModalDelegate",
+      "source_line": 164,
+      "file": "debugattachmodal/tasks.v",
+      "symbols": [
+        "Delegate.update_matches"
+      ],
+      "additional_targets": [
+        {
+          "file": "debugattachmodal/tasks.v",
+          "symbols": [
+            "MatchesTask.prepare",
+            "MatchRequest.run",
+            "MatchedProcesses.apply"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "confirm",
+      "rust_owner": "impl PickerDelegate for AttachModalDelegate",
+      "source_line": 220,
+      "file": "debugattachmodal/modal.v",
+      "symbols": [
+        "Delegate.confirm"
+      ],
+      "additional_targets": [
+        {
+          "file": "debugattachmodal/tasks.v",
+          "symbols": [
+            "AttachTask.run"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "dismissed",
+      "rust_owner": "impl PickerDelegate for AttachModalDelegate",
+      "source_line": 297,
+      "file": "debugattachmodal/modal.v",
+      "symbols": [
+        "Delegate.dismissed"
+      ]
+    },
+    {
+      "rust": "render_match",
+      "rust_owner": "impl PickerDelegate for AttachModalDelegate",
+      "source_line": 312,
+      "file": "debugattachmodal/modal.v",
+      "symbols": [
+        "Delegate.render_match"
+      ]
+    },
+    {
+      "rust": "get_processes_for_project",
+      "rust_owner": "free",
+      "source_line": 363,
+      "file": "debugattachmodal/tasks.v",
+      "symbols": [
+        "get_processes_for_project"
+      ],
+      "additional_targets": [
+        {
+          "file": "debugattachmodal/tasks.v",
+          "symbols": [
+            "ProcessesTask.run",
+            "sorted_candidates"
+          ]
+        }
+      ]
+    }
+  ],
+  "comments": []
+}

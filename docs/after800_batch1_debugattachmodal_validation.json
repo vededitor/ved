@@ -1,0 +1,141 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 de05a77",
+    "launcher_version": "V 0.5.3 de05a77",
+    "revision": "de05a774137c75386d2bac3ea7ada2a53b23bea6",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "ownership_entrypoint": "v",
+    "ownership_checker": "built_into_managed_compiler_by_update_v.sh",
+    "embedded_revision": "de05a77",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "-version and compiled @VCURRENTHASH identity probe",
+    "executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea",
+    "ownership_executable_sha256": "650326aa2cfac0c14c5cfe95bd47afc37e6c670bb30e651a62947fbb6826b2ea"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "VJOBS": "2",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch1.py": "8d3667550e3188da8dba3cb71b64e6e3acecbd46ebe46f2ab1e828ebbe29e512",
+    "scripts/audit_after800_batch1.py": "203be5b17518e7e99fba3e5a0e81f064ea2a49e271d9f85e2f12cec62b82ef1b",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/debugattachmodal_translation.json": "0da6347e754baeb02dd1acf123d4ad977fa901c211f3dede513b4914513653f5"
+  },
+  "source_audit": {
+    "rank": 807,
+    "module": "debugattachmodal",
+    "source_path": "crates/debugger_ui/src/attach_modal.rs",
+    "source_blob": "cd7705f0e7323e33dea4c59d7f78d927e988f0f2",
+    "production_functions": 15,
+    "production_comment_tokens": 0,
+    "passed": true
+  },
+  "module": {
+    "rank": 807,
+    "module": "debugattachmodal",
+    "source_path": "crates/debugger_ui/src/attach_modal.rs",
+    "source_blob": "cd7705f0e7323e33dea4c59d7f78d927e988f0f2",
+    "production_functions": 15,
+    "production_comment_tokens": 0,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "debugattachmodal/behavior_test.v",
+        "behavior_groups": 9,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "debugattachmodal/ownership_fixtures/intent_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/after800_batch1/debugattachmodal/debugattachmodal_intent_move.v:8:50: error: use of moved value: `intent`; move occurs because `intent` has type `debugattachmodal.ModalIntent`, which does not implement `Copy`; value moved into function `debugattachmodal.new_delegate`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "debugattachmodal/ownership_fixtures/query_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/after800_batch1/debugattachmodal/debugattachmodal_query_move.v:8:10: error: use of moved value: `query`; move occurs because `query` has type `string`, which does not implement `Copy`; value moved into function `debugattachmodal.Delegate.update_matches`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "utilpaths": {
+        "utilpaths/matcher.v": "da5382bece342d9ba4ee6cbc48c6558c9a18d51290457fcf9c76e58c4d18dce2",
+        "utilpaths/path_ops.v": "7f1b6ba2c123311d8fb8d50c926bd80446d604fd0615b33560556e4f21cf8995",
+        "utilpaths/position.v": "fc1d66ea1d3b07ac8404a1b1e6609b9dfb2d6106d9a47f087e0054eb17ac4d68",
+        "utilpaths/serialization.v": "ba0b3fd15859a92604a009e1c43fbe0a872f11ab752d20db2e5ae6560d7b5476",
+        "utilpaths/sorting.v": "3999ef91f94a0a28d16ce92349f3b477600ae7ef002f0a10d284cb15e23922fc",
+        "utilpaths/source_comments.v": "cb1cc079af5628156fa64e5d3220486a67bd26fa5df15ef9839d366efa7d60e5",
+        "utilpaths/traits.v": "f627946ee9ddbc33ea3853ffaf9447cadd91461fde1ee72dfeabb43914bf5124",
+        "utilpaths/types.v": "991cdda46260704c2772ede3df7c1fa7f64ceb285f993496ca4e81c8b59fcade",
+        "utilpaths/urls.v": "fdae3690b5c853e95d7d3e08614aa9c8ef33b9d989c7521bacdeb50d03debdbb",
+        "utilpaths/util_paths_test.v": "a38e70f51ebc75f7e87b2db8c9afc1ea5dc147bca7aa52ae3b37838fe0d3c989"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "debugattachmodal/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 9
+  },
+  "fingerprints": {
+    "debugattachmodal/behavior_test.v": "120927ce65de8775e7544bff82df5b0909c0405cc311a248d00279ee651daf82",
+    "debugattachmodal/modal.v": "9c988a66331987f9c9da45730d063348c99f3be4fdf90af7890b1093905247b3",
+    "debugattachmodal/ownership_fixtures/intent_move.v.txt": "8ff9b0a91495ad6db4c5747f289b18b8a8d0d751004b97bef172cdd7aea15617",
+    "debugattachmodal/ownership_fixtures/positive.v.txt": "68089f63262efdb0877852eebef379e0a4f5060d4e492c447244add62074adb0",
+    "debugattachmodal/ownership_fixtures/query_move.v.txt": "22a7016ce7e2f422bd4e94b6c4fa632aaf9f30f1e8ccb9ae4dbc2eda98a54ab5",
+    "debugattachmodal/tasks.v": "aebd93fb1272b158b9d9d7ff6f9e423f063717e38d56c438f12a3471bb8048e7",
+    "debugattachmodal/types.v": "327a11cced67e126ed91fef893d895844eb4cda6fe9a7a855bbdbd9e1692ef67"
+  }
+}
