@@ -72,11 +72,13 @@ fn (mut d Document) bracket_at_caret() ?SelectionRange {
 // Process direct typing through the same buffer transactions as other edits.
 // Clipboard text and input method commits use the literal insertion path.
 pub fn (mut d Document) type_text(text string) ! {
-	if text.len == 1 && d.type_bracket(text[0])! { return }
+	if text.len == 1 && d.type_delimiter(text[0])! { return }
 	d.insert(text)!
 }
 
-fn (mut d Document) type_bracket(key u8) !bool {
+fn is_quote_delimiter(key u8) bool { return key in [`'`, `"`, `\``] }
+
+fn (mut d Document) type_delimiter(key u8) !bool {
 	if d.read_only { return error('The document is read-only.') }
 	if key in [`)`, `]`, `}`] {
 		if pair := d.bracket_at_caret() {
@@ -87,11 +89,12 @@ fn (mut d Document) type_bracket(key u8) !bool {
 		}
 		return false
 	}
-	closer := closing_bracket(key)
+	has_selection := d.has_selection()
+	closer := if has_selection && is_quote_delimiter(key) { key } else { closing_bracket(key) }
 	if closer == 0 { return false }
 	d.prune_bracket_pairs()
 	selection := d.selection_range()
-	if d.has_selection() {
+	if has_selection {
 		edits := [
 			tb.TextEdit{ range: tb.Range[int]{ selection.start, selection.start }, text: key.ascii_str() },
 			tb.TextEdit{ range: tb.Range[int]{ selection.end, selection.end }, text: closer.ascii_str() },

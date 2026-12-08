@@ -66,7 +66,7 @@ fn (mut highlights SyntaxHighlights) extend_plain_quotes(document &Document, end
 				offset += 2
 				continue
 			}
-			if quote in [`"`, `'`, `\``] && (quote != `'` || offset == 0 || !identifier_continue(line[offset - 1])) {
+			if is_quote_delimiter(quote) && (quote != `'` || offset == 0 || !identifier_continue(line[offset - 1])) {
 				mut state := LineSyntaxState{
 					quote: quote
 					quoted_start: line_start + offset

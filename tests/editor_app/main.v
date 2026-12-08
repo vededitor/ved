@@ -213,6 +213,7 @@ fn main() {
 	check_disk_monitor(&root) or { panic(err) }
 	check_mouse_selection() or { panic(err) }
 	check_bracket_keys() or { panic(err) }
+	check_quote_wrapping() or { panic(err) }
 	check_bracket_navigation() or { panic(err) }
 	check_jump_to_enclosing_bracket(&root) or { panic(err) }
 	check_select_delimiters(&root) or { panic(err) }

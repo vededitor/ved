@@ -64,6 +64,31 @@ fn check_bracket_keys() ! {
 	println('editor integration: bracket typing, nesting, selection wrapping, literal input, and undo passed')
 }
 
+fn check_quote_wrapping() ! {
+	sample := 'café\n👩‍💻'
+	mut editor := editorui.new_editor(editorapp.new_document('café\r\n👩‍💻')!, platform.headless(480, 320)!, 480, 320)!
+	send(mut editor, platform.key_end, platform.mod_control, '')
+	send(mut editor, platform.key_home, platform.mod_control | platform.mod_shift, '')
+	for quote in ["'", '"', '`'] {
+		editor.handle_event(&platform.Event{ kind: .key_down, text: quote.clone(), direct_text: true })!
+		assert editor.document().text() == quote + sample + quote
+		assert editor.document().selected_text() == sample
+		assert editor.document().cursor == 1 && editor.document().anchor == sample.len + 1
+		assert editor.document().line_ending_label() == 'CRLF'
+		send(mut editor, `z`, platform.mod_control, '')
+		assert editor.document().text() == sample
+		assert editor.document().cursor == 0 && editor.document().anchor == sample.len
+	}
+	send(mut editor, `z`, platform.mod_control | platform.mod_shift, '')
+	assert editor.document().text() == '`' + sample + '`' && editor.document().selected_text() == sample
+	send(mut editor, `z`, platform.mod_control, '')
+	send(mut editor, 0, 0, '"'.to_owned())
+	assert editor.document().text() == '"' && !editor.document().has_selection()
+	editor.handle_event(&platform.Event{ kind: .key_down, text: "'", direct_text: true })!
+	assert editor.document().text() == "\"'" && editor.document().cursor == 2
+	println('editor integration: direct quotes wrap backward Unicode selections with undo, redo, and literal text input')
+}
+
 fn check_bracket_navigation() ! {
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
 	text := '{\n  values[0]\n}'

@@ -323,8 +323,9 @@ Typing `(`, `[` or `{` at the end of a line or before whitespace or a separator
 inserts both brackets and places the caret between them. Type the closing
 bracket to move past the matching auto-inserted character. Backspace between
 two empty auto-inserted brackets removes the pair. If text is selected, typing
-an opening bracket wraps the selection and keeps it selected. Paste and input
-method commits insert their text literally.
+an opening bracket, single quote, double quote, or backtick wraps the text and
+keeps it selected. Quotes typed at a caret insert one character. Paste and
+input method commits insert their text literally.
 
 The editor highlights matching `()`, `[]`, and `{}` alongside the caret.
 `Ctrl+Shift+\` moves the caret to the other bracket, including across lines.
@@ -794,6 +795,12 @@ Bracket pairing passed application tests, live macOS AppKit and Linux arm64 X11
 input checks, ownership checks, and ASan/UBSan with unmodified upstream
 **V 0.5.3 fc6e64e** at source revision
 `fc6e64e1f95e14a64312574159e81b9a4837ccea`.
+
+Quote wrapping and Undo passed live macOS AppKit and Linux arm64 X11 input
+tests. Integration tests covered backward multiline Unicode selections, CRLF,
+and literal text input. Ownership checks and ASan/UBSan passed with unmodified
+upstream **V 0.5.3 814557c** at source revision
+`814557c5c93beb056809a893294a3cb7b1423727`.
 
 Enter inside empty bracket pairs passed document and application regressions,
 live macOS AppKit and Linux arm64 X11 tests, ownership checks, and ASan/UBSan

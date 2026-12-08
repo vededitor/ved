@@ -667,6 +667,14 @@ xdotool type --clearmodifiers --delay 15 'Redo Selection'
 xdotool key --clearmodifiers Return ctrl+c
 wait_for_clipboard '(["value"])'
 xdotool key --clearmodifiers ctrl+a
+xdotool type --clearmodifiers --delay 15 'value'
+xdotool key --clearmodifiers ctrl+a quotedbl ctrl+c
+wait_for_clipboard 'value'
+xdotool key --clearmodifiers ctrl+a ctrl+c
+wait_for_clipboard '"value"'
+xdotool key --clearmodifiers ctrl+z ctrl+c
+wait_for_clipboard 'value'
+xdotool key --clearmodifiers ctrl+a
 xdotool type --clearmodifiers --delay 15 'alpha beta alpha'
 xdotool key --clearmodifiers ctrl+Home ctrl+shift+Right ctrl+e ctrl+g
 xdotool type --clearmodifiers --delay 15 'changed'

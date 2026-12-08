@@ -87,6 +87,18 @@ fn check_live_macos(path &string) {
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().text() == initial && editor.document().cursor == 0
 
+	assert C.zp_test_post_key(c'\uf703', 124, 2) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().selected_text() == 'F'
+	assert C.zp_test_post_key(c'"', 39, 2) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == '"F"irst line\nSecond line\n'
+	assert editor.document().selected_text() == 'F'
+	assert C.zp_test_post_key(c'z', 6, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == initial && editor.document().selected_text() == 'F'
+	editor.go_to_location(editorapp.FileLocation{ line: 1 })
+
 	open_command_palette(mut editor, 'Toggle Read-Only Mode')
 	assert C.zp_test_post_key(c'\r', 36, 0) != 0
 	pump_appkit(mut editor, .key_down)
