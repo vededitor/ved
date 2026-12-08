@@ -12,10 +12,20 @@ struct LineQuery implements Copy {
 
 fn (editor &Editor) line_query(cursor editorapp.Position) ?LineQuery {
 	if offset := gotoline.relative_line_offset_from_text(&editor.prompt_text) {
+		separator := editor.prompt_text.index_u8(gotoline.file_row_column_delimiter)
+		column := if separator >= 0 {
+			column_text := editor.prompt_text[separator + 1..]
+			defer { drop_owned(column_text) }
+			parsed := gotoline.parse_line_column(&column_text) or { return none }
+			if parsed == 0 { return none }
+			parsed
+		} else {
+			u32(1)
+		}
 		target := i64(cursor.row) + 1 + offset
 		last := editor.document().line_count()
 		line := if target < 1 { u32(1) } else if target > i64(last) { u32(last) } else { u32(target) }
-		return LineQuery{ location: editorapp.FileLocation{ line: line }, relative: true }
+		return LineQuery{ location: editorapp.FileLocation{ line: line, column: column }, relative: true }
 	}
 	location := editorapp.parse_line_location(&editor.prompt_text) or { return none }
 	return LineQuery{ location: location }
@@ -87,20 +97,23 @@ fn (mut editor Editor) press_line_prompt(x f64, y f64) ! {
 fn (editor &Editor) line_prompt_help(cursor editorapp.Position, preview ?LinePreview) string {
 	if target := preview {
 		line := target.line.row + 1
-		if target.relative {
-			offset := target.line.row - cursor.row
-			sign := if offset >= 0 { '+' } else { '' }
-			return 'Go to line ${line} (${sign}${offset} from current)'
-		}
 		if target.selects_range {
 			last := target.last_row + 1
 			if line == last { return 'Select line ${line}' }
 			return 'Select lines ${line}–${last}'
 		}
-		if editor.prompt_text.contains(':') {
-			column := editor.document().position(target.offset).column + 1
-			return 'Go to line ${line}, column ${column}'
+		column := if editor.prompt_text.contains(':') {
+			editor.document().position(target.offset).column + 1
+		} else {
+			0
 		}
+		if target.relative {
+			offset := target.line.row - cursor.row
+			sign := if offset >= 0 { '+' } else { '' }
+			if column > 0 { return 'Go to line ${line}, column ${column} (${sign}${offset} from current)' }
+			return 'Go to line ${line} (${sign}${offset} from current)'
+		}
+		if column > 0 { return 'Go to line ${line}, column ${column}' }
 		return 'Go to line ${line}'
 	}
 	if editor.prompt_text.len > 0 {

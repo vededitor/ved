@@ -203,6 +203,11 @@ fn parse_u32(input &string) ?u32 {
 	return u32(value)
 }
 
+pub fn parse_line_column(input &string) ?u32 {
+	column := rust_trim(input)
+	return parse_u32(&column)
+}
+
 pub fn relative_line_from_text(input &string) ?int {
 	offset := relative_line_offset_from_text(input) or { return none }
 	// Preserve the translated modal's 32-bit conversion.
@@ -250,8 +255,7 @@ pub fn line_and_char_from_text(input &string) ?LineAndCharacter {
 	mut column := ?u32(none)
 	if split < input.len {
 		column_text := text[split + 1..]
-		trimmed_column := rust_trim(&column_text)
-		column = parse_u32(&trimmed_column)
+		column = parse_line_column(&column_text)
 	}
 	return LineAndCharacter{ line: row, character: column }
 }

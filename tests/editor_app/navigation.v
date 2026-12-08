@@ -358,6 +358,7 @@ fn check_go_to_line_preview() ! {
 	check_go_to_line_horizontal_preview()!
 	check_go_to_line_range_preview()!
 	check_go_to_line_clamped_preview()!
+	check_go_to_line_relative_columns()!
 	check_go_to_line_wrapped_last_page()!
 }
 
@@ -430,6 +431,31 @@ fn check_go_to_line_clamped_preview() ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 2, column: 3 }
 	println('editor integration: Go to Line shows the clamped destination for absolute addresses')
+}
+
+fn check_go_to_line_relative_columns() ! {
+	text := 'é🙂top\nmiddle\n中🙂last'
+	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(480, 320)!, 480, 320)!
+	assert line_preview_checksum(mut editor, '+2:3', true)! == line_preview_checksum(mut editor, '3:3', true)!
+	assert line_preview_checksum(mut editor, 'f4294967295:4294967295', false)! == line_preview_checksum(mut editor, '+2:7', false)!
+	assert editor.document().cursor == 0
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '+2:3')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 2, column: 2 }
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '-2:2')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 0, column: 1 }
+	for invalid in ['+1:0', '+1:nope', '+1:', 'b1:2:3', '+1:4294967296'] {
+		send(mut editor, `l`, platform.mod_control, '')
+		send(mut editor, 0, 0, invalid)
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.prompt == .go_to_line
+		assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 0, column: 1 }
+		send(mut editor, platform.key_escape, 0, '')
+	}
+	println('editor integration: relative Go to Line previews and accepts Unicode columns and rejects invalid columns')
 }
 
 fn check_go_to_line_wrapped_last_page() ! {
