@@ -1,0 +1,7 @@
+module main
+import predictioncontextcore
+fn main(){
+ snapshot:=predictioncontextcore.Snapshot{text:'a😀b'.to_owned()}
+ assert snapshot.clip_utf16(predictioncontextcore.Point{column:2})==1
+ assert snapshot.text=='a😀b'
+}

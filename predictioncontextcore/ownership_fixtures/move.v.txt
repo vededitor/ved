@@ -1,0 +1,8 @@
+module main
+import predictioncontextcore
+fn take(value predictioncontextcore.Identifier){println(value.name)}
+fn main(){
+ value:=predictioncontextcore.Identifier{name:'foo'.to_owned()}
+ take(value)
+ println(value.name) // expected: use of moved value
+}

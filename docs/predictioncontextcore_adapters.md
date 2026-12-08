@@ -1,0 +1,11 @@
+# Edit prediction context translation
+
+Rank 505 maps all 13 production functions and retains all 14 source comment tokens. Identifier extraction preserves outline-header inclusion, merged line ranges, highlight-capture deduplication, JSX filtering, byte-distance ranks and the closest 32 identifiers. Context refresh retains the 100 ms latest-update debounce and the weak project lifetime.
+
+Typed `Host` imports represent project/buffer snapshots, syntax captures, language-server requests, buffer loading, parsing-idle notification, worktree names, excerpt assembly, native time and telemetry. An imported definition job owns its native future through an Arc lease; dropping the final lease invokes its cancellation/release callback. The module starts all missing definition jobs before awaiting them, so native requests can run concurrently. The scheduler drives `poll_refresh` after timers and pending updates have been drained; an update arriving at the deadline resets the timer before polling, matching the source's biased select.
+
+Snapshot anchor resolution is a typed adapter for the buffer's edit-tracked anchors. Default offset anchors support stable snapshots; a production adapter supplies anchor IDs and current offsets after edits. UTF-16 endpoint clipping, maximum target size, tombi's TOML exclusion, cache keys, per-buffer regrouping, rank/path order, excerpt text caching and hit/miss/latency metrics are translated here. The imported excerpt assembler owns only the separate sibling module's range-merging policy.
+
+Completed native definitions carry completion timestamps so parallel request latency remains independent of the order in which completion values are consumed. Failures are converted into empty cached definitions as in the source. Resource-owning refresh and fetch bodies use ordinary functions to preserve deterministic scope cleanup with the current upstream compiler.
+
+Focused behavior groups cover identifier/outline handling, JSX and UTF-16 boundaries, debounce and cache statistics, TOML type-definition suppression, expired project handles and definition clipping. The receipt includes normal and sanitizer runs, an imported positive control and ownership rejection.

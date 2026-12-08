@@ -1,0 +1,190 @@
+{
+  "module": "predictioncontextcore",
+  "rank": 505,
+  "source_path": "crates/edit_prediction_context/src/edit_prediction_context.rs",
+  "source_blob": "5a0572cea6a1fddef4a15cc34ea48a159947422c",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      723
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl RelatedExcerptStore",
+      "source_line": 101,
+      "file": "predictioncontextcore/store.v",
+      "symbols": [
+        "new_store"
+      ]
+    },
+    {
+      "rust": "set_identifier_line_count",
+      "rust_owner": "impl RelatedExcerptStore",
+      "source_line": 137,
+      "file": "predictioncontextcore/store.v",
+      "symbols": [
+        "RelatedExcerptStore.set_identifier_line_count"
+      ]
+    },
+    {
+      "rust": "refresh",
+      "rust_owner": "impl RelatedExcerptStore",
+      "source_line": 141,
+      "file": "predictioncontextcore/store.v",
+      "symbols": [
+        "RelatedExcerptStore.refresh"
+      ]
+    },
+    {
+      "rust": "related_files",
+      "rust_owner": "impl RelatedExcerptStore",
+      "source_line": 145,
+      "file": "predictioncontextcore/store.v",
+      "symbols": [
+        "RelatedExcerptStore.related_files"
+      ]
+    },
+    {
+      "rust": "related_files_with_buffers",
+      "rust_owner": "impl RelatedExcerptStore",
+      "source_line": 152,
+      "file": "predictioncontextcore/store.v",
+      "symbols": [
+        "RelatedExcerptStore.related_files_with_buffers"
+      ]
+    },
+    {
+      "rust": "fetch_excerpts",
+      "rust_owner": "impl RelatedExcerptStore",
+      "source_line": 161,
+      "file": "predictioncontextcore/store.v",
+      "symbols": [
+        "RelatedExcerptStore.fetch_excerpts"
+      ]
+    },
+    {
+      "rust": "rebuild_related_files",
+      "rust_owner": "free",
+      "source_line": 385,
+      "file": "predictioncontextcore/store.v",
+      "symbols": [
+        "rebuild_related_files"
+      ]
+    },
+    {
+      "rust": "related_file",
+      "rust_owner": "impl RelatedBuffer",
+      "source_line": 505,
+      "file": "predictioncontextcore/store.v",
+      "symbols": [
+        "RelatedBuffer.related_file"
+      ]
+    },
+    {
+      "rust": "fill_cache",
+      "rust_owner": "impl RelatedBuffer",
+      "source_line": 524,
+      "file": "predictioncontextcore/store.v",
+      "symbols": [
+        "RelatedBuffer.fill_cache"
+      ]
+    },
+    {
+      "rust": "process_definition",
+      "rust_owner": "free",
+      "source_line": 552,
+      "file": "predictioncontextcore/store.v",
+      "symbols": [
+        "process_definition"
+      ]
+    },
+    {
+      "rust": "identifiers_for_position",
+      "rust_owner": "free",
+      "source_line": 586,
+      "file": "predictioncontextcore/identifiers.v",
+      "symbols": [
+        "identifiers_for_position"
+      ]
+    },
+    {
+      "rust": "is_tsx_tag",
+      "rust_owner": "free",
+      "source_line": 669,
+      "file": "predictioncontextcore/identifiers.v",
+      "symbols": [
+        "is_tsx_tag"
+      ]
+    },
+    {
+      "rust": "is_tombi_lsp_in_toml",
+      "rust_owner": "free",
+      "source_line": 705,
+      "file": "predictioncontextcore/identifiers.v",
+      "symbols": [
+        "is_tombi_lsp_in_toml"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 218,
+      "text": "// Compute byte distance from cursor to each identifier, then sort by"
+    },
+    {
+      "source_line": 219,
+      "text": "// distance so we can assign ordinal ranks. Identifiers at the same"
+    },
+    {
+      "source_line": 220,
+      "text": "// distance share the same rank."
+    },
+    {
+      "source_line": 236,
+      "text": "// Only the closest `MAX_CONTEXT_IDENTIFIER_COUNT` identifiers are"
+    },
+    {
+      "source_line": 237,
+      "text": "// used below, so select that prefix instead of fully sorting."
+    },
+    {
+      "source_line": 273,
+      "text": "// tombi LSP for toml will open a scratch buffer with the JSON schema of"
+    },
+    {
+      "source_line": 274,
+      "text": "// the toml file when a goto type definition is requested"
+    },
+    {
+      "source_line": 571,
+      "text": "// If the target range is large, it likely means we requested the definition of an entire module."
+    },
+    {
+      "source_line": 572,
+      "text": "// For individual definitions, the target range should be small as it only covers the symbol."
+    },
+    {
+      "source_line": 586,
+      "text": "/// Gets all of the identifiers that are present in the given line, and its containing"
+    },
+    {
+      "source_line": 587,
+      "text": "/// outline items."
+    },
+    {
+      "source_line": 596,
+      "text": "// Search for identifiers on lines adjacent to the cursor."
+    },
+    {
+      "source_line": 602,
+      "text": "// Search for identifiers mentioned in headers/signatures of containing outline items."
+    },
+    {
+      "source_line": 695,
+      "text": "// do fetch `<Component />`, model probably understands `<div>`, but needs info for user defined components"
+    }
+  ]
+}

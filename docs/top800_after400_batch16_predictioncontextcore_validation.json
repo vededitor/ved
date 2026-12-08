@@ -1,0 +1,130 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 62aae15",
+    "launcher_version": "V 0.5.3 62aae15",
+    "revision": "62aae152803a97022b02aac7528ad01ff333ccbe",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "62aae15",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365",
+    "ownership_executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch16.py": "85fd6069fcc32ae28a23857824af7a5b1a602ca613d3d4bcc1f17589d9e6a976",
+    "scripts/audit_top800_after400_batch16.py": "c8dec8db9c8206d66c6ce53d92107d152707c540d80150dc9d793208480865ef",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/predictioncontextcore_translation.json": "072bb53824fe9d26f8c9cf954a4383acdeddd3329f361f9e97204875d3798f2a"
+  },
+  "source_audit": {
+    "rank": 505,
+    "module": "predictioncontextcore",
+    "source_path": "crates/edit_prediction_context/src/edit_prediction_context.rs",
+    "source_blob": "5a0572cea6a1fddef4a15cc34ea48a159947422c",
+    "production_functions": 13,
+    "production_comment_tokens": 14,
+    "passed": true
+  },
+  "module": {
+    "rank": 505,
+    "module": "predictioncontextcore",
+    "source_path": "crates/edit_prediction_context/src/edit_prediction_context.rs",
+    "source_blob": "5a0572cea6a1fddef4a15cc34ea48a159947422c",
+    "production_functions": 13,
+    "production_comment_tokens": 14,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "predictioncontextcore/behavior_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "predictioncontextcore/ownership_fixtures/move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch16/predictioncontextcore/predictioncontextcore_move.v:7:10: error: use of moved value: `value.name`; move occurs because `value.name` has type `string`, which does not implement `Copy`; value moved into function `take`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "predictioncontextcore/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 4
+  },
+  "fingerprints": {
+    "predictioncontextcore/behavior_test.v": "8bcaaedc7d8d989fdf95c788c1d1b427b66aa1589f2e2d163c1b525023fa645e",
+    "predictioncontextcore/fixture.h": "6a3a7197f3343878e7c10aa5cc91e5f182e987686b73685bb52f9ca7e209c52a",
+    "predictioncontextcore/identifiers.v": "11eeab7be46bec0b05a30f07a94f59807c4aef46cdb468b49493ce7112ba9dd8",
+    "predictioncontextcore/ownership_fixtures/move.v.txt": "2217ffac0a07972a2bfc202e4cd91683b351d8af25700612a95548707afc2fe3",
+    "predictioncontextcore/ownership_fixtures/positive.v.txt": "19a1e1b0670375af691286aa3b635b947c43e1a23398a0c43ba17f1c6954bb3d",
+    "predictioncontextcore/source_comments.v": "571bf173cf5c91872cfa578e432cf80e8c3f7589f4528764ce0516a7d8c90a66",
+    "predictioncontextcore/store.v": "064eea552491007b05816a9e64fbf9d4c14bee45ca64761744413c2bccb90949",
+    "predictioncontextcore/types.v": "549a99298e536596642890f239c27fbfbba89787235fa92a0fa937761a07efc5"
+  }
+}
