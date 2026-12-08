@@ -1,0 +1,8 @@
+module main
+import wasmhostv060
+fn main(){
+ value:=wasmhostv060.LaunchRequest{program:'app'.to_owned()}
+ converted:=wasmhostv060.launch_request_to_latest(value)
+ println(converted.program)
+ println(value.program) // expected: use of moved value
+}

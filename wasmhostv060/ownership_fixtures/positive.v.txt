@@ -1,0 +1,11 @@
+module main
+import wasmhostv060
+fn main(){
+ value:=wasmhostv060.TcpArguments{host:0x7f000001,port:44}
+ mapped:=wasmhostv060.tcp_arguments_to_latest(value)
+ assert mapped.host.ipv4[0]==127
+ owner:=wasmhostv060.LaunchRequest{program:'app'.to_owned()}
+ duplicate:=owner.clone()
+ converted:=wasmhostv060.launch_request_to_latest(duplicate)
+ assert owner.program==converted.program
+}

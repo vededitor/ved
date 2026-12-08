@@ -1,0 +1,128 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 62aae15",
+    "launcher_version": "V 0.5.3 62aae15",
+    "revision": "62aae152803a97022b02aac7528ad01ff333ccbe",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "62aae15",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365",
+    "ownership_executable_sha256": "df8875a252b241c70b0effe1c9763aeeffa87c5f11786488e68ccf5a47ec0365"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch16.py": "85fd6069fcc32ae28a23857824af7a5b1a602ca613d3d4bcc1f17589d9e6a976",
+    "scripts/audit_top800_after400_batch16.py": "c8dec8db9c8206d66c6ce53d92107d152707c540d80150dc9d793208480865ef",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/wasmhostv060_translation.json": "0b90d779ab6cba1329379186598cb12cb004e3e80f6792827dcd82bbf9f83cbd"
+  },
+  "source_audit": {
+    "rank": 536,
+    "module": "wasmhostv060",
+    "source_path": "crates/extension_host/src/wasm_host/wit/since_v0_6_0.rs",
+    "source_blob": "f8c991a4a7718039b87bbb36e32017c63e527304",
+    "production_functions": 62,
+    "production_comment_tokens": 3,
+    "passed": true
+  },
+  "module": {
+    "rank": 536,
+    "module": "wasmhostv060",
+    "source_path": "crates/extension_host/src/wasm_host/wit/since_v0_6_0.rs",
+    "source_blob": "f8c991a4a7718039b87bbb36e32017c63e527304",
+    "production_functions": 62,
+    "production_comment_tokens": 3,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "wasmhostv060/behavior_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "wasmhostv060/ownership_fixtures/move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch16/wasmhostv060/wasmhostv060_move.v:7:10: error: use of moved value: `value.program`; move occurs because `value.program` has type `string`, which does not implement `Copy`; value moved into function `wasmhostv060.launch_request_to_latest`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "wasmhostv060/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 4
+  },
+  "fingerprints": {
+    "wasmhostv060/behavior_test.v": "05bdf1a50ef5950efb6ffe2c66067cf584ddb579c23576f1b17083f5fd13f837",
+    "wasmhostv060/conversions.v": "bca1b1c7530d73a3e4571a2634454c4402a028f08762be3e35b17f6f2a82ce7a",
+    "wasmhostv060/host.v": "70a5057e0c2a9d29909faead967ade0136fb2152e300f146e384c21fe5b0a604",
+    "wasmhostv060/ownership_fixtures/move.v.txt": "215f854adc5016a615d8edeaafbc20e9bd349ca88bd56cd2463d99790d1090d8",
+    "wasmhostv060/ownership_fixtures/positive.v.txt": "ceffccc5de973feb1b3827ba51f3cf8f0fb14c5fdcf7184f2788f9db4b91bd2e",
+    "wasmhostv060/types.v": "822a00e90b9ab0264e3f183f52cadfe4038f8461bad2f928be031eca6a4c5b05"
+  }
+}
