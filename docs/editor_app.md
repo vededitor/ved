@@ -744,6 +744,8 @@ to create the missing parent folders along with the file. In the macOS name
 field, end the path with `/` to create a folder. New files open in a tab, and
 new folders are selected in the sidebar. Existing files and folders are protected
 from replacement. Creation paths cannot pass through directory symlinks.
+The macOS name field marks invalid and duplicate names as you type and warns
+when a name starts or ends with spaces. The same feedback applies to renaming.
 
 Choose **Rename** from the sidebar menu, press F2 on a selected entry, or run
 **Rename Project Entry** from the Command Palette. On macOS, Return also

@@ -425,7 +425,7 @@ fn (mut editor Editor) draw_tabs() ! {
 		editor.window.pop_clip()!
 		if (dirty || warning) && layout.width > reserved {
 			mark := if dirty && warning { '• !' } else if dirty { '•' } else { '!' }
-			editor.window.draw_ui_text(&mark, x + layout.width - reserved + 5, 9, 14, if warning { editor.theme.disk_warning_color } else { editor.theme.accent })!
+			editor.window.draw_ui_text(&mark, x + layout.width - reserved + 5, 9, 14, if warning { editor.theme.warning_color } else { editor.theme.accent })!
 		}
 		if layout.width > tab_close_width {
 			editor.window.draw_ui_text(&close_mark, x + layout.width - 20, 9, 14, editor.theme.muted)!

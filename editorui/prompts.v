@@ -9,6 +9,7 @@ import os
 
 fn (mut editor Editor) begin_prompt(kind PromptKind, text string) {
 	editor.cancel_paste()
+	editor.clear_project_name_feedback()
 	editor.prompt = kind
 	editor.prompt_text = text
 	editor.prompt_cursor = editor.prompt_text.len
@@ -65,6 +66,7 @@ fn (mut editor Editor) cancel_prompt() {
 }
 
 fn (mut editor Editor) dismiss_prompt() {
+	editor.clear_project_name_feedback()
 	if editor.prompt == .command_palette { editor.commands = FuzzyPicker{} }
 	if editor.is_tab_picker() { editor.tab_picker = FuzzyPicker{} }
 	if editor.prompt == .bookmark_picker { editor.bookmark_picker = BookmarkPicker{} }
@@ -135,7 +137,7 @@ fn (mut editor Editor) prompt_insert(text string) {
 	// Paths and search fields are single-line. Clipboard contents are not
 	// silently changed into a different path or a multiline query.
 	if text.contains('\n') || text.contains('\r') || text.contains('\x00') {
-		editor.report('This field accepts one line of text.')
+		editor.report_project_name_error('This field accepts one line of text.')
 		return
 	}
 	start := if editor.prompt_selection_end > 0 { 0 } else { editor.prompt_cursor }
@@ -155,9 +157,7 @@ fn (mut editor Editor) prompt_text_changed() {
 		.file_symbol_picker { editor.reset_file_symbol_matches() }
 		.file_picker { editor.reset_file_matches() }
 		.project_search { editor.reset_project_search() }
-		.new_project_file, .new_project_folder {
-			if editor.project.creation_parent != none { editor.status = '' }
-		}
+		.new_project_file, .new_project_folder, .rename_project_entry { editor.update_project_name_feedback() }
 		else {}
 	}
 }
@@ -373,13 +373,17 @@ fn (mut editor Editor) submit_prompt(all bool) {
 	}
 	active := editor.active_tab
 	text := editor.prompt_text.clone()
+	if editor.is_inline_project_name() && project_name_spacing(&text) == .error {
+		editor.report_project_name_error('Enter a file or folder name.')
+		return
+	}
 	match editor.prompt {
 		.new_project_file, .new_project_folder {
 			editor.create_project_entry(&text)
 			return
 		}
 		.rename_project_entry, .move_project_entry {
-			editor.move_project_entry(&text, editor.prompt == .move_project_entry) or { editor.report(err.msg()) }
+			editor.move_project_entry(&text, editor.prompt == .move_project_entry) or { editor.report_project_name_error(err.msg()) }
 			return
 		}
 		.open {

@@ -40,6 +40,12 @@ fn (editor &Editor) project_edit_bounds(row ProjectRow, y f64) editorplatform.Re
 fn (mut editor Editor) draw_project_edit_field(row ProjectRow, y f64) ! {
 	bounds := editor.project_edit_bounds(row, y)
 	editor.window.fill_rect(bounds, editor.theme.background)!
+	if editor.project_name_feedback != .none {
+		color := editor.project_name_feedback_color()
+		editor.window.fill_rect(editorplatform.Rect{ x: bounds.x, y: bounds.y, width: bounds.width, height: 1 }, color)!
+		editor.window.fill_rect(editorplatform.Rect{ x: bounds.x, y: bounds.y + bounds.height - 1,
+			width: bounds.width, height: 1 }, color)!
+	}
 	empty := ''
 	editor.draw_prompt_input(bounds, project_label_size, &empty)!
 }

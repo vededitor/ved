@@ -10,6 +10,7 @@ $if linux || macos {
 
 	fn C.openat(dirfd int, path &char, flags int, mode u32) int
 	fn C.mkdirat(dirfd int, path &char, mode u32) int
+	fn C.fstatat(dirfd int, path &char, metadata &C.stat, flags int) int
 }
 
 pub struct ProjectEntryTarget implements Owned {
@@ -71,6 +72,23 @@ $if linux || macos {
 			parent = FileDescriptor{ fd: child_fd }
 		}
 		return parent
+	}
+}
+
+// A read-only probe for inline feedback. Creation still claims the final
+// name exclusively, since the filesystem can change as the user types.
+pub fn (target &ProjectEntryTarget) exists() bool {
+	$if linux || macos {
+		if target.parts.len == 0 { return false }
+		root := target.open_project_root() or { return false }
+		defer { drop_owned(root) }
+		parent := target.open_parent(&root, false) or { return false }
+		defer { drop_owned(parent) }
+		name := &target.parts[target.parts.len - 1]
+		mut metadata := C.stat{}
+		return C.fstatat(parent.fd, &char(name.str), &metadata, C.AT_SYMLINK_NOFOLLOW) == 0
+	} $else {
+		return false
 	}
 }
 

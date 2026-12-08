@@ -1051,6 +1051,7 @@ fn check_project_creation(root &string) ! {
 	send(mut editor, enter, 0, '')
 	send(mut editor, `a`, platform.mod_control, '')
 	send(mut editor, 0, 0, '../escaped.txt')
+	$if macos { assert editor.status.contains('project-relative path') }
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .new_project_file && editor.status.contains('project-relative path')
 	assert !os.exists(os.join_path(*root, 'escaped.txt'))
@@ -1077,6 +1078,24 @@ fn check_project_creation(root &string) ! {
 	guide := os.join_path(nested, 'docs', '資料', 'guide.md')
 	assert editor.prompt == .none && os.exists(guide)
 	assert editor.document().path == os.real_path(guide) && editor.document().text() == ''
+	$if macos {
+		reveal_active_project_file(mut editor)
+		send(mut editor, `n`, platform.mod_super, '')
+		send(mut editor, 0, 0, 'guide.md')
+		assert editor.status.contains('already exists')
+		editor.frame()!
+		send(mut editor, `a`, platform.mod_super, '')
+		send(mut editor, 0, 0, '\u3000 ')
+		assert editor.status.contains('Enter a file or folder name')
+		send(mut editor, enter, 0, '')
+		assert editor.prompt == .new_project_file && !os.exists(os.join_path(os.dir(guide), '\u3000 '))
+		send(mut editor, `a`, platform.mod_super, '')
+		send(mut editor, 0, 0, '\u3000spaced.md ')
+		assert editor.status.contains('leading or trailing spaces')
+		editor.frame()!
+		send(mut editor, enter, 0, '')
+		assert editor.document().path == os.real_path(os.join_path(os.dir(guide), '\u3000spaced.md '))
+	}
 	println('editor integration: project creation, missing folders, selected folder defaults, save, and cancel passed')
 }
 
@@ -1106,6 +1125,7 @@ fn check_project_rename(root &string) ! {
 	assert editor.prompt == .rename_project_entry
 	editor.frame()!
 	send(mut editor, 0, 0, 'taken')
+	$if macos { assert editor.status.contains('already exists') }
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .rename_project_entry && editor.status.contains('Cannot rename')
 	send(mut editor, platform.key_escape, 0, '')

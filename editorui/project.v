@@ -483,6 +483,7 @@ fn (mut editor Editor) select_project_child() {
 }
 
 fn (mut editor Editor) draw_project() ! {
+	editor.project_name_feedback_bounds = none
 	width := editor.project_width()
 	if width <= 0 { return }
 	left := editor.project_left()
@@ -519,11 +520,15 @@ fn (mut editor Editor) draw_project() ! {
 	visible := imin(editor.project.rows.len - editor.project.scroll + creation_count, editor.project_rows())
 	active_guide := $if macos { editor.active_project_guide() } $else { -1 }
 	hovered_guide := if hover := editor.project.hover { hover.guide } else { -1 }
+	mut editing_row := ?int(none)
 	for slot in 0 .. visible {
 		y := tab_bar_height + slot * project_row_height
 		if slot == creation_slot {
 			editor.window.fill_rect(editorplatform.Rect{ x: rows_left, y: y, width: width - 1, height: project_row_height }, editor.theme.selection)!
-			if parent := editor.project.creation_parent { editor.draw_project_creation(parent, y)! }
+			if parent := editor.project.creation_parent {
+				editor.draw_project_creation(parent, y)!
+				editing_row = y
+			}
 			continue
 		}
 		row_slot := if creation_slot >= 0 && slot > creation_slot { slot - 1 } else { slot }
@@ -562,6 +567,7 @@ fn (mut editor Editor) draw_project() ! {
 		}
 		if selected && !hit.sticky && editor.is_inline_project_rename() {
 			editor.draw_project_edit_field(row, y)!
+			editing_row = y
 		} else {
 			editor.draw_project_label(row, y, editor.project_label_color(&entry.path, open))!
 		}
@@ -569,6 +575,9 @@ fn (mut editor Editor) draw_project() ! {
 	if sticky.count > 0 {
 		y := tab_bar_height + sticky.count * project_row_height
 		editor.window.fill_rect(editorplatform.Rect{ x: rows_left, y: y, width: width - 1, height: 2 }, rgba(0x00000019))!
+	}
+	if y := editing_row {
+		if editor.project_name_feedback != .none { editor.draw_project_name_feedback(y)! }
 	}
 	editor.window.pop_clip()!
 	editor.draw_scrollbar(editor.project_horizontal_scrollbar(limit), .project_horizontal)!

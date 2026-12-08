@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module editorui
 
+import editorapp
+
 fn (editor &Editor) project_creation_parent(use_selection bool) int {
 	index := editor.project.selected
 	if !use_selection || !editor.project.focused || index >= editor.project.tree.entries.len { return -1 }
@@ -93,8 +95,7 @@ fn (editor &Editor) project_creation_targets_folder(text &string) bool {
 	return editor.prompt == .new_project_folder || (editor.project.creation_parent != none && text.ends_with('/'))
 }
 
-fn (mut editor Editor) create_project_entry(text &string) {
-	folder := editor.project_creation_targets_folder(text)
+fn (editor &Editor) project_creation_target(text &string) !editorapp.ProjectEntryTarget {
 	relative := if parent := editor.project.creation_parent {
 		end := if text.ends_with('/') { text.len - 1 } else { text.len }
 		editor.project_creation_prefix(parent) + (*text)[..end]
@@ -102,17 +103,22 @@ fn (mut editor Editor) create_project_entry(text &string) {
 		text.clone()
 	}
 	defer { drop_owned(relative) }
-	target := editor.project.tree.entry_target(&relative) or {
-		editor.report(err.msg())
+	return editor.project.tree.entry_target(&relative)
+}
+
+fn (mut editor Editor) create_project_entry(text &string) {
+	folder := editor.project_creation_targets_folder(text)
+	target := editor.project_creation_target(text) or {
+		editor.report_project_name_error(err.msg())
 		return
 	}
 	defer { drop_owned(target) }
 	if _ := editor.tab_for_path(&target.path) {
-		editor.report('A tab already uses this path.')
+		editor.report_project_name_error('A tab already uses this path.')
 		return
 	}
 	target.create(folder) or {
-		editor.report(err.msg())
+		editor.report_project_name_error(err.msg())
 		return
 	}
 	editor.dismiss_prompt()

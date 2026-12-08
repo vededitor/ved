@@ -142,8 +142,7 @@ pub fn (mut editor Editor) frame() ! {
 	editor.draw_status_bar(cursor)!
 	if editor.prompt == .go_to_line {
 		editor.draw_line_prompt(cursor, preview, preview_caret)!
-	} else if editor.prompt != .none && !editor.native_file_confirmation && !editor.is_inline_project_rename()
-		&& editor.project.creation_parent == none {
+	} else if editor.prompt != .none && !editor.native_file_confirmation && !editor.is_inline_project_name() {
 		editor.draw_prompt()!
 	}
 	editor.draw_project_tooltip()!

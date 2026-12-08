@@ -79,6 +79,7 @@ fn test_create_project_entries_with_missing_parents_and_exclusive_targets() {
 	}
 	for name in ['linked/children/file', 'dangling/children/file', 'src/blocked/children/file'] {
 		target := tree.entry_target(&name) or { panic(err) }
+		assert !target.exists()
 		mut rejected := false
 		target.create(false) or { rejected = true }
 		assert rejected
@@ -86,6 +87,9 @@ fn test_create_project_entries_with_missing_parents_and_exclusive_targets() {
 	assert !os.exists(os.join_path(outside, 'children'))
 	assert !os.exists(os.join_path(outside, 'missing'))
 	assert os.read_file(blocked) or { panic(err) } == 'existing file'
+	dangling := 'dangling'
+	link := tree.entry_target(&dangling) or { panic(err) }
+	assert link.exists()
 
 	new_folder := 'src/new/children'
 	folder := tree.entry_target(&new_folder) or { panic(err) }
@@ -95,7 +99,9 @@ fn test_create_project_entries_with_missing_parents_and_exclusive_targets() {
 	assert tree.entries[row].name == 'children' && tree.entries[row].folder
 	new_file := 'src/new/資料/é new.txt'
 	file := tree.entry_target(&new_file) or { panic(err) }
+	assert !file.exists()
 	file.create(false) or { panic(err) }
+	assert file.exists()
 	assert os.read_file(file.path) or { panic(err) } == ''
 	os.write_file(file.path, 'keep me') or { panic(err) }
 	mut rejected := false

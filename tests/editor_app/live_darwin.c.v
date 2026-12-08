@@ -330,6 +330,17 @@ fn check_live_compact_project(directory &string) ! {
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .none && editor.document().path == os.real_path(created)
 	assert os.is_dir(os.join_path(tools, 'fixtures', 'unit', 'examples', '資料'))
+	reveal_active_project_file(mut editor)
+	assert C.zp_test_post_key(c'n', 45, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .new_project_file
+	send(mut editor, 0, 0, 'created.txt')
+	assert editor.status.contains('already exists')
+	editor.frame()!
+	assert C.zp_test_post_key(c'\x1b', 53, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none && editor.status.len == 0
+	assert editor.document().path == os.real_path(created) && os.read_file(created)! == ''
 	println('editor integration: AppKit creates nested files and folders in the inline name field')
 	println('editor integration: AppKit clicks open compact rows, collapse guides, and target individual folders')
 }

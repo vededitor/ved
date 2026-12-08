@@ -25,7 +25,7 @@ fn (mut editor Editor) draw_status_bar(cursor editorapp.Position) ! {
 	}
 	document := &editor.tabs[editor.active_tab].document
 	disk_status := document.disk_status()
-	status := if editor.status.len > 0 {
+	status := if editor.status.len > 0 && editor.project_name_feedback_bounds == none {
 		editor.status.clone()
 	} else if disk_status != .current {
 		disk_status_message(disk_status)

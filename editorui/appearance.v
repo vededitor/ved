@@ -29,7 +29,8 @@ struct EditorTheme implements Copy {
 	text_selection     editorplatform.Color = editorplatform.Color{ r: 0.19, g: 0.34, b: 0.53 }
 	matched            editorplatform.Color = editorplatform.Color{ r: 0.36, g: 0.29, b: 0.12 }
 	bracket_highlight  editorplatform.Color = editorplatform.Color{ r: 0.23, g: 0.39, b: 0.44 }
-	disk_warning_color editorplatform.Color = editorplatform.Color{ r: 0.93, g: 0.68, b: 0.35 }
+	warning_color      editorplatform.Color = editorplatform.Color{ r: 0.93, g: 0.68, b: 0.35 }
+	error_color        editorplatform.Color = editorplatform.Color{ r: 0.82, g: 0.45, b: 0.47 }
 	line_number        editorplatform.Color = editorplatform.Color{ r: 0.53, g: 0.59, b: 0.68 }
 	active_line_number editorplatform.Color = editorplatform.Color{ r: 0.53, g: 0.59, b: 0.68 }
 	active_line        editorplatform.Color = editorplatform.Color{ a: 0 }
@@ -77,7 +78,8 @@ fn macos_editor_theme(dark bool) EditorTheme {
 			text_selection: rgba(0x74ade83d)
 			matched: rgba(0x74ade866)
 			bracket_highlight: rgba(0x74ade81a)
-			disk_warning_color: rgba(0xdec184ff)
+			warning_color: rgba(0xdec184ff)
+			error_color: rgba(0xd07277ff)
 			line_number: rgba(0x4e5a5fff)
 			active_line_number: rgba(0xd0d4daff)
 			active_line: rgba(0x2f343ebf)
@@ -113,7 +115,8 @@ fn macos_editor_theme(dark bool) EditorTheme {
 		text_selection: rgba(0x5c78e23d)
 		matched: rgba(0x5c79e266)
 		bracket_highlight: rgba(0x5c78e225)
-		disk_warning_color: rgba(0xa48819ff)
+		warning_color: rgba(0xa48819ff)
+		error_color: rgba(0xd36151ff)
 		line_number: rgba(0xb4b4bbff)
 		active_line_number: rgba(0x44454bff)
 		active_line: rgba(0xebebecbf)

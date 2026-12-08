@@ -119,6 +119,8 @@ mut:
 	prompt_text       string
 	prompt_cursor     int
 	prompt_selection_end int
+	project_name_feedback ProjectNameFeedback
+	project_name_feedback_bounds ?editorplatform.Rect
 	line_prompt_frame ?editorplatform.Rect
 	native_file_confirmation bool
 	pending_save_path string
@@ -339,6 +341,9 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			editor.cancel_paste()
 			if event.button == 1 { editor.mouse_selection = MouseSelection{} }
 			secondary := is_secondary_click(event)
+			if bounds := editor.project_name_feedback_bounds {
+				if event.button == 1 && !secondary && contains_point(bounds, event.x, event.y) { return }
+			}
 			if parent := editor.project.creation_parent {
 				if event.button == 1 && !secondary {
 					if editor.press_project_creation(parent, event.x, event.y)! { return }
