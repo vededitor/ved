@@ -7,6 +7,19 @@ cd "$(dirname "$0")/.."
 v_dir="$PWD/build/toolchain/v"
 v_repository=https://github.com/vlang/v.git
 mkdir -p build/toolchain build/tmp
+lock_dir="$PWD/build/toolchain/update-v.lock"
+wait_started=$SECONDS
+until mkdir "$lock_dir" 2>/dev/null; do
+    if (( SECONDS - wait_started >= 900 )); then
+        printf 'Timed out acquiring the V toolchain lock at %s\n' "$lock_dir" >&2
+        exit 1
+    fi
+    sleep 1
+done
+trap 'rmdir "$lock_dir"' EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 if [[ ! -d "$TMPDIR" || ! -w "$TMPDIR" || ! -x "$TMPDIR" ]]; then
     export TMPDIR="$PWD/build/tmp"
@@ -27,9 +40,21 @@ else
     git clone --depth 1 "$v_repository" "$v_dir"
 fi
 
-# Build the production compiler with its ownership checker included. The
-# upstream two-stage bootstrap skips a redundant optimized self-build.
-# Pin the output path so an inherited VEXE cannot redirect the managed build.
-make -C "$v_dir" -j2 BOOTSTRAP_STAGES=2 VEXE=./v VFLAGS='-prod -d ownership -prealloc -parallel-cc'
-printf 'V source revision: %s\n' "$(git -C "$v_dir" rev-parse HEAD)"
+revision="$(git -C "$v_dir" rev-parse HEAD)"
+build_flags='-prod -d ownership -prealloc -parallel-cc'
+receipt="$v_dir/.git/zed-production-build"
+build_identity() {
+    printf '%s\n' "$revision" "$build_flags"
+    git -C "$v_dir" hash-object -- v
+}
+
+if [[ "${1:-}" == --reuse && -x "$v_dir/v" && -r "$receipt" ]] &&
+    [[ "$(cat "$receipt")" == "$(build_identity)" ]]; then
+    printf 'Reusing the production V compiler for %s\n' "$revision"
+else
+    # The upstream two-stage bootstrap skips a redundant optimized self-build.
+    make -C "$v_dir" -j2 BOOTSTRAP_STAGES=2 VEXE=./v VFLAGS="$build_flags"
+    build_identity > "$receipt"
+fi
+printf 'V source revision: %s\n' "$revision"
 "$v_dir/v" -version

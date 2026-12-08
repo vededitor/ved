@@ -9,8 +9,10 @@ make native-demo
 timeout 60s ./build/zed_acp_thread
 ```
 
-The build uses `v` on `PATH` or the compiler selected by `V_COMPILER`. Use the
-latest unmodified upstream V built with `-prod -d ownership`.
+The build prefers `v` on `PATH` and refreshes the managed upstream compiler if
+V is missing or its standard library lacks `unicode`. Set `V_COMPILER` to
+select a specific installation. Use the latest unmodified upstream V built
+with `-prod -d ownership`.
 
 ```sh
 make native-demo CC=tcc

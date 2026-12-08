@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-V_COMPILER="${V_COMPILER:-v}"
+V_COMPILER="$(bash scripts/select_v.sh)"
 "$V_COMPILER" -version
 
 repo_root="$(pwd -P)"

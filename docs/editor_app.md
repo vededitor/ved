@@ -23,10 +23,11 @@ without file arguments starts with an untitled tab.
 On Debian or Ubuntu, runtime packages include `libx11-6`, `libcairo2`,
 `libpango-1.0-0`, `libpangocairo-1.0-0`, and `fonts-dejavu-core`.
 
-`make` and `scripts/build_editor.sh` use `v` on `PATH` or the compiler selected
-by `V_COMPILER`. Update an installed compiler with `v up` and
-`v -prod -d ownership self` before building. To select the managed compiler
-after refreshing it with `scripts/update_v.sh`, use its absolute path:
+`make` and `scripts/build_editor.sh` prefer `v` on `PATH`. If V is missing or
+its standard library lacks `unicode`, the build refreshes the managed upstream
+compiler under `build/toolchain/v`. Update an installed compiler with `v up`
+and `v -prod -d ownership self` before building. Set `V_COMPILER` to select a
+specific installation:
 
 ```sh
 make V_COMPILER="$PWD/build/toolchain/v/v"

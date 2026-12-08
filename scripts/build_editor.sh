@@ -6,7 +6,7 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 if [[ ! -d "$TMPDIR" || ! -w "$TMPDIR" || ! -x "$TMPDIR" ]]; then
     export TMPDIR="$PWD/build/tmp"
 fi
-V_COMPILER="${V_COMPILER:-v}"
+V_COMPILER="$(bash scripts/select_v.sh)"
 "$V_COMPILER" -version
 v_flags=(-ownership -enable-globals -nocache -no-parallel)
 if [[ -n "${CC:-}" ]]; then

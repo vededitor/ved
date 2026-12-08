@@ -9,7 +9,6 @@ itself to be built with `-prod`. Include `-d ownership` when rebuilding V so it
 can run the project's ownership checker.
 
 ```sh
-v up && v -prod -d ownership self
 make
 ./build/zed-editor .
 ```
@@ -30,8 +29,11 @@ Run `make native-demo` to build the root module's console demonstration at
 `build/zed_acp_thread`. The staged build requires the `timeout` command.
 [Staged native build guide](docs/native_demo_build.md)
 
-Both builds use `v` on `PATH` by default and enable ownership checking. Set
-`V_COMPILER` to select another up-to-date upstream installation. Use
+Both builds prefer `v` on `PATH` and enable ownership checking. If that V is
+missing or lacks the upstream `unicode` module, the build refreshes unmodified
+upstream V under `build/toolchain/v`. Set `V_COMPILER` to select a specific
+installation. To refresh an installed upstream V, run
+`v up && v -prod -d ownership self`. Use
 `make CC=tcc` for the desktop editor or `make native-demo CC=tcc` for the
 console demo. On macOS the TinyCC desktop build uses Clang for the AppKit
 bridge and places `libzed-appkit.dylib` next to `zed-editor`.
@@ -1945,9 +1947,10 @@ the checkout under ignored build output. Pass `-ownership` to enable ownership
 checking when compiling the project.
 
 For an installed compiler, run `v up` and `v -prod -d ownership self` before
-building or testing. `make` uses that installation from `PATH` or an explicit
-`V_COMPILER`. The legacy `scripts/build.sh` refreshes the managed compiler when
-`V_COMPILER` is unset.
+building or testing. `make` prefers that installation from `PATH` and falls
+back to the managed compiler if it cannot find the upstream `unicode` module.
+An explicit `V_COMPILER` selects one installation. The legacy `scripts/build.sh`
+refreshes the managed compiler when `V_COMPILER` is unset.
 
 [Latest V CI](.github/workflows/latest-v.yml) checks the combined application,
 all nine modules migrated to current lifetimes and their native regressions, and public ownership boundaries
