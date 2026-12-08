@@ -1,0 +1,8 @@
+module main
+import editorsettingscontent
+fn consume(value editorsettingscontent.EditorSettingsContent) string { return value.to_json() }
+fn main() {
+	value := editorsettingscontent.EditorSettingsContent{}
+	_ = consume(value)
+	_ = value.to_json() // expected: use of moved value
+}

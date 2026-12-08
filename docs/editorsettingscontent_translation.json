@@ -1,0 +1,1843 @@
+{
+  "module": "editorsettingscontent",
+  "rank": 418,
+  "source_path": "crates/settings_content/src/editor.rs",
+  "source_blob": "b3822991ede0396af5401da50f31c34db2922e8c",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      1235
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "enabled",
+      "rust_owner": "impl RelativeLineNumbers",
+      "source_line": 355,
+      "file": "editorsettingscontent/behavior.v",
+      "symbols": [
+        "RelativeLineNumbers.is_enabled"
+      ]
+    },
+    {
+      "rust": "wrapped",
+      "rust_owner": "impl RelativeLineNumbers",
+      "source_line": 361,
+      "file": "editorsettingscontent/behavior.v",
+      "symbols": [
+        "RelativeLineNumbers.is_wrapped"
+      ]
+    },
+    {
+      "rust": "enabled",
+      "rust_owner": "impl CodeLens",
+      "source_line": 586,
+      "file": "editorsettingscontent/behavior.v",
+      "symbols": [
+        "CodeLens.enabled"
+      ]
+    },
+    {
+      "rust": "inline",
+      "rust_owner": "impl CodeLens",
+      "source_line": 590,
+      "file": "editorsettingscontent/behavior.v",
+      "symbols": [
+        "CodeLens.inline"
+      ]
+    },
+    {
+      "rust": "show_in_menu",
+      "rust_owner": "impl CodeLens",
+      "source_line": 594,
+      "file": "editorsettingscontent/behavior.v",
+      "symbols": [
+        "CodeLens.show_in_menu"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl Display for MinimumContrast",
+      "source_line": 1131,
+      "file": "editorsettingscontent/behavior.v",
+      "symbols": [
+        "MinimumContrast.str"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<f32> for MinimumContrast",
+      "source_line": 1137,
+      "file": "editorsettingscontent/behavior.v",
+      "symbols": [
+        "minimum_contrast"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl Display for InactiveOpacity",
+      "source_line": 1164,
+      "file": "editorsettingscontent/behavior.v",
+      "symbols": [
+        "InactiveOpacity.str"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<f32> for InactiveOpacity",
+      "source_line": 1170,
+      "file": "editorsettingscontent/behavior.v",
+      "symbols": [
+        "inactive_opacity"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl Display for CenteredPaddingSettings",
+      "source_line": 1203,
+      "file": "editorsettingscontent/behavior.v",
+      "symbols": [
+        "CenteredPaddingSettings.str"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<f32> for CenteredPaddingSettings",
+      "source_line": 1209,
+      "file": "editorsettingscontent/behavior.v",
+      "symbols": [
+        "centered_padding_settings"
+      ]
+    },
+    {
+      "rust": "default",
+      "rust_owner": "impl Default for CenteredPaddingSettings",
+      "source_line": 1215,
+      "file": "editorsettingscontent/behavior.v",
+      "symbols": [
+        "default_centered_padding_settings"
+      ]
+    },
+    {
+      "rust": "schema_name",
+      "rust_owner": "impl schemars::JsonSchema for CenteredPaddingSettings",
+      "source_line": 1221,
+      "file": "editorsettingscontent/behavior.v",
+      "symbols": [
+        "centered_padding_schema_name"
+      ]
+    },
+    {
+      "rust": "json_schema",
+      "rust_owner": "impl schemars::JsonSchema for CenteredPaddingSettings",
+      "source_line": 1225,
+      "file": "editorsettingscontent/behavior.v",
+      "symbols": [
+        "centered_padding_json_schema"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 16,
+      "text": "/// Whether the cursor blinks in the editor."
+    },
+    {
+      "source_line": 17,
+      "text": "///"
+    },
+    {
+      "source_line": 18,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 20,
+      "text": "/// Cursor shape for the default editor."
+    },
+    {
+      "source_line": 21,
+      "text": "/// Can be \"bar\", \"block\", \"underline\", or \"hollow\"."
+    },
+    {
+      "source_line": 22,
+      "text": "///"
+    },
+    {
+      "source_line": 23,
+      "text": "/// Default: bar"
+    },
+    {
+      "source_line": 25,
+      "text": "/// Cursor movement animation settings."
+    },
+    {
+      "source_line": 27,
+      "text": "/// Determines how snippets are sorted relative to other completion items."
+    },
+    {
+      "source_line": 28,
+      "text": "///"
+    },
+    {
+      "source_line": 29,
+      "text": "/// Default: inline"
+    },
+    {
+      "source_line": 31,
+      "text": "/// How to highlight the current line in the editor."
+    },
+    {
+      "source_line": 32,
+      "text": "///"
+    },
+    {
+      "source_line": 33,
+      "text": "/// Default: all"
+    },
+    {
+      "source_line": 35,
+      "text": "/// Whether to highlight all occurrences of the selected text in an editor."
+    },
+    {
+      "source_line": 36,
+      "text": "///"
+    },
+    {
+      "source_line": 37,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 39,
+      "text": "/// Whether the text selection should have rounded corners."
+    },
+    {
+      "source_line": 40,
+      "text": "///"
+    },
+    {
+      "source_line": 41,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 43,
+      "text": "/// The debounce delay before querying highlights from the language"
+    },
+    {
+      "source_line": 44,
+      "text": "/// server based on the current cursor location."
+    },
+    {
+      "source_line": 45,
+      "text": "///"
+    },
+    {
+      "source_line": 46,
+      "text": "/// Default: 75"
+    },
+    {
+      "source_line": 48,
+      "text": "/// Whether to show the informational hover box when moving the mouse"
+    },
+    {
+      "source_line": 49,
+      "text": "/// over symbols in the editor."
+    },
+    {
+      "source_line": 50,
+      "text": "///"
+    },
+    {
+      "source_line": 51,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 53,
+      "text": "/// Time to wait in milliseconds before showing the informational hover box."
+    },
+    {
+      "source_line": 54,
+      "text": "/// This delay also applies to auto signature help when `auto_signature_help` is enabled."
+    },
+    {
+      "source_line": 55,
+      "text": "///"
+    },
+    {
+      "source_line": 56,
+      "text": "/// Default: 300"
+    },
+    {
+      "source_line": 58,
+      "text": "/// Whether the hover popover sticks when the mouse moves toward it,"
+    },
+    {
+      "source_line": 59,
+      "text": "/// allowing interaction with its contents before it disappears."
+    },
+    {
+      "source_line": 60,
+      "text": "///"
+    },
+    {
+      "source_line": 61,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 63,
+      "text": "/// Time to wait in milliseconds before hiding the hover popover"
+    },
+    {
+      "source_line": 64,
+      "text": "/// after the mouse moves away from the hover target."
+    },
+    {
+      "source_line": 65,
+      "text": "/// Only applies when `hover_popover_sticky` is enabled."
+    },
+    {
+      "source_line": 66,
+      "text": "///"
+    },
+    {
+      "source_line": 67,
+      "text": "/// Default: 300"
+    },
+    {
+      "source_line": 69,
+      "text": "/// Toolbar related settings"
+    },
+    {
+      "source_line": 71,
+      "text": "/// Scrollbar related settings"
+    },
+    {
+      "source_line": 73,
+      "text": "/// Minimap related settings"
+    },
+    {
+      "source_line": 75,
+      "text": "/// Gutter related settings"
+    },
+    {
+      "source_line": 77,
+      "text": "/// Whether the editor will scroll beyond the last line."
+    },
+    {
+      "source_line": 78,
+      "text": "///"
+    },
+    {
+      "source_line": 79,
+      "text": "/// Default: one_page"
+    },
+    {
+      "source_line": 81,
+      "text": "/// The number of lines to keep above/below the cursor when auto-scrolling."
+    },
+    {
+      "source_line": 82,
+      "text": "///"
+    },
+    {
+      "source_line": 83,
+      "text": "/// Default: 3."
+    },
+    {
+      "source_line": 86,
+      "text": "/// Whether to scroll when clicking near the edge of the visible text area."
+    },
+    {
+      "source_line": 87,
+      "text": "///"
+    },
+    {
+      "source_line": 88,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 90,
+      "text": "/// The number of characters to keep on either side when scrolling with the mouse."
+    },
+    {
+      "source_line": 91,
+      "text": "///"
+    },
+    {
+      "source_line": 92,
+      "text": "/// Default: 5."
+    },
+    {
+      "source_line": 95,
+      "text": "/// Scroll sensitivity multiplier. This multiplier is applied"
+    },
+    {
+      "source_line": 96,
+      "text": "/// to both the horizontal and vertical delta values while scrolling."
+    },
+    {
+      "source_line": 97,
+      "text": "///"
+    },
+    {
+      "source_line": 98,
+      "text": "/// Default: 1.0"
+    },
+    {
+      "source_line": 101,
+      "text": "/// Whether to zoom the editor font size with the mouse wheel"
+    },
+    {
+      "source_line": 102,
+      "text": "/// while holding the primary modifier key (Cmd on macOS, Ctrl on other platforms)."
+    },
+    {
+      "source_line": 103,
+      "text": "///"
+    },
+    {
+      "source_line": 104,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 106,
+      "text": "/// Scroll sensitivity multiplier for fast scrolling. This multiplier is applied"
+    },
+    {
+      "source_line": 107,
+      "text": "/// to both the horizontal and vertical delta values while scrolling. Fast scrolling"
+    },
+    {
+      "source_line": 108,
+      "text": "/// happens when a user holds the alt or option key while scrolling."
+    },
+    {
+      "source_line": 109,
+      "text": "///"
+    },
+    {
+      "source_line": 110,
+      "text": "/// Default: 4.0"
+    },
+    {
+      "source_line": 113,
+      "text": "/// Settings for sticking scopes to the top of the editor."
+    },
+    {
+      "source_line": 114,
+      "text": "///"
+    },
+    {
+      "source_line": 115,
+      "text": "/// Default: sticky scroll is disabled"
+    },
+    {
+      "source_line": 117,
+      "text": "/// Whether the line numbers on editors gutter are relative or not."
+    },
+    {
+      "source_line": 118,
+      "text": "/// When \"enabled\" shows relative number of buffer lines, when \"wrapped\" shows"
+    },
+    {
+      "source_line": 119,
+      "text": "/// relative number of display lines."
+    },
+    {
+      "source_line": 120,
+      "text": "///"
+    },
+    {
+      "source_line": 121,
+      "text": "/// Default: \"disabled\""
+    },
+    {
+      "source_line": 123,
+      "text": "/// When to populate a new search's query based on the text under the cursor."
+    },
+    {
+      "source_line": 124,
+      "text": "///"
+    },
+    {
+      "source_line": 125,
+      "text": "/// Default: always"
+    },
+    {
+      "source_line": 128,
+      "text": "/// Determines the modifier to be used to add multiple cursors with the mouse. The open hover link mouse gestures will adapt such that it do not conflict with the multicursor modifier."
+    },
+    {
+      "source_line": 129,
+      "text": "///"
+    },
+    {
+      "source_line": 130,
+      "text": "/// Default: alt"
+    },
+    {
+      "source_line": 132,
+      "text": "/// Hide the values of variables in `private` files, as defined by the"
+    },
+    {
+      "source_line": 133,
+      "text": "/// private_files setting. This only changes the visual representation,"
+    },
+    {
+      "source_line": 134,
+      "text": "/// the values are still present in the file and can be selected / copied / pasted"
+    },
+    {
+      "source_line": 135,
+      "text": "///"
+    },
+    {
+      "source_line": 136,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 139,
+      "text": "/// How many lines to expand the multibuffer excerpts by default"
+    },
+    {
+      "source_line": 140,
+      "text": "///"
+    },
+    {
+      "source_line": 141,
+      "text": "/// Default: 5"
+    },
+    {
+      "source_line": 144,
+      "text": "/// How many lines of context to provide in multibuffer excerpts by default"
+    },
+    {
+      "source_line": 145,
+      "text": "///"
+    },
+    {
+      "source_line": 146,
+      "text": "/// Default: 2"
+    },
+    {
+      "source_line": 149,
+      "text": "/// Whether to enable middle-click paste on Linux"
+    },
+    {
+      "source_line": 150,
+      "text": "///"
+    },
+    {
+      "source_line": 151,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 154,
+      "text": "/// What to do when multibuffer is double clicked in some of its excerpts"
+    },
+    {
+      "source_line": 155,
+      "text": "/// (parts of singleton buffers)."
+    },
+    {
+      "source_line": 156,
+      "text": "///"
+    },
+    {
+      "source_line": 157,
+      "text": "/// Default: select"
+    },
+    {
+      "source_line": 159,
+      "text": "/// Whether the editor search results will loop"
+    },
+    {
+      "source_line": 160,
+      "text": "///"
+    },
+    {
+      "source_line": 161,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 164,
+      "text": "/// Defaults to use when opening a new buffer and project search items."
+    },
+    {
+      "source_line": 165,
+      "text": "///"
+    },
+    {
+      "source_line": 166,
+      "text": "/// Default: nothing is enabled"
+    },
+    {
+      "source_line": 169,
+      "text": "/// Whether to automatically show a signature help pop-up or not."
+    },
+    {
+      "source_line": 170,
+      "text": "///"
+    },
+    {
+      "source_line": 171,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 174,
+      "text": "/// Whether to automatically detect the language of an untitled buffer from its contents."
+    },
+    {
+      "source_line": 175,
+      "text": "/// Languages explicitly selected from the language selector are not changed."
+    },
+    {
+      "source_line": 176,
+      "text": "///"
+    },
+    {
+      "source_line": 177,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 180,
+      "text": "/// Whether to show the signature help pop-up after completions or bracket pairs inserted."
+    },
+    {
+      "source_line": 181,
+      "text": "///"
+    },
+    {
+      "source_line": 182,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 184,
+      "text": "/// The minimum APCA perceptual contrast to maintain when"
+    },
+    {
+      "source_line": 185,
+      "text": "/// rendering text over highlight backgrounds in the editor."
+    },
+    {
+      "source_line": 186,
+      "text": "///"
+    },
+    {
+      "source_line": 187,
+      "text": "/// Values range from 0 to 106. Set to 0 to disable adjustments."
+    },
+    {
+      "source_line": 188,
+      "text": "/// Default: 45"
+    },
+    {
+      "source_line": 192,
+      "text": "/// Whether to follow-up empty go to definition responses from the language server or not."
+    },
+    {
+      "source_line": 193,
+      "text": "/// `FindAllReferences` allows to look up references of the same symbol instead."
+    },
+    {
+      "source_line": 194,
+      "text": "/// `None` disables the fallback."
+    },
+    {
+      "source_line": 195,
+      "text": "///"
+    },
+    {
+      "source_line": 196,
+      "text": "/// Default: FindAllReferences"
+    },
+    {
+      "source_line": 199,
+      "text": "/// Where to show LSP results that can contain multiple locations"
+    },
+    {
+      "source_line": 200,
+      "text": "/// (Go to Definition, Go to Implementation, Find All References). A single"
+    },
+    {
+      "source_line": 201,
+      "text": "/// result always opens directly. Individual actions can override this with"
+    },
+    {
+      "source_line": 202,
+      "text": "/// their `open_results_in` argument."
+    },
+    {
+      "source_line": 203,
+      "text": "///"
+    },
+    {
+      "source_line": 204,
+      "text": "/// Default: multi_buffer"
+    },
+    {
+      "source_line": 207,
+      "text": "/// How to scroll the target into view when navigating to a definition or reference"
+    },
+    {
+      "source_line": 208,
+      "text": "/// (e.g. Go to Definition, Go to Type Definition, Find All References)."
+    },
+    {
+      "source_line": 209,
+      "text": "///"
+    },
+    {
+      "source_line": 210,
+      "text": "/// Default: center"
+    },
+    {
+      "source_line": 213,
+      "text": "/// Jupyter REPL settings."
+    },
+    {
+      "source_line": 216,
+      "text": "/// Which level to use to filter out diagnostics displayed in the editor."
+    },
+    {
+      "source_line": 217,
+      "text": "///"
+    },
+    {
+      "source_line": 218,
+      "text": "/// Affects the editor rendering only, and does not interrupt"
+    },
+    {
+      "source_line": 219,
+      "text": "/// the functionality of diagnostics fetching and project diagnostics editor."
+    },
+    {
+      "source_line": 220,
+      "text": "/// Which files containing diagnostic errors/warnings to mark in the tabs."
+    },
+    {
+      "source_line": 221,
+      "text": "/// Diagnostics are only shown when file icons are also active."
+    },
+    {
+      "source_line": 222,
+      "text": "///"
+    },
+    {
+      "source_line": 223,
+      "text": "/// Shows all diagnostics if not specified."
+    },
+    {
+      "source_line": 224,
+      "text": "///"
+    },
+    {
+      "source_line": 225,
+      "text": "/// Default: all"
+    },
+    {
+      "source_line": 228,
+      "text": "/// Whether to show code action button at start of buffer line."
+    },
+    {
+      "source_line": 229,
+      "text": "///"
+    },
+    {
+      "source_line": 230,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 233,
+      "text": "/// Drag and drop related settings"
+    },
+    {
+      "source_line": 236,
+      "text": "/// Whether and how to display code lenses from language servers."
+    },
+    {
+      "source_line": 237,
+      "text": "///"
+    },
+    {
+      "source_line": 238,
+      "text": "/// Default: \"off\""
+    },
+    {
+      "source_line": 241,
+      "text": "/// How to render LSP `textDocument/documentColor` colors in the editor."
+    },
+    {
+      "source_line": 242,
+      "text": "///"
+    },
+    {
+      "source_line": 243,
+      "text": "/// Default: [`DocumentColorsRenderMode::Inlay`]"
+    },
+    {
+      "source_line": 245,
+      "text": "/// Whether to query and display LSP `textDocument/documentLink` links in the editor."
+    },
+    {
+      "source_line": 246,
+      "text": "///"
+    },
+    {
+      "source_line": 247,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 249,
+      "text": "/// When to show the scrollbar in the completion menu."
+    },
+    {
+      "source_line": 250,
+      "text": "/// This setting can take four values:"
+    },
+    {
+      "source_line": 251,
+      "text": "///"
+    },
+    {
+      "source_line": 252,
+      "text": "/// 1. Show the scrollbar if there's important information or"
+    },
+    {
+      "source_line": 253,
+      "text": "///    follow the system's configured behavior"
+    },
+    {
+      "source_line": 254,
+      "text": "///   \"auto\""
+    },
+    {
+      "source_line": 255,
+      "text": "/// 2. Match the system's configured behavior:"
+    },
+    {
+      "source_line": 256,
+      "text": "///    \"system\""
+    },
+    {
+      "source_line": 257,
+      "text": "/// 3. Always show the scrollbar:"
+    },
+    {
+      "source_line": 258,
+      "text": "///    \"always\""
+    },
+    {
+      "source_line": 259,
+      "text": "/// 4. Never show the scrollbar:"
+    },
+    {
+      "source_line": 260,
+      "text": "///    \"never\" (default)"
+    },
+    {
+      "source_line": 263,
+      "text": "/// Whether to align detail text in code completions context menus left or right."
+    },
+    {
+      "source_line": 264,
+      "text": "///"
+    },
+    {
+      "source_line": 265,
+      "text": "/// Default: left"
+    },
+    {
+      "source_line": 268,
+      "text": "/// How to display the LSP item kind (function, method, variable, etc.)"
+    },
+    {
+      "source_line": 269,
+      "text": "/// of each entry in the completions menu."
+    },
+    {
+      "source_line": 270,
+      "text": "///"
+    },
+    {
+      "source_line": 271,
+      "text": "/// - \"off\": do not display item kinds (default)."
+    },
+    {
+      "source_line": 272,
+      "text": "/// - \"symbol\": display a single-letter badge, colorized based on the"
+    },
+    {
+      "source_line": 273,
+      "text": "///   active syntax theme."
+    },
+    {
+      "source_line": 274,
+      "text": "///"
+    },
+    {
+      "source_line": 275,
+      "text": "/// Default: off"
+    },
+    {
+      "source_line": 278,
+      "text": "/// How to display diffs in the editor."
+    },
+    {
+      "source_line": 279,
+      "text": "///"
+    },
+    {
+      "source_line": 280,
+      "text": "/// Default: split"
+    },
+    {
+      "source_line": 283,
+      "text": "/// The minimum width (in em-widths) at which the split diff view is used."
+    },
+    {
+      "source_line": 284,
+      "text": "/// When the editor is narrower than this, the diff view automatically"
+    },
+    {
+      "source_line": 285,
+      "text": "/// switches to unified mode and switches back when the editor is wide"
+    },
+    {
+      "source_line": 286,
+      "text": "/// enough. Set to 0 to disable automatic switching."
+    },
+    {
+      "source_line": 287,
+      "text": "///"
+    },
+    {
+      "source_line": 288,
+      "text": "/// Default: 100"
+    },
+    {
+      "source_line": 372,
+      "text": "/// Whether cursor movement animation is enabled."
+    },
+    {
+      "source_line": 373,
+      "text": "///"
+    },
+    {
+      "source_line": 374,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 378,
+      "text": "// Toolbar related settings"
+    },
+    {
+      "source_line": 382,
+      "text": "/// Whether to display breadcrumbs in the editor toolbar."
+    },
+    {
+      "source_line": 383,
+      "text": "///"
+    },
+    {
+      "source_line": 384,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 386,
+      "text": "/// Whether to display quick action buttons in the editor toolbar."
+    },
+    {
+      "source_line": 387,
+      "text": "///"
+    },
+    {
+      "source_line": 388,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 390,
+      "text": "/// Whether to show the selections menu in the editor toolbar."
+    },
+    {
+      "source_line": 391,
+      "text": "///"
+    },
+    {
+      "source_line": 392,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 394,
+      "text": "/// Whether to display Agent review buttons in the editor toolbar."
+    },
+    {
+      "source_line": 395,
+      "text": "/// Only applicable while reviewing a file edited by the Agent."
+    },
+    {
+      "source_line": 396,
+      "text": "///"
+    },
+    {
+      "source_line": 397,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 399,
+      "text": "/// Whether to display code action buttons in the editor toolbar."
+    },
+    {
+      "source_line": 400,
+      "text": "///"
+    },
+    {
+      "source_line": 401,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 405,
+      "text": "/// Scrollbar related settings"
+    },
+    {
+      "source_line": 409,
+      "text": "/// When to show the scrollbar in the editor."
+    },
+    {
+      "source_line": 410,
+      "text": "///"
+    },
+    {
+      "source_line": 411,
+      "text": "/// Default: auto"
+    },
+    {
+      "source_line": 413,
+      "text": "/// Whether to show git diff indicators in the scrollbar."
+    },
+    {
+      "source_line": 414,
+      "text": "///"
+    },
+    {
+      "source_line": 415,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 417,
+      "text": "/// Whether to show buffer search result indicators in the scrollbar."
+    },
+    {
+      "source_line": 418,
+      "text": "///"
+    },
+    {
+      "source_line": 419,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 421,
+      "text": "/// Whether to show selected text occurrences in the scrollbar."
+    },
+    {
+      "source_line": 422,
+      "text": "///"
+    },
+    {
+      "source_line": 423,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 425,
+      "text": "/// Whether to show selected symbol occurrences in the scrollbar."
+    },
+    {
+      "source_line": 426,
+      "text": "///"
+    },
+    {
+      "source_line": 427,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 429,
+      "text": "/// Which diagnostic indicators to show in the scrollbar:"
+    },
+    {
+      "source_line": 430,
+      "text": "///"
+    },
+    {
+      "source_line": 431,
+      "text": "/// Default: all"
+    },
+    {
+      "source_line": 433,
+      "text": "/// Whether to show cursor positions in the scrollbar."
+    },
+    {
+      "source_line": 434,
+      "text": "///"
+    },
+    {
+      "source_line": 435,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 437,
+      "text": "/// Forcefully enable or disable the scrollbar for each axis"
+    },
+    {
+      "source_line": 441,
+      "text": "/// Sticky scroll related settings"
+    },
+    {
+      "source_line": 445,
+      "text": "/// Whether sticky scroll is enabled."
+    },
+    {
+      "source_line": 446,
+      "text": "///"
+    },
+    {
+      "source_line": 447,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 451,
+      "text": "/// Minimap related settings"
+    },
+    {
+      "source_line": 455,
+      "text": "/// When to show the minimap in the editor."
+    },
+    {
+      "source_line": 456,
+      "text": "///"
+    },
+    {
+      "source_line": 457,
+      "text": "/// Default: never"
+    },
+    {
+      "source_line": 460,
+      "text": "/// Where to show the minimap in the editor."
+    },
+    {
+      "source_line": 461,
+      "text": "///"
+    },
+    {
+      "source_line": 462,
+      "text": "/// Default: [`DisplayIn::ActiveEditor`]"
+    },
+    {
+      "source_line": 465,
+      "text": "/// When to show the minimap thumb."
+    },
+    {
+      "source_line": 466,
+      "text": "///"
+    },
+    {
+      "source_line": 467,
+      "text": "/// Default: always"
+    },
+    {
+      "source_line": 470,
+      "text": "/// Defines the border style for the minimap's scrollbar thumb."
+    },
+    {
+      "source_line": 471,
+      "text": "///"
+    },
+    {
+      "source_line": 472,
+      "text": "/// Default: left_open"
+    },
+    {
+      "source_line": 475,
+      "text": "/// How to highlight the current line in the minimap."
+    },
+    {
+      "source_line": 476,
+      "text": "///"
+    },
+    {
+      "source_line": 477,
+      "text": "/// Default: inherits editor line highlights setting"
+    },
+    {
+      "source_line": 480,
+      "text": "/// Maximum number of columns to display in the minimap."
+    },
+    {
+      "source_line": 481,
+      "text": "///"
+    },
+    {
+      "source_line": 482,
+      "text": "/// Default: 80"
+    },
+    {
+      "source_line": 486,
+      "text": "/// Forcefully enable or disable the scrollbar for each axis"
+    },
+    {
+      "source_line": 490,
+      "text": "/// When false, forcefully disables the horizontal scrollbar. Otherwise, obey other settings."
+    },
+    {
+      "source_line": 491,
+      "text": "///"
+    },
+    {
+      "source_line": 492,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 495,
+      "text": "/// When false, forcefully disables the vertical scrollbar. Otherwise, obey other settings."
+    },
+    {
+      "source_line": 496,
+      "text": "///"
+    },
+    {
+      "source_line": 497,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 501,
+      "text": "/// Controls the width of the git diff hunk indicators in the gutter."
+    },
+    {
+      "source_line": 517,
+      "text": "/// Width scales automatically with the buffer font size."
+    },
+    {
+      "source_line": 520,
+      "text": "/// A fixed pixel width for the git diff indicators."
+    },
+    {
+      "source_line": 524,
+      "text": "/// Gutter related settings"
+    },
+    {
+      "source_line": 528,
+      "text": "/// Whether to show line numbers in the gutter."
+    },
+    {
+      "source_line": 529,
+      "text": "///"
+    },
+    {
+      "source_line": 530,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 532,
+      "text": "/// Minimum number of characters to reserve space for in the gutter."
+    },
+    {
+      "source_line": 533,
+      "text": "///"
+    },
+    {
+      "source_line": 534,
+      "text": "/// Default: 4"
+    },
+    {
+      "source_line": 536,
+      "text": "/// Whether to show runnable buttons in the gutter."
+    },
+    {
+      "source_line": 537,
+      "text": "///"
+    },
+    {
+      "source_line": 538,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 540,
+      "text": "/// Whether to show breakpoints in the gutter."
+    },
+    {
+      "source_line": 541,
+      "text": "///"
+    },
+    {
+      "source_line": 542,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 544,
+      "text": "/// Whether to show bookmarks in the gutter."
+    },
+    {
+      "source_line": 545,
+      "text": "///"
+    },
+    {
+      "source_line": 546,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 548,
+      "text": "/// Whether to show fold buttons in the gutter."
+    },
+    {
+      "source_line": 549,
+      "text": "///"
+    },
+    {
+      "source_line": 550,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 552,
+      "text": "/// The width of the git diff hunk indicators in the gutter."
+    },
+    {
+      "source_line": 553,
+      "text": "/// Use \"default\" to scale with the buffer font size, or {\"custom\": <pixels>} for a fixed width."
+    },
+    {
+      "source_line": 554,
+      "text": "///"
+    },
+    {
+      "source_line": 555,
+      "text": "/// Default: \"default\""
+    },
+    {
+      "source_line": 559,
+      "text": "/// Whether to display code lenses from language servers above code elements."
+    },
+    {
+      "source_line": 576,
+      "text": "/// Do not query and display code lenses."
+    },
+    {
+      "source_line": 579,
+      "text": "/// Display code lenses from language servers above code elements."
+    },
+    {
+      "source_line": 581,
+      "text": "/// Display code lenses in the code action menu."
+    },
+    {
+      "source_line": 599,
+      "text": "/// How to render LSP `textDocument/documentColor` colors in the editor."
+    },
+    {
+      "source_line": 616,
+      "text": "/// Do not query and render document colors."
+    },
+    {
+      "source_line": 618,
+      "text": "/// Render document colors as inlay hints near the color text."
+    },
+    {
+      "source_line": 621,
+      "text": "/// Draw a border around the color text."
+    },
+    {
+      "source_line": 623,
+      "text": "/// Draw a background behind the color text."
+    },
+    {
+      "source_line": 642,
+      "text": "// Don't highlight the current line."
+    },
+    {
+      "source_line": 644,
+      "text": "// Highlight the gutter area."
+    },
+    {
+      "source_line": 646,
+      "text": "// Highlight the editor area."
+    },
+    {
+      "source_line": 648,
+      "text": "// Highlight the full line."
+    },
+    {
+      "source_line": 652,
+      "text": "/// When to populate a new search's query based on the text under the cursor."
+    },
+    {
+      "source_line": 668,
+      "text": "/// Always populate the search query with the word under the cursor."
+    },
+    {
+      "source_line": 670,
+      "text": "/// Only populate the search query when there is text selected."
+    },
+    {
+      "source_line": 672,
+      "text": "/// Never populate the search query"
+    },
+    {
+      "source_line": 676,
+      "text": "/// What to do when multibuffer is double clicked in some of its excerpts (parts of singleton buffers)."
+    },
+    {
+      "source_line": 693,
+      "text": "/// Behave as a regular buffer and select the whole word."
+    },
+    {
+      "source_line": 696,
+      "text": "/// Open the excerpt clicked as a new buffer in the new tab, if no `alt` modifier was pressed during double click."
+    },
+    {
+      "source_line": 697,
+      "text": "/// Otherwise, behave as a regular buffer and select the whole word."
+    },
+    {
+      "source_line": 701,
+      "text": "/// When to show the minimap thumb."
+    },
+    {
+      "source_line": 702,
+      "text": "///"
+    },
+    {
+      "source_line": 703,
+      "text": "/// Default: always"
+    },
+    {
+      "source_line": 720,
+      "text": "/// Show the minimap thumb only when the mouse is hovering over the minimap."
+    },
+    {
+      "source_line": 722,
+      "text": "/// Always show the minimap thumb."
+    },
+    {
+      "source_line": 727,
+      "text": "/// Defines the border style for the minimap's scrollbar thumb."
+    },
+    {
+      "source_line": 728,
+      "text": "///"
+    },
+    {
+      "source_line": 729,
+      "text": "/// Default: left_open"
+    },
+    {
+      "source_line": 746,
+      "text": "/// Displays a border on all sides of the thumb."
+    },
+    {
+      "source_line": 748,
+      "text": "/// Displays a border on all sides except the left side of the thumb."
+    },
+    {
+      "source_line": 751,
+      "text": "/// Displays a border on all sides except the right side of the thumb."
+    },
+    {
+      "source_line": 753,
+      "text": "/// Displays a border only on the left side of the thumb."
+    },
+    {
+      "source_line": 755,
+      "text": "/// Displays the thumb without any border."
+    },
+    {
+      "source_line": 759,
+      "text": "/// Which diagnostic indicators to show in the scrollbar."
+    },
+    {
+      "source_line": 760,
+      "text": "///"
+    },
+    {
+      "source_line": 761,
+      "text": "/// Default: all"
+    },
+    {
+      "source_line": 777,
+      "text": "/// Show all diagnostic levels: hint, information, warnings, error."
+    },
+    {
+      "source_line": 779,
+      "text": "/// Show only the following diagnostic levels: information, warning, error."
+    },
+    {
+      "source_line": 781,
+      "text": "/// Show only the following diagnostic levels: warning, error."
+    },
+    {
+      "source_line": 783,
+      "text": "/// Show only the following diagnostic level: error."
+    },
+    {
+      "source_line": 785,
+      "text": "/// Do not show diagnostics."
+    },
+    {
+      "source_line": 789,
+      "text": "/// The key to use for adding multiple cursors"
+    },
+    {
+      "source_line": 790,
+      "text": "///"
+    },
+    {
+      "source_line": 791,
+      "text": "/// Default: alt"
+    },
+    {
+      "source_line": 812,
+      "text": "/// Whether the editor will scroll beyond the last line."
+    },
+    {
+      "source_line": 813,
+      "text": "///"
+    },
+    {
+      "source_line": 814,
+      "text": "/// Default: one_page"
+    },
+    {
+      "source_line": 830,
+      "text": "/// The editor will not scroll beyond the last line."
+    },
+    {
+      "source_line": 833,
+      "text": "/// The editor will scroll beyond the last line by one page."
+    },
+    {
+      "source_line": 836,
+      "text": "/// The editor will scroll beyond the last line by the same number of lines as vertical_scroll_margin."
+    },
+    {
+      "source_line": 840,
+      "text": "/// The shape of a selection cursor."
+    },
+    {
+      "source_line": 857,
+      "text": "/// A vertical bar"
+    },
+    {
+      "source_line": 860,
+      "text": "/// A block that surrounds the following character"
+    },
+    {
+      "source_line": 862,
+      "text": "/// An underline that runs along the following character"
+    },
+    {
+      "source_line": 864,
+      "text": "/// A box drawn around the following character"
+    },
+    {
+      "source_line": 868,
+      "text": "/// What to do when go to definition yields no results."
+    },
+    {
+      "source_line": 885,
+      "text": "/// Disables the fallback."
+    },
+    {
+      "source_line": 887,
+      "text": "/// Looks up references of the same symbol instead."
+    },
+    {
+      "source_line": 892,
+      "text": "/// Where to show LSP results that can contain multiple locations."
+    },
+    {
+      "source_line": 909,
+      "text": "/// Open the results in a multibuffer."
+    },
+    {
+      "source_line": 912,
+      "text": "/// Open the results in a filterable picker."
+    },
+    {
+      "source_line": 916,
+      "text": "/// How to scroll the target into view when navigating to a definition or reference."
+    },
+    {
+      "source_line": 917,
+      "text": "///"
+    },
+    {
+      "source_line": 918,
+      "text": "/// Default: center"
+    },
+    {
+      "source_line": 935,
+      "text": "/// Vertically center the target in the viewport."
+    },
+    {
+      "source_line": 938,
+      "text": "/// Scroll the minimum amount needed to make the target visible."
+    },
+    {
+      "source_line": 940,
+      "text": "/// Scroll so the target appears near the top of the viewport."
+    },
+    {
+      "source_line": 942,
+      "text": "/// Preserve the cursor's vertical position within the viewport, falling"
+    },
+    {
+      "source_line": 943,
+      "text": "/// back to centering when the cursor is offscreen."
+    },
+    {
+      "source_line": 947,
+      "text": "/// Determines how snippets are sorted relative to other completion items."
+    },
+    {
+      "source_line": 948,
+      "text": "///"
+    },
+    {
+      "source_line": 949,
+      "text": "/// Default: inline"
+    },
+    {
+      "source_line": 966,
+      "text": "/// Place snippets at the top of the completion list"
+    },
+    {
+      "source_line": 968,
+      "text": "/// Sort snippets normally using the default comparison logic"
+    },
+    {
+      "source_line": 971,
+      "text": "/// Place snippets at the bottom of the completion list"
+    },
+    {
+      "source_line": 973,
+      "text": "/// Do not show snippets in the completion list"
+    },
+    {
+      "source_line": 977,
+      "text": "/// How to display diffs in the editor."
+    },
+    {
+      "source_line": 978,
+      "text": "///"
+    },
+    {
+      "source_line": 979,
+      "text": "/// Default: unified"
+    },
+    {
+      "source_line": 998,
+      "text": "/// Show diffs in a single unified view."
+    },
+    {
+      "source_line": 1000,
+      "text": "/// Show diffs in a split view."
+    },
+    {
+      "source_line": 1005,
+      "text": "/// Default options for buffer and project search items."
+    },
+    {
+      "source_line": 1009,
+      "text": "/// Whether to show the project search button in the status bar."
+    },
+    {
+      "source_line": 1011,
+      "text": "/// Whether to only match on whole words."
+    },
+    {
+      "source_line": 1013,
+      "text": "/// Whether to match case sensitively."
+    },
+    {
+      "source_line": 1015,
+      "text": "/// Whether to include gitignored files in search results."
+    },
+    {
+      "source_line": 1017,
+      "text": "/// Whether to interpret the search query as a regular expression."
+    },
+    {
+      "source_line": 1019,
+      "text": "/// Whether to center the cursor on each search match when navigating."
+    },
+    {
+      "source_line": 1021,
+      "text": "/// Start searching as you type in project search, without pressing Enter."
+    },
+    {
+      "source_line": 1029,
+      "text": "/// Whether the Jupyter feature is enabled."
+    },
+    {
+      "source_line": 1030,
+      "text": "///"
+    },
+    {
+      "source_line": 1031,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 1034,
+      "text": "/// Default kernels to select for each language."
+    },
+    {
+      "source_line": 1035,
+      "text": "///"
+    },
+    {
+      "source_line": 1036,
+      "text": "/// Default: `{}`"
+    },
+    {
+      "source_line": 1040,
+      "text": "/// Whether to allow drag and drop text selection in buffer."
+    },
+    {
+      "source_line": 1044,
+      "text": "/// When true, enables drag and drop text selection in buffer."
+    },
+    {
+      "source_line": 1045,
+      "text": "///"
+    },
+    {
+      "source_line": 1046,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 1049,
+      "text": "/// The delay in milliseconds that must elapse before drag and drop is allowed. Otherwise, a new text selection is created."
+    },
+    {
+      "source_line": 1050,
+      "text": "///"
+    },
+    {
+      "source_line": 1051,
+      "text": "/// Default: 300"
+    },
+    {
+      "source_line": 1055,
+      "text": "/// When to show the minimap in the editor."
+    },
+    {
+      "source_line": 1056,
+      "text": "///"
+    },
+    {
+      "source_line": 1057,
+      "text": "/// Default: never"
+    },
+    {
+      "source_line": 1074,
+      "text": "/// Follow the visibility of the scrollbar."
+    },
+    {
+      "source_line": 1076,
+      "text": "/// Always show the minimap."
+    },
+    {
+      "source_line": 1078,
+      "text": "/// Never show the minimap."
+    },
+    {
+      "source_line": 1083,
+      "text": "/// Where to show the minimap in the editor."
+    },
+    {
+      "source_line": 1084,
+      "text": "///"
+    },
+    {
+      "source_line": 1085,
+      "text": "/// Default: all_editors"
+    },
+    {
+      "source_line": 1102,
+      "text": "/// Show on all open editors."
+    },
+    {
+      "source_line": 1104,
+      "text": "/// Show the minimap on the active editor only."
+    },
+    {
+      "source_line": 1109,
+      "text": "/// Minimum APCA perceptual contrast for text over highlight backgrounds."
+    },
+    {
+      "source_line": 1110,
+      "text": "///"
+    },
+    {
+      "source_line": 1111,
+      "text": "/// Valid range: 0.0 to 106.0"
+    },
+    {
+      "source_line": 1112,
+      "text": "/// Default: 45.0"
+    },
+    {
+      "source_line": 1142,
+      "text": "/// Opacity of the inactive panes. 0 means transparent, 1 means opaque."
+    },
+    {
+      "source_line": 1143,
+      "text": "///"
+    },
+    {
+      "source_line": 1144,
+      "text": "/// Valid range: 0.0 to 1.0"
+    },
+    {
+      "source_line": 1145,
+      "text": "/// Default: 1.0"
+    },
+    {
+      "source_line": 1175,
+      "text": "/// Centered layout related setting (left/right)."
+    },
+    {
+      "source_line": 1176,
+      "text": "///"
+    },
+    {
+      "source_line": 1177,
+      "text": "/// Valid range: 0.0 to 0.4"
+    },
+    {
+      "source_line": 1178,
+      "text": "/// Default: 2.0"
+    },
+    {
+      "source_line": 1197,
+      "text": "// This is an f64 so serde_json can give a type hint without random numbers in the back"
+    }
+  ],
+  "targets": [
+    {
+      "kind": "declarations",
+      "file": "editorsettingscontent/types.v",
+      "structs": 11,
+      "fields": 95
+    },
+    {
+      "kind": "derive_expansions",
+      "files": [
+        "editorsettingscontent/enum_json.v",
+        "editorsettingscontent/struct_json.v",
+        "editorsettingscontent/merge.v",
+        "editorsettingscontent/schema.v"
+      ]
+    }
+  ],
+  "adapters": "docs/editorsettingscontent_adapters.md",
+  "ownership": "Rust Copy enums/numeric wrappers remain Copy; non-Copy settings structs are Owned and explicitly cloneable; serializers and merges borrow inputs, while returned maps/settings own their storage."
+}

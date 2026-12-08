@@ -1,0 +1,11 @@
+module main
+import editorsettingscontent
+fn consume(value editorsettingscontent.EditorSettingsContent) string { return value.to_json() }
+fn main() {
+	input_text_1 := '{"jupyter":{"kernel_selections":{"Python":"python3"}},"cursor_blink":true}'
+	value := editorsettingscontent.editor_settings_content_from_json(&input_text_1)!
+	copy := value.clone()
+	assert consume(copy).contains('python3')
+	assert value.to_json().contains('python3')
+	assert value.cursor_blink? == true
+}
