@@ -1,0 +1,9 @@
+module main
+import gpuimacros
+fn main() {
+	macros := gpuimacros.new_macros(gpuimacros.Generator{})
+	input := gpuimacros.tokens('owned tokens'.to_owned())
+	output := gpuimacros.derive_action(&macros, input)
+	println(output.text)
+	println(input.text) // expected: use of moved value
+}

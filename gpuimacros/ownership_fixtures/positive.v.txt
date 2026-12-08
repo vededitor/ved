@@ -1,0 +1,12 @@
+module main
+import gpuimacros
+fn main() {
+	first := gpuimacros.new_macros(gpuimacros.Generator{})
+	second := first.clone()
+	drop_owned(first)
+	input := gpuimacros.tokens('owned tokens'.to_owned())
+	copy := input.clone()
+	result := gpuimacros.derive_action(&second, input)
+	assert result.text.contains('compile_error!')
+	assert copy.text == 'owned tokens'
+}

@@ -1,0 +1,130 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 8d066e9",
+    "launcher_version": "V 0.5.3 8d066e9",
+    "revision": "8d066e97cb21fc51677333ad2e032fb7c92d7c1c",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "ownership_entrypoint": "v",
+    "ownership_checker": "built_into_managed_compiler_by_update_v.sh",
+    "embedded_revision": "8d066e9",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "-version and compiled @VCURRENTHASH identity probe",
+    "executable_sha256": "ffa976abf1197f1a1a7718028057a10d12469ff12730b9367741cab179aacf0a",
+    "ownership_executable_sha256": "ffa976abf1197f1a1a7718028057a10d12469ff12730b9367741cab179aacf0a"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "VJOBS": "2",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_after800_batch2.py": "92a43fea2f76ed4e18e8e6bc967b43d95562bb941755dd28e0f370df3c0d548d",
+    "scripts/audit_after800_batch2.py": "a1256e55c1eb98d3c822473eec8823c5b6f9dc4f8b30ff6ceb932fbb1495c709",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/gpuimacros_translation.json": "48d7f5ba674c7c881f65fce73a5872eec9237441063c0b60b4bbe7d440effedb"
+  },
+  "source_audit": {
+    "rank": 827,
+    "module": "gpuimacros",
+    "source_path": "crates/gpui_macros/src/gpui_macros.rs",
+    "source_blob": "501a9911d2a6fcaa874ece8ed26accaa9c636527",
+    "production_functions": 20,
+    "production_comment_tokens": 205,
+    "production_macro_arms": 0,
+    "passed": true
+  },
+  "module": {
+    "rank": 827,
+    "module": "gpuimacros",
+    "source_path": "crates/gpui_macros/src/gpui_macros.rs",
+    "source_blob": "501a9911d2a6fcaa874ece8ed26accaa9c636527",
+    "production_functions": 20,
+    "production_comment_tokens": 205,
+    "production_macro_arms": 0,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "gpuimacros/behavior_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "gpuimacros/ownership_fixtures/borrow_escape.v.txt",
+        "line": 5,
+        "diagnostic": "build/after800_batch2/gpuimacros/gpuimacros_borrow_escape.v:5:9: error: cannot return a reference to local storage `macros`",
+        "passed": true
+      },
+      {
+        "fixture": "gpuimacros/ownership_fixtures/moved_tokens.v.txt",
+        "line": 8,
+        "diagnostic": "build/after800_batch2/gpuimacros/gpuimacros_moved_tokens.v:8:10: error: use of moved value: `input.text`; move occurs because `input.text` has type `string`, which does not implement `Copy`; value moved into function `gpuimacros.derive_action`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "gpuimacros/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "gpuimacros/behavior_test.v": "bbfcd31683a620cad8c6d2416815fe65793f0903886a7e924efd40c12a9c6f3e",
+    "gpuimacros/entrypoints.v": "f1cbc897ec1b32fdb89de116ade9634efa57244916a85c067a4edcc5b5a30935",
+    "gpuimacros/ownership_fixtures/borrow_escape.v.txt": "a1efac272a503f85f845542f4c4a466997a71c96be7ebb4e0146104504c1c366",
+    "gpuimacros/ownership_fixtures/moved_tokens.v.txt": "e4e2c483b584d6f404ef2ebfaa00a4fbc6be81f7a87e9af97f440a95733766da",
+    "gpuimacros/ownership_fixtures/positive.v.txt": "70377ac90793b0255ab80d0a6bfa5d112e13e9369958a7777191171f7aebc4a2",
+    "gpuimacros/source_comments.v": "86d5808f6d4cc31afc7782ad225f2ed0e15f59e6bbd43b8f5098ce561411958e",
+    "gpuimacros/types.v": "8f85bcbbb49611b92feb78a614753ad3fdcb2f4b437f833fdd85e312bf1ae9b7"
+  }
+}

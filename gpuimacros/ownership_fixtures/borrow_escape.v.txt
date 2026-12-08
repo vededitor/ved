@@ -1,0 +1,7 @@
+module main
+import gpuimacros
+fn escape() &gpuimacros.Generator {
+	macros := gpuimacros.new_macros(gpuimacros.Generator{})
+	return macros.borrow() // expected: cannot return a reference to local storage
+}
+fn main() { println(escape().context) }

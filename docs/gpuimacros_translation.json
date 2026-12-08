@@ -1,0 +1,1018 @@
+{
+  "module": "gpuimacros",
+  "rank": 827,
+  "source_path": "crates/gpui_macros/src/gpui_macros.rs",
+  "source_blob": "501a9911d2a6fcaa874ece8ed26accaa9c636527",
+  "production_ranges": [
+    [
+      1,
+      331
+    ]
+  ],
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "functions": [
+    {
+      "rust": "derive_action",
+      "rust_owner": "free",
+      "source_line": 20,
+      "file": "gpuimacros/entrypoints.v",
+      "symbols": [
+        "derive_action"
+      ]
+    },
+    {
+      "rust": "register_action",
+      "rust_owner": "free",
+      "source_line": 28,
+      "file": "gpuimacros/entrypoints.v",
+      "symbols": [
+        "register_action"
+      ]
+    },
+    {
+      "rust": "derive_into_element",
+      "rust_owner": "free",
+      "source_line": 35,
+      "file": "gpuimacros/entrypoints.v",
+      "symbols": [
+        "derive_into_element"
+      ]
+    },
+    {
+      "rust": "derive_render",
+      "rust_owner": "free",
+      "source_line": 41,
+      "file": "gpuimacros/entrypoints.v",
+      "symbols": [
+        "derive_render"
+      ]
+    },
+    {
+      "rust": "derive_app_context",
+      "rust_owner": "free",
+      "source_line": 59,
+      "file": "gpuimacros/entrypoints.v",
+      "symbols": [
+        "derive_app_context"
+      ]
+    },
+    {
+      "rust": "derive_visual_context",
+      "rust_owner": "free",
+      "source_line": 92,
+      "file": "gpuimacros/entrypoints.v",
+      "symbols": [
+        "derive_visual_context"
+      ]
+    },
+    {
+      "rust": "style_helpers",
+      "rust_owner": "free",
+      "source_line": 99,
+      "file": "gpuimacros/entrypoints.v",
+      "symbols": [
+        "style_helpers"
+      ]
+    },
+    {
+      "rust": "visibility_style_methods",
+      "rust_owner": "free",
+      "source_line": 105,
+      "file": "gpuimacros/entrypoints.v",
+      "symbols": [
+        "visibility_style_methods"
+      ]
+    },
+    {
+      "rust": "margin_style_methods",
+      "rust_owner": "free",
+      "source_line": 111,
+      "file": "gpuimacros/entrypoints.v",
+      "symbols": [
+        "margin_style_methods"
+      ]
+    },
+    {
+      "rust": "padding_style_methods",
+      "rust_owner": "free",
+      "source_line": 117,
+      "file": "gpuimacros/entrypoints.v",
+      "symbols": [
+        "padding_style_methods"
+      ]
+    },
+    {
+      "rust": "position_style_methods",
+      "rust_owner": "free",
+      "source_line": 123,
+      "file": "gpuimacros/entrypoints.v",
+      "symbols": [
+        "position_style_methods"
+      ]
+    },
+    {
+      "rust": "overflow_style_methods",
+      "rust_owner": "free",
+      "source_line": 129,
+      "file": "gpuimacros/entrypoints.v",
+      "symbols": [
+        "overflow_style_methods"
+      ]
+    },
+    {
+      "rust": "cursor_style_methods",
+      "rust_owner": "free",
+      "source_line": 135,
+      "file": "gpuimacros/entrypoints.v",
+      "symbols": [
+        "cursor_style_methods"
+      ]
+    },
+    {
+      "rust": "border_style_methods",
+      "rust_owner": "free",
+      "source_line": 141,
+      "file": "gpuimacros/entrypoints.v",
+      "symbols": [
+        "border_style_methods"
+      ]
+    },
+    {
+      "rust": "box_shadow_style_methods",
+      "rust_owner": "free",
+      "source_line": 147,
+      "file": "gpuimacros/entrypoints.v",
+      "symbols": [
+        "box_shadow_style_methods"
+      ]
+    },
+    {
+      "rust": "test",
+      "rust_owner": "free",
+      "source_line": 189,
+      "file": "gpuimacros/entrypoints.v",
+      "symbols": [
+        "test"
+      ]
+    },
+    {
+      "rust": "bench",
+      "rust_owner": "free",
+      "source_line": 222,
+      "file": "gpuimacros/entrypoints.v",
+      "symbols": [
+        "bench"
+      ]
+    },
+    {
+      "rust": "property_test",
+      "rust_owner": "free",
+      "source_line": 295,
+      "file": "gpuimacros/entrypoints.v",
+      "symbols": [
+        "property_test"
+      ]
+    },
+    {
+      "rust": "derive_inspector_reflection",
+      "rust_owner": "free",
+      "source_line": 317,
+      "file": "gpuimacros/entrypoints.v",
+      "symbols": [
+        "derive_inspector_reflection"
+      ]
+    },
+    {
+      "rust": "get_simple_attribute_field",
+      "rust_owner": "free",
+      "source_line": 321,
+      "file": "gpuimacros/types.v",
+      "symbols": [
+        "get_simple_attribute_field"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 18,
+      "text": "/// `Action` derive macro - see the trait documentation for details."
+    },
+    {
+      "source_line": 24,
+      "text": "/// This can be used to register an action with the GPUI runtime when you want to manually implement"
+    },
+    {
+      "source_line": 25,
+      "text": "/// the `Action` trait. Typically you should use the `Action` derive macro or `actions!` macro"
+    },
+    {
+      "source_line": 26,
+      "text": "/// instead."
+    },
+    {
+      "source_line": 32,
+      "text": "/// #[derive(IntoElement)] generates an `IntoElement` impl for any `RenderOnce`"
+    },
+    {
+      "source_line": 33,
+      "text": "/// type, wrapping it in a `ViewElement` so it can be used as a child."
+    },
+    {
+      "source_line": 45,
+      "text": "/// #[derive(AppContext)] is used to create a context out of anything that holds a `&mut App`"
+    },
+    {
+      "source_line": 46,
+      "text": "/// Note that a `#[app]` attribute is required to identify the variable holding the &mut App."
+    },
+    {
+      "source_line": 47,
+      "text": "///"
+    },
+    {
+      "source_line": 48,
+      "text": "/// Failure to add the attribute causes a compile error:"
+    },
+    {
+      "source_line": 49,
+      "text": "///"
+    },
+    {
+      "source_line": 50,
+      "text": "/// ```compile_fail"
+    },
+    {
+      "source_line": 51,
+      "text": "/// # #[macro_use] extern crate gpui_macros;"
+    },
+    {
+      "source_line": 52,
+      "text": "/// # #[macro_use] extern crate gpui;"
+    },
+    {
+      "source_line": 53,
+      "text": "/// #[derive(AppContext)]"
+    },
+    {
+      "source_line": 54,
+      "text": "/// struct MyContext<'a> {"
+    },
+    {
+      "source_line": 55,
+      "text": "///     app: &'a mut gpui::App"
+    },
+    {
+      "source_line": 56,
+      "text": "/// }"
+    },
+    {
+      "source_line": 57,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 63,
+      "text": "/// #[derive(VisualContext)] is used to create a visual context out of anything that holds a `&mut Window` and"
+    },
+    {
+      "source_line": 64,
+      "text": "/// implements `AppContext`"
+    },
+    {
+      "source_line": 65,
+      "text": "/// Note that a `#[app]` and a `#[window]` attribute are required to identify the variables holding the &mut App,"
+    },
+    {
+      "source_line": 66,
+      "text": "/// and &mut Window respectively."
+    },
+    {
+      "source_line": 67,
+      "text": "///"
+    },
+    {
+      "source_line": 68,
+      "text": "/// Failure to add both attributes causes a compile error:"
+    },
+    {
+      "source_line": 69,
+      "text": "///"
+    },
+    {
+      "source_line": 70,
+      "text": "/// ```compile_fail"
+    },
+    {
+      "source_line": 71,
+      "text": "/// # #[macro_use] extern crate gpui_macros;"
+    },
+    {
+      "source_line": 72,
+      "text": "/// # #[macro_use] extern crate gpui;"
+    },
+    {
+      "source_line": 73,
+      "text": "/// #[derive(VisualContext)]"
+    },
+    {
+      "source_line": 74,
+      "text": "/// struct MyContext<'a, 'b> {"
+    },
+    {
+      "source_line": 75,
+      "text": "///     #[app]"
+    },
+    {
+      "source_line": 76,
+      "text": "///     app: &'a mut gpui::App,"
+    },
+    {
+      "source_line": 77,
+      "text": "///     window: &'b mut gpui::Window"
+    },
+    {
+      "source_line": 78,
+      "text": "/// }"
+    },
+    {
+      "source_line": 79,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 80,
+      "text": "///"
+    },
+    {
+      "source_line": 81,
+      "text": "/// ```compile_fail"
+    },
+    {
+      "source_line": 82,
+      "text": "/// # #[macro_use] extern crate gpui_macros;"
+    },
+    {
+      "source_line": 83,
+      "text": "/// # #[macro_use] extern crate gpui;"
+    },
+    {
+      "source_line": 84,
+      "text": "/// #[derive(VisualContext)]"
+    },
+    {
+      "source_line": 85,
+      "text": "/// struct MyContext<'a, 'b> {"
+    },
+    {
+      "source_line": 86,
+      "text": "///     app: &'a mut gpui::App,"
+    },
+    {
+      "source_line": 87,
+      "text": "///     #[window]"
+    },
+    {
+      "source_line": 88,
+      "text": "///     window: &'b mut gpui::Window"
+    },
+    {
+      "source_line": 89,
+      "text": "/// }"
+    },
+    {
+      "source_line": 90,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 96,
+      "text": "/// Used by GPUI to generate the style helpers."
+    },
+    {
+      "source_line": 103,
+      "text": "/// Generates methods for visibility styles."
+    },
+    {
+      "source_line": 109,
+      "text": "/// Generates methods for margin styles."
+    },
+    {
+      "source_line": 115,
+      "text": "/// Generates methods for padding styles."
+    },
+    {
+      "source_line": 121,
+      "text": "/// Generates methods for position styles."
+    },
+    {
+      "source_line": 127,
+      "text": "/// Generates methods for overflow styles."
+    },
+    {
+      "source_line": 133,
+      "text": "/// Generates methods for cursor styles."
+    },
+    {
+      "source_line": 139,
+      "text": "/// Generates methods for border styles."
+    },
+    {
+      "source_line": 145,
+      "text": "/// Generates methods for box shadow styles."
+    },
+    {
+      "source_line": 151,
+      "text": "/// `#[gpui::test]` can be used to annotate test functions that run with GPUI support."
+    },
+    {
+      "source_line": 152,
+      "text": "///"
+    },
+    {
+      "source_line": 153,
+      "text": "/// It supports both synchronous and asynchronous tests, and can provide you with"
+    },
+    {
+      "source_line": 154,
+      "text": "/// as many `TestAppContext` instances as you need."
+    },
+    {
+      "source_line": 155,
+      "text": "/// The output contains a `#[test]` annotation so this can be used with any existing"
+    },
+    {
+      "source_line": 156,
+      "text": "/// test harness (`cargo test` or `cargo-nextest`)."
+    },
+    {
+      "source_line": 157,
+      "text": "///"
+    },
+    {
+      "source_line": 158,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 159,
+      "text": "/// #[gpui::test]"
+    },
+    {
+      "source_line": 160,
+      "text": "/// async fn test_foo(mut cx: &TestAppContext) { }"
+    },
+    {
+      "source_line": 161,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 162,
+      "text": "///"
+    },
+    {
+      "source_line": 163,
+      "text": "/// In addition to passing a TestAppContext, you can also ask for a `StdRnd` instance."
+    },
+    {
+      "source_line": 164,
+      "text": "/// this will be seeded with the `SEED` environment variable and is used internally by"
+    },
+    {
+      "source_line": 165,
+      "text": "/// the ForegroundExecutor and BackgroundExecutor to run tasks deterministically in tests."
+    },
+    {
+      "source_line": 166,
+      "text": "/// Using the same `StdRng` for behavior in your test will allow you to exercise a wide"
+    },
+    {
+      "source_line": 167,
+      "text": "/// variety of scenarios and interleavings just by changing the seed."
+    },
+    {
+      "source_line": 168,
+      "text": "///"
+    },
+    {
+      "source_line": 169,
+      "text": "/// # Arguments"
+    },
+    {
+      "source_line": 170,
+      "text": "///"
+    },
+    {
+      "source_line": 171,
+      "text": "/// - `#[gpui::test]` with no arguments runs once with the seed `0` or `SEED` env var if set."
+    },
+    {
+      "source_line": 172,
+      "text": "/// - `#[gpui::test(seed = 10)]` runs once with the seed `10`."
+    },
+    {
+      "source_line": 173,
+      "text": "/// - `#[gpui::test(seeds(10, 20, 30))]` runs three times with seeds `10`, `20`, and `30`."
+    },
+    {
+      "source_line": 174,
+      "text": "/// - `#[gpui::test(iterations = 5)]` runs five times, providing as seed the values in the range `0..5`."
+    },
+    {
+      "source_line": 175,
+      "text": "/// - `#[gpui::test(retries = 3)]` runs up to four times if it fails to try and make it pass."
+    },
+    {
+      "source_line": 176,
+      "text": "/// - `#[gpui::test(on_failure = \"crate::test::report_failure\")]` will call the specified function after the"
+    },
+    {
+      "source_line": 177,
+      "text": "///   tests fail so that you can write out more detail about the failure."
+    },
+    {
+      "source_line": 178,
+      "text": "///"
+    },
+    {
+      "source_line": 179,
+      "text": "/// You can combine `iterations = ...` with `seeds(...)`:"
+    },
+    {
+      "source_line": 180,
+      "text": "/// - `#[gpui::test(iterations = 5, seed = 10)]` is equivalent to `#[gpui::test(seeds(0, 1, 2, 3, 4, 10))]`."
+    },
+    {
+      "source_line": 181,
+      "text": "/// - `#[gpui::test(iterations = 5, seeds(10, 20, 30)]` is equivalent to `#[gpui::test(seeds(0, 1, 2, 3, 4, 10, 20, 30))]`."
+    },
+    {
+      "source_line": 182,
+      "text": "/// - `#[gpui::test(seeds(10, 20, 30), iterations = 5]` is equivalent to `#[gpui::test(seeds(0, 1, 2, 3, 4, 10, 20, 30))]`."
+    },
+    {
+      "source_line": 183,
+      "text": "///"
+    },
+    {
+      "source_line": 184,
+      "text": "/// # Environment Variables"
+    },
+    {
+      "source_line": 185,
+      "text": "///"
+    },
+    {
+      "source_line": 186,
+      "text": "/// - `SEED`: sets a seed for the first run"
+    },
+    {
+      "source_line": 187,
+      "text": "/// - `ITERATIONS`: forces the value of the `iterations` argument"
+    },
+    {
+      "source_line": 193,
+      "text": "/// `#[gpui::bench]` annotates a Criterion benchmark that runs with GPUI support."
+    },
+    {
+      "source_line": 194,
+      "text": "///"
+    },
+    {
+      "source_line": 195,
+      "text": "/// Use `#[gpui::bench(inputs = some_iterable())]` on benchmarks that take an"
+    },
+    {
+      "source_line": 196,
+      "text": "/// additional input argument; the generated benchmark uses Criterion's"
+    },
+    {
+      "source_line": 197,
+      "text": "/// `bench_with_input`. `group`, `input_name`, and `sample_size` can customize"
+    },
+    {
+      "source_line": 198,
+      "text": "/// the generated input benchmark group."
+    },
+    {
+      "source_line": 199,
+      "text": "///"
+    },
+    {
+      "source_line": 200,
+      "text": "/// A benchmark that takes a `StdRng` parameter (by value, in any position) is run"
+    },
+    {
+      "source_line": 201,
+      "text": "/// once per seed, with the RNG seeded from it. Seeds are chosen exactly as for"
+    },
+    {
+      "source_line": 202,
+      "text": "/// `#[gpui::test]`: `seed = N`, `seeds(...)`, and `iterations = N` take the same"
+    },
+    {
+      "source_line": 203,
+      "text": "/// meaning, and the `SEED` and `ITERATIONS` environment variables override them the"
+    },
+    {
+      "source_line": 204,
+      "text": "/// same way, so one `SEED` reproduces a test or a benchmark. Each seed is its own"
+    },
+    {
+      "source_line": 205,
+      "text": "/// Criterion benchmark, named `<input>/seed-<seed>` (or `<function>/seed-<seed>`"
+    },
+    {
+      "source_line": 206,
+      "text": "/// without inputs), and the RNG is rebuilt for every Criterion routine call so all"
+    },
+    {
+      "source_line": 207,
+      "text": "/// samples measure the same seed. The generated code seeds it through gpui's own"
+    },
+    {
+      "source_line": 208,
+      "text": "/// `rand`, so the crate needs `rand` only to name `StdRng` in the signature."
+    },
+    {
+      "source_line": 209,
+      "text": "///"
+    },
+    {
+      "source_line": 210,
+      "text": "/// ```ignore"
+    },
+    {
+      "source_line": 211,
+      "text": "/// #[gpui::bench(inputs = families(), iterations = 6)]"
+    },
+    {
+      "source_line": 212,
+      "text": "/// fn full_refresh(family: &Family, mut rng: StdRng, cx: &mut BenchAppContext) {"
+    },
+    {
+      "source_line": 213,
+      "text": "///     let tree = family.sample(&mut rng);"
+    },
+    {
+      "source_line": 214,
+      "text": "///     // ..."
+    },
+    {
+      "source_line": 215,
+      "text": "/// }"
+    },
+    {
+      "source_line": 216,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 217,
+      "text": "///"
+    },
+    {
+      "source_line": 218,
+      "text": "/// The benchmark crate must add `criterion` and `gpui_platform` (with its"
+    },
+    {
+      "source_line": 219,
+      "text": "/// `test-support` feature) to its dev-dependencies and enable gpui's `bench`"
+    },
+    {
+      "source_line": 220,
+      "text": "/// feature, since the generated code references all three."
+    },
+    {
+      "source_line": 226,
+      "text": "/// A variant of `#[gpui::test]` that supports property-based testing."
+    },
+    {
+      "source_line": 227,
+      "text": "///"
+    },
+    {
+      "source_line": 228,
+      "text": "/// A property test, much like a standard GPUI randomized test, allows testing"
+    },
+    {
+      "source_line": 229,
+      "text": "/// claims of the form \"for any possible X, Y should hold\". For example:"
+    },
+    {
+      "source_line": 230,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 231,
+      "text": "/// #[gpui::property_test]"
+    },
+    {
+      "source_line": 232,
+      "text": "/// fn test_arithmetic(x: i32, y: i32) {"
+    },
+    {
+      "source_line": 233,
+      "text": "///     assert!(x == y || x < y || x > y);"
+    },
+    {
+      "source_line": 234,
+      "text": "/// }"
+    },
+    {
+      "source_line": 235,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 236,
+      "text": "/// Standard GPUI randomized tests provide you with an instance of `StdRng` to"
+    },
+    {
+      "source_line": 237,
+      "text": "/// generate random data in a controlled manner. Property-based tests have some"
+    },
+    {
+      "source_line": 238,
+      "text": "/// advantages, however:"
+    },
+    {
+      "source_line": 239,
+      "text": "/// - Shrinking - the harness also understands a notion of the \"complexity\" of a"
+    },
+    {
+      "source_line": 240,
+      "text": "///   particular value. This allows it to find the \"simplest possible value that"
+    },
+    {
+      "source_line": 241,
+      "text": "///   causes the test to fail\"."
+    },
+    {
+      "source_line": 242,
+      "text": "/// - Ergonomics/clarity - the property-testing harness will automatically"
+    },
+    {
+      "source_line": 243,
+      "text": "///   generate values, removing the need to fill the test body with generation"
+    },
+    {
+      "source_line": 244,
+      "text": "///   logic."
+    },
+    {
+      "source_line": 245,
+      "text": "/// - Failure persistence - if a failing seed is identified, it is stored in a"
+    },
+    {
+      "source_line": 246,
+      "text": "///   file, which can be checked in, and future runs will check these cases before"
+    },
+    {
+      "source_line": 247,
+      "text": "///   future cases."
+    },
+    {
+      "source_line": 248,
+      "text": "///"
+    },
+    {
+      "source_line": 249,
+      "text": "/// Property tests work best when all inputs can be generated up-front and kept"
+    },
+    {
+      "source_line": 250,
+      "text": "/// in a simple data structure. Sometimes, this isn't possible - for example, if"
+    },
+    {
+      "source_line": 251,
+      "text": "/// a test needs to make a random decision based on the current state of some"
+    },
+    {
+      "source_line": 252,
+      "text": "/// structure. In this case, a standard GPUI randomized test may be more"
+    },
+    {
+      "source_line": 253,
+      "text": "/// suitable."
+    },
+    {
+      "source_line": 254,
+      "text": "///"
+    },
+    {
+      "source_line": 255,
+      "text": "/// ## Customizing random values"
+    },
+    {
+      "source_line": 256,
+      "text": "///"
+    },
+    {
+      "source_line": 257,
+      "text": "/// This macro is based on the [`#[proptest::property_test]`] macro, but handles"
+    },
+    {
+      "source_line": 258,
+      "text": "/// some of the same GPUI-specific arguments as `#[gpui::test]`. Specifically,"
+    },
+    {
+      "source_line": 259,
+      "text": "/// `&{mut,} TestAppContext` and `BackgroundExecutor` work as normal. `StdRng`"
+    },
+    {
+      "source_line": 260,
+      "text": "/// arguments are **explicitly forbidden**, since they break shrinking, and are"
+    },
+    {
+      "source_line": 261,
+      "text": "/// a common footgun."
+    },
+    {
+      "source_line": 262,
+      "text": "///"
+    },
+    {
+      "source_line": 263,
+      "text": "/// All other arguments are forwarded to the underlying proptest macro."
+    },
+    {
+      "source_line": 264,
+      "text": "///"
+    },
+    {
+      "source_line": 265,
+      "text": "/// Note: much of the following is copied from the proptest docs, specifically the"
+    },
+    {
+      "source_line": 266,
+      "text": "/// [`#[proptest::property_test]`] macro docs."
+    },
+    {
+      "source_line": 267,
+      "text": "///"
+    },
+    {
+      "source_line": 268,
+      "text": "/// Random values of type `T` are generated by a `Strategy<Value = T>` object."
+    },
+    {
+      "source_line": 269,
+      "text": "/// Some types have a canonical `Strategy` - these types also implement"
+    },
+    {
+      "source_line": 270,
+      "text": "/// `Arbitrary`. Parameters to a `#[gpui::property_test]`, by default, use a"
+    },
+    {
+      "source_line": 271,
+      "text": "/// type's `Arbitrary` implementation. If you'd like to provide a custom"
+    },
+    {
+      "source_line": 272,
+      "text": "/// strategy, you can use `#[strategy = ...]` on the argument:"
+    },
+    {
+      "source_line": 273,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 274,
+      "text": "/// #[gpui::property_test]"
+    },
+    {
+      "source_line": 275,
+      "text": "/// fn int_test(#[strategy = 1..10] x: i32, #[strategy = \"[a-zA-Z0-9]{20}\"] s: String) {"
+    },
+    {
+      "source_line": 276,
+      "text": "///   assert!(s.len() > (x as usize));"
+    },
+    {
+      "source_line": 277,
+      "text": "/// }"
+    },
+    {
+      "source_line": 278,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 279,
+      "text": "///"
+    },
+    {
+      "source_line": 280,
+      "text": "/// For more information on writing custom `Strategy` and `Arbitrary`"
+    },
+    {
+      "source_line": 281,
+      "text": "/// implementations, see [the proptest book][book], and the [`Strategy`] trait."
+    },
+    {
+      "source_line": 282,
+      "text": "///"
+    },
+    {
+      "source_line": 283,
+      "text": "/// ## Scheduler"
+    },
+    {
+      "source_line": 284,
+      "text": "///"
+    },
+    {
+      "source_line": 285,
+      "text": "/// Similar to `#[gpui::test]`, this macro will choose random seeds for the test"
+    },
+    {
+      "source_line": 286,
+      "text": "/// scheduler. It uses `.no_shrink()` to tell proptest that all seeds are"
+    },
+    {
+      "source_line": 287,
+      "text": "/// roughly equivalent in terms of \"complexity\". If `$SEED` is set, it will"
+    },
+    {
+      "source_line": 288,
+      "text": "/// affect **ONLY** the seed passed to the scheduler. To control other values,"
+    },
+    {
+      "source_line": 289,
+      "text": "/// use custom `Strategy`s."
+    },
+    {
+      "source_line": 290,
+      "text": "///"
+    },
+    {
+      "source_line": 291,
+      "text": "/// [`#[proptest::property_test]`]: https://docs.rs/proptest/latest/proptest/attr.property_test.html"
+    },
+    {
+      "source_line": 292,
+      "text": "/// [book]: https://proptest-rs.github.io/proptest/intro.html"
+    },
+    {
+      "source_line": 293,
+      "text": "/// [`Strategy`]: https://docs.rs/proptest/latest/proptest/strategy/trait.Strategy.html"
+    },
+    {
+      "source_line": 299,
+      "text": "/// When added to a trait, `#[derive_inspector_reflection]` generates a module which provides"
+    },
+    {
+      "source_line": 300,
+      "text": "/// enumeration and lookup by name of all methods that have the shape `fn method(self) -> Self`."
+    },
+    {
+      "source_line": 301,
+      "text": "/// This is used by the inspector so that it can use the builder methods in `Styled` and"
+    },
+    {
+      "source_line": 302,
+      "text": "/// `StyledExt`."
+    },
+    {
+      "source_line": 303,
+      "text": "///"
+    },
+    {
+      "source_line": 304,
+      "text": "/// The generated module will have the name `<snake_case_trait_name>_reflection` and contain the"
+    },
+    {
+      "source_line": 305,
+      "text": "/// following functions:"
+    },
+    {
+      "source_line": 306,
+      "text": "///"
+    },
+    {
+      "source_line": 307,
+      "text": "/// ```ignore"
+    },
+    {
+      "source_line": 308,
+      "text": "/// pub fn methods::<T: TheTrait + 'static>() -> Vec<gpui::inspector_reflection::FunctionReflection<T>>;"
+    },
+    {
+      "source_line": 309,
+      "text": "///"
+    },
+    {
+      "source_line": 310,
+      "text": "/// pub fn find_method::<T: TheTrait + 'static>() -> Option<gpui::inspector_reflection::FunctionReflection<T>>;"
+    },
+    {
+      "source_line": 311,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 312,
+      "text": "///"
+    },
+    {
+      "source_line": 313,
+      "text": "/// The `invoke` method on `FunctionReflection` will run the method. `FunctionReflection` also"
+    },
+    {
+      "source_line": 314,
+      "text": "/// provides the method's documentation."
+    }
+  ]
+}
