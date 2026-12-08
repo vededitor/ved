@@ -811,6 +811,74 @@ fn check_wrapped_document_scrollbar() ! {
 	println('editor integration: the scrollbar reaches the final display page of a single wrapped line')
 }
 
+fn check_horizontal_scrollbar() ! {
+	width := 260
+	height := 220
+	line := 'left' + '0123456789'.repeat(16) + 'right'
+	mut editor := editorui.new_editor(editorapp.new_document(line.clone())!, platform.headless(width, height)!, width, height)!
+	revision := editor.document().revision()
+	bar_y := height - 28
+	left := 68
+	right := width - 4
+	send(mut editor, platform.key_right, platform.mod_shift, '')
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: right - 8, y: bar_y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: right - 8, y: bar_y })!
+	assert editor.document().selected_text() == 'l'
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 64, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: 54 })!
+	page := f64(width - 72 - 16)
+	assert editor.document().cursor == editor.window.hit_test(&line, 16, page)!
+
+	send(mut editor, platform.key_home, platform.mod_control, '')
+	send(mut editor, platform.key_right, platform.mod_shift, '')
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: left, y: bar_y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: right, y: bar_y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: right, y: bar_y })!
+	assert editor.document().selected_text() == 'l' && editor.document().revision() == revision
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: right - 8, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: right - 8, y: 54 })!
+	assert editor.document().cursor == line.len
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: right - 6, y: bar_y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 64, y: bar_y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: bar_y })!
+	assert editor.document().cursor == line.len
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 64, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: 54 })!
+	assert editor.document().cursor == 0 && editor.document().text() == line
+
+	send(mut editor, `z`, platform.mod_control | platform.mod_alt, '')
+	editor.frame()!
+	wrapped_frame := editor.window.pixel_checksum()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: left, y: bar_y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: right, y: bar_y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: right, y: bar_y })!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == wrapped_frame
+	println('editor integration: the horizontal scrollbar pages and drags without editing, and hides under soft wrap')
+}
+
+fn check_horizontal_scrollbar_returns_from_empty_space() ! {
+	height := 220
+	mut editor := editorui.new_editor(editorapp.new_document('short')!, platform.headless(260, height)!, 260, height)!
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 140, y: 58, wheel_x: 8 })!
+	editor.frame()!
+	bar_y := height - 28
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 248, y: bar_y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 64, y: bar_y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: bar_y })!
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 64, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: 54 })!
+	assert editor.document().cursor == 0 && editor.document().text() == 'short'
+}
+
 fn check_paragraph_navigation() ! {
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(260, 280)!, 260, 280)!
 	wrapped := 'wrapped '.repeat(20)

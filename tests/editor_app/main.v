@@ -200,6 +200,8 @@ fn main() {
 	check_scroll_caret_at_wrap_boundary() or { panic(err) }
 	check_document_scrollbar() or { panic(err) }
 	check_wrapped_document_scrollbar() or { panic(err) }
+	check_horizontal_scrollbar() or { panic(err) }
+	check_horizontal_scrollbar_returns_from_empty_space() or { panic(err) }
 	check_paragraph_navigation() or { panic(err) }
 	check_project_text_search(&root) or { panic(err) }
 	check_project_search_options(&root) or { panic(err) }

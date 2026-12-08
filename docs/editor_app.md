@@ -151,7 +151,7 @@ Ctrl+Tab and Ctrl+Shift+Tab use the physical Ctrl key on both platforms.
 | Copy selected text by dragging | Hold Ctrl on Linux or Option on macOS when dropping |
 | Select whole lines | Ctrl+I, or click or drag in the line-number gutter |
 | Select the word at the caret | **Select Word** in the Command Palette |
-| Scroll | Wheel, horizontal wheel, or vertical scrollbar |
+| Scroll | Wheel, horizontal wheel, or scrollbars |
 | Increase / decrease / reset editor font size | Ctrl+plus / Ctrl+minus / Ctrl+0 |
 | Quit | Ctrl+Q or the window close button |
 
@@ -694,6 +694,10 @@ vertically and horizontally and follows the caret after editing or navigation.
 Drag the vertical scrollbar thumb to move through the document, or click its
 track to scroll a page. The scrollbar leaves the caret and selection in place
 and works with wrapped lines.
+With soft wrap off, a horizontal scrollbar appears when a visible line extends
+past the viewport. Drag its thumb or click its track to pan without moving the
+caret or selection.
+
 macOS uses Quartz and Core Text. Linux uses Cairo and Pango. Both use native font
 fallback.
 
@@ -959,6 +963,12 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+The horizontal scrollbar passed native AppKit and live Linux arm64 X11 thumb
+drags. Integration tests covered page clicks, selection preservation, soft
+wrap, and scrolling back from beyond the visible text. Ownership checks and
+ASan/UBSan passed with unmodified upstream **V 0.5.3 c14e93e** at source
+revision `c14e93ee0cdade3ba3dde2d89482a8ae28f99278`.
 
 The document scrollbar passed native AppKit and live Linux arm64 X11 thumb
 drags. Integration tests covered page clicks, selection preservation, and

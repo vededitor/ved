@@ -107,7 +107,10 @@ pub fn (mut editor Editor) frame() ! {
 	}
 	editor.window.pop_clip()!
 	editor.draw_gutter(&lines, cursor.row, viewport)!
-	editor.draw_document_scrollbar(first)!
+	vertical_scrollbar := editor.document_scrollbar_layout(first)
+	editor.draw_scrollbar(vertical_scrollbar.bar, .vertical)!
+	horizontal_limit := editor.horizontal_scrollbar_limit(&lines)!
+	editor.draw_scrollbar(editor.horizontal_scrollbar_layout(horizontal_limit), .horizontal)!
 	control := editor.line_ending_control()
 	editor.window.fill_rect(editorplatform.Rect{ x: 0, y: control.y, width: editor.width, height: control.height }, panel)!
 	disk_status := editor.tabs[active].document.disk_status()

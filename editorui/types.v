@@ -98,7 +98,7 @@ mut:
 	tab_drag          TabDrag
 	text_drag         TextDrag
 	document_drag_scroll DocumentDragScroll
-	scrollbar_grab_y  ?f64
+	scrollbar_drag    ?ScrollbarDrag
 	project           ProjectSidebar
 	context_menu      ContextMenu
 	commands          FuzzyPicker
@@ -362,8 +362,9 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 				editor.click_tab_bar(event.x - editor.project_width())
 				return
 			}
+			if editor.prompt == .none && event.button == 1 && !secondary
+				&& editor.press_document_scrollbar(event.x, event.y)! { return }
 			if editor.prompt == .none && event.button == 1 && in_document_area {
-				if editor.press_document_scrollbar(event.x, event.y)! { return }
 				editor.focus_document()
 				editor.begin_mouse_selection(event)!
 			}
@@ -372,8 +373,8 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			if event.button == 1 {
 				editor.document_drag_scroll = DocumentDragScroll{}
 				editor.mouse_selection = MouseSelection{}
-				if editor.scrollbar_grab_y != none {
-					editor.drag_document_scrollbar(event.y)!
+				if editor.scrollbar_drag != none {
+					editor.drag_document_scrollbar(event.x, event.y)!
 					editor.cancel_document_scrollbar_drag()
 				} else if editor.text_drag.active {
 					editor.finish_text_drag(event.x, event.y, event.modifiers)!
@@ -383,8 +384,8 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			}
 		}
 		.mouse_move {
-			if editor.scrollbar_grab_y != none {
-				editor.drag_document_scrollbar(event.y)!
+			if editor.scrollbar_drag != none {
+				editor.drag_document_scrollbar(event.x, event.y)!
 			} else if editor.prompt == .none && editor.tab_drag.source >= 0 {
 				editor.update_tab_drag(event.x - editor.project_width(), event.y)
 			} else if editor.text_drag.active {
@@ -397,7 +398,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 		}
 		.scroll {
 			if editor.prompt == .line_ending || editor.is_context_menu() || editor.tab_drag.moved
-				|| editor.scrollbar_grab_y != none { return }
+				|| editor.scrollbar_drag != none { return }
 			if editor.is_picker_prompt() {
 				editor.move_prompt_result(int(event.wheel_y * 3))
 				return
