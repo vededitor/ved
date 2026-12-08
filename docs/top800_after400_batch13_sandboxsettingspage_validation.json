@@ -1,0 +1,142 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 de05a77 (direct ownership driver)",
+    "launcher_version": null,
+    "revision": "de05a774137c75386d2bac3ea7ada2a53b23bea6",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "de05a77",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "c396c7da60208de881d8f8acee6d4e6d48fb758dfb0f2c43a98a95c081793cbe",
+    "ownership_executable_sha256": "c396c7da60208de881d8f8acee6d4e6d48fb758dfb0f2c43a98a95c081793cbe"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch13.py": "20778f29e768ec7c6b95856de9badb74b6acb09980e95fc1c3e68812df1b6956",
+    "scripts/audit_top800_after400_batch13.py": "a3dc39c6f34b48bf427cd091af177834d2794e3fd2041c09275002e5fd1b7234",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/sandboxsettingspage_translation.json": "f8730840c4f1140aba16efd5da1c33da84419507e2d93feaab9b72e61e1a49b0"
+  },
+  "source_audit": {
+    "rank": 624,
+    "module": "sandboxsettingspage",
+    "source_path": "crates/settings_ui/src/pages/sandbox_settings.rs",
+    "source_blob": "f758665febe752d11b0a55a40a50c97a1e02217f",
+    "production_functions": 21,
+    "production_comment_tokens": 26,
+    "passed": true
+  },
+  "module": {
+    "rank": 624,
+    "module": "sandboxsettingspage",
+    "source_path": "crates/settings_ui/src/pages/sandbox_settings.rs",
+    "source_blob": "f758665febe752d11b0a55a40a50c97a1e02217f",
+    "production_functions": 21,
+    "production_comment_tokens": 26,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "sandboxsettingspage/behavior_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "sandboxsettingspage/ownership_fixtures/update_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch13/sandboxsettingspage/sandboxsettingspage_update_move.v:6:59: error: use of moved value: `update`; move occurs because `update` has type `sandboxsettingspage.PermissionUpdate`, which does not implement `Copy`; value moved into function `sandboxsettingspage.update_sandbox_permissions`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "proxyallowlist": {
+        "proxyallowlist/allowlist.v": "7336a21f6c93b52ce03ead3e34005ed2eb1fd011a8eed2ec48c800088300f592",
+        "proxyallowlist/behavior_test.v": "352176f9a966ae3adbfe60b3f894ed2107aa8457b67d220ce5341fdd7419e873",
+        "proxyallowlist/ownership_fixtures/borrow_move.v.txt": "72ac55be2fd77026f0e6cd41b2706f647e0eb74894df949b64d7b093e0222a49",
+        "proxyallowlist/ownership_fixtures/move.v.txt": "004bfde811db00ab17c5657b711248951286dbaccb8e585d34b9de76390c78f9",
+        "proxyallowlist/ownership_fixtures/positive.v.txt": "640db4b8c4328babe8a7e305c88afa02a9e1222ec414309174050ed63409182a",
+        "proxyallowlist/source_comments.v": "862a610601cb52fd02db39113d23abcf726a05b6d0044bc35c517455f84047de"
+      },
+      "utilpaths": {
+        "utilpaths/matcher.v": "da5382bece342d9ba4ee6cbc48c6558c9a18d51290457fcf9c76e58c4d18dce2",
+        "utilpaths/path_ops.v": "7f1b6ba2c123311d8fb8d50c926bd80446d604fd0615b33560556e4f21cf8995",
+        "utilpaths/position.v": "fc1d66ea1d3b07ac8404a1b1e6609b9dfb2d6106d9a47f087e0054eb17ac4d68",
+        "utilpaths/serialization.v": "ba0b3fd15859a92604a009e1c43fbe0a872f11ab752d20db2e5ae6560d7b5476",
+        "utilpaths/sorting.v": "3999ef91f94a0a28d16ce92349f3b477600ae7ef002f0a10d284cb15e23922fc",
+        "utilpaths/source_comments.v": "cb1cc079af5628156fa64e5d3220486a67bd26fa5df15ef9839d366efa7d60e5",
+        "utilpaths/traits.v": "f627946ee9ddbc33ea3853ffaf9447cadd91461fde1ee72dfeabb43914bf5124",
+        "utilpaths/types.v": "991cdda46260704c2772ede3df7c1fa7f64ceb285f993496ca4e81c8b59fcade",
+        "utilpaths/urls.v": "fdae3690b5c853e95d7d3e08614aa9c8ef33b9d989c7521bacdeb50d03debdbb",
+        "utilpaths/util_paths_test.v": "a38e70f51ebc75f7e87b2db8c9afc1ea5dc147bca7aa52ae3b37838fe0d3c989"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "sandboxsettingspage/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "sandboxsettingspage/behavior_test.v": "ba0d704493d88e1f266ee19548418e741ddea2acb06af1715e1c79b34ae6370e",
+    "sandboxsettingspage/ownership_fixtures/positive.v.txt": "afba79e95538847e61bd075f294fe92f69873df9f8655b59e23e3b8e9de5b076",
+    "sandboxsettingspage/ownership_fixtures/update_move.v.txt": "2128def1ae0097babbe9a54eef3e118b4d6908941929076748894b67986c6bb1",
+    "sandboxsettingspage/settings.v": "9446d067a4e54290f7c55208877d814f845f988ecc0a3ca3b3a96dd0e99d31e0",
+    "sandboxsettingspage/source_comments.v": "1fa9a2e99f843112dfda824e8ca70a44e2a2190c0c106c2ac789f85aa517363c"
+  }
+}

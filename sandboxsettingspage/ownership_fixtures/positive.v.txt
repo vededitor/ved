@@ -1,0 +1,9 @@
+import sandboxsettingspage
+fn main(){
+ mut store:=sandboxsettingspage.SettingsStore{}
+ sandboxsettingspage.add_network_host('example.com',mut store)
+ hosts,_:=sandboxsettingspage.raw_sandbox_lists(&store)
+ assert hosts==['example.com']
+ hosts_again,_:=sandboxsettingspage.raw_sandbox_lists(&store)
+ assert hosts_again==hosts
+}

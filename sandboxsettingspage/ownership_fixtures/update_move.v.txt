@@ -1,0 +1,7 @@
+import sandboxsettingspage
+fn main(){
+ mut store:=sandboxsettingspage.SettingsStore{}
+ update:=sandboxsettingspage.PermissionUpdate{kind:.add_host,new_value:'example.com'}
+ sandboxsettingspage.update_sandbox_permissions(mut store,update)
+ sandboxsettingspage.update_sandbox_permissions(mut store,update) // expected: use of moved value
+}
