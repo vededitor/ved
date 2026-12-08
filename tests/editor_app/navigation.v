@@ -57,7 +57,7 @@ fn check_navigation_history(root &string) ! {
 	control := platform.mod_control
 	open_command_palette(mut editor, 'Go Back')
 	send(mut editor, enter, 0, '')
-	assert editor.status == 'No earlier location in open tabs.'
+	assert editor.status == 'No earlier location available.'
 
 	send(mut editor, `l`, control, '')
 	send(mut editor, 0, 0, '2:3')
@@ -96,7 +96,7 @@ fn check_navigation_history(root &string) ! {
 	send(mut editor, enter, 0, '')
 	open_command_palette(mut editor, 'Go Forward')
 	send(mut editor, enter, 0, '')
-	assert editor.status == 'No later location in open tabs.'
+	assert editor.status == 'No later location available.'
 	assert editor.document().position(editor.document().cursor).row == 3
 
 	editor.open_path(south.clone())!
@@ -106,10 +106,62 @@ fn check_navigation_history(root &string) ! {
 	send(mut editor, `w`, control, '')
 	open_command_palette(mut editor, 'Go Back')
 	send(mut editor, enter, 0, '')
+	assert editor.document().path == os.real_path(south) && editor.document().cursor == south_offset
+	open_command_palette(mut editor, 'Go Forward')
+	send(mut editor, enter, 0, '')
 	assert editor.document().path == os.real_path(north)
-	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 2, column: 2 }
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 3, column: 0 }
 	assert editor.document().is_dirty()
-	println('editor integration: navigation history follows edited text and tab moves, branches on new jumps, and skips closed tabs')
+	println('editor integration: navigation history follows edited text and tab moves, branches on new jumps, and revisits a closed file')
+}
+
+fn check_navigation_reopens_files(root &string) ! {
+	start := os.join_path(*root, 'reopen-history-start.txt')
+	notes := os.join_path(*root, 'reopen-history-notes.txt')
+	landing := os.join_path(*root, 'reopen-history-landing.txt')
+	os.write_file(start, 'start\n')!
+	os.write_file(notes, 'start\ncafé line\nthird line')!
+	os.write_file(landing, 'landing\n')!
+	mut editor := editorui.new_editor(editorapp.open_document(start.clone())!, platform.headless(480, 320)!, 480, 320)!
+	control := platform.mod_control
+	switch_back := control | platform.mod_shift
+	history := control | platform.mod_alt
+	editor.open_path(notes + ':2:4')!
+	send(mut editor, `l`, control, '')
+	send(mut editor, 0, 0, '3:11')
+	send(mut editor, platform.key_enter, 0, '')
+	editor.open_path(landing.clone())!
+	send(mut editor, platform.key_tab, switch_back, '')
+	assert editor.document().path == os.real_path(notes)
+	send(mut editor, `w`, control, '')
+	os.write_file(notes, 'start\ncafé line\nz')!
+
+	send(mut editor, `[`, history, '')
+	assert editor.document().path == os.real_path(notes) && editor.document().text() == 'start\ncafé line\nz'
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 2, column: 1 }
+	send(mut editor, platform.key_home, control, '')
+	send(mut editor, 0, 0, 'added\n')
+	send(mut editor, `[`, history, '')
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 2, column: 3 }
+	send(mut editor, `]`, history, '')
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 1, column: 0 }
+
+	send(mut editor, platform.key_tab, switch_back, '')
+	assert editor.document().path == os.real_path(landing)
+	send(mut editor, `w`, control, '')
+	os.write_file(landing, 'updated landing\n')!
+	send(mut editor, `]`, history, '')
+	assert editor.document().path == os.real_path(landing) && editor.document().text() == 'updated landing\n'
+
+	send(mut editor, platform.key_tab, switch_back, '')
+	assert editor.document().path == os.real_path(notes)
+	send(mut editor, `w`, control, '')
+	assert editor.prompt == .confirm_discard
+	send(mut editor, `d`, 0, '')
+	os.rm(notes)!
+	send(mut editor, `[`, history, '')
+	assert editor.document().path == os.real_path(start) && !os.exists(notes)
+	println('editor integration: closed navigation reads current files, clamps and reanchors positions, and skips missing files')
 }
 
 fn check_saved_navigation_location() ! {
@@ -125,7 +177,7 @@ fn check_saved_navigation_location() ! {
 		assert editor.status == 'Location saved to navigation history.'
 	}
 	send(mut editor, `[`, navigation, '')
-	assert editor.document().cursor == saved && editor.status == 'No earlier location in open tabs.'
+	assert editor.document().cursor == saved && editor.status == 'No earlier location available.'
 	send(mut editor, `l`, platform.mod_control, '')
 	send(mut editor, `[`, navigation, '\x1b')
 	send(mut editor, platform.key_enter, 0, '')

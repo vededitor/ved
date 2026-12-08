@@ -67,6 +67,8 @@ fn (mut editor Editor) move_project_entry(text &string, relocate bool) ! {
 			}
 		}
 	}
+	move_navigation_paths(mut editor.navigation_back, &move, &destination)
+	move_navigation_paths(mut editor.navigation_forward, &move, &destination)
 	editor.dismiss_prompt()
 	editor.reveal_project_selection()
 	editor.report(if relocate { 'Moved to ' + destination } else { 'Renamed to ' + destination })

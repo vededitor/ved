@@ -70,6 +70,7 @@ fn (mut editor Editor) reopen_closed_tab_at(history_index int) ! {
 	index := imin(editor.closed_tabs[history_index].index, editor.tabs.len)
 	editor.closed_tabs.delete(history_index)
 	editor.tabs.insert(index, tab)
+	editor.attach_navigation_for_tab(index)
 	if index <= editor.active_tab { editor.active_tab++ }
 	editor.activate_tab(index)
 	editor.follow_cursor = true

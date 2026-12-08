@@ -325,6 +325,9 @@ fn check_project_move(root &string) ! {
 	for _ in 0 .. 3 { send(mut editor, platform.key_right, 0, '') }
 	send(mut editor, platform.key_up, 0, '')
 	editor.open_path(closed.clone())!
+	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 3 })
+	open_command_palette(mut editor, 'Save Location')
+	send(mut editor, platform.key_enter, 0, '')
 	send(mut editor, `w`, platform.mod_control, '')
 	editor.open_path(draft.clone())!
 	send(mut editor, platform.key_end, 0, '')
@@ -370,8 +373,14 @@ fn check_project_move(root &string) ! {
 	assert editor.document().path == os.real_path(new_draft) && editor.document().is_dirty()
 	send(mut editor, `s`, platform.mod_control, '')
 	assert os.read_file(new_draft)! == 'draft unsaved'
-	send(mut editor, `t`, shortcut, '')
+	history := platform.mod_control | platform.mod_alt
+	send(mut editor, `[`, history, '')
+	assert editor.document().path.len == 0
+	send(mut editor, `[`, history, '')
 	assert editor.document().path == os.real_path(os.join_path(destination, 'moved', 'nested', 'closed.txt'))
+	assert editor.document().cursor == 2
+	send(mut editor, `t`, shortcut, '')
+	assert editor.status == '' && editor.document().path == os.real_path(os.join_path(destination, 'moved', 'nested', 'closed.txt'))
 	open_command_palette(mut editor, 'Recently Opened Files')
 	send(mut editor, platform.key_enter, 0, '')
 	send(mut editor, 0, 0, 'inside/moved/nested/draft')

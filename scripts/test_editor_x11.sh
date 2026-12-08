@@ -992,6 +992,23 @@ xdotool type --clearmodifiers --delay 15 'opened-again'
 xdotool key --clearmodifiers Return ctrl+c
 wait_for_tab opened-again.txt
 wait_for_clipboard 'current contents'
+landing_file="$test_directory/navigation-landing.txt"
+printf 'landing contents\n' > "$landing_file"
+xdotool key --clearmodifiers ctrl+o
+xdotool type --clearmodifiers --delay 15 "$landing_file"
+xdotool key --clearmodifiers Return
+wait_for_tab navigation-landing.txt
+xdotool key --clearmodifiers ctrl+shift+Tab
+wait_for_tab opened-again.txt
+xdotool key --clearmodifiers ctrl+w
+wait_for_tab navigation-landing.txt
+printf 'updated on disk\n' > "$recent_file"
+xdotool key --clearmodifiers ctrl+alt+bracketleft ctrl+c
+wait_for_tab opened-again.txt
+wait_for_clipboard 'updated on disk'
+xdotool key --clearmodifiers ctrl+alt+bracketright ctrl+c
+wait_for_tab navigation-landing.txt
+wait_for_clipboard 'landing contents'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

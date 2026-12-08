@@ -315,10 +315,12 @@ Use Ctrl+L to jump within the active document. Enter a line or a
 clamps an oversized line number to the last line and an oversized column to
 the end of that line.
 
-**Go Back** and **Go Forward** revisit caret locations in open tabs after file
-opens, line jumps, bracket jumps, bookmark jumps, and project search results.
-History follows edited text and skips locations in closed tabs. A new jump
-after going back clears the forward history.
+**Go Back** and **Go Forward** revisit caret locations after file opens, line
+jumps, bracket jumps, bookmark jumps, and project search results. History
+follows edits in open tabs. For a closed file, the editor reads its current
+contents and restores the remembered line and column, clamping them to the
+available text. It skips unavailable files and closed untitled tabs. A new
+jump after going back clears the forward history.
 
 Use **Save Location** to record the caret before moving through a file.
 **Go Back** returns to that position after you move the caret away.
@@ -1236,6 +1238,13 @@ Linux arm64 X11 checks. Integration also verified that Back at the saved
 caret keeps the location available and that an open prompt keeps its input.
 Ownership checks and ASan/UBSan passed with unmodified upstream **V 0.5.3
 fc46a3e** at source revision `fc46a3e30fab6a350704618b89d5287db973fc7c`.
+
+Closed-file navigation passed integration checks for changed file contents,
+clamping the caret, following edits after reopening, project moves, and
+skipping unavailable files. Live Linux arm64 X11 verified reopening a file
+with Back and returning with Forward. The macOS AppKit suite, ownership
+checks, and ASan/UBSan passed with unmodified upstream **V 0.5.3 6011244**
+at source revision `60112447136275bc14747cfc21191291da503eca`.
 
 Indentation passed the macOS AppKit and ASan/UBSan suites with **V 0.5.3 120b43f**
 at source revision `120b43f157da5579202763e6b799a4b7e33d268b`. The same compiler

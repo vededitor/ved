@@ -61,6 +61,7 @@ fn (editor &Editor) tab_for_path(path &string) ?int {
 fn (mut editor Editor) add_tab(document editorapp.Document) {
 	id := editor.next_tab_id()
 	editor.tabs << Tab{ navigation_id: id, document: document }
+	editor.attach_navigation_for_tab(editor.tabs.len - 1)
 	editor.activate_tab(editor.tabs.len - 1)
 }
 
@@ -214,6 +215,9 @@ fn (mut editor Editor) remove_tab(index int) {
 		return
 	}
 	editor.remember_closed_tab(index)
+	tab := &editor.tabs[index]
+	detach_navigation_locations(mut editor.navigation_back, tab)
+	detach_navigation_locations(mut editor.navigation_forward, tab)
 	editor.tabs.delete(index)
 	if index < editor.active_tab {
 		editor.active_tab--
