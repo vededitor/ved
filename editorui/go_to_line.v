@@ -52,7 +52,7 @@ fn (mut editor Editor) submit_line_prompt(extend bool) {
 		document := editor.document()
 		row, _ := location_rows(&query.location, document.line_count() - 1)
 		target := location_offset(document, row, query.location.column)
-		editor.reveal_selection(document.anchor, target, none)
+		editor.reveal_selection(document.anchor, target, none, false)
 	} else {
 		editor.go_to_location(query.location)
 	}

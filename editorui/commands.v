@@ -552,6 +552,7 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			if pair := editor.tabs[active].highlights.matching_brackets(&editor.tabs[active].document) {
 				origin := editor.navigation_location()
 				editor.tabs[active].document.set_cursor(pair.target, false)
+				editor.tabs[active].caret_at_wrap_end = false
 				editor.record_navigation(origin)
 			} else {
 				editor.report('No matching bracket at the caret.')
@@ -561,6 +562,7 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			if offset := editor.tabs[active].highlights.enclosing_bracket_at_caret(&editor.tabs[active].document) {
 				origin := editor.navigation_location()
 				editor.tabs[active].document.set_cursor(offset, false)
+				editor.tabs[active].caret_at_wrap_end = false
 				editor.record_navigation(origin)
 			} else {
 				editor.report('No enclosing bracket at the caret.')

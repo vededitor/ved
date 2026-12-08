@@ -424,8 +424,9 @@ ending changes leave the list of edit locations in place.
 
 **Go Back** and **Go Forward** revisit caret positions and selections after
 file opens, line jumps, bracket jumps, bookmark jumps, and project search
-results. Both ends of a selection follow edits in open tabs. For a closed
-file, the editor reads its current contents and clamps the remembered
+results. Both ends of a selection follow edits in open tabs. The caret returns
+to its original side of a soft wrap when that boundary still exists. For a
+closed file, the editor reads its current contents and clamps the remembered
 coordinates to the available text. It skips unavailable files and closed
 untitled tabs. A new jump after going back clears the forward history.
 
@@ -1033,6 +1034,11 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+Go Back and Go Forward preserve the caret's side of a soft wrap when the
+boundary still exists. Editor integration, live AppKit and Linux arm64 X11,
+ownership checks, and ASan/UBSan passed with upstream **V 0.5.3 c63b6a9** at
+source revision `c63b6a94d6988372ab47f1345c4df90f58666e8d`.
 
 Go Back and Go Forward restore both ends of a selection, including after
 edits or reopening a file. Editor integration, live AppKit and Linux arm64

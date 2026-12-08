@@ -9,9 +9,9 @@ import editorplatform
 fn lower_key(key u64) u64 { return if key >= 65 && key <= 90 { key + 32 } else { key } }
 
 fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
-	// X11 sends a key press when Ctrl is added to a drag. The pointer events
-	// carry the modifier state for the preview and drop.
-	if editor.text_drag.active && event.key in [editorplatform.key_control_left, editorplatform.key_control_right] { return }
+	// X11 emits separate key presses from Shift_L through Hyper_R. Preserve
+	// the caret and pending interactions until a shortcut or pointer event.
+	if event.key >= 0xffe1 && event.key <= 0xffee { return }
 	if editor.project_resize != none {
 		editor.end_project_resize()
 		if event.key == editorplatform.key_escape { return }
@@ -122,6 +122,14 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		editor.activate_tab_number(int(key - `0`))
 		return
 	}
+	shortcut := if control && !alt { shortcut_command(key, shift) } else { ?EditorCommand(none) }
+	if command := shortcut {
+		// Keep the visual caret position until these commands capture it for history.
+		if command in [.go_to_line, .open_path, .find_file, .go_to_file_symbol, .find_project, .jump_to_bracket] {
+			editor.run_command(command)!
+			return
+		}
+	}
 	active := editor.active_tab
 	editor.status = ''
 	if control || alt || key !in [editorplatform.key_up, editorplatform.key_down, editorplatform.key_page_up,
@@ -149,7 +157,7 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		return
 	}
 	if control && !alt {
-		if command := shortcut_command(key, shift) {
+		if command := shortcut {
 			editor.run_command(command)!
 			return
 		}
@@ -217,24 +225,24 @@ pub fn (mut editor Editor) go_to_location(location editorapp.FileLocation) {
 	if location.end_line != none {
 		anchor := document.line_start(end_row + 1)
 		cursor := document.line_start(row)
-		editor.reveal_selection(anchor, cursor, end_row)
+		editor.reveal_selection(anchor, cursor, end_row, false)
 		return
 	}
 	editor.reveal_location(location_offset(document, row, location.column))
 }
 
 fn (mut editor Editor) reveal_location(offset int) {
-	editor.reveal_selection(offset, offset, none)
+	editor.reveal_selection(offset, offset, none, false)
 }
 
-fn (mut editor Editor) reveal_selection(anchor int, cursor int, range_end ?int) {
+fn (mut editor Editor) reveal_selection(anchor int, cursor int, range_end ?int, wrap_end bool) {
 	editor.cancel_paste()
 	editor.mouse_selection = MouseSelection{}
 	editor.focus_document()
 	active := editor.active_tab
 	editor.tabs[active].document.select_range(anchor, cursor)
 	editor.tabs[active].preferred_x = -1
-	editor.tabs[active].caret_at_wrap_end = false
+	editor.tabs[active].caret_at_wrap_end = wrap_end && editor.caret_is_at_wrap_boundary()
 	editor.changed()
 	target := editor.caret_display_line() or {
 		editor.report(err.msg())

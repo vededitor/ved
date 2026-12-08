@@ -7,9 +7,10 @@ import textbuffer as tb
 const navigation_history_limit = 128
 
 struct NavigationLocation implements Owned {
-	tab_id   u64
-	caret    tb.Anchor
-	anchor   tb.Anchor
+	tab_id            u64
+	caret             tb.Anchor
+	anchor            tb.Anchor
+	caret_at_wrap_end bool
 mut:
 	// A closed location has a path and coordinates that can be read without
 	// the old buffer. On reopen they become anchors in the new buffer.
@@ -29,12 +30,14 @@ fn (mut editor Editor) next_tab_id() u64 {
 	return editor.last_tab_id
 }
 
-fn (editor &Editor) navigation_location() NavigationLocation {
+fn (mut editor Editor) navigation_location() NavigationLocation {
+	wrap_end := editor.tabs[editor.active_tab].caret_at_wrap_end && editor.caret_is_at_wrap_boundary()
 	tab := &editor.tabs[editor.active_tab]
 	return NavigationLocation{
 		tab_id: tab.navigation_id
 		caret: tab.document.caret_anchor()
 		anchor: tab.document.navigation_anchor(tab.document.anchor)
+		caret_at_wrap_end: wrap_end
 	}
 }
 
@@ -47,7 +50,8 @@ fn (mut editor Editor) jump_to_offset(offset int) {
 fn (mut editor Editor) record_navigation(origin NavigationLocation) {
 	tab := &editor.tabs[editor.active_tab]
 	if origin.tab_id == tab.navigation_id && tab.document.offset_for_anchor(&origin.caret) == tab.document.cursor
-		&& tab.document.offset_for_anchor(&origin.anchor) == tab.document.anchor {
+		&& tab.document.offset_for_anchor(&origin.anchor) == tab.document.anchor
+		&& editor.matches_navigation_wrap_side(origin.caret_at_wrap_end) {
 		return
 	}
 	push_navigation(mut editor.navigation_back, origin)
@@ -57,7 +61,8 @@ fn (mut editor Editor) record_navigation(origin NavigationLocation) {
 fn push_navigation(mut history []NavigationLocation, location NavigationLocation) {
 	last := history.len - 1
 	if last >= 0 && history[last].path.len == 0 && history[last].tab_id == location.tab_id
-		&& history[last].caret == location.caret && history[last].anchor == location.anchor { return }
+		&& history[last].caret == location.caret && history[last].anchor == location.anchor
+		&& history[last].caret_at_wrap_end == location.caret_at_wrap_end { return }
 	if history.len == navigation_history_limit { history.delete(0) }
 	history << location
 }
@@ -95,6 +100,7 @@ fn attach_navigation_locations(mut locations []NavigationLocation, tab &Tab, pat
 			tab_id: tab.navigation_id
 			caret: tab.document.navigation_anchor(tab.document.offset_at(caret.row, caret.column))
 			anchor: tab.document.navigation_anchor(tab.document.offset_at(anchor.row, anchor.column))
+			caret_at_wrap_end: locations[index].caret_at_wrap_end
 		}
 	}
 }
@@ -144,6 +150,10 @@ fn (mut editor Editor) resolve_navigation(location &NavigationLocation) ?Navigat
 	}
 }
 
+fn (mut editor Editor) matches_navigation_wrap_side(saved_wrap_end bool) bool {
+	return saved_wrap_end == editor.tabs[editor.active_tab].caret_at_wrap_end || !editor.caret_is_at_wrap_boundary()
+}
+
 fn (mut editor Editor) navigate_history(backward bool) {
 	origin := editor.navigation_location()
 	mut at_current_location := false
@@ -159,7 +169,8 @@ fn (mut editor Editor) navigate_history(backward bool) {
 		target := editor.resolve_navigation(&location) or { continue }
 		if editor.tabs[target.tab].navigation_id == origin.tab_id
 			&& target.cursor == editor.tabs[target.tab].document.cursor
-			&& target.anchor == editor.tabs[target.tab].document.anchor {
+			&& target.anchor == editor.tabs[target.tab].document.anchor
+			&& editor.matches_navigation_wrap_side(location.caret_at_wrap_end) {
 			at_current_location = true
 			continue
 		}
@@ -169,7 +180,7 @@ fn (mut editor Editor) navigate_history(backward bool) {
 			push_navigation(mut editor.navigation_back, origin)
 		}
 		editor.activate_tab(target.tab)
-		editor.reveal_selection(target.anchor, target.cursor, none)
+		editor.reveal_selection(target.anchor, target.cursor, none, location.caret_at_wrap_end)
 		return
 	}
 	// A saved location remains usable after a history command at the same selection.

@@ -363,6 +363,7 @@ fn check_go_to_line_preview() ! {
 	check_go_to_line_relative_columns()!
 	check_go_to_line_current_column()!
 	check_go_to_line_extend_selection()!
+	check_navigation_at_wrap_boundary()!
 	check_go_to_line_wrapped_last_page()!
 	check_go_to_line_relocated_prompt()!
 }
@@ -638,6 +639,53 @@ fn check_go_to_line_wrapped_last_page() ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 2, column: 2 }
 	println('editor integration: Go to Line previews and jumps to the last full wrapped page')
+}
+
+fn caret_at_top_checksum(mut editor editorui.Editor) !u64 {
+	open_command_palette(mut editor, 'Scroll Caret to Top')
+	send(mut editor, platform.key_enter, 0, '')
+	editor.frame()!
+	return editor.window.pixel_checksum()
+}
+
+fn check_navigation_at_wrap_boundary() ! {
+	width := 480
+	height := 320
+	prefix := 'before\n'
+	wrapped := 'part '.repeat(60)
+	text := prefix + wrapped + '\nafter\n'
+	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(width, height)!, width, height)!
+	starts := editor.window.wrap_starts(&wrapped, editorui.default_editor_font_size, width - 74)!
+	assert starts.len > 4
+	navigation := platform.mod_control | platform.mod_alt
+	send(mut editor, `z`, navigation, '')
+	editor.go_to_location(editorapp.FileLocation{ line: 2, column: u32(starts[3]) + 1 })
+	send(mut editor, platform.key_end, 0, '')
+	boundary := prefix.len + starts[4]
+	assert editor.document().cursor == boundary
+	end_side := caret_at_top_checksum(mut editor)!
+
+	send(mut editor, platform.key_control_left, 0, '')
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, platform.key_escape, 0, '')
+	assert caret_at_top_checksum(mut editor)! == end_side
+
+	send(mut editor, platform.key_control_left, 0, '')
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '2:${starts[4] + 1}')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().cursor == boundary
+	start_side := caret_at_top_checksum(mut editor)!
+	assert start_side != end_side
+
+	send(mut editor, `[`, navigation, '')
+	assert editor.document().cursor == boundary && caret_at_top_checksum(mut editor)! == end_side
+	send(mut editor, `]`, navigation, '')
+	assert editor.document().cursor == boundary && caret_at_top_checksum(mut editor)! == start_side
+	send(mut editor, `z`, navigation, '')
+	send(mut editor, `[`, navigation, '')
+	assert editor.document().cursor == boundary && editor.status == 'No earlier location available.'
+	println('editor integration: navigation history restores both visual sides of a wrap boundary at the same text offset')
 }
 
 fn check_go_to_line_relocated_prompt() ! {

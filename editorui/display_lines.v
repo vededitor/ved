@@ -186,6 +186,17 @@ fn (editor &Editor) display_text(line DisplayLine) string {
 	return document.text_range(start + line.start, start + line.end)
 }
 
+fn (mut editor Editor) caret_is_at_wrap_boundary() bool {
+	active := editor.active_tab
+	if !editor.tabs[active].soft_wrap { return false }
+	document := &editor.tabs[active].document
+	row := document.position(document.cursor).row
+	column := document.cursor - document.line_start(row)
+	if column == 0 { return false }
+	line := editor.display_line(row, column) or { return false }
+	return line.start == column
+}
+
 fn (mut editor Editor) caret_display_line() !DisplayLine {
 	active := editor.active_tab
 	offset := editor.tabs[active].document.cursor
