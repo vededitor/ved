@@ -1,0 +1,8 @@
+module main
+import jsonschemastore
+fn main() {
+ request:=jsonschemastore.SchemaRequest{uri:'zed://schemas/settings'.to_owned(),ready:'{}'}
+ consumed:=request
+ println(consumed.uri)
+ _=request.schema_uri() // expected: use of moved value: `request`
+}

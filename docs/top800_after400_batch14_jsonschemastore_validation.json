@@ -1,0 +1,150 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 2ca397c (direct ownership driver)",
+    "launcher_version": null,
+    "revision": "2ca397c45647f94f834dc5397c6f2c1c253552e0",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "2ca397c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "448f4c3f133f2cd960dc7a36313f2be3321dea825033ae92e333548aa73adb6c",
+    "ownership_executable_sha256": "448f4c3f133f2cd960dc7a36313f2be3321dea825033ae92e333548aa73adb6c"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch14.py": "a8e43885f5171db29535e1b4848bd8b97140eec77a8c918f3f792fc6271f5f85",
+    "scripts/audit_top800_after400_batch14.py": "6af88668fdb91d50c7df70e78c86c47f53e6bf83e1f796266553c51df234c8a2",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/jsonschemastore_translation.json": "71c8c724e00e41a05195eb1c53cb4a8348712baa73505c98675759cccbcfb781"
+  },
+  "source_audit": {
+    "rank": 551,
+    "module": "jsonschemastore",
+    "source_path": "crates/json_schema_store/src/json_schema_store.rs",
+    "source_blob": "6d16be0433164c3f5e74dfb75258e84b1b298ce9",
+    "production_functions": 16,
+    "production_comment_tokens": 16,
+    "passed": true
+  },
+  "module": {
+    "rank": 551,
+    "module": "jsonschemastore",
+    "source_path": "crates/json_schema_store/src/json_schema_store.rs",
+    "source_blob": "6d16be0433164c3f5e74dfb75258e84b1b298ce9",
+    "production_functions": 16,
+    "production_comment_tokens": 16,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "jsonschemastore/behavior_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "jsonschemastore/ownership_fixtures/escaped_request_uri.v.txt",
+        "line": 5,
+        "diagnostic": "build/top800_after400_batch14/jsonschemastore/jsonschemastore_escaped_request_uri.v:5:9: error: cannot return a reference to local storage `request`",
+        "passed": true
+      },
+      {
+        "fixture": "jsonschemastore/ownership_fixtures/moved_request.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch14/jsonschemastore/jsonschemastore_moved_request.v:7:4: error: use of moved value: `request`; move occurs because `request` has type `jsonschemastore.SchemaRequest`, which does not implement `Copy`; value moved to `consumed`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "settingsjson": {
+        "settingsjson/arrays.v": "18ae571303c3d7da5c017ca609340e99ed9d0fe88bd782b5209c7727b0d07f7d",
+        "settingsjson/behavior_test.v": "4dbc2f7890651b218d4c0be8a5d0e19bb1a8c6143a8e79f7bda6768749154bde",
+        "settingsjson/edit.v": "d45654de7f195f8ee2f188c3a260c7a5f198d778b62d668e17d5f6a9fd161e3b",
+        "settingsjson/format.v": "5f357f44dfdaa188a20ecb45a4fae5ac908aeec8997687b9c17b0cf7ecc1f8be",
+        "settingsjson/json.v": "471b468d918dd8bd9e4038c1ba4e7e6f64f6cd4233d52292223a0c3a4a97471a",
+        "settingsjson/ownership_fixtures/positive.v.txt": "550e7b611ea5b8e7018c8ead274d969398cfc68a597a4fa16a6bf3f36be66610",
+        "settingsjson/ownership_fixtures/text_escape.v.txt": "d273d27541904d70081bec9105c420428881d56d0ba2afb273258f49d40b40ee",
+        "settingsjson/ownership_fixtures/value_move.v.txt": "1aba454b2927506bb08cf5ee6c9489ed3e7f4a93f99118aecdf20653feb6732e",
+        "settingsjson/source_comments.v": "a712595a8773c9e80eb6225db019cad951955eb28f13f7e592a86e5b75f1fa8d",
+        "settingsjson/types.v": "17cbac47e4e8bf80f41bdba0b16c8d889a04ec3f8b2a88f03dd19e0b47d136e8"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "jsonschemastore/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "jsonschemastore/behavior_test.v": "1fe0730828091a5c5173137945346f2c2b9c5bed5ed4e7c3b9eec9e468a90f0f",
+    "jsonschemastore/ownership_fixtures/escaped_request_uri.v.txt": "a0485afd9f6f67add0298057c823a5ec9cc84da4847d2ed9f4377c655e9a4ec3",
+    "jsonschemastore/ownership_fixtures/moved_request.v.txt": "368d57885f97e432440a292793af4643608e08838438b05bafc8e46904b8bbbb",
+    "jsonschemastore/ownership_fixtures/positive.v.txt": "ba1b84d7b78135d1b021098e7a3e32e04d7887fd19a31f6e9d14c1d64f6a48aa",
+    "jsonschemastore/schema.v": "e10c07e2a33b59e621a0699f633d8b28ddee73a1f1ac12e9d7dd25432e45d67b",
+    "jsonschemastore/schemas/package.json": "e8dde44ca26b7cce6ab6b1e4fb000a842527cc28de89e89afc71f0cdced86e9c",
+    "jsonschemastore/schemas/tsconfig.json": "92435b12a456077b885f6d4acfbb035fcab124d1135df9c7045e8e608f863e3c",
+    "jsonschemastore/source_comments.v": "691c964c54becd26dbe7d4b94271a6b32c553516a65c706c45f97f3902ba45e9",
+    "jsonschemastore/store.v": "85ce72e8c07ac56201e801a43ee6f07ac58e9402b6f1b7f34610016a1aa0f398",
+    "jsonschemastore/types.v": "93e4b1f3c473675c57eb75bc59c01d4527d2e6fb8aef73cd72b09fd314505b65"
+  }
+}

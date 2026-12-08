@@ -1,0 +1,230 @@
+{
+  "module": "jsonschemastore",
+  "rank": 551,
+  "source_path": "crates/json_schema_store/src/json_schema_store.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "6d16be0433164c3f5e74dfb75258e84b1b298ce9",
+  "production_ranges": [
+    [
+      1,
+      619
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "init",
+      "rust_owner": "free",
+      "source_line": 56,
+      "file": "jsonschemastore/store.v",
+      "symbols": [
+        "init"
+      ]
+    },
+    {
+      "rust": "notify_schema_changed",
+      "rust_owner": "impl SchemaStore",
+      "source_line": 104,
+      "file": "jsonschemastore/store.v",
+      "symbols": [
+        "SchemaStore.notify_schema_changed"
+      ]
+    },
+    {
+      "rust": "handle_schema_request",
+      "rust_owner": "free",
+      "source_line": 141,
+      "file": "jsonschemastore/store.v",
+      "symbols": [
+        "handle_schema_request",
+        "SchemaRequest.resolve"
+      ]
+    },
+    {
+      "rust": "resolve_static_schema",
+      "rust_owner": "free",
+      "source_line": 171,
+      "file": "jsonschemastore/store.v",
+      "symbols": [
+        "resolve_static_schema",
+        "cached_action_schema",
+        "cache_action"
+      ]
+    },
+    {
+      "rust": "resolve_dynamic_schema",
+      "rust_owner": "free",
+      "source_line": 225,
+      "file": "jsonschemastore/store.v",
+      "symbols": [
+        "resolve_dynamic_schema",
+        "resolve_lsp_schema",
+        "registered_action_schema"
+      ]
+    },
+    {
+      "rust": "all_schema_file_associations",
+      "rust_owner": "free",
+      "source_line": 410,
+      "file": "jsonschemastore/schema.v",
+      "symbols": [
+        "all_schema_file_associations"
+      ]
+    },
+    {
+      "rust": "inject_feature_flags_schema",
+      "rust_owner": "free",
+      "source_line": 511,
+      "file": "jsonschemastore/schema.v",
+      "symbols": [
+        "inject_feature_flags_schema"
+      ]
+    },
+    {
+      "rust": "generate_jsonc_schema",
+      "rust_owner": "free",
+      "source_line": 526,
+      "file": "jsonschemastore/schema.v",
+      "symbols": [
+        "generate_jsonc_schema"
+      ]
+    },
+    {
+      "rust": "generate_inspector_style_schema",
+      "rust_owner": "free",
+      "source_line": 547,
+      "file": "jsonschemastore/schema.v",
+      "symbols": [
+        "generate_inspector_style_schema"
+      ]
+    },
+    {
+      "rust": "normalize_action_name",
+      "rust_owner": "free",
+      "source_line": 556,
+      "file": "jsonschemastore/schema.v",
+      "symbols": [
+        "normalize_action_name"
+      ]
+    },
+    {
+      "rust": "denormalize_action_name",
+      "rust_owner": "free",
+      "source_line": 560,
+      "file": "jsonschemastore/schema.v",
+      "symbols": [
+        "denormalize_action_name"
+      ]
+    },
+    {
+      "rust": "normalized_action_file_name",
+      "rust_owner": "free",
+      "source_line": 564,
+      "file": "jsonschemastore/schema.v",
+      "symbols": [
+        "normalized_action_file_name"
+      ]
+    },
+    {
+      "rust": "normalized_action_name_to_file_name",
+      "rust_owner": "free",
+      "source_line": 568,
+      "file": "jsonschemastore/schema.v",
+      "symbols": [
+        "normalized_action_name_to_file_name"
+      ]
+    },
+    {
+      "rust": "root_schema_from_action_schema",
+      "rust_owner": "free",
+      "source_line": 573,
+      "file": "jsonschemastore/schema.v",
+      "symbols": [
+        "root_schema_from_action_schema"
+      ]
+    },
+    {
+      "rust": "all_lsp_adapter_names",
+      "rust_owner": "free",
+      "source_line": 598,
+      "file": "jsonschemastore/store.v",
+      "symbols": [
+        "all_lsp_adapter_names"
+      ]
+    },
+    {
+      "rust": "schema_file_match",
+      "rust_owner": "free",
+      "source_line": 612,
+      "file": "jsonschemastore/schema.v",
+      "symbols": [
+        "schema_file_match"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 48,
+      "text": "// Runtime cache for dynamic schemas that depend on runtime state:"
+    },
+    {
+      "source_line": 49,
+      "text": "// - \"settings\": depends on installed fonts, themes, languages, LSP adapters (extensions can add these)"
+    },
+    {
+      "source_line": 50,
+      "text": "// - \"settings/lsp/*\": depends on LSP adapter initialization options"
+    },
+    {
+      "source_line": 51,
+      "text": "// - \"debug_tasks\": depends on DAP adapters (extensions can add these)"
+    },
+    {
+      "source_line": 52,
+      "text": "// Cache is invalidated via notify_schema_changed() when extensions or DAP registry change."
+    },
+    {
+      "source_line": 247,
+      "text": "// Parse the schema type from the path:"
+    },
+    {
+      "source_line": 248,
+      "text": "// - \"rust-analyzer/initialization_options\" \u2192 initialization_options_schema"
+    },
+    {
+      "source_line": 249,
+      "text": "// - \"rust-analyzer/settings\" \u2192 settings_schema"
+    },
+    {
+      "source_line": 370,
+      "text": "// These are not allowed in project-specific settings but"
+    },
+    {
+      "source_line": 371,
+      "text": "// they're still fields required by the"
+    },
+    {
+      "source_line": 372,
+      "text": "// `SettingsJsonSchemaParams` struct."
+    },
+    {
+      "source_line": 420,
+      "text": "// Path suffixes can be entire file names or just their extensions."
+    },
+    {
+      "source_line": 511,
+      "text": "/// Swaps the placeholder [`settings::FeatureFlagsMap`] subschema produced by"
+    },
+    {
+      "source_line": 512,
+      "text": "/// schemars for an enriched one that lists each known flag's variants. The"
+    },
+    {
+      "source_line": 513,
+      "text": "/// placeholder is registered in the `settings_content` crate so the"
+    },
+    {
+      "source_line": 514,
+      "text": "/// `settings` crate doesn't need a reverse dependency on `feature_flags`."
+    }
+  ]
+}

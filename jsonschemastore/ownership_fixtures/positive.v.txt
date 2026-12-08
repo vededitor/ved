@@ -1,0 +1,12 @@
+module main
+import jsonschemastore
+import sync.arc
+fn main() {
+ request:=jsonschemastore.SchemaRequest{uri:'zed://schemas/settings'.to_owned(),ready:'{}'}
+ uri:=request.schema_uri()
+ assert *uri=='zed://schemas/settings'
+ languages:=arc.new(jsonschemastore.LanguageRegistry{language_names:['Rust'.to_owned()]})
+ another:=languages.clone()
+ assert languages.strong_count()==2
+ assert another.get().language_names[0]=='Rust'
+}

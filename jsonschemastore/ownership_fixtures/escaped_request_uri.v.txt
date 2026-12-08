@@ -1,0 +1,7 @@
+module main
+import jsonschemastore
+fn escape() &string {
+ request:=jsonschemastore.SchemaRequest{uri:'zed://schemas/settings'.to_owned(),ready:'{}'}
+ return request.schema_uri() // expected: cannot return a reference to local storage `request`
+}
+fn main() {_=escape()}
