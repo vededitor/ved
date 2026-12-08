@@ -4,11 +4,13 @@ module editorui
 import editorplatform
 
 const project_label_size = 13.0
+const macos_project_indent = 20
 
 struct ProjectRow implements Copy {
 	first int
 	last  int
 	depth int
+	parent int = -1
 }
 
 // A displayed row can span several tree entries. Keep selection in terms of
@@ -40,15 +42,18 @@ fn (mut editor Editor) rebuild_project_rows() {
 		mut ancestors := []int{}
 		mut rows := []ProjectRow{cap: n}
 		for first := 0; first < n; {
-			for ancestors.len > 0 && ancestors.last() <= first { ancestors.delete_last() }
+			for ancestors.len > 0 && ends[rows[ancestors.last()].last] <= first {
+				ancestors.delete_last()
+			}
 			mut last := first
 			for last + 1 < ends[last] {
 				child := last + 1
 				if !(*entries)[child].folder || ends[child] != ends[last] { break }
 				last = child
 			}
-			rows << ProjectRow{ first: first, last: last, depth: ancestors.len }
-			if last + 1 < ends[last] { ancestors << ends[last] }
+			parent := if ancestors.len > 0 { ancestors.last() } else { -1 }
+			rows << ProjectRow{ first: first, last: last, depth: ancestors.len, parent: parent }
+			if last + 1 < ends[last] { ancestors << rows.len - 1 }
 			first = last + 1
 		}
 		editor.project.rows = rows
@@ -86,7 +91,7 @@ fn (mut editor Editor) move_project_selection(rows int) {
 }
 
 fn (editor &Editor) project_icon_x(row ProjectRow) f64 {
-	indent := $if macos { 20 } $else { 14 }
+	indent := $if macos { macos_project_indent } $else { 14 }
 	return f64(editor.project_left() + 12 + row.depth * indent) - editor.project.scroll_x
 }
 

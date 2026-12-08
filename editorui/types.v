@@ -394,7 +394,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			if editor.prompt == .none && event.button == 1 && editor.project_contains(event.x, event.y) {
 				if editor.start_project_resize(event.x) { return }
 				if editor.press_project_scrollbar(event.x, event.y)! { return }
-				editor.click_project(event.x, event.y)
+				editor.click_project(event.x, event.y, event.modifiers)
 				return
 			}
 			if editor.prompt == .none && event.button == 1 && event.y >= 0 && event.y < tab_bar_height {

@@ -167,6 +167,7 @@ fn main() {
 	check_open_relative_paths(&root) or { panic(err) }
 	check_project_browser(&root)
 	$if macos { check_compact_project_folders(&root) or { panic(err) } }
+	$if macos { check_project_indent_guides(&root) or { panic(err) } }
 	check_auto_reveal_project_file(&root) or { panic(err) }
 	check_auto_reveal_git_ignored_file(&root) or { panic(err) }
 	check_project_resize(&root) or { panic(err) }

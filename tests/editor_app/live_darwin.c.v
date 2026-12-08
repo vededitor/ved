@@ -247,7 +247,8 @@ fn check_live_compact_project(directory &string) ! {
 	project := os.join_path(*directory, 'AppKit compact folders')
 	nested := os.join_path(project, 'core', 'mac', 'window')
 	os.mkdir_all(nested)!
-	os.mkdir(os.join_path(project, 'docs'))!
+	peer := os.join_path(project, 'docs.txt')
+	os.write_file(peer, 'docs')!
 	file := os.join_path(nested, 'preview.txt')
 	os.write_file(file, 'preview')!
 	window := platform.open('Zed V compact project test'.to_owned(), 740, 420)!
@@ -266,6 +267,16 @@ fn check_live_compact_project(directory &string) ! {
 	pump_appkit(mut editor, .mouse_up)
 	assert editor.document().path == os.real_path(file)
 
+	assert C.zp_test_send_primary_click(left + 15, 74, 1, 1) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert C.zp_test_send_primary_click(left + 15, 74, 0, 1) != 0
+	pump_appkit(mut editor, .mouse_up)
+	assert editor.document().path == os.real_path(file)
+	send(mut editor, platform.key_down, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().path == os.real_path(peer)
+	editor.open_path(file.clone())!
+
 	assert C.zp_test_post_right_click(left + 39, 50) != 0
 	pump_appkit(mut editor, .mouse_down)
 	assert editor.prompt == .project_menu
@@ -277,7 +288,7 @@ fn check_live_compact_project(directory &string) ! {
 	updated := os.join_path(project, 'platform', 'mac', 'window', 'preview.txt')
 	assert editor.prompt == .none && os.exists(updated) && !os.exists(file)
 	assert editor.document().path == os.real_path(updated)
-	println('editor integration: AppKit clicks open compact rows and select the folder under the pointer')
+	println('editor integration: AppKit clicks open compact rows, collapse guides, and target individual folders')
 }
 
 fn check_live_project_horizontal_scroll(directory &string) ! {

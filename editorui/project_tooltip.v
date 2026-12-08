@@ -15,6 +15,7 @@ struct ProjectHover implements Copy {
 	y          f64
 	started_at i64
 	show_path  bool
+	guide      int = -1
 }
 
 fn (mut editor Editor) clear_project_hover() {
@@ -42,10 +43,18 @@ fn (mut editor Editor) track_project_hover(event &editorplatform.Event) {
 		editor.clear_project_hover()
 		return
 	}
+	guide := $if macos {
+		editor.project_guide_at(row, event.x, event.y) or { -1 }
+	} $else {
+		-1
+	}
 	if hover := editor.project.hover {
 		if hover.row == row {
+			if hover.guide != guide { editor.needs_redraw = true }
 			if !hover.show_path {
-				editor.project.hover = ProjectHover{ ...hover, x: event.x, y: event.y }
+				editor.project.hover = ProjectHover{ ...hover, x: event.x, y: event.y, guide: guide }
+			} else if hover.guide != guide {
+				editor.project.hover = ProjectHover{ ...hover, guide: guide }
 			}
 			return
 		}
@@ -55,6 +64,7 @@ fn (mut editor Editor) track_project_hover(event &editorplatform.Event) {
 		x: event.x
 		y: event.y
 		started_at: time.sys_mono_now() / 1_000_000
+		guide: guide
 	}
 	editor.needs_redraw = true
 }

@@ -324,11 +324,22 @@ fn (mut editor Editor) project_entry_at(x f64, y f64) ?int {
 	return editor.project_component_at(editor.project.rows[index], x)
 }
 
-fn (mut editor Editor) click_project(x f64, y f64) {
+fn (mut editor Editor) click_project(x f64, y f64, modifiers u32) {
 	editor.focus_project()
 	if y < tab_bar_height {
 		if x >= editor.project_left() + editor.project_width() - project_refresh_width { editor.refresh_project() }
 		return
+	}
+	$if macos {
+		if modifiers & editorplatform.mod_alt != 0 {
+			if row := editor.project_row_at(y) {
+				if parent := editor.project_guide_at(row, x, y) {
+					editor.select_project_row(parent)
+					editor.toggle_project_folder(editor.project.selected)
+					return
+				}
+			}
+		}
 	}
 	if index := editor.project_entry_at(x, y) {
 		editor.project.selected = index
@@ -443,6 +454,8 @@ fn (mut editor Editor) draw_project() ! {
 		editor.window.draw_ui_text(&empty, left + 12, tab_bar_height + 8, 13, editor.theme.muted)!
 	}
 	last := imin(editor.project.rows.len, editor.project.scroll + editor.project_rows())
+	active_guide := $if macos { editor.active_project_guide() } $else { -1 }
+	hovered_guide := if hover := editor.project.hover { hover.guide } else { -1 }
 	for index in editor.project.scroll .. last {
 		y := tab_bar_height + (index - editor.project.scroll) * project_row_height
 		row := editor.project.rows[index]
@@ -458,6 +471,7 @@ fn (mut editor Editor) draw_project() ! {
 			}
 		}
 		$if macos {
+			editor.draw_project_guides(index, active_guide, hovered_guide)!
 			editor.window.draw_project_icon(&entry.name, entry.folder, entry.expanded, x,
 				y + (project_row_height - 16) / 2, editor.theme.muted)!
 		} $else {

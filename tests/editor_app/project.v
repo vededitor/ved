@@ -277,6 +277,51 @@ fn check_compact_project_folders(root &string) ! {
 	println('editor integration: macOS compact folders open, rename individual components, and refold after disk changes')
 }
 
+fn check_project_indent_guides(root &string) ! {
+	project := os.join_path(*root, 'sidebar indent guides')
+	source := os.join_path(project, 'source')
+	nested := os.join_path(source, '工具', 'core')
+	os.mkdir_all(nested)!
+	os.write_file(os.join_path(source, 'sibling.txt'), 'sibling')!
+	for index in 0 .. 12 {
+		os.write_file(os.join_path(nested, 'file${index:02}-with-a-long-document-name.txt'), 'file')!
+	}
+	file := os.join_path(nested, 'file00-with-a-long-document-name.txt')
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 320)!, 680, 320)!
+	editor.open_path(project.clone())!
+	left := project_left(editor.window.width)
+	project_click(mut editor, left + 64, 50)
+	project_click(mut editor, left + 64, 74)
+	project_click(mut editor, left + 64, 98)
+	assert editor.document().path == os.real_path(file)
+	editor.frame()!
+	baseline := editor.window.pixel_checksum()!
+	// The selected file emphasizes its parent. Hovering its other guide changes
+	// that guide's color without changing the row selection or the tooltip.
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 15, y: 98 })!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! != baseline
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 24, y: 98 })!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == baseline
+
+	editor.handle_event(&platform.Event{ kind: .scroll, x: left + 48, y: 50, wheel_y: 1, wheel_x: 0.25 })!
+	editor.frame()!
+	editor.handle_event(&platform.Event{
+		kind: .mouse_down
+		button: 1
+		modifiers: platform.mod_alt
+		x: left + 35 - 8
+		y: 50
+	})!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1 })!
+	assert editor.document().path == os.real_path(file)
+	send(mut editor, platform.key_down, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().path == os.real_path(os.join_path(source, 'sibling.txt'))
+	println('editor integration: macOS indent guides highlight branches and Option-click collapses a scrolled compact folder')
+}
+
 fn init_project_test_repository(project &string) !bool {
 	mut init := os.new_process('/usr/bin/env'.to_owned())
 	defer { init.close() }
