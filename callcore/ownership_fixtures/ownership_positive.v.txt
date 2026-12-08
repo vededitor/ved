@@ -1,0 +1,11 @@
+module main
+import callcore
+import sync.arc
+fn main() {
+	call := callcore.init(arc.new(callcore.Client{services: callcore.Services{}}))
+	assert !call.is_in_room()
+	assert call.room_id() == none
+	first := call.client()
+	second := call.client()
+	assert arc.ptr_eq(&first, &second)
+}

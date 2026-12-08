@@ -8,7 +8,10 @@ import sync.arc
 // lifetime; external async/filesystem/HTTP operations use typed adapters.
 pub enum ProviderKind { zeta1 zeta2 mercury teacher teacher_non_batching teacher_jumps teacher_jumps_non_batching baseten repair }
 pub enum TeacherBackend { sonnet45 sonnet46 gpt52 gpt54 gpt55 }
-pub enum Format { default_format v1 v2 v3 }
+pub struct Format {
+pub:
+	id int
+}
 pub struct Provider {
 pub:
 	kind ProviderKind
@@ -136,6 +139,7 @@ pub:
 
 pub struct Services {
 pub:
+	format_name fn (Format) string = fn (_ Format) string { panic('ZetaFormat display adapter unavailable') }
 	load_project fn (mut Example) ! = fn (mut _ Example) ! { return error('project loader adapter unavailable') }
 	retrieve_lsp fn (mut Example) ! = fn (mut _ Example) ! { return error('LSP retrieval adapter unavailable') }
 	format_prompt fn (mut Example, Provider) ! = fn (mut _ Example, _ Provider) ! { return error('prompt formatter adapter unavailable') }
@@ -213,7 +217,7 @@ pub fn run_prediction(mut example Example, args &PredictArgs, mut runner Runner)
 	}
 	if provider.kind !in [.zeta1, .zeta2, .mercury] { return error('unsupported prediction provider') }
 	mut config := ?RawConfig(none)
-	if provider.kind == .zeta2 && provider.format != .default_format {
+	if provider.kind == .zeta2 && provider.format != Format{} {
 		config = RawConfig{model_id: services.env('ZED_ZETA_MODEL'), environment: services.env('ZED_ZETA_ENVIRONMENT'), format: provider.format}
 	}
 	services.configure_store(provider, config)!
@@ -263,7 +267,7 @@ pub fn predict_teacher(mut example Example, backend TeacherBackend, batched bool
 
 fn run_teacher_api(mut example Example, api string, backend TeacherBackend, batched bool, count int, cache_only bool, mut runner Runner) ! {
 	client_batch := runner.client(api.clone(), batched)!
-	prompt := example.prompt or { return error('Prompt is required') }
+	prompt := example.prompt_snapshot() or { return error('Prompt is required') }
 	for index in 0 .. count {
 		runner.progress(index, count)
 		seed := if count > 1 { ?int(index) } else { ?int(none) }
@@ -308,9 +312,9 @@ pub fn predict_baseten(mut example Example, format Format, runner &Runner) ! {
 	services := runner.services.get()
 	model := services.env('ZED_ZETA_MODEL') or { return error('ZED_ZETA_MODEL environment variable required') }
 	key := services.env('BASETEN_API_KEY') or { return error('BASETEN_API_KEY environment variable not set') }
-	prompt := example.prompt or { return error('Prompt is required') }
+	prompt := example.prompt_snapshot() or { return error('Prompt is required') }
 	services.report('running prediction via baseten', false)
-	environment := if format == .default_format { 'default' } else { format.str().to_lower() }
+	environment := services.format_name(format).to_lower()
 	request := HttpRequest{url: 'https://model-${model}.api.baseten.co/environments/${environment}/sync/v1/completions',
 		headers: {'Content-Type': 'application/json', 'Authorization': 'Api-Key ${key}'},
 		body: json2.encode(CompletionRequest{model: model.clone(), prompt: prompt.input.clone()})}
@@ -360,4 +364,10 @@ pub fn reprocess_after_batch_wait(mut examples []Example, args &PredictArgs, mut
 	}
 	if reprocessed > 0 { runner.services.get().report('Reprocessed ${reprocessed} example(s) with batch results', false) }
 	return reprocessed
+}
+
+// Observing an optional prompt on a mutable Example must borrow before cloning.
+fn (example &Example) prompt_snapshot() ?Prompt {
+	if prompt := example.prompt { return prompt.clone() }
+	return none
 }

@@ -30,6 +30,7 @@ fn test_teacher_preserves_invalid_output_and_batches_multiple_repetitions() {
 	})}
 	mut example := Example{name: 'a', prompt: Prompt{input: 'question', provider: Provider{kind: .teacher_jumps}}}
 	predict_anthropic(mut example, .sonnet45, true, 2, true, mut runner) or { panic(err) }
+	assert example.prompt != none
 	assert example.predictions.len == 2
 	assert example.predictions[1].error or { '' } == 'invalid edit span'
 	assert example.predictions[1].actual_output == 'bad\nedit'
@@ -56,9 +57,10 @@ fn test_openai_filters_nonassistant_choices_and_concatenates_text_parts() {
 
 fn test_baseten_request_prefill_and_parse_provider() {
 	runner := Runner{services: arc.new(Services{
+		format_name: fn (format Format) string { assert format.id == 2; return 'V0131GitMergeMarkersPrefix' }
 		env: fn (key string) ?string { return if key == 'ZED_ZETA_MODEL' { 'model42' } else { 'secret' } }
 		http: fn (request HttpRequest) !HttpResponse {
-			assert request.url.contains('/environments/v2/')
+			assert request.url.contains('/environments/v0131gitmergemarkersprefix/')
 			assert request.headers['Authorization'] == 'Api-Key secret'
 			assert request.body.contains('2048')
 			return HttpResponse{status: 200, body: '{"choices":[{"text":"completion"}]}' }
@@ -70,7 +72,8 @@ fn test_baseten_request_prefill_and_parse_provider() {
 		}
 	})}
 	mut example := Example{name: 'c', prompt: Prompt{input: 'q', prefill: 'prefix'}}
-	predict_baseten(mut example, .v2, &runner) or { panic(err) }
+	predict_baseten(mut example, Format{id: 2}, &runner) or { panic(err) }
+	assert example.prompt != none
 	assert example.predictions[0].provider.kind == .baseten
 	assert example.predictions[0].actual_output == 'prefixcompletion'
 }

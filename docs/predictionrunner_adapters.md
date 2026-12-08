@@ -15,7 +15,9 @@ mutable example ownership across threads.
 The implementation retains existing-result/provider selection, teacher routing,
 first-client batching mode, seeds, cache-only requests, raw response filtering,
 per-prediction parser failures, Baseten HTTP construction/status checking/prefill,
-batch waiting and selective reprocessing. Provider model/format enums are typed
-local counterparts; the application supplies any additional native format
-variants when integrating them. `prepare_run` must create the run directory,
+batch waiting and selective reprocessing. Provider models are typed local counterparts. `Format` is an opaque, copyable
+native format identifier (zero is the host default), matching the existing
+`predictioncli` adapter convention. The host supplies the exact native
+`ZetaFormat` display spelling through `Services.format_name`; Baseten lowercases
+that spelling to build its environment URL, without guessing format names. `prepare_run` must create the run directory,
 remove only an existing latest symlink and create the platform-specific new link.

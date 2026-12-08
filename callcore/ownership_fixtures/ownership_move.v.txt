@@ -1,0 +1,8 @@
+module main
+import callcore
+fn consume(value callcore.User) { println(value.name) }
+fn main() {
+	user := callcore.User{name: 'owned'.to_owned()}
+	consume(user)
+	println(user.name) // expected: use of moved value
+}
