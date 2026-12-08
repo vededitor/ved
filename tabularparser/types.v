@@ -60,8 +60,12 @@ pub fn cell_from_buffer_position(content string, start int, end int, snapshot &B
 }
 
 pub fn (cell &TableCell) source_text() ?string {
-	owner := cell.source or { return none }
-	return owner.get().text[cell.start_offset..cell.end_offset].clone()
+	// Borrow the guarded Arc directly. Unwrapping an Option<Arc> into a local
+	// can introduce an extra owner without cleanup in the current V compiler.
+	if cell.source != none {
+		return cell.source.get().text[cell.start_offset..cell.end_offset].clone()
+	}
+	return none
 }
 
 pub struct TableRow {

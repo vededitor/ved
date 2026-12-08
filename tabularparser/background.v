@@ -23,6 +23,7 @@ pub struct Editor {
 
 pub fn new_editor(id u64) Editor { return Editor{ lease: arc.new(EditorLease{ id: id }) } }
 
+// Captured callback environments belong to the host and must outlive the lease.
 pub fn new_native_editor(id u64, release fn (u64)) Editor {
 	return Editor{ lease: arc.new(EditorLease{ id: id, release: release }) }
 }
@@ -109,7 +110,11 @@ pub struct ParsingTask implements Drop {
 	cancelled arc.Atomic[bool]
 }
 
-pub fn (mut task ParsingTask) drop() { task.cancelled.store(true) }
+pub fn (mut task ParsingTask) drop() {
+	task.cancelled.store(true)
+	// A custom Drop owns the cleanup of its nested shared state as well.
+	drop_owned(task.cancelled)
+}
 
 pub struct ParseJob {
 pub:
@@ -195,7 +200,8 @@ pub fn (mut view PreviewPane) parse_in_background(wait_for_debounce bool, editor
 	}
 	view.request_id++
 	cancelled := arc.new_atomic(false)
-	return ParsingTask{ cancelled: cancelled.clone() }, ParseJob{
+	task := ParsingTask{ cancelled: cancelled.clone() }
+	job := ParseJob{
 		editor:          editor
 		view:            view.owner.downgrade()
 		cancelled:       cancelled.clone()
@@ -203,6 +209,8 @@ pub fn (mut view PreviewPane) parse_in_background(wait_for_debounce bool, editor
 		delay_ns:        delay
 		requested_at_ns: now_ns
 	}
+	drop_owned(cancelled)
+	return task, job
 }
 
 // run consumes a queued job exactly once; the missing executor invokes it off
@@ -213,8 +221,20 @@ pub fn (job ParseJob) run(cx &App) !ParseCompletion {
 }
 
 pub fn (job ParseJob) run_with_clock(cx &App, clock &ParseClock) !ParseCompletion {
+	// Keep all job fields under one owner until the borrowed operation finishes.
+	// Partial field moves otherwise omit the remaining editor lease's cleanup
+	// in the current compiler, including on cancellation and error branches.
+	completion := execute_job(&job, cx, clock) or {
+		drop_owned(job)
+		return err
+	}
+	drop_owned(job)
+	return completion
+}
+
+fn execute_job(job &ParseJob, cx &App, clock &ParseClock) !ParseCompletion {
 	if job.cancelled.load() { return error('parse task cancelled') }
-	_ := job.view.upgrade() or { return error('preview was dropped') }
+	check_live_pane(job.view.upgrade() or { return error('preview was dropped') })
 	timer_now := clock.now_ns()
 	if timer_now < job.requested_at_ns || timer_now - job.requested_at_ns < job.delay_ns {
 		return error('parse debounce timer has not elapsed')
@@ -240,8 +260,8 @@ pub fn (job ParseJob) run_with_clock(cx &App, clock &ParseClock) !ParseCompletio
 	buffer := snapshot or {
 		return ParseCompletion{
 			request_id:  job.request_id
-			view:        job.view
-			cancelled:   job.cancelled
+			view:        job.view.clone()
+			cancelled:   job.cancelled.clone()
 			single_file: false
 			parse_error: 'Preview requires a single file'
 		}
@@ -254,17 +274,23 @@ pub fn (job ParseJob) run_with_clock(cx &App, clock &ParseClock) !ParseCompletio
 	} else {
 		parse_error = err.msg()
 	}
+	// Every table cell owns its own snapshot clone. Release this consumed job's
+	// temporary snapshot after parsing, including before clock-error returns.
+	// The current compiler heap-promotes this local and omits implicit cleanup.
+	drop_owned(buffer)
 	duration_end_ns := clock.now_ns()
 	parse_end_ns := clock.now_ns()
 	if duration_end_ns < parse_start_ns || parse_end_ns < duration_end_ns {
+		drop_owned(contents)
+		drop_owned(parse_error)
 		return error('invalid parse clock readings')
 	}
 	message := 'Parsed data in ${(duration_end_ns - parse_start_ns) / 1000000}ms'
 	host_log_debug(&message)
 	return ParseCompletion{
 		request_id:        job.request_id
-		view:              job.view
-		cancelled:         job.cancelled
+		view:              job.view.clone()
+		cancelled:         job.cancelled.clone()
 		single_file:       true
 		contents:          contents
 		parse_error:       parse_error
@@ -279,11 +305,25 @@ pub fn (mut view PreviewPane) apply(completion ParseCompletion) bool {
 }
 
 pub fn (mut view PreviewPane) apply_with_clock(completion ParseCompletion, clock &ParseClock) bool {
-	if completion.cancelled.load() || completion.request_id != view.request_id { return false }
-	owner := completion.view.upgrade() or { return false }
-	if !arc.ptr_eq(&owner, &view.owner) { return false }
+	if completion.cancelled.load() || completion.request_id != view.request_id {
+		drop_owned(completion)
+		return false
+	}
+	owner := completion.view.upgrade() or {
+		drop_owned(completion)
+		return false
+	}
+	if !matches_pane(owner, &view.owner) {
+		drop_owned(completion)
+		return false
+	}
+	// These handles have finished their work. Explicit field cleanup preserves
+	// the untouched table/error payloads for their subsequent ownership moves.
+	drop_owned(completion.view)
+	drop_owned(completion.cancelled)
 	view.is_parsing = false
 	if !completion.single_file {
+		drop_owned(completion.contents)
 		view.parse_error = completion.parse_error
 		view.notifications++
 		// The Rust single-file error branch leaves the table loading flag alone.
@@ -291,6 +331,7 @@ pub fn (mut view PreviewPane) apply_with_clock(completion ParseCompletion, clock
 	}
 	view.last_parse_end_time_ns = completion.parse_end_time_ns
 	if contents := completion.contents {
+		drop_owned(completion.parse_error)
 		message := 'Parsed ${contents.rows.len} rows'
 		host_log_debug(&message)
 		view.parse_error = none
@@ -309,6 +350,18 @@ pub fn (mut view PreviewPane) apply_with_clock(completion ParseCompletion, clock
 }
 
 fn (record &EditorRecord) clone_snapshot() ?BufferSnapshot {
-	if snapshot := record.snapshot { return snapshot.clone() }
+	if record.snapshot != none {
+		return BufferSnapshot{ storage: record.snapshot.storage.clone() }
+	}
 	return none
+}
+
+// Owning parameters release successful weak upgrades at the end of this
+// operation, including early returns. Avoid an unconsumed upgraded Arc local.
+fn check_live_pane(owner arc.Arc[PaneToken]) {
+	assert owner.strong_count() > 0
+}
+
+fn matches_pane(owner arc.Arc[PaneToken], expected &arc.Arc[PaneToken]) bool {
+	return arc.ptr_eq(&owner, expected)
 }

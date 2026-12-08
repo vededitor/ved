@@ -48,6 +48,27 @@ mutable accumulator. This avoids an alias/release problem exposed by runtime
 tests with the current ownership compiler, while preserving independent Rust
 `Vec` row ownership.
 
+Cell source reads borrow a guarded optional Arc directly; snapshot reads clone
+the guarded backing owner explicitly. Successful weak upgrades are transferred
+to owning helper parameters so the current compiler emits their cleanup.
+Reference-count and weak-expiry regressions verify that repeated reads and
+completed background jobs retain no extra snapshot or view owners. The consumed
+job wraps a borrowed execution helper and explicitly releases its complete owner
+on success and error. Its temporary snapshot is explicitly dropped once cells
+have their own clones. ParsingTask's custom destructor releases its nested
+Atomic after cancellation. Completion rejection drops the complete payload;
+accepted completions release finished Weak/Atomic handles and transfer the table
+or error into the view. Exact counts cover cancellation, debounce errors, invalid
+clocks, stale completions, foreign views and expired views.
+
+Editor and subscription release hooks are native function pointers or callbacks
+whose captured environment is managed by the embedding host. That environment
+must outlive every use of the hook. The lease destructor releases the native
+resource; it does not claim ownership of an arbitrary captured V closure's
+allocation. Hosts using captured callbacks can create them in an upstream
+`builtin.closure.Lifetime` frame and dispose that lifetime after all leases have
+been released. The default clock and release functions are noncapturing.
+
 The following external components are typed, explicit integration adapters:
 
 | Missing dependency | Adapter and integration responsibility |

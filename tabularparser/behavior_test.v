@@ -281,3 +281,114 @@ fn test_background_clock_brackets_parsing_and_records_ui_application_time() {
 	assert pane.table.parsing_duration_ns? == 10
 	assert pane.table.parsing_completed_ns? == 50
 }
+
+fn test_snapshot_and_cell_reads_preserve_exact_owner_counts() {
+	snapshot := new_snapshot('h\nv')!
+	assert snapshot.storage.strong_count() == 1
+	contents := from_buffer_with_delimiter(&snapshot, `,`)
+	assert snapshot.storage.strong_count() == 3
+	for _ in 0 .. 32 {
+		assert contents.headers.cells[0].source_text()? == 'h'
+		assert contents.rows[0].cells[0].source_text()? == 'v'
+	}
+	assert snapshot.storage.strong_count() == 3
+	app := new_app([editor_record(1, 'data.csv', snapshot.clone(), true)])
+	assert snapshot.storage.strong_count() == 4
+	for _ in 0 .. 16 { read_cloned_snapshot(&app) }
+	assert snapshot.storage.strong_count() == 4
+}
+
+fn read_cloned_snapshot(app &App) {
+	record := app.record(1) or { panic('missing record') }
+	copy := record.clone_snapshot() or { panic('missing snapshot') }
+	assert *copy.text() == 'h\nv'
+}
+
+fn test_completed_background_jobs_release_upgraded_view_owners() {
+	snapshot := new_snapshot('h\nv')!
+	weak := completed_preview_weak(&snapshot)
+	assert weak.upgrade() == none
+	assert snapshot.storage.strong_count() == 1
+}
+
+fn completed_preview_weak(snapshot &BufferSnapshot) arc.Weak[PaneToken] {
+	app := new_app([editor_record(1, 'data.csv', snapshot.clone(), true)])
+	mut pane := new_preview(new_editor(1), Subscription{})
+	weak := pane.owner.downgrade()
+	assert pane.owner.strong_count() == 1
+	for i in 0 .. 4 {
+		job := pane.parse_from_active_editor(false, u64(i))
+		assert pane.active_editor_state.editor.lease.strong_count() == 2
+		completion := run_between(job, &app, u64(i), u64(i + 1)) or { panic(err) }
+		assert pane.active_editor_state.editor.lease.strong_count() == 1
+		assert pane.owner.strong_count() == 1
+		assert pane.apply(completion)
+		assert pane.owner.strong_count() == 1
+		assert snapshot.storage.strong_count() == 4
+	}
+	return weak
+}
+
+fn test_consumed_job_releases_editor_on_early_error_paths() {
+	snapshot := new_snapshot('h\nv')!
+	app := new_app([editor_record(1, 'data.csv', snapshot.clone(), true)])
+	mut pane := new_preview(new_editor(1), Subscription{})
+	old := pane.parse_from_active_editor(false, 0)
+	latest := pane.parse_from_active_editor(false, 1)
+	assert pane.active_editor_state.editor.lease.strong_count() == 3
+	if _ := run_between(old, &app, 1, 2) {
+		assert false
+	} else {
+		assert err.msg() == 'parse task cancelled'
+	}
+	assert pane.active_editor_state.editor.lease.strong_count() == 2
+	if _ := run_between(latest, &app, 0, 2) {
+		assert false
+	} else {
+		assert err.msg() == 'parse debounce timer has not elapsed'
+	}
+	assert pane.active_editor_state.editor.lease.strong_count() == 1
+	invalid_clock_job := pane.parse_from_active_editor(false, 0)
+	if _ := run_between(invalid_clock_job, &app, 20, 10) {
+		assert false
+	} else {
+		assert err.msg() == 'invalid parse clock readings'
+	}
+	assert pane.active_editor_state.editor.lease.strong_count() == 1
+	assert snapshot.storage.strong_count() == 2
+}
+
+fn test_rejected_completions_release_owned_table_snapshots() {
+	snapshot := new_snapshot('h\nv')!
+	app := new_app([editor_record(1, 'data.csv', snapshot.clone(), true)])
+	mut pane := new_preview(new_editor(1), Subscription{})
+	job := pane.parse_from_active_editor(false, 0)
+	completion := run_between(job, &app, 1, 2)!
+	assert snapshot.storage.strong_count() == 4
+	newer_job := pane.parse_from_active_editor(false, 1)
+	assert !pane.apply(completion)
+	assert snapshot.storage.strong_count() == 2
+	drop_owned(newer_job)
+	other := new_preview(new_editor(1), Subscription{})
+	foreign_completion := ParseCompletion{
+		request_id:  pane.request_id
+		view:        other.owner.downgrade()
+		cancelled:   arc.new_atomic(false)
+		single_file: true
+		contents:    from_buffer_with_delimiter(&snapshot, `,`)
+	}
+	assert snapshot.storage.strong_count() == 4
+	assert !pane.apply(foreign_completion)
+	assert snapshot.storage.strong_count() == 2
+	owner := arc.new(PaneToken{})
+	orphaned_completion := ParseCompletion{
+		request_id:  pane.request_id
+		view:        owner.downgrade()
+		cancelled:   arc.new_atomic(false)
+		single_file: true
+		contents:    from_buffer_with_delimiter(&snapshot, `,`)
+	}
+	drop_owned(owner)
+	assert !pane.apply(orphaned_completion)
+	assert snapshot.storage.strong_count() == 2
+}
