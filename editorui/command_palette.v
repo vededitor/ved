@@ -67,6 +67,7 @@ const command_specs = [
 	CommandSpec{ .reveal_project_file, 'Reveal Active File in Project', '' },
 	CommandSpec{ .refresh_project, 'Refresh Project Tree', 'F5' },
 	CommandSpec{ .toggle_wrap, 'Toggle Soft Wrap', 'Ctrl+Alt+Z' },
+	CommandSpec{ .toggle_line_numbers, 'Toggle Line Numbers', '' },
 	CommandSpec{ .toggle_relative_line_numbers, 'Toggle Relative Line Numbers', '' },
 	CommandSpec{ .toggle_comment, 'Toggle Line Comment', 'Ctrl+/' },
 	CommandSpec{ .toggle_block_comment, 'Toggle Block Comment', '' },

@@ -5,8 +5,6 @@ module editorui
 import editorapp
 import editorplatform
 
-const editor_gutter_width = 64
-
 const background = editorplatform.Color{ r: 0.075, g: 0.085, b: 0.11 }
 const panel = editorplatform.Color{ r: 0.115, g: 0.13, b: 0.165 }
 const foreground = editorplatform.Color{ r: 0.88, g: 0.9, b: 0.94 }
@@ -26,8 +24,7 @@ pub fn (mut editor Editor) frame() ! {
 	if !editor.window.is_headless() { editor.window.set_title(&window_title)! }
 	editor.draw_tabs()!
 	editor.draw_project()!
-	left := editor.project_width()
-	viewport := editorplatform.Rect{ x: left + editor_gutter_width, y: 48, width: editor.text_view_width(), height: fmax(1, f64(editor.height) - 82) }
+	viewport := editorplatform.Rect{ x: editor.text_view_left(), y: 48, width: editor.text_view_width(), height: fmax(1, f64(editor.height) - 82) }
 	lines := editor.visible_display_lines()!
 	defer { drop_owned(lines) }
 	editor.window.push_clip(viewport)!
@@ -99,20 +96,7 @@ pub fn (mut editor Editor) frame() ! {
 		}
 	}
 	editor.window.pop_clip()!
-	editor.window.push_clip(editorplatform.Rect{ x: left, y: 48, width: 57, height: viewport.height })!
-	relative := editor.tabs[active].relative_numbers
-	for index, line in lines {
-		if line.start > 0 { continue }
-		row_number := if relative && line.row != cursor.row {
-			imax(line.row - cursor.row, cursor.row - line.row)
-		} else {
-			line.row + 1
-		}
-		number := row_number.str()
-		metrics := editor.window.measure_text(&number, 12)!
-		editor.window.draw_text(&number, left + 48 - metrics.width, viewport.y + 2 + f64(index) * editor.line_height, 12, muted)!
-	}
-	editor.window.pop_clip()!
+	editor.draw_line_numbers(&lines, cursor.row, viewport)!
 	control := editor.line_ending_control()
 	editor.window.fill_rect(editorplatform.Rect{ x: 0, y: control.y, width: editor.width, height: control.height }, panel)!
 	disk_status := editor.tabs[active].document.disk_status()
@@ -137,6 +121,26 @@ pub fn (mut editor Editor) frame() ! {
 	editor.needs_redraw = false
 }
 
+fn (mut editor Editor) draw_line_numbers(lines &[]DisplayLine, cursor_row int, viewport editorplatform.Rect) ! {
+	active := editor.active_tab
+	if editor.tabs[active].hide_line_numbers { return }
+	left := editor.project_width()
+	editor.window.push_clip(editorplatform.Rect{ x: left, y: viewport.y, width: 57, height: viewport.height })!
+	relative := editor.tabs[active].relative_numbers
+	for index, line in lines {
+		if line.start > 0 { continue }
+		row_number := if relative && line.row != cursor_row {
+			imax(line.row - cursor_row, cursor_row - line.row)
+		} else {
+			line.row + 1
+		}
+		number := row_number.str()
+		metrics := editor.window.measure_text(&number, 12)!
+		editor.window.draw_text(&number, left + 48 - metrics.width, viewport.y + 2 + f64(index) * editor.line_height, 12, muted)!
+	}
+	editor.window.pop_clip()!
+}
+
 fn syntax_color(kind editorapp.SyntaxKind) u32 {
 	return match kind {
 		.keyword { u32(0xc7a5fa) }
@@ -157,7 +161,7 @@ fn (mut editor Editor) draw_range(text &string, start int, end int, y f64, color
 		b - a
 	}))
 	editor.window.fill_rect(editorplatform.Rect{
-		x:      editor.project_width() + editor_gutter_width + fmin(a, b) - editor.tabs[editor.active_tab].scroll_x
+		x:      editor.text_view_left() + fmin(a, b) - editor.tabs[editor.active_tab].scroll_x
 		y:      y
 		width:  width
 		height: editor.line_height

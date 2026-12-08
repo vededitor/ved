@@ -17,6 +17,7 @@ mut:
 	scroll_column     int
 	scroll_x          f64
 	soft_wrap         bool
+	hide_line_numbers bool
 	relative_numbers  bool
 	caret_at_wrap_end bool
 }
@@ -33,6 +34,7 @@ fn (mut editor Editor) remember_closed_tab(index int) {
 		scroll_column:     tab.scroll_column
 		scroll_x:          tab.scroll_x
 		soft_wrap:         tab.soft_wrap
+		hide_line_numbers: tab.hide_line_numbers
 		relative_numbers:  tab.relative_numbers
 		caret_at_wrap_end: tab.caret_at_wrap_end
 	}
@@ -82,6 +84,7 @@ fn (closed &ClosedFileTab) read_tab() !Tab {
 		scroll_column:     closed.scroll_column
 		scroll_x:          closed.scroll_x
 		soft_wrap:         closed.soft_wrap
+		hide_line_numbers: closed.hide_line_numbers
 		relative_numbers:  closed.relative_numbers
 		caret_at_wrap_end: closed.caret_at_wrap_end
 	}

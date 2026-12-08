@@ -25,8 +25,8 @@ struct MouseHit implements Copy {
 fn (mut editor Editor) begin_mouse_selection(event &editorplatform.Event) ! {
 	active := editor.active_tab
 	extend := event.modifiers & editorplatform.mod_shift != 0
-	gutter_x := editor.project_width()
-	from_gutter := !extend && event.x >= gutter_x && event.x < gutter_x + editor_gutter_width
+	from_gutter := !extend && !editor.tabs[active].hide_line_numbers
+		&& event.x >= editor.project_width() && event.x < editor.text_view_left()
 	mode := if from_gutter || (!extend && event.click_count >= 3) {
 		MouseSelectionMode.line
 	} else if !extend && event.click_count == 2 {
@@ -79,7 +79,7 @@ fn (mut editor Editor) mouse_hit(x f64, y f64, mode MouseSelectionMode) !MouseHi
 	}
 	text := editor.display_text(line)
 	defer { drop_owned(text) }
-	local_x := fmax(0, x - editor.project_width() - editor_gutter_width + editor.tabs[active].scroll_x)
+	local_x := fmax(0, x - editor.text_view_left() + editor.tabs[active].scroll_x)
 	mut index := editor.window.hit_test(&text, editor.font_size, local_x)!
 	if mode == .word {
 		// A click on the trailing half of a grapheme can resolve to the next

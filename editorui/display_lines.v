@@ -22,8 +22,13 @@ fn (line DisplayLine) precedes(other DisplayLine) bool {
 	return line.row < other.row || (line.row == other.row && line.start < other.start)
 }
 
+fn (editor &Editor) text_view_left() int {
+	inset := if editor.tabs[editor.active_tab].hide_line_numbers { 12 } else { 64 }
+	return editor.project_width() + inset
+}
+
 fn (editor &Editor) text_view_width() f64 {
-	return fmax(1, f64(editor.width - editor.project_width() - editor_gutter_width - 8))
+	return fmax(1, f64(editor.width - editor.text_view_left() - 8))
 }
 
 fn (mut editor Editor) display_line(row int, column int) !DisplayLine {

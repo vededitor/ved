@@ -207,6 +207,7 @@ fn main() {
 	check_line_endings(&root) or { panic(err) }
 	check_soft_wrap(&root) or { panic(err) }
 	check_relative_line_numbers(&root) or { panic(err) }
+	check_toggle_line_numbers(&root) or { panic(err) }
 	check_search_options() or { panic(err) }
 	check_case_insensitive_search() or { panic(err) }
 	check_use_selection_for_find() or { panic(err) }

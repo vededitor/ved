@@ -84,6 +84,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Move or extend a selection | Arrows, Home/End, Page Up/Down; hold Shift to extend |
 | Move between the first non-whitespace character and column zero | Home |
 | Toggle soft wrap in the active tab | Ctrl+Alt+Z |
+| Show or hide line numbers in the active tab | **Toggle Line Numbers** in the Command Palette |
 | Toggle relative line numbers in the active tab | **Toggle Relative Line Numbers** in the Command Palette |
 | Move or extend a selection by word | Ctrl+Left/Right on Linux, Option+Left/Right on macOS. Hold Shift to extend. |
 | Move or extend a selection by subword | Ctrl+Alt+Left/Right. Hold Shift to extend. |
@@ -242,8 +243,8 @@ The editor keeps up to 20 recently closed file tabs in the current window.
 Use **Reopen Closed Tab** to reopen the latest one, or run **Recently Closed
 Tabs** from the Command Palette to search the list by filename or path. Press
 Enter or click a result to reopen it. The editor reads the current file from
-disk and restores the tab's place, caret, selection, soft wrap, and relative line
-number settings. If the file is already open, the editor focuses its existing
+disk and restores the tab's place, caret, selection, soft wrap, and line number
+settings. If the file is already open, the editor focuses its existing
 buffer. If opening a result fails, the picker stays open so you can choose
 another tab.
 
@@ -279,6 +280,10 @@ With **Toggle Relative Line Numbers** enabled, the gutter shows how many
 document lines separate each line from the caret. The caret line keeps its
 absolute number. Soft-wrapped continuations have no separate number, and
 Go to Line still uses absolute numbers.
+
+**Toggle Line Numbers** hides the gutter for the active tab and makes more
+room for text. Ctrl+I still selects whole lines. Showing the gutter again
+restores the tab's absolute or relative numbering mode.
 
 Typing `(`, `[` or `{` at the end of a line or before whitespace or a separator
 inserts both brackets and places the caret between them. Type the closing
@@ -758,6 +763,12 @@ wrapping and reopened tabs. A live X11 check verified the gutter labels before
 and after moving the caret. The AppKit suite, ownership checks, and ASan/UBSan
 passed with unmodified upstream **V 0.5.3 b59eaa0** at source revision
 `b59eaa0cd6a157a9931b6ccf15042e5ec9f4c96b`.
+
+Toggle Line Numbers passed macOS and Linux arm64 integration tests for soft
+wrap, mouse hit testing, and reopening tabs. A live X11 check edited text in
+the space freed by the gutter. The macOS AppKit suite, ownership checks, and
+ASan/UBSan passed with unmodified upstream **V 0.5.3 66ff4e3** at source revision
+`66ff4e3d0c477bf75351971e905eca7f1eb45645`.
 
 Open-file monitoring passed document and application tests, live macOS
 AppKit and Linux arm64 X11 tests, ownership checks, and ASan/UBSan with

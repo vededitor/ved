@@ -145,6 +145,56 @@ fn check_relative_line_numbers(root &string) ! {
 	println('editor integration: relative gutter numbers render across wraps and are restored per tab')
 }
 
+fn check_toggle_line_numbers(root &string) ! {
+	width := 260
+	height := 280
+	path := os.join_path(*root, 'hidden-line-numbers.txt')
+	peer := os.join_path(*root, 'visible-line-numbers.txt')
+	wrapped := 'segment '.repeat(28)
+	os.write_file(path, wrapped + '\nlast\n')!
+	os.write_file(peer, 'peer\n')!
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(width, height)!, width, height)!
+	shown := editor.window.wrap_starts(&wrapped, 16, width - 74)!
+	hidden := editor.window.wrap_starts(&wrapped, 16, width - 22)!
+	assert shown.len > 1 && hidden.len > 1 && hidden[1] > shown[1]
+	control := platform.mod_control
+	send(mut editor, `z`, control | platform.mod_alt, '')
+	send(mut editor, platform.key_down, 0, '')
+	assert editor.document().cursor == shown[1]
+	open_command_palette(mut editor, 'Toggle Line Numbers')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.status == 'Line numbers hidden' && editor.document().cursor == shown[1]
+	send(mut editor, platform.key_home, control, '')
+	send(mut editor, platform.key_down, 0, '')
+	assert editor.document().cursor == hidden[1] && !editor.document().is_dirty()
+	send(mut editor, platform.key_home, control, '')
+	editor.frame()!
+	click := platform.Event{ kind: .mouse_down, x: 13, y: 55, button: 1 }
+	release := platform.Event{ kind: .mouse_up, button: 1 }
+	editor.handle_event(&click)!
+	assert editor.document().cursor == 0 && !editor.document().has_selection()
+	editor.handle_event(&release)!
+
+	editor.open_path(peer)!
+	editor.handle_event(&click)!
+	assert editor.document().selected_text() == 'peer\n'
+	editor.handle_event(&release)!
+	editor.open_path(path)!
+	send(mut editor, `w`, control, '')
+	send(mut editor, `t`, control | platform.mod_shift, '')
+	assert editor.document().text() == wrapped + '\nlast\n'
+	send(mut editor, platform.key_home, control, '')
+	send(mut editor, platform.key_down, 0, '')
+	assert editor.document().cursor == hidden[1]
+	open_command_palette(mut editor, 'Toggle Line Numbers')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.status == 'Line numbers shown' && editor.document().cursor == hidden[1]
+	send(mut editor, platform.key_home, control, '')
+	send(mut editor, platform.key_down, 0, '')
+	assert editor.document().cursor == shown[1] && !editor.document().is_dirty()
+	println('editor integration: hiding line numbers reflows soft wraps and updates hit testing and tab restoration')
+}
+
 fn check_wrap_boundaries(mut window platform.Window) ! {
 	text := 'word e\u0301👩‍💻中 '.repeat(6)
 	stops := window.grapheme_boundaries(&text)!

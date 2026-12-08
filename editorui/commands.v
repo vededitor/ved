@@ -60,6 +60,7 @@ enum EditorCommand {
 	reveal_project_file
 	refresh_project
 	toggle_wrap
+	toggle_line_numbers
 	toggle_relative_line_numbers
 	toggle_comment
 	toggle_block_comment
@@ -331,6 +332,15 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.toggle_wrap {
 			editor.toggle_soft_wrap()
+			return
+		}
+		.toggle_line_numbers {
+			hidden := !editor.tabs[active].hide_line_numbers
+			editor.tabs[active].hide_line_numbers = hidden
+			editor.tabs[active].caret_at_wrap_end = false
+			editor.tabs[active].preferred_x = -1
+			editor.changed()
+			editor.report(if hidden { 'Line numbers hidden' } else { 'Line numbers shown' })
 			return
 		}
 		.toggle_relative_line_numbers {

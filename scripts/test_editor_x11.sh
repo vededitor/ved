@@ -884,6 +884,21 @@ for attempt in $(seq 1 25); do
     sleep 0.05
 done
 [[ "$viewport_clipboard" == $'row 30\n.' ]]
+gutter_file="$test_directory/gutter.txt"
+printf 'abc\ndef\n' > "$gutter_file"
+xdotool key --clearmodifiers ctrl+o
+xdotool type --clearmodifiers --delay 15 "$gutter_file"
+xdotool key --clearmodifiers Return
+wait_for_tab gutter.txt
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Toggle Line Numbers'
+xdotool key --clearmodifiers Return
+xdotool mousemove --window "$window_id" 249 55 click 1
+xdotool type --clearmodifiers 'X'
+xdotool key --clearmodifiers ctrl+a ctrl+c
+wait_for_clipboard $'Xabc\ndef'
+xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
+wait_for_clipboard $'abc\ndef'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi
