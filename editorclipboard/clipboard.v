@@ -24,6 +24,13 @@ pub:
 	file_path ?string @[json_null]
 	line_range ?LineRange @[json_null]
 }
+// Owned file information for one projected selection. The host may resolve a
+// file even when a range crossing excerpts cannot map to one underlying buffer.
+pub struct FileRangeMetadata implements IClone {
+pub:
+	file_path ?string
+	line_range ?LineRange
+}
 pub struct TextEntry implements IClone {pub: text string metadata ?[]ClipboardSelection}
 pub struct ImageEntry implements IClone {pub: bytes []u8 extension string}
 pub type Entry = ImageEntry | TextEntry
@@ -62,6 +69,13 @@ pub mut:
 	read_only bool
 	line_mode bool
 	buffer_id u64 = 1
+	// Native callbacks borrow this editor; adapter_id identifies their context.
+	adapter_id u64
+	file_metadata fn (&Editor,Range) FileRangeMetadata = single_buffer_file_metadata
+	display_line_end fn (&Editor,int) int = single_buffer_display_line_end
+	next_display_line_start fn (&Editor,int) int = single_buffer_next_display_line_start
+	source_buffer_id_at fn (&Editor,int) ?u64 = single_buffer_source_buffer_id
+	auto_indent_at fn (&Editor,int) bool = single_buffer_auto_indent
 	file_path ?string
 	image_directory ?string
 	file_range_available bool = true
@@ -110,12 +124,32 @@ fn (e &Editor) indent(row u32) u32 {
 	for end<e.text.len && e.text[end] in [` `,`\t`] {end++}
 	return u32(end-start)
 }
-pub fn for_buffer(len int,entire bool,range Range,e &Editor) ClipboardSelection {
-	start:=e.point(range.start);end:=e.point(range.end)
+fn single_buffer_file_metadata(e &Editor,range Range) FileRangeMetadata {
 	mut path:=?string(none)
-	if e.project_available {if p:=e.file_path {path=p.clone()}}
+	if value:=e.file_path {path=value.clone()}
+	start:=e.point(range.start)
+	end:=e.point(range.end)
 	rows:=if path!=none && e.file_range_available {?LineRange(LineRange{start.row,end.row})} else {?LineRange(none)}
-	return ClipboardSelection{len:len,is_entire_line:entire,first_line_indent:e.indent(start.row),file_path:path,line_range:rows}
+	return FileRangeMetadata{file_path:path,line_range:rows}
+}
+fn single_buffer_display_line_end(e &Editor,offset int) int {
+	row:=e.point(offset).row
+	return e.offset(Point{row,e.line_len(row)})
+}
+fn single_buffer_next_display_line_start(e &Editor,offset int) int {
+	return e.offset(Point{e.point(offset).row+1,0})
+}
+fn single_buffer_source_buffer_id(e &Editor,_ int) ?u64 {
+	if e.buffer_id==0 {return none}
+	return e.buffer_id
+}
+fn single_buffer_auto_indent(e &Editor,_ int) bool {return e.auto_indent_on_paste}
+pub fn for_buffer(len int,entire bool,range Range,e &Editor) ClipboardSelection {
+	start:=e.point(range.start)
+	location:=if e.project_available {e.file_metadata(e,range)} else {FileRangeMetadata{}}
+	// The source only records rows when project lookup resolved an absolute path.
+	rows:=if location.file_path!=none {location.line_range} else {?LineRange(none)}
+	return ClipboardSelection{len:len,is_entire_line:entire,first_line_indent:e.indent(start.row),file_path:location.file_path,line_range:rows}
 }
 fn (e &Editor) metadata_clone(metadata ?[]ClipboardSelection) ?[]ClipboardSelection {
 	if data:=metadata {return data.clone()}
@@ -152,7 +186,7 @@ fn (mut e Editor) apply_edits(edits []Edit,autoindent bool,original []?u32,colla
 			selected<<Selection{start:translate_offset(selection.start,&edits,true),end:translate_offset(selection.end,&edits,true),reversed:selection.reversed}
 		}
 	}
-	e.text=output.str();e.selections=selected
+	e.text=output.str();e.selections=normalized_selections(selected)
 	// The native Buffer::edit adapter consumes these exact indentation settings.
 	// This in-memory buffer applies raw text; syntax-aware indentation is external.
 	e.last_batch=EditBatch{edits:edits,autoindent:autoindent,original_indent_columns:original}
@@ -177,7 +211,9 @@ pub fn (mut e Editor) do_paste(text &string,metadata ?[]ClipboardSelection,entir
 	mut indent_mode:=text.len>0
 	mut collapse:=true
 	if selections:=metadata {
-		collapse=false;indent_mode=e.auto_indent_on_paste
+		collapse=false
+		cursor_offset:=if e.selections.len>0 {e.selections[e.selections.len-1].head()} else {0}
+		indent_mode=e.auto_indent_at(&e,cursor_offset)
 		mut all_entire:=true
 		for item in selections {if !item.is_entire_line {all_entire=false}}
 		first_indent:=if selections.len>0 {?u32(selections[0].first_line_indent)} else {?u32(none)}
@@ -228,7 +264,14 @@ pub:
 	path string
 	bytes []u8
 }
-pub fn (job &ImagePasteJob) editor_alive() bool {return job.lifetime.upgrade()!=none}
+pub fn (job &ImagePasteJob) editor_alive() bool {
+	if value:=job.lifetime.upgrade() {
+		mut owner:=value
+		owner.drop()
+		return true
+	}
+	return false
+}
 pub fn (job ImagePasteJob) finish(mut editor Editor,services &Services) ! {
 	services.create_image(services.id,&job.path,&job.bytes)!
 	owner:=job.lifetime.upgrade() or {return error('editor was released before image insertion')}
@@ -285,6 +328,25 @@ pub fn (mut e Editor) take_snippet() ?SnippetRequest {result:=e.last_snippet;e.l
 fn item_for_text(text string,metadata []ClipboardSelection) ClipboardItem {
 	return ClipboardItem{entries:[Entry(TextEntry{text:text,metadata:metadata})]}
 }
+fn normalized_selections(selections []Selection) []Selection {
+	mut result:=[]Selection{cap:selections.len}
+	for selection in selections {
+		if result.len>0 {
+			previous:=result[result.len-1]
+			// Native should_merge leaves adjacent nonempty ranges distinct, but
+			// merges overlap, equal starts, and cursors on a shared boundary.
+			overlap:=selection.start<previous.end || selection.start==previous.start
+			cursor_boundary:=(selection.is_empty() || previous.is_empty()) && selection.start==previous.end
+			if overlap || cursor_boundary {
+				end:=if selection.end>previous.end {selection.end} else {previous.end}
+				result[result.len-1]=Selection{start:previous.start,end:end,reversed:previous.reversed}
+				continue
+			}
+		}
+		result<<selection
+	}
+	return result
+}
 pub fn (mut e Editor) cut_common(cut_empty_line bool) ClipboardItem {
 	mut result:=strings.new_builder(64)
 	mut selections:=[]Selection{cap:e.selections.len}
@@ -303,9 +365,12 @@ pub fn (mut e Editor) cut_common(cut_empty_line bool) ClipboardItem {
 		result.write_string(e.text[start..end])
 		metadata<<for_buffer(end-start,entire,Range{start,end},&e)
 		selections<<Selection{start:start,end:end,reversed:selection.reversed}
-		edits<<Edit{range:Range{start,end}}
 	}
-	e.transactions++;e.selections=selections
+	// Native select() coalesces expanded ranges before insert("") deletes them.
+	// Clipboard text/metadata still describe every original selection.
+	normalized:=normalized_selections(selections)
+	for selection in normalized {edits<<Edit{range:Range{selection.start,selection.end}}}
+	e.transactions++;e.selections=normalized
 	e.apply_edits(edits,false,[]?u32{},true)
 	return item_for_text(result.str(),metadata)
 }
@@ -328,23 +393,26 @@ pub fn kill_ring_metadata_for_text(metadata []ClipboardSelection,text_len int) ?
 	return [ClipboardSelection{len:text_len,first_line_indent:metadata[0].first_line_indent}]
 }
 pub fn (mut e Editor) kill_ring_cut(mut cx ClipboardContext) {
-	if e.read_only || e.selections.len==0 || e.buffer_id==0 {return}
+	if e.read_only || e.selections.len==0 {return}
 	first:=e.selections[0];point:=e.point(first.start)
+	buffer_id:=e.source_buffer_id_at(&e,first.start) or {return}
 	can_append:=e.selections.len==1 && first.is_empty()
 	mut selections:=[]Selection{cap:e.selections.len}
 	for s in e.selections {
 		mut end:=s.end
-		if s.is_empty() {end=e.offset(Point{e.point(end).row,e.line_len(e.point(end).row)})}
-		if s.start==end {end=e.offset(Point{e.point(end).row+1,0})}
+		if s.is_empty() {end=e.display_line_end(&e,end)}
+		if s.start==end {end=e.next_display_line_start(&e,end)}
 		selections<<Selection{start:s.start,end:end,reversed:s.reversed}
 	}
-	e.selections=selections
+	// Native move_with normalizes the expanded display selections before the
+	// clipboard capture. Keep the original selection count for can_append.
+	e.selections=normalized_selections(selections)
 	item:=e.cut_common(false)
 	for entry in item.entries {
 		if entry is TextEntry {
 			mut text:=entry.text.clone();mut metadata:=metadata_of(&entry)
 			if previous:=cx.ring_snapshot() {
-				if can_append && previous.can_append && previous.buffer_id==e.buffer_id && previous.row==point.row && previous.column==point.column {
+				if can_append && previous.can_append && previous.buffer_id==buffer_id && previous.row==point.row && previous.column==point.column {
 					mut entries:=[]ClipboardSelection{}
 					if prior:=previous.metadata {entries<<prior.clone()}
 					if current:=metadata {entries<<current.clone()}
@@ -352,7 +420,7 @@ pub fn (mut e Editor) kill_ring_cut(mut cx ClipboardContext) {
 					metadata=kill_ring_metadata_for_text(entries,text.len)
 				}
 			}
-			cx.ring=KillRing{text:text,metadata:metadata,row:point.row,column:point.column,buffer_id:e.buffer_id,can_append:can_append}
+			cx.ring=KillRing{text:text,metadata:metadata,row:point.row,column:point.column,buffer_id:buffer_id,can_append:can_append}
 			return
 		}
 	}

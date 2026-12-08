@@ -106,6 +106,11 @@ fn test_cut_full_line_and_mixed_selection_separators() {
 	mixed.read_only=true;assert mixed.cut()==none
 	mut line_mode:=new_editor('aa\nbb\ncc'.to_owned(),[Selection{start:1,end:3}]);line_mode.line_mode=true
 	assert text_entry(line_mode.cut_common(true)).text=='aa\n'
+	mut same_line:=new_editor('abc\ndef'.to_owned(),[Selection{start:1,end:1},Selection{start:2,end:2}])
+	duplicated:=text_entry(same_line.cut() or {panic('cut')})
+	assert duplicated.text=='abc\nabc\n' && same_line.text=='def'
+	assert same_line.selections==[Selection{start:0,end:0}]
+	assert (duplicated.metadata or {panic('metadata')}).len==2
 }
 
 fn test_copy_last_line_and_trim_fallback() {
@@ -173,8 +178,15 @@ fn orphaned_job() ImagePasteJob {
 	mut e:=image_editor();item:=image_clipboard()
 	return e.paste_item(&item,&Services{path_exists:occupied_images}) or {panic('job')}
 }
+fn orphaned_job_after_probe() ImagePasteJob {
+	mut e:=image_editor();item:=image_clipboard()
+	job:=e.paste_item(&item,&Services{path_exists:occupied_images}) or {panic('job')}
+	assert job.editor_alive()
+	return job
+}
 fn test_image_errors_and_weak_editor_expiry() {
 	orphan:=orphaned_job();assert !orphan.editor_alive()
+	probed:=orphaned_job_after_probe();assert !probed.editor_alive()
 	mut replacement:=image_editor()
 	services:=Services{path_exists:occupied_images,create_image:create_image_for_test}
 	if _:=orphan.finish(mut replacement,&services) {assert false} else {assert err.msg().contains('released')}
@@ -196,4 +208,123 @@ fn test_clipboard_text_diff_and_readonly_image_guards() {
 	assert empty.diff_clipboard_with_selection(&item)==none
 	no_text:=ClipboardItem{entries:[Entry(ImageEntry{bytes:[u8(1)],extension:'png'})]}
 	assert e.diff_clipboard_with_selection(&no_text)==none
+}
+
+fn excerpt_metadata_for_test(e &Editor,range Range) FileRangeMetadata {
+	assert e.adapter_id==71 && e.project_available
+	start:=e.point(range.start)
+	end:=e.point(range.end)
+	if range.start<6 {
+		rows:=if range.end<=6 {?LineRange(LineRange{start.row+10,end.row+10})} else {?LineRange(none)}
+		return FileRangeMetadata{file_path:'/project/first_${e.adapter_id}.v',line_range:rows}
+	}
+	return FileRangeMetadata{file_path:'/project/second_${e.adapter_id}.v',line_range:LineRange{start.row-2+200,end.row-2+200}}
+}
+fn copied_excerpt_item() ClipboardItem {
+	mut e:=new_editor('a1\na2\nb1\nb2'.to_owned(),[Selection{start:0,end:2},Selection{start:9,end:11}])
+	e.adapter_id=71;e.project_available=true;e.singleton=false
+	e.file_path='/wrong-global-file.v'.to_owned()
+	e.file_metadata=excerpt_metadata_for_test
+	return e.copy()
+}
+fn test_clipboard_metadata_projects_each_excerpt_and_owns_paths() {
+	entry:=text_entry(copied_excerpt_item())
+	assert entry.text=='a1\nb2'
+	metadata:=entry.metadata or {panic('metadata')}
+	assert metadata.len==2
+	assert metadata[0].file_path or {panic('first path')}=='/project/first_71.v'
+	assert metadata[0].line_range or {panic('first rows')}==LineRange{10,10}
+	assert metadata[1].file_path or {panic('second path')}=='/project/second_71.v'
+	assert metadata[1].line_range or {panic('second rows')}==LineRange{201,201}
+	mut e:=new_editor('a1\na2\nb1\nb2'.to_owned(),[Selection{start:3,end:9}])
+	e.adapter_id=71;e.project_available=true;e.file_metadata=excerpt_metadata_for_test
+	crossing:=for_buffer(6,false,Range{3,9},&e)
+	assert crossing.file_path or {panic('crossing file')}=='/project/first_71.v'
+	assert crossing.line_range==none
+	e.project_available=false
+	unmapped:=for_buffer(6,false,Range{3,9},&e)
+	assert unmapped.file_path==none && unmapped.line_range==none
+}
+
+fn wrapped_line_end_for_test(e &Editor,offset int) int {
+	assert e.adapter_id==81 && offset in [1,2,3]
+	return 3
+}
+fn wrapped_next_start_for_test(e &Editor,offset int) int {
+	assert e.adapter_id==81 && offset==3
+	return 4
+}
+fn test_kill_ring_uses_display_boundaries_before_editing() {
+	mut e:=new_editor('abcdef\nrest'.to_owned(),[Selection{start:1,end:1}])
+	e.adapter_id=81;e.display_line_end=wrapped_line_end_for_test;e.next_display_line_start=wrapped_next_start_for_test
+	mut cx:=ClipboardContext{}
+	e.kill_ring_cut(mut cx)
+	assert e.text=='adef\nrest'
+	assert (cx.ring_snapshot() or {panic('ring')}).text=='bc'
+	assert e.last_batch.edits[0].range==Range{1,3}
+	mut end:=new_editor('abc\nrest'.to_owned(),[Selection{start:3,end:3}])
+	end.adapter_id=81;end.display_line_end=wrapped_line_end_for_test;end.next_display_line_start=wrapped_next_start_for_test
+	end.kill_ring_cut(mut cx)
+	assert end.text=='abcrest'
+	assert (cx.ring_snapshot() or {panic('ring')}).text=='\n'
+	mut overlapping:=new_editor('abcdef\nrest'.to_owned(),[Selection{start:1,end:1},Selection{start:2,end:2}])
+	overlapping.adapter_id=81;overlapping.display_line_end=wrapped_line_end_for_test
+	overlapping.kill_ring_cut(mut cx)
+	assert overlapping.text=='adef\nrest'
+	merged:=cx.ring_snapshot() or {panic('ring')}
+	assert merged.text=='bc' && !merged.can_append
+	assert (merged.metadata or {panic('metadata')}).len==1
+	mut adjacent:=new_editor('abc'.to_owned(),[Selection{start:0,end:1},Selection{start:1,end:2}])
+	adjacent.kill_ring_cut(mut cx)
+	assert adjacent.text=='c' && adjacent.selections==[Selection{start:0,end:0}]
+	separate:=cx.ring_snapshot() or {panic('ring')}
+	assert separate.text=='a\nb' && !separate.can_append
+	assert (separate.metadata or {panic('metadata')}).len==2
+}
+
+fn excerpt_buffer_id_for_test(e &Editor,offset int) ?u64 {
+	assert offset==0
+	return 1000+e.adapter_id
+}
+fn missing_buffer_id_for_test(_ &Editor,_ int) ?u64 {return none}
+fn test_kill_ring_source_buffer_identity_prevents_cross_excerpt_append() {
+	mut first:=new_editor('first'.to_owned(),[Selection{start:0,end:0}])
+	first.adapter_id=91;first.source_buffer_id_at=excerpt_buffer_id_for_test
+	mut cx:=ClipboardContext{}
+	first.kill_ring_cut(mut cx)
+	assert (cx.ring_snapshot() or {panic('ring')}).buffer_id==1091
+	mut second:=new_editor('second'.to_owned(),[Selection{start:0,end:0}])
+	second.adapter_id=92;second.source_buffer_id_at=excerpt_buffer_id_for_test
+	assert first.buffer_id==second.buffer_id
+	second.kill_ring_cut(mut cx)
+	current:=cx.ring_snapshot() or {panic('ring')}
+	assert current.text=='second' && current.buffer_id==1092
+	mut projected:=new_editor('third'.to_owned(),[Selection{start:0,end:0}])
+	projected.buffer_id=0;projected.adapter_id=93;projected.source_buffer_id_at=excerpt_buffer_id_for_test
+	projected.kill_ring_cut(mut cx)
+	assert projected.text=='' && (cx.ring_snapshot() or {panic('ring')}).buffer_id==1093
+	mut unavailable:=new_editor('retained'.to_owned(),[Selection{start:0,end:0}])
+	unavailable.source_buffer_id_at=missing_buffer_id_for_test
+	unavailable.kill_ring_cut(mut cx)
+	assert unavailable.text=='retained' && unavailable.transactions==0
+	assert (cx.ring_snapshot() or {panic('ring')}).text=='third'
+}
+
+fn auto_indent_for_last_cursor(e &Editor,offset int) bool {
+	assert e.adapter_id==101 && offset==3
+	return false
+}
+fn unexpected_auto_indent_lookup(_ &Editor,_ int) bool {panic('external paste must not read auto-indent preference')}
+fn test_metadata_paste_resolves_auto_indent_at_last_selection_head() {
+	mut e:=new_editor('ab cd'.to_owned(),[Selection{start:0,end:1},Selection{start:3,end:5,reversed:true}])
+	e.adapter_id=101;e.auto_indent_at=auto_indent_for_last_cursor
+	text:='X\nY'
+	e.do_paste(&text,[ClipboardSelection{len:1},ClipboardSelection{len:1}],true,&Services{})
+	assert e.text=='Xb Y' && !e.last_batch.autoindent
+	assert e.auto_indent_on_paste
+	mut external:=new_editor(''.to_owned(),[Selection{start:0,end:0}])
+	external.auto_indent_on_paste=false;external.auto_indent_at=unexpected_auto_indent_lookup
+	plain:='external'
+	external.do_paste(&plain,none,true,&Services{})
+	assert external.text=='external' && external.last_batch.autoindent
 }
