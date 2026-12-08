@@ -1158,6 +1158,9 @@ fn check_project_duplicate(root &string) ! {
 	open_command_palette(mut editor, 'Duplicate Project Entry')
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.project_duplicate_pending() && editor.prompt == .none
+	open_command_palette(mut editor, 'Duplicate Project Entry')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.status == 'Copying 2 project entries…'
 	send(mut editor, platform.key_escape, 0, '')
 	send(mut editor, platform.key_end, 0, '')
 	send(mut editor, 0, 0, ' during copy')
@@ -1165,7 +1168,21 @@ fn check_project_duplicate(root &string) ! {
 	assert editor.prompt == .none && editor.document().path == os.real_path(original)
 	assert editor.document().text() == 'saved and edited during copy'
 	assert os.read_file(os.join_path(project, 'plan copy.txt'))! == 'saved'
-	println('editor integration: background duplication keeps file editing responsive and selects the copy for rename when focus stays in the sidebar')
+	assert os.read_file(os.join_path(project, 'plan copy 1.txt'))! == 'saved'
+
+	reveal_active_project_file(mut editor)
+	open_command_palette(mut editor, 'Duplicate Project Entry')
+	send(mut editor, platform.key_enter, 0, '')
+	editor.open_path(os.join_path(project, 'snapshot.txt'))!
+	reveal_active_project_file(mut editor)
+	open_command_palette(mut editor, 'Duplicate Project Entry')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.status == 'Copying 2 project entries…'
+	wait_for_project_duplicate(mut editor)!
+	assert editor.prompt == .rename_project_entry
+	assert editor.document().path == os.real_path(os.join_path(project, 'snapshot copy.txt'))
+	assert os.read_file(os.join_path(project, 'plan copy 2.txt'))! == 'saved'
+	println('editor integration: concurrent project duplicates keep editing responsive and offer rename for the latest copy')
 }
 
 fn check_project_rename(root &string) ! {

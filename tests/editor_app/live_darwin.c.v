@@ -343,14 +343,22 @@ fn check_live_compact_project(directory &string) ! {
 	assert editor.document().path == os.real_path(created) && os.read_file(created)! == ''
 	assert C.zp_test_post_key(c'd', 2, 1) != 0
 	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'd', 2, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.status == 'Copying 2 project entries…'
 	wait_for_project_duplicate(mut editor)!
 	assert editor.prompt == .rename_project_entry
-	assert editor.document().path == os.real_path(os.join_path(os.dir(created), 'created copy.txt'))
+	unnumbered_copy := os.join_path(os.dir(created), 'created copy.txt')
+	numbered_copy := os.join_path(os.dir(created), 'created copy 1.txt')
+	assert os.exists(unnumbered_copy) && os.exists(numbered_copy)
+	assert editor.document().path in [os.real_path(unnumbered_copy), os.real_path(numbered_copy)]
 	send(mut editor, 0, 0, 'snapshot')
 	assert C.zp_test_post_key(c'\r', 36, 0) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .none && editor.document().path == os.real_path(os.join_path(os.dir(created), 'snapshot.txt'))
 	assert os.exists(created)
+	assert os.exists(unnumbered_copy) != os.exists(numbered_copy)
+	println('editor integration: native AppKit accepts overlapping duplicate commands and opens one rename field')
 	println('editor integration: AppKit creates nested files and folders in the inline name field')
 	println('editor integration: AppKit clicks open compact rows, collapse guides, and target individual folders')
 }

@@ -161,15 +161,9 @@ static void zed_v_remove_copy_stage_item(int parent, const char *name) {
     unlinkat(parent, name, AT_REMOVEDIR);
 }
 
-// Build the copy in the same directory and publish it with an exclusive
-// rename. A positive result means the caller can try the next copy name.
-static int zed_v_duplicate_project_entry(int parent, const char *source, const char *destination, int folder) {
-    struct stat metadata;
-    if (fstatat(parent, destination, &metadata, AT_SYMLINK_NOFOLLOW) == 0) return 1;
-    if (errno != ENOENT) return -1;
-    char stage[64];
+static int zed_v_open_duplicate_stage(int parent, char *stage, size_t capacity) {
     for (unsigned int number = 0;; ++number) {
-        snprintf(stage, sizeof(stage), ".zed-v-copy-%ld-%u", (long)getpid(), number);
+        snprintf(stage, capacity, ".zed-v-copy-%ld-%u", (long)getpid(), number);
         if (mkdirat(parent, stage, 0700) == 0) break;
         if (errno != EEXIST) return -1;
     }
@@ -178,19 +172,8 @@ static int zed_v_duplicate_project_entry(int parent, const char *source, const c
         int saved = errno;
         unlinkat(parent, stage, AT_REMOVEDIR);
         errno = saved;
-        return -1;
     }
-    int result = zed_v_copy_project_item(parent, source, staging, "entry");
-    if (result == 0) {
-        result = zed_v_rename_project_entry(staging, "entry", parent, destination, folder);
-        if (result != 0 && errno == EEXIST) result = 1;
-    }
-    int saved = errno;
-    if (result != 0) zed_v_remove_copy_stage_item(staging, "entry");
-    close(staging);
-    unlinkat(parent, stage, AT_REMOVEDIR);
-    errno = saved;
-    return result;
+    return staging;
 }
 
 typedef struct {
@@ -217,6 +200,8 @@ static void *zed_v_run_project_duplicate(void *argument) {
     ZedVProjectDuplicate *job = argument;
     const char *extension = job->source + job->stem_size;
     size_t capacity = strlen(job->source) + 32;
+    char stage[64];
+    int staging = -1;
     for (unsigned int number = 0;; ++number) {
         if (number == 0) {
             snprintf(job->destination, capacity, "%.*s copy%s", job->stem_size, job->source, extension);
@@ -224,10 +209,30 @@ static void *zed_v_run_project_duplicate(void *argument) {
             snprintf(job->destination, capacity, "%.*s copy %u%s", job->stem_size, job->source, number, extension);
         }
         if (zed_v_duplicate_name_reserved(job->reserved, job->destination)) continue;
-        int result = zed_v_duplicate_project_entry(job->parent, job->source, job->destination, job->folder);
-        if (result > 0) continue;
-        if (result < 0) job->error = errno;
+        struct stat metadata;
+        if (fstatat(job->parent, job->destination, &metadata, AT_SYMLINK_NOFOLLOW) == 0) continue;
+        if (errno != ENOENT) {
+            job->error = errno;
+            break;
+        }
+        if (staging < 0) {
+            staging = zed_v_open_duplicate_stage(job->parent, stage, sizeof(stage));
+            if (staging < 0 || zed_v_copy_project_item(job->parent, job->source, staging, "entry") != 0) {
+                job->error = errno;
+                break;
+            }
+        }
+        // Another worker may have published this name during the copy.
+        // Keep the staged entry and retry only the exclusive rename.
+        if (zed_v_rename_project_entry(staging, "entry", job->parent, job->destination, job->folder) == 0) break;
+        if (errno == EEXIST || errno == ENOTEMPTY) continue;
+        job->error = errno;
         break;
+    }
+    if (staging >= 0) {
+        if (job->error) zed_v_remove_copy_stage_item(staging, "entry");
+        close(staging);
+        unlinkat(job->parent, stage, AT_REMOVEDIR);
     }
     close(job->parent);
     atomic_store_explicit(&job->ready, 1, memory_order_release);

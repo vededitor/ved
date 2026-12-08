@@ -101,8 +101,8 @@ mut:
 	document_drag_scroll DocumentDragScroll
 	scrollbar_drag    ?ScrollbarDrag
 	project           ProjectSidebar
-	project_duplicate editorapp.ProjectDuplicate
-	follow_project_duplicate bool
+	project_duplicates []editorapp.ProjectDuplicate
+	follow_project_duplicate ?int
 	project_preferred_width ?int
 	project_resize    ?ProjectResize
 	context_menu      ContextMenu
@@ -182,7 +182,7 @@ pub fn (mut editor Editor) run_step() ! {
 		if editor.needs_redraw { editor.frame()! }
 		editor.present_file_confirmation()
 	}
-	if editor.running { editor.advance_project_duplicate() }
+	if editor.running { editor.advance_project_duplicates() }
 	now := time.sys_mono_now() / 1_000_000
 	if now - editor.last_disk_check >= 500 {
 		editor.last_disk_check = now
@@ -264,7 +264,7 @@ fn (mut editor Editor) report(message string) {
 pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 	active := editor.active_tab
 	if event.kind in [.key_down, .mouse_down, .scroll, .close] || (event.kind == .focus && !event.focused) {
-		editor.follow_project_duplicate = false
+		editor.follow_project_duplicate = none
 	}
 	if event.kind in [.close, .resize, .focus, .key_down, .mouse_down, .scroll, .mouse_leave] {
 		editor.clear_project_hover()
