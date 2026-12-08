@@ -1,0 +1,10 @@
+module main
+import gpuispring
+fn main() {
+	config := gpuispring.new_config(100, 20, 1)
+	first := gpuispring.new_animation(config).to(f32(1))
+	second := gpuispring.new_animation(config).to(f32(2))
+	assert first.target == 1 && second.target == 2
+	state := gpuispring.SpringState{}
+	assert config.step(state, 1, 0).position == config.step(state, 2, 0).position
+}

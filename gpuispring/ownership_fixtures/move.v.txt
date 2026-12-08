@@ -1,0 +1,8 @@
+module main
+import gpuispring
+fn main() {
+	builder := gpuispring.new_animation(gpuispring.new_config(100, 20, 1))
+	animation := builder.to(f32(1))
+	_ = builder.to(f32(2)) // expected: use of moved value
+	assert animation.target == 1
+}

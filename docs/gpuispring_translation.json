@@ -1,0 +1,671 @@
+{
+  "module": "gpuispring",
+  "rank": 493,
+  "source_path": "crates/gpui/src/spring.rs",
+  "source_blob": "efc878061be7c6996993a629c9917034842fc420",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      614
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl SpringConfig",
+      "source_line": 23,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "new_config"
+      ]
+    },
+    {
+      "rust": "canonical",
+      "rust_owner": "impl SpringConfig",
+      "source_line": 32,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "SpringConfig.canonical"
+      ]
+    },
+    {
+      "rust": "step",
+      "rust_owner": "impl SpringConfig",
+      "source_line": 39,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "SpringConfig.step"
+      ]
+    },
+    {
+      "rust": "step_ramp",
+      "rust_owner": "impl SpringConfig",
+      "source_line": 53,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "SpringConfig.step_ramp"
+      ]
+    },
+    {
+      "rust": "propagator",
+      "rust_owner": "impl SpringConfig",
+      "source_line": 82,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "SpringConfig.propagator"
+      ]
+    },
+    {
+      "rust": "is_settled",
+      "rust_owner": "impl SpringConfig",
+      "source_line": 142,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "SpringConfig.is_settled"
+      ]
+    },
+    {
+      "rust": "settle_time",
+      "rust_owner": "impl SpringConfig",
+      "source_line": 154,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "SpringConfig.settle_time"
+      ]
+    },
+    {
+      "rust": "target",
+      "rust_owner": "pub trait SpringTarget: 'static",
+      "source_line": 268,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "target_value"
+      ]
+    },
+    {
+      "rust": "resolve",
+      "rust_owner": "pub trait SpringTarget: 'static",
+      "source_line": 271,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "resolve_scalar",
+        "Pixels.resolve",
+        "Rems.resolve",
+        "resolve_bool",
+        "AnimationPhase.resolve"
+      ]
+    },
+    {
+      "rust": "target",
+      "rust_owner": "impl SpringTarget for f32",
+      "source_line": 278,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "target_value"
+      ]
+    },
+    {
+      "rust": "resolve",
+      "rust_owner": "impl SpringTarget for f32",
+      "source_line": 282,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "resolve_scalar"
+      ]
+    },
+    {
+      "rust": "target",
+      "rust_owner": "impl SpringTarget for Pixels",
+      "source_line": 290,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "target_value"
+      ]
+    },
+    {
+      "rust": "resolve",
+      "rust_owner": "impl SpringTarget for Pixels",
+      "source_line": 294,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "Pixels.resolve"
+      ]
+    },
+    {
+      "rust": "target",
+      "rust_owner": "impl SpringTarget for Rems",
+      "source_line": 302,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "target_value"
+      ]
+    },
+    {
+      "rust": "resolve",
+      "rust_owner": "impl SpringTarget for Rems",
+      "source_line": 306,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "Rems.resolve"
+      ]
+    },
+    {
+      "rust": "target",
+      "rust_owner": "impl SpringTarget for bool",
+      "source_line": 314,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "target_value"
+      ]
+    },
+    {
+      "rust": "resolve",
+      "rust_owner": "impl SpringTarget for bool",
+      "source_line": 318,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "resolve_bool"
+      ]
+    },
+    {
+      "rust": "clamp",
+      "rust_owner": "impl AnimationPhase",
+      "source_line": 334,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "AnimationPhase.clamp"
+      ]
+    },
+    {
+      "rust": "interpolate",
+      "rust_owner": "impl AnimationPhase",
+      "source_line": 340,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "AnimationPhase.interpolate"
+      ]
+    },
+    {
+      "rust": "interpolate_clamped",
+      "rust_owner": "impl AnimationPhase",
+      "source_line": 345,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "AnimationPhase.interpolate_clamped"
+      ]
+    },
+    {
+      "rust": "interpolate_between",
+      "rust_owner": "impl AnimationPhase",
+      "source_line": 350,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "AnimationPhase.interpolate_between"
+      ]
+    },
+    {
+      "rust": "interpolate_between_clamped",
+      "rust_owner": "impl AnimationPhase",
+      "source_line": 366,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "AnimationPhase.interpolate_between_clamped"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<f32> for AnimationPhase",
+      "source_line": 384,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "phase_from_float"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<bool> for AnimationPhase",
+      "source_line": 390,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "phase_from_bool"
+      ]
+    },
+    {
+      "rust": "target",
+      "rust_owner": "impl SpringTarget for AnimationPhase",
+      "source_line": 398,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "target_value"
+      ]
+    },
+    {
+      "rust": "resolve",
+      "rust_owner": "impl SpringTarget for AnimationPhase",
+      "source_line": 402,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "AnimationPhase.resolve"
+      ]
+    },
+    {
+      "rust": "interpolate",
+      "rust_owner": "pub trait Interpolate: Sized",
+      "source_line": 409,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "interpolate"
+      ]
+    },
+    {
+      "rust": "interpolate",
+      "rust_owner": "impl Interpolate for f32",
+      "source_line": 414,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "interpolate"
+      ]
+    },
+    {
+      "rust": "interpolate",
+      "rust_owner": "impl Interpolate for Pixels",
+      "source_line": 420,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "interpolate"
+      ]
+    },
+    {
+      "rust": "interpolate",
+      "rust_owner": "impl Interpolate for Rems",
+      "source_line": 426,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "interpolate"
+      ]
+    },
+    {
+      "rust": "interpolate",
+      "rust_owner": "impl Interpolate for Rgba",
+      "source_line": 432,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "interpolate"
+      ]
+    },
+    {
+      "rust": "interpolate",
+      "rust_owner": "impl Interpolate for Hsla",
+      "source_line": 443,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "interpolate"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl SpringAnimation<()>",
+      "source_line": 481,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "new_animation"
+      ]
+    },
+    {
+      "rust": "to",
+      "rust_owner": "impl SpringAnimation<()>",
+      "source_line": 492,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "SpringBuilder.to"
+      ]
+    },
+    {
+      "rust": "with_epsilon",
+      "rust_owner": "impl<T> SpringAnimation<T>",
+      "source_line": 512,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "SpringAnimation.with_epsilon"
+      ]
+    },
+    {
+      "rust": "playback",
+      "rust_owner": "impl<T> SpringAnimation<T>",
+      "source_line": 518,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "SpringAnimation.playback"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl<T: SpringTarget> SpringAnimation<T>",
+      "source_line": 526,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "SpringAnimation.from"
+      ]
+    },
+    {
+      "rust": "sampled_easing",
+      "rust_owner": "free",
+      "source_line": 533,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "sampled_easing"
+      ]
+    },
+    {
+      "rust": "envelope_decay_start",
+      "rust_owner": "free",
+      "source_line": 559,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "envelope_decay_start"
+      ]
+    },
+    {
+      "rust": "find_settle_time",
+      "rust_owner": "free",
+      "source_line": 567,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "find_settle_time"
+      ]
+    },
+    {
+      "rust": "duration_from_secs",
+      "rust_owner": "free",
+      "source_line": 605,
+      "file": "gpuispring/spring.v",
+      "symbols": [
+        "duration_from_secs"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 8,
+      "text": "/// The physical parameters of a damped harmonic oscillator."
+    },
+    {
+      "source_line": 9,
+      "text": "///"
+    },
+    {
+      "source_line": 10,
+      "text": "/// `stiffness` and `mass` must be finite and positive. `damping` must be finite"
+    },
+    {
+      "source_line": 11,
+      "text": "/// and non-negative."
+    },
+    {
+      "source_line": 14,
+      "text": "/// The spring stiffness, conventionally written as $k$."
+    },
+    {
+      "source_line": 16,
+      "text": "/// The viscous damping coefficient, conventionally written as $c$."
+    },
+    {
+      "source_line": 18,
+      "text": "/// The moving mass, conventionally written as $m$."
+    },
+    {
+      "source_line": 23,
+      "text": "/// Creates a spring from its physical parameters."
+    },
+    {
+      "source_line": 32,
+      "text": "/// Returns the natural angular frequency and damping ratio $(\\omega_0, \\zeta)$."
+    },
+    {
+      "source_line": 39,
+      "text": "/// Advances a spring toward a target that remains fixed for `delta_time`."
+    },
+    {
+      "source_line": 40,
+      "text": "///"
+    },
+    {
+      "source_line": 41,
+      "text": "/// This analytic step is independent of frame rate and preserves velocity,"
+    },
+    {
+      "source_line": 42,
+      "text": "/// allowing an interrupted spring to be retargeted without restarting it."
+    },
+    {
+      "source_line": 53,
+      "text": "/// Advances a spring toward a target moving at a constant velocity."
+    },
+    {
+      "source_line": 54,
+      "text": "///"
+    },
+    {
+      "source_line": 55,
+      "text": "/// A first-order hold avoids the frame-rate-dependent lag introduced by"
+    },
+    {
+      "source_line": 56,
+      "text": "/// treating a dragged target as stationary between frames."
+    },
+    {
+      "source_line": 82,
+      "text": "/// Returns the exact state-transition matrix for a constant target."
+    },
+    {
+      "source_line": 83,
+      "text": "///"
+    },
+    {
+      "source_line": 84,
+      "text": "/// Materializing this matrix is useful when many springs share the same"
+    },
+    {
+      "source_line": 85,
+      "text": "/// configuration and frame delta. A matrix must not be reused when the"
+    },
+    {
+      "source_line": 86,
+      "text": "/// frame delta changes."
+    },
+    {
+      "source_line": 142,
+      "text": "/// Tests both displacement and velocity against a positional tolerance."
+    },
+    {
+      "source_line": 143,
+      "text": "///"
+    },
+    {
+      "source_line": 144,
+      "text": "/// Velocity is compared with `epsilon * natural_frequency`, giving it the"
+    },
+    {
+      "source_line": 145,
+      "text": "/// corresponding animated-units-per-second scale."
+    },
+    {
+      "source_line": 154,
+      "text": "/// Returns a conservative time after which the spring remains settled."
+    },
+    {
+      "source_line": 155,
+      "text": "///"
+    },
+    {
+      "source_line": 156,
+      "text": "/// An undamped spring has no finite settling time and returns"
+    },
+    {
+      "source_line": 157,
+      "text": "/// [`Duration::MAX`]."
+    },
+    {
+      "source_line": 250,
+      "text": "/// The instantaneous position and velocity of a spring."
+    },
+    {
+      "source_line": 253,
+      "text": "/// The current value in the animated unit."
+    },
+    {
+      "source_line": 255,
+      "text": "/// The current value's change per second."
+    },
+    {
+      "source_line": 259,
+      "text": "/// A value that can be targeted by a one-dimensional spring."
+    },
+    {
+      "source_line": 260,
+      "text": "///"
+    },
+    {
+      "source_line": 261,
+      "text": "/// Implementations may project the spring coordinate into a richer output,"
+    },
+    {
+      "source_line": 262,
+      "text": "/// allowing a discrete state or a path through a multidimensional value to be"
+    },
+    {
+      "source_line": 263,
+      "text": "/// driven by one spring."
+    },
+    {
+      "source_line": 265,
+      "text": "/// The value supplied to the spring animator."
+    },
+    {
+      "source_line": 268,
+      "text": "/// Returns the target in the spring's coordinate space."
+    },
+    {
+      "source_line": 271,
+      "text": "/// Projects a spring coordinate into the animated output."
+    },
+    {
+      "source_line": 323,
+      "text": "/// A potentially overshooting coordinate within an animation."
+    },
+    {
+      "source_line": 324,
+      "text": "///"
+    },
+    {
+      "source_line": 325,
+      "text": "/// Phases are not restricted to 0..1. Multi-stage animations can assign each"
+    },
+    {
+      "source_line": 326,
+      "text": "/// stage its own coordinate and interpolate over ranges such as 1..=2."
+    },
+    {
+      "source_line": 329,
+      "text": "/// The unbounded phase coordinate."
+    },
+    {
+      "source_line": 334,
+      "text": "/// Restricts this phase to the bounds of a range."
+    },
+    {
+      "source_line": 340,
+      "text": "/// Interpolates between values using 0 and 1 as their phase coordinates."
+    },
+    {
+      "source_line": 345,
+      "text": "/// Interpolates between values without extrapolating beyond 0 and 1."
+    },
+    {
+      "source_line": 350,
+      "text": "/// Interpolates between values assigned to arbitrary phase coordinates."
+    },
+    {
+      "source_line": 366,
+      "text": "/// Interpolates over arbitrary phase coordinates without extrapolating."
+    },
+    {
+      "source_line": 407,
+      "text": "/// A value that supports linear interpolation and extrapolation."
+    },
+    {
+      "source_line": 409,
+      "text": "/// Resolves the value at `phase`, where 0 is `from` and 1 is `to`."
+    },
+    {
+      "source_line": 454,
+      "text": "/// Controls how a spring advances and resolves its presentation value."
+    },
+    {
+      "source_line": 457,
+      "text": "/// Advances toward the latest target, preserving velocity across retargets."
+    },
+    {
+      "source_line": 460,
+      "text": "/// Holds the current position and velocity until playback resumes."
+    },
+    {
+      "source_line": 462,
+      "text": "/// Holds the current position and discards velocity."
+    },
+    {
+      "source_line": 464,
+      "text": "/// Snaps to the latest target and discards velocity."
+    },
+    {
+      "source_line": 466,
+      "text": "/// Returns to the initial value and discards velocity."
+    },
+    {
+      "source_line": 470,
+      "text": "/// A stateful spring animation targeting a value or projected path."
+    },
+    {
+      "source_line": 481,
+      "text": "/// Creates a spring animation builder."
+    },
+    {
+      "source_line": 492,
+      "text": "/// Sets the value or path targeted by this spring."
+    },
+    {
+      "source_line": 512,
+      "text": "/// Sets the settling tolerance in the target's scalar coordinate space."
+    },
+    {
+      "source_line": 518,
+      "text": "/// Sets how the spring advances or resolves its current value."
+    },
+    {
+      "source_line": 526,
+      "text": "/// Sets the coordinate used when this element has no prior spring state."
+    },
+    {
+      "source_line": 533,
+      "text": "/// Adapts a spring starting at zero with no velocity to GPUI's duration-based easing API."
+    },
+    {
+      "source_line": 534,
+      "text": "///"
+    },
+    {
+      "source_line": 535,
+      "text": "/// The returned easing can overshoot the normalized 0..1 output range. Retargeting"
+    },
+    {
+      "source_line": 536,
+      "text": "/// this duration-based form restarts the spring; use [`SpringConfig::step`] when"
+    },
+    {
+      "source_line": 537,
+      "text": "/// preserving velocity matters."
+    }
+  ]
+}

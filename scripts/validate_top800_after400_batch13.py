@@ -60,8 +60,14 @@ def main():
     compiler = Path(configured).resolve()
     if compiler.name != 'v_ownership':
         raise SystemExit('Set V_COMPILER to the explicitly built upstream v_ownership executable. The regular v launcher delegates to a separate cached checker whose identity this report cannot establish.')
-    launcher_version = subprocess.check_output([str(compiler.parent / 'v'), '-version'], text=True, env=env).strip()
     revision = subprocess.check_output(['git', '-C', str(compiler.parent), 'rev-parse', 'HEAD'], text=True).strip()
+    launcher = compiler.parent / 'v'
+    launcher_version = (subprocess.check_output([str(launcher), '-version'], text=True, env=env).strip()
+                        if launcher.is_file() else None)
+    source_version_match = re.search(r"const v_version = '([^']+)'",
+                                    (compiler.parent / 'cmd/v/v.v').read_text())
+    assert source_version_match, 'upstream compiler version declaration is missing'
+    source_version = source_version_match.group(1)
     # The current internal ownership driver has no version command. Ask the
     # actual compiler to emit its embedded source hash; @VHASH alone refers to
     # the vc bootstrap revision, whereas @VCURRENTHASH identifies this build.
@@ -72,8 +78,9 @@ def main():
                     '-o', str(identity_program), str(identity_source)], check=True, env=env)
     embedded_revision, bootstrap_revision = subprocess.check_output([str(identity_program)], text=True, env=env).splitlines()
     assert embedded_revision and revision.startswith(embedded_revision), 'ownership compiler was built from a different V revision'
-    assert revision[:7] in launcher_version, 'launcher version does not identify current source'
-    version = launcher_version
+    if launcher_version is not None:
+        assert revision[:7] in launcher_version, 'launcher version does not identify current source'
+    version = launcher_version or f'V {source_version} {embedded_revision} (direct ownership driver)'
     subprocess.run(['git', '-C', str(compiler.parent), 'diff', '--quiet'], check=True)
     subprocess.run(['git', '-C', str(compiler.parent), 'diff', '--cached', '--quiet'], check=True)
     selection = selection_identity()
@@ -91,7 +98,7 @@ def main():
                   validator_sha256=digest(__file__), execution_model='fresh_execution',
                   validation_input_fingerprints=input_fingerprints, selection_identity=selection,
                   compiler=dict(version=version, launcher_version=launcher_version, revision=revision, upstream_modified=False,
-                      entrypoint=compiler.name, embedded_revision=embedded_revision, bootstrap_revision=bootstrap_revision, version_source="launcher -version with internal compiler @VCURRENTHASH verification",
+                      entrypoint=compiler.name, embedded_revision=embedded_revision, bootstrap_revision=bootstrap_revision, version_source="Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
                       executable_sha256=hashlib.sha256(compiler.read_bytes()).hexdigest(),
                       ownership_executable_sha256=hashlib.sha256((compiler.parent / 'v_ownership').read_bytes()).hexdigest()),
                   normalized_environment={name: env[name] for name in

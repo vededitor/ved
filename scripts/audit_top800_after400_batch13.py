@@ -2,6 +2,7 @@
 """Check the twenty after-400 ports against the pinned production source inventory."""
 from __future__ import annotations
 import argparse
+import ast
 import hashlib
 import json
 from pathlib import Path
@@ -135,6 +136,21 @@ def audit(source_root, selected):
         for line, comment in comments:
             for part in comment.splitlines():
                 assert part.strip() in corpus, (module, 'missing comment', line, part)
+        if module == 'vimdigraph':
+            # This source contains a data declaration, not Rust functions. Check
+            # all triples and their order instead of inventing function coverage.
+            rust_data = [ast.literal_eval(line.strip().rstrip(','))
+                         for line in raw.decode().splitlines()
+                         if line.strip().startswith('(')]
+            expected_data = [(ord(first), ord(second), value) for first, second, value in rust_data]
+            translated = (ROOT / module / 'default.v').read_text()
+            v_data = [tuple(int(part, 16) for part in values) for values in re.findall(
+                r'Digraph\s*\{\s*rune\((0x[0-9a-f]+)\),?\s*rune\((0x[0-9a-f]+)\),?\s*u32\((0x[0-9a-f]+)\),?\s*\}',
+                translated)]
+            assert v_data == expected_data, (module, 'constant table differs from the pinned source')
+            assert len(v_data) == spec['targets'][0]['entry_count'] == 1363
+            assert spec['targets'][0]['kind'] == 'constant_table'
+            assert spec['targets'][0]['rust'] == 'DEFAULT_DIGRAPHS'
         rows.append(dict(rank=rank, module=module, source_path=spec['source_path'],
                          source_blob=blob, production_functions=len(mapped),
                          production_comment_tokens=len(comments), passed=True))
