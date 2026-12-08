@@ -1,0 +1,13 @@
+module main
+import themecolors
+fn main() {
+	colors := themecolors.ThemeColors{text: themecolors.rgba(0xff00ffff)}
+	mut iterator := colors.iter()
+	first := iterator.next() or { panic('missing') }
+	assert first.field == .border
+	app := themecolors.new_app(themecolors.new_theme_styles(colors.clone()))
+	other := app.clone()
+	assert app.strong_count() == 2
+	assert other.colors().color(.text) == colors.color(.text)
+	assert themecolors.all_theme_colors(&app).len == 112
+}

@@ -1,0 +1,7 @@
+import gpuisvg
+fn main() {
+ data := '<svg/>'.bytes()
+ icon := gpuisvg.svg().data(&data).path('icon.svg')
+ assert icon.id() == none
+ assert data.len == 6
+}

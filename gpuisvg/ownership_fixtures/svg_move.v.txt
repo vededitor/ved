@@ -1,0 +1,7 @@
+import gpuisvg
+fn main() {
+ icon := gpuisvg.svg().path('one.svg')
+ next := icon.path('two.svg')
+ assert next.id() == none
+ assert icon.id() == none // expected: use of moved value
+}

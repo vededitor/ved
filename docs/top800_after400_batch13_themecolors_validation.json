@@ -1,0 +1,131 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 de05a77 (direct ownership driver)",
+    "launcher_version": null,
+    "revision": "de05a774137c75386d2bac3ea7ada2a53b23bea6",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "de05a77",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "c396c7da60208de881d8f8acee6d4e6d48fb758dfb0f2c43a98a95c081793cbe",
+    "ownership_executable_sha256": "c396c7da60208de881d8f8acee6d4e6d48fb758dfb0f2c43a98a95c081793cbe"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch13.py": "20778f29e768ec7c6b95856de9badb74b6acb09980e95fc1c3e68812df1b6956",
+    "scripts/audit_top800_after400_batch13.py": "a3dc39c6f34b48bf427cd091af177834d2794e3fd2041c09275002e5fd1b7234",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/themecolors_translation.json": "091aa1aff8787b96e6db58d1d1f75329a45982eee9ad49483c294e4f5220e34b"
+  },
+  "source_audit": {
+    "rank": 426,
+    "module": "themecolors",
+    "source_path": "crates/theme/src/styles/colors.rs",
+    "source_blob": "e0adbc7b563a000b9f7eb7c6e126da3bc7a87317",
+    "production_functions": 5,
+    "production_comment_tokens": 182,
+    "passed": true
+  },
+  "module": {
+    "rank": 426,
+    "module": "themecolors",
+    "source_path": "crates/theme/src/styles/colors.rs",
+    "source_blob": "e0adbc7b563a000b9f7eb7c6e126da3bc7a87317",
+    "production_functions": 5,
+    "production_comment_tokens": 182,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "themecolors/behavior_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "themecolors/ownership_fixtures/borrow_escape_rejected.v.txt",
+        "line": 5,
+        "diagnostic": "build/top800_after400_batch13/themecolors/themecolors_borrow_escape_rejected.v:5:9: error: cannot return a reference to local storage `app`",
+        "passed": true
+      },
+      {
+        "fixture": "themecolors/ownership_fixtures/move_rejected.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch13/themecolors/themecolors_move_rejected.v:6:10: error: use of moved value: `colors`; move occurs because `colors` has type `themecolors.ThemeColors`, which does not implement `Copy`; value moved into function `themecolors.new_theme_styles`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "themecolors/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "themecolors/adapters.v": "a22bd126c253cc3488ef0b49afee92fa23d1c34edc27f8c07402e626d4faff90",
+    "themecolors/behavior_test.v": "fa8a505951d5df1501d66d53f1271f8e01c6c0266939bdd210128e9be7ecd372",
+    "themecolors/colors.v": "1286eded7493c826055e0cc57be913848a7c110260a8261f626be973fd8f2cb1",
+    "themecolors/ownership_fixtures/borrow_escape_rejected.v.txt": "ceae176b7c955cd1a02588802abe3e446ef1fe4c12b2f3196c45841f78f1138f",
+    "themecolors/ownership_fixtures/move_rejected.v.txt": "efcd5d34f4ba37e256b0880e59bdedc69852a9dd58ec4ba2650b541c8303afa2",
+    "themecolors/ownership_fixtures/positive.v.txt": "49e857fa1269fe389f57073d4845a2556f30293c191b055ff14e5d10b3961774",
+    "themecolors/refinement.v": "b22cc818e1dbcfd90dfb790e2e419595491357d72e2b1536aa4c84cfa950f56a",
+    "themecolors/status_adapter.v": "c4de60857d89b901a253515eaf39f14949608645d46dd7a74f0de2ce9f8b83b4",
+    "themecolors/styles.v": "14ad6f03968f2e2cf7ceae2d2d252096ce85e2e4adffe967a2d587ea2a21a8ab"
+  }
+}

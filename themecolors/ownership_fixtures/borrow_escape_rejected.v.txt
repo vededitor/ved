@@ -1,0 +1,7 @@
+module main
+import themecolors
+fn invalid_view() &themecolors.ThemeColors {
+	app := themecolors.new_app(themecolors.new_theme_styles(themecolors.ThemeColors{}))
+	return app.colors() // expected: cannot return a reference to local storage
+}
+fn main() { _ = invalid_view() }

@@ -1,0 +1,791 @@
+{
+  "rank": 426,
+  "module": "themecolors",
+  "source_path": "crates/theme/src/styles/colors.rs",
+  "source_blob": "e0adbc7b563a000b9f7eb7c6e126da3bc7a87317",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      643
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "panel_background_for_overlay",
+      "rust_owner": "impl ThemeColors",
+      "source_line": 466,
+      "file": "themecolors/colors.v",
+      "symbols": [
+        "ThemeColors.panel_background_for_overlay"
+      ]
+    },
+    {
+      "rust": "color",
+      "rust_owner": "impl ThemeColors",
+      "source_line": 474,
+      "file": "themecolors/colors.v",
+      "symbols": [
+        "ThemeColors.color"
+      ]
+    },
+    {
+      "rust": "iter",
+      "rust_owner": "impl ThemeColors",
+      "source_line": 603,
+      "file": "themecolors/colors.v",
+      "symbols": [
+        "ThemeColors.iter"
+      ]
+    },
+    {
+      "rust": "to_vec",
+      "rust_owner": "impl ThemeColors",
+      "source_line": 607,
+      "file": "themecolors/colors.v",
+      "symbols": [
+        "ThemeColors.to_vec"
+      ]
+    },
+    {
+      "rust": "all_theme_colors",
+      "rust_owner": "free",
+      "source_line": 612,
+      "file": "themecolors/colors.v",
+      "symbols": [
+        "all_theme_colors"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 16,
+      "text": "/// Border color. Used for most borders, is usually a high contrast color."
+    },
+    {
+      "source_line": 18,
+      "text": "/// Border color. Used for deemphasized borders, like a visual divider between two sections"
+    },
+    {
+      "source_line": 20,
+      "text": "/// Border color. Used for focused elements, like keyboard focused list item."
+    },
+    {
+      "source_line": 22,
+      "text": "/// Border color. Used for selected elements, like an active search filter or selected checkbox."
+    },
+    {
+      "source_line": 24,
+      "text": "/// Border color. Used for transparent borders. Used for placeholder borders when an element gains a border on state change."
+    },
+    {
+      "source_line": 26,
+      "text": "/// Border color. Used for disabled elements, like a disabled input or button."
+    },
+    {
+      "source_line": 28,
+      "text": "/// Border color. Used for elevated surfaces, like a context menu, popup, or dialog."
+    },
+    {
+      "source_line": 30,
+      "text": "/// Background Color. Used for grounded surfaces like a panel or tab."
+    },
+    {
+      "source_line": 32,
+      "text": "/// Background Color. Used for the app background and blank panels or windows."
+    },
+    {
+      "source_line": 34,
+      "text": "/// Background Color. Used for the background of an element that should have a different background than the surface it's on."
+    },
+    {
+      "source_line": 35,
+      "text": "///"
+    },
+    {
+      "source_line": 36,
+      "text": "/// Elements might include: Buttons, Inputs, Checkboxes, Radio Buttons..."
+    },
+    {
+      "source_line": 37,
+      "text": "///"
+    },
+    {
+      "source_line": 38,
+      "text": "/// For an element that should have the same background as the surface it's on, use `ghost_element_background`."
+    },
+    {
+      "source_line": 40,
+      "text": "/// Background Color. Used for the hover state of an element that should have a different background than the surface it's on."
+    },
+    {
+      "source_line": 41,
+      "text": "///"
+    },
+    {
+      "source_line": 42,
+      "text": "/// Hover states are triggered by the mouse entering an element, or a finger touching an element on a touch screen."
+    },
+    {
+      "source_line": 44,
+      "text": "/// Background Color. Used for the active state of an element that should have a different background than the surface it's on."
+    },
+    {
+      "source_line": 45,
+      "text": "///"
+    },
+    {
+      "source_line": 46,
+      "text": "/// Active states are triggered by the mouse button being pressed down on an element, or the Return button or other activator being pressed."
+    },
+    {
+      "source_line": 48,
+      "text": "/// Background Color. Used for the selected state of an element that should have a different background than the surface it's on."
+    },
+    {
+      "source_line": 49,
+      "text": "///"
+    },
+    {
+      "source_line": 50,
+      "text": "/// Selected states are triggered by the element being selected (or \"activated\") by the user."
+    },
+    {
+      "source_line": 51,
+      "text": "///"
+    },
+    {
+      "source_line": 52,
+      "text": "/// This could include a selected checkbox, a toggleable button that is toggled on, etc."
+    },
+    {
+      "source_line": 54,
+      "text": "/// Background Color. Used for the background of selections in a UI element."
+    },
+    {
+      "source_line": 56,
+      "text": "/// Background Color. Used for the disabled state of an element that should have a different background than the surface it's on."
+    },
+    {
+      "source_line": 57,
+      "text": "///"
+    },
+    {
+      "source_line": 58,
+      "text": "/// Disabled states are shown when a user cannot interact with an element, like a disabled button or input."
+    },
+    {
+      "source_line": 60,
+      "text": "/// Background Color. Used for the area that shows where a dragged element will be dropped."
+    },
+    {
+      "source_line": 62,
+      "text": "/// Border Color. Used for the border that shows where a dragged element will be dropped."
+    },
+    {
+      "source_line": 64,
+      "text": "/// Used for the background of a ghost element that should have the same background as the surface it's on."
+    },
+    {
+      "source_line": 65,
+      "text": "///"
+    },
+    {
+      "source_line": 66,
+      "text": "/// Elements might include: Buttons, Inputs, Checkboxes, Radio Buttons..."
+    },
+    {
+      "source_line": 67,
+      "text": "///"
+    },
+    {
+      "source_line": 68,
+      "text": "/// For an element that should have a different background than the surface it's on, use `element_background`."
+    },
+    {
+      "source_line": 70,
+      "text": "/// Background Color. Used for the hover state of a ghost element that should have the same background as the surface it's on."
+    },
+    {
+      "source_line": 71,
+      "text": "///"
+    },
+    {
+      "source_line": 72,
+      "text": "/// Hover states are triggered by the mouse entering an element, or a finger touching an element on a touch screen."
+    },
+    {
+      "source_line": 74,
+      "text": "/// Background Color. Used for the active state of a ghost element that should have the same background as the surface it's on."
+    },
+    {
+      "source_line": 75,
+      "text": "///"
+    },
+    {
+      "source_line": 76,
+      "text": "/// Active states are triggered by the mouse button being pressed down on an element, or the Return button or other activator being pressed."
+    },
+    {
+      "source_line": 78,
+      "text": "/// Background Color. Used for the selected state of a ghost element that should have the same background as the surface it's on."
+    },
+    {
+      "source_line": 79,
+      "text": "///"
+    },
+    {
+      "source_line": 80,
+      "text": "/// Selected states are triggered by the element being selected (or \"activated\") by the user."
+    },
+    {
+      "source_line": 81,
+      "text": "///"
+    },
+    {
+      "source_line": 82,
+      "text": "/// This could include a selected checkbox, a toggleable button that is toggled on, etc."
+    },
+    {
+      "source_line": 84,
+      "text": "/// Background Color. Used for the disabled state of a ghost element that should have the same background as the surface it's on."
+    },
+    {
+      "source_line": 85,
+      "text": "///"
+    },
+    {
+      "source_line": 86,
+      "text": "/// Disabled states are shown when a user cannot interact with an element, like a disabled button or input."
+    },
+    {
+      "source_line": 88,
+      "text": "/// Text Color. Default text color used for most text."
+    },
+    {
+      "source_line": 90,
+      "text": "/// Text Color. Color of muted or deemphasized text. It is a subdued version of the standard text color."
+    },
+    {
+      "source_line": 92,
+      "text": "/// Text Color. Color of the placeholder text typically shown in input fields to guide the user to enter valid data."
+    },
+    {
+      "source_line": 94,
+      "text": "/// Text Color. Color used for text denoting disabled elements. Typically, the color is faded or grayed out to emphasize the disabled state."
+    },
+    {
+      "source_line": 96,
+      "text": "/// Text Color. Color used for emphasis or highlighting certain text, like an active filter or a matched character in a search."
+    },
+    {
+      "source_line": 98,
+      "text": "/// Fill Color. Used for the default fill color of an icon."
+    },
+    {
+      "source_line": 100,
+      "text": "/// Fill Color. Used for the muted or deemphasized fill color of an icon."
+    },
+    {
+      "source_line": 101,
+      "text": "///"
+    },
+    {
+      "source_line": 102,
+      "text": "/// This might be used to show an icon in an inactive pane, or to deemphasize a series of icons to give them less visual weight."
+    },
+    {
+      "source_line": 104,
+      "text": "/// Fill Color. Used for the disabled fill color of an icon."
+    },
+    {
+      "source_line": 105,
+      "text": "///"
+    },
+    {
+      "source_line": 106,
+      "text": "/// Disabled states are shown when a user cannot interact with an element, like a icon button."
+    },
+    {
+      "source_line": 108,
+      "text": "/// Fill Color. Used for the placeholder fill color of an icon."
+    },
+    {
+      "source_line": 109,
+      "text": "///"
+    },
+    {
+      "source_line": 110,
+      "text": "/// This might be used to show an icon in an input that disappears when the user enters text."
+    },
+    {
+      "source_line": 112,
+      "text": "/// Fill Color. Used for the accent fill color of an icon."
+    },
+    {
+      "source_line": 113,
+      "text": "///"
+    },
+    {
+      "source_line": 114,
+      "text": "/// This might be used to show when a toggleable icon button is selected."
+    },
+    {
+      "source_line": 116,
+      "text": "/// Color used to accent some debugger elements"
+    },
+    {
+      "source_line": 117,
+      "text": "/// Is used by breakpoints"
+    },
+    {
+      "source_line": 120,
+      "text": "// ==="
+    },
+    {
+      "source_line": 121,
+      "text": "// UI Elements"
+    },
+    {
+      "source_line": 122,
+      "text": "// ==="
+    },
+    {
+      "source_line": 138,
+      "text": "/// The color of the overlay surface on top of panel."
+    },
+    {
+      "source_line": 140,
+      "text": "/// The color of the overlay surface on top of panel when hovered over."
+    },
+    {
+      "source_line": 145,
+      "text": "/// The color of the scrollbar thumb."
+    },
+    {
+      "source_line": 147,
+      "text": "/// The color of the scrollbar thumb when hovered over."
+    },
+    {
+      "source_line": 149,
+      "text": "/// The color of the scrollbar thumb whilst being actively dragged."
+    },
+    {
+      "source_line": 151,
+      "text": "/// The border color of the scrollbar thumb."
+    },
+    {
+      "source_line": 153,
+      "text": "/// The background color of the scrollbar track."
+    },
+    {
+      "source_line": 155,
+      "text": "/// The border color of the scrollbar track."
+    },
+    {
+      "source_line": 157,
+      "text": "/// The color of the minimap thumb."
+    },
+    {
+      "source_line": 159,
+      "text": "/// The color of the minimap thumb when hovered over."
+    },
+    {
+      "source_line": 161,
+      "text": "/// The color of the minimap thumb whilst being actively dragged."
+    },
+    {
+      "source_line": 163,
+      "text": "/// The border color of the minimap thumb."
+    },
+    {
+      "source_line": 166,
+      "text": "/// Background color for Vim Normal mode indicator."
+    },
+    {
+      "source_line": 168,
+      "text": "/// Background color for Vim Insert mode indicator."
+    },
+    {
+      "source_line": 170,
+      "text": "/// Background color for Vim Replace mode indicator."
+    },
+    {
+      "source_line": 172,
+      "text": "/// Background color for Vim Visual mode indicator."
+    },
+    {
+      "source_line": 174,
+      "text": "/// Background color for Vim Visual Line mode indicator."
+    },
+    {
+      "source_line": 176,
+      "text": "/// Background color for Vim Visual Block mode indicator."
+    },
+    {
+      "source_line": 178,
+      "text": "/// Background color for Vim yank highlight."
+    },
+    {
+      "source_line": 180,
+      "text": "/// Foreground color for Helix jump labels."
+    },
+    {
+      "source_line": 182,
+      "text": "/// Background color for Vim Helix Normal mode indicator."
+    },
+    {
+      "source_line": 184,
+      "text": "/// Background color for Vim Helix Select mode indicator."
+    },
+    {
+      "source_line": 186,
+      "text": "/// Foreground color for Vim Normal mode indicator."
+    },
+    {
+      "source_line": 188,
+      "text": "/// Foreground color for Vim Insert mode indicator."
+    },
+    {
+      "source_line": 190,
+      "text": "/// Foreground color for Vim Replace mode indicator."
+    },
+    {
+      "source_line": 192,
+      "text": "/// Foreground color for Vim Visual mode indicator."
+    },
+    {
+      "source_line": 194,
+      "text": "/// Foreground color for Vim Visual Line mode indicator."
+    },
+    {
+      "source_line": 196,
+      "text": "/// Foreground color for Vim Visual Block mode indicator."
+    },
+    {
+      "source_line": 198,
+      "text": "/// Foreground color for Vim Helix Normal mode indicator."
+    },
+    {
+      "source_line": 200,
+      "text": "/// Foreground color for Vim Helix Select mode indicator."
+    },
+    {
+      "source_line": 203,
+      "text": "// ==="
+    },
+    {
+      "source_line": 204,
+      "text": "// Editor"
+    },
+    {
+      "source_line": 205,
+      "text": "// ==="
+    },
+    {
+      "source_line": 207,
+      "text": "/// Text color used for CodeLens items in the editor."
+    },
+    {
+      "source_line": 208,
+      "text": "///"
+    },
+    {
+      "source_line": 209,
+      "text": "/// Falls back to `text_muted` when not explicitly set."
+    },
+    {
+      "source_line": 216,
+      "text": "/// Line color of the line a debugger is currently stopped at"
+    },
+    {
+      "source_line": 218,
+      "text": "/// Text Color. Used for the text of the line number in the editor gutter."
+    },
+    {
+      "source_line": 220,
+      "text": "/// Text Color. Used for the text of the line number in the editor gutter when the line is highlighted."
+    },
+    {
+      "source_line": 222,
+      "text": "/// Text Color. Used for the text of the line number in the editor gutter when the line is hovered over."
+    },
+    {
+      "source_line": 224,
+      "text": "/// Text Color. Used to mark invisible characters in the editor."
+    },
+    {
+      "source_line": 225,
+      "text": "///"
+    },
+    {
+      "source_line": 226,
+      "text": "/// Example: spaces, tabs, carriage returns, etc."
+    },
+    {
+      "source_line": 232,
+      "text": "/// Read-access of a symbol, like reading a variable."
+    },
+    {
+      "source_line": 233,
+      "text": "///"
+    },
+    {
+      "source_line": 234,
+      "text": "/// A document highlight is a range inside a text document which deserves"
+    },
+    {
+      "source_line": 235,
+      "text": "/// special attention. Usually a document highlight is visualized by changing"
+    },
+    {
+      "source_line": 236,
+      "text": "/// the background color of its range."
+    },
+    {
+      "source_line": 238,
+      "text": "/// Read-access of a symbol, like reading a variable."
+    },
+    {
+      "source_line": 239,
+      "text": "///"
+    },
+    {
+      "source_line": 240,
+      "text": "/// A document highlight is a range inside a text document which deserves"
+    },
+    {
+      "source_line": 241,
+      "text": "/// special attention. Usually a document highlight is visualized by changing"
+    },
+    {
+      "source_line": 242,
+      "text": "/// the background color of its range."
+    },
+    {
+      "source_line": 244,
+      "text": "/// Highlighted brackets background color."
+    },
+    {
+      "source_line": 245,
+      "text": "///"
+    },
+    {
+      "source_line": 246,
+      "text": "/// Matching brackets in the cursor scope are highlighted with this background color."
+    },
+    {
+      "source_line": 248,
+      "text": "/// Filled background color for added diff hunk row highlights in the editor."
+    },
+    {
+      "source_line": 250,
+      "text": "/// Hollow background color for added diff hunk row highlights in the editor."
+    },
+    {
+      "source_line": 252,
+      "text": "/// Hollow border color for added diff hunk row highlights in the editor."
+    },
+    {
+      "source_line": 254,
+      "text": "/// Filled background color for deleted diff hunk row highlights in the editor."
+    },
+    {
+      "source_line": 256,
+      "text": "/// Hollow background color for deleted diff hunk row highlights in the editor."
+    },
+    {
+      "source_line": 258,
+      "text": "/// Hollow border color for deleted diff hunk row highlights in the editor."
+    },
+    {
+      "source_line": 261,
+      "text": "// ==="
+    },
+    {
+      "source_line": 262,
+      "text": "// Terminal"
+    },
+    {
+      "source_line": 263,
+      "text": "// ==="
+    },
+    {
+      "source_line": 264,
+      "text": "/// Terminal layout background color."
+    },
+    {
+      "source_line": 266,
+      "text": "/// Terminal foreground color."
+    },
+    {
+      "source_line": 268,
+      "text": "/// Bright terminal foreground color."
+    },
+    {
+      "source_line": 270,
+      "text": "/// Dim terminal foreground color."
+    },
+    {
+      "source_line": 272,
+      "text": "/// Terminal ANSI background color."
+    },
+    {
+      "source_line": 274,
+      "text": "/// Black ANSI terminal color."
+    },
+    {
+      "source_line": 276,
+      "text": "/// Bright black ANSI terminal color."
+    },
+    {
+      "source_line": 278,
+      "text": "/// Dim black ANSI terminal color."
+    },
+    {
+      "source_line": 280,
+      "text": "/// Red ANSI terminal color."
+    },
+    {
+      "source_line": 282,
+      "text": "/// Bright red ANSI terminal color."
+    },
+    {
+      "source_line": 284,
+      "text": "/// Dim red ANSI terminal color."
+    },
+    {
+      "source_line": 286,
+      "text": "/// Green ANSI terminal color."
+    },
+    {
+      "source_line": 288,
+      "text": "/// Bright green ANSI terminal color."
+    },
+    {
+      "source_line": 290,
+      "text": "/// Dim green ANSI terminal color."
+    },
+    {
+      "source_line": 292,
+      "text": "/// Yellow ANSI terminal color."
+    },
+    {
+      "source_line": 294,
+      "text": "/// Bright yellow ANSI terminal color."
+    },
+    {
+      "source_line": 296,
+      "text": "/// Dim yellow ANSI terminal color."
+    },
+    {
+      "source_line": 298,
+      "text": "/// Blue ANSI terminal color."
+    },
+    {
+      "source_line": 300,
+      "text": "/// Bright blue ANSI terminal color."
+    },
+    {
+      "source_line": 302,
+      "text": "/// Dim blue ANSI terminal color."
+    },
+    {
+      "source_line": 304,
+      "text": "/// Magenta ANSI terminal color."
+    },
+    {
+      "source_line": 306,
+      "text": "/// Bright magenta ANSI terminal color."
+    },
+    {
+      "source_line": 308,
+      "text": "/// Dim magenta ANSI terminal color."
+    },
+    {
+      "source_line": 310,
+      "text": "/// Cyan ANSI terminal color."
+    },
+    {
+      "source_line": 312,
+      "text": "/// Bright cyan ANSI terminal color."
+    },
+    {
+      "source_line": 314,
+      "text": "/// Dim cyan ANSI terminal color."
+    },
+    {
+      "source_line": 316,
+      "text": "/// White ANSI terminal color."
+    },
+    {
+      "source_line": 318,
+      "text": "/// Bright white ANSI terminal color."
+    },
+    {
+      "source_line": 320,
+      "text": "/// Dim white ANSI terminal color."
+    },
+    {
+      "source_line": 323,
+      "text": "/// Represents a link text hover color."
+    },
+    {
+      "source_line": 326,
+      "text": "/// Represents an added entry or hunk in vcs, like git."
+    },
+    {
+      "source_line": 328,
+      "text": "/// Represents a deleted entry in version control systems."
+    },
+    {
+      "source_line": 330,
+      "text": "/// Represents a modified entry in version control systems."
+    },
+    {
+      "source_line": 332,
+      "text": "/// Represents a renamed entry in version control systems."
+    },
+    {
+      "source_line": 334,
+      "text": "/// Represents a conflicting entry in version control systems."
+    },
+    {
+      "source_line": 336,
+      "text": "/// Represents an ignored entry in version control systems."
+    },
+    {
+      "source_line": 338,
+      "text": "/// Represents an added word in a word diff."
+    },
+    {
+      "source_line": 340,
+      "text": "/// Represents a deleted word in a word diff."
+    },
+    {
+      "source_line": 342,
+      "text": "/// Represents the \"ours\" region of a merge conflict."
+    },
+    {
+      "source_line": 344,
+      "text": "/// Represents the \"theirs\" region of a merge conflict."
+    },
+    {
+      "source_line": 625,
+      "text": "/// The background appearance of the window."
+    },
+    {
+      "source_line": 628,
+      "text": "/// An array of colors used for theme elements that iterate through a series of colors."
+    },
+    {
+      "source_line": 629,
+      "text": "///"
+    },
+    {
+      "source_line": 630,
+      "text": "/// Example: Player colors, rainbow brackets and indent guides, etc."
+    }
+  ]
+}
