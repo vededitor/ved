@@ -103,6 +103,7 @@ const command_specs = [
 	CommandSpec{ .reverse_lines, 'Reverse Lines', '' },
 	CommandSpec{ .remove_duplicate_lines, 'Remove Duplicate Lines', '' },
 	CommandSpec{ .remove_duplicate_lines_case_insensitive, 'Remove Duplicate Lines (Ignore Case)', '' },
+	CommandSpec{ .remove_blank_lines, 'Remove Blank Lines', '' },
 	CommandSpec{ .trim_trailing_whitespace, 'Trim Trailing Whitespace', '' },
 	CommandSpec{ .ensure_final_newline, 'Ensure Final Newline', '' },
 	CommandSpec{ .jump_to_bracket, 'Jump to Matching Bracket', 'Ctrl+Shift+\\' },

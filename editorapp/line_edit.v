@@ -159,6 +159,30 @@ fn (d &Document) selected_or_all_rows() LineRows {
 	return if d.has_selection() { d.selected_rows() } else { LineRows{ last: d.last_content_row() } }
 }
 
+pub fn (mut d Document) remove_blank_lines() ! {
+	if d.read_only { return error('The document is read-only.') }
+	rows := d.selected_or_all_rows()
+	mut edits := []tb.TextEdit{}
+	mut row := rows.first
+	for row <= rows.last {
+		if !d.is_blank_line(row) {
+			row++
+			continue
+		}
+		first := row
+		row++
+		for row <= rows.last && d.is_blank_line(row) { row++ }
+		mut start := d.line_start(first)
+		end := d.line_start(row)
+		// An unterminated final row has no separator after it.
+		if row == d.line_count() && first > 0 { start-- }
+		if start < end {
+			edits << tb.TextEdit{ range: tb.Range[int]{ start: start, end: end } }
+		}
+	}
+	d.apply_edits_preserving_selection(edits)
+}
+
 pub fn (mut d Document) trim_trailing_whitespace() ! {
 	if d.read_only { return error('The document is read-only.') }
 	rows := d.selected_or_all_rows()

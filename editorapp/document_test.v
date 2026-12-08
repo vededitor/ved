@@ -1367,6 +1367,38 @@ fn test_remove_duplicate_lines_case_insensitive_keeps_the_first_unicode_spelling
 	assert document.position(document.cursor) == Position{ row: 1, column: 1 }
 }
 
+fn test_remove_blank_lines_uses_unicode_whitespace_and_keeps_crlf() {
+	original := ' \t\r\n first \t\r\n\u2003\r\n\r\ncafé\r\n\u00a0\r\n'
+	mut document := new_document(original.clone()) or { panic(err) }
+	document.set_cursor(document.offset_at(4, 2), false)
+	document.remove_blank_lines() or { panic(err) }
+	assert document.buffer.snapshot_value.text_with_line_endings() == ' first \t\r\ncafé\r\n'
+	assert document.position(document.cursor) == Position{ row: 1, column: 2 }
+	revision := document.revision()
+	document.remove_blank_lines() or { panic(err) }
+	assert document.revision() == revision
+	assert document.undo() && document.buffer.snapshot_value.text_with_line_endings() == original
+	assert document.position(document.cursor) == Position{ row: 4, column: 2 }
+}
+
+fn test_remove_blank_lines_handles_unterminated_and_all_blank_files() {
+	mut document := new_document('head\n\n \t\n\u2003') or { panic(err) }
+	document.set_cursor(document.len(), false)
+	document.remove_blank_lines() or { panic(err) }
+	assert document.text() == 'head' && document.cursor == 'head'.len
+	assert document.undo() && document.text() == 'head\n\n \t\n\u2003'
+	assert document.toggle_read_only()
+	revision := document.revision()
+	mut rejected := false
+	document.remove_blank_lines() or { rejected = true }
+	assert rejected && document.revision() == revision
+
+	mut blank := new_document(' \t\n\u2003\n') or { panic(err) }
+	blank.remove_blank_lines() or { panic(err) }
+	assert blank.text() == '' && blank.cursor == 0
+	assert blank.undo() && blank.text() == ' \t\n\u2003\n'
+}
+
 fn test_trim_trailing_whitespace_preserves_selection_and_crlf() {
 	original := 'keep  \r\n  café \t\r\n\t  \r\nβ\u00a0 \t\r\ntail  \r\n'
 	mut document := new_document(original.clone()) or { panic(err) }

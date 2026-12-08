@@ -899,6 +899,19 @@ xdotool key --clearmodifiers ctrl+a ctrl+c
 wait_for_clipboard $'Xabc\ndef'
 xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
 wait_for_clipboard $'abc\ndef'
+blank_lines_file="$test_directory/blank-lines.txt"
+with_blank_lines=$'first\r\n\t \r\ncafé\r\n\r\nlast\r\n\r\n'
+printf '%s' "$with_blank_lines" > "$blank_lines_file"
+xdotool key --clearmodifiers ctrl+o
+xdotool type --clearmodifiers --delay 15 "$blank_lines_file"
+xdotool key --clearmodifiers Return
+wait_for_tab blank-lines.txt
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Remove Blank Lines'
+xdotool key --clearmodifiers Return ctrl+s
+wait_for_file_bytes "$blank_lines_file" $'first\r\ncafé\r\nlast\r\n'
+xdotool key --clearmodifiers ctrl+z ctrl+s
+wait_for_file_bytes "$blank_lines_file" "$with_blank_lines"
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

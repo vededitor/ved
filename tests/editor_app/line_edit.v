@@ -65,6 +65,24 @@ fn check_ensure_final_newline() ! {
 	println('editor integration: Ensure Final Newline edits the file ending and preserves the active selection')
 }
 
+fn check_remove_blank_lines() ! {
+	original := 'before\n\nfirst\n\u2003\nlast\n\noutside\n'
+	mut editor := editorui.new_editor(editorapp.new_document(original.clone())!, platform.headless(480, 320)!, 480, 320)!
+	editor.go_to_location(editorapp.FileLocation{ line: 6, column: 1 })
+	for _ in 0 .. 3 { send(mut editor, platform.key_up, platform.mod_shift, '') }
+	assert editor.document().selected_text() == 'first\n\u2003\nlast\n'
+	anchor := editor.document().anchor
+	cursor := editor.document().cursor
+	open_command_palette(mut editor, 'Remove Blank Lines')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'before\n\nfirst\nlast\n\noutside\n'
+	assert editor.document().selected_text() == 'first\nlast\n' && editor.document().cursor == cursor
+	send(mut editor, `z`, platform.mod_control, '')
+	assert editor.document().text() == original
+	assert editor.document().anchor == anchor && editor.document().cursor == cursor
+	println('editor integration: Remove Blank Lines respects selection boundaries and restores selection on undo')
+}
+
 fn check_join_line_comments() ! {
 	original := 'value := 42 // café\n  // tastes good\n'
 	mut document := editorapp.new_document(original.clone())!

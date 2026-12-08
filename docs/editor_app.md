@@ -119,6 +119,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Reverse line order | **Reverse Lines** in the Command Palette |
 | Remove duplicate lines | **Remove Duplicate Lines** in the Command Palette |
 | Remove duplicate lines ignoring case | **Remove Duplicate Lines (Ignore Case)** in the Command Palette |
+| Remove empty lines and lines containing only whitespace | **Remove Blank Lines** in the Command Palette |
 | Trim trailing spaces and tabs | **Trim Trailing Whitespace** in the Command Palette |
 | End a nonempty file with one newline | **Ensure Final Newline** in the Command Palette |
 | Toggle line comments | Ctrl+/ |
@@ -431,6 +432,11 @@ column in the retained copy. Undo restores the removed lines and selection.
 **Remove Duplicate Lines (Ignore Case)** uses the same case folding, so
 `Straße` and `STRASSE` count as the same line. It keeps the first spelling
 and clamps the caret to the retained line if that spelling is shorter.
+
+**Remove Blank Lines** removes empty and whitespace-only logical lines from
+the selected lines or the whole file when there’s no selection. It uses the
+same Unicode whitespace rules as paragraph navigation and preserves the file’s
+LF or CRLF style. One Undo restores the removed lines and original selection.
 
 **Trim Trailing Whitespace** removes spaces and tabs at the ends of selected
 lines, or throughout the file when there’s no selection. It preserves line
@@ -968,6 +974,12 @@ undo checks. Document tests covered CRLF, selection boundaries, and caret
 placement. The macOS suite, ownership checks, and ASan/UBSan checks passed
 with unmodified upstream **V 0.5.3 abaff4d** at source revision
 `abaff4d179538febcc006dd014c674ea6e57f951`.
+
+Remove Blank Lines passed document and application tests for Unicode
+whitespace, selection boundaries, and files without a final newline. Live
+Linux arm64 X11 verified saved CRLF bytes before and after Undo. The macOS
+AppKit suite, ownership checks, and ASan/UBSan passed with unmodified upstream
+**V 0.5.3 b142347** at source revision `b142347803b797c8d92120aebb765a741cdf693e`.
 
 Newline Above and Newline Below passed live macOS AppKit shortcut tests and
 Linux arm64 X11 shortcut and Command Palette tests. The document tests,
