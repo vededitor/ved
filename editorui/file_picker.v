@@ -10,6 +10,12 @@ const picker_limit = 50
 const picker_row_height = 24
 const picker_rows_top = 96
 
+enum FilePickerOpenMode {
+	regular
+	preview
+	open_and_continue
+}
+
 struct FilePicker implements Owned {
 mut:
 	files         editorapp.ProjectFiles
@@ -135,17 +141,21 @@ fn (picker &FilePicker) selected_file() !editorapp.OpenTarget {
 	return editorapp.OpenTarget{ path: editorapp.document_path(&path)!, location: location }
 }
 
-fn (mut editor Editor) open_file_match(preview bool) ! {
+fn (mut editor Editor) open_file_match(mode FilePickerOpenMode) ! {
 	if editor.file_picker.result_count() == 0 { return }
 	target := editor.file_picker.selected_file()!
 	location := target.location
-	if preview {
+	if mode == .preview {
 		editor.open_file_preview(target.path, location)!
 		editor.focus_document()
 	} else {
 		editor.open_file(target.path, false, location)!
 	}
-	editor.dismiss_prompt()
+	if mode == .open_and_continue {
+		editor.move_file_match(1)
+	} else {
+		editor.dismiss_prompt()
+	}
 	editor.status = ''
 	editor.needs_redraw = true
 }
@@ -190,7 +200,7 @@ fn (mut editor Editor) click_file_picker(x f64, y f64) {
 	if index < editor.file_picker.result_count() {
 		editor.file_picker.selected = index
 		editor.file_picker.moved = true
-		editor.open_file_match(false) or { editor.report(err.msg()) }
+		editor.open_file_match(.regular) or { editor.report(err.msg()) }
 	}
 }
 
@@ -234,10 +244,15 @@ fn (mut editor Editor) draw_file_picker() ! {
 	} else if count == 0 {
 		'No matching files'
 	} else {
-		$if macos {
-			'Enter  Open     Option+Enter  Preview     Esc  Close'
+		full_hint := $if macos {
+			'Enter  Open     Shift+Enter  Open and Continue     Option+Enter  Preview     Esc  Close'
 		} $else {
-			'↑ ↓  Select     Enter  Open     Esc  Close'
+			'Enter  Open     Shift+Enter  Open and Continue     Esc  Close'
+		}
+		if editor.window.measure_ui_text(&full_hint, 12)!.width <= width - 40 {
+			full_hint
+		} else {
+			'Shift+Enter  Open and Continue'
 		}
 	}
 	editor.window.draw_ui_text(&hint, left + 20, top + layout.height - 23, 12, editor.theme.muted)!

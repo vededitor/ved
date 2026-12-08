@@ -182,16 +182,24 @@ wait_for_tab moved.txt
 [[ -f "$project_directory/moved.txt" && ! -e "$project_directory/src/zz-renamed.txt" ]]
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
+direct_notes="$test_directory/direct notes.txt"
+printf 'first\nsecond\nthird\nlast\n' > "$direct_notes"
 xdotool key --clearmodifiers ctrl+p
 xdotool type --clearmodifiers --delay 15 'src/nstd:1:4'
-xdotool key --clearmodifiers Return
+xdotool key --clearmodifiers shift+Return
 wait_for_tab nested.txt
+xdotool key --clearmodifiers ctrl+a
+xdotool type --clearmodifiers --delay 15 "$direct_notes"
+xdotool key --clearmodifiers Return
+wait_for_tab 'direct notes.txt'
+xdotool key --clearmodifiers ctrl+w
+wait_for_tab nested.txt
+printf 'X11 application: Shift+Enter keeps Find File open for the next query\n'
 xdotool key --clearmodifiers shift+End ctrl+c
 wait_for_clipboard 'ted file'
 printf 'X11 application: Find File opens a fuzzy result at its requested column\n'
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
-printf 'first\nsecond\nthird\nlast\n' > "$test_directory/direct notes.txt"
 xdotool key --clearmodifiers ctrl+p
 xdotool type --clearmodifiers --delay 15 "file://localhost$test_directory/direct%20notes.txt#L2-L3"
 xdotool key --clearmodifiers Return

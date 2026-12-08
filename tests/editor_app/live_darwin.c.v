@@ -628,6 +628,19 @@ fn check_live_project_preview_tabs(directory &string) ! {
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .none && editor.document().text() == 'b.txt'
 	println('editor integration: native AppKit Find File reopens the newest recent file with an empty query')
+	assert C.zp_test_post_key(c'p', 35, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	send(mut editor, 0, 0, 'a.txt')
+	assert C.zp_test_post_key(c'\r', 36, 2) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .file_picker && editor.document().text() == 'a.txt'
+	assert C.zp_test_post_key(c'a', 0, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	send(mut editor, 0, 0, 'b.txt')
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none && editor.document().text() == 'b.txt'
+	println('editor integration: native AppKit Shift+Enter keeps Find File open for the next query')
 }
 
 fn check_live_save_panel(directory &string) ! {

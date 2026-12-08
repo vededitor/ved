@@ -86,6 +86,7 @@ fn check_file_picker(root &string) {
 	check_file_picker_locations(root) or { panic(err) }
 	check_file_picker_direct_paths(root) or { panic(err) }
 	check_file_picker_recent_paths(root) or { panic(err) }
+	check_file_picker_open_and_continue(root) or { panic(err) }
 	$if macos { check_file_picker_previews(root) or { panic(err) } }
 }
 
@@ -210,6 +211,49 @@ fn check_file_picker_recent_paths(root &string) ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .none && editor.document().path == os.real_path(browse)
 	println('editor integration: Find File shows local recent files first and lists each file once')
+}
+
+fn check_file_picker_open_and_continue(root &string) ! {
+	project := os.join_path(*root, 'file-picker-open-and-continue')
+	os.mkdir_all(project)!
+	for name in ['notes-a.txt', 'notes-b.txt', 'notes-c.txt', 'notes-d.txt'] {
+		os.write_file(os.join_path(project, name), 'header\n${name}\n')!
+	}
+	second := os.join_path(project, 'notes-b.txt')
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	editor.open_path(project.clone())!
+	enter := platform.key_enter
+	shift := platform.mod_shift
+
+	open_picker(mut editor, 'notes:2:2')
+	send(mut editor, enter, shift, '')
+	assert editor.prompt == .file_picker && editor.document().text() == 'header\nnotes-a.txt\n'
+	assert editor.document().cursor == 'header\nn'.len
+
+	os.rm(second)!
+	send(mut editor, enter, shift, '')
+	assert editor.prompt == .file_picker && editor.status.contains('notes-b.txt')
+	assert editor.document().text() == 'header\nnotes-a.txt\n'
+	os.write_file(second, 'header\nnotes-b.txt\n')!
+	send(mut editor, enter, shift, '')
+	assert editor.prompt == .file_picker && editor.document().text() == 'header\nnotes-b.txt\n'
+	assert editor.document().cursor == 'header\nn'.len
+	send(mut editor, enter, shift, '')
+	assert editor.prompt == .file_picker && editor.document().text() == 'header\nnotes-c.txt\n'
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'header\nnotes-d.txt\n'
+
+	open_picker(mut editor, '${second}:2:3')
+	send(mut editor, enter, shift, '')
+	assert editor.prompt == .file_picker && editor.document().path == os.real_path(second)
+	assert editor.document().cursor == 'header\nno'.len
+	send(mut editor, platform.key_escape, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(second)
+	send(mut editor, `2`, platform.mod_control, '')
+	assert editor.document().text() == 'header\nnotes-a.txt\n'
+	send(mut editor, `9`, platform.mod_control, '')
+	assert editor.document().text() == 'header\nnotes-d.txt\n'
+	println('editor integration: Find File opens successive results, retries stale files, and keeps opened tabs')
 }
 
 fn check_file_picker_previews(root &string) ! {

@@ -294,7 +294,14 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 				editor.activate_tab_match(editor.tab_picker.selected, true)
 			} else if editor.prompt == .file_picker {
 				preview := $if macos { modifiers == editorplatform.mod_alt } $else { false }
-				editor.open_file_match(preview) or { editor.report(err.msg()) }
+				mode := if preview {
+					FilePickerOpenMode.preview
+				} else if modifiers == editorplatform.mod_shift {
+					FilePickerOpenMode.open_and_continue
+				} else {
+					FilePickerOpenMode.regular
+				}
+				editor.open_file_match(mode) or { editor.report(err.msg()) }
 			} else {
 				editor.submit_prompt(control)
 			}
