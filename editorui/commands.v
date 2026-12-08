@@ -60,6 +60,8 @@ enum EditorCommand {
 	toggle_block_comment
 	newline_above
 	newline_below
+	indent_lines
+	outdent_lines
 	convert_indentation_to_spaces
 	convert_indentation_to_tabs
 	convert_to_upper_case
@@ -128,6 +130,8 @@ fn shortcut_command(key u64, shift bool) ?EditorCommand {
 		editorplatform.key_down {
 			if shift { EditorCommand.select_to_end_of_paragraph } else { EditorCommand.move_to_end_of_paragraph }
 		}
+		`]` { .indent_lines }
+		`[` { .outdent_lines }
 		`k` { if shift { ?EditorCommand(.delete_lines) } else { none } }
 		`j` { if !shift { ?EditorCommand(.join_lines) } else { none } }
 		`\\`, `|` { if shift { ?EditorCommand(.jump_to_bracket) } else { none } }
@@ -293,6 +297,8 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		.newline_above, .newline_below {
 			editor.tabs[active].document.insert_adjacent_line(command == .newline_below) or { editor.report(err.msg()) }
 		}
+		.indent_lines { editor.tabs[active].document.indent() or { editor.report(err.msg()) } }
+		.outdent_lines { editor.tabs[active].document.outdent() or { editor.report(err.msg()) } }
 		.convert_indentation_to_spaces, .convert_indentation_to_tabs {
 			use_tabs := command == .convert_indentation_to_tabs
 			editor.tabs[active].document.convert_indentation(use_tabs) or { editor.report(err.msg()) }

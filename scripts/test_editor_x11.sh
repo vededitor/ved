@@ -672,6 +672,12 @@ xdotool key --clearmodifiers Return ctrl+a ctrl+c
 wait_for_clipboard 'value := 42'
 xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
 wait_for_clipboard '/* value := 42 */'
+xdotool key --clearmodifiers ctrl+shift+z ctrl+Home End ctrl+bracketright ctrl+a ctrl+c
+wait_for_clipboard $'\tvalue := 42'
+xdotool key --clearmodifiers ctrl+Home End ctrl+bracketleft ctrl+a ctrl+c
+wait_for_clipboard 'value := 42'
+xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
+wait_for_clipboard $'\tvalue := 42'
 xdotool key --clearmodifiers ctrl+shift+z
 join_file="$test_directory/join-comments.rs"
 printf '/// first\n  /// second\n' > "$join_file"

@@ -67,6 +67,8 @@ const command_specs = [
 	CommandSpec{ .toggle_block_comment, 'Toggle Block Comment', '' },
 	CommandSpec{ .newline_above, 'Newline Above', 'Ctrl+Shift+Enter' },
 	CommandSpec{ .newline_below, 'Newline Below', 'Ctrl+Enter' },
+	CommandSpec{ .indent_lines, 'Indent Lines', 'Ctrl+]' },
+	CommandSpec{ .outdent_lines, 'Outdent Lines', 'Ctrl+[' },
 	CommandSpec{ .convert_indentation_to_spaces, 'Convert Indentation to Spaces', '' },
 	CommandSpec{ .convert_indentation_to_tabs, 'Convert Indentation to Tabs', '' },
 	CommandSpec{ .convert_to_upper_case, 'Convert to Uppercase', '' },

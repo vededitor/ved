@@ -66,6 +66,35 @@ fn check_editor_indentation() ! {
 	println('editor integration: Home and Shift+Home toggle indentation, handle blank lines, and preserve undo history')
 }
 
+fn check_line_indentation_commands() ! {
+	original := '  café\n\t🙂\nlast'
+	mut document := editorapp.new_document(original.clone())!
+	document.select_range(document.line_start(2), 2)
+	mut editor := editorui.new_editor(document, platform.headless(480, 320)!, 480, 320)!
+	control := platform.mod_control
+	send(mut editor, `]`, control, '')
+	assert editor.document().text() == '      café\n\t\t🙂\nlast'
+	assert editor.document().cursor == 6 && editor.document().anchor == editor.document().line_start(2)
+	open_command_palette(mut editor, 'Outdent Lines')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == original
+	assert editor.document().cursor == 2 && editor.document().anchor == editor.document().line_start(2)
+	send(mut editor, `z`, control, '')
+	assert editor.document().text() == '      café\n\t\t🙂\nlast'
+	send(mut editor, `z`, control, '')
+	assert editor.document().text() == original
+
+	editor.go_to_location(editorapp.FileLocation{ line: 3, column: 3 })
+	caret := editor.document().cursor
+	open_command_palette(mut editor, 'Indent Lines')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().text() == '  café\n\t🙂\n    last'
+	assert editor.document().cursor == caret + 4 && !editor.document().has_selection()
+	send(mut editor, `[`, control, '')
+	assert editor.document().text() == original && editor.document().cursor == caret
+	println('editor integration: line indentation shortcuts and palette preserve the caret and backward selections')
+}
+
 fn check_tab_stops(mut window platform.Window, size f64) ! {
 	tabbed := ' \t\tend'
 	spaced := '        end'

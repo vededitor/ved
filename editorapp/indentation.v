@@ -140,10 +140,14 @@ fn (d &Document) converted_indentation_offset(offset int, edits &[]tb.TextEdit, 
 
 pub fn (mut d Document) insert_tab() ! {
 	if d.has_selection() {
-		d.adjust_indentation(false)!
+		d.indent()!
 	} else {
 		d.insert('\t'.to_owned())!
 	}
+}
+
+pub fn (mut d Document) indent() ! {
+	d.adjust_indentation(false)!
 }
 
 pub fn (mut d Document) outdent() ! {

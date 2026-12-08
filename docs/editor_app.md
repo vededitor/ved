@@ -90,6 +90,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | New line or expand an empty bracket pair | Enter |
 | Insert a line above / below the caret's line | Ctrl+Shift+Enter / Ctrl+Enter |
 | Indent selected lines / outdent current or selected lines | Tab / Shift+Tab |
+| Indent / outdent the current or selected lines | `Ctrl+]` / `Ctrl+[` or **Indent Lines** / **Outdent Lines** in the Command Palette |
 | Convert leading indentation | **Convert Indentation to Spaces** / **Convert Indentation to Tabs** in the Command Palette |
 | Convert the selection or current word to uppercase or lowercase | **Convert to Uppercase** / **Convert to Lowercase** in the Command Palette |
 | Move the current line or selected lines | Alt+Up / Alt+Down |
@@ -297,6 +298,9 @@ A plain Tab at the cursor inserts a tab character. With a selection, Tab
 indents its lines and Shift+Tab removes one level. A selection ending at the
 start of a line excludes that line from the edit. Block edits preserve the
 selection direction and undo or redo as a single change.
+
+**Indent Lines** and **Outdent Lines** also act on the caret's line when the
+selection is empty. They preserve the caret's position within the line's text.
 
 A level is one tab on tab-indented lines or four spaces on space-indented lines.
 An unindented line follows the first indented nonblank line in the document and
@@ -877,6 +881,12 @@ arm64 X11 Command Palette and undo checks. Document tests covered Unicode
 case folding, CRLF, stable tie order, and caret placement. The macOS AppKit
 suite, ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 b952d2c** at source revision `b952d2ce31638475bd171feacd5b6650b373e8be`.
+
+The line indentation and outdent shortcuts passed live macOS AppKit and Linux
+arm64 X11 checks. Document and integration tests covered the caret's line,
+backward selections, mixed tabs and spaces, CRLF, and undo. Ownership checks
+and ASan/UBSan passed with unmodified upstream **V 0.5.3 32a3e33** at source
+revision `32a3e339e588a0ad626c4f5ab0c0442d182fb5c1`.
 
 Indentation conversion passed live Linux arm64 X11 Command Palette and undo
 checks. The macOS and Linux integration suites measured matching tab and space

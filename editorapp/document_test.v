@@ -1227,6 +1227,23 @@ fn test_trim_whole_file_clamps_caret_at_unterminated_end() {
 	assert document.cursor == original.len
 }
 
+fn test_indent_current_line_follows_document_style_and_preserves_caret() {
+	original := '    first\r\ncafé\r\n'
+	mut document := new_document(original.clone()) or { panic(err) }
+	caret := document.line_start(1) + 'ca'.len
+	document.set_cursor(caret, false)
+	document.indent() or { panic(err) }
+	assert document.buffer.snapshot_value.text_with_line_endings() == '    first\r\n    café\r\n'
+	assert document.cursor == caret + 4 && !document.has_selection()
+	assert document.undo()
+	assert document.buffer.snapshot_value.text_with_line_endings() == original
+	assert document.cursor == caret && !document.has_selection()
+	assert document.redo() && document.cursor == caret + 4
+	document.outdent() or { panic(err) }
+	assert document.buffer.snapshot_value.text_with_line_endings() == original
+	assert document.cursor == caret && !document.has_selection()
+}
+
 fn test_indentation_level_follows_existing_prefixes() {
 	mut document := new_document('head\n  child\n \t  mixed\nlast') or { panic(err) }
 	document.select_range(0, document.line_start(2))

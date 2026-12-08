@@ -46,6 +46,7 @@ fn start() ! {
 				'Ctrl+W close tab, Ctrl+Q quit. Ctrl-Tab and Ctrl-Shift-Tab switch tabs.\n' +
 				'Ctrl+Shift+T reopens a closed file tab.\n' +
 				'Enter keeps indentation. Tab indents selected lines. Shift+Tab outdents.\n' +
+				'Ctrl+] indents the current or selected lines, and Ctrl+[ outdents them.\n' +
 				'Ctrl+Enter inserts a line below. Ctrl+Shift+Enter inserts one above.\n' +
 				'Alt+Up/Down moves lines. Alt+Shift+Up/Down duplicates lines.\n' +
 				'Ctrl+Shift+K deletes lines. Ctrl+J joins lines.\n' +
