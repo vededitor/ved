@@ -774,6 +774,7 @@ fn check_reopen_closed_tabs(root &string) ! {
 	assert editor.document().text() == 'third'
 	println('editor integration: reopened file tabs, tab order, restored selection and wrap, and discarded edits passed')
 	check_reopen_closed_tab_viewport(root)!
+	check_reopen_read_only_tab(root)!
 }
 
 fn check_reopen_closed_tab_viewport(root &string) ! {
@@ -820,6 +821,47 @@ fn check_reopen_closed_tab_viewport(root &string) ! {
 	send(mut editor, platform.key_end, control, '')
 	assert navigation_view_checksum(mut editor, width, height)! == shortened
 	println('editor integration: reopened tabs preserve a view away from the caret and recover from shorter files')
+}
+
+fn check_reopen_read_only_tab(root &string) ! {
+	path := os.join_path(*root, 'reopen-read-only.txt')
+	os.write_file(path, 'original')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	control := platform.mod_control
+	reopen := control | platform.mod_shift
+	history := control | platform.mod_alt
+	enter := platform.key_enter
+	editor.open_path(path.clone())!
+	open_command_palette(mut editor, 'Toggle Read-Only Mode')
+	send(mut editor, enter, 0, '')
+	assert editor.document().read_only
+	send(mut editor, `w`, control, '')
+	assert editor.document().path.len == 0 && !editor.document().read_only
+
+	send(mut editor, `t`, reopen, '')
+	assert editor.document().path == os.real_path(path) && editor.document().read_only
+	send(mut editor, 0, 0, 'blocked')
+	assert editor.document().text() == 'original' && editor.status == 'The document is read-only.'
+
+	send(mut editor, `[`, history, '')
+	assert editor.document().path.len == 0
+	send(mut editor, platform.key_tab, reopen, '')
+	send(mut editor, `w`, control, '')
+	os.write_file(path, 'updated')!
+	send(mut editor, `]`, history, '')
+	assert editor.document().path == os.real_path(path) && editor.document().read_only
+	send(mut editor, platform.key_delete, 0, '')
+	assert editor.document().text() == 'updated' && editor.status == 'The document is read-only.'
+
+	open_command_palette(mut editor, 'Toggle Read-Only Mode')
+	send(mut editor, enter, 0, '')
+	open_command_palette(mut editor, 'Recently Closed Tabs')
+	send(mut editor, enter, 0, '')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(path) && !editor.document().read_only
+	send(mut editor, 0, 0, 'editable ')
+	assert editor.document().text() == 'editable updated'
+	println('editor integration: reopened tabs retain read-only mode and reuse the setting of an already-open file')
 }
 
 fn check_switch_last_active_tab(root &string) ! {

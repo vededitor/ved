@@ -5,7 +5,7 @@ import editorapp
 
 const closed_tab_limit = 20
 
-// Retain a location and view state only. Reopening a tab reads its current
+// Retain tab settings and view state only. Reopening a tab reads its current
 // file, including when the user discarded changes before closing it.
 struct ClosedFileTab implements Owned {
 mut:
@@ -16,6 +16,7 @@ mut:
 	scroll_row        int
 	scroll_column     int
 	scroll_x          f64
+	read_only         bool
 	soft_wrap         bool
 	hide_line_numbers bool
 	relative_numbers  bool
@@ -35,6 +36,7 @@ fn (mut editor Editor) remember_closed_tab(index int) {
 		scroll_row:        tab.scroll_row
 		scroll_column:     tab.scroll_column
 		scroll_x:          tab.scroll_x
+		read_only:         tab.document.read_only
 		soft_wrap:         tab.soft_wrap
 		hide_line_numbers: tab.hide_line_numbers
 		relative_numbers:  tab.relative_numbers
@@ -101,6 +103,7 @@ fn (closed &ClosedFileTab) read_tab() !Tab {
 	anchor := document.offset_at(closed.anchor.row, closed.anchor.column)
 	cursor := document.offset_at(closed.cursor.row, closed.cursor.column)
 	document.select_range(anchor, cursor)
+	document.read_only = closed.read_only
 	return Tab{
 		document:          document
 		scroll_row:        closed.scroll_row

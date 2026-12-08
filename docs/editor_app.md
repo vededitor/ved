@@ -311,10 +311,10 @@ Use **Reopen Closed Tab** to reopen the latest one, or run **Recently Closed
 Tabs** from the Command Palette to search the list by filename or path. Press
 Enter or click a result to reopen it. The editor reads the current file from
 disk and restores the tab's place, caret, selection, scroll position, soft
-wrap, and line number settings. If the file is already open, the editor
-focuses its existing buffer. Use **Go Back** to return to your previous
-location after reopening a tab. If opening a result fails, the picker stays
-open so you can choose another tab.
+wrap, line number settings, and Read-Only Mode. If the file is already open,
+the editor focuses its existing buffer. Use **Go Back** to return to your
+previous location after reopening a tab. If opening a result fails, the
+picker stays open so you can choose another tab.
 
 **Recently Opened Files** lists up to 64 files opened or newly saved in the
 current window, newest first. Filter by filename or path, then press Enter or
@@ -429,9 +429,10 @@ results. Both ends of a selection and the top visible row follow edits in open
 tabs. The caret returns to its original side of a soft wrap when that boundary
 still exists. For a closed file, the editor reads its current contents and
 clamps the remembered coordinates to the available text. Recently closed tabs
-also recover their soft wrap and line-number settings. History skips
-unavailable files and closed untitled tabs. It records jumps that change only
-the view. A new jump after going back clears the forward history.
+also recover their soft wrap, line-number settings, and Read-Only Mode.
+History skips unavailable files and closed untitled tabs. It records jumps
+that change only the view. A new jump after going back clears the forward
+history.
 
 Use **Save Location** to record the caret, selection, and view before moving
 through a file. **Go Back** returns to that state, including after scrolling
@@ -1045,6 +1046,12 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+Recently closed tabs retain Read-Only Mode when reopened from the picker,
+shortcut, or navigation history. Editor integration, live AppKit and Linux
+arm64 X11, ownership checks, and ASan/UBSan passed with upstream
+**V 0.5.3 60c48b2** at source revision
+`60c48b2a47aaf2fa5ac650a2c0b8121d0b59dc69`.
 
 Reopened tabs restore their saved viewport, including when the caret was
 offscreen. Editor integration, live AppKit and Linux arm64 X11, ownership
