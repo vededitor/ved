@@ -99,6 +99,10 @@ xdotool key --clearmodifiers ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Copy File Location'
 xdotool key --clearmodifiers Return
 wait_for_clipboard 'src/nested.txt:1'
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Copy File Name'
+xdotool key --clearmodifiers Return
+wait_for_clipboard 'nested.txt'
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+shift+t
@@ -803,6 +807,26 @@ xdotool key --clearmodifiers Return ctrl+c
 wait_for_clipboard '👩‍💻'
 xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
 wait_for_clipboard $'café\n8J+RqeKAjfCfkrs='
+archive_file="$test_directory/archive café.tar.gz"
+printf 'archive\n' > "$archive_file"
+xdotool key --clearmodifiers ctrl+o
+xdotool type --clearmodifiers --delay 15 "$archive_file"
+xdotool key --clearmodifiers Return
+wait_for_tab 'archive café.tar.gz'
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Copy File Name Without Extension'
+xdotool key --clearmodifiers Return
+wait_for_clipboard 'archive café.tar'
+hidden_file="$test_directory/.env"
+printf 'text\n' > "$hidden_file"
+xdotool key --clearmodifiers ctrl+o
+xdotool type --clearmodifiers --delay 15 "$hidden_file"
+xdotool key --clearmodifiers Return
+wait_for_tab .env
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Copy File Name Without Extension'
+xdotool key --clearmodifiers Return
+wait_for_clipboard '.env'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

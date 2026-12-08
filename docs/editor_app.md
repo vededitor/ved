@@ -57,6 +57,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Find a file by name or path | Ctrl+P |
 | Go to line or column | Ctrl+L |
 | Copy the active file and line or selected line range | **Copy File Location** in the Command Palette |
+| Copy the active file name | **Copy File Name** / **Copy File Name Without Extension** in the Command Palette |
 | Focus or hide project tree | Ctrl+Shift+E |
 | Switch tabs | Click a tab, Ctrl+Tab, or Ctrl+Shift+Tab |
 | Close tab | Click ×, middle-click a tab, or press Ctrl+W. Closing the last tab closes the window. |
@@ -461,6 +462,10 @@ plain text. The sidebar menu uses the entry you clicked. The Command Palette
 uses the selected sidebar entry while the sidebar has focus and the active
 file tab otherwise. Relative paths start at the open project folder.
 
+**Copy File Name** and **Copy File Name Without Extension** use the active
+tab, including while the sidebar has focus. The second command copies
+`archive.tar.gz` as `archive.tar` and keeps names such as `.env` intact.
+
 Choose **New File** or **New Folder** from the sidebar menu, or run **New File
 in Project** or **New Folder in Project** from the Command Palette. Enter a
 path relative to the project root. The prompt starts in the selected folder
@@ -780,6 +785,12 @@ arm64. Live X11 clipboard checks covered paths copied from the palette and
 sidebar, including spaces and accented characters. The AppKit suite, ownership
 checks, and ASan/UBSan passed with unmodified upstream **V 0.5.3 856676f** at
 source revision `856676f2a797a201ecdf9ed5264ed2d941d4a5f1`.
+
+Both file name commands passed live Linux arm64 X11 clipboard checks for
+the active tab with sidebar focus, accented names, compound extensions, and
+dotfiles. The macOS AppKit suite, ownership checks, and ASan/UBSan passed with
+unmodified upstream **V 0.5.3 cea6db6** at source revision
+`cea6db617478f4a8d8ba4ff027a28e6c719a2578`.
 
 Copy File Location passed macOS and Linux arm64 application tests. Live X11
 verified a project-relative line with sidebar focus and an absolute path with

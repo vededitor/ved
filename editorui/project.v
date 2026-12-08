@@ -88,6 +88,24 @@ fn (mut editor Editor) copy_file_location() ! {
 	editor.report('Copied file location.')
 }
 
+fn (mut editor Editor) copy_file_name(without_extension bool) ! {
+	active := editor.active_tab
+	if editor.tabs[active].document.path.len == 0 {
+		return error('Open or save a file to copy its name.')
+	}
+	name := editor.tab_title(active)
+	defer { drop_owned(name) }
+	dot := if without_extension { name.last_index_u8(`.`) } else { -1 }
+	if dot > 0 {
+		stem := name[..dot]
+		defer { drop_owned(stem) }
+		editor.window.set_clipboard(&stem)!
+	} else {
+		editor.window.set_clipboard(&name)!
+	}
+	editor.report('Copied file name.')
+}
+
 fn (mut editor Editor) focus_project() {
 	editor.cancel_tab_drag()
 	if !editor.project.focused {

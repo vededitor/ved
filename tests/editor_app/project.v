@@ -441,6 +441,11 @@ fn check_copy_project_paths(root &string) ! {
 	open_command_palette(mut editor, 'copy file location')
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.status == 'Open or save a file to copy its location.'
+	for command in ['Copy File Name', 'Copy File Name Without Extension'] {
+		open_command_palette(mut editor, command.clone())
+		send(mut editor, enter, 0, '')
+		assert editor.prompt == .none && editor.status == 'Open or save a file to copy its name.'
+	}
 	editor.open_path(outside.clone())!
 	send(mut editor, `a`, platform.mod_control, '')
 	open_command_palette(mut editor, 'copy relative path')
@@ -458,6 +463,11 @@ fn check_copy_project_paths(root &string) ! {
 	open_command_palette(mut editor, 'copy file location')
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.status.contains('OS clipboard')
+	for command in ['Copy File Name', 'Copy File Name Without Extension'] {
+		open_command_palette(mut editor, command.clone())
+		send(mut editor, enter, 0, '')
+		assert editor.prompt == .none && editor.status.contains('OS clipboard')
+	}
 	assert editor.document().path == os.real_path(outside)
 	assert editor.document().selected_text() == 'selected text' && !editor.document().is_dirty()
 	println('editor integration: path copy handles missing projects and files outside the project, and keeps editor selection')
