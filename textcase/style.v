@@ -14,12 +14,16 @@ pub enum Style {
 	upper_camel
 	lower_camel
 	sentence
+	opposite
+	toggle
 }
 
 pub fn convert(text &string, style Style) string {
 	match style {
 		.uppercase { return uppercase(text) }
 		.lowercase { return lowercase(text) }
+		.opposite { return opposite_case(text) }
+		.toggle { return toggle_case(text) }
 		else {}
 	}
 	chars := text.runes()

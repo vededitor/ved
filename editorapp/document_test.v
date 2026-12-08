@@ -473,6 +473,24 @@ fn test_convert_case_across_lines_handles_mappings_that_change_utf8_width() {
 	assert document.undo() && document.selected_text() == 'Kelvin\n𐐀'
 }
 
+fn test_opposite_and_toggle_case_use_unicode_mappings_and_preserve_selection() {
+	original := 'aB e\u0301 ŉß!\nİ ΟΣ 🙂'
+	mut document := new_document(original.replace('\n', '\r\n')) or { panic(err) }
+	document.select_range(document.len(), 0)
+	document.convert_text_case(document.selection_range(), .opposite) or { panic(err) }
+	opposite := 'Ab E\u0301 ʼNSS!\ni\u0307 οσ 🙂'
+	assert document.text() == opposite && document.selected_text() == opposite
+	assert document.cursor == 0 && document.anchor == opposite.len
+	assert document.line_ending_label() == 'CRLF'
+	assert document.undo() && document.selected_text() == original
+	assert document.cursor == 0 && document.anchor == original.len
+	assert document.redo() && document.selected_text() == opposite
+	assert document.undo()
+	document.convert_text_case(document.selection_range(), .toggle) or { panic(err) }
+	assert document.text() == 'ab e\u0301 ŉß!\ni\u0307 ος 🙂'
+	assert document.undo() && document.selected_text() == original
+}
+
 fn test_identifier_case_preserves_line_margins_combining_marks_and_backward_selection() {
 	original := ' \tHTTPServer2Name  \n\tcafe\u0301Value\t\n \t\n  ΣΧ-ΟΣ \n'
 	mut document := new_document(original.replace('\n', '\r\n')) or { panic(err) }

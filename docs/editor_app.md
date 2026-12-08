@@ -96,6 +96,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Indent / outdent the current or selected lines | `Ctrl+]` / `Ctrl+[` or **Indent Lines** / **Outdent Lines** in the Command Palette |
 | Convert leading indentation | **Convert Indentation to Spaces** / **Convert Indentation to Tabs** in the Command Palette |
 | Convert the selection or current word to uppercase or lowercase | **Convert to Uppercase** / **Convert to Lowercase** in the Command Palette |
+| Toggle case for the whole selection or for each letter | **Toggle Case** / **Convert to Opposite Case** in the Command Palette |
 | Move the current line or selected lines | Alt+Up / Alt+Down |
 | Duplicate lines above or below | Alt+Shift+Up / Alt+Shift+Down |
 | Duplicate the selected text or current line | **Duplicate Selection** in the Command Palette |
@@ -135,6 +136,11 @@ and preserve the saved Find query.
 
 **Convert to Uppercase** and **Convert to Lowercase** leave changed text
 selected. One Undo restores the original text and caret or selection.
+
+**Toggle Case** lowercases the selection or current word when it contains an
+uppercase letter and uppercases it otherwise. **Convert to Opposite Case**
+changes each letter independently, so `Hello` becomes `hELLO`. Both commands
+leave the changed text selected and undo in one step.
 
 **Convert to Snake Case**, **Convert to Kebab Case**, **Convert to Camel Case**,
 and **Convert to Pascal Case** use the same selection and Undo behavior.
@@ -985,6 +991,13 @@ documents, backward selections, and undo and redo. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 68f8f76** at source revision
 `68f8f76644cb88b36a0edb5e31317913df9feb48`.
+
+Toggle Case and Convert to Opposite Case passed live Linux arm64 X11 palette
+checks, the macOS AppKit suite, ownership checks, and ASan/UBSan. Tests covered
+Unicode expansions, CRLF, backward selections, and Undo. The translated editor
+core also passed ownership type checking. Validation used unmodified upstream
+**V 0.5.3 4880318** at source revision
+`4880318f140624698fa1803fe7e0bcc3163e347b`.
 
 Identifier case conversion passed live Linux arm64 X11 checks for all four
 palette commands and Undo. Document and integration tests covered acronym and

@@ -8,10 +8,6 @@ import textcase
 
 pub type EditingCase = textcase.Style
 
-fn editing_is_upper(ch rune) bool {
-	return textcase.is_upper(ch)
-}
-
 fn editing_upper(text string) string { return textcase.uppercase(&text) }
 
 fn editing_lower(text string) string { return textcase.lowercase(&text) }
@@ -299,24 +295,11 @@ pub fn (mut e Editor) convert_to_sentence_case(mut window EditorWindow, mut cx E
 }
 
 pub fn (mut e Editor) convert_to_opposite_case(mut window EditorWindow, mut cx EditorContext) {
-	e.manipulate_text(fn (text string) string {
-		mut result := ''
-		for ch in text.runes() {
-			result += if editing_is_upper(ch) {
-				editing_lower(ch.str())
-			} else {
-				editing_upper(ch.str())
-			}
-		}
-		return result
-	}, mut window, mut cx)
+	e.manipulate_text(fn (s string) string { return textcase.convert(&s, .opposite) }, mut window, mut cx)
 }
 
 pub fn (mut e Editor) toggle_case(mut window EditorWindow, mut cx EditorContext) {
-	e.manipulate_text(fn (text string) string {
-		for ch in text.runes() { if editing_is_upper(ch) { return editing_lower(text) } }
-		return editing_upper(text)
-	}, mut window, mut cx)
+	e.manipulate_text(fn (s string) string { return textcase.convert(&s, .toggle) }, mut window, mut cx)
 }
 
 pub fn (mut e Editor) convert_to_rot13(mut window EditorWindow, mut cx EditorContext) {

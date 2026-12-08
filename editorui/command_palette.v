@@ -73,6 +73,8 @@ const command_specs = [
 	CommandSpec{ .convert_indentation_to_tabs, 'Convert Indentation to Tabs', '' },
 	CommandSpec{ .convert_to_upper_case, 'Convert to Uppercase', '' },
 	CommandSpec{ .convert_to_lower_case, 'Convert to Lowercase', '' },
+	CommandSpec{ .convert_to_opposite_case, 'Convert to Opposite Case', '' },
+	CommandSpec{ .toggle_case, 'Toggle Case', '' },
 	CommandSpec{ .convert_to_snake_case, 'Convert to Snake Case', '' },
 	CommandSpec{ .convert_to_kebab_case, 'Convert to Kebab Case', '' },
 	CommandSpec{ .convert_to_camel_case, 'Convert to Camel Case', '' },

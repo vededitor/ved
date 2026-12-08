@@ -66,6 +66,36 @@ fn check_identifier_case_commands() ! {
 	println('editor integration: identifier case commands convert acronym and digit boundaries and undo as one edit')
 }
 
+fn check_case_toggle_commands() ! {
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	original := 'MixEd Straße'
+	control := platform.mod_control
+	send(mut editor, 0, 0, original.clone())
+	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 2 })
+	caret := editor.document().cursor
+	open_command_palette(mut editor, 'Toggle Case')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'mixed Straße'
+	assert editor.document().selected_text() == 'mixed'
+	open_command_palette(mut editor, 'Toggle Case')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'MIXED Straße'
+	send(mut editor, `z`, control, '')
+	send(mut editor, `z`, control, '')
+	assert editor.document().text() == original && editor.document().cursor == caret
+	assert !editor.document().has_selection()
+
+	send(mut editor, platform.key_end, control, '')
+	send(mut editor, platform.key_home, control | platform.mod_shift, '')
+	open_command_palette(mut editor, 'Convert to Opposite Case')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().selected_text() == 'mIXeD sTRASSE'
+	assert editor.document().cursor == 0
+	send(mut editor, `z`, control, '')
+	assert editor.document().selected_text() == original && editor.document().cursor == 0
+	println('editor integration: case toggles preserve selection direction and undo to the caret or original text')
+}
+
 fn check_command_palette(root &string) ! {
 	path := os.join_path(*root, 'palette.txt')
 	os.write_file(path, 'first\nsecond\n')!

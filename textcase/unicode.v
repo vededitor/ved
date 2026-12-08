@@ -136,6 +136,31 @@ pub fn lowercase(text &string) string {
 	return result.str()
 }
 
+fn opposite_case(text &string) string {
+	chars := text.runes()
+	defer { drop_owned(chars) }
+	mut result := strings.new_builder(text.len)
+	defer { drop_owned(result) }
+	for index, ch in chars {
+		if is_upper(ch) {
+			// Map the character independently of its neighbors.
+			write_lowercase_rune(mut result, &chars, index, index, index + 1)
+		} else {
+			write_uppercase_rune(mut result, ch)
+		}
+	}
+	return result.str()
+}
+
+fn toggle_case(text &string) string {
+	chars := text.runes()
+	defer { drop_owned(chars) }
+	for ch in chars {
+		if is_upper(ch) { return lowercase(text) }
+	}
+	return uppercase(text)
+}
+
 fn write_lowercase_rune(mut result strings.Builder, chars &[]rune, index int, start int, end int) {
 	match chars[index] {
 		rune(0x03a3) {

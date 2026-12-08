@@ -66,6 +66,8 @@ enum EditorCommand {
 	convert_indentation_to_tabs
 	convert_to_upper_case
 	convert_to_lower_case
+	convert_to_opposite_case
+	toggle_case
 	convert_to_snake_case
 	convert_to_kebab_case
 	convert_to_camel_case
@@ -366,6 +368,8 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		.select_word { editor.select_word_at_caret()! }
 		.convert_to_upper_case { editor.convert_text_case(.uppercase)! }
 		.convert_to_lower_case { editor.convert_text_case(.lowercase)! }
+		.convert_to_opposite_case { editor.convert_text_case(.opposite)! }
+		.toggle_case { editor.convert_text_case(.toggle)! }
 		.convert_to_snake_case { editor.convert_text_case(.snake)! }
 		.convert_to_kebab_case { editor.convert_text_case(.kebab)! }
 		.convert_to_camel_case { editor.convert_text_case(.lower_camel)! }
