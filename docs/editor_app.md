@@ -800,8 +800,9 @@ Append `:line` or `:line:column` to jump to a location, or `:first-last` to
 select whole lines. Filenames that match the query including the suffix appear
 first and open at their current or restored caret position.
 Paste an absolute path or a local `file://` link to open an existing file,
-including one outside the project. Path suffixes such as `:12:3` and URL
-fragments such as `#L12-L15` work here too.
+including one outside the project. **Tab** can mark these files alongside
+project matches. Queries that resolve to the same path share a mark.
+Path suffixes such as `:12:3` and URL fragments such as `#L12-L15` work here too.
 On macOS, press **Option+Enter** to open the selected file in the reusable
 preview tab. Open the same result with Enter to keep it as a regular tab.
 The picker uses Zed's translated fuzzy matcher and shows the 50 best matches
@@ -1169,6 +1170,11 @@ Find File keeps marked files and their locations across query edits. Editor
 integration, live AppKit and Linux arm64 X11, ownership checks, and ASan/UBSan
 passed with upstream **V 0.5.3 23dd1e9** at source revision
 `23dd1e9343edc468e501c1c52b4e0783172404f8`.
+
+Find File marks absolute paths and local file links alongside project results.
+Editor integration, live AppKit and Linux arm64 X11, ownership checks, and
+ASan/UBSan passed with upstream **V 0.5.3 1a648b7** at source revision
+`1a648b72a3fccfdee6c0bd1a2137d1089e3fd573`.
 
 Keep Preview Tab works from the Command Palette and the tab context menu.
 Editor integration, live AppKit and Linux arm64 X11, ownership checks, and

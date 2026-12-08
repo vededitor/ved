@@ -88,6 +88,7 @@ fn check_file_picker(root &string) {
 	check_file_picker_recent_paths(root) or { panic(err) }
 	check_file_picker_open_and_continue(root) or { panic(err) }
 	check_file_picker_marked_results(root) or { panic(err) }
+	check_file_picker_direct_marks(root) or { panic(err) }
 	$if macos { check_file_picker_previews(root) or { panic(err) } }
 }
 
@@ -317,6 +318,67 @@ fn check_file_picker_marked_results(root &string) ! {
 	assert editor.document().text() == 'header\nselection-a.txt\n'
 	assert editor.document().cursor == 'header\nse'.len
 	println('editor integration: Find File retains marks, positions, and failed opens across query changes')
+}
+
+fn check_file_picker_direct_marks(root &string) ! {
+	project := os.join_path(*root, 'file-picker-direct-marks')
+	indexed := os.join_path(project, 'project-choice.txt')
+	outside := os.join_path(*root, 'outside-mark.txt')
+	linked := os.join_path(*root, 'linked mark.txt')
+	os.mkdir_all(project)!
+	os.write_file(indexed, 'project file\n')!
+	os.symlink(indexed, os.join_path(project, 'project-link.txt'))!
+	os.write_file(outside, 'header\nsecond\nthird\n')!
+	os.write_file(linked, 'first\nsecond\nthird\nlast\n')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	editor.open_path(project.clone())!
+	tab := platform.key_tab
+	enter := platform.key_enter
+	control := platform.mod_control
+
+	open_picker(mut editor, 'project-choice:1:2')
+	send(mut editor, tab, 0, '')
+	send(mut editor, `a`, control, '')
+	send(mut editor, 0, 0, '${outside}:2:3')
+	send(mut editor, tab, 0, '')
+	send(mut editor, `a`, control, '')
+	send(mut editor, 0, 0, 'file://localhost${*root}/linked%20mark.txt#L2-L3')
+	send(mut editor, tab, 0, '')
+	send(mut editor, `a`, control, '')
+	send(mut editor, 0, 0, '${indexed}:1:3')
+	editor.frame()!
+	send(mut editor, tab, 0, '')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(linked)
+	assert editor.document().selected_text() == 'second\nthird\n'
+	send(mut editor, `2`, control, '')
+	assert editor.document().path == os.real_path(outside)
+	assert editor.document().cursor == 'header\nse'.len
+
+	open_picker(mut editor, indexed.clone())
+	send(mut editor, tab, 0, '')
+	send(mut editor, `a`, control, '')
+	send(mut editor, 0, 0, 'project-link')
+	editor.frame()!
+	send(mut editor, tab, 0, '')
+	send(mut editor, `a`, control, '')
+	send(mut editor, 0, 0, 'no such file')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .file_picker && editor.document().path == os.real_path(outside)
+	send(mut editor, platform.key_escape, 0, '')
+
+	open_picker(mut editor, '${outside}:1:2')
+	send(mut editor, tab, 0, '')
+	send(mut editor, `a`, control, '')
+	send(mut editor, 0, 0, '${outside}:1:3')
+	send(mut editor, enter, platform.mod_shift, '')
+	assert editor.prompt == .file_picker && editor.document().cursor == 2
+	send(mut editor, `a`, control, '')
+	send(mut editor, 0, 0, 'no such file')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .file_picker && editor.document().cursor == 2
+	send(mut editor, platform.key_escape, 0, '')
+	println('editor integration: Find File marks absolute paths and local links, shares marks, and retains locations')
 }
 
 fn check_file_picker_previews(root &string) ! {

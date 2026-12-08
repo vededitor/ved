@@ -17,17 +17,12 @@ enum FilePickerOpenMode {
 	marked
 }
 
-struct FilePickerMark implements Copy {
-	id       int
-	location ?editorapp.FileLocation
-}
-
 struct FilePicker implements Owned {
 mut:
 	files         editorapp.ProjectFiles
 	search        editorapp.FileSearch
 	matches       []editorapp.FileMatch
-	marked        []FilePickerMark
+	marked        []editorapp.OpenTarget
 	matched       int
 	selected      int
 	moved         bool
@@ -129,23 +124,24 @@ fn (mut editor Editor) move_file_match(rows int) {
 	editor.needs_redraw = true
 }
 
-fn (picker &FilePicker) marked_index(id int) ?int {
-	for index, result in picker.marked {
-		if result.id == id { return index }
+fn (picker &FilePicker) marked_index(path &string) ?int {
+	for index in 0 .. picker.marked.len {
+		if picker.marked[index].path == *path { return index }
 	}
 	return none
 }
 
 fn (mut editor Editor) toggle_file_mark() {
-	if editor.file_picker.matches.len == 0 { return }
-	result := editor.file_picker.matches[editor.file_picker.selected]
-	if index := editor.file_picker.marked_index(result.id) {
+	if editor.file_picker.result_count() == 0 { return }
+	target := editor.file_picker.selected_file()
+	if index := editor.file_picker.marked_index(&target.path) {
 		editor.file_picker.marked.delete(index)
+		drop_owned(target)
 	} else {
-		location := editor.file_picker.result_location(result)
-		editor.file_picker.marked << FilePickerMark{ id: result.id, location: location }
+		editor.file_picker.marked << target
 	}
 	editor.move_file_match(1)
+	editor.needs_redraw = true
 }
 
 fn (picker &FilePicker) result_count() int {
@@ -153,7 +149,7 @@ fn (picker &FilePicker) result_count() int {
 	return if picker.direct_target.path.len > 0 { 1 } else { 0 }
 }
 
-fn (picker &FilePicker) selected_file() !editorapp.OpenTarget {
+fn (picker &FilePicker) selected_file() editorapp.OpenTarget {
 	if picker.direct_query {
 		return editorapp.OpenTarget{
 			path: picker.direct_target.path.clone()
@@ -161,37 +157,31 @@ fn (picker &FilePicker) selected_file() !editorapp.OpenTarget {
 		}
 	}
 	result := picker.matches[picker.selected]
-	return picker.indexed_file(result.id, picker.result_location(result))
+	relative := picker.files.relative_path(result.id)
+	defer { unsafe { relative.free() } }
+	location := if result.literal { none } else { picker.search.location }
+	return editorapp.OpenTarget{ path: picker.resolve_project_path(&relative), location: location }
 }
 
-fn (picker &FilePicker) result_location(result editorapp.FileMatch) ?editorapp.FileLocation {
-	if result.literal { return none }
-	return picker.search.location
-}
-
-fn (picker &FilePicker) indexed_file(id int, location ?editorapp.FileLocation) !editorapp.OpenTarget {
-	relative := picker.files.relative_path(id)
-	path := os.join_path(picker.files.root, relative)
-	return editorapp.OpenTarget{ path: editorapp.document_path(&path)!, location: location }
-}
-
-fn (mut editor Editor) open_marked_file(result FilePickerMark) ! {
-	target := editor.file_picker.indexed_file(result.id, result.location)!
-	location := target.location
-	editor.open_file(target.path, false, location)!
+fn (picker &FilePicker) resolve_project_path(relative &string) string {
+	path := os.join_path(picker.files.root, *relative)
+	defer { unsafe { path.free() } }
+	return os.real_path(path)
 }
 
 fn (mut editor Editor) open_marked_files() ! {
-	mut failed := []FilePickerMark{}
 	mut first_error := ''
-	for index in 0 .. editor.file_picker.marked.len {
-		result := editor.file_picker.marked[index]
-		editor.open_marked_file(result) or {
-			failed << result
+	mut index := 0
+	for index < editor.file_picker.marked.len {
+		path := editor.file_picker.marked[index].path.clone()
+		location := editor.file_picker.marked[index].location
+		editor.open_file(path, false, location) or {
 			if first_error.len == 0 { first_error = err.msg() }
+			index++
+			continue
 		}
+		editor.file_picker.marked.delete(index)
 	}
-	editor.file_picker.marked = failed
 	if first_error.len > 0 { return error(first_error) }
 }
 
@@ -200,22 +190,22 @@ fn (mut editor Editor) open_file_match(mode FilePickerOpenMode) ! {
 		editor.open_marked_files()!
 	} else {
 		if editor.file_picker.result_count() == 0 { return }
-		target := editor.file_picker.selected_file()!
+		target := editor.file_picker.selected_file()
 		location := target.location
+		mark := if mode == .open_and_continue {
+			editor.file_picker.marked_index(&target.path)
+		} else {
+			none
+		}
 		if mode == .preview {
 			editor.open_file_preview(target.path, location)!
 			editor.focus_document()
 		} else {
 			editor.open_file(target.path, false, location)!
 		}
+		if index := mark { editor.file_picker.marked.delete(index) }
 	}
 	if mode == .open_and_continue {
-		if !editor.file_picker.direct_query && editor.file_picker.marked.len > 0 {
-			result := editor.file_picker.matches[editor.file_picker.selected]
-			if index := editor.file_picker.marked_index(result.id) {
-				editor.file_picker.marked.delete(index)
-			}
-		}
 		editor.move_file_match(1)
 	} else {
 		editor.dismiss_prompt()
@@ -281,6 +271,13 @@ fn (mut editor Editor) draw_picker_header(layout PickerLayout, title &string) ! 
 	editor.window.push_clip(editorplatform.Rect{ x: left + 12, y: top + picker_rows_top, width: width - 24, height: layout.rows * layout.row_height })!
 }
 
+fn (picker &FilePicker) row_marked(path &string) bool {
+	if picker.direct_query { return picker.marked_index(path) != none }
+	resolved := picker.resolve_project_path(path)
+	defer { unsafe { resolved.free() } }
+	return picker.marked_index(&resolved) != none
+}
+
 fn (mut editor Editor) draw_file_picker() ! {
 	layout := editor.picker_layout(editor.file_picker.selected, picker_row_height)
 	left := layout.left
@@ -290,24 +287,23 @@ fn (mut editor Editor) draw_file_picker() ! {
 	editor.draw_picker_header(layout, &title)!
 	count := editor.file_picker.result_count()
 	marked_count := editor.file_picker.marked.len
-	show_marks := marked_count > 0 && !editor.file_picker.direct_query
 	end := imin(count, layout.first + layout.rows)
 	for index in layout.first .. end {
 		y := top + picker_rows_top + (index - layout.first) * picker_row_height
 		if index == editor.file_picker.selected {
 			editor.window.fill_rect(editorplatform.Rect{ x: left + 12, y: y, width: width - 24, height: picker_row_height }, editor.theme.selection)!
 		}
-		if show_marks
-			&& editor.file_picker.marked_index(editor.file_picker.matches[index].id) != none {
-			mark := '✓'
-			editor.window.draw_ui_text(&mark, left + 15, y + 3, 13, editor.theme.accent)!
-		}
 		path := if editor.file_picker.direct_query {
 			editor.file_picker.direct_target.path.clone()
 		} else {
 			editor.file_picker.files.relative_path(editor.file_picker.matches[index].id)
 		}
-		x := left + if show_marks { 32 } else { 20 }
+		defer { unsafe { path.free() } }
+		if marked_count > 0 && editor.file_picker.row_marked(&path) {
+			mark := '✓'
+			editor.window.draw_ui_text(&mark, left + 15, y + 3, 13, editor.theme.accent)!
+		}
+		x := left + if marked_count > 0 { 32 } else { 20 }
 		editor.window.draw_ui_text(&path, x, y + 3, 13, editor.theme.foreground)!
 	}
 	editor.window.pop_clip()!
@@ -321,24 +317,14 @@ fn (mut editor Editor) draw_file_picker() ! {
 		'No matching files'
 	} else {
 		full_hint := $if macos {
-			if editor.file_picker.direct_query {
-				'Enter  Open     Shift+Enter  Open and Continue     Option+Enter  Preview     Esc  Close'
-			} else {
-				'Tab  Mark     Enter  Open     Shift+Enter  Open and Continue     Option+Enter  Preview     Esc  Close'
-			}
+			'Tab  Mark     Enter  Open     Shift+Enter  Open and Continue     Option+Enter  Preview     Esc  Close'
 		} $else {
-			if editor.file_picker.direct_query {
-				'Enter  Open     Shift+Enter  Open and Continue     Esc  Close'
-			} else {
-				'Tab  Mark     Enter  Open     Shift+Enter  Open and Continue     Esc  Close'
-			}
+			'Tab  Mark     Enter  Open     Shift+Enter  Open and Continue     Esc  Close'
 		}
 		if editor.window.measure_ui_text(&full_hint, 12)!.width <= width - 40 {
 			full_hint
-		} else if !editor.file_picker.direct_query {
-			'Tab  Mark     Shift+Enter  Open & Stay'
 		} else {
-			'Shift+Enter  Open and Continue'
+			'Tab  Mark     Shift+Enter  Open & Stay'
 		}
 	}
 	defer { unsafe { hint.free() } }
