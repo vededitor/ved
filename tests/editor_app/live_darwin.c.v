@@ -108,6 +108,12 @@ fn check_live_macos(path &string) {
 	pump_appkit(mut editor, .key_down)
 	assert os.read_file(background_save) or { panic(err) } == 'a'
 	assert editor.document().text() == initial && editor.status == 'Saved 1 file.'
+	assert C.zp_test_post_key(c'p', 35, 5) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().path == os.real_path(background_save) && editor.document().text() == 'a'
+	assert C.zp_test_post_key(c'p', 35, 5) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().path == os.real_path(*path) && editor.document().text() == initial
 	// AppKit can filter a synthetic first click while the CLI window is inactive.
 	assert C.zp_test_post_click(205, 16, 2, 1) != 0
 	pump_appkit(mut editor, .mouse_down)

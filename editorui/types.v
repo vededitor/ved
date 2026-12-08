@@ -58,6 +58,7 @@ enum PasteMode {
 struct Tab implements Owned {
 mut:
 	navigation_id     u64
+	last_activation   u64
 	document          editorapp.Document
 	highlights        editorapp.SyntaxHighlights
 	search_query      string
@@ -88,6 +89,7 @@ mut:
 	closed_tabs       []ClosedFileTab
 	recent_files      []string
 	active_tab        int
+	tab_activation_clock u64
 	last_tab_id       u64
 	navigation_back   []NavigationLocation
 	navigation_forward []NavigationLocation
@@ -132,6 +134,7 @@ pub fn new_editor(document editorapp.Document, window editorplatform.Window, wid
 	}
 	mut editor := Editor{ tabs: [Tab{ document: document }], window: window, width: width, height: height }
 	editor.set_font_size(default_editor_font_size)!
+	editor.note_tab_activation()
 	editor.remember_recent_file(editor.active_tab)
 	editor.last_blink = time.sys_mono_now() / 1_000_000
 	editor.last_disk_check = editor.last_blink

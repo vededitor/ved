@@ -32,8 +32,15 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 			else {}
 		}
 	}
-	if control && alt && !shift && key in [`[`, `]`] {
-		if editor.prompt == .none { editor.run_command(if key == `[` { .go_back } else { .go_forward })! }
+	if control && alt && !shift && key in [`[`, `]`, `p`] {
+		if editor.prompt == .none {
+			command := match key {
+				`[` { EditorCommand.go_back }
+				`]` { EditorCommand.go_forward }
+				else { EditorCommand.switch_last_active_tab }
+			}
+			editor.run_command(command)!
+		}
 		return
 	}
 	if editor.prompt != .none {

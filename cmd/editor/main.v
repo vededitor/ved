@@ -45,6 +45,7 @@ fn start() ! {
 				'Ctrl+Shift+\\ jumps to the matching bracket.\n' +
 				'Ctrl+Shift+R reloads the current file from disk.\n' +
 				'Ctrl+W close tab, Ctrl+Q quit. Ctrl-Tab and Ctrl-Shift-Tab switch tabs.\n' +
+				'Ctrl+Alt+P switches to the last active tab.\n' +
 				'Ctrl+Shift+T reopens a closed file tab.\n' +
 				'Enter keeps indentation. Tab indents selected lines. Shift+Tab outdents.\n' +
 				'Ctrl+] indents the current or selected lines, and Ctrl+[ outdents them.\n' +

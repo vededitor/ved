@@ -769,6 +769,54 @@ fn check_reopen_closed_tabs(root &string) ! {
 	println('editor integration: reopened file tabs, tab order, restored selection and wrap, and discarded edits passed')
 }
 
+fn check_switch_last_active_tab(root &string) ! {
+	first := os.join_path(*root, 'last-active-first.txt')
+	middle := os.join_path(*root, 'last-active-middle.txt')
+	last := os.join_path(*root, 'last-active-last.txt')
+	os.write_file(first, 'north')!
+	os.write_file(middle, 'middle')!
+	os.write_file(last, 'south')!
+	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(680, 320)!, 680, 320)!
+	enter := platform.key_enter
+	shortcut := platform.mod_control | platform.mod_alt
+	send(mut editor, `p`, shortcut, '')
+	assert editor.status == 'No other tab is open.'
+
+	editor.open_path(middle.clone())!
+	editor.open_path(last.clone())!
+	editor.open_path(first.clone())!
+	send(mut editor, 0, 0, 'draft ')
+	send(mut editor, platform.key_right, platform.mod_shift, '')
+	assert editor.document().selected_text() == 'n'
+	cursor := editor.document().cursor
+	anchor := editor.document().anchor
+	open_command_palette(mut editor, 'Switch to Last Active Tab')
+	send(mut editor, enter, 0, '')
+	assert editor.document().path == os.real_path(last)
+	for _ in 0 .. 2 {
+		open_command_palette(mut editor, 'Move Tab Left')
+		send(mut editor, enter, 0, '')
+	}
+	send(mut editor, `p`, shortcut, '')
+	assert editor.document().path == os.real_path(first)
+	assert editor.document().cursor == cursor && editor.document().anchor == anchor
+	assert editor.document().text() == 'draft north' && editor.document().is_dirty()
+	send(mut editor, `p`, shortcut, '')
+	assert editor.document().path == os.real_path(last)
+	send(mut editor, `w`, platform.mod_control, '')
+	assert editor.document().path == os.real_path(first)
+	send(mut editor, `p`, shortcut, '')
+	assert editor.document().path == os.real_path(middle)
+	send(mut editor, `p`, shortcut, '')
+	assert editor.document().path == os.real_path(first) && editor.document().selected_text() == 'n'
+
+	open_command_palette(mut editor, 'Close Other Tabs')
+	send(mut editor, enter, 0, '')
+	send(mut editor, `p`, shortcut, '')
+	assert editor.status == 'No other tab is open.' && editor.document().text() == 'draft north'
+	println('editor integration: switching to the last active tab follows activation order after moves and closures')
+}
+
 fn check_recently_closed_tab_picker(root &string) ! {
 	project := os.join_path(*root, 'recent-tabs')
 	north := os.join_path(project, 'north', 'report.txt')

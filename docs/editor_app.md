@@ -68,6 +68,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Copy the active file name | **Copy File Name** / **Copy File Name Without Extension** in the Command Palette |
 | Focus or hide project tree | Ctrl+Shift+E |
 | Switch tabs | Click a tab, Ctrl+Tab, or Ctrl+Shift+Tab |
+| Switch to the last active tab | Ctrl+Alt+P or **Switch to Last Active Tab** in the Command Palette |
 | Close tab | Click ×, middle-click a tab, or press Ctrl+W. Closing the last tab closes the window. |
 | Reopen a closed file tab | Ctrl+Shift+T |
 | Save / Save As | Ctrl+S / Ctrl+Shift+S |
@@ -241,6 +242,10 @@ arrows when tabs are hidden. The picker lists all open tabs in strip order.
 Type part of a filename or path to filter the list, then press Enter or click a
 result to switch. The picker shows each file's directory for disambiguation
 and marks tabs with unsaved edits.
+
+**Switch to Last Active Tab** toggles between the two most recently active
+tabs. It uses activation order across the window, including when tabs move or
+close.
 
 **Save All** saves modified tabs in tab order. It asks for a path for each
 untitled tab and returns to the original tab when all saves succeed. A canceled
@@ -929,6 +934,12 @@ checks covered duplicate filenames, hidden and untitled tabs, cancellation,
 and preservation of unsaved edits and tab order. Ownership and ASan/UBSan
 checks passed with unmodified upstream **V 0.5.3 d298d1f** at source revision
 `d298d1f01774cdf430d53b8d2bda8603b956db6b`.
+
+Switch to Last Active Tab passed live macOS AppKit and Linux arm64 X11
+shortcut checks. Integration covered activation order after moving or
+closing tabs and preserving unsaved edits and selections. Ownership checks
+and ASan/UBSan passed with unmodified upstream **V 0.5.3 fad41e8** at source
+revision `fad41e87f4f6928a742afea777df12b099635941`.
 
 Close All Tabs passed the macOS AppKit and Linux arm64 X11 suites. Integration
 checks covered canceling Save As, keeping the window open, and reopening saved

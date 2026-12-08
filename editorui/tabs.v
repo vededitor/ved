@@ -69,7 +69,13 @@ fn (mut editor Editor) activate_tab(index int) {
 	if index == editor.active_tab { return }
 	editor.tabs[editor.active_tab].document.break_undo_group()
 	editor.active_tab = index
+	editor.note_tab_activation()
 	editor.tab_changed()
+}
+
+fn (mut editor Editor) note_tab_activation() {
+	editor.tab_activation_clock++
+	editor.tabs[editor.active_tab].last_activation = editor.tab_activation_clock
 }
 
 fn (mut editor Editor) tab_changed() {
@@ -86,6 +92,23 @@ fn (mut editor Editor) tab_changed() {
 fn (mut editor Editor) cycle_tab(backwards bool) {
 	offset := if backwards { editor.tabs.len - 1 } else { 1 }
 	editor.activate_tab((editor.active_tab + offset) % editor.tabs.len)
+}
+
+fn (mut editor Editor) switch_last_active_tab() {
+	mut target := -1
+	mut latest := u64(0)
+	for index in 0 .. editor.tabs.len {
+		activation := editor.tabs[index].last_activation
+		if index != editor.active_tab && activation > latest {
+			target = index
+			latest = activation
+		}
+	}
+	if target < 0 {
+		editor.report('No other tab is open.')
+		return
+	}
+	editor.activate_tab(target)
 }
 
 fn (mut editor Editor) move_tab(index int, left bool) {
@@ -223,6 +246,7 @@ fn (mut editor Editor) remove_tab(index int) {
 		editor.active_tab--
 	} else if index == editor.active_tab {
 		editor.active_tab = imin(index, editor.tabs.len - 1)
+		editor.note_tab_activation()
 	}
 	editor.tab_changed()
 }

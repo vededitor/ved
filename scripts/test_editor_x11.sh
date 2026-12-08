@@ -1021,6 +1021,12 @@ printf 'history-clear-check' | xclip -selection clipboard
 xdotool key --clearmodifiers Return y ctrl+alt+bracketleft ctrl+c
 wait_for_tab navigation-landing.txt
 wait_for_clipboard 'landing contents'
+xdotool key --clearmodifiers ctrl+alt+p ctrl+c
+wait_for_tab opened-again.txt
+wait_for_clipboard 'updated on disk'
+xdotool key --clearmodifiers ctrl+alt+p ctrl+c
+wait_for_tab navigation-landing.txt
+wait_for_clipboard 'landing contents'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi
