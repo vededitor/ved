@@ -1,0 +1,8 @@
+module main
+import wasmhostv010
+fn consume(value wasmhostv010.Command) { assert value.command.len > 0 }
+fn main() {
+ value := wasmhostv010.Command{command: 'server'}
+ consume(value)
+ println(value.command) // expected: use of moved value
+}

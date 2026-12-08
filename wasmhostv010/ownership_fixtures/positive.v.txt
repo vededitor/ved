@@ -1,0 +1,8 @@
+module main
+import wasmhostv010
+fn main() {
+ request := wasmhostv010.HttpRequest{url: 'https://example.com', body: 'payload'.bytes()}
+ converted := wasmhostv010.convert_request(&request, fn (native &wasmhostv010.NativeRequest) ! { assert native.url == 'https://example.com' }) or { panic(err) }
+ assert converted.body.bytestr() == 'payload'
+ assert request.url == 'https://example.com'
+}
