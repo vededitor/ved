@@ -2,7 +2,7 @@
 // crates/gpui/src/app/context.rs at 1ee5d079e0c70319134f3579db345be210b808bb.
 module gpuiappcontext
 
-// Context borrows its App. Captures retain only weak entity handles unless
+// Context records its App origin and retains the native App. Captures keep only weak entities unless
 // the source closure explicitly retains a strong handle.
 @[heap]
 pub struct Context['a] implements Owned, Drop {
@@ -16,13 +16,21 @@ pub fn new_context['a](app &'a App, entity_state WeakEntity) Context['a] {
 	return Context['a]{ origin: app, runtime: new_app(app.owner.clone(), app.api), entity_state: entity_state }
 }
 
-pub fn (cx &'b Context['a]) deref['a, 'b]() &'b App { return &cx.runtime }
+pub fn (cx &Context['a]) deref['a]() App {
+	return new_app(cx.runtime.owner.clone(), cx.runtime.api)
+}
 
-pub fn (mut cx Context['a]) deref_mut['a]() &App { return &cx.runtime }
+pub fn (mut cx Context['a]) deref_mut['a]() App {
+	return new_app(cx.runtime.owner.clone(), cx.runtime.api)
+}
 
-pub fn (cx &'b Context['a]) borrow['a, 'b]() &'b App { return &cx.runtime }
+pub fn (cx &Context['a]) borrow['a]() App {
+	return new_app(cx.runtime.owner.clone(), cx.runtime.api)
+}
 
-pub fn (mut cx Context['a]) borrow_mut['a]() &App { return &cx.runtime }
+pub fn (mut cx Context['a]) borrow_mut['a]() App {
+	return new_app(cx.runtime.owner.clone(), cx.runtime.api)
+}
 
 pub fn (cx &Context['a]) entity_id['a]() EntityId { return cx.entity_state.id }
 

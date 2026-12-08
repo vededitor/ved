@@ -78,13 +78,19 @@
     "tests": [
       {
         "file": "gpuiappcontext/behavior_test.v",
-        "behavior_groups": 10,
+        "behavior_groups": 11,
         "compile": "passed",
         "run": "passed",
         "asan_ubsan": "passed"
       }
     ],
     "ownership_rejections": [
+      {
+        "fixture": "gpuiappcontext/ownership_fixtures/app_view_move.v.txt",
+        "line": 10,
+        "diagnostic": "build/top800_after400_batch18/gpuiappcontext/gpuiappcontext_app_view_move.v:10:10: error: use of moved value: `app_view`; move occurs because `app_view` has type `gpuiappcontext.App`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      },
       {
         "fixture": "gpuiappcontext/ownership_fixtures/callback_move.v.txt",
         "line": 7,
@@ -137,18 +143,19 @@
         "asan_ubsan": "passed"
       }
     ],
-    "behavior_groups": 10
+    "behavior_groups": 11
   },
   "fingerprints": {
-    "gpuiappcontext/behavior_test.v": "2f4805137d5adcb33f2c3f68919ef049c149f6418ff608f5d786e5296713a863",
-    "gpuiappcontext/context.v": "5864b990eef3fad45659a6a8c060fbb1518dda7c50c44775bb20615cbcf0c6f0",
+    "gpuiappcontext/behavior_test.v": "4395e93c3498318f1f228282b6eab21bd009034f80f033cec5fd78d15fc47860",
+    "gpuiappcontext/context.v": "a8e9f0484e274ee974ca356db380414f3583f850df6b39e00edce3994c026a17",
     "gpuiappcontext/dispatch.v": "28bea706679d8a7370fbdd0e89c1263d27af5fffe491520abcfa8da017f724d7",
     "gpuiappcontext/fixture.h": "13317e37dc9ef114941643e9a4dcd37aa0ee1149c5aa533fda5ab3e5f795caa4",
+    "gpuiappcontext/ownership_fixtures/app_view_move.v.txt": "124e318dbba2d101d14904da10ff16825935e2e4fab0e96d899e1ef373258512",
     "gpuiappcontext/ownership_fixtures/callback_move.v.txt": "75fce12161af0077ee6add9afc09b07f4fc4c25768bb9b1970c4ddaeaaea2c28",
     "gpuiappcontext/ownership_fixtures/context_escape.v.txt": "a634f3de8e5d1c76f98e5af1854352b57ef3f84cfe84c6c0f16c4d3c22eed678",
     "gpuiappcontext/ownership_fixtures/context_move.v.txt": "3464bda33aa4b9b83d7009d683560630223bcbbd4785eb87f646390730ff3847",
-    "gpuiappcontext/ownership_fixtures/positive.v.txt": "225e0b2b8e55d91c3d00a7f45d64f0955dd9d2631a4d2447c59b588d15f8fbe3",
+    "gpuiappcontext/ownership_fixtures/positive.v.txt": "ecc76597163808affbe54361e572a7021ab2caf34bbb5248b1aa034306f2039e",
     "gpuiappcontext/source_comments.v": "d7cebc419fcfed32f1e750a927b0938110721fa85f78d6f5a25701f25c69edad",
-    "gpuiappcontext/types.v": "4074f92a5c0c1c467ebade804ae5825cd6066e5a58200c23c84706b3a358ff90"
+    "gpuiappcontext/types.v": "d1920092d5e862dc89533e1b4edc6abf24df97e27d406bf38102a14fa2283ba7"
   }
 }

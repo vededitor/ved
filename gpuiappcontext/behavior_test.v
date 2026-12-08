@@ -258,10 +258,10 @@ fn test_handles_weak_observers_and_callback_release() {
 	weak := view.downgrade()
 	mut cx := new_context(&app, view.downgrade())
 	assert cx.entity_id() == 1
-	assert cx.borrow().owner.resource.strong_count() == 2
-	assert cx.deref().owner.resource.strong_count() == 2
-	assert cx.borrow_mut().owner.resource.strong_count() == 2
-	assert cx.deref_mut().owner.resource.strong_count() == 2
+	check_view_owner(cx.borrow())
+	check_view_owner(cx.deref())
+	check_view_owner(cx.borrow_mut())
+	check_view_owner(cx.deref_mut())
 	copy := cx.entity()
 	consume_entity(copy)
 	sub := cx.observe(&other, callback(101))
@@ -391,21 +391,32 @@ fn test_focus_filters_and_blurred_descendant() {
 	assert h.registrations[0].fire(&app, &Delivery{ window: 7, previous_focus_path: [u64(10)], current_focus_path: [u64(10)] })
 	assert h.seen.len == 0 && h.lease_calls == 1
 	assert h.registrations[0].fire(&app, &Delivery{ window: 7, current_focus_path: [u64(10)] })
-	assert h.registrations[1].fire(&app, &Delivery{ window: 7, current_focus_path: [
-		u64(10),
-		11,
-	] })
-	assert h.registrations[1].fire(&app, &Delivery{ window: 7, previous_focus_path: [
-		u64(10),
-		11,
-	], current_focus_path: [u64(10), 12] })
+	assert h.registrations[1].fire(&app, &Delivery{
+		window:             7
+		current_focus_path: [
+			u64(10),
+			11,
+		]
+	})
+	assert h.registrations[1].fire(&app, &Delivery{
+		window:              7
+		previous_focus_path: [
+			u64(10),
+			11,
+		]
+		current_focus_path:  [u64(10), 12]
+	})
 	assert h.seen.len == 2
 	assert h.registrations[2].fire(&app, &Delivery{ window: 7, previous_focus_path: [u64(10)], current_focus_path: [u64(11)] })
 	assert h.registrations[3].fire(&app, &Delivery{ window: 7 })
-	assert h.registrations[4].fire(&app, &Delivery{ window: 7, previous_focus_path: [
-		u64(10),
-		11,
-	], current_focus_path: [u64(20)] })
+	assert h.registrations[4].fire(&app, &Delivery{
+		window:              7
+		previous_focus_path: [
+			u64(10),
+			11,
+		]
+		current_focus_path:  [u64(20)]
+	})
 	assert h.seen.len == 5 && h.seen.last().blurred == 11
 	assert h.registrations[4].fire(&app, &Delivery{ window: 7, current_focus_path: [u64(20)] })
 	assert h.seen.len == 5
@@ -573,12 +584,40 @@ fn test_retained_app_and_lease_survive_outer_owner_movement() {
 	consume_app(app)
 	assert C.gac_count(0) == 0
 	cx.notify()
-	assert host(&cx.deref().owner).notified == 1
+	app_view := cx.deref()
+	assert host(&app_view.owner).notified == 1
+	drop_owned(app_view)
 	loan := cx.as_mut(&view) or { panic(err) }
 	drop_owned(cx)
 	assert loan.lease.kind == 70
-	assert loan.app().owner.payload() != unsafe { nil }
+	loan_view := loan.app()
+	assert loan_view.owner.payload() != unsafe { nil }
+	drop_owned(loan_view)
 	assert C.gac_count(0) == 0
 	drop_owned(loan)
+	assert C.gac_count(0) == 1
+}
+
+fn check_view_owner(view App) {
+	assert view.owner.resource.strong_count() == 3
+}
+
+fn test_app_views_retain_native_state_after_context_and_guard_moves() {
+	C.gac_reset()
+	app := make_app()
+	view := entity(1, 11, tracked(1))
+	cx := new_context(&app, view.downgrade())
+	app_view := cx.deref()
+	loan := cx.as_mut(&view) or { panic(err) }
+	loan_view := loan.app()
+	consume_app(app)
+	drop_owned(cx)
+	drop_owned(loan)
+	assert C.gac_count(0) == 0
+	app_view.api.notify(&app_view.owner, 7)
+	assert host(&loan_view.owner).notified == 7
+	consume_app(app_view)
+	assert C.gac_count(0) == 0
+	consume_app(loan_view)
 	assert C.gac_count(0) == 1
 }

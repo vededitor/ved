@@ -9,11 +9,14 @@ fn main() {
  cx := g.new_context(&app, view.downgrade())
  consume_app(app)
  assert cx.entity_id() == 1
- assert cx.deref().owner.payload() == unsafe { nil }
+ app_view := cx.deref()
+ assert app_view.owner.payload() == unsafe { nil }
  retained := cx.entity()
  assert retained.id == 1 && weak.is_alive()
  consume(retained)
  drop_owned(cx)
+ assert app_view.owner.payload() == unsafe { nil }
+ consume_app(app_view)
  consume(view)
  assert !weak.is_alive()
 }

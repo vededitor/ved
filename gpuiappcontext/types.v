@@ -293,7 +293,9 @@ pub mut:
 	lease Value @[required]
 }
 
-pub fn (loan &'b Borrow['a]) app['a, 'b]() &'b App { return &loan.runtime }
+pub fn (loan &Borrow['a]) app['a]() App {
+	return new_app(loan.runtime.owner.clone(), loan.runtime.api)
+}
 
 fn (mut loan Borrow['a]) drop['a]() {
 	loan.lease.drop()

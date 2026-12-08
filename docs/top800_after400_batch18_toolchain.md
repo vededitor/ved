@@ -66,8 +66,20 @@ The current checker does not reproduce every Rust rejection through returned
 references, Result wrappers, or nested generic constructors. The batch closes
 observed storage-lifetime gaps in its public APIs: metrics argument text is an
 independent owned value; serialized color text has an explicit owner; input
-payload references are tied to a concrete owning receiver; and App contexts
-and entity leases retain the native App state they access. These are port-level
+payload references are tied to a concrete owning receiver; and App contexts,
+entity leases, and their exposed App views retain the native state they access. These are port-level
 changes, documented by module. The positive controls and sanitizer regressions
 exercise the adapted storage lifetimes, while negative fixtures prove the
 expected move and escape rejections on their actual APIs.
+
+## Combined-program import order
+
+On this exact upstream compiler, the unchanged synthesis/Anthropic positive
+controls are sensitive to import order. Importing `predictionanthropic` before
+`predictionsynthesis` reports moved `messages[0]` parameters inside the streaming
+forwarders; importing synthesis before Anthropic compiles the same source bodies
+and assertions with the same ownership flags. The combined example preserves the
+source-rank order, placing rank 435 before rank 455, and both its normal and
+sanitized builds validate that order. No ownership flag, compiler source, or
+production forwarding implementation was changed to avoid the diagnostic.
+The example header records this observed integration constraint.
