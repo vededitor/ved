@@ -1,0 +1,16 @@
+module main
+import macosdisplaylink
+fn create() macosdisplaylink.CreateLinkResult { return macosdisplaylink.CreateLinkResult{id: 1} }
+fn set_callback(_ u64, _ macosdisplaylink.OutputCallback, _ u32) int { return 0 }
+fn set_display(_ u64, _ u32) int { return 0 }
+fn release(_ u64) {}
+fn retain(id u64) u64 { return id }
+fn callback(_ &macosdisplaylink.Registry, _ ?&macosdisplaylink.CVTimeStamp, _ u32) int { return 0 }
+fn main() {
+	backend := macosdisplaylink.Host{create_link: create, set_output_callback: set_callback, set_display: set_display, release_link: release, retain_link: retain}
+	link := macosdisplaylink.new_display_link(1, callback, backend) or { panic(err) }
+	copy := link.clone()
+	assert copy.id == link.id && link.str() == 'DisplayLink(1)'
+	stamp := macosdisplaylink.CVTimeStamp{host_time: 4000000, flags: macosdisplaylink.timestamp_host_time_valid}
+	assert macosdisplaylink.frame_request_instant(&stamp, 10000000, 1e9, 20000000) == 14000000
+}

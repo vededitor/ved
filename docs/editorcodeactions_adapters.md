@@ -1,0 +1,27 @@
+# Editor code actions ownership port
+
+This module translates all production functions in `crates/editor/src/code_actions.rs` at Zed revision `1ee5d079e0c70319134f3579db345be210b808bb`. The source inventory, including trait declarations and original comments, is recorded in `editorcodeactions_translation.json` and `source_comments.v`.
+
+## Implemented behavior
+
+The port preserves matching-source menu toggling, clearing outstanding completion handles, ignored-prediction disposal, display/multibuffer/buffer row mapping, runnable-context resolution, configured-then-language debugger selection, row filtering of fetched actions, source-specific action categories, menu ordering, and single-task quick launch. Task anchor position and resolved context remain in the menu. Read-only confirmation leaves the menu intact; other confirmation paths remove it before validating the chosen index or upgrading the workspace. Run-menu actions track Running and then completion-derived Success/Failure. Code actions preserve client-command interception, history insertion, and opening the resulting transaction. Debug dispatch retains Gutter telemetry and the source buffer/context.
+
+Refresh waits for the 250 ms sibling debounce constant, rejects diff-base and cross-buffer selections, starts every provider before collecting completion results, logs failed providers, preserves provider/action order, and publishes None or an owned ready result. The project provider starts optional code-lens retrieval before ordinary retrieval, flattens absent native results to empty arrays, concatenates code-lens actions first, and adds the original error contexts. Debugger tasks likewise all start before their ordered optional results are collected.
+
+## Ownership and asynchronous integration
+
+Native editor, project, buffer, workspace, focus and task resources use `sync.arc.Arc`/`Weak`; each supplied resource release callback runs after its final strong owner is dropped. `Provider.clone`, `Editor.clone` and fetched-result clones retain the same shared allocation. They do not clone entity payloads. Owned result arrays and task/context values move into jobs. The `Editor.context_menu['a]` getter borrows `&'a EditorCore` from `&'a Editor`, and `Editor` supplies a custom drop so the current checker enforces the owner lifetime.
+
+`ToggleJob`, `FetchJob`, `ConfirmJob`, `DebugScenariosTask`, `ActionsTask`, `ApplyTask` and `Completion` are one-shot owned values. Native scheduling hooks take ownership. A real executor should invoke `ToggleJob.execute` to preserve the source background-error logging; tests use its fallible `run` method to surface unexpected failures. The native scheduler must cancel a superseded toggle/refresh job when the corresponding editor task slot is replaced, matching GPUI task-handle cancellation. Provider factories start native work immediately; native wait hooks await or drive those already-started tasks. Therefore all provider/debug requests are started before ordered completion collection, as in the source `join_all`.
+
+Jobs carry weak editor/workspace references where the Rust closures do. Temporary strong upgrades end before provider/debug waits; ready snapshots retain their native buffers and provider collection. Code-action application releases its strong workspace reference before waiting, and transaction opening receives only a weak workspace. The positive ownership fixture checks shared handle retention; negative fixtures reject use after moving an editor and returning its menu borrow from a dead local owner.
+
+## Explicit missing sibling/native adapters
+
+`Host` contains typed boundaries for GPUI window/context scheduling, snapshots, row and anchor conversion, selection adjustment, runnable/template resolution, project and DAP tasks, native focus and hover operations, telemetry, task scheduling, client command handling and opening project transactions. `ProviderResource` represents an implementation of the source provider trait with typed fetch/apply callbacks. Native task owners have typed completion callbacks. No local menu, filter, ordering, status, provider composition or lifetime algorithm is replaced by a placeholder.
+
+Unconnected fallible boundaries return named `missing ... adapter` errors. Optional lookup boundaries return `none`, absent client command handling returns false, and diagnostic/notification sinks default to no-op. These defaults make the isolated module compile while exposing unavailable integration. They do not represent an integrated editor UI, project service or asynchronous executor. Buffer IDs, task IDs and payload strings transport native sibling data; the release callback owns its actual foreign resource.
+
+## Validation
+
+Seven behavior groups cover source-specific menus and inline clicks, quick launch/status completion and anchor position, parallel-start/provider-result ordering with a failed provider, row/cross-buffer filtering, read-only and invalid selection behavior, client interception and weak workspace transaction application, debugger precedence/dispatch, and project-provider ordering/error context. The batch validator compiles every production declaration with `-ownership -gc none -no-skip-unused`, runs the behavior and positive ownership fixtures normally and with ASAN/UBSAN, and requires the ownership rejection diagnostics. Compiler identity and gate output are recorded by the batch validator in its final receipt.

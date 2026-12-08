@@ -1,0 +1,132 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 1a6b628",
+    "launcher_version": "V 0.5.3 1a6b628",
+    "revision": "1a6b62893f0be4b3079e3daf531c76c025b4d09d",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "1a6b628",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "0dbb201e7f923df5a53ef91d95be7e109ab541c968d8c53dadc1aeafe6d7a47f",
+    "ownership_executable_sha256": "0dbb201e7f923df5a53ef91d95be7e109ab541c968d8c53dadc1aeafe6d7a47f"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch15.py": "7d4615244beeb7d02baee5cafcf588645a54fc00d1fe2de930398f53f1676080",
+    "scripts/audit_top800_after400_batch15.py": "8f1074e2eac751b4cadd1275592fed50c28a9a316d0139342a6c743865e915c2",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/macosdisplaylink_translation.json": "db4129b56339f959bf98641daa05fb65bb490b0f2dd47e6c845f3a453ed85a10"
+  },
+  "source_audit": {
+    "rank": 578,
+    "module": "macosdisplaylink",
+    "source_path": "crates/gpui_macos/src/display_link.rs",
+    "source_blob": "12b50f9db54ce724f482c5a20194b947364a1d30",
+    "production_functions": 26,
+    "production_comment_tokens": 100,
+    "passed": true
+  },
+  "module": {
+    "rank": 578,
+    "module": "macosdisplaylink",
+    "source_path": "crates/gpui_macos/src/display_link.rs",
+    "source_blob": "12b50f9db54ce724f482c5a20194b947364a1d30",
+    "production_functions": 26,
+    "production_comment_tokens": 100,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "macosdisplaylink/behavior_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "macosdisplaylink/ownership_fixtures/moved_link.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch15/macosdisplaylink/macosdisplaylink_moved_link.v:8:10: error: use of moved value: `link`; move occurs because `link` has type `macosdisplaylink.DisplayLink`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "macosdisplaylink/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 5
+  },
+  "fingerprints": {
+    "macosdisplaylink/behavior_test.v": "1ba18ebab7931a77e606e048e239005ed7cc735e2e0e160cd61ca5ef58c56fb8",
+    "macosdisplaylink/fixture.h": "6aede360a8a2cefad5347f8a72e60584557f50201fb5074b98d2c6f9d435ede7",
+    "macosdisplaylink/native.v": "587ba19cb05592c19904286ef6fc94e3ad45be8e9d6d66ee5f58b2001144ffb3",
+    "macosdisplaylink/ownership_fixtures/moved_link.v.txt": "0bbf55011167c2142ba50711b4592dfd6726d09052e7481bb98a72f913f8c57d",
+    "macosdisplaylink/ownership_fixtures/positive.v.txt": "dde36b5a098c9ad5eab21ad83b6a14b12e23d9d33583addd0a72c16b80498c08",
+    "macosdisplaylink/registry.v": "1d2658174c233dc3f78c9acb876544e76177022536d237a2ab8bda8f2a17b4b7",
+    "macosdisplaylink/source_comments.v": "3227ec98d0189f6e426b49d365196596b74d78ea238fe997e5e4df0ec2b74b00",
+    "macosdisplaylink/timing.v": "591a579bcba95cbbf709d3a5c0099eaef3532d683c9e4da9de08bc47317d9932",
+    "macosdisplaylink/types.v": "99a226edde4265d1b3b01df25af78660ec1cb6993d86e591e448a7916c41a945",
+    "macosdisplaylink/window.v": "b5517fd0b57b8496d355d1fb4d37ec2de4f4f4a63ea99a1bc152cdcd263704a2"
+  }
+}

@@ -1,0 +1,14 @@
+module main
+import editorcodeactions
+import sync.arc
+fn release(_ u64) {}
+fn borrowed(editor &editorcodeactions.Editor) bool { return editor.code_actions_enabled_for_toolbar() }
+fn main() {
+ workspace:=editorcodeactions.own_entity(1,release)
+ editor:=editorcodeactions.new_editor(arc.new(editorcodeactions.Host{}),workspace.downgrade(),editorcodeactions.own_entity(2,release),[])
+ assert !borrowed(&editor)
+ clone:=editor.clone()
+ assert clone.menu_labels().len==0 && editor.menu_labels().len==0
+ _:=editor.context_menu()
+ assert workspace.strong_count()==1
+}

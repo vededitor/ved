@@ -1,0 +1,134 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 1a6b628",
+    "launcher_version": "V 0.5.3 1a6b628",
+    "revision": "1a6b62893f0be4b3079e3daf531c76c025b4d09d",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "1a6b628",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "0dbb201e7f923df5a53ef91d95be7e109ab541c968d8c53dadc1aeafe6d7a47f",
+    "ownership_executable_sha256": "0dbb201e7f923df5a53ef91d95be7e109ab541c968d8c53dadc1aeafe6d7a47f"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch15.py": "7d4615244beeb7d02baee5cafcf588645a54fc00d1fe2de930398f53f1676080",
+    "scripts/audit_top800_after400_batch15.py": "8f1074e2eac751b4cadd1275592fed50c28a9a316d0139342a6c743865e915c2",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/editorcodeactions_translation.json": "b7d99194226c5e5a792dc561473b123087febc33d248d0ccfc78d098c37d0373"
+  },
+  "source_audit": {
+    "rank": 576,
+    "module": "editorcodeactions",
+    "source_path": "crates/editor/src/code_actions.rs",
+    "source_blob": "2c64b1e3571ce2e9b74e4360a733269e5604481c",
+    "production_functions": 15,
+    "production_comment_tokens": 6,
+    "passed": true
+  },
+  "module": {
+    "rank": 576,
+    "module": "editorcodeactions",
+    "source_path": "crates/editor/src/code_actions.rs",
+    "source_blob": "2c64b1e3571ce2e9b74e4360a733269e5604481c",
+    "production_functions": 15,
+    "production_comment_tokens": 6,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "editorcodeactions/actions_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "editorcodeactions/ownership_fixtures/editor_move.v.txt",
+        "line": 10,
+        "diagnostic": "build/top800_after400_batch15/editorcodeactions/editorcodeactions_editor_move.v:10:10: error: use of moved value: `editor`; move occurs because `editor` has type `editorcodeactions.Editor`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "editorcodeactions/ownership_fixtures/menu_borrow_escape.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch15/editorcodeactions/editorcodeactions_menu_borrow_escape.v:8:9: error: cannot return a reference to local storage `editor`",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "editorcodeactions/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "editorcodeactions/actions.v": "8d4b17a3a2036ad061af761ecc2410ea96f370bca897735df1a35fe7c7fb6654",
+    "editorcodeactions/actions_test.v": "e6f0bc1b4d0f348a9fe12fd7c540ca412eff8eaf8c9a99b2c88f85b0888647a1",
+    "editorcodeactions/ownership_fixtures/editor_move.v.txt": "d84629c0a1d3b4c1a79ffb91148f78350f4c6b500a27c6af114b6740ca441a0f",
+    "editorcodeactions/ownership_fixtures/menu_borrow_escape.v.txt": "a4641386bb451f883c3f5ab5fcf3f5f27125b03382af2845d2fa253f070acdaa",
+    "editorcodeactions/ownership_fixtures/positive.v.txt": "f3211bbdb464f0ac8958524b80a4fedaeadd1cde69801de4ba9ee164356456ff",
+    "editorcodeactions/source_comments.v": "6cc4da87b5d9e1c7c64a797acc21752feadd87aba1cdb12f2cd4fb0558a61214"
+  }
+}

@@ -1,0 +1,9 @@
+module main
+import macosdisplaylink
+fn callback(_ &macosdisplaylink.Registry, _ ?&macosdisplaylink.CVTimeStamp, _ u32) int { return 0 }
+fn consume(link macosdisplaylink.DisplayLink) u64 { return link.id }
+fn main() {
+	link := macosdisplaylink.new_display_link(1, callback, macosdisplaylink.Host{}) or { return }
+	assert consume(link) > 0
+	println(link.id) // expected: use of moved value
+}

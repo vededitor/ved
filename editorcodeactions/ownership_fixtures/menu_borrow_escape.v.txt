@@ -1,0 +1,10 @@
+module main
+import editorcodeactions
+import sync.arc
+fn release(_ u64) {}
+fn escape() &editorcodeactions.EditorCore {
+ workspace:=editorcodeactions.own_entity(1,release)
+ editor:=editorcodeactions.new_editor(arc.new(editorcodeactions.Host{}),workspace.downgrade(),editorcodeactions.own_entity(2,release),[])
+ return editor.context_menu() // expected: cannot return a reference to local storage
+}
+fn main() { _:=escape() }

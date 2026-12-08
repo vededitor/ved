@@ -1,0 +1,192 @@
+{
+  "module": "editorcodeactions",
+  "rank": 576,
+  "source_path": "crates/editor/src/code_actions.rs",
+  "source_blob": "2c64b1e3571ce2e9b74e4360a733269e5604481c",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      575
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "toggle_code_actions",
+      "rust_owner": "impl Editor",
+      "source_line": 4,
+      "file": "editorcodeactions/actions.v",
+      "symbols": [
+        "Editor.toggle_code_actions",
+        "ToggleJob.run",
+        "ToggleJob.execute"
+      ]
+    },
+    {
+      "rust": "confirm_code_action",
+      "rust_owner": "impl Editor",
+      "source_line": 189,
+      "file": "editorcodeactions/actions.v",
+      "symbols": [
+        "Editor.confirm_code_action",
+        "ConfirmJob.run",
+        "Completion.complete",
+        "begin_apply"
+      ]
+    },
+    {
+      "rust": "runnable_task_key_for_source",
+      "rust_owner": "impl Editor",
+      "source_line": 298,
+      "file": "editorcodeactions/actions.v",
+      "symbols": [
+        "Editor.runnable_task_key_for_source"
+      ]
+    },
+    {
+      "rust": "code_actions_enabled_for_toolbar",
+      "rust_owner": "impl Editor",
+      "source_line": 317,
+      "file": "editorcodeactions/actions.v",
+      "symbols": [
+        "Editor.code_actions_enabled_for_toolbar"
+      ]
+    },
+    {
+      "rust": "has_available_code_actions_for_selection",
+      "rust_owner": "impl Editor",
+      "source_line": 322,
+      "file": "editorcodeactions/actions.v",
+      "symbols": [
+        "Editor.has_available_code_actions_for_selection"
+      ]
+    },
+    {
+      "rust": "context_menu",
+      "rust_owner": "impl Editor",
+      "source_line": 330,
+      "file": "editorcodeactions/actions.v",
+      "symbols": [
+        "Editor.context_menu"
+      ]
+    },
+    {
+      "rust": "render_inline_code_actions",
+      "rust_owner": "impl Editor",
+      "source_line": 334,
+      "file": "editorcodeactions/actions.v",
+      "symbols": [
+        "Editor.render_inline_code_actions",
+        "InlineButton.click"
+      ]
+    },
+    {
+      "rust": "refresh_code_actions_for_selection",
+      "rust_owner": "impl Editor",
+      "source_line": 379,
+      "file": "editorcodeactions/actions.v",
+      "symbols": [
+        "Editor.refresh_code_actions_for_selection",
+        "FetchJob.run",
+        "fetch_providers"
+      ]
+    },
+    {
+      "rust": "debug_scenarios",
+      "rust_owner": "impl Editor",
+      "source_line": 467,
+      "file": "editorcodeactions/actions.v",
+      "symbols": [
+        "Editor.debug_scenarios",
+        "DebugScenariosTask.run"
+      ]
+    },
+    {
+      "rust": "id",
+      "rust_owner": "pub trait CodeActionProvider",
+      "source_line": 510,
+      "file": "editorcodeactions/actions.v",
+      "symbols": [
+        "Provider.id"
+      ]
+    },
+    {
+      "rust": "code_actions",
+      "rust_owner": "pub trait CodeActionProvider",
+      "source_line": 512,
+      "file": "editorcodeactions/actions.v",
+      "symbols": [
+        "Provider.code_actions"
+      ]
+    },
+    {
+      "rust": "apply_code_action",
+      "rust_owner": "pub trait CodeActionProvider",
+      "source_line": 520,
+      "file": "editorcodeactions/actions.v",
+      "symbols": [
+        "Provider.apply_code_action"
+      ]
+    },
+    {
+      "rust": "id",
+      "rust_owner": "impl CodeActionProvider for Entity<Project>",
+      "source_line": 531,
+      "file": "editorcodeactions/actions.v",
+      "symbols": [
+        "project_provider"
+      ]
+    },
+    {
+      "rust": "code_actions",
+      "rust_owner": "impl CodeActionProvider for Entity<Project>",
+      "source_line": 535,
+      "file": "editorcodeactions/actions.v",
+      "symbols": [
+        "project_code_actions"
+      ]
+    },
+    {
+      "rust": "apply_code_action",
+      "rust_owner": "impl CodeActionProvider for Entity<Project>",
+      "source_line": 563,
+      "file": "editorcodeactions/actions.v",
+      "symbols": [
+        "project_apply_code_action"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 4,
+      "text": "/// Toggles an action selection menu for the latest selection."
+    },
+    {
+      "source_line": 5,
+      "text": "/// May show LSP code actions, code lens' command, runnables and potentially more entities applicable as actions."
+    },
+    {
+      "source_line": 6,
+      "text": "/// Previous menu toggled with this method will be closed."
+    },
+    {
+      "source_line": 17,
+      "text": "// Toggle if we're selecting the same one"
+    },
+    {
+      "source_line": 22,
+      "text": "// Otherwise, clear it and start a new one"
+    },
+    {
+      "source_line": 150,
+      "text": "// Don't show the menu if there are no actions available"
+    }
+  ],
+  "targets": [
+    {
+      "file": "editorcodeactions/actions.v",
+      "kind": "all_production_logic"
+    }
+  ],
+  "adapters": "docs/editorcodeactions_adapters.md"
+}
