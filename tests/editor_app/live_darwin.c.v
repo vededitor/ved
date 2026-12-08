@@ -438,7 +438,16 @@ fn check_live_project_preview_tabs(directory &string) ! {
 	assert C.zp_test_post_key(c'2', 19, 1) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().text() == 'b.txt'
-	println('editor integration: native AppKit single-clicks restore and reuse the project preview tab')
+	assert C.zp_test_post_key(c'[', 33, 5) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().selected_text() == 'a.txt'
+	assert C.zp_test_post_key(c'2', 19, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == 'a.txt'
+	assert C.zp_test_post_key(c']', 30, 5) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == 'b.txt'
+	println('editor integration: native AppKit clicks and navigation history reuse the project preview tab')
 }
 
 fn check_live_save_panel(directory &string) ! {

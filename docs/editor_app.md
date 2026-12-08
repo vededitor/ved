@@ -673,6 +673,7 @@ Enter to open, and Escape to return to the editor.
 On macOS, clicking a file opens it in an italic preview tab and keeps focus
 in the sidebar. Clicking another unopened file reuses that tab. Double-click
 the file or its tab to keep it open, or edit the file to keep it automatically.
+Back and Forward reuse the preview tab when they reopen a previewed file.
 A preview of a recently closed file restores its saved tab state. Reopening
 that file from the closed-tab history keeps the existing preview open.
 On macOS, the sidebar uses the built-in Zed file and folder icons. Folder

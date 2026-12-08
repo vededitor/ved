@@ -287,11 +287,21 @@ fn check_project_preview_tabs(root &string) ! {
 	editor.open_path(project.clone())!
 	click_project_file(mut editor, 0, 1)!
 	assert editor.document().text() == 'a.txt'
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, platform.key_end, platform.mod_shift, '')
+	assert editor.document().selected_text() == 'a.txt'
 	click_project_file(mut editor, 1, 1)!
 	send(mut editor, `2`, platform.mod_super, '')
 	assert editor.document().text() == 'b.txt'
 	send(mut editor, `[`, platform.mod_super | platform.mod_alt, '')
 	assert editor.document().text() == 'a.txt'
+	assert editor.document().selected_text() == 'a.txt'
+	send(mut editor, `2`, platform.mod_super, '')
+	assert editor.document().text() == 'a.txt'
+	send(mut editor, `]`, platform.mod_super | platform.mod_alt, '')
+	assert editor.document().text() == 'b.txt'
+	send(mut editor, `2`, platform.mod_super, '')
+	assert editor.document().text() == 'b.txt'
 
 	// An explicit open keeps B, and the edit keeps C when D is previewed.
 	click_project_file(mut editor, 1, 2)!
@@ -308,7 +318,7 @@ fn check_project_preview_tabs(root &string) ! {
 	assert editor.document().text() == 'e.txt'
 	send(mut editor, `2`, platform.mod_super, '')
 	assert editor.document().text() == 'b.txt'
-	send(mut editor, `4`, platform.mod_super, '')
+	send(mut editor, `3`, platform.mod_super, '')
 	assert editor.document().path == os.real_path(os.join_path(project, 'c.txt'))
 	assert editor.document().text() == 'edit c.txt' && editor.document().is_dirty()
 

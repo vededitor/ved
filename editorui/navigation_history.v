@@ -13,6 +13,7 @@ struct NavigationLocation implements Owned {
 	viewport_top      tb.Anchor
 	scroll_x_em       ?f64
 	caret_at_wrap_end bool
+	preview           bool
 mut:
 	// A closed location has a path and coordinates that can be read without
 	// the old buffer. On reopen they become anchors in the new buffer.
@@ -47,6 +48,7 @@ fn (mut editor Editor) navigation_location() NavigationLocation {
 		viewport_top: tab.document.navigation_anchor(tab.document.line_start(top.row) + top.start)
 		scroll_x_em: if tab.soft_wrap { none } else { ?f64(tab.scroll_x / editor.font_size) }
 		caret_at_wrap_end: wrap_end
+		preview: tab.preview
 	}
 }
 
@@ -75,7 +77,8 @@ fn push_navigation(mut history []NavigationLocation, location NavigationLocation
 	if last >= 0 && history[last].path.len == 0 && history[last].tab_id == location.tab_id
 		&& history[last].caret == location.caret && history[last].anchor == location.anchor
 		&& history[last].viewport_top == location.viewport_top && history[last].scroll_x_em == location.scroll_x_em
-		&& history[last].caret_at_wrap_end == location.caret_at_wrap_end { return }
+		&& history[last].caret_at_wrap_end == location.caret_at_wrap_end
+		&& history[last].preview == location.preview { return }
 	if history.len == navigation_history_limit { history.delete(0) }
 	history << location
 }
@@ -123,6 +126,7 @@ fn attach_navigation_locations(mut locations []NavigationLocation, tab &Tab, pat
 			viewport_top: tab.document.navigation_anchor(tab.document.offset_at(top.row, top.column))
 			scroll_x_em: locations[index].scroll_x_em
 			caret_at_wrap_end: locations[index].caret_at_wrap_end
+			preview: locations[index].preview
 		}
 	}
 }
@@ -143,7 +147,7 @@ fn move_navigation_paths(mut locations []NavigationLocation, move &editorapp.Pro
 	}
 }
 
-fn (mut editor Editor) resolve_navigation(location &NavigationLocation) ?NavigationTarget {
+fn (mut editor Editor) resolve_navigation(location &NavigationLocation, mut origin NavigationLocation) ?NavigationTarget {
 	if location.path.len == 0 {
 		index := editor.navigation_tab_index(location.tab_id)?
 		document := &editor.tabs[index].document
@@ -158,7 +162,11 @@ fn (mut editor Editor) resolve_navigation(location &NavigationLocation) ?Navigat
 		existing
 	} else {
 		tab := editor.read_file_tab(location.path.clone(), false) or { return none }
-		editor.insert_tab(tab, editor.tabs.len)
+		if location.preview {
+			editor.insert_preview_tab(tab, mut origin)
+		} else {
+			editor.insert_tab(tab, editor.tabs.len)
+		}
 		editor.remember_recent_file(editor.active_tab)
 		editor.active_tab
 	}
@@ -210,7 +218,7 @@ fn (mut editor Editor) restore_navigation_viewport(offset int, scroll_x_em ?f64)
 }
 
 fn (mut editor Editor) navigate_history(backward bool) {
-	origin := editor.navigation_location()
+	mut origin := editor.navigation_location()
 	mut at_current_location := false
 	for {
 		location := if backward {
@@ -221,7 +229,7 @@ fn (mut editor Editor) navigate_history(backward bool) {
 			editor.navigation_forward.pop()
 		}
 		defer { drop_owned(location) }
-		target := editor.resolve_navigation(&location) or { continue }
+		target := editor.resolve_navigation(&location, mut origin) or { continue }
 		if editor.tabs[target.tab].navigation_id == origin.tab_id
 			&& target.cursor == editor.tabs[target.tab].document.cursor
 			&& target.anchor == editor.tabs[target.tab].document.anchor
