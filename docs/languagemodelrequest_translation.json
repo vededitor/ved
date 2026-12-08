@@ -1,0 +1,458 @@
+{
+  "module": "languagemodelrequest",
+  "rank": 514,
+  "source_path": "crates/language_model_core/src/request.rs",
+  "source_blob": "1c699bd0bf0dd11f60271f386dec9ce40a3747a4",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      566
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "len",
+      "rust_owner": "impl LanguageModelImage",
+      "source_line": 25,
+      "file": "languagemodelrequest/request.v",
+      "symbols": [
+        "LanguageModelImage.len"
+      ]
+    },
+    {
+      "rust": "is_empty",
+      "rust_owner": "impl LanguageModelImage",
+      "source_line": 29,
+      "file": "languagemodelrequest/request.v",
+      "symbols": [
+        "LanguageModelImage.is_empty"
+      ]
+    },
+    {
+      "rust": "empty",
+      "rust_owner": "impl LanguageModelImage",
+      "source_line": 33,
+      "file": "languagemodelrequest/request.v",
+      "symbols": [
+        "empty_image"
+      ]
+    },
+    {
+      "rust": "from_json",
+      "rust_owner": "impl LanguageModelImage",
+      "source_line": 37,
+      "file": "languagemodelrequest/serialization.v",
+      "symbols": [
+        "image_from_json"
+      ]
+    },
+    {
+      "rust": "to_base64_url",
+      "rust_owner": "impl LanguageModelImage",
+      "source_line": 54,
+      "file": "languagemodelrequest/request.v",
+      "symbols": [
+        "LanguageModelImage.to_base64_url"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Debug for LanguageModelImage",
+      "source_line": 60,
+      "file": "languagemodelrequest/request.v",
+      "symbols": [
+        "LanguageModelImage.debug"
+      ]
+    },
+    {
+      "rust": "text_contents",
+      "rust_owner": "impl LanguageModelToolResult",
+      "source_line": 79,
+      "file": "languagemodelrequest/request.v",
+      "symbols": [
+        "LanguageModelToolResult.text_contents"
+      ]
+    },
+    {
+      "rust": "is_content_empty",
+      "rust_owner": "impl LanguageModelToolResult",
+      "source_line": 90,
+      "file": "languagemodelrequest/request.v",
+      "symbols": [
+        "LanguageModelToolResult.is_content_empty"
+      ]
+    },
+    {
+      "rust": "images",
+      "rust_owner": "impl LanguageModelToolResult",
+      "source_line": 95,
+      "file": "languagemodelrequest/request.v",
+      "symbols": [
+        "LanguageModelToolResult.images"
+      ]
+    },
+    {
+      "rust": "serialize",
+      "rust_owner": "free",
+      "source_line": 111,
+      "file": "languagemodelrequest/serialization.v",
+      "symbols": [
+        "serialize_content_vec"
+      ]
+    },
+    {
+      "rust": "deserialize",
+      "rust_owner": "free",
+      "source_line": 121,
+      "file": "languagemodelrequest/serialization.v",
+      "symbols": [
+        "deserialize_content_vec"
+      ]
+    },
+    {
+      "rust": "deserialize",
+      "rust_owner": "impl<'de> Deserialize<'de> for LanguageModelToolResultContent",
+      "source_line": 155,
+      "file": "languagemodelrequest/serialization.v",
+      "symbols": [
+        "deserialize_content"
+      ]
+    },
+    {
+      "rust": "get_field",
+      "rust_owner": "impl<'de> Deserialize<'de> for LanguageModelToolResultContent",
+      "source_line": 170,
+      "file": "languagemodelrequest/serialization.v",
+      "symbols": [
+        "get_field"
+      ]
+    },
+    {
+      "rust": "to_str",
+      "rust_owner": "impl LanguageModelToolResultContent",
+      "source_line": 224,
+      "file": "languagemodelrequest/request.v",
+      "symbols": [
+        "LanguageModelToolResultContent.to_str"
+      ]
+    },
+    {
+      "rust": "is_empty",
+      "rust_owner": "impl LanguageModelToolResultContent",
+      "source_line": 231,
+      "file": "languagemodelrequest/request.v",
+      "symbols": [
+        "LanguageModelToolResultContent.is_empty"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<&str> for LanguageModelToolResultContent",
+      "source_line": 240,
+      "file": "languagemodelrequest/request.v",
+      "symbols": [
+        "content_from_str"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<String> for LanguageModelToolResultContent",
+      "source_line": 246,
+      "file": "languagemodelrequest/request.v",
+      "symbols": [
+        "content_from_string"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<anyhow::Error> for LanguageModelToolResultContent",
+      "source_line": 252,
+      "file": "languagemodelrequest/request.v",
+      "symbols": [
+        "content_from_error"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<LanguageModelImage> for LanguageModelToolResultContent",
+      "source_line": 258,
+      "file": "languagemodelrequest/request.v",
+      "symbols": [
+        "content_from_image"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl ProviderCompactionState",
+      "source_line": 318,
+      "file": "languagemodelrequest/request.v",
+      "symbols": [
+        "new_provider_state"
+      ]
+    },
+    {
+      "rust": "provider_id",
+      "rust_owner": "impl ProviderCompactionState",
+      "source_line": 330,
+      "file": "languagemodelrequest/request.v",
+      "symbols": [
+        "ProviderCompactionState.provider_id"
+      ]
+    },
+    {
+      "rust": "format",
+      "rust_owner": "impl ProviderCompactionState",
+      "source_line": 334,
+      "file": "languagemodelrequest/request.v",
+      "symbols": [
+        "ProviderCompactionState.format"
+      ]
+    },
+    {
+      "rust": "payload",
+      "rust_owner": "impl ProviderCompactionState",
+      "source_line": 338,
+      "file": "languagemodelrequest/request.v",
+      "symbols": [
+        "ProviderCompactionState.payload"
+      ]
+    },
+    {
+      "rust": "is_empty",
+      "rust_owner": "impl MessageContent",
+      "source_line": 344,
+      "file": "languagemodelrequest/request.v",
+      "symbols": [
+        "MessageContent.is_empty"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<String> for MessageContent",
+      "source_line": 361,
+      "file": "languagemodelrequest/request.v",
+      "symbols": [
+        "message_from_string"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<&str> for MessageContent",
+      "source_line": 367,
+      "file": "languagemodelrequest/request.v",
+      "symbols": [
+        "message_from_str"
+      ]
+    },
+    {
+      "rust": "string_contents",
+      "rust_owner": "impl LanguageModelRequestMessage",
+      "source_line": 386,
+      "file": "languagemodelrequest/request.v",
+      "symbols": [
+        "LanguageModelRequestMessage.string_contents"
+      ]
+    },
+    {
+      "rust": "contents_empty",
+      "rust_owner": "impl LanguageModelRequestMessage",
+      "source_line": 413,
+      "file": "languagemodelrequest/request.v",
+      "symbols": [
+        "LanguageModelRequestMessage.contents_empty"
+      ]
+    },
+    {
+      "rust": "function",
+      "rust_owner": "impl LanguageModelRequestTool",
+      "source_line": 426,
+      "file": "languagemodelrequest/request.v",
+      "symbols": [
+        "function_tool"
+      ]
+    },
+    {
+      "rust": "effective_max_output_tokens",
+      "rust_owner": "impl LanguageModelRequest",
+      "source_line": 521,
+      "file": "languagemodelrequest/request.v",
+      "symbols": [
+        "LanguageModelRequest.effective_max_output_tokens"
+      ]
+    },
+    {
+      "rust": "contains_custom_tool_input",
+      "rust_owner": "impl LanguageModelRequest",
+      "source_line": 529,
+      "file": "languagemodelrequest/request.v",
+      "symbols": [
+        "LanguageModelRequest.contains_custom_tool_input"
+      ]
+    },
+    {
+      "rust": "toggle",
+      "rust_owner": "impl Speed",
+      "source_line": 559,
+      "file": "languagemodelrequest/request.v",
+      "symbols": [
+        "Speed.toggle"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 11,
+      "text": "/// Dimensions of a `LanguageModelImage`"
+    },
+    {
+      "source_line": 20,
+      "text": "/// A base64-encoded PNG image."
+    },
+    {
+      "source_line": 37,
+      "text": "/// Parse Self from a JSON object with case-insensitive field names"
+    },
+    {
+      "source_line": 74,
+      "text": "/// The raw tool output, if available, often for debugging or extra state for replay"
+    },
+    {
+      "source_line": 79,
+      "text": "/// Concatenates all `Text` parts of the content, ignoring non-text parts."
+    },
+    {
+      "source_line": 90,
+      "text": "/// Returns true when there are no content parts, or every part is empty."
+    },
+    {
+      "source_line": 95,
+      "text": "/// Returns an iterator over all the images presents in the content parts."
+    },
+    {
+      "source_line": 104,
+      "text": "/// Serde helper that accepts both the legacy single-value shape and the new"
+    },
+    {
+      "source_line": 105,
+      "text": "/// array shape for `LanguageModelToolResult::content`, and normalizes both to"
+    },
+    {
+      "source_line": 106,
+      "text": "/// `Vec<LanguageModelToolResultContent>`."
+    },
+    {
+      "source_line": 163,
+      "text": "// 1. Try as plain string"
+    },
+    {
+      "source_line": 168,
+      "text": "// 2. Try as object"
+    },
+    {
+      "source_line": 179,
+      "text": "// Accept wrapped text format: { \"type\": \"text\", \"text\": \"...\" }"
+    },
+    {
+      "source_line": 189,
+      "text": "// Check for wrapped Text variant: { \"text\": \"...\" }"
+    },
+    {
+      "source_line": 198,
+      "text": "// Check for wrapped Image variant: { \"image\": { \"source\": \"...\", \"size\": ... } }"
+    },
+    {
+      "source_line": 209,
+      "text": "// Try as direct Image"
+    },
+    {
+      "source_line": 263,
+      "text": "/// The upstream vendor, independent of the route used to reach it."
+    },
+    {
+      "source_line": 285,
+      "text": "/// Captured reasoning selection at this system-message boundary."
+    },
+    {
+      "source_line": 296,
+      "text": "/// Opaque state the producing backend needs round-tripped alongside"
+    },
+    {
+      "source_line": 297,
+      "text": "/// the summary (e.g. Anthropic's `encrypted_content`). `None` when the"
+    },
+    {
+      "source_line": 298,
+      "text": "/// summary stands alone."
+    },
+    {
+      "source_line": 305,
+      "text": "/// Opaque context produced by a provider's native compaction mechanism."
+    },
+    {
+      "source_line": 306,
+      "text": "///"
+    },
+    {
+      "source_line": 307,
+      "text": "/// Only the provider identified by `provider_id` may interpret `payload`."
+    },
+    {
+      "source_line": 308,
+      "text": "/// `format` lets that provider evolve its representation without exposing it"
+    },
+    {
+      "source_line": 309,
+      "text": "/// through the shared language model API."
+    },
+    {
+      "source_line": 374,
+      "text": "/// Leading system messages form the initial prompt; later ones update the conversation."
+    },
+    {
+      "source_line": 375,
+      "text": "///"
+    },
+    {
+      "source_line": 376,
+      "text": "/// Supporting providers preserve later system messages at their position."
+    },
+    {
+      "source_line": 377,
+      "text": "/// Other providers may flatten them into the initial instructions."
+    },
+    {
+      "source_line": 495,
+      "text": "/// Provider cache affinity, independent of conversation and transport session identity."
+    },
+    {
+      "source_line": 496,
+      "text": "///"
+    },
+    {
+      "source_line": 497,
+      "text": "/// Supporting providers fall back to `thread_id` when absent for legacy callers."
+    },
+    {
+      "source_line": 512,
+      "text": "/// An output-token ceiling, including reasoning tokens where the provider counts them."
+    },
+    {
+      "source_line": 513,
+      "text": "///"
+    },
+    {
+      "source_line": 514,
+      "text": "/// Providers must forward this limit (clamped to a known model maximum), or reject"
+    },
+    {
+      "source_line": 515,
+      "text": "/// capped requests when unsupported. `None` preserves the provider's default."
+    },
+    {
+      "source_line": 521,
+      "text": "/// Combines the request's output limit with the model's output limit."
+    }
+  ]
+}

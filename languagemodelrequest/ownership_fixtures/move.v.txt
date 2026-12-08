@@ -1,0 +1,8 @@
+module main
+import languagemodelrequest as lm
+fn main() {
+	image := lm.new_image('png'.to_owned())
+	content := lm.content_from_image(image)
+	println(image.len()) // expected: use of moved value
+	assert !content.is_empty()
+}

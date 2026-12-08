@@ -1,0 +1,20 @@
+module main
+import languagemodelrequest as lm
+fn main() {
+	image := lm.new_image('png'.to_owned())
+	cloned := image.clone()
+	content := lm.content_from_image(image)
+	assert cloned.source.text() == 'png'
+	assert !content.is_empty()
+	request := lm.LanguageModelRequest{max_output_tokens: u64(100)}
+	assert (request.effective_max_output_tokens(u64(80)) or { panic('missing limit') }) == 80
+	assert (request.effective_max_output_tokens(none) or { panic('missing limit') }) == 100
+	result := lm.LanguageModelToolResult{
+		tool_name: lm.shared_text('tool')
+		content: [lm.content_from_image(lm.new_image('another'))]
+	}
+	borrowed := &result
+	views := borrowed.images()
+	assert views[0].snapshot().source.text() == 'another'
+	assert !result.is_content_empty()
+}

@@ -1,0 +1,13 @@
+module main
+import languagemodelrequest as lm
+fn main() {
+	result := lm.LanguageModelToolResult{
+		tool_name: lm.shared_text('tool')
+		content: [lm.content_from_image(lm.new_image('png'))]
+	}
+	borrowed := &result
+	views := borrowed.images()
+	moved := result // expected: cannot move
+	assert views[0].snapshot().source.text() == 'png'
+	assert !moved.is_content_empty()
+}
