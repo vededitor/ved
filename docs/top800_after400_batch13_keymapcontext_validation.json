@@ -1,0 +1,122 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 de05a77 (direct ownership driver)",
+    "launcher_version": null,
+    "revision": "de05a774137c75386d2bac3ea7ada2a53b23bea6",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "de05a77",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "c396c7da60208de881d8f8acee6d4e6d48fb758dfb0f2c43a98a95c081793cbe",
+    "ownership_executable_sha256": "c396c7da60208de881d8f8acee6d4e6d48fb758dfb0f2c43a98a95c081793cbe"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch13.py": "20778f29e768ec7c6b95856de9badb74b6acb09980e95fc1c3e68812df1b6956",
+    "scripts/audit_top800_after400_batch13.py": "a3dc39c6f34b48bf427cd091af177834d2794e3fd2041c09275002e5fd1b7234",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/keymapcontext_translation.json": "05622975c754413953e4a26d8e379cf7e5dc3397c8c4a822316e79c7e36645f1"
+  },
+  "source_audit": {
+    "rank": 430,
+    "module": "keymapcontext",
+    "source_path": "crates/gpui/src/keymap/context.rs",
+    "source_blob": "ee553422f1b61ba70acc1c6ce9cb4f55ad53b257",
+    "production_functions": 32,
+    "production_comment_tokens": 73,
+    "passed": true
+  },
+  "module": {
+    "rank": 430,
+    "module": "keymapcontext",
+    "source_path": "crates/gpui/src/keymap/context.rs",
+    "source_blob": "ee553422f1b61ba70acc1c6ce9cb4f55ad53b257",
+    "production_functions": 32,
+    "production_comment_tokens": 73,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "keymapcontext/behavior_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "keymapcontext/ownership_fixtures/move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch13/keymapcontext/keymapcontext_move.v:6:10: error: use of moved value: `context`; move occurs because `context` has type `keymapcontext.KeyContext`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "keymapcontext/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "keymapcontext/behavior_test.v": "45ad95ccb441e1cc690f78d5458e5d315dbc49a10627d66033f50bc5bf28107e",
+    "keymapcontext/context.v": "49485bf52c3c5720e5d21e26b7915d5421e93b3200d88858b6ad2f240930269f",
+    "keymapcontext/ownership_fixtures/move.v.txt": "44d178ee802a13d84a53fa26ca7d73ac8e89c94b7e0c07998ebb890e2d63e098",
+    "keymapcontext/ownership_fixtures/positive.v.txt": "5d336ea244c1f99c3b6a7738832cd8cb1d66b912a17574f4f618dd3ef982ae53",
+    "keymapcontext/predicate.v": "14b68b51bd6cf057951749524a235f37491c4c0b028621593f30d881c227da7b",
+    "keymapcontext/source_comments.v": "80c8ae781a6b1e087319e66715a348a73a34c8aa41e82e5b31ac1b623c78cf7d"
+  }
+}

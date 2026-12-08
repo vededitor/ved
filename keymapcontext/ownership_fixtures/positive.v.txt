@@ -1,0 +1,15 @@
+module main
+import keymapcontext
+fn main() {
+	borrowed_literal_1 := 'Editor mode=normal'
+	context := keymapcontext.parse_context(&borrowed_literal_1)!
+	view := context.primary() or { panic('missing primary') }
+	assert view.key() == 'Editor'
+	borrowed_literal_2 := 'mode'
+	assert (context.get(&borrowed_literal_2) or { panic('missing value') }) == 'normal'
+	borrowed_literal_3 := 'Editor && mode == normal'
+	predicate := keymapcontext.parse_predicate(&borrowed_literal_3)!
+	cloned := predicate.clone()
+	contexts := [context]
+	assert predicate.eval(&contexts) && cloned.eval(&contexts)
+}

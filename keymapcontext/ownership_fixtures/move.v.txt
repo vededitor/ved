@@ -1,0 +1,8 @@
+module main
+import keymapcontext
+fn main() {
+	context := keymapcontext.new_with_defaults(.linux)
+	moved := context
+	println(context.str()) // expected: use of moved value
+	assert !moved.is_empty()
+}

@@ -96,3 +96,14 @@ fn test_sampled_easing_preserves_endpoints_and_oscillation() {
 	assert easing(1) == 1 && easing(2) == 1
 	assert near(easing(0.5), config.step(SpringState{}, 1, duration.as_secs_f32() * 0.5).position)
 }
+
+fn test_unconfigured_builder_options_and_explicit_cloning() {
+	builder := new_animation(new_config(100, 20, 1)).with_epsilon(0.25).playback(.stopped)
+	cloned_builder := builder.clone()
+	first := builder.to(f32(2))
+	second := cloned_builder.to(f32(4))
+	cloned_animation := first.clone()
+	assert first.epsilon == 0.25 && first.playback_state == .stopped
+	assert second.epsilon == 0.25 && second.playback_state == .stopped
+	assert cloned_animation.target == 2 && first.target == 2
+}

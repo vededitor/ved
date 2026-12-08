@@ -324,7 +324,7 @@ pub enum SpringPlayback {
 }
 
 // SpringAnimation has Rust's Clone-but-not-Copy transfer semantics, including scalar targets.
-pub struct SpringAnimation[T] implements Owned {
+pub struct SpringAnimation[T] implements Owned, IClone {
 pub:
 	config         SpringConfig
 	target         T
@@ -333,14 +333,29 @@ pub:
 	playback_state SpringPlayback
 }
 
-pub struct SpringBuilder implements Owned {
-	config SpringConfig
+pub struct SpringBuilder implements Owned, IClone {
+	config         SpringConfig
+	epsilon        f32 = default_spring_epsilon
+	playback_state SpringPlayback
 }
 
-pub fn new_animation(config SpringConfig) SpringBuilder { return SpringBuilder{config} }
+pub fn new_animation(config SpringConfig) SpringBuilder { return SpringBuilder{ config: config } }
+
+pub fn (builder SpringBuilder) with_epsilon(epsilon f32) SpringBuilder {
+	return SpringBuilder{ ...builder, epsilon: epsilon }
+}
+
+pub fn (builder SpringBuilder) playback(playback SpringPlayback) SpringBuilder {
+	return SpringBuilder{ ...builder, playback_state: playback }
+}
 
 pub fn (builder SpringBuilder) to[T](target T) SpringAnimation[T] {
-	return SpringAnimation[T]{ config: builder.config, target: target }
+	return SpringAnimation[T]{
+		config:         builder.config
+		target:         target
+		epsilon:        builder.epsilon
+		playback_state: builder.playback_state
+	}
 }
 
 pub fn (animation SpringAnimation[T]) with_epsilon(epsilon f32) SpringAnimation[T] {
