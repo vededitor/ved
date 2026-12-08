@@ -26,8 +26,13 @@ fn (mut editor Editor) advance_save_all() {
 		if editor.tabs[index].document.path.len == 0 {
 			editor.save_all.next_tab = index + 1
 			editor.activate_tab(index)
-			editor.begin_prompt(.save_as, ''.to_owned())
-			editor.report('Choose a path to continue Save All.')
+			if editor.begin_save_as() {
+				editor.save_all.saved++
+				continue
+			}
+			if editor.prompt == .save_as && editor.status.len == 0 {
+				editor.report('Choose a path to continue Save All.')
+			}
 			return
 		}
 		editor.save_tab(index) or {

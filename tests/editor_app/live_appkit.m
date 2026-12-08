@@ -3,15 +3,15 @@
 #import <objc/runtime.h>
 #include "live_appkit.h"
 
-static BOOL canceled_open_panel;
+static BOOL canceled_path_panel;
 
-void zp_test_schedule_open_cancel(void) {
-    canceled_open_panel = NO;
+static void schedule_path_panel_cancel(Class panel_class) {
+    canceled_path_panel = NO;
     NSTimer *timer = [NSTimer timerWithTimeInterval:0.3 repeats:NO block:^(NSTimer *timer) {
         NSWindow *panel = NSApp.modalWindow;
-        if ([panel isKindOfClass:NSOpenPanel.class]) {
-            canceled_open_panel = YES;
-            [(NSOpenPanel *)panel cancel:nil];
+        if ([panel isKindOfClass:panel_class]) {
+            canceled_path_panel = YES;
+            [(NSSavePanel *)panel cancel:nil];
         } else {
             [NSApp abortModal];
         }
@@ -19,8 +19,20 @@ void zp_test_schedule_open_cancel(void) {
     [NSRunLoop.mainRunLoop addTimer:timer forMode:NSModalPanelRunLoopMode];
 }
 
+void zp_test_schedule_open_cancel(void) {
+    schedule_path_panel_cancel(NSOpenPanel.class);
+}
+
 int zp_test_did_cancel_open_panel(void) {
-    return canceled_open_panel;
+    return canceled_path_panel;
+}
+
+void zp_test_schedule_save_cancel(void) {
+    schedule_path_panel_cancel(NSSavePanel.class);
+}
+
+int zp_test_did_cancel_save_panel(void) {
+    return canceled_path_panel;
 }
 
 // Supply the system panel's successful result without driving the separate
@@ -69,6 +81,63 @@ int zp_test_finish_open_selection(const char *directory) {
         BOOL configured = test_open_panel.canChooseFiles && test_open_panel.canChooseDirectories &&
                           test_open_panel.allowsMultipleSelection;
         test_open_panel = nil;
+        return matched && configured;
+    }
+}
+
+@interface ZPTestSavePanel : NSObject
+@property(nonatomic) BOOL canCreateDirectories;
+@property(nonatomic, strong) NSURL *directoryURL;
+@property(nonatomic, strong) NSURL *URL;
+@property(nonatomic, copy) NSString *nameFieldStringValue;
+@end
+
+@implementation ZPTestSavePanel
+- (NSModalResponse)runModal { return self.URL ? NSModalResponseOK : NSModalResponseCancel; }
+- (void)orderOut:(id)sender { (void)sender; }
+@end
+
+static NSArray<ZPTestSavePanel *> *test_save_panels;
+static NSUInteger test_save_index;
+static IMP save_panel_factory;
+
+static id test_save_panel_factory(id receiver, SEL selector) {
+    (void)receiver;
+    (void)selector;
+    if (test_save_index >= test_save_panels.count) return nil;
+    return test_save_panels[test_save_index++];
+}
+
+void zp_test_select_save_paths(const char *first, const char *second, int count) {
+    @autoreleasepool {
+        const char *paths[] = {first, second};
+        NSMutableArray<ZPTestSavePanel *> *panels = [NSMutableArray new];
+        for (int index = 0; index < count; index++) {
+            ZPTestSavePanel *panel = [ZPTestSavePanel new];
+            if (paths[index]) {
+                panel.URL = [NSURL fileURLWithFileSystemRepresentation:paths[index]
+                                                          isDirectory:NO relativeToURL:nil];
+            }
+            [panels addObject:panel];
+        }
+        test_save_panels = panels;
+        test_save_index = 0;
+        Method factory = class_getClassMethod(NSSavePanel.class, @selector(savePanel));
+        save_panel_factory = method_setImplementation(factory, (IMP)test_save_panel_factory);
+    }
+}
+
+int zp_test_finish_save_selection(const char *directory, const char *filename, int count) {
+    @autoreleasepool {
+        Method factory = class_getClassMethod(NSSavePanel.class, @selector(savePanel));
+        method_setImplementation(factory, save_panel_factory);
+        ZPTestSavePanel *first = test_save_panels.firstObject;
+        const char *actual_directory = first.directoryURL.fileSystemRepresentation;
+        const char *actual_filename = first.nameFieldStringValue.UTF8String;
+        BOOL matched = actual_directory && !strcmp(actual_directory, directory) &&
+                       actual_filename && !strcmp(actual_filename, filename);
+        BOOL configured = first.canCreateDirectories && test_save_index == (NSUInteger)count;
+        test_save_panels = nil;
         return matched && configured;
     }
 }

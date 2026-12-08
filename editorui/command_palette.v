@@ -31,6 +31,7 @@ const command_specs = [
 	CommandSpec{ .save, 'Save File', 'Ctrl+S' },
 	CommandSpec{ .save_all, 'Save All', 'Ctrl+Alt+S' },
 	CommandSpec{ .save_as, 'Save As', 'Ctrl+Shift+S' },
+	CommandSpec{ .save_as_path, 'Save to a Path', '' },
 	CommandSpec{ .reload, 'Reload File', 'Ctrl+Shift+R' },
 	CommandSpec{ .close_tab, 'Close Tab', 'Ctrl+W' },
 	CommandSpec{ .close_other_tabs, 'Close Other Tabs', '' },

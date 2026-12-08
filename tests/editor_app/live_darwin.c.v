@@ -24,6 +24,10 @@ fn C.zp_test_schedule_open_cancel()
 fn C.zp_test_did_cancel_open_panel() int
 fn C.zp_test_select_open_paths(&char, &char, &char)
 fn C.zp_test_finish_open_selection(&char) int
+fn C.zp_test_schedule_save_cancel()
+fn C.zp_test_did_cancel_save_panel() int
+fn C.zp_test_select_save_paths(&char, &char, int)
+fn C.zp_test_finish_save_selection(&char, &char, int) int
 
 fn pump_appkit(mut editor editorui.Editor, kind platform.EventKind) {
 	deadline := time.sys_mono_now() + 5_000_000_000
@@ -216,6 +220,74 @@ fn check_live_open_panel(directory &string) ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().path == os.real_path(last) && editor.document().cursor == 1
 	println('editor integration: the macOS Open panel cancels cleanly and opens literal file and folder selections')
+}
+
+fn check_live_save_panel(directory &string) ! {
+	project := os.join_path(*directory, 'save panel project')
+	os.mkdir_all(project)!
+	root := os.real_path(project)
+	first := os.join_path(root, '東京.txt')
+	replacement := os.join_path(root, 'replace.txt')
+	batch := os.join_path(root, 'batch.txt')
+	closed := os.join_path(root, 'saved-on-close.txt')
+	os.write_file(replacement, 'previous bytes')!
+	window := platform.open('Zed V Save panel test'.to_owned(), 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), window, 480, 320)!
+	editor.open_path(project.clone())!
+	command := platform.mod_super
+	send(mut editor, `n`, command, '')
+	send(mut editor, 0, 0, 'unsaved text')
+	editor.frame()!
+
+	C.zp_test_schedule_save_cancel()
+	assert C.zp_test_post_key(c's', 1, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_did_cancel_save_panel() != 0
+	assert editor.prompt == .none && editor.document().path.len == 0
+	assert editor.document().text() == 'unsaved text' && editor.document().is_dirty()
+
+	C.zp_test_select_save_paths(first.str, unsafe { nil }, 1)
+	assert C.zp_test_post_key(c's', 1, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_finish_save_selection(root.str, c'Untitled', 1) != 0
+	assert editor.document().path == os.real_path(first) && !editor.document().is_dirty()
+	assert os.read_file(first)! == 'unsaved text'
+
+	send(mut editor, 0, 0, ' updated')
+	C.zp_test_select_save_paths(replacement.str, unsafe { nil }, 1)
+	assert C.zp_test_post_key(c's', 1, 3) != 0
+	pump_appkit(mut editor, .key_down)
+	filename := os.file_name(first.clone())
+	assert C.zp_test_finish_save_selection(root.str, filename.str, 1) != 0
+	assert editor.prompt == .none && editor.document().path == os.real_path(replacement)
+	assert os.read_file(first)! == 'unsaved text' && os.read_file(replacement)! == 'unsaved text updated'
+
+	send(mut editor, `n`, command, '')
+	send(mut editor, 0, 0, 'batch edit')
+	C.zp_test_select_save_paths(replacement.str, unsafe { nil }, 1)
+	send(mut editor, `s`, command, '')
+	assert C.zp_test_finish_save_selection(root.str, c'Untitled', 1) != 0
+	assert editor.prompt == .save_as && editor.status.contains('already open in another tab')
+	assert os.read_file(replacement)! == 'unsaved text updated' && editor.document().is_dirty()
+	send(mut editor, platform.key_escape, 0, '')
+
+	send(mut editor, `n`, command, '')
+	send(mut editor, 0, 0, 'close edit')
+	C.zp_test_select_save_paths(batch.str, unsafe { nil }, 2)
+	send(mut editor, `s`, command | platform.mod_alt, '')
+	assert C.zp_test_finish_save_selection(root.str, c'Untitled', 2) != 0
+	assert editor.prompt == .none && editor.status == 'Save All canceled. Saved 1 file.'
+	assert os.read_file(batch)! == 'batch edit' && editor.document().text() == 'close edit'
+	assert editor.document().path.len == 0 && editor.document().is_dirty()
+
+	send(mut editor, `w`, command, '')
+	assert editor.prompt == .confirm_discard
+	C.zp_test_select_save_paths(closed.str, unsafe { nil }, 1)
+	send(mut editor, `s`, 0, '')
+	assert C.zp_test_finish_save_selection(root.str, c'Untitled', 1) != 0
+	assert editor.prompt == .none && editor.document().path == os.real_path(batch)
+	assert os.read_file(closed)! == 'close edit'
+	println('editor integration: the macOS Save panel handles first save, Save As, Save All, and saving on close')
 }
 
 fn check_live_macos(path &string) {

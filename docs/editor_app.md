@@ -250,8 +250,8 @@ clears selection redo.
 Open and New keep the current tabs available. Each tab retains its selection,
 scroll position, search query, and undo history. Closing a dirty tab or quitting
 asks whether to save, discard, or cancel. Quit checks each dirty tab, and
-canceling keeps the unsaved buffers open. Save As checks for an existing tab
-for the destination before prompting to overwrite a file.
+canceling keeps the unsaved buffers open. Save As rejects a destination
+that is already open in another tab.
 
 **Close Other Tabs** in the Command Palette closes every tab except the active
 one. It asks about unsaved changes in the tabs being closed. Cancel keeps all
@@ -766,6 +766,12 @@ pastes single-line text literally, and one Undo restores the original text and
 selection.
 
 ## File behavior
+
+On macOS, **Save As** and the first save of an untitled tab use the system
+Save panel. **Save All** also opens it for each unsaved tab that needs a path.
+Canceling stops the operation and keeps any remaining edits in their tabs.
+Use **Save to a Path** in the Command Palette to type a destination. On
+Linux, **Save As** opens that same path field.
 
 Use **Toggle Read-Only Mode** to protect the active tab from editing, including
 Undo and Redo. You can still navigate, search, copy, save existing changes,
@@ -1663,7 +1669,7 @@ This target supplies local editing with a project sidebar, document tabs, and
 lexical highlighting on macOS and Linux X11/XWayland. Remaining desktop work
 includes split panes, a Tree-sitter host, language servers,
 terminals, Git UI, extensions, collaboration, native Wayland and Windows hosts,
-complex bidirectional selection geometry, system Save As dialogs,
+complex bidirectional selection geometry, system file dialogs on Linux,
 and full IME composition display and positioning. Linux clipboard persistence
 after process exit depends on a clipboard manager.
 

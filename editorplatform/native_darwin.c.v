@@ -21,6 +21,7 @@ fn C.zp_measure_ui_text(voidptr, &char, int, f64, &f64, &f64, &f64) int
 fn C.zp_choose_open_paths(voidptr, &char, &voidptr) int
 fn C.zp_copy_open_path(voidptr, int) &char
 fn C.zp_release_open_paths(voidptr)
+fn C.zp_choose_save_path(voidptr, &char, &char, &&char) int
 
 // The panel yields existing paths. An empty list means the user canceled.
 pub fn (mut window Window) choose_open_paths(directory &string) ![]string {
@@ -40,4 +41,17 @@ pub fn (mut window Window) choose_open_paths(directory &string) ![]string {
 		unsafe { C.free(path) }
 	}
 	return paths
+}
+
+// The system confirms replacement before returning an existing destination.
+pub fn (mut window Window) choose_save_path(directory &string, filename &string) !string {
+	if directory.contains('\x00') || filename.contains('\x00') {
+		return error('native path contains NUL')
+	}
+	mut selection := unsafe { &char(nil) }
+	result := C.zp_choose_save_path(window.handle, directory.str, filename.str, &selection)
+	if result < 0 { return error(native_error(window.handle)) }
+	if result == 0 { return ''.to_owned() }
+	defer { unsafe { C.free(selection) } }
+	return unsafe { selection.vstring().clone() }
 }

@@ -16,5 +16,9 @@ void zp_test_schedule_open_cancel(void);
 int zp_test_did_cancel_open_panel(void);
 void zp_test_select_open_paths(const char *folder, const char *first, const char *last);
 int zp_test_finish_open_selection(const char *directory);
+void zp_test_schedule_save_cancel(void);
+int zp_test_did_cancel_save_panel(void);
+void zp_test_select_save_paths(const char *first, const char *second, int count);
+int zp_test_finish_save_selection(const char *directory, const char *filename, int count);
 
 #endif

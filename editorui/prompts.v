@@ -73,7 +73,7 @@ fn (mut editor Editor) dismiss_prompt() {
 fn (mut editor Editor) save_document() {
 	active := editor.active_tab
 	if editor.tabs[active].document.path.len == 0 {
-		editor.begin_prompt(.save_as, ''.to_owned())
+		if editor.begin_save_as() && editor.pending != .none { editor.finish_pending() }
 		return
 	}
 	editor.save_tab(active) or {
@@ -444,18 +444,22 @@ fn (mut editor Editor) submit_prompt(all bool) {
 }
 
 fn (mut editor Editor) save_as_prompt(path string, confirmed bool) {
+	if editor.attempt_save_as(path, confirmed) && editor.pending != .none { editor.finish_pending() }
+}
+
+fn (mut editor Editor) attempt_save_as(path string, confirmed bool) bool {
 	// Re-enter the path prompt on an error while retaining a pending close
 	// decision. Only a successful atomic save may complete that decision.
 	editor.prompt = .save_as
 	editor.pending_save_path = ''
 	resolved := editorapp.document_path(&path) or {
 		editor.report(err.msg())
-		return
+		return false
 	}
 	if index := editor.tab_for_path(&resolved) {
 		if index != editor.active_tab {
 			editor.report('This file is already open in another tab.')
-			return
+			return false
 		}
 	}
 	link := os.is_link(path.clone())
@@ -466,14 +470,14 @@ fn (mut editor Editor) save_as_prompt(path string, confirmed bool) {
 		editor.pending_save_path = target
 		editor.prompt = .confirm_overwrite
 		editor.needs_redraw = true
-		return
+		return false
 	}
 	editor.tabs[active].document.save_as(target) or {
 		editor.report(err.msg())
-		return
+		return false
 	}
 	editor.remember_recent_file(active)
 	editor.prompt = .none
 	editor.report('Saved ' + editor.tabs[editor.active_tab].document.path)
-	if editor.pending != .none { editor.finish_pending() }
+	return true
 }

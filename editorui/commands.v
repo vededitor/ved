@@ -24,6 +24,7 @@ enum EditorCommand {
 	save
 	save_all
 	save_as
+	save_as_path
 	reload
 	close_tab
 	close_other_tabs
@@ -262,7 +263,11 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			editor.start_save_all()
 			return
 		}
-		.save_as { editor.begin_prompt(.save_as, editor.tabs[active].document.path.clone()) }
+		.save_as {
+			editor.begin_save_as()
+			return
+		}
+		.save_as_path { editor.begin_prompt(.save_as, editor.tabs[active].document.path.clone()) }
 		.reload {
 			editor.focus_document()
 			editor.request_reload()

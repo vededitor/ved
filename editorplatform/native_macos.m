@@ -368,6 +368,23 @@ void zp_close(void *handle) {
     }
 }
 
+static void set_panel_directory(NSSavePanel *panel, const char *directory) {
+    if (*directory) {
+        panel.directoryURL = [NSURL fileURLWithFileSystemRepresentation:directory
+                                                           isDirectory:YES relativeToURL:nil];
+    }
+}
+
+static void close_path_panel(ZPHost *host, NSSavePanel *panel) {
+    [panel orderOut:nil];
+    // The native host polls events instead of running NSApplication's window loop.
+    // Return command-key delivery to the editor after the panel closes.
+    if (host.window.isVisible) {
+        [host.window makeKeyAndOrderFront:nil];
+        [host.window makeFirstResponder:host.view];
+    }
+}
+
 int zp_choose_open_paths(void *handle, const char *directory, void **selection) {
     *selection = NULL;
     ZPHost *host = host_for(handle);
@@ -384,19 +401,10 @@ int zp_choose_open_paths(void *handle, const char *directory, void **selection) 
         panel.canChooseFiles = YES;
         panel.canChooseDirectories = YES;
         panel.allowsMultipleSelection = YES;
-        if (*directory) {
-            panel.directoryURL = [NSURL fileURLWithFileSystemRepresentation:directory
-                                                                 isDirectory:YES relativeToURL:nil];
-        }
+        set_panel_directory(panel, directory);
         NSModalResponse response = [panel runModal];
         NSArray<NSURL *> *urls = response == NSModalResponseOK ? panel.URLs : nil;
-        [panel orderOut:nil];
-        // Our polling loop does not run NSApplication's usual window loop.
-        // Return command-key delivery to the editor when the panel closes.
-        if (host.window.isVisible) {
-            [host.window makeKeyAndOrderFront:nil];
-            [host.window makeFirstResponder:host.view];
-        }
+        close_path_panel(host, panel);
         if (response != NSModalResponseOK) return 0;
 
         if (urls.count > INT_MAX) {
@@ -420,6 +428,37 @@ char *zp_copy_open_path(void *selection, int index) {
 
 void zp_release_open_paths(void *selection) {
     if (selection) CFRelease(selection);
+}
+
+int zp_choose_save_path(void *handle, const char *directory, const char *filename, char **selection) {
+    *selection = NULL;
+    ZPHost *host = host_for(handle);
+    if (!host || !host.window || !NSThread.isMainThread) {
+        fail("The system Save panel requires an AppKit window on the main thread");
+        return -1;
+    }
+    @autoreleasepool {
+        NSSavePanel *panel = NSSavePanel.savePanel;
+        if (!panel) {
+            fail("Cannot create the system Save panel");
+            return -1;
+        }
+        panel.canCreateDirectories = YES;
+        panel.nameFieldStringValue = [NSString stringWithUTF8String:filename] ?: @"Untitled";
+        set_panel_directory(panel, directory);
+        NSModalResponse response = [panel runModal];
+        NSURL *url = response == NSModalResponseOK ? panel.URL : nil;
+        close_path_panel(host, panel);
+        if (response != NSModalResponseOK) return 0;
+
+        const char *path = url.fileSystemRepresentation;
+        *selection = path ? strdup(path) : NULL;
+        if (!*selection) {
+            fail("Cannot read the destination from the Save panel");
+            return -1;
+        }
+        return 1;
+    }
 }
 
 void zp_event_clear(zp_event *event) {

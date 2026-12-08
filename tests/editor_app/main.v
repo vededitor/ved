@@ -255,6 +255,7 @@ fn main() {
 		if '--macos' in os.args {
 			live_path := os.join_path(root, 'appkit.v')
 			check_live_open_panel(&root) or { panic(err) }
+			check_live_save_panel(&root) or { panic(err) }
 			check_live_macos(&live_path)
 		}
 	}
