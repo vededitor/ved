@@ -135,6 +135,7 @@ fn (mut editor Editor) open_project_match() {
 	}
 	query := editor.prompt_text.clone()
 	options := editor.project_search_options
+	origin := editor.navigation_location()
 	if index := editor.tab_for_path(&target) {
 		if !editor.tabs[index].document.project_match_is_current(&result, &query, options) {
 			editor.report('This match changed. Edit the query to search again.')
@@ -158,6 +159,7 @@ fn (mut editor Editor) open_project_match() {
 	editor.go_to_location(result.location)
 	active := editor.active_tab
 	editor.tabs[active].document.select_range(result.range.start, result.range.end)
+	editor.record_navigation(origin)
 	editor.tabs[active].search_query = query
 	editor.tabs[active].search_options = options
 }

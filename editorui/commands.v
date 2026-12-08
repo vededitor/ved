@@ -41,6 +41,8 @@ enum EditorCommand {
 	find_project
 	replace
 	go_to_line
+	go_back
+	go_forward
 	toggle_bookmark
 	toggle_bookmark_with_label
 	edit_bookmark_label
@@ -286,6 +288,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			editor.begin_prompt(.go_to_line, '${cursor.row + 1}:${cursor.column + 1}')
 			return
 		}
+		.go_back, .go_forward {
+			editor.navigate_history(command == .go_back)
+			return
+		}
 		.toggle_bookmark {
 			added := editor.tabs[active].document.toggle_bookmark()
 			editor.report(if added { 'Bookmark added.' } else { 'Bookmark removed.' })
@@ -318,7 +324,9 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 				editor.report('No bookmarks in this tab.')
 				return
 			}
+			origin := editor.navigation_location()
 			editor.go_to_location(editorapp.FileLocation{ line: u32(row + 1) })
+			editor.record_navigation(origin)
 			return
 		}
 		.scroll_caret_top, .scroll_caret_center, .scroll_caret_bottom {
@@ -439,7 +447,9 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		.ensure_final_newline { editor.tabs[active].document.ensure_final_newline() or { editor.report(err.msg()) } }
 		.jump_to_bracket {
 			if pair := editor.tabs[active].highlights.matching_brackets(&editor.tabs[active].document) {
+				origin := editor.navigation_location()
 				editor.tabs[active].document.set_cursor(pair.target, false)
+				editor.record_navigation(origin)
 			} else {
 				editor.report('No matching bracket at the caret.')
 			}

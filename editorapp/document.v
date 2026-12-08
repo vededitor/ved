@@ -34,6 +34,18 @@ pub fn (d &Document) revision() u32 { return d.buffer.lamport_clock.value }
 
 pub fn (d &Document) line_count() int { return d.line_starts.len }
 
+pub fn (d &Document) caret_anchor() tb.Anchor {
+	return if d.cursor == d.len() {
+		d.buffer.snapshot_value.anchor_before(d.cursor)
+	} else {
+		d.buffer.snapshot_value.anchor_after(d.cursor)
+	}
+}
+
+pub fn (d &Document) offset_for_anchor(anchor &tb.Anchor) int {
+	return d.buffer.snapshot_value.offset_for_anchor(anchor)
+}
+
 pub fn (d &Document) line_start(row int) int {
 	if row <= 0 { return 0 }
 	if row >= d.line_starts.len { return d.len() }

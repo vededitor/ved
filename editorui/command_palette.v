@@ -48,6 +48,8 @@ const command_specs = [
 	CommandSpec{ .find_project, 'Find in Project', 'Ctrl+Shift+F' },
 	CommandSpec{ .replace, 'Replace Text', 'Ctrl+H' },
 	CommandSpec{ .go_to_line, 'Go to Line', 'Ctrl+L' },
+	CommandSpec{ .go_back, 'Go Back', '' },
+	CommandSpec{ .go_forward, 'Go Forward', '' },
 	CommandSpec{ .toggle_bookmark, 'Toggle Bookmark', '' },
 	CommandSpec{ .toggle_bookmark_with_label, 'Toggle Bookmark With Label', '' },
 	CommandSpec{ .edit_bookmark_label, 'Edit Bookmark Label', '' },

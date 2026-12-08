@@ -114,7 +114,7 @@ fn (mut editor Editor) open_file_match() {
 		editor.report(err.msg())
 		return
 	}
-	editor.open_file(target, false) or {
+	editor.open_file(target, false, none) or {
 		editor.report(err.msg())
 		return
 	}

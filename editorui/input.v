@@ -163,15 +163,21 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 }
 
 pub fn (mut editor Editor) go_to_location(location editorapp.FileLocation) {
+	document := &editor.tabs[editor.active_tab].document
+	row := clamped_location_index(location.line, document.line_count() - 1)
+	line_bytes := document.line_end(row) - document.line_start(row)
+	column := clamped_location_index(location.column, line_bytes)
+	offset := document.offset_at(row, column)
+	editor.reveal_location(offset)
+}
+
+fn (mut editor Editor) reveal_location(offset int) {
 	editor.cancel_paste()
 	editor.mouse_selection = MouseSelection{}
 	editor.focus_document()
 	active := editor.active_tab
 	count := editor.tabs[active].document.line_count()
-	row := clamped_location_index(location.line, count - 1)
-	line_bytes := editor.tabs[active].document.line_end(row) - editor.tabs[active].document.line_start(row)
-	column := clamped_location_index(location.column, line_bytes)
-	offset := editor.tabs[active].document.offset_at(row, column)
+	row := editor.tabs[active].document.position(offset).row
 	editor.tabs[active].document.set_cursor(offset, false)
 	editor.tabs[active].preferred_x = -1
 	editor.tabs[active].caret_at_wrap_end = false

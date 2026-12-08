@@ -374,9 +374,11 @@ fn (mut editor Editor) submit_prompt(all bool) {
 				editor.report('Enter a positive line number or a line:column pair.')
 				return
 			}
+			origin := editor.navigation_location()
 			editor.dismiss_prompt()
 			editor.status = ''
 			editor.go_to_location(location)
+			editor.record_navigation(origin)
 			return
 		}
 		.replace_query {

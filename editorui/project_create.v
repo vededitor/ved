@@ -49,7 +49,7 @@ fn (mut editor Editor) create_project_entry(relative &string, folder bool) {
 	if folder {
 		editor.report('Created folder ' + target.path)
 	} else {
-		editor.open_file(target.path.clone(), false) or {
+	editor.open_file(target.path.clone(), false, none) or {
 			editor.report('Created file but could not open it. ${err.msg()}')
 		}
 	}

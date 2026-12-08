@@ -45,6 +45,73 @@ fn check_line_navigation(root &string) ! {
 	println('editor integration: positioned open, Unicode columns, canceled jump, clamping, and tab reuse passed')
 }
 
+fn check_navigation_history(root &string) ! {
+	north := os.join_path(*root, 'history-north.txt')
+	south := os.join_path(*root, 'history-south.txt')
+	east := os.join_path(*root, 'history-east.txt')
+	os.write_file(north, 'first\ncafé\nlast\n')!
+	os.write_file(south, 'other\n🐾 paw\n')!
+	os.write_file(east, 'east\n')!
+	mut editor := editorui.new_editor(editorapp.open_document(north.clone())!, platform.headless(480, 320)!, 480, 320)!
+	enter := platform.key_enter
+	control := platform.mod_control
+	open_command_palette(mut editor, 'Go Back')
+	send(mut editor, enter, 0, '')
+	assert editor.status == 'No earlier location in open tabs.'
+
+	send(mut editor, `l`, control, '')
+	send(mut editor, 0, 0, '2:3')
+	send(mut editor, enter, 0, '')
+	editor.open_path(south + ':2:2')!
+	south_offset := editor.document().cursor
+	open_command_palette(mut editor, 'Move Tab Left')
+	send(mut editor, enter, 0, '')
+	send(mut editor, platform.key_tab, control, '')
+	send(mut editor, platform.key_home, control, '')
+	send(mut editor, 0, 0, 'inserted\n')
+	send(mut editor, platform.key_tab, control, '')
+
+	open_command_palette(mut editor, 'Go Back')
+	send(mut editor, enter, 0, '')
+	assert editor.document().path == os.real_path(north)
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 2, column: 2 }
+	open_command_palette(mut editor, 'Go Back')
+	send(mut editor, enter, 0, '')
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 1, column: 0 }
+
+	// Confirming the current location leaves Forward available.
+	send(mut editor, `l`, control, '')
+	send(mut editor, enter, 0, '')
+	open_command_palette(mut editor, 'Go Forward')
+	send(mut editor, enter, 0, '')
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 2, column: 2 }
+	open_command_palette(mut editor, 'Go Forward')
+	send(mut editor, enter, 0, '')
+	assert editor.document().path == os.real_path(south) && editor.document().cursor == south_offset
+
+	open_command_palette(mut editor, 'Go Back')
+	send(mut editor, enter, 0, '')
+	send(mut editor, `l`, control, '')
+	send(mut editor, 0, 0, '4')
+	send(mut editor, enter, 0, '')
+	open_command_palette(mut editor, 'Go Forward')
+	send(mut editor, enter, 0, '')
+	assert editor.status == 'No later location in open tabs.'
+	assert editor.document().position(editor.document().cursor).row == 3
+
+	editor.open_path(south.clone())!
+	editor.open_path(east.clone())!
+	send(mut editor, platform.key_tab, control, '')
+	assert editor.document().path == os.real_path(south)
+	send(mut editor, `w`, control, '')
+	open_command_palette(mut editor, 'Go Back')
+	send(mut editor, enter, 0, '')
+	assert editor.document().path == os.real_path(north)
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 2, column: 2 }
+	assert editor.document().is_dirty()
+	println('editor integration: navigation history follows edited text and tab moves, branches on new jumps, and skips closed tabs')
+}
+
 fn check_bookmark_commands() ! {
 	text := 'first\ncafé\nthird\nlast\n'
 	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(480, 320)!, 480, 320)!
@@ -129,6 +196,9 @@ fn check_bookmark_picker(root &string) ! {
 	assert editor.prompt == .none && editor.document().path == os.real_path(peer)
 	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 1, column: 0 }
 	assert !editor.document().is_dirty()
+	open_command_palette(mut editor, 'Go Back')
+	send(mut editor, enter, 0, '')
+	assert editor.document().path == os.real_path(path) && editor.document().position(editor.document().cursor).row == 2
 	println('editor integration: the bookmark picker filters by path and preview and jumps across tabs by keyboard or mouse')
 }
 

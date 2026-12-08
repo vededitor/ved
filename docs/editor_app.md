@@ -56,6 +56,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Search and run editor commands | Ctrl+Shift+P |
 | Find a file by name or path | Ctrl+P |
 | Go to line or column | Ctrl+L |
+| Revisit earlier or later caret locations | **Go Back** / **Go Forward** in the Command Palette |
 | Mark a line or jump between marked lines | **Toggle Bookmark**, **Go to Next Bookmark**, or **Go to Previous Bookmark** in the Command Palette |
 | Name a bookmarked line | **Toggle Bookmark With Label** or **Edit Bookmark Label** in the Command Palette |
 | Search bookmarks across open tabs | **View Bookmarks** in the Command Palette |
@@ -305,6 +306,11 @@ Use Ctrl+L to jump within the active document. Enter a line or a
 `line:column` pair. Lines and Unicode scalar columns start at 1. The editor
 clamps an oversized line number to the last line and an oversized column to
 the end of that line.
+
+**Go Back** and **Go Forward** revisit caret locations in open tabs after file
+opens, line jumps, bracket jumps, bookmark jumps, and project search results.
+History follows edited text and skips locations in closed tabs. A new jump
+after going back clears the forward history.
 
 **Toggle Bookmark** marks the caret’s line in the gutter. Bookmarks belong
 to the open tab and follow the text when lines are inserted above them.
@@ -1199,6 +1205,13 @@ verified pasting a label and jumping to its bookmark from another tab. The
 macOS AppKit suite, ownership checks, and ASan/UBSan passed with unmodified
 upstream **V 0.5.3 e849090** at source revision
 `e849090e3dd40b4e71e425d7107c7c1b2a2f673f`.
+
+Navigation history passed integration checks for caret anchors through edits,
+tab reordering, closed-tab skipping, and starting a new path through history.
+Live Linux arm64 X11 verified both palette commands after a line jump. The
+macOS AppKit suite, ownership checks, and ASan/UBSan passed with unmodified
+upstream **V 0.5.3 d103ebb** at source revision
+`d103ebb7618c96422e5d5c75674c92987bb186ff`.
 
 Indentation passed the macOS AppKit and ASan/UBSan suites with **V 0.5.3 120b43f**
 at source revision `120b43f157da5579202763e6b799a4b7e33d268b`. The same compiler

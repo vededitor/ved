@@ -27,22 +27,20 @@ pub fn (mut editor Editor) open_path(path string) ! {
 		editor.open_project(target.path.clone())!
 		return
 	}
-	editor.open_file(target.path.clone(), target.location == none)!
-	if location := target.location { editor.go_to_location(location) }
+	editor.open_file(target.path.clone(), target.location == none, target.location)!
 }
 
-fn (mut editor Editor) open_file(target string, allow_new bool) ! {
+fn (mut editor Editor) open_file(target string, allow_new bool, location ?editorapp.FileLocation) ! {
+	origin := editor.navigation_location()
 	if index := editor.tab_for_path(&target) {
 		editor.activate_tab(index)
 		editor.focus_document()
-		return
-	}
-	document := if allow_new {
-		editorapp.open_or_new_document(target)!
 	} else {
-		editorapp.open_document(target)!
+		document := if allow_new { editorapp.open_or_new_document(target)! } else { editorapp.open_document(target)! }
+		editor.add_tab(document)
 	}
-	editor.add_tab(document)
+	if point := location { editor.go_to_location(point) }
+	editor.record_navigation(origin)
 }
 
 fn (editor &Editor) tab_for_path(path &string) ?int {
@@ -60,7 +58,8 @@ fn (editor &Editor) tab_for_path(path &string) ?int {
 }
 
 fn (mut editor Editor) add_tab(document editorapp.Document) {
-	editor.tabs << Tab{ document: document }
+	id := editor.next_tab_id()
+	editor.tabs << Tab{ navigation_id: id, document: document }
 	editor.activate_tab(editor.tabs.len - 1)
 }
 

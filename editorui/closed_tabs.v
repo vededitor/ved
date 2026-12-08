@@ -64,7 +64,8 @@ fn (mut editor Editor) reopen_closed_tab_at(history_index int) ! {
 		editor.focus_document()
 		return
 	}
-	tab := editor.closed_tabs[history_index].read_tab()!
+	mut tab := editor.closed_tabs[history_index].read_tab()!
+	tab.navigation_id = editor.next_tab_id()
 	index := imin(editor.closed_tabs[history_index].index, editor.tabs.len)
 	editor.closed_tabs.delete(history_index)
 	editor.tabs.insert(index, tab)

@@ -239,7 +239,7 @@ fn (mut editor Editor) activate_project_entry() {
 		editor.report(err.msg())
 		return
 	}
-	editor.open_file(path, false) or { editor.report(err.msg()) }
+	editor.open_file(path, false, none) or { editor.report(err.msg()) }
 }
 
 fn (mut editor Editor) toggle_project_folder(index int) {

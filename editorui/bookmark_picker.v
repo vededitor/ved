@@ -73,9 +73,11 @@ fn (mut editor Editor) activate_bookmark_match(index int) {
 	if index >= editor.bookmark_picker.picker.matches.len { return }
 	id := editor.bookmark_picker.picker.matches[index].id
 	target := editor.bookmark_picker.targets[id]
+	origin := editor.navigation_location()
 	editor.dismiss_prompt()
 	editor.activate_tab(target.tab)
 	editor.go_to_location(editorapp.FileLocation{ line: u32(target.row + 1) })
+	editor.record_navigation(origin)
 }
 
 fn (mut editor Editor) click_bookmark_match(x f64, y f64) {

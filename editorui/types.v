@@ -55,6 +55,7 @@ enum PasteMode {
 
 struct Tab implements Owned {
 mut:
+	navigation_id     u64
 	document          editorapp.Document
 	highlights        editorapp.SyntaxHighlights
 	search_query      string
@@ -84,6 +85,9 @@ mut:
 	tabs              []Tab
 	closed_tabs       []ClosedFileTab
 	active_tab        int
+	last_tab_id       u64
+	navigation_back   []NavigationLocation
+	navigation_forward []NavigationLocation
 	tab_drag          TabDrag
 	project           ProjectSidebar
 	context_menu      ContextMenu
