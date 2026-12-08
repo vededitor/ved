@@ -784,8 +784,9 @@ recently closed tabs, and expanded folders in the sidebar.
 Ctrl+P opens **Find File**. Type part of a filename or a relative path, then
 use the arrow keys and Enter to open a result. You can also click a result.
 Press **Tab** to mark or unmark the current search result and move down.
-Press **Enter** to open the marked files in order. Files that fail to open
-stay marked for retry, and changing the query clears the marks.
+Change the query to find and mark more files. Each mark keeps its original
+line, column, or range. Press **Enter** to open the marked files in order.
+Files that fail to open stay marked for retry.
 Press **Shift+Enter** to open the selected file as a regular tab and move to
 the next result. The picker stays open with the same query, and Escape closes
 it with the files still open.
@@ -1154,6 +1155,11 @@ Tab marks Find File results and Enter opens them in order. Editor integration,
 live AppKit and Linux arm64 X11, ownership checks, and ASan/UBSan passed with
 upstream **V 0.5.3 5157ed0** at source revision
 `5157ed02060048e10a27dc3d7171b901cc9096b3`.
+
+Find File keeps marked files and their locations across query edits. Editor
+integration, live AppKit and Linux arm64 X11, ownership checks, and ASan/UBSan
+passed with upstream **V 0.5.3 23dd1e9** at source revision
+`23dd1e9343edc468e501c1c52b4e0783172404f8`.
 
 Keep Preview Tab works from the Command Palette and the tab context menu.
 Editor integration, live AppKit and Linux arm64 X11, ownership checks, and

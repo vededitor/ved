@@ -17,12 +17,17 @@ enum FilePickerOpenMode {
 	marked
 }
 
+struct FilePickerMark implements Copy {
+	id       int
+	location ?editorapp.FileLocation
+}
+
 struct FilePicker implements Owned {
 mut:
 	files         editorapp.ProjectFiles
 	search        editorapp.FileSearch
 	matches       []editorapp.FileMatch
-	marked        []editorapp.FileMatch
+	marked        []FilePickerMark
 	matched       int
 	selected      int
 	moved         bool
@@ -59,7 +64,6 @@ fn (mut editor Editor) begin_file_picker() {
 
 fn (mut editor Editor) reset_file_matches() {
 	editor.file_picker.matches = []editorapp.FileMatch{}
-	editor.file_picker.marked.clear()
 	editor.file_picker.matched = 0
 	editor.file_picker.selected = 0
 	editor.file_picker.moved = false
@@ -138,7 +142,8 @@ fn (mut editor Editor) toggle_file_mark() {
 	if index := editor.file_picker.marked_index(result.id) {
 		editor.file_picker.marked.delete(index)
 	} else {
-		editor.file_picker.marked << result
+		location := editor.file_picker.result_location(result)
+		editor.file_picker.marked << FilePickerMark{ id: result.id, location: location }
 	}
 	editor.move_file_match(1)
 }
@@ -155,24 +160,29 @@ fn (picker &FilePicker) selected_file() !editorapp.OpenTarget {
 			location: picker.direct_target.location
 		}
 	}
-	return picker.indexed_file(picker.matches[picker.selected])
+	result := picker.matches[picker.selected]
+	return picker.indexed_file(result.id, picker.result_location(result))
 }
 
-fn (picker &FilePicker) indexed_file(match_result editorapp.FileMatch) !editorapp.OpenTarget {
-	location := if !match_result.literal { picker.search.location } else { none }
-	relative := picker.files.relative_path(match_result.id)
+fn (picker &FilePicker) result_location(result editorapp.FileMatch) ?editorapp.FileLocation {
+	if result.literal { return none }
+	return picker.search.location
+}
+
+fn (picker &FilePicker) indexed_file(id int, location ?editorapp.FileLocation) !editorapp.OpenTarget {
+	relative := picker.files.relative_path(id)
 	path := os.join_path(picker.files.root, relative)
 	return editorapp.OpenTarget{ path: editorapp.document_path(&path)!, location: location }
 }
 
-fn (mut editor Editor) open_marked_file(result editorapp.FileMatch) ! {
-	target := editor.file_picker.indexed_file(result)!
+fn (mut editor Editor) open_marked_file(result FilePickerMark) ! {
+	target := editor.file_picker.indexed_file(result.id, result.location)!
 	location := target.location
 	editor.open_file(target.path, false, location)!
 }
 
 fn (mut editor Editor) open_marked_files() ! {
-	mut failed := []editorapp.FileMatch{}
+	mut failed := []FilePickerMark{}
 	mut first_error := ''
 	for index in 0 .. editor.file_picker.marked.len {
 		result := editor.file_picker.marked[index]
@@ -200,7 +210,7 @@ fn (mut editor Editor) open_file_match(mode FilePickerOpenMode) ! {
 		}
 	}
 	if mode == .open_and_continue {
-		if editor.file_picker.marked.len > 0 {
+		if !editor.file_picker.direct_query && editor.file_picker.marked.len > 0 {
 			result := editor.file_picker.matches[editor.file_picker.selected]
 			if index := editor.file_picker.marked_index(result.id) {
 				editor.file_picker.marked.delete(index)
@@ -278,13 +288,14 @@ fn (mut editor Editor) draw_file_picker() ! {
 	editor.draw_picker_header(layout, &title)!
 	count := editor.file_picker.result_count()
 	marked_count := editor.file_picker.marked.len
+	show_marks := marked_count > 0 && !editor.file_picker.direct_query
 	end := imin(count, layout.first + layout.rows)
 	for index in layout.first .. end {
 		y := top + picker_rows_top + (index - layout.first) * picker_row_height
 		if index == editor.file_picker.selected {
 			editor.window.fill_rect(editorplatform.Rect{ x: left + 12, y: y, width: width - 24, height: picker_row_height }, editor.theme.selection)!
 		}
-		if marked_count > 0
+		if show_marks
 			&& editor.file_picker.marked_index(editor.file_picker.matches[index].id) != none {
 			mark := '✓'
 			editor.window.draw_ui_text(&mark, left + 15, y + 3, 13, editor.theme.accent)!
@@ -294,14 +305,14 @@ fn (mut editor Editor) draw_file_picker() ! {
 		} else {
 			editor.file_picker.files.relative_path(editor.file_picker.matches[index].id)
 		}
-		x := left + if marked_count > 0 { 32 } else { 20 }
+		x := left + if show_marks { 32 } else { 20 }
 		editor.window.draw_ui_text(&path, x, y + 3, 13, editor.theme.foreground)!
 	}
 	editor.window.pop_clip()!
 	scanning := !editor.file_picker.direct_query && (editor.file_picker.files.scanning()
 		|| editor.file_picker.matched < editor.file_picker.files.len())
 	hint := if marked_count > 0 {
-		'${marked_count} marked   Enter  Open   Tab  Toggle'
+		'${marked_count} marked   Enter  Open Marked'
 	} else if scanning {
 		'Searching…'
 	} else if count == 0 {

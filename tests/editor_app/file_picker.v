@@ -264,6 +264,7 @@ fn check_file_picker_marked_results(root &string) ! {
 		os.write_file(os.join_path(project, name), 'header\n${name}\n')!
 	}
 	second := os.join_path(project, 'selection-b.txt')
+	third := os.join_path(project, 'selection-c.txt')
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
 	editor.open_path(project.clone())!
 	tab := platform.key_tab
@@ -278,6 +279,8 @@ fn check_file_picker_marked_results(root &string) ! {
 	assert editor.document().text() == 'header\nselection-c.txt\n'
 	assert editor.document().cursor == 'header\ns'.len
 
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, 0, 0, 'no such file')
 	os.write_file(second, 'header\nselection-b.txt\n')!
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.document().path == os.real_path(second)
@@ -294,13 +297,26 @@ fn check_file_picker_marked_results(root &string) ! {
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.document().text() == 'header\nselection-c.txt\n'
 
-	open_picker(mut editor, 'selection-a')
+	open_picker(mut editor, 'selection-a:2:3')
 	send(mut editor, tab, 0, '')
 	send(mut editor, `a`, platform.mod_control, '')
-	send(mut editor, 0, 0, 'selection-d')
+	send(mut editor, 0, 0, '${third}:1:2')
+	editor.frame()!
+	send(mut editor, enter, platform.mod_shift, '')
+	assert editor.prompt == .file_picker && editor.document().path == os.real_path(third)
+	assert editor.document().cursor == 1
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, 0, 0, 'selection-d:2-2')
+	send(mut editor, tab, 0, '')
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, 0, 0, 'no such file')
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.document().text() == 'header\nselection-d.txt\n'
-	println('editor integration: Find File opens marked results in order and retains failed marks for retry')
+	assert editor.document().selected_text() == 'selection-d.txt\n'
+	send(mut editor, `2`, platform.mod_control, '')
+	assert editor.document().text() == 'header\nselection-a.txt\n'
+	assert editor.document().cursor == 'header\nse'.len
+	println('editor integration: Find File retains marks, positions, and failed opens across query changes')
 }
 
 fn check_file_picker_previews(root &string) ! {

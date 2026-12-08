@@ -189,15 +189,19 @@ batch_second="$project_directory/src/zz-batch-b.txt"
 printf 'first marked file\n' > "$batch_first"
 printf 'second marked file\n' > "$batch_second"
 xdotool key --clearmodifiers ctrl+p
-xdotool type --clearmodifiers --delay 15 'zz-batch'
-xdotool key --clearmodifiers Tab Tab Return
+xdotool type --clearmodifiers --delay 15 'zz-batch-a'
+xdotool key --clearmodifiers Tab ctrl+a
+xdotool type --clearmodifiers --delay 15 'zz-batch-b'
+xdotool key --clearmodifiers Tab ctrl+a
+xdotool type --clearmodifiers --delay 15 'no such file'
+xdotool key --clearmodifiers Return
 wait_for_tab zz-batch-b.txt
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab zz-batch-a.txt
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
 rm -- "$batch_first" "$batch_second"
-printf 'X11 application: Tab marks two Find File results and Enter opens both\n'
+printf 'X11 application: Find File keeps marks from different queries\n'
 xdotool key --clearmodifiers ctrl+p
 xdotool type --clearmodifiers --delay 15 'src/nstd:1:4'
 xdotool key --clearmodifiers shift+Return
