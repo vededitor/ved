@@ -32,6 +32,8 @@ def references(value, pointer=''):
 
 
 def prove(source_git):
+    if not __debug__:
+        raise RuntimeError('Selection verification requires Python assertions.')
     manifest = json.loads((ROOT / 'docs/after800_batch1_selection.json').read_text())
     assert manifest['requested_source_count'] == manifest['selected_source_count'] == 17
     assert manifest['request_total_source_count'] == 20
@@ -72,9 +74,13 @@ def prove(source_git):
                      if n > 800 and path not in claims]
         selected = manifest['modules']
         assert [row['rank'] for row in selected] == [n for n, _, _, _ in available[:17]]
+        for key in ('rank', 'module', 'source_path'):
+            assert len({row[key] for row in selected}) == 17, ('Duplicate selection', key)
+        ranked = {n: (size, lines, path) for n, size, lines, path in rows}
         details = {row['rank']: row for row in provenance['entries']}
         checked = []
         for row in selected:
+            assert ranked[row['rank']] == (row['source_bytes'], row['source_lines'], row['source_path'])
             expected = details[row['rank']]
             assert expected['source_path'] == row['source_path']
             assert expected['source_blob'] == row['source_blob']
@@ -84,11 +90,16 @@ def prove(source_git):
                                     row['source_path'], baseline.revision, '--', '*.v', 'docs'],
                                    text=True, capture_output=True)
             assert match.returncode == 1, (row['module'], 'Existing source mention', match.stdout, match.stderr)
+            pinned_blob = subprocess.check_output([
+                'git', '-C', str(source_git), 'rev-parse', '--verify', '--end-of-options',
+                manifest['source_revision'] + ':' + row['source_path']], text=True).strip()
+            assert pinned_blob == row['source_blob'], (row['module'], 'Source path/blob binding differs')
             blob = subprocess.check_output(['git', '-C', str(source_git), 'cat-file', 'blob', row['source_blob']])
             assert hashlib.sha1(b'blob ' + str(len(blob)).encode() + b'\0' + blob).hexdigest() == row['source_blob']
             assert len(blob) == row['source_bytes'] and len(blob.splitlines()) == row['source_lines']
             checked.append(dict(rank=row['rank'], module=row['module'], source_path=row['source_path'],
                                 source_blob=row['source_blob'], existing_source_claim=False,
+                                source_path_binding_verified=True,
                                 existing_v_or_document_mention=False, existing_module_directory=False))
         excluded = [dict(rank=n, source_path=path, evidence=claims[path])
                     for n, _, _, path in rows if 800 < n <= selected[-1]['rank'] and path in claims]
