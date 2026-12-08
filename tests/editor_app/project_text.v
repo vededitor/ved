@@ -43,7 +43,7 @@ fn check_project_search_options(root &string) ! {
 	send(mut editor, platform.key_enter, 0, ''.to_owned())
 	assert editor.prompt == .none && editor.document().is_dirty()
 	assert editor.document().selected_text() == 'Straße'
-	send(mut editor, `g`, platform.mod_control, ''.to_owned())
+	send(mut editor, `g`, find_step_modifier, ''.to_owned())
 	assert editor.document().selected_text() == 'STRASSE'
 
 	find_project_text(mut editor, 'strasse'.to_owned())

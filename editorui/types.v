@@ -341,6 +341,10 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 				editor.click_line_ending_menu(event.x, event.y)
 				return
 			}
+			if editor.prompt == .go_to_line && event.button == 1 && !secondary {
+				editor.press_line_prompt(event.x, event.y)!
+				return
+			}
 			if event.button == 1 && editor.prompt == .none && editor.press_status_bar(event.x, event.y)! { return }
 			if editor.prompt == .file_picker && event.button == 1 {
 				editor.click_file_picker(event.x, event.y)
@@ -416,7 +420,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			editor.advance_document_drag_scroll()!
 		}
 		.scroll {
-			if editor.prompt == .line_ending || editor.is_context_menu() || editor.tab_drag.moved
+			if editor.prompt in [.line_ending, .go_to_line] || editor.is_context_menu() || editor.tab_drag.moved
 				|| editor.scrollbar_drag != none || editor.project_resize != none { return }
 			if editor.is_picker_prompt() {
 				editor.move_prompt_result(int(event.wheel_y * 3))

@@ -237,6 +237,7 @@ fn (mut editor Editor) click_command_match(x f64, y f64) ! {
 
 fn command_shortcut(spec &CommandSpec) string {
 	$if macos {
+		if spec.command == .go_to_line { return 'Ctrl+G' }
 		if spec.command !in [.next_tab, .previous_tab] {
 			return spec.shortcut.replace_each(['Ctrl+', 'Cmd+', 'Alt+', 'Option+'])
 		}

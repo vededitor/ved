@@ -24,7 +24,22 @@ pub fn (mut editor Editor) frame() ! {
 		width: editor.text_view_width()
 		height: editor.text_view_height()
 	}
-	lines := editor.visible_display_lines()!
+	cursor := editor.tabs[active].document.position(editor.tabs[active].document.cursor)
+	preview := if editor.prompt == .go_to_line {
+		if query := editor.line_query(cursor) { ?DisplayLine(editor.line_preview(query.location)!) } else { none }
+	} else {
+		?DisplayLine(none)
+	}
+	lines := if target := preview {
+		mut top := editor.offset_display_line(target, -editor.visible_rows() / 2)!
+		if !editor.tabs[active].soft_wrap {
+			last_top := editor.last_page_top()!
+			if last_top.precedes(top) { top = last_top }
+		}
+		editor.display_lines_from(top)!
+	} else {
+		editor.visible_display_lines()!
+	}
 	defer { drop_owned(lines) }
 	query := if editor.prompt in [.find, .replace_query] {
 		editor.prompt_text.clone()
@@ -46,17 +61,19 @@ pub fn (mut editor Editor) frame() ! {
 	} else {
 		?editorapp.BracketMatch(none)
 	}
-	cursor := editor.tabs[active].document.position(editor.tabs[active].document.cursor)
-	if editor.theme.active_line.a > 0 && selected.start == selected.end {
+	preview_row := if target := preview { target.row } else { -1 }
+	show_active_line := editor.theme.active_line.a > 0 && selected.start == selected.end
+	if preview_row >= 0 || show_active_line {
 		for index, line in lines {
-			if line.row != cursor.row { continue }
+			is_preview := line.row == preview_row
+			if !is_preview && (!show_active_line || line.row != cursor.row) { continue }
 			y := viewport.y + f64(index) * editor.line_height
 			editor.window.fill_rect(editorplatform.Rect{
 				x: editor.editor_left()
 				y: y
 				width: viewport.x + viewport.width - editor.editor_left()
 				height: fmax(0, fmin(editor.line_height, viewport.y + viewport.height - y))
-			}, editor.theme.active_line)!
+			}, if is_preview { editor.theme.panel } else { editor.theme.active_line })!
 		}
 	}
 	editor.window.push_clip(viewport)!
@@ -207,6 +224,10 @@ fn (mut editor Editor) draw_prompt() ! {
 		editor.draw_project_search()!
 		return
 	}
+	if editor.prompt == .go_to_line {
+		editor.draw_line_prompt()!
+		return
+	}
 	width := fmin(680, fmax(220, f64(editor.width) - 48))
 	left := (f64(editor.width) - width) / 2
 	top := fmax(48, f64(editor.height) * 0.25)
@@ -222,7 +243,6 @@ fn (mut editor Editor) draw_prompt() ! {
 		.move_project_entry { 'Move Project Entry' }
 		.save_as { 'Save as' }
 		.find { 'Find text' }
-		.go_to_line { 'Go to Line' }
 		.bookmark_label { 'Bookmark Label' }
 		.replace_query { 'Replace — find text' }
 		.replace_value { 'Replace — new text' }
@@ -268,8 +288,6 @@ fn (mut editor Editor) draw_prompt() ! {
 	modifier := editorplatform.shortcut_modifier()
 	hint := if editor.prompt == .replace_value {
 		'Enter  Replace next     ${modifier}+Enter  Replace all     Esc  Close'
-	} else if editor.prompt == .go_to_line {
-		'Line, line:column, or first-last   Enter  Go   Esc  Cancel'
 	} else if editor.prompt in [.new_project_file, .new_project_folder] {
 		'Project-relative path     Enter  Create     Esc  Cancel'
 	} else if editor.prompt == .rename_project_entry {
@@ -301,15 +319,31 @@ fn search_option_labels(options editorapp.SearchOptions, modifier string) (strin
 
 fn (mut editor Editor) draw_prompt_field(left f64, top f64, width f64) ! {
 	editor.window.fill_rect(editorplatform.Rect{ x: left + 16, y: top + 51, width: width - 32, height: 39 }, editor.theme.background)!
-	editor.window.push_clip(editorplatform.Rect{ x: left + 20, y: top + 54, width: width - 40, height: 33 })!
+	empty := ''
+	editor.draw_prompt_input(editorplatform.Rect{ x: left + 20, y: top + 54, width: width - 40, height: 33 },
+		16, &empty)!
+}
+
+fn (mut editor Editor) draw_prompt_input(bounds editorplatform.Rect, size f64, placeholder &string) ! {
+	editor.window.push_clip(bounds)!
 	text := editor.prompt_text.clone()
-	caret := editor.window.caret_x(&text, 16, editor.prompt_cursor)!
-	scroll := fmax(0, caret - width + 70)
+	defer { drop_owned(text) }
+	caret := editor.window.caret_x(&text, size, editor.prompt_cursor)!
+	scroll := prompt_input_scroll(bounds.width, caret)
+	x := bounds.x + 2 - scroll
 	if editor.prompt_selected {
-		metrics := editor.window.measure_text(&text, 16)!
-		editor.window.fill_rect(editorplatform.Rect{ x: left + 22 - scroll, y: top + 55, width: metrics.width, height: 27 }, editor.theme.selection)!
+		metrics := editor.window.measure_text(&text, size)!
+		editor.window.fill_rect(editorplatform.Rect{ x: x, y: bounds.y + 1, width: metrics.width, height: bounds.height - 6 }, editor.theme.selection)!
 	}
-	editor.window.draw_text(&text, left + 22 - scroll, top + 57, 16, editor.theme.foreground)!
-	editor.window.fill_rect(editorplatform.Rect{ x: left + 22 + caret - scroll, y: top + 57, width: 2, height: 25 }, editor.theme.accent)!
+	if text.len == 0 && placeholder.len > 0 {
+		editor.window.draw_text(placeholder, x, bounds.y + 3, size, editor.theme.muted)!
+	} else {
+		editor.window.draw_text(&text, x, bounds.y + 3, size, editor.theme.foreground)!
+	}
+	editor.window.fill_rect(editorplatform.Rect{ x: x + caret, y: bounds.y + 3, width: 2, height: bounds.height - 8 }, editor.theme.accent)!
 	editor.window.pop_clip()!
+}
+
+fn prompt_input_scroll(width f64, caret f64) f64 {
+	return fmax(0, caret - fmax(1, width - 30))
 }

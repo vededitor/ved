@@ -142,8 +142,13 @@ fn (mut editor Editor) scroll_caret_to_viewport_row(row int) ! {
 }
 
 fn (mut editor Editor) visible_display_lines() ![]DisplayLine {
-	mut line := editor.first_display_line()!
+	line := editor.first_display_line()!
 	editor.set_display_top(line)
+	return editor.display_lines_from(line)
+}
+
+fn (mut editor Editor) display_lines_from(first DisplayLine) ![]DisplayLine {
+	mut line := first
 	mut lines := [line]
 	for _ in 0 .. editor.visible_rows() {
 		next := editor.offset_display_line(line, 1) or {

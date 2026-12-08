@@ -298,6 +298,59 @@ fn check_line_navigation(root &string) ! {
 	send(mut editor, `z`, platform.mod_control, ''.to_owned())
 	assert editor.document().text() == original
 	println('editor integration: positioned open, Unicode columns, canceled jump, clamping, and tab reuse passed')
+	check_go_to_line_preview()!
+}
+
+fn check_go_to_line_preview() ! {
+	width := 480
+	height := 320
+	text := 'start\n' + 'scrolling past an unsaved selection\n'.repeat(60) + 'final é中🙂'
+	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(width, height)!, width, height)!
+	editor.go_to_location(editorapp.FileLocation{ line: 4, column: 3 })
+	send(mut editor, platform.key_right, platform.mod_shift, '')
+	scroll := platform.Event{ kind: .scroll, x: 100, y: 170, wheel_y: 1 }
+	editor.handle_event(&scroll)!
+	editor.frame()!
+	original := editor.window.pixel_checksum()!
+	revision := editor.document().revision()
+	cursor := editor.document().cursor
+	anchor := editor.document().anchor
+	key := $if macos { u64(`g`) } $else { u64(`l`) }
+
+	send(mut editor, key, platform.mod_control, '')
+	assert editor.prompt == .go_to_line
+	send(mut editor, 0, 0, '+48')
+	editor.frame()!
+	assert editor.window.pixel_checksum()! != original
+	assert editor.document().cursor == cursor && editor.document().anchor == anchor
+	assert editor.document().revision() == revision
+	editor.handle_event(&scroll)!
+	send(mut editor, platform.key_escape, 0, '')
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == original
+
+	send(mut editor, key, platform.mod_control, '')
+	send(mut editor, 0, 0, '9999')
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 22, y: 245 })!
+	editor.frame()!
+	assert editor.prompt == .none && editor.window.pixel_checksum()! == original
+
+	send(mut editor, key, platform.mod_control, '')
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().cursor == cursor
+	send(mut editor, key, platform.mod_control, '')
+	send(mut editor, 0, 0, '48')
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 57, y: 95 })!
+	send(mut editor, 0, 0, '+')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 51, column: 0 }
+	send(mut editor, key, platform.mod_control, '')
+	send(mut editor, 0, 0, '-1000')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().cursor == 0 && editor.document().revision() == revision
+	println('editor integration: Go to Line preview, relative offsets, cancel, and Tab completion passed')
 }
 
 fn check_status_line_navigation() ! {

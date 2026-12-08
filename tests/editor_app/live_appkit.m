@@ -11,6 +11,7 @@ int zp_test_post_key(const char *characters, unsigned int virtual_key, int flags
         if (flags & 1) modifiers |= NSEventModifierFlagCommand;
         if (flags & 2) modifiers |= NSEventModifierFlagShift;
         if (flags & 4) modifiers |= NSEventModifierFlagOption;
+        if (flags & 8) modifiers |= NSEventModifierFlagControl;
         NSEvent *event = [NSEvent keyEventWithType:NSEventTypeKeyDown
                          location:NSZeroPoint
                          modifierFlags:modifiers

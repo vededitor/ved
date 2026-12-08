@@ -5,6 +5,8 @@ import editorapp
 import editorplatform as platform
 import editorui
 
+const find_step_modifier = $if macos { platform.mod_super } $else { platform.mod_control }
+
 fn check_search_options() ! {
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
 	text := 'cat scatter cat_cat cat'
@@ -19,9 +21,9 @@ fn check_search_options() ! {
 	assert editor.prompt == .find && editor.document().cursor == 0 && !editor.document().has_selection()
 	send(mut editor, platform.key_enter, 0, ''.to_owned())
 	assert editor.document().selected_text() == 'cat' && editor.document().anchor == 0
-	send(mut editor, `g`, platform.mod_control, ''.to_owned())
+	send(mut editor, `g`, find_step_modifier, ''.to_owned())
 	assert editor.document().selected_text() == 'cat' && editor.document().anchor == text.len - 3
-	send(mut editor, `g`, toggle, ''.to_owned())
+	send(mut editor, `g`, find_step_modifier | platform.mod_shift, ''.to_owned())
 	assert editor.document().anchor == 0
 
 	send(mut editor, `n`, platform.mod_control, ''.to_owned())
@@ -59,9 +61,9 @@ fn check_case_insensitive_search() ! {
 	assert editor.document().cursor == 0 && !editor.document().has_selection()
 	send(mut editor, platform.key_enter, 0, ''.to_owned())
 	assert editor.document().selected_text() == 'Straße'
-	send(mut editor, `g`, platform.mod_control, ''.to_owned())
+	send(mut editor, `g`, find_step_modifier, ''.to_owned())
 	assert editor.document().selected_text() == 'STRASSE'
-	send(mut editor, `g`, platform.mod_control, ''.to_owned())
+	send(mut editor, `g`, find_step_modifier, ''.to_owned())
 	assert editor.document().selected_text() == 'Straße'
 
 	send(mut editor, `h`, platform.mod_control, ''.to_owned())
@@ -92,10 +94,10 @@ fn check_use_selection_for_find() ! {
 	assert cursor == line.len - 1
 	send(mut editor, `e`, control, '')
 	assert editor.prompt == .none && editor.document().cursor == cursor && !editor.document().has_selection()
-	send(mut editor, `g`, control, '')
+	send(mut editor, `g`, find_step_modifier, '')
 	assert editor.document().selected_text() == 'CAFE\u0301'
 	assert editor.document().anchor == editor.document().line_start(1)
-	send(mut editor, `g`, control | shift, '')
+	send(mut editor, `g`, find_step_modifier | shift, '')
 	assert editor.document().selected_text() == 'cafe\u0301'
 	assert editor.document().anchor == 'prefix '.len
 
@@ -108,13 +110,13 @@ fn check_use_selection_for_find() ! {
 	open_command_palette(mut editor, 'use selection for find')
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .none && editor.document().selected_text() == line && editor.document().anchor == 0
-	send(mut editor, `g`, control, '')
+	send(mut editor, `g`, find_step_modifier, '')
 	assert editor.document().selected_text() == line && editor.document().anchor == editor.document().line_start(3)
 
 	send(mut editor, `a`, control, '')
 	send(mut editor, `e`, control, '')
 	assert editor.status.contains('single line') && editor.document().selected_text() == text
-	send(mut editor, `g`, control, '')
+	send(mut editor, `g`, find_step_modifier, '')
 	assert editor.document().selected_text() == line && editor.document().anchor == 0
 	send(mut editor, platform.key_end, control, '')
 	send(mut editor, `e`, control, '')
@@ -159,7 +161,7 @@ fn check_selection_occurrence() ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .none && editor.document().selected_text() == 'STRASSE\nfruit'
 	assert editor.document().cursor == editor.document().line_start(2) && editor.document().anchor == editor.document().line_end(3)
-	send(mut editor, `g`, control, '')
+	send(mut editor, `g`, find_step_modifier, '')
 	assert editor.document().selected_text() == 'fruit' && editor.document().anchor == editor.document().line_start(5)
 
 	editor.go_to_location(editorapp.FileLocation{ line: 8, column: 1 })

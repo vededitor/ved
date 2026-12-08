@@ -37,7 +37,7 @@ fn start() ! {
 				'Ctrl+Alt+G finds the next occurrence of the selection. Add Shift to go back.\n' +
 				'In search prompts, Ctrl+Shift+W toggles Whole Word and Ctrl+Shift+C toggles Match Case.\n' +
 				'Ctrl+Shift+F find in the project.\n' +
-				'Ctrl+L goes to a line, line:column, or first-last range. Open a file at a position with path:line[:column].\n' +
+				'Ctrl+L goes to a line, line:column, first-last range, or relative offset. Open a file at a position with path:line[:column].\n' +
 				'Open a file and select lines with path:first-last.\n' +
 				'Local file:// URLs can also open existing files and folders.\n' +
 				'Add #L7 to jump to a line or #L7-L9 to select a range.\n' +
@@ -64,6 +64,7 @@ fn start() ! {
 				'Prompt fields accept a path or text; Enter confirms, Esc cancels.'
 			alt_key := $if macos { 'Option' } $else { 'Alt' }
 			println(help.replace_each(['Ctrl+', editorplatform.shortcut_modifier() + '+', 'Alt+', alt_key + '+']))
+			$if macos { println('Use the physical Ctrl+G shortcut to open Go to Line.') }
 			word_key := $if macos { 'Option' } $else { 'Ctrl' }
 			println('${word_key}+Left/Right moves by word. Add Shift to select.\n' +
 				'${word_key}+Backspace/Delete deletes by word.')

@@ -358,8 +358,7 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.replace { editor.begin_prompt(.replace_query, editor.tabs[active].search_query.clone()) }
 		.go_to_line {
-			cursor := editor.tabs[active].document.position(editor.tabs[active].document.cursor)
-			editor.begin_prompt(.go_to_line, '${cursor.row + 1}:${cursor.column + 1}')
+			editor.begin_prompt(.go_to_line, ''.to_owned())
 			return
 		}
 		.go_to_previous_change, .go_to_next_change {

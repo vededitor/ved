@@ -28,6 +28,21 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 	// Save As invalidates it when it opens its prompt, like other context moves.
 	paste_key := key == `v` && (!alt || (!shift && editor.prompt == .none))
 	if !(control && (paste_key || (!alt && key == `s`))) { editor.cancel_paste() }
+	$if macos {
+		if key == `g` && event.modifiers == editorplatform.mod_control {
+			match editor.prompt {
+				.none {
+					editor.run_command(.go_to_line)!
+					return
+				}
+				.go_to_line {
+					editor.cancel_prompt()
+					return
+				}
+				else {}
+			}
+		}
+	}
 	if control && !alt && shift && key == `p` {
 		match editor.prompt {
 			.none {

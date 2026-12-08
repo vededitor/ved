@@ -75,7 +75,7 @@ Ctrl+Tab and Ctrl+Shift+Tab use the physical Ctrl key on both platforms.
 | Search and run editor commands | Ctrl+Shift+P |
 | Find a file by name or path | Ctrl+P |
 | Revisit a file from this session | **Recently Opened Files** in the Command Palette |
-| Go to line, column, or range | Ctrl+L or click Ln / Col in the status bar |
+| Go to line, column, or range | Ctrl+L, physical Ctrl+G on macOS, or click Ln / Col in the status bar |
 | Jump to a declaration in the current V or Rust file | Ctrl+Shift+O or **Go to Symbol in File** in the Command Palette |
 | Look up the name at the caret in the current V or Rust file | **Go to Symbol Under Caret** in the Command Palette |
 | Step through declarations in the current V or Rust file | **Go to Next Symbol** / **Go to Previous Symbol** in the Command Palette |
@@ -380,12 +380,14 @@ The editor highlights matching `()`, `[]`, and `{}` alongside the caret.
 In V, Rust, and JSON files, the lexer skips brackets inside recognized strings
 and comments.
 
-Click **Ln / Col** in the status bar or press Ctrl+L to open **Go to Line**
-with the current caret position filled in. Enter a line number, a
-`line:column` pair, or a range like `12-15` to select whole lines, including
-both endpoints. Lines and Unicode scalar columns start at 1. The editor
-clamps oversized line numbers to the last line and oversized columns to the
-end of the line. Use **Go Back** to return to the earlier caret position.
+Click **Ln / Col** in the status bar or press Ctrl+L to open **Go to Line**.
+On macOS, the physical Ctrl+G shortcut also opens it. Tab fills in the
+current caret position. Enter a line number, a `line:column` pair, a range
+like `12-15` to select whole lines, or an offset like `+5` or `-3` relative
+to the current line. Lines and Unicode scalar columns start at 1. The
+editor previews the destination as you type. Press Enter to jump, or press
+Escape or click outside the dialog to restore the original view. Use
+**Go Back** to return to the earlier caret position after a jump.
 
 **Go to Symbol in File** searches the current V or Rust buffer, including
 unsaved edits. The picker lists named functions, methods, types, and Rust

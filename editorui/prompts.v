@@ -275,6 +275,12 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 	}
 	match key {
 		editorplatform.key_enter { editor.submit_prompt(control) }
+		editorplatform.key_tab {
+			if editor.prompt == .go_to_line && editor.prompt_text.len == 0 && !control && !shift {
+				cursor := editor.document().position(editor.document().cursor)
+				editor.prompt_insert('${cursor.row + 1}:${cursor.column + 1}')
+			}
+		}
 		editorplatform.key_home {
 			editor.prompt_cursor = 0
 			editor.prompt_selected = false
@@ -383,14 +389,20 @@ fn (mut editor Editor) submit_prompt(all bool) {
 			if editor.tabs[active].search_query.len > 0 { editor.search(false) }
 		}
 		.go_to_line {
-			location := editorapp.parse_line_location(&text) or {
-				editor.report('Enter a positive line number, line:column, or ascending first-last range.')
+			if text.len == 0 {
+				editor.dismiss_prompt()
+				editor.needs_redraw = true
+				return
+			}
+			cursor := editor.document().position(editor.document().cursor)
+			query := editor.line_query(cursor) or {
+				editor.report('Enter a positive line number, line:column, ascending first-last range, or relative offset.')
 				return
 			}
 			origin := editor.navigation_location()
 			editor.dismiss_prompt()
 			editor.status = ''
-			editor.go_to_location(location)
+			editor.go_to_location(query.location)
 			editor.record_navigation(origin)
 			return
 		}
