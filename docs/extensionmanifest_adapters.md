@@ -54,6 +54,12 @@ path releases its input exactly once. Task execution and default discovery also
 forward filesystem owners to named owning helper parameters. This avoids the
 current compiler's omitted Arc cleanup after field projection; exact counts
 cover successful loads, failed loads, discovery and partial discovery failure.
+After loading produces its independently owned manifest or error, task execution
+consumes the input path with the upstream `drop_owned` intrinsic on both paths.
+This explicitly releases the path payload that the compiler's conservative
+escape handling would otherwise retain.
+Generated C releases those contents once per branch; the compiler-created
+string-header allocation remains retained by the current backend.
 
 The current unmodified compiler conservatively retains the heap-promoted path
 string in the task's owning load helper. Diagnostic C shows no generated free

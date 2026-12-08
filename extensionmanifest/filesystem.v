@@ -67,7 +67,12 @@ pub fn (task LoadTask) run() !ExtensionManifest {
 }
 
 fn run_load(fs Filesystem, path string) !ExtensionManifest {
-	manifest := load_now(&fs, &path)!
+	manifest := load_now(&fs, &path) or {
+		drop_owned(path)
+		return err
+	}
+	// Parsing returns owned data, so the task's input path can end here.
+	drop_owned(path)
 	return manifest
 }
 

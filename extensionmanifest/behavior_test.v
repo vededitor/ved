@@ -184,6 +184,8 @@ fn test_load_prefers_toml_and_retains_filesystem_and_path_in_task() {
 	empty_owner := empty_fs.clone()
 	if _ := load(empty_fs, &missing) {
 		assert false
+	} else {
+		assert err.msg() == 'No extension manifest found for extension missing'
 	}
 	assert empty_owner.state.strong_count() == 1
 	legacy := filesystem(FakeFs{
