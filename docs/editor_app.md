@@ -102,6 +102,7 @@ Ctrl+Tab and Ctrl+Shift+Tab use the physical Ctrl key on both platforms.
 | Delete by word | Ctrl+Backspace/Delete on Linux, Option+Backspace/Delete on macOS |
 | Start / end of document | Ctrl+Home / Ctrl+End |
 | Jump to the matching bracket | `Ctrl+Shift+\` |
+| Jump to the opening bracket around the caret | **Jump to Enclosing Bracket** in the Command Palette |
 | Select the enclosing bracket pair | **Select Enclosing Brackets** in the Command Palette |
 | Remove the enclosing bracket pair | **Remove Enclosing Brackets** in the Command Palette |
 | New line or expand an empty bracket pair | Enter |
@@ -391,6 +392,10 @@ as the deletion endpoint when there’s only a caret.
 square brackets, or braces, including the delimiters. Repeat it to select the
 next outer pair. In V, Rust, and JSON, it skips brackets inside strings and
 comments using the same lexer as matching-bracket navigation.
+
+**Jump to Enclosing Bracket** moves the caret to the opening delimiter of the
+smallest enclosing pair. Repeat it to jump to the next outer opening
+delimiter. Use **Go Back** to retrace these jumps.
 
 Enter copies the leading whitespace before the cursor or selection. If the
 cursor is between matching brackets with only spaces or tabs inside, Enter
@@ -1144,6 +1149,12 @@ Document and integration tests covered nested pairs, malformed delimiters,
 Unicode text, comments and strings, and backward selections. The macOS AppKit
 suite, ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f3c0a55** at source revision `f3c0a55630bccadc32c2660716630aa436de4177`.
+
+Jump to Enclosing Bracket passed live Linux arm64 X11 checks for repeated
+outward jumps. Integration covered syntax-aware matching and returning with
+Go Back. The macOS AppKit suite, ownership checks, and ASan/UBSan passed with
+unmodified upstream **V 0.5.3 076d37f** at source revision
+`076d37f0e3a365a2edf523bf477f37d21844a12c`.
 
 Remove Enclosing Brackets passed the macOS AppKit and live Linux arm64 X11
 suites. The tests covered exact pair selections, nested and empty pairs,

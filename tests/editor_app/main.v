@@ -214,6 +214,7 @@ fn main() {
 	check_mouse_selection() or { panic(err) }
 	check_bracket_keys() or { panic(err) }
 	check_bracket_navigation() or { panic(err) }
+	check_jump_to_enclosing_bracket(&root) or { panic(err) }
 	check_remove_enclosing_brackets() or { panic(err) }
 	check_line_endings(&root) or { panic(err) }
 	check_soft_wrap(&root) or { panic(err) }

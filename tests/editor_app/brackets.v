@@ -4,6 +4,7 @@ module main
 import editorapp
 import editorplatform as platform
 import editorui
+import os
 
 fn send_bracket(mut editor editorui.Editor, text string) ! {
 	editor.handle_event(&platform.Event{ kind: .key_down, text: text, direct_text: true })!
@@ -95,6 +96,35 @@ fn check_bracket_navigation() ! {
 	assert editor.status.contains('No larger enclosing bracket pair')
 	assert editor.document().selected_text() == text && editor.document().revision() == revision
 	println('editor integration: bracket navigation and enclosing selection passed')
+}
+
+fn check_jump_to_enclosing_bracket(root &string) ! {
+	path := os.join_path(*root, 'enclosing-jumps.v')
+	text := 'fn demo() {\n  items := [\n    call("fake ]", /* fake ) */ café),\n  ]\n}\n'
+	os.write_file(path, text.clone())!
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 320)!, 480, 320)!
+	editor.go_to_location(editorapp.FileLocation{ line: 3, column: 16 })
+	send(mut editor, platform.key_left, platform.mod_shift, '')
+	assert editor.document().has_selection()
+	origin := editor.document().cursor
+	revision := editor.document().revision()
+	call_opening := editor.document().offset_at(2, 8)
+	array_opening := editor.document().offset_at(1, 11)
+	block_opening := editor.document().offset_at(0, 10)
+	for target in [call_opening, array_opening, block_opening] {
+		open_command_palette(mut editor, 'Jump to Enclosing Bracket')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.document().cursor == target && !editor.document().has_selection()
+	}
+	open_command_palette(mut editor, 'Jump to Enclosing Bracket')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.status == 'No enclosing bracket at the caret.' && editor.document().cursor == block_opening
+	for offset in [array_opening, call_opening, origin] {
+		send(mut editor, `[`, platform.mod_control | platform.mod_alt, '')
+		assert editor.document().cursor == offset
+	}
+	assert editor.document().text() == text && editor.document().revision() == revision
+	println('editor integration: enclosing bracket jumps go outward, follow syntax, and record navigation history')
 }
 
 fn check_remove_enclosing_brackets() ! {

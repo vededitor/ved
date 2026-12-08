@@ -114,6 +114,7 @@ enum EditorCommand {
 	trim_trailing_whitespace
 	ensure_final_newline
 	jump_to_bracket
+	jump_to_enclosing_bracket
 	select_enclosing_brackets
 	remove_enclosing_brackets
 	move_lines_up
@@ -480,6 +481,15 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 				editor.record_navigation(origin)
 			} else {
 				editor.report('No matching bracket at the caret.')
+			}
+		}
+		.jump_to_enclosing_bracket {
+			if offset := editor.tabs[active].highlights.enclosing_bracket_at_caret(&editor.tabs[active].document) {
+				origin := editor.navigation_location()
+				editor.tabs[active].document.set_cursor(offset, false)
+				editor.record_navigation(origin)
+			} else {
+				editor.report('No enclosing bracket at the caret.')
 			}
 		}
 		.select_enclosing_brackets {

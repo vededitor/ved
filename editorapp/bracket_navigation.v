@@ -14,6 +14,12 @@ struct BracketOpening implements Copy {
 	closer u8
 }
 
+enum EnclosingBracketMode {
+	expand_selection
+	remove
+	jump
+}
+
 fn opening_bracket(close u8) u8 {
 	return match close {
 		`)` { `(` }
@@ -44,12 +50,17 @@ pub fn (mut highlights SyntaxHighlights) matching_brackets(document &Document) ?
 }
 
 pub fn (mut highlights SyntaxHighlights) enclosing_brackets(document &Document) ?SelectionRange {
-	return highlights.find_enclosing_brackets(document, false)
+	return highlights.find_enclosing_brackets(document, .expand_selection)
+}
+
+pub fn (mut highlights SyntaxHighlights) enclosing_bracket_at_caret(document &Document) ?int {
+	pair := highlights.find_enclosing_brackets(document, .jump)?
+	return pair.start
 }
 
 pub fn (mut d Document) remove_enclosing_brackets(mut highlights SyntaxHighlights) ! {
 	if d.read_only { return error('The document is read-only.') }
-	pair := highlights.find_enclosing_brackets(&d, true) or {
+	pair := highlights.find_enclosing_brackets(&d, .remove) or {
 		return error('No enclosing bracket pair.')
 	}
 	d.apply_edits_preserving_selection([
@@ -58,18 +69,23 @@ pub fn (mut d Document) remove_enclosing_brackets(mut highlights SyntaxHighlight
 	])
 }
 
-fn (mut highlights SyntaxHighlights) find_enclosing_brackets(document &Document, include_selected_pair bool) ?SelectionRange {
-	selection := document.selection_range()
+fn (mut highlights SyntaxHighlights) find_enclosing_brackets(document &Document, mode EnclosingBracketMode) ?SelectionRange {
+	selection := if mode == .jump {
+		SelectionRange{ start: document.cursor, end: document.cursor }
+	} else {
+		document.selection_range()
+	}
+	latest_opening := if mode == .jump { selection.start - 1 } else { selection.start }
 	text := &document.buffer.snapshot_value.visible_text
 	highlights.prepare(document, 0)
 	mut openings := []BracketOpening{}
 	defer { drop_owned(openings) }
 	for row in 0 .. document.line_count() {
 		start := document.line_start(row)
-		if start > selection.start && openings.len == 0 { return none }
+		if start > latest_opening && openings.len == 0 { return none }
 		highlights.extend_lines(document, row + 1)
 		for offset in start .. document.line_end(row) {
-			if offset > selection.start && openings.len == 0 { return none }
+			if offset > latest_opening && openings.len == 0 { return none }
 			if !is_bracket(text, offset) || !highlights.is_code(row, offset - start) { continue }
 			token := (*text)[offset]
 			closer := closing_bracket(token)
@@ -85,8 +101,8 @@ fn (mut highlights SyntaxHighlights) find_enclosing_brackets(document &Document,
 			}
 			// Inner pairs close first. Expansion skips a pair already selected.
 			end := offset + 1
-			if opening.offset <= selection.start && end >= selection.end && end > selection.start
-				&& (include_selected_pair || opening.offset < selection.start || end > selection.end) {
+			if opening.offset <= latest_opening && end >= selection.end && end > selection.start
+				&& (mode != .expand_selection || opening.offset < selection.start || end > selection.end) {
 				return SelectionRange{ start: opening.offset, end: end }
 			}
 		}

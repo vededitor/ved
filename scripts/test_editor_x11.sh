@@ -617,6 +617,14 @@ wait_for_clipboard '__'
 xdotool key --clearmodifiers ctrl+a
 xdotool type --clearmodifiers --delay 15 'prefix ([value]) suffix'
 xdotool key --clearmodifiers ctrl+Home ctrl+Right Right Right Right ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Jump to Enclosing Bracket'
+xdotool key --clearmodifiers Return shift+Right ctrl+c
+wait_for_clipboard '['
+xdotool key --clearmodifiers Left ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Jump to Enclosing Bracket'
+xdotool key --clearmodifiers Return shift+Right ctrl+c
+wait_for_clipboard '('
+xdotool key --clearmodifiers ctrl+Home ctrl+Right Right Right Right ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Select Enclosing Brackets'
 xdotool key --clearmodifiers Return ctrl+c
 wait_for_clipboard '[value]'
