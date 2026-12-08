@@ -649,6 +649,16 @@ wait_for_clipboard 'prefix [value] suffix'
 xdotool key --clearmodifiers ctrl+z ctrl+c
 wait_for_clipboard '([value])'
 xdotool key --clearmodifiers ctrl+a
+xdotool type --clearmodifiers --delay 15 'prefix (["value"]) suffix'
+xdotool key --clearmodifiers ctrl+Home
+xdotool key --clearmodifiers --repeat 11 Right
+for expected in '"value"' '["value"]' '(["value"])'; do
+    xdotool key --clearmodifiers ctrl+shift+p
+    xdotool type --clearmodifiers --delay 15 'Select Around Delimiters'
+    xdotool key --clearmodifiers Return ctrl+c
+    wait_for_clipboard "$expected"
+done
+xdotool key --clearmodifiers ctrl+a
 xdotool type --clearmodifiers --delay 15 'alpha beta alpha'
 xdotool key --clearmodifiers ctrl+Home ctrl+shift+Right ctrl+e ctrl+g
 xdotool type --clearmodifiers --delay 15 'changed'

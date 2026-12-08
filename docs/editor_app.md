@@ -105,6 +105,7 @@ Ctrl+Tab and Ctrl+Shift+Tab use the physical Ctrl key on both platforms.
 | Jump to the opening bracket around the caret | **Jump to Enclosing Bracket** in the Command Palette |
 | Select the enclosing bracket pair | **Select Enclosing Brackets** in the Command Palette |
 | Select the contents within a bracket or quote pair | **Select Inside Delimiters** in the Command Palette |
+| Select a bracket or quote pair with its delimiters | **Select Around Delimiters** in the Command Palette |
 | Remove the enclosing bracket pair | **Remove Enclosing Brackets** in the Command Palette |
 | New line or expand an empty bracket pair | Enter |
 | Insert a line above / below the caret's line | Ctrl+Shift+Enter / Ctrl+Enter |
@@ -395,9 +396,10 @@ next outer pair. In V, Rust, and JSON, it skips brackets inside strings and
 comments using the same lexer as matching-bracket navigation.
 
 **Select Inside Delimiters** selects the text between the nearest enclosing
-brackets or quotes. Repeat to select the contents of the next outer pair.
-The command follows the lexer in V, Rust, and JSON. In plain text, quotes
-pair within a line.
+brackets or quotes. **Select Around Delimiters** includes the delimiters and
+any string literal prefix or raw-string hashes. Repeat either command to expand
+to the next outer pair. Both commands follow the lexer in V, Rust, and JSON.
+In plain text, quotes pair within a line.
 
 **Jump to Enclosing Bracket** moves the caret to the opening delimiter of the
 smallest enclosing pair. Repeat it to jump to the next outer opening
@@ -1167,6 +1169,12 @@ selection through the Command Palette. Document and integration tests covered
 escaped quotes, multiline Rust raw strings, and backward selections. The macOS
 AppKit suite, ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 a00ad8d** at source revision `a00ad8d85bae2603dac4efb7081d614bdf7ae6ac`.
+
+Select Around Delimiters passed live Linux arm64 X11 checks for expansion from
+quotes through nested brackets. Document and integration tests covered complete
+multiline Rust raw literals, escaped quotes, and backward selections. The macOS
+AppKit suite, ownership checks, and ASan/UBSan passed with unmodified upstream
+**V 0.5.3 ff7a340** at source revision `ff7a340d832400b3b83bd3d4e34042b79f7e5b49`.
 
 Remove Enclosing Brackets passed the macOS AppKit and live Linux arm64 X11
 suites. The tests covered exact pair selections, nested and empty pairs,

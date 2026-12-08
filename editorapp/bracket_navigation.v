@@ -17,6 +17,7 @@ struct BracketOpening implements Copy {
 enum EnclosingBracketMode {
 	expand_selection
 	inside
+	around
 	remove
 	jump
 }
@@ -79,7 +80,7 @@ fn (mut highlights SyntaxHighlights) find_enclosing_brackets(document &Document,
 	latest_opening := if mode == .jump { selection.start - 1 } else { selection.start }
 	text := &document.buffer.snapshot_value.visible_text
 	highlights.prepare(document, 0)
-	plain_quotes := mode == .inside && highlights.language == .plain
+	plain_quotes := mode in [.inside, .around] && highlights.language == .plain
 	mut openings := []BracketOpening{}
 	defer { drop_owned(openings) }
 	for row in 0 .. document.line_count() {
@@ -109,13 +110,13 @@ fn (mut highlights SyntaxHighlights) find_enclosing_brackets(document &Document,
 			// Inner pairs close first. Expansion skips a pair already selected.
 			end := offset + 1
 			if opening.offset > latest_opening || end < selection.end || end <= selection.start { continue }
-			if mode == .inside {
-				content := SelectionRange{ start: opening.offset + 1, end: offset }
-				if selection_contains(selection, content) { continue }
-				return content
+			range := if mode == .inside {
+				SelectionRange{ start: opening.offset + 1, end: offset }
+			} else {
+				SelectionRange{ start: opening.offset, end: end }
 			}
-			if mode == .expand_selection && opening.offset == selection.start && end == selection.end { continue }
-			return SelectionRange{ start: opening.offset, end: end }
+			if mode in [.inside, .around, .expand_selection] && selection_contains(selection, range) { continue }
+			return range
 		}
 	}
 	return none

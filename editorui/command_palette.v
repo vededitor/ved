@@ -124,6 +124,7 @@ const command_specs = [
 	CommandSpec{ .jump_to_enclosing_bracket, 'Jump to Enclosing Bracket', '' },
 	CommandSpec{ .select_enclosing_brackets, 'Select Enclosing Brackets', '' },
 	CommandSpec{ .select_inside_delimiters, 'Select Inside Delimiters', '' },
+	CommandSpec{ .select_around_delimiters, 'Select Around Delimiters', '' },
 	CommandSpec{ .remove_enclosing_brackets, 'Remove Enclosing Brackets', '' },
 	CommandSpec{ .move_lines_up, 'Move Lines Up', 'Alt+Up' },
 	CommandSpec{ .move_lines_down, 'Move Lines Down', 'Alt+Down' },

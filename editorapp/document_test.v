@@ -697,7 +697,7 @@ fn test_enclosing_brackets_use_both_selection_endpoints() {
 	assert outer == SelectionRange{ start: 0, end: document.len() }
 }
 
-fn test_inside_delimiters_uses_complete_multiline_rust_raw_string_ranges() {
+fn test_delimiter_selection_uses_complete_multiline_rust_raw_string_ranges() {
 	content := 'one "#\ncafé [two]'
 	literal := 'r##"' + content + '"##'
 	text := 'let message = (' + literal + ');'
@@ -712,6 +712,15 @@ fn test_inside_delimiters_uses_complete_multiline_rust_raw_string_ranges() {
 	document.select_range(outer.start, outer.end)
 	assert document.selected_text() == literal
 	assert highlights.inside_delimiters(&document) == none
+
+	document.select_range(inner.start, inner.end)
+	quoted := highlights.around_delimiters(&document) or { panic('Missing complete raw string.') }
+	document.select_range(quoted.start, quoted.end)
+	assert document.selected_text() == literal
+	parenthesized := highlights.around_delimiters(&document) or { panic('Missing outer pair.') }
+	document.select_range(parenthesized.start, parenthesized.end)
+	assert document.selected_text() == '(' + literal + ')'
+	assert highlights.around_delimiters(&document) == none
 }
 
 fn test_inside_delimiters_ignores_apostrophes_and_quoted_brackets_in_plain_text() {

@@ -2,6 +2,14 @@
 module editorapp
 
 pub fn (mut highlights SyntaxHighlights) inside_delimiters(document &Document) ?SelectionRange {
+	return highlights.delimiter_selection(document, .inside)
+}
+
+pub fn (mut highlights SyntaxHighlights) around_delimiters(document &Document) ?SelectionRange {
+	return highlights.delimiter_selection(document, .around)
+}
+
+fn (mut highlights SyntaxHighlights) delimiter_selection(document &Document, mode EnclosingBracketMode) ?SelectionRange {
 	selection := document.selection_range()
 	end_row := document.position(selection.end).row + 1
 	highlights.prepare(document, end_row)
@@ -15,9 +23,16 @@ pub fn (mut highlights SyntaxHighlights) inside_delimiters(document &Document) ?
 		}
 	}
 	if quote := highlights.quoted_range_at(selection.start) {
-		if quote.end >= selection.end && !selection_contains(selection, quote.content) { return quote.content }
+		if quote.end >= selection.end {
+			range := if mode == .inside {
+				quote.content
+			} else {
+				SelectionRange{ start: quote.start, end: quote.end }
+			}
+			if !selection_contains(selection, range) { return range }
+		}
 	}
-	return highlights.find_enclosing_brackets(document, .inside)
+	return highlights.find_enclosing_brackets(document, mode)
 }
 
 fn selection_contains(outer SelectionRange, inner SelectionRange) bool {
