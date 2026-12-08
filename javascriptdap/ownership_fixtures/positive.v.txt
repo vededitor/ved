@@ -1,0 +1,12 @@
+module main
+import javascriptdap
+fn main() {
+	adapter := javascriptdap.new_adapter()
+	assert adapter.name() == 'JavaScript'
+	assert adapter.compact_child_session() && adapter.prefer_thread_name()
+	delegate := javascriptdap.shared_delegate(javascriptdap.Delegate{worktree_root:'/tmp'})
+	other := delegate.clone()
+	assert delegate.strong_count() == 2
+	assert other.get().worktree_root == '/tmp'
+	println('JavaScript adapter borrow and Arc ownership passed')
+}

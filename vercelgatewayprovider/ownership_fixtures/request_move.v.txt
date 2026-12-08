@@ -1,0 +1,7 @@
+import vercelgatewayprovider as gateway
+fn consume(request gateway.Request) int { return request.payload.len }
+fn main() {
+ request:=gateway.Request{payload:'owned'.to_owned()}
+ assert consume(request)==5
+ println(request.payload) // expected: use of moved value
+}

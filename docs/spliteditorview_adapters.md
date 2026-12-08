@@ -1,0 +1,5 @@
+# Split editor view integration
+
+The port retains shared editor/state owners with `sync.arc`. Click callbacks retain a strong state owner; drag callbacks hold a weak owner and tolerate its expiry. Rendering consumes its view. Header prepaint states own their header elements; paint takes the sticky header once and borrows nonsticky elements.
+
+Layout, clipping, selection tracking, latest-selection precedence, sticky-header displacement, nonsticky filtering, split ratios, resize reset/clamping, scrollbar clipping and dynamic prepaint order are local V logic. The renderer emits typed header and split plans. `Host.request_layout`, `Host.prepaint`, and `Host.paint` are explicit missing GPUI operations; their defaults return errors. The host supplies editor snapshots and metrics, resolves the header jump request (`jump_row`, `jump_height`, latest anchor), and materializes the specified elements. Snapshot fields preserve source excerpt/buffer identities and display-row coordinates. Header text metrics/rem size and clipping accompany every native draw request. These are integration boundaries, not a native desktop attachment.

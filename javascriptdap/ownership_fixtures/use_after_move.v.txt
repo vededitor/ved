@@ -1,0 +1,8 @@
+module main
+import javascriptdap
+fn consume(value javascriptdap.JsDebugAdapter) { assert value.name() == 'JavaScript' }
+fn main() {
+	adapter := javascriptdap.new_adapter()
+	consume(adapter)
+	println(adapter.name()) // expected: use of moved value
+}

@@ -1,0 +1,130 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 1a6b628",
+    "launcher_version": "V 0.5.3 1a6b628",
+    "revision": "1a6b62893f0be4b3079e3daf531c76c025b4d09d",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "1a6b628",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "0dbb201e7f923df5a53ef91d95be7e109ab541c968d8c53dadc1aeafe6d7a47f",
+    "ownership_executable_sha256": "0dbb201e7f923df5a53ef91d95be7e109ab541c968d8c53dadc1aeafe6d7a47f"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch15.py": "7d4615244beeb7d02baee5cafcf588645a54fc00d1fe2de930398f53f1676080",
+    "scripts/audit_top800_after400_batch15.py": "8f1074e2eac751b4cadd1275592fed50c28a9a316d0139342a6c743865e915c2",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/vercelgatewayprovider_translation.json": "8d659f6f22b2b27e6b2daf678952aa5c6e5c21752729004c1e9cda842cd016ad"
+  },
+  "source_audit": {
+    "rank": 571,
+    "module": "vercelgatewayprovider",
+    "source_path": "crates/language_models/src/provider/vercel_ai_gateway.rs",
+    "source_blob": "c08228e20411060b41a5e2822721abc00c4661cd",
+    "production_functions": 31,
+    "production_comment_tokens": 3,
+    "passed": true
+  },
+  "module": {
+    "rank": 571,
+    "module": "vercelgatewayprovider",
+    "source_path": "crates/language_models/src/provider/vercel_ai_gateway.rs",
+    "source_blob": "c08228e20411060b41a5e2822721abc00c4661cd",
+    "production_functions": 31,
+    "production_comment_tokens": 3,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "vercelgatewayprovider/provider_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "vercelgatewayprovider/ownership_fixtures/request_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch15/vercelgatewayprovider/vercelgatewayprovider_request_move.v:6:10: error: use of moved value: `request.payload`; move occurs because `request.payload` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "vercelgatewayprovider/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 5
+  },
+  "fingerprints": {
+    "vercelgatewayprovider/api.v": "e8c334cac607aec75f7af79e48c860d9a2929336743987a70223db387136f8bf",
+    "vercelgatewayprovider/missing_host.v": "8f7416d742d3a0cd97c77b7b13f4845f53b76333aa997ba5a5cbcb221e2e3fe6",
+    "vercelgatewayprovider/ownership_fixtures/positive.v.txt": "6d8ce51e634c425492874dd42355d2baa748bdee9ffb2e90016687721925e334",
+    "vercelgatewayprovider/ownership_fixtures/request_move.v.txt": "1aff94b47e0c280754a226f7a2af05fd6e244d4219580c2e634e57af6ef4eef1",
+    "vercelgatewayprovider/provider.v": "dbc32608b736db7093e798a4156dfe4a453f8517761baa116de1c7519db2404c",
+    "vercelgatewayprovider/provider_test.v": "95da3ba34dfc7a26429df030b8cf4ce8fd4852253f2f7b792fee2823954c4ed6",
+    "vercelgatewayprovider/source_comments.v": "1c4bdda3239e3c2cec1ac4450950e1548c4a0fdc60e493139b418ce404ebcfa4",
+    "vercelgatewayprovider/types.v": "c18a78f61299f05a875fea21196a104f08994052d0648b7fb364db66974bc17b"
+  }
+}

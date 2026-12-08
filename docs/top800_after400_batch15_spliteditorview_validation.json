@@ -1,0 +1,127 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 1a6b628",
+    "launcher_version": "V 0.5.3 1a6b628",
+    "revision": "1a6b62893f0be4b3079e3daf531c76c025b4d09d",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "1a6b628",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "0dbb201e7f923df5a53ef91d95be7e109ab541c968d8c53dadc1aeafe6d7a47f",
+    "ownership_executable_sha256": "0dbb201e7f923df5a53ef91d95be7e109ab541c968d8c53dadc1aeafe6d7a47f"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch15.py": "7d4615244beeb7d02baee5cafcf588645a54fc00d1fe2de930398f53f1676080",
+    "scripts/audit_top800_after400_batch15.py": "8f1074e2eac751b4cadd1275592fed50c28a9a316d0139342a6c743865e915c2",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/spliteditorview_translation.json": "4950eb0ffc69909e89e9b5e6e79439a6780e687a9144a54cef150c1465f7817d"
+  },
+  "source_audit": {
+    "rank": 585,
+    "module": "spliteditorview",
+    "source_path": "crates/editor/src/split_editor_view.rs",
+    "source_blob": "4c3767fd64a2c10409e533405e00b944c1a57e8c",
+    "production_functions": 21,
+    "production_comment_tokens": 6,
+    "passed": true
+  },
+  "module": {
+    "rank": 585,
+    "module": "spliteditorview",
+    "source_path": "crates/editor/src/split_editor_view.rs",
+    "source_blob": "4c3767fd64a2c10409e533405e00b944c1a57e8c",
+    "production_functions": 21,
+    "production_comment_tokens": 6,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "spliteditorview/split_test.v",
+        "behavior_groups": 3,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "spliteditorview/ownership_fixtures/view_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch15/spliteditorview/spliteditorview_view_move.v:8:10: error: use of moved value: `view`; move occurs because `view` has type `spliteditorview.SplitEditorView`, which does not implement `Copy`; value moved into function `spliteditorview.SplitEditorView.render`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "spliteditorview/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 3
+  },
+  "fingerprints": {
+    "spliteditorview/ownership_fixtures/positive.v.txt": "42c728ababab2efaedf4b52f5b3fe09c8e84c14c94eefd032c212419f95ad0ca",
+    "spliteditorview/ownership_fixtures/view_move.v.txt": "39f1612867ccf8acd5a1227aa1c1c8f70f5b7b2db677fd9cf3a7b5d64463eca2",
+    "spliteditorview/source_comments.v": "0aed434c92ccff94d609c70bb1c231d3e16e37e78e62b84c0c22a7850e51b586",
+    "spliteditorview/split.v": "29184959d13e27b27b4cb91ad7afe8a3cff13876853dac9576d5fab9c24659e3",
+    "spliteditorview/split_test.v": "403e145607a0266a6e356344c36d3f31c00a923bf2aa9e4d408f348e3ea4b993"
+  }
+}

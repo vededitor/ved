@@ -1,0 +1,11 @@
+import vercelgatewayprovider as gateway
+fn main() {
+ model:=gateway.default_available_model()
+ first:=gateway.language_model(&model)
+ second:=gateway.language_model(&model)
+ assert first.id==second.id
+ body:='{"data":[{"id":"text","tags":["tools"]}]}'.to_owned()
+ models:=gateway.models_from_json(&body) or { panic(err) }
+ assert models[0].capabilities.tools
+ assert body.len>0
+}

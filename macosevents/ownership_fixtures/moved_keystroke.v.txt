@@ -1,0 +1,8 @@
+module main
+import macosevents
+fn consume(key macosevents.Keystroke) int { return key.key.len }
+fn main() {
+	key := macosevents.Keystroke{key: 'x'.to_owned()}
+	assert consume(key) == 1
+	println(key.key) // expected: use of moved value
+}

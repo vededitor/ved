@@ -1,0 +1,128 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 1a6b628",
+    "launcher_version": "V 0.5.3 1a6b628",
+    "revision": "1a6b62893f0be4b3079e3daf531c76c025b4d09d",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "1a6b628",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "0dbb201e7f923df5a53ef91d95be7e109ab541c968d8c53dadc1aeafe6d7a47f",
+    "ownership_executable_sha256": "0dbb201e7f923df5a53ef91d95be7e109ab541c968d8c53dadc1aeafe6d7a47f"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch15.py": "7d4615244beeb7d02baee5cafcf588645a54fc00d1fe2de930398f53f1676080",
+    "scripts/audit_top800_after400_batch15.py": "8f1074e2eac751b4cadd1275592fed50c28a9a316d0139342a6c743865e915c2",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/macosevents_translation.json": "4b4c703663f46afaafc4d0c990d9b44b38917cf6080689668108d8d62b270db9"
+  },
+  "source_audit": {
+    "rank": 534,
+    "module": "macosevents",
+    "source_path": "crates/gpui_macos/src/events.rs",
+    "source_blob": "89ae1117b3a627fbfcc685d584210f5bbb15056b",
+    "production_functions": 6,
+    "production_comment_tokens": 31,
+    "passed": true
+  },
+  "module": {
+    "rank": 534,
+    "module": "macosevents",
+    "source_path": "crates/gpui_macos/src/events.rs",
+    "source_blob": "89ae1117b3a627fbfcc685d584210f5bbb15056b",
+    "production_functions": 6,
+    "production_comment_tokens": 31,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "macosevents/behavior_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "macosevents/ownership_fixtures/moved_keystroke.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch15/macosevents/macosevents_moved_keystroke.v:7:10: error: use of moved value: `key.key`; move occurs because `key.key` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "macosevents/ownership_fixtures/positive_borrow.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "macosevents/behavior_test.v": "9f8b7a213a5e323645f29692e02088eec011f48cd781f99f98a76477e27f57a6",
+    "macosevents/events.v": "903de3ea6375dd47557f2eb9e497ce219804a7c9aa20b2b772180a11b4288c40",
+    "macosevents/fixture.h": "83f933cd192f9a305dc401327eaed7019e3481d5a6bf837fe4973cfed28000db",
+    "macosevents/ownership_fixtures/moved_keystroke.v.txt": "0be4894d6328de56d18cfb701a9edbc70c86ed7b5ef9ffe48a887322140c24b4",
+    "macosevents/ownership_fixtures/positive_borrow.v.txt": "ee2c3594eabdfb02127e0ebe4e848ed9ae19c9284e4af0be0d6a703d9796664c",
+    "macosevents/source_comments.v": "6b0ecb99e5fc4c9120960ea73f1f31023a098a86c10711dcb971f8f0bc8d4b8a"
+  }
+}

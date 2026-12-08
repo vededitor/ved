@@ -1,0 +1,9 @@
+module main
+import spliteditorview
+fn release(_ u64) {}
+fn main() {
+ view:=spliteditorview.new_view(spliteditorview.editor_handle(1,release),spliteditorview.editor_handle(2,release),spliteditorview.Style{},spliteditorview.new_state())
+ rendered:=view.render(false,false)
+ println(rendered.left_ratio)
+ println(view.style.font_size) // expected: use of moved value
+}

@@ -1,0 +1,12 @@
+module main
+import spliteditorview
+fn release(_ u64) {}
+fn main() {
+ state:=spliteditorview.new_state()
+ view:=spliteditorview.new_view(spliteditorview.editor_handle(1,release),spliteditorview.editor_handle(2,release),spliteditorview.Style{},state.clone())
+ rendered:=view.render(false,false)
+ assert rendered.resize.click(2)
+ rendered.drag(spliteditorview.Point{x:70},spliteditorview.Bounds{width:100})
+ assert state.get().left_ratio()==f32(0.7)
+ assert rendered.prepaint_order==[0,1,2]
+}

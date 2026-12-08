@@ -1,0 +1,13 @@
+module main
+import macosevents
+fn main() {
+	key := 'letter'.to_owned()
+	menu := macosevents.key_to_menu_equivalent(&key)
+	assert menu.text() == 'letter'
+	assert key == 'letter'
+	keyboard := macosevents.KeyboardHost{}
+	event := macosevents.NativeEvent{characters_ignoring_modifiers: ' '}
+	first := macosevents.parse_keystroke(&event, &keyboard)
+	second := macosevents.parse_keystroke(&event, &keyboard)
+	assert first.key == second.key
+}
