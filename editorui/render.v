@@ -194,6 +194,10 @@ fn (mut editor Editor) draw_prompt() ! {
 		editor.draw_bookmark_picker()!
 		return
 	}
+	if editor.prompt == .file_symbol_picker {
+		editor.draw_file_symbol_picker()!
+		return
+	}
 	if editor.prompt == .line_ending {
 		editor.draw_line_ending_menu()!
 		return

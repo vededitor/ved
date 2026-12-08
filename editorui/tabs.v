@@ -79,7 +79,7 @@ fn (mut editor Editor) note_tab_activation() {
 }
 
 fn (mut editor Editor) tab_changed() {
-	if editor.is_tab_picker() || editor.prompt in [.bookmark_picker, .bookmark_label] { editor.dismiss_prompt() }
+	if editor.is_tab_picker() || editor.prompt in [.bookmark_picker, .bookmark_label, .file_symbol_picker] { editor.dismiss_prompt() }
 	editor.cancel_paste()
 	editor.cancel_tab_drag()
 	editor.mouse_selection = MouseSelection{}

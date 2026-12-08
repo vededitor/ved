@@ -23,6 +23,7 @@ pub enum PromptKind {
 	closed_tab_picker
 	recent_file_picker
 	bookmark_picker
+	file_symbol_picker
 	bookmark_label
 	file_picker
 	project_search
@@ -99,6 +100,7 @@ mut:
 	commands          FuzzyPicker
 	tab_picker        FuzzyPicker
 	bookmark_picker   BookmarkPicker
+	file_symbol_picker FileSymbolPicker
 	file_picker       FilePicker
 	project_search    ProjectTextSearch
 	project_search_options editorapp.SearchOptions
@@ -320,6 +322,10 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			}
 			if editor.prompt == .bookmark_picker && event.button == 1 {
 				editor.click_bookmark_match(event.x, event.y)
+				return
+			}
+			if editor.prompt == .file_symbol_picker && event.button == 1 {
+				editor.click_file_symbol(event.x, event.y)
 				return
 			}
 			if editor.prompt == .project_search && event.button == 1 {

@@ -1079,6 +1079,18 @@ wait_for_clipboard 'updated on disk'
 xdotool key --clearmodifiers ctrl+alt+p ctrl+c
 wait_for_tab navigation-landing.txt
 wait_for_clipboard 'landing contents'
+symbol_file="$test_directory/file-symbols.v"
+printf 'fn first_target() {}\n// fn phantom() {}\nfn second_target() {}\n' > "$symbol_file"
+xdotool key --clearmodifiers ctrl+o
+xdotool type --clearmodifiers --delay 15 "$symbol_file"
+xdotool key --clearmodifiers Return
+wait_for_tab file-symbols.v
+xdotool key --clearmodifiers ctrl+Home ctrl+shift+o
+xdotool type --clearmodifiers --delay 15 'second'
+xdotool key --clearmodifiers Return shift+End ctrl+c
+wait_for_clipboard 'second_target() {}'
+xdotool key --clearmodifiers ctrl+alt+bracketleft ctrl+c
+wait_for_clipboard 'fn first_target() {}'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

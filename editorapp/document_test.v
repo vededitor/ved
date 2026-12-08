@@ -646,6 +646,26 @@ fn test_identifier_case_preserves_line_margins_combining_marks_and_backward_sele
 	assert document.redo() && document.selected_text() == expected
 }
 
+fn test_file_symbols_find_v_methods_and_skip_non_declarations() {
+	text := 'module demo\n// fn hidden() {}\nconst code = r"fn fake() {}"\nfn C.println()\nfn (mut box Box)\n  café[T]() {}\nfn driver(cb fn (int)) {}\nstruct Box {}\ntype Callback = fn (int)\n'
+	mut document := new_document(text.clone()) or { panic(err) }
+	document.path = 'symbols.vsh'
+	mut highlights := SyntaxHighlights{}
+	symbols := highlights.file_symbols(&document)
+	assert symbols.map(document.text_range(it.name.start, it.name.end)) == ['C.println', 'café', 'driver', 'Box', 'Callback']
+	assert symbols[1].row == 5 && document.position(symbols[1].name.start).column == 2
+}
+
+fn test_file_symbols_find_rust_declarations_outside_raw_strings_and_comments() {
+	text := 'mod inner;\n/* fn hidden() {} */\nconst CODE: &str = r##"fake\nfn hidden_again() {}\n"##;\npub async fn /* comment */ r#type<T>() {}\ntrait Read { fn next(&self); }\ntype Callback = fn(i32);\n'
+	mut document := new_document(text.clone()) or { panic(err) }
+	document.path = 'symbols.rs'
+	mut highlights := SyntaxHighlights{}
+	symbols := highlights.file_symbols(&document)
+	assert symbols.map(document.text_range(it.name.start, it.name.end)) == ['inner', 'r#type', 'Read', 'next', 'Callback']
+	assert symbols[1].row == 5
+}
+
 fn test_matching_brackets_skips_multiline_comments_and_strings() {
 	mut document := new_document('fn f() {\n  // } [\n  /* ([\n     } ] */\n  print("}")\n  items := ([foo])\n}\n') or { panic(err) }
 	document.path = 'code.v'

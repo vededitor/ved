@@ -6,6 +6,38 @@ import editorplatform as platform
 import editorui
 import os
 
+fn check_file_symbol_picker(root &string) ! {
+	path := os.join_path(*root, 'file-symbols.rs')
+	text := 'fn alpha() {}\n// fn phantom() {}\n'
+	os.write_file(path, text.clone())!
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 320)!, 480, 320)!
+	control := platform.mod_control
+	send(mut editor, platform.key_end, control, '')
+	send(mut editor, 0, 0, 'fn live_target() {}\n')
+	send(mut editor, platform.key_home, control, '')
+	revision := editor.document().revision()
+	send(mut editor, `o`, control | platform.mod_shift, '')
+	assert editor.prompt == .file_symbol_picker
+	send(mut editor, 0, 0, 'phantom')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .file_symbol_picker && editor.document().cursor == 0
+	editor.frame()!
+	send(mut editor, platform.key_escape, 0, '')
+	assert editor.prompt == .none && editor.document().cursor == 0
+
+	open_command_palette(mut editor, 'Go to Symbol in File')
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, 0, 0, 'lvtrgt')
+	editor.frame()!
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 2, column: 3 }
+	send(mut editor, `[`, control | platform.mod_alt, '')
+	assert editor.document().cursor == 0 && editor.document().revision() == revision
+	assert os.read_file(path)! == text
+	println('editor integration: file symbols search unsaved declarations, skip comments, and record navigation history')
+}
+
 fn check_line_navigation(root &string) ! {
 	path := os.join_path(*root, 'navigation.txt')
 	original := 'before\né中🙂 field\nlast'

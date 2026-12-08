@@ -8,6 +8,7 @@ import textcase
 enum EditorCommand {
 	open_path
 	find_file
+	go_to_file_symbol
 	new_tab
 	new_project_file
 	new_project_folder
@@ -148,7 +149,7 @@ enum EditorCommand {
 
 fn shortcut_command(key u64, shift bool) ?EditorCommand {
 	return match key {
-		`o` { .open_path }
+		`o` { if shift { EditorCommand.go_to_file_symbol } else { EditorCommand.open_path } }
 		`p` { .find_file }
 		`n` { .new_tab }
 		`s` { if shift { EditorCommand.save_as } else { EditorCommand.save } }
@@ -195,6 +196,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		.open_path { editor.begin_prompt(.open, ''.to_owned()) }
 		.find_file {
 			editor.begin_file_picker()
+			return
+		}
+		.go_to_file_symbol {
+			editor.begin_file_symbol_picker()
 			return
 		}
 		.new_tab {

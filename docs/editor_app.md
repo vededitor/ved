@@ -57,6 +57,7 @@ Ctrl+Tab and Ctrl+Shift+Tab use the physical Ctrl key on both platforms.
 | Find a file by name or path | Ctrl+P |
 | Revisit a file from this session | **Recently Opened Files** in the Command Palette |
 | Go to line or column | Ctrl+L |
+| Jump to a declaration in the current V or Rust file | Ctrl+Shift+O or **Go to Symbol in File** in the Command Palette |
 | Revisit earlier or later caret locations | `Ctrl+Alt+[` / `Ctrl+Alt+]` |
 | Save the current caret position to history | **Save Location** in the Command Palette |
 | Clear navigation history for this window | **Clear Navigation History** in the Command Palette |
@@ -339,6 +340,12 @@ Use Ctrl+L to jump within the active document. Enter a line or a
 `line:column` pair. Lines and Unicode scalar columns start at 1. The editor
 clamps an oversized line number to the last line and an oversized column to
 the end of that line.
+
+**Go to Symbol in File** searches the current V or Rust buffer, including
+unsaved edits. The picker lists named functions, methods, types, and Rust
+modules with their line numbers. It uses lexical highlighting to skip comments
+and strings. Select a result to jump to its name, or use **Go Back** to return
+after a jump.
 
 **Go Back** and **Go Forward** revisit caret locations after file opens, line
 jumps, bracket jumps, bookmark jumps, and project search results. History
@@ -1337,6 +1344,12 @@ checks. Integration verified cancellation, preservation of tabs, unsaved
 edits, selections, and bookmarks, and recording new history after a clear.
 Ownership checks and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 e14c063** at source revision `e14c063d67689295ea54e687229f42372f910650`.
+
+Go to Symbol in File passed live Linux arm64 X11 checks for the shortcut,
+filtering, and returning with Go Back. Document and integration tests covered
+V receivers, Rust raw identifiers, comments, strings, and unsaved declarations.
+The macOS AppKit suite, ownership checks, and ASan/UBSan passed with unmodified
+upstream **V 0.5.3 fb51fa7** at source revision `fb51fa72595d78ddf8f3e033a91c012a0096a952`.
 
 Indentation passed the macOS AppKit and ASan/UBSan suites with **V 0.5.3 120b43f**
 at source revision `120b43f157da5579202763e6b799a4b7e33d268b`. The same compiler

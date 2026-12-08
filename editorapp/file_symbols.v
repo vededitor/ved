@@ -1,0 +1,112 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module editorapp
+
+pub struct FileSymbol implements Copy {
+pub:
+	name    SelectionRange
+	keyword SelectionRange
+	row     int
+}
+
+struct SymbolToken implements Copy {
+	offset int
+	row    int
+}
+
+pub fn (d &Document) supports_file_symbols() bool {
+	return source_language(&d.path) in [.vlang, .rust]
+}
+
+// The desktop lexer supplies declaration keywords while excluding comments,
+// string literals, and substrings of identifiers.
+pub fn (mut highlights SyntaxHighlights) file_symbols(document &Document) []FileSymbol {
+	mut symbols := []FileSymbol{}
+	if !document.supports_file_symbols() { return symbols }
+	highlights.prepare(document, document.line_count())
+	text := &document.buffer.snapshot_value.visible_text
+	for row in 0 .. highlights.lines.len {
+		line_start := document.line_start(row)
+		for index in 0 .. highlights.lines[row].len {
+			span := highlights.lines[row][index]
+			if span.kind != .keyword { continue }
+			keyword := SelectionRange{ start: line_start + span.start, end: line_start + span.end }
+			word := (*text)[keyword.start..keyword.end]
+			defer { drop_owned(word) }
+			if word !in ['fn', 'struct', 'enum', 'interface', 'trait', 'union', 'type', 'mod'] { continue }
+			if symbol := highlights.symbol_declaration(document, keyword, row, word == 'fn') {
+				symbols << symbol
+			}
+		}
+	}
+	return symbols
+}
+
+fn (mut highlights SyntaxHighlights) symbol_declaration(document &Document, keyword SelectionRange, row int,
+	function bool) ?FileSymbol {
+	text := &document.buffer.snapshot_value.visible_text
+	mut name := highlights.symbol_token_after(document, keyword.end, row)
+	if function && highlights.language == .vlang && syntax_byte(text, name.offset) == `(` {
+		name = highlights.v_method_name(document, name)?
+	}
+	if name.offset == text.len || !highlights.is_code(name.row, name.offset - document.line_start(name.row)) { return none }
+	start := if highlights.language == .rust && syntax_byte(text, name.offset) == `r`
+		&& syntax_byte(text, name.offset + 1) == `#` { name.offset + 2 } else { name.offset }
+	if !identifier_start(syntax_byte(text, start)) { return none }
+	mut end := identifier_end(text, start)
+	if start == name.offset {
+		word := (*text)[start..end]
+		defer { drop_owned(word) }
+		if is_keyword(&word, highlights.language) { return none }
+	}
+	if function {
+		if highlights.language == .vlang && syntax_byte(text, end) == `.` && identifier_start(syntax_byte(text, end + 1)) {
+			end = identifier_end(text, end + 1)
+		}
+		next := highlights.symbol_token_after(document, end, name.row)
+		generic := if highlights.language == .vlang { `[` } else { `<` }
+		if syntax_byte(text, next.offset) !in [`(`, generic] { return none }
+	}
+	return FileSymbol{ name: SelectionRange{ start: name.offset, end: end }, keyword: keyword, row: name.row }
+}
+
+fn (mut highlights SyntaxHighlights) v_method_name(document &Document, receiver SymbolToken) ?SymbolToken {
+	pair := highlights.bracket_pair(document, receiver.offset)?
+	text := &document.buffer.snapshot_value.visible_text
+	mut variable := highlights.symbol_token_after(document, receiver.offset + 1, receiver.row)
+	if !identifier_start(syntax_byte(text, variable.offset)) { return none }
+	end := identifier_end(text, variable.offset)
+	first := (*text)[variable.offset..end]
+	defer { drop_owned(first) }
+	if first == 'mut' { variable = highlights.symbol_token_after(document, end, variable.row) }
+	if !identifier_start(syntax_byte(text, variable.offset)) { return none }
+	typ := highlights.symbol_token_after(document, identifier_end(text, variable.offset), variable.row)
+	// A receiver has a name and a type. A function type can start with a
+	// parenthesized list of types or an empty parameter list.
+	if typ.offset >= pair.target || syntax_byte(text, typ.offset) == `,` { return none }
+	return highlights.symbol_token_after(document, pair.target + 1, document.position(pair.target).row)
+}
+
+fn (highlights &SyntaxHighlights) symbol_token_after(document &Document, offset int, row int) SymbolToken {
+	text := &document.buffer.snapshot_value.visible_text
+	mut at := offset
+	for current_row in row .. document.line_count() {
+		line_start := document.line_start(current_row)
+		line_end := document.line_end(current_row)
+		for at < line_end {
+			if (*text)[at] in [` `, `\t`, `\v`, `\f`] {
+				at++
+				continue
+			}
+			column := at - line_start
+			spans := &highlights.lines[current_row]
+			index := highlights.first_overlapping_span(current_row, column)
+			if index < spans.len && (*spans)[index].start <= column && (*spans)[index].kind == .comment {
+				at = line_start + (*spans)[index].end
+				continue
+			}
+			return SymbolToken{ offset: at, row: current_row }
+		}
+		at = document.line_start(current_row + 1)
+	}
+	return SymbolToken{ offset: text.len, row: document.line_count() - 1 }
+}
