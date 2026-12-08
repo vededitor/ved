@@ -32,6 +32,76 @@ These concrete application attachments reuse the existing translated Rust logic
 and comments. They do not increase the complete Rust-file coverage counts below
 or claim that every Zed/GPUI service has been attached to the desktop target.
 
+## Twenty-source ownership batch after rank 400 (batch 14)
+
+This parallel batch completes **20 previously untranslated sources** at ranks
+**418–599**, with ranks 1–400 excluded from the selection. The immutable
+selection proof checks prior mappings, completion claims and reservations.
+Complete production mappings cover **416 Rust functions**, **906 original
+production comment tokens**, and **13,684 production-section Rust lines**.
+
+| Rank | V module and adapter guide |
+| ---: | --- |
+| 418 | [editorsettingscontent](docs/editorsettingscontent_adapters.md) |
+| 434 | [editorrewrap](docs/editorrewrap_adapters.md) |
+| 438 | [languagemodelregistry](docs/languagemodelregistry_adapters.md) |
+| 450 | [languagemodelselector](docs/languagemodelselector_adapters.md) |
+| 451 | [editpredictionspec](docs/editpredictionspec_adapters.md) |
+| 458 | [securitymodal](docs/securitymodal_adapters.md) |
+| 461 | [terminalthreadmetadata](docs/terminalthreadmetadata_adapters.md) |
+| 465 | [zedactions](docs/zedactions_adapters.md) |
+| 477 | [togglebuttongroup](docs/togglebuttongroup_adapters.md) |
+| 486 | [shadowexample](docs/shadowexample_adapters.md) |
+| 503 | [languageproto](docs/languageproto_adapters.md) |
+| 517 | [gitstashpicker](docs/gitstashpicker_adapters.md) |
+| 519 | [predictionscore](docs/predictionscore_adapters.md) |
+| 520 | [tabularheader](docs/tabularheader_adapters.md) |
+| 525 | [channelmodal](docs/channelmodal_adapters.md) |
+| 531 | [contextmenupreview](docs/contextmenupreview_adapters.md) |
+| 544 | [gitcommittooltip](docs/gitcommittooltip_adapters.md) |
+| 551 | [jsonschemastore](docs/jsonschemastore_adapters.md) |
+| 588 | [welcomepage](docs/welcomepage_adapters.md) |
+| 599 | [predictionrepair](docs/predictionrepair_adapters.md) |
+
+Production-built, unmodified **V 0.5.3 2ca397c**
+(`2ca397c45647f94f834dc5397c6f2c1c253552e0`) passes all twenty production builds
+with `-ownership -gc none -no-skip-unused`, **180 behavior groups** normally
+and under **ASAN/UBSAN**, **31 expected ownership rejections**, and **20 imported
+positive controls** in both modes. These totals come from the twenty completed
+module receipts. The fresh combined executable imports all twenty modules and
+passes normal and sanitized builds and execution. The aggregate collector
+verified every source, mapping, dependency, validation-input and compiler
+fingerprint before that combined run.
+
+The [committed coverage inventory](docs/top800_after400_batch14_coverage.json)
+records all twenty additions, increasing the completed ranked-source count from
+**667/800** at this batch's baseline to **687/800 (85.875%)**. The existing
+`buttonlike` module at rank **382** received one compiler-compatibility repair
+needed by the new toggle-button port. Its seven behavior groups passed normally
+and under ASAN/UBSAN, recorded separately in the
+[dependency regression receipt](docs/top800_after400_batch14_buttonlike_regression.json).
+That repair is the only change to existing V production code in this batch and
+does not add another translated source.
+
+Owned values, named borrows, explicit clones, real Arc/Weak handles, cancellation
+and native release hooks preserve the translated resource lifetimes. A confirmed
+method-cleanup lookup mismatch in this compiler is handled with ordinary owning
+helpers or explicit whole-owner cleanup. The compiler remains unmodified.
+Targeted Arc-count, Weak-expiry and native-release regressions cover the affected
+paths. ASAN leak detection is disabled; cleanup inside consuming standard-library
+APIs and compiler-promoted heap wrappers remains outside those guarantees.
+Missing native and sibling services retain typed adapter contracts; complete
+native editor integration remains separate.
+
+See the [batch guide and exact source mappings](docs/top800_after400_batch14.md),
+[aggregate receipt](docs/top800_after400_batch14_validation.json),
+[completed selection](docs/top800_after400_batch14_selection.json),
+[selection proof](docs/top800_after400_batch14_selection_proof.json),
+[toolchain record](docs/top800_after400_batch14_toolchain.md),
+[publication proof](docs/top800_after400_batch14_publication.json), and
+[combined example](examples/top800_after400_batch14/main.v).
+Publication identity is verified separately from recorded execution.
+
 ## Twenty ownership ports after rank 600
 
 This batch completes **20 production sources that were untranslated at their
@@ -93,8 +163,8 @@ Ports and corrections were pushed incrementally to `main`, preserving concurrent
 ## Translation coverage
 
 V translations using ownership mode for Zed production code. The
-[committed coverage snapshot](docs/top800_after700_batch1_top800_coverage.json) records
-**577 of 800 ranked Rust sources (72.125%)**,
+[committed coverage snapshot](docs/top800_after400_batch14_coverage.json) records
+**687 of 800 ranked Rust sources (85.875%)**,
 including **399 of the first 400 (99.75%)**,
 **199 of the original first 200**, and **100 of 100 sources in
 ranks 301–400**. Each counted source has accepted primary function mappings,
