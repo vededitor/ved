@@ -86,8 +86,9 @@ pub fn (mut subscription Subscription) drop() { subscription.release(subscriptio
 
 pub struct LoadLease implements Drop {
 pub:
-	id        u64
-	cancel    fn (u64) = ignore_release
+	id     u64
+	cancel fn (u64) = ignore_release
+pub mut:
 	completed arc.Atomic[bool]
 }
 
@@ -95,7 +96,10 @@ pub fn new_load_lease(id u64, cancel fn (u64)) LoadLease {
 	return LoadLease{ id: id, cancel: cancel, completed: arc.new_atomic(false) }
 }
 
-pub fn (mut lease LoadLease) drop() { if !lease.completed.load() { lease.cancel(lease.id) } }
+pub fn (mut lease LoadLease) drop() {
+	if !lease.completed.load() { lease.cancel(lease.id) }
+	lease.completed.drop()
+}
 
 pub struct LoadTicket {
 pub:
@@ -108,8 +112,8 @@ pub:
 }
 
 struct RegisteredServer implements Drop {
-	id string
 mut:
+	id                string
 	tools             []arc.Arc[ContextServerTool]
 	prompts           []ContextServerPrompt
 	tool_generation   u64
@@ -130,10 +134,19 @@ pub mut:
 	notifications int
 }
 
-pub struct ServerTools {
+pub struct ServerTools implements Owned {
 pub:
 	server_id string
 	tools     []arc.Arc[ContextServerTool]
+}
+
+pub struct ServerSnapshot implements Drop {
+pub mut:
+	entries []ServerTools
+}
+
+pub fn (mut snapshot ServerSnapshot) drop() {
+	snapshot.entries = []ServerTools{}
 }
 
 pub interface RegistryHost {
@@ -149,21 +162,25 @@ pub fn new_registry(store arc.Arc[StoreHandle], mut host RegistryHost) Registry 
 	mut registry := Registry{ store: store.clone(), life: arc.new(RegistryLife{}), subscription: host.subscribe_store(store.get().id) }
 	servers := host.running_servers(store.get().id)
 	for server in servers {
-		registry.reload_tools_for_server(server.id.clone(), mut host)
-		registry.reload_prompts_for_server(server.id.clone(), mut host)
+		if ticket := registry.reload_tools_for_server(server.id.clone(), mut host) {
+			finish_scheduling(ticket)
+		}
+		if ticket := registry.reload_prompts_for_server(server.id.clone(), mut host) {
+			finish_scheduling(ticket)
+		}
 	}
 	return registry
 }
 
-pub fn (registry &Registry) servers() []ServerTools {
+pub fn (registry &Registry) servers() ServerSnapshot {
 	mut output := []ServerTools{}
 	for registered_index in 0 .. registry.registered.len {
 		server := &registry.registered[registered_index]
 		mut tools := []arc.Arc[ContextServerTool]{}
-		for tool in server.tools { tools << tool.clone() }
+		for tool_index in 0 .. server.tools.len { tools << server.tools[tool_index].clone() }
 		output << ServerTools{ server_id: server.id.clone(), tools: tools }
 	}
-	return output
+	return ServerSnapshot{ entries: output }
 }
 
 pub fn (registry &Registry) prompts() []ContextServerPrompt {
@@ -283,8 +300,12 @@ pub fn (mut registry Registry) handle_context_server_store_event(server_id &stri
 	match status {
 		.starting, .authenticating {}
 		.running {
-			registry.reload_tools_for_server(server_id.clone(), mut host)
-			registry.reload_prompts_for_server(server_id.clone(), mut host)
+			if ticket := registry.reload_tools_for_server(server_id.clone(), mut host) {
+				finish_scheduling(ticket)
+			}
+			if ticket := registry.reload_prompts_for_server(server_id.clone(), mut host) {
+				finish_scheduling(ticket)
+			}
 		}
 		.stopped, .error, .auth_required, .client_secret_required {
 			i := registry.server_index(server_id)
@@ -512,28 +533,44 @@ fn cancel_ticket(ticket &LoadTicket) {
 }
 
 fn (server &RegisteredServer) cancel_tools() {
-	if owner := server.load_tools { cancel_ticket(owner.get()) }
+	if server.load_tools != none { cancel_ticket(server.load_tools.get()) }
 }
 
 fn (server &RegisteredServer) cancel_prompts() {
-	if owner := server.load_prompts { cancel_ticket(owner.get()) }
+	if server.load_prompts != none { cancel_ticket(server.load_prompts.get()) }
 }
 
 fn (mut server RegisteredServer) drop() {
 	server.cancel_tools()
 	server.cancel_prompts()
+	server.tools = []arc.Arc[ContextServerTool]{}
+	server.prompts = []ContextServerPrompt{}
+	server.load_tools = none
+	server.load_prompts = none
+	server.subscription = none
+	server.id = ''
 }
 
 fn (registry &Registry) accepts(ticket &LoadTicket) bool {
-	if owner := ticket.registry.upgrade() { return arc.ptr_eq(&owner, &registry.life) }
-	return false
+	owner := ticket.registry.upgrade() or { return false }
+	return matches_registry(owner, &registry.life)
+}
+
+fn matches_registry(owner arc.Arc[RegistryLife], expected &arc.Arc[RegistryLife]) bool {
+	return arc.ptr_eq(&owner, expected)
 }
 
 // Native notification delivery upgrades the registry weak owner before dispatch.
 pub fn (mut registry Registry) handle_tools_changed_notification(server_id &string, mut host RegistryHost) {
 	log.info('Received tools/list_changed notification for server ${*server_id}')
-	registry.reload_tools_for_server(server_id.clone(), mut host)
+	if ticket := registry.reload_tools_for_server(server_id.clone(), mut host) {
+		finish_scheduling(ticket)
+	}
 }
+
+// The registry retains its task owner; release the caller's returned owner
+// after scheduling a load from an initialization or notification callback.
+fn finish_scheduling(_ticket arc.Arc[LoadTicket]) {}
 
 pub fn (mut registry Registry) fail_tools(ticket &LoadTicket, message &string) {
 	log.error(message.clone())

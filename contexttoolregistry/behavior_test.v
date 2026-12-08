@@ -4,12 +4,18 @@ import sync.arc
 import json2
 
 struct MockRegistryHost {
-	cancellations arc.Atomic[int]
+	cancellations  arc.Atomic[int]
+	initial_server bool
 mut:
 	next_id u64
 }
 
-fn (mut h MockRegistryHost) running_servers(_ u64) []ServerInfo { return []ServerInfo{} }
+fn (mut h MockRegistryHost) running_servers(_ u64) []ServerInfo {
+	if h.initial_server {
+		return [ServerInfo{ id: 'server', running: true, initialized: true, tools: true, prompts: true }]
+	}
+	return []ServerInfo{}
+}
 
 fn (mut h MockRegistryHost) server(_ u64, server_id &string) ?ServerInfo {
 	return ServerInfo{ id: server_id.clone(), running: true, initialized: true, tools: true, prompts: true }
@@ -35,9 +41,9 @@ fn test_registry_reloads_sort_tools_and_preserve_shared_store_owners() {
 	task := registry.reload_tools_for_server('server', mut host) or { panic('task') }
 	registry.complete_tools(task.get(), [ToolDefinition{ name: 'z' }, ToolDefinition{ name: 'a' }])
 	servers := registry.servers()
-	assert servers.len == 1 && servers[0].tools.len == 2
-	assert servers[0].tools[0].get().name() == 'a'
-	assert servers[0].tools[1].get().name() == 'z'
+	assert servers.entries.len == 1 && servers.entries[0].tools.len == 2
+	assert servers.entries[0].tools[0].get().name() == 'a'
+	assert servers.entries[0].tools[1].get().name() == 'z'
 	assert registry.events == [RegistryEvent.tools_changed]
 	assert registry.notifications == 1
 	assert store.strong_count() >= 4
@@ -50,11 +56,13 @@ fn test_stale_replies_and_failure_clear_without_emitting_success() {
 	old := registry.reload_tools_for_server('server', mut host) or { panic('old') }
 	new := registry.reload_tools_for_server('server', mut host) or { panic('new') }
 	registry.complete_tools(old.get(), [ToolDefinition{ name: 'stale' }])
-	assert registry.servers()[0].tools.len == 0
+	stale_snapshot := registry.servers()
+	assert stale_snapshot.entries[0].tools.len == 0
 	registry.complete_tools(new.get(), [ToolDefinition{ name: 'fresh' }])
 	failed := registry.reload_tools_for_server('server', mut host) or { panic('failed') }
 	registry.complete_tools(failed.get(), none)
-	assert registry.servers()[0].tools.len == 0
+	failed_snapshot := registry.servers()
+	assert failed_snapshot.entries[0].tools.len == 0
 	assert registry.events.len == 1
 }
 
@@ -70,7 +78,8 @@ fn test_prompt_lookup_status_changes_and_late_reply_after_removal() {
 	assert registry.find_prompt('another', &name) == none
 	id := 'server'
 	registry.handle_context_server_store_event(&id, .stopped, mut host)
-	assert registry.prompts().len == 0 && registry.servers().len == 0
+	stopped_snapshot := registry.servers()
+	assert registry.prompts().len == 0 && stopped_snapshot.entries.len == 0
 	registry.complete_prompts(task.get(), [PromptDefinition{ name: 'late' }])
 	assert registry.prompts().len == 0
 	assert registry.events == [RegistryEvent.prompts_changed, .prompts_changed]
@@ -197,8 +206,8 @@ fn test_duplicate_definitions_keep_last_value_and_replacement_cancels_once() {
 		ToolDefinition{ name: 'z', description: 'last' },
 	])
 	servers := registry.servers()
-	assert servers[0].tools[0].get().name() == 'a'
-	assert servers[0].tools[1].get().description() == 'last'
+	assert servers.entries[0].tools[0].get().name() == 'a'
+	assert servers.entries[0].tools[1].get().description() == 'last'
 	assert counter.load() == 1
 	task := registry.reload_prompts_for_server('server', mut host) or { panic('prompt') }
 	registry.complete_prompts(task.get(), [
@@ -208,4 +217,27 @@ fn test_duplicate_definitions_keep_last_value_and_replacement_cancels_once() {
 	])
 	prompts := registry.prompts()
 	assert prompts[0].prompt.name == 'a' && prompts[1].prompt.raw_json == 'last'
+}
+
+fn scoped_registry_owners(releases &arc.Atomic[int]) arc.Weak[RegistryLife] {
+	captured := releases.clone()
+	store := arc.new(StoreHandle{ id: 5, release: fn [captured] (_ u64) { captured.add(1) } })
+	mut host := MockRegistryHost{ cancellations: arc.new_atomic(0), initial_server: true }
+	mut registry := new_registry(store.clone(), mut host)
+	server := 'server'
+	registry.handle_context_server_store_event(&server, .running, mut host)
+	registry.handle_tools_changed_notification(&server, mut host)
+	ticket := registry.reload_tools_for_server('server', mut host) or { panic('ticket') }
+	registry.complete_tools(ticket.get(), [ToolDefinition{ name: 'tool' }])
+	assert registry.life.strong_count() == 1
+	snapshot := registry.servers()
+	assert snapshot.entries[0].tools[0].strong_count() == 2
+	return registry.life.downgrade()
+}
+
+fn test_registry_scope_releases_shared_store_and_expires_weak_liveness() {
+	releases := arc.new_atomic(0)
+	weak := scoped_registry_owners(&releases)
+	assert releases.load() == 1
+	assert weak.upgrade() == none
 }

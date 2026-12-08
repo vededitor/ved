@@ -7,6 +7,9 @@ The registry owns the server store, subscription and per-server sorted tools and
 prompts. Tools retain shared store owners; load tickets capture weak registry
 liveness and generation identifiers. Replacing or dropping a registered load
 cancels its native lease once, even while a caller retains a shared ticket.
+Custom server destruction then releases cached tool owners, load owners and
+subscriptions. Initialization and notification callbacks consume the temporary
+load owner returned to them after the registry retains its shared task.
 Duplicate tool and prompt names keep the last response value before name sorting.
 Stale or removed-server completions cannot
 repopulate the registry. Successful loads emit the appropriate event; failed
@@ -28,10 +31,11 @@ the source diagnostics.
 conversion, prompt retrieval and the native trace-level logger. Schema normalization delegates through the typed
 `NormalizeSchema` boundary after installing the source's empty-object defaults.
 Unavailable normalization fails explicitly. Public registry enumeration produces
-owning snapshots with cloned Arc handles so callers cannot retain raw references
+an owning `ServerSnapshot` with an `entries` array and cloned Arc handles, so callers cannot retain raw references
 into a subsequently changed registry.
 
 Tests cover sorted reloads, duplicate replacement, native cancellation, stale and
-failed replies, removal, shared owners,
+failed replies, removal, exact shared-owner counts, native store release on scope
+exit after automatic initialization/event reloads, and weak-registry expiry,
 Unicode titles, authorization order, cancellation, response filtering and schema
 defaults. Imported ownership fixtures exercise owning tool definitions.
