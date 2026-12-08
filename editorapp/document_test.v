@@ -694,6 +694,85 @@ fn test_toggle_line_comment_rejects_unknown_or_read_only_text() {
 	assert rejected && document.selected_text() == '{"example": true}'
 }
 
+fn test_toggle_block_comment_preserves_backward_unicode_selection_and_crlf() {
+	original := 'fn main() {\r\n  café()\r\n  🙂\r\n}\r\n'
+	commented := 'fn main() {\r\n  /* café()\r\n  🙂 */\r\n}\r\n'
+	mut document := new_document(original.clone()) or { panic(err) }
+	mut highlights := SyntaxHighlights{}
+	document.path = 'example.v'
+	start := document.line_start(1) + 2
+	end := document.line_end(2)
+	document.select_range(end, start)
+	document.toggle_block_comment(mut highlights) or { panic(err) }
+	assert document.buffer.snapshot_value.text_with_line_endings() == commented
+	assert document.selected_text() == 'café()\n  🙂'
+	assert document.cursor == start + 3 && document.anchor == end + 3
+	assert document.undo()
+	assert document.cursor == start && document.anchor == end
+	assert document.buffer.snapshot_value.text_with_line_endings() == original
+	assert document.redo()
+	document.toggle_block_comment(mut highlights) or { panic(err) }
+	assert document.cursor == start && document.anchor == end
+	assert document.buffer.snapshot_value.text_with_line_endings() == original
+}
+
+fn test_toggle_block_comment_tracks_real_multiline_and_nested_comments() {
+	original := 'let s = "/* string */";\n// /* line */\n/* outer\n  /* inner */\n  tail */\n'
+	mut document := new_document(original.clone()) or { panic(err) }
+	mut highlights := SyntaxHighlights{}
+	document.path = 'main.rs'
+	document.set_cursor(document.line_start(3) + 7, false)
+	document.toggle_block_comment(mut highlights) or { panic(err) }
+	assert document.text() == 'let s = "/* string */";\n// /* line */\nouter\n  /* inner */\n  tail\n'
+	assert document.undo() && document.text() == original
+
+	document.set_cursor('let s = "/* '.len, false)
+	document.toggle_block_comment(mut highlights) or { panic(err) }
+	assert document.line(0) == 'let s = "/* /*  */string */";'
+	assert document.undo() && document.text() == original
+
+	document.set_cursor(document.line_end(0), false)
+	document.toggle_block_comment(mut highlights) or { panic(err) }
+	assert document.line(0) == 'let s = "/* string */";/*  */'
+	assert document.cursor == document.line_end(0) - 3 && !document.has_selection()
+	document.toggle_block_comment(mut highlights) or { panic(err) }
+	assert document.text() == original
+}
+
+fn test_toggle_v_block_comment_supports_overlapping_closer() {
+	mut document := new_document('/* disabled\n//*/\nkept') or { panic(err) }
+	mut highlights := SyntaxHighlights{}
+	document.path = 'example.v'
+	document.set_cursor(4, false)
+	document.toggle_block_comment(mut highlights) or { panic(err) }
+	assert document.text() == 'disabled\n//\nkept'
+	assert document.cursor == 1
+}
+
+fn test_toggle_block_comment_rejects_unmatched_delimiters_and_removes_shared_padding() {
+	mut document := new_document('  /* */  \nlet s = "*/";') or { panic(err) }
+	mut highlights := SyntaxHighlights{}
+	document.path = 'main.rs'
+	document.select_range(0, document.line_end(0))
+	document.toggle_block_comment(mut highlights) or { panic(err) }
+	assert document.line(0) == '    '
+	document.select_range(document.line_start(1), document.line_end(1))
+	revision := document.revision()
+	mut rejected := false
+	document.toggle_block_comment(mut highlights) or { rejected = true }
+	assert rejected && document.revision() == revision
+	assert document.selected_text() == 'let s = "*/";'
+	document.path = 'main.json'
+	rejected = false
+	document.toggle_block_comment(mut highlights) or { rejected = true }
+	assert rejected && document.revision() == revision
+	document.path = 'main.rs'
+	document.read_only = true
+	rejected = false
+	document.toggle_block_comment(mut highlights) or { rejected = true }
+	assert rejected && document.revision() == revision
+}
+
 fn test_move_lines_preserves_reversed_selection_and_crlf() {
 	original := 'top\r\nπ café\r\n🙂\r\nbottom\r\n'
 	moved := 'π café\r\n🙂\r\ntop\r\nbottom\r\n'

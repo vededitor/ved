@@ -29,6 +29,7 @@ enum SourceLanguage {
 struct LineSyntaxState implements Copy {
 mut:
 	comment_depth int
+	comment_start int
 	quote         u8
 	raw_hashes    int = -1
 }
@@ -40,6 +41,7 @@ mut:
 	revision       u32
 	state          LineSyntaxState
 	lines          [][]SyntaxSpan
+	block_comments []SelectionRange
 	bracket_cursor int = -1
 	bracket_match  ?BracketMatch
 }
@@ -62,6 +64,7 @@ pub fn (mut highlights SyntaxHighlights) prepare(document &Document, end_row int
 		highlights.revision = revision
 		highlights.state = LineSyntaxState{}
 		highlights.lines = [][]SyntaxSpan{}
+		highlights.block_comments.clear()
 		highlights.bracket_cursor = -1
 		highlights.bracket_match = none
 	}
@@ -72,7 +75,9 @@ fn (mut highlights SyntaxHighlights) extend_lines(document &Document, end_row in
 	if highlights.language == .plain { return }
 	for row in highlights.lines.len .. imin(end_row, document.line_count()) {
 		line := document.line(row)
-		highlights.lines << highlight_line(&line, highlights.language, mut highlights.state)
+		defer { drop_owned(line) }
+		highlights.lines << highlight_line(&line, document.line_start(row), highlights.language,
+			mut highlights.state, mut highlights.block_comments)
 	}
 }
 
@@ -215,7 +220,7 @@ fn number_end(line &string, start int, language SourceLanguage) int {
 	return at
 }
 
-fn block_comment_end(line &string, start int, mut state LineSyntaxState) int {
+fn block_comment_end(line &string, start int, language SourceLanguage, mut state LineSyntaxState) int {
 	mut at := start
 	for at < line.len {
 		ch := (*line)[at]
@@ -224,7 +229,9 @@ fn block_comment_end(line &string, start int, mut state LineSyntaxState) int {
 			state.comment_depth--
 			at += 2
 			if state.comment_depth == 0 { break }
-		} else if ch == `/` && next == `*` {
+		} else if ch == `/` && next == `*`
+			&& (language != .vlang || syntax_byte(line, at + 2) != `/`) {
+			// V gives the closing marker precedence in the /*/ idiom.
 			state.comment_depth++
 			at += 2
 		} else {
@@ -307,7 +314,8 @@ fn string_start(line &string, start int, language SourceLanguage, mut state Line
 	return start
 }
 
-fn highlight_line(line &string, language SourceLanguage, mut state LineSyntaxState) []SyntaxSpan {
+fn highlight_line(line &string, line_start int, language SourceLanguage, mut state LineSyntaxState,
+	mut block_comments []SelectionRange) []SyntaxSpan {
 	mut spans := []SyntaxSpan{}
 	mut at := 0
 	for at < line.len {
@@ -315,18 +323,23 @@ fn highlight_line(line &string, language SourceLanguage, mut state LineSyntaxSta
 		ch := (*line)[start]
 		next := syntax_byte(line, start + 1)
 		mut kind := SyntaxKind.plain
-		if state.comment_depth > 0 {
-			at = block_comment_end(line, start, mut state)
+		if state.comment_depth > 0 || (state.quote == 0 && language != .json && ch == `/` && next == `*`) {
+			mut content := start
+			if state.comment_depth == 0 {
+				state.comment_depth = 1
+				state.comment_start = line_start + start
+				content += 2
+			}
+			at = block_comment_end(line, content, language, mut state)
+			if state.comment_depth == 0 {
+				block_comments << SelectionRange{ start: state.comment_start, end: line_start + at }
+			}
 			kind = .comment
 		} else if state.quote != 0 {
 			at = string_end(line, start, mut state)
 			kind = .string_literal
 		} else if language != .json && ch == `/` && next == `/` {
 			at = line.len
-			kind = .comment
-		} else if language != .json && ch == `/` && next == `*` {
-			state.comment_depth = 1
-			at = block_comment_end(line, start + 2, mut state)
 			kind = .comment
 		} else if language == .rust && (ch == `'` || (ch == `b` && next == `'`)) {
 			quote := if ch == `b` { start + 1 } else { start }

@@ -648,7 +648,23 @@ xdotool key --clearmodifiers Return ctrl+c
 wait_for_clipboard 'HttpServer2Name'
 xdotool key --clearmodifiers ctrl+z ctrl+c
 wait_for_clipboard 'http_server_2_name'
-xdotool key --clearmodifiers ctrl+q d
+block_file="$test_directory/block.v"
+printf 'value := 42\n' > "$block_file"
+xdotool key --clearmodifiers ctrl+o
+xdotool type --clearmodifiers --delay 15 "$block_file"
+xdotool key --clearmodifiers Return
+wait_for_tab block.v
+xdotool key --clearmodifiers ctrl+Home shift+End ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Toggle Block Comment'
+xdotool key --clearmodifiers Return ctrl+a ctrl+c
+wait_for_clipboard '/* value := 42 */'
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Toggle Block Comment'
+xdotool key --clearmodifiers Return ctrl+a ctrl+c
+wait_for_clipboard 'value := 42'
+xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
+wait_for_clipboard '/* value := 42 */'
+xdotool key --clearmodifiers ctrl+shift+z ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi
     sleep 0.05

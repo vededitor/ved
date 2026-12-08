@@ -106,6 +106,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Remove duplicate lines ignoring case | **Remove Duplicate Lines (Ignore Case)** in the Command Palette |
 | Trim trailing spaces and tabs | **Trim Trailing Whitespace** in the Command Palette |
 | Toggle line comments | Ctrl+/ |
+| Toggle block comments in V and Rust | **Toggle Block Comment** in the Command Palette |
 | Mouse selection | Click, drag, Shift+click, double-click for a word, or triple-click for a line |
 | Select whole lines | Ctrl+I, or click or drag in the line-number gutter |
 | Select the word at the caret | **Select Word** in the Command Palette |
@@ -133,6 +134,11 @@ selected. One Undo restores the original text and caret or selection.
 and **Convert to Pascal Case** use the same selection and Undo behavior.
 For example, `HTTPServer2Name` becomes `http_server_2_name` in snake case.
 Multiline selections keep each line's leading and trailing whitespace.
+
+**Toggle Block Comment** removes the markers around an existing comment or
+wraps selected text in `/* … */`. With a caret outside a comment, it inserts
+an empty comment and places the caret inside. One Undo restores the original
+text and selection.
 
 The **Command Palette** lists editor actions and their shortcuts. Type part of
 a command name to filter the list, then use the arrow keys and Enter or click a
@@ -920,6 +926,12 @@ digit boundaries, combining marks, CRLF documents, and backward selections.
 The macOS AppKit suite, ownership checks, and ASan/UBSan passed with unmodified
 upstream **V 0.5.3 7d02ab2** at source revision
 `7d02ab2a96a062e34d64a5f0013309f479e7b9d2`.
+
+Block commenting passed the macOS AppKit and live Linux arm64 X11 suites.
+The document tests covered multiline comments, nested delimiters, V's
+`//*/` idiom, Rust strings, backward selections, and CRLF. Ownership checks
+and ASan/UBSan passed with unmodified upstream **V 0.5.3 fbd598e** at source
+revision `fbd598e6a08cd5d7d568510f2495b5dd9aeee584`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

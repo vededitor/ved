@@ -64,6 +64,7 @@ const command_specs = [
 	CommandSpec{ .refresh_project, 'Refresh Project Tree', 'F5' },
 	CommandSpec{ .toggle_wrap, 'Toggle Soft Wrap', 'Ctrl+Alt+Z' },
 	CommandSpec{ .toggle_comment, 'Toggle Line Comment', 'Ctrl+/' },
+	CommandSpec{ .toggle_block_comment, 'Toggle Block Comment', '' },
 	CommandSpec{ .newline_above, 'Newline Above', 'Ctrl+Shift+Enter' },
 	CommandSpec{ .newline_below, 'Newline Below', 'Ctrl+Enter' },
 	CommandSpec{ .convert_indentation_to_spaces, 'Convert Indentation to Spaces', '' },

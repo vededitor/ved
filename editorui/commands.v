@@ -57,6 +57,7 @@ enum EditorCommand {
 	refresh_project
 	toggle_wrap
 	toggle_comment
+	toggle_block_comment
 	newline_above
 	newline_below
 	convert_indentation_to_spaces
@@ -283,6 +284,11 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			return
 		}
 		.toggle_comment { editor.tabs[active].document.toggle_line_comment() or { editor.report(err.msg()) } }
+		.toggle_block_comment {
+			editor.tabs[active].document.toggle_block_comment(mut editor.tabs[active].highlights) or {
+				editor.report(err.msg())
+			}
+		}
 		.newline_above, .newline_below {
 			editor.tabs[active].document.insert_adjacent_line(command == .newline_below) or { editor.report(err.msg()) }
 		}

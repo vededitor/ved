@@ -75,3 +75,108 @@ fn (d &Document) comment_rows(rows LineRows, marker &string) []CommentRow {
 	}
 	return targets
 }
+
+pub fn (mut d Document) toggle_block_comment(mut highlights SyntaxHighlights) ! {
+	if d.read_only { return error('The document is read-only.') }
+	language := source_language(&d.path)
+	if language !in [.vlang, .rust] {
+		return error('Block comments are unavailable for this file type.')
+	}
+	range := d.selection_range()
+	if comment := highlights.block_comment_at(&d, range) {
+		d.remove_block_comment(comment, language)
+		return
+	}
+	content := d.text_range(range.start, range.end)
+	defer { drop_owned(content) }
+	// Inside the inserted block, delimiters still count even if the original
+	// code contained them in string literals or line comments.
+	mut state := LineSyntaxState{ comment_depth: 1 }
+	block_comment_end(&content, 0, language, mut state)
+	if state.comment_depth != 1 {
+		return error('The selection contains an unmatched block comment delimiter.')
+	}
+
+	opening := '/* '
+	closing := ' */'
+	start := range.start + opening.len
+	end := range.end + opening.len
+	selection := if d.cursor < d.anchor {
+		SelectionState{ cursor: start, anchor: end }
+	} else {
+		SelectionState{ cursor: end, anchor: start }
+	}
+	if range.start == range.end {
+		d.apply_separate_edits([tb.TextEdit{
+			range: tb.Range[int]{ start: range.start, end: range.end }
+			text: '/*  */'.to_owned()
+		}], selection)
+	} else {
+		d.apply_separate_edits([
+			tb.TextEdit{
+				range: tb.Range[int]{ start: range.start, end: range.start }
+				text: opening.clone()
+			},
+			tb.TextEdit{
+				range: tb.Range[int]{ start: range.end, end: range.end }
+				text: closing.clone()
+			},
+		], selection)
+	}
+}
+
+fn (mut highlights SyntaxHighlights) block_comment_at(document &Document, selection SelectionRange) ?SelectionRange {
+	highlights.prepare(document, document.position(selection.end).row + 1)
+	// A caret or a partial selection can sit several lines before the closer.
+	for highlights.state.comment_depth > 0 && highlights.state.comment_start <= selection.start
+		&& highlights.lines.len < document.line_count() {
+		highlights.extend_lines(document, highlights.lines.len + 1)
+	}
+
+	mut first := 0
+	mut last := highlights.block_comments.len
+	for first < last {
+		middle := (first + last) / 2
+		if highlights.block_comments[middle].end <= selection.start {
+			first = middle + 1
+		} else {
+			last = middle
+		}
+	}
+	if first == highlights.block_comments.len { return none }
+	comment := highlights.block_comments[first]
+	if comment.start <= selection.start && comment.end >= selection.end { return comment }
+	text := &document.buffer.snapshot_value.visible_text
+	if selection.start <= comment.start && comment.end <= selection.end
+		&& comment_padding(text, selection.start, comment.start)
+		&& comment_padding(text, comment.end, selection.end) {
+		return comment
+	}
+	return none
+}
+
+fn comment_padding(text &string, start int, end int) bool {
+	for i in start .. end {
+		if (*text)[i] !in [` `, `\t`, `\n`, `\r`, `\f`, `\v`] { return false }
+	}
+	return true
+}
+
+fn (mut d Document) remove_block_comment(comment SelectionRange, language SourceLanguage) {
+	text := &d.buffer.snapshot_value.visible_text
+	mut start := comment.start + 2
+	mut end := comment.end - 2
+	// Rust doc comments have a third marker byte. Keep extra stars in ordinary
+	// comments such as /*** text */.
+	if language == .rust && start < end {
+		if (*text)[start] == `!` || ((*text)[start] == `*` && (*text)[start + 1] != `*`) {
+			start++
+		}
+	}
+	if start < end && (*text)[start] == ` ` { start++ }
+	if start < end && (*text)[end - 1] == ` ` { end-- }
+	d.apply_edits_preserving_selection([
+		tb.TextEdit{ range: tb.Range[int]{ start: comment.start, end: start } },
+		tb.TextEdit{ range: tb.Range[int]{ start: end, end: comment.end } },
+	])
+}

@@ -184,6 +184,7 @@ fn main() {
 	check_select_line() or { panic(err) }
 	check_cut_line_without_clipboard() or { panic(err) }
 	check_line_comment_keys(&root) or { panic(err) }
+	check_block_comment_palette(&root) or { panic(err) }
 	check_word_edit_keys() or { panic(err) }
 	check_subword_navigation() or { panic(err) }
 	check_reload(&root) or { panic(err) }
