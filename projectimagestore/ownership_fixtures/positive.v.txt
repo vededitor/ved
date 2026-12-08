@@ -1,0 +1,5 @@
+module main
+import projectimagestore
+import sync.arc
+fn make_image() projectimagestore.ImageEntity {return projectimagestore.new_image(projectimagestore.image_id(1) or{panic(err)},arc.new(projectimagestore.File{path:"owned".clone()}),arc.new(projectimagestore.Image{content:[u8(1)]}),none)}
+fn main(){image:=make_image();weak:=image.downgrade();copy:=weak.upgrade() or{panic("dropped")};snapshot:=copy.snapshot();assert snapshot.file.get().path=="owned";assert image.snapshot().image.get().content==[u8(1)]}

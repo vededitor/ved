@@ -1,0 +1,10 @@
+module main
+import predictionanthropic
+import anthropicclient
+fn main() {
+	model := 'claude'.to_owned()
+	messages := [anthropicclient.Message{role:.user,content:[anthropicclient.RequestContent{kind:.text,text:'owned prompt'.to_owned()}]}]
+	request := predictionanthropic.completion_request(&model,8192,messages)
+	println(messages.len) // expected: use of moved value: `messages`
+	println(request.model)
+}

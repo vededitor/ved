@@ -1,0 +1,12 @@
+module main
+import predictionmetricscli
+fn main() {
+	args := predictionmetricscli.new_arguments(['base.txt'.to_owned()])
+	flag := '--base'
+	value := args.string_arg(0,&flag)!
+	assert value.text=='base.txt'
+	base := 'before\n'.to_owned()
+	patch := '@@ -1 +1 @@\n-before\n+after\n'.to_owned()
+	assert predictionmetricscli.apply_patch_to_excerpt(&base,&patch,0,none)! == 'after\n'
+	assert base=='before\n' && patch.contains('-before')
+}

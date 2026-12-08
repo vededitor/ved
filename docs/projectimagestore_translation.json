@@ -1,0 +1,469 @@
+{
+  "module": "projectimagestore",
+  "rank": 445,
+  "source_path": "crates/project/src/image_store.rs",
+  "source_blob": "cb922da7681ef8f1fb1499c71ea5ec7f171c5ea1",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      978
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "to_proto",
+      "rust_owner": "impl ImageId",
+      "source_line": 27,
+      "file": "projectimagestore/types.v",
+      "symbols": [
+        "ImageId.to_proto"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Display for ImageId",
+      "source_line": 33,
+      "file": "projectimagestore/types.v",
+      "symbols": [
+        "ImageId.str"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<NonZeroU64> for ImageId",
+      "source_line": 39,
+      "file": "projectimagestore/types.v",
+      "symbols": [
+        "image_id_from_nonzero"
+      ]
+    },
+    {
+      "rust": "from_color_type",
+      "rust_owner": "impl ImageColorInfo",
+      "source_line": 82,
+      "file": "projectimagestore/types.v",
+      "symbols": [
+        "color_info"
+      ]
+    },
+    {
+      "rust": "bits_per_pixel",
+      "rust_owner": "impl ImageColorInfo",
+      "source_line": 105,
+      "file": "projectimagestore/types.v",
+      "symbols": [
+        "ImageColorInfo.bits_per_pixel"
+      ]
+    },
+    {
+      "rust": "load",
+      "rust_owner": "impl Asset for ProjectImageAsset",
+      "source_line": 130,
+      "file": "projectimagestore/image.v",
+      "symbols": [
+        "load_project_image_asset"
+      ]
+    },
+    {
+      "rust": "project_image_source",
+      "rust_owner": "free",
+      "source_line": 150,
+      "file": "projectimagestore/image.v",
+      "symbols": [
+        "project_image_source"
+      ]
+    },
+    {
+      "rust": "compute_metadata_from_bytes",
+      "rust_owner": "impl ImageItem",
+      "source_line": 158,
+      "file": "projectimagestore/image.v",
+      "symbols": [
+        "compute_metadata_from_bytes"
+      ]
+    },
+    {
+      "rust": "load_image_metadata",
+      "rust_owner": "impl ImageItem",
+      "source_line": 189,
+      "file": "projectimagestore/image.v",
+      "symbols": [
+        "load_image_metadata"
+      ]
+    },
+    {
+      "rust": "project_path",
+      "rust_owner": "impl ImageItem",
+      "source_line": 207,
+      "file": "projectimagestore/image.v",
+      "symbols": [
+        "ImageEntity.project_path"
+      ]
+    },
+    {
+      "rust": "abs_path",
+      "rust_owner": "impl ImageItem",
+      "source_line": 214,
+      "file": "projectimagestore/image.v",
+      "symbols": [
+        "ImageEntity.abs_path"
+      ]
+    },
+    {
+      "rust": "file_updated",
+      "rust_owner": "impl ImageItem",
+      "source_line": 218,
+      "file": "projectimagestore/image.v",
+      "symbols": [
+        "ImageEntity.file_updated"
+      ]
+    },
+    {
+      "rust": "reload",
+      "rust_owner": "impl ImageItem",
+      "source_line": 242,
+      "file": "projectimagestore/image.v",
+      "symbols": [
+        "ImageEntity.reload"
+      ]
+    },
+    {
+      "rust": "is_image_file",
+      "rust_owner": "free",
+      "source_line": 266,
+      "file": "projectimagestore/image.v",
+      "symbols": [
+        "is_image_file"
+      ]
+    },
+    {
+      "rust": "try_open",
+      "rust_owner": "impl ProjectItem for ImageItem",
+      "source_line": 286,
+      "file": "projectimagestore/image.v",
+      "symbols": [
+        "try_open"
+      ]
+    },
+    {
+      "rust": "entry_id",
+      "rust_owner": "impl ProjectItem for ImageItem",
+      "source_line": 306,
+      "file": "projectimagestore/image.v",
+      "symbols": [
+        "ImageEntity.entry_id"
+      ]
+    },
+    {
+      "rust": "project_path",
+      "rust_owner": "impl ProjectItem for ImageItem",
+      "source_line": 310,
+      "file": "projectimagestore/image.v",
+      "symbols": [
+        "ImageEntity.item_project_path"
+      ]
+    },
+    {
+      "rust": "is_dirty",
+      "rust_owner": "impl ProjectItem for ImageItem",
+      "source_line": 314,
+      "file": "projectimagestore/image.v",
+      "symbols": [
+        "ImageEntity.is_dirty"
+      ]
+    },
+    {
+      "rust": "open_image",
+      "rust_owner": "trait ImageStoreImpl",
+      "source_line": 320,
+      "file": "projectimagestore/store.v",
+      "symbols": [
+        "ImageStore.open_image"
+      ]
+    },
+    {
+      "rust": "reload_images",
+      "rust_owner": "trait ImageStoreImpl",
+      "source_line": 327,
+      "file": "projectimagestore/store.v",
+      "symbols": [
+        "ImageStore.reload_images"
+      ]
+    },
+    {
+      "rust": "as_local",
+      "rust_owner": "trait ImageStoreImpl",
+      "source_line": 333,
+      "file": "projectimagestore/store.v",
+      "symbols": [
+        "ImageStore.as_local"
+      ]
+    },
+    {
+      "rust": "as_remote",
+      "rust_owner": "trait ImageStoreImpl",
+      "source_line": 334,
+      "file": "projectimagestore/store.v",
+      "symbols": [
+        "ImageStore.as_remote"
+      ]
+    },
+    {
+      "rust": "local",
+      "rust_owner": "impl ImageStore",
+      "source_line": 370,
+      "file": "projectimagestore/store.v",
+      "symbols": [
+        "local"
+      ]
+    },
+    {
+      "rust": "remote",
+      "rust_owner": "impl ImageStore",
+      "source_line": 396,
+      "file": "projectimagestore/store.v",
+      "symbols": [
+        "remote"
+      ]
+    },
+    {
+      "rust": "images",
+      "rust_owner": "impl ImageStore",
+      "source_line": 416,
+      "file": "projectimagestore/store.v",
+      "symbols": [
+        "ImageStore.images"
+      ]
+    },
+    {
+      "rust": "get",
+      "rust_owner": "impl ImageStore",
+      "source_line": 422,
+      "file": "projectimagestore/store.v",
+      "symbols": [
+        "ImageStore.get"
+      ]
+    },
+    {
+      "rust": "get_by_path",
+      "rust_owner": "impl ImageStore",
+      "source_line": 428,
+      "file": "projectimagestore/store.v",
+      "symbols": [
+        "ImageStore.get_by_path"
+      ]
+    },
+    {
+      "rust": "open_image",
+      "rust_owner": "impl ImageStore",
+      "source_line": 433,
+      "file": "projectimagestore/store.v",
+      "symbols": [
+        "ImageStore.open_image"
+      ]
+    },
+    {
+      "rust": "wait_for_loading_image",
+      "rust_owner": "impl ImageStore",
+      "source_line": 487,
+      "file": "projectimagestore/types.v",
+      "symbols": [
+        "wait_for_loading_image"
+      ]
+    },
+    {
+      "rust": "reload_images",
+      "rust_owner": "impl ImageStore",
+      "source_line": 503,
+      "file": "projectimagestore/store.v",
+      "symbols": [
+        "ImageStore.reload_images"
+      ]
+    },
+    {
+      "rust": "add_image",
+      "rust_owner": "impl ImageStore",
+      "source_line": 515,
+      "file": "projectimagestore/store.v",
+      "symbols": [
+        "ImageStore.add_image"
+      ]
+    },
+    {
+      "rust": "on_image_event",
+      "rust_owner": "impl ImageStore",
+      "source_line": 523,
+      "file": "projectimagestore/store.v",
+      "symbols": [
+        "ImageStore.on_image_event"
+      ]
+    },
+    {
+      "rust": "handle_create_image_for_peer",
+      "rust_owner": "impl ImageStore",
+      "source_line": 538,
+      "file": "projectimagestore/store.v",
+      "symbols": [
+        "ImageStore.handle_create_image_for_peer"
+      ]
+    },
+    {
+      "rust": "wait_for_remote_image",
+      "rust_owner": "impl RemoteImageStore",
+      "source_line": 564,
+      "file": "projectimagestore/store.v",
+      "symbols": [
+        "ImageStore.wait_for_remote_image"
+      ]
+    },
+    {
+      "rust": "handle_create_image_for_peer",
+      "rust_owner": "impl RemoteImageStore",
+      "source_line": 582,
+      "file": "projectimagestore/store.v",
+      "symbols": [
+        "ImageStore.remote_create_image"
+      ]
+    },
+    {
+      "rust": "open_image",
+      "rust_owner": "impl ImageStoreImpl for Entity<LocalImageStore>",
+      "source_line": 669,
+      "file": "projectimagestore/store.v",
+      "symbols": [
+        "local_open_image"
+      ]
+    },
+    {
+      "rust": "reload_images",
+      "rust_owner": "impl ImageStoreImpl for Entity<LocalImageStore>",
+      "source_line": 717,
+      "file": "projectimagestore/store.v",
+      "symbols": [
+        "LocalImageStore.reload_images"
+      ]
+    },
+    {
+      "rust": "as_local",
+      "rust_owner": "impl ImageStoreImpl for Entity<LocalImageStore>",
+      "source_line": 732,
+      "file": "projectimagestore/store.v",
+      "symbols": [
+        "LocalImageStore.as_local"
+      ]
+    },
+    {
+      "rust": "as_remote",
+      "rust_owner": "impl ImageStoreImpl for Entity<LocalImageStore>",
+      "source_line": 736,
+      "file": "projectimagestore/store.v",
+      "symbols": [
+        "LocalImageStore.as_remote"
+      ]
+    },
+    {
+      "rust": "open_image",
+      "rust_owner": "impl ImageStoreImpl for Entity<RemoteImageStore>",
+      "source_line": 742,
+      "file": "projectimagestore/store.v",
+      "symbols": [
+        "remote_open_image"
+      ]
+    },
+    {
+      "rust": "reload_images",
+      "rust_owner": "impl ImageStoreImpl for Entity<RemoteImageStore>",
+      "source_line": 776,
+      "file": "projectimagestore/store.v",
+      "symbols": [
+        "RemoteImageStore.reload_images"
+      ]
+    },
+    {
+      "rust": "as_local",
+      "rust_owner": "impl ImageStoreImpl for Entity<RemoteImageStore>",
+      "source_line": 786,
+      "file": "projectimagestore/store.v",
+      "symbols": [
+        "RemoteImageStore.as_local"
+      ]
+    },
+    {
+      "rust": "as_remote",
+      "rust_owner": "impl ImageStoreImpl for Entity<RemoteImageStore>",
+      "source_line": 790,
+      "file": "projectimagestore/store.v",
+      "symbols": [
+        "RemoteImageStore.as_remote"
+      ]
+    },
+    {
+      "rust": "subscribe_to_worktree",
+      "rust_owner": "impl LocalImageStore",
+      "source_line": 796,
+      "file": "projectimagestore/store.v",
+      "symbols": [
+        "ImageStore.subscribe_to_worktree"
+      ]
+    },
+    {
+      "rust": "local_worktree_entries_changed",
+      "rust_owner": "impl LocalImageStore",
+      "source_line": 807,
+      "file": "projectimagestore/store.v",
+      "symbols": [
+        "ImageStore.local_worktree_entries_changed"
+      ]
+    },
+    {
+      "rust": "local_worktree_entry_changed",
+      "rust_owner": "impl LocalImageStore",
+      "source_line": 819,
+      "file": "projectimagestore/store.v",
+      "symbols": [
+        "ImageStore.local_worktree_entry_changed"
+      ]
+    },
+    {
+      "rust": "image_changed_file",
+      "rust_owner": "impl LocalImageStore",
+      "source_line": 925,
+      "file": "projectimagestore/store.v",
+      "symbols": [
+        "ImageStore.image_changed_file"
+      ]
+    },
+    {
+      "rust": "create_gpui_image",
+      "rust_owner": "free",
+      "source_line": 952,
+      "file": "projectimagestore/image.v",
+      "symbols": [
+        "create_gpui_image"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 452,
+      "text": "// If the given path is already being loaded, then wait for that existing"
+    },
+    {
+      "source_line": 453,
+      "text": "// task to complete and return the same image."
+    },
+    {
+      "source_line": 456,
+      "text": "// Otherwise, record the fact that this path is now being loaded."
+    },
+    {
+      "source_line": 468,
+      "text": "// Record the fact that the image is no longer loading."
+    },
+    {
+      "source_line": 665,
+      "text": "// TODO: subscribe to worktree and update image contents or at least mark as dirty on file changes"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 076d37f",
+    "launcher_version": "V 0.5.3 076d37f",
+    "revision": "076d37f0e3a365a2edf523bf477f37d21844a12c",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "076d37f",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e",
+    "ownership_executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch18.py": "288583ac9b411a55b61394bc1172ed9a3ec6cb64d87a4893a89aec1b69396fdb",
+    "scripts/audit_top800_after400_batch18.py": "5e7f8a13f90c66d0407c86f62f530f495741c5dd889dee117af7ca89f4995ea3",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/predictionmetricscli_translation.json": "4c036efb0317af042340976ed1fd7042675a4630d862e7bdb4ec1ce0c3f4100e"
+  },
+  "source_audit": {
+    "rank": 456,
+    "module": "predictionmetricscli",
+    "source_path": "crates/edit_prediction_metrics/src/main.rs",
+    "source_blob": "8c2d23774f2d3f86af0d3c2271c4e0bdbbcf0402",
+    "production_functions": 24,
+    "production_comment_tokens": 4,
+    "passed": true
+  },
+  "module": {
+    "rank": 456,
+    "module": "predictionmetricscli",
+    "source_path": "crates/edit_prediction_metrics/src/main.rs",
+    "source_blob": "8c2d23774f2d3f86af0d3c2271c4e0bdbbcf0402",
+    "production_functions": 24,
+    "production_comment_tokens": 4,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "predictionmetricscli/cli_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "predictionmetricscli/ownership_fixtures/argument_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch18/predictionmetricscli/predictionmetricscli_argument_move.v:8:10: error: use of moved value: `value`; move occurs because `value` has type `predictionmetricscli.ArgumentValue`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "keptrate": {
+        "keptrate/kept_rate.v": "4960c91ba011988dd21f4854ff01c7342a18c4930502e927fa5c5c9e05f267b5",
+        "keptrate/kept_rate_test.v": "a61a4565f29add3b95105fc708ea95917fbe16c9e43a8fc820663b0d0202b6ac",
+        "keptrate/lcs.v": "d803f77263d2d0ab61f764b736c9769b9e5d932a841f61e17199551e3d13edd2",
+        "keptrate/ownership_fixtures/moved_result.v.txt": "c9adf2467fb23052a5f008d2039a1603fef96de46f443ad2982d13201dca0b42",
+        "keptrate/ownership_fixtures/positive_borrow.v.txt": "18f1e82f1aafe71bbfd9fd2f864e4f4879817f89bfe3bb8a3e3e97998f69f36a",
+        "keptrate/source_comments.v": "3a4bed1c604318b7d224321f279aba9c952fcd2afbc3202be82706b7e4b95d06",
+        "keptrate/unicode.v": "7513fb7730f0969a3cac99f28748378006d56f96109d93ec8f1477852410090d",
+        "keptrate/units.v": "f7be4f1d740f3c5abc20e37e121c0d836f4460061900b51c8e2bdb176e5f8157"
+      },
+      "patchmetrics": {
+        "patchmetrics/adapters.v": "a73bc60a2638f4e02e1a0d95268dcce1e65cd03707b02389f3ba64cc6456315c",
+        "patchmetrics/metrics.v": "a1ed19754c5677c3ce6db9182de4defd6ac15f6b52d16bbeb11c635581bc5968",
+        "patchmetrics/metrics_test.v": "b6da47c07fabafe81f3f0140a1e01501655730d93b50561b27c7c8bc59038678",
+        "patchmetrics/ownership_fixtures/moved_counts.v.txt": "85e363b33605022df1803ddde7b4a931786ce1e2b24a207227f63e54e832b379",
+        "patchmetrics/source_comments.v": "3e3f3a2c4c85a503de8349719eea2c0adc6d9f2780a2dcaf80b34904b4639c93"
+      },
+      "predictionjumps": {
+        "predictionjumps/metrics.v": "22ec0ea6787b3ac96ae5467d2aac4c9fc4716dd9c44d6493a46b3be05bff6820",
+        "predictionjumps/metrics_test.v": "41a6d30355833d09c7c81c9bfa54d1c53bad9296bebe2e5e29e399191829f4d0",
+        "predictionjumps/ownership_fixtures/escaping_tail.v.txt": "5aa57709d98997a44911967b2020c8f70a4c1795d78dac1946658f1c8b4ba3cd",
+        "predictionjumps/ownership_fixtures/moved_excerpt.v.txt": "bcbb0d1de34e1d9af7dfefc144063e376e022c5df0494a73689b15f9c81ad153",
+        "predictionjumps/ownership_fixtures/positive_borrow.v.txt": "2917d95f89841e72ee3481ed156fef2b7eb9a1be509df7030e075dad33b70deb",
+        "predictionjumps/patch_adapter.v": "ed34a45a263c3b202c7eb73165ab09bdbe925995ad11bdeb56a6a02c05cf1537",
+        "predictionjumps/source_comments.v": "343297594a984223494657e66495ac2a01f4233ed279389d51265ab75f882368"
+      },
+      "reorderpatch": {
+        "reorderpatch/ownership_fixtures/moved_patch.v.txt": "e27c2b9f3245c24fe07583a3c5ebdfa8e298dc3cedb2d1e47040617f37e56152",
+        "reorderpatch/patch.v": "043dcd3eb2317612cb8ec9b210e1b48a6d6c82d014108aca10426dd4c8855186",
+        "reorderpatch/patch_test.v": "f97b120fcb1a88369f4d82825f59c38fb67e2d5a192ef6a6623d3fb684b7ba02",
+        "reorderpatch/source_comments.v": "61c358196e9f1d4650eac6dcce567aa73710464efe3217245c7f4b03311f2221"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "predictionmetricscli/ownership_fixtures/positive_patch.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "predictionmetricscli/cli.v": "8fc053146ba2901401565c2b5e34b9aa5ebb570d9470ae55a05cd9ac9417c53c",
+    "predictionmetricscli/cli_test.v": "e298e7194c4373767de207f13047b1a1ef8682bff008baa1bed737bc4e317592",
+    "predictionmetricscli/ownership_fixtures/argument_move.v.txt": "6b6821ca885766721b7e3703819285395a1761e8d954f7fd1b10b950486138ec",
+    "predictionmetricscli/ownership_fixtures/positive_patch.v.txt": "a868faa0580aca45f161d648f34b34de457ab0ed182a0a372b88eb3793b320db",
+    "predictionmetricscli/patch.v": "e5d924b0a01cd5ad979ee9e347cb25245c4da495d30c59e724b45d0ef3254f71",
+    "predictionmetricscli/report.v": "8d51413becd7de03772bf6c1241d812ad3459bc2185e1d77b0f2ac883103e322"
+  }
+}

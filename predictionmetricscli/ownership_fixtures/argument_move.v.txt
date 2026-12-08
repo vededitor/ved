@@ -1,0 +1,10 @@
+module main
+import predictionmetricscli
+fn main() {
+ args := predictionmetricscli.new_arguments(['owned argument'.to_owned()])
+ flag := '--base'
+ value := args.string_arg(0,&flag)!
+ moved := value
+ println(value.text) // expected: use of moved value: `value`
+ println(moved.text)
+}

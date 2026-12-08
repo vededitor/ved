@@ -1,0 +1,11 @@
+module main
+import tabswitcher
+import sync.arc
+fn consume(tab tabswitcher.TabMatch) { assert tab.detail == 1 }
+fn main() {
+ pane := arc.new(tabswitcher.Identity{id: 1})
+ item := arc.new(tabswitcher.Identity{id: 2})
+ tab := tabswitcher.TabMatch{pane: pane.downgrade() item: item.clone() detail: 1}
+ consume(tab)
+ println(tab.detail) // expected: use of moved value: `tab`
+}

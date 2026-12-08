@@ -1,0 +1,144 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 076d37f",
+    "launcher_version": "V 0.5.3 076d37f",
+    "revision": "076d37f0e3a365a2edf523bf477f37d21844a12c",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "076d37f",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e",
+    "ownership_executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch18.py": "288583ac9b411a55b61394bc1172ed9a3ec6cb64d87a4893a89aec1b69396fdb",
+    "scripts/audit_top800_after400_batch18.py": "5e7f8a13f90c66d0407c86f62f530f495741c5dd889dee117af7ca89f4995ea3",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/predictionanthropic_translation.json": "fe2ecb5b8bee6a54b05745c9ebb666c21bf93d5063866c2edf7818e651a32f41"
+  },
+  "source_audit": {
+    "rank": 455,
+    "module": "predictionanthropic",
+    "source_path": "crates/edit_prediction_cli/src/anthropic_client.rs",
+    "source_blob": "e9a4355abf8dd31826533c7685dfd980f3947325",
+    "production_functions": 24,
+    "production_comment_tokens": 14,
+    "passed": true
+  },
+  "module": {
+    "rank": 455,
+    "module": "predictionanthropic",
+    "source_path": "crates/edit_prediction_cli/src/anthropic_client.rs",
+    "source_blob": "e9a4355abf8dd31826533c7685dfd980f3947325",
+    "production_functions": 24,
+    "production_comment_tokens": 14,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "predictionanthropic/client_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "predictionanthropic/ownership_fixtures/message_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch18/predictionanthropic/predictionanthropic_message_move.v:8:10: error: use of moved value: `messages`; move occurs because `messages` has type `[]anthropicclient.Message`, which does not implement `Copy`; value moved into function `predictionanthropic.completion_request`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "anthropicclient": {
+        "anthropicclient/behavior_test.v": "7e7f17ec0580c2fab95bf982e4aad786495fff91af4e8b049c243ffd9a3501f8",
+        "anthropicclient/http.v": "06589d226aa5c158a4c1740d49e99d3ea5c56e6f33453732f3f69a49f41f96bd",
+        "anthropicclient/lifetime_counters.h": "b57e1becc9282f7e6d0252ea61e284ee9e4468e3728556a38f4efee9b6d9d131",
+        "anthropicclient/models.v": "a08216c462de0d8dfae4c022b5dec27698b8b9c1a6f0533dc955b6ec49590457",
+        "anthropicclient/ownership_fixtures/model_escape.v.txt": "5da4e93b57c357ae698281d8db2d0fbb66a4a68965fc89c65fb85550c3ba3bff",
+        "anthropicclient/ownership_fixtures/positive.v.txt": "15e4171be959f48af1571e8f5da794a5a3af1f23730350fd501bb4f43e8f1ef4",
+        "anthropicclient/ownership_fixtures/request_move.v.txt": "5c4209e88fa1e8fb5c8b294ac7616946f907156005bf1c64f90123b6b462d71d",
+        "anthropicclient/requests_errors.v": "c685f5c841538c779d3a49e76ce994c0cd16c7de6e1462681eec6a15ef2f3846",
+        "anthropicclient/source_comments.v": "4c8c7b563a8ae26e6dfdeff2ab60be9dc4105fcdc9f724a747689bd75bb4b857",
+        "anthropicclient/types.v": "efac803866ce744f7c33db2cc5f1e571a484d3e191a4a82c53790f8c0106f3fa"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "predictionanthropic/ownership_fixtures/positive_request.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "predictionanthropic/batches.v": "47da9b30bc6e86ea17c97e3bf7848160ff51023ef93553b3d550508458498669",
+    "predictionanthropic/client.v": "49b0407b1a9268a21afb997e247832e2402a5a297815a0bbf47bcb6f5deb5781",
+    "predictionanthropic/client_test.v": "9308c6d6b35218c4a7bf9aed017f38ac57460e36e593a320f1da674d5e750295",
+    "predictionanthropic/hash.v": "32f1d80b749b5676b516e18ffb85744eccc58b334ebee8b480840a429288f1fb",
+    "predictionanthropic/missing_host.v": "8cac603e7bdee4244096fcee51437a7a8209ac18513bc3ee3ea9005dd359e3d5",
+    "predictionanthropic/ownership_fixtures/message_move.v.txt": "1cd7ce1a154dfc0250c1f0a66d7bfe5ce5b3966ff49c43e0eede5be5bfc4137f",
+    "predictionanthropic/ownership_fixtures/positive_request.v.txt": "8cbac92ed5fdc4a002c920b8ba26507b9f24cfb392591c74c78a5b8fd878ff0d",
+    "predictionanthropic/test_release.h": "a2822ac4fe6eb9568431c3666b042573052d6ba353f376dc8cfce7c86a5697a2",
+    "predictionanthropic/types.v": "c8d52bc50901e8a78e1dcee873a861f50e3fc40e46acc904b6f49a932ef2486a"
+  }
+}

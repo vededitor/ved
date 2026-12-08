@@ -1,0 +1,11 @@
+module main
+import tabswitcher
+import sync.arc
+fn main() {
+ pane := arc.new(tabswitcher.Identity{id: 1})
+ item := arc.new(tabswitcher.Identity{id: 2})
+ original := tabswitcher.TabMatch{pane: pane.downgrade() item: item.clone() detail: 1}
+ copied := original.clone()
+ assert copied.item.get().id == original.item.get().id
+ assert item.strong_count() == 3 && pane.strong_count() == 1
+}

@@ -1,0 +1,8 @@
+module main
+import projectimagestore
+import sync.arc
+fn make_image() projectimagestore.ImageEntity {return projectimagestore.new_image(projectimagestore.image_id(1) or{panic(err)},arc.new(projectimagestore.File{path:"owned".clone()}),arc.new(projectimagestore.Image{content:[u8(1)]}),none)}
+fn escape() &projectimagestore.File{image:=make_image();snapshot:=image.snapshot()
+return snapshot.file.get() // expected: cannot return a reference to local storage
+}
+fn main(){println(escape().path)}

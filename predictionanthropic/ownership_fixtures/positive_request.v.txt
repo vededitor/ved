@@ -1,0 +1,12 @@
+module main
+import predictionanthropic
+import anthropicclient
+fn main() {
+	model := 'claude'.to_owned()
+	messages := [anthropicclient.Message{role:.user,content:[anthropicclient.RequestContent{kind:.text,text:'owned prompt'.to_owned()}]}]
+	hash := predictionanthropic.request_hash(&model,8192,&messages,none)
+	request := predictionanthropic.completion_request(&model,8192,messages)
+	assert model == 'claude' && hash.len == 16
+	assert request.messages[0].content[0].text == 'owned prompt'
+	assert request.max_tokens == 8192 && request.tools.len == 0
+}

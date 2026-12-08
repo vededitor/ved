@@ -1,0 +1,137 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 076d37f",
+    "launcher_version": "V 0.5.3 076d37f",
+    "revision": "076d37f0e3a365a2edf523bf477f37d21844a12c",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "076d37f",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e",
+    "ownership_executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch18.py": "288583ac9b411a55b61394bc1172ed9a3ec6cb64d87a4893a89aec1b69396fdb",
+    "scripts/audit_top800_after400_batch18.py": "5e7f8a13f90c66d0407c86f62f530f495741c5dd889dee117af7ca89f4995ea3",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/projectimagestore_translation.json": "110aeb1c60ff99c70599c3597720a5f81e328d42bdc171bbe0f127447aecdcc0"
+  },
+  "source_audit": {
+    "rank": 445,
+    "module": "projectimagestore",
+    "source_path": "crates/project/src/image_store.rs",
+    "source_blob": "cb922da7681ef8f1fb1499c71ea5ec7f171c5ea1",
+    "production_functions": 48,
+    "production_comment_tokens": 5,
+    "passed": true
+  },
+  "module": {
+    "rank": 445,
+    "module": "projectimagestore",
+    "source_path": "crates/project/src/image_store.rs",
+    "source_blob": "cb922da7681ef8f1fb1499c71ea5ec7f171c5ea1",
+    "production_functions": 48,
+    "production_comment_tokens": 5,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "projectimagestore/behavior_test.v",
+        "behavior_groups": 9,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "projectimagestore/ownership_fixtures/borrow_escape.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch18/projectimagestore/projectimagestore_borrow_escape.v:6:8: error: cannot return a reference to local storage `snapshot`",
+        "passed": true
+      },
+      {
+        "fixture": "projectimagestore/ownership_fixtures/move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch18/projectimagestore/projectimagestore_move.v:7:9: error: use of moved value: `image`; move occurs because `image` has type `projectimagestore.ImageEntity`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "projectimagestore/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 9
+  },
+  "fingerprints": {
+    "projectimagestore/behavior_test.v": "4df83f6c1b69aab6d44fa6dfbccbf07fecab3b21d76fde56e2352b96b8c3111d",
+    "projectimagestore/fixture.h": "44b39fb0cd42e9ba96d8691985e016f3b647b12b2f5a769a6366aad9ed89815c",
+    "projectimagestore/image.v": "9218c3a923250f34b39129c293358a4cdad64d7ace79d6aad10f7d10f73b37d6",
+    "projectimagestore/ownership_fixtures/borrow_escape.v.txt": "a664b953f118520ddba24d7426cc63410d421db82530d984b057e4e33e0390ea",
+    "projectimagestore/ownership_fixtures/move.v.txt": "b7c22a05f0431a55ebf7e70de81477cfe12ccb25c78e2fd46c8f7990b43e683f",
+    "projectimagestore/ownership_fixtures/positive.v.txt": "124d530b315970af6aa220e5af0fe5740959b228108d6598d22eae5779452b24",
+    "projectimagestore/source_comments.v": "c846f95b0ea77ec7193ab4f37230e833811db2feb4be935255a32e014520d696",
+    "projectimagestore/store.v": "3ee2cea9021e40119283143bcc9dfd9b3ac2d10b044f399eee099aa3039c74d2",
+    "projectimagestore/types.v": "73c2ca2dbc8f3a5aa442af56cadc3287f5670fca22ac068ad64449af5b3854a6"
+  }
+}

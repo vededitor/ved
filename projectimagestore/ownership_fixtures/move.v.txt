@@ -1,0 +1,8 @@
+module main
+import projectimagestore
+import sync.arc
+fn make_image() projectimagestore.ImageEntity {return projectimagestore.new_image(projectimagestore.image_id(1) or{panic(err)},arc.new(projectimagestore.File{path:"owned".clone()}),arc.new(projectimagestore.Image{content:[u8(1)]}),none)}
+fn consume(image projectimagestore.ImageEntity){assert image.snapshot().id.to_proto()==1}
+fn main(){image:=make_image();consume(image)
+println(image.snapshot().id.to_proto()) // expected: use of moved value
+}

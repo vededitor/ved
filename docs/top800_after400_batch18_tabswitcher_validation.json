@@ -1,0 +1,127 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 076d37f",
+    "launcher_version": "V 0.5.3 076d37f",
+    "revision": "076d37f0e3a365a2edf523bf477f37d21844a12c",
+    "upstream_modified": false,
+    "entrypoint": "v",
+    "checker_mode": "integrated",
+    "embedded_revision": "076d37f",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e",
+    "ownership_executable_sha256": "e252d5e54aaf0b6edc1be381e7408ce852f976f7dae3ec7589143ea9727a7f4e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch18.py": "288583ac9b411a55b61394bc1172ed9a3ec6cb64d87a4893a89aec1b69396fdb",
+    "scripts/audit_top800_after400_batch18.py": "5e7f8a13f90c66d0407c86f62f530f495741c5dd889dee117af7ca89f4995ea3",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/tabswitcher_translation.json": "be9c7cdda9f61c24f2cf1fb8f693a93aa256c55a5a24ae156122b7baf1807300"
+  },
+  "source_audit": {
+    "rank": 459,
+    "module": "tabswitcher",
+    "source_path": "crates/tab_switcher/src/tab_switcher.rs",
+    "source_blob": "cc765b04f327a80cdf6f9801e832165596c95d71",
+    "production_functions": 31,
+    "production_comment_tokens": 21,
+    "passed": true
+  },
+  "module": {
+    "rank": 459,
+    "module": "tabswitcher",
+    "source_path": "crates/tab_switcher/src/tab_switcher.rs",
+    "source_blob": "cc765b04f327a80cdf6f9801e832165596c95d71",
+    "production_functions": 31,
+    "production_comment_tokens": 21,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "tabswitcher/switcher_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "tabswitcher/ownership_fixtures/match_move.v.txt",
+        "line": 10,
+        "diagnostic": "build/top800_after400_batch18/tabswitcher/tabswitcher_match_move.v:10:10: error: use of moved value: `tab`; move occurs because `tab` has type `tabswitcher.TabMatch`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "tabswitcher/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "tabswitcher/comments.v": "432c3d3921f6568419355b90643b0ae10df6e83cce6fae85dddb6fedb30fb1de",
+    "tabswitcher/ownership_fixtures/match_move.v.txt": "7309dacf4fcb3e2dce5c0b8f4319795a1d79161e647fd6614558e7b13620f368",
+    "tabswitcher/ownership_fixtures/ownership_positive.v.txt": "498b687702c8e78b3f4a9a239f0453a2654ac5b53cbdd17adc60cd2bb3929a0d",
+    "tabswitcher/switcher.v": "9a1ab193578d2614428a369499e51aadabaf38c18127a077b43f7d7355cd6c74",
+    "tabswitcher/switcher_test.v": "a77c591aa749d7c6fbd6df422644ad5a6b62ac067a7d55473331e5c862b8bdfa"
+  }
+}
