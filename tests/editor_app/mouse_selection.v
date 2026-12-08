@@ -216,3 +216,38 @@ fn check_text_drag() ! {
 	assert editor.document().text() == text && editor.document().read_only
 	println('editor integration: dragging text previews the drop and handles undo, cancellation, simple clicks, and read-only mode')
 }
+
+fn check_text_drag_copy() ! {
+	first := 'café'
+	text := '${first}\nlast\n'
+	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(480, 320)!, 480, 320)!
+	send(mut editor, platform.key_end, platform.mod_shift, '')
+	copy_modifier := $if macos { platform.mod_alt } $else { platform.mod_control }
+	source_x := pointer_x(mut editor, &first, 1, 2)!
+	end_x := 67 + editor.window.caret_x(&first, 16, first.len)!
+	second_y := 56 + editor.window.measure_text(&first, 16)!.height
+	copy_press := platform.Event{ kind: .mouse_down, button: 1, click_count: 1, x: source_x, y: 52, modifiers: copy_modifier }
+	editor.handle_event(&copy_press)!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: end_x, y: 52, modifiers: copy_modifier })!
+	assert editor.document().text() == text && editor.document().selected_text() == first
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: end_x, y: 52, modifiers: copy_modifier })!
+	assert editor.document().text() == '${first}${first}\nlast\n'
+	assert editor.document().anchor == first.len && editor.document().selected_text() == first
+	send(mut editor, `z`, platform.mod_control, '')
+	assert editor.document().text() == text && editor.document().anchor == 0 && editor.document().selected_text() == first
+
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, click_count: 1, x: source_x, y: 52 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 64, y: second_y })!
+	$if !macos {
+		send(mut editor, platform.key_control_right, 0, '')
+	}
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: second_y, modifiers: copy_modifier })!
+	assert editor.document().text() == '${first}\n${first}last\n' && editor.document().selected_text() == first
+	send(mut editor, `z`, platform.mod_control, '')
+
+	editor.handle_event(&copy_press)!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 64, y: second_y, modifiers: copy_modifier })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: second_y })!
+	assert editor.document().text() == '\n${first}last\n' && editor.document().selected_text() == first
+	println('editor integration: copy-drag supports adjacent drops and reads the modifier at release')
+}

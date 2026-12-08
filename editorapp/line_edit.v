@@ -375,10 +375,8 @@ pub fn (mut d Document) duplicate_selection() ! {
 		d.duplicate_lines(true)!
 		return
 	}
-	if d.read_only { return error('The document is read-only.') }
-	range := d.selection_range()
-	text := d.selected_text()
-	d.apply_edit_shifting_selection(range.end, range.end, text, range.end - range.start)
+	end := d.selection_range().end
+	d.copy_selected_text(end)!
 }
 
 pub fn (mut d Document) duplicate_lines(down bool) ! {

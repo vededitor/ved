@@ -92,6 +92,8 @@ pub const key_menu = u64(0xff67)
 pub const key_f2 = u64(0xffbf)
 pub const key_f5 = u64(0xffc2)
 pub const key_f10 = u64(0xffc7)
+pub const key_control_left = u64(0xffe3)
+pub const key_control_right = u64(0xffe4)
 pub const key_delete = u64(0xffff)
 
 pub fn shortcut_modifier() string {

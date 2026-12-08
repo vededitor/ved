@@ -163,6 +163,15 @@ pub fn (mut d Document) move_selected_text(offset int) !bool {
 	return true
 }
 
+pub fn (mut d Document) copy_selected_text(offset int) !bool {
+	if !d.has_selection() { return false }
+	if d.read_only { return error('The document is read-only.') }
+	d.validate_edit_range(offset, offset)!
+	shift := offset - d.selection_range().start
+	d.apply_edit_shifting_selection(offset, offset, d.selected_text(), shift)
+	return true
+}
+
 pub fn (mut d Document) replace_range(start int, end int, text string) ! {
 	if d.read_only { return error('The document is read-only.') }
 	validate_document_text(&text)!

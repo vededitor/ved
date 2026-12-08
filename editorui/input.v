@@ -9,6 +9,9 @@ import editorplatform
 fn lower_key(key u64) u64 { return if key >= 65 && key <= 90 { key + 32 } else { key } }
 
 fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
+	// X11 sends a key press when Ctrl is added to a drag. The pointer events
+	// carry the modifier state for the preview and drop.
+	if editor.text_drag.active && event.key in [editorplatform.key_control_left, editorplatform.key_control_right] { return }
 	editor.cancel_tab_drag()
 	editor.cancel_text_drag()
 	editor.mouse_selection = MouseSelection{}

@@ -1226,6 +1226,13 @@ wait_for_clipboard 'café move'
 wait_for_file_bytes "$drag_file" $'\ncafé movesecond\n'
 xdotool key --clearmodifiers ctrl+z ctrl+s
 wait_for_file_bytes "$drag_file" $'café move\nsecond\n'
+xdotool mousemove --window "$window_id" 322 54 mousedown 1 sleep 0.1 keydown Control_L
+xdotool mousemove --window "$window_id" 300 82 sleep 0.1 mouseup 1 keyup Control_L
+wait_for_tab 'text-drag.txt *'
+xdotool key --clearmodifiers ctrl+s
+wait_for_file_bytes "$drag_file" $'café move\ncafé movesecond\n'
+xdotool key --clearmodifiers ctrl+z ctrl+s
+wait_for_file_bytes "$drag_file" $'café move\nsecond\n'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

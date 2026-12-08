@@ -38,8 +38,9 @@ fn (mut editor Editor) begin_mouse_selection(event &editorplatform.Event) ! {
 	} else {
 		MouseSelectionMode.character
 	}
-	can_drag := mode == .character && event.modifiers & (editorplatform.mod_shift | editorplatform.mod_control
-		| editorplatform.mod_super | editorplatform.mod_alt) == 0 && !editor.tabs[active].document.read_only
+	modifiers := event.modifiers & (editorplatform.mod_shift | editorplatform.mod_control
+		| editorplatform.mod_super | editorplatform.mod_alt)
+	can_drag := mode == .character && modifiers in [u32(0), text_drag_copy_modifier()] && !editor.tabs[active].document.read_only
 		&& editor.tabs[active].document.has_selection() && event.x >= editor.text_view_left()
 	hit := editor.mouse_hit(event.x, event.y, mode, can_drag)!
 	if can_drag {

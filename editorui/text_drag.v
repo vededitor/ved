@@ -2,8 +2,13 @@
 module editorui
 
 import editorapp
+import editorplatform
 
 const text_drag_threshold = 6.0
+
+fn text_drag_copy_modifier() u32 {
+	return $if macos { editorplatform.mod_alt } $else { editorplatform.mod_control }
+}
 
 struct TextDrag implements Copy {
 	active     bool
@@ -34,7 +39,7 @@ fn (editor &Editor) contains_text_drop(x f64, y f64) bool {
 	return x >= editor.text_view_left() && x < editor.width && y >= 48 && y < editor.height - 28
 }
 
-fn (mut editor Editor) update_text_drag(x f64, y f64) ! {
+fn (mut editor Editor) update_text_drag(x f64, y f64, modifiers u32) ! {
 	drag := editor.text_drag
 	if !editor.text_drag_is_current(drag) {
 		editor.cancel_text_drag()
@@ -51,13 +56,13 @@ fn (mut editor Editor) update_text_drag(x f64, y f64) ! {
 	if y >= editor.height - 28 { editor.scroll_display(1)! }
 	if editor.contains_text_drop(x, y) {
 		hit := editor.mouse_hit(x, y, .character, false)!
-		if hit.range.start < drag.source.start || hit.range.start > drag.source.end {
+		if modifiers & text_drag_copy_modifier() != 0 || hit.range.start < drag.source.start || hit.range.start > drag.source.end {
 			editor.text_drag.target = hit
 		}
 	}
 }
 
-fn (mut editor Editor) finish_text_drag(x f64, y f64) ! {
+fn (mut editor Editor) finish_text_drag(x f64, y f64, modifiers u32) ! {
 	drag := editor.text_drag
 	editor.cancel_text_drag()
 	if !editor.text_drag_is_current(drag) { return }
@@ -68,11 +73,15 @@ fn (mut editor Editor) finish_text_drag(x f64, y f64) ! {
 	} else {
 		if !editor.contains_text_drop(x, y) { return }
 		hit := editor.mouse_hit(x, y, .character, false)!
-		moved := editor.tabs[active].document.move_selected_text(hit.range.start) or {
+		applied := if modifiers & text_drag_copy_modifier() != 0 {
+			editor.tabs[active].document.copy_selected_text(hit.range.start)
+		} else {
+			editor.tabs[active].document.move_selected_text(hit.range.start)
+		} or {
 			editor.report(err.msg())
 			return
 		}
-		if !moved { return }
+		if !applied { return }
 		editor.tabs[active].caret_at_wrap_end = false
 	}
 	editor.tabs[active].preferred_x = -1

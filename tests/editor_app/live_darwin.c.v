@@ -13,8 +13,8 @@ import time
 fn C.zp_test_post_key(&char, u32, int) int
 fn C.zp_test_post_click(f64, f64, int, int) int
 fn C.zp_test_post_drag(f64, f64) int
-fn C.zp_test_send_primary_click(f64, f64, int) int
-fn C.zp_test_send_primary_drag(f64, f64) int
+fn C.zp_test_send_primary_click(f64, f64, int, int) int
+fn C.zp_test_send_primary_drag(f64, f64, int) int
 fn C.zp_test_post_right_click(f64, f64) int
 fn C.zp_test_post_middle_click(f64, f64, int) int
 fn C.zp_test_request_close() int
@@ -290,14 +290,24 @@ fn check_live_macos(path &string) {
 
 	editor.go_to_location(editorapp.FileLocation{ line: 1 })
 	send(mut editor, platform.key_end, platform.mod_shift, '')
-	assert C.zp_test_send_primary_click(88, 52, 1) != 0
+	assert C.zp_test_send_primary_click(88, 52, 1, 0) != 0
 	pump_appkit(mut editor, .mouse_down)
-	assert C.zp_test_send_primary_drag(64, gutter_y) != 0
+	assert C.zp_test_send_primary_drag(64, gutter_y, 0) != 0
 	pump_appkit(mut editor, .mouse_move)
 	assert editor.document().text() == initial
-	assert C.zp_test_send_primary_click(64, gutter_y, 0) != 0
+	assert C.zp_test_send_primary_click(64, gutter_y, 0, 0) != 0
 	pump_appkit(mut editor, .mouse_up)
 	assert editor.document().text() == '\nFirst lineSecond line\n' && editor.document().selected_text() == 'First line'
+	assert C.zp_test_post_key(c'z', 6, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == initial && editor.document().selected_text() == 'First line'
+	assert C.zp_test_send_primary_click(88, 52, 1, 1) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert C.zp_test_send_primary_drag(64, gutter_y, 1) != 0
+	pump_appkit(mut editor, .mouse_move)
+	assert C.zp_test_send_primary_click(64, gutter_y, 0, 1) != 0
+	pump_appkit(mut editor, .mouse_up)
+	assert editor.document().text() == 'First line\nFirst lineSecond line\n' && editor.document().selected_text() == 'First line'
 	assert C.zp_test_post_key(c'z', 6, 1) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().text() == initial && editor.document().selected_text() == 'First line'

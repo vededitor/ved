@@ -26,7 +26,8 @@ int zp_test_post_key(const char *characters, unsigned int virtual_key, int flags
     }
 }
 
-static int send_pointer(double x, double y, int count, NSEventType type, BOOL directlyToView) {
+static int send_pointer(double x, double y, int count, NSEventType type, BOOL directlyToView,
+                        NSEventModifierFlags modifiers) {
     @autoreleasepool {
         NSWindow *window = NSApp.windows.firstObject;
         if (!window) return 0;
@@ -35,7 +36,7 @@ static int send_pointer(double x, double y, int count, NSEventType type, BOOL di
         BOOL released = type == NSEventTypeLeftMouseUp || type == NSEventTypeOtherMouseUp;
         NSEvent *event = [NSEvent mouseEventWithType:type
                          location:location
-                         modifierFlags:0
+                         modifierFlags:modifiers
                          timestamp:NSProcessInfo.processInfo.systemUptime
                          windowNumber:window.windowNumber
                          context:nil
@@ -64,28 +65,29 @@ static int send_pointer(double x, double y, int count, NSEventType type, BOOL di
 }
 
 int zp_test_post_click(double x, double y, int count, int pressed) {
-    return send_pointer(x, y, count, pressed ? NSEventTypeLeftMouseDown : NSEventTypeLeftMouseUp, NO);
+    return send_pointer(x, y, count, pressed ? NSEventTypeLeftMouseDown : NSEventTypeLeftMouseUp, NO, 0);
 }
 
 int zp_test_post_drag(double x, double y) {
-    return send_pointer(x, y, 1, NSEventTypeLeftMouseDragged, NO);
+    return send_pointer(x, y, 1, NSEventTypeLeftMouseDragged, NO, 0);
 }
 
-int zp_test_send_primary_click(double x, double y, int pressed) {
+int zp_test_send_primary_click(double x, double y, int pressed, int option) {
     // NSWindow can consume a synthetic first click to activate the window.
-    return send_pointer(x, y, 1, pressed ? NSEventTypeLeftMouseDown : NSEventTypeLeftMouseUp, YES);
+    return send_pointer(x, y, 1, pressed ? NSEventTypeLeftMouseDown : NSEventTypeLeftMouseUp,
+                        YES, option ? NSEventModifierFlagOption : 0);
 }
 
-int zp_test_send_primary_drag(double x, double y) {
-    return send_pointer(x, y, 1, NSEventTypeLeftMouseDragged, YES);
+int zp_test_send_primary_drag(double x, double y, int option) {
+    return send_pointer(x, y, 1, NSEventTypeLeftMouseDragged, YES, option ? NSEventModifierFlagOption : 0);
 }
 
 int zp_test_post_right_click(double x, double y) {
-    return send_pointer(x, y, 1, NSEventTypeRightMouseDown, NO);
+    return send_pointer(x, y, 1, NSEventTypeRightMouseDown, NO, 0);
 }
 
 int zp_test_post_middle_click(double x, double y, int pressed) {
-    return send_pointer(x, y, 1, pressed ? NSEventTypeOtherMouseDown : NSEventTypeOtherMouseUp, NO);
+    return send_pointer(x, y, 1, pressed ? NSEventTypeOtherMouseDown : NSEventTypeOtherMouseUp, NO, 0);
 }
 
 int zp_test_request_close(void) {

@@ -361,7 +361,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			if event.button == 1 {
 				editor.mouse_selection = MouseSelection{}
 				if editor.text_drag.active {
-					editor.finish_text_drag(event.x, event.y)!
+					editor.finish_text_drag(event.x, event.y, event.modifiers)!
 				} else {
 					editor.finish_tab_drag(event.x - editor.project_width(), event.y)
 				}
@@ -371,7 +371,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			if editor.prompt == .none && editor.tab_drag.source >= 0 {
 				editor.update_tab_drag(event.x - editor.project_width(), event.y)
 			} else if editor.text_drag.active {
-				editor.update_text_drag(event.x, event.y)!
+				editor.update_text_drag(event.x, event.y, event.modifiers)!
 			} else if editor.mouse_selection.mode != .none && editor.prompt == .none {
 				editor.update_mouse_selection(event)!
 			}

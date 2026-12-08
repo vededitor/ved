@@ -299,6 +299,25 @@ fn test_move_selected_text_preserves_direction_history_and_intervening_anchors()
 	assert document.cursor == 0 && document.anchor == word.len
 }
 
+fn test_copy_selected_text_inserts_at_original_offset_and_restores_backward_selection() {
+	selected := 'cafe\u0301 👩‍💻\n'
+	mut document := new_document('é\r\n${selected}last') or { panic(err) }
+	original := document.text()
+	start := document.line_start(1)
+	end := document.line_start(2)
+	document.select_range(end, start)
+	if _ := document.copy_selected_text(1) { assert false }
+	assert document.text() == original && document.cursor == start && document.anchor == end
+	assert document.copy_selected_text(0) or { panic(err) }
+	assert document.text() == selected + original && document.line_ending_label() == 'CRLF'
+	assert document.cursor == 0 && document.anchor == selected.len
+	assert document.undo() && document.text() == original && document.cursor == start && document.anchor == end
+	assert document.redo() && document.text() == selected + original && document.selected_text() == selected
+	document.read_only = true
+	if _ := document.copy_selected_text(document.len()) { assert false }
+	assert document.text() == selected + original
+}
+
 fn test_local_file_urls_decode_exact_filenames_and_accept_localhost() {
 	$if windows {
 		return
