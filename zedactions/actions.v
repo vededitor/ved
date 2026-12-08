@@ -66,7 +66,8 @@ pub fn (action &ChangeKeybinding) name() string { return 'zed::ChangeKeybinding'
 
 pub fn (action &ChangeKeybinding) type_key() string { return 'zedactions.ChangeKeybinding' }
 
-fn build_change_keybinding(_ json2.Any) !gpuiactions.Action {
+fn build_change_keybinding(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return error('zed::ChangeKeybinding cannot be built from JSON')
 }
 
@@ -116,7 +117,8 @@ pub fn (action &AcpRegistry) name() string { return 'zed::AcpRegistry' }
 
 pub fn (action &AcpRegistry) type_key() string { return 'zedactions.AcpRegistry' }
 
-fn build_acp_registry(_ json2.Any) !gpuiactions.Action {
+fn build_acp_registry(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return AcpRegistry{}
 }
 
@@ -139,7 +141,8 @@ pub fn (action &ShowCallStats) name() string { return 'collab::ShowCallStats' }
 
 pub fn (action &ShowCallStats) type_key() string { return 'zedactions.ShowCallStats' }
 
-fn build_show_call_stats(_ json2.Any) !gpuiactions.Action {
+fn build_show_call_stats(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return ShowCallStats{}
 }
 
@@ -530,7 +533,8 @@ pub fn (action &SearchNewSearchInDirectory) type_key() string {
 	return 'zedactions.SearchNewSearchInDirectory'
 }
 
-fn build_search_new_search_in_directory(_ json2.Any) !gpuiactions.Action {
+fn build_search_new_search_in_directory(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return error('search::NewSearchInDirectory cannot be built from JSON')
 }
 
@@ -586,7 +590,8 @@ pub fn (action &SettingsProfileSelectorToggle) type_key() string {
 	return 'zedactions.SettingsProfileSelectorToggle'
 }
 
-fn build_settings_profile_selector_toggle(_ json2.Any) !gpuiactions.Action {
+fn build_settings_profile_selector_toggle(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return SettingsProfileSelectorToggle{}
 }
 
@@ -806,7 +811,8 @@ pub fn (action &OpenDevContainer) name() string { return 'projects::OpenDevConta
 
 pub fn (action &OpenDevContainer) type_key() string { return 'zedactions.OpenDevContainer' }
 
-fn build_open_dev_container(_ json2.Any) !gpuiactions.Action {
+fn build_open_dev_container(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return OpenDevContainer{}
 }
 
@@ -943,7 +949,8 @@ pub fn (action &ZedOpenSettings) name() string { return 'zed::OpenSettings' }
 
 pub fn (action &ZedOpenSettings) type_key() string { return 'zedactions.ZedOpenSettings' }
 
-fn build_zed_open_settings(_ json2.Any) !gpuiactions.Action {
+fn build_zed_open_settings(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return ZedOpenSettings{}
 }
 
@@ -966,7 +973,8 @@ pub fn (action &ZedOpenSettingsFile) name() string { return 'zed::OpenSettingsFi
 
 pub fn (action &ZedOpenSettingsFile) type_key() string { return 'zedactions.ZedOpenSettingsFile' }
 
-fn build_zed_open_settings_file(_ json2.Any) !gpuiactions.Action {
+fn build_zed_open_settings_file(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return ZedOpenSettingsFile{}
 }
 
@@ -991,7 +999,8 @@ pub fn (action &ZedOpenProjectSettings) type_key() string {
 	return 'zedactions.ZedOpenProjectSettings'
 }
 
-fn build_zed_open_project_settings(_ json2.Any) !gpuiactions.Action {
+fn build_zed_open_project_settings(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return ZedOpenProjectSettings{}
 }
 
@@ -1014,7 +1023,8 @@ pub fn (action &ZedOpenProjectTasks) name() string { return 'zed::OpenProjectTas
 
 pub fn (action &ZedOpenProjectTasks) type_key() string { return 'zedactions.ZedOpenProjectTasks' }
 
-fn build_zed_open_project_tasks(_ json2.Any) !gpuiactions.Action {
+fn build_zed_open_project_tasks(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return ZedOpenProjectTasks{}
 }
 
@@ -1041,7 +1051,8 @@ pub fn (action &ZedOpenWorktreeSetupTasks) type_key() string {
 	return 'zedactions.ZedOpenWorktreeSetupTasks'
 }
 
-fn build_zed_open_worktree_setup_tasks(_ json2.Any) !gpuiactions.Action {
+fn build_zed_open_worktree_setup_tasks(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return ZedOpenWorktreeSetupTasks{}
 }
 
@@ -1064,7 +1075,8 @@ pub fn (action &ZedOpenDefaultKeymap) name() string { return 'zed::OpenDefaultKe
 
 pub fn (action &ZedOpenDefaultKeymap) type_key() string { return 'zedactions.ZedOpenDefaultKeymap' }
 
-fn build_zed_open_default_keymap(_ json2.Any) !gpuiactions.Action {
+fn build_zed_open_default_keymap(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return ZedOpenDefaultKeymap{}
 }
 
@@ -1087,7 +1099,8 @@ pub fn (action &ZedOpenKeymapFile) name() string { return 'zed::OpenKeymapFile' 
 
 pub fn (action &ZedOpenKeymapFile) type_key() string { return 'zedactions.ZedOpenKeymapFile' }
 
-fn build_zed_open_keymap_file(_ json2.Any) !gpuiactions.Action {
+fn build_zed_open_keymap_file(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return ZedOpenKeymapFile{}
 }
 
@@ -1110,7 +1123,8 @@ pub fn (action &ZedOpenKeymap) name() string { return 'zed::OpenKeymap' }
 
 pub fn (action &ZedOpenKeymap) type_key() string { return 'zedactions.ZedOpenKeymap' }
 
-fn build_zed_open_keymap(_ json2.Any) !gpuiactions.Action {
+fn build_zed_open_keymap(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return ZedOpenKeymap{}
 }
 
@@ -1135,7 +1149,8 @@ pub fn (action &ZedOpenAccountSettings) type_key() string {
 	return 'zedactions.ZedOpenAccountSettings'
 }
 
-fn build_zed_open_account_settings(_ json2.Any) !gpuiactions.Action {
+fn build_zed_open_account_settings(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return ZedOpenAccountSettings{}
 }
 
@@ -1160,7 +1175,8 @@ pub fn (action &ZedOpenServerSettings) type_key() string {
 	return 'zedactions.ZedOpenServerSettings'
 }
 
-fn build_zed_open_server_settings(_ json2.Any) !gpuiactions.Action {
+fn build_zed_open_server_settings(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return ZedOpenServerSettings{}
 }
 
@@ -1183,7 +1199,8 @@ pub fn (action &ZedQuit) name() string { return 'zed::Quit' }
 
 pub fn (action &ZedQuit) type_key() string { return 'zedactions.ZedQuit' }
 
-fn build_zed_quit(_ json2.Any) !gpuiactions.Action {
+fn build_zed_quit(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return ZedQuit{}
 }
 
@@ -1206,7 +1223,8 @@ pub fn (action &ZedAbout) name() string { return 'zed::About' }
 
 pub fn (action &ZedAbout) type_key() string { return 'zedactions.ZedAbout' }
 
-fn build_zed_about(_ json2.Any) !gpuiactions.Action {
+fn build_zed_about(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return ZedAbout{}
 }
 
@@ -1229,7 +1247,8 @@ pub fn (action &ZedOpenDocs) name() string { return 'zed::OpenDocs' }
 
 pub fn (action &ZedOpenDocs) type_key() string { return 'zedactions.ZedOpenDocs' }
 
-fn build_zed_open_docs(_ json2.Any) !gpuiactions.Action {
+fn build_zed_open_docs(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return ZedOpenDocs{}
 }
 
@@ -1252,7 +1271,8 @@ pub fn (action &ZedOpenLicenses) name() string { return 'zed::OpenLicenses' }
 
 pub fn (action &ZedOpenLicenses) type_key() string { return 'zedactions.ZedOpenLicenses' }
 
-fn build_zed_open_licenses(_ json2.Any) !gpuiactions.Action {
+fn build_zed_open_licenses(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return ZedOpenLicenses{}
 }
 
@@ -1275,7 +1295,8 @@ pub fn (action &ZedOpenStatusPage) name() string { return 'zed::OpenStatusPage' 
 
 pub fn (action &ZedOpenStatusPage) type_key() string { return 'zedactions.ZedOpenStatusPage' }
 
-fn build_zed_open_status_page(_ json2.Any) !gpuiactions.Action {
+fn build_zed_open_status_page(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return ZedOpenStatusPage{}
 }
 
@@ -1298,7 +1319,8 @@ pub fn (action &ZedGetMerch) name() string { return 'zed::GetMerch' }
 
 pub fn (action &ZedGetMerch) type_key() string { return 'zedactions.ZedGetMerch' }
 
-fn build_zed_get_merch(_ json2.Any) !gpuiactions.Action {
+fn build_zed_get_merch(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return ZedGetMerch{}
 }
 
@@ -1321,7 +1343,8 @@ pub fn (action &ZedOpenTelemetryLog) name() string { return 'zed::OpenTelemetryL
 
 pub fn (action &ZedOpenTelemetryLog) type_key() string { return 'zedactions.ZedOpenTelemetryLog' }
 
-fn build_zed_open_telemetry_log(_ json2.Any) !gpuiactions.Action {
+fn build_zed_open_telemetry_log(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return ZedOpenTelemetryLog{}
 }
 
@@ -1348,7 +1371,8 @@ pub fn (action &ZedOpenPerformanceProfiler) type_key() string {
 	return 'zedactions.ZedOpenPerformanceProfiler'
 }
 
-fn build_zed_open_performance_profiler(_ json2.Any) !gpuiactions.Action {
+fn build_zed_open_performance_profiler(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return ZedOpenPerformanceProfiler{}
 }
 
@@ -1371,7 +1395,8 @@ pub fn (action &ZedOpenOnboarding) name() string { return 'zed::OpenOnboarding' 
 
 pub fn (action &ZedOpenOnboarding) type_key() string { return 'zedactions.ZedOpenOnboarding' }
 
-fn build_zed_open_onboarding(_ json2.Any) !gpuiactions.Action {
+fn build_zed_open_onboarding(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return ZedOpenOnboarding{}
 }
 
@@ -1398,7 +1423,8 @@ pub fn (action &ZedShowUpdateNotification) type_key() string {
 	return 'zedactions.ZedShowUpdateNotification'
 }
 
-fn build_zed_show_update_notification(_ json2.Any) !gpuiactions.Action {
+fn build_zed_show_update_notification(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return ZedShowUpdateNotification{}
 }
 
@@ -1421,7 +1447,8 @@ pub fn (action &EditorMoveUp) name() string { return 'editor::MoveUp' }
 
 pub fn (action &EditorMoveUp) type_key() string { return 'zedactions.EditorMoveUp' }
 
-fn build_editor_move_up(_ json2.Any) !gpuiactions.Action {
+fn build_editor_move_up(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return EditorMoveUp{}
 }
 
@@ -1444,7 +1471,8 @@ pub fn (action &EditorMoveDown) name() string { return 'editor::MoveDown' }
 
 pub fn (action &EditorMoveDown) type_key() string { return 'zedactions.EditorMoveDown' }
 
-fn build_editor_move_down(_ json2.Any) !gpuiactions.Action {
+fn build_editor_move_down(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return EditorMoveDown{}
 }
 
@@ -1471,7 +1499,8 @@ pub fn (action &EditorRevealInFileManager) type_key() string {
 	return 'zedactions.EditorRevealInFileManager'
 }
 
-fn build_editor_reveal_in_file_manager(_ json2.Any) !gpuiactions.Action {
+fn build_editor_reveal_in_file_manager(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return EditorRevealInFileManager{}
 }
 
@@ -1494,7 +1523,8 @@ pub fn (action &DevToggleInspector) name() string { return 'dev::ToggleInspector
 
 pub fn (action &DevToggleInspector) type_key() string { return 'zedactions.DevToggleInspector' }
 
-fn build_dev_toggle_inspector(_ json2.Any) !gpuiactions.Action {
+fn build_dev_toggle_inspector(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return DevToggleInspector{}
 }
 
@@ -1517,7 +1547,8 @@ pub fn (action &DevToggleFpsOverlay) name() string { return 'dev::ToggleFpsOverl
 
 pub fn (action &DevToggleFpsOverlay) type_key() string { return 'zedactions.DevToggleFpsOverlay' }
 
-fn build_dev_toggle_fps_overlay(_ json2.Any) !gpuiactions.Action {
+fn build_dev_toggle_fps_overlay(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return DevToggleFpsOverlay{}
 }
 
@@ -1544,7 +1575,8 @@ pub fn (action &DevResetFrameOverlayStats) type_key() string {
 	return 'zedactions.DevResetFrameOverlayStats'
 }
 
-fn build_dev_reset_frame_overlay_stats(_ json2.Any) !gpuiactions.Action {
+fn build_dev_reset_frame_overlay_stats(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return DevResetFrameOverlayStats{}
 }
 
@@ -1569,7 +1601,8 @@ pub fn (action &DevOpenKeyContextView) type_key() string {
 	return 'zedactions.DevOpenKeyContextView'
 }
 
-fn build_dev_open_key_context_view(_ json2.Any) !gpuiactions.Action {
+fn build_dev_open_key_context_view(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return DevOpenKeyContextView{}
 }
 
@@ -1598,7 +1631,8 @@ pub fn (action &RemoteDebugSimulateDisconnect) type_key() string {
 	return 'zedactions.RemoteDebugSimulateDisconnect'
 }
 
-fn build_remote_debug_simulate_disconnect(_ json2.Any) !gpuiactions.Action {
+fn build_remote_debug_simulate_disconnect(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return RemoteDebugSimulateDisconnect{}
 }
 
@@ -1625,7 +1659,8 @@ pub fn (action &RemoteDebugSimulateTimeout) type_key() string {
 	return 'zedactions.RemoteDebugSimulateTimeout'
 }
 
-fn build_remote_debug_simulate_timeout(_ json2.Any) !gpuiactions.Action {
+fn build_remote_debug_simulate_timeout(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return RemoteDebugSimulateTimeout{}
 }
 
@@ -1654,7 +1689,8 @@ pub fn (action &RemoteDebugSimulateTimeoutExhausted) type_key() string {
 	return 'zedactions.RemoteDebugSimulateTimeoutExhausted'
 }
 
-fn build_remote_debug_simulate_timeout_exhausted(_ json2.Any) !gpuiactions.Action {
+fn build_remote_debug_simulate_timeout_exhausted(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return RemoteDebugSimulateTimeoutExhausted{}
 }
 
@@ -1677,7 +1713,8 @@ pub fn (action &WorkspaceCopyPath) name() string { return 'workspace::CopyPath' 
 
 pub fn (action &WorkspaceCopyPath) type_key() string { return 'zedactions.WorkspaceCopyPath' }
 
-fn build_workspace_copy_path(_ json2.Any) !gpuiactions.Action {
+fn build_workspace_copy_path(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return WorkspaceCopyPath{}
 }
 
@@ -1708,7 +1745,8 @@ pub fn (action &WorkspaceCopyRelativePath) type_key() string {
 	return 'zedactions.WorkspaceCopyRelativePath'
 }
 
-fn build_workspace_copy_relative_path(_ json2.Any) !gpuiactions.Action {
+fn build_workspace_copy_relative_path(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return WorkspaceCopyRelativePath{}
 }
 
@@ -1737,7 +1775,8 @@ pub fn (action &WorkspaceOpenWithSystem) type_key() string {
 	return 'zedactions.WorkspaceOpenWithSystem'
 }
 
-fn build_workspace_open_with_system(_ json2.Any) !gpuiactions.Action {
+fn build_workspace_open_with_system(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return WorkspaceOpenWithSystem{}
 }
 
@@ -1760,7 +1799,8 @@ pub fn (action &GitCheckoutBranch) name() string { return 'git::CheckoutBranch' 
 
 pub fn (action &GitCheckoutBranch) type_key() string { return 'zedactions.GitCheckoutBranch' }
 
-fn build_git_checkout_branch(_ json2.Any) !gpuiactions.Action {
+fn build_git_checkout_branch(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return GitCheckoutBranch{}
 }
 
@@ -1783,7 +1823,8 @@ pub fn (action &GitSwitch) name() string { return 'git::Switch' }
 
 pub fn (action &GitSwitch) type_key() string { return 'zedactions.GitSwitch' }
 
-fn build_git_switch(_ json2.Any) !gpuiactions.Action {
+fn build_git_switch(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return GitSwitch{}
 }
 
@@ -1806,7 +1847,8 @@ pub fn (action &GitSelectRepo) name() string { return 'git::SelectRepo' }
 
 pub fn (action &GitSelectRepo) type_key() string { return 'zedactions.GitSelectRepo' }
 
-fn build_git_select_repo(_ json2.Any) !gpuiactions.Action {
+fn build_git_select_repo(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return GitSelectRepo{}
 }
 
@@ -1829,7 +1871,8 @@ pub fn (action &GitCreateRemote) name() string { return 'git::CreateRemote' }
 
 pub fn (action &GitCreateRemote) type_key() string { return 'zedactions.GitCreateRemote' }
 
-fn build_git_create_remote(_ json2.Any) !gpuiactions.Action {
+fn build_git_create_remote(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return GitCreateRemote{}
 }
 
@@ -1852,7 +1895,8 @@ pub fn (action &GitBranch) name() string { return 'git::Branch' }
 
 pub fn (action &GitBranch) type_key() string { return 'zedactions.GitBranch' }
 
-fn build_git_branch(_ json2.Any) !gpuiactions.Action {
+fn build_git_branch(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return GitBranch{}
 }
 
@@ -1879,7 +1923,8 @@ pub fn (action &GitViewUncommittedChanges) type_key() string {
 	return 'zedactions.GitViewUncommittedChanges'
 }
 
-fn build_git_view_uncommitted_changes(_ json2.Any) !gpuiactions.Action {
+fn build_git_view_uncommitted_changes(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return GitViewUncommittedChanges{}
 }
 
@@ -1904,7 +1949,8 @@ pub fn (action &GitViewUnstagedChanges) type_key() string {
 	return 'zedactions.GitViewUnstagedChanges'
 }
 
-fn build_git_view_unstaged_changes(_ json2.Any) !gpuiactions.Action {
+fn build_git_view_unstaged_changes(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return GitViewUnstagedChanges{}
 }
 
@@ -1927,7 +1973,8 @@ pub fn (action &GitViewStagedChanges) name() string { return 'git::ViewStagedCha
 
 pub fn (action &GitViewStagedChanges) type_key() string { return 'zedactions.GitViewStagedChanges' }
 
-fn build_git_view_staged_changes(_ json2.Any) !gpuiactions.Action {
+fn build_git_view_staged_changes(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return GitViewStagedChanges{}
 }
 
@@ -1950,7 +1997,8 @@ pub fn (action &GitViewStash) name() string { return 'git::ViewStash' }
 
 pub fn (action &GitViewStash) type_key() string { return 'zedactions.GitViewStash' }
 
-fn build_git_view_stash(_ json2.Any) !gpuiactions.Action {
+fn build_git_view_stash(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return GitViewStash{}
 }
 
@@ -1973,7 +2021,8 @@ pub fn (action &GitWorktree) name() string { return 'git::Worktree' }
 
 pub fn (action &GitWorktree) type_key() string { return 'zedactions.GitWorktree' }
 
-fn build_git_worktree(_ json2.Any) !gpuiactions.Action {
+fn build_git_worktree(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return GitWorktree{}
 }
 
@@ -1996,7 +2045,8 @@ pub fn (action &GitCreatePullRequest) name() string { return 'git::CreatePullReq
 
 pub fn (action &GitCreatePullRequest) type_key() string { return 'zedactions.GitCreatePullRequest' }
 
-fn build_git_create_pull_request(_ json2.Any) !gpuiactions.Action {
+fn build_git_create_pull_request(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return GitCreatePullRequest{}
 }
 
@@ -2019,7 +2069,8 @@ pub fn (action &ToastRunAction) name() string { return 'toast::RunAction' }
 
 pub fn (action &ToastRunAction) type_key() string { return 'zedactions.ToastRunAction' }
 
-fn build_toast_run_action(_ json2.Any) !gpuiactions.Action {
+fn build_toast_run_action(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return ToastRunAction{}
 }
 
@@ -2042,7 +2093,8 @@ pub fn (action &CommandPaletteToggle) name() string { return 'command_palette::T
 
 pub fn (action &CommandPaletteToggle) type_key() string { return 'zedactions.CommandPaletteToggle' }
 
-fn build_command_palette_toggle(_ json2.Any) !gpuiactions.Action {
+fn build_command_palette_toggle(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return CommandPaletteToggle{}
 }
 
@@ -2065,7 +2117,8 @@ pub fn (action &TextFinderToggle) name() string { return 'text_finder::Toggle' }
 
 pub fn (action &TextFinderToggle) type_key() string { return 'zedactions.TextFinderToggle' }
 
-fn build_text_finder_toggle(_ json2.Any) !gpuiactions.Action {
+fn build_text_finder_toggle(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return TextFinderToggle{}
 }
 
@@ -2088,7 +2141,8 @@ pub fn (action &ProjectPanelToggle) name() string { return 'project_panel::Toggl
 
 pub fn (action &ProjectPanelToggle) type_key() string { return 'zedactions.ProjectPanelToggle' }
 
-fn build_project_panel_toggle(_ json2.Any) !gpuiactions.Action {
+fn build_project_panel_toggle(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return ProjectPanelToggle{}
 }
 
@@ -2113,7 +2167,8 @@ pub fn (action &ProjectPanelToggleFocus) type_key() string {
 	return 'zedactions.ProjectPanelToggleFocus'
 }
 
-fn build_project_panel_toggle_focus(_ json2.Any) !gpuiactions.Action {
+fn build_project_panel_toggle_focus(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return ProjectPanelToggleFocus{}
 }
 
@@ -2136,7 +2191,8 @@ pub fn (action &FeedbackEmailZed) name() string { return 'feedback::EmailZed' }
 
 pub fn (action &FeedbackEmailZed) type_key() string { return 'zedactions.FeedbackEmailZed' }
 
-fn build_feedback_email_zed(_ json2.Any) !gpuiactions.Action {
+fn build_feedback_email_zed(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return FeedbackEmailZed{}
 }
 
@@ -2161,7 +2217,8 @@ pub fn (action &FeedbackFileBugReport) type_key() string {
 	return 'zedactions.FeedbackFileBugReport'
 }
 
-fn build_feedback_file_bug_report(_ json2.Any) !gpuiactions.Action {
+fn build_feedback_file_bug_report(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return FeedbackFileBugReport{}
 }
 
@@ -2186,7 +2243,8 @@ pub fn (action &FeedbackRequestFeature) type_key() string {
 	return 'zedactions.FeedbackRequestFeature'
 }
 
-fn build_feedback_request_feature(_ json2.Any) !gpuiactions.Action {
+fn build_feedback_request_feature(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return FeedbackRequestFeature{}
 }
 
@@ -2209,7 +2267,8 @@ pub fn (action &ThemeToggleMode) name() string { return 'theme::ToggleMode' }
 
 pub fn (action &ThemeToggleMode) type_key() string { return 'zedactions.ThemeToggleMode' }
 
-fn build_theme_toggle_mode(_ json2.Any) !gpuiactions.Action {
+fn build_theme_toggle_mode(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return ThemeToggleMode{}
 }
 
@@ -2232,7 +2291,8 @@ pub fn (action &SearchFocusSearch) name() string { return 'search::FocusSearch' 
 
 pub fn (action &SearchFocusSearch) type_key() string { return 'zedactions.SearchFocusSearch' }
 
-fn build_search_focus_search(_ json2.Any) !gpuiactions.Action {
+fn build_search_focus_search(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return SearchFocusSearch{}
 }
 
@@ -2257,7 +2317,8 @@ pub fn (action &SearchSelectNextMatch) type_key() string {
 	return 'zedactions.SearchSelectNextMatch'
 }
 
-fn build_search_select_next_match(_ json2.Any) !gpuiactions.Action {
+fn build_search_select_next_match(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return SearchSelectNextMatch{}
 }
 
@@ -2284,7 +2345,8 @@ pub fn (action &SearchSelectPreviousMatch) type_key() string {
 	return 'zedactions.SearchSelectPreviousMatch'
 }
 
-fn build_search_select_previous_match(_ json2.Any) !gpuiactions.Action {
+fn build_search_select_previous_match(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return SearchSelectPreviousMatch{}
 }
 
@@ -2311,7 +2373,8 @@ pub fn (action &SearchToggleCaseSensitive) type_key() string {
 	return 'zedactions.SearchToggleCaseSensitive'
 }
 
-fn build_search_toggle_case_sensitive(_ json2.Any) !gpuiactions.Action {
+fn build_search_toggle_case_sensitive(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return SearchToggleCaseSensitive{}
 }
 
@@ -2338,7 +2401,8 @@ pub fn (action &SearchToggleIncludeIgnored) type_key() string {
 	return 'zedactions.SearchToggleIncludeIgnored'
 }
 
-fn build_search_toggle_include_ignored(_ json2.Any) !gpuiactions.Action {
+fn build_search_toggle_include_ignored(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return SearchToggleIncludeIgnored{}
 }
 
@@ -2365,7 +2429,8 @@ pub fn (action &BufferSearchDeployReplace) type_key() string {
 	return 'zedactions.BufferSearchDeployReplace'
 }
 
-fn build_buffer_search_deploy_replace(_ json2.Any) !gpuiactions.Action {
+fn build_buffer_search_deploy_replace(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return BufferSearchDeployReplace{}
 }
 
@@ -2388,7 +2453,8 @@ pub fn (action &BufferSearchDismiss) name() string { return 'buffer_search::Dism
 
 pub fn (action &BufferSearchDismiss) type_key() string { return 'zedactions.BufferSearchDismiss' }
 
-fn build_buffer_search_dismiss(_ json2.Any) !gpuiactions.Action {
+fn build_buffer_search_dismiss(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return BufferSearchDismiss{}
 }
 
@@ -2413,7 +2479,8 @@ pub fn (action &BufferSearchFocusEditor) type_key() string {
 	return 'zedactions.BufferSearchFocusEditor'
 }
 
-fn build_buffer_search_focus_editor(_ json2.Any) !gpuiactions.Action {
+fn build_buffer_search_focus_editor(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return BufferSearchFocusEditor{}
 }
 
@@ -2442,7 +2509,8 @@ pub fn (action &BufferSearchUseSelectionForFind) type_key() string {
 	return 'zedactions.BufferSearchUseSelectionForFind'
 }
 
-fn build_buffer_search_use_selection_for_find(_ json2.Any) !gpuiactions.Action {
+fn build_buffer_search_use_selection_for_find(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return BufferSearchUseSelectionForFind{}
 }
 
@@ -2465,7 +2533,8 @@ pub fn (action &AgentOpenSettings) name() string { return 'agent::OpenSettings' 
 
 pub fn (action &AgentOpenSettings) type_key() string { return 'zedactions.AgentOpenSettings' }
 
-fn build_agent_open_settings(_ json2.Any) !gpuiactions.Action {
+fn build_agent_open_settings(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return AgentOpenSettings{}
 }
 
@@ -2490,7 +2559,8 @@ pub fn (action &AgentOpenOnboardingModal) type_key() string {
 	return 'zedactions.AgentOpenOnboardingModal'
 }
 
-fn build_agent_open_onboarding_modal(_ json2.Any) !gpuiactions.Action {
+fn build_agent_open_onboarding_modal(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return AgentOpenOnboardingModal{}
 }
 
@@ -2513,7 +2583,8 @@ pub fn (action &AgentResetOnboarding) name() string { return 'agent::ResetOnboar
 
 pub fn (action &AgentResetOnboarding) type_key() string { return 'zedactions.AgentResetOnboarding' }
 
-fn build_agent_reset_onboarding(_ json2.Any) !gpuiactions.Action {
+fn build_agent_reset_onboarding(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return AgentResetOnboarding{}
 }
 
@@ -2536,7 +2607,8 @@ pub fn (action &AgentChat) name() string { return 'agent::Chat' }
 
 pub fn (action &AgentChat) type_key() string { return 'zedactions.AgentChat' }
 
-fn build_agent_chat(_ json2.Any) !gpuiactions.Action {
+fn build_agent_chat(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return AgentChat{}
 }
 
@@ -2561,7 +2633,8 @@ pub fn (action &AgentToggleModelSelector) type_key() string {
 	return 'zedactions.AgentToggleModelSelector'
 }
 
-fn build_agent_toggle_model_selector(_ json2.Any) !gpuiactions.Action {
+fn build_agent_toggle_model_selector(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return AgentToggleModelSelector{}
 }
 
@@ -2589,7 +2662,8 @@ pub fn (action &AgentCycleFavoriteModels) type_key() string {
 	return 'zedactions.AgentCycleFavoriteModels'
 }
 
-fn build_agent_cycle_favorite_models(_ json2.Any) !gpuiactions.Action {
+fn build_agent_cycle_favorite_models(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return AgentCycleFavoriteModels{}
 }
 
@@ -2614,7 +2688,8 @@ pub fn (action &AgentReauthenticateAgent) type_key() string {
 	return 'zedactions.AgentReauthenticateAgent'
 }
 
-fn build_agent_reauthenticate_agent(_ json2.Any) !gpuiactions.Action {
+fn build_agent_reauthenticate_agent(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return AgentReauthenticateAgent{}
 }
 
@@ -2637,7 +2712,8 @@ pub fn (action &AgentLogoutAgent) name() string { return 'agent::LogoutAgent' }
 
 pub fn (action &AgentLogoutAgent) type_key() string { return 'zedactions.AgentLogoutAgent' }
 
-fn build_agent_logout_agent(_ json2.Any) !gpuiactions.Action {
+fn build_agent_logout_agent(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return AgentLogoutAgent{}
 }
 
@@ -2664,7 +2740,8 @@ pub fn (action &AgentAddSelectionToThread) type_key() string {
 	return 'zedactions.AgentAddSelectionToThread'
 }
 
-fn build_agent_add_selection_to_thread(_ json2.Any) !gpuiactions.Action {
+fn build_agent_add_selection_to_thread(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return AgentAddSelectionToThread{}
 }
 
@@ -2690,7 +2767,8 @@ pub fn (action &AgentResetAgentZoom) name() string { return 'agent::ResetAgentZo
 
 pub fn (action &AgentResetAgentZoom) type_key() string { return 'zedactions.AgentResetAgentZoom' }
 
-fn build_agent_reset_agent_zoom(_ json2.Any) !gpuiactions.Action {
+fn build_agent_reset_agent_zoom(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return AgentResetAgentZoom{}
 }
 
@@ -2713,7 +2791,8 @@ pub fn (action &AgentPasteRaw) name() string { return 'agent::PasteRaw' }
 
 pub fn (action &AgentPasteRaw) type_key() string { return 'zedactions.AgentPasteRaw' }
 
-fn build_agent_paste_raw(_ json2.Any) !gpuiactions.Action {
+fn build_agent_paste_raw(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return AgentPasteRaw{}
 }
 
@@ -2736,7 +2815,8 @@ pub fn (action &AgentToggle) name() string { return 'agent::Toggle' }
 
 pub fn (action &AgentToggle) type_key() string { return 'zedactions.AgentToggle' }
 
-fn build_agent_toggle(_ json2.Any) !gpuiactions.Action {
+fn build_agent_toggle(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return AgentToggle{}
 }
 
@@ -2759,7 +2839,8 @@ pub fn (action &AgentToggleFocus) name() string { return 'agent::ToggleFocus' }
 
 pub fn (action &AgentToggleFocus) type_key() string { return 'zedactions.AgentToggleFocus' }
 
-fn build_agent_toggle_focus(_ json2.Any) !gpuiactions.Action {
+fn build_agent_toggle_focus(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return AgentToggleFocus{}
 }
 
@@ -2782,7 +2863,8 @@ pub fn (action &AgentFocusAgent) name() string { return 'agent::FocusAgent' }
 
 pub fn (action &AgentFocusAgent) type_key() string { return 'zedactions.AgentFocusAgent' }
 
-fn build_agent_focus_agent(_ json2.Any) !gpuiactions.Action {
+fn build_agent_focus_agent(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return AgentFocusAgent{}
 }
 
@@ -2807,7 +2889,8 @@ pub fn (action &AgentOpenSkillCreator) type_key() string {
 	return 'zedactions.AgentOpenSkillCreator'
 }
 
-fn build_agent_open_skill_creator(_ json2.Any) !gpuiactions.Action {
+fn build_agent_open_skill_creator(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return AgentOpenSkillCreator{}
 }
 
@@ -2832,7 +2915,8 @@ pub fn (action &AgentCreateSkillFromUrl) type_key() string {
 	return 'zedactions.AgentCreateSkillFromUrl'
 }
 
-fn build_agent_create_skill_from_url(_ json2.Any) !gpuiactions.Action {
+fn build_agent_create_skill_from_url(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return AgentCreateSkillFromUrl{}
 }
 
@@ -2861,7 +2945,8 @@ pub fn (action &AgentOpenGlobalAgentsMdRules) type_key() string {
 	return 'zedactions.AgentOpenGlobalAgentsMdRules'
 }
 
-fn build_agent_open_global_agents_md_rules(_ json2.Any) !gpuiactions.Action {
+fn build_agent_open_global_agents_md_rules(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return AgentOpenGlobalAgentsMdRules{}
 }
 
@@ -2890,7 +2975,8 @@ pub fn (action &AgentOpenProjectAgentsMdRules) type_key() string {
 	return 'zedactions.AgentOpenProjectAgentsMdRules'
 }
 
-fn build_agent_open_project_agents_md_rules(_ json2.Any) !gpuiactions.Action {
+fn build_agent_open_project_agents_md_rules(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return AgentOpenProjectAgentsMdRules{}
 }
 
@@ -2913,7 +2999,8 @@ pub fn (action &AgentManageSkills) name() string { return 'agent::ManageSkills' 
 
 pub fn (action &AgentManageSkills) type_key() string { return 'zedactions.AgentManageSkills' }
 
-fn build_agent_manage_skills(_ json2.Any) !gpuiactions.Action {
+fn build_agent_manage_skills(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return AgentManageSkills{}
 }
 
@@ -2940,7 +3027,8 @@ pub fn (action &OutlineToggleOutline) name() string { return 'outline::Toggle' }
 
 pub fn (action &OutlineToggleOutline) type_key() string { return 'zedactions.OutlineToggleOutline' }
 
-fn build_outline_toggle_outline(_ json2.Any) !gpuiactions.Action {
+fn build_outline_toggle_outline(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return OutlineToggleOutline{}
 }
 
@@ -2969,7 +3057,8 @@ pub fn (action &ZedPredictOnboardingOpenZedPredictOnboarding) type_key() string 
 	return 'zedactions.ZedPredictOnboardingOpenZedPredictOnboarding'
 }
 
-fn build_zed_predict_onboarding_open_zed_predict_onboarding(_ json2.Any) !gpuiactions.Action {
+fn build_zed_predict_onboarding_open_zed_predict_onboarding(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return ZedPredictOnboardingOpenZedPredictOnboarding{}
 }
 
@@ -2998,7 +3087,8 @@ pub fn (action &CallHierarchyShowIncomingCalls) type_key() string {
 	return 'zedactions.CallHierarchyShowIncomingCalls'
 }
 
-fn build_call_hierarchy_show_incoming_calls(_ json2.Any) !gpuiactions.Action {
+fn build_call_hierarchy_show_incoming_calls(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return CallHierarchyShowIncomingCalls{}
 }
 
@@ -3027,7 +3117,8 @@ pub fn (action &CallHierarchyShowOutgoingCalls) type_key() string {
 	return 'zedactions.CallHierarchyShowOutgoingCalls'
 }
 
-fn build_call_hierarchy_show_outgoing_calls(_ json2.Any) !gpuiactions.Action {
+fn build_call_hierarchy_show_outgoing_calls(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return CallHierarchyShowOutgoingCalls{}
 }
 
@@ -3056,7 +3147,8 @@ pub fn (action &CallHierarchyToggleDirection) type_key() string {
 	return 'zedactions.CallHierarchyToggleDirection'
 }
 
-fn build_call_hierarchy_toggle_direction(_ json2.Any) !gpuiactions.Action {
+fn build_call_hierarchy_toggle_direction(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return CallHierarchyToggleDirection{}
 }
 
@@ -3079,7 +3171,8 @@ pub fn (action &DebugPanelToggle) name() string { return 'debug_panel::Toggle' }
 
 pub fn (action &DebugPanelToggle) type_key() string { return 'zedactions.DebugPanelToggle' }
 
-fn build_debug_panel_toggle(_ json2.Any) !gpuiactions.Action {
+fn build_debug_panel_toggle(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return DebugPanelToggle{}
 }
 
@@ -3104,7 +3197,8 @@ pub fn (action &DebugPanelToggleFocus) type_key() string {
 	return 'zedactions.DebugPanelToggleFocus'
 }
 
-fn build_debug_panel_toggle_focus(_ json2.Any) !gpuiactions.Action {
+fn build_debug_panel_toggle_focus(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return DebugPanelToggleFocus{}
 }
 
@@ -3133,7 +3227,8 @@ pub fn (action &DebuggerToggleEnableBreakpoint) type_key() string {
 	return 'zedactions.DebuggerToggleEnableBreakpoint'
 }
 
-fn build_debugger_toggle_enable_breakpoint(_ json2.Any) !gpuiactions.Action {
+fn build_debugger_toggle_enable_breakpoint(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return DebuggerToggleEnableBreakpoint{}
 }
 
@@ -3158,7 +3253,8 @@ pub fn (action &DebuggerUnsetBreakpoint) type_key() string {
 	return 'zedactions.DebuggerUnsetBreakpoint'
 }
 
-fn build_debugger_unset_breakpoint(_ json2.Any) !gpuiactions.Action {
+fn build_debugger_unset_breakpoint(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return DebuggerUnsetBreakpoint{}
 }
 
@@ -3187,7 +3283,8 @@ pub fn (action &DebuggerOpenProjectDebugTasks) type_key() string {
 	return 'zedactions.DebuggerOpenProjectDebugTasks'
 }
 
-fn build_debugger_open_project_debug_tasks(_ json2.Any) !gpuiactions.Action {
+fn build_debugger_open_project_debug_tasks(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return DebuggerOpenProjectDebugTasks{}
 }
 
@@ -3210,7 +3307,8 @@ pub fn (action &VimOpenDefaultKeymap) name() string { return 'vim::OpenDefaultKe
 
 pub fn (action &VimOpenDefaultKeymap) type_key() string { return 'zedactions.VimOpenDefaultKeymap' }
 
-fn build_vim_open_default_keymap(_ json2.Any) !gpuiactions.Action {
+fn build_vim_open_default_keymap(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return VimOpenDefaultKeymap{}
 }
 
@@ -3233,7 +3331,8 @@ pub fn (action &MarkdownOpenPreview) name() string { return 'markdown::OpenPrevi
 
 pub fn (action &MarkdownOpenPreview) type_key() string { return 'zedactions.MarkdownOpenPreview' }
 
-fn build_markdown_open_preview(_ json2.Any) !gpuiactions.Action {
+fn build_markdown_open_preview(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return MarkdownOpenPreview{}
 }
 
@@ -3262,7 +3361,8 @@ pub fn (action &MarkdownOpenPreviewToTheSide) type_key() string {
 	return 'zedactions.MarkdownOpenPreviewToTheSide'
 }
 
-fn build_markdown_open_preview_to_the_side(_ json2.Any) !gpuiactions.Action {
+fn build_markdown_open_preview_to_the_side(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return MarkdownOpenPreviewToTheSide{}
 }
 
@@ -3285,7 +3385,8 @@ pub fn (action &SvgOpenPreview) name() string { return 'svg::OpenPreview' }
 
 pub fn (action &SvgOpenPreview) type_key() string { return 'zedactions.SvgOpenPreview' }
 
-fn build_svg_open_preview(_ json2.Any) !gpuiactions.Action {
+fn build_svg_open_preview(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return SvgOpenPreview{}
 }
 
@@ -3310,7 +3411,8 @@ pub fn (action &SvgOpenPreviewToTheSide) type_key() string {
 	return 'zedactions.SvgOpenPreviewToTheSide'
 }
 
-fn build_svg_open_preview_to_the_side(_ json2.Any) !gpuiactions.Action {
+fn build_svg_open_preview_to_the_side(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return SvgOpenPreviewToTheSide{}
 }
 
@@ -3339,7 +3441,8 @@ pub fn (action &AgentsSidebarFocusSidebarFilter) type_key() string {
 	return 'zedactions.AgentsSidebarFocusSidebarFilter'
 }
 
-fn build_agents_sidebar_focus_sidebar_filter(_ json2.Any) !gpuiactions.Action {
+fn build_agents_sidebar_focus_sidebar_filter(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return AgentsSidebarFocusSidebarFilter{}
 }
 
@@ -3362,7 +3465,8 @@ pub fn (action &NotebookOpenNotebook) name() string { return 'notebook::OpenNote
 
 pub fn (action &NotebookOpenNotebook) type_key() string { return 'zedactions.NotebookOpenNotebook' }
 
-fn build_notebook_open_notebook(_ json2.Any) !gpuiactions.Action {
+fn build_notebook_open_notebook(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return NotebookOpenNotebook{}
 }
 
@@ -3385,7 +3489,8 @@ pub fn (action &NotebookRunAll) name() string { return 'notebook::RunAll' }
 
 pub fn (action &NotebookRunAll) type_key() string { return 'zedactions.NotebookRunAll' }
 
-fn build_notebook_run_all(_ json2.Any) !gpuiactions.Action {
+fn build_notebook_run_all(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return NotebookRunAll{}
 }
 
@@ -3408,7 +3513,8 @@ pub fn (action &NotebookRun) name() string { return 'notebook::Run' }
 
 pub fn (action &NotebookRun) type_key() string { return 'zedactions.NotebookRun' }
 
-fn build_notebook_run(_ json2.Any) !gpuiactions.Action {
+fn build_notebook_run(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return NotebookRun{}
 }
 
@@ -3433,7 +3539,8 @@ pub fn (action &NotebookRunAndAdvance) type_key() string {
 	return 'zedactions.NotebookRunAndAdvance'
 }
 
-fn build_notebook_run_and_advance(_ json2.Any) !gpuiactions.Action {
+fn build_notebook_run_and_advance(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return NotebookRunAndAdvance{}
 }
 
@@ -3456,7 +3563,8 @@ pub fn (action &NotebookClearOutputs) name() string { return 'notebook::ClearOut
 
 pub fn (action &NotebookClearOutputs) type_key() string { return 'zedactions.NotebookClearOutputs' }
 
-fn build_notebook_clear_outputs(_ json2.Any) !gpuiactions.Action {
+fn build_notebook_clear_outputs(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return NotebookClearOutputs{}
 }
 
@@ -3479,7 +3587,8 @@ pub fn (action &NotebookMoveCellUp) name() string { return 'notebook::MoveCellUp
 
 pub fn (action &NotebookMoveCellUp) type_key() string { return 'zedactions.NotebookMoveCellUp' }
 
-fn build_notebook_move_cell_up(_ json2.Any) !gpuiactions.Action {
+fn build_notebook_move_cell_up(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return NotebookMoveCellUp{}
 }
 
@@ -3502,7 +3611,8 @@ pub fn (action &NotebookMoveCellDown) name() string { return 'notebook::MoveCell
 
 pub fn (action &NotebookMoveCellDown) type_key() string { return 'zedactions.NotebookMoveCellDown' }
 
-fn build_notebook_move_cell_down(_ json2.Any) !gpuiactions.Action {
+fn build_notebook_move_cell_down(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return NotebookMoveCellDown{}
 }
 
@@ -3527,7 +3637,8 @@ pub fn (action &NotebookAddMarkdownBlock) type_key() string {
 	return 'zedactions.NotebookAddMarkdownBlock'
 }
 
-fn build_notebook_add_markdown_block(_ json2.Any) !gpuiactions.Action {
+fn build_notebook_add_markdown_block(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return NotebookAddMarkdownBlock{}
 }
 
@@ -3550,7 +3661,8 @@ pub fn (action &NotebookAddCodeBlock) name() string { return 'notebook::AddCodeB
 
 pub fn (action &NotebookAddCodeBlock) type_key() string { return 'zedactions.NotebookAddCodeBlock' }
 
-fn build_notebook_add_code_block(_ json2.Any) !gpuiactions.Action {
+fn build_notebook_add_code_block(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return NotebookAddCodeBlock{}
 }
 
@@ -3573,7 +3685,8 @@ pub fn (action &NotebookDeleteCell) name() string { return 'notebook::DeleteCell
 
 pub fn (action &NotebookDeleteCell) type_key() string { return 'zedactions.NotebookDeleteCell' }
 
-fn build_notebook_delete_cell(_ json2.Any) !gpuiactions.Action {
+fn build_notebook_delete_cell(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return NotebookDeleteCell{}
 }
 
@@ -3598,7 +3711,8 @@ pub fn (action &NotebookRestartKernel) type_key() string {
 	return 'zedactions.NotebookRestartKernel'
 }
 
-fn build_notebook_restart_kernel(_ json2.Any) !gpuiactions.Action {
+fn build_notebook_restart_kernel(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return NotebookRestartKernel{}
 }
 
@@ -3623,7 +3737,8 @@ pub fn (action &NotebookInterruptKernel) type_key() string {
 	return 'zedactions.NotebookInterruptKernel'
 }
 
-fn build_notebook_interrupt_kernel(_ json2.Any) !gpuiactions.Action {
+fn build_notebook_interrupt_kernel(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return NotebookInterruptKernel{}
 }
 
@@ -3648,7 +3763,8 @@ pub fn (action &NotebookNotebookMoveDown) type_key() string {
 	return 'zedactions.NotebookNotebookMoveDown'
 }
 
-fn build_notebook_notebook_move_down(_ json2.Any) !gpuiactions.Action {
+fn build_notebook_notebook_move_down(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return NotebookNotebookMoveDown{}
 }
 
@@ -3673,7 +3789,8 @@ pub fn (action &NotebookNotebookMoveUp) type_key() string {
 	return 'zedactions.NotebookNotebookMoveUp'
 }
 
-fn build_notebook_notebook_move_up(_ json2.Any) !gpuiactions.Action {
+fn build_notebook_notebook_move_up(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return NotebookNotebookMoveUp{}
 }
 
@@ -3698,7 +3815,8 @@ pub fn (action &NotebookEnterEditMode) type_key() string {
 	return 'zedactions.NotebookEnterEditMode'
 }
 
-fn build_notebook_enter_edit_mode(_ json2.Any) !gpuiactions.Action {
+fn build_notebook_enter_edit_mode(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return NotebookEnterEditMode{}
 }
 
@@ -3723,7 +3841,8 @@ pub fn (action &NotebookEnterCommandMode) type_key() string {
 	return 'zedactions.NotebookEnterCommandMode'
 }
 
-fn build_notebook_enter_command_mode(_ json2.Any) !gpuiactions.Action {
+fn build_notebook_enter_command_mode(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return NotebookEnterCommandMode{}
 }
 
@@ -3746,7 +3865,8 @@ pub fn (action &GitPanelToggleFocus) name() string { return 'git_panel::ToggleFo
 
 pub fn (action &GitPanelToggleFocus) type_key() string { return 'zedactions.GitPanelToggleFocus' }
 
-fn build_git_panel_toggle_focus(_ json2.Any) !gpuiactions.Action {
+fn build_git_panel_toggle_focus(value json2.Any) !gpuiactions.Action {
+	drop_owned(value)
 	return GitPanelToggleFocus{}
 }
 

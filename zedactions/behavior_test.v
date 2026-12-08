@@ -52,6 +52,13 @@ fn test_registry_aliases_and_unit_payload_semantics() {
 	input_text_4 := 'zed::Quit'
 	unit := registry.build_action(&input_text_4, json2.Any(123))!
 	assert unit.name() == 'zed::Quit'
+	// A unit action still consumes arbitrary owned JSON, including its nested
+	// strings, arrays and objects, even though those values do not affect it.
+	payload := json2.decode[json2.Any]('{"ignored":["owned payload",{"nested":"value"}]}',
+		strict: true
+	)!
+	owned_unit := registry.build_action(&input_text_4, payload)!
+	assert owned_unit.partial_eq(&unit)
 	mut generator := gpuiactions.SchemaGenerator{}
 	input_text_5 := 'zed::Quit'
 	assert registry.action_schema_by_name(&input_text_5, mut generator)?.value == none

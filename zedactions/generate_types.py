@@ -162,10 +162,9 @@ for item in actions:
  code.append(f'pub fn (action &{name}) partial_eq(other &gpuiactions.Action) bool {{\n if other is {name} {{ return {equality} }}\n return false\n}}\n')
  code.append(f'pub fn (action &{name}) name() string {{ return {quote(qualified)} }}\n')
  code.append(f'pub fn (action &{name}) type_key() string {{ return {quote("zedactions."+name)} }}\n')
- parameter='value' if item['fields'] and not item['no_json'] else '_'
- code.append(f'fn build_{fn}({parameter} json2.Any) !gpuiactions.Action {{\n')
- if item['no_json']:code.append(f' return error({quote(qualified+" cannot be built from JSON")})\n')
- elif not item['fields']:code.append(f' return {name}{{}}\n')
+ code.append(f'fn build_{fn}(value json2.Any) !gpuiactions.Action {{\n')
+ if item['no_json']:code.append(f' drop_owned(value)\n return error({quote(qualified+" cannot be built from JSON")})\n')
+ elif not item['fields']:code.append(f' drop_owned(value)\n return {name}{{}}\n')
  else:code.append(f' text := json2.encode(value)\n return {fn}_from_json(&text)!\n')
  code.append('}\n')
  code.append(f'fn schema_{fn}(mut _ gpuiactions.SchemaGenerator) ?string {{\n')
