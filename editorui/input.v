@@ -12,6 +12,10 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 	// X11 sends a key press when Ctrl is added to a drag. The pointer events
 	// carry the modifier state for the preview and drop.
 	if editor.text_drag.active && event.key in [editorplatform.key_control_left, editorplatform.key_control_right] { return }
+	if editor.project_resize != none {
+		editor.end_project_resize()
+		if event.key == editorplatform.key_escape { return }
+	}
 	editor.cancel_document_scrollbar_drag()
 	editor.cancel_tab_drag()
 	editor.cancel_text_drag()

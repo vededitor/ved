@@ -164,6 +164,7 @@ fn main() {
 	check_recently_closed_tab_picker(&root) or { panic(err) }
 	check_recently_opened_files(&root) or { panic(err) }
 	check_project_browser(&root)
+	check_project_resize(&root) or { panic(err) }
 	check_project_refresh(&root) or { panic(err) }
 	check_reveal_active_project_file(&root) or { panic(err) }
 	check_project_creation(&root) or { panic(err) }

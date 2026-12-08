@@ -97,6 +97,42 @@ fn check_project_browser(root &string) {
 	println('editor integration: folder browsing, expansion, refresh, scrolling and tab isolation passed')
 }
 
+fn check_project_resize(root &string) ! {
+	width := 800
+	height := 300
+	project := os.join_path(*root, 'resizable-project')
+	os.mkdir_all(project)!
+	path := os.join_path(project, 'filename.txt')
+	os.write_file(path, 'project file')!
+	mut editor := editorui.new_editor(editorapp.new_document('selected text')!, platform.headless(width, height)!, width, height)!
+	send(mut editor, `a`, platform.mod_control, '')
+	editor.open_path(project.clone())!
+	editor.frame()!
+	original := editor.window.pixel_checksum()!
+	start := $if macos { project_left(width) + 1 } $else { 235.0 }
+	end := $if macos { start - 120 } $else { start + 120 }
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: start, y: 90 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: end, y: 90 })!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! != original
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: end, y: 90 })!
+	assert editor.document().selected_text() == 'selected text'
+	editor.frame()!
+	resized := editor.window.pixel_checksum()!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: start, y: 90 })!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == resized
+
+	// The preferred width survives hiding and a temporary window-width limit.
+	send(mut editor, `e`, platform.mod_control | platform.mod_shift, '')
+	editor.handle_event(&platform.Event{ kind: .resize, width: 350, height: height })!
+	send(mut editor, `e`, platform.mod_control | platform.mod_shift, '')
+	editor.handle_event(&platform.Event{ kind: .resize, width: width, height: height })!
+	project_click(mut editor, (start + end) / 2, 50)
+	assert editor.document().path == os.real_path(path)
+	println('editor integration: resizing the sidebar preserves the selection and updates project hit targets')
+}
+
 fn check_project_refresh(root &string) ! {
 	project := os.join_path(*root, 'live-project')
 	source := os.join_path(project, 'src')

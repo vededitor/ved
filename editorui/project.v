@@ -6,6 +6,12 @@ import editorplatform
 
 const project_row_height = 24
 const project_refresh_width = 32
+const project_resize_handle_width = 5
+
+struct ProjectResize implements Copy {
+	start_x     f64
+	start_width int
+}
 
 struct ProjectSidebar implements Owned {
 mut:
@@ -132,8 +138,40 @@ fn (mut editor Editor) focus_document() {
 }
 
 fn (editor &Editor) project_width() int {
+	if !editor.project.visible { return 0 }
+	if preferred := editor.project_preferred_width { return editor.clamp_project_width(preferred) }
 	default_width := $if macos { 240 } $else { 236 }
-	return if editor.project.visible { imin(default_width, editor.width * 2 / 5) } else { 0 }
+	return imin(default_width, editor.width * 2 / 5)
+}
+
+fn (editor &Editor) clamp_project_width(width int) int {
+	minimum := imin(120, editor.width * 2 / 5)
+	return imax(minimum, imin(width, editor.width * 3 / 5))
+}
+
+fn (mut editor Editor) start_project_resize(x f64) bool {
+	// Keep the resize hit target on the project side of the divider.
+	on_handle := $if macos { x < editor.project_left() + project_resize_handle_width } $else {
+		x >= editor.editor_left() - project_resize_handle_width
+	}
+	if !on_handle { return false }
+	editor.project_resize = ProjectResize{ start_x: x, start_width: editor.project_width() }
+	editor.needs_redraw = true
+	return true
+}
+
+fn (mut editor Editor) resize_project_sidebar(x f64, drag ProjectResize) {
+	delta := $if macos { drag.start_x - x } $else { x - drag.start_x }
+	width := editor.clamp_project_width(drag.start_width + int(delta))
+	if width == editor.project_width() { return }
+	editor.project_preferred_width = width
+	editor.changed()
+}
+
+fn (mut editor Editor) end_project_resize() {
+	if editor.project_resize == none { return }
+	editor.project_resize = none
+	editor.needs_redraw = true
 }
 
 fn (editor &Editor) project_left() int {
@@ -345,7 +383,8 @@ fn (mut editor Editor) draw_project() ! {
 	if width >= project_refresh_width {
 		editor.window.draw_ui_text(&refresh, left + width - project_refresh_width + 8, 8, 16, editor.theme.muted)!
 	}
-	editor.window.fill_rect(editorplatform.Rect{ x: border_x, width: 1, height: height }, editor.theme.border)!
+	border := if editor.project_resize != none { editor.theme.accent } else { editor.theme.border }
+	editor.window.fill_rect(editorplatform.Rect{ x: border_x, width: 1, height: height }, border)!
 	if height <= tab_bar_height { return }
 	rows_left := $if macos { left + 1 } $else { left }
 	editor.window.push_clip(editorplatform.Rect{ x: rows_left, y: tab_bar_height, width: width - 1, height: height - tab_bar_height })!

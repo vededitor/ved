@@ -86,6 +86,11 @@ wait_for_tab roundtrip.txt
 xdotool key --clearmodifiers ctrl+9
 wait_for_tab 'peer.txt *'
 xdotool key --clearmodifiers ctrl+z ctrl+shift+e
+xdotool mousemove --window "$window_id" 235 97 mousedown 1 mousemove --window "$window_id" 335 97 mouseup 1
+xdotool mousemove --window "$window_id" 285 50 click 3
+xdotool key --clearmodifiers End Return
+wait_for_clipboard 'src'
+xdotool mousemove --window "$window_id" 335 97 mousedown 1 mousemove --window "$window_id" 235 97 mouseup 1
 xdotool mousemove --window "$window_id" 38 50 click 1
 xdotool mousemove --window "$window_id" 52 74 click 1
 wait_for_tab nested.txt

@@ -633,6 +633,8 @@ Open a local folder from the command line or enter its path with Ctrl+O.
 Click a folder to expand or collapse it. Click a file to open it or switch to
 its existing tab. With the sidebar focused, use the arrow keys to navigate,
 Enter to open, and Escape to return to the editor.
+Drag the divider between the sidebar and editor to change the sidebar's width.
+The window remembers the chosen width when you hide and reopen the sidebar.
 
 With a project open, run **Reveal Active File in Project** from the Command
 Palette to show the sidebar, expand the active file's parent folders, and
@@ -985,6 +987,12 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+Project sidebar resizing passed live macOS AppKit and Linux arm64 X11 input
+checks. Integration tests covered selection preservation, width restoration,
+and mouse hit testing. Ownership checks and ASan/UBSan passed with unmodified
+upstream **V 0.5.3 7c0235a** at source revision
+`7c0235afe045e48934251fe4587f71e3ef6a5566`.
 
 Vertical wheel scrolling passed live macOS AppKit and Linux arm64 X11 input
 checks. Integration tests covered short files, selection preservation, the

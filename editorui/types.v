@@ -100,6 +100,8 @@ mut:
 	document_drag_scroll DocumentDragScroll
 	scrollbar_drag    ?ScrollbarDrag
 	project           ProjectSidebar
+	project_preferred_width ?int
+	project_resize    ?ProjectResize
 	context_menu      ContextMenu
 	commands          FuzzyPicker
 	tab_picker        FuzzyPicker
@@ -235,6 +237,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 		}
 		.close {
 			editor.document_drag_scroll = DocumentDragScroll{}
+			editor.end_project_resize()
 			editor.cancel_document_scrollbar_drag()
 			editor.cancel_tab_drag()
 			editor.cancel_text_drag()
@@ -243,6 +246,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 		.expose { editor.needs_redraw = true }
 		.resize {
 			if event.width > 0 && event.height > 0 {
+				editor.end_project_resize()
 				editor.cancel_document_scrollbar_drag()
 				editor.cancel_tab_drag()
 				editor.cancel_text_drag()
@@ -256,6 +260,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 		}
 		.focus {
 			editor.focused = event.focused
+			editor.end_project_resize()
 			editor.cancel_document_scrollbar_drag()
 			editor.mouse_selection = MouseSelection{}
 			editor.cancel_text_drag()
@@ -292,6 +297,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 		}
 		.mouse_down {
 			editor.document_drag_scroll = DocumentDragScroll{}
+			editor.end_project_resize()
 			editor.cancel_document_scrollbar_drag()
 			editor.cancel_tab_drag()
 			editor.cancel_text_drag()
@@ -361,6 +367,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 				return
 			}
 			if editor.prompt == .none && event.button == 1 && editor.project_contains(event.x, event.y) {
+				if editor.start_project_resize(event.x) { return }
 				editor.click_project(event.x, event.y)
 				return
 			}
@@ -380,7 +387,10 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			if event.button == 1 {
 				editor.document_drag_scroll = DocumentDragScroll{}
 				editor.mouse_selection = MouseSelection{}
-				if editor.scrollbar_drag != none {
+				if drag := editor.project_resize {
+					editor.resize_project_sidebar(event.x, drag)
+					editor.end_project_resize()
+				} else if editor.scrollbar_drag != none {
 					editor.drag_document_scrollbar(event.x, event.y)!
 					editor.cancel_document_scrollbar_drag()
 				} else if editor.text_drag.active {
@@ -391,7 +401,9 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			}
 		}
 		.mouse_move {
-			if editor.scrollbar_drag != none {
+			if drag := editor.project_resize {
+				editor.resize_project_sidebar(event.x, drag)
+			} else if editor.scrollbar_drag != none {
 				editor.drag_document_scrollbar(event.x, event.y)!
 			} else if editor.prompt == .none && editor.tab_drag.source >= 0 {
 				editor.update_tab_drag(event.x - editor.editor_left(), event.y)
@@ -405,7 +417,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 		}
 		.scroll {
 			if editor.prompt == .line_ending || editor.is_context_menu() || editor.tab_drag.moved
-				|| editor.scrollbar_drag != none { return }
+				|| editor.scrollbar_drag != none || editor.project_resize != none { return }
 			if editor.is_picker_prompt() {
 				editor.move_prompt_result(int(event.wheel_y * 3))
 				return

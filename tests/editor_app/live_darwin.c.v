@@ -726,6 +726,24 @@ fn check_live_macos(path &string) {
 	source := os.join_path(project, 'src')
 	os.mkdir_all(source) or { panic(err) }
 	editor.open_path(project.clone()) or { panic(err) }
+	divider := project_left(editor.window.width) + 1
+	assert C.zp_test_send_primary_click(divider, 90, 1, 0) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert C.zp_test_send_primary_drag(divider - 36, 90, 0) != 0
+	pump_appkit(mut editor, .mouse_move)
+	assert C.zp_test_send_primary_click(divider - 36, 90, 0, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
+	assert C.zp_test_post_right_click(divider - 18, 50) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert editor.prompt == .project_menu
+	assert C.zp_test_post_key(c'\x1b', 53, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_send_primary_click(divider - 36, 90, 1, 0) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert C.zp_test_send_primary_drag(divider, 90, 0) != 0
+	pump_appkit(mut editor, .mouse_move)
+	assert C.zp_test_send_primary_click(divider, 90, 0, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
 	assert C.zp_test_post_right_click(project_left(editor.window.width) + 32, 50) != 0
 	pump_appkit(mut editor, .mouse_down)
 	assert editor.prompt == .project_menu && editor.document().is_dirty()
