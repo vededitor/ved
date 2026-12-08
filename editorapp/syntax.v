@@ -26,12 +26,20 @@ enum SourceLanguage {
 	json
 }
 
+struct QuotedRange implements Copy {
+	start   int
+	end     int
+	content SelectionRange
+}
+
 struct LineSyntaxState implements Copy {
 mut:
 	comment_depth int
 	comment_start int
 	quote         u8
 	raw_hashes    int = -1
+	quoted_start  int
+	content_start int
 }
 
 // Each tab caches syntax rows as drawing and navigation request them.
@@ -42,6 +50,8 @@ mut:
 	state          LineSyntaxState
 	lines          [][]SyntaxSpan
 	block_comments []SelectionRange
+	quoted_ranges  []QuotedRange
+	plain_quote_rows int
 	bracket_cursor int = -1
 	bracket_match  ?BracketMatch
 }
@@ -65,6 +75,8 @@ pub fn (mut highlights SyntaxHighlights) prepare(document &Document, end_row int
 		highlights.state = LineSyntaxState{}
 		highlights.lines = [][]SyntaxSpan{}
 		highlights.block_comments.clear()
+		highlights.quoted_ranges.clear()
+		highlights.plain_quote_rows = 0
 		highlights.bracket_cursor = -1
 		highlights.bracket_match = none
 	}
@@ -77,7 +89,7 @@ fn (mut highlights SyntaxHighlights) extend_lines(document &Document, end_row in
 		line := document.line(row)
 		defer { drop_owned(line) }
 		highlights.lines << highlight_line(&line, document.line_start(row), highlights.language,
-			mut highlights.state, mut highlights.block_comments)
+			mut highlights.state, mut highlights.block_comments, mut highlights.quoted_ranges)
 	}
 }
 
@@ -177,9 +189,13 @@ fn decimal_digit(ch u8) bool {
 	return ch >= `0` && ch <= `9`
 }
 
+fn identifier_continue(ch u8) bool {
+	return identifier_start(ch) || decimal_digit(ch)
+}
+
 fn identifier_end(line &string, start int) int {
 	mut at := start
-	for identifier_start(syntax_byte(line, at)) || decimal_digit(syntax_byte(line, at)) {
+	for identifier_continue(syntax_byte(line, at)) {
 		at++
 	}
 	return at
@@ -256,7 +272,8 @@ fn block_comment_end(line &string, start int, language SourceLanguage, mut state
 	return at
 }
 
-fn string_end(line &string, start int, mut state LineSyntaxState) int {
+fn string_end(line &string, line_start int, start int, language SourceLanguage, mut state LineSyntaxState,
+	mut quoted_ranges []QuotedRange) int {
 	mut at := start
 	for at < line.len {
 		ch := (*line)[at]
@@ -264,10 +281,16 @@ fn string_end(line &string, start int, mut state LineSyntaxState) int {
 		if state.raw_hashes < 0 && ch == `\\` && at < line.len {
 			at++
 		} else if ch == state.quote {
+			if language == .plain && ch == `'` && identifier_continue(syntax_byte(line, at)) { continue }
 			mut hashes := 0
 			for hashes < state.raw_hashes && syntax_byte(line, at + hashes) == `#` { hashes++ }
 			if state.raw_hashes < 0 || hashes == state.raw_hashes {
 				state.quote = 0
+				quoted_ranges << QuotedRange{
+					start: state.quoted_start
+					end: line_start + at + hashes
+					content: SelectionRange{ start: state.content_start, end: line_start + at - 1 }
+				}
 				return at + hashes
 			}
 		}
@@ -330,7 +353,7 @@ fn string_start(line &string, start int, language SourceLanguage, mut state Line
 }
 
 fn highlight_line(line &string, line_start int, language SourceLanguage, mut state LineSyntaxState,
-	mut block_comments []SelectionRange) []SyntaxSpan {
+	mut block_comments []SelectionRange, mut quoted_ranges []QuotedRange) []SyntaxSpan {
 	mut spans := []SyntaxSpan{}
 	mut at := 0
 	for at < line.len {
@@ -351,7 +374,7 @@ fn highlight_line(line &string, line_start int, language SourceLanguage, mut sta
 			}
 			kind = .comment
 		} else if state.quote != 0 {
-			at = string_end(line, start, mut state)
+			at = string_end(line, line_start, start, language, mut state, mut quoted_ranges)
 			kind = .string_literal
 		} else if language != .json && ch == `/` && next == `/` {
 			at = line.len
@@ -361,13 +384,20 @@ fn highlight_line(line &string, line_start int, language SourceLanguage, mut sta
 			at = rust_character_end(line, quote)
 			if at > quote {
 				kind = .string_literal
+				quoted_ranges << QuotedRange{
+					start: line_start + start
+					end: line_start + at
+					content: SelectionRange{ start: line_start + quote + 1, end: line_start + at - 1 }
+				}
 			} else {
 				at = identifier_end(line, quote + 1)
 			}
 		} else {
 			content := string_start(line, start, language, mut state)
 			if content > start {
-				at = string_end(line, content, mut state)
+				state.quoted_start = line_start + start
+				state.content_start = line_start + content
+				at = string_end(line, line_start, content, language, mut state, mut quoted_ranges)
 				kind = .string_literal
 			} else if language == .rust && ch == `r` && next == `#` {
 				at = identifier_end(line, start + 2)

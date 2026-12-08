@@ -127,6 +127,30 @@ fn check_jump_to_enclosing_bracket(root &string) ! {
 	println('editor integration: enclosing bracket jumps go outward, follow syntax, and record navigation history')
 }
 
+fn check_select_inside_delimiters(root &string) ! {
+	path := os.join_path(*root, 'delimiters.v')
+	content := r'café \"word\" ]'
+	quoted := '"' + content + '"'
+	array_literal := '[' + quoted + ']'
+	text := '(' + array_literal + ')'
+	os.write_file(path, text.clone())!
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 320)!, 480, 320)!
+	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 7 })
+	send(mut editor, platform.key_left, platform.mod_shift, '')
+	revision := editor.document().revision()
+	for expected in [content.clone(), quoted.clone(), array_literal.clone()] {
+		open_command_palette(mut editor, 'Select Inside Delimiters')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.document().selected_text() == expected
+		assert editor.document().cursor < editor.document().anchor
+	}
+	open_command_palette(mut editor, 'Select Inside Delimiters')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.status == 'No larger delimiter selection.'
+	assert editor.document().text() == text && editor.document().revision() == revision
+	println('editor integration: inside delimiter selection handles escaped quotes and expands outward with its direction intact')
+}
+
 fn check_remove_enclosing_brackets() ! {
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
 	send(mut editor, 0, 0, '([café])')

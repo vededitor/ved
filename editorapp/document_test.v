@@ -697,6 +697,37 @@ fn test_enclosing_brackets_use_both_selection_endpoints() {
 	assert outer == SelectionRange{ start: 0, end: document.len() }
 }
 
+fn test_inside_delimiters_uses_complete_multiline_rust_raw_string_ranges() {
+	content := 'one "#\ncafé [two]'
+	literal := 'r##"' + content + '"##'
+	text := 'let message = (' + literal + ');'
+	mut document := new_document(text.clone()) or { panic(err) }
+	document.path = 'delimiters.rs'
+	mut highlights := SyntaxHighlights{}
+	document.set_cursor(text.index('one') or { panic('Missing string content.') }, false)
+	inner := highlights.inside_delimiters(&document) or { panic('Missing raw-string contents.') }
+	document.select_range(inner.start, inner.end)
+	assert document.selected_text() == content
+	outer := highlights.inside_delimiters(&document) or { panic('Missing containing parentheses.') }
+	document.select_range(outer.start, outer.end)
+	assert document.selected_text() == literal
+	assert highlights.inside_delimiters(&document) == none
+}
+
+fn test_inside_delimiters_ignores_apostrophes_and_quoted_brackets_in_plain_text() {
+	content := "it's [okay]"
+	text := "Don't (say '${content}')"
+	mut document := new_document(text.clone()) or { panic(err) }
+	mut highlights := SyntaxHighlights{}
+	document.set_cursor(text.index('okay') or { panic('Missing quoted word.') }, false)
+	inner := highlights.inside_delimiters(&document) or { panic('Missing quoted contents.') }
+	document.select_range(inner.start, inner.end)
+	assert document.selected_text() == content
+	outer := highlights.inside_delimiters(&document) or { panic('Missing containing parentheses.') }
+	document.select_range(outer.start, outer.end)
+	assert document.selected_text() == "say '${content}'"
+}
+
 fn test_remove_enclosing_brackets_unwraps_the_exact_backward_selection() {
 	original := 'fn f() {\r\n  outer([\r\n    café /* ] } */\r\n    ")]"\r\n  ])\r\n}\r\n'
 	expected := 'fn f() {\r\n  outer(\r\n    café /* ] } */\r\n    ")]"\r\n  )\r\n}\r\n'

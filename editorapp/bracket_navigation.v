@@ -16,6 +16,7 @@ struct BracketOpening implements Copy {
 
 enum EnclosingBracketMode {
 	expand_selection
+	inside
 	remove
 	jump
 }
@@ -78,15 +79,21 @@ fn (mut highlights SyntaxHighlights) find_enclosing_brackets(document &Document,
 	latest_opening := if mode == .jump { selection.start - 1 } else { selection.start }
 	text := &document.buffer.snapshot_value.visible_text
 	highlights.prepare(document, 0)
+	plain_quotes := mode == .inside && highlights.language == .plain
 	mut openings := []BracketOpening{}
 	defer { drop_owned(openings) }
 	for row in 0 .. document.line_count() {
 		start := document.line_start(row)
 		if start > latest_opening && openings.len == 0 { return none }
-		highlights.extend_lines(document, row + 1)
+		if plain_quotes {
+			highlights.extend_plain_quotes(document, row + 1)
+		} else {
+			highlights.extend_lines(document, row + 1)
+		}
 		for offset in start .. document.line_end(row) {
 			if offset > latest_opening && openings.len == 0 { return none }
 			if !is_bracket(text, offset) || !highlights.is_code(row, offset - start) { continue }
+			if plain_quotes && highlights.quoted_range_at(offset) != none { continue }
 			token := (*text)[offset]
 			closer := closing_bracket(token)
 			if closer != 0 {
@@ -101,10 +108,14 @@ fn (mut highlights SyntaxHighlights) find_enclosing_brackets(document &Document,
 			}
 			// Inner pairs close first. Expansion skips a pair already selected.
 			end := offset + 1
-			if opening.offset <= latest_opening && end >= selection.end && end > selection.start
-				&& (mode != .expand_selection || opening.offset < selection.start || end > selection.end) {
-				return SelectionRange{ start: opening.offset, end: end }
+			if opening.offset > latest_opening || end < selection.end || end <= selection.start { continue }
+			if mode == .inside {
+				content := SelectionRange{ start: opening.offset + 1, end: offset }
+				if selection_contains(selection, content) { continue }
+				return content
 			}
+			if mode == .expand_selection && opening.offset == selection.start && end == selection.end { continue }
+			return SelectionRange{ start: opening.offset, end: end }
 		}
 	}
 	return none

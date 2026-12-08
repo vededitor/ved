@@ -116,6 +116,7 @@ enum EditorCommand {
 	jump_to_bracket
 	jump_to_enclosing_bracket
 	select_enclosing_brackets
+	select_inside_delimiters
 	remove_enclosing_brackets
 	move_lines_up
 	move_lines_down
@@ -492,15 +493,21 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 				editor.report('No enclosing bracket at the caret.')
 			}
 		}
-		.select_enclosing_brackets {
-			if range := editor.tabs[active].highlights.enclosing_brackets(&editor.tabs[active].document) {
+		.select_enclosing_brackets, .select_inside_delimiters {
+			inside := command == .select_inside_delimiters
+			candidate := if inside {
+				editor.tabs[active].highlights.inside_delimiters(&editor.tabs[active].document)
+			} else {
+				editor.tabs[active].highlights.enclosing_brackets(&editor.tabs[active].document)
+			}
+			if range := candidate {
 				if editor.tabs[active].document.cursor < editor.tabs[active].document.anchor {
 					editor.tabs[active].document.select_range(range.end, range.start)
 				} else {
 					editor.tabs[active].document.select_range(range.start, range.end)
 				}
 			} else {
-				editor.report('No larger enclosing bracket pair.')
+				editor.report(if inside { 'No larger delimiter selection.' } else { 'No larger enclosing bracket pair.' })
 			}
 		}
 		.remove_enclosing_brackets {
