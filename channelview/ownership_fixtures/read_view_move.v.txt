@@ -1,0 +1,12 @@
+module main
+
+import channelview
+import sync.arc
+
+fn consume(view channelview.CollaboratorsView) { assert view.len() == 0 }
+fn main() {
+	hub := channelview.ChannelBufferCollaborationHub{state: arc.new(channelview.CollaborationState{})}
+	view := hub.collaborators()
+	consume(view)
+	println(view.len()) // expected: use of moved value
+}

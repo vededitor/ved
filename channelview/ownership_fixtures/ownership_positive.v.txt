@@ -1,0 +1,18 @@
+module main
+
+import channelview
+import sync.arc
+
+fn check_borrow(hub &channelview.ChannelBufferCollaborationHub) {
+	people := hub.collaborators()
+	assert (people.get(1) or { panic('missing peer') }).user_id == 8
+	indices := hub.user_participant_indices()
+	assert indices.get(8) or { 0 } == 2
+}
+fn main() {
+	state := arc.new(channelview.CollaborationState{collaborators: {u64(1): channelview.Collaborator{user_id: 8 replica_id: 7}} participant_indices: {u64(8): 2} names: {u64(8): 'Ada'}})
+	hub := channelview.ChannelBufferCollaborationHub{state: state.clone()}
+	check_borrow(&hub)
+	assert state.strong_count() == 2
+	assert hub.user_names() == {u64(8): 'Ada'}
+}
