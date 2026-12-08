@@ -1,0 +1,11 @@
+import welcomepage
+import sync.arc
+fn main() {
+	filesystem := arc.new(welcomepage.FileSystem{})
+	workspace := arc.new(welcomepage.Workspace{id:1,filesystem:filesystem})
+	focus := arc.new(welcomepage.FocusToken{id:3})
+	mut runtime := welcomepage.Runtime{}
+	page := welcomepage.new_page(workspace.downgrade(),false,arc.new(welcomepage.PageToken{id:2}),focus,arc.new(welcomepage.Database{}),mut runtime)
+	assert page.tab_content_text() == 'Welcome'
+	println(focus.strong_count()) // expected: use of moved value
+}

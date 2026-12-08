@@ -1,0 +1,138 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 2ca397c (direct ownership driver)",
+    "launcher_version": null,
+    "revision": "2ca397c45647f94f834dc5397c6f2c1c253552e0",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "2ca397c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "448f4c3f133f2cd960dc7a36313f2be3321dea825033ae92e333548aa73adb6c",
+    "ownership_executable_sha256": "448f4c3f133f2cd960dc7a36313f2be3321dea825033ae92e333548aa73adb6c"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch14.py": "a8e43885f5171db29535e1b4848bd8b97140eec77a8c918f3f792fc6271f5f85",
+    "scripts/audit_top800_after400_batch14.py": "6af88668fdb91d50c7df70e78c86c47f53e6bf83e1f796266553c51df234c8a2",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/welcomepage_translation.json": "b639b06721d59c6de37e8a8785e8b73cfb27f3e1368449c4060cd6ceebfae41b"
+  },
+  "source_audit": {
+    "rank": 588,
+    "module": "welcomepage",
+    "source_path": "crates/workspace/src/welcome.rs",
+    "source_blob": "ea31eb484c133f18f926e95f01523cbb98b3d395",
+    "production_functions": 28,
+    "production_comment_tokens": 1,
+    "passed": true
+  },
+  "module": {
+    "rank": 588,
+    "module": "welcomepage",
+    "source_path": "crates/workspace/src/welcome.rs",
+    "source_blob": "ea31eb484c133f18f926e95f01523cbb98b3d395",
+    "production_functions": 28,
+    "production_comment_tokens": 1,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "welcomepage/welcome_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "welcomepage/ownership_fixtures/focus_move.v.txt",
+        "line": 10,
+        "diagnostic": "build/top800_after400_batch14/welcomepage/welcomepage_focus_move.v:10:10: error: use of moved value: `focus`; move occurs because `focus` has type `arc.Arc[welcomepage.FocusToken]`, which does not implement `Copy`; value moved into function `welcomepage.new_page`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "utilpaths": {
+        "utilpaths/matcher.v": "da5382bece342d9ba4ee6cbc48c6558c9a18d51290457fcf9c76e58c4d18dce2",
+        "utilpaths/path_ops.v": "7f1b6ba2c123311d8fb8d50c926bd80446d604fd0615b33560556e4f21cf8995",
+        "utilpaths/position.v": "fc1d66ea1d3b07ac8404a1b1e6609b9dfb2d6106d9a47f087e0054eb17ac4d68",
+        "utilpaths/serialization.v": "ba0b3fd15859a92604a009e1c43fbe0a872f11ab752d20db2e5ae6560d7b5476",
+        "utilpaths/sorting.v": "3999ef91f94a0a28d16ce92349f3b477600ae7ef002f0a10d284cb15e23922fc",
+        "utilpaths/source_comments.v": "cb1cc079af5628156fa64e5d3220486a67bd26fa5df15ef9839d366efa7d60e5",
+        "utilpaths/traits.v": "f627946ee9ddbc33ea3853ffaf9447cadd91461fde1ee72dfeabb43914bf5124",
+        "utilpaths/types.v": "991cdda46260704c2772ede3df7c1fa7f64ceb285f993496ca4e81c8b59fcade",
+        "utilpaths/urls.v": "fdae3690b5c853e95d7d3e08614aa9c8ef33b9d989c7521bacdeb50d03debdbb",
+        "utilpaths/util_paths_test.v": "a38e70f51ebc75f7e87b2db8c9afc1ea5dc147bca7aa52ae3b37838fe0d3c989"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "welcomepage/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "welcomepage/ownership_fixtures/focus_move.v.txt": "5f314da15d2bfe2ef42093574b8b732b76cfb343d07521438224df7f6d3c62cc",
+    "welcomepage/ownership_fixtures/positive.v.txt": "2498fb92b585aed168e2d6d42ac655e0c9f60aac5ece884b2e5f2a168ebe9a89",
+    "welcomepage/welcome.v": "97e5a2e37669da2af35cd445303fc01e193980a4d317687d24aec3b4bd21fd78",
+    "welcomepage/welcome_test.v": "3af7e082c94184babafb12948679cd24503c73a6e1a604de32328dd33b83a435"
+  }
+}

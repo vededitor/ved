@@ -1,0 +1,10 @@
+import welcomepage
+import sync.arc
+fn main() {
+	filesystem := arc.new(welcomepage.FileSystem{})
+	workspace := arc.new(welcomepage.Workspace{id:1,filesystem:filesystem})
+	mut runtime := welcomepage.Runtime{}
+	page := welcomepage.new_page(workspace.downgrade(),false,arc.new(welcomepage.PageToken{id:2}),arc.new(welcomepage.FocusToken{id:3}),arc.new(welcomepage.Database{}),mut runtime)
+	view := page.render(&runtime)
+	assert view.welcome_label == 'Welcome to Zed' && workspace.strong_count() == 1
+}
