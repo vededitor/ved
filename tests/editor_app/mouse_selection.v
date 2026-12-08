@@ -319,3 +319,64 @@ fn check_wrapped_text_drag_scroll() ! {
 	assert editor.document().text() == text && editor.document().selected_text() == source
 	println('editor integration: text dragged past the viewport copies to the scrolled soft-wrap row')
 }
+
+fn check_horizontal_selection_drag_scroll() ! {
+	width := 260
+	line := '0123456789'.repeat(4)
+	text := line + '\n'
+	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(width, 220)!, width, 220)!
+	editor.frame()!
+	y := 48 + (editor.window.measure_text(&line, 16)!.height + 4) * 0.75
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 64, y: y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: width - 10, y: y })!
+	before := editor.document().cursor
+	hold_document_drag(mut editor, 2)!
+	assert editor.document().cursor > before && editor.document().anchor == 0
+	hold_document_drag(mut editor, 6)!
+	assert editor.document().cursor == line.len
+	end_frame := editor.window.pixel_checksum()!
+	hold_document_drag(mut editor, 1)!
+	assert editor.window.pixel_checksum()! == end_frame
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 64, y: y })!
+	left := editor.document().cursor
+	hold_document_drag(mut editor, 2)!
+	assert editor.document().cursor < left && editor.document().anchor == 0
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: y })!
+	assert editor.document().text() == text
+
+	send(mut editor, platform.key_home, platform.mod_control, '')
+	send(mut editor, `z`, platform.mod_control | platform.mod_alt, '')
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 64, y: y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: width - 10, y: y })!
+	wrapped_end := editor.document().cursor
+	hold_document_drag(mut editor, 2)!
+	assert editor.document().cursor == wrapped_end
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: width - 10, y: y })!
+	println('editor integration: horizontal drag scrolling selects both ways, stops at the line edge, and respects soft wrap')
+}
+
+fn check_horizontal_text_drag_scroll() ! {
+	width := 260
+	source := 'copy'
+	line := source + 'abcdefghijklmnop'.repeat(12)
+	mut editor := editorui.new_editor(editorapp.new_document(line.clone())!, platform.headless(width, 220)!, width, 220)!
+	for _ in source { send(mut editor, platform.key_right, platform.mod_shift, '') }
+	editor.frame()!
+	modifier := $if macos { platform.mod_alt } $else { platform.mod_control }
+	x := pointer_x(mut editor, &line, 1, 2)!
+	y := 48 + (editor.window.measure_text(&line, 16)!.height + 4) * 0.75
+	right := width - 10
+	initial_hit := editor.window.hit_test(&line, 16, right - 64)!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: y, modifiers: modifier })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: right, y: y, modifiers: modifier })!
+	hold_document_drag(mut editor, 3)!
+	assert editor.document().text() == line && editor.document().selected_text() == source
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: right, y: y, modifiers: modifier })!
+	insert_at := editor.document().anchor
+	assert insert_at > initial_hit && editor.document().selected_text() == source
+	assert editor.document().text() == line[..insert_at] + source + line[insert_at..]
+	send(mut editor, `z`, platform.mod_control, '')
+	assert editor.document().text() == line && editor.document().selected_text() == source
+	println('editor integration: horizontal drag scrolling copies beyond the original viewport and undoes in one step')
+}

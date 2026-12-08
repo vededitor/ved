@@ -226,6 +226,8 @@ fn main() {
 	check_text_drag_copy() or { panic(err) }
 	check_selection_drag_scroll() or { panic(err) }
 	check_wrapped_text_drag_scroll() or { panic(err) }
+	check_horizontal_selection_drag_scroll() or { panic(err) }
+	check_horizontal_text_drag_scroll() or { panic(err) }
 	check_bracket_keys() or { panic(err) }
 	check_quote_wrapping() or { panic(err) }
 	check_bracket_navigation() or { panic(err) }

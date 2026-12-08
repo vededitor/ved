@@ -59,7 +59,7 @@ fn (mut editor Editor) update_text_drop_preview(x f64, y f64, modifiers u32) ! {
 	editor.follow_cursor = false
 	editor.needs_redraw = true
 	if editor.contains_text_drop(x, y) {
-		hit := editor.mouse_hit(x, y, .character, false)!
+		hit := editor.mouse_hit(editor.document_drag_hit_x(x), y, .character, false)!
 		source := editor.text_drag.source
 		if modifiers & text_drag_copy_modifier() != 0 || hit.range.start < source.start || hit.range.start > source.end {
 			editor.text_drag.target = hit
@@ -77,7 +77,7 @@ fn (mut editor Editor) finish_text_drag(x f64, y f64, modifiers u32) ! {
 		editor.tabs[active].caret_at_wrap_end = drag.origin.at_wrap_end
 	} else {
 		if !editor.contains_text_drop(x, y) { return }
-		hit := editor.mouse_hit(x, y, .character, false)!
+		hit := editor.mouse_hit(editor.document_drag_hit_x(x), y, .character, false)!
 		applied := if modifiers & text_drag_copy_modifier() != 0 {
 			editor.tabs[active].document.copy_selected_text(hit.range.start)
 		} else {

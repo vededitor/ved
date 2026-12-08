@@ -32,7 +32,8 @@ fn pump_appkit(mut editor editorui.Editor, kind platform.EventKind) {
 
 fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	fixture := os.join_path(os.dir(*path), 'appkit-drag-scroll.txt')
-	os.write_file(fixture, 'scroll row\n'.repeat(40)) or { panic(err) }
+	long_line := '0123456789'.repeat(16)
+	os.write_file(fixture, '${long_line}\n' + 'scroll row\n'.repeat(40)) or { panic(err) }
 	editor.open_path(fixture.clone()) or { panic(err) }
 	editor.frame() or { panic(err) }
 	bottom := f64(editor.window.height - 36)
@@ -45,6 +46,23 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	pump_appkit(mut editor, .none)
 	assert editor.document().cursor > before && editor.document().anchor == 0
 	assert C.zp_test_send_primary_click(64, bottom, 0, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
+
+	send(mut editor, platform.key_home, platform.mod_control, '')
+	editor.frame() or { panic(err) }
+	right := f64(editor.window.width - 10)
+	probe := 'Mg'
+	metrics := editor.window.measure_text(&probe, 16) or { panic(err) }
+	y := 48 + (metrics.height + 4) * 0.75
+	assert C.zp_test_send_primary_click(64, y, 1, 0) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert C.zp_test_send_primary_drag(right, y, 0) != 0
+	pump_appkit(mut editor, .mouse_move)
+	horizontal_before := editor.document().cursor
+	time.sleep(130 * time.millisecond)
+	pump_appkit(mut editor, .none)
+	assert editor.document().cursor > horizontal_before && editor.document().position(editor.document().cursor).row == 0
+	assert C.zp_test_send_primary_click(right, y, 0, 0) != 0
 	pump_appkit(mut editor, .mouse_up)
 	assert C.zp_test_post_key(c'w', 13, 1) != 0
 	pump_appkit(mut editor, .key_down)

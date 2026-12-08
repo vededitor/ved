@@ -1249,6 +1249,23 @@ xdotool mousemove --window "$window_id" 275 54 mousedown 1 mousemove --window "$
 xdotool key --clearmodifiers ctrl+c
 scrolled_selection="$(timeout 5s xclip -selection clipboard -out)"
 [[ "$scrolled_selection" == "$baseline_selection"* && ${#scrolled_selection} -gt ${#baseline_selection} ]]
+horizontal_scroll_file="$test_directory/horizontal-drag-scroll.txt"
+printf '0123456789%.0s' {1..24} > "$horizontal_scroll_file"
+printf '\n' >> "$horizontal_scroll_file"
+xdotool key --clearmodifiers ctrl+o
+xdotool type --clearmodifiers --delay 15 "$horizontal_scroll_file"
+xdotool key --clearmodifiers Return
+wait_for_tab horizontal-drag-scroll.txt
+xdotool key --clearmodifiers ctrl+Home
+xdotool mousemove --window "$window_id" 300 66 mousedown 1 mousemove --window "$window_id" 748 66 mouseup 1
+xdotool key --clearmodifiers ctrl+c
+baseline_selection="$(timeout 5s xclip -selection clipboard -out)"
+[[ "$baseline_selection" == '0123456789'* ]]
+xdotool key --clearmodifiers ctrl+Home
+xdotool mousemove --window "$window_id" 300 66 mousedown 1 mousemove --window "$window_id" 748 66 sleep 0.55 mouseup 1
+xdotool key --clearmodifiers ctrl+c
+scrolled_selection="$(timeout 5s xclip -selection clipboard -out)"
+[[ "$scrolled_selection" == "$baseline_selection"* && ${#scrolled_selection} -gt ${#baseline_selection} ]]
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

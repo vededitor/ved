@@ -79,7 +79,7 @@ fn (mut editor Editor) update_mouse_selection(x f64, y f64) ! {
 	active := editor.active_tab
 	gesture := editor.mouse_selection
 	bottom := text_view_top + editor.text_view_height() - 1
-	hit := editor.mouse_hit(x, fmin(y, bottom), gesture.mode, false)!
+	hit := editor.mouse_hit(editor.document_drag_hit_x(x), fmin(y, bottom), gesture.mode, false)!
 	target := hit.range
 	mut anchor := gesture.origin.start
 	mut cursor := imax(gesture.origin.end, target.end)
@@ -94,13 +94,13 @@ fn (mut editor Editor) update_mouse_selection(x f64, y f64) ! {
 	editor.mouse_selection.recorded = gesture.recorded || changed
 	editor.tabs[active].caret_at_wrap_end = hit.at_wrap_end
 	editor.changed()
-	if gesture.from_gutter || editor.document_drag_scroll.direction != 0 { editor.follow_cursor = false }
+	scroll := editor.document_drag_scroll
+	if gesture.from_gutter || scroll.vertical != 0 || scroll.horizontal != 0 { editor.follow_cursor = false }
 }
 
 fn (mut editor Editor) mouse_hit(x f64, y f64, mode MouseSelectionMode, locate_glyph bool) !MouseHit {
 	active := editor.active_tab
-	top := editor.first_display_line()!
-	line := editor.offset_display_line(top, int(fmax(0, y - text_view_top) / editor.line_height))!
+	line := editor.display_line_at_y(y)!
 	start := editor.tabs[active].document.line_start(line.row)
 	if mode == .line {
 		return MouseHit{ range: editorapp.SelectionRange{ start: start, end: editor.tabs[active].document.line_start(line.row + 1) } }

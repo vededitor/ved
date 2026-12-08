@@ -101,6 +101,11 @@ fn (mut editor Editor) first_display_line() !DisplayLine {
 	return editor.display_line(row, editor.tabs[active].scroll_column)
 }
 
+fn (mut editor Editor) display_line_at_y(y f64) !DisplayLine {
+	top := editor.first_display_line()!
+	return editor.offset_display_line(top, int(fmax(0, y - text_view_top) / editor.line_height))
+}
+
 fn (mut editor Editor) set_display_top(line DisplayLine) {
 	editor.tabs[editor.active_tab].scroll_row = line.row
 	editor.tabs[editor.active_tab].scroll_column = line.start

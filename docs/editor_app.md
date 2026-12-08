@@ -328,8 +328,9 @@ destination, and the dropped text stays selected. One Undo restores the
 original text and selection. Press Escape to cancel the drag.
 
 Hold the pointer near the top or bottom of the editor while selecting,
-moving, or copying text to scroll through the document. The selection or
-insertion bar follows the newly revealed rows while you hold the pointer there.
+moving, or copying text to scroll through the document. With soft wrap off,
+the left and right edges also scroll along the line under the pointer. The
+selection or insertion bar follows the text that comes into view.
 
 Press Ctrl+I or run **Select Line** from the Command Palette to select the
 current line or expand a selection to whole lines. Press it again to extend
@@ -955,6 +956,12 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+Horizontal drag autoscroll passed native AppKit view and live Linux arm64 X11
+input checks. Integration tests covered scrolling both ways, stopping at the
+line end, soft wrap, and copying beyond the original viewport. Ownership
+checks and ASan/UBSan passed with unmodified upstream **V 0.5.3 f0ec891** at
+source revision `f0ec8911d9be07b289a060b6dbaa545c3466c466`.
 
 Drag autoscroll passed native AppKit view and live Linux arm64 X11 input
 checks with a stationary pointer at the edge. Integration tests covered both
