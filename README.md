@@ -32,6 +32,37 @@ These concrete application attachments reuse the existing translated Rust logic
 and comments. They do not increase the complete Rust-file coverage counts below
 or claim that every Zed/GPUI service has been attached to the desktop target.
 
+## Twenty-source ownership batch after rank 400 (batch 16)
+
+This parallel batch completes **20 previously untranslated sources** at ranks
+**498, 499, 500, 502, 505, 506, 508, 513, 521, 524, 527, 529, 532, 536, 543, 546, 557, 564, 572, 582**. Ranks 1–400 were excluded, and the selected numbers were printed before translation began.
+Exact production maps cover **650 Rust functions/declarations**, **703 original
+production comment tokens**, and **14,078 production-section Rust lines**.
+
+Unmodified **V 0.5.3 62aae15** passes all twenty production builds with
+`-ownership -gc none -no-skip-unused`, **124 behavior groups**, **39 expected ownership
+rejections**, and **20 imported positive controls**. Behavior suites,
+positive controls, and the combined twenty-module program pass normally and
+under **ASAN/UBSAN**. Leak detection is disabled; targeted release and lifetime
+assertions remain enabled.
+
+The ports use explicit owners, lifetime-annotated borrows, Arc/Weak handles,
+and typed adapters for missing sibling and native services. The current compiler
+has documented gaps for nested inline and loop-local executor captures. Supported
+scopes require named payload/job locals and captured owners that survive scope
+construction, start, wait, cancellation, and drop. Native desktop integration and
+full equivalence to Rust's borrow checker are outside these validation claims.
+
+See the [batch guide and source table](docs/top800_after400_batch16.md),
+[aggregate receipt](docs/top800_after400_batch16_validation.json),
+[selection proof](docs/top800_after400_batch16_selection_proof.json),
+[toolchain record](docs/top800_after400_batch16_toolchain.md),
+[publication proof](docs/top800_after400_batch16_publication.json), and
+[combined example](examples/top800_after400_batch16/main.v).
+The [coverage report](docs/top800_after400_batch16_coverage.json) reconciles
+**707 baseline + 20 this batch + 20 concurrent = 747/800 (93.375%)**.
+Validated translations and corrections were pushed incrementally to `main`.
+
 ## Twenty-source ownership batch after rank 400 (batch 17)
 
 This parallel batch completes **20 previously untranslated sources** at ranks
@@ -195,13 +226,14 @@ Ports and corrections were pushed incrementally to `main`, preserving concurrent
 ## Translation coverage
 
 V translations using ownership mode for Zed production code. The
-[committed coverage snapshot](docs/top800_after400_batch17_coverage.json) records
-**746 of 800 ranked Rust sources (93.25%)**, including
+[committed coverage snapshot](docs/top800_after400_batch16_coverage.json) records
+**747 of 800 ranked Rust sources (93.375%)**, including
 **399 of the first 400 (99.75%)**
 and **199 of the first 200 (99.5%)**.
 Each counted source has accepted primary function mappings, completion evidence
-and committed V production code. This snapshot includes concurrent sessions;
-batch 17 contributes twenty unique source translations.
+and committed V production code. Relative to the immutable 707-source baseline,
+batch 16 contributes twenty unique translations and concurrent work contributes
+twenty more. All baseline covered sources remain covered.
 
 [top800.txt](top800.txt) extends the pinned ranking without changing any byte of
 its original [top400.txt](top400.txt) prefix. The ranking is based on Rust revision
