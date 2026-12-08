@@ -1068,7 +1068,16 @@ fn check_project_creation(root &string) ! {
 		assert editor.document().path == os.real_path(os.join_path(source, 'top.txt'))
 		assert !os.exists(os.join_path(nested, 'top.txt'))
 	}
-	println('editor integration: project file and folder creation, selected folder defaults, save, and cancel passed')
+	editor.open_path(path.clone())!
+	reveal_active_project_file(mut editor)
+	open_command_palette(mut editor, 'new file in project')
+	send(mut editor, enter, 0, '')
+	send(mut editor, 0, 0, 'docs/資料/guide.md')
+	send(mut editor, enter, 0, '')
+	guide := os.join_path(nested, 'docs', '資料', 'guide.md')
+	assert editor.prompt == .none && os.exists(guide)
+	assert editor.document().path == os.real_path(guide) && editor.document().text() == ''
+	println('editor integration: project creation, missing folders, selected folder defaults, save, and cancel passed')
 }
 
 fn check_project_rename(root &string) ! {

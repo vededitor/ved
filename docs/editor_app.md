@@ -739,10 +739,11 @@ in Project** or **New Folder in Project** from the Command Palette. With the
 macOS sidebar focused, Cmd+N starts a file and Cmd+Option+N starts a folder.
 Type the name in the new sidebar row and press Return. The row appears inside
 the selected folder or beside the selected file. On Linux, the prompt shows
-the path relative to the project root.
-The parent folder must already exist. New files open in a tab, and new folders
-are selected in the sidebar. Existing files and folders are protected from
-replacement. Creation paths cannot pass through directory symlinks.
+the path relative to the project root. Enter a path such as `notes/week1/day1.md`
+to create the missing parent folders along with the file. In the macOS name
+field, end the path with `/` to create a folder. New files open in a tab, and
+new folders are selected in the sidebar. Existing files and folders are protected
+from replacement. Creation paths cannot pass through directory symlinks.
 
 Choose **Rename** from the sidebar menu, press F2 on a selected entry, or run
 **Rename Project Entry** from the Command Palette. On macOS, Return also

@@ -4,6 +4,7 @@ module editorapp
 import os
 
 $if linux || macos {
+	#include <errno.h>
 	#include <fcntl.h>
 	#include <sys/stat.h>
 
@@ -48,13 +49,20 @@ $if linux || macos {
 
 	// Work relative to directory descriptors so a symlink in the selected
 	// path cannot redirect a project edit.
-	fn (target &ProjectEntryTarget) open_parent(root &FileDescriptor) !FileDescriptor {
+	fn (target &ProjectEntryTarget) open_parent(root &FileDescriptor, create_missing bool) !FileDescriptor {
 		fd := C.openat(root.fd, c'.', project_directory_flags, 0)
 		if fd < 0 { return error('Cannot open project folder: ${os.error_posix()}') }
 		mut parent := FileDescriptor{ fd: fd }
 		for index in 0 .. target.parts.len - 1 {
 			part := &target.parts[index]
-			child_fd := C.openat(parent.fd, &char(part.str), project_directory_flags, 0)
+			name := &char(part.str)
+			mut child_fd := C.openat(parent.fd, name, project_directory_flags, 0)
+			if create_missing && child_fd < 0 && C.errno == C.ENOENT {
+				// Another create may have installed the directory since openat.
+				if C.mkdirat(parent.fd, name, 0o777) == 0 || C.errno == C.EEXIST {
+					child_fd = C.openat(parent.fd, name, project_directory_flags, 0)
+				}
+			}
 			if child_fd < 0 {
 				cause := os.error_posix()
 				drop_owned(parent)
@@ -71,7 +79,7 @@ pub fn (target &ProjectEntryTarget) create(folder bool) ! {
 	$if linux || macos {
 		root := target.open_project_root()!
 		defer { drop_owned(root) }
-		parent := target.open_parent(&root)!
+		parent := target.open_parent(&root, true)!
 		defer { drop_owned(parent) }
 		name := &target.parts[target.parts.len - 1]
 		if folder {

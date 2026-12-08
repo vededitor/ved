@@ -59,7 +59,7 @@ fn test_project_refresh_tracks_root_and_expanded_folders() {
 	assert tree.entries.map(it.name) == ['assets', 'src']
 }
 
-fn test_create_project_entries_exclusively_inside_existing_folders() {
+fn test_create_project_entries_with_missing_parents_and_exclusive_targets() {
 	directory := document_test_directory()
 	defer { os.rmdir_all(directory) or {} }
 	root := os.join_path(directory, 'project')
@@ -68,28 +68,32 @@ fn test_create_project_entries_exclusively_inside_existing_folders() {
 	os.mkdir_all(source) or { panic(err) }
 	os.mkdir(outside) or { panic(err) }
 	os.symlink(outside, os.join_path(root, 'linked')) or { panic(err) }
+	os.symlink(os.join_path(outside, 'missing'), os.join_path(root, 'dangling')) or { panic(err) }
+	blocked := os.join_path(source, 'blocked')
+	os.write_file(blocked, 'existing file') or { panic(err) }
 	mut tree := open_project_tree(root.clone()) or { panic(err) }
 	for name in ['../escape', '/absolute', 'src//file', 'src/.', '.git/config', 'a\x00b'] {
 		mut rejected := false
 		tree.entry_target(&name) or { rejected = true }
 		assert rejected
 	}
-	for name in ['missing/file', 'linked/file'] {
+	for name in ['linked/children/file', 'dangling/children/file', 'src/blocked/children/file'] {
 		target := tree.entry_target(&name) or { panic(err) }
 		mut rejected := false
 		target.create(false) or { rejected = true }
 		assert rejected
 	}
-	assert !os.exists(os.join_path(root, 'missing'))
-	assert !os.exists(os.join_path(outside, 'file'))
+	assert !os.exists(os.join_path(outside, 'children'))
+	assert !os.exists(os.join_path(outside, 'missing'))
+	assert os.read_file(blocked) or { panic(err) } == 'existing file'
 
-	new_folder := 'src/new'
+	new_folder := 'src/new/children'
 	folder := tree.entry_target(&new_folder) or { panic(err) }
 	folder.create(true) or { panic(err) }
 	assert os.is_dir(folder.path)
 	row := tree.reveal_entry(&folder) or { panic('New folder missing from project tree') }
-	assert tree.entries[row].name == 'new' && tree.entries[row].folder
-	new_file := 'src/new/é new.txt'
+	assert tree.entries[row].name == 'children' && tree.entries[row].folder
+	new_file := 'src/new/資料/é new.txt'
 	file := tree.entry_target(&new_file) or { panic(err) }
 	file.create(false) or { panic(err) }
 	assert os.read_file(file.path) or { panic(err) } == ''
@@ -99,7 +103,7 @@ fn test_create_project_entries_exclusively_inside_existing_folders() {
 	assert rejected
 	assert os.read_file(file.path) or { panic(err) } == 'keep me'
 	file_row := tree.reveal_entry(&file) or { panic('New file missing from project tree') }
-	assert tree.entries[file_row].name == 'é new.txt' && tree.entries[file_row].depth == 2
+	assert tree.entries[file_row].name == 'é new.txt' && tree.entries[file_row].depth == 3
 }
 
 fn test_project_rename_checks_names_and_preserves_expanded_branches() {
@@ -178,6 +182,7 @@ fn test_project_move_stays_inside_project_and_never_replaces_entries() {
 		assert os.read_file(other) or { panic(err) } == 'existing'
 	}
 	assert !os.exists(os.join_path(root, 'target', 'new'))
+	assert !os.exists(os.join_path(root, 'missing'))
 	updated := 'target/moved'
 	move := tree.entry_move(0, &updated) or { panic(err) }
 	defer { drop_owned(move) }

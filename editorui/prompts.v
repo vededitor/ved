@@ -375,7 +375,7 @@ fn (mut editor Editor) submit_prompt(all bool) {
 	text := editor.prompt_text.clone()
 	match editor.prompt {
 		.new_project_file, .new_project_folder {
-			editor.create_project_entry(&text, editor.prompt == .new_project_folder)
+			editor.create_project_entry(&text)
 			return
 		}
 		.rename_project_entry, .move_project_entry {

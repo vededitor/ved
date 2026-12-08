@@ -74,7 +74,8 @@ fn (editor &Editor) project_creation_row(parent int) ProjectRow {
 fn (mut editor Editor) draw_project_creation(parent int, y f64) ! {
 	row := editor.project_creation_row(parent)
 	$if macos {
-		editor.window.draw_project_icon(&editor.prompt_text, editor.prompt == .new_project_folder, false,
+		folder := editor.project_creation_targets_folder(&editor.prompt_text)
+		editor.window.draw_project_icon(&editor.prompt_text, folder, false,
 			editor.project_icon_x(row), y + (project_row_height - 16) / 2, editor.theme.muted)!
 	}
 	editor.draw_project_edit_field(row, y)!
@@ -88,9 +89,15 @@ fn (mut editor Editor) press_project_creation(parent int, x f64, y f64) !bool {
 	return true
 }
 
-fn (mut editor Editor) create_project_entry(text &string, folder bool) {
+fn (editor &Editor) project_creation_targets_folder(text &string) bool {
+	return editor.prompt == .new_project_folder || (editor.project.creation_parent != none && text.ends_with('/'))
+}
+
+fn (mut editor Editor) create_project_entry(text &string) {
+	folder := editor.project_creation_targets_folder(text)
 	relative := if parent := editor.project.creation_parent {
-		editor.project_creation_prefix(parent) + *text
+		end := if text.ends_with('/') { text.len - 1 } else { text.len }
+		editor.project_creation_prefix(parent) + (*text)[..end]
 	} else {
 		text.clone()
 	}

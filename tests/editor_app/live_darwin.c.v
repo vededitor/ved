@@ -315,12 +315,22 @@ fn check_live_compact_project(directory &string) ! {
 	assert C.zp_test_post_key(c'n', 45, 1) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .new_project_file
-	send(mut editor, 0, 0, 'created.txt')
+	send(mut editor, 0, 0, 'fixtures/unit/created.txt')
 	assert C.zp_test_post_key(c'\r', 36, 0) != 0
 	pump_appkit(mut editor, .key_down)
-	created := os.join_path(tools, 'created.txt')
+	created := os.join_path(tools, 'fixtures', 'unit', 'created.txt')
 	assert editor.document().path == os.real_path(created) && os.exists(created)
-	println('editor integration: AppKit Cmd+N and Cmd+Option+N create entries inline')
+	assert C.zp_test_post_key(c'e', 14, 3) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'n', 45, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .new_project_file
+	send(mut editor, 0, 0, 'examples/資料/')
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none && editor.document().path == os.real_path(created)
+	assert os.is_dir(os.join_path(tools, 'fixtures', 'unit', 'examples', '資料'))
+	println('editor integration: AppKit creates nested files and folders in the inline name field')
 	println('editor integration: AppKit clicks open compact rows, collapse guides, and target individual folders')
 }
 

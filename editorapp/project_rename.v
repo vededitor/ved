@@ -54,9 +54,9 @@ pub fn (move &ProjectEntryMove) apply() ! {
 	$if linux || macos {
 		root := move.source.open_project_root()!
 		defer { drop_owned(root) }
-		parent := move.source.open_parent(&root)!
+		parent := move.source.open_parent(&root, false)!
 		defer { drop_owned(parent) }
-		new_parent := move.destination.open_parent(&root)!
+		new_parent := move.destination.open_parent(&root, false)!
 		defer { drop_owned(new_parent) }
 		name := &move.source.parts[move.source.parts.len - 1]
 		new_name := &move.destination.parts[move.destination.parts.len - 1]
