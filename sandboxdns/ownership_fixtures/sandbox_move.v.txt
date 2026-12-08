@@ -1,0 +1,9 @@
+module main
+import sandboxdns
+fn consume(value sandboxdns.Sandbox) { drop_owned(value) }
+fn main() {
+ sandbox := sandboxdns.new_sandbox(sandboxdns.missing_host())
+ consume(sandbox)
+ clone := sandbox.clone() // expected: use of moved value
+ drop_owned(clone)
+}

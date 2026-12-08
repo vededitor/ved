@@ -1,0 +1,10 @@
+module main
+import sandboxdns
+import sync.arc
+fn release(_ int) {}
+fn main() {
+ socket := sandboxdns.resource(1,release)
+ shared := arc.new(socket)
+ assert shared.get().id == 1
+ println(socket.id) // expected: use of moved value
+}
