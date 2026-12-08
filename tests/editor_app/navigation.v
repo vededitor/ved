@@ -360,6 +360,7 @@ fn check_go_to_line_preview() ! {
 	check_go_to_line_clamped_preview()!
 	check_go_to_line_relative_columns()!
 	check_go_to_line_wrapped_last_page()!
+	check_go_to_line_relocated_prompt()!
 }
 
 fn check_go_to_line_horizontal_preview() ! {
@@ -385,18 +386,23 @@ fn check_go_to_line_horizontal_preview() ! {
 	println('editor integration: Go to Line reveals off-screen columns and restores horizontal scrolling on Escape')
 }
 
-fn line_preview_checksum(mut editor editorui.Editor, query string, hide_help bool, masks ...platform.Rect) !u64 {
+fn line_preview_checksum(mut editor editorui.Editor, query string, prompt_y f64, hide_help bool, masks ...platform.Rect) !u64 {
 	send(mut editor, `l`, platform.mod_control, '')
 	send(mut editor, 0, 0, query)
 	editor.frame()!
 	// Cover the input text for all comparisons, and mask the help text when
 	// comparing the document previews alone.
 	mask_height := if hide_help { 68 } else { 38 }
-	editor.window.fill_rect(platform.Rect{ x: 44, y: 77, width: 392, height: mask_height }, platform.Color{})!
+	editor.window.fill_rect(platform.Rect{ x: 44, y: prompt_y - 3, width: 392, height: mask_height }, platform.Color{})!
 	for mask in masks { editor.window.fill_rect(mask, platform.Color{})! }
 	checksum := editor.window.pixel_checksum()!
 	send(mut editor, platform.key_escape, 0, '')
 	return checksum
+}
+
+fn line_prompt_y_below_third_row(editor &editorui.Editor) f64 {
+	caret_height := $if macos { editor.row_height() } $else { editor.row_height() - 3 }
+	return 48 + 2 * editor.row_height() + caret_height + 6
 }
 
 fn check_go_to_line_range_preview() ! {
@@ -407,11 +413,11 @@ fn check_go_to_line_range_preview() ! {
 	send(mut editor, platform.key_end, platform.mod_shift, '')
 	editor.frame()!
 	before := editor.window.pixel_checksum()!
-	single_line := line_preview_checksum(mut editor, '2-2', true)!
-	whole_range := line_preview_checksum(mut editor, '2-5', true)!
+	single_line := line_preview_checksum(mut editor, '2-2', 80, true)!
+	whole_range := line_preview_checksum(mut editor, '2-5', 80, true)!
 	assert whole_range != single_line
-	through_end := line_preview_checksum(mut editor, '2-5', false)!
-	assert line_preview_checksum(mut editor, '2-4294967295', false)! == through_end
+	through_end := line_preview_checksum(mut editor, '2-5', 80, false)!
+	assert line_preview_checksum(mut editor, '2-4294967295', 80, false)! == through_end
 	assert editor.document().selected_text() == 'first'
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == before
@@ -421,12 +427,13 @@ fn check_go_to_line_range_preview() ! {
 fn check_go_to_line_clamped_preview() ! {
 	text := 'é中🙂\nsecond\né中🙂'
 	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(480, 320)!, 480, 320)!
-	last_line := line_preview_checksum(mut editor, '3', false)!
-	assert line_preview_checksum(mut editor, '4294967295', false)! == last_line
-	last_column := line_preview_checksum(mut editor, '3:4', false)!
+	prompt_y := line_prompt_y_below_third_row(&editor)
+	last_line := line_preview_checksum(mut editor, '3', prompt_y, false)!
+	assert line_preview_checksum(mut editor, '4294967295', prompt_y, false)! == last_line
+	last_column := line_preview_checksum(mut editor, '3:4', prompt_y, false)!
 	assert last_column != last_line
-	assert line_preview_checksum(mut editor, '1:1', true)! != line_preview_checksum(mut editor, '1:4', true)!
-	assert line_preview_checksum(mut editor, '4294967295:4294967295', false)! == last_column
+	assert line_preview_checksum(mut editor, '3:1', prompt_y, true)! != line_preview_checksum(mut editor, '3:4', prompt_y, true)!
+	assert line_preview_checksum(mut editor, '4294967295:4294967295', prompt_y, false)! == last_column
 	assert editor.document().cursor == 0
 	send(mut editor, `l`, platform.mod_control, '')
 	send(mut editor, 0, 0, '4294967295:4294967295')
@@ -438,8 +445,9 @@ fn check_go_to_line_clamped_preview() ! {
 fn check_go_to_line_relative_columns() ! {
 	text := 'é🙂top\nmiddle\n中🙂last'
 	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(480, 320)!, 480, 320)!
-	assert line_preview_checksum(mut editor, '+2:3', true)! == line_preview_checksum(mut editor, '3:3', true)!
-	assert line_preview_checksum(mut editor, 'f4294967295:4294967295', false)! == line_preview_checksum(mut editor, '+2:7', false)!
+	prompt_y := line_prompt_y_below_third_row(&editor)
+	assert line_preview_checksum(mut editor, '+2:3', prompt_y, true)! == line_preview_checksum(mut editor, '3:3', prompt_y, true)!
+	assert line_preview_checksum(mut editor, 'f4294967295:4294967295', prompt_y, false)! == line_preview_checksum(mut editor, '+2:7', prompt_y, false)!
 	assert editor.document().cursor == 0
 	send(mut editor, `l`, platform.mod_control, '')
 	send(mut editor, 0, 0, '+2:3')
@@ -479,8 +487,8 @@ fn check_go_to_line_wrapped_last_page() ! {
 	// Pad the masks to cover antialiased pixels at fractional row boundaries.
 	center_row := platform.Rect{ x: 63, y: 47 + f64(rows / 2) * row_height, width: width - 63, height: row_height + 2 }
 	last_row := platform.Rect{ x: 63, y: 47 + f64(rows - 1) * row_height, width: width - 63, height: row_height + 2 }
-	centered_preview := line_preview_checksum(mut editor, '3:${center_column}', true, center_row, last_row)!
-	assert line_preview_checksum(mut editor, '3:4294967295', true, center_row, last_row)! == centered_preview
+	centered_preview := line_preview_checksum(mut editor, '3:${center_column}', 80, true, center_row, last_row)!
+	assert line_preview_checksum(mut editor, '3:4294967295', 80, true, center_row, last_row)! == centered_preview
 	assert editor.document().selected_text() == 'first'
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == before
@@ -494,6 +502,39 @@ fn check_go_to_line_wrapped_last_page() ! {
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 65, y: 54 })!
 	assert editor.document().cursor == prefix.len + starts[last_page]
 	println('editor integration: Go to Line previews and jumps to the last full wrapped page')
+}
+
+fn check_go_to_line_relocated_prompt() ! {
+	mut editor := editorui.new_editor(editorapp.new_document('first\nsecond\nthird\nfourth')!, platform.headless(480, 320)!, 480, 320)!
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '3')
+	editor.frame()!
+	assert editor.document().cursor == 0
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 57, y: 95 })!
+	assert editor.prompt == .none && editor.document().cursor == 0
+
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '3')
+	editor.frame()!
+	y := line_prompt_y_below_third_row(&editor) + 14
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 57, y: y })!
+	assert editor.prompt == .go_to_line
+	send(mut editor, 0, 0, '+')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 3, column: 0 }
+
+	mut compact := editorui.new_editor(editorapp.new_document('first\nsecond\nthird')!, platform.headless(480, 158)!, 480, 158)!
+	send(mut compact, `l`, platform.mod_control, '')
+	send(mut compact, 0, 0, '3')
+	compact.frame()!
+	// The dialog fits above the caret in a short window.
+	above_y := 48 + 2 * compact.row_height() - 62 - 6
+	compact.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 57, y: above_y + 14 })!
+	assert compact.prompt == .go_to_line
+	send(mut compact, 0, 0, '-')
+	send(mut compact, platform.key_enter, 0, '')
+	assert compact.prompt == .none && compact.document().cursor == 0
+	println('editor integration: clicking the relocated Go to Line dialog edits the address and clicking outside dismisses it')
 }
 
 fn check_status_line_navigation() ! {

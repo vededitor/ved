@@ -118,6 +118,7 @@ mut:
 	prompt_text       string
 	prompt_cursor     int
 	prompt_selected   bool
+	line_prompt_frame ?editorplatform.Rect
 	native_file_confirmation bool
 	pending_save_path string
 	paste_waiting     bool

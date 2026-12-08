@@ -368,6 +368,7 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.replace { editor.begin_prompt(.replace_query, editor.tabs[active].search_query.clone()) }
 		.go_to_line {
+			editor.line_prompt_frame = none
 			editor.begin_prompt(.go_to_line, ''.to_owned())
 			return
 		}

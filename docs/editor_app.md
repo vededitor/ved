@@ -388,9 +388,10 @@ like `12-15` to select whole lines, or an offset like `+5` or `-3` relative
 to the current line. Use `+5:3` to jump five lines down to column 3. Relative
 offsets stop at the first or last line if they reach beyond the document.
 Lines and Unicode scalar columns start at 1. A preview caret marks the exact
-destination as you type, and the dialog shows the actual line and column if
-the address exceeds the document. The preview highlights every visible row in
-a range and pans horizontally when the requested column is outside the view.
+destination as you type. The dialog moves aside when space allows and shows
+the actual line and column if the address exceeds the document. The preview
+highlights every visible row in a range and pans horizontally when the
+requested column is outside the view.
 Near the end of the file, the preview and jump keep the last page filled
 where possible, including with soft wrap. Press Enter to jump. Press Escape
 or click outside the dialog to restore the original view. Use
@@ -1019,6 +1020,12 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+The Go to Line dialog moves aside when it would cover the preview caret.
+Editor integration tests cover clicking the moved field and dismissing it
+from outside. Live AppKit and Linux arm64 X11, ownership, and ASan/UBSan checks
+passed with upstream **V 0.5.3 d5dc83d** at source revision
+`d5dc83deda548a29fc408d2ed2c77bdaab88e3a1`.
 
 Go to Line shows a preview caret at the destination column. Editor integration
 on macOS and Linux arm64 covers visible columns, horizontal scrolling, and soft

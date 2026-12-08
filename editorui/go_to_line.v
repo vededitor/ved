@@ -66,10 +66,32 @@ fn (mut editor Editor) line_preview(query &LineQuery) !LinePreview {
 	}
 }
 
-fn (editor &Editor) line_prompt_bounds() editorplatform.Rect {
+fn (editor &Editor) line_prompt_bounds(preview_caret ?editorplatform.Rect) editorplatform.Rect {
 	width := fmin(384, fmax(1, f64(editor.width) - 16))
-	y := fmin(80, fmax(1, (editor.height - 64) / 2))
-	return editorplatform.Rect{ x: (editor.width - width) / 2, y: y, width: width, height: 62 }
+	height := 62.0
+	mut x := (editor.width - width) / 2
+	mut y := fmin(80, fmax(1, (editor.height - 64) / 2))
+	if caret := preview_caret {
+		// The border extends one point beyond the panel.
+		if x - 1 < caret.x + caret.width && caret.x < x + width + 1
+			&& y - 1 < caret.y + caret.height && caret.y < y + height + 1 {
+			gap := 6.0
+			below := caret.y + caret.height + gap
+			above := caret.y - height - gap
+			right := caret.x + caret.width + gap
+			left := caret.x - width - gap
+			if below + height < editor.height {
+				y = below
+			} else if above >= 1 {
+				y = above
+			} else if right + width < editor.width {
+				x = right
+			} else if left >= 1 {
+				x = left
+			}
+		}
+	}
+	return editorplatform.Rect{ x: x, y: y, width: width, height: height }
 }
 
 fn line_prompt_input(bounds editorplatform.Rect) editorplatform.Rect {
@@ -78,7 +100,8 @@ fn line_prompt_input(bounds editorplatform.Rect) editorplatform.Rect {
 }
 
 fn (mut editor Editor) press_line_prompt(x f64, y f64) ! {
-	bounds := editor.line_prompt_bounds()
+	// Mouse events use the placement from the last drawn frame.
+	bounds := editor.line_prompt_frame or { editor.line_prompt_bounds(none) }
 	if !contains_point(bounds, x, y) {
 		editor.cancel_prompt()
 		return
@@ -123,8 +146,8 @@ fn (editor &Editor) line_prompt_help(cursor editorapp.Position, preview ?LinePre
 	return 'Current Line: ${cursor.row + 1} of ${count} (column ${cursor.column + 1})'
 }
 
-fn (mut editor Editor) draw_line_prompt(cursor editorapp.Position, preview ?LinePreview) ! {
-	bounds := editor.line_prompt_bounds()
+fn (mut editor Editor) draw_line_prompt(cursor editorapp.Position, preview ?LinePreview, preview_caret ?editorplatform.Rect) ! {
+	bounds := editor.line_prompt_bounds(preview_caret)
 	editor.window.fill_rect(editorplatform.Rect{ x: bounds.x - 1, y: bounds.y - 1,
 		width: bounds.width + 2, height: bounds.height + 2 }, editor.theme.border)!
 	editor.window.fill_rect(bounds, editor.theme.panel)!
@@ -138,4 +161,5 @@ fn (mut editor Editor) draw_line_prompt(cursor editorapp.Position, preview ?Line
 	defer { drop_owned(help) }
 	editor.window.draw_ui_text(&help, bounds.x + 8, bounds.y + 39, 14, editor.theme.muted)!
 	editor.window.pop_clip()!
+	editor.line_prompt_frame = bounds
 }

@@ -82,6 +82,7 @@ pub fn (mut editor Editor) frame() ! {
 		?DisplayLine(none)
 	}
 	caret_offset := if target := preview { target.offset } else { editor.tabs[active].document.cursor }
+	mut preview_caret := ?editorplatform.Rect(none)
 	for index, line in lines {
 		y := viewport.y + f64(index) * editor.line_height
 		text := editor.display_text(line)
@@ -119,7 +120,9 @@ pub fn (mut editor Editor) frame() ! {
 		if caret_line := caret {
 			if caret_line == line {
 				x := editor.display_caret_x(&text, caret_offset - start, scroll_x)!
-				editor.window.fill_rect(editorplatform.Rect{ x: x, y: y, width: 2, height: caret_height }, editor.theme.accent)!
+				rect := editorplatform.Rect{ x: x, y: y, width: 2, height: caret_height }
+				editor.window.fill_rect(rect, editor.theme.accent)!
+				if preview != none { preview_caret = rect }
 			}
 		}
 		if target := editor.text_drag.target {
@@ -137,7 +140,7 @@ pub fn (mut editor Editor) frame() ! {
 	editor.draw_scrollbar(editor.horizontal_scrollbar_layout(horizontal_limit, scroll_x), .horizontal)!
 	editor.draw_status_bar(cursor)!
 	if editor.prompt == .go_to_line {
-		editor.draw_line_prompt(cursor, preview)!
+		editor.draw_line_prompt(cursor, preview, preview_caret)!
 	} else if editor.prompt != .none && !editor.native_file_confirmation {
 		editor.draw_prompt()!
 	}
