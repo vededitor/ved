@@ -1,0 +1,9 @@
+module main
+import lspdocumentlinks
+import sync.arc
+fn main() {
+ buffer := arc.new(lspdocumentlinks.Buffer{id: 1, version: lspdocumentlinks.new_version(1)})
+ other := buffer.clone()
+ assert arc.ptr_eq(&buffer, &other)
+ assert buffer.get().id == other.get().id
+}

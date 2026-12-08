@@ -1,0 +1,8 @@
+module main
+import lspdocumentlinks
+import sync.arc
+fn leak() &lspdocumentlinks.Buffer {
+ buffer := arc.new(lspdocumentlinks.Buffer{id: 1, version: lspdocumentlinks.new_version(1)})
+ return buffer.get() // expected: cannot return a reference to local storage
+}
+fn main() { _ = leak() }

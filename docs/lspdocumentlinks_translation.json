@@ -1,0 +1,240 @@
+{
+  "status": "completed",
+  "module": "lspdocumentlinks",
+  "rank": 570,
+  "source_path": "crates/project/src/lsp_store/document_links.rs",
+  "source_blob": "313237be00ee7cea160339064e758ad70f449c32",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      543
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "remove_server_data",
+      "rust_owner": "impl DocumentLinksData",
+      "source_line": 54,
+      "file": "lspdocumentlinks/links.v",
+      "symbols": [
+        "DocumentLinksData.remove_server_data"
+      ]
+    },
+    {
+      "rust": "evict",
+      "rust_owner": "impl DocumentLinksData",
+      "source_line": 62,
+      "file": "lspdocumentlinks/links.v",
+      "symbols": [
+        "DocumentLinksData.evict"
+      ]
+    },
+    {
+      "rust": "refresh_document_links",
+      "rust_owner": "impl LspStore",
+      "source_line": 85,
+      "file": "lspdocumentlinks/links.v",
+      "symbols": [
+        "Store.refresh_document_links"
+      ]
+    },
+    {
+      "rust": "handle_refresh_document_links",
+      "rust_owner": "impl LspStore",
+      "source_line": 110,
+      "file": "lspdocumentlinks/links.v",
+      "symbols": [
+        "Store.handle_refresh_document_links"
+      ]
+    },
+    {
+      "rust": "fetch_document_links",
+      "rust_owner": "impl LspStore",
+      "source_line": 122,
+      "file": "lspdocumentlinks/links.v",
+      "symbols": [
+        "Store.fetch_document_links",
+        "Store.finish_fetch",
+        "Store.run_fetch"
+      ]
+    },
+    {
+      "rust": "fetch_document_links_for_buffer",
+      "rust_owner": "impl LspStore",
+      "source_line": 274,
+      "file": "lspdocumentlinks/links.v",
+      "symbols": [
+        "fetch_document_links_for_buffer"
+      ]
+    },
+    {
+      "rust": "resolved_document_link",
+      "rust_owner": "impl LspStore",
+      "source_line": 355,
+      "file": "lspdocumentlinks/links.v",
+      "symbols": [
+        "Store.resolved_document_link",
+        "Store.complete_resolve"
+      ]
+    },
+    {
+      "rust": "resolve_document_link_request",
+      "rust_owner": "impl LspStore",
+      "source_line": 426,
+      "file": "lspdocumentlinks/links.v",
+      "symbols": [
+        "resolve_document_link_request"
+      ]
+    },
+    {
+      "rust": "cache_resolved_link",
+      "rust_owner": "impl LspStore",
+      "source_line": 489,
+      "file": "lspdocumentlinks/links.v",
+      "symbols": [
+        "Store.cache_resolved_link"
+      ]
+    },
+    {
+      "rust": "handle_resolve_document_link",
+      "rust_owner": "impl LspStore",
+      "source_line": 510,
+      "file": "lspdocumentlinks/links.v",
+      "symbols": [
+        "handle_resolve_document_link"
+      ]
+    },
+    {
+      "rust": "can_resolve_link",
+      "rust_owner": "free",
+      "source_line": 537,
+      "file": "lspdocumentlinks/links.v",
+      "symbols": [
+        "can_resolve_link"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 75,
+      "text": "/// Mirror of [`crate::lsp_store::ResolvedHint`] for document links: callers"
+    },
+    {
+      "source_line": 76,
+      "text": "/// either get the resolved entry directly, an in-flight `Shared` task to await"
+    },
+    {
+      "source_line": 77,
+      "text": "/// (deduplicated across editors), or `None` when the cache no longer contains"
+    },
+    {
+      "source_line": 78,
+      "text": "/// a matching link."
+    },
+    {
+      "source_line": 122,
+      "text": "/// `Some(..)` means the underlying state was actually refreshed; `None`"
+    },
+    {
+      "source_line": 123,
+      "text": "/// means the fetch was skipped or failed, and the caller should keep its"
+    },
+    {
+      "source_line": 124,
+      "text": "/// previous data."
+    },
+    {
+      "source_line": 237,
+      "text": "// The newly inserted links are unresolved by definition; drop any"
+    },
+    {
+      "source_line": 238,
+      "text": "// pending resolves that were keyed against the prior entries for"
+    },
+    {
+      "source_line": 239,
+      "text": "// those servers so callers re-issue against the fresh ids."
+    },
+    {
+      "source_line": 281,
+      "text": "// No `for_servers` filter is forwarded: unlike its siblings, `GetDocumentLinks`"
+    },
+    {
+      "source_line": 282,
+      "text": "// is answered from the host's own `fetch_document_links` cache with the full"
+    },
+    {
+      "source_line": 283,
+      "text": "// per-server map, to spare the LSP request (see collab's"
+    },
+    {
+      "source_line": 284,
+      "text": "// `test_lsp_document_links`), so filtering could not reduce the work anyway."
+    },
+    {
+      "source_line": 355,
+      "text": "/// Returns the resolved state for a cached document link, deduplicating"
+    },
+    {
+      "source_line": 356,
+      "text": "/// in-flight `documentLink/resolve` requests across editors via a `Shared`"
+    },
+    {
+      "source_line": 357,
+      "text": "/// task stored on `DocumentLinksData`."
+    },
+    {
+      "source_line": 358,
+      "text": "///"
+    },
+    {
+      "source_line": 359,
+      "text": "/// `link_id` is the [`DocumentLinkId`] stamped on the cached link by"
+    },
+    {
+      "source_line": 360,
+      "text": "/// [`Self::fetch_document_links`]; sibling links sharing the same buffer"
+    },
+    {
+      "source_line": 361,
+      "text": "/// range are disambiguated by it. `None` is returned when the cache no"
+    },
+    {
+      "source_line": 362,
+      "text": "/// longer holds a matching link (likely a version bump in between)."
+    },
+    {
+      "source_line": 401,
+      "text": "// No further resolution is possible (no capability,"
+    },
+    {
+      "source_line": 402,
+      "text": "// missing server, or LSP error); mark as resolved so we"
+    },
+    {
+      "source_line": 403,
+      "text": "// do not keep retrying on every hover, and yield the"
+    },
+    {
+      "source_line": 404,
+      "text": "// entry as-is so awaiters can still surface it."
+    },
+    {
+      "source_line": 426,
+      "text": "/// Builds the LSP/proto request task for a single unresolved link. Returns"
+    },
+    {
+      "source_line": 427,
+      "text": "/// a task that yields `None` when the resolve request cannot be issued"
+    },
+    {
+      "source_line": 428,
+      "text": "/// (no upstream capability, no local server, or no `resolveProvider`)."
+    }
+  ],
+  "ownership_notes": [
+    "Owned input values move at API boundaries. Read-only data is borrowed or explicitly copied; shared native/service/task handles use sync.arc rather than copied raw owning pointers.",
+    "The module adapter guide lists typed placeholders for missing sibling and native operations. Behavioral tests and imported positive/negative ownership controls validate these boundaries."
+  ]
+}

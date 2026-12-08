@@ -1,0 +1,128 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 de05a77 (direct ownership driver)",
+    "launcher_version": null,
+    "revision": "de05a774137c75386d2bac3ea7ada2a53b23bea6",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "de05a77",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "c396c7da60208de881d8f8acee6d4e6d48fb758dfb0f2c43a98a95c081793cbe",
+    "ownership_executable_sha256": "c396c7da60208de881d8f8acee6d4e6d48fb758dfb0f2c43a98a95c081793cbe"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch13.py": "20778f29e768ec7c6b95856de9badb74b6acb09980e95fc1c3e68812df1b6956",
+    "scripts/audit_top800_after400_batch13.py": "a3dc39c6f34b48bf427cd091af177834d2794e3fd2041c09275002e5fd1b7234",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/lspdocumentlinks_translation.json": "f78232e7d5b47fb56bc47626702e871c25409d5bb02a4d305024ccbf3f517720"
+  },
+  "source_audit": {
+    "rank": 570,
+    "module": "lspdocumentlinks",
+    "source_path": "crates/project/src/lsp_store/document_links.rs",
+    "source_blob": "313237be00ee7cea160339064e758ad70f449c32",
+    "production_functions": 11,
+    "production_comment_tokens": 29,
+    "passed": true
+  },
+  "module": {
+    "rank": 570,
+    "module": "lspdocumentlinks",
+    "source_path": "crates/project/src/lsp_store/document_links.rs",
+    "source_blob": "313237be00ee7cea160339064e758ad70f449c32",
+    "production_functions": 11,
+    "production_comment_tokens": 29,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "lspdocumentlinks/behavior_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "lspdocumentlinks/ownership_fixtures/escape.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch13/lspdocumentlinks/lspdocumentlinks_escape.v:6:9: error: cannot return a reference to local storage `buffer`",
+        "passed": true
+      },
+      {
+        "fixture": "lspdocumentlinks/ownership_fixtures/move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch13/lspdocumentlinks/lspdocumentlinks_move.v:8:10: error: use of moved value: `buffer`; move occurs because `buffer` has type `arc.Arc[lspdocumentlinks.Buffer]`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "lspdocumentlinks/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "lspdocumentlinks/behavior_test.v": "0c4f5488f1342b45dff729a0764507101d73b8eef9b3357c0c9d1145786fd713",
+    "lspdocumentlinks/links.v": "8a9a1c3d15c126787964f1ffb9f183e3b4fb93034ba1503e427b34d5f4d8074a",
+    "lspdocumentlinks/ownership_fixtures/escape.v.txt": "996ca8d6f42ec7f34fc0afaedac94f03399181e1e50f54c4069be2f226a5e137",
+    "lspdocumentlinks/ownership_fixtures/move.v.txt": "045d34c9300527381fdd17a05cdb183a0411d2aee2af4ec4d8f4d4d0345c2776",
+    "lspdocumentlinks/ownership_fixtures/positive.v.txt": "813b986a9e23ce3cca2bd7576d94cc56dadc636c18e5ed50b6dea2ffa130a523",
+    "lspdocumentlinks/source_comments.v": "e3ad4a6982e220f51d76e11fff4e460ebab273d8357368bb42b6d68112c9a509"
+  }
+}
