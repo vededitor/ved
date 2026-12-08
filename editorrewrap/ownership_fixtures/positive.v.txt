@@ -1,0 +1,14 @@
+module main
+import editorrewrap
+import sync.arc
+fn main() {
+ text := 'word another'.to_owned()
+ mut tokenizer := editorrewrap.new_tokenizer(&text)
+ token := tokenizer.next() or { panic('token') }
+ assert *token.token == 'word'
+ wrapped := editorrewrap.wrap_with_prefix(''.to_owned(), ''.to_owned(), text.clone(), 7, 4, false)
+ assert wrapped == 'word\nanother'
+ assert text == 'word another'
+ edit := arc.new(editorrewrap.RelativeEdit{text: wrapped})
+ assert edit.get().text == 'word\nanother'
+}

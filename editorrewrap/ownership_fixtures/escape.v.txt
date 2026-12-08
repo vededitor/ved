@@ -1,0 +1,8 @@
+module main
+import editorrewrap
+import sync.arc
+fn leak() &editorrewrap.RelativeEdit {
+ edit := arc.new(editorrewrap.RelativeEdit{text: 'replacement'.to_owned()})
+ return edit.get() // expected: cannot return a reference to local storage
+}
+fn main() { _ = leak() }

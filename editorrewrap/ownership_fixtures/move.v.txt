@@ -1,0 +1,8 @@
+module main
+import editorrewrap
+fn main() {
+ text := 'owned wrap input'.to_owned()
+ wrapped := editorrewrap.wrap_with_prefix(''.to_owned(), ''.to_owned(), text, 10, 4, false)
+ println(wrapped)
+ println(text) // expected: use of moved value
+}

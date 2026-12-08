@@ -1,0 +1,166 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "validation_scope": "module",
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 2ca397c (direct ownership driver)",
+    "launcher_version": null,
+    "revision": "2ca397c45647f94f834dc5397c6f2c1c253552e0",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "2ca397c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "Upstream cmd/v version declaration and actual compiler @VCURRENTHASH; launcher -version additionally checked when available",
+    "executable_sha256": "448f4c3f133f2cd960dc7a36313f2be3321dea825033ae92e333548aa73adb6c",
+    "ownership_executable_sha256": "448f4c3f133f2cd960dc7a36313f2be3321dea825033ae92e333548aa73adb6c"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch14.py": "a8e43885f5171db29535e1b4848bd8b97140eec77a8c918f3f792fc6271f5f85",
+    "scripts/audit_top800_after400_batch14.py": "6af88668fdb91d50c7df70e78c86c47f53e6bf83e1f796266553c51df234c8a2",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/editorrewrap_translation.json": "4ca8790e8bbddf47c14fa0e7ed6fe848f85248c4898a6dfe27a5d72aa59216a3"
+  },
+  "source_audit": {
+    "rank": 434,
+    "module": "editorrewrap",
+    "source_path": "crates/editor/src/rewrap.rs",
+    "source_blob": "e3422fa06fd0e6fa550db7c1b24a30c85a1aadc6",
+    "production_functions": 10,
+    "production_comment_tokens": 16,
+    "passed": true
+  },
+  "module": {
+    "rank": 434,
+    "module": "editorrewrap",
+    "source_path": "crates/editor/src/rewrap.rs",
+    "source_blob": "e3422fa06fd0e6fa550db7c1b24a30c85a1aadc6",
+    "production_functions": 10,
+    "production_comment_tokens": 16,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "editorrewrap/behavior_test.v",
+        "behavior_groups": 12,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "editorrewrap/ownership_fixtures/escape.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch14/editorrewrap/editorrewrap_escape.v:6:9: error: cannot return a reference to local storage `edit`",
+        "passed": true
+      },
+      {
+        "fixture": "editorrewrap/ownership_fixtures/move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch14/editorrewrap/editorrewrap_move.v:7:10: error: use of moved value: `text`; move occurs because `text` has type `string`, which does not implement `Copy`; value moved into function `editorrewrap.wrap_with_prefix`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "reorderpatch": {
+        "reorderpatch/ownership_fixtures/moved_patch.v.txt": "e27c2b9f3245c24fe07583a3c5ebdfa8e298dc3cedb2d1e47040617f37e56152",
+        "reorderpatch/patch.v": "043dcd3eb2317612cb8ec9b210e1b48a6d6c82d014108aca10426dd4c8855186",
+        "reorderpatch/patch_test.v": "f97b120fcb1a88369f4d82825f59c38fb67e2d5a192ef6a6623d3fb684b7ba02",
+        "reorderpatch/source_comments.v": "61c358196e9f1d4650eac6dcce567aa73710464efe3217245c7f4b03311f2221"
+      },
+      "textrope": {
+        "textrope/behavior_test.v": "6554d72215be538d152ec20f8dd5e4531206d17505e815a7b49755f9cdb32220",
+        "textrope/chunks.v": "035d6b306b3abaea544d8d62c8286d0d88979a402833f295a323ef19c6f1ea6c",
+        "textrope/conversions.v": "f6d135b31a6de09c383eac67ce722ecb87a8acb5567dac47d87b62d41c101db6",
+        "textrope/coordinates.v": "84639b47f5d6bbf3a67f55bd8634901dc831b4617d2d8c8fad7e966d03bebffe",
+        "textrope/cursor.v": "9898c0e431b84ab60541706f2af8c541f5818e892079e0fcabdf53dfeebd60cb",
+        "textrope/debug_unicode.v": "036ace0209aa77531e93d30a1768f3a62e9684337b281c5724392655ea04bd06",
+        "textrope/dimensions.v": "1ce024bbc2d8e48d6f574795a281e27bc8bebfc446cc5947c8d538a5574abc0a",
+        "textrope/grapheme_tables.v": "66b06d32a01ac536301f2f50134aebe532a3191f150ee3093e322cb72bd2f8f3",
+        "textrope/graphemes.v": "e9459c7fbccd107d19fa57e3c5602c250b388247282a8d0188eed8d93d9dcfcd",
+        "textrope/iterators.v": "7f5ea853158e9edcc77569798b183df00924687c5733ff5fd7d37101365b1d27",
+        "textrope/ownership_fixtures/escaped_text.v.txt": "fb16560f1614ebe701ca65de4b896c6a57ce586b4ba529fdc44b915a7c8be945",
+        "textrope/ownership_fixtures/moved_rope.v.txt": "fb8ca2b84d756295905e7396d603b009873cae379b6db23bf87289db4b37600f",
+        "textrope/ownership_fixtures/positive.v.txt": "7a22d1deb2f650c775148f189763dc6b0d7f553a611995dd1e4c322ac9beefb9",
+        "textrope/rope.v": "5991298961e9a01eb7c891caf5ed2ea5574c48e8e77155b97eae8585607d121f",
+        "textrope/source_comments.v": "79cb525b65e939bb4e60b7b84eae00a1b6b7abd09d024d01e05b2e575d76b33d",
+        "textrope/summary.v": "253d883090a71036d3f3ad7566cf63bff778f3898c6c7f5aac7efa9d5ba87e39",
+        "textrope/unicode_data/COPYRIGHT": "23860c2a7b5d96b21569afedf033469bab9fe14a1b24a35068b8641c578ce24d",
+        "textrope/unicode_data/LICENSE-MIT": "7b63ecd5f1902af1b63729947373683c32745c16a10e8e6292e2e2dcd7e90ae0",
+        "textrope/unicode_data/debug_provenance.json": "5019adcf6099a50ae73ee0780dd0bdc770f9852a3d779219c35d753bcaba2508",
+        "textrope/unicode_data/grapheme_cases.txt": "70b306f853dae22cbbe771478f6b381248adc23fed1105b92577cc62f3f92e8f",
+        "textrope/unicode_data/provenance.json": "412af3f9e9d20805875ca72478deb0ad4069e8992833965c4f8c33ade3cd0bd7"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "editorrewrap/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 12
+  },
+  "fingerprints": {
+    "editorrewrap/UNICODE_SCRIPT_LICENSE": "29d4d41baf09dd49b929569e12bbb8bf81d6bf3e96b912f4124dcebf572aa7de",
+    "editorrewrap/behavior_test.v": "3401fa4f171bcaa7482470d0b316098e6553c3ba9a6adfff718d685ff86620f5",
+    "editorrewrap/editor.v": "b8bb7d3f1e83715491a5b3f1c7b199c8ad2d97eac16070d5815b3b8758b613ae",
+    "editorrewrap/ownership_fixtures/escape.v.txt": "f278ae3d6a55f16af799b336f14501c59b8f02e6a9f8a037d2318b219a2f1f26",
+    "editorrewrap/ownership_fixtures/move.v.txt": "ffe11f262ed143002ff70e499e6e48cd9a41879c5676a20e40144cc2bb58a7b0",
+    "editorrewrap/ownership_fixtures/positive.v.txt": "f0334b6fd35e22dd4f2ca5f0e19ca7912a17c31ab6bd2c4a5f4ffd2f77c63e79",
+    "editorrewrap/script_tables.v": "1689d01b3640a8bd579ffc4cebc4aaf84a1f50a1cafab5a6710ffe291c982f1c",
+    "editorrewrap/source_comments.v": "5b228e798158bb5191d5784761ae7b9d0466404674930c44eea69a0069549b40",
+    "editorrewrap/tokenizer.v": "5f9801a6bccda5829eafa7f4f895f1107f4de8a22deaff11fa9d43d60091ef37"
+  }
+}
