@@ -1,0 +1,8 @@
+module main
+import uilabel
+fn main() {
+	label := uilabel.new_label('text'.to_owned())
+	styled := label.italic()
+	println(label.borrow_text()) // expected: use of moved value
+	println(styled.borrow_text())
+}

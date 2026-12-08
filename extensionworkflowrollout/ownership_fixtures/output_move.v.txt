@@ -1,0 +1,8 @@
+module main
+import extensionworkflowrollout
+fn main() {
+ ci := extensionworkflowrollout.Output{expression: 'ci'}
+ shared := extensionworkflowrollout.Output{expression: 'shared'}
+ _ = extensionworkflowrollout.sync_workflow_files(ci, shared)
+ _ = extensionworkflowrollout.sync_workflow_files(ci, extensionworkflowrollout.Output{}) // expected: use of moved value
+}

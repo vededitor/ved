@@ -1,0 +1,7 @@
+module main
+import uilabel
+fn escape() &string {
+	label := uilabel.new_label('temporary'.to_owned())
+	return label.borrow_text() // expected: cannot return a reference to local storage
+}
+fn main() { println(escape()) }
