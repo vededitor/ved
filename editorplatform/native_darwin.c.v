@@ -14,6 +14,7 @@ $if zed_appkit_dylib ? {
 #include "@VMODROOT/editorplatform/native_macos.h"
 
 fn C.zp_set_editor_fonts(voidptr, &u8, int, &u8, int, &u8, int) int
+fn C.zp_editor_digit_metrics(voidptr, f64, &f64, &f64, &f64) int
 fn C.zp_dark_appearance(voidptr) int
 fn C.zp_set_titlebar_background(voidptr, f64, f64, f64)
 fn C.zp_draw_ui_text(voidptr, &char, int, f64, f64, f64, f64, f64, f64, f64) int

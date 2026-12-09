@@ -1407,7 +1407,7 @@ fn check_live_macos(path &string) {
 
 	probe := 'First l'
 	default_metrics := editor.window.measure_text(&probe, editorui.default_editor_font_size) or { panic(err) }
-	zoom_click_x := 64 + default_metrics.width
+	zoom_click_x := editor.text_left() + default_metrics.width
 	for _ in 0 .. 12 {
 		assert C.zp_test_post_key(c'=', 24, 1) != 0
 		pump_appkit(mut editor, .key_down)

@@ -9,7 +9,7 @@ import time
 fn pointer_x(mut editor editorui.Editor, line &string, start int, end int) !f64 {
 	left := editor.window.caret_x(line, editorui.default_editor_font_size, start)!
 	right := editor.window.caret_x(line, editorui.default_editor_font_size, end)!
-	return 64 + left + (right - left) * 0.8
+	return editor.text_left() + left + (right - left) * 0.8
 }
 
 fn check_mouse_selection() ! {
@@ -54,13 +54,13 @@ fn check_mouse_selection() ! {
 	assert editor.document().selected_text() == '👩‍💻'
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, click_count: 2, x: 470, y: 116 })!
 	assert !editor.document().has_selection() && editor.document().cursor == line.len
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, click_count: 3, x: 77, y: 116 + line_height })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, click_count: 3, x: editor.text_left() + 13, y: 116 + line_height })!
 	assert editor.document().selected_text() == 'second line\n'
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 77, y: 116 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: editor.text_left() + 13, y: 116 })!
 	assert editor.document().selected_text() == line + '\nsecond line\n' && editor.document().cursor == 0
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 77, y: 116 + line_height * 3 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: editor.text_left() + 13, y: 116 + line_height * 3 })!
 	assert editor.document().selected_text() == 'second line\n\nlast'
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, click_count: 3, x: 77, y: 116 + line_height * 2 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, click_count: 3, x: editor.text_left() + 13, y: 116 + line_height * 2 })!
 	assert editor.document().selected_text() == '\n'
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, click_count: 1, x: left_x, y: 116 })!
 	anchor := editor.document().cursor
@@ -105,7 +105,7 @@ fn check_document_context_menu() ! {
 	assert editor.document().selected_text() == first
 
 	second_y := 116 + editor.row_height()
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: 63, y: second_y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: editor.text_left() - 1, y: second_y })!
 	assert editor.prompt == .document_menu && !editor.document().has_selection()
 	assert editor.document().cursor == editor.document().line_start(1)
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 10, y: 48 })!
@@ -128,7 +128,7 @@ fn check_document_context_menu() ! {
 	assert editor.prompt == .document_menu && editor.document().selected_text() == first
 	editor.frame()!
 	// The menu opens below the caret at the end of the first display row.
-	caret_x := 64 + editor.window.caret_x(&first, editorui.default_editor_font_size, first.len)!
+	caret_x := editor.text_left() + editor.window.caret_x(&first, editorui.default_editor_font_size, first.len)!
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: caret_x + 12, y: second_y + 42 })!
 	assert editor.prompt == .none && editor.status.contains('OS clipboard')
 	assert editor.document().anchor == anchor && editor.document().cursor == cursor
@@ -161,7 +161,7 @@ fn check_text_drag() ! {
 	source_x := pointer_x(mut editor, &first, 3, first.len)!
 	line_height := editor.row_height()
 	down := platform.Event{ kind: .mouse_down, button: 1, click_count: 1, x: source_x, y: 116 }
-	motion := platform.Event{ kind: .mouse_move, x: 64, y: 116 + 2 * line_height }
+	motion := platform.Event{ kind: .mouse_move, x: editor.text_left(), y: 116 + 2 * line_height }
 	release := platform.Event{ kind: .mouse_up, button: 1, x: motion.x, y: motion.y }
 	editor.frame()!
 	before := editor.window.pixel_checksum()!
@@ -181,12 +181,12 @@ fn check_text_drag() ! {
 	send(mut editor, `z`, platform.mod_control, '')
 
 	editor.handle_event(&down)!
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 64, y: 116 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: 116 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: editor.text_left(), y: 116 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: editor.text_left(), y: 116 })!
 	assert editor.document().text() == text && editor.document().selected_text() == first
 	editor.handle_event(&down)!
 	editor.handle_event(&motion)!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: 48 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: editor.text_left(), y: 48 })!
 	assert editor.document().text() == text && editor.document().selected_text() == first
 	editor.handle_event(&down)!
 	editor.handle_event(&motion)!
@@ -201,7 +201,7 @@ fn check_text_drag() ! {
 	send(mut editor, platform.key_end, 0, '')
 	send(mut editor, platform.key_right, platform.mod_shift, '')
 	assert editor.document().selected_text() == '\n'
-	break_x := 66 + editor.window.caret_x(&first, editorui.default_editor_font_size, first.len)!
+	break_x := editor.text_left() + 2 + editor.window.caret_x(&first, editorui.default_editor_font_size, first.len)!
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, click_count: 1, x: break_x, y: 116 })!
 	editor.handle_event(&motion)!
 	editor.handle_event(&release)!
@@ -225,7 +225,7 @@ fn check_text_drag_copy() ! {
 	send(mut editor, platform.key_end, platform.mod_shift, '')
 	copy_modifier := $if macos { platform.mod_alt } $else { platform.mod_control }
 	source_x := pointer_x(mut editor, &first, 1, 2)!
-	end_x := 67 + editor.window.caret_x(&first, editorui.default_editor_font_size, first.len)!
+	end_x := editor.text_left() + 3 + editor.window.caret_x(&first, editorui.default_editor_font_size, first.len)!
 	second_y := 116 + editor.row_height()
 	copy_press := platform.Event{ kind: .mouse_down, button: 1, click_count: 1, x: source_x, y: 116, modifiers: copy_modifier }
 	editor.handle_event(&copy_press)!
@@ -238,17 +238,17 @@ fn check_text_drag_copy() ! {
 	assert editor.document().text() == text && editor.document().anchor == 0 && editor.document().selected_text() == first
 
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, click_count: 1, x: source_x, y: 116 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 64, y: second_y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: editor.text_left(), y: second_y })!
 	$if !macos {
 		send(mut editor, platform.key_control_right, 0, '')
 	}
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: second_y, modifiers: copy_modifier })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: editor.text_left(), y: second_y, modifiers: copy_modifier })!
 	assert editor.document().text() == '${first}\n${first}last\n' && editor.document().selected_text() == first
 	send(mut editor, `z`, platform.mod_control, '')
 
 	editor.handle_event(&copy_press)!
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 64, y: second_y, modifiers: copy_modifier })!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: second_y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: editor.text_left(), y: second_y, modifiers: copy_modifier })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: editor.text_left(), y: second_y })!
 	assert editor.document().text() == '\n${first}last\n' && editor.document().selected_text() == first
 	println('editor integration: copy-drag supports adjacent drops and reads the modifier at release')
 }
@@ -266,23 +266,23 @@ fn check_selection_drag_scroll() ! {
 	text := 'scroll row\n'.repeat(40)
 	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(480, height)!, 480, height)!
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 64, y: 116 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 64, y: height - 40 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: editor.text_left(), y: 116 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: editor.text_left(), y: height - 40 })!
 	initial_row := editor.document().position(editor.document().cursor).row
 	hold_document_drag(mut editor, 3)!
 	assert editor.document().position(editor.document().cursor).row == initial_row + 3
 	assert editor.document().anchor == 0
 
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 64, y: 164 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: editor.text_left(), y: 164 })!
 	center := editor.document().cursor
 	hold_document_drag(mut editor, 1)!
 	assert editor.document().cursor == center
 
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 64, y: 113 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: editor.text_left(), y: 113 })!
 	upper_row := editor.document().position(editor.document().cursor).row
 	hold_document_drag(mut editor, 2)!
 	assert editor.document().position(editor.document().cursor).row == upper_row - 2
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: 113 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: editor.text_left(), y: 113 })!
 	editor.frame()!
 	last_frame := editor.window.pixel_checksum()!
 	hold_document_drag(mut editor, 1)!
@@ -301,17 +301,17 @@ fn check_wrapped_text_drag_scroll() ! {
 	send(mut editor, `z`, platform.mod_control | platform.mod_alt, '')
 	send(mut editor, platform.key_end, platform.mod_shift, '')
 	editor.frame()!
-	starts := editor.window.wrap_starts(&wrapped, editorui.default_editor_font_size, width - 74)!
+	starts := editor.window.wrap_starts(&wrapped, editorui.default_editor_font_size, f64(width) - editor.text_left() - 10)!
 	line_height := editor.row_height()
 	bottom := height - 40
 	edge_row := int((f64(bottom) - 112) / line_height)
 	modifier := $if macos { platform.mod_alt } $else { platform.mod_control }
 	x := pointer_x(mut editor, &source, 1, 2)!
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: 116, modifiers: modifier })!
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 64, y: bottom, modifiers: modifier })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: editor.text_left(), y: bottom, modifiers: modifier })!
 	hold_document_drag(mut editor, 3)!
 	assert editor.document().text() == text && editor.document().selected_text() == source
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: bottom, modifiers: modifier })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: editor.text_left(), y: bottom, modifiers: modifier })!
 	insert_at := source.len + 1 + starts[edge_row + 2]
 	assert editor.document().anchor == insert_at && editor.document().selected_text() == source
 	assert editor.document().text() == text[..insert_at] + source + text[insert_at..]
@@ -327,7 +327,7 @@ fn check_horizontal_selection_drag_scroll() ! {
 	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(width, 259)!, width, 259)!
 	editor.frame()!
 	y := 112 + editor.row_height() * 0.75
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 64, y: y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: editor.text_left(), y: y })!
 	editor.handle_event(&platform.Event{ kind: .mouse_move, x: width - 10, y: y })!
 	before := editor.document().cursor
 	hold_document_drag(mut editor, 2)!
@@ -337,17 +337,17 @@ fn check_horizontal_selection_drag_scroll() ! {
 	end_frame := editor.window.pixel_checksum()!
 	hold_document_drag(mut editor, 1)!
 	assert editor.window.pixel_checksum()! == end_frame
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 64, y: y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: editor.text_left(), y: y })!
 	left := editor.document().cursor
 	hold_document_drag(mut editor, 2)!
 	assert editor.document().cursor < left && editor.document().anchor == 0
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: editor.text_left(), y: y })!
 	assert editor.document().text() == text
 
 	send(mut editor, platform.key_home, platform.mod_control, '')
 	send(mut editor, `z`, platform.mod_control | platform.mod_alt, '')
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 64, y: y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: editor.text_left(), y: y })!
 	editor.handle_event(&platform.Event{ kind: .mouse_move, x: width - 10, y: y })!
 	wrapped_end := editor.document().cursor
 	hold_document_drag(mut editor, 2)!

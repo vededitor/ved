@@ -120,9 +120,9 @@ fn main() {
 	// Mouse coordinates come from the same native shaping used by drawing.
 	prefix := 'Zed'
 	prefix_width := editor.window.caret_x(&prefix, editorui.default_editor_font_size, prefix.len) or { panic(err) }
-	mouse_down := platform.Event{ kind: .mouse_down, button: 1, x: 64, y: 114 }
+	mouse_down := platform.Event{ kind: .mouse_down, button: 1, x: editor.text_left(), y: 114 }
 	editor.handle_event(&mouse_down) or { panic(err) }
-	mouse_drag := platform.Event{ kind: .mouse_move, x: 64 + prefix_width, y: 114 }
+	mouse_drag := platform.Event{ kind: .mouse_move, x: editor.text_left() + prefix_width, y: 114 }
 	editor.handle_event(&mouse_drag) or { panic(err) }
 	mouse_up := platform.Event{ kind: .mouse_up, button: 1 }
 	editor.handle_event(&mouse_up) or { panic(err) }

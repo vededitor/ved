@@ -140,6 +140,8 @@ mut:
 	font_size         f64 = default_editor_font_size
 	line_height       f64 = 24
 	text_top_padding  f64
+	text_ascent       f64
+	digits            editorplatform.DigitMetrics = editorplatform.DigitMetrics{ width: 7.32, advance: 9, descent: 4.125 }
 	mouse_selection   MouseSelection
 	focused           bool = true
 	caret_visible     bool = true
@@ -231,8 +233,11 @@ fn (mut editor Editor) set_font_size(size f64) ! {
 	}
 	editor.font_size = size
 	editor.line_height = editor_row_height(size, metrics)
+	editor.digits = editor.window.editor_digit_metrics(size)!
 	$if macos {
-		editor.text_top_padding = fmax(0, (editor.line_height - metrics.height) / 2)
+		// Like GPUI, center the font's unrounded ascent and descent in the row.
+		editor.text_top_padding = fmax(0, (editor.line_height - metrics.ascent - editor.digits.descent) / 2)
+		editor.text_ascent = metrics.ascent
 	}
 }
 

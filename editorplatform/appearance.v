@@ -15,6 +15,23 @@ pub fn (mut window Window) set_editor_fonts() ! {
 	}
 }
 
+pub fn (mut window Window) editor_digit_metrics(font_size f64) !DigitMetrics {
+	$if macos {
+		mut width := 0.0
+		mut advance := 0.0
+		mut descent := 0.0
+		if C.zp_editor_digit_metrics(window.handle, font_size, &width, &advance, &descent) == 0 {
+			return error(native_error(window.handle))
+		}
+		return DigitMetrics{ width: width, advance: advance, descent: descent }
+	} $else {
+		// Lilex's proportions, from its '0' glyph and descender.
+		zero := '0'
+		advance := window.measure_text(&zero, font_size)!.width
+		return DigitMetrics{ width: advance * 488.0 / 600.0, advance: advance, descent: font_size * 0.275 }
+	}
+}
+
 pub fn (mut window Window) draw_ui_italic_text(text &string, x f64, y f64, font_size f64, color Color) ! {
 	$if macos {
 		if C.zp_draw_ui_italic_text(window.handle, text.str, text.len, x, y, font_size,

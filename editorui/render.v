@@ -3,6 +3,7 @@
 module editorui
 
 import editorapp
+import math
 import editorplatform
 
 pub fn (mut editor Editor) frame() ! {
@@ -12,6 +13,7 @@ pub fn (mut editor Editor) frame() ! {
 	}
 	editor.window.begin_frame(editor.theme.background)!
 	editor.draw_title_bar()!
+	scale := editor.window.scale()
 	// The workspace keeps its coordinates below the title bar.
 	editor.window.push_origin(0, title_bar_band)!
 	active := editor.active_tab
@@ -120,7 +122,7 @@ pub fn (mut editor Editor) frame() ! {
 		})
 		defer { drop_owned(colors) }
 		editor.window.draw_colored_text(&text, viewport.x - scroll_x,
-			y + editor.text_top_padding, editor.font_size, editor.theme.buffer_foreground, &colors)!
+			y + editor.text_baseline_padding(scale), editor.font_size, editor.theme.buffer_foreground, &colors)!
 		caret_height := $if macos { editor.line_height } $else { editor.line_height - 3 }
 		if caret_line := caret {
 			if caret_line == line {
@@ -180,12 +182,23 @@ fn (mut editor Editor) draw_gutter(lines &[]DisplayLine, cursor_row int, viewpor
 		}
 		number := row_number.str()
 		size := $if macos { editor.font_size } $else { 12.0 }
-		top := $if macos { editor.text_top_padding } $else { 2.0 }
+		top := $if macos { editor.text_baseline_padding(editor.window.scale()) } $else { 2.0 }
 		color := if line.row == cursor_row { editor.theme.active_line_number } else { editor.theme.line_number }
 		metrics := editor.window.measure_text(&number, size)!
-		editor.window.draw_text(&number, left + 48 - metrics.width, y + top, size, color)!
+		editor.window.draw_text(&number, editor.line_numbers_right() - metrics.width, y + top, size, color)!
 	}
 	editor.window.pop_clip()!
+}
+
+// GPUI places glyphs at device-pixel origins, so Zed's baseline is the
+// centered baseline rounded down to the backing scale.
+fn (editor &Editor) text_baseline_padding(scale f64) f64 {
+	$if macos {
+		if scale > 0 && editor.text_ascent > 0 {
+			return math.floor((editor.text_top_padding + editor.text_ascent) * scale) / scale - editor.text_ascent
+		}
+	}
+	return editor.text_top_padding
 }
 
 fn (mut editor Editor) draw_range(text &string, start int, end int, y f64, scroll_x f64, color editorplatform.Color, newline bool) ! {

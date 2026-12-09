@@ -3,6 +3,7 @@ module editorui
 
 import editorapp
 import editorplatform
+import math
 
 struct EditorTheme implements Copy {
 	background         editorplatform.Color = editorplatform.Color{ r: 0.075, g: 0.085, b: 0.11 }
@@ -154,7 +155,8 @@ fn (theme &EditorTheme) syntax_color(kind editorapp.SyntaxKind) u32 {
 
 fn editor_row_height(size f64, metrics editorplatform.Metrics) f64 {
 	$if macos {
-		return size * 1.618
+		// Zed's comfortable buffer line height, rounded to whole points like its rows.
+		return math.round(size * 1.618)
 	} $else {
 		return metrics.height + 4
 	}

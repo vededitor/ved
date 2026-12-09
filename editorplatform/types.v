@@ -26,6 +26,14 @@ pub:
 	height f64
 }
 
+// Metrics of the editor font's digit zero, which size Zed's gutter.
+pub struct DigitMetrics implements Copy {
+pub:
+	width   f64 // bounding-box width
+	advance f64
+	descent f64
+}
+
 pub struct Metrics implements Copy {
 pub:
 	width  f64

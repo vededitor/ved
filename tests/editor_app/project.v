@@ -143,7 +143,7 @@ fn check_project_browser(root &string) {
 	prefix := 'ab'
 	width := editor.window.caret_x(&prefix, editorui.default_editor_font_size, prefix.len) or { panic(err) }
 	pane_left := $if macos { 0 } $else { 236 }
-	project_click(mut editor, pane_left + 64 + width, 116)
+	project_click(mut editor, int(editor.text_left()) + width, 116)
 	assert editor.document().cursor == 2
 	send(mut editor, 0, 0, '!'.to_owned())
 	project_click(mut editor, pane_left + 14, 51)

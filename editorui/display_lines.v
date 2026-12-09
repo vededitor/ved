@@ -27,13 +27,39 @@ fn (line DisplayLine) precedes(other DisplayLine) bool {
 	return line.row < other.row || (line.row == other.row && line.start < other.start)
 }
 
-fn (editor &Editor) text_view_left() int {
-	inset := if editor.tabs[editor.active_tab].hide_line_numbers { 12 } else { 64 }
-	return editor.editor_left() + inset
+// Zed 1.31.0's gutter (Editor::gutter_dimensions) with default settings:
+// runnables, breakpoints and bookmarks reserve three zero-glyph widths before
+// the line numbers, folds reserve four after them, and the text starts one
+// font descent later. Line numbers take at least four digits.
+const gutter_min_line_number_digits = 4
+
+fn (editor &Editor) line_numbers_right() f64 {
+	$if !macos {
+		// Linux draws a different font; it keeps the previous fixed gutter.
+		return f64(editor.editor_left()) + 48
+	}
+	if editor.tabs[editor.active_tab].hide_line_numbers {
+		return f64(editor.editor_left()) + 3 * editor.digits.width
+	}
+	lines := editor.tabs[editor.active_tab].document.line_count()
+	digits := imax(gutter_min_line_number_digits, lines.str().len)
+	return f64(editor.editor_left()) + 3 * editor.digits.width + f64(digits) * editor.digits.advance
+}
+
+// text_left is the x of the first text column, for tests and pointer helpers.
+pub fn (editor &Editor) text_left() f64 { return editor.text_view_left() }
+
+fn (editor &Editor) text_view_left() f64 {
+	$if !macos {
+		inset := if editor.tabs[editor.active_tab].hide_line_numbers { 12 } else { 64 }
+		return f64(editor.editor_left() + inset)
+	}
+	folds := if editor.tabs[editor.active_tab].hide_line_numbers { 3.0 } else { 4.0 }
+	return editor.line_numbers_right() + folds * editor.digits.width + editor.digits.descent
 }
 
 fn (editor &Editor) text_view_width() f64 {
-	return fmax(1, f64(editor.editor_right() - editor.text_view_left()) - document_scrollbar_width)
+	return fmax(1, f64(editor.editor_right()) - editor.text_view_left() - document_scrollbar_width)
 }
 
 // A 7-point track for the horizontal scrollbar stays above the status bar.

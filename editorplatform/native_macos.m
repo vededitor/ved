@@ -875,6 +875,26 @@ static NSDictionary *text_attributes(ZPHost *host, double size, zp_font_kind kin
     return @{NSFontAttributeName: font, NSParagraphStyleAttributeName: paragraph};
 }
 
+// The editor font's digit metrics, which size Zed's gutter: the bounding-box
+// width and advance of '0', and the font's descent.
+int zp_editor_digit_metrics(void *handle, double size, double *width, double *advance, double *descent) {
+    ZPHost *host = host_for(handle);
+    if (!host) return 0;
+    @autoreleasepool {
+        NSDictionary *attributes = text_attributes(host, size, ZP_FONT_EDITOR);
+        if (!attributes) return 0;
+        CTFontRef font = (__bridge CTFontRef)attributes[NSFontAttributeName];
+        UniChar zero = '0';
+        CGGlyph glyph = 0;
+        if (!CTFontGetGlyphsForCharacters(font, &zero, &glyph, 1)) return fail("The editor font has no digit zero");
+        CGRect bounds = CTFontGetBoundingRectsForGlyphs(font, kCTFontOrientationHorizontal, &glyph, NULL, 1);
+        *width = bounds.size.width;
+        *advance = CTFontGetAdvancesForGlyphs(font, kCTFontOrientationHorizontal, &glyph, NULL, 1);
+        *descent = CTFontGetDescent(font);
+        return 1;
+    }
+}
+
 static CTLineRef colored_layout(ZPHost *host, NSString *text, double size, zp_font_kind kind, const char *utf8,
                                 const zp_text_color *colors, int count, CGColorRef base_color) {
     if (!text) return NULL;
