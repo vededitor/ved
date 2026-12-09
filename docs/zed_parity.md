@@ -32,12 +32,17 @@ These measurements in points come from the first capture with Zed 1.31.0:
 
 | Area | Zed 1.31.0 | zed.v |
 | --- | --- | --- |
-| Title bar | Drawn by Zed: 0–34, `#dcdcdd`, 1pt border, project name, Sign In | Native macOS title bar |
-| Tab bar | 35–66, `#ebebec`, navigation buttons, close button on hover | 0–37, close buttons on every tab |
-| Toolbar | 67–111 with breadcrumbs and editor buttons | None |
-| First buffer line | 112, 24pt rows | 48 |
+| Title bar | Drawn by Zed: 0–34, `#dcdcdd`, 1pt border, project name, Sign In | Matches. Glyph edges differ slightly |
+| Tab bar | 35–66, `#ebebec`, navigation buttons, close button on hover | Band matches. Close buttons on every tab, no navigation buttons |
+| Toolbar | 67–111 with breadcrumbs and editor buttons | Band and border match. No breadcrumbs or buttons |
+| First buffer line | 112, 24pt rows | Matches |
 | Gutter | Line numbers end near 58, text at 91 | Line numbers end near 47, text at 64 |
-| Status bar | 669 border, 670–700, icon buttons, `1:1`, language | 673 border, 674–700, encoding, `Ln 1, Col 1`, line ending |
+| Status bar | 669 border, 670–700, icon buttons, `1:1`, language | Band matches. Encoding, `Ln 1, Col 1`, line ending |
 | Project panel | From 35, root folder row, 26pt rows, indent guides | Header row, 24pt rows |
-| Opening a folder and a file | One tab | One tab (fixed) |
+| Opening a folder and a file | One tab | Matches |
 | Markdown | Highlighted | Plain |
+| Glyph rasterization | GPUI glyph atlas | Core Text drawing; antialiased edges differ by up to about 90 levels |
+
+Title-bar labels are 12 points. The project name starts at x 82, after the
+macOS window controls; Sign In and its chevron end 11.5 points from the right
+edge. Their placement matches Zed to the pixel.

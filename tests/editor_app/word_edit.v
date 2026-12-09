@@ -6,7 +6,7 @@ import editorplatform as platform
 import editorui
 
 fn check_word_edit_keys() ! {
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	modifier := $if macos { platform.mod_alt } $else { platform.mod_control }
 	select_word := modifier | platform.mod_shift
 	identifier := 'snake_case42'
@@ -72,7 +72,7 @@ fn check_word_edit_keys() ! {
 }
 
 fn check_subword_navigation() ! {
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	accented := 'cafe\u0301'
 	prefix := accented + 'Case__βeta'
 	sample := prefix + 'Value\ntail'

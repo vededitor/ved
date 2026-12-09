@@ -239,7 +239,7 @@ fn (editor &Editor) editor_right() int {
 }
 
 fn (editor &Editor) project_rows() int {
-	return imax(1, (editor.height - 27 - tab_bar_height) / project_row_height)
+	return imax(1, (editor.height - status_bar_height - tab_bar_height) / project_row_height)
 }
 
 fn (mut editor Editor) scroll_project(rows int) {
@@ -346,7 +346,7 @@ fn (editor &Editor) project_row_for_path(path &string, fallback int) int {
 
 fn (editor &Editor) project_contains(x f64, y f64) bool {
 	left := editor.project_left()
-	return x >= left && x < left + editor.project_width() && y >= 0 && y < editor.height - 27
+	return x >= left && x < left + editor.project_width() && y >= 0 && y < editor.height - status_bar_height
 }
 
 fn (editor &Editor) project_row_at(y f64) ?ProjectRowHit {
@@ -506,7 +506,7 @@ fn (mut editor Editor) draw_project() ! {
 	if width <= 0 { return }
 	left := editor.project_left()
 	border_x := $if macos { left } $else { width - 1 }
-	height := f64(editor.height - 27)
+	height := f64(editor.height - status_bar_height)
 	if height <= 0 { return }
 	editor.window.fill_rect(editorplatform.Rect{ x: left, width: width, height: height }, editor.theme.panel)!
 	editor.window.push_clip(editorplatform.Rect{ x: left, width: imax(1, width - project_refresh_width), height: tab_bar_height })!

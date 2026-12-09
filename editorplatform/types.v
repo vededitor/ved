@@ -118,6 +118,9 @@ pub:
 	set_title      fn (string)      = unsafe { nil }
 	set_clipboard  fn (string) bool = unsafe { nil }
 	clipboard_text fn () ?string    = unsafe { nil }
+	// Optional: the editor draws its own title bar.
+	start_window_drag      fn () bool = unsafe { nil }
+	toggle_maximize_window fn () bool = unsafe { nil }
 }
 
 // A scalar native handle still owns resources. Owned prevents two destructors

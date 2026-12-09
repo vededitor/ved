@@ -6,7 +6,7 @@ import editorplatform as platform
 import editorui
 
 fn check_line_edit_keys() ! {
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	send(mut editor, 0, 0, 'first\ncafé\nlast'.to_owned())
 	send(mut editor, platform.key_up, 0, ''.to_owned())
 	send(mut editor, platform.key_up, platform.mod_alt, ''.to_owned())
@@ -49,7 +49,7 @@ fn check_line_edit_keys() ! {
 fn check_ensure_final_newline() ! {
 	original := 'keep \t\ncafé \t\n\n'
 	document := editorapp.new_document(original.replace('\n', '\r\n'))!
-	mut editor := editorui.new_editor(document, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(document, platform.headless(480, 359)!, 480, 359)!
 	control := platform.mod_control
 	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 5 })
 	send(mut editor, platform.key_home, platform.mod_shift, '')
@@ -67,7 +67,7 @@ fn check_ensure_final_newline() ! {
 
 fn check_remove_blank_lines() ! {
 	original := 'before\n\nfirst\n\u2003\nlast\n\noutside\n'
-	mut editor := editorui.new_editor(editorapp.new_document(original.clone())!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_document(original.clone())!, platform.headless(480, 359)!, 480, 359)!
 	editor.go_to_location(editorapp.FileLocation{ line: 6, column: 1 })
 	for _ in 0 .. 3 { send(mut editor, platform.key_up, platform.mod_shift, '') }
 	assert editor.document().selected_text() == 'first\n\u2003\nlast\n'
@@ -87,7 +87,7 @@ fn check_join_line_comments() ! {
 	original := 'value := 42 // café\n  // tastes good\n'
 	mut document := editorapp.new_document(original.clone())!
 	document.path = 'join-comments.v'
-	mut editor := editorui.new_editor(document, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(document, platform.headless(480, 359)!, 480, 359)!
 	send(mut editor, `j`, platform.mod_control, '')
 	assert editor.document().text() == 'value := 42 // café tastes good\n'
 	assert editor.document().cursor == 'value := 42 // café'.len
@@ -112,7 +112,7 @@ fn check_delete_to_line_edges() ! {
 	prefix := 'prefix '.repeat(12)
 	original := 'first\n${prefix}a\u0301🙂 tail\nlast\n'
 	mut editor := editorui.new_editor(editorapp.new_document(original.replace('\n', '\r\n'))!,
-		platform.headless(260, 280)!, 260, 280)!
+		platform.headless(260, 319)!, 260, 319)!
 	control := platform.mod_control
 	send(mut editor, `z`, control | platform.mod_alt, '')
 	assert editor.status == 'Soft wrap on'
@@ -149,7 +149,7 @@ fn check_delete_to_line_edges() ! {
 fn check_transpose_characters() ! {
 	original := 'ae\u0301👩‍💻!\nZ\n'
 	mut editor := editorui.new_editor(editorapp.new_document(original.replace('\n', '\r\n'))!,
-		platform.headless(480, 320)!, 480, 320)!
+		platform.headless(480, 359)!, 480, 359)!
 	control := platform.mod_control
 	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 3 })
 	assert editor.document().cursor == 'ae'.len
@@ -183,7 +183,7 @@ fn check_transpose_characters() ! {
 }
 
 fn check_select_line() ! {
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(260, 280)!, 260, 280)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(260, 319)!, 260, 319)!
 	control := platform.mod_control
 	line := 'café '.repeat(18)
 	text := line + '\n\nlast'
@@ -220,7 +220,7 @@ fn check_select_line() ! {
 }
 
 fn check_cut_line_without_clipboard() ! {
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	control := platform.mod_control
 	text := 'first\nsecond'
 	send(mut editor, 0, 0, text.clone())

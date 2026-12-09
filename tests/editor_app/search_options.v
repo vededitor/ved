@@ -8,7 +8,7 @@ import editorui
 const find_step_modifier = $if macos { platform.mod_super } $else { platform.mod_control }
 
 fn check_search_options() ! {
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	text := 'cat scatter cat_cat cat'
 	toggle := platform.mod_control | platform.mod_shift
 	send(mut editor, 0, 0, text.clone())
@@ -47,7 +47,7 @@ fn check_search_options() ! {
 }
 
 fn check_case_insensitive_search() ! {
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	text := 'Straße STRASSE Straßen'
 	toggle := platform.mod_control | platform.mod_shift
 	send(mut editor, 0, 0, text.clone())
@@ -79,7 +79,7 @@ fn check_case_insensitive_search() ! {
 }
 
 fn check_use_selection_for_find() ! {
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	line := 'prefix cafe\u0301!'
 	text := line + '\nCAFE\u0301 again\ncafe\u0301 again\n' + line + '\n'
 	send(mut editor, 0, 0, text.clone())
@@ -126,7 +126,7 @@ fn check_use_selection_for_find() ! {
 }
 
 fn check_selection_occurrence() ! {
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	text := 'Straße\nfruit\nSTRASSE\nfruit\nStraße\nfruit\nStraßen\nunique\n'
 	control := platform.mod_control
 	shift := platform.mod_shift

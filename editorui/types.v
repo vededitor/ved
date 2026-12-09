@@ -153,7 +153,7 @@ pub fn new_editor(document editorapp.Document, window editorplatform.Window, wid
 	$if !ownership ? {
 		$compile_error('The desktop editor requires V -ownership')
 	}
-	mut editor := Editor{ tabs: [Tab{ document: document }], window: window, width: width, height: height }
+	mut editor := Editor{ tabs: [Tab{ document: document }], window: window, width: width, height: height - title_bar_band }
 	editor.window.set_editor_fonts()!
 	editor.set_font_size(default_editor_font_size)!
 	editor.note_tab_activation()
@@ -266,6 +266,23 @@ fn (mut editor Editor) report(message string) {
 // Event delivery is serialized. The native boundary copies a clipboard reply
 // before releasing its reusable event storage.
 pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
+	// Pointer coordinates are relative to the workspace below the title bar.
+	if event.kind in [.mouse_down, .mouse_up, .mouse_move, .scroll] {
+		if event.kind == .mouse_down && event.y < title_bar_band {
+			editor.press_title_bar(event)
+			return
+		}
+		workspace := editorplatform.Event{
+			...*event
+			y: event.y - title_bar_band
+		}
+		editor.handle_workspace_event(&workspace)!
+		return
+	}
+	editor.handle_workspace_event(event)!
+}
+
+fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 	active := editor.active_tab
 	if event.kind in [.key_down, .mouse_down, .scroll, .close] || (event.kind == .focus && !event.focused) {
 		editor.follow_project_duplicate = none
@@ -297,7 +314,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 				editor.cancel_text_drag()
 				editor.document_drag_scroll = DocumentDragScroll{}
 				editor.width = event.width
-				editor.height = event.height
+				editor.height = event.height - title_bar_band
 				editor.window.resize(event.width, event.height)!
 				editor.scroll_project(0)
 				if editor.is_inline_project_rename() { editor.reveal_project_selection() }
@@ -368,7 +385,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 				if editor.prompt != .none { return }
 			}
 			in_document_area := event.x >= editor.editor_left() && event.x < editor.editor_right()
-				&& event.y >= text_view_top && event.y < editor.height - 28
+				&& event.y >= text_view_top && event.y < editor.height - status_bar_height - 1
 			menu_was_open := editor.is_context_menu()
 			if menu_was_open {
 				if !secondary {

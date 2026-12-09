@@ -21,8 +21,8 @@ fn main() {
 	path := os.join_path(root, 'roundtrip.txt')
 	png := os.join_path(os.getwd(), 'build', 'editor-integration.png')
 	document := editorapp.new_untitled()
-	window := platform.headless(1000, 700) or { panic(err) }
-	mut editor := editorui.new_editor(document, window, 1000, 700) or { panic(err) }
+	window := platform.headless(1000, 739) or { panic(err) }
+	mut editor := editorui.new_editor(document, window, 1000, 739) or { panic(err) }
 
 	// These go through the same event/action route as native keyboard delivery.
 	// The native backend shapes and rasterizes the resulting document.
@@ -120,9 +120,9 @@ fn main() {
 	// Mouse coordinates come from the same native shaping used by drawing.
 	prefix := 'Zed'
 	prefix_width := editor.window.caret_x(&prefix, editorui.default_editor_font_size, prefix.len) or { panic(err) }
-	mouse_down := platform.Event{ kind: .mouse_down, button: 1, x: 64, y: 50 }
+	mouse_down := platform.Event{ kind: .mouse_down, button: 1, x: 64, y: 114 }
 	editor.handle_event(&mouse_down) or { panic(err) }
-	mouse_drag := platform.Event{ kind: .mouse_move, x: 64 + prefix_width, y: 50 }
+	mouse_drag := platform.Event{ kind: .mouse_move, x: 64 + prefix_width, y: 114 }
 	editor.handle_event(&mouse_drag) or { panic(err) }
 	mouse_up := platform.Event{ kind: .mouse_up, button: 1 }
 	editor.handle_event(&mouse_up) or { panic(err) }

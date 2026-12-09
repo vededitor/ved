@@ -52,7 +52,7 @@ fn check_open_relative_paths(root &string) ! {
 	old_directory := os.getwd()
 	os.chdir(*root)!
 	defer { os.chdir(old_directory) or { panic(err) } }
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(640, 420)!, 640, 420)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(640, 459)!, 640, 459)!
 	relative_working := './working.txt'
 	open_tab(mut editor, &relative_working)
 	assert editor.document().path == os.real_path(working_file)
@@ -123,15 +123,15 @@ fn check_project_browser(root &string) {
 	}
 
 	document := editorapp.new_untitled()
-	window := platform.headless(800, 300) or { panic(err) }
-	mut editor := editorui.new_editor(document, window, 800, 300) or { panic(err) }
+	window := platform.headless(800, 339) or { panic(err) }
+	mut editor := editorui.new_editor(document, window, 800, 339) or { panic(err) }
 	send(mut editor, 0, 0, 'unsaved'.to_owned())
 	open_tab(mut editor, &project)
 	editor.frame() or { panic(err) }
 	assert editor.document().text() == 'unsaved'
 	// Source comes before dotfiles. The link to the root and Git metadata
 	// would both sort ahead of it if they could be expanded here.
-	project_click(mut editor, project_left(editor.window.width) + 34, 50)
+	project_click(mut editor, project_left(editor.window.width) + 34, 79)
 	send(mut editor, platform.key_right, 0, ''.to_owned())
 	send(mut editor, platform.key_right, 0, ''.to_owned())
 	send(mut editor, platform.key_right, 0, ''.to_owned())
@@ -143,10 +143,10 @@ fn check_project_browser(root &string) {
 	prefix := 'ab'
 	width := editor.window.caret_x(&prefix, editorui.default_editor_font_size, prefix.len) or { panic(err) }
 	pane_left := $if macos { 0 } $else { 236 }
-	project_click(mut editor, pane_left + 64 + width, 52)
+	project_click(mut editor, pane_left + 64 + width, 116)
 	assert editor.document().cursor == 2
 	send(mut editor, 0, 0, '!'.to_owned())
-	project_click(mut editor, pane_left + 14, 16)
+	project_click(mut editor, pane_left + 14, 51)
 	assert editor.document().text() == 'unsaved'
 	send(mut editor, `e`, platform.mod_control | platform.mod_shift, ''.to_owned())
 	send(mut editor, 0, 0, 'ignored'.to_owned())
@@ -165,12 +165,12 @@ fn check_project_browser(root &string) {
 	}
 	send(mut editor, `e`, platform.mod_control | platform.mod_shift, ''.to_owned())
 	send(mut editor, platform.key_f5, 0, ''.to_owned())
-	wheel := platform.Event{ kind: .scroll, x: project_left(editor.window.width) + 30, y: 60, wheel_y: 1 }
+	wheel := platform.Event{ kind: .scroll, x: project_left(editor.window.width) + 30, y: 89, wheel_y: 1 }
 	editor.handle_event(&wheel) or { panic(err) }
-	project_click(mut editor, project_left(editor.window.width) + 34, 50)
+	project_click(mut editor, project_left(editor.window.width) + 34, 79)
 	assert editor.document().text() == 'file01.txt'
 	os.rm(os.join_path(project, 'file02.txt')) or { panic(err) }
-	project_click(mut editor, project_left(editor.window.width) + 34, 74)
+	project_click(mut editor, project_left(editor.window.width) + 34, 103)
 	assert editor.status.contains('file02.txt')
 	assert editor.document().text() == 'file01.txt'
 
@@ -199,7 +199,7 @@ fn check_auto_reveal_project_file(root &string) ! {
 	for index in 0 .. 15 {
 		os.write_file(os.join_path(nested, 'file${index:02}.txt'), '')!
 	}
-	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(680, 270)!, 680, 270)!
+	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(680, 309)!, 680, 309)!
 	editor.open_path(project.clone())!
 	send(mut editor, platform.key_down, 0, '')
 	open_selected_project_file(mut editor)
@@ -248,10 +248,10 @@ fn check_project_natural_order(root &string) ! {
 	for name in ['file10.txt', 'file02.txt', 'file2.txt'] {
 		os.write_file(os.join_path(project, name), name)!
 	}
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 320)!, 680, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 359)!, 680, 359)!
 	editor.open_path(project.clone())!
 	for index, name in ['file2.txt', 'file02.txt', 'file10.txt'] {
-		project_click(mut editor, project_left(editor.window.width) + 64, 50 + index * 24)
+		project_click(mut editor, project_left(editor.window.width) + 64, 79 + index * 24)
 		assert editor.document().text() == name
 	}
 
@@ -281,7 +281,7 @@ fn click_project_file(mut editor editorui.Editor, row int, count int) ! {
 		button: 1
 		click_count: count
 		x: project_left(editor.window.width) + 64
-		y: 50 + row * 24
+		y: 79 + row * 24
 	})!
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1 })!
 }
@@ -292,7 +292,7 @@ fn check_project_preview_tabs(root &string) ! {
 	for name in ['a.txt', 'b.txt', 'c.txt', 'd.txt', 'e.txt'] {
 		os.write_file(os.join_path(project, name), name)!
 	}
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 390)!, 760, 390)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 	editor.open_path(project.clone())!
 	click_project_file(mut editor, 0, 1)!
 	assert editor.document().text() == 'a.txt'
@@ -315,7 +315,7 @@ fn check_project_preview_tabs(root &string) ! {
 	// An explicit open keeps B, and the edit keeps C when D is previewed.
 	click_project_file(mut editor, 1, 2)!
 	click_project_file(mut editor, 2, 1)!
-	project_click(mut editor, 64, 50)
+	project_click(mut editor, 64, 114)
 	send(mut editor, platform.key_home, 0, '')
 	send(mut editor, 0, 0, 'edit ')
 	assert editor.document().is_dirty()
@@ -351,7 +351,7 @@ fn check_project_keyboard_previews(root &string) ! {
 	second := os.join_path(nested, 'Plan10.md')
 	os.write_file(first, 'second plan')!
 	os.write_file(second, 'tenth plan')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 390)!, 760, 390)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 	editor.open_path(project.clone())!
 	send(mut editor, ` `, 0, ' ')
 	send(mut editor, platform.key_down, 0, '')
@@ -384,7 +384,7 @@ fn check_reopened_project_preview(root &string) ! {
 	second := os.join_path(project, 'b.txt')
 	os.write_file(first, 'first\nalpha\nlast')!
 	os.write_file(second, 'second')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 390)!, 760, 390)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 	control := platform.mod_control
 	enter := platform.key_enter
 	editor.open_path(project.clone())!
@@ -438,18 +438,18 @@ fn check_recursive_project_expansion(root &string) ! {
 	os.write_file(os.join_path(alpha, 'shallow.txt'), '')!
 	os.write_file(os.join_path(beta, 'nested', 'below.txt'), '')!
 	os.symlink(beta, os.join_path(alpha, 'directory-link'))!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 390)!, 760, 390)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 	editor.open_path(project.clone())!
 	left := project_left(editor.window.width)
 
 	// Expand from the folder's context menu and open its deepest file.
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: left + 57, y: 50 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: left + 57, y: 79 })!
 	assert editor.prompt == .project_menu
 	expand_item := $if macos { 6 } $else { 4 }
 	for _ in 0 .. expand_item { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, platform.key_enter, 0, '')
 	wait_for_project_expansion(mut editor)!
-	deep_row := $if macos { 98.0 } $else { 122.0 }
+	deep_row := $if macos { 127.0 } $else { 151.0 }
 	project_click(mut editor, left + 80, deep_row)
 	assert editor.document().path == os.real_path(alpha_file)
 
@@ -459,7 +459,7 @@ fn check_recursive_project_expansion(root &string) ! {
 		button: 1
 		modifiers: platform.mod_alt
 		x: left + 58
-		y: 50
+		y: 79
 	})!
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1 })!
 	assert editor.document().path == os.real_path(alpha_file)
@@ -490,12 +490,12 @@ fn check_compact_project_folders(root &string) ! {
 	file := os.join_path(nested, 'notes.txt')
 	os.write_file(file, 'notes')!
 	os.write_file(os.join_path(project, 'z-other.txt'), 'other')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 320)!, 680, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 359)!, 680, 359)!
 	editor.open_path(project.clone())!
 	editor.frame()!
 	x := project_left(editor.window.width) + 20
-	project_click(mut editor, x, 50)
-	project_click(mut editor, x, 74)
+	project_click(mut editor, x, 79)
+	project_click(mut editor, x, 103)
 	assert editor.document().path == os.real_path(file)
 	send(mut editor, platform.key_end, 0, '')
 	send(mut editor, 0, 0, ' edit')
@@ -518,11 +518,11 @@ fn check_compact_project_folders(root &string) ! {
 	os.write_file(peer, 'peer')!
 	editor.check_disk_changes()
 	editor.frame()!
-	project_click(mut editor, x, 98)
+	project_click(mut editor, x, 127)
 	assert editor.document().path == os.real_path(updated_file)
 	os.rm(peer)!
 	editor.check_disk_changes()
-	project_click(mut editor, x, 74)
+	project_click(mut editor, x, 103)
 	assert editor.document().path == os.real_path(updated_file)
 	println('editor integration: macOS compact folders open, rename individual components, and refold after disk changes')
 }
@@ -535,22 +535,22 @@ fn check_project_folder_folding(root &string) ! {
 	peer := os.join_path(project, 'z-other.txt')
 	os.write_file(file, 'notes')!
 	os.write_file(peer, 'other')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 400)!, 760, 400)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
 	editor.open_path(project.clone())!
 	x := project_left(editor.window.width) + 20
-	project_click(mut editor, x, 50)
-	project_click(mut editor, x, 74)
+	project_click(mut editor, x, 79)
+	project_click(mut editor, x, 103)
 	assert editor.document().path == os.real_path(file)
 	send(mut editor, platform.key_end, 0, '')
 	send(mut editor, 0, 0, ' edit')
-	menu := platform.Event{ kind: .mouse_down, button: 3, x: x, y: 50 }
+	menu := platform.Event{ kind: .mouse_down, button: 3, x: x, y: 79 }
 	editor.handle_event(&menu)!
 	assert editor.prompt == .project_menu
 	for _ in 0 .. 10 { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .none && editor.document().text() == 'notes edit'
 	editor.open_path(peer.clone())!
-	project_click(mut editor, x, 122)
+	project_click(mut editor, x, 151)
 	assert editor.document().path == os.real_path(file) && editor.document().is_dirty()
 
 	editor.handle_event(&menu)!
@@ -564,17 +564,17 @@ fn check_project_folder_folding(root &string) ! {
 	os.write_file(os.join_path(project, 'z-extra.txt'), 'extra')!
 	editor.check_disk_changes()
 	editor.open_path(peer.clone())!
-	project_click(mut editor, x, 122)
+	project_click(mut editor, x, 151)
 	assert editor.document().path == os.real_path(updated)
 
-	project_click(mut editor, x, 50)
+	project_click(mut editor, x, 79)
 	open_command_palette(mut editor, 'Fold Directory')
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .none && editor.document().text() == 'notes edit'
 	editor.open_path(peer.clone())!
-	project_click(mut editor, x, 50)
-	project_click(mut editor, x, 50)
-	project_click(mut editor, x, 74)
+	project_click(mut editor, x, 79)
+	project_click(mut editor, x, 79)
+	project_click(mut editor, x, 103)
 	assert editor.document().path == os.real_path(updated) && editor.document().is_dirty()
 	println('editor integration: directory folding preserves edits and survives rename, refresh, and collapse')
 }
@@ -589,32 +589,32 @@ fn check_project_indent_guides(root &string) ! {
 		os.write_file(os.join_path(nested, 'file${index:02}-with-a-long-document-name.txt'), 'file')!
 	}
 	file := os.join_path(nested, 'file00-with-a-long-document-name.txt')
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 320)!, 680, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 359)!, 680, 359)!
 	editor.open_path(project.clone())!
 	left := project_left(editor.window.width)
-	project_click(mut editor, left + 64, 50)
-	project_click(mut editor, left + 64, 74)
-	project_click(mut editor, left + 64, 98)
+	project_click(mut editor, left + 64, 79)
+	project_click(mut editor, left + 64, 103)
+	project_click(mut editor, left + 64, 127)
 	assert editor.document().path == os.real_path(file)
 	editor.frame()!
 	baseline := editor.window.pixel_checksum()!
 	// The selected file emphasizes its parent. Hovering its other guide changes
 	// that guide's color without changing the row selection or the tooltip.
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 15, y: 98 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 15, y: 127 })!
 	editor.frame()!
 	assert editor.window.pixel_checksum()! != baseline
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 24, y: 98 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 24, y: 127 })!
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == baseline
 
-	editor.handle_event(&platform.Event{ kind: .scroll, x: left + 48, y: 50, wheel_y: 1, wheel_x: 0.25 })!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: left + 48, y: 79, wheel_y: 1, wheel_x: 0.25 })!
 	editor.frame()!
 	editor.handle_event(&platform.Event{
 		kind: .mouse_down
 		button: 1
 		modifiers: platform.mod_alt
 		x: left + 35 - 8
-		y: 98
+		y: 127
 	})!
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1 })!
 	assert editor.document().path == os.real_path(file)
@@ -633,24 +633,24 @@ fn check_project_sticky_rows(root &string) ! {
 	for index in 0 .. 15 {
 		os.write_file(os.join_path(nested, 'file${index:02}.txt'), 'entry ${index}')!
 	}
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 320)!, 680, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 359)!, 680, 359)!
 	editor.open_path(project.clone())!
 	left := project_left(editor.window.width)
-	project_click(mut editor, left + 64, 50)
-	project_click(mut editor, left + 64, 74)
-	wheel := platform.Event{ kind: .scroll, x: left + 64, y: 100, wheel_y: 1 }
+	project_click(mut editor, left + 64, 79)
+	project_click(mut editor, left + 64, 103)
+	wheel := platform.Event{ kind: .scroll, x: left + 64, y: 129, wheel_y: 1 }
 	editor.handle_event(&wheel)!
 	editor.frame()!
 	// Clicking the second pinned row returns to the expanded compact folder.
-	project_click(mut editor, left + 49, 74)
+	project_click(mut editor, left + 49, 103)
 	assert editor.document().path.len == 0
-	project_click(mut editor, left + 64, 98)
+	project_click(mut editor, left + 64, 127)
 	assert editor.document().text() == 'entry 0'
 
 	// The row under the context menu is the pinned parent, even if the
 	// actual list row at the same position is a file.
 	editor.handle_event(&wheel)!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: left + 32, y: 74 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: left + 32, y: 103 })!
 	assert editor.prompt == .project_menu
 	send(mut editor, platform.key_escape, 0, '')
 	send(mut editor, platform.key_f2, 0, '')
@@ -664,7 +664,7 @@ fn check_project_sticky_rows(root &string) ! {
 	// Keyboard reveal must scroll a file clear of the pinned header.
 	editor.handle_event(&wheel)!
 	reveal_active_project_file(mut editor)
-	project_click(mut editor, left + 70, 98)
+	project_click(mut editor, left + 70, 127)
 	assert editor.document().path == os.real_path(os.join_path(renamed, 'file00.txt'))
 	println('editor integration: macOS pinned parents follow compact folders, context actions, and keyboard reveal')
 }
@@ -754,7 +754,7 @@ fn check_project_git_status(root &string) ! {
 	assert tree.git_status(&clean) == .clean && tree.git_status(&renamed) == .clean
 
 	// The editor applies the worktree result while the folder stays open.
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(740, 420)!, 740, 420)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(740, 459)!, 740, 459)!
 	editor.open_path(project.clone())!
 	editor.frame()!
 	baseline := editor.window.pixel_checksum()!
@@ -777,7 +777,7 @@ fn check_project_git_status(root &string) ! {
 
 fn check_project_resize(root &string) ! {
 	width := 800
-	height := 300
+	height := 339
 	project := os.join_path(*root, 'resizable-project')
 	os.mkdir_all(project)!
 	path := os.join_path(project, 'filename.txt')
@@ -789,15 +789,15 @@ fn check_project_resize(root &string) ! {
 	original := editor.window.pixel_checksum()!
 	start := $if macos { project_left(width) + 1 } $else { 235.0 }
 	end := $if macos { start - 120 } $else { start + 120 }
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: start, y: 90 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: end, y: 90 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: start, y: 119 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: end, y: 119 })!
 	editor.frame()!
 	assert editor.window.pixel_checksum()! != original
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: end, y: 90 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: end, y: 119 })!
 	assert editor.document().selected_text() == 'selected text'
 	editor.frame()!
 	resized := editor.window.pixel_checksum()!
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: start, y: 90 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: start, y: 119 })!
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == resized
 
@@ -806,14 +806,14 @@ fn check_project_resize(root &string) ! {
 	editor.handle_event(&platform.Event{ kind: .resize, width: 350, height: height })!
 	send(mut editor, `e`, platform.mod_control | platform.mod_shift, '')
 	editor.handle_event(&platform.Event{ kind: .resize, width: width, height: height })!
-	project_click(mut editor, (start + end) / 2, 50)
+	project_click(mut editor, (start + end) / 2, 79)
 	assert editor.document().path == os.real_path(path)
 	println('editor integration: resizing the sidebar preserves the selection and updates project hit targets')
 }
 
 fn check_project_horizontal_scroll(root &string) ! {
 	width := 680
-	height := 320
+	height := 359
 	project := os.join_path(*root, 'wide project labels')
 	os.mkdir_all(project)!
 	long_path := os.join_path(project, 'long-document-name-for-project-sidebar.txt')
@@ -825,8 +825,8 @@ fn check_project_horizontal_scroll(root &string) ! {
 	editor.frame()!
 	left := project_left(width)
 	baseline := editor.window.pixel_checksum()!
-	right := platform.Event{ kind: .scroll, x: left + 48, y: 50, wheel_x: 1000 }
-	back := platform.Event{ kind: .scroll, x: left + 48, y: 50, wheel_x: -1000 }
+	right := platform.Event{ kind: .scroll, x: left + 48, y: 79, wheel_x: 1000 }
+	back := platform.Event{ kind: .scroll, x: left + 48, y: 79, wheel_x: -1000 }
 	editor.handle_event(&right)!
 	editor.frame()!
 	panned := editor.window.pixel_checksum()!
@@ -839,7 +839,7 @@ fn check_project_horizontal_scroll(root &string) ! {
 	assert editor.window.pixel_checksum()! == baseline
 
 	// Dragging the thumb beyond the track gives the same endpoint as the wheel.
-	track_y := f64(height - 31)
+	track_y := f64(height - 35)
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: left + 14, y: track_y })!
 	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 260, y: track_y })!
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: left + 260, y: track_y })!
@@ -854,8 +854,8 @@ fn check_project_horizontal_scroll(root &string) ! {
 	editor.handle_event(&right)!
 	divider := $if macos { left + 1 } $else { 235.0 }
 	wider := $if macos { divider - 173 } $else { divider + 173 }
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: divider, y: 90 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: wider, y: 90 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: divider, y: 119 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: wider, y: 119 })!
 	editor.frame()!
 	resized := editor.window.pixel_checksum()!
 	editor.handle_event(&right)!
@@ -864,8 +864,8 @@ fn check_project_horizontal_scroll(root &string) ! {
 
 	// Removing the widest row invalidates the measured extent after a refresh.
 	current_divider := $if macos { 273.0 } $else { 407.0 }
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: current_divider, y: 90 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: divider, y: 90 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: current_divider, y: 119 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: divider, y: 119 })!
 	editor.handle_event(&right)!
 	editor.frame()!
 	assert editor.window.pixel_checksum()! != resized
@@ -885,17 +885,17 @@ fn check_scrolled_compact_project_component(root &string) ! {
 	middle := os.join_path(first, 'long-folder-for-editor-and-tool-configuration')
 	leaf := os.join_path(middle, 'leaf')
 	os.mkdir_all(leaf)!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 320)!, 680, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 359)!, 680, 359)!
 	editor.open_path(project.clone())!
 	editor.frame()!
 	left := project_left(editor.window.width)
-	editor.handle_event(&platform.Event{ kind: .scroll, x: left + 48, y: 50, wheel_x: 1000 })!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: left + 48, y: 79, wheel_x: 1000 })!
 	label := 'leaf'
 	delimiter := '/'
 	leaf_width := editor.window.measure_ui_text(&label, 13)!.width
 	slash_width := editor.window.measure_ui_text(&delimiter, 13)!.width
 	middle_x := f64(editor.window.width) - 12 - leaf_width - slash_width - 6
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: middle_x, y: 50 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: middle_x, y: 79 })!
 	assert editor.prompt == .project_menu
 	send(mut editor, platform.key_escape, 0, '')
 	send(mut editor, platform.key_f2, 0, '')
@@ -913,19 +913,19 @@ fn check_project_path_tooltip(root &string) ! {
 	name := '01-詳細-project-configuration-for-local-development-instructions.txt'
 	os.write_file(os.join_path(project, name), '')!
 	os.write_file(os.join_path(project, 'short.txt'), '')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(640, 320)!, 640, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(640, 359)!, 640, 359)!
 	editor.open_path(project.clone())!
 	editor.frame()!
 	baseline := editor.window.pixel_checksum()!
 	left := project_left(editor.window.width)
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 50, y: 50 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 50, y: 79 })!
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == baseline
 	time.sleep(750 * time.millisecond)
 	editor.run_step()!
 	assert editor.window.pixel_checksum()! == baseline
 	// Motion within the row retains its original hover delay.
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 65, y: 52 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 65, y: 81 })!
 	time.sleep(850 * time.millisecond)
 	editor.run_step()!
 	assert editor.window.pixel_checksum()! != baseline
@@ -933,8 +933,8 @@ fn check_project_path_tooltip(root &string) ! {
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == baseline
 
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 50, y: 74 })!
-	editor.handle_event(&platform.Event{ kind: .scroll, x: left + 50, y: 74, wheel_x: 100 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 50, y: 103 })!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: left + 50, y: 103, wheel_x: 100 })!
 	editor.frame()!
 	panned := editor.window.pixel_checksum()!
 	time.sleep(1600 * time.millisecond)
@@ -952,9 +952,9 @@ fn check_project_refresh(root &string) ! {
 		name := 'file${index:02}.txt'
 		os.write_file(os.join_path(source, name), name)!
 	}
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(800, 270)!, 800, 270)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(800, 309)!, 800, 309)!
 	editor.open_path(project.clone())!
-	project_click(mut editor, project_left(editor.window.width) + 34, 50)
+	project_click(mut editor, project_left(editor.window.width) + 34, 79)
 	for _ in 0 .. 6 { send(mut editor, platform.key_down, 0, '') }
 	editor.frame()!
 	before := editor.window.pixel_checksum()!
@@ -969,11 +969,11 @@ fn check_project_refresh(root &string) ! {
 	// Insert rows above the viewport after scrolling. The same top file
 	// should still be behind the pinned parent header.
 	send(mut editor, `e`, platform.mod_control | platform.mod_shift, '')
-	editor.handle_event(&platform.Event{ kind: .scroll, x: project_left(editor.window.width) + 30, y: 60, wheel_y: 1 })!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: project_left(editor.window.width) + 30, y: 89, wheel_y: 1 })!
 	os.mkdir(os.join_path(project, 'alpha'))!
 	os.write_file(os.join_path(source, 'b.txt'), 'another')!
 	editor.check_disk_changes()
-	y := $if macos { 74.0 } $else { 50.0 }
+	y := $if macos { 103.0 } $else { 79.0 }
 	expected := $if macos { 'file02.txt' } $else { 'file01.txt' }
 	project_click(mut editor, project_left(editor.window.width) + 34, y)
 	assert editor.document().text() == expected, editor.status
@@ -1002,7 +1002,7 @@ fn check_reveal_active_project_file(root &string) ! {
 	for index in 0 .. 10 {
 		os.write_file(os.join_path(nested, 'file${index:02}.txt'), 'filler')!
 	}
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 270)!, 680, 270)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 309)!, 680, 309)!
 	shortcut := platform.mod_control | platform.mod_shift
 	reveal_active_project_file(mut editor)
 	assert editor.prompt == .none && editor.status.contains('Open a project folder')
@@ -1022,7 +1022,7 @@ fn check_reveal_active_project_file(root &string) ! {
 	assert editor.document().selected_text() == 'd'
 	editor.frame()!
 	// The selected file is below the first viewport and lands on the last row.
-	project_click(mut editor, project_left(editor.window.width) + 55, 217)
+	project_click(mut editor, project_left(editor.window.width) + 55, 246)
 	assert editor.document().path == os.real_path(target)
 	send(mut editor, `e`, shortcut, '')
 	send(mut editor, platform.key_down, 0, '')
@@ -1054,7 +1054,7 @@ fn check_project_creation(root &string) ! {
 	project := os.join_path(*root, 'create-project')
 	source := os.join_path(project, 'src')
 	os.mkdir_all(source)!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 320)!, 680, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 359)!, 680, 359)!
 	enter := platform.key_enter
 	open_command_palette(mut editor, 'new file in project')
 	send(mut editor, enter, 0, '')
@@ -1167,7 +1167,7 @@ fn check_project_paste(root &string) ! {
 	os.mkdir_all(destination)!
 	original := os.join_path(project, 'draft.txt')
 	os.write_file(original, 'saved copy')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 400)!, 760, 400)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
 	editor.open_path(project.clone())!
 	editor.open_path(original.clone())!
 	send(mut editor, platform.key_end, 0, '')
@@ -1203,7 +1203,7 @@ fn check_project_cut_paste(root &string) ! {
 	os.mkdir_all(folder)!
 	original := os.join_path(project, 'draft.txt')
 	os.write_file(original, 'saved contents')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 400)!, 760, 400)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
 	editor.open_path(project.clone())!
 	editor.open_path(original.clone())!
 	send(mut editor, platform.key_end, 0, '')
@@ -1239,7 +1239,7 @@ fn check_project_duplicate(root &string) ! {
 	os.write_file(os.join_path(folder, '資料', 'example.txt'), 'nested copy')!
 	original := os.join_path(project, 'plan.txt')
 	os.write_file(original, 'saved')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 350)!, 680, 350)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 389)!, 680, 389)!
 	editor.open_path(project.clone())!
 	editor.open_path(original.clone())!
 	send(mut editor, platform.key_end, 0, '')
@@ -1318,7 +1318,7 @@ fn check_project_duplicate_feedback(root &string) ! {
 	original := os.join_path(project, 'b-working.txt')
 	os.write_file(missing, 'stale sidebar entry')!
 	os.write_file(original, 'saved')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(720, 360)!, 720, 360)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(720, 399)!, 720, 399)!
 	editor.open_path(project.clone())!
 	send(mut editor, platform.key_home, 0, '')
 	os.rm(missing)!
@@ -1350,7 +1350,7 @@ fn check_relocated_project_duplicate(root &string) ! {
 	folder := os.join_path(project, 'source')
 	os.mkdir_all(folder)!
 	os.write_file(os.join_path(folder, 'file.txt'), 'saved')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(720, 360)!, 720, 360)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(720, 399)!, 720, 399)!
 	editor.open_path(project.clone())!
 	send(mut editor, platform.key_right, 0, '')
 	send(mut editor, platform.key_down, 0, '')
@@ -1376,7 +1376,7 @@ fn check_project_rename(root &string) ! {
 	notes := os.join_path(project, 'old', 'notes.txt')
 	os.write_file(old_file, 'draft')!
 	os.write_file(notes, 'notes')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 320)!, 680, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 359)!, 680, 359)!
 	enter := platform.key_enter
 	modifier := platform.mod_control
 	shift := modifier | platform.mod_shift
@@ -1464,7 +1464,7 @@ fn check_project_move(root &string) ! {
 	closed := os.join_path(source, 'closed.txt')
 	os.write_file(draft, 'draft')!
 	os.write_file(closed, 'closed')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 320)!, 680, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 359)!, 680, 359)!
 	editor.open_path(project.clone())!
 	for _ in 0 .. 3 { send(mut editor, platform.key_right, 0, '') }
 	send(mut editor, platform.key_up, 0, '')
@@ -1552,23 +1552,23 @@ fn check_project_menu(root &string) ! {
 	os.mkdir(second)!
 	target := os.join_path(second, 'target.txt')
 	os.write_file(target, 'contents')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 300)!, 680, 300)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 339)!, 680, 339)!
 	send(mut editor, 0, 0, 'unsaved')
 	editor.open_path(project.clone())!
 	enter := platform.key_enter
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 74 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 103 })!
 	assert editor.prompt == .project_menu && editor.document().text() == 'unsaved'
 	editor.frame()!
-	project_click(mut editor, project_left(editor.window.width) + 45, $if macos { 120 } $else { 57 })
+	project_click(mut editor, project_left(editor.window.width) + 45, $if macos { 149 } $else { 86 })
 	assert editor.prompt == .new_project_folder
 	send(mut editor, 0, 0, 'child')
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && os.is_dir(os.join_path(second, 'child'))
 	assert !os.exists(os.join_path(project, 'a', 'child'))
 
-	file_click := platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 120 }
+	file_click := platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 149 }
 	editor.handle_event(&file_click)!
-	project_click(mut editor, 330, 130)
+	project_click(mut editor, 330, 159)
 	assert editor.prompt == .none && editor.document().text() == 'unsaved'
 	editor.handle_event(&file_click)!
 	rename_item := $if macos { 4 } $else { 2 }
@@ -1582,9 +1582,9 @@ fn check_project_menu(root &string) ! {
 	assert os.read_file(os.join_path(second, 'renamed.txt'))! == 'contents'
 
 	// A click near the lower edge opens a root menu within the window.
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 270 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 299 })!
 	editor.frame()!
-	project_click(mut editor, project_left(editor.window.width) + 45, $if macos { 169 } $else { 197 })
+	project_click(mut editor, project_left(editor.window.width) + 45, $if macos { 198 } $else { 226 })
 	assert editor.prompt == .new_project_file
 	send(mut editor, 0, 0, 'root.txt')
 	send(mut editor, enter, 0, '')
@@ -1606,21 +1606,21 @@ fn check_context_menu_scrolling(root &string) ! {
 	folder := os.join_path(project, 'assets')
 	os.mkdir_all(folder)!
 	os.write_file(os.join_path(folder, 'notes.txt'), 'notes')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 240)!, 680, 240)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 279)!, 680, 279)!
 	editor.open_path(project.clone())!
 	x := project_left(editor.window.width) + 34
-	menu := platform.Event{ kind: .mouse_down, button: 3, x: x, y: 50 }
+	menu := platform.Event{ kind: .mouse_down, button: 3, x: x, y: 79 }
 	editor.handle_event(&menu)!
 	assert editor.prompt == .project_menu
 	editor.frame()!
 	initial := editor.window.pixel_checksum()!
-	editor.handle_event(&platform.Event{ kind: .scroll, x: 340, y: 80, wheel_y: 8 })!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 340, y: 109, wheel_y: 8 })!
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == initial
-	editor.handle_event(&platform.Event{ kind: .scroll, x: x + 12, y: 80, wheel_y: 3 })!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: x + 12, y: 109, wheel_y: 3 })!
 	editor.frame()!
 	assert editor.window.pixel_checksum()! != initial
-	duplicate_y := $if macos { 96 } $else { 82 }
+	duplicate_y := $if macos { 125 } $else { 111 }
 	project_click(mut editor, x + 12, duplicate_y)
 	wait_for_project_duplicate(mut editor)!
 	assert editor.prompt == .rename_project_entry
@@ -1637,7 +1637,7 @@ fn check_context_menu_scrolling(root &string) ! {
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == first_page
 	send(mut editor, platform.key_end, 0, '')
-	last_y := $if macos { 208 } $else { 222 }
+	last_y := $if macos { 237 } $else { 251 }
 	project_click(mut editor, x + 12, last_y)
 	assert editor.prompt == .none && editor.status.contains('OS clipboard')
 	println('editor integration: short context menus scroll by wheel and keyboard and clicks activate the visible rows')
@@ -1650,7 +1650,7 @@ fn check_copy_project_paths(root &string) ! {
 	os.mkdir_all(os.join_path(project, 'src'))!
 	os.mkdir_all(other_project)!
 	os.write_file(outside, 'selected text')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 320)!, 680, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 359)!, 680, 359)!
 	enter := platform.key_enter
 	open_command_palette(mut editor, 'copy path')
 	send(mut editor, enter, 0, '')
@@ -1676,7 +1676,7 @@ fn check_copy_project_paths(root &string) ! {
 	open_command_palette(mut editor, 'copy relative path')
 	send(mut editor, enter, 0, '')
 	assert editor.status.contains('outside the project folder')
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 50 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 79 })!
 	send(mut editor, platform.key_end, 0, '')
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.status.contains('OS clipboard')

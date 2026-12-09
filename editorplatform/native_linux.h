@@ -89,6 +89,7 @@ typedef struct zp_host {
  unsigned char *(*cairo_image_surface_get_data)(void*);
  int (*cairo_image_surface_get_stride)(void*);
  void (*cairo_surface_set_device_scale)(void*,double,double);
+ void (*cairo_translate)(void*,double,double);
  void *(*pango_cairo_create_layout)(void*);
  void (*pango_cairo_show_layout)(void*,void*);
  void (*pango_cairo_update_layout)(void*,void*);
@@ -220,7 +221,7 @@ static void *zp_open(const char*title,int width,int height,int headless) {
  ZP_BIND(lc,cairo_set_source_rgba);ZP_BIND(lc,cairo_paint);ZP_BIND(lc,cairo_rectangle);ZP_BIND(lc,cairo_fill);ZP_BIND(lc,cairo_move_to);
  ZP_BIND(lc,cairo_save);ZP_BIND(lc,cairo_restore);ZP_BIND(lc,cairo_clip);ZP_BIND(lc,cairo_reset_clip);ZP_BIND(lc,cairo_surface_flush);
  ZP_BIND(lc,cairo_surface_write_to_png);ZP_BIND(lc,cairo_image_surface_get_data);ZP_BIND(lc,cairo_image_surface_get_stride);
- ZP_BIND(lc,cairo_surface_set_device_scale);
+ ZP_BIND(lc,cairo_surface_set_device_scale);ZP_BIND(lc,cairo_translate);
  ZP_BIND(lpc,pango_cairo_create_layout);ZP_BIND(lpc,pango_cairo_show_layout);ZP_BIND(lpc,pango_cairo_update_layout);
  ZP_BIND(lp,pango_font_description_from_string);ZP_BIND(lp,pango_font_description_set_absolute_size);ZP_BIND(lp,pango_font_description_free);
  ZP_BIND(lp,pango_layout_set_font_description);ZP_BIND(lp,pango_layout_set_text);ZP_BIND(lp,pango_layout_set_single_paragraph_mode);
@@ -507,6 +508,13 @@ static int zp_clip(void*ptr,double x,double y,double width,double height) {
  if(h->clip_depth>=32)return zp_fail(h,"Native clip stack limit exceeded");
  if(width<0 || height<0)return zp_fail(h,"Clip dimensions must be nonnegative");
  h->cairo_save(h->cr);h->clip_depth++;h->cairo_rectangle(h->cr,x,y,width,height);h->cairo_clip(h->cr);return zp_ok(h);
+}
+// Move the drawing origin. The translation is popped like a clip.
+static int zp_push_origin(void*ptr,double x,double y) {
+ zp_host*h=(zp_host*)ptr;
+ if(!h)return zp_fail(NULL,"native window has been released");
+ if(h->clip_depth>=32)return zp_fail(h,"Native clip stack limit exceeded");
+ h->cairo_save(h->cr);h->clip_depth++;h->cairo_translate(h->cr,x,y);return zp_ok(h);
 }
 static int zp_unclip(void*ptr) {
  zp_host*h=(zp_host*)ptr;

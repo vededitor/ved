@@ -10,7 +10,7 @@ fn check_file_symbol_picker(root &string) ! {
 	path := os.join_path(*root, 'file-symbols.rs')
 	text := 'fn alpha() {}\n// fn phantom() {}\n'
 	os.write_file(path, text.clone())!
-	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 359)!, 480, 359)!
 	control := platform.mod_control
 	send(mut editor, platform.key_end, control, '')
 	send(mut editor, 0, 0, 'fn live_target() {}\n')
@@ -42,7 +42,7 @@ fn check_symbol_under_caret(root &string) ! {
 	path := os.join_path(*root, 'symbol-under-caret.rs')
 	text := 'fn café() {}\n// café\nstruct Alpha;\nstruct Beta;\nimpl Alpha { fn write(&self) {} }\nimpl Beta { fn write(&self) {} }\nfn call() {\n    café();\n    item.write();\n    let text = "café";\n    r#yield();\n}\nfn r#yield() {}\n'
 	os.write_file(path, text.clone())!
-	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 359)!, 480, 359)!
 	command := 'Go to Symbol Under Caret'
 	revision := editor.document().revision()
 	editor.go_to_location(editorapp.FileLocation{ line: 8, column: 7 })
@@ -87,7 +87,7 @@ fn check_adjacent_file_symbols(root &string) ! {
 	path := os.join_path(*root, 'adjacent-symbols.v')
 	text := 'fn first() {}\n// fn phantom() {}\nfn café() {}\n'
 	os.write_file(path, text.clone())!
-	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 359)!, 480, 359)!
 	revision := editor.document().revision()
 	open_command_palette(mut editor, 'Go to Previous Symbol')
 	send(mut editor, platform.key_enter, 0, '')
@@ -111,7 +111,7 @@ fn check_adjacent_file_symbols(root &string) ! {
 }
 
 fn check_change_navigation() ! {
-	mut editor := editorui.new_editor(editorapp.new_document('first\nsecond\nthird\n')!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_document('first\nsecond\nthird\n')!, platform.headless(480, 359)!, 480, 359)!
 	send(mut editor, 0, 0, 'α ')
 	editor.go_to_location(editorapp.FileLocation{ line: 3 })
 	last := editor.document().cursor
@@ -146,7 +146,7 @@ fn check_open_selected_file(root &string) ! {
 	os.write_file(source, text.clone())!
 	os.write_file(target, 'heading\né中 field\n')!
 	os.write_file(root_file, 'first\nsecond\n')!
-	mut editor := editorui.new_editor(editorapp.open_document(source.clone())!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(source.clone())!, platform.headless(480, 359)!, 480, 359)!
 	editor.open_path(project.clone())!
 	editor.open_path(source.clone())!
 	command := 'Open Selected File'
@@ -191,7 +191,7 @@ fn check_local_file_urls(root &string) ! {
 	range_url := '${url}#L2-L3'
 	os.write_file(source, '"${url}#L3"\nSee [notes](${range_url}).\n')!
 	os.write_file(target, 'heading\nsecond\nthird\nlast\n')!
-	mut editor := editorui.new_editor(editorapp.open_document(source.clone())!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(source.clone())!, platform.headless(480, 359)!, 480, 359)!
 	send(mut editor, platform.key_end, platform.mod_shift, '')
 	open_command_palette(mut editor, 'Open Selected File')
 	send(mut editor, platform.key_enter, 0, '')
@@ -216,7 +216,7 @@ fn check_open_file_at_caret(root &string) ! {
 	text := 'See [the log](caret-path-target.txt:2-3)\nmissing.txt\n'
 	os.write_file(source, text.clone())!
 	os.write_file(target, 'heading\nsecond\nthird\nlast\n')!
-	mut editor := editorui.new_editor(editorapp.open_document(source.clone())!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(source.clone())!, platform.headless(480, 359)!, 480, 359)!
 	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 20 })
 	origin := editor.document().cursor
 	assert !editor.document().has_selection()
@@ -241,7 +241,7 @@ fn check_open_file_line_range(root &string) ! {
 	reference := 'line-range-target.txt:2-3'
 	os.write_file(source, reference.clone())!
 	os.write_file(target, 'first\r\ncafé\r\n中🙂\r\nlast')!
-	mut editor := editorui.new_editor(editorapp.open_document(source.clone())!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(source.clone())!, platform.headless(480, 359)!, 480, 359)!
 	send(mut editor, `a`, platform.mod_control, '')
 	open_command_palette(mut editor, 'Open Selected File')
 	send(mut editor, platform.key_enter, 0, '')
@@ -265,7 +265,7 @@ fn check_line_navigation(root &string) ! {
 	path := os.join_path(*root, 'navigation.txt')
 	original := 'before\né中🙂 field\nlast'
 	os.write_file(path, original)!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	send(mut editor, 0, 0, 'scratch'.to_owned())
 	positioned := path + ':2:3'
 	open_tab(mut editor, &positioned)
@@ -303,12 +303,12 @@ fn check_line_navigation(root &string) ! {
 
 fn check_go_to_line_preview() ! {
 	width := 480
-	height := 320
+	height := 359
 	text := 'start\n' + 'scrolling past an unsaved selection\n'.repeat(60) + 'final é中🙂'
 	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(width, height)!, width, height)!
 	editor.go_to_location(editorapp.FileLocation{ line: 4, column: 3 })
 	send(mut editor, platform.key_right, platform.mod_shift, '')
-	scroll := platform.Event{ kind: .scroll, x: 100, y: 170, wheel_y: 1 }
+	scroll := platform.Event{ kind: .scroll, x: 100, y: 234, wheel_y: 1 }
 	editor.handle_event(&scroll)!
 	editor.frame()!
 	original := editor.window.pixel_checksum()!
@@ -332,7 +332,7 @@ fn check_go_to_line_preview() ! {
 	send(mut editor, key, platform.mod_control, '')
 	send(mut editor, 0, 0, '9999')
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 22, y: 245 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 22, y: 309 })!
 	editor.frame()!
 	assert editor.prompt == .none && editor.window.pixel_checksum()! == original
 
@@ -342,7 +342,7 @@ fn check_go_to_line_preview() ! {
 	assert editor.prompt == .none && editor.document().cursor == cursor
 	send(mut editor, key, platform.mod_control, '')
 	send(mut editor, 0, 0, '48')
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 57, y: 95 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 57, y: 130 })!
 	send(mut editor, 0, 0, '+')
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 51, column: 0 }
@@ -370,12 +370,12 @@ fn check_go_to_line_preview() ! {
 
 fn check_go_to_line_horizontal_preview() ! {
 	width := 480
-	height := 320
+	height := 359
 	line := 'abcdef'.repeat(60)
 	mut editor := editorui.new_editor(editorapp.new_document(('${line}\n').repeat(42))!, platform.headless(width, height)!, width, height)!
 	mut preview_frame := u64(0)
 	for wheel_steps in [0.0, 3.0] {
-		editor.handle_event(&platform.Event{ kind: .scroll, x: 100, y: 170, wheel_x: wheel_steps })!
+		editor.handle_event(&platform.Event{ kind: .scroll, x: 100, y: 234, wheel_x: wheel_steps })!
 		editor.frame()!
 		before := editor.window.pixel_checksum()!
 		send(mut editor, `l`, platform.mod_control, '')
@@ -407,22 +407,22 @@ fn line_preview_checksum(mut editor editorui.Editor, query string, prompt_y f64,
 
 fn line_prompt_y_below_third_row(editor &editorui.Editor) f64 {
 	caret_height := $if macos { editor.row_height() } $else { editor.row_height() - 3 }
-	return 48 + 2 * editor.row_height() + caret_height + 6
+	return 112 + 2 * editor.row_height() + caret_height + 6
 }
 
 fn check_go_to_line_range_preview() ! {
 	wrapped := 'wrapped '.repeat(10)
 	text := 'first\n${wrapped}\nthird\nfourth\nlast'
-	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(480, 359)!, 480, 359)!
 	send(mut editor, `z`, platform.mod_control | platform.mod_alt, '')
 	send(mut editor, platform.key_end, platform.mod_shift, '')
 	editor.frame()!
 	before := editor.window.pixel_checksum()!
-	single_line := line_preview_checksum(mut editor, '2-2', 80, true)!
-	whole_range := line_preview_checksum(mut editor, '2-5', 80, true)!
+	single_line := line_preview_checksum(mut editor, '2-2', 115, true)!
+	whole_range := line_preview_checksum(mut editor, '2-5', 115, true)!
 	assert whole_range != single_line
-	through_end := line_preview_checksum(mut editor, '2-5', 80, false)!
-	assert line_preview_checksum(mut editor, '2-4294967295', 80, false)! == through_end
+	through_end := line_preview_checksum(mut editor, '2-5', 115, false)!
+	assert line_preview_checksum(mut editor, '2-4294967295', 115, false)! == through_end
 	assert editor.document().selected_text() == 'first'
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == before
@@ -431,16 +431,16 @@ fn check_go_to_line_range_preview() ! {
 
 fn check_go_to_line_fitting_ranges() ! {
 	width := 480
-	height := 320
+	height := 359
 	text := 'line contents\n'.repeat(70)
 	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(width, height)!, width, height)!
-	rows := int((f64(height) - 82) / editor.row_height())
+	rows := int((f64(height) - 150) / editor.row_height())
 	first := 20
 	nearly_full := '${first + 1}-${first + rows - 1}'
 	full := '${first + 1}-${first + rows}'
 	// Both ends are beyond the old centered viewport. Fitting them gives
 	// each preview a different top row.
-	assert line_preview_checksum(mut editor, nearly_full, 80, true)! != line_preview_checksum(mut editor, full, 80, true)!
+	assert line_preview_checksum(mut editor, nearly_full, 115, true)! != line_preview_checksum(mut editor, full, 115, true)!
 	assert editor.document().cursor == 0
 
 	send(mut editor, `l`, platform.mod_control, '')
@@ -449,22 +449,22 @@ fn check_go_to_line_fitting_ranges() ! {
 	assert editor.document().cursor == editor.document().line_start(first)
 	assert editor.document().anchor == editor.document().line_start(first + 2 * rows)
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 65, y: 54 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 65, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 65, y: 118 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 65, y: 118 })!
 	assert editor.document().cursor == editor.document().line_start(first)
 	println('editor integration: Go to Line brings fitting range ends into view and starts longer ranges at the top')
 }
 
 fn check_go_to_line_fitting_wrapped_range() ! {
 	width := 480
-	height := 320
+	height := 359
 	last := 40
 	wrapped := 'wrapped '.repeat(17)
 	text := 'before\n'.repeat(last) + wrapped + '\n' + 'after\n'.repeat(25)
 	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(width, height)!, width, height)!
 	send(mut editor, `z`, platform.mod_control | platform.mod_alt, '')
 	starts := editor.window.wrap_starts(&wrapped, editorui.default_editor_font_size, width - 74)!
-	rows := int((f64(height) - 82) / editor.row_height())
+	rows := int((f64(height) - 150) / editor.row_height())
 	assert starts.len > 1 && starts.len < rows - 1
 	first := last - (rows - 1 - starts.len)
 	send(mut editor, `l`, platform.mod_control, '')
@@ -473,15 +473,15 @@ fn check_go_to_line_fitting_wrapped_range() ! {
 	assert editor.document().cursor == editor.document().line_start(first)
 	assert editor.document().anchor == editor.document().line_start(last + 1)
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 65, y: 54 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 65, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 65, y: 118 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 65, y: 118 })!
 	assert editor.document().cursor == editor.document().line_start(first - 1)
 	println('editor integration: Go to Line fits the wrapped end of a range with one preceding row')
 }
 
 fn check_go_to_line_clamped_preview() ! {
 	text := 'é中🙂\nsecond\né中🙂'
-	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(480, 359)!, 480, 359)!
 	prompt_y := line_prompt_y_below_third_row(&editor)
 	last_line := line_preview_checksum(mut editor, '3', prompt_y, false)!
 	assert line_preview_checksum(mut editor, '4294967295', prompt_y, false)! == last_line
@@ -499,7 +499,7 @@ fn check_go_to_line_clamped_preview() ! {
 
 fn check_go_to_line_relative_columns() ! {
 	text := 'é🙂top\nmiddle\n中🙂last'
-	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(480, 359)!, 480, 359)!
 	prompt_y := line_prompt_y_below_third_row(&editor)
 	assert line_preview_checksum(mut editor, '+2:3', prompt_y, true)! == line_preview_checksum(mut editor, '3:3', prompt_y, true)!
 	assert line_preview_checksum(mut editor, 'f4294967295:4294967295', prompt_y, false)! == line_preview_checksum(mut editor, '+2:7', prompt_y, false)!
@@ -525,7 +525,7 @@ fn check_go_to_line_relative_columns() ! {
 
 fn check_go_to_line_current_column() ! {
 	text := 'first\r\nmiddle\r\né中🙂\r\nlast'
-	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(480, 359)!, 480, 359)!
 	editor.go_to_location(editorapp.FileLocation{ line: 3, column: 2 })
 	send(mut editor, platform.key_left, platform.mod_shift, '')
 	cursor := editor.document().cursor
@@ -558,7 +558,7 @@ fn check_go_to_line_current_column() ! {
 
 fn check_go_to_line_extend_selection() ! {
 	text := 'first\r\né中🙂 tail\r\nthird\r\nlast'
-	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(480, 359)!, 480, 359)!
 	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 3 })
 	anchor := editor.document().cursor
 	revision := editor.document().revision()
@@ -605,7 +605,7 @@ fn check_go_to_line_extend_selection() ! {
 
 fn check_go_to_line_wrapped_last_page() ! {
 	width := 480
-	height := 320
+	height := 359
 	prefix := 'first\nsecond\n'
 	last := 'abcdef '.repeat(160)
 	mut editor := editorui.new_editor(editorapp.new_document(prefix + last)!, platform.headless(width, height)!, width, height)!
@@ -614,16 +614,16 @@ fn check_go_to_line_wrapped_last_page() ! {
 	editor.frame()!
 	before := editor.window.pixel_checksum()!
 	starts := editor.window.wrap_starts(&last, editorui.default_editor_font_size, width - 74)!
-	rows := int((f64(height) - 82) / editor.row_height())
+	rows := int((f64(height) - 150) / editor.row_height())
 	assert starts.len > rows
 	last_page := starts.len - rows
 	center_column := starts[last_page + rows / 2] + 1
 	row_height := editor.row_height()
 	// Pad the masks to cover antialiased pixels at fractional row boundaries.
-	center_row := platform.Rect{ x: 63, y: 47 + f64(rows / 2) * row_height, width: width - 63, height: row_height + 2 }
-	last_row := platform.Rect{ x: 63, y: 47 + f64(rows - 1) * row_height, width: width - 63, height: row_height + 2 }
-	centered_preview := line_preview_checksum(mut editor, '3:${center_column}', 80, true, center_row, last_row)!
-	assert line_preview_checksum(mut editor, '3:4294967295', 80, true, center_row, last_row)! == centered_preview
+	center_row := platform.Rect{ x: 63, y: 111 + f64(rows / 2) * row_height, width: width - 63, height: row_height + 2 }
+	last_row := platform.Rect{ x: 63, y: 111 + f64(rows - 1) * row_height, width: width - 63, height: row_height + 2 }
+	centered_preview := line_preview_checksum(mut editor, '3:${center_column}', 115, true, center_row, last_row)!
+	assert line_preview_checksum(mut editor, '3:4294967295', 115, true, center_row, last_row)! == centered_preview
 	assert editor.document().selected_text() == 'first'
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == before
@@ -633,8 +633,8 @@ fn check_go_to_line_wrapped_last_page() ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().cursor == editor.document().len()
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 65, y: 54 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 65, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 65, y: 118 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 65, y: 118 })!
 	assert editor.document().cursor == prefix.len + starts[last_page]
 	send(mut editor, `l`, platform.mod_control, '')
 	send(mut editor, 0, 0, ':3')
@@ -652,7 +652,7 @@ fn caret_at_top_checksum(mut editor editorui.Editor) !u64 {
 
 fn check_navigation_at_wrap_boundary() ! {
 	width := 480
-	height := 320
+	height := 359
 	prefix := 'before\n'
 	wrapped := 'part '.repeat(60)
 	text := prefix + wrapped + '\nafter\n'
@@ -691,12 +691,12 @@ fn check_navigation_at_wrap_boundary() ! {
 }
 
 fn check_go_to_line_relocated_prompt() ! {
-	mut editor := editorui.new_editor(editorapp.new_document('first\nsecond\nthird\nfourth')!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_document('first\nsecond\nthird\nfourth')!, platform.headless(480, 359)!, 480, 359)!
 	send(mut editor, `l`, platform.mod_control, '')
 	send(mut editor, 0, 0, '3')
 	editor.frame()!
 	assert editor.document().cursor == 0
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 57, y: 95 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 57, y: 130 })!
 	assert editor.prompt == .none && editor.document().cursor == 0
 
 	send(mut editor, `l`, platform.mod_control, '')
@@ -709,12 +709,12 @@ fn check_go_to_line_relocated_prompt() ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 3, column: 0 }
 
-	mut compact := editorui.new_editor(editorapp.new_document('first\nsecond\nthird')!, platform.headless(480, 158)!, 480, 158)!
+	mut compact := editorui.new_editor(editorapp.new_document('first\nsecond\nthird')!, platform.headless(480, 230)!, 480, 230)!
 	send(mut compact, `l`, platform.mod_control, '')
 	send(mut compact, 0, 0, '3')
 	compact.frame()!
 	// The dialog fits above the caret in a short window.
-	above_y := 48 + 2 * compact.row_height() - 62 - 6
+	above_y := 112 + 2 * compact.row_height() - 62 - 6
 	compact.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 57, y: above_y + 14 })!
 	assert compact.prompt == .go_to_line
 	send(mut compact, 0, 0, '-')
@@ -725,7 +725,7 @@ fn check_go_to_line_relocated_prompt() ! {
 
 fn check_status_line_navigation() ! {
 	width := 480
-	height := 320
+	height := 359
 	mut editor := editorui.new_editor(editorapp.new_document('first\r\né中🙂 field\r\nthird\r\nlast')!, platform.headless(width, height)!, width, height)!
 	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 3 })
 	send(mut editor, platform.key_left, platform.mod_shift, '')
@@ -768,7 +768,7 @@ fn check_navigation_history(root &string) ! {
 	os.write_file(north, 'first\ncafé\nlast\n')!
 	os.write_file(south, 'other\n🐾 paw\n')!
 	os.write_file(east, 'east\n')!
-	mut editor := editorui.new_editor(editorapp.open_document(north.clone())!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(north.clone())!, platform.headless(480, 359)!, 480, 359)!
 	enter := platform.key_enter
 	control := platform.mod_control
 	open_command_palette(mut editor, 'Go Back')
@@ -843,7 +843,7 @@ fn check_navigation_records_reopened_tabs(root &string) ! {
 	target := os.join_path(*root, 'reopen-history-target.txt')
 	os.write_file(source, 'north\nsouth\n')!
 	os.write_file(target, 'target')!
-	mut editor := editorui.new_editor(editorapp.open_document(source.clone())!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(source.clone())!, platform.headless(480, 359)!, 480, 359)!
 	control := platform.mod_control
 	shift := platform.mod_shift
 	history := control | platform.mod_alt
@@ -895,12 +895,12 @@ fn navigation_view_editor(width int, height int) !editorui.Editor {
 
 fn check_navigation_restores_viewport() ! {
 	width := 480
-	height := 320
+	height := 359
 	mut editor := navigation_view_editor(width, height)!
 	editor.go_to_location(editorapp.FileLocation{ line: 25, column: 1 })
 	editor.frame()!
 	cursor := editor.document().cursor
-	scroll := platform.Event{ kind: .scroll, x: 200, y: 160, wheel_x: 2, wheel_y: 2 }
+	scroll := platform.Event{ kind: .scroll, x: 200, y: 224, wheel_x: 2, wheel_y: 2 }
 	editor.handle_event(&scroll)!
 	before := navigation_view_checksum(mut editor, width, height)!
 	open_command_palette(mut editor, 'Save Location')
@@ -919,14 +919,14 @@ fn check_navigation_restores_viewport() ! {
 
 fn check_navigation_records_view_only_jumps() ! {
 	width := 480
-	height := 320
+	height := 359
 	mut editor := navigation_view_editor(width, height)!
 	editor.go_to_location(editorapp.FileLocation{ line: 25, column: 1 })
 	centered := navigation_view_checksum(mut editor, width, height)!
 	cursor := editor.document().cursor
 	navigation := platform.mod_control | platform.mod_alt
-	for scroll in [platform.Event{ kind: .scroll, x: 200, y: 160, wheel_y: 2 },
-		platform.Event{ kind: .scroll, x: 200, y: 160, wheel_x: 2 }] {
+	for scroll in [platform.Event{ kind: .scroll, x: 200, y: 224, wheel_y: 2 },
+		platform.Event{ kind: .scroll, x: 200, y: 224, wheel_x: 2 }] {
 		editor.handle_event(&scroll)!
 		before := navigation_view_checksum(mut editor, width, height)!
 		assert before != centered && editor.document().cursor == cursor
@@ -955,7 +955,7 @@ fn check_navigation_records_view_only_jumps() ! {
 
 fn check_navigation_viewport_follows_edits() ! {
 	width := 480
-	height := 320
+	height := 359
 	prefix := 'before\n'
 	added := 'inserted line\n'
 	wrapped := 'part '.repeat(100)
@@ -979,8 +979,8 @@ fn check_navigation_viewport_follows_edits() ! {
 	send(mut editor, `[`, navigation, '')
 	assert editor.document().cursor == added.len + prefix.len + starts[4]
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, x: 65, y: 54, button: 1 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, x: 65, y: 54, button: 1 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, x: 65, y: 118, button: 1 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, x: 65, y: 118, button: 1 })!
 	assert editor.document().cursor == added.len + prefix.len + starts[3]
 	println('editor integration: navigation restores the same top wrapped row after edits above it')
 }
@@ -992,7 +992,7 @@ fn check_navigation_reopens_files(root &string) ! {
 	os.write_file(start, 'start\n')!
 	os.write_file(notes, 'start\ncafé line\nthird line')!
 	os.write_file(landing, 'landing\n')!
-	mut editor := editorui.new_editor(editorapp.open_document(start.clone())!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(start.clone())!, platform.headless(480, 359)!, 480, 359)!
 	control := platform.mod_control
 	switch_back := control | platform.mod_shift
 	history := control | platform.mod_alt
@@ -1014,8 +1014,8 @@ fn check_navigation_reopens_files(root &string) ! {
 	assert editor.document().position(editor.document().anchor) == editorapp.Position{ row: 1, column: 3 }
 	assert editor.document().selected_text() == 'é line\nz'
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, x: 65, y: 54, button: 1 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, x: 65, y: 54, button: 1 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, x: 65, y: 118, button: 1 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, x: 65, y: 118, button: 1 })!
 	assert editor.document().cursor == editor.document().line_start(2)
 	send(mut editor, platform.key_home, control, '')
 	send(mut editor, 0, 0, 'added\n')
@@ -1045,7 +1045,7 @@ fn check_navigation_reopens_files(root &string) ! {
 
 fn check_navigation_reopens_tab_settings(root &string) ! {
 	width := 480
-	height := 320
+	height := 359
 	notes := os.join_path(*root, 'reopen-wrap-notes.txt')
 	landing := os.join_path(*root, 'reopen-wrap-landing.txt')
 	prefix := 'before\n'
@@ -1078,14 +1078,14 @@ fn check_navigation_reopens_tab_settings(root &string) ! {
 	send(mut editor, `[`, history, '')
 	assert editor.document().path == os.real_path(notes) && editor.document().cursor == prefix.len + starts[4]
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, x: 13, y: 54, button: 1 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, x: 13, y: 54, button: 1 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, x: 13, y: 118, button: 1 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, x: 13, y: 118, button: 1 })!
 	assert editor.document().cursor == prefix.len + starts[3] && !editor.document().has_selection()
 	println('editor integration: Go Back reopens a wrapped tab with its hidden gutter and saved display row')
 }
 
 fn check_saved_navigation_location() ! {
-	mut editor := editorui.new_editor(editorapp.new_document('first\ncafé\nlast\n')!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_document('first\ncafé\nlast\n')!, platform.headless(480, 359)!, 480, 359)!
 	navigation := platform.mod_control | platform.mod_alt
 	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 3 })
 	send(mut editor, platform.key_left, platform.mod_shift, '')
@@ -1128,7 +1128,7 @@ fn check_clear_navigation_history(root &string) ! {
 	os.write_file(main_path, 'first\nsecond\nthird\n')!
 	os.write_file(other, 'open tab')!
 	os.write_file(closed, 'closed tab')!
-	mut editor := editorui.new_editor(editorapp.open_document(main_path.clone())!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(main_path.clone())!, platform.headless(480, 359)!, 480, 359)!
 	enter := platform.key_enter
 	control := platform.mod_control
 	history := control | platform.mod_alt
@@ -1203,7 +1203,7 @@ fn check_clear_navigation_history(root &string) ! {
 
 fn check_bookmark_commands() ! {
 	text := 'first\ncafé\nthird\nlast\n'
-	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(480, 359)!, 480, 359)!
 	open_command_palette(mut editor, 'Go to Next Bookmark')
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.status == 'No bookmarks in this tab.' && editor.document().cursor == 0
@@ -1238,7 +1238,7 @@ fn check_bookmark_picker(root &string) ! {
 	peer := os.join_path(*root, 'south-notes.txt')
 	os.write_file(path, 'start\nsecond\nfinish\n')!
 	os.write_file(peer, 'another file\nviolet\n')!
-	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 359)!, 480, 359)!
 	enter := platform.key_enter
 	open_command_palette(mut editor, 'View Bookmarks')
 	send(mut editor, enter, 0, '')
@@ -1281,7 +1281,7 @@ fn check_bookmark_picker(root &string) ! {
 	open_command_palette(mut editor, 'View Bookmarks')
 	send(mut editor, enter, 0, '')
 	send(mut editor, 0, 0, 'violet')
-	editor.handle_event(&platform.Event{ kind: .mouse_down, x: 90, y: 147, button: 1 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, x: 90, y: 182, button: 1 })!
 	assert editor.prompt == .none && editor.document().path == os.real_path(peer)
 	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 1, column: 0 }
 	assert !editor.document().is_dirty()
@@ -1299,7 +1299,7 @@ fn check_bookmark_picker_keeps_preview(root &string) ! {
 	second := os.join_path(project, 'b.txt')
 	os.write_file(first, 'first\nmarked text\nlast')!
 	os.write_file(second, 'another file')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 390)!, 760, 390)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 	enter := platform.key_enter
 	control := platform.mod_control
 	label := 'first checkpoint'
@@ -1332,7 +1332,7 @@ fn check_bookmark_picker_keeps_preview(root &string) ! {
 }
 
 fn check_bookmark_labels() ! {
-	mut editor := editorui.new_editor(editorapp.new_document('first\nsecond\n')!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_document('first\nsecond\n')!, platform.headless(480, 359)!, 480, 359)!
 	enter := platform.key_enter
 	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 3 })
 	cursor := editor.document().cursor
@@ -1391,14 +1391,14 @@ fn check_bookmark_labels() ! {
 
 fn check_scroll_caret_commands() ! {
 	width := 480
-	height := 320
+	height := 359
 	mut lines := []string{cap: 60}
 	for row in 1 .. 61 { lines << 'row ${row}' }
 	text := lines.join('\n') + '\n'
 	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(width, height)!, width, height)!
 
 	line_height := editor.row_height()
-	rows := int((f64(height) - 82) / line_height)
+	rows := int((f64(height) - 150) / line_height)
 	revision := editor.document().revision()
 	was_dirty := editor.document().is_dirty()
 	for command, offset in {
@@ -1410,13 +1410,13 @@ fn check_scroll_caret_commands() ! {
 		send(mut editor, platform.key_home, platform.mod_shift, '')
 		cursor := editor.document().cursor
 		anchor := editor.document().anchor
-		editor.handle_event(&platform.Event{ kind: .scroll, x: 120, y: 70, wheel_y: 12 })!
+		editor.handle_event(&platform.Event{ kind: .scroll, x: 120, y: 134, wheel_y: 12 })!
 		open_command_palette(mut editor, command.clone())
 		send(mut editor, platform.key_enter, 0, '')
 		assert editor.prompt == .none && editor.document().cursor == cursor && editor.document().anchor == anchor
 		assert editor.document().revision() == revision && editor.document().is_dirty() == was_dirty
 		editor.frame()!
-		editor.handle_event(&platform.Event{ kind: .mouse_down, x: 40, y: 55, button: 1 })!
+		editor.handle_event(&platform.Event{ kind: .mouse_down, x: 40, y: 119, button: 1 })!
 		assert editor.document().selected_text() == 'row ${30 - offset}\n'
 		editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1 })!
 	}
@@ -1425,7 +1425,7 @@ fn check_scroll_caret_commands() ! {
 
 fn check_scroll_caret_at_wrap_boundary() ! {
 	width := 260
-	height := 280
+	height := 319
 	before := 'before\n'
 	wrapped := 'part '.repeat(60)
 	text := before + wrapped + '\nafter\n'
@@ -1441,25 +1441,25 @@ fn check_scroll_caret_at_wrap_boundary() ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .none && editor.document().cursor == before.len + starts[4]
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, x: 65, y: 55, button: 1 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, x: 65, y: 55, button: 1 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, x: 65, y: 119, button: 1 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, x: 65, y: 119, button: 1 })!
 	assert editor.document().cursor == before.len + starts[3]
 	println('editor integration: scrolling to the caret keeps the correct side of a soft wrap boundary')
 }
 
 fn check_document_scrollbar() ! {
 	width := 480
-	height := 320
+	height := 359
 	mut lines := []string{cap: 60}
 	for row in 1 .. 61 { lines << 'row ${row}' }
 	text := lines.join('\n')
 	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(width, height)!, width, height)!
 
 	line_height := editor.row_height()
-	rows := int((f64(height) - 82) / line_height)
+	rows := int((f64(height) - 150) / line_height)
 	revision := editor.document().revision()
 	x := width - 4
-	bottom := height - 37
+	bottom := height - 41
 	send(mut editor, platform.key_end, platform.mod_shift, '')
 	assert editor.document().selected_text() == 'row 1'
 	editor.frame()!
@@ -1467,42 +1467,42 @@ fn check_document_scrollbar() ! {
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: bottom })!
 	assert editor.document().selected_text() == 'row 1'
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 40, y: 54 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 40, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 40, y: 118 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 40, y: 118 })!
 	assert editor.document().selected_text() == 'row ${rows}\n'
 
 	send(mut editor, platform.key_home, platform.mod_control, '')
 	send(mut editor, platform.key_end, platform.mod_shift, '')
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: 52 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: 116 })!
 	editor.handle_event(&platform.Event{ kind: .mouse_move, x: x, y: bottom })!
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: bottom })!
 	assert editor.document().selected_text() == 'row 1' && editor.document().revision() == revision
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 40, y: 54 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 40, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 40, y: 118 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 40, y: 118 })!
 	assert editor.document().selected_text() == 'row ${61 - rows}\n'
 
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: bottom })!
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: x, y: 52 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: 52 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: x, y: 116 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: 116 })!
 	assert editor.document().selected_text() == 'row ${61 - rows}\n'
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 40, y: 54 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 40, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 40, y: 118 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 40, y: 118 })!
 	assert editor.document().selected_text() == 'row 1\n' && editor.document().text() == text
 
-	editor.handle_event(&platform.Event{ kind: .scroll, x: 120, y: 60, wheel_y: 100 })!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 120, y: 124, wheel_y: 100 })!
 	editor.frame()!
 	assert editor.document().selected_text() == 'row 1\n' && editor.document().revision() == revision
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 40, y: 54 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 40, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 40, y: 118 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 40, y: 118 })!
 	assert editor.document().selected_text() == 'row ${61 - rows}\n'
 
-	editor.handle_event(&platform.Event{ kind: .scroll, x: 120, y: 60, wheel_y: -100 })!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 120, y: 124, wheel_y: -100 })!
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 40, y: 54 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 40, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 40, y: 118 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 40, y: 118 })!
 	assert editor.document().selected_text() == 'row 1\n'
 
 	editor.go_to_location(editorapp.FileLocation{ line: 59 })
@@ -1510,29 +1510,29 @@ fn check_document_scrollbar() ! {
 	send(mut editor, platform.key_enter, 0, '')
 	editor.frame()!
 	caret_at_top := editor.window.pixel_checksum()!
-	editor.handle_event(&platform.Event{ kind: .scroll, x: 120, y: 60, wheel_y: 1 })!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 120, y: 124, wheel_y: 1 })!
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == caret_at_top
-	editor.handle_event(&platform.Event{ kind: .scroll, x: 120, y: 60, wheel_y: -1 })!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 120, y: 124, wheel_y: -1 })!
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 40, y: 54 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 40, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 40, y: 118 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 40, y: 118 })!
 	assert editor.document().selected_text() == 'row 56\n'
 	println('editor integration: the vertical wheel and scrollbar stay within the first and last pages')
 }
 
 fn check_vertical_wheel_on_short_document() ! {
-	mut editor := editorui.new_editor(editorapp.new_document('first\nlast')!, platform.headless(260, 220)!, 260, 220)!
+	mut editor := editorui.new_editor(editorapp.new_document('first\nlast')!, platform.headless(260, 259)!, 260, 259)!
 	editor.frame()!
 	before := editor.window.pixel_checksum()!
-	editor.handle_event(&platform.Event{ kind: .scroll, x: 120, y: 60, wheel_y: 1 })!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 120, y: 124, wheel_y: 1 })!
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == before
 }
 
 fn check_wrapped_document_scrollbar() ! {
 	width := 260
-	height := 220
+	height := 259
 	text := 'part '.repeat(90)
 	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(width, height)!, width, height)!
 	send(mut editor, `z`, platform.mod_control | platform.mod_alt, '')
@@ -1541,37 +1541,37 @@ fn check_wrapped_document_scrollbar() ! {
 	starts := editor.window.wrap_starts(&text, editorui.default_editor_font_size, width - 74)!
 
 	line_height := editor.row_height()
-	rows := int((f64(height) - 82) / line_height)
+	rows := int((f64(height) - 150) / line_height)
 	x := width - 4
-	bottom := height - 37
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: 52 })!
+	bottom := height - 41
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: 116 })!
 	editor.handle_event(&platform.Event{ kind: .mouse_move, x: x, y: bottom })!
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: bottom })!
 	assert editor.document().selected_text() == 'p'
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 65, y: 54 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 65, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 65, y: 118 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 65, y: 118 })!
 	assert editor.document().cursor == starts[starts.len - rows]
 
 	send(mut editor, platform.key_home, platform.mod_control, '')
 	send(mut editor, platform.key_right, platform.mod_shift, '')
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .scroll, x: 120, y: 60, wheel_y: 100 })!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 120, y: 124, wheel_y: 100 })!
 	editor.frame()!
 	assert editor.document().selected_text() == 'p'
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 65, y: 54 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 65, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 65, y: 118 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 65, y: 118 })!
 	assert editor.document().cursor == starts[starts.len - rows]
 	println('editor integration: the vertical wheel and scrollbar reach the final page of a single wrapped line')
 }
 
 fn check_horizontal_scrollbar() ! {
 	width := 260
-	height := 220
+	height := 259
 	line := 'left' + '0123456789'.repeat(16) + 'right'
 	mut editor := editorui.new_editor(editorapp.new_document(line.clone())!, platform.headless(width, height)!, width, height)!
 	revision := editor.document().revision()
-	bar_y := height - 28
+	bar_y := height - 32
 	left := 68
 	right := width - 4
 	send(mut editor, platform.key_right, platform.mod_shift, '')
@@ -1580,8 +1580,8 @@ fn check_horizontal_scrollbar() ! {
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: right - 8, y: bar_y })!
 	assert editor.document().selected_text() == 'l'
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 64, y: 54 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 64, y: 118 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: 118 })!
 	page := f64(width - 72 - 16)
 	assert editor.document().cursor == editor.window.hit_test(&line, editorui.default_editor_font_size, page)!
 
@@ -1593,8 +1593,8 @@ fn check_horizontal_scrollbar() ! {
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: right, y: bar_y })!
 	assert editor.document().selected_text() == 'l' && editor.document().revision() == revision
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: right - 8, y: 54 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: right - 8, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: right - 8, y: 118 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: right - 8, y: 118 })!
 	assert editor.document().cursor == line.len
 	editor.frame()!
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: right - 6, y: bar_y })!
@@ -1602,14 +1602,14 @@ fn check_horizontal_scrollbar() ! {
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: bar_y })!
 	assert editor.document().cursor == line.len
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 64, y: 54 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 64, y: 118 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: 118 })!
 	assert editor.document().cursor == 0 && editor.document().text() == line
 
 	send(mut editor, `z`, platform.mod_control | platform.mod_alt, '')
 	editor.frame()!
 	wrapped_frame := editor.window.pixel_checksum()!
-	editor.handle_event(&platform.Event{ kind: .scroll, x: 140, y: 58, wheel_x: 100 })!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 140, y: 122, wheel_x: 100 })!
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: left, y: bar_y })!
 	editor.handle_event(&platform.Event{ kind: .mouse_move, x: right, y: bar_y })!
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: right, y: bar_y })!
@@ -1620,8 +1620,8 @@ fn check_horizontal_scrollbar() ! {
 
 fn check_horizontal_wheel() ! {
 	width := 260
-	height := 220
-	rightward := platform.Event{ kind: .scroll, x: 140, y: 58, wheel_x: 100 }
+	height := 259
+	rightward := platform.Event{ kind: .scroll, x: 140, y: 122, wheel_x: 100 }
 	mut short := editorui.new_editor(editorapp.new_document('short')!, platform.headless(width, height)!, width, height)!
 	short.frame()!
 	short_frame := short.window.pixel_checksum()!
@@ -1639,42 +1639,42 @@ fn check_horizontal_wheel() ! {
 	editor.frame()!
 	assert editor.window.pixel_checksum()! != left_frame
 	assert editor.document().selected_text() == 'l' && editor.document().revision() == revision
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 64, y: 54 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 64, y: 118 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: 118 })!
 	assert editor.document().cursor > line.len / 2 && editor.document().cursor < line.len
-	editor.handle_event(&platform.Event{ kind: .scroll, x: 140, y: 58, wheel_x: -100 })!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 140, y: 122, wheel_x: -100 })!
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 64, y: 54 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 64, y: 118 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: 118 })!
 	assert editor.document().cursor == 0
 	println('editor integration: the horizontal wheel stops at the visible text and preserves the selection')
 }
 
 fn check_horizontal_scrollbar_returns_from_empty_space() ! {
-	height := 220
+	height := 259
 	text := '0123456789'.repeat(16) + '\n' + 'short\n'.repeat(16)
 	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(260, height)!, 260, height)!
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .scroll, x: 140, y: 58, wheel_x: 8 })!
-	editor.handle_event(&platform.Event{ kind: .scroll, x: 140, y: 58, wheel_y: 1 })!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 140, y: 122, wheel_x: 8 })!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 140, y: 122, wheel_y: 1 })!
 	editor.frame()!
 	short_page := editor.window.pixel_checksum()!
-	editor.handle_event(&platform.Event{ kind: .scroll, x: 140, y: 58, wheel_x: 8 })!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 140, y: 122, wheel_x: 8 })!
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == short_page
-	bar_y := height - 28
+	bar_y := height - 32
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 248, y: bar_y })!
 	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 64, y: bar_y })!
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: bar_y })!
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 64, y: 54 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: 54 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 64, y: 118 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 64, y: 118 })!
 	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 3, column: 0 }
 	assert editor.document().text() == text
 }
 
 fn check_paragraph_navigation() ! {
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(260, 280)!, 260, 280)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(260, 319)!, 260, 319)!
 	wrapped := 'wrapped '.repeat(20)
 	text := 'first\nβeta\n \t\n\u2003\nmiddle\n${wrapped}\n\nlast\n尾巴'
 	send(mut editor, 0, 0, text.clone())

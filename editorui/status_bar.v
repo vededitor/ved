@@ -43,18 +43,18 @@ fn (mut editor Editor) draw_status_bar(cursor editorapp.Position) ! {
 		width := fmin(metrics.width + 20, location.x)
 		status_width -= width
 		editor.window.push_clip(editorplatform.Rect{ x: status_width, y: ending.y, width: width, height: ending.height })!
-		editor.window.draw_ui_text(&progress, status_width + 10, ending.y + 6, 12, editor.theme.muted)!
+		editor.window.draw_ui_text(&progress, status_width + 10, ending.y + 8, 12, editor.theme.muted)!
 		editor.window.pop_clip()!
 	}
 	if status_width > 0 {
 		editor.window.push_clip(editorplatform.Rect{ x: 0, y: ending.y, width: status_width, height: ending.height })!
-		editor.window.draw_ui_text(&status, 16, ending.y + 6, 12, editor.theme.muted)!
+		editor.window.draw_ui_text(&status, 16, ending.y + 8, 12, editor.theme.muted)!
 		editor.window.pop_clip()!
 	}
 	if location.width > 0 {
 		editor.window.push_clip(location)!
 		editor.window.fill_rect(editorplatform.Rect{ x: location.x, y: location.y + 4, width: 1, height: location.height - 8 }, editor.theme.border)!
-		editor.window.draw_ui_text(&label, location.x + fmin(10, location.width / 4), location.y + 6, 12, editor.theme.foreground)!
+		editor.window.draw_ui_text(&label, location.x + fmin(10, location.width / 4), location.y + 8, 12, editor.theme.foreground)!
 		editor.window.pop_clip()!
 	}
 	editor.draw_line_ending_control(ending)!

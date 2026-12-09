@@ -59,7 +59,7 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	os.write_file(fixture, '${long_line}\n' + 'scroll row\n'.repeat(40)) or { panic(err) }
 	editor.open_path(fixture.clone()) or { panic(err) }
 	editor.frame() or { panic(err) }
-	bottom := f64(editor.window.height - 36)
+	bottom := f64(editor.window.height - 40)
 	assert C.zp_test_send_primary_click(64, 52, 1, 0) != 0
 	pump_appkit(mut editor, .mouse_down)
 	assert C.zp_test_send_primary_drag(64, bottom, 0) != 0
@@ -74,7 +74,7 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	send(mut editor, platform.key_home, platform.mod_control, '')
 	editor.frame() or { panic(err) }
 	right := f64(editor.window.width - 10)
-	y := 48 + editor.row_height() * 0.75
+	y := 112 + editor.row_height() * 0.75
 	assert C.zp_test_send_primary_click(64, y, 1, 0) != 0
 	pump_appkit(mut editor, .mouse_down)
 	assert C.zp_test_send_primary_drag(right, y, 0) != 0
@@ -99,7 +99,7 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	send(mut editor, platform.key_home, platform.mod_control, '')
 	send(mut editor, platform.key_right, platform.mod_shift, '')
 	editor.frame() or { panic(err) }
-	bar_y := f64(editor.window.height - 30)
+	bar_y := f64(editor.window.height - 34)
 	assert C.zp_test_send_primary_click(68, bar_y, 1, 0) != 0
 	pump_appkit(mut editor, .mouse_down)
 	assert C.zp_test_send_primary_drag(right + 6, bar_y, 0) != 0
@@ -759,7 +759,7 @@ fn check_live_compact_project(directory &string) ! {
 	assert editor.prompt == .none && failure.contains('Cannot duplicate') && failure.contains('created.txt')
 	editor.frame()!
 	lines := editor.window.wrap_ui_starts(&failure, 13, 400)!
-	close_y := editor.window.height - 27 - 12 - (lines.len * 17 + 24) + 16
+	close_y := editor.window.height - 31 - 12 - (lines.len * 17 + 24) + 16
 	close_x := editor.window.width - 28
 	assert C.zp_test_send_primary_click(close_x, close_y, 1, 0) != 0
 	pump_appkit(mut editor, .mouse_down)
@@ -785,7 +785,7 @@ fn check_live_project_horizontal_scroll(directory &string) ! {
 	initial := os.join_path(*directory, 'sidebar-before-drag.png')
 	editor.window.save_png(&initial)!
 	left := project_left(editor.window.width)
-	y := f64(editor.window.height - 31)
+	y := f64(editor.window.height - 35)
 	end := f64(editor.window.width - 12)
 	assert C.zp_test_send_primary_click(left + 14, y, 1, 0) != 0
 	pump_appkit(mut editor, .mouse_down)
@@ -848,7 +848,7 @@ fn check_live_project_sticky_rows(directory &string) ! {
 	pump_appkit(mut editor, .mouse_down)
 	assert C.zp_test_send_primary_click(left + 52, 50, 0, 0) != 0
 	pump_appkit(mut editor, .mouse_up)
-	editor.handle_event(&platform.Event{ kind: .scroll, x: left + 52, y: 100, wheel_y: 2 })!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: left + 52, y: 129, wheel_y: 2 })!
 	editor.frame()!
 	assert C.zp_test_send_primary_click(left + 52, 50, 1, 0) != 0
 	pump_appkit(mut editor, .mouse_down)
@@ -1442,7 +1442,7 @@ fn check_live_macos(path &string) {
 	assert C.zp_test_post_click(81, 54, 3, 0) != 0
 	pump_appkit(mut editor, .mouse_up)
 
-	gutter_y := 54 + editor.row_height()
+	gutter_y := 118 + editor.row_height()
 	assert C.zp_test_post_click(36, gutter_y, 2, 1) != 0
 	pump_appkit(mut editor, .mouse_down)
 	assert editor.document().selected_text() == 'Second line\n'

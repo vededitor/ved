@@ -10,7 +10,7 @@ fn check_line_comment_keys(root &string) ! {
 	path := os.join_path(*root, 'comments.v')
 	initial := '  fn café() {}\n  fn second() {}\n'
 	os.write_file(path, initial)!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	editor.open_path(path.clone())!
 	send(mut editor, `a`, platform.mod_control, ''.to_owned())
 	send(mut editor, `/`, platform.mod_control, ''.to_owned())
@@ -30,7 +30,7 @@ fn check_block_comment_palette(root &string) ! {
 	path := os.join_path(*root, 'block-comment.rs')
 	original := 'let café = 42;'
 	os.write_file(path, original)!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	editor.open_path(path.clone())!
 	send(mut editor, `a`, platform.mod_control, '')
 	open_command_palette(mut editor, 'Toggle Block Comment')

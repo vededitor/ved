@@ -7,7 +7,7 @@ import editorui
 import os
 
 fn check_reload(root &string) ! {
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	shortcut := platform.mod_control | platform.mod_shift
 	send(mut editor, `r`, shortcut, ''.to_owned())
 	assert editor.prompt == .none && editor.status.contains('no file')
@@ -52,7 +52,7 @@ fn check_disk_monitor(root &string) ! {
 	os.write_file(first, 'before\n')!
 	os.write_file(second, 'draft\n')!
 	document := editorapp.open_document(first.clone())!
-	mut editor := editorui.new_editor(document, platform.headless(520, 320)!, 520, 320)!
+	mut editor := editorui.new_editor(document, platform.headless(520, 359)!, 520, 359)!
 	editor.open_path(second.clone())!
 	send(mut editor, 0, 0, 'local ')
 	os.write_file(first, 'update\n')!

@@ -39,6 +39,7 @@ $if linux || macos {
 	fn C.zp_wrap_starts(voidptr, &char, int, f64, f64, &i32, int, int) int
 	fn C.zp_clip(voidptr, f64, f64, f64, f64) int
 	fn C.zp_unclip(voidptr) int
+	fn C.zp_push_origin(voidptr, f64, f64) int
 	fn C.zp_present(voidptr) int
 	fn C.zp_title(voidptr, &char) int
 	fn C.zp_clipboard_set(voidptr, &char, int) int
@@ -243,6 +244,11 @@ $if linux || macos {
 		if C.zp_clip(window.handle, rect.x, rect.y, rect.width, rect.height) == 0 {
 			return error(native_error(window.handle))
 		}
+	}
+
+	// Draw relative to (x, y) until the matching pop_clip.
+	pub fn (mut window Window) push_origin(x f64, y f64) ! {
+		if C.zp_push_origin(window.handle, x, y) == 0 { return error(native_error(window.handle)) }
 	}
 
 	pub fn (mut window Window) pop_clip() ! {

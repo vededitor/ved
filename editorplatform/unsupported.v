@@ -54,6 +54,9 @@ $if !linux && !macos {
 	pub fn (mut _ Window) push_clip(_ Rect) ! {
 		return error('missing native editor platform adapter: push_clip')
 	}
+	pub fn (mut _ Window) push_origin(_ f64, _ f64) ! {
+		return error('missing native editor platform adapter: push_origin')
+	}
 	pub fn (mut _ Window) pop_clip() ! {
 		return error('missing native editor platform adapter: pop_clip')
 	}

@@ -13,7 +13,7 @@ fn open_command_palette(mut editor editorui.Editor, query string) {
 }
 
 fn check_convert_case() ! {
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	text := '  cafe\u0301 Straße!\nİ ΟΣ ΟΣΑ\n'
 	control := platform.mod_control
 	shift := platform.mod_shift
@@ -44,7 +44,7 @@ fn check_convert_case() ! {
 }
 
 fn check_identifier_case_commands() ! {
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	original := 'HTTPServer2Name'
 	send(mut editor, 0, 0, original.clone())
 	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 5 })
@@ -68,7 +68,7 @@ fn check_identifier_case_commands() ! {
 
 fn check_title_and_sentence_case_commands() ! {
 	original := 'foo_bar\n2026 "HELLO" WORLD\n'
-	mut editor := editorui.new_editor(editorapp.new_document(original.clone())!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_document(original.clone())!, platform.headless(480, 359)!, 480, 359)!
 	control := platform.mod_control
 	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 4 })
 	caret := editor.document().cursor
@@ -94,7 +94,7 @@ fn check_title_and_sentence_case_commands() ! {
 }
 
 fn check_case_toggle_commands() ! {
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	original := 'MixEd Straße'
 	control := platform.mod_control
 	send(mut editor, 0, 0, original.clone())
@@ -125,7 +125,7 @@ fn check_case_toggle_commands() ! {
 
 fn check_read_only_mode() ! {
 	original := 'alpha\nbeta\n'
-	mut editor := editorui.new_editor(editorapp.new_document(original.clone())!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_document(original.clone())!, platform.headless(480, 359)!, 480, 359)!
 	control := platform.mod_control
 	shift := platform.mod_shift
 	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 6 })
@@ -167,7 +167,7 @@ fn check_read_only_mode() ! {
 fn check_insert_uuid_commands() ! {
 	original := 'π old\n値 tail\n'
 	document := editorapp.new_document(original.replace('\n', '\r\n'))!
-	mut editor := editorui.new_editor(document, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(document, platform.headless(480, 359)!, 480, 359)!
 	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 2 })
 	for _ in 0 .. 5 { send(mut editor, platform.key_left, platform.mod_shift, '') }
 	assert editor.document().selected_text() == 'old\n値'
@@ -197,7 +197,7 @@ fn check_insert_uuid_commands() ! {
 
 fn check_base64_commands() ! {
 	original := '  café!\n8J+RqeKAjfCfkrs=\n/w==\n'
-	mut editor := editorui.new_editor(editorapp.new_document(original.clone())!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_document(original.clone())!, platform.headless(480, 359)!, 480, 359)!
 	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 5 })
 	caret := editor.document().cursor
 	open_command_palette(mut editor, 'Convert to Base64')
@@ -224,7 +224,7 @@ fn check_command_palette(root &string) ! {
 	path := os.join_path(*root, 'palette.txt')
 	os.write_file(path, 'first\nsecond\n')!
 	document := editorapp.open_document(path.clone())!
-	mut editor := editorui.new_editor(document, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(document, platform.headless(480, 359)!, 480, 359)!
 	editor.frame()!
 	before := editor.window.pixel_checksum()!
 	open_command_palette(mut editor, 'no such command')
@@ -248,7 +248,7 @@ fn check_command_palette(root &string) ! {
 	assert editor.prompt == .file_picker
 	send(mut editor, platform.key_escape, 0, '')
 	open_command_palette(mut editor, 'line endings')
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 82, y: 125 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 82, y: 160 })!
 	assert editor.prompt == .line_ending
 	send(mut editor, platform.key_escape, 0, '')
 

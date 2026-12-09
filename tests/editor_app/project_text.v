@@ -33,13 +33,13 @@ fn check_project_folder_search(root &string) ! {
 	os.write_file(buffer, 'saved')!
 	os.write_file(disk, 'needle on disk')!
 	os.write_file(outside, 'needle outside-only')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 400)!, 760, 400)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
 	editor.open_path(project.clone())!
 	editor.open_path(buffer.clone())!
 	send(mut editor, platform.key_end, 0, '')
 	send(mut editor, 0, 0, ' needle unsaved')
 	editor.open_path(outside.clone())!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 50 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 79 })!
 	assert editor.prompt == .project_menu
 	item := $if macos { 8 } $else { 6 }
 	for _ in 0 .. item { send(mut editor, platform.key_down, 0, '') }
@@ -88,7 +88,7 @@ fn check_project_search_options(root &string) ! {
 	disk_file := os.join_path(project, 'disk.txt')
 	os.write_file(open_file, 'disk content')!
 	os.write_file(disk_file, '\xef\xbb\xbfhead\r\nπ STRASSE\r\n')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 400)!, 760, 400)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
 	editor.open_path(project.clone())!
 	editor.open_path(disk_file.clone())!
 	open_command_palette(mut editor, 'Toggle Bookmark')
@@ -132,7 +132,7 @@ fn check_project_search_keeps_preview(root &string) ! {
 	second := os.join_path(project, 'b.txt')
 	os.write_file(first, 'before needle after\n')!
 	os.write_file(second, 'second file\n')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 390)!, 760, 390)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 	editor.open_path(project.clone())!
 	click_project_file(mut editor, 0, 1)!
 	assert editor.document().path == os.real_path(first) && !editor.document().has_selection()
@@ -168,7 +168,7 @@ fn check_project_text_search(root &string) ! {
 	os.symlink(outside, os.join_path(project, 'outside-link.txt'))!
 	os.symlink(disk, os.join_path(project, 'inside-link.txt'))!
 
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 400)!, 760, 400)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 439)!, 760, 439)!
 	editor.open_path(project.clone())!
 	editor.open_path(open_file.clone())!
 	send(mut editor, `a`, platform.mod_control, ''.to_owned())

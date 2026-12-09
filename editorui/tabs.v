@@ -5,7 +5,7 @@ import editorapp
 import editorplatform
 import os
 
-const tab_bar_height = 38
+const tab_bar_height = 32
 const preferred_tab_width = 184
 const tab_close_width = 30
 const tab_control_width = 28

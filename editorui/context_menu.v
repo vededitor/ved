@@ -145,7 +145,7 @@ fn (mut editor Editor) open_document_menu_at_caret() ! {
 	document := &editor.tabs[editor.active_tab].document
 	offset := document.cursor - document.line_start(caret.row) - caret.start
 	x := editor.display_caret_x(&text, offset, editor.tabs[editor.active_tab].scroll_x)!
-	top := 48 + f64(row) * editor.line_height
+	top := text_view_top + f64(row) * editor.line_height
 	below := top + editor.line_height
 	height := context_menu_height(document_menu_items.len)
 	y := if below + height <= editor.height { below } else { top - height }

@@ -25,7 +25,7 @@ fn check_save_all(root &string) ! {
 	os.write_file(second, 'second')!
 	os.write_file(last, 'clean')!
 	os.write_file(existing, 'keep these bytes')!
-	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(680, 320)!, 680, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(680, 359)!, 680, 359)!
 	control := platform.mod_control
 	shortcut := control | platform.mod_alt
 	send(mut editor, `s`, shortcut, '')
@@ -71,7 +71,7 @@ fn check_save_all_cancel(root &string) ! {
 	scratch := os.join_path(*root, 'save-all-cancel-scratch.txt')
 	os.write_file(first, 'first')!
 	os.write_file(last, 'last')!
-	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(680, 320)!, 680, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(680, 359)!, 680, 359)!
 	control := platform.mod_control
 	shortcut := control | platform.mod_alt
 	send(mut editor, 0, 0, 'edit ')
@@ -107,7 +107,7 @@ fn check_save_all_conflict(root &string) ! {
 	os.write_file(first, 'first')!
 	os.write_file(changed, 'changed')!
 	os.write_file(last, 'last')!
-	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(680, 320)!, 680, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(680, 359)!, 680, 359)!
 	send(mut editor, 0, 0, 'edit ')
 	editor.open_path(changed.clone())!
 	send(mut editor, 0, 0, 'edit ')

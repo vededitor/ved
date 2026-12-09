@@ -44,9 +44,11 @@ __global g_host = &Host(unsafe { nil })
 
 pub fn services() editorplatform.HostServices {
 	return editorplatform.HostServices{
-		set_title:      set_title
-		set_clipboard:  ui.set_clipboard_text
-		clipboard_text: ui.clipboard_text
+		set_title:              set_title
+		set_clipboard:          ui.set_clipboard_text
+		clipboard_text:         ui.clipboard_text
+		start_window_drag:      ui.start_window_drag
+		toggle_maximize_window: ui.toggle_maximize_window
 	}
 }
 
@@ -94,6 +96,8 @@ fn window_ready(_ voidptr) {
 			return
 		}
 		host.background = if host.editor.window.prefers_dark_appearance() { dark_background } else { light_background }
+		// Like Zed, the editor draws its own title bar under the window controls.
+		ui.set_window_chrome(.hidden_titlebar)
 	}
 	host.ready = true
 	spawn tick_loop()

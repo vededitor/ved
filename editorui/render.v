@@ -9,14 +9,18 @@ pub fn (mut editor Editor) frame() ! {
 	if editor.follow_cursor { editor.ensure_visible()! }
 	$if macos {
 		editor.theme = macos_editor_theme(editor.window.prefers_dark_appearance())
-		editor.window.set_titlebar_background(if editor.focused { editor.theme.title_background } else { editor.theme.inactive_title })
 	}
 	editor.window.begin_frame(editor.theme.background)!
+	editor.draw_title_bar()!
+	// The workspace keeps its coordinates below the title bar.
+	editor.window.push_origin(0, title_bar_band)!
 	active := editor.active_tab
 	title := editor.tab_title(active) + (if editor.tabs[active].document.is_dirty() { ' *' } else { '' })
 	window_title := 'Zed V — ' + title
 	if !editor.window.is_headless() { editor.window.set_title(&window_title)! }
 	editor.draw_tabs()!
+	editor.window.fill_rect(editorplatform.Rect{ x: editor.editor_left(), y: text_view_top - 1,
+		width: editor.editor_right() - editor.editor_left(), height: 1 }, editor.theme.border_variant)!
 	editor.draw_project()!
 	viewport := editorplatform.Rect{
 		x: editor.text_view_left()
@@ -147,6 +151,7 @@ pub fn (mut editor Editor) frame() ! {
 	}
 	editor.draw_project_tooltip()!
 	editor.draw_project_copy_error()!
+	editor.window.pop_clip()!
 	editor.window.present()!
 	editor.needs_redraw = false
 }

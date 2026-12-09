@@ -46,7 +46,7 @@ fn (mut editor Editor) draw_project_copy_error() ! {
 	width := imin(448, editor.width - 2 * margin)
 	body_width := width - 2 * padding - project_copy_notice_close_width
 	line_height := 17
-	room := editor.height - 27 - 2 * margin
+	room := editor.height - status_bar_height - 2 * margin
 	max_lines := (room - 2 * padding) / line_height
 	if body_width <= 0 || max_lines <= 0 { return }
 
@@ -59,7 +59,7 @@ fn (mut editor Editor) draw_project_copy_error() ! {
 	if lines == 0 { return }
 	height := lines * line_height + 2 * padding
 	x := editor.width - width - margin
-	y := editor.height - 27 - margin - height
+	y := editor.height - status_bar_height - margin - height
 	bounds := editorplatform.Rect{ x: x, y: y, width: width, height: height }
 	editor.project_copy_error_bounds = bounds
 

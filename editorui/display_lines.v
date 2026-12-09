@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module editorui
 
-const text_view_top = 48.0
+// Zed 1.31.0: a 31-point tab bar and a 44-point toolbar, each with a border.
+const toolbar_height = 45.0
+const text_view_top = f64(tab_bar_height) + toolbar_height
+const status_bar_height = 31
 
 // Display fragments use byte columns relative to a document line. Splitting a
 // line on screen never changes the document offsets used for editing or saving.
@@ -33,7 +36,12 @@ fn (editor &Editor) text_view_width() f64 {
 	return fmax(1, f64(editor.editor_right() - editor.text_view_left()) - document_scrollbar_width)
 }
 
-fn (editor &Editor) text_view_height() f64 { return fmax(1, f64(editor.height) - text_view_top - 34) }
+// A 7-point track for the horizontal scrollbar stays above the status bar.
+const horizontal_scrollbar_height = 7
+
+fn (editor &Editor) text_view_height() f64 {
+	return fmax(1, f64(editor.height) - text_view_top - status_bar_height - horizontal_scrollbar_height)
+}
 
 fn (editor &Editor) line_break_selection_width() f64 { return editor.font_size * 0.6 }
 

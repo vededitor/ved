@@ -8,7 +8,7 @@ const line_ending_row_height = 29
 
 fn (editor &Editor) line_ending_control() editorplatform.Rect {
 	width := imin(66, editor.width)
-	return editorplatform.Rect{ x: editor.width - width, y: editor.height - 27, width: width, height: 27 }
+	return editorplatform.Rect{ x: editor.width - width, y: editor.height - status_bar_height, width: width, height: status_bar_height }
 }
 
 fn contains_point(rect editorplatform.Rect, x f64, y f64) bool {
@@ -19,7 +19,7 @@ fn (mut editor Editor) draw_line_ending_control(control editorplatform.Rect) ! {
 	editor.window.fill_rect(editorplatform.Rect{ x: control.x, y: control.y + 4, width: 1, height: control.height - 8 }, editor.theme.background)!
 	label := editor.tabs[editor.active_tab].document.line_ending_label()
 	metrics := editor.window.measure_ui_text(&label, 12)!
-	editor.window.draw_ui_text(&label, control.x + (control.width - metrics.width) / 2, control.y + 6, 12, editor.theme.foreground)!
+	editor.window.draw_ui_text(&label, control.x + (control.width - metrics.width) / 2, control.y + 8, 12, editor.theme.foreground)!
 }
 
 fn (mut editor Editor) open_line_ending_menu() {

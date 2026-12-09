@@ -11,7 +11,7 @@ fn send_bracket(mut editor editorui.Editor, text string) ! {
 }
 
 fn check_bracket_keys() ! {
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	send_bracket(mut editor, '('.to_owned())!
 	assert editor.document().text() == '()' && editor.document().cursor == 1
 	send(mut editor, `z`, platform.mod_control, ''.to_owned())
@@ -66,7 +66,7 @@ fn check_bracket_keys() ! {
 
 fn check_quote_wrapping() ! {
 	sample := 'café\n👩‍💻'
-	mut editor := editorui.new_editor(editorapp.new_document('café\r\n👩‍💻')!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_document('café\r\n👩‍💻')!, platform.headless(480, 359)!, 480, 359)!
 	send(mut editor, platform.key_end, platform.mod_control, '')
 	send(mut editor, platform.key_home, platform.mod_control | platform.mod_shift, '')
 	for quote in ["'", '"', '`'] {
@@ -90,7 +90,7 @@ fn check_quote_wrapping() ! {
 }
 
 fn check_bracket_navigation() ! {
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	text := '{\n  values[0]\n}'
 	send(mut editor, 0, 0, text.clone())
 	send(mut editor, platform.key_home, platform.mod_control, ''.to_owned())
@@ -127,7 +127,7 @@ fn check_jump_to_enclosing_bracket(root &string) ! {
 	path := os.join_path(*root, 'enclosing-jumps.v')
 	text := 'fn demo() {\n  items := [\n    call("fake ]", /* fake ) */ café),\n  ]\n}\n'
 	os.write_file(path, text.clone())!
-	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 359)!, 480, 359)!
 	editor.go_to_location(editorapp.FileLocation{ line: 3, column: 16 })
 	send(mut editor, platform.key_left, platform.mod_shift, '')
 	assert editor.document().has_selection()
@@ -159,7 +159,7 @@ fn check_select_delimiters(root &string) ! {
 	array_literal := '[' + quoted + ']'
 	text := '(' + array_literal + ')'
 	os.write_file(path, text.clone())!
-	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 359)!, 480, 359)!
 	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 7 })
 	send(mut editor, platform.key_left, platform.mod_shift, '')
 	revision := editor.document().revision()
@@ -189,7 +189,7 @@ fn check_select_delimiters(root &string) ! {
 }
 
 fn check_remove_enclosing_brackets() ! {
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	send(mut editor, 0, 0, '([café])')
 	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 4 })
 	open_command_palette(mut editor, 'Select Enclosing Brackets')
@@ -207,7 +207,7 @@ fn check_remove_enclosing_brackets() ! {
 fn check_remove_enclosing_delimiters() ! {
 	literal := '"café ]"'
 	text := '(' + literal + ')'
-	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(480, 359)!, 480, 359)!
 	open_command_palette(mut editor, 'Remove Enclosing Delimiters')
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().text() == literal && editor.document().cursor == 0

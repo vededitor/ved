@@ -6,7 +6,7 @@ import editorplatform as platform
 import editorui
 
 fn check_editor_indentation() ! {
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	check_tab_stops(mut editor.window, 16)!
 	check_tab_stops(mut editor.window, 19)!
 	editor.handle_event(&platform.Event{ kind: .resize, width: 481, height: 320 })!
@@ -69,7 +69,7 @@ fn check_editor_indentation() ! {
 fn check_indentation_backspace() ! {
 	original := ' \t  café\n'
 	document := editorapp.new_document(original.clone())!
-	mut editor := editorui.new_editor(document, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(document, platform.headless(480, 359)!, 480, 359)!
 	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 5 })
 	send(mut editor, platform.key_backspace, 0, '')
 	assert editor.document().text() == ' \tcafé\n' && editor.document().cursor == 2
@@ -85,7 +85,7 @@ fn check_line_indentation_commands() ! {
 	original := '  café\n\t🙂\nlast'
 	mut document := editorapp.new_document(original.clone())!
 	document.select_range(document.line_start(2), 2)
-	mut editor := editorui.new_editor(document, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(document, platform.headless(480, 359)!, 480, 359)!
 	control := platform.mod_control
 	send(mut editor, `]`, control, '')
 	assert editor.document().text() == '      café\n\t\t🙂\nlast'

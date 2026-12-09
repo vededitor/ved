@@ -93,13 +93,13 @@ wait_for_tab roundtrip.txt
 xdotool key --clearmodifiers ctrl+9
 wait_for_tab 'peer.txt *'
 xdotool key --clearmodifiers ctrl+z ctrl+shift+e
-xdotool mousemove --window "$window_id" 235 97 mousedown 1 mousemove --window "$window_id" 335 97 mouseup 1
-xdotool mousemove --window "$window_id" 285 50 click 3
+xdotool mousemove --window "$window_id" 235 126 mousedown 1 mousemove --window "$window_id" 335 161 mouseup 1
+xdotool mousemove --window "$window_id" 285 79 click 3
 xdotool key --clearmodifiers End Return
 wait_for_clipboard 'src'
-xdotool mousemove --window "$window_id" 335 97 mousedown 1 mousemove --window "$window_id" 235 97 mouseup 1
-xdotool mousemove --window "$window_id" 38 50 click 1
-xdotool mousemove --window "$window_id" 52 74 click 1
+xdotool mousemove --window "$window_id" 335 161 mousedown 1 mousemove --window "$window_id" 235 126 mouseup 1
+xdotool mousemove --window "$window_id" 38 79 click 1
+xdotool mousemove --window "$window_id" 52 103 click 1
 wait_for_tab nested.txt
 xdotool key --clearmodifiers ctrl+1
 wait_for_tab roundtrip.txt
@@ -136,14 +136,14 @@ xdotool key --clearmodifiers ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Copy Relative Path'
 xdotool key --clearmodifiers Return
 wait_for_clipboard 'src/nested.txt'
-xdotool mousemove --window "$window_id" 38 50 click 3
+xdotool mousemove --window "$window_id" 38 79 click 3
 xdotool key --clearmodifiers End Up Return
 wait_for_clipboard "$project_directory/src"
-xdotool mousemove --window "$window_id" 38 50 click 3
+xdotool mousemove --window "$window_id" 38 79 click 3
 xdotool key --clearmodifiers End Return
 wait_for_clipboard 'src'
 printf 'outside the selected folder\n' > "$project_directory/scope-outside.txt"
-xdotool mousemove --window "$window_id" 38 50 click 3
+xdotool mousemove --window "$window_id" 38 79 click 3
 xdotool key --clearmodifiers Down Down Down Down Down Down Down Return
 xdotool type --clearmodifiers --delay 15 'scope-outside'
 xdotool key --clearmodifiers Return
@@ -172,7 +172,7 @@ xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
 printf 'found by automatic refresh\n' > "$project_directory/src/a-added.txt"
 for attempt in $(seq 1 30); do
-    xdotool mousemove --window "$window_id" 52 74 click 1
+    xdotool mousemove --window "$window_id" 52 103 click 1
     title="$(xdotool getwindowname "$window_id")"
     if [[ "$title" == *'a-added.txt'* ]]; then break; fi
     if [[ "$title" == *'nested.txt'* ]]; then xdotool key --clearmodifiers ctrl+w; fi
@@ -181,8 +181,8 @@ done
 wait_for_tab a-added.txt
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
-xdotool mousemove --window "$window_id" 38 50 click 3
-xdotool mousemove --window "$window_id" 55 65 click 1
+xdotool mousemove --window "$window_id" 38 79 click 3
+xdotool mousemove --window "$window_id" 55 94 click 1
 xdotool type --clearmodifiers --delay 15 'zz-created.txt'
 xdotool key --clearmodifiers Return
 wait_for_tab zz-created.txt
@@ -194,7 +194,7 @@ sleep 0.15
 xdotool key --clearmodifiers Return
 wait_for_tab zz-renamed.txt
 [[ -f "$project_directory/src/zz-renamed.txt" && ! -e "$project_directory/src/zz-created.txt" ]]
-xdotool mousemove --window "$window_id" 38 146 click 3
+xdotool mousemove --window "$window_id" 38 175 click 3
 xdotool key --clearmodifiers Down Down Down Return
 xdotool type --clearmodifiers --delay 15 'moved.txt'
 xdotool key --clearmodifiers Return
@@ -277,7 +277,7 @@ wait_for_tab nested.txt
 xdotool key --clearmodifiers ctrl+c
 clipboard="$(timeout 5s xclip -selection clipboard -out)"
 [[ "$clipboard" == 'nested file' ]]
-xdotool mousemove --window "$window_id" 322 54 click --repeat 2 --delay 70 1
+xdotool mousemove --window "$window_id" 322 118 click --repeat 2 --delay 70 1
 xdotool key --clearmodifiers ctrl+c
 clipboard="$(timeout 5s xclip -selection clipboard -out)"
 [[ "$clipboard" == 'nested' ]]
@@ -485,16 +485,16 @@ xdotool type --clearmodifiers --delay 15 "$save_all_scratch"
 xdotool key --clearmodifiers Return
 wait_for_tab save-all-scratch.txt
 [[ "$(cat "$save_all_scratch")" == 'untitled edit' ]]
-xdotool mousemove --window "$window_id" 270 16 click 3
+xdotool mousemove --window "$window_id" 270 48 click 3
 xdotool key --clearmodifiers End Return
 wait_for_clipboard "$save_all_named"
 wait_for_tab save-all-scratch.txt
-xdotool mousemove --window "$window_id" 270 16 click 3
+xdotool mousemove --window "$window_id" 270 48 click 3
 xdotool key --clearmodifiers Down Down Return
 wait_for_tab save-all-named.txt
 xdotool key --clearmodifiers ctrl+shift+t
 wait_for_tab save-all-scratch.txt
-xdotool mousemove --window "$window_id" 270 16 click 3
+xdotool mousemove --window "$window_id" 270 48 click 3
 xdotool key --clearmodifiers Down Return
 wait_for_tab save-all-named.txt
 xdotool key --clearmodifiers ctrl+shift+t
@@ -505,36 +505,36 @@ xdotool key --clearmodifiers ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Move Tab Left'
 xdotool key --clearmodifiers Return ctrl+Tab
 wait_for_tab save-all-named.txt
-xdotool mousemove --window "$window_id" 270 16 click 3
+xdotool mousemove --window "$window_id" 270 48 click 3
 xdotool key --clearmodifiers End Up Up Return ctrl+Tab
 wait_for_tab save-all-scratch.txt
-xdotool mousemove --window "$window_id" 270 16 mousedown 1
-xdotool mousemove --window "$window_id" 540 16 mouseup 1
+xdotool mousemove --window "$window_id" 270 48 mousedown 1
+xdotool mousemove --window "$window_id" 540 48 mouseup 1
 wait_for_tab save-all-named.txt
 xdotool key --clearmodifiers ctrl+shift+Tab
 wait_for_tab save-all-scratch.txt
-xdotool mousemove --window "$window_id" 746 16 click 1
+xdotool mousemove --window "$window_id" 746 48 click 1
 xdotool type --clearmodifiers --delay 15 'save-all-named'
 xdotool key --clearmodifiers Return
 wait_for_tab save-all-named.txt
-xdotool mousemove --window "$window_id" 540 16 mousedown 1
-xdotool mousemove --window "$window_id" 690 16
+xdotool mousemove --window "$window_id" 540 48 mousedown 1
+xdotool mousemove --window "$window_id" 690 48
 sleep 0.35
-xdotool mousemove --window "$window_id" 270 16 mouseup 1
+xdotool mousemove --window "$window_id" 270 48 mouseup 1
 xdotool key --clearmodifiers ctrl+Tab
 wait_for_tab roundtrip.txt
 xdotool key --clearmodifiers ctrl+shift+Tab
 wait_for_tab save-all-named.txt
-xdotool mousemove --window "$window_id" 270 16 mousedown 1
-xdotool mousemove --window "$window_id" 716 16
+xdotool mousemove --window "$window_id" 270 48 mousedown 1
+xdotool mousemove --window "$window_id" 716 48
 sleep 0.35
-xdotool mousemove --window "$window_id" 540 16 mouseup 1
+xdotool mousemove --window "$window_id" 540 48 mouseup 1
 wait_for_tab save-all-named.txt
-xdotool mousemove --window "$window_id" 540 16 click 2
+xdotool mousemove --window "$window_id" 540 48 click 2
 wait_for_tab save-all-scratch.txt
 xdotool key --clearmodifiers ctrl+shift+t
 wait_for_tab save-all-named.txt
-xdotool mousemove --window "$window_id" 540 16 click 3
+xdotool mousemove --window "$window_id" 540 48 click 3
 xdotool key --clearmodifiers Down Down Down Return
 wait_for_tab save-all-named.txt
 xdotool key --clearmodifiers ctrl+shift+p
@@ -545,22 +545,22 @@ xdotool key --clearmodifiers Return
 wait_for_tab save-all-scratch.txt
 xdotool key --clearmodifiers ctrl+shift+t
 wait_for_tab roundtrip.txt
-xdotool mousemove --window "$window_id" 270 16 click 3
+xdotool mousemove --window "$window_id" 270 48 click 3
 xdotool key --clearmodifiers Down Down Down Down Return
 wait_for_tab Untitled
 xdotool type --clearmodifiers --delay 15 'alpha beta'
 xdotool key --clearmodifiers --repeat 20 --delay 5 ctrl+equal
-xdotool mousemove --window "$window_id" 372 60 click --repeat 2 --delay 70 1
+xdotool mousemove --window "$window_id" 372 124 click --repeat 2 --delay 70 1
 xdotool key --clearmodifiers ctrl+c
 wait_for_clipboard alpha
 xdotool key --clearmodifiers ctrl+0
-xdotool mousemove --window "$window_id" 386 60 click --repeat 2 --delay 70 1
+xdotool mousemove --window "$window_id" 386 124 click --repeat 2 --delay 70 1
 xdotool key --clearmodifiers ctrl+c
 wait_for_clipboard beta
 xdotool key --clearmodifiers ctrl+End Return
 xdotool type --clearmodifiers --delay 15 'second'
-xdotool mousemove --window "$window_id" 272 60 mousedown 1
-xdotool mousemove --window "$window_id" 272 82 mouseup 1
+xdotool mousemove --window "$window_id" 272 124 mousedown 1
+xdotool mousemove --window "$window_id" 272 146 mouseup 1
 xdotool key --clearmodifiers ctrl+c
 wait_for_clipboard $'alpha beta\nsecond'
 xdotool key --clearmodifiers ctrl+Home ctrl+i ctrl+c
@@ -1046,7 +1046,7 @@ xdotool key --clearmodifiers Return shift+Home ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Scroll Caret to Top'
 xdotool key --clearmodifiers Return ctrl+c
 wait_for_clipboard 'row 30'
-xdotool mousemove --window "$window_id" 272 55 click 1
+xdotool mousemove --window "$window_id" 272 119 click 1
 xdotool key --clearmodifiers ctrl+c
 for attempt in $(seq 1 25); do
     viewport_clipboard="$(timeout 1s xclip -selection clipboard -out 2>/dev/null && printf '.' || true)"
@@ -1063,7 +1063,7 @@ wait_for_tab gutter.txt
 xdotool key --clearmodifiers ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Toggle Line Numbers'
 xdotool key --clearmodifiers Return
-xdotool mousemove --window "$window_id" 249 55 click 1
+xdotool mousemove --window "$window_id" 249 119 click 1
 xdotool type --clearmodifiers 'X'
 xdotool key --clearmodifiers ctrl+a ctrl+c
 wait_for_clipboard $'Xabc\ndef'
@@ -1300,8 +1300,8 @@ xdotool type --clearmodifiers --delay 15 "$menu_file"
 xdotool key --clearmodifiers Return
 wait_for_tab text-menu.txt
 xdotool key --clearmodifiers ctrl+Home shift+End
-xdotool mousemove --window "$window_id" 322 54 click 3
-xdotool mousemove --window "$window_id" 334 72 click 1
+xdotool mousemove --window "$window_id" 322 118 click 3
+xdotool mousemove --window "$window_id" 334 136 click 1
 wait_for_tab 'text-menu.txt *'
 wait_for_clipboard 'café text'
 xdotool key --clearmodifiers ctrl+s
@@ -1338,15 +1338,15 @@ xdotool type --clearmodifiers --delay 15 "$drag_file"
 xdotool key --clearmodifiers Return
 wait_for_tab text-drag.txt
 xdotool key --clearmodifiers ctrl+0 ctrl+Home shift+End
-xdotool mousemove --window "$window_id" 322 54 mousedown 1 sleep 0.1 mousemove --window "$window_id" 300 82 sleep 0.1 mouseup 1
+xdotool mousemove --window "$window_id" 322 118 mousedown 1 sleep 0.1 mousemove --window "$window_id" 300 146 sleep 0.1 mouseup 1
 wait_for_tab 'text-drag.txt *'
 xdotool key --clearmodifiers ctrl+c ctrl+s
 wait_for_clipboard 'café move'
 wait_for_file_bytes "$drag_file" $'\ncafé movesecond\n'
 xdotool key --clearmodifiers ctrl+z ctrl+s
 wait_for_file_bytes "$drag_file" $'café move\nsecond\n'
-xdotool mousemove --window "$window_id" 322 54 mousedown 1 sleep 0.1 keydown Control_L
-xdotool mousemove --window "$window_id" 300 82 sleep 0.1 mouseup 1 keyup Control_L
+xdotool mousemove --window "$window_id" 322 118 mousedown 1 sleep 0.1 keydown Control_L
+xdotool mousemove --window "$window_id" 300 146 sleep 0.1 mouseup 1 keyup Control_L
 wait_for_tab 'text-drag.txt *'
 xdotool key --clearmodifiers ctrl+s
 wait_for_file_bytes "$drag_file" $'café move\ncafé movesecond\n'
@@ -1359,12 +1359,12 @@ xdotool type --clearmodifiers --delay 15 "$drag_scroll_file"
 xdotool key --clearmodifiers Return
 wait_for_tab drag-scroll.txt
 xdotool key --clearmodifiers ctrl+Home
-xdotool mousemove --window "$window_id" 275 54 mousedown 1 mousemove --window "$window_id" 275 464 mouseup 1
+xdotool mousemove --window "$window_id" 275 118 mousedown 1 mousemove --window "$window_id" 275 460 mouseup 1
 xdotool key --clearmodifiers ctrl+c
 baseline_selection="$(timeout 5s xclip -selection clipboard -out)"
 [[ "$baseline_selection" == 'row 01'* ]]
 xdotool key --clearmodifiers ctrl+Home
-xdotool mousemove --window "$window_id" 275 54 mousedown 1 mousemove --window "$window_id" 275 464 sleep 0.55 mouseup 1
+xdotool mousemove --window "$window_id" 275 118 mousedown 1 mousemove --window "$window_id" 275 460 sleep 0.55 mouseup 1
 xdotool key --clearmodifiers ctrl+c
 scrolled_selection="$(timeout 5s xclip -selection clipboard -out)"
 [[ "$scrolled_selection" == "$baseline_selection"* && ${#scrolled_selection} -gt ${#baseline_selection} ]]
@@ -1376,12 +1376,12 @@ xdotool type --clearmodifiers --delay 15 "$horizontal_scroll_file"
 xdotool key --clearmodifiers Return
 wait_for_tab horizontal-drag-scroll.txt
 xdotool key --clearmodifiers ctrl+Home
-xdotool mousemove --window "$window_id" 300 66 mousedown 1 mousemove --window "$window_id" 748 66 mouseup 1
+xdotool mousemove --window "$window_id" 300 130 mousedown 1 mousemove --window "$window_id" 748 130 mouseup 1
 xdotool key --clearmodifiers ctrl+c
 baseline_selection="$(timeout 5s xclip -selection clipboard -out)"
 [[ "$baseline_selection" == '0123456789'* ]]
 xdotool key --clearmodifiers ctrl+Home
-xdotool mousemove --window "$window_id" 300 66 mousedown 1 mousemove --window "$window_id" 748 66 sleep 0.55 mouseup 1
+xdotool mousemove --window "$window_id" 300 130 mousedown 1 mousemove --window "$window_id" 748 130 sleep 0.55 mouseup 1
 xdotool key --clearmodifiers ctrl+c
 scrolled_selection="$(timeout 5s xclip -selection clipboard -out)"
 [[ "$scrolled_selection" == "$baseline_selection"* && ${#scrolled_selection} -gt ${#baseline_selection} ]]
@@ -1390,18 +1390,18 @@ xdotool type --clearmodifiers --delay 15 "$drag_scroll_file"
 xdotool key --clearmodifiers Return
 wait_for_tab drag-scroll.txt
 xdotool key --clearmodifiers ctrl+Home shift+End
-xdotool mousemove --window "$window_id" 756 52 mousedown 1 mousemove --window "$window_id" 756 462 mouseup 1
+xdotool mousemove --window "$window_id" 756 116 mousedown 1 mousemove --window "$window_id" 756 458 mouseup 1
 xdotool key --clearmodifiers ctrl+c
 wait_for_clipboard 'row 01'
 # Copy reveals the caret, so drag again before inspecting the final visible page.
-xdotool mousemove --window "$window_id" 756 52 mousedown 1 mousemove --window "$window_id" 756 462 mouseup 1
-xdotool mousemove --window "$window_id" 275 54 click 1
+xdotool mousemove --window "$window_id" 756 116 mousedown 1 mousemove --window "$window_id" 756 458 mouseup 1
+xdotool mousemove --window "$window_id" 275 118 click 1
 xdotool key --clearmodifiers ctrl+c
 scrollbar_line="$(timeout 5s xclip -selection clipboard -out)"
 [[ "$scrollbar_line" =~ ^row\ [4-6][0-9]$ ]]
 xdotool key --clearmodifiers ctrl+Home
 printf 'vertical wheel clipboard sentinel' | xclip -selection clipboard -in
-xdotool mousemove --window "$window_id" 275 54 click --repeat 30 --delay 10 5 click 1
+xdotool mousemove --window "$window_id" 275 118 click --repeat 30 --delay 10 5 click 1
 xdotool key --clearmodifiers ctrl+c
 wait_for_clipboard "$scrollbar_line"
 xdotool key --clearmodifiers ctrl+o
@@ -1409,22 +1409,22 @@ xdotool type --clearmodifiers --delay 15 "$horizontal_scroll_file"
 xdotool key --clearmodifiers Return
 wait_for_tab horizontal-drag-scroll.txt
 xdotool key --clearmodifiers ctrl+Home shift+Right
-xdotool mousemove --window "$window_id" 304 470 mousedown 1 mousemove --window "$window_id" 756 470 mouseup 1
+xdotool mousemove --window "$window_id" 304 466 mousedown 1 mousemove --window "$window_id" 756 466 mouseup 1
 xdotool key --clearmodifiers ctrl+c
 wait_for_clipboard '0'
-xdotool mousemove --window "$window_id" 304 470 mousedown 1 mousemove --window "$window_id" 756 470 mouseup 1
-xdotool mousemove --window "$window_id" 748 66 click 1
+xdotool mousemove --window "$window_id" 304 466 mousedown 1 mousemove --window "$window_id" 756 466 mouseup 1
+xdotool mousemove --window "$window_id" 748 130 click 1
 xdotool key --clearmodifiers shift+Left ctrl+c
 wait_for_clipboard '9'
 xdotool key --clearmodifiers ctrl+Home
-xdotool mousemove --window "$window_id" 304 470 mousedown 1 mousemove --window "$window_id" 756 470 mouseup 1
-xdotool mousemove --window "$window_id" 304 66 click 1
+xdotool mousemove --window "$window_id" 304 466 mousedown 1 mousemove --window "$window_id" 756 466 mouseup 1
+xdotool mousemove --window "$window_id" 304 130 click 1
 xdotool key --clearmodifiers shift+End ctrl+c
 scrollbar_suffix="$(timeout 5s xclip -selection clipboard -out)"
 [[ "$scrollbar_suffix" =~ ^[0-9]+$ && ${#scrollbar_suffix} -gt 10 && ${#scrollbar_suffix} -lt 240 ]]
 xdotool key --clearmodifiers ctrl+Home
 printf 'wheel clipboard sentinel' | xclip -selection clipboard -in
-xdotool mousemove --window "$window_id" 304 66 click --repeat 80 --delay 10 7 click 1
+xdotool mousemove --window "$window_id" 304 130 click --repeat 80 --delay 10 7 click 1
 xdotool key --clearmodifiers shift+End ctrl+c
 wait_for_clipboard "$scrollbar_suffix"
 xdotool key --clearmodifiers ctrl+o

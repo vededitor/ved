@@ -8,7 +8,7 @@ import os
 
 fn check_soft_wrap(root &string) ! {
 	width := 260
-	height := 270
+	height := 309
 	path := os.join_path(*root, 'wrap.rs')
 	word := 'x'.repeat(170)
 	line := 'let value = "' + word + ' cafe\u0301 👩‍💻";'
@@ -40,7 +40,7 @@ fn check_soft_wrap(root &string) ! {
 	send(mut editor, platform.key_home, 0, '')
 	assert editor.document().cursor == starts[1]
 	assert !editor.document().has_selection()
-	second_y := 48 + line_height * 1.5
+	second_y := 112 + line_height * 1.5
 	editor.handle_event(&platform.Event{ kind: .mouse_down, x: 122, y: second_y, button: 1, click_count: 2 })!
 	assert editor.document().selected_text() == word
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1 })!
@@ -52,9 +52,9 @@ fn check_soft_wrap(root &string) ! {
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1 })!
 	send(mut editor, platform.key_home, platform.mod_control, '')
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .scroll, x: 120, y: 75, wheel_y: 1, wheel_x: 4 })!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: 120, y: 139, wheel_y: 1, wheel_x: 4 })!
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, x: 64, y: 55, button: 1, click_count: 1 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, x: 64, y: 119, button: 1, click_count: 1 })!
 	assert editor.document().cursor == starts[3]
 	send(mut editor, platform.key_home, platform.mod_control, '')
 	send(mut editor, platform.key_page_down, 0, '')
@@ -101,7 +101,7 @@ fn check_relative_line_numbers(root &string) ! {
 	text := 'first\n' + 'wrap this line '.repeat(8) + '\nthird\nlast\n'
 	os.write_file(path, text)!
 	os.write_file(peer, 'peer\n')!
-	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 359)!, 480, 359)!
 	editor.open_path(peer)!
 	editor.open_path(path)!
 	editor.handle_event(&platform.Event{ kind: .focus, focused: false })!
@@ -147,7 +147,7 @@ fn check_relative_line_numbers(root &string) ! {
 
 fn check_toggle_line_numbers(root &string) ! {
 	width := 260
-	height := 280
+	height := 319
 	path := os.join_path(*root, 'hidden-line-numbers.txt')
 	peer := os.join_path(*root, 'visible-line-numbers.txt')
 	wrapped := 'segment '.repeat(28)
@@ -169,7 +169,7 @@ fn check_toggle_line_numbers(root &string) ! {
 	assert editor.document().cursor == hidden[1] && !editor.document().is_dirty()
 	send(mut editor, platform.key_home, control, '')
 	editor.frame()!
-	click := platform.Event{ kind: .mouse_down, x: 13, y: 55, button: 1 }
+	click := platform.Event{ kind: .mouse_down, x: 13, y: 119, button: 1 }
 	release := platform.Event{ kind: .mouse_up, button: 1 }
 	editor.handle_event(&click)!
 	assert editor.document().cursor == 0 && !editor.document().has_selection()

@@ -6,7 +6,7 @@ import editorplatform as platform
 import editorui
 
 fn check_font_size_reset() ! {
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	control := platform.mod_control
 	text := 'alpha beta '.repeat(16) + '\ntail'
 	send(mut editor, 0, 0, text.clone())

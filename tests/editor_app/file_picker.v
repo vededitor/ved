@@ -37,8 +37,8 @@ fn check_file_picker(root &string) {
 	os.write_file(stale, 'obsolete') or { panic(err) }
 
 	document := editorapp.new_untitled()
-	window := platform.headless(800, 360) or { panic(err) }
-	mut editor := editorui.new_editor(document, window, 800, 360) or { panic(err) }
+	window := platform.headless(800, 399) or { panic(err) }
+	mut editor := editorui.new_editor(document, window, 800, 399) or { panic(err) }
 	send(mut editor, `p`, platform.mod_control, ''.to_owned())
 	assert editor.prompt == .open
 	send(mut editor, platform.key_escape, 0, ''.to_owned())
@@ -105,7 +105,7 @@ fn check_file_picker_locations(root &string) ! {
 	os.mkdir_all(folder)!
 	os.write_file(path, 'zero\nα🙂x\nthird\nfourth\n')!
 	os.write_file(literal, 'literal filename')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 459)!, 760, 459)!
 	editor.open_path(project.clone())!
 
 	open_picker(mut editor, 'ntxt:2:3')
@@ -116,7 +116,7 @@ fn check_file_picker_locations(root &string) ! {
 	assert editor.document().path.len == 0
 
 	open_picker(mut editor, 'notes.txt:2-3')
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 100, y: 156 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 100, y: 191 })!
 	assert editor.prompt == .none && editor.document().selected_text() == 'α🙂x\nthird\n'
 	assert editor.document().cursor == editor.document().line_start(1)
 
@@ -142,7 +142,7 @@ fn check_file_picker_direct_paths(root &string) ! {
 	os.mkdir_all(project)!
 	os.write_file(os.join_path(project, 'inside.txt'), 'project file')!
 	os.write_file(loose, 'first\nsecond\nthird\nlast\n')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 459)!, 760, 459)!
 	editor.open_path(project.clone())!
 
 	open_picker(mut editor, '${loose}:2:3')
@@ -152,7 +152,7 @@ fn check_file_picker_direct_paths(root &string) ! {
 	send(mut editor, 0, 0, '+')
 
 	open_picker(mut editor, 'file://localhost${*root}/loose%20caf%C3%A9.txt#L2-L3')
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 100, y: 156 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 100, y: 191 })!
 	assert editor.prompt == .none && editor.document().is_dirty()
 	assert editor.document().path == os.real_path(loose)
 	assert editor.document().selected_text() == 'se+cond\nthird\n'
@@ -186,7 +186,7 @@ fn check_file_picker_path_prefixes(root &string) ! {
 	os.write_file(outside, 'first\nsecond\nthird\nlast\n')!
 	os.write_file(literal, 'literal suffix')!
 	os.write_file(home_file, 'first\nsecond\n')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 459)!, 760, 459)!
 	editor.open_path(project.clone())!
 	editor.open_path(os.join_path(nested, 'relative file.txt'))!
 	enter := platform.key_enter
@@ -249,7 +249,7 @@ fn check_file_picker_quoted_paths(root &string) ! {
 	os.mkdir_all(project)!
 	os.write_file(inside, 'header\nsecond\nthird\nlast\n')!
 	os.write_file(outside, 'first\nsecond\nthird\nlast\n')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 459)!, 760, 459)!
 	editor.open_path(project.clone())!
 	enter := platform.key_enter
 	control := platform.mod_control
@@ -304,7 +304,7 @@ fn check_file_picker_recent_paths(root &string) ! {
 	os.write_file(missing, 'removed')!
 	os.write_file(outside, 'outside')!
 	os.write_file(browse, 'browse')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 459)!, 760, 459)!
 	editor.open_path(project.clone())!
 	editor.open_path(older.clone())!
 	editor.open_path(newer.clone())!
@@ -343,7 +343,7 @@ fn check_file_picker_open_and_continue(root &string) ! {
 		os.write_file(os.join_path(project, name), 'header\n${name}\n')!
 	}
 	second := os.join_path(project, 'notes-b.txt')
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 459)!, 760, 459)!
 	editor.open_path(project.clone())!
 	enter := platform.key_enter
 	shift := platform.mod_shift
@@ -387,7 +387,7 @@ fn check_file_picker_marked_results(root &string) ! {
 	}
 	second := os.join_path(project, 'selection-b.txt')
 	third := os.join_path(project, 'selection-c.txt')
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 459)!, 760, 459)!
 	editor.open_path(project.clone())!
 	tab := platform.key_tab
 	enter := platform.key_enter
@@ -451,7 +451,7 @@ fn check_file_picker_direct_marks(root &string) ! {
 	os.symlink(indexed, os.join_path(project, 'project-link.txt'))!
 	os.write_file(outside, 'header\nsecond\nthird\n')!
 	os.write_file(linked, 'first\nsecond\nthird\nlast\n')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 459)!, 760, 459)!
 	editor.open_path(project.clone())!
 	tab := platform.key_tab
 	enter := platform.key_enter
@@ -511,7 +511,7 @@ fn check_file_picker_mark_review(root &string) ! {
 	os.write_file(first, 'header\nsecond\n')!
 	os.write_file(skipped, 'skip')!
 	os.write_file(last, 'first\nsecond\nthird\nlast\n')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 459)!, 760, 459)!
 	editor.open_path(project.clone())!
 	tab := platform.key_tab
 	enter := platform.key_enter
@@ -530,7 +530,7 @@ fn check_file_picker_mark_review(root &string) ! {
 	send(mut editor, 0, 0, 'no such file')
 	send(mut editor, tab, shift, '')
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 100, y: 178 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 100, y: 213 })!
 	send(mut editor, tab, 0, '')
 	send(mut editor, platform.key_escape, 0, '')
 	assert editor.prompt == .file_picker && editor.document().path.len == 0
@@ -568,7 +568,7 @@ fn check_file_picker_copy_path(root &string) ! {
 	os.mkdir_all(project)!
 	os.write_file(os.join_path(project, 'local.txt'), 'local')!
 	os.write_file(os.join_path(*root, 'copy-outside.txt'), 'outside')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 459)!, 760, 459)!
 	editor.open_path(project.clone())!
 	primary := $if macos { platform.mod_super } $else { platform.mod_control }
 	copy_modifiers := primary | platform.mod_alt
@@ -600,10 +600,10 @@ fn check_folder_file_picker(root &string) ! {
 	os.write_file(inside, 'header\ninside\n')!
 	os.write_file(draft, 'draft')!
 	os.write_file(outside, 'outside')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 459)!, 760, 459)!
 	editor.open_path(project.clone())!
 	editor.open_path(outside.clone())!
-	menu := platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 50 }
+	menu := platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 79 }
 	editor.handle_event(&menu)!
 	assert editor.prompt == .project_menu
 	send(mut editor, platform.key_escape, 0, '')
@@ -657,7 +657,7 @@ fn check_file_picker_previews(root &string) ! {
 	for name in ['a.txt', 'b.txt', 'c.txt', 'obsolete.txt'] {
 		os.write_file(os.join_path(project, name), name)!
 	}
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 459)!, 760, 459)!
 	editor.open_path(project.clone())!
 	enter := platform.key_enter
 	alt := platform.mod_alt

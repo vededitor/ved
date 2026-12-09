@@ -753,8 +753,17 @@ int zp_fill_rect(void *handle, double x, double y, double w, double h,
     return 1;
 }
 
+int zp_draw_icon(void *handle, const char *name, const uint8_t *svg, int len,
+                 double x, double y, double size, double r, double g, double b, double a);
+
 int zp_draw_sidebar_icon(void *handle, const char *name, const uint8_t *svg, int len,
                          double x, double y, double r, double g, double b, double a) {
+    return zp_draw_icon(handle, name, svg, len, x, y, 16, r, g, b, a);
+}
+
+// Draw a tinted SVG icon in a size x size box at (x, y).
+int zp_draw_icon(void *handle, const char *name, const uint8_t *svg, int len,
+                 double x, double y, double size, double r, double g, double b, double a) {
     ZPHost *host = host_for(handle);
     if (!host) return 0;
     @autoreleasepool {
@@ -768,7 +777,7 @@ int zp_draw_sidebar_icon(void *handle, const char *name, const uint8_t *svg, int
         }
 
         CGContextRef canvas = host->canvas;
-        CGRect rect = drawing_rect(host, x, y, 16, 16);
+        CGRect rect = drawing_rect(host, x, y, size, size);
         CGContextSaveGState(canvas);
         CGContextBeginTransparencyLayerWithRect(canvas, rect, NULL);
         [NSGraphicsContext saveGraphicsState];
@@ -791,6 +800,17 @@ int zp_clip(void *handle, double x, double y, double w, double h) {
     if (w < 0 || h < 0) return fail("Clip dimensions must be nonnegative");
     CGContextSaveGState(host->canvas);
     CGContextClipToRect(host->canvas, drawing_rect(host, x, y, w, h));
+    host->clip_depth++;
+    return 1;
+}
+
+// Move the drawing origin. The translation is popped like a clip.
+int zp_push_origin(void *handle, double x, double y) {
+    ZPHost *host = host_for(handle);
+    if (!host) return 0;
+    if (host->clip_depth == 32) return fail("Native clip stack limit exceeded");
+    CGContextSaveGState(host->canvas);
+    CGContextTranslateCTM(host->canvas, x, -y);
     host->clip_depth++;
     return 1;
 }

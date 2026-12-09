@@ -24,6 +24,8 @@ void zp_set_titlebar_background(void *handle, double r, double g, double b);
 int zp_begin_frame(void *handle, double r, double g, double b, double a);
 int zp_fill_rect(void *handle, double x, double y, double w, double h,
                  double r, double g, double b, double a);
+int zp_draw_icon(void *handle, const char *name, const uint8_t *svg, int len,
+                 double x, double y, double size, double r, double g, double b, double a);
 int zp_draw_sidebar_icon(void *handle, const char *name, const uint8_t *svg, int len,
                          double x, double y, double r, double g, double b, double a);
 int zp_draw_text(void *handle, const char *text, int len, double x, double y,
@@ -49,6 +51,7 @@ int zp_wrap_starts(void *handle, const char *text, int len, double size, double 
                    int32_t *offsets, int capacity, int ui_font);
 int zp_clip(void *handle, double x, double y, double width, double height);
 int zp_unclip(void *handle);
+int zp_push_origin(void *handle, double x, double y);
 int zp_present(void *handle);
 int zp_title(void *handle, const char *title);
 int zp_reveal_in_finder(const char *path);

@@ -16,7 +16,7 @@ fn open_tab(mut editor editorui.Editor, path &string) {
 }
 
 fn click_tab(mut editor editorui.Editor, x f64) {
-	event := platform.Event{ kind: .mouse_down, button: 1, x: x, y: 16 }
+	event := platform.Event{ kind: .mouse_down, button: 1, x: x, y: 48 }
 	editor.handle_event(&event) or { panic(err) }
 }
 
@@ -123,7 +123,7 @@ fn check_close_other_tabs(root &string) ! {
 	os.write_file(left, 'left')!
 	os.write_file(keep, 'keep')!
 	os.write_file(right, 'right')!
-	mut editor := editorui.new_editor(editorapp.open_document(left.clone())!, platform.headless(680, 320)!, 680, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(left.clone())!, platform.headless(680, 359)!, 680, 359)!
 	control := platform.mod_control
 	reopen := control | platform.mod_shift
 	close_other_tabs_from_palette(mut editor)
@@ -188,7 +188,7 @@ fn check_close_tabs_to_right(root &string) ! {
 	os.write_file(left, 'left')!
 	os.write_file(anchor, 'anchor')!
 	os.write_file(right, 'right')!
-	mut editor := editorui.new_editor(editorapp.open_document(left.clone())!, platform.headless(820, 320)!, 820, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(left.clone())!, platform.headless(820, 359)!, 820, 359)!
 	control := platform.mod_control
 	shift := control | platform.mod_shift
 	enter := platform.key_enter
@@ -207,7 +207,7 @@ fn check_close_tabs_to_right(root &string) ! {
 
 	editor.open_path(left.clone())!
 	// Use the second tab as the anchor while keeping the first tab active.
-	anchor_click := platform.Event{ kind: .mouse_down, button: 3, x: 210, y: 16 }
+	anchor_click := platform.Event{ kind: .mouse_down, button: 3, x: 210, y: 48 }
 	editor.handle_event(&anchor_click)!
 	for _ in 0 .. 2 { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, enter, 0, '')
@@ -259,7 +259,7 @@ fn check_close_tabs_to_left(root &string) ! {
 	os.write_file(first, 'first')!
 	os.write_file(anchor, 'anchor')!
 	os.write_file(right, 'right')!
-	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(820, 320)!, 820, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(820, 359)!, 820, 359)!
 	control := platform.mod_control
 	reopen := control | platform.mod_shift
 	open_command_palette(mut editor, 'close tabs to the left')
@@ -289,7 +289,7 @@ fn check_close_tabs_to_left(root &string) ! {
 	assert editor.document().text() == 'edit first' && editor.document().is_dirty()
 
 	editor.open_path(right.clone())!
-	anchor_click := platform.Event{ kind: .mouse_down, button: 3, x: 392, y: 16 }
+	anchor_click := platform.Event{ kind: .mouse_down, button: 3, x: 392, y: 48 }
 	editor.handle_event(&anchor_click)!
 	for _ in 0 .. 3 { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, platform.key_enter, 0, '')
@@ -321,7 +321,7 @@ fn check_close_all_tabs(root &string) ! {
 	scratch := os.join_path(*root, 'close-all-scratch.txt')
 	os.write_file(first, 'first')!
 	os.write_file(second, 'second')!
-	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(680, 320)!, 680, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(680, 359)!, 680, 359)!
 	control := platform.mod_control
 	reopen := control | platform.mod_shift
 	send(mut editor, 0, 0, 'edit ')
@@ -350,7 +350,7 @@ fn check_close_all_tabs(root &string) ! {
 	assert editor.document().text() == 'edit second' && !editor.document().is_dirty()
 	assert os.read_file(second)! == 'edit second'
 
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: 36, y: 16 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: 36, y: 48 })!
 	assert editor.prompt == .tab_menu
 	for _ in 0 .. 4 { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, platform.key_enter, 0, '')
@@ -382,7 +382,7 @@ fn check_tab_menu(root &string) ! {
 	os.write_file(first, 'first')!
 	os.write_file(second, 'second')!
 	os.write_file(third, 'third')!
-	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(680, 320)!, 680, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(680, 359)!, 680, 359)!
 	send(mut editor, 0, 0, 'edited ')
 	editor.open_path(project.clone())!
 	editor.open_path(second.clone())!
@@ -390,16 +390,16 @@ fn check_tab_menu(root &string) ! {
 	// With the sidebar and overflow arrows visible, the first visible tab is the second file.
 	pane_left := $if macos { 0 } $else { 236 }
 	overflow_x := $if macos { 410 } $else { 650 }
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: overflow_x, y: 16 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: overflow_x, y: 48 })!
 	assert editor.prompt == .none && editor.document().path == os.real_path(third)
-	secondary := platform.Event{ kind: .mouse_down, button: 3, x: pane_left + 24, y: 16 }
+	secondary := platform.Event{ kind: .mouse_down, button: 3, x: pane_left + 24, y: 48 }
 	editor.handle_event(&secondary)!
 	assert editor.prompt == .tab_menu && editor.document().path == os.real_path(third)
 	editor.frame()!
 	send(mut editor, platform.key_escape, 0, '')
 	assert editor.prompt == .none && editor.document().path == os.real_path(third)
 	editor.handle_event(&secondary)!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: pane_left + 38, y: 62 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: pane_left + 38, y: 91 })!
 	assert editor.prompt == .confirm_discard && editor.document().text() == 'edited first'
 	send(mut editor, `d`, 0, '')
 	assert editor.prompt == .none && editor.document().path == os.real_path(second)
@@ -430,7 +430,7 @@ fn check_keep_preview_tab(root &string) ! {
 	for name in ['a.txt', 'b.txt', 'c.txt'] {
 		os.write_file(os.join_path(project, name), name)!
 	}
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 390)!, 760, 390)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 	enter := platform.key_enter
 	editor.open_path(project.clone())!
 	click_project_file(mut editor, 0, 1)!
@@ -442,10 +442,10 @@ fn check_keep_preview_tab(root &string) ! {
 	send(mut editor, platform.key_escape, 0, '')
 
 	// Keep the second tab through its context menu while the first stays active.
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: 208, y: 16 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: 208, y: 48 })!
 	assert editor.prompt == .tab_menu && editor.document().path.len == 0
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 224, y: 33 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 224, y: 63 })!
 	assert editor.prompt == .none && editor.document().path.len == 0
 	click_project_file(mut editor, 1, 1)!
 	assert editor.document().text() == 'b.txt'
@@ -474,7 +474,7 @@ fn check_middle_click_close(root &string) ! {
 	os.write_file(first, 'first')!
 	os.write_file(second, 'second')!
 	os.write_file(third, 'third')!
-	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(680, 320)!, 680, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(680, 359)!, 680, 359)!
 	editor.open_path(project.clone())!
 	editor.open_path(second.clone())!
 	send(mut editor, 0, 0, 'edit ')
@@ -484,14 +484,14 @@ fn check_middle_click_close(root &string) ! {
 	pane_left := $if macos { 0 } $else { 236 }
 	overflow_x := $if macos { 410 } $else { 650 }
 	for event in [
-		platform.Event{ kind: .mouse_down, button: 2, x: project_left(editor.window.width) + 30, y: 16 },
-		platform.Event{ kind: .mouse_down, button: 2, x: overflow_x, y: 16 },
-		platform.Event{ kind: .mouse_down, button: 2, x: pane_left + 24, y: 60 },
+		platform.Event{ kind: .mouse_down, button: 2, x: project_left(editor.window.width) + 30, y: 48 },
+		platform.Event{ kind: .mouse_down, button: 2, x: overflow_x, y: 48 },
+		platform.Event{ kind: .mouse_down, button: 2, x: pane_left + 24, y: 124 },
 	] {
 		editor.handle_event(event)!
 		assert editor.prompt == .none && editor.document().text() == 'third'
 	}
-	middle := platform.Event{ kind: .mouse_down, button: 2, x: pane_left + 24, y: 16 }
+	middle := platform.Event{ kind: .mouse_down, button: 2, x: pane_left + 24, y: 48 }
 	editor.handle_event(&middle)!
 	assert editor.prompt == .confirm_discard && editor.document().text() == 'edit second'
 	send(mut editor, platform.key_escape, 0, '')
@@ -515,7 +515,7 @@ fn check_move_tabs(root &string) ! {
 	os.write_file(first, 'first')!
 	os.write_file(second, 'second')!
 	os.write_file(third, 'third')!
-	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(480, 359)!, 480, 359)!
 	control := platform.mod_control
 	enter := platform.key_enter
 	editor.open_path(second.clone())!
@@ -530,7 +530,7 @@ fn check_move_tabs(root &string) ! {
 	assert editor.prompt == .none && editor.status == 'This is already the last tab.'
 
 	// In overflow, the first visible tab is the third file. Move it past the active scratch tab.
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: 30, y: 16 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: 30, y: 48 })!
 	assert editor.prompt == .tab_menu && editor.document().selected_text() == 'scratch edits'
 	send(mut editor, platform.key_end, 0, '')
 	$if macos { send(mut editor, platform.key_up, 0, '') }
@@ -581,7 +581,7 @@ fn check_tab_drag(root &string) ! {
 	os.write_file(second, 'second')!
 	os.write_file(third, 'third')!
 	os.write_file(fourth, 'fourth')!
-	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(820, 320)!, 820, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(820, 359)!, 820, 359)!
 	control := platform.mod_control
 	backwards := control | platform.mod_shift
 	editor.open_path(second.clone())!
@@ -590,21 +590,21 @@ fn check_tab_drag(root &string) ! {
 	send(mut editor, `a`, control, '')
 	editor.open_path(fourth.clone())!
 
-	send_tab_pointer(mut editor, .mouse_down, 400, 16)!
+	send_tab_pointer(mut editor, .mouse_down, 400, 48)!
 	assert editor.document().path == os.real_path(third)
 	editor.frame()!
 	before := editor.window.pixel_checksum()!
-	send_tab_pointer(mut editor, .mouse_move, 42, 16)!
+	send_tab_pointer(mut editor, .mouse_move, 42, 48)!
 	editor.frame()!
 	assert editor.window.pixel_checksum()! != before
 	send(mut editor, platform.key_escape, 0, '')
-	send_tab_pointer(mut editor, .mouse_up, 42, 16)!
+	send_tab_pointer(mut editor, .mouse_up, 42, 48)!
 	send(mut editor, platform.key_tab, control, '')
 	assert editor.document().path == os.real_path(fourth)
 
-	send_tab_pointer(mut editor, .mouse_down, 400, 16)!
-	send_tab_pointer(mut editor, .mouse_move, 42, 16)!
-	send_tab_pointer(mut editor, .mouse_up, 42, 16)!
+	send_tab_pointer(mut editor, .mouse_down, 400, 48)!
+	send_tab_pointer(mut editor, .mouse_move, 42, 48)!
+	send_tab_pointer(mut editor, .mouse_up, 42, 48)!
 	assert editor.document().path == os.real_path(third)
 	assert editor.document().is_dirty() && editor.document().selected_text() == 'edited third'
 	send(mut editor, platform.key_tab, control, '')
@@ -613,24 +613,24 @@ fn check_tab_drag(root &string) ! {
 	// Pressing the first visible overflow tab must leave the other drop target visible.
 	editor.open_path(fourth.clone())!
 	editor.handle_event(&platform.Event{ kind: .resize, width: 480, height: 320 })!
-	send_tab_pointer(mut editor, .mouse_down, 32, 16)!
+	send_tab_pointer(mut editor, .mouse_down, 32, 48)!
 	assert editor.document().path == os.real_path(second)
-	send_tab_pointer(mut editor, .mouse_move, 350, 16)!
-	send_tab_pointer(mut editor, .mouse_up, 350, 16)!
+	send_tab_pointer(mut editor, .mouse_move, 350, 48)!
+	send_tab_pointer(mut editor, .mouse_up, 350, 48)!
 	assert editor.document().path == os.real_path(second)
 	send(mut editor, platform.key_tab, backwards, '')
 	assert editor.document().path == os.real_path(fourth)
 
-	send_tab_pointer(mut editor, .mouse_down, 210, 16)!
-	send_tab_pointer(mut editor, .mouse_move, 20, 16)!
-	send_tab_pointer(mut editor, .mouse_up, 20, 55)!
+	send_tab_pointer(mut editor, .mouse_down, 210, 48)!
+	send_tab_pointer(mut editor, .mouse_move, 20, 48)!
+	send_tab_pointer(mut editor, .mouse_up, 20, 119)!
 	send(mut editor, platform.key_tab, backwards, '')
 	assert editor.document().path == os.real_path(first)
 	println('editor integration: tab dragging shows insertion feedback, preserves edits, and handles overflow and canceled drops')
 }
 
 fn hold_tab_drag_arrow(mut editor editorui.Editor, x f64) ! {
-	send_tab_pointer(mut editor, .mouse_move, x, 16)!
+	send_tab_pointer(mut editor, .mouse_move, x, 48)!
 	for _ in 0 .. 2 {
 		time.sleep(220 * time.millisecond)
 		editor.handle_event(&platform.Event{})!
@@ -646,7 +646,7 @@ fn check_tab_drag_autoscroll(root &string) ! {
 	os.write_file(second, 'second')!
 	os.write_file(third, 'third')!
 	os.write_file(fourth, 'fourth')!
-	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(480, 359)!, 480, 359)!
 	control := platform.mod_control
 	send(mut editor, 0, 0, 'unsaved ')
 	send(mut editor, `a`, control, '')
@@ -655,27 +655,27 @@ fn check_tab_drag_autoscroll(root &string) ! {
 	editor.open_path(fourth.clone())!
 	editor.open_path(first.clone())!
 
-	send_tab_pointer(mut editor, .mouse_down, 32, 16)!
+	send_tab_pointer(mut editor, .mouse_down, 32, 48)!
 	hold_tab_drag_arrow(mut editor, 438)!
 	assert editor.document().path == os.real_path(first)
-	send_tab_pointer(mut editor, .mouse_move, 350, 16)!
-	send_tab_pointer(mut editor, .mouse_up, 350, 16)!
+	send_tab_pointer(mut editor, .mouse_move, 350, 48)!
+	send_tab_pointer(mut editor, .mouse_up, 350, 48)!
 	assert editor.document().selected_text() == 'unsaved first' && editor.document().is_dirty()
 	send(mut editor, platform.key_tab, control | platform.mod_shift, '')
 	assert editor.document().path == os.real_path(fourth)
 	send(mut editor, platform.key_tab, control, '')
 	assert editor.document().path == os.real_path(first)
 
-	send_tab_pointer(mut editor, .mouse_down, 210, 16)!
+	send_tab_pointer(mut editor, .mouse_down, 210, 48)!
 	hold_tab_drag_arrow(mut editor, 410)!
-	send_tab_pointer(mut editor, .mouse_move, 32, 16)!
-	send_tab_pointer(mut editor, .mouse_up, 32, 16)!
+	send_tab_pointer(mut editor, .mouse_move, 32, 48)!
+	send_tab_pointer(mut editor, .mouse_up, 32, 48)!
 	send(mut editor, platform.key_tab, control, '')
 	assert editor.document().path == os.real_path(second)
 
-	send_tab_pointer(mut editor, .mouse_down, 32, 16)!
+	send_tab_pointer(mut editor, .mouse_down, 32, 48)!
 	hold_tab_drag_arrow(mut editor, 438)!
-	send_tab_pointer(mut editor, .mouse_up, 438, 16)!
+	send_tab_pointer(mut editor, .mouse_up, 438, 48)!
 	send(mut editor, platform.key_tab, control, '')
 	assert editor.document().path == os.real_path(second)
 	println('editor integration: tab drags scroll both ways, preserve unsaved edits, and cancel when released over an arrow')
@@ -691,7 +691,7 @@ fn check_switch_tab(root &string) ! {
 	last := os.join_path(south, 'report.txt')
 	os.write_file(first, 'north')!
 	os.write_file(last, 'south')!
-	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(480, 359)!, 480, 359)!
 	control := platform.mod_control
 	send(mut editor, 0, 0, 'unsaved ')
 	send(mut editor, `a`, control, '')
@@ -739,7 +739,7 @@ fn check_switch_tab(root &string) ! {
 	assert editor.prompt == .tab_picker
 	send(mut editor, 0, 0, 'south/report')
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 82, y: 125 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 82, y: 160 })!
 	assert editor.prompt == .none && editor.document().path == os.real_path(last)
 	send(mut editor, platform.key_tab, control, '')
 	assert editor.document().path == os.real_path(first)
@@ -760,7 +760,7 @@ fn check_switch_tab_preview_style(root &string) ! {
 	path := os.join_path(folder, name)
 	os.mkdir_all(folder)!
 	os.write_file(path, 'A document in the preview tab')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 460)!, 760, 460)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 499)!, 760, 499)!
 	editor.open_path(project.clone())!
 	click_project_file(mut editor, 0, 1)!
 	click_project_file(mut editor, 1, 1)!
@@ -797,7 +797,7 @@ fn check_switch_tab_keeps_preview(root &string) ! {
 	for name in ['a.txt', 'b.txt', 'c.txt'] {
 		os.write_file(os.join_path(project, name), name)!
 	}
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 390)!, 760, 390)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
 	enter := platform.key_enter
 	shift := platform.mod_shift
 	editor.open_path(project.clone())!
@@ -841,7 +841,7 @@ fn check_reopen_closed_tabs(root &string) ! {
 	os.write_file(third, 'third')!
 	os.symlink(second, alias)!
 	document := editorapp.open_document(first.clone())!
-	mut editor := editorui.new_editor(document, platform.headless(540, 320)!, 540, 320)!
+	mut editor := editorui.new_editor(document, platform.headless(540, 359)!, 540, 359)!
 	close_key := platform.mod_control
 	reopen_key := platform.mod_control | platform.mod_shift
 	editor.open_path(second.clone())!
@@ -910,7 +910,7 @@ fn check_reopen_closed_tabs(root &string) ! {
 
 fn check_reopen_closed_tab_viewport(root &string) ! {
 	width := 480
-	height := 320
+	height := 359
 	path := os.join_path(*root, 'reopen-viewport.txt')
 	content := '0123456789abcdef'.repeat(20)
 	mut rows := []string{cap: 60}
@@ -921,7 +921,7 @@ fn check_reopen_closed_tab_viewport(root &string) ! {
 	reopen := control | platform.mod_shift
 	editor.open_path(path.clone())!
 	initial := navigation_view_checksum(mut editor, width, height)!
-	scroll := platform.Event{ kind: .scroll, x: 200, y: 160, wheel_x: 2, wheel_y: 5 }
+	scroll := platform.Event{ kind: .scroll, x: 200, y: 224, wheel_x: 2, wheel_y: 5 }
 	editor.handle_event(&scroll)!
 	saved := navigation_view_checksum(mut editor, width, height)!
 	assert initial != saved && editor.document().cursor == 0
@@ -957,7 +957,7 @@ fn check_reopen_closed_tab_viewport(root &string) ! {
 fn check_reopen_read_only_tab(root &string) ! {
 	path := os.join_path(*root, 'reopen-read-only.txt')
 	os.write_file(path, 'original')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	control := platform.mod_control
 	reopen := control | platform.mod_shift
 	history := control | platform.mod_alt
@@ -999,7 +999,7 @@ fn check_reopen_closed_tab_search(root &string) ! {
 	path := os.join_path(*root, 'reopen-search.txt')
 	original := 'Straße STRASSE Straßen'
 	os.write_file(path, original)!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	control := platform.mod_control
 	reopen := control | platform.mod_shift
 	history := control | platform.mod_alt
@@ -1051,7 +1051,7 @@ fn check_reopen_closed_tab_search(root &string) ! {
 fn check_reopen_closed_tab_bookmarks(root &string) ! {
 	path := os.join_path(*root, 'reopen-bookmarks.txt')
 	os.write_file(path, 'first\nmiddle\nlast')!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	control := platform.mod_control
 	reopen := control | platform.mod_shift
 	history := control | platform.mod_alt
@@ -1100,7 +1100,7 @@ fn check_open_restores_recent_tab(root &string) ! {
 	alias := os.join_path(*root, 'open-closed-state-alias.txt')
 	os.write_file(path, 'before\nalpha\nend')!
 	os.symlink(path, alias)!
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	control := platform.mod_control
 	editor.open_path(path + ':2:1')!
 	send(mut editor, platform.key_end, platform.mod_shift, '')
@@ -1141,7 +1141,7 @@ fn check_switch_last_active_tab(root &string) ! {
 	os.write_file(first, 'north')!
 	os.write_file(middle, 'middle')!
 	os.write_file(last, 'south')!
-	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(680, 320)!, 680, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(680, 359)!, 680, 359)!
 	enter := platform.key_enter
 	shortcut := platform.mod_control | platform.mod_alt
 	send(mut editor, `p`, shortcut, '')
@@ -1191,7 +1191,7 @@ fn check_numbered_tabs(root &string) ! {
 		os.write_file(path, 'tab ${number}')!
 		paths << path
 	}
-	mut editor := editorui.new_editor(editorapp.open_document(paths[0].clone())!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(paths[0].clone())!, platform.headless(480, 359)!, 480, 359)!
 	enter := platform.key_enter
 	control := platform.mod_control
 	editor.open_path(paths[1].clone())!
@@ -1241,7 +1241,7 @@ fn check_recently_closed_tab_picker(root &string) ! {
 	os.write_file(north, 'north')!
 	os.write_file(south, 'south')!
 	os.write_file(keep, 'keep')!
-	mut editor := editorui.new_editor(editorapp.open_document(keep.clone())!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(keep.clone())!, platform.headless(480, 359)!, 480, 359)!
 	control := platform.mod_control
 	editor.open_path(project.clone())!
 	open_command_palette(mut editor, 'recently closed tabs')
@@ -1273,7 +1273,7 @@ fn check_recently_closed_tab_picker(root &string) ! {
 	assert editor.prompt == .closed_tab_picker && editor.status.contains('report.txt')
 	assert editor.document().text() == 'keep'
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 82, y: 151 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 82, y: 186 })!
 	assert editor.prompt == .none && editor.document().path == os.real_path(south)
 
 	os.write_file(north, 'again')!
@@ -1301,7 +1301,7 @@ fn check_recently_opened_files(root &string) ! {
 	os.write_file(north, 'north')!
 	os.write_file(south, 'south')!
 	os.write_file(keep, 'keep')!
-	mut editor := editorui.new_editor(editorapp.open_document(keep.clone())!, platform.headless(480, 320)!, 480, 320)!
+	mut editor := editorui.new_editor(editorapp.open_document(keep.clone())!, platform.headless(480, 359)!, 480, 359)!
 	enter := platform.key_enter
 	control := platform.mod_control
 	editor.open_path(project.clone())!
@@ -1333,7 +1333,7 @@ fn check_recently_opened_files(root &string) ! {
 	assert !os.exists(south)
 	send(mut editor, 0, 0, 'north/report')
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 82, y: 127 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 82, y: 162 })!
 	assert editor.prompt == .none && editor.document().path == os.real_path(north)
 	assert editor.document().text() == 'unsaved north' && editor.document().is_dirty()
 

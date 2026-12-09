@@ -34,6 +34,19 @@ $if linux || macos {
 
 	pub fn (window &Window) is_hosted() bool { return window.hosted }
 
+	// Let the host move the window with the pointer, as a press on a native
+	// title bar does. Call while handling that press.
+	pub fn (window &Window) start_window_drag() bool {
+		if !window.hosted || voidptr(window.services.start_window_drag) == unsafe { nil } { return false }
+		return window.services.start_window_drag()
+	}
+
+	// Zoom or restore the window, as a double click on a native title bar does.
+	pub fn (window &Window) toggle_maximize_window() bool {
+		if !window.hosted || voidptr(window.services.toggle_maximize_window) == unsafe { nil } { return false }
+		return window.services.toggle_maximize_window()
+	}
+
 	pub fn (window &Window) scale() f64 { return window.scale }
 
 	// Rasterize at a backing scale: the host window's, or a Retina render's.

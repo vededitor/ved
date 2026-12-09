@@ -12,8 +12,8 @@ fn check_line_endings(root &string) ! {
 	os.write_file(path, 'café\n🙂\n')!
 	os.write_file(peer, 'other\n')!
 	document := editorapp.open_document(path.clone())!
-	window := platform.headless(480, 320)!
-	mut editor := editorui.new_editor(document, window, 480, 320)!
+	window := platform.headless(480, 359)!
+	mut editor := editorui.new_editor(document, window, 480, 359)!
 	editor.open_path(peer)!
 	send(mut editor, platform.key_tab, platform.mod_control, '')
 	send(mut editor, `a`, platform.mod_control, '')
@@ -21,10 +21,10 @@ fn check_line_endings(root &string) ! {
 	assert editor.prompt == .line_ending
 	send(mut editor, platform.key_escape, 0, '')
 	assert !editor.document().is_dirty() && editor.document().line_ending_label() == 'LF'
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 447, y: 306 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 447, y: 345 })!
 	assert editor.prompt == .line_ending
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 300, y: 263 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 300, y: 298 })!
 	assert editor.prompt == .none && editor.document().line_ending_label() == 'CRLF'
 	assert editor.document().selected_text() == 'café\n🙂\n' && editor.document().is_dirty()
 	send(mut editor, platform.key_tab, platform.mod_control, '')
