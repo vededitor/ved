@@ -146,6 +146,10 @@ fn (mut editor Editor) display_line_at_y(y f64) !DisplayLine {
 }
 
 fn (mut editor Editor) set_display_top(line DisplayLine) {
+	if editor.tabs[editor.active_tab].drawn && (editor.tabs[editor.active_tab].scroll_row != line.row
+		|| editor.tabs[editor.active_tab].scroll_column != line.start) {
+		editor.show_scrollbars()
+	}
 	editor.tabs[editor.active_tab].scroll_row = line.row
 	editor.tabs[editor.active_tab].scroll_column = line.start
 }

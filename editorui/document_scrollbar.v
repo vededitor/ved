@@ -2,6 +2,8 @@
 module editorui
 
 import editorplatform
+import math
+import time
 
 // Zed's vertical scrollbar is 15 points wide, including its left border.
 const document_scrollbar_width = $if macos { 15.0 } $else { 8.0 }
@@ -123,6 +125,43 @@ fn (mut editor Editor) zed_scrollbar_layout(top DisplayLine) VerticalScrollbar {
 	}
 }
 
+const scrollbar_show_ms = 1000
+
+fn snap_to_pixel(value f64, scale f64) f64 {
+	return if scale > 0 { math.round(value * scale) / scale } else { value }
+}
+
+// show_scrollbars shows the active tab's scrollbar and, with overlay
+// scrollers, hides it again after a second, as Zed's scroll manager does.
+fn (mut editor Editor) show_scrollbars() {
+	active := editor.active_tab
+	if !editor.tabs[active].scrollbar_shown {
+		editor.tabs[active].scrollbar_shown = true
+		editor.needs_redraw = true
+	}
+	editor.tabs[active].scrollbar_hide_at = if editor.window.overlay_scrollers() {
+		time.sys_mono_now() / 1_000_000 + scrollbar_show_ms
+	} else {
+		0
+	}
+}
+
+fn (mut editor Editor) advance_scrollbar_hide(now i64) {
+	active := editor.active_tab
+	hide_at := editor.tabs[active].scrollbar_hide_at
+	if hide_at == 0 || now < hide_at { return }
+	editor.tabs[active].scrollbar_hide_at = 0
+	editor.tabs[active].scrollbar_shown = false
+	editor.needs_redraw = true
+}
+
+// scrollbar_visible follows Zed's `auto` setting: the scroll manager's state,
+// a caret out of view, or an open search.
+fn (editor &Editor) scrollbar_visible(caret_in_view bool) bool {
+	return editor.tabs[editor.active_tab].scrollbar_shown || !caret_in_view
+		|| (editor.prompt in [.find, .replace_query] && editor.prompt_text.len > 0)
+}
+
 // vertical_thumb_middle is the window y of the middle of the vertical thumb,
 // for tests.
 pub fn (mut editor Editor) vertical_thumb_middle() !f64 {
@@ -143,11 +182,15 @@ fn (mut editor Editor) draw_vertical_scrollbar(layout VerticalScrollbar, cursor_
 	if thumb.height == 0 || layout.extent <= 0 { return }
 	theme := editor.theme
 	editor.window.fill_rect(editorplatform.Rect{ x: track.x, y: track.y, width: 1, height: track.height }, theme.scrollbar_track_border)!
-	marker := track.y + f64(cursor_row) / layout.extent * track.height
+	// Zed's marker and thumb edges fall on device pixels.
+	scale := editor.window.scale()
+	marker := snap_to_pixel(track.y + f64(cursor_row) / layout.extent * track.height, scale)
 	editor.window.fill_rect(editorplatform.Rect{ x: track.x + 1, y: marker, width: track.width - 1, height: 2 }, theme.accent)!
 	dragging := if drag := editor.scrollbar_drag { drag.axis == .vertical } else { false }
-	editor.window.fill_rect(editorplatform.Rect{ x: thumb.x, y: thumb.y, width: 1, height: thumb.height }, theme.border_variant)!
-	editor.window.fill_rect(editorplatform.Rect{ x: thumb.x + 1, y: thumb.y, width: thumb.width - 1, height: thumb.height },
+	top := snap_to_pixel(thumb.y, scale)
+	height := snap_to_pixel(thumb.y + thumb.height, scale) - top
+	editor.window.fill_rect(editorplatform.Rect{ x: thumb.x, y: top, width: 1, height: height }, theme.border_variant)!
+	editor.window.fill_rect(editorplatform.Rect{ x: thumb.x + 1, y: top, width: thumb.width - 1, height: height },
 		if dragging { theme.accent } else { theme.scrollbar })!
 }
 

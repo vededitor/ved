@@ -51,6 +51,16 @@ pub fn (window &Window) prefers_dark_appearance() bool {
 	}
 }
 
+// overlay_scrollers reports whether the system hides idle scroll bars. Headless
+// windows keep them visible so their frames do not depend on timing.
+pub fn (window &Window) overlay_scrollers() bool {
+	$if macos {
+		return !window.is_headless() && C.zp_overlay_scrollers() != 0
+	} $else {
+		return false
+	}
+}
+
 pub fn (mut window Window) set_titlebar_background(color Color) {
 	$if macos {
 		C.zp_set_titlebar_background(window.handle, color.r, color.g, color.b)

@@ -146,7 +146,9 @@ pub fn (mut editor Editor) frame() ! {
 	editor.draw_gutter(&lines, cursor.row, viewport)!
 	editor.draw_runnables(&lines, viewport)!
 	vertical_scrollbar := editor.document_scrollbar_layout(first)
-	editor.draw_vertical_scrollbar(vertical_scrollbar, cursor.row)!
+	if editor.scrollbar_visible(cursor.row >= first.row && cursor.row <= last.row) {
+		editor.draw_vertical_scrollbar(vertical_scrollbar, cursor.row)!
+	}
 	horizontal_limit := editor.horizontal_scrollbar_limit(&lines, scroll_x)!
 	editor.draw_scrollbar(editor.horizontal_scrollbar_layout(horizontal_limit, scroll_x), .horizontal)!
 	editor.draw_status_bar(cursor)!
@@ -155,6 +157,7 @@ pub fn (mut editor Editor) frame() ! {
 	} else if editor.prompt != .none && !editor.native_file_confirmation && !editor.is_inline_project_name() {
 		editor.draw_prompt()!
 	}
+	editor.tabs[active].drawn = true
 	editor.draw_project_tooltip()!
 	editor.draw_project_copy_error()!
 	editor.window.pop_clip()!

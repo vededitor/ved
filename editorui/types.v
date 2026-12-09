@@ -77,6 +77,13 @@ mut:
 	relative_numbers  bool
 	caret_at_wrap_end bool
 	wrap              WrapCache
+	// Zed's scroll manager: the scrollbar shows after a scroll and, with
+	// overlay scrollers, hides one second later.
+	scrollbar_shown   bool = true
+	scrollbar_hide_at i64
+	// Scrolling to the opening location happens before the first frame and,
+	// as in Zed's editor setup, does not count as a scroll.
+	drawn             bool
 }
 
 // One owner joins the tabs and window. Native callbacks never retain a pointer
@@ -209,6 +216,7 @@ pub fn (mut editor Editor) run_step() ! {
 		editor.needs_redraw = true
 	}
 	editor.advance_project_hover(now)
+	editor.advance_scrollbar_hide(now)
 	if editor.running && editor.needs_redraw && !editor.native_file_confirmation {
 		editor.frame()!
 	}
@@ -542,6 +550,7 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 				editor.update_mouse_selection(event.x, event.y)!
 			} else {
 				editor.track_project_hover(event)
+				if contains_point(editor.document_scrollbar_track(), event.x, event.y) { editor.show_scrollbars() }
 			}
 			editor.advance_document_drag_scroll()!
 		}

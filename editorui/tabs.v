@@ -136,6 +136,8 @@ fn (mut editor Editor) insert_tab(tab Tab, index int) {
 	editor.attach_navigation_for_tab(index)
 	if index <= editor.active_tab { editor.active_tab++ }
 	editor.activate_tab(index)
+	// Zed's later editors start the hide timer as they open.
+	editor.show_scrollbars()
 }
 
 fn (mut editor Editor) activate_tab(index int) {

@@ -703,6 +703,11 @@ int zp_set_editor_fonts(void *handle, const uint8_t *mono, int mono_len,
     }
 }
 
+// Overlay scrollers hide when idle, which Zed follows for its scrollbars.
+int zp_overlay_scrollers(void) {
+    return NSScroller.preferredScrollerStyle == NSScrollerStyleOverlay;
+}
+
 int zp_dark_appearance(void *handle) {
     ZPHost *host = host_for(handle);
     if (!host) return 0;

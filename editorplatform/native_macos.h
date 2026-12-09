@@ -20,6 +20,7 @@ void zp_main_async(void (*callback)(void *), void *context);
 int zp_set_editor_fonts(void *handle, const uint8_t *mono, int mono_len,
                         const uint8_t *sans, int sans_len, const uint8_t *italic, int italic_len);
 int zp_dark_appearance(void *handle);
+int zp_overlay_scrollers(void);
 void zp_set_titlebar_background(void *handle, double r, double g, double b);
 int zp_begin_frame(void *handle, double r, double g, double b, double a);
 int zp_fill_rect(void *handle, double x, double y, double w, double h,
