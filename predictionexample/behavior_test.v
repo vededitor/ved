@@ -1,6 +1,7 @@
 module predictionexample
 
 import editpredictionspec
+import utilpaths
 
 struct UrlFixture {}
 fn (_ &UrlFixture) parse(url &string) !ParsedUrl {
@@ -18,6 +19,13 @@ mut:
 	stdin_error bool
 	reads []string
 	decoded []string
+}
+fn fixture_path_printable(value rune) bool {
+	// Explicit results for the non-ASCII samples in the path-format regression.
+	return value !in [rune(0x00a0), rune(0x200b)]
+}
+fn (_ &InputHost) format_path_debug(path &string) string {
+	return debug_path(path, utilpaths.UnicodeHooks{is_printable: fixture_path_printable})
 }
 fn (mut host InputHost) read_stdin() !string {
 	host.reads << '-'
@@ -106,6 +114,33 @@ fn test_input_failures_preserve_context_and_stop_the_batch() {
 	paths := ['-']
 	read_example_files_checked(&paths, mut stdin) or { assert err.msg() == 'Failed to read from stdin'; return }
 	assert false
+}
+fn test_failed_reads_escape_controls_and_nonprintable_path_characters() {
+	mut host := InputHost{}
+	cases := {
+		'line\nbreak.json': '"line\\nbreak.json"'
+		'carriage\rreturn\tand\u0000nul.json': '"carriage\\rreturn\\tand\\0nul.json"'
+		'quote"back\\slash.json': '"quote\\"back\\\\slash.json"'
+		'control\u0007\u007f.json': '"control\\u{7}\\u{7f}.json"'
+		'space\u00a0\u200b.json': '"space\\u{a0}\\u{200b}.json"'
+		'文é😀.json': '"文é😀.json"'
+	}
+	filesystem := FilesystemHost{codecs: Codecs{path_unicode: utilpaths.UnicodeHooks{is_printable: fixture_path_printable}}}
+	for path, escaped in cases {
+		assert filesystem.format_path_debug(&path) == escaped
+		inputs := [path.clone()]
+		mut rejected := false
+		read_example_files_checked(&inputs, mut host) or {
+			assert err.msg() == 'Failed to read path: ${escaped}'
+			rejected = true
+		}
+		assert rejected
+	}
+	invalid_utf8 := [u8(0xff), `.`, `r`, `s`].bytestr()
+	assert filesystem.format_path_debug(&invalid_utf8) == '"\\xFF.rs"'
+	plain := FilesystemHost{}
+	ascii_control := 'line\nbreak.json'
+	assert plain.format_path_debug(&ascii_control) == '"line\\nbreak.json"'
 }
 fn test_stable_repository_revision_sort_and_ungrouped_tail() {
 	mut examples := [new_example('b', '1', 'b1'), new_example('a', '1', 'first'), new_example('', '8', 'u1'), new_example('a', '2', 'a2'), new_example('a', '1', 'second'), new_example('', '9', 'u2')]

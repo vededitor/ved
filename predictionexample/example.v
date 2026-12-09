@@ -8,6 +8,7 @@ import predictionscore
 import predictionudiff
 import zetaprompt
 import pathcomponents
+import utilpaths
 import encoding.utf8
 import io
 import os
@@ -160,6 +161,7 @@ pub fn (repo &RepoName) worktree_path(worktrees_dir &string, style pathcomponent
 }
 
 pub interface ExampleHost {
+	format_path_debug(path &string) string
 mut:
 	read_stdin() !string
 	read_file(path &string) !string
@@ -172,10 +174,14 @@ pub struct Codecs {
 pub:
 	json fn (&string) !Example = missing_json
 	markdown fn (&string) !editpredictionspec.ExampleSpec = missing_markdown
+	path_unicode utilpaths.UnicodeHooks
 }
 fn missing_json(_ &string) !Example { return error('connect the full flattened Example JSON codec') }
 fn missing_markdown(_ &string) !editpredictionspec.ExampleSpec { return error('connect ExampleSpec::from_markdown') }
 pub struct FilesystemHost { pub: codecs Codecs }
+pub fn (host &FilesystemHost) format_path_debug(path &string) string {
+	return debug_path(path, host.codecs.path_unicode)
+}
 pub fn (mut host FilesystemHost) read_stdin() !string {
 	mut input := os.stdin()
 	bytes := io.read_all(reader: input)!
@@ -211,7 +217,10 @@ fn path_equal_stdin(path &string) bool {
 	if first.kind != .normal || first.as_os_str(native_style()) != '-' { return false }
 	return parts.next() == none
 }
-fn debug_path(path &string) string { return '"' + path.replace('\\', '\\\\').replace('"', '\\"') + '"' }
+fn debug_path(path &string, unicode utilpaths.UnicodeHooks) string {
+	style := if native_style() == .windows { utilpaths.PathStyle.windows } else { utilpaths.PathStyle.unix }
+	return utilpaths.debug_os_string(path, style, unicode)
+}
 fn rust_lines(text &string) []string {
 	mut lines := []string{}
 	mut start := 0
@@ -236,7 +245,7 @@ pub fn read_example_files_checked(inputs &[]string, mut host ExampleHost) ![]Exa
 		path := &(*inputs)[index]
 		stdin := path_equal_stdin(path)
 		content := if stdin { host.read_stdin() or { return error('Failed to read from stdin') } }
-			else { host.read_file(path) or { return error('Failed to read path: ${debug_path(path)}') } }
+			else { host.read_file(path) or { return error('Failed to read path: ${host.format_path_debug(path)}') } }
 		filename, extension := stem_and_extension(path)
 		ext := if stdin { 'jsonl' } else { extension or { return error('${*path} should have an extension') } }
 		match ext {

@@ -31,8 +31,8 @@
       "production_comments": 23,
       "production_lines": 327,
       "file_sha256": {
-        "predictionexample/behavior_test.v": "876db030bb264d16beba096ba9c084290ca02054866ecc138aa45e59bcf1d34b",
-        "predictionexample/example.v": "8e5a5e5a678b69e3f1d0849475ffee30adc753c1d4c5188d152dcf1e72755f56",
+        "predictionexample/behavior_test.v": "31ae27f35b43923c52263b14c2638e650fb7c98ee95c02b45e0b3a27b052864b",
+        "predictionexample/example.v": "9ea5d2d9b784ed4295bf4147275f32fc2e37ba2c42b5ad9c478c4b4f9dc70584",
         "predictionexample/ownership_fixtures/moved_examples.v.txt": "45d09bf0a3c51e4de366c8f23e08536f7279fde66f2717d289db347df693dba3",
         "predictionexample/ownership_fixtures/positive.v.txt": "b21d7cccf59e68a533e3ed6ff866214bd193e27913310ed4e5a1c30cb8a1a050",
         "predictionexample/source_comments.v": "cf8cec85ee787966e44d30af479bbf764aac80ac5280b9060f6a4faf59bf7e92"
@@ -41,14 +41,14 @@
         {
           "label": "predictionexample_production",
           "exit_code": 0,
-          "seconds": 10.599,
-          "log_sha256": "291bfe7cdef9c2105fa4ac0bf5d1a247c560041ba445fdcd556f26e524f6828a"
+          "seconds": 10.209,
+          "log_sha256": "657716b2bd8e8dc4a5c5345cfb76aa01e49b5f7c8072dad0f94df242a9339caa"
         },
         {
           "label": "predictionexample_behavior_test_compile",
           "exit_code": 0,
-          "seconds": 9.28,
-          "log_sha256": "6a936529a8edba64def70527b0eee54e0c25da169472407bde4a5ef2f343cfd3"
+          "seconds": 9.558,
+          "log_sha256": "39ec893e83fb21d8a6b34dd9186b4e110dd0a9b25505131c9ce95ddf4131d7d8"
         },
         {
           "label": "predictionexample_behavior_test_run",
@@ -59,8 +59,8 @@
         {
           "label": "predictionexample_behavior_test_asan_compile",
           "exit_code": 0,
-          "seconds": 23.36,
-          "log_sha256": "6a936529a8edba64def70527b0eee54e0c25da169472407bde4a5ef2f343cfd3"
+          "seconds": 24.775,
+          "log_sha256": "39ec893e83fb21d8a6b34dd9186b4e110dd0a9b25505131c9ce95ddf4131d7d8"
         },
         {
           "label": "predictionexample_behavior_test_asan_run",
@@ -71,15 +71,15 @@
         {
           "label": "predictionexample_moved_examples_compile",
           "exit_code": 1,
-          "seconds": 1.09,
-          "log_sha256": "c7d77ac3970bb204290ed47ed4befd7e6fdbb7b89994ce5b66e40a17b4b8b2e6",
-          "expected_ownership_diagnostic": "build/after800_batch5_validation/predictionexample/predictionexample_moved_examples.v:7:10: error: use of moved value: `examples`; move occurs because `examples` has type `[]predictionexample.Example`, which does not implement `Copy`; value moved into function `predictionexample.group_examples_by_repo`; consider cloning the value\npredictionexample/example.v:312:62: error: use of moved value: `owned[0].spec`; move occurs because `owned[0].spec` has type `editpredictionspec.ExampleSpec`, which does not implement `Copy`; value moved to `predictionexample.append_group`"
+          "seconds": 1.571,
+          "log_sha256": "468caed959bb4c201d64f8970111ccb59541ae9c57a867296882c54f630af0ee",
+          "expected_ownership_diagnostic": "build/after800_batch5_validation/predictionexample/predictionexample_moved_examples.v:7:10: error: use of moved value: `examples`; move occurs because `examples` has type `[]predictionexample.Example`, which does not implement `Copy`; value moved into function `predictionexample.group_examples_by_repo`; consider cloning the value\npredictionexample/example.v:321:62: error: use of moved value: `owned[0].spec`; move occurs because `owned[0].spec` has type `editpredictionspec.ExampleSpec`, which does not implement `Copy`; value moved to `predictionexample.append_group`"
         },
         {
           "label": "predictionexample_positive_compile",
           "exit_code": 0,
-          "seconds": 9.102,
-          "log_sha256": "291bfe7cdef9c2105fa4ac0bf5d1a247c560041ba445fdcd556f26e524f6828a"
+          "seconds": 10.057,
+          "log_sha256": "657716b2bd8e8dc4a5c5345cfb76aa01e49b5f7c8072dad0f94df242a9339caa"
         },
         {
           "label": "predictionexample_positive_run",
@@ -88,7 +88,7 @@
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         }
       ],
-      "behavior_groups": 8,
+      "behavior_groups": 9,
       "local_dependency_sha256": {
         "editpredictionspec/markdown_adapter.v": "468eac9d6bca37b2978b3f6ba8dfe1047947c9c7cbd6709a06fecf5019e1d045",
         "editpredictionspec/source_comments.v": "db356ee0bc1764fb9004f3e86c834d1c777293c949cdb93edadf627127b9418e",
@@ -139,6 +139,15 @@
         "unifieddiff/patch.v": "0ca53e8b9b92384c7213234149ca5baa6949abf20ab232ed4b9a7ca59c1af11d",
         "unifieddiff/source_comments.v": "ed4aafce32af284566b78b7c6ae9fb2bc726b00177a7870e62797a51d19eec4a",
         "unifieddiff/types.v": "a68bc9b73c8f1f0d25d47c415c433dbf9ffb63f55c41d8a2452fb1369ee71e1d",
+        "utilpaths/matcher.v": "da5382bece342d9ba4ee6cbc48c6558c9a18d51290457fcf9c76e58c4d18dce2",
+        "utilpaths/path_ops.v": "7f1b6ba2c123311d8fb8d50c926bd80446d604fd0615b33560556e4f21cf8995",
+        "utilpaths/position.v": "fc1d66ea1d3b07ac8404a1b1e6609b9dfb2d6106d9a47f087e0054eb17ac4d68",
+        "utilpaths/serialization.v": "ba0b3fd15859a92604a009e1c43fbe0a872f11ab752d20db2e5ae6560d7b5476",
+        "utilpaths/sorting.v": "3999ef91f94a0a28d16ce92349f3b477600ae7ef002f0a10d284cb15e23922fc",
+        "utilpaths/source_comments.v": "cb1cc079af5628156fa64e5d3220486a67bd26fa5df15ef9839d366efa7d60e5",
+        "utilpaths/traits.v": "f627946ee9ddbc33ea3853ffaf9447cadd91461fde1ee72dfeabb43914bf5124",
+        "utilpaths/types.v": "991cdda46260704c2772ede3df7c1fa7f64ceb285f993496ca4e81c8b59fcade",
+        "utilpaths/urls.v": "fdae3690b5c853e95d7d3e08614aa9c8ef33b9d989c7521bacdeb50d03debdbb",
         "zetaprompt/adapters.v": "ce0a8b2f3b2a394039a212ecb0da120e8cbca02dbaf13fd23b37439fe8b9aa9d",
         "zetaprompt/budgets.v": "7400b1b8371325de1ca6ebb060ab79d689dc810f00c51ecffaa8f16c8308150b",
         "zetaprompt/cursor_sections.v": "d505601b923d7401495a1dfcd92693273bfd3c61ef4894ec87a9082807c16673",

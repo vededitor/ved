@@ -1,0 +1,12 @@
+module main
+import windowsdialog
+fn main() {
+	owner := windowsdialog.new_owner(12)
+	mut idle := owner.when_idle()
+	assert idle.poll()
+	shared := owner.clone()
+	cancellation := windowsdialog.new_cancellation(&[shared])
+	assert !cancellation.is_requested()
+	owner.close()
+	assert cancellation.is_requested()
+}

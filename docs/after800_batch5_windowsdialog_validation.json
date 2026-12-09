@@ -1,0 +1,106 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 cd4d5e1",
+    "revision": "cd4d5e103842111e1f0c6f21e4f653c71c4e7b2d",
+    "upstream_modified": false,
+    "executable_sha256": "8d28a849d7fdcc7eff20ef1b9ec8ac3de8aec4c3fae282d83601094f942c0736"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 895,
+      "module": "windowsdialog",
+      "source_path": "crates/gpui_windows/src/dialog.rs",
+      "source_blob": "16866cfc35a9236a835d0095b5ee063421a1273d",
+      "production_functions": 14,
+      "production_comments": 14,
+      "production_lines": 245,
+      "file_sha256": {
+        "windowsdialog/behavior_test.v": "d3fe45201763c0cded89020a6a687b84bd6bb072720cbc2606cbb3fc54f8c5f3",
+        "windowsdialog/dialog.v": "3c2a509065b94341e9901fe2c0ed32a9bf963f313cf03989e6ed6f115fb9f8e0",
+        "windowsdialog/ownership_fixtures/owner_move.v.txt": "79e2da34a042dec4e86a3d018114e3e7b4b5bf5f6cb1d2cf274efd6ed96a41d0",
+        "windowsdialog/ownership_fixtures/positive.v.txt": "ac6aa90d89875e333c2eb61169e64172b2367a89d478111920b09adf09c0b7c8"
+      },
+      "checks": [
+        {
+          "label": "windowsdialog_production",
+          "exit_code": 0,
+          "seconds": 3.021,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "windowsdialog_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 3.519,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "windowsdialog_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "windowsdialog_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 7.966,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "windowsdialog_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.009,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "windowsdialog_owner_move_compile",
+          "exit_code": 1,
+          "seconds": 0.406,
+          "log_sha256": "84936e5c89ec67c29e6b047236d69e9f33505f31b4a01e7588f4f65238f92403",
+          "expected_ownership_diagnostic": "build/after800_batch5_validation/windowsdialog/windowsdialog_owner_move.v:7:10: error: use of moved value: `owner`; move occurs because `owner` has type `windowsdialog.DialogOwner`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "windowsdialog_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.828,
+          "log_sha256": "d9f128324fd7d108ca5a060c3201604b1166a12d0ca0018d7109755da96b1218"
+        },
+        {
+          "label": "windowsdialog_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 6,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch5.py": "82d7bf75615a662494a7a9db096d8098ec9e08ab8210656d2a44535e31afd4d2",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/windowsdialog_translation.json": "01e5bab8589fd430d7c23e0e656511677e27693597d2ad5cae3f48505fbf5baf"
+  }
+}

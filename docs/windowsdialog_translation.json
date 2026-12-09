@@ -1,0 +1,207 @@
+{
+  "module": "windowsdialog",
+  "rank": 895,
+  "source_path": "crates/gpui_windows/src/dialog.rs",
+  "source_blob": "16866cfc35a9236a835d0095b5ee063421a1273d",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      245
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl DialogOwner",
+      "source_line": 39,
+      "file": "windowsdialog/dialog.v",
+      "symbols": [
+        "new_owner"
+      ]
+    },
+    {
+      "rust": "close",
+      "rust_owner": "impl DialogOwner",
+      "source_line": 47,
+      "file": "windowsdialog/dialog.v",
+      "symbols": [
+        "DialogOwner.close"
+      ]
+    },
+    {
+      "rust": "when_idle",
+      "rust_owner": "impl DialogOwner",
+      "source_line": 51,
+      "file": "windowsdialog/dialog.v",
+      "symbols": [
+        "DialogOwner.when_idle",
+        "IdleWaiter.poll"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl Cancellation",
+      "source_line": 65,
+      "file": "windowsdialog/dialog.v",
+      "symbols": [
+        "new_cancellation"
+      ]
+    },
+    {
+      "rust": "is_requested",
+      "rust_owner": "impl Cancellation",
+      "source_line": 72,
+      "file": "windowsdialog/dialog.v",
+      "symbols": [
+        "Cancellation.is_requested"
+      ]
+    },
+    {
+      "rust": "show_dialog",
+      "rust_owner": "free",
+      "source_line": 81,
+      "file": "windowsdialog/dialog.v",
+      "symbols": [
+        "show_dialog",
+        "DialogTask.poll",
+        "NativeJob.run",
+        "run_dialog",
+        "finish_task"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl Apartment",
+      "source_line": 159,
+      "file": "windowsdialog/dialog.v",
+      "symbols": [
+        "new_apartment"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for Apartment",
+      "source_line": 166,
+      "file": "windowsdialog/dialog.v",
+      "symbols": [
+        "Apartment.drop"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl CancellationTimer",
+      "source_line": 178,
+      "file": "windowsdialog/dialog.v",
+      "symbols": [
+        "new_cancellation_timer"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for CancellationTimer",
+      "source_line": 190,
+      "file": "windowsdialog/dialog.v",
+      "symbols": [
+        "CancellationTimer.drop"
+      ]
+    },
+    {
+      "rust": "cancel_dialog",
+      "rust_owner": "free",
+      "source_line": 196,
+      "file": "windowsdialog/dialog.v",
+      "symbols": [
+        "cancel_dialog"
+      ]
+    },
+    {
+      "rust": "cancellation_requested",
+      "rust_owner": "free",
+      "source_line": 206,
+      "file": "windowsdialog/dialog.v",
+      "symbols": [
+        "cancellation_requested"
+      ]
+    },
+    {
+      "rust": "task_dialog_callback",
+      "rust_owner": "free",
+      "source_line": 214,
+      "file": "windowsdialog/dialog.v",
+      "symbols": [
+        "task_dialog_callback"
+      ]
+    },
+    {
+      "rust": "close_dialog",
+      "rust_owner": "free",
+      "source_line": 234,
+      "file": "windowsdialog/dialog.v",
+      "symbols": [
+        "close_dialog"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 52,
+      "text": "// After close(), queued requests cannot start a native dialog. Only the"
+    },
+    {
+      "source_line": 53,
+      "text": "// active dialog can still use the HWND, and it holds this lock until exit."
+    },
+    {
+      "source_line": 81,
+      "text": "/// Native modal loops may synchronously message their owner, so the foreground"
+    },
+    {
+      "source_line": 82,
+      "text": "/// thread must keep pumping messages rather than waiting for the dialog thread."
+    },
+    {
+      "source_line": 83,
+      "text": "/// Holding the owner's lock through native completion also allows window"
+    },
+    {
+      "source_line": 84,
+      "text": "/// destruction to wait for the dialog without blocking the foreground thread."
+    },
+    {
+      "source_line": 99,
+      "text": "// Let Windows manage enabling and activating the owner. Overlapping"
+    },
+    {
+      "source_line": 100,
+      "text": "// modal loops could otherwise re-enable it while another dialog is open."
+    },
+    {
+      "source_line": 145,
+      "text": "// Neither launch another dialog nor destroy the owner until the"
+    },
+    {
+      "source_line": 146,
+      "text": "// native loop exits, even if the caller no longer wants its result."
+    },
+    {
+      "source_line": 221,
+      "text": "// WM_CLOSE requires TDF_ALLOW_DIALOG_CANCELLATION, which also enables Esc/X."
+    },
+    {
+      "source_line": 222,
+      "text": "// Only allow those user gestures when the prompt offered a Cancel button."
+    },
+    {
+      "source_line": 235,
+      "text": "// Shell dialogs can open further modal dialogs. Close only dialog windows"
+    },
+    {
+      "source_line": 236,
+      "text": "// on this dedicated thread, not hidden COM infrastructure windows."
+    }
+  ],
+  "integration_boundaries": [
+    "GPUI foreground scheduling, dedicated native thread creation, and Win32 COM/timer/TLS/message calls are required typed callbacks. One-shot channels, serialization/cancellation and native callback policy are implemented in V."
+  ]
+}

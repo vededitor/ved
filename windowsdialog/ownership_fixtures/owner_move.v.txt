@@ -1,0 +1,8 @@
+module main
+import windowsdialog
+fn consume(owner windowsdialog.DialogOwner) { assert !owner.is_closed() }
+fn main() {
+	owner := windowsdialog.new_owner(12)
+	consume(owner)
+	println(owner.is_closed())
+}

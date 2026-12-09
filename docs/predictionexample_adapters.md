@@ -43,6 +43,18 @@ revision descending. Grouping moves every example, keeps within-repository
 order, and appends each empty-repository example as a singleton. Repository-group
 order is deterministic first appearance; Rust HashMap order is unspecified.
 
+Failed file reads use `ExampleHost.format_path_debug` for the source's Rust
+`Path` debug representation. `FilesystemHost` reuses `utilpaths.debug_os_string`,
+which escapes quotes, backslashes, newline/carriage-return/tab/NUL, remaining
+ASCII controls, invalid native path bytes, and platform-specific surrogate
+representations. `Codecs.path_unicode.is_printable` is the typed attachment for
+Rust's version-matched Unicode debug-printability table. The default missing
+Unicode callback fails explicitly if a non-ASCII scalar needs classification;
+ASCII formatting and invalid-byte escapes require no callback. Native hosts
+must supply this classifier, or supply an equivalent complete path formatter
+through `ExampleHost`. A regression checks escaped controls, non-printable and
+printable Unicode, invalid bytes, and their complete failed-read error messages.
+
 Owning arrays are drained destructively for sorting and grouping; the consumed
 input array's empty storage is explicitly released. `ExampleGroups` is an
 explicitly owning result container with recursive Drop, ensuring the current
