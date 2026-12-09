@@ -157,6 +157,7 @@ fn main() {
 	check_switch_tab(&root) or { panic(err) }
 	$if macos { check_tab_bar_buttons(&root) or { panic(err) } }
 	$if macos { check_toolbar(&root) or { panic(err) } }
+	$if macos { check_zed_status_bar(&root) or { panic(err) } }
 	check_switch_last_active_tab(&root) or { panic(err) }
 	check_numbered_tabs(&root) or { panic(err) }
 	check_save_all(&root) or { panic(err) }

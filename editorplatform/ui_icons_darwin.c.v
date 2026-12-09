@@ -15,17 +15,26 @@ pub fn (mut window Window) fill_ellipse(rect Rect, color Color) ! {
 pub enum UiIcon {
 	arrow_left
 	arrow_right
+	check
 	chevron_down
 	close
 	cursor_i_beam
+	debug
 	eye
+	file_tree
 	filter
+	git_branch
+	list_tree
 	magnifying_glass
 	maximize
 	minimize
 	plus
 	split
+	terminal_alt
+	threads_sidebar_left_closed
+	user_group
 	zed_assistant
+	zed_predict
 }
 
 // Draw `icon` tinted with `color` in a `size`-point square at (x, y).
@@ -33,17 +42,26 @@ pub fn (mut window Window) draw_ui_icon(icon UiIcon, x f64, y f64, size f64, col
 	name, asset := match icon {
 		.arrow_left { 'icons/arrow_left.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/arrow_left.svg') }
 		.arrow_right { 'icons/arrow_right.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/arrow_right.svg') }
+		.check { 'icons/check.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/check.svg') }
 		.chevron_down { 'icons/chevron_down.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/chevron_down.svg') }
 		.close { 'icons/close.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/close.svg') }
 		.cursor_i_beam { 'icons/cursor_i_beam.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/cursor_i_beam.svg') }
+		.debug { 'icons/debug.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/debug.svg') }
 		.eye { 'icons/eye.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/eye.svg') }
+		.file_tree { 'icons/file_tree.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/file_tree.svg') }
 		.filter { 'icons/filter.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/filter.svg') }
+		.git_branch { 'icons/git_branch.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/git_branch.svg') }
+		.list_tree { 'icons/list_tree.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/list_tree.svg') }
 		.magnifying_glass { 'icons/magnifying_glass.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/magnifying_glass.svg') }
 		.maximize { 'icons/maximize.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/maximize.svg') }
 		.minimize { 'icons/minimize.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/minimize.svg') }
 		.plus { 'icons/plus.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/plus.svg') }
 		.split { 'icons/split.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/split.svg') }
+		.terminal_alt { 'icons/terminal_alt.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/terminal_alt.svg') }
+		.threads_sidebar_left_closed { 'icons/threads_sidebar_left_closed.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/threads_sidebar_left_closed.svg') }
+		.user_group { 'icons/user_group.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/user_group.svg') }
 		.zed_assistant { 'icons/zed_assistant.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/zed_assistant.svg') }
+		.zed_predict { 'icons/zed_predict.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/zed_predict.svg') }
 	}
 	data := asset.data()
 	if C.zp_draw_icon(window.handle, name.str, data, asset.len, x, y, size, color.r, color.g, color.b, color.a) == 0 {

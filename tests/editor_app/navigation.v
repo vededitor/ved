@@ -742,8 +742,9 @@ fn check_status_line_navigation() ! {
 	editor.status = 'Location saved to navigation history.'
 	editor.frame()!
 	y := height - 13
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: width - 74, y: y })!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: width - 74, y: y })!
+	position_x := editor.status_position_x()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: position_x, y: y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: position_x, y: y })!
 	assert editor.prompt == .go_to_line
 	assert editor.document().cursor == cursor && editor.document().anchor == anchor
 	send(mut editor, 0, 0, '3-2')
@@ -758,7 +759,13 @@ fn check_status_line_navigation() ! {
 	assert editor.document().revision() == revision && editor.document().line_ending_label() == 'CRLF'
 	send(mut editor, `[`, platform.mod_control | platform.mod_alt, '')
 	assert editor.document().cursor == cursor && editor.document().anchor == anchor
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: width - 10, y: y })!
+	$if macos {
+		// Zed hides the line ending button by default.
+		open_command_palette(mut editor, 'Change Line Endings')
+		send(mut editor, platform.key_enter, 0, '')
+	} $else {
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: width - 10, y: y })!
+	}
 	assert editor.prompt == .line_ending
 	send(mut editor, platform.key_escape, 0, '')
 	send(mut editor, `l`, platform.mod_control, '')

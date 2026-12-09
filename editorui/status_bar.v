@@ -15,14 +15,15 @@ fn (mut editor Editor) status_location_control(label &string, ending editorplatf
 }
 
 fn (mut editor Editor) draw_status_bar(cursor editorapp.Position) ! {
+	$if macos {
+		editor.draw_zed_status_bar(cursor)!
+		return
+	}
 	ending := editor.line_ending_control()
 	label := status_location_label(cursor)
 	defer { drop_owned(label) }
 	location := editor.status_location_control(&label, ending)!
 	editor.window.fill_rect(editorplatform.Rect{ x: 0, y: ending.y, width: editor.width, height: ending.height }, editor.theme.status_background)!
-	$if macos {
-		editor.window.fill_rect(editorplatform.Rect{ y: ending.y, width: editor.width, height: 1 }, editor.theme.border)!
-	}
 	document := &editor.tabs[editor.active_tab].document
 	disk_status := document.disk_status()
 	status := if editor.status.len > 0 && editor.project_name_feedback_bounds == none {
@@ -61,6 +62,9 @@ fn (mut editor Editor) draw_status_bar(cursor editorapp.Position) ! {
 }
 
 fn (mut editor Editor) press_status_bar(x f64, y f64) !bool {
+	$if macos {
+		return editor.press_zed_status_bar(x, y)
+	}
 	ending := editor.line_ending_control()
 	if y < ending.y || y >= ending.y + ending.height { return false }
 	if contains_point(ending, x, y) {
@@ -74,4 +78,19 @@ fn (mut editor Editor) press_status_bar(x f64, y f64) !bool {
 	if !contains_point(location, x, y) { return false }
 	editor.run_command(.go_to_line)!
 	return true
+}
+
+// status_position_x is the window x of the middle of the cursor position in
+// the status bar, which opens Go to Line, for tests.
+pub fn (mut editor Editor) status_position_x() !f64 {
+	document := &editor.tabs[editor.active_tab].document
+	cursor := document.position(document.cursor)
+	$if macos {
+		bounds, _ := editor.zed_status_labels(cursor)!
+		return bounds.x + bounds.width / 2
+	}
+	label := status_location_label(cursor)
+	defer { drop_owned(label) }
+	bounds := editor.status_location_control(&label, editor.line_ending_control())!
+	return bounds.x + bounds.width / 2
 }

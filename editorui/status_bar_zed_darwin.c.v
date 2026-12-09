@@ -1,0 +1,198 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module editorui
+
+import editorapp
+import editorplatform
+import os
+
+// Zed 1.31.0's status bar on macOS. The left side has the threads sidebar,
+// the Agent panel, project search and diagnostics. The right side has the
+// cursor position, the language, edit predictions, the bottom dock's
+// Terminal and Debug panels, and the right dock's Outline, Collaboration, Git
+// and Project panels. Icons are 14 points, 9 points below the bar's border.
+const zed_status_icon_top = 9.0
+const zed_status_label_size = 12.0
+const zed_status_label_top = 7.5
+const zed_status_message_left = 122.0
+// The cursor position and language end this far from the right edge.
+const zed_status_language_right = 202.5
+const zed_status_label_gap = 16.0
+
+enum StatusButton {
+	threads
+	agent
+	search
+	diagnostics
+	edit_prediction
+	terminal
+	debug
+	outline
+	collaboration
+	git
+	project
+}
+
+struct StatusIcon implements Copy {
+	button StatusButton
+	icon   editorplatform.UiIcon
+	// Left icons are placed from the left edge, right icons from the right.
+	x      f64
+	right  bool
+}
+
+const zed_status_icons = [
+	StatusIcon{ .threads, .threads_sidebar_left_closed, 8, false },
+	StatusIcon{ .agent, .zed_assistant, 37, false },
+	StatusIcon{ .search, .magnifying_glass, 68, false },
+	StatusIcon{ .diagnostics, .check, 98, false },
+	StatusIcon{ .edit_prediction, .zed_predict, 188, true },
+	StatusIcon{ .terminal, .terminal_alt, 157, true },
+	StatusIcon{ .debug, .debug, 131, true },
+	StatusIcon{ .outline, .list_tree, 100, true },
+	StatusIcon{ .collaboration, .user_group, 74, true },
+	StatusIcon{ .git, .git_branch, 48, true },
+	StatusIcon{ .project, .file_tree, 22, true },
+]
+
+// Dividers separate the threads sidebar, the Agent panel and the rest on the
+// left, and edit predictions and the two docks on the right.
+const zed_status_left_dividers = [28.0, 59.0]
+const zed_status_right_dividers = [166.0, 109.0]
+
+// Zed's names for its built-in languages. Without extensions, other files
+// are Plain Text.
+fn zed_language_name(path &string) string {
+	if path.len == 0 { return 'Plain Text' }
+	return match os.file_ext(*path).to_lower() {
+		'.md', '.markdown', '.mdx' { 'Markdown' }
+		'.rs' { 'Rust' }
+		'.json' { 'JSON' }
+		'.jsonc' { 'JSONC' }
+		'.c', '.h' { 'C' }
+		'.cc', '.cpp', '.cxx', '.hpp', '.hh', '.hxx' { 'C++' }
+		'.css' { 'CSS' }
+		'.go' { 'Go' }
+		'.js', '.mjs', '.cjs', '.jsx' { 'JavaScript' }
+		'.ts', '.mts', '.cts' { 'TypeScript' }
+		'.tsx' { 'TSX' }
+		'.py', '.pyi' { 'Python' }
+		'.sh', '.bash', '.zsh' { 'Shell Script' }
+		'.yaml', '.yml' { 'YAML' }
+		'.diff', '.patch' { 'Diff' }
+		else { 'Plain Text' }
+	}
+}
+
+fn zed_cursor_label(cursor editorapp.Position) string {
+	return '${cursor.row + 1}:${cursor.column + 1}'
+}
+
+fn (editor &Editor) zed_status_icon_x(icon StatusIcon) f64 {
+	return if icon.right { f64(editor.width) - icon.x } else { icon.x }
+}
+
+// zed_status_labels returns the cursor position's and the language's bounds.
+fn (mut editor Editor) zed_status_labels(cursor editorapp.Position) !(editorplatform.Rect, editorplatform.Rect) {
+	top := f64(editor.height - status_bar_height)
+	language := zed_language_name(&editor.document().path)
+	position := zed_cursor_label(cursor)
+	defer {
+		drop_owned(language)
+		drop_owned(position)
+	}
+	language_width := editor.window.measure_ui_text(&language, zed_status_label_size)!.width
+	position_width := editor.window.measure_ui_text(&position, zed_status_label_size)!.width
+	language_x := f64(editor.width) - zed_status_language_right - language_width
+	position_x := language_x - zed_status_label_gap - position_width
+	return editorplatform.Rect{ x: position_x, y: top, width: position_width, height: status_bar_height },
+		editorplatform.Rect{ x: language_x, y: top, width: language_width, height: status_bar_height }
+}
+
+fn (editor &Editor) zed_status_message() string {
+	document := &editor.tabs[editor.active_tab].document
+	disk_status := document.disk_status()
+	return if editor.status.len > 0 && editor.project_name_feedback_bounds == none {
+		editor.status.clone()
+	} else if disk_status != .current {
+		disk_status_message(disk_status)
+	} else if document.read_only {
+		'Read-only'.to_owned()
+	} else {
+		''.to_owned()
+	}
+}
+
+fn (mut editor Editor) draw_zed_status_bar(cursor editorapp.Position) ! {
+	// The icons are macOS-only.
+	$if macos {
+		theme := editor.theme
+		top := f64(editor.height - status_bar_height)
+		width := f64(editor.width)
+		editor.window.fill_rect(editorplatform.Rect{ y: top, width: width, height: status_bar_height }, theme.status_background)!
+		editor.window.fill_rect(editorplatform.Rect{ y: top, width: width, height: 1 }, theme.border)!
+		for icon in zed_status_icons {
+			x := editor.zed_status_icon_x(icon)
+			color := if icon.button == .project && editor.project.visible && !editor.pane_zoomed { theme.accent } else { theme.foreground }
+			editor.window.draw_ui_icon(icon.icon, x, top + zed_status_icon_top, tab_bar_icon_size, color)!
+			if icon.button == .edit_prediction {
+				// Zed marks edit predictions without a provider with a muted dot.
+				editor.window.fill_ellipse(editorplatform.Rect{ x: x + 9, y: top + zed_status_icon_top + 8, width: 8, height: 8 }, theme.status_background)!
+				editor.window.fill_ellipse(editorplatform.Rect{ x: x + 10, y: top + zed_status_icon_top + 9, width: 6, height: 6 }, theme.muted)!
+			}
+		}
+		for x in zed_status_left_dividers {
+			editor.window.fill_rect(editorplatform.Rect{ x: x, y: top + 8, width: 1, height: 16 }, theme.border)!
+		}
+		for x in zed_status_right_dividers {
+			editor.window.fill_rect(editorplatform.Rect{ x: width - x, y: top + 8, width: 1, height: 16 }, theme.border)!
+		}
+		position_bounds, language_bounds := editor.zed_status_labels(cursor)!
+		position := zed_cursor_label(cursor)
+		language := zed_language_name(&editor.document().path)
+		defer {
+			drop_owned(position)
+			drop_owned(language)
+		}
+		editor.window.draw_ui_text(&position, position_bounds.x, top + zed_status_label_top, zed_status_label_size, theme.foreground)!
+		editor.window.draw_ui_text(&language, language_bounds.x, top + zed_status_label_top, zed_status_label_size, theme.foreground)!
+		message := editor.zed_status_message()
+		defer { drop_owned(message) }
+		progress := editor.project_duplicate_progress()
+		defer { drop_owned(progress) }
+		text := if progress.len > 0 { progress.clone() } else { message.clone() }
+		defer { drop_owned(text) }
+		room := position_bounds.x - 16 - zed_status_message_left
+		if text.len > 0 && room > 0 {
+			editor.window.push_clip(editorplatform.Rect{ x: zed_status_message_left, y: top, width: room, height: status_bar_height })!
+			editor.window.draw_ui_text(&text, zed_status_message_left, top + zed_status_label_top, zed_status_label_size, theme.muted)!
+			editor.window.pop_clip()!
+		}
+	}
+}
+
+fn (mut editor Editor) press_zed_status_bar(x f64, y f64) !bool {
+	top := f64(editor.height - status_bar_height)
+	if y < top || y >= top + status_bar_height { return false }
+	document := &editor.tabs[editor.active_tab].document
+	position_bounds, language_bounds := editor.zed_status_labels(document.position(document.cursor))!
+	if x >= position_bounds.x - 6 && x < position_bounds.x + position_bounds.width + 6 {
+		editor.run_command(.go_to_line)!
+		return true
+	}
+	if x >= language_bounds.x - 6 && x < language_bounds.x + language_bounds.width + 6 {
+		editor.report('Language selection is not available yet.')
+		return true
+	}
+	for icon in zed_status_icons {
+		left := editor.zed_status_icon_x(icon) - 4
+		if x < left || x >= left + 22 { continue }
+		match icon.button {
+			.project { editor.toggle_project() }
+			.search { editor.run_command(.find_project)! }
+			.diagnostics { editor.report('No problems.') }
+			else { editor.report('This panel is not available yet.') }
+		}
+		return true
+	}
+	return false
+}

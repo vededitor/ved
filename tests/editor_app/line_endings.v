@@ -21,7 +21,12 @@ fn check_line_endings(root &string) ! {
 	assert editor.prompt == .line_ending
 	send(mut editor, platform.key_escape, 0, '')
 	assert !editor.document().is_dirty() && editor.document().line_ending_label() == 'LF'
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 447, y: 345 })!
+	$if macos {
+		// Zed hides the line ending button by default.
+		send(mut editor, `l`, platform.mod_control | platform.mod_shift, '')
+	} $else {
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 447, y: 345 })!
+	}
 	assert editor.prompt == .line_ending
 	editor.frame()!
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 300, y: 298 })!

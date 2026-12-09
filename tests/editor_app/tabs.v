@@ -1435,3 +1435,33 @@ fn check_toolbar(root &string) ! {
 	assert editor.window.pixel_checksum()! == before
 	println('editor integration: macOS toolbar opens Find and shows Markdown preview only for Markdown files')
 }
+
+// Zed's status bar: the Project panel button reflects and toggles the panel,
+// Search opens project search, and the cursor position opens Go to Line.
+fn check_zed_status_bar(root &string) ! {
+	project := os.join_path(*root, 'zed-status-bar')
+	os.mkdir(project)!
+	notes := os.join_path(project, 'notes.md')
+	os.write_file(notes, '# Notes\n')!
+	mut editor := editorui.new_editor(editorapp.open_document(notes.clone())!, platform.headless(760, 359)!, 760, 359)!
+	editor.open_path(project.clone())!
+	y := f64(editor.window.height) - 16
+	project_x := f64(editor.window.width) - 22 + 7
+	editor.frame()!
+	shown := editor.window.pixel_checksum()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: project_x, y: y })!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! != shown
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: project_x, y: y })!
+	editor.status = ''
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == shown
+
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 68 + 7, y: y })!
+	assert editor.prompt == .project_search
+	send(mut editor, platform.key_escape, 0, '')
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: editor.status_position_x()!, y: y })!
+	assert editor.prompt == .go_to_line
+	send(mut editor, platform.key_escape, 0, '')
+	println('editor integration: macOS status bar toggles the project panel and opens project search and Go to Line')
+}
