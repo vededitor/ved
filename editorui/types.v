@@ -84,6 +84,11 @@ mut:
 	// Zed resolves the active indent guide only after the caret leaves the
 	// first row, where its state starts.
 	active_guide_ready bool
+	// Zed refreshes bracket highlights when the selection changes, which
+	// opening a file at its start does not do. The selection at the first
+	// frame is kept until then.
+	brackets_ready    bool
+	first_selection   ?editorapp.SelectionRange
 	// Scrolling to the opening location happens before the first frame and,
 	// as in Zed's editor setup, does not count as a scroll.
 	drawn             bool

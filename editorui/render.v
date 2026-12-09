@@ -62,7 +62,17 @@ pub fn (mut editor Editor) frame() ! {
 	matches := editor.tabs[active].search_highlights.visible_ranges(first_offset, last_offset)
 	defer { drop_owned(matches) }
 	editor.tabs[active].highlights.prepare(&editor.tabs[active].document, last.row + 1)
-	brackets := if editor.focused && !editor.project.focused && editor.prompt == .none {
+	if !editor.tabs[active].brackets_ready {
+		current := editor.tabs[active].document.selection_range()
+		if opened := editor.tabs[active].first_selection {
+			if opened != current { editor.tabs[active].brackets_ready = true }
+		} else {
+			editor.tabs[active].first_selection = current
+			// Opening at a location selects it, as Zed's open does.
+			if current.start != 0 || current.end != 0 { editor.tabs[active].brackets_ready = true }
+		}
+	}
+	brackets := if editor.tabs[active].brackets_ready && editor.focused && !editor.project.focused && editor.prompt == .none {
 		editor.tabs[active].highlights.matching_brackets(&editor.tabs[active].document)
 	} else {
 		?editorapp.BracketMatch(none)
