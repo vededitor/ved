@@ -66,7 +66,7 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | Status bar | 669 border, 670–700, icon buttons, `1:1`, language | Matches on macOS. Glyph edges differ slightly |
 | Project panel | From 35, root folder row, 26pt rows, indent guides | Matches on macOS. Glyph edges differ slightly |
 | Opening a folder and a file | One tab | Matches |
-| Markdown | Highlighted | Headings match. Emphasis, code spans and links are plain |
+| Markdown | Markdown and Markdown-inline captures, fenced code | Matches for the fixture; Rust and JSON fences are highlighted, other fenced languages are plain |
 | Rust | Tree-sitter captures, indent guides, run markers | Matches for the fixture; captures are recognized lexically |
 | JSON | Keys, literals, punctuation, escapes; two-column guides; fold chevron | Matches for the fixture |
 | Glyph rasterization | GPUI glyph atlas | Matches: glyphs drawn through GPUI-style masks |
@@ -136,6 +136,20 @@ muted color. The cursor
 position opens Go to Line, Search opens project search and Project toggles
 the panel. The other buttons report that they are not available yet.
 Languages use Zed's built-in names, and other files are Plain Text.
+
+Markdown follows Zed's Markdown and Markdown-inline highlight queries.
+Headings, setext headings and thematic breaks use `title`; list and quote
+markers `punctuation.markup`; emphasis `emphasis`; strong text
+`emphasis.strong` in Lilex Bold; code spans `text.literal`; links, images
+and reference definitions `link_text` in Lilex Italic, with their
+destinations, parentheses and autolinks in `link_uri`. As in Zed, the
+innermost capture styles each character, emphasis follows CommonMark's
+delimiter rules, task list boxes stay plain, and Rust and JSON code fences
+are highlighted in their language, with run markers for fenced Rust. zed.v
+recognizes these line by line, so emphasis that spans lines stays plain.
+Core Text would otherwise shape Lilex's `***` ligature across a change of
+face, so, like GPUI's `layout_line`, every other font run is set a hair
+larger.
 
 Rust follows Zed's highlight query in One Light and One Dark: function
 definitions, calls, methods and macros; primitive and uppercase types;
