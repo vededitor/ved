@@ -72,6 +72,10 @@ enum EditorCommand {
 	clear_navigation_history
 	toggle_bookmark
 	toggle_bookmark_with_label
+	fold
+	unfold
+	toggle_fold
+	unfold_all
 	edit_bookmark_label
 	view_bookmarks
 	go_to_next_bookmark
@@ -442,6 +446,13 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		.clear_navigation_history {
 			editor.request_clear_navigation_history()
 			return
+		}
+		.fold { editor.fold_at_caret() }
+		.unfold { editor.unfold_at_caret() }
+		.toggle_fold { editor.toggle_fold_at_caret() }
+		.unfold_all {
+			if !editor.tabs[active].document.unfold_all() { editor.report('Nothing is folded.') }
+			editor.needs_redraw = true
 		}
 		.toggle_bookmark {
 			added := editor.tabs[active].document.toggle_bookmark()

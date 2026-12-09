@@ -40,6 +40,7 @@ pub enum UiIcon {
 	arrow_right
 	check
 	chevron_down
+	chevron_right
 	close
 	cursor_i_beam
 	debug
@@ -68,6 +69,7 @@ pub fn (mut window Window) draw_ui_icon(icon UiIcon, x f64, y f64, size f64, col
 		.arrow_right { 'icons/arrow_right.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/arrow_right.svg') }
 		.check { 'icons/check.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/check.svg') }
 		.chevron_down { 'icons/chevron_down.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/chevron_down.svg') }
+		.chevron_right { 'icons/chevron_right.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/chevron_right.svg') }
 		.close { 'icons/close.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/close.svg') }
 		.cursor_i_beam { 'icons/cursor_i_beam.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/cursor_i_beam.svg') }
 		.debug { 'icons/debug.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/debug.svg') }

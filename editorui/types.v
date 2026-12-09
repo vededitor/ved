@@ -551,7 +551,8 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 			}
 			if editor.prompt == .none && event.button == 1 && !secondary
 				&& editor.press_document_scrollbar(event.x, event.y)! { return }
-			if editor.prompt == .none && event.button == 1 && in_document_area && editor.press_fold_toggle(event.x, event.y) {
+			if editor.prompt == .none && event.button == 1 && in_document_area
+				&& (editor.press_fold_toggle(event.x, event.y) || editor.press_fold_placeholder(event.x, event.y)) {
 				return
 			}
 			if editor.prompt == .none && event.button == 1 && in_document_area {

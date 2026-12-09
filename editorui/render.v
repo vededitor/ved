@@ -7,6 +7,7 @@ import math
 import editorplatform
 
 pub fn (mut editor Editor) frame() ! {
+	editor.reveal_folded_caret()
 	if editor.follow_cursor { editor.ensure_visible()! }
 	$if macos {
 		editor.theme = macos_editor_theme(editor.window.prefers_dark_appearance())
@@ -133,6 +134,7 @@ pub fn (mut editor Editor) frame() ! {
 		defer { drop_owned(colors) }
 		editor.window.draw_colored_text(&text, viewport.x - scroll_x,
 			y + editor.text_baseline_padding(scale), editor.font_size, editor.theme.buffer_foreground, &colors)!
+		editor.draw_fold_placeholder(line, y, scroll_x)!
 		caret_height := $if macos { editor.line_height } $else { editor.line_height - 3 }
 		if caret_line := caret {
 			if caret_line == line {

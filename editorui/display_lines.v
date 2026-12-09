@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module editorui
 
+import editorapp
+
 // Zed 1.31.0: a 31-point tab bar and a 44-point toolbar, each with a border.
 const toolbar_height = 45.0
 const text_view_top = f64(tab_bar_height) + toolbar_height
@@ -108,10 +110,30 @@ fn (mut editor Editor) display_line(row int, column int) !DisplayLine {
 	return DisplayLine{ row: row, start: int(cache.starts[row][first]), end: end, line_end: line_end }
 }
 
+// next_visible_row skips the rows that a fold starting at `row` hides.
+fn next_visible_row(row int, last int, folds &[]editorapp.FoldRange) int {
+	mut next := row + 1
+	for fold in *folds {
+		if fold.first == row { next = fold.last + 1 }
+	}
+	return if next <= last { next } else { -1 }
+}
+
+// previous_visible_row moves from a hidden row to its fold's first row.
+fn previous_visible_row(row int, folds &[]editorapp.FoldRange) int {
+	mut previous := row - 1
+	for fold in *folds {
+		if previous > fold.first && previous <= fold.last { previous = fold.first }
+	}
+	return previous
+}
+
 fn (mut editor Editor) offset_display_line(origin DisplayLine, rows int) !DisplayLine {
 	active := editor.active_tab
 	last := editor.tabs[active].document.line_count() - 1
-	if !editor.tabs[active].soft_wrap {
+	folds := editor.tabs[active].document.fold_ranges()
+	defer { drop_owned(folds) }
+	if !editor.tabs[active].soft_wrap && folds.len == 0 {
 		return editor.display_line(imax(0, imin(last, origin.row + rows)), 0)
 	}
 	mut line := origin
@@ -119,15 +141,19 @@ fn (mut editor Editor) offset_display_line(origin DisplayLine, rows int) !Displa
 		if rows > 0 {
 			if line.end < line.line_end {
 				line = editor.display_line(line.row, line.end)!
-			} else if line.row < last {
-				line = editor.display_line(line.row + 1, 0)!
-			} else { break }
+			} else {
+				next := next_visible_row(line.row, last, &folds)
+				if next < 0 { break }
+				line = editor.display_line(next, 0)!
+			}
 		} else {
 			if line.start > 0 {
 				line = editor.display_line(line.row, line.start - 1)!
 			} else if line.row > 0 {
-				length := editor.tabs[active].document.line_end(line.row - 1) - editor.tabs[active].document.line_start(line.row - 1)
-				line = editor.display_line(line.row - 1, length)!
+				previous := previous_visible_row(line.row, &folds)
+				if previous < 0 { break }
+				length := editor.tabs[active].document.line_end(previous) - editor.tabs[active].document.line_start(previous)
+				line = editor.display_line(previous, length)!
 			} else { break }
 		}
 	}
@@ -137,6 +163,12 @@ fn (mut editor Editor) offset_display_line(origin DisplayLine, rows int) !Displa
 fn (mut editor Editor) first_display_line() !DisplayLine {
 	active := editor.active_tab
 	row := imin(editor.tabs[active].scroll_row, editor.tabs[active].document.line_count() - 1)
+	// A fold that hides the top row starts the view at its first row.
+	folds := editor.tabs[active].document.fold_ranges()
+	defer { drop_owned(folds) }
+	for fold in folds {
+		if row > fold.first && row <= fold.last { return editor.display_line(fold.first, 0) }
+	}
 	return editor.display_line(row, editor.tabs[active].scroll_column)
 }
 

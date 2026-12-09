@@ -126,3 +126,41 @@ fn check_language_indent_width(root &string) ! {
 	assert plain.indent_width() == 4
 	println('editor integration: JSON indents by two columns like Zed')
 }
+
+// Folding an indented block hides its rows; the caret steps over the fold,
+// and moving into it unfolds it, as in Zed.
+fn check_code_folding(root &string) ! {
+	path := os.join_path(*root, 'folding.rs')
+	os.write_file(path, 'fn main() {\n    a();\n    if x {\n        b();\n    }\n}\nfn other() {}\n')!
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 359)!, 480, 359)!
+	editor.frame()!
+	unfolded := editor.window.pixel_checksum()!
+	open_command_palette(mut editor, 'Toggle Fold')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.is_folded(0) && editor.document().fold_ranges() == [editorapp.FoldRange{ first: 0, last: 4 }]
+	editor.frame()!
+	assert editor.window.pixel_checksum()! != unfolded
+	send(mut editor, platform.key_down, 0, '')
+	assert editor.document().position(editor.document().cursor).row == 5
+	send(mut editor, platform.key_up, 0, '')
+	assert editor.document().position(editor.document().cursor).row == 0 && editor.is_folded(0)
+
+	// Go to Line into the fold reveals the row.
+	editor.go_to_location(editorapp.FileLocation{ line: 4, column: 1 })
+	editor.frame()!
+	assert !editor.is_folded(0)
+
+	// Fold folds the innermost block around the caret.
+	open_command_palette(mut editor, 'Fold')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().fold_ranges() == [editorapp.FoldRange{ first: 2, last: 3 }]
+	assert editor.document().position(editor.document().cursor).row == 2
+	// Edits above a fold move it with its text.
+	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 1 })
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().fold_ranges() == [editorapp.FoldRange{ first: 3, last: 4 }]
+	open_command_palette(mut editor, 'Unfold All')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().fold_ranges().len == 0
+	println('editor integration: folding hides indented blocks, skips them with the caret, and follows edits')
+}

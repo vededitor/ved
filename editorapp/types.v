@@ -56,6 +56,7 @@ mut:
 	selection_redo      []AnchoredSelection
 	bracket_pairs       []AutoBracketPair
 	bookmarks           []Bookmark
+	folds               []Fold
 	saved_text          string
 	saved_line_ending   tb.LineEnding
 	disk_bytes          string
