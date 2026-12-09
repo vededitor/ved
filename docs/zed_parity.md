@@ -69,7 +69,7 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | Markdown | Highlighted | Headings match. Emphasis, code spans and links are plain |
 | Rust | Tree-sitter captures, indent guides, run markers | Matches for the fixture; captures are recognized lexically |
 | JSON | Keys, literals, punctuation, escapes; two-column guides; fold chevron | Matches for the fixture |
-| Glyph rasterization | GPUI glyph atlas | Core Text drawing; antialiased edges differ by up to about 90 levels |
+| Glyph rasterization | GPUI glyph atlas | Matches: glyphs drawn through GPUI-style masks |
 
 Title-bar labels are 12 points. The project name starts at x 82, after the
 macOS window controls; Sign In and its chevron end 11.5 points from the right
@@ -198,3 +198,14 @@ Button tooltips use the titles from Zed's source, such as Go Back, Split
 Pane, Buffer Search and Project Panel, after GPUI's 500 ms delay. They are
 drawn like Zed's `tooltip_container` on an elevated surface. Zed also shows
 each action's key binding, which zed.v does not yet.
+
+Text follows GPUI's glyph pipeline on macOS. Each glyph's device origin is
+rounded to a quarter pixel horizontally and a whole pixel vertically, with
+halves toward zero, as `Window::paint_glyph` does. The glyph is rasterized
+by Core Graphics into an alpha mask with antialiasing, subpixel positioning
+and no subpixel quantization. When font smoothing is allowed, the mask is
+filled with a gray from the text color's luminance, which sets how much
+Core Graphics thickens the strokes. The text color is then blended through
+the mask. With this, a capture of the README in One Light differs from
+Zed's in a few hundred pixels, mostly the edit prediction icon and the
+caret.
