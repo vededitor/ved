@@ -1,29 +1,29 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Install unmodified upstream UI2 for the desktop editor. The revision is the
-# upstream master validated with this repository; update it deliberately.
+# Follow upstream UI2's default branch on every invocation, like the managed V
+# checkout. The private checkout is ignored build output; ~/.vmodules is not used.
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-revision=2be17ed7338870077feaea3c78ceac638f4f99d2
+repository="${ZED_UI2_SOURCE:-https://github.com/vlang/ui2.git}"
 modules="${1:-$root/build/ui2-modules}"
 destination="$modules/ui2"
 
-if [[ -f "$destination/.zed-ui2" && $(cat "$destination/.zed-ui2") == "$revision" ]]; then
-    exit 0
-fi
-if [[ -e "$destination" && ! -f "$destination/.zed-ui2" ]]; then
-    printf 'UI2 module path already exists: %s\n' "$destination" >&2
-    exit 1
-fi
-
 mkdir -p "$modules"
-temporary=$(mktemp -d "$modules/ui2.XXXXXX")
-trap 'rm -rf "$temporary"' EXIT
-git init --quiet "$temporary"
-git -C "$temporary" fetch --quiet --depth 1 "${ZED_UI2_SOURCE:-https://github.com/vlang/ui2.git}" "$revision"
-git -C "$temporary" -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
-printf '%s\n' "$revision" > "$temporary/.zed-ui2"
-if [[ -f "$destination/.zed-ui2" ]]; then
+if [[ ! -d "$destination/.git" ]]; then
     rm -rf "$destination"
+    git clone --quiet --depth 1 "$repository" "$destination"
+else
+    if ! git -C "$destination" diff --quiet || ! git -C "$destination" diff --cached --quiet; then
+        printf 'The managed UI2 checkout has local changes: %s\n' "$destination" >&2
+        exit 1
+    fi
+    if git -C "$destination" remote get-url origin >/dev/null 2>&1; then
+        git -C "$destination" remote set-url origin "$repository"
+    else
+        git -C "$destination" remote add origin "$repository"
+    fi
+    git -C "$destination" fetch --quiet --depth 1 origin HEAD
+    git -C "$destination" -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
 fi
-mv "$temporary" "$destination"
+# Earlier builds pinned a revision with this marker.
+rm -f "$destination/.zed-ui2"

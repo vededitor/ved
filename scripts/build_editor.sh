@@ -8,9 +8,9 @@ if [[ ! -d "$TMPDIR" || ! -w "$TMPDIR" || ! -x "$TMPDIR" ]]; then
 fi
 V_COMPILER="$(bash scripts/select_v.sh)"
 "$V_COMPILER" -version
-# UI2 owns the editor window. Use the pinned upstream module, not ~/.vmodules.
+# UI2 owns the editor window. Use latest upstream UI2, not ~/.vmodules.
 bash scripts/install_ui2.sh
-printf 'UI2 revision: %s\n' "$(cat build/ui2-modules/ui2/.zed-ui2)"
+printf 'UI2 source revision: %s\n' "$(git -C build/ui2-modules/ui2 rev-parse HEAD)"
 
 host_os="$(uname -s)"
 cc="${CC:-}"
