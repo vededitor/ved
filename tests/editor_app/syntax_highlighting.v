@@ -90,3 +90,15 @@ fn check_json_highlights(root &string) ! {
 	assert highlights.line(0).len == 6
 	println('editor integration: JSON highlights follow Zed captures for keys, literals, punctuation and escapes')
 }
+
+// Zed's two-column languages and the fold chevron on the caret's line.
+fn check_json_guides_and_fold_toggles(root &string) ! {
+	path := os.join_path(*root, 'guides.json')
+	os.write_file(path, '{\n  "a": {\n    "b": 1\n  }\n}\n')!
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 359)!, 480, 359)!
+	assert [0, 1, 2, 3, 4].map(editor.indent_guides_at(it)) == [0, 1, 2, 1, 0]
+	assert editor.fold_toggle_row(0) && !editor.fold_toggle_row(1)
+	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 1 })
+	assert editor.fold_toggle_row(1) && !editor.fold_toggle_row(0) && !editor.fold_toggle_row(2)
+	println('editor integration: JSON guides use two columns and the caret line shows a fold chevron')
+}

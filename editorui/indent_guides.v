@@ -3,24 +3,27 @@ module editorui
 
 import editorplatform
 import math
+import os
 
 // Zed's indent guides (MultiBufferSnapshot::indent_guides_in_range): a
-// one-pixel line for every four columns of a line's indentation. A blank line
+// one-pixel line for every tab size of a line's indentation. A blank line
 // takes the depth of the next non-blank line. The guide of the block around
 // the caret, found as Zed's enclosing_indent does, uses the active color.
-const indent_guide_columns = 4
+// Zed's default indentation per language. Other languages use 4.
+const two_column_extensions = ['.json', '.jsonc', '.js', '.mjs', '.cjs', '.jsx', '.ts', '.mts', '.cts', '.tsx',
+	'.yaml', '.yml', '.md', '.markdown', '.mdx']
 // Blank lines look this far ahead for the next indented line, as in Zed.
 const indent_guide_search_rows = 25
 
 // line_indent_columns is the width of a line's indentation, or -1 for a
 // blank line.
-fn line_indent_columns(line &string) int {
+fn line_indent_columns(line &string, tab_size int) int {
 	mut columns := 0
 	for ch in *line {
 		if ch == ` ` {
 			columns++
 		} else if ch == `\t` {
-			columns += indent_guide_columns - columns % indent_guide_columns
+			columns += tab_size - columns % tab_size
 		} else if ch == `\r` || ch == `\n` {
 			break
 		} else {
@@ -30,10 +33,17 @@ fn line_indent_columns(line &string) int {
 	return -1
 }
 
+// indent_tab_size is Zed's tab size for the active file's language.
+fn (editor &Editor) indent_tab_size() int {
+	extension := os.file_ext(editor.document().path).to_lower()
+	defer { drop_owned(extension) }
+	return if extension in two_column_extensions { 2 } else { 4 }
+}
+
 fn (editor &Editor) indent_columns(row int) int {
 	line := editor.document().line(row)
 	defer { drop_owned(line) }
-	return line_indent_columns(&line)
+	return line_indent_columns(&line, editor.indent_tab_size())
 }
 
 // indent_guides_at is the number of indent guides drawn on a row.
@@ -41,7 +51,7 @@ pub fn (editor &Editor) indent_guides_at(row int) int {
 	count := editor.document().line_count()
 	for other := row; other < count && other <= row + indent_guide_search_rows; other++ {
 		columns := editor.indent_columns(other)
-		if columns >= 0 { return columns / indent_guide_columns }
+		if columns >= 0 { return columns / editor.indent_tab_size() }
 	}
 	return 0
 }
@@ -101,7 +111,7 @@ fn (editor &Editor) active_indent(cursor_row int) ?ActiveIndent {
 			break
 		}
 	}
-	return ActiveIndent{ depth: boundary / indent_guide_columns, first: first, last: last }
+	return ActiveIndent{ depth: boundary / editor.indent_tab_size(), first: first, last: last }
 }
 
 fn (mut editor Editor) draw_indent_guides(lines &[]DisplayLine, viewport editorplatform.Rect, scroll_x f64, cursor_row int, scale f64) ! {
@@ -114,7 +124,10 @@ fn (mut editor Editor) draw_indent_guides(lines &[]DisplayLine, viewport editorp
 	mut active_first := 0
 	mut active_last := -1
 	mut active_depth := -1
-	if active := editor.active_indent(cursor_row) {
+	if cursor_row != 0 { editor.tabs[editor.active_tab].active_guide_ready = true }
+	if !editor.tabs[editor.active_tab].active_guide_ready {
+		// Nothing is active yet.
+	} else if active := editor.active_indent(cursor_row) {
 		active_depth = active.depth
 		for row in first .. last + 1 {
 			if levels[row - first] <= active_depth { continue }
@@ -130,12 +143,13 @@ fn (mut editor Editor) draw_indent_guides(lines &[]DisplayLine, viewport editorp
 		}
 	}
 	advance := editor.digits.advance
+	tab_size := editor.indent_tab_size()
 	pixel := if scale > 0 { 1 / scale } else { 1.0 }
 	for index, line in *lines {
 		level := levels[line.row - first]
 		y := viewport.y + f64(index) * editor.line_height
 		for guide in 0 .. level {
-			x := editor.text_view_left() + f64(guide * indent_guide_columns) * advance - scroll_x
+			x := editor.text_view_left() + f64(guide * tab_size) * advance - scroll_x
 			if x < viewport.x || x >= viewport.x + viewport.width { continue }
 			snapped := if scale > 0 { math.round(x * scale) / scale } else { x }
 			is_active := guide == active_depth && line.row >= active_first && line.row <= active_last

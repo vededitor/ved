@@ -81,6 +81,9 @@ mut:
 	// overlay scrollers, hides one second later.
 	scrollbar_shown   bool = true
 	scrollbar_hide_at i64
+	// Zed resolves the active indent guide only after the caret leaves the
+	// first row, where its state starts.
+	active_guide_ready bool
 	// Scrolling to the opening location happens before the first frame and,
 	// as in Zed's editor setup, does not count as a scroll.
 	drawn             bool
@@ -107,6 +110,7 @@ mut:
 	// Label-based tab widths on macOS, measured before layout.
 	tab_widths        []f64
 	hovered_tab       int = -1
+	gutter_hovered    bool
 	// Zoom hides the project panel, as Zed's pane zoom hides its docks.
 	pane_zoomed       bool
 	text_drag         TextDrag
@@ -316,9 +320,10 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 		}
 		if event.kind == .mouse_move {
 			editor.track_tab_hover(event.x, event.y)
-		} else if event.kind == .mouse_leave && editor.hovered_tab >= 0 {
+		} else if event.kind == .mouse_leave {
+			if editor.hovered_tab >= 0 || editor.gutter_hovered { editor.needs_redraw = true }
 			editor.hovered_tab = -1
-			editor.needs_redraw = true
+			editor.gutter_hovered = false
 		}
 	}
 	match event.kind {
@@ -514,6 +519,9 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 			}
 			if editor.prompt == .none && event.button == 1 && !secondary
 				&& editor.press_document_scrollbar(event.x, event.y)! { return }
+			if editor.prompt == .none && event.button == 1 && in_document_area && editor.press_fold_toggle(event.x, event.y) {
+				return
+			}
 			if editor.prompt == .none && event.button == 1 && in_document_area {
 				editor.focus_document()
 				editor.begin_mouse_selection(event)!
@@ -551,6 +559,7 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 			} else {
 				editor.track_project_hover(event)
 				if contains_point(editor.document_scrollbar_track(), event.x, event.y) { editor.show_scrollbars() }
+				editor.track_gutter_hover(event.x, event.y)
 			}
 			editor.advance_document_drag_scroll()!
 		}

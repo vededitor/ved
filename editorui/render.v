@@ -145,6 +145,7 @@ pub fn (mut editor Editor) frame() ! {
 	editor.window.pop_clip()!
 	editor.draw_gutter(&lines, cursor.row, viewport)!
 	editor.draw_runnables(&lines, viewport)!
+	editor.draw_fold_toggles(&lines, viewport)!
 	vertical_scrollbar := editor.document_scrollbar_layout(first)
 	if editor.scrollbar_visible(cursor.row >= first.row && cursor.row <= last.row) {
 		editor.draw_vertical_scrollbar(vertical_scrollbar, cursor.row)!
