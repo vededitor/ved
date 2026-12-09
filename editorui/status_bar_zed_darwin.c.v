@@ -133,7 +133,7 @@ fn (mut editor Editor) draw_zed_status_bar(cursor editorapp.Position) ! {
 		for icon in zed_status_icons {
 			x := editor.zed_status_icon_x(icon)
 			color := if icon.button == .project && editor.project.visible && !editor.pane_zoomed { theme.accent } else { theme.foreground }
-			editor.window.draw_ui_icon(icon.icon, x, top + zed_status_icon_top, tab_bar_icon_size, color)!
+			editor.draw_icon_button(icon.icon, x, top + zed_status_icon_top, tab_bar_icon_size, color, true)!
 			if icon.button == .edit_prediction {
 				// Zed marks edit predictions without a provider with a muted dot.
 				editor.window.fill_ellipse(editorplatform.Rect{ x: x + 9, y: top + zed_status_icon_top + 8, width: 8, height: 8 }, theme.status_background)!

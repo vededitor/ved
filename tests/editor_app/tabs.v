@@ -1377,6 +1377,20 @@ fn check_tab_bar_buttons(root &string) ! {
 	click_tab(mut editor, forward_x)
 	assert editor.document().path == os.real_path(second) && editor.prompt == .none
 
+	// Enabled buttons show Zed's hover background; Go Forward is disabled here.
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 400, y: 200 })!
+	editor.frame()!
+	away := editor.window.pixel_checksum()!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: forward_x, y: y })!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == away
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: new_x, y: y })!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! != away
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 400, y: 200 })!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == away
+
 	// A tab shows its close button only while the pointer is over it.
 	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 400, y: 200 })!
 	editor.frame()!

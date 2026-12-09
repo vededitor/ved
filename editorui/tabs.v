@@ -719,16 +719,17 @@ fn (mut editor Editor) draw_tab_bar_buttons(left f64, pane_width int) ! {
 		theme := editor.theme
 		back := if editor.navigation_back.len > 0 { theme.foreground } else { theme.icon_disabled }
 		forward := if editor.navigation_forward.len > 0 { theme.foreground } else { theme.icon_disabled }
-		editor.window.draw_ui_icon(.arrow_left, left + tab_bar_icon_inset, tab_bar_icon_top, tab_bar_icon_size, back)!
-		editor.window.draw_ui_icon(.arrow_right, left + tab_bar_icon_inset + tab_bar_button_pitch, tab_bar_icon_top,
-			tab_bar_icon_size, forward)!
+		editor.draw_icon_button(.arrow_left, left + tab_bar_icon_inset, tab_bar_icon_top, tab_bar_icon_size, back,
+			editor.navigation_back.len > 0)!
+		editor.draw_icon_button(.arrow_right, left + tab_bar_icon_inset + tab_bar_button_pitch, tab_bar_icon_top,
+			tab_bar_icon_size, forward, editor.navigation_forward.len > 0)!
 		editor.window.fill_rect(editorplatform.Rect{ x: left + tab_bar_start_width - 1, width: 1, height: tab_bar_height }, theme.border)!
 		end := left + pane_width - tab_bar_end_width
 		editor.window.fill_rect(editorplatform.Rect{ x: end, width: 1, height: tab_bar_height }, theme.border)!
 		zoom := if editor.pane_zoomed { editorplatform.UiIcon.minimize } else { editorplatform.UiIcon.maximize }
 		for slot, icon in [editorplatform.UiIcon.plus, .split, zoom] {
-			editor.window.draw_ui_icon(icon, end + 1 + tab_bar_icon_inset + slot * tab_bar_button_pitch, tab_bar_icon_top,
-				tab_bar_icon_size, theme.foreground)!
+			editor.draw_icon_button(icon, end + 1 + tab_bar_icon_inset + slot * tab_bar_button_pitch, tab_bar_icon_top,
+				tab_bar_icon_size, theme.foreground, true)!
 		}
 	}
 }

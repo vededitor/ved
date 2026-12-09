@@ -111,6 +111,9 @@ mut:
 	tab_widths        []f64
 	hovered_tab       int = -1
 	gutter_hovered    bool
+	// The pointer in workspace coordinates, or -1 outside the window.
+	pointer_x         f64 = -1
+	pointer_y         f64 = -1
 	// Zoom hides the project panel, as Zed's pane zoom hides its docks.
 	pane_zoomed       bool
 	text_drag         TextDrag
@@ -285,6 +288,20 @@ fn (mut editor Editor) report(message string) {
 	editor.needs_redraw = true
 }
 
+// in_button_band reports whether y is in a band with icon buttons: the tab
+// bar, the toolbar or the status bar.
+fn (editor &Editor) in_button_band(y f64) bool {
+	return (y >= 0 && y < text_view_top) || (y >= editor.height - status_bar_height && y < editor.height)
+}
+
+// track_pointer redraws when the pointer moves within or out of the bands
+// whose buttons show hover backgrounds.
+fn (mut editor Editor) track_pointer(x f64, y f64) {
+	if editor.in_button_band(editor.pointer_y) || editor.in_button_band(y) { editor.needs_redraw = true }
+	editor.pointer_x = x
+	editor.pointer_y = y
+}
+
 // Event delivery is serialized. The native boundary copies a clipboard reply
 // before releasing its reusable event storage.
 pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
@@ -320,10 +337,12 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 		}
 		if event.kind == .mouse_move {
 			editor.track_tab_hover(event.x, event.y)
+			editor.track_pointer(event.x, event.y)
 		} else if event.kind == .mouse_leave {
 			if editor.hovered_tab >= 0 || editor.gutter_hovered { editor.needs_redraw = true }
 			editor.hovered_tab = -1
 			editor.gutter_hovered = false
+			editor.track_pointer(-1, -1)
 		}
 	}
 	match event.kind {

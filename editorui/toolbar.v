@@ -91,7 +91,8 @@ fn (mut editor Editor) draw_toolbar() ! {
 		icons := [editorplatform.UiIcon.filter, .cursor_i_beam, .zed_assistant, .magnifying_glass, .eye]
 		for slot, icon in icons {
 			if editor.toolbar_button(slot) == none { continue }
-			editor.window.draw_ui_icon(icon, editor.toolbar_icon_x(slot), top + toolbar_icon_top, tab_bar_icon_size, editor.theme.foreground)!
+			editor.draw_icon_button(icon, editor.toolbar_icon_x(slot), top + toolbar_icon_top, tab_bar_icon_size,
+				editor.theme.foreground, true)!
 		}
 	}
 }
