@@ -1,0 +1,105 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 1eb34bd",
+    "revision": "1eb34bd6a8e4f536f27c0c162b6bcd378daaa653",
+    "upstream_modified": false,
+    "executable_sha256": "5b7e37d43da6cba7357028518e98949e26b98f0e7cfe4e4d65e754a65bf5c9ec"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 983,
+      "module": "openaibatches",
+      "source_path": "crates/open_ai/src/batches.rs",
+      "source_blob": "5005c3816b80b6f3a40bff42c59ef0e91002475d",
+      "production_functions": 8,
+      "production_comments": 10,
+      "production_lines": 332,
+      "file_sha256": {
+        "openaibatches/batches.v": "6e42d80a0484a1c2942234ed4d25068e5424a8c5513600f67f2c8d7dff74b854",
+        "openaibatches/batches_test.v": "eb72e82d7d95c48489012e6264b86e140e9a734d7b98304382fd10e3d9cd2875",
+        "openaibatches/json_spans.v": "7036d389722ac38160c4847ff9e9a0c6f4664cf864de9024a2e3fb0cbe445d90",
+        "openaibatches/ownership_fixtures/positive.v.txt": "5899bb674798643fb26332d93cc50c6b1b1b0da793190eac4b761c9aae3f2442",
+        "openaibatches/ownership_fixtures/reject_move.v.txt": "a0345c5e64628cbfd86f1e1452ffa7bbf48339eddf4fbd05dad9ebb57dc83d9d",
+        "openaibatches/source_comments.v": "98cdc386ac7203e1d0c447225100f6c7ef27fb3fb073e83f4afbefac54a0be73"
+      },
+      "checks": [
+        {
+          "label": "openaibatches_production",
+          "exit_code": 0,
+          "seconds": 10.026,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "openaibatches_batches_test_compile",
+          "exit_code": 0,
+          "seconds": 10.283,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "openaibatches_batches_test_run",
+          "exit_code": 0,
+          "seconds": 0.003,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "openaibatches_positive_compile",
+          "exit_code": 0,
+          "seconds": 9.199,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "openaibatches_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "openaibatches_reject_move_compile",
+          "exit_code": 1,
+          "seconds": 0.814,
+          "log_sha256": "4f46fc2cdfa4f02407cb484d8b445916aded1173a8c3f6859c16a696941f21e2",
+          "expected_ownership_diagnostic": "build/top1000_tail20_validation/openaibatches/openaibatches_reject_move.v:9:10: error: use of moved value: `value.input_file_id`; move occurs because `value.input_file_id` has type `string`, which does not implement `Copy`; value moved into function `take`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {
+        "openaiclient/adapters.v": "633cf71319da45445e0462c5b9d69d79e9c50223b40448dca52fff5a62446cd4",
+        "openaiclient/decode.v": "c07433ed79183b3327d656398bfffea0a9c8baf1edcf8436c9510853cee69fc7",
+        "openaiclient/json_spans.v": "e0b4cf06c0cc0daaa3ba8c31e32acab61eb023ea9b24bbde7af819601e602c99",
+        "openaiclient/models.v": "c6071d43e0630e79e676ab0f3c4d598c7b7147ff2f06fccf78e24ece0cfe30a0",
+        "openaiclient/source_comments.v": "fb1e4f505d7086e28c58d3170c9870106e477b761a16ef9db10727d0a4448137",
+        "openaiclient/transport.v": "8ab500339f2e12170d635f84f28f626ef1cb3ac68c7a37fd5f86ad51dfaecbf2",
+        "openaiclient/types.v": "603680f2560736a46f3525ae5ed10fa1793d4a63dabc6600740ec682101853be",
+        "openaiclient/wire.v": "e3a0f5ff4b2f1e371e2be5490f29ac4d5ae696ec52f50fe0668a49bfa16021e7"
+      },
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_tail20.py": "151f0fa1005a5cb693e4400cdb49dc30d443917e1d8b4d2849ff5f48aecf224d",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_tail20_selection.json": "d47c0f036aed954f936ba1ca19d4e46781100c0daf3a6576ce796c74b620584c",
+    "docs/openaibatches_translation.json": "82bdf5eb6fcb7908583f0e394a4f3c3e931470224c38f6dea94267d12a47f0d5"
+  }
+}

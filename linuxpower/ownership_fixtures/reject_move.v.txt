@@ -1,0 +1,10 @@
+module main
+import linuxpower
+fn take(value linuxpower.Service) linuxpower.Service { return value }
+fn read(value &linuxpower.Service) int { return value.name.len }
+fn main() {
+ value := linuxpower.Service{name: 'service'.to_owned(), path: '/service'.to_owned()}
+ moved := take(value)
+ println(moved.name)
+ println(value.name)
+}

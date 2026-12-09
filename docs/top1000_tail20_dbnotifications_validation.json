@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 1eb34bd",
+    "revision": "1eb34bd6a8e4f536f27c0c162b6bcd378daaa653",
+    "upstream_modified": false,
+    "executable_sha256": "5b7e37d43da6cba7357028518e98949e26b98f0e7cfe4e4d65e754a65bf5c9ec"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 984,
+      "module": "dbnotifications",
+      "source_path": "crates/collab/src/db/queries/notifications.rs",
+      "source_blob": "e92c269b7e8324cce5a042a56fc9cb395127b959",
+      "production_functions": 11,
+      "production_comments": 12,
+      "production_lines": 281,
+      "file_sha256": {
+        "dbnotifications/notifications.v": "393de215fec55469061067955b1bdd4aa2b9bd8b5edf676cdfb8b21985050039",
+        "dbnotifications/notifications_test.v": "f4b162d15843302c6e248128bba387290c46d8973b18750115deea85160f2f65",
+        "dbnotifications/ownership_fixtures/positive.v.txt": "e8d8721ef9ef3c978e6798a1076347ecabefe3e9d0515d5c79043dcbc4616614",
+        "dbnotifications/ownership_fixtures/reject_move.v.txt": "d68a5f7a03aeda1b5cb7944a1357d5045f2fad95ed4a94fb7f020c35058c7d4a",
+        "dbnotifications/source_comments.v": "454089d05d2f64127f0089397be7f1af480e190fb6a88a1a5031fb9ee7a828a1"
+      },
+      "checks": [
+        {
+          "label": "dbnotifications_production",
+          "exit_code": 0,
+          "seconds": 3.824,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "dbnotifications_notifications_test_compile",
+          "exit_code": 0,
+          "seconds": 3.07,
+          "log_sha256": "87988e51098eec750d18978eb3b18c5839896d43295578ad3ca8325f322e926b"
+        },
+        {
+          "label": "dbnotifications_notifications_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "dbnotifications_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.46,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "dbnotifications_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "dbnotifications_reject_move_compile",
+          "exit_code": 1,
+          "seconds": 0.319,
+          "log_sha256": "75e039fecbb709e704f2e7677f511983ff6b66dfba44aa27f5146c69f5e07514",
+          "expected_ownership_diagnostic": "build/top1000_tail20_validation/dbnotifications/dbnotifications_reject_move.v:9:10: error: use of moved value: `value.kind`; move occurs because `value.kind` has type `string`, which does not implement `Copy`; value moved into function `take`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_tail20.py": "151f0fa1005a5cb693e4400cdb49dc30d443917e1d8b4d2849ff5f48aecf224d",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_tail20_selection.json": "d47c0f036aed954f936ba1ca19d4e46781100c0daf3a6576ce796c74b620584c",
+    "docs/dbnotifications_translation.json": "83ee112b7a519ead4789e4664ddb29ce07215be40830a03797e2a861911cba31"
+  }
+}

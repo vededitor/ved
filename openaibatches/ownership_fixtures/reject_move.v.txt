@@ -1,0 +1,10 @@
+module main
+import openaibatches
+fn take(value openaibatches.CreateBatchRequest) openaibatches.CreateBatchRequest { return value }
+fn read(value &openaibatches.CreateBatchRequest) int { return value.input_file_id.len }
+fn main() {
+ value := openaibatches.new_create_batch_request('file_1'.to_owned())
+ moved := take(value)
+ println(moved.input_file_id)
+ println(value.input_file_id)
+}

@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 1eb34bd",
+    "revision": "1eb34bd6a8e4f536f27c0c162b6bcd378daaa653",
+    "upstream_modified": false,
+    "executable_sha256": "5b7e37d43da6cba7357028518e98949e26b98f0e7cfe4e4d65e754a65bf5c9ec"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 987,
+      "module": "linuxpower",
+      "source_path": "crates/gpui_linux/src/linux/power.rs",
+      "source_blob": "83a75921ee8f234faf267c33f155d5e2571918f4",
+      "production_functions": 2,
+      "production_comments": 6,
+      "production_lines": 87,
+      "file_sha256": {
+        "linuxpower/ownership_fixtures/positive.v.txt": "06d55af2819688e4244f365bd662acfd73a009b5f4c22fb6f932eb6d8b19f0ff",
+        "linuxpower/ownership_fixtures/reject_move.v.txt": "83b3f11f1b383cb1f28dea0588848ada9e7aa4609b24ac8626904478409252f2",
+        "linuxpower/power.v": "c99cf3537f2a07a00e2ca79f0cdebe6d41ebc57fad358657b48522b3b5b144fb",
+        "linuxpower/power_test.v": "27ae915b4fa32c17bc6197a9e18b473024ab6f37b78adb665251d341868e01c3",
+        "linuxpower/source_comments.v": "1a4604bef9fbfe7268e15e859dd6df09c291407f63476760fcf8c8887014bd43"
+      },
+      "checks": [
+        {
+          "label": "linuxpower_production",
+          "exit_code": 0,
+          "seconds": 3.273,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "linuxpower_power_test_compile",
+          "exit_code": 0,
+          "seconds": 3.191,
+          "log_sha256": "01061061ca634442063b1b095585fff6d192e1e6ac2a79334f3b288e10963776"
+        },
+        {
+          "label": "linuxpower_power_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "linuxpower_positive_compile",
+          "exit_code": 0,
+          "seconds": 3.295,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "linuxpower_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "linuxpower_reject_move_compile",
+          "exit_code": 1,
+          "seconds": 0.331,
+          "log_sha256": "e434e3e0bd3ec58c0e45a9397b39ee4e5f4b43de5dafbeb5fddcbdb3bf12dab7",
+          "expected_ownership_diagnostic": "build/top1000_tail20_validation/linuxpower/linuxpower_reject_move.v:9:10: error: use of moved value: `value.name`; move occurs because `value.name` has type `string`, which does not implement `Copy`; value moved into function `take`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_tail20.py": "151f0fa1005a5cb693e4400cdb49dc30d443917e1d8b4d2849ff5f48aecf224d",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_tail20_selection.json": "d47c0f036aed954f936ba1ca19d4e46781100c0daf3a6576ce796c74b620584c",
+    "docs/linuxpower_translation.json": "4ebfa3c915330d4d0fc9e416525f4c6bca61e215325b16479a3f2991d630dfba"
+  }
+}

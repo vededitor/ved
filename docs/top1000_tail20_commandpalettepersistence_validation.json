@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 1eb34bd",
+    "revision": "1eb34bd6a8e4f536f27c0c162b6bcd378daaa653",
+    "upstream_modified": false,
+    "executable_sha256": "5b7e37d43da6cba7357028518e98949e26b98f0e7cfe4e4d65e754a65bf5c9ec"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 985,
+      "module": "commandpalettepersistence",
+      "source_path": "crates/command_palette/src/persistence.rs",
+      "source_blob": "3fb8c83c8335a16259355de84143d281c8839ac8",
+      "production_functions": 7,
+      "production_comments": 0,
+      "production_lines": 133,
+      "file_sha256": {
+        "commandpalettepersistence/ownership_fixtures/positive.v.txt": "f4dfa2945c2747f1b570722d9e4363d962197a39182abb2ba53c59f25a48ac3c",
+        "commandpalettepersistence/ownership_fixtures/reject_move.v.txt": "3cf098b54ad35a5a77f10ef069c22f43cd6b7147ed829e527b0ff215750bf4fc",
+        "commandpalettepersistence/persistence.v": "ae58206ba113f095ae4dcfa2a03cff4541ffcd14c93d96dbda02a5022440c30f",
+        "commandpalettepersistence/persistence_test.v": "2d2247d2b74066d256e6bb51e55f758c381ca57ef06a6a8862b82b88c6e2902b",
+        "commandpalettepersistence/source_comments.v": "74d683fde9d1f25e0f12da870554b3b219e80905224c52af2f671ee1a7baa961"
+      },
+      "checks": [
+        {
+          "label": "commandpalettepersistence_production",
+          "exit_code": 0,
+          "seconds": 10.478,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "commandpalettepersistence_persistence_test_compile",
+          "exit_code": 0,
+          "seconds": 12.775,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "commandpalettepersistence_persistence_test_run",
+          "exit_code": 0,
+          "seconds": 0.095,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "commandpalettepersistence_positive_compile",
+          "exit_code": 0,
+          "seconds": 10.848,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "commandpalettepersistence_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "commandpalettepersistence_reject_move_compile",
+          "exit_code": 1,
+          "seconds": 0.522,
+          "log_sha256": "da62e6b2ae60996e3da68b183f3f5878bd5705750a6289e1f517e0291d438d81",
+          "expected_ownership_diagnostic": "build/top1000_tail20_validation/commandpalettepersistence/commandpalettepersistence_reject_move.v:9:10: error: use of moved value: `value.command_name`; move occurs because `value.command_name` has type `string`, which does not implement `Copy`; value moved into function `take`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 2,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_tail20.py": "151f0fa1005a5cb693e4400cdb49dc30d443917e1d8b4d2849ff5f48aecf224d",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_tail20_selection.json": "d47c0f036aed954f936ba1ca19d4e46781100c0daf3a6576ce796c74b620584c",
+    "docs/commandpalettepersistence_translation.json": "773d0e25bd1f24a82f398a09468273512fb985581248241bb5f6db82badecc10"
+  }
+}

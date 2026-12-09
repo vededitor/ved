@@ -1,0 +1,10 @@
+module main
+import commitcontextmenu
+fn take(value commitcontextmenu.Ui2Menu) commitcontextmenu.Ui2Menu { return value }
+fn read(value &commitcontextmenu.Ui2Menu) int { return value.sha.len }
+fn main() {
+ value := commitcontextmenu.Ui2Menu{sha: 'abc'.to_owned()}
+ assert read(&value) > 0
+ moved := take(value)
+ assert moved.sha.len > 0
+}

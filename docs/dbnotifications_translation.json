@@ -1,0 +1,172 @@
+{
+  "module": "dbnotifications",
+  "rank": 984,
+  "source_path": "crates/collab/src/db/queries/notifications.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "e92c269b7e8324cce5a042a56fc9cb395127b959",
+  "production_ranges": [
+    [
+      1,
+      281
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl Database",
+      "rust": "initialize_notification_kinds",
+      "source_line": 7,
+      "file": "dbnotifications/notifications.v",
+      "symbols": [
+        "initialize_notification_kinds"
+      ]
+    },
+    {
+      "rust_owner": "impl Database",
+      "rust": "get_notifications",
+      "source_line": 46,
+      "file": "dbnotifications/notifications.v",
+      "symbols": [
+        "get_notifications"
+      ]
+    },
+    {
+      "rust_owner": "impl Database",
+      "rust": "create_notification",
+      "source_line": 80,
+      "file": "dbnotifications/notifications.v",
+      "symbols": [
+        "create_notification"
+      ]
+    },
+    {
+      "rust_owner": "impl Database",
+      "rust": "remove_notification",
+      "source_line": 125,
+      "file": "dbnotifications/notifications.v",
+      "symbols": [
+        "remove_notification"
+      ]
+    },
+    {
+      "rust_owner": "impl Database",
+      "rust": "mark_notification_as_read_with_response",
+      "source_line": 142,
+      "file": "dbnotifications/notifications.v",
+      "symbols": [
+        "mark_notification_as_read_with_response"
+      ]
+    },
+    {
+      "rust_owner": "impl Database",
+      "rust": "mark_notification_as_read",
+      "source_line": 155,
+      "file": "dbnotifications/notifications.v",
+      "symbols": [
+        "mark_notification_as_read"
+      ]
+    },
+    {
+      "rust_owner": "impl Database",
+      "rust": "mark_notification_as_read_by_id",
+      "source_line": 166,
+      "file": "dbnotifications/notifications.v",
+      "symbols": [
+        "mark_notification_as_read_by_id"
+      ]
+    },
+    {
+      "rust_owner": "impl Database",
+      "rust": "mark_notification_as_read_internal",
+      "source_line": 189,
+      "file": "dbnotifications/notifications.v",
+      "symbols": [
+        "mark_notification_as_read_internal"
+      ]
+    },
+    {
+      "rust_owner": "impl Database",
+      "rust": "find_notification",
+      "source_line": 221,
+      "file": "dbnotifications/notifications.v",
+      "symbols": [
+        "find_notification"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "model_to_proto",
+      "source_line": 256,
+      "file": "dbnotifications/notifications.v",
+      "symbols": [
+        "model_to_proto"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "notification_kind_from_proto",
+      "source_line": 272,
+      "file": "dbnotifications/notifications.v",
+      "symbols": [
+        "notification_kind_from_proto"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 7,
+      "text": "/// Initializes the different kinds of notifications by upserting records for them."
+    },
+    {
+      "source_line": 46,
+      "text": "/// Returns the notifications for the given recipient."
+    },
+    {
+      "source_line": 80,
+      "text": "/// Creates a notification. If `avoid_duplicates` is set to true, then avoid"
+    },
+    {
+      "source_line": 81,
+      "text": "/// creating a new notification if the given recipient already has an"
+    },
+    {
+      "source_line": 82,
+      "text": "/// unread notification with the given kind and entity id."
+    },
+    {
+      "source_line": 125,
+      "text": "/// Remove an unread notification with the given recipient, kind and"
+    },
+    {
+      "source_line": 126,
+      "text": "/// entity id."
+    },
+    {
+      "source_line": 142,
+      "text": "/// Populate the response for the notification with the given kind and"
+    },
+    {
+      "source_line": 143,
+      "text": "/// entity id."
+    },
+    {
+      "source_line": 155,
+      "text": "/// Marks the given notification as read."
+    },
+    {
+      "source_line": 166,
+      "text": "/// Marks the notification with the given ID as read."
+    },
+    {
+      "source_line": 221,
+      "text": "/// Find an unread notification by its recipient, kind and entity id."
+    }
+  ],
+  "v_files": [
+    "dbnotifications/notifications.v",
+    "dbnotifications/source_comments.v"
+  ],
+  "status": "completed",
+  "validation": {
+    "receipt": "docs/top1000_tail20_dbnotifications_validation.json"
+  }
+}

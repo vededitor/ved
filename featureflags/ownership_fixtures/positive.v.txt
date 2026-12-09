@@ -1,0 +1,10 @@
+module main
+import featureflags
+fn take(value featureflags.FeatureFlag) featureflags.FeatureFlag { return value }
+fn read(value &featureflags.FeatureFlag) int { return value.name.len }
+fn main() {
+ value := featureflags.presence_flag('sample'.to_owned())
+ assert read(&value) > 0
+ moved := take(value)
+ assert moved.name.len > 0
+}

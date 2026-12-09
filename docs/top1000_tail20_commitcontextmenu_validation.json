@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 1eb34bd",
+    "revision": "1eb34bd6a8e4f536f27c0c162b6bcd378daaa653",
+    "upstream_modified": false,
+    "executable_sha256": "5b7e37d43da6cba7357028518e98949e26b98f0e7cfe4e4d65e754a65bf5c9ec"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 986,
+      "module": "commitcontextmenu",
+      "source_path": "crates/git_ui/src/commit_context_menu.rs",
+      "source_blob": "568079107435a6a10f71ca90adfd336a18d10b50",
+      "production_functions": 3,
+      "production_comments": 3,
+      "production_lines": 257,
+      "file_sha256": {
+        "commitcontextmenu/menu.v": "69247e324b63ba26e555e50b0462d7598294fd32b710e79190f91ccad90cf5e3",
+        "commitcontextmenu/menu_test.v": "9cb8d698d294fd228a77f854f4dc264e95a83647972687659d066e0c758f60b7",
+        "commitcontextmenu/ownership_fixtures/positive.v.txt": "0d0826c7d6401b5b7b8ef150c5b7a8e70e1ba892a0419ef5f4a525bc4a176e9e",
+        "commitcontextmenu/ownership_fixtures/reject_move.v.txt": "b53c8b8d5a9286add756afaa9d4dec9911be9d49e9ced52582ac0aa2680173de",
+        "commitcontextmenu/source_comments.v": "a517f26b0122b5aef9a37403806bd8501b090e6a79cde86e14bca59f8dd7c613"
+      },
+      "checks": [
+        {
+          "label": "commitcontextmenu_production",
+          "exit_code": 0,
+          "seconds": 2.455,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "commitcontextmenu_menu_test_compile",
+          "exit_code": 0,
+          "seconds": 3.213,
+          "log_sha256": "b53e004a13b1e489845d5aa3c45f6c273d6365a704eb35055fc70b6a87ece8a4"
+        },
+        {
+          "label": "commitcontextmenu_menu_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "commitcontextmenu_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.728,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "commitcontextmenu_positive_run",
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "commitcontextmenu_reject_move_compile",
+          "exit_code": 1,
+          "seconds": 0.301,
+          "log_sha256": "c4ad8f48d3cc28090c03726bdbda47f6d348aedf91af46811f65ac75b36a49e3",
+          "expected_ownership_diagnostic": "build/top1000_tail20_validation/commitcontextmenu/commitcontextmenu_reject_move.v:9:10: error: use of moved value: `value.sha`; move occurs because `value.sha` has type `string`, which does not implement `Copy`; value moved into function `take`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_tail20.py": "151f0fa1005a5cb693e4400cdb49dc30d443917e1d8b4d2849ff5f48aecf224d",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_tail20_selection.json": "d47c0f036aed954f936ba1ca19d4e46781100c0daf3a6576ce796c74b620584c",
+    "docs/commitcontextmenu_translation.json": "a6c4adf4cbd760795031ad2232e9d6e0f0f1caf569d1f28f205f5e7042bb60e8"
+  }
+}

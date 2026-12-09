@@ -1,0 +1,10 @@
+module main
+import commandpalettepersistence
+fn take(value commandpalettepersistence.SerializedCommandUsage) commandpalettepersistence.SerializedCommandUsage { return value }
+fn read(value &commandpalettepersistence.SerializedCommandUsage) int { return value.command_name.len }
+fn main() {
+ value := commandpalettepersistence.SerializedCommandUsage{command_name: 'command'.to_owned()}
+ assert read(&value) > 0
+ moved := take(value)
+ assert moved.command_name.len > 0
+}

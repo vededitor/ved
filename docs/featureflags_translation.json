@@ -1,0 +1,503 @@
+{
+  "module": "featureflags",
+  "rank": 982,
+  "source_path": "crates/feature_flags/src/feature_flags.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "f983917ae2546467948ddb788d92b6e3e038c529",
+  "production_ranges": [
+    [
+      1,
+      296
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "pub trait FeatureFlagValue:\n    Sized + Clone + Eq + Default + std::fmt::Debug + Send + Sync + 'static",
+      "rust": "all_variants",
+      "source_line": 29,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "all_variants"
+      ]
+    },
+    {
+      "rust_owner": "pub trait FeatureFlagValue:\n    Sized + Clone + Eq + Default + std::fmt::Debug + Send + Sync + 'static",
+      "rust": "override_key",
+      "source_line": 32,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "value_override_key"
+      ]
+    },
+    {
+      "rust_owner": "pub trait FeatureFlagValue:\n    Sized + Clone + Eq + Default + std::fmt::Debug + Send + Sync + 'static",
+      "rust": "from_wire",
+      "source_line": 35,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "from_wire"
+      ]
+    },
+    {
+      "rust_owner": "pub trait FeatureFlagValue:\n    Sized + Clone + Eq + Default + std::fmt::Debug + Send + Sync + 'static",
+      "rust": "label",
+      "source_line": 37,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "label"
+      ]
+    },
+    {
+      "rust_owner": "pub trait FeatureFlagValue:\n    Sized + Clone + Eq + Default + std::fmt::Debug + Send + Sync + 'static",
+      "rust": "on_variant",
+      "source_line": 42,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "default_variant"
+      ]
+    },
+    {
+      "rust_owner": "impl std::ops::Deref for PresenceFlag",
+      "rust": "deref",
+      "source_line": 72,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "deref"
+      ]
+    },
+    {
+      "rust_owner": "impl FeatureFlagValue for PresenceFlag",
+      "rust": "all_variants",
+      "source_line": 81,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "presence_all_variants"
+      ]
+    },
+    {
+      "rust_owner": "impl FeatureFlagValue for PresenceFlag",
+      "rust": "override_key",
+      "source_line": 85,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "override_key"
+      ]
+    },
+    {
+      "rust_owner": "impl FeatureFlagValue for PresenceFlag",
+      "rust": "label",
+      "source_line": 92,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "label"
+      ]
+    },
+    {
+      "rust_owner": "impl FeatureFlagValue for PresenceFlag",
+      "rust": "from_wire",
+      "source_line": 99,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "presence_from_wire"
+      ]
+    },
+    {
+      "rust_owner": "impl FeatureFlagValue for PresenceFlag",
+      "rust": "on_variant",
+      "source_line": 103,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "presence_on_variant"
+      ]
+    },
+    {
+      "rust_owner": "pub trait FeatureFlag",
+      "rust": "enabled_for_staff",
+      "source_line": 121,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "enabled_for_staff"
+      ]
+    },
+    {
+      "rust_owner": "pub trait FeatureFlag",
+      "rust": "enabled_for_all",
+      "source_line": 126,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "enabled_for_all"
+      ]
+    },
+    {
+      "rust_owner": "pub trait FeatureFlag",
+      "rust": "watch",
+      "source_line": 134,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "watch"
+      ]
+    },
+    {
+      "rust_owner": "pub trait FeatureFlagViewExt<V: 'static>",
+      "rust": "observe_flag",
+      "source_line": 146,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "observe_flag",
+        "notify"
+      ]
+    },
+    {
+      "rust_owner": "pub trait FeatureFlagViewExt<V: 'static>",
+      "rust": "when_flag_enabled",
+      "source_line": 151,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "when_flag_enabled",
+        "notify"
+      ]
+    },
+    {
+      "rust_owner": "impl<V> FeatureFlagViewExt<V> for Context<'_, V>\nwhere\n    V: 'static,",
+      "rust": "observe_flag",
+      "source_line": 162,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "observe_flag",
+        "notify"
+      ]
+    },
+    {
+      "rust_owner": "impl<V> FeatureFlagViewExt<V> for Context<'_, V>\nwhere\n    V: 'static,",
+      "rust": "when_flag_enabled",
+      "source_line": 177,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "when_flag_enabled",
+        "notify"
+      ]
+    },
+    {
+      "rust_owner": "pub trait FeatureFlagAppExt",
+      "rust": "update_flags",
+      "source_line": 212,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "update_flags"
+      ]
+    },
+    {
+      "rust_owner": "pub trait FeatureFlagAppExt",
+      "rust": "set_staff",
+      "source_line": 213,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "set_staff"
+      ]
+    },
+    {
+      "rust_owner": "pub trait FeatureFlagAppExt",
+      "rust": "has_flag",
+      "source_line": 214,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "has_flag"
+      ]
+    },
+    {
+      "rust_owner": "pub trait FeatureFlagAppExt",
+      "rust": "flag_value",
+      "source_line": 215,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "flag_value"
+      ]
+    },
+    {
+      "rust_owner": "pub trait FeatureFlagAppExt",
+      "rust": "is_staff",
+      "source_line": 216,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "is_staff"
+      ]
+    },
+    {
+      "rust_owner": "pub trait FeatureFlagAppExt",
+      "rust": "feature_flag_overrides_enabled",
+      "source_line": 218,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "feature_flag_overrides_enabled"
+      ]
+    },
+    {
+      "rust_owner": "pub trait FeatureFlagAppExt",
+      "rust": "on_flags_ready",
+      "source_line": 222,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "on_flags_ready",
+        "notify"
+      ]
+    },
+    {
+      "rust_owner": "pub trait FeatureFlagAppExt",
+      "rust": "observe_flag",
+      "source_line": 226,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "observe_flag",
+        "notify"
+      ]
+    },
+    {
+      "rust_owner": "impl FeatureFlagAppExt for App",
+      "rust": "update_flags",
+      "source_line": 232,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "update_flags"
+      ]
+    },
+    {
+      "rust_owner": "impl FeatureFlagAppExt for App",
+      "rust": "set_staff",
+      "source_line": 237,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "set_staff"
+      ]
+    },
+    {
+      "rust_owner": "impl FeatureFlagAppExt for App",
+      "rust": "has_flag",
+      "source_line": 242,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "has_flag"
+      ]
+    },
+    {
+      "rust_owner": "impl FeatureFlagAppExt for App",
+      "rust": "flag_value",
+      "source_line": 248,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "flag_value"
+      ]
+    },
+    {
+      "rust_owner": "impl FeatureFlagAppExt for App",
+      "rust": "is_staff",
+      "source_line": 254,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "is_staff"
+      ]
+    },
+    {
+      "rust_owner": "impl FeatureFlagAppExt for App",
+      "rust": "feature_flag_overrides_enabled",
+      "source_line": 260,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "feature_flag_overrides_enabled"
+      ]
+    },
+    {
+      "rust_owner": "impl FeatureFlagAppExt for App",
+      "rust": "on_flags_ready",
+      "source_line": 265,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "on_flags_ready",
+        "notify"
+      ]
+    },
+    {
+      "rust_owner": "impl FeatureFlagAppExt for App",
+      "rust": "observe_flag",
+      "source_line": 282,
+      "file": "featureflags/feature_flags.v",
+      "symbols": [
+        "observe_flag",
+        "notify"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "// Makes the derive macro's reference to `::feature_flags::FeatureFlagValue`"
+    },
+    {
+      "source_line": 2,
+      "text": "// resolve when the macro is invoked inside this crate itself."
+    },
+    {
+      "source_line": 29,
+      "text": "/// Every possible value for this flag, in the order the UI should display them."
+    },
+    {
+      "source_line": 32,
+      "text": "/// A stable identifier for this variant used when persisting overrides."
+    },
+    {
+      "source_line": 37,
+      "text": "/// Human-readable label for use in the configuration UI."
+    },
+    {
+      "source_line": 42,
+      "text": "/// The variant that represents \"on\" \u2014 what the store resolves to when"
+    },
+    {
+      "source_line": 43,
+      "text": "/// staff rules, `enabled_for_all`, or a server announcement apply."
+    },
+    {
+      "source_line": 44,
+      "text": "///"
+    },
+    {
+      "source_line": 45,
+      "text": "/// For enum flags this is usually the same as [`Default::default`] (the"
+    },
+    {
+      "source_line": 46,
+      "text": "/// variant marked `#[default]` in the derive). [`PresenceFlag`] overrides"
+    },
+    {
+      "source_line": 47,
+      "text": "/// this so that `default() == Off` (the \"unconfigured\" state) but"
+    },
+    {
+      "source_line": 48,
+      "text": "/// `on_variant() == On` (the \"enabled\" state)."
+    },
+    {
+      "source_line": 54,
+      "text": "/// Default value type for simple on/off feature flags."
+    },
+    {
+      "source_line": 55,
+      "text": "///"
+    },
+    {
+      "source_line": 56,
+      "text": "/// The fallback value is [`PresenceFlag::Off`] so that an absent / unknown"
+    },
+    {
+      "source_line": 57,
+      "text": "/// flag reads as disabled; the `on_variant` override pins the \"enabled\""
+    },
+    {
+      "source_line": 58,
+      "text": "/// state to [`PresenceFlag::On`] so staff / server / `enabled_for_all`"
+    },
+    {
+      "source_line": 59,
+      "text": "/// resolution still lights the flag up."
+    },
+    {
+      "source_line": 67,
+      "text": "/// Presence flags deref to a `bool` so call sites can use `if *flag` without"
+    },
+    {
+      "source_line": 68,
+      "text": "/// spelling out the enum variant \u2014 or pass them anywhere a `&bool` is wanted."
+    },
+    {
+      "source_line": 108,
+      "text": "/// To create a feature flag, implement this trait on a trivial type and use it as"
+    },
+    {
+      "source_line": 109,
+      "text": "/// a generic parameter when called [`FeatureFlagAppExt::has_flag`]."
+    },
+    {
+      "source_line": 110,
+      "text": "///"
+    },
+    {
+      "source_line": 111,
+      "text": "/// Feature flags are enabled for members of Zed staff by default. To disable this behavior"
+    },
+    {
+      "source_line": 112,
+      "text": "/// so you can test flags being disabled, set ZED_DISABLE_STAFF=1 in your environment,"
+    },
+    {
+      "source_line": 113,
+      "text": "/// which will force Zed to treat the current user as non-staff."
+    },
+    {
+      "source_line": 117,
+      "text": "/// The type of value this flag can hold. Use [`PresenceFlag`] for simple"
+    },
+    {
+      "source_line": 118,
+      "text": "/// on/off flags."
+    },
+    {
+      "source_line": 121,
+      "text": "/// Returns whether this feature flag is enabled for Zed staff."
+    },
+    {
+      "source_line": 126,
+      "text": "/// Returns whether this feature flag is enabled for everyone."
+    },
+    {
+      "source_line": 127,
+      "text": "///"
+    },
+    {
+      "source_line": 128,
+      "text": "/// This is generally done on the server, but we provide this as a way to entirely enable a feature flag client-side"
+    },
+    {
+      "source_line": 129,
+      "text": "/// without needing to remove all of the call sites."
+    },
+    {
+      "source_line": 134,
+      "text": "/// Subscribes the current view to changes in the feature flag store, so"
+    },
+    {
+      "source_line": 135,
+      "text": "/// that any mutation of flags or overrides will trigger a re-render."
+    },
+    {
+      "source_line": 136,
+      "text": "///"
+    },
+    {
+      "source_line": 137,
+      "text": "/// The returned subscription is immediately detached; use [`observe_flag`]"
+    },
+    {
+      "source_line": 138,
+      "text": "/// directly if you need to hold onto the subscription."
+    },
+    {
+      "source_line": 146,
+      "text": "/// Fires the callback whenever the resolved [`T::Value`] transitions."
+    },
+    {
+      "source_line": 218,
+      "text": "/// Whether feature flag overrides from settings are honored for the"
+    },
+    {
+      "source_line": 219,
+      "text": "/// current user. Overrides are a staff-only affordance."
+    }
+  ],
+  "v_files": [
+    "featureflags/feature_flags.v",
+    "featureflags/source_comments.v"
+  ],
+  "status": "completed",
+  "validation": {
+    "receipt": "docs/top1000_tail20_featureflags_validation.json"
+  }
+}

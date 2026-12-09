@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 1eb34bd",
+    "revision": "1eb34bd6a8e4f536f27c0c162b6bcd378daaa653",
+    "upstream_modified": false,
+    "executable_sha256": "5b7e37d43da6cba7357028518e98949e26b98f0e7cfe4e4d65e754a65bf5c9ec"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 982,
+      "module": "featureflags",
+      "source_path": "crates/feature_flags/src/feature_flags.rs",
+      "source_blob": "f983917ae2546467948ddb788d92b6e3e038c529",
+      "production_functions": 34,
+      "production_comments": 41,
+      "production_lines": 296,
+      "file_sha256": {
+        "featureflags/feature_flags.v": "263a9a9ed1f47187f9275d2ba966f5309cf5a78eabcdeabb83b9296c1d392513",
+        "featureflags/feature_flags_test.v": "7203a3e2bb9c0cf81b6321015cd541959f2a851ba6b5537710d33ad2db7f7cbc",
+        "featureflags/ownership_fixtures/positive.v.txt": "9a9e55aea8c1f860a2ed14e36d7eb4ddee1b1e19b4255ab6792757c342c77ead",
+        "featureflags/ownership_fixtures/reject_move.v.txt": "d3d716b242f75f7d6a1e42499696e6473d052b1f28fbeeadd55226390458b587",
+        "featureflags/source_comments.v": "d6c9360447e23435608a4eba83de70905698aa6d9ef54689af4f7425d367ca03"
+      },
+      "checks": [
+        {
+          "label": "featureflags_production",
+          "exit_code": 0,
+          "seconds": 4.378,
+          "log_sha256": "ce667e192be078f01f4459f4e3aa364d1d84b167249d8ba258a33f05d80084fc"
+        },
+        {
+          "label": "featureflags_feature_flags_test_compile",
+          "exit_code": 0,
+          "seconds": 4.157,
+          "log_sha256": "76f58c15318fbcbefc0dbf0198d9f3487e42c6a64cac9ca7bc673ab5fb98778d"
+        },
+        {
+          "label": "featureflags_feature_flags_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "featureflags_positive_compile",
+          "exit_code": 0,
+          "seconds": 3.972,
+          "log_sha256": "ce667e192be078f01f4459f4e3aa364d1d84b167249d8ba258a33f05d80084fc"
+        },
+        {
+          "label": "featureflags_positive_run",
+          "exit_code": 0,
+          "seconds": 0.003,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "featureflags_reject_move_compile",
+          "exit_code": 1,
+          "seconds": 0.554,
+          "log_sha256": "255d4728bb1cc3ec91cc700a39cae9b94474c73ef4f4f542c030728913a56f72",
+          "expected_ownership_diagnostic": "build/top1000_tail20_validation/featureflags/featureflags_reject_move.v:9:10: error: use of moved value: `value.name`; move occurs because `value.name` has type `string`, which does not implement `Copy`; value moved into function `take`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_tail20.py": "151f0fa1005a5cb693e4400cdb49dc30d443917e1d8b4d2849ff5f48aecf224d",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_tail20_selection.json": "d47c0f036aed954f936ba1ca19d4e46781100c0daf3a6576ce796c74b620584c",
+    "docs/featureflags_translation.json": "9f10a94b6f84615c2821e45e262548a27189eb55cf60c3f7ee3693a10142cb11"
+  }
+}

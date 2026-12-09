@@ -1,0 +1,10 @@
+module main
+import dbnotifications
+fn take(value dbnotifications.Notification) dbnotifications.Notification { return value }
+fn read(value &dbnotifications.Notification) int { return value.kind.len }
+fn main() {
+ value := dbnotifications.Notification{kind: 'Mention'.to_owned(), content: 'body'.to_owned()}
+ assert read(&value) > 0
+ moved := take(value)
+ assert moved.kind.len > 0
+}
