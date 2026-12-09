@@ -1,0 +1,204 @@
+{
+  "module": "onboardingthemepreview",
+  "rank": 874,
+  "source_path": "crates/onboarding/src/theme_preview.rs",
+  "source_blob": "87d718c252acd9a5fe36fac9ce17c9cb097f9335",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      376
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl ThemePreviewTile",
+      "source_line": 46,
+      "file": "onboardingthemepreview/preview.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "style",
+      "rust_owner": "impl ThemePreviewTile",
+      "source_line": 54,
+      "file": "onboardingthemepreview/preview.v",
+      "symbols": [
+        "ThemePreviewTile.style"
+      ]
+    },
+    {
+      "rust": "item_skeleton",
+      "rust_owner": "impl ThemePreviewTile",
+      "source_line": 59,
+      "file": "onboardingthemepreview/preview.v",
+      "symbols": [
+        "item_skeleton"
+      ]
+    },
+    {
+      "rust": "render_sidebar_skeleton_items",
+      "rust_owner": "impl ThemePreviewTile",
+      "source_line": 63,
+      "file": "onboardingthemepreview/preview.v",
+      "symbols": [
+        "render_sidebar_skeleton_items"
+      ]
+    },
+    {
+      "rust": "render_pseudo_code_skeleton",
+      "rust_owner": "impl ThemePreviewTile",
+      "source_line": 82,
+      "file": "onboardingthemepreview/preview.v",
+      "symbols": [
+        "render_pseudo_code_skeleton"
+      ]
+    },
+    {
+      "rust": "render_sidebar",
+      "rust_owner": "impl ThemePreviewTile",
+      "source_line": 157,
+      "file": "onboardingthemepreview/preview.v",
+      "symbols": [
+        "render_sidebar"
+      ]
+    },
+    {
+      "rust": "render_pane",
+      "rust_owner": "impl ThemePreviewTile",
+      "source_line": 176,
+      "file": "onboardingthemepreview/preview.v",
+      "symbols": [
+        "render_pane"
+      ]
+    },
+    {
+      "rust": "render_editor",
+      "rust_owner": "impl ThemePreviewTile",
+      "source_line": 193,
+      "file": "onboardingthemepreview/preview.v",
+      "symbols": [
+        "render_editor"
+      ]
+    },
+    {
+      "rust": "render_borderless",
+      "rust_owner": "impl ThemePreviewTile",
+      "source_line": 212,
+      "file": "onboardingthemepreview/preview.v",
+      "symbols": [
+        "render_borderless"
+      ]
+    },
+    {
+      "rust": "render_border",
+      "rust_owner": "impl ThemePreviewTile",
+      "source_line": 221,
+      "file": "onboardingthemepreview/preview.v",
+      "symbols": [
+        "render_border"
+      ]
+    },
+    {
+      "rust": "render_side_by_side",
+      "rust_owner": "impl ThemePreviewTile",
+      "source_line": 241,
+      "file": "onboardingthemepreview/preview.v",
+      "symbols": [
+        "render_side_by_side"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl RenderOnce for ThemePreviewTile",
+      "source_line": 286,
+      "file": "onboardingthemepreview/preview.v",
+      "symbols": [
+        "ThemePreviewTile.render"
+      ]
+    },
+    {
+      "rust": "scope",
+      "rust_owner": "impl Component for ThemePreviewTile",
+      "source_line": 306,
+      "file": "onboardingthemepreview/preview.v",
+      "symbols": [
+        "scope"
+      ]
+    },
+    {
+      "rust": "name",
+      "rust_owner": "impl Component for ThemePreviewTile",
+      "source_line": 310,
+      "file": "onboardingthemepreview/preview.v",
+      "symbols": [
+        "name"
+      ]
+    },
+    {
+      "rust": "sort_name",
+      "rust_owner": "impl Component for ThemePreviewTile",
+      "source_line": 314,
+      "file": "onboardingthemepreview/preview.v",
+      "symbols": [
+        "sort_name"
+      ]
+    },
+    {
+      "rust": "description",
+      "rust_owner": "impl Component for ThemePreviewTile",
+      "source_line": 318,
+      "file": "onboardingthemepreview/preview.v",
+      "symbols": [
+        "description"
+      ]
+    },
+    {
+      "rust": "preview",
+      "rust_owner": "impl Component for ThemePreviewTile",
+      "source_line": 322,
+      "file": "onboardingthemepreview/preview.v",
+      "symbols": [
+        "preview"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 19,
+      "text": "/// Shows a preview of a theme as an abstract illustration",
+      "file": "onboardingthemepreview/source_comments.v"
+    },
+    {
+      "source_line": 20,
+      "text": "/// of a thumbnail-sized editor.",
+      "file": "onboardingthemepreview/source_comments.v"
+    }
+  ],
+  "v_files": [
+    "onboardingthemepreview/preview.v",
+    "onboardingthemepreview/source_comments.v"
+  ],
+  "ownership": "ThemePreviewTile consumes an Arc theme and the owned style payload. Cloning an Arc adds a shared owner; render produces independently owned nodes with copied scalar colors. Explicit scalar color reconstruction at Arc projection boundaries avoids a conservative borrowed-storage diagnostic without retaining raw references or modifying the compiler. Tests assert that rendering all styles restores each supplied Arc owner count.",
+  "dependency_adapters": "docs/onboardingthemepreview_adapters.md",
+  "validation": {
+    "compiler": "V 0.5.3 cd4d5e1",
+    "compiler_revision": "cd4d5e103842111e1f0c6f21e4f653c71c4e7b2d",
+    "production_flags": [
+      "-ownership",
+      "-gc",
+      "none",
+      "-no-skip-unused",
+      "-W",
+      "-shared"
+    ],
+    "production_build": "passed",
+    "behavior_groups": 3,
+    "behavior_result": "passed",
+    "ownership_positive": "passed",
+    "ownership_negative": "expected use-of-moved-value rejection"
+  }
+}

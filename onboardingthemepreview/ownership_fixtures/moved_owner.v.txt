@@ -1,0 +1,8 @@
+import onboardingthemepreview as preview
+import sync.arc
+fn main() {
+ theme := arc.new(preview.Theme{name: 'owned'.to_owned()})
+ tile := preview.new(theme, 0.42)
+ _ = tile.render(preview.Hsla{})
+ _ = tile.render(preview.Hsla{})
+}

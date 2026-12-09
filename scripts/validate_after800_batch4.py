@@ -135,10 +135,11 @@ def main():
         for test in tests:
             record['behavior_groups'] += len(re.findall(r'^fn test_\w+\(', test.read_text(), re.M))
             binary = build / (module + '_' + test.stem)
-            record['checks'].append(run([str(compiler), *FLAGS, '-o', str(binary), str(test)], binary.name + '_compile'))
+            test_flags = FLAGS + (['-enable-globals'] if '__global' in test.read_text() else [])
+            record['checks'].append(run([str(compiler), *test_flags, '-o', str(binary), str(test)], binary.name + '_compile'))
             record['checks'].append(run([str(binary)], binary.name + '_run'))
             if args.sanitizers:
-                record['checks'].append(run([str(compiler), *FLAGS, '-cflags', '-fsanitize=address,undefined -fno-omit-frame-pointer', '-ldflags', '-fsanitize=address,undefined', '-o', str(binary) + '_asan', str(test)], binary.name + '_asan_compile'))
+                record['checks'].append(run([str(compiler), *test_flags, '-cflags', '-fsanitize=address,undefined -fno-omit-frame-pointer', '-ldflags', '-fsanitize=address,undefined', '-o', str(binary) + '_asan', str(test)], binary.name + '_asan_compile'))
                 record['checks'].append(run([str(binary) + '_asan'], binary.name + '_asan_run'))
         fixtures = sorted((ROOT / module / 'ownership_fixtures').glob('*.v.txt'))
         for fixture in fixtures:

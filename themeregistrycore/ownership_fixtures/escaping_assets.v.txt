@@ -1,0 +1,7 @@
+module main
+import themeregistrycore
+fn escape() &themeregistrycore.AssetSource {
+	registry := themeregistrycore.new(themeregistrycore.AssetSource{files: {'asset': [u8(1)]}})
+	return registry.assets()
+}
+fn main() { println(escape().files.len) }

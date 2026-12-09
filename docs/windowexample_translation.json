@@ -1,0 +1,100 @@
+{
+  "module": "windowexample",
+  "rank": 872,
+  "source_path": "crates/gpui/examples/window.rs",
+  "source_blob": "51dbe7276d9f2e9b57621fcf2b839883929ca62c",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      355
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "button",
+      "rust_owner": "free",
+      "source_line": 17,
+      "file": "windowexample/window.v",
+      "symbols": [
+        "button"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for SubWindow",
+      "source_line": 33,
+      "file": "windowexample/window.v",
+      "symbols": [
+        "SubWindow.render"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for WindowDemo",
+      "source_line": 97,
+      "file": "windowexample/window.v",
+      "symbols": [
+        "WindowDemo.render"
+      ]
+    },
+    {
+      "rust": "run_example",
+      "rust_owner": "free",
+      "source_line": 314,
+      "file": "windowexample/window.v",
+      "symbols": [
+        "run_example"
+      ]
+    },
+    {
+      "rust": "main",
+      "rust_owner": "free",
+      "source_line": 346,
+      "file": "windowexample/window.v",
+      "symbols": [
+        "main_example"
+      ]
+    },
+    {
+      "rust": "start",
+      "rust_owner": "free",
+      "source_line": 352,
+      "file": "windowexample/window.v",
+      "symbols": [
+        "start"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 257,
+      "text": "// Restore the application after 3 seconds",
+      "file": "windowexample/source_comments.v"
+    }
+  ],
+  "v_files": [
+    "windowexample/source_comments.v",
+    "windowexample/window.v"
+  ],
+  "ownership": "Button and WindowView own labels and child descriptors. DeferredWork is pointer-free and copyable; no temporary App/Window borrow escapes into delayed work. Host access is mutable and restricted to each invocation.",
+  "dependency_adapters": "docs/windowexample_adapters.md",
+  "validation": {
+    "compiler": "V 0.5.3 cd4d5e1",
+    "compiler_revision": "cd4d5e103842111e1f0c6f21e4f653c71c4e7b2d",
+    "production_flags": [
+      "-ownership",
+      "-gc",
+      "none",
+      "-no-skip-unused",
+      "-W",
+      "-shared"
+    ],
+    "production_build": "passed",
+    "behavior_groups": 3,
+    "behavior_result": "passed",
+    "ownership_positive": "passed",
+    "ownership_negative": "expected use-of-moved-value rejection"
+  }
+}

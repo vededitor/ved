@@ -1,0 +1,199 @@
+{
+  "module": "windowsmanipulation",
+  "rank": 866,
+  "source_path": "crates/gpui_windows/src/direct_manipulation.rs",
+  "source_blob": "4ad4cc77b3bf21d906eebb5971db4af1de2097f8",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      361
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl DirectManipulationHandler",
+      "source_line": 32,
+      "file": "windowsmanipulation/manipulation.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "set_scale_factor",
+      "rust_owner": "impl DirectManipulationHandler",
+      "source_line": 93,
+      "file": "windowsmanipulation/manipulation.v",
+      "symbols": [
+        "DirectManipulationHandler.set_scale_factor"
+      ]
+    },
+    {
+      "rust": "on_pointer_hit_test",
+      "rust_owner": "impl DirectManipulationHandler",
+      "source_line": 97,
+      "file": "windowsmanipulation/manipulation.v",
+      "symbols": [
+        "DirectManipulationHandler.on_pointer_hit_test"
+      ]
+    },
+    {
+      "rust": "update",
+      "rust_owner": "impl DirectManipulationHandler",
+      "source_line": 108,
+      "file": "windowsmanipulation/manipulation.v",
+      "symbols": [
+        "DirectManipulationHandler.update"
+      ]
+    },
+    {
+      "rust": "drain_events",
+      "rust_owner": "impl DirectManipulationHandler",
+      "source_line": 114,
+      "file": "windowsmanipulation/manipulation.v",
+      "symbols": [
+        "DirectManipulationHandler.drain_events"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for DirectManipulationHandler",
+      "source_line": 120,
+      "file": "windowsmanipulation/manipulation.v",
+      "symbols": [
+        "DirectManipulationHandler.drop"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl DirectManipulationEventHandler",
+      "source_line": 149,
+      "file": "windowsmanipulation/manipulation.v",
+      "symbols": [
+        "new_event_handler"
+      ]
+    },
+    {
+      "rust": "end_gesture",
+      "rust_owner": "impl DirectManipulationEventHandler",
+      "source_line": 166,
+      "file": "windowsmanipulation/manipulation.v",
+      "symbols": [
+        "EventHandler.end_gesture"
+      ]
+    },
+    {
+      "rust": "mouse_position",
+      "rust_owner": "impl DirectManipulationEventHandler",
+      "source_line": 196,
+      "file": "windowsmanipulation/manipulation.v",
+      "symbols": [
+        "EventHandler.mouse_position"
+      ]
+    },
+    {
+      "rust": "OnViewportStatusChanged",
+      "rust_owner": "impl IDirectManipulationViewportEventHandler_Impl for DirectManipulationEventHandler_Impl",
+      "source_line": 208,
+      "file": "windowsmanipulation/manipulation.v",
+      "symbols": [
+        "EventHandler.on_viewport_status_changed"
+      ]
+    },
+    {
+      "rust": "OnViewportUpdated",
+      "rust_owner": "impl IDirectManipulationViewportEventHandler_Impl for DirectManipulationEventHandler_Impl",
+      "source_line": 255,
+      "file": "windowsmanipulation/manipulation.v",
+      "symbols": [
+        "EventHandler.on_viewport_updated"
+      ]
+    },
+    {
+      "rust": "OnContentUpdated",
+      "rust_owner": "impl IDirectManipulationViewportEventHandler_Impl for DirectManipulationEventHandler_Impl",
+      "source_line": 262,
+      "file": "windowsmanipulation/manipulation.v",
+      "symbols": [
+        "EventHandler.on_content_updated"
+      ]
+    },
+    {
+      "rust": "float_equals",
+      "rust_owner": "free",
+      "source_line": 358,
+      "file": "windowsmanipulation/manipulation.v",
+      "symbols": [
+        "float_equals"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 16,
+      "text": "/// Default viewport size in pixels. The actual content size doesn't matter"
+    },
+    {
+      "source_line": 17,
+      "text": "/// because we're using the viewport only for gesture recognition, not for"
+    },
+    {
+      "source_line": 18,
+      "text": "/// visual output."
+    },
+    {
+      "source_line": 218,
+      "text": "// A new gesture interrupted inertia, so end the old sequence."
+    },
+    {
+      "source_line": 226,
+      "text": "// Reset the content transform so the viewport is ready for the next gesture."
+    },
+    {
+      "source_line": 227,
+      "text": "// ZoomToRect triggers a second RUNNING -> READY cycle, so prevent an infinite loop here."
+    },
+    {
+      "source_line": 269,
+      "text": "// Get the 6-element content transform: [scale, 0, 0, scale, tx, ty]"
+    },
+    {
+      "source_line": 298,
+      "text": "// Direct Manipulation reports both translation and scale in every content update."
+    },
+    {
+      "source_line": 299,
+      "text": "// Translation values can shift during a pinch due to the zoom center shifting."
+    },
+    {
+      "source_line": 300,
+      "text": "// We classify each gesture as either scroll or pinch and only emit one type of event."
+    },
+    {
+      "source_line": 301,
+      "text": "// We allow Scroll -> Pinch (a pinch can start with a small pan) but not the reverse."
+    }
+  ],
+  "integration_boundaries": [
+    "Typed Win32/COM request and event-registration adapter with owned host lease and native object Drop.",
+    "Arc shared state replaces Rc/RefCell; content adapter returns native transform or error before processing."
+  ],
+  "validation": {
+    "compiler_version": "V 0.5.3 cd4d5e1",
+    "compiler_revision": "cd4d5e103842111e1f0c6f21e4f653c71c4e7b2d",
+    "production_flags": [
+      "-ownership",
+      "-gc",
+      "none",
+      "-W",
+      "-no-skip-unused",
+      "-shared"
+    ],
+    "production_compiled": true,
+    "behavior_tests_passed": true,
+    "native_final_release_passed": true,
+    "positive_ownership_passed": true,
+    "rejected_fixture": "backend_move.v.txt"
+  }
+}

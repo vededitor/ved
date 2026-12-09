@@ -1,0 +1,7 @@
+import windowexample
+fn take(value windowexample.Button) { assert value.text.len > 0 }
+fn main() {
+ value := windowexample.button('owned'.to_owned(), .close, windowexample.WindowOptions{}, windowexample.SubWindow{})
+ take(value)
+ take(value)
+}

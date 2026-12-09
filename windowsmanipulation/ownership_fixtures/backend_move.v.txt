@@ -1,0 +1,9 @@
+module main
+import windowsmanipulation as w
+import sync.arc
+fn main() {
+	backend := w.Backend{owner: arc.new(w.HostLease{id: 1})}
+	events := w.new_event_handler(backend, 0, 1)
+	assert events.drain_events().len == 0
+	println(backend.owner.strong_count()) // expected: use of moved value: `backend`
+}

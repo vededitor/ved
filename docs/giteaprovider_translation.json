@@ -1,0 +1,150 @@
+{
+  "module": "giteaprovider",
+  "rank": 877,
+  "source_path": "crates/git_hosting_providers/src/providers/gitea.rs",
+  "source_blob": "6196e56b96cfacc5164977d0c2a10b7c7eb79f57",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      214
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl Gitea",
+      "source_line": 35,
+      "file": "giteaprovider/provider.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "public_instance",
+      "rust_owner": "impl Gitea",
+      "source_line": 42,
+      "file": "giteaprovider/provider.v",
+      "symbols": [
+        "public_instance"
+      ]
+    },
+    {
+      "rust": "from_remote_url",
+      "rust_owner": "impl Gitea",
+      "source_line": 46,
+      "file": "giteaprovider/provider.v",
+      "symbols": [
+        "from_remote_url"
+      ]
+    },
+    {
+      "rust": "fetch_gitea_commit_author",
+      "rust_owner": "impl Gitea",
+      "source_line": 65,
+      "file": "giteaprovider/provider.v",
+      "symbols": [
+        "Gitea.fetch_gitea_commit_author"
+      ]
+    },
+    {
+      "rust": "name",
+      "rust_owner": "impl GitHostingProvider for Gitea",
+      "source_line": 109,
+      "file": "giteaprovider/provider.v",
+      "symbols": [
+        "Gitea.name"
+      ]
+    },
+    {
+      "rust": "base_url",
+      "rust_owner": "impl GitHostingProvider for Gitea",
+      "source_line": 113,
+      "file": "giteaprovider/provider.v",
+      "symbols": [
+        "Gitea.base_url"
+      ]
+    },
+    {
+      "rust": "supports_avatars",
+      "rust_owner": "impl GitHostingProvider for Gitea",
+      "source_line": 117,
+      "file": "giteaprovider/provider.v",
+      "symbols": [
+        "Gitea.supports_avatars"
+      ]
+    },
+    {
+      "rust": "format_line_number",
+      "rust_owner": "impl GitHostingProvider for Gitea",
+      "source_line": 121,
+      "file": "giteaprovider/provider.v",
+      "symbols": [
+        "Gitea.format_line_number"
+      ]
+    },
+    {
+      "rust": "format_line_numbers",
+      "rust_owner": "impl GitHostingProvider for Gitea",
+      "source_line": 125,
+      "file": "giteaprovider/provider.v",
+      "symbols": [
+        "Gitea.format_line_numbers"
+      ]
+    },
+    {
+      "rust": "parse_remote_url",
+      "rust_owner": "impl GitHostingProvider for Gitea",
+      "source_line": 129,
+      "file": "giteaprovider/provider.v",
+      "symbols": [
+        "Gitea.parse_remote_url"
+      ]
+    },
+    {
+      "rust": "build_commit_permalink",
+      "rust_owner": "impl GitHostingProvider for Gitea",
+      "source_line": 147,
+      "file": "giteaprovider/provider.v",
+      "symbols": [
+        "Gitea.build_commit_permalink"
+      ]
+    },
+    {
+      "rust": "build_permalink",
+      "rust_owner": "impl GitHostingProvider for Gitea",
+      "source_line": 160,
+      "file": "giteaprovider/provider.v",
+      "symbols": [
+        "Gitea.build_permalink"
+      ]
+    },
+    {
+      "rust": "commit_author_avatar_url",
+      "rust_owner": "impl GitHostingProvider for Gitea",
+      "source_line": 180,
+      "file": "giteaprovider/provider.v",
+      "symbols": [
+        "Gitea.commit_author_avatar_url"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 52,
+      "text": "// TODO: detecting self hosted instances by checking whether \"gitea\" is in the url or not"
+    },
+    {
+      "source_line": 53,
+      "text": "// is not very reliable. See https://github.com/zed-industries/zed/issues/26393 for more"
+    },
+    {
+      "source_line": 54,
+      "text": "// information."
+    }
+  ],
+  "integration_boundaries": [
+    "Owned HttpRequest/HttpResponse transport callback retained by Arc; callback honors redirects and returns a fully read body.",
+    "Provider implements HTTP-status/error/UTF-8/JSON/avatar logic; native asynchronous scheduling is a transport attachment."
+  ]
+}

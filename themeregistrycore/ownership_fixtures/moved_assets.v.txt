@@ -1,0 +1,8 @@
+module main
+import themeregistrycore
+fn main() {
+	assets := themeregistrycore.AssetSource{files: {'a': [u8(1)]}}
+	registry := themeregistrycore.new(assets)
+	println(assets.files.len)
+	println(registry.list_names())
+}

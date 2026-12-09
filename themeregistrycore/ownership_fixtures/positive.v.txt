@@ -1,0 +1,8 @@
+module main
+import themeregistrycore
+fn main() {
+	registry := themeregistrycore.default_registry()
+	copy := registry.clone()
+	copy.insert_themes([themeregistrycore.Theme{name: 'Mine'.to_owned()}])
+	assert registry.list_names() == ['Mine', 'One Dark']
+}

@@ -1,0 +1,12 @@
+module main
+import windowsmanipulation as w
+import sync.arc
+fn call(_ &w.HostLease, request &w.Request) !w.Reply { return w.Reply{point: request.point} }
+fn main() {
+	backend := w.Backend{owner: arc.new(w.HostLease{id: 1}), invoke: call}
+	events := w.new_event_handler(backend, 0, 1)
+	shared_events := events.clone()
+	events.on_content_updated(w.Content{transform: [f32(1), 0, 0, 1, 4, 6]!}) or { panic(err) }
+	assert shared_events.drain_events()[0].delta.x == 4
+	assert events.drain_events().len == 0
+}

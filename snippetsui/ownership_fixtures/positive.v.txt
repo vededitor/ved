@@ -1,0 +1,6 @@
+import snippetsui
+fn main() {
+ scope := snippetsui.ScopeName{value: 'global'.to_owned()}
+ file := snippetsui.scope_file_name(scope)
+ assert file.with_extension() == 'snippets.json'
+}

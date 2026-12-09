@@ -1,0 +1,8 @@
+import onboardingthemepreview as preview
+import sync.arc
+fn main() {
+ theme := arc.new(preview.Theme{name: 'owned'.to_owned()})
+ node := preview.new(theme.clone(), 0.42).render(preview.Hsla{})
+ assert node.children.len == 1
+ assert theme.strong_count() == 1
+}

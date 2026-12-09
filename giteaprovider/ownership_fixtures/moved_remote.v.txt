@@ -1,0 +1,9 @@
+module main
+import giteaprovider
+fn main() {
+	provider := giteaprovider.public_instance()
+	remote := giteaprovider.ParsedGitRemote{owner: 'owner', repo: 'repo'}
+	url := provider.build_permalink(remote, giteaprovider.BuildPermalinkParams{sha: 'abc', path: 'file'})
+	println(url.str())
+	println(remote.owner)
+}

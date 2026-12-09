@@ -1,0 +1,9 @@
+module main
+import giteaprovider
+fn main() {
+	provider := giteaprovider.public_instance()
+	name := provider.name()
+	url := provider.base_url()
+	assert provider.name() == name
+	assert url.str() == 'https://gitea.com/'
+}
