@@ -180,6 +180,34 @@ fn check_live_macos_appearance(mut editor editorui.Editor, directory &string) ! 
 	println('editor integration: AppKit switches light and dark editor appearance and uses distinct buffer and UI fonts')
 }
 
+fn check_live_project_paste(directory &string) ! {
+	project := os.join_path(*directory, 'AppKit project paste')
+	destination := os.join_path(project, 'target')
+	os.mkdir_all(destination)!
+	original := os.join_path(project, 'notes.txt')
+	os.write_file(original, 'saved notes')!
+	window := platform.open('Zed V project paste test', 740, 420)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), window, 740, 420)!
+	defer { editor.window.drop() }
+	editor.open_path(project.clone())!
+	editor.open_path(original.clone())!
+	reveal_active_project_file(mut editor)
+	editor.frame()!
+	C.zp_test_use_private_clipboard()
+	defer { C.zp_test_release_private_clipboard() }
+	assert C.zp_test_post_key(c'c', 8, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	canonical := os.real_path(original)
+	assert C.zp_test_clipboard_matches(canonical.str) != 0
+	send(mut editor, platform.key_home, 0, '')
+	assert C.zp_test_post_key(c'v', 9, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.project_duplicate_pending()
+	wait_for_project_duplicate(mut editor)!
+	assert os.read_file(os.join_path(destination, 'notes.txt'))! == 'saved notes'
+	println('editor integration: native AppKit project Copy and Paste copy a file into the selected folder')
+}
+
 fn check_live_copy_paths(directory &string) ! {
 	project := os.join_path(*directory, 'AppKit path clipboard project')
 	os.mkdir(project)!

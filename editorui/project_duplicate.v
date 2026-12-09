@@ -2,6 +2,7 @@
 module editorui
 
 import editorapp
+import os
 
 pub fn (editor &Editor) project_duplicate_pending() bool {
 	return editor.project_duplicates.len > 0
@@ -21,13 +22,44 @@ fn (mut editor Editor) duplicate_project_entry() ! {
 		return error('Select a project file or folder to duplicate.')
 	}
 	editor.cancel_project_expansion()
-	mut reserved_paths := []string{cap: editor.tabs.len}
+	reserved_paths := editor.project_copy_reserved_paths()
 	defer { drop_owned(reserved_paths) }
+	job := editor.project.tree.begin_duplicate_entry(index, &reserved_paths)!
+	editor.queue_project_copy(job)
+}
+
+fn (mut editor Editor) copy_project_entry() ! {
+	if !editor.project.focused { return error('Select a file or folder in the project sidebar first.') }
+	source := editor.project.tree.copy_entry_source(editor.project.selected)!
+	if !editor.window.is_headless() {
+		editor.window.set_clipboard(&source.entry.path) or {
+			drop_owned(source)
+			return err
+		}
+	}
+	editor.project_copy_source = source
+	editor.report('Copied ' + editor.project_copy_source.entry.path)
+}
+
+fn (mut editor Editor) paste_project_entry(index int) ! {
+	if !editor.project.focused { return error('Select a destination in the project sidebar first.') }
+	editor.cancel_project_expansion()
+	reserved_paths := editor.project_copy_reserved_paths()
+	defer { drop_owned(reserved_paths) }
+	job := editor.project.tree.begin_paste_entry(&editor.project_copy_source, index, &reserved_paths)!
+	editor.queue_project_copy(job)
+}
+
+fn (editor &Editor) project_copy_reserved_paths() []string {
+	mut reserved_paths := []string{cap: editor.tabs.len}
 	for tab in 0 .. editor.tabs.len {
 		path := &editor.tabs[tab].document.path
 		if path.len > 0 { reserved_paths << path.clone() }
 	}
-	job := editor.project.tree.begin_duplicate_entry(index, &reserved_paths)!
+	return reserved_paths
+}
+
+fn (mut editor Editor) queue_project_copy(job editorapp.ProjectDuplicate) {
 	editor.project_duplicates << job
 	editor.follow_project_duplicate = editor.project_duplicates.len - 1
 	editor.needs_redraw = true
@@ -57,17 +89,29 @@ fn (mut editor Editor) remove_project_duplicate(job_index int) {
 fn (mut editor Editor) complete_project_duplicate(job_index int) bool {
 	same_project := editor.project_duplicates[job_index].root == editor.project.tree.root
 	index := editor.project.selected
+	selection := editor.project_entry_path(index)
+	defer { drop_owned(selection) }
 	followed := editor.follow_project_duplicate or { -1 }
 	show_copy := followed == job_index && same_project && editor.project.focused
-		&& editor.prompt == .none && editor.pending == .none && index < editor.project.tree.entries.len
-		&& editor.project.tree.entries[index].path == editor.project_duplicates[job_index].source_path
+		&& editor.prompt == .none && editor.pending == .none
+		&& selection == editor.project_duplicates[job_index].selection_path
 	folder := editor.project_duplicates[job_index].folder
+	pasted := editor.project_duplicates[job_index].pasted
 	target := editor.project_duplicates[job_index].result() or {
 		editor.remove_project_duplicate(job_index)
 		editor.show_project_copy_error(err.msg())
 		return false
 	}
 	defer { drop_owned(target) }
+	rename := if pasted {
+		source_name := os.file_name(editor.project_duplicates[job_index].source_path)
+		defer { drop_owned(source_name) }
+		copy_name := os.file_name(target.path)
+		defer { drop_owned(copy_name) }
+		source_name != copy_name
+	} else {
+		true
+	}
 	editor.remove_project_duplicate(job_index)
 	in_project := if relative := editor.project.tree.relative_path(&target.path) {
 		drop_owned(relative)
@@ -81,15 +125,16 @@ fn (mut editor Editor) complete_project_duplicate(job_index int) bool {
 		}
 		return same_project || in_project
 	}
-	editor.present_project_duplicate(&target, index, folder) or { editor.show_project_copy_error(err.msg()) }
+	if folder && !pasted && !editor.project.tree.entries[index].expanded {
+		editor.project.tree.toggle(index) or {}
+	}
+	editor.present_project_copy(&target, folder, rename) or { editor.show_project_copy_error(err.msg()) }
 	return false
 }
 
-fn (mut editor Editor) present_project_duplicate(target &editorapp.ProjectEntryTarget, index int, folder bool) ! {
+fn (mut editor Editor) present_project_copy(target &editorapp.ProjectEntryTarget, folder bool, rename bool) ! {
 	mut open_error := ''.to_owned()
-	if folder {
-		if !editor.project.tree.entries[index].expanded { editor.project.tree.toggle(index) or {} }
-	} else {
+	if !folder {
 		editor.open_file(target.path.clone(), false, none) or {
 			open_error = 'Created the copy but could not open it. ${err.msg()}'
 		}
@@ -102,6 +147,10 @@ fn (mut editor Editor) present_project_duplicate(target &editorapp.ProjectEntryT
 	editor.project.selected = entry
 	editor.rebuild_project_rows()
 	editor.reveal_project_selection()
-	editor.begin_project_move(false)
+	if rename {
+		editor.begin_project_move(false)
+	} else if !folder {
+		editor.focus_document()
+	}
 	if open_error.len > 0 { editor.show_project_copy_error(open_error) }
 }

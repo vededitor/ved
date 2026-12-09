@@ -186,6 +186,50 @@ fn test_duplicate_project_entry_resolves_moved_parent() {
 	assert tree.relative_path(&external.path) == none
 }
 
+fn test_paste_project_folder_keeps_existing_destinations_and_rejects_stale_sources() {
+	root := document_test_directory()
+	defer { os.rmdir_all(root) or {} }
+	source := os.join_path(root, 'assets')
+	child := os.join_path(source, '資料')
+	destination := os.join_path(root, 'target')
+	os.mkdir_all(child) or { panic(err) }
+	os.write_file(os.join_path(child, 'notes.txt'), 'nested original') or { panic(err) }
+	stage := os.join_path(child, '.zed-v-copy-12-34')
+	os.mkdir(stage) or { panic(err) }
+	os.write_file(os.join_path(stage, 'unpublished.txt'), 'pending copy') or { panic(err) }
+	os.mkdir_all(os.join_path(destination, 'assets')) or { panic(err) }
+	os.write_file(os.join_path(destination, 'assets', 'keep.txt'), 'keep') or { panic(err) }
+	mut tree := open_project_tree(root.clone()) or { panic(err) }
+	clipboard := tree.copy_entry_source(0) or { panic(err) }
+	defer { drop_owned(clipboard) }
+	reserved := []string{}
+	tree.toggle(0) or { panic(err) }
+	if recursive := tree.begin_paste_entry(&clipboard, 1, &reserved) {
+		drop_owned(recursive)
+		panic('Expected a paste into the source subtree to fail')
+	}
+	job := tree.begin_paste_entry(&clipboard, 2, &reserved) or { panic(err) }
+	defer { drop_owned(job) }
+	C.zed_v_wait_project_duplicate(job.worker.handle)
+	result := job.result() or { panic(err) }
+	defer { drop_owned(result) }
+	assert result.path == os.join_path(destination, 'assets copy')
+	assert os.read_file(os.join_path(result.path, '資料', 'notes.txt')) or { panic(err) } == 'nested original'
+	assert !os.exists(os.join_path(result.path, '資料', '.zed-v-copy-12-34'))
+	assert os.read_file(os.join_path(destination, 'assets', 'keep.txt')) or { panic(err) } == 'keep'
+
+	os.rename(source, os.join_path(root, 'previous-assets')) or { panic(err) }
+	os.mkdir(source) or { panic(err) }
+	stale := tree.begin_paste_entry(&clipboard, 2, &reserved) or { panic(err) }
+	defer { drop_owned(stale) }
+	C.zed_v_wait_project_duplicate(stale.worker.handle)
+	if unexpected := stale.result() {
+		drop_owned(unexpected)
+		panic('Expected a paste from a replaced source to fail')
+	}
+	assert !os.exists(os.join_path(destination, 'assets copy 1'))
+}
+
 fn test_project_rename_checks_names_and_preserves_expanded_branches() {
 	root := document_test_directory()
 	defer { os.rmdir_all(root) or {} }

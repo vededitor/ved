@@ -101,6 +101,7 @@ mut:
 	document_drag_scroll DocumentDragScroll
 	scrollbar_drag    ?ScrollbarDrag
 	project           ProjectSidebar
+	project_copy_source editorapp.ProjectCopySource
 	project_duplicates []editorapp.ProjectDuplicate
 	follow_project_duplicate ?int
 	project_copy_error string

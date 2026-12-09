@@ -13,6 +13,7 @@ struct ContextMenuItem {
 
 const copy_path_menu_item = ContextMenuItem{ .copy_path, 'Copy Path' }
 const copy_relative_path_menu_item = ContextMenuItem{ .copy_relative_path, 'Copy Relative Path' }
+const paste_project_menu_item = ContextMenuItem{ .paste_project_entry, 'Paste' }
 
 const project_menu_items = [
 	ContextMenuItem{ .new_project_file, 'New File…' },
@@ -20,6 +21,8 @@ const project_menu_items = [
 	ContextMenuItem{ .rename_project_entry, 'Rename…' },
 	ContextMenuItem{ .move_project_entry, 'Move…' },
 	ContextMenuItem{ .duplicate_project_entry, 'Duplicate' },
+	ContextMenuItem{ .copy_project_entry, 'Copy' },
+	paste_project_menu_item,
 	copy_path_menu_item,
 	copy_relative_path_menu_item,
 ]
@@ -176,7 +179,10 @@ fn (editor &Editor) context_menu_base_count() int {
 	}
 	if editor.prompt == .document_menu { return document_menu_items.len }
 	target := editor.context_menu.target
-	if target < 0 { return 2 + project_branch_menu_items.len }
+	if target < 0 {
+		paste := editor.project.tree.root.len > 0 && editor.project_copy_source.entry.path.len > 0
+		return 2 + project_branch_menu_items.len + int(paste)
+	}
 	if !editor.project_menu_has_branch(target) { return project_menu_items.len }
 	folding := editor.project_folder_folding_command(target) != none
 	return project_menu_items.len + project_branch_menu_items.len + 1 + int(folding)
@@ -192,6 +198,7 @@ fn (editor &Editor) project_menu_has_branch(target int) bool {
 
 fn (editor &Editor) project_menu_item(target int, index int) ContextMenuItem {
 	if target < 0 {
+		if index == 2 + project_branch_menu_items.len { return paste_project_menu_item }
 		return if index < 2 { project_menu_items[index] } else { project_branch_menu_items[index - 2] }
 	}
 	if !editor.project_menu_has_branch(target) || index < 4 { return project_menu_items[index] }
@@ -234,6 +241,9 @@ fn (editor &Editor) context_menu_item(index int) ContextMenuItem {
 }
 
 fn (editor &Editor) context_menu_enabled(index int) bool {
+	if editor.prompt == .project_menu && editor.context_menu_item(index).command == .paste_project_entry {
+		return editor.project_copy_source.entry.path.len > 0
+	}
 	return editor.prompt != .document_menu || !editor.tabs[editor.active_tab].document.read_only
 		|| document_menu_items[index].command in [.copy, .select_all]
 }
@@ -355,6 +365,10 @@ fn (mut editor Editor) run_context_menu_item(index int) ! {
 	command := editor.context_menu_item(index).command
 	editor.dismiss_prompt()
 	editor.status = ''
+	if command == .paste_project_entry {
+		editor.paste_project_entry(target) or { editor.report(err.msg()) }
+		return
+	}
 	if command == .reveal_in_finder {
 		path := if kind == .tab_menu {
 			editor.tabs[target].document.path.clone()

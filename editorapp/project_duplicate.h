@@ -7,6 +7,7 @@
 #include <limits.h>
 #include <pthread.h>
 #include <stdatomic.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -69,10 +70,22 @@ static int zed_v_copy_regular_file(int source_parent, const char *source,
 }
 
 static int zed_v_copy_project_item(int source_parent, const char *source,
-                                   int destination_parent, const char *destination);
+                                   int destination_parent, const char *destination,
+                                   const struct stat *stage);
+
+static int zed_v_is_copy_stage_name(const char *name) {
+    static const char prefix[] = ".zed-v-copy-";
+    static const char digits[] = "0123456789";
+    if (strncmp(name, prefix, sizeof(prefix) - 1) != 0) return 0;
+    const char *pid = name + sizeof(prefix) - 1;
+    const char *separator = pid + strspn(pid, digits);
+    return separator != pid && *separator == '-' && separator[1] &&
+           separator[1 + strspn(separator + 1, digits)] == '\0';
+}
 
 static int zed_v_copy_project_directory(int source_parent, const char *source,
-                                        int destination_parent, const char *destination, mode_t mode) {
+                                        int destination_parent, const char *destination, mode_t mode,
+                                        const struct stat *stage) {
     int input = zed_v_open_copy_directory(source_parent, source);
     if (input < 0) return -1;
     DIR *directory = fdopendir(input);
@@ -97,7 +110,8 @@ static int zed_v_copy_project_directory(int source_parent, const char *source,
                 }
                 const char *name = entry->d_name;
                 if (strcmp(name, ".") == 0 || strcmp(name, "..") == 0) continue;
-                result = zed_v_copy_project_item(input, name, output, name);
+                if (zed_v_is_copy_stage_name(name)) continue;
+                result = zed_v_copy_project_item(input, name, output, name, stage);
             }
             if (result == 0) result = fchmod(output, mode & 0777);
             int saved = errno;
@@ -112,14 +126,18 @@ static int zed_v_copy_project_directory(int source_parent, const char *source,
 }
 
 static int zed_v_copy_project_item(int source_parent, const char *source,
-                                   int destination_parent, const char *destination) {
+                                   int destination_parent, const char *destination,
+                                   const struct stat *stage) {
     struct stat metadata;
     if (fstatat(source_parent, source, &metadata, AT_SYMLINK_NOFOLLOW) != 0) return -1;
+    // A directory can move during a copy. Never recurse into this job's stage.
+    if (metadata.st_dev == stage->st_dev && metadata.st_ino == stage->st_ino) return 0;
     if (S_ISREG(metadata.st_mode)) {
         return zed_v_copy_regular_file(source_parent, source, destination_parent, destination);
     }
     if (S_ISDIR(metadata.st_mode)) {
-        return zed_v_copy_project_directory(source_parent, source, destination_parent, destination, metadata.st_mode);
+        return zed_v_copy_project_directory(source_parent, source, destination_parent, destination,
+                                             metadata.st_mode, stage);
     }
     if (S_ISLNK(metadata.st_mode)) {
         char link[PATH_MAX + 1];
@@ -179,11 +197,15 @@ static int zed_v_open_duplicate_stage(int parent, char *stage, size_t capacity) 
 typedef struct {
     pthread_t thread;
     atomic_int ready;
+    int source_parent;
     int parent;
     int folder;
+    int keep_original_name;
     int stem_size;
     int error;
     int joined;
+    uint64_t device;
+    uint64_t inode;
     char *source;
     char *reserved;
     char *destination;
@@ -196,17 +218,53 @@ static int zed_v_duplicate_name_reserved(const char *reserved, const char *name)
     return 0;
 }
 
+static int zed_v_project_copy_parent_check(int parent, const struct stat *source) {
+    int directory = fcntl(parent, F_DUPFD_CLOEXEC, 0);
+    if (directory < 0) return errno;
+    int error = 0;
+    for (;;) {
+        struct stat child, ancestor;
+        if (fstat(directory, &child) != 0) { error = errno; break; }
+        if (child.st_dev == source->st_dev && child.st_ino == source->st_ino) { error = EINVAL; break; }
+        int next = zed_v_open_copy_directory(directory, "..");
+        if (next < 0) { error = errno; break; }
+        close(directory);
+        directory = next;
+        if (fstat(directory, &ancestor) != 0) { error = errno; break; }
+        if (ancestor.st_dev == child.st_dev && ancestor.st_ino == child.st_ino) break;
+    }
+    close(directory);
+    return error;
+}
+
+static int zed_v_project_copy_source_check(const ZedVProjectDuplicate *job) {
+    struct stat source;
+    if (fstatat(job->source_parent, job->source, &source, AT_SYMLINK_NOFOLLOW) != 0) return errno;
+    if (job->inode && (job->device != (uint64_t)source.st_dev || job->inode != (uint64_t)source.st_ino)) {
+        return ESTALE;
+    }
+    if (job->folder) {
+        if (!S_ISDIR(source.st_mode)) return ENOTDIR;
+        return job->keep_original_name ? zed_v_project_copy_parent_check(job->parent, &source) : 0;
+    }
+    return (S_ISREG(source.st_mode) || S_ISLNK(source.st_mode)) ? 0 : EINVAL;
+}
+
 static void *zed_v_run_project_duplicate(void *argument) {
     ZedVProjectDuplicate *job = argument;
     const char *extension = job->source + job->stem_size;
     size_t capacity = strlen(job->source) + 32;
     char stage[64];
     int staging = -1;
-    for (unsigned int number = 0;; ++number) {
-        if (number == 0) {
+    job->error = zed_v_project_copy_source_check(job);
+    for (unsigned int number = 0; !job->error; ++number) {
+        if (job->keep_original_name && number == 0) {
+            snprintf(job->destination, capacity, "%s", job->source);
+        } else if (number == (unsigned int)job->keep_original_name) {
             snprintf(job->destination, capacity, "%.*s copy%s", job->stem_size, job->source, extension);
         } else {
-            snprintf(job->destination, capacity, "%.*s copy %u%s", job->stem_size, job->source, number, extension);
+            snprintf(job->destination, capacity, "%.*s copy %u%s", job->stem_size, job->source,
+                     number - job->keep_original_name, extension);
         }
         if (zed_v_duplicate_name_reserved(job->reserved, job->destination)) continue;
         struct stat metadata;
@@ -217,7 +275,9 @@ static void *zed_v_run_project_duplicate(void *argument) {
         }
         if (staging < 0) {
             staging = zed_v_open_duplicate_stage(job->parent, stage, sizeof(stage));
-            if (staging < 0 || zed_v_copy_project_item(job->parent, job->source, staging, "entry") != 0) {
+            struct stat identity;
+            if (staging < 0 || fstat(staging, &identity) != 0 ||
+                zed_v_copy_project_item(job->source_parent, job->source, staging, "entry", &identity) != 0) {
                 job->error = errno;
                 break;
             }
@@ -238,8 +298,10 @@ static void *zed_v_run_project_duplicate(void *argument) {
     return NULL;
 }
 
-static ZedVProjectDuplicate *zed_v_start_project_duplicate(int parent, const char *source, int stem_size,
-                                                          int folder, const char *reserved, int reserved_size) {
+static ZedVProjectDuplicate *zed_v_start_project_duplicate(int source_parent, int parent, const char *source,
+                                                          int stem_size, int folder, int keep_original_name,
+                                                          uint64_t device, uint64_t inode,
+                                                          const char *reserved, int reserved_size) {
     ZedVProjectDuplicate *job = calloc(1, sizeof(*job));
     if (!job) return NULL;
     job->parent = fcntl(parent, F_DUPFD_CLOEXEC, 0);
@@ -249,7 +311,18 @@ static ZedVProjectDuplicate *zed_v_start_project_duplicate(int parent, const cha
         errno = error;
         return NULL;
     }
+    job->source_parent = fcntl(source_parent, F_DUPFD_CLOEXEC, 0);
+    if (job->source_parent < 0) {
+        int error = errno;
+        close(job->parent);
+        free(job);
+        errno = error;
+        return NULL;
+    }
     job->folder = folder;
+    job->keep_original_name = keep_original_name;
+    job->device = device;
+    job->inode = inode;
     job->stem_size = stem_size;
     job->source = strdup(source);
     job->reserved = malloc((size_t)reserved_size + 1);
@@ -263,6 +336,7 @@ static ZedVProjectDuplicate *zed_v_start_project_duplicate(int parent, const cha
         if (error == 0) return job;
     }
     close(job->parent);
+    close(job->source_parent);
     free(job->source);
     free(job->reserved);
     free(job->destination);
@@ -320,6 +394,7 @@ static void zed_v_wait_project_duplicate(ZedVProjectDuplicate *job) {
 static void zed_v_free_project_duplicate(ZedVProjectDuplicate *job) {
     zed_v_wait_project_duplicate(job);
     close(job->parent);
+    close(job->source_parent);
     free(job->source);
     free(job->reserved);
     free(job->destination);

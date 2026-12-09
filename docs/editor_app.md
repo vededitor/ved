@@ -778,6 +778,12 @@ appended to the name and a number if needed. You can start another copy while
 one is running. If you stay on the latest request's original selection, a file
 copy opens in a tab using the saved contents and the copy's name is selected
 for editing. Escape keeps the generated name.
+
+Choose **Copy** on a sidebar file or folder, then **Paste** on the destination.
+Use Command+C and Command+V on macOS or Ctrl+C and Ctrl+V on Linux while the
+sidebar has focus. Pasting on a file uses its parent folder. A paste keeps
+the source name when it is available and offers a rename when it generates a
+copy name. Copies use saved contents and run in the background.
 The status bar tracks copies in progress, and a failed copy opens a
 dismissible notification.
 

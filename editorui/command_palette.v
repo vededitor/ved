@@ -27,6 +27,8 @@ const command_specs = [
 	CommandSpec{ .new_project_file, 'New File in Project', '' },
 	CommandSpec{ .new_project_folder, 'New Folder in Project', '' },
 	CommandSpec{ .duplicate_project_entry, 'Duplicate Project Entry', '' },
+	CommandSpec{ .copy_project_entry, 'Copy Project Entry', 'Ctrl+C' },
+	CommandSpec{ .paste_project_entry, 'Paste Project Entry', 'Ctrl+V' },
 	CommandSpec{ .rename_project_entry, 'Rename Project Entry', 'F2' },
 	CommandSpec{ .move_project_entry, 'Move Project Entry', '' },
 	CommandSpec{ .save, 'Save File', 'Ctrl+S' },
@@ -194,6 +196,8 @@ fn (mut editor Editor) begin_command_palette() {
 			if spec.command in [.reveal_in_finder, .open_in_default_app] { continue }
 		}
 		if spec.command in [.open_in_default_app, .find_in_folder] && !editor.project.focused { continue }
+		if spec.command in [.copy_project_entry, .paste_project_entry] && !editor.project.focused { continue }
+		if spec.command == .paste_project_entry && editor.project_copy_source.entry.path.len == 0 { continue }
 		if spec.command in [.unfold_project_directory, .fold_project_directory] {
 			if !editor.project.focused { continue }
 			folding := editor.project_folder_folding_command(editor.project.selected) or { continue }

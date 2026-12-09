@@ -75,6 +75,11 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		editor.prompt_key(event, control && !alt, shift)!
 		return
 	}
+	project_tree_modifier := $if macos { editorplatform.mod_super } $else { editorplatform.mod_control }
+	if editor.project.focused && modifiers == project_tree_modifier && key in [`c`, `v`] {
+		editor.run_command(if key == `c` { .copy_project_entry } else { .paste_project_entry })!
+		return
+	}
 	$if macos {
 		if editor.project.focused && key == `c`
 			&& modifiers in [editorplatform.mod_super | editorplatform.mod_alt,
@@ -136,7 +141,6 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		}
 		return
 	}
-	project_tree_modifier := $if macos { editorplatform.mod_super } $else { editorplatform.mod_control }
 	if editor.project.focused && modifiers == project_tree_modifier && key in [editorplatform.key_left, editorplatform.key_right] {
 		editor.change_project_branch(-1, key == editorplatform.key_right)
 		return

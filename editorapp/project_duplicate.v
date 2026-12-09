@@ -10,7 +10,7 @@ $if linux {
 
 $if linux || macos {
 	#include "@VMODROOT/editorapp/project_duplicate.h"
-	fn C.zed_v_start_project_duplicate(parent int, source &char, stem_size int, folder int, reserved &char, reserved_size int) voidptr
+	fn C.zed_v_start_project_duplicate(source_parent int, parent int, source &char, stem_size int, folder int, keep_original_name int, device u64, inode u64, reserved &char, reserved_size int) voidptr
 	fn C.zed_v_project_duplicate_ready(job voidptr) int
 	fn C.zed_v_project_duplicate_result(job voidptr, error_code &int) &char
 	fn C.zed_v_project_duplicate_parent_path(job voidptr, original &char) &char
@@ -22,10 +22,64 @@ pub struct ProjectDuplicate implements Owned {
 pub:
 	root        string
 	source_path string
+	selection_path string
 	folder      bool
+	pasted      bool
 mut:
+	destination_parent string
 	relative_parent string
 	worker ProjectDuplicateWorker
+}
+
+pub struct ProjectCopySource implements Owned {
+pub:
+	entry ProjectEntryTarget
+mut:
+	folder bool
+	stamp  DiskStamp
+}
+
+pub fn (tree &ProjectTree) copy_entry_source(index int) !ProjectCopySource {
+	relative := tree.relative_entry_path(index) or { return error('Select a project file or folder to copy.') }
+	defer { drop_owned(relative) }
+	entry := tree.entry_target(&relative)!
+	stamp := disk_stamp(&entry.path)
+	folder := tree.entries[index].folder
+	if stamp.inode == 0 || stamp.is_directory() != folder {
+		drop_owned(entry)
+		return error('The selected project entry is unavailable.')
+	}
+	return ProjectCopySource{ entry: entry, folder: folder, stamp: stamp }
+}
+
+pub fn (tree &ProjectTree) begin_paste_entry(source &ProjectCopySource, index int, reserved_paths &[]string) !ProjectDuplicate {
+	if source.entry.path.len == 0 { return error('Copy a project file or folder first.') }
+	if tree.root.len == 0 { return error('Open a project folder to paste into.') }
+	selection := if index >= 0 && index < tree.entries.len { tree.entries[index].path.clone() } else { ''.to_owned() }
+	defer { drop_owned(selection) }
+	parent := if selection.len == 0 {
+		tree.root.clone()
+	} else if tree.entries[index].folder && selection != source.entry.path {
+		selection.clone()
+	} else {
+		os.dir(selection.clone())
+	}
+	defer { drop_owned(parent) }
+	if source.folder {
+		if child := project_relative_path(&source.entry.path, &parent) {
+			drop_owned(child)
+			return error('Choose a destination outside the folder being copied.')
+		}
+	}
+	name := &source.entry.parts[source.entry.parts.len - 1]
+	path := os.join_path(parent, *name)
+	defer { drop_owned(path) }
+	relative := tree.relative_path(&path) or { return error('Choose a destination inside the project folder.') }
+	defer { drop_owned(relative) }
+	destination := tree.entry_target(&relative)!
+	defer { drop_owned(destination) }
+	return begin_project_copy(&source.entry, &destination, &selection, source.folder, true,
+		source.stamp, reserved_paths)
 }
 
 struct ProjectDuplicateWorker implements Owned, Drop {
@@ -48,42 +102,49 @@ fn (mut worker ProjectDuplicateWorker) drop() {
 pub fn (tree &ProjectTree) begin_duplicate_entry(index int, reserved_paths &[]string) !ProjectDuplicate {
 	relative := tree.relative_entry_path(index) or { return error('Select a project file or folder to duplicate.') }
 	defer { drop_owned(relative) }
+	source := tree.entry_target(&relative)!
+	defer { drop_owned(source) }
+	return begin_project_copy(&source, &source, &source.path, tree.entries[index].folder, false,
+		DiskStamp{}, reserved_paths)
+}
+
+fn begin_project_copy(source &ProjectEntryTarget, destination &ProjectEntryTarget, selection &string, folder bool, pasted bool, stamp DiskStamp, reserved_paths &[]string) !ProjectDuplicate {
 	$if linux || macos {
-		source := tree.entry_target(&relative)!
-		defer { drop_owned(source) }
-		root := source.open_project_root()!
-		defer { drop_owned(root) }
-		parent := source.open_parent(&root, false)!
-		defer { drop_owned(parent) }
-		name := tree.entries[index].name.clone()
-		defer { drop_owned(name) }
-		folder := tree.entries[index].folder
+		source_root := source.open_project_root()!
+		source_parent := source.open_parent(&source_root, false)!
+		root := destination.open_project_root()!
+		parent := destination.open_parent(&root, false)!
+		name := &source.parts[source.parts.len - 1]
 		dot := if folder { -1 } else { name.last_index_u8(`.`) }
 		stem_end := if dot > 0 { dot } else { name.len }
-		prefix := source.path[..source.path.len - name.len]
-		defer { drop_owned(prefix) }
+		prefix := destination.path[..destination.path.len - name.len]
+		relative := project_relative_path(&destination.root, &destination.path) or {
+			return error('Choose a destination inside the project folder.')
+		}
 		mut reserved_names := strings.new_builder(0)
 		defer { unsafe { reserved_names.free() } }
 		for path in *reserved_paths {
 			if path.len <= prefix.len || !path.starts_with(prefix) { continue }
 			basename := path[prefix.len..]
-			defer { drop_owned(basename) }
 			if !basename.contains('/') {
 				reserved_names.write_string(basename)
 				reserved_names.write_u8(0)
 			}
 		}
 		reserved := reserved_names.str()
-		defer { drop_owned(reserved) }
-		handle := C.zed_v_start_project_duplicate(parent.fd, &char(name.str), stem_end, int(folder),
-			&char(reserved.str), reserved.len)
+		handle := C.zed_v_start_project_duplicate(source_parent.fd, parent.fd, &char(name.str), stem_end,
+			int(folder), int(pasted), stamp.device, stamp.inode, &char(reserved.str), reserved.len)
+		unsafe { reserved.free() }
 		if handle == unsafe { nil } {
 			return error('Cannot start copying ${source.path}: ${os.error_posix()}')
 		}
 		return ProjectDuplicate{
-			root: tree.root.clone()
+			root: destination.root.clone()
 			source_path: source.path.clone()
+			selection_path: selection.clone()
 			folder: folder
+			pasted: pasted
+			destination_parent: os.dir(destination.path.clone())
 			relative_parent: relative[..relative.len - name.len]
 			worker: ProjectDuplicateWorker{ handle: handle }
 		}
@@ -105,12 +166,12 @@ pub fn (job &ProjectDuplicate) result() !ProjectEntryTarget {
 		mut code := 0
 		name := C.zed_v_project_duplicate_result(job.worker.handle, &code)
 		if code != 0 {
+			if job.pasted { return error('Cannot paste ${job.source_path}: ${os.posix_get_error_msg(code)}') }
 			return error('Cannot duplicate ${job.source_path}: ${os.posix_get_error_msg(code)}')
 		}
 		basename := unsafe { cstring_to_vstring(name) }
 		defer { drop_owned(basename) }
-		original := os.dir(job.source_path.clone())
-		defer { drop_owned(original) }
+		original := &job.destination_parent
 		native_parent := C.zed_v_project_duplicate_parent_path(job.worker.handle, &char(original.str))
 		if native_parent == unsafe { nil } {
 			return error('Created a copy but could not locate its destination. ${os.error_posix()}')
@@ -118,7 +179,7 @@ pub fn (job &ProjectDuplicate) result() !ProjectEntryTarget {
 		defer { unsafe { C.free(native_parent) } }
 		parent := unsafe { cstring_to_vstring(native_parent) }
 		defer { drop_owned(parent) }
-		if parent == original {
+		if parent == *original {
 			relative := job.relative_parent + basename
 			defer { drop_owned(relative) }
 			return project_entry_target(&job.root, &relative)

@@ -20,6 +20,8 @@ enum EditorCommand {
 	new_project_file
 	new_project_folder
 	duplicate_project_entry
+	copy_project_entry
+	paste_project_entry
 	rename_project_entry
 	move_project_entry
 	save
@@ -265,6 +267,14 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.duplicate_project_entry {
 			editor.duplicate_project_entry() or { editor.report(err.msg()) }
+			return
+		}
+		.copy_project_entry {
+			editor.copy_project_entry() or { editor.report(err.msg()) }
+			return
+		}
+		.paste_project_entry {
+			editor.paste_project_entry(editor.project.selected) or { editor.report(err.msg()) }
 			return
 		}
 		.rename_project_entry, .move_project_entry {
