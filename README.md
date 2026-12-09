@@ -37,11 +37,9 @@ missing or lacks the upstream `unicode` module, the build refreshes unmodified
 upstream V under `build/toolchain/v`. Set `V_COMPILER` to select a specific
 installation. To refresh an installed upstream V, run
 `v up && v -prod -d ownership self`. The desktop build uses Clang on macOS and
-`cc` on Linux; TinyCC cannot compile UI2's Objective-C window backend. It
-builds `libzed-ui2` next to `zed-editor` from latest upstream UI2 with a second
-V compiler from the same source revision, built without the ownership checker.
-Keep the library beside the executable. Use `make native-demo CC=tcc` to select
-TinyCC for the console demo.
+`cc` on Linux; TinyCC cannot compile UI2's Objective-C window backend. The
+ownership-checked editor imports latest upstream UI2 directly. Use
+`make native-demo CC=tcc` to select TinyCC for the console demo.
 [UI2 window host](docs/editor_app.md#ui2-window-host)
 [Desktop CI workflow](.github/workflows/editor.yml)
 

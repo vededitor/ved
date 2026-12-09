@@ -37,14 +37,10 @@ make V_COMPILER="$PWD/build/toolchain/v/v"
 ```
 
 The build uses Clang on macOS and `cc` on Linux; `CC` selects another compiler.
-TinyCC cannot compile UI2's Objective-C window backend. The build first makes
-`build/libzed-ui2.dylib` (`libzed-ui2.so` on Linux) from latest upstream UI2,
-then the ownership-checked editor. Keep the library next to
-`build/zed-editor`. The library is built by a production V compiler without the
-ownership checker. `scripts/select_v.sh --values` builds one from the managed
-checkout under `build/toolchain/v-values`, or uses `V_VALUES_COMPILER`. V can
-build its ownership checker on first use if the selected compiler was built
-without `-d ownership`. [UI2 window host](#ui2-window-host)
+TinyCC cannot compile UI2's Objective-C window backend. The ownership-checked
+editor imports latest upstream UI2 directly, so the build produces one
+executable. V can build its ownership checker on first use if the selected
+compiler was built without `-d ownership`. [UI2 window host](#ui2-window-host)
 
 `zed-editor --render out.png` draws one frame offscreen without opening a
 window. Add `--render-scale 2` to rasterize at a Retina backing scale, the
@@ -986,8 +982,8 @@ reference captures. The editor does not draw any UI2 widgets yet.
 
 | Part | Role |
 | --- | --- |
-| `ui2host/` → `libzed-ui2` | A thin C ABI over unmodified upstream UI2 ([`ui2host.h`](../ui2host/ui2host.h)): window, input, clipboard, title, surface image, timers |
-| `editorhost/` | Ownership-checked: converts UI2 input to editor events, schedules editor work, copies frames |
+| Upstream UI2 | Window, event loop, input, clipboard, title, surface image and timers |
+| `editorhost/` | Ownership-checked: runs the UI2 window, converts its input to editor events, schedules editor work and presents frames |
 | `editorplatform` hosted raster | Draws at the window's backing scale and keeps the AppKit sheets, panels and Finder services |
 
 UI2 runs with its custom renderer (`-d ui2_custom_rendering`) on every
@@ -1029,33 +1025,28 @@ Known gaps in UI2's Sokol backends:
 - Without an X11 display, the editor reports the error and suggests `--render`
   before UI2 starts, because Sokol cannot recover from it.
 
-`libzed-ui2` is a separate library because UI2 keeps V's value semantics, like
-the standard library. With the V `4da86ed` checked during this migration, a
-compiler built with `-d ownership` also applies move checks to non-vlib modules
-without `-ownership`: `validate(c)!` followed by `c.items.len` is rejected for a
-struct with an array field. It rejects upstream UI2 and V's own `cmd/v`.
-`scripts/update_v.sh` therefore also builds `build/toolchain/v-values` from the
-same revision without the checker; set `V_VALUES_COMPILER` to use another one.
-The library has its own V runtime and Boehm collector, and links with
-`-Bsymbolic` on Linux. The editor stays an ownership build without a collector.
-Only plain C data crosses [`ui2host.h`](../ui2host/ui2host.h).
+UI2 is written for V's value semantics, and its `v.mod` declares
+`value_semantics: true`. An `-ownership` program imports such a module like the
+standard library: its bodies are not checked for moves, and its allocations are
+left to the garbage collector. The editor's own modules keep every ownership
+check. An owned value passed to UI2 by value is moved, as with standard library
+calls. This needs V at `e83d5a08` or later; earlier compilers cannot read the
+field and checked UI2 as project code.
 
 `scripts/install_ui2.sh` follows upstream UI2's default branch on every build,
 like the managed V checkout, under `build/ui2-modules`. The build prints the
 revision it used. Set `ZED_UI2_SOURCE` to fetch from another repository;
 `~/.vmodules` is not used.
 
-The migration was validated with unmodified V 0.5.3 at
-`4da86eda90a25cf45c0c58a61ef5e8c2a63ea63b`, built with `-prod -d ownership` for
-the editor and with `-prod -prealloc` for `libzed-ui2`, and UI2 at
-`2be17ed7338870077feaea3c78ceac638f4f99d2`. The suite, host tests and 2×
-capture comparison were rerun with UI2 `5712d312ecd8377351da8921932124a306ec7bea`.
-On macOS, `test_editor_app.sh` and
-the host tests passed. A 2× gg recorder capture matched the raster, and
-in-process AppKit input checked typing, Return, arrow keys, the Command Palette,
-the dirty-close sheet, Escape and Command-Q. On Linux arm64 with Xvfb and Mesa,
-the document, integration and host tests passed, along with the complete
-`test_editor_x11.sh` application suite.
+The direct import was validated with unmodified V 0.5.3 at
+`1d070e41186f55caa11856ec8440d72eba47e2f5`, built with `-prod -d ownership`,
+and UI2 at `721e33122faaf55525311bd44e968291303939c2`, which declares
+`value_semantics: true`. On macOS, `test_editor_app.sh` and the host tests
+passed. A 2× gg recorder capture matched the raster, and in-process AppKit
+input checked typing, Return, the Command Palette, the dirty-close sheet,
+Escape and Command-Q. On Linux arm64 with Xvfb and Mesa, the document,
+integration and host tests passed, along with the complete `test_editor_x11.sh`
+application suite.
 
 ## Ownership and source provenance
 
