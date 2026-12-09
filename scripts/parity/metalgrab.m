@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Test-only capture of a process's own Metal window drawable, injected with
 // DYLD_INSERT_LIBRARIES. It needs no screen-recording permission. Settings:
-//   ZG_OUT=path.png ZG_DELAY=seconds ZG_SIZE=1000x700 ZG_QUIT=1
+//   ZG_OUT=path.png ZG_DELAY=seconds ZG_SIZE=1000x700 ZG_QUIT=1 ZG_APPEARANCE=dark
 #import <AppKit/AppKit.h>
 #import <ImageIO/ImageIO.h>
 #import <Metal/Metal.h>
@@ -64,6 +64,14 @@ __attribute__((constructor)) static void install(void) {
     const char *size = getenv("ZG_SIZE");
     char *path = strdup(out);
     BOOL quit = getenv("ZG_QUIT") != NULL;
+    const char *appearance = getenv("ZG_APPEARANCE");
+    if (appearance && strcmp(appearance, "dark") == 0) {
+        // zed.v follows the application's appearance. Zed's theme is set in
+        // its settings, because it reads the appearance before this runs.
+        dispatch_async(dispatch_get_main_queue(), ^{
+            NSApp.appearance = [NSAppearance appearanceNamed:NSAppearanceNameDarkAqua];
+        });
+    }
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
         NSWindow *window = main_window();
         int w = 0, h = 0;

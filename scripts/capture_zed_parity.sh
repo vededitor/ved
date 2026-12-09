@@ -10,7 +10,8 @@ set -euo pipefail
 #   bash scripts/capture_zed_parity.sh [Zed.app] [zed-editor]
 #
 # ZED_PARITY_FIXTURE selects the project folder and ZED_PARITY_FILE the file
-# to open in it, README.md by default.
+# to open in it, README.md by default. ZED_PARITY_APPEARANCE=dark captures
+# both editors in the dark system appearance.
 cd "$(dirname "$0")/.."
 zed_app="${1:-build/macos-reference/Zed.app}"
 editor="${2:-build/zed-editor}"
@@ -53,12 +54,22 @@ cat > "$profile/config/settings.json" <<'JSON'
   "enable_language_server": false
 }
 JSON
+if [[ "${ZED_PARITY_APPEARANCE:-}" == dark ]]; then
+    # Zed reads the system appearance once, before the injected change.
+    python3 - "$profile/config/settings.json" <<'PY'
+import json, sys
+path = sys.argv[1]
+settings = json.load(open(path))
+settings["theme"] = {"mode": "dark", "light": "One Light", "dark": "One Dark"}
+json.dump(settings, open(path, "w"), indent=2)
+PY
+fi
 
 capture() {
     local output="$1" delay="$2"
     shift 2
     DYLD_INSERT_LIBRARIES="$out/libmetalgrab.dylib" ZG_OUT="$output" ZG_DELAY="$delay" \
-        ZG_SIZE="$size" ZG_QUIT=1 "$@" 2>&1 | grep '^metalgrab:' || true
+        ZG_SIZE="$size" ZG_QUIT=1 ZG_APPEARANCE="${ZED_PARITY_APPEARANCE:-}" "$@" 2>&1 | grep '^metalgrab:' || true
     [[ -f "$output" ]] || { printf 'No capture written to %s\n' "$output" >&2; return 1; }
 }
 rm -f "$out/zed.png" "$out/zed-v.png"
