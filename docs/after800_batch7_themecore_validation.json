@@ -1,0 +1,115 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 d5b0a85",
+    "revision": "d5b0a851e03d2dd6c9f8f8db8911af0431a692ae",
+    "upstream_modified": false,
+    "executable_sha256": "9fdd2fc82bb448f3e88834154addb552c76eab8030b1386d62458b2b186a2494"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 941,
+      "module": "themecore",
+      "source_path": "crates/theme/src/theme.rs",
+      "source_blob": "d2e13047267fc96295a556e45d23c897d309dec4",
+      "production_functions": 28,
+      "production_comments": 72,
+      "production_lines": 353,
+      "file_sha256": {
+        "themecore/ownership_fixtures/escaped_colors.v.txt": "6e7102bdc9cc16bb0926ebd5f9cbad0d8215f036fd8247af5611001a6567007f",
+        "themecore/ownership_fixtures/moved_theme.v.txt": "bf7d6c79d4f2d30e3608033f84107106da998e311d6f32a3ddc8d602f07b3782",
+        "themecore/ownership_fixtures/positive.v.txt": "905fdbde284b7ce4ad4af2811d1ada9e167a19605afcf59b52a679c77c4aa71a",
+        "themecore/source_comments.v": "44313b453c3eeefa5978026a3944eb5652a8c452575c5a604ba71c1b71913f34",
+        "themecore/theme.v": "78cfa2ac2ba8de38a704a1cb7d8fe8bd9f4e62780c2006122e655b91cf5cdf4c",
+        "themecore/theme_test.v": "45fd45174393938fb4d08e1b1f91461687b438270e3a18d53d7672b4d896f66e"
+      },
+      "checks": [
+        {
+          "label": "themecore_production",
+          "exit_code": 0,
+          "seconds": 3.366,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "themecore_theme_test_compile",
+          "exit_code": 0,
+          "seconds": 3.991,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "themecore_theme_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "themecore_theme_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 6.492,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "themecore_theme_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.007,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "themecore_escaped_colors_compile",
+          "exit_code": 1,
+          "seconds": 0.326,
+          "log_sha256": "77ff2205bacdff2830653e3bf66cd81d5395357ea136b6c3a48538e7664824b7",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/themecore/themecore_escaped_colors.v:9:9: error: cannot return a reference to local storage `theme`"
+        },
+        {
+          "label": "themecore_moved_theme_compile",
+          "exit_code": 1,
+          "seconds": 1.159,
+          "log_sha256": "7853ee4daa8edbe1b20887ad3849ffa2035df640fcb3f882668aaffd4a1b4d05",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/themecore/themecore_moved_theme.v:8:10: error: use of moved value: `theme`; move occurs because `theme` has type `themecore.Theme`, which does not implement `Copy`; value moved into function `arc.new`; consider cloning the value"
+        },
+        {
+          "label": "themecore_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.632,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "themecore_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch7.py": "4f35a046372aaa53758ce72283dddebe0380f8858d4d7c36e399d96040c73eed",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/themecore_translation.json": "6db8b7594dd9cb2d7cf916fdb02ebbd063e4e1b044aba6aeb400e7e631addcd0"
+  }
+}

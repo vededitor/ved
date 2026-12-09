@@ -1,0 +1,14 @@
+import bashlanguage as bash
+import sync.arc
+fn main() {
+	node := arc.new(bash.NodeRuntime{id:1})
+	adapter := bash.new(node.clone())
+	assert adapter.name() == 'bash-language-server'
+	assert node.strong_count() == 2
+	version := bash.Version{major:5, pre:'rc.1'.to_owned()}
+	path := '/cache'.to_owned()
+	job := adapter.check_if_version_installed(&version, &path)
+	assert version.pre == 'rc.1'
+	assert path == '/cache'
+	_ = job
+}

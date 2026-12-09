@@ -1,0 +1,273 @@
+{
+  "module": "uicolor",
+  "rank": 945,
+  "source_path": "crates/ui/src/styles/color.rs",
+  "source_blob": "b28e40bff09af7239ec49c213519ee3006e1b535",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      242
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "color",
+      "rust_owner": "impl Color",
+      "source_line": 89,
+      "file": "uicolor/color.v",
+      "symbols": [
+        "Color.color"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<Hsla> for Color",
+      "source_line": 122,
+      "file": "uicolor/color.v",
+      "symbols": [
+        "from_hsla"
+      ]
+    },
+    {
+      "rust": "scope",
+      "rust_owner": "impl Component for Color",
+      "source_line": 128,
+      "file": "uicolor/color.v",
+      "symbols": [
+        "scope"
+      ]
+    },
+    {
+      "rust": "description",
+      "rust_owner": "impl Component for Color",
+      "source_line": 132,
+      "file": "uicolor/color.v",
+      "symbols": [
+        "description"
+      ]
+    },
+    {
+      "rust": "preview",
+      "rust_owner": "impl Component for Color",
+      "source_line": 136,
+      "file": "uicolor/color.v",
+      "symbols": [
+        "preview"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 6,
+      "text": "/// Sets a color that has a consistent meaning across all themes.",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 21,
+      "text": "/// The default text color. Might be known as \"foreground\" or \"primary\" in",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 22,
+      "text": "/// some theme systems.",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 23,
+      "text": "///",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 24,
+      "text": "/// For less emphasis, consider using [`Color::Muted`] or [`Color::Hidden`].",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 26,
+      "text": "/// A text color used for accents, such as links or highlights.",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 28,
+      "text": "/// A color used to indicate a conflict, such as a version control merge conflict, or a conflict between a file in the editor and the file system.",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 30,
+      "text": "/// A color used to indicate a newly created item, such as a new file in",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 31,
+      "text": "/// version control, or a new file on disk.",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 33,
+      "text": "/// It is highly, HIGHLY recommended not to use this! Using this color",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 34,
+      "text": "/// means detaching it from any semantic meaning across themes.",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 35,
+      "text": "///",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 36,
+      "text": "/// A custom color specified by an HSLA value.",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 38,
+      "text": "/// A color used for all debugger UI elements.",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 40,
+      "text": "/// A color used to indicate a deleted item, such as a file removed from version control.",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 42,
+      "text": "/// A color used for disabled UI elements or text, like a disabled button or menu item.",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 44,
+      "text": "/// A color used to indicate an error condition, or something the user",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 45,
+      "text": "/// cannot do. In very rare cases, it might be used to indicate dangerous or",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 46,
+      "text": "/// destructive action.",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 48,
+      "text": "/// A color used for elements that represent something that is hidden, like",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 49,
+      "text": "/// a hidden file, or an element that should be visually de-emphasized.",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 51,
+      "text": "/// A color used for hint or suggestion text, often a blue color. Use this",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 52,
+      "text": "/// color to represent helpful, or semantically neutral information.",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 54,
+      "text": "/// A color used for items that are intentionally ignored, such as files ignored by version control.",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 56,
+      "text": "/// A color used for informational messages or status indicators, often a blue color.",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 58,
+      "text": "/// A color used to indicate a modified item, such as an edited file, or a modified entry in version control.",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 60,
+      "text": "/// A color used for text or UI elements that should be visually muted or de-emphasized.",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 61,
+      "text": "///",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 62,
+      "text": "/// For more emphasis, consider using [`Color::Default`].",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 63,
+      "text": "///",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 64,
+      "text": "/// For less emphasis, consider using [`Color::Hidden`].",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 66,
+      "text": "/// A color used for placeholder text in input fields.",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 68,
+      "text": "/// A color associated with a specific player number.",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 70,
+      "text": "/// A color used to indicate selected text or UI elements.",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 72,
+      "text": "/// A color used to indicate a successful operation or status.",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 74,
+      "text": "/// A version control color used to indicate a newly added file or content in version control.",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 76,
+      "text": "/// A version control color used to indicate conflicting changes that need resolution.",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 78,
+      "text": "/// A version control color used to indicate a file or content that has been deleted in version control.",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 80,
+      "text": "/// A version control color used to indicate files or content that is being ignored by version control.",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 82,
+      "text": "/// A version control color used to indicate modified files or content in version control.",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 84,
+      "text": "/// A color used to indicate a warning condition.",
+      "file": "uicolor/source_comments.v"
+    },
+    {
+      "source_line": 89,
+      "text": "/// Returns the Color's HSLA value.",
+      "file": "uicolor/source_comments.v"
+    }
+  ],
+  "dependency_adapters": "docs/uicolor_adapters.md"
+}

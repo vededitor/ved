@@ -1,0 +1,8 @@
+module main
+import pinnedhost
+fn escape() &string {
+	text := '93.184.215.14'
+	host := pinnedhost.resolve(&text, 443) or { panic(err) }
+	return host.untrusted_host_display()
+}
+fn main() { println(escape()) }

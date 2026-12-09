@@ -1,0 +1,9 @@
+import keymapmigration20250129 as migration
+fn main() {
+	text := 'editor::NextInlineCompletion'.to_owned()
+	query := migration.Query{capture_indexes: {'action_name': u32(0)}}
+	mat := migration.QueryMatch{captures: [migration.Capture{index: 0, range: migration.ByteRange{start: 0, end: text.len}}]}
+	changed := migration.replace_string_action(&text, &mat, &query) or { panic('missing replacement') }
+	assert changed.text == 'editor::NextEditPrediction'
+	assert text == 'editor::NextInlineCompletion'
+}

@@ -1,0 +1,98 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 d5b0a85",
+    "revision": "d5b0a851e03d2dd6c9f8f8db8911af0431a692ae",
+    "upstream_modified": false,
+    "executable_sha256": "9fdd2fc82bb448f3e88834154addb552c76eab8030b1386d62458b2b186a2494"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 932,
+      "module": "uianimation",
+      "source_path": "crates/ui/src/styles/animation.rs",
+      "source_blob": "e67138414ebdf3704bf6983b73534820ece037ed",
+      "production_functions": 10,
+      "production_comments": 1,
+      "production_lines": 273,
+      "file_sha256": {
+        "uianimation/animation.v": "b09da5b01afb855974a297066725313d1f1fa388ed8127cbd4e8300d8c503561",
+        "uianimation/animation_test.v": "9d2a907ece37bcc860258d260aefaee64f059eae5fba66cea0a9e62efefb3811",
+        "uianimation/ownership_fixtures/ownership_move.v.txt": "ded6510153683818125ec99d859be8c1b7446abf64d918601e4a01e4dc201959",
+        "uianimation/ownership_fixtures/ownership_positive.v.txt": "782a54970b73fd1bce5031a4a74c0e98c07da611d6ac06e647cf7dbc99945f54",
+        "uianimation/source_comments.v": "04d103f3b4346ba4d819bc8dd762467bc2573d0756ceb46e8c9265d4f2316b37"
+      },
+      "checks": [
+        {
+          "label": "uianimation_production",
+          "exit_code": 0,
+          "seconds": 6.62,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uianimation_animation_test_compile",
+          "exit_code": 0,
+          "seconds": 5.083,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uianimation_animation_test_run",
+          "exit_code": 0,
+          "seconds": 0.007,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uianimation_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.969,
+          "log_sha256": "bf14eff576dcfebb89d7909b8874eaa3dca67aa7436bc63dedc9c4ad44140afb",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/uianimation/uianimation_ownership_move.v:7:10: error: use of moved value: `element`; move occurs because `element` has type `uianimation.Element`, which does not implement `Copy`; value moved into function `uianimation.Element.animate_in_from_bottom`; consider cloning the value"
+        },
+        {
+          "label": "uianimation_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 4.918,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uianimation_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {
+        "gpuicolor/color.v": "db6efbe845eb42a6b6804a46e0c0421c22add8b8628fe5d829997bcddefec18e",
+        "gpuicolor/source_comments.v": "43ed58a4d40adb25c30d3eee38857105b844ee8466070c8542ca82d10ca72965"
+      },
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch7.py": "4f35a046372aaa53758ce72283dddebe0380f8858d4d7c36e399d96040c73eed",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/uianimation_translation.json": "0907893c949fc48d1d4a96e1a81fc82c64d71f16ad0a396ad0aafbed0ba22e05"
+  }
+}

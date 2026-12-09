@@ -1,0 +1,115 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 d5b0a85",
+    "revision": "d5b0a851e03d2dd6c9f8f8db8911af0431a692ae",
+    "upstream_modified": false,
+    "executable_sha256": "9fdd2fc82bb448f3e88834154addb552c76eab8030b1386d62458b2b186a2494"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 933,
+      "module": "pinnedhost",
+      "source_path": "crates/http_proxy/src/pinned_host.rs",
+      "source_blob": "4ccced6c3c561e0f671f563efa28853d881de57e",
+      "production_functions": 8,
+      "production_comments": 71,
+      "production_lines": 187,
+      "file_sha256": {
+        "pinnedhost/behavior_test.v": "042ed5a96a79fd2986f22a6e0c30a99fcd6c98c7850ffba31cbaef4daff0509a",
+        "pinnedhost/ownership_fixtures/borrow_escape.v.txt": "c1d4a460439cf0ea4a25884d546137aa4c70d14f0d3dcfc390f60ae83c532022",
+        "pinnedhost/ownership_fixtures/move.v.txt": "8c226f4e684cf77e157c49f3a0b720d286e979d7cebdc16aac86d98132080f8f",
+        "pinnedhost/ownership_fixtures/positive.v.txt": "3fb4d1c41b3095fb2b0608037180345dd9b306a98871d1e85a2a188b5280b117",
+        "pinnedhost/pinned_host.v": "9932985f388354765d0b6f32a9090e59a0543b936b1ab564d174e3b0068bca61",
+        "pinnedhost/source_comments.v": "bb177bf989b4fd1c9ea21f23d774b007a659afdb7e215488c02f035b0fa138ac"
+      },
+      "checks": [
+        {
+          "label": "pinnedhost_production",
+          "exit_code": 0,
+          "seconds": 6.797,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "pinnedhost_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 7.164,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "pinnedhost_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.006,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "pinnedhost_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 17.346,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "pinnedhost_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.01,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "pinnedhost_borrow_escape_compile",
+          "exit_code": 1,
+          "seconds": 0.763,
+          "log_sha256": "eb651bfb7bfc26ba35e7adce2a44b3876857389012dcca5e18fa7e41d518dbef",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/pinnedhost/pinnedhost_borrow_escape.v:6:9: error: cannot return a reference to local storage `host`"
+        },
+        {
+          "label": "pinnedhost_move_compile",
+          "exit_code": 1,
+          "seconds": 0.698,
+          "log_sha256": "b1c46ec7a214cc048dbda41cfe7c0ba8b37537e9a14218aec16cda7284ecefd9",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/pinnedhost/pinnedhost_move.v:8:10: error: use of moved value: `host`; move occurs because `host` has type `pinnedhost.PinnedHost`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "pinnedhost_positive_compile",
+          "exit_code": 0,
+          "seconds": 7.11,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "pinnedhost_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch7.py": "4f35a046372aaa53758ce72283dddebe0380f8858d4d7c36e399d96040c73eed",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/pinnedhost_translation.json": "b0b5ef95cf82fd501773e75f261b63e0a2dacca658f73ecc537ce6572bf0df40"
+  }
+}

@@ -1,0 +1,7 @@
+import bashlanguage as bash
+fn consume(value bash.LanguageServerBinary) int { return value.path.len }
+fn main() {
+	value := bash.LanguageServerBinary{path:'/usr/bin/node'.to_owned()}
+	assert consume(value) > 0
+	println(value.path)
+}

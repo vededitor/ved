@@ -1,0 +1,12 @@
+import themecore
+import sync.arc
+
+fn main() {
+	theme := themecore.Theme{name: 'Owned', styles: themecore.new_theme_styles()}
+	assert theme.colors().values.len == 0
+	assert theme.status().values.len == 0
+	shared := arc.new(theme)
+	other := shared.clone()
+	assert other.get().name == shared.get().name
+	assert shared.strong_count() == 2
+}

@@ -1,0 +1,444 @@
+{
+  "module": "pinnedhost",
+  "rank": 933,
+  "source_path": "crates/http_proxy/src/pinned_host.rs",
+  "source_blob": "4ccced6c3c561e0f671f563efa28853d881de57e",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      187
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "resolve",
+      "rust_owner": "impl PinnedHost",
+      "source_line": 72,
+      "file": "pinnedhost/pinned_host.v",
+      "symbols": [
+        "resolve"
+      ]
+    },
+    {
+      "rust": "resolve_allowing_any",
+      "rust_owner": "impl PinnedHost",
+      "source_line": 79,
+      "file": "pinnedhost/pinned_host.v",
+      "symbols": [
+        "resolve_allowing_any"
+      ]
+    },
+    {
+      "rust": "resolve_for_allowlist",
+      "rust_owner": "impl PinnedHost",
+      "source_line": 90,
+      "file": "pinnedhost/pinned_host.v",
+      "symbols": [
+        "resolve_for_allowlist"
+      ]
+    },
+    {
+      "rust": "resolve_inner",
+      "rust_owner": "impl PinnedHost",
+      "source_line": 100,
+      "file": "pinnedhost/pinned_host.v",
+      "symbols": [
+        "resolve_inner"
+      ]
+    },
+    {
+      "rust": "socket_addrs",
+      "rust_owner": "impl PinnedHost",
+      "source_line": 138,
+      "file": "pinnedhost/pinned_host.v",
+      "symbols": [
+        "PinnedHost.socket_addrs"
+      ]
+    },
+    {
+      "rust": "untrusted_host_display",
+      "rust_owner": "impl PinnedHost",
+      "source_line": 145,
+      "file": "pinnedhost/pinned_host.v",
+      "symbols": [
+        "PinnedHost.untrusted_host_display"
+      ]
+    },
+    {
+      "rust": "is_forbidden_ip",
+      "rust_owner": "free",
+      "source_line": 154,
+      "file": "pinnedhost/pinned_host.v",
+      "symbols": [
+        "is_forbidden_ip"
+      ]
+    },
+    {
+      "rust": "is_forbidden_ipv4",
+      "rust_owner": "free",
+      "source_line": 176,
+      "file": "pinnedhost/pinned_host.v",
+      "symbols": [
+        "is_forbidden_ipv4"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! A resolved-and-vetted network destination, pinned to the exact IP addresses",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 2,
+      "text": "//! that were checked.",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 3,
+      "text": "//!",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 4,
+      "text": "//! DNS rebinding / SSRF is a time-of-check-to-time-of-use hazard: code that",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 5,
+      "text": "//! resolves a hostname, decides it's safe, and then hands the *hostname* back to",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 6,
+      "text": "//! something that resolves it *again* has checked one answer and used another. A",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 7,
+      "text": "//! hostname that the sandbox distrusts can exploit that window to point a",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 8,
+      "text": "//! \"granted\" host at loopback, the LAN, or a cloud metadata endpoint.",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 9,
+      "text": "//!",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 10,
+      "text": "//! [`PinnedHost`] closes that window the way [`sandbox::HostFilesystemLocation`]",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 11,
+      "text": "//! does for filesystem paths: construction resolves the name and vets every",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 12,
+      "text": "//! address *once*, and the resulting value carries the checked addresses by",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 13,
+      "text": "//! value. The type is deliberately opaque \u2014 it never hands back the hostname for",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 14,
+      "text": "//! re-resolution \u2014 so the only way to \"use\" it is to connect to an address it",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 15,
+      "text": "//! already vetted. Re-deriving a destination from the hostname requires reaching",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 16,
+      "text": "//! for [`PinnedHost::untrusted_host_display`], whose name flags it as",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 17,
+      "text": "//! display-only, so the type system nudges callers away from reintroducing the",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 18,
+      "text": "//! TOCTOU.",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 19,
+      "text": "//!",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 20,
+      "text": "//! One `PinnedHost` describes **one** hostname's resolved addresses. A redirect",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 21,
+      "text": "//! chain that visits several hosts produces one `PinnedHost` per hop, each",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 22,
+      "text": "//! resolved and vetted independently at the moment its hop runs.",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 28,
+      "text": "/// Why pinning a host failed.",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 31,
+      "text": "/// DNS resolution itself failed (or the host is malformed).",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 38,
+      "text": "/// The host resolved, but to no addresses at all.",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 41,
+      "text": "/// Every resolved address was in loopback / private / link-local space, so",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 42,
+      "text": "/// there is nothing safe to connect to (DNS-rebinding protection).",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 50,
+      "text": "/// A hostname whose DNS has been resolved and whose addresses have been vetted",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 51,
+      "text": "/// against the forbidden-IP policy, pinned to those exact addresses.",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 52,
+      "text": "///",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 53,
+      "text": "/// Construct with [`PinnedHost::resolve`] (applies the forbidden-IP filter) or",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 54,
+      "text": "/// [`PinnedHost::resolve_allowing_any`] (skips it, for the \"allow any host\"",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 55,
+      "text": "/// grant that means unrestricted egress). Use the pinned addresses via",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 56,
+      "text": "/// [`PinnedHost::socket_addrs`]; the hostname is available only via",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 57,
+      "text": "/// [`PinnedHost::untrusted_host_display`], which must never be fed back into a",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 58,
+      "text": "/// resolver.",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 61,
+      "text": "/// The vetted addresses, deduplicated. A set rather than a list because DNS",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 62,
+      "text": "/// order carries no meaning here and duplicate answers (or duplicates across",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 63,
+      "text": "/// A/AAAA records) should collapse \u2014 what matters is the set of endpoints we",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 64,
+      "text": "/// concluded are safe to reach.",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 66,
+      "text": "/// The requested host, kept **only** for display in errors/UI. Never",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 67,
+      "text": "/// consulted to connect \u2014 treat it as untrusted, attacker-influenced text.",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 72,
+      "text": "/// Resolve `host:port` and pin the subset of addresses that pass the",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 73,
+      "text": "/// forbidden-IP filter. Fails if resolution fails, yields no addresses, or",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 74,
+      "text": "/// yields only forbidden ones.",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 79,
+      "text": "/// Resolve `host:port` and pin **every** resolved address without applying",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 80,
+      "text": "/// the forbidden-IP filter.",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 81,
+      "text": "///",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 82,
+      "text": "/// This is for the \"allow any host\" grant (`allow_all_hosts` /",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 83,
+      "text": "/// [`Allowlist::allows_any`]), which is unrestricted egress by definition \u2014",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 84,
+      "text": "/// including the local network and metadata endpoints. Callers that don't",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 85,
+      "text": "/// hold such a grant must use [`PinnedHost::resolve`].",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 90,
+      "text": "/// Resolve against an [`Allowlist`], choosing the filtered or unfiltered path",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 91,
+      "text": "/// based on whether the allowlist grants arbitrary egress.",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 138,
+      "text": "/// The vetted addresses to connect to. Connecting to one of these \u2014 rather",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 139,
+      "text": "/// than re-resolving the hostname \u2014 is what keeps the check and the use",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 140,
+      "text": "/// pinned to the same answer.",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 145,
+      "text": "/// The requested host, for **display only** (errors, UI). This intentionally",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 146,
+      "text": "/// returns the untrusted, as-requested hostname \u2014 never a vetted address. Do",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 147,
+      "text": "/// not feed the result back into a resolver as if it identified this",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 148,
+      "text": "/// destination.",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 154,
+      "text": "/// Whether a resolved address is in loopback / private / link-local space \u2014",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 155,
+      "text": "/// destinations a hostname allowlist must never reach. The OS sandbox already",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 156,
+      "text": "/// blocks them for direct connections from the sandbox; code running outside the",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 157,
+      "text": "/// sandbox (the proxy, the fetch tool) must not reopen them.",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 167,
+      "text": "// Link-local (fe80::/10) and unique-local (fc00::/7); the",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 168,
+      "text": "// dedicated `is_unicast_link_local` / `is_unique_local`",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 169,
+      "text": "// methods are not yet stable.",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 180,
+      "text": "// includes 169.254.169.254 cloud metadata",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 183,
+      "text": "// Shared address space (RFC 6598, 100.64.0.0/10): CGNAT, and notably",
+      "file": "pinnedhost/source_comments.v"
+    },
+    {
+      "source_line": 184,
+      "text": "// Tailscale-style overlay networks.",
+      "file": "pinnedhost/source_comments.v"
+    }
+  ]
+}

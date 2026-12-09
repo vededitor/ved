@@ -1,0 +1,96 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 d5b0a85",
+    "revision": "d5b0a851e03d2dd6c9f8f8db8911af0431a692ae",
+    "upstream_modified": false,
+    "executable_sha256": "9fdd2fc82bb448f3e88834154addb552c76eab8030b1386d62458b2b186a2494"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 945,
+      "module": "uicolor",
+      "source_path": "crates/ui/src/styles/color.rs",
+      "source_blob": "b28e40bff09af7239ec49c213519ee3006e1b535",
+      "production_functions": 5,
+      "production_comments": 42,
+      "production_lines": 242,
+      "file_sha256": {
+        "uicolor/color.v": "dfa96b33702cfc2b396b16c78007668c75ae8f48f260e6c8d0deb3107daa3072",
+        "uicolor/color_test.v": "e43d626b06685249c361526b93746f415ef2ce02b4a2c02a8aa555fee54395b8",
+        "uicolor/ownership_fixtures/moved_preview.v.txt": "6d386d4bf880915cdc44cc38ec7c723e054e00cfd6c2d8f92ce50b4585a72977",
+        "uicolor/ownership_fixtures/positive.v.txt": "4b8c8fd0903e5703234cc01b32fba59d53662b49bea38bd94d8edbb0b9f8cec6",
+        "uicolor/source_comments.v": "99b695047dea38438789ce57016a1bef1c3460e277f5edb896c4e70290870e14",
+        "uicolor/variant_docs.v": "ae3bc63a704c954ed0bd026f76a2ad16cf42d4db4e62998c5860bb1dd744de62"
+      },
+      "checks": [
+        {
+          "label": "uicolor_production",
+          "exit_code": 0,
+          "seconds": 2.15,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uicolor_color_test_compile",
+          "exit_code": 0,
+          "seconds": 2.312,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uicolor_color_test_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uicolor_moved_preview_compile",
+          "exit_code": 1,
+          "seconds": 0.303,
+          "log_sha256": "d6934792ce95b05e7efa6d6a5599f5dd98ef4ae2f173af0d5853d3fe3cdb2a55",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/uicolor/uicolor_moved_preview.v:8:10: error: use of moved value: `view`; move occurs because `view` has type `uicolor.Preview`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "uicolor_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.967,
+          "log_sha256": "3ffd127c64579d3c8e1ab4d65d236c1bcc56b0f488e0ec2f40fdc244b2f86da4"
+        },
+        {
+          "label": "uicolor_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 2,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch7.py": "4f35a046372aaa53758ce72283dddebe0380f8858d4d7c36e399d96040c73eed",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/uicolor_translation.json": "4f48e3e533f518caca65861c6bb3d85fe424bc4cfd87e98ec058a5961e3f8566"
+  }
+}

@@ -1,0 +1,7 @@
+import keymapmigration20250129 as migration
+fn consume(value migration.Replacement) int { return value.text.len }
+fn main() {
+	value := migration.Replacement{text: 'replacement'.to_owned()}
+	assert consume(value) == 11
+	println(value.text)
+}

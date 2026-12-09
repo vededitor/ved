@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 d5b0a85",
+    "revision": "d5b0a851e03d2dd6c9f8f8db8911af0431a692ae",
+    "upstream_modified": false,
+    "executable_sha256": "9fdd2fc82bb448f3e88834154addb552c76eab8030b1386d62458b2b186a2494"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 935,
+      "module": "bashlanguage",
+      "source_path": "crates/languages/src/bash.rs",
+      "source_blob": "103cacdc165d4d4483710a8ddab3156fbbd75d71",
+      "production_functions": 10,
+      "production_comments": 0,
+      "production_lines": 192,
+      "file_sha256": {
+        "bashlanguage/bash.v": "feb51648a52013fe1337e13c7832356ccdd50344e93b20ffe3810961433d1ee3",
+        "bashlanguage/bash_test.v": "a86d775d98589fbe074c2168a450635c363e997e8e61103a826f336816cb1f62",
+        "bashlanguage/ownership_fixtures/ownership_move.v.txt": "6c76933c0baf161ccb3e8058aeb0041349ce9c6e269c7b41c279beca11123f06",
+        "bashlanguage/ownership_fixtures/ownership_positive.v.txt": "a6ced96aa68c6cda16d7b3deef176803b56affcb511add3263e5c9e87dcd1cc7",
+        "bashlanguage/source_comments.v": "02341018aa156977df78ae2d6c501181f57668233d2b74d690bd8e61958061e6"
+      },
+      "checks": [
+        {
+          "label": "bashlanguage_production",
+          "exit_code": 0,
+          "seconds": 5.313,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "bashlanguage_bash_test_compile",
+          "exit_code": 0,
+          "seconds": 4.869,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "bashlanguage_bash_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "bashlanguage_bash_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 9.982,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "bashlanguage_bash_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.01,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "bashlanguage_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.642,
+          "log_sha256": "13a79fd63568872dc56e987b8c18a97807cf12e7aff29722e341894be3a34570",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/bashlanguage/bashlanguage_ownership_move.v:6:10: error: use of moved value: `value.path`; move occurs because `value.path` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "bashlanguage_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 3.373,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "bashlanguage_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.004,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 2,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch7.py": "4f35a046372aaa53758ce72283dddebe0380f8858d4d7c36e399d96040c73eed",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/bashlanguage_translation.json": "4ec0611cd84a203d43588d4deafebe6f84bf8cb70e0d3c89e1f5a4c93ffc7e15"
+  }
+}

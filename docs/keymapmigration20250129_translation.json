@@ -1,0 +1,108 @@
+{
+  "module": "keymapmigration20250129",
+  "rank": 929,
+  "source_path": "crates/migrator/src/migrations/m_2025_01_29/keymap.rs",
+  "source_blob": "222ad9716b71757245015b99e808d92d146151a8",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      307
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "replace_array_with_single_string",
+      "rust_owner": "free",
+      "source_line": 24,
+      "file": "keymapmigration20250129/keymap.v",
+      "symbols": [
+        "replace_array_with_single_string"
+      ]
+    },
+    {
+      "rust": "replace_action_argument_object_with_single_value",
+      "rust_owner": "free",
+      "source_line": 172,
+      "file": "keymapmigration20250129/keymap.v",
+      "symbols": [
+        "replace_action_argument_object_with_single_value"
+      ]
+    },
+    {
+      "rust": "replace_string_action",
+      "rust_owner": "free",
+      "source_line": 231,
+      "file": "keymapmigration20250129/keymap.v",
+      "symbols": [
+        "replace_string_action"
+      ]
+    },
+    {
+      "rust": "rename_context_key",
+      "rust_owner": "free",
+      "source_line": 276,
+      "file": "keymapmigration20250129/keymap.v",
+      "symbols": [
+        "rename_context_key"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 53,
+      "text": "// activate",
+      "file": "keymapmigration20250129/source_comments.v"
+    },
+    {
+      "source_line": 70,
+      "text": "// swap",
+      "file": "keymapmigration20250129/source_comments.v"
+    },
+    {
+      "source_line": 87,
+      "text": "// menu",
+      "file": "keymapmigration20250129/source_comments.v"
+    },
+    {
+      "source_line": 96,
+      "text": "// vim push",
+      "file": "keymapmigration20250129/source_comments.v"
+    },
+    {
+      "source_line": 137,
+      "text": "// vim switch",
+      "file": "keymapmigration20250129/source_comments.v"
+    },
+    {
+      "source_line": 154,
+      "text": "// vim resize",
+      "file": "keymapmigration20250129/source_comments.v"
+    },
+    {
+      "source_line": 159,
+      "text": "// fold at level",
+      "file": "keymapmigration20250129/source_comments.v"
+    },
+    {
+      "source_line": 172,
+      "text": "/// [ \"editor::FoldAtLevel\", { \"level\": 1 } ] -> [ \"editor::FoldAtLevel\", 1 ]",
+      "file": "keymapmigration20250129/source_comments.v"
+    },
+    {
+      "source_line": 206,
+      "text": "/// \"ctrl-k ctrl-1\": [ \"editor::PushOperator\", { \"Object\": {} } ] -> [ \"editor::vim::PushObject\", {} ]",
+      "file": "keymapmigration20250129/source_comments.v"
+    },
+    {
+      "source_line": 248,
+      "text": "/// \"ctrl-k ctrl-1\": \"inline_completion::ToggleMenu\" -> \"edit_prediction::ToggleMenu\"",
+      "file": "keymapmigration20250129/source_comments.v"
+    },
+    {
+      "source_line": 298,
+      "text": "/// \"context\": \"Editor && inline_completion && !showing_completions\" -> \"Editor && edit_prediction && !showing_completions\"",
+      "file": "keymapmigration20250129/source_comments.v"
+    }
+  ]
+}

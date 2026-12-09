@@ -1,0 +1,10 @@
+module main
+import uianimation
+fn main() {
+	animation := uianimation.Element{id: 'owned'.to_owned()}.animate_in_from_top(true)
+	first := animation.frame(0)
+	last := animation.frame(1)
+	assert first.style.top == ?f32(0)
+	assert last.style.top == ?f32(40)
+	assert animation.id.parent or { panic('id') } == 'owned'
+}

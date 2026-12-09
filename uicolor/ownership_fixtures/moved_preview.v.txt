@@ -1,0 +1,9 @@
+import uicolor
+
+fn consume(preview uicolor.Preview) int { return preview.groups.len }
+
+fn main() {
+	view := uicolor.preview()
+	assert consume(view) == 3
+	println(view.groups.len)
+}

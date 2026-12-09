@@ -1,0 +1,12 @@
+module main
+import pinnedhost
+fn consume_pinned(host pinnedhost.PinnedHost) int { return host.socket_addrs().len() }
+fn main() {
+	text := '93.184.215.14'.to_owned()
+	host := pinnedhost.resolve(&text, 443) or { panic(err) }
+	assert *host.untrusted_host_display() == text
+	assert host.socket_addrs().at(0).port == 443
+	assert consume_pinned(host.clone()) == 1
+	assert consume_pinned(host) == 1
+	assert text == '93.184.215.14'
+}

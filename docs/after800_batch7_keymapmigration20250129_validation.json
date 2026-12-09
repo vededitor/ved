@@ -1,0 +1,96 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 d5b0a85",
+    "revision": "d5b0a851e03d2dd6c9f8f8db8911af0431a692ae",
+    "upstream_modified": false,
+    "executable_sha256": "9fdd2fc82bb448f3e88834154addb552c76eab8030b1386d62458b2b186a2494"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 929,
+      "module": "keymapmigration20250129",
+      "source_path": "crates/migrator/src/migrations/m_2025_01_29/keymap.rs",
+      "source_blob": "222ad9716b71757245015b99e808d92d146151a8",
+      "production_functions": 4,
+      "production_comments": 11,
+      "production_lines": 307,
+      "file_sha256": {
+        "keymapmigration20250129/keymap.v": "33d252e2411cc738757f2d293b3fc12922152697880aa5851f8aab044b6e5949",
+        "keymapmigration20250129/keymap_test.v": "ba2f79d2bdbec253c5aab54473b76854207fe6693b7a671bc05499452433fcbb",
+        "keymapmigration20250129/ownership_fixtures/ownership_move.v.txt": "f54d304c480984a74d42410bcf539f1437ba0cbedd03cfbc743f07b99aa867a9",
+        "keymapmigration20250129/ownership_fixtures/ownership_positive.v.txt": "1aaa3b8493fded23791c2d7b40e6f0cd0b38b841bcf243b42815159692defb94",
+        "keymapmigration20250129/source_comments.v": "b3bd6cf0a0d5438c3759d7c138149c4b63de523448f7a98fdb1623717d1db495",
+        "keymapmigration20250129/tables.v": "a2b2db7590be7696bf1bfd63e117ce07f9b0e764131dd6faab1a118d16d4e903"
+      },
+      "checks": [
+        {
+          "label": "keymapmigration20250129_production",
+          "exit_code": 0,
+          "seconds": 2.93,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "keymapmigration20250129_keymap_test_compile",
+          "exit_code": 0,
+          "seconds": 2.93,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "keymapmigration20250129_keymap_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "keymapmigration20250129_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.336,
+          "log_sha256": "1ec1990280e0c3bbe2884d93709080c7d514b9f87a8cf27ffc0d051ae8f7abfc",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/keymapmigration20250129/keymapmigration20250129_ownership_move.v:6:10: error: use of moved value: `value.text`; move occurs because `value.text` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "keymapmigration20250129_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.544,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "keymapmigration20250129_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch7.py": "4f35a046372aaa53758ce72283dddebe0380f8858d4d7c36e399d96040c73eed",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/keymapmigration20250129_translation.json": "6f50724d85decaab1ff8787cf7ccb5207946911ea9deb93911c12703745a1a52"
+  }
+}

@@ -1,0 +1,9 @@
+import themecore
+import sync.arc
+
+fn main() {
+	theme := themecore.Theme{name: 'Owned', styles: themecore.new_theme_styles()}
+	shared := arc.new(theme)
+	println(shared.get().name)
+	println(theme.name)
+}

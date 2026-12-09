@@ -1,0 +1,12 @@
+import themecore
+import sync.arc
+
+fn escape() &themecore.ThemeColors {
+	theme := themecore.Theme{name: 'Owned'.to_owned(), styles: themecore.ThemeStyles{
+		colors: themecore.ThemeColors{values: {'text': themecore.Hsla{l: 0.5}}}
+		syntax: arc.new(themecore.SyntaxTheme{})
+	}}
+	return theme.colors()
+}
+
+fn main() { println(escape().values.len) }

@@ -1,0 +1,13 @@
+import uicolor
+
+fn main() {
+	palette := uicolor.Palette{text: uicolor.Hsla{l: 0.25}, players: [uicolor.Hsla{l: 0.75}]}
+	color := uicolor.semantic_color(.default_color)
+	copy := color
+	assert color.color(&palette).l == 0.25
+	assert copy.color(&palette).l == 0.25
+	assert uicolor.player_color(0).color(&palette).l == 0.75
+	view := uicolor.preview()
+	clone := view.clone()
+	assert clone.groups.len == view.groups.len
+}
