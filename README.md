@@ -32,6 +32,36 @@ These concrete application attachments reuse the existing translated Rust logic
 and comments. They do not increase the complete Rust-file coverage counts below
 or claim that every Zed/GPUI service has been attached to the desktop target.
 
+## Twenty-source ownership batch: ranks 883–906
+
+This batch adds the twenty previously unclaimed ranked sources **883, 885, 887,
+888, 889, 890, 891, 892, 893, 894, 895, 897, 898, 900, 901, 902, 903, 904, 905,
+and 906**. The complete list was printed before translation. Existing supporting
+translations at 884, 886, 896 and 899 were excluded using the immutable baseline.
+
+The source maps cover **261 production functions/declarations, 405 original
+comments and 5,582 production-section Rust lines**. The V ports use ownership
+mode, typed native/dependency adapters, focused behavior suites, imported positive
+and negative ownership controls, and AddressSanitizer/UBSan checks. A combined
+program imports and exercises all twenty modules. The final report verifies the
+exact source/dependency bytes of every reused module receipt and executes the
+combined program freshly in both normal and sanitizer configurations.
+
+The suites contain **93 behavior groups, 20 imported positive ownership controls,
+and 22 expected ownership rejections**. Validation uses unmodified
+**V 0.5.3 cd4d5e1** with `-ownership -gc none -no-skip-unused -W`.
+Sanitizer leak detection is disabled; explicit resource-release and Arc/Weak
+lifetime checks cover the selected paths.
+
+See the [complete batch guide](docs/after800_batch5.md),
+[final validation report](docs/after800_batch5_validation.json),
+[selection proof](docs/after800_batch5_selection_proof.json),
+[toolchain record](docs/after800_batch5_toolchain.md),
+[publication proof](docs/after800_batch5_publication.json), and
+[combined example](examples/after800_batch5/main.v).
+Native service attachment remains described in the per-module adapter contracts;
+these checks do not establish full desktop integration or Rust borrow-checker equivalence.
+
 ## Twenty-source ownership batch: ranks 862–882
 
 This parallel batch translates **20 previously unclaimed sources** from
