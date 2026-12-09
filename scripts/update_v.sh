@@ -56,5 +56,21 @@ else
     make -C "$v_dir" -j2 BOOTSTRAP_STAGES=2 VEXE=./v VFLAGS="$build_flags"
     build_identity > "$receipt"
 fi
+
+# A compiler built with -d ownership applies move checks to all non-vlib code.
+# UI2 keeps V's value semantics, so its window host library is built by a
+# second production compiler from the same source revision, without the checker.
+values_dir="$PWD/build/toolchain/v-values"
+values_flags='-prod -prealloc'
+values_receipt="$values_dir/.git/zed-values-build"
+if [[ -d "$values_dir/.git" && "$(git -C "$values_dir" rev-parse HEAD)" == "$revision" && -x "$values_dir/v" &&
+    -r "$values_receipt" && "$(cat "$values_receipt")" == "$revision $values_flags" ]]; then
+    printf 'Reusing the value-semantics V compiler for %s\n' "$revision"
+else
+    rm -rf "$values_dir"
+    git clone --quiet --depth 1 "file://$v_dir" "$values_dir"
+    make -C "$values_dir" -j2 BOOTSTRAP_STAGES=2 VEXE=./v VFLAGS="$values_flags"
+    printf '%s %s\n' "$revision" "$values_flags" > "$values_receipt"
+fi
 printf 'V source revision: %s\n' "$revision"
 "$v_dir/v" -version

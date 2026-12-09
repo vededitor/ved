@@ -19,6 +19,9 @@ python3 -c 'import subprocess, sys; sys.exit(subprocess.call(sys.argv[1:], timeo
 python3 -c 'import subprocess, sys; sys.exit(subprocess.call(sys.argv[1:], timeout=60))' ./build/editor-ui/integration "$@"
 V_COMPILER="$v_compiler" bash scripts/test_editor_platform.sh "$@"
 V_COMPILER="$v_compiler" bash scripts/build_editor.sh
+# Host tests link libzed-ui2 from the build directory.
+"$v_compiler" -ownership -enable-globals -nocache -no-parallel -o build/editorhost_tests editorhost/host_test.v
+python3 -c 'import subprocess, sys; sys.exit(subprocess.call(sys.argv[1:], timeout=60))' ./build/editorhost_tests
 ./build/zed-editor --help
 if [[ "${1:-}" == "--x11" ]]; then
     bash scripts/test_editor_x11.sh

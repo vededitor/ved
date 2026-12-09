@@ -10,6 +10,13 @@ void zp_close(void *handle);
 int zp_poll(void *handle, int wait_ms, zp_event *event);
 void zp_event_clear(zp_event *event);
 int zp_resize(void *handle, int width, int height);
+int zp_resize_scaled(void *handle, int width, int height, double scale);
+int zp_attach_window(void *handle, void *window);
+int zp_pixel_size(void *handle, int *width, int *height);
+int zp_copy_rgba(void *handle, uint8_t *pixels, size_t len);
+int zp_current_click_count(void);
+int zp_current_scroll(double *dx, double *dy);
+void zp_main_async(void (*callback)(void *), void *context);
 int zp_set_editor_fonts(void *handle, const uint8_t *mono, int mono_len,
                         const uint8_t *sans, int sans_len, const uint8_t *italic, int italic_len);
 int zp_dark_appearance(void *handle);

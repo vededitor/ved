@@ -8,31 +8,41 @@ if [[ ! -d "$TMPDIR" || ! -w "$TMPDIR" || ! -x "$TMPDIR" ]]; then
 fi
 V_COMPILER="$(bash scripts/select_v.sh)"
 "$V_COMPILER" -version
+# UI2 owns the editor window. Use the pinned upstream module, not ~/.vmodules.
+bash scripts/install_ui2.sh
+printf 'UI2 revision: %s\n' "$(cat build/ui2-modules/ui2/.zed-ui2)"
 
 host_os="$(uname -s)"
 cc="${CC:-}"
-v_c_options='(^|[[:space:]])(-prod|-cc)([[:space:]]|$)'
-if [[ -z "$cc" && "$host_os" == Darwin && ! ${VFLAGS:-} =~ $v_c_options ]]; then
-    v_root="$("$V_COMPILER" env VROOT)"
-    bundled_tcc="$v_root/thirdparty/tcc/tcc.exe"
-    if [[ -x "$bundled_tcc" ]] && "$bundled_tcc" -v >/dev/null 2>&1; then
-        cc="$bundled_tcc"
-    fi
+if [[ -z "$cc" ]]; then
+    # Sokol's macOS backend and the AppKit bridge are Objective-C.
+    cc=$([[ "$host_os" == Darwin ]] && printf clang || printf cc)
+fi
+case "${cc##*/}" in
+    tcc|tcc.exe|tinyc|tinycc|*-tcc)
+        printf 'The UI2 window host needs Clang or GCC; TinyCC cannot build Sokol.\n' >&2
+        exit 1
+        ;;
+esac
+printf 'Editor C compiler: %s\n' "$cc"
+
+# libzed-ui2 is a thin C ABI over unmodified UI2. Like V's standard library,
+# UI2 keeps V's value semantics, so the same V source revision builds it
+# without the ownership checker. The editor itself is built with -ownership.
+V_VALUES="$(bash scripts/select_v.sh --values)"
+library=build/libzed-ui2.so
+# Each image keeps its own V runtime symbols.
+library_flags=(-cflags -Wl,-soname,libzed-ui2.so -cflags -Wl,-Bsymbolic)
+if [[ "$host_os" == Darwin ]]; then
+    library=build/libzed-ui2.dylib
+    library_flags=()
+fi
+"$V_VALUES" -enable-globals -gc boehm -shared -cc "$cc" -d ui2_custom_rendering ${library_flags[@]+"${library_flags[@]}"} \
+    -path "$PWD/build/ui2-modules|@vlib" -o "$library" ui2host
+if [[ "$host_os" == Darwin ]]; then
+    install_name_tool -id @rpath/libzed-ui2.dylib "$library"
 fi
 
-v_flags=(-ownership -enable-globals -nocache -no-parallel)
-if [[ -n "$cc" ]]; then
-    printf 'Editor C compiler: %s\n' "$cc"
-    v_flags+=(-cc "$cc" -no-retry-compilation)
-    case "$host_os:${cc##*/}" in
-        Darwin:tcc|Darwin:tcc.exe|Darwin:tinyc|Darwin:tinycc|Darwin:*-tcc)
-            # TinyCC links the AppKit bridge as a library. Clang compiles its Objective-C source.
-            xcrun clang -dynamiclib -fobjc-arc editorplatform/native_macos.m \
-                -framework AppKit -framework CoreText -framework CoreGraphics -framework ImageIO \
-                -Wl,-install_name,@loader_path/libzed-appkit.dylib -o build/libzed-appkit.dylib
-            v_flags+=(-d zed_appkit_dylib)
-            ;;
-    esac
-fi
-"$V_COMPILER" "${v_flags[@]}" -o build/zed-editor cmd/editor
+"$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -cc "$cc" -no-retry-compilation \
+    -o build/zed-editor cmd/editor
 printf 'Built %s/build/zed-editor\n' "$PWD"

@@ -34,6 +34,8 @@ const char *zp_error(void *handle) {
     int width, height, clip_depth;
     CGFloat scale;
     uint32_t background;
+    // A UI2-hosted raster borrows UI2's NSWindow for sheets, panels and appearance.
+    BOOL hosted;
 }
 @property(nonatomic, strong) NSWindow *window;
 @property(nonatomic, strong) ZPView *view;
@@ -335,6 +337,7 @@ void *zp_open(const char *title, int width, int height, int headless) {
         ZPHost *host = [ZPHost new];
         host.events = [NSMutableArray array];
         if (!resize_canvas(host, width, height, 1)) return NULL;
+        host->hosted = headless == 2;
         if (!headless) {
             if (!NSThread.isMainThread) {
                 fail("AppKit windows must be opened on the main thread");
@@ -383,6 +386,8 @@ void zp_close(void *handle) {
     if (!handle) return;
     @autoreleasepool {
         ZPHost *host = (__bridge_transfer ZPHost *)handle;
+        // UI2 owns a hosted raster's window.
+        if (host->hosted) return;
         host.window.delegate = nil;
         [host.window close];
     }
@@ -435,7 +440,7 @@ static void restore_editor_focus(ZPHost *host) {
     // Return command-key delivery to the editor after the modal closes.
     if (host.window.isVisible) {
         [host.window makeKeyAndOrderFront:nil];
-        [host.window makeFirstResponder:host.view];
+        [host.window makeFirstResponder:host.view ?: host.window.contentView];
     }
 }
 
@@ -606,7 +611,76 @@ int zp_poll(void *handle, int wait_ms, zp_event *out) {
 int zp_resize(void *handle, int width, int height) {
     ZPHost *host = host_for(handle);
     if (!host) return 0;
-    return resize_canvas(host, width, height, host.window ? host.window.backingScaleFactor : 1);
+    return resize_canvas(host, width, height, host.view ? host.window.backingScaleFactor : host->scale);
+}
+
+int zp_resize_scaled(void *handle, int width, int height, double scale) {
+    ZPHost *host = host_for(handle);
+    if (!host) return 0;
+    if (host.view) return fail("An AppKit window follows its own backing scale");
+    if (!(scale >= 1 && scale <= 4)) return fail("Window scale must be between 1 and 4");
+    return resize_canvas(host, width, height, scale);
+}
+
+int zp_attach_window(void *handle, void *window) {
+    ZPHost *host = host_for(handle);
+    if (!host) return 0;
+    if (!host->hosted) return fail("Only a hosted raster can attach to a host window");
+    if (!window || !NSThread.isMainThread) return fail("The host window must be attached on the main thread");
+    host.window = (__bridge NSWindow *)window;
+    return 1;
+}
+
+int zp_pixel_size(void *handle, int *width, int *height) {
+    ZPHost *host = host_for(handle);
+    if (!host) return 0;
+    *width = (int)CGBitmapContextGetWidth(host->canvas);
+    *height = (int)CGBitmapContextGetHeight(host->canvas);
+    return 1;
+}
+
+// Copy premultiplied sRGB RGBA rows without padding.
+int zp_copy_rgba(void *handle, uint8_t *pixels, size_t len) {
+    ZPHost *host = host_for(handle);
+    if (!host) return 0;
+    size_t width = CGBitmapContextGetWidth(host->canvas);
+    size_t height = CGBitmapContextGetHeight(host->canvas);
+    size_t row = width * 4;
+    if (!pixels || len < row * height) return fail("Pixel buffer is smaller than the raster");
+    const uint8_t *source = CGBitmapContextGetData(host->canvas);
+    size_t stride = CGBitmapContextGetBytesPerRow(host->canvas);
+    if (!source) return fail("Quartz raster has no pixel data");
+    if (stride == row) {
+        memcpy(pixels, source, row * height);
+    } else {
+        for (size_t y = 0; y < height; y++) memcpy(pixels + y * row, source + y * stride, row);
+    }
+    return 1;
+}
+
+// UI2 normalizes pointer events. AppKit still reports the click count and
+// unscaled wheel deltas of the event it is dispatching.
+int zp_current_click_count(void) {
+    NSEvent *event = NSApp.currentEvent;
+    switch (event.type) {
+        case NSEventTypeLeftMouseDown:
+        case NSEventTypeRightMouseDown:
+        case NSEventTypeOtherMouseDown: return (int)MAX(1, event.clickCount);
+        default: return 1;
+    }
+}
+
+int zp_current_scroll(double *dx, double *dy) {
+    NSEvent *event = NSApp.currentEvent;
+    if (event.type != NSEventTypeScrollWheel) return -1;
+    *dx = event.scrollingDeltaX;
+    *dy = event.scrollingDeltaY;
+    return event.hasPreciseScrollingDeltas ? 1 : 0;
+}
+
+// Run work from the main run loop, outside the UI2 frame that is drawing.
+void zp_main_async(void (*callback)(void *), void *context) {
+    dispatch_async_f(dispatch_get_main_queue(), context, callback);
 }
 
 int zp_set_editor_fonts(void *handle, const uint8_t *mono, int mono_len,
@@ -1036,7 +1110,7 @@ int zp_wrap_starts(void *handle, const char *text, int len, double size, double 
 int zp_present(void *handle) {
     ZPHost *host = host_for(handle);
     if (!host) return 0;
-    if (!host.window) return 1;
+    if (!host.view) return 1;
     @autoreleasepool {
         CGImageRef image = CGBitmapContextCreateImage(host->canvas);
         if (!image) return fail("Cannot create Quartz frame image");
@@ -1113,7 +1187,7 @@ int zp_write_png(void *handle, const char *path) {
 uint64_t zp_ink_pixels(void *handle) {
     ZPHost *host = host_for(handle);
     if (!host) return UINT64_MAX;
-    if (host.window) {
+    if (host.view) {
         fail("Pixel inspection requires an image surface");
         return UINT64_MAX;
     }
@@ -1129,7 +1203,7 @@ uint64_t zp_ink_pixels(void *handle) {
 uint64_t zp_pixel_checksum(void *handle) {
     ZPHost *host = host_for(handle);
     if (!host) return UINT64_MAX;
-    if (host.window) {
+    if (host.view) {
         fail("Pixel inspection requires an image surface");
         return UINT64_MAX;
     }

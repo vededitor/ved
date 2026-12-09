@@ -97,3 +97,37 @@ pub fn (mut window Window) confirm_file_action(message &string, detail &string, 
 		else { error(native_error(window.handle)) }
 	}
 }
+
+fn C.zp_attach_window(voidptr, voidptr) int
+fn C.zp_current_click_count() int
+fn C.zp_current_scroll(&f64, &f64) int
+fn C.zp_main_async(fn (voidptr), voidptr)
+
+// Native panels, sheets and appearance use the host's NSWindow.
+pub fn (mut window Window) attach_native_window(native voidptr) ! {
+	if C.zp_attach_window(window.handle, native) == 0 { return error(native_error(window.handle)) }
+}
+
+// The click count of the AppKit mouse event being dispatched.
+pub fn current_click_count() int { return C.zp_current_click_count() }
+
+pub struct NativeScroll {
+pub:
+	dx      f64
+	dy      f64
+	precise bool
+}
+
+// The unscaled deltas of the AppKit scroll event being dispatched.
+pub fn current_scroll() ?NativeScroll {
+	mut dx := f64(0)
+	mut dy := f64(0)
+	precise := C.zp_current_scroll(&dx, &dy)
+	if precise < 0 { return none }
+	return NativeScroll{ dx: dx, dy: dy, precise: precise == 1 }
+}
+
+// Run callback from the main run loop, outside the frame being drawn.
+pub fn main_async(callback fn (voidptr), context voidptr) {
+	C.zp_main_async(callback, context)
+}

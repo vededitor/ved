@@ -6,12 +6,17 @@ on:
       - 'editorapp/**'
       - 'editorplatform/**'
       - 'editorui/**'
+      - 'editorhost/**'
+      - 'ui2host/**'
       - 'textbuffer/**'
       - 'cmd/editor/**'
       - 'tests/editor_app/**'
       - 'tests/editor_app_ownership/**'
       - 'examples/editor_platform_probe/**'
       - 'scripts/*editor*.sh'
+      - 'scripts/x11_bind_keysyms.c'
+      - 'scripts/install_ui2.sh'
+      - 'scripts/select_v.sh'
       - 'scripts/update_v.sh'
       - 'v.mod'
       - '.github/workflows/editor.yml'
@@ -29,12 +34,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install native runtime and virtual display
-        run: sudo apt-get update && sudo apt-get install -y xvfb xauth xdotool xclip libcairo2 libpango-1.0-0 libpangocairo-1.0-0 fonts-dejavu-core
+        run: >-
+          sudo apt-get update && sudo apt-get install -y xvfb xauth xdotool xclip libcairo2 libpango-1.0-0
+          libpangocairo-1.0-0 fonts-dejavu-core libx11-dev libxi-dev libxcursor-dev libxrandr-dev libgl-dev
+          libegl-dev libgl1-mesa-dri libegl-mesa0
       - name: Build current unmodified V
         run: bash scripts/update_v.sh
       - name: Check document and application native memory behavior
         run: bash scripts/test_editor_app_asan.sh
-      - name: Run document, rendering and live X11 integration checks
+      - name: Run document, rendering and live UI2/X11 integration checks
         run: xvfb-run -a bash scripts/test_editor_app.sh --x11
       - name: Retain rendered integration image
         if: always()
@@ -56,7 +64,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build current unmodified V
         run: bash scripts/update_v.sh
-      - name: Run document and native rendering checks
+      - name: Run document, native rendering and UI2 host checks
         run: bash scripts/test_editor_app.sh
       - name: Check document and application native memory behavior
         run: bash scripts/test_editor_app_asan.sh

@@ -38,6 +38,12 @@ python3 - "$test_directory/no-display.png" <<'PY'
 import pathlib, sys
 assert pathlib.Path(sys.argv[1]).read_bytes().startswith(b'\x89PNG\r\n\x1a\n')
 PY
+# Bind the non-ASCII characters this test types before the editor reads the keymap.
+cc -o "$test_directory/bind-keysyms" scripts/x11_bind_keysyms.c -lX11
+mapfile -t code_points < <(python3 -c 'import sys
+text = open(sys.argv[1], encoding="utf-8").read()
+print("\n".join(f"{ord(c):x}" for c in sorted({c for c in text if ord(c) > 0x7f})))' "$0")
+"$test_directory/bind-keysyms" "${code_points[@]}"
 ./build/zed-editor "$test_file:1:2" "$peer_file" "$project_directory" > "$test_directory/app.log" 2>&1 &
 editor_pid=$!
 window_id=""

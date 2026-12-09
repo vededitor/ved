@@ -54,6 +54,8 @@ typedef struct zp_host {
  void *surface,*cr,*layout,*font;
  double tab_font_size;
  int width,height,headless,clip_depth;
+ // A UI2-hosted raster has no X11 window. Its image surface follows the host's scale.
+ double scale;
  int click_count,click_x,click_y;
  uint32_t click_time;
  char error[512];
@@ -86,6 +88,7 @@ typedef struct zp_host {
  int (*cairo_surface_write_to_png)(void*,const char*);
  unsigned char *(*cairo_image_surface_get_data)(void*);
  int (*cairo_image_surface_get_stride)(void*);
+ void (*cairo_surface_set_device_scale)(void*,double,double);
  void *(*pango_cairo_create_layout)(void*);
  void (*pango_cairo_show_layout)(void*,void*);
  void (*pango_cairo_update_layout)(void*,void*);
@@ -210,13 +213,14 @@ static void *zp_open(const char*title,int width,int height,int headless) {
  zp_host *h=(zp_host*)calloc(1,sizeof(*h));
  if(!h){zp_fail(NULL,"Cannot allocate native window owner");return NULL;}
  if(!zp_dimensions(width,height)){zp_fail(h,"Window dimensions exceed native surface limits");goto fail;}
- h->width=width;h->height=height;h->headless=headless;
+ h->width=width;h->height=height;h->headless=headless!=0;h->scale=1;
  if(!zp_load(h,&h->lc,"libcairo.so.2") || !zp_load(h,&h->lpc,"libpangocairo-1.0.so.0") || !zp_load(h,&h->lp,"libpango-1.0.so.0") || !zp_load(h,&h->lg,"libgobject-2.0.so.0"))goto fail;
  ZP_BIND(lc,cairo_image_surface_create);ZP_BIND(lc,cairo_create);ZP_BIND(lc,cairo_destroy);
  ZP_BIND(lc,cairo_surface_destroy);ZP_BIND(lc,cairo_status);ZP_BIND(lc,cairo_surface_status);ZP_BIND(lc,cairo_status_to_string);
  ZP_BIND(lc,cairo_set_source_rgba);ZP_BIND(lc,cairo_paint);ZP_BIND(lc,cairo_rectangle);ZP_BIND(lc,cairo_fill);ZP_BIND(lc,cairo_move_to);
  ZP_BIND(lc,cairo_save);ZP_BIND(lc,cairo_restore);ZP_BIND(lc,cairo_clip);ZP_BIND(lc,cairo_reset_clip);ZP_BIND(lc,cairo_surface_flush);
  ZP_BIND(lc,cairo_surface_write_to_png);ZP_BIND(lc,cairo_image_surface_get_data);ZP_BIND(lc,cairo_image_surface_get_stride);
+ ZP_BIND(lc,cairo_surface_set_device_scale);
  ZP_BIND(lpc,pango_cairo_create_layout);ZP_BIND(lpc,pango_cairo_show_layout);ZP_BIND(lpc,pango_cairo_update_layout);
  ZP_BIND(lp,pango_font_description_from_string);ZP_BIND(lp,pango_font_description_set_absolute_size);ZP_BIND(lp,pango_font_description_free);
  ZP_BIND(lp,pango_layout_set_font_description);ZP_BIND(lp,pango_layout_set_text);ZP_BIND(lp,pango_layout_set_single_paragraph_mode);
@@ -288,8 +292,11 @@ static int zp_resize(void *ptr,int width,int height) {
  if(!zp_dimensions(width,height))return zp_fail(h,"Window dimensions exceed native surface limits");
  if(width==h->width && height==h->height)return 1;
  if(h->headless){
-  void *surface=h->cairo_image_surface_create(0,width,height);
+  int pixel_width=(int)ceil(width*h->scale),pixel_height=(int)ceil(height*h->scale);
+  if(!zp_dimensions(pixel_width,pixel_height))return zp_fail(h,"Window dimensions exceed native surface limits");
+  void *surface=h->cairo_image_surface_create(0,pixel_width,pixel_height);
   if(!surface || h->cairo_surface_status(surface)){if(surface)h->cairo_surface_destroy(surface);return zp_fail(h,"Cannot resize Cairo image surface");}
+  h->cairo_surface_set_device_scale(surface,h->scale,h->scale);
   void *cr=h->cairo_create(surface);
   if(!cr || h->cairo_status(cr)){if(cr)h->cairo_destroy(cr);h->cairo_surface_destroy(surface);return zp_fail(h,"Cannot resize Cairo drawing context");}
   void *layout=h->pango_cairo_create_layout(cr);
@@ -300,6 +307,46 @@ static int zp_resize(void *ptr,int width,int height) {
  }else h->cairo_xlib_surface_set_size(h->surface,width,height);
  h->tab_font_size=0;
  h->width=width;h->height=height;return zp_ok(h);
+}
+// UI2's X11 window aborts when no display can be opened. Probe it first.
+static int zp_x11_display_available(void) {
+ void *lib=dlopen("libX11.so.6",RTLD_NOW|RTLD_LOCAL);
+ if(!lib)return 0;
+ void *(*open_display)(const char*)=(void*(*)(const char*))dlsym(lib,"XOpenDisplay");
+ int (*close_display)(void*)=(int(*)(void*))dlsym(lib,"XCloseDisplay");
+ void *display=open_display && close_display ? open_display(NULL) : NULL;
+ if(display)close_display(display);
+ dlclose(lib);
+ return display!=NULL;
+}
+static int zp_resize_scaled(void *ptr,int width,int height,double scale) {
+ zp_host*h=(zp_host*)ptr;
+ if(!h)return zp_fail(NULL,"native window has been released");
+ if(!h->headless)return zp_fail(h,"Only an image surface follows its host's scale");
+ if(!(scale>=1 && scale<=4))return zp_fail(h,"Window scale must be between 1 and 4");
+ if(scale==h->scale)return zp_resize(ptr,width,height);
+ double previous=h->scale;int previous_width=h->width;
+ h->scale=scale;h->width=0;
+ if(zp_resize(ptr,width,height))return 1;
+ h->scale=previous;h->width=previous_width;return 0;
+}
+static int zp_pixel_size(void *ptr,int *width,int *height) {
+ zp_host*h=(zp_host*)ptr;
+ if(!h)return zp_fail(NULL,"native window has been released");
+ if(!h->headless)return zp_fail(h,"Pixel copies require an image surface");
+ *width=(int)ceil(h->width*h->scale);*height=(int)ceil(h->height*h->scale);return 1;
+}
+// Cairo stores premultiplied ARGB32 in native byte order. Copy RGBA rows without padding.
+static int zp_copy_rgba(void *ptr,uint8_t *pixels,size_t len) {
+ zp_host*h=(zp_host*)ptr;int width=0,height=0;
+ if(!zp_pixel_size(ptr,&width,&height))return 0;
+ if(!pixels || len<(size_t)width*height*4)return zp_fail(h,"Pixel buffer is smaller than the raster");
+ h->cairo_surface_flush(h->surface);const unsigned char*bytes=h->cairo_image_surface_get_data(h->surface);
+ if(!bytes)return zp_fail(h,"Cairo image data unavailable");
+ int stride=h->cairo_image_surface_get_stride(h->surface);
+ for(int y=0;y<height;y++){const uint32_t*row=(const uint32_t*)(bytes+(size_t)y*stride);uint8_t*out=pixels+(size_t)y*width*4;
+  for(int x=0;x<width;x++){uint32_t p=row[x];out[x*4]=(uint8_t)(p>>16);out[x*4+1]=(uint8_t)(p>>8);out[x*4+2]=(uint8_t)p;out[x*4+3]=(uint8_t)(p>>24);}}
+ return 1;
 }
 static int zp_begin_frame(void *ptr,double r,double g,double b,double a) {
  zp_host*h=(zp_host*)ptr;

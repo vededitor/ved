@@ -4,6 +4,7 @@
 module main
 
 import editorapp
+import editorhost
 import editorplatform
 import editorui
 import os
@@ -21,11 +22,12 @@ fn start() ! {
 	}
 	mut paths := []string{}
 	mut render_path := ''.to_owned()
+	mut render_scale := 1.0
 	mut index := 1
 	for index < os.args.len {
 		argument := os.args[index]
 		if argument in ['--help', '-h'] {
-			help := 'Usage: zed-editor [path ...]\n       zed-editor --render output.png [path ...]\n\n' +
+			help := 'Usage: zed-editor [path ...]\n       zed-editor --render output.png [--render-scale 2] [path ...]\n\n' +
 				'Shortcuts: Ctrl+O open file or folder, Ctrl+Shift+E focus or hide the project,\n' +
 				'Ctrl+Shift+P opens the Command Palette.\n' +
 				'Ctrl+Shift+F10 opens the editor context menu.\n' +
@@ -81,6 +83,11 @@ fn start() ! {
 			index++
 			if index >= os.args.len { return error('--render requires a PNG output path.') }
 			render_path = os.args[index].clone()
+		} else if argument == '--render-scale' {
+			index++
+			if index >= os.args.len { return error('--render-scale requires a backing scale from 1 to 4.') }
+			render_scale = os.args[index].f64()
+			if render_scale < 1 || render_scale > 4 { return error('--render-scale requires a backing scale from 1 to 4.') }
 		} else if argument.starts_with('-') {
 			return error('Unknown option: ' + argument)
 		} else {
@@ -104,11 +111,13 @@ fn start() ! {
 	} else {
 		editorapp.new_untitled()
 	}
-	window := if render_path.len > 0 {
+	// UI2 owns the interactive window. --render keeps an offscreen raster.
+	mut window := if render_path.len > 0 {
 		editorplatform.headless(1000, 700)!
 	} else {
-		editorplatform.open('Zed V'.to_owned(), 1000, 700)!
+		editorplatform.hosted(1000, 700, editorhost.services())!
 	}
+	if render_scale != 1 { window.set_scale(render_scale)! }
 	mut editor := editorui.new_editor(document, window, 1000, 700)!
 	if location := first.location { editor.go_to_location(location) }
 	first_unopened := if first_is_file { 1 } else { 0 }
@@ -121,5 +130,5 @@ fn start() ! {
 		println('Rendered ' + render_path)
 		return
 	}
-	editor.run()!
+	editorhost.run(editor)!
 }

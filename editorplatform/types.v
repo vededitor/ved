@@ -111,12 +111,27 @@ pub fn shortcut_modifier() string {
 	}
 }
 
+// HostServices are the OS window operations of a UI2-hosted raster. UI2 owns
+// the window, so the title and clipboard go through it.
+pub struct HostServices {
+pub:
+	set_title      fn (string)      = unsafe { nil }
+	set_clipboard  fn (string) bool = unsafe { nil }
+	clipboard_text fn () ?string    = unsafe { nil }
+}
+
 // A scalar native handle still owns resources. Owned prevents two destructors
 // from acquiring the same window merely by copying its pointer or identity.
 pub struct Window implements Owned, Drop {
 mut:
 	handle    voidptr = unsafe { nil }
 	offscreen bool
+	// A hosted raster draws for a window, input queue and clipboard owned by UI2.
+	hosted      bool
+	scale       f64 = 1
+	queue       []Event
+	services    HostServices
+	frame_ready bool
 pub mut:
 	width  int
 	height int

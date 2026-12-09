@@ -83,6 +83,7 @@ $if linux || macos {
 	}
 
 	pub fn (mut window Window) poll(wait_ms int) !Event {
+		if window.hosted { return window.next_hosted_event() }
 		mut native := C.zp_event{}
 		defer { C.zp_event_clear(&native) }
 		result := C.zp_poll(window.handle, wait_ms, &native)
@@ -100,7 +101,13 @@ $if linux || macos {
 	}
 
 	pub fn (mut window Window) resize(width int, height int) ! {
-		if C.zp_resize(window.handle, width, height) == 0 { return error(native_error(window.handle)) }
+		if window.hosted {
+			if C.zp_resize_scaled(window.handle, width, height, window.scale) == 0 {
+				return error(native_error(window.handle))
+			}
+		} else if C.zp_resize(window.handle, width, height) == 0 {
+			return error(native_error(window.handle))
+		}
 		window.width = width
 		window.height = height
 	}
@@ -243,21 +250,37 @@ $if linux || macos {
 	}
 
 	pub fn (mut window Window) present() ! {
+		if window.hosted {
+			window.frame_ready = true
+			return
+		}
 		if C.zp_present(window.handle) == 0 { return error(native_error(window.handle)) }
 	}
 
 	pub fn (mut window Window) set_title(title &string) ! {
 		if title.contains('\x00') { return error('native string contains NUL') }
+		if window.hosted {
+			window.services.set_title(title.clone())
+			return
+		}
 		if C.zp_title(window.handle, title.str) == 0 { return error(native_error(window.handle)) }
 	}
 
 	pub fn (mut window Window) set_clipboard(text &string) ! {
+		if window.hosted {
+			if !window.services.set_clipboard(text.clone()) { return error('Cannot write text to the clipboard') }
+			return
+		}
 		if C.zp_clipboard_set(window.handle, text.str, text.len) == 0 {
 			return error(native_error(window.handle))
 		}
 	}
 
 	pub fn (mut window Window) request_clipboard() ! {
+		if window.hosted {
+			window.queue_clipboard_reply()
+			return
+		}
 		if C.zp_clipboard_request(window.handle) == 0 { return error(native_error(window.handle)) }
 	}
 
