@@ -181,3 +181,7 @@ They use the active line number color and show fold chevrons, and a
 non-empty selection hides the current line highlight. While the editor is
 not focused, such as when the project panel or a prompt has the keyboard,
 the selection is drawn at half opacity.
+
+Editing indents by the same per-language tab size as the guides. A file
+with no indentation yet still starts with tabs in zed.v, where Zed's
+default is spaces.
