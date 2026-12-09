@@ -42,6 +42,12 @@ requested location when it opens a folder and a file together. Its
 scrollbar then hides or the view starts at the first line, so a scenario
 can need a second capture.
 
+`ZED_PARITY_KEYS` types keys before the capture, for example
+`"down shift+down*2 shift+end"`. zed.v follows them, but Zed 1.31.0 ignores
+key events sent from inside the process while it is in the background, so
+states that need input, such as selections, are compared with Zed's source
+instead of its pixels.
+
 The Rust fixture's `src/main.rs` has a comment, a `use`, a constant, and a
 `main` function with nested blocks, a macro, method calls and generics.
 
@@ -160,3 +166,12 @@ first row, so a file opened at its start has none.
 A line whose next non-blank line is indented further shows a 16-point
 chevron in the fold area on the caret's line, and on every such line while
 the pointer is over the gutter. zed.v does not fold code yet.
+
+Like Zed, a file given on the command line takes the keyboard focus, even
+when a folder opens with it, so the caret shows from the start.
+
+Selections follow GPUI's `HighlightedRange`: one shape for the selected
+rows, filled with the player's selection color, with quadratic corners of
+0.15 line heights. A row that continues past its end extends twice that
+far, and a first row that starts right of the second row's end is a
+separate shape.
