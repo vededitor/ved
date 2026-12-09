@@ -113,9 +113,20 @@ different code.
 
 The individual module receipts cover 20 modules, 231 production functions,
 284 production comment tokens, 53 behavior groups, 12 positive ownership fixtures
-and 12 expected ownership rejections. Those receipts contain 116 checks before
-the combined example. Sanitizer coverage and the final aggregate status are
-recorded separately in the batch validation report.
+and 12 expected ownership rejections. All 116 recorded module checks passed,
+including the expected rejections. The normal combined ownership build and its
+runtime assertions also passed. Eight modules additionally passed their individual
+AddressSanitizer/UndefinedBehaviorSanitizer suites.
+
+The [aggregate validation report](top1000_tail20_validation.json) has status
+`partial`: the additional combined sanitizer executable could not finish building
+because the shared workspace volume ran out of space. The initial sanitizer build
+failed at linking; the size-optimized retry failed while writing an object file.
+Both failures were `No space left on device`, and neither is recorded as a pass.
+The report preserves the failed command and diagnostics, verifies the exact
+inputs of the passing checks, and distinguishes completed translations from this
+remaining sanitizer limitation. Selection entries marked `completed` describe
+translation completion, not a claim that every additional validation gate passed.
 
 The [combined example](../examples/top1000_tail20/main.v) imports all 20 modules
 into one executable. It exercises pure transformations, typed ui2 output, explicit
