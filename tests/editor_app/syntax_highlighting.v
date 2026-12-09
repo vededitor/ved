@@ -73,3 +73,20 @@ fn check_indent_guides_and_runnables(root &string) ! {
 	}
 	println('editor integration: indent guides follow indentation and Rust run markers follow Zed runnables')
 }
+
+// JSON follows Zed's captures: keys, booleans, null, punctuation and escapes.
+fn check_json_highlights(root &string) ! {
+	path := os.join_path(*root, 'highlights.json')
+	os.write_file(path, '{"a\\nb": true, "n": null, "s": "x\\"y"}\n')!
+	document := editorapp.open_document(path.clone())!
+	mut highlights := editorapp.SyntaxHighlights{}
+	highlights.prepare(&document, document.line_count())
+	assert highlights.display_line(0) == [span(0, 1, .punctuation), span(1, 3, .property), span(3, 5, .string_escape),
+		span(5, 7, .property), span(7, 8, .punctuation), span(9, 13, .number), span(13, 14, .punctuation),
+		span(15, 18, .property), span(18, 19, .punctuation), span(20, 24, .constant), span(24, 25, .punctuation),
+		span(26, 29, .property), span(29, 30, .punctuation), span(31, 33, .string_literal), span(33, 35, .string_escape),
+		span(35, 37, .string_literal), span(37, 38, .punctuation)], '${highlights.display_line(0)}'
+	// Quote pairing and brackets still read the whole strings.
+	assert highlights.line(0).len == 6
+	println('editor integration: JSON highlights follow Zed captures for keys, literals, punctuation and escapes')
+}

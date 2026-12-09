@@ -22,6 +22,7 @@ pub enum SyntaxKind {
 	// Fields and parameters, which share a color in Zed's One themes.
 	property
 	attribute
+	string_escape
 }
 
 pub struct SyntaxSpan implements Copy {
@@ -149,24 +150,31 @@ pub fn (highlights &SyntaxHighlights) line(row int) []SyntaxSpan {
 	return highlights.lines[row].clone()
 }
 
-// display_line merges a row's lexical spans with its color tokens. A token
-// covering the same text as a lexical span replaces it.
+// display_line overlays a row's color tokens on its lexical spans: a token
+// replaces the part of a lexical span that it covers.
 pub fn (highlights &SyntaxHighlights) display_line(row int) []SyntaxSpan {
 	if row < 0 || row >= highlights.lines.len { return []SyntaxSpan{} }
 	lexical := &highlights.lines[row]
 	if row >= highlights.tokens.len || highlights.tokens[row].len == 0 { return lexical.clone() }
 	tokens := &highlights.tokens[row]
-	mut spans := []SyntaxSpan{cap: lexical.len + tokens.len}
+	mut pieces := []SyntaxSpan{cap: lexical.len + tokens.len}
+	mut first_token := 0
+	for span in *lexical {
+		mut from := span.start
+		for first_token < tokens.len && (*tokens)[first_token].end <= span.start { first_token++ }
+		for index := first_token; index < tokens.len && (*tokens)[index].start < span.end; index++ {
+			token := (*tokens)[index]
+			if token.start > from { pieces << SyntaxSpan{ start: from, end: token.start, kind: span.kind } }
+			from = imax(from, token.end)
+		}
+		if from < span.end { pieces << SyntaxSpan{ start: from, end: span.end, kind: span.kind } }
+	}
+	mut spans := []SyntaxSpan{cap: pieces.len + tokens.len}
 	mut i := 0
 	mut j := 0
-	for i < lexical.len || j < tokens.len {
-		if i < lexical.len && j < tokens.len && (*lexical)[i].start == (*tokens)[j].start
-			&& (*lexical)[i].end == (*tokens)[j].end {
-			spans << (*tokens)[j]
-			i++
-			j++
-		} else if j >= tokens.len || (i < lexical.len && (*lexical)[i].start < (*tokens)[j].start) {
-			spans << (*lexical)[i]
+	for i < pieces.len || j < tokens.len {
+		if j >= tokens.len || (i < pieces.len && pieces[i].start < (*tokens)[j].start) {
+			spans << pieces[i]
 			i++
 		} else {
 			spans << (*tokens)[j]
@@ -430,6 +438,7 @@ fn highlight_line(line &string, line_start int, language SourceLanguage, mut sta
 		ch := (*line)[start]
 		next := syntax_byte(line, start + 1)
 		mut kind := SyntaxKind.plain
+		mut raw_string := false
 		if state.comment_depth > 0 || (state.quote == 0 && language != .json && ch == `/` && next == `*`) {
 			mut content := start
 			if state.comment_depth == 0 {
@@ -443,6 +452,7 @@ fn highlight_line(line &string, line_start int, language SourceLanguage, mut sta
 			}
 			kind = .comment
 		} else if state.quote != 0 {
+			raw_string = state.raw_hashes >= 0
 			at = string_end(line, line_start, start, language, mut state, mut quoted_ranges)
 			kind = .string_literal
 		} else if language != .json && ch == `/` && next == `/` {
@@ -464,6 +474,7 @@ fn highlight_line(line &string, line_start int, language SourceLanguage, mut sta
 		} else {
 			content := string_start(line, start, language, mut state)
 			if content > start {
+				raw_string = state.raw_hashes >= 0
 				state.quoted_start = line_start + start
 				state.content_start = line_start + content
 				at = string_end(line, line_start, content, language, mut state, mut quoted_ranges)
@@ -492,6 +503,19 @@ fn highlight_line(line &string, line_start int, language SourceLanguage, mut sta
 			}
 		}
 		if kind != .plain { spans << SyntaxSpan{ start: start, end: at, kind: kind } }
+		if kind == .string_literal && language in [.json, .rust] && !raw_string {
+			// A JSON string before a colon is a key.
+			after, _ := rust_next_byte(line, at)
+			key := language == .json && state.quote == 0 && after == `:`
+			string_tokens(line, start, at, language, key, mut tokens)
+		} else if language == .json && kind == .keyword {
+			word := (*line)[start..at]
+			defer { drop_owned(word) }
+			// Zed's boolean shares the number color; null is a constant.
+			tokens << SyntaxSpan{ start: start, end: at, kind: if word == 'null' { SyntaxKind.constant } else { SyntaxKind.number } }
+		} else if language == .json && kind == .plain && at == start + 1 && (*line)[start] in [`,`, `:`, `{`, `}`, `[`, `]`] {
+			tokens << SyntaxSpan{ start: start, end: at, kind: .punctuation }
+		}
 	}
 	if language == .json { state.quote = 0 }
 	return spans
@@ -661,4 +685,38 @@ fn rust_punctuation_kind(line &string, start int, end int, mut state LineSyntaxS
 		return .operator
 	}
 	return .plain
+}
+
+// string_tokens adds a string's escape sequences, and for a JSON key the
+// rest of the key in the property color, in order.
+fn string_tokens(line &string, start int, end int, language SourceLanguage, key bool, mut tokens []SyntaxSpan) {
+	mut from := start
+	mut at := start
+	for at < end {
+		if (*line)[at] != `\\` {
+			at++
+			continue
+		}
+		escape_end := imin(end, string_escape_end(line, at, language))
+		if key && at > from { tokens << SyntaxSpan{ start: from, end: at, kind: .property } }
+		tokens << SyntaxSpan{ start: at, end: escape_end, kind: .string_escape }
+		at = escape_end
+		from = at
+	}
+	if key && end > from { tokens << SyntaxSpan{ start: from, end: end, kind: .property } }
+}
+
+fn string_escape_end(line &string, backslash int, language SourceLanguage) int {
+	next := syntax_byte(line, backslash + 1)
+	if next == 0 { return backslash + 1 }
+	if next == `u` {
+		if language == .json { return imin(line.len, backslash + 6) }
+		if syntax_byte(line, backslash + 2) == `{` {
+			mut at := backslash + 3
+			for at < line.len && (*line)[at] != `}` { at++ }
+			return imin(line.len, at + 1)
+		}
+	}
+	if next == `x` && language == .rust { return imin(line.len, backslash + 4) }
+	return backslash + 2
 }

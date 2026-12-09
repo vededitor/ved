@@ -52,6 +52,7 @@ struct EditorTheme implements Copy {
 	punctuation_special u32 = 0xb1574b
 	property           u32 = 0xd07277
 	attribute          u32 = 0x74ade8
+	string_escape      u32 = 0x878e98
 	plain              u32 = 0xe0e6ef
 }
 
@@ -113,6 +114,7 @@ fn macos_editor_theme(dark bool) EditorTheme {
 			punctuation_special: 0xb1574b
 			property: 0xd07277
 			attribute: 0x74ade8
+			string_escape: 0x878e98
 			plain: 0xacb2be
 		}
 	}
@@ -162,6 +164,7 @@ fn macos_editor_theme(dark bool) EditorTheme {
 		punctuation_special: 0xb92b46
 		property: 0xd3604f
 		attribute: 0x5c78e2
+		string_escape: 0x7c7e86
 		plain: 0x242529
 	}
 }
@@ -192,6 +195,7 @@ fn (theme &EditorTheme) syntax_color(kind editorapp.SyntaxKind) u32 {
 		.punctuation_special { theme.punctuation_special }
 		.property { theme.property }
 		.attribute { theme.attribute }
+		.string_escape { theme.string_escape }
 		.plain { theme.plain }
 	}
 }

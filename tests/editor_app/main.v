@@ -161,6 +161,7 @@ fn main() {
 	check_markdown_headings(&root) or { panic(err) }
 	check_rust_highlights(&root) or { panic(err) }
 	check_indent_guides_and_runnables(&root) or { panic(err) }
+	check_json_highlights(&root) or { panic(err) }
 	check_switch_last_active_tab(&root) or { panic(err) }
 	check_numbered_tabs(&root) or { panic(err) }
 	check_save_all(&root) or { panic(err) }
