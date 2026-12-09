@@ -38,7 +38,7 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | First buffer line | 112, 24pt rows | Matches |
 | Gutter | Line numbers end near 58, text at 91 | Matches on macOS. Linux keeps a 64-point gutter |
 | Vertical scrollbar | 15 points with a track border, always-visible thumb and caret marker | Matches on macOS |
-| Status bar | 669 border, 670–700, icon buttons, `1:1`, language | Band matches. Encoding, `Ln 1, Col 1`, line ending |
+| Status bar | 669 border, 670–700, icon buttons, `1:1`, language | Matches on macOS. The edit prediction chevrons differ slightly |
 | Project panel | From 35, root folder row, 26pt rows, indent guides | Matches on macOS. Glyph edges differ slightly |
 | Opening a folder and a file | One tab | Matches |
 | Markdown | Highlighted | Plain |
@@ -91,3 +91,16 @@ under the thumb, and the current-line highlight continues under the
 scrollbar. zed.v does not scroll past the last page, so there the thumb stops
 where Zed's would on the same rows. Soft-wrapped documents that scroll keep
 line-weighted thumb travel, because Zed's wrapped row count is not laid out.
+
+The macOS status bar follows Zed's default items. On the left are the
+threads sidebar, the Agent panel, project search and diagnostics; on the
+right the cursor position as `line:column`, the language name, edit
+predictions with a muted dot, Terminal and Debug, then Outline,
+Collaboration, Git and Project, whose icon uses the accent color while the
+panel is open. Icons are 14 points, 9 points below the border, and labels
+are 12 points. Like Zed, the bar hides the encoding for UTF-8 files and the
+line ending button, which Change Line Endings (Ctrl+Shift+L) replaces.
+Messages appear after the left buttons in the muted color. The cursor
+position opens Go to Line, Search opens project search and Project toggles
+the panel. The other buttons report that they are not available yet.
+Languages use Zed's built-in names, and other files are Plain Text.
