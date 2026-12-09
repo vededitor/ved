@@ -408,6 +408,17 @@ int zp_open_in_default_app(const char *path) {
     }
 }
 
+int zp_trash_file(const char *path) {
+    @autoreleasepool {
+        NSURL *url = [NSURL fileURLWithFileSystemRepresentation:path isDirectory:NO relativeToURL:nil];
+        if (!url) return fail("Cannot create a file URL for Trash");
+        if (![NSFileManager.defaultManager trashItemAtURL:url resultingItemURL:NULL error:NULL]) {
+            return fail("macOS could not move this item to Trash");
+        }
+        return 1;
+    }
+}
+
 static void set_panel_directory(NSSavePanel *panel, const char *directory) {
     if (*directory) {
         panel.directoryURL = [NSURL fileURLWithFileSystemRepresentation:directory

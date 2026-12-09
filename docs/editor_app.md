@@ -798,6 +798,12 @@ including the file or folder name. The destination parent must exist on the
 same filesystem. The move protects existing entries and preserves open tabs,
 recently closed tabs, and expanded folders in the sidebar.
 
+On macOS, choose **Trash** from the sidebar menu or press Backspace or
+Forward Delete with an entry selected. Confirm to move it to the system
+Trash. Cmd+Backspace moves the selected item immediately. Open tabs retain
+their contents and unsaved edits, which you can keep with Save As. Use
+Finder to put a trashed item back.
+
 Ctrl+P opens **Find File**. Type part of a filename or a relative path, then
 use the arrow keys and Enter to open a result. You can also click a result.
 Press **Tab** to mark or unmark the current search result and move down.

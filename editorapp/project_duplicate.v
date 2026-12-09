@@ -40,7 +40,7 @@ mut:
 }
 
 pub fn (tree &ProjectTree) copy_entry_source(index int) !ProjectCopySource {
-	relative := tree.relative_entry_path(index) or { return error('Select a project file or folder to copy.') }
+	relative := tree.relative_entry_path(index) or { return error('Select a project file or folder first.') }
 	defer { drop_owned(relative) }
 	entry := tree.entry_target(&relative)!
 	stamp := disk_stamp(&entry.path)

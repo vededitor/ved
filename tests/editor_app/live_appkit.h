@@ -32,5 +32,6 @@ void zp_test_schedule_alert_cancel(void);
 int zp_test_did_cancel_alert(void);
 void zp_test_answer_alerts(int first, int second);
 int zp_test_finish_alerts(const char *primary, const char *alternate, int count, int destructive_primary);
+int zp_test_restore_trashed_fixture(const char *path);
 
 #endif

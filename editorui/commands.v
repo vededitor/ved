@@ -20,6 +20,7 @@ enum EditorCommand {
 	new_project_file
 	new_project_folder
 	duplicate_project_entry
+	trash_project_entry
 	copy_project_entry
 	cut_project_entry
 	paste_project_entry
@@ -268,6 +269,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.duplicate_project_entry {
 			editor.duplicate_project_entry() or { editor.report(err.msg()) }
+			return
+		}
+		.trash_project_entry {
+			$if macos { editor.trash_project_entry(true) or { editor.report(err.msg()) } }
 			return
 		}
 		.copy_project_entry, .cut_project_entry {

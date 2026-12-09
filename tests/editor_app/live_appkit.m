@@ -312,6 +312,17 @@ int zp_test_finish_alerts(const char *primary, const char *alternate, int count,
     }
 }
 
+int zp_test_restore_trashed_fixture(const char *path) {
+    @autoreleasepool {
+        NSFileManager *files = NSFileManager.defaultManager;
+        NSURL *original = [NSURL fileURLWithFileSystemRepresentation:path isDirectory:NO relativeToURL:nil];
+        NSURL *trash = [files URLForDirectory:NSTrashDirectory inDomain:NSUserDomainMask
+                           appropriateForURL:original.URLByDeletingLastPathComponent create:NO error:NULL];
+        NSURL *item = [trash URLByAppendingPathComponent:original.lastPathComponent];
+        return item && [files moveItemAtURL:item toURL:original error:NULL];
+    }
+}
+
 static NSWindow *test_editor_window(void) {
     for (NSWindow *window in NSApp.orderedWindows) {
         if ([window.contentView conformsToProtocol:@protocol(NSTextInputClient)]) return window;

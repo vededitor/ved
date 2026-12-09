@@ -315,6 +315,25 @@ fn test_project_rename_checks_names_and_preserves_expanded_branches() {
 	assert rejected && os.is_link(rename.destination.path)
 }
 
+fn test_project_trash_checks_that_the_entry_is_still_selected() {
+	$if macos {
+		directory := document_test_directory()
+		defer { os.rmdir_all(directory) or {} }
+		file := os.join_path(directory, 'notes.txt')
+		original := os.join_path(directory, 'original.txt')
+		os.write_file(file, 'original') or { panic(err) }
+		tree := open_project_tree(directory.clone()) or { panic(err) }
+		source := tree.copy_entry_source(0) or { panic(err) }
+		source.validate_trash() or { panic(err) }
+		os.rename(file, original) or { panic(err) }
+		os.write_file(file, 'replacement') or { panic(err) }
+		mut rejected := false
+		source.validate_trash() or { rejected = true }
+		assert rejected
+		assert os.read_file(file) or { panic(err) } == 'replacement'
+	}
+}
+
 fn test_project_move_stays_inside_project_and_never_replaces_entries() {
 	root := document_test_directory()
 	defer { os.rmdir_all(root) or {} }

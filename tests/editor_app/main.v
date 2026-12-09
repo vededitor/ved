@@ -281,6 +281,7 @@ fn main() {
 			check_live_copy_paths(&root) or { panic(err) }
 			check_live_project_paste(&root) or { panic(err) }
 			check_live_project_cut_paste(&root) or { panic(err) }
+			check_live_project_trash(&root) or { panic(err) }
 			check_live_open_in_default_app(&root) or { panic(err) }
 			check_live_compact_project(&root) or { panic(err) }
 			check_live_project_folder_folding(&root) or { panic(err) }

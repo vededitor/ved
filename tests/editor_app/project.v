@@ -1598,7 +1598,7 @@ fn check_context_menu_scrolling(root &string) ! {
 	editor.handle_event(&platform.Event{ kind: .scroll, x: 340, y: 80, wheel_y: 8 })!
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == initial
-	editor.handle_event(&platform.Event{ kind: .scroll, x: x + 12, y: 80, wheel_y: 8 })!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: x + 12, y: 80, wheel_y: 3 })!
 	editor.frame()!
 	assert editor.window.pixel_checksum()! != initial
 	duplicate_y := $if macos { 68 } $else { 82 }

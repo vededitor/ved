@@ -86,6 +86,11 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		return
 	}
 	$if macos {
+		if editor.project.focused && ((modifiers == 0 && key in [editorplatform.key_backspace, editorplatform.key_delete])
+			|| (modifiers == editorplatform.mod_super && key == editorplatform.key_backspace)) {
+			editor.trash_project_entry(modifiers == 0) or { editor.report(err.msg()) }
+			return
+		}
 		if editor.project.focused && key == `c`
 			&& modifiers in [editorplatform.mod_super | editorplatform.mod_alt,
 				editorplatform.mod_super | editorplatform.mod_alt | editorplatform.mod_shift] {

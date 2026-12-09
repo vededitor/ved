@@ -14,6 +14,7 @@ struct ContextMenuItem {
 const copy_path_menu_item = ContextMenuItem{ .copy_path, 'Copy Path' }
 const copy_relative_path_menu_item = ContextMenuItem{ .copy_relative_path, 'Copy Relative Path' }
 const paste_project_menu_item = ContextMenuItem{ .paste_project_entry, 'Paste' }
+const trash_project_menu_item = ContextMenuItem{ .trash_project_entry, 'Trash' }
 
 const project_menu_items = [
 	ContextMenuItem{ .new_project_file, 'New File…' },
@@ -165,7 +166,7 @@ fn (editor &Editor) context_menu_count() int {
 	count := editor.context_menu_base_count()
 	$if macos {
 		if editor.prompt == .project_menu && editor.project.tree.root.len > 0 {
-			return count + if editor.context_menu.target >= 0 { 2 } else { 1 }
+			return count + if editor.context_menu.target >= 0 { 3 } else { 1 }
 		}
 		if editor.prompt == .tab_menu && editor.tabs[editor.context_menu.target].document.has_saved_file() {
 			return count + 1
@@ -221,7 +222,9 @@ fn (editor &Editor) context_menu_item(index int) ContextMenuItem {
 		if editor.prompt == .project_menu && target >= 0 && index >= 2 {
 			if index == 2 { return finder_menu_item }
 			if index == 3 { return default_app_menu_item }
-			return editor.project_menu_item(target, index - 2)
+			trash := editor.context_menu_base_count()
+			if index == trash { return trash_project_menu_item }
+			return editor.project_menu_item(target, index - 2 - int(index > trash))
 		}
 	}
 	if index == editor.context_menu_base_count() { return finder_menu_item }

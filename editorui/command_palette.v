@@ -32,6 +32,7 @@ const command_specs = [
 	CommandSpec{ .paste_project_entry, 'Paste Project Entry', 'Ctrl+V' },
 	CommandSpec{ .rename_project_entry, 'Rename Project Entry', 'F2' },
 	CommandSpec{ .move_project_entry, 'Move Project Entry', '' },
+	CommandSpec{ .trash_project_entry, 'Trash Project Entry', 'Backspace' },
 	CommandSpec{ .save, 'Save File', 'Ctrl+S' },
 	CommandSpec{ .save_all, 'Save All', 'Ctrl+Alt+S' },
 	CommandSpec{ .save_as, 'Save As', 'Ctrl+Shift+S' },
@@ -194,9 +195,11 @@ fn (mut editor Editor) begin_command_palette() {
 	for id in 0 .. command_specs.len {
 		spec := &command_specs[id]
 		$if !macos {
-			if spec.command in [.reveal_in_finder, .open_in_default_app] { continue }
+			if spec.command in [.reveal_in_finder, .open_in_default_app, .trash_project_entry] { continue }
 		}
 		if spec.command in [.open_in_default_app, .find_in_folder] && !editor.project.focused { continue }
+		if spec.command == .trash_project_entry && (!editor.project.focused
+			|| editor.project.selected >= editor.project.tree.entries.len) { continue }
 		if spec.command in [.copy_project_entry, .cut_project_entry, .paste_project_entry] && !editor.project.focused { continue }
 		if spec.command == .paste_project_entry && editor.project_copy_source.entry.path.len == 0 { continue }
 		if spec.command in [.unfold_project_directory, .fold_project_directory] {

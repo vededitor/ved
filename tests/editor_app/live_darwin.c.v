@@ -40,6 +40,7 @@ fn C.zp_test_schedule_alert_cancel()
 fn C.zp_test_did_cancel_alert() int
 fn C.zp_test_answer_alerts(int, int)
 fn C.zp_test_finish_alerts(&char, &char, int, int) int
+fn C.zp_test_restore_trashed_fixture(&char) int
 
 fn pump_appkit(mut editor editorui.Editor, kind platform.EventKind) {
 	deadline := time.sys_mono_now() + 5_000_000_000
@@ -208,6 +209,53 @@ fn check_live_project_cut_paste(directory &string) ! {
 	assert editor.document().path == os.real_path(moved) && editor.document().is_dirty()
 	assert editor.document().text() == 'notes draft' && !os.exists(original)
 	println('editor integration: native AppKit Cut and Paste move a sidebar file and preserve its unsaved edits')
+}
+
+fn check_live_project_trash(directory &string) ! {
+	project := os.join_path(*directory, 'AppKit project trash')
+	unique := os.file_name(directory.clone())
+	folder := os.join_path(project, '${unique}-café folder')
+	file := os.join_path(project, '${unique}-file.txt')
+	nested := os.join_path(folder, 'nested.txt')
+	os.mkdir_all(folder)!
+	os.write_file(file, 'file')!
+	os.write_file(nested, 'folder')!
+	window := platform.open('Zed V project Trash test', 740, 420)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), window, 740, 420)!
+	defer { editor.window.drop() }
+	editor.open_path(project.clone())!
+	editor.open_path(file.clone())!
+	reveal_active_project_file(mut editor)
+	editor.frame()!
+	C.zp_test_answer_alerts(0, 0)
+	assert C.zp_test_post_key(c'\x7f', 51, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_finish_alerts(c'Trash', c'', 1, 1) != 0
+	assert os.exists(file)
+	assert C.zp_test_post_key(c'\x7f', 51, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert !os.exists(file) && editor.document().disk_status() == .missing
+	assert C.zp_test_restore_trashed_fixture(file.str) != 0
+	assert os.read_file(file.clone())! == 'file'
+
+	editor.open_path(nested.clone())!
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, 0, 0, ' draft')
+	editor.frame()!
+	assert C.zp_test_post_right_click(project_left(editor.window.width) + 32, 50) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert editor.prompt == .project_menu
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, platform.key_up, 0, '')
+	send(mut editor, platform.key_up, 0, '')
+	C.zp_test_answer_alerts(1, 0)
+	send(mut editor, platform.key_enter, 0, '')
+	assert C.zp_test_finish_alerts(c'Trash', c'', 1, 1) != 0
+	assert !os.exists(folder) && editor.document().disk_status() == .missing
+	assert editor.document().is_dirty() && editor.document().text() == 'folder draft'
+	assert C.zp_test_restore_trashed_fixture(folder.str) != 0
+	assert os.read_file(nested.clone())! == 'folder'
+	println('editor integration: AppKit Trash keeps canceled files, moves files and folders to system Trash, and keeps unsaved buffers')
 }
 
 fn check_live_project_paste(directory &string) ! {

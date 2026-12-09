@@ -22,6 +22,7 @@ fn C.zp_measure_ui_text(voidptr, &char, int, f64, &f64, &f64, &f64) int
 fn C.zp_measure_ui_italic_text(voidptr, &char, int, f64, &f64, &f64, &f64) int
 fn C.zp_reveal_in_finder(&char) int
 fn C.zp_open_in_default_app(&char) int
+fn C.zp_trash_file(&char) int
 fn C.zp_choose_open_paths(voidptr, &char, &voidptr) int
 fn C.zp_copy_open_path(voidptr, int) &char
 fn C.zp_release_open_paths(voidptr)
@@ -42,6 +43,12 @@ pub fn (window &Window) open_in_default_app(path &string) ! {
 	}
 	if window.offscreen { return error('Opening an item with macOS requires a live window.') }
 	if C.zp_open_in_default_app(path.str) == 0 { return error(native_error(window.handle)) }
+}
+
+pub fn (window &Window) trash_file(path &string) ! {
+	if !path.starts_with('/') || path.contains('\x00') { return error('Trash requires an absolute file path.') }
+	if window.offscreen { return error('Moving an item to Trash requires a live macOS window.') }
+	if C.zp_trash_file(path.str) == 0 { return error(native_error(window.handle)) }
 }
 
 // The panel yields existing paths. An empty list means the user canceled.
