@@ -68,7 +68,6 @@ fn (mut editor Editor) move_project_entry(text &string, relocate bool) ! {
 	} else {
 		editor.project.tree.entry_rename(index, text)!
 	}
-	defer { drop_owned(move) }
 	if move.source.path == move.destination.path {
 		editor.dismiss_prompt()
 		editor.status = ''
@@ -80,6 +79,14 @@ fn (mut editor Editor) move_project_entry(text &string, relocate bool) ! {
 	editor.dismiss_prompt()
 	editor.reveal_project_selection()
 	editor.report(if relocate { 'Moved to ' + destination } else { 'Renamed to ' + destination })
+	$if macos { editor.record_project_move(move, &destination) }
+}
+
+fn (editor &Editor) project_index_for_path(path &string) int {
+	for index, entry in editor.project.tree.entries {
+		if entry.path == *path { return index }
+	}
+	return -1
 }
 
 fn (mut editor Editor) apply_project_entry_move(index int, move &editorapp.ProjectEntryMove) !string {

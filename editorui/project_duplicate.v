@@ -57,14 +57,7 @@ fn (mut editor Editor) paste_project_entry(index int) ! {
 
 fn (mut editor Editor) paste_cut_project_entry(index int, reserved_paths &[]string) ! {
 	move := editor.project.tree.paste_entry_move(&editor.project_copy_source, index, reserved_paths)!
-	defer { drop_owned(move) }
-	mut source_index := -1
-	for row, entry in editor.project.tree.entries {
-		if entry.path == move.source.path {
-			source_index = row
-			break
-		}
-	}
+	source_index := editor.project_index_for_path(&move.source.path)
 	destination := editor.apply_project_entry_move(source_index, &move)!
 	defer { drop_owned(destination) }
 	editor.project_cut_pending = false
@@ -79,6 +72,7 @@ fn (mut editor Editor) paste_cut_project_entry(index int, reserved_paths &[]stri
 	} else {
 		editor.report('Moved to ' + destination)
 	}
+	$if macos { editor.record_project_move(move, &destination) }
 }
 
 fn (editor &Editor) project_copy_reserved_paths() []string {

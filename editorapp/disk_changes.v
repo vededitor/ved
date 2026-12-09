@@ -26,6 +26,20 @@ struct DiskStamp implements Copy {
 	status        DiskStatus
 }
 
+pub struct FileIdentity implements Copy {
+	device u64
+	inode  u64
+}
+
+fn (stamp DiskStamp) identity() FileIdentity {
+	return FileIdentity{ device: stamp.device, inode: stamp.inode }
+}
+
+pub fn (d &Document) saved_file_identity() FileIdentity {
+	stamp := d.observed_disk or { return FileIdentity{} }
+	return stamp.identity()
+}
+
 fn (stamp DiskStamp) is_directory() bool {
 	$if linux || macos {
 		return (stamp.mode & C.S_IFMT) == C.S_IFDIR

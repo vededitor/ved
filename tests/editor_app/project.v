@@ -1406,6 +1406,18 @@ fn check_project_rename(root &string) ! {
 	assert editor.prompt == .none && !os.exists(old_file) && os.exists(updated)
 	assert editor.document().path == os.real_path(updated)
 	assert editor.document().text() == 'draft unsaved' && editor.document().is_dirty()
+	$if macos {
+		original_folder := os.dir(old_file.clone())
+		os.mkdir(original_folder)!
+		send(mut editor, `z`, platform.mod_super, '')
+		assert editor.status.contains('Cannot rename') && os.exists(updated)
+		os.rmdir(original_folder)!
+		send(mut editor, `z`, platform.mod_super, '')
+		assert os.exists(old_file) && !os.exists(updated)
+		assert editor.document().path == os.real_path(old_file) && editor.document().is_dirty()
+		send(mut editor, `z`, platform.mod_super | platform.mod_shift, '')
+		assert !os.exists(old_file) && editor.document().path == os.real_path(updated)
+	}
 	send(mut editor, platform.key_down, 0, '')
 	open_selected_project_file(mut editor)
 	assert editor.document().path == os.real_path(updated)
@@ -1505,6 +1517,13 @@ fn check_project_move(root &string) ! {
 	assert editor.prompt == .none && editor.document().path == os.real_path(new_draft)
 	assert !os.exists(draft) && editor.document().text() == 'draft unsaved'
 	assert editor.document().is_dirty()
+	$if macos {
+		send(mut editor, `z`, platform.mod_super, '')
+		assert !os.exists(new_draft) && editor.document().path == os.real_path(draft)
+		send(mut editor, `z`, platform.mod_super | platform.mod_shift, '')
+		assert !os.exists(draft) && editor.document().path == os.real_path(new_draft)
+		assert editor.document().text() == 'draft unsaved' && editor.document().is_dirty()
+	}
 	for _ in 0 .. 3 { send(mut editor, platform.key_down, 0, '') }
 	open_selected_project_file(mut editor)
 	assert editor.document().path == os.real_path(new_draft) && editor.document().is_dirty()

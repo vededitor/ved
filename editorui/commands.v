@@ -371,7 +371,7 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		.undo, .redo {
 			$if macos {
 				if editor.project.focused {
-					editor.apply_project_trash_history(command == .redo) or { editor.report(err.msg()) }
+					editor.apply_project_history(command == .redo) or { editor.report(err.msg()) }
 					return
 				}
 			}

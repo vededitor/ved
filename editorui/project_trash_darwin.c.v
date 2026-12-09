@@ -15,9 +15,9 @@ fn (mut editor Editor) trash_project_entry(confirm bool) ! {
 	}
 	mut entry := editorapp.plan_project_trash(source)!
 	entry.trash_path = editor.window.trash_file(&entry.source.entry.path)!
-	editor.refresh_after_project_trash(&entry.source)
-	editor.project.trash_undo << entry
-	editor.project.trash_redo.clear()
+	clear_clipboard := entry.source.contains_path(&editor.project_copy_source.entry.path)
+	editor.refresh_after_project_trash(&entry.source.entry.path, clear_clipboard)
+	editor.record_project_change(ProjectChange{ kind: .trash, trash: entry })
 }
 
 fn (editor &Editor) has_unsaved_trash_tabs(source &editorapp.ProjectCopySource) bool {
@@ -35,47 +35,38 @@ fn (mut editor Editor) confirm_project_trash(name &string, dirty bool) !bool {
 	return editor.window.confirm_file_action(&message, &detail, 'Trash', '', true)! == .primary
 }
 
-fn (mut editor Editor) refresh_after_project_trash(source &editorapp.ProjectCopySource) {
+fn (mut editor Editor) refresh_after_project_trash(path &string, clear_clipboard bool) {
 	editor.cancel_project_expansion()
-	if source.contains_path(&editor.project_copy_source.entry.path) {
+	if clear_clipboard {
 		editor.project_copy_source = editorapp.ProjectCopySource{}
 		editor.project_cut_pending = false
 	}
 	editor.check_disk_changes()
-	editor.report('Moved to Trash: ' + source.entry.path)
+	editor.report('Moved to Trash: ' + *path)
 }
 
-fn (mut editor Editor) apply_project_trash_history(redo bool) ! {
-	if redo {
-		editor.redo_project_trash()!
-		return
-	}
-	index := editor.project.trash_undo.len - 1
-	if index < 0 { return error('No project Trash action to undo.') }
-	editor.project.trash_undo[index].restore()!
-	entry := editor.project.trash_undo.pop()
+fn (mut editor Editor) restore_project_trash(index int) ! {
+	editor.project.changes[index].trash.restore()!
 	editor.cancel_project_expansion()
 	editor.check_disk_changes()
-	if selected := editor.project.tree.reveal_entry(&entry.source.entry) {
+	if selected := editor.project.tree.reveal_entry(&editor.project.changes[index].trash.source.entry) {
 		editor.project.selected = selected
 		editor.rebuild_project_rows()
 		editor.reveal_project_selection()
 	}
-	editor.report('Restored from Trash: ' + entry.source.entry.path)
-	editor.project.trash_redo << entry
+	editor.report('Restored from Trash: ' + editor.project.changes[index].trash.source.entry.path)
 }
 
-fn (mut editor Editor) redo_project_trash() ! {
-	index := editor.project.trash_redo.len - 1
-	if index < 0 { return error('No project Trash action to redo.') }
-	name := os.file_name(editor.project.trash_redo[index].source.entry.path.clone())
+fn (mut editor Editor) redo_project_trash(index int) !bool {
+	path := editor.project.changes[index].trash.source.entry.path.clone()
+	defer { drop_owned(path) }
+	name := os.file_name(path.clone())
 	defer { drop_owned(name) }
-	dirty := editor.has_unsaved_trash_tabs(&editor.project.trash_redo[index].source)
-	if !editor.confirm_project_trash(&name, dirty)! { return }
-	editor.project.trash_redo[index].validate_redo()!
-	path := editor.window.trash_file(&editor.project.trash_redo[index].source.entry.path)!
-	mut entry := editor.project.trash_redo.pop()
-	entry.trash_path = path
-	editor.refresh_after_project_trash(&entry.source)
-	editor.project.trash_undo << entry
+	dirty := editor.has_unsaved_trash_tabs(&editor.project.changes[index].trash.source)
+	if !editor.confirm_project_trash(&name, dirty)! { return false }
+	editor.project.changes[index].trash.validate_redo()!
+	editor.project.changes[index].trash.trash_path = editor.window.trash_file(&path)!
+	clear_clipboard := editor.project.changes[index].trash.source.contains_path(&editor.project_copy_source.entry.path)
+	editor.refresh_after_project_trash(&path, clear_clipboard)
+	return true
 }

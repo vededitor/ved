@@ -10,11 +10,12 @@ $if linux || macos {
 
 pub struct ProjectEntryMove implements Owned {
 pub:
-	source      ProjectEntryTarget
+	source ProjectEntryTarget
+pub mut:
 	destination ProjectEntryTarget
 mut:
-	folder bool
-	stamp  DiskStamp
+	folder   bool
+	identity FileIdentity
 }
 
 pub fn (tree &ProjectTree) relative_entry_path(index int) ?string {
@@ -47,7 +48,8 @@ pub fn (tree &ProjectTree) entry_move(index int, relative &string) !ProjectEntry
 		drop_owned(source)
 		return err
 	}
-	return ProjectEntryMove{ source: source, destination: destination, folder: folder }
+	identity := disk_stamp(&source.path).identity()
+	return ProjectEntryMove{ source: source, destination: destination, folder: folder, identity: identity }
 }
 
 pub fn (move &ProjectEntryMove) apply() ! {
@@ -68,12 +70,44 @@ pub fn (move &ProjectEntryMove) apply() ! {
 		name := &move.source.parts[move.source.parts.len - 1]
 		new_name := &move.destination.parts[move.destination.parts.len - 1]
 		if C.zed_v_rename_project_entry_checked(parent.fd, &char(name.str), new_parent.fd,
-			&char(new_name.str), int(move.folder), move.stamp.device, move.stamp.inode) != 0 {
+			&char(new_name.str), int(move.folder), move.identity.device, move.identity.inode) != 0 {
 			return error('Cannot rename ${move.source.path} to ${move.destination.path}: ${os.error_posix()}')
 		}
 	} $else {
 		return error('Moving project entries requires macOS or Linux.')
 	}
+}
+
+pub fn (move &ProjectEntryMove) copy_for_replay(reverse bool) ProjectEntryMove {
+	return ProjectEntryMove{
+		source: if reverse { move.destination.clone() } else { move.source.clone() }
+		destination: if reverse { move.source.clone() } else { move.destination.clone() }
+		folder: move.folder
+		identity: move.identity
+	}
+}
+
+fn (target &ProjectEntryTarget) clone() ProjectEntryTarget {
+	return ProjectEntryTarget{ root: target.root.clone(), path: target.path.clone(), parts: target.parts.map(it.clone()) }
+}
+
+pub fn (mut move ProjectEntryMove) use_listed_destination(path &string) {
+	if move.destination.path == *path { return }
+	root := move.destination.root.clone()
+	defer { drop_owned(root) }
+	relative := project_relative_path(&root, path) or { return }
+	defer { drop_owned(relative) }
+	move.destination = project_entry_target(&root, &relative) or { return }
+}
+
+pub fn (mut move ProjectEntryMove) track_saved_entry(path &string, before FileIdentity, after FileIdentity, reverse bool) ?string {
+	from := if reverse { &move.destination.path } else { &move.source.path }
+	if !move.matches_path(from, path) { return none }
+	if *from == *path && before.inode != 0 && after.inode != 0 && move.identity == before {
+		move.identity = after
+	}
+	to := if reverse { &move.source.path } else { &move.destination.path }
+	return *to + (*path)[from.len..]
 }
 
 fn (move &ProjectEntryMove) matches_path(root &string, path &string) bool {
@@ -137,7 +171,7 @@ pub fn (tree &ProjectTree) paste_entry_move(source &ProjectCopySource, index int
 				drop_owned(target)
 				return err
 			}
-			return ProjectEntryMove{ source: original, destination: target, folder: source.folder, stamp: source.stamp }
+			return ProjectEntryMove{ source: original, destination: target, folder: source.folder, identity: source.stamp.identity() }
 		}
 		drop_owned(target)
 	}

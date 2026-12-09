@@ -20,7 +20,14 @@ fn (mut editor Editor) remember_recent_file(tab_index int) {
 
 fn (mut editor Editor) save_tab(index int) ! {
 	first_save := !editor.tabs[index].document.has_saved_file()
-	editor.tabs[index].document.save()!
+	$if macos {
+		before := editor.tabs[index].document.saved_file_identity()
+		editor.tabs[index].document.save()!
+		after := editor.tabs[index].document.saved_file_identity()
+		editor.project.track_saved_entry(&editor.tabs[index].document.path, before, after)
+	} $else {
+		editor.tabs[index].document.save()!
+	}
 	if first_save {
 		editor.remember_recent_file(index)
 		if index == editor.active_tab { editor.reveal_activated_project_file() }

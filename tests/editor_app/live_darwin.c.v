@@ -208,7 +208,51 @@ fn check_live_project_cut_paste(directory &string) ! {
 	moved := os.join_path(folder, 'notes.txt')
 	assert editor.document().path == os.real_path(moved) && editor.document().is_dirty()
 	assert editor.document().text() == 'notes draft' && !os.exists(original)
-	println('editor integration: native AppKit Cut and Paste move a sidebar file and preserve its unsaved edits')
+	revised_stem := os.file_name(directory.clone()) + '-revised'
+	send(mut editor, platform.key_f2, 0, '')
+	send(mut editor, 0, 0, revised_stem.clone())
+	send(mut editor, platform.key_enter, 0, '')
+	revised := os.join_path(folder, revised_stem + '.txt')
+	assert editor.document().path == os.real_path(revised) && editor.document().is_dirty()
+	assert C.zp_test_post_key(c's', 1, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert os.read_file(revised.clone())! == 'notes draft'
+	reveal_active_project_file(mut editor)
+	for path in [&moved, &original] {
+		assert C.zp_test_post_key(c'z', 6, 1) != 0
+		pump_appkit(mut editor, .key_down)
+		assert editor.document().path == os.real_path((*path).clone()), editor.status
+		assert os.read_file((*path).clone())! == 'notes draft'
+	}
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, 0, 0, ' saved again')
+	assert C.zp_test_post_key(c's', 1, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	reveal_active_project_file(mut editor)
+	for path in [&moved, &revised] {
+		assert C.zp_test_post_key(c'Z', 6, 3) != 0
+		pump_appkit(mut editor, .key_down)
+		assert editor.document().path == os.real_path((*path).clone()), editor.status
+		assert os.read_file((*path).clone())! == 'notes draft saved again'
+	}
+	assert C.zp_test_post_key(c'\x7f', 51, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert !os.exists(revised)
+	assert C.zp_test_post_key(c'z', 6, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert os.exists(revised), editor.status
+	assert C.zp_test_post_key(c'z', 6, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert !os.exists(revised) && os.read_file(moved)! == 'notes draft saved again'
+	send(mut editor, platform.key_f2, 0, '')
+	send(mut editor, 0, 0, 'kept')
+	send(mut editor, platform.key_enter, 0, '')
+	assert C.zp_test_post_key(c'Z', 6, 3) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.status == 'No project action to redo.'
+	assert editor.document().path == os.real_path(os.join_path(folder, 'kept.txt'))
+	println('editor integration: AppKit Undo and Redo interleave Cut and Paste, Rename, Save, and Trash without losing edits')
 }
 
 fn check_live_project_trash(directory &string) ! {
