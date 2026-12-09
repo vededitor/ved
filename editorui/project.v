@@ -28,6 +28,8 @@ mut:
 	horizontal_extent ?f64
 	hover ?ProjectHover
 	expansion editorapp.ProjectExpansion
+	trash_undo []editorapp.ProjectTrashEntry
+	trash_redo []editorapp.ProjectTrashEntry
 }
 
 fn (mut editor Editor) open_project(root string) ! {

@@ -324,13 +324,59 @@ fn test_project_trash_checks_that_the_entry_is_still_selected() {
 		os.write_file(file, 'original') or { panic(err) }
 		tree := open_project_tree(directory.clone()) or { panic(err) }
 		source := tree.copy_entry_source(0) or { panic(err) }
-		source.validate_trash() or { panic(err) }
+		valid := tree.copy_entry_source(0) or { panic(err) }
+		plan_project_trash(valid) or { panic(err) }
 		os.rename(file, original) or { panic(err) }
 		os.write_file(file, 'replacement') or { panic(err) }
 		mut rejected := false
-		source.validate_trash() or { rejected = true }
+		plan_project_trash(source) or { rejected = true }
 		assert rejected
 		assert os.read_file(file) or { panic(err) } == 'replacement'
+	}
+}
+
+fn test_project_trash_restore_checks_the_original_parent_and_redo_checks_the_entry() {
+	$if macos {
+		directory := document_test_directory()
+		defer { os.rmdir_all(directory) or {} }
+		root := os.join_path(directory, 'project')
+		parent := os.join_path(root, 'folder')
+		parked := os.join_path(root, 'parked')
+		file := os.join_path(parent, 'notes.txt')
+		trashed := os.join_path(directory, 'archived notes 2.txt')
+		os.mkdir_all(parent) or { panic(err) }
+		os.write_file(file, 'draft on disk') or { panic(err) }
+		mut tree := open_project_tree(root.clone()) or { panic(err) }
+		tree.toggle(0) or { panic(err) }
+		source := tree.copy_entry_source(1) or { panic(err) }
+		mut entry := plan_project_trash(source) or { panic(err) }
+		entry.trash_path = trashed.clone()
+		os.rename(file, trashed) or { panic(err) }
+
+		os.write_file(file, 'different file') or { panic(err) }
+		mut rejected := false
+		entry.restore() or { rejected = true }
+		assert rejected && os.exists(trashed)
+		assert os.read_file(file) or { panic(err) } == 'different file'
+		os.rm(file) or { panic(err) }
+
+		os.rename(parent, parked) or { panic(err) }
+		os.mkdir(parent) or { panic(err) }
+		rejected = false
+		entry.restore() or { rejected = true }
+		assert rejected && os.exists(trashed) && !os.exists(file)
+		os.rmdir(parent) or { panic(err) }
+		os.rename(parked, parent) or { panic(err) }
+		entry.restore() or { panic(err) }
+		assert os.read_file(file) or { panic(err) } == 'draft on disk'
+		assert !os.exists(trashed)
+
+		entry.validate_redo() or { panic(err) }
+		os.rename(file, trashed) or { panic(err) }
+		os.write_file(file, 'replacement') or { panic(err) }
+		rejected = false
+		entry.validate_redo() or { rejected = true }
+		assert rejected
 	}
 }
 

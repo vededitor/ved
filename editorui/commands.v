@@ -364,6 +364,12 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			return
 		}
 		.undo, .redo {
+			$if macos {
+				if editor.project.focused {
+					editor.apply_project_trash_history(command == .redo) or { editor.report(err.msg()) }
+					return
+				}
+			}
 			if editor.tabs[active].document.read_only {
 				editor.report('The document is read-only.')
 				return

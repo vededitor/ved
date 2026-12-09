@@ -408,13 +408,17 @@ int zp_open_in_default_app(const char *path) {
     }
 }
 
-int zp_trash_file(const char *path) {
+int zp_trash_file(const char *path, char **trashed_path) {
     @autoreleasepool {
+        *trashed_path = NULL;
         NSURL *url = [NSURL fileURLWithFileSystemRepresentation:path isDirectory:NO relativeToURL:nil];
         if (!url) return fail("Cannot create a file URL for Trash");
-        if (![NSFileManager.defaultManager trashItemAtURL:url resultingItemURL:NULL error:NULL]) {
+        NSURL *result = nil;
+        if (![NSFileManager.defaultManager trashItemAtURL:url resultingItemURL:&result error:NULL]) {
             return fail("macOS could not move this item to Trash");
         }
+        const char *location = result.fileSystemRepresentation;
+        if (location) *trashed_path = strdup(location);
         return 1;
     }
 }

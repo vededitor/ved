@@ -220,6 +220,10 @@ fn check_live_project_trash(directory &string) ! {
 	os.mkdir_all(folder)!
 	os.write_file(file, 'file')!
 	os.write_file(nested, 'folder')!
+	defer {
+		if !os.exists(file) { C.zp_test_restore_trashed_fixture(file.str) }
+		if !os.exists(folder) { C.zp_test_restore_trashed_fixture(folder.str) }
+	}
 	window := platform.open('Zed V project Trash test', 740, 420)!
 	mut editor := editorui.new_editor(editorapp.new_untitled(), window, 740, 420)!
 	defer { editor.window.drop() }
@@ -235,8 +239,25 @@ fn check_live_project_trash(directory &string) ! {
 	assert C.zp_test_post_key(c'\x7f', 51, 1) != 0
 	pump_appkit(mut editor, .key_down)
 	assert !os.exists(file) && editor.document().disk_status() == .missing
-	assert C.zp_test_restore_trashed_fixture(file.str) != 0
+	os.write_file(file, 'new occupant')!
+	assert C.zp_test_post_key(c'z', 6, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.status.contains('Cannot restore'), editor.status
+	assert os.read_file(file.clone())! == 'new occupant'
+	os.rm(file)!
+	assert C.zp_test_post_key(c'z', 6, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert os.exists(file), editor.status
 	assert os.read_file(file.clone())! == 'file'
+	assert editor.document().disk_status() == .current
+	C.zp_test_answer_alerts(0, 0)
+	assert C.zp_test_post_key(c'Z', 6, 3) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_finish_alerts(c'Trash', c'', 1, 1) != 0 && os.exists(file)
+	C.zp_test_answer_alerts(1, 0)
+	assert C.zp_test_post_key(c'Z', 6, 3) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_finish_alerts(c'Trash', c'', 1, 1) != 0 && !os.exists(file)
 
 	editor.open_path(nested.clone())!
 	send(mut editor, platform.key_end, 0, '')
@@ -253,9 +274,16 @@ fn check_live_project_trash(directory &string) ! {
 	assert C.zp_test_finish_alerts(c'Trash', c'', 1, 1) != 0
 	assert !os.exists(folder) && editor.document().disk_status() == .missing
 	assert editor.document().is_dirty() && editor.document().text() == 'folder draft'
-	assert C.zp_test_restore_trashed_fixture(folder.str) != 0
+	assert C.zp_test_post_key(c'z', 6, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert os.exists(nested), editor.status
 	assert os.read_file(nested.clone())! == 'folder'
-	println('editor integration: AppKit Trash keeps canceled files, moves files and folders to system Trash, and keeps unsaved buffers')
+	assert editor.document().disk_status() == .current && editor.document().text() == 'folder draft'
+	assert !os.exists(file)
+	assert C.zp_test_post_key(c'z', 6, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert os.read_file(file.clone())! == 'file'
+	println('editor integration: AppKit Trash, Undo, and Redo preserve open edits and refuse to overwrite existing files')
 }
 
 fn check_live_project_paste(directory &string) ! {

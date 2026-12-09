@@ -801,8 +801,10 @@ recently closed tabs, and expanded folders in the sidebar.
 On macOS, choose **Trash** from the sidebar menu or press Backspace or
 Forward Delete with an entry selected. Confirm to move it to the system
 Trash. Cmd+Backspace moves the selected item immediately. Open tabs retain
-their contents and unsaved edits, which you can keep with Save As. Use
-Finder to put a trashed item back.
+their contents and unsaved edits, which you can keep with Save As. With the
+sidebar focused, Cmd+Z restores the last item moved to Trash in the current
+project. Cmd+Shift+Z asks before moving it back to Trash. Restoring an item
+requires its original location to be free. Finder can also restore items.
 
 Ctrl+P opens **Find File**. Type part of a filename or a relative path, then
 use the arrow keys and Enter to open a result. You can also click a result.
