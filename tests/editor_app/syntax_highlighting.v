@@ -1,0 +1,59 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+
+import editorapp
+import os
+
+// Markdown headings use Zed's `title` color, except in fenced and indented code.
+fn check_markdown_headings(root &string) ! {
+	path := os.join_path(*root, 'headings.md')
+	os.write_file(path, '# Title\n  ## Sub heading\n#hashtag\n    # indented code\n```\n# in fence\n````\nplain # text\n####### seven\n###\n~~~ md\n# tilde fence\n~~~\n')!
+	document := editorapp.open_document(path.clone())!
+	mut highlights := editorapp.SyntaxHighlights{}
+	highlights.prepare(&document, document.line_count())
+	title := editorapp.SyntaxKind.title
+	assert highlights.line(0) == [editorapp.SyntaxSpan{ start: 0, end: 7, kind: title }]
+	assert highlights.line(1) == [editorapp.SyntaxSpan{ start: 2, end: 16, kind: title }]
+	for row in [2, 3, 4, 5, 6, 7, 8, 10, 11, 12] {
+		assert highlights.line(row).len == 0, 'row ${row}'
+	}
+	assert highlights.line(9) == [editorapp.SyntaxSpan{ start: 0, end: 3, kind: title }]
+	println('editor integration: Markdown headings are highlighted outside code blocks')
+}
+
+// Rust follows Zed's highlight captures: functions, types, constants,
+// operators, punctuation, fields, parameters and attributes.
+fn check_rust_highlights(root &string) ! {
+	path := os.join_path(*root, 'highlights.rs')
+	os.write_file(path, '#[derive(Debug)]\nconst LIMIT: usize = 42;\nfn area(width: u32, self) -> u32 {\n    let v: Vec<u8> = Vec::new();\n    println!("{}", point.x != width.max(1));\n}\n')!
+	document := editorapp.open_document(path.clone())!
+	mut highlights := editorapp.SyntaxHighlights{}
+	highlights.prepare(&document, document.line_count())
+	expected := [
+		[span(0, 1, .punctuation_special), span(1, 2, .punctuation), span(2, 8, .attribute), span(8, 9, .punctuation),
+			span(9, 14, .type_name), span(14, 15, .punctuation), span(15, 16, .punctuation)],
+		[span(0, 5, .keyword), span(6, 11, .constant), span(11, 12, .operator), span(13, 18, .type_name),
+			span(19, 20, .operator), span(21, 23, .number), span(23, 24, .punctuation)],
+		[span(0, 2, .keyword), span(3, 7, .function), span(7, 8, .punctuation), span(8, 13, .property),
+			span(13, 14, .operator), span(15, 18, .type_name), span(18, 19, .punctuation), span(20, 24, .number),
+			span(24, 25, .punctuation), span(26, 28, .operator), span(29, 32, .type_name), span(33, 34, .punctuation)],
+		[span(4, 7, .keyword), span(9, 10, .operator), span(11, 14, .type_name), span(14, 15, .operator),
+			span(15, 17, .type_name), span(17, 18, .operator), span(19, 20, .operator), span(21, 24, .type_name),
+			span(24, 26, .punctuation), span(26, 29, .function), span(29, 30, .punctuation), span(30, 31, .punctuation),
+			span(31, 32, .punctuation)],
+		[span(4, 12, .function), span(12, 13, .punctuation), span(13, 17, .string_literal), span(17, 18, .punctuation),
+			span(24, 25, .punctuation), span(25, 26, .property), span(27, 29, .operator), span(35, 36, .punctuation),
+			span(36, 39, .function), span(39, 40, .punctuation), span(40, 41, .number), span(41, 42, .punctuation),
+			span(42, 43, .punctuation), span(43, 44, .punctuation)],
+	]
+	for row, spans in expected {
+		assert highlights.display_line(row) == spans, 'row ${row}: ${highlights.display_line(row)}'
+	}
+	// Symbols and brackets still read only the lexical spans.
+	assert highlights.line(2) == [span(0, 2, .keyword), span(20, 24, .keyword)]
+	println('editor integration: Rust highlights follow Zed captures for calls, types, constants and punctuation')
+}
+
+fn span(start int, end int, kind editorapp.SyntaxKind) editorapp.SyntaxSpan {
+	return editorapp.SyntaxSpan{ start: start, end: end, kind: kind }
+}

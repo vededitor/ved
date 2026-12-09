@@ -159,6 +159,7 @@ fn main() {
 	$if macos { check_toolbar(&root) or { panic(err) } }
 	$if macos { check_zed_status_bar(&root) or { panic(err) } }
 	check_markdown_headings(&root) or { panic(err) }
+	check_rust_highlights(&root) or { panic(err) }
 	check_switch_last_active_tab(&root) or { panic(err) }
 	check_numbered_tabs(&root) or { panic(err) }
 	check_save_all(&root) or { panic(err) }

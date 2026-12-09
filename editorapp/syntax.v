@@ -12,6 +12,16 @@ pub enum SyntaxKind {
 	number
 	// Markdown headings, Zed's `title`.
 	title
+	// Zed's Rust captures that the lexer can recognize.
+	function
+	type_name
+	constant
+	operator
+	punctuation
+	punctuation_special
+	// Fields and parameters, which share a color in Zed's One themes.
+	property
+	attribute
 }
 
 pub struct SyntaxSpan implements Copy {
@@ -46,6 +56,10 @@ mut:
 	// The open Markdown code fence's character and length.
 	fence         u8
 	fence_length  int
+	// Rust: 1 after `fn`, then the depth inside its parameter list.
+	rust_signature int
+	// Rust: 1 after `#`, then one more than the bracket depth inside the attribute.
+	rust_attribute int
 }
 
 // Each tab caches syntax rows as drawing and navigation request them.
@@ -55,6 +69,9 @@ mut:
 	revision       u32
 	state          LineSyntaxState
 	lines          [][]SyntaxSpan
+	// Rust tokens that only affect color, kept apart from the lexical spans
+	// that symbols, brackets and quotes read.
+	tokens         [][]SyntaxSpan
 	block_comments []SelectionRange
 	quoted_ranges  []QuotedRange
 	plain_quote_rows int
@@ -88,6 +105,7 @@ pub fn (mut highlights SyntaxHighlights) prepare(document &Document, end_row int
 		highlights.revision = revision
 		highlights.state = LineSyntaxState{}
 		highlights.lines = [][]SyntaxSpan{}
+		highlights.tokens = [][]SyntaxSpan{}
 		highlights.block_comments.clear()
 		highlights.quoted_ranges.clear()
 		highlights.plain_quote_rows = 0
@@ -104,8 +122,10 @@ fn (mut highlights SyntaxHighlights) extend_lines(document &Document, end_row in
 	for row in highlights.lines.len .. imin(end_row, document.line_count()) {
 		line := document.line(row)
 		defer { drop_owned(line) }
+		mut tokens := []SyntaxSpan{}
 		highlights.lines << highlight_line(&line, document.line_start(row), highlights.language,
-			mut highlights.state, mut highlights.block_comments, mut highlights.quoted_ranges)
+			mut highlights.state, mut highlights.block_comments, mut highlights.quoted_ranges, mut tokens)
+		highlights.tokens << tokens
 	}
 }
 
@@ -129,8 +149,40 @@ pub fn (highlights &SyntaxHighlights) line(row int) []SyntaxSpan {
 	return highlights.lines[row].clone()
 }
 
+// display_line merges a row's lexical spans with its color tokens. A token
+// covering the same text as a lexical span replaces it.
+pub fn (highlights &SyntaxHighlights) display_line(row int) []SyntaxSpan {
+	if row < 0 || row >= highlights.lines.len { return []SyntaxSpan{} }
+	lexical := &highlights.lines[row]
+	if row >= highlights.tokens.len || highlights.tokens[row].len == 0 { return lexical.clone() }
+	tokens := &highlights.tokens[row]
+	mut spans := []SyntaxSpan{cap: lexical.len + tokens.len}
+	mut i := 0
+	mut j := 0
+	for i < lexical.len || j < tokens.len {
+		if i < lexical.len && j < tokens.len && (*lexical)[i].start == (*tokens)[j].start
+			&& (*lexical)[i].end == (*tokens)[j].end {
+			spans << (*tokens)[j]
+			i++
+			j++
+		} else if j >= tokens.len || (i < lexical.len && (*lexical)[i].start < (*tokens)[j].start) {
+			spans << (*lexical)[i]
+			i++
+		} else {
+			spans << (*tokens)[j]
+			j++
+		}
+	}
+	return spans
+}
+
 pub fn (highlights &SyntaxHighlights) visible_spans(row int, start int, end int) []SyntaxSpan {
 	if row < 0 || row >= highlights.lines.len || end <= start { return []SyntaxSpan{} }
+	if row < highlights.tokens.len && highlights.tokens[row].len > 0 {
+		all := highlights.display_line(row)
+		defer { drop_owned(all) }
+		return all.filter(it.end > start && it.start < end)
+	}
 	first := highlights.first_overlapping_span(row, start)
 	mut last := first
 	for last < highlights.lines[row].len && highlights.lines[row][last].start < end { last++ }
@@ -369,7 +421,7 @@ fn string_start(line &string, start int, language SourceLanguage, mut state Line
 }
 
 fn highlight_line(line &string, line_start int, language SourceLanguage, mut state LineSyntaxState,
-	mut block_comments []SelectionRange, mut quoted_ranges []QuotedRange) []SyntaxSpan {
+	mut block_comments []SelectionRange, mut quoted_ranges []QuotedRange, mut tokens []SyntaxSpan) []SyntaxSpan {
 	if language == .markdown { return markdown_line(line, mut state) }
 	mut spans := []SyntaxSpan{}
 	mut at := 0
@@ -422,9 +474,19 @@ fn highlight_line(line &string, line_start int, language SourceLanguage, mut sta
 				at = identifier_end(line, start)
 				word := (*line)[start..at]
 				if is_keyword(&word, language) { kind = .keyword }
+				if language == .rust {
+					token := rust_identifier_kind(line, start, at, &word, mut state)
+					// A macro's `!` takes the macro's color.
+					if token == .function && syntax_byte(line, at) == `!` && syntax_byte(line, at + 1) != `=` { at++ }
+					if token !in [.plain, .keyword] { tokens << SyntaxSpan{ start: start, end: at, kind: token } }
+				}
 			} else if decimal_digit(ch) || (language == .json && ch == `-` && decimal_digit(next)) {
 				at = number_end(line, start, language)
 				kind = .number
+			} else if language == .rust {
+				at = rust_punctuation_end(line, start)
+				token := rust_punctuation_kind(line, start, at, mut state)
+				if token != .plain { tokens << SyntaxSpan{ start: start, end: at, kind: token } }
 			} else {
 				at++
 			}
@@ -472,4 +534,131 @@ fn markdown_line(line &string, mut state LineSyntaxState) []SyntaxSpan {
 		}
 	}
 	return []SyntaxSpan{}
+}
+
+const rust_primitive_types = ['bool', 'char', 'str', 'i8', 'i16', 'i32', 'i64', 'i128', 'isize', 'u8', 'u16',
+	'u32', 'u64', 'u128', 'usize', 'f32', 'f64']
+
+// Zed's Rust operators, longest first.
+const rust_operators = ['..=', '...', '<<=', '>>=', '!=', '%=', '&=', '&&', '*=', '+=', '-=', '->', '..', '/=',
+	'<<', '<=', '==', '=>', '>=', '>>', '^=', '|=', '||', '::']
+
+fn rust_next_byte(line &string, position int) (u8, int) {
+	mut at := position
+	for at < line.len && ((*line)[at] == ` ` || (*line)[at] == `\t`) { at++ }
+	return syntax_byte(line, at), at
+}
+
+fn rust_previous_byte(line &string, position int) u8 {
+	mut at := position - 1
+	for at >= 0 && ((*line)[at] == ` ` || (*line)[at] == `\t`) { at-- }
+	return if at >= 0 { (*line)[at] } else { 0 }
+}
+
+fn rust_all_caps(word &string) bool {
+	mut letter := false
+	for ch in *word {
+		if ch >= `a` && ch <= `z` { return false }
+		if ch >= `A` && ch <= `Z` { letter = true }
+	}
+	mut first := 0
+	for first < word.len && (*word)[first] == `_` { first++ }
+	return letter && first < word.len && (*word)[first] >= `A` && (*word)[first] <= `Z`
+}
+
+// rust_identifier_kind follows Zed's Rust highlights: definitions, calls,
+// methods and macros are functions; uppercase names are types and all-caps
+// names constants; fields and parameters share a color.
+fn rust_identifier_kind(line &string, start int, end int, word &string, mut state LineSyntaxState) SyntaxKind {
+	if *word in ['true', 'false', 'self'] {
+		// Zed's boolean and variable.special share the number color.
+		return .number
+	}
+	if *word == 'fn' {
+		state.rust_signature = 1
+		return .keyword
+	}
+	if *word == 'Self' { return .type_name }
+	if is_keyword(word, .rust) { return .keyword }
+	if state.rust_attribute >= 2 && word.bytes().all((it >= `a` && it <= `z`) || decimal_digit(it) || it == `_`) {
+		return .attribute
+	}
+	if rust_all_caps(word) { return .constant }
+	first := (*word)[0]
+	if (first >= `A` && first <= `Z`) || *word in rust_primitive_types { return .type_name }
+	after, after_at := rust_next_byte(line, end)
+	if after == `(` || (after == `!` && syntax_byte(line, after_at + 1) != `=`)
+		|| (after == `:` && syntax_byte(line, after_at + 1) == `:` && syntax_byte(line, after_at + 2) == `<`) {
+		return .function
+	}
+	if state.rust_signature == 1 && rust_previous_byte(line, start) != `.` {
+		return .function
+	}
+	if state.rust_signature == 2 && after == `:` && syntax_byte(line, after_at + 1) != `:` {
+		return .property
+	}
+	before := rust_previous_byte(line, start)
+	if before == `.` && !(start >= 2 && (*line)[start - 2] == `.`) { return .property }
+	return .plain
+}
+
+fn rust_punctuation_end(line &string, start int) int {
+	for operator in rust_operators {
+		if start + operator.len <= line.len && (*line)[start..start + operator.len] == operator {
+			return start + operator.len
+		}
+	}
+	return start + 1
+}
+
+fn rust_punctuation_kind(line &string, start int, end int, mut state LineSyntaxState) SyntaxKind {
+	token := (*line)[start..end]
+	ch := (*line)[start]
+	match ch {
+		`(` {
+			if state.rust_signature >= 2 {
+				state.rust_signature++
+			} else if state.rust_signature == 1 {
+				state.rust_signature = 2
+			}
+			return .punctuation
+		}
+		`)` {
+			if state.rust_signature > 2 {
+				state.rust_signature--
+			} else if state.rust_signature == 2 {
+				state.rust_signature = 0
+			}
+			return .punctuation
+		}
+		`[` {
+			if state.rust_attribute > 0 { state.rust_attribute++ }
+			return .punctuation
+		}
+		`]` {
+			if state.rust_attribute >= 2 {
+				state.rust_attribute--
+				if state.rust_attribute == 1 { state.rust_attribute = 0 }
+			}
+			return .punctuation
+		}
+		`{`, `}`, `;` {
+			// A body or declaration end closes an unfinished signature.
+			if state.rust_signature == 1 { state.rust_signature = 0 }
+			return .punctuation
+		}
+		`#` {
+			next := syntax_byte(line, start + 1)
+			if next == `[` || (next == `!` && syntax_byte(line, start + 2) == `[`) {
+				state.rust_attribute = 1
+			}
+			return .punctuation_special
+		}
+		else {}
+	}
+	if token in ['.', ',', '::'] { return .punctuation }
+	if token in rust_operators || ch in [`%`, `&`, `*`, `+`, `-`, `:`, `<`, `=`, `>`, `@`, `^`, `|`, `?`, `!`, `/`] {
+		return .operator
+	}
+	return .plain
 }

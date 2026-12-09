@@ -44,6 +44,14 @@ struct EditorTheme implements Copy {
 	string_literal     u32 = 0xa9cc93
 	number             u32 = 0xe6b37b
 	title              u32 = 0xd07277
+	function           u32 = 0x73ade9
+	type_name          u32 = 0x6eb4bf
+	constant           u32 = 0xdfc184
+	operator           u32 = 0x6eb4bf
+	punctuation        u32 = 0xb2b9c6
+	punctuation_special u32 = 0xb1574b
+	property           u32 = 0xd07277
+	attribute          u32 = 0x74ade8
 	plain              u32 = 0xe0e6ef
 }
 
@@ -97,6 +105,14 @@ fn macos_editor_theme(dark bool) EditorTheme {
 			string_literal: 0xa1c181
 			number: 0xbf956a
 			title: 0xd07277
+			function: 0x73ade9
+			type_name: 0x6eb4bf
+			constant: 0xdfc184
+			operator: 0x6eb4bf
+			punctuation: 0xb2b9c6
+			punctuation_special: 0xb1574b
+			property: 0xd07277
+			attribute: 0x74ade8
 			plain: 0xacb2be
 		}
 	}
@@ -138,6 +154,14 @@ fn macos_editor_theme(dark bool) EditorTheme {
 		string_literal: 0x649f57
 		number: 0xad6e25
 		title: 0xd3604f
+		function: 0x5b79e3
+		type_name: 0x3882b7
+		constant: 0xc18401
+		operator: 0x3882b7
+		punctuation: 0x4d4f52
+		punctuation_special: 0xb92b46
+		property: 0xd3604f
+		attribute: 0x5c78e2
 		plain: 0x242529
 	}
 }
@@ -160,6 +184,14 @@ fn (theme &EditorTheme) syntax_color(kind editorapp.SyntaxKind) u32 {
 		.string_literal { theme.string_literal }
 		.number { theme.number }
 		.title { theme.title }
+		.function { theme.function }
+		.type_name { theme.type_name }
+		.constant { theme.constant }
+		.operator { theme.operator }
+		.punctuation { theme.punctuation }
+		.punctuation_special { theme.punctuation_special }
+		.property { theme.property }
+		.attribute { theme.attribute }
 		.plain { theme.plain }
 	}
 }
