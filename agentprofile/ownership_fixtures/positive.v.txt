@@ -1,0 +1,7 @@
+module main
+import agentprofile
+fn main() {
+ id := agentprofile.ProfileId{value: 'owned'.to_owned()}
+ profile := agentprofile.new(id.clone())
+ assert profile.id().value == id.value
+}

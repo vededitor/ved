@@ -1,0 +1,221 @@
+{
+  "module": "lmrequestconversion",
+  "rank": 949,
+  "source_path": "crates/language_model/src/request.rs",
+  "source_blob": "fdea3d7dc76ed41a288dbb9e367c85f5ee0450a7",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      173
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "pub trait LanguageModelImageExt",
+      "rust": "from_image",
+      "source_line": 31,
+      "file": "lmrequestconversion/image.v",
+      "symbols": [
+        "from_image",
+        "run"
+      ]
+    },
+    {
+      "rust_owner": "pub trait LanguageModelImageExt",
+      "rust": "from_base64_image",
+      "source_line": 32,
+      "file": "lmrequestconversion/image.v",
+      "symbols": [
+        "from_base64_image"
+      ]
+    },
+    {
+      "rust_owner": "impl LanguageModelImageExt for LanguageModelImage",
+      "rust": "from_image",
+      "source_line": 38,
+      "file": "lmrequestconversion/image.v",
+      "symbols": [
+        "from_image",
+        "run"
+      ]
+    },
+    {
+      "rust_owner": "impl LanguageModelImageExt for LanguageModelImage",
+      "rust": "from_base64_image",
+      "source_line": 59,
+      "file": "lmrequestconversion/image.v",
+      "symbols": [
+        "from_base64_image"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "language_model_image_from_dynamic_image",
+      "source_line": 68,
+      "file": "lmrequestconversion/image.v",
+      "symbols": [
+        "language_model_image_from_dynamic_image"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "encode_png_bytes",
+      "source_line": 140,
+      "file": "lmrequestconversion/image.v",
+      "symbols": [
+        "encode_png_bytes"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "encode_bytes_as_base64",
+      "source_line": 146,
+      "file": "lmrequestconversion/image.v",
+      "symbols": [
+        "encode_bytes_as_base64"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "image_size_to_gpui",
+      "source_line": 158,
+      "file": "lmrequestconversion/image.v",
+      "symbols": [
+        "image_size_to_gpui"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "gpui_size_to_image_size",
+      "source_line": 166,
+      "file": "lmrequestconversion/image.v",
+      "symbols": [
+        "gpui_size_to_image_size"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 15,
+      "text": "/// Anthropic wants uploaded images to be smaller than this in both dimensions.",
+      "file": "lmrequestconversion/source_comments.v"
+    },
+    {
+      "source_line": 18,
+      "text": "/// Default per-image hard limit (in bytes) for the encoded image payload we send upstream.",
+      "file": "lmrequestconversion/source_comments.v"
+    },
+    {
+      "source_line": 19,
+      "text": "///",
+      "file": "lmrequestconversion/source_comments.v"
+    },
+    {
+      "source_line": 20,
+      "text": "/// NOTE: `LanguageModelImage.source` is base64-encoded PNG bytes (without the `data:` prefix).",
+      "file": "lmrequestconversion/source_comments.v"
+    },
+    {
+      "source_line": 21,
+      "text": "/// This limit is enforced on the encoded PNG bytes *before* base64 encoding.",
+      "file": "lmrequestconversion/source_comments.v"
+    },
+    {
+      "source_line": 24,
+      "text": "/// Conservative cap on how many times we'll attempt to shrink/re-encode an image to fit",
+      "file": "lmrequestconversion/source_comments.v"
+    },
+    {
+      "source_line": 25,
+      "text": "/// `DEFAULT_IMAGE_MAX_BYTES`.",
+      "file": "lmrequestconversion/source_comments.v"
+    },
+    {
+      "source_line": 28,
+      "text": "/// Extension trait for `LanguageModelImage` that provides GPUI-dependent functionality.",
+      "file": "lmrequestconversion/source_comments.v"
+    },
+    {
+      "source_line": 75,
+      "text": "// First apply any provider-specific dimension constraints we know about (Anthropic).",
+      "file": "lmrequestconversion/source_comments.v"
+    },
+    {
+      "source_line": 95,
+      "text": "// Then enforce a default per-image size cap on the encoded PNG bytes.",
+      "file": "lmrequestconversion/source_comments.v"
+    },
+    {
+      "source_line": 96,
+      "text": "//",
+      "file": "lmrequestconversion/source_comments.v"
+    },
+    {
+      "source_line": 97,
+      "text": "// We always send PNG bytes (either original PNG bytes, or re-encoded PNG) base64'd.",
+      "file": "lmrequestconversion/source_comments.v"
+    },
+    {
+      "source_line": 98,
+      "text": "// The upstream provider limit we want to respect is effectively on the binary image",
+      "file": "lmrequestconversion/source_comments.v"
+    },
+    {
+      "source_line": 99,
+      "text": "// payload size, so we enforce against the encoded PNG bytes before base64 encoding.",
+      "file": "lmrequestconversion/source_comments.v"
+    },
+    {
+      "source_line": 106,
+      "text": "// Scale down geometrically to converge quickly. We don't know the final PNG size",
+      "file": "lmrequestconversion/source_comments.v"
+    },
+    {
+      "source_line": 107,
+      "text": "// as a function of pixels, so we iteratively shrink.",
+      "file": "lmrequestconversion/source_comments.v"
+    },
+    {
+      "source_line": 113,
+      "text": "// Shrink by ~15% each pass (0.85). This is a compromise between speed and",
+      "file": "lmrequestconversion/source_comments.v"
+    },
+    {
+      "source_line": 114,
+      "text": "// preserving image detail.",
+      "file": "lmrequestconversion/source_comments.v"
+    },
+    {
+      "source_line": 124,
+      "text": "// Still too large after multiple passes; treat as non-convertible for now.",
+      "file": "lmrequestconversion/source_comments.v"
+    },
+    {
+      "source_line": 125,
+      "text": "// (Provider-specific handling can be introduced later.)",
+      "file": "lmrequestconversion/source_comments.v"
+    },
+    {
+      "source_line": 129,
+      "text": "// Now base64 encode the PNG bytes.",
+      "file": "lmrequestconversion/source_comments.v"
+    },
+    {
+      "source_line": 132,
+      "text": "// SAFETY: The base64 encoder should not produce non-UTF8.",
+      "file": "lmrequestconversion/source_comments.v"
+    },
+    {
+      "source_line": 158,
+      "text": "/// Convert a core `ImageSize` to a gpui `Size<DevicePixels>`.",
+      "file": "lmrequestconversion/source_comments.v"
+    },
+    {
+      "source_line": 166,
+      "text": "/// Convert a gpui `Size<DevicePixels>` to a core `ImageSize`.",
+      "file": "lmrequestconversion/source_comments.v"
+    }
+  ]
+}

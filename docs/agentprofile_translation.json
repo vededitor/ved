@@ -1,0 +1,173 @@
+{
+  "rank": 955,
+  "source_path": "crates/agent_settings/src/agent_profile.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "1283dbf1ea1508d3f91a8aa5da04a8f6505b6d50",
+  "module": "agentprofile",
+  "status": "completed",
+  "ownership": "V -ownership: owning data moves, explicit references borrow, and clones are intentional independent or Arc owners.",
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "is_builtin",
+      "source_line": 23,
+      "file": "agentprofile/profile.v",
+      "symbols": [
+        "is_builtin"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "impl AgentProfile",
+      "rust": "new",
+      "source_line": 36,
+      "file": "agentprofile/profile.v",
+      "symbols": [
+        "new"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "impl AgentProfile",
+      "rust": "id",
+      "source_line": 40,
+      "file": "agentprofile/profile.v",
+      "symbols": [
+        "id"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "impl AgentProfile",
+      "rust": "create",
+      "source_line": 44,
+      "file": "agentprofile/profile.v",
+      "symbols": [
+        "create"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "impl AgentProfile",
+      "rust": "available_profiles",
+      "source_line": 92,
+      "file": "agentprofile/profile.v",
+      "symbols": [
+        "available_profiles"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "impl AgentProfileSettings",
+      "rust": "is_tool_enabled",
+      "source_line": 115,
+      "file": "agentprofile/profile.v",
+      "symbols": [
+        "is_tool_enabled"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "impl AgentProfileSettings",
+      "rust": "is_unmodified_default",
+      "source_line": 119,
+      "file": "agentprofile/profile.v",
+      "symbols": [
+        "is_unmodified_default"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "impl AgentProfileSettings",
+      "rust": "is_context_server_tool_enabled",
+      "source_line": 145,
+      "file": "agentprofile/profile.v",
+      "symbols": [
+        "is_context_server_tool_enabled"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "impl AgentProfileSettings",
+      "rust": "save_to_settings",
+      "source_line": 152,
+      "file": "agentprofile/profile.v",
+      "symbols": [
+        "save_to_settings"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "impl From<AgentProfileContent> for AgentProfileSettings",
+      "rust": "from",
+      "source_line": 194,
+      "file": "agentprofile/profile.v",
+      "symbols": [
+        "settings_from_content"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "impl From<settings::ContextServerPresetContent> for ContextServerPreset",
+      "rust": "from",
+      "source_line": 222,
+      "file": "agentprofile/profile.v",
+      "symbols": [
+        "preset_from_content"
+      ],
+      "declaration_only": false
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 44,
+      "text": "/// Saves a new profile to the settings."
+    },
+    {
+      "source_line": 56,
+      "text": "// Copy toggles from the base profile so the new profile starts with familiar defaults."
+    },
+    {
+      "source_line": 69,
+      "text": "// Preserve the base profile's model preference when cloning into a new profile."
+    },
+    {
+      "source_line": 92,
+      "text": "/// Returns a map of AgentProfileIds to their names"
+    },
+    {
+      "source_line": 102,
+      "text": "/// A profile for the Zed Agent that controls its behavior."
+    },
+    {
+      "source_line": 105,
+      "text": "/// The name of the profile."
+    },
+    {
+      "source_line": 110,
+      "text": "/// Default language model to apply when this profile becomes active."
+    },
+    {
+      "source_line": 119,
+      "text": "/// Whether the built-in profile with the given id still matches the shipped"
+    },
+    {
+      "source_line": 120,
+      "text": "/// default \u2014 i.e. the user has neither customized the built-in profile nor"
+    },
+    {
+      "source_line": 121,
+      "text": "/// shadowed it with a custom profile of the same id. Custom profile ids are"
+    },
+    {
+      "source_line": 122,
+      "text": "/// never considered unmodified defaults."
+    }
+  ],
+  "production_ranges": [
+    [
+      1,
+      228
+    ]
+  ]
+}

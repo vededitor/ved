@@ -1,0 +1,96 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 fca6049",
+    "revision": "fca6049f1e062f4e6324899232b86f85faf55c64",
+    "upstream_modified": false,
+    "executable_sha256": "eb8ac1d370fe31c13976908f04e16ce46a1a799427278cef3ecc9cd3ddf7a21f"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 963,
+      "module": "editorlspext",
+      "source_path": "crates/editor/src/lsp_ext.rs",
+      "source_blob": "8831728674460075fb70852f6d8f2e72c34c7e62",
+      "production_functions": 3,
+      "production_comments": 0,
+      "production_lines": 186,
+      "file_sha256": {
+        "editorlspext/lsp_ext.v": "51d15d73fe4704693dea94a48e3166714d4e136e255f2cc032bf1aa8870b18f4",
+        "editorlspext/lsp_ext_test.v": "7a5f302468f76ec36ab59f4efe75f5317b41f6ea368d45394e76a1752debbc3b",
+        "editorlspext/missing_host.v": "f3a60f438c58dbe613f9f5c4ea248d128c1035f2037d824d07f99edafffc0a89",
+        "editorlspext/ownership_fixtures/positive_retained_buffer.v.txt": "66f775adada8a1421cd4a676fe4e53bc01f0d17e4db4ce579f903a8b676d989d",
+        "editorlspext/ownership_fixtures/reject_moved_buffer.v.txt": "58520eb5359c2b305dcd906ed720275ce6776b53fb95bf210e0c17ecb40007c9",
+        "editorlspext/source_comments.v": "13ae7f81cdc4335b70a51200013c8427c966236fd521070abbfeb5f3e0b9772d"
+      },
+      "checks": [
+        {
+          "label": "editorlspext_production",
+          "exit_code": 0,
+          "seconds": 4.254,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "editorlspext_lsp_ext_test_compile",
+          "exit_code": 0,
+          "seconds": 4.499,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "editorlspext_lsp_ext_test_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "editorlspext_positive_retained_buffer_compile",
+          "exit_code": 0,
+          "seconds": 3.808,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "editorlspext_positive_retained_buffer_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "editorlspext_reject_moved_buffer_compile",
+          "exit_code": 1,
+          "seconds": 0.392,
+          "log_sha256": "65f15dd978707f80bcd29d0f898153a34db54b66b5211dc0530c1b442a40d072",
+          "expected_ownership_diagnostic": "build/top1000_next20_validation/editorlspext/editorlspext_reject_moved_buffer.v:8:10: error: use of moved value: `buffer`; move occurs because `buffer` has type `arc.Arc[editorlspext.Buffer]`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_next20.py": "da90c2c741cd82a5e3f51742a09abae35c2d19902a81c22ae28fee427f7b4c4d",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_next20_selection.json": "898a9f03c8e6fd8179b622e3c23f13f5dede5a59e6856f45113884ca3f27ccaa",
+    "docs/editorlspext_translation.json": "b48871a75cb1a339cb3fdee2701fe8a0d6f41d0f54c8dee717c42181d0ee43fa"
+  }
+}

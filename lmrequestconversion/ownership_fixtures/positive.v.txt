@@ -1,0 +1,9 @@
+import lmrequestconversion
+import sync.arc
+fn main() {
+ image := arc.new(lmrequestconversion.EncodedImage{format:.svg})
+ task := lmrequestconversion.from_image(image.clone())
+ codec := lmrequestconversion.ImageCodec(lmrequestconversion.MissingImageCodec{})
+ assert task.run(&codec) == none
+ assert image.strong_count() == 2
+}

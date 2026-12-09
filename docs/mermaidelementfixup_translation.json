@@ -1,0 +1,239 @@
+{
+  "module": "mermaidelementfixup",
+  "rank": 954,
+  "source_path": "crates/mermaid_render/src/postprocess/element_fixup.rs",
+  "source_blob": "275022c4a12c548890a536b9b5ab9ba13b72fee3",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      318
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "rewrite_attr",
+      "source_line": 39,
+      "file": "mermaidelementfixup/fixup.v",
+      "symbols": [
+        "rewrite_attr"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "rewrap",
+      "source_line": 60,
+      "file": "mermaidelementfixup/fixup.v",
+      "symbols": [
+        "rewrap"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "is_bad_rect",
+      "source_line": 67,
+      "file": "mermaidelementfixup/fixup.v",
+      "symbols": [
+        "is_bad_rect"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "is_hardcoded_text_fill",
+      "source_line": 88,
+      "file": "mermaidelementfixup/fixup.v",
+      "symbols": [
+        "is_hardcoded_text_fill"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "push_font_style",
+      "source_line": 95,
+      "file": "mermaidelementfixup/fixup.v",
+      "symbols": [
+        "push_font_style"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "font_style",
+      "source_line": 99,
+      "file": "mermaidelementfixup/fixup.v",
+      "symbols": [
+        "font_style"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "rewrite_background_style",
+      "source_line": 105,
+      "file": "mermaidelementfixup/fixup.v",
+      "symbols": [
+        "rewrite_background_style"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "font_family_declaration_value",
+      "source_line": 137,
+      "file": "mermaidelementfixup/fixup.v",
+      "symbols": [
+        "font_family_declaration_value"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "rewrite_font_style",
+      "source_line": 145,
+      "file": "mermaidelementfixup/fixup.v",
+      "symbols": [
+        "rewrite_font_style"
+      ]
+    },
+    {
+      "rust_owner": "impl<'a, I: Iterator<Item = Result<Event<'a>>>> ElementFixup<I>",
+      "rust": "rewrite_svg_style",
+      "source_line": 184,
+      "file": "mermaidelementfixup/fixup.v",
+      "symbols": [
+        "rewrite_svg_style"
+      ]
+    },
+    {
+      "rust_owner": "impl<'a, I: Iterator<Item = Result<Event<'a>>>> ElementFixup<I>",
+      "rust": "rewrite_text_element",
+      "source_line": 200,
+      "file": "mermaidelementfixup/fixup.v",
+      "symbols": [
+        "rewrite_text_element"
+      ]
+    },
+    {
+      "rust_owner": "impl<'a, I: Iterator<Item = Result<Event<'a>>>> ElementFixup<I>",
+      "rust": "process_event",
+      "source_line": 243,
+      "file": "mermaidelementfixup/fixup.v",
+      "symbols": [
+        "process_event"
+      ]
+    },
+    {
+      "rust_owner": "impl<'a, I: Iterator<Item = Result<Event<'a>>>> Iterator for ElementFixup<I>",
+      "rust": "next",
+      "source_line": 281,
+      "file": "mermaidelementfixup/fixup.v",
+      "symbols": [
+        "next"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "process",
+      "source_line": 306,
+      "file": "mermaidelementfixup/fixup.v",
+      "symbols": [
+        "process"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Fixes various issues in merman's SVG output.",
+      "file": "mermaidelementfixup/source_comments.v"
+    },
+    {
+      "source_line": 2,
+      "text": "//!",
+      "file": "mermaidelementfixup/source_comments.v"
+    },
+    {
+      "source_line": 3,
+      "text": "//! Replaces hardcoded white backgrounds with the theme background:",
+      "file": "mermaidelementfixup/source_comments.v"
+    },
+    {
+      "source_line": 4,
+      "text": "//! ```xml",
+      "file": "mermaidelementfixup/source_comments.v"
+    },
+    {
+      "source_line": 5,
+      "text": "//! <!-- before --> <svg style=\"background-color: white\">",
+      "file": "mermaidelementfixup/source_comments.v"
+    },
+    {
+      "source_line": 6,
+      "text": "//! <!-- after  --> <svg style=\"background-color: #1e1e2e\">",
+      "file": "mermaidelementfixup/source_comments.v"
+    },
+    {
+      "source_line": 7,
+      "text": "//! ```",
+      "file": "mermaidelementfixup/source_comments.v"
+    },
+    {
+      "source_line": 8,
+      "text": "//!",
+      "file": "mermaidelementfixup/source_comments.v"
+    },
+    {
+      "source_line": 9,
+      "text": "//! Removes `<rect>` elements with missing or invalid dimensions:",
+      "file": "mermaidelementfixup/source_comments.v"
+    },
+    {
+      "source_line": 10,
+      "text": "//! ```xml",
+      "file": "mermaidelementfixup/source_comments.v"
+    },
+    {
+      "source_line": 11,
+      "text": "//! <!-- before --> <rect width=\"NaN\" height=\"10\"/>",
+      "file": "mermaidelementfixup/source_comments.v"
+    },
+    {
+      "source_line": 12,
+      "text": "//! <!-- after  --> (removed)",
+      "file": "mermaidelementfixup/source_comments.v"
+    },
+    {
+      "source_line": 13,
+      "text": "//! ```",
+      "file": "mermaidelementfixup/source_comments.v"
+    },
+    {
+      "source_line": 14,
+      "text": "//!",
+      "file": "mermaidelementfixup/source_comments.v"
+    },
+    {
+      "source_line": 15,
+      "text": "//! Replaces hardcoded text colors with the theme text color:",
+      "file": "mermaidelementfixup/source_comments.v"
+    },
+    {
+      "source_line": 16,
+      "text": "//! ```xml",
+      "file": "mermaidelementfixup/source_comments.v"
+    },
+    {
+      "source_line": 17,
+      "text": "//! <!-- before --> <text fill=\"#333\">Hello</text>",
+      "file": "mermaidelementfixup/source_comments.v"
+    },
+    {
+      "source_line": 18,
+      "text": "//! <!-- after  --> <text fill=\"#cdd6f4\">Hello</text>",
+      "file": "mermaidelementfixup/source_comments.v"
+    },
+    {
+      "source_line": 19,
+      "text": "//! ```",
+      "file": "mermaidelementfixup/source_comments.v"
+    }
+  ]
+}

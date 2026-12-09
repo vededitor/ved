@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 fca6049",
+    "revision": "fca6049f1e062f4e6324899232b86f85faf55c64",
+    "upstream_modified": false,
+    "executable_sha256": "eb8ac1d370fe31c13976908f04e16ce46a1a799427278cef3ecc9cd3ddf7a21f"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 954,
+      "module": "mermaidelementfixup",
+      "source_path": "crates/mermaid_render/src/postprocess/element_fixup.rs",
+      "source_blob": "275022c4a12c548890a536b9b5ab9ba13b72fee3",
+      "production_functions": 14,
+      "production_comments": 19,
+      "production_lines": 318,
+      "file_sha256": {
+        "mermaidelementfixup/fixup.v": "dff877aa808b075918410a3b943f0555859c1e1e586614b4b4d00b8dbf9f4bb6",
+        "mermaidelementfixup/fixup_test.v": "3ae15710f7c934db03fdc8f6f75021b42a5a3f80d370ae84eab7583dd779775f",
+        "mermaidelementfixup/ownership_fixtures/positive.v.txt": "3e67b835a75398263d0e8d2d47e1bc9b68fc7bcde6f729c12842dfb5c5fa79c4",
+        "mermaidelementfixup/ownership_fixtures/reject.v.txt": "9819d3b9f32b4562011b937487462c550ade75ccba49db76647ee0e2e98a2cd5",
+        "mermaidelementfixup/source_comments.v": "e57d54027b3233eb037f7277bd5619b73d913cb6a9390e5b12775f514d3c82e7"
+      },
+      "checks": [
+        {
+          "label": "mermaidelementfixup_production",
+          "exit_code": 0,
+          "seconds": 4.215,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "mermaidelementfixup_fixup_test_compile",
+          "exit_code": 0,
+          "seconds": 2.886,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "mermaidelementfixup_fixup_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "mermaidelementfixup_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.653,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "mermaidelementfixup_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "mermaidelementfixup_reject_compile",
+          "exit_code": 1,
+          "seconds": 0.751,
+          "log_sha256": "e60d7a721fba28cca27c320247342636adb211bc0f579abd9b396338710310cb",
+          "expected_ownership_diagnostic": "build/top1000_next20_validation/mermaidelementfixup/mermaidelementfixup_reject.v:6:10: error: use of moved value: `events`; move occurs because `events` has type `[]mermaidelementfixup.XmlResult`, which does not implement `Copy`; value moved into function `mermaidelementfixup.process`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_next20.py": "da90c2c741cd82a5e3f51742a09abae35c2d19902a81c22ae28fee427f7b4c4d",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_next20_selection.json": "898a9f03c8e6fd8179b622e3c23f13f5dede5a59e6856f45113884ca3f27ccaa",
+    "docs/mermaidelementfixup_translation.json": "403ce7011bc657e70ef574d509c93a6fd9ac4e5d0ff1cd130dfd03f5a1419843"
+  }
+}

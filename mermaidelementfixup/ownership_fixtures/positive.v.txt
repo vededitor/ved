@@ -1,0 +1,8 @@
+import mermaidelementfixup
+fn main() {
+ events := [mermaidelementfixup.XmlResult{event:mermaidelementfixup.Event{kind:.text,payload:'hello'.to_owned()}}]
+ mut pipeline := mermaidelementfixup.process(events,&mermaidelementfixup.Theme{})
+ value := pipeline.next() or { panic('missing') }
+ event := value.event or { panic('missing event') }
+ assert event.payload == 'hello'
+}

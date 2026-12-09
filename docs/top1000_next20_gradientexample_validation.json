@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 fca6049",
+    "revision": "fca6049f1e062f4e6324899232b86f85faf55c64",
+    "upstream_modified": false,
+    "executable_sha256": "eb8ac1d370fe31c13976908f04e16ce46a1a799427278cef3ecc9cd3ddf7a21f"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 952,
+      "module": "gradientexample",
+      "source_path": "crates/gpui/examples/gradient.rs",
+      "source_blob": "df1398fff58b637abf0c0b31934f6ad523d84a21",
+      "production_functions": 5,
+      "production_comments": 0,
+      "production_lines": 278,
+      "file_sha256": {
+        "gradientexample/gradient.v": "6ef4ed3e1f6f4b165ed9dab1b9c872fd613b61501c363c9a180e09b2a0e8732b",
+        "gradientexample/gradient_test.v": "b7172b464a9aad906b781d3e00efdb8a072ffdd4c5915f006e3590e7ebef24d1",
+        "gradientexample/ownership_fixtures/positive.v.txt": "c361e39ca1ef0eb48cdfe8a67bed904e13d6ef1939f35488f2bfec8a480d3e4b",
+        "gradientexample/ownership_fixtures/reject.v.txt": "9524a6eaaca782ee0c033f6bccc1f81e69db05991579e7dadaf2fa67cc69aea6",
+        "gradientexample/source_comments.v": "c67b0b2b46a6f347ca48e58b7d201fc7f0011cf4412838dfb179d3affd749853"
+      },
+      "checks": [
+        {
+          "label": "gradientexample_production",
+          "exit_code": 0,
+          "seconds": 2.725,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gradientexample_gradient_test_compile",
+          "exit_code": 0,
+          "seconds": 2.507,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gradientexample_gradient_test_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gradientexample_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.393,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gradientexample_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gradientexample_reject_compile",
+          "exit_code": 1,
+          "seconds": 0.309,
+          "log_sha256": "8aa9bb77299449733359d7bc7321fa7e8f539b491d07c03e4af9a564bb28c8ac",
+          "expected_ownership_diagnostic": "build/top1000_next20_validation/gradientexample/gradientexample_reject.v:7:10: error: use of moved value: `view`; move occurs because `view` has type `gradientexample.Node`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 2,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_next20.py": "da90c2c741cd82a5e3f51742a09abae35c2d19902a81c22ae28fee427f7b4c4d",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_next20_selection.json": "898a9f03c8e6fd8179b622e3c23f13f5dede5a59e6856f45113884ca3f27ccaa",
+    "docs/gradientexample_translation.json": "c68da9d7f7bf20f19d234f31711eaebf3b3627360b490f8dd13522ecc4a4b9d7"
+  }
+}

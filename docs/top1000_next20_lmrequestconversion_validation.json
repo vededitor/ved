@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 fca6049",
+    "revision": "fca6049f1e062f4e6324899232b86f85faf55c64",
+    "upstream_modified": false,
+    "executable_sha256": "eb8ac1d370fe31c13976908f04e16ce46a1a799427278cef3ecc9cd3ddf7a21f"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 949,
+      "module": "lmrequestconversion",
+      "source_path": "crates/language_model/src/request.rs",
+      "source_blob": "fdea3d7dc76ed41a288dbb9e367c85f5ee0450a7",
+      "production_functions": 9,
+      "production_comments": 24,
+      "production_lines": 173,
+      "file_sha256": {
+        "lmrequestconversion/image.v": "999db8b341b191100eb2e223ef058ce7805b1d9bb598303b8f02209bf08fa740",
+        "lmrequestconversion/image_test.v": "b1232d7d4a9139857cce162fe485e960a18f9be0205c079bfe3593a5f1c972a7",
+        "lmrequestconversion/ownership_fixtures/positive.v.txt": "4c0c6459b6767980ceb0104049773a70e106d39a81e353f82d70c3a1313aadbd",
+        "lmrequestconversion/ownership_fixtures/reject.v.txt": "41523a51e00620c927c217664e087ec32662a4d9bf9f98f0f737122c1242421b",
+        "lmrequestconversion/source_comments.v": "236a92750b5d45d2522c519fc6d44e0d8a754754fa5c4d90d9c3e09f6299b169"
+      },
+      "checks": [
+        {
+          "label": "lmrequestconversion_production",
+          "exit_code": 0,
+          "seconds": 2.82,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lmrequestconversion_image_test_compile",
+          "exit_code": 0,
+          "seconds": 3.016,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lmrequestconversion_image_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lmrequestconversion_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.744,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lmrequestconversion_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lmrequestconversion_reject_compile",
+          "exit_code": 1,
+          "seconds": 0.45,
+          "log_sha256": "37f70331c3ff6fcbd5b598d0dfd361ed88215e4ed724fbec84a2c543184c3e61",
+          "expected_ownership_diagnostic": "build/top1000_next20_validation/lmrequestconversion/lmrequestconversion_reject.v:8:10: error: use of moved value: `image`; move occurs because `image` has type `arc.Arc[lmrequestconversion.EncodedImage]`, which does not implement `Copy`; value moved into function `lmrequestconversion.from_image`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_next20.py": "da90c2c741cd82a5e3f51742a09abae35c2d19902a81c22ae28fee427f7b4c4d",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_next20_selection.json": "898a9f03c8e6fd8179b622e3c23f13f5dede5a59e6856f45113884ca3f27ccaa",
+    "docs/lmrequestconversion_translation.json": "1382387e03e25fba93ee0d269de30a90ee8435100db7a9b2688c7cb521bc7b11"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 fca6049",
+    "revision": "fca6049f1e062f4e6324899232b86f85faf55c64",
+    "upstream_modified": false,
+    "executable_sha256": "eb8ac1d370fe31c13976908f04e16ce46a1a799427278cef3ecc9cd3ddf7a21f"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 955,
+      "module": "agentprofile",
+      "source_path": "crates/agent_settings/src/agent_profile.rs",
+      "source_blob": "1283dbf1ea1508d3f91a8aa5da04a8f6505b6d50",
+      "production_functions": 11,
+      "production_comments": 11,
+      "production_lines": 228,
+      "file_sha256": {
+        "agentprofile/ownership_fixtures/positive.v.txt": "fd5fa19d217ff77bff6b1e31ee877014404694948c443f30620146316a077867",
+        "agentprofile/ownership_fixtures/reject_move.v.txt": "b547b3804f47a812a6cd4ff8faad75cf7e05dbb259972ccd7cf0bbd3573686e8",
+        "agentprofile/profile.v": "8ecf46a10fe8b5017387b2065b0b80ea3629fda3272743db180995e9a2ff1660",
+        "agentprofile/profile_test.v": "abd9f49d071d8d34105ed73db213348e3a9737d946fe3e617d1a442ed8feb0f9",
+        "agentprofile/source_comments.v": "c4e7b20af8e3b092f9b7bd321099bb48023a7351281b3b6b81ca1c8262621c5a"
+      },
+      "checks": [
+        {
+          "label": "agentprofile_production",
+          "exit_code": 0,
+          "seconds": 2.543,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "agentprofile_profile_test_compile",
+          "exit_code": 0,
+          "seconds": 2.401,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "agentprofile_profile_test_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "agentprofile_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.282,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "agentprofile_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "agentprofile_reject_move_compile",
+          "exit_code": 1,
+          "seconds": 0.281,
+          "log_sha256": "fd0053548662979161fb75c97fe040369f0e21f7457aeaf71fde01085339f4be",
+          "expected_ownership_diagnostic": "build/top1000_next20_validation/agentprofile/agentprofile_reject_move.v:7:10: error: use of moved value: `id.value`; move occurs because `id.value` has type `string`, which does not implement `Copy`; value moved into function `agentprofile.new`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_next20.py": "da90c2c741cd82a5e3f51742a09abae35c2d19902a81c22ae28fee427f7b4c4d",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_next20_selection.json": "898a9f03c8e6fd8179b622e3c23f13f5dede5a59e6856f45113884ca3f27ccaa",
+    "docs/agentprofile_translation.json": "80486da72e1d4a283c5188bebfe4a6331b06a638f530e1aed5014e94190313d8"
+  }
+}

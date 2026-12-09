@@ -1,0 +1,9 @@
+import editorlspext
+import sync.arc
+
+fn consume(buffer arc.Arc[editorlspext.Buffer]) u64 { return buffer.get().id }
+fn main() {
+	buffer := arc.new(editorlspext.Buffer{id: 42, language_name: 'Rust'})
+	assert consume(buffer) == 42
+	println(buffer.get().id)
+}

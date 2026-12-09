@@ -1,0 +1,8 @@
+import gradientexample
+fn consume(view gradientexample.Node) int { return view.children.len }
+fn main() {
+ viewer := gradientexample.new()
+ view := viewer.render()
+ assert consume(view) == 8
+ println(view.children.len)
+}
