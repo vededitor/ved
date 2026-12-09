@@ -19,8 +19,11 @@ root, while the local subprocess cwd is set only for a local project.
 `ProcessStatus.poll` are explicit resumable versions of the original futures.
 The connection controls scheduling and cancellation by retaining or dropping
 these owners. Read adapters return decoded read_line text including delimiters.
-Write adapters support partial progress and pending states; a pending return
-transfers no bytes. Outgoing sends the remote prefix once before logging and
+`Writer.poll_write` supports partial progress and pending states; a pending
+return transfers no bytes. The callback uses this distinct name because the
+current unmodified V compiler mis-resolves standard-library `io.Writer.write`
+arguments when the ACP function-pointer field is also named `write` in the
+combined program. The rename changes no callback signature or transport behavior. Outgoing sends the remote prefix once before logging and
 sending the first JSON line, appends one newline to each payload, and destroys
 its retained writer state on an I/O error. Stderr trims all trailing CR/LF and
 finishes successfully on EOF or a read error, matching the original loop.

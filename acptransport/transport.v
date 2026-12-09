@@ -128,7 +128,7 @@ pub:
 	owner Handle
 	// Offset selects the remaining bytes; pending transfers no additional bytes.
 	@[required]
-	write fn (&Handle, &[]u8, u64) WritePoll
+	poll_write fn (&Handle, &[]u8, u64) WritePoll
 }
 pub struct Incoming {
 mut:
@@ -195,7 +195,7 @@ pub fn (mut outgoing Outgoing) poll_send() WritePoll {
 	for {
 		length := u64(outgoing.buffers[0].data.len)
 		if outgoing.offset < length {
-			progress := outgoing.writers[0].write(&outgoing.writers[0].owner, &outgoing.buffers[0].data, outgoing.offset)
+			progress := outgoing.writers[0].poll_write(&outgoing.writers[0].owner, &outgoing.buffers[0].data, outgoing.offset)
 			if progress.kind == .pending { return progress }
 			if progress.kind == .failed {
 				fail_outgoing(mut outgoing)

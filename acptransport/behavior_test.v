@@ -82,7 +82,7 @@ fn fixture_spawn(spec CommandSpec) !SpawnedChild {
 	if fixture_spawn_failure { return error('spawn failed') }
 	mut output := SpawnedChild{children: [fixture_child()]}
 	if fixture_missing_pipe != 1 { output.stdout << Reader{owner: fixture_handle(), read_line: fixture_read_stdout} }
-	if fixture_missing_pipe != 2 { output.stdin << Writer{owner: fixture_handle(), write: fixture_write} }
+	if fixture_missing_pipe != 2 { output.stdin << Writer{owner: fixture_handle(), poll_write: fixture_write} }
 	if fixture_missing_pipe != 3 { output.stderr << Reader{owner: fixture_handle(), read_line: fixture_read_stderr} }
 	return output
 }
