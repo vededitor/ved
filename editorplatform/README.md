@@ -1,8 +1,30 @@
 # Concrete desktop host
 
-`editorplatform` supplies native windows, input, and raster rendering for the
-desktop editor on macOS and Linux. The V controller consumes the same owned
-events and manages the same document on both hosts.
+`editorplatform` supplies raster rendering and native services for the desktop
+editor on macOS and Linux. The V controller consumes the same owned events and
+manages the same document on both hosts.
+
+## UI2-hosted raster
+
+The desktop editor runs in a UI2 window ([UI2 window host](../docs/editor_app.md#ui2-window-host)).
+`hosted(width, height, services)` creates an offscreen raster with no OS window
+of its own. UI2 owns the window, input, clipboard and title:
+
+- `push_event` queues owned events from the host; `poll` returns them in order.
+- `set_title`, `set_clipboard` and `request_clipboard` use the host's
+  `HostServices`. A clipboard read is synchronous but still arrives as a
+  clipboard event, with the same 16 MiB and NUL checks as the native hosts.
+- `set_scale` rasterizes at the window's backing scale. Layout stays in points.
+- `present` marks a frame ready. `copy_rgba` copies premultiplied RGBA rows,
+  converting Cairo's native-endian ARGB on Linux.
+- On macOS, `attach_native_window` lends UI2's `NSWindow` to the Open and Save
+  panels, confirmation sheets, appearance and title-bar color. The raster never
+  closes that window.
+- `ensure_window_system` checks for an X11 display before UI2 opens a window.
+
+`headless` rasters accept `set_scale` too, for `zed-editor --render-scale`.
+The windowed AppKit and X11 hosts below remain for the platform probe and its
+live clipboard check. The editor no longer opens them.
 
 ## macOS
 

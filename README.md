@@ -3,7 +3,9 @@
 ## Run the basic desktop editor
 
 The desktop editor runs on macOS and Linux X11/XWayland. It connects the
-translated `textbuffer` engine to native input, text rendering, and local files.
+translated `textbuffer` engine to native text rendering and local files. Its
+window, event loop, input, clipboard and title belong to UI2, and the editor's
+Core Text or Pango raster is presented in that window unchanged.
 Build with the latest unmodified upstream V. The `v.mod` manifest requires V
 itself to be built with `-prod`. Include `-d ownership` when rebuilding V so it
 can run the project's ownership checker.
@@ -14,7 +16,8 @@ make
 ```
 
 macOS uses the Apple Command Line Tools and built-in frameworks. Linux needs
-X11 or XWayland, Cairo, Pango, and fonts.
+X11 or XWayland, OpenGL/EGL, Cairo, Pango, and fonts, plus the X11 and GL
+development headers to build UI2's window backend.
 
 It supports Unicode typing and grapheme movement, mouse/keyboard selection,
 scrolling, copy/cut/paste, undo/redo, a local project tree, fuzzy file search,
@@ -33,11 +36,13 @@ Both builds prefer `v` on `PATH` and enable ownership checking. If that V is
 missing or lacks the upstream `unicode` module, the build refreshes unmodified
 upstream V under `build/toolchain/v`. Set `V_COMPILER` to select a specific
 installation. To refresh an installed upstream V, run
-`v up && v -prod -d ownership self`. The desktop build on macOS uses V's
-bundled TinyCC when available. Clang builds the AppKit bridge as
-`libzed-appkit.dylib` next to `zed-editor`. Use `make CC=clang` to select Clang
-for the full desktop build or `make native-demo CC=tcc` to select TinyCC for
-the console demo.
+`v up && v -prod -d ownership self`. The desktop build uses Clang on macOS and
+`cc` on Linux; TinyCC cannot compile UI2's Objective-C window backend. It
+builds `libzed-ui2` next to `zed-editor` from pinned upstream UI2 with a second
+V compiler from the same source revision, built without the ownership checker.
+Keep the library beside the executable. Use `make native-demo CC=tcc` to select
+TinyCC for the console demo.
+[UI2 window host](docs/editor_app.md#ui2-window-host)
 [Desktop CI workflow](.github/workflows/editor.yml)
 
 These concrete application attachments reuse the existing translated Rust logic

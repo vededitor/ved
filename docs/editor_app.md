@@ -8,7 +8,8 @@ with `-ownership` enabled.
 ## Build and run
 
 On macOS, install the Apple Command Line Tools. On Linux, install X11 or
-XWayland, Cairo, Pango, and fonts.
+XWayland, OpenGL/EGL, Cairo, Pango, fonts, and the X11 and GL development
+headers that UI2's window backend compiles against.
 
 ```sh
 make
@@ -21,7 +22,9 @@ project root. A missing path starts a new document at that location. Launching
 without file arguments starts with an untitled tab.
 
 On Debian or Ubuntu, runtime packages include `libx11-6`, `libcairo2`,
-`libpango-1.0-0`, `libpangocairo-1.0-0`, and `fonts-dejavu-core`.
+`libpango-1.0-0`, `libpangocairo-1.0-0`, and `fonts-dejavu-core`. Building also
+needs `libx11-dev`, `libxi-dev`, `libxcursor-dev`, `libxrandr-dev`, `libgl-dev`
+and `libegl-dev`.
 
 `make` and `scripts/build_editor.sh` prefer `v` on `PATH`. If V is missing or
 its standard library lacks `unicode`, the build refreshes the managed upstream
@@ -33,12 +36,19 @@ specific installation:
 make V_COMPILER="$PWD/build/toolchain/v/v"
 ```
 
-On macOS, `make` selects V's bundled TinyCC when it is available. Clang
-compiles the Objective-C AppKit bridge for TinyCC to link. Keep
-`build/libzed-appkit.dylib` next to `build/zed-editor` when running that build.
-`make CC=clang` selects Clang for the full build, and `make CC=tcc` explicitly
-selects TinyCC. V can build its ownership checker on first use if the selected
-compiler was built without `-d ownership`.
+The build uses Clang on macOS and `cc` on Linux; `CC` selects another compiler.
+TinyCC cannot compile UI2's Objective-C window backend. The build first makes
+`build/libzed-ui2.dylib` (`libzed-ui2.so` on Linux) from pinned upstream UI2,
+then the ownership-checked editor. Keep the library next to
+`build/zed-editor`. The library is built by a production V compiler without the
+ownership checker. `scripts/select_v.sh --values` builds one from the managed
+checkout under `build/toolchain/v-values`, or uses `V_VALUES_COMPILER`. V can
+build its ownership checker on first use if the selected compiler was built
+without `-d ownership`. [UI2 window host](#ui2-window-host)
+
+`zed-editor --render out.png` draws one frame offscreen without opening a
+window. Add `--render-scale 2` to rasterize at a Retina backing scale, the
+size UI2 presents on such displays.
 
 Build scripts retain a usable `TMPDIR`; a missing or inaccessible temporary
 directory falls back to `build/tmp` inside the repository.
@@ -888,9 +898,9 @@ edge of the longest visible line. If you scroll down to shorter lines, you
 can still pan back to the left.
 
 macOS uses Quartz and Core Text. Linux uses Cairo and Pango. Both use native font
-fallback.
+fallback. UI2 presents the finished raster; see [UI2 window host](#ui2-window-host).
 
-Clipboard operations use the platform clipboard. Failed, unsupported or timed-out
+Clipboard operations use the platform clipboard through UI2. Failed, unsupported or timed-out
 transfers are recoverable input events. Only one paste request can be pending;
 editing, navigation or changing document/prompt cancels its destination. The
 response is drained before another request can start, so delayed text cannot
@@ -966,6 +976,83 @@ obtains confirmation before replacing it. ACLs and extended attributes are not
 copied. The Windows atomic-replacement attachment remains an explicit
 error-returning placeholder.
 
+## UI2 window host
+
+UI2 owns the desktop window, its event loop, keyboard and pointer input, the
+clipboard and the title, as it does for Witty and Vox. The editor still draws
+every pixel with the existing Core Text or Pango renderer. That keeps text
+shaping, metrics and colors identical to the `--render` output and the
+reference captures. The editor does not draw any UI2 widgets yet.
+
+| Part | Role |
+| --- | --- |
+| `ui2host/` → `libzed-ui2` | A thin C ABI over unmodified upstream UI2 ([`ui2host.h`](../ui2host/ui2host.h)): window, input, clipboard, title, surface image, timers |
+| `editorhost/` | Ownership-checked: converts UI2 input to editor events, schedules editor work, copies frames |
+| `editorplatform` hosted raster | Draws at the window's backing scale and keeps the AppKit sheets, panels and Finder services |
+
+UI2 runs with its custom renderer (`-d ui2_custom_rendering`) on every
+platform. Each editor frame is copied as premultiplied RGBA into a Sokol stream
+image and drawn as a full-window UI2 surface, one texel per framebuffer pixel.
+With gg's frame recorder on the OpenGL backend, a captured 2× frame matched
+`zed-editor --render out.png --render-scale 2` exactly, except for the caret
+when the blink phase differed. The Metal backend uses the same copy pipeline and
+nearest sampling. Its drawable was not captured: the validation session lacked
+screen-recording permission.
+
+The Metal layer is left without a color space, so sRGB theme colors reach the
+display unconverted. This matches Zed 1.31.0, which sets Display P3 only when
+`use_display_p3` is enabled; the default is `false`. The previous AppKit host
+drew a color-managed sRGB image.
+
+Editor work runs from UI2's input filter and from a 30 ms tick (16 ms while a
+button is held). On macOS the tick runs from the main run loop, never inside
+UI2's frame build, so the Open and Save panels and the confirmation sheet can
+run their nested event loops. Frames drawn while one is open show the last
+raster. On Linux the tick runs before the next UI2 frame.
+
+Input keeps the previous hosts' key identities and text semantics. Shortcuts
+and function keys arrive as keys without text. Typed text arrives as committed
+UTF-8, including surrogate pairs. AppKit still supplies click counts and
+unscaled trackpad deltas. On X11 the host counts clicks itself, within 400 ms and
+five pixels. Window-close requests are cancelled first and handed to the
+editor's save, discard and cancel flow.
+
+Known gaps in UI2's Sokol backends:
+
+- No input-method composition. Japanese, Chinese and Korean input methods, the
+  macOS emoji picker and X11 XIM do not reach the editor. Dead keys still
+  produce composed characters on macOS.
+- The X11 backend reads the keyboard map only when it opens the display. A
+  keysym bound later, as xdotool does when typing characters missing from the
+  layout, is not seen. The X11 test binds its characters before it launches the
+  editor.
+- Without an X11 display, the editor reports the error and suggests `--render`
+  before UI2 starts, because Sokol cannot recover from it.
+
+`libzed-ui2` is a separate library because UI2 keeps V's value semantics, like
+the standard library. With the V `4da86ed` checked during this migration, a
+compiler built with `-d ownership` also applies move checks to non-vlib modules
+without `-ownership`: `validate(c)!` followed by `c.items.len` is rejected for a
+struct with an array field. It rejects upstream UI2 and V's own `cmd/v`.
+`scripts/update_v.sh` therefore also builds `build/toolchain/v-values` from the
+same revision without the checker; set `V_VALUES_COMPILER` to use another one.
+The library has its own V runtime and Boehm collector, and links with
+`-Bsymbolic` on Linux. The editor stays an ownership build without a collector.
+Only plain C data crosses [`ui2host.h`](../ui2host/ui2host.h).
+
+`scripts/install_ui2.sh` installs upstream UI2 at a pinned revision under
+`build/ui2-modules`; `~/.vmodules` is not used.
+
+The migration was validated with unmodified V 0.5.3 at
+`4da86eda90a25cf45c0c58a61ef5e8c2a63ea63b`, built with `-prod -d ownership` for
+the editor and with `-prod -prealloc` for `libzed-ui2`, and UI2 at
+`2be17ed7338870077feaea3c78ceac638f4f99d2`. On macOS, `test_editor_app.sh` and
+the host tests passed. A 2× gg recorder capture matched the raster, and
+in-process AppKit input checked typing, Return, arrow keys, the Command Palette,
+the dirty-close sheet, Escape and Command-Q. On Linux arm64 with Xvfb and Mesa,
+the document, integration and host tests passed, along with the complete
+`test_editor_x11.sh` application suite.
+
 ## Ownership and source provenance
 
 The existing `textbuffer/` implementation translates Zed's `crates/text/src/text.rs`
@@ -983,6 +1070,7 @@ workspace, editor and project contracts remain available independently.
 | --- | --- |
 | Buffer and document state | `Document implements Owned` uniquely contains `textbuffer.Buffer` |
 | Native window and rendering resources | `Window implements Owned, Drop`; moving transfers the one cleanup obligation |
+| UI2-hosted raster | The hosted `Window` owns its queued events; `editorhost` owns the `Editor` for the window's lifetime |
 | Application | `Editor implements Owned` owns its window, project tree, and the document in each tab |
 | File descriptor | `FileDescriptor implements Owned, Drop`, with explicit close and idempotent cleanup |
 | Drawing / event handling / edits | Exclusive `mut` borrows; no native callback retains an `Editor` borrow |
