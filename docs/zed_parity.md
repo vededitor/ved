@@ -165,7 +165,10 @@ first row, so a file opened at its start has none.
 
 A line whose next non-blank line is indented further shows a 16-point
 chevron in the fold area on the caret's line, and on every such line while
-the pointer is over the gutter. zed.v does not fold code yet.
+the pointer is over the gutter. Clicking it folds the indented block; a
+folded line keeps a right chevron and ends in Zed's `⋯` placeholder, in
+the buffer font and `text.placeholder` color, which unfolds it when
+clicked.
 
 Like Zed, a file given on the command line takes the keyboard focus, even
 when a folder opens with it, so the caret shows from the start.
