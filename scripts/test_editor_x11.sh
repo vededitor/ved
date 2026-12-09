@@ -185,14 +185,18 @@ wait_for_tab peer.txt
 direct_notes="$test_directory/direct notes.txt"
 printf 'first\nsecond\nthird\nlast\n' > "$direct_notes"
 batch_first="$project_directory/src/zz-batch-a.txt"
+batch_skipped="$project_directory/src/zz-batch-skip.txt"
 printf 'first marked file\n' > "$batch_first"
+printf 'skipped marked file\n' > "$batch_skipped"
 xdotool key --clearmodifiers ctrl+p
 xdotool type --clearmodifiers --delay 15 'zz-batch-a'
+xdotool key --clearmodifiers Tab ctrl+a
+xdotool type --clearmodifiers --delay 15 'zz-batch-skip'
 xdotool key --clearmodifiers Tab ctrl+a
 xdotool type --clearmodifiers --delay 15 "file://localhost$test_directory/direct%20notes.txt#L2-L3"
 xdotool key --clearmodifiers Tab ctrl+a
 xdotool type --clearmodifiers --delay 15 'no such file'
-xdotool key --clearmodifiers Return
+xdotool key --clearmodifiers shift+Tab Down Tab Return
 wait_for_tab 'direct notes.txt'
 xdotool key --clearmodifiers ctrl+c
 wait_for_clipboard $'second\nthird'
@@ -200,8 +204,8 @@ xdotool key --clearmodifiers ctrl+w
 wait_for_tab zz-batch-a.txt
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
-rm -- "$batch_first"
-printf 'X11 application: Find File marks a local link and a project match\n'
+rm -- "$batch_first" "$batch_skipped"
+printf 'X11 application: Shift+Tab reviews marked Find File results and Tab removes a mark\n'
 xdotool key --clearmodifiers ctrl+p
 xdotool type --clearmodifiers --delay 15 'src/nstd:1:4'
 xdotool key --clearmodifiers shift+Return

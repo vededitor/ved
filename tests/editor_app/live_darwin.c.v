@@ -797,13 +797,18 @@ fn check_live_project_preview_tabs(directory &string) ! {
 	assert C.zp_test_post_key(c'\t', 48, 0) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .file_picker && editor.document().text() == 'b.txt'
+	assert C.zp_test_post_key(c'\t', 48, 2) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'\r', 36, 2) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .file_picker && editor.document().text() == 'first marked file'
 	assert C.zp_test_post_key(c'\r', 36, 0) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .none && editor.document().text() == 'second marked file'
 	assert C.zp_test_post_key(c'w', 13, 1) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().text() == 'first marked file'
-	println('editor integration: native AppKit Find File marks an absolute path and a project match')
+	println('editor integration: native AppKit Shift+Tab reviews marked Find File results')
 }
 
 fn check_live_save_panel(directory &string) ! {

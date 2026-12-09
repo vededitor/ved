@@ -89,6 +89,7 @@ fn check_file_picker(root &string) {
 	check_file_picker_open_and_continue(root) or { panic(err) }
 	check_file_picker_marked_results(root) or { panic(err) }
 	check_file_picker_direct_marks(root) or { panic(err) }
+	check_file_picker_mark_review(root) or { panic(err) }
 	$if macos { check_file_picker_previews(root) or { panic(err) } }
 }
 
@@ -379,6 +380,67 @@ fn check_file_picker_direct_marks(root &string) ! {
 	assert editor.prompt == .file_picker && editor.document().cursor == 2
 	send(mut editor, platform.key_escape, 0, '')
 	println('editor integration: Find File marks absolute paths and local links, shares marks, and retains locations')
+}
+
+fn check_file_picker_mark_review(root &string) ! {
+	project := os.join_path(*root, 'file-picker-mark-review')
+	first := os.join_path(project, 'alpha.txt')
+	skipped := os.join_path(project, 'skip.txt')
+	last := os.join_path(*root, 'review range.txt')
+	os.mkdir_all(project)!
+	os.write_file(first, 'header\nsecond\n')!
+	os.write_file(skipped, 'skip')!
+	os.write_file(last, 'first\nsecond\nthird\nlast\n')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	editor.open_path(project.clone())!
+	tab := platform.key_tab
+	enter := platform.key_enter
+	shift := platform.mod_shift
+	control := platform.mod_control
+
+	open_picker(mut editor, 'alpha:2:3')
+	send(mut editor, tab, 0, '')
+	send(mut editor, `a`, control, '')
+	send(mut editor, 0, 0, 'skip')
+	send(mut editor, tab, 0, '')
+	send(mut editor, `a`, control, '')
+	send(mut editor, 0, 0, '${last}:2-3')
+	send(mut editor, tab, 0, '')
+	send(mut editor, `a`, control, '')
+	send(mut editor, 0, 0, 'no such file')
+	send(mut editor, tab, shift, '')
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 100, y: 178 })!
+	send(mut editor, tab, 0, '')
+	send(mut editor, platform.key_escape, 0, '')
+	assert editor.prompt == .file_picker && editor.document().path.len == 0
+	send(mut editor, tab, shift, '')
+	send(mut editor, enter, shift, '')
+	assert editor.prompt == .file_picker && editor.document().path == os.real_path(first)
+	assert editor.document().cursor == 'header\nse'.len
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(last)
+	assert editor.document().selected_text() == 'second\nthird\n'
+	send(mut editor, `3`, control, '')
+	assert editor.document().path == os.real_path(last)
+
+	open_picker(mut editor, 'alpha')
+	send(mut editor, tab, 0, '')
+	send(mut editor, tab, shift, '')
+	send(mut editor, tab, 0, '')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(first)
+
+	open_picker(mut editor, 'alpha')
+	send(mut editor, tab, 0, '')
+	send(mut editor, tab, shift, '')
+	send(mut editor, `a`, control, '')
+	send(mut editor, 0, 0, 'skip')
+	send(mut editor, enter, shift, '')
+	assert editor.prompt == .file_picker && editor.document().path == os.real_path(skipped)
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(first)
+	println('editor integration: Find File reviews marks, removes entries, and returns to the search')
 }
 
 fn check_file_picker_previews(root &string) ! {

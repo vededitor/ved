@@ -19,15 +19,17 @@ enum FilePickerOpenMode {
 
 struct FilePicker implements Owned {
 mut:
-	files         editorapp.ProjectFiles
-	search        editorapp.FileSearch
-	matches       []editorapp.FileMatch
-	marked        []editorapp.OpenTarget
-	matched       int
-	selected      int
-	moved         bool
-	direct_query  bool
-	direct_target editorapp.OpenTarget
+	files           editorapp.ProjectFiles
+	search          editorapp.FileSearch
+	matches         []editorapp.FileMatch
+	marked          []editorapp.OpenTarget
+	matched         int
+	selected        int
+	moved           bool
+	direct_query    bool
+	direct_target   editorapp.OpenTarget
+	reviewing_marks bool
+	review_selected int
 }
 
 fn (editor &Editor) local_search_root() string {
@@ -58,6 +60,7 @@ fn (mut editor Editor) begin_file_picker() {
 }
 
 fn (mut editor Editor) reset_file_matches() {
+	editor.file_picker.reviewing_marks = false
 	editor.file_picker.matches = []editorapp.FileMatch{}
 	editor.file_picker.matched = 0
 	editor.file_picker.selected = 0
@@ -117,10 +120,30 @@ fn (mut picker FilePicker) add_matches() {
 }
 
 fn (mut editor Editor) move_file_match(rows int) {
-	if editor.file_picker.matches.len == 0 { return }
-	editor.file_picker.selected = imax(0, imin(editor.file_picker.matches.len - 1,
-		editor.file_picker.selected + rows))
-	editor.file_picker.moved = true
+	count := editor.file_picker.result_count()
+	if count == 0 { return }
+	selected := editor.file_picker.visible_selection()
+	editor.select_file_match(imax(0, imin(count - 1, selected + rows)))
+}
+
+fn (picker &FilePicker) visible_selection() int {
+	return if picker.reviewing_marks { picker.review_selected } else { picker.selected }
+}
+
+fn (mut editor Editor) select_file_match(index int) {
+	if editor.file_picker.reviewing_marks {
+		editor.file_picker.review_selected = index
+	} else {
+		editor.file_picker.selected = index
+		editor.file_picker.moved = true
+	}
+	editor.needs_redraw = true
+}
+
+fn (mut editor Editor) toggle_file_mark_review() {
+	if editor.file_picker.marked.len == 0 { return }
+	editor.file_picker.reviewing_marks = !editor.file_picker.reviewing_marks
+	if editor.file_picker.reviewing_marks { editor.file_picker.review_selected = 0 }
 	editor.needs_redraw = true
 }
 
@@ -133,9 +156,14 @@ fn (picker &FilePicker) marked_index(path &string) ?int {
 
 fn (mut editor Editor) toggle_file_mark() {
 	if editor.file_picker.result_count() == 0 { return }
+	if editor.file_picker.reviewing_marks {
+		editor.file_picker.remove_mark(editor.file_picker.review_selected)
+		editor.needs_redraw = true
+		return
+	}
 	target := editor.file_picker.selected_file()
 	if index := editor.file_picker.marked_index(&target.path) {
-		editor.file_picker.marked.delete(index)
+		editor.file_picker.remove_mark(index)
 		drop_owned(target)
 	} else {
 		editor.file_picker.marked << target
@@ -144,12 +172,24 @@ fn (mut editor Editor) toggle_file_mark() {
 	editor.needs_redraw = true
 }
 
+fn (mut picker FilePicker) remove_mark(index int) {
+	picker.marked.delete(index)
+	if picker.review_selected > index { picker.review_selected-- }
+	picker.review_selected = imax(0, imin(picker.review_selected, picker.marked.len - 1))
+	if picker.marked.len == 0 { picker.reviewing_marks = false }
+}
+
 fn (picker &FilePicker) result_count() int {
+	if picker.reviewing_marks { return picker.marked.len }
 	if !picker.direct_query { return picker.matches.len }
 	return if picker.direct_target.path.len > 0 { 1 } else { 0 }
 }
 
 fn (picker &FilePicker) selected_file() editorapp.OpenTarget {
+	if picker.reviewing_marks {
+		mark := &picker.marked[picker.review_selected]
+		return editorapp.OpenTarget{ path: mark.path.clone(), location: mark.location }
+	}
 	if picker.direct_query {
 		return editorapp.OpenTarget{
 			path: picker.direct_target.path.clone()
@@ -180,12 +220,13 @@ fn (mut editor Editor) open_marked_files() ! {
 			index++
 			continue
 		}
-		editor.file_picker.marked.delete(index)
+		editor.file_picker.remove_mark(index)
 	}
 	if first_error.len > 0 { return error(first_error) }
 }
 
 fn (mut editor Editor) open_file_match(mode FilePickerOpenMode) ! {
+	reviewing := editor.file_picker.reviewing_marks
 	if mode == .marked {
 		editor.open_marked_files()!
 	} else {
@@ -203,10 +244,10 @@ fn (mut editor Editor) open_file_match(mode FilePickerOpenMode) ! {
 		} else {
 			editor.open_file(target.path, false, location)!
 		}
-		if index := mark { editor.file_picker.marked.delete(index) }
+		if index := mark { editor.file_picker.remove_mark(index) }
 	}
 	if mode == .open_and_continue {
-		editor.move_file_match(1)
+		if !reviewing { editor.move_file_match(1) }
 	} else {
 		editor.dismiss_prompt()
 	}
@@ -249,12 +290,13 @@ fn (layout PickerLayout) row_at(x f64, y f64) ?int {
 }
 
 fn (mut editor Editor) click_file_picker(x f64, y f64) {
-	layout := editor.picker_layout(editor.file_picker.selected, picker_row_height)
+	layout := editor.picker_layout(editor.file_picker.visible_selection(), picker_row_height)
 	index := layout.row_at(x, y) or { return }
 	if index < editor.file_picker.result_count() {
-		editor.file_picker.selected = index
-		editor.file_picker.moved = true
-		editor.open_file_match(.regular) or { editor.report(err.msg()) }
+		editor.select_file_match(index)
+		if !editor.file_picker.reviewing_marks {
+			editor.open_file_match(.regular) or { editor.report(err.msg()) }
+		}
 	}
 }
 
@@ -272,28 +314,44 @@ fn (mut editor Editor) draw_picker_header(layout PickerLayout, title &string) ! 
 }
 
 fn (picker &FilePicker) row_marked(path &string) bool {
+	if picker.reviewing_marks { return true }
 	if picker.direct_query { return picker.marked_index(path) != none }
 	resolved := picker.resolve_project_path(path)
 	defer { unsafe { resolved.free() } }
 	return picker.marked_index(&resolved) != none
 }
 
+fn (editor &Editor) marked_file_label(index int) string {
+	mark := &editor.file_picker.marked[index]
+	path := editor.project.tree.relative_path(&mark.path) or { mark.path.clone() }
+	if location := mark.location {
+		defer { unsafe { path.free() } }
+		if last := location.end_line { return '${path}:${location.line}-${last}' }
+		return '${path}:${location.line}:${location.column}'
+	}
+	return path
+}
+
 fn (mut editor Editor) draw_file_picker() ! {
-	layout := editor.picker_layout(editor.file_picker.selected, picker_row_height)
+	selected := editor.file_picker.visible_selection()
+	layout := editor.picker_layout(selected, picker_row_height)
 	left := layout.left
 	top := layout.top
 	width := layout.width
-	title := 'Find File'
+	reviewing := editor.file_picker.reviewing_marks
+	title := if reviewing { 'Find File · Marked Files' } else { 'Find File' }
 	editor.draw_picker_header(layout, &title)!
 	count := editor.file_picker.result_count()
 	marked_count := editor.file_picker.marked.len
 	end := imin(count, layout.first + layout.rows)
 	for index in layout.first .. end {
 		y := top + picker_rows_top + (index - layout.first) * picker_row_height
-		if index == editor.file_picker.selected {
+		if index == selected {
 			editor.window.fill_rect(editorplatform.Rect{ x: left + 12, y: y, width: width - 24, height: picker_row_height }, editor.theme.selection)!
 		}
-		path := if editor.file_picker.direct_query {
+		path := if reviewing {
+			editor.marked_file_label(index)
+		} else if editor.file_picker.direct_query {
 			editor.file_picker.direct_target.path.clone()
 		} else {
 			editor.file_picker.files.relative_path(editor.file_picker.matches[index].id)
@@ -309,8 +367,10 @@ fn (mut editor Editor) draw_file_picker() ! {
 	editor.window.pop_clip()!
 	scanning := !editor.file_picker.direct_query && (editor.file_picker.files.scanning()
 		|| editor.file_picker.matched < editor.file_picker.files.len())
-	hint := if marked_count > 0 {
-		'${marked_count} marked   Enter  Open Marked'
+	hint := if reviewing {
+		'${marked_count} marked   Tab  Unmark   Enter  Open Marked   Shift+Tab  Back to Search'
+	} else if marked_count > 0 {
+		'${marked_count} marked   Enter  Open Marked   Shift+Tab  Review'
 	} else if scanning {
 		'Searching…'
 	} else if count == 0 {

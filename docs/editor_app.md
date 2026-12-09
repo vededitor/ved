@@ -793,6 +793,10 @@ Press **Tab** to mark or unmark the current search result and move down.
 Change the query to find and mark more files. Each mark keeps its original
 line, column, or range. Press **Enter** to open the marked files in order.
 Files that fail to open stay marked for retry.
+Press **Shift+Tab** to review the marked files and their saved locations.
+Select an entry and press **Tab** to remove it from the batch, or **Shift+Enter**
+to open it and remove it from the batch. **Shift+Tab** or **Escape** returns to
+your search. You can also type to resume searching.
 Press **Shift+Enter** to open the selected file as a regular tab and move to
 the next result. The picker stays open with the same query, and Escape closes
 it with the files still open.
@@ -1177,6 +1181,11 @@ Find File marks absolute paths and local file links alongside project results.
 Editor integration, live AppKit and Linux arm64 X11, ownership checks, and
 ASan/UBSan passed with upstream **V 0.5.3 1a648b7** at source revision
 `1a648b72a3fccfdee6c0bd1a2137d1089e3fd573`.
+
+Shift+Tab in Find File reviews marked files and their saved locations. Editor
+integration, live AppKit and Linux arm64 X11, ownership checks, and ASan/UBSan
+passed with upstream **V 0.5.3 58850bf** at source revision
+`58850bf2955b54c71152cce5cfcb336a6af25ba3`.
 
 Keep Preview Tab works from the Command Palette and the tab context menu.
 Editor integration, live AppKit and Linux arm64 X11, ownership checks, and

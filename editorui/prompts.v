@@ -197,6 +197,10 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 	key := lower_key(event.key)
 	modifiers := event.modifiers & shortcut_modifier_mask
 	if key == editorplatform.key_escape {
+		if editor.prompt == .file_picker && editor.file_picker.reviewing_marks {
+			editor.toggle_file_mark_review()
+			return
+		}
 		editor.cancel_prompt()
 		return
 	}
@@ -309,8 +313,9 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 			}
 		}
 		editorplatform.key_tab {
-			if editor.prompt == .file_picker && modifiers == 0 {
-				editor.toggle_file_mark()
+			if editor.prompt == .file_picker {
+				if modifiers == 0 { editor.toggle_file_mark() }
+				if modifiers == editorplatform.mod_shift { editor.toggle_file_mark_review() }
 			} else if editor.prompt == .go_to_line && editor.prompt_text.len == 0 && !control && !shift {
 				cursor := editor.document().position(editor.document().cursor)
 				editor.prompt_insert('${cursor.row + 1}:${cursor.column + 1}')
