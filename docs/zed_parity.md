@@ -175,3 +175,9 @@ rows, filled with the player's selection color, with quadratic corners of
 0.15 line heights. A row that continues past its end extends twice that
 far, and a first row that starts right of the second row's end is a
 separate shape.
+
+Zed's active rows run from a selection's first row to its last, inclusive.
+They use the active line number color and show fold chevrons, and a
+non-empty selection hides the current line highlight. While the editor is
+not focused, such as when the project panel or a prompt has the keyboard,
+the selection is drawn at half opacity.
