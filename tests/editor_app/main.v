@@ -159,6 +159,7 @@ fn main() {
 	$if macos { check_toolbar(&root) or { panic(err) } }
 	$if macos { check_zed_status_bar(&root) or { panic(err) } }
 	check_markdown_headings(&root) or { panic(err) }
+	check_markdown_inline(&root) or { panic(err) }
 	check_rust_highlights(&root) or { panic(err) }
 	check_indent_guides_and_runnables(&root) or { panic(err) }
 	check_json_highlights(&root) or { panic(err) }

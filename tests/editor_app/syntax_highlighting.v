@@ -23,6 +23,48 @@ fn check_markdown_headings(root &string) ! {
 	println('editor integration: Markdown headings are highlighted outside code blocks')
 }
 
+// Markdown follows Zed's Markdown and Markdown-inline captures: emphasis,
+// strong text, code spans, links, list and quote markers, thematic breaks,
+// reference definitions, and fenced code in its own language.
+fn check_markdown_inline(root &string) ! {
+	path := os.join_path(*root, 'inline.md')
+	os.write_file(path, 'Some *em*, **strong** and `code`.\nA [link](https://x.y) <https://z.dev> ***both***\n- [ ] task with 2*3*4 and snake_case\n> quote\n\n---\n[ref]: https://r.s\n```rust\nfn main() {}\n```\nText\n===\n')!
+	document := editorapp.open_document(path.clone())!
+	mut highlights := editorapp.SyntaxHighlights{}
+	highlights.prepare(&document, document.line_count())
+	expected := [
+		[span(5, 9, .emphasis), span(11, 21, .strong), span(26, 32, .text_literal)],
+		[span(2, 8, .link_text), span(8, 21, .link_uri), span(22, 37, .link_uri), span(38, 39, .emphasis),
+			span(39, 47, .strong), span(47, 48, .emphasis)],
+		[span(0, 1, .markup_punctuation), span(17, 20, .emphasis)],
+		[span(0, 1, .markup_punctuation)],
+		[]editorapp.SyntaxSpan{},
+		[span(0, 3, .title)],
+		[span(0, 7, .link_text), span(7, 18, .link_uri)],
+		[]editorapp.SyntaxSpan{},
+	]
+	for row, spans in expected {
+		assert highlights.display_line(row) == spans, 'row ${row}: ${highlights.display_line(row)}'
+	}
+	// Fenced Rust is highlighted as Rust, and a setext underline makes the
+	// paragraph above it a heading.
+	rust_path := os.join_path(*root, 'fenced.rs')
+	os.write_file(rust_path, 'fn main() {}\n')!
+	rust := editorapp.open_document(rust_path.clone())!
+	mut rust_highlights := editorapp.SyntaxHighlights{}
+	rust_highlights.prepare(&rust, 1)
+	assert highlights.display_line(8) == rust_highlights.display_line(0)
+	assert highlights.display_line(9).len == 0
+	assert highlights.line(10) == [span(0, 4, .title)] && highlights.line(11) == [span(0, 3, .title)]
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 359)!, 480, 359)!
+	// Drawing highlights the visible rows.
+	editor.frame()!
+	for row in 0 .. document.line_count() {
+		assert editor.runnable_row(row) == (row == 8), 'row ${row}'
+	}
+	println('editor integration: Markdown inline captures, fenced code and run markers follow Zed')
+}
+
 // Rust follows Zed's highlight captures: functions, types, constants,
 // operators, punctuation, fields, parameters and attributes.
 fn check_rust_highlights(root &string) ! {

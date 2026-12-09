@@ -140,6 +140,9 @@ pub fn (mut editor Editor) frame() ! {
 			start: imax(line.start, it.start) - line.start
 			end:   imin(line.end, it.end) - line.start
 			rgb:   editor.theme.syntax_color(it.kind)
+			// One's `emphasis.strong` is bold and its `link_text` italic.
+			bold:   it.kind == .strong
+			italic: it.kind == .link_text
 		})
 		defer { drop_owned(colors) }
 		editor.window.draw_colored_text(&text, viewport.x - scroll_x,

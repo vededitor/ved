@@ -54,6 +54,14 @@ struct EditorTheme implements Copy {
 	property           u32 = 0xd07277
 	attribute          u32 = 0x74ade8
 	string_escape      u32 = 0x878e98
+	// Markdown: emphasis, strong, code spans, link text, link URIs, and list
+	// and quote markers.
+	emphasis           u32 = 0x74ade8
+	strong             u32 = 0xbf956a
+	text_literal       u32 = 0xa1c181
+	link_text          u32 = 0x73ade9
+	link_uri           u32 = 0x6eb4bf
+	markup_punctuation u32 = 0xd07277
 	plain              u32 = 0xe0e6ef
 }
 
@@ -117,6 +125,12 @@ fn macos_editor_theme(dark bool) EditorTheme {
 			property: 0xd07277
 			attribute: 0x74ade8
 			string_escape: 0x878e98
+			emphasis: 0x74ade8
+			strong: 0xbf956a
+			text_literal: 0xa1c181
+			link_text: 0x73ade9
+			link_uri: 0x6eb4bf
+			markup_punctuation: 0xd07277
 			plain: 0xacb2be
 		}
 	}
@@ -168,6 +182,12 @@ fn macos_editor_theme(dark bool) EditorTheme {
 		property: 0xd3604f
 		attribute: 0x5c78e2
 		string_escape: 0x7c7e86
+		emphasis: 0x5c78e2
+		strong: 0xad6e25
+		text_literal: 0x649f57
+		link_text: 0x5b79e3
+		link_uri: 0x3882b7
+		markup_punctuation: 0xd3604f
 		plain: 0x242529
 	}
 }
@@ -199,6 +219,12 @@ fn (theme &EditorTheme) syntax_color(kind editorapp.SyntaxKind) u32 {
 		.property { theme.property }
 		.attribute { theme.attribute }
 		.string_escape { theme.string_escape }
+		.emphasis { theme.emphasis }
+		.strong { theme.strong }
+		.text_literal { theme.text_literal }
+		.link_text { theme.link_text }
+		.link_uri { theme.link_uri }
+		.markup_punctuation { theme.markup_punctuation }
 		.plain { theme.plain }
 	}
 }

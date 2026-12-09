@@ -23,6 +23,13 @@ pub enum SyntaxKind {
 	property
 	attribute
 	string_escape
+	// Zed's Markdown captures.
+	emphasis
+	strong
+	text_literal
+	link_text
+	link_uri
+	markup_punctuation
 }
 
 pub struct SyntaxSpan implements Copy {
@@ -61,6 +68,16 @@ mut:
 	rust_signature int
 	// Rust: 1 after `#`, then one more than the bracket depth inside the attribute.
 	rust_attribute int
+	// Markdown: the fenced code's language, the row, the front matter's
+	// delimiter, list and blank line context, the paragraph rows above, and
+	// how many rows a setext underline turned into a heading.
+	fence_language          SourceLanguage
+	markdown_row            int
+	markdown_metadata       u8
+	markdown_list           bool
+	markdown_blank          bool
+	markdown_paragraph_rows int
+	markdown_setext_rows    int
 }
 
 // Each tab caches syntax rows as drawing and navigation request them.
@@ -69,6 +86,10 @@ mut:
 	language       SourceLanguage
 	revision       u32
 	state          LineSyntaxState
+	// The state of the code inside a Markdown fence, and each row's fenced
+	// language.
+	fence_state    LineSyntaxState
+	fence_rows     []SourceLanguage
 	lines          [][]SyntaxSpan
 	// Rust tokens that only affect color, kept apart from the lexical spans
 	// that symbols, brackets and quotes read.
@@ -105,6 +126,8 @@ pub fn (mut highlights SyntaxHighlights) prepare(document &Document, end_row int
 		highlights.language = language
 		highlights.revision = revision
 		highlights.state = LineSyntaxState{}
+		highlights.fence_state = LineSyntaxState{}
+		highlights.fence_rows = []SourceLanguage{}
 		highlights.lines = [][]SyntaxSpan{}
 		highlights.tokens = [][]SyntaxSpan{}
 		highlights.block_comments.clear()
@@ -124,8 +147,25 @@ fn (mut highlights SyntaxHighlights) extend_lines(document &Document, end_row in
 		line := document.line(row)
 		defer { drop_owned(line) }
 		mut tokens := []SyntaxSpan{}
-		highlights.lines << highlight_line(&line, document.line_start(row), highlights.language,
-			mut highlights.state, mut highlights.block_comments, mut highlights.quoted_ranges, mut tokens)
+		if highlights.language == .markdown {
+			fenced := highlights.state.fence != 0
+			highlights.lines << markdown_line(&line, document.line_start(row), mut highlights.state,
+				mut highlights.fence_state, mut highlights.block_comments, mut highlights.quoted_ranges, mut tokens)
+			// A setext underline makes the paragraph above it a heading.
+			for above in 1 .. highlights.state.markdown_setext_rows + 1 {
+				if row - above < 0 { break }
+				text := document.line(row - above)
+				mut end := text.len
+				for end > 0 && (text[end - 1] == `\r` || text[end - 1] == `\n`) { end-- }
+				drop_owned(text)
+				highlights.lines[row - above] = [SyntaxSpan{ start: 0, end: end, kind: .title }]
+			}
+			highlights.state.markdown_setext_rows = 0
+			highlights.fence_rows << if fenced && highlights.state.fence != 0 { highlights.state.fence_language } else { SourceLanguage.plain }
+		} else {
+			highlights.lines << highlight_line(&line, document.line_start(row), highlights.language,
+				mut highlights.state, mut highlights.block_comments, mut highlights.quoted_ranges, mut tokens)
+		}
 		highlights.tokens << tokens
 	}
 }
@@ -143,6 +183,11 @@ fn (highlights &SyntaxHighlights) first_block_comment_after(offset int) ?Selecti
 	}
 	if first == highlights.block_comments.len { return none }
 	return highlights.block_comments[first]
+}
+
+// fenced_rust reports whether a Markdown row is Rust inside a code fence.
+pub fn (highlights &SyntaxHighlights) fenced_rust(row int) bool {
+	return row >= 0 && row < highlights.fence_rows.len && highlights.fence_rows[row] == .rust
 }
 
 pub fn (highlights &SyntaxHighlights) line(row int) []SyntaxSpan {
@@ -430,7 +475,6 @@ fn string_start(line &string, start int, language SourceLanguage, mut state Line
 
 fn highlight_line(line &string, line_start int, language SourceLanguage, mut state LineSyntaxState,
 	mut block_comments []SelectionRange, mut quoted_ranges []QuotedRange, mut tokens []SyntaxSpan) []SyntaxSpan {
-	if language == .markdown { return markdown_line(line, mut state) }
 	mut spans := []SyntaxSpan{}
 	mut at := 0
 	for at < line.len {
@@ -519,45 +563,6 @@ fn highlight_line(line &string, line_start int, language SourceLanguage, mut sta
 	}
 	if language == .json { state.quote = 0 }
 	return spans
-}
-
-// markdown_line highlights ATX headings, as Zed's Markdown grammar does with
-// `title`, outside fenced code blocks.
-fn markdown_line(line &string, mut state LineSyntaxState) []SyntaxSpan {
-	mut indent := 0
-	for indent < line.len && indent < 4 && (*line)[indent] == ` ` { indent++ }
-	if indent < 4 {
-		mut run := indent
-		marker := syntax_byte(line, indent)
-		if marker == `\`` || marker == `~` {
-			for run < line.len && (*line)[run] == marker { run++ }
-		}
-		length := run - indent
-		if state.fence != 0 {
-			// A closing fence uses the opening character, at least as many
-			// times, and nothing else.
-			if marker == state.fence && length >= state.fence_length && line[run..].trim_space().len == 0 {
-				state.fence = 0
-				state.fence_length = 0
-			}
-			return []SyntaxSpan{}
-		}
-		if length >= 3 && !(marker == `\`` && line[run..].contains('`')) {
-			state.fence = marker
-			state.fence_length = length
-			return []SyntaxSpan{}
-		}
-		mut hashes := indent
-		for hashes < line.len && (*line)[hashes] == `#` { hashes++ }
-		level := hashes - indent
-		after := syntax_byte(line, hashes)
-		if level >= 1 && level <= 6 && (after == 0 || after == ` ` || after == `\t`) {
-			mut end := line.len
-			for end > indent && ((*line)[end - 1] == `\r` || (*line)[end - 1] == `\n`) { end-- }
-			return [SyntaxSpan{ start: indent, end: end, kind: .title }]
-		}
-	}
-	return []SyntaxSpan{}
 }
 
 const rust_primitive_types = ['bool', 'char', 'str', 'i8', 'i16', 'i32', 'i64', 'i128', 'isize', 'u8', 'u16',

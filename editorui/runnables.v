@@ -104,8 +104,17 @@ fn syntax_char(line &string, position int) u8 {
 	return if position < line.len { (*line)[position] } else { 0 }
 }
 
-// runnable_row reports whether a Rust row shows Zed's run marker, for tests.
+const markdown_extensions = ['.md', '.markdown', '.mdx']
+
+// runnable_row reports whether a row shows Zed's run marker. Zed also runs
+// Rust injected into Markdown code fences.
 pub fn (editor &Editor) runnable_row(row int) bool {
+	extension := os.file_ext(editor.document().path).to_lower()
+	if extension in markdown_extensions {
+		if !editor.tabs[editor.active_tab].highlights.fenced_rust(row) { return false }
+	} else if extension != '.rs' {
+		return false
+	}
 	return editor.rust_runnable(row)
 }
 
@@ -130,10 +139,11 @@ fn (editor &Editor) rust_runnable(row int) bool {
 fn (mut editor Editor) draw_runnables(lines &[]DisplayLine, viewport editorplatform.Rect) ! {
 	// The icon is macOS-only.
 	$if macos {
-		if os.file_ext(editor.document().path).to_lower() != '.rs' { return }
+		extension := os.file_ext(editor.document().path).to_lower()
+		if extension != '.rs' && extension !in markdown_extensions { return }
 		left := f64(editor.editor_left())
 		for index, line in *lines {
-			if line.start > 0 || !editor.rust_runnable(line.row) { continue }
+			if line.start > 0 || !editor.runnable_row(line.row) { continue }
 			y := viewport.y + f64(index) * editor.line_height
 			size := runnable_icon_rems * editor.gutter_rem()
 			button := math.round(size + 2 * runnable_icon_padding)
