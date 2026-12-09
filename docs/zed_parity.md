@@ -127,7 +127,9 @@ Collaboration, Git and Project, whose icon uses the accent color while the
 panel is open. Icons are 14 points, 9 points below the border, and labels
 are 12 points. Like Zed, the bar hides the encoding for UTF-8 files and the
 line ending button, which Change Line Endings (Ctrl+Shift+L) replaces.
-Messages appear after the left buttons in the muted color. The cursor
+The cursor position and language labels start on whole points, as
+Zed's layout rounds them. Messages appear after the left buttons in the
+muted color. The cursor
 position opens Go to Line, Search opens project search and Project toggles
 the panel. The other buttons report that they are not available yet.
 Languages use Zed's built-in names, and other files are Plain Text.
@@ -139,7 +141,7 @@ brackets and delimiters in the punctuation color; fields and parameters;
 and attributes. zed.v recognizes these lexically, so constructs that only a
 parse tree distinguishes, such as struct field declarations, stay plain.
 
-Indent guides follow Zed's `indent_guides_in_range`: one device pixel at
+Indent guides follow Zed's `indent_guides_in_range`: one point wide at
 every four columns, with blank lines taking the next line's depth. The
 active guide is the block around the caret, or the block that the caret's
 line opens, as in Zed's `enclosing_indent`. Rust `main` functions, test
@@ -161,7 +163,10 @@ and brackets the punctuation color. Escape sequences in JSON and Rust
 strings use `string.escape`. Indent guides use Zed's default tab size: two
 columns for JSON, JavaScript, TypeScript, YAML and Markdown, and four for
 other files. Zed resolves the active guide only after the caret has left the
-first row, so a file opened at its start has none.
+first row, so a file opened at its start has none. Bracket highlights
+likewise refresh only when the selection changes: a file opened at its
+start shows none until the caret moves, while opening at a line and
+column shows them at once.
 
 A line whose next non-blank line is indented further shows a 16-point
 chevron in the fold area on the caret's line, and on every such line while
