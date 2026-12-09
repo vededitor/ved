@@ -1,0 +1,8 @@
+module main
+import predictionexample
+fn main() {
+	examples := [predictionexample.new_example('repo'.to_owned(), 'rev'.to_owned(), 'case'.to_owned())]
+	groups := predictionexample.group_examples_by_repo(examples)
+	assert groups.items.len == 1
+	println(examples.len)
+}

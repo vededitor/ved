@@ -1,0 +1,7 @@
+import windowshadowexample
+fn consume_view(view windowshadowexample.View) { drop_owned(view) }
+fn main() {
+ view := windowshadowexample.render_decorations(windowshadowexample.Decorations{kind: .client})
+ consume_view(view)
+ println(view.root.id)
+}

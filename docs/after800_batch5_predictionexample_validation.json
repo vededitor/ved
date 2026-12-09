@@ -1,0 +1,170 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 cd4d5e1",
+    "revision": "cd4d5e103842111e1f0c6f21e4f653c71c4e7b2d",
+    "upstream_modified": false,
+    "executable_sha256": "8d28a849d7fdcc7eff20ef1b9ec8ac3de8aec4c3fae282d83601094f942c0736"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 893,
+      "module": "predictionexample",
+      "source_path": "crates/edit_prediction_cli/src/example.rs",
+      "source_blob": "ae90f23a709b483a59d06903b89c448f71de0693",
+      "production_functions": 8,
+      "production_comments": 23,
+      "production_lines": 327,
+      "file_sha256": {
+        "predictionexample/behavior_test.v": "876db030bb264d16beba096ba9c084290ca02054866ecc138aa45e59bcf1d34b",
+        "predictionexample/example.v": "8e5a5e5a678b69e3f1d0849475ffee30adc753c1d4c5188d152dcf1e72755f56",
+        "predictionexample/ownership_fixtures/moved_examples.v.txt": "45d09bf0a3c51e4de366c8f23e08536f7279fde66f2717d289db347df693dba3",
+        "predictionexample/ownership_fixtures/positive.v.txt": "b21d7cccf59e68a533e3ed6ff866214bd193e27913310ed4e5a1c30cb8a1a050",
+        "predictionexample/source_comments.v": "cf8cec85ee787966e44d30af479bbf764aac80ac5280b9060f6a4faf59bf7e92"
+      },
+      "checks": [
+        {
+          "label": "predictionexample_production",
+          "exit_code": 0,
+          "seconds": 10.599,
+          "log_sha256": "291bfe7cdef9c2105fa4ac0bf5d1a247c560041ba445fdcd556f26e524f6828a"
+        },
+        {
+          "label": "predictionexample_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 9.28,
+          "log_sha256": "6a936529a8edba64def70527b0eee54e0c25da169472407bde4a5ef2f343cfd3"
+        },
+        {
+          "label": "predictionexample_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "predictionexample_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 23.36,
+          "log_sha256": "6a936529a8edba64def70527b0eee54e0c25da169472407bde4a5ef2f343cfd3"
+        },
+        {
+          "label": "predictionexample_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.015,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "predictionexample_moved_examples_compile",
+          "exit_code": 1,
+          "seconds": 1.09,
+          "log_sha256": "c7d77ac3970bb204290ed47ed4befd7e6fdbb7b89994ce5b66e40a17b4b8b2e6",
+          "expected_ownership_diagnostic": "build/after800_batch5_validation/predictionexample/predictionexample_moved_examples.v:7:10: error: use of moved value: `examples`; move occurs because `examples` has type `[]predictionexample.Example`, which does not implement `Copy`; value moved into function `predictionexample.group_examples_by_repo`; consider cloning the value\npredictionexample/example.v:312:62: error: use of moved value: `owned[0].spec`; move occurs because `owned[0].spec` has type `editpredictionspec.ExampleSpec`, which does not implement `Copy`; value moved to `predictionexample.append_group`"
+        },
+        {
+          "label": "predictionexample_positive_compile",
+          "exit_code": 0,
+          "seconds": 9.102,
+          "log_sha256": "291bfe7cdef9c2105fa4ac0bf5d1a247c560041ba445fdcd556f26e524f6828a"
+        },
+        {
+          "label": "predictionexample_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 8,
+      "local_dependency_sha256": {
+        "editpredictionspec/markdown_adapter.v": "468eac9d6bca37b2978b3f6ba8dfe1047947c9c7cbd6709a06fecf5019e1d045",
+        "editpredictionspec/source_comments.v": "db356ee0bc1764fb9004f3e86c834d1c777293c949cdb93edadf627127b9418e",
+        "editpredictionspec/spec.v": "6f2c82fe2f232b79ec5acbdaab4651848eb66c82d1b90c76d02fcbba9998959c",
+        "editpredictionspec/toml.v": "61e88b9a2fa45eed0ec95117bbf27afcd28812b3705a58454eab4b8175f5cc76",
+        "editreversal/reversal.v": "c539e59c1bb7c155d918bfbb5805cd2dba86b39aa62c69cc27ac499f65d645ab",
+        "keptrate/kept_rate.v": "4960c91ba011988dd21f4854ff01c7342a18c4930502e927fa5c5c9e05f267b5",
+        "keptrate/lcs.v": "d803f77263d2d0ab61f764b736c9769b9e5d932a841f61e17199551e3d13edd2",
+        "keptrate/source_comments.v": "3a4bed1c604318b7d224321f279aba9c952fcd2afbc3202be82706b7e4b95d06",
+        "keptrate/unicode.v": "7513fb7730f0969a3cac99f28748378006d56f96109d93ec8f1477852410090d",
+        "keptrate/units.v": "f7be4f1d740f3c5abc20e37e121c0d836f4460061900b51c8e2bdb176e5f8157",
+        "patchmetrics/adapters.v": "a73bc60a2638f4e02e1a0d95268dcce1e65cd03707b02389f3ba64cc6456315c",
+        "patchmetrics/metrics.v": "a1ed19754c5677c3ce6db9182de4defd6ac15f6b52d16bbeb11c635581bc5968",
+        "patchmetrics/source_comments.v": "3e3f3a2c4c85a503de8349719eea2c0adc6d9f2780a2dcaf80b34904b4639c93",
+        "pathcomponents/components.v": "99e7270f40194e04ad637b5288cfe2c06a9fe139ed3aa5fc902268a3f6a421dc",
+        "pathcomponents/source_comments.v": "fa50dfd6ddb3ebae644ac0a36397b0bb5a0177fabb8ed457895d1f68558fdc38",
+        "pathcomponents/style.v": "05d1dc15d2920b4cf56e2df865d649f6e7a751d8f36822fbe61c6009bad3fdbb",
+        "predictioncli/adapters.v": "ca17cffeb61c6a22226cf40abddee7270a23f5c754645aaf8fbdcb75f9c0512a",
+        "predictioncli/commands.v": "7af019e81db683c3a03da40bc8870f0163f6cb205cbafeadadba24d17a7f4e58",
+        "predictioncli/deduplicate.v": "697c0d2457fdd669beac8761371c93937e96797cbad44c0cd907644e8aa9d6b2",
+        "predictioncli/help.v": "efef25520b602dff3ef73e432a8606e97394b70069f7e01247f195c32843305d",
+        "predictioncli/inputs.v": "5168ccf2e528971958e49b34a46ea5df1ecbfb5099d03b1dce152295bb200c35",
+        "predictioncli/jobs.v": "dc4f6ee7576fd5b1b8cbfe1e54765eaff92267b5038e9e1a2f47043330dff80d",
+        "predictioncli/output.v": "c146567ff0d78f3dfa6ea7346cdeb0592c16caf5b5751fedc7ba89e2403ff6c8",
+        "predictioncli/ownership.v": "fa630650c5b27bd35de0ddb17e13c1e945c988c29537bc15c9225b3905a83c7d",
+        "predictioncli/pipeline.v": "806f31f159173e411410570e201d0283dbd42c12fe9a0d6a8d66020abfee8693",
+        "predictioncli/providers.v": "a302b47afc5caa30b3ee526f71040cc7f8e1ee8f57ee105192e257df4da1faef",
+        "predictioncli/source_comments.v": "9f191a6d8dcbebda49dd0a6472610cd00fd7a4a9906cdc24a91b4735803b689d",
+        "predictioncli/types.v": "210107060f2fbeceb9a6866c48c82813d365bf70f797c2fb42388c35bbe140b6",
+        "predictiondatacollection/adapters.v": "6214be9afcaaaaae31d25714bafa4c5bf9f38388dad7ac767d07a0257d01a03c",
+        "predictiondatacollection/capture.v": "34fcb05b6e9243b5a978e7e56177733a8b5db6f12b9f64676f089fd6c1d7224d",
+        "predictiondatacollection/diff.v": "1a5d9b2a740cff43381e41474c8a23a7be133e576190346bda5f0c280dcfdeef",
+        "predictiondatacollection/format.v": "7b38e17badead0fa570f095ca4b69bf67e685924b7251b489e37ccb3bac2a746",
+        "predictiondatacollection/paths.v": "418aaf972538ce87c4053b9cfd80b4444cdc1da3011c85adeac909f3e8df83c5",
+        "predictiondatacollection/results.v": "b2ed7d8439179598aca6ef8ee2ac5deed26043c50083b849aa93c04159b17125",
+        "predictiondatacollection/tasks.v": "0222e5200fb3c9b06fd1d2d1d8ad244bf83ed3ae01ded1ddcbb0c4daf2a28c67",
+        "predictiondatacollection/types.v": "e77d8abfe081b59ee70181b8ec62a7332d122692577977687bfe82d2500beaf0",
+        "predictionjumps/metrics.v": "22ec0ea6787b3ac96ae5467d2aac4c9fc4716dd9c44d6493a46b3be05bff6820",
+        "predictionjumps/patch_adapter.v": "ed34a45a263c3b202c7eb73165ab09bdbe925995ad11bdeb56a6a02c05cf1537",
+        "predictionjumps/source_comments.v": "343297594a984223494657e66495ac2a01f4233ed279389d51265ab75f882368",
+        "predictionscore/score.v": "326875cf32969dd1c78b54010d1d2d7a89390fc71614559f8a3edf3b108f9a60",
+        "predictionudiff/source_comments.v": "c4c5e47316d98f2c7bf36e061e5f5e931824fabcc50c0abfd717e548de9541c2",
+        "predictionudiff/udiff.v": "1654cdfe6b483ae060da9667b4e39622bf9ce05171924e2dd527358d413addf6",
+        "reorderpatch/patch.v": "043dcd3eb2317612cb8ec9b210e1b48a6d6c82d014108aca10426dd4c8855186",
+        "reorderpatch/source_comments.v": "61c358196e9f1d4650eac6dcce567aa73710464efe3217245c7f4b03311f2221",
+        "unifieddiff/builder.v": "e41157480cbc87c0d4c51a564781739bf25a80731a8531f31ed7295acde94b29",
+        "unifieddiff/parser.v": "58780f415c4c3ee32e1682ab031e3df9d61aeeb81abfb599a78ded6234393077",
+        "unifieddiff/patch.v": "0ca53e8b9b92384c7213234149ca5baa6949abf20ab232ed4b9a7ca59c1af11d",
+        "unifieddiff/source_comments.v": "ed4aafce32af284566b78b7c6ae9fb2bc726b00177a7870e62797a51d19eec4a",
+        "unifieddiff/types.v": "a68bc9b73c8f1f0d25d47c415c433dbf9ffb63f55c41d8a2452fb1369ee71e1d",
+        "zetaprompt/adapters.v": "ce0a8b2f3b2a394039a212ecb0da120e8cbca02dbaf13fd23b37439fe8b9aa9d",
+        "zetaprompt/budgets.v": "7400b1b8371325de1ca6ebb060ab79d689dc810f00c51ecffaa8f16c8308150b",
+        "zetaprompt/cursor_sections.v": "d505601b923d7401495a1dfcd92693273bfd3c61ef4894ec87a9082807c16673",
+        "zetaprompt/example.v": "15387ef31cf4b1c5daa9aa507ce0fcfa1a7e0bec785f87aecbdaccd760759bb1",
+        "zetaprompt/formats.v": "b6f45c8b05cd975cc4fef73499152773cea6b450787b428f6e4f54da2b577464",
+        "zetaprompt/hashline.v": "7aa9ac8345945ea984af4857c7650b75071596d8271e972fb9d334b8004548e3",
+        "zetaprompt/output.v": "4ecf529965c59aead97997e669ea97c838be3eecb32926ca6475e15c8413ef30",
+        "zetaprompt/prompts.v": "6f719b2b0d21b561bbfec93002c0340aee491e6cbcd360b7710a427ea6330421",
+        "zetaprompt/regions.v": "c3ecb35fe7751e8ea57318a217eb292bbd0485852c48de702808ca366857501a",
+        "zetaprompt/source_comments.v": "bba1032dad9d0531f56a2db95129c99e668fa7b735605869eb3d90b551c50c52",
+        "zetaprompt/types.v": "dc7d6720b3fb2d217982f23d1416804025612ba82549e6e38658edb03f07dce6",
+        "zetaprompt/variable_edit.v": "185bc3671a6f6cdf04c0e77e1d7d7ecea37d7962ae10ef57856134f7e5ee4ad2",
+        "zetaprompt/zeta1.v": "0493bbf510803483f0874b0dacf85fbad8acb11b28eca434a170b4bbe6ed9124"
+      },
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch5.py": "82d7bf75615a662494a7a9db096d8098ec9e08ab8210656d2a44535e31afd4d2",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/predictionexample_translation.json": "61a6602e13030c11e0a080f5984873f32480d460f07382035836fa615f970e99"
+  }
+}

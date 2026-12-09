@@ -1,0 +1,205 @@
+{
+  "module": "predictionexample",
+  "rank": 893,
+  "source_path": "crates/edit_prediction_cli/src/example.rs",
+  "source_blob": "ae90f23a709b483a59d06903b89c448f71de0693",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      327
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "from_editable_region",
+      "rust_owner": "impl ActualCursor",
+      "source_line": 103,
+      "file": "predictionexample/example.v",
+      "symbols": [
+        "from_editable_region"
+      ]
+    },
+    {
+      "rust": "deserialize_null_as_empty_string",
+      "rust_owner": "free",
+      "source_line": 153,
+      "file": "predictionexample/example.v",
+      "symbols": [
+        "deserialize_null_as_empty_string"
+      ]
+    },
+    {
+      "rust": "repo_name",
+      "rust_owner": "impl Example",
+      "source_line": 164,
+      "file": "predictionexample/example.v",
+      "symbols": [
+        "Example.repo_name"
+      ]
+    },
+    {
+      "rust": "worktree_path",
+      "rust_owner": "impl RepoName<'_>",
+      "source_line": 208,
+      "file": "predictionexample/example.v",
+      "symbols": [
+        "RepoName.worktree_path"
+      ]
+    },
+    {
+      "rust": "read_example_files",
+      "rust_owner": "free",
+      "source_line": 215,
+      "file": "predictionexample/example.v",
+      "symbols": [
+        "read_example_files"
+      ]
+    },
+    {
+      "rust": "sort_examples_by_repo_and_rev",
+      "rust_owner": "free",
+      "source_line": 286,
+      "file": "predictionexample/example.v",
+      "symbols": [
+        "sort_examples_by_repo_and_rev"
+      ]
+    },
+    {
+      "rust": "group_examples_by_repo",
+      "rust_owner": "free",
+      "source_line": 295,
+      "file": "predictionexample/example.v",
+      "symbols": [
+        "group_examples_by_repo"
+      ]
+    },
+    {
+      "rust": "parse_markdown_example",
+      "rust_owner": "free",
+      "source_line": 315,
+      "file": "predictionexample/example.v",
+      "symbols": [
+        "parse_markdown_example"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 26,
+      "text": "/// The full content of the file where an edit is being predicted, and the",
+      "file": "predictionexample/source_comments.v"
+    },
+    {
+      "source_line": 27,
+      "text": "/// actual cursor offset.",
+      "file": "predictionexample/source_comments.v"
+    },
+    {
+      "source_line": 31,
+      "text": "/// The input and expected output from the edit prediction model.",
+      "file": "predictionexample/source_comments.v"
+    },
+    {
+      "source_line": 35,
+      "text": "/// The actual predictions from the model.",
+      "file": "predictionexample/source_comments.v"
+    },
+    {
+      "source_line": 39,
+      "text": "/// The scores, for how well the actual predictions match the expected",
+      "file": "predictionexample/source_comments.v"
+    },
+    {
+      "source_line": 40,
+      "text": "/// predictions.",
+      "file": "predictionexample/source_comments.v"
+    },
+    {
+      "source_line": 44,
+      "text": "/// QA evaluation results for each prediction (indexed parallel to `predictions`).",
+      "file": "predictionexample/source_comments.v"
+    },
+    {
+      "source_line": 48,
+      "text": "/// The Zed version used to generate this example.",
+      "file": "predictionexample/source_comments.v"
+    },
+    {
+      "source_line": 51,
+      "text": "/// The application state used to process this example.",
+      "file": "predictionexample/source_comments.v"
+    },
+    {
+      "source_line": 69,
+      "text": "// For DPO",
+      "file": "predictionexample/source_comments.v"
+    },
+    {
+      "source_line": 103,
+      "text": "/// Construct an `ActualCursor` from a cursor offset within the new editable region.",
+      "file": "predictionexample/source_comments.v"
+    },
+    {
+      "source_line": 104,
+      "text": "///",
+      "file": "predictionexample/source_comments.v"
+    },
+    {
+      "source_line": 105,
+      "text": "/// - `path`: file path the cursor is in",
+      "file": "predictionexample/source_comments.v"
+    },
+    {
+      "source_line": 106,
+      "text": "/// - `editable_region_cursor_offset`: byte offset of the cursor within the new editable region text",
+      "file": "predictionexample/source_comments.v"
+    },
+    {
+      "source_line": 107,
+      "text": "/// - `new_editable_region`: the full new editable region text (after marker removal)",
+      "file": "predictionexample/source_comments.v"
+    },
+    {
+      "source_line": 108,
+      "text": "/// - `content`: the full file content (before the edit)",
+      "file": "predictionexample/source_comments.v"
+    },
+    {
+      "source_line": 109,
+      "text": "/// - `editable_region_byte_offset`: byte offset where the editable region starts in `content`",
+      "file": "predictionexample/source_comments.v"
+    },
+    {
+      "source_line": 110,
+      "text": "/// - `editable_region_start_line`: 0-based line number where the editable region starts in `content`",
+      "file": "predictionexample/source_comments.v"
+    },
+    {
+      "source_line": 119,
+      "text": "// Defensive: a malformed/edge-case cursor offset must never panic and",
+      "file": "predictionexample/source_comments.v"
+    },
+    {
+      "source_line": 120,
+      "text": "// abort an (expensive) batch run. Clamp into range and snap down to a",
+      "file": "predictionexample/source_comments.v"
+    },
+    {
+      "source_line": 121,
+      "text": "// char boundary before slicing.",
+      "file": "predictionexample/source_comments.v"
+    },
+    {
+      "source_line": 165,
+      "text": "// git@github.com:owner/repo.git",
+      "file": "predictionexample/source_comments.v"
+    },
+    {
+      "source_line": 179,
+      "text": "// http://github.com/owner/repo.git",
+      "file": "predictionexample/source_comments.v"
+    }
+  ]
+}

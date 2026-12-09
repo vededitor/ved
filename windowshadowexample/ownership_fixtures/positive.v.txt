@@ -1,0 +1,6 @@
+import windowshadowexample
+fn main() {
+ view := windowshadowexample.render_decorations(windowshadowexample.Decorations{kind: .client})
+ assert view.root.id == 'window-backdrop'
+ assert windowshadowexample.resize_edge(windowshadowexample.Point{}, 10, windowshadowexample.Size{width: 100, height: 100}) == ?windowshadowexample.ResizeEdge(.top_left)
+}

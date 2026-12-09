@@ -1,0 +1,22 @@
+module main
+import predictionexample
+fn detached_repo_name() predictionexample.RepoName {
+ example := predictionexample.new_example('git@host:owner/repo.git'.to_owned(), '', '')
+ parser := predictionexample.UnavailableUrlParser{}
+ return example.repo_name(&parser) or { panic(err) }
+}
+fn main() {
+ detached := detached_repo_name()
+ assert detached.owner() == 'owner' && detached.name() == 'repo'
+
+	example := predictionexample.new_example('git@github.com:owner/repo.git'.to_owned(), 'rev'.to_owned(), 'case'.to_owned())
+	parser := predictionexample.UnavailableUrlParser{}
+	repo := example.repo_name(&parser) or { panic(err) }
+	assert repo.owner() == 'owner' && repo.name() == 'repo'
+	assert example.spec.name == 'case'
+	region := 'aé'
+	path := 'file'
+	empty := ''
+	cursor := predictionexample.from_editable_region(&path, 2, &region, &empty, 0, 0)
+	assert cursor.column == 1
+}
