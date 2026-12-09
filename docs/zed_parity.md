@@ -36,7 +36,7 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | Tab bar | 35–66, `#ebebec`, navigation buttons, close button on hover | Band matches. Close buttons on every tab, no navigation buttons |
 | Toolbar | 67–111 with breadcrumbs and editor buttons | Band and border match. No breadcrumbs or buttons |
 | First buffer line | 112, 24pt rows | Matches |
-| Gutter | Line numbers end near 58, text at 91 | Line numbers end near 47, text at 64 |
+| Gutter | Line numbers end near 58, text at 91 | Matches on macOS. Linux keeps a 64-point gutter |
 | Status bar | 669 border, 670–700, icon buttons, `1:1`, language | Band matches. Encoding, `Ln 1, Col 1`, line ending |
 | Project panel | From 35, root folder row, 26pt rows, indent guides | Header row, 24pt rows |
 | Opening a folder and a file | One tab | Matches |
@@ -46,3 +46,12 @@ These measurements in points come from the first capture with Zed 1.31.0:
 Title-bar labels are 12 points. The project name starts at x 82, after the
 macOS window controls; Sign In and its chevron end 11.5 points from the right
 edge. Their placement matches Zed to the pixel.
+
+The gutter follows Zed's `Editor::gutter_dimensions`. With default settings,
+runnables, breakpoints and bookmarks reserve three widths of the digit 0
+before the line numbers, which take at least four digit advances. Folds
+reserve four widths after them, and the text starts one font descent later.
+For 15-point Lilex, the line numbers end at 57.96 and the text starts at
+91.37. Rows are `round(1.618 × size)` points tall, and the baseline centers
+the font's ascent and descent and is rounded down to a device pixel, as in
+GPUI.
