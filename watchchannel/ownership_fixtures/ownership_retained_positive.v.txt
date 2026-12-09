@@ -1,0 +1,21 @@
+import watchchannel
+fn make_guard() watchchannel.ReadGuard[string] {
+	mut receiver := watchchannel.constant('retained'.to_owned())
+	defer { receiver.drop() }
+	return receiver.borrow()
+}
+fn make_future() watchchannel.Changed[string] {
+	mut receiver := watchchannel.constant('retained'.to_owned())
+	defer { receiver.drop() }
+	return receiver.changed()
+}
+fn main() {
+	mut guard := make_guard()
+	defer { guard.drop() }
+	assert *guard.get() == 'retained'
+	mut future := make_future()
+	defer { future.drop() }
+	mut waker := watchchannel.new_waker(0, fn (_ &int) {})
+	defer { waker.drop() }
+	assert future.poll(&waker) == .pending
+}

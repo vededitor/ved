@@ -1,0 +1,7 @@
+import watchchannel
+fn escape() &string {
+	mut receiver := watchchannel.constant('first'.to_owned())
+	guard := receiver.borrow()
+	return guard.get()
+}
+fn main() { println(*escape()) }

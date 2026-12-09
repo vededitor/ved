@@ -1,0 +1,10 @@
+import watchchannel
+fn consume(value watchchannel.Changed[string]) { println(value) }
+fn main() {
+	mut receiver := watchchannel.constant('first'.to_owned())
+	mut future := receiver.changed()
+	consume(future)
+	mut waker := watchchannel.new_waker(0, fn (_ &int) {})
+	defer { waker.drop() }
+	println(future.poll(&waker))
+}

@@ -1,0 +1,327 @@
+{
+  "module": "watchchannel",
+  "rank": 920,
+  "source_path": "crates/watch/src/watch.rs",
+  "source_blob": "917d5cdcd1bc88f4d512c6fd2f65d83b667e9d33",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      220
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "channel",
+      "rust_owner": "free",
+      "source_line": 47,
+      "file": "watchchannel/watch.v",
+      "symbols": [
+        "channel"
+      ]
+    },
+    {
+      "rust": "post_inc",
+      "rust_owner": "impl WakerId",
+      "source_line": 68,
+      "file": "watchchannel/watch.v",
+      "symbols": [
+        "WakerId.post_inc"
+      ]
+    },
+    {
+      "rust": "receiver",
+      "rust_owner": "impl<T> Sender<T>",
+      "source_line": 88,
+      "file": "watchchannel/watch.v",
+      "symbols": [
+        "Sender.receiver"
+      ]
+    },
+    {
+      "rust": "send",
+      "rust_owner": "impl<T> Sender<T>",
+      "source_line": 96,
+      "file": "watchchannel/watch.v",
+      "symbols": [
+        "Sender.send"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl<T> Drop for Sender<T>",
+      "source_line": 119,
+      "file": "watchchannel/watch.v",
+      "symbols": [
+        "Sender.drop"
+      ]
+    },
+    {
+      "rust": "poll",
+      "rust_owner": "impl<T> Future for Changed<'_, T>",
+      "source_line": 142,
+      "file": "watchchannel/watch.v",
+      "symbols": [
+        "Changed.poll"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl<T> Drop for Changed<'_, T>",
+      "source_line": 176,
+      "file": "watchchannel/watch.v",
+      "symbols": [
+        "Changed.drop"
+      ]
+    },
+    {
+      "rust": "borrow",
+      "rust_owner": "impl<T> Receiver<T>",
+      "source_line": 187,
+      "file": "watchchannel/watch.v",
+      "symbols": [
+        "Receiver.borrow"
+      ]
+    },
+    {
+      "rust": "changed",
+      "rust_owner": "impl<T> Receiver<T>",
+      "source_line": 193,
+      "file": "watchchannel/watch.v",
+      "symbols": [
+        "Receiver.changed"
+      ]
+    },
+    {
+      "rust": "constant",
+      "rust_owner": "impl<T> Receiver<T>",
+      "source_line": 200,
+      "file": "watchchannel/watch.v",
+      "symbols": [
+        "constant"
+      ]
+    },
+    {
+      "rust": "recv",
+      "rust_owner": "impl<T: Clone> Receiver<T>",
+      "source_line": 215,
+      "file": "watchchannel/watch.v",
+      "symbols": [
+        "Receiver.recv"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Provides single-producer, multiple-consumer channels that retain the latest value.",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 2,
+      "text": "//!",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 3,
+      "text": "//! Both [`channel`] and [`snapshot::channel`] coalesce publications: receivers",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 4,
+      "text": "//! observe the latest value, not a queue of every value sent. Each receiver tracks",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 5,
+      "text": "//! changes independently. The initial value is considered seen, every send counts",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 6,
+      "text": "//! as a change even if the value is equal, and an unseen final publication is",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 7,
+      "text": "//! delivered before reporting that the sender was dropped.",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 8,
+      "text": "//!",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 9,
+      "text": "//! # Choosing an implementation",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 10,
+      "text": "//!",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 11,
+      "text": "//! Use [`channel`] for short-lived reads, low contention, bursty updates, or",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 12,
+      "text": "//! frequent receiver creation and destruction. It stores the value behind a",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 13,
+      "text": "//! reader/writer lock. [`Receiver::borrow`] returns a read guard and marks the",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 14,
+      "text": "//! current version as seen. Holding that guard prevents publication, so release",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 15,
+      "text": "//! it promptly and do not hold it across an await.",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 16,
+      "text": "//!",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 17,
+      "text": "//! Use [`snapshot::channel`] when readers need to retain values without delaying",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 18,
+      "text": "//! publication, or channel synchronization must not block a thread. It atomically publishes",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 19,
+      "text": "//! immutable snapshots. [`snapshot::Receiver::snapshot`] marks the captured",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 20,
+      "text": "//! version as seen and returns an owned handle that can outlive the receiver.",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 21,
+      "text": "//! Stable subscriptions suit this implementation better than frequent receiver",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 22,
+      "text": "//! creation and destruction.",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 23,
+      "text": "//!",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 24,
+      "text": "//! # Performance tradeoffs",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 25,
+      "text": "//!",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 26,
+      "text": "//! | Operation | Lock-based channel | Snapshot channel |",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 27,
+      "text": "//! | --- | --- | --- |",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 28,
+      "text": "//! | Read | Acquires a read lock | Acquires a reference-counted snapshot |",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 29,
+      "text": "//! | Send | Replaces the value in place; visits pending waiters | Allocates a snapshot; visits all registered receivers |",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 30,
+      "text": "//! | Pending wait or cancellation | Updates a shared waiter tree under a lock | Updates a per-receiver atomic waker |",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 31,
+      "text": "//! | Create or drop a receiver | Constant-time bookkeeping, excluding final destruction | Copies the receiver registry; retries under contention |",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 32,
+      "text": "//! | Retain a value | Delays writers | Keeps that version alive without delaying writers |",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 147,
+      "text": "// The sender produced a new value. Avoid unregistering the pending",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 148,
+      "text": "// waker, because the sender has already done so.",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 157,
+      "text": "// Unregister the pending waker. This should happen automatically",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 158,
+      "text": "// when the waker gets awoken by the sender, but if this future was",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 159,
+      "text": "// polled again without an explicit call to `wake` (e.g., a spurious",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 160,
+      "text": "// wake by the executor), we need to remove it manually.",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 165,
+      "text": "// Register the waker for this future.",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 177,
+      "text": "// If this future gets dropped before the waker has a chance of being",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 178,
+      "text": "// awoken, we need to clear it to avoid a memory leak.",
+      "file": "watchchannel/source_comments.v"
+    },
+    {
+      "source_line": 200,
+      "text": "/// Creates a new [`Receiver`] holding an initial value that will never change.",
+      "file": "watchchannel/source_comments.v"
+    }
+  ],
+  "dependency_adapters": "docs/watchchannel_adapters.md"
+}

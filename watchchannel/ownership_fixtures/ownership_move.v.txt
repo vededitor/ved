@@ -1,0 +1,9 @@
+import watchchannel
+fn main() {
+	value := 'first'.to_owned()
+	mut sender, mut receiver := watchchannel.channel(value)
+	println(value)
+	sender.send('second'.to_owned()) or { panic(err) }
+	guard := receiver.borrow()
+	println(*guard.get())
+}

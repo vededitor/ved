@@ -1,0 +1,12 @@
+import watchchannel
+fn main() {
+	mut sender, mut receiver := watchchannel.channel('first'.to_owned())
+	defer { receiver.drop(); sender.drop() }
+	sender.send('second'.to_owned()) or { panic(err) }
+	{
+		mut guard := receiver.borrow()
+		defer { guard.drop() }
+		assert *guard.get() == 'second'
+	}
+	sender.send('third'.to_owned()) or { panic(err) }
+}

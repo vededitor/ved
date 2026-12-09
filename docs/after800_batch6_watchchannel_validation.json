@@ -1,0 +1,136 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 17f9799",
+    "revision": "17f9799a6f57d76e4f6ae833b6c6b9787ccea889",
+    "upstream_modified": false,
+    "executable_sha256": "9533cd72143ed091f47cf91c92fea3a1cef416bbfece47697340ac53a9d00173"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 920,
+      "module": "watchchannel",
+      "source_path": "crates/watch/src/watch.rs",
+      "source_blob": "917d5cdcd1bc88f4d512c6fd2f65d83b667e9d33",
+      "production_functions": 11,
+      "production_comments": 42,
+      "production_lines": 220,
+      "file_sha256": {
+        "watchchannel/ownership_fixtures/ownership_future_move.v.txt": "01d09e9568a16ec447e6d1be04c20cbc6ec83d1dff150c542157ae108133a58f",
+        "watchchannel/ownership_fixtures/ownership_move.v.txt": "f6dace7e50c29779b7affa002d8f46035fbbde83568172d2a9e63fe1b5b5b7d9",
+        "watchchannel/ownership_fixtures/ownership_positive.v.txt": "c4c6ccdc6af0bc8134a9b250efde816502b9ba9b60ec9b18f3843c16114c09a2",
+        "watchchannel/ownership_fixtures/ownership_reference_escape.v.txt": "7b366bfb5866c9c24cf73c3a0390a0efa1a204d12a5c9a67b4a869028b8d37a9",
+        "watchchannel/ownership_fixtures/ownership_retained_positive.v.txt": "669e0818c396bcc957ca2257902c860a9c1f58c975b3a43f24b83e6f6226e5a6",
+        "watchchannel/source_comments.v": "b11cc5151fa150ade20db291304717759f0121c6661d6b865422d1cad7bdb232",
+        "watchchannel/watch.v": "f821f10ea2bef90edd16120d9d55102c0ae4e94d5e3ff7135f5b8b4aed3d0dbf",
+        "watchchannel/watch_test.v": "13966d70cf08ed575a1456baf51479873a48fa764795769f8b6a0eab50652f53"
+      },
+      "checks": [
+        {
+          "label": "watchchannel_production",
+          "exit_code": 0,
+          "seconds": 4.344,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "watchchannel_watch_test_compile",
+          "exit_code": 0,
+          "seconds": 4.122,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "watchchannel_watch_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "watchchannel_watch_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 9.131,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "watchchannel_watch_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.007,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "watchchannel_ownership_future_move_compile",
+          "exit_code": 1,
+          "seconds": 0.391,
+          "log_sha256": "856e1f13b7ce7c5e1b9b70cb9720ad45007a60d0f4fcda37252e04d0bf7a483a",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/watchchannel/watchchannel_ownership_future_move.v:9:10: error: use of moved value: `future`; move occurs because `future` has type `watchchannel.Changed[string]`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "watchchannel_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.866,
+          "log_sha256": "563c8fb02b80bdce816899e7b44549dfbe568efac448e02e3cf64b837662873c",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/watchchannel/watchchannel_ownership_move.v:5:10: error: use of moved value: `value`; move occurs because `value` has type `string`, which does not implement `Copy`; value moved into function `watchchannel.channel`; consider cloning the value"
+        },
+        {
+          "label": "watchchannel_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 3.102,
+          "log_sha256": "bed0ba4b7f2a121220e167b43fc86694319ebe79be6a75175dd00c788e652089"
+        },
+        {
+          "label": "watchchannel_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "watchchannel_ownership_reference_escape_compile",
+          "exit_code": 1,
+          "seconds": 0.354,
+          "log_sha256": "3ae67804f600bdb4d462e71550a778dc171ebc804375b625f948489e798e3d30",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/watchchannel/watchchannel_ownership_reference_escape.v:5:9: error: cannot return a reference to local storage `guard`"
+        },
+        {
+          "label": "watchchannel_ownership_retained_positive_compile",
+          "exit_code": 0,
+          "seconds": 3.304,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "watchchannel_ownership_retained_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 2,
+      "ownership_rejections": 3,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch6.py": "37bb859330e05990f52a5bdb39482427028bc8d8b9d103360df551098f270233",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/watchchannel_translation.json": "c78e1fc2720599e0695236a93e439e4ae835e72e2f44152a18212bd971c0e854"
+  }
+}
