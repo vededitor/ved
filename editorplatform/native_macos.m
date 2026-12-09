@@ -1063,6 +1063,150 @@ static CTLineRef layout(ZPHost *host, NSString *text, double size, zp_font_kind 
     return colored_layout(host, text, size, kind, NULL, NULL, 0, NULL);
 }
 
+// GPUI draws text from glyph masks (gpui_apple text_system and the
+// monochrome sprite shader): each glyph is rasterized alone at its device
+// pixel plus a quarter-pixel horizontal variant, into an alpha-only
+// bitmap with subpixel positioning and no quantization. With font smoothing,
+// Core Graphics thickens strokes by the fill's luminance, so GPUI fills with
+// a gray chosen from the text color. The color is then blended through the
+// mask. Drawing the same way keeps zed.v's glyph edges identical to Zed's.
+static const int zp_subpixel_variants = 4;
+
+static double round_half_toward_zero(double value) {
+    double rounded = round(value);
+    return fabs(value - trunc(value)) == 0.5 ? trunc(value) : rounded;
+}
+
+static bool font_smoothing_allowed(void) {
+    static int allowed = -1;
+    if (allowed < 0) {
+        CFPropertyListRef value = CFPreferencesCopyAppValue(CFSTR("AppleFontSmoothing"), kCFPreferencesCurrentApplication);
+        allowed = 1;
+        if (value) {
+            int number = 1;
+            if (CFGetTypeID(value) == CFNumberGetTypeID() && CFNumberGetValue(value, kCFNumberIntType, &number)) {
+                allowed = number != 0;
+            }
+            CFRelease(value);
+        }
+    }
+    return allowed;
+}
+
+static int glyph_dilation(double r, double g, double b) {
+    if (!font_smoothing_allowed()) return 0;
+    double luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    int level = (int)floor(4 * luminance + 0.5);
+    return level < 0 ? 0 : (level > 4 ? 4 : level);
+}
+
+static void draw_run_mask(ZPHost *host, CTRunRef run, CGPoint origin, double r, double g, double b, double a) {
+    CGContextRef canvas = host->canvas;
+    CFIndex count = CTRunGetGlyphCount(run);
+    if (count <= 0) return;
+    CTFontRef font = CFDictionaryGetValue(CTRunGetAttributes(run), kCTFontAttributeName);
+    CGGlyph *glyphs = malloc(sizeof(CGGlyph) * count);
+    CGPoint *positions = malloc(sizeof(CGPoint) * count);
+    CGPoint *device = malloc(sizeof(CGPoint) * count);
+    CGRect *rects = malloc(sizeof(CGRect) * count);
+    if (!glyphs || !positions || !device || !rects) goto done;
+    CTRunGetGlyphs(run, CFRangeMake(0, 0), glyphs);
+    CTRunGetPositions(run, CFRangeMake(0, 0), positions);
+    CTFontGetBoundingRectsForGlyphs(font, kCTFontOrientationDefault, glyphs, rects, count);
+    // The CTM maps to the bitmap's pixels, with the origin at the bottom left.
+    CGAffineTransform to_device = CGContextGetCTM(canvas);
+    double scale = to_device.a;
+    CGRect bounds = CGRectNull;
+    for (CFIndex i = 0; i < count; i++) {
+        CGPoint point = CGPointApplyAffineTransform(
+            CGPointMake(origin.x + positions[i].x, origin.y + positions[i].y), to_device);
+        // Window::paint_glyph rounds the origin to a quarter pixel across and
+        // a whole pixel down, with halves toward zero.
+        device[i] = CGPointMake(round_half_toward_zero(point.x * zp_subpixel_variants) / zp_subpixel_variants,
+                                round_half_toward_zero(point.y));
+        CGRect glyph = rects[i];
+        if (CGRectIsEmpty(glyph)) continue;
+        CGRect scaled = CGRectMake(device[i].x + glyph.origin.x * scale, device[i].y + glyph.origin.y * scale,
+                                   glyph.size.width * scale, glyph.size.height * scale);
+        bounds = CGRectUnion(bounds, scaled);
+    }
+    if (CGRectIsNull(bounds)) goto done;
+    bounds = CGRectIntegral(CGRectInset(bounds, -2, -2));
+    size_t width = (size_t)bounds.size.width, rows = (size_t)bounds.size.height;
+    uint8_t *bytes = calloc(width * rows, 1);
+    if (!bytes) goto done;
+    CGContextRef mask = CGBitmapContextCreate(bytes, width, rows, 8, width, NULL, kCGImageAlphaOnly);
+    if (mask) {
+        CGContextSetAllowsAntialiasing(mask, true);
+        CGContextSetShouldAntialias(mask, true);
+        CGContextSetAllowsFontSubpixelPositioning(mask, true);
+        CGContextSetShouldSubpixelPositionFonts(mask, true);
+        CGContextSetAllowsFontSubpixelQuantization(mask, false);
+        CGContextSetShouldSubpixelQuantizeFonts(mask, false);
+        int dilation = glyph_dilation(r, g, b);
+        CGContextSetAllowsFontSmoothing(mask, dilation > 0);
+        CGContextSetShouldSmoothFonts(mask, dilation > 0);
+        CGContextSetGrayFillColor(mask, dilation > 0 ? dilation * 0.25 : 0, 1);
+        for (CFIndex i = 0; i < count; i++) {
+            CGContextSaveGState(mask);
+            CGContextTranslateCTM(mask, device[i].x - bounds.origin.x, device[i].y - bounds.origin.y);
+            CGContextScaleCTM(mask, scale, scale);
+            CGPoint zero = CGPointZero;
+            CTFontDrawGlyphs(font, &glyphs[i], &zero, 1, mask);
+            CGContextRestoreGState(mask);
+        }
+        CGContextRelease(mask);
+        // The coverage becomes a gray clip mask for the canvas.
+        CGColorSpaceRef gray = CGColorSpaceCreateDeviceGray();
+        CGDataProviderRef provider = CGDataProviderCreateWithData(NULL, bytes, width * rows, NULL);
+        CGImageRef image = CGImageCreate(width, rows, 8, 8, width, gray, kCGImageAlphaNone, provider, NULL, false,
+                                         kCGRenderingIntentDefault);
+        if (image) {
+            CGRect user = CGRectApplyAffineTransform(bounds, CGAffineTransformInvert(to_device));
+            CGContextSaveGState(canvas);
+            CGContextClipToMask(canvas, user, image);
+            CGContextSetRGBFillColor(canvas, r, g, b, a);
+            CGContextFillRect(canvas, user);
+            CGContextRestoreGState(canvas);
+            CGImageRelease(image);
+        }
+        CGDataProviderRelease(provider);
+        CGColorSpaceRelease(gray);
+    }
+    free(bytes);
+done:
+    free(glyphs);
+    free(positions);
+    free(device);
+    free(rects);
+}
+
+// draw_line_masks draws each run of a line through glyph masks. Color emoji
+// keep Core Text's drawing.
+static void draw_line_masks(ZPHost *host, CTLineRef line, CGPoint origin, double r, double g, double b, double a) {
+    CFArrayRef runs = CTLineGetGlyphRuns(line);
+    for (CFIndex index = 0; index < CFArrayGetCount(runs); index++) {
+        CTRunRef run = CFArrayGetValueAtIndex(runs, index);
+        CFDictionaryRef attributes = CTRunGetAttributes(run);
+        CTFontRef font = CFDictionaryGetValue(attributes, kCTFontAttributeName);
+        if (!font || (CTFontGetSymbolicTraits(font) & kCTFontTraitColorGlyphs)) {
+            CGContextSetTextPosition(host->canvas, origin.x, origin.y);
+            CTRunDraw(run, host->canvas, CFRangeMake(0, 0));
+            continue;
+        }
+        double rr = r, rg = g, rb = b, ra = a;
+        CGColorRef foreground = (CGColorRef)CFDictionaryGetValue(attributes, kCTForegroundColorAttributeName);
+        if (foreground && CGColorGetNumberOfComponents(foreground) == 4) {
+            const CGFloat *components = CGColorGetComponents(foreground);
+            rr = components[0];
+            rg = components[1];
+            rb = components[2];
+            ra = components[3];
+        }
+        draw_run_mask(host, run, origin, rr, rg, rb, ra);
+    }
+}
+
 static int draw_text(ZPHost *host, const char *text, int len, double x, double y,
                      double size, double r, double g, double b, double a, zp_font_kind kind,
                      const zp_text_color *colors, int count) {
@@ -1080,8 +1224,7 @@ static int draw_text(ZPHost *host, const char *text, int len, double x, double y
         CGFloat ascent;
         CTLineGetTypographicBounds(line, &ascent, NULL, NULL);
         CGContextSetRGBFillColor(host->canvas, r, g, b, a);
-        CGContextSetTextPosition(host->canvas, x, host->height - y - ascent);
-        CTLineDraw(line, host->canvas);
+        draw_line_masks(host, line, CGPointMake(x, host->height - y - ascent), r, g, b, a);
         CFRelease(line);
         return 1;
     }

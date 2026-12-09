@@ -15,8 +15,8 @@ const zed_status_label_size = 12.0
 const zed_status_label_top = 7.5
 const zed_status_message_left = 122.0
 // The cursor position and language end this far from the right edge.
-const zed_status_language_right = 202.5
-const zed_status_label_gap = 16.0
+const zed_status_language_right = 202.625
+const zed_status_label_gap = 16.125
 
 enum StatusButton {
 	threads
