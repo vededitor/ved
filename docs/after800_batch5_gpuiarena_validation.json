@@ -1,0 +1,115 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 cd4d5e1",
+    "revision": "cd4d5e103842111e1f0c6f21e4f653c71c4e7b2d",
+    "upstream_modified": false,
+    "executable_sha256": "8d28a849d7fdcc7eff20ef1b9ec8ac3de8aec4c3fae282d83601094f942c0736"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 891,
+      "module": "gpuiarena",
+      "source_path": "crates/gpui/src/arena.rs",
+      "source_blob": "ea5968f84e9cb08dd878e5e09195eb88f587b1ce",
+      "production_functions": 20,
+      "production_comments": 24,
+      "production_lines": 258,
+      "file_sha256": {
+        "gpuiarena/arena.v": "b921fd5fad8fa5f71e9c66bff9a382e419c34be5b6c679c5fd4e4144cf6c11a5",
+        "gpuiarena/behavior_test.v": "768b83cf53360a3f541842fc1e08a2560f4923ec18830be0186dc487d33b7b7c",
+        "gpuiarena/ownership_fixtures/borrow_escape.v.txt": "66f9a37b55e1869006b9f7056fe5439a7a901da5b91769ed3b10e676489da52b",
+        "gpuiarena/ownership_fixtures/box_move.v.txt": "d77d1efe9f192919076f02acf46ad441226fce3f9de5a70c5c714a5d2ec3748c",
+        "gpuiarena/ownership_fixtures/positive.v.txt": "2ddc28dc6778b84eaafcdf0ba676fb8ed6c9f1055456e8e9c70a84039fe14963",
+        "gpuiarena/source_comments.v": "920b352eac9919e9cef6d16c8d02c0beabfb6e5f390ad83dd8ca683b78378ff5"
+      },
+      "checks": [
+        {
+          "label": "gpuiarena_production",
+          "exit_code": 0,
+          "seconds": 2.694,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuiarena_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 2.451,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuiarena_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuiarena_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 4.777,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuiarena_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.039,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuiarena_borrow_escape_compile",
+          "exit_code": 1,
+          "seconds": 0.258,
+          "log_sha256": "c2ae09ad1d0af1880335ce4c7b55c83fb65df89c6e90b160f3a1cd48b5b45cf9",
+          "expected_ownership_diagnostic": "build/after800_batch5_validation/gpuiarena/gpuiarena_borrow_escape.v:7:9: error: cannot return a reference to local storage `boxed`"
+        },
+        {
+          "label": "gpuiarena_box_move_compile",
+          "exit_code": 1,
+          "seconds": 0.284,
+          "log_sha256": "5473ef89a21d16ee111e23df9c3af263b1699ec0470e6b06720214693ca42901",
+          "expected_ownership_diagnostic": "build/after800_batch5_validation/gpuiarena/gpuiarena_box_move.v:9:11: error: use of moved value: `boxed`; move occurs because `boxed` has type `gpuiarena.ArenaBox[u64]`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "gpuiarena_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.046,
+          "log_sha256": "131cc630c531dce1092ca28b312bdac4a0fe6498899d2c6818c667f2acde6828"
+        },
+        {
+          "label": "gpuiarena_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 6,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch5.py": "82d7bf75615a662494a7a9db096d8098ec9e08ab8210656d2a44535e31afd4d2",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/gpuiarena_translation.json": "bb3b30f925b938a770569af462106e2800cfae8e40fa41d165dc9f09b75f101c"
+  }
+}

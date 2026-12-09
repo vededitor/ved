@@ -1,0 +1,299 @@
+{
+  "module": "gpuiarena",
+  "rank": 891,
+  "source_path": "crates/gpui/src/arena.rs",
+  "source_blob": "ea5968f84e9cb08dd878e5e09195eb88f587b1ce",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      258
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for ArenaElement",
+      "source_line": 17,
+      "file": "gpuiarena/arena.v",
+      "symbols": [
+        "ArenaElement.drop"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for Chunk",
+      "source_line": 29,
+      "file": "gpuiarena/arena.v",
+      "symbols": [
+        "Chunk.drop"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl Chunk",
+      "source_line": 40,
+      "file": "gpuiarena/arena.v",
+      "symbols": [
+        "new_chunk"
+      ]
+    },
+    {
+      "rust": "allocate",
+      "rust_owner": "impl Chunk",
+      "source_line": 55,
+      "file": "gpuiarena/arena.v",
+      "symbols": [
+        "allocate"
+      ]
+    },
+    {
+      "rust": "reset",
+      "rust_owner": "impl Chunk",
+      "source_line": 76,
+      "file": "gpuiarena/arena.v",
+      "symbols": [
+        "reset"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for Arena",
+      "source_line": 91,
+      "file": "gpuiarena/arena.v",
+      "symbols": [
+        "Arena.drop"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl Arena",
+      "source_line": 97,
+      "file": "gpuiarena/arena.v",
+      "symbols": [
+        "new",
+        "new_with_adapters"
+      ]
+    },
+    {
+      "rust": "capacity",
+      "rust_owner": "impl Arena",
+      "source_line": 109,
+      "file": "gpuiarena/arena.v",
+      "symbols": [
+        "capacity"
+      ]
+    },
+    {
+      "rust": "begin_scope",
+      "rust_owner": "impl Arena",
+      "source_line": 113,
+      "file": "gpuiarena/arena.v",
+      "symbols": [
+        "begin_scope"
+      ]
+    },
+    {
+      "rust": "end_scope",
+      "rust_owner": "impl Arena",
+      "source_line": 120,
+      "file": "gpuiarena/arena.v",
+      "symbols": [
+        "end_scope"
+      ]
+    },
+    {
+      "rust": "clear",
+      "rust_owner": "impl Arena",
+      "source_line": 133,
+      "file": "gpuiarena/arena.v",
+      "symbols": [
+        "clear"
+      ]
+    },
+    {
+      "rust": "force_clear",
+      "rust_owner": "impl Arena",
+      "source_line": 150,
+      "file": "gpuiarena/arena.v",
+      "symbols": [
+        "force_clear"
+      ]
+    },
+    {
+      "rust": "alloc",
+      "rust_owner": "impl Arena",
+      "source_line": 161,
+      "file": "gpuiarena/arena.v",
+      "symbols": [
+        "Arena.alloc",
+        "allocate_value"
+      ]
+    },
+    {
+      "rust": "inner_writer",
+      "rust_owner": "impl Arena",
+      "source_line": 163,
+      "file": "gpuiarena/arena.v",
+      "symbols": [
+        "inner_writer"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl Arena",
+      "source_line": 170,
+      "file": "gpuiarena/arena.v",
+      "symbols": [
+        "drop_value"
+      ]
+    },
+    {
+      "rust": "allocate_next_chunk",
+      "rust_owner": "impl Arena",
+      "source_line": 195,
+      "file": "gpuiarena/arena.v",
+      "symbols": [
+        "allocate_next_chunk"
+      ]
+    },
+    {
+      "rust": "map",
+      "rust_owner": "impl<T: ?Sized> ArenaBox<T>",
+      "source_line": 225,
+      "file": "gpuiarena/arena.v",
+      "symbols": [
+        "ArenaBox.map",
+        "map_box"
+      ]
+    },
+    {
+      "rust": "validate",
+      "rust_owner": "impl<T: ?Sized> ArenaBox<T>",
+      "source_line": 233,
+      "file": "gpuiarena/arena.v",
+      "symbols": [
+        "validate"
+      ]
+    },
+    {
+      "rust": "deref",
+      "rust_owner": "impl<T: ?Sized> Deref for ArenaBox<T>",
+      "source_line": 245,
+      "file": "gpuiarena/arena.v",
+      "symbols": [
+        "deref"
+      ]
+    },
+    {
+      "rust": "deref_mut",
+      "rust_owner": "impl<T: ?Sized> DerefMut for ArenaBox<T>",
+      "source_line": 253,
+      "file": "gpuiarena/arena.v",
+      "symbols": [
+        "deref_mut"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 32,
+      "text": "// SAFETY: This succeeded during allocation."
+    },
+    {
+      "source_line": 41,
+      "text": "// this only fails if chunk_size is unreasonably huge"
+    },
+    {
+      "source_line": 56,
+      "text": "// Compute the allocation bounds in integer address space so that the"
+    },
+    {
+      "source_line": 57,
+      "text": "// bounds check happens before any pointer offsetting. Offsetting a"
+    },
+    {
+      "source_line": 58,
+      "text": "// pointer past the end of its allocation is undefined behavior even if"
+    },
+    {
+      "source_line": 59,
+      "text": "// the result is never dereferenced (as happens on the chunk-spill"
+    },
+    {
+      "source_line": 60,
+      "text": "// path), so `ptr::add` cannot be used until we know the result stays"
+    },
+    {
+      "source_line": 61,
+      "text": "// in bounds. `checked_add` also handles the documented case where"
+    },
+    {
+      "source_line": 62,
+      "text": "// `align_offset` returns `usize::MAX`."
+    },
+    {
+      "source_line": 113,
+      "text": "/// Marks the start of a scope (e.g. a window draw) whose allocations must stay"
+    },
+    {
+      "source_line": 114,
+      "text": "/// live until the scope ends, even if `clear` is called by a nested scope in"
+    },
+    {
+      "source_line": 115,
+      "text": "/// the meantime."
+    },
+    {
+      "source_line": 120,
+      "text": "/// Ends the innermost scope started with `begin_scope`."
+    },
+    {
+      "source_line": 121,
+      "text": "///"
+    },
+    {
+      "source_line": 122,
+      "text": "/// Panics if no scope is active: an unbalanced `end_scope` would let `clear`"
+    },
+    {
+      "source_line": 123,
+      "text": "/// run while an enclosing scope still references arena memory, which is"
+    },
+    {
+      "source_line": 124,
+      "text": "/// exactly the use-after-free this bookkeeping exists to prevent, so failing"
+    },
+    {
+      "source_line": 125,
+      "text": "/// loudly here is preferable."
+    },
+    {
+      "source_line": 133,
+      "text": "/// Drops all allocations and resets the arena, unless a scope is still active."
+    },
+    {
+      "source_line": 134,
+      "text": "///"
+    },
+    {
+      "source_line": 135,
+      "text": "/// When a draw triggers a nested draw (e.g. re-entrant window procedure"
+    },
+    {
+      "source_line": 136,
+      "text": "/// invocations on Windows, or opening a window from within a draw), the nested"
+    },
+    {
+      "source_line": 137,
+      "text": "/// draw's clear must not free memory the outer draw still references, so it is"
+    },
+    {
+      "source_line": 138,
+      "text": "/// deferred: the outer draw's own clear will drop both draws' allocations."
+    }
+  ],
+  "integration_boundaries": [
+    "Native allocator and logger adapters; generic values stored in actual aligned chunks with ownership intrinsic destruction."
+  ]
+}

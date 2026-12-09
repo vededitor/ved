@@ -1,0 +1,9 @@
+module main
+import gpuiarena
+fn value(input u64) u64 { return input }
+fn escape() &u64 {
+	mut arena := gpuiarena.new(64)
+	boxed := arena.alloc[u64, u64](7, value)
+	return boxed.deref()
+}
+fn main() { println(*escape()) }
