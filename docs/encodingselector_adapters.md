@@ -1,0 +1,9 @@
+# Encoding selector with UI2
+
+Rank 962's registration, toggle restrictions and messages, encoding list, matching orchestration, index clamping, labels, confirmation and dismissal are implemented. `Ui2SelectorView` and `Ui2ListItem` carry the exact key context, picker identity, inset/sparse style, selected state, current suffix and highlight positions. `Ui2Renderer` is the typed native renderer boundary; its missing adapter returns errors. No Rust UI backend is used.
+
+`WorkspaceHost` supplies the active buffer and project flags and retains buffer ownership in the modal-opening closure. `PickerHost` supplies encoding lookup, reload, notifications and dismissal. A strong Arc retains the buffer; a Weak reference reaches the selector without extending its lifetime. Dismissal upgrades the Weak handle and does nothing when it expired.
+
+`update_matches` returns an owned task containing the query and a shared immutable candidate array. The host can run it on its background executor, then transfer the results to `apply_matches` on the UI2 picker thread. Empty queries produce every candidate locally. Nonempty queries call `FuzzyHost` with the exact source boolean arguments and limit; no simplified fuzzy algorithm is substituted. `apply_matches` clamps the old index to the new saturating last index and notifies. The host must discard completion if its picker target has expired, matching the source weak task update.
+
+`available_encodings` preserves all 38 encoding_rs canonical names and sorts them by name. REPLACEMENT and X_USER_DEFINED remain excluded. Tests cover restriction precedence, complete/sorted choices, task results and selection clamp, current labels/highlights, reload, dismissal and expired weak targets. Actual decoding/reloading and native UI attachment remain sibling integrations.

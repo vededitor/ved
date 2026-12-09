@@ -1,0 +1,11 @@
+# GPUI facade translated to V and UI2
+
+Rank 958 is primarily a declaration/reexport facade. `AppContext` and `VisualContext` callback records translate its generic contracts; consuming callback wrappers model Rust `FnOnce`, explicit lifetime-bearing entity borrows retain host lifetime relationships, and `Reservation` is an `Owned` marker even though its ID is scalar. The source's implemented operations—reservation ID access and blanket global set/update/default-update—are executable V functions. Global updates remove the owned value during a callback and restore it afterward, preventing nested leases.
+
+UI2 provides native windows, rendering, focus and platform services. `Ui2App`, `Ui2Window`, entity handles, background tasks and context callback records are typed integration contracts. An actual host must implement entity storage, exclusive leases, callback lifetimes and scheduling. There is no Rust UI runtime or hidden no-op implementation. Result-returning visual contexts use V `!T`; generic callback records replace Rust generic trait methods and associated Result families. Entity and render constraints remain host contracts because the selected source only declares them.
+
+`exports.v` records each source module/reexport and its V import or missing adapter. V has no Rust-style wildcard reexports, so downstream code imports the indicated modules explicitly. Test/property/hot-reload and documentation-only exports remain conditional host capabilities. The private sealed marker and event-emitter type association carry no runtime work. `GpuSpecs` retains all fields with owned strings and explicit cloning.
+
+Focused tests execute generic global leases, defaults, replacement, reservation IDs and GPU-spec cloning. These tests do not instantiate an entire editor context or native UI2 window. Ownership controls verify that inserting an owned global consumes it.
+
+Current upstream V emitted invalid C (`*_unknown` types) for unused generic interfaces with the strict `-no-skip-unused` gate. Typed generic callback records avoid that compiler limitation while preserving concrete type signatures. `Reservation` owns its `EntitySlot` payload; an attached entity-map slot supplies its actual resource owner/Drop behavior through `reserve_slot`, while `reserve` provides the explicit ID-only fixture slot.

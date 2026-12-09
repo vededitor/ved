@@ -1,0 +1,9 @@
+module main
+import utilmacros
+import os
+fn main() {
+ input := utilmacros.FunctionDefinition{ name: 'test_simple', body: 'println("body")' }
+ emitted := utilmacros.perf(&[]utilmacros.PerfArgument{}, input, true) or { panic(err) }
+ text := 'module main\nimport utilmacros\nimport os\nfn ${emitted[0].v_name()}() {\n${emitted[0].body}\n}\nfn ${emitted[1].v_name()}() {\n${emitted[1].body}\n}\nfn main() {\n${emitted[0].v_name()}()\n${emitted[1].v_name()}()\n}\n'
+ os.write_file('build/group_c_checks/macro_emitted.v', text) or { panic(err) }
+}

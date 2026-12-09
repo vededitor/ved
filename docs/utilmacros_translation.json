@@ -1,0 +1,618 @@
+{
+  "module": "utilmacros",
+  "rank": 968,
+  "source_path": "crates/util_macros/src/util_macros.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "23e35af044a70e921019ac28871f85e7fdf9099f",
+  "production_ranges": [
+    [
+      1,
+      285
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "path",
+      "rust_owner": "free",
+      "source_line": 23,
+      "file": "utilmacros/macros.v",
+      "symbols": [
+        "path"
+      ]
+    },
+    {
+      "rust": "uri",
+      "rust_owner": "free",
+      "source_line": 54,
+      "file": "utilmacros/macros.v",
+      "symbols": [
+        "uri"
+      ]
+    },
+    {
+      "rust": "line_endings",
+      "rust_owner": "free",
+      "source_line": 80,
+      "file": "utilmacros/macros.v",
+      "symbols": [
+        "line_endings"
+      ]
+    },
+    {
+      "rust": "parse_into",
+      "rust_owner": "impl PerfArgs",
+      "source_line": 108,
+      "file": "utilmacros/macros.v",
+      "symbols": [
+        "PerfArgs.parse_into"
+      ]
+    },
+    {
+      "rust": "perf",
+      "rust_owner": "free",
+      "source_line": 184,
+      "file": "utilmacros/macros.v",
+      "symbols": [
+        "perf"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 8,
+      "text": "/// A macro used in tests for cross-platform path string literals in tests. On Windows it replaces",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 9,
+      "text": "/// `/` with `\\\\` and adds `C:` to the beginning of absolute paths. On other platforms, the path is",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 10,
+      "text": "/// returned unmodified.",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 11,
+      "text": "///",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 12,
+      "text": "/// # Example",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 13,
+      "text": "/// ```rust",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 14,
+      "text": "/// use util_macros::path;",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 15,
+      "text": "///",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 16,
+      "text": "/// let path = path!(\"/Users/user/file.txt\");",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 17,
+      "text": "/// #[cfg(target_os = \"windows\")]",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 18,
+      "text": "/// assert_eq!(path, \"C:\\\\Users\\\\user\\\\file.txt\");",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 19,
+      "text": "/// #[cfg(not(target_os = \"windows\"))]",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 20,
+      "text": "/// assert_eq!(path, \"/Users/user/file.txt\");",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 21,
+      "text": "/// ```",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 40,
+      "text": "/// This macro replaces the path prefix `file:///` with `file:///C:/` for Windows.",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 41,
+      "text": "/// But if the target OS is not Windows, the URI is returned as is.",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 42,
+      "text": "///",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 43,
+      "text": "/// # Example",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 44,
+      "text": "/// ```rust",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 45,
+      "text": "/// use util_macros::uri;",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 46,
+      "text": "///",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 47,
+      "text": "/// let uri = uri!(\"file:///path/to/file\");",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 48,
+      "text": "/// #[cfg(target_os = \"windows\")]",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 49,
+      "text": "/// assert_eq!(uri, \"file:///C:/path/to/file\");",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 50,
+      "text": "/// #[cfg(not(target_os = \"windows\"))]",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 51,
+      "text": "/// assert_eq!(uri, \"file:///path/to/file\");",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 52,
+      "text": "/// ```",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 66,
+      "text": "/// This macro replaces the line endings `\\n` with `\\r\\n` for Windows.",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 67,
+      "text": "/// But if the target OS is not Windows, the line endings are returned as is.",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 68,
+      "text": "///",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 69,
+      "text": "/// # Example",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 70,
+      "text": "/// ```rust",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 71,
+      "text": "/// use util_macros::line_endings;",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 72,
+      "text": "///",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 73,
+      "text": "/// let text = line_endings!(\"Hello\\nWorld\");",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 74,
+      "text": "/// #[cfg(target_os = \"windows\")]",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 75,
+      "text": "/// assert_eq!(text, \"Hello\\r\\nWorld\");",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 76,
+      "text": "/// #[cfg(not(target_os = \"windows\"))]",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 77,
+      "text": "/// assert_eq!(text, \"Hello\\nWorld\");",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 78,
+      "text": "/// ```",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 92,
+      "text": "/// Inner data for the perf macro.",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 95,
+      "text": "/// How many times to loop a test before rerunning the test binary. If left",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 96,
+      "text": "/// empty, the test harness will auto-determine this value.",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 98,
+      "text": "/// How much this test's results should be weighed when comparing across runs.",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 99,
+      "text": "/// If unspecified, defaults to `WEIGHT_DEFAULT` (50).",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 101,
+      "text": "/// How relevant a benchmark is to overall performance. See docs on the enum",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 102,
+      "text": "/// for details. If unspecified, `Average` is selected.",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 108,
+      "text": "/// Parses attribute arguments into a `PerfArgs`.",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 119,
+      "text": "// This shouldn't be specified manually, but oh well.",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 132,
+      "text": "/// Marks a test as perf-sensitive, to be triaged when checking the performance",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 133,
+      "text": "/// of a build. This also automatically applies `#[test]`.",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 134,
+      "text": "///",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 135,
+      "text": "/// # Usage",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 136,
+      "text": "/// Applying this attribute to a test marks it as average importance by default.",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 137,
+      "text": "/// There are 5 levels of importance (`Critical`, `Important`, `Average`, `Iffy`,",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 138,
+      "text": "/// `Fluff`); see the documentation on `Importance` for details. Add the importance",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 139,
+      "text": "/// as a parameter to override the default (e.g. `#[perf(important)]`).",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 140,
+      "text": "///",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 141,
+      "text": "/// Each test also has a weight factor. This is irrelevant on its own, but is considered",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 142,
+      "text": "/// when comparing results across different runs. By default, this is set to 50;",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 143,
+      "text": "/// pass `weight = n` as a parameter to override this. Note that this value is only",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 144,
+      "text": "/// relevant within its importance category.",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 145,
+      "text": "///",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 146,
+      "text": "/// By default, the number of iterations when profiling this test is auto-determined.",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 147,
+      "text": "/// If this needs to be overwritten, pass the desired iteration count as a parameter",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 148,
+      "text": "/// (`#[perf(iterations = n)]`). Note that the actual profiler may still run the test",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 149,
+      "text": "/// an arbitrary number times; this flag just sets the number of executions before the",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 150,
+      "text": "/// process is restarted and global state is reset.",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 151,
+      "text": "///",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 152,
+      "text": "/// This attribute should probably not be applied to tests that do any significant",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 153,
+      "text": "/// disk IO, as locks on files may not be released in time when repeating a test many",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 154,
+      "text": "/// times. This might lead to spurious failures.",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 155,
+      "text": "///",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 156,
+      "text": "/// # Examples",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 157,
+      "text": "/// ```rust",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 158,
+      "text": "/// use util_macros::perf;",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 159,
+      "text": "///",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 160,
+      "text": "/// #[perf]",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 161,
+      "text": "/// fn generic_test() {",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 162,
+      "text": "///     // Test goes here.",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 163,
+      "text": "/// }",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 164,
+      "text": "///",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 165,
+      "text": "/// #[perf(fluff, weight = 30)]",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 166,
+      "text": "/// fn cold_path_test() {",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 167,
+      "text": "///     // Test goes here.",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 168,
+      "text": "/// }",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 169,
+      "text": "/// ```",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 170,
+      "text": "///",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 171,
+      "text": "/// This also works with `#[gpui::test]`s, though in most cases it shouldn't",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 172,
+      "text": "/// be used with automatic iterations.",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 173,
+      "text": "/// ```rust,ignore",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 174,
+      "text": "/// use util_macros::perf;",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 175,
+      "text": "///",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 176,
+      "text": "/// #[perf(iterations = 1, critical)]",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 177,
+      "text": "/// #[gpui::test]",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 178,
+      "text": "/// fn oneshot_test(_cx: &mut gpui::TestAppContext) {",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 179,
+      "text": "///     // Test goes here.",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 180,
+      "text": "/// }",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 181,
+      "text": "/// ```",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 207,
+      "text": "// Make the ident obvious when calling, for the test parser.",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 208,
+      "text": "// Also set up values for the second metadata-returning \"test\".",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 217,
+      "text": "// We don't want any nonsense if the original test had a weird signature.",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 222,
+      "text": "// Make the test loop as the harness instructs it to.",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 224,
+      "text": "// The perf harness will pass us the value in an env var. Even if we",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 225,
+      "text": "// have a preset value, just do this to keep the code paths unified.",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 235,
+      "text": "// This function's job is to just print some relevant info to stdout,",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 236,
+      "text": "// based on the params this attr is passed. It's not an actual test.",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 237,
+      "text": "// Since we use a custom attr set on our metadata fn, it shouldn't",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 238,
+      "text": "// cause problems with xfail tests.",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 258,
+      "text": "// The real test.",
+      "file": "utilmacros/source_comments.v"
+    },
+    {
+      "source_line": 265,
+      "text": "// The fake test.",
+      "file": "utilmacros/source_comments.v"
+    }
+  ],
+  "status": "completed"
+}

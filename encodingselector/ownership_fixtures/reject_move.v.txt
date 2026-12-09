@@ -1,0 +1,11 @@
+module main
+import encodingselector
+import sync.arc
+fn main() {
+ selector := encodingselector.new(arc.new(encodingselector.BufferHandle{id: 1}), 2, 3, 4)
+ task := selector.delegate.update_matches(''.to_owned())
+ host := encodingselector.FuzzyHost(encodingselector.MissingFuzzyHost{})
+ matches := task.run(&host)
+ println(matches.len)
+ println(task.run(&host).len)
+}

@@ -1,0 +1,8 @@
+module main
+import gpuifacade
+fn insert(reservation gpuifacade.Reservation[int]) { println(reservation.entity_id().value) }
+fn main() {
+ reservation := gpuifacade.reserve[int](gpuifacade.EntityId{value: 1})
+ insert(reservation)
+ println(reservation.entity_id().value)
+}

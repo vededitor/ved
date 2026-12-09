@@ -1,0 +1,8 @@
+module main
+import diagnosticstool
+fn consume(tool diagnosticstool.DiagnosticsTool) { println(tool.initial_title(none)) }
+fn main() {
+	tool := diagnosticstool.new(diagnosticstool.ProjectHandle{ id: 1 })
+	consume(tool)
+	println(tool.initial_title(none))
+}

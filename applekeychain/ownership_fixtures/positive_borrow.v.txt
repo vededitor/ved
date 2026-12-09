@@ -1,0 +1,10 @@
+module main
+import applekeychain
+fn observe(credentials &applekeychain.Credentials) int { return credentials.password.len }
+fn main() {
+	credentials := applekeychain.Credentials{ account: 'alice'.to_owned(), password: [u8(1),2] }
+	assert observe(&credentials) == 2
+	assert observe(&credentials) == 2
+	copy := credentials.clone()
+	assert copy.account == credentials.account
+}

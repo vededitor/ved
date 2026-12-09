@@ -1,0 +1,7 @@
+module main
+import utilmacros
+fn main() {
+	input := utilmacros.FunctionDefinition{ name: 'test_case'.to_owned(), body: 'assert true'.to_owned() }
+	_ := utilmacros.perf(&[]utilmacros.PerfArgument{}, input, false) or { panic(err) }
+	println(input.name)
+}

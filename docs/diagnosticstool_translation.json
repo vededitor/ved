@@ -1,0 +1,301 @@
+{
+  "module": "diagnosticstool",
+  "rank": 967,
+  "source_path": "crates/agent/src/tools/diagnostics_tool.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "4b54e3bc83046b270f17a9f93261a39eb2d4fcd0",
+  "production_ranges": [
+    [
+      1,
+      258
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl DiagnosticsTool",
+      "source_line": 65,
+      "file": "diagnosticstool/diagnostics_tool.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "with_cancellation",
+      "rust_owner": "free",
+      "source_line": 70,
+      "file": "diagnosticstool/diagnostics_tool.v",
+      "symbols": [
+        "with_cancellation"
+      ]
+    },
+    {
+      "rust": "freshness_message",
+      "rust_owner": "free",
+      "source_line": 79,
+      "file": "diagnosticstool/diagnostics_tool.v",
+      "symbols": [
+        "freshness_message"
+      ]
+    },
+    {
+      "rust": "pull_diagnostics",
+      "rust_owner": "free",
+      "source_line": 87,
+      "file": "diagnosticstool/diagnostics_tool.v",
+      "symbols": [
+        "pull_diagnostics"
+      ]
+    },
+    {
+      "rust": "kind",
+      "rust_owner": "impl AgentTool for DiagnosticsTool",
+      "source_line": 141,
+      "file": "diagnosticstool/diagnostics_tool.v",
+      "symbols": [
+        "kind"
+      ]
+    },
+    {
+      "rust": "initial_title",
+      "rust_owner": "impl AgentTool for DiagnosticsTool",
+      "source_line": 145,
+      "file": "diagnosticstool/diagnostics_tool.v",
+      "symbols": [
+        "DiagnosticsTool.initial_title"
+      ]
+    },
+    {
+      "rust": "run",
+      "rust_owner": "impl AgentTool for DiagnosticsTool",
+      "source_line": 160,
+      "file": "diagnosticstool/diagnostics_tool.v",
+      "symbols": [
+        "DiagnosticsTool.run"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 16,
+      "text": "/// Get errors and warnings for the project or a specific file.",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 17,
+      "text": "///",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 18,
+      "text": "/// This tool can be invoked after a series of edits to determine if further edits are necessary, or if the user asks to fix errors or warnings in their codebase.",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 19,
+      "text": "///",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 20,
+      "text": "/// When a path is provided, shows all diagnostics for that specific file.",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 21,
+      "text": "/// When no path is provided, shows a summary of error and warning counts for all files in the project.",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 22,
+      "text": "///",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 23,
+      "text": "/// This tool attempts to refresh diagnostics before returning.",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 24,
+      "text": "/// If refreshing diagnostics fails (for example, if the language server does not support pull-based diagnostics), it will return any diagnostics already present.",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 25,
+      "text": "/// Note that, in this case, the results may be out-of-date, and may or may not reflect the most recent edits.",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 26,
+      "text": "/// If this happens, do not attempt to re-run this tool in the hope that refreshing will later succeed. Failures are typically persistent.",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 27,
+      "text": "///",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 28,
+      "text": "/// <example>",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 29,
+      "text": "/// To get diagnostics for a specific file:",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 30,
+      "text": "/// {",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 31,
+      "text": "///     \"path\": \"src/main.rs\"",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 32,
+      "text": "/// }",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 33,
+      "text": "///",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 34,
+      "text": "/// To get a project-wide diagnostic summary:",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 35,
+      "text": "/// {}",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 36,
+      "text": "/// </example>",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 37,
+      "text": "///",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 38,
+      "text": "/// <guidelines>",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 39,
+      "text": "/// - If you think you can fix a diagnostic, make 1-2 attempts and then give up.",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 40,
+      "text": "/// - Don't remove code you've generated just because you can't fix an error. The user can help you fix it.",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 41,
+      "text": "/// </guidelines>",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 44,
+      "text": "/// The path to get diagnostics for. If not provided, returns a project-wide summary.",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 45,
+      "text": "///",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 46,
+      "text": "/// This path should never be absolute, and the first component",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 47,
+      "text": "/// of the path should always be a root directory in a project.",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 48,
+      "text": "///",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 49,
+      "text": "/// <example>",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 50,
+      "text": "/// If the project has the following root directories:",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 51,
+      "text": "///",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 52,
+      "text": "/// - lorem",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 53,
+      "text": "/// - ipsum",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 54,
+      "text": "///",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 55,
+      "text": "/// If you wanna access diagnostics for `dolor.txt` in `ipsum`, you should use the path `ipsum/dolor.txt`.",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 56,
+      "text": "/// </example>",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 87,
+      "text": "/// Attempt to pull fresh diagnostics from the LSP before reading them.",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 88,
+      "text": "///",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 89,
+      "text": "/// Returns `Ok(true)` if diagnostics were successfully refreshed,",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 90,
+      "text": "/// `Ok(false)` if the pull failed (callers should fall through to",
+      "file": "diagnosticstool/source_comments.v"
+    },
+    {
+      "source_line": 91,
+      "text": "/// read cached diagnostics), or `Err` if cancelled by the user.",
+      "file": "diagnosticstool/source_comments.v"
+    }
+  ],
+  "status": "completed"
+}

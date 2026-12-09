@@ -1,0 +1,42 @@
+{
+  "compiler_version": "V 0.5.3 fca6049",
+  "source_revision": "fca6049f1e062f4e6324899232b86f85faf55c64",
+  "source_repository": "https://github.com/vlang/v",
+  "source_worktree_clean": true,
+  "source_latest_at_build_start": true,
+  "source_patches": [],
+  "build_flags": [
+    "-prod",
+    "-d",
+    "ownership",
+    "-gc",
+    "none",
+    "-prealloc",
+    "-parallel-cc"
+  ],
+  "c_compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "build_worker_count": 2,
+  "build_exit_code": 0,
+  "executable_sha256": "eb8ac1d370fe31c13976908f04e16ce46a1a799427278cef3ecc9cd3ddf7a21f",
+  "executable_size": 24370464,
+  "executable_built_at_utc": "2026-12-09T18:51:57.411794+00:00",
+  "positive_ownership_smoke": {
+    "compile_exit_code": 0,
+    "run_exit_code": 0
+  },
+  "negative_ownership_smoke": {
+    "compile_exit_code": 1,
+    "diagnostic": "use of moved value: first"
+  },
+  "post_build_upstream_observation": {
+    "head": "c00a5a5a0cd7efa144db7195479edbd1cf7988ae",
+    "commits_ahead": 2,
+    "comparison_url": "https://github.com/vlang/v/compare/fca6049f1e062f4e6324899232b86f85faf55c64...c00a5a5a0cd7efa144db7195479edbd1cf7988ae",
+    "changes": [
+      "vlib/v/meta/materialize.v",
+      "vlib/v/skills/v-lang/SKILL.md",
+      "vlib/v/skills/v-lang/generic_raw_pointer_callback_test.v"
+    ],
+    "review": "The source was the current upstream head when this production build started. Upstream advanced during the build. The two later commits fix $comptime map/native-array materialization and a documentation example/test; they do not change the ownership checker. The new translation batch does not use $comptime evaluator materialization."
+  }
+}

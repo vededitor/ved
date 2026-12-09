@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 fca6049",
+    "revision": "fca6049f1e062f4e6324899232b86f85faf55c64",
+    "upstream_modified": false,
+    "executable_sha256": "eb8ac1d370fe31c13976908f04e16ce46a1a799427278cef3ecc9cd3ddf7a21f"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 962,
+      "module": "encodingselector",
+      "source_path": "crates/encoding_selector/src/encoding_selector.rs",
+      "source_blob": "d11153ed6dd2431017154650b3d9e60ba92d7a55",
+      "production_functions": 18,
+      "production_comments": 26,
+      "production_lines": 330,
+      "file_sha256": {
+        "encodingselector/ownership_fixtures/positive.v.txt": "c2bd072b7779e10677018fa7b83d2bd66d607b5b8f3198ef87f3aa328d9ef7a9",
+        "encodingselector/ownership_fixtures/reject_move.v.txt": "acee685d7e37ac7fb04933008a70d83e869a3e1ae88dccb2be7ac9b696296c3e",
+        "encodingselector/selector.v": "9ba7b38c4dfc81a2e2c99558ea4fa280a5147e0254fd6b203f445c80c24b2f83",
+        "encodingselector/selector_test.v": "0092a5d0c036b91f49bb7b900f1b632312e3b29a5b176f7b231d567f0b731b18",
+        "encodingselector/source_comments.v": "17a086e7ff57e28d78a7d51415fcd0b6703cf9a61591dbeb146593d69cf42524"
+      },
+      "checks": [
+        {
+          "label": "encodingselector_production",
+          "exit_code": 0,
+          "seconds": 3.325,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "encodingselector_selector_test_compile",
+          "exit_code": 0,
+          "seconds": 3.447,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "encodingselector_selector_test_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "encodingselector_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.881,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "encodingselector_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "encodingselector_reject_move_compile",
+          "exit_code": 1,
+          "seconds": 0.502,
+          "log_sha256": "a07887a0e13cfd2a97ba58f95cfd6f08bc9f707bf8d57bbed1aa749d32d6540d",
+          "expected_ownership_diagnostic": "build/top1000_next20_validation/encodingselector/encodingselector_reject_move.v:10:10: error: use of moved value: `task`; move occurs because `task` has type `encodingselector.MatchTask`, which does not implement `Copy`; value moved into function `encodingselector.MatchTask.run`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_next20.py": "da90c2c741cd82a5e3f51742a09abae35c2d19902a81c22ae28fee427f7b4c4d",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_next20_selection.json": "898a9f03c8e6fd8179b622e3c23f13f5dede5a59e6856f45113884ca3f27ccaa",
+    "docs/encodingselector_translation.json": "a3905270c8fb03b4961257f2a517f860d09019fa327fbef9f3fe684827a5b2a0"
+  }
+}

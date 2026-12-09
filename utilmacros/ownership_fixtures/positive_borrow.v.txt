@@ -1,0 +1,12 @@
+module main
+import utilmacros
+fn main() {
+	text := '/root/file'.to_owned()
+	assert utilmacros.path(&text, .windows) == 'C:\\root\\file'
+	assert utilmacros.path(&text, .other) == '/root/file'
+	assert text == '/root/file'
+	input := utilmacros.FunctionDefinition{ name: 'test_case'.to_owned(), body: 'assert true'.to_owned() }
+	copy := input.clone()
+	_ := utilmacros.perf(&[]utilmacros.PerfArgument{}, copy, false) or { panic(err) }
+	assert input.name == 'test_case'
+}

@@ -1,0 +1,9 @@
+module main
+import appledisplaylink
+fn callback() {}
+fn consume(link appledisplaylink.DisplayLink) { println(link.is_paused()) }
+fn main() {
+	link := appledisplaylink.new_paused(appledisplaylink.MainThreadMarker{}, appledisplaylink.create_native_placeholder, callback)
+	consume(link)
+	println(link.is_paused())
+}

@@ -1,0 +1,331 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 fca6049",
+    "revision": "fca6049f1e062f4e6324899232b86f85faf55c64",
+    "upstream_modified": false,
+    "executable_sha256": "eb8ac1d370fe31c13976908f04e16ce46a1a799427278cef3ecc9cd3ddf7a21f"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 965,
+      "module": "appledisplaylink",
+      "source_path": "crates/gpui_apple/src/display_link.rs",
+      "source_blob": "28140bc573aa1dcee70132a9521ac00ab5f435b2",
+      "production_functions": 28,
+      "production_comments": 32,
+      "production_lines": 266,
+      "file_sha256": {
+        "appledisplaylink/display_link.v": "fecca1946d54132d83cd1b51bcda2d1da94b6c33783df6d664c0dd4e12735222",
+        "appledisplaylink/display_link_test.v": "9d03b5edfdfd1862ef96addebcf5a0edccf5a9e467e4542bfe724f816890a731",
+        "appledisplaylink/ownership_fixtures/moved_link.v.txt": "30b5a2b86e26a2e57fbd5597a9616d13e0e20f37f3c3155dd5e444cef36e4c52",
+        "appledisplaylink/ownership_fixtures/positive_borrow.v.txt": "6bc1c4834267f788446d825ce37a3cf4ed9b4a089de90324e0f94d3ad96e0303",
+        "appledisplaylink/source_comments.v": "870c572ce667ecd7d1db2d9115aaa6d760d543de3f13d245760532b1e800292d"
+      },
+      "checks": [
+        {
+          "label": "appledisplaylink_production",
+          "exit_code": 0,
+          "seconds": 2.917,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "appledisplaylink_display_link_test_compile",
+          "exit_code": 0,
+          "seconds": 3.375,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "appledisplaylink_display_link_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "appledisplaylink_display_link_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 6.993,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "appledisplaylink_display_link_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.007,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "appledisplaylink_moved_link_compile",
+          "exit_code": 1,
+          "seconds": 0.359,
+          "log_sha256": "d8df856745deb5566dcef2df45f7efe378a88070724e7369139bd2de1d08d53a",
+          "expected_ownership_diagnostic": "build/top1000_next20_validation/appledisplaylink_applekeychain_diagnosticstool_utilmacros/appledisplaylink_moved_link.v:8:10: error: use of moved value: `link`; move occurs because `link` has type `appledisplaylink.DisplayLink`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "appledisplaylink_positive_borrow_compile",
+          "exit_code": 0,
+          "seconds": 2.066,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "appledisplaylink_positive_borrow_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 966,
+      "module": "applekeychain",
+      "source_path": "crates/gpui_apple/src/keychain.rs",
+      "source_blob": "a40eafcf2032a3cae4282e822a0354fb63aaf51c",
+      "production_functions": 8,
+      "production_comments": 18,
+      "production_lines": 209,
+      "file_sha256": {
+        "applekeychain/keychain.v": "bfc2451e73bbf39e4e28c4edb8a3d595c4dd6795f6aca06bf7bfb9965c0dc3e4",
+        "applekeychain/keychain_test.v": "9ba2463848b7ed6ffd82333629aeeb995a02a7c6594fd769cf88b22fb42a6154",
+        "applekeychain/ownership_fixtures/moved_credentials.v.txt": "d10a79a4b07afe2b1fcf3589a031ba030fdcbb8b3e05f845bd87a9979fceea61",
+        "applekeychain/ownership_fixtures/positive_borrow.v.txt": "fd299da7807d37072432fd406804f8524c6b93d09f1023118f998a2a218cf2ad",
+        "applekeychain/source_comments.v": "6057a7ffaca3eab04e1c72efdd246ac3d8099aa1175649bc267f793cf66e9b2f"
+      },
+      "checks": [
+        {
+          "label": "applekeychain_production",
+          "exit_code": 0,
+          "seconds": 2.276,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "applekeychain_keychain_test_compile",
+          "exit_code": 0,
+          "seconds": 2.666,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "applekeychain_keychain_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "applekeychain_keychain_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 6.631,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "applekeychain_keychain_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.011,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "applekeychain_moved_credentials_compile",
+          "exit_code": 1,
+          "seconds": 0.374,
+          "log_sha256": "67ef32cfa43d95359f054fcd1cabc5ba3ef7296abdb8f8841eb2d6a462e75c14",
+          "expected_ownership_diagnostic": "build/top1000_next20_validation/appledisplaylink_applekeychain_diagnosticstool_utilmacros/applekeychain_moved_credentials.v:7:10: error: use of moved value: `credentials`; move occurs because `credentials` has type `applekeychain.Credentials`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "applekeychain_positive_borrow_compile",
+          "exit_code": 0,
+          "seconds": 2.405,
+          "log_sha256": "c036d57e93cb9ba56129701c8f9ce449448bca80980145b3445c8fb1e0a3e5aa"
+        },
+        {
+          "label": "applekeychain_positive_borrow_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 967,
+      "module": "diagnosticstool",
+      "source_path": "crates/agent/src/tools/diagnostics_tool.rs",
+      "source_blob": "4b54e3bc83046b270f17a9f93261a39eb2d4fcd0",
+      "production_functions": 7,
+      "production_comments": 44,
+      "production_lines": 258,
+      "file_sha256": {
+        "diagnosticstool/diagnostics_tool.v": "125caf7367de9df1c344edf75c6551e23c8e180fcf1a549d9d3c1831678ad95b",
+        "diagnosticstool/diagnostics_tool_test.v": "6cc43582acb0066afe229f6b16b6a22d018b78503357ba87a2acd7be386f69de",
+        "diagnosticstool/ownership_fixtures/moved_tool.v.txt": "8be8038ed9af3be98289e5d28f6d9c15b35495300b54b6b9cbc99d1da7652627",
+        "diagnosticstool/ownership_fixtures/positive_borrow.v.txt": "85ea0d0796a2f49dc8afd638c226a929eb19df9f6cc9e5d5fe3b1888ab4565c1",
+        "diagnosticstool/source_comments.v": "27ca78ddff6c18e6ff2eecefe110a703eaf5ebc3ec88d17dab47ece082fe47fa"
+      },
+      "checks": [
+        {
+          "label": "diagnosticstool_production",
+          "exit_code": 0,
+          "seconds": 5.156,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "diagnosticstool_diagnostics_tool_test_compile",
+          "exit_code": 0,
+          "seconds": 4.637,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "diagnosticstool_diagnostics_tool_test_run",
+          "exit_code": 0,
+          "seconds": 0.004,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "diagnosticstool_diagnostics_tool_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 11.773,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "diagnosticstool_diagnostics_tool_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.009,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "diagnosticstool_moved_tool_compile",
+          "exit_code": 1,
+          "seconds": 0.634,
+          "log_sha256": "a395ed9c55a805b49e232448a2de43d8133fa805f3d3fb8b18da93e9d85be45d",
+          "expected_ownership_diagnostic": "build/top1000_next20_validation/appledisplaylink_applekeychain_diagnosticstool_utilmacros/diagnosticstool_moved_tool.v:7:10: error: use of moved value: `tool`; move occurs because `tool` has type `diagnosticstool.DiagnosticsTool`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "diagnosticstool_positive_borrow_compile",
+          "exit_code": 0,
+          "seconds": 5.501,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "diagnosticstool_positive_borrow_run",
+          "exit_code": 0,
+          "seconds": 0.004,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 6,
+      "local_dependency_sha256": {
+        "utilmarkdown/markdown.v": "832980c4bcfcde9802fed524d2e3e422391ba89804a749e39dde1a9ac7799e99",
+        "utilmarkdown/source_comments.v": "a20739424e5a169f103ead5d801d3b28811abc215b6ba9a158226f2ea7a3a14f",
+        "utilmarkdown/unicode.v": "d411680d621eea5329eff005987b81a5198df75781a8631a43336e0d41ec2949"
+      },
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 968,
+      "module": "utilmacros",
+      "source_path": "crates/util_macros/src/util_macros.rs",
+      "source_blob": "23e35af044a70e921019ac28871f85e7fdf9099f",
+      "production_functions": 5,
+      "production_comments": 111,
+      "production_lines": 285,
+      "file_sha256": {
+        "utilmacros/emission_fixtures/generate.v.txt": "4d97f447b27b4a8e24a24859940c5fb58a3ea9366ab1a7cb5c50359b9bb37ea6",
+        "utilmacros/macros.v": "13d7ddd821873e862abd87d9b8f6012fc135b50287d4e9b17771ab90640ae7fa",
+        "utilmacros/macros_test.v": "e2fb0c6cac19f965f6fe8e60afe1914f4a9389924415530992aaba9cc14c69dd",
+        "utilmacros/ownership_fixtures/moved_definition.v.txt": "ab20de88a64bdc941d30f9c8919687768d8df8e6936840df42589c6adb2dd0ac",
+        "utilmacros/ownership_fixtures/positive_borrow.v.txt": "d97682e41595abd5159f9f7efa04f2915958205e7c802d6a80ec7ded9cb50875",
+        "utilmacros/source_comments.v": "64a99135a10b0c1e0edaec97b672a34f199eb4cd69a97c54efbc035f7654a467"
+      },
+      "checks": [
+        {
+          "label": "utilmacros_production",
+          "exit_code": 0,
+          "seconds": 3.466,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "utilmacros_macros_test_compile",
+          "exit_code": 0,
+          "seconds": 3.362,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "utilmacros_macros_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "utilmacros_macros_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 6.986,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "utilmacros_macros_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.007,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "utilmacros_moved_definition_compile",
+          "exit_code": 1,
+          "seconds": 0.3,
+          "log_sha256": "b880db79d70633491f70025fbe57a6ba0f2a0b029aad89d86eb33b01c741287e",
+          "expected_ownership_diagnostic": "build/top1000_next20_validation/appledisplaylink_applekeychain_diagnosticstool_utilmacros/utilmacros_moved_definition.v:6:10: error: use of moved value: `input.name`; move occurs because `input.name` has type `string`, which does not implement `Copy`; value moved into function `utilmacros.perf`; consider cloning the value"
+        },
+        {
+          "label": "utilmacros_positive_borrow_compile",
+          "exit_code": 0,
+          "seconds": 3.009,
+          "log_sha256": "6cde1a0d1ae1849f21c12a1185c04269886fefd3321c7fdac374a7093987b971"
+        },
+        {
+          "label": "utilmacros_positive_borrow_run",
+          "exit_code": 0,
+          "seconds": 0.003,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_next20.py": "da90c2c741cd82a5e3f51742a09abae35c2d19902a81c22ae28fee427f7b4c4d",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_next20_selection.json": "898a9f03c8e6fd8179b622e3c23f13f5dede5a59e6856f45113884ca3f27ccaa",
+    "docs/appledisplaylink_translation.json": "3e82f4acb2988d8dc0efda63dc778b00b3070edcdcb667baa8b6c667285ec15d",
+    "docs/applekeychain_translation.json": "db4b2051d6fc437cb71451c3f28d72837e98d4486a14ec9c75eb5c67230b4dcb",
+    "docs/diagnosticstool_translation.json": "06e73624e84d3035fbeb850809b1b3c95c237fbc468b9b75fb22b498528d9285",
+    "docs/utilmacros_translation.json": "3a8f5766fab9fe8fa3f0dd29cde96762b1c48ccfcc2f4d9aa1ad1f9ee64a8a90"
+  }
+}

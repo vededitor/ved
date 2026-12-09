@@ -1,0 +1,180 @@
+{
+  "module": "applekeychain",
+  "rank": 966,
+  "source_path": "crates/gpui_apple/src/keychain.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "a40eafcf2032a3cae4282e822a0354fb63aaf51c",
+  "production_ranges": [
+    [
+      1,
+      209
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "write_credentials",
+      "rust_owner": "free",
+      "source_line": 30,
+      "file": "applekeychain/keychain.v",
+      "symbols": [
+        "write_credentials"
+      ]
+    },
+    {
+      "rust": "write_credentials_if_not_exists",
+      "rust_owner": "free",
+      "source_line": 66,
+      "file": "applekeychain/keychain.v",
+      "symbols": [
+        "write_credentials_if_not_exists"
+      ]
+    },
+    {
+      "rust": "add_credentials",
+      "rust_owner": "free",
+      "source_line": 81,
+      "file": "applekeychain/keychain.v",
+      "symbols": [
+        "add_credentials"
+      ]
+    },
+    {
+      "rust": "read_credentials",
+      "rust_owner": "free",
+      "source_line": 101,
+      "file": "applekeychain/keychain.v",
+      "symbols": [
+        "read_credentials"
+      ]
+    },
+    {
+      "rust": "delete_credentials",
+      "rust_owner": "free",
+      "source_line": 168,
+      "file": "applekeychain/keychain.v",
+      "symbols": [
+        "delete_credentials"
+      ]
+    },
+    {
+      "rust": "read_status",
+      "rust_owner": "free",
+      "source_line": 182,
+      "file": "applekeychain/keychain.v",
+      "symbols": [
+        "read_status"
+      ]
+    },
+    {
+      "rust": "create_status",
+      "rust_owner": "free",
+      "source_line": 191,
+      "file": "applekeychain/keychain.v",
+      "symbols": [
+        "create_status"
+      ]
+    },
+    {
+      "rust": "check_status",
+      "rust_owner": "free",
+      "source_line": 200,
+      "file": "applekeychain/keychain.v",
+      "symbols": [
+        "check_status"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 38,
+      "text": "// SAFETY: Reading immutable constants exported by the Security framework.",
+      "file": "applekeychain/source_comments.v"
+    },
+    {
+      "source_line": 57,
+      "text": "// SAFETY: Both dictionaries map Security attribute keys to CF values.",
+      "file": "applekeychain/source_comments.v"
+    },
+    {
+      "source_line": 66,
+      "text": "/// Atomically adds a Keychain item unless one with this server and account exists.",
+      "file": "applekeychain/source_comments.v"
+    },
+    {
+      "source_line": 67,
+      "text": "///",
+      "file": "applekeychain/source_comments.v"
+    },
+    {
+      "source_line": 68,
+      "text": "/// Returns `false` if the item exists, leaving its secret unchanged. Items for the",
+      "file": "applekeychain/source_comments.v"
+    },
+    {
+      "source_line": 69,
+      "text": "/// same server under a different account are not conflicts.",
+      "file": "applekeychain/source_comments.v"
+    },
+    {
+      "source_line": 82,
+      "text": "// SAFETY: Reading immutable constants exported by the Security framework.",
+      "file": "applekeychain/source_comments.v"
+    },
+    {
+      "source_line": 96,
+      "text": "// SAFETY: The dictionary maps Security attribute keys to CF values, and a",
+      "file": "applekeychain/source_comments.v"
+    },
+    {
+      "source_line": 97,
+      "text": "// null result pointer asks Security not to return the new item.",
+      "file": "applekeychain/source_comments.v"
+    },
+    {
+      "source_line": 101,
+      "text": "/// Reads credentials by server, returning `None` when no item exists.",
+      "file": "applekeychain/source_comments.v"
+    },
+    {
+      "source_line": 104,
+      "text": "// SAFETY: Reading immutable constants exported by Core Foundation and Security.",
+      "file": "applekeychain/source_comments.v"
+    },
+    {
+      "source_line": 135,
+      "text": "// SAFETY: The query maps Security attribute keys to CF values, and `result`",
+      "file": "applekeychain/source_comments.v"
+    },
+    {
+      "source_line": 136,
+      "text": "// is a valid out-pointer.",
+      "file": "applekeychain/source_comments.v"
+    },
+    {
+      "source_line": 143,
+      "text": "// SAFETY: SecItemCopyMatching follows the Create rule, so we own this reference.",
+      "file": "applekeychain/source_comments.v"
+    },
+    {
+      "source_line": 147,
+      "text": "// SAFETY: Security returns CFType keys and values; each value is downcast below.",
+      "file": "applekeychain/source_comments.v"
+    },
+    {
+      "source_line": 149,
+      "text": "// SAFETY: Reading immutable constants exported by the Security framework.",
+      "file": "applekeychain/source_comments.v"
+    },
+    {
+      "source_line": 170,
+      "text": "// SAFETY: Reading immutable constants exported by the Security framework.",
+      "file": "applekeychain/source_comments.v"
+    },
+    {
+      "source_line": 177,
+      "text": "// SAFETY: The query maps Security attribute keys to CF values.",
+      "file": "applekeychain/source_comments.v"
+    }
+  ],
+  "status": "completed"
+}

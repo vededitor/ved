@@ -1,0 +1,305 @@
+{
+  "rank": 962,
+  "source_path": "crates/encoding_selector/src/encoding_selector.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "d11153ed6dd2431017154650b3d9e60ba92d7a55",
+  "module": "encodingselector",
+  "status": "completed",
+  "ownership": "V -ownership: owning data moves, explicit references borrow, and clones are intentional independent or Arc owners.",
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "init",
+      "source_line": 26,
+      "file": "encodingselector/selector.v",
+      "symbols": [
+        "init"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "impl EncodingSelector",
+      "rust": "register",
+      "source_line": 35,
+      "file": "encodingselector/selector.v",
+      "symbols": [
+        "register"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "impl EncodingSelector",
+      "rust": "toggle",
+      "source_line": 45,
+      "file": "encodingselector/selector.v",
+      "symbols": [
+        "toggle"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "impl EncodingSelector",
+      "rust": "new",
+      "source_line": 96,
+      "file": "encodingselector/selector.v",
+      "symbols": [
+        "new"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "impl Render for EncodingSelector",
+      "rust": "render",
+      "source_line": 104,
+      "file": "encodingselector/selector.v",
+      "symbols": [
+        "render"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "impl Focusable for EncodingSelector",
+      "rust": "focus_handle",
+      "source_line": 112,
+      "file": "encodingselector/selector.v",
+      "symbols": [
+        "focus_handle"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "impl EncodingSelectorDelegate",
+      "rust": "new",
+      "source_line": 130,
+      "file": "encodingselector/selector.v",
+      "symbols": [
+        "new_delegate"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "impl EncodingSelectorDelegate",
+      "rust": "render_data_for_match",
+      "source_line": 147,
+      "file": "encodingselector/selector.v",
+      "symbols": [
+        "render_data_for_match"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "free",
+      "rust": "available_encodings",
+      "source_line": 159,
+      "file": "encodingselector/selector.v",
+      "symbols": [
+        "available_encodings"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "impl PickerDelegate for EncodingSelectorDelegate",
+      "rust": "name",
+      "source_line": 223,
+      "file": "encodingselector/selector.v",
+      "symbols": [
+        "name"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "impl PickerDelegate for EncodingSelectorDelegate",
+      "rust": "placeholder_text",
+      "source_line": 227,
+      "file": "encodingselector/selector.v",
+      "symbols": [
+        "placeholder_text"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "impl PickerDelegate for EncodingSelectorDelegate",
+      "rust": "match_count",
+      "source_line": 231,
+      "file": "encodingselector/selector.v",
+      "symbols": [
+        "match_count"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "impl PickerDelegate for EncodingSelectorDelegate",
+      "rust": "selected_index",
+      "source_line": 235,
+      "file": "encodingselector/selector.v",
+      "symbols": [
+        "selected_index"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "impl PickerDelegate for EncodingSelectorDelegate",
+      "rust": "set_selected_index",
+      "source_line": 239,
+      "file": "encodingselector/selector.v",
+      "symbols": [
+        "set_selected_index"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "impl PickerDelegate for EncodingSelectorDelegate",
+      "rust": "update_matches",
+      "source_line": 248,
+      "file": "encodingselector/selector.v",
+      "symbols": [
+        "update_matches",
+        "run",
+        "apply_matches"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "impl PickerDelegate for EncodingSelectorDelegate",
+      "rust": "confirm",
+      "source_line": 294,
+      "file": "encodingselector/selector.v",
+      "symbols": [
+        "confirm"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "impl PickerDelegate for EncodingSelectorDelegate",
+      "rust": "dismissed",
+      "source_line": 305,
+      "file": "encodingselector/selector.v",
+      "symbols": [
+        "dismissed"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "impl PickerDelegate for EncodingSelectorDelegate",
+      "rust": "render_match",
+      "source_line": 311,
+      "file": "encodingselector/selector.v",
+      "symbols": [
+        "render_match"
+      ],
+      "declaration_only": false
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 21,
+      "text": "/// Toggles the encoding selector modal."
+    },
+    {
+      "source_line": 161,
+      "text": "// Unicode"
+    },
+    {
+      "source_line": 165,
+      "text": "// Japanese"
+    },
+    {
+      "source_line": 169,
+      "text": "// Chinese"
+    },
+    {
+      "source_line": 173,
+      "text": "// Korean"
+    },
+    {
+      "source_line": 175,
+      "text": "// Windows / Single Byte Series"
+    },
+    {
+      "source_line": 176,
+      "text": "// Western (ISO-8859-1 unified)"
+    },
+    {
+      "source_line": 177,
+      "text": "// Central European"
+    },
+    {
+      "source_line": 178,
+      "text": "// Cyrillic"
+    },
+    {
+      "source_line": 179,
+      "text": "// Greek"
+    },
+    {
+      "source_line": 180,
+      "text": "// Turkish (ISO-8859-9 unified)"
+    },
+    {
+      "source_line": 181,
+      "text": "// Hebrew"
+    },
+    {
+      "source_line": 182,
+      "text": "// Arabic"
+    },
+    {
+      "source_line": 183,
+      "text": "// Baltic"
+    },
+    {
+      "source_line": 184,
+      "text": "// Vietnamese"
+    },
+    {
+      "source_line": 185,
+      "text": "// Thai"
+    },
+    {
+      "source_line": 186,
+      "text": "// ISO-8859 Series (others)"
+    },
+    {
+      "source_line": 194,
+      "text": "// Logical Hebrew"
+    },
+    {
+      "source_line": 200,
+      "text": "// Cyrillic / Legacy Misc"
+    },
+    {
+      "source_line": 206,
+      "text": "// NOTE: The following encodings are intentionally excluded from the list:"
+    },
+    {
+      "source_line": 207,
+      "text": "//"
+    },
+    {
+      "source_line": 208,
+      "text": "// 1. encoding_rs::REPLACEMENT"
+    },
+    {
+      "source_line": 209,
+      "text": "//    Used internally for decoding errors. Not suitable for user selection."
+    },
+    {
+      "source_line": 210,
+      "text": "//"
+    },
+    {
+      "source_line": 211,
+      "text": "// 2. encoding_rs::X_USER_DEFINED"
+    },
+    {
+      "source_line": 212,
+      "text": "//    Used for binary data emulation (legacy web behavior). Not for general text editing."
+    }
+  ],
+  "production_ranges": [
+    [
+      1,
+      330
+    ]
+  ]
+}

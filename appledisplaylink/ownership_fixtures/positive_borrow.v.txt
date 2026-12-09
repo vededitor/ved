@@ -1,0 +1,12 @@
+module main
+import appledisplaylink
+fn callback() {}
+fn observe(link &appledisplaylink.DisplayLink) bool { return link.is_paused() }
+fn main() {
+	mut link := appledisplaylink.new_paused(appledisplaylink.MainThreadMarker{}, appledisplaylink.create_native_placeholder, callback)
+	assert observe(&link)
+	link.set_paused(false)
+	assert !observe(&link)
+	link.invalidate()
+	assert link.is_invalidated()
+}

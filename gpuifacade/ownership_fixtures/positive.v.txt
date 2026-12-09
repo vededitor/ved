@@ -1,0 +1,9 @@
+module main
+import gpuifacade
+fn main() {
+ mut context := gpuifacade.GlobalContext[gpuifacade.GpuSpecs]{}
+ specs := gpuifacade.GpuSpecs{device_name: 'owned GPU'.to_owned()}
+ gpuifacade.set_global[gpuifacade.GpuSpecs, gpuifacade.GlobalContext[gpuifacade.GpuSpecs]](mut context, specs.clone())
+ assert context.has_global()
+ assert specs.device_name == 'owned GPU'
+}

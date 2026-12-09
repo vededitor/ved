@@ -1,0 +1,8 @@
+module main
+import diagnosticstool
+fn title(tool &diagnosticstool.DiagnosticsTool) string { return tool.initial_title(none) }
+fn main() {
+	tool := diagnosticstool.new(diagnosticstool.ProjectHandle{ id: 1 })
+	assert title(&tool) == 'Check project diagnostics'
+	assert title(&tool) == 'Check project diagnostics'
+}
