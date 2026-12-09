@@ -1,0 +1,10 @@
+module main
+import xaisubscribedprovider
+
+fn consume(task xaisubscribedprovider.AuthenticationTask) {}
+
+fn main() {
+	mut task := xaisubscribedprovider.ready_authentication()
+	consume(task)
+	_ = task.poll()
+}

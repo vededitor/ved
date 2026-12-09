@@ -1,0 +1,125 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 cd4d5e1",
+    "revision": "cd4d5e103842111e1f0c6f21e4f653c71c4e7b2d",
+    "upstream_modified": false,
+    "executable_sha256": "8d28a849d7fdcc7eff20ef1b9ec8ac3de8aec4c3fae282d83601094f942c0736"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 903,
+      "module": "xaisubscribedprovider",
+      "source_path": "crates/language_models/src/provider/x_ai_subscribed.rs",
+      "source_blob": "bb9c932d6df36bbd41171ad65a7c875a2494c9b6",
+      "production_functions": 17,
+      "production_comments": 3,
+      "production_lines": 254,
+      "file_sha256": {
+        "xaisubscribedprovider/behavior_test.v": "38b0291a4344f8f3aaf67bfc01e7a9ae0a16088d94ba5496c894f982d8de8e1c",
+        "xaisubscribedprovider/configuration.v": "ca9094b50f67ecfe6cf937ed3a9feb15952683506e8de895453ac9112b6c4298",
+        "xaisubscribedprovider/ownership_fixtures/moved_task.v.txt": "74ef38205dc3765847164953fe7bbd5045899c0be03faab70d66829688d60d0e",
+        "xaisubscribedprovider/ownership_fixtures/positive.v.txt": "e11d84d9c7f0fbefc69962f2e747201f4df0c776b8f2fd83c23de4ebbf3122e4",
+        "xaisubscribedprovider/provider.v": "16c478d3933a33b05ec3ee501268725f921cd1349eaa32e6105510f7b3a0a68e"
+      },
+      "checks": [
+        {
+          "label": "xaisubscribedprovider_production",
+          "exit_code": 0,
+          "seconds": 7.821,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "xaisubscribedprovider_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 7.341,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "xaisubscribedprovider_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "xaisubscribedprovider_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 17.07,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "xaisubscribedprovider_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.013,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "xaisubscribedprovider_moved_task_compile",
+          "exit_code": 1,
+          "seconds": 0.75,
+          "log_sha256": "8f8693ac46a80abe8b6224c965ad7461b708d2a3f20d8c4d71708ea3eefbd006",
+          "expected_ownership_diagnostic": "build/after800_batch5_validation/xaisubscribedprovider/xaisubscribedprovider_moved_task.v:9:6: error: use of moved value: `task`; move occurs because `task` has type `xaisubscribedprovider.AuthenticationTask`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "xaisubscribedprovider_positive_compile",
+          "exit_code": 0,
+          "seconds": 7.489,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "xaisubscribedprovider_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 6,
+      "local_dependency_sha256": {
+        "languagemodelcore/errors.v": "b91598ce369ccb7f1b89bd2f182316ca89650757b982ab6a691ac26979041ee6",
+        "languagemodelcore/source_comments.v": "05568093b9815a4f5eacecc6e08b2320690e271def72238fbbb194cbcb081612",
+        "languagemodelcore/tool_input.v": "803b7399cd8cea9a284526ebce91019c0cd2ea1dd38cc7cd0f92f2c608c830d9",
+        "languagemodelcore/types.v": "72e7df38cee25f9e94d07e71f80445dc42f923e34ce527275b899b513b5907a7",
+        "openaiclient/adapters.v": "633cf71319da45445e0462c5b9d69d79e9c50223b40448dca52fff5a62446cd4",
+        "openaiclient/decode.v": "c07433ed79183b3327d656398bfffea0a9c8baf1edcf8436c9510853cee69fc7",
+        "openaiclient/json_spans.v": "e0b4cf06c0cc0daaa3ba8c31e32acab61eb023ea9b24bbde7af819601e602c99",
+        "openaiclient/models.v": "c6071d43e0630e79e676ab0f3c4d598c7b7147ff2f06fccf78e24ece0cfe30a0",
+        "openaiclient/source_comments.v": "fb1e4f505d7086e28c58d3170c9870106e477b761a16ef9db10727d0a4448137",
+        "openaiclient/transport.v": "8ab500339f2e12170d635f84f28f626ef1cb3ac68c7a37fd5f86ad51dfaecbf2",
+        "openaiclient/types.v": "603680f2560736a46f3525ae5ed10fa1793d4a63dabc6600740ec682101853be",
+        "openaiclient/wire.v": "e3a0f5ff4b2f1e371e2be5490f29ac4d5ae696ec52f50fe0668a49bfa16021e7",
+        "xaisubscribed/completion.v": "e6202fff041f0efb080dfa908795141e03468cf74b1c8cd2fc9bab8719ca6d84",
+        "xaisubscribed/models.v": "87a264094f8fdcbdf8933944fe23e8264564e042155bcfac50f6b6cf3af52e62",
+        "xaisubscribed/oauth.v": "957f3d34c8271212175f8328f8dc32d7080f5c5adddc084b0630227fade50032",
+        "xaisubscribed/state.v": "241686c5e5fc77b2af405fdda1e88d829c9a19ba4fef78fe292e332ef05c34f2",
+        "xaisubscribed/types.v": "0c591c160a2052460a14f9f8d9687455fa0301f942993b93bc282a3fa96724e7"
+      },
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch5.py": "82d7bf75615a662494a7a9db096d8098ec9e08ab8210656d2a44535e31afd4d2",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/xaisubscribedprovider_translation.json": "21a0793b3f7733bde25664c655bfc035e0fcfbe94a1718cd0b2c3113d510f911"
+  }
+}
