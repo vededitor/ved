@@ -63,7 +63,7 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | First buffer line | 112, 24pt rows | Matches |
 | Gutter | Line numbers end near 58, text at 91 | Matches on macOS. Linux keeps a 64-point gutter |
 | Vertical scrollbar | 15 points with a track border, always-visible thumb and caret marker | Matches on macOS |
-| Status bar | 669 border, 670–700, icon buttons, `1:1`, language | Matches on macOS. The edit prediction chevrons differ slightly |
+| Status bar | 669 border, 670–700, icon buttons, `1:1`, language | Matches on macOS. Glyph edges differ slightly |
 | Project panel | From 35, root folder row, 26pt rows, indent guides | Matches on macOS. Glyph edges differ slightly |
 | Opening a folder and a file | One tab | Matches |
 | Markdown | Highlighted | Headings match. Emphasis, code spans and links are plain |
@@ -125,7 +125,9 @@ right the cursor position as `line:column`, the language name, edit
 predictions with a muted dot, Terminal and Debug, then Outline,
 Collaboration, Git and Project, whose icon uses the accent color while the
 panel is open. Icons are 14 points, 9 points below the border, and labels
-are 12 points. Like Zed, the bar hides the encoding for UTF-8 files and the
+are 12 points. The edit prediction icon is 16 points on the same center,
+and its dot has a two-point ring in the bar color that cuts into the icon,
+as GPUI's `IconWithIndicator` draws it. Like Zed, the bar hides the encoding for UTF-8 files and the
 line ending button, which Change Line Endings (Ctrl+Shift+L) replaces.
 The cursor position and language labels start on whole points, as
 Zed's layout rounds them. Messages appear after the left buttons in the
