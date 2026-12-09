@@ -11,14 +11,17 @@ struct ContextMenuItem {
 	label   string
 }
 
+const copy_path_menu_item = ContextMenuItem{ .copy_path, 'Copy Path' }
+const copy_relative_path_menu_item = ContextMenuItem{ .copy_relative_path, 'Copy Relative Path' }
+
 const project_menu_items = [
 	ContextMenuItem{ .new_project_file, 'New File…' },
 	ContextMenuItem{ .new_project_folder, 'New Folder…' },
 	ContextMenuItem{ .rename_project_entry, 'Rename…' },
 	ContextMenuItem{ .move_project_entry, 'Move…' },
 	ContextMenuItem{ .duplicate_project_entry, 'Duplicate' },
-	ContextMenuItem{ .copy_path, 'Copy Path' },
-	ContextMenuItem{ .copy_relative_path, 'Copy Relative Path' },
+	copy_path_menu_item,
+	copy_relative_path_menu_item,
 ]
 
 const project_branch_menu_items = [
@@ -54,11 +57,12 @@ const default_app_menu_item = ContextMenuItem{ .open_in_default_app, 'Open in De
 
 struct ContextMenu implements Copy {
 mut:
-	x         f64
-	y         f64
-	selected  int
-	target    int
-	first     int
+	x          f64
+	y          f64
+	selected   int
+	target     int
+	first      int
+	path_items int
 }
 
 struct ContextMenuLayout implements Copy {
@@ -91,7 +95,13 @@ fn (mut editor Editor) open_project_menu_from_keyboard() {
 }
 
 fn (mut editor Editor) open_tab_menu(x f64, y f64, index int) {
-	editor.context_menu = ContextMenu{ x: x, y: y, target: index }
+	path := &editor.tabs[index].document.path
+	mut path_items := int(path.len > 0)
+	if relative := editor.project.tree.relative_path(path) {
+		drop_owned(relative)
+		path_items++
+	}
+	editor.context_menu = ContextMenu{ x: x, y: y, target: index, path_items: path_items }
 	editor.begin_prompt(.tab_menu, ''.to_owned())
 }
 
@@ -162,7 +172,7 @@ fn (editor &Editor) context_menu_count() int {
 
 fn (editor &Editor) context_menu_base_count() int {
 	if editor.prompt == .tab_menu {
-		return tab_menu_items.len - editor.tab_menu_start(editor.context_menu.target)
+		return tab_menu_items.len - editor.tab_menu_start(editor.context_menu.target) + editor.context_menu.path_items
 	}
 	if editor.prompt == .document_menu { return document_menu_items.len }
 	target := editor.context_menu.target
@@ -208,7 +218,16 @@ fn (editor &Editor) context_menu_item(index int) ContextMenuItem {
 	}
 	if index == editor.context_menu_base_count() { return finder_menu_item }
 	return match editor.prompt {
-		.tab_menu { tab_menu_items[editor.tab_menu_start(target) + index] }
+		.tab_menu {
+			item := editor.tab_menu_start(target) + index
+			if item < tab_menu_items.len {
+				tab_menu_items[item]
+			} else if item == tab_menu_items.len {
+				copy_path_menu_item
+			} else {
+				copy_relative_path_menu_item
+			}
+		}
 		.document_menu { document_menu_items[index] }
 		else { editor.project_menu_item(target, index) }
 	}
@@ -358,6 +377,11 @@ fn (mut editor Editor) run_context_menu_item(index int) ! {
 			.close_tabs_to_right { editor.close_tabs_to_right(target) }
 			.close_tabs_to_left { editor.close_tabs_to_left(target) }
 			.move_tab_left, .move_tab_right { editor.move_tab(target, command == .move_tab_left) }
+			.copy_path, .copy_relative_path {
+				path := editor.tabs[target].document.path.clone()
+				defer { drop_owned(path) }
+				editor.copy_target_path(&path, command == .copy_relative_path) or { editor.report(err.msg()) }
+			}
 			else { editor.run_command(command)! }
 		}
 		return

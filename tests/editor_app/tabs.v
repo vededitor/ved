@@ -409,7 +409,8 @@ fn check_tab_menu(root &string) ! {
 	send(mut editor, platform.key_f10, platform.mod_shift, '')
 	assert editor.prompt == .tab_menu
 	send(mut editor, platform.key_end, 0, '')
-	$if macos { send(mut editor, platform.key_up, 0, '') }
+	path_items := $if macos { 3 } $else { 2 }
+	for _ in 0 .. path_items { send(mut editor, platform.key_up, 0, '') }
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().path == os.real_path(first) && editor.document().text() == 'first'
 	send(mut editor, `t`, platform.mod_control | platform.mod_shift, '')
@@ -533,6 +534,7 @@ fn check_move_tabs(root &string) ! {
 	assert editor.prompt == .tab_menu && editor.document().selected_text() == 'scratch edits'
 	send(mut editor, platform.key_end, 0, '')
 	$if macos { send(mut editor, platform.key_up, 0, '') }
+	send(mut editor, platform.key_up, 0, '')
 	send(mut editor, platform.key_up, 0, '')
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.document().path == '' && editor.document().is_dirty()

@@ -3,6 +3,35 @@
 #import <objc/runtime.h>
 #include "live_appkit.h"
 
+static NSPasteboard *private_clipboard;
+static IMP original_general_pasteboard;
+
+static id test_general_pasteboard(id receiver, SEL selector) {
+    (void)receiver;
+    (void)selector;
+    return private_clipboard;
+}
+
+void zp_test_use_private_clipboard(void) {
+    private_clipboard = NSPasteboard.pasteboardWithUniqueName;
+    Method general = class_getClassMethod(NSPasteboard.class, @selector(generalPasteboard));
+    original_general_pasteboard = method_setImplementation(general, (IMP)test_general_pasteboard);
+}
+
+int zp_test_clipboard_matches(const char *text) {
+    @autoreleasepool {
+        NSString *copied = [private_clipboard stringForType:NSPasteboardTypeString];
+        return [copied isEqualToString:[NSString stringWithUTF8String:text]];
+    }
+}
+
+void zp_test_release_private_clipboard(void) {
+    Method general = class_getClassMethod(NSPasteboard.class, @selector(generalPasteboard));
+    method_setImplementation(general, original_general_pasteboard);
+    [private_clipboard releaseGlobally];
+    private_clipboard = nil;
+}
+
 static NSArray<NSURL *> *finder_selection;
 static IMP finder_select;
 

@@ -21,6 +21,9 @@ fn C.zp_test_post_right_click(f64, f64) int
 fn C.zp_test_post_middle_click(f64, f64, int) int
 fn C.zp_test_request_close() int
 fn C.zp_test_set_dark_appearance(int) int
+fn C.zp_test_use_private_clipboard()
+fn C.zp_test_clipboard_matches(&char) int
+fn C.zp_test_release_private_clipboard()
 fn C.zp_test_capture_finder_selection()
 fn C.zp_test_finish_finder_selection(&char) int
 fn C.zp_test_capture_default_app_open(int)
@@ -175,6 +178,63 @@ fn check_live_macos_appearance(mut editor editorui.Editor, directory &string) ! 
 	assert C.zp_test_set_dark_appearance(-1) != 0
 	editor.frame()!
 	println('editor integration: AppKit switches light and dark editor appearance and uses distinct buffer and UI fonts')
+}
+
+fn check_live_copy_paths(directory &string) ! {
+	project := os.join_path(*directory, 'AppKit path clipboard project')
+	os.mkdir(project)!
+	root := os.real_path(project)
+	source := os.join_path(root, 'src')
+	folder := os.join_path(source, '資料')
+	os.mkdir_all(folder)!
+	file := os.join_path(folder, 'report #50%.txt')
+	active := os.join_path(root, 'notes.txt')
+	os.write_file(file, 'report')!
+	os.write_file(active, 'notes')!
+	window := platform.open('Zed V copy paths test', 1000, 420)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), window, 1000, 420)!
+	defer { editor.window.drop() }
+	editor.open_path(root.clone())!
+	editor.open_path(file.clone())!
+	editor.open_path(active.clone())!
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, 0, 0, ' draft')
+	editor.frame()!
+	C.zp_test_use_private_clipboard()
+	defer { C.zp_test_release_private_clipboard() }
+
+	assert C.zp_test_post_right_click(project_left(editor.window.width) + 39, 50) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert editor.prompt == .project_menu
+	send(mut editor, platform.key_escape, 0, '')
+	assert C.zp_test_post_key(c'c', 8, 5) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_clipboard_matches(source.str) != 0
+	assert C.zp_test_post_key(c'c', 8, 7) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_clipboard_matches(c'src') != 0
+
+	assert C.zp_test_post_right_click(f64(editor.window.width) - 14, 50) != 0
+	pump_appkit(mut editor, .mouse_down)
+	send(mut editor, platform.key_escape, 0, '')
+	assert C.zp_test_post_key(c'c', 8, 7) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_clipboard_matches(c'src/資料') != 0
+
+	for item in [1, 2] {
+		assert C.zp_test_post_right_click(200, 16) != 0
+		pump_appkit(mut editor, .mouse_down)
+		assert editor.prompt == .tab_menu
+		send(mut editor, platform.key_end, 0, '')
+		for _ in 0 .. item { send(mut editor, platform.key_up, 0, '') }
+		assert C.zp_test_post_key(c'\r', 36, 0) != 0
+		pump_appkit(mut editor, .key_down)
+		expected := if item == 1 { c'src/資料/report #50%.txt' } else { &char(file.str) }
+		assert C.zp_test_clipboard_matches(expected) != 0
+		assert editor.document().path == active && editor.document().text() == 'notes draft'
+		assert editor.document().is_dirty()
+	}
+	println('editor integration: macOS copy shortcuts and inactive tab menus put the selected paths on the pasteboard without switching tabs')
 }
 
 fn check_live_reveal_in_finder(directory &string) ! {

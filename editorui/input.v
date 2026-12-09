@@ -76,6 +76,12 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		return
 	}
 	$if macos {
+		if editor.project.focused && key == `c`
+			&& modifiers in [editorplatform.mod_super | editorplatform.mod_alt,
+				editorplatform.mod_super | editorplatform.mod_alt | editorplatform.mod_shift] {
+			editor.run_command(if shift { .copy_relative_path } else { .copy_path })!
+			return
+		}
 		if editor.project.focused && key == `f` && modifiers == (editorplatform.mod_super | editorplatform.mod_alt | editorplatform.mod_shift) {
 			editor.run_command(.find_in_folder)!
 			return

@@ -740,9 +740,11 @@ Command Palette while the sidebar has focus. Control+Shift+Return opens the
 selected file or folder through macOS.
 
 Use **Copy Path** or **Copy Relative Path** to copy a file or folder path as
-plain text. The sidebar menu uses the entry you clicked. The Command Palette
-uses the selected sidebar entry while the sidebar has focus and the active
-file tab otherwise. Relative paths start at the open project folder.
+plain text. The sidebar and tab menus use the item you clicked. The Command
+Palette uses the selected sidebar entry while the sidebar has focus and the
+active file tab otherwise. Relative paths start at the open project folder.
+On macOS, press Command+Option+C in the sidebar to copy the selected path,
+or Command+Option+Shift+C to copy its project-relative path.
 
 **Copy File Name** and **Copy File Name Without Extension** use the active
 tab, including while the sidebar has focus. The second command copies

@@ -89,7 +89,7 @@ fn (mut editor Editor) reveal_activated_project_file() {
 }
 
 fn (mut editor Editor) copy_path(relative bool) ! {
-	mut path := if editor.project.focused {
+	path := if editor.project.focused {
 		editor.project_entry_path(editor.project.selected)
 	} else {
 		editor.tabs[editor.active_tab].document.path.clone()
@@ -102,12 +102,20 @@ fn (mut editor Editor) copy_path(relative bool) ! {
 			'Open or save a file to copy its path.'
 		})
 	}
+	editor.copy_target_path(&path, relative)!
+}
+
+fn (mut editor Editor) copy_target_path(path &string, relative bool) ! {
 	if relative {
 		if editor.project.tree.root.len == 0 { return error('Open a project folder first.') }
-		path = editor.project.tree.relative_path(&path) or { return error('This path is outside the project folder.') }
+		relative_path := editor.project.tree.relative_path(path) or { return error('This path is outside the project folder.') }
+		defer { drop_owned(relative_path) }
+		editor.window.set_clipboard(&relative_path)!
+		editor.report('Copied relative path.')
+	} else {
+		editor.window.set_clipboard(path)!
+		editor.report('Copied path.')
 	}
-	editor.window.set_clipboard(&path)!
-	editor.report(if relative { 'Copied relative path.' } else { 'Copied path.' })
 }
 
 fn (mut editor Editor) copy_file_location() ! {
