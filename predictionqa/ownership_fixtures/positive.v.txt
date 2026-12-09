@@ -1,0 +1,10 @@
+module main
+import predictionqa
+fn main() {
+ text := '{"reasoning":"owned","confidence":5}'.to_owned()
+ result := predictionqa.parse_response(&text)
+ copy := result.clone()
+ assert result.confidence or { 0 } == 5
+ assert copy.reasoning or { '' } == 'owned'
+ assert text.len > 0
+}

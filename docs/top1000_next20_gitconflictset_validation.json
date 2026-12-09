@@ -1,0 +1,103 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 fca6049",
+    "revision": "fca6049f1e062f4e6324899232b86f85faf55c64",
+    "upstream_modified": false,
+    "executable_sha256": "eb8ac1d370fe31c13976908f04e16ce46a1a799427278cef3ecc9cd3ddf7a21f"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 961,
+      "module": "gitconflictset",
+      "source_path": "crates/project/src/git_store/conflict_set.rs",
+      "source_blob": "9b81cc70f03790f95715fda42a695f4968c96b2e",
+      "production_functions": 9,
+      "production_comments": 6,
+      "production_lines": 284,
+      "file_sha256": {
+        "gitconflictset/conflicts.v": "d3c0aca6ec1a8aaa8119c0e685c7d7359b0ec96d52f2cb893a9cb950be54cf5c",
+        "gitconflictset/conflicts_test.v": "eaf2184aff4a0af3998c5cca70ad3aea5654c98ac936aeba3db8c558295826b7",
+        "gitconflictset/ownership_fixtures/positive.v.txt": "4309ef77e41eaeda39a8b5a50f5c07bdad5b73c69e87dcce8714b5c059ff9df6",
+        "gitconflictset/ownership_fixtures/reject_borrow_escape.v.txt": "056ada51f77ecfd3d1db1579550aa60d849328ec75e1749684f29ed00106c037",
+        "gitconflictset/ownership_fixtures/reject_move.v.txt": "d4cb1b06c195372621fd9b7b263a1fe3fb2cc443bc804b3e5fa03e46af934554",
+        "gitconflictset/source_comments.v": "e4716eefbf97fb9aa794e0b9453beb6a1fb01d919c0906ab69ef17d85f68e50d"
+      },
+      "checks": [
+        {
+          "label": "gitconflictset_production",
+          "exit_code": 0,
+          "seconds": 3.8,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gitconflictset_conflicts_test_compile",
+          "exit_code": 0,
+          "seconds": 2.962,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gitconflictset_conflicts_test_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gitconflictset_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.441,
+          "log_sha256": "c52e68dfa0d1023264d140b7a8c4ca583892e1d2529580facdec8536081b6872"
+        },
+        {
+          "label": "gitconflictset_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gitconflictset_reject_borrow_escape_compile",
+          "exit_code": 1,
+          "seconds": 0.318,
+          "log_sha256": "293d96b148e6a7ecfa52cfed939e2637b5a06b434b3a26ab0e4b19efcd64cf1b",
+          "expected_ownership_diagnostic": "build/top1000_next20_validation/gitconflictset/gitconflictset_reject_borrow_escape.v:15:9: error: cannot return a reference to local storage `snapshot`"
+        },
+        {
+          "label": "gitconflictset_reject_move_compile",
+          "exit_code": 1,
+          "seconds": 0.544,
+          "log_sha256": "60603c16c5cb36c2de3361968bc9d97ce84652dd2ba6db949fd5ec21ce8bec10",
+          "expected_ownership_diagnostic": "build/top1000_next20_validation/gitconflictset/gitconflictset_reject_move.v:8:10: error: use of moved value: `snapshot`; move occurs because `snapshot` has type `gitconflictset.ConflictSetSnapshot`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_next20.py": "da90c2c741cd82a5e3f51742a09abae35c2d19902a81c22ae28fee427f7b4c4d",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_next20_selection.json": "898a9f03c8e6fd8179b622e3c23f13f5dede5a59e6856f45113884ca3f27ccaa",
+    "docs/gitconflictset_translation.json": "d404011938a5a87ef5aeaf58dc80f7e8fe411a1042c23af662801c73f90980cf"
+  }
+}

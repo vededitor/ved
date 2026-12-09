@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 fca6049",
+    "revision": "fca6049f1e062f4e6324899232b86f85faf55c64",
+    "upstream_modified": false,
+    "executable_sha256": "eb8ac1d370fe31c13976908f04e16ce46a1a799427278cef3ecc9cd3ddf7a21f"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 948,
+      "module": "activetoolchain",
+      "source_path": "crates/toolchain_selector/src/active_toolchain.rs",
+      "source_blob": "efcd65f0f9f9c73eedbb13101f3b769705ee9efe",
+      "production_functions": 7,
+      "production_comments": 4,
+      "production_lines": 274,
+      "file_sha256": {
+        "activetoolchain/active.v": "5f0de555c7bfa3fb33b93296b3284440bd7603754516caa4248921ff02de3259",
+        "activetoolchain/active_test.v": "2687792a067d5fa58a0a2f7ba4ef653e9dfc2f7beffd801c070f109856802533",
+        "activetoolchain/ownership_fixtures/positive.v.txt": "a0ea78036282e0a6dab7dbba99c19b9fd2aa1fcdf410923c1abcc1a836a5fd0f",
+        "activetoolchain/ownership_fixtures/reject.v.txt": "a9f3f070fb6fe23195a2a07348e289f432d07708f44df2b777510019a12cc008",
+        "activetoolchain/source_comments.v": "28bd5db412e195fe25f9fe0f47e924eb8901be7ec8ce3a18b42814cfa75463c5"
+      },
+      "checks": [
+        {
+          "label": "activetoolchain_production",
+          "exit_code": 0,
+          "seconds": 2.632,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "activetoolchain_active_test_compile",
+          "exit_code": 0,
+          "seconds": 2.415,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "activetoolchain_active_test_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "activetoolchain_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.333,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "activetoolchain_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "activetoolchain_reject_compile",
+          "exit_code": 1,
+          "seconds": 0.344,
+          "log_sha256": "5eeb9d0d800b428ab7a62f11be71006cdaa872c3202a38efb6831c0def9ac1cb",
+          "expected_ownership_diagnostic": "build/top1000_next20_validation/activetoolchain/activetoolchain_reject.v:9:10: error: use of moved value: `weak`; move occurs because `weak` has type `arc.Weak[activetoolchain.WorkspaceIdentity]`, which does not implement `Copy`; value moved into function `activetoolchain.new`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_next20.py": "da90c2c741cd82a5e3f51742a09abae35c2d19902a81c22ae28fee427f7b4c4d",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_next20_selection.json": "898a9f03c8e6fd8179b622e3c23f13f5dede5a59e6856f45113884ca3f27ccaa",
+    "docs/activetoolchain_translation.json": "0e51c33aa815ecbd310a65fcbc6d9a7f059dc6aaa0eca3fb794bce67602864c0"
+  }
+}

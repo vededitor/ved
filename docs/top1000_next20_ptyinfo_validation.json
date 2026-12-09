@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 fca6049",
+    "revision": "fca6049f1e062f4e6324899232b86f85faf55c64",
+    "upstream_modified": false,
+    "executable_sha256": "eb8ac1d370fe31c13976908f04e16ce46a1a799427278cef3ecc9cd3ddf7a21f"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 950,
+      "module": "ptyinfo",
+      "source_path": "crates/terminal/src/pty_info.rs",
+      "source_blob": "2370bf8218f5d58cfe4519935f63fadb4bd4118b",
+      "production_functions": 16,
+      "production_comments": 22,
+      "production_lines": 245,
+      "file_sha256": {
+        "ptyinfo/ownership_fixtures/positive.v.txt": "99337afaa22add67bb3c2ffe648615dd9e18e0ae8a80f381d8c6f7be724103a4",
+        "ptyinfo/ownership_fixtures/reject.v.txt": "4f8bcc5a0734f16fa393d04c61797f4196b9e55eecb7f332b65007abbb886ba6",
+        "ptyinfo/process.v": "84a697663f7a87211698c99f485d170846368a7c41580181f4a0835dd28a8eb9",
+        "ptyinfo/process_test.v": "665cf3b6c929a2b8170dcf1bf968e8ec862d00067bc8d83a7bc9a4f9c8e3ba90",
+        "ptyinfo/source_comments.v": "ca657e094801e5521136c3d314d304cfb0af8243737c4b29a6dba9d6b1abc04c"
+      },
+      "checks": [
+        {
+          "label": "ptyinfo_production",
+          "exit_code": 0,
+          "seconds": 4.08,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "ptyinfo_process_test_compile",
+          "exit_code": 0,
+          "seconds": 2.932,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "ptyinfo_process_test_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "ptyinfo_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.751,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "ptyinfo_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "ptyinfo_reject_compile",
+          "exit_code": 1,
+          "seconds": 0.333,
+          "log_sha256": "12bee94d0f8894085d472ba0a5d901dfe51f9e55ef038c800e426925c3d375aa",
+          "expected_ownership_diagnostic": "build/top1000_next20_validation/ptyinfo/ptyinfo_reject.v:7:10: error: use of moved value: `info`; move occurs because `info` has type `ptyinfo.PtyProcessInfo`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 2,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_next20.py": "da90c2c741cd82a5e3f51742a09abae35c2d19902a81c22ae28fee427f7b4c4d",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_next20_selection.json": "898a9f03c8e6fd8179b622e3c23f13f5dede5a59e6856f45113884ca3f27ccaa",
+    "docs/ptyinfo_translation.json": "85934c75379aa1b2c9e5134163d63ef703fc92de1d996b67af262adadbbea334"
+  }
+}

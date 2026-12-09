@@ -1,0 +1,9 @@
+module main
+import predictionqa
+fn consume(value predictionqa.QaResult) { println(value.response or { '' }) }
+fn main() {
+ text := '{"reasoning":"owned","confidence":5}'
+ result := predictionqa.parse_response(&text)
+ consume(result)
+ println(result.reasoning or { '' })
+}

@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 fca6049",
+    "revision": "fca6049f1e062f4e6324899232b86f85faf55c64",
+    "upstream_modified": false,
+    "executable_sha256": "eb8ac1d370fe31c13976908f04e16ce46a1a799427278cef3ecc9cd3ddf7a21f"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 953,
+      "module": "journalcore",
+      "source_path": "crates/journal/src/journal.rs",
+      "source_blob": "713317b70dbef9a1c30acf2a06b1b046aff677d8",
+      "production_functions": 5,
+      "production_comments": 8,
+      "production_lines": 206,
+      "file_sha256": {
+        "journalcore/journal.v": "41235237be0c893c4a9f7579a26757cd72e6ef5f8aa0e3b96308d496668a0894",
+        "journalcore/journal_test.v": "4db651086bab5b3ac3ffe46057df5c10a2f7cc7e6135f316dff23c859dc23e66",
+        "journalcore/ownership_fixtures/positive.v.txt": "aed9876a852ae239de5bc361df8b53427a7ca66d63c82c020fb488eb4d714928",
+        "journalcore/ownership_fixtures/reject.v.txt": "444e7426f642a68f1e99cf21242992bc465e8880aa40d7e864e251411ecf6740",
+        "journalcore/source_comments.v": "b987a4994955bc3d8e2d10fdc02f31df338750d0f000043365c5f6fb77c8843e"
+      },
+      "checks": [
+        {
+          "label": "journalcore_production",
+          "exit_code": 0,
+          "seconds": 3.01,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "journalcore_journal_test_compile",
+          "exit_code": 0,
+          "seconds": 2.424,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "journalcore_journal_test_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "journalcore_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.39,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "journalcore_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "journalcore_reject_compile",
+          "exit_code": 1,
+          "seconds": 0.343,
+          "log_sha256": "5307cefa16c9280ed493a9bc188a515ca0ea6e139cd089ff8cc2e56a661c1b41",
+          "expected_ownership_diagnostic": "build/top1000_next20_validation/journalcore/journalcore_reject.v:11:10: error: use of moved value: `app`; move occurs because `app` has type `arc.Arc[journalcore.AppState]`, which does not implement `Copy`; value moved into function `journalcore.new_journal_entry`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 2,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_next20.py": "da90c2c741cd82a5e3f51742a09abae35c2d19902a81c22ae28fee427f7b4c4d",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_next20_selection.json": "898a9f03c8e6fd8179b622e3c23f13f5dede5a59e6856f45113884ca3f27ccaa",
+    "docs/journalcore_translation.json": "db54b25f73ec637417d56ae2df0be31b641a5d054795f8955ca88bb5ac56173b"
+  }
+}

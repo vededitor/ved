@@ -1,0 +1,143 @@
+{
+  "rank": 957,
+  "source_path": "crates/edit_prediction_cli/src/qa.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "76f9d399eaebe9cd1fad24a0f139f93305dc9e20",
+  "module": "predictionqa",
+  "status": "completed",
+  "ownership": "V -ownership: owning data moves, explicit references borrow, and clones are intentional independent or Arc owners.",
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "model_for_backend",
+      "source_line": 33,
+      "file": "predictionqa/qa.v",
+      "symbols": [
+        "model_for_backend"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "free",
+      "rust": "build_prompt",
+      "source_line": 64,
+      "file": "predictionqa/qa.v",
+      "symbols": [
+        "build_prompt"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "free",
+      "rust": "extract_codeblock",
+      "source_line": 106,
+      "file": "predictionqa/qa.v",
+      "symbols": [
+        "extract_codeblock"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "free",
+      "rust": "parse_response",
+      "source_line": 122,
+      "file": "predictionqa/qa.v",
+      "symbols": [
+        "parse_response"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "free",
+      "rust": "run_qa",
+      "source_line": 161,
+      "file": "predictionqa/qa.v",
+      "symbols": [
+        "run_qa"
+      ],
+      "declaration_only": false
+    },
+    {
+      "rust_owner": "free",
+      "rust": "sync_batches",
+      "source_line": 280,
+      "file": "predictionqa/qa.v",
+      "symbols": [
+        "sync_batches"
+      ],
+      "declaration_only": false
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Quality assessment of predictions using LLM-as-a-judge."
+    },
+    {
+      "source_line": 2,
+      "text": "//!"
+    },
+    {
+      "source_line": 3,
+      "text": "//! This module uses LLM Batch APIs to evaluate prediction quality."
+    },
+    {
+      "source_line": 4,
+      "text": "//! Caching is handled by the underlying client."
+    },
+    {
+      "source_line": 21,
+      "text": "/// Arguments for the QA command."
+    },
+    {
+      "source_line": 24,
+      "text": "/// Use synchronous API instead of batch"
+    },
+    {
+      "source_line": 28,
+      "text": "/// Which LLM provider to use (anthropic or openai)"
+    },
+    {
+      "source_line": 40,
+      "text": "/// Result of QA evaluation for a single prediction."
+    },
+    {
+      "source_line": 43,
+      "text": "/// Free-form reasoning from the judge."
+    },
+    {
+      "source_line": 47,
+      "text": "/// Does the prediction undo/revert changes the user intentionally made?"
+    },
+    {
+      "source_line": 51,
+      "text": "/// Confidence score (1-5) for user acceptance likelihood."
+    },
+    {
+      "source_line": 55,
+      "text": "/// The raw response from the model."
+    },
+    {
+      "source_line": 59,
+      "text": "/// Error message if parsing or request failed."
+    },
+    {
+      "source_line": 64,
+      "text": "/// Build the assessment prompt for an example."
+    },
+    {
+      "source_line": 161,
+      "text": "/// Run QA evaluation for a single example."
+    },
+    {
+      "source_line": 280,
+      "text": "/// Sync batches for QA (upload pending requests, download finished results)."
+    }
+  ],
+  "production_ranges": [
+    [
+      1,
+      301
+    ]
+  ]
+}

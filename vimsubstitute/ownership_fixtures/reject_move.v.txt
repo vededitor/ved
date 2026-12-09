@@ -1,0 +1,11 @@
+module main
+import vimsubstitute
+struct Registry { mut: name string }
+fn (mut _ Registry) register_action(_ string, _ vimsubstitute.ActionHandler) {}
+fn consume(_ vimsubstitute.ActionRegistry) {}
+fn main() {
+ mut registry := Registry{name: 'owned registry'.to_owned()}
+ vimsubstitute.register(mut registry)
+ consume(registry)
+ println(registry.name)
+}

@@ -1,0 +1,10 @@
+import activetoolchain
+import sync.arc
+fn main() {
+ workspace := arc.new(activetoolchain.WorkspaceIdentity{id:1})
+ weak := workspace.downgrade()
+ mut host := activetoolchain.MissingHost{}
+ active := activetoolchain.new(weak.clone(),mut host)
+ assert active.render().hidden
+ assert weak.upgrade() != none
+}

@@ -1,0 +1,8 @@
+import ptyinfo
+fn consume(info ptyinfo.PtyProcessInfo) int { return info.process_count() }
+fn main() {
+ mut host := ptyinfo.MissingProcessHost{}
+ info := ptyinfo.new(ptyinfo.new_process_id_getter(3,7),.unix,mut host)
+ assert consume(info) == 0
+ println(info.process_count())
+}

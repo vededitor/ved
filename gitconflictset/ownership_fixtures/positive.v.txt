@@ -1,0 +1,9 @@
+module main
+import gitconflictset
+fn main() {
+ set := gitconflictset.new(7, true)
+ snapshot := set.snapshot()
+ copy := snapshot.clone()
+ assert snapshot.buffer_id == copy.buffer_id
+ assert snapshot.conflicts.strong_count() == 3
+}

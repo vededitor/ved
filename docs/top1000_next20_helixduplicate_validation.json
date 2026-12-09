@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 fca6049",
+    "revision": "fca6049f1e062f4e6324899232b86f85faf55c64",
+    "upstream_modified": false,
+    "executable_sha256": "eb8ac1d370fe31c13976908f04e16ce46a1a799427278cef3ecc9cd3ddf7a21f"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 960,
+      "module": "helixduplicate",
+      "source_path": "crates/vim/src/helix/duplicate.rs",
+      "source_blob": "19d44d23a99cb1ae2fd8c2a26412bab334c8373c",
+      "production_functions": 5,
+      "production_comments": 5,
+      "production_lines": 148,
+      "file_sha256": {
+        "helixduplicate/duplicate.v": "359fe172b7ac2c8e6863ae9793fb8798e92b6611e6321d953881e8adb3114598",
+        "helixduplicate/duplicate_test.v": "160da4f361b648a03547163c2b13f1e5c7921e464d63ca5df3e6ebd7f186372b",
+        "helixduplicate/ownership_fixtures/positive.v.txt": "9f48bf3b1fb25d0e89a6a2c683a47688dcba33f0b2623e7e23e17f6af1582f38",
+        "helixduplicate/ownership_fixtures/reject_move.v.txt": "502771f2e4fa09a10a514b8afa443887b74a13b2878cd6b3f4327e6435995ef1",
+        "helixduplicate/source_comments.v": "e7e9fa729ebc9c3014d0b0248198b4765db41364dbd2c4f7f4444a6e77ea97d1"
+      },
+      "checks": [
+        {
+          "label": "helixduplicate_production",
+          "exit_code": 0,
+          "seconds": 2.637,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "helixduplicate_duplicate_test_compile",
+          "exit_code": 0,
+          "seconds": 2.478,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "helixduplicate_duplicate_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "helixduplicate_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.288,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "helixduplicate_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "helixduplicate_reject_move_compile",
+          "exit_code": 1,
+          "seconds": 0.333,
+          "log_sha256": "2fc1757e98f73149234fd9bd25b133c8013ab67510cf16989ac743caa926747d",
+          "expected_ownership_diagnostic": "build/top1000_next20_validation/helixduplicate/helixduplicate_reject_move.v:17:10: error: use of moved value: `snapshot`; move occurs because `snapshot` has type `helixduplicate.DisplaySnapshot`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_next20.py": "da90c2c741cd82a5e3f51742a09abae35c2d19902a81c22ae28fee427f7b4c4d",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_next20_selection.json": "898a9f03c8e6fd8179b622e3c23f13f5dede5a59e6856f45113884ca3f27ccaa",
+    "docs/helixduplicate_translation.json": "a5157b784dcb865021fb9f5fb03134f26e919d6b04302e8a00ed0d8aa2bb9364"
+  }
+}

@@ -1,0 +1,12 @@
+import journalcore
+import sync.arc
+fn main() {
+ workspace := arc.new(journalcore.WorkspaceIdentity{id:1})
+ app := arc.new(journalcore.AppState{id:2})
+ settings := journalcore.JournalSettings{path:'/tmp'}
+ env := journalcore.Environment{}
+ trees := []journalcore.Worktree{}
+ task := journalcore.new_journal_entry(&settings,&env,journalcore.Clock{year:2026,month:1,day:1},&trees,workspace.downgrade(),app.clone()) or { panic('path') }
+ assert task.entry_path == '/tmp/journal/2026/01/01.md'
+ assert app.strong_count() == 2
+}

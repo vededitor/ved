@@ -1,0 +1,8 @@
+import ptyinfo
+fn main() {
+ mut host := ptyinfo.MissingProcessHost{}
+ info := ptyinfo.new(ptyinfo.new_process_id_getter(3,7),.unix,mut host)
+ getter := info.pid_getter()
+ assert getter.fallback_pid() == 7
+ assert info.process_count() == 0
+}

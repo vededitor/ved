@@ -1,0 +1,7 @@
+# Git conflict sets: parsing, anchors and ownership
+
+Rank 961's parser, diff3 support, boundary biases, range queries, snapshot comparisons, resolution deletions, state changes and update emission are implemented. Parsed conflict arrays are immutable `sync.arc.Arc` values. Snapshot cloning shares their allocation. `conflicts_in_range` borrows a slice tied to its snapshot owner; consumers must keep that snapshot alive.
+
+`SnapshotHost` supplies text-buffer identity, text, anchor creation, ordering and offset resolution. Anchor positions in fixture snapshots are offsets, while a live adapter must resolve stable anchors against its current buffer revision. `BufferEditor` supplies the underlying buffer snapshot and one edit operation; `ConflictEvents` supplies event dispatch. These are sibling calls from the source. Resolution computes all deletions locally and transfers the deletion vector to the editor. `MissingBufferEditor` fails explicitly when unattached.
+
+The parser retains source branch fallback names, separator-prefix behavior, no-final-newline clamping, and source state transitions for interrupted markers. Empty sides use before/after anchors and nonempty sides after/before. Clearing conflicts emits the old entire index range while existing cloned snapshots retain their data. Tests cover diff3 empty-side anchors, shared ownership, inclusive touching range queries, comparison updates, clear events and preservation of a selected side.

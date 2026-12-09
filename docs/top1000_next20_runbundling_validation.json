@@ -1,0 +1,99 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 fca6049",
+    "revision": "fca6049f1e062f4e6324899232b86f85faf55c64",
+    "upstream_modified": false,
+    "executable_sha256": "eb8ac1d370fe31c13976908f04e16ce46a1a799427278cef3ecc9cd3ddf7a21f"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 951,
+      "module": "runbundling",
+      "source_path": "tooling/xtask/src/tasks/workflows/run_bundling.rs",
+      "source_blob": "9ee5f002a29867060e41fe9495527692e48c60d8",
+      "production_functions": 12,
+      "production_comments": 2,
+      "production_lines": 273,
+      "file_sha256": {
+        "runbundling/bundling.v": "74b6eabe506107a889081fbec97d7e8360cd26d5d0d81ce3311b4eed161e9bc5",
+        "runbundling/bundling_test.v": "2481e30c661da1a899262838039108cebf0e53410f001d9fa6ca55854c1b3843",
+        "runbundling/ownership_fixtures/positive.v.txt": "ad735f5bf6ca4be4739dbea5552943b0627c3b3ef6ee79303067f74e8dfb73ac",
+        "runbundling/ownership_fixtures/reject.v.txt": "1b1d78b25390aeb1eded26c06bce6b40f8b0a2a8e1cdd15922021219e2169dd9",
+        "runbundling/source_comments.v": "0e3316130deeae50ddb85aae60c21959a53f612608b895140037e5b8f3536f87"
+      },
+      "checks": [
+        {
+          "label": "runbundling_production",
+          "exit_code": 0,
+          "seconds": 3.514,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "runbundling_bundling_test_compile",
+          "exit_code": 0,
+          "seconds": 3.61,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "runbundling_bundling_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "runbundling_positive_compile",
+          "exit_code": 0,
+          "seconds": 3.281,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "runbundling_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "runbundling_reject_compile",
+          "exit_code": 1,
+          "seconds": 0.339,
+          "log_sha256": "ca15a2fbbff9a6903f3fa3a32a5c72f6b19c6b83bfa67da08c6335ccc2c58d43",
+          "expected_ownership_diagnostic": "build/top1000_next20_validation/runbundling/runbundling_reject.v:7:10: error: use of moved value: `job`; move occurs because `job` has type `runbundling.Job`, which does not implement `Copy`; value moved to `named.job`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 2,
+      "local_dependency_sha256": {
+        "workflowvars/constants.v": "4dd7966055e3c2a50c4f18b5f7d3db5bccffbdc7268f53047809d05762f0f9b4",
+        "workflowvars/source_comments.v": "94596b9ec4e31b901ca4599b326cef554d3256519ac2522e94cbae2da6e26e52",
+        "workflowvars/vars.v": "7f9ff0eebd8d4ebb3481a62aabd28b6aef546326d48ae25af1d1833648439690"
+      },
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_next20.py": "da90c2c741cd82a5e3f51742a09abae35c2d19902a81c22ae28fee427f7b4c4d",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_next20_selection.json": "898a9f03c8e6fd8179b622e3c23f13f5dede5a59e6856f45113884ca3f27ccaa",
+    "docs/runbundling_translation.json": "780962b0ec9ef5d9a18a779d677a1f0cdcd5fcccf511c59f3f919cd820737006"
+  }
+}

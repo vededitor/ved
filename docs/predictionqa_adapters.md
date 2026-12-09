@@ -1,0 +1,9 @@
+# Prediction QA: service adapters and ownership
+
+Rank 957's prompt assembly, fenced response extraction, JSON field selection, backend models, provider response flattening, early-return rules and QA assignment are translated. JSON parsing preserves the source's integer-to-u8 truncation, optional fields, acceptance of any valid JSON value and raw-response fallback. It does not clamp confidence to the prompt's 1–5 description.
+
+`QaHost` supplies the other modules' word-diff conversion, cursor-excerpt extraction, prompt asset, parse-output step, progress handles and client construction. `QaClient` owns generated requests and provides completed/pending responses and batch synchronization. The application adapter must await asynchronous network operations before returning; `GeneratedResponse.response == none` represents a queued batch; this wrapper preserves Rust's `Result<Option<Response>>` using V's single result layer. No network request is performed by these tests. A detached async caller must retain the runtime and example until completion.
+
+`QaRuntime` replaces four process-level `OnceLock`s with an explicit application-owned cache keyed by provider and batch/plain mode. The runtime must be retained across command invocations to match process-level reuse. Client initialization errors retain the source's panic behavior. A deferred progress finish releases the logical progress handle on success, error, and pending returns. Prompts, results, response content and client objects are owned; APIs examining examples and response text borrow them. A result moves into the first QA slot, with `none` in remaining prediction slots.
+
+The tests cover prompt order, missing input errors, JSON fallback/types/u64 truncation, code fences, completed-result short circuit, progress and client reuse. Provider caching, persistent batch database and async scheduling are adapter integrations.

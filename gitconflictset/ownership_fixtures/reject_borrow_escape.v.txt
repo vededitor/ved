@@ -1,0 +1,17 @@
+module main
+import gitconflictset
+struct Empty {}
+fn (_ &Empty) text() string { return '' }
+fn (_ &Empty) byte_len() int { return 0 }
+fn (_ &Empty) remote_id() u64 { return 1 }
+fn (_ &Empty) anchor_before(p int) gitconflictset.Anchor { return gitconflictset.Anchor{position: p, bias: .before} }
+fn (_ &Empty) anchor_after(p int) gitconflictset.Anchor { return gitconflictset.Anchor{position: p, bias: .after} }
+fn (_ &Empty) compare(a gitconflictset.Anchor, b gitconflictset.Anchor) int { return a.position - b.position }
+fn (_ &Empty) offset(a gitconflictset.Anchor) int { return a.position }
+fn leak() &[]gitconflictset.ConflictRegion {
+ set := gitconflictset.new(7, true)
+ snapshot := set.snapshot()
+ buffer := gitconflictset.SnapshotHost(Empty{})
+ return snapshot.conflicts_in_range(gitconflictset.AnchorRange{}, &buffer)
+}
+fn main() { println(leak().len) }

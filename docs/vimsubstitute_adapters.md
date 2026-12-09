@@ -1,0 +1,7 @@
+# Vim substitute: editor and UI2 contracts
+
+Rank 956's action registration and substitution transaction are implemented directly. The action entry points preserve recording, count consumption, forced-motion clearing, visual-line promotion and final Insert mode. The transaction borrows the host, adjusts selections, copies before deleting, obtains linked edits before the editor mutation, applies them afterwards, and closes the transaction before changing mode.
+
+`SubstitutionHost` supplies sibling editor/Vim operations: display motion, first non-whitespace position, selection conversion, copy-register behavior, editing, transaction boundaries and UI2 event context. These are dependencies in the Rust source, not substitute algorithms. `LinkedEdits` owns the pending linked-edit operation until `apply`. `ActionRegistry` binds the two owned action names to handlers. Integrators must implement these typed interfaces with the translated editor and UI2 window, preserving transaction and callback ordering.
+
+Selection and edit points are copyable numeric values. The selection vectors and interface payloads remain owned, while `mut` host arguments borrow mutable state. Tests assert exact operation order, counted character expansion, terminal-newline exclusion, preserved indentation, linked edits and mode changes. Existing editor modules remain responsible for the details of Unicode motion and undo transactions.

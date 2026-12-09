@@ -1,0 +1,12 @@
+import journalcore
+import sync.arc
+fn main() {
+ workspace := arc.new(journalcore.WorkspaceIdentity{id:1})
+ app := arc.new(journalcore.AppState{id:2})
+ settings := journalcore.JournalSettings{path:'/tmp'}
+ env := journalcore.Environment{}
+ trees := []journalcore.Worktree{}
+ task := journalcore.new_journal_entry(&settings,&env,journalcore.Clock{year:2026,month:1,day:1},&trees,workspace.downgrade(),app) or { panic('path') }
+ println(task.entry_path)
+ println(app.strong_count())
+}

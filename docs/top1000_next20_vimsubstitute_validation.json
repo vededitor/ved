@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 fca6049",
+    "revision": "fca6049f1e062f4e6324899232b86f85faf55c64",
+    "upstream_modified": false,
+    "executable_sha256": "eb8ac1d370fe31c13976908f04e16ce46a1a799427278cef3ecc9cd3ddf7a21f"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 956,
+      "module": "vimsubstitute",
+      "source_path": "crates/vim/src/normal/substitute.rs",
+      "source_blob": "35cd1c5316fa6a074bf62c0e6f0f13c795f2e97b",
+      "production_functions": 2,
+      "production_comments": 4,
+      "production_lines": 111,
+      "file_sha256": {
+        "vimsubstitute/ownership_fixtures/positive.v.txt": "c704adc71d2da54775ecbe326eb592cb73c1600e3d98e8e32f99a7d8c7a05d37",
+        "vimsubstitute/ownership_fixtures/reject_move.v.txt": "c5a9b6fc4ebcb5e2275b981090afe8805d36344ae16f19c6d46d8a7fe14b4c50",
+        "vimsubstitute/source_comments.v": "4615fc044a561139a43b5ea4fd647ae1af0ca772331d9aaa4c3b610adf177730",
+        "vimsubstitute/substitute.v": "9d3b270033e75af65d31e17214a448426825033fba27e3c1664617aa9f8a03f1",
+        "vimsubstitute/substitute_test.v": "f61024a57b6b33e99607b5e5c6d5a1a379793b85f5d9641a439dba486bbad13c"
+      },
+      "checks": [
+        {
+          "label": "vimsubstitute_production",
+          "exit_code": 0,
+          "seconds": 2.369,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "vimsubstitute_substitute_test_compile",
+          "exit_code": 0,
+          "seconds": 2.568,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "vimsubstitute_substitute_test_run",
+          "exit_code": 0,
+          "seconds": 0.003,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "vimsubstitute_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.656,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "vimsubstitute_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "vimsubstitute_reject_move_compile",
+          "exit_code": 1,
+          "seconds": 0.327,
+          "log_sha256": "6cc4dfd25d3032564db875696c1f396b50f62b1cd0cd91b3cc5291b39d9a029a",
+          "expected_ownership_diagnostic": "build/top1000_next20_validation/vimsubstitute/vimsubstitute_reject_move.v:10:10: error: use of moved value: `registry.name`; move occurs because `registry.name` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 2,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_next20.py": "da90c2c741cd82a5e3f51742a09abae35c2d19902a81c22ae28fee427f7b4c4d",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_next20_selection.json": "898a9f03c8e6fd8179b622e3c23f13f5dede5a59e6856f45113884ca3f27ccaa",
+    "docs/vimsubstitute_translation.json": "abab3588aabe72b05454f8810682ca1093c00cd342287518bac3020da3e02877"
+  }
+}

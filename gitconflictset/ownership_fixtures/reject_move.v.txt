@@ -1,0 +1,9 @@
+module main
+import gitconflictset
+fn consume(value gitconflictset.ConflictSetSnapshot) { println(value.buffer_id) }
+fn main() {
+ set := gitconflictset.new(7, true)
+ snapshot := set.snapshot()
+ consume(snapshot)
+ println(snapshot.conflicts.get().len)
+}

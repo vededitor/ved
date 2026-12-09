@@ -1,0 +1,18 @@
+module main
+import helixduplicate
+struct Map { text string }
+fn (_ &Map) max_point() helixduplicate.Point { return helixduplicate.Point{row: 1} }
+fn (_ &Map) to_buffer_point(p helixduplicate.Point) helixduplicate.Point { return p }
+fn (_ &Map) point_to_utf16(p helixduplicate.Point) helixduplicate.Point { return p }
+fn (_ &Map) line_len_utf16(_ int) int { return 10 }
+fn (_ &Map) utf16_to_point(p helixduplicate.Point) helixduplicate.Point { return p }
+fn (_ &Map) to_display_point(p helixduplicate.Point, _ helixduplicate.Bias) helixduplicate.Point { return p }
+fn (_ &Map) clip_point(p helixduplicate.Point, _ helixduplicate.Bias) helixduplicate.Point { return p }
+fn (_ &Map) to_offset(p helixduplicate.Point, _ helixduplicate.Bias) int { return p.row * 11 + p.column }
+fn consume(value helixduplicate.DisplaySnapshot) helixduplicate.DisplaySnapshot { return value }
+fn main() {
+ snapshot := helixduplicate.new_snapshot(Map{text: 'owned snapshot'.to_owned()})
+ moved := consume(snapshot)
+ println(moved.max_point().row)
+ println(snapshot.max_point().row)
+}

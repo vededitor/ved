@@ -1,0 +1,8 @@
+import runbundling
+fn main() {
+ dependencies := ['build'.to_owned()]
+ job := runbundling.bundle_job(&dependencies)
+ named := runbundling.NamedJob{name:'job',job:job}
+ assert named.job.needs[0] == 'build'
+ println(job.needs.len)
+}
