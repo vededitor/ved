@@ -70,6 +70,7 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | Rust | Tree-sitter captures, indent guides, run markers | Matches for the fixture; captures are recognized lexically |
 | JSON | Keys, literals, punctuation, escapes; two-column guides; fold chevron | Matches for the fixture |
 | Glyph rasterization | GPUI glyph atlas | Matches: glyphs drawn through GPUI-style masks |
+| Icon rasterization | GPUI SVG sprites | Matches: icons drawn through GPUI-style masks |
 
 Title-bar labels are 12 points. The project name starts at x 82, after the
 macOS window controls; Sign In and its chevron end 11.5 points from the right
@@ -147,8 +148,7 @@ Indent guides follow Zed's `indent_guides_in_range`: one point wide at
 every four columns, with blank lines taking the next line's depth. The
 active guide is the block around the caret, or the block that the caret's
 line opens, as in Zed's `enclosing_indent`. Rust `main` functions, test
-functions and `#[cfg(test)]` modules show Zed's 12-point run icon in the
-gutter.
+functions and `#[cfg(test)]` modules show Zed's run icon in the gutter.
 
 With macOS overlay scrollers, Zed's scrollbar follows its scroll manager:
 the first editor shows it until the first scroll, and later it shows for a
@@ -170,7 +170,7 @@ likewise refresh only when the selection changes: a file opened at its
 start shows none until the caret moves, while opening at a line and
 column shows them at once.
 
-A line whose next non-blank line is indented further shows a 16-point
+A line whose next non-blank line is indented further shows a
 chevron in the fold area on the caret's line, and on every such line while
 the pointer is over the gutter. Clicking it folds the indented block; a
 folded line keeps a right chevron and ends in Zed's `⋯` placeholder, in
@@ -213,6 +213,20 @@ by Core Graphics into an alpha mask with antialiasing, subpixel positioning
 and no subpixel quantization. When font smoothing is allowed, the mask is
 filled with a gray from the text color's luminance, which sets how much
 Core Graphics thickens the strokes. The text color is then blended through
-the mask. With this, a capture of the README in One Light differs from
-Zed's in a few hundred pixels, mostly the edit prediction icon and the
-caret.
+the mask.
+
+Icons follow `Window::paint_svg`. The icon's bounds are snapped to device
+pixels, the SVG is rendered at twice that size into an alpha mask, and the
+mask is drawn at half size with its origin rounded to a device pixel, so
+each pixel averages a 2x2 block as GPUI's sampler does.
+
+Zed's editor gutter scales with the buffer font: its rem is the buffer font
+size times 1.125, so 16.875 points at the default 15. The run icon is
+`IconSize::XSmall`, 0.75 rem, in a square button with 2 points of padding
+whose layout size is rounded to whole points and centered on the row. The
+fold chevron is a `Disclosure` with `IconSize::Small`, 0.875 rem, centered
+in the fold area. Both follow Cmd+Plus and Cmd+Minus.
+
+With this, the README, Rust and JSON captures in One Light and One Dark
+differ from Zed's only in the blinking caret and a few dozen
+antialiased glyph-edge pixels.
