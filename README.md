@@ -32,6 +32,32 @@ These concrete application attachments reuse the existing translated Rust logic
 and comments. They do not increase the complete Rust-file coverage counts below
 or claim that every Zed/GPUI service has been attached to the desktop target.
 
+## Twenty-source ownership batch: ranks 907–926
+
+This parallel batch adds **20 previously unclaimed files** from `top1000.txt`,
+with all numbers printed before translation: **907, 908, 909, 910, 911, 912, 913,
+914, 915, 916, 917, 918, 919, 920, 921, 922, 923, 924, 925 and 926**.
+Source maps cover **230 production functions/declarations, 563 original comments,
+and 5,542 production-section Rust lines**. The accessibility guide at rank 917
+has no production functions; its documentation and executable teaching examples
+are accounted for separately.
+
+Validation uses unmodified **V 0.5.3 17f9799** with
+`-ownership -gc none -no-skip-unused -W`. All twenty modules compile, and
+**84 behavior groups, 22 imported positive ownership controls, and 29
+expected ownership rejections** pass their gates. Selected resource suites and
+the combined twenty-module program also pass ASAN/UBSan. Leak detection is disabled;
+explicit destruction counters and lifetime checks cover selected release paths.
+Missing native and sibling services have typed adapter contracts. Current compiler
+limitations require retained ownership and explicit cleanup in documented APIs.
+
+See the [batch guide and complete source table](docs/after800_batch6.md),
+[final validation report](docs/after800_batch6_validation.json),
+[selection proof](docs/after800_batch6_selection_proof.json),
+[toolchain record](docs/after800_batch6_toolchain.md),
+[publication proof](docs/after800_batch6_publication.json), and
+[combined example](examples/after800_batch6/main.v).
+
 ## Twenty-source ownership batch: ranks 883–906
 
 This batch adds the twenty previously unclaimed ranked sources **883, 885, 887,

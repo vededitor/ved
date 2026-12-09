@@ -1,0 +1,1589 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 17f9799",
+    "revision": "17f9799a6f57d76e4f6ae833b6c6b9787ccea889",
+    "upstream_modified": false,
+    "executable_sha256": "9533cd72143ed091f47cf91c92fea3a1cef416bbfece47697340ac53a9d00173"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "module_validation_mode": "Exact-current independently executed module receipts; complete hashes rechecked before and after the fresh combined build/run.",
+  "module_receipts": {
+    "docs/after800_batch6_zlogsink_sanitizers.json": "20e8cf6c091a76c2bcbecf36bf1701e33af61900299567f4ae7d03a22d60665b",
+    "docs/after800_batch6_windowskeyboard_validation.json": "629bd6e138a911687fb708f56dee36662b8037f26d83dc1dd57e56b98121d923",
+    "docs/after800_batch6_zlogcore_sanitizers.json": "51dd88cffbf2b3608b81fa9f0b55ab7244f32291428580c3c9b5403af2dab42e",
+    "docs/after800_batch6_gitcommit_sanitizers.json": "9e28fb9f0528f7f70f367d4eb39d1ee6860b18a5f0b04abf786b4448ef3ca872",
+    "docs/after800_batch6_syntaxtheme_validation.json": "a1dfbf441175758c874173e531d09a8167f948847dcd3a2795398324a040f613",
+    "docs/after800_batch6_fileicons_validation.json": "62305c95c6a1f57f2fdb2823e327556f88a06e5b38d058bbfc5522782816a50f",
+    "docs/after800_batch6_repljson_validation.json": "b67b11f7cc4073e15b936596994a1b734a12c66451a78a6092702dd1f987afa4",
+    "docs/after800_batch6_agentmodeselector_validation.json": "daa2381cff3e5d78c80c0dffcb44e10eb65180268618be3960cb48d2c41b3308",
+    "docs/after800_batch6_uitreeviewitem_validation.json": "1e8008da08bdc78fd5c074d104e4dc3252fc4c7532aca55814766f178d59fd35",
+    "docs/after800_batch6_xtaskwebexamples_validation.json": "b1797e5e2b224f5a1946a8b447b44d0794707a63e59e9a1df6affd967c2af88a",
+    "docs/after800_batch6_gpuiaccessibility_validation.json": "44444dcd0a292586edaa4e8292e2d93a631a3515814fd7923efa88b093927c02",
+    "docs/after800_batch6_webviewport_validation.json": "93b4801c5977fd9b598055e838ad070701c8a25f7a6ba39f6aefd8195d2c6ebf",
+    "docs/after800_batch6_fakelanguagemodel_validation.json": "028acdf8b718783c4cea9e0e9217d3d487aaa87b6ed96389fe5b99940faaa06a",
+    "docs/after800_batch6_watchchannel_validation.json": "d0106b1ff31fc46f112a6d691ea5089b979312eb6b9487ae6a4e37c047a1039e",
+    "docs/after800_batch6_xtaskbumpversion_validation.json": "9b9910e8c08ea9edb6f1158e1ec48ad91fcd270651db5def6eb10e69f170f1b4",
+    "docs/after800_batch6_apicompatibleprovider_validation.json": "ba98c201ecdc123f9842d841eec578fbc8b5194644f30c4bfee874313d8d726c",
+    "docs/after800_batch6_uistickyitems_validation.json": "6609665063bc463169b276695579245061c85d01275b9407a778b4b699c191a2",
+    "docs/after800_batch6_gdbadapter_validation.json": "b50bf5e7cf5f0c8bbb081e2d73c6373fae14c5b0e034b1458609e3abaa8affef",
+    "docs/after800_batch6_lspsignaturehelp_validation.json": "d4627f3b981c396c56d37d8cd5a1eb10b9ab97ed018d4209dc8169821bfdbf18",
+    "docs/after800_batch6_settingsaction_validation.json": "d7985fb0f5467328f09a76651c7ae98b7105f153a90f29fd5fd14d6d9a019ca2"
+  },
+  "modules": [
+    {
+      "rank": 907,
+      "module": "zlogsink",
+      "source_path": "crates/zlog/src/sink.rs",
+      "source_blob": "2aea9c957756011689d81618eedcf22979ea2077",
+      "production_functions": 10,
+      "production_comments": 26,
+      "production_lines": 287,
+      "file_sha256": {
+        "zlogsink/ownership_fixtures/ownership_negative_borrow.v.txt": "37c720809783d0d6a89986fb4dffdc62061bdcf0018d6417d9d35eb8c0c3b47e",
+        "zlogsink/ownership_fixtures/ownership_negative_move.v.txt": "774e10438c68a6393d480b441047bd1044519e0d9ce22d9b0101c4084ca9cccb",
+        "zlogsink/ownership_fixtures/ownership_positive.v.txt": "433d3d25e21aedea2bd2ac1c977572755006580622c5208256baca17e405a9d8",
+        "zlogsink/sink.v": "1a5077248c94c7bfd970c18f6cb347ebe6b03c87c23f2809014d81b8dcf3f4ce",
+        "zlogsink/sink_test.v": "c6ecb2309a01eba31bf17e513777c9bdecd4cc1f8a9517848f9c26aed4e0012e"
+      },
+      "checks": [
+        {
+          "label": "zlogsink_production",
+          "exit_code": 0,
+          "seconds": 7.22,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "zlogsink_sink_test_compile",
+          "exit_code": 0,
+          "seconds": 5.886,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "zlogsink_sink_test_run",
+          "exit_code": 0,
+          "seconds": 0.031,
+          "log_sha256": "90406096071d1746efc19fab4f086dd2bd4423da5b2a891a753859e5147b3542"
+        },
+        {
+          "label": "zlogsink_sink_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 15.599,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "zlogsink_sink_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.131,
+          "log_sha256": "90406096071d1746efc19fab4f086dd2bd4423da5b2a891a753859e5147b3542"
+        },
+        {
+          "label": "zlogsink_ownership_negative_borrow_compile",
+          "exit_code": 1,
+          "seconds": 1.548,
+          "log_sha256": "4ed5cd3e2afd12440eeead7e46498e6597dc270f1275892f1605c618d2a99181",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/zlogsink/zlogsink_ownership_negative_borrow.v:7:10: error: cannot move `sink.state` because `sink` is borrowed by `reference`\nbuild/after800_batch6_validation/zlogsink/zlogsink_ownership_negative_borrow.v:7:10: error: cannot move `sink` because it is borrowed by `reference`"
+        },
+        {
+          "label": "zlogsink_ownership_negative_move_compile",
+          "exit_code": 1,
+          "seconds": 1.4,
+          "log_sha256": "f210e1b1c6f223bb1842ea89ac4dcf2bf8c261c02a145efdb59272cb99e98671",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/zlogsink/zlogsink_ownership_negative_move.v:7:2: error: use of moved value: `sink`; move occurs because `sink` has type `zlogsink.Sink`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "zlogsink_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 6.324,
+          "log_sha256": "b21b69aae7603e632e63439a4cf711f05224ce20fff2cf3d02a1111940ec16d3"
+        },
+        {
+          "label": "zlogsink_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    },
+    {
+      "rank": 908,
+      "module": "windowskeyboard",
+      "source_path": "crates/gpui_windows/src/keyboard.rs",
+      "source_blob": "8164bc1564d48b4adcb23deb40e91ee28a00a656",
+      "production_functions": 14,
+      "production_comments": 4,
+      "production_lines": 316,
+      "file_sha256": {
+        "windowskeyboard/keyboard.v": "5c9a281ad053c6287d97d2b81b6aeee91b17ed9b121665437c59986bd60d37bf",
+        "windowskeyboard/keyboard_test.v": "2c19300e6de8d0719754b6222a5fb12ea728bc222d157ed3a646c619a3f2ca8e",
+        "windowskeyboard/ownership_fixtures/ownership_negative_borrow.v.txt": "472713e241f35cf77987f08925e7d5878569935cd17f37e1a3d3e623df55f006",
+        "windowskeyboard/ownership_fixtures/ownership_negative_move.v.txt": "94096b8568cce52d331e6ce9c7b4ec7c1cf2f97e83a4a404399f7de5fd2c4460",
+        "windowskeyboard/ownership_fixtures/ownership_positive.v.txt": "0a96e162102a931b51b74373fedebd6048dc218e7fc9550d82034b8ad76255ae"
+      },
+      "checks": [
+        {
+          "label": "windowskeyboard_production",
+          "exit_code": 0,
+          "seconds": 6.296,
+          "log_sha256": "5bc5635d48d526c05abfc6a588acd9e7a09099b5639b7993469683e3083c0b3b"
+        },
+        {
+          "label": "windowskeyboard_keyboard_test_compile",
+          "exit_code": 0,
+          "seconds": 9.629,
+          "log_sha256": "5bc5635d48d526c05abfc6a588acd9e7a09099b5639b7993469683e3083c0b3b"
+        },
+        {
+          "label": "windowskeyboard_keyboard_test_run",
+          "exit_code": 0,
+          "seconds": 0.01,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "windowskeyboard_ownership_negative_borrow_compile",
+          "exit_code": 1,
+          "seconds": 1.288,
+          "log_sha256": "b3abbb02ce09ca769f5bd588d8517e5303f5f7963b51f1e97117f84b9001c73e",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/windowskeyboard/windowskeyboard_ownership_negative_borrow.v:5:9: error: cannot return a reference to local storage `layout`"
+        },
+        {
+          "label": "windowskeyboard_ownership_negative_move_compile",
+          "exit_code": 1,
+          "seconds": 1.258,
+          "log_sha256": "df1b2fdd6e2b3ce91460ddee62ee1e7047b8fbc81fd2dc5e4dcd3010992cade5",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/windowskeyboard/windowskeyboard_ownership_negative_move.v:7:10: error: use of moved value: `stroke.key`; move occurs because `stroke.key` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "windowskeyboard_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 8.483,
+          "log_sha256": "fa123f89456add13ef06592d560c74fa249b3da507113a889321b4c4be7e9896"
+        },
+        {
+          "label": "windowskeyboard_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "7da0810372718aaba44c608981aa81247cee8c3fc0ece1f7f7dd0e3152b41715"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    },
+    {
+      "rank": 909,
+      "module": "zlogcore",
+      "source_path": "crates/zlog/src/zlog.rs",
+      "source_blob": "2ca4d7d57f6dc8340461bab04a8850520b641701",
+      "production_functions": 20,
+      "production_comments": 16,
+      "production_lines": 373,
+      "file_sha256": {
+        "zlogcore/ownership_fixtures/ownership_negative_borrow.v.txt": "f36cc6785af9c59abfaefe9802192f35a26322a836c392d9e9ecce770e56d1f9",
+        "zlogcore/ownership_fixtures/ownership_negative_move.v.txt": "1c7608e7a38a96d1f21e95a2c13561f60558254eab95ecc6715b5a9bc60324b6",
+        "zlogcore/ownership_fixtures/ownership_negative_scope_escape.v.txt": "81961dfb0c2531c7e21e3a1a00ff8afe8b40efd60850c51b93210739c7dae53e",
+        "zlogcore/ownership_fixtures/ownership_positive.v.txt": "88ce29803c22dd9e4005885ac49b6dd367e4b412c9368d7fa9f59246f53dab27",
+        "zlogcore/zlog.v": "04d2cfe43ddeb0488645c4d44e37ae651f89e7d06a12fafc9aaecd7de8ae06ef",
+        "zlogcore/zlog_test.v": "9c1ffef18c362c8f327fa7badf99455a717c91700ce2accdc92ff86f724f0040"
+      },
+      "checks": [
+        {
+          "label": "zlogcore_production",
+          "exit_code": 0,
+          "seconds": 5.813,
+          "log_sha256": "10172555fbd11a3530e98a9741145bcd85202a3e15f3e2b9d1b4bdd993f185dd"
+        },
+        {
+          "label": "zlogcore_zlog_test_compile",
+          "exit_code": 0,
+          "seconds": 5.58,
+          "log_sha256": "10172555fbd11a3530e98a9741145bcd85202a3e15f3e2b9d1b4bdd993f185dd"
+        },
+        {
+          "label": "zlogcore_zlog_test_run",
+          "exit_code": 0,
+          "seconds": 0.015,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "zlogcore_zlog_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 11.364,
+          "log_sha256": "10172555fbd11a3530e98a9741145bcd85202a3e15f3e2b9d1b4bdd993f185dd"
+        },
+        {
+          "label": "zlogcore_zlog_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.009,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "zlogcore_ownership_negative_borrow_compile",
+          "exit_code": 1,
+          "seconds": 0.53,
+          "log_sha256": "b00da785445866c09596a4e331ae2ad64dd10f73d8d9c9bc6e3d5b3a67e632f8",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/zlogcore/zlogcore_ownership_negative_borrow.v:9:10: error: cannot move `runtime.state` because `runtime` is borrowed by `borrowed`\nbuild/after800_batch6_validation/zlogcore/zlogcore_ownership_negative_borrow.v:9:10: error: cannot move `runtime` because it is borrowed by `borrowed`"
+        },
+        {
+          "label": "zlogcore_ownership_negative_move_compile",
+          "exit_code": 1,
+          "seconds": 0.568,
+          "log_sha256": "fbf2b6418d360b0c6280098c11fde424a77e7a7aa7cfff287ac4b4ee295e9ffa",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/zlogcore/zlogcore_ownership_negative_move.v:12:2: error: use of moved value: `timer`; move occurs because `timer` has type `zlogcore.Timer`, which does not implement `Copy`; value moved into function `zlogcore.Timer.end`; consider cloning the value"
+        },
+        {
+          "label": "zlogcore_ownership_negative_scope_escape_compile",
+          "exit_code": 1,
+          "seconds": 0.562,
+          "log_sha256": "cdd90faf7421c24be9757389f58f87cb1e13c57ac70e59314e8ac1e2d9e88265",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/zlogcore/zlogcore_ownership_negative_scope_escape.v:6:9: error: cannot return a reference to local storage `view`"
+        },
+        {
+          "label": "zlogcore_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 5.711,
+          "log_sha256": "10172555fbd11a3530e98a9741145bcd85202a3e15f3e2b9d1b4bdd993f185dd"
+        },
+        {
+          "label": "zlogcore_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {
+        "zlogfilter/filter.v": "d4f71a9da23a9d18781515be042263004c2a5bbfed483afd68856e3e6d63fd1f",
+        "zlogfilter/source_comments.v": "7b92cd622147e707ab67642c179954828df8d21a316daf01fa5fa86d2d7df670",
+        "zlogsink/sink.v": "1a5077248c94c7bfd970c18f6cb347ebe6b03c87c23f2809014d81b8dcf3f4ce"
+      },
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 3,
+      "status": "passed"
+    },
+    {
+      "rank": 910,
+      "module": "gitcommit",
+      "source_path": "crates/git/src/commit.rs",
+      "source_blob": "e7f367fb22b752770474b2219f3a93250e6d1098",
+      "production_functions": 7,
+      "production_comments": 4,
+      "production_lines": 241,
+      "file_sha256": {
+        "gitcommit/commit.v": "cacba5474d54f94a667a58d140b28d87241443f3989e67adf4aef1be28812f52",
+        "gitcommit/commit_test.v": "6c9ca17d16f40be13b821bba2ea07167f2d0f332daaba795068dbb044f93440d",
+        "gitcommit/debug_unicode.v": "39b58bd961830e1e98fffb8152482279c5eaafc1eec53afbbb0eb2363e9043bd",
+        "gitcommit/diagnostics.v": "aa88d5590db399683b6537f7bf7d6372806df49ac0891f5d50be6bf61e15bc9d",
+        "gitcommit/ownership_fixtures/ownership_negative_borrow.v.txt": "1431b9d79a863b1a6442aa6ae8677083714590dd9fb30d7ddeac5b5b8204e630",
+        "gitcommit/ownership_fixtures/ownership_negative_move.v.txt": "58aba0055ef2322344cfc36042849f3ac69c77998f905698e18f51ed92a99bf4",
+        "gitcommit/ownership_fixtures/ownership_positive.v.txt": "519347be66c72504c57735aab40855ed91f7ada610097d3721fe5123d16f4a20",
+        "gitcommit/ownership_fixtures/ownership_positive_retained_backing.v.txt": "47120e911aa1f0487588e7f1a2ad9f1a13ea6968e2b37517277d92731c0d6bba"
+      },
+      "checks": [
+        {
+          "label": "gitcommit_production",
+          "exit_code": 0,
+          "seconds": 7.748,
+          "log_sha256": "a1b1a218a24e1f25818e2685f8fcd48f55976f8f240fae618c2b4a49cd8a0ea4"
+        },
+        {
+          "label": "gitcommit_commit_test_compile",
+          "exit_code": 0,
+          "seconds": 6.546,
+          "log_sha256": "bdee0affc48a215cc2ec6139dd81ed47c3a68b660731b8c752c596a12a96f776"
+        },
+        {
+          "label": "gitcommit_commit_test_run",
+          "exit_code": 0,
+          "seconds": 0.003,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gitcommit_commit_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 15.517,
+          "log_sha256": "bdee0affc48a215cc2ec6139dd81ed47c3a68b660731b8c752c596a12a96f776"
+        },
+        {
+          "label": "gitcommit_commit_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.018,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gitcommit_ownership_negative_borrow_compile",
+          "exit_code": 1,
+          "seconds": 0.758,
+          "log_sha256": "76126ea73f1aa04c64ba40ae880bb780f3d9b9d22b38263f4960725003ca8b5e",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/gitcommit/gitcommit_ownership_negative_borrow.v:8:9: error: cannot return a reference to local storage `entry`"
+        },
+        {
+          "label": "gitcommit_ownership_negative_move_compile",
+          "exit_code": 1,
+          "seconds": 0.716,
+          "log_sha256": "e37751bb8739ef4daa3b34c47a093877463b0ca6a0b689a49c8854e9ce6e1285",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/gitcommit/gitcommit_ownership_negative_move.v:6:10: error: use of moved value: `message`; move occurs because `message` has type `string`, which does not implement `Copy`; value moved into function `gitcommit.parse_message`; consider cloning the value"
+        },
+        {
+          "label": "gitcommit_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 5.975,
+          "log_sha256": "a1b1a218a24e1f25818e2685f8fcd48f55976f8f240fae618c2b4a49cd8a0ea4"
+        },
+        {
+          "label": "gitcommit_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gitcommit_ownership_positive_retained_backing_compile",
+          "exit_code": 0,
+          "seconds": 6.739,
+          "log_sha256": "a1b1a218a24e1f25818e2685f8fcd48f55976f8f240fae618c2b4a49cd8a0ea4"
+        },
+        {
+          "label": "gitcommit_ownership_positive_retained_backing_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "a3cddbf856c77cce8de1df00efca9dca06b1cafc27a05af78e6446df00d3d0b1"
+        }
+      ],
+      "behavior_groups": 8,
+      "local_dependency_sha256": {
+        "utilpaths/matcher.v": "da5382bece342d9ba4ee6cbc48c6558c9a18d51290457fcf9c76e58c4d18dce2",
+        "utilpaths/path_ops.v": "7f1b6ba2c123311d8fb8d50c926bd80446d604fd0615b33560556e4f21cf8995",
+        "utilpaths/position.v": "fc1d66ea1d3b07ac8404a1b1e6609b9dfb2d6106d9a47f087e0054eb17ac4d68",
+        "utilpaths/serialization.v": "ba0b3fd15859a92604a009e1c43fbe0a872f11ab752d20db2e5ae6560d7b5476",
+        "utilpaths/sorting.v": "3999ef91f94a0a28d16ce92349f3b477600ae7ef002f0a10d284cb15e23922fc",
+        "utilpaths/source_comments.v": "cb1cc079af5628156fa64e5d3220486a67bd26fa5df15ef9839d366efa7d60e5",
+        "utilpaths/traits.v": "f627946ee9ddbc33ea3853ffaf9447cadd91461fde1ee72dfeabb43914bf5124",
+        "utilpaths/types.v": "991cdda46260704c2772ede3df7c1fa7f64ceb285f993496ca4e81c8b59fcade",
+        "utilpaths/urls.v": "fdae3690b5c853e95d7d3e08614aa9c8ef33b9d989c7521bacdeb50d03debdbb"
+      },
+      "ownership_positive_controls": 2,
+      "ownership_rejections": 2,
+      "status": "passed"
+    },
+    {
+      "rank": 911,
+      "module": "syntaxtheme",
+      "source_path": "crates/syntax_theme/src/syntax_theme.rs",
+      "source_blob": "25de3bc0d7a3e125b85a849be3e95888c80d78c7",
+      "production_functions": 12,
+      "production_comments": 2,
+      "production_lines": 237,
+      "file_sha256": {
+        "syntaxtheme/one.json": "ed6cf88015f2f9b39691315840cf0615f35cdc1be4a61f9f0dba8183fa427695",
+        "syntaxtheme/ownership_fixtures/ownership_negative_borrow.v.txt": "9010fd2738caa0de6ca6d087a5d819fcbea4e37fcbf1fd884258cb40ff51e166",
+        "syntaxtheme/ownership_fixtures/ownership_negative_move.v.txt": "7d01d2f04cd14d71433fff04ce3844bf2f3511de9c91af6d483e1a3cdacd75d8",
+        "syntaxtheme/ownership_fixtures/ownership_positive.v.txt": "8b166f9faa57c2a46767e358ea6583fe81a9197f3862f8cf93e38ec5587af5c3",
+        "syntaxtheme/syntax_theme.v": "fb181855dad0bb996b4b12f241354196109ab29879e84dbb19c6b657d29cf7c4",
+        "syntaxtheme/syntax_theme_test.v": "096140e3f8a86e4cc5c6afd706a16ca22f2b83461a9f7c41119b0a25f2dc09d6"
+      },
+      "checks": [
+        {
+          "label": "syntaxtheme_production",
+          "exit_code": 0,
+          "seconds": 7.15,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "syntaxtheme_syntax_theme_test_compile",
+          "exit_code": 0,
+          "seconds": 7.585,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "syntaxtheme_syntax_theme_test_run",
+          "exit_code": 0,
+          "seconds": 0.003,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "syntaxtheme_ownership_negative_borrow_compile",
+          "exit_code": 1,
+          "seconds": 0.654,
+          "log_sha256": "b826998df3c0fe0205be4ad16821913fc75e199129ed07bafef7b6d3aad0d90a",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/syntaxtheme/syntaxtheme_ownership_negative_borrow.v:5:9: error: cannot return a reference to local storage `theme`"
+        },
+        {
+          "label": "syntaxtheme_ownership_negative_move_compile",
+          "exit_code": 1,
+          "seconds": 1.596,
+          "log_sha256": "424ed21c75160d8d6d5d3a632f1080ce6af541dee7e06d193b0bcceb9dd1a54e",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/syntaxtheme/syntaxtheme_ownership_negative_move.v:6:10: error: use of moved value: `entries`; move occurs because `entries` has type `[]syntaxtheme.NamedHighlight`, which does not implement `Copy`; value moved into function `syntaxtheme.new_theme`; consider cloning the value"
+        },
+        {
+          "label": "syntaxtheme_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 5.966,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "syntaxtheme_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    },
+    {
+      "rank": 912,
+      "module": "fileicons",
+      "source_path": "crates/file_icons/src/file_icons.rs",
+      "source_blob": "201edd584e9b604a57407714827ae6fa292579b5",
+      "production_functions": 12,
+      "production_comments": 19,
+      "production_lines": 200,
+      "file_sha256": {
+        "fileicons/file_icons.v": "a2ddcdecc2d731b8700b77f028d684e867255e0b4c7047a4ed3f7894a5b69b51",
+        "fileicons/file_icons_test.v": "c9f3fe389026549719156832bb3b5a47585d35448bb9726183c067b9cedbe96a",
+        "fileicons/ownership_fixtures/ownership_negative_borrow.v.txt": "cfbd9a1e015d9728939f0e9ede0184c691fdc4f9359396e4c94a6a1927e4b6e2",
+        "fileicons/ownership_fixtures/ownership_negative_move.v.txt": "11e9310f87400148e7855cf94433529a7a7feac3e1839a88f54896b9714fb986",
+        "fileicons/ownership_fixtures/ownership_positive.v.txt": "0169e3a23547af413e51f0c30c4bdb9770e35161ba8cb98446485a14f7aa6eec"
+      },
+      "checks": [
+        {
+          "label": "fileicons_production",
+          "exit_code": 0,
+          "seconds": 8.517,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fileicons_file_icons_test_compile",
+          "exit_code": 0,
+          "seconds": 8.124,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fileicons_file_icons_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fileicons_file_icons_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 18.276,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fileicons_file_icons_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.017,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fileicons_ownership_negative_borrow_compile",
+          "exit_code": 1,
+          "seconds": 0.985,
+          "log_sha256": "6701ff2799306865147d0fcd2a2bd2ced4cd881e0df28e6266ef2598428db709",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/fileicons/fileicons_ownership_negative_borrow.v:8:9: error: cannot return a reference to local storage `icon`"
+        },
+        {
+          "label": "fileicons_ownership_negative_move_compile",
+          "exit_code": 1,
+          "seconds": 1.068,
+          "log_sha256": "53a2a9d7f1092ed12a954a890b2a5a0d2c6c082a3623e08867ac06326df33120",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/fileicons/fileicons_ownership_negative_move.v:8:10: error: use of moved value: `cx.active`; move occurs because `cx.active` has type `arc.Arc[icontheme.IconTheme]`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "fileicons_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 7.073,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fileicons_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {
+        "icontheme/data.v": "633a85bafccfdecefe6a3ab8dc69bdc89854932ad6cacda9a5e14b3dd36fbdf6",
+        "icontheme/theme.v": "e5a40345001ea19ea05e8f37e9426f46bbf6918e8797a9b3814394bb95620bf3",
+        "utilpaths/matcher.v": "da5382bece342d9ba4ee6cbc48c6558c9a18d51290457fcf9c76e58c4d18dce2",
+        "utilpaths/path_ops.v": "7f1b6ba2c123311d8fb8d50c926bd80446d604fd0615b33560556e4f21cf8995",
+        "utilpaths/position.v": "fc1d66ea1d3b07ac8404a1b1e6609b9dfb2d6106d9a47f087e0054eb17ac4d68",
+        "utilpaths/serialization.v": "ba0b3fd15859a92604a009e1c43fbe0a872f11ab752d20db2e5ae6560d7b5476",
+        "utilpaths/sorting.v": "3999ef91f94a0a28d16ce92349f3b477600ae7ef002f0a10d284cb15e23922fc",
+        "utilpaths/source_comments.v": "cb1cc079af5628156fa64e5d3220486a67bd26fa5df15ef9839d366efa7d60e5",
+        "utilpaths/traits.v": "f627946ee9ddbc33ea3853ffaf9447cadd91461fde1ee72dfeabb43914bf5124",
+        "utilpaths/types.v": "991cdda46260704c2772ede3df7c1fa7f64ceb285f993496ca4e81c8b59fcade",
+        "utilpaths/urls.v": "fdae3690b5c853e95d7d3e08614aa9c8ef33b9d989c7521bacdeb50d03debdbb"
+      },
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    },
+    {
+      "rank": 913,
+      "module": "repljson",
+      "source_path": "crates/repl/src/outputs/json.rs",
+      "source_blob": "ee764764d83a9131458981a7f8c238750d2ee4d8",
+      "production_functions": 11,
+      "production_comments": 5,
+      "production_lines": 256,
+      "file_sha256": {
+        "repljson/behavior_test.v": "f524baa89b597f233ae029e6cedb58e04dda3003ed0c9f1763d7d0c91bd650d7",
+        "repljson/json.v": "f75aa4198683aa0cc1136428625482bbc8bbfe74dfd854a32bc36d8361a64512",
+        "repljson/ownership_fixtures/ownership_move.v.txt": "c6eaaeedff63afae1a602d3215cee8a025d727f95fa73b0c0c4636bd39073780",
+        "repljson/ownership_fixtures/ownership_positive.v.txt": "18399798221f5e5529d7adf80dc0cca26d17abf2bf0063f1901f6f50d17b6cd6",
+        "repljson/source_comments.v": "b355a23e0e730501f0965c8051ad6c738d461a81e6d8029e0deae57b6a5a0983"
+      },
+      "checks": [
+        {
+          "label": "repljson_production",
+          "exit_code": 0,
+          "seconds": 7.989,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "repljson_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 6.585,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "repljson_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "repljson_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.826,
+          "log_sha256": "d2f1bbb111cf472bdc19dbe9b47273a9c21e5b4766ad6b9f6748b7a269dd12fa",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/repljson/repljson_ownership_move.v:8:10: error: use of moved value: `value`; move occurs because `value` has type `repljson.Value`, which does not implement `Copy`; value moved into function `repljson.from_value`; consider cloning the value"
+        },
+        {
+          "label": "repljson_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 7.656,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "repljson_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 914,
+      "module": "agentmodeselector",
+      "source_path": "crates/agent_ui/src/mode_selector.rs",
+      "source_blob": "9da6e94c8b3f2289b8a0e1e60e9edb1dd8232b0f",
+      "production_functions": 7,
+      "production_comments": 0,
+      "production_lines": 197,
+      "file_sha256": {
+        "agentmodeselector/behavior_test.v": "24bad8ce5a8c868f3bfa38a6328a658e1e366461e8b98c5b5ec1ae28b820ef93",
+        "agentmodeselector/mode_selector.v": "439830b0c601a20b77209049f05c6869cb8f9fc8c21106005d5c1c1ebc9b188c",
+        "agentmodeselector/ownership_fixtures/ownership_move.v.txt": "8328365ec95af7a14ca377a14bcabda979ad30e5e19bcdc7604ba4f5971eb4b7",
+        "agentmodeselector/ownership_fixtures/ownership_positive.v.txt": "6bd4baa3ef7f77c792a5f0e32dda121e0a120fe3f8d96fbb12df506054e5f259",
+        "agentmodeselector/source_comments.v": "9ec1b5e942a9e43677cab6cf0c60a263057f064b411807f619fa338741c51454"
+      },
+      "checks": [
+        {
+          "label": "agentmodeselector_production",
+          "exit_code": 0,
+          "seconds": 3.031,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "agentmodeselector_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 2.939,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "agentmodeselector_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.004,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "agentmodeselector_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 5.684,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "agentmodeselector_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.013,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "agentmodeselector_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.425,
+          "log_sha256": "53646935ee72884968b02b19670bc40554fa04482d517189f082d5b0fca1ebb0",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/agentmodeselector/agentmodeselector_ownership_move.v:7:10: error: use of moved value: `mode.value`; move occurs because `mode.value` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "agentmodeselector_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 5.178,
+          "log_sha256": "5d709f64f01a69bf62a3f0191537b149b898e34ded82fccd6508e95650c6d391"
+        },
+        {
+          "label": "agentmodeselector_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 915,
+      "module": "uitreeviewitem",
+      "source_path": "crates/ui/src/components/tree_view_item.rs",
+      "source_blob": "cbba45e77f0f596b2cb7a1160bf0b4599dc3b7f7",
+      "production_functions": 18,
+      "production_comments": 4,
+      "production_lines": 300,
+      "file_sha256": {
+        "uitreeviewitem/behavior_test.v": "3ad5a6165b09f571675b95d94d082a984c6d6246ed4d3a099ba57a77e5140411",
+        "uitreeviewitem/ownership_fixtures/ownership_move.v.txt": "7be0379f394306346fb6752d5abfc7d3b8fba38bea01ca17554b187c824a8ccf",
+        "uitreeviewitem/ownership_fixtures/ownership_positive.v.txt": "b9f4a0f1ea462c881d7a9d7b13485512a30608bef8540835305ad9efcadc9b11",
+        "uitreeviewitem/source_comments.v": "9784d3c9ee973d7454b02299c95734d373d11cea21d5157a024537785fe77aae",
+        "uitreeviewitem/tree_view_item.v": "33b4a8506159956c0c327669436c7d47aa4c386e8ad5aaeae94baf834c020785"
+      },
+      "checks": [
+        {
+          "label": "uitreeviewitem_production",
+          "exit_code": 0,
+          "seconds": 3.105,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uitreeviewitem_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 3.125,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uitreeviewitem_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uitreeviewitem_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.337,
+          "log_sha256": "30bcd19308a4a7fcc7112be54fb25c8cc8728ad3524b0f94f67ceee23e584654",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/uitreeviewitem/uitreeviewitem_ownership_move.v:7:10: error: use of moved value: `item`; move occurs because `item` has type `uitreeviewitem.TreeViewItem`, which does not implement `Copy`; value moved into function `uitreeviewitem.TreeViewItem.toggle_state`; consider cloning the value"
+        },
+        {
+          "label": "uitreeviewitem_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.688,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uitreeviewitem_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 916,
+      "module": "xtaskwebexamples",
+      "source_path": "tooling/xtask/src/tasks/web_examples.rs",
+      "source_blob": "5b8e0fdd610e39a8ee020eddfbc9b98d00bdf419",
+      "production_functions": 5,
+      "production_comments": 5,
+      "production_lines": 338,
+      "file_sha256": {
+        "xtaskwebexamples/html.v": "7088cdb447e5fe583ce6c3af37527aad5074ae709ba2b2234db44d9fa2a7b9f9",
+        "xtaskwebexamples/ownership_fixtures/ownership_move.v.txt": "dfad7000c4cc5642b3581848785b31405a40f8792f3175721bf5069aa5dca6c1",
+        "xtaskwebexamples/ownership_fixtures/ownership_positive.v.txt": "b8260efea38b339d66e144f37d25c9e6b5a8e4b19ae61301b6259815db9aec29",
+        "xtaskwebexamples/web_examples.v": "d50eed04bd5ede5223632365539401590fa10dbf74800f9b37039c6c1990b2d4",
+        "xtaskwebexamples/web_examples_test.v": "976d6841cf2f844f3171ca9b0bd39738fdf8fb53b51b867bb221ef94c8ff282b"
+      },
+      "checks": [
+        {
+          "label": "xtaskwebexamples_production",
+          "exit_code": 0,
+          "seconds": 5.428,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "xtaskwebexamples_web_examples_test_compile",
+          "exit_code": 0,
+          "seconds": 3.654,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "xtaskwebexamples_web_examples_test_run",
+          "exit_code": 0,
+          "seconds": 0.014,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "xtaskwebexamples_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.748,
+          "log_sha256": "ce2de6fa42986955b40be1d1bcd2301d45d84ed488c05501361ba6443ce70cfa",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/xtaskwebexamples/xtaskwebexamples_ownership_move.v:7:10: error: use of moved value: `report`; move occurs because `report` has type `xtaskwebexamples.BuildReport`, which does not implement `Copy`; value moved into function `xtaskwebexamples.BuildReport.into_succeeded`; consider cloning the value"
+        },
+        {
+          "label": "xtaskwebexamples_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 3.419,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "xtaskwebexamples_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 917,
+      "module": "gpuiaccessibility",
+      "source_path": "crates/gpui/src/_accessibility.rs",
+      "source_blob": "af14b638cd086c3bf8e2be1888b152d67b8fbfc3",
+      "production_functions": 0,
+      "production_comments": 293,
+      "production_lines": 295,
+      "file_sha256": {
+        "gpuiaccessibility/behavior_test.v": "12b5fd5c60006d9a23e89c53bb5b978aef44c2b5522280786a3da0d8e478090c",
+        "gpuiaccessibility/examples.v": "43924eba82bc47671e247a6b80174b88ef9fa1155fa3e6aa49db80f927291f06",
+        "gpuiaccessibility/ownership_fixtures/ownership_move.v.txt": "e9b9636e396b55a18143a244bada6c78a6842e0b873e69b3ab2f86e573ccfd43",
+        "gpuiaccessibility/ownership_fixtures/ownership_positive.v.txt": "651cf357551c7bb6bad4876c17de561107f33f47d2e15f409e9ebf1c1fe47243",
+        "gpuiaccessibility/source_comments.v": "836d413da863ab419cadaa05c7f00c428a4c63a203e72ba9d6f7e0c19fe1de6c"
+      },
+      "checks": [
+        {
+          "label": "gpuiaccessibility_production",
+          "exit_code": 0,
+          "seconds": 2.796,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuiaccessibility_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 3.022,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuiaccessibility_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuiaccessibility_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.35,
+          "log_sha256": "59d38f07d522a6e862c1c909319d65a665461c32678a551bbe37d1a1916c80f7",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/gpuiaccessibility/gpuiaccessibility_ownership_move.v:7:10: error: use of moved value: `value`; move occurs because `value` has type `gpuiaccessibility.Element`, which does not implement `Copy`; value moved into function `gpuiaccessibility.Element.with_id`; consider cloning the value"
+        },
+        {
+          "label": "gpuiaccessibility_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.656,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuiaccessibility_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 918,
+      "module": "webviewport",
+      "source_path": "crates/gpui_web/src/viewport.rs",
+      "source_blob": "fad0e2c085285eb35246a2ab393079ebf6c8fd70",
+      "production_functions": 10,
+      "production_comments": 47,
+      "production_lines": 268,
+      "file_sha256": {
+        "webviewport/behavior_test.v": "3717b66ee74dc4ffccd76847c4fc4cab74fe78918f4812512be3f55ac5d35abb",
+        "webviewport/ownership_fixtures/ownership_move.v.txt": "a1e30bec22fe15f8b333624934fc6108efc093569dae2f54a9d2b41386352d00",
+        "webviewport/ownership_fixtures/ownership_positive.v.txt": "b2059b475d49485617728dfcbc862d3b00074e47088b396e6624f53853ff9ce5",
+        "webviewport/source_comments.v": "33f8591277613a9085521c314fc4418b2579663da981503db10c2bc8e091039d",
+        "webviewport/viewport.v": "03b370c3261e8323ba3ef155f33b47b8f3da2286d2f875c4bdf0a7ee871e1e51"
+      },
+      "checks": [
+        {
+          "label": "webviewport_production",
+          "exit_code": 0,
+          "seconds": 3.448,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "webviewport_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 3.37,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "webviewport_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "webviewport_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 6.136,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "webviewport_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.011,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "webviewport_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.603,
+          "log_sha256": "bfd6a37f2067a90941efd0709f6c293d2672e9c5141bdae670b4a481635cd181",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/webviewport/webviewport_ownership_move.v:7:10: error: use of moved value: `value.canvas_height`; move occurs because `value.canvas_height` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "webviewport_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 5.113,
+          "log_sha256": "9844a66214cb59323b918c9603a80fb2a079b3d8a65f96a70cb59305cef5aec0"
+        },
+        {
+          "label": "webviewport_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 919,
+      "module": "fakelanguagemodel",
+      "source_path": "crates/language_model/src/fake_provider.rs",
+      "source_blob": "89040b26de3a1de5e5537be91a8b9924c206a8c1",
+      "production_functions": 34,
+      "production_comments": 21,
+      "production_lines": 334,
+      "file_sha256": {
+        "fakelanguagemodel/ownership_fixtures/ownership_move.v.txt": "0c2c5777b31ab630facad8d44332fd33f6e402b127e73c35ea9e85bfcbeccb68",
+        "fakelanguagemodel/ownership_fixtures/ownership_positive.v.txt": "c9d93e666a7461aa1ed7d7ba0c564e0b207077cd469e2efd12799777a9cb38f7",
+        "fakelanguagemodel/provider.v": "67835d52171364013111785f08563d0b0e363d4701192ad704d72383cb569f27",
+        "fakelanguagemodel/provider_test.v": "57475488aea8013bf5e3b1106d225abc5274b56b219d5fcb6cb4ccf6c549dd50",
+        "fakelanguagemodel/source_comments.v": "bd79ab9bab1c32cf16de7146d504c90fa7c55530407d3061941e93f7a63b631f"
+      },
+      "checks": [
+        {
+          "label": "fakelanguagemodel_production",
+          "exit_code": 0,
+          "seconds": 7.841,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fakelanguagemodel_provider_test_compile",
+          "exit_code": 0,
+          "seconds": 7.894,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fakelanguagemodel_provider_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fakelanguagemodel_provider_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 16.503,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fakelanguagemodel_provider_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.011,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fakelanguagemodel_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.814,
+          "log_sha256": "96ce192de5d488eaf1878aa39e78bab97317423d5783457c86878028adf223d1",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/fakelanguagemodel/fakelanguagemodel_ownership_move.v:8:10: error: use of moved value: `request.payload`; move occurs because `request.payload` has type `json2.Any`, which does not implement `Copy`; value moved into function `fakelanguagemodel.FakeLanguageModelProvider.stream_completion`; consider cloning the value"
+        },
+        {
+          "label": "fakelanguagemodel_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 7.211,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fakelanguagemodel_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.004,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 920,
+      "module": "watchchannel",
+      "source_path": "crates/watch/src/watch.rs",
+      "source_blob": "917d5cdcd1bc88f4d512c6fd2f65d83b667e9d33",
+      "production_functions": 11,
+      "production_comments": 42,
+      "production_lines": 220,
+      "file_sha256": {
+        "watchchannel/ownership_fixtures/ownership_future_move.v.txt": "01d09e9568a16ec447e6d1be04c20cbc6ec83d1dff150c542157ae108133a58f",
+        "watchchannel/ownership_fixtures/ownership_move.v.txt": "f6dace7e50c29779b7affa002d8f46035fbbde83568172d2a9e63fe1b5b5b7d9",
+        "watchchannel/ownership_fixtures/ownership_positive.v.txt": "c4c6ccdc6af0bc8134a9b250efde816502b9ba9b60ec9b18f3843c16114c09a2",
+        "watchchannel/ownership_fixtures/ownership_reference_escape.v.txt": "7b366bfb5866c9c24cf73c3a0390a0efa1a204d12a5c9a67b4a869028b8d37a9",
+        "watchchannel/ownership_fixtures/ownership_retained_positive.v.txt": "669e0818c396bcc957ca2257902c860a9c1f58c975b3a43f24b83e6f6226e5a6",
+        "watchchannel/source_comments.v": "b11cc5151fa150ade20db291304717759f0121c6661d6b865422d1cad7bdb232",
+        "watchchannel/watch.v": "f821f10ea2bef90edd16120d9d55102c0ae4e94d5e3ff7135f5b8b4aed3d0dbf",
+        "watchchannel/watch_test.v": "13966d70cf08ed575a1456baf51479873a48fa764795769f8b6a0eab50652f53"
+      },
+      "checks": [
+        {
+          "label": "watchchannel_production",
+          "exit_code": 0,
+          "seconds": 4.344,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "watchchannel_watch_test_compile",
+          "exit_code": 0,
+          "seconds": 4.122,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "watchchannel_watch_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "watchchannel_watch_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 9.131,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "watchchannel_watch_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.007,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "watchchannel_ownership_future_move_compile",
+          "exit_code": 1,
+          "seconds": 0.391,
+          "log_sha256": "856e1f13b7ce7c5e1b9b70cb9720ad45007a60d0f4fcda37252e04d0bf7a483a",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/watchchannel/watchchannel_ownership_future_move.v:9:10: error: use of moved value: `future`; move occurs because `future` has type `watchchannel.Changed[string]`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "watchchannel_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.866,
+          "log_sha256": "563c8fb02b80bdce816899e7b44549dfbe568efac448e02e3cf64b837662873c",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/watchchannel/watchchannel_ownership_move.v:5:10: error: use of moved value: `value`; move occurs because `value` has type `string`, which does not implement `Copy`; value moved into function `watchchannel.channel`; consider cloning the value"
+        },
+        {
+          "label": "watchchannel_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 3.102,
+          "log_sha256": "bed0ba4b7f2a121220e167b43fc86694319ebe79be6a75175dd00c788e652089"
+        },
+        {
+          "label": "watchchannel_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "watchchannel_ownership_reference_escape_compile",
+          "exit_code": 1,
+          "seconds": 0.354,
+          "log_sha256": "3ae67804f600bdb4d462e71550a778dc171ebc804375b625f948489e798e3d30",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/watchchannel/watchchannel_ownership_reference_escape.v:5:9: error: cannot return a reference to local storage `guard`"
+        },
+        {
+          "label": "watchchannel_ownership_retained_positive_compile",
+          "exit_code": 0,
+          "seconds": 3.304,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "watchchannel_ownership_retained_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 2,
+      "ownership_rejections": 3,
+      "status": "passed"
+    },
+    {
+      "rank": 921,
+      "module": "xtaskbumpversion",
+      "source_path": "tooling/xtask/src/tasks/workflows/bump_zed_version.rs",
+      "source_blob": "45cd20a3e4561c3828d5ee552e38481256d1e54a",
+      "production_functions": 9,
+      "production_comments": 0,
+      "production_lines": 300,
+      "file_sha256": {
+        "xtaskbumpversion/ownership_fixtures/ownership_move.v.txt": "a62429a2b3515949a7e8d0727fe8f2f56406ed0408dbf79fa40ac5b6079b646b",
+        "xtaskbumpversion/ownership_fixtures/ownership_positive.v.txt": "3b5e457adf31be939836ad527b3dfc20124f54253e08fcbd02d9336ff90884c7",
+        "xtaskbumpversion/scripts.v": "a8974e3009c5110a491c0dc61fec32ad8d318a4b82efe237d2b48e19cddc09f7",
+        "xtaskbumpversion/workflow.v": "730c40c036bdd6adb9a6a1563db9fb458a88d2e7804d3c9ff995cc93e76d7f0c",
+        "xtaskbumpversion/workflow_test.v": "00a758b21f646a72645dc3149250e5c8748bae5a8288f4499bf87b69963d3d36"
+      },
+      "checks": [
+        {
+          "label": "xtaskbumpversion_production",
+          "exit_code": 0,
+          "seconds": 2.344,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "xtaskbumpversion_workflow_test_compile",
+          "exit_code": 0,
+          "seconds": 2.24,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "xtaskbumpversion_workflow_test_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "xtaskbumpversion_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.286,
+          "log_sha256": "5ef6a41479b13617c63fa9bc6e36673084633dc192c6dfa6754d7537381473d2",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/xtaskbumpversion/xtaskbumpversion_ownership_move.v:7:10: error: use of moved value: `workflow`; move occurs because `workflow` has type `xtaskbumpversion.Workflow`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "xtaskbumpversion_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.015,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "xtaskbumpversion_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 922,
+      "module": "apicompatibleprovider",
+      "source_path": "crates/language_models/src/provider/api_compatible.rs",
+      "source_blob": "f8b4e731c8f24dc18910088d1faca93b57716bf5",
+      "production_functions": 12,
+      "production_comments": 1,
+      "production_lines": 298,
+      "file_sha256": {
+        "apicompatibleprovider/ownership_fixtures/ownership_move.v.txt": "3421ef42f26fe7dbff53e783f31ee249200bc6b5940ff5ee749a7cb736b37bb5",
+        "apicompatibleprovider/ownership_fixtures/ownership_positive.v.txt": "9b724214d8b6a658129e853b616b13ece0565607259fb636097b7fbee8181c9b",
+        "apicompatibleprovider/provider.v": "7633048ac1da2f6b54b74251de68d8f48085bf04d1e51aa5b972302f05daddc1",
+        "apicompatibleprovider/provider_test.v": "897ee502db996e96400838f08b88fbf06d85f69dac07155cf0f17c8c2c510c70",
+        "apicompatibleprovider/source_comments.v": "291343f421b63778356ff526b620dfa333c22ca7007055ad04d177002fc0158a"
+      },
+      "checks": [
+        {
+          "label": "apicompatibleprovider_production",
+          "exit_code": 0,
+          "seconds": 5.724,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "apicompatibleprovider_provider_test_compile",
+          "exit_code": 0,
+          "seconds": 4.781,
+          "log_sha256": "160a9d9d3e6e69aa12dbd4ea928aa787ff80fec1a2f033b17df77995c2f00bfb"
+        },
+        {
+          "label": "apicompatibleprovider_provider_test_run",
+          "exit_code": 0,
+          "seconds": 0.003,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "apicompatibleprovider_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.663,
+          "log_sha256": "89bb5df3a0f806beec37b49146fa2a0031310aa5a0a0348049d017db7e5eaeac",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/apicompatibleprovider/apicompatibleprovider_ownership_move.v:6:10: error: use of moved value: `settings.url`; move occurs because `settings.url` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "apicompatibleprovider_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 5.015,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "apicompatibleprovider_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {
+        "apikeystate/adapters.v": "1ea3bda65c68d04e6002b2045d1e9b0f5dfe9d57d1c595efca868608f74da74c",
+        "apikeystate/api_key.v": "88ddd29501bf7f6caacecf8de38fba7ac244a1018546874ae466b335e46ed9ac",
+        "apikeystate/source_comments.v": "345d1214cc66697b4809bc6c128e32dcd5b5eac885c521125c33975ca6a37eb7"
+      },
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 923,
+      "module": "uistickyitems",
+      "source_path": "crates/ui/src/components/sticky_items.rs",
+      "source_blob": "be233b3e65d164e72d4f3c95c8c5c2d75b1cb4a1",
+      "production_functions": 11,
+      "production_comments": 7,
+      "production_lines": 327,
+      "file_sha256": {
+        "uistickyitems/behavior_test.v": "a7d9a3925808f5b256497863d4d8fc983f7a6de3426a235e500ebdb170cb3b34",
+        "uistickyitems/ownership_fixtures/ownership_move.v.txt": "8950b9c14955eb4909cc4a6bafa2dde5517a88f6a45fb604b401106f2ff27b2d",
+        "uistickyitems/ownership_fixtures/ownership_positive.v.txt": "6be1b0f1470cb24aa9449ca7754af774d8d3889cd003ae012ced06e090872eca",
+        "uistickyitems/source_comments.v": "fab318a53468f49cacf0cfb0d480857e0f88173895f63fcf248693fb7f143432",
+        "uistickyitems/sticky_items.v": "b77ca036d618311606281517c849e8226b4bc911c90eb5bb03adefac52fb4b5f"
+      },
+      "checks": [
+        {
+          "label": "uistickyitems_production",
+          "exit_code": 0,
+          "seconds": 3.43,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uistickyitems_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 3.164,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uistickyitems_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uistickyitems_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 6.51,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uistickyitems_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.016,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uistickyitems_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.85,
+          "log_sha256": "5b396ac0f7e8288f4a3f9956df7a27802f81e36ba705e3df2033c09969bad304",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/uistickyitems/uistickyitems_ownership_move.v:7:10: error: use of moved value: `value.label`; move occurs because `value.label` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "uistickyitems_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 5.206,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uistickyitems_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 924,
+      "module": "gdbadapter",
+      "source_path": "crates/dap_adapters/src/gdb.rs",
+      "source_blob": "46488cd550076ff411cc69951159c330fa60bf24",
+      "production_functions": 5,
+      "production_comments": 4,
+      "production_lines": 265,
+      "file_sha256": {
+        "gdbadapter/adapter.v": "6ad6177d97403dae868dca184c324cd5b25bc3d9bffa96c46a1610c09b02370a",
+        "gdbadapter/adapter_test.v": "c7fbe0148f01dd22738fa8edb57613d945586ce676f833817fcf346bc4fb7b06",
+        "gdbadapter/ownership_fixtures/ownership_move.v.txt": "60efeb02692b2248b8b448e97fdb5c7d710cbba338a4a84040fcb599ee0818c8",
+        "gdbadapter/ownership_fixtures/ownership_positive.v.txt": "c5f0a4941081690ddcf0f81e52c86837292eb480bad8161cbda3dfa3fc0ac1da",
+        "gdbadapter/schema.v": "1d8bc1e228bfee1bef985762af089d1a81c1b295693ec8c3bbcefd5457a184ac",
+        "gdbadapter/source_comments.v": "cd2f1703afe30bda88315a8a0640654a211718b8090c325d93b242b7f3c022c8"
+      },
+      "checks": [
+        {
+          "label": "gdbadapter_production",
+          "exit_code": 0,
+          "seconds": 6.706,
+          "log_sha256": "fce7691848333938054f4f9127b9f741467d0b74d1133bf0bb82ca351b475164"
+        },
+        {
+          "label": "gdbadapter_adapter_test_compile",
+          "exit_code": 0,
+          "seconds": 6.97,
+          "log_sha256": "fce7691848333938054f4f9127b9f741467d0b74d1133bf0bb82ca351b475164"
+        },
+        {
+          "label": "gdbadapter_adapter_test_run",
+          "exit_code": 0,
+          "seconds": 0.003,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gdbadapter_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 1.309,
+          "log_sha256": "7e0ba5b70eb8ee5fad056c540589f621fd99348328ea47e50e502df7c4d3d264",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/gdbadapter/gdbadapter_ownership_move.v:6:10: error: use of moved value: `args`; move occurs because `args` has type `[]string`, which does not implement `Copy`; value moved into function `gdbadapter.ensure_dap_interface`; consider cloning the value"
+        },
+        {
+          "label": "gdbadapter_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 6.839,
+          "log_sha256": "fce7691848333938054f4f9127b9f741467d0b74d1133bf0bb82ca351b475164"
+        },
+        {
+          "label": "gdbadapter_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.004,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 925,
+      "module": "lspsignaturehelp",
+      "source_path": "crates/project/src/lsp_command/signature_help.rs",
+      "source_blob": "0e4b594c0837a024cf223379dd30d8d127c7470c",
+      "production_functions": 6,
+      "production_comments": 0,
+      "production_lines": 267,
+      "file_sha256": {
+        "lspsignaturehelp/ownership_fixtures/ownership_move.v.txt": "a2fc934a51666a1b6f0ba062e479399033db0390a3c705be9420f78406ecf4c8",
+        "lspsignaturehelp/ownership_fixtures/ownership_positive.v.txt": "39827104e0291675e90ac9619fea12d952eb4fe7e8960c4979b056f58631c7d5",
+        "lspsignaturehelp/signature.v": "8b3fa8611144b38c00407478fd040290d31e07fdeca5c3b62e194dea7a9b8a35",
+        "lspsignaturehelp/signature_test.v": "32f342b8b9a5a3970dc9b15e6601506c5fa821ac8dee7bbba5fb8d9f902f1c06",
+        "lspsignaturehelp/source_comments.v": "23f61dbe4e32512ae94458a15be0412707c1eff87afdabb56803d7842bc52f8f"
+      },
+      "checks": [
+        {
+          "label": "lspsignaturehelp_production",
+          "exit_code": 0,
+          "seconds": 2.659,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lspsignaturehelp_signature_test_compile",
+          "exit_code": 0,
+          "seconds": 3.552,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lspsignaturehelp_signature_test_run",
+          "exit_code": 0,
+          "seconds": 0.008,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lspsignaturehelp_signature_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 5.791,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lspsignaturehelp_signature_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.008,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lspsignaturehelp_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.41,
+          "log_sha256": "f6f5b52ee1bb7bcb01eab261ff1970ec2957e5fb5bb8a33f41c8c23447825d40",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/lspsignaturehelp/lspsignaturehelp_ownership_move.v:6:10: error: use of moved value: `help`; move occurs because `help` has type `lspsignaturehelp.LspSignatureHelp`, which does not implement `Copy`; value moved into function `lspsignaturehelp.new_signature_help`; consider cloning the value"
+        },
+        {
+          "label": "lspsignaturehelp_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.569,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lspsignaturehelp_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 926,
+      "module": "settingsaction",
+      "source_path": "crates/settings_content/src/action.rs",
+      "source_blob": "8793d82fb0949faa927af39609d80d7a5d878725",
+      "production_functions": 16,
+      "production_comments": 63,
+      "production_lines": 223,
+      "file_sha256": {
+        "settingsaction/action.v": "8e48c7d2b40bf1eb1a687c137321c1210cd594c6ac97688690f3b10da98895bd",
+        "settingsaction/action_test.v": "ee7a3bece12f064c62090202cf5b67634012459534260394c2840f7d596357c1",
+        "settingsaction/ownership_fixtures/ownership_move.v.txt": "d1a7d755f5e9a6c793dddab0ba92f4c1ca0e682c5ed45509ca739b7a4bbb4670",
+        "settingsaction/ownership_fixtures/ownership_positive.v.txt": "9b561e89e101376577636fdcef21f78355449378bf3dcf452eb8410876f8734a",
+        "settingsaction/source_comments.v": "3eea1ac86a1833ffe0bcefafb5f4b673f5ac82d86cd0628736e826bbec039c22"
+      },
+      "checks": [
+        {
+          "label": "settingsaction_production",
+          "exit_code": 0,
+          "seconds": 7.493,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "settingsaction_action_test_compile",
+          "exit_code": 0,
+          "seconds": 7.193,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "settingsaction_action_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "settingsaction_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.737,
+          "log_sha256": "6d7e0ce0ece92e4abdfa1f4b20b2d269fe7d625d2fcd9bcd243fa53d6fc6db98",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/settingsaction/settingsaction_ownership_move.v:6:10: error: use of moved value: `name`; move occurs because `name` has type `settingsaction.ActionName`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "settingsaction_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 7.478,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "settingsaction_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": {
+    "status": "passed",
+    "source_sha256": "fcf87abed2c4f2bdf795426ad1e41e4085ec42fbd32cb97749bd9285d165a18f",
+    "checks": [
+      {
+        "label": "combined_compile",
+        "exit_code": 0,
+        "seconds": 11.481,
+        "log_sha256": "785da01a8fa221244027d7e7ced5585a6e5866e30f7a7589bcdfec35910060fc"
+      },
+      {
+        "label": "combined_run",
+        "exit_code": 0,
+        "seconds": 0.002,
+        "log_sha256": "e44c6aeb7b457706ee8488b0243c671cbd0479d6cc120773ad3fbb4af41f2bc1"
+      },
+      {
+        "label": "combined_asan_compile",
+        "exit_code": 0,
+        "seconds": 23.852,
+        "log_sha256": "785da01a8fa221244027d7e7ced5585a6e5866e30f7a7589bcdfec35910060fc"
+      },
+      {
+        "label": "combined_asan_run",
+        "exit_code": 0,
+        "seconds": 0.02,
+        "log_sha256": "fbb7d1ba92e59794dc0b36ef8f56dc85221fbaf9f59b42f8b49f1f1064a4e409"
+      }
+    ]
+  },
+  "validation_inputs": {
+    "scripts/validate_after800_batch6.py": "37bb859330e05990f52a5bdb39482427028bc8d8b9d103360df551098f270233",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/zlogsink_translation.json": "805e2519a9e95fec4ba52e0af7811836c91f91bf3ad830987dab68a9979ce442",
+    "docs/windowskeyboard_translation.json": "e0b687e5e9547b02a0ed2317f4a4025bd49b519b9204f1e93bb15a6117cd087e",
+    "docs/zlogcore_translation.json": "71c557532698aa7fa26c79a9574dadefd146fbb59af3d38f1b61581f6144ffa2",
+    "docs/gitcommit_translation.json": "1bda458ad6b3b31f73f7a9bd72360382f3a63739ec228287b0d2d860a7af5f67",
+    "docs/syntaxtheme_translation.json": "41205d7c4c8a2a9222638ef8ac7367fbf66c1b75f3998b8cb84bf4ce0a0bf052",
+    "docs/fileicons_translation.json": "d2d1041fe95de76e453ac67f225bb85ebd697394d734748b6b48bc628e19b728",
+    "docs/repljson_translation.json": "281ace128886aeaf4425a11bbe6b60bc95367441af7fb9ecf176ee628867ce5a",
+    "docs/agentmodeselector_translation.json": "0d3ffa0b1028baf1a7caeb8b79cde34a6b3e58c1040029bb4d60b5fcb4af1a67",
+    "docs/uitreeviewitem_translation.json": "cb0b97711cc47c0a36c33c0d6e333508f4dc415f1e806f8e4bf055ab7876ec09",
+    "docs/xtaskwebexamples_translation.json": "9ab387ab5e868514874fc3c066843306848f7beaf1b90b7ddabbca76811228f8",
+    "docs/gpuiaccessibility_translation.json": "e333eac1e70b65bec0f0ef0a161947b417432733650640f064e41d268ea78955",
+    "docs/webviewport_translation.json": "d928a9b098a0146541e352712dc3b42946cf434c78a5fa0412cc6a16858a8306",
+    "docs/fakelanguagemodel_translation.json": "f966af129046d97ad215872e5482604bc81df98ac6ed8698f65acd1fdaae2df1",
+    "docs/watchchannel_translation.json": "c78e1fc2720599e0695236a93e439e4ae835e72e2f44152a18212bd971c0e854",
+    "docs/xtaskbumpversion_translation.json": "8d6473ef30088ec2a3506ff452c74a96d73edbc409a6cedf27a039f2a449b71d",
+    "docs/apicompatibleprovider_translation.json": "5544483bf9e5da3648b2eb3729648f626605c537d9adc0df977360e239965ac6",
+    "docs/uistickyitems_translation.json": "18186c3eb5ec2c0579d6bd20239b248c45a4a5461114a92e77a48a9bff9db4ff",
+    "docs/gdbadapter_translation.json": "11b4fbb396021d8294155d60f52883e640d45141c8f27a2f2d6ae0929b31c730",
+    "docs/lspsignaturehelp_translation.json": "aec0b0a506601d54cc283c73dc15492d59ba241875a442f816cc51e00571860c",
+    "docs/settingsaction_translation.json": "7abb01ba7408e1b10e3b99223d25ad8f2428d5945ed5537b16af721ae8d277a6",
+    "scripts/collect_after800_batch6.py": "b9b2a6fab687e413a5638d92d4de2f9f8fc26f1db01deca490ed6071fac8b6c3",
+    "docs/after800_batch6_selection.json": "140a02f99fa78589d6f445aeb3c34104d133d532ab65224029d141a6ce9701eb",
+    "scripts/assemble_after800_batch6_example.py": "350a8c6fc59d61778d62988eba09121c4e1ca5951a49645776702eb6c0346335",
+    "scripts/verify_after800_batch6_publication.py": "dd18e31093fcc7e3a0a68f765e05298e100023a04c16031cc3b2ff4cd882bcc5",
+    "docs/after800_batch6_selection_proof.json": "86330f9eeeb1b3aab83e0c8466b1cb9b2ddfc6f7fada123cf50e0b1ef4df479c",
+    "docs/after800_batch6_zlogsink_sanitizers.json": "20e8cf6c091a76c2bcbecf36bf1701e33af61900299567f4ae7d03a22d60665b",
+    "docs/after800_batch6_windowskeyboard_validation.json": "629bd6e138a911687fb708f56dee36662b8037f26d83dc1dd57e56b98121d923",
+    "docs/after800_batch6_zlogcore_sanitizers.json": "51dd88cffbf2b3608b81fa9f0b55ab7244f32291428580c3c9b5403af2dab42e",
+    "docs/after800_batch6_gitcommit_sanitizers.json": "9e28fb9f0528f7f70f367d4eb39d1ee6860b18a5f0b04abf786b4448ef3ca872",
+    "docs/after800_batch6_syntaxtheme_validation.json": "a1dfbf441175758c874173e531d09a8167f948847dcd3a2795398324a040f613",
+    "docs/after800_batch6_fileicons_validation.json": "62305c95c6a1f57f2fdb2823e327556f88a06e5b38d058bbfc5522782816a50f",
+    "docs/after800_batch6_repljson_validation.json": "b67b11f7cc4073e15b936596994a1b734a12c66451a78a6092702dd1f987afa4",
+    "docs/after800_batch6_agentmodeselector_validation.json": "daa2381cff3e5d78c80c0dffcb44e10eb65180268618be3960cb48d2c41b3308",
+    "docs/after800_batch6_uitreeviewitem_validation.json": "1e8008da08bdc78fd5c074d104e4dc3252fc4c7532aca55814766f178d59fd35",
+    "docs/after800_batch6_xtaskwebexamples_validation.json": "b1797e5e2b224f5a1946a8b447b44d0794707a63e59e9a1df6affd967c2af88a",
+    "docs/after800_batch6_gpuiaccessibility_validation.json": "44444dcd0a292586edaa4e8292e2d93a631a3515814fd7923efa88b093927c02",
+    "docs/after800_batch6_webviewport_validation.json": "93b4801c5977fd9b598055e838ad070701c8a25f7a6ba39f6aefd8195d2c6ebf",
+    "docs/after800_batch6_fakelanguagemodel_validation.json": "028acdf8b718783c4cea9e0e9217d3d487aaa87b6ed96389fe5b99940faaa06a",
+    "docs/after800_batch6_watchchannel_validation.json": "d0106b1ff31fc46f112a6d691ea5089b979312eb6b9487ae6a4e37c047a1039e",
+    "docs/after800_batch6_xtaskbumpversion_validation.json": "9b9910e8c08ea9edb6f1158e1ec48ad91fcd270651db5def6eb10e69f170f1b4",
+    "docs/after800_batch6_apicompatibleprovider_validation.json": "ba98c201ecdc123f9842d841eec578fbc8b5194644f30c4bfee874313d8d726c",
+    "docs/after800_batch6_uistickyitems_validation.json": "6609665063bc463169b276695579245061c85d01275b9407a778b4b699c191a2",
+    "docs/after800_batch6_gdbadapter_validation.json": "b50bf5e7cf5f0c8bbb081e2d73c6373fae14c5b0e034b1458609e3abaa8affef",
+    "docs/after800_batch6_lspsignaturehelp_validation.json": "d4627f3b981c396c56d37d8cd5a1eb10b9ab97ed018d4209dc8169821bfdbf18",
+    "docs/after800_batch6_settingsaction_validation.json": "d7985fb0f5467328f09a76651c7ae98b7105f153a90f29fd5fd14d6d9a019ca2"
+  },
+  "sanitizer_behavior_modules": [
+    "zlogsink",
+    "zlogcore",
+    "gitcommit",
+    "fileicons",
+    "agentmodeselector",
+    "webviewport",
+    "fakelanguagemodel",
+    "watchchannel",
+    "uistickyitems",
+    "lspsignaturehelp"
+  ]
+}

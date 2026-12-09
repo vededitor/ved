@@ -1,0 +1,8 @@
+module main
+import gitcommit
+fn main() {
+ message := 'hello'.to_owned()
+ parsed := gitcommit.parse_message('sha'.to_owned(),message,none,none)
+ println(message)
+ println(parsed.message.strong_count())
+}

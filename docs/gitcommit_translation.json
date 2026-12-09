@@ -1,0 +1,101 @@
+{
+  "module": "gitcommit",
+  "rank": 910,
+  "source_path": "crates/git/src/commit.rs",
+  "source_blob": "e7f367fb22b752770474b2219f3a93250e6d1098",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      241
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "parse",
+      "rust_owner": "impl ParsedCommitMessage",
+      "source_line": 19,
+      "file": "gitcommit/commit.v",
+      "symbols": [
+        "parse_message"
+      ]
+    },
+    {
+      "rust": "get_messages",
+      "rust_owner": "free",
+      "source_line": 51,
+      "file": "gitcommit/commit.v",
+      "symbols": [
+        "get_messages"
+      ]
+    },
+    {
+      "rust": "get_tag_names",
+      "rust_owner": "free",
+      "source_line": 81,
+      "file": "gitcommit/commit.v",
+      "symbols": [
+        "get_tag_names"
+      ]
+    },
+    {
+      "rust": "parse_tag_names",
+      "rust_owner": "free",
+      "source_line": 111,
+      "file": "gitcommit/commit.v",
+      "symbols": [
+        "parse_tag_names"
+      ]
+    },
+    {
+      "rust": "get_messages_impl",
+      "rust_owner": "free",
+      "source_line": 135,
+      "file": "gitcommit/commit.v",
+      "symbols": [
+        "get_messages_impl"
+      ]
+    },
+    {
+      "rust": "parse_git_diff_raw",
+      "rust_owner": "free",
+      "source_line": 179,
+      "file": "gitcommit/commit.v",
+      "symbols": [
+        "parse_git_diff_raw"
+      ]
+    },
+    {
+      "rust": "parse_git_diff_raw_entry",
+      "rust_owner": "free",
+      "source_line": 198,
+      "file": "gitcommit/commit.v",
+      "symbols": [
+        "parse_git_diff_raw_entry"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 57,
+      "text": "// Windows has a maximum invocable command length, so we chunk the input.",
+      "file": "gitcommit/commit.v"
+    },
+    {
+      "source_line": 58,
+      "text": "// Actual max is 32767, but we leave some room for the rest of the command as we aren't in precise control of what std might do here",
+      "file": "gitcommit/commit.v"
+    },
+    {
+      "source_line": 60,
+      "text": "// 40 bytes of hash, 2 quotes and a separating space",
+      "file": "gitcommit/commit.v"
+    },
+    {
+      "source_line": 179,
+      "text": "/// Parses the output of `git diff --raw --no-abbrev -z`.",
+      "file": "gitcommit/commit.v"
+    }
+  ],
+  "dependency_adapters": "docs/gitcommit_adapters.md"
+}

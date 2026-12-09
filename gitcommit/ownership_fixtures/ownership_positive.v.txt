@@ -1,0 +1,10 @@
+module main
+import gitcommit
+fn main() {
+ content := ':100644 100644 1 2 M\x00file\x00'.to_owned()
+ mut iter := gitcommit.parse_git_diff_raw(&content)
+ mut item := iter.next() or { panic('missing item') }
+ entry := item.take_entry() or { panic('missing entry') }
+ assert *entry.path() == 'file'
+ assert *entry.path() == 'file'
+}

@@ -1,0 +1,139 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 17f9799",
+    "revision": "17f9799a6f57d76e4f6ae833b6c6b9787ccea889",
+    "upstream_modified": false,
+    "executable_sha256": "9533cd72143ed091f47cf91c92fea3a1cef416bbfece47697340ac53a9d00173"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 910,
+      "module": "gitcommit",
+      "source_path": "crates/git/src/commit.rs",
+      "source_blob": "e7f367fb22b752770474b2219f3a93250e6d1098",
+      "production_functions": 7,
+      "production_comments": 4,
+      "production_lines": 241,
+      "file_sha256": {
+        "gitcommit/commit.v": "cacba5474d54f94a667a58d140b28d87241443f3989e67adf4aef1be28812f52",
+        "gitcommit/commit_test.v": "6c9ca17d16f40be13b821bba2ea07167f2d0f332daaba795068dbb044f93440d",
+        "gitcommit/debug_unicode.v": "39b58bd961830e1e98fffb8152482279c5eaafc1eec53afbbb0eb2363e9043bd",
+        "gitcommit/diagnostics.v": "aa88d5590db399683b6537f7bf7d6372806df49ac0891f5d50be6bf61e15bc9d",
+        "gitcommit/ownership_fixtures/ownership_negative_borrow.v.txt": "1431b9d79a863b1a6442aa6ae8677083714590dd9fb30d7ddeac5b5b8204e630",
+        "gitcommit/ownership_fixtures/ownership_negative_move.v.txt": "58aba0055ef2322344cfc36042849f3ac69c77998f905698e18f51ed92a99bf4",
+        "gitcommit/ownership_fixtures/ownership_positive.v.txt": "519347be66c72504c57735aab40855ed91f7ada610097d3721fe5123d16f4a20",
+        "gitcommit/ownership_fixtures/ownership_positive_retained_backing.v.txt": "47120e911aa1f0487588e7f1a2ad9f1a13ea6968e2b37517277d92731c0d6bba"
+      },
+      "checks": [
+        {
+          "label": "gitcommit_production",
+          "exit_code": 0,
+          "seconds": 7.748,
+          "log_sha256": "a1b1a218a24e1f25818e2685f8fcd48f55976f8f240fae618c2b4a49cd8a0ea4"
+        },
+        {
+          "label": "gitcommit_commit_test_compile",
+          "exit_code": 0,
+          "seconds": 6.546,
+          "log_sha256": "bdee0affc48a215cc2ec6139dd81ed47c3a68b660731b8c752c596a12a96f776"
+        },
+        {
+          "label": "gitcommit_commit_test_run",
+          "exit_code": 0,
+          "seconds": 0.003,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gitcommit_commit_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 15.517,
+          "log_sha256": "bdee0affc48a215cc2ec6139dd81ed47c3a68b660731b8c752c596a12a96f776"
+        },
+        {
+          "label": "gitcommit_commit_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.018,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gitcommit_ownership_negative_borrow_compile",
+          "exit_code": 1,
+          "seconds": 0.758,
+          "log_sha256": "76126ea73f1aa04c64ba40ae880bb780f3d9b9d22b38263f4960725003ca8b5e",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/gitcommit/gitcommit_ownership_negative_borrow.v:8:9: error: cannot return a reference to local storage `entry`"
+        },
+        {
+          "label": "gitcommit_ownership_negative_move_compile",
+          "exit_code": 1,
+          "seconds": 0.716,
+          "log_sha256": "e37751bb8739ef4daa3b34c47a093877463b0ca6a0b689a49c8854e9ce6e1285",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/gitcommit/gitcommit_ownership_negative_move.v:6:10: error: use of moved value: `message`; move occurs because `message` has type `string`, which does not implement `Copy`; value moved into function `gitcommit.parse_message`; consider cloning the value"
+        },
+        {
+          "label": "gitcommit_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 5.975,
+          "log_sha256": "a1b1a218a24e1f25818e2685f8fcd48f55976f8f240fae618c2b4a49cd8a0ea4"
+        },
+        {
+          "label": "gitcommit_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gitcommit_ownership_positive_retained_backing_compile",
+          "exit_code": 0,
+          "seconds": 6.739,
+          "log_sha256": "a1b1a218a24e1f25818e2685f8fcd48f55976f8f240fae618c2b4a49cd8a0ea4"
+        },
+        {
+          "label": "gitcommit_ownership_positive_retained_backing_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "a3cddbf856c77cce8de1df00efca9dca06b1cafc27a05af78e6446df00d3d0b1"
+        }
+      ],
+      "behavior_groups": 8,
+      "local_dependency_sha256": {
+        "utilpaths/matcher.v": "da5382bece342d9ba4ee6cbc48c6558c9a18d51290457fcf9c76e58c4d18dce2",
+        "utilpaths/path_ops.v": "7f1b6ba2c123311d8fb8d50c926bd80446d604fd0615b33560556e4f21cf8995",
+        "utilpaths/position.v": "fc1d66ea1d3b07ac8404a1b1e6609b9dfb2d6106d9a47f087e0054eb17ac4d68",
+        "utilpaths/serialization.v": "ba0b3fd15859a92604a009e1c43fbe0a872f11ab752d20db2e5ae6560d7b5476",
+        "utilpaths/sorting.v": "3999ef91f94a0a28d16ce92349f3b477600ae7ef002f0a10d284cb15e23922fc",
+        "utilpaths/source_comments.v": "cb1cc079af5628156fa64e5d3220486a67bd26fa5df15ef9839d366efa7d60e5",
+        "utilpaths/traits.v": "f627946ee9ddbc33ea3853ffaf9447cadd91461fde1ee72dfeabb43914bf5124",
+        "utilpaths/types.v": "991cdda46260704c2772ede3df7c1fa7f64ceb285f993496ca4e81c8b59fcade",
+        "utilpaths/urls.v": "fdae3690b5c853e95d7d3e08614aa9c8ef33b9d989c7521bacdeb50d03debdbb"
+      },
+      "ownership_positive_controls": 2,
+      "ownership_rejections": 2,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch6.py": "37bb859330e05990f52a5bdb39482427028bc8d8b9d103360df551098f270233",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/gitcommit_translation.json": "1bda458ad6b3b31f73f7a9bd72360382f3a63739ec228287b0d2d860a7af5f67"
+  }
+}
