@@ -55,7 +55,7 @@ fn (mut editor Editor) press_project_rename(x f64, y f64) !bool {
 	hit := editor.project_row_at(y) or { return false }
 	row := editor.project.rows[hit.index]
 	if hit.sticky || editor.project.selected < row.first || editor.project.selected > row.last { return false }
-	bounds := editor.project_edit_bounds(row, tab_bar_height + hit.slot * project_row_height)
+	bounds := editor.project_edit_bounds(row, project_rows_top + hit.slot * project_row_height)
 	if !contains_point(bounds, x, y) { return false }
 	editor.press_prompt_input(bounds, project_label_size, x)!
 	return true

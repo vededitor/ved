@@ -133,9 +133,10 @@ fn macos_editor_theme(dark bool) EditorTheme {
 	}
 }
 
-fn (editor &Editor) project_label_color(path &string, open bool) editorplatform.Color {
+fn (editor &Editor) project_label_color(path &string, highlighted bool) editorplatform.Color {
 	return match editor.project.tree.git_status(path) {
-		.clean { if open { editor.theme.accent } else { editor.theme.foreground } }
+		// Zed mutes every label except the selected one.
+		.clean { $if macos { if highlighted { editor.theme.foreground } else { editor.theme.muted } } $else { if highlighted { editor.theme.accent } else { editor.theme.foreground } } }
 		.ignored { editor.theme.git_ignored }
 		.created { editor.theme.git_created }
 		.modified, .conflict { editor.theme.git_modified }

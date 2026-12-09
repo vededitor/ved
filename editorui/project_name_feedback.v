@@ -96,7 +96,7 @@ fn (mut editor Editor) draw_project_name_feedback(row_y f64) ! {
 	starts := editor.window.wrap_ui_starts(&message, font_size, width - 2 * padding)!
 	defer { drop_owned(starts) }
 	below := editor.height - status_bar_height - (row_y + project_row_height)
-	above := row_y - tab_bar_height
+	above := row_y - project_rows_top
 	full_height := starts.len * line_height + 2 * padding
 	place_below := below >= full_height || below >= above
 	room := if place_below { below } else { above }

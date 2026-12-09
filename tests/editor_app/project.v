@@ -600,10 +600,10 @@ fn check_project_indent_guides(root &string) ! {
 	baseline := editor.window.pixel_checksum()!
 	// The selected file emphasizes its parent. Hovering its other guide changes
 	// that guide's color without changing the row selection or the tooltip.
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 15, y: 127 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 36, y: 127 })!
 	editor.frame()!
 	assert editor.window.pixel_checksum()! != baseline
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 24, y: 127 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 46, y: 127 })!
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == baseline
 
@@ -613,7 +613,7 @@ fn check_project_indent_guides(root &string) ! {
 		kind: .mouse_down
 		button: 1
 		modifiers: platform.mod_alt
-		x: left + 35 - 8
+		x: left + 56 - 8
 		y: 127
 	})!
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1 })!

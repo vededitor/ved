@@ -85,7 +85,7 @@ fn (mut editor Editor) draw_project_creation(parent int, y f64) ! {
 
 fn (mut editor Editor) press_project_creation(parent int, x f64, y f64) !bool {
 	slot := editor.project_creation_slot(parent, editor.project_sticky_rows())
-	bounds := editor.project_edit_bounds(editor.project_creation_row(parent), tab_bar_height + slot * project_row_height)
+	bounds := editor.project_edit_bounds(editor.project_creation_row(parent), project_rows_top + slot * project_row_height)
 	if !editor.project_contains(x, y) || !contains_point(bounds, x, y) { return false }
 	editor.press_prompt_input(bounds, project_label_size, x)!
 	return true

@@ -4,7 +4,9 @@ module editorui
 import editorapp
 import editorplatform
 
-const project_row_height = 24
+// Zed's project panel has 26-point rows; its root folder takes the first row.
+const project_row_height = $if macos { 26 } $else { 24 }
+const project_rows_top = $if macos { project_row_height } $else { tab_bar_height }
 const project_refresh_width = 32
 const project_resize_handle_width = 5
 
@@ -239,7 +241,7 @@ fn (editor &Editor) editor_right() int {
 }
 
 fn (editor &Editor) project_rows() int {
-	return imax(1, (editor.height - status_bar_height - tab_bar_height) / project_row_height)
+	return imax(1, (editor.height - status_bar_height - project_rows_top) / project_row_height)
 }
 
 fn (mut editor Editor) scroll_project(rows int) {
@@ -350,8 +352,8 @@ fn (editor &Editor) project_contains(x f64, y f64) bool {
 }
 
 fn (editor &Editor) project_row_at(y f64) ?ProjectRowHit {
-	if y < tab_bar_height { return none }
-	slot := int(y - tab_bar_height) / project_row_height
+	if y < project_rows_top { return none }
+	slot := int(y - project_rows_top) / project_row_height
 	if slot >= editor.project_rows() || editor.project.scroll + slot >= editor.project.rows.len { return none }
 	return editor.project_row_in_slot(slot, editor.project_sticky_rows())
 }
@@ -368,8 +370,10 @@ fn (mut editor Editor) project_entry_at(x f64, y f64) ?int {
 fn (mut editor Editor) click_project(event &editorplatform.Event) {
 	x, y, modifiers := event.x, event.y, event.modifiers
 	editor.focus_project()
-	if y < tab_bar_height {
-		if x >= editor.project_left() + editor.project_width() - project_refresh_width { editor.refresh_project() }
+	if y < project_rows_top {
+		$if !macos {
+			if x >= editor.project_left() + editor.project_width() - project_refresh_width { editor.refresh_project() }
+		}
 		return
 	}
 	hit := editor.project_row_at(y) or { return }
@@ -381,6 +385,8 @@ fn (mut editor Editor) click_project(event &editorplatform.Event) {
 	$if macos {
 		if modifiers & editorplatform.mod_alt != 0 {
 			if parent := editor.project_guide_at(hit.index, x, y) {
+				// The root row cannot be collapsed.
+				if parent < 0 { return }
 				editor.select_project_row(parent)
 				editor.toggle_project_folder(editor.project.selected)
 				return
@@ -509,24 +515,37 @@ fn (mut editor Editor) draw_project() ! {
 	height := f64(editor.height - status_bar_height)
 	if height <= 0 { return }
 	editor.window.fill_rect(editorplatform.Rect{ x: left, width: width, height: height }, editor.theme.panel)!
-	editor.window.push_clip(editorplatform.Rect{ x: left, width: imax(1, width - project_refresh_width), height: tab_bar_height })!
-	title := editor.project.tree.title.clone()
-	editor.window.draw_ui_text(&title, left + 12, 10, 13, editor.theme.foreground)!
-	editor.window.pop_clip()!
-	refresh := '↻'
-	if width >= project_refresh_width {
-		editor.window.draw_ui_text(&refresh, left + width - project_refresh_width + 8, 8, 16, editor.theme.muted)!
+	// The root row scrolls with the others, so clamp the offset first.
+	limit := editor.project_horizontal_limit()!
+	editor.project.scroll_x = fmin(editor.project.scroll_x, limit)
+	$if macos {
+		// Zed shows the project root as the first row, with an open folder.
+		editor.window.push_clip(editorplatform.Rect{ x: left + 1, width: imax(1, width - 1), height: project_rows_top })!
+		title := editor.project.tree.title.clone()
+		root := ProjectRow{ depth: -1 }
+		editor.window.draw_project_icon(&title, true, true, editor.project_icon_x(root),
+			(project_row_height - 16) / 2, editor.theme.muted)!
+		editor.window.draw_ui_text(&title, editor.project_label_x(root), project_label_top, project_label_size,
+			editor.theme.muted)!
+		editor.window.pop_clip()!
+	} $else {
+		editor.window.push_clip(editorplatform.Rect{ x: left, width: imax(1, width - project_refresh_width), height: project_rows_top })!
+		title := editor.project.tree.title.clone()
+		editor.window.draw_ui_text(&title, left + 12, 10, 13, editor.theme.foreground)!
+		editor.window.pop_clip()!
+		refresh := '↻'
+		if width >= project_refresh_width {
+			editor.window.draw_ui_text(&refresh, left + width - project_refresh_width + 8, 8, 16, editor.theme.muted)!
+		}
 	}
 	border := if editor.project_resize != none { editor.theme.accent } else { editor.theme.border }
 	editor.window.fill_rect(editorplatform.Rect{ x: border_x, width: 1, height: height }, border)!
-	if height <= tab_bar_height { return }
-	limit := editor.project_horizontal_limit()!
-	editor.project.scroll_x = fmin(editor.project.scroll_x, limit)
+	if height <= project_rows_top { return }
 	rows_left := $if macos { left + 1 } $else { left }
-	editor.window.push_clip(editorplatform.Rect{ x: rows_left, y: tab_bar_height, width: width - 1, height: height - tab_bar_height })!
+	editor.window.push_clip(editorplatform.Rect{ x: rows_left, y: project_rows_top, width: width - 1, height: height - project_rows_top })!
 	if editor.project.tree.entries.len == 0 && editor.project.creation_parent == none {
 		empty := if editor.project.tree.available() { 'No files to display' } else { 'Project folder unavailable' }
-		editor.window.draw_ui_text(&empty, left + 12, tab_bar_height + 8, 13, editor.theme.muted)!
+		editor.window.draw_ui_text(&empty, left + 12, project_rows_top + 8, 13, editor.theme.muted)!
 	}
 	sticky := editor.project_sticky_rows()
 	creation_slot := if parent := editor.project.creation_parent {
@@ -540,7 +559,7 @@ fn (mut editor Editor) draw_project() ! {
 	hovered_guide := if hover := editor.project.hover { hover.guide } else { -1 }
 	mut editing_row := ?int(none)
 	for slot in 0 .. visible {
-		y := tab_bar_height + slot * project_row_height
+		y := project_rows_top + slot * project_row_height
 		if slot == creation_slot {
 			editor.window.fill_rect(editorplatform.Rect{ x: rows_left, y: y, width: width - 1, height: project_row_height }, editor.theme.selection)!
 			if parent := editor.project.creation_parent {
@@ -587,11 +606,12 @@ fn (mut editor Editor) draw_project() ! {
 			editor.draw_project_edit_field(row, y)!
 			editing_row = y
 		} else {
-			editor.draw_project_label(row, y, editor.project_label_color(&entry.path, open))!
+			highlighted := $if macos { selected } $else { open }
+			editor.draw_project_label(row, y, editor.project_label_color(&entry.path, highlighted))!
 		}
 	}
 	if sticky.count > 0 {
-		y := tab_bar_height + sticky.count * project_row_height
+		y := project_rows_top + sticky.count * project_row_height
 		editor.window.fill_rect(editorplatform.Rect{ x: rows_left, y: y, width: width - 1, height: 2 }, rgba(0x00000019))!
 	}
 	if y := editing_row {

@@ -3,7 +3,9 @@ module editorui
 
 import editorplatform
 
-const project_label_size = 13.0
+// Zed's project panel labels use the default label size, 0.875 rem.
+const project_label_size = $if macos { 14.0 } $else { 13.0 }
+const project_label_top = $if macos { 3.5 } $else { 3.0 }
 const macos_project_indent = 20
 
 struct ProjectRow implements Copy {
@@ -93,8 +95,11 @@ fn (mut editor Editor) move_project_selection(rows int) {
 }
 
 fn (editor &Editor) project_icon_x(row ProjectRow) f64 {
-	indent := $if macos { macos_project_indent } $else { 14 }
-	return f64(editor.project_left() + 12 + row.depth * indent) - editor.project.scroll_x
+	$if macos {
+		// Depth -1 is the root row; its icon starts 8 points into the panel.
+		return f64(editor.project_left() + 8 + (row.depth + 1) * macos_project_indent) - editor.project.scroll_x
+	}
+	return f64(editor.project_left() + 12 + row.depth * 14) - editor.project.scroll_x
 }
 
 fn (editor &Editor) project_label_x(row ProjectRow) f64 {
@@ -121,7 +126,7 @@ fn (mut editor Editor) draw_project_label(row ProjectRow, y f64, color editorpla
 	if row.first == row.last {
 		entry := &editor.project.tree.entries[row.last]
 		entry_color := editor.project_clipboard_color(&entry.path, color)
-		editor.window.draw_ui_text(&entry.name, x, y + 3, project_label_size, entry_color)!
+		editor.window.draw_ui_text(&entry.name, x, y + project_label_top, project_label_size, entry_color)!
 		return
 	}
 	separator := '/'
@@ -130,14 +135,14 @@ fn (mut editor Editor) draw_project_label(row ProjectRow, y f64, color editorpla
 		entry := &editor.project.tree.entries[index]
 		label := &entry.name
 		entry_color := editor.project_clipboard_color(&entry.path, color)
-		editor.window.draw_ui_text(label, x, y + 3, project_label_size, entry_color)!
+		editor.window.draw_ui_text(label, x, y + project_label_top, project_label_size, entry_color)!
 		metrics := editor.window.measure_ui_text(label, project_label_size)!
 		if editor.project.focused && editor.project.selected == index {
-			editor.window.fill_rect(editorplatform.Rect{ x: x, y: y + 19, width: metrics.width, height: 1 }, color)!
+			editor.window.fill_rect(editorplatform.Rect{ x: x, y: y + project_label_top + 16, width: metrics.width, height: 1 }, color)!
 		}
 		x += metrics.width
 		if index < row.last {
-			editor.window.draw_ui_text(&separator, x, y + 3, project_label_size, color)!
+			editor.window.draw_ui_text(&separator, x, y + project_label_top, project_label_size, color)!
 			x += gap.width
 		}
 	}

@@ -3,6 +3,9 @@ module editorui
 
 import editorplatform
 
+// The root row is not one of editor.project.rows. Its guide uses this index.
+const project_root_guide = -2
+
 fn (editor &Editor) active_project_guide() int {
 	selected := editor.project_visible_row(editor.project.selected)
 	rows := &editor.project.rows
@@ -10,19 +13,25 @@ fn (editor &Editor) active_project_guide() int {
 	if selected + 1 < rows.len && (*rows)[selected + 1].parent == selected {
 		return selected
 	}
-	return (*rows)[selected].parent
+	parent := (*rows)[selected].parent
+	return if parent >= 0 { parent } else { project_root_guide }
 }
 
+fn (editor &Editor) project_guide_depth(guide int) int {
+	return if guide == project_root_guide { -1 } else { editor.project.rows[guide].depth }
+}
+
+// Guides run below the middle of their folder's icon.
 fn (editor &Editor) project_guide_x(depth int) f64 {
-	return f64(editor.project_left() + 15 + depth * macos_project_indent) - editor.project.scroll_x
+	return editor.project_icon_x(ProjectRow{ depth: depth }) + 8
 }
 
 // Split the guide into visible row segments so it paints over row backgrounds
 // and keeps its endpoints when the rest of the branch scrolls out of view.
-fn (editor &Editor) project_guide_bounds(index int, parent int) editorplatform.Rect {
+fn (editor &Editor) project_guide_bounds(index int, guide int) editorplatform.Rect {
 	rows := &editor.project.rows
-	depth := (*rows)[parent].depth
-	y := tab_bar_height + (index - editor.project.scroll) * project_row_height
+	depth := editor.project_guide_depth(guide)
+	y := project_rows_top + (index - editor.project.scroll) * project_row_height
 	top := if index > 0 && (*rows)[index - 1].depth > depth { 0 } else { 4 }
 	bottom := if index + 1 < rows.len && (*rows)[index + 1].depth > depth { 0 } else { 4 }
 	return editorplatform.Rect{
@@ -34,7 +43,7 @@ fn (editor &Editor) project_guide_bounds(index int, parent int) editorplatform.R
 }
 
 fn (mut editor Editor) draw_sticky_project_guides(row ProjectRow, y f64) ! {
-	for depth in 0 .. row.depth {
+	for depth in -1 .. row.depth {
 		editor.window.fill_rect(editorplatform.Rect{
 			x: editor.project_guide_x(depth)
 			y: y
@@ -44,22 +53,29 @@ fn (mut editor Editor) draw_sticky_project_guides(row ProjectRow, y f64) ! {
 	}
 }
 
+// project_guide_parent returns the guide drawn after `guide` for a row: its
+// folder's parent, the root guide, or -1 after the root.
+fn (editor &Editor) project_guide_parent(guide int) int {
+	if guide == project_root_guide { return -1 }
+	parent := editor.project.rows[guide].parent
+	return if parent >= 0 { parent } else { project_root_guide }
+}
+
 fn (editor &Editor) project_guide_at(index int, x f64, y f64) ?int {
-	rows := &editor.project.rows
-	for parent := (*rows)[index].parent; parent >= 0; parent = (*rows)[parent].parent {
-		bounds := editor.project_guide_bounds(index, parent)
+	for guide := editor.project_guide_parent(index); guide != -1; guide = editor.project_guide_parent(guide) {
+		bounds := editor.project_guide_bounds(index, guide)
 		if x >= bounds.x - 3 && x < bounds.x + bounds.width + 3 && y >= bounds.y
 			&& y < bounds.y + bounds.height {
-			return parent
+			return guide
 		}
 	}
 	return none
 }
 
 fn (mut editor Editor) draw_project_guides(index int, active int, hovered int) ! {
-	for parent := editor.project.rows[index].parent; parent >= 0; parent = editor.project.rows[parent].parent {
-		bounds := editor.project_guide_bounds(index, parent)
-		color := if parent == active || parent == hovered { editor.theme.project_guide_active } else { editor.theme.project_guide }
+	for guide := editor.project_guide_parent(index); guide != -1; guide = editor.project_guide_parent(guide) {
+		bounds := editor.project_guide_bounds(index, guide)
+		color := if guide == active || guide == hovered { editor.theme.project_guide_active } else { editor.theme.project_guide }
 		editor.window.fill_rect(bounds, color)!
 	}
 }

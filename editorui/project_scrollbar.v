@@ -25,7 +25,7 @@ fn (mut editor Editor) project_horizontal_limit() !f64 {
 
 fn (editor &Editor) project_scrollbar_track() editorplatform.Rect {
 	bottom := f64(editor.height - status_bar_height)
-	height := fmax(0, fmin(document_scrollbar_width, bottom - tab_bar_height))
+	height := fmax(0, fmin(document_scrollbar_width, bottom - project_rows_top))
 	return editorplatform.Rect{
 		x: editor.project_left() + 1
 		y: bottom - height
