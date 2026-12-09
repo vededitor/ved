@@ -341,6 +341,25 @@ fn check_live_copy_paths(directory &string) ! {
 		assert editor.document().is_dirty()
 	}
 	println('editor integration: macOS copy shortcuts and inactive tab menus put the selected paths on the pasteboard without switching tabs')
+
+	assert C.zp_test_post_key(c'p', 35, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .file_picker
+	send(mut editor, 0, 0, 'report:1:2')
+	assert C.zp_test_post_key(c'c', 8, 5) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_clipboard_matches(file.str) != 0
+	assert C.zp_test_post_key(c'c', 8, 7) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_clipboard_matches(c'src/資料/report #50%.txt') != 0
+	assert C.zp_test_post_key(c'a', 0, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'c', 8, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_clipboard_matches(c'report:1:2') != 0
+	assert editor.prompt == .file_picker && editor.document().path == active && editor.document().is_dirty()
+	send(mut editor, platform.key_escape, 0, '')
+	println('editor integration: native AppKit Find File copies paths and keeps ordinary query copy')
 }
 
 fn check_live_reveal_in_finder(directory &string) ! {

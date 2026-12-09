@@ -110,12 +110,15 @@ fn (mut editor Editor) copy_target_path(path &string, relative bool) ! {
 		if editor.project.tree.root.len == 0 { return error('Open a project folder first.') }
 		relative_path := editor.project.tree.relative_path(path) or { return error('This path is outside the project folder.') }
 		defer { drop_owned(relative_path) }
-		editor.window.set_clipboard(&relative_path)!
-		editor.report('Copied relative path.')
+		editor.copy_path_text(&relative_path, true)!
 	} else {
-		editor.window.set_clipboard(path)!
-		editor.report('Copied path.')
+		editor.copy_path_text(path, false)!
 	}
+}
+
+fn (mut editor Editor) copy_path_text(path &string, relative bool) ! {
+	editor.window.set_clipboard(path)!
+	editor.report(if relative { 'Copied relative path.' } else { 'Copied path.' })
 }
 
 fn (mut editor Editor) copy_file_location() ! {

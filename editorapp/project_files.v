@@ -67,10 +67,14 @@ pub fn (files &ProjectFiles) len() int { return files.files.len }
 
 pub fn (files &ProjectFiles) relative_path(id int) string { return files.files[id].text.clone() }
 
+pub fn (files &ProjectFiles) path_relative_to_root(path &string) ?string {
+	return project_relative_path(&files.root, path)
+}
+
 pub fn (mut files ProjectFiles) seed_recent_paths(paths &[]string) {
 	for index := paths.len - 1; index >= 0; index-- {
 		path := &(*paths)[index]
-		relative := project_relative_path(&files.root, path) or { continue }
+		relative := files.path_relative_to_root(path) or { continue }
 		if relative in files.seeded_paths || !visible_recent_file(path, &relative) {
 			drop_owned(relative)
 			continue

@@ -92,6 +92,7 @@ fn check_file_picker(root &string) {
 	check_file_picker_marked_results(root) or { panic(err) }
 	check_file_picker_direct_marks(root) or { panic(err) }
 	check_file_picker_mark_review(root) or { panic(err) }
+	check_file_picker_copy_path(root) or { panic(err) }
 	$if macos { check_file_picker_previews(root) or { panic(err) } }
 }
 
@@ -559,6 +560,30 @@ fn check_file_picker_mark_review(root &string) ! {
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.document().path == os.real_path(first)
 	println('editor integration: Find File reviews marks, removes entries, and returns to the search')
+}
+
+fn check_file_picker_copy_path(root &string) ! {
+	project := os.join_path(*root, 'copy-path-project')
+	os.mkdir_all(project)!
+	os.write_file(os.join_path(project, 'local.txt'), 'local')!
+	os.write_file(os.join_path(*root, 'copy-outside.txt'), 'outside')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	editor.open_path(project.clone())!
+	primary := $if macos { platform.mod_super } $else { platform.mod_control }
+	copy_modifiers := primary | platform.mod_alt
+	open_picker(mut editor, 'local:1:2')
+	send(mut editor, `c`, copy_modifiers, '')
+	assert editor.prompt == .file_picker && editor.status.contains('OS clipboard')
+	assert editor.document().path.len == 0
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, `a`, primary, '')
+	send(mut editor, 0, 0, '../copy-outside.txt')
+	send(mut editor, `c`, copy_modifiers | platform.mod_shift, '')
+	assert editor.prompt == .file_picker && editor.status.contains('outside the Find File search folder')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'local'
+	assert editor.document().cursor == 1
+	println('editor integration: Find File copy failures preserve the search and marked results')
 }
 
 fn check_file_picker_previews(root &string) ! {

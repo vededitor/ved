@@ -806,6 +806,10 @@ Finder to put a trashed item back.
 
 Ctrl+P opens **Find File**. Type part of a filename or a relative path, then
 use the arrow keys and Enter to open a result. You can also click a result.
+Press **Command+Option+C** on macOS or **Ctrl+Alt+C** on Linux to copy the
+highlighted file’s path. Add **Shift** for a path relative to the picker’s
+search folder when the file is inside it. These shortcuts also work while
+reviewing marked files.
 Press **Tab** to mark or unmark the current search result and move down.
 Change the query to find and mark more files. Each mark keeps its original
 line, column, or range. Press **Enter** to open the marked files in order.
@@ -1217,6 +1221,11 @@ Find File accepts quoted paths and local file links. Editor integration, live
 AppKit and Linux arm64 X11, ownership checks, and ASan/UBSan passed with
 upstream **V 0.5.3 af07821** at source revision
 `af0782109866e10d902d3948914a09885214531b`.
+
+Find File copies the highlighted path in absolute or relative form. Editor
+integration, live AppKit and Linux arm64 X11, ownership checks, and ASan/UBSan
+passed with upstream **V 0.5.3 4250fef** at source revision
+`4250fef987c073ad959ca14a194ee21139ba7562`.
 
 Keep Preview Tab works from the Command Palette and the tab context menu.
 Editor integration, live AppKit and Linux arm64 X11, ownership checks, and

@@ -245,6 +245,21 @@ fn (picker &FilePicker) resolve_project_path(relative &string) string {
 	return os.real_path(path)
 }
 
+fn (mut editor Editor) copy_file_match_path(relative bool) ! {
+	if editor.file_picker.result_count() == 0 { return error('Select a file to copy its path.') }
+	target := editor.file_picker.selected_file()
+	defer { drop_owned(target) }
+	if relative {
+		path := editor.file_picker.files.path_relative_to_root(&target.path) or {
+			return error('This path is outside the Find File search folder.')
+		}
+		defer { drop_owned(path) }
+		editor.copy_path_text(&path, true)!
+	} else {
+		editor.copy_path_text(&target.path, false)!
+	}
+}
+
 fn (mut editor Editor) open_marked_files() ! {
 	mut first_error := ''
 	mut index := 0

@@ -196,7 +196,9 @@ xdotool key --clearmodifiers Tab ctrl+a
 xdotool type --clearmodifiers --delay 15 "file://localhost$test_directory/direct%20notes.txt#L2-L3"
 xdotool key --clearmodifiers Tab ctrl+a
 xdotool type --clearmodifiers --delay 15 'no such file'
-xdotool key --clearmodifiers shift+Tab Down Tab Return
+xdotool key --clearmodifiers shift+Tab ctrl+alt+shift+c
+wait_for_clipboard 'src/zz-batch-a.txt'
+xdotool key --clearmodifiers Down Tab Return
 wait_for_tab 'direct notes.txt'
 xdotool key --clearmodifiers ctrl+c
 wait_for_clipboard $'second\nthird'
@@ -233,6 +235,9 @@ xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+p
 xdotool type --clearmodifiers --delay 15 '"../direct notes.txt":2-3'
+xdotool key --clearmodifiers ctrl+alt+c
+wait_for_clipboard "$(realpath -- "$direct_notes")"
+printf 'X11 application: Find File copies highlighted and marked paths\n'
 xdotool key --clearmodifiers Return
 wait_for_tab 'direct notes.txt'
 xdotool key --clearmodifiers ctrl+c
