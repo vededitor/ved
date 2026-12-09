@@ -52,7 +52,7 @@ fn check_mouse_selection() ! {
 	assert editor.document().selected_text() == '::'
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, click_count: 2, x: emoji_x, y: 116 })!
 	assert editor.document().selected_text() == '👩‍💻'
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, click_count: 2, x: 470, y: 116 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, click_count: 2, x: editor.text_left() + editor.wrap_width(), y: 116 })!
 	assert !editor.document().has_selection() && editor.document().cursor == line.len
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, click_count: 3, x: editor.text_left() + 13, y: 116 + line_height })!
 	assert editor.document().selected_text() == 'second line\n'
@@ -301,7 +301,7 @@ fn check_wrapped_text_drag_scroll() ! {
 	send(mut editor, `z`, platform.mod_control | platform.mod_alt, '')
 	send(mut editor, platform.key_end, platform.mod_shift, '')
 	editor.frame()!
-	starts := editor.window.wrap_starts(&wrapped, editorui.default_editor_font_size, f64(width) - editor.text_left() - 10)!
+	starts := editor.window.wrap_starts(&wrapped, editorui.default_editor_font_size, editor.wrap_width())!
 	line_height := editor.row_height()
 	bottom := height - 40
 	edge_row := int((f64(bottom) - 112) / line_height)
@@ -328,7 +328,7 @@ fn check_horizontal_selection_drag_scroll() ! {
 	editor.frame()!
 	y := 112 + editor.row_height() * 0.75
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: editor.text_left(), y: y })!
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: width - 10, y: y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: editor.text_left() + editor.wrap_width(), y: y })!
 	before := editor.document().cursor
 	hold_document_drag(mut editor, 2)!
 	assert editor.document().cursor > before && editor.document().anchor == 0
@@ -348,11 +348,11 @@ fn check_horizontal_selection_drag_scroll() ! {
 	send(mut editor, `z`, platform.mod_control | platform.mod_alt, '')
 	editor.frame()!
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: editor.text_left(), y: y })!
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: width - 10, y: y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: editor.text_left() + editor.wrap_width(), y: y })!
 	wrapped_end := editor.document().cursor
 	hold_document_drag(mut editor, 2)!
 	assert editor.document().cursor == wrapped_end
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: width - 10, y: y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: editor.text_left() + editor.wrap_width(), y: y })!
 	println('editor integration: horizontal drag scrolling selects both ways, stops at the line edge, and respects soft wrap')
 }
 
@@ -366,8 +366,8 @@ fn check_horizontal_text_drag_scroll() ! {
 	modifier := $if macos { platform.mod_alt } $else { platform.mod_control }
 	x := pointer_x(mut editor, &line, 1, 2)!
 	y := 112 + editor.row_height() * 0.75
-	right := width - 10
-	initial_hit := editor.window.hit_test(&line, editorui.default_editor_font_size, right - 64)!
+	right := editor.text_left() + editor.wrap_width()
+	initial_hit := editor.window.hit_test(&line, editorui.default_editor_font_size, right - editor.text_left())!
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: y, modifiers: modifier })!
 	editor.handle_event(&platform.Event{ kind: .mouse_move, x: right, y: y, modifiers: modifier })!
 	hold_document_drag(mut editor, 3)!

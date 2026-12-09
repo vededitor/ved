@@ -75,7 +75,8 @@ pub fn (mut editor Editor) frame() ! {
 			editor.window.fill_rect(editorplatform.Rect{
 				x: editor.editor_left()
 				y: y
-				width: viewport.x + viewport.width - editor.editor_left()
+				// Zed's highlight continues under the scrollbar.
+				width: $if macos { f64(editor.editor_right() - editor.editor_left()) } $else { viewport.x + viewport.width - editor.editor_left() }
 				height: fmax(0, fmin(editor.line_height, viewport.y + viewport.height - y))
 			}, if is_preview { editor.theme.panel } else { editor.theme.active_line })!
 		}
@@ -143,7 +144,7 @@ pub fn (mut editor Editor) frame() ! {
 	editor.window.pop_clip()!
 	editor.draw_gutter(&lines, cursor.row, viewport)!
 	vertical_scrollbar := editor.document_scrollbar_layout(first)
-	editor.draw_scrollbar(vertical_scrollbar.bar, .vertical)!
+	editor.draw_vertical_scrollbar(vertical_scrollbar, cursor.row)!
 	horizontal_limit := editor.horizontal_scrollbar_limit(&lines, scroll_x)!
 	editor.draw_scrollbar(editor.horizontal_scrollbar_layout(horizontal_limit, scroll_x), .horizontal)!
 	editor.draw_status_bar(cursor)!

@@ -18,7 +18,7 @@ fn check_soft_wrap(root &string) ! {
 	window := platform.headless(width, height)!
 	mut editor := editorui.new_editor(document, window, width, height)!
 	check_wrap_boundaries(mut editor.window)!
-	starts := editor.window.wrap_starts(&line, editorui.default_editor_font_size, f64(width) - editor.text_left() - 10)!
+	starts := editor.window.wrap_starts(&line, editorui.default_editor_font_size, editor.wrap_width())!
 	assert starts.len > 5
 
 	line_height := editor.row_height()
@@ -154,7 +154,7 @@ fn check_toggle_line_numbers(root &string) ! {
 	os.write_file(path, wrapped + '\nlast\n')!
 	os.write_file(peer, 'peer\n')!
 	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(width, height)!, width, height)!
-	shown := editor.window.wrap_starts(&wrapped, editorui.default_editor_font_size, f64(width) - editor.text_left() - 10)!
+	shown := editor.window.wrap_starts(&wrapped, editorui.default_editor_font_size, editor.wrap_width())!
 	assert shown.len > 1
 	control := platform.mod_control
 	send(mut editor, `z`, control | platform.mod_alt, '')
@@ -163,7 +163,7 @@ fn check_toggle_line_numbers(root &string) ! {
 	open_command_palette(mut editor, 'Toggle Line Numbers')
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.status == 'Line numbers hidden' && editor.document().cursor == shown[1]
-	hidden := editor.window.wrap_starts(&wrapped, editorui.default_editor_font_size, f64(width) - editor.text_left() - 10)!
+	hidden := editor.window.wrap_starts(&wrapped, editorui.default_editor_font_size, editor.wrap_width())!
 	assert hidden.len > 1 && hidden[1] > shown[1]
 	send(mut editor, platform.key_home, control, '')
 	send(mut editor, platform.key_down, 0, '')

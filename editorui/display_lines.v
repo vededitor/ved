@@ -58,6 +58,11 @@ fn (editor &Editor) text_view_left() f64 {
 	return editor.line_numbers_right() + folds * editor.digits.width + editor.digits.descent
 }
 
+// wrap_width leaves two points for the caret at a soft-wrap edge.
+pub fn (editor &Editor) wrap_width() f64 {
+	return fmax(1, editor.text_view_width() - 2)
+}
+
 fn (editor &Editor) text_view_width() f64 {
 	return fmax(1, f64(editor.editor_right()) - editor.text_view_left() - document_scrollbar_width)
 }
@@ -77,7 +82,7 @@ fn (mut editor Editor) display_line(row int, column int) !DisplayLine {
 	if !editor.tabs[active].soft_wrap || line_end == 0 {
 		return DisplayLine{ row: row, end: line_end, line_end: line_end }
 	}
-	width := fmax(1, editor.text_view_width() - 2)
+	width := editor.wrap_width()
 	revision := editor.tabs[active].document.revision()
 	if editor.tabs[active].wrap.width != width || editor.tabs[active].wrap.font_size != editor.font_size
 		|| editor.tabs[active].wrap.revision != revision {

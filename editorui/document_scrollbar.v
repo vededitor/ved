@@ -3,7 +3,8 @@ module editorui
 
 import editorplatform
 
-const document_scrollbar_width = 8.0
+// Zed's vertical scrollbar is 15 points wide, including its left border.
+const document_scrollbar_width = $if macos { 15.0 } $else { 8.0 }
 
 enum ScrollbarAxis {
 	vertical
@@ -19,6 +20,10 @@ struct DocumentScrollbar implements Copy {
 struct VerticalScrollbar implements Copy {
 	bar      DocumentScrollbar
 	last_top DisplayLine
+	// The scrollable extent in lines, for proportional thumbs.
+	extent   f64
+	// The thumb's top is in proportion to the top row, as in Zed.
+	proportional bool
 }
 
 struct ScrollbarDrag implements Copy {
@@ -28,6 +33,15 @@ struct ScrollbarDrag implements Copy {
 }
 
 fn (editor &Editor) document_scrollbar_track() editorplatform.Rect {
+	$if macos {
+		// The track runs down to the status bar's border.
+		return editorplatform.Rect{
+			x: fmax(editor.editor_left(), f64(editor.editor_right()) - document_scrollbar_width)
+			y: text_view_top
+			width: fmin(document_scrollbar_width, editor.width)
+			height: fmax(0, f64(editor.height - status_bar_height) - text_view_top)
+		}
+	}
 	return editorplatform.Rect{
 		x: fmax(editor.editor_left(), f64(editor.editor_right()) - document_scrollbar_width)
 		y: text_view_top
@@ -47,6 +61,9 @@ fn document_scrollbar_position(line DisplayLine) f64 {
 }
 
 fn (mut editor Editor) document_scrollbar_layout(top DisplayLine) VerticalScrollbar {
+	$if macos {
+		return editor.zed_scrollbar_layout(top)
+	}
 	last_top := editor.last_page_top() or { return VerticalScrollbar{} }
 	last_position := document_scrollbar_position(last_top)
 	if last_position == 0 { return VerticalScrollbar{} }
@@ -66,6 +83,72 @@ fn (mut editor Editor) document_scrollbar_layout(top DisplayLine) VerticalScroll
 		}
 		last_top: last_top
 	}
+}
+
+// Zed always shows the thumb. It covers the visible rows out of the lines plus
+// one page of overscroll, so a fitting document still has a thumb, and its top
+// is in proportion to the top row.
+fn (mut editor Editor) zed_scrollbar_layout(top DisplayLine) VerticalScrollbar {
+	last_top := editor.last_page_top() or { return VerticalScrollbar{} }
+	track := editor.document_scrollbar_track()
+	if track.height <= 0 || editor.line_height <= 0 { return VerticalScrollbar{} }
+	lines := f64(editor.tabs[editor.active_tab].document.line_count())
+	last := document_scrollbar_position(last_top)
+	if editor.tabs[editor.active_tab].soft_wrap && last > 0 {
+		// Zed counts wrapped rows, which are not laid out here. Keep the
+		// line-weighted travel so the thumb still reaches the last page.
+		height := scrollbar_thumb_length(track.height, lines - last, lines)
+		ratio := fmin(1, document_scrollbar_position(top) / last)
+		return VerticalScrollbar{
+			bar: DocumentScrollbar{
+				track: track
+				thumb: editorplatform.Rect{ x: track.x, y: track.y + ratio * (track.height - height), width: track.width, height: height }
+			}
+			last_top: last_top
+			extent: lines
+		}
+	}
+	visible := track.height / editor.line_height
+	extent := lines + visible - 1
+	height := fmin(track.height, scrollbar_thumb_length(track.height, visible, extent))
+	y := fmin(track.y + document_scrollbar_position(top) / extent * track.height, track.y + track.height - height)
+	return VerticalScrollbar{
+		bar: DocumentScrollbar{
+			track: track
+			thumb: editorplatform.Rect{ x: track.x, y: y, width: track.width, height: height }
+		}
+		last_top: last_top
+		extent: extent
+		proportional: true
+	}
+}
+
+// vertical_thumb_middle is the window y of the middle of the vertical thumb,
+// for tests.
+pub fn (mut editor Editor) vertical_thumb_middle() !f64 {
+	top := editor.first_display_line()!
+	thumb := editor.document_scrollbar_layout(top).bar.thumb
+	return title_bar_band + thumb.y + thumb.height / 2
+}
+
+// draw_vertical_scrollbar draws Zed's track border, the caret marker under the
+// translucent thumb, and the thumb with its left border.
+fn (mut editor Editor) draw_vertical_scrollbar(layout VerticalScrollbar, cursor_row int) ! {
+	$if !macos {
+		editor.draw_scrollbar(layout.bar, .vertical)!
+		return
+	}
+	track := layout.bar.track
+	thumb := layout.bar.thumb
+	if thumb.height == 0 || layout.extent <= 0 { return }
+	theme := editor.theme
+	editor.window.fill_rect(editorplatform.Rect{ x: track.x, y: track.y, width: 1, height: track.height }, theme.scrollbar_track_border)!
+	marker := track.y + f64(cursor_row) / layout.extent * track.height
+	editor.window.fill_rect(editorplatform.Rect{ x: track.x + 1, y: marker, width: track.width - 1, height: 2 }, theme.accent)!
+	dragging := if drag := editor.scrollbar_drag { drag.axis == .vertical } else { false }
+	editor.window.fill_rect(editorplatform.Rect{ x: thumb.x, y: thumb.y, width: 1, height: thumb.height }, theme.border_variant)!
+	editor.window.fill_rect(editorplatform.Rect{ x: thumb.x + 1, y: thumb.y, width: thumb.width - 1, height: thumb.height },
+		if dragging { theme.accent } else { theme.scrollbar })!
 }
 
 fn (mut editor Editor) draw_scrollbar(bar DocumentScrollbar, axis ScrollbarAxis) ! {
@@ -122,11 +205,17 @@ fn (mut editor Editor) drag_document_scrollbar(x f64, y f64) ! {
 	layout := editor.document_scrollbar_layout(top)
 	travel := layout.bar.track.height - layout.bar.thumb.height
 	if travel <= 0 { return }
-	ratio := fmax(0, fmin(1, (y - drag.grab_offset - layout.bar.track.y) / travel))
+	last := document_scrollbar_position(layout.last_top)
+	ratio := if layout.proportional {
+		// The pointer maps directly to a line.
+		fmax(0, fmin(1, (y - drag.grab_offset - layout.bar.track.y) / layout.bar.track.height * layout.extent / fmax(last, 0.000_001)))
+	} else {
+		fmax(0, fmin(1, (y - drag.grab_offset - layout.bar.track.y) / travel))
+	}
 	if ratio == 1 {
 		editor.set_display_top(layout.last_top)
 	} else {
-		position := ratio * document_scrollbar_position(layout.last_top)
+		position := ratio * last
 		wrapped := editor.tabs[editor.active_tab].soft_wrap
 		row := imin(layout.last_top.row, int(position + if wrapped { 0.000_000_001 } else { 0.5 }))
 		document := &editor.tabs[editor.active_tab].document

@@ -463,7 +463,7 @@ fn check_go_to_line_fitting_wrapped_range() ! {
 	text := 'before\n'.repeat(last) + wrapped + '\n' + 'after\n'.repeat(25)
 	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(width, height)!, width, height)!
 	send(mut editor, `z`, platform.mod_control | platform.mod_alt, '')
-	starts := editor.window.wrap_starts(&wrapped, editorui.default_editor_font_size, f64(width) - editor.text_left() - 10)!
+	starts := editor.window.wrap_starts(&wrapped, editorui.default_editor_font_size, editor.wrap_width())!
 	rows := int((f64(height) - 150) / editor.row_height())
 	assert starts.len > 1 && starts.len < rows - 1
 	first := last - (rows - 1 - starts.len)
@@ -613,7 +613,7 @@ fn check_go_to_line_wrapped_last_page() ! {
 	send(mut editor, platform.key_end, platform.mod_shift, '')
 	editor.frame()!
 	before := editor.window.pixel_checksum()!
-	starts := editor.window.wrap_starts(&last, editorui.default_editor_font_size, f64(width) - editor.text_left() - 10)!
+	starts := editor.window.wrap_starts(&last, editorui.default_editor_font_size, editor.wrap_width())!
 	rows := int((f64(height) - 150) / editor.row_height())
 	assert starts.len > rows
 	last_page := starts.len - rows
@@ -664,7 +664,7 @@ fn check_navigation_at_wrap_boundary() ! {
 	wrapped := 'part '.repeat(60)
 	text := prefix + wrapped + '\nafter\n'
 	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(width, height)!, width, height)!
-	starts := editor.window.wrap_starts(&wrapped, editorui.default_editor_font_size, f64(width) - editor.text_left() - 10)!
+	starts := editor.window.wrap_starts(&wrapped, editorui.default_editor_font_size, editor.wrap_width())!
 	assert starts.len > 4
 	navigation := platform.mod_control | platform.mod_alt
 	send(mut editor, `z`, navigation, '')
@@ -969,7 +969,7 @@ fn check_navigation_viewport_follows_edits() ! {
 	wrapped := 'part '.repeat(100)
 	text := prefix + wrapped + '\nafter\n'
 	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(width, height)!, width, height)!
-	starts := editor.window.wrap_starts(&wrapped, editorui.default_editor_font_size, f64(width) - editor.text_left() - 10)!
+	starts := editor.window.wrap_starts(&wrapped, editorui.default_editor_font_size, editor.wrap_width())!
 	assert starts.len > 5
 	navigation := platform.mod_control | platform.mod_alt
 	send(mut editor, `z`, navigation, '')
@@ -1069,7 +1069,7 @@ fn check_navigation_reopens_tab_settings(root &string) ! {
 	send(mut editor, platform.key_enter, 0, '')
 	// Wrapping leaves room for the 8-point scrollbar and two points for the
 	// caret at the wrap edge.
-	starts := editor.window.wrap_starts(&wrapped, editorui.default_editor_font_size, f64(width) - editor.text_left() - 10)!
+	starts := editor.window.wrap_starts(&wrapped, editorui.default_editor_font_size, editor.wrap_width())!
 	assert starts.len > 4
 	editor.go_to_location(editorapp.FileLocation{ line: 2, column: u32(starts[3]) + 1 })
 	open_command_palette(mut editor, 'Scroll Caret to Top')
@@ -1438,7 +1438,7 @@ fn check_scroll_caret_at_wrap_boundary() ! {
 	wrapped := 'part '.repeat(60)
 	text := before + wrapped + '\nafter\n'
 	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(width, height)!, width, height)!
-	starts := editor.window.wrap_starts(&wrapped, editorui.default_editor_font_size, f64(width) - editor.text_left() - 10)!
+	starts := editor.window.wrap_starts(&wrapped, editorui.default_editor_font_size, editor.wrap_width())!
 	assert starts.len > 4
 	send(mut editor, `z`, platform.mod_control | platform.mod_alt, '')
 	editor.go_to_location(editorapp.FileLocation{ line: 2, column: u32(starts[3]) + 1 })
@@ -1491,7 +1491,8 @@ fn check_document_scrollbar() ! {
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: 40, y: 118 })!
 	assert editor.document().selected_text() == 'row ${61 - rows}\n'
 
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: bottom })!
+	// On the last page, Zed's thumb leaves room for scrolling past the end.
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: editor.vertical_thumb_middle()! })!
 	editor.handle_event(&platform.Event{ kind: .mouse_move, x: x, y: 116 })!
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: 116 })!
 	assert editor.document().selected_text() == 'row ${61 - rows}\n'
@@ -1546,7 +1547,7 @@ fn check_wrapped_document_scrollbar() ! {
 	send(mut editor, `z`, platform.mod_control | platform.mod_alt, '')
 	send(mut editor, platform.key_right, platform.mod_shift, '')
 	editor.frame()!
-	starts := editor.window.wrap_starts(&text, editorui.default_editor_font_size, f64(width) - editor.text_left() - 10)!
+	starts := editor.window.wrap_starts(&text, editorui.default_editor_font_size, editor.wrap_width())!
 
 	line_height := editor.row_height()
 	rows := int((f64(height) - 150) / line_height)
@@ -1581,7 +1582,8 @@ fn check_horizontal_scrollbar() ! {
 	revision := editor.document().revision()
 	bar_y := height - 32
 	left := editor.text_left() + 4
-	right := width - 4
+	// Four points past the end of the horizontal track.
+	right := editor.text_left() + editor.wrap_width() + 6
 	send(mut editor, platform.key_right, platform.mod_shift, '')
 	editor.frame()!
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: right - 8, y: bar_y })!
@@ -1590,7 +1592,7 @@ fn check_horizontal_scrollbar() ! {
 	editor.frame()!
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: editor.text_left(), y: 118 })!
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: editor.text_left(), y: 118 })!
-	page := f64(width) - editor.text_left() - 8 - 16
+	page := editor.wrap_width() - 14
 	assert editor.document().cursor == editor.window.hit_test(&line, editorui.default_editor_font_size, page)!
 
 	send(mut editor, platform.key_home, platform.mod_control, '')
@@ -1671,7 +1673,7 @@ fn check_horizontal_scrollbar_returns_from_empty_space() ! {
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == short_page
 	bar_y := height - 32
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 248, y: bar_y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: editor.text_left() + editor.wrap_width() - 2, y: bar_y })!
 	editor.handle_event(&platform.Event{ kind: .mouse_move, x: editor.text_left(), y: bar_y })!
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: editor.text_left(), y: bar_y })!
 	editor.frame()!
