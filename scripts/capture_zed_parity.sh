@@ -8,12 +8,16 @@ set -euo pipefail
 # rejects the injected library.
 #
 #   bash scripts/capture_zed_parity.sh [Zed.app] [zed-editor]
+#
+# ZED_PARITY_FIXTURE selects the project folder and ZED_PARITY_FILE the file
+# to open in it, README.md by default.
 cd "$(dirname "$0")/.."
 zed_app="${1:-build/macos-reference/Zed.app}"
 editor="${2:-build/zed-editor}"
 out="${ZED_PARITY_OUT:-build/zed-parity}"
 size="${ZED_PARITY_SIZE:-1000x700}"
 fixture_source="${ZED_PARITY_FIXTURE:-build/macos-reference/fixture}"
+file="${ZED_PARITY_FILE:-README.md}"
 [[ "$(uname -s)" == Darwin ]] || { printf 'Parity captures use the macOS Metal backends.\n' >&2; exit 1; }
 [[ -d "$zed_app" && -x "$editor" && -d "$fixture_source" ]] || {
     printf 'Need %s, %s and %s.\n' "$zed_app" "$editor" "$fixture_source" >&2
@@ -36,7 +40,8 @@ if [[ ! -d "$out/Zed.app" ]]; then
 fi
 profile="$out/zed-profile"
 mkdir -p "$profile/config"
-# Defaults except what makes captures unstable or adds modal UI.
+# Defaults except what makes captures unstable or adds modal UI. Language
+# servers would download in the background and report progress.
 cat > "$profile/config/settings.json" <<'JSON'
 {
   "auto_update": false,
@@ -44,7 +49,8 @@ cat > "$profile/config/settings.json" <<'JSON'
   "restore_on_startup": "none",
   "cursor_blink": false,
   "session": {"trust_all_worktrees": true},
-  "auto_install_extensions": {"html": false}
+  "auto_install_extensions": {"html": false},
+  "enable_language_server": false
 }
 JSON
 
@@ -57,6 +63,6 @@ capture() {
 }
 rm -f "$out/zed.png" "$out/zed-v.png"
 capture "$out/zed.png" 7 "$out/Zed.app/Contents/MacOS/zed" --user-data-dir "$profile" \
-    "$fixture" "$fixture/README.md"
-capture "$out/zed-v.png" 4 "$editor" "$fixture" "$fixture/README.md"
+    "$fixture" "$fixture/$file"
+capture "$out/zed-v.png" 4 "$editor" "$fixture" "$fixture/$file"
 printf 'Wrote %s/zed.png and %s/zed-v.png\n' "$out" "$out"
