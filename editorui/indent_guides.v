@@ -5,7 +5,7 @@ import editorplatform
 import math
 
 // Zed's indent guides (MultiBufferSnapshot::indent_guides_in_range): a
-// one-pixel line for every tab size of a line's indentation. A blank line
+// one-point line for every tab size of a line's indentation. A blank line
 // takes the depth of the next non-blank line. The guide of the block around
 // the caret, found as Zed's enclosing_indent does, uses the active color.
 // Blank lines look this far ahead for the next indented line, as in Zed.
@@ -138,7 +138,8 @@ fn (mut editor Editor) draw_indent_guides(lines &[]DisplayLine, viewport editorp
 	}
 	advance := editor.digits.advance
 	tab_size := editor.indent_tab_size()
-	pixel := if scale > 0 { 1 / scale } else { 1.0 }
+	// Zed's guides are one logical pixel wide, on device pixels.
+	line_width := 1.0
 	for index, line in *lines {
 		level := levels[line.row - first]
 		y := viewport.y + f64(index) * editor.line_height
@@ -147,7 +148,7 @@ fn (mut editor Editor) draw_indent_guides(lines &[]DisplayLine, viewport editorp
 			if x < viewport.x || x >= viewport.x + viewport.width { continue }
 			snapped := if scale > 0 { math.round(x * scale) / scale } else { x }
 			is_active := guide == active_depth && line.row >= active_first && line.row <= active_last
-			editor.window.fill_rect(editorplatform.Rect{ x: snapped, y: y, width: pixel, height: editor.line_height },
+			editor.window.fill_rect(editorplatform.Rect{ x: snapped, y: y, width: line_width, height: editor.line_height },
 				if is_active { editor.theme.project_guide_active } else { editor.theme.project_guide })!
 		}
 	}
