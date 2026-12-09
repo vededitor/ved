@@ -23,3 +23,10 @@ its owned COM handles and host are then destroyed.
 Tests use a deterministic native adapter, verify event ordering and calculations,
 and count all three COM releases plus the final host release. This is portable
 gesture and ownership validation, not a Windows COM integration run.
+
+Viewport reset commits its identity transform and releases the state lock before
+calling native ZoomToRect. This gives synchronous native status/content callbacks
+the same reset state as queued callbacks and avoids deadlock. A newer transform
+delivered during the native call is retained rather than overwritten afterward.
+The focused regression delivers a complete reset cycle and a new gesture
+synchronously, verifies one zoom, and checks the following scroll delta.

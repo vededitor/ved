@@ -5,10 +5,20 @@ import sync.arc
 __global (
 	manipulation_ops = []Operation{}
 	manipulation_host_drops = 0
+	manipulation_reentry = []EventHandler{}
+	manipulation_reentered = false
 )
 
 fn fixture_call(_ &HostLease, request &Request) !Reply {
 	manipulation_ops << request.op
+	if request.op == .zoom_to_rect && manipulation_reentry.len > 0 && !manipulation_reentered {
+		manipulation_reentered = true
+		manipulation_reentry[0].on_viewport_status_changed(3, .running, .ready)!
+		manipulation_reentry[0].on_content_updated(transform(1, 0, 0))!
+		manipulation_reentry[0].on_viewport_status_changed(3, .ready, .running)!
+		// A fresh gesture delivered before the native call returns must survive.
+		manipulation_reentry[0].on_content_updated(transform(1, 12, 0))!
+	}
 	return match request.op {
 		.create_manager { Reply{object: 1} }
 		.get_update_manager { Reply{object: 2} }
@@ -94,4 +104,24 @@ fn test_native_owners_are_released() {
 	assert manipulation_ops.filter(it == .stop).len == 1
 	assert manipulation_ops.filter(it == .abandon).len == 1
 	assert manipulation_ops.filter(it == .deactivate).len == 1
+}
+
+fn test_synchronous_zoom_callbacks_do_not_deadlock_or_overwrite_new_transform() {
+	manipulation_ops.clear()
+	manipulation_reentered = false
+	handler := new(fixture_backend(), 9, 2) or { panic(err) }
+	events := handler.events()
+	manipulation_reentry << events.clone()
+	events.on_content_updated(transform(1, 20, 0)) or { panic(err) }
+	assert handler.drain_events().len == 1
+	events.on_viewport_status_changed(3, .ready, .running) or { panic(err) }
+	assert manipulation_reentered
+	assert manipulation_ops.filter(it == .zoom_to_rect).len == 1
+	sequence := handler.drain_events()
+	assert sequence.len == 2
+	assert sequence[0].phase == .ended
+	assert sequence[1].phase == .started && sequence[1].delta.x == 6
+	events.on_content_updated(transform(1, 16, 0)) or { panic(err) }
+	assert handler.drain_events()[0].delta.x == 2
+	manipulation_reentry.clear()
 }

@@ -27,6 +27,31 @@ def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def local_dependencies(module):
+    pending = [module]
+    seen = set()
+    while pending:
+        name = pending.pop()
+        if name in seen:
+            continue
+        seen.add(name)
+        for path in (ROOT / name).glob('*.v'):
+            if path.name.endswith('_test.v'):
+                continue
+            for imported in re.findall(r'^import ([\w.]+)', path.read_text(), re.M):
+                candidate = imported.replace('.', '/')
+                if (ROOT / candidate).is_dir():
+                    pending.append(candidate)
+    return sorted(seen - {module})
+
+
+def dependency_fingerprints(module):
+    return {str(path.relative_to(ROOT)): digest(path)
+            for name in local_dependencies(module)
+            for path in sorted((ROOT / name).glob('*.v'))
+            if not path.name.endswith('_test.v')}
+
+
 def audit(row, selection, source_root):
     source = source_root / row['source_path']
     raw = source.read_bytes()
@@ -100,6 +125,11 @@ def main():
                                 executable_sha256=digest(compiler)), flags=FLAGS,
                   sanitizer_leak_detection=False if args.sanitizers else None,
                   modules=[], combined=None)
+    report['validation_inputs'] = {
+        str(path.relative_to(ROOT)): digest(path)
+        for path in [Path(__file__).resolve(), ROOT / 'v.mod', ROOT / 'scripts/source_inventory.py',
+                     ROOT / 'top1000.txt', ROOT / 'docs/top1000_ranking.json',
+                     *[ROOT / row['translation_map'] for row in rows]]}
 
     def save():
         output.parent.mkdir(parents=True, exist_ok=True)
@@ -112,21 +142,26 @@ def main():
         (build / (label + '.log')).write_text(text)
         bad_memory = re.search(r'double string\.free\(\) detected|ERROR: (?:AddressSanitizer|LeakSanitizer)|runtime error:', text)
         if reject:
-            assert result.returncode != 0 and re.search(r'use of moved value|because it is borrowed|cannot .*borrow|cannot return .*local|outlive|lifetime', text, re.I), (label, text)
+            errors = '\n'.join(line for line in text.splitlines() if ': error:' in line)
+            assert result.returncode != 0 and re.search(r'use of moved value|because it is borrowed|cannot .*borrow|cannot return .*local|outlive|lifetime', errors, re.I), (label, text)
         elif result.returncode != 0 or bad_memory:
             report['status'] = 'failed'
             report['failure'] = dict(label=label, command=command, exit_code=result.returncode, output=text[-8000:])
             save()
             raise RuntimeError(label + '\n' + text[-8000:])
         print(label + ': passed', flush=True)
-        return dict(label=label, exit_code=result.returncode, seconds=round(time.monotonic() - started, 3),
+        item = dict(label=label, exit_code=result.returncode, seconds=round(time.monotonic() - started, 3),
                     log_sha256=hashlib.sha256(text.encode()).hexdigest())
+        if reject:
+            item['expected_ownership_diagnostic'] = errors
+        return item
 
     for row, source_audit in zip(rows, audits):
         module = row['module']
         files = sorted(p for p in (ROOT / module).rglob('*') if p.is_file())
         fingerprints = {str(p.relative_to(ROOT)): digest(p) for p in files}
         record = dict(source_audit, file_sha256=fingerprints, checks=[], behavior_groups=0,
+                      local_dependency_sha256=dependency_fingerprints(module),
                       ownership_positive_controls=0, ownership_rejections=0)
         report['modules'].append(record)
         record['checks'].append(run([str(compiler), *FLAGS, '-shared', '-o', str(build / (module + '.so')), module], module + '_production'))
@@ -155,13 +190,23 @@ def main():
                 record['ownership_rejections'] += 1
         assert record['ownership_positive_controls'] > 0 and record['ownership_rejections'] > 0
         assert fingerprints == {str(p.relative_to(ROOT)): digest(p) for p in sorted((ROOT / module).rglob('*')) if p.is_file()}, (module, 'sources changed during validation')
+        assert record['local_dependency_sha256'] == dependency_fingerprints(module), (module, 'dependencies changed during validation')
         record['status'] = 'passed'
         save()
     if not args.module:
         example = ROOT / 'examples/after800_batch4/main.v'
         binary = build / 'combined'
         checks = [run([str(compiler), *FLAGS, '-o', str(binary), str(example)], 'combined_compile'), run([str(binary)], 'combined_run')]
+        if args.sanitizers:
+            checks.append(run([str(compiler), *FLAGS, '-cflags', '-fsanitize=address,undefined -fno-omit-frame-pointer',
+                               '-ldflags', '-fsanitize=address,undefined', '-o', str(binary) + '_asan', str(example)], 'combined_asan_compile'))
+            checks.append(run([str(binary) + '_asan'], 'combined_asan_run'))
         report['combined'] = dict(status='passed', source_sha256=digest(example), checks=checks)
+    for record in report['modules']:
+        module = record['module']
+        assert record['file_sha256'] == {str(p.relative_to(ROOT)): digest(p) for p in sorted((ROOT / module).rglob('*')) if p.is_file()}, (module, 'sources changed before aggregate completion')
+        assert record['local_dependency_sha256'] == dependency_fingerprints(module), (module, 'dependencies changed before aggregate completion')
+    assert report['validation_inputs'] == {path: digest(ROOT / path) for path in report['validation_inputs']}, 'validation inputs changed during execution'
     report['status'] = 'passed'
     save()
     print(json.dumps(dict(status=report['status'], modules=len(rows), report=str(output.resolve().relative_to(ROOT))), indent=2))

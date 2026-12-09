@@ -116,3 +116,19 @@ fn test_banner_event_render_and_cancelled_background_result() {
 	assert banner.markdown == none
 	assert banner.migration_type == none
 }
+
+fn expired_notifier_after_banner() arc.Weak[MigrationNotification] {
+	mut app := App{}
+	notifier := arc.new(MigrationNotification{id: 42})
+	weak := notifier.downgrade()
+	set_global(notifier, mut app)
+	workspace := arc.new(Workspace{id: 'workspace'.to_owned()})
+	banner := new(workspace.downgrade(), fixture_paths(), &app)
+	assert banner.subscribed
+	return weak
+}
+
+fn test_banner_subscription_check_does_not_leak_notifier_owner() {
+	weak := expired_notifier_after_banner()
+	assert weak.upgrade() == none
+}

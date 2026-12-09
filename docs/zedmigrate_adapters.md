@@ -27,6 +27,8 @@ and Weak handles so they can outlive the banner. App globals use zero-or-one
 Arc slots. Indexed cloning avoids the observed upstream invalid cleanup when an
 optional Arc is unwrapped by value from a borrowed aggregate; shared identity
 and the optional-global contract remain intact. The compiler is unmodified.
+Banner construction checks the global slot's presence without creating a
+temporary optional Arc; a regression verifies final notifier release.
 
 Behavior checks exercise existing/new-file writes, parse/no-change cases,
 backup and canonicalization failures, pending-task replacement, notifications,

@@ -1,5 +1,7 @@
 module linuxdispatcher
 
+import sync.arc
+
 __global (
 	dispatcher_values = []int{}
 	dispatcher_messages = []int{}
@@ -156,4 +158,42 @@ fn test_dispatch_workers_timers_shutdown_and_realtime() {
 	dispatcher.dispatch_after(100, runnable(36))
 	assert 35 !in dispatcher_releases && 36 !in dispatcher_releases
 	assert dispatcher_releases == [u64(31), 32, 33, 34]
+}
+
+fn worker_lease_scope() []arc.Weak[NativeOwner] {
+	runtime_owner := runtime()
+	queue := task_queue(&runtime_owner.owner)
+	weak_runtime := runtime_owner.owner.owner.downgrade()
+	weak_receiver := queue.receiver.owner.owner.downgrade()
+	worker := Worker{runtime: runtime_owner, receiver: queue.receiver.clone()}
+	worker.run()
+	return [weak_runtime, weak_receiver]
+}
+fn timer_lease_scope() []arc.Weak[NativeOwner] {
+	runtime_owner := runtime()
+	queue := timer_queue(&runtime_owner.owner)
+	weak_runtime := runtime_owner.owner.owner.downgrade()
+	weak_receiver := queue.receiver.owner.owner.downgrade()
+	timer_thread := TimerThread{runtime: runtime_owner, receiver: queue.receiver.clone()}
+	timer_thread.run()
+	return [weak_runtime, weak_receiver]
+}
+fn realtime_lease_scope() arc.Weak[NativeOwner] {
+	runtime_owner := runtime()
+	weak := runtime_owner.owner.owner.downgrade()
+	task := RealtimeTask{runtime: runtime_owner, runnables: [runnable(100)]}
+	// The fixture's FIFO setup fails; the closure still runs and all owners drop.
+	task.run()
+	return weak
+}
+fn test_worker_timer_and_realtime_receiver_leases_are_released() {
+	dispatcher_tasks.clear()
+	dispatcher_timers.clear()
+	workers := worker_lease_scope()
+	for index in 0 .. workers.len { assert workers[index].upgrade() == none }
+	timers := timer_lease_scope()
+	for index in 0 .. timers.len { assert timers[index].upgrade() == none }
+	realtime := realtime_lease_scope()
+	assert realtime.upgrade() == none
+	assert dispatcher_runs.last() == 100 && dispatcher_releases.last() == 100
 }

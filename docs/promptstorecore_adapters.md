@@ -4,7 +4,7 @@ The 21 production functions and 12 comment tokens from the pinned
 `crates/prompt_store/src/prompt_store.rs` are translated. The built-in commit
 message prompt is included verbatim from that same upstream revision; its byte
 and Git-blob hashes are recorded in the source map. The inline Rust test module
-is excluded, and eight focused V behavior groups exercise the translated core.
+is excluded, and ten focused V behavior groups exercise the translated core.
 
 The port retains Copy UUID-backed IDs, enum conversions and display, built-in
 metadata, fail-open decoding of metadata rows, optional-title ordering, newest
@@ -13,6 +13,11 @@ migration, atomic metadata/body updates, fallback content, and CR/CRLF
 normalization. Existing v2 data wins when its timestamp is equal or newer;
 legacy metadata without a body is skipped. Upgrade failures are retained as a
 warning and do not prevent opening an otherwise readable store.
+
+Legacy snapshot rows retain the database key separately from the metadata's
+serialized ID. Migration uses that key, matching the Rust transaction even if
+the payload ID disagrees. Existing v2 metadata is decoded only for legacy IDs
+that have a body; an unrelated unreadable row cannot block valid migrations.
 
 `StoreHost` and `PromptDatabase` are required typed interfaces for filesystem,
 Heed/LMDB, transaction and serialization services. `initialize_v2` creates and

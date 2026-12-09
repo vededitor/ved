@@ -6,18 +6,21 @@ import math
 fn record(payload &[]string, _ &ClickEvent, mut context Context) { context.actions << (*payload)[0].clone() }
 fn dynamic_tooltip(payload &[]string, context &Context) string { return '${(*payload)[0]} ${context.tooltip_revision}' }
 fn test_states_and_progress_geometry() {
-	theme := Theme{text: Rgba{r: 1}, border: Rgba{b: 1}}
+	theme := Theme{text: Rgba{r: 1, a: 0.5}, border: Rgba{b: 1, a: 0.75}}
 	checking_view := checking().render(&theme)
 	assert checking_view.disabled && checking_view.icon.rotation_seconds == 2
 	assert checking_view.border_color.b == 1
+	assert checking_view.border_color.a == 0.75
 	progress := downloading(f32(1.5)).render(&theme)
 	assert progress.icon.circular_progress == ?f32(1)
 	assert progress.icon.box_size == 12 && progress.icon.radius == 3.75
 	assert math.abs(progress.icon.stroke_width - f32(0.9)) < 0.000001
+	assert progress.icon.background.a == f32(0.1)
+	assert progress.icon.foreground.a == f32(0.5)
 	ready := updated('1.0'.to_owned()).render(&theme)
 	assert ready.show_dismiss && !ready.disabled
 	assert ready.id == 'Restart to Update' && ready.dismiss_id == 'dismiss-Restart to Update'
-	assert ready.border_color.a == 0.15
+	assert ready.border_color.a == f32(0.075)
 	error_view := errored('network'.to_owned()).render(&theme)
 	assert error_view.icon.color == .warning && error_view.show_dismiss
 }

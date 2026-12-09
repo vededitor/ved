@@ -8,6 +8,8 @@
 
 All presets, progress clamping and geometry, border/icon decisions, stable button IDs, tooltip replacement, repeated tooltip building, disabled click handling, independent dismiss events and preview states are implemented. GPUI elements and host callbacks use typed render descriptors plus owned callback payloads. A native adapter must draw ButtonView and invoke click/dismiss/render_tooltip. It receives no live Window/App pointer. Display formatting is represented by a borrowed string version argument; callers format non-string versions before calling.
 
+The enabled border and circular-progress background preserve GPUI `Hsla.opacity` semantics: their opacity factors multiply the theme color's existing alpha. Disabled borders and progress foregrounds retain the original theme alpha.
+
 ## Ownership
 
 UpdateButton and ButtonView are explicit Owned values. Builder methods consume their receivers. Message and handler payloads move into the rendered value. Callback invocations borrow their owned payloads for the duration of the call. Tooltip strings are copied on each request; callback state is not borrowed from a construction stack frame.

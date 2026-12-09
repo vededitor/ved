@@ -1,0 +1,16 @@
+module main
+import opencodecompletion as completion
+fn main() {
+	mut request := completion.WireRequest{model: 'deepseek-chat', messages: [completion.WireMessage{role: .assistant}]}
+	completion.prepare_deepseek_reasoning_content(mut request, true)
+	assert request.messages[0].reasoning_content == ?string('')
+	assert request.model == 'deepseek-chat'
+ config := independent_config()
+ assert config.api_key == 'secret' && config.model.model.id == 'local'
+}
+
+fn independent_config() completion.CompletionConfig {
+ model := completion.DiscoveredModel{model: completion.Model{id: 'local'}}
+ url := 'https://example.com'.to_owned(); key := 'secret'.to_owned(); headers := []completion.Header{}
+ return completion.new_config(&model, &url, &key, 'id', 'name', &headers)
+}

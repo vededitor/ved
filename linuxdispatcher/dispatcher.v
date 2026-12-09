@@ -57,7 +57,9 @@ fn (mut runnable Runnable) drop() {
 pub struct TimerAfter {
 pub:
 	duration_ns u64
-	runnable Runnable
+mut:
+	// Exactly one runnable enters the queue; destructive pop transfers its owner.
+	runnables []Runnable
 }
 pub struct QueueEvent[T] {
 pub:
@@ -240,6 +242,11 @@ fn execute_profiled(runtime &Runtime, runnable Runnable) {
 	runtime.profile_end(&runtime.owner)
 }
 pub fn (worker Worker) run() {
+	run_worker(worker)
+}
+// Transfer consumed receivers into ordinary owning parameters so their native
+// runtime and receiver leases are released on every returning path.
+fn run_worker(worker Worker) {
 	for {
 		mut event := worker.receiver.next(true)
 		match event.kind {
@@ -266,6 +273,9 @@ pub fn (mut timer TimerTask) fire() TimeoutAction {
 	return .drop
 }
 pub fn (timer_thread TimerThread) run() {
+	run_timer_thread(timer_thread)
+}
+fn run_timer_thread(timer_thread TimerThread) {
 	for {
 		mut event := timer_thread.receiver.next(true)
 		match event.kind {
@@ -277,8 +287,8 @@ pub fn (timer_thread TimerThread) run() {
 			}
 			.message {
 				for event.values.len > 0 {
-					timer := event.values.pop_left()
-					timer_thread.runtime.schedule(&timer_thread.runtime.owner, TimerTask{duration_ns: timer.duration_ns, runtime: timer_thread.runtime.clone(), runnables: [timer.runnable]}) or { panic('Failed to start timer') }
+					mut timer := event.values.pop_left()
+					timer_thread.runtime.schedule(&timer_thread.runtime.owner, TimerTask{duration_ns: timer.duration_ns, runtime: timer_thread.runtime.clone(), runnables: [timer.runnables.pop()]}) or { panic('Failed to start timer') }
 				}
 			}
 			.empty {}
@@ -288,16 +298,21 @@ pub fn (timer_thread TimerThread) run() {
 
 pub struct RealtimeTask {
 	runtime Runtime
-	runnable Runnable
+mut:
+	runnables []Runnable
 }
 pub fn (task RealtimeTask) run() {
+	run_realtime(task)
+}
+fn run_realtime(task RealtimeTask) {
+	mut owned := task
 	// SAFETY: pthread_self is always safe; the native adapter zero-initializes
 	// sched_param and installs SCHED_FIFO with sched_priority 65 on this thread.
-	task.runtime.set_fifo(&task.runtime.owner, 65) or {
+	owned.runtime.set_fifo(&owned.runtime.owner, 65) or {
 		message := 'failed to set realtime thread priority'
-		task.runtime.log(&task.runtime.owner, &message)
+		owned.runtime.log(&owned.runtime.owner, &message)
 	}
-	task.runnable.run_once()
+	owned.runnables.pop().run_once()
 }
 
 pub struct LinuxDispatcher {
@@ -337,14 +352,14 @@ pub fn (dispatcher &LinuxDispatcher) dispatch_on_main_thread(runnable Runnable, 
 	for failed.len > 0 { failed.pop().forget() }
 }
 pub fn (dispatcher &LinuxDispatcher) dispatch_after(duration_ns u64, runnable Runnable) {
-	mut failed := dispatcher.timer_sender.send(.medium, TimerAfter{duration_ns: duration_ns, runnable: runnable})
+	mut failed := dispatcher.timer_sender.send(.medium, TimerAfter{duration_ns: duration_ns, runnables: [runnable]})
 	// The timer thread has shut down. Dropping a scheduled runnable cancels its
 	// task and makes an awaiter's next poll panic. Leaking leaves it pending,
 	// which is acceptable during shutdown.
-	for failed.len > 0 { timer := failed.pop(); timer.runnable.forget() }
+	for failed.len > 0 { mut timer := failed.pop(); timer.runnables.pop().forget() }
 }
 pub fn (dispatcher &LinuxDispatcher) spawn_realtime(runnable Runnable) {
-	_ := dispatcher.runtime.spawn_realtime(&dispatcher.runtime.owner, RealtimeTask{runtime: dispatcher.runtime.clone(), runnable: runnable}) or { panic(err) }
+	_ := dispatcher.runtime.spawn_realtime(&dispatcher.runtime.owner, RealtimeTask{runtime: dispatcher.runtime.clone(), runnables: [runnable]}) or { panic(err) }
 }
 
 fn noop_native(_ u64) {}

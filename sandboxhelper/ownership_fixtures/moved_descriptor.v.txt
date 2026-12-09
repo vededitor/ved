@@ -1,0 +1,8 @@
+module main
+import sandboxhelper
+fn consume(fd sandboxhelper.OwnedFd) { mut owner := fd; owner.drop() }
+fn main() {
+ fd := sandboxhelper.owned_fd(7, fn (_ int) {})
+ consume(fd)
+ println(fd.raw())
+}

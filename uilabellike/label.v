@@ -200,7 +200,13 @@ pub:
 pub fn (label LabelLike) render(theme &Theme) LabelView {
 	mut owned := label
 	initial := theme.resolve(owned.label_color)
-	alpha := if value := owned.label_alpha { initial.a * value } else { initial.a }
+	alpha := if value := owned.label_alpha {
+		// GPUI fade_out clamps the fade factor, then scales the existing alpha.
+		// Preserve the source's f32 subtraction order and NaN propagation.
+		fade := f32(1) - value
+		clamped := if fade < 0 { f32(0) } else if fade > 1 { f32(1) } else { fade }
+		initial.a * (f32(1) - clamped)
+	} else { initial.a }
 	color := Rgba{r: initial.r, g: initial.g, b: initial.b, a: alpha}
 	size := match owned.label_size.kind {
 		.default_ { theme.ui_sizes[0] }
@@ -212,7 +218,7 @@ pub fn (label LabelLike) render(theme &Theme) LabelView {
 	mut underline_value := ?Underline(none)
 	if owned.underlined {
 		muted := theme.muted
-		underline_value = Underline{color: Rgba{r: muted.r, g: muted.g, b: muted.b, a: 0.4}}
+		underline_value = Underline{color: Rgba{r: muted.r, g: muted.g, b: muted.b, a: muted.a * f32(0.4)}}
 	}
 	truncated := owned.truncate_end || owned.truncate_beginning || owned.truncate_center
 	// Match the source's ordered style application: middle wins over start/end.
@@ -251,7 +257,8 @@ pub fn preview(theme &Theme) []Example {
 	mut result := []Example{}
 	for index, title in ['Default', 'Large', 'Small', 'XSmall'] {
 		kind := [SizeKind.default_, .large, .small, .xsmall][index]
-		result << Example{group: 'Sizes', name: title.clone(), label: new().size(LabelSize{kind: kind}).child('${title} size').render(theme)}
+		text := if kind == .xsmall { 'Extra small size' } else { '${title} size' }
+		result << Example{group: 'Sizes', name: title.clone(), label: new().size(LabelSize{kind: kind}).child(text).render(theme)}
 	}
 	result << Example{group: 'Styles', name: 'Bold', label: new().weight(700).child('Bold text').render(theme)}
 	result << Example{group: 'Styles', name: 'Italic', label: new().italic().child('Italic text').render(theme)}

@@ -99,7 +99,9 @@ pub fn new(workspace arc.Weak[Workspace], paths Paths, app &App) MigrationBanner
 	return MigrationBanner{
 		workspace: workspace
 		paths: paths
-		subscribed: try_global(app) != none
+		// Only existence is needed. Comparing a temporary Option[Arc] would
+		// leave an unretained owner with the current upstream compiler.
+		subscribed: app.notifiers.len > 0
 	}
 }
 

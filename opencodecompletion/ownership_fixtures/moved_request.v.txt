@@ -1,0 +1,8 @@
+module main
+import opencodecompletion as completion
+fn main() {
+	services := completion.MissingServices{}
+	request := completion.LanguageModelRequest{messages: [completion.RequestMessage{content: 'hello'}]}
+	services.convert(request, completion.ConversionOptions{}) or {}
+	println(request.messages.len)
+}

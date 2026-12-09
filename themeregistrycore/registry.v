@@ -2,7 +2,7 @@
 // Translation of crates/theme/src/registry.rs at 1ee5d079e0c70319134f3579db345be210b808bb.
 module themeregistrycore
 
-import os
+import pathcomponents
 import rand
 import sync
 import sync.arc
@@ -297,9 +297,25 @@ pub fn (registry &ThemeRegistry) remove_icon_themes(names &[]string) {
 	for name in *names { state.icon_themes.delete(name) }
 }
 
+fn native_path_style() pathcomponents.PathStyle {
+	$if windows { return .windows } $else { return .unix }
+}
+
 fn resolve_path(root &string, path string) string {
-	if os.is_abs_path(path) { return path }
-	return os.join_path(*root, path)
+	// Rust PathBuf::join preserves literal Unix backslashes and noncanonical
+	// components, and handles Windows rooted/drive-relative paths distinctly.
+	return pathcomponents.styled_push(root, &path, native_path_style())
+}
+
+fn paths_equal(left &string, right &string) bool {
+	mut a := pathcomponents.new_components(native_path_style(), left)
+	mut b := pathcomponents.new_components(native_path_style(), right)
+	for {
+		first := a.next() or { return b.next() == none }
+		second := b.next() or { return false }
+		if !first.equal(&second) { return false }
+	}
+	return true
 }
 
 fn resolve_optional(root &string, path ?string) ?string {
@@ -321,8 +337,8 @@ fn resolve_directory(root &string, icons &DirectoryIcons) DirectoryIcons {
 pub fn (registry &ThemeRegistry) load_icon_theme(path &string, icons_root_dir &string, contents []u8) ! {
 	mut state := registry.state_ref()
 	state.lock.rlock()
-	cached := state.loaded_icon_theme.len == 1 && state.loaded_icon_theme[0].path == *path
-		&& state.loaded_icon_theme[0].icons_root_dir == *icons_root_dir
+	cached := state.loaded_icon_theme.len == 1 && paths_equal(&state.loaded_icon_theme[0].path, path)
+		&& paths_equal(&state.loaded_icon_theme[0].icons_root_dir, icons_root_dir)
 		&& state.loaded_icon_theme[0].contents == contents
 	state.lock.runlock()
 	if cached { return }

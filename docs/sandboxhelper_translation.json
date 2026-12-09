@@ -1,0 +1,364 @@
+{
+  "module": "sandboxhelper",
+  "rank": 880,
+  "source_path": "crates/sandbox_linux/src/helper.rs",
+  "source_blob": "bd318b876db9e046c04c89ac21644bcf05eadae0",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      324
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "run",
+      "rust_owner": "free",
+      "source_line": 45,
+      "file": "sandboxhelper/helper.v",
+      "symbols": [
+        "run"
+      ]
+    },
+    {
+      "rust": "run_helper",
+      "rust_owner": "free",
+      "source_line": 55,
+      "file": "sandboxhelper/helper.v",
+      "symbols": [
+        "run_helper"
+      ]
+    },
+    {
+      "rust": "on_terminate",
+      "rust_owner": "free",
+      "source_line": 113,
+      "file": "sandboxhelper/helper.v",
+      "symbols": [
+        "on_terminate"
+      ]
+    },
+    {
+      "rust": "install_terminate_handler",
+      "rust_owner": "free",
+      "source_line": 117,
+      "file": "sandboxhelper/helper.v",
+      "symbols": [
+        "install_terminate_handler"
+      ]
+    },
+    {
+      "rust": "wait_for_command",
+      "rust_owner": "free",
+      "source_line": 139,
+      "file": "sandboxhelper/helper.v",
+      "symbols": [
+        "wait_for_command"
+      ]
+    },
+    {
+      "rust": "kill_remaining",
+      "rust_owner": "free",
+      "source_line": 159,
+      "file": "sandboxhelper/helper.v",
+      "symbols": [
+        "kill_remaining"
+      ]
+    },
+    {
+      "rust": "exit_code",
+      "rust_owner": "free",
+      "source_line": 180,
+      "file": "sandboxhelper/helper.v",
+      "symbols": [
+        "exit_code"
+      ]
+    },
+    {
+      "rust": "bring_up_loopback",
+      "rust_owner": "free",
+      "source_line": 187,
+      "file": "sandboxhelper/helper.v",
+      "symbols": [
+        "bring_up_loopback"
+      ]
+    },
+    {
+      "rust": "start_factory",
+      "rust_owner": "free",
+      "source_line": 216,
+      "file": "sandboxhelper/helper.v",
+      "symbols": [
+        "start_factory"
+      ]
+    },
+    {
+      "rust": "spawn_command",
+      "rust_owner": "free",
+      "source_line": 237,
+      "file": "sandboxhelper/helper.v",
+      "symbols": [
+        "spawn_command"
+      ]
+    },
+    {
+      "rust": "drop_capabilities",
+      "rust_owner": "free",
+      "source_line": 281,
+      "file": "sandboxhelper/helper.v",
+      "symbols": [
+        "drop_capabilities"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! The helper (`zed --zed-sandbox-linux-helper`), which becomes the parent of"
+    },
+    {
+      "source_line": 2,
+      "text": "//! the sandboxed command."
+    },
+    {
+      "source_line": 3,
+      "text": "//!"
+    },
+    {
+      "source_line": 4,
+      "text": "//! Spawned by Zed with two inherited sockets: [`SETUP_FD`] carries the"
+    },
+    {
+      "source_line": 5,
+      "text": "//! [`HelperSetup`], and [`ATTACH_FD`] reaches the supervisor. It then:"
+    },
+    {
+      "source_line": 6,
+      "text": "//!"
+    },
+    {
+      "source_line": 7,
+      "text": "//! 1. creates user, mount, network and IPC namespaces. The mount namespace"
+    },
+    {
+      "source_line": 8,
+      "text": "//!    is a copy of the host's, made read-only: the kernel-enforced backstop"
+    },
+    {
+      "source_line": 9,
+      "text": "//!    for any write syscall the supervisor doesn't handle. Paths are the"
+    },
+    {
+      "source_line": 10,
+      "text": "//!    same inside and out. In the network namespace every address routes"
+    },
+    {
+      "source_line": 11,
+      "text": "//!    to loopback, and DNS sockets are created for the supervisor"
+    },
+    {
+      "source_line": 12,
+      "text": "//!    ([`crate::net`])."
+    },
+    {
+      "source_line": 13,
+      "text": "//! 2. becomes a child subreaper, so every process the command spawns stays"
+    },
+    {
+      "source_line": 14,
+      "text": "//!    its descendant (that's how the supervisor tells them apart);"
+    },
+    {
+      "source_line": 15,
+      "text": "//! 3. forks the command, which drops all capabilities, installs the seccomp"
+    },
+    {
+      "source_line": 16,
+      "text": "//!    filter, hands the listener (and DNS sockets) to the supervisor and"
+    },
+    {
+      "source_line": 17,
+      "text": "//!    execs;"
+    },
+    {
+      "source_line": 18,
+      "text": "//! 4. serves the supervisor's requests for sockets in the namespace, while"
+    },
+    {
+      "source_line": 19,
+      "text": "//!    it waits for the command; then kills whatever it left running, and exits with"
+    },
+    {
+      "source_line": 20,
+      "text": "//!    its status."
+    },
+    {
+      "source_line": 42,
+      "text": "/// Exit status for failures before the command runs (as with `env`/`bwrap`)."
+    },
+    {
+      "source_line": 57,
+      "text": "// SAFETY: Zed spawns the helper with exactly these two descriptors."
+    },
+    {
+      "source_line": 68,
+      "text": "// SAFETY: getuid/getgid can't fail."
+    },
+    {
+      "source_line": 72,
+      "text": "// SAFETY: plain unshare; we're single-threaded."
+    },
+    {
+      "source_line": 79,
+      "text": "// Keep our own uid/gid inside. Capabilities come from having created the"
+    },
+    {
+      "source_line": 80,
+      "text": "// user namespace, and the command drops them."
+    },
+    {
+      "source_line": 88,
+      "text": "// Nothing done here may propagate back to the host."
+    },
+    {
+      "source_line": 99,
+      "text": "// SAFETY: plain prctl."
+    },
+    {
+      "source_line": 117,
+      "text": "/// `SIGTERM` stops the whole execution: the command and everything it"
+    },
+    {
+      "source_line": 118,
+      "text": "/// spawned (which `SIGKILL`ing the helper alone would orphan). The handler"
+    },
+    {
+      "source_line": 119,
+      "text": "/// is installed without `SA_RESTART`, so it interrupts `waitpid`. The"
+    },
+    {
+      "source_line": 120,
+      "text": "/// command gets default dispositions back when it execs."
+    },
+    {
+      "source_line": 122,
+      "text": "// SAFETY: plain old data."
+    },
+    {
+      "source_line": 126,
+      "text": "// SAFETY: valid pointers to a sigaction we own."
+    },
+    {
+      "source_line": 145,
+      "text": "// SAFETY: plain waitpid."
+    },
+    {
+      "source_line": 159,
+      "text": "/// Kill everything the command left behind. As a subreaper we inherit each"
+    },
+    {
+      "source_line": 160,
+      "text": "/// orphan, so repeat until there are no children left."
+    },
+    {
+      "source_line": 162,
+      "text": "// SAFETY: getpid can't fail."
+    },
+    {
+      "source_line": 167,
+      "text": "// SAFETY: plain kill."
+    },
+    {
+      "source_line": 172,
+      "text": "// SAFETY: plain waitpid."
+    },
+    {
+      "source_line": 188,
+      "text": "// SAFETY: plain socket call."
+    },
+    {
+      "source_line": 191,
+      "text": "// SAFETY: freshly created, owned here."
+    },
+    {
+      "source_line": 193,
+      "text": "// SAFETY: `ifreq` is plain old data."
+    },
+    {
+      "source_line": 198,
+      "text": "// SAFETY: SIOC[GS]IFFLAGS with a valid `ifreq`."
+    },
+    {
+      "source_line": 216,
+      "text": "/// Serve the supervisor's requests for sockets in our namespace, on a thread"
+    },
+    {
+      "source_line": 217,
+      "text": "/// that leaves `SIGTERM` to the main one (where it interrupts `waitpid`)."
+    },
+    {
+      "source_line": 219,
+      "text": "// SAFETY: plain old data, initialized by sigemptyset."
+    },
+    {
+      "source_line": 221,
+      "text": "// SAFETY: valid signal set pointers."
+    },
+    {
+      "source_line": 227,
+      "text": "// The new thread inherits the blocked mask."
+    },
+    {
+      "source_line": 231,
+      "text": "// SAFETY: as above."
+    },
+    {
+      "source_line": 254,
+      "text": "// SAFETY: runs in the forked child before exec. The helper is"
+    },
+    {
+      "source_line": 255,
+      "text": "// single-threaded, so no lock can be held across the fork."
+    },
+    {
+      "source_line": 262,
+      "text": "// From here on, opens go to the supervisor, which can't answer"
+    },
+    {
+      "source_line": 263,
+      "text": "// until it has the listener: send it before anything else."
+    },
+    {
+      "source_line": 264,
+      "text": "// SAFETY: `attach` stays open in the child until exec (CLOEXEC)."
+    },
+    {
+      "source_line": 276,
+      "text": "// The supervisor has them now (they were close-on-exec in the command)."
+    },
+    {
+      "source_line": 281,
+      "text": "/// Clear every capability set. `exec` as a non-root uid already does this;"
+    },
+    {
+      "source_line": 282,
+      "text": "/// being explicit also covers a user running Zed as root."
+    },
+    {
+      "source_line": 299,
+      "text": "// SAFETY: plain prctl; EINVAL past the last capability is expected."
+    },
+    {
+      "source_line": 302,
+      "text": "// SAFETY: plain prctl."
+    },
+    {
+      "source_line": 321,
+      "text": "// SAFETY: capset with a v3 header and two data words."
+    }
+  ],
+  "integration_boundaries": [
+    "NativeHost explicitly supplies external OS/protocol/network/seccomp operations; helper policy/order/error/ownership logic is implemented in helper.v.",
+    "OwnedFd closes once; spawn pre-exec retains live descriptor owners until the fork/exec handshake; native enforcement requires a host attachment."
+  ]
+}

@@ -1,0 +1,12 @@
+import notificationstore
+
+fn consume(entry notificationstore.NotificationEntry) { assert entry.id == 7 }
+
+fn main() {
+	entry := notificationstore.NotificationEntry{
+		id: 7
+		notification: notificationstore.ChannelInvitation{inviter_id: 1, channel_name: 'owned'.to_owned()}
+	}
+	consume(entry)
+	consume(entry)
+}

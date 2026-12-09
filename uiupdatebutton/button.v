@@ -186,7 +186,7 @@ mut:
 }
 pub fn (button UpdateButton) render(theme &Theme) ButtonView {
 	owned := button
-	border := if owned.is_disabled { theme.border } else { Rgba{r: theme.text.r, g: theme.text.g, b: theme.text.b, a: 0.15} }
+	border := if owned.is_disabled { theme.border } else { Rgba{r: theme.text.r, g: theme.text.g, b: theme.text.b, a: theme.text.a * f32(0.15)} }
 	mut icon := IconView{icon: owned.icon, color: owned.color_override or { Color.default_ }, rotation_seconds: if owned.animate { 2 } else { 0 }}
 	if value := owned.progress_value {
 		box_size := theme.xsmall_icon_rems * theme.rem_size
@@ -196,7 +196,7 @@ pub fn (button UpdateButton) render(theme &Theme) ButtonView {
 			box_size: box_size
 			stroke_width: box_size * (load_circle_glyph_stroke_width / load_circle_glyph_viewbox)
 			radius: box_size * (load_circle_glyph_radius / load_circle_glyph_viewbox)
-			background: Rgba{r: theme.text.r, g: theme.text.g, b: theme.text.b, a: 0.2}
+			background: Rgba{r: theme.text.r, g: theme.text.g, b: theme.text.b, a: theme.text.a * f32(0.2)}
 			foreground: theme.text
 		}
 	}

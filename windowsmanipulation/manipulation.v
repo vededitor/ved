@@ -73,7 +73,7 @@ pub:
 pub struct HostLease implements Drop {
 pub:
 	id u64
-	release fn (u64) = fn (_ u64) {}
+	release fn (u64) = noop_release
 }
 fn (mut lease HostLease) drop() { lease.release(lease.id) }
 
@@ -82,8 +82,10 @@ pub:
 	owner arc.Arc[HostLease]
 	invoke fn (&HostLease, &Request) !Reply = unavailable_call
 	register fn (&HostLease, u64, u64, EventHandler) !u32 = unavailable_register
-	log fn (&HostLease, &string) = fn (_ &HostLease, _ &string) {}
+	log fn (&HostLease, &string) = noop_log
 }
+fn noop_release(_ u64) {}
+fn noop_log(_ &HostLease, _ &string) {}
 fn (backend &Backend) call(request Request) !Reply { return backend.invoke(backend.owner.get(), &request) }
 fn (backend &Backend) log_call(request Request) {
 	backend.call(request) or { message := err.msg(); backend.log(backend.owner.get(), &message) }
@@ -232,9 +234,10 @@ pub fn (handler &EventHandler) end_gesture() {
 
 pub fn (handler &EventHandler) on_viewport_status_changed(viewport ?u64, current ViewportStatus, previous ViewportStatus) ! {
 	if current == previous { return }
+	mut reset_viewport := false
+	mut viewport_id := u64(0)
 	mut state := unsafe { handler.state.get() }
 	state.lock.lock()
-	defer { state.lock.unlock() }
 	// A new gesture interrupted inertia, so end the old sequence.
 	if current == .running && previous == .inertia { handler.end_gesture_locked(mut state) }
 	if current == .ready {
@@ -242,11 +245,19 @@ pub fn (handler &EventHandler) on_viewport_status_changed(viewport ?u64, current
 		// Reset the content transform so the viewport is ready for the next gesture.
 		// ZoomToRect triggers a second RUNNING -> READY cycle, so prevent an infinite loop here.
 		if state.last_scale != 1 || state.last_x_offset != 0 || state.last_y_offset != 0 {
-			if id := viewport { handler.backend.log_call(Request{op: .zoom_to_rect, object: id, rect: [f32(0), 0, default_viewport_size, default_viewport_size]!}) }
+			if id := viewport { reset_viewport = true; viewport_id = id }
 		}
+		// Publish the reset before calling native code. A synchronous reset
+		// callback then sees the identity transform, exactly as a queued callback
+		// does after Rust's reset. Later gesture updates must not be overwritten.
 		state.last_scale = 1
 		state.last_x_offset = 0
 		state.last_y_offset = 0
+	}
+	state.lock.unlock()
+	// COM may reenter the handler: never hold the state mutex across ZoomToRect.
+	if reset_viewport {
+		handler.backend.log_call(Request{op: .zoom_to_rect, object: viewport_id, rect: [f32(0), 0, default_viewport_size, default_viewport_size]!})
 	}
 }
 

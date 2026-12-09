@@ -1,0 +1,11 @@
+module main
+import opencodecompletion as completion
+fn main() {
+ model := completion.DiscoveredModel{model: completion.Model{id: 'local'}}
+ url := 'https://example.com'; key := 'key'; headers := []completion.Header{}
+ config := completion.new_config(&model, &url, &key, 'id', 'name', &headers)
+ services := completion.CompletionServices(completion.MissingServices{})
+ client := completion.HttpClient{}
+ completion.stream_completion(&client, config, completion.LanguageModelRequest{}, &services) or {}
+ println(config.api_key)
+}

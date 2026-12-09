@@ -1,0 +1,11 @@
+import notificationstore
+
+fn main() {
+	entry := notificationstore.NotificationEntry{
+		id: 7
+		notification: notificationstore.ChannelInvitation{inviter_id: 1, channel_name: 'owned'.to_owned()}
+	}
+	copy := entry.clone()
+	assert copy.id == entry.id
+	assert entry.summary().count == 1
+}

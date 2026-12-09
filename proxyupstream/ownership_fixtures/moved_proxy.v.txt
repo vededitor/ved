@@ -1,0 +1,10 @@
+module main
+import proxyupstream
+fn consume(proxy proxyupstream.UpstreamProxy) { println(proxy.str()) }
+fn main() {
+	url := 'http://corp.proxy:3128'
+	mut result := proxyupstream.parse(&url, none) or { panic(err) }
+	proxy := result.take() or { panic('proxy') }
+	consume(proxy)
+	println(proxy.str())
+}

@@ -123,12 +123,20 @@ pub:
 	decode_error string
 }
 
+// A database key is independent of the id serialized inside its metadata.
+// Migration follows the key, including when an older/corrupt payload disagrees.
+pub struct LegacyMetadataRow implements IClone {
+pub:
+	id PromptIdV1
+	metadata PromptMetadataV1
+}
+
 pub struct LegacySnapshot {
 pub:
 	has_bodies bool
 	has_metadata bool
 	bodies map[string]string
-	metadata []PromptMetadataV1
+	metadata []LegacyMetadataRow
 	current_metadata []MetadataRow
 }
 
@@ -248,20 +256,26 @@ pub fn upgrade_dbs(database &PromptDatabase) ! {
 	snapshot := database.legacy_snapshot()!
 	if !snapshot.has_bodies || !snapshot.has_metadata { return }
 	mut bodies := snapshot.bodies.clone()
-	mut current := map[string]PromptMetadata{}
+	mut current := map[string]MetadataRow{}
 	for row in snapshot.current_metadata {
-		if !row.readable { return error('unable to decode existing v2 metadata during upgrade') }
-		current[row.id.key()] = row.metadata.clone()
+		current[row.id.key()] = row.clone()
 	}
 	mut updates := []UpgradeRecord{}
-	for legacy in snapshot.metadata {
-		id := user_prompt_id(legacy.id.uuid)
-		body_key := legacy.id.uuid.str()
+	for row in snapshot.metadata {
+		legacy := &row.metadata
+		id := user_prompt_id(row.id.uuid)
+		body_key := row.id.uuid.str()
 		if body_key !in bodies { continue }
 		body := bodies[body_key].clone()
 		bodies.delete(body_key)
 		key := id.key()
-		if key in current && compare_timestamp(legacy.saved_at, current[key].saved_at) <= 0 { continue }
+		if key in current {
+			// The Rust transaction decodes only the v2 record corresponding to
+			// this legacy ID, after confirming that its legacy body exists.
+			// Unrelated unreadable rows must not block otherwise valid upgrades.
+			if !current[key].readable { return error('unable to decode existing v2 metadata during upgrade') }
+			if compare_timestamp(legacy.saved_at, current[key].metadata.saved_at) <= 0 { continue }
+		}
 		updates << UpgradeRecord{
 			id: id
 			metadata: PromptMetadata{id: id, title: if title := legacy.title { title.clone() } else { none },

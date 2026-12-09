@@ -1,0 +1,13 @@
+module main
+import proxyupstream
+fn main() {
+	url := 'http://corp.proxy:3128'.to_owned()
+	mut result := proxyupstream.parse(&url, none) or { panic(err) }
+	mut proxy := result.take() or { panic('proxy') }
+	mut copy := proxy.clone()
+	assert proxy.shares_matcher(&copy)
+	copy.drop()
+	assert proxy.matcher_owner_count() == 1
+	assert url == 'http://corp.proxy:3128'
+	proxy.drop()
+}

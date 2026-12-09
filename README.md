@@ -32,6 +32,36 @@ These concrete application attachments reuse the existing translated Rust logic
 and comments. They do not increase the complete Rust-file coverage counts below
 or claim that every Zed/GPUI service has been attached to the desktop target.
 
+## Twenty-source ownership batch: ranks 862–882
+
+This parallel batch translates **20 previously unclaimed sources** from
+`top1000.txt`: **862, 863, 864, 865, 866, 867, 868, 869, 870, 871, 872, 873,
+874, 875, 877, 878, 879, 880, 881, 882**. All numbers were printed before
+translation. Rank 876 already had a supporting-source claim and was skipped.
+
+The maps cover **313 production functions/declarations**, **329 production
+comment tokens**, and **6,232 production-section Rust lines**. The ports use
+consuming owners, explicit borrows, current lifetime syntax, Arc/Weak sharing,
+and typed adapters for missing native and sibling services. Independent review
+added regressions for path equivalence, selective legacy-database decoding,
+composed opacity, callback reentry, task cleanup and final-owner release.
+
+The frozen validation suites contain **81 behavior groups**, **22 expected
+ownership rejections**, and **20 imported positive controls**. The final receipt
+records strict `-ownership -gc none -no-skip-unused -W` production builds,
+normal and ASAN/UBSAN behavior execution, and a combined twenty-module program.
+Validation uses unmodified **V 0.5.3 cd4d5e1**. Leak detection is disabled;
+resource-release and Arc/Weak lifetime checks remain enabled. Native application
+attachment and full Rust borrow-checker equivalence remain outside these gates.
+
+See the [batch guide and complete source table](docs/after800_batch4.md),
+[final validation receipt](docs/after800_batch4_validation.json),
+[selection proof](docs/after800_batch4_selection_proof.json),
+[toolchain record](docs/after800_batch4_toolchain.md),
+[publication record](docs/after800_batch4_publication.json), and
+[combined example](examples/after800_batch4/main.v).
+The work is published incrementally to `main`.
+
 ## Approved twenty-source extension: ranks 842–861
 
 With the user's approval to extend the original top800 selection, this parallel

@@ -1,0 +1,217 @@
+{
+  "module": "notificationstore",
+  "rank": 879,
+  "source_path": "crates/notifications/src/notification_store.rs",
+  "source_blob": "f99f7c59ce13b98bffce4f8a18e677b4930decb7",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      382
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "init",
+      "rust_owner": "free",
+      "source_line": 11,
+      "file": "notificationstore/store.v",
+      "symbols": [
+        "init"
+      ]
+    },
+    {
+      "rust": "global",
+      "rust_owner": "impl NotificationStore",
+      "source_line": 68,
+      "file": "notificationstore/store.v",
+      "symbols": [
+        "global"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl NotificationStore",
+      "source_line": 72,
+      "file": "notificationstore/store.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "notification_count",
+      "rust_owner": "impl NotificationStore",
+      "source_line": 104,
+      "file": "notificationstore/store.v",
+      "symbols": [
+        "StoreHandle.notification_count"
+      ]
+    },
+    {
+      "rust": "notification_at",
+      "rust_owner": "impl NotificationStore",
+      "source_line": 108,
+      "file": "notificationstore/store.v",
+      "symbols": [
+        "StoreHandle.notification_at"
+      ]
+    },
+    {
+      "rust": "load_more_notifications",
+      "rust_owner": "impl NotificationStore",
+      "source_line": 121,
+      "file": "notificationstore/store.v",
+      "symbols": [
+        "StoreHandle.load_more_notifications"
+      ]
+    },
+    {
+      "rust": "handle_connect",
+      "rust_owner": "impl NotificationStore",
+      "source_line": 158,
+      "file": "notificationstore/store.v",
+      "symbols": [
+        "StoreHandle.handle_connect"
+      ]
+    },
+    {
+      "rust": "handle_disconnect",
+      "rust_owner": "impl NotificationStore",
+      "source_line": 164,
+      "file": "notificationstore/store.v",
+      "symbols": [
+        "StoreHandle.handle_disconnect"
+      ]
+    },
+    {
+      "rust": "handle_new_notification",
+      "rust_owner": "impl NotificationStore",
+      "source_line": 168,
+      "file": "notificationstore/store.v",
+      "symbols": [
+        "StoreHandle.handle_new_notification"
+      ]
+    },
+    {
+      "rust": "handle_delete_notification",
+      "rust_owner": "impl NotificationStore",
+      "source_line": 186,
+      "file": "notificationstore/store.v",
+      "symbols": [
+        "StoreHandle.handle_delete_notification"
+      ]
+    },
+    {
+      "rust": "add_notifications",
+      "rust_owner": "impl NotificationStore",
+      "source_line": 197,
+      "file": "notificationstore/store.v",
+      "symbols": [
+        "StoreHandle.add_notifications"
+      ]
+    },
+    {
+      "rust": "splice_notifications",
+      "rust_owner": "impl NotificationStore",
+      "source_line": 271,
+      "file": "notificationstore/store.v",
+      "symbols": [
+        "StoreHandle.splice_notifications"
+      ]
+    },
+    {
+      "rust": "summary",
+      "rust_owner": "impl sum_tree::Item for NotificationEntry",
+      "source_line": 338,
+      "file": "notificationstore/store.v",
+      "symbols": [
+        "NotificationEntry.summary"
+      ]
+    },
+    {
+      "rust": "zero",
+      "rust_owner": "impl sum_tree::ContextLessSummary for NotificationSummary",
+      "source_line": 347,
+      "file": "notificationstore/store.v",
+      "symbols": [
+        "zero_summary"
+      ]
+    },
+    {
+      "rust": "add_summary",
+      "rust_owner": "impl sum_tree::ContextLessSummary for NotificationSummary",
+      "source_line": 351,
+      "file": "notificationstore/store.v",
+      "symbols": [
+        "NotificationSummary.add_summary"
+      ]
+    },
+    {
+      "rust": "zero",
+      "rust_owner": "impl sum_tree::Dimension<'_, NotificationSummary> for NotificationId",
+      "source_line": 358,
+      "file": "notificationstore/store.v",
+      "symbols": [
+        "zero_notification_id"
+      ]
+    },
+    {
+      "rust": "add_summary",
+      "rust_owner": "impl sum_tree::Dimension<'_, NotificationSummary> for NotificationId",
+      "source_line": 362,
+      "file": "notificationstore/store.v",
+      "symbols": [
+        "NotificationId.add_summary"
+      ]
+    },
+    {
+      "rust": "zero",
+      "rust_owner": "impl sum_tree::Dimension<'_, NotificationSummary> for Count",
+      "source_line": 369,
+      "file": "notificationstore/store.v",
+      "symbols": [
+        "zero_count"
+      ]
+    },
+    {
+      "rust": "add_summary",
+      "rust_owner": "impl sum_tree::Dimension<'_, NotificationSummary> for Count",
+      "source_line": 373,
+      "file": "notificationstore/store.v",
+      "symbols": [
+        "Count.add_summary"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 108,
+      "text": "// Get the nth newest notification.",
+      "file": "notificationstore/source_comments.v"
+    }
+  ],
+  "v_files": [
+    "notificationstore/store.v",
+    "notificationstore/source_comments.v"
+  ],
+  "ownership": "StoreHandle clones share the actual locked NotificationStore in sync.arc.Arc[StoreCore]. Replacing the App global releases only that owner; external handles keep data and subscriptions alive. Watchers and message handlers receive Weak references. Registration drop signals cancellation and drops its shared atomic gate. StoreCore drop explicitly clears resources under its lock. LoadTask owns its client and weak target, upgrades a strong store lease for execution, and is consumed through a by-value helper. notification_at returns an independent owned snapshot instead of a reference that could escape a shared-state lock.",
+  "dependency_adapters": "docs/notificationstore_adapters.md",
+  "validation": {
+    "compiler": "V 0.5.3 cd4d5e1",
+    "compiler_revision": "cd4d5e103842111e1f0c6f21e4f653c71c4e7b2d",
+    "production_flags": [
+      "-ownership",
+      "-gc",
+      "none",
+      "-no-skip-unused",
+      "-W",
+      "-shared"
+    ],
+    "production_build": "passed",
+    "behavior_groups": 5,
+    "behavior_result": "passed",
+    "ownership_positive": "passed",
+    "ownership_negative": "expected use-of-moved-value rejection"
+  }
+}

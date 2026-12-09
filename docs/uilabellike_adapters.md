@@ -8,6 +8,8 @@
 
 Consuming label builders preserve size, font, color/alpha, decoration, ordered truncation, line-clamp, margin and preview behavior. GPUI Div/AnyElement and theme access are typed StyleRefinement, LabelView and Theme adapters. A host renderer must attach the descriptor to a native UI. The margin-style macro is exposed as one four-sided margin method rather than generating synonymous convenience methods. Child elements are owned text payloads; callers can replace this leaf adapter when native AnyElement is available.
 
+Label alpha follows the source's `fade_out(1.0 - alpha)`: subtract using `f32`, clamp the fade factor to `[0, 1]`, subtract from one, and multiply the existing theme alpha. Underline opacity likewise multiplies the muted theme color's existing alpha. This preserves out-of-range input handling, floating-point rounding, and NaN propagation.
+
 ## Ownership
 
 A builder is an explicit Owned value. Builder methods consume self; render transfers the base style and children. Theme is borrowed and retained text is cloned. style() returns a borrow of mutable caller-owned storage.

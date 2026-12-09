@@ -1,0 +1,90 @@
+{
+  "module": "opencodecompletion",
+  "rank": 870,
+  "source_path": "crates/opencode/src/completion.rs",
+  "source_blob": "d50cd3e4f71f8954513f6cc7610ba6e60675aabf",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      190
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "stream_completion",
+      "rust_owner": "free",
+      "source_line": 35,
+      "file": "opencodecompletion/completion.v",
+      "symbols": [
+        "stream_completion"
+      ]
+    },
+    {
+      "rust": "prepare_deepseek_reasoning_content",
+      "rust_owner": "free",
+      "source_line": 170,
+      "file": "opencodecompletion/completion.v",
+      "symbols": [
+        "prepare_deepseek_reasoning_content"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Completion dispatch for OpenCode's advertised API protocols."
+    },
+    {
+      "source_line": 2,
+      "text": "//!"
+    },
+    {
+      "source_line": 3,
+      "text": "//! Callers supply credentials, provider identity, and transport configuration,"
+    },
+    {
+      "source_line": 4,
+      "text": "//! keeping application settings and UI dependencies outside this crate."
+    },
+    {
+      "source_line": 25,
+      "text": "/// Transport and identity for a completion, independent of application settings."
+    },
+    {
+      "source_line": 35,
+      "text": "/// Converts a request and streams it using the model's advertised protocol."
+    },
+    {
+      "source_line": 36,
+      "text": "///"
+    },
+    {
+      "source_line": 37,
+      "text": "/// Errors retain provider details for the caller's presentation and retry policy."
+    },
+    {
+      "source_line": 63,
+      "text": "// OpenCode's Anthropic endpoint rejects the thinking-binding beta option."
+    },
+    {
+      "source_line": 170,
+      "text": "/// Keeps DeepSeek's required reasoning field on every assistant message."
+    },
+    {
+      "source_line": 171,
+      "text": "///"
+    },
+    {
+      "source_line": 172,
+      "text": "/// Empty reasoning is not retained in conversation history, but DeepSeek still"
+    },
+    {
+      "source_line": 173,
+      "text": "/// requires the field when replaying an assistant tool call."
+    }
+  ],
+  "integration_boundaries": [
+    "See docs/opencodecompletion_adapters.md for typed cross-module contracts and ownership adaptations."
+  ]
+}

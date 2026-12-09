@@ -1,0 +1,10 @@
+module main
+import audiopipeline as a
+import sync.arc
+fn main() {
+	backend := a.Backend{owner: arc.new(a.HostLease{id: 1})}
+	echo := a.object(&backend, 1, .echo)
+	app := a.new_app(backend, echo)
+	assert !app.has_output()
+	println(echo.id()) // expected: use of moved value: `echo`
+}

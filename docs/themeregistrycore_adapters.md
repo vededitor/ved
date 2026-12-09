@@ -22,6 +22,11 @@ Theme payload strings preserve an external schema payload without interpreting
 it. `x.json2` decodes the selected icon-family fields; attaching the complete
 theme schema and native App remains integration work.
 
+The existing `pathcomponents` module supplies Rust-compatible path joining and
+component equality for icon paths and cache keys. Unix literal backslashes and
+noncanonical components are preserved; equivalent Rust path component sequences
+reuse the same cached icon allocation.
+
 Registry clones share Arc allocations. Map values are Arc owners; lookups clone
 the handle, so removing a map entry does not invalidate existing owners.
 `assets()` returns a named-lifetime borrow tied to the registry. The private

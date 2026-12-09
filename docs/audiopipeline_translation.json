@@ -1,0 +1,213 @@
+{
+  "module": "audiopipeline",
+  "rank": 873,
+  "source_path": "crates/audio/src/audio_pipeline.rs",
+  "source_blob": "f5097c11fa9cace15fbdc817b3e5c152b92cb26a",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      292
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "init",
+      "rust_owner": "free",
+      "source_line": 29,
+      "file": "audiopipeline/audio.v",
+      "symbols": [
+        "init"
+      ]
+    },
+    {
+      "rust": "ensure_devices_initialized",
+      "rust_owner": "free",
+      "source_line": 31,
+      "file": "audiopipeline/audio.v",
+      "symbols": [
+        "ensure_devices_initialized",
+        "DeviceInitTask.discover",
+        "DevicePublishTask.publish"
+      ]
+    },
+    {
+      "rust": "ensure_output_exists",
+      "rust_owner": "impl Audio",
+      "source_line": 59,
+      "file": "audiopipeline/audio.v",
+      "symbols": [
+        "Audio.ensure_output_exists",
+        "Audio.output_mixer"
+      ]
+    },
+    {
+      "rust": "play_sound",
+      "rust_owner": "impl Audio",
+      "source_line": 87,
+      "file": "audiopipeline/audio.v",
+      "symbols": [
+        "play_sound"
+      ]
+    },
+    {
+      "rust": "end_call",
+      "rust_owner": "impl Audio",
+      "source_line": 101,
+      "file": "audiopipeline/audio.v",
+      "symbols": [
+        "end_call"
+      ]
+    },
+    {
+      "rust": "sound_source",
+      "rust_owner": "impl Audio",
+      "source_line": 108,
+      "file": "audiopipeline/audio.v",
+      "symbols": [
+        "Audio.sound_source"
+      ]
+    },
+    {
+      "rust": "open_input_stream",
+      "rust_owner": "free",
+      "source_line": 129,
+      "file": "audiopipeline/audio.v",
+      "symbols": [
+        "open_input_stream"
+      ]
+    },
+    {
+      "rust": "resolve_device",
+      "rust_owner": "free",
+      "source_line": 164,
+      "file": "audiopipeline/audio.v",
+      "symbols": [
+        "resolve_device"
+      ]
+    },
+    {
+      "rust": "open_test_output",
+      "rust_owner": "free",
+      "source_line": 191,
+      "file": "audiopipeline/audio.v",
+      "symbols": [
+        "open_test_output"
+      ]
+    },
+    {
+      "rust": "open_output_stream",
+      "rust_owner": "free",
+      "source_line": 199,
+      "file": "audiopipeline/audio.v",
+      "symbols": [
+        "open_output_stream",
+        "ReverseInspector.inspect_buffer"
+      ]
+    },
+    {
+      "rust": "matches_input",
+      "rust_owner": "impl AudioDeviceInfo",
+      "source_line": 233,
+      "file": "audiopipeline/audio.v",
+      "symbols": [
+        "AudioDeviceInfo.matches_input"
+      ]
+    },
+    {
+      "rust": "matches",
+      "rust_owner": "impl AudioDeviceInfo",
+      "source_line": 241,
+      "file": "audiopipeline/audio.v",
+      "symbols": [
+        "AudioDeviceInfo.matches"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Display for AudioDeviceInfo",
+      "source_line": 247,
+      "file": "audiopipeline/audio.v",
+      "symbols": [
+        "AudioDeviceInfo.str"
+      ]
+    },
+    {
+      "rust": "get_available_audio_devices",
+      "rust_owner": "free",
+      "source_line": 252,
+      "file": "audiopipeline/audio.v",
+      "symbols": [
+        "get_available_audio_devices"
+      ]
+    },
+    {
+      "rust": "output_error_handler",
+      "rust_owner": "free",
+      "source_line": 270,
+      "file": "audiopipeline/audio.v",
+      "symbols": [
+        "output_error_handler",
+        "ErrorCallback.call",
+        "ErrorPoll.run",
+        "ErrorTask.drop"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 26,
+      "text": "// echo canceller and livekit want 10ms of audio"
+    },
+    {
+      "source_line": 31,
+      "text": "// TODO(jk): this is currently cached only once - we should observe and react instead"
+    },
+    {
+      "source_line": 134,
+      "text": "// TODO(jk): upstream patch"
+    },
+    {
+      "source_line": 135,
+      "text": "// if let Some(input_device) = default_host().device_by_id(id) {"
+    },
+    {
+      "source_line": 136,
+      "text": "//     builder.device(input_device);"
+    },
+    {
+      "source_line": 137,
+      "text": "// }"
+    },
+    {
+      "source_line": 180,
+      "text": "// CPAL's virtual default devices use ActivateAudioInterfaceAsync, which can fail"
+    },
+    {
+      "source_line": 181,
+      "text": "// with RPC_E_CHANGED_MODE. Resolve a concrete WASAPI endpoint instead; the"
+    },
+    {
+      "source_line": 182,
+      "text": "// current default is selected again when the stream is reopened."
+    },
+    {
+      "source_line": 214,
+      "text": "// otherwise the mixer ends as it's empty"
+    },
+    {
+      "source_line": 216,
+      "text": "// apply echo cancellation just before output"
+    }
+  ],
+  "integration_boundaries": [
+    "Typed CPAL, rodio, echo-canceller, asset and GPUI-executor adapters with owning source/callback/task handles.",
+    "Background device discovery and foreground publication are separate owned tasks.",
+    "Shared mixer return uses a named lifetime after initialization; single-shot stream errors use locked shared state and weak application references."
+  ],
+  "supporting_source": {
+    "path": "crates/audio/src/audio.rs",
+    "blob": "df530c821df32b1aaafb5c64e7668c6b2765d837",
+    "purpose": "Sound variants, filenames, SAMPLE_RATE and CHANNEL_COUNT"
+  }
+}

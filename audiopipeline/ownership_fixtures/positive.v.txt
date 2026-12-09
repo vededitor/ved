@@ -1,0 +1,14 @@
+module main
+import audiopipeline as a
+import sync.arc
+fn main() {
+	backend := a.Backend{owner: arc.new(a.HostLease{id: 1})}
+	id := 'selected'.to_owned()
+	a.resolve_device(&id, false, &backend) or { assert err.msg().contains('adapter') }
+	assert id == 'selected'
+	echo := a.object(&backend, 1, .echo)
+	app := a.new_app(backend, echo)
+	other := app.clone()
+	assert !app.has_output() && !other.has_output()
+	a.end_call(&app)
+}

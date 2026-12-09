@@ -10,6 +10,7 @@ mut:
 	bodies map[string]string
 	legacy_bodies map[string]string
 	legacy_metadata []PromptMetadataV1
+	legacy_rows []LegacyMetadataRow
 	has_legacy_bodies bool
 	has_legacy_metadata bool
 	fail_commit bool
@@ -28,8 +29,12 @@ fn (database &MemoryDatabase) initialize_v2() ! {
 
 fn (database &MemoryDatabase) legacy_snapshot() !LegacySnapshot {
 	state := database.state.get()
+	mut metadata := state.legacy_rows.clone()
+	for legacy in state.legacy_metadata {
+		metadata << LegacyMetadataRow{id: legacy.id, metadata: legacy.clone()}
+	}
 	return LegacySnapshot{has_bodies: state.has_legacy_bodies, has_metadata: state.has_legacy_metadata,
-		bodies: state.legacy_bodies.clone(), metadata: state.legacy_metadata.clone(), current_metadata: state.rows.clone()}
+		bodies: state.legacy_bodies.clone(), metadata: metadata, current_metadata: state.rows.clone()}
 }
 
 fn (database &MemoryDatabase) commit_upgrade(records []UpgradeRecord) ! {
@@ -222,4 +227,49 @@ fn expired_database() arc.Weak[TestDatabaseState] {
 fn test_database_released_after_last_store_and_host() {
 	weak := expired_database()
 	assert weak.upgrade() == none
+}
+
+fn test_upgrade_decodes_only_current_rows_with_matching_legacy_bodies() {
+	one := fixture_id(1)
+	two := fixture_id(2)
+	mut host := make_host(TestDatabaseState{
+		has_legacy_bodies: true
+		has_legacy_metadata: true
+		rows: [MetadataRow{id: user_prompt_id(two), readable: false, decode_error: 'unrelated malformed metadata'}]
+		legacy_bodies: {one.str(): 'valid migration'}
+		legacy_metadata: [PromptMetadataV1{id: legacy_id_from_user(one), saved_at: Timestamp{seconds: 2}},
+			PromptMetadataV1{id: legacy_id_from_user(two), saved_at: Timestamp{seconds: 3}}]
+	})
+	store := new('db'.to_owned(), mut host)!
+	assert store.upgrade_warning == ''
+	assert store.load(user_prompt_id(one))! == 'valid migration'
+	assert store.metadata_warnings().len == 1
+	mut conflicting := make_host(TestDatabaseState{
+		has_legacy_bodies: true
+		has_legacy_metadata: true
+		rows: [MetadataRow{id: user_prompt_id(one), readable: false, decode_error: 'matching malformed metadata'}]
+		legacy_bodies: {one.str(): 'must not be committed'}
+		legacy_metadata: [PromptMetadataV1{id: legacy_id_from_user(one), saved_at: Timestamp{seconds: 2}}]
+	})
+	failed_upgrade := new('db'.to_owned(), mut conflicting)!
+	assert failed_upgrade.upgrade_warning == 'unable to decode existing v2 metadata during upgrade'
+	assert conflicting.database.state.get().commit_count == 0
+}
+
+fn test_upgrade_uses_legacy_database_key_instead_of_payload_id() {
+	key := fixture_id(1)
+	payload_id := fixture_id(2)
+	mut host := make_host(TestDatabaseState{
+		has_legacy_bodies: true
+		has_legacy_metadata: true
+		legacy_bodies: {key.str(): 'body by database key'}
+		legacy_rows: [LegacyMetadataRow{
+			id: legacy_id_from_user(key)
+			metadata: PromptMetadataV1{id: legacy_id_from_user(payload_id), title: 'metadata payload', saved_at: Timestamp{seconds: 4}}
+		}]
+	})
+	store := new('db'.to_owned(), mut host)!
+	assert store.load(user_prompt_id(key))! == 'body by database key'
+	assert user_prompt_id(payload_id).key() !in host.database.state.get().bodies
+	assert host.database.state.get().rows[0].metadata.id == user_prompt_id(key)
 }

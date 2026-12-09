@@ -1,0 +1,13 @@
+module main
+import sandboxhelper
+fn inspect(fd &sandboxhelper.OwnedFd) int { return fd.raw() }
+fn main() {
+ closed := chan int{cap: 1}
+ mut fd := sandboxhelper.owned_fd(7, fn [closed] (number int) { closed <- number })
+ assert inspect(&fd) == 7
+ assert fd.raw() == 7
+ fd.drop()
+ fd.drop()
+ actual := <-closed
+ assert actual == 7
+}

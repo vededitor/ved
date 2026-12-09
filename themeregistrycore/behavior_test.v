@@ -86,3 +86,26 @@ fn test_final_registry_owner_releases_themes() {
 	weak := expired_theme()
 	assert weak.upgrade() == none
 }
+
+fn test_rust_path_join_and_component_cache_equality() {
+	registry := default_registry()
+	path := '/themes/./icons.json'
+	root := '/icons//pack'
+	contents := '{"themes":[{"name":"Literal","appearance":"dark","file_icons":{"literal":{"path":"a\\\\b.svg"}}}]}'.bytes()
+	registry.load_icon_theme(&path, &root, contents.clone())!
+	name := 'Literal'
+	first := registry.get_icon_theme(&name)!
+	$if !windows {
+		assert first.get().file_icons['literal'].path == '/icons//pack/a\\b.svg'
+	}
+	equivalent_path := '/themes/icons.json'
+	equivalent_root := '/icons/pack/'
+	registry.load_icon_theme(&equivalent_path, &equivalent_root, contents)!
+	second := registry.get_icon_theme(&name)!
+	assert arc.ptr_eq(&first, &second)
+	$if !windows {
+		empty := ''
+		assert resolve_path(&empty, 'a\\b.svg') == 'a\\b.svg'
+		assert resolve_path(&root, '../a.svg') == '/icons//pack/../a.svg'
+	}
+}

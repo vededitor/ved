@@ -28,3 +28,10 @@ Deterministic adapters test empty/message/closed queue processing, ping behavior
 worker counts, timer one-shot behavior, profiler boundaries, realtime fallback,
 and the two intentional shutdown leaks. Actual Linux event-loop/thread
 integration remains an external adapter task.
+
+Consumed Worker, TimerThread, and RealtimeTask receivers forward to ordinary
+by-value helpers, whose generated cleanup releases the retained runtime and queue
+receiver owners. Focused Weak-expiry checks cover closed worker/timer queues and
+realtime priority setup failure. Timer and realtime payload transfer uses a
+one-element owning array and destructive pop, so moving a runnable cannot leave a second destructor
+attached to its previous aggregate field.
