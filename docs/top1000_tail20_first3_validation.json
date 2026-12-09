@@ -1,0 +1,175 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 1eb34bd",
+    "revision": "1eb34bd6a8e4f536f27c0c162b6bcd378daaa653",
+    "upstream_modified": false,
+    "executable_sha256": "5b7e37d43da6cba7357028518e98949e26b98f0e7cfe4e4d65e754a65bf5c9ec"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 995,
+      "module": "modelselectorcomponents",
+      "source_path": "crates/language_model_selector/src/model_selector_components.rs",
+      "source_blob": "866b5c53d5b4c3802daa785eee64827906e4edd0",
+      "production_functions": 18,
+      "production_comments": 0,
+      "production_lines": 295,
+      "file_sha256": {
+        "modelselectorcomponents/model_selector_components.v": "79b9140fb2687f48b9119bad422b1cd6ecc36f3eaf7eccb72dc07c9d075f7128",
+        "modelselectorcomponents/model_selector_components_test.v": "b007b9cb9fe58162a42273c856a4ea107f3ac6bf5f0d2a28812b3164c39dd1f6",
+        "modelselectorcomponents/ownership_fixtures/moved_builder.v.txt": "3fe8afc877115cd62c8c12a6135bf00c7f1f39649c35b9a4e555e5374e5e8174",
+        "modelselectorcomponents/ownership_fixtures/positive.v.txt": "0641627b7ffbcc48701ce7ba867d3db5fc143c28263672b493043bf81ae9cef2"
+      },
+      "checks": [
+        {
+          "label": "modelselectorcomponents_production",
+          "exit_code": 0,
+          "seconds": 3.89,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "modelselectorcomponents_model_selector_components_test_compile",
+          "exit_code": 0,
+          "seconds": 4.132,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "modelselectorcomponents_model_selector_components_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "modelselectorcomponents_moved_builder_compile",
+          "exit_code": 1,
+          "seconds": 0.403,
+          "log_sha256": "1f76437d45e4de12f483f1506ae24f878d3ac3371f7be8062ef708d9c3c97eb7",
+          "expected_ownership_diagnostic": "build/top1000_tail20_validation/collabcli_modelselectorcomponents_systemspecs/modelselectorcomponents_moved_builder.v:7:2: error: use of moved value: `item`; move occurs because `item` has type `modelselectorcomponents.ModelSelectorListItem`, which does not implement `Copy`; value moved into function `modelselectorcomponents.ModelSelectorListItem.render`; consider cloning the value"
+        },
+        {
+          "label": "modelselectorcomponents_positive_compile",
+          "exit_code": 0,
+          "seconds": 4.035,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "modelselectorcomponents_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 996,
+      "module": "systemspecs",
+      "source_path": "crates/system_specs/src/system_specs.rs",
+      "source_blob": "2c7a169ef0192362c72232bccbcdc2de652ab27e",
+      "production_functions": 7,
+      "production_comments": 8,
+      "production_lines": 297,
+      "file_sha256": {
+        "systemspecs/source_comments.v": "42b14956eeaa97ef4325173af8789d32cb6f817b30c4c528a947f8dbb0c59d89",
+        "systemspecs/system_specs.v": "5dda969237b473006a203708dc19ee4d0baf7de62932345b32cc49a40581ee77",
+        "systemspecs/system_specs_test.v": "5781bf6bcda6c2504d7a41d717a312da41d74c7d2060c52982b14922b5af2862"
+      },
+      "checks": [
+        {
+          "label": "systemspecs_production",
+          "exit_code": 0,
+          "seconds": 5.644,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "systemspecs_system_specs_test_compile",
+          "exit_code": 0,
+          "seconds": 4.486,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "systemspecs_system_specs_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 2,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 0,
+      "ownership_rejections": 0,
+      "status": "passed"
+    },
+    {
+      "rank": 999,
+      "module": "collabcli",
+      "source_path": "crates/collab/src/main.rs",
+      "source_blob": "0ebba9964b0132c73cbec54c0045133e231ca4b6",
+      "production_functions": 6,
+      "production_comments": 4,
+      "production_lines": 255,
+      "file_sha256": {
+        "collabcli/collab_cli.v": "f68ea61b2bec2077a8daf35995155321498d7f7b5f77dc5c8b7f44581f004161",
+        "collabcli/collab_cli_test.v": "3b345542fcd31fbfa5535414b3eea51f94490cce4b4c90c0ec4396631e431ed8",
+        "collabcli/host.v": "39f1badf975067eb999f264e796605c71571ff712b9361d0b691db13a0f8b3a7",
+        "collabcli/source_comments.v": "bbc8c2be43dbaff2a71d8747f454687017eb430899eeedcf9491be95d9fb2b04"
+      },
+      "checks": [
+        {
+          "label": "collabcli_production",
+          "exit_code": 0,
+          "seconds": 3.413,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "collabcli_collab_cli_test_compile",
+          "exit_code": 0,
+          "seconds": 2.948,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "collabcli_collab_cli_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 2,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 0,
+      "ownership_rejections": 0,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_tail20.py": "151f0fa1005a5cb693e4400cdb49dc30d443917e1d8b4d2849ff5f48aecf224d",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_tail20_selection.json": "d47c0f036aed954f936ba1ca19d4e46781100c0daf3a6576ce796c74b620584c",
+    "docs/modelselectorcomponents_translation.json": "fbb34cb6dc3e08cb36e3ab91e332b7c620a99c1222942f6c8a098df74894e631",
+    "docs/systemspecs_translation.json": "450aeda04c77c957483dda04af73707eab540f810c0511b804b0df449ced0f02",
+    "docs/collabcli_translation.json": "6c460f0e2e7333404eaabee896984f3b369d5c4093899d3630dacfe48c06afbc"
+  }
+}

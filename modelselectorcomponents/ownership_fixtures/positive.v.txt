@@ -1,0 +1,8 @@
+module main
+import modelselectorcomponents
+fn main() {
+	item := modelselectorcomponents.new_list_item(1, 'owned'.to_owned())
+	view := item.render()
+	assert view.title == 'owned'
+	assert view.title.len == 5
+}

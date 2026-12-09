@@ -1,0 +1,121 @@
+{
+  "module": "systemspecs",
+  "rank": 996,
+  "source_path": "crates/system_specs/src/system_specs.rs",
+  "source_blob": "2c7a169ef0192362c72232bccbcdc2de652ab27e",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      297
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl SystemSpecs",
+      "source_line": 32,
+      "file": "systemspecs/system_specs.v",
+      "symbols": [
+        "new_specs"
+      ]
+    },
+    {
+      "rust": "new_stateless",
+      "rust_owner": "impl SystemSpecs",
+      "source_line": 75,
+      "file": "systemspecs/system_specs.v",
+      "symbols": [
+        "new_stateless"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl Display for SystemSpecs",
+      "source_line": 108,
+      "file": "systemspecs/system_specs.v",
+      "symbols": [
+        "format"
+      ]
+    },
+    {
+      "rust": "try_determine_available_gpus",
+      "rust_owner": "free",
+      "source_line": 147,
+      "file": "systemspecs/system_specs.v",
+      "symbols": [
+        "try_determine_available_gpus"
+      ]
+    },
+    {
+      "rust": "read_gpu_info_from_sys_class_drm",
+      "rust_owner": "free",
+      "source_line": 188,
+      "file": "systemspecs/system_specs.v",
+      "symbols": [
+        "read_gpu_info_from_sys_class_drm"
+      ]
+    },
+    {
+      "rust": "read_pci_id_from_path",
+      "rust_owner": "free",
+      "source_line": 270,
+      "file": "systemspecs/system_specs.v",
+      "symbols": [
+        "read_pci_id_from_path"
+      ]
+    },
+    {
+      "rust": "bundle_type",
+      "rust_owner": "free",
+      "source_line": 286,
+      "file": "systemspecs/system_specs.v",
+      "symbols": [
+        "bundle_type"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "line": 13,
+      "text": "/// Copies system specifications to the clipboard for bug reports.",
+      "file": "systemspecs/source_comments.v"
+    },
+    {
+      "line": 286,
+      "text": "/// Returns value of `ZED_BUNDLE_TYPE` set at compiletime or else at runtime.",
+      "file": "systemspecs/source_comments.v"
+    },
+    {
+      "line": 287,
+      "text": "///",
+      "file": "systemspecs/source_comments.v"
+    },
+    {
+      "line": 288,
+      "text": "/// The compiletime value is used by flatpak since it doesn't seem to have a way to provide a",
+      "file": "systemspecs/source_comments.v"
+    },
+    {
+      "line": 289,
+      "text": "/// runtime environment variable.",
+      "file": "systemspecs/source_comments.v"
+    },
+    {
+      "line": 290,
+      "text": "///",
+      "file": "systemspecs/source_comments.v"
+    },
+    {
+      "line": 291,
+      "text": "/// The runtime value is used by snap since the Zed snaps use release binaries directly, and so",
+      "file": "systemspecs/source_comments.v"
+    },
+    {
+      "line": 292,
+      "text": "/// cannot have this baked in.",
+      "file": "systemspecs/source_comments.v"
+    }
+  ],
+  "dependency_adapters": "docs/systemspecs_adapters.md"
+}

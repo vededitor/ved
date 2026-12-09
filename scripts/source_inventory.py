@@ -47,7 +47,7 @@ def mask_rust(text):
     return ''.join(chars),comments
 
 
-def inventory(path, include_production_suffix=False, include_const_fns=False, classify_nested_test_cfg=False, include_qualified_fns=False, classify_test_attributes=False, classify_multiline_test_attributes=False):
+def inventory(path, include_production_suffix=False, include_const_fns=False, classify_nested_test_cfg=False, include_qualified_fns=False, classify_test_attributes=False, classify_multiline_test_attributes=False, classify_test_macros=False):
     original=Path(path).read_text()
     marker=re.search(r'^#\[cfg\(test\)\]\s*\n(?:pub(?:\([^)]*\))?\s+)?mod tests\b', original, re.M)
     production=original if include_production_suffix else (original[:marker.start()] if marker else original)
@@ -62,6 +62,7 @@ def inventory(path, include_production_suffix=False, include_const_fns=False, cl
     test_modules=[]
     test_module_spans=[]
     test_function_spans=[]
+    test_macro_spans=[]
     test_cfg=r'#\[cfg\((?:test|feature = "test-support"|any\(test, feature = "test-support"\))\)\]\s*$'
     if classify_nested_test_cfg:
         # A cfg guard still applies when another item attribute follows it,
@@ -82,6 +83,19 @@ def inventory(path, include_production_suffix=False, include_const_fns=False, cl
             test_module_spans.append((max(0,m.start()-200)+cfg_match.start(),span_end))
     if include_production_suffix:
         comments=[c for c in comments if not any(a<=c['start']<b for a,b in test_module_spans)]
+    if classify_test_macros:
+        # Functions declared inside query! (and similar brace-delimited macros)
+        # inherit the invocation's cfg(test), just as functions in test modules do.
+        for m in re.finditer(r'^\s*(?:\w+::)*\w+!\s*\{',code,re.M):
+            prefix=production[max(0,m.start()-200):m.start()]
+            cfg_match=re.search(test_cfg,prefix)
+            if cfg_match:
+                begin=code.index('{',m.start())
+                span_end=pairs[begin]+1
+                if span_end<len(production) and production[span_end]=='\n':span_end+=1
+                test_macro_spans.append((max(0,m.start()-200)+cfg_match.start(),span_end))
+        if include_production_suffix:
+            comments=[c for c in comments if not any(a<=c['start']<b for a,b in test_macro_spans)]
     impls=[]
     for m in re.finditer(r'^(?:impl(?:\s|<)|(?:pub(?:\([^)]*\))?\s+)?trait\s+)',code,re.M):
         begin=code.index('{',m.end())
@@ -122,7 +136,7 @@ def inventory(path, include_production_suffix=False, include_const_fns=False, cl
         test_attribute=None
         if classify_test_attributes:
             test_attribute=re.search(r'#\[(?:test|(?:\w+::)+test)(?:\([^\]]*\))?\](?:\s*#\[[^\n]*\])*\s*$',prefix)
-        test_only=owner_record[1] or bool(re.search(test_cfg,prefix)) or bool(test_attribute) or any(a<match.start()<b for a,b in test_modules)
+        test_only=owner_record[1] or bool(re.search(test_cfg,prefix)) or bool(test_attribute) or any(a<match.start()<b for a,b in test_modules) or any(a<match.start()<b for a,b in test_macro_spans)
         if test_attribute and not any(a<match.start()<b for a,b in test_modules):
             span_end=end+1
             if span_end<len(production) and production[span_end]=='\n':span_end+=1
@@ -146,9 +160,11 @@ def inventory(path, include_production_suffix=False, include_const_fns=False, cl
         result['classifies_test_attributes']=True
     if classify_multiline_test_attributes:
         result['classifies_multiline_test_attributes']=True
+    if classify_test_macros:
+        result['classifies_test_macros']=True
     if include_production_suffix:
         spans=[];cursor=0
-        for begin,end in sorted(test_module_spans+test_function_spans):
+        for begin,end in sorted(test_module_spans+test_function_spans+test_macro_spans):
             if begin>cursor:spans.append((cursor,begin))
             cursor=max(cursor,end)
         if cursor<len(production):spans.append((cursor,len(production)))
@@ -158,6 +174,8 @@ def inventory(path, include_production_suffix=False, include_const_fns=False, cl
         result['excluded_inline_test_modules']=[{'start_line':production.count('\n',0,a)+1,'end_line':production.count('\n',0,b)} for a,b in test_module_spans]
         if classify_test_attributes:
             result['excluded_test_functions']=[{'start_line':production.count('\n',0,a)+1,'end_line':production.count('\n',0,b)} for a,b in test_function_spans]
+        if classify_test_macros:
+            result['excluded_test_macros']=[{'start_line':production.count('\n',0,a)+1,'end_line':production.count('\n',0,b)} for a,b in test_macro_spans]
     return result
 
 if __name__=='__main__':
@@ -170,5 +188,6 @@ if __name__=='__main__':
     parser.add_argument('--include-qualified-fns',action='store_true',help='Also record unsafe and extern-ABI functions without changing older inventories by default.')
     parser.add_argument('--classify-test-attributes',action='store_true',help='Exclude standalone #[test] functions and their comments without changing older inventories by default.')
     parser.add_argument('--classify-multiline-test-attributes',action='store_true',help='Recognize multiline attributes following cfg(test), without changing older inventories by default.')
+    parser.add_argument('--classify-test-macros',action='store_true',help='Exclude functions and comments inside cfg(test) brace-delimited macro invocations.')
     args=parser.parse_args()
-    print(json.dumps(inventory(args.path,args.include_production_suffix,args.include_const_fns,args.classify_nested_test_cfg,args.include_qualified_fns,args.classify_test_attributes,args.classify_multiline_test_attributes),indent=2,ensure_ascii=False))
+    print(json.dumps(inventory(args.path,args.include_production_suffix,args.include_const_fns,args.classify_nested_test_cfg,args.include_qualified_fns,args.classify_test_attributes,args.classify_multiline_test_attributes,args.classify_test_macros),indent=2,ensure_ascii=False))
