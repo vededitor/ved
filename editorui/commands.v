@@ -12,6 +12,7 @@ enum EditorCommand {
 	open_file_at_caret
 	open_document_context_menu
 	find_file
+	find_file_in_folder
 	go_to_file_symbol
 	go_to_symbol_under_caret
 	go_to_next_symbol
@@ -236,6 +237,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.find_file {
 			editor.begin_file_picker()
+			return
+		}
+		.find_file_in_folder {
+			editor.begin_folder_file_picker()
 			return
 		}
 		.go_to_file_symbol {

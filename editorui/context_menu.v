@@ -35,6 +35,7 @@ const project_branch_menu_items = [
 ]
 
 const find_in_folder_menu_item = ContextMenuItem{ .find_in_folder, 'Find in Folder…' }
+const find_file_in_folder_menu_item = ContextMenuItem{ .find_file_in_folder, 'Find File in Folder…' }
 const unfold_directory_menu_item = ContextMenuItem{ .unfold_project_directory, 'Unfold Directory' }
 const fold_directory_menu_item = ContextMenuItem{ .fold_project_directory, 'Fold Directory' }
 
@@ -187,7 +188,7 @@ fn (editor &Editor) context_menu_base_count() int {
 	}
 	if !editor.project_menu_has_branch(target) { return project_menu_items.len }
 	folding := editor.project_folder_folding_command(target) != none
-	return project_menu_items.len + project_branch_menu_items.len + 1 + int(folding)
+	return project_menu_items.len + project_branch_menu_items.len + 2 + int(folding)
 }
 
 fn (editor &Editor) tab_menu_start(target int) int {
@@ -207,13 +208,14 @@ fn (editor &Editor) project_menu_item(target int, index int) ContextMenuItem {
 	search := 4 + project_branch_menu_items.len
 	if index < search { return project_branch_menu_items[index - 4] }
 	if index == search { return find_in_folder_menu_item }
+	if index == search + 1 { return find_file_in_folder_menu_item }
 	if folding := editor.project_folder_folding_command(target) {
-		if index == search + 1 {
+		if index == search + 2 {
 			return if folding == .unfold_project_directory { unfold_directory_menu_item } else { fold_directory_menu_item }
 		}
-		return project_menu_items[index - project_branch_menu_items.len - 2]
+		return project_menu_items[index - project_branch_menu_items.len - 3]
 	}
-	return project_menu_items[index - project_branch_menu_items.len - 1]
+	return project_menu_items[index - project_branch_menu_items.len - 2]
 }
 
 fn (editor &Editor) context_menu_item(index int) ContextMenuItem {

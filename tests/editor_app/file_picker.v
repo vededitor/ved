@@ -93,6 +93,7 @@ fn check_file_picker(root &string) {
 	check_file_picker_direct_marks(root) or { panic(err) }
 	check_file_picker_mark_review(root) or { panic(err) }
 	check_file_picker_copy_path(root) or { panic(err) }
+	check_folder_file_picker(root) or { panic(err) }
 	$if macos { check_file_picker_previews(root) or { panic(err) } }
 }
 
@@ -584,6 +585,70 @@ fn check_file_picker_copy_path(root &string) ! {
 	assert editor.prompt == .none && editor.document().text() == 'local'
 	assert editor.document().cursor == 1
 	println('editor integration: Find File copy failures preserve the search and marked results')
+}
+
+fn check_folder_file_picker(root &string) ! {
+	project := os.join_path(*root, 'folder file picker')
+	folder := os.join_path(project, 'lib')
+	nested := os.join_path(folder, '資料')
+	sibling := os.join_path(project, 'library')
+	os.mkdir_all(nested)!
+	os.mkdir(sibling)!
+	inside := os.join_path(nested, 'inside.txt')
+	draft := os.join_path(folder, 'draft.txt')
+	outside := os.join_path(sibling, 'outside-only.txt')
+	os.write_file(inside, 'header\ninside\n')!
+	os.write_file(draft, 'draft')!
+	os.write_file(outside, 'outside')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	editor.open_path(project.clone())!
+	editor.open_path(outside.clone())!
+	menu := platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 50 }
+	editor.handle_event(&menu)!
+	assert editor.prompt == .project_menu
+	send(mut editor, platform.key_escape, 0, '')
+	open_command_palette(mut editor, 'Find File in Folder')
+	enter := platform.key_enter
+	control := platform.mod_control
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .file_picker
+	send(mut editor, 0, 0, 'outside-only')
+	finish_file_scan(mut editor)
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .file_picker && editor.document().path == os.real_path(outside)
+	send(mut editor, `a`, control, '')
+	send(mut editor, 0, 0, './資料/inside.txt:2:2')
+	editor.frame()!
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(inside)
+	assert editor.document().cursor == 'header\ni'.len
+
+	reveal_active_project_file(mut editor)
+	open_command_palette(mut editor, 'Find File in Folder')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .file_picker
+	send(mut editor, 0, 0, 'draft')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .file_picker && editor.document().path == os.real_path(inside)
+	send(mut editor, `a`, control, '')
+	send(mut editor, 0, 0, './inside.txt:1:2')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().cursor == 1
+
+	editor.handle_event(&menu)!
+	assert editor.prompt == .project_menu
+	item := $if macos { 9 } $else { 7 }
+	for _ in 0 .. item { send(mut editor, platform.key_down, 0, '') }
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .file_picker
+	send(mut editor, 0, 0, 'draft')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(draft)
+
+	open_picker(mut editor, 'outside-only')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(outside)
+	println('editor integration: Find File in Folder scopes filenames and paths to the selected folder or file’s parent')
 }
 
 fn check_file_picker_previews(root &string) ! {

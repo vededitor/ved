@@ -15,6 +15,7 @@ struct CommandSpec {
 const command_specs = [
 	CommandSpec{ .open_path, 'Open File or Folder', 'Ctrl+O' },
 	CommandSpec{ .find_file, 'Find File', 'Ctrl+P' },
+	CommandSpec{ .find_file_in_folder, 'Find File in Folder', '' },
 	CommandSpec{ .open_path_text, 'Open or Create by Path', '' },
 	CommandSpec{ .open_selected_file, 'Open Selected File', '' },
 	CommandSpec{ .open_file_at_caret, 'Open File at Caret', '' },
@@ -197,7 +198,7 @@ fn (mut editor Editor) begin_command_palette() {
 		$if !macos {
 			if spec.command in [.reveal_in_finder, .open_in_default_app, .trash_project_entry] { continue }
 		}
-		if spec.command in [.open_in_default_app, .find_in_folder] && !editor.project.focused { continue }
+		if spec.command in [.open_in_default_app, .find_in_folder, .find_file_in_folder] && !editor.project.focused { continue }
 		if spec.command == .trash_project_entry && (!editor.project.focused
 			|| editor.project.selected >= editor.project.tree.entries.len) { continue }
 		if spec.command in [.copy_project_entry, .cut_project_entry, .paste_project_entry] && !editor.project.focused { continue }

@@ -36,14 +36,20 @@ fn (mut editor Editor) begin_project_search(root string, folder_label string) {
 	editor.status = ''
 }
 
-fn (mut editor Editor) begin_project_folder_search() {
+fn (editor &Editor) selected_project_folder() ?string {
 	index := editor.project.selected
 	if !editor.project.focused || index < 0 || index >= editor.project.tree.entries.len {
+		return none
+	}
+	entry := &editor.project.tree.entries[index]
+	return if entry.folder { entry.path.clone() } else { os.dir(entry.path) }
+}
+
+fn (mut editor Editor) begin_project_folder_search() {
+	folder := editor.selected_project_folder() or {
 		editor.report('Select a file or folder in the project sidebar first.')
 		return
 	}
-	entry := &editor.project.tree.entries[index]
-	folder := if entry.folder { entry.path.clone() } else { os.dir(entry.path) }
 	label := editor.project.tree.relative_path(&folder) or { editor.project.tree.title.clone() }
 	editor.begin_project_search(folder, label)
 }

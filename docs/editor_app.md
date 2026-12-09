@@ -808,6 +808,9 @@ requires its original location to be free. Finder can also restore items.
 
 Ctrl+P opens **Find File**. Type part of a filename or a relative path, then
 use the arrow keys and Enter to open a result. You can also click a result.
+Choose **Find File in Folder…** from a sidebar folder’s menu to search for
+filenames in that folder and its descendants. The Command Palette action
+also works from a selected file and searches its parent folder.
 Press **Command+Option+C** on macOS or **Ctrl+Alt+C** on Linux to copy the
 highlighted file’s path. Add **Shift** for a path relative to the picker’s
 search folder when the file is inside it. These shortcuts also work while
@@ -1228,6 +1231,11 @@ Find File copies the highlighted path in absolute or relative form. Editor
 integration, live AppKit and Linux arm64 X11, ownership checks, and ASan/UBSan
 passed with upstream **V 0.5.3 4250fef** at source revision
 `4250fef987c073ad959ca14a194ee21139ba7562`.
+
+Find File in Folder scopes filename results and relative paths to a sidebar
+selection. Editor integration, live AppKit and Linux arm64 X11, ownership
+checks, and ASan/UBSan passed with upstream **V 0.5.3 58a83ad** at source
+revision `58a83ad60ec43d1b32a9beeec38b9c94239ca82d`.
 
 Keep Preview Tab works from the Command Palette and the tab context menu.
 Editor integration, live AppKit and Linux arm64 X11, ownership checks, and

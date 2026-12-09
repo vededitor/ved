@@ -546,7 +546,7 @@ fn check_project_folder_folding(root &string) ! {
 	menu := platform.Event{ kind: .mouse_down, button: 3, x: x, y: 50 }
 	editor.handle_event(&menu)!
 	assert editor.prompt == .project_menu
-	for _ in 0 .. 9 { send(mut editor, platform.key_down, 0, '') }
+	for _ in 0 .. 10 { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .none && editor.document().text() == 'notes edit'
 	editor.open_path(peer.clone())!
@@ -1268,7 +1268,7 @@ fn check_project_duplicate(root &string) ! {
 	send(mut editor, platform.key_home, 0, '')
 	send(mut editor, platform.key_f10, platform.mod_shift, '')
 	assert editor.prompt == .project_menu
-	duplicate_item := $if macos { 9 } $else { 7 }
+	duplicate_item := $if macos { 10 } $else { 8 }
 	for _ in 0 .. duplicate_item { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, platform.key_enter, 0, '')
 	wait_for_project_duplicate(mut editor)!
@@ -1601,7 +1601,7 @@ fn check_context_menu_scrolling(root &string) ! {
 	editor.handle_event(&platform.Event{ kind: .scroll, x: x + 12, y: 80, wheel_y: 3 })!
 	editor.frame()!
 	assert editor.window.pixel_checksum()! != initial
-	duplicate_y := $if macos { 68 } $else { 82 }
+	duplicate_y := $if macos { 96 } $else { 82 }
 	project_click(mut editor, x + 12, duplicate_y)
 	wait_for_project_duplicate(mut editor)!
 	assert editor.prompt == .rename_project_entry

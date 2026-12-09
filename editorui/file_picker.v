@@ -20,6 +20,7 @@ enum FilePickerOpenMode {
 struct FilePicker implements Owned {
 mut:
 	files           editorapp.ProjectFiles
+	folder_label    string
 	search          editorapp.FileSearch
 	matches         []editorapp.FileMatch
 	marked          []editorapp.OpenTarget
@@ -48,12 +49,25 @@ fn (mut editor Editor) begin_file_picker() {
 		editor.begin_prompt(.open, ''.to_owned())
 		return
 	}
+	editor.begin_file_picker_at(root, ''.to_owned())
+}
+
+fn (mut editor Editor) begin_folder_file_picker() {
+	folder := editor.selected_project_folder() or {
+		editor.report('Select a file or folder in the project sidebar first.')
+		return
+	}
+	label := editor.project.tree.relative_path(&folder) or { editor.project.tree.title.clone() }
+	editor.begin_file_picker_at(folder, label)
+}
+
+fn (mut editor Editor) begin_file_picker_at(root string, folder_label string) {
 	mut files := editorapp.project_files(root) or {
 		editor.report(err.msg())
 		return
 	}
 	files.seed_recent_paths(&editor.recent_files)
-	editor.file_picker = FilePicker{ files: files }
+	editor.file_picker = FilePicker{ files: files, folder_label: folder_label }
 	editor.begin_prompt(.file_picker, ''.to_owned())
 	editor.status = ''
 	editor.advance_file_picker()
@@ -374,7 +388,7 @@ fn (picker &FilePicker) row_marked(path &string) bool {
 
 fn (editor &Editor) marked_file_label(index int) string {
 	mark := &editor.file_picker.marked[index]
-	path := editor.project.tree.relative_path(&mark.path) or { mark.path.clone() }
+	path := editor.file_picker.files.path_relative_to_root(&mark.path) or { mark.path.clone() }
 	if location := mark.location {
 		defer { unsafe { path.free() } }
 		if last := location.end_line { return '${path}:${location.line}-${last}' }
@@ -390,7 +404,13 @@ fn (mut editor Editor) draw_file_picker() ! {
 	top := layout.top
 	width := layout.width
 	reviewing := editor.file_picker.reviewing_marks
-	title := if reviewing { 'Find File · Marked Files' } else { 'Find File' }
+	heading := if reviewing { 'Find File · Marked Files' } else { 'Find File' }
+	title := if editor.file_picker.folder_label.len > 0 {
+		'${heading} · ${editor.file_picker.folder_label}'
+	} else {
+		heading
+	}
+	defer { unsafe { title.free() } }
 	editor.draw_picker_header(layout, &title)!
 	count := editor.file_picker.result_count()
 	marked_count := editor.file_picker.marked.len

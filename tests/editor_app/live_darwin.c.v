@@ -573,7 +573,7 @@ fn check_live_project_folder_folding(directory &string) ! {
 	assert C.zp_test_post_right_click(x, 50) != 0
 	pump_appkit(mut editor, .mouse_down)
 	assert editor.prompt == .project_menu
-	for _ in 0 .. 9 { send(mut editor, platform.key_down, 0, '') }
+	for _ in 0 .. 10 { send(mut editor, platform.key_down, 0, '') }
 	assert C.zp_test_post_key(c'\r', 36, 0) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .none
@@ -1832,6 +1832,21 @@ fn check_live_folder_search(directory &string) ! {
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .none && editor.document().path == os.real_path(inside)
 	println('editor integration: the native macOS folder search shortcut opens a match from the selected sidebar folder')
+
+	editor.open_path(outside.clone())!
+	assert C.zp_test_post_right_click(left + 20, 50) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert editor.prompt == .project_menu
+	for _ in 0 .. 9 { send(mut editor, platform.key_down, 0, '') }
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .file_picker
+	send(mut editor, 0, 0, './inside.txt:1:4')
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none && editor.document().path == os.real_path(inside)
+	assert editor.document().cursor == 3
+	println('editor integration: AppKit sidebar menu opens Find File in Folder with folder-relative paths')
 }
 
 fn check_live_project_search_keeps_preview(directory &string) ! {

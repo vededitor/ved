@@ -136,6 +136,20 @@ wait_for_clipboard "$project_directory/src"
 xdotool mousemove --window "$window_id" 38 50 click 3
 xdotool key --clearmodifiers End Return
 wait_for_clipboard 'src'
+printf 'outside the selected folder\n' > "$project_directory/scope-outside.txt"
+xdotool mousemove --window "$window_id" 38 50 click 3
+xdotool key --clearmodifiers Down Down Down Down Down Down Down Return
+xdotool type --clearmodifiers --delay 15 'scope-outside'
+xdotool key --clearmodifiers Return
+wait_for_tab nested.txt
+xdotool key --clearmodifiers ctrl+a
+xdotool type --clearmodifiers --delay 15 './nested.txt'
+xdotool key --clearmodifiers ctrl+alt+shift+c
+wait_for_clipboard 'nested.txt'
+xdotool key --clearmodifiers Return
+wait_for_tab nested.txt
+rm -- "$project_directory/scope-outside.txt"
+printf 'X11 application: Find File in Folder scopes results and relative paths\n'
 xdotool key --clearmodifiers ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Copy File Location'
 xdotool key --clearmodifiers Return
