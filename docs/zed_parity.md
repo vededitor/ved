@@ -37,6 +37,7 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | Toolbar | 67–111 with breadcrumbs and editor buttons | Matches on macOS. Breadcrumbs omit outline symbols |
 | First buffer line | 112, 24pt rows | Matches |
 | Gutter | Line numbers end near 58, text at 91 | Matches on macOS. Linux keeps a 64-point gutter |
+| Vertical scrollbar | 15 points with a track border, always-visible thumb and caret marker | Matches on macOS |
 | Status bar | 669 border, 670–700, icon buttons, `1:1`, language | Band matches. Encoding, `Ln 1, Col 1`, line ending |
 | Project panel | From 35, root folder row, 26pt rows, indent guides | Matches on macOS. Glyph edges differ slightly |
 | Opening a folder and a file | One tab | Matches |
@@ -80,3 +81,13 @@ are 14 points, 23 points apart, the last ending 12 points before the pane's
 right edge: Markdown preview (Markdown files only), Search, Inline Assist,
 Selections and Editor Settings. Search opens Find; the others report that
 they are not available yet.
+
+The editor's vertical scrollbar is 15 points wide and runs from the toolbar
+to the status bar. Its track has a `#eeeeee` left border, and the thumb is
+`#383a414c` with a `#dfdfe0` left border. The thumb covers the visible rows
+out of the lines plus one page, Zed's default overscroll, and its top is in
+proportion to the top row. A 2-point accent marker for the caret's line lies
+under the thumb, and the current-line highlight continues under the
+scrollbar. zed.v does not scroll past the last page, so there the thumb stops
+where Zed's would on the same rows. Soft-wrapped documents that scroll keep
+line-weighted thumb travel, because Zed's wrapped row count is not laid out.
