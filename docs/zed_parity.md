@@ -33,7 +33,7 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | Area | Zed 1.31.0 | zed.v |
 | --- | --- | --- |
 | Title bar | Drawn by Zed: 0–34, `#dcdcdd`, 1pt border, project name, Sign In | Matches. Glyph edges differ slightly |
-| Tab bar | 35–66, `#ebebec`, navigation buttons, close button on hover | Band matches. Close buttons on every tab, no navigation buttons |
+| Tab bar | 35–66, `#ebebec`, navigation buttons, close button on hover | Matches on macOS. Glyph edges differ slightly |
 | Toolbar | 67–111 with breadcrumbs and editor buttons | Band and border match. No breadcrumbs or buttons |
 | First buffer line | 112, 24pt rows | Matches |
 | Gutter | Line numbers end near 58, text at 91 | Matches on macOS. Linux keeps a 64-point gutter |
@@ -62,3 +62,14 @@ except for the selected row. A row's icon starts 8 points into the panel plus
 20 points per level, and its label 22 points after that. Indent guides run
 below the middle of their folder's icon, from 4 points into the first child
 row to 4 points before the end of the last.
+
+On macOS, the tab bar follows Zed's pane. Go Back and Go Forward take the
+first 60 points and New, Split and Zoom the last 86, each section bordered
+toward the tabs. Each button is 22 points wide around a 14-point icon, 4 points
+apart, with 6 points of padding. A tab is its 14-point label plus 44 points:
+a 1-point inset or border on each side, 4 points of padding, a 12-point
+indicator slot for the unsaved or conflict dot, 4-point gaps and a 14-point
+close slot. The close button appears while the pointer is over the tab. The
+active tab is bordered on both sides, earlier tabs on the left, and later
+tabs on the right; the first tab has no left border. zed.v has no split
+panes, so Split only reports that. Zoom hides the project panel.
