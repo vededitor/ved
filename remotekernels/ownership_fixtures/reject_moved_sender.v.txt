@@ -1,0 +1,7 @@
+import remotekernels
+fn consume(sender remotekernels.RequestSender) u64 { return sender.channel.get().id }
+fn main() {
+	sender := remotekernels.RequestSender{channel: remotekernels.handle(7, fn (_ u64) {})}
+	assert consume(sender) == 7
+	println(sender.channel.get().id)
+}

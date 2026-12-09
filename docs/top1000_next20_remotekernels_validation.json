@@ -1,0 +1,116 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 fca6049",
+    "revision": "fca6049f1e062f4e6324899232b86f85faf55c64",
+    "upstream_modified": false,
+    "executable_sha256": "eb8ac1d370fe31c13976908f04e16ce46a1a799427278cef3ecc9cd3ddf7a21f"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 964,
+      "module": "remotekernels",
+      "source_path": "crates/repl/src/kernels/remote_kernels.rs",
+      "source_blob": "3def0ef37412af9087acd11628a85c95ed4bcd42",
+      "production_functions": 14,
+      "production_comments": 5,
+      "production_lines": 307,
+      "file_sha256": {
+        "remotekernels/missing_host.v": "7034f17b144ef1cd773ce6ac40b3a7f1b59da00b8352bf5f575a849dbe466866",
+        "remotekernels/ownership_fixtures/positive_shared_sender.v.txt": "10c6608ca2f8d5a8fa54a5e6dd31a31dacda2fb4c49d7b30cd9cdfbf4eddce6c",
+        "remotekernels/ownership_fixtures/reject_moved_directory.v.txt": "ef157fdff54e5e4c4ac155176e8a6e9f1c7c14fd8a4a3b59962462530694d34a",
+        "remotekernels/ownership_fixtures/reject_moved_sender.v.txt": "b0552f86fd147cd7b4135c8d3bf9f7d0a83db627a44ff5d7b1633553d37a98d4",
+        "remotekernels/remote_kernels.v": "4474be969f2cd9d12770a09794ebf42c4ac116c118cf9ebd8942d520f96a52b1",
+        "remotekernels/remote_kernels_test.v": "224281122e88f0eb3592d9c9e70de173f6251a38a238a82b4b7ed149ad16367d",
+        "remotekernels/source_comments.v": "66689d32b3c8cbe121e8ca5221ab8600189652147f49ca6382f590e5c71f45b8"
+      },
+      "checks": [
+        {
+          "label": "remotekernels_production",
+          "exit_code": 0,
+          "seconds": 2.743,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "remotekernels_remote_kernels_test_compile",
+          "exit_code": 0,
+          "seconds": 7.933,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "remotekernels_remote_kernels_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "remotekernels_remote_kernels_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 18.303,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "remotekernels_remote_kernels_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.013,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "remotekernels_positive_shared_sender_compile",
+          "exit_code": 0,
+          "seconds": 2.63,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "remotekernels_positive_shared_sender_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "remotekernels_reject_moved_directory_compile",
+          "exit_code": 1,
+          "seconds": 0.384,
+          "log_sha256": "1fa6b3c792fe2a01aab2e247e8048c2beae3983cee84003289faacc6dcf2f85c",
+          "expected_ownership_diagnostic": "build/top1000_next20_validation/remotekernels/remotekernels_reject_moved_directory.v:9:10: error: use of moved value: `directory`; move occurs because `directory` has type `remotekernels.DirectorySnapshot`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "remotekernels_reject_moved_sender_compile",
+          "exit_code": 1,
+          "seconds": 0.407,
+          "log_sha256": "83f70fe2df0de07abeef21fe84a931a1c5e6f42d60b2810842d652f6d3f4d6ee",
+          "expected_ownership_diagnostic": "build/top1000_next20_validation/remotekernels/remotekernels_reject_moved_sender.v:6:10: error: use of moved value: `sender.channel`; move occurs because `sender.channel` has type `arc.Arc[remotekernels.NativeLease]`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 6,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_next20.py": "da90c2c741cd82a5e3f51742a09abae35c2d19902a81c22ae28fee427f7b4c4d",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_next20_selection.json": "898a9f03c8e6fd8179b622e3c23f13f5dede5a59e6856f45113884ca3f27ccaa",
+    "docs/remotekernels_translation.json": "e3d53fa2d411485636f9a56fd8ec15d96ed249e25645fceb80462b5553123a32"
+  }
+}

@@ -1,0 +1,10 @@
+import remotekernels
+fn consume(directory remotekernels.DirectorySnapshot) string { return directory.path }
+fn main() {
+	spec := remotekernels.RemoteKernelSpecification{name: 'test', url: 'https://unconnected'}
+	kernel := remotekernels.placeholder_new(spec, 'directory'.to_owned()) or { return }
+	directory := kernel.working_directory()
+	moved := consume(directory)
+	println(moved)
+	println(directory.path)
+}

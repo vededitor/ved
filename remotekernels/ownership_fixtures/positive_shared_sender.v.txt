@@ -1,0 +1,7 @@
+import remotekernels
+fn main() {
+	sender := remotekernels.RequestSender{channel: remotekernels.handle(7, fn (_ u64) {})}
+	other := sender.clone()
+	assert sender.channel.get().id == other.channel.get().id
+	assert sender.channel.strong_count() == 2
+}
