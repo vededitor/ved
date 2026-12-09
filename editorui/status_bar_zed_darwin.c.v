@@ -12,6 +12,7 @@ import os
 // Terminal and Debug panels, and the right dock's Outline, Collaboration, Git
 // and Project panels. Icons are 14 points, 9 points below the bar's border.
 const zed_status_icon_top = 9.0
+const zed_status_predict_icon_size = 16.0
 const zed_status_label_size = 12.0
 const zed_status_label_top = 7.5
 const zed_status_message_left = 122.0
@@ -135,10 +136,19 @@ fn (mut editor Editor) draw_zed_status_bar(cursor editorapp.Position) ! {
 		for icon in zed_status_icons {
 			x := editor.zed_status_icon_x(icon)
 			color := if icon.button == .project && editor.project.visible && !editor.pane_zoomed { theme.accent } else { theme.foreground }
-			editor.draw_icon_button(icon.icon, x, top + zed_status_icon_top, tab_bar_icon_size, color, true)!
+			if icon.button == .edit_prediction {
+				// Zed draws this icon at 16 points, centered on the same row.
+				editor.draw_icon_button_hover(x, top + zed_status_icon_top, tab_bar_icon_size)!
+				editor.window.draw_ui_icon(icon.icon, x, top + zed_status_icon_top - 1, zed_status_predict_icon_size,
+					color)!
+			} else {
+				editor.draw_icon_button(icon.icon, x, top + zed_status_icon_top, tab_bar_icon_size, color, true)!
+			}
 			if icon.button == .edit_prediction {
 				// Zed marks edit predictions without a provider with a muted dot.
-				editor.window.fill_ellipse(editorplatform.Rect{ x: x + 9, y: top + zed_status_icon_top + 8, width: 8, height: 8 }, theme.status_background)!
+				// GPUI's IconWithIndicator gives the dot a two-point border in the
+				// bar color, which cuts into the icon.
+				editor.window.fill_ellipse(editorplatform.Rect{ x: x + 8, y: top + zed_status_icon_top + 7, width: 10, height: 10 }, theme.status_background)!
 				editor.window.fill_ellipse(editorplatform.Rect{ x: x + 10, y: top + zed_status_icon_top + 9, width: 6, height: 6 }, theme.muted)!
 			}
 		}

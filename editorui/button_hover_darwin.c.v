@@ -18,12 +18,20 @@ fn (editor &Editor) pointer_in_icon_button(x f64, y f64, size f64) bool {
 }
 
 fn (mut editor Editor) draw_icon_button(icon editorplatform.UiIcon, x f64, y f64, size f64, color editorplatform.Color, enabled bool) ! {
-	if enabled && editor.pointer_in_icon_button(x, y, size) {
+	if enabled {
+		editor.draw_icon_button_hover(x, y, size)!
+	}
+	editor.window.draw_ui_icon(icon, x, y, size, color)!
+}
+
+// draw_icon_button_hover fills the hover square of the button whose icon
+// slot is size points wide at x, y.
+fn (mut editor Editor) draw_icon_button_hover(x f64, y f64, size f64) ! {
+	if editor.pointer_in_icon_button(x, y, size) {
 		inset := (icon_button_size - size) / 2
 		starts := [x - inset]
 		ends := [x - inset + icon_button_size]
 		editor.window.fill_selection(y - inset, icon_button_size, icon_button_radius, &starts, &ends,
 			editor.theme.project_hover)!
 	}
-	editor.window.draw_ui_icon(icon, x, y, size, color)!
 }
