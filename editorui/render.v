@@ -167,6 +167,7 @@ pub fn (mut editor Editor) frame() ! {
 	}
 	editor.tabs[active].drawn = true
 	editor.draw_project_tooltip()!
+	$if macos { editor.draw_button_tooltip()! }
 	editor.draw_project_copy_error()!
 	editor.window.pop_clip()!
 	editor.window.present()!

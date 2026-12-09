@@ -4,6 +4,17 @@ module editorplatform
 fn C.zp_draw_icon(voidptr, &char, &u8, int, f64, f64, f64, f64, f64, f64, f64) int
 fn C.zp_fill_ellipse(voidptr, f64, f64, f64, f64, f64, f64, f64, f64) int
 fn C.zp_fill_selection(voidptr, f64, f64, f64, int, &f64, &f64, f64, f64, f64, f64) int
+fn C.zp_draw_elevated_surface(voidptr, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64) int
+
+// Draw Zed's elevated surface with its shadows, fill and border. Dark themes
+// use a stronger near shadow.
+pub fn (mut window Window) draw_elevated_surface(rect Rect, radius f64, background Color, border Color, dark bool) ! {
+	near := if dark { 0.06 } else { 0.03 }
+	if C.zp_draw_elevated_surface(window.handle, rect.x, rect.y, rect.width, rect.height, radius, background.r,
+		background.g, background.b, background.a, border.r, border.g, border.b, border.a, near) == 0 {
+		return error(native_error(window.handle))
+	}
+}
 
 // Fill consecutive rows of a selection, from `starts[i]` to `ends[i]`, as one
 // shape with rounded corners like Zed's.

@@ -1412,6 +1412,17 @@ fn check_tab_bar_buttons(root &string) ! {
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == idle
 
+	// A resting pointer shows Zed's tooltip after half a second. Moving away
+	// hides it. Waiting lets the caret blink, so this follows the frame checks.
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: new_x, y: y })!
+	assert editor.button_tooltip_text() == ''
+	time.sleep(550 * time.millisecond)
+	editor.run_step()!
+	assert editor.button_tooltip_text() == 'New…'
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 400, y: 200 })!
+	assert editor.button_tooltip_text() == ''
+
 	click_tab(mut editor, split_x)
 	assert editor.document().path == os.real_path(second) && editor.status.contains('Split')
 	click_tab(mut editor, new_x)

@@ -114,6 +114,10 @@ mut:
 	// The pointer in workspace coordinates, or -1 outside the window.
 	pointer_x         f64 = -1
 	pointer_y         f64 = -1
+	// The button under a resting pointer and whether its tooltip shows.
+	button_tooltip    string
+	button_tooltip_since i64
+	button_tooltip_shown bool
 	// Zoom hides the project panel, as Zed's pane zoom hides its docks.
 	pane_zoomed       bool
 	text_drag         TextDrag
@@ -224,6 +228,7 @@ pub fn (mut editor Editor) run_step() ! {
 	}
 	editor.advance_project_hover(now)
 	editor.advance_scrollbar_hide(now)
+	$if macos { editor.advance_button_tooltip(now) }
 	if editor.running && editor.needs_redraw && !editor.native_file_confirmation {
 		editor.frame()!
 	}
@@ -300,6 +305,12 @@ fn (mut editor Editor) track_pointer(x f64, y f64) {
 	if editor.in_button_band(editor.pointer_y) || editor.in_button_band(y) { editor.needs_redraw = true }
 	editor.pointer_x = x
 	editor.pointer_y = y
+	$if macos { editor.track_button_tooltip() }
+}
+
+// button_tooltip_text is the tooltip on screen, for tests.
+pub fn (editor &Editor) button_tooltip_text() string {
+	return if editor.button_tooltip_shown { editor.button_tooltip.clone() } else { ''.to_owned() }
 }
 
 // Event delivery is serialized. The native boundary copies a clipboard reply
@@ -330,6 +341,8 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 		editor.clear_project_hover()
 	}
 	$if macos {
+		// Zed hides a tooltip when a button is pressed or a key typed.
+		if event.kind in [.mouse_down, .key_down, .scroll] { editor.hide_button_tooltip() }
 		// Tab widths follow their labels, which can change between frames.
 		if event.kind in [.mouse_down, .mouse_up] || (event.kind == .mouse_move
 			&& (event.y < tab_bar_height || editor.tab_drag.source >= 0)) {

@@ -833,6 +833,41 @@ static void fill_selection_lines(ZPHost *host, double start_y, double line_heigh
     CGPathRelease(path);
 }
 
+// Draw Zed's elevated surface (ElevationIndex::ElevatedSurface): two shadows,
+// a rounded fill and a one-point border.
+int zp_draw_elevated_surface(void *handle, double x, double y, double w, double h, double radius,
+                             double br, double bg, double bb, double ba,
+                             double er, double eg, double eb, double ea, double near_alpha) {
+    ZPHost *host = host_for(handle);
+    if (!host) return 0;
+    CGContextRef canvas = host->canvas;
+    CGRect rect = drawing_rect(host, x, y, w, h);
+    CGPathRef shape = CGPathCreateWithRoundedRect(rect, radius, radius, NULL);
+    const double shadows[2][3] = {{2, 3, 0.12}, {1, 0, near_alpha}};
+    for (int i = 0; i < 2; i++) {
+        CGContextSaveGState(canvas);
+        CGColorRef color = CGColorCreateGenericRGB(0, 0, 0, shadows[i][2]);
+        // The canvas is flipped, so a downward offset is negative.
+        CGContextSetShadowWithColor(canvas, CGSizeMake(0, -shadows[i][0]), shadows[i][1], color);
+        CGContextSetRGBFillColor(canvas, br, bg, bb, ba);
+        CGContextAddPath(canvas, shape);
+        CGContextFillPath(canvas);
+        CGContextRestoreGState(canvas);
+        CGColorRelease(color);
+    }
+    CGContextSetRGBFillColor(canvas, br, bg, bb, ba);
+    CGContextAddPath(canvas, shape);
+    CGContextFillPath(canvas);
+    CGPathRelease(shape);
+    CGPathRef border = CGPathCreateWithRoundedRect(CGRectInset(rect, 0.5, 0.5), radius - 0.5, radius - 0.5, NULL);
+    CGContextSetRGBStrokeColor(canvas, er, eg, eb, ea);
+    CGContextSetLineWidth(canvas, 1);
+    CGContextAddPath(canvas, border);
+    CGContextStrokePath(canvas);
+    CGPathRelease(border);
+    return 1;
+}
+
 // Fill a selection like GPUI's HighlightedRange::paint. A first row that starts
 // right of the second row's end is a separate shape.
 int zp_fill_selection(void *handle, double start_y, double line_height, double radius, int count,
