@@ -185,3 +185,8 @@ the selection is drawn at half opacity.
 Editing indents by the same per-language tab size as the guides. A file
 with no indentation yet still starts with tabs in zed.v, where Zed's
 default is spaces.
+
+Icon buttons follow Zed's `ButtonLike` at its default size: a hovered,
+enabled button fills a 22-point square with 2-point corners in
+`ghost_element.hover`. This comes from Zed's source; the capture harness
+does not move the pointer, and Zed ignored its injected key events.
