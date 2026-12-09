@@ -1,0 +1,11 @@
+module main
+
+import workspacemodallayer
+
+fn consume_layer(layer workspacemodallayer.ModalLayer) { drop_owned(layer) }
+
+fn main() {
+	layer := workspacemodallayer.new()
+	consume_layer(layer)
+	assert !layer.has_active_modal()
+}

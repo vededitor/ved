@@ -1,0 +1,33 @@
+module main
+
+import workspacemodallayer
+import gpuicolor
+
+fn release_focus(_ u64) {}
+
+fn main() {
+	mut app := workspacemodallayer.App{}
+	mut focus := workspacemodallayer.new_focus_handle(7, release_focus)
+	workspacemodallayer.register_reopenable_picker(&focus, mut app)
+	workspacemodallayer.register_reopenable_picker(&focus, mut app)
+	assert app.registered_count() == 1
+	assert focus.strong_count() == 1
+	assert workspacemodallayer.focus_handle_is_reopenable(&focus, &app)
+	weak := focus.downgrade()
+	focus.drop()
+	assert weak.upgrade() == none
+	second := workspacemodallayer.new_focus_handle(8, release_focus)
+	workspacemodallayer.register_reopenable_picker(&second, mut app)
+	assert app.registered_count() == 1
+	workspacemodallayer.deregister_reopenable_picker(&second, mut app)
+	assert app.registered_count() == 0
+	mut layer := workspacemodallayer.default_layer()
+	retained := layer.clone()
+	assert layer.strong_count() == 2
+	layer.drop()
+	assert retained.strong_count() == 1
+	assert !retained.has_active_modal() && !retained.has_stashed_modal()
+	assert !retained.render(gpuicolor.black()).visible
+	assert workspacemodallayer.default_on_before_dismiss().should_dismiss
+	assert !workspacemodallayer.default_fade_out_background()
+}

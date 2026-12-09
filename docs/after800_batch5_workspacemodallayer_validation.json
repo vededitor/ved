@@ -1,0 +1,110 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 cd4d5e1",
+    "revision": "cd4d5e103842111e1f0c6f21e4f653c71c4e7b2d",
+    "upstream_modified": false,
+    "executable_sha256": "8d28a849d7fdcc7eff20ef1b9ec8ac3de8aec4c3fae282d83601094f942c0736"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 904,
+      "module": "workspacemodallayer",
+      "source_path": "crates/workspace/src/modal_layer.rs",
+      "source_blob": "a0f8373b06846cc7d6b83a6291f707df1ac56c16",
+      "production_functions": 24,
+      "production_comments": 35,
+      "production_lines": 318,
+      "file_sha256": {
+        "workspacemodallayer/behavior_test.v": "c773366d0b901549461dfe9e923e00c8a7556d4d700f063bad399fe043039bbe",
+        "workspacemodallayer/layer.v": "0042044d996af0f6005d41f3b7d555f76c143378ad832138812ba1ed23686d48",
+        "workspacemodallayer/ownership_fixtures/moved_layer.v.txt": "fa7f91efb4e7424585c32e7e392075d43ebc2f9e66ee2a3f7dd9c20b290434fd",
+        "workspacemodallayer/ownership_fixtures/positive.v.txt": "70d4f37b7f845879f6d49ca2b805a4887c555e0224557e263f4d860eb9df66bb",
+        "workspacemodallayer/source_comments.v": "cf5ffe6f3cbff9b84bc9b0bbdebcfe970ea3573bc58e7a2a319dc6e6f48b2daf"
+      },
+      "checks": [
+        {
+          "label": "workspacemodallayer_production",
+          "exit_code": 0,
+          "seconds": 3.777,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "workspacemodallayer_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 4.115,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "workspacemodallayer_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "workspacemodallayer_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 8.409,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "workspacemodallayer_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.009,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "workspacemodallayer_moved_layer_compile",
+          "exit_code": 1,
+          "seconds": 0.404,
+          "log_sha256": "3a66e4f3f033ab32cc1de57d06e954372d95a93a7cf2aca52dd7a5fa0b5619a8",
+          "expected_ownership_diagnostic": "build/after800_batch5_validation/workspacemodallayer/workspacemodallayer_moved_layer.v:10:10: error: use of moved value: `layer`; move occurs because `layer` has type `workspacemodallayer.ModalLayer`, which does not implement `Copy`; value moved into function `consume_layer`; consider cloning the value"
+        },
+        {
+          "label": "workspacemodallayer_positive_compile",
+          "exit_code": 0,
+          "seconds": 3.723,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "workspacemodallayer_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 6,
+      "local_dependency_sha256": {
+        "gpuicolor/color.v": "db6efbe845eb42a6b6804a46e0c0421c22add8b8628fe5d829997bcddefec18e",
+        "gpuicolor/source_comments.v": "43ed58a4d40adb25c30d3eee38857105b844ee8466070c8542ca82d10ca72965"
+      },
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch5.py": "82d7bf75615a662494a7a9db096d8098ec9e08ab8210656d2a44535e31afd4d2",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/workspacemodallayer_translation.json": "6dc9a7c925f96d3ed5a12ec0374b6becfce95143b3dfeced906d9bceeea94ad0"
+  }
+}
