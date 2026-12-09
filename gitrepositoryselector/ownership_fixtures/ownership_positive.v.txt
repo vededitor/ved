@@ -1,0 +1,9 @@
+module main
+import gitrepositoryselector
+fn release_repository(_ u64) {}
+fn main() {
+	handle := gitrepositoryselector.repository_handle(17, release_repository)
+	other := handle.clone()
+	assert handle.id() == 17 && other.id() == 17
+	assert handle.strong_count() == 2
+}

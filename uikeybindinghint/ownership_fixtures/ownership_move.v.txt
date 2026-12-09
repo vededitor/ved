@@ -1,0 +1,11 @@
+module main
+import gpuicolor
+import uikeybinding
+import uikeybindinghint
+fn main() {
+	input := 'ctrl-s'
+	hint := uikeybindinghint.new(uikeybinding.keybinding(&input), gpuicolor.black())
+	with_prefix := hint.prefix('Save:'.to_owned())
+	_ = with_prefix
+	_ = hint.suffix('again')
+}

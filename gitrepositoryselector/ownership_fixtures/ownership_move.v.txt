@@ -1,0 +1,9 @@
+module main
+import gitrepositoryselector
+fn release_repository(_ u64) {}
+fn consume(handle gitrepositoryselector.RepositoryHandle) u64 { return handle.id() }
+fn main() {
+	handle := gitrepositoryselector.repository_handle(17, release_repository)
+	assert consume(handle) == 17
+	println(handle.id())
+}

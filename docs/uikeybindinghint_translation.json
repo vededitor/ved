@@ -1,0 +1,794 @@
+{
+  "module": "uikeybindinghint",
+  "rank": 936,
+  "source_path": "crates/ui/src/components/keybinding_hint.rs",
+  "source_blob": "da010e61ee0ea7493f26a2edb2a2694230126c7a",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      321
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl KeybindingHint",
+      "source_line": 37,
+      "file": "uikeybindinghint/hint.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "with_prefix",
+      "rust_owner": "impl KeybindingHint",
+      "source_line": 66,
+      "file": "uikeybindinghint/hint.v",
+      "symbols": [
+        "with_prefix"
+      ]
+    },
+    {
+      "rust": "with_suffix",
+      "rust_owner": "impl KeybindingHint",
+      "source_line": 100,
+      "file": "uikeybindinghint/hint.v",
+      "symbols": [
+        "with_suffix"
+      ]
+    },
+    {
+      "rust": "prefix",
+      "rust_owner": "impl KeybindingHint",
+      "source_line": 134,
+      "file": "uikeybindinghint/hint.v",
+      "symbols": [
+        "KeybindingHint.prefix"
+      ]
+    },
+    {
+      "rust": "suffix",
+      "rust_owner": "impl KeybindingHint",
+      "source_line": 158,
+      "file": "uikeybindinghint/hint.v",
+      "symbols": [
+        "KeybindingHint.suffix"
+      ]
+    },
+    {
+      "rust": "size",
+      "rust_owner": "impl KeybindingHint",
+      "source_line": 182,
+      "file": "uikeybindinghint/hint.v",
+      "symbols": [
+        "KeybindingHint.size"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl RenderOnce for KeybindingHint",
+      "source_line": 208,
+      "file": "uikeybindinghint/hint.v",
+      "symbols": [
+        "KeybindingHint.render"
+      ]
+    },
+    {
+      "rust": "scope",
+      "rust_owner": "impl Component for KeybindingHint",
+      "source_line": 253,
+      "file": "uikeybindinghint/hint.v",
+      "symbols": [
+        "scope"
+      ]
+    },
+    {
+      "rust": "description",
+      "rust_owner": "impl Component for KeybindingHint",
+      "source_line": 257,
+      "file": "uikeybindinghint/hint.v",
+      "symbols": [
+        "description"
+      ]
+    },
+    {
+      "rust": "preview",
+      "rust_owner": "impl Component for KeybindingHint",
+      "source_line": 261,
+      "file": "uikeybindinghint/hint.v",
+      "symbols": [
+        "preview"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 6,
+      "text": "/// Represents a hint for a keybinding, optionally with a prefix and suffix.",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 7,
+      "text": "///",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 8,
+      "text": "/// This struct allows for the creation and customization of a keybinding hint,",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 9,
+      "text": "/// which can be used to display keyboard shortcuts or commands in a user interface.",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 10,
+      "text": "///",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 11,
+      "text": "/// # Examples",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 12,
+      "text": "///",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 13,
+      "text": "/// ```no_run",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 14,
+      "text": "/// use gpui::{App, Hsla, KeybindingKeystroke, Keystroke};",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 15,
+      "text": "/// use ui::prelude::*;",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 16,
+      "text": "/// use ui::{KeyBinding, KeybindingHint};",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 17,
+      "text": "///",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 18,
+      "text": "/// # fn example(cx: &App) {",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 19,
+      "text": "/// let hint = KeybindingHint::new(",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 20,
+      "text": "///     KeyBinding::from_keystrokes(vec![KeybindingKeystroke::from_keystroke(Keystroke::parse(\"ctrl-s\").unwrap())].into(), false),",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 21,
+      "text": "///     Hsla::black()",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 22,
+      "text": "/// )",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 23,
+      "text": "///     .prefix(\"Save:\")",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 24,
+      "text": "///     .size(Pixels::from(14.0));",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 25,
+      "text": "/// # }",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 26,
+      "text": "/// ```",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 37,
+      "text": "/// Creates a new `KeybindingHint` with the specified keybinding.",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 38,
+      "text": "///",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 39,
+      "text": "/// This method initializes a new `KeybindingHint` instance with the given keybinding,",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 40,
+      "text": "/// setting all other fields to their default values.",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 41,
+      "text": "///",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 42,
+      "text": "/// # Examples",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 43,
+      "text": "///",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 44,
+      "text": "/// ```no_run",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 45,
+      "text": "/// use gpui::{App, Hsla, KeybindingKeystroke, Keystroke};",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 46,
+      "text": "/// use ui::prelude::*;",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 47,
+      "text": "/// use ui::{KeyBinding, KeybindingHint};",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 48,
+      "text": "///",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 49,
+      "text": "/// # fn example(cx: &App) {",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 50,
+      "text": "/// let hint = KeybindingHint::new(",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 51,
+      "text": "///     KeyBinding::from_keystrokes(vec![KeybindingKeystroke::from_keystroke(Keystroke::parse(\"ctrl-c\").unwrap())].into(), false),",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 52,
+      "text": "///     Hsla::black()",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 53,
+      "text": "/// );",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 54,
+      "text": "/// # }",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 55,
+      "text": "/// ```",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 66,
+      "text": "/// Creates a new `KeybindingHint` with a prefix and keybinding.",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 67,
+      "text": "///",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 68,
+      "text": "/// This method initializes a new `KeybindingHint` instance with the given prefix and keybinding,",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 69,
+      "text": "/// setting all other fields to their default values.",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 70,
+      "text": "///",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 71,
+      "text": "/// # Examples",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 72,
+      "text": "///",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 73,
+      "text": "/// ```no_run",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 74,
+      "text": "/// use gpui::{App, Hsla, KeybindingKeystroke, Keystroke};",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 75,
+      "text": "/// use ui::prelude::*;",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 76,
+      "text": "/// use ui::{KeyBinding, KeybindingHint};",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 77,
+      "text": "///",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 78,
+      "text": "/// # fn example(cx: &App) {",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 79,
+      "text": "/// let hint = KeybindingHint::with_prefix(",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 80,
+      "text": "///     \"Copy:\",",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 81,
+      "text": "///     KeyBinding::from_keystrokes(vec![KeybindingKeystroke::from_keystroke(Keystroke::parse(\"ctrl-c\").unwrap())].into(), false),",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 82,
+      "text": "///     Hsla::black()",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 83,
+      "text": "/// );",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 84,
+      "text": "/// # }",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 85,
+      "text": "/// ```",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 100,
+      "text": "/// Creates a new `KeybindingHint` with a keybinding and suffix.",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 101,
+      "text": "///",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 102,
+      "text": "/// This method initializes a new `KeybindingHint` instance with the given keybinding and suffix,",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 103,
+      "text": "/// setting all other fields to their default values.",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 104,
+      "text": "///",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 105,
+      "text": "/// # Examples",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 106,
+      "text": "///",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 107,
+      "text": "/// ```no_run",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 108,
+      "text": "/// use gpui::{App, Hsla, KeybindingKeystroke, Keystroke};",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 109,
+      "text": "/// use ui::prelude::*;",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 110,
+      "text": "/// use ui::{KeyBinding, KeybindingHint};",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 111,
+      "text": "///",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 112,
+      "text": "/// # fn example(cx: &App) {",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 113,
+      "text": "/// let hint = KeybindingHint::with_suffix(",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 114,
+      "text": "///     KeyBinding::from_keystrokes(vec![KeybindingKeystroke::from_keystroke(Keystroke::parse(\"ctrl-v\").unwrap())].into(), false),",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 115,
+      "text": "///     \"Paste\",",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 116,
+      "text": "///     Hsla::black()",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 117,
+      "text": "/// );",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 118,
+      "text": "/// # }",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 119,
+      "text": "/// ```",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 134,
+      "text": "/// Sets the prefix for the keybinding hint.",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 135,
+      "text": "///",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 136,
+      "text": "/// This method allows adding or changing the prefix text that appears before the keybinding.",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 137,
+      "text": "///",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 138,
+      "text": "/// # Examples",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 139,
+      "text": "///",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 140,
+      "text": "/// ```no_run",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 141,
+      "text": "/// use gpui::{App, Hsla, KeybindingKeystroke, Keystroke};",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 142,
+      "text": "/// use ui::prelude::*;",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 143,
+      "text": "/// use ui::{KeyBinding, KeybindingHint};",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 144,
+      "text": "///",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 145,
+      "text": "/// # fn example(cx: &App) {",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 146,
+      "text": "/// let hint = KeybindingHint::new(",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 147,
+      "text": "///     KeyBinding::from_keystrokes(vec![KeybindingKeystroke::from_keystroke(Keystroke::parse(\"ctrl-x\").unwrap())].into(), false),",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 148,
+      "text": "///     Hsla::black()",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 149,
+      "text": "/// )",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 150,
+      "text": "///     .prefix(\"Cut:\");",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 151,
+      "text": "/// # }",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 152,
+      "text": "/// ```",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 158,
+      "text": "/// Sets the suffix for the keybinding hint.",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 159,
+      "text": "///",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 160,
+      "text": "/// This method allows adding or changing the suffix text that appears after the keybinding.",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 161,
+      "text": "///",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 162,
+      "text": "/// # Examples",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 163,
+      "text": "///",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 164,
+      "text": "/// ```no_run",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 165,
+      "text": "/// use gpui::{App, Hsla, KeybindingKeystroke, Keystroke};",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 166,
+      "text": "/// use ui::prelude::*;",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 167,
+      "text": "/// use ui::{KeyBinding, KeybindingHint};",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 168,
+      "text": "///",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 169,
+      "text": "/// # fn example(cx: &App) {",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 170,
+      "text": "/// let hint = KeybindingHint::new(",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 171,
+      "text": "///     KeyBinding::from_keystrokes(vec![KeybindingKeystroke::from_keystroke(Keystroke::parse(\"ctrl-f\").unwrap())].into(), false),",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 172,
+      "text": "///     Hsla::black()",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 173,
+      "text": "/// )",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 174,
+      "text": "///     .suffix(\"Find\");",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 175,
+      "text": "/// # }",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 176,
+      "text": "/// ```",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 182,
+      "text": "/// Sets the size of the keybinding hint.",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 183,
+      "text": "///",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 184,
+      "text": "/// This method allows specifying the size of the keybinding hint in pixels.",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 185,
+      "text": "///",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 186,
+      "text": "/// # Examples",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 187,
+      "text": "///",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 188,
+      "text": "/// ```no_run",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 189,
+      "text": "/// use gpui::{App, Hsla, KeybindingKeystroke, Keystroke};",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 190,
+      "text": "/// use ui::prelude::*;",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 191,
+      "text": "/// use ui::{KeyBinding, KeybindingHint};",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 192,
+      "text": "///",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 193,
+      "text": "/// # fn example(cx: &App) {",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 194,
+      "text": "/// let hint = KeybindingHint::new(",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 195,
+      "text": "///     KeyBinding::from_keystrokes(vec![KeybindingKeystroke::from_keystroke(Keystroke::parse(\"ctrl-z\").unwrap())].into(), false),",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 196,
+      "text": "///     Hsla::black()",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 197,
+      "text": "/// )",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 198,
+      "text": "///     .size(Pixels::from(16.0));",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 199,
+      "text": "/// # }",
+      "file": "uikeybindinghint/source_comments.v"
+    },
+    {
+      "source_line": 200,
+      "text": "/// ```",
+      "file": "uikeybindinghint/source_comments.v"
+    }
+  ],
+  "ownership": "Consuming owning inputs/builders; borrowed readers; explicit Arc/Weak sharing for captured state and native handles. See adapter contract for each boundary.",
+  "adapters": "docs/uikeybindinghint_adapters.md"
+}

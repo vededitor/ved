@@ -1,0 +1,16 @@
+module main
+import gpuicolor
+import uikeybinding
+import uikeybindinghint
+fn px_to_rems(px f32) f32 { return px / 16 }
+fn main() {
+	input := 'ctrl-s'
+	key := uikeybinding.keybinding(&input)
+	hint := uikeybindinghint.with_prefix('Save:'.to_owned(), key, gpuicolor.black()).size(14)
+	context := uikeybindinghint.RenderContext{small_text_rems: 0.875, window_rem_size: 16, px_to_rems: px_to_rems}
+	window := uikeybinding.BindingWindow{}
+	app := uikeybinding.App{}
+	result := hint.render(&window, &app, &context)
+	assert result.prefix or { panic('prefix') } == 'Save:'
+	assert result.text_size_px == 14
+}

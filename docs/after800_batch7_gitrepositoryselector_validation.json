@@ -1,0 +1,108 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 d5b0a85",
+    "revision": "d5b0a851e03d2dd6c9f8f8db8911af0431a692ae",
+    "upstream_modified": false,
+    "executable_sha256": "9fdd2fc82bb448f3e88834154addb552c76eab8030b1386d62458b2b186a2494"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 937,
+      "module": "gitrepositoryselector",
+      "source_path": "crates/git_ui/src/repository_selector.rs",
+      "source_blob": "97201998740503bb1fd998bc6a159ec7d33d32b0",
+      "production_functions": 16,
+      "production_comments": 30,
+      "production_lines": 316,
+      "file_sha256": {
+        "gitrepositoryselector/ownership_fixtures/ownership_move.v.txt": "e24167372a2c83b963c4abb1a5b2521fe7333469c47bdf1b390c4305ca8ee71e",
+        "gitrepositoryselector/ownership_fixtures/ownership_positive.v.txt": "e20e2b95a702ed7080f5eeee5d09ab25e2928e1da5e0e79ef1a2807c908c576b",
+        "gitrepositoryselector/selector.v": "1a0c1f8f630774b7401c071a61bd154762e39b64881589c2b18d429cbf4cc71a",
+        "gitrepositoryselector/selector_test.v": "5dce1c90e5516fb6b4b9b54cdd4a22080a26258e45574d64a6c7642961383a89",
+        "gitrepositoryselector/source_comments.v": "42b4ca61135d83026e6f0fcc0cebbfe175f99b63a050d5c1c414697cb9821c66",
+        "gitrepositoryselector/unicode.v": "6c4dfdba4c3a128dd3be6f55e2f88b62010dff1f7bced1e75857ac266f8370b4"
+      },
+      "checks": [
+        {
+          "label": "gitrepositoryselector_production",
+          "exit_code": 0,
+          "seconds": 2.936,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gitrepositoryselector_selector_test_compile",
+          "exit_code": 0,
+          "seconds": 2.948,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gitrepositoryselector_selector_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gitrepositoryselector_selector_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 5.381,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gitrepositoryselector_selector_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.01,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gitrepositoryselector_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.348,
+          "log_sha256": "a609d237d2811bb9684ab99d362d31b2076f2d0ff862ca804a0dc6906b4f6b7e",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/gitrepositoryselector/gitrepositoryselector_ownership_move.v:8:10: error: use of moved value: `handle`; move occurs because `handle` has type `gitrepositoryselector.RepositoryHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "gitrepositoryselector_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.365,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gitrepositoryselector_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch7.py": "4f35a046372aaa53758ce72283dddebe0380f8858d4d7c36e399d96040c73eed",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/gitrepositoryselector_translation.json": "9d2a021e3b747ca21fe500c23e0a8995bd9a287bc971026f5da9dfe10060f482"
+  }
+}

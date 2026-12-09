@@ -1,0 +1,112 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 d5b0a85",
+    "revision": "d5b0a851e03d2dd6c9f8f8db8911af0431a692ae",
+    "upstream_modified": false,
+    "executable_sha256": "9fdd2fc82bb448f3e88834154addb552c76eab8030b1386d62458b2b186a2494"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 936,
+      "module": "uikeybindinghint",
+      "source_path": "crates/ui/src/components/keybinding_hint.rs",
+      "source_blob": "da010e61ee0ea7493f26a2edb2a2694230126c7a",
+      "production_functions": 10,
+      "production_comments": 137,
+      "production_lines": 321,
+      "file_sha256": {
+        "uikeybindinghint/hint.v": "ad7c26f9565bd63fc1075d85cf44a410210259e699a0878aff3ecf551efab699",
+        "uikeybindinghint/hint_test.v": "6366b57b6be7ab58a4c2e0c0c16f3dafca08bbd2f118899aaaa93d65a47d6643",
+        "uikeybindinghint/ownership_fixtures/ownership_move.v.txt": "983b5590589900cc7230325c9fc925e1293de9d8cf79bc95100ba185ba0758ec",
+        "uikeybindinghint/ownership_fixtures/ownership_positive.v.txt": "28117c240c86f959e7dda1377f0de84cd673f777ef9037a6394b24447b09a88b",
+        "uikeybindinghint/source_comments.v": "31ed09d6335492eebffe4967677a9b7ed76b680444568c0dc28269c52b3a1e5c"
+      },
+      "checks": [
+        {
+          "label": "uikeybindinghint_production",
+          "exit_code": 0,
+          "seconds": 6.514,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uikeybindinghint_hint_test_compile",
+          "exit_code": 0,
+          "seconds": 5.874,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uikeybindinghint_hint_test_run",
+          "exit_code": 0,
+          "seconds": 0.007,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uikeybindinghint_hint_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 50.192,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uikeybindinghint_hint_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.022,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uikeybindinghint_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 3.056,
+          "log_sha256": "69136ce2c1d47ce26a6b3421f4a16e8208f066817a869aeda280568b1280c0f2",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/uikeybindinghint/uikeybindinghint_ownership_move.v:10:6: error: use of moved value: `hint`; move occurs because `hint` has type `uikeybindinghint.KeybindingHint`, which does not implement `Copy`; value moved into function `uikeybindinghint.KeybindingHint.prefix`; consider cloning the value"
+        },
+        {
+          "label": "uikeybindinghint_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 9.626,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uikeybindinghint_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.023,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {
+        "gpuicolor/color.v": "db6efbe845eb42a6b6804a46e0c0421c22add8b8628fe5d829997bcddefec18e",
+        "gpuicolor/source_comments.v": "43ed58a4d40adb25c30d3eee38857105b844ee8466070c8542ca82d10ca72965",
+        "uikeybinding/keybinding.v": "475739aa7ba36f736fe3d88edfef3be965da65974ddb7138aca2843758f82728",
+        "uikeybinding/source_comments.v": "c000f575d5ed9609082cd28d00e679b7baa8e1cc4a8c0c034dffd313ec20fd96"
+      },
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch7.py": "4f35a046372aaa53758ce72283dddebe0380f8858d4d7c36e399d96040c73eed",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/uikeybindinghint_translation.json": "66a573cc6ec629d91db1bafadeff4da413d0b3d4552030620be8a0945138aaa9"
+  }
+}

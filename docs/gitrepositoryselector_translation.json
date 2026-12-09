@@ -1,0 +1,313 @@
+{
+  "module": "gitrepositoryselector",
+  "rank": 937,
+  "source_path": "crates/git_ui/src/repository_selector.rs",
+  "source_blob": "97201998740503bb1fd998bc6a159ec7d33d32b0",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      316
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "register",
+      "rust_owner": "free",
+      "source_line": 14,
+      "file": "gitrepositoryselector/selector.v",
+      "symbols": [
+        "register"
+      ]
+    },
+    {
+      "rust": "open",
+      "rust_owner": "free",
+      "source_line": 18,
+      "file": "gitrepositoryselector/selector.v",
+      "symbols": [
+        "open"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl RepositorySelector",
+      "source_line": 35,
+      "file": "gitrepositoryselector/selector.v",
+      "symbols": [
+        "new_selector"
+      ]
+    },
+    {
+      "rust": "focus_handle",
+      "rust_owner": "impl Focusable for RepositorySelector",
+      "source_line": 114,
+      "file": "gitrepositoryselector/selector.v",
+      "symbols": [
+        "RepositorySelector.focus_handle"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for RepositorySelector",
+      "source_line": 120,
+      "file": "gitrepositoryselector/selector.v",
+      "symbols": [
+        "RepositorySelector.render"
+      ]
+    },
+    {
+      "rust": "display_name_of",
+      "rust_owner": "free",
+      "source_line": 138,
+      "file": "gitrepositoryselector/selector.v",
+      "symbols": [
+        "display_name_of"
+      ]
+    },
+    {
+      "rust": "name",
+      "rust_owner": "impl PickerDelegate for RepositorySelectorDelegate",
+      "source_line": 153,
+      "file": "gitrepositoryselector/selector.v",
+      "symbols": [
+        "name"
+      ]
+    },
+    {
+      "rust": "match_count",
+      "rust_owner": "impl PickerDelegate for RepositorySelectorDelegate",
+      "source_line": 157,
+      "file": "gitrepositoryselector/selector.v",
+      "symbols": [
+        "RepositorySelectorDelegate.match_count"
+      ]
+    },
+    {
+      "rust": "selected_index",
+      "rust_owner": "impl PickerDelegate for RepositorySelectorDelegate",
+      "source_line": 161,
+      "file": "gitrepositoryselector/selector.v",
+      "symbols": [
+        "RepositorySelectorDelegate.selected_index"
+      ]
+    },
+    {
+      "rust": "set_selected_index",
+      "rust_owner": "impl PickerDelegate for RepositorySelectorDelegate",
+      "source_line": 165,
+      "file": "gitrepositoryselector/selector.v",
+      "symbols": [
+        "RepositorySelectorDelegate.set_selected_index"
+      ]
+    },
+    {
+      "rust": "placeholder_text",
+      "rust_owner": "impl PickerDelegate for RepositorySelectorDelegate",
+      "source_line": 175,
+      "file": "gitrepositoryselector/selector.v",
+      "symbols": [
+        "RepositorySelectorDelegate.placeholder_text"
+      ]
+    },
+    {
+      "rust": "editor_position",
+      "rust_owner": "impl PickerDelegate for RepositorySelectorDelegate",
+      "source_line": 179,
+      "file": "gitrepositoryselector/selector.v",
+      "symbols": [
+        "RepositorySelectorDelegate.editor_position"
+      ]
+    },
+    {
+      "rust": "update_matches",
+      "rust_owner": "impl PickerDelegate for RepositorySelectorDelegate",
+      "source_line": 183,
+      "file": "gitrepositoryselector/selector.v",
+      "symbols": [
+        "RepositorySelectorDelegate.update_matches"
+      ]
+    },
+    {
+      "rust": "confirm",
+      "rust_owner": "impl PickerDelegate for RepositorySelectorDelegate",
+      "source_line": 238,
+      "file": "gitrepositoryselector/selector.v",
+      "symbols": [
+        "RepositorySelectorDelegate.confirm"
+      ]
+    },
+    {
+      "rust": "dismissed",
+      "rust_owner": "impl PickerDelegate for RepositorySelectorDelegate",
+      "source_line": 248,
+      "file": "gitrepositoryselector/selector.v",
+      "symbols": [
+        "RepositorySelectorDelegate.dismissed"
+      ]
+    },
+    {
+      "rust": "render_match",
+      "rust_owner": "impl PickerDelegate for RepositorySelectorDelegate",
+      "source_line": 254,
+      "file": "gitrepositoryselector/selector.v",
+      "symbols": [
+        "RepositorySelectorDelegate.render_match"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 80,
+      "text": "//pub(crate) fn filtered_repository_entries(",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 81,
+      "text": "//    git_store: &GitStore,",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 82,
+      "text": "//    cx: &App,",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 83,
+      "text": "//) -> Vec<Entity<Repository>> {",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 84,
+      "text": "//    let repositories = git_store",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 85,
+      "text": "//        .repositories()",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 86,
+      "text": "//        .values()",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 87,
+      "text": "//        .sorted_by_key(|repo| {",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 88,
+      "text": "//            let repo = repo.read(cx);",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 89,
+      "text": "//            (",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 90,
+      "text": "//                repo.dot_git_abs_path.clone(),",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 91,
+      "text": "//                repo.worktree_abs_path.clone(),",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 92,
+      "text": "//            )",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 93,
+      "text": "//        })",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 94,
+      "text": "//        .collect::<Vec<&Entity<Repository>>>();",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 95,
+      "text": "//",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 96,
+      "text": "//    repositories",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 97,
+      "text": "//        .chunk_by(|a, b| a.read(cx).dot_git_abs_path == b.read(cx).dot_git_abs_path)",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 98,
+      "text": "//        .flat_map(|chunk| {",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 99,
+      "text": "//            let has_non_single_file_worktree = chunk",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 100,
+      "text": "//                .iter()",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 101,
+      "text": "//                .any(|repo| !repo.read(cx).is_from_single_file_worktree);",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 102,
+      "text": "//            chunk.iter().filter(move |repo| {",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 103,
+      "text": "//                // Remove any entry that comes from a single file worktree and represents a repository that is also represented by a non-single-file worktree.",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 104,
+      "text": "//                !repo.read(cx).is_from_single_file_worktree || !has_non_single_file_worktree",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 105,
+      "text": "//            })",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 106,
+      "text": "//        })",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 107,
+      "text": "//        .map(|&repo| repo.clone())",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 108,
+      "text": "//        .collect()",
+      "file": "gitrepositoryselector/source_comments.v"
+    },
+    {
+      "source_line": 109,
+      "text": "//}",
+      "file": "gitrepositoryselector/source_comments.v"
+    }
+  ],
+  "ownership": "Consuming owning inputs/builders; borrowed readers; explicit Arc/Weak sharing for captured state and native handles. See adapter contract for each boundary.",
+  "adapters": "docs/gitrepositoryselector_adapters.md"
+}
