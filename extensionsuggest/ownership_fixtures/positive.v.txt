@@ -1,0 +1,10 @@
+import extensionsuggest
+fn main() {
+ registry := extensionsuggest.suggested_extensions()
+ path := 'Cargo.toml'.to_owned()
+ value := registry.suggest_extension(&path) or { panic('missing') }
+ copy := value.clone()
+ assert *copy.extension_id.get() == 'toml'
+ assert *value.extension_id.get() == 'toml'
+ assert path == 'Cargo.toml'
+}

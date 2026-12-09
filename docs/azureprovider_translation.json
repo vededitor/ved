@@ -1,0 +1,158 @@
+{
+  "module": "azureprovider",
+  "rank": 865,
+  "source_path": "crates/git_hosting_providers/src/providers/azure.rs",
+  "source_blob": "6e81aaff28dda9536fd971412852d21f3749159e",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      181
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "pull_request_regex",
+      "rust_owner": "free",
+      "source_line": 13,
+      "file": "azureprovider/provider.v",
+      "symbols": [
+        "pull_request_regex"
+      ]
+    },
+    {
+      "rust": "parse_dev_azure_com_url",
+      "rust_owner": "impl Azure",
+      "source_line": 23,
+      "file": "azureprovider/provider.v",
+      "symbols": [
+        "Azure.parse_dev_azure_com_url"
+      ]
+    },
+    {
+      "rust": "parse_visualstudio_com_url",
+      "rust_owner": "impl Azure",
+      "source_line": 58,
+      "file": "azureprovider/provider.v",
+      "symbols": [
+        "Azure.parse_visualstudio_com_url"
+      ]
+    },
+    {
+      "rust": "name",
+      "rust_owner": "impl GitHostingProvider for Azure",
+      "source_line": 85,
+      "file": "azureprovider/provider.v",
+      "symbols": [
+        "Azure.name"
+      ]
+    },
+    {
+      "rust": "base_url",
+      "rust_owner": "impl GitHostingProvider for Azure",
+      "source_line": 89,
+      "file": "azureprovider/provider.v",
+      "symbols": [
+        "Azure.base_url"
+      ]
+    },
+    {
+      "rust": "supports_avatars",
+      "rust_owner": "impl GitHostingProvider for Azure",
+      "source_line": 93,
+      "file": "azureprovider/provider.v",
+      "symbols": [
+        "Azure.supports_avatars"
+      ]
+    },
+    {
+      "rust": "format_line_number",
+      "rust_owner": "impl GitHostingProvider for Azure",
+      "source_line": 97,
+      "file": "azureprovider/provider.v",
+      "symbols": [
+        "Azure.format_line_number"
+      ]
+    },
+    {
+      "rust": "format_line_numbers",
+      "rust_owner": "impl GitHostingProvider for Azure",
+      "source_line": 101,
+      "file": "azureprovider/provider.v",
+      "symbols": [
+        "Azure.format_line_numbers"
+      ]
+    },
+    {
+      "rust": "parse_remote_url",
+      "rust_owner": "impl GitHostingProvider for Azure",
+      "source_line": 105,
+      "file": "azureprovider/provider.v",
+      "symbols": [
+        "Azure.parse_remote_url"
+      ]
+    },
+    {
+      "rust": "build_commit_permalink",
+      "rust_owner": "impl GitHostingProvider for Azure",
+      "source_line": 112,
+      "file": "azureprovider/provider.v",
+      "symbols": [
+        "Azure.build_commit_permalink"
+      ]
+    },
+    {
+      "rust": "build_permalink",
+      "rust_owner": "impl GitHostingProvider for Azure",
+      "source_line": 128,
+      "file": "azureprovider/provider.v",
+      "symbols": [
+        "Azure.build_permalink"
+      ]
+    },
+    {
+      "rust": "build_create_pull_request_url",
+      "rust_owner": "impl GitHostingProvider for Azure",
+      "source_line": 151,
+      "file": "azureprovider/provider.v",
+      "symbols": [
+        "Azure.build_create_pull_request_url"
+      ]
+    },
+    {
+      "rust": "extract_pull_request",
+      "rust_owner": "impl GitHostingProvider for Azure",
+      "source_line": 167,
+      "file": "azureprovider/provider.v",
+      "symbols": [
+        "Azure.extract_pull_request"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 27,
+      "text": "// SSH format: git@ssh.dev.azure.com:v3/{organization}/{project}/{repo}"
+    },
+    {
+      "source_line": 44,
+      "text": "// HTTPS format: https://dev.azure.com/{organization}/{project}/_git/{repo}"
+    },
+    {
+      "source_line": 45,
+      "text": "// or: https://{organization}@dev.azure.com/{organization}/{project}/_git/{repo}"
+    },
+    {
+      "source_line": 62,
+      "text": "// HTTPS format: https://{organization}.visualstudio.com/{project}/_git/{repo}"
+    },
+    {
+      "source_line": 63,
+      "text": "// or with DefaultCollection: https://{organization}.visualstudio.com/DefaultCollection/{project}/_git/{repo}"
+    }
+  ],
+  "integration_boundaries": [
+    "Typed local Git request and URL records; net.urllib URL syntax with special-query and UTF-8 component encoding.",
+    "Borrowed remote/parser inputs and consuming permalink remote/request; independent output owners."
+  ]
+}

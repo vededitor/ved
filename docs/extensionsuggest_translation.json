@@ -1,0 +1,84 @@
+{
+  "module": "extensionsuggest",
+  "rank": 867,
+  "source_path": "crates/extension_suggest/src/extension_suggest.rs",
+  "source_blob": "322d247b38964370449259b694d98ed31dfb6118",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      322
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "suggested_extensions",
+      "rust_owner": "free",
+      "source_line": 269,
+      "file": "extensionsuggest/suggest.v",
+      "symbols": [
+        "suggested_extensions"
+      ]
+    },
+    {
+      "rust": "suggest_extension",
+      "rust_owner": "free",
+      "source_line": 290,
+      "file": "extensionsuggest/suggest.v",
+      "symbols": [
+        "Registry.suggest_extension"
+      ]
+    },
+    {
+      "rust": "additional_suggestion_for_language",
+      "rust_owner": "free",
+      "source_line": 315,
+      "file": "extensionsuggest/suggest.v",
+      "symbols": [
+        "additional_suggestion_for_language"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 290,
+      "text": "/// Returns the suggested extension for the given [`Path`].",
+      "file": "extensionsuggest/source_comments.v"
+    },
+    {
+      "source_line": 295,
+      "text": "// We suggest against file names first, as these suggestions will be more",
+      "file": "extensionsuggest/source_comments.v"
+    },
+    {
+      "source_line": 296,
+      "text": "// specific than ones based on the file extension.",
+      "file": "extensionsuggest/source_comments.v"
+    }
+  ],
+  "v_files": [
+    "extensionsuggest/source_comments.v",
+    "extensionsuggest/suggest.v",
+    "extensionsuggest/table.v"
+  ],
+  "ownership": "Registry owns the suffix map and its Arc handles. Lookups borrow both path and Registry, then clone only the matched Arc and move the matched filename into a new Arc. SuggestedExtension.clone adds strong owners to the same allocations. Returned suggestions remain valid after the Registry is dropped.",
+  "dependency_adapters": "docs/extensionsuggest_adapters.md",
+  "validation": {
+    "compiler": "V 0.5.3 cd4d5e1",
+    "compiler_revision": "cd4d5e103842111e1f0c6f21e4f653c71c4e7b2d",
+    "production_flags": [
+      "-ownership",
+      "-gc",
+      "none",
+      "-no-skip-unused",
+      "-W",
+      "-shared"
+    ],
+    "production_build": "passed",
+    "behavior_groups": 3,
+    "behavior_result": "passed",
+    "ownership_positive": "passed",
+    "ownership_negative": "expected use-of-moved-value rejection"
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "module": "uidistance",
+  "rank": 878,
+  "source_path": "crates/ui/src/utils/format_distance.rs",
+  "source_blob": "d4034f756568a1e9019c3e8cb4bfe6764ba1e88c",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      254
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "to_naive",
+      "rust_owner": "impl DateTimeType",
+      "source_line": 12,
+      "file": "uidistance/distance.v",
+      "symbols": [
+        "DateTimeType.to_naive"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl FormatDistance",
+      "source_line": 33,
+      "file": "uidistance/distance.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "include_seconds",
+      "rust_owner": "impl FormatDistance",
+      "source_line": 43,
+      "file": "uidistance/distance.v",
+      "symbols": [
+        "FormatDistance.include_seconds"
+      ]
+    },
+    {
+      "rust": "add_suffix",
+      "rust_owner": "impl FormatDistance",
+      "source_line": 48,
+      "file": "uidistance/distance.v",
+      "symbols": [
+        "FormatDistance.add_suffix"
+      ]
+    },
+    {
+      "rust": "hide_prefix",
+      "rust_owner": "impl FormatDistance",
+      "source_line": 53,
+      "file": "uidistance/distance.v",
+      "symbols": [
+        "FormatDistance.hide_prefix"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Display for FormatDistance",
+      "source_line": 60,
+      "file": "uidistance/distance.v",
+      "symbols": [
+        "FormatDistance.str"
+      ]
+    },
+    {
+      "rust": "distance_in_seconds",
+      "rust_owner": "free",
+      "source_line": 74,
+      "file": "uidistance/distance.v",
+      "symbols": [
+        "distance_in_seconds"
+      ]
+    },
+    {
+      "rust": "distance_string",
+      "rust_owner": "free",
+      "source_line": 86,
+      "file": "uidistance/distance.v",
+      "symbols": [
+        "distance_string"
+      ]
+    },
+    {
+      "rust": "format_distance",
+      "rust_owner": "free",
+      "source_line": 224,
+      "file": "uidistance/distance.v",
+      "symbols": [
+        "format_distance"
+      ]
+    },
+    {
+      "rust": "format_distance_from_now",
+      "rust_owner": "free",
+      "source_line": 241,
+      "file": "uidistance/distance.v",
+      "symbols": [
+        "format_distance_from_now"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "// This won't be documented further as it is intended to be removed, or merged with the `time_format` crate."
+    },
+    {
+      "source_line": 12,
+      "text": "/// Converts the [`DateTimeType`] to a [`NaiveDateTime`]."
+    },
+    {
+      "source_line": 13,
+      "text": "///"
+    },
+    {
+      "source_line": 14,
+      "text": "/// If the [`DateTimeType`] is already a [`NaiveDateTime`], it will be returned as is."
+    },
+    {
+      "source_line": 15,
+      "text": "/// If the [`DateTimeType`] is a [`DateTime<Local>`], it will be converted to a [`NaiveDateTime`]."
+    },
+    {
+      "source_line": 74,
+      "text": "/// Calculates the distance in seconds between two [`NaiveDateTime`] objects."
+    },
+    {
+      "source_line": 75,
+      "text": "/// It returns a signed integer denoting the difference. If `date` is earlier than `base_date`, the returned value will be negative."
+    },
+    {
+      "source_line": 76,
+      "text": "///"
+    },
+    {
+      "source_line": 77,
+      "text": "/// ## Arguments"
+    },
+    {
+      "source_line": 78,
+      "text": "///"
+    },
+    {
+      "source_line": 79,
+      "text": "/// * `date` - A [NaiveDateTime`] object representing the date of interest"
+    },
+    {
+      "source_line": 80,
+      "text": "/// * `base_date` - A [NaiveDateTime`] object representing the base date against which the comparison is made"
+    },
+    {
+      "source_line": 86,
+      "text": "/// Generates a string describing the time distance between two dates in a human-readable way."
+    },
+    {
+      "source_line": 224,
+      "text": "/// Get the time difference between two dates into a relative human readable string."
+    },
+    {
+      "source_line": 225,
+      "text": "///"
+    },
+    {
+      "source_line": 226,
+      "text": "/// For example, \"less than a minute ago\", \"about 2 hours ago\", \"3 months from now\", etc."
+    },
+    {
+      "source_line": 227,
+      "text": "///"
+    },
+    {
+      "source_line": 228,
+      "text": "/// Use [`format_distance_from_now`] to compare a NaiveDateTime against now."
+    },
+    {
+      "source_line": 241,
+      "text": "/// Get the time difference between a date and now as relative human readable string."
+    },
+    {
+      "source_line": 242,
+      "text": "///"
+    },
+    {
+      "source_line": 243,
+      "text": "/// For example, \"less than a minute ago\", \"about 2 hours ago\", \"3 months from now\", etc."
+    }
+  ],
+  "integration_boundaries": [
+    "Typed chrono civil-time/offset adapters preserve local-wall-clock conversion and signed subsecond truncation.",
+    "DateTimeType is Copy; FormatDistance is Owned and consumes builder calls; display borrows and returns owned strings."
+  ]
+}

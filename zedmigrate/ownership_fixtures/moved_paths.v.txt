@@ -1,0 +1,11 @@
+module main
+import zedmigrate
+import sync.arc
+fn main() {
+	app := zedmigrate.App{}
+	workspace := arc.new(zedmigrate.Workspace{id: 'main'.to_owned()})
+	paths := zedmigrate.Paths{keymap: 'keymap'.to_owned()}
+	banner := zedmigrate.new(workspace.downgrade(), paths, &app)
+	println(paths.keymap)
+	println(banner.location)
+}

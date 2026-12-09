@@ -1,0 +1,10 @@
+module main
+import uidistance
+fn main() {
+	date := uidistance.naive(0)
+	base := uidistance.naive(7)
+	value := uidistance.new(date, base).include_seconds(true)
+	assert value.str() == 'less than 10 seconds'
+	assert value.str() == 'less than 10 seconds'
+	assert date.to_naive().seconds == 0
+}

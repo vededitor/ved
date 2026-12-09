@@ -1,0 +1,16 @@
+module main
+import workflowvars as w
+fn main() {
+	name := 'source'.to_owned()
+	pattern := '*.rs'.to_owned()
+	mut condition := w.new_path_condition(&name, &pattern)
+	condition.set_by_step = 'check'.to_owned()
+	context := condition.and_always()
+	job := context.then(w.NamedJob{name: 'build'})
+	assert job.job.condition.contains('outputs.source')
+	assert name == 'source' && pattern == '*.rs'
+	assert condition.name == 'source'
+	input := w.string_input(&name, none)
+	assert input.input().required
+	assert input.call_input().required
+}

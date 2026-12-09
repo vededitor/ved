@@ -1,0 +1,9 @@
+module main
+import azureprovider
+fn main() {
+	provider := azureprovider.Azure{}
+	remote := azureprovider.ParsedGitRemote{owner: 'org/project', repo: 'repo'}
+	url := provider.build_permalink(remote, azureprovider.BuildPermalinkParams{sha: 'abc', path: 'file'})
+	println(url.str())
+	println(remote.owner)
+}

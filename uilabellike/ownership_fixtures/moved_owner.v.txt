@@ -1,0 +1,8 @@
+import uilabellike
+fn main() {
+ label := uilabellike.new().child('owned'.to_owned())
+ moved := label.italic()
+ theme := uilabellike.Theme{}
+ _ = moved.render(&theme)
+ _ = label.render(&theme)
+}

@@ -1,0 +1,8 @@
+import uiupdatebutton
+fn main() {
+ button := uiupdatebutton.updated('1.0'.to_owned())
+ moved := button.disabled(true)
+ theme := uiupdatebutton.Theme{}
+ _ = moved.render(&theme)
+ _ = button.render(&theme)
+}

@@ -1,0 +1,10 @@
+module main
+import workflowvars as w
+fn main() {
+	name := 'source'.to_owned()
+	description := 'Source'.to_owned()
+	input := w.string_input(&name, none)
+	configured := input.description(&description)
+	println(configured.str())
+	println(input.name) // expected: use of moved value: `input`
+}

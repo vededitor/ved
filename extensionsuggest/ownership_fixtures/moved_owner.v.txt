@@ -1,0 +1,10 @@
+import extensionsuggest
+fn consume(value extensionsuggest.SuggestedExtension) { assert value.extension_id.strong_count() > 0 }
+fn main() {
+ registry := extensionsuggest.suggested_extensions()
+ path := 'file.rs'
+ known := 'Cargo.toml'
+ value := registry.suggest_extension(&known) or { panic(path) }
+ consume(value)
+ consume(value)
+}

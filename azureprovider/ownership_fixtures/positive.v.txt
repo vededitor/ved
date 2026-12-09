@@ -1,0 +1,10 @@
+module main
+import azureprovider
+fn main() {
+	provider := azureprovider.Azure{}
+	text := 'https://dev.azure.com/org/project/_git/repo'.to_owned()
+	remote := provider.parse_remote_url(&text) or { panic('remote') }
+	url := provider.build_commit_permalink(&remote, azureprovider.BuildCommitPermalinkParams{sha: 'abc'})
+	assert text.len > 0 && remote.repo == 'repo'
+	assert url.str().ends_with('/commit/abc')
+}

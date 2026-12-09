@@ -1,0 +1,7 @@
+import uilabellike
+fn main() {
+ theme := uilabellike.Theme{}
+ label := uilabellike.new().child('owned'.to_owned())
+ view := label.render(&theme)
+ assert view.children == ['owned']
+}
