@@ -10,6 +10,8 @@ pub enum SyntaxKind {
 	comment
 	string_literal
 	number
+	// Markdown headings, Zed's `title`.
+	title
 }
 
 pub struct SyntaxSpan implements Copy {
@@ -24,6 +26,7 @@ enum SourceLanguage {
 	vlang
 	rust
 	json
+	markdown
 }
 
 struct QuotedRange implements Copy {
@@ -40,6 +43,9 @@ mut:
 	raw_hashes    int = -1
 	quoted_start  int
 	content_start int
+	// The open Markdown code fence's character and length.
+	fence         u8
+	fence_length  int
 }
 
 // Each tab caches syntax rows as drawing and navigation request them.
@@ -58,11 +64,17 @@ mut:
 	bracket_match  ?BracketMatch
 }
 
+// Prose has no strings, so quotes pair by position.
+fn (language SourceLanguage) is_prose() bool {
+	return language in [.plain, .markdown]
+}
+
 fn source_language(path &string) SourceLanguage {
 	return match os.file_ext(*path).to_lower() {
 		'.v', '.vsh' { .vlang }
 		'.rs' { .rust }
 		'.json' { .json }
+		'.md', '.markdown', '.mdx' { .markdown }
 		else { .plain }
 	}
 }
@@ -174,7 +186,7 @@ fn is_keyword(word &string, language SourceLanguage) bool {
 		.vlang { *word in v_keywords }
 		.rust { *word in rust_keywords }
 		.json { *word in ['true', 'false', 'null'] }
-		.plain { false }
+		.plain, .markdown { false }
 	}
 }
 
@@ -358,6 +370,7 @@ fn string_start(line &string, start int, language SourceLanguage, mut state Line
 
 fn highlight_line(line &string, line_start int, language SourceLanguage, mut state LineSyntaxState,
 	mut block_comments []SelectionRange, mut quoted_ranges []QuotedRange) []SyntaxSpan {
+	if language == .markdown { return markdown_line(line, mut state) }
 	mut spans := []SyntaxSpan{}
 	mut at := 0
 	for at < line.len {
@@ -420,4 +433,43 @@ fn highlight_line(line &string, line_start int, language SourceLanguage, mut sta
 	}
 	if language == .json { state.quote = 0 }
 	return spans
+}
+
+// markdown_line highlights ATX headings, as Zed's Markdown grammar does with
+// `title`, outside fenced code blocks.
+fn markdown_line(line &string, mut state LineSyntaxState) []SyntaxSpan {
+	mut indent := 0
+	for indent < line.len && indent < 4 && (*line)[indent] == ` ` { indent++ }
+	if indent < 4 {
+		mut run := indent
+		marker := syntax_byte(line, indent)
+		if marker == `\`` || marker == `~` {
+			for run < line.len && (*line)[run] == marker { run++ }
+		}
+		length := run - indent
+		if state.fence != 0 {
+			// A closing fence uses the opening character, at least as many
+			// times, and nothing else.
+			if marker == state.fence && length >= state.fence_length && line[run..].trim_space().len == 0 {
+				state.fence = 0
+				state.fence_length = 0
+			}
+			return []SyntaxSpan{}
+		}
+		if length >= 3 && !(marker == `\`` && line[run..].contains('`')) {
+			state.fence = marker
+			state.fence_length = length
+			return []SyntaxSpan{}
+		}
+		mut hashes := indent
+		for hashes < line.len && (*line)[hashes] == `#` { hashes++ }
+		level := hashes - indent
+		after := syntax_byte(line, hashes)
+		if level >= 1 && level <= 6 && (after == 0 || after == ` ` || after == `\t`) {
+			mut end := line.len
+			for end > indent && ((*line)[end - 1] == `\r` || (*line)[end - 1] == `\n`) { end-- }
+			return [SyntaxSpan{ start: indent, end: end, kind: .title }]
+		}
+	}
+	return []SyntaxSpan{}
 }

@@ -43,6 +43,7 @@ struct EditorTheme implements Copy {
 	comment            u32 = 0x8297a9
 	string_literal     u32 = 0xa9cc93
 	number             u32 = 0xe6b37b
+	title              u32 = 0xd07277
 	plain              u32 = 0xe0e6ef
 }
 
@@ -85,7 +86,7 @@ fn macos_editor_theme(dark bool) EditorTheme {
 			matched: rgba(0x74ade866)
 			bracket_highlight: rgba(0x74ade81a)
 			warning_color: rgba(0xdec184ff)
-			icon_disabled: rgba(0x6f737aff)
+			icon_disabled: rgba(0x878a98ff)
 			scrollbar_track_border: rgba(0x2e333cff)
 			error_color: rgba(0xd07277ff)
 			line_number: rgba(0x4e5a5fff)
@@ -95,6 +96,7 @@ fn macos_editor_theme(dark bool) EditorTheme {
 			comment: 0x5d636f
 			string_literal: 0xa1c181
 			number: 0xbf956a
+			title: 0xd07277
 			plain: 0xacb2be
 		}
 	}
@@ -135,6 +137,7 @@ fn macos_editor_theme(dark bool) EditorTheme {
 		comment: 0xa2a3a7
 		string_literal: 0x649f57
 		number: 0xad6e25
+		title: 0xd3604f
 		plain: 0x242529
 	}
 }
@@ -156,6 +159,7 @@ fn (theme &EditorTheme) syntax_color(kind editorapp.SyntaxKind) u32 {
 		.comment { theme.comment }
 		.string_literal { theme.string_literal }
 		.number { theme.number }
+		.title { theme.title }
 		.plain { theme.plain }
 	}
 }

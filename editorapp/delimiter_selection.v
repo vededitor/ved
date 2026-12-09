@@ -56,7 +56,7 @@ fn (mut d Document) remove_pair(start int, content SelectionRange, end int) {
 fn (mut highlights SyntaxHighlights) enclosing_quote(document &Document, selection SelectionRange) ?QuotedRange {
 	end_row := document.position(selection.end).row + 1
 	highlights.prepare(document, end_row)
-	if highlights.language == .plain {
+	if highlights.language.is_prose() {
 		highlights.extend_plain_quotes(document, end_row)
 	} else {
 		// The lexer may have reached the caret before closing its string.

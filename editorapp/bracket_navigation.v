@@ -68,7 +68,7 @@ fn (mut highlights SyntaxHighlights) find_enclosing_brackets(document &Document,
 	latest_opening := if mode == .jump { selection.start - 1 } else { selection.start }
 	text := &document.buffer.snapshot_value.visible_text
 	highlights.prepare(document, 0)
-	plain_quotes := mode in [.inside, .around, .remove_delimiters] && highlights.language == .plain
+	plain_quotes := mode in [.inside, .around, .remove_delimiters] && highlights.language.is_prose()
 	mut openings := []BracketOpening{}
 	defer { drop_owned(openings) }
 	for row in 0 .. document.line_count() {
