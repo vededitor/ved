@@ -35,6 +35,13 @@ ZED_PARITY_FILE=src/main.rs:12:9 ZED_PARITY_OUT=build/zed-parity-rust \
     bash scripts/capture_zed_parity.sh
 ```
 
+`ZED_PARITY_APPEARANCE=dark` captures both editors in One Dark.
+
+Zed sometimes scrolls while its window is resized at startup or ignores the
+requested location when it opens a folder and a file together. Its
+scrollbar then hides or the view starts at the first line, so a scenario
+can need a second capture.
+
 The Rust fixture's `src/main.rs` has a comment, a `use`, a constant, and a
 `main` function with nested blocks, a macro, method calls and generics.
 
@@ -131,3 +138,12 @@ active guide is the block around the caret, or the block that the caret's
 line opens, as in Zed's `enclosing_indent`. Rust `main` functions, test
 functions and `#[cfg(test)]` modules show Zed's 12-point run icon in the
 gutter.
+
+With macOS overlay scrollers, Zed's scrollbar follows its scroll manager:
+the first editor shows it until the first scroll, and later it shows for a
+second after a scroll or while the pointer moves over it. It also stays
+while the caret is out of view or a search is open. The thumb edges and the
+caret marker fall on device pixels.
+
+The One Dark captures match as closely as One Light: every area has the
+same colors, and only glyph edges differ.
