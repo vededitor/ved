@@ -1,0 +1,97 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module editorui
+
+import editorplatform
+import os
+
+// Zed 1.31.0's editor toolbar on macOS: breadcrumbs in the buffer font, and
+// the quick action bar's 14-point icons 23 points apart, the last ending 12
+// points before the pane's right edge.
+const toolbar_breadcrumb_left = 12.0
+const toolbar_breadcrumb_size = 14.0
+const toolbar_breadcrumb_top = 12.5
+const toolbar_icon_pitch = 23.0
+const toolbar_icon_right = 26.0
+const toolbar_icon_top = 15.0
+
+enum ToolbarButton {
+	markdown_preview
+	search
+	inline_assist
+	selections
+	settings
+}
+
+fn (editor &Editor) toolbar_top() f64 {
+	return tab_bar_height
+}
+
+fn (editor &Editor) is_markdown() bool {
+	extension := os.file_ext(editor.document().path).to_lower()
+	return extension in ['.md', '.markdown', '.mdx']
+}
+
+// toolbar_button returns the button in `slot`, counting from the right.
+fn (editor &Editor) toolbar_button(slot int) ?ToolbarButton {
+	return match slot {
+		0 { .settings }
+		1 { .selections }
+		2 { .inline_assist }
+		3 { .search }
+		4 { if editor.is_markdown() { ?ToolbarButton(.markdown_preview) } else { none } }
+		else { none }
+	}
+}
+
+fn (editor &Editor) toolbar_icon_x(slot int) f64 {
+	return f64(editor.editor_right()) - toolbar_icon_right - slot * toolbar_icon_pitch
+}
+
+fn (editor &Editor) toolbar_button_at(x f64, y f64) ?ToolbarButton {
+	top := editor.toolbar_top()
+	if y < top || y >= text_view_top - 1 { return none }
+	for slot in 0 .. 5 {
+		left := editor.toolbar_icon_x(slot) - 4
+		if x >= left && x < left + 22 { return editor.toolbar_button(slot) }
+	}
+	return none
+}
+
+fn (mut editor Editor) click_toolbar(button ToolbarButton) ! {
+	match button {
+		.search {
+			editor.focus_document()
+			editor.run_command(.find_text)!
+		}
+		.markdown_preview { editor.report('Markdown preview is not available yet.') }
+		.inline_assist { editor.report('Inline assist is not available.') }
+		.selections { editor.report('The selection menu is not available yet.') }
+		.settings { editor.report('Editor settings are not available yet.') }
+	}
+}
+
+fn (editor &Editor) breadcrumb() string {
+	document := editor.document()
+	if document.path.len == 0 { return document_title(document) }
+	if relative := editor.project.tree.relative_path(&document.path) { return relative }
+	return os.file_name(document.path)
+}
+
+fn (mut editor Editor) draw_toolbar() ! {
+	// The icons are macOS-only.
+	$if macos {
+		left := editor.editor_left()
+		top := editor.toolbar_top()
+		crumb := editor.breadcrumb()
+		defer { drop_owned(crumb) }
+		width := f64(editor.editor_right() - left)
+		editor.window.push_clip(editorplatform.Rect{ x: left, y: top, width: fmax(1, width - 5 * toolbar_icon_pitch - 16), height: text_view_top - 1 - top })!
+		editor.window.draw_text(&crumb, left + toolbar_breadcrumb_left, top + toolbar_breadcrumb_top, toolbar_breadcrumb_size, editor.theme.muted)!
+		editor.window.pop_clip()!
+		icons := [editorplatform.UiIcon.filter, .cursor_i_beam, .zed_assistant, .magnifying_glass, .eye]
+		for slot, icon in icons {
+			if editor.toolbar_button(slot) == none { continue }
+			editor.window.draw_ui_icon(icon, editor.toolbar_icon_x(slot), top + toolbar_icon_top, tab_bar_icon_size, editor.theme.foreground)!
+		}
+	}
+}

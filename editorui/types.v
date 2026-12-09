@@ -491,6 +491,14 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 				editor.click_project(event)
 				return
 			}
+			$if macos {
+				if editor.prompt == .none && event.button == 1 {
+					if button := editor.toolbar_button_at(event.x, event.y) {
+						editor.click_toolbar(button)!
+						return
+					}
+				}
+			}
 			if editor.prompt == .none && event.button == 1 && event.y >= 0 && event.y < tab_bar_height {
 				editor.focus_document()
 				editor.click_tab_bar(event.x - editor.editor_left(), event.click_count > 1)

@@ -21,6 +21,7 @@ pub fn (mut editor Editor) frame() ! {
 	window_title := 'Zed V — ' + title
 	if !editor.window.is_headless() { editor.window.set_title(&window_title)! }
 	editor.draw_tabs()!
+	editor.draw_toolbar()!
 	editor.window.fill_rect(editorplatform.Rect{ x: editor.editor_left(), y: text_view_top - 1,
 		width: editor.editor_right() - editor.editor_left(), height: 1 }, editor.theme.border_variant)!
 	editor.draw_project()!

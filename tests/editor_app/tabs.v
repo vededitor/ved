@@ -1406,3 +1406,32 @@ fn check_tab_bar_buttons(root &string) ! {
 	assert editor.document().path == os.real_path(second)
 	println('editor integration: macOS tab bar navigation, new tab, split, zoom, and hover close buttons')
 }
+
+// Zed's toolbar buttons, counted from the right edge of the pane. Markdown
+// files add a preview button before Search.
+fn check_toolbar(root &string) ! {
+	notes := os.join_path(*root, 'toolbar-notes.md')
+	plain := os.join_path(*root, 'toolbar-plain.txt')
+	os.write_file(notes, '# Notes\nfind me\n')!
+	os.write_file(plain, 'plain\n')!
+	mut editor := editorui.new_editor(editorapp.open_document(notes.clone())!, platform.headless(760, 359)!, 760, 359)!
+	y := 89.0
+	search_x := f64(editor.window.width) - 26 - 3 * 23 + 7
+	preview_x := search_x - 23
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: search_x, y: y })!
+	assert editor.prompt == .find
+	send(mut editor, platform.key_escape, 0, '')
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: preview_x, y: y })!
+	assert editor.prompt == .none && editor.status.contains('Markdown preview')
+
+	editor.open_path(plain.clone())!
+	editor.status = ''
+	editor.frame()!
+	before := editor.window.pixel_checksum()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: preview_x, y: y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: preview_x, y: y })!
+	assert editor.prompt == .none && editor.status.len == 0
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == before
+	println('editor integration: macOS toolbar opens Find and shows Markdown preview only for Markdown files')
+}
