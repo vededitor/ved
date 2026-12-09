@@ -31,6 +31,8 @@ PCI lookup failures retain the source skip/fallback behavior. GPU entries are
 deduplicated by PCI address, optional driver name, and optional driver version,
 without discarding different drivers at one PCI address. PCI IDs require a
 lowercase `0x` prefix and exactly four hexadecimal digits.
+Path components, driver versions and PCI IDs trim Rust's Unicode White_Space
+set, including NBSP and the U+2000/U+3000 spaces, rather than only ASCII space.
 
 `MissingSystemHost` returns explicit errors for native queries. Environment
 lookup is implemented using V's OS module; absent compile-time metadata stays

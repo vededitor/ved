@@ -1,0 +1,10 @@
+module main
+import gpuipublishplan
+fn main() {
+ repository := gpuipublishplan.workspace()
+ name := 'collections'.to_owned()
+ info := repository.publish_info(&name)
+ assert info.repository.target_name(&info.original_name) == 'gpui_collections'
+ assert repository.name() == 'zed-industries/zed'
+ assert name == 'collections'
+}

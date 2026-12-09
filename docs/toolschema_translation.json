@@ -1,0 +1,157 @@
+{
+  "module": "toolschema",
+  "rank": 993,
+  "source_path": "crates/language_model_core/src/tool_schema.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "b03c834459d5c5f457e34893522c72c88aa5be1e",
+  "production_ranges": [
+    [
+      1,
+      137
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "root_schema_for",
+      "rust_owner": "free",
+      "source_line": 5,
+      "file": "toolschema/schema.v",
+      "symbols": [
+        "root_schema_for"
+      ]
+    },
+    {
+      "rust": "normalize_tool_schema",
+      "rust_owner": "free",
+      "source_line": 15,
+      "file": "toolschema/schema.v",
+      "symbols": [
+        "normalize_tool_schema"
+      ]
+    },
+    {
+      "rust": "inline_refs",
+      "rust_owner": "free",
+      "source_line": 35,
+      "file": "toolschema/schema.v",
+      "symbols": [
+        "inline_refs"
+      ]
+    },
+    {
+      "rust": "inline_refs_fallibly",
+      "rust_owner": "free",
+      "source_line": 61,
+      "file": "toolschema/schema.v",
+      "symbols": [
+        "inline_refs_fallibly"
+      ]
+    },
+    {
+      "rust": "inline_refs_recursive",
+      "rust_owner": "free",
+      "source_line": 71,
+      "file": "toolschema/schema.v",
+      "symbols": [
+        "inline_refs_recursive"
+      ]
+    },
+    {
+      "rust": "parse_ref",
+      "rust_owner": "free",
+      "source_line": 128,
+      "file": "toolschema/schema.v",
+      "symbols": [
+        "parse_ref"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 15,
+      "text": "/// Removes redundant root metadata, inlines same-document references, and makes",
+      "file": "toolschema/source_comments.v"
+    },
+    {
+      "source_line": 16,
+      "text": "/// empty object inputs explicit.",
+      "file": "toolschema/source_comments.v"
+    },
+    {
+      "source_line": 35,
+      "text": "/// Inlines same-document `$ref`s and drops the definitions they came from.",
+      "file": "toolschema/source_comments.v"
+    },
+    {
+      "source_line": 36,
+      "text": "///",
+      "file": "toolschema/source_comments.v"
+    },
+    {
+      "source_line": 37,
+      "text": "/// Providers disagree about references and Google rejects them outright, while",
+      "file": "toolschema/source_comments.v"
+    },
+    {
+      "source_line": 38,
+      "text": "/// context servers routinely ship them: pydantic emits `$defs` for any nested",
+      "file": "toolschema/source_comments.v"
+    },
+    {
+      "source_line": 39,
+      "text": "/// model or enum, and `zod-to-json-schema` emits `definitions` for reused",
+      "file": "toolschema/source_comments.v"
+    },
+    {
+      "source_line": 40,
+      "text": "/// shapes. Schemas built by [`root_schema_for`] never contain references,",
+      "file": "toolschema/source_comments.v"
+    },
+    {
+      "source_line": 41,
+      "text": "/// because it inlines subschemas during generation.",
+      "file": "toolschema/source_comments.v"
+    },
+    {
+      "source_line": 42,
+      "text": "///",
+      "file": "toolschema/source_comments.v"
+    },
+    {
+      "source_line": 43,
+      "text": "/// A schema whose references cannot all be resolved is left exactly as it",
+      "file": "toolschema/source_comments.v"
+    },
+    {
+      "source_line": 44,
+      "text": "/// arrived, so a provider rejects it with a description of what is wrong",
+      "file": "toolschema/source_comments.v"
+    },
+    {
+      "source_line": 45,
+      "text": "/// instead of receiving something half-rewritten.",
+      "file": "toolschema/source_comments.v"
+    },
+    {
+      "source_line": 80,
+      "text": "// A self-referential schema, such as a tree node whose children",
+      "file": "toolschema/source_comments.v"
+    },
+    {
+      "source_line": 81,
+      "text": "// are trees, cannot be inlined to any finite depth; an empty",
+      "file": "toolschema/source_comments.v"
+    },
+    {
+      "source_line": 82,
+      "text": "// schema accepts anything, which is the closest available",
+      "file": "toolschema/source_comments.v"
+    },
+    {
+      "source_line": 83,
+      "text": "// approximation.",
+      "file": "toolschema/source_comments.v"
+    }
+  ],
+  "dependency_adapters": "docs/toolschema_adapters.md"
+}

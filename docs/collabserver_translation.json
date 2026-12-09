@@ -1,0 +1,163 @@
+{
+  "module": "collabserver",
+  "rank": 994,
+  "source_path": "crates/collab/src/lib.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "13dfe554f608beb3a6024a61a58090390532adf1",
+  "production_ranges": [
+    [
+      1,
+      321
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "from",
+      "rust_owner": "impl From<anyhow::Error> for Error",
+      "source_line": 36,
+      "file": "collabserver/server.v",
+      "symbols": [
+        "from_anyhow"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<sea_orm::error::DbErr> for Error",
+      "source_line": 42,
+      "file": "collabserver/server.v",
+      "symbols": [
+        "from_database"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<axum::Error> for Error",
+      "source_line": 48,
+      "file": "collabserver/server.v",
+      "symbols": [
+        "from_axum"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<axum::http::Error> for Error",
+      "source_line": 54,
+      "file": "collabserver/server.v",
+      "symbols": [
+        "from_http_error"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<serde_json::Error> for Error",
+      "source_line": 60,
+      "file": "collabserver/server.v",
+      "symbols": [
+        "from_json_error"
+      ]
+    },
+    {
+      "rust": "http",
+      "rust_owner": "impl Error",
+      "source_line": 66,
+      "file": "collabserver/server.v",
+      "symbols": [
+        "http"
+      ]
+    },
+    {
+      "rust": "into_response",
+      "rust_owner": "impl IntoResponse for Error",
+      "source_line": 72,
+      "file": "collabserver/server.v",
+      "symbols": [
+        "ServerError.into_response"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Debug for Error",
+      "source_line": 97,
+      "file": "collabserver/server.v",
+      "symbols": [
+        "ServerError.fmt_debug"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Display for Error",
+      "source_line": 107,
+      "file": "collabserver/server.v",
+      "symbols": [
+        "ServerError.msg"
+      ]
+    },
+    {
+      "rust": "zed_cloud_url",
+      "rust_owner": "impl Config",
+      "source_line": 143,
+      "file": "collabserver/server.v",
+      "symbols": [
+        "Config.zed_cloud_url"
+      ]
+    },
+    {
+      "rust": "is_collab",
+      "rust_owner": "impl ServiceMode",
+      "source_line": 188,
+      "file": "collabserver/server.v",
+      "symbols": [
+        "ServiceMode.is_collab"
+      ]
+    },
+    {
+      "rust": "is_api",
+      "rust_owner": "impl ServiceMode",
+      "source_line": 192,
+      "file": "collabserver/server.v",
+      "symbols": [
+        "ServiceMode.is_api"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl AppState",
+      "source_line": 209,
+      "file": "collabserver/server.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "build_blob_store_client",
+      "rust_owner": "free",
+      "source_line": 259,
+      "file": "collabserver/server.v",
+      "symbols": [
+        "build_blob_store_client"
+      ]
+    },
+    {
+      "rust": "build_kinesis_client",
+      "rust_owner": "free",
+      "source_line": 294,
+      "file": "collabserver/server.v",
+      "symbols": [
+        "build_kinesis_client"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 143,
+      "text": "/// Returns the base Zed Cloud URL.",
+      "file": "collabserver/source_comments.v"
+    },
+    {
+      "source_line": 178,
+      "text": "/// The service mode that collab should run in.",
+      "file": "collabserver/source_comments.v"
+    }
+  ],
+  "dependency_adapters": "docs/collabserver_adapters.md"
+}

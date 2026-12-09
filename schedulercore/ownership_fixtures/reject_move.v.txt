@@ -1,0 +1,10 @@
+module main
+import schedulercore
+fn take(value schedulercore.CallerLocation) schedulercore.CallerLocation { return value }
+fn read(value &schedulercore.CallerLocation) int { return value.file.len }
+fn main() {
+ value := schedulercore.CallerLocation{file: 'caller.v'.to_owned()}
+ moved := take(value)
+ println(moved.file)
+ println(value.file)
+}

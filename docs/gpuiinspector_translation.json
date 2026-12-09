@@ -1,0 +1,267 @@
+{
+  "module": "gpuiinspector",
+  "rank": 988,
+  "source_path": "crates/gpui/src/inspector.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "d353690e319e923fc783298c06c93cc000fe0bf4",
+  "production_ranges": [
+    [
+      1,
+      271
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "into",
+      "rust_owner": "impl Into<InspectorElementId> for &InspectorElementId",
+      "source_line": 13,
+      "file": "gpuiinspector/inspector.v",
+      "symbols": [
+        "InspectorElementId.into"
+      ]
+    },
+    {
+      "rust": "clone",
+      "rust_owner": "free",
+      "source_line": 40,
+      "file": "gpuiinspector/inspector.v",
+      "symbols": [
+        "InspectorElementPath.clone"
+      ]
+    },
+    {
+      "rust": "into",
+      "rust_owner": "free",
+      "source_line": 49,
+      "file": "gpuiinspector/inspector.v",
+      "symbols": [
+        "InspectorElementPath.into"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "free",
+      "source_line": 72,
+      "file": "gpuiinspector/inspector.v",
+      "symbols": [
+        "new_inspected_element"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "free",
+      "source_line": 81,
+      "file": "gpuiinspector/inspector.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "select",
+      "rust_owner": "free",
+      "source_line": 89,
+      "file": "gpuiinspector/inspector.v",
+      "symbols": [
+        "Inspector.select"
+      ]
+    },
+    {
+      "rust": "hover",
+      "rust_owner": "free",
+      "source_line": 94,
+      "file": "gpuiinspector/inspector.v",
+      "symbols": [
+        "Inspector.hover"
+      ]
+    },
+    {
+      "rust": "set_active_element_id",
+      "rust_owner": "free",
+      "source_line": 103,
+      "file": "gpuiinspector/inspector.v",
+      "symbols": [
+        "Inspector.set_active_element_id"
+      ]
+    },
+    {
+      "rust": "active_element_id",
+      "rust_owner": "free",
+      "source_line": 116,
+      "file": "gpuiinspector/inspector.v",
+      "symbols": [
+        "Inspector.active_element_id"
+      ]
+    },
+    {
+      "rust": "with_active_element_state",
+      "rust_owner": "free",
+      "source_line": 121,
+      "file": "gpuiinspector/inspector.v",
+      "symbols": [
+        "Inspector.with_active_element_state"
+      ]
+    },
+    {
+      "rust": "start_picking",
+      "rust_owner": "free",
+      "source_line": 147,
+      "file": "gpuiinspector/inspector.v",
+      "symbols": [
+        "Inspector.start_picking"
+      ]
+    },
+    {
+      "rust": "is_picking",
+      "rust_owner": "free",
+      "source_line": 152,
+      "file": "gpuiinspector/inspector.v",
+      "symbols": [
+        "Inspector.is_picking"
+      ]
+    },
+    {
+      "rust": "render_inspector_states",
+      "rust_owner": "free",
+      "source_line": 157,
+      "file": "gpuiinspector/inspector.v",
+      "symbols": [
+        "Inspector.render_inspector_states"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "free",
+      "source_line": 199,
+      "file": "gpuiinspector/inspector.v",
+      "symbols": [
+        "Inspector.render"
+      ]
+    },
+    {
+      "rust": "register",
+      "rust_owner": "free",
+      "source_line": 217,
+      "file": "gpuiinspector/inspector.v",
+      "symbols": [
+        "InspectorElementRegistry.register"
+      ]
+    },
+    {
+      "rust": "invoke",
+      "rust_owner": "free",
+      "source_line": 262,
+      "file": "gpuiinspector/inspector.v",
+      "symbols": [
+        "FunctionReflection.invoke"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "/// A unique identifier for an element that can be inspected.",
+      "file": "gpuiinspector/source_comments.v"
+    },
+    {
+      "source_line": 4,
+      "text": "/// Stable part of the ID.",
+      "file": "gpuiinspector/source_comments.v"
+    },
+    {
+      "source_line": 7,
+      "text": "/// Disambiguates elements that have the same path.",
+      "file": "gpuiinspector/source_comments.v"
+    },
+    {
+      "source_line": 28,
+      "text": "/// `GlobalElementId` qualified by source location of element construction.",
+      "file": "gpuiinspector/source_comments.v"
+    },
+    {
+      "source_line": 31,
+      "text": "/// The path to the nearest ancestor element that has an `ElementId`.",
+      "file": "gpuiinspector/source_comments.v"
+    },
+    {
+      "source_line": 34,
+      "text": "/// Source location where this element was constructed.",
+      "file": "gpuiinspector/source_comments.v"
+    },
+    {
+      "source_line": 54,
+      "text": "/// Function set on `App` to render the inspector UI.",
+      "file": "gpuiinspector/source_comments.v"
+    },
+    {
+      "source_line": 58,
+      "text": "/// Manages inspector state - which element is currently selected and whether the inspector is",
+      "file": "gpuiinspector/source_comments.v"
+    },
+    {
+      "source_line": 59,
+      "text": "/// in picking mode.",
+      "file": "gpuiinspector/source_comments.v"
+    },
+    {
+      "source_line": 116,
+      "text": "/// ID of the currently hovered or selected element.",
+      "file": "gpuiinspector/source_comments.v"
+    },
+    {
+      "source_line": 147,
+      "text": "/// Starts element picking mode, allowing the user to select elements by clicking.",
+      "file": "gpuiinspector/source_comments.v"
+    },
+    {
+      "source_line": 152,
+      "text": "/// Returns whether the inspector is currently in picking mode.",
+      "file": "gpuiinspector/source_comments.v"
+    },
+    {
+      "source_line": 157,
+      "text": "/// Renders elements for all registered inspector states of the active inspector element.",
+      "file": "gpuiinspector/source_comments.v"
+    },
+    {
+      "source_line": 242,
+      "text": "/// Provides definitions used by `#[derive_inspector_reflection]`.",
+      "file": "gpuiinspector/source_comments.v"
+    },
+    {
+      "source_line": 247,
+      "text": "/// Reification of a function that has the signature `fn some_fn(T) -> T`. Provides the name,",
+      "file": "gpuiinspector/source_comments.v"
+    },
+    {
+      "source_line": 248,
+      "text": "/// documentation, and ability to invoke the function.",
+      "file": "gpuiinspector/source_comments.v"
+    },
+    {
+      "source_line": 251,
+      "text": "/// The name of the function",
+      "file": "gpuiinspector/source_comments.v"
+    },
+    {
+      "source_line": 253,
+      "text": "/// The method",
+      "file": "gpuiinspector/source_comments.v"
+    },
+    {
+      "source_line": 255,
+      "text": "/// Documentation for the function",
+      "file": "gpuiinspector/source_comments.v"
+    },
+    {
+      "source_line": 257,
+      "text": "/// `PhantomData` for the type of the argument and result",
+      "file": "gpuiinspector/source_comments.v"
+    },
+    {
+      "source_line": 262,
+      "text": "/// Invoke this method on a value and return the result.",
+      "file": "gpuiinspector/source_comments.v"
+    }
+  ],
+  "dependency_adapters": "docs/gpuiinspector_adapters.md"
+}

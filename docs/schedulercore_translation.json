@@ -1,0 +1,490 @@
+{
+  "module": "schedulercore",
+  "rank": 981,
+  "source_path": "crates/scheduler/src/scheduler.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "6f83a6a139d9c52a00e3aac3419c1b3e0aa118cd",
+  "production_ranges": [
+    [
+      1,
+      266
+    ]
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "test_scheduler_created",
+      "source_line": 14,
+      "file": "schedulercore/scheduler.v",
+      "symbols": [
+        "test_scheduler_created"
+      ]
+    },
+    {
+      "rust_owner": "impl Priority",
+      "rust": "weight",
+      "source_line": 59,
+      "file": "schedulercore/scheduler.v",
+      "symbols": [
+        "weight"
+      ]
+    },
+    {
+      "rust_owner": "impl RunnableMeta",
+      "rust": "new_with_callers_location",
+      "source_line": 86,
+      "file": "schedulercore/scheduler.v",
+      "symbols": [
+        "new_with_callers_location"
+      ]
+    },
+    {
+      "rust_owner": "pub trait Scheduler: Send + Sync",
+      "rust": "block",
+      "source_line": 101,
+      "file": "schedulercore/scheduler.v",
+      "symbols": [
+        "scheduler_block"
+      ]
+    },
+    {
+      "rust_owner": "pub trait Scheduler: Send + Sync",
+      "rust": "schedule_local",
+      "source_line": 108,
+      "file": "schedulercore/scheduler.v",
+      "symbols": [
+        "schedule_local"
+      ]
+    },
+    {
+      "rust_owner": "pub trait Scheduler: Send + Sync",
+      "rust": "schedule_background_with_priority",
+      "source_line": 114,
+      "file": "schedulercore/scheduler.v",
+      "symbols": [
+        "schedule_background_with_priority"
+      ]
+    },
+    {
+      "rust_owner": "pub trait Scheduler: Send + Sync",
+      "rust": "spawn_realtime",
+      "source_line": 121,
+      "file": "schedulercore/scheduler.v",
+      "symbols": [
+        "spawn_realtime"
+      ]
+    },
+    {
+      "rust_owner": "pub trait Scheduler: Send + Sync",
+      "rust": "schedule_background",
+      "source_line": 124,
+      "file": "schedulercore/scheduler.v",
+      "symbols": [
+        "schedule_background"
+      ]
+    },
+    {
+      "rust_owner": "pub trait Scheduler: Send + Sync",
+      "rust": "timer",
+      "source_line": 130,
+      "file": "schedulercore/scheduler.v",
+      "symbols": [
+        "scheduler_timer"
+      ]
+    },
+    {
+      "rust_owner": "pub trait Scheduler: Send + Sync",
+      "rust": "clock",
+      "source_line": 131,
+      "file": "schedulercore/scheduler.v",
+      "symbols": [
+        "scheduler_clock"
+      ]
+    },
+    {
+      "rust_owner": "pub trait Scheduler: Send + Sync",
+      "rust": "spawn_dedicated",
+      "source_line": 133,
+      "file": "schedulercore/scheduler.v",
+      "symbols": [
+        "scheduler_spawn_dedicated"
+      ]
+    },
+    {
+      "rust_owner": "pub trait Scheduler: Send + Sync",
+      "rust": "as_test",
+      "source_line": 158,
+      "file": "schedulercore/scheduler.v",
+      "symbols": [
+        "as_test"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "spawn_dedicated_thread",
+      "source_line": 163,
+      "file": "schedulercore/scheduler.v",
+      "symbols": [
+        "spawn_dedicated_thread"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "spawn_dedicated_os_thread",
+      "source_line": 221,
+      "file": "schedulercore/scheduler.v",
+      "symbols": [
+        "spawn_dedicated_os_thread"
+      ]
+    },
+    {
+      "rust_owner": "impl SessionId",
+      "rust": "new",
+      "source_line": 244,
+      "file": "schedulercore/scheduler.v",
+      "symbols": [
+        "new_session_id"
+      ]
+    },
+    {
+      "rust_owner": "impl Timer",
+      "rust": "new",
+      "source_line": 252,
+      "file": "schedulercore/scheduler.v",
+      "symbols": [
+        "new_timer"
+      ]
+    },
+    {
+      "rust_owner": "impl Future for Timer",
+      "rust": "poll",
+      "source_line": 260,
+      "file": "schedulercore/scheduler.v",
+      "symbols": [
+        "poll"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 14,
+      "text": "/// Whether this process has created a [`TestScheduler`]."
+    },
+    {
+      "source_line": 15,
+      "text": "///"
+    },
+    {
+      "source_line": 16,
+      "text": "/// Test harnesses create one before the test body runs, and applications never"
+    },
+    {
+      "source_line": 17,
+      "text": "/// do. Code with no executor at hand, such as expensive data-structure invariant"
+    },
+    {
+      "source_line": 18,
+      "text": "/// checks, can use this to run only in test processes. Code that has an"
+    },
+    {
+      "source_line": 19,
+      "text": "/// executor should prefer [`BackgroundExecutor::is_test`], which is correct per"
+    },
+    {
+      "source_line": 20,
+      "text": "/// executor."
+    },
+    {
+      "source_line": 37,
+      "text": "/// Task priority for background tasks."
+    },
+    {
+      "source_line": 38,
+      "text": "///"
+    },
+    {
+      "source_line": 39,
+      "text": "/// Higher priority tasks are more likely to be scheduled before lower priority tasks,"
+    },
+    {
+      "source_line": 40,
+      "text": "/// but this is not a strict guarantee - the scheduler may interleave tasks of different"
+    },
+    {
+      "source_line": 41,
+      "text": "/// priorities to prevent starvation."
+    },
+    {
+      "source_line": 45,
+      "text": "/// Realtime priority"
+    },
+    {
+      "source_line": 46,
+      "text": "///"
+    },
+    {
+      "source_line": 47,
+      "text": "/// Spawning a task with this priority will spin it off on a separate thread dedicated just to that task. Only use for audio."
+    },
+    {
+      "source_line": 49,
+      "text": "/// High priority - use for tasks critical to user experience/responsiveness."
+    },
+    {
+      "source_line": 51,
+      "text": "/// Medium priority - suitable for most use cases."
+    },
+    {
+      "source_line": 54,
+      "text": "/// Low priority - use for background work that can be deprioritized."
+    },
+    {
+      "source_line": 59,
+      "text": "/// Returns the relative probability weight for this priority level."
+    },
+    {
+      "source_line": 60,
+      "text": "/// Used by schedulers to determine task selection probability."
+    },
+    {
+      "source_line": 66,
+      "text": "// realtime priorities are not considered for probability scheduling"
+    },
+    {
+      "source_line": 75,
+      "text": "/// Metadata attached to runnables for debugging and profiling."
+    },
+    {
+      "source_line": 78,
+      "text": "/// The source location where the task was spawned."
+    },
+    {
+      "source_line": 80,
+      "text": "/// The moment the task was spawned."
+    },
+    {
+      "source_line": 95,
+      "text": "/// Block until the given future completes or timeout occurs."
+    },
+    {
+      "source_line": 96,
+      "text": "///"
+    },
+    {
+      "source_line": 97,
+      "text": "/// Returns `true` if the future completed, `false` if it timed out."
+    },
+    {
+      "source_line": 98,
+      "text": "/// The future is passed as a pinned mutable reference so the caller"
+    },
+    {
+      "source_line": 99,
+      "text": "/// retains ownership and can continue polling or return it on timeout."
+    },
+    {
+      "source_line": 108,
+      "text": "/// Schedule a runnable on the local (session-pinned) queue for `session_id`."
+    },
+    {
+      "source_line": 109,
+      "text": "/// Runnables scheduled here run in order on whichever thread drains the"
+    },
+    {
+      "source_line": 110,
+      "text": "/// session \u2014 the main thread for ordinary sessions, or a dedicated OS"
+    },
+    {
+      "source_line": 111,
+      "text": "/// thread for sessions created via `spawn_dedicated_thread`."
+    },
+    {
+      "source_line": 114,
+      "text": "/// Schedule a background task with the given priority."
+    },
+    {
+      "source_line": 121,
+      "text": "/// Spawn a closure on a dedicated realtime thread for audio processing."
+    },
+    {
+      "source_line": 124,
+      "text": "/// Schedule a background task with default (medium) priority."
+    },
+    {
+      "source_line": 133,
+      "text": "/// Spawn a closure on a fresh session pinned to its own [`LocalExecutor`]."
+    },
+    {
+      "source_line": 134,
+      "text": "///"
+    },
+    {
+      "source_line": 135,
+      "text": "/// `PlatformScheduler` runs the closure on a new OS thread (see"
+    },
+    {
+      "source_line": 136,
+      "text": "/// [`spawn_dedicated_thread`]). `TestScheduler` runs it on the test"
+    },
+    {
+      "source_line": 137,
+      "text": "/// scheduler's loop alongside everything else so determinism under"
+    },
+    {
+      "source_line": 138,
+      "text": "/// `TestScheduler::many` is preserved."
+    },
+    {
+      "source_line": 139,
+      "text": "///"
+    },
+    {
+      "source_line": 140,
+      "text": "/// This is the dyn-safe entry point: the closure's output is type-erased"
+    },
+    {
+      "source_line": 141,
+      "text": "/// as `Box<dyn Any + Send + Sync>` so the trait stays object-safe."
+    },
+    {
+      "source_line": 142,
+      "text": "/// Callers typically reach for the type-safe wrappers on"
+    },
+    {
+      "source_line": 143,
+      "text": "/// [`LocalExecutor::spawn_dedicated`] and"
+    },
+    {
+      "source_line": 144,
+      "text": "/// [`BackgroundExecutor::spawn_dedicated`], which compose this method"
+    },
+    {
+      "source_line": 145,
+      "text": "/// with [`Task::downcast`] to recover the closure's concrete return type."
+    },
+    {
+      "source_line": 163,
+      "text": "/// Spawn work on a fresh OS thread that's exclusive to the returned task and"
+    },
+    {
+      "source_line": 164,
+      "text": "/// anything spawned on the executor it provides. Blocking syscalls inside that"
+    },
+    {
+      "source_line": 165,
+      "text": "/// work don't disturb any other executor in the process."
+    },
+    {
+      "source_line": 166,
+      "text": "///"
+    },
+    {
+      "source_line": 167,
+      "text": "/// `f` is called on the dedicated thread with a [`LocalExecutor`] pinned"
+    },
+    {
+      "source_line": 168,
+      "text": "/// to it. The future `f` returns may freely be `!Send`. The returned `Task`"
+    },
+    {
+      "source_line": 169,
+      "text": "/// resolves to that future's output: dropping it cancels the root, but"
+    },
+    {
+      "source_line": 170,
+      "text": "/// detached children keep running until they finish. The thread shuts down"
+    },
+    {
+      "source_line": 171,
+      "text": "/// once the executor and every task on it are gone."
+    },
+    {
+      "source_line": 172,
+      "text": "///"
+    },
+    {
+      "source_line": 173,
+      "text": "/// This function never blocks: the returned task starts as an asynchronous"
+    },
+    {
+      "source_line": 174,
+      "text": "/// rendezvous that resolves to the root task's handle once the dedicated"
+    },
+    {
+      "source_line": 175,
+      "text": "/// thread has spawned it, and behaves like that handle from then on. That"
+    },
+    {
+      "source_line": 176,
+      "text": "/// makes it safe to call from threads that must not block, such as the web"
+    },
+    {
+      "source_line": 177,
+      "text": "/// main thread. On wasm targets the thread is a web worker and requires the"
+    },
+    {
+      "source_line": 178,
+      "text": "/// `wasm-threads` cargo feature (and a shared-memory build); without it this"
+    },
+    {
+      "source_line": 179,
+      "text": "/// panics. Spawning a worker is far more expensive than an OS thread \u2014"
+    },
+    {
+      "source_line": 180,
+      "text": "/// module instantiation plus a fresh function table \u2014 so on the web treat a"
+    },
+    {
+      "source_line": 181,
+      "text": "/// dedicated session as a long-lived place to send work, not a per-job"
+    },
+    {
+      "source_line": 182,
+      "text": "/// convenience."
+    },
+    {
+      "source_line": 183,
+      "text": "///"
+    },
+    {
+      "source_line": 184,
+      "text": "/// The caller is responsible for supplying a `session_id` that's distinct from"
+    },
+    {
+      "source_line": 185,
+      "text": "/// every other live session on `scheduler`. Concrete schedulers typically wrap"
+    },
+    {
+      "source_line": 186,
+      "text": "/// this in an inherent method that allocates the id from their own counter."
+    },
+    {
+      "source_line": 205,
+      "text": "// If the caller already dropped or detached the rendezvous task,"
+    },
+    {
+      "source_line": 206,
+      "text": "// delivery applies that disposition to the root task here."
+    },
+    {
+      "source_line": 208,
+      "text": "// After this drop, every strong reference to the runnable sender"
+    },
+    {
+      "source_line": 209,
+      "text": "// lives inside a spawned task or a user-held executor clone. The"
+    },
+    {
+      "source_line": 210,
+      "text": "// recv loop exits once all of those are gone."
+    }
+  ],
+  "v_files": [
+    "schedulercore/scheduler.v",
+    "schedulercore/source_comments.v"
+  ],
+  "status": "completed",
+  "validation": {
+    "receipt": "docs/top1000_tail20_schedulercore_validation.json"
+  }
+}

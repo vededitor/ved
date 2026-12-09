@@ -1,0 +1,135 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 1eb34bd",
+    "revision": "1eb34bd6a8e4f536f27c0c162b6bcd378daaa653",
+    "upstream_modified": false,
+    "executable_sha256": "5b7e37d43da6cba7357028518e98949e26b98f0e7cfe4e4d65e754a65bf5c9ec"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 997,
+      "module": "cargolocator",
+      "source_path": "crates/project/src/debugger/locators/cargo.rs",
+      "source_blob": "e68d38a821f0ab0171e31e68b53617039c6aca72",
+      "production_functions": 5,
+      "production_comments": 3,
+      "production_lines": 238,
+      "file_sha256": {
+        "cargolocator/cargo.v": "66796a47ce3a9defc383432defb539a86af064aa59f3dfe1566911daac1ccf2d",
+        "cargolocator/cargo_test.v": "622114a08a0d41e15fd12297e7f2ab08f447dd6ffe413cea759cd5bbe2e50cc9",
+        "cargolocator/source_comments.v": "29b980c1f0aba5989d7548b925e8bb4e5e0f4dd34f5ad3e9b72eadc555399a1b"
+      },
+      "checks": [
+        {
+          "label": "cargolocator_production",
+          "exit_code": 0,
+          "seconds": 6.72,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "cargolocator_cargo_test_compile",
+          "exit_code": 0,
+          "seconds": 9.859,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "cargolocator_cargo_test_run",
+          "exit_code": 0,
+          "seconds": 0.007,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 2,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 0,
+      "ownership_rejections": 0,
+      "status": "passed"
+    },
+    {
+      "rank": 1000,
+      "module": "releasechannel",
+      "source_path": "crates/release_channel/src/lib.rs",
+      "source_blob": "c79ca14b74299b4f62f2e7c860e36c366f1f09c5",
+      "production_functions": 22,
+      "production_comments": 41,
+      "production_lines": 282,
+      "file_sha256": {
+        "releasechannel/ownership_fixtures/positive_owned_sha_clone.v.txt": "c6a094a02f4ab0c65541c8a4919dc3971c25392a1c0f387cfa263a8220eef25f",
+        "releasechannel/ownership_fixtures/reject_owned_sha_reuse.v.txt": "01feaf4a2fa109b8ed799365707238428eda9fea52d3690b58528f9627ef4bd3",
+        "releasechannel/release_channel.v": "290fda9d260720f9a9dc968a157680ddeea1fa4791ab257ff45ff9220edfa3ff",
+        "releasechannel/release_channel_test.v": "6d208612cd12e2e5a82f976f878994553f0b5fce52fd6362375e9599a3298489",
+        "releasechannel/source_comments.v": "6590ee66e6ed2a09e96dc9b513774349e6f5d5788f95b28e8194402db62e4ecf"
+      },
+      "checks": [
+        {
+          "label": "releasechannel_production",
+          "exit_code": 0,
+          "seconds": 5.53,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "releasechannel_release_channel_test_compile",
+          "exit_code": 0,
+          "seconds": 4.166,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "releasechannel_release_channel_test_run",
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "releasechannel_positive_owned_sha_clone_compile",
+          "exit_code": 0,
+          "seconds": 2.905,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "releasechannel_positive_owned_sha_clone_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "releasechannel_reject_owned_sha_reuse_compile",
+          "exit_code": 1,
+          "seconds": 0.413,
+          "log_sha256": "5b50d95ccbe1d0c608a90bb39b0e5c627957ac154f3eafc6afb6f79f04a058f3",
+          "expected_ownership_diagnostic": "build/top1000_tail20_validation/cargolocator_releasechannel/releasechannel_reject_owned_sha_reuse.v:7:9: error: use of moved value: `sha`; move occurs because `sha` has type `releasechannel.AppCommitSha`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 2,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_tail20.py": "151f0fa1005a5cb693e4400cdb49dc30d443917e1d8b4d2849ff5f48aecf224d",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_tail20_selection.json": "d47c0f036aed954f936ba1ca19d4e46781100c0daf3a6576ce796c74b620584c",
+    "docs/cargolocator_translation.json": "f1ea0469db5bf8b42099d25671b8d09127288ca212ddcb20bfd51fcacfd38252",
+    "docs/releasechannel_translation.json": "a07f693eec20b654bcc98bd4ae4294f14fea282000ad80614727ef802cead22d"
+  }
+}

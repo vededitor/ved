@@ -1,0 +1,104 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 1eb34bd",
+    "revision": "1eb34bd6a8e4f536f27c0c162b6bcd378daaa653",
+    "upstream_modified": false,
+    "executable_sha256": "5b7e37d43da6cba7357028518e98949e26b98f0e7cfe4e4d65e754a65bf5c9ec"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 981,
+      "module": "schedulercore",
+      "source_path": "crates/scheduler/src/scheduler.rs",
+      "source_blob": "6f83a6a139d9c52a00e3aac3419c1b3e0aa118cd",
+      "production_functions": 17,
+      "production_comments": 78,
+      "production_lines": 266,
+      "file_sha256": {
+        "schedulercore/ownership_fixtures/positive.v.txt": "4b447c38a1d17f7ac8bd5f62ea82d0b8cc3c291529a8c9fb1d5a7ea20e7f3a40",
+        "schedulercore/ownership_fixtures/reject_move.v.txt": "1f112c5d86053e246bf83cf32193d4557b4614f4130ab318a7f36dc234430995",
+        "schedulercore/process_state.c": "fcb4e3120d8dc9703d81299df20e1ac80c000e2ac5f512c466e285da9edb67f7",
+        "schedulercore/process_state.h": "0470451066d83660f5f686efe6d8c082f0fe081f56870d888f3a11e7ef204f4a",
+        "schedulercore/scheduler.v": "e2bb8e970619cef3a8909bf2ffc8d7ebd9a6e60811609ea97c582587844610b8",
+        "schedulercore/scheduler_test.v": "194e9b5506a8fd751fe868d65129d35ab5eb7f5c46bce1ee44e5b1ba89a8a665",
+        "schedulercore/source_comments.v": "439ff79738b6aaccdbf28a8ba0458169585011b6eec35899730e3c37f71ac911"
+      },
+      "checks": [
+        {
+          "label": "schedulercore_production",
+          "exit_code": 0,
+          "seconds": 3.842,
+          "log_sha256": "1301ca3f40cab16fdd896ffdc6954acc56a7887ecc1fe2a6dd1c1c3841078470"
+        },
+        {
+          "label": "schedulercore_scheduler_test_compile",
+          "exit_code": 0,
+          "seconds": 4.566,
+          "log_sha256": "bd00e2fd6bab3fc577689290a7386eace4806ee3136da08f4da3bf9d3430b902"
+        },
+        {
+          "label": "schedulercore_scheduler_test_run",
+          "exit_code": 0,
+          "seconds": 0.004,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "schedulercore_positive_compile",
+          "exit_code": 0,
+          "seconds": 3.347,
+          "log_sha256": "1301ca3f40cab16fdd896ffdc6954acc56a7887ecc1fe2a6dd1c1c3841078470"
+        },
+        {
+          "label": "schedulercore_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "schedulercore_reject_move_compile",
+          "exit_code": 1,
+          "seconds": 0.541,
+          "log_sha256": "8d778fcf50feb40aa62ade7028cf7a1c40656da480686d733ea1b5dc1f6b15ea",
+          "expected_ownership_diagnostic": "build/top1000_tail20_validation/schedulercore/schedulercore_reject_move.v:9:10: error: use of moved value: `value.file`; move occurs because `value.file` has type `string`, which does not implement `Copy`; value moved into function `take`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {
+        "schedulerexecutor/adapters.v": "18195086c9d2f62885d51a953a0b773405697feb24e989ac0c0ecc7169d776a7",
+        "schedulerexecutor/comments.v": "f7081395e49e9cb812f52e82dd579df1baa81bcfb47be07a0058c4b8868d0c72",
+        "schedulerexecutor/executors.v": "819fc91e9870af63329aed47c0944872216d05445be0a3efaf1b7e136a985674",
+        "schedulerexecutor/rendezvous.v": "e69e0673a1322658d027e0513c2a8a835da00b8922e1b44ac2a557b3210e1980",
+        "schedulerexecutor/tasks.v": "e4ba74be23d9f54a9662f2fb51b46771b62e772b57a2cb5c672a63a372a41c2d",
+        "schedulerexecutor/thread_guard.v": "5cbf5ed5b8155a3ebab8873fec3871c39ccced3130219918e5a15764b851d147"
+      },
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_tail20.py": "151f0fa1005a5cb693e4400cdb49dc30d443917e1d8b4d2849ff5f48aecf224d",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_tail20_selection.json": "d47c0f036aed954f936ba1ca19d4e46781100c0daf3a6576ce796c74b620584c",
+    "docs/schedulercore_translation.json": "e687f0a85699a2c49651615dd8b54ec6e5ae2507e57545bc9368f0fc3947ba48"
+  }
+}

@@ -1,0 +1,8 @@
+module main
+import releasechannel
+fn consume(sha releasechannel.AppCommitSha) { assert sha.full() == 'abcdef12' }
+fn main() {
+	sha := releasechannel.new_commit_sha('abcdef12'.to_owned())
+	consume(sha)
+	assert sha.short() == 'abcdef1'
+}

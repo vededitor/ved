@@ -1,0 +1,85 @@
+{
+  "rank": 997,
+  "module": "cargolocator",
+  "source": "crates/project/src/debugger/locators/cargo.rs",
+  "source_path": "crates/project/src/debugger/locators/cargo.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_sha256": "ba6a8557b4ebe2d6582bf90fa17a35cdf5e980e8724ce9c53e5b9cd251dfd296",
+  "source_blob": "e68d38a821f0ab0171e31e68b53617039c6aca72",
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "rust": "find_best_executable",
+      "rust_owner": "free",
+      "source_line": 13,
+      "file": "cargolocator/cargo.v",
+      "symbols": [
+        "find_best_executable"
+      ]
+    },
+    {
+      "rust": "name",
+      "rust_owner": "impl DapLocator for CargoLocator",
+      "source_line": 59,
+      "file": "cargolocator/cargo.v",
+      "symbols": [
+        "name"
+      ]
+    },
+    {
+      "rust": "create_scenario",
+      "rust_owner": "impl DapLocator for CargoLocator",
+      "source_line": 62,
+      "file": "cargolocator/cargo.v",
+      "symbols": [
+        "create_scenario"
+      ]
+    },
+    {
+      "rust": "run",
+      "rust_owner": "impl DapLocator for CargoLocator",
+      "source_line": 116,
+      "file": "cargolocator/cargo.v",
+      "symbols": [
+        "run",
+        "parse_executables"
+      ]
+    },
+    {
+      "rust": "build_test_binary_args",
+      "rust_owner": "free",
+      "source_line": 222,
+      "file": "cargolocator/cargo.v",
+      "symbols": [
+        "build_test_binary_args"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "text": "// Append `--exact` only if we can be sure the name is fully",
+      "line": 228,
+      "file": "cargolocator/source_comments.v"
+    },
+    {
+      "text": "// qualified. Runnables produced from tree-sitter are not qualified",
+      "line": 229,
+      "file": "cargolocator/source_comments.v"
+    },
+    {
+      "text": "// (see #51810).",
+      "line": 230,
+      "file": "cargolocator/source_comments.v"
+    }
+  ],
+  "production_function_count": 5,
+  "production_comment_count": 3,
+  "production_ranges": [
+    [
+      1,
+      238
+    ]
+  ],
+  "ownership": "Owned values move; read access uses references; retained independent values clone. Entity identities use actual sync.arc handles.",
+  "adapter_guide": "docs/cargolocator_adapters.md"
+}

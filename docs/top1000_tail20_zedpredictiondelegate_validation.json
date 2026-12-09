@@ -1,0 +1,133 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 1eb34bd",
+    "revision": "1eb34bd6a8e4f536f27c0c162b6bcd378daaa653",
+    "upstream_modified": false,
+    "executable_sha256": "5b7e37d43da6cba7357028518e98949e26b98f0e7cfe4e4d65e754a65bf5c9ec"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 998,
+      "module": "zedpredictiondelegate",
+      "source_path": "crates/edit_prediction/src/zed_edit_prediction_delegate.rs",
+      "source_blob": "9b4bd1a0ede7facc9b1b3231ba43c209826cfece",
+      "production_functions": 17,
+      "production_comments": 0,
+      "production_lines": 283,
+      "file_sha256": {
+        "zedpredictiondelegate/delegate.v": "5284ac2d616752d53e60ffc0b3e79623a0d2cbc72146aa265aa386419af236d5",
+        "zedpredictiondelegate/delegate_test.v": "7146a0dc8e2560e0d8340f62b33d36857d356b3830545dde689c7639ddcf6f09",
+        "zedpredictiondelegate/host_test.v": "bf5f4f1c6572a11b59dd8033dfacb73b1ec121f63ddfd4eb4a887df4855b4be3",
+        "zedpredictiondelegate/missing_host.v": "04bbf1f5d6b802f2006fded4118a5db4242e60d2ea19bf4630d743f7e84c6b92",
+        "zedpredictiondelegate/ownership_fixtures/positive_entity_clone.v.txt": "5d0b5e1219ccebb0341327af1ddc5a4ca87aa4f37e6e357dfac2d177d7e4f142",
+        "zedpredictiondelegate/ownership_fixtures/reject_entity_reuse.v.txt": "45b6bfbaa0201b664a6d16d37d50b56085c4654ca43bb4bbfadd9a9adcaed601",
+        "zedpredictiondelegate/source_comments.v": "224d326e39005ff187593a2b6b2a916c3b614b38e2581e3d81718cd10f7940dc"
+      },
+      "checks": [
+        {
+          "label": "zedpredictiondelegate_production",
+          "exit_code": 0,
+          "seconds": 3.177,
+          "log_sha256": "8c2ed620043835effa05e8b7a0935ab1996f786197c782d767901f497affb8d6"
+        },
+        {
+          "label": "zedpredictiondelegate_delegate_test_compile",
+          "exit_code": 0,
+          "seconds": 3.088,
+          "log_sha256": "8c2ed620043835effa05e8b7a0935ab1996f786197c782d767901f497affb8d6"
+        },
+        {
+          "label": "zedpredictiondelegate_delegate_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "zedpredictiondelegate_delegate_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 7.134,
+          "log_sha256": "8c2ed620043835effa05e8b7a0935ab1996f786197c782d767901f497affb8d6"
+        },
+        {
+          "label": "zedpredictiondelegate_delegate_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.009,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "zedpredictiondelegate_host_test_compile",
+          "exit_code": 0,
+          "seconds": 2.724,
+          "log_sha256": "5a9a19ec0fa15400c294531ed09e33ae8a51d663d83429fa61af5e71eb1faaef"
+        },
+        {
+          "label": "zedpredictiondelegate_host_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "zedpredictiondelegate_host_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 6.186,
+          "log_sha256": "5a9a19ec0fa15400c294531ed09e33ae8a51d663d83429fa61af5e71eb1faaef"
+        },
+        {
+          "label": "zedpredictiondelegate_host_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.007,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "zedpredictiondelegate_positive_entity_clone_compile",
+          "exit_code": 0,
+          "seconds": 2.672,
+          "log_sha256": "8c2ed620043835effa05e8b7a0935ab1996f786197c782d767901f497affb8d6"
+        },
+        {
+          "label": "zedpredictiondelegate_positive_entity_clone_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "zedpredictiondelegate_reject_entity_reuse_compile",
+          "exit_code": 1,
+          "seconds": 0.309,
+          "log_sha256": "a06b8eca561e3c22747b503586ce4ea8821189523a135f8e368f5b621b40fa6b",
+          "expected_ownership_diagnostic": "build/top1000_tail20_validation/zedpredictiondelegate/zedpredictiondelegate_reject_entity_reuse.v:7:9: error: use of moved value: `entity`; move occurs because `entity` has type `zedpredictiondelegate.Entity`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_tail20.py": "151f0fa1005a5cb693e4400cdb49dc30d443917e1d8b4d2849ff5f48aecf224d",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_tail20_selection.json": "d47c0f036aed954f936ba1ca19d4e46781100c0daf3a6576ce796c74b620584c",
+    "docs/zedpredictiondelegate_translation.json": "dfb5593cf29c61e4c6786c9d3af2712a5fb3cf4bae40b9bbccc9a536cdff0887"
+  }
+}

@@ -1,0 +1,8 @@
+module main
+import uilistheader
+fn main() {
+ header := uilistheader.new('owned'.to_owned())
+ tree := header.render(&uilistheader.Settings{})
+ assert tree.id == 'owned'
+ assert tree.children.len == 1
+}

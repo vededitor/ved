@@ -1,0 +1,10 @@
+module main
+import gpuipublishplan
+fn main() {
+ repository := gpuipublishplan.workspace()
+ name := 'collections'.to_owned()
+ info := repository.publish_info(&name)
+ moved := info
+ println(info.original_name)
+ println(moved.original_name)
+}

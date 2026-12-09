@@ -19,7 +19,7 @@ fn (mut host TestSystemHost) read_link(path &string) !string {
 	return if path.contains('card1') { '/devices/0000:02:00.0' } else { '/devices/0000:01:00.0' }
 }
 fn (mut host TestSystemHost) read_file(path &string) !string {
-	if path.ends_with('/version') { return ' 1.0\n' }
+	if path.ends_with('/version') { return '\u00a0\u20001.0\u3000\n' }
 	if path.ends_with('/vendor') { return '0x1002\n' }
 	return '0x7340\n'
 }
@@ -30,6 +30,8 @@ fn (mut host TestSystemHost) pci_database() !PciDatabase {
 fn test_pci_parser_and_bundle_precedence() {
 	valid := ' 0x7340\n'
 	assert parse_pci_id(&valid) or { panic(err) } == 0x7340
+	unicode_whitespace := '\u00a0\u0085\u20000x7340\u3000'
+	assert parse_pci_id(&unicode_whitespace) or { panic(err) } == 0x7340
 	for invalid in ['7340', '0X7340', '0x123', '0x12345', '0xzzzz'] {
 		if _ := parse_pci_id(&invalid) { assert false }
 	}

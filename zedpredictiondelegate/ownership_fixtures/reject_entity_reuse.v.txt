@@ -1,0 +1,8 @@
+module main
+import zedpredictiondelegate
+fn consume(entity zedpredictiondelegate.Entity) { assert entity.id() == 42 }
+fn main() {
+	entity := zedpredictiondelegate.new_entity(42)
+	consume(entity)
+	assert entity.id() == 42
+}

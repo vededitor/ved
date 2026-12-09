@@ -5,6 +5,9 @@ module systemspecs
 import os
 import strconv
 
+// Rust str::trim uses Unicode White_Space; V trim_space only covers ASCII.
+const rust_whitespace = '\t\n\v\f\r \u0085\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000'
+
 // Copies system specifications to the clipboard for bug reports.
 pub struct CopySystemSpecsIntoClipboard {}
 
@@ -186,21 +189,19 @@ pub fn read_gpu_info_from_sys_class_drm(mut host SystemHost) ![]GpuInfo {
 	for entry in entries {
 		device_path := os.join_path(drm_path, entry, 'device')
 		device_link := host.read_link(&device_path) or { continue }
-		pci_address := os.file_name(device_link).trim_space()
+		pci_address := os.file_name(device_link).trim(rust_whitespace)
 		device_id_path := os.join_path(device_path, 'device')
 		device_pci_id := read_pci_id_from_path(&device_id_path, mut host) or { continue }
 		vendor_id_path := os.join_path(device_path, 'vendor')
 		vendor_pci_id := read_pci_id_from_path(&vendor_id_path, mut host) or { continue }
 		driver_path := os.join_path(device_path, 'driver')
 		mut driver_name := ?string(none)
-		if driver_link := host.read_link(&driver_path) {
-			name := os.file_name(driver_link).trim_space()
-			driver_name = name
-		}
 		mut driver_version := ?string(none)
-		if name := driver_name {
+		if driver_link := host.read_link(&driver_path) {
+			name := os.file_name(driver_link).trim(rust_whitespace)
 			version_path := '/sys/module/${name}/version'
-			if version := host.read_file(&version_path) { driver_version = version.trim_space() }
+			if version := host.read_file(&version_path) { driver_version = version.trim(rust_whitespace) }
+			driver_name = name
 		}
 		mut already_found := false
 		for index in 0 .. gpus.len {
@@ -235,7 +236,7 @@ pub fn read_pci_id_from_path(path &string, mut host SystemHost) !u16 {
 }
 
 pub fn parse_pci_id(id &string) !u16 {
-	trimmed := id.trim_space()
+	trimmed := id.trim(rust_whitespace)
 	if !trimmed.starts_with('0x') { return error('${*id}: Not a device ID') }
 	digits := trimmed[2..]
 	if digits.len != 4 { return error('Not a device id, expected 4 digits, found ${digits.len}') }

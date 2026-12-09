@@ -1,0 +1,246 @@
+{
+  "module": "agenttools",
+  "rank": 990,
+  "source_path": "crates/agent/src/tools.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "9b37432bfa8542abafc2ac54d2f659dc401fde63",
+  "production_ranges": [
+    [
+      1,
+      244
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "deserialize_maybe_stringified",
+      "rust_owner": "free",
+      "source_line": 43,
+      "file": "agenttools/tools.v",
+      "symbols": [
+        "deserialize_maybe_stringified"
+      ]
+    },
+    {
+      "rust": "to_custom_error",
+      "rust_owner": "free",
+      "source_line": 51,
+      "file": "agenttools/tools.v",
+      "symbols": [
+        "to_custom_error"
+      ]
+    },
+    {
+      "rust": "str_eq",
+      "rust_owner": "free",
+      "source_line": 110,
+      "file": "agenttools/tools.v",
+      "symbols": [
+        "str_eq",
+        "validate_tool_names"
+      ]
+    },
+    {
+      "rust": "tool_supports_provider",
+      "rust_owner": "free",
+      "source_line": 140,
+      "file": "agenttools/tools.v",
+      "symbols": [
+        "tool_supports_provider"
+      ]
+    },
+    {
+      "rust": "tool_allowed_in_restricted_mode",
+      "rust_owner": "free",
+      "source_line": 150,
+      "file": "agenttools/tools.v",
+      "symbols": [
+        "tool_allowed_in_restricted_mode"
+      ]
+    },
+    {
+      "rust": "built_in_tools",
+      "rust_owner": "free",
+      "source_line": 162,
+      "file": "agenttools/tools.v",
+      "symbols": [
+        "built_in_tools"
+      ]
+    },
+    {
+      "rust": "language_model_tool",
+      "rust_owner": "free",
+      "source_line": 164,
+      "file": "agenttools/tools.v",
+      "symbols": [
+        "language_model_tool"
+      ]
+    },
+    {
+      "rust": "tool_feature_flag_enabled",
+      "rust_owner": "free",
+      "source_line": 226,
+      "file": "agenttools/tools.v",
+      "symbols": [
+        "tool_feature_flag_enabled"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 43,
+      "text": "/// Deserialize a value that may have been provided as a JSON-encoded string",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 44,
+      "text": "/// instead of the structured value. Some models occasionally stringify nested",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 45,
+      "text": "/// arguments, so we accept either form.",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 104,
+      "text": "/// Every built-in tool name, determined at compile time.",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 140,
+      "text": "/// Returns whether the tool with the given name supports the given provider.",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 150,
+      "text": "/// Returns whether the tool with the given name may be provided to an",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 151,
+      "text": "/// agent in a restricted workspace. Unknown tools (e.g. MCP tools) are",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 152,
+      "text": "/// considered allowed.",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 162,
+      "text": "/// A list of all built-in tools",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 184,
+      "text": "// Adding a tool here (and constructing it in `Thread::add_default_tools`) is",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 185,
+      "text": "// not enough to make the model actually receive it. Three further gates will",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 186,
+      "text": "// silently drop the tool rather than fail to compile:",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 187,
+      "text": "//",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 188,
+      "text": "// 1. `assets/settings/default.json`: the `write` and `ask` agent profiles each",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 189,
+      "text": "//    carry an explicit `tools` allowlist. `Thread::enabled_tools` filters out",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 190,
+      "text": "//    any tool not present there with value `true`, so it never reaches the",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 191,
+      "text": "//    model.",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 192,
+      "text": "// 2. `test_all_tools_are_in_tool_info_or_excluded` in",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 193,
+      "text": "//    `crates/settings_ui/src/pages/tool_permissions_setup.rs`: every tool must",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 194,
+      "text": "//    be in the permission-UI `TOOLS` list (if it calls",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 195,
+      "text": "//    `decide_permission_from_settings`) or in `EXCLUDED_TOOLS`.",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 196,
+      "text": "// 3. `tool_feature_flag_enabled`: some tools are gated behind a feature flag and",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 197,
+      "text": "//    are dropped unless it is active. The agent-profile UI uses the same gate so",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 198,
+      "text": "//    it never offers a tool the agent can't actually use.",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 226,
+      "text": "/// Some built-in tools are gated behind a feature flag and only become usable",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 227,
+      "text": "/// once that flag is active. Tools without a flag are always available.",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 228,
+      "text": "///",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 229,
+      "text": "/// This is the single source of truth for that gating: `Thread::enabled_tools`",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 230,
+      "text": "/// uses it to decide what the model receives, and the agent-profile",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 231,
+      "text": "/// configuration UI uses it to decide what to offer \u2014 so the UI can never list",
+      "file": "agenttools/source_comments.v"
+    },
+    {
+      "source_line": 232,
+      "text": "/// a tool the agent would silently drop (see #56778).",
+      "file": "agenttools/source_comments.v"
+    }
+  ],
+  "dependency_adapters": "docs/agenttools_adapters.md"
+}
