@@ -753,6 +753,16 @@ int zp_fill_rect(void *handle, double x, double y, double w, double h,
     return 1;
 }
 
+int zp_fill_ellipse(void *handle, double x, double y, double w, double h,
+                    double r, double g, double b, double a) {
+    ZPHost *host = host_for(handle);
+    if (!host) return 0;
+    if (w < 0 || h < 0) return fail("Ellipse dimensions must be nonnegative");
+    CGContextSetRGBFillColor(host->canvas, r, g, b, a);
+    CGContextFillEllipseInRect(host->canvas, drawing_rect(host, x, y, w, h));
+    return 1;
+}
+
 int zp_draw_icon(void *handle, const char *name, const uint8_t *svg, int len,
                  double x, double y, double size, double r, double g, double b, double a);
 

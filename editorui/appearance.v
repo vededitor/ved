@@ -33,6 +33,7 @@ struct EditorTheme implements Copy {
 	matched            editorplatform.Color = editorplatform.Color{ r: 0.36, g: 0.29, b: 0.12 }
 	bracket_highlight  editorplatform.Color = editorplatform.Color{ r: 0.23, g: 0.39, b: 0.44 }
 	warning_color      editorplatform.Color = editorplatform.Color{ r: 0.93, g: 0.68, b: 0.35 }
+	icon_disabled      editorplatform.Color = editorplatform.Color{ r: 0.44, g: 0.45, b: 0.48 }
 	error_color        editorplatform.Color = editorplatform.Color{ r: 0.82, g: 0.45, b: 0.47 }
 	line_number        editorplatform.Color = editorplatform.Color{ r: 0.53, g: 0.59, b: 0.68 }
 	active_line_number editorplatform.Color = editorplatform.Color{ r: 0.53, g: 0.59, b: 0.68 }
@@ -83,6 +84,7 @@ fn macos_editor_theme(dark bool) EditorTheme {
 			matched: rgba(0x74ade866)
 			bracket_highlight: rgba(0x74ade81a)
 			warning_color: rgba(0xdec184ff)
+			icon_disabled: rgba(0x6f737aff)
 			error_color: rgba(0xd07277ff)
 			line_number: rgba(0x4e5a5fff)
 			active_line_number: rgba(0xd0d4daff)
@@ -121,6 +123,7 @@ fn macos_editor_theme(dark bool) EditorTheme {
 		matched: rgba(0x5c79e266)
 		bracket_highlight: rgba(0x5c78e225)
 		warning_color: rgba(0xa48819ff)
+		icon_disabled: rgba(0x7e8086ff)
 		error_color: rgba(0xd36151ff)
 		line_number: rgba(0xb4b4bbff)
 		active_line_number: rgba(0x44454bff)

@@ -44,7 +44,8 @@ fn (mut editor Editor) update_tab_drag(x f64, y f64) {
 
 fn (editor &Editor) tab_drag_scroll_direction(x f64, y f64) int {
 	layout := editor.tab_layout()
-	if y < 0 || y >= tab_bar_height || x < layout.arrows_x || x >= editor.width - editor.project_width() { return 0 }
+	if !layout.overflow || y < 0 || y >= tab_bar_height || x < layout.arrows_x
+		|| x >= editor.width - editor.project_width() - tab_bar_end_width { return 0 }
 	if x < layout.arrows_x + tab_control_width {
 		return if layout.first > 0 { -1 } else { 0 }
 	}
@@ -70,9 +71,15 @@ fn (mut editor Editor) advance_tab_drag_scroll() {
 fn (editor &Editor) tab_drop_boundary(x f64, y f64) ?int {
 	if y < 0 || y >= tab_bar_height { return none }
 	layout := editor.tab_layout()
-	if x < 0 || x >= layout.arrows_x { return none }
+	if x < layout.start || x >= layout.arrows_x { return none }
 	// The halves of a tab offer insertion on its near or far side.
-	boundary := layout.first + imin(layout.count, int(x / f64(layout.width) + 0.5))
+	mut boundary := layout.first + layout.count
+	for index in layout.first .. layout.first + layout.count {
+		if x < editor.tab_left(layout, index) + editor.tab_slot_width(layout, index) / 2 {
+			boundary = index
+			break
+		}
+	}
 	if boundary == editor.tab_drag.source || boundary == editor.tab_drag.source + 1 { return none }
 	return boundary
 }

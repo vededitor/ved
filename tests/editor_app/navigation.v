@@ -647,7 +647,14 @@ fn caret_at_top_checksum(mut editor editorui.Editor) !u64 {
 	open_command_palette(mut editor, 'Scroll Caret to Top')
 	send(mut editor, platform.key_enter, 0, '')
 	editor.frame()!
+	mask_tab_bar(mut editor)!
 	return editor.window.pixel_checksum()
+}
+
+// Go Back and Go Forward reflect the history, so navigation checks leave out
+// the tab bar.
+fn mask_tab_bar(mut editor editorui.Editor) ! {
+	editor.window.fill_rect(platform.Rect{ y: 35, width: editor.window.width, height: 32 }, platform.Color{})!
 }
 
 fn check_navigation_at_wrap_boundary() ! {
@@ -883,6 +890,7 @@ fn check_navigation_records_reopened_tabs(root &string) ! {
 fn navigation_view_checksum(mut editor editorui.Editor, width int, height int) !u64 {
 	editor.frame()!
 	editor.window.fill_rect(platform.Rect{ x: 0, y: height - 32, width: width, height: 32 }, platform.Color{})!
+	mask_tab_bar(mut editor)!
 	return editor.window.pixel_checksum()
 }
 

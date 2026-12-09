@@ -155,6 +155,7 @@ fn main() {
 	check_tab_drag(&root) or { panic(err) }
 	check_tab_drag_autoscroll(&root) or { panic(err) }
 	check_switch_tab(&root) or { panic(err) }
+	$if macos { check_tab_bar_buttons(&root) or { panic(err) } }
 	check_switch_last_active_tab(&root) or { panic(err) }
 	check_numbered_tabs(&root) or { panic(err) }
 	check_save_all(&root) or { panic(err) }

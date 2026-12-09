@@ -24,6 +24,8 @@ void zp_set_titlebar_background(void *handle, double r, double g, double b);
 int zp_begin_frame(void *handle, double r, double g, double b, double a);
 int zp_fill_rect(void *handle, double x, double y, double w, double h,
                  double r, double g, double b, double a);
+int zp_fill_ellipse(void *handle, double x, double y, double w, double h,
+                    double r, double g, double b, double a);
 int zp_draw_icon(void *handle, const char *name, const uint8_t *svg, int len,
                  double x, double y, double size, double r, double g, double b, double a);
 int zp_draw_sidebar_icon(void *handle, const char *name, const uint8_t *svg, int len,

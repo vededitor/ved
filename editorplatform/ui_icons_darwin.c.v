@@ -2,16 +2,38 @@
 module editorplatform
 
 fn C.zp_draw_icon(voidptr, &char, &u8, int, f64, f64, f64, f64, f64, f64, f64) int
+fn C.zp_fill_ellipse(voidptr, f64, f64, f64, f64, f64, f64, f64, f64) int
+
+// Fill the ellipse inscribed in `rect`.
+pub fn (mut window Window) fill_ellipse(rect Rect, color Color) ! {
+	if C.zp_fill_ellipse(window.handle, rect.x, rect.y, rect.width, rect.height, color.r, color.g, color.b, color.a) == 0 {
+		return error(native_error(window.handle))
+	}
+}
 
 // Interface icons from Zed 1.31.0's assets/icons.
 pub enum UiIcon {
+	arrow_left
+	arrow_right
 	chevron_down
+	close
+	maximize
+	minimize
+	plus
+	split
 }
 
 // Draw `icon` tinted with `color` in a `size`-point square at (x, y).
 pub fn (mut window Window) draw_ui_icon(icon UiIcon, x f64, y f64, size f64, color Color) ! {
 	name, asset := match icon {
+		.arrow_left { 'icons/arrow_left.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/arrow_left.svg') }
+		.arrow_right { 'icons/arrow_right.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/arrow_right.svg') }
 		.chevron_down { 'icons/chevron_down.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/chevron_down.svg') }
+		.close { 'icons/close.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/close.svg') }
+		.maximize { 'icons/maximize.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/maximize.svg') }
+		.minimize { 'icons/minimize.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/minimize.svg') }
+		.plus { 'icons/plus.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/plus.svg') }
+		.split { 'icons/split.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/split.svg') }
 	}
 	data := asset.data()
 	if C.zp_draw_icon(window.handle, name.str, data, asset.len, x, y, size, color.r, color.g, color.b, color.a) == 0 {

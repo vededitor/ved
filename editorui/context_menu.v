@@ -112,8 +112,9 @@ fn (mut editor Editor) open_tab_menu(x f64, y f64, index int) {
 }
 
 fn (mut editor Editor) open_tab_menu_from_keyboard() {
+	editor.measure_tabs()
 	layout := editor.tab_layout()
-	x := editor.editor_left() + (editor.active_tab - layout.first) * layout.width
+	x := editor.editor_left() + editor.tab_left(layout, editor.active_tab)
 	editor.open_tab_menu(x, tab_bar_height, editor.active_tab)
 }
 

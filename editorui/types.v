@@ -97,6 +97,11 @@ mut:
 	navigation_back   []NavigationLocation
 	navigation_forward []NavigationLocation
 	tab_drag          TabDrag
+	// Label-based tab widths on macOS, measured before layout.
+	tab_widths        []f64
+	hovered_tab       int = -1
+	// Zoom hides the project panel, as Zed's pane zoom hides its docks.
+	pane_zoomed       bool
 	text_drag         TextDrag
 	document_drag_scroll DocumentDragScroll
 	scrollbar_drag    ?ScrollbarDrag
@@ -295,6 +300,19 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 	if event.kind in [.close, .resize, .focus, .key_down, .mouse_down, .scroll, .mouse_leave] {
 		editor.clear_project_hover()
 	}
+	$if macos {
+		// Tab widths follow their labels, which can change between frames.
+		if event.kind in [.mouse_down, .mouse_up] || (event.kind == .mouse_move
+			&& (event.y < tab_bar_height || editor.tab_drag.source >= 0)) {
+			editor.measure_tabs()
+		}
+		if event.kind == .mouse_move {
+			editor.track_tab_hover(event.x, event.y)
+		} else if event.kind == .mouse_leave && editor.hovered_tab >= 0 {
+			editor.hovered_tab = -1
+			editor.needs_redraw = true
+		}
+	}
 	match event.kind {
 		.none {
 			if editor.prompt == .file_picker { editor.advance_file_picker() }
@@ -406,7 +424,7 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 					return
 				}
 				if event.y >= 0 && event.y < tab_bar_height {
-					if index := editor.tab_layout().tab_at(event.x - editor.editor_left()) {
+					if index := editor.tab_at(editor.tab_layout(), event.x - editor.editor_left()) {
 						editor.open_tab_menu(event.x, event.y, index)
 						return
 					}
@@ -418,7 +436,7 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 				if menu_was_open { return }
 			}
 			if editor.prompt == .none && event.button == 2 && event.y >= 0 && event.y < tab_bar_height {
-				if index := editor.tab_layout().tab_at(event.x - editor.editor_left()) {
+				if index := editor.tab_at(editor.tab_layout(), event.x - editor.editor_left()) {
 					editor.close_tab(index)
 				}
 				return

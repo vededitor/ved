@@ -64,7 +64,7 @@ fn check_document_tabs(root &string) {
 	assert editor.document().text() == 'edited first'
 
 	// The real path and its symlink select the same dirty tab.
-	click_tab(mut editor, 210)
+	click_tab(mut editor, editor.tab_x(1, 26.0 / 184))
 	assert editor.document().text() == 'new second'
 	open_tab(mut editor, &alias)
 	assert editor.document().text() == 'edited first'
@@ -80,10 +80,10 @@ fn check_document_tabs(root &string) {
 	}
 
 	// The close button on an inactive tab identifies the document it would close.
-	click_tab(mut editor, 170)
+	click_tab(mut editor, editor.tab_close_x(0))
 	assert editor.prompt == .confirm_discard && editor.document().text() == 'edited first'
 	send(mut editor, platform.key_escape, 0, ''.to_owned())
-	click_tab(mut editor, 210)
+	click_tab(mut editor, editor.tab_x(1, 26.0 / 184))
 	send(mut editor, `n`, platform.mod_control, ''.to_owned())
 	send(mut editor, 0, 0, 'scratch'.to_owned())
 	send(mut editor, `w`, platform.mod_control, ''.to_owned())
@@ -207,7 +207,7 @@ fn check_close_tabs_to_right(root &string) ! {
 
 	editor.open_path(left.clone())!
 	// Use the second tab as the anchor while keeping the first tab active.
-	anchor_click := platform.Event{ kind: .mouse_down, button: 3, x: 210, y: 48 }
+	anchor_click := platform.Event{ kind: .mouse_down, button: 3, x: editor.tab_x(1, 26.0 / 184), y: 48 }
 	editor.handle_event(&anchor_click)!
 	for _ in 0 .. 2 { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, enter, 0, '')
@@ -289,7 +289,7 @@ fn check_close_tabs_to_left(root &string) ! {
 	assert editor.document().text() == 'edit first' && editor.document().is_dirty()
 
 	editor.open_path(right.clone())!
-	anchor_click := platform.Event{ kind: .mouse_down, button: 3, x: 392, y: 48 }
+	anchor_click := platform.Event{ kind: .mouse_down, button: 3, x: editor.tab_x(2, 24.0 / 184), y: 48 }
 	editor.handle_event(&anchor_click)!
 	for _ in 0 .. 3 { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, platform.key_enter, 0, '')
@@ -307,7 +307,8 @@ fn check_close_tabs_to_left(root &string) ! {
 	assert editor.document().path == os.real_path(first) && editor.document().text() == 'edit first'
 	send(mut editor, `t`, reopen, '')
 	assert editor.document().path == os.real_path(scratch) && editor.document().text() == 'scratch edit'
-	editor.handle_event(&anchor_click)!
+	// Restored tabs keep their order, so the anchor is in the third slot again.
+	editor.handle_event(&platform.Event{ ...anchor_click, x: editor.tab_x(2, 24.0 / 184) })!
 	for _ in 0 .. 3 { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .none && editor.document().path == os.real_path(anchor)
@@ -350,7 +351,7 @@ fn check_close_all_tabs(root &string) ! {
 	assert editor.document().text() == 'edit second' && !editor.document().is_dirty()
 	assert os.read_file(second)! == 'edit second'
 
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: 36, y: 48 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: editor.tab_x(0, 36.0 / 184), y: 48 })!
 	assert editor.prompt == .tab_menu
 	for _ in 0 .. 4 { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, platform.key_enter, 0, '')
@@ -388,18 +389,18 @@ fn check_tab_menu(root &string) ! {
 	editor.open_path(second.clone())!
 	editor.open_path(third.clone())!
 	// With the sidebar and overflow arrows visible, the first visible tab is the second file.
-	pane_left := $if macos { 0 } $else { 236 }
-	overflow_x := $if macos { 410 } $else { 650 }
+	overflow_x := $if macos { 300 } $else { 650 }
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: overflow_x, y: 48 })!
 	assert editor.prompt == .none && editor.document().path == os.real_path(third)
-	secondary := platform.Event{ kind: .mouse_down, button: 3, x: pane_left + 24, y: 48 }
+	secondary := platform.Event{ kind: .mouse_down, button: 3, x: editor.tab_x(0, 24.0 / 184), y: 48 }
 	editor.handle_event(&secondary)!
 	assert editor.prompt == .tab_menu && editor.document().path == os.real_path(third)
 	editor.frame()!
 	send(mut editor, platform.key_escape, 0, '')
 	assert editor.prompt == .none && editor.document().path == os.real_path(third)
 	editor.handle_event(&secondary)!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: pane_left + 38, y: 91 })!
+	// The menu opens at the pointer; its first action is just below it.
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: secondary.x + 14, y: 91 })!
 	assert editor.prompt == .confirm_discard && editor.document().text() == 'edited first'
 	send(mut editor, `d`, 0, '')
 	assert editor.prompt == .none && editor.document().path == os.real_path(second)
@@ -442,7 +443,7 @@ fn check_keep_preview_tab(root &string) ! {
 	send(mut editor, platform.key_escape, 0, '')
 
 	// Keep the second tab through its context menu while the first stays active.
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: 208, y: 48 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: editor.tab_x(1, 24.0 / 184), y: 48 })!
 	assert editor.prompt == .tab_menu && editor.document().path.len == 0
 	editor.frame()!
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 224, y: 63 })!
@@ -482,7 +483,7 @@ fn check_middle_click_close(root &string) ! {
 
 	// The sidebar, overflow arrows and document area are outside the tab cells.
 	pane_left := $if macos { 0 } $else { 236 }
-	overflow_x := $if macos { 410 } $else { 650 }
+	overflow_x := $if macos { 300 } $else { 650 }
 	for event in [
 		platform.Event{ kind: .mouse_down, button: 2, x: project_left(editor.window.width) + 30, y: 48 },
 		platform.Event{ kind: .mouse_down, button: 2, x: overflow_x, y: 48 },
@@ -491,7 +492,7 @@ fn check_middle_click_close(root &string) ! {
 		editor.handle_event(event)!
 		assert editor.prompt == .none && editor.document().text() == 'third'
 	}
-	middle := platform.Event{ kind: .mouse_down, button: 2, x: pane_left + 24, y: 48 }
+	middle := platform.Event{ kind: .mouse_down, button: 2, x: editor.tab_x(0, 24.0 / 184), y: 48 }
 	editor.handle_event(&middle)!
 	assert editor.prompt == .confirm_discard && editor.document().text() == 'edit second'
 	send(mut editor, platform.key_escape, 0, '')
@@ -515,7 +516,9 @@ fn check_move_tabs(root &string) ! {
 	os.write_file(first, 'first')!
 	os.write_file(second, 'second')!
 	os.write_file(third, 'third')!
-	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(480, 359)!, 480, 359)!
+	// macOS tabs fit their labels. This width shows the last two in overflow.
+	width := $if macos { 520 } $else { 480 }
+	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(width, 359)!, width, 359)!
 	control := platform.mod_control
 	enter := platform.key_enter
 	editor.open_path(second.clone())!
@@ -530,7 +533,7 @@ fn check_move_tabs(root &string) ! {
 	assert editor.prompt == .none && editor.status == 'This is already the last tab.'
 
 	// In overflow, the first visible tab is the third file. Move it past the active scratch tab.
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: 30, y: 48 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: editor.tab_x(0, 30.0 / 184), y: 48 })!
 	assert editor.prompt == .tab_menu && editor.document().selected_text() == 'scratch edits'
 	send(mut editor, platform.key_end, 0, '')
 	$if macos { send(mut editor, platform.key_up, 0, '') }
@@ -590,21 +593,21 @@ fn check_tab_drag(root &string) ! {
 	send(mut editor, `a`, control, '')
 	editor.open_path(fourth.clone())!
 
-	send_tab_pointer(mut editor, .mouse_down, 400, 48)!
+	send_tab_pointer(mut editor, .mouse_down, editor.tab_x(2, 32.0 / 184), 48)!
 	assert editor.document().path == os.real_path(third)
 	editor.frame()!
 	before := editor.window.pixel_checksum()!
-	send_tab_pointer(mut editor, .mouse_move, 42, 48)!
+	send_tab_pointer(mut editor, .mouse_move, editor.tab_x(0, 42.0 / 184), 48)!
 	editor.frame()!
 	assert editor.window.pixel_checksum()! != before
 	send(mut editor, platform.key_escape, 0, '')
-	send_tab_pointer(mut editor, .mouse_up, 42, 48)!
+	send_tab_pointer(mut editor, .mouse_up, editor.tab_x(0, 42.0 / 184), 48)!
 	send(mut editor, platform.key_tab, control, '')
 	assert editor.document().path == os.real_path(fourth)
 
-	send_tab_pointer(mut editor, .mouse_down, 400, 48)!
-	send_tab_pointer(mut editor, .mouse_move, 42, 48)!
-	send_tab_pointer(mut editor, .mouse_up, 42, 48)!
+	send_tab_pointer(mut editor, .mouse_down, editor.tab_x(2, 32.0 / 184), 48)!
+	send_tab_pointer(mut editor, .mouse_move, editor.tab_x(0, 42.0 / 184), 48)!
+	send_tab_pointer(mut editor, .mouse_up, editor.tab_x(0, 42.0 / 184), 48)!
 	assert editor.document().path == os.real_path(third)
 	assert editor.document().is_dirty() && editor.document().selected_text() == 'edited third'
 	send(mut editor, platform.key_tab, control, '')
@@ -612,17 +615,19 @@ fn check_tab_drag(root &string) ! {
 
 	// Pressing the first visible overflow tab must leave the other drop target visible.
 	editor.open_path(fourth.clone())!
-	editor.handle_event(&platform.Event{ kind: .resize, width: 480, height: 320 })!
-	send_tab_pointer(mut editor, .mouse_down, 32, 48)!
+	// Two macOS tabs fit in overflow at this width, as two Linux tabs do at 480.
+	overflow_width := $if macos { 600 } $else { 480 }
+	editor.handle_event(&platform.Event{ kind: .resize, width: overflow_width, height: 320 })!
+	send_tab_pointer(mut editor, .mouse_down, editor.tab_x(0, 32.0 / 184), 48)!
 	assert editor.document().path == os.real_path(second)
-	send_tab_pointer(mut editor, .mouse_move, 350, 48)!
-	send_tab_pointer(mut editor, .mouse_up, 350, 48)!
+	send_tab_pointer(mut editor, .mouse_move, editor.tab_x(1, 166.0 / 184), 48)!
+	send_tab_pointer(mut editor, .mouse_up, editor.tab_x(1, 166.0 / 184), 48)!
 	assert editor.document().path == os.real_path(second)
 	send(mut editor, platform.key_tab, backwards, '')
 	assert editor.document().path == os.real_path(fourth)
 
-	send_tab_pointer(mut editor, .mouse_down, 210, 48)!
-	send_tab_pointer(mut editor, .mouse_move, 20, 48)!
+	send_tab_pointer(mut editor, .mouse_down, editor.tab_x(1, 26.0 / 184), 48)!
+	send_tab_pointer(mut editor, .mouse_move, editor.tab_x(0, 20.0 / 184), 48)!
 	send_tab_pointer(mut editor, .mouse_up, 20, 119)!
 	send(mut editor, platform.key_tab, backwards, '')
 	assert editor.document().path == os.real_path(first)
@@ -646,7 +651,9 @@ fn check_tab_drag_autoscroll(root &string) ! {
 	os.write_file(second, 'second')!
 	os.write_file(third, 'third')!
 	os.write_file(fourth, 'fourth')!
-	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(480, 359)!, 480, 359)!
+	// Two tabs are visible in overflow on both platforms.
+	width := $if macos { 700 } $else { 480 }
+	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(width, 359)!, width, 359)!
 	control := platform.mod_control
 	send(mut editor, 0, 0, 'unsaved ')
 	send(mut editor, `a`, control, '')
@@ -655,27 +662,27 @@ fn check_tab_drag_autoscroll(root &string) ! {
 	editor.open_path(fourth.clone())!
 	editor.open_path(first.clone())!
 
-	send_tab_pointer(mut editor, .mouse_down, 32, 48)!
-	hold_tab_drag_arrow(mut editor, 438)!
+	send_tab_pointer(mut editor, .mouse_down, editor.tab_x(0, 32.0 / 184), 48)!
+	hold_tab_drag_arrow(mut editor, editor.tab_control_x(1))!
 	assert editor.document().path == os.real_path(first)
-	send_tab_pointer(mut editor, .mouse_move, 350, 48)!
-	send_tab_pointer(mut editor, .mouse_up, 350, 48)!
+	send_tab_pointer(mut editor, .mouse_move, editor.tab_x(1, 166.0 / 184), 48)!
+	send_tab_pointer(mut editor, .mouse_up, editor.tab_x(1, 166.0 / 184), 48)!
 	assert editor.document().selected_text() == 'unsaved first' && editor.document().is_dirty()
 	send(mut editor, platform.key_tab, control | platform.mod_shift, '')
 	assert editor.document().path == os.real_path(fourth)
 	send(mut editor, platform.key_tab, control, '')
 	assert editor.document().path == os.real_path(first)
 
-	send_tab_pointer(mut editor, .mouse_down, 210, 48)!
-	hold_tab_drag_arrow(mut editor, 410)!
-	send_tab_pointer(mut editor, .mouse_move, 32, 48)!
-	send_tab_pointer(mut editor, .mouse_up, 32, 48)!
+	send_tab_pointer(mut editor, .mouse_down, editor.tab_x(1, 26.0 / 184), 48)!
+	hold_tab_drag_arrow(mut editor, editor.tab_control_x(0))!
+	send_tab_pointer(mut editor, .mouse_move, editor.tab_x(0, 32.0 / 184), 48)!
+	send_tab_pointer(mut editor, .mouse_up, editor.tab_x(0, 32.0 / 184), 48)!
 	send(mut editor, platform.key_tab, control, '')
 	assert editor.document().path == os.real_path(second)
 
-	send_tab_pointer(mut editor, .mouse_down, 32, 48)!
-	hold_tab_drag_arrow(mut editor, 438)!
-	send_tab_pointer(mut editor, .mouse_up, 438, 48)!
+	send_tab_pointer(mut editor, .mouse_down, editor.tab_x(0, 32.0 / 184), 48)!
+	hold_tab_drag_arrow(mut editor, editor.tab_control_x(1))!
+	send_tab_pointer(mut editor, .mouse_up, editor.tab_x(2, 70.0 / 184), 48)!
 	send(mut editor, platform.key_tab, control, '')
 	assert editor.document().path == os.real_path(second)
 	println('editor integration: tab drags scroll both ways, preserve unsaved edits, and cancel when released over an arrow')
@@ -725,17 +732,15 @@ fn check_switch_tab(root &string) ! {
 	assert editor.prompt == .none && editor.document().path.len == 0
 	assert editor.document().is_dirty() && editor.document().text() == 'scratch'
 
-	dock_offset := project_left(editor.window.width) - editor.window.width
-	controls_shift := $if macos { int(dock_offset) } $else { 0 }
-	click_tab(mut editor, 408 + controls_shift)
+	click_tab(mut editor, editor.tab_control_x(0))
 	assert editor.prompt == .none && editor.document().path == os.real_path(first)
-	click_tab(mut editor, 436 + controls_shift)
+	click_tab(mut editor, editor.tab_control_x(1))
 	assert editor.prompt == .none && editor.document().text() == 'scratch'
-	click_tab(mut editor, 466 + controls_shift)
+	click_tab(mut editor, editor.tab_control_x(2))
 	assert editor.prompt == .tab_picker && editor.document().text() == 'scratch'
 	send(mut editor, platform.key_escape, 0, '')
 	assert editor.prompt == .none && editor.document().text() == 'scratch'
-	click_tab(mut editor, 466 + controls_shift)
+	click_tab(mut editor, editor.tab_control_x(2))
 	assert editor.prompt == .tab_picker
 	send(mut editor, 0, 0, 'south/report')
 	editor.frame()!
@@ -744,7 +749,7 @@ fn check_switch_tab(root &string) ! {
 	send(mut editor, platform.key_tab, control, '')
 	assert editor.document().path == os.real_path(first)
 	editor.handle_event(&platform.Event{ kind: .resize, width: 1000, height: 320 })!
-	click_tab(mut editor, 986)
+	click_tab(mut editor, editor.tab_x(5, 66.0 / 184))
 	assert editor.prompt == .none && editor.document().path == os.real_path(first)
 	println('editor integration: switching tabs by path, keyboard, and mouse preserves tab order and supports overflow')
 	$if macos {
@@ -1347,4 +1352,57 @@ fn check_recently_opened_files(root &string) ! {
 	assert editor.prompt == .none && editor.document().path == os.real_path(proposed)
 	assert editor.document().text() == 'first save'
 	println('editor integration: Recently Opened Files orders and filters paths, preserves live edits, and opens files from disk')
+}
+
+// Zed's tab bar: Go Back and Go Forward, New, Split and Zoom, and close
+// buttons that appear while a tab is hovered.
+fn check_tab_bar_buttons(root &string) ! {
+	project := os.join_path(*root, 'tab-bar-buttons')
+	os.mkdir(project)!
+	first := os.join_path(project, 'first.txt')
+	second := os.join_path(project, 'second.txt')
+	os.write_file(first, 'first')!
+	os.write_file(second, 'second')!
+	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(760, 359)!, 760, 359)!
+	editor.open_path(project.clone())!
+	editor.open_path(second.clone())!
+	y := 51.0
+	back_x, forward_x := 17.0, 43.0
+	pane_right := project_left(editor.window.width)
+	new_x, split_x, zoom_x := pane_right - 69, pane_right - 43, pane_right - 17
+	click_tab(mut editor, back_x)
+	assert editor.document().path == os.real_path(first)
+	click_tab(mut editor, forward_x)
+	assert editor.document().path == os.real_path(second)
+	click_tab(mut editor, forward_x)
+	assert editor.document().path == os.real_path(second) && editor.prompt == .none
+
+	// A tab shows its close button only while the pointer is over it.
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 400, y: 200 })!
+	editor.frame()!
+	idle := editor.window.pixel_checksum()!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: editor.tab_x(0, 0.5), y: y })!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! != idle
+	editor.handle_event(&platform.Event{ kind: .mouse_leave })!
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == idle
+
+	// Zoom hides the project panel until it is toggled again.
+	click_tab(mut editor, zoom_x)
+	editor.frame()!
+	zoomed := editor.window.pixel_checksum()!
+	assert zoomed != idle
+	// The zoomed pane spans the window, so its Zoom button is at the right edge.
+	click_tab(mut editor, editor.window.width - 17)
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == idle
+
+	click_tab(mut editor, split_x)
+	assert editor.document().path == os.real_path(second) && editor.status.contains('Split')
+	click_tab(mut editor, new_x)
+	assert editor.document().path.len == 0 && editor.document().text().len == 0
+	send(mut editor, `w`, platform.mod_control, '')
+	assert editor.document().path == os.real_path(second)
+	println('editor integration: macOS tab bar navigation, new tab, split, zoom, and hover close buttons')
 }

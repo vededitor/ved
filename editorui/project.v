@@ -48,6 +48,7 @@ fn (mut editor Editor) open_project(root string) ! {
 }
 
 fn (mut editor Editor) toggle_project() {
+	editor.pane_zoomed = false
 	if editor.project.tree.root.len == 0 {
 		editor.begin_prompt(.open, ''.to_owned())
 		return
@@ -180,7 +181,7 @@ fn (mut editor Editor) focus_document() {
 }
 
 fn (editor &Editor) project_width() int {
-	if !editor.project.visible { return 0 }
+	if !editor.project.visible || editor.pane_zoomed { return 0 }
 	if preferred := editor.project_preferred_width { return editor.clamp_project_width(preferred) }
 	default_width := $if macos { 240 } $else { 236 }
 	return imin(default_width, editor.width * 2 / 5)
