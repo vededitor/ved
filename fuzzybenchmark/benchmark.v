@@ -183,6 +183,9 @@ pub struct NucleoStringOptions { pub: case_mode Case = .ignore max_results int l
 pub struct FuzzyStringOptions { pub: smart_case bool penalize_length bool = true max_results int }
 
 pub fn (benchmark &StringBenchmark) run(input QueryInput, mut matcher MatcherHost) !MatchOutput {
+	// The timed call consumes setup's retained query owner on both success and
+	// error. Explicitly drop this local after its final borrowed matcher call.
+	defer { drop_owned(input) }
 	query := input.text()
 	executors := benchmark.executors.get()
 	return match benchmark.engine {

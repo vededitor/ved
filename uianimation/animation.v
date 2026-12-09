@@ -20,7 +20,7 @@ pub enum AnimationDirection { from_bottom from_left from_right from_top }
 // Native hosts retain the opaque child id in their own element registry.
 pub struct Element implements IClone {
 pub:
-	id string
+	id ?string
 	native_child u64
 pub mut:
 	style Style
@@ -63,7 +63,7 @@ pub fn (element Element) animate_in(direction AnimationDirection, fade_in bool) 
 		.from_right { 'animate_from_right' }
 		.from_top { 'animate_from_top' }
 	}
-	parent := if element.id.len == 0 { ?string(none) } else { ?string(element.id.clone()) }
+	parent := if id := element.id { ?string(id.clone()) } else { ?string(none) }
 	return AnimationElement{
 		element: element
 		id: AnimationId{parent: parent, name: name}

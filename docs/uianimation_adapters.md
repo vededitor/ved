@@ -8,6 +8,8 @@ This module translates all ten production functions and the original comment in
 `Element.animate_in` builder selects the source animation name, composes it with
 an optional element identity, sets the 150 ms quintic easing, and moves the
 element into `AnimationElement`. The directional wrappers are also consuming.
+The element identity is an option, preserving the distinction between no
+identity and an explicitly empty string identity.
 `frame` borrows the animation and makes an independent frame; the four position
 branches, 0 to 40 pixel interpolation and optional 0.4 to 1 opacity interpolation
 execute locally. Its delta is the already-eased closure argument, so it does not

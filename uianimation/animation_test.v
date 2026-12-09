@@ -14,6 +14,10 @@ fn test_durations_identity_and_consuming_builders() {
 	assert owned.id.parent or { panic('missing id') } == 'child'
 	assert owned.id.name == 'animate_from_bottom'
 	assert owned.duration_ms == 150
+	// An explicitly empty element identity is still Some("") in GPUI.
+	empty_id := Element{id: ''.to_owned()}.animate_in_from_top(false)
+	assert empty_id.id.parent != none
+	assert empty_id.id.parent or { panic('empty identity lost') } == ''
 }
 
 fn test_animation_closure_for_every_direction_and_fade() {
@@ -47,7 +51,7 @@ fn test_preview_preserves_all_eight_cases_and_geometry() {
 	assert preview.groups[0].cases[0].animation.element.style.left == ?f32(48)
 	assert preview.groups[1].cases[2].animation.element.style.top == ?f32(48)
 	assert preview.groups[1].cases[3].animation.fade_in
-	assert preview.groups[1].cases[3].animation.element.id == 'fade-animate-in-from-right'
+	assert preview.groups[1].cases[3].animation.element.id == ?string('fade-animate-in-from-right')
 	missing := MissingPainter{}
 	missing.paint(&preview) or { assert err.msg().contains('not connected'); return }
 	assert false

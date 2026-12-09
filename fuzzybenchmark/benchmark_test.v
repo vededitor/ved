@@ -178,6 +178,32 @@ fn test_query_setup_cycles_without_consuming_retained_input() {
 	assert benchmark.query_index == 3
 }
 
+fn test_timed_string_query_owner_is_released_on_success_and_error() {
+	queries := arc.new(QueryList{values: ['par']})
+	nucleo := generate_candidates(100)
+	fuzzy := to_fuzzy_candidates(&nucleo)
+	mut benchmark := StringBenchmark{queries: queries.clone(),
+		candidates: arc.new(StringCandidates{nucleo: nucleo, fuzzy: fuzzy}),
+		executors: arc.new(ExecutorPair{background: native_handle(2, release_fixture),
+			foreground: native_handle(3, release_fixture)}),
+		cancel: arc.new_atomic(false), engine: .nucleo, size: 100}
+	mut matcher := FixtureMatcher{}
+	input := benchmark.setup()
+	assert queries.strong_count() == 3
+	output := benchmark.run(input, mut matcher) or { panic(err) }
+	assert output.matches.len == 0
+	assert queries.strong_count() == 2
+	next := benchmark.setup()
+	assert queries.strong_count() == 3
+	mut missing := MissingMatcherHost{}
+	benchmark.run(next, mut missing) or {
+		assert err.msg().contains('not connected')
+		assert queries.strong_count() == 2
+		return
+	}
+	assert false
+}
+
 fn test_all_benchmark_groups_options_and_setup_timed_separation() {
 	mut criterion := FixtureCriterion{}
 	mut matcher := FixtureMatcher{}

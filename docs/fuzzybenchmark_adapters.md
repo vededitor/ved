@@ -42,6 +42,11 @@ borrow candidate/query storage and cancellation and transfer a cloned background
 executor; the foreground operation must block until matching completes. Timed
 path calls consume the prepared candidate owner. The host black-boxes and drops
 the real matcher output. No durations, scores or throughput are invented.
+The timed string wrapper explicitly destroys its original local `QueryInput`
+after the borrowed matcher call, including errors. This avoids the current
+compiler retaining a heap-promoted by-value input. A strong-count regression
+verifies that both successful and failed calls release the setup query owner;
+generated C confirms destruction of the original Arc.
 
 `MatcherHost` supplies missing GPUI executors and native matching entry points.
 Native handles have final-release callbacks; background/foreground creation must

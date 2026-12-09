@@ -31,8 +31,8 @@
       "production_comments": 3,
       "production_lines": 347,
       "file_sha256": {
-        "fuzzybenchmark/benchmark.v": "00798a8e16d373c074d00d85b62241a61accb1ed47a0f5aee8cf95593c182fc4",
-        "fuzzybenchmark/benchmark_test.v": "94a612f301c1f57966979aa47146f384ea8f0982cd7957dcc981abbefa17569b",
+        "fuzzybenchmark/benchmark.v": "846e1af60c6c075e6af00aea3802e9b3352bef78084e29dfff6a72be0c2220a8",
+        "fuzzybenchmark/benchmark_test.v": "9e404862fc32647f3bc229d5976de9f8b3f6cb398cda5448c1c50d6c132b4e38",
         "fuzzybenchmark/ownership_fixtures/ownership_borrow.v.txt": "ca19dfca76b7b617abb65af1b76d8be4048d2acdd40e2a0cb71f35b5f53bbab7",
         "fuzzybenchmark/ownership_fixtures/ownership_move.v.txt": "70fef092b410b8178f737f0b54edb0c7b03a0cc4d1be06c06db94a5617cc0aa6",
         "fuzzybenchmark/ownership_fixtures/ownership_positive.v.txt": "4ce425e25bb62515c8e2801c3795197eec1df257d25640970ed3b524bea7f6e1",
@@ -42,61 +42,61 @@
         {
           "label": "fuzzybenchmark_production",
           "exit_code": 0,
-          "seconds": 5.907,
+          "seconds": 128.884,
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
           "label": "fuzzybenchmark_benchmark_test_compile",
           "exit_code": 0,
-          "seconds": 5.412,
+          "seconds": 17.472,
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
           "label": "fuzzybenchmark_benchmark_test_run",
           "exit_code": 0,
-          "seconds": 0.595,
+          "seconds": 2.3,
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
           "label": "fuzzybenchmark_benchmark_test_asan_compile",
           "exit_code": 0,
-          "seconds": 14.132,
+          "seconds": 37.696,
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
           "label": "fuzzybenchmark_benchmark_test_asan_run",
           "exit_code": 0,
-          "seconds": 3.11,
+          "seconds": 4.513,
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
           "label": "fuzzybenchmark_ownership_borrow_compile",
           "exit_code": 1,
-          "seconds": 0.607,
+          "seconds": 2.002,
           "log_sha256": "e24987c66839e1be1ffbe1f00127bd7d94f41a0b6fb38dab42089c44f5c11e83",
           "expected_ownership_diagnostic": "build/after800_batch7_validation/fuzzybenchmark/fuzzybenchmark_ownership_borrow.v:5:9: error: cannot return a reference to local storage `corpus`"
         },
         {
           "label": "fuzzybenchmark_ownership_move_compile",
           "exit_code": 1,
-          "seconds": 0.714,
+          "seconds": 1.091,
           "log_sha256": "82242974033f783cc4339c8eef63699a8af3222b1df8794a994f0333aa883312",
           "expected_ownership_diagnostic": "build/after800_batch7_validation/fuzzybenchmark/fuzzybenchmark_ownership_move.v:7:10: error: use of moved value: `corpus`; move occurs because `corpus` has type `fuzzybenchmark.PathCorpus`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
         },
         {
           "label": "fuzzybenchmark_ownership_positive_compile",
           "exit_code": 0,
-          "seconds": 5.512,
+          "seconds": 18.833,
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
           "label": "fuzzybenchmark_ownership_positive_run",
           "exit_code": 0,
-          "seconds": 0.001,
+          "seconds": 0.005,
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         }
       ],
-      "behavior_groups": 6,
+      "behavior_groups": 7,
       "local_dependency_sha256": {
         "fuzzymatcher/matcher.v": "6e1a4b13594200cb2418f2cd22d225b4d750ff5bee954772c42ab84caec30ed8",
         "fuzzymatcher/source_comments.v": "336e6c4ce212047d2156988e3eb1ddf192b85f6f563985acc94ebd0fd8fdd60f",
