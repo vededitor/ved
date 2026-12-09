@@ -1,0 +1,10 @@
+module main
+import fileicons
+import icontheme
+fn escaped() &string {
+ cx := fileicons.ThemeContext{active:icontheme.default_icon_theme()}
+ path := 'main.rs'
+ icon := fileicons.get_icon(&path,&cx) or { panic('missing icon') }
+ return icon.get()
+}
+fn main() { println(escaped()) }

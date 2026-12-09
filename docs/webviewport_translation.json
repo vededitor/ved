@@ -1,0 +1,343 @@
+{
+  "module": "webviewport",
+  "rank": 918,
+  "source_path": "crates/gpui_web/src/viewport.rs",
+  "source_blob": "fad0e2c085285eb35246a2ab393079ebf6c8fd70",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      268
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl WebViewport",
+      "source_line": 45,
+      "file": "webviewport/viewport.v",
+      "symbols": [
+        "new_viewport"
+      ]
+    },
+    {
+      "rust": "observe_safe_area",
+      "rust_owner": "impl WebViewport",
+      "source_line": 64,
+      "file": "webviewport/viewport.v",
+      "symbols": [
+        "observe_safe_area"
+      ]
+    },
+    {
+      "rust": "update",
+      "rust_owner": "impl WebViewport",
+      "source_line": 72,
+      "file": "webviewport/viewport.v",
+      "symbols": [
+        "update"
+      ]
+    },
+    {
+      "rust": "hold_canvas_height",
+      "rust_owner": "impl WebViewport",
+      "source_line": 145,
+      "file": "webviewport/viewport.v",
+      "symbols": [
+        "hold_canvas_height"
+      ]
+    },
+    {
+      "rust": "release_canvas_height",
+      "rust_owner": "impl WebViewport",
+      "source_line": 183,
+      "file": "webviewport/viewport.v",
+      "symbols": [
+        "release_canvas_height"
+      ]
+    },
+    {
+      "rust": "restore_canvas_height",
+      "rust_owner": "impl WebViewport",
+      "source_line": 195,
+      "file": "webviewport/viewport.v",
+      "symbols": [
+        "restore_canvas_height"
+      ]
+    },
+    {
+      "rust": "set_canvas_height",
+      "rust_owner": "impl WebViewport",
+      "source_line": 204,
+      "file": "webviewport/viewport.v",
+      "symbols": [
+        "set_canvas_height"
+      ]
+    },
+    {
+      "rust": "keyboard_height",
+      "rust_owner": "impl WebViewport",
+      "source_line": 214,
+      "file": "webviewport/viewport.v",
+      "symbols": [
+        "keyboard_height"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for WebViewport",
+      "source_line": 233,
+      "file": "webviewport/viewport.v",
+      "symbols": [
+        "drop"
+      ]
+    },
+    {
+      "rust": "safe_area_probe",
+      "rust_owner": "free",
+      "source_line": 240,
+      "file": "webviewport/viewport.v",
+      "symbols": [
+        "safe_area_probe"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Browser viewport and safe-area frame snapshots in canvas coordinates.",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 2,
+      "text": "//!",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 3,
+      "text": "//! Browser geometry is sampled before rendering, never by geometry getters.",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 4,
+      "text": "//! Safe-area padding is resolved by CSS so display cutouts use the browser's",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 5,
+      "text": "//! own environment values rather than device-specific assumptions.",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 17,
+      "text": "/// The layout viewport as it was before a software keyboard could open.",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 18,
+      "text": "///",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 19,
+      "text": "/// Browsers disagree on what a keyboard resizes: Safari shrinks only the",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 20,
+      "text": "/// visual viewport, while Chrome on iOS and `interactive-widget=",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 21,
+      "text": "/// resizes-content` shrink the layout viewport with it, and a canvas sized",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 22,
+      "text": "/// to the page along with that. Holding the canvas at its keyboard-free",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 23,
+      "text": "/// height makes every browser report the keyboard the same way: as the part",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 24,
+      "text": "/// of the canvas the visual viewport no longer shows.",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 25,
+      "text": "///",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 26,
+      "text": "/// The page gives no other signal, so anything else that shortens the layout",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 27,
+      "text": "/// at the same width while held, such as entering split-screen, also reads as",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 28,
+      "text": "/// a keyboard until the hold ends.",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 32,
+      "text": "/// The inline canvas height to restore on release.",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 34,
+      "text": "/// When set, the hold ends once the layout is back at its held height,",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 35,
+      "text": "/// or at this `Date.now()` time if it never gets there.",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 39,
+      "text": "/// How long a released hold waits for the closing keyboard to give the",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 40,
+      "text": "/// layout its height back. Only reached when something other than the",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 41,
+      "text": "/// keyboard shortened the layout, which would otherwise hold forever.",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 65,
+      "text": "// Separate boxes detect redistribution between edges even when the",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 66,
+      "text": "// total inset, and therefore a single combined probe's size, is unchanged.",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 86,
+      "text": "// A keyboard only ever makes the layout shorter at the same",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 87,
+      "text": "// width. Anything else is a rotation or a window resize, or a",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 88,
+      "text": "// hold taken while a keyboard was still up: measure again.",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 113,
+      "text": "// VisualViewport offsets and getBoundingClientRect share layout CSS",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 114,
+      "text": "// coordinates. Multiplying by the pinch scale here would incorrectly",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 115,
+      "text": "// expand the visible rectangle back to its unzoomed size.",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 145,
+      "text": "/// Keeps the canvas at its current height while a software keyboard may",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 146,
+      "text": "/// be open, until [`Self::release_canvas_height`].",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 157,
+      "text": "// Still held, or the keyboard is still closing: the held",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 158,
+      "text": "// height predates it, where a fresh measurement would not.",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 183,
+      "text": "/// Ends the hold once the keyboard has closed.",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 184,
+      "text": "///",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 185,
+      "text": "/// Releasing at once would resize the canvas to the page a still-closing",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 186,
+      "text": "/// keyboard has shrunk, and a hold retaken before it finished closing",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 187,
+      "text": "/// would measure that page as keyboard-free.",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 204,
+      "text": "/// Sets the canvas's own height, which a hold in progress restores to.",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 214,
+      "text": "/// The height a docked software keyboard takes from the page.",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 215,
+      "text": "///",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 216,
+      "text": "/// Floating and split keyboards overlay the page and read as zero.",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 217,
+      "text": "/// Returns `None` when a pinch zoom makes the visual viewport say nothing",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 218,
+      "text": "/// about a keyboard.",
+      "file": "webviewport/source_comments.v"
+    },
+    {
+      "source_line": 250,
+      "text": "// A CSP that blocks inline styles still allows per-property CSSOM writes.",
+      "file": "webviewport/source_comments.v"
+    }
+  ],
+  "dependency_adapters": "docs/webviewport_adapters.md"
+}

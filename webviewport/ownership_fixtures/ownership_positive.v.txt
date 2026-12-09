@@ -1,0 +1,9 @@
+module main
+import webviewport
+fn inspect(value &webviewport.HeldLayout) int { return value.canvas_height.len }
+fn main() {
+	value := webviewport.HeldLayout{canvas_height: '100%'.to_owned()}
+	assert inspect(&value) == 4
+	copy := value.clone()
+	assert copy.canvas_height == value.canvas_height
+}

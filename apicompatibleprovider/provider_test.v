@@ -84,3 +84,57 @@ fn test_environment_authentication_and_reset_tooltip() {
 	assert reset.style['tooltip'].contains('unset the CUSTOM_API_KEY')
 	if _ := view.reset_api_key(mut runtime) { assert false }
 }
+
+struct CredentialHost {
+mut:
+	reads int
+	writes int
+	deletes int
+	secret []u8
+}
+fn (mut host CredentialHost) install_gate(gate apikeystate.CredentialsReadGate) {}
+fn (mut host CredentialHost) gate_disabled() bool { return false }
+fn (mut host CredentialHost) subscribe_gate() !apikeystate.NativeLease { return error('unexpected gate subscription') }
+fn (mut host CredentialHost) poll_gate(_ u64) !bool { return true }
+fn (mut host CredentialHost) start_read(_ u64, url &string) !apikeystate.NativeLease {
+	host.reads++
+	return apikeystate.NativeLease{id: 10, release: fn (_ u64) {}}
+}
+fn (mut host CredentialHost) poll_read(_ u64) apikeystate.ReadPoll {
+	return apikeystate.ReadPoll{state: .ready, present: host.secret.len > 0, secret: host.secret.clone()}
+}
+fn (mut host CredentialHost) start_write(_ u64, url &string, username &string, key &[]u8) !apikeystate.NativeLease {
+	host.writes++
+	host.secret = key.clone()
+	return apikeystate.NativeLease{id: 11, release: fn (_ u64) {}}
+}
+fn (mut host CredentialHost) start_delete(_ u64, url &string) !apikeystate.NativeLease {
+	host.deletes++
+	host.secret.clear()
+	return apikeystate.NativeLease{id: 12, release: fn (_ u64) {}}
+}
+fn (mut host CredentialHost) poll_mutation(_ u64) apikeystate.MutationPoll { return apikeystate.MutationPoll{state: .ready} }
+
+fn test_loading_task_observation_and_detached_store_completion() {
+	mut runtime := FakeRuntime{settings: Settings{url: 'https://one'}}
+	state := new_state[Settings](arc.new('custom'.to_owned()), credentials(), mut runtime)
+	mut view := new_configuration_view(state.clone(), 'OpenAI', 'key', mut runtime)
+	mut host := CredentialHost{}
+	view.poll_loading(mut host, mut runtime)
+	assert view.load_credentials_task.len == 0 && host.reads == 1
+	assert runtime.logs.len == 0
+	assert view.should_render_editor()
+	view.set_editor_text('  key  '.to_owned())
+	view.dispatch(.confirm, mut runtime) or { panic(err) }
+	mut task := runtime.tasks.pop()
+	assert task.poll(mut host) or { panic(err) }
+	assert host.secret.bytestr() == 'key'
+	assert state.is_authenticated()
+	runtime.settings = Settings{url: 'https://two'}
+	observer := runtime.observations.pop()
+	observer.changed(mut runtime)
+	assert state.settings().url == 'https://two'
+	assert !state.is_authenticated()
+	view.dispatch(.remove, mut runtime) or { panic(err) }
+	assert runtime.removed == ['custom']
+}

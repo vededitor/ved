@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 17f9799",
+    "revision": "17f9799a6f57d76e4f6ae833b6c6b9787ccea889",
+    "upstream_modified": false,
+    "executable_sha256": "9533cd72143ed091f47cf91c92fea3a1cef416bbfece47697340ac53a9d00173"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 914,
+      "module": "agentmodeselector",
+      "source_path": "crates/agent_ui/src/mode_selector.rs",
+      "source_blob": "9da6e94c8b3f2289b8a0e1e60e9edb1dd8232b0f",
+      "production_functions": 7,
+      "production_comments": 0,
+      "production_lines": 197,
+      "file_sha256": {
+        "agentmodeselector/behavior_test.v": "24bad8ce5a8c868f3bfa38a6328a658e1e366461e8b98c5b5ec1ae28b820ef93",
+        "agentmodeselector/mode_selector.v": "439830b0c601a20b77209049f05c6869cb8f9fc8c21106005d5c1c1ebc9b188c",
+        "agentmodeselector/ownership_fixtures/ownership_move.v.txt": "8328365ec95af7a14ca377a14bcabda979ad30e5e19bcdc7604ba4f5971eb4b7",
+        "agentmodeselector/ownership_fixtures/ownership_positive.v.txt": "6bd4baa3ef7f77c792a5f0e32dda121e0a120fe3f8d96fbb12df506054e5f259",
+        "agentmodeselector/source_comments.v": "9ec1b5e942a9e43677cab6cf0c60a263057f064b411807f619fa338741c51454"
+      },
+      "checks": [
+        {
+          "label": "agentmodeselector_production",
+          "exit_code": 0,
+          "seconds": 3.031,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "agentmodeselector_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 2.939,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "agentmodeselector_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.004,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "agentmodeselector_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 5.684,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "agentmodeselector_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.013,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "agentmodeselector_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.425,
+          "log_sha256": "53646935ee72884968b02b19670bc40554fa04482d517189f082d5b0fca1ebb0",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/agentmodeselector/agentmodeselector_ownership_move.v:7:10: error: use of moved value: `mode.value`; move occurs because `mode.value` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "agentmodeselector_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 5.178,
+          "log_sha256": "5d709f64f01a69bf62a3f0191537b149b898e34ded82fccd6508e95650c6d391"
+        },
+        {
+          "label": "agentmodeselector_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch6.py": "37bb859330e05990f52a5bdb39482427028bc8d8b9d103360df551098f270233",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/agentmodeselector_translation.json": "0d3ffa0b1028baf1a7caeb8b79cde34a6b3e58c1040029bb4d60b5fcb4af1a67"
+  }
+}

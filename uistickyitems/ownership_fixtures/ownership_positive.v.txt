@@ -1,0 +1,8 @@
+module main
+import uistickyitems
+fn main() {
+	entries := [uistickyitems.Candidate{level: 0, label: 'root'.to_owned()}, uistickyitems.Candidate{level: 0, label: 'next'.to_owned()}]
+	anchor := uistickyitems.find_sticky_anchor(&entries, 1) or { panic('missing anchor') }
+	assert entries[1].label == anchor.entry.label
+	assert anchor.index == 2
+}

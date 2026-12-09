@@ -1,0 +1,9 @@
+module main
+import agentmodeselector
+fn read_mode(mode &agentmodeselector.Mode) int { return mode.value.len }
+fn main() {
+	mode := agentmodeselector.Mode{value: 'manual'.to_owned(), name: 'Manual'.to_owned()}
+	copy := mode.clone()
+	assert read_mode(&mode) == 6
+	assert copy.value == mode.value
+}

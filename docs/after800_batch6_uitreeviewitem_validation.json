@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 17f9799",
+    "revision": "17f9799a6f57d76e4f6ae833b6c6b9787ccea889",
+    "upstream_modified": false,
+    "executable_sha256": "9533cd72143ed091f47cf91c92fea3a1cef416bbfece47697340ac53a9d00173"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 915,
+      "module": "uitreeviewitem",
+      "source_path": "crates/ui/src/components/tree_view_item.rs",
+      "source_blob": "cbba45e77f0f596b2cb7a1160bf0b4599dc3b7f7",
+      "production_functions": 18,
+      "production_comments": 4,
+      "production_lines": 300,
+      "file_sha256": {
+        "uitreeviewitem/behavior_test.v": "3ad5a6165b09f571675b95d94d082a984c6d6246ed4d3a099ba57a77e5140411",
+        "uitreeviewitem/ownership_fixtures/ownership_move.v.txt": "7be0379f394306346fb6752d5abfc7d3b8fba38bea01ca17554b187c824a8ccf",
+        "uitreeviewitem/ownership_fixtures/ownership_positive.v.txt": "b9f4a0f1ea462c881d7a9d7b13485512a30608bef8540835305ad9efcadc9b11",
+        "uitreeviewitem/source_comments.v": "9784d3c9ee973d7454b02299c95734d373d11cea21d5157a024537785fe77aae",
+        "uitreeviewitem/tree_view_item.v": "33b4a8506159956c0c327669436c7d47aa4c386e8ad5aaeae94baf834c020785"
+      },
+      "checks": [
+        {
+          "label": "uitreeviewitem_production",
+          "exit_code": 0,
+          "seconds": 3.105,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uitreeviewitem_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 3.125,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uitreeviewitem_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uitreeviewitem_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.337,
+          "log_sha256": "30bcd19308a4a7fcc7112be54fb25c8cc8728ad3524b0f94f67ceee23e584654",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/uitreeviewitem/uitreeviewitem_ownership_move.v:7:10: error: use of moved value: `item`; move occurs because `item` has type `uitreeviewitem.TreeViewItem`, which does not implement `Copy`; value moved into function `uitreeviewitem.TreeViewItem.toggle_state`; consider cloning the value"
+        },
+        {
+          "label": "uitreeviewitem_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.688,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uitreeviewitem_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch6.py": "37bb859330e05990f52a5bdb39482427028bc8d8b9d103360df551098f270233",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/uitreeviewitem_translation.json": "cb0b97711cc47c0a36c33c0d6e333508f4dc415f1e806f8e4bf055ab7876ec09"
+  }
+}

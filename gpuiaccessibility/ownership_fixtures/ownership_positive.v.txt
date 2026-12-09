@@ -1,0 +1,9 @@
+module main
+import gpuiaccessibility
+fn main() {
+	value := gpuiaccessibility.inaccessible_text('text'.to_owned())
+	assert value.text == 'text'
+	nodes := gpuiaccessibility.accessible_nodes(&value) or { panic(err) }
+	assert nodes.len == 0
+	assert value.text == 'text'
+}

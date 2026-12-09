@@ -1,0 +1,8 @@
+module main
+import uitreeviewitem
+fn main() {
+	item := uitreeviewitem.new_item('id'.to_owned(), 'label'.to_owned())
+	selected := item.toggle_state(true)
+	println(selected.render(&uitreeviewitem.Theme{}).label)
+	println(item.render(&uitreeviewitem.Theme{}).label)
+}

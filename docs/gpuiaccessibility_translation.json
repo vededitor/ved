@@ -1,0 +1,1483 @@
+{
+  "module": "gpuiaccessibility",
+  "rank": 917,
+  "source_path": "crates/gpui/src/_accessibility.rs",
+  "source_blob": "af14b638cd086c3bf8e2be1888b152d67b8fbfc3",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      295
+    ]
+  ],
+  "functions": [],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! # Accessibility in GPUI",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 2,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 3,
+      "text": "//! \"Accessibility\" refers to the ability of your application to be used by all",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 4,
+      "text": "//! users, regardless of disability status. There are many aspects, all important, including:",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 5,
+      "text": "//! - Ensuring sufficient text contrast.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 6,
+      "text": "//! - Providing a mechanism to disable animations.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 7,
+      "text": "//! - Providing a mechanism to increase text sizes.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 8,
+      "text": "//! - etc.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 9,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 10,
+      "text": "//! This guide is focused on **programmatic accessibility**. This allows",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 11,
+      "text": "//! assistive technology, such as screen readers or Braille displays, to inspect",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 12,
+      "text": "//! and interact with your app. Docs for contributors working on accessibility",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 13,
+      "text": "//! support can be found in the `a11y` module's doc comment.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 14,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 15,
+      "text": "//! GPUI integrates with [AccessKit] to provide programmatic accessibility",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 16,
+      "text": "//! features (referred to as simply \"accessibility\" for the rest of this guide).",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 17,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 18,
+      "text": "//! A minimal example can be found in the `examples/a11y` directory.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 19,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 20,
+      "text": "//! ## Background",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 21,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 22,
+      "text": "//! Accessibility support is based on two key capabilities:",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 23,
+      "text": "//! - Exposing information about the current UI state to assistive technology.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 24,
+      "text": "//! - Responding to actions requested by assistive technology.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 25,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 26,
+      "text": "//! For example, a screen reader might want to announce to the user that a new",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 27,
+      "text": "//! button has appeared. The user may then want to use a voice control program",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 28,
+      "text": "//! to press that button.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 29,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 30,
+      "text": "//! ### IDs in GPUI - [`ElementId`] and [`GlobalElementId`]",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 31,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 32,
+      "text": "//! In GPUI, each [`Element`] can have an [`id`][Element::id]:",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 33,
+      "text": "//! ```rust",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 34,
+      "text": "//! # use gpui::*;",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 35,
+      "text": "//! let div_with_id = div().id(\"my-id\").child(text!(\"hello\"));",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 36,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 37,
+      "text": "//! // IDs are optional",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 38,
+      "text": "//! let div_without_id = div().child(text!(\"hello\"));",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 39,
+      "text": "//! ```",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 40,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 41,
+      "text": "//! [`Element`]s with IDs are also assigned a [`GlobalElementId`]. This global",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 42,
+      "text": "//! ID is formed by composing all the non-`None` IDs of its ancestors. For",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 43,
+      "text": "//! example:",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 44,
+      "text": "//! ```rust",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 45,
+      "text": "//! # use gpui::*;",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 46,
+      "text": "//! let inner = div().id(\"inner-id\");",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 47,
+      "text": "//! let middle = div().child(inner);  // no ID",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 48,
+      "text": "//! let outer = div().id(\"outer-id\").child(middle);",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 49,
+      "text": "//! ```",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 50,
+      "text": "//! In this example, `inner`s global ID is (roughly speaking) `[\"outer-id\",",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 51,
+      "text": "//! \"inner-id\"]`.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 52,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 53,
+      "text": "//! Since `middle` doesn't have an ID itself, it has no global ID.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 54,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 55,
+      "text": "//! [`GlobalElementId`]s should be unique per-frame. Duplicate global IDs in the",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 56,
+      "text": "//! same frame will likely cause bugs.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 57,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 58,
+      "text": "//! ### IDs and accessibility",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 59,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 60,
+      "text": "//! When GPUI renders a frame, it walks your UI tree, and finds nodes with",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 61,
+      "text": "//! global IDs, and informs assistive technology about this node.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 62,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 63,
+      "text": "//! In order for nodes to be reported, they must also have a non-`None`",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 64,
+      "text": "//! [`role`][Element::a11y_role]. This is used to inform assistive technology",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 65,
+      "text": "//! what *sort* of node it is (button, label, table, etc.). You can use",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 66,
+      "text": "//! [`div().id(...).role()`][StatefulInteractiveElement::role] to set the role.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 67,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 68,
+      "text": "//! Nodes with the same global ID *across frames* are considered to be \"the",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 69,
+      "text": "//! same\" node. For example:",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 70,
+      "text": "//! ```rust",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 71,
+      "text": "//! # use gpui::*;",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 72,
+      "text": "//! // The UI in frame 1",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 73,
+      "text": "//! let frame_1 = div()",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 74,
+      "text": "//!     .id(\"parent\")",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 75,
+      "text": "//!     .role(Role::Button)",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 76,
+      "text": "//!     .child(",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 77,
+      "text": "//!       div()",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 78,
+      "text": "//!         .id(\"id-1\")",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 79,
+      "text": "//!         .role(Role::Label)",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 80,
+      "text": "//!         .child(text!(\"hello\"))",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 81,
+      "text": "//!     );",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 82,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 83,
+      "text": "//! // The UI on the next frame",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 84,
+      "text": "//! let frame_2 = div()",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 85,
+      "text": "//!     .id(\"parent\")",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 86,
+      "text": "//!     .role(Role::Button)",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 87,
+      "text": "//!     .child(",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 88,
+      "text": "//!       div()",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 89,
+      "text": "//!         .id(\"id-2\")  // <- different ID",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 90,
+      "text": "//!         .role(Role::Label)",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 91,
+      "text": "//!         .child(text!(\"hello\"))",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 92,
+      "text": "//!     );",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 93,
+      "text": "//! ```",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 94,
+      "text": "//! Logically, the UI has not changed. But the screen reader has no way of",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 95,
+      "text": "//! knowing that both child [`div`]s are \"the same\". So assistive technology",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 96,
+      "text": "//! will interpret this as one node being removed, and another node being added.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 97,
+      "text": "//! This can be very disorienting for users, since announcements typically only",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 98,
+      "text": "//! happen when something has *meaningfully* changed.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 99,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 100,
+      "text": "//! In other words, by controlling the ID of an element, you can control whether",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 101,
+      "text": "//! a change to a UI element is considered meaningful. You can also control",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 102,
+      "text": "//! whether elements are reported to assistive technology *at all* by setting",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 103,
+      "text": "//! the [`role`][Element::a11y_role], since nodes with no role are not reported.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 104,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 105,
+      "text": "//! #### IDs and text",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 106,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 107,
+      "text": "//! Special care must be taken when dealing with text.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 108,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 109,
+      "text": "//! GPUI provides the [`text!`] macro, which wraps strings in the [`Text`] type,",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 110,
+      "text": "//! but automatically derives an ID. Usually, this is what you want. However,",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 111,
+      "text": "//! the way it generates its ID is subtle and perhaps surprising.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 112,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 113,
+      "text": "//! The ID of an invocation of the [`text!`] macro is derived from the",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 114,
+      "text": "//! **location in the source code of that invocation**. For example:",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 115,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 116,
+      "text": "//! ```rust",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 117,
+      "text": "//! # use gpui::*;",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 118,
+      "text": "//! let a = text!(\"a\");",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 119,
+      "text": "//! let b = text!(\"b\");",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 120,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 121,
+      "text": "//! // Different source locations, different IDs",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 122,
+      "text": "//! assert_ne!(a.id(), b.id());",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 123,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 124,
+      "text": "//! // However:",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 125,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 126,
+      "text": "//! fn make_text(s: &str) -> Text { text!(s) }",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 127,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 128,
+      "text": "//! let a = make_text(\"a\");",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 129,
+      "text": "//! let b = make_text(\"b\");",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 130,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 131,
+      "text": "//! // Both `a` and `b` are produced by the same `text!` invocation, so the IDs",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 132,
+      "text": "//! // are the same",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 133,
+      "text": "//! assert_eq!(a.id(), b.id());",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 134,
+      "text": "//! ```",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 135,
+      "text": "//! This can produce surprising behaviour. For example, this footgun:",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 136,
+      "text": "//! ```rust",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 137,
+      "text": "//! # use gpui::*;",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 138,
+      "text": "//! let todos = vec![\"eat lunch\", \"drink water\", \"go to gym\"];",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 139,
+      "text": "//! let todo_divs = todos.into_iter().map(|todo| {",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 140,
+      "text": "//!     text!(todo)",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 141,
+      "text": "//! });",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 142,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 143,
+      "text": "//! div()",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 144,
+      "text": "//!     .id(\"todo-list\")",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 145,
+      "text": "//!     .role(Role::Document)",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 146,
+      "text": "//!     .children(todo_divs);  // ERROR: multiple nodes with the same global ID",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 147,
+      "text": "//! ```",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 148,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 149,
+      "text": "//! Here, when we map the iterator, since we have only written [`text!`] once,",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 150,
+      "text": "//! there is only one ID. And since they have the same ancestors and the same",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 151,
+      "text": "//! ID, they will have the same global ID. In release builds, this will mean",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 152,
+      "text": "//! some nodes get silently dropped!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 153,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 154,
+      "text": "//! To fix this, you can set an ID:",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 155,
+      "text": "//! ```rust",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 156,
+      "text": "//! # use gpui::*;",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 157,
+      "text": "//! let todos = vec![\"eat lunch\", \"drink water\", \"go to gym\"];",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 158,
+      "text": "//! let todo_divs = todos.into_iter().enumerate().map(|(index, todo)| {",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 159,
+      "text": "//!     text!(todo).with_id(index)  // OR `text(id = index, todo)`",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 160,
+      "text": "//! });",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 161,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 162,
+      "text": "//! div()",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 163,
+      "text": "//!     .id(\"todo-list\")",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 164,
+      "text": "//!     .role(Role::Document)",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 165,
+      "text": "//!     .children(todo_divs);",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 166,
+      "text": "//! ```",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 167,
+      "text": "//! Another possible solution is to wrap the [`text!`] in another node that",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 168,
+      "text": "//! *does* have a unique global ID. For example:",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 169,
+      "text": "//! ```rust",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 170,
+      "text": "//! # use gpui::*;",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 171,
+      "text": "//! let todos = vec![\"eat lunch\", \"drink water\", \"go to gym\"];",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 172,
+      "text": "//! let todo_divs = todos.into_iter().enumerate().map(|(index, todo)| {",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 173,
+      "text": "//!     div().id(index).child(text!(todo))",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 174,
+      "text": "//! });",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 175,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 176,
+      "text": "//! div()",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 177,
+      "text": "//!     .id(\"todo-list\")",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 178,
+      "text": "//!     .role(Role::Document)",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 179,
+      "text": "//!     .children(todo_divs);",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 180,
+      "text": "//! ```",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 181,
+      "text": "//! Since the AccessKit [`NodeId`][accesskit::NodeId] is derived from the global",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 182,
+      "text": "//! ID, and the global ID takes into account the IDs of all ancestors, this",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 183,
+      "text": "//! works too.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 184,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 185,
+      "text": "//! Occasionally, you will need to create a [`Text`] element with *no* ID. You",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 186,
+      "text": "//! can achieve this with [`Text::new_inaccessible`]. If you are creating a",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 187,
+      "text": "//! custom UI component (e.g. a button), you may want this so that you can set a",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 188,
+      "text": "//! label property on a parent [`div`] without duplicating the text in the",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 189,
+      "text": "//! accessibility tree.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 190,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 191,
+      "text": "//! ### Handling actions",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 192,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 193,
+      "text": "//! Assistive technology can dispatch actions to the UI. While many users of",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 194,
+      "text": "//! assistive technology use traditional input devices (e.g. a keyboard), some",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 195,
+      "text": "//! use more specialized systems. For example, users with limited mobility may",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 196,
+      "text": "//! use voice control to interact with your app.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 197,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 198,
+      "text": "//! When a user dispatches an action, it is dispatched *to a specific node*. It",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 199,
+      "text": "//! is your responsibility to tell the UI elements how they should respond when",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 200,
+      "text": "//! a request comes in.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 201,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 202,
+      "text": "//! Note, these actions are **totally unrelated** to GPUI's [`Action`] trait.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 203,
+      "text": "//! AccessKit exposes [`accesskit::Action`]. In GPUI, this is re-exported as",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 204,
+      "text": "//! [`AccessibleAction`].",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 205,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 206,
+      "text": "//! To respond to an accessible action, use",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 207,
+      "text": "//! [`div().on_a11y_action()`][InteractiveElement::on_a11y_action]:",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 208,
+      "text": "//! ```rust,ignore",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 209,
+      "text": "//! div()",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 210,
+      "text": "//!     .id(\"my-slider\")",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 211,
+      "text": "//!     .role(Role::Slider)",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 212,
+      "text": "//!     .on_a11y_action(AccessibleAction::Increment, |_extra, _window, _cx| {",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 213,
+      "text": "//!         position += 1;",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 214,
+      "text": "//!         cx.notify();",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 215,
+      "text": "//!     })",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 216,
+      "text": "//!     .child(my_cool_slider());",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 217,
+      "text": "//! ```",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 218,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 219,
+      "text": "//! Note that some common actions are automatically registered. For example,",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 220,
+      "text": "//! [`.on_click()`][StatefulInteractiveElement::on_click] adds an",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 221,
+      "text": "//! [`AccessibleAction::Click`] handler that calls the click handler.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 222,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 223,
+      "text": "//! ## Synthetic children",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 224,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 225,
+      "text": "//! Sometimes, a custom [`Element`] may want to appear as if it is really made",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 226,
+      "text": "//! of multiple nodes. For example, a totally hypothetical custom text editor",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 227,
+      "text": "//! element may want to have [`Role::TextInput`], while presenting children",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 228,
+      "text": "//! consisting of [`Role::TextRun`]s.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 229,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 230,
+      "text": "//! This is possible using [`Element::a11y_synthetic_children`]. For example:",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 231,
+      "text": "//! ```rust,ignore",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 232,
+      "text": "//! # use gpui::*;",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 233,
+      "text": "//! impl Element for MyCustomTextField {",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 234,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 235,
+      "text": "//!     // ...",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 236,
+      "text": "//!     ",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 237,
+      "text": "//!     fn a11y_role(&self) -> Option<Role> {",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 238,
+      "text": "//!         Some(Role::TextInput)",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 239,
+      "text": "//!     }",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 240,
+      "text": "//!     ",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 241,
+      "text": "//!     fn a11y_synthetic_children(",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 242,
+      "text": "//!         &mut self,",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 243,
+      "text": "//!         _prepaint: &mut Self::PrepaintState,",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 244,
+      "text": "//!         builder: &mut A11ySubtreeBuilder,",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 245,
+      "text": "//!     ) {",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 246,
+      "text": "//!         // Create the synthetic child node",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 247,
+      "text": "//!         let mut run = accesskit::Node::new(Role::TextRun);",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 248,
+      "text": "//!         run.set_value(self.text.clone());",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 249,
+      "text": "//!         run.set_character_lengths(",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 250,
+      "text": "//!             self.text.chars().map(|c| c.len_utf8() as u8).collect::<Vec<_>>(),",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 251,
+      "text": "//!         );",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 252,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 253,
+      "text": "//!         // Insert it as a child of `MyCustomTextField`",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 254,
+      "text": "//!         let run_id = builder.synthetic_node_id(0);",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 255,
+      "text": "//!         builder.push_child(run_id, run);",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 256,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 257,
+      "text": "//!         // You can also mutate the parent (i.e. the `MyCustomTextField`)",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 258,
+      "text": "//!         let caret = accesskit::TextPosition {",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 259,
+      "text": "//!             node: run_id,",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 260,
+      "text": "//!             character_index: self.cursor,",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 261,
+      "text": "//!         };",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 262,
+      "text": "//!         builder.parent_node().set_text_selection(accesskit::TextSelection {",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 263,
+      "text": "//!             anchor: caret,",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 264,
+      "text": "//!             focus: caret,",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 265,
+      "text": "//!         });",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 266,
+      "text": "//!     }",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 267,
+      "text": "//! }",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 268,
+      "text": "//! ```",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 269,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 270,
+      "text": "//! Notably, synthetic children are added *after* an element is",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 271,
+      "text": "//! [prepainted][Element::prepaint], so prepaint state can be used (for example,",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 272,
+      "text": "//! to determine what is visible on screen).",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 273,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 274,
+      "text": "//! ## Further reading",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 275,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 276,
+      "text": "//! Designing high-quality accessible interfaces can be challenging, in the same",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 277,
+      "text": "//! way that designing high-quality traditional interfaces can be. The",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 278,
+      "text": "//! following pages have useful information:",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 279,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 280,
+      "text": "//! - [AccessKit]: The cross-platform accessibility toolkit GPUI uses",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 281,
+      "text": "//!   internally.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 282,
+      "text": "//! - [MDN WAI-ARIA basics][mdn-aria]: Introduction to roles, properties, and",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 283,
+      "text": "//!   states.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 284,
+      "text": "//! - [ARIA Authoring Practices Guide][apg]: W3C patterns for accessible",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 285,
+      "text": "//!   widgets.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 286,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 287,
+      "text": "//! Note that, while GPUI mimics web APIs, it doesn't necessarily behave",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 288,
+      "text": "//! *exactly* as a web browser would with the same attributes.",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 289,
+      "text": "//!",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 290,
+      "text": "//! [AccessKit]: https://accesskit.dev/",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 291,
+      "text": "//! [mdn-aria]: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/WAI-ARIA_basics",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 292,
+      "text": "//! [apg]: https://www.w3.org/WAI/ARIA/apg/",
+      "file": "gpuiaccessibility/source_comments.v"
+    },
+    {
+      "source_line": 295,
+      "text": "// so I don't have to qualify every type :)",
+      "file": "gpuiaccessibility/source_comments.v"
+    }
+  ],
+  "dependency_adapters": "docs/gpuiaccessibility_adapters.md",
+  "notes": "Documentation-only Rust source, zero production functions. V examples are explicit teaching scaffolding, not production API mappings."
+}

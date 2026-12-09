@@ -1,0 +1,8 @@
+module main
+import agentmodeselector
+fn consume(mode agentmodeselector.Mode) { println(mode.value) }
+fn main() {
+	mode := agentmodeselector.Mode{value: 'manual'.to_owned(), name: 'Manual'.to_owned()}
+	consume(mode)
+	println(mode.value)
+}

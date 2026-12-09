@@ -1,0 +1,9 @@
+module main
+import fileicons
+import icontheme
+fn consume(value fileicons.ThemeContext) { println(value.active.strong_count()) }
+fn main() {
+ cx := fileicons.ThemeContext{active:icontheme.default_icon_theme()}
+ consume(cx)
+ println(cx.active.strong_count())
+}

@@ -1,0 +1,6 @@
+import lspsignaturehelp
+fn main() {
+	help := lspsignaturehelp.LspSignatureHelp{signatures: [lspsignaturehelp.LspSignature{label: 'f()'}]}
+	result := lspsignaturehelp.new_signature_help(help, lspsignaturehelp.RegistryOwner{}, none) or { panic('empty') }
+	assert result.signatures[0].label == 'f()'
+}

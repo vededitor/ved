@@ -1,0 +1,117 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 17f9799",
+    "revision": "17f9799a6f57d76e4f6ae833b6c6b9787ccea889",
+    "upstream_modified": false,
+    "executable_sha256": "9533cd72143ed091f47cf91c92fea3a1cef416bbfece47697340ac53a9d00173"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 912,
+      "module": "fileicons",
+      "source_path": "crates/file_icons/src/file_icons.rs",
+      "source_blob": "201edd584e9b604a57407714827ae6fa292579b5",
+      "production_functions": 12,
+      "production_comments": 19,
+      "production_lines": 200,
+      "file_sha256": {
+        "fileicons/file_icons.v": "462a8d697f0aec606d3f13d0a691fd91f41170cac5faa18be52da40985a73be8",
+        "fileicons/file_icons_test.v": "94a64d977c562fdc7ddb8ba41e64b3e30c2fd9767f25ff35c8e5c657c18ed313",
+        "fileicons/ownership_fixtures/ownership_negative_borrow.v.txt": "cfbd9a1e015d9728939f0e9ede0184c691fdc4f9359396e4c94a6a1927e4b6e2",
+        "fileicons/ownership_fixtures/ownership_negative_move.v.txt": "11e9310f87400148e7855cf94433529a7a7feac3e1839a88f54896b9714fb986",
+        "fileicons/ownership_fixtures/ownership_positive.v.txt": "0169e3a23547af413e51f0c30c4bdb9770e35161ba8cb98446485a14f7aa6eec"
+      },
+      "checks": [
+        {
+          "label": "fileicons_production",
+          "exit_code": 0,
+          "seconds": 4.099,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fileicons_file_icons_test_compile",
+          "exit_code": 0,
+          "seconds": 3.353,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fileicons_file_icons_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fileicons_file_icons_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 6.426,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fileicons_file_icons_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.009,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fileicons_ownership_negative_borrow_compile",
+          "exit_code": 1,
+          "seconds": 0.285,
+          "log_sha256": "6701ff2799306865147d0fcd2a2bd2ced4cd881e0df28e6266ef2598428db709",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/fileicons/fileicons_ownership_negative_borrow.v:8:9: error: cannot return a reference to local storage `icon`"
+        },
+        {
+          "label": "fileicons_ownership_negative_move_compile",
+          "exit_code": 1,
+          "seconds": 0.309,
+          "log_sha256": "53a2a9d7f1092ed12a954a890b2a5a0d2c6c082a3623e08867ac06326df33120",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/fileicons/fileicons_ownership_negative_move.v:8:10: error: use of moved value: `cx.active`; move occurs because `cx.active` has type `arc.Arc[icontheme.IconTheme]`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "fileicons_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.484,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fileicons_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {
+        "icontheme/data.v": "633a85bafccfdecefe6a3ab8dc69bdc89854932ad6cacda9a5e14b3dd36fbdf6",
+        "icontheme/theme.v": "e5a40345001ea19ea05e8f37e9426f46bbf6918e8797a9b3814394bb95620bf3"
+      },
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch6.py": "37bb859330e05990f52a5bdb39482427028bc8d8b9d103360df551098f270233",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/fileicons_translation.json": "d2d1041fe95de76e453ac67f225bb85ebd697394d734748b6b48bc628e19b728"
+  }
+}

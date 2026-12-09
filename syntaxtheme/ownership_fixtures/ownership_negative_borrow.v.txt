@@ -1,0 +1,7 @@
+module main
+import syntaxtheme
+fn escaped() &string {
+ theme := syntaxtheme.new_theme([syntaxtheme.NamedHighlight{name:'text'.to_owned()}])
+ return theme.get_capture_name(0) or { panic('missing name') }
+}
+fn main() { println(escaped()) }

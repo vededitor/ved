@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 17f9799",
+    "revision": "17f9799a6f57d76e4f6ae833b6c6b9787ccea889",
+    "upstream_modified": false,
+    "executable_sha256": "9533cd72143ed091f47cf91c92fea3a1cef416bbfece47697340ac53a9d00173"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 923,
+      "module": "uistickyitems",
+      "source_path": "crates/ui/src/components/sticky_items.rs",
+      "source_blob": "be233b3e65d164e72d4f3c95c8c5c2d75b1cb4a1",
+      "production_functions": 11,
+      "production_comments": 7,
+      "production_lines": 327,
+      "file_sha256": {
+        "uistickyitems/behavior_test.v": "a7d9a3925808f5b256497863d4d8fc983f7a6de3426a235e500ebdb170cb3b34",
+        "uistickyitems/ownership_fixtures/ownership_move.v.txt": "8950b9c14955eb4909cc4a6bafa2dde5517a88f6a45fb604b401106f2ff27b2d",
+        "uistickyitems/ownership_fixtures/ownership_positive.v.txt": "6be1b0f1470cb24aa9449ca7754af774d8d3889cd003ae012ced06e090872eca",
+        "uistickyitems/source_comments.v": "fab318a53468f49cacf0cfb0d480857e0f88173895f63fcf248693fb7f143432",
+        "uistickyitems/sticky_items.v": "b77ca036d618311606281517c849e8226b4bc911c90eb5bb03adefac52fb4b5f"
+      },
+      "checks": [
+        {
+          "label": "uistickyitems_production",
+          "exit_code": 0,
+          "seconds": 3.43,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uistickyitems_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 3.164,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uistickyitems_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uistickyitems_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 6.51,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uistickyitems_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.016,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uistickyitems_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.85,
+          "log_sha256": "5b396ac0f7e8288f4a3f9956df7a27802f81e36ba705e3df2033c09969bad304",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/uistickyitems/uistickyitems_ownership_move.v:7:10: error: use of moved value: `value.label`; move occurs because `value.label` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "uistickyitems_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 5.206,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uistickyitems_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch6.py": "37bb859330e05990f52a5bdb39482427028bc8d8b9d103360df551098f270233",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/uistickyitems_translation.json": "18186c3eb5ec2c0579d6bd20239b248c45a4a5461114a92e77a48a9bff9db4ff"
+  }
+}

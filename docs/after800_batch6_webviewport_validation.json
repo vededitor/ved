@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 17f9799",
+    "revision": "17f9799a6f57d76e4f6ae833b6c6b9787ccea889",
+    "upstream_modified": false,
+    "executable_sha256": "9533cd72143ed091f47cf91c92fea3a1cef416bbfece47697340ac53a9d00173"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 918,
+      "module": "webviewport",
+      "source_path": "crates/gpui_web/src/viewport.rs",
+      "source_blob": "fad0e2c085285eb35246a2ab393079ebf6c8fd70",
+      "production_functions": 10,
+      "production_comments": 47,
+      "production_lines": 268,
+      "file_sha256": {
+        "webviewport/behavior_test.v": "3717b66ee74dc4ffccd76847c4fc4cab74fe78918f4812512be3f55ac5d35abb",
+        "webviewport/ownership_fixtures/ownership_move.v.txt": "a1e30bec22fe15f8b333624934fc6108efc093569dae2f54a9d2b41386352d00",
+        "webviewport/ownership_fixtures/ownership_positive.v.txt": "b2059b475d49485617728dfcbc862d3b00074e47088b396e6624f53853ff9ce5",
+        "webviewport/source_comments.v": "33f8591277613a9085521c314fc4418b2579663da981503db10c2bc8e091039d",
+        "webviewport/viewport.v": "03b370c3261e8323ba3ef155f33b47b8f3da2286d2f875c4bdf0a7ee871e1e51"
+      },
+      "checks": [
+        {
+          "label": "webviewport_production",
+          "exit_code": 0,
+          "seconds": 3.448,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "webviewport_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 3.37,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "webviewport_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "webviewport_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 6.136,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "webviewport_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.011,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "webviewport_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.603,
+          "log_sha256": "bfd6a37f2067a90941efd0709f6c293d2672e9c5141bdae670b4a481635cd181",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/webviewport/webviewport_ownership_move.v:7:10: error: use of moved value: `value.canvas_height`; move occurs because `value.canvas_height` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "webviewport_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 5.113,
+          "log_sha256": "9844a66214cb59323b918c9603a80fb2a079b3d8a65f96a70cb59305cef5aec0"
+        },
+        {
+          "label": "webviewport_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch6.py": "37bb859330e05990f52a5bdb39482427028bc8d8b9d103360df551098f270233",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/webviewport_translation.json": "d928a9b098a0146541e352712dc3b42946cf434c78a5fa0412cc6a16858a8306"
+  }
+}

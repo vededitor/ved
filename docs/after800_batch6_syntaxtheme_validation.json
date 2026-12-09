@@ -1,0 +1,103 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 17f9799",
+    "revision": "17f9799a6f57d76e4f6ae833b6c6b9787ccea889",
+    "upstream_modified": false,
+    "executable_sha256": "9533cd72143ed091f47cf91c92fea3a1cef416bbfece47697340ac53a9d00173"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 911,
+      "module": "syntaxtheme",
+      "source_path": "crates/syntax_theme/src/syntax_theme.rs",
+      "source_blob": "25de3bc0d7a3e125b85a849be3e95888c80d78c7",
+      "production_functions": 12,
+      "production_comments": 2,
+      "production_lines": 237,
+      "file_sha256": {
+        "syntaxtheme/one.json": "ed6cf88015f2f9b39691315840cf0615f35cdc1be4a61f9f0dba8183fa427695",
+        "syntaxtheme/ownership_fixtures/ownership_negative_borrow.v.txt": "9010fd2738caa0de6ca6d087a5d819fcbea4e37fcbf1fd884258cb40ff51e166",
+        "syntaxtheme/ownership_fixtures/ownership_negative_move.v.txt": "7d01d2f04cd14d71433fff04ce3844bf2f3511de9c91af6d483e1a3cdacd75d8",
+        "syntaxtheme/ownership_fixtures/ownership_positive.v.txt": "8b166f9faa57c2a46767e358ea6583fe81a9197f3862f8cf93e38ec5587af5c3",
+        "syntaxtheme/syntax_theme.v": "fb181855dad0bb996b4b12f241354196109ab29879e84dbb19c6b657d29cf7c4",
+        "syntaxtheme/syntax_theme_test.v": "096140e3f8a86e4cc5c6afd706a16ca22f2b83461a9f7c41119b0a25f2dc09d6"
+      },
+      "checks": [
+        {
+          "label": "syntaxtheme_production",
+          "exit_code": 0,
+          "seconds": 7.15,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "syntaxtheme_syntax_theme_test_compile",
+          "exit_code": 0,
+          "seconds": 7.585,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "syntaxtheme_syntax_theme_test_run",
+          "exit_code": 0,
+          "seconds": 0.003,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "syntaxtheme_ownership_negative_borrow_compile",
+          "exit_code": 1,
+          "seconds": 0.654,
+          "log_sha256": "b826998df3c0fe0205be4ad16821913fc75e199129ed07bafef7b6d3aad0d90a",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/syntaxtheme/syntaxtheme_ownership_negative_borrow.v:5:9: error: cannot return a reference to local storage `theme`"
+        },
+        {
+          "label": "syntaxtheme_ownership_negative_move_compile",
+          "exit_code": 1,
+          "seconds": 1.596,
+          "log_sha256": "424ed21c75160d8d6d5d3a632f1080ce6af541dee7e06d193b0bcceb9dd1a54e",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/syntaxtheme/syntaxtheme_ownership_negative_move.v:6:10: error: use of moved value: `entries`; move occurs because `entries` has type `[]syntaxtheme.NamedHighlight`, which does not implement `Copy`; value moved into function `syntaxtheme.new_theme`; consider cloning the value"
+        },
+        {
+          "label": "syntaxtheme_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 5.966,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "syntaxtheme_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch6.py": "37bb859330e05990f52a5bdb39482427028bc8d8b9d103360df551098f270233",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/syntaxtheme_translation.json": "41205d7c4c8a2a9222638ef8ac7367fbf66c1b75f3998b8cb84bf4ce0a0bf052"
+  }
+}

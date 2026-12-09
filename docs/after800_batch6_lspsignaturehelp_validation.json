@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 17f9799",
+    "revision": "17f9799a6f57d76e4f6ae833b6c6b9787ccea889",
+    "upstream_modified": false,
+    "executable_sha256": "9533cd72143ed091f47cf91c92fea3a1cef416bbfece47697340ac53a9d00173"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 925,
+      "module": "lspsignaturehelp",
+      "source_path": "crates/project/src/lsp_command/signature_help.rs",
+      "source_blob": "0e4b594c0837a024cf223379dd30d8d127c7470c",
+      "production_functions": 6,
+      "production_comments": 0,
+      "production_lines": 267,
+      "file_sha256": {
+        "lspsignaturehelp/ownership_fixtures/ownership_move.v.txt": "a2fc934a51666a1b6f0ba062e479399033db0390a3c705be9420f78406ecf4c8",
+        "lspsignaturehelp/ownership_fixtures/ownership_positive.v.txt": "39827104e0291675e90ac9619fea12d952eb4fe7e8960c4979b056f58631c7d5",
+        "lspsignaturehelp/signature.v": "8b3fa8611144b38c00407478fd040290d31e07fdeca5c3b62e194dea7a9b8a35",
+        "lspsignaturehelp/signature_test.v": "32f342b8b9a5a3970dc9b15e6601506c5fa821ac8dee7bbba5fb8d9f902f1c06",
+        "lspsignaturehelp/source_comments.v": "23f61dbe4e32512ae94458a15be0412707c1eff87afdabb56803d7842bc52f8f"
+      },
+      "checks": [
+        {
+          "label": "lspsignaturehelp_production",
+          "exit_code": 0,
+          "seconds": 2.671,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lspsignaturehelp_signature_test_compile",
+          "exit_code": 0,
+          "seconds": 2.797,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lspsignaturehelp_signature_test_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lspsignaturehelp_signature_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 5.862,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lspsignaturehelp_signature_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.007,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lspsignaturehelp_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.371,
+          "log_sha256": "f6f5b52ee1bb7bcb01eab261ff1970ec2957e5fb5bb8a33f41c8c23447825d40",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/lspsignaturehelp/lspsignaturehelp_ownership_move.v:6:10: error: use of moved value: `help`; move occurs because `help` has type `lspsignaturehelp.LspSignatureHelp`, which does not implement `Copy`; value moved into function `lspsignaturehelp.new_signature_help`; consider cloning the value"
+        },
+        {
+          "label": "lspsignaturehelp_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.579,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lspsignaturehelp_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch6.py": "37bb859330e05990f52a5bdb39482427028bc8d8b9d103360df551098f270233",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/lspsignaturehelp_translation.json": "d8931286e758eae49a706a6da1a57beb77fb977599f47f4f77ac0df766b2643f"
+  }
+}

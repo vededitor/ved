@@ -1,0 +1,10 @@
+module main
+import syntaxtheme
+fn main() {
+ theme := syntaxtheme.new_theme([syntaxtheme.NamedHighlight{name:'text'.to_owned()}])
+ name := theme.get_capture_name(0) or { panic('missing name') }
+ assert *name == 'text'
+ runs := [syntaxtheme.Run{start:0,end:1,highlight_id:0}]
+ mut resolved := theme.resolve_runs(&runs)
+ assert (resolved.next() or { panic('missing run') }).end == 1
+}

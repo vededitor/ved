@@ -1,0 +1,221 @@
+{
+  "module": "fileicons",
+  "rank": 912,
+  "source_path": "crates/file_icons/src/file_icons.rs",
+  "source_blob": "201edd584e9b604a57407714827ae6fa292579b5",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      200
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "get",
+      "rust_owner": "impl FileIcons",
+      "source_line": 22,
+      "file": "fileicons/file_icons.v",
+      "symbols": [
+        "get"
+      ]
+    },
+    {
+      "rust": "get_icon",
+      "rust_owner": "impl FileIcons",
+      "source_line": 28,
+      "file": "fileicons/file_icons.v",
+      "symbols": [
+        "get_icon"
+      ]
+    },
+    {
+      "rust": "default_icon_theme",
+      "rust_owner": "impl FileIcons",
+      "source_line": 97,
+      "file": "fileicons/file_icons.v",
+      "symbols": [
+        "default_icon_theme"
+      ]
+    },
+    {
+      "rust": "get_icon_for_type",
+      "rust_owner": "impl FileIcons",
+      "source_line": 102,
+      "file": "fileicons/file_icons.v",
+      "symbols": [
+        "FileIcons.get_icon_for_type"
+      ]
+    },
+    {
+      "rust": "get_icon_for_type",
+      "rust_owner": "impl FileIcons",
+      "source_line": 103,
+      "file": "fileicons/file_icons.v",
+      "symbols": [
+        "icon_for_type_in_theme"
+      ]
+    },
+    {
+      "rust": "get_folder_icon",
+      "rust_owner": "impl FileIcons",
+      "source_line": 115,
+      "file": "fileicons/file_icons.v",
+      "symbols": [
+        "get_folder_icon"
+      ]
+    },
+    {
+      "rust": "get_folder_icon",
+      "rust_owner": "impl FileIcons",
+      "source_line": 116,
+      "file": "fileicons/file_icons.v",
+      "symbols": [
+        "folder_icon_in_theme"
+      ]
+    },
+    {
+      "rust": "get_generic_folder_icon",
+      "rust_owner": "impl FileIcons",
+      "source_line": 147,
+      "file": "fileicons/file_icons.v",
+      "symbols": [
+        "get_generic_folder_icon"
+      ]
+    },
+    {
+      "rust": "get_generic_folder_icon",
+      "rust_owner": "impl FileIcons",
+      "source_line": 148,
+      "file": "fileicons/file_icons.v",
+      "symbols": [
+        "generic_folder_icon_in_theme"
+      ]
+    },
+    {
+      "rust": "get_chevron_icon",
+      "rust_owner": "impl FileIcons",
+      "source_line": 165,
+      "file": "fileicons/file_icons.v",
+      "symbols": [
+        "get_chevron_icon"
+      ]
+    },
+    {
+      "rust": "get_chevron_icon",
+      "rust_owner": "impl FileIcons",
+      "source_line": 166,
+      "file": "fileicons/file_icons.v",
+      "symbols": [
+        "chevron_icon_in_theme"
+      ]
+    },
+    {
+      "rust": "get_folder_indicators",
+      "rust_owner": "impl FileIcons",
+      "source_line": 180,
+      "file": "fileicons/file_icons.v",
+      "symbols": [
+        "get_folder_indicators"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 14,
+      "text": "/// What a panel draws ahead of a directory's name, in render order.",
+      "file": "fileicons/file_icons.v"
+    },
+    {
+      "source_line": 38,
+      "text": "// TODO: Associate a type with the languages and have the file's language",
+      "file": "fileicons/file_icons.v"
+    },
+    {
+      "source_line": 39,
+      "text": "//       override these associations",
+      "file": "fileicons/file_icons.v"
+    },
+    {
+      "source_line": 42,
+      "text": "// check if file name is in suffixes",
+      "file": "fileicons/file_icons.v"
+    },
+    {
+      "source_line": 43,
+      "text": "// e.g. catch file named `eslint.config.js` instead of `.eslint.config.js`",
+      "file": "fileicons/file_icons.v"
+    },
+    {
+      "source_line": 59,
+      "text": "// check if stem (before first dot) is in stems",
+      "file": "fileicons/file_icons.v"
+    },
+    {
+      "source_line": 60,
+      "text": "// e.g. catch file named `Dockerfile.prod` or `Podfile.lock`",
+      "file": "fileicons/file_icons.v"
+    },
+    {
+      "source_line": 65,
+      "text": "// handle cases where the file extension is made up of multiple important",
+      "file": "fileicons/file_icons.v"
+    },
+    {
+      "source_line": 66,
+      "text": "// parts (e.g Component.stories.tsx) that refer to an alternative icon style",
+      "file": "fileicons/file_icons.v"
+    },
+    {
+      "source_line": 74,
+      "text": "// primary case: check if the files extension or the hidden file name",
+      "file": "fileicons/file_icons.v"
+    },
+    {
+      "source_line": 75,
+      "text": "// matches some icon path",
+      "file": "fileicons/file_icons.v"
+    },
+    {
+      "source_line": 83,
+      "text": "// this _should_ only happen when the file is hidden (has leading '.')",
+      "file": "fileicons/file_icons.v"
+    },
+    {
+      "source_line": 84,
+      "text": "// and is not a \"special\" file we have an icon (e.g. not `.eslint.config.js`)",
+      "file": "fileicons/file_icons.v"
+    },
+    {
+      "source_line": 85,
+      "text": "// that should be caught above. In the remaining cases, we want to check",
+      "file": "fileicons/file_icons.v"
+    },
+    {
+      "source_line": 86,
+      "text": "// for a normal supported extension e.g. `.data.json` -> `json`",
+      "file": "fileicons/file_icons.v"
+    },
+    {
+      "source_line": 141,
+      "text": "// If we can't find a specific folder icon for the folder at the given path, fall back to the generic folder",
+      "file": "fileicons/file_icons.v"
+    },
+    {
+      "source_line": 142,
+      "text": "// icon.",
+      "file": "fileicons/file_icons.v"
+    },
+    {
+      "source_line": 180,
+      "text": "/// Resolves what a panel should draw ahead of a directory's name. Shared by every",
+      "file": "fileicons/file_icons.v"
+    },
+    {
+      "source_line": 181,
+      "text": "/// panel that exposes a `folder_indicator` setting so they stay in agreement.",
+      "file": "fileicons/file_icons.v"
+    }
+  ],
+  "dependency_adapters": "docs/fileicons_adapters.md"
+}

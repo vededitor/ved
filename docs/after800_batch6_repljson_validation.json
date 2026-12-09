@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 17f9799",
+    "revision": "17f9799a6f57d76e4f6ae833b6c6b9787ccea889",
+    "upstream_modified": false,
+    "executable_sha256": "9533cd72143ed091f47cf91c92fea3a1cef416bbfece47697340ac53a9d00173"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 913,
+      "module": "repljson",
+      "source_path": "crates/repl/src/outputs/json.rs",
+      "source_blob": "ee764764d83a9131458981a7f8c238750d2ee4d8",
+      "production_functions": 11,
+      "production_comments": 5,
+      "production_lines": 256,
+      "file_sha256": {
+        "repljson/behavior_test.v": "f524baa89b597f233ae029e6cedb58e04dda3003ed0c9f1763d7d0c91bd650d7",
+        "repljson/json.v": "f75aa4198683aa0cc1136428625482bbc8bbfe74dfd854a32bc36d8361a64512",
+        "repljson/ownership_fixtures/ownership_move.v.txt": "c6eaaeedff63afae1a602d3215cee8a025d727f95fa73b0c0c4636bd39073780",
+        "repljson/ownership_fixtures/ownership_positive.v.txt": "18399798221f5e5529d7adf80dc0cca26d17abf2bf0063f1901f6f50d17b6cd6",
+        "repljson/source_comments.v": "b355a23e0e730501f0965c8051ad6c738d461a81e6d8029e0deae57b6a5a0983"
+      },
+      "checks": [
+        {
+          "label": "repljson_production",
+          "exit_code": 0,
+          "seconds": 7.989,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "repljson_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 6.585,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "repljson_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "repljson_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.826,
+          "log_sha256": "d2f1bbb111cf472bdc19dbe9b47273a9c21e5b4766ad6b9f6748b7a269dd12fa",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/repljson/repljson_ownership_move.v:8:10: error: use of moved value: `value`; move occurs because `value` has type `repljson.Value`, which does not implement `Copy`; value moved into function `repljson.from_value`; consider cloning the value"
+        },
+        {
+          "label": "repljson_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 7.656,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "repljson_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch6.py": "37bb859330e05990f52a5bdb39482427028bc8d8b9d103360df551098f270233",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/repljson_translation.json": "281ace128886aeaf4425a11bbe6b60bc95367441af7fb9ecf176ee628867ce5a"
+  }
+}

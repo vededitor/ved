@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 17f9799",
+    "revision": "17f9799a6f57d76e4f6ae833b6c6b9787ccea889",
+    "upstream_modified": false,
+    "executable_sha256": "9533cd72143ed091f47cf91c92fea3a1cef416bbfece47697340ac53a9d00173"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 917,
+      "module": "gpuiaccessibility",
+      "source_path": "crates/gpui/src/_accessibility.rs",
+      "source_blob": "af14b638cd086c3bf8e2be1888b152d67b8fbfc3",
+      "production_functions": 0,
+      "production_comments": 293,
+      "production_lines": 295,
+      "file_sha256": {
+        "gpuiaccessibility/behavior_test.v": "12b5fd5c60006d9a23e89c53bb5b978aef44c2b5522280786a3da0d8e478090c",
+        "gpuiaccessibility/examples.v": "43924eba82bc47671e247a6b80174b88ef9fa1155fa3e6aa49db80f927291f06",
+        "gpuiaccessibility/ownership_fixtures/ownership_move.v.txt": "e9b9636e396b55a18143a244bada6c78a6842e0b873e69b3ab2f86e573ccfd43",
+        "gpuiaccessibility/ownership_fixtures/ownership_positive.v.txt": "651cf357551c7bb6bad4876c17de561107f33f47d2e15f409e9ebf1c1fe47243",
+        "gpuiaccessibility/source_comments.v": "836d413da863ab419cadaa05c7f00c428a4c63a203e72ba9d6f7e0c19fe1de6c"
+      },
+      "checks": [
+        {
+          "label": "gpuiaccessibility_production",
+          "exit_code": 0,
+          "seconds": 2.796,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuiaccessibility_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 3.022,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuiaccessibility_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuiaccessibility_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.35,
+          "log_sha256": "59d38f07d522a6e862c1c909319d65a665461c32678a551bbe37d1a1916c80f7",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/gpuiaccessibility/gpuiaccessibility_ownership_move.v:7:10: error: use of moved value: `value`; move occurs because `value` has type `gpuiaccessibility.Element`, which does not implement `Copy`; value moved into function `gpuiaccessibility.Element.with_id`; consider cloning the value"
+        },
+        {
+          "label": "gpuiaccessibility_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.656,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuiaccessibility_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch6.py": "37bb859330e05990f52a5bdb39482427028bc8d8b9d103360df551098f270233",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/gpuiaccessibility_translation.json": "e333eac1e70b65bec0f0ef0a161947b417432733650640f064e41d268ea78955"
+  }
+}

@@ -1,0 +1,9 @@
+module main
+import repljson
+fn main() {
+	root := 'root'
+	value := repljson.parse_value('{"x":1}') or { panic(err) }
+	view := repljson.from_value(value) or { panic(err) }
+	assert view.is_expanded(&root)
+	println(value.keys)
+}

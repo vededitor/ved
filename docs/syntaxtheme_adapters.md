@@ -1,0 +1,7 @@
+# Syntax theme translation
+
+Rank 911 translates the production constructor, duplicate-name map behavior, borrowed accessors, lazy run resolution, dotted ancestor fallback, every merge field, bundled-theme decoding, hexadecimal color conversion, and One Dark loading. The pinned upstream One theme JSON is included as a compile-time resource. Test-only convenience constructors are outside the selected production functions.
+
+SyntaxTheme owns its highlight array, name map and sorted reverse-lookup names. Borrowed highlight/name accessors and ResolvedRuns carry explicit apostrophe lifetimes. ResolvedRuns retains borrowed references to both the theme and run array and filters invalid IDs lazily. Highlights and ranges contain only scalar/optional scalar values and stay copyable. Arc handles use the real sync.arc implementation. An empty merge returns the exact original allocation; a nonempty merge consumes its Arc and uses the original Rust clone fallback because V's public Arc API has no try_unwrap. This changes allocation cost in the uniquely-owned case, not output or shared-owner visibility.
+
+GPUI highlight/color/decorations are typed scalar adapters. Color parsing retains source handling of six/eight-digit values, invalid hexadecimal fallback, alpha and HSL conversion. Bundled theme syntax names are sorted before construction to preserve BTreeMap order. All seven optional style fields retain the base value when the override is absent.

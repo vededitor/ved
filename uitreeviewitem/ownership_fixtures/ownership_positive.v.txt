@@ -1,0 +1,8 @@
+module main
+import uitreeviewitem
+fn main() {
+	item := uitreeviewitem.new_item('id'.to_owned(), 'label'.to_owned()).root_item(true).expanded(true)
+	rendered := item.render(&uitreeviewitem.Theme{})
+	assert rendered.aria_label == 'label'
+	assert rendered.aria_level == 1
+}

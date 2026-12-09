@@ -1,0 +1,11 @@
+module main
+import fileicons
+import icontheme
+fn main() {
+ cx := fileicons.ThemeContext{active:icontheme.default_icon_theme()}
+ path := 'main.rs'.to_owned()
+ icon := fileicons.get_icon(&path,&cx) or { panic('missing icon') }
+ copied := icon.clone()
+ assert *copied.get() == *icon.get()
+ assert path == 'main.rs'
+}

@@ -1,0 +1,8 @@
+module main
+import gpuiaccessibility
+fn main() {
+	value := gpuiaccessibility.inaccessible_text('text'.to_owned())
+	identified := value.with_id('id'.to_owned())
+	println(identified.text)
+	println(value.text)
+}
