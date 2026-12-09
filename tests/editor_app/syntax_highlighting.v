@@ -100,5 +100,11 @@ fn check_json_guides_and_fold_toggles(root &string) ! {
 	assert editor.fold_toggle_row(0) && !editor.fold_toggle_row(1)
 	editor.go_to_location(editorapp.FileLocation{ line: 2, column: 1 })
 	assert editor.fold_toggle_row(1) && !editor.fold_toggle_row(0) && !editor.fold_toggle_row(2)
+	// Every row of a selection is active, as for the caret's row.
+	$if macos {
+		editor.go_to_location(editorapp.FileLocation{ line: 1, column: 1 })
+		send(mut editor, platform.key_down, platform.mod_shift, '')
+		assert editor.fold_toggle_row(0) && editor.fold_toggle_row(1)
+	}
 	println('editor integration: JSON guides use two columns and the caret line shows a fold chevron')
 }

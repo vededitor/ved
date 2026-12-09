@@ -173,6 +173,19 @@ pub fn (mut editor Editor) frame() ! {
 	editor.needs_redraw = false
 }
 
+// is_active_row follows Zed's active rows: on macOS every row from the
+// selection's first row to its last, inclusive; elsewhere the caret's row.
+fn (editor &Editor) is_active_row(row int, cursor_row int) bool {
+	$if macos {
+		document := editor.document()
+		selected := document.selection_range()
+		first := document.position(selected.start).row
+		last := document.position(selected.end).row
+		return row >= first && row <= last
+	}
+	return row == cursor_row
+}
+
 fn (mut editor Editor) draw_gutter(lines &[]DisplayLine, cursor_row int, viewport editorplatform.Rect) ! {
 	active := editor.active_tab
 	hidden := editor.tabs[active].hide_line_numbers
@@ -198,7 +211,7 @@ fn (mut editor Editor) draw_gutter(lines &[]DisplayLine, cursor_row int, viewpor
 		number := row_number.str()
 		size := $if macos { editor.font_size } $else { 12.0 }
 		top := $if macos { editor.text_baseline_padding(editor.window.scale()) } $else { 2.0 }
-		color := if line.row == cursor_row { editor.theme.active_line_number } else { editor.theme.line_number }
+		color := if editor.is_active_row(line.row, cursor_row) { editor.theme.active_line_number } else { editor.theme.line_number }
 		metrics := editor.window.measure_text(&number, size)!
 		editor.window.draw_text(&number, editor.line_numbers_right() - metrics.width, y + top, size, color)!
 	}
@@ -425,8 +438,11 @@ fn (mut editor Editor) draw_zed_selection(lines &[]DisplayLine, viewport editorp
 			ends << left + b
 		}
 		if first_index >= 0 {
+			// Zed halves the selection's opacity while the editor is not focused.
+			mut color := editor.theme.text_selection
+			if !editor.focused || editor.project.focused || editor.prompt != .none { color = editorplatform.Color{ ...color, a: color.a * 0.5 } }
 			editor.window.fill_selection(viewport.y + f64(first_index) * editor.line_height, editor.line_height, radius,
-				&starts, &ends, editor.theme.text_selection)!
+				&starts, &ends, color)!
 		}
 	}
 }

@@ -5,7 +5,8 @@ import editorplatform
 
 // Zed shows a disclosure chevron in the gutter for a line that starts an
 // indented block, on the caret's line or while the pointer is in the gutter
-// (DisplaySnapshot::render_crease_toggle).
+// (DisplaySnapshot::render_crease_toggle). Every row of a selection counts as
+// the caret's.
 const fold_toggle_left = 8.5
 const fold_toggle_top = 4.0
 const fold_toggle_size = 16.0
@@ -25,7 +26,7 @@ fn (editor &Editor) starts_indent(row int) bool {
 // fold_toggle_row reports whether a row shows Zed's fold chevron, for tests.
 pub fn (editor &Editor) fold_toggle_row(row int) bool {
 	cursor := editor.document().position(editor.document().cursor).row
-	return (row == cursor || editor.gutter_hovered) && editor.starts_indent(row)
+	return (editor.is_active_row(row, cursor) || editor.gutter_hovered) && editor.starts_indent(row)
 }
 
 fn (mut editor Editor) track_gutter_hover(x f64, y f64) {
