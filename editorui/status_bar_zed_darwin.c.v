@@ -3,6 +3,7 @@ module editorui
 
 import editorapp
 import editorplatform
+import math
 import os
 
 // Zed 1.31.0's status bar on macOS. The left side has the threads sidebar,
@@ -15,8 +16,8 @@ const zed_status_label_size = 12.0
 const zed_status_label_top = 7.5
 const zed_status_message_left = 122.0
 // The cursor position and language end this far from the right edge.
-const zed_status_language_right = 202.625
-const zed_status_label_gap = 16.125
+const zed_status_language_right = 202.5
+const zed_status_label_gap = 16.0
 
 enum StatusButton {
 	threads
@@ -102,8 +103,9 @@ fn (mut editor Editor) zed_status_labels(cursor editorapp.Position) !(editorplat
 	}
 	language_width := editor.window.measure_ui_text(&language, zed_status_label_size)!.width
 	position_width := editor.window.measure_ui_text(&position, zed_status_label_size)!.width
-	language_x := f64(editor.width) - zed_status_language_right - language_width
-	position_x := language_x - zed_status_label_gap - position_width
+	// Zed's layout puts each label on a whole point.
+	language_x := math.round(f64(editor.width) - zed_status_language_right - language_width)
+	position_x := math.round(language_x - zed_status_label_gap - position_width)
 	return editorplatform.Rect{ x: position_x, y: top, width: position_width, height: status_bar_height },
 		editorplatform.Rect{ x: language_x, y: top, width: language_width, height: status_bar_height }
 }
