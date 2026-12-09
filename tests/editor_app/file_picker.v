@@ -86,6 +86,7 @@ fn check_file_picker(root &string) {
 	check_file_picker_locations(root) or { panic(err) }
 	check_file_picker_direct_paths(root) or { panic(err) }
 	check_file_picker_path_prefixes(root) or { panic(err) }
+	check_file_picker_quoted_paths(root) or { panic(err) }
 	check_file_picker_recent_paths(root) or { panic(err) }
 	check_file_picker_open_and_continue(root) or { panic(err) }
 	check_file_picker_marked_results(root) or { panic(err) }
@@ -237,6 +238,51 @@ fn check_file_picker_path_prefixes(root &string) ! {
 	assert editor.prompt == .none && editor.document().path == os.real_path(home_file)
 	assert editor.document().cursor == 'first\ns'.len
 	println('editor integration: Find File opens explicit project-relative, parent-relative, and home paths')
+}
+
+fn check_file_picker_quoted_paths(root &string) ! {
+	project := os.join_path(*root, 'quoted-path-project')
+	inside := os.join_path(project, 'relative file.txt')
+	outside := os.join_path(*root, 'outside quoted.txt')
+	os.mkdir_all(project)!
+	os.write_file(inside, 'header\nsecond\nthird\nlast\n')!
+	os.write_file(outside, 'first\nsecond\nthird\nlast\n')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	editor.open_path(project.clone())!
+	enter := platform.key_enter
+	control := platform.mod_control
+
+	open_picker(mut editor, '"${outside}":2:3')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(outside)
+	assert editor.document().cursor == 'first\nse'.len
+
+	open_picker(mut editor, "'relative file.txt:2-3'")
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(inside)
+	assert editor.document().selected_text() == 'second\nthird\n'
+
+	open_picker(mut editor, '`file://localhost${*root}/outside%20quoted.txt#L2-L3`')
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, `a`, control, '')
+	send(mut editor, 0, 0, 'no such file')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(outside)
+	assert editor.document().selected_text() == 'second\nthird\n'
+
+	open_picker(mut editor, '"file://example.test${*root}/outside%20quoted.txt"')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .file_picker && editor.document().path == os.real_path(outside)
+	send(mut editor, platform.key_escape, 0, '')
+
+	$if !windows {
+		literal := os.join_path(project, '"relative file.txt"')
+		os.write_file(literal, 'quotes in filename')!
+		open_picker(mut editor, '"relative file.txt"')
+		send(mut editor, enter, 0, '')
+		assert editor.prompt == .none && editor.document().path == os.real_path(literal)
+	}
+	println('editor integration: Find File opens quoted paths and local links while preserving literal filenames')
 }
 
 fn check_file_picker_recent_paths(root &string) ! {

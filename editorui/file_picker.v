@@ -68,16 +68,33 @@ fn (mut editor Editor) reset_file_matches() {
 	query := editor.prompt_text.trim_space()
 	defer { unsafe { query.free() } }
 	editor.status = ''
-	if reference := editor.file_picker.direct_file_reference(&query) {
-		defer { unsafe { reference.free() } }
+	if target := editor.file_picker.direct_file_target(&query) {
 		editor.file_picker.direct_query = true
-		editor.file_picker.direct_target = editorapp.resolve_existing_file(&reference) or { editorapp.OpenTarget{} }
+		editor.file_picker.direct_target = target
 		return
 	}
 	editor.file_picker.direct_query = false
 	editor.file_picker.direct_target = editorapp.OpenTarget{}
 	editor.file_picker.search = editorapp.file_search(&query)
 	editor.advance_file_picker()
+}
+
+fn (picker &FilePicker) direct_file_target(query &string) ?editorapp.OpenTarget {
+	if reference := picker.direct_file_reference(query) {
+		defer { unsafe { reference.free() } }
+		return editorapp.resolve_existing_file(&reference) or { editorapp.OpenTarget{} }
+	}
+	unquoted := editorapp.unquote_file_reference(query) or { return none }
+	defer { unsafe { unquoted.free() } }
+	// As with an unquoted query, the existing spelling takes precedence.
+	literal := '${picker.files.root}${os.path_separator}${*query}'
+	defer { unsafe { literal.free() } }
+	if target := editorapp.resolve_existing_file(&literal) { return target }
+	reference := picker.direct_file_reference(&unquoted) or {
+		'${picker.files.root}${os.path_separator}${unquoted}'
+	}
+	defer { unsafe { reference.free() } }
+	return editorapp.resolve_existing_file(&reference) or { editorapp.OpenTarget{} }
 }
 
 fn (picker &FilePicker) direct_file_reference(query &string) ?string {

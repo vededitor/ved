@@ -78,14 +78,31 @@ pub fn resolve_selected_file(selection &string, source_path &string, project_roo
 	}
 	if target := selected_file_target(&reference, source_path, project_root) { return target }
 	// Let actual filenames containing quotes take precedence over quoted references.
-	quote := reference[0]
-	if reference.len > 2 && is_quote_delimiter(quote) && reference[reference.len - 1] == quote {
-		unquoted := reference[1..reference.len - 1]
+	if unquoted := unquote_file_reference(&reference) {
 		result := selected_file_target(&unquoted, source_path, project_root)
 		drop_owned(unquoted)
 		if target := result { return target }
 	}
 	return error('No existing file matches the selected path.')
+}
+
+pub fn unquote_file_reference(reference &string) ?string {
+	if reference.len < 3 { return none }
+	quote := (*reference)[0]
+	if !is_quote_delimiter(quote) { return none }
+	if (*reference)[reference.len - 1] == quote { return (*reference)[1..reference.len - 1] }
+	position := parse_path_location(reference) or { return none }
+	end := position.path_end - 1
+	if end < 2 || (*reference)[end] != quote { return none }
+	path := (*reference)[1..end]
+	suffix := (*reference)[position.path_end..]
+	defer {
+		unsafe {
+			path.free()
+			suffix.free()
+		}
+	}
+	return path + suffix
 }
 
 pub fn (d &Document) file_at_caret(project_root &string) !OpenTarget {

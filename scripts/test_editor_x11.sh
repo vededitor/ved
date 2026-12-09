@@ -232,12 +232,12 @@ printf 'X11 application: Find File opens a local link outside the project and se
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+p
-xdotool type --clearmodifiers --delay 15 '../direct notes.txt:2-3'
+xdotool type --clearmodifiers --delay 15 '"../direct notes.txt":2-3'
 xdotool key --clearmodifiers Return
 wait_for_tab 'direct notes.txt'
 xdotool key --clearmodifiers ctrl+c
 wait_for_clipboard $'second\nthird'
-printf 'X11 application: Find File opens a parent-relative file and selects its range\n'
+printf 'X11 application: Find File opens a quoted path and selects its range\n'
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+p Return

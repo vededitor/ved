@@ -810,7 +810,8 @@ fn check_live_project_preview_tabs(directory &string) ! {
 		pump_appkit(mut editor, .key_down)
 		assert editor.prompt == .file_picker
 		path := if name == 'a.txt' { os.join_path(project, name) } else { './${name}' }
-		send(mut editor, 0, 0, '${path}:1:2')
+		query := if name == 'a.txt' { '${path}:1:2' } else { '"${path}":1:2' }
+		send(mut editor, 0, 0, query)
 		assert C.zp_test_post_key(c'\r', 36, 4) != 0
 		pump_appkit(mut editor, .key_down)
 		assert editor.prompt == .none && editor.document().text() == name
@@ -819,7 +820,7 @@ fn check_live_project_preview_tabs(directory &string) ! {
 	assert C.zp_test_post_key(c'3', 20, 1) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().text() == 'b.txt'
-	println('editor integration: native AppKit Option+Enter previews absolute and project-relative Find File locations')
+	println('editor integration: native AppKit Option+Enter previews quoted Find File paths at their locations')
 	assert C.zp_test_post_key(c'1', 18, 1) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().path.len == 0
