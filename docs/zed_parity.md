@@ -38,7 +38,7 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | First buffer line | 112, 24pt rows | Matches |
 | Gutter | Line numbers end near 58, text at 91 | Matches on macOS. Linux keeps a 64-point gutter |
 | Status bar | 669 border, 670–700, icon buttons, `1:1`, language | Band matches. Encoding, `Ln 1, Col 1`, line ending |
-| Project panel | From 35, root folder row, 26pt rows, indent guides | Header row, 24pt rows |
+| Project panel | From 35, root folder row, 26pt rows, indent guides | Matches on macOS. Glyph edges differ slightly |
 | Opening a folder and a file | One tab | Matches |
 | Markdown | Highlighted | Plain |
 | Glyph rasterization | GPUI glyph atlas | Core Text drawing; antialiased edges differ by up to about 90 levels |
@@ -55,3 +55,10 @@ For 15-point Lilex, the line numbers end at 57.96 and the text starts at
 91.37. Rows are `round(1.618 × size)` points tall, and the baseline centers
 the font's ascent and descent and is rounded down to a device pixel, as in
 GPUI.
+
+The project panel starts with the root folder's row. Rows are 26 points tall,
+and labels are 14 points (Zed's default label size, 0.875 rem) and muted,
+except for the selected row. A row's icon starts 8 points into the panel plus
+20 points per level, and its label 22 points after that. Indent guides run
+below the middle of their folder's icon, from 4 points into the first child
+row to 4 points before the end of the last.
