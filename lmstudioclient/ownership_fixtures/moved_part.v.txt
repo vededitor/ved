@@ -1,0 +1,8 @@
+module main
+import lmstudioclient
+fn main() {
+	mut content := lmstudioclient.empty_message_content()
+	part := lmstudioclient.MessagePart{text: 'owned'.to_owned()}
+	content.push_part(part)
+	println(part.text)
+}

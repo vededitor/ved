@@ -1,0 +1,124 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 cd4d5e1",
+    "revision": "cd4d5e103842111e1f0c6f21e4f653c71c4e7b2d",
+    "upstream_modified": false,
+    "executable_sha256": "8d28a849d7fdcc7eff20ef1b9ec8ac3de8aec4c3fae282d83601094f942c0736"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 901,
+      "module": "lmstudioclient",
+      "source_path": "crates/lmstudio/src/lmstudio.rs",
+      "source_blob": "7a6b193b933566c34f9af4cfbbf1a79efaab2510",
+      "production_functions": 12,
+      "production_comments": 0,
+      "production_lines": 354,
+      "file_sha256": {
+        "lmstudioclient/behavior_test.v": "fb5f10905c1257f9a4eafa5be4ae7063d7a736352e5dea24677e6c76b8861658",
+        "lmstudioclient/client.v": "59e41af5910c58444eb9925444d057576974ae99275c2ffc45c88e035376b524",
+        "lmstudioclient/messages.v": "ec1c631bdf8e0452a673342822530b6b71b0b8fcfb3084e6759c179adee4189e",
+        "lmstudioclient/models.v": "0c98bb43394c80a22e7f6c9946b7e8a00c1745e0c7f9eb9ec58048f372a5191a",
+        "lmstudioclient/ownership_fixtures/borrowed_model_escape.v.txt": "e554189635de91843001fce4f97f77b406ee5d645e8a74dcb91cf4cc6eb1a91c",
+        "lmstudioclient/ownership_fixtures/moved_part.v.txt": "a74e4c33a4e04a741e61968fe2c60305ed34da29c85c6c17e5128f63363244d6",
+        "lmstudioclient/ownership_fixtures/positive.v.txt": "6b4f97389bd98721985534b9a98f4cd47108e4887eaae258e5f3bde50b9ff166"
+      },
+      "checks": [
+        {
+          "label": "lmstudioclient_production",
+          "exit_code": 0,
+          "seconds": 6.569,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lmstudioclient_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 6.237,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lmstudioclient_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lmstudioclient_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 14.099,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lmstudioclient_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.016,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lmstudioclient_borrowed_model_escape_compile",
+          "exit_code": 1,
+          "seconds": 0.849,
+          "log_sha256": "2292034abdd40ef95005fa94b65cec5179fbf064c292f66c12fe36321e7d2505",
+          "expected_ownership_diagnostic": "build/after800_batch5_validation/lmstudioclient/lmstudioclient_borrowed_model_escape.v:6:9: error: cannot return a reference to local storage `model`"
+        },
+        {
+          "label": "lmstudioclient_moved_part_compile",
+          "exit_code": 1,
+          "seconds": 0.681,
+          "log_sha256": "bd943ebbd94283a7fc8d7654bea1899909bebdb7546b87aa39b71739b2498bad",
+          "expected_ownership_diagnostic": "build/after800_batch5_validation/lmstudioclient/lmstudioclient_moved_part.v:7:10: error: use of moved value: `part.text`; move occurs because `part.text` has type `string`, which does not implement `Copy`; value moved into function `lmstudioclient.MessageContent.push_part`; consider cloning the value"
+        },
+        {
+          "label": "lmstudioclient_positive_compile",
+          "exit_code": 0,
+          "seconds": 6.218,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lmstudioclient_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 6,
+      "local_dependency_sha256": {
+        "chatcompletion/accumulators.v": "39c4b35c8b3359fec4f004f4a903483e2de443907f1f6012db9423de717efda3",
+        "chatcompletion/deserialize.v": "3a9ba1017d4068e90dd4ca28e09887716e5b04268f5cff1dc2f2bedc921d7d66",
+        "chatcompletion/json_value.v": "9e425a2b13289a299169b210ee3b394577e116820ccb22de0a80b38c844079c8",
+        "chatcompletion/mapper.v": "3afce33cba25a35a42b15dc7fc493784804c643df57b83ba0b4c4adf53adc35b",
+        "chatcompletion/serialize.v": "af038136346c14bf9a3d76486492bce0f6e8084e12ba11a62de3d07a701cc5ac",
+        "chatcompletion/source_comments.v": "f1c011740dc8fa9d174e154e706d1701106853e24e0a8d8bf22914be37be770f",
+        "chatcompletion/types.v": "ac1ebed9f6920d2e3e65c8c1a6a91ba49f6a79610babd189342b2fe94fd39e8a"
+      },
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch5.py": "82d7bf75615a662494a7a9db096d8098ec9e08ab8210656d2a44535e31afd4d2",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/lmstudioclient_translation.json": "c5ce696e29b8c94a9fada296132bbc580e79bdddb353836245b8a9e949cdbdf8"
+  }
+}

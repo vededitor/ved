@@ -1,0 +1,15 @@
+module main
+import lmstudioclient
+fn owned_model() lmstudioclient.Model {
+	name := 'local'.to_owned()
+	label := 'Local model'.to_owned()
+	return lmstudioclient.new_model(&name, &label, none, true, true)
+}
+fn main() {
+	model := owned_model()
+	assert *model.id() == 'local'
+	assert *model.display_name() == 'Local model'
+	mut content := lmstudioclient.empty_message_content()
+	content.push_part(lmstudioclient.MessagePart{text: 'owned'.to_owned()})
+	assert content.to_json() == '"owned"'
+}

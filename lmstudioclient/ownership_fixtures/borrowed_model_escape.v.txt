@@ -1,0 +1,8 @@
+module main
+import lmstudioclient
+fn escape() &string {
+	name := 'local'.to_owned()
+	model := lmstudioclient.new_model(&name, none, none, false, false)
+	return model.id()
+}
+fn main() { println(*escape()) }
