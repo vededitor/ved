@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 17f9799",
+    "revision": "17f9799a6f57d76e4f6ae833b6c6b9787ccea889",
+    "upstream_modified": false,
+    "executable_sha256": "9533cd72143ed091f47cf91c92fea3a1cef416bbfece47697340ac53a9d00173"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 919,
+      "module": "fakelanguagemodel",
+      "source_path": "crates/language_model/src/fake_provider.rs",
+      "source_blob": "89040b26de3a1de5e5537be91a8b9924c206a8c1",
+      "production_functions": 34,
+      "production_comments": 21,
+      "production_lines": 334,
+      "file_sha256": {
+        "fakelanguagemodel/ownership_fixtures/ownership_move.v.txt": "0c2c5777b31ab630facad8d44332fd33f6e402b127e73c35ea9e85bfcbeccb68",
+        "fakelanguagemodel/ownership_fixtures/ownership_positive.v.txt": "c9d93e666a7461aa1ed7d7ba0c564e0b207077cd469e2efd12799777a9cb38f7",
+        "fakelanguagemodel/provider.v": "67835d52171364013111785f08563d0b0e363d4701192ad704d72383cb569f27",
+        "fakelanguagemodel/provider_test.v": "57475488aea8013bf5e3b1106d225abc5274b56b219d5fcb6cb4ccf6c549dd50",
+        "fakelanguagemodel/source_comments.v": "bd79ab9bab1c32cf16de7146d504c90fa7c55530407d3061941e93f7a63b631f"
+      },
+      "checks": [
+        {
+          "label": "fakelanguagemodel_production",
+          "exit_code": 0,
+          "seconds": 15.861,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fakelanguagemodel_provider_test_compile",
+          "exit_code": 0,
+          "seconds": 11.186,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fakelanguagemodel_provider_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fakelanguagemodel_provider_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 25.991,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fakelanguagemodel_provider_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.037,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fakelanguagemodel_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 1.507,
+          "log_sha256": "96ce192de5d488eaf1878aa39e78bab97317423d5783457c86878028adf223d1",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/fakelanguagemodel/fakelanguagemodel_ownership_move.v:8:10: error: use of moved value: `request.payload`; move occurs because `request.payload` has type `json2.Any`, which does not implement `Copy`; value moved into function `fakelanguagemodel.FakeLanguageModelProvider.stream_completion`; consider cloning the value"
+        },
+        {
+          "label": "fakelanguagemodel_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 7.397,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fakelanguagemodel_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch6.py": "37bb859330e05990f52a5bdb39482427028bc8d8b9d103360df551098f270233",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/fakelanguagemodel_translation.json": "6161409f9ed789561bfc53a84f8065c2df60a834e639ed84e8967683e5c826ae"
+  }
+}

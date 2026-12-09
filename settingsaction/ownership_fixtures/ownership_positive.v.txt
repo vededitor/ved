@@ -1,0 +1,8 @@
+import settingsaction
+fn consume(value settingsaction.ActionName) string { return value.str() }
+fn main() {
+	name := settingsaction.new_action_name('editor::Cancel'.to_owned())
+	assert *name.as_ref() == 'editor::Cancel'
+	assert consume(name.clone()) == name.str()
+	assert consume(name) == 'editor::Cancel'
+}

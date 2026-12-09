@@ -1,0 +1,7 @@
+import settingsaction
+fn consume(value settingsaction.ActionName) string { return value.str() }
+fn main() {
+	name := settingsaction.new_action_name('editor::Cancel'.to_owned())
+	println(consume(name))
+	println(name.str())
+}

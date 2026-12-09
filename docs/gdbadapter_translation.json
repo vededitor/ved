@@ -1,0 +1,78 @@
+{
+  "module": "gdbadapter",
+  "rank": 924,
+  "source_path": "crates/dap_adapters/src/gdb.rs",
+  "source_blob": "46488cd550076ff411cc69951159c330fa60bf24",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": null,
+  "functions": [
+    {
+      "rust": "ensure_dap_interface",
+      "rust_owner": "free",
+      "source_line": 18,
+      "file": "gdbadapter/adapter.v",
+      "symbols": [
+        "ensure_dap_interface"
+      ]
+    },
+    {
+      "rust": "name",
+      "rust_owner": "impl DebugAdapter for GdbDebugAdapter",
+      "source_line": 28,
+      "file": "gdbadapter/adapter.v",
+      "symbols": [
+        "GdbDebugAdapter.name"
+      ]
+    },
+    {
+      "rust": "config_from_zed_format",
+      "rust_owner": "impl DebugAdapter for GdbDebugAdapter",
+      "source_line": 32,
+      "file": "gdbadapter/adapter.v",
+      "symbols": [
+        "GdbDebugAdapter.config_from_zed_format"
+      ]
+    },
+    {
+      "rust": "dap_schema",
+      "rust_owner": "impl DebugAdapter for GdbDebugAdapter",
+      "source_line": 74,
+      "file": "gdbadapter/adapter.v",
+      "symbols": [
+        "GdbDebugAdapter.dap_schema"
+      ]
+    },
+    {
+      "rust": "get_binary",
+      "rust_owner": "impl DebugAdapter for GdbDebugAdapter",
+      "source_line": 177,
+      "file": "gdbadapter/adapter.v",
+      "symbols": [
+        "GdbDebugAdapter.get_binary"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 18,
+      "text": "/// Ensures that \"-i=dap\" is present in the GDB argument list.",
+      "file": "gdbadapter/source_comments.v"
+    },
+    {
+      "source_line": 186,
+      "text": "// Try to get gdb_path from config",
+      "file": "gdbadapter/source_comments.v"
+    },
+    {
+      "source_line": 196,
+      "text": "// Original logic: use user_installed_path or search in system path",
+      "file": "gdbadapter/source_comments.v"
+    },
+    {
+      "source_line": 214,
+      "text": "// Arguments: use gdb_args from config if present, else user_args, else default",
+      "file": "gdbadapter/source_comments.v"
+    }
+  ],
+  "dependency_adapters": "docs/gdbadapter_adapters.md"
+}

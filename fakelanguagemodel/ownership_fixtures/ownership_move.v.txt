@@ -1,0 +1,10 @@
+import fakelanguagemodel
+import json2
+fn main() {
+	provider := fakelanguagemodel.default_provider()
+	model := provider.model('fake')
+	request := fakelanguagemodel.LanguageModelRequest{payload: json2.Any('request'.to_owned())}
+	stream := provider.stream_completion(&model, request) or { panic(err) }
+	println(request.payload)
+	println(stream.poll().status)
+}

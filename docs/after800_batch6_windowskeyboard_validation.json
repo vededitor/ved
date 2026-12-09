@@ -1,0 +1,102 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 17f9799",
+    "revision": "17f9799a6f57d76e4f6ae833b6c6b9787ccea889",
+    "upstream_modified": false,
+    "executable_sha256": "9533cd72143ed091f47cf91c92fea3a1cef416bbfece47697340ac53a9d00173"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 908,
+      "module": "windowskeyboard",
+      "source_path": "crates/gpui_windows/src/keyboard.rs",
+      "source_blob": "8164bc1564d48b4adcb23deb40e91ee28a00a656",
+      "production_functions": 14,
+      "production_comments": 4,
+      "production_lines": 316,
+      "file_sha256": {
+        "windowskeyboard/keyboard.v": "5c9a281ad053c6287d97d2b81b6aeee91b17ed9b121665437c59986bd60d37bf",
+        "windowskeyboard/keyboard_test.v": "2c19300e6de8d0719754b6222a5fb12ea728bc222d157ed3a646c619a3f2ca8e",
+        "windowskeyboard/ownership_fixtures/ownership_negative_borrow.v.txt": "472713e241f35cf77987f08925e7d5878569935cd17f37e1a3d3e623df55f006",
+        "windowskeyboard/ownership_fixtures/ownership_negative_move.v.txt": "94096b8568cce52d331e6ce9c7b4ec7c1cf2f97e83a4a404399f7de5fd2c4460",
+        "windowskeyboard/ownership_fixtures/ownership_positive.v.txt": "0a96e162102a931b51b74373fedebd6048dc218e7fc9550d82034b8ad76255ae"
+      },
+      "checks": [
+        {
+          "label": "windowskeyboard_production",
+          "exit_code": 0,
+          "seconds": 6.296,
+          "log_sha256": "5bc5635d48d526c05abfc6a588acd9e7a09099b5639b7993469683e3083c0b3b"
+        },
+        {
+          "label": "windowskeyboard_keyboard_test_compile",
+          "exit_code": 0,
+          "seconds": 9.629,
+          "log_sha256": "5bc5635d48d526c05abfc6a588acd9e7a09099b5639b7993469683e3083c0b3b"
+        },
+        {
+          "label": "windowskeyboard_keyboard_test_run",
+          "exit_code": 0,
+          "seconds": 0.01,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "windowskeyboard_ownership_negative_borrow_compile",
+          "exit_code": 1,
+          "seconds": 1.288,
+          "log_sha256": "b3abbb02ce09ca769f5bd588d8517e5303f5f7963b51f1e97117f84b9001c73e",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/windowskeyboard/windowskeyboard_ownership_negative_borrow.v:5:9: error: cannot return a reference to local storage `layout`"
+        },
+        {
+          "label": "windowskeyboard_ownership_negative_move_compile",
+          "exit_code": 1,
+          "seconds": 1.258,
+          "log_sha256": "df1b2fdd6e2b3ce91460ddee62ee1e7047b8fbc81fd2dc5e4dcd3010992cade5",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/windowskeyboard/windowskeyboard_ownership_negative_move.v:7:10: error: use of moved value: `stroke.key`; move occurs because `stroke.key` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "windowskeyboard_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 8.483,
+          "log_sha256": "fa123f89456add13ef06592d560c74fa249b3da507113a889321b4c4be7e9896"
+        },
+        {
+          "label": "windowskeyboard_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "7da0810372718aaba44c608981aa81247cee8c3fc0ece1f7f7dd0e3152b41715"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch6.py": "37bb859330e05990f52a5bdb39482427028bc8d8b9d103360df551098f270233",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/windowskeyboard_translation.json": "e0b687e5e9547b02a0ed2317f4a4025bd49b519b9204f1e93bb15a6117cd087e"
+  }
+}

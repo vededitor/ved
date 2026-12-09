@@ -1,0 +1,7 @@
+import apicompatibleprovider
+fn consume(value apicompatibleprovider.Settings) int { return value.url.len }
+fn main() {
+	settings := apicompatibleprovider.Settings{url: 'https://api'.to_owned()}
+	println(consume(settings))
+	println(settings.url)
+}

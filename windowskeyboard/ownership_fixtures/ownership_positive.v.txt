@@ -1,0 +1,11 @@
+module main
+import windowskeyboard
+fn main() {
+ layout := windowskeyboard.unknown_layout()
+ assert *layout.id() == 'unknown'
+ assert *layout.name() == 'unknown'
+ stroke := windowskeyboard.Keystroke{key:'a'.to_owned()}
+ copy := stroke.clone()
+ println(copy.key)
+ println(stroke.key)
+}

@@ -1,0 +1,96 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 17f9799",
+    "revision": "17f9799a6f57d76e4f6ae833b6c6b9787ccea889",
+    "upstream_modified": false,
+    "executable_sha256": "9533cd72143ed091f47cf91c92fea3a1cef416bbfece47697340ac53a9d00173"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 924,
+      "module": "gdbadapter",
+      "source_path": "crates/dap_adapters/src/gdb.rs",
+      "source_blob": "46488cd550076ff411cc69951159c330fa60bf24",
+      "production_functions": 5,
+      "production_comments": 4,
+      "production_lines": 265,
+      "file_sha256": {
+        "gdbadapter/adapter.v": "6ad6177d97403dae868dca184c324cd5b25bc3d9bffa96c46a1610c09b02370a",
+        "gdbadapter/adapter_test.v": "c7fbe0148f01dd22738fa8edb57613d945586ce676f833817fcf346bc4fb7b06",
+        "gdbadapter/ownership_fixtures/ownership_move.v.txt": "60efeb02692b2248b8b448e97fdb5c7d710cbba338a4a84040fcb599ee0818c8",
+        "gdbadapter/ownership_fixtures/ownership_positive.v.txt": "c5f0a4941081690ddcf0f81e52c86837292eb480bad8161cbda3dfa3fc0ac1da",
+        "gdbadapter/schema.v": "1d8bc1e228bfee1bef985762af089d1a81c1b295693ec8c3bbcefd5457a184ac",
+        "gdbadapter/source_comments.v": "cd2f1703afe30bda88315a8a0640654a211718b8090c325d93b242b7f3c022c8"
+      },
+      "checks": [
+        {
+          "label": "gdbadapter_production",
+          "exit_code": 0,
+          "seconds": 21.642,
+          "log_sha256": "fce7691848333938054f4f9127b9f741467d0b74d1133bf0bb82ca351b475164"
+        },
+        {
+          "label": "gdbadapter_adapter_test_compile",
+          "exit_code": 0,
+          "seconds": 15.786,
+          "log_sha256": "fce7691848333938054f4f9127b9f741467d0b74d1133bf0bb82ca351b475164"
+        },
+        {
+          "label": "gdbadapter_adapter_test_run",
+          "exit_code": 0,
+          "seconds": 0.008,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gdbadapter_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 3.033,
+          "log_sha256": "7e0ba5b70eb8ee5fad056c540589f621fd99348328ea47e50e502df7c4d3d264",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/gdbadapter/gdbadapter_ownership_move.v:6:10: error: use of moved value: `args`; move occurs because `args` has type `[]string`, which does not implement `Copy`; value moved into function `gdbadapter.ensure_dap_interface`; consider cloning the value"
+        },
+        {
+          "label": "gdbadapter_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 12.901,
+          "log_sha256": "fce7691848333938054f4f9127b9f741467d0b74d1133bf0bb82ca351b475164"
+        },
+        {
+          "label": "gdbadapter_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch6.py": "37bb859330e05990f52a5bdb39482427028bc8d8b9d103360df551098f270233",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/gdbadapter_translation.json": "18c0d6850ec97d7f1d8698e7847f2092a59df060b843d32c500bd1a3a3969e50"
+  }
+}

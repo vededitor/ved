@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 17f9799",
+    "revision": "17f9799a6f57d76e4f6ae833b6c6b9787ccea889",
+    "upstream_modified": false,
+    "executable_sha256": "9533cd72143ed091f47cf91c92fea3a1cef416bbfece47697340ac53a9d00173"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 926,
+      "module": "settingsaction",
+      "source_path": "crates/settings_content/src/action.rs",
+      "source_blob": "8793d82fb0949faa927af39609d80d7a5d878725",
+      "production_functions": 16,
+      "production_comments": 63,
+      "production_lines": 223,
+      "file_sha256": {
+        "settingsaction/action.v": "8e48c7d2b40bf1eb1a687c137321c1210cd594c6ac97688690f3b10da98895bd",
+        "settingsaction/action_test.v": "ee7a3bece12f064c62090202cf5b67634012459534260394c2840f7d596357c1",
+        "settingsaction/ownership_fixtures/ownership_move.v.txt": "d1a7d755f5e9a6c793dddab0ba92f4c1ca0e682c5ed45509ca739b7a4bbb4670",
+        "settingsaction/ownership_fixtures/ownership_positive.v.txt": "9b561e89e101376577636fdcef21f78355449378bf3dcf452eb8410876f8734a",
+        "settingsaction/source_comments.v": "3eea1ac86a1833ffe0bcefafb5f4b673f5ac82d86cd0628736e826bbec039c22"
+      },
+      "checks": [
+        {
+          "label": "settingsaction_production",
+          "exit_code": 0,
+          "seconds": 14.764,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "settingsaction_action_test_compile",
+          "exit_code": 0,
+          "seconds": 19.467,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "settingsaction_action_test_run",
+          "exit_code": 0,
+          "seconds": 0.004,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "settingsaction_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 2.35,
+          "log_sha256": "6d7e0ce0ece92e4abdfa1f4b20b2d269fe7d625d2fcd9bcd243fa53d6fc6db98",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/settingsaction/settingsaction_ownership_move.v:6:10: error: use of moved value: `name`; move occurs because `name` has type `settingsaction.ActionName`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "settingsaction_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 14.904,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "settingsaction_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.006,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch6.py": "37bb859330e05990f52a5bdb39482427028bc8d8b9d103360df551098f270233",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/settingsaction_translation.json": "feb036820dc467e4ba5d08d918523237bf0bc161c873ad5ed8618d17a6050a99"
+  }
+}

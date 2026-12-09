@@ -1,0 +1,99 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 17f9799",
+    "revision": "17f9799a6f57d76e4f6ae833b6c6b9787ccea889",
+    "upstream_modified": false,
+    "executable_sha256": "9533cd72143ed091f47cf91c92fea3a1cef416bbfece47697340ac53a9d00173"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 922,
+      "module": "apicompatibleprovider",
+      "source_path": "crates/language_models/src/provider/api_compatible.rs",
+      "source_blob": "f8b4e731c8f24dc18910088d1faca93b57716bf5",
+      "production_functions": 12,
+      "production_comments": 1,
+      "production_lines": 298,
+      "file_sha256": {
+        "apicompatibleprovider/ownership_fixtures/ownership_move.v.txt": "3421ef42f26fe7dbff53e783f31ee249200bc6b5940ff5ee749a7cb736b37bb5",
+        "apicompatibleprovider/ownership_fixtures/ownership_positive.v.txt": "9b724214d8b6a658129e853b616b13ece0565607259fb636097b7fbee8181c9b",
+        "apicompatibleprovider/provider.v": "7633048ac1da2f6b54b74251de68d8f48085bf04d1e51aa5b972302f05daddc1",
+        "apicompatibleprovider/provider_test.v": "ef428854b6e1f2eaf6f103d986a629dcdad62c24693216d908d2544cdc13157a",
+        "apicompatibleprovider/source_comments.v": "291343f421b63778356ff526b620dfa333c22ca7007055ad04d177002fc0158a"
+      },
+      "checks": [
+        {
+          "label": "apicompatibleprovider_production",
+          "exit_code": 0,
+          "seconds": 14.099,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "apicompatibleprovider_provider_test_compile",
+          "exit_code": 0,
+          "seconds": 10.192,
+          "log_sha256": "0dbaced1be7842b8b27f8bee897b13a8673e7976f7b9c1c441a8322312df7856"
+        },
+        {
+          "label": "apicompatibleprovider_provider_test_run",
+          "exit_code": 0,
+          "seconds": 0.015,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "apicompatibleprovider_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 1.72,
+          "log_sha256": "89bb5df3a0f806beec37b49146fa2a0031310aa5a0a0348049d017db7e5eaeac",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/apicompatibleprovider/apicompatibleprovider_ownership_move.v:6:10: error: use of moved value: `settings.url`; move occurs because `settings.url` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "apicompatibleprovider_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 5.868,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "apicompatibleprovider_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {
+        "apikeystate/adapters.v": "1ea3bda65c68d04e6002b2045d1e9b0f5dfe9d57d1c595efca868608f74da74c",
+        "apikeystate/api_key.v": "88ddd29501bf7f6caacecf8de38fba7ac244a1018546874ae466b335e46ed9ac",
+        "apikeystate/source_comments.v": "345d1214cc66697b4809bc6c128e32dcd5b5eac885c521125c33975ca6a37eb7"
+      },
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch6.py": "37bb859330e05990f52a5bdb39482427028bc8d8b9d103360df551098f270233",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/apicompatibleprovider_translation.json": "81f126983d6a83c6427c1b99b0906048cd8d52373be6535431147fafa4387eec"
+  }
+}

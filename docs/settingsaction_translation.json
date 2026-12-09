@@ -1,0 +1,472 @@
+{
+  "module": "settingsaction",
+  "rank": 926,
+  "source_path": "crates/settings_content/src/action.rs",
+  "source_blob": "8793d82fb0949faa927af39609d80d7a5d878725",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": null,
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl CommandAliasTarget",
+      "source_line": 21,
+      "file": "settingsaction/action.v",
+      "symbols": [
+        "new_command_alias_target"
+      ]
+    },
+    {
+      "rust": "build_schema",
+      "rust_owner": "impl CommandAliasTarget",
+      "source_line": 25,
+      "file": "settingsaction/action.v",
+      "symbols": [
+        "build_alias_schema"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl Display for CommandAliasTarget",
+      "source_line": 70,
+      "file": "settingsaction/action.v",
+      "symbols": [
+        "CommandAliasTarget.str"
+      ]
+    },
+    {
+      "rust": "as_ref",
+      "rust_owner": "impl AsRef<str> for CommandAliasTarget",
+      "source_line": 76,
+      "file": "settingsaction/action.v",
+      "symbols": [
+        "CommandAliasTarget.as_ref"
+      ]
+    },
+    {
+      "rust": "schema_name",
+      "rust_owner": "impl JsonSchema for CommandAliasTarget",
+      "source_line": 82,
+      "file": "settingsaction/action.v",
+      "symbols": [
+        "alias_target_schema_name"
+      ]
+    },
+    {
+      "rust": "json_schema",
+      "rust_owner": "impl JsonSchema for CommandAliasTarget",
+      "source_line": 86,
+      "file": "settingsaction/action.v",
+      "symbols": [
+        "alias_target_json_schema"
+      ]
+    },
+    {
+      "rust": "add_deprecation",
+      "rust_owner": "free",
+      "source_line": 108,
+      "file": "settingsaction/action.v",
+      "symbols": [
+        "add_deprecation"
+      ]
+    },
+    {
+      "rust": "add_description",
+      "rust_owner": "free",
+      "source_line": 114,
+      "file": "settingsaction/action.v",
+      "symbols": [
+        "add_description"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl ActionName",
+      "source_line": 121,
+      "file": "settingsaction/action.v",
+      "symbols": [
+        "new_action_name"
+      ]
+    },
+    {
+      "rust": "build_schema",
+      "rust_owner": "impl ActionName",
+      "source_line": 125,
+      "file": "settingsaction/action.v",
+      "symbols": [
+        "build_action_schema"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl Display for ActionName",
+      "source_line": 160,
+      "file": "settingsaction/action.v",
+      "symbols": [
+        "ActionName.str"
+      ]
+    },
+    {
+      "rust": "as_ref",
+      "rust_owner": "impl AsRef<str> for ActionName",
+      "source_line": 166,
+      "file": "settingsaction/action.v",
+      "symbols": [
+        "ActionName.as_ref"
+      ]
+    },
+    {
+      "rust": "schema_name",
+      "rust_owner": "impl JsonSchema for ActionName",
+      "source_line": 172,
+      "file": "settingsaction/action.v",
+      "symbols": [
+        "action_name_schema_name"
+      ]
+    },
+    {
+      "rust": "json_schema",
+      "rust_owner": "impl JsonSchema for ActionName",
+      "source_line": 181,
+      "file": "settingsaction/action.v",
+      "symbols": [
+        "action_name_json_schema"
+      ]
+    },
+    {
+      "rust": "schema_name",
+      "rust_owner": "impl JsonSchema for ActionWithArguments",
+      "source_line": 201,
+      "file": "settingsaction/action.v",
+      "symbols": [
+        "action_arguments_schema_name"
+      ]
+    },
+    {
+      "rust": "json_schema",
+      "rust_owner": "impl JsonSchema for ActionWithArguments",
+      "source_line": 211,
+      "file": "settingsaction/action.v",
+      "symbols": [
+        "action_arguments_json_schema"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 10,
+      "text": "/// The value of an entry in `command_aliases`, either a registered action name",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 11,
+      "text": "/// or an arbitrary string, for example, a vim command like `\"w\"` or `\"wq\"`.",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 12,
+      "text": "///",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 13,
+      "text": "/// This is a separate type from `ActionName` on purpose, as `ActionName` is",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 14,
+      "text": "/// also used by keymap bindings, which only accept registered action names, and",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 15,
+      "text": "/// we don't want to weaken those guarantees and accept any arbitrary string.",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 25,
+      "text": "/// Build the runtime schema, an `anyOf` whose entries are the same as the",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 26,
+      "text": "/// ones produced by [`ActionName::build_schema`] plus a final fallback for",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 27,
+      "text": "/// arbitrary strings that aren't registered actions.",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 53,
+      "text": "// Since we accept any arbitrary string, besides the list of registered",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 54,
+      "text": "// action names, we'll add any string that uses a `::` pattern to the",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 55,
+      "text": "// list of exclusions, ensuring we display a warning in that case,",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 56,
+      "text": "// otherwise the user might be led into thinking they've typed a valid",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 57,
+      "text": "// action name when that's not the case.",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 86,
+      "text": "/// Returns `true` as a placeholder.",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 87,
+      "text": "///",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 88,
+      "text": "/// The real schema, an `anyOf` of every registered action name with action",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 89,
+      "text": "/// documentation and deprecation metadata, as well as any arbitrary string,",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 90,
+      "text": "/// cannot be produced here because `JsonSchema::json_schema` receives no",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 91,
+      "text": "/// runtime context. It is instead built by call sites that do have access",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 92,
+      "text": "/// to the GPUI action registry using [`CommandAliasTarget::build_schema`].",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 98,
+      "text": "/// The name of a registered GPUI action, serialized as a plain JSON string, for",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 99,
+      "text": "/// example, \"editor::Cancel\"` or `\"workspace::CloseActiveItem\"`.",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 100,
+      "text": "///",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 101,
+      "text": "/// This newtype exists so that settings fields like `command_aliases`, or the",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 102,
+      "text": "/// keymap file bindings, can request JSON-schema auto completion over the set",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 103,
+      "text": "/// of actions known at runtime.",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 108,
+      "text": "/// Small helper function to populate the schema's `deprecationMessage` field with the",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 109,
+      "text": "/// provided deprecation message.",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 114,
+      "text": "/// Small helper function to populate the schema's `description` field with the",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 115,
+      "text": "/// provided description.",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 125,
+      "text": "/// Build the JSON schema to be used for `$defs/ActionName`, basically an",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 126,
+      "text": "/// `anyOf` of all of the available actions with per-action documentation",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 127,
+      "text": "/// and deprecation metadata attached.",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 172,
+      "text": "/// The name under which this type should be stored in a generator's `$defs`",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 173,
+      "text": "/// map when schemars encounters it during schema generation.",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 174,
+      "text": "/// Keeping it stable as `\"ActionName\"` lets consumers reference it by",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 175,
+      "text": "/// `#/$defs/ActionName` and lets [`util::schemars::replace_subschema`] look",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 176,
+      "text": "/// it up at runtime to swap in the real schema.",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 181,
+      "text": "/// Returns `true` as a placeholder.",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 182,
+      "text": "///",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 183,
+      "text": "/// The real schema, an `anyOf` of every registered action name with action",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 184,
+      "text": "/// documentation and deprecation metadata, cannot be produced here because",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 185,
+      "text": "/// `JsonSchema::json_schema` receives no runtime context. It is instead",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 186,
+      "text": "/// built by call sites that do have access to the GPUI action registry",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 187,
+      "text": "/// using [`ActionName::build_schema`].",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 193,
+      "text": "/// A GPUI action together with its input data, serialized as a two-element JSON",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 194,
+      "text": "/// array of the form `[\"namespace::Name\", { ... }]`, for example,",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 195,
+      "text": "/// `[\"pane::ActivateItem\", { \"index\": 0 }]`.",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 201,
+      "text": "/// The name under which this type should be stored in a generator's `$defs`",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 202,
+      "text": "/// map when schemars encounters it during schema generation.",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 203,
+      "text": "/// Keeping it stable as `\"ActionWithArguments\"` lets consumers reference it",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 204,
+      "text": "/// by `#/$defs/ActionWithArguments` and lets",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 205,
+      "text": "/// [`util::schemars::replace_subschema`] look it up at runtime to swap in",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 206,
+      "text": "/// the real schema.",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 211,
+      "text": "/// Returns `true` as a placeholder.",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 212,
+      "text": "///",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 213,
+      "text": "/// The real schema, an `anyOf` of every registered action name that",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 214,
+      "text": "/// supports arguments, with action documentation and deprecation metadata,",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 215,
+      "text": "/// cannot be produced here because `JsonSchema::json_schema` receives no",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 216,
+      "text": "/// runtime context. At the time of writing, it is instead built by",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 217,
+      "text": "/// [`KeymapFile::generate_json_schema`], where all of the runtime",
+      "file": "settingsaction/source_comments.v"
+    },
+    {
+      "source_line": 218,
+      "text": "/// information is available.",
+      "file": "settingsaction/source_comments.v"
+    }
+  ],
+  "dependency_adapters": "docs/settingsaction_adapters.md"
+}

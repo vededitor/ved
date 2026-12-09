@@ -1,0 +1,8 @@
+module main
+import windowskeyboard
+fn consume(value windowskeyboard.Keystroke) { println(value.key) }
+fn main() {
+ stroke := windowskeyboard.Keystroke{key:'a'.to_owned()}
+ consume(stroke)
+ println(stroke.key)
+}

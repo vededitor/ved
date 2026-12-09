@@ -1,0 +1,5 @@
+# Windows keyboard translation
+
+Rank 908 translates every production function, all 24 candidate virtual keys, and all 42 US-layout character mappings. NativeKeyboardApi is the typed boundary for Win32 keyboard queries, the registry, and diagnostics. Uninstalled platform queries fail explicitly. Layout IDs decode the eight UTF-16 code units before the terminator with replacement for malformed surrogates. Character conversion is strict, retains dead-key output, rejects positive control-character output, and passes the original 0x5 ToUnicode flags and modifier-state bytes.
+
+Layouts and mapper maps own their strings. Layout accessors return lifetime-bound borrows. Keystrokes are consumed by mapping and moved into the result; retained key labels are cloned deliberately. Modifier shift is cleared only at the original control-flow points, including fallback branches after successful virtual-key resolution. Native operations remain injectable for portable compilation and deterministic tests. Production logging invokes the supplied diagnostic callback.
