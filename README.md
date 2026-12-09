@@ -47,6 +47,32 @@ These concrete application attachments reuse the existing translated Rust logic
 and comments. They do not increase the complete Rust-file coverage counts below
 or claim that every Zed/GPUI service has been attached to the desktop target.
 
+## Twenty-source ownership batch: ranks 948–968
+
+This parallel batch adds **20 previously unclaimed files** from `top1000.txt`.
+The numbers were printed before translation: **948, 949, 950, 951, 952, 953,
+954, 955, 956, 957, 958, 960, 961, 962, 963, 964, 965, 966, 967, 968**.
+Rank 959 was excluded because supporting control-character logic already exists.
+The source maps cover **207 production functions/declarations, 404 original
+comments and 5,035 production-section Rust lines**.
+
+All twenty modules compile with unmodified **V 0.5.3 fca6049** and
+`-ownership -gc none -no-skip-unused -W`. **70 behavior groups, 20 imported
+positive ownership controls and 23 expected ownership rejections** pass.
+The combined twenty-module executable also passes a fresh ownership build and
+AddressSanitizer/UndefinedBehaviorSanitizer execution. Five selected module
+behavior suites pass those sanitizers separately. Leak detection is disabled;
+explicit release counters and Arc/Weak checks cover selected final-owner paths.
+UI2 host contracts and typed placeholders identify missing native and sibling
+services. Ownership adaptations and compiler limitations are documented per module.
+
+See the [batch guide and source table](docs/top1000_next20.md),
+[final validation report](docs/top1000_next20_validation.json),
+[selection proof](docs/top1000_next20_selection_proof.json),
+[toolchain record](docs/top1000_next20_toolchain_build.json), and
+[combined example](examples/top1000_next20/main.v).
+The work was published incrementally to `main`.
+
 ## Twenty-source ownership batch: ranks 927–947
 
 This parallel batch adds **20 previously unclaimed files** from `top1000.txt`.
