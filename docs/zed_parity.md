@@ -62,6 +62,7 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | Opening a folder and a file | One tab | Matches |
 | Markdown | Highlighted | Headings match. Emphasis, code spans and links are plain |
 | Rust | Tree-sitter captures, indent guides, run markers | Matches for the fixture; captures are recognized lexically |
+| JSON | Keys, literals, punctuation, escapes; two-column guides; fold chevron | Matches for the fixture |
 | Glyph rasterization | GPUI glyph atlas | Core Text drawing; antialiased edges differ by up to about 90 levels |
 
 Title-bar labels are 12 points. The project name starts at x 82, after the
@@ -147,3 +148,15 @@ caret marker fall on device pixels.
 
 The One Dark captures match as closely as One Light: every area has the
 same colors, and only glyph edges differ.
+
+JSON follows Zed's highlight query: keys use the property color, `true` and
+`false` the boolean color, `null` the constant color, and commas, colons
+and brackets the punctuation color. Escape sequences in JSON and Rust
+strings use `string.escape`. Indent guides use Zed's default tab size: two
+columns for JSON, JavaScript, TypeScript, YAML and Markdown, and four for
+other files. Zed resolves the active guide only after the caret has left the
+first row, so a file opened at its start has none.
+
+A line whose next non-blank line is indented further shows a 16-point
+chevron in the fold area on the caret's line, and on every such line while
+the pointer is over the gutter. zed.v does not fold code yet.
