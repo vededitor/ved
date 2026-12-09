@@ -2,13 +2,17 @@
 module editorui
 
 import editorplatform
+import math
 import os
 
 // Zed marks Rust runnables in the gutter: `main`, functions with a test
 // attribute, and `#[cfg(test)]` modules, following its runnables query.
 const runnable_icon_left = 10.0
-const runnable_icon_top = 5.5
-const runnable_icon_size = 12.0
+// The run button is a square IconButton: an XSmall icon with two points of
+// padding. Its layout size is a whole number of points, and it is centered on
+// its row.
+const runnable_icon_rems = 12.0 / 16.0
+const runnable_icon_padding = 2.0
 // Attributes and comments between a test attribute and its item.
 const runnable_attribute_rows = 20
 
@@ -131,8 +135,17 @@ fn (mut editor Editor) draw_runnables(lines &[]DisplayLine, viewport editorplatf
 		for index, line in *lines {
 			if line.start > 0 || !editor.rust_runnable(line.row) { continue }
 			y := viewport.y + f64(index) * editor.line_height
-			editor.window.draw_ui_icon(.play_outlined, left + runnable_icon_left, y + runnable_icon_top,
-				runnable_icon_size, editor.theme.muted)!
+			size := runnable_icon_rems * editor.gutter_rem()
+			button := math.round(size + 2 * runnable_icon_padding)
+			top := (editor.line_height - button) / 2 + runnable_icon_padding
+			editor.window.draw_ui_icon(.play_outlined, left + runnable_icon_left, y + top, size, editor.theme.muted)!
 		}
 	}
+}
+
+// gutter_rem is the rem size of Zed's editor gutter, which scales its icons
+// with the buffer font: Zed's default 14-point UI font is 0.875 rem, so a rem
+// is the buffer font size times 1.125.
+fn (editor &Editor) gutter_rem() f64 {
+	return editor.font_size * (2.0 - 14.0 / 16.0)
 }

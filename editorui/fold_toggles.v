@@ -10,6 +10,9 @@ import editorplatform
 const fold_toggle_left = 8.5
 const fold_toggle_top = 4.0
 const fold_toggle_size = 16.0
+// Zed's crease toggle is a Disclosure with a Small icon, centered in the fold
+// area.
+const fold_toggle_icon_rems = 14.0 / 16.0
 
 // starts_indent follows Zed: the next non-blank line is indented further.
 fn (editor &Editor) starts_indent(row int) bool {
@@ -176,7 +179,9 @@ fn (mut editor Editor) draw_fold_toggles(lines &[]DisplayLine, viewport editorpl
 			if line.start > 0 || !editor.fold_toggle_row(line.row) { continue }
 			y := viewport.y + f64(index) * editor.line_height
 			icon := if editor.is_folded(line.row) { editorplatform.UiIcon.chevron_right } else { editorplatform.UiIcon.chevron_down }
-			editor.window.draw_ui_icon(icon, x, y + fold_toggle_top, fold_toggle_size, editor.theme.muted)!
+			size := fold_toggle_icon_rems * editor.gutter_rem()
+			inset := (fold_toggle_size - size) / 2
+			editor.window.draw_ui_icon(icon, x + inset, y + fold_toggle_top + inset, size, editor.theme.muted)!
 		}
 	}
 }
