@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 cd4d5e1",
+    "revision": "cd4d5e103842111e1f0c6f21e4f653c71c4e7b2d",
+    "upstream_modified": false,
+    "executable_sha256": "8d28a849d7fdcc7eff20ef1b9ec8ac3de8aec4c3fae282d83601094f942c0736"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 898,
+      "module": "platformappmenu",
+      "source_path": "crates/gpui/src/platform/app_menu.rs",
+      "source_blob": "27c20c00badc50a965560073885f09a4e271ce5e",
+      "production_functions": 17,
+      "production_comments": 75,
+      "production_lines": 360,
+      "file_sha256": {
+        "platformappmenu/behavior_test.v": "a4e6ea9dcceba32515a2c5e0b07306d840bb47646c15101175838fe922cc7be4",
+        "platformappmenu/menu.v": "fb15468b9308b48e5f64a82714b1562cbafdc2202091a2be32fbc7a4282541b1",
+        "platformappmenu/ownership_fixtures/moved_owner.v.txt": "ee7cb9aa96e286abab517d55657d0302ff8e07fdad6fe4e1d39718fdb41646e3",
+        "platformappmenu/ownership_fixtures/positive.v.txt": "170cc85674d61a511995a721ab8cc041c0d1f6c8e42651ac8cd3a215edb60f6c",
+        "platformappmenu/source_comments.v": "0d95de096a789c66226c5c9f010aad9d460f5518e1cbaaf30139e7438bea9f6a"
+      },
+      "checks": [
+        {
+          "label": "platformappmenu_production",
+          "exit_code": 0,
+          "seconds": 2.929,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "platformappmenu_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 3.053,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "platformappmenu_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "platformappmenu_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 7.704,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "platformappmenu_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.007,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "platformappmenu_moved_owner_compile",
+          "exit_code": 1,
+          "seconds": 0.417,
+          "log_sha256": "b861392ac5227cf9187bd665509683d059e9d7cb13b86f7a674b1027a6afb540",
+          "expected_ownership_diagnostic": "build/after800_batch5_validation/platformappmenu/platformappmenu_moved_owner.v:6:6: error: use of moved value: `menu`; move occurs because `menu` has type `platformappmenu.Menu`, which does not implement `Copy`; value moved into function `platformappmenu.Menu.owned`; consider cloning the value"
+        },
+        {
+          "label": "platformappmenu_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.978,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "platformappmenu_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch5.py": "82d7bf75615a662494a7a9db096d8098ec9e08ab8210656d2a44535e31afd4d2",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/platformappmenu_translation.json": "57c38c17eaf231d06b8f089b2404d4483577b8e9b3f05c5d93fbea13263a4825"
+  }
+}

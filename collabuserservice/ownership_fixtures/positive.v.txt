@@ -1,0 +1,12 @@
+module main
+import collabuserservice
+import sync.arc
+fn build_fixture(_ &collabuserservice.HttpLease, request collabuserservice.Request) !collabuserservice.Request { return request }
+fn execute_fixture(_ &collabuserservice.HttpLease, _ collabuserservice.Request) !collabuserservice.Response { return collabuserservice.Response{status: 200, body: '{"users":[]}'} }
+fn main() {
+	client := collabuserservice.HttpClient{owner: arc.new(collabuserservice.HttpLease{}), build: build_fixture, execute: execute_fixture}
+	service := collabuserservice.new(client, 'https://cloud.example'.to_owned(), 'key'.to_owned())
+	query := 'alice'.to_owned()
+	assert (service.fuzzy_search_users(&query, 5) or { panic(err) }).len == 0
+	assert query == 'alice'
+}

@@ -1,0 +1,7 @@
+import a11ydebug
+fn main() {
+ assert a11ydebug.ephemeral_id(26) == 'aa'
+ state := a11ydebug.new()
+ catalog := a11ydebug.ActionNames{}
+ assert state.to_json(&catalog) == none
+}

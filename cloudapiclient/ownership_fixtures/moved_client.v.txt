@@ -1,0 +1,9 @@
+module main
+import cloudapiclient
+import sync.arc
+fn consume(client cloudapiclient.CloudApiClient) bool { return client.has_credentials() }
+fn main() {
+	client := cloudapiclient.new(arc.new(cloudapiclient.HttpClientWithUrl{}))
+	assert !consume(client)
+	println(client.has_credentials())
+}

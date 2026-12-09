@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 cd4d5e1",
+    "revision": "cd4d5e103842111e1f0c6f21e4f653c71c4e7b2d",
+    "upstream_modified": false,
+    "executable_sha256": "8d28a849d7fdcc7eff20ef1b9ec8ac3de8aec4c3fae282d83601094f942c0736"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 894,
+      "module": "a11ydebug",
+      "source_path": "crates/gpui/src/window/a11y/debug.rs",
+      "source_blob": "ae98aa52837b11b7183601dcbf70d6503a14f598",
+      "production_functions": 5,
+      "production_comments": 35,
+      "production_lines": 330,
+      "file_sha256": {
+        "a11ydebug/behavior_test.v": "885e5b486b58c7f6496f6b5a1bd78cf3b7d4b8bcfadf201a3044a5e5573f3fbe",
+        "a11ydebug/debug.v": "85c561177632c3437feaf2d50343c49c186e000e26f13bfa43a4e1c91f4a2197",
+        "a11ydebug/ownership_fixtures/moved_owner.v.txt": "03530f8b837d59747c343ee87a8c273716d0bf38a27e72e1e53db0aec25fc07d",
+        "a11ydebug/ownership_fixtures/positive.v.txt": "3dba9eaf6ab2f438fe68387015a8440ab50f680673d690cba72d5fd0c3bfe438",
+        "a11ydebug/source_comments.v": "ecaee2bc9a2e025e5bf2c0667dd8a09ccbcdf09d1caed30a3c7231f64ef58499"
+      },
+      "checks": [
+        {
+          "label": "a11ydebug_production",
+          "exit_code": 0,
+          "seconds": 6.583,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "a11ydebug_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 6.152,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "a11ydebug_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "a11ydebug_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 13.9,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "a11ydebug_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.016,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "a11ydebug_moved_owner_compile",
+          "exit_code": 1,
+          "seconds": 0.644,
+          "log_sha256": "77dead386676313ebec0a73da519e40c74906cf0ecd396380e95441cab3d92af",
+          "expected_ownership_diagnostic": "build/after800_batch5_validation/a11ydebug/a11ydebug_moved_owner.v:7:6: error: use of moved value: `state`; move occurs because `state` has type `a11ydebug.A11yDebug`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "a11ydebug_positive_compile",
+          "exit_code": 0,
+          "seconds": 5.135,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "a11ydebug_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch5.py": "82d7bf75615a662494a7a9db096d8098ec9e08ab8210656d2a44535e31afd4d2",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/a11ydebug_translation.json": "f8a49f3cbfaee70e1cfd119032c5ad07f0a28412f78063ca864c30111c030a1e"
+  }
+}

@@ -1,0 +1,10 @@
+module main
+import gpuibenchmacro
+fn main() {
+	typ := gpuibenchmacro.Type{kind: .path, segments: ['rand', 'StdRng']}
+	assert gpuibenchmacro.is_std_rng(&typ)
+	assert typ.segments.len == 2
+	message := 'owned message'.to_owned()
+	result := gpuibenchmacro.error_to_stream(message)
+	assert result.text == 'compile_error!("owned message");'
+}

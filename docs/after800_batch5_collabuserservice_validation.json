@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 cd4d5e1",
+    "revision": "cd4d5e103842111e1f0c6f21e4f653c71c4e7b2d",
+    "upstream_modified": false,
+    "executable_sha256": "8d28a849d7fdcc7eff20ef1b9ec8ac3de8aec4c3fae282d83601094f942c0736"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 887,
+      "module": "collabuserservice",
+      "source_path": "crates/collab/src/services/user_service.rs",
+      "source_blob": "8dfa930dcd48a00adefcacc7bdd85de2be851505",
+      "production_functions": 12,
+      "production_comments": 6,
+      "production_lines": 219,
+      "file_sha256": {
+        "collabuserservice/behavior_test.v": "1cdfac56b00a2a2e3a293d9124f661b73ede1d8695994a553c65706133687b3f",
+        "collabuserservice/ownership_fixtures/moved_service.v.txt": "97123c0b19b8ec0be87507e175922def2a191333a57138ca5da657357c16825f",
+        "collabuserservice/ownership_fixtures/positive.v.txt": "1d315098220589c732018625a2253dc34669ac49770729b750d290fb8e24193b",
+        "collabuserservice/service.v": "4bb7d25be94346b10555690980e019c9038220ee406024655524d3de93aff725",
+        "collabuserservice/source_comments.v": "d6ad3da5d2469a2d04ff0df3321f93f4e43b050ccb1667248bd8a8f123da6219"
+      },
+      "checks": [
+        {
+          "label": "collabuserservice_production",
+          "exit_code": 0,
+          "seconds": 7.437,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "collabuserservice_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 6.247,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "collabuserservice_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "collabuserservice_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 13.995,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "collabuserservice_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.022,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "collabuserservice_moved_service_compile",
+          "exit_code": 1,
+          "seconds": 0.653,
+          "log_sha256": "d6426d4cfdb6d2bb0f6424a58b0182dccfa24c752330860590f4b5e68c928a31",
+          "expected_ownership_diagnostic": "build/after800_batch5_validation/collabuserservice/collabuserservice_moved_service.v:10:7: error: use of moved value: `service`; move occurs because `service` has type `collabuserservice.CloudUserService`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "collabuserservice_positive_compile",
+          "exit_code": 0,
+          "seconds": 5.773,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "collabuserservice_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch5.py": "82d7bf75615a662494a7a9db096d8098ec9e08ab8210656d2a44535e31afd4d2",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/collabuserservice_translation.json": "eda7ab543bb0a84fbc1141ef095ecbbb48916cd69a698a08420f5e6035b563b2"
+  }
+}

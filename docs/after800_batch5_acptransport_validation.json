@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 cd4d5e1",
+    "revision": "cd4d5e103842111e1f0c6f21e4f653c71c4e7b2d",
+    "upstream_modified": false,
+    "executable_sha256": "8d28a849d7fdcc7eff20ef1b9ec8ac3de8aec4c3fae282d83601094f942c0736"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 902,
+      "module": "acptransport",
+      "source_path": "crates/agent_servers/src/acp/transport.rs",
+      "source_blob": "418344a897dd32484b802ab85eb906dcf8031f95",
+      "production_functions": 3,
+      "production_comments": 3,
+      "production_lines": 167,
+      "file_sha256": {
+        "acptransport/behavior_test.v": "9145a90e178a8e15ce9361ef70987c3893b4ccf33b1a63f1cbacff1722cde761",
+        "acptransport/ownership_fixtures/command_move.v.txt": "435e9157e006ce784c8331eed4548111e3c25794561e4d7a5a2ce2b8a2add2da",
+        "acptransport/ownership_fixtures/positive.v.txt": "2a828afac65a07ec8669c6897e79230944258968fca3b05fdcea726cfd49b848",
+        "acptransport/source_comments.v": "d71d649b3b1b301381da15e4b8188d85aff81ce639b1a28c838a8822f62a940d",
+        "acptransport/transport.v": "d1dce44b1d2eb0e59c35bdad824f5a634c4257ae3f961f64e5046bc236061a92"
+      },
+      "checks": [
+        {
+          "label": "acptransport_production",
+          "exit_code": 0,
+          "seconds": 2.48,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "acptransport_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 2.65,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "acptransport_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "acptransport_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 5.499,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "acptransport_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.01,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "acptransport_command_move_compile",
+          "exit_code": 1,
+          "seconds": 0.27,
+          "log_sha256": "1a09693780e2302858cb74734e9bdb5f26987af73384d22a2164d0a70a1d1e6c",
+          "expected_ownership_diagnostic": "build/after800_batch5_validation/acptransport/acptransport_command_move.v:7:10: error: use of moved value: `command.path`; move occurs because `command.path` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "acptransport_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.117,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "acptransport_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch5.py": "82d7bf75615a662494a7a9db096d8098ec9e08ab8210656d2a44535e31afd4d2",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/acptransport_translation.json": "624542276631489c49c632efe0cf05d1cd3058ed400829471ed7b7de6c1cf7bc"
+  }
+}

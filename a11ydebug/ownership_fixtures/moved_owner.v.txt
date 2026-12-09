@@ -1,0 +1,8 @@
+import a11ydebug
+fn consume(state a11ydebug.A11yDebug) { drop_owned(state) }
+fn main() {
+ state := a11ydebug.new()
+ consume(state)
+ catalog := a11ydebug.ActionNames{}
+ _ = state.to_json(&catalog)
+}

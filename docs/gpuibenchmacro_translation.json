@@ -1,0 +1,90 @@
+{
+  "module": "gpuibenchmacro",
+  "rank": 890,
+  "source_path": "crates/gpui_macros/src/bench.rs",
+  "source_blob": "d14f1ade87a9c0f1eec8fe5c2a3622903e936f4e",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      304
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "bench",
+      "rust_owner": "free",
+      "source_line": 8,
+      "file": "gpuibenchmacro/bench.v",
+      "symbols": [
+        "bench",
+        "parse_options",
+        "for_each_seed",
+        "signature_error"
+      ]
+    },
+    {
+      "rust": "is_std_rng",
+      "rust_owner": "free",
+      "source_line": 292,
+      "file": "gpuibenchmacro/bench.v",
+      "symbols": [
+        "is_std_rng"
+      ]
+    },
+    {
+      "rust": "error_to_stream",
+      "rust_owner": "free",
+      "source_line": 302,
+      "file": "gpuibenchmacro/bench.v",
+      "symbols": [
+        "error_to_stream"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 85,
+      "text": "// The frame budget math lives in `BenchReport` so `bench_context` is the"
+    },
+    {
+      "source_line": 86,
+      "text": "// single source of truth; `default()` supplies the default frame rate."
+    },
+    {
+      "source_line": 108,
+      "text": "// A `StdRng` parameter may appear anywhere; the others are, in order, the input"
+    },
+    {
+      "source_line": 109,
+      "text": "// (when `inputs` is given) and the benchmark context."
+    },
+    {
+      "source_line": 171,
+      "text": "// Criterion calls the routine several times (warm-up, then each sample), so the"
+    },
+    {
+      "source_line": 172,
+      "text": "// context and the RNG are rebuilt on every call: each one measures the same seed."
+    },
+    {
+      "source_line": 191,
+      "text": "// Each seed is its own benchmark, named after it, so a baseline recorded under"
+    },
+    {
+      "source_line": 192,
+      "text": "// `SEED=n` compares against the same tree next time."
+    },
+    {
+      "source_line": 224,
+      "text": "// One report per benchmark: per-iteration metrics differ across"
+    },
+    {
+      "source_line": 225,
+      "text": "// inputs and seeds, so blending them would make the summary meaningless."
+    }
+  ],
+  "integration_boundaries": [
+    "Typed syn parsing and quote-equivalent function printing; actual original token expansion is generated in V."
+  ]
+}

@@ -1,0 +1,6 @@
+import platformappmenu
+fn main() {
+ menu := platformappmenu.new('App'.to_owned()).items([platformappmenu.action('Run'.to_owned(), platformappmenu.Action{type_name: 'app::Run'.to_owned(), payload: [u8(7)]})]).owned()
+ cloned := menu.clone()
+ assert cloned.entries[0].actions[0].payload == [u8(7)]
+}

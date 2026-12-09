@@ -1,0 +1,8 @@
+module main
+import acptransport
+fn consume(command acptransport.AgentServerCommand) { assert command.path.len > 0 }
+fn main() {
+	command := acptransport.AgentServerCommand{path: '/agent'.to_owned()}
+	consume(command)
+	println(command.path)
+}

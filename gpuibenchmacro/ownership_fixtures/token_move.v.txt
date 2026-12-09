@@ -1,0 +1,8 @@
+module main
+import gpuibenchmacro
+fn consume(tokens gpuibenchmacro.TokenStream) { assert tokens.text.len > 0 }
+fn main() {
+	tokens := gpuibenchmacro.TokenStream{text: 'fn example() {}'.to_owned()}
+	consume(tokens)
+	println(tokens.text)
+}

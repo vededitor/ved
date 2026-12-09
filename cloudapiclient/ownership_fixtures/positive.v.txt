@@ -1,0 +1,16 @@
+module main
+import cloudapiclient
+import sync.arc
+fn main() {
+	transport := arc.new(cloudapiclient.HttpClientWithUrl{cloud_url: 'https://cloud.example'.to_owned()})
+	weak := transport.downgrade()
+	client := cloudapiclient.new(transport)
+	assert !client.has_credentials()
+	client.set_credentials(7, 'token'.to_owned())
+	assert client.has_credentials()
+	assert client.cloud_host() == 'cloud.example'
+	client.clear_credentials()
+	assert !client.has_credentials()
+	lease := weak.upgrade() or { panic('transport released early') }
+	assert lease.strong_count() == 2
+}

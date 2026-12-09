@@ -1,0 +1,220 @@
+{
+  "module": "cloudapiclient",
+  "rank": 888,
+  "source_path": "crates/cloud_api_client/src/cloud_api_client.rs",
+  "source_blob": "b98b6c60c8fd0539ea7299ecb43a39d909713a53",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      330
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl CloudApiClient",
+      "source_line": 69,
+      "file": "cloudapiclient/client.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "new_with_session_authentication",
+      "rust_owner": "impl CloudApiClient",
+      "source_line": 77,
+      "file": "cloudapiclient/client.v",
+      "symbols": [
+        "new_with_session_authentication"
+      ]
+    },
+    {
+      "rust": "has_credentials",
+      "rust_owner": "impl CloudApiClient",
+      "source_line": 85,
+      "file": "cloudapiclient/client.v",
+      "symbols": [
+        "CloudApiClient.has_credentials"
+      ]
+    },
+    {
+      "rust": "set_credentials",
+      "rust_owner": "impl CloudApiClient",
+      "source_line": 89,
+      "file": "cloudapiclient/client.v",
+      "symbols": [
+        "CloudApiClient.set_credentials"
+      ]
+    },
+    {
+      "rust": "clear_credentials",
+      "rust_owner": "impl CloudApiClient",
+      "source_line": 96,
+      "file": "cloudapiclient/client.v",
+      "symbols": [
+        "CloudApiClient.clear_credentials"
+      ]
+    },
+    {
+      "rust": "cloud_host",
+      "rust_owner": "impl CloudApiClient",
+      "source_line": 100,
+      "file": "cloudapiclient/client.v",
+      "symbols": [
+        "CloudApiClient.cloud_host"
+      ]
+    },
+    {
+      "rust": "get_authenticated_user",
+      "rust_owner": "impl CloudApiClient",
+      "source_line": 108,
+      "file": "cloudapiclient/client.v",
+      "symbols": [
+        "CloudApiClient.get_authenticated_user"
+      ]
+    },
+    {
+      "rust": "create_llm_token",
+      "rust_owner": "impl CloudApiClient",
+      "source_line": 128,
+      "file": "cloudapiclient/client.v",
+      "symbols": [
+        "CloudApiClient.create_llm_token"
+      ]
+    },
+    {
+      "rust": "update_system_settings",
+      "rust_owner": "impl CloudApiClient",
+      "source_line": 152,
+      "file": "cloudapiclient/client.v",
+      "symbols": [
+        "CloudApiClient.update_system_settings"
+      ]
+    },
+    {
+      "rust": "send_authenticated_json_request",
+      "rust_owner": "impl CloudApiClient",
+      "source_line": 171,
+      "file": "cloudapiclient/client.v",
+      "symbols": [
+        "CloudApiClient.send_authenticated_json_request"
+      ]
+    },
+    {
+      "rust": "send_authenticated_request",
+      "rust_owner": "impl CloudApiClient",
+      "source_line": 182,
+      "file": "cloudapiclient/client.v",
+      "symbols": [
+        "CloudApiClient.send_authenticated_request"
+      ]
+    },
+    {
+      "rust": "read_response_json",
+      "rust_owner": "impl CloudApiClient",
+      "source_line": 221,
+      "file": "cloudapiclient/client.v",
+      "symbols": [
+        "read_response_json"
+      ]
+    },
+    {
+      "rust": "read_response_body",
+      "rust_owner": "impl CloudApiClient",
+      "source_line": 228,
+      "file": "cloudapiclient/client.v",
+      "symbols": [
+        "read_response_body"
+      ]
+    },
+    {
+      "rust": "validate_credentials",
+      "rust_owner": "impl CloudApiClient",
+      "source_line": 240,
+      "file": "cloudapiclient/client.v",
+      "symbols": [
+        "CloudApiClient.validate_credentials"
+      ]
+    },
+    {
+      "rust": "submit_agent_feedback",
+      "rust_owner": "impl CloudApiClient",
+      "source_line": 272,
+      "file": "cloudapiclient/client.v",
+      "symbols": [
+        "CloudApiClient.submit_agent_feedback"
+      ]
+    },
+    {
+      "rust": "submit_agent_feedback_comments",
+      "rust_owner": "impl CloudApiClient",
+      "source_line": 284,
+      "file": "cloudapiclient/client.v",
+      "symbols": [
+        "CloudApiClient.submit_agent_feedback_comments"
+      ]
+    },
+    {
+      "rust": "submit_edit_prediction_feedback",
+      "rust_owner": "impl CloudApiClient",
+      "source_line": 299,
+      "file": "cloudapiclient/client.v",
+      "symbols": [
+        "CloudApiClient.submit_edit_prediction_feedback"
+      ]
+    },
+    {
+      "rust": "build_request",
+      "rust_owner": "free",
+      "source_line": 315,
+      "file": "cloudapiclient/client.v",
+      "symbols": [
+        "build_request"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 32,
+      "text": "/// 401 \u2014 credentials are invalid or expired.",
+      "file": "cloudapiclient/source_comments.v"
+    },
+    {
+      "source_line": 35,
+      "text": "/// No credentials have been set on the client.",
+      "file": "cloudapiclient/source_comments.v"
+    },
+    {
+      "source_line": 38,
+      "text": "/// Connection-level failure: DNS, TCP, TLS, timeout, etc.",
+      "file": "cloudapiclient/source_comments.v"
+    },
+    {
+      "source_line": 39,
+      "text": "/// The HTTP request never received a response.",
+      "file": "cloudapiclient/source_comments.v"
+    },
+    {
+      "source_line": 46,
+      "text": "/// Server returned a non-success HTTP status (other than 401).",
+      "file": "cloudapiclient/source_comments.v"
+    },
+    {
+      "source_line": 53,
+      "text": "/// Failed to read or parse the response body after a successful HTTP status.",
+      "file": "cloudapiclient/source_comments.v"
+    },
+    {
+      "source_line": 56,
+      "text": "/// Failed to build the HTTP request (URL construction, serialization, etc.).",
+      "file": "cloudapiclient/source_comments.v"
+    },
+    {
+      "source_line": 57,
+      "text": "/// This typically indicates a programming error.",
+      "file": "cloudapiclient/source_comments.v"
+    }
+  ],
+  "dependency_adapters": "docs/cloudapiclient_adapters.md"
+}

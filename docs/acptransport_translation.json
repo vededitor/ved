@@ -1,0 +1,64 @@
+{
+  "module": "acptransport",
+  "rank": 902,
+  "source_path": "crates/agent_servers/src/acp/transport.rs",
+  "source_blob": "418344a897dd32484b802ab85eb906dcf8031f95",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      167
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for OwnedChild",
+      "source_line": 21,
+      "file": "acptransport/transport.v",
+      "symbols": [
+        "OwnedChild.drop"
+      ]
+    },
+    {
+      "rust": "exit_status",
+      "rust_owner": "impl OwnedChild",
+      "source_line": 27,
+      "file": "acptransport/transport.v",
+      "symbols": [
+        "OwnedChild.exit_status",
+        "ProcessStatus.poll"
+      ]
+    },
+    {
+      "rust": "spawn_stdio",
+      "rust_owner": "free",
+      "source_line": 52,
+      "file": "acptransport/transport.v",
+      "symbols": [
+        "spawn_stdio",
+        "Incoming.next",
+        "Outgoing.start_send",
+        "Outgoing.poll_send",
+        "StderrTask.poll"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 34,
+      "text": "// Threads can keep a connection alive long after its agent has exited,"
+    },
+    {
+      "source_line": 35,
+      "text": "// so the lease is released here rather than with the connection."
+    },
+    {
+      "source_line": 47,
+      "text": "// The connection owns when this starts and when it is cancelled."
+    }
+  ],
+  "integration_boundaries": [
+    "Typed project/shell/process/ACP-log/native-I/O APIs; original futures represented as explicit resumable state machines with owned cancellation."
+  ]
+}

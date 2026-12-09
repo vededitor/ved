@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 cd4d5e1",
+    "revision": "cd4d5e103842111e1f0c6f21e4f653c71c4e7b2d",
+    "upstream_modified": false,
+    "executable_sha256": "8d28a849d7fdcc7eff20ef1b9ec8ac3de8aec4c3fae282d83601094f942c0736"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 888,
+      "module": "cloudapiclient",
+      "source_path": "crates/cloud_api_client/src/cloud_api_client.rs",
+      "source_blob": "b98b6c60c8fd0539ea7299ecb43a39d909713a53",
+      "production_functions": 18,
+      "production_comments": 8,
+      "production_lines": 330,
+      "file_sha256": {
+        "cloudapiclient/behavior_test.v": "d64915de170be4979a2e221268be0c6de8245d3a1b72b2b84753c34f8f604aff",
+        "cloudapiclient/client.v": "21e76cff1cd9f5d09861b404ddbb95005de3722f51e8974e0268f6e8a099f786",
+        "cloudapiclient/ownership_fixtures/moved_client.v.txt": "ca729ef01ea1ed7d0d00cfbd48749e71fd2098fa8ac8c7ed3ec6401252a9d44a",
+        "cloudapiclient/ownership_fixtures/positive.v.txt": "f2a80853cf1773af88d04c3596a1b993c1aa8013278722194b2f53461e5ed3e2",
+        "cloudapiclient/source_comments.v": "352e12c819a132a0e115fe176163d20a4d51e52f1f464b7b417ebabdc0e52944"
+      },
+      "checks": [
+        {
+          "label": "cloudapiclient_production",
+          "exit_code": 0,
+          "seconds": 6.665,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "cloudapiclient_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 6.326,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "cloudapiclient_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "cloudapiclient_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 13.921,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "cloudapiclient_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.015,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "cloudapiclient_moved_client_compile",
+          "exit_code": 1,
+          "seconds": 0.593,
+          "log_sha256": "866413b938a82e48e68da00f34134cbc4c20ce40caa8975db0f1e7c02c57bf32",
+          "expected_ownership_diagnostic": "build/after800_batch5_validation/cloudapiclient/cloudapiclient_moved_client.v:8:10: error: use of moved value: `client`; move occurs because `client` has type `cloudapiclient.CloudApiClient`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "cloudapiclient_positive_compile",
+          "exit_code": 0,
+          "seconds": 5.653,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "cloudapiclient_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 6,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch5.py": "82d7bf75615a662494a7a9db096d8098ec9e08ab8210656d2a44535e31afd4d2",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/cloudapiclient_translation.json": "33bd979785ec35333fcbbcdf30f96e169241f7386dfaf534097d0f169b668562"
+  }
+}

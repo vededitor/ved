@@ -1,0 +1,156 @@
+{
+  "module": "collabuserservice",
+  "rank": 887,
+  "source_path": "crates/collab/src/services/user_service.rs",
+  "source_blob": "8dfa930dcd48a00adefcacc7bdd85de2be851505",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      219
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "get_users_by_ids",
+      "rust_owner": "pub trait UserService: Send + Sync + 'static",
+      "source_line": 21,
+      "file": "collabuserservice/service.v",
+      "symbols": [
+        "CloudUserService.get_users_by_ids"
+      ]
+    },
+    {
+      "rust": "get_user_by_github_login",
+      "rust_owner": "pub trait UserService: Send + Sync + 'static",
+      "source_line": 23,
+      "file": "collabuserservice/service.v",
+      "symbols": [
+        "CloudUserService.get_user_by_github_login"
+      ]
+    },
+    {
+      "rust": "fuzzy_search_users",
+      "rust_owner": "pub trait UserService: Send + Sync + 'static",
+      "source_line": 25,
+      "file": "collabuserservice/service.v",
+      "symbols": [
+        "CloudUserService.fuzzy_search_users"
+      ]
+    },
+    {
+      "rust": "search_channel_members",
+      "rust_owner": "pub trait UserService: Send + Sync + 'static",
+      "source_line": 27,
+      "file": "collabuserservice/service.v",
+      "symbols": [
+        "CloudUserService.search_channel_members"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl CloudUserService",
+      "source_line": 53,
+      "file": "collabuserservice/service.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "send_request",
+      "rust_owner": "impl CloudUserService",
+      "source_line": 65,
+      "file": "collabuserservice/service.v",
+      "symbols": [
+        "CloudUserService.send_request"
+      ]
+    },
+    {
+      "rust": "get_users_by_ids",
+      "rust_owner": "impl UserService for CloudUserService",
+      "source_line": 98,
+      "file": "collabuserservice/service.v",
+      "symbols": [
+        "CloudUserService.get_users_by_ids"
+      ]
+    },
+    {
+      "rust": "get_user_by_github_login",
+      "rust_owner": "impl UserService for CloudUserService",
+      "source_line": 115,
+      "file": "collabuserservice/service.v",
+      "symbols": [
+        "CloudUserService.get_user_by_github_login"
+      ]
+    },
+    {
+      "rust": "fuzzy_search_users",
+      "rust_owner": "impl UserService for CloudUserService",
+      "source_line": 132,
+      "file": "collabuserservice/service.v",
+      "symbols": [
+        "CloudUserService.fuzzy_search_users"
+      ]
+    },
+    {
+      "rust": "search_channel_members",
+      "rust_owner": "impl UserService for CloudUserService",
+      "source_line": 150,
+      "file": "collabuserservice/service.v",
+      "symbols": [
+        "CloudUserService.search_channel_members"
+      ]
+    },
+    {
+      "rust": "channel_member_to_proto",
+      "rust_owner": "free",
+      "source_line": 186,
+      "file": "collabuserservice/service.v",
+      "symbols": [
+        "channel_member_to_proto"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<internal_api::User> for User",
+      "source_line": 207,
+      "file": "collabuserservice/service.v",
+      "symbols": [
+        "user_from"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 27,
+      "text": "// NOTE: This method is only tangentially related to users, but we're putting it on the `UserService` to avoid",
+      "file": "collabuserservice/source_comments.v"
+    },
+    {
+      "source_line": 28,
+      "text": "// introducing a separate service.",
+      "file": "collabuserservice/source_comments.v"
+    },
+    {
+      "source_line": 29,
+      "text": "//",
+      "file": "collabuserservice/source_comments.v"
+    },
+    {
+      "source_line": 30,
+      "text": "// We're also using the `proto::ChannelMember` representation in the return type, as we don't yet have a domain",
+      "file": "collabuserservice/source_comments.v"
+    },
+    {
+      "source_line": 31,
+      "text": "// representation of a channel member (and doesn't seem necessary to introduce one, at this point).",
+      "file": "collabuserservice/source_comments.v"
+    },
+    {
+      "source_line": 45,
+      "text": "/// A [`UserService`] implementation backed by Cloud.",
+      "file": "collabuserservice/source_comments.v"
+    }
+  ],
+  "dependency_adapters": "docs/collabuserservice_adapters.md"
+}

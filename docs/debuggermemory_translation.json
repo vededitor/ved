@@ -1,0 +1,435 @@
+{
+  "module": "debuggermemory",
+  "rank": 889,
+  "source_path": "crates/project/src/debugger/memory.rs",
+  "source_blob": "15acc2b50e8517a567ac7ec38526534fdb37d97b",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      338
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "len",
+      "rust_owner": "impl PageChunk",
+      "source_line": 48,
+      "file": "debuggermemory/memory.v",
+      "symbols": [
+        "PageChunk.len"
+      ]
+    },
+    {
+      "rust": "len",
+      "rust_owner": "impl MappedPageContents",
+      "source_line": 57,
+      "file": "debuggermemory/memory.v",
+      "symbols": [
+        "MappedPageContents.len"
+      ]
+    },
+    {
+      "rust": "iter_range",
+      "rust_owner": "impl PageAddress",
+      "source_line": 83,
+      "file": "debuggermemory/memory.v",
+      "symbols": [
+        "iter_range"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl Memory",
+      "source_line": 111,
+      "file": "debuggermemory/memory.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "memory_range_to_page_range",
+      "rust_owner": "impl Memory",
+      "source_line": 117,
+      "file": "debuggermemory/memory.v",
+      "symbols": [
+        "memory_range_to_page_range"
+      ]
+    },
+    {
+      "rust": "build_page",
+      "rust_owner": "impl Memory",
+      "source_line": 125,
+      "file": "debuggermemory/memory.v",
+      "symbols": [
+        "Memory.build_page"
+      ]
+    },
+    {
+      "rust": "insert_page",
+      "rust_owner": "impl Memory",
+      "source_line": 134,
+      "file": "debuggermemory/memory.v",
+      "symbols": [
+        "Memory.insert_page"
+      ]
+    },
+    {
+      "rust": "memory_range",
+      "rust_owner": "impl Memory",
+      "source_line": 138,
+      "file": "debuggermemory/memory.v",
+      "symbols": [
+        "Memory.memory_range"
+      ]
+    },
+    {
+      "rust": "clear",
+      "rust_owner": "impl Memory",
+      "source_line": 148,
+      "file": "debuggermemory/memory.v",
+      "symbols": [
+        "Memory.clear"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl MemoryPageBuilder",
+      "source_line": 186,
+      "file": "debuggermemory/memory.v",
+      "symbols": [
+        "new_builder"
+      ]
+    },
+    {
+      "rust": "build",
+      "rust_owner": "impl MemoryPageBuilder",
+      "source_line": 194,
+      "file": "debuggermemory/memory.v",
+      "symbols": [
+        "MemoryPageBuilder.build"
+      ]
+    },
+    {
+      "rust": "next_request",
+      "rust_owner": "impl MemoryPageBuilder",
+      "source_line": 211,
+      "file": "debuggermemory/memory.v",
+      "symbols": [
+        "MemoryPageBuilder.next_request"
+      ]
+    },
+    {
+      "rust": "unknown",
+      "rust_owner": "impl MemoryPageBuilder",
+      "source_line": 223,
+      "file": "debuggermemory/memory.v",
+      "symbols": [
+        "MemoryPageBuilder.unknown"
+      ]
+    },
+    {
+      "rust": "known",
+      "rust_owner": "impl MemoryPageBuilder",
+      "source_line": 230,
+      "file": "debuggermemory/memory.v",
+      "symbols": [
+        "MemoryPageBuilder.known"
+      ]
+    },
+    {
+      "rust": "page_contents_into_iter",
+      "rust_owner": "free",
+      "source_line": 239,
+      "file": "debuggermemory/memory.v",
+      "symbols": [
+        "page_contents_into_iter"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl MemoryIterator",
+      "source_line": 276,
+      "file": "debuggermemory/memory.v",
+      "symbols": [
+        "new_iterator"
+      ]
+    },
+    {
+      "rust": "fetch_next_page",
+      "rust_owner": "impl MemoryIterator",
+      "source_line": 287,
+      "file": "debuggermemory/memory.v",
+      "symbols": [
+        "MemoryIterator.fetch_next_page"
+      ]
+    },
+    {
+      "rust": "next",
+      "rust_owner": "impl Iterator for MemoryIterator",
+      "source_line": 317,
+      "file": "debuggermemory/memory.v",
+      "symbols": [
+        "MemoryIterator.next"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! This module defines the format in which memory of debuggee is represented.",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 2,
+      "text": "//!",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 3,
+      "text": "//! Each byte in memory can either be mapped or unmapped. We try to mimic that twofold:",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 4,
+      "text": "//! - We assume that the memory is divided into pages of a fixed size.",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 5,
+      "text": "//! - We assume that each page can be either mapped or unmapped.",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 6,
+      "text": "//!",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 7,
+      "text": "//! These two assumptions drive the shape of the memory representation.",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 8,
+      "text": "//! In particular, we want the unmapped pages to be represented without allocating any memory, as *most*",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 9,
+      "text": "//! of the memory in a program space is usually unmapped.",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 10,
+      "text": "//! Note that per DAP we don't know what the address space layout is, so we can't optimize off of it.",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 11,
+      "text": "//! Note that while we optimize for a paged layout, we also want to be able to represent memory that is not paged.",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 12,
+      "text": "//! This use case is relevant to embedded folks. Furthermore, we cater to default 4k page size.",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 13,
+      "text": "//! It is picked arbitrarily as a ubiquous default - other than that, the underlying format of Zed's memory storage should not be relevant",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 14,
+      "text": "//! to the users of this module.",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 23,
+      "text": "/// Represents the contents of a single page. We special-case unmapped pages to be allocation-free,",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 24,
+      "text": "/// since they're going to make up the majority of the memory in a program space (even though the user might not even get to see them - ever).",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 27,
+      "text": "/// Whole page is unreadable.",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 61,
+      "text": "/// We hope for the whole page to be mapped in a single chunk, but we do leave the possibility open",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 62,
+      "text": "/// of having interleaved read permissions in a single page; debuggee's execution environment might either",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 63,
+      "text": "/// have a different page size OR it might not have paged memory layout altogether",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 64,
+      "text": "/// (which might be relevant to embedded systems).",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 65,
+      "text": "///",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 66,
+      "text": "/// As stated previously, the concept of a page in this module has to do more",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 67,
+      "text": "/// with optimizing fetching of the memory and not with the underlying bits and pieces",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 68,
+      "text": "/// of the memory of a debuggee.",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 72,
+      "text": "/// Most of the time there should be only one chunk (either mapped or unmapped),",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 73,
+      "text": "/// but we do leave the possibility open of having multiple regions of memory in a single page.",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 105,
+      "text": "/// Represents a single memory cell (or None if a given cell is unmapped/unknown).",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 127,
+      "text": "// We already know the state of this page.",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 158,
+      "text": "/// Builder for memory pages.",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 159,
+      "text": "///",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 160,
+      "text": "/// Memory reads in DAP are sequential (or at least we make them so).",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 161,
+      "text": "/// ReadMemory response includes `unreadableBytes` property indicating the number of bytes",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 162,
+      "text": "/// that could not be read after the last successfully read byte.",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 163,
+      "text": "///",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 164,
+      "text": "/// We use it as follows:",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 165,
+      "text": "/// - We start off with a \"large\" 1-page ReadMemory request.",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 166,
+      "text": "/// - If it succeeds/fails wholesale, cool; we have no unknown memory regions in this page.",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 167,
+      "text": "/// - If it succeeds partially, we know # of mapped bytes.",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 168,
+      "text": "///   We might also know the # of unmapped bytes.",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 169,
+      "text": "///",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 170,
+      "text": "/// However, we're still unsure about what's *after* the unreadable region.",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 171,
+      "text": "/// This is where this builder comes in. It lets us track the state of figuring out contents of a single page.",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 178,
+      "text": "/// Represents a chunk of memory of which we don't know if it's mapped or unmapped; thus we need",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 179,
+      "text": "/// to issue a request to figure out it's state.",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 211,
+      "text": "/// Drives the fetching of memory, in an iterator-esque style.",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 266,
+      "text": "/// Defines an iteration over a range of memory. Some of this memory might be unmapped or straight up missing.",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 267,
+      "text": "/// Thus, this iterator alternates between synthesizing values and yielding known memory.",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 297,
+      "text": "// Skip ahead till our iterator is at the start of the range",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 299,
+      "text": "//address: 20, start: 25",
+      "file": "debuggermemory/source_comments.v"
+    },
+    {
+      "source_line": 300,
+      "text": "//",
+      "file": "debuggermemory/source_comments.v"
+    }
+  ]
+}

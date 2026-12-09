@@ -1,0 +1,9 @@
+module main
+import acptransport
+fn release(_ u64) {}
+fn main() {
+	handle := acptransport.new_handle(7, release)
+	other := handle.clone()
+	assert handle.id() == 7 && other.id() == 7
+	assert handle.owner.strong_count() == 2
+}

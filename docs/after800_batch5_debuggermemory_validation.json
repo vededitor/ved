@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 cd4d5e1",
+    "revision": "cd4d5e103842111e1f0c6f21e4f653c71c4e7b2d",
+    "upstream_modified": false,
+    "executable_sha256": "8d28a849d7fdcc7eff20ef1b9ec8ac3de8aec4c3fae282d83601094f942c0736"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 889,
+      "module": "debuggermemory",
+      "source_path": "crates/project/src/debugger/memory.rs",
+      "source_blob": "15acc2b50e8517a567ac7ec38526534fdb37d97b",
+      "production_functions": 18,
+      "production_comments": 51,
+      "production_lines": 338,
+      "file_sha256": {
+        "debuggermemory/behavior_test.v": "ad286946ce656a83bf6e147a6651a587d46607a20e7d629c279556e62dd2bb73",
+        "debuggermemory/memory.v": "be744e030bb2c9a036f51c458fe5baa8e48a7b2e94b72354c95306c0aeb1504f",
+        "debuggermemory/ownership_fixtures/moved_builder.v.txt": "55de716e32df924d38dc2a83e0d13d83ea225f16be7aea940c7f9156985f2caf",
+        "debuggermemory/ownership_fixtures/positive.v.txt": "440a42145ffc0e8bc7ca2885a9be964f0d8c17144bfdde8a0b1b22a28ec844ae",
+        "debuggermemory/source_comments.v": "41c41ec0cb0dcb14d19300a0f2fbf21bf896a080fd0d29a5f8aeddeef813915b"
+      },
+      "checks": [
+        {
+          "label": "debuggermemory_production",
+          "exit_code": 0,
+          "seconds": 2.843,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "debuggermemory_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 2.8,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "debuggermemory_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "debuggermemory_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 6.652,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "debuggermemory_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.021,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "debuggermemory_moved_builder_compile",
+          "exit_code": 1,
+          "seconds": 0.438,
+          "log_sha256": "5a3b70126a7d2d2cc77c6dfbdf1e77f718d2ff0b0f4a1878bbef383b50ece048",
+          "expected_ownership_diagnostic": "build/after800_batch5_validation/debuggermemory/debuggermemory_moved_builder.v:8:10: error: use of moved value: `builder`; move occurs because `builder` has type `debuggermemory.MemoryPageBuilder`, which does not implement `Copy`; value moved into function `debuggermemory.MemoryPageBuilder.build`; consider cloning the value"
+        },
+        {
+          "label": "debuggermemory_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.694,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "debuggermemory_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 6,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch5.py": "82d7bf75615a662494a7a9db096d8098ec9e08ab8210656d2a44535e31afd4d2",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/debuggermemory_translation.json": "37790ae8671e96bca5aac52f9cce595cdd1ae46f20b6ec414708690f22c47ec3"
+  }
+}

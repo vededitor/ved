@@ -1,0 +1,11 @@
+module main
+import collabuserservice
+import sync.arc
+fn consume(value collabuserservice.CloudUserService) { _ := value }
+fn main() {
+	client := collabuserservice.HttpClient{owner: arc.new(collabuserservice.HttpLease{})}
+	service := collabuserservice.new(client, 'https://cloud.example'.to_owned(), 'key'.to_owned())
+	consume(service)
+	query := 'alice'
+	_ := service.fuzzy_search_users(&query, 1) or { panic(err) }
+}

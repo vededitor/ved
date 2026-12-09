@@ -1,0 +1,471 @@
+{
+  "module": "platformappmenu",
+  "rank": 898,
+  "source_path": "crates/gpui/src/platform/app_menu.rs",
+  "source_blob": "27c20c00badc50a965560073885f09a4e271ce5e",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "translated",
+  "production_ranges": [
+    [
+      1,
+      360
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl Menu",
+      "source_line": 16,
+      "file": "platformappmenu/menu.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "items",
+      "rust_owner": "impl Menu",
+      "source_line": 25,
+      "file": "platformappmenu/menu.v",
+      "symbols": [
+        "Menu.items"
+      ]
+    },
+    {
+      "rust": "disabled",
+      "rust_owner": "impl Menu",
+      "source_line": 31,
+      "file": "platformappmenu/menu.v",
+      "symbols": [
+        "Menu.disabled"
+      ]
+    },
+    {
+      "rust": "owned",
+      "rust_owner": "impl Menu",
+      "source_line": 37,
+      "file": "platformappmenu/menu.v",
+      "symbols": [
+        "Menu.owned"
+      ]
+    },
+    {
+      "rust": "owned",
+      "rust_owner": "impl OsMenu",
+      "source_line": 59,
+      "file": "platformappmenu/menu.v",
+      "symbols": [
+        "OsMenu.owned"
+      ]
+    },
+    {
+      "rust": "separator",
+      "rust_owner": "impl MenuItem",
+      "source_line": 107,
+      "file": "platformappmenu/menu.v",
+      "symbols": [
+        "separator"
+      ]
+    },
+    {
+      "rust": "submenu",
+      "rust_owner": "impl MenuItem",
+      "source_line": 112,
+      "file": "platformappmenu/menu.v",
+      "symbols": [
+        "submenu"
+      ]
+    },
+    {
+      "rust": "os_submenu",
+      "rust_owner": "impl MenuItem",
+      "source_line": 117,
+      "file": "platformappmenu/menu.v",
+      "symbols": [
+        "os_submenu"
+      ]
+    },
+    {
+      "rust": "action",
+      "rust_owner": "impl MenuItem",
+      "source_line": 125,
+      "file": "platformappmenu/menu.v",
+      "symbols": [
+        "action"
+      ]
+    },
+    {
+      "rust": "os_action",
+      "rust_owner": "impl MenuItem",
+      "source_line": 136,
+      "file": "platformappmenu/menu.v",
+      "symbols": [
+        "os_action"
+      ]
+    },
+    {
+      "rust": "owned",
+      "rust_owner": "impl MenuItem",
+      "source_line": 151,
+      "file": "platformappmenu/menu.v",
+      "symbols": [
+        "MenuItem.owned"
+      ]
+    },
+    {
+      "rust": "checked",
+      "rust_owner": "impl MenuItem",
+      "source_line": 173,
+      "file": "platformappmenu/menu.v",
+      "symbols": [
+        "MenuItem.checked"
+      ]
+    },
+    {
+      "rust": "is_checked",
+      "rust_owner": "impl MenuItem",
+      "source_line": 190,
+      "file": "platformappmenu/menu.v",
+      "symbols": [
+        "MenuItem.is_checked"
+      ]
+    },
+    {
+      "rust": "disabled",
+      "rust_owner": "impl MenuItem",
+      "source_line": 197,
+      "file": "platformappmenu/menu.v",
+      "symbols": [
+        "MenuItem.disabled"
+      ]
+    },
+    {
+      "rust": "is_disabled",
+      "rust_owner": "impl MenuItem",
+      "source_line": 215,
+      "file": "platformappmenu/menu.v",
+      "symbols": [
+        "MenuItem.is_disabled"
+      ]
+    },
+    {
+      "rust": "clone",
+      "rust_owner": "impl Clone for OwnedMenuItem",
+      "source_line": 281,
+      "file": "platformappmenu/menu.v",
+      "symbols": [
+        "OwnedMenuItem.clone"
+      ]
+    },
+    {
+      "rust": "init_app_menus",
+      "rust_owner": "free",
+      "source_line": 331,
+      "file": "platformappmenu/menu.v",
+      "symbols": [
+        "init_app_menus"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 3,
+      "text": "/// A menu of the application, either a main menu or a submenu"
+    },
+    {
+      "source_line": 5,
+      "text": "/// The name of the menu"
+    },
+    {
+      "source_line": 8,
+      "text": "/// The items in the menu"
+    },
+    {
+      "source_line": 11,
+      "text": "/// Whether this menu is disabled"
+    },
+    {
+      "source_line": 16,
+      "text": "/// Create a new Menu with the given name"
+    },
+    {
+      "source_line": 25,
+      "text": "/// Set items to be in this menu"
+    },
+    {
+      "source_line": 31,
+      "text": "/// Set whether this menu is disabled"
+    },
+    {
+      "source_line": 37,
+      "text": "/// Create an OwnedMenu from this Menu"
+    },
+    {
+      "source_line": 47,
+      "text": "/// OS menus are menus that are recognized by the operating system"
+    },
+    {
+      "source_line": 48,
+      "text": "/// This allows the operating system to provide specialized items for"
+    },
+    {
+      "source_line": 49,
+      "text": "/// these menus"
+    },
+    {
+      "source_line": 51,
+      "text": "/// The name of the menu"
+    },
+    {
+      "source_line": 54,
+      "text": "/// The type of menu"
+    },
+    {
+      "source_line": 59,
+      "text": "/// Create an OwnedOsMenu from this OsMenu"
+    },
+    {
+      "source_line": 68,
+      "text": "/// The type of system menu"
+    },
+    {
+      "source_line": 71,
+      "text": "/// The 'Services' menu in the Application menu on macOS"
+    },
+    {
+      "source_line": 75,
+      "text": "/// The different kinds of items that can be in a menu"
+    },
+    {
+      "source_line": 77,
+      "text": "/// A separator between items"
+    },
+    {
+      "source_line": 80,
+      "text": "/// A submenu"
+    },
+    {
+      "source_line": 83,
+      "text": "/// A menu, managed by the system (for example, the Services menu on macOS)"
+    },
+    {
+      "source_line": 86,
+      "text": "/// An action that can be performed"
+    },
+    {
+      "source_line": 88,
+      "text": "/// The name of this menu item"
+    },
+    {
+      "source_line": 91,
+      "text": "/// The action to perform when this menu item is selected"
+    },
+    {
+      "source_line": 94,
+      "text": "/// The OS Action that corresponds to this action, if any"
+    },
+    {
+      "source_line": 95,
+      "text": "/// See [`OsAction`] for more information"
+    },
+    {
+      "source_line": 98,
+      "text": "/// Whether this action is checked"
+    },
+    {
+      "source_line": 101,
+      "text": "/// Whether this action is disabled"
+    },
+    {
+      "source_line": 107,
+      "text": "/// Creates a new menu item that is a separator"
+    },
+    {
+      "source_line": 112,
+      "text": "/// Creates a new menu item that is a submenu"
+    },
+    {
+      "source_line": 117,
+      "text": "/// Creates a new submenu that is populated by the OS"
+    },
+    {
+      "source_line": 125,
+      "text": "/// Creates a new menu item that invokes an action"
+    },
+    {
+      "source_line": 136,
+      "text": "/// Creates a new menu item that invokes an action and has an OS action"
+    },
+    {
+      "source_line": 151,
+      "text": "/// Create an OwnedMenuItem from this MenuItem"
+    },
+    {
+      "source_line": 173,
+      "text": "/// Set whether this menu item is checked"
+    },
+    {
+      "source_line": 174,
+      "text": "///"
+    },
+    {
+      "source_line": 175,
+      "text": "/// Only for [`MenuItem::Action`], otherwise, will be ignored"
+    },
+    {
+      "source_line": 186,
+      "text": "/// Returns whether this menu item is checked"
+    },
+    {
+      "source_line": 187,
+      "text": "///"
+    },
+    {
+      "source_line": 188,
+      "text": "/// Only for [`MenuItem::Action`], otherwise, returns false"
+    },
+    {
+      "source_line": 197,
+      "text": "/// Set whether this menu item is disabled"
+    },
+    {
+      "source_line": 211,
+      "text": "/// Returns whether this menu item is disabled"
+    },
+    {
+      "source_line": 212,
+      "text": "///"
+    },
+    {
+      "source_line": 213,
+      "text": "/// Only for [`MenuItem::Action`] and [`MenuItem::Submenu`], otherwise, returns false"
+    },
+    {
+      "source_line": 224,
+      "text": "/// OS menus are menus that are recognized by the operating system"
+    },
+    {
+      "source_line": 225,
+      "text": "/// This allows the operating system to provide specialized items for"
+    },
+    {
+      "source_line": 226,
+      "text": "/// these menus"
+    },
+    {
+      "source_line": 229,
+      "text": "/// The name of the menu"
+    },
+    {
+      "source_line": 232,
+      "text": "/// The type of menu"
+    },
+    {
+      "source_line": 236,
+      "text": "/// A menu of the application, either a main menu or a submenu"
+    },
+    {
+      "source_line": 239,
+      "text": "/// The name of the menu"
+    },
+    {
+      "source_line": 242,
+      "text": "/// The items in the menu"
+    },
+    {
+      "source_line": 245,
+      "text": "/// Whether this menu is disabled"
+    },
+    {
+      "source_line": 249,
+      "text": "/// The different kinds of items that can be in a menu"
+    },
+    {
+      "source_line": 251,
+      "text": "/// A separator between items"
+    },
+    {
+      "source_line": 254,
+      "text": "/// A submenu"
+    },
+    {
+      "source_line": 257,
+      "text": "/// A menu, managed by the system (for example, the Services menu on macOS)"
+    },
+    {
+      "source_line": 260,
+      "text": "/// An action that can be performed"
+    },
+    {
+      "source_line": 262,
+      "text": "/// The name of this menu item"
+    },
+    {
+      "source_line": 265,
+      "text": "/// The action to perform when this menu item is selected"
+    },
+    {
+      "source_line": 268,
+      "text": "/// The OS Action that corresponds to this action, if any"
+    },
+    {
+      "source_line": 269,
+      "text": "/// See [`OsAction`] for more information"
+    },
+    {
+      "source_line": 272,
+      "text": "/// Whether this action is checked"
+    },
+    {
+      "source_line": 275,
+      "text": "/// Whether this action is disabled"
+    },
+    {
+      "source_line": 303,
+      "text": "// TODO: As part of the global selections refactor, these should"
+    },
+    {
+      "source_line": 304,
+      "text": "// be moved to GPUI-provided actions that make this association"
+    },
+    {
+      "source_line": 305,
+      "text": "// without leaking the platform details to GPUI users"
+    },
+    {
+      "source_line": 307,
+      "text": "/// OS actions are actions that are recognized by the operating system"
+    },
+    {
+      "source_line": 308,
+      "text": "/// This allows the operating system to provide specialized behavior for"
+    },
+    {
+      "source_line": 309,
+      "text": "/// these actions"
+    },
+    {
+      "source_line": 312,
+      "text": "/// The 'cut' action"
+    },
+    {
+      "source_line": 315,
+      "text": "/// The 'copy' action"
+    },
+    {
+      "source_line": 318,
+      "text": "/// The 'paste' action"
+    },
+    {
+      "source_line": 321,
+      "text": "/// The 'select all' action"
+    },
+    {
+      "source_line": 324,
+      "text": "/// The 'undo' action"
+    },
+    {
+      "source_line": 327,
+      "text": "/// The 'redo' action"
+    }
+  ]
+}

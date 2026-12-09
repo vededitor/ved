@@ -1,0 +1,9 @@
+module main
+import debuggermemory
+fn main() {
+	mut builder := debuggermemory.new_builder(debuggermemory.PageAddress{})
+	builder.unknown(4096)
+	page := builder.build()
+	assert page.address.value == 0
+	println(builder.next_request())
+}

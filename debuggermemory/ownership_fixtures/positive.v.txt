@@ -1,0 +1,14 @@
+module main
+import debuggermemory
+fn main() {
+	mut builder := debuggermemory.new_builder(debuggermemory.PageAddress{})
+	builder.known(debuggermemory.shared_bytes([u8(5), 6]))
+	builder.unknown(4094)
+	page := builder.build()
+	mut memory := debuggermemory.new()
+	memory.insert_page(page.address, page.contents.clone())
+	mut iter := memory.memory_range(debuggermemory.AddressRange{start: 0, end: 1})
+	assert (iter.next() or { panic('cell') }).value == 5
+	assert (iter.next() or { panic('cell') }).value == 6
+	assert iter.next() == none
+}

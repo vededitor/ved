@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 cd4d5e1",
+    "revision": "cd4d5e103842111e1f0c6f21e4f653c71c4e7b2d",
+    "upstream_modified": false,
+    "executable_sha256": "8d28a849d7fdcc7eff20ef1b9ec8ac3de8aec4c3fae282d83601094f942c0736"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 890,
+      "module": "gpuibenchmacro",
+      "source_path": "crates/gpui_macros/src/bench.rs",
+      "source_blob": "d14f1ade87a9c0f1eec8fe5c2a3622903e936f4e",
+      "production_functions": 3,
+      "production_comments": 10,
+      "production_lines": 304,
+      "file_sha256": {
+        "gpuibenchmacro/behavior_test.v": "85c0317f7ab40c4ef81aeb830c7bdc702724294f2c8bc92142889df9efe6f6ae",
+        "gpuibenchmacro/bench.v": "ce8ed8307a0042a75b3b1ad3a64d9e8ec453763085fea6f25325600049ba5488",
+        "gpuibenchmacro/ownership_fixtures/positive.v.txt": "621d4445eadf0a6323fbd2b17081c596d602497fe44e5b8feb57904afded9429",
+        "gpuibenchmacro/ownership_fixtures/token_move.v.txt": "6446b7782f27d8858ea8c5ab04dbd2023b775d291a494186b7de971028e1fd74",
+        "gpuibenchmacro/source_comments.v": "06256d4d34d32a7ca1a94c70f339a0352b994d51bc0b6114d0a3d38e14bbd8db"
+      },
+      "checks": [
+        {
+          "label": "gpuibenchmacro_production",
+          "exit_code": 0,
+          "seconds": 2.475,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuibenchmacro_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 2.482,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuibenchmacro_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuibenchmacro_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 5.464,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuibenchmacro_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.012,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuibenchmacro_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.148,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuibenchmacro_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuibenchmacro_token_move_compile",
+          "exit_code": 1,
+          "seconds": 0.288,
+          "log_sha256": "874afae9e4f75709f39ccfd68619c7b1f43b32aef21d4f25ae2aa26c08aa2046",
+          "expected_ownership_diagnostic": "build/after800_batch5_validation/gpuibenchmacro/gpuibenchmacro_token_move.v:7:10: error: use of moved value: `tokens.text`; move occurs because `tokens.text` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch5.py": "82d7bf75615a662494a7a9db096d8098ec9e08ab8210656d2a44535e31afd4d2",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/gpuibenchmacro_translation.json": "fa274fe30bd9057a77ad00aad8d7db94cd45907669ef6d3e2799a9f635988e6e"
+  }
+}
