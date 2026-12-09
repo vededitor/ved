@@ -1,0 +1,13 @@
+module main
+import a11yexample
+struct Focus {}
+fn (_ Focus) new_focus_handle() u64 { return 7 }
+fn (_ Focus) focus(_ u64) {}
+fn main() {
+	mut focus := Focus{}
+	demo := a11yexample.new_demo(mut focus)
+	first := demo.render()
+	second := demo.render()
+	assert first.aria_label == second.aria_label
+	assert demo.count() == 0
+}

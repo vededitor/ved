@@ -7,6 +7,9 @@ appearance-dependent lightness clamping. Negative darkening amounts remain
 unbounded above, as in Rust. Theme data and assets move into their owners;
 `sync.arc` preserves shared theme, syntax-theme and icon-theme ownership.
 Accessors use named apostrophe lifetimes tied to the owning theme or app.
+An explicit idempotent destructor releases the original syntax Arc and owned
+style/string storage. A strong-count regression checks that destruction does
+not merely release a cloned field projection.
 
 `ThemeServices` supplies the sibling registry and font-cache operations. The
 registry contains the actual ordered base themes and default icon theme. The

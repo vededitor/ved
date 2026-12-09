@@ -1,0 +1,8 @@
+module main
+import fuzzybenchmark
+fn consume(corpus fuzzybenchmark.PathCorpus) int { return corpus.len() }
+fn main() {
+	corpus := fuzzybenchmark.generate_path_strings(25)
+	assert consume(corpus) == 25
+	println(corpus.len())
+}

@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 d5b0a85",
+    "revision": "d5b0a851e03d2dd6c9f8f8db8911af0431a692ae",
+    "upstream_modified": false,
+    "executable_sha256": "9fdd2fc82bb448f3e88834154addb552c76eab8030b1386d62458b2b186a2494"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 938,
+      "module": "a11yexample",
+      "source_path": "crates/gpui/examples/a11y.rs",
+      "source_blob": "ff389f330ca596aa9da81eb1b39e28772a5a7f34",
+      "production_functions": 5,
+      "production_comments": 39,
+      "production_lines": 272,
+      "file_sha256": {
+        "a11yexample/a11y.v": "bfedbea6e86ac42ebe8ad4d5a659474369b9b5dd8bde979b8863fe123578ad7c",
+        "a11yexample/a11y_test.v": "e3fe16d608206fc276f9c43a577eaac743b7b1cb371564f3683ed08115dfdec7",
+        "a11yexample/ownership_fixtures/ownership_move.v.txt": "0a672f1984bba87e5b4f12714f309be2ffe13c342b875edab95ab50d05908e25",
+        "a11yexample/ownership_fixtures/ownership_positive.v.txt": "0788f819e4aa12af1b666e14721dbae60535438be7a305211275701feb3a10b8",
+        "a11yexample/source_comments.v": "3f3c45b427fac7bd26489a013ef1f96a0d68690a3187a5cbd50f19c66b407f89"
+      },
+      "checks": [
+        {
+          "label": "a11yexample_production",
+          "exit_code": 0,
+          "seconds": 3.456,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "a11yexample_a11y_test_compile",
+          "exit_code": 0,
+          "seconds": 3.109,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "a11yexample_a11y_test_run",
+          "exit_code": 0,
+          "seconds": 0.036,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "a11yexample_a11y_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 7.18,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "a11yexample_a11y_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.018,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "a11yexample_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.423,
+          "log_sha256": "95ca2fa6890625c60fb2638ea7d2be2e77cb97b95c22fd61a5a11f789ba527cc",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/a11yexample/a11yexample_ownership_move.v:7:10: error: use of moved value: `element.id`; move occurs because `element.id` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "a11yexample_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.927,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "a11yexample_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch7.py": "4f35a046372aaa53758ce72283dddebe0380f8858d4d7c36e399d96040c73eed",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/a11yexample_translation.json": "42be2821ade56d96def168dcb0cdb39cfc103c00a164a7e638ead142754ab51a"
+  }
+}

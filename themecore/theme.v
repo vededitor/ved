@@ -43,7 +43,7 @@ pub struct IconTheme implements IClone { pub: id string name string icons map[st
 // These sibling style payloads retain all supplied values; this source only
 // exposes borrowed accessors and does not construct or interpret those fields.
 pub struct ThemeStyles implements IClone {
-pub:
+pub mut:
 	system SystemColors
 	accents AccentColors
 	player PlayerColors
@@ -58,7 +58,7 @@ pub fn new_theme_styles() ThemeStyles { return ThemeStyles{syntax: arc.new(Synta
 pub struct Theme implements IClone, Drop {
 mut:
 	disposed bool
-pub:
+pub mut:
 	id string
 	name string
 	appearance Appearance = .dark
@@ -71,9 +71,18 @@ pub:
 pub fn (mut theme Theme) drop() {
 	if theme.disposed { return }
 	theme.disposed = true
-	drop_owned(theme.styles)
-	drop_owned(theme.id)
-	drop_owned(theme.name)
+	theme.styles.syntax.drop()
+	// These are owned fields of the disposed theme, never borrowed snapshots.
+	// Direct cleanup avoids cloning a projected field before drop_owned.
+	unsafe {
+		theme.styles.system.values.free()
+		theme.styles.accents.values.free()
+		theme.styles.player.values.free()
+		theme.styles.colors.values.free()
+		theme.styles.status.values.free()
+		theme.id.free()
+		theme.name.free()
+	}
 }
 
 pub struct ThemeFamily implements IClone {

@@ -1,0 +1,8 @@
+module main
+import sandboxresolve
+fn escape() &sandboxresolve.OwnedFd {
+	path := '/'
+	fd := sandboxresolve.open_root(&path) or { panic(err) }
+	return fd.borrowed()
+}
+fn main() { println(escape().raw()) }

@@ -1,0 +1,23 @@
+module main
+import sandboxresolve
+import os
+struct SandboxRetainedTgid { pid int; label string }
+fn (provider &SandboxRetainedTgid) tgid() !int {
+	assert provider.label == 'provider'
+	return provider.pid
+}
+struct SandboxRetainedTree { allowed []int }
+fn (tree &SandboxRetainedTree) contains(pid int) bool { return pid in tree.allowed }
+fn retained_resolver() sandboxresolve.Resolver {
+	path := '/'
+	fd := sandboxresolve.open_root(&path) or { panic(err) }
+	provider := SandboxRetainedTgid{pid: os.getpid(), label: 'provider'.to_owned()}
+	tree := SandboxRetainedTree{allowed: [os.getpid()]}
+	return sandboxresolve.new_resolver(fd, os.getpid(), provider, tree)
+}
+fn main() {
+	resolver := retained_resolver()
+	path := '/proc/self/cwd'
+	resolved := resolver.resolve(&path, sandboxresolve.object_mode(true)) or { panic(err) }
+	assert sandboxresolve.fd_path(resolved.fd()) or { panic(err) } == os.getwd()
+}

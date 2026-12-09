@@ -1,0 +1,10 @@
+module main
+import fuzzybenchmark
+fn main() {
+	corpus := fuzzybenchmark.generate_path_strings(25)
+	candidates := fuzzybenchmark.generate_fuzzy_path_candidates(&corpus)
+	assert *candidates.path(24) == 'src/main.rs'
+	assert *corpus.path(0) == 'src/parser.rs'
+	queries := fuzzybenchmark.generate_queries(3)
+	assert queries.one == ['ren', 'sea', 'buf']
+}

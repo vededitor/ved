@@ -1,0 +1,8 @@
+module main
+import a11yexample
+fn consume(element a11yexample.Element) int { return element.children.len }
+fn main() {
+	element := a11yexample.Element{id: 'root'.to_owned()}
+	_ = consume(element)
+	println(element.id)
+}

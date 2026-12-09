@@ -1,0 +1,18 @@
+module main
+import sandboxresolve
+struct SandboxBorrowTgid {}
+fn (_ &SandboxBorrowTgid) tgid() !int { return 1 }
+struct SandboxBorrowTree {}
+fn (_ &SandboxBorrowTree) contains(_ int) bool { return false }
+fn consume(fd sandboxresolve.OwnedFd) int { return fd.raw() }
+fn main() {
+	path := '/'
+	root := sandboxresolve.open_root(&path) or { panic(err) }
+	provider := SandboxBorrowTgid{}
+	tree := SandboxBorrowTree{}
+	resolver := sandboxresolve.new_resolver(root, 1, provider, tree)
+	println(root.raw())
+	dot := '.'
+	resolved := resolver.resolve(&dot, sandboxresolve.object_mode(true)) or { panic(err) }
+	println(resolved.fd().raw())
+}

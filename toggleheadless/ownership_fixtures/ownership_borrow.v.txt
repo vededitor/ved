@@ -1,0 +1,7 @@
+module main
+import toggleheadless
+fn invalid() &string {
+	todo := toggleheadless.new_todo(7, 'owned task'.to_owned())
+	return todo.message()
+}
+fn main() { println(*invalid()) }

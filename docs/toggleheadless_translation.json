@@ -1,0 +1,154 @@
+{
+  "module": "toggleheadless",
+  "rank": 928,
+  "source_path": "crates/gpui/examples/toggle_headless.rs",
+  "source_blob": "136e31f7e0185bb828ecb56309b185b1e0b26c7c",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      309
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for TodoWindow",
+      "source_line": 36,
+      "file": "toggleheadless/toggle.v",
+      "symbols": [
+        "TodoWindow.render"
+      ]
+    },
+    {
+      "rust": "describe_todo",
+      "rust_owner": "free",
+      "source_line": 74,
+      "file": "toggleheadless/toggle.v",
+      "symbols": [
+        "describe_todo"
+      ]
+    },
+    {
+      "rust": "print_todos",
+      "rust_owner": "free",
+      "source_line": 85,
+      "file": "toggleheadless/toggle.v",
+      "symbols": [
+        "print_todos"
+      ]
+    },
+    {
+      "rust": "open_window",
+      "rust_owner": "free",
+      "source_line": 95,
+      "file": "toggleheadless/toggle.v",
+      "symbols": [
+        "open_window"
+      ]
+    },
+    {
+      "rust": "display_environment",
+      "rust_owner": "free",
+      "source_line": 123,
+      "file": "toggleheadless/toggle.v",
+      "symbols": [
+        "display_environment_linux"
+      ]
+    },
+    {
+      "rust": "display_environment",
+      "rust_owner": "free",
+      "source_line": 145,
+      "file": "toggleheadless/toggle.v",
+      "symbols": [
+        "display_environment_windows"
+      ]
+    },
+    {
+      "rust": "display_environment",
+      "rust_owner": "free",
+      "source_line": 158,
+      "file": "toggleheadless/toggle.v",
+      "symbols": [
+        "display_environment_other"
+      ]
+    },
+    {
+      "rust": "handle_command",
+      "rust_owner": "free",
+      "source_line": 163,
+      "file": "toggleheadless/toggle.v",
+      "symbols": [
+        "handle_command"
+      ]
+    },
+    {
+      "rust": "run_command",
+      "rust_owner": "free",
+      "source_line": 217,
+      "file": "toggleheadless/toggle.v",
+      "symbols": [
+        "run_command"
+      ]
+    },
+    {
+      "rust": "main",
+      "rust_owner": "free",
+      "source_line": 249,
+      "file": "toggleheadless/toggle.v",
+      "symbols": [
+        "main_example"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 63,
+      "text": "/// English, Chinese, Japanese and Korean for a word, then an emoji for it.",
+      "file": "toggleheadless/source_comments.v"
+    },
+    {
+      "source_line": 113,
+      "text": "// On macOS, making the window key does not activate the app over the terminal.",
+      "file": "toggleheadless/source_comments.v"
+    },
+    {
+      "source_line": 120,
+      "text": "/// Builds the environment for `open`: the given `NAME=value` pairs, or this process's",
+      "file": "toggleheadless/source_comments.v"
+    },
+    {
+      "source_line": 121,
+      "text": "/// environment when none are given.",
+      "file": "toggleheadless/source_comments.v"
+    },
+    {
+      "source_line": 143,
+      "text": "/// Builds the environment for `open`: `SESSION=id`, or this process's session when not given.",
+      "file": "toggleheadless/source_comments.v"
+    },
+    {
+      "source_line": 156,
+      "text": "/// Builds the environment for `open`, which carries nothing on this platform.",
+      "file": "toggleheadless/source_comments.v"
+    },
+    {
+      "source_line": 172,
+      "text": "// A sample with CJK text and an emoji, so that drawing todos exercises color glyph",
+      "file": "toggleheadless/source_comments.v"
+    },
+    {
+      "source_line": 173,
+      "text": "// rasterization, which uses the GPU devices a switch to windowed mode creates.",
+      "file": "toggleheadless/source_comments.v"
+    },
+    {
+      "source_line": 230,
+      "text": "// Switching fails while windowed, so `open` then just opens the window.",
+      "file": "toggleheadless/source_comments.v"
+    }
+  ],
+  "ownership": "Todo values and native handles use Arc ownership; views retain owning subscription/identity handles and borrow Todos for rendering. Runner and stdin/channel callbacks consume their owned state.",
+  "adapters": "docs/toggleheadless_adapters.md"
+}

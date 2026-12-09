@@ -1,0 +1,259 @@
+{
+  "module": "a11yexample",
+  "rank": 938,
+  "source_path": "crates/gpui/examples/a11y.rs",
+  "source_blob": "ff389f330ca596aa9da81eb1b39e28772a5a7f34",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      272
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl A11yDemo",
+      "source_line": 51,
+      "file": "a11yexample/a11y.v",
+      "symbols": [
+        "new_demo"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for A11yDemo",
+      "source_line": 63,
+      "file": "a11yexample/a11y.v",
+      "symbols": [
+        "A11yDemo.render"
+      ]
+    },
+    {
+      "rust": "run_example",
+      "rust_owner": "free",
+      "source_line": 230,
+      "file": "a11yexample/a11y.v",
+      "symbols": [
+        "run_example"
+      ]
+    },
+    {
+      "rust": "main",
+      "rust_owner": "free",
+      "source_line": 259,
+      "file": "a11yexample/a11y.v",
+      "symbols": [
+        "main_example"
+      ]
+    },
+    {
+      "rust": "start",
+      "rust_owner": "free",
+      "source_line": 269,
+      "file": "a11yexample/a11y.v",
+      "symbols": [
+        "start"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 3,
+      "text": "//! Accessibility (AccessKit) demo app.",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 4,
+      "text": "//!",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 5,
+      "text": "//! Run with: `cargo run -p gpui --example a11y`",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 6,
+      "text": "//!",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 7,
+      "text": "//! Or on Linux: `cargo run -p gpui --features gpui_platform/wayland,gpui_platform/x11 --example a11y`",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 8,
+      "text": "//!",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 9,
+      "text": "//! This app uses GPUI's accessibility APIs to attach structured information to",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 10,
+      "text": "//! the element tree, which allows assistive technology to see and interact with",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 11,
+      "text": "//! the UI programmatically.",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 12,
+      "text": "//!",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 13,
+      "text": "//! The app behaves as follows:",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 14,
+      "text": "//! - It opens a single window.",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 15,
+      "text": "//! - The window's title is \"GPUI Accessibility Demo\".",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 16,
+      "text": "//! - The window has a sequence of UI elements, stacked vertically:",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 17,
+      "text": "//!   - A heading with the text \"Accessibility Demo\".",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 18,
+      "text": "//!   - A row containing two elements:",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 19,
+      "text": "//!     - A spin button (role `SpinButton`) labelled \"Counter: <n>\", where",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 20,
+      "text": "//!       `<n>` is the current count. It supports `Increment` and `Decrement`",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 21,
+      "text": "//!       accessible actions, and also increments on click. The numeric value",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 22,
+      "text": "//!       is clamped to a minimum of 0.",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 23,
+      "text": "//!     - A button labelled \"Reset counter\" that resets the count to 0.",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 24,
+      "text": "//!   - A row containing two elements:",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 25,
+      "text": "//!     - A switch, that can be toggled, and starts disabled. Toggling the switch",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 26,
+      "text": "//!       does nothing.",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 27,
+      "text": "//!     - The text \"Enable feature\".",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 28,
+      "text": "//!   - A \"to-do\" list, with three items, each represented with a `Text` element:",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 29,
+      "text": "//!     - \"1. Write code\"",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 30,
+      "text": "//!     - \"2. Run tests\"",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 31,
+      "text": "//!     - \"3. Ship it\"",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 78,
+      "text": "// Heading",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 89,
+      "text": "// Counter — uses a SpinButton role with Increment/Decrement",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 90,
+      "text": "// actions so screen readers can adjust the value directly.",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 91,
+      "text": "// Click also works via the built-in handler.",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 157,
+      "text": "// A toggle switch",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 197,
+      "text": "// A short list",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 219,
+      "text": "// Note: even though this `text!` macro",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 220,
+      "text": "// produces multiple elements, it doesn't",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 221,
+      "text": "// need its own unique ID because the parent",
+      "file": "a11yexample/source_comments.v"
+    },
+    {
+      "source_line": 222,
+      "text": "// div has different IDs for each string.",
+      "file": "a11yexample/source_comments.v"
+    }
+  ],
+  "ownership": "Consuming owning inputs/builders; borrowed readers; explicit Arc/Weak sharing for captured state and native handles. See adapter contract for each boundary.",
+  "adapters": "docs/a11yexample_adapters.md"
+}

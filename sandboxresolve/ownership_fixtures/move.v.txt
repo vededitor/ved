@@ -1,0 +1,9 @@
+module main
+import sandboxresolve
+fn consume_fd(fd sandboxresolve.OwnedFd) bool { return fd.raw() >= 0 }
+fn main() {
+	root_path := '/'
+	fd := sandboxresolve.open_root(&root_path) or { panic(err) }
+	assert consume_fd(fd)
+	println(fd.raw())
+}

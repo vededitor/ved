@@ -1,0 +1,137 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 d5b0a85",
+    "revision": "d5b0a851e03d2dd6c9f8f8db8911af0431a692ae",
+    "upstream_modified": false,
+    "executable_sha256": "9fdd2fc82bb448f3e88834154addb552c76eab8030b1386d62458b2b186a2494"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 931,
+      "module": "sandboxresolve",
+      "source_path": "crates/sandbox_linux/src/resolve.rs",
+      "source_blob": "dd636245fc6224d3df357c317ac2376cfb23aaa4",
+      "production_functions": 11,
+      "production_comments": 41,
+      "production_lines": 285,
+      "file_sha256": {
+        "sandboxresolve/behavior_test.v": "0d7d8616b69ad45e7f0b71dbbe287adc3d467d1c9c2ab92ec306d786efd42465",
+        "sandboxresolve/native.h": "19774283a913f506f58d68cd570f1b48b90884fd7fd1535fd1809f1b9f01a1ea",
+        "sandboxresolve/ownership_fixtures/borrow_escape.v.txt": "34fcafa64b07a495b2644cdf899478cd5d66bd7b7b84e6800197174721526eb7",
+        "sandboxresolve/ownership_fixtures/move.v.txt": "51873921d84aac083b0617504f44ef6d48b2de0255a96020d6a327e9fd8649dd",
+        "sandboxresolve/ownership_fixtures/positive.v.txt": "231ac59af113d4f0506d1663986a61e73be12d27dd7beaae6e3184c0a5a7352d",
+        "sandboxresolve/ownership_fixtures/retained_positive.v.txt": "1fe17fd200d741eb2fb06477d6481643ac77b1c7161dc162a9d3b6edfd80aa36",
+        "sandboxresolve/ownership_fixtures/root_borrow_move.v.txt": "6f744636da4ec78533f922e0d6694f5f122b4e53e6f1e0af0c6dd36677b53243",
+        "sandboxresolve/resolve.v": "642c58d618e29d91b7b911e120e3b3724abcefb08e43ae8514f0c4946b5c882a",
+        "sandboxresolve/source_comments.v": "224bf3060ce5e51768253a950fa1e09a70c17d3667de5b65d94ec2f71a3f181f"
+      },
+      "checks": [
+        {
+          "label": "sandboxresolve_production",
+          "exit_code": 0,
+          "seconds": 4.274,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "sandboxresolve_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 6.767,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "sandboxresolve_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "sandboxresolve_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 17.081,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "sandboxresolve_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.166,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "sandboxresolve_borrow_escape_compile",
+          "exit_code": 1,
+          "seconds": 0.92,
+          "log_sha256": "143cc9f469daf72439fbf39fa256984de5da24001343cf771870663aefb93264",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/sandboxresolve/sandboxresolve_borrow_escape.v:6:9: error: cannot return a reference to local storage `fd`"
+        },
+        {
+          "label": "sandboxresolve_move_compile",
+          "exit_code": 1,
+          "seconds": 0.559,
+          "log_sha256": "dc299f71cab47c4c21de70268af707ff468c4668ed1b05c6e081ed991c4c340e",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/sandboxresolve/sandboxresolve_move.v:8:10: error: use of moved value: `fd`; move occurs because `fd` has type `sandboxresolve.OwnedFd`, which does not implement `Copy`; value moved into function `consume_fd`; consider cloning the value"
+        },
+        {
+          "label": "sandboxresolve_positive_compile",
+          "exit_code": 0,
+          "seconds": 5.967,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "sandboxresolve_positive_run",
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "sandboxresolve_retained_positive_compile",
+          "exit_code": 0,
+          "seconds": 9.271,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "sandboxresolve_retained_positive_run",
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "sandboxresolve_root_borrow_move_compile",
+          "exit_code": 1,
+          "seconds": 0.893,
+          "log_sha256": "f6b91a5981090f5639fe6ce0dee31e3ca5daedca7698cc15c5f09ba3e6020fd6",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/sandboxresolve/sandboxresolve_root_borrow_move.v:14:10: error: use of moved value: `root`; move occurs because `root` has type `sandboxresolve.OwnedFd`, which does not implement `Copy`; value moved into function `sandboxresolve.new_resolver`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 7,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 2,
+      "ownership_rejections": 3,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch7.py": "4f35a046372aaa53758ce72283dddebe0380f8858d4d7c36e399d96040c73eed",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/sandboxresolve_translation.json": "2286381e2c9d2015b665a490ddf52e1c4379a2ea8c26e96e6f5a98f4072a2f9a"
+  }
+}

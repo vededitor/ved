@@ -1,0 +1,115 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 d5b0a85",
+    "revision": "d5b0a851e03d2dd6c9f8f8db8911af0431a692ae",
+    "upstream_modified": false,
+    "executable_sha256": "9fdd2fc82bb448f3e88834154addb552c76eab8030b1386d62458b2b186a2494"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 928,
+      "module": "toggleheadless",
+      "source_path": "crates/gpui/examples/toggle_headless.rs",
+      "source_blob": "136e31f7e0185bb828ecb56309b185b1e0b26c7c",
+      "production_functions": 10,
+      "production_comments": 9,
+      "production_lines": 309,
+      "file_sha256": {
+        "toggleheadless/ownership_fixtures/ownership_borrow.v.txt": "557bc62dc047d263b0b29cf3fa7f74aebc5885f7e254cafa3f43d29bc07789f8",
+        "toggleheadless/ownership_fixtures/ownership_move.v.txt": "d43dda54b6fd25e39c96a4cd924dc7ee79c1c3e0c4af2a8542ac1f4239ae5d84",
+        "toggleheadless/ownership_fixtures/ownership_positive.v.txt": "b96ba4c84486154335037989ddfd5d46bc2ad3546515df9d5a041d0bb085db37",
+        "toggleheadless/source_comments.v": "9c956b7d8d3afecf30590949672e3f961138e5dd51f8a0cb9a55f5f3a6f0ac89",
+        "toggleheadless/toggle.v": "2cebcb184ed47a148ceabdb5e8d7116e53bdb80b02be79a3b0d2e5431aafc22d",
+        "toggleheadless/toggle_test.v": "b39d24c52f2b2624a27c1af1f6f5772eb0ad995e0e1d629dec1f4bf8926253ab"
+      },
+      "checks": [
+        {
+          "label": "toggleheadless_production",
+          "exit_code": 0,
+          "seconds": 4.186,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "toggleheadless_toggle_test_compile",
+          "exit_code": 0,
+          "seconds": 5.083,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "toggleheadless_toggle_test_run",
+          "exit_code": 0,
+          "seconds": 0.018,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "toggleheadless_toggle_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 14.29,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "toggleheadless_toggle_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.023,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "toggleheadless_ownership_borrow_compile",
+          "exit_code": 1,
+          "seconds": 1.142,
+          "log_sha256": "c522a317de73d0e3100339d6438fcf434c074dfe1fc53de84bc9a53fe18e6f75",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/toggleheadless/toggleheadless_ownership_borrow.v:5:9: error: cannot return a reference to local storage `todo`"
+        },
+        {
+          "label": "toggleheadless_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 1.807,
+          "log_sha256": "b8c17c82b1bef82dc8ea30f22a4d11bad0d9b69562c25ff4898d00c82f9ad970",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/toggleheadless/toggleheadless_ownership_move.v:7:10: error: use of moved value: `todo`; move occurs because `todo` has type `toggleheadless.TodoEntity`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "toggleheadless_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 9.599,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "toggleheadless_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.004,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 6,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch7.py": "4f35a046372aaa53758ce72283dddebe0380f8858d4d7c36e399d96040c73eed",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/toggleheadless_translation.json": "bd3f2fb9bd059e0d635913f9c10f37f7200ccca3407d8e3b853d8128cab8eadc"
+  }
+}

@@ -79,3 +79,22 @@ fn test_icon_decoder_receives_borrowed_bytes_and_propagates_errors() {
 	decoder.fail = true
 	if _ := deserialize_icon_theme(&bytes, mut decoder) { assert false }
 }
+
+fn test_theme_destructor_releases_original_shared_syntax_owner() {
+	mut syntax := arc.new(SyntaxTheme{values: {'keyword': 'blue'}})
+	mut theme := Theme{
+		id: 'owned-id'.to_owned()
+		name: 'owned-name'.to_owned()
+		styles: ThemeStyles{
+			syntax: syntax.clone()
+			colors: ThemeColors{values: {'text': Hsla{l: 0.5}}}
+			accents: AccentColors{values: [Hsla{l: 0.7}]}
+		}
+	}
+	assert syntax.strong_count() == 2
+	theme.drop()
+	assert syntax.strong_count() == 1
+	theme.drop()
+	assert syntax.get().values['keyword'] == 'blue'
+	syntax.drop()
+}

@@ -1,0 +1,7 @@
+module main
+import fuzzybenchmark
+fn escape() &string {
+	corpus := fuzzybenchmark.generate_path_strings(1)
+	return corpus.path(0)
+}
+fn main() { println(*escape()) }

@@ -35,68 +35,68 @@
         "themecore/ownership_fixtures/moved_theme.v.txt": "bf7d6c79d4f2d30e3608033f84107106da998e311d6f32a3ddc8d602f07b3782",
         "themecore/ownership_fixtures/positive.v.txt": "905fdbde284b7ce4ad4af2811d1ada9e167a19605afcf59b52a679c77c4aa71a",
         "themecore/source_comments.v": "44313b453c3eeefa5978026a3944eb5652a8c452575c5a604ba71c1b71913f34",
-        "themecore/theme.v": "78cfa2ac2ba8de38a704a1cb7d8fe8bd9f4e62780c2006122e655b91cf5cdf4c",
-        "themecore/theme_test.v": "45fd45174393938fb4d08e1b1f91461687b438270e3a18d53d7672b4d896f66e"
+        "themecore/theme.v": "6ceadd898a2a3669a90a0c448c59825b20945aa1b7024642d3d6f5259e42e999",
+        "themecore/theme_test.v": "22518c013453f31238e3568957d6804320c118c404684fca2a852a9f95b68275"
       },
       "checks": [
         {
           "label": "themecore_production",
           "exit_code": 0,
-          "seconds": 3.366,
+          "seconds": 8.858,
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
           "label": "themecore_theme_test_compile",
           "exit_code": 0,
-          "seconds": 3.991,
+          "seconds": 7.808,
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
           "label": "themecore_theme_test_run",
           "exit_code": 0,
-          "seconds": 0.002,
+          "seconds": 0.01,
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
           "label": "themecore_theme_test_asan_compile",
           "exit_code": 0,
-          "seconds": 6.492,
+          "seconds": 15.935,
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
           "label": "themecore_theme_test_asan_run",
           "exit_code": 0,
-          "seconds": 0.007,
+          "seconds": 0.021,
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
           "label": "themecore_escaped_colors_compile",
           "exit_code": 1,
-          "seconds": 0.326,
+          "seconds": 1.202,
           "log_sha256": "77ff2205bacdff2830653e3bf66cd81d5395357ea136b6c3a48538e7664824b7",
           "expected_ownership_diagnostic": "build/after800_batch7_validation/themecore/themecore_escaped_colors.v:9:9: error: cannot return a reference to local storage `theme`"
         },
         {
           "label": "themecore_moved_theme_compile",
           "exit_code": 1,
-          "seconds": 1.159,
+          "seconds": 0.97,
           "log_sha256": "7853ee4daa8edbe1b20887ad3849ffa2035df640fcb3f882668aaffd4a1b4d05",
           "expected_ownership_diagnostic": "build/after800_batch7_validation/themecore/themecore_moved_theme.v:8:10: error: use of moved value: `theme`; move occurs because `theme` has type `themecore.Theme`, which does not implement `Copy`; value moved into function `arc.new`; consider cloning the value"
         },
         {
           "label": "themecore_positive_compile",
           "exit_code": 0,
-          "seconds": 2.632,
+          "seconds": 7.484,
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
           "label": "themecore_positive_run",
           "exit_code": 0,
-          "seconds": 0.002,
+          "seconds": 0.004,
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         }
       ],
-      "behavior_groups": 4,
+      "behavior_groups": 5,
       "local_dependency_sha256": {},
       "ownership_positive_controls": 1,
       "ownership_rejections": 2,

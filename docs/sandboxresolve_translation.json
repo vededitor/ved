@@ -1,0 +1,321 @@
+{
+  "module": "sandboxresolve",
+  "rank": 931,
+  "source_path": "crates/sandbox_linux/src/resolve.rs",
+  "source_blob": "dd636245fc6224d3df357c317ac2376cfb23aaa4",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      285
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "resolve",
+      "rust_owner": "impl Resolver<'_>",
+      "source_line": 62,
+      "file": "sandboxresolve/resolve.v",
+      "symbols": [
+        "resolve"
+      ]
+    },
+    {
+      "rust": "resolve_fast",
+      "rust_owner": "impl Resolver<'_>",
+      "source_line": 69,
+      "file": "sandboxresolve/resolve.v",
+      "symbols": [
+        "resolve_fast"
+      ]
+    },
+    {
+      "rust": "open_in_root",
+      "rust_owner": "impl Resolver<'_>",
+      "source_line": 97,
+      "file": "sandboxresolve/resolve.v",
+      "symbols": [
+        "open_in_root"
+      ]
+    },
+    {
+      "rust": "resolve_walk",
+      "rust_owner": "impl Resolver<'_>",
+      "source_line": 127,
+      "file": "sandboxresolve/resolve.v",
+      "symbols": [
+        "resolve_walk"
+      ]
+    },
+    {
+      "rust": "reopen_root",
+      "rust_owner": "impl Resolver<'_>",
+      "source_line": 219,
+      "file": "sandboxresolve/resolve.v",
+      "symbols": [
+        "reopen_root"
+      ]
+    },
+    {
+      "rust": "is_root",
+      "rust_owner": "impl Resolver<'_>",
+      "source_line": 223,
+      "file": "sandboxresolve/resolve.v",
+      "symbols": [
+        "is_root"
+      ]
+    },
+    {
+      "rust": "components",
+      "rust_owner": "free",
+      "source_line": 230,
+      "file": "sandboxresolve/resolve.v",
+      "symbols": [
+        "components"
+      ]
+    },
+    {
+      "rust": "prepend",
+      "rust_owner": "free",
+      "source_line": 236,
+      "file": "sandboxresolve/resolve.v",
+      "symbols": [
+        "prepend"
+      ]
+    },
+    {
+      "rust": "open_path",
+      "rust_owner": "free",
+      "source_line": 250,
+      "file": "sandboxresolve/resolve.v",
+      "symbols": [
+        "open_path"
+      ]
+    },
+    {
+      "rust": "readlink",
+      "rust_owner": "free",
+      "source_line": 259,
+      "file": "sandboxresolve/resolve.v",
+      "symbols": [
+        "readlink"
+      ]
+    },
+    {
+      "rust": "is_procfs",
+      "rust_owner": "free",
+      "source_line": 279,
+      "file": "sandboxresolve/resolve.v",
+      "symbols": [
+        "is_procfs"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Path resolution on behalf of a sandboxed thread.",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 2,
+      "text": "//!",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 3,
+      "text": "//! The supervisor never opens a path string the target gave it in one go:",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 4,
+      "text": "//! the kernel would resolve `/proc/self` (and symlinks through it, like",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 5,
+      "text": "//! `/dev/stdin`) as the *supervisor*, and a racing target could swap",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 6,
+      "text": "//! components between our check and our use. Instead we walk one component",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 7,
+      "text": "//! at a time from a root fd, holding each directory, and decide on the",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 8,
+      "text": "//! object we end up holding.",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 9,
+      "text": "//!",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 10,
+      "text": "//! Most paths take a fast path: `openat2` resolves the whole path in the",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 11,
+      "text": "//! kernel, confined to the root (`RESOLVE_IN_ROOT`, so `..` and absolute",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 12,
+      "text": "//! symlinks behave as for the target) and refusing magic links. The result",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 13,
+      "text": "//! is only used when it isn't on procfs, the one place where resolving as the",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 14,
+      "text": "//! supervisor differs from resolving as the target; anything else falls back",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 15,
+      "text": "//! to the walk.",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 30,
+      "text": "// Syscalls added after the per-arch tables were unified share one number.",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 36,
+      "text": "/// The final component, unopened: in [`Mode::Entry`], or because it",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 37,
+      "text": "/// doesn't exist.",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 39,
+      "text": "/// The final object, opened `O_PATH`.",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 45,
+      "text": "/// Resolve the parent directory, and never look at the final component.",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 47,
+      "text": "/// Open the final component, following it if it's a symlink and `follow`.",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 53,
+      "text": "/// The thread the path belongs to, for `/proc/self` and",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 54,
+      "text": "/// `/proc/thread-self`.",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 56,
+      "text": "/// The thread's process, looked up only if `/proc/self` is reached.",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 69,
+      "text": "/// `None` whenever the walk has to decide (errors included, so that",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 70,
+      "text": "/// error cases behave exactly as the walk makes them).",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 110,
+      "text": "// SAFETY: a NUL-terminated path and a correctly sized `open_how`.",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 123,
+      "text": "// SAFETY: a freshly returned descriptor that nothing else owns.",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 133,
+      "text": "// The path ended on a directory: `/`, `a/.`, `a/..`.",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 184,
+      "text": "// Ordinary symlinks, some relative to `self`",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 185,
+      "text": "// (`mounts -> self/mounts`). `self` itself is rewritten",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 186,
+      "text": "// to the target, since the kernel would answer for us.",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 197,
+      "text": "// Inside `/proc/<pid>`, symlinks are magic links (`cwd`,",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 198,
+      "text": "// `exe`, `fd/N`, ...) that jump straight to an object. Follow",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 199,
+      "text": "// them only for our own processes; the kernel would let us",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 200,
+      "text": "// (as the supervisor) reach other processes' objects too.",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 259,
+      "text": "/// The content of the symlink `link` (an `O_PATH | O_NOFOLLOW` fd).",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 262,
+      "text": "// SAFETY: an empty path with a symlink fd reads that symlink; the buffer",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 263,
+      "text": "// is valid for its length.",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 280,
+      "text": "// SAFETY: plain old data, filled in by the kernel.",
+      "file": "sandboxresolve/source_comments.v"
+    },
+    {
+      "source_line": 282,
+      "text": "// SAFETY: valid fd and pointer.",
+      "file": "sandboxresolve/source_comments.v"
+    }
+  ]
+}
