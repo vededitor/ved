@@ -107,6 +107,8 @@ typedef struct zp_host {
  void (*pango_attr_list_insert)(void*,PangoAttribute*);
  void (*pango_attr_list_unref)(void*);
  PangoAttribute *(*pango_attr_foreground_new)(uint16_t,uint16_t,uint16_t);
+ PangoAttribute *(*pango_attr_weight_new)(int);
+ PangoAttribute *(*pango_attr_style_new)(int);
  void (*pango_layout_set_single_paragraph_mode)(void*,int);
  void (*pango_layout_set_width)(void*,int);
  void (*pango_layout_set_wrap)(void*,int);
@@ -229,6 +231,7 @@ static void *zp_open(const char*title,int width,int height,int headless) {
  ZP_BIND(lp,pango_layout_set_width);ZP_BIND(lp,pango_layout_set_wrap);ZP_BIND(lp,pango_layout_get_lines_readonly);
  ZP_BIND(lp,pango_layout_set_attributes);ZP_BIND(lp,pango_attr_list_new);ZP_BIND(lp,pango_attr_list_insert);
  ZP_BIND(lp,pango_attr_list_unref);ZP_BIND(lp,pango_attr_foreground_new);
+ ZP_BIND(lp,pango_attr_weight_new);ZP_BIND(lp,pango_attr_style_new);
  ZP_BIND(lp,pango_layout_get_pixel_size);ZP_BIND(lp,pango_layout_get_baseline);ZP_BIND(lp,pango_layout_xy_to_index);ZP_BIND(lp,pango_layout_get_cursor_pos);
  ZP_BIND(lp,pango_layout_get_size);
  ZP_BIND(lp,pango_layout_get_log_attrs_readonly);ZP_BIND(lp,g_utf8_validate);ZP_BIND(lg,g_object_unref);
@@ -398,6 +401,16 @@ static int zp_draw_colored_text(void *ptr,const char*text,int len,double x,doubl
    attribute->start_index=colors[i].start;
    attribute->end_index=colors[i].end;
    h->pango_attr_list_insert(attributes,attribute);
+   /* PANGO_WEIGHT_BOLD and PANGO_STYLE_ITALIC. */
+   PangoAttribute *styles[2]={
+    (colors[i].style&ZP_TEXT_BOLD)?h->pango_attr_weight_new(700):NULL,
+    (colors[i].style&ZP_TEXT_ITALIC)?h->pango_attr_style_new(2):NULL};
+   for(int s=0;s<2;s++){
+    if(!styles[s])continue;
+    styles[s]->start_index=colors[i].start;
+    styles[s]->end_index=colors[i].end;
+    h->pango_attr_list_insert(attributes,styles[s]);
+   }
   }
   h->pango_layout_set_attributes(h->layout,attributes);
   h->pango_attr_list_unref(attributes);

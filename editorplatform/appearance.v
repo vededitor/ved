@@ -12,6 +12,17 @@ pub fn (mut window Window) set_editor_fonts() ! {
 		if C.zp_set_editor_fonts(window.handle, mono_data, mono.len, sans_data, sans.len, italic_data, italic.len) == 0 {
 			return error(native_error(window.handle))
 		}
+		// Markdown's strong text and links use Lilex's other faces.
+		bold := $embed_file('@VMODROOT/editorplatform/fonts/lilex/Lilex-Bold.ttf')
+		mono_italic := $embed_file('@VMODROOT/editorplatform/fonts/lilex/Lilex-Italic.ttf')
+		bold_italic := $embed_file('@VMODROOT/editorplatform/fonts/lilex/Lilex-BoldItalic.ttf')
+		bold_data := bold.data()
+		mono_italic_data := mono_italic.data()
+		bold_italic_data := bold_italic.data()
+		if C.zp_set_editor_font_styles(window.handle, bold_data, bold.len, mono_italic_data, mono_italic.len,
+			bold_italic_data, bold_italic.len) == 0 {
+			return error(native_error(window.handle))
+		}
 	}
 }
 

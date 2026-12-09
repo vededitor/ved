@@ -13,9 +13,16 @@ pub:
 // A half-open UTF-8 byte range with an opaque 0xRRGGBB foreground color.
 pub struct TextColor implements Copy {
 pub:
-	start int
-	end   int
-	rgb   u32
+	start  int
+	end    int
+	rgb    u32
+	bold   bool
+	italic bool
+}
+
+// style_bits encodes the font style for the native renderers.
+fn (color TextColor) style_bits() int {
+	return (if color.bold { 1 } else { 0 }) | (if color.italic { 2 } else { 0 })
 }
 
 pub struct Rect implements Copy {

@@ -43,6 +43,8 @@ const char *zp_error(void *handle) {
 @property(nonatomic, strong) id editorFont;
 @property(nonatomic, strong) id interfaceFont;
 @property(nonatomic, strong) id interfaceItalicFont;
+// Lilex's bold, italic and bold italic faces, indexed by zp_text_color.style.
+@property(nonatomic, strong) NSArray *editorStyleFonts;
 @property(nonatomic, strong) NSMutableDictionary<NSString *, NSImage *> *sidebarIcons;
 - (void)queue:(zp_event)event text:(NSData *)text;
 @end
@@ -703,6 +705,26 @@ int zp_set_editor_fonts(void *handle, const uint8_t *mono, int mono_len,
     }
 }
 
+int zp_set_editor_font_styles(void *handle, const uint8_t *bold, int bold_len, const uint8_t *italic, int italic_len,
+                              const uint8_t *bold_italic, int bold_italic_len) {
+    ZPHost *host = host_for(handle);
+    if (!host || !bold || bold_len <= 0 || !italic || italic_len <= 0 || !bold_italic || bold_italic_len <= 0)
+        return fail("Missing embedded editor font styles");
+    @autoreleasepool {
+        const uint8_t *bytes[] = {bold, italic, bold_italic};
+        int lengths[] = {bold_len, italic_len, bold_italic_len};
+        NSMutableArray *fonts = [NSMutableArray array];
+        for (int i = 0; i < 3; i++) {
+            NSData *data = [NSData dataWithBytes:bytes[i] length:lengths[i]];
+            id descriptor = CFBridgingRelease(CTFontManagerCreateFontDescriptorFromData((__bridge CFDataRef)data));
+            if (!descriptor) return fail("Cannot load embedded editor font styles");
+            [fonts addObject:descriptor];
+        }
+        host.editorStyleFonts = fonts;
+        return 1;
+    }
+}
+
 // Overlay scrollers hide when idle, which Zed follows for its scrollbars.
 int zp_overlay_scrollers(void) {
     return NSScroller.preferredScrollerStyle == NSScrollerStyleOverlay;
@@ -1082,6 +1104,45 @@ int zp_editor_digit_metrics(void *handle, double size, double *width, double *ad
     }
 }
 
+// set_font_runs gives styled ranges Lilex's other faces. Like GPUI's
+// layout_line, every other font run is a hair larger, which keeps Core Text
+// from shaping ligatures across runs. The first run keeps its exact size.
+static void set_font_runs(ZPHost *host, NSMutableAttributedString *attributed, double size,
+                          NSArray<NSValue *> *styled, NSArray<NSNumber *> *styles) {
+    NSUInteger length = attributed.length, at = 0, next = 0;
+    BOOL nudge = NO;
+    while (at < length) {
+        int style = 0;
+        NSUInteger end = length;
+        // The next styled range at or after `at` bounds this run.
+        while (next < styled.count && NSMaxRange(styled[next].rangeValue) <= at) next++;
+        if (next < styled.count) {
+            NSRange range = styled[next].rangeValue;
+            if (range.location <= at) {
+                style = styles[next].intValue;
+                end = NSMaxRange(range);
+                // Merge following ranges of the same face.
+                for (NSUInteger later = next + 1; later < styled.count; later++) {
+                    NSRange following = styled[later].rangeValue;
+                    if (following.location != end || styles[later].intValue != style) break;
+                    end = NSMaxRange(following);
+                }
+            } else {
+                end = range.location;
+            }
+        }
+        if (style || nudge) {
+            id descriptor = style ? host.editorStyleFonts[style - 1] : host.editorFont;
+            double run_size = nudge ? nextafter(size, INFINITY) : size;
+            id font = CFBridgingRelease(CTFontCreateWithFontDescriptor((__bridge CTFontDescriptorRef)descriptor,
+                                                                        run_size, NULL));
+            if (font) [attributed addAttribute:NSFontAttributeName value:font range:NSMakeRange(at, end - at)];
+        }
+        nudge = !nudge;
+        at = end;
+    }
+}
+
 static CTLineRef colored_layout(ZPHost *host, NSString *text, double size, zp_font_kind kind, const char *utf8,
                                 const zp_text_color *colors, int count, CGColorRef base_color) {
     if (!text) return NULL;
@@ -1095,6 +1156,9 @@ static CTLineRef colored_layout(ZPHost *host, NSString *text, double size, zp_fo
     NSMutableAttributedString *attributed = [[NSMutableAttributedString alloc] initWithString:text attributes:attributes];
     int offset = 0;
     NSUInteger index = 0;
+    // Font runs: the face of each stretch of text, as UTF-16 ranges.
+    NSMutableArray<NSValue *> *styled = [NSMutableArray array];
+    NSMutableArray<NSNumber *> *styles = [NSMutableArray array];
     for (int i = 0; i < count; i++) {
         NSUInteger begin = advance_utf16(utf8, &offset, index, colors[i].start);
         index = advance_utf16(utf8, &offset, begin, colors[i].end);
@@ -1111,7 +1175,13 @@ static CTLineRef colored_layout(ZPHost *host, NSString *text, double size, zp_fo
         [attributed addAttribute:(__bridge NSString *)kCTForegroundColorAttributeName
                            value:(__bridge id)foreground range:range];
         CGColorRelease(foreground);
+        int style = colors[i].style & (ZP_TEXT_BOLD | ZP_TEXT_ITALIC);
+        if (style && kind == ZP_FONT_EDITOR && host.editorStyleFonts.count == 3) {
+            [styled addObject:[NSValue valueWithRange:range]];
+            [styles addObject:@(style)];
+        }
     }
+    if (styled.count > 0) set_font_runs(host, attributed, size, styled, styles);
     CTLineRef line = CTLineCreateWithAttributedString((__bridge CFAttributedStringRef)attributed);
     if (!line) fail("Cannot shape text with Core Text");
     return line;

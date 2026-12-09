@@ -52,6 +52,7 @@ $if linux || macos {
 		start int
 		end   int
 		rgb   u32
+		style int
 	}
 
 	fn native_error(handle voidptr) string { return unsafe { C.zp_error(handle).vstring().clone() } }
@@ -229,7 +230,7 @@ $if linux || macos {
 				|| (range.end < text.len && (*text)[range.end] & 0xc0 == 0x80) {
 				return error('Text color range splits UTF-8')
 			}
-			native << C.zp_text_color{ start: range.start, end: range.end, rgb: range.rgb }
+			native << C.zp_text_color{ start: range.start, end: range.end, rgb: range.rgb, style: range.style_bits() }
 			previous_end = range.end
 		}
 		// Both native renderers consume these ranges before returning.

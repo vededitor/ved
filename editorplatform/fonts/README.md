@@ -1,6 +1,7 @@
 # macOS editor fonts
 
-Lilex Regular, IBM Plex Sans Regular, and IBM Plex Sans Italic come from the
+Lilex Regular, Bold, Italic and Bold Italic, IBM Plex Sans Regular, and IBM
+Plex Sans Italic come from the
 Zed v1.31.0 source release. Both typefaces are distributed under the SIL Open Font License
 1.1. The macOS editor embeds the fonts and gives the bytes to Core Text without
 installing fonts on the host.
