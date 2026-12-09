@@ -771,6 +771,85 @@ int zp_fill_ellipse(void *handle, double x, double y, double w, double h,
 int zp_draw_icon(void *handle, const char *name, const uint8_t *svg, int len,
                  double x, double y, double size, double r, double g, double b, double a);
 
+static double selection_curve_width(double start_x, double end_x, double radius) {
+    double half = (end_x - start_x) / 2;
+    return half < radius ? half : radius;
+}
+
+// One rounded selection shape, following GPUI's HighlightedRange::paint_lines:
+// quadratic corners between consecutive rows of the selection.
+static void fill_selection_lines(ZPHost *host, double start_y, double line_height, double radius, int count,
+                                 const double *starts, const double *ends) {
+    if (count <= 0) return;
+    CGMutablePathRef path = CGPathCreateMutable();
+    double h = host->height;
+#define P(x, y) (x), h - (y)
+    double top = selection_curve_width(starts[0], ends[0], radius);
+    CGPathMoveToPoint(path, NULL, P(ends[0] - top, start_y));
+    CGPathAddQuadCurveToPoint(path, NULL, P(ends[0], start_y), P(ends[0], start_y + radius));
+    for (int i = 0; i < count; i++) {
+        double bottom_y = start_y + (i + 1) * line_height;
+        double right = ends[i];
+        if (i + 1 < count) {
+            double next = ends[i + 1];
+            if (next == right) {
+                CGPathAddLineToPoint(path, NULL, P(right, bottom_y));
+            } else if (next < right) {
+                double width = selection_curve_width(next, right, radius);
+                CGPathAddLineToPoint(path, NULL, P(right, bottom_y - radius));
+                CGPathAddQuadCurveToPoint(path, NULL, P(right, bottom_y), P(right - width, bottom_y));
+                CGPathAddLineToPoint(path, NULL, P(next + width, bottom_y));
+                CGPathAddQuadCurveToPoint(path, NULL, P(next, bottom_y), P(next, bottom_y + radius));
+            } else {
+                double width = selection_curve_width(right, next, radius);
+                CGPathAddLineToPoint(path, NULL, P(right, bottom_y - radius));
+                CGPathAddQuadCurveToPoint(path, NULL, P(right, bottom_y), P(right + width, bottom_y));
+                CGPathAddLineToPoint(path, NULL, P(next - width, bottom_y));
+                CGPathAddQuadCurveToPoint(path, NULL, P(next, bottom_y), P(next, bottom_y + radius));
+            }
+        } else {
+            double width = selection_curve_width(starts[i], right, radius);
+            CGPathAddLineToPoint(path, NULL, P(right, bottom_y - radius));
+            CGPathAddQuadCurveToPoint(path, NULL, P(right, bottom_y), P(right - width, bottom_y));
+            CGPathAddLineToPoint(path, NULL, P(starts[i] + width, bottom_y));
+            CGPathAddQuadCurveToPoint(path, NULL, P(starts[i], bottom_y), P(starts[i], bottom_y - radius));
+        }
+    }
+    double last_start = starts[count - 1];
+    if (starts[0] > last_start) {
+        double width = selection_curve_width(last_start, starts[0], radius);
+        double second_top = start_y + line_height;
+        CGPathAddLineToPoint(path, NULL, P(last_start, second_top + radius));
+        CGPathAddQuadCurveToPoint(path, NULL, P(last_start, second_top), P(last_start + width, second_top));
+        CGPathAddLineToPoint(path, NULL, P(starts[0] - width, second_top));
+        CGPathAddQuadCurveToPoint(path, NULL, P(starts[0], second_top), P(starts[0], second_top - radius));
+    }
+    CGPathAddLineToPoint(path, NULL, P(starts[0], start_y + radius));
+    CGPathAddQuadCurveToPoint(path, NULL, P(starts[0], start_y), P(starts[0] + top, start_y));
+    CGPathCloseSubpath(path);
+#undef P
+    CGContextAddPath(host->canvas, path);
+    CGContextFillPath(host->canvas);
+    CGPathRelease(path);
+}
+
+// Fill a selection like GPUI's HighlightedRange::paint. A first row that starts
+// right of the second row's end is a separate shape.
+int zp_fill_selection(void *handle, double start_y, double line_height, double radius, int count,
+                      const double *starts, const double *ends, double r, double g, double b, double a) {
+    ZPHost *host = host_for(handle);
+    if (!host) return 0;
+    if (count <= 0) return 1;
+    CGContextSetRGBFillColor(host->canvas, r, g, b, a);
+    if (count >= 2 && starts[0] > ends[1]) {
+        fill_selection_lines(host, start_y, line_height, radius, 1, starts, ends);
+        fill_selection_lines(host, start_y + line_height, line_height, radius, count - 1, starts + 1, ends + 1);
+    } else {
+        fill_selection_lines(host, start_y, line_height, radius, count, starts, ends);
+    }
+    return 1;
+}
+
 int zp_draw_sidebar_icon(void *handle, const char *name, const uint8_t *svg, int len,
                          double x, double y, double r, double g, double b, double a) {
     return zp_draw_icon(handle, name, svg, len, x, y, 16, r, g, b, a);

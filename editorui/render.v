@@ -82,7 +82,12 @@ pub fn (mut editor Editor) frame() ! {
 		}
 	}
 	editor.window.push_clip(viewport)!
-	$if macos { editor.draw_indent_guides(&lines, viewport, scroll_x, cursor.row, scale)! }
+	$if macos {
+		editor.draw_indent_guides(&lines, viewport, scroll_x, cursor.row, scale)!
+		if preview == none && selected.end > selected.start {
+			editor.draw_zed_selection(&lines, viewport, scroll_x, selected)!
+		}
+	}
 	caret := if target := preview {
 		if target.selects_range { ?DisplayLine(none) } else { ?DisplayLine(target.line) }
 	} else if editor.focused && !editor.project.focused && editor.caret_visible && editor.prompt == .none
@@ -104,10 +109,12 @@ pub fn (mut editor Editor) frame() ! {
 				editor.draw_range(&text, imax(start, found.start) - start, imin(end, found.end) - start, y, scroll_x, editor.theme.matched, false)!
 			}
 		}
-		newline := line.end == line.line_end && selected.end > end
-		if selected.end > start && (selected.start < end || (selected.start == end && newline))
-			&& selected.end > selected.start {
-			editor.draw_range(&text, imax(start, selected.start) - start, imin(end, selected.end) - start, y, scroll_x, editor.theme.text_selection, newline)!
+		$if !macos {
+			newline := line.end == line.line_end && selected.end > end
+			if selected.end > start && (selected.start < end || (selected.start == end && newline))
+				&& selected.end > selected.start {
+				editor.draw_range(&text, imax(start, selected.start) - start, imin(end, selected.end) - start, y, scroll_x, editor.theme.text_selection, newline)!
+			}
 		}
 		if pair := brackets {
 			for offset in [pair.source, pair.target] {
@@ -384,4 +391,42 @@ fn (mut editor Editor) draw_prompt_input(bounds editorplatform.Rect, size f64, p
 
 fn prompt_input_scroll(width f64, caret f64) f64 {
 	return fmax(0, caret - fmax(1, width - 30))
+}
+
+// draw_zed_selection fills the selection as Zed does: one shape with corners
+// of 0.15 line heights, where a row that continues past its end extends by
+// twice that (EditorElement::paint_highlighted_range).
+fn (mut editor Editor) draw_zed_selection(lines &[]DisplayLine, viewport editorplatform.Rect, scroll_x f64, selected editorapp.SelectionRange) ! {
+	$if macos {
+		radius := 0.15 * editor.line_height
+		left := editor.text_view_left() - scroll_x
+		mut starts := []f64{}
+		mut ends := []f64{}
+		mut first_index := -1
+		for index, line in *lines {
+			text := editor.display_text(line)
+			defer { drop_owned(text) }
+			start := editor.document().line_start(line.row) + line.start
+			end := start + text.len
+			continues := selected.end > end
+			// A selection that ends at a row's start does not cover that row.
+			if selected.end <= start || selected.start > end || (selected.start == end && !continues) {
+				if first_index >= 0 { break }
+				continue
+			}
+			if first_index < 0 { first_index = index }
+			a := editor.window.caret_x(&text, editor.font_size, imax(start, selected.start) - start)!
+			b := if continues {
+				editor.window.caret_x(&text, editor.font_size, text.len)! + 2 * radius
+			} else {
+				editor.window.caret_x(&text, editor.font_size, selected.end - start)!
+			}
+			starts << left + a
+			ends << left + b
+		}
+		if first_index >= 0 {
+			editor.window.fill_selection(viewport.y + f64(first_index) * editor.line_height, editor.line_height, radius,
+				&starts, &ends, editor.theme.text_selection)!
+		}
+	}
 }

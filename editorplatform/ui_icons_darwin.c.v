@@ -3,6 +3,18 @@ module editorplatform
 
 fn C.zp_draw_icon(voidptr, &char, &u8, int, f64, f64, f64, f64, f64, f64, f64) int
 fn C.zp_fill_ellipse(voidptr, f64, f64, f64, f64, f64, f64, f64, f64) int
+fn C.zp_fill_selection(voidptr, f64, f64, f64, int, &f64, &f64, f64, f64, f64, f64) int
+
+// Fill consecutive rows of a selection, from `starts[i]` to `ends[i]`, as one
+// shape with rounded corners like Zed's.
+pub fn (mut window Window) fill_selection(start_y f64, line_height f64, radius f64, starts &[]f64, ends &[]f64, color Color) ! {
+	count := if starts.len < ends.len { starts.len } else { ends.len }
+	if count == 0 { return }
+	if C.zp_fill_selection(window.handle, start_y, line_height, radius, count, &f64(starts.data), &f64(ends.data),
+		color.r, color.g, color.b, color.a) == 0 {
+		return error(native_error(window.handle))
+	}
+}
 
 // Fill the ellipse inscribed in `rect`.
 pub fn (mut window Window) fill_ellipse(rect Rect, color Color) ! {
