@@ -1,9 +1,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module editorapp
 
+import os
 import textbuffer as tb
 
-const indent_width = 4
+// Zed's default tab size: two columns for these languages, four otherwise.
+const two_column_extensions = ['.json', '.jsonc', '.js', '.mjs', '.cjs', '.jsx', '.ts', '.mts', '.cts', '.tsx',
+	'.yaml', '.yml', '.md', '.markdown', '.mdx']
+
+// indent_width is the indentation step for the document's language.
+pub fn (d &Document) indent_width() int {
+	extension := os.file_ext(d.path).to_lower()
+	defer { drop_owned(extension) }
+	return if extension in two_column_extensions { 2 } else { 4 }
+}
 
 struct LineIndentation implements Copy {
 	end        int
@@ -12,17 +22,17 @@ struct LineIndentation implements Copy {
 }
 
 fn (d &Document) line_indentation(row int) LineIndentation {
-	return indentation_at(&d.buffer.snapshot_value.visible_text, d.line_start(row), d.line_end(row))
+	return indentation_at(&d.buffer.snapshot_value.visible_text, d.line_start(row), d.line_end(row), d.indent_width())
 }
 
-fn indentation_at(text &string, start int, limit int) LineIndentation {
+fn indentation_at(text &string, start int, limit int, width int) LineIndentation {
 	mut end := start
 	mut first_stop := start
 	for offset in start .. limit {
 		byte := (*text)[offset]
 		if byte != ` ` && byte != `\t` { break }
 		end = offset + 1
-		if first_stop == start && (byte == `\t` || end - start == indent_width) {
+		if first_stop == start && (byte == `\t` || end - start == width) {
 			first_stop = end
 		}
 	}
@@ -56,7 +66,7 @@ pub fn (mut d Document) insert_newline_with_highlights(mut highlights SyntaxHigh
 	if pair := d.bracket_whitespace_range(row, selection) {
 		if highlights.bracket_is_code(d, row, pair.start - line_start - 1) {
 			use_tabs := indentation.tabs || (indent_end == line_start && d.prefers_tabs())
-			inner := '\n' + indent + indent_level(use_tabs)
+			inner := '\n' + indent + indent_level(use_tabs, d.indent_width())
 			cursor := pair.start + inner.len
 			text := inner + '\n' + indent
 			edits := [tb.TextEdit{ range: tb.Range[int]{ pair.start, pair.end }, text: text }]
@@ -80,21 +90,22 @@ pub fn (mut d Document) insert_adjacent_line(below bool) ! {
 	d.apply_separate_edits(edits, SelectionState{ cursor: cursor, anchor: cursor })
 }
 
-fn indent_level(use_tabs bool) string {
-	return if use_tabs { '\t'.to_owned() } else { ' '.repeat(indent_width) }
+fn indent_level(use_tabs bool, width int) string {
+	return if use_tabs { '\t'.to_owned() } else { ' '.repeat(width) }
 }
 
 pub fn (mut d Document) convert_indentation(use_tabs bool) ! {
 	if d.read_only { return error('The document is read-only.') }
 	rows := d.selected_or_all_rows()
+	width := d.indent_width()
 	mut edits := []tb.TextEdit{}
 	for row in rows.first .. rows.last + 1 {
 		start := d.line_start(row)
 		end := d.line_indentation(row).end
 		if start == end { continue }
-		columns := indentation_columns(&d.buffer.snapshot_value.visible_text, start, end)
+		columns := indentation_columns(&d.buffer.snapshot_value.visible_text, start, end, width)
 		text := if use_tabs {
-			'\t'.repeat(columns / indent_width) + ' '.repeat(columns % indent_width)
+			'\t'.repeat(columns / width) + ' '.repeat(columns % width)
 		} else {
 			' '.repeat(columns)
 		}
@@ -112,16 +123,16 @@ pub fn (mut d Document) convert_indentation(use_tabs bool) ! {
 	d.apply_separate_edits(edits, selection)
 }
 
-fn indentation_columns(text &string, start int, end int) int {
+fn indentation_columns(text &string, start int, end int, width int) int {
 	mut columns := 0
 	for offset in start .. end {
-		columns = next_indentation_column(columns, (*text)[offset])
+		columns = next_indentation_column(columns, (*text)[offset], width)
 	}
 	return columns
 }
 
-fn next_indentation_column(column int, byte u8) int {
-	return if byte == `\t` { column + indent_width - column % indent_width } else { column + 1 }
+fn next_indentation_column(column int, byte u8, width int) int {
+	return if byte == `\t` { column + width - column % width } else { column + 1 }
 }
 
 // The stop is a byte boundary in the leading whitespace of the logical line.
@@ -133,11 +144,12 @@ pub fn (d &Document) previous_indentation_stop() ?int {
 	for start > 0 && (*text)[start - 1] in [` `, `\t`] { start-- }
 	if start == cursor || (start > 0 && (*text)[start - 1] != `\n`) { return none }
 
+	width := d.indent_width()
 	mut column := 0
 	mut stop := start
 	for offset in start .. cursor {
-		if column % indent_width == 0 { stop = offset }
-		column = next_indentation_column(column, (*text)[offset])
+		if column % width == 0 { stop = offset }
+		column = next_indentation_column(column, (*text)[offset], width)
 	}
 	return stop
 }
@@ -149,12 +161,13 @@ fn (d &Document) converted_indentation_offset(offset int, edits &[]tb.TextEdit, 
 		end := edit.range.end
 		if offset <= start { break }
 		if offset < end {
-			columns := indentation_columns(&d.buffer.snapshot_value.visible_text, start, offset)
+			width := d.indent_width()
+			columns := indentation_columns(&d.buffer.snapshot_value.visible_text, start, offset, width)
 			if !use_tabs { return adjusted - (offset - start) + columns }
-			total := indentation_columns(&d.buffer.snapshot_value.visible_text, start, end)
-			tab_columns := total - total % indent_width
+			total := indentation_columns(&d.buffer.snapshot_value.visible_text, start, end, width)
+			tab_columns := total - total % width
 			// A caret inside a newly formed tab moves to its leading edge.
-			indent_offset := imin(columns, tab_columns) / indent_width + imax(0, columns - tab_columns)
+			indent_offset := imin(columns, tab_columns) / width + imax(0, columns - tab_columns)
 			return adjusted - (offset - start) + indent_offset
 		}
 		adjusted += edit.text.len - (end - start)
@@ -200,7 +213,7 @@ fn (mut d Document) adjust_indentation(outdent bool) ! {
 			}
 		} else {
 			use_tabs := indent.tabs || (indent.end == start && default_tabs)
-			text := indent_level(use_tabs)
+			text := indent_level(use_tabs, d.indent_width())
 			edits << tb.TextEdit{ range: tb.Range[int]{ start: start, end: start }, text: text }
 		}
 	}

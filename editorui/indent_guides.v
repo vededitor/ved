@@ -3,15 +3,11 @@ module editorui
 
 import editorplatform
 import math
-import os
 
 // Zed's indent guides (MultiBufferSnapshot::indent_guides_in_range): a
 // one-pixel line for every tab size of a line's indentation. A blank line
 // takes the depth of the next non-blank line. The guide of the block around
 // the caret, found as Zed's enclosing_indent does, uses the active color.
-// Zed's default indentation per language. Other languages use 4.
-const two_column_extensions = ['.json', '.jsonc', '.js', '.mjs', '.cjs', '.jsx', '.ts', '.mts', '.cts', '.tsx',
-	'.yaml', '.yml', '.md', '.markdown', '.mdx']
 // Blank lines look this far ahead for the next indented line, as in Zed.
 const indent_guide_search_rows = 25
 
@@ -35,9 +31,7 @@ fn line_indent_columns(line &string, tab_size int) int {
 
 // indent_tab_size is Zed's tab size for the active file's language.
 fn (editor &Editor) indent_tab_size() int {
-	extension := os.file_ext(editor.document().path).to_lower()
-	defer { drop_owned(extension) }
-	return if extension in two_column_extensions { 2 } else { 4 }
+	return editor.document().indent_width()
 }
 
 fn (editor &Editor) indent_columns(row int) int {

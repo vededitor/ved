@@ -108,3 +108,21 @@ fn check_json_guides_and_fold_toggles(root &string) ! {
 	}
 	println('editor integration: JSON guides use two columns and the caret line shows a fold chevron')
 }
+
+// Editing indents by Zed's tab size for the language: two columns in JSON.
+fn check_language_indent_width(root &string) ! {
+	path := os.join_path(*root, 'indent.json')
+	os.write_file(path, '{\n  "a": {}\n}')!
+	mut document := editorapp.open_document(path.clone())!
+	assert document.indent_width() == 2
+	// Enter between brackets adds one indentation step to the line's own.
+	document.set_cursor(document.line_start(1) + '  "a": {'.len, false)
+	document.insert_newline()!
+	assert document.line(2) == '    ' && document.line(3) == '  }'
+	document.select_range(document.line_start(0), document.line_end(0))
+	document.indent()!
+	assert document.line(0) == '  {'
+	plain := editorapp.new_untitled()
+	assert plain.indent_width() == 4
+	println('editor integration: JSON indents by two columns like Zed')
+}

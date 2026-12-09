@@ -163,6 +163,7 @@ fn main() {
 	check_indent_guides_and_runnables(&root) or { panic(err) }
 	check_json_highlights(&root) or { panic(err) }
 	check_json_guides_and_fold_toggles(&root) or { panic(err) }
+	check_language_indent_width(&root) or { panic(err) }
 	check_switch_last_active_tab(&root) or { panic(err) }
 	check_numbered_tabs(&root) or { panic(err) }
 	check_save_all(&root) or { panic(err) }
