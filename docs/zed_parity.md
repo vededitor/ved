@@ -39,5 +39,5 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | Gutter | Line numbers end near 58, text at 91 | Line numbers end near 47, text at 64 |
 | Status bar | 669 border, 670–700, icon buttons, `1:1`, language | 673 border, 674–700, encoding, `Ln 1, Col 1`, line ending |
 | Project panel | From 35, root folder row, 26pt rows, indent guides | Header row, 24pt rows |
-| Opening a folder and a file | One tab | An extra Untitled tab |
+| Opening a folder and a file | One tab | One tab (fixed) |
 | Markdown | Highlighted | Plain |

@@ -95,13 +95,19 @@ fn start() ! {
 		}
 		index++
 	}
-	first := if paths.len > 0 {
-		path := paths[0].clone()
-		editorapp.resolve_open_target(&path)!
-	} else {
-		editorapp.OpenTarget{}
+	// Like Zed, folders only choose the project: the first file starts the
+	// window, so a folder and a file open one tab, not an extra Untitled one.
+	mut first_file := -1
+	mut first := editorapp.OpenTarget{}
+	for path_index, argument_path in paths {
+		target := editorapp.resolve_open_target(&argument_path)!
+		if !target.directory {
+			first_file = path_index
+			first = target
+			break
+		}
 	}
-	first_is_file := first.path.len > 0 && !first.directory
+	first_is_file := first_file >= 0
 	document := if first_is_file {
 		if first.allows_new_file() {
 			editorapp.open_or_new_document(first.path.clone())!
@@ -120,9 +126,8 @@ fn start() ! {
 	if render_scale != 1 { window.set_scale(render_scale)! }
 	mut editor := editorui.new_editor(document, window, 1000, 700)!
 	if location := first.location { editor.go_to_location(location) }
-	first_unopened := if first_is_file { 1 } else { 0 }
-	for path_index in first_unopened .. paths.len {
-		editor.open_path(paths[path_index].clone())!
+	for path_index in 0 .. paths.len {
+		if path_index != first_file { editor.open_path(paths[path_index].clone())! }
 	}
 	if render_path.len > 0 {
 		editor.frame()!
