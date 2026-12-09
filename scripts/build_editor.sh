@@ -26,23 +26,8 @@ case "${cc##*/}" in
 esac
 printf 'Editor C compiler: %s\n' "$cc"
 
-# libzed-ui2 is a thin C ABI over unmodified UI2. Like V's standard library,
-# UI2 keeps V's value semantics, so the same V source revision builds it
-# without the ownership checker. The editor itself is built with -ownership.
-V_VALUES="$(bash scripts/select_v.sh --values)"
-library=build/libzed-ui2.so
-# Each image keeps its own V runtime symbols.
-library_flags=(-cflags -Wl,-soname,libzed-ui2.so -cflags -Wl,-Bsymbolic)
-if [[ "$host_os" == Darwin ]]; then
-    library=build/libzed-ui2.dylib
-    library_flags=()
-fi
-"$V_VALUES" -enable-globals -gc boehm -shared -cc "$cc" -d ui2_custom_rendering ${library_flags[@]+"${library_flags[@]}"} \
-    -path "$PWD/build/ui2-modules|@vlib" -o "$library" ui2host
-if [[ "$host_os" == Darwin ]]; then
-    install_name_tool -id @rpath/libzed-ui2.dylib "$library"
-fi
-
+# UI2's v.mod declares value semantics, so the ownership-checked editor
+# imports it like the standard library.
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -cc "$cc" -no-retry-compilation \
-    -o build/zed-editor cmd/editor
+    -d ui2_custom_rendering -path "$PWD/build/ui2-modules|@vlib" -o build/zed-editor cmd/editor
 printf 'Built %s/build/zed-editor\n' "$PWD"

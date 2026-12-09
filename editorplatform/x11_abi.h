@@ -27,6 +27,15 @@ in this Software without prior written authorization from The Open Group.
 #ifndef ZP_X11_ABI_H
 #define ZP_X11_ABI_H
 #include <stddef.h>
+/* UI2's X11 window backend includes the system Xlib in the same translation unit.
+   These declarations reproduce its public ABI, so use the system header when present. */
+#if defined(__has_include)
+#if __has_include(<X11/Xlib.h>)
+#include <X11/Xlib.h>
+#define ZP_X11_SYSTEM_XLIB 1
+#endif
+#endif
+#ifndef ZP_X11_SYSTEM_XLIB
 typedef int Bool;
 typedef struct _XDisplay Display;
 typedef unsigned long XID;
@@ -489,5 +498,5 @@ typedef union _XEvent {
 	XGenericEventCookie xcookie;
 	long pad[24];
 } XEvent;
+#endif /* ZP_X11_SYSTEM_XLIB */
 #endif
-

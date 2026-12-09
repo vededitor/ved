@@ -1,14 +1,20 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // UI2 owns the desktop window, its event loop, input, clipboard and title. The
 // editor still rasterizes with Core Text or Pango, so its pixels are unchanged;
-// UI2 presents them as a surface image at the window's backing scale.
+// UI2 presents them as a surface image at the window's backing scale. UI2's
+// v.mod declares value semantics, so this ownership program imports it like
+// the standard library.
 @[has_globals]
 module editorhost
 
 import editorplatform
 import editorui
+import gg
+import sokol.sapp
 import time
+import ui2
 
+const surface_id = 'zed-workspace'
 const light_background = u32(0xfafafa)
 const dark_background = u32(0x282c33)
 
@@ -19,14 +25,19 @@ mut:
 	closed  bool
 	// Native panels and sheets run nested event loops. Work that arrives
 	// during one waits for the editor call that opened it to return.
-	busy    bool
-	failure string
-	pixels  []u8
-	buttons u32
-	text        TextInput
-	wheel       WheelAccumulator
-	clicks      ClickCounter
-	tick_queued bool
+	busy         bool
+	failure      string
+	pixels       []u8
+	background   u32
+	image_index  int = -1
+	image_width  int
+	image_height int
+	dispatcher   ui2.UiDispatcher
+	buttons      u32
+	text         TextInput
+	wheel        WheelAccumulator
+	clicks       ClickCounter
+	tick_queued  bool
 }
 
 __global g_host = &Host(unsafe { nil })
@@ -34,27 +45,12 @@ __global g_host = &Host(unsafe { nil })
 pub fn services() editorplatform.HostServices {
 	return editorplatform.HostServices{
 		set_title:      set_title
-		set_clipboard:  set_clipboard
-		clipboard_text: clipboard_text
+		set_clipboard:  ui2.set_clipboard_text
+		clipboard_text: ui2.clipboard_text
 	}
 }
 
-fn set_title(title string) {
-	if title.contains('\x00') { return }
-	C.zed_ui2_set_title(title.str)
-}
-
-fn set_clipboard(text string) bool {
-	return C.zed_ui2_set_clipboard(text.str, u64(text.len)) != 0
-}
-
-fn clipboard_text() ?string {
-	mut len := u64(0)
-	text := C.zed_ui2_clipboard(&len)
-	if text == unsafe { nil } { return none }
-	defer { C.zed_ui2_free(text) }
-	return unsafe { text.vstring_with_len(int(len)).clone() }
-}
+fn set_title(title string) { gg.set_window_title(title) }
 
 // Run the editor until it quits. The editor's window must come from
 // editorplatform.hosted with services().
@@ -62,75 +58,103 @@ pub fn run(editor editorui.Editor) ! {
 	$if !ownership ? {
 		$compile_error('editorhost requires -ownership')
 	}
-	if C.zed_ui2_abi_version() != abi_version { return error('libzed-ui2 has an incompatible ABI version') }
 	if !editor.window.is_hosted() { return error('The UI2 host requires a hosted editor raster') }
 	editorplatform.ensure_window_system()!
-	options := C.zed_ui2_options{
-		title:      c'Zed V'
-		width:      editor.window.width
-		height:     editor.window.height
-		min_width:  320
-		min_height: 255
-		background: if editor.window.prefers_dark_appearance() { dark_background } else { light_background }
-	}
-	mut host := &Host{ editor: editor }
+	width := editor.window.width
+	height := editor.window.height
+	background := if editor.window.prefers_dark_appearance() { dark_background } else { light_background }
+	mut host := &Host{ editor: editor, background: background }
 	g_host = host
-	callbacks := C.zed_ui2_callbacks{
-		ready:   window_ready
-		event:   window_event
-		frame:   window_frame
-		cleanup: window_cleanup
-	}
-	result := C.zed_ui2_run(&options, &callbacks)
+	ui2.on_window_ready(window_ready)
+	ui2.on_window_cleanup(window_cleanup)
+	ui2.set_window_event_filter(window_event)
+	ui2.run_window_with_options(ui2.WindowOptions{
+		title:                'Zed V'
+		width:                width
+		height:               height
+		min_width:            320
+		min_height:           255
+		sample_count:         1
+		render_root_surfaces: true
+	}, build_screen, handle_action)
 	host.closed = true
 	g_host = unsafe { nil }
-	if result != 0 { return error('UI2 could not open the editor window') }
 	if host.failure.len > 0 { return error(host.failure) }
 }
 
-fn window_ready(_ voidptr, native voidptr) {
+fn handle_action(_ string) {}
+
+fn window_ready(_ voidptr) {
 	mut host := g_host
 	if isnil(host) { return }
+	host.dispatcher = ui2.ui_dispatcher()
 	$if macos {
-		host.editor.window.attach_native_window(native) or {
+		host.editor.window.attach_native_window(sapp.macos_get_window()) or {
 			host.fail(err)
 			return
 		}
-		C.zed_ui2_set_background(if host.editor.window.prefers_dark_appearance() {
-			dark_background
-		} else {
-			light_background
-		})
+		host.background = if host.editor.window.prefers_dark_appearance() { dark_background } else { light_background }
 	}
 	host.ready = true
 	spawn tick_loop()
 	pump()
 }
 
-fn window_cleanup(_ voidptr) {
+fn window_cleanup() {
 	mut host := g_host
 	if isnil(host) { return }
 	host.ready = false
 	host.closed = true
+	host.release_image()
 }
 
-// UI2 is building a frame: hand over the latest raster before its render pass.
-fn window_frame(_ voidptr) {
+// UI2 builds a frame before its render pass: hand over the latest raster.
+fn build_screen() ui2.Element {
+	bounds := ui2.bounds()
 	mut host := g_host
-	if isnil(host) || !host.ready || !host.editor.window.take_frame() { return }
+	mut background := light_background
+	if !isnil(host) {
+		background = host.background
+		if host.ready { host.upload() }
+	}
+	return ui2.screen(background, [ui2.opengl(surface_id, ui2.rect(0, 0, bounds.width, bounds.height))])
+}
+
+fn (mut host Host) upload() {
+	if !host.editor.window.take_frame() { return }
 	width, height := host.editor.window.copy_rgba(mut host.pixels) or {
 		host.fail(err)
 		return
 	}
-	if C.zed_ui2_present(host.pixels.data, width, height) == 0 {
-		host.fail(error('UI2 could not present the editor surface'))
+	mut ctx := ui2.immediate_gg_ctx()
+	if isnil(ctx) { return }
+	if host.image_index < 0 || width != host.image_width || height != host.image_height {
+		host.release_image()
+		// Each raster pixel maps to one framebuffer pixel.
+		host.image_index = ctx.new_streaming_image(width, height, 4, gg.StreamingImageConfig{
+			min_filter: .nearest
+			mag_filter: .nearest
+		})
+		host.image_width = width
+		host.image_height = height
 	}
+	ctx.update_pixel_data(host.image_index, host.pixels.data)
+	image := ctx.get_cached_image_by_idx(host.image_index)
+	ui2.set_surface_image(surface_id, image.simg.id, width, height)
+}
+
+fn (mut host Host) release_image() {
+	if host.image_index < 0 { return }
+	ui2.clear_surface_image(surface_id)
+	mut ctx := ui2.immediate_gg_ctx()
+	if !isnil(ctx) { ctx.remove_cached_image_by_idx(host.image_index) }
+	host.image_index = -1
 }
 
 fn (mut host Host) fail(err IError) {
 	if host.failure.len == 0 { host.failure = err.msg() }
 	host.ready = false
-	C.zed_ui2_quit()
+	ui2.quit()
 }
 
 // Deliver queued input and advance the editor's timers. Never called from a
@@ -153,18 +177,20 @@ fn pump() {
 	}
 	if !host.editor.running {
 		host.ready = false
-		C.zed_ui2_quit()
+		ui2.quit()
 		return
 	}
-	if host.editor.window.frame_pending() { C.zed_ui2_refresh() }
+	if host.editor.window.frame_pending() { ui2.request_refresh() }
 }
 
 // Follow UI2's window size and backing scale.
 fn (mut host Host) sync_window() ! {
-	mut width := 0.0
-	mut height := 0.0
-	mut scale := 1.0
-	C.zed_ui2_bounds(&width, &height, &scale)
+	ctx := ui2.immediate_gg_ctx()
+	if isnil(ctx) { return }
+	scale := f64(ctx.scale)
+	bounds := ui2.bounds()
+	width := bounds.width
+	height := bounds.height
 	if scale >= 1 && scale != host.editor.window.scale() {
 		host.editor.window.set_scale(scale)!
 		host.editor.window.push_event(editorplatform.Event{ kind: .expose })
@@ -189,7 +215,7 @@ fn tick_loop() {
 		$if macos {
 			editorplatform.main_async(run_tick, unsafe { nil })
 		} $else {
-			C.zed_ui2_post(run_tick, unsafe { nil })
+			host.dispatcher.post(fn () { run_tick(unsafe { nil }) })
 		}
 	}
 }
@@ -201,31 +227,40 @@ fn run_tick(_ voidptr) {
 	pump()
 }
 
-// UI2 delivers each window event before its own widgets.
-fn window_event(_ voidptr, native &C.zed_ui2_event) {
+// UI2 passes every window event here before its own widgets. The editor
+// surface covers the window, so its input is consumed here.
+fn window_event(event &gg.Event) bool {
 	mut host := g_host
-	if isnil(host) || !host.ready || host.closed { return }
-	kind := unsafe { HostEventKind(native.kind) }
-	x := native.x
-	y := native.y
-	match kind {
-		.key_down { host.key_down(native.key_code, native.modifiers) }
-		.char { host.char_input(native.char_code) }
-		.mouse_down { host.mouse_down(native.button, x, y, native.modifiers) }
-		.mouse_up { host.mouse_up(native.button, x, y, native.modifiers) }
-		.mouse_move { host.mouse_move(x, y, native.modifiers) }
+	if isnil(host) || !host.ready || host.closed { return false }
+	x := f64(event.mouse_x)
+	y := f64(event.mouse_y)
+	modifiers := event.modifiers & 0x0f
+	mut consumed := true
+	match event.typ {
+		.key_down { host.key_down(int(event.key_code), modifiers) }
+		.char { host.char_input(event.char_code) }
+		.mouse_down { host.mouse_down(int(event.mouse_button), x, y, modifiers) }
+		.mouse_up { host.mouse_up(int(event.mouse_button), x, y, modifiers) }
+		.mouse_move { host.mouse_move(x, y, modifiers) }
 		.mouse_enter { host.queue(editorplatform.Event{ kind: .mouse_move, x: x, y: y }) }
 		.mouse_leave { host.queue(editorplatform.Event{ kind: .mouse_leave }) }
-		.scroll { host.scroll(x, y, native.scroll_x, native.scroll_y) }
-		.focus, .blur {
+		.mouse_scroll { host.scroll(x, y, f64(event.scroll_x), f64(event.scroll_y)) }
+		.focused, .unfocused {
 			host.buttons = 0
-			host.queue(editorplatform.Event{ kind: .focus, focused: kind == .focus })
+			host.queue(editorplatform.Event{ kind: .focus, focused: event.typ == .focused })
+			consumed = false
 		}
-		// The editor decides whether to save, discard or cancel.
-		.close { host.queue(editorplatform.Event{ kind: .close }) }
-		.resize, .none {}
+		.quit_requested {
+			// The editor decides whether to save, discard or cancel.
+			sapp.cancel_quit()
+			host.queue(editorplatform.Event{ kind: .close })
+		}
+		// UI2 lays out its window after size changes.
+		.resized, .restored, .resumed { consumed = false }
+		else { return false }
 	}
 	pump()
+	return consumed
 }
 
 fn (mut host Host) queue(event editorplatform.Event) {
