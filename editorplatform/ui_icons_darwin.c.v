@@ -28,6 +28,7 @@ pub enum UiIcon {
 	magnifying_glass
 	maximize
 	minimize
+	play_outlined
 	plus
 	split
 	terminal_alt
@@ -55,6 +56,7 @@ pub fn (mut window Window) draw_ui_icon(icon UiIcon, x f64, y f64, size f64, col
 		.magnifying_glass { 'icons/magnifying_glass.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/magnifying_glass.svg') }
 		.maximize { 'icons/maximize.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/maximize.svg') }
 		.minimize { 'icons/minimize.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/minimize.svg') }
+		.play_outlined { 'icons/play_outlined.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/play_outlined.svg') }
 		.plus { 'icons/plus.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/plus.svg') }
 		.split { 'icons/split.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/split.svg') }
 		.terminal_alt { 'icons/terminal_alt.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/terminal_alt.svg') }

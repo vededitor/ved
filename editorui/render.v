@@ -82,6 +82,7 @@ pub fn (mut editor Editor) frame() ! {
 		}
 	}
 	editor.window.push_clip(viewport)!
+	$if macos { editor.draw_indent_guides(&lines, viewport, scroll_x, cursor.row, scale)! }
 	caret := if target := preview {
 		if target.selects_range { ?DisplayLine(none) } else { ?DisplayLine(target.line) }
 	} else if editor.focused && !editor.project.focused && editor.caret_visible && editor.prompt == .none
@@ -143,6 +144,7 @@ pub fn (mut editor Editor) frame() ! {
 	}
 	editor.window.pop_clip()!
 	editor.draw_gutter(&lines, cursor.row, viewport)!
+	editor.draw_runnables(&lines, viewport)!
 	vertical_scrollbar := editor.document_scrollbar_layout(first)
 	editor.draw_vertical_scrollbar(vertical_scrollbar, cursor.row)!
 	horizontal_limit := editor.horizontal_scrollbar_limit(&lines, scroll_x)!

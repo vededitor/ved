@@ -1,0 +1,138 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module editorui
+
+import editorplatform
+import os
+
+// Zed marks Rust runnables in the gutter: `main`, functions with a test
+// attribute, and `#[cfg(test)]` modules, following its runnables query.
+const runnable_icon_left = 10.0
+const runnable_icon_top = 5.5
+const runnable_icon_size = 12.0
+// Attributes and comments between a test attribute and its item.
+const runnable_attribute_rows = 20
+
+const rust_item_qualifiers = ['pub', 'pub(crate)', 'pub(super)', 'async', 'const', 'unsafe', 'extern', '"C"',
+	'default']
+
+const rust_fn_keyword = 'fn'
+const rust_mod_keyword = 'mod'
+const rust_main_name = 'main'
+const rust_cfg_attribute = 'cfg'
+
+enum RustItem {
+	other
+	function
+	main_function
+	module
+}
+
+fn rust_word_is(line &string, start int, end int, word &string) bool {
+	if end - start != word.len { return false }
+	for index in 0 .. word.len {
+		if (*line)[start + index] != (*word)[index] { return false }
+	}
+	return true
+}
+
+fn rust_blank(ch u8) bool {
+	return ch == ` ` || ch == `\t` || ch == `\r` || ch == `\n`
+}
+
+// rust_item classifies a line that declares a function or module, skipping
+// visibility and qualifiers.
+fn rust_item(line &string) RustItem {
+	mut at := 0
+	for {
+		for at < line.len && rust_blank((*line)[at]) { at++ }
+		start := at
+		for at < line.len && !rust_blank((*line)[at]) { at++ }
+		if start == at { return .other }
+		mut qualifier := false
+		for word in rust_item_qualifiers {
+			if rust_word_is(line, start, at, &word) {
+				qualifier = true
+				break
+			}
+		}
+		if qualifier { continue }
+		is_function := rust_word_is(line, start, at, &rust_fn_keyword)
+		if !is_function && !rust_word_is(line, start, at, &rust_mod_keyword) { return .other }
+		for at < line.len && rust_blank((*line)[at]) { at++ }
+		name := at
+		for at < line.len && ((*line)[at] == `_` || (*line)[at].is_alnum()) { at++ }
+		if at == name { return .other }
+		if !is_function { return .module }
+		return if rust_word_is(line, name, at, &rust_main_name) { .main_function } else { .function }
+	}
+	return .other
+}
+
+// rust_attribute classifies an attribute line: 1 for a test attribute, 2 for
+// `#[cfg(test)]`, 0 for another attribute and -1 for any other line.
+fn rust_attribute(line &string) int {
+	mut at := 0
+	for at < line.len && rust_blank((*line)[at]) { at++ }
+	if at + 1 >= line.len || (*line)[at] != `#` || (*line)[at + 1] != `[` { return -1 }
+	start := at + 2
+	mut end := start
+	for end < line.len && (*line)[end] !in [`(`, `]`, ` `, `=`] { end++ }
+	if rust_word_is(line, start, end, &rust_cfg_attribute) {
+		return if line.contains('(test)') { 2 } else { 0 }
+	}
+	for index in start .. end {
+		if index + 4 <= end && (*line)[index] == `t` && (*line)[index + 1] == `e` && (*line)[index + 2] == `s`
+			&& (*line)[index + 3] == `t` {
+			return 1
+		}
+	}
+	return 0
+}
+
+fn rust_comment_line(line &string) bool {
+	mut at := 0
+	for at < line.len && rust_blank((*line)[at]) { at++ }
+	ch := syntax_char(line, at)
+	return (ch == `/` && syntax_char(line, at + 1) in [`/`, `*`]) || ch == `*`
+}
+
+fn syntax_char(line &string, position int) u8 {
+	return if position < line.len { (*line)[position] } else { 0 }
+}
+
+// runnable_row reports whether a Rust row shows Zed's run marker, for tests.
+pub fn (editor &Editor) runnable_row(row int) bool {
+	return editor.rust_runnable(row)
+}
+
+fn (editor &Editor) rust_runnable(row int) bool {
+	document := editor.document()
+	line := document.line(row)
+	defer { drop_owned(line) }
+	item := rust_item(&line)
+	if item == .main_function { return true }
+	if item == .other { return false }
+	for above := row - 1; above >= 0 && above >= row - runnable_attribute_rows; above-- {
+		previous := document.line(above)
+		defer { drop_owned(previous) }
+		if rust_comment_line(&previous) { continue }
+		attribute := rust_attribute(&previous)
+		if attribute < 0 { return false }
+		if (attribute == 1 && item == .function) || (attribute == 2 && item == .module) { return true }
+	}
+	return false
+}
+
+fn (mut editor Editor) draw_runnables(lines &[]DisplayLine, viewport editorplatform.Rect) ! {
+	// The icon is macOS-only.
+	$if macos {
+		if os.file_ext(editor.document().path).to_lower() != '.rs' { return }
+		left := f64(editor.editor_left())
+		for index, line in *lines {
+			if line.start > 0 || !editor.rust_runnable(line.row) { continue }
+			y := viewport.y + f64(index) * editor.line_height
+			editor.window.draw_ui_icon(.play_outlined, left + runnable_icon_left, y + runnable_icon_top,
+				runnable_icon_size, editor.theme.muted)!
+		}
+	}
+}

@@ -2,6 +2,8 @@
 module main
 
 import editorapp
+import editorplatform as platform
+import editorui
 import os
 
 // Markdown headings use Zed's `title` color, except in fenced and indented code.
@@ -56,4 +58,18 @@ fn check_rust_highlights(root &string) ! {
 
 fn span(start int, end int, kind editorapp.SyntaxKind) editorapp.SyntaxSpan {
 	return editorapp.SyntaxSpan{ start: start, end: end, kind: kind }
+}
+
+// Zed's indent guides and Rust run markers.
+fn check_indent_guides_and_runnables(root &string) ! {
+	path := os.join_path(*root, 'runnables.rs')
+	os.write_file(path, 'fn main() {\n    if true {\n\n        work();\n    }\n}\n\n#[cfg(test)]\nmod tests {\n    // A test.\n    #[tokio::test]\n    async fn works() {}\n    fn helper() {}\n}\n')!
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 359)!, 480, 359)!
+	// The blank row takes the next row's depth.
+	assert [0, 1, 2, 3, 4, 5].map(editor.indent_guides_at(it)) == [0, 1, 2, 2, 1, 0]
+	runnable := [0, 8, 11]
+	for row in 0 .. editor.document().line_count() {
+		assert editor.runnable_row(row) == (row in runnable), 'row ${row}'
+	}
+	println('editor integration: indent guides follow indentation and Rust run markers follow Zed runnables')
 }
