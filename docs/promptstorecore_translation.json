@@ -1,0 +1,264 @@
+{
+  "module": "promptstorecore",
+  "rank": 875,
+  "source_path": "crates/prompt_store/src/prompt_store.rs",
+  "source_blob": "fa3a5d1eb5a5823b78b4fb79c9c725d9b0edcfab",
+  "production_ranges": [
+    [
+      1,
+      350
+    ]
+  ],
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "functions": [
+    {
+      "rust": "init",
+      "rust_owner": "free",
+      "source_line": 25,
+      "file": "promptstorecore/store.v",
+      "symbols": [
+        "init"
+      ]
+    },
+    {
+      "rust": "builtin",
+      "rust_owner": "impl PromptMetadata",
+      "source_line": 50,
+      "file": "promptstorecore/store.v",
+      "symbols": [
+        "builtin_metadata"
+      ]
+    },
+    {
+      "rust": "title",
+      "rust_owner": "impl BuiltInPrompt",
+      "source_line": 67,
+      "file": "promptstorecore/store.v",
+      "symbols": [
+        "title"
+      ]
+    },
+    {
+      "rust": "default_content",
+      "rust_owner": "impl BuiltInPrompt",
+      "source_line": 73,
+      "file": "promptstorecore/store.v",
+      "symbols": [
+        "default_content"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Display for BuiltInPrompt",
+      "source_line": 82,
+      "file": "promptstorecore/store.v",
+      "symbols": [
+        "str"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl PromptId",
+      "source_line": 97,
+      "file": "promptstorecore/store.v",
+      "symbols": [
+        "new_prompt_id"
+      ]
+    },
+    {
+      "rust": "as_user",
+      "rust_owner": "impl PromptId",
+      "source_line": 101,
+      "file": "promptstorecore/store.v",
+      "symbols": [
+        "as_user"
+      ]
+    },
+    {
+      "rust": "as_built_in",
+      "rust_owner": "impl PromptId",
+      "source_line": 108,
+      "file": "promptstorecore/store.v",
+      "symbols": [
+        "as_built_in"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<BuiltInPrompt> for PromptId",
+      "source_line": 117,
+      "file": "promptstorecore/store.v",
+      "symbols": [
+        "builtin_prompt_id"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<UserPromptId> for PromptId",
+      "source_line": 123,
+      "file": "promptstorecore/store.v",
+      "symbols": [
+        "user_prompt_id"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl UserPromptId",
+      "source_line": 133,
+      "file": "promptstorecore/store.v",
+      "symbols": [
+        "new_user_prompt_id"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<Uuid> for UserPromptId",
+      "source_line": 139,
+      "file": "promptstorecore/store.v",
+      "symbols": [
+        "user_id_from_uuid"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Display for PromptId",
+      "source_line": 145,
+      "file": "promptstorecore/store.v",
+      "symbols": [
+        "str"
+      ]
+    },
+    {
+      "rust": "from_db",
+      "rust_owner": "impl MetadataCache",
+      "source_line": 166,
+      "file": "promptstorecore/store.v",
+      "symbols": [
+        "metadata_cache_from_db"
+      ]
+    },
+    {
+      "rust": "sort",
+      "rust_owner": "impl MetadataCache",
+      "source_line": 198,
+      "file": "promptstorecore/store.v",
+      "symbols": [
+        "sort"
+      ]
+    },
+    {
+      "rust": "global",
+      "rust_owner": "impl PromptStore",
+      "source_line": 208,
+      "file": "promptstorecore/store.v",
+      "symbols": [
+        "global"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl PromptStore",
+      "source_line": 213,
+      "file": "promptstorecore/store.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "upgrade_dbs",
+      "rust_owner": "impl PromptStore",
+      "source_line": 243,
+      "file": "promptstorecore/store.v",
+      "symbols": [
+        "upgrade_dbs"
+      ]
+    },
+    {
+      "rust": "load",
+      "rust_owner": "impl PromptStore",
+      "source_line": 302,
+      "file": "promptstorecore/store.v",
+      "symbols": [
+        "load"
+      ]
+    },
+    {
+      "rust": "all_prompt_metadata",
+      "rust_owner": "impl PromptStore",
+      "source_line": 322,
+      "file": "promptstorecore/store.v",
+      "symbols": [
+        "all_prompt_metadata"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<UserPromptId> for PromptIdV1",
+      "source_line": 332,
+      "file": "promptstorecore/store.v",
+      "symbols": [
+        "legacy_id_from_user"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 25,
+      "text": "/// Init starts loading the PromptStore in the background and assigns"
+    },
+    {
+      "source_line": 26,
+      "text": "/// a shared future to a global."
+    },
+    {
+      "source_line": 60,
+      "text": "/// Built-in prompts that have default content and can be customized by users."
+    },
+    {
+      "source_line": 73,
+      "text": "/// Returns the default content for this built-in prompt."
+    },
+    {
+      "source_line": 172,
+      "text": "// Fail-open: skip records that can't be decoded (e.g. from a different branch)"
+    },
+    {
+      "source_line": 173,
+      "text": "// rather than failing the entire prompt store initialization."
+    },
+    {
+      "source_line": 185,
+      "text": "// Insert all the built-in prompts that were not customized by the user"
+    },
+    {
+      "source_line": 219,
+      "text": "// 1GB"
+    },
+    {
+      "source_line": 220,
+      "text": "// Metadata and bodies (possibly v1 of both as well)"
+    },
+    {
+      "source_line": 327,
+      "text": "/// Deprecated: Legacy V1 prompt ID format, used only for migrating data from old databases. Use `PromptId` instead."
+    },
+    {
+      "source_line": 337,
+      "text": "/// Deprecated: Legacy V1 prompt metadata format, used only for migrating data from old databases. Use `PromptMetadata` instead."
+    },
+    {
+      "source_line": 346,
+      "text": "/// Wraps a shared future to a prompt store so it can be assigned as a context global."
+    }
+  ],
+  "supplemental_assets": [
+    {
+      "source_path": "crates/git_ui/src/commit_message_prompt.txt",
+      "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "file": "promptstorecore/commit_message_prompt.txt",
+      "source_sha256": "ab1fce70653db7d34c9838fd08035f292abd2a2e9fa402db898e3d5764d596ec",
+      "source_blob": "64c2f7d2f9b3217a1b05d438825b85ee1b8312e6",
+      "bytes": 889
+    }
+  ]
+}

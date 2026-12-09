@@ -1,0 +1,238 @@
+{
+  "module": "linuxdispatcher",
+  "rank": 868,
+  "source_path": "crates/gpui_linux/src/linux/dispatcher.rs",
+  "source_blob": "d9db8058bee7d49315c81c89015156a54e180f75",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      309
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl LinuxDispatcher",
+      "source_line": 31,
+      "file": "linuxdispatcher/dispatcher.v",
+      "symbols": [
+        "new",
+        "Worker.run",
+        "TimerThread.run",
+        "TimerTask.fire",
+        "execute_profiled"
+      ]
+    },
+    {
+      "rust": "is_main_thread",
+      "rust_owner": "impl PlatformDispatcher for LinuxDispatcher",
+      "source_line": 109,
+      "file": "linuxdispatcher/dispatcher.v",
+      "symbols": [
+        "LinuxDispatcher.is_main_thread"
+      ]
+    },
+    {
+      "rust": "dispatch",
+      "rust_owner": "impl PlatformDispatcher for LinuxDispatcher",
+      "source_line": 113,
+      "file": "linuxdispatcher/dispatcher.v",
+      "symbols": [
+        "LinuxDispatcher.dispatch"
+      ]
+    },
+    {
+      "rust": "dispatch_on_main_thread",
+      "rust_owner": "impl PlatformDispatcher for LinuxDispatcher",
+      "source_line": 119,
+      "file": "linuxdispatcher/dispatcher.v",
+      "symbols": [
+        "LinuxDispatcher.dispatch_on_main_thread"
+      ]
+    },
+    {
+      "rust": "dispatch_after",
+      "rust_owner": "impl PlatformDispatcher for LinuxDispatcher",
+      "source_line": 135,
+      "file": "linuxdispatcher/dispatcher.v",
+      "symbols": [
+        "LinuxDispatcher.dispatch_after"
+      ]
+    },
+    {
+      "rust": "spawn_realtime",
+      "rust_owner": "impl PlatformDispatcher for LinuxDispatcher",
+      "source_line": 144,
+      "file": "linuxdispatcher/dispatcher.v",
+      "symbols": [
+        "LinuxDispatcher.spawn_realtime",
+        "RealtimeTask.run"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl<T> PriorityQueueCalloopSender<T>",
+      "source_line": 173,
+      "file": "linuxdispatcher/dispatcher.v",
+      "symbols": [
+        "new_sender"
+      ]
+    },
+    {
+      "rust": "send",
+      "rust_owner": "impl<T> PriorityQueueCalloopSender<T>",
+      "source_line": 177,
+      "file": "linuxdispatcher/dispatcher.v",
+      "symbols": [
+        "PriorityQueueCalloopSender.send"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl<T> Drop for PriorityQueueCalloopSender<T>",
+      "source_line": 187,
+      "file": "linuxdispatcher/dispatcher.v",
+      "symbols": [
+        "PriorityQueueCalloopSender.drop"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl<T> PriorityQueueCalloopReceiver<T>",
+      "source_line": 199,
+      "file": "linuxdispatcher/dispatcher.v",
+      "symbols": [
+        "new_calloop_queue"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Display for ChannelError",
+      "source_line": 221,
+      "file": "linuxdispatcher/dispatcher.v",
+      "symbols": [
+        "ChannelError.msg"
+      ]
+    },
+    {
+      "rust": "source",
+      "rust_owner": "impl std::error::Error for ChannelError",
+      "source_line": 227,
+      "file": "linuxdispatcher/dispatcher.v",
+      "symbols": [
+        "ChannelError.source"
+      ]
+    },
+    {
+      "rust": "process_events",
+      "rust_owner": "impl<T> calloop::EventSource for PriorityQueueCalloopReceiver<T>",
+      "source_line": 238,
+      "file": "linuxdispatcher/dispatcher.v",
+      "symbols": [
+        "PriorityQueueCalloopReceiver.process_events"
+      ]
+    },
+    {
+      "rust": "register",
+      "rust_owner": "impl<T> calloop::EventSource for PriorityQueueCalloopReceiver<T>",
+      "source_line": 289,
+      "file": "linuxdispatcher/dispatcher.v",
+      "symbols": [
+        "PriorityQueueCalloopReceiver.register"
+      ]
+    },
+    {
+      "rust": "reregister",
+      "rust_owner": "impl<T> calloop::EventSource for PriorityQueueCalloopReceiver<T>",
+      "source_line": 297,
+      "file": "linuxdispatcher/dispatcher.v",
+      "symbols": [
+        "PriorityQueueCalloopReceiver.reregister"
+      ]
+    },
+    {
+      "rust": "unregister",
+      "rust_owner": "impl<T> calloop::EventSource for PriorityQueueCalloopReceiver<T>",
+      "source_line": 305,
+      "file": "linuxdispatcher/dispatcher.v",
+      "symbols": [
+        "PriorityQueueCalloopReceiver.unregister"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 66,
+      "text": "// The dispatcher owning the sender is gone; timers already"
+    },
+    {
+      "source_line": 67,
+      "text": "// scheduled would run tasks nothing can observe."
+    },
+    {
+      "source_line": 123,
+      "text": "// NOTE: Runnable may wrap a Future that is !Send."
+    },
+    {
+      "source_line": 124,
+      "text": "//"
+    },
+    {
+      "source_line": 125,
+      "text": "// This is usually safe because we only poll it on the main thread."
+    },
+    {
+      "source_line": 126,
+      "text": "// However if the send fails, we know that:"
+    },
+    {
+      "source_line": 127,
+      "text": "// 1. main_receiver has been dropped (which implies the app is shutting down)"
+    },
+    {
+      "source_line": 128,
+      "text": "// 2. we are on a background thread."
+    },
+    {
+      "source_line": 129,
+      "text": "// It is not safe to drop something !Send on the wrong thread, and"
+    },
+    {
+      "source_line": 130,
+      "text": "// the app will exit soon anyway, so we must forget the runnable."
+    },
+    {
+      "source_line": 137,
+      "text": "// The timer thread has shut down. Dropping a scheduled runnable cancels its task"
+    },
+    {
+      "source_line": 138,
+      "text": "// and makes the next poll of any awaiter panic. Leaking leaves the task pending,"
+    },
+    {
+      "source_line": 139,
+      "text": "// which is acceptable during shutdown."
+    },
+    {
+      "source_line": 146,
+      "text": "// SAFETY: always safe to call"
+    },
+    {
+      "source_line": 152,
+      "text": "// SAFETY: all sched_param members are valid when initialized to zero."
+    },
+    {
+      "source_line": 156,
+      "text": "// SAFETY: sched_param is a valid initialized structure"
+    },
+    {
+      "source_line": 283,
+      "text": "// Re-notify the ping source so we can try again."
+    }
+  ],
+  "integration_boundaries": [
+    "Typed calloop/priority-queue/native-thread/profiler adapters with owning callback objects.",
+    "Generic calloop sender/receiver preserve queue event and ping logic; failed shutdown sends intentionally forget native runnable payloads."
+  ]
+}

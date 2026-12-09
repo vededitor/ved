@@ -1,0 +1,9 @@
+module main
+import linuxdispatcher as d
+fn main() {
+	owner := d.handle(8, fn (_ u64) {})
+	other := owner.clone()
+	assert owner.id() == 8 && other.id() == 8
+	task := d.Runnable{id: 1, location: 'task'.to_owned()}
+	task.run_once()
+}

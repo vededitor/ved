@@ -1,0 +1,8 @@
+module main
+import promptstorecore
+fn main() {
+	metadata := promptstorecore.builtin_metadata(.commit_message)
+	cache := promptstorecore.metadata_cache_from_db([promptstorecore.MetadataRow{id: metadata.id, metadata: metadata}])
+	println(metadata.title)
+	println(cache.metadata.len)
+}

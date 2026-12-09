@@ -1,0 +1,168 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 cd4d5e1",
+    "revision": "cd4d5e103842111e1f0c6f21e4f653c71c4e7b2d",
+    "upstream_modified": false,
+    "executable_sha256": "8d28a849d7fdcc7eff20ef1b9ec8ac3de8aec4c3fae282d83601094f942c0736"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 868,
+      "module": "linuxdispatcher",
+      "source_path": "crates/gpui_linux/src/linux/dispatcher.rs",
+      "source_blob": "d9db8058bee7d49315c81c89015156a54e180f75",
+      "production_functions": 16,
+      "production_comments": 17,
+      "production_lines": 309,
+      "file_sha256": {
+        "linuxdispatcher/behavior_test.v": "8fa71d1061f4ab0999da223f8e349dd3b5f3577f0a28f95ed2d7190eb274342d",
+        "linuxdispatcher/dispatcher.v": "73a986ce3bf67d36713bf50600cbbfff66fb55da6bc29c395ec5994015c46b3c",
+        "linuxdispatcher/ownership_fixtures/positive.v.txt": "e4c23091e2372499183939a7f69553f07de163ce0f44eef19b7932ccf61ef06f",
+        "linuxdispatcher/ownership_fixtures/runnable_move.v.txt": "3cf9b85a474b80f2bb7a9ee778e9aa48ee7f8e93893d0a0816693263632f218e",
+        "linuxdispatcher/source_comments.v": "5607c9a8022f10906e0ab488b3218a0981d4506a7b5d556e59557dee78521a82"
+      },
+      "checks": [
+        {
+          "label": "linuxdispatcher_production",
+          "exit_code": 0,
+          "seconds": 2.257,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "linuxdispatcher_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 2.201,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "linuxdispatcher_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.003,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "linuxdispatcher_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 4.908,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "linuxdispatcher_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.006,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "linuxdispatcher_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.123,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "linuxdispatcher_positive_run",
+          "exit_code": 0,
+          "seconds": 0.003,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "linuxdispatcher_runnable_move_compile",
+          "exit_code": 1,
+          "seconds": 0.284,
+          "log_sha256": "bd0ce5d15707880de9e344143b9b2caad96a4862f0e1d4d2cea55200103c9d55"
+        }
+      ],
+      "behavior_groups": 2,
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 875,
+      "module": "promptstorecore",
+      "source_path": "crates/prompt_store/src/prompt_store.rs",
+      "source_blob": "fa3a5d1eb5a5823b78b4fb79c9c725d9b0edcfab",
+      "production_functions": 21,
+      "production_comments": 12,
+      "production_lines": 350,
+      "file_sha256": {
+        "promptstorecore/behavior_test.v": "8a0597807c7ccb9595089e661c3871ea3be67d8c0146518c98bf4ecca36a4855",
+        "promptstorecore/commit_message_prompt.txt": "ab1fce70653db7d34c9838fd08035f292abd2a2e9fa402db898e3d5764d596ec",
+        "promptstorecore/ownership_fixtures/moved_metadata.v.txt": "99f0b27eca11d943a1a1608433567233264444f7a7c2812abd17ed04c801f663",
+        "promptstorecore/ownership_fixtures/positive.v.txt": "75601c7981014d6e074c1fb214a94017f3d06aa91b90fb258fb76c5563a4b660",
+        "promptstorecore/source_comments.v": "70303aec1f59f1b01064abbf3b9a0819d9fed66415ad0f612212fd5cff6fc441",
+        "promptstorecore/store.v": "bd719cb2a5893fc397f17764c7cf961a427da9f5695ea155a857f808537a83ce"
+      },
+      "checks": [
+        {
+          "label": "promptstorecore_production",
+          "exit_code": 0,
+          "seconds": 4.468,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "promptstorecore_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 4.538,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "promptstorecore_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "promptstorecore_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 10.41,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "promptstorecore_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.011,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "promptstorecore_moved_metadata_compile",
+          "exit_code": 1,
+          "seconds": 0.503,
+          "log_sha256": "c6853be1c555fd92505dedd02c419225bfdb11230a8ef099954ba1d235cb2210"
+        },
+        {
+          "label": "promptstorecore_positive_compile",
+          "exit_code": 0,
+          "seconds": 4.53,
+          "log_sha256": "45db755a8ac67f1cfb2bee7a16832c40a60b6575d04adb02f8e13cf36caed58a"
+        },
+        {
+          "label": "promptstorecore_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 8,
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null
+}

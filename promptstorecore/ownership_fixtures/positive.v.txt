@@ -1,0 +1,9 @@
+module main
+import promptstorecore
+fn main() {
+	metadata := promptstorecore.builtin_metadata(.commit_message)
+	copy := metadata.clone()
+	cache := promptstorecore.metadata_cache_from_db([promptstorecore.MetadataRow{id: copy.id, metadata: copy}])
+	assert cache.metadata.len == 1
+	assert metadata.id.kind == .built_in
+}

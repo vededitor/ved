@@ -1,0 +1,7 @@
+module main
+import linuxdispatcher as d
+fn main() {
+	task := d.Runnable{id: 1, location: 'task'.to_owned()}
+	task.run_once()
+	println(task.location) // expected: use of moved value: `task`
+}
