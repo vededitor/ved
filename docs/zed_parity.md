@@ -26,6 +26,18 @@ zed.v's captured drawable matches `zed-editor --render out.png --render-scale 2`
 exactly, apart from the caret's blink phase. The comparison therefore measures
 layout and drawing, not presentation.
 
+Other files and caret positions use `ZED_PARITY_FIXTURE` and
+`ZED_PARITY_FILE`, which accepts `path:line:column`:
+
+```sh
+ZED_PARITY_FIXTURE=build/macos-reference/fixture-rust \
+ZED_PARITY_FILE=src/main.rs:12:9 ZED_PARITY_OUT=build/zed-parity-rust \
+    bash scripts/capture_zed_parity.sh
+```
+
+The Rust fixture's `src/main.rs` has a comment, a `use`, a constant, and a
+`main` function with nested blocks, a macro, method calls and generics.
+
 ## Measured differences
 
 These measurements in points come from the first capture with Zed 1.31.0:
@@ -42,6 +54,7 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | Project panel | From 35, root folder row, 26pt rows, indent guides | Matches on macOS. Glyph edges differ slightly |
 | Opening a folder and a file | One tab | Matches |
 | Markdown | Highlighted | Headings match. Emphasis, code spans and links are plain |
+| Rust | Tree-sitter captures, indent guides, run markers | Matches for the fixture; captures are recognized lexically |
 | Glyph rasterization | GPUI glyph atlas | Core Text drawing; antialiased edges differ by up to about 90 levels |
 
 Title-bar labels are 12 points. The project name starts at x 82, after the
@@ -104,3 +117,17 @@ Messages appear after the left buttons in the muted color. The cursor
 position opens Go to Line, Search opens project search and Project toggles
 the panel. The other buttons report that they are not available yet.
 Languages use Zed's built-in names, and other files are Plain Text.
+
+Rust follows Zed's highlight query in One Light and One Dark: function
+definitions, calls, methods and macros; primitive and uppercase types;
+all-caps constants; operators, including `:` and generic angle brackets;
+brackets and delimiters in the punctuation color; fields and parameters;
+and attributes. zed.v recognizes these lexically, so constructs that only a
+parse tree distinguishes, such as struct field declarations, stay plain.
+
+Indent guides follow Zed's `indent_guides_in_range`: one device pixel at
+every four columns, with blank lines taking the next line's depth. The
+active guide is the block around the caret, or the block that the caret's
+line opens, as in Zed's `enclosing_indent`. Rust `main` functions, test
+functions and `#[cfg(test)]` modules show Zed's 12-point run icon in the
+gutter.
