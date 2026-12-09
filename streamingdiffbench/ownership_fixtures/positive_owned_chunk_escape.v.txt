@@ -1,0 +1,16 @@
+import streamingdiffbench
+
+fn make_chunk() streamingdiffbench.TextChunk {
+	mut text := streamingdiffbench.text('aα🙂z'.to_owned())
+	mut chunks := streamingdiffbench.chunk_text(&text, 2)
+	chunk := chunks.at(1)
+	text.drop()
+	chunks.drop()
+	return chunk
+}
+fn main() {
+	mut chunk := make_chunk()
+	assert chunk.len() == 4
+	assert chunk.copy_text() == '🙂'
+	chunk.drop()
+}

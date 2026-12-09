@@ -1,0 +1,1690 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 d5b0a85",
+    "revision": "d5b0a851e03d2dd6c9f8f8db8911af0431a692ae",
+    "upstream_modified": false,
+    "executable_sha256": "9fdd2fc82bb448f3e88834154addb552c76eab8030b1386d62458b2b186a2494"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "module_validation_mode": "Exact-current independently executed module receipts; complete hashes rechecked before and after the fresh combined build/run.",
+  "module_receipts": {
+    "docs/after800_batch7_webhttpclient_validation.json": "1ff2150f0231cc7425f9d5b121105597c8f3c520ca35c39b3f2e2efb8e65a00d",
+    "docs/after800_batch7_toggleheadless_validation.json": "988f035816e18bd07c5d79a74db828cbcb8d95051a4518bd5ceaaf2cc370a95c",
+    "docs/after800_batch7_keymapmigration20250129_validation.json": "94dfeca99c7296f33db1f8effa8edcd58c6f1b8fc8ad2df6a25fda44f929dc22",
+    "docs/after800_batch7_sandboxresolve_validation.json": "90a9a6fc1cb49c6fc0d3e59d124214a64cc053cdaf0f9efb89833a7d62cd8c23",
+    "docs/after800_batch7_uianimation_validation.json": "5d6953245a6e3bff59325db2a5b34a9bf0511e939d154da063163bdf713e2ab1",
+    "docs/after800_batch7_pinnedhost_validation.json": "5d263f94dde8e997480cf1b8493e25b851ef60ef2c3d6a273fc304563d0f7c11",
+    "docs/after800_batch7_agentthreadstore_validation.json": "789e81d066f25972f9ebdf6b2edea24413477f9e4fcadd0c27b083234ff25aeb",
+    "docs/after800_batch7_bashlanguage_validation.json": "1099690e493a6f9154e8d448dd4ab26deddf726553a228c3922e64d3c69aae68",
+    "docs/after800_batch7_uikeybindinghint_validation.json": "1b49e3ede881c29e102df553eed9f82e05a5b0dbc9fe9da1b4d870fa630bb675",
+    "docs/after800_batch7_gitrepositoryselector_validation.json": "7973ca1efb7f467c9742d28487a520fa45542e82819021817dd7c0b1a2e327ef",
+    "docs/after800_batch7_a11yexample_validation.json": "915b4bc4fe48cbc857d9c0129d6d404263e82bccb5ae0596bf5903406cb84172",
+    "docs/after800_batch7_uirightclickmenu_validation.json": "bc5117c8994ea34d835bc2445993db637aa1db43be9b815fee1cb9b920cdbac5",
+    "docs/after800_batch7_movetoapplications_validation.json": "8f35b96f556e852e5f20ffe74c30606ac6076c2993de0b6f36d7d3fa856574e1",
+    "docs/after800_batch7_themecore_validation.json": "11a2c6f7cd68c8d1ef0360497d4686ff1004075e098e3a5ddba6fa711e4bc833",
+    "docs/after800_batch7_diagnosticsitems_validation.json": "d9702b0822c0acb4c418ca69415e1504b41830e0b4a8ea7317a458af7ae00f5a",
+    "docs/after800_batch7_fuzzybenchmark_validation.json": "11a564553f12ae5ade441d9ce84d8b62d55a5c72f45b8dc6047cf3bd99e04171",
+    "docs/after800_batch7_gpuiimagecache_validation.json": "c69e71a63c7cd138c80dd0446102d27ce97a61da0d6705363b5cd236c65fd08e",
+    "docs/after800_batch7_uicolor_validation.json": "2454d2333c833f6c1855eda4a6b8de29a7744e73e430a08ed160fd28d5043cfb",
+    "docs/after800_batch7_streamingdiffbench_validation.json": "21ff25dbe81b842ee4f3b90040f42d3b3d121ea358a244a2254e280a814e509b",
+    "docs/after800_batch7_zedbuild_validation.json": "211c2916dd9edf940672b025d12177b9c7a755373e920e6ab26e58476abe4b78"
+  },
+  "modules": [
+    {
+      "rank": 927,
+      "module": "webhttpclient",
+      "source_path": "crates/gpui_web/src/http_client.rs",
+      "source_blob": "848c9df77483684c3be3aefd78a58053d1662917",
+      "production_functions": 14,
+      "production_comments": 16,
+      "production_lines": 312,
+      "file_sha256": {
+        "webhttpclient/http_client.v": "bdef8747970072d11f525e6483eff0634c6f4bd019e7a93b10b48f1d5c2ef345",
+        "webhttpclient/http_client_test.v": "172a5f187cd8c4e93d6f2e4d41d8332e39558b6a671002f1b7768aa2cabee333",
+        "webhttpclient/missing_host.v": "ef7a6c7f918a74b7c7b747b201654c4410a689c4af3fe3d35e3f40d4eec8d61c",
+        "webhttpclient/ownership_fixtures/ownership_move.v.txt": "384f1c27c56d207089845c62519182b703945ef15033abc2d4c0ee59aa70b455",
+        "webhttpclient/ownership_fixtures/ownership_positive.v.txt": "1ae108cc5a59f75677047be62395dd2e933f67c7c444b6984af40d877eeb58bb",
+        "webhttpclient/source_comments.v": "062dbd42ad5535798fc8d523cb5cc64b6b0657955e63ebf10d7112f7108da6ed"
+      },
+      "checks": [
+        {
+          "label": "webhttpclient_production",
+          "exit_code": 0,
+          "seconds": 3.442,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "webhttpclient_http_client_test_compile",
+          "exit_code": 0,
+          "seconds": 3.139,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "webhttpclient_http_client_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "webhttpclient_http_client_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 6.445,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "webhttpclient_http_client_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.009,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "webhttpclient_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.355,
+          "log_sha256": "f104e3bd1500ca05af4a71b54064074ccea864e5956f22ba3021e102f0c2e4aa",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/webhttpclient/webhttpclient_ownership_move.v:7:10: error: use of moved value: `request.parts.uri`; move occurs because `request.parts.uri` has type `string`, which does not implement `Copy`; value moved into function `webhttpclient.FetchHttpClient.send`; consider cloning the value"
+        },
+        {
+          "label": "webhttpclient_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.66,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "webhttpclient_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 928,
+      "module": "toggleheadless",
+      "source_path": "crates/gpui/examples/toggle_headless.rs",
+      "source_blob": "136e31f7e0185bb828ecb56309b185b1e0b26c7c",
+      "production_functions": 10,
+      "production_comments": 9,
+      "production_lines": 309,
+      "file_sha256": {
+        "toggleheadless/ownership_fixtures/ownership_borrow.v.txt": "557bc62dc047d263b0b29cf3fa7f74aebc5885f7e254cafa3f43d29bc07789f8",
+        "toggleheadless/ownership_fixtures/ownership_move.v.txt": "d43dda54b6fd25e39c96a4cd924dc7ee79c1c3e0c4af2a8542ac1f4239ae5d84",
+        "toggleheadless/ownership_fixtures/ownership_positive.v.txt": "b96ba4c84486154335037989ddfd5d46bc2ad3546515df9d5a041d0bb085db37",
+        "toggleheadless/source_comments.v": "9c956b7d8d3afecf30590949672e3f961138e5dd51f8a0cb9a55f5f3a6f0ac89",
+        "toggleheadless/toggle.v": "2cebcb184ed47a148ceabdb5e8d7116e53bdb80b02be79a3b0d2e5431aafc22d",
+        "toggleheadless/toggle_test.v": "b39d24c52f2b2624a27c1af1f6f5772eb0ad995e0e1d629dec1f4bf8926253ab"
+      },
+      "checks": [
+        {
+          "label": "toggleheadless_production",
+          "exit_code": 0,
+          "seconds": 4.186,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "toggleheadless_toggle_test_compile",
+          "exit_code": 0,
+          "seconds": 5.083,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "toggleheadless_toggle_test_run",
+          "exit_code": 0,
+          "seconds": 0.018,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "toggleheadless_toggle_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 14.29,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "toggleheadless_toggle_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.023,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "toggleheadless_ownership_borrow_compile",
+          "exit_code": 1,
+          "seconds": 1.142,
+          "log_sha256": "c522a317de73d0e3100339d6438fcf434c074dfe1fc53de84bc9a53fe18e6f75",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/toggleheadless/toggleheadless_ownership_borrow.v:5:9: error: cannot return a reference to local storage `todo`"
+        },
+        {
+          "label": "toggleheadless_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 1.807,
+          "log_sha256": "b8c17c82b1bef82dc8ea30f22a4d11bad0d9b69562c25ff4898d00c82f9ad970",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/toggleheadless/toggleheadless_ownership_move.v:7:10: error: use of moved value: `todo`; move occurs because `todo` has type `toggleheadless.TodoEntity`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "toggleheadless_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 9.599,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "toggleheadless_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.004,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 6,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    },
+    {
+      "rank": 929,
+      "module": "keymapmigration20250129",
+      "source_path": "crates/migrator/src/migrations/m_2025_01_29/keymap.rs",
+      "source_blob": "222ad9716b71757245015b99e808d92d146151a8",
+      "production_functions": 4,
+      "production_comments": 11,
+      "production_lines": 307,
+      "file_sha256": {
+        "keymapmigration20250129/keymap.v": "33d252e2411cc738757f2d293b3fc12922152697880aa5851f8aab044b6e5949",
+        "keymapmigration20250129/keymap_test.v": "ba2f79d2bdbec253c5aab54473b76854207fe6693b7a671bc05499452433fcbb",
+        "keymapmigration20250129/ownership_fixtures/ownership_move.v.txt": "f54d304c480984a74d42410bcf539f1437ba0cbedd03cfbc743f07b99aa867a9",
+        "keymapmigration20250129/ownership_fixtures/ownership_positive.v.txt": "1aaa3b8493fded23791c2d7b40e6f0cd0b38b841bcf243b42815159692defb94",
+        "keymapmigration20250129/source_comments.v": "b3bd6cf0a0d5438c3759d7c138149c4b63de523448f7a98fdb1623717d1db495",
+        "keymapmigration20250129/tables.v": "a2b2db7590be7696bf1bfd63e117ce07f9b0e764131dd6faab1a118d16d4e903"
+      },
+      "checks": [
+        {
+          "label": "keymapmigration20250129_production",
+          "exit_code": 0,
+          "seconds": 2.93,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "keymapmigration20250129_keymap_test_compile",
+          "exit_code": 0,
+          "seconds": 2.93,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "keymapmigration20250129_keymap_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "keymapmigration20250129_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.336,
+          "log_sha256": "1ec1990280e0c3bbe2884d93709080c7d514b9f87a8cf27ffc0d051ae8f7abfc",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/keymapmigration20250129/keymapmigration20250129_ownership_move.v:6:10: error: use of moved value: `value.text`; move occurs because `value.text` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "keymapmigration20250129_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.544,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "keymapmigration20250129_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 931,
+      "module": "sandboxresolve",
+      "source_path": "crates/sandbox_linux/src/resolve.rs",
+      "source_blob": "dd636245fc6224d3df357c317ac2376cfb23aaa4",
+      "production_functions": 11,
+      "production_comments": 41,
+      "production_lines": 285,
+      "file_sha256": {
+        "sandboxresolve/behavior_test.v": "0d7d8616b69ad45e7f0b71dbbe287adc3d467d1c9c2ab92ec306d786efd42465",
+        "sandboxresolve/native.h": "19774283a913f506f58d68cd570f1b48b90884fd7fd1535fd1809f1b9f01a1ea",
+        "sandboxresolve/ownership_fixtures/borrow_escape.v.txt": "34fcafa64b07a495b2644cdf899478cd5d66bd7b7b84e6800197174721526eb7",
+        "sandboxresolve/ownership_fixtures/move.v.txt": "51873921d84aac083b0617504f44ef6d48b2de0255a96020d6a327e9fd8649dd",
+        "sandboxresolve/ownership_fixtures/positive.v.txt": "231ac59af113d4f0506d1663986a61e73be12d27dd7beaae6e3184c0a5a7352d",
+        "sandboxresolve/ownership_fixtures/retained_positive.v.txt": "1fe17fd200d741eb2fb06477d6481643ac77b1c7161dc162a9d3b6edfd80aa36",
+        "sandboxresolve/ownership_fixtures/root_borrow_move.v.txt": "6f744636da4ec78533f922e0d6694f5f122b4e53e6f1e0af0c6dd36677b53243",
+        "sandboxresolve/resolve.v": "642c58d618e29d91b7b911e120e3b3724abcefb08e43ae8514f0c4946b5c882a",
+        "sandboxresolve/source_comments.v": "224bf3060ce5e51768253a950fa1e09a70c17d3667de5b65d94ec2f71a3f181f"
+      },
+      "checks": [
+        {
+          "label": "sandboxresolve_production",
+          "exit_code": 0,
+          "seconds": 4.274,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "sandboxresolve_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 6.767,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "sandboxresolve_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "sandboxresolve_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 17.081,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "sandboxresolve_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.166,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "sandboxresolve_borrow_escape_compile",
+          "exit_code": 1,
+          "seconds": 0.92,
+          "log_sha256": "143cc9f469daf72439fbf39fa256984de5da24001343cf771870663aefb93264",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/sandboxresolve/sandboxresolve_borrow_escape.v:6:9: error: cannot return a reference to local storage `fd`"
+        },
+        {
+          "label": "sandboxresolve_move_compile",
+          "exit_code": 1,
+          "seconds": 0.559,
+          "log_sha256": "dc299f71cab47c4c21de70268af707ff468c4668ed1b05c6e081ed991c4c340e",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/sandboxresolve/sandboxresolve_move.v:8:10: error: use of moved value: `fd`; move occurs because `fd` has type `sandboxresolve.OwnedFd`, which does not implement `Copy`; value moved into function `consume_fd`; consider cloning the value"
+        },
+        {
+          "label": "sandboxresolve_positive_compile",
+          "exit_code": 0,
+          "seconds": 5.967,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "sandboxresolve_positive_run",
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "sandboxresolve_retained_positive_compile",
+          "exit_code": 0,
+          "seconds": 9.271,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "sandboxresolve_retained_positive_run",
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "sandboxresolve_root_borrow_move_compile",
+          "exit_code": 1,
+          "seconds": 0.893,
+          "log_sha256": "f6b91a5981090f5639fe6ce0dee31e3ca5daedca7698cc15c5f09ba3e6020fd6",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/sandboxresolve/sandboxresolve_root_borrow_move.v:14:10: error: use of moved value: `root`; move occurs because `root` has type `sandboxresolve.OwnedFd`, which does not implement `Copy`; value moved into function `sandboxresolve.new_resolver`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 7,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 2,
+      "ownership_rejections": 3,
+      "status": "passed"
+    },
+    {
+      "rank": 932,
+      "module": "uianimation",
+      "source_path": "crates/ui/src/styles/animation.rs",
+      "source_blob": "e67138414ebdf3704bf6983b73534820ece037ed",
+      "production_functions": 10,
+      "production_comments": 1,
+      "production_lines": 273,
+      "file_sha256": {
+        "uianimation/animation.v": "2cb1a4cbc489368ad5907c270996828b1ce1b36e72fbec0edb0f7594abd36087",
+        "uianimation/animation_test.v": "4a206626df3903f0ac7dcb27260f6d48d21033cdfa78ab14b3866672d5b3a6dc",
+        "uianimation/ownership_fixtures/ownership_move.v.txt": "ded6510153683818125ec99d859be8c1b7446abf64d918601e4a01e4dc201959",
+        "uianimation/ownership_fixtures/ownership_positive.v.txt": "782a54970b73fd1bce5031a4a74c0e98c07da611d6ac06e647cf7dbc99945f54",
+        "uianimation/source_comments.v": "04d103f3b4346ba4d819bc8dd762467bc2573d0756ceb46e8c9265d4f2316b37"
+      },
+      "checks": [
+        {
+          "label": "uianimation_production",
+          "exit_code": 0,
+          "seconds": 7.953,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uianimation_animation_test_compile",
+          "exit_code": 0,
+          "seconds": 6.906,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uianimation_animation_test_run",
+          "exit_code": 0,
+          "seconds": 0.009,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uianimation_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.706,
+          "log_sha256": "5de027703c4d07b4a0f958b1b1d1f61ba074018e3eae34d5c48649c1a6a9ebf7",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/uianimation/uianimation_ownership_move.v:7:10: error: use of moved value: `element`; move occurs because `element` has type `uianimation.Element`, which does not implement `Copy`; value moved into function `uianimation.Element.animate_in_from_bottom`; consider cloning the value\nuianimation/animation.v:68:12: error: use of moved value: `element.id`; move occurs because `element.id` has type `string`, which does not implement `Copy`; value moved to `id`; consider cloning the value"
+        },
+        {
+          "label": "uianimation_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 8.184,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uianimation_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.004,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {
+        "gpuicolor/color.v": "db6efbe845eb42a6b6804a46e0c0421c22add8b8628fe5d829997bcddefec18e",
+        "gpuicolor/source_comments.v": "43ed58a4d40adb25c30d3eee38857105b844ee8466070c8542ca82d10ca72965"
+      },
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 933,
+      "module": "pinnedhost",
+      "source_path": "crates/http_proxy/src/pinned_host.rs",
+      "source_blob": "4ccced6c3c561e0f671f563efa28853d881de57e",
+      "production_functions": 8,
+      "production_comments": 71,
+      "production_lines": 187,
+      "file_sha256": {
+        "pinnedhost/behavior_test.v": "042ed5a96a79fd2986f22a6e0c30a99fcd6c98c7850ffba31cbaef4daff0509a",
+        "pinnedhost/ownership_fixtures/borrow_escape.v.txt": "c1d4a460439cf0ea4a25884d546137aa4c70d14f0d3dcfc390f60ae83c532022",
+        "pinnedhost/ownership_fixtures/move.v.txt": "8c226f4e684cf77e157c49f3a0b720d286e979d7cebdc16aac86d98132080f8f",
+        "pinnedhost/ownership_fixtures/positive.v.txt": "3fb4d1c41b3095fb2b0608037180345dd9b306a98871d1e85a2a188b5280b117",
+        "pinnedhost/pinned_host.v": "9932985f388354765d0b6f32a9090e59a0543b936b1ab564d174e3b0068bca61",
+        "pinnedhost/source_comments.v": "bb177bf989b4fd1c9ea21f23d774b007a659afdb7e215488c02f035b0fa138ac"
+      },
+      "checks": [
+        {
+          "label": "pinnedhost_production",
+          "exit_code": 0,
+          "seconds": 6.797,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "pinnedhost_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 7.164,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "pinnedhost_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.006,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "pinnedhost_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 17.346,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "pinnedhost_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.01,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "pinnedhost_borrow_escape_compile",
+          "exit_code": 1,
+          "seconds": 0.763,
+          "log_sha256": "eb651bfb7bfc26ba35e7adce2a44b3876857389012dcca5e18fa7e41d518dbef",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/pinnedhost/pinnedhost_borrow_escape.v:6:9: error: cannot return a reference to local storage `host`"
+        },
+        {
+          "label": "pinnedhost_move_compile",
+          "exit_code": 1,
+          "seconds": 0.698,
+          "log_sha256": "b1c46ec7a214cc048dbda41cfe7c0ba8b37537e9a14218aec16cda7284ecefd9",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/pinnedhost/pinnedhost_move.v:8:10: error: use of moved value: `host`; move occurs because `host` has type `pinnedhost.PinnedHost`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "pinnedhost_positive_compile",
+          "exit_code": 0,
+          "seconds": 7.11,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "pinnedhost_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    },
+    {
+      "rank": 934,
+      "module": "agentthreadstore",
+      "source_path": "crates/agent/src/thread_store.rs",
+      "source_blob": "128071f820ddaf986de7ebb5dd75229254d33fde",
+      "production_functions": 15,
+      "production_comments": 3,
+      "production_lines": 142,
+      "file_sha256": {
+        "agentthreadstore/ownership_fixtures/ownership_move.v.txt": "fc2b305c1f1bdf0e0738c15e981acdbf682b91b8bb4d131542d29aee1a82a148",
+        "agentthreadstore/ownership_fixtures/ownership_positive.v.txt": "6c88b0980bf79b186a9181f74cb67e296a30aa7c97768463ff356d76b04ca278",
+        "agentthreadstore/source_comments.v": "2c062c90c549cb1ff18dc68729f739dc9d399c8e828d8eece71707f87398dec6",
+        "agentthreadstore/thread_store.v": "1aaa2920ac1dee2121a30d0cd1c583e54e507da25ea34eb8d74f35b79bb68ecd",
+        "agentthreadstore/thread_store_test.v": "5b6dfbd3f7628eef275d10f20158c208f88d9402013216d51bd59a880a26ff2d"
+      },
+      "checks": [
+        {
+          "label": "agentthreadstore_production",
+          "exit_code": 0,
+          "seconds": 15.2,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "agentthreadstore_thread_store_test_compile",
+          "exit_code": 0,
+          "seconds": 12.429,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "agentthreadstore_thread_store_test_run",
+          "exit_code": 0,
+          "seconds": 0.006,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "agentthreadstore_thread_store_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 29.856,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "agentthreadstore_thread_store_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.031,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "agentthreadstore_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 2.468,
+          "log_sha256": "593218e9b755a667181e4901733eb29f5d1c2009616c1bd350331c21af7a8bc9",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/agentthreadstore/agentthreadstore_ownership_move.v:6:10: error: use of moved value: `record.payload`; move occurs because `record.payload` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "agentthreadstore_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 9.857,
+          "log_sha256": "6a30d53aba6a55baf2e0d59ebc884f53bea8f0c17b46d01b579f21725e5b056f"
+        },
+        {
+          "label": "agentthreadstore_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 935,
+      "module": "bashlanguage",
+      "source_path": "crates/languages/src/bash.rs",
+      "source_blob": "103cacdc165d4d4483710a8ddab3156fbbd75d71",
+      "production_functions": 10,
+      "production_comments": 0,
+      "production_lines": 192,
+      "file_sha256": {
+        "bashlanguage/bash.v": "feb51648a52013fe1337e13c7832356ccdd50344e93b20ffe3810961433d1ee3",
+        "bashlanguage/bash_test.v": "a86d775d98589fbe074c2168a450635c363e997e8e61103a826f336816cb1f62",
+        "bashlanguage/ownership_fixtures/ownership_move.v.txt": "6c76933c0baf161ccb3e8058aeb0041349ce9c6e269c7b41c279beca11123f06",
+        "bashlanguage/ownership_fixtures/ownership_positive.v.txt": "a6ced96aa68c6cda16d7b3deef176803b56affcb511add3263e5c9e87dcd1cc7",
+        "bashlanguage/source_comments.v": "02341018aa156977df78ae2d6c501181f57668233d2b74d690bd8e61958061e6"
+      },
+      "checks": [
+        {
+          "label": "bashlanguage_production",
+          "exit_code": 0,
+          "seconds": 5.313,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "bashlanguage_bash_test_compile",
+          "exit_code": 0,
+          "seconds": 4.869,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "bashlanguage_bash_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "bashlanguage_bash_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 9.982,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "bashlanguage_bash_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.01,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "bashlanguage_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.642,
+          "log_sha256": "13a79fd63568872dc56e987b8c18a97807cf12e7aff29722e341894be3a34570",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/bashlanguage/bashlanguage_ownership_move.v:6:10: error: use of moved value: `value.path`; move occurs because `value.path` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "bashlanguage_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 3.373,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "bashlanguage_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.004,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 2,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 936,
+      "module": "uikeybindinghint",
+      "source_path": "crates/ui/src/components/keybinding_hint.rs",
+      "source_blob": "da010e61ee0ea7493f26a2edb2a2694230126c7a",
+      "production_functions": 10,
+      "production_comments": 137,
+      "production_lines": 321,
+      "file_sha256": {
+        "uikeybindinghint/hint.v": "ad7c26f9565bd63fc1075d85cf44a410210259e699a0878aff3ecf551efab699",
+        "uikeybindinghint/hint_test.v": "6366b57b6be7ab58a4c2e0c0c16f3dafca08bbd2f118899aaaa93d65a47d6643",
+        "uikeybindinghint/ownership_fixtures/ownership_move.v.txt": "983b5590589900cc7230325c9fc925e1293de9d8cf79bc95100ba185ba0758ec",
+        "uikeybindinghint/ownership_fixtures/ownership_positive.v.txt": "28117c240c86f959e7dda1377f0de84cd673f777ef9037a6394b24447b09a88b",
+        "uikeybindinghint/source_comments.v": "31ed09d6335492eebffe4967677a9b7ed76b680444568c0dc28269c52b3a1e5c"
+      },
+      "checks": [
+        {
+          "label": "uikeybindinghint_production",
+          "exit_code": 0,
+          "seconds": 6.514,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uikeybindinghint_hint_test_compile",
+          "exit_code": 0,
+          "seconds": 5.874,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uikeybindinghint_hint_test_run",
+          "exit_code": 0,
+          "seconds": 0.007,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uikeybindinghint_hint_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 50.192,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uikeybindinghint_hint_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.022,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uikeybindinghint_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 3.056,
+          "log_sha256": "69136ce2c1d47ce26a6b3421f4a16e8208f066817a869aeda280568b1280c0f2",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/uikeybindinghint/uikeybindinghint_ownership_move.v:10:6: error: use of moved value: `hint`; move occurs because `hint` has type `uikeybindinghint.KeybindingHint`, which does not implement `Copy`; value moved into function `uikeybindinghint.KeybindingHint.prefix`; consider cloning the value"
+        },
+        {
+          "label": "uikeybindinghint_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 9.626,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uikeybindinghint_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.023,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {
+        "gpuicolor/color.v": "db6efbe845eb42a6b6804a46e0c0421c22add8b8628fe5d829997bcddefec18e",
+        "gpuicolor/source_comments.v": "43ed58a4d40adb25c30d3eee38857105b844ee8466070c8542ca82d10ca72965",
+        "uikeybinding/keybinding.v": "475739aa7ba36f736fe3d88edfef3be965da65974ddb7138aca2843758f82728",
+        "uikeybinding/source_comments.v": "c000f575d5ed9609082cd28d00e679b7baa8e1cc4a8c0c034dffd313ec20fd96"
+      },
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 937,
+      "module": "gitrepositoryselector",
+      "source_path": "crates/git_ui/src/repository_selector.rs",
+      "source_blob": "97201998740503bb1fd998bc6a159ec7d33d32b0",
+      "production_functions": 16,
+      "production_comments": 30,
+      "production_lines": 316,
+      "file_sha256": {
+        "gitrepositoryselector/ownership_fixtures/ownership_move.v.txt": "e24167372a2c83b963c4abb1a5b2521fe7333469c47bdf1b390c4305ca8ee71e",
+        "gitrepositoryselector/ownership_fixtures/ownership_positive.v.txt": "e20e2b95a702ed7080f5eeee5d09ab25e2928e1da5e0e79ef1a2807c908c576b",
+        "gitrepositoryselector/selector.v": "1a0c1f8f630774b7401c071a61bd154762e39b64881589c2b18d429cbf4cc71a",
+        "gitrepositoryselector/selector_test.v": "5dce1c90e5516fb6b4b9b54cdd4a22080a26258e45574d64a6c7642961383a89",
+        "gitrepositoryselector/source_comments.v": "42b4ca61135d83026e6f0fcc0cebbfe175f99b63a050d5c1c414697cb9821c66",
+        "gitrepositoryselector/unicode.v": "6c4dfdba4c3a128dd3be6f55e2f88b62010dff1f7bced1e75857ac266f8370b4"
+      },
+      "checks": [
+        {
+          "label": "gitrepositoryselector_production",
+          "exit_code": 0,
+          "seconds": 2.936,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gitrepositoryselector_selector_test_compile",
+          "exit_code": 0,
+          "seconds": 2.948,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gitrepositoryselector_selector_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gitrepositoryselector_selector_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 5.381,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gitrepositoryselector_selector_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.01,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gitrepositoryselector_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.348,
+          "log_sha256": "a609d237d2811bb9684ab99d362d31b2076f2d0ff862ca804a0dc6906b4f6b7e",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/gitrepositoryselector/gitrepositoryselector_ownership_move.v:8:10: error: use of moved value: `handle`; move occurs because `handle` has type `gitrepositoryselector.RepositoryHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "gitrepositoryselector_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.365,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gitrepositoryselector_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 938,
+      "module": "a11yexample",
+      "source_path": "crates/gpui/examples/a11y.rs",
+      "source_blob": "ff389f330ca596aa9da81eb1b39e28772a5a7f34",
+      "production_functions": 5,
+      "production_comments": 39,
+      "production_lines": 272,
+      "file_sha256": {
+        "a11yexample/a11y.v": "bfedbea6e86ac42ebe8ad4d5a659474369b9b5dd8bde979b8863fe123578ad7c",
+        "a11yexample/a11y_test.v": "e3fe16d608206fc276f9c43a577eaac743b7b1cb371564f3683ed08115dfdec7",
+        "a11yexample/ownership_fixtures/ownership_move.v.txt": "0a672f1984bba87e5b4f12714f309be2ffe13c342b875edab95ab50d05908e25",
+        "a11yexample/ownership_fixtures/ownership_positive.v.txt": "0788f819e4aa12af1b666e14721dbae60535438be7a305211275701feb3a10b8",
+        "a11yexample/source_comments.v": "3f3c45b427fac7bd26489a013ef1f96a0d68690a3187a5cbd50f19c66b407f89"
+      },
+      "checks": [
+        {
+          "label": "a11yexample_production",
+          "exit_code": 0,
+          "seconds": 3.456,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "a11yexample_a11y_test_compile",
+          "exit_code": 0,
+          "seconds": 3.109,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "a11yexample_a11y_test_run",
+          "exit_code": 0,
+          "seconds": 0.036,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "a11yexample_a11y_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 7.18,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "a11yexample_a11y_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.018,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "a11yexample_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.423,
+          "log_sha256": "95ca2fa6890625c60fb2638ea7d2be2e77cb97b95c22fd61a5a11f789ba527cc",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/a11yexample/a11yexample_ownership_move.v:7:10: error: use of moved value: `element.id`; move occurs because `element.id` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "a11yexample_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.927,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "a11yexample_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 939,
+      "module": "uirightclickmenu",
+      "source_path": "crates/ui/src/components/right_click_menu.rs",
+      "source_blob": "b7c29bf6bc6cdfb1e59623b5a20f65997d4a3c60",
+      "production_functions": 14,
+      "production_comments": 10,
+      "production_lines": 301,
+      "file_sha256": {
+        "uirightclickmenu/menu.v": "6a3642657f861d3f19edb0cceb922a40e99059317cdaae18d4527dd9ccbd315a",
+        "uirightclickmenu/menu_test.v": "4136ed595e1ed7243e353bc23c5aefe4829d63335ff91af09662b0aa18f5a24e",
+        "uirightclickmenu/ownership_fixtures/moved_builder.v.txt": "976090eb642a3fc3800fddc8aa98b2039628022b488df3ea17686af63906a250",
+        "uirightclickmenu/ownership_fixtures/positive.v.txt": "64fc61992c163af56244c90dbb68b036b362eb8ae6a88954cfb73323f37cfe72",
+        "uirightclickmenu/source_comments.v": "dc38cf2ce31461e8b1864973c11f51e8c481dff519deaed87c73550468ab3a72"
+      },
+      "checks": [
+        {
+          "label": "uirightclickmenu_production",
+          "exit_code": 0,
+          "seconds": 5.617,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uirightclickmenu_menu_test_compile",
+          "exit_code": 0,
+          "seconds": 7.889,
+          "log_sha256": "3151cceb975ed3c90cb71e97987e3b7739f10e1efad09989ab97f461e602ff74"
+        },
+        {
+          "label": "uirightclickmenu_menu_test_run",
+          "exit_code": 0,
+          "seconds": 0.004,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uirightclickmenu_menu_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 14.154,
+          "log_sha256": "3151cceb975ed3c90cb71e97987e3b7739f10e1efad09989ab97f461e602ff74"
+        },
+        {
+          "label": "uirightclickmenu_menu_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.026,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uirightclickmenu_moved_builder_compile",
+          "exit_code": 1,
+          "seconds": 1.124,
+          "log_sha256": "61f5fd86572be9437e384a9de40ad9be7aa4a75b0d0411858e7233555bd95a45",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/uirightclickmenu/uirightclickmenu_moved_builder.v:7:10: error: use of moved value: `menu`; move occurs because `menu` has type `uirightclickmenu.RightClickMenu`, which does not implement `Copy`; value moved into function `uirightclickmenu.RightClickMenu.anchor`; consider cloning the value"
+        },
+        {
+          "label": "uirightclickmenu_positive_compile",
+          "exit_code": 0,
+          "seconds": 13.078,
+          "log_sha256": "b9b0af682908225e268adafd61966dce41a81f96eece5ff4eaaa0e99028ed667"
+        },
+        {
+          "label": "uirightclickmenu_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 940,
+      "module": "movetoapplications",
+      "source_path": "crates/zed/src/zed/move_to_applications.rs",
+      "source_blob": "79ef27ee38714094b74d19dd98fceb983c72e496",
+      "production_functions": 15,
+      "production_comments": 0,
+      "production_lines": 331,
+      "file_sha256": {
+        "movetoapplications/missing_host.v": "168a2348506aae7b191b9498cb36c8d13ba5f4192b05c032d9058c557c7eb6a9",
+        "movetoapplications/move_to_applications.v": "c4b3777e12d4992dc13d2a2bbe705ef4f1803e38b6b6f7e4689d8822ba05157f",
+        "movetoapplications/move_to_applications_test.v": "8cedcf4b602b252155915d9c3aff37ead2432858f0fe67753b86db1c2c6bad5d",
+        "movetoapplications/ownership_fixtures/ownership_move.v.txt": "2b68340f4d66afe6385b64e5c7ad1d1aa541628611b028f114b776fc565eacac",
+        "movetoapplications/ownership_fixtures/ownership_positive.v.txt": "cb163814ed59164c3ae4d8e0827cfcb048a6461f002ce2b7d3cc01bd8983ed4d",
+        "movetoapplications/source_comments.v": "bd2106d88fe8579eb39922325f9754837b90e2ad211c9a6e080ea8c9f90582b1"
+      },
+      "checks": [
+        {
+          "label": "movetoapplications_production",
+          "exit_code": 0,
+          "seconds": 7.421,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "movetoapplications_move_to_applications_test_compile",
+          "exit_code": 0,
+          "seconds": 7.505,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "movetoapplications_move_to_applications_test_run",
+          "exit_code": 0,
+          "seconds": 0.008,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "movetoapplications_move_to_applications_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 15.605,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "movetoapplications_move_to_applications_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.03,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "movetoapplications_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 1.291,
+          "log_sha256": "7a4acd5a05b615d06d287d23955cde2b3be5a8b09017cab6b58425092597082c",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/movetoapplications/movetoapplications_ownership_move.v:6:10: error: use of moved value: `request.app_path`; move occurs because `request.app_path` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "movetoapplications_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 7.551,
+          "log_sha256": "c63b4ab33e7cab71fe5f9981828dabe73b6d358004e622875573c48760504d1e"
+        },
+        {
+          "label": "movetoapplications_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.006,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 941,
+      "module": "themecore",
+      "source_path": "crates/theme/src/theme.rs",
+      "source_blob": "d2e13047267fc96295a556e45d23c897d309dec4",
+      "production_functions": 28,
+      "production_comments": 72,
+      "production_lines": 353,
+      "file_sha256": {
+        "themecore/ownership_fixtures/escaped_colors.v.txt": "6e7102bdc9cc16bb0926ebd5f9cbad0d8215f036fd8247af5611001a6567007f",
+        "themecore/ownership_fixtures/moved_theme.v.txt": "bf7d6c79d4f2d30e3608033f84107106da998e311d6f32a3ddc8d602f07b3782",
+        "themecore/ownership_fixtures/positive.v.txt": "905fdbde284b7ce4ad4af2811d1ada9e167a19605afcf59b52a679c77c4aa71a",
+        "themecore/source_comments.v": "44313b453c3eeefa5978026a3944eb5652a8c452575c5a604ba71c1b71913f34",
+        "themecore/theme.v": "6ceadd898a2a3669a90a0c448c59825b20945aa1b7024642d3d6f5259e42e999",
+        "themecore/theme_test.v": "22518c013453f31238e3568957d6804320c118c404684fca2a852a9f95b68275"
+      },
+      "checks": [
+        {
+          "label": "themecore_production",
+          "exit_code": 0,
+          "seconds": 8.858,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "themecore_theme_test_compile",
+          "exit_code": 0,
+          "seconds": 7.808,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "themecore_theme_test_run",
+          "exit_code": 0,
+          "seconds": 0.01,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "themecore_theme_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 15.935,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "themecore_theme_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.021,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "themecore_escaped_colors_compile",
+          "exit_code": 1,
+          "seconds": 1.202,
+          "log_sha256": "77ff2205bacdff2830653e3bf66cd81d5395357ea136b6c3a48538e7664824b7",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/themecore/themecore_escaped_colors.v:9:9: error: cannot return a reference to local storage `theme`"
+        },
+        {
+          "label": "themecore_moved_theme_compile",
+          "exit_code": 1,
+          "seconds": 0.97,
+          "log_sha256": "7853ee4daa8edbe1b20887ad3849ffa2035df640fcb3f882668aaffd4a1b4d05",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/themecore/themecore_moved_theme.v:8:10: error: use of moved value: `theme`; move occurs because `theme` has type `themecore.Theme`, which does not implement `Copy`; value moved into function `arc.new`; consider cloning the value"
+        },
+        {
+          "label": "themecore_positive_compile",
+          "exit_code": 0,
+          "seconds": 7.484,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "themecore_positive_run",
+          "exit_code": 0,
+          "seconds": 0.004,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    },
+    {
+      "rank": 942,
+      "module": "diagnosticsitems",
+      "source_path": "crates/diagnostics/src/items.rs",
+      "source_blob": "cc1bf283be74a1b288cda4702786247408d24adf",
+      "production_functions": 7,
+      "production_comments": 1,
+      "production_lines": 271,
+      "file_sha256": {
+        "diagnosticsitems/items.v": "713f30a75a26a95c516f3f9685fdb1cbe6a4de58403b01dc5d4f0b69945f20db",
+        "diagnosticsitems/items_test.v": "97022f9a010991dbc2894484a3272cb12799f1caf63a5c9f36d04e5cc103e06b",
+        "diagnosticsitems/ownership_fixtures/moved_diagnostic.v.txt": "4c0a2e92cbf47aea06e1b2bbc9a6367870b39be8e62438e43511fb7bffa80adf",
+        "diagnosticsitems/ownership_fixtures/positive.v.txt": "0797dabc1e75720b4b880c575178fa5d5a6dffed83e5d736dc04294aeb370b6f",
+        "diagnosticsitems/source_comments.v": "a5fb0ad10f972aab77944eed834dec862d6a0e9e2bbf6377a32fd17d8a30e268"
+      },
+      "checks": [
+        {
+          "label": "diagnosticsitems_production",
+          "exit_code": 0,
+          "seconds": 6.357,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "diagnosticsitems_items_test_compile",
+          "exit_code": 0,
+          "seconds": 5.765,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "diagnosticsitems_items_test_run",
+          "exit_code": 0,
+          "seconds": 0.004,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "diagnosticsitems_items_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 11.015,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "diagnosticsitems_items_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.013,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "diagnosticsitems_moved_diagnostic_compile",
+          "exit_code": 1,
+          "seconds": 0.398,
+          "log_sha256": "edbe36695c5c3808b0cc5ae4d87aee5744dfd47f0245b86f888c4ec41606eee8",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/diagnosticsitems/diagnosticsitems_moved_diagnostic.v:8:10: error: use of moved value: `diagnostic.message`; move occurs because `diagnostic.message` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "diagnosticsitems_positive_compile",
+          "exit_code": 0,
+          "seconds": 4.419,
+          "log_sha256": "45f9f18b9ccc617a73fd618263ca99231872c6f600404ddb2b1ddadfe8ac9ad3"
+        },
+        {
+          "label": "diagnosticsitems_positive_run",
+          "exit_code": 0,
+          "seconds": 0.003,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 943,
+      "module": "fuzzybenchmark",
+      "source_path": "crates/fuzzy_nucleo/benches/match_benchmark.rs",
+      "source_blob": "c4ab2821d9870d47db8a171981a8c12a7cca48b1",
+      "production_functions": 9,
+      "production_comments": 3,
+      "production_lines": 347,
+      "file_sha256": {
+        "fuzzybenchmark/benchmark.v": "846e1af60c6c075e6af00aea3802e9b3352bef78084e29dfff6a72be0c2220a8",
+        "fuzzybenchmark/benchmark_test.v": "9e404862fc32647f3bc229d5976de9f8b3f6cb398cda5448c1c50d6c132b4e38",
+        "fuzzybenchmark/ownership_fixtures/ownership_borrow.v.txt": "ca19dfca76b7b617abb65af1b76d8be4048d2acdd40e2a0cb71f35b5f53bbab7",
+        "fuzzybenchmark/ownership_fixtures/ownership_move.v.txt": "70fef092b410b8178f737f0b54edb0c7b03a0cc4d1be06c06db94a5617cc0aa6",
+        "fuzzybenchmark/ownership_fixtures/ownership_positive.v.txt": "4ce425e25bb62515c8e2801c3795197eec1df257d25640970ed3b524bea7f6e1",
+        "fuzzybenchmark/source_comments.v": "f810c110014408f0dad2109f0e66d12ba422bbacac82a8e0704606ed32fe9e59"
+      },
+      "checks": [
+        {
+          "label": "fuzzybenchmark_production",
+          "exit_code": 0,
+          "seconds": 128.884,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fuzzybenchmark_benchmark_test_compile",
+          "exit_code": 0,
+          "seconds": 17.472,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fuzzybenchmark_benchmark_test_run",
+          "exit_code": 0,
+          "seconds": 2.3,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fuzzybenchmark_benchmark_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 37.696,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fuzzybenchmark_benchmark_test_asan_run",
+          "exit_code": 0,
+          "seconds": 4.513,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fuzzybenchmark_ownership_borrow_compile",
+          "exit_code": 1,
+          "seconds": 2.002,
+          "log_sha256": "e24987c66839e1be1ffbe1f00127bd7d94f41a0b6fb38dab42089c44f5c11e83",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/fuzzybenchmark/fuzzybenchmark_ownership_borrow.v:5:9: error: cannot return a reference to local storage `corpus`"
+        },
+        {
+          "label": "fuzzybenchmark_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 1.091,
+          "log_sha256": "82242974033f783cc4339c8eef63699a8af3222b1df8794a994f0333aa883312",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/fuzzybenchmark/fuzzybenchmark_ownership_move.v:7:10: error: use of moved value: `corpus`; move occurs because `corpus` has type `fuzzybenchmark.PathCorpus`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "fuzzybenchmark_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 18.833,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fuzzybenchmark_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 7,
+      "local_dependency_sha256": {
+        "fuzzymatcher/matcher.v": "6e1a4b13594200cb2418f2cd22d225b4d750ff5bee954772c42ab84caec30ed8",
+        "fuzzymatcher/source_comments.v": "336e6c4ce212047d2156988e3eb1ddf192b85f6f563985acc94ebd0fd8fdd60f",
+        "fuzzymatcher/unicode_properties.v": "dd4df1260a15bd3d43a2626cd379ad84013e8b34727977adccd3e9d8c9a77fa7",
+        "fuzzynucleostrings/source_comments.v": "de443b8947c3b6bfbcd66ec94943888331728cc765e67e2f41130c3589f40c5f",
+        "fuzzynucleostrings/strings.v": "d7af4e6880360e0a6492ac42c49bbdf2325543ae27ac60b47852d3b357ae5085"
+      },
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    },
+    {
+      "rank": 944,
+      "module": "gpuiimagecache",
+      "source_path": "crates/gpui/src/elements/image_cache.rs",
+      "source_blob": "3d9d4ce6113ad88d4658f8eef770c2bc20937699",
+      "production_functions": 28,
+      "production_comments": 31,
+      "production_lines": 322,
+      "file_sha256": {
+        "gpuiimagecache/image_cache.v": "85872316f055659ca5a251bed507e36bb4146a37fa3eec4f034387fd568e9405",
+        "gpuiimagecache/image_cache_test.v": "1f5fc0ed6319ad1d1c16e24af4d6f5ab25009f3a5e811a76706d61f397cd8307",
+        "gpuiimagecache/ownership_fixtures/escaped_style.v.txt": "c79832a17516cbf6f73c0e23e605fcc39c6b29b2d1c151c3822de66045bdeca4",
+        "gpuiimagecache/ownership_fixtures/moved_provider.v.txt": "c4b609fd53fcdd5b3cf4ec00ea468fe6eaf09aae3e489366bec02cbc391a80c2",
+        "gpuiimagecache/ownership_fixtures/positive.v.txt": "dee5ae3207b9cbfc7bfb16e8f33e8a71558f45a5dc8a34eed81068a473bfe22a",
+        "gpuiimagecache/source_comments.v": "bd0bb09f1be26e34fb1c6ee47106144304b1db08558d2f05988c04af2d4c24ac"
+      },
+      "checks": [
+        {
+          "label": "gpuiimagecache_production",
+          "exit_code": 0,
+          "seconds": 6.466,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuiimagecache_image_cache_test_compile",
+          "exit_code": 0,
+          "seconds": 5.312,
+          "log_sha256": "c832d2d3a2e43a59fe302b5b58120570d8970ecf758835091278d23277200666"
+        },
+        {
+          "label": "gpuiimagecache_image_cache_test_run",
+          "exit_code": 0,
+          "seconds": 0.004,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuiimagecache_image_cache_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 17.774,
+          "log_sha256": "c832d2d3a2e43a59fe302b5b58120570d8970ecf758835091278d23277200666"
+        },
+        {
+          "label": "gpuiimagecache_image_cache_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.024,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuiimagecache_escaped_style_compile",
+          "exit_code": 1,
+          "seconds": 0.733,
+          "log_sha256": "55b964e4bd54dfcbfe5424d71f2ea143ed4fcfd6dd0de9bb56e574a0702659a2",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/gpuiimagecache/gpuiimagecache_escaped_style.v:5:9: error: cannot return a reference to local storage `element`"
+        },
+        {
+          "label": "gpuiimagecache_moved_provider_compile",
+          "exit_code": 1,
+          "seconds": 0.588,
+          "log_sha256": "94030881f412554e49154f23075c48001d9e4c03f1484dd948a42b683fd1e4a0",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/gpuiimagecache/gpuiimagecache_moved_provider.v:6:42: error: use of moved value: `provider`; move occurs because `provider` has type `gpuiimagecache.ImageCacheProvider`, which does not implement `Copy`; value moved into function `gpuiimagecache.image_cache`; consider cloning the value"
+        },
+        {
+          "label": "gpuiimagecache_positive_compile",
+          "exit_code": 0,
+          "seconds": 5.512,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuiimagecache_positive_run",
+          "exit_code": 0,
+          "seconds": 0.008,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    },
+    {
+      "rank": 945,
+      "module": "uicolor",
+      "source_path": "crates/ui/src/styles/color.rs",
+      "source_blob": "b28e40bff09af7239ec49c213519ee3006e1b535",
+      "production_functions": 5,
+      "production_comments": 42,
+      "production_lines": 242,
+      "file_sha256": {
+        "uicolor/color.v": "dfa96b33702cfc2b396b16c78007668c75ae8f48f260e6c8d0deb3107daa3072",
+        "uicolor/color_test.v": "e43d626b06685249c361526b93746f415ef2ce02b4a2c02a8aa555fee54395b8",
+        "uicolor/ownership_fixtures/moved_preview.v.txt": "6d386d4bf880915cdc44cc38ec7c723e054e00cfd6c2d8f92ce50b4585a72977",
+        "uicolor/ownership_fixtures/positive.v.txt": "4b8c8fd0903e5703234cc01b32fba59d53662b49bea38bd94d8edbb0b9f8cec6",
+        "uicolor/source_comments.v": "99b695047dea38438789ce57016a1bef1c3460e277f5edb896c4e70290870e14",
+        "uicolor/variant_docs.v": "ae3bc63a704c954ed0bd026f76a2ad16cf42d4db4e62998c5860bb1dd744de62"
+      },
+      "checks": [
+        {
+          "label": "uicolor_production",
+          "exit_code": 0,
+          "seconds": 2.15,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uicolor_color_test_compile",
+          "exit_code": 0,
+          "seconds": 2.312,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uicolor_color_test_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uicolor_moved_preview_compile",
+          "exit_code": 1,
+          "seconds": 0.303,
+          "log_sha256": "d6934792ce95b05e7efa6d6a5599f5dd98ef4ae2f173af0d5853d3fe3cdb2a55",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/uicolor/uicolor_moved_preview.v:8:10: error: use of moved value: `view`; move occurs because `view` has type `uicolor.Preview`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "uicolor_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.967,
+          "log_sha256": "3ffd127c64579d3c8e1ab4d65d236c1bcc56b0f488e0ec2f40fdc244b2f86da4"
+        },
+        {
+          "label": "uicolor_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 2,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 946,
+      "module": "streamingdiffbench",
+      "source_path": "crates/streaming_diff/benches/streaming_diff.rs",
+      "source_blob": "3067ba4ee5662656511597edefcd69f85c857a86",
+      "production_functions": 10,
+      "production_comments": 4,
+      "production_lines": 320,
+      "file_sha256": {
+        "streamingdiffbench/bench.v": "f2e6b061865e0033d8f8d3cea583e88832b83405b0e812f0e163da20fc6ed95c",
+        "streamingdiffbench/bench_test.v": "ee657427dec4c68ab9ff53f56fd500a4ddb95cfd1c7dd97e853b12ba66896c3d",
+        "streamingdiffbench/ownership_fixtures/borrowed_chunk_owner_move.v.txt": "93b5fcf7236df6cb7bab853f197f4fb2fb25822ab99b9e9d031beeaa418b7ea7",
+        "streamingdiffbench/ownership_fixtures/moved_chunk.v.txt": "be2a2ff734e7273ad5e123b2d311c2015f021a610847c22e9627df35297d0347",
+        "streamingdiffbench/ownership_fixtures/moved_fixture.v.txt": "93c522eb230e0a22d69137328ce5380db2c6c6dec2824ae62320ae91920c62b7",
+        "streamingdiffbench/ownership_fixtures/positive.v.txt": "40d124f7489fd0ef6762ce2aec00117d1492fe3b439a642eefade8c2904afbdf",
+        "streamingdiffbench/ownership_fixtures/positive_owned_chunk_escape.v.txt": "f38b391b4c5c93ec3eaed92a9db40a45759d34e5a9409a6518462d3a0ae1bc7b",
+        "streamingdiffbench/ownership_fixtures/positive_shared_source_move.v.txt": "0aa973e2b714f0d83942657c10871140346d1b6740ea497bfa754473e4f7abdd",
+        "streamingdiffbench/source_comments.v": "f2a3a0273a3b517734c9e9101fd2356642f16934ccbd146f4940cd1d8600e203"
+      },
+      "checks": [
+        {
+          "label": "streamingdiffbench_production",
+          "exit_code": 0,
+          "seconds": 4.461,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "streamingdiffbench_bench_test_compile",
+          "exit_code": 0,
+          "seconds": 4.883,
+          "log_sha256": "514ac5ee51b1148b092c947b5285cd1fd886f6bfaf4cc7f6137719cd0911b23a"
+        },
+        {
+          "label": "streamingdiffbench_bench_test_run",
+          "exit_code": 0,
+          "seconds": 0.004,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "streamingdiffbench_bench_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 9.385,
+          "log_sha256": "514ac5ee51b1148b092c947b5285cd1fd886f6bfaf4cc7f6137719cd0911b23a"
+        },
+        {
+          "label": "streamingdiffbench_bench_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.039,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "streamingdiffbench_borrowed_chunk_owner_move_compile",
+          "exit_code": 1,
+          "seconds": 0.419,
+          "log_sha256": "92c24eab679d59670cbfe24b8002d0a6f0b6a36d3230b45e1ee8b7e4853ebe0f",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/streamingdiffbench/streamingdiffbench_borrowed_chunk_owner_move.v:8:18: error: cannot move `chunks` because it is borrowed by `borrowed`"
+        },
+        {
+          "label": "streamingdiffbench_moved_chunk_compile",
+          "exit_code": 1,
+          "seconds": 1.121,
+          "log_sha256": "3887fef6d8cdd45f0aa7b102a4f79191868aa920407e8e823a5d72d44ee0dd6f",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/streamingdiffbench/streamingdiffbench_moved_chunk.v:14:10: error: use of moved value: `chunk`; move occurs because `chunk` has type `streamingdiffbench.TextChunk`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "streamingdiffbench_moved_fixture_compile",
+          "exit_code": 1,
+          "seconds": 0.46,
+          "log_sha256": "71174fddf0b6d6f70ffc2231dbdcb5c9dd542b3768cfa5801e7bb59ae2e2ffda",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/streamingdiffbench/streamingdiffbench_moved_fixture.v:7:10: error: use of moved value: `fixture.old_text`; move occurs because `fixture.old_text` has type `arc.Arc[streamingdiffbench.Text]`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "streamingdiffbench_positive_compile",
+          "exit_code": 0,
+          "seconds": 3.637,
+          "log_sha256": "87f3fab188389ed419d85d5e6e48013d13339c1c397b2631c966043be923987d"
+        },
+        {
+          "label": "streamingdiffbench_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "streamingdiffbench_positive_owned_chunk_escape_compile",
+          "exit_code": 0,
+          "seconds": 4.321,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "streamingdiffbench_positive_owned_chunk_escape_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "streamingdiffbench_positive_shared_source_move_compile",
+          "exit_code": 0,
+          "seconds": 6.197,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "streamingdiffbench_positive_shared_source_move_run",
+          "exit_code": 0,
+          "seconds": 0.003,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 8,
+      "local_dependency_sha256": {
+        "streamingdiff/adapters.v": "46e652ce53b0f638cc31c47ac7ab6567f50656f360c0b479a5cb3bf3e7a8f293",
+        "streamingdiff/diff.v": "23c7996d88cda7b7020421ea5799f0dea32c98cbd22577a92a90e554adaba7b9",
+        "streamingdiff/line_diff.v": "38ec22c6177f8b1d31827b4b124595b48cb95d4030d5c9ebc63a0b698998b618",
+        "streamingdiff/source_comments.v": "b749e6d3b2a2da512b9f57085bc2df7dbf5b57ad7c8dbdc8d0cf233a9bd5a767"
+      },
+      "ownership_positive_controls": 3,
+      "ownership_rejections": 3,
+      "status": "passed"
+    },
+    {
+      "rank": 947,
+      "module": "zedbuild",
+      "source_path": "crates/zed/build.rs",
+      "source_blob": "379ab9c214304ea6eb98d8a5574ea61741b68115",
+      "production_functions": 3,
+      "production_comments": 12,
+      "production_lines": 260,
+      "file_sha256": {
+        "zedbuild/behavior_test.v": "72ded84399a561ed75959556d82a951fdcbcc96e9ed7751fbc5f85cb6aa1caba",
+        "zedbuild/build.v": "c53a6f5e7a32c150bbc65e7bea32e4b9c4050be40d5b85b6f58c3048dd7532da",
+        "zedbuild/ownership_fixtures/move.v.txt": "b2197edbf8187290a3c5e8c843e37ca401bf098e2aae4f1155039b08649b7a42",
+        "zedbuild/ownership_fixtures/positive.v.txt": "2d442add3b8c5c50752b92f9f2660c45dc192f4b9fe389810236d8dab52361a3",
+        "zedbuild/source_comments.v": "896ebddaa3ffee8bf8ecb5bc9c615142934f54bbcdbf04e5975cbfcc9c3b8002"
+      },
+      "checks": [
+        {
+          "label": "zedbuild_production",
+          "exit_code": 0,
+          "seconds": 9.09,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "zedbuild_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 7.495,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "zedbuild_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.003,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "zedbuild_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 20.169,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "zedbuild_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.03,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "zedbuild_move_compile",
+          "exit_code": 1,
+          "seconds": 1.219,
+          "log_sha256": "243321d9c7a0cfe5be979768d574ba9119a22404f931cc5a256422699936ea1e",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/zedbuild/zedbuild_move.v:7:10: error: use of moved value: `log`; move occurs because `log` has type `zedbuild.BuildLog`, which does not implement `Copy`; value moved into function `consume_log`; consider cloning the value"
+        },
+        {
+          "label": "zedbuild_positive_compile",
+          "exit_code": 0,
+          "seconds": 7.034,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "zedbuild_positive_run",
+          "exit_code": 0,
+          "seconds": 0.016,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 6,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": {
+    "status": "passed",
+    "source_sha256": "fb9b91027fd7875da415fb823d691bb58a5cad962e454c5d05dde3260480d871",
+    "checks": [
+      {
+        "label": "combined_compile",
+        "exit_code": 0,
+        "seconds": 19.793,
+        "log_sha256": "c0b64e13176e11b11688170257323db3bdec3fc282c155fe6e51eefc0997e4ac"
+      },
+      {
+        "label": "combined_run",
+        "exit_code": 0,
+        "seconds": 0.012,
+        "log_sha256": "7e47ef32e4fcf8bd2f2f5830065a414626402864add75e1242968afdd337d749"
+      },
+      {
+        "label": "combined_asan_compile",
+        "exit_code": 0,
+        "seconds": 36.432,
+        "log_sha256": "c0b64e13176e11b11688170257323db3bdec3fc282c155fe6e51eefc0997e4ac"
+      },
+      {
+        "label": "combined_asan_run",
+        "exit_code": 0,
+        "seconds": 0.019,
+        "log_sha256": "7e47ef32e4fcf8bd2f2f5830065a414626402864add75e1242968afdd337d749"
+      }
+    ]
+  },
+  "validation_inputs": {
+    "scripts/validate_after800_batch7.py": "4f35a046372aaa53758ce72283dddebe0380f8858d4d7c36e399d96040c73eed",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/webhttpclient_translation.json": "3ff8c6dca716a8386886588c62b39b8f028cf7b4d0361cfcfe9e55a80febcb83",
+    "docs/toggleheadless_translation.json": "bd3f2fb9bd059e0d635913f9c10f37f7200ccca3407d8e3b853d8128cab8eadc",
+    "docs/keymapmigration20250129_translation.json": "6f50724d85decaab1ff8787cf7ccb5207946911ea9deb93911c12703745a1a52",
+    "docs/sandboxresolve_translation.json": "2286381e2c9d2015b665a490ddf52e1c4379a2ea8c26e96e6f5a98f4072a2f9a",
+    "docs/uianimation_translation.json": "1e4273db5d1b2c893ffe900f491c6ef3fc2021f4f44e4ed3de54932e15d6a3de",
+    "docs/pinnedhost_translation.json": "b0b5ef95cf82fd501773e75f261b63e0a2dacca658f73ecc537ce6572bf0df40",
+    "docs/agentthreadstore_translation.json": "e5e085cd2c1d85b97251a3ced653449f05b83412b7b590638dcadd969c73174a",
+    "docs/bashlanguage_translation.json": "4ec0611cd84a203d43588d4deafebe6f84bf8cb70e0d3c89e1f5a4c93ffc7e15",
+    "docs/uikeybindinghint_translation.json": "66a573cc6ec629d91db1bafadeff4da413d0b3d4552030620be8a0945138aaa9",
+    "docs/gitrepositoryselector_translation.json": "9d2a021e3b747ca21fe500c23e0a8995bd9a287bc971026f5da9dfe10060f482",
+    "docs/a11yexample_translation.json": "42be2821ade56d96def168dcb0cdb39cfc103c00a164a7e638ead142754ab51a",
+    "docs/uirightclickmenu_translation.json": "83c2adace5cf8c8481916ab144fbda8f760368c6fcde1597a21497635e847726",
+    "docs/movetoapplications_translation.json": "bbe4ad1fb5269406693f70567e9497fa6613d217cc80ec1ec2d319774593995a",
+    "docs/themecore_translation.json": "6db8b7594dd9cb2d7cf916fdb02ebbd063e4e1b044aba6aeb400e7e631addcd0",
+    "docs/diagnosticsitems_translation.json": "6f02aa21872718ae65a7a352f0dec7bc79ca7e4478e6e45c080af305cc5ddfba",
+    "docs/fuzzybenchmark_translation.json": "277e5536245b7de5f0c5c071a5bfe66db7c54d5c953e43be932f9d3449323e43",
+    "docs/gpuiimagecache_translation.json": "a7768900f18a428833e35ff844971c8fe1566be689bed54ee04609108a7021d8",
+    "docs/uicolor_translation.json": "4f48e3e533f518caca65861c6bb3d85fe424bc4cfd87e98ec058a5961e3f8566",
+    "docs/streamingdiffbench_translation.json": "de3e74f7a0f28c70f7890699e1764ad6d560e3f7f88ad2c69efacdf8173ffaa2",
+    "docs/zedbuild_translation.json": "fd659aa41b0bb50296c46c3f3fb5941055168fe1c69f13ba83d6a8a63ffc7369",
+    "scripts/collect_after800_batch7.py": "6dfaa57895c9e7252ffba39303bc560a230453533e0e8ee93ba056d7ab294d5f",
+    "docs/after800_batch7_selection.json": "e47d1db9ea64e09251b517e1a4e02bb7acf63196b5a936b6104a8067d9bdecd5",
+    "scripts/assemble_after800_batch7_example.py": "6b33c444bd6fe4f3707d8b21f301611076425595fdfefc8a389419b295dc4fc5",
+    "scripts/verify_after800_batch7_publication.py": "fe977bbd5a9ac6a78a003773d927462ab638d63f1a635c0f2da4e2648dc85674",
+    "docs/after800_batch7_selection_proof.json": "ebce3aecddd6a158c52475f021b4f90b3cc1d91e1a473471c1788301044aa21d",
+    "docs/after800_batch7_webhttpclient_validation.json": "1ff2150f0231cc7425f9d5b121105597c8f3c520ca35c39b3f2e2efb8e65a00d",
+    "docs/after800_batch7_toggleheadless_validation.json": "988f035816e18bd07c5d79a74db828cbcb8d95051a4518bd5ceaaf2cc370a95c",
+    "docs/after800_batch7_keymapmigration20250129_validation.json": "94dfeca99c7296f33db1f8effa8edcd58c6f1b8fc8ad2df6a25fda44f929dc22",
+    "docs/after800_batch7_sandboxresolve_validation.json": "90a9a6fc1cb49c6fc0d3e59d124214a64cc053cdaf0f9efb89833a7d62cd8c23",
+    "docs/after800_batch7_uianimation_validation.json": "5d6953245a6e3bff59325db2a5b34a9bf0511e939d154da063163bdf713e2ab1",
+    "docs/after800_batch7_pinnedhost_validation.json": "5d263f94dde8e997480cf1b8493e25b851ef60ef2c3d6a273fc304563d0f7c11",
+    "docs/after800_batch7_agentthreadstore_validation.json": "789e81d066f25972f9ebdf6b2edea24413477f9e4fcadd0c27b083234ff25aeb",
+    "docs/after800_batch7_bashlanguage_validation.json": "1099690e493a6f9154e8d448dd4ab26deddf726553a228c3922e64d3c69aae68",
+    "docs/after800_batch7_uikeybindinghint_validation.json": "1b49e3ede881c29e102df553eed9f82e05a5b0dbc9fe9da1b4d870fa630bb675",
+    "docs/after800_batch7_gitrepositoryselector_validation.json": "7973ca1efb7f467c9742d28487a520fa45542e82819021817dd7c0b1a2e327ef",
+    "docs/after800_batch7_a11yexample_validation.json": "915b4bc4fe48cbc857d9c0129d6d404263e82bccb5ae0596bf5903406cb84172",
+    "docs/after800_batch7_uirightclickmenu_validation.json": "bc5117c8994ea34d835bc2445993db637aa1db43be9b815fee1cb9b920cdbac5",
+    "docs/after800_batch7_movetoapplications_validation.json": "8f35b96f556e852e5f20ffe74c30606ac6076c2993de0b6f36d7d3fa856574e1",
+    "docs/after800_batch7_themecore_validation.json": "11a2c6f7cd68c8d1ef0360497d4686ff1004075e098e3a5ddba6fa711e4bc833",
+    "docs/after800_batch7_diagnosticsitems_validation.json": "d9702b0822c0acb4c418ca69415e1504b41830e0b4a8ea7317a458af7ae00f5a",
+    "docs/after800_batch7_fuzzybenchmark_validation.json": "11a564553f12ae5ade441d9ce84d8b62d55a5c72f45b8dc6047cf3bd99e04171",
+    "docs/after800_batch7_gpuiimagecache_validation.json": "c69e71a63c7cd138c80dd0446102d27ce97a61da0d6705363b5cd236c65fd08e",
+    "docs/after800_batch7_uicolor_validation.json": "2454d2333c833f6c1855eda4a6b8de29a7744e73e430a08ed160fd28d5043cfb",
+    "docs/after800_batch7_streamingdiffbench_validation.json": "21ff25dbe81b842ee4f3b90040f42d3b3d121ea358a244a2254e280a814e509b",
+    "docs/after800_batch7_zedbuild_validation.json": "211c2916dd9edf940672b025d12177b9c7a755373e920e6ab26e58476abe4b78"
+  },
+  "sanitizer_behavior_modules": [
+    "webhttpclient",
+    "toggleheadless",
+    "sandboxresolve",
+    "pinnedhost",
+    "agentthreadstore",
+    "bashlanguage",
+    "uikeybindinghint",
+    "gitrepositoryselector",
+    "a11yexample",
+    "uirightclickmenu",
+    "movetoapplications",
+    "themecore",
+    "diagnosticsitems",
+    "fuzzybenchmark",
+    "gpuiimagecache",
+    "streamingdiffbench",
+    "zedbuild"
+  ]
+}

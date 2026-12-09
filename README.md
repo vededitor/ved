@@ -32,6 +32,31 @@ These concrete application attachments reuse the existing translated Rust logic
 and comments. They do not increase the complete Rust-file coverage counts below
 or claim that every Zed/GPUI service has been attached to the desktop target.
 
+## Twenty-source ownership batch: ranks 927–947
+
+This parallel batch adds **20 previously unclaimed files** from `top1000.txt`.
+The numbers were printed before translation: **927, 928, 929, 931, 932, 933, 934, 935, 936, 937, 938, 939, 940, 941, 942, 943, 944, 945, 946, 947**.
+Rank 930 was excluded because supporting model logic is already translated.
+Source maps cover **232 production functions/declarations, 533 original
+comments and 5,663 production-section Rust lines**.
+
+Validation uses unmodified **V 0.5.3 d5b0a85** with
+`-ownership -gc none -no-skip-unused -W`. All twenty modules compile;
+**94 behavior groups, 23 imported positive ownership controls and
+29 expected ownership rejections** pass their gates. The combined
+twenty-module program and selected resource suites also pass ASAN/UBSan.
+Leak detection is disabled; explicit descriptor, native-release and Arc/Weak
+checks cover selected final-owner paths. Typed adapters identify the missing
+native/sibling services. Current compiler limitations require documented retained
+owners and explicit destruction at several boundaries.
+
+See the [batch guide and complete source table](docs/after800_batch7.md),
+[final validation report](docs/after800_batch7_validation.json),
+[selection proof](docs/after800_batch7_selection_proof.json),
+[toolchain record](docs/after800_batch7_toolchain.md),
+[publication proof](docs/after800_batch7_publication.json), and
+[combined example](examples/after800_batch7/main.v).
+
 ## Twenty-source ownership batch: ranks 907–926
 
 This parallel batch adds **20 previously unclaimed files** from `top1000.txt`,

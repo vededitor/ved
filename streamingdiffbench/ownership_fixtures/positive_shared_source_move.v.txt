@@ -1,0 +1,17 @@
+import streamingdiffbench
+import sync.arc
+
+fn consume(input arc.Arc[streamingdiffbench.Text]) int {
+	mut owner := input
+	length := owner.get().len()
+	owner.drop()
+	return length
+}
+fn main() {
+	text := streamingdiffbench.text('aα🙂z'.to_owned())
+	mut chunks := streamingdiffbench.chunk_text(&text, 2)
+	assert consume(text) == 8
+	assert chunks.at(0).copy_text() == 'aα'
+	assert chunks.at(1).copy_text() == '🙂'
+	chunks.drop()
+}

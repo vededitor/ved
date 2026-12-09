@@ -1,0 +1,13 @@
+import streamingdiffbench
+
+fn main() {
+	text := streamingdiffbench.text('aα🙂z'.to_owned())
+	chunks := streamingdiffbench.chunk_text(&text, 2)
+	assert chunks.len() == 3
+	assert chunks.at(0).copy_text() == 'aα'
+	assert chunks.at(1).copy_text() == '🙂'
+	assert text.get().copy_text() == 'aα🙂z'
+	fixture := streamingdiffbench.EditFixture{name: 'copy', old_text: streamingdiffbench.text('old'.to_owned()), new_text: streamingdiffbench.text('new'.to_owned())}
+	copy := fixture.clone()
+	assert copy.old_text.get().copy_text() == fixture.old_text.get().copy_text()
+}

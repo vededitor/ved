@@ -1,0 +1,15 @@
+import streamingdiffbench
+
+fn consume(chunk streamingdiffbench.TextChunk) int {
+	mut owner := chunk
+	length := owner.len()
+	owner.drop()
+	return length
+}
+fn main() {
+	text := streamingdiffbench.text('aα🙂z'.to_owned())
+	chunks := streamingdiffbench.chunk_text(&text, 2)
+	chunk := chunks.at(0)
+	println(consume(chunk))
+	println(chunk.copy_text())
+}

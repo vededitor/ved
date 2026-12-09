@@ -7,6 +7,18 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def rename_helpers(source, renames):
+    """Rename free helpers, including bare callback references, outside literals."""
+    token = re.compile(r'//[^\n]*|/\*[\s\S]*?\*/|\'(?:\\.|[^\'\\])*\'|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`|\b[A-Za-z_]\w*\b')
+    def replace(match):
+        name = match.group()
+        field_label = re.match(r'\s*:(?!=)', source[match.end():])
+        if name in renames and not field_label and (match.start() == 0 or source[match.start() - 1] != '.'):
+            return renames[name]
+        return name
+    return token.sub(replace, source)
+
+
 def main():
     selection = json.loads((ROOT / 'docs/after800_batch7_selection.json').read_text())
     imports = set()
@@ -27,15 +39,15 @@ def main():
             source = re.sub(r'^import [\w.]+(?: as \w+)?\s*\n', '', source, flags=re.M)
             for alias, name in aliases.items():
                 source = re.sub(r'\b' + re.escape(alias) + r'\.', name + '.', source)
-            # The checked-in controls contain free helper functions. Rename
-            # definitions and calls without replacing names inside test data.
+            # Rename definitions, calls and bare function-pointer callbacks.
+            # String/comment test data retains its exact original spelling.
             functions = re.findall(r'^fn (\w+)(?:\[[^\]]+\])?\(', source, re.M)
             assert 'main' in functions, fixture
             stem = fixture.name.removesuffix('.v.txt')
             prefix = module + '_' + stem
-            for function in functions:
-                renamed = 'exercise_' + prefix if function == 'main' else prefix + '_' + function
-                source = re.sub(r'(?<![\w.])' + re.escape(function) + r'(?=\s*(?:\[|\())', renamed, source)
+            renames = {function: 'exercise_' + prefix if function == 'main'
+                       else prefix + '_' + function for function in functions}
+            source = rename_helpers(source, renames)
             chunks.append('// Rank ' + str(row['rank']) + ': ' + row['source_path']
                 + '\n// Control: ' + fixture.name + '\n' + source.strip())
             calls.append('\texercise_' + prefix + '()')

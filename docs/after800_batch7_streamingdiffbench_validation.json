@@ -1,0 +1,154 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 d5b0a85",
+    "revision": "d5b0a851e03d2dd6c9f8f8db8911af0431a692ae",
+    "upstream_modified": false,
+    "executable_sha256": "9fdd2fc82bb448f3e88834154addb552c76eab8030b1386d62458b2b186a2494"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 946,
+      "module": "streamingdiffbench",
+      "source_path": "crates/streaming_diff/benches/streaming_diff.rs",
+      "source_blob": "3067ba4ee5662656511597edefcd69f85c857a86",
+      "production_functions": 10,
+      "production_comments": 4,
+      "production_lines": 320,
+      "file_sha256": {
+        "streamingdiffbench/bench.v": "f2e6b061865e0033d8f8d3cea583e88832b83405b0e812f0e163da20fc6ed95c",
+        "streamingdiffbench/bench_test.v": "ee657427dec4c68ab9ff53f56fd500a4ddb95cfd1c7dd97e853b12ba66896c3d",
+        "streamingdiffbench/ownership_fixtures/borrowed_chunk_owner_move.v.txt": "93b5fcf7236df6cb7bab853f197f4fb2fb25822ab99b9e9d031beeaa418b7ea7",
+        "streamingdiffbench/ownership_fixtures/moved_chunk.v.txt": "be2a2ff734e7273ad5e123b2d311c2015f021a610847c22e9627df35297d0347",
+        "streamingdiffbench/ownership_fixtures/moved_fixture.v.txt": "93c522eb230e0a22d69137328ce5380db2c6c6dec2824ae62320ae91920c62b7",
+        "streamingdiffbench/ownership_fixtures/positive.v.txt": "40d124f7489fd0ef6762ce2aec00117d1492fe3b439a642eefade8c2904afbdf",
+        "streamingdiffbench/ownership_fixtures/positive_owned_chunk_escape.v.txt": "f38b391b4c5c93ec3eaed92a9db40a45759d34e5a9409a6518462d3a0ae1bc7b",
+        "streamingdiffbench/ownership_fixtures/positive_shared_source_move.v.txt": "0aa973e2b714f0d83942657c10871140346d1b6740ea497bfa754473e4f7abdd",
+        "streamingdiffbench/source_comments.v": "f2a3a0273a3b517734c9e9101fd2356642f16934ccbd146f4940cd1d8600e203"
+      },
+      "checks": [
+        {
+          "label": "streamingdiffbench_production",
+          "exit_code": 0,
+          "seconds": 4.461,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "streamingdiffbench_bench_test_compile",
+          "exit_code": 0,
+          "seconds": 4.883,
+          "log_sha256": "514ac5ee51b1148b092c947b5285cd1fd886f6bfaf4cc7f6137719cd0911b23a"
+        },
+        {
+          "label": "streamingdiffbench_bench_test_run",
+          "exit_code": 0,
+          "seconds": 0.004,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "streamingdiffbench_bench_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 9.385,
+          "log_sha256": "514ac5ee51b1148b092c947b5285cd1fd886f6bfaf4cc7f6137719cd0911b23a"
+        },
+        {
+          "label": "streamingdiffbench_bench_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.039,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "streamingdiffbench_borrowed_chunk_owner_move_compile",
+          "exit_code": 1,
+          "seconds": 0.419,
+          "log_sha256": "92c24eab679d59670cbfe24b8002d0a6f0b6a36d3230b45e1ee8b7e4853ebe0f",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/streamingdiffbench/streamingdiffbench_borrowed_chunk_owner_move.v:8:18: error: cannot move `chunks` because it is borrowed by `borrowed`"
+        },
+        {
+          "label": "streamingdiffbench_moved_chunk_compile",
+          "exit_code": 1,
+          "seconds": 1.121,
+          "log_sha256": "3887fef6d8cdd45f0aa7b102a4f79191868aa920407e8e823a5d72d44ee0dd6f",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/streamingdiffbench/streamingdiffbench_moved_chunk.v:14:10: error: use of moved value: `chunk`; move occurs because `chunk` has type `streamingdiffbench.TextChunk`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "streamingdiffbench_moved_fixture_compile",
+          "exit_code": 1,
+          "seconds": 0.46,
+          "log_sha256": "71174fddf0b6d6f70ffc2231dbdcb5c9dd542b3768cfa5801e7bb59ae2e2ffda",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/streamingdiffbench/streamingdiffbench_moved_fixture.v:7:10: error: use of moved value: `fixture.old_text`; move occurs because `fixture.old_text` has type `arc.Arc[streamingdiffbench.Text]`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "streamingdiffbench_positive_compile",
+          "exit_code": 0,
+          "seconds": 3.637,
+          "log_sha256": "87f3fab188389ed419d85d5e6e48013d13339c1c397b2631c966043be923987d"
+        },
+        {
+          "label": "streamingdiffbench_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "streamingdiffbench_positive_owned_chunk_escape_compile",
+          "exit_code": 0,
+          "seconds": 4.321,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "streamingdiffbench_positive_owned_chunk_escape_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "streamingdiffbench_positive_shared_source_move_compile",
+          "exit_code": 0,
+          "seconds": 6.197,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "streamingdiffbench_positive_shared_source_move_run",
+          "exit_code": 0,
+          "seconds": 0.003,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 8,
+      "local_dependency_sha256": {
+        "streamingdiff/adapters.v": "46e652ce53b0f638cc31c47ac7ab6567f50656f360c0b479a5cb3bf3e7a8f293",
+        "streamingdiff/diff.v": "23c7996d88cda7b7020421ea5799f0dea32c98cbd22577a92a90e554adaba7b9",
+        "streamingdiff/line_diff.v": "38ec22c6177f8b1d31827b4b124595b48cb95d4030d5c9ebc63a0b698998b618",
+        "streamingdiff/source_comments.v": "b749e6d3b2a2da512b9f57085bc2df7dbf5b57ad7c8dbdc8d0cf233a9bd5a767"
+      },
+      "ownership_positive_controls": 3,
+      "ownership_rejections": 3,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch7.py": "4f35a046372aaa53758ce72283dddebe0380f8858d4d7c36e399d96040c73eed",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/streamingdiffbench_translation.json": "de3e74f7a0f28c70f7890699e1764ad6d560e3f7f88ad2c69efacdf8173ffaa2"
+  }
+}

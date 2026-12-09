@@ -54,6 +54,14 @@ problems. Borrowed accessors use current apostrophe lifetime syntax and, where
 needed, an owner with a destructor to make the compiler tie the borrow to its
 source. Per-module adapter guides describe each material API adaptation.
 
+Streaming-diff benchmark chunks retain an Arc owner and expose owned text
+conversion. This prevents a public borrowed slice from escaping or surviving an
+owner move that the current checker did not reject. Keybinding hints render
+through a local borrowed adapter over the sibling's public primitives because
+the sibling's consuming render method omitted receiver destruction in generated
+C. Explicit cleanup and final-owner regressions cover both original and temporary
+values without modifying that sibling or the compiler.
+
 The upstream formatter tool failed to build under this ownership-enabled compiler
 with moved-value errors in `cmd/tools/vfmt.v`. Formatting was maintained directly;
 no formatter success, compiler patch or older-toolchain validation is claimed.
