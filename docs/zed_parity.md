@@ -41,7 +41,7 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | Status bar | 669 border, 670–700, icon buttons, `1:1`, language | Matches on macOS. The edit prediction chevrons differ slightly |
 | Project panel | From 35, root folder row, 26pt rows, indent guides | Matches on macOS. Glyph edges differ slightly |
 | Opening a folder and a file | One tab | Matches |
-| Markdown | Highlighted | Plain |
+| Markdown | Highlighted | Headings match. Emphasis, code spans and links are plain |
 | Glyph rasterization | GPUI glyph atlas | Core Text drawing; antialiased edges differ by up to about 90 levels |
 
 Title-bar labels are 12 points. The project name starts at x 82, after the
