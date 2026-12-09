@@ -885,6 +885,76 @@ int zp_fill_selection(void *handle, double start_y, double line_height, double r
     return 1;
 }
 
+static double round_half_toward_zero(double value);
+
+// GPUI's Window::paint_svg renders an SVG at twice its device size into an
+// alpha mask, and draws it at half that size with its origin rounded to a
+// device pixel. The linear sampler averages each 2x2 block.
+static void draw_icon_mask(ZPHost *host, NSImage *icon, double x, double y, double size,
+                           double r, double g, double b, double a) {
+    CGContextRef canvas = host->canvas;
+    CGAffineTransform to_device = CGContextGetCTM(canvas);
+    double scale = to_device.a;
+    CGRect device = CGRectApplyAffineTransform(drawing_rect(host, x, y, size, size), to_device);
+    double canvas_height = (double)CGBitmapContextGetHeight(canvas);
+    if (canvas_height <= 0) canvas_height = host->height * scale;
+    if (scale <= 0) return;
+    // Snap the bounds' edges in GPUI's top-down device space.
+    double left = round_half_toward_zero(CGRectGetMinX(device));
+    double right = fmax(left, round_half_toward_zero(CGRectGetMaxX(device)));
+    double top = round_half_toward_zero(canvas_height - CGRectGetMaxY(device));
+    double bottom = fmax(top, round_half_toward_zero(canvas_height - CGRectGetMinY(device)));
+    size_t tile_width = (size_t)ceil((right - left) * 2), tile_height = (size_t)ceil((bottom - top) * 2);
+    if (tile_width == 0 || tile_height == 0) return;
+    size_t width = (tile_width + 1) / 2, rows = (tile_height + 1) / 2;
+    double origin_x = round_half_toward_zero((left + right) / 2 - tile_width / 4.0);
+    double origin_top = round_half_toward_zero((top + bottom) / 2 - tile_height / 4.0);
+    CGRect target = CGRectMake(origin_x, canvas_height - origin_top - rows, width, rows);
+    CGColorSpaceRef rgb = CGColorSpaceCreateDeviceRGB();
+    uint8_t *large = calloc(tile_width * tile_height * 4, 1), *bytes = calloc(width * rows, 1);
+    CGContextRef mask = large && bytes ? CGBitmapContextCreate(large, tile_width, tile_height, 8, tile_width * 4, rgb,
+                                                                 kCGImageAlphaPremultipliedLast) : NULL;
+    if (mask) {
+        CGContextSetShouldAntialias(mask, true);
+        CGContextSetInterpolationQuality(mask, kCGInterpolationHigh);
+        [NSGraphicsContext saveGraphicsState];
+        [NSGraphicsContext setCurrentContext:[NSGraphicsContext graphicsContextWithCGContext:mask flipped:NO]];
+        [icon drawInRect:NSMakeRect(0, 0, tile_width, tile_height) fromRect:NSZeroRect operation:NSCompositingOperationSourceOver fraction:1];
+        [NSGraphicsContext restoreGraphicsState];
+        CGContextRelease(mask);
+        for (size_t row = 0; row < rows; row++) {
+            for (size_t column = 0; column < width; column++) {
+                unsigned sum = 0;
+                for (size_t dy = 0; dy < 2; dy++) {
+                    for (size_t dx = 0; dx < 2; dx++) {
+                        size_t sy = row * 2 + dy, sx = column * 2 + dx;
+                        if (sy < tile_height && sx < tile_width) sum += large[(sy * tile_width + sx) * 4 + 3];
+                    }
+                }
+                bytes[row * width + column] = (uint8_t)((sum + 2) / 4);
+            }
+        }
+        CGColorSpaceRef gray = CGColorSpaceCreateDeviceGray();
+        CGDataProviderRef provider = CGDataProviderCreateWithData(NULL, bytes, width * rows, NULL);
+        CGImageRef image = CGImageCreate(width, rows, 8, 8, width, gray, kCGImageAlphaNone, provider, NULL, false,
+                                         kCGRenderingIntentDefault);
+        if (image) {
+            CGRect user = CGRectApplyAffineTransform(target, CGAffineTransformInvert(to_device));
+            CGContextSaveGState(canvas);
+            CGContextClipToMask(canvas, user, image);
+            CGContextSetRGBFillColor(canvas, r, g, b, a);
+            CGContextFillRect(canvas, user);
+            CGContextRestoreGState(canvas);
+            CGImageRelease(image);
+        }
+        CGDataProviderRelease(provider);
+        CGColorSpaceRelease(gray);
+    }
+    CGColorSpaceRelease(rgb);
+    free(large);
+    free(bytes);
+}
+
 int zp_draw_sidebar_icon(void *handle, const char *name, const uint8_t *svg, int len,
                          double x, double y, double r, double g, double b, double a) {
     return zp_draw_icon(handle, name, svg, len, x, y, 16, r, g, b, a);
@@ -905,19 +975,7 @@ int zp_draw_icon(void *handle, const char *name, const uint8_t *svg, int len,
             host.sidebarIcons[key] = icon;
         }
 
-        CGContextRef canvas = host->canvas;
-        CGRect rect = drawing_rect(host, x, y, size, size);
-        CGContextSaveGState(canvas);
-        CGContextBeginTransparencyLayerWithRect(canvas, rect, NULL);
-        [NSGraphicsContext saveGraphicsState];
-        [NSGraphicsContext setCurrentContext:[NSGraphicsContext graphicsContextWithCGContext:canvas flipped:NO]];
-        [icon drawInRect:rect fromRect:NSZeroRect operation:NSCompositingOperationSourceOver fraction:1];
-        [NSGraphicsContext restoreGraphicsState];
-        CGContextSetBlendMode(canvas, kCGBlendModeSourceIn);
-        CGContextSetRGBFillColor(canvas, r, g, b, a);
-        CGContextFillRect(canvas, rect);
-        CGContextEndTransparencyLayer(canvas);
-        CGContextRestoreGState(canvas);
+        draw_icon_mask(host, icon, x, y, size, r, g, b, a);
     }
     return 1;
 }
