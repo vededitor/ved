@@ -129,6 +129,9 @@ fn start() ! {
 	for path_index in 0 .. paths.len {
 		if path_index != first_file { editor.open_path(paths[path_index].clone())! }
 	}
+	// Opening a folder focuses its project panel. As in Zed, a file argument
+	// keeps the keyboard in the document.
+	if first_is_file { editor.focus_document() }
 	if render_path.len > 0 {
 		editor.frame()!
 		editor.window.save_png(&render_path)!

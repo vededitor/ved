@@ -86,7 +86,9 @@ wait_for_file_bytes() {
 }
 xdotool windowfocus --sync "$window_id"
 wait_for_tab peer.txt
-xdotool key --clearmodifiers ctrl+shift+e Return
+# A file argument starts in the document. The first Ctrl+Shift+E focuses the
+# project; the second hides it and returns to the document.
+xdotool key --clearmodifiers ctrl+shift+e ctrl+shift+e Return
 wait_for_tab 'peer.txt *'
 xdotool key --clearmodifiers ctrl+1
 wait_for_tab roundtrip.txt

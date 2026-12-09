@@ -173,7 +173,8 @@ fn (mut editor Editor) focus_project() {
 	editor.needs_redraw = true
 }
 
-fn (mut editor Editor) focus_document() {
+// focus_document moves keyboard focus from the project panel to the document.
+pub fn (mut editor Editor) focus_document() {
 	if editor.project.focused {
 		editor.project.focused = false
 		editor.changed()
