@@ -38,7 +38,7 @@ make V_COMPILER="$PWD/build/toolchain/v/v"
 
 The build uses Clang on macOS and `cc` on Linux; `CC` selects another compiler.
 TinyCC cannot compile UI2's Objective-C window backend. The build first makes
-`build/libzed-ui2.dylib` (`libzed-ui2.so` on Linux) from pinned upstream UI2,
+`build/libzed-ui2.dylib` (`libzed-ui2.so` on Linux) from latest upstream UI2,
 then the ownership-checked editor. Keep the library next to
 `build/zed-editor`. The library is built by a production V compiler without the
 ownership checker. `scripts/select_v.sh --values` builds one from the managed
@@ -1040,13 +1040,17 @@ The library has its own V runtime and Boehm collector, and links with
 `-Bsymbolic` on Linux. The editor stays an ownership build without a collector.
 Only plain C data crosses [`ui2host.h`](../ui2host/ui2host.h).
 
-`scripts/install_ui2.sh` installs upstream UI2 at a pinned revision under
-`build/ui2-modules`; `~/.vmodules` is not used.
+`scripts/install_ui2.sh` follows upstream UI2's default branch on every build,
+like the managed V checkout, under `build/ui2-modules`. The build prints the
+revision it used. Set `ZED_UI2_SOURCE` to fetch from another repository;
+`~/.vmodules` is not used.
 
 The migration was validated with unmodified V 0.5.3 at
 `4da86eda90a25cf45c0c58a61ef5e8c2a63ea63b`, built with `-prod -d ownership` for
 the editor and with `-prod -prealloc` for `libzed-ui2`, and UI2 at
-`2be17ed7338870077feaea3c78ceac638f4f99d2`. On macOS, `test_editor_app.sh` and
+`2be17ed7338870077feaea3c78ceac638f4f99d2`. The suite, host tests and 2×
+capture comparison were rerun with UI2 `5712d312ecd8377351da8921932124a306ec7bea`.
+On macOS, `test_editor_app.sh` and
 the host tests passed. A 2× gg recorder capture matched the raster, and
 in-process AppKit input checked typing, Return, arrow keys, the Command Palette,
 the dirty-close sheet, Escape and Command-Q. On Linux arm64 with Xvfb and Mesa,
