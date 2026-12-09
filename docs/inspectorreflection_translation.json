@@ -1,0 +1,239 @@
+{
+  "module": "inspectorreflection",
+  "rank": 905,
+  "source_path": "crates/gpui_macros/src/derive_inspector_reflection.rs",
+  "source_blob": "bd1b09ae3be137b5844039260fa5b737de6c7515",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      305
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "derive_inspector_reflection",
+      "rust_owner": "free",
+      "source_line": 14,
+      "file": "inspectorreflection/reflection.v",
+      "symbols": [
+        "derive_inspector_reflection"
+      ]
+    },
+    {
+      "rust": "generate_reflected_trait",
+      "rust_owner": "free",
+      "source_line": 40,
+      "file": "inspectorreflection/reflection.v",
+      "symbols": [
+        "generate_reflected_trait"
+      ]
+    },
+    {
+      "rust": "methods",
+      "rust_owner": "free",
+      "source_line": 142,
+      "file": "inspectorreflection/reflection.v",
+      "symbols": [
+        "methods"
+      ]
+    },
+    {
+      "rust": "find_method",
+      "rust_owner": "free",
+      "source_line": 149,
+      "file": "inspectorreflection/reflection.v",
+      "symbols": [
+        "find_method"
+      ]
+    },
+    {
+      "rust": "extract_doc_comment",
+      "rust_owner": "free",
+      "source_line": 159,
+      "file": "inspectorreflection/reflection.v",
+      "symbols": [
+        "extract_doc_comment"
+      ]
+    },
+    {
+      "rust": "extract_cfg_attributes",
+      "rust_owner": "free",
+      "source_line": 181,
+      "file": "inspectorreflection/reflection.v",
+      "symbols": [
+        "extract_cfg_attributes"
+      ]
+    },
+    {
+      "rust": "is_called_from_gpui_crate",
+      "rust_owner": "free",
+      "source_line": 189,
+      "file": "inspectorreflection/reflection.v",
+      "symbols": [
+        "is_called_from_gpui_crate"
+      ]
+    },
+    {
+      "rust": "visit_item_trait_mut",
+      "rust_owner": "impl VisitMut for MacroExpander",
+      "source_line": 198,
+      "file": "inspectorreflection/reflection.v",
+      "symbols": [
+        "visit_item_trait_mut"
+      ]
+    },
+    {
+      "rust": "try_expand_macro",
+      "rust_owner": "free",
+      "source_line": 228,
+      "file": "inspectorreflection/reflection.v",
+      "symbols": [
+        "try_expand_macro"
+      ]
+    },
+    {
+      "rust": "path_to_string",
+      "rust_owner": "free",
+      "source_line": 285,
+      "file": "inspectorreflection/reflection.v",
+      "symbols": [
+        "path_to_string"
+      ]
+    },
+    {
+      "rust": "parse_expanded_items",
+      "rust_owner": "free",
+      "source_line": 293,
+      "file": "inspectorreflection/reflection.v",
+      "symbols": [
+        "parse_expanded_items"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Implements `#[derive_inspector_reflection]` macro to provide runtime access to trait methods"
+    },
+    {
+      "source_line": 2,
+      "text": "//! that have the shape `fn method(self) -> Self`. This code was generated using Zed Agent with Claude Opus 4."
+    },
+    {
+      "source_line": 17,
+      "text": "// First, expand any macros in the trait"
+    },
+    {
+      "source_line": 33,
+      "text": "// Now process the expanded trait"
+    },
+    {
+      "source_line": 44,
+      "text": "// Determine if we're being called from within the gpui crate"
+    },
+    {
+      "source_line": 52,
+      "text": "// Collect method information for methods of form fn name(self) -> Self or fn name(mut self) -> Self"
+    },
+    {
+      "source_line": 59,
+      "text": "// Check if method has self or mut self receiver"
+    },
+    {
+      "source_line": 66,
+      "text": "// Check if method returns Self"
+    },
+    {
+      "source_line": 74,
+      "text": "// Check if method has exactly one parameter (self or mut self)"
+    },
+    {
+      "source_line": 77,
+      "text": "// Include methods of form fn name(self) -> Self or fn name(mut self) -> Self"
+    },
+    {
+      "source_line": 78,
+      "text": "// This includes methods with default implementations"
+    },
+    {
+      "source_line": 80,
+      "text": "// Extract documentation and cfg attributes"
+    },
+    {
+      "source_line": 88,
+      "text": "// Generate the reflection module name"
+    },
+    {
+      "source_line": 94,
+      "text": "// Generate wrapper functions for each method"
+    },
+    {
+      "source_line": 95,
+      "text": "// These wrappers use type erasure to allow runtime invocation"
+    },
+    {
+      "source_line": 113,
+      "text": "// Generate method info entries"
+    },
+    {
+      "source_line": 132,
+      "text": "// Generate the complete output"
+    },
+    {
+      "source_line": 136,
+      "text": "/// Implements function reflection"
+    },
+    {
+      "source_line": 142,
+      "text": "/// Get all reflectable methods for a concrete type implementing the trait"
+    },
+    {
+      "source_line": 149,
+      "text": "/// Find a method by name for a concrete type implementing the trait"
+    },
+    {
+      "source_line": 190,
+      "text": "// Check if we're being called from within the gpui crate by examining the call site"
+    },
+    {
+      "source_line": 191,
+      "text": "// This is a heuristic approach - we check if the current crate name is \"gpui\""
+    },
+    {
+      "source_line": 205,
+      "text": "// Try to expand known macros"
+    },
+    {
+      "source_line": 209,
+      "text": "// Keep unknown macros as-is"
+    },
+    {
+      "source_line": 219,
+      "text": "// Rebuild the items list with expanded content first, then original items"
+    },
+    {
+      "source_line": 223,
+      "text": "// Continue visiting"
+    },
+    {
+      "source_line": 231,
+      "text": "// Check if this is one of our known style macros"
+    },
+    {
+      "source_line": 234,
+      "text": "// Handle the known macros by calling their implementations"
+    },
+    {
+      "source_line": 296,
+      "text": "// Try to parse the expanded tokens as trait items"
+    },
+    {
+      "source_line": 297,
+      "text": "// We need to wrap them in a dummy trait to parse properly"
+    }
+  ],
+  "integration_boundaries": [
+    "Typed syn parsing/AST printing and heck name conversion; sibling style macro expansion. The V generator emits the original Rust token contract."
+  ]
+}

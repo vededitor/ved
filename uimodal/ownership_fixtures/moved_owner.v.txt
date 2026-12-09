@@ -1,0 +1,8 @@
+import uimodal
+fn main() {
+ owner := uimodal.new('modal'.to_owned(), none)
+ moved := owner.show_dismiss(true)
+ theme := uimodal.Theme{}
+ _ = moved.render(&theme)
+ _ = owner.render(&theme)
+}

@@ -1,0 +1,327 @@
+{
+  "module": "uiavatar",
+  "rank": 900,
+  "source_path": "crates/ui/src/components/avatar.rs",
+  "source_blob": "aed539b21e32840f0f99ec3f0a26e3683bf279a2",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "translated",
+  "production_ranges": [
+    [
+      1,
+      316
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl Avatar",
+      "source_line": 26,
+      "file": "uiavatar/avatar.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "grayscale",
+      "rust_owner": "impl Avatar",
+      "source_line": 36,
+      "file": "uiavatar/avatar.v",
+      "symbols": [
+        "Avatar.grayscale"
+      ]
+    },
+    {
+      "rust": "border_color",
+      "rust_owner": "impl Avatar",
+      "source_line": 50,
+      "file": "uiavatar/avatar.v",
+      "symbols": [
+        "Avatar.border_color"
+      ]
+    },
+    {
+      "rust": "size",
+      "rust_owner": "impl Avatar",
+      "source_line": 60,
+      "file": "uiavatar/avatar.v",
+      "symbols": [
+        "Avatar.size"
+      ]
+    },
+    {
+      "rust": "indicator",
+      "rust_owner": "impl Avatar",
+      "source_line": 66,
+      "file": "uiavatar/avatar.v",
+      "symbols": [
+        "Avatar.indicator"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl RenderOnce for Avatar",
+      "source_line": 74,
+      "file": "uiavatar/avatar.v",
+      "symbols": [
+        "Avatar.render"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl AvatarAudioStatusIndicator",
+      "source_line": 129,
+      "file": "uiavatar/avatar.v",
+      "symbols": [
+        "new_audio_indicator"
+      ]
+    },
+    {
+      "rust": "tooltip",
+      "rust_owner": "impl AvatarAudioStatusIndicator",
+      "source_line": 137,
+      "file": "uiavatar/avatar.v",
+      "symbols": [
+        "AvatarAudioStatusIndicator.tooltip"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl RenderOnce for AvatarAudioStatusIndicator",
+      "source_line": 145,
+      "file": "uiavatar/avatar.v",
+      "symbols": [
+        "AvatarAudioStatusIndicator.render"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl AvatarAvailabilityIndicator",
+      "source_line": 196,
+      "file": "uiavatar/avatar.v",
+      "symbols": [
+        "new_availability_indicator"
+      ]
+    },
+    {
+      "rust": "avatar_size",
+      "rust_owner": "impl AvatarAvailabilityIndicator",
+      "source_line": 205,
+      "file": "uiavatar/avatar.v",
+      "symbols": [
+        "AvatarAvailabilityIndicator.avatar_size"
+      ]
+    },
+    {
+      "rust": "border_color",
+      "rust_owner": "impl AvatarAvailabilityIndicator",
+      "source_line": 211,
+      "file": "uiavatar/avatar.v",
+      "symbols": [
+        "AvatarAvailabilityIndicator.border_color"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl RenderOnce for AvatarAvailabilityIndicator",
+      "source_line": 218,
+      "file": "uiavatar/avatar.v",
+      "symbols": [
+        "AvatarAvailabilityIndicator.render"
+      ]
+    },
+    {
+      "rust": "scope",
+      "rust_owner": "impl Component for Avatar",
+      "source_line": 249,
+      "file": "uiavatar/avatar.v",
+      "symbols": [
+        "scope"
+      ]
+    },
+    {
+      "rust": "description",
+      "rust_owner": "impl Component for Avatar",
+      "source_line": 253,
+      "file": "uiavatar/avatar.v",
+      "symbols": [
+        "description"
+      ]
+    },
+    {
+      "rust": "preview",
+      "rust_owner": "impl Component for Avatar",
+      "source_line": 257,
+      "file": "uiavatar/avatar.v",
+      "symbols": [
+        "preview"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 6,
+      "text": "/// An element that renders a user avatar with customizable appearance options."
+    },
+    {
+      "source_line": 7,
+      "text": "///"
+    },
+    {
+      "source_line": 8,
+      "text": "/// # Examples"
+    },
+    {
+      "source_line": 9,
+      "text": "///"
+    },
+    {
+      "source_line": 10,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 11,
+      "text": "/// use ui::Avatar;"
+    },
+    {
+      "source_line": 12,
+      "text": "///"
+    },
+    {
+      "source_line": 13,
+      "text": "/// Avatar::new(\"path/to/image.png\")"
+    },
+    {
+      "source_line": 14,
+      "text": "///     .grayscale(true)"
+    },
+    {
+      "source_line": 15,
+      "text": "///     .border_color(gpui::red());"
+    },
+    {
+      "source_line": 16,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 26,
+      "text": "/// Creates a new avatar element with the specified image source."
+    },
+    {
+      "source_line": 36,
+      "text": "/// Applies a grayscale filter to the avatar image."
+    },
+    {
+      "source_line": 37,
+      "text": "///"
+    },
+    {
+      "source_line": 38,
+      "text": "/// # Examples"
+    },
+    {
+      "source_line": 39,
+      "text": "///"
+    },
+    {
+      "source_line": 40,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 41,
+      "text": "/// use ui::Avatar;"
+    },
+    {
+      "source_line": 42,
+      "text": "///"
+    },
+    {
+      "source_line": 43,
+      "text": "/// let avatar = Avatar::new(\"path/to/image.png\").grayscale(true);"
+    },
+    {
+      "source_line": 44,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 50,
+      "text": "/// Sets the border color of the avatar."
+    },
+    {
+      "source_line": 51,
+      "text": "///"
+    },
+    {
+      "source_line": 52,
+      "text": "/// This might be used to match the border to the background color of"
+    },
+    {
+      "source_line": 53,
+      "text": "/// the parent element to create the illusion of cropping another"
+    },
+    {
+      "source_line": 54,
+      "text": "/// shape underneath (for example in face piles.)"
+    },
+    {
+      "source_line": 60,
+      "text": "/// Size overrides the avatar size. By default they are 1rem."
+    },
+    {
+      "source_line": 66,
+      "text": "/// Sets the current indicator to be displayed on the avatar, if any."
+    },
+    {
+      "source_line": 111,
+      "text": "/// The audio status of an player, for use in representing"
+    },
+    {
+      "source_line": 112,
+      "text": "/// their status visually on their avatar."
+    },
+    {
+      "source_line": 115,
+      "text": "/// The player's microphone is muted."
+    },
+    {
+      "source_line": 117,
+      "text": "/// The player's microphone is muted, and collaboration audio is disabled."
+    },
+    {
+      "source_line": 121,
+      "text": "/// An indicator that shows the audio status of a player."
+    },
+    {
+      "source_line": 129,
+      "text": "/// Creates a new `AvatarAudioStatusIndicator`"
+    },
+    {
+      "source_line": 137,
+      "text": "/// Sets the tooltip for the indicator."
+    },
+    {
+      "source_line": 180,
+      "text": "/// Represents the availability status of a collaborator."
+    },
+    {
+      "source_line": 187,
+      "text": "/// Represents the availability and presence status of a collaborator."
+    },
+    {
+      "source_line": 196,
+      "text": "/// Creates a new indicator"
+    },
+    {
+      "source_line": 205,
+      "text": "/// Sets the size of the [`Avatar`](crate::Avatar) this indicator appears on."
+    },
+    {
+      "source_line": 221,
+      "text": "// HACK: non-integer sizes result in oval indicators."
+    },
+    {
+      "source_line": 247,
+      "text": "// View this component preview using `workspace: open component-preview`"
+    }
+  ],
+  "ownership": "Builders consume owning payloads; rendering transfers children/native Arc leases; callback invocation borrows owned callback payloads."
+}

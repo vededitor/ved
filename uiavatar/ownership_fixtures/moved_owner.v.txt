@@ -1,0 +1,8 @@
+import uiavatar
+fn main() {
+ source := uiavatar.image_uri('avatar.png'.to_owned())
+ avatar := uiavatar.new(source)
+ theme := uiavatar.Theme{}
+ _ = avatar.render(&theme)
+ _ = uiavatar.new(source).render(&theme)
+}

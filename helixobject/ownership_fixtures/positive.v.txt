@@ -1,0 +1,10 @@
+module main
+import helixobject
+fn main() {
+	owner := helixobject.snapshot('owned display'.to_owned(), 1)
+	view := owner.text()
+	assert *view == 'owned display'
+	object := helixobject.VimObject{kind: .word, ignore_punctuation: true}
+	converted := object.to_helix_object() or { panic('missing word') }
+	assert converted.kind == .word && converted.ignore_punctuation
+}

@@ -1,0 +1,8 @@
+module main
+import inspectorreflection
+fn consume(tokens inspectorreflection.TokenStream) { assert tokens.text.len > 0 }
+fn main() {
+	tokens := inspectorreflection.TokenStream{text: 'owned tokens'.to_owned()}
+	consume(tokens)
+	println(tokens.text)
+}

@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 cd4d5e1",
+    "revision": "cd4d5e103842111e1f0c6f21e4f653c71c4e7b2d",
+    "upstream_modified": false,
+    "executable_sha256": "8d28a849d7fdcc7eff20ef1b9ec8ac3de8aec4c3fae282d83601094f942c0736"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 905,
+      "module": "inspectorreflection",
+      "source_path": "crates/gpui_macros/src/derive_inspector_reflection.rs",
+      "source_blob": "bd1b09ae3be137b5844039260fa5b737de6c7515",
+      "production_functions": 11,
+      "production_comments": 30,
+      "production_lines": 305,
+      "file_sha256": {
+        "inspectorreflection/behavior_test.v": "76e5a3a7b4972cbf03054e3b90c076c3db993f5e71600840eb14804398a068bb",
+        "inspectorreflection/ownership_fixtures/positive.v.txt": "3852a8f3152cf9c149598492a1c52e480448a8834033cb6388b17459f9763813",
+        "inspectorreflection/ownership_fixtures/token_move.v.txt": "4b4565b626657a9ecd6a25623eba8b78a696eb494238ebc2bffb4ad83848cd4b",
+        "inspectorreflection/reflection.v": "723f8e2a93a9efaee7d19f3b35e286dfcd82fe04c9d818ec6dcd20cfa0e1275f",
+        "inspectorreflection/source_comments.v": "7c58868e614770f56bdc318e82e692bf0e3baa510e0cf4257ed6ca08b15493aa"
+      },
+      "checks": [
+        {
+          "label": "inspectorreflection_production",
+          "exit_code": 0,
+          "seconds": 3.369,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "inspectorreflection_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 3.094,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "inspectorreflection_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "inspectorreflection_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 6.297,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "inspectorreflection_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.008,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "inspectorreflection_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.55,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "inspectorreflection_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "inspectorreflection_token_move_compile",
+          "exit_code": 1,
+          "seconds": 0.328,
+          "log_sha256": "b479ee39495ebcd46dab787e1ea5cc5e1da1fde207a01d4b922d2389b364dc81",
+          "expected_ownership_diagnostic": "build/after800_batch5_validation/inspectorreflection/inspectorreflection_token_move.v:7:10: error: use of moved value: `tokens.text`; move occurs because `tokens.text` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch5.py": "82d7bf75615a662494a7a9db096d8098ec9e08ab8210656d2a44535e31afd4d2",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/inspectorreflection_translation.json": "740e9678d180d4ce3bb3fb653a283ee80ed150f5cc8444b5d4aef920cfc7ce6e"
+  }
+}

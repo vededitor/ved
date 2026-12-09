@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 cd4d5e1",
+    "revision": "cd4d5e103842111e1f0c6f21e4f653c71c4e7b2d",
+    "upstream_modified": false,
+    "executable_sha256": "8d28a849d7fdcc7eff20ef1b9ec8ac3de8aec4c3fae282d83601094f942c0736"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 897,
+      "module": "helixobject",
+      "source_path": "crates/vim/src/helix/object.rs",
+      "source_blob": "263e8cc2c123336b72432691e7a72078137ce4e8",
+      "production_functions": 9,
+      "production_comments": 8,
+      "production_lines": 139,
+      "file_sha256": {
+        "helixobject/behavior_test.v": "a09e101b04d0183e47009b29ff49c59871e8e5dae3f0d4429357838abb7c3d26",
+        "helixobject/object.v": "41ccccccf7e19a1995bced8cd555b40a4cb3a255e1091a9eb87222dc2cf42911",
+        "helixobject/ownership_fixtures/moved_snapshot.v.txt": "df420e94ac8a32b12e0c7e831ecd2c3420ca5a699c6bad19414c320abb40bdc3",
+        "helixobject/ownership_fixtures/positive.v.txt": "691e41b3f545e2cf9b2b5541dd09eb4e3801108ef517763ccd9404d726ff27bd",
+        "helixobject/source_comments.v": "7885ef919b92fa7d573a4af1d8d73b60f6975e7cf27a6a7ab42daaed949e41d9"
+      },
+      "checks": [
+        {
+          "label": "helixobject_production",
+          "exit_code": 0,
+          "seconds": 1.922,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "helixobject_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 2.476,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "helixobject_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "helixobject_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 4.975,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "helixobject_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "helixobject_moved_snapshot_compile",
+          "exit_code": 1,
+          "seconds": 0.624,
+          "log_sha256": "b34e78a4bdbe636acf5600c2259f5d017be6ba863b0fd560e11689a3e09db44b",
+          "expected_ownership_diagnostic": "build/after800_batch5_validation/helixobject/helixobject_moved_snapshot.v:7:10: error: use of moved value: `owner`; move occurs because `owner` has type `helixobject.DisplaySnapshot`, which does not implement `Copy`; value moved to `moved`; consider cloning the value"
+        },
+        {
+          "label": "helixobject_positive_compile",
+          "exit_code": 0,
+          "seconds": 1.736,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "helixobject_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch5.py": "82d7bf75615a662494a7a9db096d8098ec9e08ab8210656d2a44535e31afd4d2",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/helixobject_translation.json": "7d6268fd90db04e4daa2779de6f89464cec704a75a89f2edfa65fce5e76e56f3"
+  }
+}

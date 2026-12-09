@@ -1,0 +1,9 @@
+module main
+import inspectorreflection
+fn main() {
+	attributes := [inspectorreflection.Attribute{path: ['doc'], name_value: true, literal_string: true, value: ' borrowed'}]
+	assert inspectorreflection.extract_doc_comment(&attributes) or { panic('missing docs') } == 'borrowed'
+	assert attributes.len == 1
+	result := inspectorreflection.error_to_stream('owned error'.to_owned())
+	assert result.text == 'compile_error!("owned error");'
+}

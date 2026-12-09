@@ -1,0 +1,112 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 cd4d5e1",
+    "revision": "cd4d5e103842111e1f0c6f21e4f653c71c4e7b2d",
+    "upstream_modified": false,
+    "executable_sha256": "8d28a849d7fdcc7eff20ef1b9ec8ac3de8aec4c3fae282d83601094f942c0736"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 900,
+      "module": "uiavatar",
+      "source_path": "crates/ui/src/components/avatar.rs",
+      "source_blob": "aed539b21e32840f0f99ec3f0a26e3683bf279a2",
+      "production_functions": 16,
+      "production_comments": 41,
+      "production_lines": 316,
+      "file_sha256": {
+        "uiavatar/avatar.v": "44518da510c150fbf0787f58585fd1da2a70c1a6f4729d6d3ad486be6ddecccf",
+        "uiavatar/behavior_test.v": "98fd956941ce40cb175dd1ea2c73b8c98324355285b974cb1d51da5f4c4735e5",
+        "uiavatar/ownership_fixtures/moved_owner.v.txt": "9aeaa92f9f54ad6bc29f76e6d201315a5808dca93237c5d8e5cf97fb8101a323",
+        "uiavatar/ownership_fixtures/positive.v.txt": "b6beef1913bf2452f0a5589b46ae2383895aee3ef1211f02bdf417911668ec92",
+        "uiavatar/source_comments.v": "6341b0b02b3dee6715f7128dcdcbcfcf6be2cbfca1e8902496fa0e206b232490"
+      },
+      "checks": [
+        {
+          "label": "uiavatar_production",
+          "exit_code": 0,
+          "seconds": 3.225,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uiavatar_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 2.949,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uiavatar_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uiavatar_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 5.821,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uiavatar_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.006,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uiavatar_moved_owner_compile",
+          "exit_code": 1,
+          "seconds": 0.325,
+          "log_sha256": "c757a54ea8e0a9bf5fcfeec3c43c407130aa21047666b4b153408f696f681c1f",
+          "expected_ownership_diagnostic": "build/after800_batch5_validation/uiavatar/uiavatar_moved_owner.v:7:19: error: use of moved value: `source`; move occurs because `source` has type `uiavatar.ImageSource`, which does not implement `Copy`; value moved into function `uiavatar.new`; consider cloning the value"
+        },
+        {
+          "label": "uiavatar_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.911,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uiavatar_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {
+        "gpuicolor/color.v": "db6efbe845eb42a6b6804a46e0c0421c22add8b8628fe5d829997bcddefec18e",
+        "gpuicolor/source_comments.v": "43ed58a4d40adb25c30d3eee38857105b844ee8466070c8542ca82d10ca72965",
+        "uiicon/icon.v": "62bca1d57c96a578206d7dde0094dcbffb2bfbeed8ef99d958df37e75b6740c6",
+        "uiicon/source_comments.v": "cd9c8da4565b370609bb7bd6d65187e0af1e9df713eb6881065b5bbac43e0935"
+      },
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch5.py": "82d7bf75615a662494a7a9db096d8098ec9e08ab8210656d2a44535e31afd4d2",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/uiavatar_translation.json": "e20dcbd94b26957a3146fe61b1cd467c35bb9c1ec146a7eb9e514acce20bb960"
+  }
+}

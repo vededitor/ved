@@ -1,0 +1,6 @@
+import uimodal
+fn main() {
+ theme := uimodal.Theme{}
+ view := uimodal.new('modal'.to_owned(), none).header(uimodal.new_header().headline('Title'.to_owned())).section(uimodal.new_section()).render(&theme)
+ assert view.id == 'modal' && view.children[1].children.len == 1
+}

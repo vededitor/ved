@@ -1,0 +1,6 @@
+import uiavatar
+fn main() {
+ theme := uiavatar.Theme{}
+ view := uiavatar.new(uiavatar.image_uri('avatar.png'.to_owned())).grayscale(true).render(&theme)
+ assert view.children[0].grayscale
+}
