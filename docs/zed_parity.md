@@ -190,3 +190,8 @@ Icon buttons follow Zed's `ButtonLike` at its default size: a hovered,
 enabled button fills a 22-point square with 2-point corners in
 `ghost_element.hover`. This comes from Zed's source; the capture harness
 does not move the pointer, and Zed ignored its injected key events.
+
+Button tooltips use the titles from Zed's source, such as Go Back, Split
+Pane, Buffer Search and Project Panel, after GPUI's 500 ms delay. They are
+drawn like Zed's `tooltip_container` on an elevated surface. Zed also shows
+each action's key binding, which zed.v does not yet.
