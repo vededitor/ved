@@ -1,0 +1,11 @@
+module main
+import snippetcore
+fn parsed_local() snippetcore.Snippet {
+	source := r'${1:β}end'.to_owned()
+	return snippetcore.parse(&source) or { panic(err) }
+}
+fn main() {
+	value := parsed_local()
+	assert value.text == 'βend'
+	assert value.tabstops[0].ranges[0].end == 2
+}

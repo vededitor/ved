@@ -1,0 +1,180 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 cd4d5e1",
+    "revision": "cd4d5e103842111e1f0c6f21e4f653c71c4e7b2d",
+    "upstream_modified": false,
+    "executable_sha256": "8d28a849d7fdcc7eff20ef1b9ec8ac3de8aec4c3fae282d83601094f942c0736"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 883,
+      "module": "snippetcore",
+      "source_path": "crates/snippet/src/snippet.rs",
+      "source_blob": "6674834e969d3d171395a1e1121cf20eb2980232",
+      "production_functions": 5,
+      "production_comments": 4,
+      "production_lines": 198,
+      "file_sha256": {
+        "snippetcore/behavior_test.v": "71c6f940b2043e2ec5685ad52f3feb009e173afe7682e6a08e75446376f967f8",
+        "snippetcore/ownership_fixtures/moved_snippet.v.txt": "a2d93b56725741cbf6649ef97f242b48d3b4de44032683a3f142dc89e9a1df03",
+        "snippetcore/ownership_fixtures/positive.v.txt": "f6f101639cc744f4f55a33283e8f47dfd57788b1d6727ed73c86a74b1642496e",
+        "snippetcore/parser.v": "b55cd68f79154541d2ff10adec7c58fb93d2479f252a25e1971906b8908ebaa7",
+        "snippetcore/source_comments.v": "17c980a5e2d71ce355d25d94754af24671ef3ee7ef1d90e0392708d9cd33c037"
+      },
+      "checks": [
+        {
+          "label": "snippetcore_production",
+          "exit_code": 0,
+          "seconds": 2.136,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "snippetcore_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 2.638,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "snippetcore_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "snippetcore_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 4.877,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "snippetcore_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.008,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "snippetcore_moved_snippet_compile",
+          "exit_code": 1,
+          "seconds": 0.311,
+          "log_sha256": "bb347ba88bbbec1a9904934599eef5dd1d1e5837651064ef6e6372a1aec953a4",
+          "expected_ownership_diagnostic": "build/after800_batch5_validation/editreindent_snippetcore/snippetcore_moved_snippet.v:8:10: error: use of moved value: `value`; move occurs because `value` has type `snippetcore.Snippet`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "snippetcore_positive_compile",
+          "exit_code": 0,
+          "seconds": 1.91,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "snippetcore_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 885,
+      "module": "editreindent",
+      "source_path": "crates/agent/src/tools/edit_session/reindent.rs",
+      "source_blob": "ed4066e30d26a61a9ad6d0fafe37abe9ab1c94db",
+      "production_functions": 8,
+      "production_comments": 22,
+      "production_lines": 158,
+      "file_sha256": {
+        "editreindent/behavior_test.v": "ccb0b1f4d46cc42fc0a462db4f6f1d0e8d61ce92c8cf83f130d8160e4d84b008",
+        "editreindent/ownership_fixtures/moved_reindenter.v.txt": "d886fbebf72a21348de46eda9f3b032b032f866194b1e076fffb7f08dbcd3050",
+        "editreindent/ownership_fixtures/positive.v.txt": "3ee9f03fc452ac9f36adf0387086df38bb8d6a2788d54ceb7a351f540781ef00",
+        "editreindent/reindent.v": "1096c82480730ebeb715d6456c5f35469f87114f0eb62e23f8d736013bf91138",
+        "editreindent/source_comments.v": "727e217b8d52aaa8bdd2a65fe88c20951c6fee9d9ff21e9010b4abb68f88be4c"
+      },
+      "checks": [
+        {
+          "label": "editreindent_production",
+          "exit_code": 0,
+          "seconds": 1.977,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "editreindent_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 1.944,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "editreindent_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "editreindent_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 4.484,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "editreindent_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.008,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "editreindent_moved_reindenter_compile",
+          "exit_code": 1,
+          "seconds": 0.268,
+          "log_sha256": "4b888888a00972094d8d5c50b069f6cd5ca5481e7341cc2678ebcfa07b131533",
+          "expected_ownership_diagnostic": "build/after800_batch5_validation/editreindent_snippetcore/editreindent_moved_reindenter.v:10:10: error: use of moved value: `value`; move occurs because `value` has type `editreindent.Reindenter`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "editreindent_positive_compile",
+          "exit_code": 0,
+          "seconds": 1.87,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "editreindent_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch5.py": "82d7bf75615a662494a7a9db096d8098ec9e08ab8210656d2a44535e31afd4d2",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/snippetcore_translation.json": "4dc03cbc83fa116d17fbc31354629629ee04065d41ab406f98e73eefecd69057",
+    "docs/editreindent_translation.json": "1a41c98196ec26bfba3f374e33d40ae36bbe57952286bff6442c2cea7c78589c"
+  }
+}

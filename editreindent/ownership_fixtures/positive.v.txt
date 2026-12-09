@@ -1,0 +1,9 @@
+module main
+import editreindent
+fn main() {
+	mut adapter := editreindent.with_deltas(editreindent.IndentDelta{count: 2}, editreindent.IndentDelta{count: -1})
+	chunk := 'x\n  y'.to_owned()
+	assert adapter.push(&chunk) == '  x\n y'
+	assert chunk == 'x\n  y'
+	assert adapter.finish() == ''
+}

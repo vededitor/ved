@@ -1,0 +1,200 @@
+{
+  "module": "editreindent",
+  "rank": 885,
+  "source_path": "crates/agent/src/tools/edit_session/reindent.rs",
+  "source_blob": "ed4066e30d26a61a9ad6d0fafe37abe9ab1c94db",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      158
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "character",
+      "rust_owner": "impl IndentDelta",
+      "source_line": 11,
+      "file": "editreindent/reindent.v",
+      "symbols": [
+        "IndentDelta.character"
+      ]
+    },
+    {
+      "rust": "len",
+      "rust_owner": "impl IndentDelta",
+      "source_line": 18,
+      "file": "editreindent/reindent.v",
+      "symbols": [
+        "IndentDelta.len"
+      ]
+    },
+    {
+      "rust": "compute_indent_delta",
+      "rust_owner": "free",
+      "source_line": 26,
+      "file": "editreindent/reindent.v",
+      "symbols": [
+        "compute_indent_delta"
+      ]
+    },
+    {
+      "rust": "compute_rest_indent_delta",
+      "rust_owner": "free",
+      "source_line": 34,
+      "file": "editreindent/reindent.v",
+      "symbols": [
+        "compute_rest_indent_delta"
+      ]
+    },
+    {
+      "rust": "with_deltas",
+      "rust_owner": "impl Reindenter",
+      "source_line": 81,
+      "file": "editreindent/reindent.v",
+      "symbols": [
+        "with_deltas"
+      ]
+    },
+    {
+      "rust": "push",
+      "rust_owner": "impl Reindenter",
+      "source_line": 91,
+      "file": "editreindent/reindent.v",
+      "symbols": [
+        "Reindenter.push"
+      ]
+    },
+    {
+      "rust": "finish",
+      "rust_owner": "impl Reindenter",
+      "source_line": 98,
+      "file": "editreindent/reindent.v",
+      "symbols": [
+        "Reindenter.finish"
+      ]
+    },
+    {
+      "rust": "drain",
+      "rust_owner": "impl Reindenter",
+      "source_line": 103,
+      "file": "editreindent/reindent.v",
+      "symbols": [
+        "Reindenter.drain"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 34,
+      "text": "/// Computes the indent delta for the lines after the first, given per-line",
+      "file": "editreindent/source_comments.v"
+    },
+    {
+      "source_line": 35,
+      "text": "/// `(buffer, query)` indents for those lines.",
+      "file": "editreindent/source_comments.v"
+    },
+    {
+      "source_line": 36,
+      "text": "///",
+      "file": "editreindent/source_comments.v"
+    },
+    {
+      "source_line": 37,
+      "text": "/// When the remaining lines agree on a consistent delta, that delta is",
+      "file": "editreindent/source_comments.v"
+    },
+    {
+      "source_line": 38,
+      "text": "/// returned even if it differs from `first_line_delta`. This handles queries",
+      "file": "editreindent/source_comments.v"
+    },
+    {
+      "source_line": 39,
+      "text": "/// where only the first line's indentation was stripped. When the remaining",
+      "file": "editreindent/source_comments.v"
+    },
+    {
+      "source_line": 40,
+      "text": "/// lines are inconsistent (or all blank), falls back to `first_line_delta`,",
+      "file": "editreindent/source_comments.v"
+    },
+    {
+      "source_line": 41,
+      "text": "/// preserving the uniform re-indentation behavior.",
+      "file": "editreindent/source_comments.v"
+    },
+    {
+      "source_line": 61,
+      "text": "/// Synchronous re-indentation adapter. Buffers incomplete lines and applies",
+      "file": "editreindent/source_comments.v"
+    },
+    {
+      "source_line": 62,
+      "text": "/// an `IndentDelta` to each line's leading whitespace before emitting it.",
+      "file": "editreindent/source_comments.v"
+    },
+    {
+      "source_line": 63,
+      "text": "///",
+      "file": "editreindent/source_comments.v"
+    },
+    {
+      "source_line": 64,
+      "text": "/// Models sometimes omit the leading indentation only on the first line of",
+      "file": "editreindent/source_comments.v"
+    },
+    {
+      "source_line": 65,
+      "text": "/// `old_text`/`new_text` (e.g. when copying from mid-line context), so the",
+      "file": "editreindent/source_comments.v"
+    },
+    {
+      "source_line": 66,
+      "text": "/// first line and the remaining lines can require different deltas.",
+      "file": "editreindent/source_comments.v"
+    },
+    {
+      "source_line": 91,
+      "text": "/// Feed a chunk of text and return the re-indented portion that is",
+      "file": "editreindent/source_comments.v"
+    },
+    {
+      "source_line": 92,
+      "text": "/// ready to emit. Incomplete trailing lines are buffered internally.",
+      "file": "editreindent/source_comments.v"
+    },
+    {
+      "source_line": 98,
+      "text": "/// Flush any remaining buffered content (call when the stream is done).",
+      "file": "editreindent/source_comments.v"
+    },
+    {
+      "source_line": 121,
+      "text": "// We found a non-whitespace character, adjust indentation",
+      "file": "editreindent/source_comments.v"
+    },
+    {
+      "source_line": 122,
+      "text": "// based on the delta.",
+      "file": "editreindent/source_comments.v"
+    },
+    {
+      "source_line": 129,
+      "text": "// We're still in leading whitespace and this line is incomplete.",
+      "file": "editreindent/source_comments.v"
+    },
+    {
+      "source_line": 130,
+      "text": "// Stop processing until we receive more input.",
+      "file": "editreindent/source_comments.v"
+    },
+    {
+      "source_line": 133,
+      "text": "// This line is entirely whitespace. Push it without indentation.",
+      "file": "editreindent/source_comments.v"
+    }
+  ],
+  "dependency_adapters": "docs/editreindent_adapters.md"
+}

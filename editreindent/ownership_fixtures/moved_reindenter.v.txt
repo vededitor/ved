@@ -1,0 +1,11 @@
+module main
+import editreindent
+fn consume(value editreindent.Reindenter) {
+	mut owned := value
+	_ := owned.finish()
+}
+fn main() {
+	mut value := editreindent.with_deltas(editreindent.IndentDelta{}, editreindent.IndentDelta{})
+	consume(value)
+	println(value.finish())
+}
