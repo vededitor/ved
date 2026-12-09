@@ -1,0 +1,238 @@
+{
+  "module": "zlogsink",
+  "rank": 907,
+  "source_path": "crates/zlog/src/sink.rs",
+  "source_blob": "2aea9c957756011689d81618eedcf22979ea2077",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      287
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "init_output_stdout",
+      "rust_owner": "free",
+      "source_line": 45,
+      "file": "zlogsink/sink.v",
+      "symbols": [
+        "Sink.init_output_stdout"
+      ]
+    },
+    {
+      "rust": "init_output_stderr",
+      "rust_owner": "free",
+      "source_line": 51,
+      "file": "zlogsink/sink.v",
+      "symbols": [
+        "Sink.init_output_stderr"
+      ]
+    },
+    {
+      "rust": "init_output_file",
+      "rust_owner": "free",
+      "source_line": 55,
+      "file": "zlogsink/sink.v",
+      "symbols": [
+        "Sink.init_output_file"
+      ]
+    },
+    {
+      "rust": "open_or_create_log_file",
+      "rust_owner": "free",
+      "source_line": 79,
+      "file": "zlogsink/sink.v",
+      "symbols": [
+        "open_or_create_log_file"
+      ]
+    },
+    {
+      "rust": "submit",
+      "rust_owner": "free",
+      "source_line": 115,
+      "file": "zlogsink/sink.v",
+      "symbols": [
+        "Sink.submit"
+      ]
+    },
+    {
+      "rust": "write",
+      "rust_owner": "free",
+      "source_line": 164,
+      "file": "zlogsink/sink.v",
+      "symbols": [
+        "SizedWriter.write"
+      ]
+    },
+    {
+      "rust": "flush",
+      "rust_owner": "free",
+      "source_line": 170,
+      "file": "zlogsink/sink.v",
+      "symbols": [
+        "SizedWriter.flush"
+      ]
+    },
+    {
+      "rust": "flush",
+      "rust_owner": "free",
+      "source_line": 206,
+      "file": "zlogsink/sink.v",
+      "symbols": [
+        "Sink.flush"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Display for SourceFmt<'_>",
+      "source_line": 229,
+      "file": "zlogsink/sink.v",
+      "symbols": [
+        "SourceFmt.fmt"
+      ]
+    },
+    {
+      "rust": "rotate_log_file",
+      "rust_owner": "free",
+      "source_line": 260,
+      "file": "zlogsink/sink.v",
+      "symbols": [
+        "rotate_log_file"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 13,
+      "text": "// ANSI color escape codes for log levels",
+      "file": "zlogsink/sink.v"
+    },
+    {
+      "source_line": 22,
+      "text": "/// Is Some(file) if file output is enabled.",
+      "file": "zlogsink/sink.v"
+    },
+    {
+      "source_line": 27,
+      "text": "// NB: Since this can be accessed in tests, we probably should stick to atomics here.",
+      "file": "zlogsink/sink.v"
+    },
+    {
+      "source_line": 28,
+      "text": "/// Whether stdout output is enabled.",
+      "file": "zlogsink/sink.v"
+    },
+    {
+      "source_line": 30,
+      "text": "/// Whether stderr output is enabled.",
+      "file": "zlogsink/sink.v"
+    },
+    {
+      "source_line": 32,
+      "text": "/// Atomic counter for the size of the log file in bytes.",
+      "file": "zlogsink/sink.v"
+    },
+    {
+      "source_line": 34,
+      "text": "/// Maximum size of the log file before it will be rotated, in bytes.",
+      "file": "zlogsink/sink.v"
+    },
+    {
+      "source_line": 35,
+      "text": "// 1 MB",
+      "file": "zlogsink/sink.v"
+    },
+    {
+      "source_line": 46,
+      "text": "// Use atomics here instead of just a `static mut`, since in the context",
+      "file": "zlogsink/sink.v"
+    },
+    {
+      "source_line": 47,
+      "text": "// of tests these accesses can be multi-threaded.",
+      "file": "zlogsink/sink.v"
+    },
+    {
+      "source_line": 97,
+      "text": "// nop: ERROR = 1",
+      "file": "zlogsink/sink.v"
+    },
+    {
+      "source_line": 98,
+      "text": "//",
+      "file": "zlogsink/sink.v"
+    },
+    {
+      "source_line": 99,
+      "text": "//",
+      "file": "zlogsink/sink.v"
+    },
+    {
+      "source_line": 100,
+      "text": "//",
+      "file": "zlogsink/sink.v"
+    },
+    {
+      "source_line": 101,
+      "text": "//",
+      "file": "zlogsink/sink.v"
+    },
+    {
+      "source_line": 102,
+      "text": "//",
+      "file": "zlogsink/sink.v"
+    },
+    {
+      "source_line": 105,
+      "text": "// Colors for different log levels",
+      "file": "zlogsink/sink.v"
+    },
+    {
+      "source_line": 107,
+      "text": "// nop",
+      "file": "zlogsink/sink.v"
+    },
+    {
+      "source_line": 108,
+      "text": "// Error: Red",
+      "file": "zlogsink/sink.v"
+    },
+    {
+      "source_line": 109,
+      "text": "// Warn: Yellow",
+      "file": "zlogsink/sink.v"
+    },
+    {
+      "source_line": 110,
+      "text": "// Info: Green",
+      "file": "zlogsink/sink.v"
+    },
+    {
+      "source_line": 111,
+      "text": "// Debug: Blue",
+      "file": "zlogsink/sink.v"
+    },
+    {
+      "source_line": 112,
+      "text": "// Trace: Magenta",
+      "file": "zlogsink/sink.v"
+    },
+    {
+      "source_line": 115,
+      "text": "// PERF: batching",
+      "file": "zlogsink/sink.v"
+    },
+    {
+      "source_line": 118,
+      "text": "// Only render line numbers for actual rust files emitted by `log_err` and friends",
+      "file": "zlogsink/sink.v"
+    },
+    {
+      "source_line": 235,
+      "text": "// NOTE: if no longer prefixing scopes with their crate name, check if scope[0] is empty",
+      "file": "zlogsink/sink.v"
+    }
+  ],
+  "dependency_adapters": "docs/zlogsink_adapters.md"
+}

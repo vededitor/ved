@@ -1,0 +1,8 @@
+module main
+import xtaskbumpversion
+fn consume(value xtaskbumpversion.Workflow) int { return value.jobs.len }
+fn main() {
+ workflow := xtaskbumpversion.bump_zed_version(&xtaskbumpversion.Bindings{})
+ println(consume(workflow))
+ println(workflow.jobs.len)
+}

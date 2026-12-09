@@ -42,6 +42,14 @@ fn test_named_folder_fallback_and_owned_shared_paths() {
 	assert *source.get() == 'source.svg'
 	open := get_folder_icon(true,&folder,&cx) or { panic('missing fallback folder') }
 	assert *open.get() == 'icons/file_icons/folder_open.svg'
+	for unicode_folder in ['\u00a0src\u2003','\u0085src\u3000'] {
+		unicode_source := get_folder_icon(false,&unicode_folder,&cx) or { panic('missing Unicode-trimmed source') }
+		assert *unicode_source.get() == 'source.svg'
+	}
+	empty_folder := '\u00a0\u2003\u3000'
+	assert folder_icon_in_theme(&cx.active,&empty_folder,false) == none
+	zero_width := '\u200bsrc\u200b'
+	assert folder_icon_in_theme(&cx.active,&zero_width,false) == none
 }
 
 fn test_path_helper_edge_cases() {
@@ -55,4 +63,45 @@ fn test_path_helper_edge_cases() {
 	assert (multiple_extensions(&hidden) or { panic('missing multiple') }) == 'data.json'
 	invalid := [u8(0xff)].bytestr()
 	assert file_name(&invalid) == none
+}
+
+fn test_windows_filename_components_on_every_host() {
+	for root in ['C:','C:\\','C:/','\\','/','C:.','C:..','\\\\server\\share',
+		'\\\\server\\share\\','//server/share','\\\\?\\C:','\\\\?\\C:\\',
+		'\\\\?\\UNC\\server\\share','\\\\?\\UNC\\server\\share\\','\\\\.\\COM1',
+		'C:\\foo\\..','\\\\?\\C:\\foo\\.'] {
+		assert file_name_for_style(&root,.windows) == none
+	}
+	for pair in [
+		['C:foo','foo'],
+		['C:foo\\.','foo'],
+		['C:\\dir\\file.rs','file.rs'],
+		['C:/dir/file.rs','file.rs'],
+		['\\\\server\\share\\file.rs','file.rs'],
+		['//server/share/file.rs','file.rs'],
+		['\\\\?\\C:\\dir\\file.rs','file.rs'],
+		['\\\\?\\UNC\\server\\share\\file.rs','file.rs'],
+		['\\\\.\\COM1\\file','file'],
+		['\\\\?\\C:\\foo/bar','foo/bar'],
+	] {
+		name := file_name_for_style(&pair[0],.windows) or { panic('missing Windows filename') }
+		assert name == pair[1]
+	}
+}
+
+fn test_unix_filename_components_keep_windows_characters() {
+	for pair in [
+		['C:','C:'],
+		['C:foo','C:foo'],
+		['C:\\dir\\file.rs','C:\\dir\\file.rs'],
+		['\\\\server\\share','\\\\server\\share'],
+		['//server/share','share'],
+		['dir/foo/.','foo'],
+	] {
+		name := file_name_for_style(&pair[0],.unix) or { panic('missing Unix filename') }
+		assert name == pair[1]
+		$if !windows {
+			assert (file_name(&pair[0]) or { panic('missing host filename') }) == pair[1]
+		}
+	}
 }

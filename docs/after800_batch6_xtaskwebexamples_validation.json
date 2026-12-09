@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 17f9799",
+    "revision": "17f9799a6f57d76e4f6ae833b6c6b9787ccea889",
+    "upstream_modified": false,
+    "executable_sha256": "9533cd72143ed091f47cf91c92fea3a1cef416bbfece47697340ac53a9d00173"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 916,
+      "module": "xtaskwebexamples",
+      "source_path": "tooling/xtask/src/tasks/web_examples.rs",
+      "source_blob": "5b8e0fdd610e39a8ee020eddfbc9b98d00bdf419",
+      "production_functions": 5,
+      "production_comments": 5,
+      "production_lines": 338,
+      "file_sha256": {
+        "xtaskwebexamples/html.v": "7088cdb447e5fe583ce6c3af37527aad5074ae709ba2b2234db44d9fa2a7b9f9",
+        "xtaskwebexamples/ownership_fixtures/ownership_move.v.txt": "dfad7000c4cc5642b3581848785b31405a40f8792f3175721bf5069aa5dca6c1",
+        "xtaskwebexamples/ownership_fixtures/ownership_positive.v.txt": "b8260efea38b339d66e144f37d25c9e6b5a8e4b19ae61301b6259815db9aec29",
+        "xtaskwebexamples/web_examples.v": "d50eed04bd5ede5223632365539401590fa10dbf74800f9b37039c6c1990b2d4",
+        "xtaskwebexamples/web_examples_test.v": "976d6841cf2f844f3171ca9b0bd39738fdf8fb53b51b867bb221ef94c8ff282b"
+      },
+      "checks": [
+        {
+          "label": "xtaskwebexamples_production",
+          "exit_code": 0,
+          "seconds": 5.428,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "xtaskwebexamples_web_examples_test_compile",
+          "exit_code": 0,
+          "seconds": 3.654,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "xtaskwebexamples_web_examples_test_run",
+          "exit_code": 0,
+          "seconds": 0.014,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "xtaskwebexamples_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.748,
+          "log_sha256": "ce2de6fa42986955b40be1d1bcd2301d45d84ed488c05501361ba6443ce70cfa",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/xtaskwebexamples/xtaskwebexamples_ownership_move.v:7:10: error: use of moved value: `report`; move occurs because `report` has type `xtaskwebexamples.BuildReport`, which does not implement `Copy`; value moved into function `xtaskwebexamples.BuildReport.into_succeeded`; consider cloning the value"
+        },
+        {
+          "label": "xtaskwebexamples_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 3.419,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "xtaskwebexamples_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch6.py": "37bb859330e05990f52a5bdb39482427028bc8d8b9d103360df551098f270233",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/xtaskwebexamples_translation.json": "9ab387ab5e868514874fc3c066843306848f7beaf1b90b7ddabbca76811228f8"
+  }
+}

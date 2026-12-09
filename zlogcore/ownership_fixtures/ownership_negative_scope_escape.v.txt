@@ -1,0 +1,8 @@
+module main
+import zlogcore
+fn escaped() &string {
+ names := ['scope'.to_owned()]
+ view := zlogcore.scope_ref_new(&names)
+ return view.at(0)
+}
+fn main() { println(escaped()) }

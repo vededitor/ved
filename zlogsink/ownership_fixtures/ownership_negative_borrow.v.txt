@@ -1,0 +1,9 @@
+module main
+import zlogsink
+fn consume(value zlogsink.Sink) { value.flush() }
+fn main() {
+ sink := zlogsink.new_sink(zlogsink.Backend{})
+ reference := &sink
+ consume(sink)
+ reference.flush()
+}

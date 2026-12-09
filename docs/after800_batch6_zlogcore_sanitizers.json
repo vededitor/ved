@@ -1,0 +1,126 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 17f9799",
+    "revision": "17f9799a6f57d76e4f6ae833b6c6b9787ccea889",
+    "upstream_modified": false,
+    "executable_sha256": "9533cd72143ed091f47cf91c92fea3a1cef416bbfece47697340ac53a9d00173"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 909,
+      "module": "zlogcore",
+      "source_path": "crates/zlog/src/zlog.rs",
+      "source_blob": "2ca4d7d57f6dc8340461bab04a8850520b641701",
+      "production_functions": 20,
+      "production_comments": 16,
+      "production_lines": 373,
+      "file_sha256": {
+        "zlogcore/ownership_fixtures/ownership_negative_borrow.v.txt": "f36cc6785af9c59abfaefe9802192f35a26322a836c392d9e9ecce770e56d1f9",
+        "zlogcore/ownership_fixtures/ownership_negative_move.v.txt": "1c7608e7a38a96d1f21e95a2c13561f60558254eab95ecc6715b5a9bc60324b6",
+        "zlogcore/ownership_fixtures/ownership_negative_scope_escape.v.txt": "81961dfb0c2531c7e21e3a1a00ff8afe8b40efd60850c51b93210739c7dae53e",
+        "zlogcore/ownership_fixtures/ownership_positive.v.txt": "88ce29803c22dd9e4005885ac49b6dd367e4b412c9368d7fa9f59246f53dab27",
+        "zlogcore/zlog.v": "04d2cfe43ddeb0488645c4d44e37ae651f89e7d06a12fafc9aaecd7de8ae06ef",
+        "zlogcore/zlog_test.v": "9c1ffef18c362c8f327fa7badf99455a717c91700ce2accdc92ff86f724f0040"
+      },
+      "checks": [
+        {
+          "label": "zlogcore_production",
+          "exit_code": 0,
+          "seconds": 5.813,
+          "log_sha256": "10172555fbd11a3530e98a9741145bcd85202a3e15f3e2b9d1b4bdd993f185dd"
+        },
+        {
+          "label": "zlogcore_zlog_test_compile",
+          "exit_code": 0,
+          "seconds": 5.58,
+          "log_sha256": "10172555fbd11a3530e98a9741145bcd85202a3e15f3e2b9d1b4bdd993f185dd"
+        },
+        {
+          "label": "zlogcore_zlog_test_run",
+          "exit_code": 0,
+          "seconds": 0.015,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "zlogcore_zlog_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 11.364,
+          "log_sha256": "10172555fbd11a3530e98a9741145bcd85202a3e15f3e2b9d1b4bdd993f185dd"
+        },
+        {
+          "label": "zlogcore_zlog_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.009,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "zlogcore_ownership_negative_borrow_compile",
+          "exit_code": 1,
+          "seconds": 0.53,
+          "log_sha256": "b00da785445866c09596a4e331ae2ad64dd10f73d8d9c9bc6e3d5b3a67e632f8",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/zlogcore/zlogcore_ownership_negative_borrow.v:9:10: error: cannot move `runtime.state` because `runtime` is borrowed by `borrowed`\nbuild/after800_batch6_validation/zlogcore/zlogcore_ownership_negative_borrow.v:9:10: error: cannot move `runtime` because it is borrowed by `borrowed`"
+        },
+        {
+          "label": "zlogcore_ownership_negative_move_compile",
+          "exit_code": 1,
+          "seconds": 0.568,
+          "log_sha256": "fbf2b6418d360b0c6280098c11fde424a77e7a7aa7cfff287ac4b4ee295e9ffa",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/zlogcore/zlogcore_ownership_negative_move.v:12:2: error: use of moved value: `timer`; move occurs because `timer` has type `zlogcore.Timer`, which does not implement `Copy`; value moved into function `zlogcore.Timer.end`; consider cloning the value"
+        },
+        {
+          "label": "zlogcore_ownership_negative_scope_escape_compile",
+          "exit_code": 1,
+          "seconds": 0.562,
+          "log_sha256": "cdd90faf7421c24be9757389f58f87cb1e13c57ac70e59314e8ac1e2d9e88265",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/zlogcore/zlogcore_ownership_negative_scope_escape.v:6:9: error: cannot return a reference to local storage `view`"
+        },
+        {
+          "label": "zlogcore_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 5.711,
+          "log_sha256": "10172555fbd11a3530e98a9741145bcd85202a3e15f3e2b9d1b4bdd993f185dd"
+        },
+        {
+          "label": "zlogcore_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {
+        "zlogfilter/filter.v": "d4f71a9da23a9d18781515be042263004c2a5bbfed483afd68856e3e6d63fd1f",
+        "zlogfilter/source_comments.v": "7b92cd622147e707ab67642c179954828df8d21a316daf01fa5fa86d2d7df670",
+        "zlogsink/sink.v": "1a5077248c94c7bfd970c18f6cb347ebe6b03c87c23f2809014d81b8dcf3f4ce"
+      },
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 3,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch6.py": "37bb859330e05990f52a5bdb39482427028bc8d8b9d103360df551098f270233",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/zlogcore_translation.json": "71c557532698aa7fa26c79a9574dadefd146fbb59af3d38f1b61581f6144ffa2"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 17f9799",
+    "revision": "17f9799a6f57d76e4f6ae833b6c6b9787ccea889",
+    "upstream_modified": false,
+    "executable_sha256": "9533cd72143ed091f47cf91c92fea3a1cef416bbfece47697340ac53a9d00173"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 907,
+      "module": "zlogsink",
+      "source_path": "crates/zlog/src/sink.rs",
+      "source_blob": "2aea9c957756011689d81618eedcf22979ea2077",
+      "production_functions": 10,
+      "production_comments": 26,
+      "production_lines": 287,
+      "file_sha256": {
+        "zlogsink/ownership_fixtures/ownership_negative_borrow.v.txt": "37c720809783d0d6a89986fb4dffdc62061bdcf0018d6417d9d35eb8c0c3b47e",
+        "zlogsink/ownership_fixtures/ownership_negative_move.v.txt": "774e10438c68a6393d480b441047bd1044519e0d9ce22d9b0101c4084ca9cccb",
+        "zlogsink/ownership_fixtures/ownership_positive.v.txt": "433d3d25e21aedea2bd2ac1c977572755006580622c5208256baca17e405a9d8",
+        "zlogsink/sink.v": "1a5077248c94c7bfd970c18f6cb347ebe6b03c87c23f2809014d81b8dcf3f4ce",
+        "zlogsink/sink_test.v": "c6ecb2309a01eba31bf17e513777c9bdecd4cc1f8a9517848f9c26aed4e0012e"
+      },
+      "checks": [
+        {
+          "label": "zlogsink_production",
+          "exit_code": 0,
+          "seconds": 7.474,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "zlogsink_sink_test_compile",
+          "exit_code": 0,
+          "seconds": 8.717,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "zlogsink_sink_test_run",
+          "exit_code": 0,
+          "seconds": 0.035,
+          "log_sha256": "90406096071d1746efc19fab4f086dd2bd4423da5b2a891a753859e5147b3542"
+        },
+        {
+          "label": "zlogsink_ownership_negative_borrow_compile",
+          "exit_code": 1,
+          "seconds": 1.426,
+          "log_sha256": "4ed5cd3e2afd12440eeead7e46498e6597dc270f1275892f1605c618d2a99181",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/zlogsink/zlogsink_ownership_negative_borrow.v:7:10: error: cannot move `sink.state` because `sink` is borrowed by `reference`\nbuild/after800_batch6_validation/zlogsink/zlogsink_ownership_negative_borrow.v:7:10: error: cannot move `sink` because it is borrowed by `reference`"
+        },
+        {
+          "label": "zlogsink_ownership_negative_move_compile",
+          "exit_code": 1,
+          "seconds": 0.978,
+          "log_sha256": "f210e1b1c6f223bb1842ea89ac4dcf2bf8c261c02a145efdb59272cb99e98671",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/zlogsink/zlogsink_ownership_negative_move.v:7:2: error: use of moved value: `sink`; move occurs because `sink` has type `zlogsink.Sink`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "zlogsink_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 6.384,
+          "log_sha256": "b21b69aae7603e632e63439a4cf711f05224ce20fff2cf3d02a1111940ec16d3"
+        },
+        {
+          "label": "zlogsink_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch6.py": "37bb859330e05990f52a5bdb39482427028bc8d8b9d103360df551098f270233",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/zlogsink_translation.json": "805e2519a9e95fec4ba52e0af7811836c91f91bf3ad830987dab68a9979ce442"
+  }
+}

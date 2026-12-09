@@ -1,0 +1,13 @@
+module main
+import zlogcore
+import zlogfilter
+import zlogsink
+fn main() {
+ runtime := zlogcore.new_runtime(zlogfilter.new_filter(),zlogsink.new_sink(zlogsink.Backend{}),zlogcore.Hooks{})
+ module_path := 'example::nested'
+ logger := zlogcore.default_logger(&module_path)
+ name := 'action'.to_owned()
+ zlogcore.new_timer(&runtime,&logger,&name).end()
+ assert logger.scope[0] == 'example' && name == 'action'
+ runtime.flush()
+}

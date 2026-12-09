@@ -4,6 +4,7 @@ module fileicons
 import encoding.utf8
 import icontheme
 import sync.arc
+import utilpaths
 
 // Typed App/GlobalTheme/ThemeRegistry boundary. The active theme is mandatory;
 // an absent default represents the registry's failed default-theme lookup.
@@ -115,7 +116,7 @@ pub fn get_folder_icon(expanded bool, path &string, cx &ThemeContext) ?arc.Arc[s
 
 pub fn folder_icon_in_theme(theme &arc.Arc[icontheme.IconTheme], path &string, expanded bool) ?arc.Arc[string] {
 	filename := file_name(path) or { return none }
-	name := filename.trim_space()
+	name := utilpaths.trim_unicode(&filename)
 	if name.len == 0 { return none }
 	data := theme.get()
 	if name !in data.named_directory_icons { return none }
@@ -162,18 +163,17 @@ pub fn get_folder_indicators(indicator FolderIndicator, expanded bool, path &str
 }
 
 // Standard Path and util::paths adapters preserve UTF-8 refusal and host path
-// separators. Their returned substrings own storage; lookups only borrow them.
+// components, including Windows drive, UNC and verbatim prefixes. Their returned
+// substrings own storage; lookups only borrow them.
 fn file_name(path &string) ?string {
-	mut normalized := path.clone()
-	$if windows { normalized = normalized.replace('\\','/') }
-	parts := normalized.split('/')
-	for index := parts.len - 1; index >= 0; index-- {
-		part := &parts[index]
-		if part.len == 0 || *part == '.' { continue }
-		if *part == '..' || !utf8.validate_str(*part) { return none }
-		return part.clone()
-	}
-	return none
+	return file_name_for_style(path,utilpaths.local_style())
+}
+
+fn file_name_for_style(path &string, style utilpaths.PathStyle) ?string {
+	parsed := utilpaths.path(path.clone(),style)
+	name := utilpaths.file_name(&parsed)
+	if !name.found || !utf8.validate_str(name.text) { return none }
+	return name.text.clone()
 }
 fn multiple_extensions(path &string) ?string {
 	name := file_name(path) or { return none }

@@ -1,0 +1,10 @@
+module main
+import xtaskwebexamples
+fn main() {
+	name := 'gallery'.to_owned()
+	page := xtaskwebexamples.make_example_html(&name)
+	assert name == 'gallery' && page.contains('Loading gallery')
+	report := xtaskwebexamples.BuildReport{succeeded: [name.clone()]}
+	names := report.into_succeeded()
+	assert names == ['gallery']
+}

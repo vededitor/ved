@@ -1,0 +1,10 @@
+module main
+import xtaskbumpversion
+fn consume(value xtaskbumpversion.Workflow) int { return value.jobs.len }
+fn main() {
+ bindings := xtaskbumpversion.Bindings{linux_xl: 'large'.to_owned()}
+ workflow := xtaskbumpversion.bump_zed_version(&bindings)
+ assert bindings.linux_xl == 'large'
+ assert workflow.jobs[0].runner == 'large'
+ assert consume(workflow) == 4
+}

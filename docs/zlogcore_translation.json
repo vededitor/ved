@@ -1,0 +1,278 @@
+{
+  "module": "zlogcore",
+  "rank": 909,
+  "source_path": "crates/zlog/src/zlog.rs",
+  "source_blob": "2ca4d7d57f6dc8340461bab04a8850520b641701",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      373
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "init",
+      "rust_owner": "free",
+      "source_line": 12,
+      "file": "zlogcore/zlog.v",
+      "symbols": [
+        "Runtime.init"
+      ]
+    },
+    {
+      "rust": "try_init",
+      "rust_owner": "free",
+      "source_line": 19,
+      "file": "zlogcore/zlog.v",
+      "symbols": [
+        "Runtime.try_init"
+      ]
+    },
+    {
+      "rust": "init_test",
+      "rust_owner": "free",
+      "source_line": 27,
+      "file": "zlogcore/zlog.v",
+      "symbols": [
+        "Runtime.init_test"
+      ]
+    },
+    {
+      "rust": "get_env_config",
+      "rust_owner": "free",
+      "source_line": 33,
+      "file": "zlogcore/zlog.v",
+      "symbols": [
+        "Runtime.get_env_config"
+      ]
+    },
+    {
+      "rust": "process_env",
+      "rust_owner": "free",
+      "source_line": 46,
+      "file": "zlogcore/zlog.v",
+      "symbols": [
+        "Runtime.process_env"
+      ]
+    },
+    {
+      "rust": "enabled",
+      "rust_owner": "impl log::Log for Zlog",
+      "source_line": 65,
+      "file": "zlogcore/zlog.v",
+      "symbols": [
+        "Zlog.enabled"
+      ]
+    },
+    {
+      "rust": "log",
+      "rust_owner": "impl log::Log for Zlog",
+      "source_line": 69,
+      "file": "zlogcore/zlog.v",
+      "symbols": [
+        "Zlog.log"
+      ]
+    },
+    {
+      "rust": "flush",
+      "rust_owner": "impl log::Log for Zlog",
+      "source_line": 100,
+      "file": "zlogcore/zlog.v",
+      "symbols": [
+        "Zlog.flush"
+      ]
+    },
+    {
+      "rust": "scoped_logger",
+      "rust_owner": "free",
+      "source_line": 203,
+      "file": "zlogcore/zlog.v",
+      "symbols": [
+        "scoped_logger"
+      ]
+    },
+    {
+      "rust": "extract_crate_name_from_module_path",
+      "rust_owner": "free",
+      "source_line": 240,
+      "file": "zlogcore/zlog.v",
+      "symbols": [
+        "extract_crate_name_from_module_path"
+      ]
+    },
+    {
+      "rust": "scope_new",
+      "rust_owner": "free",
+      "source_line": 257,
+      "file": "zlogcore/zlog.v",
+      "symbols": [
+        "scope_new"
+      ]
+    },
+    {
+      "rust": "scope_ref_new",
+      "rust_owner": "free",
+      "source_line": 261,
+      "file": "zlogcore/zlog.v",
+      "symbols": [
+        "scope_ref_new"
+      ]
+    },
+    {
+      "rust": "enabled",
+      "rust_owner": "impl log::Log for Logger",
+      "source_line": 285,
+      "file": "zlogcore/zlog.v",
+      "symbols": [
+        "Logger.enabled"
+      ]
+    },
+    {
+      "rust": "log",
+      "rust_owner": "impl log::Log for Logger",
+      "source_line": 289,
+      "file": "zlogcore/zlog.v",
+      "symbols": [
+        "Logger.log"
+      ]
+    },
+    {
+      "rust": "flush",
+      "rust_owner": "impl log::Log for Logger",
+      "source_line": 306,
+      "file": "zlogcore/zlog.v",
+      "symbols": [
+        "Logger.flush"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for Timer",
+      "source_line": 320,
+      "file": "zlogcore/zlog.v",
+      "symbols": [
+        "Timer.drop"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl Timer",
+      "source_line": 327,
+      "file": "zlogcore/zlog.v",
+      "symbols": [
+        "new_timer"
+      ]
+    },
+    {
+      "rust": "warn_if_gt",
+      "rust_owner": "impl Timer",
+      "source_line": 337,
+      "file": "zlogcore/zlog.v",
+      "symbols": [
+        "Timer.warn_if_gt"
+      ]
+    },
+    {
+      "rust": "end",
+      "rust_owner": "impl Timer",
+      "source_line": 342,
+      "file": "zlogcore/zlog.v",
+      "symbols": [
+        "Timer.end"
+      ]
+    },
+    {
+      "rust": "finish",
+      "rust_owner": "impl Timer",
+      "source_line": 346,
+      "file": "zlogcore/zlog.v",
+      "symbols": [
+        "Timer.finish"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! # logger",
+      "file": "zlogcore/zlog.v"
+    },
+    {
+      "source_line": 82,
+      "text": "// TODO: when do we hit this",
+      "file": "zlogcore/zlog.v"
+    },
+    {
+      "source_line": 94,
+      "text": "// PERF(batching): store non-static paths in a cache + leak them and pass static str here",
+      "file": "zlogcore/zlog.v"
+    },
+    {
+      "source_line": 173,
+      "text": "/// Creates a timer that logs the duration it was active for either when",
+      "file": "zlogcore/zlog.v"
+    },
+    {
+      "source_line": 174,
+      "text": "/// it is dropped, or when explicitly stopped using the `end` method.",
+      "file": "zlogcore/zlog.v"
+    },
+    {
+      "source_line": 175,
+      "text": "/// Logs at the `trace` level.",
+      "file": "zlogcore/zlog.v"
+    },
+    {
+      "source_line": 176,
+      "text": "/// Note that it will include time spent across await points",
+      "file": "zlogcore/zlog.v"
+    },
+    {
+      "source_line": 177,
+      "text": "/// (i.e. should not be used to measure the performance of async code)",
+      "file": "zlogcore/zlog.v"
+    },
+    {
+      "source_line": 178,
+      "text": "/// However, this is a feature not a bug, as it allows for a more accurate",
+      "file": "zlogcore/zlog.v"
+    },
+    {
+      "source_line": 179,
+      "text": "/// understanding of how long the action actually took to complete, including",
+      "file": "zlogcore/zlog.v"
+    },
+    {
+      "source_line": 180,
+      "text": "/// interruptions, which can help explain why something may have timed out,",
+      "file": "zlogcore/zlog.v"
+    },
+    {
+      "source_line": 181,
+      "text": "/// why it took longer to complete than it would have had the await points resolved",
+      "file": "zlogcore/zlog.v"
+    },
+    {
+      "source_line": 182,
+      "text": "/// immediately, etc.",
+      "file": "zlogcore/zlog.v"
+    },
+    {
+      "source_line": 205,
+      "text": "// always have crate/module name",
+      "file": "zlogcore/zlog.v"
+    },
+    {
+      "source_line": 235,
+      "text": "/// functions that are used in macros, and therefore must be public,",
+      "file": "zlogcore/zlog.v"
+    },
+    {
+      "source_line": 236,
+      "text": "/// but should not be used directly",
+      "file": "zlogcore/zlog.v"
+    }
+  ],
+  "dependency_adapters": "docs/zlogcore_adapters.md"
+}

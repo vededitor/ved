@@ -1,0 +1,8 @@
+module main
+import xtaskwebexamples
+fn main() {
+	report := xtaskwebexamples.BuildReport{succeeded: ['gallery'.to_owned()]}
+	names := report.into_succeeded()
+	println(names.len)
+	println(report.succeeded.len)
+}

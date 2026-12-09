@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 17f9799",
+    "revision": "17f9799a6f57d76e4f6ae833b6c6b9787ccea889",
+    "upstream_modified": false,
+    "executable_sha256": "9533cd72143ed091f47cf91c92fea3a1cef416bbfece47697340ac53a9d00173"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 921,
+      "module": "xtaskbumpversion",
+      "source_path": "tooling/xtask/src/tasks/workflows/bump_zed_version.rs",
+      "source_blob": "45cd20a3e4561c3828d5ee552e38481256d1e54a",
+      "production_functions": 9,
+      "production_comments": 0,
+      "production_lines": 300,
+      "file_sha256": {
+        "xtaskbumpversion/ownership_fixtures/ownership_move.v.txt": "a62429a2b3515949a7e8d0727fe8f2f56406ed0408dbf79fa40ac5b6079b646b",
+        "xtaskbumpversion/ownership_fixtures/ownership_positive.v.txt": "3b5e457adf31be939836ad527b3dfc20124f54253e08fcbd02d9336ff90884c7",
+        "xtaskbumpversion/scripts.v": "a8974e3009c5110a491c0dc61fec32ad8d318a4b82efe237d2b48e19cddc09f7",
+        "xtaskbumpversion/workflow.v": "730c40c036bdd6adb9a6a1563db9fb458a88d2e7804d3c9ff995cc93e76d7f0c",
+        "xtaskbumpversion/workflow_test.v": "00a758b21f646a72645dc3149250e5c8748bae5a8288f4499bf87b69963d3d36"
+      },
+      "checks": [
+        {
+          "label": "xtaskbumpversion_production",
+          "exit_code": 0,
+          "seconds": 2.344,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "xtaskbumpversion_workflow_test_compile",
+          "exit_code": 0,
+          "seconds": 2.24,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "xtaskbumpversion_workflow_test_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "xtaskbumpversion_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.286,
+          "log_sha256": "5ef6a41479b13617c63fa9bc6e36673084633dc192c6dfa6754d7537381473d2",
+          "expected_ownership_diagnostic": "build/after800_batch6_validation/xtaskbumpversion/xtaskbumpversion_ownership_move.v:7:10: error: use of moved value: `workflow`; move occurs because `workflow` has type `xtaskbumpversion.Workflow`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "xtaskbumpversion_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.015,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "xtaskbumpversion_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch6.py": "37bb859330e05990f52a5bdb39482427028bc8d8b9d103360df551098f270233",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/xtaskbumpversion_translation.json": "8d6473ef30088ec2a3506ff452c74a96d73edbc409a6cedf27a039f2a449b71d"
+  }
+}

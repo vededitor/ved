@@ -1,0 +1,11 @@
+module main
+import zlogsink
+fn main() {
+ sink := zlogsink.new_sink(zlogsink.Backend{})
+ copy := sink.clone()
+ scope := ['crate','','','']
+ message := 'message'.to_owned()
+ sink.submit(zlogsink.Record{scope:&scope,level:.info,message:&message})
+ copy.flush()
+ assert message == 'message'
+}

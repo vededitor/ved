@@ -1,0 +1,13 @@
+module main
+import zlogcore
+import zlogfilter
+import zlogsink
+fn main() {
+ runtime := zlogcore.new_runtime(zlogfilter.new_filter(),zlogsink.new_sink(zlogsink.Backend{}),zlogcore.Hooks{})
+ path := 'example'
+ logger := zlogcore.default_logger(&path)
+ name := 'action'
+ timer := zlogcore.new_timer(&runtime,&logger,&name)
+ timer.end()
+ timer.end()
+}
