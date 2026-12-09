@@ -34,7 +34,7 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | --- | --- | --- |
 | Title bar | Drawn by Zed: 0–34, `#dcdcdd`, 1pt border, project name, Sign In | Matches. Glyph edges differ slightly |
 | Tab bar | 35–66, `#ebebec`, navigation buttons, close button on hover | Matches on macOS. Glyph edges differ slightly |
-| Toolbar | 67–111 with breadcrumbs and editor buttons | Band and border match. No breadcrumbs or buttons |
+| Toolbar | 67–111 with breadcrumbs and editor buttons | Matches on macOS. Breadcrumbs omit outline symbols |
 | First buffer line | 112, 24pt rows | Matches |
 | Gutter | Line numbers end near 58, text at 91 | Matches on macOS. Linux keeps a 64-point gutter |
 | Status bar | 669 border, 670–700, icon buttons, `1:1`, language | Band matches. Encoding, `Ln 1, Col 1`, line ending |
@@ -73,3 +73,10 @@ close slot. The close button appears while the pointer is over the tab. The
 active tab is bordered on both sides, earlier tabs on the left, and later
 tabs on the right; the first tab has no left border. zed.v has no split
 panes, so Split only reports that. Zoom hides the project panel.
+
+The toolbar shows the file's path in the project as a breadcrumb, in
+14-point Lilex at x 12, with the muted text color. Zed's quick action icons
+are 14 points, 23 points apart, the last ending 12 points before the pane's
+right edge: Markdown preview (Markdown files only), Search, Inline Assist,
+Selections and Editor Settings. Search opens Find; the others report that
+they are not available yet.
