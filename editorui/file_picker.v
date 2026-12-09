@@ -66,15 +66,34 @@ fn (mut editor Editor) reset_file_matches() {
 	editor.file_picker.selected = 0
 	editor.file_picker.moved = false
 	query := editor.prompt_text.trim_space()
+	defer { unsafe { query.free() } }
 	editor.status = ''
-	editor.file_picker.direct_query = os.is_abs_path(query) || editorapp.is_file_url_reference(&query)
-	if editor.file_picker.direct_query {
-		editor.file_picker.direct_target = editorapp.resolve_existing_file(&query) or { editorapp.OpenTarget{} }
+	if reference := editor.file_picker.direct_file_reference(&query) {
+		defer { unsafe { reference.free() } }
+		editor.file_picker.direct_query = true
+		editor.file_picker.direct_target = editorapp.resolve_existing_file(&reference) or { editorapp.OpenTarget{} }
 		return
 	}
+	editor.file_picker.direct_query = false
 	editor.file_picker.direct_target = editorapp.OpenTarget{}
 	editor.file_picker.search = editorapp.file_search(&query)
 	editor.advance_file_picker()
+}
+
+fn (picker &FilePicker) direct_file_reference(query &string) ?string {
+	if os.is_abs_path(*query) || editorapp.is_file_url_reference(query) { return query.clone() }
+	if query.starts_with('./') || query.starts_with('../') {
+		return '${picker.files.root}${os.path_separator}${*query}'
+	}
+	if query.starts_with('~/') {
+		home := os.home_dir()
+		defer { unsafe { home.free() } }
+		if !os.is_abs_path(home) { return ''.to_owned() }
+		relative := (*query)[2..]
+		defer { unsafe { relative.free() } }
+		return '${home}${os.path_separator}${relative}'
+	}
+	return none
 }
 
 fn (mut editor Editor) advance_file_picker() {

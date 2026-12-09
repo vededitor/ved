@@ -812,8 +812,10 @@ Append `:line` or `:line:column` to jump to a location, or `:first-last` to
 select whole lines. Filenames that match the query including the suffix appear
 first and open at their current or restored caret position.
 Paste an absolute path or a local `file://` link to open an existing file,
-including one outside the project. **Tab** can mark these files alongside
-project matches. Queries that resolve to the same path share a mark.
+including one outside the project. Paths starting with `./` or `../` are
+relative to the picker’s search folder. Use `~/` for a path in your home
+folder. **Tab** can mark these files alongside project matches. Queries that
+resolve to the same path share a mark.
 Path suffixes such as `:12:3` and URL fragments such as `#L12-L15` work here too.
 On macOS, press **Option+Enter** to open the selected file in the reusable
 preview tab. Open the same result with Enter to keep it as a regular tab.
@@ -1192,6 +1194,11 @@ Shift+Tab in Find File reviews marked files and their saved locations. Editor
 integration, live AppKit and Linux arm64 X11, ownership checks, and ASan/UBSan
 passed with upstream **V 0.5.3 58850bf** at source revision
 `58850bf2955b54c71152cce5cfcb336a6af25ba3`.
+
+Find File opens exact `./`, `../`, and `~/` paths. Editor integration, live
+AppKit and Linux arm64 X11, ownership checks, and ASan/UBSan passed with
+upstream **V 0.5.3 edefcc9** at source revision
+`edefcc9d452e7a20c5f7fbcfa39090988f2705a2`.
 
 Keep Preview Tab works from the Command Palette and the tab context menu.
 Editor integration, live AppKit and Linux arm64 X11, ownership checks, and

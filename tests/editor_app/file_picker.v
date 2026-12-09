@@ -85,6 +85,7 @@ fn check_file_picker(root &string) {
 	println('editor integration: incremental fuzzy file search, Unicode paths, duplicate names, and stale results passed')
 	check_file_picker_locations(root) or { panic(err) }
 	check_file_picker_direct_paths(root) or { panic(err) }
+	check_file_picker_path_prefixes(root) or { panic(err) }
 	check_file_picker_recent_paths(root) or { panic(err) }
 	check_file_picker_open_and_continue(root) or { panic(err) }
 	check_file_picker_marked_results(root) or { panic(err) }
@@ -165,6 +166,77 @@ fn check_file_picker_direct_paths(root &string) ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .none && editor.document().text() == 'project file'
 	println('editor integration: Find File opens existing absolute paths and local links outside the project')
+}
+
+fn check_file_picker_path_prefixes(root &string) ! {
+	project := os.join_path(*root, 'path-prefix-project')
+	nested := os.join_path(project, 'nested')
+	inside := os.join_path(project, 'relative file.txt')
+	outside := os.join_path(*root, 'outside relative.txt')
+	literal := os.join_path(project, 'literal.txt:2')
+	home := os.join_path(*root, 'picker-home')
+	home_file := os.join_path(home, 'home file.txt')
+	os.mkdir_all(nested)!
+	os.mkdir_all(home)!
+	os.write_file(inside, 'header\nsecond\n')!
+	os.write_file(os.join_path(nested, 'relative file.txt'), 'from nested')!
+	os.write_file(outside, 'first\nsecond\nthird\nlast\n')!
+	os.write_file(literal, 'literal suffix')!
+	os.write_file(home_file, 'first\nsecond\n')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	editor.open_path(project.clone())!
+	editor.open_path(os.join_path(nested, 'relative file.txt'))!
+	enter := platform.key_enter
+	control := platform.mod_control
+
+	open_picker(mut editor, './relative file.txt:2:3')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(inside)
+	assert editor.document().cursor == 'header\nse'.len
+
+	open_picker(mut editor, '../outside relative.txt:2-3')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(outside)
+	assert editor.document().selected_text() == 'second\nthird\n'
+
+	open_picker(mut editor, './literal.txt:2')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(literal)
+	assert editor.document().cursor == 0
+
+	$if !windows {
+		backslash := '${project}/literal\\name.txt'
+		os.write_file(backslash, 'backslash in filename')!
+		open_picker(mut editor, './literal\\name.txt')
+		send(mut editor, enter, 0, '')
+		assert editor.prompt == .none && editor.document().path == os.real_path(backslash)
+	}
+	last_path := editor.document().path.clone()
+	open_picker(mut editor, '../missing-prefix-file.txt')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .file_picker && editor.document().path == last_path
+	assert !os.exists(os.join_path(*root, 'missing-prefix-file.txt'))
+
+	home_variable := $if windows { 'USERPROFILE' } $else { 'HOME' }
+	previous_home := os.getenv_opt(home_variable)
+	assert os.setenv(home_variable, home, true) == 0
+	defer {
+		if previous := previous_home {
+			os.setenv(home_variable, previous, true)
+		} else {
+			os.unsetenv(home_variable)
+		}
+	}
+	send(mut editor, `a`, control, '')
+	send(mut editor, 0, 0, '~/home file.txt:2:2')
+	editor.frame()!
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, `a`, control, '')
+	send(mut editor, 0, 0, 'no such file')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(home_file)
+	assert editor.document().cursor == 'first\ns'.len
+	println('editor integration: Find File opens explicit project-relative, parent-relative, and home paths')
 }
 
 fn check_file_picker_recent_paths(root &string) ! {
