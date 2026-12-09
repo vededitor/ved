@@ -1,0 +1,115 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 d5b0a85",
+    "revision": "d5b0a851e03d2dd6c9f8f8db8911af0431a692ae",
+    "upstream_modified": false,
+    "executable_sha256": "9fdd2fc82bb448f3e88834154addb552c76eab8030b1386d62458b2b186a2494"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 944,
+      "module": "gpuiimagecache",
+      "source_path": "crates/gpui/src/elements/image_cache.rs",
+      "source_blob": "3d9d4ce6113ad88d4658f8eef770c2bc20937699",
+      "production_functions": 28,
+      "production_comments": 31,
+      "production_lines": 322,
+      "file_sha256": {
+        "gpuiimagecache/image_cache.v": "85872316f055659ca5a251bed507e36bb4146a37fa3eec4f034387fd568e9405",
+        "gpuiimagecache/image_cache_test.v": "1f5fc0ed6319ad1d1c16e24af4d6f5ab25009f3a5e811a76706d61f397cd8307",
+        "gpuiimagecache/ownership_fixtures/escaped_style.v.txt": "c79832a17516cbf6f73c0e23e605fcc39c6b29b2d1c151c3822de66045bdeca4",
+        "gpuiimagecache/ownership_fixtures/moved_provider.v.txt": "c4b609fd53fcdd5b3cf4ec00ea468fe6eaf09aae3e489366bec02cbc391a80c2",
+        "gpuiimagecache/ownership_fixtures/positive.v.txt": "dee5ae3207b9cbfc7bfb16e8f33e8a71558f45a5dc8a34eed81068a473bfe22a",
+        "gpuiimagecache/source_comments.v": "bd0bb09f1be26e34fb1c6ee47106144304b1db08558d2f05988c04af2d4c24ac"
+      },
+      "checks": [
+        {
+          "label": "gpuiimagecache_production",
+          "exit_code": 0,
+          "seconds": 6.466,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuiimagecache_image_cache_test_compile",
+          "exit_code": 0,
+          "seconds": 5.312,
+          "log_sha256": "c832d2d3a2e43a59fe302b5b58120570d8970ecf758835091278d23277200666"
+        },
+        {
+          "label": "gpuiimagecache_image_cache_test_run",
+          "exit_code": 0,
+          "seconds": 0.004,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuiimagecache_image_cache_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 17.774,
+          "log_sha256": "c832d2d3a2e43a59fe302b5b58120570d8970ecf758835091278d23277200666"
+        },
+        {
+          "label": "gpuiimagecache_image_cache_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.024,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuiimagecache_escaped_style_compile",
+          "exit_code": 1,
+          "seconds": 0.733,
+          "log_sha256": "55b964e4bd54dfcbfe5424d71f2ea143ed4fcfd6dd0de9bb56e574a0702659a2",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/gpuiimagecache/gpuiimagecache_escaped_style.v:5:9: error: cannot return a reference to local storage `element`"
+        },
+        {
+          "label": "gpuiimagecache_moved_provider_compile",
+          "exit_code": 1,
+          "seconds": 0.588,
+          "log_sha256": "94030881f412554e49154f23075c48001d9e4c03f1484dd948a42b683fd1e4a0",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/gpuiimagecache/gpuiimagecache_moved_provider.v:6:42: error: use of moved value: `provider`; move occurs because `provider` has type `gpuiimagecache.ImageCacheProvider`, which does not implement `Copy`; value moved into function `gpuiimagecache.image_cache`; consider cloning the value"
+        },
+        {
+          "label": "gpuiimagecache_positive_compile",
+          "exit_code": 0,
+          "seconds": 5.512,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuiimagecache_positive_run",
+          "exit_code": 0,
+          "seconds": 0.008,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch7.py": "4f35a046372aaa53758ce72283dddebe0380f8858d4d7c36e399d96040c73eed",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/gpuiimagecache_translation.json": "a7768900f18a428833e35ff844971c8fe1566be689bed54ee04609108a7021d8"
+  }
+}

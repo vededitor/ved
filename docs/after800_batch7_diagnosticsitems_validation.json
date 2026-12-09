@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 d5b0a85",
+    "revision": "d5b0a851e03d2dd6c9f8f8db8911af0431a692ae",
+    "upstream_modified": false,
+    "executable_sha256": "9fdd2fc82bb448f3e88834154addb552c76eab8030b1386d62458b2b186a2494"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 942,
+      "module": "diagnosticsitems",
+      "source_path": "crates/diagnostics/src/items.rs",
+      "source_blob": "cc1bf283be74a1b288cda4702786247408d24adf",
+      "production_functions": 7,
+      "production_comments": 1,
+      "production_lines": 271,
+      "file_sha256": {
+        "diagnosticsitems/items.v": "713f30a75a26a95c516f3f9685fdb1cbe6a4de58403b01dc5d4f0b69945f20db",
+        "diagnosticsitems/items_test.v": "97022f9a010991dbc2894484a3272cb12799f1caf63a5c9f36d04e5cc103e06b",
+        "diagnosticsitems/ownership_fixtures/moved_diagnostic.v.txt": "4c0a2e92cbf47aea06e1b2bbc9a6367870b39be8e62438e43511fb7bffa80adf",
+        "diagnosticsitems/ownership_fixtures/positive.v.txt": "0797dabc1e75720b4b880c575178fa5d5a6dffed83e5d736dc04294aeb370b6f",
+        "diagnosticsitems/source_comments.v": "a5fb0ad10f972aab77944eed834dec862d6a0e9e2bbf6377a32fd17d8a30e268"
+      },
+      "checks": [
+        {
+          "label": "diagnosticsitems_production",
+          "exit_code": 0,
+          "seconds": 6.357,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "diagnosticsitems_items_test_compile",
+          "exit_code": 0,
+          "seconds": 5.765,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "diagnosticsitems_items_test_run",
+          "exit_code": 0,
+          "seconds": 0.004,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "diagnosticsitems_items_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 11.015,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "diagnosticsitems_items_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.013,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "diagnosticsitems_moved_diagnostic_compile",
+          "exit_code": 1,
+          "seconds": 0.398,
+          "log_sha256": "edbe36695c5c3808b0cc5ae4d87aee5744dfd47f0245b86f888c4ec41606eee8",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/diagnosticsitems/diagnosticsitems_moved_diagnostic.v:8:10: error: use of moved value: `diagnostic.message`; move occurs because `diagnostic.message` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "diagnosticsitems_positive_compile",
+          "exit_code": 0,
+          "seconds": 4.419,
+          "log_sha256": "45f9f18b9ccc617a73fd618263ca99231872c6f600404ddb2b1ddadfe8ac9ad3"
+        },
+        {
+          "label": "diagnosticsitems_positive_run",
+          "exit_code": 0,
+          "seconds": 0.003,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch7.py": "4f35a046372aaa53758ce72283dddebe0380f8858d4d7c36e399d96040c73eed",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/diagnosticsitems_translation.json": "6f02aa21872718ae65a7a352f0dec7bc79ca7e4478e6e45c080af305cc5ddfba"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "module": "zedbuild",
+  "rank": 947,
+  "source_path": "crates/zed/build.rs",
+  "source_blob": "379ab9c214304ea6eb98d8a5574ea61741b68115",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      260
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "main",
+      "rust_owner": "free",
+      "source_line": 4,
+      "file": "zedbuild/build.v",
+      "symbols": [
+        "run_build"
+      ]
+    },
+    {
+      "rust": "icon_path",
+      "rust_owner": "free",
+      "source_line": 220,
+      "file": "zedbuild/build.v",
+      "symbols": [
+        "icon_path"
+      ]
+    },
+    {
+      "rust": "prepare_app_icon_x11",
+      "rust_owner": "free",
+      "source_line": 241,
+      "file": "zedbuild/build.v",
+      "symbols": [
+        "prepare_app_icon_x11"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 7,
+      "text": "// Add rpaths for libraries that webrtc-sys dlopens at runtime.",
+      "file": "zedbuild/source_comments.v"
+    },
+    {
+      "source_line": 8,
+      "text": "// This is mostly required for hosts with non-standard SO installation",
+      "file": "zedbuild/source_comments.v"
+    },
+    {
+      "source_line": 9,
+      "text": "// locations such as NixOS.",
+      "file": "zedbuild/source_comments.v"
+    },
+    {
+      "source_line": 31,
+      "text": "// Seems to be required to enable Swift concurrency",
+      "file": "zedbuild/source_comments.v"
+    },
+    {
+      "source_line": 34,
+      "text": "// Register exported Objective-C selectors, protocols, etc",
+      "file": "zedbuild/source_comments.v"
+    },
+    {
+      "source_line": 40,
+      "text": "// Populate git sha environment variable if git is available",
+      "file": "zedbuild/source_comments.v"
+    },
+    {
+      "source_line": 49,
+      "text": "// In deterministic build environments such as Nix, we inject the commit sha into the build script.",
+      "file": "zedbuild/source_comments.v"
+    },
+    {
+      "source_line": 77,
+      "text": "// This is currently the best way to make `cargo build ...`'s build script",
+      "file": "zedbuild/source_comments.v"
+    },
+    {
+      "source_line": 78,
+      "text": "// to print something to stdout without extra verbosity.",
+      "file": "zedbuild/source_comments.v"
+    },
+    {
+      "source_line": 85,
+      "text": "// todo(windows): This is to avoid stack overflow. Remove it when solved.",
+      "file": "zedbuild/source_comments.v"
+    },
+    {
+      "source_line": 103,
+      "text": "// TODO: Switch back to the stable channel once Microsoft finally decides to publish v1.26",
+      "file": "zedbuild/source_comments.v"
+    },
+    {
+      "source_line": 254,
+      "text": "// name should match include_bytes! call in src/zed.rs",
+      "file": "zedbuild/source_comments.v"
+    }
+  ]
+}

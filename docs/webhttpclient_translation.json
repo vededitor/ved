@@ -1,0 +1,223 @@
+{
+  "module": "webhttpclient",
+  "rank": 927,
+  "source_path": "crates/gpui_web/src/http_client.rs",
+  "source_blob": "848c9df77483684c3be3aefd78a58053d1662917",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      312
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "global_fetch",
+      "rust_owner": "free",
+      "source_line": 16,
+      "file": "webhttpclient/http_client.v",
+      "symbols": [
+        "global_fetch"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl FetchHttpClient",
+      "source_line": 38,
+      "file": "webhttpclient/http_client.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "with_user_agent",
+      "rust_owner": "impl FetchHttpClient",
+      "source_line": 47,
+      "file": "webhttpclient/http_client.v",
+      "symbols": [
+        "with_user_agent"
+      ]
+    },
+    {
+      "rust": "with_credentials",
+      "rust_owner": "impl FetchHttpClient",
+      "source_line": 61,
+      "file": "webhttpclient/http_client.v",
+      "symbols": [
+        "FetchHttpClient.with_credentials"
+      ]
+    },
+    {
+      "rust": "user_agent",
+      "rust_owner": "impl HttpClient for FetchHttpClient",
+      "source_line": 68,
+      "file": "webhttpclient/http_client.v",
+      "symbols": [
+        "FetchHttpClient.user_agent"
+      ]
+    },
+    {
+      "rust": "proxy",
+      "rust_owner": "impl HttpClient for FetchHttpClient",
+      "source_line": 72,
+      "file": "webhttpclient/http_client.v",
+      "symbols": [
+        "FetchHttpClient.proxy"
+      ]
+    },
+    {
+      "rust": "send",
+      "rust_owner": "impl HttpClient for FetchHttpClient",
+      "source_line": 76,
+      "file": "webhttpclient/http_client.v",
+      "symbols": [
+        "FetchHttpClient.send"
+      ]
+    },
+    {
+      "rust": "fetch",
+      "rust_owner": "free",
+      "source_line": 105,
+      "file": "webhttpclient/http_client.v",
+      "symbols": [
+        "fetch"
+      ]
+    },
+    {
+      "rust": "read_body_to_bytes",
+      "rust_owner": "free",
+      "source_line": 199,
+      "file": "webhttpclient/http_client.v",
+      "symbols": [
+        "read_body_to_bytes"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl ReadableStreamBody",
+      "source_line": 221,
+      "file": "webhttpclient/http_client.v",
+      "symbols": [
+        "new_readable_stream_body"
+      ]
+    },
+    {
+      "rust": "poll_read",
+      "rust_owner": "impl AsyncRead for ReadableStreamBody",
+      "source_line": 240,
+      "file": "webhttpclient/http_client.v",
+      "symbols": [
+        "ReadableStreamBody.poll_read"
+      ]
+    },
+    {
+      "rust": "pump_response_body",
+      "rust_owner": "free",
+      "source_line": 249,
+      "file": "webhttpclient/http_client.v",
+      "symbols": [
+        "pump_response_body"
+      ]
+    },
+    {
+      "rust": "response_chunk",
+      "rust_owner": "free",
+      "source_line": 289,
+      "file": "webhttpclient/http_client.v",
+      "symbols": [
+        "response_chunk"
+      ]
+    },
+    {
+      "rust": "cancel_reader",
+      "rust_owner": "free",
+      "source_line": 308,
+      "file": "webhttpclient/http_client.v",
+      "symbols": [
+        "cancel_reader"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 25,
+      "text": "/// Controls whether browser Fetch requests include credentials.",
+      "file": "webhttpclient/source_comments.v"
+    },
+    {
+      "source_line": 28,
+      "text": "/// Never send credentials in the request or include credentials in the response.",
+      "file": "webhttpclient/source_comments.v"
+    },
+    {
+      "source_line": 30,
+      "text": "/// Only send and include credentials for same-origin requests. This is the default.",
+      "file": "webhttpclient/source_comments.v"
+    },
+    {
+      "source_line": 33,
+      "text": "/// Always include credentials, even for cross-origin requests.",
+      "file": "webhttpclient/source_comments.v"
+    },
+    {
+      "source_line": 38,
+      "text": "/// Creates a browser Fetch client using the web platform's foreground executor.",
+      "file": "webhttpclient/source_comments.v"
+    },
+    {
+      "source_line": 47,
+      "text": "/// Creates a browser Fetch client with the given reported user agent.",
+      "file": "webhttpclient/source_comments.v"
+    },
+    {
+      "source_line": 161,
+      "text": "// `Headers` is a JS iterable yielding `[name, value]` pairs.",
+      "file": "webhttpclient/source_comments.v"
+    },
+    {
+      "source_line": 162,
+      "text": "// `js_sys::Array::from` calls `Array.from()` which accepts any iterable.",
+      "file": "webhttpclient/source_comments.v"
+    },
+    {
+      "source_line": 199,
+      "text": "// Request bodies are buffered into memory because streaming uploads require",
+      "file": "webhttpclient/source_comments.v"
+    },
+    {
+      "source_line": 200,
+      "text": "// half-duplex Fetch support that browsers largely don't ship yet.",
+      "file": "webhttpclient/source_comments.v"
+    },
+    {
+      "source_line": 215,
+      "text": "// Dropping this sender resolves the pump's cancellation future, which",
+      "file": "webhttpclient/source_comments.v"
+    },
+    {
+      "source_line": 216,
+      "text": "// cancels the browser-side `ReadableStream`.",
+      "file": "webhttpclient/source_comments.v"
+    },
+    {
+      "source_line": 222,
+      "text": "// The pump runs on the browser main thread while a worker may read the",
+      "file": "webhttpclient/source_comments.v"
+    },
+    {
+      "source_line": 223,
+      "text": "// body. futures::mpsc's internal mutex can park the main thread.",
+      "file": "webhttpclient/source_comments.v"
+    },
+    {
+      "source_line": 290,
+      "text": "// `ReadableStreamReadResult` is a dictionary type, so there is no runtime",
+      "file": "webhttpclient/source_comments.v"
+    },
+    {
+      "source_line": 291,
+      "text": "// class to check against; `unchecked_into` is the only available cast.",
+      "file": "webhttpclient/source_comments.v"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 d5b0a85",
+    "revision": "d5b0a851e03d2dd6c9f8f8db8911af0431a692ae",
+    "upstream_modified": false,
+    "executable_sha256": "9fdd2fc82bb448f3e88834154addb552c76eab8030b1386d62458b2b186a2494"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 947,
+      "module": "zedbuild",
+      "source_path": "crates/zed/build.rs",
+      "source_blob": "379ab9c214304ea6eb98d8a5574ea61741b68115",
+      "production_functions": 3,
+      "production_comments": 12,
+      "production_lines": 260,
+      "file_sha256": {
+        "zedbuild/behavior_test.v": "72ded84399a561ed75959556d82a951fdcbcc96e9ed7751fbc5f85cb6aa1caba",
+        "zedbuild/build.v": "c53a6f5e7a32c150bbc65e7bea32e4b9c4050be40d5b85b6f58c3048dd7532da",
+        "zedbuild/ownership_fixtures/move.v.txt": "b2197edbf8187290a3c5e8c843e37ca401bf098e2aae4f1155039b08649b7a42",
+        "zedbuild/ownership_fixtures/positive.v.txt": "2d442add3b8c5c50752b92f9f2660c45dc192f4b9fe389810236d8dab52361a3",
+        "zedbuild/source_comments.v": "896ebddaa3ffee8bf8ecb5bc9c615142934f54bbcdbf04e5975cbfcc9c3b8002"
+      },
+      "checks": [
+        {
+          "label": "zedbuild_production",
+          "exit_code": 0,
+          "seconds": 9.09,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "zedbuild_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 7.495,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "zedbuild_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.003,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "zedbuild_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 20.169,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "zedbuild_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.03,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "zedbuild_move_compile",
+          "exit_code": 1,
+          "seconds": 1.219,
+          "log_sha256": "243321d9c7a0cfe5be979768d574ba9119a22404f931cc5a256422699936ea1e",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/zedbuild/zedbuild_move.v:7:10: error: use of moved value: `log`; move occurs because `log` has type `zedbuild.BuildLog`, which does not implement `Copy`; value moved into function `consume_log`; consider cloning the value"
+        },
+        {
+          "label": "zedbuild_positive_compile",
+          "exit_code": 0,
+          "seconds": 7.034,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "zedbuild_positive_run",
+          "exit_code": 0,
+          "seconds": 0.016,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 6,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch7.py": "4f35a046372aaa53758ce72283dddebe0380f8858d4d7c36e399d96040c73eed",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/zedbuild_translation.json": "fd659aa41b0bb50296c46c3f3fb5941055168fe1c69f13ba83d6a8a63ffc7369"
+  }
+}

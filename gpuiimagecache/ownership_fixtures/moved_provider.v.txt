@@ -1,0 +1,9 @@
+import gpuiimagecache
+
+fn main() {
+	provider := gpuiimagecache.retain_all('scope'.to_owned())
+	mut element := gpuiimagecache.image_cache(provider)
+	mut other := gpuiimagecache.image_cache(provider)
+	element.drop()
+	other.drop()
+}

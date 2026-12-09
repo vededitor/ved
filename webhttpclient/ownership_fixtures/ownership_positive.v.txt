@@ -1,0 +1,11 @@
+import webhttpclient as web
+import sync.arc
+fn main() {
+	executor := arc.new(web.Resource{id:1})
+	client := web.new(executor.clone())
+	request := web.Request{parts:web.RequestParts{method:'GET'.to_owned(),uri:'https://example.test'.to_owned()}}
+	task := client.send(request)
+	assert client.proxy() == none
+	assert executor.strong_count() == 3
+	_ = task
+}

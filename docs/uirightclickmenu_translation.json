@@ -1,0 +1,197 @@
+{
+  "module": "uirightclickmenu",
+  "rank": 939,
+  "source_path": "crates/ui/src/components/right_click_menu.rs",
+  "source_blob": "b7c29bf6bc6cdfb1e59623b5a20f65997d4a3c60",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      301
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "menu",
+      "rust_owner": "impl<M: ManagedView> RightClickMenu<M>",
+      "source_line": 19,
+      "file": "uirightclickmenu/menu.v",
+      "symbols": [
+        "RightClickMenu.menu"
+      ]
+    },
+    {
+      "rust": "maybe_menu",
+      "rust_owner": "impl<M: ManagedView> RightClickMenu<M>",
+      "source_line": 24,
+      "file": "uirightclickmenu/menu.v",
+      "symbols": [
+        "RightClickMenu.maybe_menu"
+      ]
+    },
+    {
+      "rust": "trigger",
+      "rust_owner": "impl<M: ManagedView> RightClickMenu<M>",
+      "source_line": 32,
+      "file": "uirightclickmenu/menu.v",
+      "symbols": [
+        "RightClickMenu.trigger"
+      ]
+    },
+    {
+      "rust": "anchor",
+      "rust_owner": "impl<M: ManagedView> RightClickMenu<M>",
+      "source_line": 43,
+      "file": "uirightclickmenu/menu.v",
+      "symbols": [
+        "RightClickMenu.anchor"
+      ]
+    },
+    {
+      "rust": "attach",
+      "rust_owner": "impl<M: ManagedView> RightClickMenu<M>",
+      "source_line": 50,
+      "file": "uirightclickmenu/menu.v",
+      "symbols": [
+        "RightClickMenu.attach"
+      ]
+    },
+    {
+      "rust": "with_element_state",
+      "rust_owner": "impl<M: ManagedView> RightClickMenu<M>",
+      "source_line": 56,
+      "file": "uirightclickmenu/menu.v",
+      "symbols": [
+        "RightClickMenu.with_element_state"
+      ]
+    },
+    {
+      "rust": "right_click_menu",
+      "rust_owner": "free",
+      "source_line": 74,
+      "file": "uirightclickmenu/menu.v",
+      "symbols": [
+        "right_click_menu"
+      ]
+    },
+    {
+      "rust": "clone",
+      "rust_owner": "impl<M> Clone for MenuHandleElementState<M>",
+      "source_line": 91,
+      "file": "uirightclickmenu/menu.v",
+      "symbols": [
+        "MenuHandleElementState.clone"
+      ]
+    },
+    {
+      "rust": "default",
+      "rust_owner": "impl<M> Default for MenuHandleElementState<M>",
+      "source_line": 100,
+      "file": "uirightclickmenu/menu.v",
+      "symbols": [
+        "default_element_state"
+      ]
+    },
+    {
+      "rust": "id",
+      "rust_owner": "impl<M: ManagedView> Element for RightClickMenu<M>",
+      "source_line": 123,
+      "file": "uirightclickmenu/menu.v",
+      "symbols": [
+        "RightClickMenu.id"
+      ]
+    },
+    {
+      "rust": "source_location",
+      "rust_owner": "impl<M: ManagedView> Element for RightClickMenu<M>",
+      "source_line": 127,
+      "file": "uirightclickmenu/menu.v",
+      "symbols": [
+        "RightClickMenu.source_location"
+      ]
+    },
+    {
+      "rust": "request_layout",
+      "rust_owner": "impl<M: ManagedView> Element for RightClickMenu<M>",
+      "source_line": 131,
+      "file": "uirightclickmenu/menu.v",
+      "symbols": [
+        "RightClickMenu.request_layout"
+      ]
+    },
+    {
+      "rust": "prepaint",
+      "rust_owner": "impl<M: ManagedView> Element for RightClickMenu<M>",
+      "source_line": 186,
+      "file": "uirightclickmenu/menu.v",
+      "symbols": [
+        "RightClickMenu.prepaint"
+      ]
+    },
+    {
+      "rust": "paint",
+      "rust_owner": "impl<M: ManagedView> Element for RightClickMenu<M>",
+      "source_line": 213,
+      "file": "uirightclickmenu/menu.v",
+      "symbols": [
+        "RightClickMenu.paint",
+        "MouseHandler.handle",
+        "DismissHandler.handle",
+        "FrameTask.run"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 43,
+      "text": "/// anchor defines which corner of the menu to anchor to the attachment point",
+      "file": "uirightclickmenu/source_comments.v"
+    },
+    {
+      "source_line": 44,
+      "text": "/// (by default the cursor position, but see attach)",
+      "file": "uirightclickmenu/source_comments.v"
+    },
+    {
+      "source_line": 50,
+      "text": "/// attach defines which corner of the handle to attach the menu's anchor to",
+      "file": "uirightclickmenu/source_comments.v"
+    },
+    {
+      "source_line": 74,
+      "text": "/// Creates a [`RightClickMenu`]",
+      "file": "uirightclickmenu/source_comments.v"
+    },
+    {
+      "source_line": 273,
+      "text": "// Since menus are rendered in a deferred fashion, their focus handles are",
+      "file": "uirightclickmenu/source_comments.v"
+    },
+    {
+      "source_line": 274,
+      "text": "// not linked in the dispatch tree until after the deferred draw callback",
+      "file": "uirightclickmenu/source_comments.v"
+    },
+    {
+      "source_line": 275,
+      "text": "// runs. We need to wait for that to happen before focusing it, so that",
+      "file": "uirightclickmenu/source_comments.v"
+    },
+    {
+      "source_line": 276,
+      "text": "// calling `contains_focused` on the parent's focus handle returns `true`",
+      "file": "uirightclickmenu/source_comments.v"
+    },
+    {
+      "source_line": 277,
+      "text": "// when the menu is focused. This prevents the pane's tab bar buttons from",
+      "file": "uirightclickmenu/source_comments.v"
+    },
+    {
+      "source_line": 278,
+      "text": "// flickering when opening menus.",
+      "file": "uirightclickmenu/source_comments.v"
+    }
+  ],
+  "dependency_adapters": "docs/uirightclickmenu_adapters.md"
+}

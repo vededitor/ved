@@ -1,0 +1,108 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 d5b0a85",
+    "revision": "d5b0a851e03d2dd6c9f8f8db8911af0431a692ae",
+    "upstream_modified": false,
+    "executable_sha256": "9fdd2fc82bb448f3e88834154addb552c76eab8030b1386d62458b2b186a2494"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 940,
+      "module": "movetoapplications",
+      "source_path": "crates/zed/src/zed/move_to_applications.rs",
+      "source_blob": "79ef27ee38714094b74d19dd98fceb983c72e496",
+      "production_functions": 15,
+      "production_comments": 0,
+      "production_lines": 331,
+      "file_sha256": {
+        "movetoapplications/missing_host.v": "168a2348506aae7b191b9498cb36c8d13ba5f4192b05c032d9058c557c7eb6a9",
+        "movetoapplications/move_to_applications.v": "c4b3777e12d4992dc13d2a2bbe705ef4f1803e38b6b6f7e4689d8822ba05157f",
+        "movetoapplications/move_to_applications_test.v": "8cedcf4b602b252155915d9c3aff37ead2432858f0fe67753b86db1c2c6bad5d",
+        "movetoapplications/ownership_fixtures/ownership_move.v.txt": "2b68340f4d66afe6385b64e5c7ad1d1aa541628611b028f114b776fc565eacac",
+        "movetoapplications/ownership_fixtures/ownership_positive.v.txt": "cb163814ed59164c3ae4d8e0827cfcb048a6461f002ce2b7d3cc01bd8983ed4d",
+        "movetoapplications/source_comments.v": "bd2106d88fe8579eb39922325f9754837b90e2ad211c9a6e080ea8c9f90582b1"
+      },
+      "checks": [
+        {
+          "label": "movetoapplications_production",
+          "exit_code": 0,
+          "seconds": 7.421,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "movetoapplications_move_to_applications_test_compile",
+          "exit_code": 0,
+          "seconds": 7.505,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "movetoapplications_move_to_applications_test_run",
+          "exit_code": 0,
+          "seconds": 0.008,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "movetoapplications_move_to_applications_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 15.605,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "movetoapplications_move_to_applications_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.03,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "movetoapplications_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 1.291,
+          "log_sha256": "7a4acd5a05b615d06d287d23955cde2b3be5a8b09017cab6b58425092597082c",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/movetoapplications/movetoapplications_ownership_move.v:6:10: error: use of moved value: `request.app_path`; move occurs because `request.app_path` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "movetoapplications_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 7.551,
+          "log_sha256": "c63b4ab33e7cab71fe5f9981828dabe73b6d358004e622875573c48760504d1e"
+        },
+        {
+          "label": "movetoapplications_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.006,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch7.py": "4f35a046372aaa53758ce72283dddebe0380f8858d4d7c36e399d96040c73eed",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/movetoapplications_translation.json": "bbe4ad1fb5269406693f70567e9497fa6613d217cc80ec1ec2d319774593995a"
+  }
+}

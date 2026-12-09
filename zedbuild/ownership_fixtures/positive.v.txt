@@ -1,0 +1,10 @@
+module main
+import zedbuild
+fn consume_log(log zedbuild.BuildLog) int { return log.stdout.len }
+fn main() {
+	log := zedbuild.BuildLog{stdout: ['cargo:rerun-if-env-changed=TARGET'.to_owned()]}
+	assert consume_log(log.clone()) == 1
+	assert consume_log(log) == 1
+	mut missing := zedbuild.MissingHost{}
+	assert zedbuild.icon_path(mut missing) == 'resources/app-icon-dev.png'
+}

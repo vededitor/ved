@@ -1,0 +1,7 @@
+import agentthreadstore as threads
+fn consume(record threads.DbThread) int { return record.payload.len }
+fn main() {
+	record := threads.DbThread{payload:'owned'.to_owned()}
+	assert consume(record) == 5
+	println(record.payload)
+}

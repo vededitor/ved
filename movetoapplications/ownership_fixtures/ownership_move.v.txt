@@ -1,0 +1,7 @@
+import movetoapplications as moveapp
+fn consume(request moveapp.MoveToApplicationsRequest) int { return request.app_path.len }
+fn main() {
+	request := moveapp.MoveToApplicationsRequest{app_path:'/Volumes/Zed/Zed.app'.to_owned()}
+	assert consume(request) > 0
+	println(request.app_path)
+}

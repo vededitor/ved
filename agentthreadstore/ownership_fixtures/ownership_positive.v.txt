@@ -1,0 +1,7 @@
+import agentthreadstore as threads
+fn main() {
+	metadata := threads.DbThreadMetadata{id:'id'.to_owned(),title:'title'.to_owned()}
+	copy := metadata.clone()
+	assert metadata.id == copy.id
+	assert metadata.title == copy.title
+}

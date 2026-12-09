@@ -1,0 +1,12 @@
+import uirightclickmenu
+
+fn main() {
+	menu := uirightclickmenu.right_click_menu('menu'.to_owned()).anchor(.top_left).attach(.bottom_left)
+	assert (menu.id() or { '' }) == 'menu'
+	assert menu.source_location() == none
+	mut state := uirightclickmenu.default_element_state()
+	mut copy := state.clone()
+	assert !copy.has_menu() && !state.has_menu()
+	copy.drop()
+	state.drop()
+}

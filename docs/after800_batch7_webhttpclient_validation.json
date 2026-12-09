@@ -1,0 +1,108 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 d5b0a85",
+    "revision": "d5b0a851e03d2dd6c9f8f8db8911af0431a692ae",
+    "upstream_modified": false,
+    "executable_sha256": "9fdd2fc82bb448f3e88834154addb552c76eab8030b1386d62458b2b186a2494"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 927,
+      "module": "webhttpclient",
+      "source_path": "crates/gpui_web/src/http_client.rs",
+      "source_blob": "848c9df77483684c3be3aefd78a58053d1662917",
+      "production_functions": 14,
+      "production_comments": 16,
+      "production_lines": 312,
+      "file_sha256": {
+        "webhttpclient/http_client.v": "bdef8747970072d11f525e6483eff0634c6f4bd019e7a93b10b48f1d5c2ef345",
+        "webhttpclient/http_client_test.v": "172a5f187cd8c4e93d6f2e4d41d8332e39558b6a671002f1b7768aa2cabee333",
+        "webhttpclient/missing_host.v": "ef7a6c7f918a74b7c7b747b201654c4410a689c4af3fe3d35e3f40d4eec8d61c",
+        "webhttpclient/ownership_fixtures/ownership_move.v.txt": "384f1c27c56d207089845c62519182b703945ef15033abc2d4c0ee59aa70b455",
+        "webhttpclient/ownership_fixtures/ownership_positive.v.txt": "1ae108cc5a59f75677047be62395dd2e933f67c7c444b6984af40d877eeb58bb",
+        "webhttpclient/source_comments.v": "062dbd42ad5535798fc8d523cb5cc64b6b0657955e63ebf10d7112f7108da6ed"
+      },
+      "checks": [
+        {
+          "label": "webhttpclient_production",
+          "exit_code": 0,
+          "seconds": 3.442,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "webhttpclient_http_client_test_compile",
+          "exit_code": 0,
+          "seconds": 3.139,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "webhttpclient_http_client_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "webhttpclient_http_client_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 6.445,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "webhttpclient_http_client_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.009,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "webhttpclient_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 0.355,
+          "log_sha256": "f104e3bd1500ca05af4a71b54064074ccea864e5956f22ba3021e102f0c2e4aa",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/webhttpclient/webhttpclient_ownership_move.v:7:10: error: use of moved value: `request.parts.uri`; move occurs because `request.parts.uri` has type `string`, which does not implement `Copy`; value moved into function `webhttpclient.FetchHttpClient.send`; consider cloning the value"
+        },
+        {
+          "label": "webhttpclient_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.66,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "webhttpclient_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch7.py": "4f35a046372aaa53758ce72283dddebe0380f8858d4d7c36e399d96040c73eed",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/webhttpclient_translation.json": "3ff8c6dca716a8386886588c62b39b8f028cf7b4d0361cfcfe9e55a80febcb83"
+  }
+}

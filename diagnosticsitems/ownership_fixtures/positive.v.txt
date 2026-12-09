@@ -1,0 +1,8 @@
+import diagnosticsitems
+
+fn main() {
+	entry := diagnosticsitems.Entry{start: 1, end: 3, diagnostic: diagnosticsitems.Diagnostic{message: 'message'.to_owned()}}
+	copy := entry.clone()
+	assert entry.diagnostic.message == copy.diagnostic.message
+	assert entry.end == copy.end
+}

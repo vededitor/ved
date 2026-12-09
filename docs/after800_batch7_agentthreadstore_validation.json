@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 d5b0a85",
+    "revision": "d5b0a851e03d2dd6c9f8f8db8911af0431a692ae",
+    "upstream_modified": false,
+    "executable_sha256": "9fdd2fc82bb448f3e88834154addb552c76eab8030b1386d62458b2b186a2494"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 934,
+      "module": "agentthreadstore",
+      "source_path": "crates/agent/src/thread_store.rs",
+      "source_blob": "128071f820ddaf986de7ebb5dd75229254d33fde",
+      "production_functions": 15,
+      "production_comments": 3,
+      "production_lines": 142,
+      "file_sha256": {
+        "agentthreadstore/ownership_fixtures/ownership_move.v.txt": "fc2b305c1f1bdf0e0738c15e981acdbf682b91b8bb4d131542d29aee1a82a148",
+        "agentthreadstore/ownership_fixtures/ownership_positive.v.txt": "6c88b0980bf79b186a9181f74cb67e296a30aa7c97768463ff356d76b04ca278",
+        "agentthreadstore/source_comments.v": "2c062c90c549cb1ff18dc68729f739dc9d399c8e828d8eece71707f87398dec6",
+        "agentthreadstore/thread_store.v": "1aaa2920ac1dee2121a30d0cd1c583e54e507da25ea34eb8d74f35b79bb68ecd",
+        "agentthreadstore/thread_store_test.v": "5b6dfbd3f7628eef275d10f20158c208f88d9402013216d51bd59a880a26ff2d"
+      },
+      "checks": [
+        {
+          "label": "agentthreadstore_production",
+          "exit_code": 0,
+          "seconds": 15.2,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "agentthreadstore_thread_store_test_compile",
+          "exit_code": 0,
+          "seconds": 12.429,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "agentthreadstore_thread_store_test_run",
+          "exit_code": 0,
+          "seconds": 0.006,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "agentthreadstore_thread_store_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 29.856,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "agentthreadstore_thread_store_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.031,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "agentthreadstore_ownership_move_compile",
+          "exit_code": 1,
+          "seconds": 2.468,
+          "log_sha256": "593218e9b755a667181e4901733eb29f5d1c2009616c1bd350331c21af7a8bc9",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/agentthreadstore/agentthreadstore_ownership_move.v:6:10: error: use of moved value: `record.payload`; move occurs because `record.payload` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "agentthreadstore_ownership_positive_compile",
+          "exit_code": 0,
+          "seconds": 9.857,
+          "log_sha256": "6a30d53aba6a55baf2e0d59ebc884f53bea8f0c17b46d01b579f21725e5b056f"
+        },
+        {
+          "label": "agentthreadstore_ownership_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch7.py": "4f35a046372aaa53758ce72283dddebe0380f8858d4d7c36e399d96040c73eed",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/agentthreadstore_translation.json": "e5e085cd2c1d85b97251a3ced653449f05b83412b7b590638dcadd969c73174a"
+  }
+}

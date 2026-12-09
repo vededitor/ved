@@ -1,0 +1,9 @@
+import webhttpclient as web
+import sync.arc
+fn main() {
+	client := web.new(arc.new(web.Resource{id:1}))
+	request := web.Request{parts:web.RequestParts{method:'GET'.to_owned(),uri:'https://example.test'.to_owned()}}
+	task := client.send(request)
+	println(request.parts.uri)
+	_ = task
+}

@@ -1,0 +1,11 @@
+import movetoapplications as moveapp
+fn main() {
+	request := moveapp.MoveToApplicationsRequest{app_path:'/Volumes/Zed/Zed.app'.to_owned()}
+	copy := request.clone()
+	assert moveapp.should_offer_to_move(&request.app_path)
+	assert copy.app_path == request.app_path
+	modal := moveapp.new_modal(moveapp.new_focus_handle(4, fn (_ u64) {}))
+	view := modal.render()
+	assert view.children.len == 2
+	assert modal.focus_handle().id() == 4
+}

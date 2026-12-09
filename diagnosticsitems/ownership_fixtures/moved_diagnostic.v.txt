@@ -1,0 +1,9 @@
+import diagnosticsitems
+
+fn consume(diagnostic diagnosticsitems.Diagnostic) int { return diagnostic.message.len }
+
+fn main() {
+	diagnostic := diagnosticsitems.Diagnostic{message: 'message'.to_owned()}
+	assert consume(diagnostic) == 7
+	println(diagnostic.message)
+}

@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 d5b0a85",
+    "revision": "d5b0a851e03d2dd6c9f8f8db8911af0431a692ae",
+    "upstream_modified": false,
+    "executable_sha256": "9fdd2fc82bb448f3e88834154addb552c76eab8030b1386d62458b2b186a2494"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 939,
+      "module": "uirightclickmenu",
+      "source_path": "crates/ui/src/components/right_click_menu.rs",
+      "source_blob": "b7c29bf6bc6cdfb1e59623b5a20f65997d4a3c60",
+      "production_functions": 14,
+      "production_comments": 10,
+      "production_lines": 301,
+      "file_sha256": {
+        "uirightclickmenu/menu.v": "6a3642657f861d3f19edb0cceb922a40e99059317cdaae18d4527dd9ccbd315a",
+        "uirightclickmenu/menu_test.v": "4136ed595e1ed7243e353bc23c5aefe4829d63335ff91af09662b0aa18f5a24e",
+        "uirightclickmenu/ownership_fixtures/moved_builder.v.txt": "976090eb642a3fc3800fddc8aa98b2039628022b488df3ea17686af63906a250",
+        "uirightclickmenu/ownership_fixtures/positive.v.txt": "64fc61992c163af56244c90dbb68b036b362eb8ae6a88954cfb73323f37cfe72",
+        "uirightclickmenu/source_comments.v": "dc38cf2ce31461e8b1864973c11f51e8c481dff519deaed87c73550468ab3a72"
+      },
+      "checks": [
+        {
+          "label": "uirightclickmenu_production",
+          "exit_code": 0,
+          "seconds": 5.617,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uirightclickmenu_menu_test_compile",
+          "exit_code": 0,
+          "seconds": 7.889,
+          "log_sha256": "3151cceb975ed3c90cb71e97987e3b7739f10e1efad09989ab97f461e602ff74"
+        },
+        {
+          "label": "uirightclickmenu_menu_test_run",
+          "exit_code": 0,
+          "seconds": 0.004,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uirightclickmenu_menu_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 14.154,
+          "log_sha256": "3151cceb975ed3c90cb71e97987e3b7739f10e1efad09989ab97f461e602ff74"
+        },
+        {
+          "label": "uirightclickmenu_menu_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.026,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "uirightclickmenu_moved_builder_compile",
+          "exit_code": 1,
+          "seconds": 1.124,
+          "log_sha256": "61f5fd86572be9437e384a9de40ad9be7aa4a75b0d0411858e7233555bd95a45",
+          "expected_ownership_diagnostic": "build/after800_batch7_validation/uirightclickmenu/uirightclickmenu_moved_builder.v:7:10: error: use of moved value: `menu`; move occurs because `menu` has type `uirightclickmenu.RightClickMenu`, which does not implement `Copy`; value moved into function `uirightclickmenu.RightClickMenu.anchor`; consider cloning the value"
+        },
+        {
+          "label": "uirightclickmenu_positive_compile",
+          "exit_code": 0,
+          "seconds": 13.078,
+          "log_sha256": "b9b0af682908225e268adafd61966dce41a81f96eece5ff4eaaa0e99028ed667"
+        },
+        {
+          "label": "uirightclickmenu_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_after800_batch7.py": "4f35a046372aaa53758ce72283dddebe0380f8858d4d7c36e399d96040c73eed",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_ranking.json": "f2378ad36cdc71eab1e1c3ddaf8ee3f0bdd71c2ba89080d506ff53ac4862bc3c",
+    "docs/uirightclickmenu_translation.json": "83c2adace5cf8c8481916ab144fbda8f760368c6fcde1597a21497635e847726"
+  }
+}

@@ -1,0 +1,11 @@
+import gpuiimagecache
+
+fn main() {
+	resource := gpuiimagecache.Resource{kind: 'path', value: 'image.png'.to_owned(), bytes: [u8(1), 2]}
+	clone := resource.clone()
+	assert clone.value == resource.value
+	mut element := gpuiimagecache.image_cache(gpuiimagecache.retain_all('scope'.to_owned()))
+	element.extend([gpuiimagecache.Element{id: 'image', resource: clone}])
+	assert element.id() == none
+	element.drop()
+}

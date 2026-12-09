@@ -1,0 +1,8 @@
+module main
+import zedbuild
+fn consume_log(log zedbuild.BuildLog) int { return log.stdout.len }
+fn main() {
+	log := zedbuild.BuildLog{stdout: ['owned'.to_owned()]}
+	assert consume_log(log) == 1
+	println(log.stdout)
+}

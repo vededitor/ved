@@ -1,0 +1,7 @@
+import gpuiimagecache
+
+fn escape() &gpuiimagecache.Style {
+	mut element := gpuiimagecache.image_cache(gpuiimagecache.retain_all('scope'))
+	return element.style()
+}
+fn main() { println(escape().values.len) }
