@@ -119,14 +119,18 @@ fn (mut editor Editor) project_component_at(row ProjectRow, x f64) int {
 fn (mut editor Editor) draw_project_label(row ProjectRow, y f64, color editorplatform.Color) ! {
 	mut x := editor.project_label_x(row)
 	if row.first == row.last {
-		editor.window.draw_ui_text(&editor.project.tree.entries[row.last].name, x, y + 3, project_label_size, color)!
+		entry := &editor.project.tree.entries[row.last]
+		entry_color := editor.project_clipboard_color(&entry.path, color)
+		editor.window.draw_ui_text(&entry.name, x, y + 3, project_label_size, entry_color)!
 		return
 	}
 	separator := '/'
 	gap := editor.window.measure_ui_text(&separator, project_label_size)!
 	for index in row.first .. row.last + 1 {
-		label := &editor.project.tree.entries[index].name
-		editor.window.draw_ui_text(label, x, y + 3, project_label_size, color)!
+		entry := &editor.project.tree.entries[index]
+		label := &entry.name
+		entry_color := editor.project_clipboard_color(&entry.path, color)
+		editor.window.draw_ui_text(label, x, y + 3, project_label_size, entry_color)!
 		metrics := editor.window.measure_ui_text(label, project_label_size)!
 		if editor.project.focused && editor.project.selected == index {
 			editor.window.fill_rect(editorplatform.Rect{ x: x, y: y + 19, width: metrics.width, height: 1 }, color)!
@@ -137,4 +141,8 @@ fn (mut editor Editor) draw_project_label(row ProjectRow, y f64, color editorpla
 			x += gap.width
 		}
 	}
+}
+
+fn (editor &Editor) project_clipboard_color(path &string, color editorplatform.Color) editorplatform.Color {
+	return if editor.project_cut_pending && editor.project_copy_source.contains_path(path) { editor.theme.muted } else { color }
 }

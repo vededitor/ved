@@ -230,6 +230,43 @@ fn test_paste_project_folder_keeps_existing_destinations_and_rejects_stale_sourc
 	assert !os.exists(os.join_path(destination, 'assets copy 1'))
 }
 
+fn test_cut_paste_moves_a_folder_across_project_roots_and_checks_identity() {
+	directory := document_test_directory()
+	defer { os.rmdir_all(directory) or {} }
+	source_root := os.join_path(directory, 'source')
+	target_root := os.join_path(directory, 'target')
+	source := os.join_path(source_root, 'assets')
+	child := os.join_path(source, '資料')
+	os.mkdir_all(child) or { panic(err) }
+	os.write_file(os.join_path(child, 'notes.txt'), 'nested notes') or { panic(err) }
+	os.mkdir_all(os.join_path(target_root, 'assets')) or { panic(err) }
+	mut source_tree := open_project_tree(source_root) or { panic(err) }
+	target_tree := open_project_tree(target_root.clone()) or { panic(err) }
+	clipboard := source_tree.copy_entry_source(0) or { panic(err) }
+	defer { drop_owned(clipboard) }
+	source_tree.toggle(0) or { panic(err) }
+	reserved := [os.join_path(target_root, 'assets copy', 'unsaved.txt')]
+	if recursive := source_tree.paste_entry_move(&clipboard, 1, &reserved) {
+		drop_owned(recursive)
+		panic('Expected a move into the source subtree to fail')
+	}
+	move := target_tree.paste_entry_move(&clipboard, -1, &reserved) or { panic(err) }
+	defer { drop_owned(move) }
+	assert move.destination.path == os.join_path(target_root, 'assets copy 1')
+	parked := os.join_path(directory, 'parked')
+	os.rename(source, parked) or { panic(err) }
+	os.mkdir(source) or { panic(err) }
+	mut rejected := false
+	move.apply() or { rejected = true }
+	assert rejected && os.is_dir(source) && !os.exists(move.destination.path)
+	os.rmdir(source) or { panic(err) }
+	os.rename(parked, source) or { panic(err) }
+	move.apply() or { panic(err) }
+	assert !os.exists(source)
+	assert os.is_dir(os.join_path(target_root, 'assets'))
+	assert os.read_file(os.join_path(move.destination.path, '資料', 'notes.txt')) or { panic(err) } == 'nested notes'
+}
+
 fn test_project_rename_checks_names_and_preserves_expanded_branches() {
 	root := document_test_directory()
 	defer { os.rmdir_all(root) or {} }

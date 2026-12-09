@@ -5,7 +5,7 @@ import os
 
 $if linux || macos {
 	#include "@VMODROOT/editorapp/project_rename.h"
-	fn C.zed_v_rename_project_entry(parent int, name &char, new_parent int, new_name &char, folder int) int
+	fn C.zed_v_rename_project_entry_checked(parent int, name &char, new_parent int, new_name &char, folder int, device u64, inode u64) int
 }
 
 pub struct ProjectEntryMove implements Owned {
@@ -14,6 +14,7 @@ pub:
 	destination ProjectEntryTarget
 mut:
 	folder bool
+	stamp  DiskStamp
 }
 
 pub fn (tree &ProjectTree) relative_entry_path(index int) ?string {
@@ -56,11 +57,18 @@ pub fn (move &ProjectEntryMove) apply() ! {
 		defer { drop_owned(root) }
 		parent := move.source.open_parent(&root, false)!
 		defer { drop_owned(parent) }
-		new_parent := move.destination.open_parent(&root, false)!
+		new_parent := if move.destination.root == move.source.root {
+			move.destination.open_parent(&root, false)!
+		} else {
+			destination_root := move.destination.open_project_root()!
+			defer { drop_owned(destination_root) }
+			move.destination.open_parent(&destination_root, false)!
+		}
 		defer { drop_owned(new_parent) }
 		name := &move.source.parts[move.source.parts.len - 1]
 		new_name := &move.destination.parts[move.destination.parts.len - 1]
-		if C.zed_v_rename_project_entry(parent.fd, &char(name.str), new_parent.fd, &char(new_name.str), int(move.folder)) != 0 {
+		if C.zed_v_rename_project_entry_checked(parent.fd, &char(name.str), new_parent.fd,
+			&char(new_name.str), int(move.folder), move.stamp.device, move.stamp.inode) != 0 {
 			return error('Cannot rename ${move.source.path} to ${move.destination.path}: ${os.error_posix()}')
 		}
 	} $else {
@@ -69,8 +77,71 @@ pub fn (move &ProjectEntryMove) apply() ! {
 }
 
 fn (move &ProjectEntryMove) matches_path(root &string, path &string) bool {
-	return *path == *root || (move.folder && path.len > root.len
+	return project_entry_contains(root, path, move.folder)
+}
+
+fn project_entry_contains(root &string, path &string, folder bool) bool {
+	return *path == *root || (folder && path.len > root.len
 		&& (*path)[root.len] == `/` && path.starts_with(*root))
+}
+
+pub fn (source &ProjectCopySource) contains_path(path &string) bool {
+	return source.entry.path.len > 0 && project_entry_contains(&source.entry.path, path, source.folder)
+}
+
+pub fn (mut source ProjectCopySource) retarget_move(move &ProjectEntryMove, destination &string) {
+	path := move.retarget(&source.entry.path, destination) or { return }
+	defer { drop_owned(path) }
+	root := &move.destination.root
+	relative := project_relative_path(root, &path) or { return }
+	defer { drop_owned(relative) }
+	source.entry = project_entry_target(root, &relative) or { return }
+}
+
+pub fn (tree &ProjectTree) paste_entry_move(source &ProjectCopySource, index int, reserved_paths &[]string) !ProjectEntryMove {
+	selection := tree.project_paste_selection(index)
+	defer { drop_owned(selection) }
+	initial := tree.project_paste_destination(source, index, &selection)!
+	defer { drop_owned(initial) }
+	initial_relative := tree.relative_path(&initial.path) or { return error('Choose a destination inside the project folder.') }
+	defer { drop_owned(initial_relative) }
+	name := &source.entry.parts[source.entry.parts.len - 1]
+	parent := initial_relative[..initial_relative.len - name.len]
+	defer { drop_owned(parent) }
+	dot := if source.folder { -1 } else { name.last_index_u8(`.`) }
+	stem_end := if dot > 0 { dot } else { name.len }
+	stem := (*name)[..stem_end]
+	defer { drop_owned(stem) }
+	extension := (*name)[stem_end..]
+	defer { drop_owned(extension) }
+	for number := 0; ; number++ {
+		relative := match number {
+			0 { initial_relative.clone() }
+			1 { '${parent}${stem} copy${extension}' }
+			else { '${parent}${stem} copy ${number - 1}${extension}' }
+		}
+		target := tree.entry_target(&relative)!
+		mut reserved := false
+		for path in *reserved_paths {
+			if project_entry_contains(&target.path, &path, source.folder) {
+				reserved = true
+				break
+			}
+		}
+		if !reserved && !target.exists() {
+			original_relative := project_relative_path(&source.entry.root, &source.entry.path) or {
+				drop_owned(target)
+				return error('The cut project entry is unavailable.')
+			}
+			original := project_entry_target(&source.entry.root, &original_relative) or {
+				drop_owned(target)
+				return err
+			}
+			return ProjectEntryMove{ source: original, destination: target, folder: source.folder, stamp: source.stamp }
+		}
+		drop_owned(target)
+	}
+	return error('No available paste destination.')
 }
 
 pub fn (move &ProjectEntryMove) destination_path() string {

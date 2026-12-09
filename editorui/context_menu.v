@@ -21,6 +21,7 @@ const project_menu_items = [
 	ContextMenuItem{ .rename_project_entry, 'Rename…' },
 	ContextMenuItem{ .move_project_entry, 'Move…' },
 	ContextMenuItem{ .duplicate_project_entry, 'Duplicate' },
+	ContextMenuItem{ .cut_project_entry, 'Cut' },
 	ContextMenuItem{ .copy_project_entry, 'Copy' },
 	paste_project_menu_item,
 	copy_path_menu_item,

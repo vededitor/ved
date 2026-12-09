@@ -185,6 +185,7 @@ fn main() {
 	check_project_creation(&root) or { panic(err) }
 	check_project_duplicate(&root) or { panic(err) }
 	check_project_paste(&root) or { panic(err) }
+	check_project_cut_paste(&root) or { panic(err) }
 	check_project_duplicate_feedback(&root) or { panic(err) }
 	check_relocated_project_duplicate(&root) or { panic(err) }
 	check_project_rename(&root) or { panic(err) }
@@ -279,6 +280,7 @@ fn main() {
 			check_live_reveal_in_finder(&root) or { panic(err) }
 			check_live_copy_paths(&root) or { panic(err) }
 			check_live_project_paste(&root) or { panic(err) }
+			check_live_project_cut_paste(&root) or { panic(err) }
 			check_live_open_in_default_app(&root) or { panic(err) }
 			check_live_compact_project(&root) or { panic(err) }
 			check_live_project_folder_folding(&root) or { panic(err) }

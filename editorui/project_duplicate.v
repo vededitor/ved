@@ -28,7 +28,7 @@ fn (mut editor Editor) duplicate_project_entry() ! {
 	editor.queue_project_copy(job)
 }
 
-fn (mut editor Editor) copy_project_entry() ! {
+fn (mut editor Editor) copy_project_entry(cut bool) ! {
 	if !editor.project.focused { return error('Select a file or folder in the project sidebar first.') }
 	source := editor.project.tree.copy_entry_source(editor.project.selected)!
 	if !editor.window.is_headless() {
@@ -38,7 +38,8 @@ fn (mut editor Editor) copy_project_entry() ! {
 		}
 	}
 	editor.project_copy_source = source
-	editor.report('Copied ' + editor.project_copy_source.entry.path)
+	editor.project_cut_pending = cut
+	editor.report(if cut { 'Cut ' + editor.project_copy_source.entry.path } else { 'Copied ' + editor.project_copy_source.entry.path })
 }
 
 fn (mut editor Editor) paste_project_entry(index int) ! {
@@ -46,8 +47,38 @@ fn (mut editor Editor) paste_project_entry(index int) ! {
 	editor.cancel_project_expansion()
 	reserved_paths := editor.project_copy_reserved_paths()
 	defer { drop_owned(reserved_paths) }
+	if editor.project_cut_pending {
+		editor.paste_cut_project_entry(index, &reserved_paths)!
+		return
+	}
 	job := editor.project.tree.begin_paste_entry(&editor.project_copy_source, index, &reserved_paths)!
 	editor.queue_project_copy(job)
+}
+
+fn (mut editor Editor) paste_cut_project_entry(index int, reserved_paths &[]string) ! {
+	move := editor.project.tree.paste_entry_move(&editor.project_copy_source, index, reserved_paths)!
+	defer { drop_owned(move) }
+	mut source_index := -1
+	for row, entry in editor.project.tree.entries {
+		if entry.path == move.source.path {
+			source_index = row
+			break
+		}
+	}
+	destination := editor.apply_project_entry_move(source_index, &move)!
+	defer { drop_owned(destination) }
+	editor.project_cut_pending = false
+	editor.reveal_project_selection()
+	old_name := os.file_name(move.source.path.clone())
+	defer { drop_owned(old_name) }
+	new_name := os.file_name(destination.clone())
+	defer { drop_owned(new_name) }
+	if old_name != new_name && editor.project.selected < editor.project.tree.entries.len
+		&& editor.project.tree.entries[editor.project.selected].path == destination {
+		editor.begin_project_move(false)
+	} else {
+		editor.report('Moved to ' + destination)
+	}
 }
 
 fn (editor &Editor) project_copy_reserved_paths() []string {

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module editorui
 
+import editorapp
 import editorplatform
 
 fn (mut editor Editor) begin_project_move(relocate bool) {
@@ -74,22 +75,39 @@ fn (mut editor Editor) move_project_entry(text &string, relocate bool) ! {
 		editor.needs_redraw = true
 		return
 	}
-	mut destination := move.destination_path()
+	destination := editor.apply_project_entry_move(index, &move)!
 	defer { drop_owned(destination) }
+	editor.dismiss_prompt()
+	editor.reveal_project_selection()
+	editor.report(if relocate { 'Moved to ' + destination } else { 'Renamed to ' + destination })
+}
+
+fn (mut editor Editor) apply_project_entry_move(index int, move &editorapp.ProjectEntryMove) !string {
+	mut destination := move.destination_path()
 	if destination != move.source.path {
 		for row in 0 .. editor.tabs.len {
 			if move.destination_contains(&editor.tabs[row].document.path, &destination) {
+				drop_owned(destination)
 				return error('An open tab already uses the destination.')
 			}
 		}
 	}
-	move.apply()!
-	if selected := editor.project.tree.reveal_moved_entry(index, &move) {
+	move.apply() or {
+		drop_owned(destination)
+		return err
+	}
+	selected_entry := if index >= 0 {
+		editor.project.tree.reveal_moved_entry(index, move)
+	} else {
+		editor.project.tree.reveal_entry(&move.destination)
+	}
+	if selected := selected_entry {
 		editor.project.selected = selected
 		// Use the directory listing's spelling for subsequent project actions.
 		destination = editor.project.tree.entries[selected].path.clone()
 	}
-	editor.move_unfolded_project_folders(&move, &destination)
+	editor.move_unfolded_project_folders(move, &destination)
+	editor.project_copy_source.retarget_move(move, &destination)
 	editor.rebuild_project_rows()
 	for row in 0 .. editor.tabs.len {
 		if path := move.retarget(&editor.tabs[row].document.path, &destination) {
@@ -113,9 +131,7 @@ fn (mut editor Editor) move_project_entry(text &string, relocate bool) ! {
 			}
 		}
 	}
-	move_navigation_paths(mut editor.navigation_back, &move, &destination)
-	move_navigation_paths(mut editor.navigation_forward, &move, &destination)
-	editor.dismiss_prompt()
-	editor.reveal_project_selection()
-	editor.report(if relocate { 'Moved to ' + destination } else { 'Renamed to ' + destination })
+	move_navigation_paths(mut editor.navigation_back, move, &destination)
+	move_navigation_paths(mut editor.navigation_forward, move, &destination)
+	return destination
 }

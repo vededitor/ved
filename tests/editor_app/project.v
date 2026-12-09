@@ -1197,6 +1197,40 @@ fn check_project_paste(root &string) ! {
 	println('editor integration: copying and pasting project files preserves saved contents, keeps edits, and offers collision rename')
 }
 
+fn check_project_cut_paste(root &string) ! {
+	project := os.join_path(*root, 'project entry cut')
+	folder := os.join_path(project, 'target')
+	os.mkdir_all(folder)!
+	original := os.join_path(project, 'draft.txt')
+	os.write_file(original, 'saved contents')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 400)!, 760, 400)!
+	editor.open_path(project.clone())!
+	editor.open_path(original.clone())!
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, 0, 0, ' and unsaved')
+	reveal_active_project_file(mut editor)
+	shortcut := $if macos { platform.mod_super } $else { platform.mod_control }
+	send(mut editor, `x`, shortcut, '')
+	assert editor.status.contains('Cut') && os.exists(original)
+	send(mut editor, platform.key_home, 0, '')
+	send(mut editor, `v`, shortcut, '')
+	moved := os.join_path(folder, 'draft.txt')
+	assert editor.prompt == .none && editor.document().path == os.real_path(moved)
+	assert !os.exists(original) && os.read_file(moved)! == 'saved contents'
+	assert editor.document().text() == 'saved contents and unsaved' && editor.document().is_dirty()
+	editor.check_disk_changes()
+	assert editor.document().disk_status() == .current
+
+	send(mut editor, `v`, shortcut, '')
+	wait_for_project_duplicate(mut editor)!
+	duplicate := os.join_path(folder, 'draft copy.txt')
+	assert editor.prompt == .rename_project_entry && os.read_file(duplicate)! == 'saved contents'
+	send(mut editor, platform.key_escape, 0, '')
+	editor.open_path(moved.clone())!
+	assert editor.document().text() == 'saved contents and unsaved' && editor.document().is_dirty()
+	println('editor integration: project Cut and Paste move the open buffer and subsequent pastes copy from its new path')
+}
+
 fn check_project_duplicate(root &string) ! {
 	project := os.join_path(*root, 'duplicate-project')
 	folder := os.join_path(project, 'assets')
@@ -1567,7 +1601,7 @@ fn check_context_menu_scrolling(root &string) ! {
 	editor.handle_event(&platform.Event{ kind: .scroll, x: x + 12, y: 80, wheel_y: 8 })!
 	editor.frame()!
 	assert editor.window.pixel_checksum()! != initial
-	duplicate_y := $if macos { 96 } $else { 110 }
+	duplicate_y := $if macos { 68 } $else { 82 }
 	project_click(mut editor, x + 12, duplicate_y)
 	wait_for_project_duplicate(mut editor)!
 	assert editor.prompt == .rename_project_entry

@@ -784,6 +784,11 @@ Use Command+C and Command+V on macOS or Ctrl+C and Ctrl+V on Linux while the
 sidebar has focus. Pasting on a file uses its parent folder. A paste keeps
 the source name when it is available and offers a rename when it generates a
 copy name. Copies use saved contents and run in the background.
+
+**Cut** marks a sidebar entry for a move. Use Command+X on macOS or Ctrl+X
+on Linux, then paste into its destination on the same filesystem. Open tabs
+follow the move and keep unsaved edits. After the move, another paste copies
+the entry from its new location.
 The status bar tracks copies in progress, and a failed copy opens a
 dismissible notification.
 

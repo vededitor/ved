@@ -76,8 +76,13 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		return
 	}
 	project_tree_modifier := $if macos { editorplatform.mod_super } $else { editorplatform.mod_control }
-	if editor.project.focused && modifiers == project_tree_modifier && key in [`c`, `v`] {
-		editor.run_command(if key == `c` { .copy_project_entry } else { .paste_project_entry })!
+	if editor.project.focused && modifiers == project_tree_modifier && key in [`c`, `v`, `x`] {
+		command := match key {
+			`c` { EditorCommand.copy_project_entry }
+			`x` { EditorCommand.cut_project_entry }
+			else { EditorCommand.paste_project_entry }
+		}
+		editor.run_command(command)!
 		return
 	}
 	$if macos {

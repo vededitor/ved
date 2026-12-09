@@ -180,6 +180,36 @@ fn check_live_macos_appearance(mut editor editorui.Editor, directory &string) ! 
 	println('editor integration: AppKit switches light and dark editor appearance and uses distinct buffer and UI fonts')
 }
 
+fn check_live_project_cut_paste(directory &string) ! {
+	project := os.join_path(*directory, 'AppKit project cut')
+	folder := os.join_path(project, 'target')
+	os.mkdir_all(folder)!
+	original := os.join_path(project, 'notes.txt')
+	os.write_file(original, 'notes')!
+	window := platform.open('Zed V project cut test', 740, 420)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), window, 740, 420)!
+	defer { editor.window.drop() }
+	editor.open_path(project.clone())!
+	editor.open_path(original.clone())!
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, 0, 0, ' draft')
+	reveal_active_project_file(mut editor)
+	editor.frame()!
+	C.zp_test_use_private_clipboard()
+	defer { C.zp_test_release_private_clipboard() }
+	assert C.zp_test_post_key(c'x', 7, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	canonical := os.real_path(original.clone())
+	assert C.zp_test_clipboard_matches(canonical.str) != 0 && os.exists(original)
+	send(mut editor, platform.key_home, 0, '')
+	assert C.zp_test_post_key(c'v', 9, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	moved := os.join_path(folder, 'notes.txt')
+	assert editor.document().path == os.real_path(moved) && editor.document().is_dirty()
+	assert editor.document().text() == 'notes draft' && !os.exists(original)
+	println('editor integration: native AppKit Cut and Paste move a sidebar file and preserve its unsaved edits')
+}
+
 fn check_live_project_paste(directory &string) ! {
 	project := os.join_path(*directory, 'AppKit project paste')
 	destination := os.join_path(project, 'target')

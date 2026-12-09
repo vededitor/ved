@@ -32,7 +32,7 @@ mut:
 }
 
 pub struct ProjectCopySource implements Owned {
-pub:
+pub mut:
 	entry ProjectEntryTarget
 mut:
 	folder bool
@@ -53,13 +53,24 @@ pub fn (tree &ProjectTree) copy_entry_source(index int) !ProjectCopySource {
 }
 
 pub fn (tree &ProjectTree) begin_paste_entry(source &ProjectCopySource, index int, reserved_paths &[]string) !ProjectDuplicate {
+	selection := tree.project_paste_selection(index)
+	defer { drop_owned(selection) }
+	destination := tree.project_paste_destination(source, index, &selection)!
+	defer { drop_owned(destination) }
+	return begin_project_copy(&source.entry, &destination, &selection, source.folder, true,
+		source.stamp, reserved_paths)
+}
+
+fn (tree &ProjectTree) project_paste_selection(index int) string {
+	return if index >= 0 && index < tree.entries.len { tree.entries[index].path.clone() } else { ''.to_owned() }
+}
+
+fn (tree &ProjectTree) project_paste_destination(source &ProjectCopySource, index int, selection &string) !ProjectEntryTarget {
 	if source.entry.path.len == 0 { return error('Copy a project file or folder first.') }
 	if tree.root.len == 0 { return error('Open a project folder to paste into.') }
-	selection := if index >= 0 && index < tree.entries.len { tree.entries[index].path.clone() } else { ''.to_owned() }
-	defer { drop_owned(selection) }
 	parent := if selection.len == 0 {
 		tree.root.clone()
-	} else if tree.entries[index].folder && selection != source.entry.path {
+	} else if tree.entries[index].folder && *selection != source.entry.path {
 		selection.clone()
 	} else {
 		os.dir(selection.clone())
@@ -68,7 +79,7 @@ pub fn (tree &ProjectTree) begin_paste_entry(source &ProjectCopySource, index in
 	if source.folder {
 		if child := project_relative_path(&source.entry.path, &parent) {
 			drop_owned(child)
-			return error('Choose a destination outside the folder being copied.')
+			return error('Choose a destination outside the source folder.')
 		}
 	}
 	name := &source.entry.parts[source.entry.parts.len - 1]
@@ -76,10 +87,7 @@ pub fn (tree &ProjectTree) begin_paste_entry(source &ProjectCopySource, index in
 	defer { drop_owned(path) }
 	relative := tree.relative_path(&path) or { return error('Choose a destination inside the project folder.') }
 	defer { drop_owned(relative) }
-	destination := tree.entry_target(&relative)!
-	defer { drop_owned(destination) }
-	return begin_project_copy(&source.entry, &destination, &selection, source.folder, true,
-		source.stamp, reserved_paths)
+	return tree.entry_target(&relative)
 }
 
 struct ProjectDuplicateWorker implements Owned, Drop {
