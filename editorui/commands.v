@@ -38,6 +38,7 @@ enum EditorCommand {
 	close_tabs_to_right
 	close_tabs_to_left
 	close_all_tabs
+	close_clean_tabs
 	reopen_tab
 	recently_closed_tabs
 	recently_opened_files
@@ -332,6 +333,10 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.close_tabs_to_left {
 			editor.close_tabs_to_left(active)
+			return
+		}
+		.close_clean_tabs {
+			editor.close_clean_tabs()
 			return
 		}
 		.close_all_tabs {

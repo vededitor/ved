@@ -48,10 +48,19 @@ can need a second capture.
 second, for example after opening a modal: `"cmd+shift+p wait o p e n space
 c o n t e x t space m e n u wait enter"` opens the editor's context menu
 through the command palette. `ZED_PARITY_MOUSE=x,y` moves the pointer to a
-point in window points, `ZED_PARITY_CLICK=1` also clicks there and
-`ZED_PARITY_CLICK=right` right-clicks. Both apps follow them, but Zed's
-menu does not open from an injected right click, so captures open it with
-the palette. Zed draws only while its display link runs, which macOS
+point in window points, `ZED_PARITY_CLICK=1` also clicks there,
+`ZED_PARITY_CLICK=right` right-clicks and `ZED_PARITY_MOUSE_THEN=x,y` then
+moves the pointer on, for example off a tab whose tooltip would cover the
+menu it opened. Both apps follow them. GPUI reads the button from
+`buttonNumber`, which a synthesized right click leaves at the left
+button's 0, so the grabber sets it. Zed's editor menu opens from the
+keyboard as well, at the caret.
+
+The grabber reports the window as unoccluded, since macOS pauses GPUI's
+drawing for a covered window, and records the drawables GPUI's
+`CAMetalDisplayLink` hands out as well as those from `nextDrawable`.
+Without both, a busy machine left captures with Zed's first frame, drawn
+before the resize. Zed draws only while its display link runs, which macOS
 pauses for a window in the background, so the grabber displays the views
 after posting input; without that, Zed's handled input never reached the
 capture. Characters carry their US layout key codes, because both apps
@@ -304,16 +313,34 @@ each line as Zed's does. The menu is GPUI's `ContextMenu`: an elevated
 surface with an 8-point radius, at least 200 points wide inside its
 border, 4 points of padding, 22.5-point rows with 14-point labels and
 keybindings 11 points in from the edges and at least 16 points apart, and
-13-point separators. It opens without a selection, at the pointer or an em
-right of and a line below the caret, kept 8 points inside the window, at
+13-point separators. It opens without a selection, a gutter margin right of the
+pointer, as Zed measures the offset it pins to the text from the gutter's
+edge but lays it out from the text's, or an em right of and a line below
+the caret, kept 8 points inside the window, at
 most three quarters of the window tall and scrolling beyond that. Its
 edges snap to device pixels as GPUI's quads do, halves rounding toward
 zero. Up without a selection selects the last enabled entry. Like Zed,
 opening it from the keyboard refreshes the breadcrumbs' outline symbols,
 and the tab bar keeps its buttons while it is open. Keybinding keys longer
 than one character start 2 points in, and one-character keys center
-their rounded-up width. The project panel's and tabs' menus keep zed.v's
-style and entries for now.
+their rounded-up width.
+
+The tab's menu is Zed's too, from `pane.rs`: Close; Close Others, disabled
+with one tab; Close Left and Close Right, disabled at the ends; Close
+Clean, disabled when every tab has unsaved changes, and Close All; Make
+Tab Read-Only or Make Tab Editable; then, for a file, Copy Path, Copy
+Relative Path inside the project, Reveal in Finder, Pin Tab, Reveal In
+Project Panel inside the project and Open in Terminal. Close shows no
+keybinding, as in Zed, whose entry also closes pinned tabs. Close Clean
+closes the tabs without unsaved changes, or all of them when none has
+any. zed.v has no pinned tabs or terminal yet, so those entries report
+that they are not available. Keep Preview Tab, Move Tab Left and Right
+and Reopen Closed Tab, which Zed's menu lacks, stay in the command palette.
+The project panel's menu keeps zed.v's style and entries for now.
+
+On macOS, sokol puts the pointer one framebuffer pixel above AppKit's
+location, and the host adds it back, so menus and tooltips open exactly
+where GPUI's do. Tooltip boxes snap to device pixels like GPUI's quads.
 
 The macOS status bar follows Zed's default items. On the left are the
 threads sidebar, the Agent panel, project search and diagnostics; on the

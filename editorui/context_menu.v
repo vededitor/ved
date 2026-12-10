@@ -111,6 +111,8 @@ fn (mut editor Editor) open_tab_menu(x f64, y f64, index int) {
 	}
 	editor.context_menu = ContextMenu{ x: x, y: y, target: index, path_items: path_items }
 	editor.begin_prompt(.tab_menu, ''.to_owned())
+	// Zed's menu opens without a selection.
+	$if macos { editor.context_menu.selected = -1 }
 }
 
 fn (mut editor Editor) open_tab_menu_from_keyboard() {
@@ -122,6 +124,10 @@ fn (mut editor Editor) open_tab_menu_from_keyboard() {
 
 fn (mut editor Editor) open_document_menu(x f64, y f64) ! {
 	editor.focus_document()
+	// Zed pins the menu to the clicked text by an offset it measures from
+	// the gutter's edge but lays out from the text's, which starts a
+	// gutter margin, the buffer font's descent, later.
+	menu_x := $if macos { x + editor.digits.descent } $else { x }
 	active := editor.active_tab
 	hit := editor.mouse_hit(x, y, .character, false)!
 	offset := hit.range.start
@@ -133,7 +139,7 @@ fn (mut editor Editor) open_document_menu(x f64, y f64) ! {
 		editor.changed()
 		editor.follow_cursor = false
 	}
-	editor.begin_document_menu(x, y)
+	editor.begin_document_menu(menu_x, y)
 }
 
 fn (mut editor Editor) open_document_menu_at_caret() ! {
@@ -180,6 +186,9 @@ fn (editor &Editor) is_context_menu() bool {
 }
 
 fn (editor &Editor) context_menu_count() int {
+	$if macos {
+		if editor.zed_menu_styled() { return editor.zed_menu_count() }
+	}
 	count := editor.context_menu_base_count()
 	$if macos {
 		if editor.prompt == .project_menu && editor.project.tree.root.len > 0 {
@@ -196,10 +205,7 @@ fn (editor &Editor) context_menu_base_count() int {
 	if editor.prompt == .tab_menu {
 		return tab_menu_items.len - editor.tab_menu_start(editor.context_menu.target) + editor.context_menu.path_items
 	}
-	if editor.prompt == .document_menu {
-		$if macos { return editor.zed_document_menu_count() }
-		return document_menu_items.len
-	}
+	if editor.prompt == .document_menu { return document_menu_items.len }
 	target := editor.context_menu.target
 	if target < 0 {
 		paste := editor.project.tree.root.len > 0 && editor.project_copy_source.entry.path.len > 0
@@ -240,6 +246,7 @@ fn (editor &Editor) project_menu_item(target int, index int) ContextMenuItem {
 fn (editor &Editor) context_menu_item(index int) ContextMenuItem {
 	target := editor.context_menu.target
 	$if macos {
+		if editor.zed_menu_styled() { return editor.zed_menu_item(index) }
 		if editor.prompt == .project_menu && target >= 0 && index >= 2 {
 			if index == 2 { return finder_menu_item }
 			if index == 3 { return default_app_menu_item }
@@ -260,9 +267,7 @@ fn (editor &Editor) context_menu_item(index int) ContextMenuItem {
 				copy_relative_path_menu_item
 			}
 		}
-		.document_menu {
-			$if macos { editor.zed_document_menu_entry(index).item } $else { document_menu_items[index] }
-		}
+		.document_menu { document_menu_items[index] }
 		else { editor.project_menu_item(target, index) }
 	}
 }
@@ -270,7 +275,7 @@ fn (editor &Editor) context_menu_item(index int) ContextMenuItem {
 fn (editor &Editor) context_menu_enabled(index int) bool {
 	if index < 0 || index >= editor.context_menu_count() { return false }
 	$if macos {
-		if editor.prompt == .document_menu { return editor.zed_document_menu_enabled(index) }
+		if editor.zed_menu_styled() { return editor.zed_menu_enabled(index) }
 	}
 	if editor.prompt == .project_menu && editor.context_menu_item(index).command == .paste_project_entry {
 		return editor.project_copy_source.entry.path.len > 0
@@ -316,10 +321,10 @@ fn (layout ContextMenuLayout) row(index int) editorplatform.Rect {
 }
 
 fn (mut editor Editor) draw_context_menu() ! {
-	// Zed's menu style comes with Zed's entries, which only the editor's
-	// menu has so far.
+	// Zed's menu style comes with Zed's entries, which the project panel's
+	// menu doesn't have yet.
 	$if macos {
-		if editor.prompt == .document_menu {
+		if editor.zed_menu_styled() {
 			editor.draw_zed_context_menu()!
 			return
 		}
@@ -351,10 +356,10 @@ fn (mut editor Editor) draw_context_menu() ! {
 }
 
 fn (mut editor Editor) click_context_menu(x f64, y f64) ! {
-	// Zed's menu style comes with Zed's entries, which only the editor's
-	// menu has so far.
+	// Zed's menu style comes with Zed's entries, which the project panel's
+	// menu doesn't have yet.
 	$if macos {
-		if editor.prompt == .document_menu {
+		if editor.zed_menu_styled() {
 			editor.click_zed_context_menu(x, y)!
 			return
 		}
@@ -373,10 +378,10 @@ fn (mut editor Editor) click_context_menu(x f64, y f64) ! {
 }
 
 fn (mut editor Editor) scroll_context_menu(event &editorplatform.Event) {
-	// Zed's menu style comes with Zed's entries, which only the editor's
-	// menu has so far.
+	// Zed's menu style comes with Zed's entries, which the project panel's
+	// menu doesn't have yet.
 	$if macos {
-		if editor.prompt == .document_menu {
+		if editor.zed_menu_styled() {
 			editor.scroll_zed_context_menu(event)
 			return
 		}
@@ -411,7 +416,7 @@ fn (mut editor Editor) move_context_menu_selection(start int, step int) {
 	for index := start + step; index >= 0 && index < count; index += step {
 		if editor.context_menu_enabled(index) {
 			editor.context_menu.selected = index
-			if editor.prompt != .document_menu || $if macos { false } $else { true } {
+			if $if macos { !editor.zed_menu_styled() } $else { true } {
 				editor.context_menu.first = editor.context_menu_layout().first
 			}
 			return
@@ -459,6 +464,12 @@ fn (mut editor Editor) run_context_menu_item(index int) ! {
 			.close_tabs_to_right { editor.close_tabs_to_right(target) }
 			.close_tabs_to_left { editor.close_tabs_to_left(target) }
 			.move_tab_left, .move_tab_right { editor.move_tab(target, command == .move_tab_left) }
+			.close_clean_tabs { editor.close_clean_tabs() }
+			.toggle_read_only {
+				read_only := editor.tabs[target].document.toggle_read_only()
+				editor.report(if read_only { 'Read-only mode on.' } else { 'Read-only mode off.' })
+			}
+			.reveal_project_file { editor.reveal_tab_file_in_project(target) or { editor.report(err.msg()) } }
 			.copy_path, .copy_relative_path {
 				path := editor.tabs[target].document.path.clone()
 				defer { drop_owned(path) }

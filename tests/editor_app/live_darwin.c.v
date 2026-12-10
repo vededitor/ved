@@ -399,12 +399,17 @@ fn check_live_copy_paths(directory &string) ! {
 	pump_appkit(mut editor, .key_down)
 	assert C.zp_test_clipboard_matches(c'src/資料') != 0
 
+	// The report's tab, between the untitled one and the active notes, below
+	// the 35-point title bar.
+	report_tab_x := editor.tab_x(1, 0.5)
 	for item in [1, 2] {
-		assert C.zp_test_post_right_click(200, 16) != 0
+		assert C.zp_test_post_right_click(report_tab_x, 51) != 0
 		pump_appkit(mut editor, .mouse_down)
 		assert editor.prompt == .tab_menu
+		// Zed's menu ends with Reveal in Finder, Pin Tab, Reveal In Project
+		// Panel and Open in Terminal after the two Copy entries.
 		send(mut editor, platform.key_end, 0, '')
-		for _ in 0 .. item { send(mut editor, platform.key_up, 0, '') }
+		for _ in 0 .. item + 3 { send(mut editor, platform.key_up, 0, '') }
 		assert C.zp_test_post_key(c'\r', 36, 0) != 0
 		pump_appkit(mut editor, .key_down)
 		expected := if item == 1 { c'src/資料/report #50%.txt' } else { &char(file.str) }
@@ -456,11 +461,15 @@ fn check_live_reveal_in_finder(directory &string) ! {
 	editor.open_path(first.clone())!
 	editor.open_path(second.clone())!
 	editor.frame()!
-	assert C.zp_test_post_right_click(200, 16) != 0
+	// The report's tab, between the untitled one and the active notes, below
+	// the 35-point title bar.
+	assert C.zp_test_post_right_click(editor.tab_x(1, 0.5), 51) != 0
 	pump_appkit(mut editor, .mouse_down)
 	assert editor.prompt == .tab_menu
 	C.zp_test_capture_finder_selection()
+	// Reveal in Finder is three above the end of Zed's menu.
 	send(mut editor, platform.key_end, 0, '')
+	for _ in 0 .. 3 { send(mut editor, platform.key_up, 0, '') }
 	send(mut editor, platform.key_enter, 0, '')
 	assert C.zp_test_finish_finder_selection(first.str) != 0
 	assert editor.document().path == second
@@ -470,8 +479,8 @@ fn check_live_reveal_in_finder(directory &string) ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert C.zp_test_finish_finder_selection(second.str) != 0
 
-	// The expanded compact folder occupies the first row in the sidebar.
-	assert C.zp_test_post_right_click(f64(editor.window.width) - 14, 50) != 0
+	// The expanded compact folder occupies the row after the root's.
+	assert C.zp_test_post_right_click(f64(editor.window.width) - 14, 76) != 0
 	pump_appkit(mut editor, .mouse_down)
 	assert editor.prompt == .project_menu
 	C.zp_test_capture_finder_selection()

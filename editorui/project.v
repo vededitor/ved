@@ -72,8 +72,12 @@ fn (mut editor Editor) toggle_project() {
 }
 
 fn (mut editor Editor) reveal_active_file_in_project() ! {
+	editor.reveal_tab_file_in_project(editor.active_tab)!
+}
+
+fn (mut editor Editor) reveal_tab_file_in_project(tab int) ! {
 	if editor.project.tree.root.len == 0 { return error('Open a project folder first.') }
-	path := editor.tabs[editor.active_tab].document.path.clone()
+	path := editor.tabs[tab].document.path.clone()
 	defer { drop_owned(path) }
 	if path.len == 0 { return error('Open or save a file to reveal it in the project.') }
 	index := editor.project.tree.reveal_file(&path) or {

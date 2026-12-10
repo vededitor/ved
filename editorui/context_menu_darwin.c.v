@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module editorui
 
+import editorapp
 import editorplatform
 import math
 
@@ -19,10 +20,26 @@ const zed_menu_separator_height = 13.0
 const zed_menu_key_gap = 16.0
 const zed_menu_window_margin = 8.0
 
+// When an entry is shown.
 enum ZedMenuCondition {
 	always
 	selection
 	markdown
+	// The tab's buffer has a file.
+	file
+	// The tab's file is inside the project.
+	project_file
+}
+
+// When a shown entry is enabled.
+enum ZedMenuEnable {
+	always
+	file
+	never
+	other_tabs
+	tabs_left
+	tabs_right
+	clean_tabs
 }
 
 struct ZedMenuEntry {
@@ -31,10 +48,7 @@ struct ZedMenuEntry {
 	// A separator comes before the entry.
 	separator bool
 	condition ZedMenuCondition
-	// Reveal in Finder and Open in Terminal need the buffer's file.
-	needs_file bool
-	// zed.v has no Git integration, so Git's entries stay disabled.
-	disabled  bool
+	enable    ZedMenuEnable
 }
 
 fn zed_unavailable(label string) ContextMenuItem {
@@ -42,7 +56,9 @@ fn zed_unavailable(label string) ContextMenuItem {
 }
 
 // The editor's menu from Zed's mouse_context_menu.rs, without the debugger's
-// entries, which need a session.
+// entries, which need a session. Reveal in Finder and Open in Terminal need
+// the buffer's file. zed.v has no Git integration, so Git's entries stay
+// disabled.
 const zed_document_menu = [
 	ZedMenuEntry{ item: zed_unavailable('Go to Definition'), shortcut: 'F12' },
 	ZedMenuEntry{ item: zed_unavailable('Go to Declaration'), shortcut: 'Ctrl+F12' },
@@ -59,56 +75,126 @@ const zed_document_menu = [
 	ZedMenuEntry{ item: ContextMenuItem{ .copy, 'Copy' }, shortcut: 'Cmd+C' },
 	ZedMenuEntry{ item: ContextMenuItem{ .copy_and_trim, 'Copy and Trim' } },
 	ZedMenuEntry{ item: ContextMenuItem{ .paste, 'Paste' }, shortcut: 'Cmd+V' },
-	ZedMenuEntry{ item: finder_menu_item, shortcut: 'Cmd+K R', separator: true, needs_file: true },
+	ZedMenuEntry{ item: finder_menu_item, shortcut: 'Cmd+K R', separator: true, enable: .file },
 	ZedMenuEntry{ item: zed_unavailable('Open Markdown Preview'), shortcut: 'Cmd+Shift+V', condition: .markdown },
-	ZedMenuEntry{ item: zed_unavailable('Open in Terminal'), needs_file: true },
-	ZedMenuEntry{ item: zed_unavailable('Copy Permalink to Line'), disabled: true },
-	ZedMenuEntry{ item: zed_unavailable('View File History'), disabled: true },
+	ZedMenuEntry{ item: zed_unavailable('Open in Terminal'), enable: .file },
+	ZedMenuEntry{ item: zed_unavailable('Copy Permalink to Line'), enable: .never },
+	ZedMenuEntry{ item: zed_unavailable('View File History'), enable: .never },
 ]
 
+// The tab's menu from Zed's pane.rs. Close shows no keybinding because its
+// action closes pinned tabs too, unlike Cmd+W's. zed.v has no pinned tabs
+// or terminal yet, and no Git integration for the permalink entries.
+const zed_tab_menu = [
+	ZedMenuEntry{ item: ContextMenuItem{ .close_tab, 'Close' } },
+	ZedMenuEntry{ item: ContextMenuItem{ .close_other_tabs, 'Close Others' }, shortcut: 'Alt+Cmd+T', enable: .other_tabs },
+	ZedMenuEntry{ item: ContextMenuItem{ .close_tabs_to_left, 'Close Left' }, shortcut: 'Cmd+K E', separator: true,
+		enable: .tabs_left },
+	ZedMenuEntry{ item: ContextMenuItem{ .close_tabs_to_right, 'Close Right' }, shortcut: 'Cmd+K T', enable: .tabs_right },
+	ZedMenuEntry{ item: ContextMenuItem{ .close_clean_tabs, 'Close Clean' }, shortcut: 'Cmd+K U', separator: true,
+		enable: .clean_tabs },
+	ZedMenuEntry{ item: ContextMenuItem{ .close_all_tabs, 'Close All' }, shortcut: 'Cmd+K W' },
+	ZedMenuEntry{ item: ContextMenuItem{ .toggle_read_only, 'Make Tab Read-Only' }, separator: true },
+	ZedMenuEntry{ item: copy_path_menu_item, shortcut: 'Cmd+K P', separator: true, condition: .file },
+	ZedMenuEntry{ item: copy_relative_path_menu_item, condition: .project_file },
+	ZedMenuEntry{ item: finder_menu_item, shortcut: 'Cmd+K R', separator: true, condition: .file },
+	ZedMenuEntry{ item: zed_unavailable('Pin Tab'), shortcut: 'Cmd+K Shift+Enter', separator: true },
+	ZedMenuEntry{ item: ContextMenuItem{ .reveal_project_file, 'Reveal In Project Panel' }, shortcut: 'Cmd+Shift+E',
+		condition: .project_file },
+	ZedMenuEntry{ item: zed_unavailable('Open in Terminal'), condition: .file },
+]
+
+// zed_menu_styled is whether the open menu has Zed's entries and style.
+fn (editor &Editor) zed_menu_styled() bool {
+	return editor.prompt in [.document_menu, .tab_menu]
+}
+
+fn (editor &Editor) zed_menu_table_len() int {
+	return if editor.prompt == .tab_menu { zed_tab_menu.len } else { zed_document_menu.len }
+}
+
+fn (editor &Editor) zed_menu_table_entry(at int) &ZedMenuEntry {
+	return if editor.prompt == .tab_menu { &zed_tab_menu[at] } else { &zed_document_menu[at] }
+}
+
+// zed_menu_document is the buffer the menu acts on: the tab's or the
+// active one.
+fn (editor &Editor) zed_menu_document() &editorapp.Document {
+	target := editor.context_menu.target
+	index := if editor.prompt == .tab_menu && target >= 0 && target < editor.tabs.len { target } else { editor.active_tab }
+	return &editor.tabs[index].document
+}
+
 fn (editor &Editor) zed_menu_condition(condition ZedMenuCondition) bool {
-	document := &editor.tabs[editor.active_tab].document
+	document := editor.zed_menu_document()
 	return match condition {
 		.always { true }
 		.selection { document.has_selection() }
 		.markdown { zed_language_name(&document.path) == 'Markdown' }
-	}
-}
-
-// zed_document_menu_entry is the index-th shown entry of the editor's menu.
-fn (editor &Editor) zed_document_menu_entry(index int) &ZedMenuEntry {
-	mut shown := -1
-	for at in 0 .. zed_document_menu.len {
-		if editor.zed_menu_condition(zed_document_menu[at].condition) {
-			shown++
-			if shown == index { return &zed_document_menu[at] }
+		.file { document.has_saved_file() }
+		.project_file {
+			if !document.has_saved_file() { return false }
+			relative := editor.project.tree.relative_path(&document.path) or { return false }
+			drop_owned(relative)
+			true
 		}
 	}
-	return &zed_document_menu[0]
 }
 
-fn (editor &Editor) zed_document_menu_count() int {
+// zed_menu_entry is the index-th shown entry of the open menu.
+fn (editor &Editor) zed_menu_entry(index int) &ZedMenuEntry {
+	mut shown := -1
+	for at in 0 .. editor.zed_menu_table_len() {
+		entry := editor.zed_menu_table_entry(at)
+		if editor.zed_menu_condition(entry.condition) {
+			shown++
+			if shown == index { return entry }
+		}
+	}
+	return editor.zed_menu_table_entry(0)
+}
+
+fn (editor &Editor) zed_menu_count() int {
 	mut count := 0
-	for entry in zed_document_menu {
-		if editor.zed_menu_condition(entry.condition) { count++ }
+	for at in 0 .. editor.zed_menu_table_len() {
+		if editor.zed_menu_condition(editor.zed_menu_table_entry(at).condition) { count++ }
 	}
 	return count
 }
 
-fn (editor &Editor) zed_document_menu_enabled(index int) bool {
-	entry := editor.zed_document_menu_entry(index)
-	if entry.disabled { return false }
-	document := &editor.tabs[editor.active_tab].document
-	if entry.needs_file && !document.has_saved_file() { return false }
-	return !document.read_only || entry.item.command !in [.cut, .paste]
+// zed_menu_item is an entry's command and label; the read-only entry names
+// what it will do.
+fn (editor &Editor) zed_menu_item(index int) ContextMenuItem {
+	item := editor.zed_menu_entry(index).item
+	if item.command == .toggle_read_only && editor.zed_menu_document().read_only {
+		return ContextMenuItem{ .toggle_read_only, 'Make Tab Editable' }
+	}
+	return item
+}
+
+fn (editor &Editor) zed_menu_enabled(index int) bool {
+	entry := editor.zed_menu_entry(index)
+	target := editor.context_menu.target
+	document := editor.zed_menu_document()
+	enabled := match entry.enable {
+		.always { true }
+		.file { document.has_saved_file() }
+		.never { false }
+		.other_tabs { editor.tabs.len > 1 }
+		.tabs_left { target > 0 }
+		.tabs_right { target + 1 < editor.tabs.len }
+		.clean_tabs { editor.tabs.any(!it.document.is_dirty()) }
+	}
+	if !enabled { return false }
+	return editor.prompt != .document_menu || !document.read_only || entry.item.command !in [.cut, .paste]
 }
 
 fn (editor &Editor) zed_menu_shortcut(index int) string {
-	return if editor.prompt == .document_menu { editor.zed_document_menu_entry(index).shortcut } else { '' }
+	return editor.zed_menu_entry(index).shortcut
 }
 
 fn (editor &Editor) zed_menu_separator(index int) bool {
-	return index > 0 && editor.prompt == .document_menu && editor.zed_document_menu_entry(index).separator
+	return index > 0 && editor.zed_menu_entry(index).separator
 }
 
 // zed_menu_offset is where an entry starts below the list's top.

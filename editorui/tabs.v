@@ -279,6 +279,18 @@ fn (mut editor Editor) close_tabs_to_left(keep int) {
 	editor.begin_close_tabs(.close_tabs_to_left, keep)
 }
 
+// close_clean_tabs closes the tabs without unsaved changes, as Zed's Close
+// Clean does. With every tab clean, that is Close All.
+fn (mut editor Editor) close_clean_tabs() {
+	if editor.tabs.all(!it.document.is_dirty()) {
+		editor.begin_close_tabs(.close_all_tabs, -1)
+		return
+	}
+	for index := editor.tabs.len - 1; index >= 0; index-- {
+		if !editor.tabs[index].document.is_dirty() { editor.remove_tab(index) }
+	}
+}
+
 fn (mut editor Editor) begin_close_tabs(action PendingAction, keep int) {
 	if editor.follow_cursor { editor.ensure_visible() or {} }
 	editor.pending = action

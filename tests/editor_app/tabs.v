@@ -209,7 +209,9 @@ fn check_close_tabs_to_right(root &string) ! {
 	// Use the second tab as the anchor while keeping the first tab active.
 	anchor_click := platform.Event{ kind: .mouse_down, button: 3, x: editor.tab_x(1, 26.0 / 184), y: 48 }
 	editor.handle_event(&anchor_click)!
-	for _ in 0 .. 2 { send(mut editor, platform.key_down, 0, '') }
+	// Zed's menu opens without a selection and lists Close Others and Close
+	// Left before Close Right.
+	for _ in 0 .. $if macos { 4 } $else { 2 } { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .confirm_discard && editor.document().path == os.real_path(right)
 	send(mut editor, `d`, 0, '')
@@ -224,7 +226,9 @@ fn check_close_tabs_to_right(root &string) ! {
 
 	editor.open_path(left.clone())!
 	editor.handle_event(&anchor_click)!
-	for _ in 0 .. 2 { send(mut editor, platform.key_down, 0, '') }
+	// Zed's menu opens without a selection and lists Close Others and Close
+	// Left before Close Right.
+	for _ in 0 .. $if macos { 4 } $else { 2 } { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .confirm_discard && editor.document().path == os.real_path(right)
 	send(mut editor, `d`, 0, '')
@@ -353,7 +357,9 @@ fn check_close_all_tabs(root &string) ! {
 
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: editor.tab_x(0, 36.0 / 184), y: 48 })!
 	assert editor.prompt == .tab_menu
-	for _ in 0 .. 4 { send(mut editor, platform.key_down, 0, '') }
+	// Zed's Close All follows Close Others, Close Right and Close Clean;
+	// Close Left is disabled on the first tab.
+	for _ in 0 .. $if macos { 5 } $else { 4 } { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .confirm_discard && editor.document().path == os.real_path(first)
 	send(mut editor, `d`, 0, '')
@@ -399,7 +405,8 @@ fn check_tab_menu(root &string) ! {
 	send(mut editor, platform.key_escape, 0, '')
 	assert editor.prompt == .none && editor.document().path == os.real_path(third)
 	editor.handle_event(&secondary)!
-	// The menu opens at the pointer; its first action is just below it.
+	// The menu opens at the pointer; its second action, Close Other Tabs or
+	// Zed's Close Others, is just below it.
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: secondary.x + 14, y: 91 })!
 	assert editor.prompt == .confirm_discard && editor.document().text() == 'edited first'
 	send(mut editor, `d`, 0, '')
@@ -409,14 +416,21 @@ fn check_tab_menu(root &string) ! {
 
 	send(mut editor, platform.key_f10, platform.mod_shift, '')
 	assert editor.prompt == .tab_menu
-	send(mut editor, platform.key_end, 0, '')
-	path_items := $if macos { 3 } $else { 2 }
-	for _ in 0 .. path_items { send(mut editor, platform.key_up, 0, '') }
+	$if macos {
+		// Zed's tab menu has no Reopen Closed Tab.
+		send(mut editor, platform.key_escape, 0, '')
+		open_command_palette(mut editor, 'reopen closed tab')
+	} $else {
+		send(mut editor, platform.key_end, 0, '')
+		for _ in 0 .. 2 { send(mut editor, platform.key_up, 0, '') }
+	}
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().path == os.real_path(first) && editor.document().text() == 'first'
 	send(mut editor, `t`, platform.mod_control | platform.mod_shift, '')
 	assert editor.document().path == os.real_path(third)
 	editor.handle_event(&secondary)!
+	// Zed's menu needs a selection; Down selects Close.
+	$if macos { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .none && editor.document().path == os.real_path(third)
 	send(mut editor, platform.key_tab, platform.mod_control, '')
@@ -442,11 +456,11 @@ fn check_keep_preview_tab(root &string) ! {
 	assert editor.prompt == .command_palette && editor.document().path.len == 0
 	send(mut editor, platform.key_escape, 0, '')
 
-	// Keep the second tab through its context menu while the first stays active.
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: editor.tab_x(1, 24.0 / 184), y: 48 })!
-	assert editor.prompt == .tab_menu && editor.document().path.len == 0
-	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 224, y: 63 })!
+	// Zed's tab menu has no Keep Preview Tab: a double click keeps the
+	// second tab, and the first becomes active again.
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, click_count: 2, x: editor.tab_x(1, 24.0 / 184), y: 48 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: editor.tab_x(1, 24.0 / 184), y: 48 })!
+	send(mut editor, `1`, platform.mod_super, '')
 	assert editor.prompt == .none && editor.document().path.len == 0
 	click_project_file(mut editor, 1, 1)!
 	assert editor.document().text() == 'b.txt'
@@ -463,7 +477,7 @@ fn check_keep_preview_tab(root &string) ! {
 	assert editor.document().text() == 'c.txt'
 	send(mut editor, `3`, platform.mod_super, '')
 	assert editor.document().text() == 'b.txt' && editor.document().selected_text() == 'b.txt'
-	println('editor integration: Keep Preview Tab works from the palette and on an inactive tab from its context menu')
+	println('editor integration: Keep Preview Tab works from the palette and by double-clicking an inactive tab')
 }
 
 fn check_middle_click_close(root &string) ! {
@@ -535,11 +549,20 @@ fn check_move_tabs(root &string) ! {
 	// In overflow, the first visible tab is the third file. Move it past the active scratch tab.
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: editor.tab_x(0, 30.0 / 184), y: 48 })!
 	assert editor.prompt == .tab_menu && editor.document().selected_text() == 'scratch edits'
-	send(mut editor, platform.key_end, 0, '')
-	$if macos { send(mut editor, platform.key_up, 0, '') }
-	send(mut editor, platform.key_up, 0, '')
-	send(mut editor, platform.key_up, 0, '')
-	send(mut editor, enter, 0, '')
+	$if macos {
+		// Zed's tab menu has no Move Tab Right: move the third tab from the
+		// palette and return to the scratch tab.
+		send(mut editor, platform.key_escape, 0, '')
+		send(mut editor, platform.key_tab, control | platform.mod_shift, '')
+		open_command_palette(mut editor, 'move tab right')
+		send(mut editor, enter, 0, '')
+		send(mut editor, platform.key_tab, control | platform.mod_shift, '')
+	} $else {
+		send(mut editor, platform.key_end, 0, '')
+		send(mut editor, platform.key_up, 0, '')
+		send(mut editor, platform.key_up, 0, '')
+		send(mut editor, enter, 0, '')
+	}
 	assert editor.prompt == .none && editor.document().path == '' && editor.document().is_dirty()
 	assert editor.document().selected_text() == 'scratch edits'
 	send(mut editor, platform.key_tab, control, '')
