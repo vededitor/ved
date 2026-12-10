@@ -70,7 +70,8 @@ fn (editor &Editor) text_view_width() f64 {
 }
 
 // A 7-point track for the horizontal scrollbar stays above the status bar.
-const horizontal_scrollbar_height = 7
+// Zed's horizontal scrollbar on macOS overlays the text instead.
+const horizontal_scrollbar_height = $if macos { 0 } $else { 7 }
 
 fn (editor &Editor) text_view_height() f64 {
 	return fmax(1, f64(editor.height) - text_view_top - status_bar_height - horizontal_scrollbar_height)

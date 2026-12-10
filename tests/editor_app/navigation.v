@@ -434,7 +434,7 @@ fn check_go_to_line_fitting_ranges() ! {
 	height := 359
 	text := 'line contents\n'.repeat(70)
 	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(width, height)!, width, height)!
-	rows := int((f64(height) - 150) / editor.row_height())
+	rows := editor.visible_row_count()
 	first := 20
 	nearly_full := '${first + 1}-${first + rows - 1}'
 	full := '${first + 1}-${first + rows}'
@@ -464,7 +464,7 @@ fn check_go_to_line_fitting_wrapped_range() ! {
 	mut editor := editorui.new_editor(editorapp.new_document(text)!, platform.headless(width, height)!, width, height)!
 	send(mut editor, `z`, platform.mod_control | platform.mod_alt, '')
 	starts := editor.window.wrap_starts(&wrapped, editorui.default_editor_font_size, editor.wrap_width())!
-	rows := int((f64(height) - 150) / editor.row_height())
+	rows := editor.visible_row_count()
 	assert starts.len > 1 && starts.len < rows - 1
 	first := last - (rows - 1 - starts.len)
 	send(mut editor, `l`, platform.mod_control, '')
@@ -614,7 +614,7 @@ fn check_go_to_line_wrapped_last_page() ! {
 	editor.frame()!
 	before := editor.window.pixel_checksum()!
 	starts := editor.window.wrap_starts(&last, editorui.default_editor_font_size, editor.wrap_width())!
-	rows := int((f64(height) - 150) / editor.row_height())
+	rows := editor.visible_row_count()
 	assert starts.len > rows
 	last_page := starts.len - rows
 	center_column := starts[last_page + rows / 2] + 1
@@ -1412,8 +1412,7 @@ fn check_scroll_caret_commands() ! {
 	text := lines.join('\n') + '\n'
 	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(width, height)!, width, height)!
 
-	line_height := editor.row_height()
-	rows := int((f64(height) - 150) / line_height)
+	rows := editor.visible_row_count()
 	revision := editor.document().revision()
 	was_dirty := editor.document().is_dirty()
 	for command, offset in {
@@ -1470,8 +1469,7 @@ fn check_document_scrollbar() ! {
 	text := lines.join('\n')
 	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(width, height)!, width, height)!
 
-	line_height := editor.row_height()
-	rows := int((f64(height) - 150) / line_height)
+	rows := editor.visible_row_count()
 	revision := editor.document().revision()
 	x := width - 4
 	bottom := height - 41
@@ -1556,8 +1554,7 @@ fn check_wrapped_document_scrollbar() ! {
 	editor.frame()!
 	starts := editor.window.wrap_starts(&text, editorui.default_editor_font_size, editor.wrap_width())!
 
-	line_height := editor.row_height()
-	rows := int((f64(height) - 150) / line_height)
+	rows := editor.visible_row_count()
 	x := width - 4
 	bottom := height - 41
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: 116 })!
@@ -1678,11 +1675,16 @@ fn check_horizontal_scrollbar_returns_from_empty_space() ! {
 	short_page := editor.window.pixel_checksum()!
 	editor.handle_event(&platform.Event{ kind: .scroll, x: 140, y: 122, wheel_x: 8 })!
 	editor.frame()!
-	assert editor.window.pixel_checksum()! == short_page
-	bar_y := height - 32
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: editor.text_left() + editor.wrap_width() - 2, y: bar_y })!
-	editor.handle_event(&platform.Event{ kind: .mouse_move, x: editor.text_left(), y: bar_y })!
-	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: editor.text_left(), y: bar_y })!
+	$if macos {
+		// Zed scrolls as far as the longest line in the buffer, even out of view.
+		assert editor.window.pixel_checksum()! != short_page
+	} $else {
+		assert editor.window.pixel_checksum()! == short_page
+	}
+	thumb_x, bar_y := editor.horizontal_thumb_middle()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: thumb_x, y: bar_y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: thumb_x - 1000, y: bar_y })!
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: thumb_x - 1000, y: bar_y })!
 	editor.frame()!
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: editor.text_left(), y: 118 })!
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: editor.text_left(), y: 118 })!

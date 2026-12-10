@@ -203,7 +203,8 @@ fn (mut editor Editor) draw_scrollbar(bar DocumentScrollbar, axis ScrollbarAxis)
 	}
 	dragging := if drag := editor.scrollbar_drag { drag.axis == axis } else { false }
 	x_inset := if axis == .vertical { fmin(1, bar.thumb.width / 4) } else { 0 }
-	y_inset := if axis != .vertical { fmin(1, bar.thumb.height / 4) } else { 0 }
+	// Zed's horizontal thumb has no border.
+	y_inset := if axis != .vertical && $if macos { axis != .horizontal } $else { true } { fmin(1, bar.thumb.height / 4) } else { 0 }
 	editor.window.fill_rect(editorplatform.Rect{
 		x: bar.thumb.x + x_inset
 		y: bar.thumb.y + y_inset

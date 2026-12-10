@@ -62,7 +62,8 @@ int zp_wrap_starts(void *handle, const char *text, int len, double size, double 
 int zp_clip(void *handle, double x, double y, double width, double height);
 int zp_unclip(void *handle);
 int zp_push_origin(void *handle, double x, double y);
-int zp_editor_digit_metrics(void *handle, double size, double *width, double *advance, double *descent);
+int zp_editor_digit_metrics(void *handle, double size, double *width, double *advance, double *descent,
+                            double *em_width);
 int zp_present(void *handle);
 int zp_title(void *handle, const char *title);
 int zp_reveal_in_finder(const char *path);

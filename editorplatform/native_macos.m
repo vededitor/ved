@@ -1103,8 +1103,10 @@ static NSDictionary *text_attributes(ZPHost *host, double size, zp_font_kind kin
 }
 
 // The editor font's digit metrics, which size Zed's gutter: the bounding-box
-// width and advance of '0', and the font's descent.
-int zp_editor_digit_metrics(void *handle, double size, double *width, double *advance, double *descent) {
+// width and advance of '0', and the font's descent. GPUI's em_width is the
+// bounding-box width of 'm'.
+int zp_editor_digit_metrics(void *handle, double size, double *width, double *advance, double *descent,
+                            double *em_width) {
     ZPHost *host = host_for(handle);
     if (!host) return 0;
     @autoreleasepool {
@@ -1118,6 +1120,10 @@ int zp_editor_digit_metrics(void *handle, double size, double *width, double *ad
         *width = bounds.size.width;
         *advance = CTFontGetAdvancesForGlyphs(font, kCTFontOrientationHorizontal, &glyph, NULL, 1);
         *descent = CTFontGetDescent(font);
+        UniChar em = 'm';
+        CGGlyph em_glyph = 0;
+        if (!CTFontGetGlyphsForCharacters(font, &em, &em_glyph, 1)) return fail("The editor font has no letter m");
+        *em_width = CTFontGetBoundingRectsForGlyphs(font, kCTFontOrientationHorizontal, &em_glyph, NULL, 1).size.width;
         return 1;
     }
 }

@@ -173,7 +173,10 @@ pub fn (mut editor Editor) frame() ! {
 		editor.draw_vertical_scrollbar(vertical_scrollbar, cursor.row)!
 	}
 	horizontal_limit := editor.horizontal_scrollbar_limit(&lines, scroll_x)!
-	editor.draw_scrollbar(editor.horizontal_scrollbar_layout(horizontal_limit, scroll_x), .horizontal)!
+	// Zed shows its horizontal scrollbar with the vertical one.
+	if $if macos { editor.scrollbar_visible(cursor.row >= first.row && cursor.row <= last.row) } $else { true } {
+		editor.draw_scrollbar(editor.horizontal_scrollbar_layout(horizontal_limit, scroll_x), .horizontal)!
+	}
 	editor.draw_status_bar(cursor)!
 	if editor.prompt == .go_to_line {
 		editor.draw_line_prompt(cursor, preview, preview_caret)!

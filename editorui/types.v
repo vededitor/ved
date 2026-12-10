@@ -81,6 +81,11 @@ mut:
 	// overlay scrollers, hides one second later.
 	scrollbar_shown   bool = true
 	scrollbar_hide_at i64
+	// The width of the longest line, for Zed's horizontal scrollbar, and the
+	// revision it was measured at.
+	longest_width     f64
+	longest_revision  u32
+	longest_ready     bool
 	// Zed resolves the active indent guide only after the caret leaves the
 	// first row, where its state starts.
 	active_guide_ready bool
@@ -169,7 +174,7 @@ mut:
 	line_height       f64 = 24
 	text_top_padding  f64
 	text_ascent       f64
-	digits            editorplatform.DigitMetrics = editorplatform.DigitMetrics{ width: 7.32, advance: 9, descent: 4.125 }
+	digits            editorplatform.DigitMetrics = editorplatform.DigitMetrics{ width: 7.32, advance: 9, descent: 4.125, em_width: 7.38 }
 	mouse_selection   MouseSelection
 	focused           bool = true
 	caret_visible     bool = true
@@ -278,6 +283,11 @@ fn imin(a int, b int) int { return if a < b { a } else { b } }
 fn fmax(a f64, b f64) f64 { return if a > b { a } else { b } }
 
 fn fmin(a f64, b f64) f64 { return if a < b { a } else { b } }
+
+// visible_row_count is how many whole rows the text view shows, for tests.
+pub fn (editor &Editor) visible_row_count() int {
+	return editor.visible_rows()
+}
 
 fn (editor &Editor) visible_rows() int {
 	return imax(1, int(editor.text_view_height() / editor.line_height))

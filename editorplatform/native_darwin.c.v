@@ -15,7 +15,7 @@ $if zed_appkit_dylib ? {
 
 fn C.zp_set_editor_fonts(voidptr, &u8, int, &u8, int, &u8, int) int
 fn C.zp_set_editor_font_styles(voidptr, &u8, int, &u8, int, &u8, int) int
-fn C.zp_editor_digit_metrics(voidptr, f64, &f64, &f64, &f64) int
+fn C.zp_editor_digit_metrics(voidptr, f64, &f64, &f64, &f64, &f64) int
 fn C.zp_dark_appearance(voidptr) int
 fn C.zp_overlay_scrollers() int
 fn C.zp_set_titlebar_background(voidptr, f64, f64, f64)
