@@ -25,7 +25,10 @@ fn (mut highlights SyntaxHighlights) prepare_outline(document &Document) {
 			highlights.outline_items = outline.items
 		}
 		.python { highlights.outline_items = highlights.python_outline(document) }
-		.markdown { highlights.outline_items = highlights.markdown_outline(document) }
+		.markdown {
+			highlights.outline_items = highlights.markdown_outline(document)
+			highlights.add_fence_outlines(document)
+		}
 		.json, .jsonc {
 			mut parser := JsonOutline{ text: &document.buffer.snapshot_value.visible_text, comments: highlights.language == .jsonc }
 			parser.value()
@@ -202,6 +205,60 @@ fn (highlights &SyntaxHighlights) markdown_outline(document &Document) []Outline
 	drop_owned(headings)
 	drop_owned(levels)
 	return items
+}
+
+// add_fence_outlines adds the outline items of a Markdown document's Rust
+// and JSON fences, as Zed's outline includes its injected languages'.
+fn (mut highlights SyntaxHighlights) add_fence_outlines(document &Document) {
+	text := &document.buffer.snapshot_value.visible_text
+	count := document.line_count()
+	mut row := 0
+	for row < count {
+		start := document.line_start(row)
+		line_end := document.line_end(row)
+		column := first_code(text, start, line_end)
+		if column < 0 || column > 3 {
+			row++
+			continue
+		}
+		open := start + column
+		marker := (*text)[open]
+		mut length := 0
+		for open + length < line_end && (*text)[open + length] == marker { length++ }
+		if marker !in [`\``, `~`] || length < 3 {
+			row++
+			continue
+		}
+		info := (*text)[open + length..line_end].trim_space()
+		language := fence_language(info)
+		// The closing fence repeats the marker at least as many times.
+		mut close := row + 1
+		for close < count {
+			close_start := document.line_start(close)
+			close_text := (*text)[close_start..document.line_end(close)].trim_space()
+			if close_text.len >= length && close_text.bytes().all(it == marker) { break }
+			close++
+		}
+		match language {
+			.rust {
+				mut outline := OutlineScanner{ text: text }
+				outline.tokens = highlights.outline_tokens_rows(document, row + 1, close)
+				outline.match_brackets()
+				outline.block(0, outline.tokens.len, true)
+				highlights.outline_items << outline.items
+			}
+			.json, .jsonc {
+				content := document.line_start(row + 1)
+				if content < document.line_start(close) {
+					mut parser := JsonOutline{ text: text, comments: language == .jsonc, at: content }
+					parser.value()
+					highlights.outline_items << parser.items
+				}
+			}
+			else {}
+		}
+		row = close + 1
+	}
 }
 
 // JSON: each pair, named by its key's content.

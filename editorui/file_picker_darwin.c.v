@@ -23,7 +23,7 @@ struct ZedFinderLayout {
 
 fn (editor &Editor) zed_finder_layout() ZedFinderLayout {
 	count := editor.file_picker.result_count()
-	list_h := fmin(zed_palette_list_max, 2 * zed_palette_list_padding + count * zed_finder_row_height)
+	list_h := fmin(editor.zed_preview_list_max(), 2 * zed_palette_list_padding + count * zed_finder_row_height)
 	height := 1 + zed_palette_query_height + 1 + list_h + 1 + zed_palette_footer_height + 1
 	width := fmin(zed_finder_width, f64(editor.width) - 16)
 	rect := editorplatform.Rect{
@@ -84,9 +84,9 @@ fn (mut editor Editor) draw_zed_file_picker() ! {
 		theme.border_variant)!
 	editor.window.push_clip(editorplatform.Rect{ x: rect.x + 1, y: layout.list_top, width: rect.width - 2, height: layout.list_h })!
 	count := editor.file_picker.result_count()
-	overflow := 2 * zed_palette_list_padding + count * zed_finder_row_height > layout.list_h
 	row_left := rect.x + 5.5
-	row_right := rect.x + rect.width - if overflow { 11.0 } else { 5.5 }
+	// Zed's overlay scrollbar takes no room.
+	row_right := rect.x + rect.width - 5.5
 	selected := editor.file_picker.visible_selection()
 	reviewing := editor.file_picker.reviewing_marks
 	end := imin(count, layout.first + layout.rows)

@@ -189,9 +189,15 @@ fn (highlights &SyntaxHighlights) outline_symbol(document &Document, item &Outli
 // outline_tokens splits the code into tokens, skipping comments and keeping
 // each string or character literal whole.
 fn (highlights &SyntaxHighlights) outline_tokens(document &Document) []OutlineToken {
+	return highlights.outline_tokens_rows(document, 0, document.line_count())
+}
+
+// outline_tokens_rows tokenizes the rows from `first` up to `end`, such as
+// a Markdown fence's Rust code.
+fn (highlights &SyntaxHighlights) outline_tokens_rows(document &Document, first int, end_row int) []OutlineToken {
 	text := &document.buffer.snapshot_value.visible_text
 	mut tokens := []OutlineToken{}
-	for row in 0 .. imin(document.line_count(), highlights.lines.len) {
+	for row in first .. imin(end_row, imin(document.line_count(), highlights.lines.len)) {
 		line_start := document.line_start(row)
 		line_end := document.line_end(row)
 		spans := &highlights.lines[row]

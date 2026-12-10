@@ -76,7 +76,7 @@ struct ZedOutlineLayout {
 
 fn (editor &Editor) zed_outline_layout() ZedOutlineLayout {
 	count := editor.file_symbol_picker.picker.matches.len
-	list_h := fmin(zed_palette_list_max, 2 * zed_palette_list_padding + count * zed_palette_row_height)
+	list_h := fmin(editor.zed_preview_list_max(), 2 * zed_palette_list_padding + count * zed_palette_row_height)
 	height := 1 + zed_palette_query_height + 1 + list_h + 1 + zed_palette_footer_height + 1
 	width := fmin(zed_finder_width, f64(editor.width) - 16)
 	rect := editorplatform.Rect{
@@ -127,9 +127,9 @@ fn (mut editor Editor) draw_zed_outline() ! {
 	editor.window.push_clip(editorplatform.Rect{ x: rect.x + 1, y: layout.list_top, width: rect.width - 2, height: layout.list_h })!
 	picker := &editor.file_symbol_picker.picker
 	count := picker.matches.len
-	overflow := 2 * zed_palette_list_padding + count * zed_palette_row_height > layout.list_h
 	row_left := rect.x + 1 + 4
-	row_right := rect.x + rect.width - if overflow { 11.0 } else { 5.0 }
+	// Zed's overlay scrollbar takes no room.
+	row_right := rect.x + rect.width - 5.0
 	end := imin(count, layout.first + layout.rows)
 	scale := editor.window.scale()
 	for index in layout.first .. end {

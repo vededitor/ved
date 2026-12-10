@@ -17,6 +17,13 @@ const zed_palette_query_height = 36.0
 const zed_palette_row_height = 32.5
 const zed_palette_list_padding = 4.0
 const zed_palette_list_max = 384.0
+
+// zed_preview_list_max is the list height a picker with a preview, such as
+// the file finder or the outline view, may grow to: 95% of the window less
+// the 10 rems GPUI keeps clear above and below.
+fn (editor &Editor) zed_preview_list_max() f64 {
+	return (f64(editor.height) + title_bar_band - 160) * 0.95
+}
 const zed_palette_footer_height = 34.0
 const zed_palette_text_size = 14.0
 const zed_palette_key_size = 14.0
@@ -116,9 +123,9 @@ fn (mut editor Editor) draw_zed_command_palette() ! {
 	// The rows.
 	list_clip := editorplatform.Rect{ x: rect.x + 1, y: layout.list_top, width: rect.width - 2, height: layout.list_h }
 	editor.window.push_clip(list_clip)!
-	// The rows are inset 4 points, and the scrollbar takes the right 10.
+	// The rows are inset 4 points; the scrollbar thumb overlays them.
 	row_left := rect.x + 1 + 4
-	row_right := rect.x + rect.width - 11
+	row_right := rect.x + rect.width - 5
 	end := imin(editor.commands.matches.len, layout.first + layout.rows)
 	for index in layout.first .. end {
 		y := layout.list_top + zed_palette_list_padding + (index - layout.first) * zed_palette_row_height
@@ -133,18 +140,19 @@ fn (mut editor Editor) draw_zed_command_palette() ! {
 		editor.draw_highlighted_ui_text(&name, &positions, row_left + 6, y, zed_palette_row_height)!
 		drop_owned(name)
 		drop_owned(positions)
-		editor.draw_zed_keybinding(command_shortcut(spec), row_right, y + zed_palette_row_height / 2, zed_palette_key_size,
+		editor.draw_zed_keybinding(command_shortcut(spec), row_right - 6, y + zed_palette_row_height / 2, zed_palette_key_size,
 			theme.muted)!
 	}
 	editor.window.pop_clip()!
-	// The scrollbar.
+	// The palette's list shows its scrollbar thumb over the rows' right end.
 	total := 2 * zed_palette_list_padding + editor.commands.matches.len * zed_palette_row_height
 	if total > layout.list_h {
 		track := layout.list_h
 		thumb := fmax(25, track * layout.list_h / total)
 		top := layout.list_top + zed_palette_list_padding + (track - 2 * zed_palette_list_padding - thumb) * f64(layout.first) / fmax(1,
 			f64(editor.commands.matches.len - (layout.rows - 1)))
-		editor.window.fill_rect(editorplatform.Rect{ x: row_right, y: top, width: 6, height: thumb }, theme.scrollbar)!
+		editor.window.fill_rect(editorplatform.Rect{ x: rect.x + rect.width - 11, y: top, width: 6, height: thumb },
+			theme.scrollbar)!
 	}
 	// The footer.
 	editor.window.fill_rect(editorplatform.Rect{ x: rect.x + 1, y: layout.footer_y, width: rect.width - 2, height: 1 },

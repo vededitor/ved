@@ -330,7 +330,12 @@ get the accent color at 30% behind them, and the footer offers Preview
 query or the selection changes, the editor previews the selected item:
 its rows take the highlighted-line background and center in the view,
 and Escape returns to the view as it was. Enter moves the cursor to the
-item's start. Go to Symbol Under Caret keeps zed.v's own picker.
+item's start. Go to Symbol Under Caret keeps zed.v's own picker. Like the
+file finder, the outline is a picker with a preview, so its list may grow
+to 95% of the window less 10 rems rather than the palette's 24 rems, and
+neither reserves room for its overlay scrollbar. A Markdown outline also
+lists the items of its Rust and JSON fences under their heading, as Zed's
+outline includes injected languages.
 
 On macOS, Find File is Zed's file finder, the same Picker 34 rems wide (546
 points with its border). Beside the `Search project files...` query are

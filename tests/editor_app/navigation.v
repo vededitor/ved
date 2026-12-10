@@ -38,6 +38,7 @@ fn check_file_symbol_picker(root &string) ! {
 	assert os.read_file(path)! == text
 	println('editor integration: file symbols search unsaved declarations, skip comments, and record navigation history')
 	$if macos { check_zed_outline(root)! }
+	check_markdown_fence_outline(root)!
 }
 
 // check_zed_outline follows Zed's outline view: an empty query selects the
@@ -67,6 +68,18 @@ fn check_zed_outline(root &string) ! {
 	assert editor.document().cursor == 0
 	assert editor.document().text() == text
 	println('editor integration: the outline view selects the item around the cursor and moves to item starts')
+}
+
+// check_markdown_fence_outline follows Zed's outline of a Markdown file,
+// which includes the items of its Rust and JSON fences under their heading.
+fn check_markdown_fence_outline(root &string) ! {
+	path := os.join_path(*root, 'fence-outline.md')
+	os.write_file(path, '# Notes\n\n## Code\n\n```rust\nfn main() {}\n```\n\n~~~json\n{"a": 1}\n~~~\n')!
+	document := editorapp.open_document(path.clone())!
+	mut highlights := editorapp.SyntaxHighlights{}
+	entries := highlights.outline_entries(&document)
+	assert entries.map('${it.depth}:${it.symbol.text}') == ['0:# Notes', '1:## Code', '2:fn main', '2:a']
+	println('editor integration: Markdown outlines include their Rust and JSON fences')
 }
 
 fn check_symbol_under_caret(root &string) ! {
