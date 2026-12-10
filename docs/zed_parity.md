@@ -71,6 +71,7 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | Rust | Tree-sitter captures, indent guides, run markers | Matches for the fixture; captures are recognized lexically |
 | JSON | Keys, literals, punctuation, escapes; two-column guides; fold chevron | Matches for the fixture |
 | JavaScript, TypeScript | Tree-sitter captures, injected regex | Matches for the fixtures |
+| Go | Tree-sitter captures | Matches for the fixture |
 | Python | Tree-sitter captures | Matches for the fixture; Zed's status bar also shows the active Python toolchain |
 | Glyph rasterization | GPUI glyph atlas | Matches: glyphs drawn through GPUI-style masks |
 | Icon rasterization | GPUI SVG sprites | Matches: icons drawn through GPUI-style masks |
@@ -157,6 +158,15 @@ recognizes these line by line, so emphasis that spans lines stays plain.
 Core Text would otherwise shape Lilex's `***` ligature across a change of
 face, so, like GPUI's `layout_line`, every other font run is set a hair
 larger.
+
+Go follows Zed's query. Package names use `namespace`, which matches
+plain text in One Light but is brighter in One Dark. Types are found where
+Go's grammar expects them: type declarations and their parameters, struct
+fields and interface elements, parameter and result lists, `var` and
+`const` specs, composite literals, conversions such as `[]int{...}`, and
+the first argument of `make` and `new`. Field names and keys of composite
+literals use the property color, `const` names the constant color, labels
+the attribute color, and `//go:` directives the keyword color.
 
 JavaScript and TypeScript follow Zed's queries, where a later pattern
 overrides an earlier one. Calls, function declarations, methods, and names
