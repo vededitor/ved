@@ -61,7 +61,7 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | --- | --- | --- |
 | Title bar | Drawn by Zed: 0–34, `#dcdcdd`, 1pt border, project name, Sign In | Matches. Glyph edges differ slightly |
 | Tab bar | 35–66, `#ebebec`, navigation buttons, close button on hover | Matches on macOS. Glyph edges differ slightly |
-| Toolbar | 67–111 with breadcrumbs and editor buttons | Matches on macOS. Breadcrumbs show no outline symbols for JavaScript, TypeScript, C and C++ yet |
+| Toolbar | 67–111 with breadcrumbs and editor buttons | Matches on macOS. Breadcrumbs show no outline symbols for C and C++ yet |
 | First buffer line | 112, 24pt rows | Matches |
 | Gutter | Line numbers end near 58, text at 91 | Matches on macOS. Linux keeps a 64-point gutter |
 | Vertical scrollbar | 15 points with a track border, always-visible thumb and caret marker | Matches on macOS |
@@ -120,11 +120,16 @@ Selections and Editor Settings. Search opens Find; the others report that
 they are not available yet.
 
 After the path, the breadcrumbs list the outline items around the cursor,
-as Zed's `symbols_containing` finds them: the items whose range intersects
-the bytes before and after the cursor, from the outermost inward, where each
-must be nested in the one before. Like tree-sitter's query range, an item
-that ends just before the cursor does not count, so a blank line after an
-item shows none. An item's text joins the context and name
+as Zed's `symbols_containing` finds them, from the outermost inward, where
+each must be nested in the one before. Tree-sitter's query range starts a
+match only where the pattern's root intersects the bytes before and after
+the cursor, and Zed then keeps the items that touch those bytes. Mostly the
+root is the item, so an item that ends just before the cursor does not
+count and a blank line after an item shows none. Some roots are larger:
+the program or block around a `let` or `const` declarator, the class body
+around a method, the declaration around a Go spec, and the file around a
+Go variable or a CSS import. So the cursor right before `total` in
+`let total = 0` shows `let total`. An item's text joins the context and name
 captures of the language's `outline.scm` with spaces, keeping the first line
 of each, as in `impl fmt::Display for Point<T> › fn fmt`. The text uses the
 muted buffer font with the names' syntax colors; names that no other
@@ -151,8 +156,14 @@ without a parse tree, following each language's outline query:
 - CSS: rule sets named by their selectors with the commas between them,
   `@media` statements with their query, and `@import` of a string.
 
-Names that no other highlight covers are `variable` in Rust, Go and Python.
-JavaScript, TypeScript, C and C++ show the path alone.
+- JavaScript and TypeScript: functions and generators (`function sum( )`),
+  classes with their methods (`get area()`) and fields, interfaces, enums,
+  type aliases and namespaces, `let` and `const` declarators at the top
+  level and in blocks, including each destructured name, object pairs and
+  methods, and test calls such as `describe adds`.
+
+Names that no other highlight covers are `variable` in Rust, Go, Python,
+JavaScript and TypeScript. C and C++ show the path alone.
 
 The editor's vertical scrollbar is 15 points wide and runs from the toolbar
 to the status bar. Its track has a `#eeeeee` left border, and the thumb is

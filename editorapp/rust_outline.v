@@ -17,6 +17,10 @@ struct OutlineItem {
 	start    int
 	end      int
 	captures []OutlineCapture
+	// The range of the query pattern's root when it is not the item, such
+	// as the class body around a method; a zero end means the item.
+	root_start int
+	root_end   int
 }
 
 struct OutlineExtent implements Copy {
@@ -54,19 +58,26 @@ mut:
 	text   &string = unsafe { nil }
 	tokens []OutlineToken
 	items  []OutlineItem
+	// The range of the enclosing block, class body or object.
+	scope_start int
+	scope_end   int
 }
 
-// symbols_containing is Zed's BufferSnapshot::symbols_containing: the items
-// that intersect the bytes before and after the position, as tree-sitter's
-// query range finds them, as a chain from the outermost item inward. An item
-// that ends just before the position does not intersect.
+// symbols_containing is Zed's BufferSnapshot::symbols_containing, as a
+// chain from the outermost item inward. Tree-sitter's query range starts a
+// match only where the pattern's root intersects the bytes before and after
+// the position, so an item that ends just before it does not count; Zed then
+// keeps the items that touch them.
 pub fn (mut highlights SyntaxHighlights) symbols_containing(document &Document, position int) []OutlineSymbol {
 	highlights.prepare_outline(document)
 	start := imax(0, position - 1)
 	end := imin(document.len(), position + 1)
 	mut found := []OutlineExtent{}
 	for index, item in highlights.outline_items {
-		if item.end <= start || item.start >= end { continue }
+		root_start := if item.root_end > 0 { item.root_start } else { item.start }
+		root_end := if item.root_end > 0 { item.root_end } else { item.end }
+		if root_end <= start || root_start >= end { continue }
+		if item.end < start || item.start > end { continue }
 		found << OutlineExtent{ start: item.start, end: item.end, index: index }
 	}
 	found.sort_with_compare(fn (a &OutlineExtent, b &OutlineExtent) int {

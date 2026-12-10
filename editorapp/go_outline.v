@@ -95,17 +95,21 @@ fn (mut outline OutlineScanner) go_declaration(index int, limit int) int {
 		mut at := index + 2
 		for at < end - 1 {
 			spec_end := outline.line_end(at, end - 1)
-			outline.go_spec(index, keyword, at, spec_end)
+			outline.go_spec(index, end, keyword, at, spec_end)
 			at = if spec_end < end - 1 && outline.byte(spec_end) == `;` { spec_end + 1 } else { imax(spec_end, at + 1) }
 		}
 		return end
 	}
 	end := outline.line_end(index + 1, limit)
-	outline.go_spec(index, keyword, index + 1, end)
+	outline.go_spec(index, end, keyword, index + 1, end)
 	return end
 }
 
-fn (mut outline OutlineScanner) go_spec(declaration int, keyword OutlineCapture, from int, to int) {
+// go_spec adds a spec's items. The query's root is the declaration, or for
+// a variable the whole file.
+fn (mut outline OutlineScanner) go_spec(declaration int, declaration_end int, keyword OutlineCapture, from int, to int) {
+	root_start := outline.tokens[declaration].start
+	root_end := outline.tokens[declaration_end - 1].end
 	if from >= to || !outline.identifier(from) { return }
 	name := capture(outline.tokens[from].start, outline.tokens[from].end, true)
 	if outline.is(declaration, 'var') {
@@ -113,13 +117,15 @@ fn (mut outline OutlineScanner) go_spec(declaration int, keyword OutlineCapture,
 		mut at := from
 		for outline.identifier(at) && at < to {
 			outline.items << OutlineItem{ start: outline.tokens[at].start, end: outline.tokens[at].end,
-				captures: [keyword, capture(outline.tokens[at].start, outline.tokens[at].end, true)] }
+				captures: [keyword, capture(outline.tokens[at].start, outline.tokens[at].end, true)], root_start: 0,
+				root_end: outline.text.len }
 			if outline.byte(at + 1) != `,` { break }
 			at += 2
 		}
 		return
 	}
-	outline.items << OutlineItem{ start: outline.tokens[from].start, end: outline.tokens[to - 1].end, captures: [keyword, name] }
+	outline.items << OutlineItem{ start: outline.tokens[from].start, end: outline.tokens[to - 1].end, captures: [keyword, name],
+		root_start: root_start, root_end: root_end }
 	if outline.is(declaration, 'type') { outline.go_type(from + 1, to) }
 }
 
@@ -157,7 +163,8 @@ fn (mut outline OutlineScanner) go_fields(from int, to int) {
 		if names.len > 0 && after < end && outline.byte(after) != `.` && outline.tokens[after].kind != .literal {
 			for name in names {
 				outline.items << OutlineItem{ start: outline.tokens[name].start, end: outline.tokens[name].end,
-					captures: [capture(outline.tokens[name].start, outline.tokens[name].end, true)] }
+					captures: [capture(outline.tokens[name].start, outline.tokens[name].end, true)],
+					root_start: outline.tokens[at].start, root_end: outline.tokens[end - 1].end }
 			}
 			outline.go_type(after, end)
 		}

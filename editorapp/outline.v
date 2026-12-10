@@ -9,17 +9,17 @@ fn (mut highlights SyntaxHighlights) prepare_outline(document &Document) {
 	highlights.prepare(document, 0)
 	if highlights.outline_ready { return }
 	highlights.outline_ready = true
-	if highlights.language !in [.rust, .golang, .python, .markdown, .json, .jsonc, .yaml, .css] { return }
+	if highlights.language !in [.rust, .golang, .python, .markdown, .json, .jsonc, .yaml, .css, .javascript, .typescript, .tsx] { return }
 	highlights.extend_lines(document, document.line_count())
 	match highlights.language {
-		.rust, .golang {
+		.rust, .golang, .javascript, .typescript, .tsx {
 			mut outline := OutlineScanner{ text: &document.buffer.snapshot_value.visible_text }
 			outline.tokens = highlights.outline_tokens(document)
 			outline.match_brackets()
-			if highlights.language == .rust {
-				outline.block(0, outline.tokens.len, true)
-			} else {
-				outline.go_block(0, outline.tokens.len, true)
+			match highlights.language {
+				.rust { outline.block(0, outline.tokens.len, true) }
+				.golang { outline.go_block(0, outline.tokens.len, true) }
+				else { outline.js_block(0, outline.tokens.len, .program) }
 			}
 			highlights.outline_items = outline.items
 		}
@@ -486,8 +486,9 @@ fn (mut parser CssOutline) block(from int, to int) {
 					value := parser.skip(word_end, stop)
 					if value < stop && (*parser.text)[value] in [`"`, `'`] {
 						value_end := parser.string_end(value, stop)
+						// The query's root is the stylesheet.
 						parser.items << OutlineItem{ start: at, end: imin(stop + 1, to), captures: [capture(at, word_end, false),
-							capture(value, value_end, true)] }
+							capture(value, value_end, true)], root_start: 0, root_end: parser.text.len }
 					}
 				}
 				at = imin(stop + 1, to)

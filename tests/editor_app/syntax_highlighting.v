@@ -808,9 +808,14 @@ struct OutlineCase {
 	expected []string
 }
 
+const js_outline_source = 'export class Circle {\n  radius = 1;\n  async draw(ctx) {\n    const text = 1;\n  }\n}\nlet total = 0;\nconst obj = { name: "x", run() {} };\n'
+
+const ts_outline_source = 'interface Point {\n  x: number;\n}\ntype Shape = Point;\nfunction sum(a, b) {\n  return a;\n}\ndescribe("adds", () => {\n  it("works", () => {});\n});\n'
+
 // Zed's outline queries for the other languages: Python definitions,
 // Markdown sections, JSON pairs, YAML block pairs, CSS rules, media and
-// imports, and Go declarations.
+// imports, Go declarations, and JavaScript and TypeScript declarations,
+// class members, object members and test calls.
 fn check_language_outlines(root &string) ! {
 	cases := [
 		OutlineCase{'a.py', 'class Point:\n    def norm(self):\n        return 1\n\nasync def main():\n    pass\n', 2, 8, ['class Point', 'def norm']},
@@ -826,6 +831,15 @@ fn check_language_outlines(root &string) ! {
 		OutlineCase{'a.go', 'package main\n\ntype Point struct {\n\tX, Y int\n}\n\nfunc (p *Point) Scale() {\n\tx := 1\n}\n\nvar a, b int\n', 3, 1, ['type Point', 'X']},
 		OutlineCase{'a.go', 'package main\n\ntype Point struct {\n\tX, Y int\n}\n\nfunc (p *Point) Scale() {\n\tx := 1\n}\n\nvar a, b int\n', 7, 1, ['func (p *Point) Scale']},
 		OutlineCase{'a.go', 'package main\n\ntype Point struct {\n\tX, Y int\n}\n\nfunc (p *Point) Scale() {\n\tx := 1\n}\n\nvar a, b int\n', 10, 7, ['var b']},
+		OutlineCase{'a.js', js_outline_source, 1, 3, ['class Circle', 'radius']},
+		OutlineCase{'a.js', js_outline_source, 3, 11, ['class Circle', 'async draw( )', 'const text']},
+		OutlineCase{'a.js', js_outline_source, 6, 3, ['let total']},
+		OutlineCase{'a.js', js_outline_source, 7, 15, ['const obj', 'name']},
+		OutlineCase{'a.js', js_outline_source, 7, 26, ['const obj', 'run()']},
+		OutlineCase{'a.ts', ts_outline_source, 1, 3, ['interface Point']},
+		OutlineCase{'a.ts', ts_outline_source, 3, 6, ['type Shape']},
+		OutlineCase{'a.ts', ts_outline_source, 5, 3, ['function sum( )']},
+		OutlineCase{'a.ts', ts_outline_source, 8, 5, ['describe adds', 'it works']},
 		OutlineCase{'b.go', 'package main\n\ntype Shape interface {\n\tArea(x int) float64\n}\n', 3, 2, ['type Shape', 'Area( )']},
 	]
 	for case in cases {
@@ -836,7 +850,7 @@ fn check_language_outlines(root &string) ! {
 		texts := outline_texts(mut highlights, &document, case.row, case.column)
 		assert texts == case.expected, '${case.name} ${case.row}:${case.column}: ${texts}'
 	}
-	println('editor integration: Python, Markdown, JSON, YAML, CSS and Go outline items match Zed breadcrumbs')
+	println('editor integration: Python, Markdown, JSON, YAML, CSS, Go, JavaScript and TypeScript outline items match Zed breadcrumbs')
 }
 
 fn outline_texts(mut highlights editorapp.SyntaxHighlights, document &editorapp.Document, row int, column int) []string {
