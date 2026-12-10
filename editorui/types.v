@@ -355,6 +355,7 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 	if event.kind in [.close, .resize, .focus, .key_down, .mouse_down, .scroll, .mouse_leave] {
 		editor.clear_project_hover()
 	}
+	if event.kind in [.close, .resize, .mouse_leave] { editor.project.pointer = none }
 	$if macos {
 		// Zed hides a tooltip when a button is pressed or a key typed.
 		if event.kind in [.mouse_down, .key_down, .scroll] { editor.hide_button_tooltip() }
@@ -605,6 +606,13 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 				editor.schedule_document_drag_scroll(event.x, event.y, event.modifiers)
 				editor.update_mouse_selection(event.x, event.y)!
 			} else {
+				previous_row := editor.project_pointer_row()
+				editor.project.pointer = if editor.project_contains(event.x, event.y) {
+					ProjectPointer{ x: event.x, y: event.y }
+				} else {
+					none
+				}
+				if editor.project_pointer_row() != previous_row { editor.needs_redraw = true }
 				editor.track_project_hover(event)
 				if contains_point(editor.document_scrollbar_track(), event.x, event.y) { editor.show_scrollbars() }
 				editor.track_gutter_hover(event.x, event.y)

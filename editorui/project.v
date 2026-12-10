@@ -25,10 +25,17 @@ mut:
 	visible  bool
 	focused  bool
 	selected int
+	// The entry Zed marks: the revealed or opened file, shown with the
+	// selected background. Clicking a folder clears it, and moving the
+	// selection keeps it.
+	marked   string
 	scroll   int
 	scroll_x f64
 	horizontal_extent ?f64
 	hover ?ProjectHover
+	// The pointer's last position over the panel. As in Zed, the row under it
+	// stays highlighted through clicks and changes to the rows.
+	pointer ?ProjectPointer
 	expansion editorapp.ProjectExpansion
 	changes []ProjectChange
 	applied_changes int
@@ -75,6 +82,7 @@ fn (mut editor Editor) reveal_active_file_in_project() ! {
 	}
 	editor.project.visible = true
 	editor.project.selected = index
+	editor.project.marked = editor.project.tree.entries[index].path.clone()
 	editor.rebuild_project_rows()
 	editor.focus_project()
 	editor.reveal_project_selection()
@@ -89,6 +97,7 @@ fn (mut editor Editor) reveal_activated_project_file() {
 		return
 	}
 	editor.project.selected = index
+	editor.project.marked = editor.project.tree.entries[index].path.clone()
 	editor.rebuild_project_rows()
 	editor.reveal_project_selection()
 }
@@ -407,6 +416,7 @@ fn (mut editor Editor) activate_project_entry(recursive bool, preview bool) {
 	if index >= editor.project.tree.entries.len { return }
 	editor.status = ''
 	if editor.project.tree.entries[index].folder {
+		editor.project.marked = ''
 		row := editor.project.rows[editor.project_visible_row(index)]
 		if recursive {
 			editor.change_project_branch(row.last, !editor.project.tree.entries[row.last].expanded)
@@ -577,9 +587,18 @@ fn (mut editor Editor) draw_project() ! {
 		entry := &editor.project.tree.entries[row.last]
 		x := editor.project_icon_x(row)
 		open := entry.path == editor.tabs[editor.active_tab].document.path
-		selected := editor.project.selected >= row.first && editor.project.selected <= row.last
-			&& ((editor.project.focused && creation_slot < 0) || open)
-		hovered := if hover := editor.project.hover { hover.row == index } else { false }
+		holds_selection := editor.project.selected >= row.first && editor.project.selected <= row.last
+		marked := $if macos { editor.project_row_marked(row) } $else { false }
+		selected := $if macos {
+			marked
+		} $else {
+			holds_selection && ((editor.project.focused && creation_slot < 0) || open)
+		}
+		hovered := $if macos {
+			editor.project_pointer_row() == index
+		} $else {
+			if hover := editor.project.hover { hover.row == index } else { false }
+		}
 		if selected || hovered || hit.sticky {
 			color := if selected {
 				editor.theme.selection
@@ -591,6 +610,11 @@ fn (mut editor Editor) draw_project() ! {
 			editor.window.fill_rect(editorplatform.Rect{ x: rows_left, y: y, width: width - 1, height: project_row_height }, color)!
 		}
 		$if macos {
+			if holds_selection && editor.project.focused && creation_slot < 0 && !hit.sticky {
+				// Zed outlines the selected entry of the focused panel.
+				editor.draw_outline(editorplatform.Rect{ x: rows_left, y: y, width: width - 1, height: project_row_height },
+					2, editor.theme.panel_focused_border)!
+			}
 			if hit.sticky {
 				editor.draw_sticky_project_guides(row, y)!
 			} else {
@@ -604,7 +628,7 @@ fn (mut editor Editor) draw_project() ! {
 				editor.window.draw_ui_text(&mark, x, y + 3, 13, editor.theme.muted)!
 			}
 		}
-		if selected && !hit.sticky && editor.is_inline_project_rename() {
+		if holds_selection && !hit.sticky && editor.is_inline_project_rename() {
 			editor.draw_project_edit_field(row, y)!
 			editing_row = y
 		} else {
@@ -621,4 +645,35 @@ fn (mut editor Editor) draw_project() ! {
 	}
 	editor.window.pop_clip()!
 	editor.draw_scrollbar(editor.project_horizontal_scrollbar(limit), .project_horizontal)!
+}
+
+// project_row_marked reports whether a row holds Zed's marked entry.
+fn (editor &Editor) project_row_marked(row ProjectRow) bool {
+	if editor.project.marked.len == 0 { return false }
+	for index in row.first .. row.last + 1 {
+		if editor.project.tree.entries[index].path == editor.project.marked { return true }
+	}
+	return false
+}
+
+// draw_outline draws a one-point border inside rect, `right` points wide on
+// its right side as Zed's project rows have.
+fn (mut editor Editor) draw_outline(rect editorplatform.Rect, right f64, color editorplatform.Color) ! {
+	editor.window.fill_rect(editorplatform.Rect{ x: rect.x, y: rect.y, width: rect.width, height: 1 }, color)!
+	editor.window.fill_rect(editorplatform.Rect{ x: rect.x, y: rect.y + rect.height - 1, width: rect.width, height: 1 }, color)!
+	editor.window.fill_rect(editorplatform.Rect{ x: rect.x, y: rect.y, width: 1, height: rect.height }, color)!
+	editor.window.fill_rect(editorplatform.Rect{ x: rect.x + rect.width - right, y: rect.y, width: right, height: rect.height }, color)!
+}
+
+struct ProjectPointer implements Copy {
+	x f64
+	y f64
+}
+
+// project_pointer_row is the visible row under the pointer, or -1.
+fn (editor &Editor) project_pointer_row() int {
+	pointer := editor.project.pointer or { return -1 }
+	hit := editor.hoverable_project_row(pointer.x, pointer.y) or { return -1 }
+	if hit.sticky { return -1 }
+	return hit.index
 }

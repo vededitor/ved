@@ -21,6 +21,8 @@ struct EditorTheme implements Copy {
 	project_hover      editorplatform.Color = editorplatform.Color{ r: 0.17, g: 0.19, b: 0.23 }
 	// One's border.variant, under the toolbar.
 	border_variant     editorplatform.Color = editorplatform.Color{ r: 0.17, g: 0.19, b: 0.23 }
+	// Zed's panel.focused_border, which One leaves to the default blue.
+	panel_focused_border editorplatform.Color = editorplatform.Color{ r: 0.157, g: 0.439, b: 0.741 }
 	project_sticky     editorplatform.Color
 	project_sticky_hover editorplatform.Color
 	project_guide      editorplatform.Color
@@ -97,6 +99,7 @@ fn macos_editor_theme(dark bool) EditorTheme {
 			selection: rgba(0x454a56ff)
 			project_hover: rgba(0x363c46ff)
 			border_variant: rgba(0x363c46ff)
+			panel_focused_border: rgba(0x2870bdff)
 			project_sticky: rgba(0x191918ff)
 			project_sticky_hover: rgba(0x2a2a28ff)
 			project_guide: rgba(0xfefef31b)
@@ -159,6 +162,7 @@ fn macos_editor_theme(dark bool) EditorTheme {
 		selection: rgba(0xcacacaff)
 		project_hover: rgba(0xdfdfe0ff)
 		border_variant: rgba(0xdfdfe0ff)
+		panel_focused_border: rgba(0x0588f0ff)
 		project_sticky: rgba(0xf9f9f8ff)
 		project_sticky_hover: rgba(0xe9e8e6ff)
 		project_guide: rgba(0x1f180021)

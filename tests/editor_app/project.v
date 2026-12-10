@@ -916,11 +916,14 @@ fn check_project_path_tooltip(root &string) ! {
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(640, 359)!, 640, 359)!
 	editor.open_path(project.clone())!
 	editor.frame()!
-	baseline := editor.window.pixel_checksum()!
+	idle := editor.window.pixel_checksum()!
 	left := project_left(editor.window.width)
 	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 50, y: 79 })!
 	editor.frame()!
-	assert editor.window.pixel_checksum()! == baseline
+	// On macOS the row under the pointer takes Zed's hover background at once;
+	// the tooltip waits for its delay.
+	baseline := editor.window.pixel_checksum()!
+	$if !macos { assert baseline == idle }
 	time.sleep(750 * time.millisecond)
 	editor.run_step()!
 	assert editor.window.pixel_checksum()! == baseline
@@ -931,7 +934,7 @@ fn check_project_path_tooltip(root &string) ! {
 	assert editor.window.pixel_checksum()! != baseline
 	editor.handle_event(&platform.Event{ kind: .mouse_leave })!
 	editor.frame()!
-	assert editor.window.pixel_checksum()! == baseline
+	assert editor.window.pixel_checksum()! == idle
 
 	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 50, y: 103 })!
 	editor.handle_event(&platform.Event{ kind: .scroll, x: left + 50, y: 103, wheel_x: 100 })!
