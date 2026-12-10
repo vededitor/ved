@@ -83,6 +83,18 @@ static const struct named_key named_keys[] = {
     {"pageup", 116, NSPageUpFunctionKey}, {"pagedown", 121, NSPageDownFunctionKey},
 };
 
+// ansi_key_code returns the US layout's virtual key code for a character.
+static unsigned short ansi_key_code(unichar character) {
+    static const char *const layout = "asdfhgzxcv\x00bqweryt123465=97-80]ou[ip\x00lj'k;\\,/nm.";
+    if (character >= 'A' && character <= 'Z') character += 32;
+    if (character == ' ') return 49;
+    if (character == '`') return 50;
+    for (unsigned short code = 0; layout[code] || code < 47; code++) {
+        if ((unichar)layout[code] == character && layout[code]) return code;
+    }
+    return 0;
+}
+
 // post_key posts one "mod+mod+key" press, for example "shift+end".
 static void post_key(NSString *spec) {
     NSEventModifierFlags flags = 0;
@@ -104,7 +116,12 @@ static void post_key(NSString *spec) {
             flags |= NSEventModifierFlagFunction | NSEventModifierFlagNumericPad;
         }
     }
-    if (!character && key.length == 1) character = [key characterAtIndex:0];
+    if (!character && key.length == 1) {
+        character = [key characterAtIndex:0];
+        // Apps read the key code for shortcuts, so give characters theirs.
+        code = ansi_key_code(character);
+        if (flags & NSEventModifierFlagShift && character >= 'a' && character <= 'z') character -= 32;
+    }
     if (!character) {
         fprintf(stderr, "metalgrab: unknown key %s\n", key.UTF8String);
         return;
@@ -159,9 +176,24 @@ static void post_keys(const char *keys) {
     }
 }
 
+// Each app gets a private find pasteboard, which Zed reads to seed its search
+// query, so captures neither depend on nor change the system's.
+static NSPasteboard *private_find_pasteboard;
+static IMP original_pasteboard_named;
+static NSPasteboard *grab_pasteboard_named(id self, SEL _cmd, NSPasteboardName name) {
+    if ([name isEqualToString:NSPasteboardNameFind]) {
+        if (!private_find_pasteboard) private_find_pasteboard = [NSPasteboard pasteboardWithUniqueName];
+        return private_find_pasteboard;
+    }
+    return ((NSPasteboard *(*)(id, SEL, NSPasteboardName))original_pasteboard_named)(self, _cmd, name);
+}
+
 __attribute__((constructor)) static void install(void) {
     const char *out = getenv("ZG_OUT");
     if (!out) return;
+    Method named = class_getClassMethod([NSPasteboard class], @selector(pasteboardWithName:));
+    original_pasteboard_named = method_getImplementation(named);
+    method_setImplementation(named, (IMP)grab_pasteboard_named);
     Method m = class_getInstanceMethod([CAMetalLayer class], @selector(nextDrawable));
     original_next = (void *)method_getImplementation(m);
     method_setImplementation(m, (IMP)grab_next);

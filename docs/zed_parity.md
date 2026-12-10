@@ -48,7 +48,11 @@ a point in window points, and `ZED_PARITY_CLICK=1` also clicks there. Both
 apps follow them. Zed draws only while its display link runs, which macOS
 pauses for a window in the background, so the grabber displays the views
 after posting input; without that, Zed's handled input never reached the
-capture.
+capture. Characters carry their US layout key codes, because both apps
+read shortcuts by key code: with code 0, `cmd+f` was Select All. Each run
+starts from a fresh Zed profile, since Zed restores unsaved buffers from
+the last one, and each app gets a private find pasteboard, which Zed reads
+to seed its search query.
 
 The Rust fixture's `src/main.rs` has a comment, a `use`, a constant, and a
 `main` function with nested blocks, a macro, method calls and generics.
@@ -118,6 +122,7 @@ are 14 points, 23 points apart, the last ending 12 points before the pane's
 right edge: Markdown preview (Markdown files only), Search, Inline Assist,
 Selections and Editor Settings. Search opens Find; the others report that
 they are not available yet.
+
 
 After the path, the breadcrumbs list the outline items around the cursor,
 as Zed's `symbols_containing` finds them, from the outermost inward, where

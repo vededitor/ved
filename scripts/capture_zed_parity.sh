@@ -43,6 +43,8 @@ if [[ ! -d "$out/Zed.app" ]]; then
     codesign --force --deep --sign - "$out/Zed.app"
 fi
 profile="$out/zed-profile"
+# A fresh profile each time: Zed restores unsaved buffers from the last run.
+rm -rf "$profile"
 mkdir -p "$profile/config"
 # Defaults except what makes captures unstable or adds modal UI. Language
 # servers would download in the background and report progress.
