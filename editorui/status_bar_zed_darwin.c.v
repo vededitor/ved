@@ -96,6 +96,8 @@ fn zed_language_name(path &string) string {
 	return match os.file_ext(*path).to_lower() {
 		'.md', '.markdown', '.mdx' { 'Markdown' }
 		'.rs' { 'Rust' }
+		// Zed's V extension names V files V.
+		'.v', '.vsh', '.vv' { 'V' }
 		'.json' { 'JSON' }
 		'.jsonc' { 'JSONC' }
 		'.c', '.h' { 'C' }

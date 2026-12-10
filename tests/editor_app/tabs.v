@@ -1620,6 +1620,12 @@ fn check_zed_status_bar(root &string) ! {
 		_, _, language = editor.status_language_point()!
 		assert editor.prompt == .none && language == 'Rust'
 		assert editor.window.pixel_checksum()! != before
+		// V files are V, as with Zed's V extension.
+		v_file := os.join_path(project, 'main.v')
+		os.write_file(v_file, 'fn main() {}\n')!
+		editor.open_path(v_file.clone())!
+		_, _, language = editor.status_language_point()!
+		assert language == 'V'
 	}
 
 	// The toolchain accessors are macOS-only.

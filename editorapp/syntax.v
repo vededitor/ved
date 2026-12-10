@@ -251,7 +251,7 @@ fn source_language(path &string) SourceLanguage {
 	if name == 'go.mod' || name == 'go.work' { return .gomod }
 	if name == '.env' || name.starts_with('.env.') || name.ends_with('.env') { return .env }
 	return match os.file_ext(*path).to_lower() {
-		'.v', '.vsh' { .vlang }
+		'.v', '.vsh', '.vv' { .vlang }
 		'.rs' { .rust }
 		'.json' { .json }
 		'.jsonc' { .jsonc }
@@ -1060,8 +1060,9 @@ pub:
 }
 
 // zed_languages are Zed's languages that aren't hidden, sorted by name
-// ignoring case, as LanguageRegistry::language_names lists them. zed.v has
-// no Git commit grammar, and highlights Go Work as Go Mod.
+// ignoring case, as LanguageRegistry::language_names lists them, with V
+// as Zed's V extension adds it. zed.v has no Git commit grammar, and
+// highlights Go Work as Go Mod.
 pub const zed_languages = [
 	ZedLanguage{ source: .c, name: 'C', suffix: 'c' },
 	ZedLanguage{ source: .cpp, name: 'C++', suffix: 'cc' },
@@ -1082,6 +1083,7 @@ pub const zed_languages = [
 	ZedLanguage{ source: .shell, name: 'Shell Script', suffix: 'sh' },
 	ZedLanguage{ source: .tsx, name: 'TSX', suffix: 'tsx' },
 	ZedLanguage{ source: .typescript, name: 'TypeScript', suffix: 'ts' },
+	ZedLanguage{ source: .vlang, name: 'V', suffix: 'v' },
 	ZedLanguage{ source: .yaml, name: 'YAML', suffix: 'yml' },
 ]
 

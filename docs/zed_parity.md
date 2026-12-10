@@ -100,6 +100,7 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | C, C++ | Tree-sitter captures | Match for the fixtures |
 | JSONC, go.mod, Env, JSDoc | Tree-sitter captures | Match for the fixtures |
 | Python | Tree-sitter captures | Matches for the fixture; Zed's status bar also shows the active Python toolchain |
+| V | Zed's V extension (not built in) | zed.v highlights V itself and names `.v`, `.vsh` and `.vv` files V with the extension's icon, in the status bar and the language selector, as Zed does with the extension installed |
 | Glyph rasterization | GPUI glyph atlas | Matches: glyphs drawn through GPUI-style masks |
 | Icon rasterization | GPUI SVG sprites | Matches: icons drawn through GPUI-style masks |
 
@@ -655,12 +656,13 @@ Zed's layout rounds them. Messages appear after the left buttons in the
 muted color. The cursor
 position opens Go to Line, Search opens project search and Project toggles
 the panel. The other buttons report that they are not available yet.
-Languages use Zed's built-in names, and other files are Plain Text.
+Languages use Zed's built-in names, and V files are V, as with Zed's V
+extension; other files are Plain Text.
 
 The language opens Zed's language selector, as the palette's `language
 selector: toggle` does (zed.v has no key chords yet for Zed's Cmd+K M): a
 34-rem picker with `Select a language…` over Zed's 20 languages that
-aren't hidden, sorted by name ignoring case, each in a 30.5-point row
+aren't hidden and V, sorted by name ignoring case, each in a 30.5-point row
 after its file icon in the muted color (from its first path suffix, as
 Zed's FileIcons finds it). The buffer's language reads `(current)` and is
 selected while the query is empty, and the list, at most 24 rems tall,
