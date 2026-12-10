@@ -227,8 +227,8 @@ pub fn (mut editor Editor) frame() ! {
 		editor.draw_prompt()!
 	}
 	editor.tabs[active].drawn = true
-	editor.draw_project_tooltip()!
-	$if macos { editor.draw_button_tooltip()! }
+	// macOS shows Zed's tooltip for project entries too.
+	$if macos { editor.draw_button_tooltip()! } $else { editor.draw_project_tooltip()! }
 	editor.draw_project_copy_error()!
 	editor.window.pop_clip()!
 	editor.window.present()!

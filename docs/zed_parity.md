@@ -669,7 +669,10 @@ Diagnostics ⌘⇧M, Terminal Panel ⌃\`, Debug Panel ⌘⇧D, Outline Panel �
 Collab Panel ⌘⇧C and Git Panel ⌃⇧G. While the project panel is open, its
 button's tooltip is Close Right Dock ⌘R. Edit Predictions adds a muted
 12-point `Configure a Provider` line. New, Split Pane, Selection Controls
-and Editor Controls have no binding.
+and Editor Controls have no binding. A tab's tooltip and a project entry's
+are the file's path, in the same tooltip, wrapped at Zed's 18-rem
+`max_w_72` with each line 22.65 points further down, rounded down to a
+device pixel.
 
 The elevated and modal surfaces' shadows are given in points and scaled to
 device pixels, as Core Graphics takes them, with their blur 1.5 times as

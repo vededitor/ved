@@ -933,12 +933,15 @@ fn check_project_path_tooltip(root &string) ! {
 	// the tooltip waits for its delay.
 	baseline := editor.window.pixel_checksum()!
 	$if !macos { assert baseline == idle }
-	time.sleep(750 * time.millisecond)
+	// Zed's tooltips wait 500 ms; zed.v's own waited 1.5 s.
+	first_wait := $if macos { 250 } $else { 750 }
+	second_wait := $if macos { 350 } $else { 850 }
+	time.sleep(first_wait * time.millisecond)
 	editor.run_step()!
 	assert editor.window.pixel_checksum()! == baseline
 	// Motion within the row retains its original hover delay.
 	editor.handle_event(&platform.Event{ kind: .mouse_move, x: left + 65, y: 81 })!
-	time.sleep(850 * time.millisecond)
+	time.sleep(second_wait * time.millisecond)
 	editor.run_step()!
 	assert editor.window.pixel_checksum()! != baseline
 	editor.handle_event(&platform.Event{ kind: .mouse_leave })!

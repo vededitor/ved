@@ -2,6 +2,7 @@
 module editorui
 
 import editorplatform
+import math
 import time
 
 // Zed's tooltips (ui::Tooltip in tooltip_container) appear 500 ms after the
@@ -12,6 +13,8 @@ const button_tooltip_text_size = 14.0
 // GPUI's default 1.618 line height.
 const button_tooltip_line_height = 22.65
 const button_tooltip_radius = 8.0
+// Tooltip text wraps at max_w_72.
+const button_tooltip_max_width = 288.0
 // LabelSize::Small in the 1.618 line height.
 const button_tooltip_meta_size = 12.0
 const button_tooltip_meta_line_height = 19.42
@@ -35,7 +38,18 @@ fn (editor &Editor) button_tooltip_title(x f64, y f64) string {
 				return title
 			}
 		}
+		// A tab's tooltip is its file's path.
+		if index := editor.tab_at(editor.tab_layout(), pane_x) {
+			path := &editor.tabs[index].document.path
+			if path.len > 0 { return project_tooltip_path(path) }
+		}
 		return ''
+	}
+	// A project entry's tooltip is its path.
+	if hit := editor.hoverable_project_row(x, y) {
+		if hit.index >= 0 && hit.index < editor.project.rows.len {
+			return project_tooltip_path(&editor.project.tree.entries[editor.project.rows[hit.index].last].path)
+		}
 	}
 	if button := editor.toolbar_button_at(x, y) {
 		return match button {
@@ -131,13 +145,26 @@ fn (mut editor Editor) draw_button_tooltip() ! {
 	defer { drop_owned(title) }
 	shortcut := button_tooltip_shortcut(&title)
 	metrics := editor.window.measure_ui_text(&title, button_tooltip_text_size)!
+	// Zed's tooltip text wraps at 18 rems, as long paths do.
+	starts := editor.window.wrap_ui_starts(&title, button_tooltip_text_size, button_tooltip_max_width)!
+	defer { drop_owned(starts) }
+	mut lines := []string{cap: starts.len}
+	defer { drop_owned(lines) }
+	mut text_width := 0.0
+	for index in 0 .. starts.len {
+		end := if index + 1 < starts.len { int(starts[index + 1]) } else { title.len }
+		line := title[int(starts[index])..end]
+		text_width = fmax(text_width, layout_width(editor.window.measure_ui_text(&line, button_tooltip_text_size)!.width))
+		lines << line
+	}
+	if lines.len == 0 { lines << title.clone() }
 	// The title and the key binding sit 16 points apart.
 	key_width := if shortcut.len > 0 { 16 + editor.zed_keybinding_width(shortcut, button_tooltip_text_size)! } else { 0.0 }
 	// A meta line in the small muted label sits under the title.
 	meta := button_tooltip_meta(&title)
 	meta_width := if meta.len > 0 { layout_width(editor.window.measure_ui_text(&meta, button_tooltip_meta_size)!.width) } else { 0.0 }
-	width := fmax(layout_width(metrics.width) + key_width, meta_width) + 16 + 2
-	height := button_tooltip_line_height + (if meta.len > 0 { button_tooltip_meta_line_height } else { 0.0 }) + 8 + 2
+	width := fmax(fmax(text_width, layout_width(fmin(metrics.width, button_tooltip_max_width))) + key_width, meta_width) + 16 + 2
+	height := lines.len * button_tooltip_line_height + (if meta.len > 0 { button_tooltip_meta_line_height } else { 0.0 }) + 8 + 2
 	// GPUI anchors a tooltip at the pointer plus a point, flipping it to
 	// the left or above when it would leave the window, and the container
 	// pads the box by 8 and 10 points.
@@ -172,7 +199,12 @@ fn (mut editor Editor) draw_button_tooltip() ! {
 	dark := editor.window.prefers_dark_appearance()
 	editor.window.draw_elevated_surface(rect, button_tooltip_radius, editor.theme.panel, editor.theme.border_variant, dark)!
 	text_top := top + 1 + 4 + zed_text_offset(button_tooltip_line_height, metrics.height)
-	editor.window.draw_ui_text(&title, left + 1 + 8, text_top, button_tooltip_text_size, editor.theme.foreground)!
+	for index, line in lines {
+		// GPUI places each wrapped line a line height further down, rounded
+		// down to a device pixel.
+		offset := math.floor(index * button_tooltip_line_height * scale) / scale
+		editor.window.draw_ui_text(&line, left + 1 + 8, text_top + offset, button_tooltip_text_size, editor.theme.foreground)!
+	}
 	if meta.len > 0 {
 		meta_metrics := editor.window.measure_ui_text(&meta, button_tooltip_meta_size)!
 		meta_top := top + 1 + 4 + button_tooltip_line_height + zed_text_offset(button_tooltip_meta_line_height, meta_metrics.height)
