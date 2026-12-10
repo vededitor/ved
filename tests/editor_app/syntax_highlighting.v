@@ -270,6 +270,48 @@ fn check_go_highlights(root &string) ! {
 	println('editor integration: Go highlights follow Zed captures')
 }
 
+// YAML follows Zed's highlight query: keys, scalars by type, anchors,
+// aliases and tags, document markers, escapes and block scalars.
+fn check_yaml_highlights(root &string) ! {
+	path := os.join_path(*root, 'highlights.yaml')
+	os.write_file(path, '# comment\n---\nname: zed-v\nenabled: true\nretries: 3\ntimeout: ~\ntags: [fast, "safe", 42]\nsingle: \'it\'\'s\'\npath: "a\\n"\ndefaults: &base\n  <<: *base\n  kind: !!str prod\nscript: |\n  echo: one\n- item # note\n')!
+	document := editorapp.open_document(path.clone())!
+	mut highlights := editorapp.SyntaxHighlights{}
+	highlights.prepare(&document, document.line_count())
+	checks := [
+		[0, 0, int(editorapp.SyntaxKind.comment)],
+		[1, 0, int(editorapp.SyntaxKind.punctuation_special)],
+		[2, 0, int(editorapp.SyntaxKind.property)],
+		[2, 4, int(editorapp.SyntaxKind.punctuation)],
+		[2, 6, int(editorapp.SyntaxKind.string_literal)],
+		[3, 9, int(editorapp.SyntaxKind.number)],
+		[4, 9, int(editorapp.SyntaxKind.number)],
+		[5, 9, int(editorapp.SyntaxKind.constant)],
+		[6, 6, int(editorapp.SyntaxKind.punctuation)],
+		[6, 7, int(editorapp.SyntaxKind.string_literal)],
+		[6, 13, int(editorapp.SyntaxKind.string_literal)],
+		[6, 21, int(editorapp.SyntaxKind.number)],
+		[7, 11, int(editorapp.SyntaxKind.string_escape)],
+		[8, 8, int(editorapp.SyntaxKind.string_escape)],
+		[9, 10, int(editorapp.SyntaxKind.punctuation_special)],
+		[9, 11, int(editorapp.SyntaxKind.type_name)],
+		[10, 2, int(editorapp.SyntaxKind.property)],
+		[10, 6, int(editorapp.SyntaxKind.punctuation_special)],
+		[11, 8, int(editorapp.SyntaxKind.type_name)],
+		[11, 14, int(editorapp.SyntaxKind.string_literal)],
+		[12, 8, int(editorapp.SyntaxKind.punctuation)],
+		[13, 2, int(editorapp.SyntaxKind.string_literal)],
+		[14, 0, int(editorapp.SyntaxKind.punctuation)],
+		[14, 2, int(editorapp.SyntaxKind.string_literal)],
+		[14, 7, int(editorapp.SyntaxKind.comment)],
+	]
+	for check in checks {
+		kind := kind_at(&highlights, check[0], check[1])
+		assert int(kind) == check[2], 'row ${check[0]} column ${check[1]}: ${kind} in ${highlights.display_line(check[0])}'
+	}
+	println('editor integration: YAML highlights follow Zed captures')
+}
+
 // Rust follows Zed's highlight captures: functions, types, constants,
 // operators, punctuation, fields, parameters and attributes.
 fn check_rust_highlights(root &string) ! {

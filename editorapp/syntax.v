@@ -51,6 +51,8 @@ enum SourceLanguage {
 	javascript
 	typescript
 	golang
+	yaml
+	css
 }
 
 struct QuotedRange implements Copy {
@@ -130,6 +132,12 @@ mut:
 	go_string_start  int
 	go_depth         int
 	go_frames        [32]u8
+	// YAML: an open quoted scalar, the indentation that a block scalar
+	// continues past, and the flow collection depth.
+	yaml_quote        u8
+	yaml_string_start int
+	yaml_block        int = -1
+	yaml_flow         int
 }
 
 // Each tab caches syntax rows as drawing and navigation request them.
@@ -170,6 +178,7 @@ fn source_language(path &string) SourceLanguage {
 		'.js', '.jsx', '.mjs', '.cjs' { .javascript }
 		'.ts', '.tsx', '.mts', '.cts' { .typescript }
 		'.go' { .golang }
+		'.yaml', '.yml' { .yaml }
 		else { .plain }
 	}
 }
@@ -221,6 +230,9 @@ fn (mut highlights SyntaxHighlights) extend_lines(document &Document, end_row in
 		} else if highlights.language in [.javascript, .typescript] {
 			highlights.lines << js_line(&line, document.line_start(row), highlights.language == .typescript,
 				mut highlights.state, mut highlights.block_comments, mut highlights.quoted_ranges, mut tokens)
+		} else if highlights.language == .yaml {
+			highlights.lines << yaml_line(&line, document.line_start(row), mut highlights.state,
+				mut highlights.quoted_ranges, mut tokens)
 		} else if highlights.language == .golang {
 			highlights.lines << go_line(&line, document.line_start(row), mut highlights.state,
 				mut highlights.block_comments, mut highlights.quoted_ranges, mut tokens)
@@ -356,7 +368,7 @@ fn is_keyword(word &string, language SourceLanguage) bool {
 		.vlang { *word in v_keywords }
 		.rust { *word in rust_keywords }
 		.json { *word in ['true', 'false', 'null'] }
-		.plain, .markdown, .python, .javascript, .typescript, .golang { false }
+		.plain, .markdown, .python, .javascript, .typescript, .golang, .yaml, .css { false }
 	}
 }
 
