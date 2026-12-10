@@ -43,10 +43,12 @@ scrollbar then hides or the view starts at the first line, so a scenario
 can need a second capture.
 
 `ZED_PARITY_KEYS` types keys before the capture, for example
-`"down shift+down*2 shift+end"`. zed.v follows them, but Zed 1.31.0 ignores
-key events sent from inside the process while it is in the background, so
-states that need input, such as selections, are compared with Zed's source
-instead of its pixels.
+`"down shift+down*2 shift+end"`. `ZED_PARITY_MOUSE=x,y` moves the pointer to
+a point in window points, and `ZED_PARITY_CLICK=1` also clicks there. Both
+apps follow them. Zed draws only while its display link runs, which macOS
+pauses for a window in the background, so the grabber displays the views
+after posting input; without that, Zed's handled input never reached the
+capture.
 
 The Rust fixture's `src/main.rs` has a comment, a `use`, a constant, and a
 `main` function with nested blocks, a macro, method calls and generics.
@@ -334,8 +336,17 @@ default is spaces.
 
 Icon buttons follow Zed's `ButtonLike` at its default size: a hovered,
 enabled button fills a 22-point square with 2-point corners in
-`ghost_element.hover`. This comes from Zed's source; the capture harness
-does not move the pointer, and Zed ignored its injected key events.
+`ghost_element.hover`. This came from Zed's source, before the
+capture harness could move the pointer.
+
+In the project panel, Zed marks the revealed or opened file: it keeps the
+selected background and the full label color. Clicking a folder clears the
+mark, and moving the selection with the keyboard keeps it. While the panel
+has focus, its selected entry has a one-point border, two points on the
+right, in `panel.focused_border`, which One leaves to Zed's default blue.
+The row under the pointer has the hover background, also after a click.
+Zed shows the tab bar's New, Split and Zoom buttons only while the pane has
+focus, so focusing the project panel hides them.
 
 Button tooltips use the titles from Zed's source, such as Go Back, Split
 Pane, Buffer Search and Project Panel, after GPUI's 500 ms delay. They are
