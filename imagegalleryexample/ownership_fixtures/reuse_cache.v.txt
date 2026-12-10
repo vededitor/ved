@@ -1,0 +1,8 @@
+module main
+import imagegalleryexample as gallery
+fn consume(cache gallery.SimpleLruCache) { println(cache.len()) }
+fn main() {
+ cache:=gallery.new_cache(2,gallery.MissingImageHost{})
+ consume(cache)
+ println(cache.len())
+}

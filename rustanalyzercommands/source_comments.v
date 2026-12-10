@@ -16,4 +16,3 @@ module rustanalyzercommands
 
 // crates/project/src/lsp_store/rust_analyzer_ext.rs:250
 // and use project's rust-analyzer if it's the only one.
-

@@ -1,0 +1,225 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 ed03b9e",
+    "revision": "ed03b9e733efb2351b89811145d17f7163052019",
+    "upstream_modified": false,
+    "executable_sha256": "934fb71d61acfc256add7a3c316a56f02fb8236424b148466e2816ef322d7080"
+  },
+  "flags": [
+    "-ownership",
+    "-path",
+    "/workspace/scratch/a8a095c5c8fa/zed.v|@vlib|@vmodules",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 972,
+      "module": "imagegalleryexample",
+      "source_path": "crates/gpui/examples/image_gallery.rs",
+      "source_blob": "d5929e190a4b38197eaf223bed8013b1e4e77d6b",
+      "production_functions": 9,
+      "production_comments": 0,
+      "production_lines": 300,
+      "file_sha256": {
+        "imagegalleryexample/behavior_test.v": "343a5be80dda3bf589387c21f191358f690e92ddadb6cbb62489ed2c3bb9c508",
+        "imagegalleryexample/image_gallery.v": "8d93402867cc8f2624f9d76df6c2bebec39c331a0d38d63c054c594943ccfbd7",
+        "imagegalleryexample/ownership_fixtures/positive.v.txt": "561ed9c8ad50634f231ce623afc061f1b219cc3e351e15af4561d2ac3b6dc7df",
+        "imagegalleryexample/ownership_fixtures/positive_leases.v.txt": "88db454e3de26be9ba772a7085bd8bf9e804c01687fdf07f19034f52a5f6be8c",
+        "imagegalleryexample/ownership_fixtures/reuse_cache.v.txt": "9c57beab8ad1321306f4aa331e68cc3a7cef36c30d6acd319a8901ac01742b28",
+        "imagegalleryexample/ownership_fixtures/reuse_item.v.txt": "12fbfe8e7d6d70038fbf5ab2308cbe3161fc11d293ffda40bd32aa3522ff7ba4",
+        "imagegalleryexample/source_comments.v": "3c3ff30be6ec5d21a7b5f44e243f42a0f02b801efa3e466fcede3db46e26ac8a"
+      },
+      "checks": [
+        {
+          "label": "imagegalleryexample_production",
+          "exit_code": 0,
+          "seconds": 2.395,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "imagegalleryexample_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 2.54,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "imagegalleryexample_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "imagegalleryexample_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 5.343,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "imagegalleryexample_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.012,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "imagegalleryexample_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.051,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "imagegalleryexample_positive_run",
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "imagegalleryexample_positive_leases_compile",
+          "exit_code": 0,
+          "seconds": 2.131,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "imagegalleryexample_positive_leases_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "imagegalleryexample_reuse_cache_compile",
+          "exit_code": 1,
+          "seconds": 0.283,
+          "log_sha256": "74269a788aae8de977a202761656bf99a51d7e155fa1e622f9831e96a66cf4f1",
+          "expected_ownership_diagnostic": "/home/agent/.codex/skills/remote-skills/zed-v-toolchain-a8a095c5c8fa/gates/imagegalleryexample_macscreencapture/imagegalleryexample_reuse_cache.v:7:10: error: use of moved value: `cache`; move occurs because `cache` has type `imagegalleryexample.SimpleLruCache`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "imagegalleryexample_reuse_item_compile",
+          "exit_code": 1,
+          "seconds": 0.331,
+          "log_sha256": "a79235d1bdeba92373460af3822fc88d1cad73aaaa13cf4962784044a03487ac",
+          "expected_ownership_diagnostic": "/home/agent/.codex/skills/remote-skills/zed-v-toolchain-a8a095c5c8fa/gates/imagegalleryexample_macscreencapture/imagegalleryexample_reuse_item.v:8:10: error: use of moved value: `item`; move occurs because `item` has type `imagegalleryexample.ImageCacheItem`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 8,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 2,
+      "ownership_rejections": 2,
+      "status": "passed"
+    },
+    {
+      "rank": 975,
+      "module": "macscreencapture",
+      "source_path": "crates/gpui_macos/src/screen_capture.rs",
+      "source_blob": "6545d473e7e087bb09c4e4b8b3d8b09f8ac222aa",
+      "production_functions": 9,
+      "production_comments": 6,
+      "production_lines": 291,
+      "file_sha256": {
+        "macscreencapture/behavior_test.v": "0f19e06a30c90dccf0fe9a5cf214090f6f01ca06b753079a78628406e6f1b4bc",
+        "macscreencapture/oneshot.v": "d29f2e7479c359e9c1e11e9e5a5f09b048d36a0aa5935cbf6edb46e16e3d53c3",
+        "macscreencapture/ownership_fixtures/positive.v.txt": "8780e00242c70cc4dfebad1e86cbb0f93f7fd00ccac98e82db265d7369e7c361",
+        "macscreencapture/ownership_fixtures/positive_lifetimes.v.txt": "3ee69243d16f1385b2faa0fc1a559dce09e1959ce1db95946d752758f8c61393",
+        "macscreencapture/ownership_fixtures/reuse_receiver.v.txt": "3b7fbd52ac6fd06c5b23df00d6fa73d3dedcbd6d12e7b91c4c0dc9e871cb7fd0",
+        "macscreencapture/ownership_fixtures/reuse_source.v.txt": "9a618ae74725f140f0c274129c37401772aa2b203fdffe717a1483998a4ed83f",
+        "macscreencapture/screen_capture.v": "eec719242649e0039253c3859b0e9be67e410f10f2f1d7fe0d4513f91a9bb719",
+        "macscreencapture/source_comments.v": "5e9855b538517c7a0faa8e25b8dd7a317b1d0d19678fd0c33fa137ad8f51fe79"
+      },
+      "checks": [
+        {
+          "label": "macscreencapture_production",
+          "exit_code": 0,
+          "seconds": 3.845,
+          "log_sha256": "ce5089c6a924dfb46903fdde09ff4b5bb10243c0e488fa102bf1560664650289"
+        },
+        {
+          "label": "macscreencapture_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 3.718,
+          "log_sha256": "ce5089c6a924dfb46903fdde09ff4b5bb10243c0e488fa102bf1560664650289"
+        },
+        {
+          "label": "macscreencapture_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "macscreencapture_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 8.174,
+          "log_sha256": "ce5089c6a924dfb46903fdde09ff4b5bb10243c0e488fa102bf1560664650289"
+        },
+        {
+          "label": "macscreencapture_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.011,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "macscreencapture_positive_compile",
+          "exit_code": 0,
+          "seconds": 3.355,
+          "log_sha256": "10365d4b267d615a997d6014a17aeb46bc6026251497bea69fc26f4f818b083f"
+        },
+        {
+          "label": "macscreencapture_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "macscreencapture_positive_lifetimes_compile",
+          "exit_code": 0,
+          "seconds": 3.026,
+          "log_sha256": "ce5089c6a924dfb46903fdde09ff4b5bb10243c0e488fa102bf1560664650289"
+        },
+        {
+          "label": "macscreencapture_positive_lifetimes_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "macscreencapture_reuse_receiver_compile",
+          "exit_code": 1,
+          "seconds": 0.368,
+          "log_sha256": "de369e9011871afab243a0f553e6ad386964fb1b84e29a2d4ac1e9e4d1519d9d",
+          "expected_ownership_diagnostic": "/home/agent/.codex/skills/remote-skills/zed-v-toolchain-a8a095c5c8fa/gates/imagegalleryexample_macscreencapture/macscreencapture_reuse_receiver.v:13:10: error: use of moved value: `request`; move occurs because `request` has type `macscreencapture.SourcesReceiver`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "macscreencapture_reuse_source_compile",
+          "exit_code": 1,
+          "seconds": 0.373,
+          "log_sha256": "6dd735944109fef196970feaf9dd909eaa4559918a3a6380b735c4e08084e2fb",
+          "expected_ownership_diagnostic": "/home/agent/.codex/skills/remote-skills/zed-v-toolchain-a8a095c5c8fa/gates/imagegalleryexample_macscreencapture/macscreencapture_reuse_source.v:8:10: error: use of moved value: `source`; move occurs because `source` has type `macscreencapture.MacScreenCaptureSource`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 14,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 2,
+      "ownership_rejections": 2,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_remaining20.py": "aaeeb4ccce31419d4b22e115840afe4055f73e0bfee58b9ca22e5b44a9b37da7",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_remaining20_selection.json": "5c56ae28c0c5cb73ffeacb306d955383221ca5d7c2aa1dd89fbeb27c957b414d",
+    "docs/imagegalleryexample_translation.json": "867d25f7bd7423821329f674976c87f0feacd1980371a7041a21078c5e9ea9b2",
+    "docs/macscreencapture_translation.json": "63a1004057c5c4a6ccdbf560ecde311a20f55dc4cfe66b45b7172874f5a8657d"
+  }
+}

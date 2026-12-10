@@ -1,0 +1,9 @@
+module main
+import audiotestwindow as audio
+fn consume(window audio.AudioTestWindow) { assert !window.is_testing() }
+fn main() {
+ settings:=audio.AudioSettings{}
+ window:=audio.new(&settings,false,1)
+ consume(window)
+ println(window.focus_handle())
+}

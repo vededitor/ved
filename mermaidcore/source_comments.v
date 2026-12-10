@@ -205,4 +205,3 @@ module mermaidcore
 
 // crates/mermaid_render/src/mermaid_render.rs:176
 /// See the [module-level docs][crate] for more info.
-

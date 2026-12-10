@@ -1,0 +1,83 @@
+{
+  "module": "predictionfim",
+  "rank": 834,
+  "source_path": "crates/edit_prediction/src/fim.rs",
+  "source_blob": "0957298c3c05b758f4b29d1f38a869f57709fb32",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      289
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "request_prediction",
+      "rust_owner": "free",
+      "source_line": 26,
+      "file": "predictionfim/fim.v",
+      "symbols": [
+        "request_prediction"
+      ]
+    },
+    {
+      "rust": "infer_prompt_format",
+      "rust_owner": "free",
+      "source_line": 171,
+      "file": "predictionfim/fim.v",
+      "symbols": [
+        "infer_prompt_format"
+      ]
+    },
+    {
+      "rust": "format_fim_prompt",
+      "rust_owner": "free",
+      "source_line": 195,
+      "file": "predictionfim/fim.v",
+      "symbols": [
+        "format_fim_prompt"
+      ]
+    },
+    {
+      "rust": "fim_stop_tokens",
+      "rust_owner": "free",
+      "source_line": 225,
+      "file": "predictionfim/fim.v",
+      "symbols": [
+        "fim_stop_tokens"
+      ]
+    },
+    {
+      "rust": "clean_fim_completion",
+      "rust_owner": "free",
+      "source_line": 261,
+      "file": "predictionfim/fim.v",
+      "symbols": [
+        "clean_fim_completion"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 171,
+      "text": "/// Infers the FIM prompt format from an Ollama/OpenAI-compatible model name.",
+      "file": "predictionfim/source_comments.v"
+    },
+    {
+      "source_line": 172,
+      "text": "/// Returns `None` if the model isn't a known FIM-capable model.",
+      "file": "predictionfim/source_comments.v"
+    },
+    {
+      "source_line": 225,
+      "text": "// OpenAI-compatible servers such as vLLM reject requests with more than 4 stop",
+      "file": "predictionfim/source_comments.v"
+    },
+    {
+      "source_line": 226,
+      "text": "// sequences, so each format may only list up to 4 tokens.",
+      "file": "predictionfim/source_comments.v"
+    }
+  ],
+  "dependency_adapters": "docs/predictionfim_adapters.md"
+}

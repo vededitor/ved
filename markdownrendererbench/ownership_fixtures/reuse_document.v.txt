@@ -1,0 +1,8 @@
+module main
+import markdownrendererbench as md
+fn consume(document md.Markdown) { assert document.render_metadata_blocks }
+fn main() {
+ document:=md.build_markdown('hello'.to_owned(),md.markdown_language_registry())
+ consume(document)
+ println(document.source)
+}

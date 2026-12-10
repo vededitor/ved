@@ -1,6 +1,8 @@
 // vtest vflags: -ownership
 module mermaidcore
 
+import math
+
 fn render_probe(source &string, theme &MermaidTheme) !string {
 	assert *source == 'graph TD; A-->B'
 	assert theme.font_family == 'UI2 font'
@@ -23,6 +25,13 @@ fn test_css_colors_preserve_alpha_and_channel_rounding() {
 	assert css_color(Hsla{h: f32(2) / 3, s: 1, l: 0.5, a: 0}) == '#0000ff00'
 	assert css_color(Hsla{l: 1, a: 2}) == '#ffffff'
 	assert css_color(Hsla{l: 0, a: -1}) == '#00000000'
+}
+
+fn test_css_nonfinite_hue_uses_rust_saturating_cast() {
+	assert rust_i32(f32(math.nan())) == 0
+	assert rust_i32(f32(math.inf(1))) == 2147483647
+	assert rust_i32(f32(math.inf(-1))) == -2147483648
+	assert css_color(Hsla{h: f32(math.nan()), s: 1, l: 0.5}) == '#ff0000'
 }
 
 fn test_two_stage_render_borrows_inputs() {

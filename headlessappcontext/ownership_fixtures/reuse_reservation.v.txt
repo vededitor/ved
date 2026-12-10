@@ -1,0 +1,8 @@
+module main
+import headlessappcontext as headless
+fn consume(reservation headless.Reservation[int]) {println(reservation.id.id)}
+fn main() {
+ reservation:=headless.Reservation[int]{id:headless.EntityId{id:1}}
+ consume(reservation)
+ println(reservation.id.id)
+}

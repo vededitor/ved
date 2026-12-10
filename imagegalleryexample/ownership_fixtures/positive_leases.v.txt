@@ -1,0 +1,26 @@
+module main
+import imagegalleryexample as gallery
+import sync.arc
+
+struct Host {releases arc.Atomic[int]}
+fn (mut host Host) create_item(_ &string) gallery.ImageCacheItem {
+ counter:=host.releases.clone()
+ return gallery.ImageCacheItem{token:1,release_item:fn [counter] (_ u64) {counter.add(1)}}
+}
+fn (mut _ Host) use_image(_ &gallery.ImageCacheItem,_ u64) gallery.ImageStatus {return gallery.ImageStatus{state:.pending}}
+fn (mut _ Host) get_image(_ &gallery.ImageCacheItem) gallery.ImageStatus {return gallery.ImageStatus{state:.pending}}
+fn (mut _ Host) drop_image(_ &gallery.RenderImage,_ ?u64) {assert false}
+
+fn main() {
+ releases:=arc.new_atomic(0)
+ {
+  mut cache:=gallery.new_cache(1,Host{releases:releases.clone()})
+  first:='first'.to_owned()
+  second:='second'.to_owned()
+  assert cache.load(&first,1).state==.pending
+  assert releases.load()==0
+  assert cache.load(&second,1).state==.pending
+  assert releases.load()==1
+ }
+ assert releases.load()==2
+}

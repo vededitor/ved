@@ -1,0 +1,27 @@
+module main
+import macscreencapture as screen
+import sync.arc
+
+fn borrow_receiver(_ &screen.SourcesReceiver) {}
+
+fn main() {
+ releases:=arc.new_atomic(0)
+ counter:=releases.clone()
+ api:=screen.NativeApi{enumerate:fn [counter] (completion &screen.SourcesCompletion,_ bool,_ bool) {
+  completion.complete([screen.NativeDisplay{id:7,release:fn [counter] (_ u32) {counter.add(1)}}],'',true)
+ }}
+ screens:=[]screen.Screen{}
+ {
+  queued_sources:=screen.get_sources(&screens,&api)
+  borrow_receiver(&queued_sources)
+  assert releases.load()==0
+ }
+ assert releases.load()==1
+ abandoned_api:=screen.NativeApi{enumerate:fn (_ &screen.SourcesCompletion,_ bool,_ bool) {}}
+ canceled_sources:=screen.get_sources(&screens,&abandoned_api)
+ canceled_sources.receive() or {
+  assert err.msg()=='screen capture request canceled'
+  return
+ }
+ assert false
+}

@@ -1,0 +1,14 @@
+module main
+import macscreencapture as screen
+
+fn consume(receiver screen.SourcesReceiver) {
+ receiver.receive() or {return}
+}
+
+fn main() {
+ screens:=[]screen.Screen{}
+ api:=screen.NativeApi{}
+ request:=screen.get_sources(&screens,&api)
+ consume(request)
+ consume(request)
+}

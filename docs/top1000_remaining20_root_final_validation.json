@@ -1,0 +1,434 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 ed03b9e",
+    "revision": "ed03b9e733efb2351b89811145d17f7163052019",
+    "upstream_modified": false,
+    "executable_sha256": "934fb71d61acfc256add7a3c316a56f02fb8236424b148466e2816ef322d7080"
+  },
+  "flags": [
+    "-ownership",
+    "-path",
+    "/workspace/scratch/a8a095c5c8fa/zed.v|@vlib|@vmodules",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 973,
+      "module": "rustanalyzercommands",
+      "source_path": "crates/project/src/lsp_store/rust_analyzer_ext.rs",
+      "source_blob": "72c90e4596ebdc482bef00748dcce470076f434b",
+      "production_functions": 5,
+      "production_comments": 5,
+      "production_lines": 272,
+      "file_sha256": {
+        "rustanalyzercommands/behavior_test.v": "ffa8d9cbcffef82ac74cb1f6271979bb020d2b720ae2f83e9e105a2cce777826",
+        "rustanalyzercommands/commands.v": "381d2bcf37f1859b90f7f023811b0f07be971a25a68109e1abccc69b126d8fc1",
+        "rustanalyzercommands/ownership_fixtures/moved_value.v.txt": "9f6eb16919c1154437c264ec4367082c9e5582c04be1e4008eee22f5e7dd0bbb",
+        "rustanalyzercommands/ownership_fixtures/positive.v.txt": "02b4047399eeb6c53aeba38ac1118463d972e0c6e2cc1d537601dee36d96aff7",
+        "rustanalyzercommands/source_comments.v": "f4fe3c71465f500b3452d080c2a5cb05dd8377acbe96dea473459d7c7e4e4c83"
+      },
+      "checks": [
+        {
+          "label": "rustanalyzercommands_production",
+          "exit_code": 0,
+          "seconds": 3.193,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "rustanalyzercommands_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 2.59,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "rustanalyzercommands_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "rustanalyzercommands_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 5.399,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "rustanalyzercommands_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.008,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "rustanalyzercommands_moved_value_compile",
+          "exit_code": 1,
+          "seconds": 0.331,
+          "log_sha256": "f3bea29ecd7dff3364ffccb2a91ed55269b36764312d6a22f9fa0feb4a927378",
+          "expected_ownership_diagnostic": "/home/agent/.codex/skills/remote-skills/zed-v-toolchain-a8a095c5c8fa/gates/displaymapbench_fuzzypaths_mermaidcore_rustanalyzercommands_settingsfile/rustanalyzercommands_moved_value.v:12:10: error: use of moved value: `subscription`; move occurs because `subscription` has type `rustanalyzercommands.NotificationSubscription`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "rustanalyzercommands_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.198,
+          "log_sha256": "b254724a53618ce950033597789a7a10feb52f5fd168be381a5ae611a9f2004a"
+        },
+        {
+          "label": "rustanalyzercommands_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 976,
+      "module": "mermaidcore",
+      "source_path": "crates/mermaid_render/src/mermaid_render.rs",
+      "source_blob": "c0bd53673a03e88ea1bd421aa38fa87c25f108a8",
+      "production_functions": 2,
+      "production_comments": 68,
+      "production_lines": 187,
+      "file_sha256": {
+        "mermaidcore/behavior_test.v": "e1981e0190f5a149feaecea10409ea4992c8a6415a1638b2aae6d84ae4c1e8e1",
+        "mermaidcore/core.v": "2e3e287f6db5c89d2f58dc5c4540f703bc79f797924ea6e3d52b53ac7c82c81c",
+        "mermaidcore/ownership_fixtures/moved_value.v.txt": "645646dd0ed9a7266f7b680c5460fe9a70925a23df9ed53d6f8650b5c7f068d5",
+        "mermaidcore/ownership_fixtures/positive.v.txt": "4a344dd647e6a24bc5b0b4477eae684ddd4c37e25231ac10538efd520596804e",
+        "mermaidcore/source_comments.v": "c2a9e8651d2689fa167fc8571a2ca80d3d192b836cb837126e2c0c8d9aaaac13"
+      },
+      "checks": [
+        {
+          "label": "mermaidcore_production",
+          "exit_code": 0,
+          "seconds": 2.341,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "mermaidcore_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 2.509,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "mermaidcore_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "mermaidcore_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 5.051,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "mermaidcore_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.007,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "mermaidcore_moved_value_compile",
+          "exit_code": 1,
+          "seconds": 0.285,
+          "log_sha256": "f2c6e003819b79717292ecd0bffb5dc1dd4fd6ba63639ba52cd7b18e49ed5a6d",
+          "expected_ownership_diagnostic": "/home/agent/.codex/skills/remote-skills/zed-v-toolchain-a8a095c5c8fa/gates/displaymapbench_fuzzypaths_mermaidcore_rustanalyzercommands_settingsfile/mermaidcore_moved_value.v:9:10: error: use of moved value: `theme`; move occurs because `theme` has type `mermaidcore.MermaidTheme`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "mermaidcore_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.432,
+          "log_sha256": "9c967fdf61256e660ae72afabb13d8e856832f5ca31b3c8674418f090e8ec193"
+        },
+        {
+          "label": "mermaidcore_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 977,
+      "module": "fuzzypaths",
+      "source_path": "crates/fuzzy/src/paths.rs",
+      "source_blob": "81ecbdadead3d7d0804ecccce08907892e394aad",
+      "production_functions": 15,
+      "production_comments": 4,
+      "production_lines": 277,
+      "file_sha256": {
+        "fuzzypaths/behavior_test.v": "a441abca3915ad840ae2e8005ee26bec0ffc882d22145d906704e4eff2238620",
+        "fuzzypaths/ownership_fixtures/moved_value.v.txt": "015f28904bf68034d3f3696574573ddac3dab2cc4a7dcdaa089350268abec46c",
+        "fuzzypaths/ownership_fixtures/positive.v.txt": "0915cf6eef3d28f8f073ef448a8875c0b04031f0a91ef4a65ec45718239aad6d",
+        "fuzzypaths/paths.v": "c4807f943ec4fc5121a9266ab41a8be677c5b9a3ac243dc5f2feb7d517b52b9f",
+        "fuzzypaths/source_comments.v": "904bd184a76f003b953541ee3cac0d1e070bf54ee184d223bfb9a56cdeb687de"
+      },
+      "checks": [
+        {
+          "label": "fuzzypaths_production",
+          "exit_code": 0,
+          "seconds": 2.797,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fuzzypaths_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 2.537,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fuzzypaths_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fuzzypaths_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 6.405,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fuzzypaths_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.008,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fuzzypaths_moved_value_compile",
+          "exit_code": 1,
+          "seconds": 0.34,
+          "log_sha256": "1f132d41e5527158a1cccac77c3f61bad6fe54fc53dbf0faf52a6c46c6bde917",
+          "expected_ownership_diagnostic": "/home/agent/.codex/skills/remote-skills/zed-v-toolchain-a8a095c5c8fa/gates/displaymapbench_fuzzypaths_mermaidcore_rustanalyzercommands_settingsfile/fuzzypaths_moved_value.v:9:10: error: use of moved value: `value`; move occurs because `value` has type `fuzzypaths.PathMatchCandidate`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "fuzzypaths_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.076,
+          "log_sha256": "02c0628269e7832a9b016de1edf3c395e05c8d1fffcbbbea4fac47e843c8beb2"
+        },
+        {
+          "label": "fuzzypaths_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {
+        "fuzzymatcher/matcher.v": "6e1a4b13594200cb2418f2cd22d225b4d750ff5bee954772c42ab84caec30ed8",
+        "fuzzymatcher/source_comments.v": "336e6c4ce212047d2156988e3eb1ddf192b85f6f563985acc94ebd0fd8fdd60f",
+        "fuzzymatcher/unicode_properties.v": "dd4df1260a15bd3d43a2626cd379ad84013e8b34727977adccd3e9d8c9a77fa7"
+      },
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 979,
+      "module": "displaymapbench",
+      "source_path": "crates/benchmarks/benches/display_map.rs",
+      "source_blob": "06117a665f04aa498cb77e8e5d6f629b4e8c7d45",
+      "production_functions": 4,
+      "production_comments": 0,
+      "production_lines": 292,
+      "file_sha256": {
+        "displaymapbench/behavior_test.v": "e33502b8fdd89dae2d969fac2af050896f866ab79944d9343886550a373634d1",
+        "displaymapbench/benchmark.v": "66f34ce1ae7067f22bb9db3bfbb6f8136658509a4929ef1b6ebd49b516a7aba7",
+        "displaymapbench/ownership_fixtures/moved_value.v.txt": "64c03314ce352ea03e659dfe300e9262343f8dec1eca6dd8b9fd6a669424e064",
+        "displaymapbench/ownership_fixtures/positive.v.txt": "6f68036973d9b2648c3c088c17c7b28d864f7ca8d33b37671179d720e3137fe0",
+        "displaymapbench/source_comments.v": "ffa254d650c39b9a6e0044585ea4fcf81d99b21124f2741f24e2b9b8a0777c8b"
+      },
+      "checks": [
+        {
+          "label": "displaymapbench_production",
+          "exit_code": 0,
+          "seconds": 2.007,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "displaymapbench_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 2.225,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "displaymapbench_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.015,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "displaymapbench_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 4.248,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "displaymapbench_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.053,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "displaymapbench_moved_value_compile",
+          "exit_code": 1,
+          "seconds": 0.295,
+          "log_sha256": "103f645502a4adb88eb5a7cbe5260cd645ec1a448744502f457b25b522212859",
+          "expected_ownership_diagnostic": "/home/agent/.codex/skills/remote-skills/zed-v-toolchain-a8a095c5c8fa/gates/displaymapbench_fuzzypaths_mermaidcore_rustanalyzercommands_settingsfile/displaymapbench_moved_value.v:10:10: error: use of moved value: `case`; move occurs because `case` has type `displaymapbench.BenchmarkCase`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "displaymapbench_positive_compile",
+          "exit_code": 0,
+          "seconds": 1.829,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "displaymapbench_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 980,
+      "module": "settingsfile",
+      "source_path": "crates/settings/src/settings_file.rs",
+      "source_blob": "f1c190cb9c3fb2652cde79c14c47f4155450832c",
+      "production_functions": 4,
+      "production_comments": 3,
+      "production_lines": 194,
+      "file_sha256": {
+        "settingsfile/behavior_test.v": "edb538c697c693e0bb8b4684a159f6885ae451a2c4469f3f1fcd962fe2c37c82",
+        "settingsfile/ownership_fixtures/moved_value.v.txt": "a4027fbc4fc3903a192e2bce9c692f5b41b9128e9a012f9737e713bf7048a6e9",
+        "settingsfile/ownership_fixtures/positive.v.txt": "7e41876d7114bc18bb37779d382af3226a906d9e5a0a0d3ed11a443549d0f073",
+        "settingsfile/ownership_fixtures/sender_moved.v.txt": "71e459522108144ee4590aca1e95c6c14312964ec276a5bb75a951913c5bb1ff",
+        "settingsfile/ownership_fixtures/update_called_twice.v.txt": "88cc5f121ac7476577e6b6ac8be923788222f52168a9e59fc3d282eb8e4a0412",
+        "settingsfile/ownership_fixtures/update_positive.v.txt": "a642c62635f45f044af544377c648a37c7441a297395594622152c2359ef6dc1",
+        "settingsfile/source_comments.v": "1dc5e80d03086c62ba235be2b60f75308622327e69891a047691c66c4165f429",
+        "settingsfile/watch.v": "c9373368ac837ea7ef4cc009e114b86f1aef93d861544387e6331d33f067997d"
+      },
+      "checks": [
+        {
+          "label": "settingsfile_production",
+          "exit_code": 0,
+          "seconds": 1.915,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "settingsfile_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 2.241,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "settingsfile_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "settingsfile_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 4.333,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "settingsfile_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.007,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "settingsfile_moved_value_compile",
+          "exit_code": 1,
+          "seconds": 0.27,
+          "log_sha256": "e5e8b96b8e30e7fd89b20a2af28ed43dc6a37ef2017bb7a04cd79c83b31c7601",
+          "expected_ownership_diagnostic": "/home/agent/.codex/skills/remote-skills/zed-v-toolchain-a8a095c5c8fa/gates/displaymapbench_fuzzypaths_mermaidcore_rustanalyzercommands_settingsfile/settingsfile_moved_value.v:10:10: error: use of moved value: `stream`; move occurs because `stream` has type `settingsfile.WatchStream`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "settingsfile_positive_compile",
+          "exit_code": 0,
+          "seconds": 1.903,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "settingsfile_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "settingsfile_sender_moved_compile",
+          "exit_code": 1,
+          "seconds": 0.252,
+          "log_sha256": "e6b8c472f9b0b9369818c1d4205f16b8c379173fc8b4b49d6d81db7e743d4963",
+          "expected_ownership_diagnostic": "/home/agent/.codex/skills/remote-skills/zed-v-toolchain-a8a095c5c8fa/gates/displaymapbench_fuzzypaths_mermaidcore_rustanalyzercommands_settingsfile/settingsfile_sender_moved.v:10:10: error: use of moved value: `sender`; move occurs because `sender` has type `settingsfile.SettingsSender`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "settingsfile_update_called_twice_compile",
+          "exit_code": 1,
+          "seconds": 0.257,
+          "log_sha256": "918dbbf1c2717c9ffa005eedac80dd61873bc17ea573bff5f1793786c1eb0b5e",
+          "expected_ownership_diagnostic": "/home/agent/.codex/skills/remote-skills/zed-v-toolchain-a8a095c5c8fa/gates/displaymapbench_fuzzypaths_mermaidcore_rustanalyzercommands_settingsfile/settingsfile_update_called_twice.v:14:2: error: use of moved value: `update`; move occurs because `update` has type `settingsfile.SettingsUpdate`, which does not implement `Copy`; value moved into function `settingsfile.SettingsUpdate.call`; consider cloning the value"
+        },
+        {
+          "label": "settingsfile_update_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.421,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "settingsfile_update_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 8,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 2,
+      "ownership_rejections": 3,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_remaining20.py": "aaeeb4ccce31419d4b22e115840afe4055f73e0bfee58b9ca22e5b44a9b37da7",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_remaining20_selection.json": "5c56ae28c0c5cb73ffeacb306d955383221ca5d7c2aa1dd89fbeb27c957b414d",
+    "docs/rustanalyzercommands_translation.json": "225d8b67f2f64f0109d73312bc9480df035c08865e3c85f5dfc1a931addfe292",
+    "docs/mermaidcore_translation.json": "3278a79607c67ba667eca39d1c7cb16a80dbae05f3a599da12c1ff7470a099fb",
+    "docs/fuzzypaths_translation.json": "5a68e25ccc29038b3b27d8f3292096c8903e1fbcb3a390a2bc5b0a42f2035fe6",
+    "docs/displaymapbench_translation.json": "76eeb0e2e73bfb194423469907b192698d6632e2554577526946cf79c5fdeb21",
+    "docs/settingsfile_translation.json": "1e80e00c1282c94bad23277a29dff76f9b69b08ae34faaa0cfdea4033eda0e81"
+  }
+}

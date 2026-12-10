@@ -1,0 +1,200 @@
+{
+  "module": "workspacesettings",
+  "rank": 974,
+  "source_path": "crates/workspace/src/workspace_settings.rs",
+  "source_blob": "7bb4189d9908972f07911286712d786781d2e075",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      242
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "closing_last_window_quits_app",
+      "rust_owner": "free",
+      "source_line": 53,
+      "file": "workspacesettings/settings.v",
+      "symbols": [
+        "closing_last_window_quits_app"
+      ]
+    },
+    {
+      "rust": "closing_last_window_quits_app",
+      "rust_owner": "free",
+      "source_line": 60,
+      "file": "workspacesettings/settings.v",
+      "symbols": [
+        "closing_last_window_quits_app"
+      ]
+    },
+    {
+      "rust": "from_settings",
+      "rust_owner": "impl Settings for WorkspaceSettings",
+      "source_line": 98,
+      "file": "workspacesettings/settings.v",
+      "symbols": [
+        "from_settings"
+      ]
+    },
+    {
+      "rust": "accessible_mode",
+      "rust_owner": "pub trait AccessibleMode",
+      "source_line": 177,
+      "file": "workspacesettings/settings.v",
+      "symbols": [
+        "Ui2App.accessible_mode"
+      ]
+    },
+    {
+      "rust": "accessible_mode",
+      "rust_owner": "impl AccessibleMode for App",
+      "source_line": 182,
+      "file": "workspacesettings/settings.v",
+      "symbols": [
+        "Ui2App.accessible_mode"
+      ]
+    },
+    {
+      "rust": "observe_accessible_mode",
+      "rust_owner": "free",
+      "source_line": 187,
+      "file": "workspacesettings/settings.v",
+      "symbols": [
+        "observe_accessible_mode"
+      ]
+    },
+    {
+      "rust": "from_settings",
+      "rust_owner": "impl Settings for TabBarSettings",
+      "source_line": 207,
+      "file": "workspacesettings/settings.v",
+      "symbols": [
+        "tab_bar_from_settings"
+      ]
+    },
+    {
+      "rust": "from_settings",
+      "rust_owner": "impl Settings for StatusBarSettings",
+      "source_line": 230,
+      "file": "workspacesettings/settings.v",
+      "symbols": [
+        "status_bar_from_settings"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 72,
+      "text": "/// Size of the border surrounding the active pane.",
+      "file": "workspacesettings/source_comments.v"
+    },
+    {
+      "source_line": 73,
+      "text": "/// When set to 0, the active pane doesn't have any border.",
+      "file": "workspacesettings/source_comments.v"
+    },
+    {
+      "source_line": 74,
+      "text": "/// The border is drawn inset.",
+      "file": "workspacesettings/source_comments.v"
+    },
+    {
+      "source_line": 75,
+      "text": "///",
+      "file": "workspacesettings/source_comments.v"
+    },
+    {
+      "source_line": 76,
+      "text": "/// Default: `0.0`",
+      "file": "workspacesettings/source_comments.v"
+    },
+    {
+      "source_line": 77,
+      "text": "// TODO: make this not an option, it is never None",
+      "file": "workspacesettings/source_comments.v"
+    },
+    {
+      "source_line": 79,
+      "text": "/// Opacity of inactive panels.",
+      "file": "workspacesettings/source_comments.v"
+    },
+    {
+      "source_line": 80,
+      "text": "/// When set to 1.0, the inactive panes have the same opacity as the active one.",
+      "file": "workspacesettings/source_comments.v"
+    },
+    {
+      "source_line": 81,
+      "text": "/// If set to 0, the inactive panes content will not be visible at all.",
+      "file": "workspacesettings/source_comments.v"
+    },
+    {
+      "source_line": 82,
+      "text": "/// Values are clamped to the [0.0, 1.0] range.",
+      "file": "workspacesettings/source_comments.v"
+    },
+    {
+      "source_line": 83,
+      "text": "///",
+      "file": "workspacesettings/source_comments.v"
+    },
+    {
+      "source_line": 84,
+      "text": "/// Default: `1.0`",
+      "file": "workspacesettings/source_comments.v"
+    },
+    {
+      "source_line": 85,
+      "text": "// TODO: make this not an option, it is never None",
+      "file": "workspacesettings/source_comments.v"
+    },
+    {
+      "source_line": 173,
+      "text": "/// Provides convenient access to whether \"accessible mode\" is enabled, mirroring",
+      "file": "workspacesettings/source_comments.v"
+    },
+    {
+      "source_line": 174,
+      "text": "/// [`theme::ActiveTheme`] for the active theme. Import this trait to call",
+      "file": "workspacesettings/source_comments.v"
+    },
+    {
+      "source_line": 175,
+      "text": "/// `cx.accessible_mode()`.",
+      "file": "workspacesettings/source_comments.v"
+    },
+    {
+      "source_line": 177,
+      "text": "/// Returns whether accessible mode is enabled.",
+      "file": "workspacesettings/source_comments.v"
+    },
+    {
+      "source_line": 187,
+      "text": "/// Observes changes to the accessible-mode setting, invoking `callback` with the",
+      "file": "workspacesettings/source_comments.v"
+    },
+    {
+      "source_line": 188,
+      "text": "/// new value whenever it changes. Mirrors the common",
+      "file": "workspacesettings/source_comments.v"
+    },
+    {
+      "source_line": 189,
+      "text": "/// `cx.observe_global::<SettingsStore>` pattern, but only fires when the value",
+      "file": "workspacesettings/source_comments.v"
+    },
+    {
+      "source_line": 190,
+      "text": "/// actually changes. The returned [`Subscription`] must be retained for the",
+      "file": "workspacesettings/source_comments.v"
+    },
+    {
+      "source_line": 191,
+      "text": "/// callback to keep firing.",
+      "file": "workspacesettings/source_comments.v"
+    }
+  ],
+  "dependency_adapters": "docs/workspacesettings_adapters.md"
+}

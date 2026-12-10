@@ -1,0 +1,9 @@
+module main
+import imagegalleryexample as gallery
+
+fn consume(item gallery.ImageCacheItem) {assert item.token==1}
+fn main() {
+ item:=gallery.ImageCacheItem{token:1,release_item:fn (_ u64) {}}
+ consume(item)
+ consume(item)
+}

@@ -13,4 +13,3 @@ module fuzzypaths
 
 // crates/fuzzy/src/paths.rs:264
 /// If there is no shared path, returns usize::MAX
-

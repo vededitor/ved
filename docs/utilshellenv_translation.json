@@ -1,0 +1,195 @@
+{
+  "module": "utilshellenv",
+  "rank": 833,
+  "source_path": "crates/util/src/shell_env.rs",
+  "source_blob": "5dea7d60e94a7d58b228e7ffdcbaebbcb7a8b0ac",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      310
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "parse_env_map_from_noisy_output",
+      "rust_owner": "free",
+      "source_line": 9,
+      "file": "utilshellenv/shell_env.v",
+      "symbols": [
+        "parse_env_map_from_noisy_output"
+      ]
+    },
+    {
+      "rust": "print_env",
+      "rust_owner": "free",
+      "source_line": 20,
+      "file": "utilshellenv/shell_env.v",
+      "symbols": [
+        "print_env"
+      ]
+    },
+    {
+      "rust": "capture",
+      "rust_owner": "free",
+      "source_line": 29,
+      "file": "utilshellenv/shell_env.v",
+      "symbols": [
+        "capture"
+      ]
+    },
+    {
+      "rust": "parse_env_output",
+      "rust_owner": "free",
+      "source_line": 41,
+      "file": "utilshellenv/shell_env.v",
+      "symbols": [
+        "parse_env_output"
+      ]
+    },
+    {
+      "rust": "capture_unix",
+      "rust_owner": "free",
+      "source_line": 75,
+      "file": "utilshellenv/shell_env.v",
+      "symbols": [
+        "capture_unix"
+      ]
+    },
+    {
+      "rust": "capture_output_redirection",
+      "rust_owner": "free",
+      "source_line": 166,
+      "file": "utilshellenv/shell_env.v",
+      "symbols": [
+        "capture_output_redirection"
+      ]
+    },
+    {
+      "rust": "spawn_and_read_fd",
+      "rust_owner": "free",
+      "source_line": 186,
+      "file": "utilshellenv/shell_env.v",
+      "symbols": [
+        "spawn_and_read_fd"
+      ]
+    },
+    {
+      "rust": "capture_windows",
+      "rust_owner": "free",
+      "source_line": 213,
+      "file": "utilshellenv/shell_env.v",
+      "symbols": [
+        "capture_windows"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 29,
+      "text": "/// Capture all environment variables from the login shell in the given directory.",
+      "file": "utilshellenv/source_comments.v"
+    },
+    {
+      "source_line": 41,
+      "text": "/// Try to parse the environment output before checking the exit status.",
+      "file": "utilshellenv/source_comments.v"
+    },
+    {
+      "source_line": 42,
+      "text": "/// The user's shell rc files may contain commands that fail (e.g. editor",
+      "file": "utilshellenv/source_comments.v"
+    },
+    {
+      "source_line": 43,
+      "text": "/// integrations that call posix_spawnp outside a real PTY), causing a",
+      "file": "utilshellenv/source_comments.v"
+    },
+    {
+      "source_line": 44,
+      "text": "/// non-zero exit status even though `zed --printenv` ran successfully and",
+      "file": "utilshellenv/source_comments.v"
+    },
+    {
+      "source_line": 45,
+      "text": "/// produced valid output on its separate fd.",
+      "file": "utilshellenv/source_comments.v"
+    },
+    {
+      "source_line": 94,
+      "text": "// For csh/tcsh, login shell requires passing `-` as 0th argument (instead of `-l`)",
+      "file": "utilshellenv/source_comments.v"
+    },
+    {
+      "source_line": 98,
+      "text": "// in fish, asdf, direnv attach to the `fish_prompt` event",
+      "file": "utilshellenv/source_comments.v"
+    },
+    {
+      "source_line": 108,
+      "text": "// Nushell does not allow non-interactive login shells.",
+      "file": "utilshellenv/source_comments.v"
+    },
+    {
+      "source_line": 109,
+      "text": "// Instead of doing \"-l -i -c '<command>'\"",
+      "file": "utilshellenv/source_comments.v"
+    },
+    {
+      "source_line": 110,
+      "text": "// use \"-l -e '<command>; exit'\" instead",
+      "file": "utilshellenv/source_comments.v"
+    },
+    {
+      "source_line": 115,
+      "text": "// Prefix with \"./\" if the path starts with \"-\" to prevent cd from interpreting it as a flag",
+      "file": "utilshellenv/source_comments.v"
+    },
+    {
+      "source_line": 126,
+      "text": "// cd into the directory, triggering directory specific side-effects (asdf, direnv, etc)",
+      "file": "utilshellenv/source_comments.v"
+    },
+    {
+      "source_line": 167,
+      "text": "// In some shells, file descriptors greater than 2 cannot be used in interactive mode,",
+      "file": "utilshellenv/source_comments.v"
+    },
+    {
+      "source_line": 168,
+      "text": "// so file descriptor 0 (stdin) is used instead. This impacts zsh, old bash; perhaps others.",
+      "file": "utilshellenv/source_comments.v"
+    },
+    {
+      "source_line": 169,
+      "text": "// See: https://github.com/zed-industries/zed/pull/32136#issuecomment-2999645482",
+      "file": "utilshellenv/source_comments.v"
+    },
+    {
+      "source_line": 175,
+      "text": "// `[1=0]`",
+      "file": "utilshellenv/source_comments.v"
+    },
+    {
+      "source_line": 177,
+      "text": "// xonsh doesn't support redirecting to stdin, and control sequences are printed to",
+      "file": "utilshellenv/source_comments.v"
+    },
+    {
+      "source_line": 178,
+      "text": "// stdout on startup",
+      "file": "utilshellenv/source_comments.v"
+    },
+    {
+      "source_line": 181,
+      "text": "// `>&0`",
+      "file": "utilshellenv/source_comments.v"
+    },
+    {
+      "source_line": 224,
+      "text": "// Prefix with \"./\" if the path starts with \"-\" to prevent cd from interpreting it as a flag",
+      "file": "utilshellenv/source_comments.v"
+    }
+  ],
+  "dependency_adapters": "docs/utilshellenv_adapters.md"
+}

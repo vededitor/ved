@@ -1,6 +1,6 @@
 # Fuzzy path adapters (rank 977)
 
-This module translates the complete path matching orchestration and reuses the existing translated fuzzymatcher algorithm. Query normalization, character bags, prefix/separator construction, path-set partitions, cancellation checks, truncation, all ordering tie breaks and relative-ancestor distance are implemented.
+This module translates the complete path matching orchestration and reuses the existing translated fuzzymatcher algorithm. Query normalization, character bags, prefix/separator construction, path-set partitions, cancellation checks, truncation, all ordering tie breaks and relative-ancestor distance are implemented. The final tie break follows the sibling RelPath comparator: a slash sorts before every other byte, so `a/b` sorts before `a-b` before the caller reverses results. Ordinary string ordering would be incorrect here.
 
 Candidate paths retain immutable Arc[string] leases instead of storing Rust RelPath borrows across a host executor boundary. Cloning a candidate shares its path allocation; PathMatch owns its position vector and Arc path/prefix. Candidates returned by PathMatchCandidateSet are owned leases and may outlive a temporary set view. CandidateSet is a complete in-memory implementation of that typed dependency contract.
 

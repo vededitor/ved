@@ -1,0 +1,186 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 ed03b9e",
+    "revision": "ed03b9e733efb2351b89811145d17f7163052019",
+    "upstream_modified": false,
+    "executable_sha256": "934fb71d61acfc256add7a3c316a56f02fb8236424b148466e2816ef322d7080"
+  },
+  "flags": [
+    "-ownership",
+    "-path",
+    "/workspace/scratch/a8a095c5c8fa/zed.v|@vlib|@vmodules",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 976,
+      "module": "mermaidcore",
+      "source_path": "crates/mermaid_render/src/mermaid_render.rs",
+      "source_blob": "c0bd53673a03e88ea1bd421aa38fa87c25f108a8",
+      "production_functions": 2,
+      "production_comments": 68,
+      "production_lines": 187,
+      "file_sha256": {
+        "mermaidcore/behavior_test.v": "e1981e0190f5a149feaecea10409ea4992c8a6415a1638b2aae6d84ae4c1e8e1",
+        "mermaidcore/core.v": "2e3e287f6db5c89d2f58dc5c4540f703bc79f797924ea6e3d52b53ac7c82c81c",
+        "mermaidcore/ownership_fixtures/moved_value.v.txt": "645646dd0ed9a7266f7b680c5460fe9a70925a23df9ed53d6f8650b5c7f068d5",
+        "mermaidcore/ownership_fixtures/positive.v.txt": "4a344dd647e6a24bc5b0b4477eae684ddd4c37e25231ac10538efd520596804e",
+        "mermaidcore/source_comments.v": "d7a529985d4b848cc4a2c69fed11561b6b6916fb825c9555c93c6c653e63d094"
+      },
+      "checks": [
+        {
+          "label": "mermaidcore_production",
+          "exit_code": 0,
+          "seconds": 2.893,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "mermaidcore_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 3.116,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "mermaidcore_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.003,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "mermaidcore_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 5.559,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "mermaidcore_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "mermaidcore_moved_value_compile",
+          "exit_code": 1,
+          "seconds": 0.318,
+          "log_sha256": "1e390bdd2ae8d7eb89e345297fcadda47f3037f379b5ec0afb84b9aaeeea98fa",
+          "expected_ownership_diagnostic": "/home/agent/.codex/skills/remote-skills/zed-v-toolchain-a8a095c5c8fa/gates/fuzzypaths_mermaidcore/mermaidcore_moved_value.v:9:10: error: use of moved value: `theme`; move occurs because `theme` has type `mermaidcore.MermaidTheme`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "mermaidcore_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.548,
+          "log_sha256": "670bdc1cd6916bb8d19f95a42bd2e6844ff88c5815366d6bb64fd8cb0fbc3f4a"
+        },
+        {
+          "label": "mermaidcore_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 977,
+      "module": "fuzzypaths",
+      "source_path": "crates/fuzzy/src/paths.rs",
+      "source_blob": "81ecbdadead3d7d0804ecccce08907892e394aad",
+      "production_functions": 15,
+      "production_comments": 4,
+      "production_lines": 277,
+      "file_sha256": {
+        "fuzzypaths/behavior_test.v": "a441abca3915ad840ae2e8005ee26bec0ffc882d22145d906704e4eff2238620",
+        "fuzzypaths/ownership_fixtures/moved_value.v.txt": "015f28904bf68034d3f3696574573ddac3dab2cc4a7dcdaa089350268abec46c",
+        "fuzzypaths/ownership_fixtures/positive.v.txt": "0915cf6eef3d28f8f073ef448a8875c0b04031f0a91ef4a65ec45718239aad6d",
+        "fuzzypaths/paths.v": "c4807f943ec4fc5121a9266ab41a8be677c5b9a3ac243dc5f2feb7d517b52b9f",
+        "fuzzypaths/source_comments.v": "21d7ee4d14f8419b67b93a1222cac2e93815ca6ff2dde0e22223228b10ab5863"
+      },
+      "checks": [
+        {
+          "label": "fuzzypaths_production",
+          "exit_code": 0,
+          "seconds": 2.308,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fuzzypaths_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 2.333,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fuzzypaths_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fuzzypaths_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 6.927,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fuzzypaths_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.01,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "fuzzypaths_moved_value_compile",
+          "exit_code": 1,
+          "seconds": 0.37,
+          "log_sha256": "c91c212023f16f9e0dce7af1cc7e10dee482cbffd545c84367956484c8af2311",
+          "expected_ownership_diagnostic": "/home/agent/.codex/skills/remote-skills/zed-v-toolchain-a8a095c5c8fa/gates/fuzzypaths_mermaidcore/fuzzypaths_moved_value.v:9:10: error: use of moved value: `value`; move occurs because `value` has type `fuzzypaths.PathMatchCandidate`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "fuzzypaths_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.451,
+          "log_sha256": "8cb6057730d05bd3adb504c46dd590b3ea13e56c003456957139d68a5f2d81a2"
+        },
+        {
+          "label": "fuzzypaths_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {
+        "fuzzymatcher/matcher.v": "6e1a4b13594200cb2418f2cd22d225b4d750ff5bee954772c42ab84caec30ed8",
+        "fuzzymatcher/source_comments.v": "336e6c4ce212047d2156988e3eb1ddf192b85f6f563985acc94ebd0fd8fdd60f",
+        "fuzzymatcher/unicode_properties.v": "dd4df1260a15bd3d43a2626cd379ad84013e8b34727977adccd3e9d8c9a77fa7"
+      },
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_remaining20.py": "aaeeb4ccce31419d4b22e115840afe4055f73e0bfee58b9ca22e5b44a9b37da7",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_remaining20_selection.json": "5c56ae28c0c5cb73ffeacb306d955383221ca5d7c2aa1dd89fbeb27c957b414d",
+    "docs/mermaidcore_translation.json": "569ca0d88042b5e26578b9725932bf576d6c2cd3b2ae40c204323f3bc65a17a0",
+    "docs/fuzzypaths_translation.json": "8b050c618bb600adab863a2ab10a2887fdee1438272f33c5085de41cdf42fcbf"
+  }
+}

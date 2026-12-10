@@ -31,6 +31,23 @@ pub:
 	close fn (u64) = no_close
 }
 fn (mut receiver SettingsReceiver) drop() { receiver.close(receiver.id) }
+
+// The producer lease is distinct from the receiver: ending or cancelling a
+// watcher closes its output even while the caller still owns the receiver.
+pub struct SettingsSender implements Drop {
+pub:
+	id u64
+	close fn (u64) = no_close
+mut:
+	closed bool
+}
+pub fn (mut sender SettingsSender) close_channel() {
+	if sender.closed { return }
+	sender.closed = true
+	sender.close(sender.id)
+}
+fn (mut sender SettingsSender) drop() { sender.close_channel() }
+
 pub struct CompletionReceiver implements Drop {
 pub:
 	id u64
@@ -57,11 +74,25 @@ pub struct SettingsContent {
 pub mut:
 	json string
 }
-pub type SettingsUpdate = fn (mut SettingsContent, &Ui2App)
+pub type SettingsUpdateFn = fn (mut SettingsContent, &Ui2App)
+
+// Rust transfers a FnOnce closure into SettingsStore. Keeping the callable
+// private and consuming this owner on call makes a second invocation a move
+// error, including when the host queues an update for a later UI2 turn.
+pub struct SettingsUpdate implements Owned {
+	@[required]
+	callback SettingsUpdateFn
+}
+pub fn settings_update(callback SettingsUpdateFn) SettingsUpdate {
+	return SettingsUpdate{callback: callback}
+}
+pub fn (update SettingsUpdate) call(mut content SettingsContent, app &Ui2App) {
+	update.callback(mut content, app)
+}
 
 pub interface Ui2SettingsHost {
 mut:
-	new_channel() SettingsReceiver
+	new_channel() (SettingsSender, SettingsReceiver)
 	canonicalize(fs &FsIdentity, path &string) !string
 	load(fs &FsIdentity, path &string) !string
 	metadata_exists(fs &FsIdentity, path &string) !bool
@@ -78,9 +109,9 @@ mut:
 // while allowing deterministic tests without a Rust futures runtime.
 pub struct WatchTask {
 	fs arc.Arc[FsIdentity]
-	receiver_id u64
 	directory bool
 mut:
+	sender SettingsSender
 	path string
 	config_paths []string
 	stream ?WatchStream
@@ -89,25 +120,34 @@ mut:
 }
 
 pub fn watch_config_file(fs arc.Arc[FsIdentity], path string, mut host Ui2SettingsHost) (SettingsReceiver, WatchTask) {
-	receiver := host.new_channel()
-	task := WatchTask{fs: fs, receiver_id: receiver.id, path: path}
+	sender, receiver := host.new_channel()
+	task := WatchTask{fs: fs, sender: sender, path: path}
 	return receiver, task
 }
 
 pub fn watch_config_dir(fs arc.Arc[FsIdentity], dir_path string, config_paths []string, mut host Ui2SettingsHost) SettingsReceiver {
-	receiver := host.new_channel()
+	sender, receiver := host.new_channel()
 	// Rust accepts a HashSet: preserve membership/uniqueness even when the V
 	// caller supplies repeated paths. Each retained string owns its bytes.
 	mut unique := []string{}
 	for path in config_paths {
 		if path !in unique { unique << path.clone() }
 	}
-	host.detach(WatchTask{fs: fs, receiver_id: receiver.id, path: dir_path,
+	host.detach(WatchTask{fs: fs, sender: sender, path: dir_path,
 		config_paths: unique, directory: true})
 	return receiver
 }
 
 pub fn (task &WatchTask) is_finished() bool { return task.finished }
+
+fn (mut task WatchTask) finish() bool {
+	task.finished = true
+	// A completed Rust future drops its local stream and sender immediately;
+	// retaining the task's completion handle must not retain either resource.
+	task.stream = none
+	task.sender.close_channel()
+	return false
+}
 
 fn (task &WatchTask) stream_id() ?u64 {
 	if stream := task.stream { return stream.id }
@@ -116,7 +156,7 @@ fn (task &WatchTask) stream_id() ?u64 {
 
 fn (mut task WatchTask) send_loaded(path &string, mut host Ui2SettingsHost) bool {
 	if contents := host.load(task.fs.get(), path) {
-		host.send(task.receiver_id, contents) or { task.finished = true; return false }
+		host.send(task.sender.id, contents) or { return task.finish() }
 	}
 	return true
 }
@@ -149,15 +189,15 @@ pub fn (mut task WatchTask) poll(mut host Ui2SettingsHost) bool {
 			if canonical := host.canonicalize(task.fs.get(), &task.path) { task.path = canonical }
 			task.stream = host.watch(task.fs.get(), &task.path, watch_latency_ms)
 			contents := host.load(task.fs.get(), &task.path) or { ''.to_owned() }
-			host.send(task.receiver_id, contents) or { task.finished = true; return false }
+			host.send(task.sender.id, contents) or { return task.finish() }
 		}
 		return true
 	}
-	stream_id := task.stream_id() or { task.finished = true; return false }
+	stream_id := task.stream_id() or { return task.finish() }
 	event_poll := host.next_events(stream_id)
 	match event_poll.kind {
 		.pending { return true }
-		.end { task.finished = true; return false }
+		.end { return task.finish() }
 		.batch {}
 	}
 	if !task.directory {
@@ -169,7 +209,7 @@ pub fn (mut task WatchTask) poll(mut host Ui2SettingsHost) bool {
 		if event.path in task.config_paths {
 			match event.kind {
 				.removed {
-					host.send(task.receiver_id, ''.to_owned()) or { task.finished = true; return false }
+					host.send(task.sender.id, ''.to_owned()) or { return task.finish() }
 				}
 				.created, .changed { if !task.send_loaded(&event.path, mut host) { return false } }
 				.rescan { if !task.reload_all(mut host) { return false } }

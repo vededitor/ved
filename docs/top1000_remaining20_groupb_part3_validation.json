@@ -1,0 +1,120 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 ed03b9e",
+    "revision": "ed03b9e733efb2351b89811145d17f7163052019",
+    "upstream_modified": false,
+    "executable_sha256": "934fb71d61acfc256add7a3c316a56f02fb8236424b148466e2816ef322d7080"
+  },
+  "flags": [
+    "-ownership",
+    "-path",
+    "/workspace/scratch/a8a095c5c8fa/zed.v|@vlib|@vmodules",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 974,
+      "module": "workspacesettings",
+      "source_path": "crates/workspace/src/workspace_settings.rs",
+      "source_blob": "7bb4189d9908972f07911286712d786781d2e075",
+      "production_functions": 8,
+      "production_comments": 22,
+      "production_lines": 242,
+      "file_sha256": {
+        "workspacesettings/ownership_fixtures/borrow_positive.v.txt": "5d276ccca03a262df53a7b1b319a5ea948193661092d598a0795e44bd4852020",
+        "workspacesettings/ownership_fixtures/use_after_move.v.txt": "1bfecf348277af23413903a42564be03757226314ddec64019f2bde8949491b0",
+        "workspacesettings/settings.v": "abd9a5c98b8150ce46079cdbe9ecc51eee7523b71e840bfd4e906900261fd483",
+        "workspacesettings/settings_test.v": "1b0c1745e8782d0291c5b2cbbfb2a4e0581b72ace6428c311c98f7333baefbfa",
+        "workspacesettings/source_comments.v": "64270c347b165a882e98de49f9f947b7e644435551a952dbb28d0f236a0fca1e"
+      },
+      "checks": [
+        {
+          "label": "workspacesettings_production",
+          "exit_code": 0,
+          "seconds": 7.446,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "workspacesettings_settings_test_compile",
+          "exit_code": 0,
+          "seconds": 6.702,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "workspacesettings_settings_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "workspacesettings_settings_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 16.607,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "workspacesettings_settings_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.01,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "workspacesettings_borrow_positive_compile",
+          "exit_code": 0,
+          "seconds": 7.408,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "workspacesettings_borrow_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "workspacesettings_use_after_move_compile",
+          "exit_code": 1,
+          "seconds": 0.923,
+          "log_sha256": "e8568be6308331777114475eb52302af93a42e9dd2fa749909ef46239cf0b53b",
+          "expected_ownership_diagnostic": "/home/agent/.codex/skills/remote-skills/zed-v-toolchain-a8a095c5c8fa/gates/workspacesettings/workspacesettings_use_after_move.v:7:17: error: use of moved value: `value`; move occurs because `value` has type `workspacesettings.WorkspaceSettings`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {
+        "workspacecontent/adapters.v": "6d726149f9ef1c6b2b6e17c7333b2ac44ef4b0164ab84dde1db18ba40ce9e814",
+        "workspacecontent/behavior.v": "71aa4c14e56ff20a4b5b62b5589983015bcdf3c4e9f96ca69217154918fc8501",
+        "workspacecontent/enum_json.v": "ae3919cf010f288038e862c4a31d2876113926a3eac0b5cc7133f4f34cd1bb70",
+        "workspacecontent/json.v": "26ed952564d70a0d35509f84d692f531f7241f0e06e29b7f7614a97932a40fff",
+        "workspacecontent/json_spans.v": "b895c5e95decd0eac2b0ef162acf4dd803b76b1c307e01a814a9a6d852ec6ae8",
+        "workspacecontent/merge.v": "f0085a5fc7b736dc0296f050dba285ab2fd3bc05dafd50514eeb00f8fb1279a5",
+        "workspacecontent/schema.v": "2c3db8d426e17089a65b9793f9eebe288d90783d6606d22d6156833983c019f5",
+        "workspacecontent/source_comments.v": "d7a53b6e90c6df4979b931b2ab234fa63ef73a20a26ef88dee9068833f254e1e",
+        "workspacecontent/struct_json.v": "e3843194a545c2fbee7f88893117fad89b99014535bde850347a7d235e58a0bf",
+        "workspacecontent/types.v": "311cbdebca614b94391992fa15c66d19f671ba8c0e45d1f0cb805a10c9fe8a6d"
+      },
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_remaining20.py": "aaeeb4ccce31419d4b22e115840afe4055f73e0bfee58b9ca22e5b44a9b37da7",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_remaining20_selection.json": "5c56ae28c0c5cb73ffeacb306d955383221ca5d7c2aa1dd89fbeb27c957b414d",
+    "docs/workspacesettings_translation.json": "7d6c2a52a0aa94e2ba6ccb00271649423d037aa7e27d5df0a4c560a3b0ab510c"
+  }
+}

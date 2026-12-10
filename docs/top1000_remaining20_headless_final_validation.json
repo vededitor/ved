@@ -1,0 +1,117 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 ed03b9e",
+    "revision": "ed03b9e733efb2351b89811145d17f7163052019",
+    "upstream_modified": false,
+    "executable_sha256": "934fb71d61acfc256add7a3c316a56f02fb8236424b148466e2816ef322d7080"
+  },
+  "flags": [
+    "-ownership",
+    "-path",
+    "/workspace/scratch/a8a095c5c8fa/zed.v|@vlib|@vmodules",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 978,
+      "module": "headlessappcontext",
+      "source_path": "crates/gpui/src/app/headless_app_context.rs",
+      "source_blob": "3eb2ebeef9cf5698839541fef5eaf0f30de3efae",
+      "production_functions": 27,
+      "production_comments": 49,
+      "production_lines": 293,
+      "file_sha256": {
+        "headlessappcontext/behavior_test.v": "2ab0f1561bf766da58d7144d5f330f8361e5281de63c9d4cbf5364b2e5ef84cb",
+        "headlessappcontext/headless_app_context.v": "c4f25a57474a6fcebde6726c4cf8b5b911d429003b609637aaba2d581f087136",
+        "headlessappcontext/ownership_fixtures/escaped_text.v.txt": "7fdd65e62829db5cd6fa3d3f0c26aca2b78603137e6f5755ed14533bb0509d14",
+        "headlessappcontext/ownership_fixtures/positive.v.txt": "27851fbdfa9b667ba359b09bab9111a3e02d2539664ec387ce51fb97309396a3",
+        "headlessappcontext/ownership_fixtures/reuse_reservation.v.txt": "55826d724c04af91b4d5e22c6f575b153c5eae1a0b226226bc7797af79501614",
+        "headlessappcontext/source_comments.v": "af4a7cca3840dac854a2f1711c4d500dd2f07562b80121e19f0691e136174716"
+      },
+      "checks": [
+        {
+          "label": "headlessappcontext_production",
+          "exit_code": 0,
+          "seconds": 2.926,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "headlessappcontext_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 2.802,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "headlessappcontext_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "headlessappcontext_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 5.078,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "headlessappcontext_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.008,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "headlessappcontext_escaped_text_compile",
+          "exit_code": 1,
+          "seconds": 0.295,
+          "log_sha256": "bddf406704272b0ab6f59442f833804ce7137f0c76d41bb4c3d5ebb83b05c426",
+          "expected_ownership_diagnostic": "/home/agent/.codex/skills/remote-skills/zed-v-toolchain-a8a095c5c8fa/gates/headlessappcontext/headlessappcontext_escaped_text.v:7:9: error: cannot return a reference to local storage `context`"
+        },
+        {
+          "label": "headlessappcontext_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.016,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "headlessappcontext_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "headlessappcontext_reuse_reservation_compile",
+          "exit_code": 1,
+          "seconds": 0.301,
+          "log_sha256": "56e8053872baf8272dc44dda796d045aedf5d852f3ac9744e10dd0ee4b3a4790",
+          "expected_ownership_diagnostic": "/home/agent/.codex/skills/remote-skills/zed-v-toolchain-a8a095c5c8fa/gates/headlessappcontext/headlessappcontext_reuse_reservation.v:7:10: error: use of moved value: `reservation`; move occurs because `reservation` has type `headlessappcontext.Reservation[int]`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_remaining20.py": "aaeeb4ccce31419d4b22e115840afe4055f73e0bfee58b9ca22e5b44a9b37da7",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_remaining20_selection.json": "5c56ae28c0c5cb73ffeacb306d955383221ca5d7c2aa1dd89fbeb27c957b414d",
+    "docs/headlessappcontext_translation.json": "9252d859c1a872ce1399854467df8ff6bbdead7e69e52569bc2e6685314dcf88"
+  }
+}

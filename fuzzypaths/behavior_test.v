@@ -53,3 +53,15 @@ fn test_match_order_uses_distance_then_reverse_lexical_tie() {
 	assert a.cmp(&b) == 1 && !a.eq(&b)
 	assert a.partial_cmp(&b)? == 1
 }
+
+fn test_path_component_order_ranks_separator_before_punctuation() {
+	a := PathMatch{score: 2, worktree_id: 1, path: arc.new('a/b'.to_owned()), path_prefix: arc.new(''.to_owned()), distance_to_relative_ancestor: 1}
+	b := PathMatch{score: 2, worktree_id: 1, path: arc.new('a-b'.to_owned()), path_prefix: arc.new(''.to_owned()), distance_to_relative_ancestor: 1}
+	assert a.cmp(&b) == -1 && b.cmp(&a) == 1
+	unicode_path := 'é/a'
+	unicode_name := 'é-a'
+	assert relative_path_cmp(&unicode_path, &unicode_name) == -1
+	short := 'a'
+	long := 'a/b'
+	assert relative_path_cmp(&short, &long) == -1
+}

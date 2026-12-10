@@ -1,0 +1,9 @@
+module main
+import utilshellenv as target
+fn inspect(value &target.Command) int { return value.program.len }
+fn consume(value target.Command) int { return value.program.len }
+fn main() {
+ value := target.Command{program: 'shell'.to_owned(), args: ['-l']}
+ assert inspect(&value) > 0
+ assert consume(value) > 0
+}

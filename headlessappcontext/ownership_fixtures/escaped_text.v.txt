@@ -1,0 +1,9 @@
+module main
+import headlessappcontext as headless
+import sync.arc
+fn leak() &arc.Arc[headless.TextSystem] {
+ seed:='0'
+ context:=headless.new(arc.new(headless.TextSystem{}),headless.MissingUi2HeadlessHost{},&seed) or {panic(err)}
+ return context.text_system()
+}
+fn main() {println(leak().get().name)}

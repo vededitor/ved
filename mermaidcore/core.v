@@ -59,7 +59,7 @@ pub fn css_color(color Hsla) string {
 	hue := color.h * f32(6)
 	x := c * (f32(1) - math.abs(f32(math.fmod(hue, 2)) - f32(1)))
 	m := color.l - c / f32(2)
-	channels := match int(math.floorf(hue)) {
+	channels := match rust_i32(math.floorf(hue)) {
 		0, 6 { [c + m, x + m, m]! }
 		1 { [x + m, c + m, m]! }
 		2 { [m, c + m, x + m]! }
@@ -73,6 +73,15 @@ pub fn css_color(color Hsla) string {
 	a := color_byte(color.a)
 	if a == 255 { return '#${r:02x}${g:02x}${b:02x}' }
 	return '#${r:02x}${g:02x}${b:02x}${a:02x}'
+}
+
+// Rust saturates float-to-i32 casts, including NaN -> 0. C's unchecked cast
+// would be undefined for non-finite/out-of-range theme hue values.
+fn rust_i32(value f32) int {
+	if math.is_nan(value) { return 0 }
+	if value >= f32(2147483647) { return 2147483647 }
+	if value <= f32(-2147483648) { return -2147483648 }
+	return int(value)
 }
 
 fn color_byte(channel f32) u8 {

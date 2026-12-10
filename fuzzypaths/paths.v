@@ -58,9 +58,22 @@ pub fn (a &PathMatch) cmp(b &PathMatch) int {
 	if a.worktree_id > b.worktree_id { return 1 }
 	if a.distance_to_relative_ancestor < b.distance_to_relative_ancestor { return 1 }
 	if a.distance_to_relative_ancestor > b.distance_to_relative_ancestor { return -1 }
-	if *a.path.get() < *b.path.get() { return -1 }
-	if *a.path.get() > *b.path.get() { return 1 }
-	return 0
+	return relative_path_cmp(a.path.get(), b.path.get())
+}
+
+// RelPath::cmp orders by path component: '/' ranks below every other byte.
+// This sibling comparison is part of PathMatch's final ordering tie break.
+fn relative_path_cmp(a &string, b &string) int {
+	common := if a.len < b.len { a.len } else { b.len }
+	for i in 0 .. common {
+		left := (*a)[i]
+		right := (*b)[i]
+		if left == right { continue }
+		left_rank := if left == `/` { 0 } else { int(left) + 1 }
+		right_rank := if right == `/` { 0 } else { int(right) + 1 }
+		return if left_rank < right_rank { -1 } else { 1 }
+	}
+	return if a.len < b.len { -1 } else if a.len > b.len { 1 } else { 0 }
 }
 pub fn (a &PathMatch) eq(b &PathMatch) bool { return a.cmp(b) == 0 }
 pub fn (a &PathMatch) partial_cmp(b &PathMatch) ?int { return a.cmp(b) }

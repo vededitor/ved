@@ -1,0 +1,10 @@
+module main
+import macscreencapture as screen
+import sync.arc
+fn main() {
+ source:=screen.MacScreenCaptureSource{display:arc.new(screen.NativeDisplay{id:1,width:800,height:600}),meta:screen.ScreenMeta{label:'Display',is_main:true}}
+ copy:=source.clone()
+ assert source.metadata().width==800
+ assert copy.metadata().label?=='Display'
+ assert source.display.strong_count()==2
+}

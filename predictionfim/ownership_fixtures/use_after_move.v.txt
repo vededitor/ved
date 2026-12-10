@@ -1,0 +1,8 @@
+module main
+import predictionfim as target
+fn consume(value target.BufferSnapshot) int { return value.text.len }
+fn main() {
+ value := target.BufferSnapshot{text: 'buffer'.to_owned()}
+ assert consume(value) > 0
+ assert consume(value) > 0
+}

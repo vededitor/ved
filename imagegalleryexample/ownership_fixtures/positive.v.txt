@@ -1,0 +1,13 @@
+module main
+import imagegalleryexample as gallery
+fn main() {
+ view:=gallery.new_gallery()
+ first:=view.render()
+ second:=view.render()
+ assert first.children.len==4 && second.children.len==4
+ mut cache:=gallery.new_cache(2,gallery.MissingImageHost{})
+ key:='missing'.to_owned()
+ assert cache.load(&key,1).state==.failed
+ assert key=='missing' && cache.len()==1
+ cache.release()
+}

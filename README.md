@@ -47,6 +47,40 @@ These concrete application attachments reuse the existing translated Rust logic
 and comments. They do not increase the complete Rust-file coverage counts below
 or claim that every Zed/GPUI service has been attached to the desktop target.
 
+## Twenty-source ownership batch: selected ranks 821–980
+
+This parallel batch translates **20 previously unimplemented files** from
+`top1000.txt`: eight earlier reservations without a module or translation map,
+and twelve new sources at 969–980. The numbers were printed before translation:
+**821, 825, 828, 829, 831, 833, 834, 840, 969, 970, 971, 972, 973, 974, 975,
+976, 977, 978, 979, 980**. Source maps account for **176 production
+functions/declarations, 222 original comments and 5,448 production-section
+Rust lines**.
+
+All twenty modules compile with unmodified **V 0.5.3 ed03b9e**, built with
+`-prod -d ownership`, using `-ownership -gc none -no-skip-unused -W`.
+**98 behavior groups, 23 imported positive ownership controls and 25 expected
+ownership rejections** pass. Every module's behavior suite and the combined
+twenty-module program pass AddressSanitizer/UndefinedBehaviorSanitizer execution.
+The final collector verifies the exact current source, dependency, audit and
+compiler hashes before reusing any individual gate result, then freshly
+builds/runs the combined program.
+
+UI2 host contracts and typed placeholders cover missing sibling/native services.
+Ownership checks include watcher sender cancellation, once-only settings updates,
+native process/pipe release, image request leases, abandoned screen-capture
+completions, retained frames and borrowed headless contexts. Leak detection is
+disabled; explicit release counters and Arc/Weak checks establish the tested
+resource lifetimes. Native desktop integration and current compiler adaptations
+are documented separately from these module gates.
+
+See the [batch guide and source table](docs/top1000_remaining20.md),
+[final validation report](docs/top1000_remaining20_validation.json),
+[selection proof](docs/top1000_remaining20_selection_proof.json),
+[toolchain record](docs/top1000_remaining20_toolchain.json), and
+[combined example](examples/top1000_remaining20/main.v).
+The work was published incrementally to `main`.
+
 ## Twenty-source ownership batch: ranks 948–968
 
 This parallel batch adds **20 previously unclaimed files** from `top1000.txt`.

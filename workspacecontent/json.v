@@ -111,13 +111,20 @@ fn aliases_json(values &map[string]CommandAliasTarget) string {
 	return '{' + parts.join(',') + '}'
 }
 
+// Populate through an exclusive borrow before returning the owning map. Keeping
+// decoding separate avoids reusing a moved loop accumulator during ownership
+// return inference in upstream V, without cloning or weakening ownership.
 fn aliases_from_json(source &string) !map[string]CommandAliasTarget {
 	mut values := map[string]CommandAliasTarget{}
+	decode_aliases_into(source, mut values)!
+	return values
+}
+
+fn decode_aliases_into(source &string, mut values map[string]CommandAliasTarget) ! {
 	for member in json_members(source, json_root_span(source)!)! {
 		raw := (*source)[member.value.start..member.value.end]
 		values[member.name.clone()] = new_command_alias(json2.decode[string](raw, strict: true)!)
 	}
-	return values
 }
 
 pub fn (value AutosaveSetting) to_json() string {

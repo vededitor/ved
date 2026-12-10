@@ -1,0 +1,11 @@
+module main
+import headlessappcontext as headless
+fn read(handle &headless.Entity[int]) u64 { return handle.id.id }
+fn main() {
+ handle:=headless.Entity[int]{id:headless.EntityId{id:9}}
+ assert read(&handle)==9
+ assert read(&handle)==9
+ task:=headless.Task[int]{wait_fn:fn () int {return 42}}
+ result:=task.wait()
+ assert result==42
+}

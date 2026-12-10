@@ -1,0 +1,9 @@
+module main
+import macscreencapture as screen
+import sync.arc
+fn consume(source screen.MacScreenCaptureSource) { println(source.metadata().width) }
+fn main() {
+ source:=screen.MacScreenCaptureSource{display:arc.new(screen.NativeDisplay{id:1})}
+ consume(source)
+ println(source.metadata().width)
+}

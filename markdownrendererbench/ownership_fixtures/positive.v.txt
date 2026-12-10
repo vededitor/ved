@@ -1,0 +1,13 @@
+module main
+import markdownrendererbench as md
+import sync.arc
+fn main() {
+ registry:=md.markdown_language_registry()
+ document:=md.build_markdown('hello'.to_owned(),registry)
+ view:=md.MarkdownBenchView{markdown:arc.new(document)}
+ first:=view.render()
+ second:=view.render()
+ assert first.document.get().source=='hello'
+ assert second.document.get().source=='hello'
+ assert view.markdown.strong_count()==3
+}

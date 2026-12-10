@@ -1,0 +1,120 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 ed03b9e",
+    "revision": "ed03b9e733efb2351b89811145d17f7163052019",
+    "upstream_modified": false,
+    "executable_sha256": "934fb71d61acfc256add7a3c316a56f02fb8236424b148466e2816ef322d7080"
+  },
+  "flags": [
+    "-ownership",
+    "-path",
+    "/workspace/scratch/a8a095c5c8fa/zed.v|@vlib|@vmodules",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 833,
+      "module": "utilshellenv",
+      "source_path": "crates/util/src/shell_env.rs",
+      "source_blob": "5dea7d60e94a7d58b228e7ffdcbaebbcb7a8b0ac",
+      "production_functions": 8,
+      "production_comments": 21,
+      "production_lines": 310,
+      "file_sha256": {
+        "utilshellenv/ownership_fixtures/borrow_positive.v.txt": "cd942cf9079e45bc0bb4105e52deee22d2824d96a8e7da681df76d702add0772",
+        "utilshellenv/ownership_fixtures/use_after_move.v.txt": "1027701dc0d44eb80283b15710270f9cd2ce4cec2d50e820cbc55d0ed8ff1fdb",
+        "utilshellenv/shell_env.v": "c5b6b1fd79cd8b37c1199b01a295a9fb48b336f051ca55c34ee24a3882332627",
+        "utilshellenv/shell_env_test.v": "6afca9f3181ea3ec86c9c8ee0172680348840cf6227fd03ab5289e4be7736ca3",
+        "utilshellenv/source_comments.v": "6bae2922d769eba8e126bd8219bd1580a11fbcfb2375ee453aa70f3e9aea47ba"
+      },
+      "checks": [
+        {
+          "label": "utilshellenv_production",
+          "exit_code": 0,
+          "seconds": 6.297,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "utilshellenv_shell_env_test_compile",
+          "exit_code": 0,
+          "seconds": 6.368,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "utilshellenv_shell_env_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "utilshellenv_shell_env_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 16.54,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "utilshellenv_shell_env_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.012,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "utilshellenv_borrow_positive_compile",
+          "exit_code": 0,
+          "seconds": 5.931,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "utilshellenv_borrow_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "utilshellenv_use_after_move_compile",
+          "exit_code": 1,
+          "seconds": 1.047,
+          "log_sha256": "48d903de86d086e17bd46973a45123b62a6ca2a236b943092d0e6be55f4f550b",
+          "expected_ownership_diagnostic": "/home/agent/.codex/skills/remote-skills/zed-v-toolchain-a8a095c5c8fa/gates/utilshellenv/utilshellenv_use_after_move.v:7:17: error: use of moved value: `value`; move occurs because `value` has type `utilshellenv.Command`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 10,
+      "local_dependency_sha256": {
+        "shellutil/json.v": "2fc642c59894a98b128fa02529f0e79707564ffd28c9b94e7d529d95b7544bbe",
+        "shellutil/json_spans.v": "d05ecf51c7b55773566d8c2eef64f488a98ea30f1b91356683b49ecf144c65e6",
+        "shellutil/quoting.v": "24b898050f9b78294e5d3811a4cef076c264a71ba98f7f6a1131866f7257cb09",
+        "shellutil/runtime.v": "4b7daa6ea5dd31fcfa6f14a1225c3dd8c2dfa7c532196f39ed3cc3312ece851a",
+        "shellutil/shell.v": "7a6d4c20b044ee15cc759fa5340b6735a2b0ffe08d241078abe325fb70248c86",
+        "shellutil/shlex.v": "d4bd806980899ac98ff946625ccbd2c3d6036f8ea1f0c266fd60f5bc19a42ef5",
+        "shellutil/source_comments.v": "87b852dadc715693b0b338328ba18855cbb04b2d339ef01dc570b703c07448b6",
+        "shellutil/types.v": "e6d1a992014866f25791025e08148bd5c029c5f3ff0b212e1a6b76236dcb30f4",
+        "shellutil/unicode.v": "4b42de7bc633caa6556f0c957f121ed120facdbce8ebb8140bb01808a4b00485",
+        "shellutil/variables.v": "50be338da3ce873e3e4062bbec1ceb351f9265a0a64acb33e4212a5d03b5fe02"
+      },
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_remaining20.py": "aaeeb4ccce31419d4b22e115840afe4055f73e0bfee58b9ca22e5b44a9b37da7",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_remaining20_selection.json": "5c56ae28c0c5cb73ffeacb306d955383221ca5d7c2aa1dd89fbeb27c957b414d",
+    "docs/utilshellenv_translation.json": "99ab462414e09402f58473137841ce1131b1b18fc531650b8747f6f1539c274e"
+  }
+}

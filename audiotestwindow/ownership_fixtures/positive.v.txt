@@ -1,0 +1,11 @@
+module main
+import audiotestwindow as audio
+fn main() {
+ settings:=audio.AudioSettings{input:audio.DeviceId{present:true,value:'mic'}}
+ window:=audio.new(&settings,true,1)
+ a:=window.render(true)
+ b:=window.render(true)
+ assert a.children.len==1 && b.children.len==1
+ assert window.focus_handle()==1 && !window.is_testing()
+ assert settings.input.value=='mic'
+}

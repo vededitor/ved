@@ -1,0 +1,11 @@
+module main
+
+import settingsfile
+
+fn consume(sender settingsfile.SettingsSender) { assert sender.id == 7 }
+
+fn main() {
+	sender := settingsfile.SettingsSender{id: 7}
+	consume(sender)
+	consume(sender)
+}

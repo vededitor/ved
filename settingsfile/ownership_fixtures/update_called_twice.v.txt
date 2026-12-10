@@ -1,0 +1,15 @@
+module main
+
+import settingsfile
+
+fn update_theme(mut content settingsfile.SettingsContent, _ &settingsfile.Ui2App) {
+	content.json = '{"theme":"dark"}'.to_owned()
+}
+
+fn main() {
+	update := settingsfile.settings_update(update_theme)
+	mut content := settingsfile.SettingsContent{json: '{}'.to_owned()}
+	app := settingsfile.Ui2App{id: 9}
+	update.call(mut content, &app)
+	update.call(mut content, &app)
+}

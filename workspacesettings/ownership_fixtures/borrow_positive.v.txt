@@ -1,0 +1,9 @@
+module main
+import workspacesettings as target
+fn inspect(value &target.WorkspaceSettings) int { return value.window_title_format.len }
+fn consume(value target.WorkspaceSettings) int { return value.window_title_format.len }
+fn main() {
+ value := target.WorkspaceSettings{window_title_format: 'name'.to_owned()}
+ assert inspect(&value) > 0
+ assert consume(value) > 0
+}

@@ -10,4 +10,3 @@ module settingsfile
 
 // crates/settings/src/settings_file.rs:102
 /// which are available on all macOS systems.
-
