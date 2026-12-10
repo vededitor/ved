@@ -41,7 +41,7 @@ fn check_reload(root &string) ! {
 	os.write_file(path, 'recreated')!
 	send(mut editor, `r`, shortcut, ''.to_owned())
 	assert editor.document().text() == 'recreated' && !editor.document().is_dirty()
-	send(mut editor, platform.key_tab, platform.mod_control, ''.to_owned())
+	next_tab(mut editor)
 	assert editor.document().text() == '' && editor.document().path == ''
 	println('editor integration: reload routing, dirty confirmation, cancel, read failures, and tab isolation passed')
 }
@@ -64,7 +64,7 @@ fn check_disk_monitor(root &string) ! {
 	assert editor.window.pixel_checksum()! != before
 	assert editor.document().path == second && editor.document().disk_status() == .changed
 	assert editor.document().text() == 'local draft\n'
-	send(mut editor, platform.key_tab, platform.mod_control, '')
+	next_tab(mut editor)
 	assert editor.document().path == first && editor.document().text() == 'update\n'
 	assert !editor.document().is_dirty()
 	send(mut editor, `f`, platform.mod_control, '')

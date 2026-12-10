@@ -75,7 +75,7 @@ fn check_soft_wrap(root &string) ! {
 	assert editor.status == 'Soft wrap on'
 	send(mut editor, `z`, wrap_key, '')
 	assert editor.status == 'Soft wrap off'
-	send(mut editor, platform.key_tab, platform.mod_control, '')
+	next_tab(mut editor)
 	send(mut editor, platform.key_home, platform.mod_control, '')
 	send(mut editor, platform.key_down, 0, '')
 	assert editor.document().cursor == starts[1]
@@ -122,12 +122,12 @@ fn check_relative_line_numbers(root &string) ! {
 	assert relative != absolute && editor.document().selected_text() == 'th'
 	assert editor.document().revision() == revision && !editor.document().is_dirty()
 
-	send(mut editor, platform.key_tab, control, '')
+	next_tab(mut editor)
 	assert editor.document().text() == 'peer\n'
 	open_command_palette(mut editor, 'Toggle Relative Line Numbers')
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.status == 'Relative line numbers on'
-	send(mut editor, platform.key_tab, control, '')
+	next_tab(mut editor)
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == relative
 

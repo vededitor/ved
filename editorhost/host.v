@@ -244,6 +244,7 @@ fn window_event(event &gg.Event) bool {
 	mut consumed := true
 	match event.typ {
 		.key_down { host.key_down(int(event.key_code), modifiers) }
+		.key_up { host.key_up(int(event.key_code), modifiers) }
 		.char { host.char_input(event.char_code) }
 		.mouse_down { host.mouse_down(int(event.mouse_button), x, y, modifiers) }
 		.mouse_up { host.mouse_up(int(event.mouse_button), x, y, modifiers) }
@@ -275,6 +276,14 @@ fn (mut host Host) queue(event editorplatform.Event) {
 
 fn (mut host Host) key_down(code int, sokol_modifiers u32) {
 	if event := host.text.key_down(code, sokol_modifiers) { host.queue(event) }
+}
+
+// key_up reports a modifier key's release, for UI that waits for it, such
+// as the tab switcher.
+fn (mut host Host) key_up(code int, sokol_modifiers u32) {
+	// Sokol's shift, control, alt and super keys, left and right.
+	if code < 340 || code > 347 { return }
+	host.queue(editorplatform.Event{ kind: .key_up, modifiers: editor_modifiers(sokol_modifiers) })
 }
 
 fn (mut host Host) char_input(char_code u32) {

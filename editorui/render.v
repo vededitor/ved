@@ -332,6 +332,12 @@ fn (mut editor Editor) draw_prompt() ! {
 		editor.draw_file_symbol_picker()!
 		return
 	}
+	$if macos {
+		if editor.prompt == .tab_switcher {
+			editor.draw_tab_switcher()!
+			return
+		}
+	}
 	if editor.prompt == .line_ending {
 		editor.draw_line_ending_menu()!
 		return

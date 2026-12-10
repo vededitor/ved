@@ -47,6 +47,26 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 			}
 		}
 	}
+	$if macos {
+		if editor.prompt == .tab_switcher {
+			editor.tab_switcher_key(key, modifiers)
+			return
+		}
+		// Zed's Ctrl+Tab opens the tab switcher, and Cmd+} and Cmd+{ or
+		// Alt+Cmd+Right and Left activate the next and previous tabs.
+		if editor.prompt == .none && key == editorplatform.key_tab
+			&& modifiers & ~editorplatform.mod_shift == editorplatform.mod_control {
+			editor.begin_tab_switcher(shift, modifiers)
+			return
+		}
+		cmd_shift := editorplatform.mod_super | editorplatform.mod_shift
+		cmd_alt := editorplatform.mod_super | editorplatform.mod_alt
+		if (modifiers == cmd_shift && key in [`[`, `]`])
+			|| (modifiers == cmd_alt && key in [editorplatform.key_left, editorplatform.key_right]) {
+			editor.run_command(if key in [`[`, editorplatform.key_left] { .previous_tab } else { .next_tab })!
+			return
+		}
+	}
 	if control && !alt && shift && key == `p` {
 		match editor.prompt {
 			.none {

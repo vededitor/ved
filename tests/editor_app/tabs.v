@@ -42,8 +42,8 @@ fn check_document_tabs(root &string) {
 	editor.handle_event(&scroll) or { panic(err) }
 	editor.frame() or { panic(err) }
 	scrolled := editor.window.pixel_checksum() or { panic(err) }
-	send(mut editor, platform.key_tab, platform.mod_control, ''.to_owned())
-	send(mut editor, platform.key_tab, platform.mod_control, ''.to_owned())
+	next_tab(mut editor)
+	next_tab(mut editor)
 	editor.frame() or { panic(err) }
 	assert editor.window.pixel_checksum() or { panic(err) } == scrolled
 
@@ -55,7 +55,7 @@ fn check_document_tabs(root &string) {
 	assert os.read_file(first) or { panic(err) } == 'first'
 	send(mut editor, platform.key_escape, 0, ''.to_owned())
 
-	send(mut editor, platform.key_tab, platform.mod_control, ''.to_owned())
+	next_tab(mut editor)
 	assert editor.document().selected_text() == ' '
 	assert editor.document().text() == 'edited first'
 	send(mut editor, `z`, platform.mod_control, ''.to_owned())
@@ -68,14 +68,14 @@ fn check_document_tabs(root &string) {
 	assert editor.document().text() == 'new second'
 	open_tab(mut editor, &alias)
 	assert editor.document().text() == 'edited first'
-	send(mut editor, platform.key_tab, platform.mod_control | platform.mod_shift, ''.to_owned())
+	previous_tab(mut editor)
 	assert editor.document().text() == 'new second'
 	// On case-insensitive filesystems a second spelling can survive real_path.
 	alternate_case := os.join_path(*root, 'FIRST.TXT')
 	if os.exists(alternate_case) {
 		open_tab(mut editor, &alternate_case)
 		assert editor.document().text() == 'edited first'
-		send(mut editor, platform.key_tab, platform.mod_control, ''.to_owned())
+		next_tab(mut editor)
 		assert editor.document().text() == 'new second'
 	}
 
@@ -97,7 +97,7 @@ fn check_document_tabs(root &string) {
 	send(mut editor, `d`, 0, ''.to_owned())
 	assert editor.prompt == .confirm_discard && editor.document().text() == 'new second'
 	send(mut editor, platform.key_escape, 0, ''.to_owned())
-	send(mut editor, platform.key_tab, platform.mod_control, ''.to_owned())
+	next_tab(mut editor)
 	assert editor.running && editor.document().text() == 'edited first'
 
 	send(mut editor, `q`, platform.mod_control, ''.to_owned())
@@ -165,7 +165,7 @@ fn check_close_other_tabs(root &string) ! {
 	submit_save_path(mut editor, &scratch)
 	assert editor.running && editor.prompt == .none && editor.document().path == os.real_path(keep)
 	assert editor.document().selected_text() == 'edit keep' && editor.document().is_dirty()
-	send(mut editor, platform.key_tab, control, '')
+	next_tab(mut editor)
 	assert editor.document().path == os.real_path(keep) && os.read_file(keep)! == 'keep'
 	send(mut editor, `t`, reopen, '')
 	assert editor.document().path == os.real_path(left) && editor.document().text() == 'edit left'
@@ -173,9 +173,9 @@ fn check_close_other_tabs(root &string) ! {
 	assert editor.document().path == os.real_path(right) && editor.document().text() == 'right'
 	send(mut editor, `t`, reopen, '')
 	assert editor.document().path == os.real_path(scratch) && editor.document().text() == 'untitled edits'
-	send(mut editor, platform.key_tab, control, '')
+	next_tab(mut editor)
 	assert editor.document().path == os.real_path(left)
-	send(mut editor, platform.key_tab, control, '')
+	next_tab(mut editor)
 	assert editor.document().path == os.real_path(keep)
 	println('editor integration: Close Other Tabs preserves edits on cancel and restores closed files in tab order')
 }
@@ -236,10 +236,10 @@ fn check_close_tabs_to_right(root &string) ! {
 	submit_save_path(mut editor, &scratch)
 	assert editor.prompt == .none && editor.document().path == os.real_path(left)
 	assert editor.document().selected_text() == 'edit left' && editor.document().is_dirty()
-	send(mut editor, platform.key_tab, control, '')
+	next_tab(mut editor)
 	assert editor.document().path == os.real_path(anchor) && editor.document().text() == 'edit anchor'
 	assert os.read_file(left)! == 'left' && os.read_file(anchor)! == 'anchor'
-	send(mut editor, platform.key_tab, control, '')
+	next_tab(mut editor)
 	assert editor.document().path == os.real_path(left)
 	send(mut editor, `t`, shift, '')
 	assert editor.document().path == os.real_path(right) && editor.document().text() == 'right'
@@ -250,7 +250,7 @@ fn check_close_tabs_to_right(root &string) ! {
 	open_command_palette(mut editor, 'close tabs to the right')
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.document().path == os.real_path(anchor)
-	send(mut editor, platform.key_tab, control, '')
+	next_tab(mut editor)
 	assert editor.document().path == os.real_path(left)
 	println('editor integration: Close Tabs to the Right keeps earlier edits and active tabs, supports cancel, and preserves reopen order')
 }
@@ -304,7 +304,7 @@ fn check_close_tabs_to_left(root &string) ! {
 	submit_save_path(mut editor, &scratch)
 	assert editor.prompt == .none && editor.document().path == os.real_path(right)
 	assert editor.document().selected_text() == 'edit right' && editor.document().is_dirty()
-	send(mut editor, platform.key_tab, control, '')
+	next_tab(mut editor)
 	assert editor.document().path == os.real_path(anchor) && editor.document().is_dirty()
 
 	send(mut editor, `t`, reopen, '')
@@ -348,10 +348,10 @@ fn check_close_all_tabs(root &string) ! {
 	send(mut editor, platform.key_escape, 0, '')
 	assert editor.running && editor.prompt == .none && editor.status == 'Close All Tabs canceled.'
 	assert editor.document().text() == 'scratch edit' && editor.document().is_dirty()
-	send(mut editor, platform.key_tab, control, '')
+	next_tab(mut editor)
 	assert editor.document().text() == 'edit first' && editor.document().is_dirty()
 	assert os.read_file(first)! == 'first'
-	send(mut editor, platform.key_tab, control, '')
+	next_tab(mut editor)
 	assert editor.document().text() == 'edit second' && !editor.document().is_dirty()
 	assert os.read_file(second)! == 'edit second'
 
@@ -368,7 +368,7 @@ fn check_close_all_tabs(root &string) ! {
 	submit_save_path(mut editor, &scratch)
 	assert editor.running && editor.prompt == .none && editor.document().path.len == 0
 	assert !editor.document().is_dirty() && editor.document().text() == ''
-	send(mut editor, platform.key_tab, control, '')
+	next_tab(mut editor)
 	assert editor.document().path.len == 0
 
 	send(mut editor, `t`, reopen, '')
@@ -411,7 +411,7 @@ fn check_tab_menu(root &string) ! {
 	assert editor.prompt == .confirm_discard && editor.document().text() == 'edited first'
 	send(mut editor, `d`, 0, '')
 	assert editor.prompt == .none && editor.document().path == os.real_path(second)
-	send(mut editor, platform.key_tab, platform.mod_control, '')
+	next_tab(mut editor)
 	assert editor.document().path == os.real_path(second)
 
 	send(mut editor, platform.key_f10, platform.mod_shift, '')
@@ -433,10 +433,54 @@ fn check_tab_menu(root &string) ! {
 	$if macos { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .none && editor.document().path == os.real_path(third)
-	send(mut editor, platform.key_tab, platform.mod_control, '')
+	next_tab(mut editor)
 	assert editor.document().path == os.real_path(first)
 	println('editor integration: the tab context menu targets inactive tabs and supports mouse and keyboard actions')
-	$if macos { check_keep_preview_tab(root)! }
+	$if macos {
+		check_keep_preview_tab(root)!
+		check_tab_switcher(root)!
+	}
+}
+
+// check_tab_switcher follows Zed's tab switcher: Ctrl+Tab lists the tabs by
+// recent use with the previous one selected and shown, Tab moves on while
+// Control is held, releasing it activates the selection, and Escape
+// returns to the tab that was active.
+fn check_tab_switcher(root &string) ! {
+	project := os.join_path(*root, 'tab switcher')
+	os.mkdir_all(project)!
+	mut paths := []string{}
+	for name in ['a.txt', 'b.txt', 'c.txt'] {
+		path := os.join_path(project, name)
+		os.write_file(path, name)!
+		paths << os.real_path(path)
+	}
+	mut editor := editorui.new_editor(editorapp.open_document(paths[0].clone())!, platform.headless(760, 429)!, 760, 429)!
+	editor.open_path(paths[1].clone())!
+	editor.open_path(paths[2].clone())!
+	send(mut editor, `1`, platform.mod_super, '')
+	assert editor.document().path == paths[0]
+	// Recent use: a, c, b.
+	send(mut editor, platform.key_tab, platform.mod_control, '')
+	assert editor.prompt == .tab_switcher && editor.document().path == paths[2]
+	editor.frame()!
+	send(mut editor, platform.key_tab, platform.mod_control, '')
+	assert editor.document().path == paths[1]
+	editor.handle_event(&platform.Event{ kind: .key_up, modifiers: 0 })!
+	assert editor.prompt == .none && editor.document().path == paths[1]
+
+	// b is now the most recent, then a.
+	send(mut editor, platform.key_tab, platform.mod_control, '')
+	assert editor.document().path == paths[0]
+	send(mut editor, platform.key_escape, 0, '')
+	assert editor.prompt == .none && editor.document().path == paths[1]
+
+	// Zed's Cmd+} and Cmd+{ move through the tabs in order.
+	send(mut editor, `]`, platform.mod_super | platform.mod_shift, '')
+	assert editor.document().path == paths[2]
+	send(mut editor, `[`, platform.mod_super | platform.mod_shift, '')
+	assert editor.document().path == paths[1]
+	println('editor integration: the tab switcher previews recent tabs, confirms on release, and restores on Escape')
 }
 
 fn check_keep_preview_tab(root &string) ! {
@@ -553,10 +597,10 @@ fn check_move_tabs(root &string) ! {
 		// Zed's tab menu has no Move Tab Right: move the third tab from the
 		// palette and return to the scratch tab.
 		send(mut editor, platform.key_escape, 0, '')
-		send(mut editor, platform.key_tab, control | platform.mod_shift, '')
+		previous_tab(mut editor)
 		open_command_palette(mut editor, 'move tab right')
 		send(mut editor, enter, 0, '')
-		send(mut editor, platform.key_tab, control | platform.mod_shift, '')
+		previous_tab(mut editor)
 	} $else {
 		send(mut editor, platform.key_end, 0, '')
 		send(mut editor, platform.key_up, 0, '')
@@ -565,21 +609,21 @@ fn check_move_tabs(root &string) ! {
 	}
 	assert editor.prompt == .none && editor.document().path == '' && editor.document().is_dirty()
 	assert editor.document().selected_text() == 'scratch edits'
-	send(mut editor, platform.key_tab, control, '')
+	next_tab(mut editor)
 	assert editor.document().path == os.real_path(third) && editor.document().selected_text() == 'edited third'
 	open_command_palette(mut editor, 'move tab left')
 	send(mut editor, enter, 0, '')
 	assert editor.document().path == os.real_path(third) && editor.document().selected_text() == 'edited third'
 	send(mut editor, `z`, control, '')
 	assert editor.document().text() == 'third' && !editor.document().is_dirty()
-	send(mut editor, platform.key_tab, control, '')
+	next_tab(mut editor)
 	assert editor.document().path == '' && editor.document().selected_text() == 'scratch edits'
-	send(mut editor, platform.key_tab, control, '')
+	next_tab(mut editor)
 	assert editor.document().path == os.real_path(first)
 	open_command_palette(mut editor, 'move tab left')
 	send(mut editor, enter, 0, '')
 	assert editor.status == 'This is already the first tab.'
-	send(mut editor, platform.key_tab, control, '')
+	next_tab(mut editor)
 	assert editor.document().path == os.real_path(second)
 	send(mut editor, `t`, control | platform.mod_shift, '')
 	assert editor.status == 'No closed file tabs to reopen.'
@@ -589,7 +633,7 @@ fn check_move_tabs(root &string) ! {
 	assert editor.document().path == '' && editor.document().selected_text() == 'scratch edits'
 	send(mut editor, `t`, control | platform.mod_shift, '')
 	assert editor.document().path == os.real_path(second)
-	send(mut editor, platform.key_tab, control | platform.mod_shift, '')
+	previous_tab(mut editor)
 	assert editor.document().path == os.real_path(third)
 	println('editor integration: moving tabs preserves unsaved edits, selections and undo state, and changes cycling order')
 }
@@ -609,7 +653,6 @@ fn check_tab_drag(root &string) ! {
 	os.write_file(fourth, 'fourth')!
 	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(820, 359)!, 820, 359)!
 	control := platform.mod_control
-	backwards := control | platform.mod_shift
 	editor.open_path(second.clone())!
 	editor.open_path(third.clone())!
 	send(mut editor, 0, 0, 'edited ')
@@ -625,7 +668,7 @@ fn check_tab_drag(root &string) ! {
 	assert editor.window.pixel_checksum()! != before
 	send(mut editor, platform.key_escape, 0, '')
 	send_tab_pointer(mut editor, .mouse_up, editor.tab_x(0, 42.0 / 184), 48)!
-	send(mut editor, platform.key_tab, control, '')
+	next_tab(mut editor)
 	assert editor.document().path == os.real_path(fourth)
 
 	send_tab_pointer(mut editor, .mouse_down, editor.tab_x(2, 32.0 / 184), 48)!
@@ -633,7 +676,7 @@ fn check_tab_drag(root &string) ! {
 	send_tab_pointer(mut editor, .mouse_up, editor.tab_x(0, 42.0 / 184), 48)!
 	assert editor.document().path == os.real_path(third)
 	assert editor.document().is_dirty() && editor.document().selected_text() == 'edited third'
-	send(mut editor, platform.key_tab, control, '')
+	next_tab(mut editor)
 	assert editor.document().path == os.real_path(first)
 
 	// Pressing the first visible overflow tab must leave the other drop target visible.
@@ -646,13 +689,13 @@ fn check_tab_drag(root &string) ! {
 	send_tab_pointer(mut editor, .mouse_move, editor.tab_x(1, 166.0 / 184), 48)!
 	send_tab_pointer(mut editor, .mouse_up, editor.tab_x(1, 166.0 / 184), 48)!
 	assert editor.document().path == os.real_path(second)
-	send(mut editor, platform.key_tab, backwards, '')
+	previous_tab(mut editor)
 	assert editor.document().path == os.real_path(fourth)
 
 	send_tab_pointer(mut editor, .mouse_down, editor.tab_x(1, 26.0 / 184), 48)!
 	send_tab_pointer(mut editor, .mouse_move, editor.tab_x(0, 20.0 / 184), 48)!
 	send_tab_pointer(mut editor, .mouse_up, 20, 119)!
-	send(mut editor, platform.key_tab, backwards, '')
+	previous_tab(mut editor)
 	assert editor.document().path == os.real_path(first)
 	println('editor integration: tab dragging shows insertion feedback, preserves edits, and handles overflow and canceled drops')
 }
@@ -691,22 +734,22 @@ fn check_tab_drag_autoscroll(root &string) ! {
 	send_tab_pointer(mut editor, .mouse_move, editor.tab_x(1, 166.0 / 184), 48)!
 	send_tab_pointer(mut editor, .mouse_up, editor.tab_x(1, 166.0 / 184), 48)!
 	assert editor.document().selected_text() == 'unsaved first' && editor.document().is_dirty()
-	send(mut editor, platform.key_tab, control | platform.mod_shift, '')
+	previous_tab(mut editor)
 	assert editor.document().path == os.real_path(fourth)
-	send(mut editor, platform.key_tab, control, '')
+	next_tab(mut editor)
 	assert editor.document().path == os.real_path(first)
 
 	send_tab_pointer(mut editor, .mouse_down, editor.tab_x(1, 26.0 / 184), 48)!
 	hold_tab_drag_arrow(mut editor, editor.tab_control_x(0))!
 	send_tab_pointer(mut editor, .mouse_move, editor.tab_x(0, 32.0 / 184), 48)!
 	send_tab_pointer(mut editor, .mouse_up, editor.tab_x(0, 32.0 / 184), 48)!
-	send(mut editor, platform.key_tab, control, '')
+	next_tab(mut editor)
 	assert editor.document().path == os.real_path(second)
 
 	send_tab_pointer(mut editor, .mouse_down, editor.tab_x(0, 32.0 / 184), 48)!
 	hold_tab_drag_arrow(mut editor, editor.tab_control_x(1))!
 	send_tab_pointer(mut editor, .mouse_up, editor.tab_x(2, 70.0 / 184), 48)!
-	send(mut editor, platform.key_tab, control, '')
+	next_tab(mut editor)
 	assert editor.document().path == os.real_path(second)
 	println('editor integration: tab drags scroll both ways, preserve unsaved edits, and cancel when released over an arrow')
 }
@@ -769,7 +812,7 @@ fn check_switch_tab(root &string) ! {
 	editor.frame()!
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 82, y: 160 })!
 	assert editor.prompt == .none && editor.document().path == os.real_path(last)
-	send(mut editor, platform.key_tab, control, '')
+	next_tab(mut editor)
 	assert editor.document().path == os.real_path(first)
 	editor.handle_event(&platform.Event{ kind: .resize, width: 1000, height: 320 })!
 	click_tab(mut editor, editor.tab_x(5, 66.0 / 184))
@@ -891,7 +934,7 @@ fn check_reopen_closed_tabs(root &string) ! {
 	send(mut editor, platform.key_home, platform.mod_control, '')
 	send(mut editor, platform.key_down, 0, '')
 	assert editor.document().cursor > 0 && editor.document().position(editor.document().cursor).row == 0
-	send(mut editor, platform.key_tab, platform.mod_control, '')
+	next_tab(mut editor)
 	assert editor.document().text() == 'third'
 
 	// Reopening a path already open through an alias preserves its live edits.
@@ -1004,7 +1047,7 @@ fn check_reopen_read_only_tab(root &string) ! {
 
 	send(mut editor, `[`, history, '')
 	assert editor.document().path.len == 0
-	send(mut editor, platform.key_tab, reopen, '')
+	previous_tab(mut editor)
 	send(mut editor, `w`, control, '')
 	os.write_file(path, 'updated')!
 	send(mut editor, `]`, history, '')
@@ -1072,7 +1115,7 @@ fn check_reopen_closed_tab_search(root &string) ! {
 	send(mut editor, platform.key_home, control, '')
 	send(mut editor, `[`, history, '')
 	assert editor.document().path.len == 0
-	send(mut editor, platform.key_tab, reopen, '')
+	previous_tab(mut editor)
 	send(mut editor, `w`, control, '')
 	send(mut editor, `]`, history, '')
 	assert editor.document().path == os.real_path(path)
@@ -1110,7 +1153,7 @@ fn check_reopen_closed_tab_bookmarks(root &string) ! {
 
 	send(mut editor, `[`, history, '')
 	assert editor.document().path.len == 0
-	send(mut editor, platform.key_tab, reopen, '')
+	previous_tab(mut editor)
 	send(mut editor, `w`, control, '')
 	short := 'first\nupdated middle'
 	os.write_file(path, short)!

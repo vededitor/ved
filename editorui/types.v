@@ -21,6 +21,7 @@ pub enum PromptKind {
 	document_menu
 	command_palette
 	tab_picker
+	tab_switcher
 	closed_tab_picker
 	recent_file_picker
 	bookmark_picker
@@ -149,6 +150,7 @@ mut:
 	context_menu      ContextMenu
 	commands          FuzzyPicker
 	tab_picker        FuzzyPicker
+	tab_switcher      TabSwitcher
 	bookmark_picker   BookmarkPicker
 	file_symbol_picker FileSymbolPicker
 	file_picker       FilePicker
@@ -429,6 +431,11 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 			editor.changed()
 		}
 		.key_down { editor.key_down(event)! }
+		.key_up {
+			$if macos {
+				if editor.prompt == .tab_switcher { editor.tab_switcher_modifiers(event.modifiers) }
+			}
+		}
 		.input_error {
 			if event.clipboard_reply {
 				editor.paste_waiting = false
@@ -564,6 +571,12 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 			if editor.prompt == .file_symbol_picker && event.button == 1 {
 				editor.click_file_symbol(event.x, event.y)
 				return
+			}
+			$if macos {
+				if editor.prompt == .tab_switcher && event.button == 1 {
+					editor.click_tab_switcher(event.x, event.y)
+					return
+				}
 			}
 			if editor.prompt == .project_search && event.button == 1 {
 				editor.click_project_match(event.x, event.y)

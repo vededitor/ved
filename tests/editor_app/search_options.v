@@ -51,7 +51,7 @@ fn check_search_options() ! {
 	confirm_find(mut editor)
 	assert editor.document().selected_text() == 'cat' && editor.document().anchor == 1
 
-	send(mut editor, platform.key_tab, toggle, ''.to_owned())
+	previous_tab(mut editor)
 	send(mut editor, `h`, platform.mod_control, ''.to_owned())
 	confirm_replace_query(mut editor)
 	send(mut editor, 0, 0, 'dog'.to_owned())

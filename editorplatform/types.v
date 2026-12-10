@@ -71,6 +71,8 @@ pub enum EventKind {
 	// A rejected clipboard or IME input is recoverable; text owns the message.
 	input_error
 	mouse_leave
+	// A modifier key's release, with the modifiers still held.
+	key_up
 }
 
 // Events own committed text; they never borrow a reused native input buffer.

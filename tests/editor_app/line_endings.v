@@ -15,7 +15,7 @@ fn check_line_endings(root &string) ! {
 	window := platform.headless(480, 359)!
 	mut editor := editorui.new_editor(document, window, 480, 359)!
 	editor.open_path(peer)!
-	send(mut editor, platform.key_tab, platform.mod_control, '')
+	next_tab(mut editor)
 	send(mut editor, `a`, platform.mod_control, '')
 	send(mut editor, `l`, platform.mod_control | platform.mod_shift, '')
 	assert editor.prompt == .line_ending
@@ -32,9 +32,9 @@ fn check_line_endings(root &string) ! {
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 300, y: 298 })!
 	assert editor.prompt == .none && editor.document().line_ending_label() == 'CRLF'
 	assert editor.document().selected_text() == 'café\n🙂\n' && editor.document().is_dirty()
-	send(mut editor, platform.key_tab, platform.mod_control, '')
+	next_tab(mut editor)
 	assert !editor.document().is_dirty() && editor.document().line_ending_label() == 'LF'
-	send(mut editor, platform.key_tab, platform.mod_control, '')
+	next_tab(mut editor)
 	send(mut editor, `w`, platform.mod_control, '')
 	assert editor.prompt == .confirm_discard
 	send(mut editor, platform.key_escape, 0, '')

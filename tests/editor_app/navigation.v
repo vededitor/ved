@@ -323,9 +323,9 @@ fn check_line_navigation(root &string) ! {
 	open_tab(mut editor, &positioned)
 	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 1, column: 2 }
 	assert editor.document().is_dirty()
-	send(mut editor, platform.key_tab, platform.mod_control | platform.mod_shift, ''.to_owned())
+	previous_tab(mut editor)
 	assert editor.document().text() == 'scratch'
-	send(mut editor, platform.key_tab, platform.mod_control, ''.to_owned())
+	next_tab(mut editor)
 	send(mut editor, `z`, platform.mod_control, ''.to_owned())
 	assert editor.document().text() == original
 	println('editor integration: positioned open, Unicode columns, canceled jump, clamping, and tab reuse passed')
@@ -846,10 +846,10 @@ fn check_navigation_history(root &string) ! {
 	south_offset := editor.document().cursor
 	open_command_palette(mut editor, 'Move Tab Left')
 	send(mut editor, enter, 0, '')
-	send(mut editor, platform.key_tab, control, '')
+	next_tab(mut editor)
 	send(mut editor, platform.key_home, control, '')
 	send(mut editor, 0, 0, 'inserted\n')
-	send(mut editor, platform.key_tab, control, '')
+	next_tab(mut editor)
 
 	open_command_palette(mut editor, 'Go Back')
 	send(mut editor, enter, 0, '')
@@ -883,7 +883,7 @@ fn check_navigation_history(root &string) ! {
 
 	editor.open_path(south.clone())!
 	editor.open_path(east.clone())!
-	send(mut editor, platform.key_tab, control, '')
+	next_tab(mut editor)
 	assert editor.document().path == os.real_path(south)
 	send(mut editor, `w`, control, '')
 	open_command_palette(mut editor, 'Go Back')
@@ -928,7 +928,7 @@ fn check_navigation_records_reopened_tabs(root &string) ! {
 	send(mut editor, `w`, control, '')
 	editor.open_path(target.clone())!
 	send(mut editor, platform.key_home, control, '')
-	send(mut editor, platform.key_tab, control | shift, '')
+	previous_tab(mut editor)
 	send(mut editor, platform.key_home, 0, '')
 	send(mut editor, platform.key_right, shift, '')
 	assert editor.document().path == os.real_path(source) && editor.document().selected_text() == 's'
@@ -1067,7 +1067,7 @@ fn check_navigation_reopens_files(root &string) ! {
 	open_command_palette(mut editor, 'Scroll Caret to Top')
 	send(mut editor, platform.key_enter, 0, '')
 	editor.open_path(landing.clone())!
-	send(mut editor, platform.key_tab, switch_back, '')
+	previous_tab(mut editor)
 	assert editor.document().path == os.real_path(notes)
 	send(mut editor, `w`, control, '')
 	os.write_file(notes, 'start\ncafé line\nz')!
@@ -1088,14 +1088,14 @@ fn check_navigation_reopens_files(root &string) ! {
 	send(mut editor, `]`, history, '')
 	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 1, column: 0 }
 
-	send(mut editor, platform.key_tab, switch_back, '')
+	previous_tab(mut editor)
 	assert editor.document().path == os.real_path(landing)
 	send(mut editor, `w`, control, '')
 	os.write_file(landing, 'updated landing\n')!
 	send(mut editor, `]`, history, '')
 	assert editor.document().path == os.real_path(landing) && editor.document().text() == 'updated landing\n'
 
-	send(mut editor, platform.key_tab, switch_back, '')
+	previous_tab(mut editor)
 	assert editor.document().path == os.real_path(notes)
 	send(mut editor, `w`, control, '')
 	assert editor.prompt == .confirm_discard
@@ -1134,7 +1134,7 @@ fn check_navigation_reopens_tab_settings(root &string) ! {
 	assert editor.document().cursor == prefix.len + starts[4]
 	editor.frame()!
 	editor.open_path(landing.clone())!
-	send(mut editor, platform.key_tab, control | platform.mod_shift, '')
+	previous_tab(mut editor)
 	assert editor.document().path == os.real_path(notes)
 	send(mut editor, `w`, control, '')
 	assert editor.document().path == os.real_path(landing)
@@ -1257,7 +1257,7 @@ fn check_clear_navigation_history(root &string) ! {
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.status == 'Navigation history is already empty.'
 
-	send(mut editor, platform.key_tab, control, '')
+	next_tab(mut editor)
 	assert editor.document().path == os.real_path(other) && editor.document().text() == 'open tab'
 	editor.open_path(main_path.clone())!
 	send(mut editor, `[`, history, '')

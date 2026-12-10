@@ -175,9 +175,9 @@ fn check_project_browser(root &string) {
 	assert editor.document().text() == 'file01.txt'
 
 	send(mut editor, `e`, platform.mod_control | platform.mod_shift, ''.to_owned())
-	send(mut editor, platform.key_tab, platform.mod_control, ''.to_owned())
+	next_tab(mut editor)
 	assert editor.document().text() == 'unsaved'
-	send(mut editor, platform.key_tab, platform.mod_control, ''.to_owned())
+	next_tab(mut editor)
 	assert editor.document().text() == 'ab!c\nsecond\n'
 	editor.frame() or { panic(err) }
 	println('editor integration: folder browsing, expansion, refresh, scrolling and tab isolation passed')

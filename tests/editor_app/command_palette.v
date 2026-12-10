@@ -12,6 +12,24 @@ fn open_command_palette(mut editor editorui.Editor, query string) {
 	if query.len > 0 { send(mut editor, 0, 0, query) }
 }
 
+// next_tab and previous_tab activate the neighboring tabs. On macOS,
+// Ctrl+Tab opens Zed's tab switcher, so they use Zed's Cmd+} and Cmd+{.
+fn next_tab(mut editor editorui.Editor) {
+	$if macos {
+		send(mut editor, `]`, platform.mod_super | platform.mod_shift, '')
+	} $else {
+		send(mut editor, platform.key_tab, platform.mod_control, '')
+	}
+}
+
+fn previous_tab(mut editor editorui.Editor) {
+	$if macos {
+		send(mut editor, `[`, platform.mod_super | platform.mod_shift, '')
+	} $else {
+		send(mut editor, platform.key_tab, platform.mod_control | platform.mod_shift, '')
+	}
+}
+
 fn check_convert_case() ! {
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	text := '  cafe\u0301 Straße!\nİ ΟΣ ΟΣΑ\n'
@@ -151,7 +169,7 @@ fn check_read_only_mode() ! {
 	assert !editor.document().read_only
 	send(mut editor, 0, 0, 'editable tab')
 	assert editor.document().text() == 'editable tab'
-	send(mut editor, platform.key_tab, control, '')
+	next_tab(mut editor)
 	assert editor.document().read_only && editor.document().revision() == revision
 	open_command_palette(mut editor, 'Toggle Read-Only Mode')
 	send(mut editor, platform.key_enter, 0, '')

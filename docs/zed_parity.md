@@ -283,6 +283,18 @@ namespace (`pane: close tab`, `project panel: …`, `editor: …`), and an
 empty query lists them alphabetically, as Zed does. zed.v's command set
 differs from Zed's, so the rows themselves differ.
 
+On macOS, Ctrl+Tab opens Zed's tab switcher: a Picker 28 rems wide in
+the modal layer without a query field, listing the tabs by recent use in
+sparse 30.5-point rows inset 5 points on the left and 3 on the right,
+each named in the UI font, italic for a preview tab. Ctrl+Tab selects
+the previous tab and Ctrl+Shift+Tab the least recent; while Control is
+held, Tab and Shift+Tab move through the list. The pane and the project
+panel show the selected tab, releasing Control activates it, and Escape
+or a click outside returns to the tab that was active. The selected row
+has a close button. As in Zed, Cmd+} and Cmd+{ and Alt+Cmd+Right and Left
+activate the next and previous tabs, which the palette shows. The host
+forwards modifier key releases for this.
+
 On macOS, Go to Symbol in File (⌘⇧O) is Zed's outline view: the same
 34-rem Picker with `Search buffer symbols...` and the palette's 32.5-point
 rows, listing every outline item of the buffer in source order, each a rem

@@ -62,7 +62,7 @@ fn check_file_picker(root &string) {
 	send(mut editor, platform.key_enter, 0, ''.to_owned())
 	assert editor.document().text() == 'second'
 	assert editor.document().path == os.real_path(duplicate)
-	send(mut editor, platform.key_tab, platform.mod_control, ''.to_owned())
+	next_tab(mut editor)
 	assert editor.document().text() == 'scratch'
 
 	open_picker(mut editor, 'not a match'.to_owned())
