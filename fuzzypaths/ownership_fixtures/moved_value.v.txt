@@ -1,0 +1,10 @@
+module main
+
+import fuzzypaths
+fn consume(value fuzzypaths.PathMatchCandidate) { assert value.path.get().len > 0 }
+
+fn main() {
+	value := fuzzypaths.candidate('src/main.rs'.to_owned(), false)
+	consume(value)
+	consume(value)
+}

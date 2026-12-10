@@ -1,0 +1,13 @@
+module main
+
+import rustanalyzercommands
+import sync.arc
+fn consume(subscription rustanalyzercommands.NotificationSubscription) {}
+
+fn main() {
+	project := arc.new(rustanalyzercommands.Project{id: 1})
+	server := rustanalyzercommands.Server{id: 2, name: 'rust-analyzer'.to_owned()}
+	subscription := rustanalyzercommands.register_notifications(project.downgrade(), &server)
+	consume(subscription)
+	consume(subscription)
+}

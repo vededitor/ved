@@ -1,0 +1,7 @@
+# Rust-analyzer LSP extension adapters (rank 973)
+
+Server-status notification handling, logging severity, weak-store delivery, all three flycheck commands, upstream/local routing and unique-server fallback are translated. Project leases use sync.arc.Arc; notification subscriptions retain a Weak and an owned server name. Dropping the final project owner prevents event delivery while logging still occurs. Command tasks own their Arc and defer result handling until run.
+
+Ui2LspHost is the explicit boundary for the sibling Project, BufferStore, LspStore, RPC transport and UI2 scheduler. Its live lookups must borrow the project identity; emitted updates and RPC requests transfer ownership. The portable open_buffer adapter returns the completed result synchronously at task construction, storing any error in the task; run propagates it before server lookup. A UI2 runtime can schedule this step at the original async boundary. Local notify uses operation to select rust-analyzer/cancelFlycheck, rust-analyzer/runFlycheck with no textDocument, or rust-analyzer/clearFlycheck. No external RPC is attempted by the module itself.
+
+The server health enum is a typed protocol value: the RPC host must map it to the actual generated proto enum, not assume the V ordinal is a protocol integer. Tests cover all command routes, absent/ambiguous servers, open/RPC failures, message content and expired weak subscriptions.

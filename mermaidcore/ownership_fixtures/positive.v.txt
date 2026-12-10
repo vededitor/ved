@@ -1,0 +1,11 @@
+module main
+
+import mermaidcore
+fn consume(theme mermaidcore.MermaidTheme) { assert theme.font_family.len > 0 }
+
+fn main() {
+	theme := mermaidcore.MermaidTheme{font_family: 'UI2'.to_owned()}
+	copy := theme.clone()
+	consume(copy)
+	assert theme.font_family == 'UI2'
+}

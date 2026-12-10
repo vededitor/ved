@@ -1,0 +1,376 @@
+{
+  "rank": 976,
+  "module": "mermaidcore",
+  "source_path": "crates/mermaid_render/src/mermaid_render.rs",
+  "source_blob": "c0bd53673a03e88ea1bd421aa38fa87c25f108a8",
+  "production_ranges": [
+    [
+      1,
+      187
+    ]
+  ],
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "functions": [
+    {
+      "rust": "css_color",
+      "rust_owner": "free",
+      "source_line": 156,
+      "file": "mermaidcore/core.v",
+      "symbols": [
+        "css_color"
+      ]
+    },
+    {
+      "rust": "render_to_svg",
+      "rust_owner": "free",
+      "source_line": 178,
+      "file": "mermaidcore/core.v",
+      "symbols": [
+        "render_to_svg"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "// for a very big json! macro",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 4,
+      "text": "//! Crate for rendering Mermaid diagram strings to SVG strings.",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 5,
+      "text": "//!",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 6,
+      "text": "//! The entrypoint to this crate is [`render_to_svg`].",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 7,
+      "text": "//!",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 8,
+      "text": "//! It takes a `&str` and a [`MermaidTheme`]. The output is an SVG with the",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 9,
+      "text": "//! following properties:",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 10,
+      "text": "//! - The style matches the provided theme",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 11,
+      "text": "//! - Nodes are given accent colors, even if none are provided in the mermaid",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 12,
+      "text": "//!   source.",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 13,
+      "text": "//! - The SVG has been tweaked based on the assumption that it will be rasterized",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 14,
+      "text": "//!   using `usvg`/`resvg`. Some bugs/quirks of `usvg`/`resvg` are accounted for",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 15,
+      "text": "//!   in this crate.",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 16,
+      "text": "//!",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 17,
+      "text": "//! This module uses the [`merman`] crate for rendering, rather than",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 18,
+      "text": "//! `mermaid-rs`, which was used in the previous implementation of mermaid",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 19,
+      "text": "//! rendering in Zed.",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 20,
+      "text": "//!",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 21,
+      "text": "//! Historically, this crate also carried generic `usvg`/`resvg` cleanup for SVG",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 22,
+      "text": "//! constructs that merman's parity output could emit, such as HTML labels in",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 23,
+      "text": "//! `<foreignObject>` and CSS/attribute forms that rasterizers do not handle.",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 24,
+      "text": "//! Since merman 0.6, that generic cleanup is exposed as merman's raster-safe SVG",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 25,
+      "text": "//! pipeline. Zed opts into that pipeline during rendering, then keeps",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 26,
+      "text": "//! editor-specific theme and accent color rules in this crate.",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 27,
+      "text": "//!",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 28,
+      "text": "//! The [`render_to_svg`] function operates in two stages:",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 29,
+      "text": "//! - [`render`] the mermaid text to raster-safe SVG using [`merman`].",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 30,
+      "text": "//! - [`postprocess`] the SVG to add Zed theme and accent styling.",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 31,
+      "text": "//!",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 32,
+      "text": "//! Zed's postprocessing is split up into stages. We parse the generated SVG",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 33,
+      "text": "//! using [`quick_xml`], which produces an iterator of",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 34,
+      "text": "//! [`Event<'_>`](quick_xml::events::Event)s. This iterator is then repeatedly",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 35,
+      "text": "//! transformed, and finally collected back into an SVG string.",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 36,
+      "text": "//!",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 37,
+      "text": "//! This approach:",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 38,
+      "text": "//! - Avoids doing multiple expensive string insertions.",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 39,
+      "text": "//! - Avoids parsing the SVG multiple times (without needing to put all the",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 40,
+      "text": "//!   logic in one huge function).",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 41,
+      "text": "//! - But is quite a bit more complex.",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 42,
+      "text": "//!",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 43,
+      "text": "//! I think this complexity is justified because of the drastic performance",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 44,
+      "text": "//! impact, as well as the low-risk nature; this code cannot panic, and errors",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 45,
+      "text": "//! in the output just produce weird-looking diagrams.",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 46,
+      "text": "//!",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 47,
+      "text": "//! ## Color handling",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 48,
+      "text": "//!",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 49,
+      "text": "//! We try to match the users theme, and also apply accent colors to diagrams to",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 50,
+      "text": "//! make them more visually interesting. Accent colors are derived from the",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 51,
+      "text": "//! `player_colors` in the Zed theme.",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 52,
+      "text": "//!",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 53,
+      "text": "//! There are three parts to color handling:",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 54,
+      "text": "//!",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 55,
+      "text": "//! 1. A [`merman::MermaidConfig`] is passed when initially rendering the",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 56,
+      "text": "//!    diagram. This sets most \"normal\" colors (background, text, etc.). However,",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 57,
+      "text": "//!    it's not possible to color nodes individually, and not all parts of the",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 58,
+      "text": "//!    diagrams are correctly themed.",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 59,
+      "text": "//! 2. `postprocess::accent_colors` injects custom CSS classes (e.g.",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 60,
+      "text": "//!    `zed-accent-0`) to specific elements, based on the diagram type and",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 61,
+      "text": "//!    node.",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 62,
+      "text": "//! 3. `postprocess::inject_css` injects CSS rules for the classes applied by",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 63,
+      "text": "//!    `accent_colors`",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 107,
+      "text": "/// Default theme for testing.",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 156,
+      "text": "/// Formats a color as a CSS hex color for embedding in SVG/CSS.",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 157,
+      "text": "///",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 158,
+      "text": "/// Emits `#rrggbb` for fully opaque colors and `#rrggbbaa` when the input",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 159,
+      "text": "/// has any transparency, so translucent theme colors (e.g. `ghost_element_hover`",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 160,
+      "text": "/// from Zed's UI palette) round-trip without silently losing their alpha.",
+      "file": "mermaidcore/source_comments.v"
+    },
+    {
+      "source_line": 176,
+      "text": "/// See the [module-level docs][crate] for more info.",
+      "file": "mermaidcore/source_comments.v"
+    }
+  ],
+  "status": "translated_pending_validation"
+}
