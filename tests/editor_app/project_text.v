@@ -413,4 +413,35 @@ fn check_project_search_regex(root &string) ! {
 		assert query_error == ''
 	}
 	println('editor integration: project search seeds the word at the caret and reports regex errors, keeping the last results')
+	check_project_search_landing(root)!
+}
+
+// check_project_search_landing clicks the landing page's buttons, which run
+// Toggle Filters and toggle the search options as Zed's do.
+fn check_project_search_landing(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'project search landing')
+		os.mkdir_all(project)!
+		os.write_file(os.join_path(project, 'notes.txt'), 'Needle needle\n')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		send(mut editor, `f`, platform.mod_super | platform.mod_shift, '')
+		editor.frame()!
+		click := fn (mut editor editorui.Editor, index int) ! {
+			x, y := editor.search_landing_button_point(index)!
+			editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: y })!
+			editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: y })!
+		}
+		assert editor.search_tab_options().ignore_case && !editor.search_tab_options().regex
+		click(mut editor, 2)!
+		assert editor.search_tab_options().regex
+		click(mut editor, 3)!
+		assert !editor.search_tab_options().ignore_case
+		click(mut editor, 4)!
+		assert editor.search_tab_options().whole_word
+		click(mut editor, 0)!
+		assert editor.project_search_filters_shown()
+		editor.frame()!
+	}
+	println('editor integration: the project search landing page buttons toggle the filters and the search options')
 }

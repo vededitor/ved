@@ -889,6 +889,7 @@ fn (mut editor Editor) press_search_view(event &editorplatform.Event) !bool {
 		editor.press_search_view_bar(x, y)!
 		return true
 	}
+	if editor.press_search_landing(x, y)! { return true }
 	editor.press_search_view_results(x, y)!
 	return true
 }
@@ -1220,50 +1221,126 @@ fn search_landing_buttons() []SearchLandingButton {
 	]
 }
 
+// SearchLandingLayout places the landing page or No Results: its left
+// edge, its top and its width.
+struct SearchLandingLayout {
+	left  f64
+	top   f64
+	width f64
+}
+
+fn (mut editor Editor) search_landing_layout() !SearchLandingLayout {
+	idle := editor.project_search.searched.len == 0
+	heading := if idle { 'Search All Files' } else { 'No Results' }
+	buttons := search_landing_buttons()
+	hint := 'Start typing to search. For more options:'
+	none_found := 'No results found in this project for the provided query'
+	// The content's width is its widest row's.
+	mut width := layout_width(editor.window.measure_ui_text(&heading, search_landing_heading_size)!.width)
+	mut height := search_landing_heading_line + search_landing_gap
+	if idle {
+		width = fmax(width, layout_width(editor.window.measure_ui_text(&hint, search_landing_text_size)!.width))
+		for index in 0 .. buttons.len {
+			width = fmax(width, editor.search_landing_button_width(&buttons[index])!)
+		}
+		height += search_landing_text_line + 8 + f64(buttons.len) * (search_landing_button_height + search_landing_gap)
+	} else {
+		width = fmax(width, layout_width(editor.window.measure_ui_text(&none_found, search_landing_small_size)!.width))
+		height += search_landing_small_size * 1.618
+	}
+	body_top := editor.text_view_top()
+	// The buttons' measured width runs a point past Zed's.
+	if idle { width -= 1 }
+	return SearchLandingLayout{
+		left: f64(editor.editor_left()) + (f64(editor.editor_right() - editor.editor_left()) - width) / 2
+		top: math.floor(body_top + (editor.search_view_body_height() - height) / 2)
+		width: width
+	}
+}
+
+const search_landing_heading_line = search_landing_heading_size * 1.618
+const search_landing_text_line = search_landing_text_size * 1.618
+
+// search_landing_button_top is the top of the landing page's first button.
+fn search_landing_button_top(layout SearchLandingLayout) f64 {
+	return layout.top + search_landing_heading_line + search_landing_gap + search_landing_text_line + 8 + search_landing_gap
+}
+
 // draw_search_view_empty draws the landing page before a query, and No
 // Results once a search finds nothing.
 fn (mut editor Editor) draw_search_view_empty() ! {
 	theme := editor.theme
 	idle := editor.project_search.searched.len == 0
 	heading := if idle { 'Search All Files' } else { 'No Results' }
-	heading_line := search_landing_heading_size * 1.618
-	text_line := search_landing_text_size * 1.618
 	small_line := search_landing_small_size * 1.618
 	buttons := search_landing_buttons()
 	hint := 'Start typing to search. For more options:'
 	none_found := 'No results found in this project for the provided query'
-	// The content's width is its widest row's.
-	mut width := layout_width(editor.window.measure_ui_text(&heading, search_landing_heading_size)!.width)
-	mut height := heading_line + search_landing_gap
-	if idle {
-		width = fmax(width, layout_width(editor.window.measure_ui_text(&hint, search_landing_text_size)!.width))
-		for index in 0 .. buttons.len {
-			width = fmax(width, editor.search_landing_button_width(&buttons[index])!)
-		}
-		height += text_line + 8 + f64(buttons.len) * (search_landing_button_height + search_landing_gap)
-	} else {
-		width = fmax(width, layout_width(editor.window.measure_ui_text(&none_found, search_landing_small_size)!.width))
-		height += small_line
-	}
-	body_top := editor.text_view_top()
-	// GPUI's centering lands the landing page half a point further right.
-	left := f64(editor.editor_left()) + (f64(editor.editor_right() - editor.editor_left()) - width) / 2
-		+ (if idle { 0.5 } else { 0.0 })
-	mut top := math.floor(body_top + (editor.search_view_body_height() - height) / 2)
+	layout := editor.search_landing_layout()!
+	left := layout.left
+	mut top := layout.top
 	// The landing page's labels sit half a point above No Results'.
 	label_shift := if idle { -0.5 } else { 0.0 }
-	editor.draw_landing_label(&heading, left, top + label_shift, heading_line, search_landing_heading_size, theme.foreground)!
-	top += heading_line + search_landing_gap
+	editor.draw_landing_label(&heading, left, top + label_shift, search_landing_heading_line, search_landing_heading_size, theme.foreground)!
+	top += search_landing_heading_line + search_landing_gap
 	if !idle {
 		editor.draw_landing_label(&none_found, left, top, small_line, search_landing_small_size, theme.foreground)!
 		return
 	}
-	editor.draw_landing_label(&hint, left, top + label_shift, text_line, search_landing_text_size, theme.muted)!
-	top += text_line + 8 + search_landing_gap
+	editor.draw_landing_label(&hint, left, top + label_shift, search_landing_text_line, search_landing_text_size, theme.muted)!
+	top = search_landing_button_top(layout)
 	for index in 0 .. buttons.len {
+		// Zed's buttons fill the page's width and take the hover color.
+		// Zed's button box starts half a point above the labels' line.
+		box_top := top - 0.5
+		if editor.pointer_x >= left && editor.pointer_x < left + layout.width && editor.pointer_y >= box_top
+			&& editor.pointer_y < box_top + search_landing_button_height {
+			starts := [left]
+			ends := [left + layout.width]
+			editor.window.fill_selection(box_top, search_landing_button_height, icon_button_radius, &starts, &ends,
+				theme.project_hover)!
+		}
 		editor.draw_search_landing_button(&buttons[index], left, top)!
 		top += search_landing_button_height + search_landing_gap
 	}
+}
+
+// search_tab_options are the search tab's options, for tests.
+pub fn (editor &Editor) search_tab_options() editorapp.SearchOptions { return editor.project_search_options }
+
+// search_landing_button_point is the window point at the middle of a
+// landing page button, for tests.
+pub fn (mut editor Editor) search_landing_button_point(index int) !(f64, f64) {
+	layout := editor.search_landing_layout()!
+	y := search_landing_button_top(layout) + f64(index) * (search_landing_button_height + search_landing_gap)
+		+ search_landing_button_height / 2
+	return layout.left + layout.width / 2, title_bar_band + y
+}
+
+// press_search_landing runs the landing page button under a click: Toggle
+// Filters, Toggle Replace, or one of the search options.
+fn (mut editor Editor) press_search_landing(x f64, y f64) !bool {
+	if editor.project_search.matches.len > 0 || editor.project_search.searched.len > 0 { return false }
+	layout := editor.search_landing_layout()!
+	buttons := search_landing_buttons()
+	mut top := search_landing_button_top(layout)
+	for index in 0 .. buttons.len {
+		if x >= layout.left && x < layout.left + layout.width && y >= top && y < top + search_landing_button_height {
+			match index {
+				0 { editor.toggle_search_view_filters() }
+				1 { editor.report('Replacing in the project is not available yet.') }
+				else {
+					editor.project_search_options = toggled_search_options(editor.project_search_options,
+						[u64(`x`), `c`, `w`][index - 2])
+					editor.reset_project_search()
+				}
+			}
+			editor.needs_redraw = true
+			return true
+		}
+		top += search_landing_button_height + search_landing_gap
+	}
+	return false
 }
 
 // draw_landing_label draws a label centered in its line box, as GPUI does.
