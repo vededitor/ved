@@ -411,6 +411,12 @@ fn check_project_search_regex(root &string) ! {
 		settle_project_search(mut editor)
 		_, query_error = editor.search_tab_query()
 		assert query_error == ''
+		// Replace All expands each match's groups.
+		send(mut editor, `h`, platform.mod_super | platform.mod_shift, '')
+		send(mut editor, 0, 0, '<\$1>')
+		send(mut editor, platform.key_enter, platform.mod_super, '')
+		send(mut editor, `s`, platform.mod_super, '')
+		assert os.read_file(source)! == 'fn main() { let <a1> = 1; let <b22> = 2; }\n'
 	}
 	println('editor integration: project search seeds the word at the caret and reports regex errors, keeping the last results')
 	check_project_search_landing(root)!

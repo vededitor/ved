@@ -506,19 +506,30 @@ fn (mut editor Editor) replace_project_matches(all bool) {
 		mut ranges := []editorapp.SelectionRange{}
 		for item in index .. last { ranges << editor.project_search.matches[item].range }
 		tab, buffer := editor.search_buffer(&path)
+		// A regex replacement expands each match's groups.
+		mut texts := []string{}
+		options := editor.project_search_options
+		for item in 0 .. ranges.len {
+			texts << if tab >= 0 {
+				editor.tabs[tab].document.replacement_for(ranges[item], &query, &replacement, options)
+			} else {
+				editor.project_search.buffers[buffer].document.replacement_for(ranges[item], &query, &replacement, options)
+			}
+		}
 		if tab >= 0 {
-			editor.tabs[tab].document.replace_ranges(&ranges, &replacement) or {
+			editor.tabs[tab].document.replace_ranges(&ranges, &texts) or {
 				editor.report(err.msg())
 				return
 			}
 		} else {
-			editor.project_search.buffers[buffer].document.replace_ranges(&ranges, &replacement) or {
+			editor.project_search.buffers[buffer].document.replace_ranges(&ranges, &texts) or {
 				editor.report(err.msg())
 				return
 			}
 		}
-		editor.shift_project_matches(&path, &ranges, &replacement)
+		editor.shift_project_matches(&path, &ranges, &texts)
 		drop_owned(ranges)
+		drop_owned(texts)
 		drop_owned(path)
 		index = last
 	}
@@ -528,22 +539,23 @@ fn (mut editor Editor) replace_project_matches(all bool) {
 
 // shift_project_matches keeps a file's matches on their text after the
 // ranges were replaced: as in Zed, a replaced match covers its replacement.
-fn (mut editor Editor) shift_project_matches(path &string, ranges &[]editorapp.SelectionRange, replacement &string) {
-	length := replacement.len
+fn (mut editor Editor) shift_project_matches(path &string, ranges &[]editorapp.SelectionRange, texts &[]string) {
 	tab, buffer := editor.search_buffer(path)
 	for index in 0 .. editor.project_search.matches.len {
 		if editor.project_search.matches[index].path != *path { continue }
 		found := editor.project_search.matches[index].range
 		mut shift := 0
 		mut replaced := false
+		mut length := 0
 		for range_index in 0 .. ranges.len {
 			range := ranges[range_index]
 			if range.start == found.start && range.end == found.end {
 				replaced = true
+				length = texts[range_index].len
 				break
 			}
 			if range.start >= found.start { break }
-			shift += length - (range.end - range.start)
+			shift += texts[range_index].len - (range.end - range.start)
 		}
 		start := found.start + shift
 		end := if replaced { start + length } else { found.end + shift }

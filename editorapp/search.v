@@ -118,11 +118,19 @@ pub fn (mut d Document) replace_next(query &string, replacement &string, options
 	if !range_matches_query(&d.buffer.snapshot_value.visible_text, d.selection_range(), query, options) {
 		if !d.find_next(query, false, options) { return false }
 	}
+	text := d.replacement_for(d.selection_range(), query, replacement, options)
 	d.break_undo_group()
-	d.insert(replacement.clone())!
+	d.insert(text)!
 	d.break_undo_group()
 	d.find_next(query, false, options)
 	return true
+}
+
+// replacement_for is what replaces a match: the replacement as it is, or
+// for a regex Zed's expansion of its escapes and capture groups.
+pub fn (d &Document) replacement_for(range SelectionRange, query &string, replacement &string, options SearchOptions) string {
+	if !options.regex || range.end <= range.start { return replacement.clone() }
+	return regex_replacement(&d.buffer.snapshot_value.visible_text, range, query, options, replacement)
 }
 
 pub fn (mut d Document) replace_all(query &string, replacement &string, options SearchOptions) !int {
@@ -132,50 +140,53 @@ pub fn (mut d Document) replace_all(query &string, replacement &string, options 
 	found := d.matches(query, options)
 	defer { drop_owned(found) }
 	if found.len == 0 { return 0 }
-	normalized := tb.normalize_text(replacement)
-	defer { drop_owned(normalized) }
-	if !options.ignore_case && !options.regex && *query == normalized { return found.len }
+	if !options.ignore_case && !options.regex && *query == *replacement { return found.len }
 	mut edits := []tb.TextEdit{}
 	for range in found {
+		expanded := d.replacement_for(range, query, replacement, options)
+		normalized := tb.normalize_text(&expanded)
 		if (options.ignore_case || options.regex) && range.end - range.start == normalized.len {
 			original := d.buffer.snapshot_value.visible_text[range.start..range.end]
-			defer { drop_owned(original) }
 			if original == normalized { continue }
 		}
-		edits << tb.TextEdit{ range: tb.Range[int]{ start: range.start, end: range.end }, text: normalized.clone() }
+		edits << tb.TextEdit{ range: tb.Range[int]{ start: range.start, end: range.end }, text: normalized }
 	}
 	if edits.len == 0 { return found.len }
-	cursor := edits[0].range.start + normalized.len
+	cursor := edits[0].range.start + edits[0].text.len
 	d.apply_separate_edits(edits, SelectionState{ cursor: cursor, anchor: cursor })
 	return found.len
 }
 
-// replace_ranges replaces each range, sorted and apart, with the text as
+// replace_ranges replaces each range, sorted and apart, with its text as
 // one undo step, as Zed's project search replaces matches in a buffer. The
 // selection stays on the text it was on.
-pub fn (mut d Document) replace_ranges(ranges &[]SelectionRange, text &string) ! {
+pub fn (mut d Document) replace_ranges(ranges &[]SelectionRange, texts &[]string) ! {
 	if d.read_only { return error('The document is read-only.') }
-	validate_document_text(text)!
-	if ranges.len == 0 { return }
-	normalized := tb.normalize_text(text)
-	defer { drop_owned(normalized) }
+	if ranges.len == 0 || texts.len != ranges.len { return }
 	mut edits := []tb.TextEdit{}
+	mut lengths := []int{}
+	defer { drop_owned(lengths) }
 	for index in 0 .. ranges.len {
+		text := texts[index].clone()
+		validate_document_text(&text)!
 		range := ranges[index]
 		d.validate_edit_range(range.start, range.end)!
-		edits << tb.TextEdit{ range: tb.Range[int]{ start: range.start, end: range.end }, text: normalized.clone() }
+		normalized := tb.normalize_text(&text)
+		lengths << normalized.len
+		edits << tb.TextEdit{ range: tb.Range[int]{ start: range.start, end: range.end }, text: normalized }
 	}
-	cursor := shift_past_ranges(d.cursor, ranges, normalized.len)
-	anchor := shift_past_ranges(d.anchor, ranges, normalized.len)
+	cursor := shift_past_ranges(d.cursor, ranges, &lengths)
+	anchor := shift_past_ranges(d.anchor, ranges, &lengths)
 	d.apply_separate_edits(edits, SelectionState{ cursor: cursor, anchor: anchor })
 }
 
 // shift_past_ranges moves an offset by the replacements before it; one
 // inside a replaced range moves to its replacement's end.
-fn shift_past_ranges(offset int, ranges &[]SelectionRange, length int) int {
+fn shift_past_ranges(offset int, ranges &[]SelectionRange, lengths &[]int) int {
 	mut shift := 0
 	for index in 0 .. ranges.len {
 		range := ranges[index]
+		length := lengths[index]
 		if range.start >= offset { break }
 		if range.end > offset { return range.start + shift + length }
 		shift += length - (range.end - range.start)

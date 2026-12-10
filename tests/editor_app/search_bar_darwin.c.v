@@ -133,5 +133,18 @@ fn check_regex_search_bar() ! {
 	assert document.matches(&any_char, editorapp.SearchOptions{ regex: true }).len == 2
 	assert document.matches(&any_char, editorapp.SearchOptions{ regex: true, ignore_case: true, whole_word: true }).len == 3
 	assert document.matches(&unclosed, editorapp.SearchOptions{ regex: true, ignore_case: true }).len == 0
+	// Zed expands a regex replacement's groups and escapes for each match.
+	for pattern, cases in {
+		'(\\w+)=(\\d+)':      ['foo=1, BAR=22', '\$2:\$1', '1:foo, 22:BAR']
+		'(?P<key>\\w+)=\\d+': ['foo=1, bar=2', '\${key}\$\$', 'foo\$, bar\$']
+		'a(b)':                 ['ab', '[\$0|\$1|\$9|\${1}x|\$1é|\\t]', '[ab|b||bx|bé|\t]']
+		'x':                    ['x x', 'y\\ny', 'y\ny y\ny']
+	} {
+		mut replaced := editorapp.new_untitled()
+		replaced.insert(cases[0].clone())!
+		replacement := cases[1]
+		assert replaced.replace_all(&pattern, &replacement, editorapp.SearchOptions{ regex: true, ignore_case: true })! > 0, pattern
+		assert replaced.text() == cases[2], '${pattern}: ${replaced.text()}'
+	}
 	println('editor integration: regex search matches, reports invalid patterns, and wraps the query selection in brackets')
 }

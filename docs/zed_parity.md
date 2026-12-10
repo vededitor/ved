@@ -203,8 +203,13 @@ group flags, unclosed classes, bad hex and Unicode escapes); the errors
 fancy-regex leaves to the regex crate, such as a reversed class range, are
 not reported, and such a pattern just finds nothing. Matching uses V's
 regex module, which lacks lookaround, back references and named classes,
-so patterns using them find nothing, and Replace doesn't expand capture
-groups. In captures, Zed's asynchronous search and grammar loading skip
+so patterns using them find nothing. A regex replacement follows Zed's:
+`\n`, `\t` and `\\` become a newline, a tab and a backslash, then
+fancy-regex expands `$1` and `${1}` (by number, `$0` the whole match),
+`$name` and `${name}` (V's named groups are `(?P<name>...)`), and `$$`; a
+missing group expands to nothing, and an undelimited reference ends
+before its first non-ASCII character, as Zed's
+delimit_capture_references arranges. In captures, Zed's asynchronous search and grammar loading skip
 some states that fast automated typing passes through.
 
 After the path, the breadcrumbs list the outline items around the cursor,
@@ -473,8 +478,8 @@ others change in the search tab, which holds them unsaved. The search tab
 counts as unsaved while those files or a file it shows with a tab are, as
 Zed's multibuffer does: it shows the dirty dot, Cmd+S on it saves them,
 and closing it or quitting asks to save. A new search keeps them, and
-opening such a file in a tab moves the change there. zed.v replaces a
-regex match with the text as it is, without Zed's `$1` capture groups.
+opening such a file in a tab moves the change there. A regex replacement
+expands each match's groups, as in the buffer search bar.
 Include Ignored isn't implemented yet. Cmd+Shift+F on an open search tab
 returns the keyboard to the query from any field. Linux keeps
 zed.v's project search modal.

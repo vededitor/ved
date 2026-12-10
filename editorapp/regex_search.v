@@ -60,22 +60,36 @@ fn regex_range_matches(text &string, range SelectionRange, pattern &string, opti
 }
 
 // lowercase_regex_literals lowercases a pattern's letters, but not the ones
-// that name an escape such as \W or \D.
+// that name an escape such as \W or \D, a Unicode property in \p{...}, or
+// a group in (?P<name>...).
 fn lowercase_regex_literals(pattern &string) string {
 	mut out := []u8{cap: pattern.len}
-	mut escaped := false
-	for ch in pattern.bytes() {
-		if escaped {
+	mut at := 0
+	for at < pattern.len {
+		ch := (*pattern)[at]
+		if ch == `\\` && at + 1 < pattern.len {
 			out << ch
-			escaped = false
+			out << (*pattern)[at + 1]
+			at += 2
+			// A property's name runs to its brace.
+			if (*pattern)[at - 1] in [`p`, `P`] && at < pattern.len && (*pattern)[at] == `{` {
+				for at < pattern.len && (*pattern)[at] != `}` {
+					out << (*pattern)[at]
+					at++
+				}
+			}
 			continue
 		}
-		if ch == `\\` {
-			escaped = true
-			out << ch
+		rest := (*pattern)[at..]
+		if rest.starts_with('(?P<') || (rest.starts_with('(?<') && !rest.starts_with('(?<=') && !rest.starts_with('(?<!')) {
+			for at < pattern.len && (*pattern)[at] != `>` {
+				out << (*pattern)[at]
+				at++
+			}
 			continue
 		}
 		out << if ch >= `A` && ch <= `Z` { ch + 32 } else { ch }
+		at++
 	}
 	return out.bytestr()
 }
@@ -401,4 +415,105 @@ fn regex_parse_flags(re &string, at int, depth int) !RegexPiece {
 fn regex_unknown_flag(re &string, start int, end int) IError {
 	after := imin(re.len, end + regex_codepoint_len((*re)[end]))
 	return error_with_code('Unknown group flag: (?${(*re)[start..after]}', start)
+}
+
+// regex_replacement is Zed's replacement for a regex match: the template
+// with `\\`, `\n` and `\t` resolved, then fancy-regex's expansion. `$$` is a
+// dollar sign, `${name}` and `$name` a group by name or number (`$0` the
+// whole match), a missing group nothing, and another `$` itself. An
+// undelimited reference ends before its first non-ASCII character unless a
+// group has the whole name, as Zed's delimit_capture_references arranges.
+fn regex_replacement(text &string, range SelectionRange, pattern &string, options SearchOptions, template &string) string {
+	prepared := regex_template_escapes(template)
+	if !prepared.contains('$') { return prepared }
+	source := if options.ignore_case { lowercase_regex_literals(pattern) } else { pattern.clone() }
+	mut re := regex.regex_opt(source) or { return prepared }
+	hit := (*text)[range.start..range.end]
+	lowered := if options.ignore_case { hit.to_lower() } else { ''.to_owned() }
+	subject := if options.ignore_case && lowered.len == hit.len { lowered.clone() } else { hit.clone() }
+	subject_length := subject.len
+	start, end := re.match_string(subject)
+	if start != 0 || end != subject_length { return prepared }
+	mut out := []u8{cap: prepared.len}
+	mut at := 0
+	for at < prepared.len {
+		ch := prepared[at]
+		if ch != `$` {
+			out << ch
+			at++
+			continue
+		}
+		at++
+		if at < prepared.len && prepared[at] == `$` {
+			out << `$`
+			at++
+			continue
+		}
+		delimited := at < prepared.len && prepared[at] == `{`
+		name_start := if delimited { at + 1 } else { at }
+		mut name_end := name_start
+		for name_end < prepared.len {
+			character := prepared[name_end..].runes()[0] or { break }
+			if !is_word_character(character) { break }
+			name_end += character.length_in_bytes()
+		}
+		if name_end == name_start || (delimited && (name_end >= prepared.len || prepared[name_end] != `}`)) {
+			// Not a reference: the dollar sign stays.
+			out << `$`
+			continue
+		}
+		mut name := prepared[name_start..name_end]
+		if !delimited && !regex_has_group(&re, &name) {
+			mut ascii := 0
+			for ascii < name.len && name[ascii] < 0x80 { ascii++ }
+			if ascii > 0 && ascii < name.len {
+				name = name[..ascii]
+				name_end = name_start + ascii
+			}
+		}
+		out << regex_group_text(&re, &hit, &name).bytes()
+		at = if delimited { name_end + 1 } else { name_end }
+	}
+	return out.bytestr()
+}
+
+// regex_template_escapes resolves the escapes Zed allows in a replacement.
+fn regex_template_escapes(template &string) string {
+	mut out := []u8{cap: template.len}
+	mut at := 0
+	for at < template.len {
+		if (*template)[at] == `\\` && at + 1 < template.len && (*template)[at + 1] in [`\\`, `n`, `t`] {
+			out << match (*template)[at + 1] {
+				`n` { u8(`\n`) }
+				`t` { u8(`\t`) }
+				else { u8(`\\`) }
+			}
+			at += 2
+			continue
+		}
+		out << (*template)[at]
+		at++
+	}
+	return out.bytestr()
+}
+
+fn regex_has_group(re &regex.RE, name &string) bool {
+	if *name in re.group_map { return true }
+	if !name.bytes().all(it.is_digit()) { return false }
+	number := name.int()
+	return number == 0 || number <= re.group_count
+}
+
+// regex_group_text is a group's text in the match: V numbers the groups
+// from 0, fancy-regex from 1 after the whole match.
+fn regex_group_text(re &regex.RE, hit &string, name &string) string {
+	if *name in re.group_map {
+		start, end := re.get_group_bounds_by_name(*name)
+		return if start >= 0 && end >= start && end <= hit.len { (*hit)[start..end] } else { '' }
+	}
+	if name.len == 0 || !name.bytes().all(it.is_digit()) { return '' }
+	number := name.int()
+	if number == 0 { return hit.clone() }
+	start, end := re.get_group_bounds_by_id(number - 1)
+	return if start >= 0 && end >= start && end <= hit.len { (*hit)[start..end] } else { '' }
 }
