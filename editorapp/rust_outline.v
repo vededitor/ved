@@ -43,12 +43,13 @@ enum OutlineTokenKind {
 struct OutlineToken implements Copy {
 	start int
 	end   int
+	row   int
 	kind  OutlineTokenKind
 	// The index of the matching bracket, or -1.
 	partner int = -1
 }
 
-struct RustOutline {
+struct OutlineScanner {
 mut:
 	text   &string = unsafe { nil }
 	tokens []OutlineToken
@@ -56,15 +57,16 @@ mut:
 }
 
 // symbols_containing is Zed's BufferSnapshot::symbols_containing: the items
-// that touch the byte before or after the position, as a chain from the
-// outermost item inward.
+// that intersect the bytes before and after the position, as tree-sitter's
+// query range finds them, as a chain from the outermost item inward. An item
+// that ends just before the position does not intersect.
 pub fn (mut highlights SyntaxHighlights) symbols_containing(document &Document, position int) []OutlineSymbol {
 	highlights.prepare_outline(document)
 	start := imax(0, position - 1)
 	end := imin(document.len(), position + 1)
 	mut found := []OutlineExtent{}
 	for index, item in highlights.outline_items {
-		if item.end < start || item.start > end { continue }
+		if item.end <= start || item.start >= end { continue }
 		found << OutlineExtent{ start: item.start, end: item.end, index: index }
 	}
 	found.sort_with_compare(fn (a &OutlineExtent, b &OutlineExtent) int {
@@ -87,19 +89,6 @@ pub fn (mut highlights SyntaxHighlights) symbols_containing(document &Document, 
 	return symbols
 }
 
-fn (mut highlights SyntaxHighlights) prepare_outline(document &Document) {
-	highlights.prepare(document, 0)
-	if highlights.outline_ready { return }
-	highlights.outline_ready = true
-	if highlights.language != .rust { return }
-	highlights.extend_lines(document, document.line_count())
-	mut outline := RustOutline{ text: &document.buffer.snapshot_value.visible_text }
-	outline.tokens = highlights.outline_tokens(document)
-	outline.match_brackets()
-	outline.block(0, outline.tokens.len, true)
-	highlights.outline_items = outline.items
-}
-
 // outline_symbol joins an item's captures like Zed's next_outline_item: a
 // space between separate captures, each cut at the end of its first line.
 // Names that no other highlight covers are Zed's `variable`, which the
@@ -109,6 +98,8 @@ fn (highlights &SyntaxHighlights) outline_symbol(document &Document, item &Outli
 	mut text := []u8{}
 	mut kinds := []int{}
 	mut last_end := 0
+	// Languages whose highlights capture every identifier as `variable`.
+	variables := highlights.language in [.rust, .golang, .python, .javascript, .typescript, .tsx, .c, .cpp]
 	for capture in item.captures {
 		row := document.position(capture.start).row
 		end := imin(capture.end, document.line_end(row))
@@ -121,7 +112,7 @@ fn (highlights &SyntaxHighlights) outline_symbol(document &Document, item &Outli
 		first := kinds.len
 		for index in capture.start .. end {
 			text << (*source)[index]
-			kinds << if identifier_continue((*source)[index]) { int(SyntaxKind.plain) } else { -1 }
+			kinds << if variables && identifier_continue((*source)[index]) { int(SyntaxKind.plain) } else { -1 }
 		}
 		line := highlights.display_line(row)
 		for span in line {
@@ -174,14 +165,14 @@ fn (highlights &SyntaxHighlights) outline_tokens(document &Document) []OutlineTo
 					end = (*spans)[span].end
 				}
 				if (*spans)[span].kind != .comment {
-					tokens << OutlineToken{ start: at, end: line_start + end, kind: .literal }
+					tokens << OutlineToken{ start: at, end: line_start + end, row: row, kind: .literal }
 				}
 				at = line_start + end
 				continue
 			}
 			if ch == `'` && identifier_start(syntax_byte(text, at + 1)) {
 				end := identifier_end(text, at + 1)
-				tokens << OutlineToken{ start: at, end: end, kind: .lifetime }
+				tokens << OutlineToken{ start: at, end: end, row: row, kind: .lifetime }
 				at = end
 				continue
 			}
@@ -190,27 +181,27 @@ fn (highlights &SyntaxHighlights) outline_tokens(document &Document) []OutlineTo
 				if end == at + 1 && ch == `r` && syntax_byte(text, end) == `#` && identifier_start(syntax_byte(text, end + 1)) {
 					end = identifier_end(text, end + 1)
 				}
-				tokens << OutlineToken{ start: at, end: end, kind: .identifier }
+				tokens << OutlineToken{ start: at, end: end, row: row, kind: .identifier }
 				at = end
 				continue
 			}
 			if decimal_digit(ch) {
 				mut end := at + 1
 				for end < line_end && (identifier_continue((*text)[end]) || (*text)[end] == `.`) { end++ }
-				tokens << OutlineToken{ start: at, end: end, kind: .literal }
+				tokens << OutlineToken{ start: at, end: end, row: row, kind: .literal }
 				at = end
 				continue
 			}
 			next := syntax_byte(text, at + 1)
 			width := if (ch == `-` && next == `>`) || (ch == `=` && next == `>`) || (ch == `:` && next == `:`) { 2 } else { 1 }
-			tokens << OutlineToken{ start: at, end: at + width, kind: .punctuation }
+			tokens << OutlineToken{ start: at, end: at + width, row: row, kind: .punctuation }
 			at += width
 		}
 	}
 	return tokens
 }
 
-fn (mut outline RustOutline) match_brackets() {
+fn (mut outline OutlineScanner) match_brackets() {
 	mut open := []int{}
 	for index in 0 .. outline.tokens.len {
 		ch := outline.byte(index)
@@ -232,14 +223,14 @@ fn (mut outline RustOutline) match_brackets() {
 }
 
 // byte is a punctuation token's character, or 0.
-fn (outline &RustOutline) byte(index int) u8 {
+fn (outline &OutlineScanner) byte(index int) u8 {
 	if index < 0 || index >= outline.tokens.len { return 0 }
 	token := outline.tokens[index]
 	if token.kind != .punctuation || token.end != token.start + 1 { return 0 }
 	return (*outline.text)[token.start]
 }
 
-fn (outline &RustOutline) is(index int, word string) bool {
+fn (outline &OutlineScanner) is(index int, word string) bool {
 	if index < 0 || index >= outline.tokens.len { return false }
 	token := outline.tokens[index]
 	if token.end - token.start != word.len { return false }
@@ -249,18 +240,18 @@ fn (outline &RustOutline) is(index int, word string) bool {
 	return true
 }
 
-fn (outline &RustOutline) identifier(index int) bool {
+fn (outline &OutlineScanner) identifier(index int) bool {
 	return index >= 0 && index < outline.tokens.len && outline.tokens[index].kind == .identifier
 }
 
 // skip_group returns the index after a bracketed group that starts at index.
-fn (outline &RustOutline) skip_group(index int, limit int) int {
+fn (outline &OutlineScanner) skip_group(index int, limit int) int {
 	partner := outline.tokens[index].partner
 	return if partner > index && partner < limit { partner + 1 } else { limit }
 }
 
 // skip_attributes returns the index after any `#[...]` and `#![...]`.
-fn (outline &RustOutline) skip_attributes(index int, limit int) int {
+fn (outline &OutlineScanner) skip_attributes(index int, limit int) int {
 	mut at := index
 	for at < limit && outline.byte(at) == `#` {
 		bracket := if outline.byte(at + 1) == `!` { at + 2 } else { at + 1 }
@@ -272,7 +263,7 @@ fn (outline &RustOutline) skip_attributes(index int, limit int) int {
 
 // find returns the first of the given characters at this nesting level,
 // skipping bracketed groups other than the ones looked for.
-fn (outline &RustOutline) find(index int, limit int, wanted string) int {
+fn (outline &OutlineScanner) find(index int, limit int, wanted string) int {
 	mut at := index
 	for at < limit {
 		ch := outline.byte(at)
@@ -287,7 +278,7 @@ fn (outline &RustOutline) find(index int, limit int, wanted string) int {
 }
 
 // block finds the items among statements and nested blocks.
-fn (mut outline RustOutline) block(from int, to int, statements bool) {
+fn (mut outline OutlineScanner) block(from int, to int, statements bool) {
 	mut at := from
 	mut start := statements
 	for at < to {
@@ -331,7 +322,7 @@ fn (mut outline RustOutline) block(from int, to int, statements bool) {
 
 // item parses an item at index and returns the index after it, or index
 // when the tokens there do not start an item.
-fn (mut outline RustOutline) item(index int, limit int) int {
+fn (mut outline OutlineScanner) item(index int, limit int) int {
 	mut at := index
 	mut captures := []OutlineCapture{}
 	if outline.is(at, 'pub') {
@@ -402,7 +393,7 @@ fn (mut outline RustOutline) item(index int, limit int) int {
 	return index
 }
 
-fn (mut outline RustOutline) function(index int, keyword int, limit int, mut captures []OutlineCapture) int {
+fn (mut outline OutlineScanner) function(index int, keyword int, limit int, mut captures []OutlineCapture) int {
 	name := keyword + 1
 	if !outline.identifier(name) { return index }
 	captures << OutlineCapture{ start: outline.tokens[keyword].start, end: outline.tokens[keyword].end }
@@ -420,7 +411,7 @@ fn (mut outline RustOutline) function(index int, keyword int, limit int, mut cap
 
 // item_body returns the index after a struct, union, enum, trait, module,
 // type alias, constant or static, and finds the items inside it.
-fn (mut outline RustOutline) item_body(keyword int, from int, limit int) int {
+fn (mut outline OutlineScanner) item_body(keyword int, from int, limit int) int {
 	if outline.is(keyword, 'type') || outline.is(keyword, 'const') || outline.is(keyword, 'static') {
 		// Their values may hold blocks with items.
 		stop := outline.find(from, limit, ';')
@@ -453,7 +444,7 @@ fn (mut outline RustOutline) item_body(keyword int, from int, limit int) int {
 
 // split returns the ends of the comma-separated entries in a list, where
 // commas inside generic arguments do not separate.
-fn (outline &RustOutline) split(from int, to int) []int {
+fn (outline &OutlineScanner) split(from int, to int) []int {
 	mut ends := []int{}
 	mut angles := 0
 	mut at := from
@@ -472,7 +463,7 @@ fn (outline &RustOutline) split(from int, to int) []int {
 	return ends
 }
 
-fn (mut outline RustOutline) fields(from int, to int) {
+fn (mut outline OutlineScanner) fields(from int, to int) {
 	ends := outline.split(from, to)
 	mut start := from
 	for end in ends {
@@ -495,7 +486,7 @@ fn (mut outline RustOutline) fields(from int, to int) {
 	drop_owned(ends)
 }
 
-fn (mut outline RustOutline) variants(from int, to int) {
+fn (mut outline OutlineScanner) variants(from int, to int) {
 	ends := outline.split(from, to)
 	mut start := from
 	for end in ends {
@@ -524,7 +515,7 @@ fn (mut outline RustOutline) variants(from int, to int) {
 
 // implementation parses `impl<...> Trait for Type { ... }`, whose name
 // captures are the trait and the type.
-fn (mut outline RustOutline) implementation(index int, keyword int, limit int) int {
+fn (mut outline OutlineScanner) implementation(index int, keyword int, limit int) int {
 	mut at := keyword + 1
 	if outline.byte(at) == `<` { at = outline.skip_angles(at, limit) }
 	if outline.byte(at) == `!` { at++ }
@@ -569,7 +560,7 @@ fn (mut outline RustOutline) implementation(index int, keyword int, limit int) i
 	return end
 }
 
-fn (outline &RustOutline) skip_angles(index int, limit int) int {
+fn (outline &OutlineScanner) skip_angles(index int, limit int) int {
 	mut depth := 0
 	mut at := index
 	for at < limit {

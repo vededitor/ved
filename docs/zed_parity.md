@@ -61,7 +61,7 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | --- | --- | --- |
 | Title bar | Drawn by Zed: 0–34, `#dcdcdd`, 1pt border, project name, Sign In | Matches. Glyph edges differ slightly |
 | Tab bar | 35–66, `#ebebec`, navigation buttons, close button on hover | Matches on macOS. Glyph edges differ slightly |
-| Toolbar | 67–111 with breadcrumbs and editor buttons | Matches on macOS. Outline symbols in the breadcrumbs are Rust-only |
+| Toolbar | 67–111 with breadcrumbs and editor buttons | Matches on macOS. Breadcrumbs show no outline symbols for JavaScript, TypeScript, C and C++ yet |
 | First buffer line | 112, 24pt rows | Matches |
 | Gutter | Line numbers end near 58, text at 91 | Matches on macOS. Linux keeps a 64-point gutter |
 | Vertical scrollbar | 15 points with a track border, always-visible thumb and caret marker | Matches on macOS |
@@ -120,9 +120,11 @@ Selections and Editor Settings. Search opens Find; the others report that
 they are not available yet.
 
 After the path, the breadcrumbs list the outline items around the cursor,
-as Zed's `symbols_containing` finds them: the items whose range touches the
-byte before or after the cursor, from the outermost inward, where each must
-be nested in the one before. An item's text joins the context and name
+as Zed's `symbols_containing` finds them: the items whose range intersects
+the bytes before and after the cursor, from the outermost inward, where each
+must be nested in the one before. Like tree-sitter's query range, an item
+that ends just before the cursor does not count, so a blank line after an
+item shows none. An item's text joins the context and name
 captures of the language's `outline.scm` with spaces, keeping the first line
 of each, as in `impl fmt::Display for Point<T> › fn fmt`. The text uses the
 muted buffer font with the names' syntax colors; names that no other
@@ -130,11 +132,27 @@ highlight covers are Zed's `variable`, the editor foreground. Segments are
 4 points apart around a 14-point `›` in the placeholder color, and each
 segment's width is rounded up to whole points. Zed refreshes the symbols only
 when the selection changes, and a file it has just opened is not parsed by
-then, so they appear once the cursor first moves. zed.v finds Rust's items
-with a token scanner that follows Zed's Rust outline query: structs, enums
-and their variants, impls, traits, functions and signatures, `macro_rules!`
-definitions, modules, type aliases, associated types, constants, statics
-and named fields. Other languages show the path alone.
+then, so they appear once the cursor first moves. zed.v finds the items
+without a parse tree, following each language's outline query:
+
+- Rust: structs, enums and their variants, impls, traits, functions and
+  signatures, `macro_rules!` definitions, modules, type aliases, associated
+  types, constants, statics and named fields.
+- Go: type specs, functions, methods with their receivers
+  (`func (p *Point) Scale`), constant specs, package-level variables,
+  interface methods (`Area( )` when it has parameters) and struct fields;
+  a variable or field is only its name.
+- Python: classes and functions (`async def`), each to the end of its block.
+- Markdown: ATX headings (`## List`), each section running to the next
+  heading of the same or a higher level.
+- JSON and JSONC: each pair, named by its key.
+- YAML: block pairs with plain string keys, followed by a plain string value
+  (`run make build`); a value that is only an anchor or tag opens a block.
+- CSS: rule sets named by their selectors with the commas between them,
+  `@media` statements with their query, and `@import` of a string.
+
+Names that no other highlight covers are `variable` in Rust, Go and Python.
+JavaScript, TypeScript, C and C++ show the path alone.
 
 The editor's vertical scrollbar is 15 points wide and runs from the toolbar
 to the status bar. Its track has a `#eeeeee` left border, and the thumb is

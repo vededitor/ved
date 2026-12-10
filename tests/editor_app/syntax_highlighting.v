@@ -787,16 +787,56 @@ fn check_rust_outline(root &string) ! {
 	assert outline_texts(mut highlights, &document, 24, 9) == ['trait Draw', 'type Output']
 	assert outline_texts(mut highlights, &document, 27, 8) == ['macro_rules! square']
 	assert outline_texts(mut highlights, &document, 31, 11) == ['static COUNTER']
-	// Like Zed, a position touches the item that ends just before it.
-	assert outline_texts(mut highlights, &document, 5, 0) == ['pub struct Point']
-	assert outline_texts(mut highlights, &document, 26, 0) == ['trait Draw']
-	assert outline_texts(mut highlights, &document, 30, 0) == ['macro_rules! square']
+	// Like Zed, an item that ends just before the position does not count,
+	// but one that ends at it does.
+	assert outline_texts(mut highlights, &document, 5, 0) == []string{}
+	assert outline_texts(mut highlights, &document, 26, 0) == []string{}
+	assert outline_texts(mut highlights, &document, 4, 1) == ['pub struct Point']
 	// The text keeps the names' colors; uncaptured names are variables.
 	symbols := highlights.symbols_containing(&document, document.line_start(12) + 8)
 	assert symbols[0].highlights[0] == span(0, 4, .keyword)
 	assert symbols[0].highlights[1] == span(5, 8, .plain)
 	assert symbols[1].highlights == [span(0, 2, .keyword), span(3, 6, .function)]
 	println('editor integration: Rust outline items around the cursor match Zed breadcrumbs')
+}
+
+struct OutlineCase {
+	name     string
+	source   string
+	row      int
+	column   int
+	expected []string
+}
+
+// Zed's outline queries for the other languages: Python definitions,
+// Markdown sections, JSON pairs, YAML block pairs, CSS rules, media and
+// imports, and Go declarations.
+fn check_language_outlines(root &string) ! {
+	cases := [
+		OutlineCase{'a.py', 'class Point:\n    def norm(self):\n        return 1\n\nasync def main():\n    pass\n', 2, 8, ['class Point', 'def norm']},
+		OutlineCase{'a.py', 'class Point:\n    def norm(self):\n        return 1\n\nasync def main():\n    pass\n', 5, 4, ['async def main']},
+		OutlineCase{'a.md', '# A\n\ntext\n\n## B #\n\nmore\n', 6, 0, ['# A', '## B']},
+		OutlineCase{'a.json', '{\n  "a": {\n    "b": 1\n  }\n}\n', 2, 6, ['a', 'b']},
+		OutlineCase{'a.yaml', 'defaults: &d\n  adapter: postgres\nsteps:\n  - run: make # c\nversion: 1.2\n', 1, 4, ['defaults', 'adapter postgres']},
+		OutlineCase{'a.yaml', 'defaults: &d\n  adapter: postgres\nsteps:\n  - run: make # c\nversion: 1.2\n', 3, 6, ['steps', 'run make']},
+		OutlineCase{'a.yaml', 'defaults: &d\n  adapter: postgres\nsteps:\n  - run: make # c\nversion: 1.2\n', 4, 2, ['version']},
+		OutlineCase{'a.css', '@import "a.css";\n@media screen {\n  .card, p { color: red; }\n}\n', 2, 4, ['@media screen', '.card, p']},
+		OutlineCase{'a.css', '@import "a.css";\n@media screen {\n  .card, p { color: red; }\n}\n', 0, 3, ['@import "a.css"']},
+		OutlineCase{'a.css', '@import "a.css";\n@media screen {\n  .card, p { color: red; }\n}\n', 4, 0, []string{}},
+		OutlineCase{'a.go', 'package main\n\ntype Point struct {\n\tX, Y int\n}\n\nfunc (p *Point) Scale() {\n\tx := 1\n}\n\nvar a, b int\n', 3, 1, ['type Point', 'X']},
+		OutlineCase{'a.go', 'package main\n\ntype Point struct {\n\tX, Y int\n}\n\nfunc (p *Point) Scale() {\n\tx := 1\n}\n\nvar a, b int\n', 7, 1, ['func (p *Point) Scale']},
+		OutlineCase{'a.go', 'package main\n\ntype Point struct {\n\tX, Y int\n}\n\nfunc (p *Point) Scale() {\n\tx := 1\n}\n\nvar a, b int\n', 10, 7, ['var b']},
+		OutlineCase{'b.go', 'package main\n\ntype Shape interface {\n\tArea(x int) float64\n}\n', 3, 2, ['type Shape', 'Area( )']},
+	]
+	for case in cases {
+		path := os.join_path(*root, case.name)
+		os.write_file(path, case.source)!
+		document := editorapp.open_document(path.clone())!
+		mut highlights := editorapp.SyntaxHighlights{}
+		texts := outline_texts(mut highlights, &document, case.row, case.column)
+		assert texts == case.expected, '${case.name} ${case.row}:${case.column}: ${texts}'
+	}
+	println('editor integration: Python, Markdown, JSON, YAML, CSS and Go outline items match Zed breadcrumbs')
 }
 
 fn outline_texts(mut highlights editorapp.SyntaxHighlights, document &editorapp.Document, row int, column int) []string {
