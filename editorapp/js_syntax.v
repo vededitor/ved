@@ -46,6 +46,10 @@ const js_block = u8(`b`)
 const js_group = u8(`g`)
 const js_type_args = u8(`a`)
 const js_substitution = u8(`s`)
+// JSX: an element's children, and expressions in children and attributes.
+const js_children = u8(`j`)
+const js_child_expression = u8(`x`)
+const js_attribute_expression = u8(`y`)
 
 // What the previous significant token was.
 enum JsPrevious {
@@ -203,7 +207,7 @@ fn js_matching_paren(line &string, open int, end int) int {
 
 // js_line returns a JavaScript or TypeScript line's lexical spans and appends
 // its color tokens.
-fn js_line(line &string, line_start int, typescript bool, mut state LineSyntaxState, mut block_comments []SelectionRange,
+fn js_line(line &string, line_start int, typescript bool, jsx bool, mut state LineSyntaxState, mut block_comments []SelectionRange,
 	mut quoted_ranges []QuotedRange, mut tokens []SyntaxSpan) []SyntaxSpan {
 	mut spans := []SyntaxSpan{}
 	mut end := line.len
@@ -223,12 +227,27 @@ fn js_line(line &string, line_start int, typescript bool, mut state LineSyntaxSt
 	}
 	for at < end {
 		ch := (*line)[at]
+		if jsx && state.js_jsx_tag {
+			at = js_jsx_tag(line, line_start, at, end, mut state, mut spans, mut tokens, mut quoted_ranges)
+			if !state.js_jsx_tag && state.js_frame() !in [js_children, js_attribute_expression] { previous = .value }
+			continue
+		}
+		if jsx && state.js_frame() == js_children {
+			at = js_jsx_children(line, at, end, mut state, mut tokens)
+			if state.js_frame() !in [js_children, js_child_expression] && !state.js_jsx_tag { previous = .value }
+			continue
+		}
 		if ch == ` ` || ch == `\t` {
 			at++
 			continue
 		}
 		start := at
 		next_byte := js_byte(line, at + 1, end)
+		if jsx && ch == `<` && previous !in [.value, .dot, .member_name, .type_name, .function_name]
+			&& (identifier_start(next_byte) || next_byte == `>`) && !(typescript && state.js_type) {
+			at = js_jsx_open(line, at, end, mut state, mut tokens)
+			continue
+		}
 		if ch == `/` && next_byte == `/` {
 			spans << SyntaxSpan{ start: at, end: end, kind: .comment }
 			break
@@ -299,6 +318,13 @@ fn js_line(line &string, line_start int, typescript bool, mut state LineSyntaxSt
 		}
 		if ch in [`)`, `]`, `}`] {
 			frame := state.js_pop()
+			if frame in [js_child_expression, js_attribute_expression] {
+				tokens << SyntaxSpan{ start: at, end: at + 1, kind: .punctuation }
+				at++
+				// An attribute's expression returns to its tag.
+				if frame == js_attribute_expression { state.js_jsx_tag = true }
+				continue
+			}
 			if frame == js_substitution {
 				tokens << SyntaxSpan{ start: at, end: at + 1, kind: .punctuation_special }
 				at = js_template(line, line_start, at + 1, end, mut state, mut spans, mut tokens, mut quoted_ranges)
@@ -569,7 +595,9 @@ fn js_identifier(line &string, start int, end int, line_end int, typescript bool
 	}
 	if frame == js_params && previous == .catch_keyword { kind = .property }
 	// Types.
-	if previous in [.class_keyword, .type_keyword, .interface_keyword] || (in_type && !after_dot) {
+	// Member names in object types are properties.
+	if previous in [.class_keyword, .type_keyword, .interface_keyword]
+		|| (in_type && !after_dot && !(member_start && frame == js_type_body)) {
 		kind = .type_name
 	}
 	if state.js_header == 1 && previous == .extends_keyword { kind = .type_name }
@@ -871,4 +899,123 @@ fn js_regex_tokens(line &string, start int, end int, mut tokens []SyntaxSpan) {
 		tokens << SyntaxSpan{ start: start + run, end: start + next, kind: kind }
 		run = next
 	}
+}
+
+// js_jsx_open highlights `<Name` or a fragment's `<>` and enters the tag.
+fn js_jsx_open(line &string, open int, end int, mut state LineSyntaxState, mut tokens []SyntaxSpan) int {
+	if js_byte(line, open + 1, end) == `>` {
+		tokens << SyntaxSpan{ start: open, end: open + 2, kind: .punctuation }
+		state.js_push(js_children)
+		return open + 2
+	}
+	tokens << SyntaxSpan{ start: open, end: open + 1, kind: .punctuation }
+	state.js_jsx_tag = true
+	return js_jsx_name(line, open + 1, end, mut tokens)
+}
+
+// js_jsx_name highlights a tag name such as `div` or `UI.Button` in Zed's
+// tag color.
+fn js_jsx_name(line &string, from int, end int, mut tokens []SyntaxSpan) int {
+	mut at := from
+	for at < end {
+		mut name_end := at
+		for name_end < end && (identifier_continue((*line)[name_end]) || (*line)[name_end] in [`-`, `:`, `$`]) { name_end++ }
+		if name_end == at { return at }
+		tokens << SyntaxSpan{ start: at, end: name_end, kind: .attribute }
+		if name_end < end && (*line)[name_end] == `.` {
+			tokens << SyntaxSpan{ start: name_end, end: name_end + 1, kind: .punctuation }
+			at = name_end + 1
+			continue
+		}
+		return name_end
+	}
+	return at
+}
+
+// js_jsx_tag highlights a tag's attributes up to its `>` or `/>`.
+fn js_jsx_tag(line &string, line_start int, from int, end int, mut state LineSyntaxState, mut spans []SyntaxSpan,
+	mut tokens []SyntaxSpan, mut quoted_ranges []QuotedRange) int {
+	mut at := from
+	for at < end {
+		ch := (*line)[at]
+		if ch == ` ` || ch == `\t` {
+			at++
+			continue
+		}
+		if ch == `/` && js_byte(line, at + 1, end) == `>` {
+			tokens << SyntaxSpan{ start: at, end: at + 2, kind: .punctuation }
+			state.js_jsx_tag = false
+			return at + 2
+		}
+		if ch == `>` {
+			tokens << SyntaxSpan{ start: at, end: at + 1, kind: .punctuation }
+			state.js_jsx_tag = false
+			state.js_push(js_children)
+			return at + 1
+		}
+		if ch == `{` {
+			tokens << SyntaxSpan{ start: at, end: at + 1, kind: .punctuation }
+			state.js_jsx_tag = false
+			state.js_push(js_attribute_expression)
+			return at + 1
+		}
+		if ch == `"` || ch == `'` {
+			at = js_string(line, line_start, at, end, mut spans, mut tokens, mut quoted_ranges)
+			continue
+		}
+		if ch == `=` {
+			tokens << SyntaxSpan{ start: at, end: at + 1, kind: .punctuation }
+			at++
+			continue
+		}
+		if identifier_start(ch) || ch == `$` {
+			mut name_end := at
+			for name_end < end && (identifier_continue((*line)[name_end]) || (*line)[name_end] in [`-`, `:`, `$`]) { name_end++ }
+			tokens << SyntaxSpan{ start: at, end: name_end, kind: .attribute }
+			at = name_end
+			continue
+		}
+		at++
+	}
+	return at
+}
+
+// js_jsx_children scans an element's text up to an expression or a tag.
+// Text is plain; character references use `string.special`.
+fn js_jsx_children(line &string, from int, end int, mut state LineSyntaxState, mut tokens []SyntaxSpan) int {
+	mut at := from
+	for at < end {
+		ch := (*line)[at]
+		if ch == `{` {
+			tokens << SyntaxSpan{ start: at, end: at + 1, kind: .punctuation }
+			state.js_push(js_child_expression)
+			return at + 1
+		}
+		if ch == `<` {
+			if js_byte(line, at + 1, end) == `/` {
+				// A closing tag ends the element.
+				tokens << SyntaxSpan{ start: at, end: at + 2, kind: .punctuation }
+				mut pos := js_jsx_name(line, at + 2, end, mut tokens)
+				for pos < end && (*line)[pos] in [` `, `\t`] { pos++ }
+				if pos < end && (*line)[pos] == `>` {
+					tokens << SyntaxSpan{ start: pos, end: pos + 1, kind: .punctuation }
+					pos++
+				}
+				state.js_pop()
+				return pos
+			}
+			return js_jsx_open(line, at, end, mut state, mut tokens)
+		}
+		if ch == `&` {
+			mut close := at + 1
+			for close < end && close - at < 10 && ((*line)[close].is_alnum() || (*line)[close] == `#`) { close++ }
+			if close < end && (*line)[close] == `;` && close > at + 1 {
+				tokens << SyntaxSpan{ start: at, end: close + 1, kind: .number }
+				at = close + 1
+				continue
+			}
+		}
+		at++
+	}
+	return at
 }

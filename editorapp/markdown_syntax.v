@@ -81,8 +81,9 @@ fn markdown_line(line &string, line_start int, mut state LineSyntaxState, mut fe
 		if state.fence_language == .golang {
 			return go_line(line, line_start, mut fence, mut block_comments, mut quoted_ranges, mut tokens)
 		}
-		if state.fence_language in [.javascript, .typescript] {
-			return js_line(line, line_start, state.fence_language == .typescript, mut fence, mut block_comments,
+		if state.fence_language in [.javascript, .typescript, .tsx] {
+			return js_line(line, line_start, state.fence_language != .javascript, state.fence_language != .typescript,
+				mut fence, mut block_comments,
 				mut quoted_ranges, mut tokens)
 		}
 		return highlight_line(line, line_start, state.fence_language, mut fence, mut block_comments, mut quoted_ranges,
@@ -184,7 +185,8 @@ fn fence_language(info string) SourceLanguage {
 		'v', 'vlang' { .vlang }
 		'python', 'py' { .python }
 		'javascript', 'js', 'jsx' { .javascript }
-		'typescript', 'ts', 'tsx' { .typescript }
+		'typescript', 'ts' { .typescript }
+		'tsx' { .tsx }
 		'go', 'golang' { .golang }
 		'sh', 'bash', 'shell', 'zsh' { .shell }
 		'yaml', 'yml' { .yaml }

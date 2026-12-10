@@ -162,6 +162,7 @@ fn main() {
 	check_markdown_inline(&root) or { panic(err) }
 	check_python_highlights(&root) or { panic(err) }
 	check_typescript_highlights(&root) or { panic(err) }
+	check_jsx_highlights(&root) or { panic(err) }
 	check_go_highlights(&root) or { panic(err) }
 	check_yaml_highlights(&root) or { panic(err) }
 	check_css_highlights(&root) or { panic(err) }

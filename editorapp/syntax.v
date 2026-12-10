@@ -55,6 +55,7 @@ enum SourceLanguage {
 	python
 	javascript
 	typescript
+	tsx
 	golang
 	yaml
 	css
@@ -134,6 +135,7 @@ mut:
 	js_importing     bool
 	js_type_import   bool
 	js_ternary       int
+	js_jsx_tag       bool
 	// Go: open comments and raw strings, and the bracket frames.
 	go_comment       bool
 	go_comment_start int
@@ -216,7 +218,8 @@ fn source_language(path &string) SourceLanguage {
 		'.md', '.markdown', '.mdx' { .markdown }
 		'.py', '.pyi' { .python }
 		'.js', '.jsx', '.mjs', '.cjs' { .javascript }
-		'.ts', '.tsx', '.mts', '.cts' { .typescript }
+		'.ts', '.mts', '.cts' { .typescript }
+		'.tsx' { .tsx }
 		'.go' { .golang }
 		'.yaml', '.yml' { .yaml }
 		'.css' { .css }
@@ -272,8 +275,9 @@ fn (mut highlights SyntaxHighlights) extend_lines(document &Document, end_row in
 			}
 			highlights.state.markdown_setext_rows = 0
 			highlights.fence_rows << if fenced && highlights.state.fence != 0 { highlights.state.fence_language } else { SourceLanguage.plain }
-		} else if highlights.language in [.javascript, .typescript] {
-			highlights.lines << js_line(&line, document.line_start(row), highlights.language == .typescript,
+		} else if highlights.language in [.javascript, .typescript, .tsx] {
+			highlights.lines << js_line(&line, document.line_start(row), highlights.language != .javascript,
+				highlights.language != .typescript,
 				mut highlights.state, mut highlights.block_comments, mut highlights.quoted_ranges, mut tokens)
 		} else if highlights.language in [.c, .cpp] {
 			highlights.lines << c_line(&line, document.line_start(row), highlights.language == .cpp, mut highlights.state,
@@ -424,7 +428,7 @@ fn is_keyword(word &string, language SourceLanguage) bool {
 		.vlang { *word in v_keywords }
 		.rust { *word in rust_keywords }
 		.json { *word in ['true', 'false', 'null'] }
-		.plain, .markdown, .python, .javascript, .typescript, .golang, .yaml, .css, .diff, .shell, .c, .cpp { false }
+		.plain, .markdown, .python, .javascript, .typescript, .tsx, .golang, .yaml, .css, .diff, .shell, .c, .cpp { false }
 	}
 }
 

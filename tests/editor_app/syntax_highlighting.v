@@ -576,6 +576,56 @@ struct CSource {
 	checks [][]int
 }
 
+// JSX in TSX and JavaScript files follows Zed's queries: tags and
+// attributes in the tag color, plain text, character references and
+// expressions in braces.
+fn check_jsx_highlights(root &string) ! {
+	path := os.join_path(*root, 'highlights.tsx')
+	os.write_file(path, 'type Props = { title: string };\nexport function App({ title }: Props) {\n  return (\n    <div className="app" data-id={count}>\n      <Header title={title} onClick={() => alert("hi")} />\n      <UI.Button disabled>Save &amp; go</UI.Button>\n      <>{count > 0 && <p>Total</p>}</>\n    </div>\n  );\n}\nconst less = a < b;\n')!
+	document := editorapp.open_document(path.clone())!
+	mut highlights := editorapp.SyntaxHighlights{}
+	highlights.prepare(&document, document.line_count())
+	checks := [
+		[0, 15, int(editorapp.SyntaxKind.property)],
+		[0, 22, int(editorapp.SyntaxKind.type_name)],
+		[3, 4, int(editorapp.SyntaxKind.punctuation)],
+		[3, 5, int(editorapp.SyntaxKind.attribute)],
+		[3, 9, int(editorapp.SyntaxKind.attribute)],
+		[3, 18, int(editorapp.SyntaxKind.punctuation)],
+		[3, 19, int(editorapp.SyntaxKind.string_literal)],
+		[3, 25, int(editorapp.SyntaxKind.attribute)],
+		[3, 33, int(editorapp.SyntaxKind.punctuation)],
+		[3, 34, int(editorapp.SyntaxKind.plain)],
+		[3, 40, int(editorapp.SyntaxKind.punctuation)],
+		[4, 7, int(editorapp.SyntaxKind.attribute)],
+		[4, 28, int(editorapp.SyntaxKind.attribute)],
+		[4, 40, int(editorapp.SyntaxKind.operator)],
+		[4, 43, int(editorapp.SyntaxKind.function)],
+		[4, 56, int(editorapp.SyntaxKind.punctuation)],
+		[5, 7, int(editorapp.SyntaxKind.attribute)],
+		[5, 9, int(editorapp.SyntaxKind.punctuation)],
+		[5, 10, int(editorapp.SyntaxKind.attribute)],
+		[5, 17, int(editorapp.SyntaxKind.attribute)],
+		[5, 26, int(editorapp.SyntaxKind.plain)],
+		[5, 31, int(editorapp.SyntaxKind.number)],
+		[5, 39, int(editorapp.SyntaxKind.punctuation)],
+		[6, 6, int(editorapp.SyntaxKind.punctuation)],
+		[6, 17, int(editorapp.SyntaxKind.number)],
+		[6, 19, int(editorapp.SyntaxKind.operator)],
+		[6, 23, int(editorapp.SyntaxKind.attribute)],
+		[6, 25, int(editorapp.SyntaxKind.plain)],
+		[6, 35, int(editorapp.SyntaxKind.punctuation)],
+		[7, 6, int(editorapp.SyntaxKind.attribute)],
+		[8, 2, int(editorapp.SyntaxKind.punctuation)],
+		[10, 15, int(editorapp.SyntaxKind.operator)],
+	]
+	for check in checks {
+		kind := kind_at(&highlights, check[0], check[1])
+		assert int(kind) == check[2], 'row ${check[0]} column ${check[1]}: ${kind} in ${highlights.display_line(check[0])}'
+	}
+	println('editor integration: JSX highlights follow Zed captures')
+}
+
 // Rust follows Zed's highlight captures: functions, types, constants,
 // operators, punctuation, fields, parameters and attributes.
 fn check_rust_highlights(root &string) ! {
