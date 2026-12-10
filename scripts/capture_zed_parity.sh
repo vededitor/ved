@@ -12,7 +12,9 @@ set -euo pipefail
 # ZED_PARITY_FIXTURE selects the project folder and ZED_PARITY_FILE the file
 # to open in it, README.md by default. ZED_PARITY_APPEARANCE=dark captures
 # both editors in the dark system appearance. ZED_PARITY_KEYS posts key
-# presses before the capture, such as "shift+down*2 shift+end".
+# presses before the capture, such as "shift+down*2 shift+end". ZED_PARITY_MOUSE
+# moves the pointer to x,y in window points, as in "880,150", and
+# ZED_PARITY_CLICK=1 clicks there.
 cd "$(dirname "$0")/.."
 zed_app="${1:-build/macos-reference/Zed.app}"
 editor="${2:-build/zed-editor}"
@@ -70,7 +72,7 @@ capture() {
     local output="$1" delay="$2"
     shift 2
     DYLD_INSERT_LIBRARIES="$out/libmetalgrab.dylib" ZG_OUT="$output" ZG_DELAY="$delay" \
-        ZG_SIZE="$size" ZG_QUIT=1 ZG_APPEARANCE="${ZED_PARITY_APPEARANCE:-}" ZG_KEYS="${ZED_PARITY_KEYS:-}" "$@" 2>&1 | grep '^metalgrab:' || true
+        ZG_SIZE="$size" ZG_QUIT=1 ZG_APPEARANCE="${ZED_PARITY_APPEARANCE:-}" ZG_KEYS="${ZED_PARITY_KEYS:-}" ZG_MOUSE="${ZED_PARITY_MOUSE:-}" ZG_CLICK="${ZED_PARITY_CLICK:-}" "$@" 2>&1 | grep '^metalgrab:' || true
     [[ -f "$output" ]] || { printf 'No capture written to %s\n' "$output" >&2; return 1; }
 }
 rm -f "$out/zed.png" "$out/zed-v.png"

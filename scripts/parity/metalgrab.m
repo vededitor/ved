@@ -3,6 +3,10 @@
 // DYLD_INSERT_LIBRARIES. It needs no screen-recording permission. Settings:
 //   ZG_OUT=path.png ZG_DELAY=seconds ZG_SIZE=1000x700 ZG_QUIT=1 ZG_APPEARANCE=dark
 //   ZG_KEYS="shift+down*2 shift+end" posts key presses two seconds before the capture.
+//   ZG_MOUSE="x,y" moves the pointer to a point in window points, from the top
+//   left, two seconds before the capture; ZG_CLICK=1 also clicks there. The
+//   views are then displayed, since Zed draws only while its display link
+//   runs, which macOS pauses for a window in the background.
 #import <AppKit/AppKit.h>
 #import <ImageIO/ImageIO.h>
 #import <Metal/Metal.h>
@@ -120,6 +124,31 @@ static void post_key(NSString *spec) {
     }
 }
 
+// post_mouse moves the pointer over the window's content by calling its view
+// directly, as post_key does for keys.
+static void post_mouse(double x, double y) {
+    NSWindow *window = main_window();
+    NSView *view = window.contentView;
+    NSPoint point = NSMakePoint(x, view.bounds.size.height - y);
+    NSEvent *event = [NSEvent mouseEventWithType:NSEventTypeMouseMoved location:point modifierFlags:0
+                                       timestamp:NSProcessInfo.processInfo.systemUptime
+                                    windowNumber:window.windowNumber context:nil eventNumber:0 clickCount:0
+                                        pressure:0];
+    NSView *target = [view hitTest:point] ?: view;
+    [target mouseMoved:event];
+    const char *click_setting = getenv("ZG_CLICK");
+    if (click_setting && *click_setting) {
+        for (NSEventType type = NSEventTypeLeftMouseDown; ; type = NSEventTypeLeftMouseUp) {
+            NSEvent *click = [NSEvent mouseEventWithType:type location:point modifierFlags:0
+                                               timestamp:NSProcessInfo.processInfo.systemUptime
+                                            windowNumber:window.windowNumber context:nil eventNumber:0 clickCount:1
+                                                pressure:1];
+            if (type == NSEventTypeLeftMouseDown) [target mouseDown:click]; else [target mouseUp:click];
+            if (type == NSEventTypeLeftMouseUp) break;
+        }
+    }
+}
+
 // post_keys posts space-separated presses; "key*3" repeats one.
 static void post_keys(const char *keys) {
     for (NSString *token in [@(keys) componentsSeparatedByString:@" "]) {
@@ -160,8 +189,9 @@ __attribute__((constructor)) static void install(void) {
                 window.backingScaleFactor);
     });
     const char *keys = getenv("ZG_KEYS");
-    if (keys && *keys) {
-        char *copy = strdup(keys);
+    const char *pointer = getenv("ZG_MOUSE");
+    if ((keys && *keys) || (pointer && *pointer)) {
+        char *copy = strdup(keys ? keys : "");
         // Activation is asynchronous, so activate a second before typing.
         Method key = class_getInstanceMethod([NSWindow class], @selector(isKeyWindow));
         original_is_key = (void *)method_getImplementation(key);
@@ -184,11 +214,28 @@ __attribute__((constructor)) static void install(void) {
                 }
             }
         });
-        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)((delay - 2) * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)((delay - 2.5) * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
             post_keys(copy);
             NSWindow *window = main_window();
             fprintf(stderr, "metalgrab: posted %s active %d key %d\n", copy, NSApp.isActive, window.isKeyWindow);
         });
+    }
+    const char *mouse = getenv("ZG_MOUSE");
+    double mouse_x = 0, mouse_y = 0;
+    if (mouse && sscanf(mouse, "%lf,%lf", &mouse_x, &mouse_y) == 2) {
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)((delay - 2) * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+            post_mouse(mouse_x, mouse_y);
+            fprintf(stderr, "metalgrab: moved the pointer to %.0f,%.0f\n", mouse_x, mouse_y);
+        });
+        for (int i = 1; i <= 4; i++) {
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)((delay - 2 + i * 0.3) * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                NSView *view = [main_window().contentView hitTest:NSMakePoint(10, 10)] ?: main_window().contentView;
+                [view.layer setNeedsDisplay];
+                [view setNeedsDisplay:YES];
+                [view displayIfNeeded];
+                if ([view respondsToSelector:@selector(displayLayer:)]) [(id)view displayLayer:view.layer];
+            });
+        }
     }
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(delay * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
         write_png(last_texture, path);
