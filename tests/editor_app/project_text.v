@@ -5,6 +5,7 @@ import editorapp
 import editorplatform as platform
 import editorui
 import os
+import time
 
 fn find_project_text(mut editor editorui.Editor, query string) {
 	send(mut editor, `f`, platform.mod_control | platform.mod_shift, ''.to_owned())
@@ -513,4 +514,38 @@ fn check_project_search_replace(root &string) ! {
 		assert editor.document().is_dirty() && os.read_file(closed)! == 'cow dog cow\nconcow cow\n'
 	}
 	println('editor integration: project replace replaces the selected match or every match and saves from the search tab')
+	check_project_search_ignored(root)!
+}
+
+// check_project_search_ignored follows Zed's search, which leaves the files
+// Git ignores until the filter row's Include Ignored is on.
+fn check_project_search_ignored(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'project search ignored')
+		os.mkdir_all(os.join_path(project, 'build'))!
+		if !init_project_test_repository(&project)! { return }
+		os.write_file(os.join_path(project, '.gitignore'), 'build/\n')!
+		os.write_file(os.join_path(project, 'main.txt'), 'needle\n')!
+		ignored := os.join_path(project, 'build', 'out.txt')
+		os.write_file(ignored, 'needle\n')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		deadline := time.sys_mono_now() + 4 * time.second
+		for !editor.project_ignores(os.real_path(ignored)) && time.sys_mono_now() < deadline {
+			editor.run_step()!
+		}
+		assert editor.project_ignores(os.real_path(ignored))
+		find_project_text(mut editor, 'needle')
+		assert editor.project_match_paths() == ['main.txt']
+		send(mut editor, `j`, platform.mod_super | platform.mod_shift, '')
+		editor.frame()!
+		x, y := editor.search_tab_include_ignored_point()
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: x, y: y })!
+		editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: x, y: y })!
+		settle_project_search(mut editor)
+		assert editor.search_tab_options().include_ignored
+		assert editor.project_match_paths() == ['build/out.txt', 'main.txt']
+		editor.frame()!
+	}
+	println('editor integration: project search leaves Git-ignored files until Include Ignored is on')
 }

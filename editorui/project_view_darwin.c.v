@@ -1116,7 +1116,12 @@ fn (mut editor Editor) press_search_view_bar(x f64, y f64) ! {
 			return
 		}
 		if in_search_button(x, y, layout.modes_left + search_button_pitch, filter_center) {
-			editor.report('Including ignored files is not available yet.')
+			editor.project_search_options = editorapp.SearchOptions{
+				...editor.project_search_options
+				include_ignored: !editor.project_search_options.include_ignored
+			}
+			editor.restart_project_search()
+			editor.needs_redraw = true
 			return
 		}
 	}
@@ -1368,7 +1373,8 @@ fn (mut editor Editor) draw_search_view_filters(layout SearchBarLayout) ! {
 		drop_owned(text)
 	}
 	editor.draw_search_button(.folder_search, layout.modes_left, center, editor.project_search.open_only, true)!
-	editor.draw_search_button(.file_ignored, layout.modes_left + search_button_pitch, center, false, true)!
+	editor.draw_search_button(.file_ignored, layout.modes_left + search_button_pitch, center,
+		editor.project_search_options.include_ignored, true)!
 }
 
 // Zed's empty search tab: a Large heading, then the landing page's hint and
@@ -1480,6 +1486,18 @@ fn (mut editor Editor) draw_search_view_empty() ! {
 		top += search_landing_button_height + search_landing_gap
 	}
 }
+
+// search_tab_include_ignored_point is the window point at the middle of
+// the filter row's Include Ignored button, for tests.
+pub fn (editor &Editor) search_tab_include_ignored_point() (f64, f64) {
+	layout := editor.search_view_layout()
+	return layout.modes_left + search_button_pitch + search_button_size / 2,
+		title_bar_band + layout.center + editor.search_view_row_offset(2)
+}
+
+// project_ignores reports whether the project's Git status ignores a path,
+// for tests.
+pub fn (editor &Editor) project_ignores(path string) bool { return editor.project.tree.git_status(&path) == .ignored }
 
 // search_tab_unsaved reports whether the search tab has unsaved changes,
 // for tests.

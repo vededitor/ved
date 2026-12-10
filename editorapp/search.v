@@ -13,6 +13,8 @@ pub mut:
 	whole_word  bool
 	ignore_case bool
 	regex       bool
+	// Project search only: whether to search the files Git ignores.
+	include_ignored bool
 }
 
 fn matching_ranges(original &string, text &string, query &string, spans &[]FoldedSpan, whole_word bool, limit int) []SelectionRange {

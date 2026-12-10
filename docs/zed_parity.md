@@ -480,7 +480,11 @@ Zed's multibuffer does: it shows the dirty dot, Cmd+S on it saves them,
 and closing it or quitting asks to save. A new search keeps them, and
 opening such a file in a tab moves the change there. A regex replacement
 expands each match's groups, as in the buffer search bar.
-Include Ignored isn't implemented yet. Cmd+Shift+F on an open search tab
+As in Zed, the search leaves the files Git ignores, open or not, until
+the filter row's Include Ignored is on; it takes the accent color then,
+and the option holds with the row hidden. zed.v knows a file is ignored
+from the project's Git status, so a search before that scan finishes
+can still list them. Cmd+Shift+F on an open search tab
 returns the keyboard to the query from any field. Linux keeps
 zed.v's project search modal.
 

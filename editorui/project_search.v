@@ -219,6 +219,14 @@ fn (mut editor Editor) adopt_search_buffer(index int) {
 	editor.project_search.buffers.delete(buffer)
 }
 
+// project_search_skips_ignored reports whether the search leaves a file
+// because Git ignores it, as Zed's does, open or not, until Include Ignored
+// is on. The project's Git status tells, once its scan has run.
+fn (editor &Editor) project_search_skips_ignored(path &string) bool {
+	if editor.project_search_options.include_ignored { return false }
+	return editor.project.tree.git_status(path) == .ignored
+}
+
 // project_search_error is Zed's message for a regex query that doesn't
 // parse, or ''.
 fn (editor &Editor) project_search_error() string {
@@ -262,6 +270,7 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 		defer { drop_owned(relative) }
 		editor.project_search.seen[relative.clone()] = true
 		if !editor.project_search.included(&relative) { return true }
+		if editor.project_search_skips_ignored(&editor.tabs[index].document.path) { return true }
 		editor.tabs[index].document.search_project_buffer(&relative, query, project_search_limit,
 			mut editor.project_search.matches, editor.project_search_options)
 		return true
@@ -285,6 +294,7 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 	// Only Search Open Files leaves the files no tab has open.
 	if editor.project_search.open_only && editor.project_search.filters { return true }
 	if !editor.project_search.included(&relative) { return true }
+	if editor.project_search_skips_ignored(&target) { return true }
 	// A file with replacements not yet saved is searched as it is now.
 	if buffer := editor.unsaved_search_buffer(&relative) {
 		editor.project_search.buffers[buffer].document.search_project_buffer(&relative, query, project_search_limit,
