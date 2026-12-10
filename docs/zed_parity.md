@@ -412,7 +412,7 @@ ProjectSearchBar: Collapse All, the query input from 38 points (the toolbar
 padding and the 20-point button), its case, whole word and regex options,
 then Toggle Filters and Toggle Replace in the mode column's 256 points, and
 after a divider the previous and next arrows and the `1/6` count in the
-disabled color. The body is a multibuffer of the results, searched as the
+disabled color, or `0/0` in the text color without a match. The body is a multibuffer of the results, searched as the
 query changes. Files come in path order, compared by component, each under
 a buffer header: 4 points inside two rows, a rounded box in the subheader
 color with the fold chevron, the file name and its directory in the buffer

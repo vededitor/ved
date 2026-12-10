@@ -653,7 +653,7 @@ fn (mut editor Editor) draw_search_view_bar() ! {
 	defer { drop_owned(label) }
 	// Zed draws the count in the disabled color while a match is active.
 	editor.window.draw_ui_text(&label, divider + 7 + 2 * search_button_size + 8, center - search_count_top,
-		search_count_size, theme.text_placeholder)!
+		search_count_size, if navigation { theme.text_placeholder } else { theme.foreground })!
 }
 
 fn (mut editor Editor) draw_search_view_results() ! {
