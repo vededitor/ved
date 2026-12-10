@@ -7,6 +7,7 @@ import math
 import editorplatform
 
 pub fn (mut editor Editor) frame() ! {
+	$if macos { editor.sync_search_view_focus() }
 	editor.reveal_folded_caret()
 	if editor.follow_cursor { editor.ensure_visible()! }
 	$if macos {
@@ -22,6 +23,12 @@ pub fn (mut editor Editor) frame() ! {
 	window_title := 'Zed V — ' + title
 	if !editor.window.is_headless() { editor.window.set_title(&window_title)! }
 	editor.draw_tabs()!
+	$if macos {
+		if editor.search_view_active() {
+			editor.draw_search_view_frame()!
+			return
+		}
+	}
 	editor.draw_toolbar()!
 	editor.window.fill_rect(editorplatform.Rect{ x: editor.editor_left(), y: editor.text_view_top() - 1,
 		width: editor.editor_right() - editor.editor_left(), height: 1 }, editor.theme.border_variant)!

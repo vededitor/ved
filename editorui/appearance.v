@@ -37,6 +37,9 @@ struct EditorTheme implements Copy {
 	matched            editorplatform.Color = editorplatform.Color{ r: 0.36, g: 0.29, b: 0.12 }
 	// Zed's search.active_match_background.
 	active_match       editorplatform.Color = editorplatform.Color{ r: 0.36, g: 0.29, b: 0.12 }
+	// Zed's editor.document_highlight.read_background, which marks other
+	// occurrences of the selected text.
+	occurrence         editorplatform.Color = editorplatform.Color{ r: 0.45, g: 0.68, b: 0.91, a: 0.1 }
 	bracket_highlight  editorplatform.Color = editorplatform.Color{ r: 0.23, g: 0.39, b: 0.44 }
 	warning_color      editorplatform.Color = editorplatform.Color{ r: 0.93, g: 0.68, b: 0.35 }
 	icon_disabled      editorplatform.Color = editorplatform.Color{ r: 0.44, g: 0.45, b: 0.48 }
@@ -117,6 +120,7 @@ fn macos_editor_theme(dark bool) EditorTheme {
 			text_selection: rgba(0x74ade83d)
 			matched: rgba(0x74ade866)
 			active_match: rgba(0xe8af7466)
+			occurrence: rgba(0x74ade81a)
 			bracket_highlight: rgba(0x74ade81a)
 			warning_color: rgba(0xdec184ff)
 			icon_disabled: rgba(0x878a98ff)
@@ -183,6 +187,7 @@ fn macos_editor_theme(dark bool) EditorTheme {
 		text_selection: rgba(0x5c78e23d)
 		matched: rgba(0x5c79e266)
 		active_match: rgba(0xd0a92366)
+		occurrence: rgba(0x5c78e225)
 		bracket_highlight: rgba(0x5c78e225)
 		warning_color: rgba(0xa48819ff)
 		icon_disabled: rgba(0x7e8086ff)

@@ -22,6 +22,9 @@ pub fn (editor &Editor) cursor_position_label() string {
 // zed_position_label is the cursor position followed, as in Zed's
 // CursorPosition, by the selection's lines and characters.
 fn (editor &Editor) zed_position_label(cursor editorapp.Position) string {
+	$if macos {
+		if editor.search_view_active() { return editor.search_view_position_label() }
+	}
 	label := zed_cursor_label(cursor)
 	document := editor.document()
 	range := document.selection_range()

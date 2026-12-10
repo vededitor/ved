@@ -13,6 +13,35 @@ fn find_project_text(mut editor editorui.Editor, query string) {
 	settle_project_search(mut editor)
 }
 
+// open_project_match opens the selected match: Enter in the list on Linux,
+// Alt+Enter, Zed's Open Excerpts, in the macOS search tab.
+fn open_project_match(mut editor editorui.Editor) {
+	$if macos {
+		send(mut editor, platform.key_enter, platform.mod_alt, '')
+	} $else {
+		send(mut editor, platform.key_enter, 0, '')
+	}
+}
+
+// select_project_match_in selects the nth match, from zero, in a
+// project-relative path. The macOS search tab lists files in path order.
+fn select_project_match_in(mut editor editorui.Editor, path string, nth int) {
+	$if macos {
+		paths := editor.project_match_paths()
+		mut seen := 0
+		for index, match_path in paths {
+			if match_path == path {
+				if seen == nth {
+					editor.select_project_match(index)
+					return
+				}
+				seen++
+			}
+		}
+		assert false, 'no match ${nth} in ${path}: ${paths}'
+	}
+}
+
 fn settle_project_search(mut editor editorui.Editor) {
 	idle := platform.Event{ kind: .none }
 	for _ in 0 .. 10 {
@@ -54,7 +83,7 @@ fn check_project_folder_search(root &string) ! {
 	send(mut editor, 0, 0, 'needle')
 	settle_project_search(mut editor)
 	editor.frame()!
-	send(mut editor, platform.key_enter, 0, '')
+	open_project_match(mut editor)
 	assert editor.prompt == .none && editor.document().path == os.real_path(buffer)
 	assert editor.document().is_dirty() && editor.document().selected_text() == 'needle'
 
@@ -68,7 +97,7 @@ fn check_project_folder_search(root &string) ! {
 	assert editor.prompt == .project_search
 	settle_project_search(mut editor)
 	send(mut editor, platform.key_page_down, 0, '')
-	send(mut editor, platform.key_enter, 0, '')
+	open_project_match(mut editor)
 	assert editor.prompt == .none && editor.document().path == os.real_path(disk)
 	assert editor.document().selected_text() == 'needle'
 	reveal_active_project_file(mut editor)
@@ -76,7 +105,7 @@ fn check_project_folder_search(root &string) ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .project_search
 	settle_project_search(mut editor)
-	send(mut editor, platform.key_enter, 0, '')
+	open_project_match(mut editor)
 	send(mut editor, 0, 0, 'found')
 	assert editor.prompt == .none && editor.document().text() == 'found on disk'
 	println('editor integration: folder search includes nested disk files and unsaved buffers while excluding sibling folders')
@@ -110,16 +139,21 @@ fn check_project_search_options(root &string) ! {
 	send(mut editor, `w`, toggle, ''.to_owned())
 	editor.frame()!
 	settle_project_search(mut editor)
-	send(mut editor, platform.key_enter, 0, ''.to_owned())
+	select_project_match_in(mut editor, 'open.txt', 0)
+	open_project_match(mut editor)
 	assert editor.prompt == .none && editor.document().is_dirty()
 	assert editor.document().selected_text() == 'Straße'
 	send(mut editor, `g`, find_step_modifier, ''.to_owned())
 	assert editor.document().selected_text() == 'STRASSE'
 
 	find_project_text(mut editor, 'strasse'.to_owned())
-	send(mut editor, platform.key_down, 0, ''.to_owned())
-	send(mut editor, platform.key_down, 0, ''.to_owned())
-	send(mut editor, platform.key_enter, 0, ''.to_owned())
+	$if macos {
+		select_project_match_in(mut editor, 'disk.txt', 0)
+	} $else {
+		send(mut editor, platform.key_down, 0, ''.to_owned())
+		send(mut editor, platform.key_down, 0, ''.to_owned())
+	}
+	open_project_match(mut editor)
 	assert editor.prompt == .none && editor.document().path == os.real_path(disk_file)
 	assert editor.document().line_ending_label() == 'CRLF'
 	assert editor.document().selected_text() == 'STRASSE'
@@ -127,7 +161,10 @@ fn check_project_search_options(root &string) ! {
 	assert editor.document().position(editor.document().anchor) == editorapp.Position{ row: 1, column: 2 }
 	assert os.read_file(open_file)! == 'disk content'
 	println('editor integration: project search options, unsaved buffers, and Unicode disk matches passed')
-	$if macos { check_project_search_keeps_preview(root)! }
+	$if macos {
+		check_project_search_keeps_preview(root)!
+		check_project_search_tab(root)!
+	}
 }
 
 fn check_project_search_keeps_preview(root &string) ! {
@@ -142,16 +179,67 @@ fn check_project_search_keeps_preview(root &string) ! {
 	click_project_file(mut editor, 0, 1)!
 	assert editor.document().path == os.real_path(first) && !editor.document().has_selection()
 	find_project_text(mut editor, 'needle')
-	send(mut editor, platform.key_enter, 0, '')
+	open_project_match(mut editor)
 	assert editor.prompt == .none && editor.document().selected_text() == 'needle'
 
 	click_project_file(mut editor, 1, 1)!
 	assert editor.document().path == os.real_path(second)
 	send(mut editor, `2`, platform.mod_super, '')
 	assert editor.document().path == os.real_path(first) && editor.document().selected_text() == 'needle'
-	send(mut editor, `3`, platform.mod_super, '')
+	// On macOS the search tab follows the file it was opened from.
+	send(mut editor, $if macos { `4` } $else { `3` }, platform.mod_super, '')
 	assert editor.document().path == os.real_path(second)
 	println('editor integration: opening a project search match keeps the existing preview tab')
+}
+
+// check_project_search_tab follows Zed's project search on macOS: a tab
+// titled with the query, files in path order, Enter giving the read-only
+// results the keyboard, Escape returning it to the query, and the editor's
+// shortcuts working from the tab.
+fn check_project_search_tab(root &string) ! {
+	// The accessors are macOS-only.
+	$if macos {
+		project := os.join_path(*root, 'project search tab')
+		source := os.join_path(project, 'src')
+		os.mkdir_all(source)!
+		main_file := os.join_path(source, 'main.rs')
+		readme := os.join_path(project, 'README.md')
+		os.write_file(main_file, 'use std::env;\n\nfn main() {\n    let words = 1;\n}\n')!
+		os.write_file(readme, '# Words\n')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		editor.open_path(main_file.clone())!
+		find_project_text(mut editor, 'words')
+		editor.frame()!
+		assert (editor.search_tab_title() or { '' }) == 'words'
+		assert editor.project_match_paths() == ['README.md', 'src/main.rs']
+		// The status bar shows the selected match as Zed's results editor selects it.
+		assert editor.cursor_position_label() == '1:8 (5 characters)'
+		send(mut editor, platform.key_enter, 0, '')
+		send(mut editor, 0, 0, 'x')
+		assert (editor.search_tab_title() or { '' }) == 'words' && editor.project_match_paths().len == 2
+		send(mut editor, platform.key_down, 0, '')
+		assert editor.cursor_position_label() == '4:14 (5 characters)'
+		send(mut editor, platform.key_down, 0, '')
+		assert editor.cursor_position_label() == '1:8 (5 characters)'
+		send(mut editor, platform.key_escape, 0, '')
+		send(mut editor, 0, 0, '!')
+		settle_project_search(mut editor)
+		assert (editor.search_tab_title() or { '' }) == 'words!' && editor.project_match_paths().len == 0
+		editor.frame()!
+		send(mut editor, platform.key_backspace, 0, '')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths().len == 2
+		// Cmd+Shift+F returns to the tab, and Cmd+W closes it.
+		send(mut editor, `1`, platform.mod_super, '')
+		assert editor.search_tab_title() == none
+		send(mut editor, `f`, platform.mod_super | platform.mod_shift, '')
+		assert (editor.search_tab_title() or { '' }) == 'words' && editor.project_match_paths().len == 2
+		send(mut editor, `w`, platform.mod_super, '')
+		assert editor.search_tab_title() == none && editor.document().path == os.real_path(main_file)
+		assert editor.prompt == .none
+		println('editor integration: the macOS project search tab lists files in path order and keeps read-only results')
+	}
 }
 
 fn check_project_text_search(root &string) ! {
@@ -184,21 +272,30 @@ fn check_project_text_search(root &string) ! {
 
 	find_project_text(mut editor, 'café'.to_owned())
 	editor.frame()!
-	send(mut editor, platform.key_enter, 0, ''.to_owned())
+	select_project_match_in(mut editor, 'open.txt', 0)
+	open_project_match(mut editor)
 	assert editor.document().text() == 'unsaved café'
 	assert editor.document().selected_text() == 'café'
 	assert editor.document().is_dirty()
 
 	find_project_text(mut editor, 'café'.to_owned())
-	send(mut editor, platform.key_down, 0, ''.to_owned())
-	send(mut editor, platform.key_enter, 0, ''.to_owned())
+	$if macos {
+		select_project_match_in(mut editor, 'draft.txt', 0)
+	} $else {
+		send(mut editor, platform.key_down, 0, ''.to_owned())
+	}
+	open_project_match(mut editor)
 	assert editor.document().path == draft
 	assert editor.document().selected_text() == 'café'
 
 	find_project_text(mut editor, 'café'.to_owned())
-	send(mut editor, platform.key_page_down, 0, ''.to_owned())
-	send(mut editor, platform.key_page_down, 0, ''.to_owned())
-	send(mut editor, platform.key_enter, 0, ''.to_owned())
+	$if macos {
+		select_project_match_in(mut editor, 'src/text.txt', 1)
+	} $else {
+		send(mut editor, platform.key_page_down, 0, ''.to_owned())
+		send(mut editor, platform.key_page_down, 0, ''.to_owned())
+	}
+	open_project_match(mut editor)
 	assert editor.prompt == .none, editor.status
 	assert editor.document().path == os.real_path(disk)
 	assert editor.document().line_ending_label() == 'CRLF'
@@ -207,11 +304,17 @@ fn check_project_text_search(root &string) ! {
 
 	find_project_text(mut editor, 'unique stale phrase'.to_owned())
 	os.write_file(stale, 'changed on disk')!
-	send(mut editor, platform.key_enter, 0, ''.to_owned())
+	open_project_match(mut editor)
 	assert editor.prompt == .project_search
 	assert editor.status.contains('match changed')
+	$if macos {
+		// The search tab stays open; Go Back returns to the file.
+		send(mut editor, `-`, platform.mod_control, ''.to_owned())
+	} $else {
+		assert editor.document().path == os.real_path(disk)
+		send(mut editor, platform.key_escape, 0, ''.to_owned())
+	}
 	assert editor.document().path == os.real_path(disk)
-	send(mut editor, platform.key_escape, 0, ''.to_owned())
 	assert editor.document().selected_text() == 'café'
 	assert os.read_file(open_file)! == 'old café'
 	assert !os.exists(draft)

@@ -320,6 +320,46 @@ has a close button. As in Zed, Cmd+} and Cmd+{ and Alt+Cmd+Right and Left
 activate the next and previous tabs, which the palette shows. The host
 forwards modifier key releases for this.
 
+On macOS, Find in Project (⌘⇧F) opens Zed's project search tab after the
+active tab, titled with the query after a muted magnifying glass, cut at 24
+characters, or Project Search; a second ⌘⇧F returns to it with the query
+selected, and a selection becomes the query. Its toolbar is Zed's
+ProjectSearchBar: Collapse All, the query input from 38 points (the toolbar
+padding and the 20-point button), its case, whole word and regex options,
+then Toggle Filters and Toggle Replace in the mode column's 256 points, and
+after a divider the previous and next arrows and the `1/6` count in the
+disabled color. The body is a multibuffer of the results, searched as the
+query changes. Files come in path order, compared by component, each under
+a buffer header: 4 points inside two rows, a rounded box in the subheader
+color with the fold chevron, the file name and its directory in the buffer
+font at 0.875 of the editor's 16.875-point rem, which is 14.77 points. The
+selected match's header adds a divider, the breadcrumbs at the match and an
+outlined Open File ⌥↵ button. The header of the file at the top sticks
+there with GPUI's `shadow_md` until the next one pushes it up. Excerpts show
+two context lines around each match, merge when they touch, and are
+separated by a boundary row; Expand Excerpt icons (1.2 times the buffer
+font, in the line number color) mark their first and last rows. The
+multibuffer gutter reserves four zero widths before the line numbers and
+three after, so the text starts where a file's does. Run markers and indent
+guides follow the files. Matches use Zed's match background; the selected
+one is the active match under the selection, which Zed draws at half
+opacity while the query has the keyboard, and other occurrences of its
+text get `editor.document_highlight.read_background`, ignoring case, as
+Zed's selection highlights do. The status bar shows the selection as
+`line:column (n characters)` with its head at the match's end, and no
+language. The project panel reveals the selected match's file. Zed fills in
+a header's breadcrumbs when the selection changes. In one capture it showed
+none for a Markdown file the search had just loaded, probably because the
+language was still loading; zed.v always shows them.
+Enter gives the results the keyboard, with a caret at the match's end, and
+Escape returns it to the query, as Zed's ToggleFocus does. The results are
+read-only in zed.v: Up and Down, ⌘G and ⌘⇧G move between matches, and Enter,
+Alt+Enter or Open File opens the selected one, where Zed's results editor
+would move its cursor and edit the files. Clicking a line selects its
+match. The editor's other shortcuts work from the tab. Filters, replace,
+regex, collapsing and expanding excerpts aren't implemented yet. Linux keeps
+zed.v's project search modal.
+
 On macOS, Go to Symbol in File (⌘⇧O) is Zed's outline view: the same
 34-rem Picker with `Search buffer symbols...` and the palette's 32.5-point
 rows, listing every outline item of the buffer in source order, each a rem

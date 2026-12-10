@@ -6,6 +6,7 @@ fn C.zp_fill_ellipse(voidptr, f64, f64, f64, f64, f64, f64, f64, f64) int
 fn C.zp_fill_selection(voidptr, f64, f64, f64, int, &f64, &f64, f64, f64, f64, f64) int
 fn C.zp_stroke_rounded_rect(voidptr, f64, f64, f64, f64, f64, f64, f64, f64, f64) int
 fn C.zp_draw_modal_surface(voidptr, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64, int) int
+fn C.zp_draw_header_surface(voidptr, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64, int) int
 fn C.zp_draw_elevated_surface(voidptr, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64) int
 
 // Draw Zed's elevated surface with its shadows, fill and border. Dark themes
@@ -14,6 +15,14 @@ pub fn (mut window Window) draw_elevated_surface(rect Rect, radius f64, backgrou
 	near := if dark { 0.06 } else { 0.03 }
 	if C.zp_draw_elevated_surface(window.handle, rect.x, rect.y, rect.width, rect.height, radius, background.r,
 		background.g, background.b, background.a, border.r, border.g, border.b, border.a, near) == 0 {
+		return error(native_error(window.handle))
+	}
+}
+
+// Draw Zed's buffer header box, with its shadow while it is sticky.
+pub fn (mut window Window) draw_header_surface(rect Rect, radius f64, background Color, border Color, sticky bool) ! {
+	if C.zp_draw_header_surface(window.handle, rect.x, rect.y, rect.width, rect.height, radius, background.r,
+		background.g, background.b, background.a, border.r, border.g, border.b, border.a, if sticky { 1 } else { 0 }) == 0 {
 		return error(native_error(window.handle))
 	}
 }
@@ -86,6 +95,11 @@ pub enum UiIcon {
 	file_ignored
 	file_multiple
 	history_rerun
+	// Zed's project search.
+	chevron_down_up
+	expand_up
+	expand_down
+	expand_vertical
 }
 
 // Draw `icon` tinted with `color` in a `size`-point square at (x, y).
@@ -136,6 +150,10 @@ pub fn (mut window Window) draw_ui_icon(icon UiIcon, x f64, y f64, size f64, col
 		.file_ignored { 'icons/file_ignored.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/file_ignored.svg') }
 		.file_multiple { 'icons/file_multiple.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/file_multiple.svg') }
 		.history_rerun { 'icons/history_rerun.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/history_rerun.svg') }
+		.chevron_down_up { 'icons/chevron_down_up.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/chevron_down_up.svg') }
+		.expand_up { 'icons/expand_up.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/expand_up.svg') }
+		.expand_down { 'icons/expand_down.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/expand_down.svg') }
+		.expand_vertical { 'icons/expand_vertical.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/expand_vertical.svg') }
 	}
 	data := asset.data()
 	if C.zp_draw_icon(window.handle, name.str, data, asset.len, x, y, size, color.r, color.g, color.b, color.a) == 0 {

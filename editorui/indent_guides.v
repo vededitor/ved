@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module editorui
 
+import editorapp
 import editorplatform
 import math
 
@@ -35,17 +36,25 @@ fn (editor &Editor) indent_tab_size() int {
 }
 
 fn (editor &Editor) indent_columns(row int) int {
-	line := editor.document().line(row)
-	defer { drop_owned(line) }
-	return line_indent_columns(&line, editor.indent_tab_size())
+	return document_indent_columns(editor.document(), row)
+}
+
+// V frees the line itself here: it comes from a parameter.
+fn document_indent_columns(document &editorapp.Document, row int) int {
+	line := document.line(row)
+	return line_indent_columns(&line, document.indent_width())
 }
 
 // indent_guides_at is the number of indent guides drawn on a row.
 pub fn (editor &Editor) indent_guides_at(row int) int {
-	count := editor.document().line_count()
+	return document_indent_guides(editor.document(), row)
+}
+
+fn document_indent_guides(document &editorapp.Document, row int) int {
+	count := document.line_count()
 	for other := row; other < count && other <= row + indent_guide_search_rows; other++ {
-		columns := editor.indent_columns(other)
-		if columns >= 0 { return columns / editor.indent_tab_size() }
+		columns := document_indent_columns(document, other)
+		if columns >= 0 { return columns / document.indent_width() }
 	}
 	return 0
 }
@@ -59,13 +68,17 @@ struct ActiveIndent implements Copy {
 // active_indent follows Zed's enclosing_indent: the block that contains the
 // caret, or the block that the caret's line opens.
 fn (editor &Editor) active_indent(cursor_row int) ?ActiveIndent {
-	count := editor.document().line_count()
+	return document_active_indent(editor.document(), cursor_row)
+}
+
+fn document_active_indent(document &editorapp.Document, cursor_row int) ?ActiveIndent {
+	count := document.line_count()
 	last_row := count - 1
 	if cursor_row >= last_row { return none }
 	mut target := cursor_row
-	mut indent := editor.indent_columns(target)
+	mut indent := document_indent_columns(document, target)
 	if indent >= 0 {
-		next := editor.indent_columns(target + 1)
+		next := document_indent_columns(document, target + 1)
 		if next >= 0 && indent < next {
 			indent = next
 			target++
@@ -73,12 +86,12 @@ fn (editor &Editor) active_indent(cursor_row int) ?ActiveIndent {
 	} else {
 		mut above := -1
 		for row := target - 1; row >= 0; row-- {
-			above = editor.indent_columns(row)
+			above = document_indent_columns(document, row)
 			if above >= 0 { break }
 		}
 		mut below := -1
 		for row := target + 1; row < count; row++ {
-			below = editor.indent_columns(row)
+			below = document_indent_columns(document, row)
 			if below >= 0 { break }
 		}
 		if above < 0 && below < 0 { return none }
@@ -87,7 +100,7 @@ fn (editor &Editor) active_indent(cursor_row int) ?ActiveIndent {
 	mut first := -1
 	mut first_indent := 0
 	for row := target; row >= 0; row-- {
-		columns := editor.indent_columns(row)
+		columns := document_indent_columns(document, row)
 		if columns >= 0 && columns < indent {
 			first = row
 			first_indent = columns
@@ -98,14 +111,14 @@ fn (editor &Editor) active_indent(cursor_row int) ?ActiveIndent {
 	mut last := count
 	mut boundary := first_indent
 	for row := target; row < count; row++ {
-		columns := editor.indent_columns(row)
+		columns := document_indent_columns(document, row)
 		if columns >= 0 && columns < indent {
 			last = row - 1
 			boundary = imax(first_indent, columns)
 			break
 		}
 	}
-	return ActiveIndent{ depth: boundary / editor.indent_tab_size(), first: first, last: last }
+	return ActiveIndent{ depth: boundary / document.indent_width(), first: first, last: last }
 }
 
 fn (mut editor Editor) draw_indent_guides(lines &[]DisplayLine, viewport editorplatform.Rect, scroll_x f64, cursor_row int, scale f64) ! {

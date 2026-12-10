@@ -1,0 +1,989 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module editorui
+
+import editorapp
+import editorplatform
+import math
+import os
+
+// Zed 1.31.0's project search is a tab. Its toolbar is the ProjectSearchBar:
+// Collapse All, the query input with its case, whole word and regex
+// options, Toggle Filters and Toggle Replace, then the match navigation and
+// count. Its body is a multibuffer of excerpts, two context lines around
+// each match, under a header for each file. zed.v draws the results
+// read-only: Enter moves the keyboard from the query to the results, as
+// Zed's confirmed search does, and Enter or Alt+Enter there opens the
+// selected match, as Zed's Open File does.
+const search_view_context = 2
+// The query input's top and its row's center, below the tab bar.
+const search_view_input_top = 6.0
+const search_view_center = 22.0
+// The input starts after the toolbar's padding and the 20-point Collapse
+// All button, and the mode column keeps its 256-point minimum after it.
+const search_view_input_left = 38.0
+// The query's text starts this far into the input.
+const search_view_query_left = 12.75
+// Zed's buffer header: 4 points of padding around a box two lines tall,
+// which ends 15 points before the pane's right edge.
+const search_header_padding = 4.0
+const search_header_right = 15.0
+const search_header_radius = 4.0
+const search_header_chevron_left = 11.5
+const search_header_name_left = 64.0
+// The file name's button and the path label: 4 points of button padding
+// and a 2-point gap.
+const search_header_path_gap = 6.0
+// The breadcrumb's divider, 6 points after the path, and the symbols after it.
+const search_header_divider_gap = 6.0
+const search_header_symbols_gap = 8.5
+// Open File's outlined button, 8 points inside the box's right edge.
+const search_open_button_right = 9.5
+const search_open_button_height = 23.0
+// The editor's rem is the buffer font size times 1.125, so the button's
+// 14-point label and key icons are 14.77 points.
+const search_open_label_size = 14.0 * 16.875 / 16.0
+// The header's labels use the buffer font at that size too.
+const search_header_label_size = search_open_label_size
+const search_open_padding = 4.75
+const search_open_key_gap = 7.0
+const search_open_key_pitch = 15.0
+const search_open_label_top = 2.0
+// Expand Excerpt's icon is 1.2 times the buffer font.
+const search_expand_icon_left = 10.5
+
+enum SearchRowKind {
+	header
+	boundary
+	line
+}
+
+// SearchViewRow is one display row of the results. A header is two rows
+// tall and covers matches first .. end of one file.
+struct SearchViewRow implements Copy {
+	kind   SearchRowKind
+	first  int
+	end    int
+	row    int
+	expand int
+}
+
+const search_expand_up = 1
+const search_expand_down = 2
+
+fn (editor &Editor) search_view_tab() ?int {
+	for index in 0 .. editor.tabs.len {
+		if editor.tabs[index].project_search { return index }
+	}
+	return none
+}
+
+fn (editor &Editor) search_view_active() bool {
+	return editor.tabs[editor.active_tab].project_search
+}
+
+// deploy_search_view opens the project search tab after the active tab, or
+// returns to the open one with its query selected. A selection becomes the
+// query, as in Zed.
+fn (mut editor Editor) deploy_search_view(root string, folder_label string) {
+	selected := editor.document().selected_text()
+	initial := if selected.contains('\n') { ''.to_owned() } else { selected.clone() }
+	origin := editor.navigation_location()
+	if index := editor.search_view_tab() {
+		moved := editor.project_search.files.root != root
+		if moved {
+			files := editorapp.project_files(root) or {
+				editor.report(err.msg())
+				return
+			}
+			editor.project_search.files = files
+		}
+		editor.project_search.folder_label = folder_label
+		editor.activate_tab(index)
+		editor.record_navigation(origin)
+		query := if initial.len > 0 { initial.clone() } else { editor.project_search.query.clone() }
+		editor.begin_prompt(.project_search, query)
+		editor.project_search.results_focused = false
+		if initial.len > 0 || moved { editor.reset_project_search() }
+		editor.status = ''
+		return
+	}
+	files := editorapp.project_files(root) or {
+		editor.report(err.msg())
+		return
+	}
+	editor.project_search = ProjectTextSearch{ files: files, folder_label: folder_label }
+	editor.insert_tab(Tab{ document: editorapp.new_untitled(), project_search: true }, editor.active_tab + 1)
+	editor.record_navigation(origin)
+	editor.begin_prompt(.project_search, initial)
+	editor.reset_project_search()
+	editor.status = ''
+}
+
+// sync_search_view_focus gives the keyboard back to the search tab's query
+// or results after a click or a command left it without a prompt.
+fn (mut editor Editor) sync_search_view_focus() {
+	if !editor.search_view_active() {
+		if editor.prompt == .project_search { editor.prompt = .none }
+		return
+	}
+	if editor.prompt == .none && !editor.project.focused {
+		editor.prompt = .project_search
+		editor.prompt_text = editor.project_search.query.clone()
+		editor.prompt_cursor = editor.prompt_text.len
+		editor.prompt_selection_end = 0
+		editor.needs_redraw = true
+	}
+}
+
+// park_search_view_focus leaves the search tab without a prompt, keeping
+// its query and results, so another part of the window takes the click.
+fn (mut editor Editor) park_search_view_focus() {
+	if editor.prompt == .project_search { editor.prompt = .none }
+}
+
+fn (mut editor Editor) close_search_view() {
+	editor.project_search = ProjectTextSearch{}
+	if editor.prompt == .project_search { editor.prompt = .none }
+}
+
+// search_view_key handles the keys the search tab treats differently from a
+// picker. It returns false for the prompt's usual editing keys.
+fn (mut editor Editor) search_view_key(key u64, modifiers u32) bool {
+	alt := modifiers & editorplatform.mod_alt != 0
+	if key == editorplatform.key_escape {
+		editor.project_search.results_focused = !editor.project_search.results_focused
+		editor.prompt_selection_end = 0
+		editor.needs_redraw = true
+		return true
+	}
+	if key == editorplatform.key_enter {
+		if editor.project_search.results_focused || alt {
+			editor.open_project_match()
+		} else if editor.project_search.matches.len > 0 {
+			editor.project_search.results_focused = true
+			editor.project_search.selected = 0
+			editor.project_search.scroll = 0
+			editor.needs_redraw = true
+		}
+		return true
+	}
+	if key in [editorplatform.key_up, editorplatform.key_down] && modifiers == 0 {
+		editor.select_search_view_match(if key == editorplatform.key_up { -1 } else { 1 })
+		return true
+	}
+	if key == `g` && modifiers & ~editorplatform.mod_shift == editorplatform.mod_super {
+		editor.select_search_view_match(if modifiers & editorplatform.mod_shift != 0 { -1 } else { 1 })
+		return true
+	}
+	// Zed's Alt+Cmd+C and Alt+Cmd+W toggle Match Case and Whole Word.
+	if key in [`c`, `w`] && modifiers == editorplatform.mod_super | editorplatform.mod_alt {
+		editor.project_search_options = toggled_search_options(editor.project_search_options, key)
+		editor.reset_project_search()
+		editor.needs_redraw = true
+		return true
+	}
+	if key == `f` && modifiers == editorplatform.mod_super {
+		editor.project_search.results_focused = false
+		editor.prompt_cursor = editor.prompt_text.len
+		editor.prompt_selection_end = editor.prompt_text.len
+		editor.needs_redraw = true
+		return true
+	}
+	// The results are read-only.
+	if editor.project_search.results_focused && modifiers & editorplatform.mod_super == 0
+		&& key !in [editorplatform.key_tab] {
+		return true
+	}
+	return false
+}
+
+// select_search_view_match moves to the next or previous match, wrapping
+// around as Zed's Select Next Match does, and scrolls it into view.
+fn (mut editor Editor) select_search_view_match(step int) {
+	count := editor.project_search.matches.len
+	if count == 0 { return }
+	editor.project_search.selected = (editor.project_search.selected + step + count) % count
+	editor.project_search.chosen = true
+	editor.reveal_search_view_match()
+	editor.needs_redraw = true
+}
+
+fn (mut editor Editor) reveal_search_view_match() {
+	rows := editor.search_view_rows()
+	defer { drop_owned(rows) }
+	mut y := 0.0
+	for row in rows {
+		height := editor.search_row_height(row)
+		if row.kind == .line && editor.search_row_selected(row) {
+			view := editor.search_view_body_height()
+			if y < editor.project_search.scroll + 2 * editor.line_height {
+				editor.project_search.scroll = fmax(0, y - 2 * editor.line_height)
+			} else if y + height > editor.project_search.scroll + view {
+				editor.project_search.scroll = y + height - view
+			}
+			return
+		}
+		y += height
+	}
+}
+
+fn (editor &Editor) search_row_selected(row SearchViewRow) bool {
+	selected := editor.project_search.selected
+	if selected < 0 || selected >= editor.project_search.matches.len { return false }
+	found := &editor.project_search.matches[selected]
+	return found.path == editor.project_search.matches[row.first].path && int(found.location.line) - 1 == row.row
+}
+
+fn (editor &Editor) search_row_height(row SearchViewRow) f64 {
+	return if row.kind == .header { 2 * editor.line_height } else { editor.line_height }
+}
+
+fn (editor &Editor) search_view_body_height() f64 {
+	return f64(editor.height - status_bar_height) - editor.text_view_top()
+}
+
+// search_buffer returns the open tab or the loaded copy that shows a
+// result's file: (tab, -1) or (-1, buffer).
+fn (mut editor Editor) search_buffer(relative &string) (int, int) {
+	path := os.join_path(editor.project_search.files.root, *relative)
+	defer { drop_owned(path) }
+	for index in 0 .. editor.tabs.len {
+		if editor.tabs[index].document.path == path { return index, -1 }
+	}
+	for index in 0 .. editor.project_search.buffers.len {
+		if editor.project_search.buffers[index].path == *relative { return -1, index }
+	}
+	document := editorapp.open_document(path.clone()) or { editorapp.new_untitled() }
+	editor.project_search.buffers << SearchViewBuffer{ path: relative.clone(), document: document }
+	return -1, editor.project_search.buffers.len - 1
+}
+
+fn (mut editor Editor) search_line_count(relative &string) int {
+	tab, buffer := editor.search_buffer(relative)
+	return if tab >= 0 {
+		editor.tabs[tab].document.line_count()
+	} else {
+		editor.project_search.buffers[buffer].document.line_count()
+	}
+}
+
+// search_view_rows lays the matches out as Zed's multibuffer does: a header
+// for each file, then its excerpts, which merge when their context lines
+// touch, with a boundary row between two excerpts of one file.
+fn (mut editor Editor) search_view_rows() []SearchViewRow {
+	mut rows := []SearchViewRow{}
+	matches := editor.project_search.matches.len
+	mut first := 0
+	for first < matches {
+		mut end := first + 1
+		for end < matches && editor.project_search.matches[end].path == editor.project_search.matches[first].path {
+			end++
+		}
+		path := editor.project_search.matches[first].path.clone()
+		defer { drop_owned(path) }
+		last := editor.search_line_count(&path) - 1
+		rows << SearchViewRow{ kind: .header, first: first, end: end }
+		mut index := first
+		for index < end {
+			match_row := int(editor.project_search.matches[index].location.line) - 1
+			start := imax(0, match_row - search_view_context)
+			mut stop := imin(last, match_row + search_view_context)
+			index++
+			for index < end {
+				next := int(editor.project_search.matches[index].location.line) - 1
+				if next - search_view_context > stop + 1 { break }
+				stop = imin(last, imax(stop, next + search_view_context))
+				index++
+			}
+			if rows.last().kind != .header {
+				rows << SearchViewRow{ kind: .boundary, first: first, end: end }
+			}
+			for row in start .. stop + 1 {
+				mut expand := 0
+				if row == start && start > 0 { expand |= search_expand_up }
+				if row == stop && stop < last { expand |= search_expand_down }
+				rows << SearchViewRow{ kind: .line, first: first, end: end, row: row, expand: expand }
+			}
+		}
+		first = end
+	}
+	return rows
+}
+
+fn (editor &Editor) search_view_layout() SearchBarLayout {
+	left := f64(editor.editor_left())
+	right := f64(editor.editor_right())
+	top := editor.toolbar_top()
+	input_left := left + search_view_input_left
+	input_right := fmax(input_left + 128, right - 8 - search_mode_width - 8)
+	modes_left := input_right + 8
+	return SearchBarLayout{
+		center: top + search_view_center
+		right: right
+		input: editorplatform.Rect{ x: input_left, y: top + search_view_input_top, width: input_right - input_left, height: 32 }
+		options_left: input_right - 1 - 4 - 2 * search_button_pitch - search_button_size
+		modes_left: modes_left
+		// Filters and Replace, then the match column's 4-point gap and margin.
+		divider: modes_left + 2 * search_button_pitch - 4 + 8
+	}
+}
+
+fn (mut editor Editor) draw_search_view() ! {
+	editor.draw_search_view_bar()!
+	editor.draw_search_view_results()!
+}
+
+fn (mut editor Editor) draw_search_view_bar() ! {
+	layout := editor.search_view_layout()
+	theme := editor.theme
+	left := f64(editor.editor_left())
+	top := editor.toolbar_top()
+	center := layout.center
+	editor.window.fill_rect(editorplatform.Rect{ x: left, y: top, width: layout.right - left, height: toolbar_height - 1 }, theme.background)!
+	editor.draw_search_button(.chevron_down_up, left + 10, center, false, true)!
+	editor.window.stroke_rounded_rect(layout.input, search_input_radius, theme.border)!
+	options := editor.project_search_options
+	toggled := [!options.ignore_case, options.whole_word, false]
+	for index, icon in [editorplatform.UiIcon.case_sensitive, .whole_word, .regex] {
+		editor.draw_search_button(icon, layout.options_left + index * search_button_pitch, center, toggled[index], true)!
+	}
+	query := editor.project_search.query.clone()
+	defer { drop_owned(query) }
+	focused := editor.prompt == .project_search && !editor.project_search.results_focused
+	no_matches := query.len > 0 && !editor.project_search_pending() && editor.project_search.matches.len == 0
+	editor.draw_search_field(&query, focused, 'Search all files…', if no_matches { theme.error_color } else { theme.foreground },
+		layout.input.x + search_view_query_left, center, layout.options_left - layout.input.x - search_view_query_left)!
+	editor.draw_search_button(.filter, layout.modes_left, center, false, true)!
+	editor.draw_search_button(.replace, layout.modes_left + search_button_pitch, center, false, true)!
+	divider := layout.divider
+	editor.window.fill_rect(editorplatform.Rect{ x: divider, y: center - 10, width: 1, height: 20 }, theme.border_variant)!
+	count := editor.project_search.matches.len
+	navigation := count > 0
+	editor.draw_search_button(.chevron_left, divider + 7, center, false, navigation)!
+	editor.draw_search_button(.chevron_right, divider + 7 + search_button_size, center, false, navigation)!
+	label := if navigation {
+		limit := if count >= project_search_limit { '+' } else { '' }
+		'${editor.project_search.selected + 1}/${count}${limit}'
+	} else {
+		'0/0'.to_owned()
+	}
+	defer { drop_owned(label) }
+	// Zed draws the count in the disabled color while a match is active.
+	editor.window.draw_ui_text(&label, divider + 7 + 2 * search_button_size + 8, center - search_count_top,
+		search_count_size, theme.text_placeholder)!
+}
+
+fn (mut editor Editor) draw_search_view_results() ! {
+	left := f64(editor.editor_left())
+	right := f64(editor.editor_right())
+	body_top := editor.text_view_top()
+	body := editorplatform.Rect{ x: left, y: body_top, width: right - left, height: editor.search_view_body_height() }
+	rows := editor.search_view_rows()
+	defer { drop_owned(rows) }
+	gutter := editor.search_gutter(&rows)
+	mut total := 0.0
+	for row in rows { total += editor.search_row_height(row) }
+	editor.project_search.scroll = fmax(0, fmin(editor.project_search.scroll, total - editor.line_height))
+	editor.window.push_clip(body)!
+	mut y := body_top - editor.project_search.scroll
+	// The header of the file at the top sticks there, with a shadow, until
+	// the next file's header pushes it up.
+	mut sticky := -1
+	mut sticky_y := body_top
+	for index, row in rows {
+		height := editor.search_row_height(row)
+		if y + height > body_top && y < body.y + body.height {
+			match row.kind {
+				.header {}
+				.boundary {
+					editor.window.fill_rect(editorplatform.Rect{ x: left, y: y + math.floor(editor.line_height / 2), width: right - left, height: 1 },
+						editor.theme.border_variant)!
+				}
+				.line { editor.draw_search_view_line(row, y, gutter)! }
+			}
+		}
+		if row.kind == .header && y <= body_top { sticky = index }
+		if row.kind == .header && sticky >= 0 && index > sticky && y < body_top + height {
+			sticky_y = fmin(body_top, y - height)
+		}
+		y += height
+	}
+	y = body_top - editor.project_search.scroll
+	for index, row in rows {
+		height := editor.search_row_height(row)
+		if row.kind == .header && index != sticky && y + height > body_top && y < body.y + body.height {
+			editor.draw_search_view_header(row, y, false)!
+		}
+		y += height
+	}
+	if sticky >= 0 { editor.draw_search_view_header(rows[sticky], sticky_y, true)! }
+	editor.window.pop_clip()!
+}
+
+fn (editor &Editor) search_header_box(y f64) editorplatform.Rect {
+	left := f64(editor.editor_left())
+	right := f64(editor.editor_right())
+	return editorplatform.Rect{
+		x: left + search_header_padding
+		y: y + search_header_padding
+		width: right - search_header_right - search_header_padding - (left + search_header_padding)
+		height: 2 * editor.line_height - 2 * search_header_padding
+	}
+}
+
+// search_open_button is Open File's outline, at the right of the header
+// of the file with the selected match.
+fn (mut editor Editor) search_open_button(box editorplatform.Rect) !editorplatform.Rect {
+	label := 'Open File'
+	width := 2 * search_open_padding + layout_width(editor.window.measure_ui_text(&label, search_open_label_size)!.width)
+		+ 7.5 + 2 * search_open_label_size
+	right := box.x + box.width - search_open_button_right
+	return editorplatform.Rect{ x: right - width, y: box.y + (box.height - search_open_button_height) / 2,
+		width: width, height: search_open_button_height }
+}
+
+fn (mut editor Editor) draw_search_view_header(row SearchViewRow, y f64, sticky bool) ! {
+	theme := editor.theme
+	box := editor.search_header_box(y)
+	editor.window.draw_header_surface(box, search_header_radius, theme.panel, theme.border, sticky)!
+	center := box.y + box.height / 2
+	editor.window.draw_ui_icon(.chevron_down, box.x + search_header_chevron_left, center - 8, 16, theme.foreground)!
+	result := &editor.project_search.matches[row.first]
+	name := os.file_name(result.path)
+	directory := if result.path.len > name.len { result.path[..result.path.len - name.len] } else { '' }
+	defer {
+		drop_owned(name)
+		drop_owned(directory)
+	}
+	size := search_header_label_size
+	text_top := center - editor.line_height / 2 + editor.text_baseline_padding(editor.window.scale())
+	mut x := box.x + search_header_name_left
+	editor.window.draw_text(&name, x, text_top, size, theme.foreground)!
+	x += layout_width(editor.window.measure_text(&name, size)!.width) + search_header_path_gap
+	if directory.len > 0 {
+		editor.window.draw_text(&directory, x, text_top, size, theme.muted)!
+		x += layout_width(editor.window.measure_text(&directory, size)!.width)
+	}
+	selected := editor.project_search.selected
+	if selected < row.first || selected >= row.end { return }
+	// The selected file's header shows the breadcrumbs at the selected match,
+	// after a divider, and Open File.
+	divider_color := mix_color(theme.border, theme.panel, 0.6)
+	x += search_header_divider_gap
+	editor.draw_search_header_symbols(x, text_top, divider_color, center)!
+	button := editor.search_open_button(box)!
+	editor.window.stroke_rounded_rect(button, 4, divider_color)!
+	label := 'Open File'
+	key_size := search_open_label_size
+	editor.window.draw_ui_text(&label, button.x + search_open_padding + 0.25, button.y + search_open_label_top, key_size, theme.foreground)!
+	keys_x := button.x + search_open_padding + layout_width(editor.window.measure_ui_text(&label, key_size)!.width)
+		+ search_open_key_gap
+	keys_y := button.y + (button.height - key_size) / 2
+	editor.window.draw_ui_icon(.option, keys_x, keys_y, key_size, theme.muted)!
+	editor.window.draw_ui_icon(.return_key, keys_x + search_open_key_pitch, keys_y, key_size, theme.muted)!
+}
+
+fn mix_color(color editorplatform.Color, base editorplatform.Color, alpha f64) editorplatform.Color {
+	return editorplatform.Color{
+		r: base.r + (color.r - base.r) * alpha
+		g: base.g + (color.g - base.g) * alpha
+		b: base.b + (color.b - base.b) * alpha
+		a: 1
+	}
+}
+
+// draw_search_header_symbols draws the outline items around the selected
+// match, as the header's breadcrumbs.
+fn (mut editor Editor) draw_search_header_symbols(divider_x f64, top f64, divider_color editorplatform.Color, center f64) ! {
+	result := editor.project_search.matches[editor.project_search.selected].clone()
+	defer { drop_owned(result) }
+	tab, buffer := editor.search_buffer(&result.path)
+	symbols := if tab >= 0 {
+		editor.tabs[tab].highlights.prepare(&editor.tabs[tab].document, int(result.location.line))
+		editor.tabs[tab].highlights.symbols_containing(&editor.tabs[tab].document, result.range.start)
+	} else {
+		editor.project_search.buffers[buffer].highlights.prepare(&editor.project_search.buffers[buffer].document,
+			int(result.location.line))
+		editor.project_search.buffers[buffer].highlights.symbols_containing(&editor.project_search.buffers[buffer].document,
+			result.range.start)
+	}
+	defer { drop_owned(symbols) }
+	if symbols.len == 0 { return }
+	editor.window.fill_rect(editorplatform.Rect{ x: divider_x, y: center - 12, width: 1, height: 24 }, divider_color)!
+	mut left := divider_x + 1 + search_header_symbols_gap
+	size := search_header_label_size
+	separator_width := layout_width(editor.window.measure_ui_text(&breadcrumb_separator, size)!.width)
+	for index, symbol in symbols {
+		if index > 0 {
+			left += breadcrumb_gap
+			editor.window.draw_ui_text(&breadcrumb_separator, left, top, size, editor.theme.text_placeholder)!
+			left += separator_width + breadcrumb_gap
+		}
+		colors := symbol.highlights.map(editorplatform.TextColor{
+			start:  it.start
+			end:    it.end
+			rgb:    if it.kind == .plain { color_rgb(editor.theme.buffer_foreground) } else { editor.theme.syntax_color(it.kind) }
+			bold:   it.kind == .strong
+			italic: it.kind == .link_text
+		})
+		editor.window.draw_colored_text(&symbol.text, left, top, size, editor.theme.muted, &colors)!
+		drop_owned(colors)
+		left += layout_width(editor.window.measure_text(&symbol.text, size)!.width)
+	}
+}
+
+// SearchLine is what a result row draws from its file.
+struct SearchLine implements Owned {
+mut:
+	text       string
+	spans      []editorapp.SyntaxSpan
+	line_start int
+	guides     int
+	runnable   bool
+	// The guide of the block around the selected match, if it is in this file.
+	active     ?ActiveIndent
+}
+
+fn search_line_from(document &editorapp.Document, mut highlights editorapp.SyntaxHighlights, row int, selected_row int) SearchLine {
+	highlights.prepare(document, row + 1)
+	start := document.line_start(row)
+	return SearchLine{
+		text: document.line(row)
+		spans: highlights.visible_spans(row, 0, document.line_end(row) - start)
+		line_start: start
+		guides: document_indent_guides(document, row)
+		runnable: document_runnable_row(document, highlights, row)
+		active: if selected_row >= 0 { document_active_indent(document, selected_row) } else { none }
+	}
+}
+
+fn (mut editor Editor) search_line(row SearchViewRow) SearchLine {
+	path := editor.project_search.matches[row.first].path.clone()
+	defer { drop_owned(path) }
+	selected := editor.project_search.selected
+	selected_row := if selected >= row.first && selected < row.end {
+		int(editor.project_search.matches[selected].location.line) - 1
+	} else {
+		-1
+	}
+	tab, buffer := editor.search_buffer(&path)
+	if tab >= 0 {
+		return search_line_from(&editor.tabs[tab].document, mut editor.tabs[tab].highlights, row.row, selected_row)
+	}
+	return search_line_from(&editor.project_search.buffers[buffer].document, mut editor.project_search.buffers[buffer].highlights,
+		row.row, selected_row)
+}
+
+// SearchGutter is the multibuffer's gutter: four zero widths before the
+// line numbers, which have room for four digits or the widest number, and
+// three after them.
+struct SearchGutter implements Copy {
+	numbers_right f64
+	text_left     f64
+}
+
+fn (editor &Editor) search_gutter(rows &[]SearchViewRow) SearchGutter {
+	mut widest := 0
+	for row in *rows {
+		if row.kind == .line { widest = imax(widest, row.row + 1) }
+	}
+	digits := imax(gutter_min_line_number_digits, widest.str().len)
+	numbers_right := f64(editor.editor_left()) + 4 * editor.digits.width + f64(digits) * editor.digits.advance
+	return SearchGutter{
+		numbers_right: numbers_right
+		text_left: numbers_right + 3 * editor.digits.width + editor.digits.descent
+	}
+}
+
+fn (mut editor Editor) draw_search_view_line(row SearchViewRow, y f64, gutter SearchGutter) ! {
+	theme := editor.theme
+	line := editor.search_line(row)
+	text := line.text.clone()
+	defer {
+		drop_owned(text)
+		drop_owned(line)
+	}
+	text_left := gutter.text_left
+	line_start := line.line_start
+	line_end := line_start + text.len
+	scale := editor.window.scale()
+	// Indent guides, with the active block's in the active color.
+	advance := editor.digits.advance
+	tab_size := imax(1, editor.search_tab_size(row))
+	for guide in 0 .. line.guides {
+		x := text_left + f64(guide * tab_size) * advance
+		snapped := if scale > 0 { math.round(x * scale) / scale } else { x }
+		mut is_active := false
+		if active := line.active {
+			is_active = guide == active.depth && row.row > active.first && row.row <= active.last
+		}
+		editor.window.fill_rect(editorplatform.Rect{ x: snapped, y: y, width: 1, height: editor.line_height },
+			if is_active { theme.project_guide_active } else { theme.project_guide })!
+	}
+	mut backgrounds := []HighlightBackground{}
+	defer { drop_owned(backgrounds) }
+	for index in row.first .. row.end {
+		found := editor.project_search.matches[index].range
+		if found.end <= line_start || found.start >= line_end { continue }
+		start := imax(found.start, line_start) - line_start
+		end := imin(found.end, line_end) - line_start
+		active := index == editor.project_search.selected
+		color := if active { theme.active_match } else { theme.matched }
+		a := editor.window.caret_x(&text, editor.font_size, start)!
+		b := editor.window.caret_x(&text, editor.font_size, end)!
+		editor.window.fill_rect(editorplatform.Rect{ x: text_left + a, y: y, width: b - a, height: editor.line_height }, color)!
+		backgrounds << HighlightBackground{ start: start, end: end, color: color }
+		if active {
+			// The results select the active match. Zed halves the selection's
+			// opacity while the query has the keyboard.
+			mut selection := theme.text_selection
+			if !editor.project_search.results_focused || !editor.focused || editor.prompt != .project_search {
+				selection = editorplatform.Color{ ...selection, a: selection.a * 0.5 }
+			}
+			starts := [text_left + a]
+			ends := [text_left + b]
+			editor.window.fill_selection(y, editor.line_height, 0.15 * editor.line_height, &starts, &ends, selection)!
+			backgrounds << HighlightBackground{ start: start, end: end, color: selection }
+		}
+	}
+	// Zed marks the other occurrences of the selected match's text in the
+	// visible rows, ignoring case.
+	occurrence := editor.search_selected_text()
+	defer { drop_owned(occurrence) }
+	if occurrence.trim_space().len > 0 {
+		lower_text := text.to_lower()
+		lower_occurrence := occurrence.to_lower()
+		defer {
+			drop_owned(lower_text)
+			drop_owned(lower_occurrence)
+		}
+		selected_range := editor.project_search.matches[editor.project_search.selected].range
+		mut from := 0
+		for from < lower_text.len {
+			found := lower_text.index_after(lower_occurrence, from) or { break }
+			start := line_start + found
+			if start != selected_range.start && lower_text.len == text.len {
+				a := editor.window.caret_x(&text, editor.font_size, found)!
+				b := editor.window.caret_x(&text, editor.font_size, found + lower_occurrence.len)!
+				editor.window.fill_rect(editorplatform.Rect{ x: text_left + a, y: y, width: b - a, height: editor.line_height },
+					theme.occurrence)!
+				backgrounds << HighlightBackground{ start: found, end: found + lower_occurrence.len, color: theme.occurrence }
+			}
+			from = found + imax(1, lower_occurrence.len)
+		}
+	}
+	colors := line.spans.map(editorplatform.TextColor{
+		start:  it.start
+		end:    imin(text.len, it.end)
+		rgb:    theme.syntax_color(it.kind)
+		bold:   it.kind == .strong
+		italic: it.kind == .link_text
+	})
+	defer { drop_owned(colors) }
+	baseline := y + editor.text_baseline_padding(scale)
+	if backgrounds.len > 0 {
+		adjusted := contrast_spans(text.len, &colors, color_rgb(theme.buffer_foreground), &backgrounds, theme.background)
+		defer { drop_owned(adjusted) }
+		editor.window.draw_colored_text(&text, text_left, baseline, editor.font_size, theme.buffer_foreground, &adjusted)!
+	} else {
+		editor.window.draw_colored_text(&text, text_left, baseline, editor.font_size, theme.buffer_foreground, &colors)!
+	}
+	// With the keyboard, the results show the caret at the selection's end.
+	if editor.project_search.results_focused && editor.prompt == .project_search && editor.focused
+		&& editor.caret_visible {
+		selected := editor.project_search.selected
+		if selected >= row.first && selected < row.end {
+			end := editor.project_search.matches[selected].range.end
+			if end >= line_start && end <= line_end {
+				x := editor.window.caret_x(&text, editor.font_size, end - line_start)!
+				editor.window.fill_rect(editorplatform.Rect{ x: text_left + x, y: y, width: 2, height: editor.line_height },
+					theme.accent)!
+			}
+		}
+	}
+	number := (row.row + 1).str()
+	defer { drop_owned(number) }
+	active_row := editor.search_row_selected(row)
+	width := editor.window.measure_text(&number, editor.font_size)!.width
+	editor.window.draw_text(&number, gutter.numbers_right - width, baseline, editor.font_size,
+		if active_row { theme.active_line_number } else { theme.line_number })!
+	left := f64(editor.editor_left())
+	if line.runnable {
+		size := runnable_icon_rems * editor.gutter_rem()
+		button := math.round(size + 2 * runnable_icon_padding)
+		top := (editor.line_height - button) / 2 + runnable_icon_padding
+		editor.window.draw_ui_icon(.play_outlined, left + runnable_icon_left, y + top, size, theme.muted)!
+	}
+	if row.expand != 0 {
+		icon := match row.expand {
+			search_expand_up { editorplatform.UiIcon.expand_up }
+			search_expand_down { editorplatform.UiIcon.expand_down }
+			else { editorplatform.UiIcon.expand_vertical }
+		}
+		size := 1.2 * editor.font_size
+		// Zed places the button a point below the row's top.
+		editor.window.draw_ui_icon(icon, left + search_expand_icon_left, y + (editor.line_height - size) / 2 + 0.5,
+			size, theme.line_number)!
+	}
+}
+
+fn (mut editor Editor) search_tab_size(row SearchViewRow) int {
+	path := editor.project_search.matches[row.first].path.clone()
+	defer { drop_owned(path) }
+	tab, buffer := editor.search_buffer(&path)
+	return if tab >= 0 {
+		editor.tabs[tab].document.indent_width()
+	} else {
+		editor.project_search.buffers[buffer].document.indent_width()
+	}
+}
+
+// press_search_view handles a click in the search tab's toolbar or
+// results. Elsewhere it leaves the tab without a prompt so the click works
+// as usual, and returns false.
+fn (mut editor Editor) press_search_view(event &editorplatform.Event) !bool {
+	x := event.x
+	y := event.y
+	inside := x >= editor.editor_left() && x < editor.editor_right() && y >= editor.toolbar_top()
+		&& y < editor.height - status_bar_height
+	if !inside || editor.prompt !in [.none, .project_search] {
+		editor.park_search_view_focus()
+		return false
+	}
+	if event.button != 1 { return true }
+	editor.project.focused = false
+	if editor.prompt == .none { editor.sync_search_view_focus() }
+	if y < editor.text_view_top() {
+		editor.press_search_view_bar(x, y)!
+		return true
+	}
+	editor.press_search_view_results(x, y)!
+	return true
+}
+
+fn (mut editor Editor) press_search_view_bar(x f64, y f64) ! {
+	layout := editor.search_view_layout()
+	center := layout.center
+	for index in 0 .. 2 {
+		if in_search_button(x, y, layout.options_left + index * search_button_pitch, center) {
+			editor.project_search_options = toggled_search_options(editor.project_search_options,
+				if index == 0 { u64(`c`) } else { u64(`w`) })
+			editor.reset_project_search()
+			editor.needs_redraw = true
+			return
+		}
+	}
+	if in_search_button(x, y, layout.divider + 7, center) {
+		editor.select_search_view_match(-1)
+		return
+	}
+	if in_search_button(x, y, layout.divider + 7 + search_button_size, center) {
+		editor.select_search_view_match(1)
+		return
+	}
+	if contains_point(layout.input, x, y) {
+		editor.project_search.results_focused = false
+		size := search_query_size
+		field := editorplatform.Rect{ ...layout.input, x: layout.input.x + search_view_query_left - 2 }
+		editor.press_prompt_input(field, size, x)!
+	}
+}
+
+fn (mut editor Editor) press_search_view_results(x f64, y f64) ! {
+	rows := editor.search_view_rows()
+	defer { drop_owned(rows) }
+	body_top := editor.text_view_top()
+	mut top := body_top - editor.project_search.scroll
+	for row in rows {
+		height := editor.search_row_height(row)
+		if y >= top && y < top + height {
+			match row.kind {
+				.header {
+					box := editor.search_header_box(top)
+					selected := editor.project_search.selected
+					if selected >= row.first && selected < row.end {
+						button := editor.search_open_button(box)!
+						if contains_point(button, x, y) {
+							editor.open_project_match()
+							return
+						}
+					} else {
+						editor.project_search.selected = row.first
+						editor.project_search.chosen = true
+					}
+				}
+				.line {
+					editor.project_search.results_focused = true
+					// A click selects the match on its line nearest the click.
+					for index in row.first .. row.end {
+						if int(editor.project_search.matches[index].location.line) - 1 == row.row {
+							editor.project_search.selected = index
+							editor.project_search.chosen = true
+							break
+						}
+					}
+				}
+				.boundary {}
+			}
+			editor.needs_redraw = true
+			return
+		}
+		top += height
+	}
+}
+
+fn (mut editor Editor) scroll_search_view(wheel_y f64) {
+	editor.project_search.scroll = fmax(0, editor.project_search.scroll + wheel_y * editor.line_height)
+	editor.needs_redraw = true
+}
+
+// search_view_title is the tab's label: the query, cut at Zed's 24
+// characters, or Project Search.
+fn (editor &Editor) search_view_title() string {
+	query := editor.project_search.query.replace('\n', '')
+	if query.len == 0 { return 'Project Search'.to_owned() }
+	runes := query.runes()
+	if runes.len <= 24 { return query }
+	return runes[..23].string() + '…'
+}
+
+// search_view_position_label is the status bar's position: the selected
+// match's, with its length, as Zed's results editor selects it.
+fn (editor &Editor) search_view_position_label() string {
+	selected := editor.project_search.selected
+	if selected < 0 || selected >= editor.project_search.matches.len { return ''.to_owned() }
+	found := &editor.project_search.matches[selected]
+	text := editor.search_match_text(selected)
+	defer { drop_owned(text) }
+	count := text.runes().len
+	// The selection's head is its end.
+	label := '${found.location.line}:${int(found.location.column) + count}'
+	if count == 0 { return label }
+	return '${label} (${count} ${if count == 1 { 'character' } else { 'characters' }})'
+}
+
+fn (editor &Editor) search_match_text(index int) string {
+	found := &editor.project_search.matches[index]
+	path := os.join_path(editor.project_search.files.root, found.path)
+	defer { drop_owned(path) }
+	for tab in 0 .. editor.tabs.len {
+		if editor.tabs[tab].document.path == path {
+			return editor.tabs[tab].document.text_range(found.range.start, found.range.end)
+		}
+	}
+	for buffer in 0 .. editor.project_search.buffers.len {
+		if editor.project_search.buffers[buffer].path == found.path {
+			return editor.project_search.buffers[buffer].document.text_range(found.range.start, found.range.end)
+		}
+	}
+	return ''.to_owned()
+}
+
+// draw_search_view_frame draws the search tab below its tab bar.
+fn (mut editor Editor) draw_search_view_frame() ! {
+	editor.window.fill_rect(editorplatform.Rect{ x: editor.editor_left(), y: editor.text_view_top() - 1,
+		width: editor.editor_right() - editor.editor_left(), height: 1 }, editor.theme.border_variant)!
+	editor.draw_search_view()!
+	editor.reveal_search_match_file()
+	editor.draw_project()!
+	editor.draw_status_bar(editorapp.Position{})!
+	if editor.prompt !in [.none, .project_search] && !editor.native_file_confirmation && !editor.is_inline_project_name() {
+		editor.draw_prompt()!
+	}
+	editor.tabs[editor.active_tab].drawn = true
+	editor.draw_button_tooltip()!
+	editor.draw_project_copy_error()!
+	editor.window.pop_clip()!
+	editor.window.present()!
+	editor.needs_redraw = false
+}
+
+// sort_project_matches orders the matches by path, comparing components as
+// Zed's paths do, and by offset in each file. The selected match stays
+// selected.
+fn (mut editor Editor) sort_project_matches() {
+	selected := editor.project_search.selected
+	mut key_path := ''
+	mut key_start := -1
+	if selected >= 0 && selected < editor.project_search.matches.len {
+		key_path = editor.project_search.matches[selected].path.clone()
+		key_start = editor.project_search.matches[selected].range.start
+	}
+	defer { drop_owned(key_path) }
+	editor.project_search.matches.sort_with_compare(compare_project_matches)
+	if !editor.project_search.chosen {
+		editor.project_search.selected = 0
+		return
+	}
+	for index in 0 .. editor.project_search.matches.len {
+		if editor.project_search.matches[index].path == key_path
+			&& editor.project_search.matches[index].range.start == key_start {
+			editor.project_search.selected = index
+			break
+		}
+	}
+}
+
+fn compare_project_matches(a &editorapp.ProjectTextMatch, b &editorapp.ProjectTextMatch) int {
+	if a.path != b.path { return compare_relative_paths(&a.path, &b.path) }
+	return if a.range.start < b.range.start { -1 } else if a.range.start > b.range.start { 1 } else { 0 }
+}
+
+// compare_relative_paths compares paths component by component, so `a/b`
+// sorts before `a.txt`.
+fn compare_relative_paths(a &string, b &string) int {
+	length := imin(a.len, b.len)
+	for index in 0 .. length {
+		x := (*a)[index]
+		y := (*b)[index]
+		if x == y { continue }
+		if x == `/` { return -1 }
+		if y == `/` { return 1 }
+		return if x < y { -1 } else { 1 }
+	}
+	return if a.len < b.len { -1 } else if a.len > b.len { 1 } else { 0 }
+}
+
+// reveal_search_match_file reveals the selected match's file in the project
+// panel, which Zed's auto-reveal follows for the search tab.
+fn (mut editor Editor) reveal_search_match_file() {
+	selected := editor.project_search.selected
+	if selected < 0 || selected >= editor.project_search.matches.len { return }
+	if editor.project_search.matches[selected].path == editor.project_search.revealed { return }
+	editor.project_search.revealed = editor.project_search.matches[selected].path.clone()
+	path := os.join_path(editor.project_search.files.root, editor.project_search.revealed)
+	defer { drop_owned(path) }
+	editor.reveal_project_file(&path)
+}
+
+// search_selected_text is the selected match's text, which Zed's results
+// editor has selected.
+fn (editor &Editor) search_selected_text() string {
+	selected := editor.project_search.selected
+	if selected < 0 || selected >= editor.project_search.matches.len { return ''.to_owned() }
+	text := editor.search_match_text(selected)
+	if text.contains('\n') { return ''.to_owned() }
+	return text
+}
+
+// project_match_paths lists the matches' project-relative paths in the
+// search tab's order, for tests.
+pub fn (editor &Editor) project_match_paths() []string {
+	return editor.project_search.matches.map(it.path.clone())
+}
+
+// select_project_match selects a match as a click on its line does, for tests.
+pub fn (mut editor Editor) select_project_match(index int) {
+	if index < 0 || index >= editor.project_search.matches.len { return }
+	editor.project_search.selected = index
+	editor.project_search.chosen = true
+	editor.project_search.results_focused = true
+	editor.needs_redraw = true
+}
+
+// search_tab_title is the active tab's title while it is the project search
+// tab, and none otherwise, for tests.
+pub fn (editor &Editor) search_tab_title() ?string {
+	if !editor.search_view_active() { return none }
+	return editor.search_view_title()
+}

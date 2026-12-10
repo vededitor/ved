@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module editorui
 
+import editorapp
 import editorplatform
 import math
 import os
@@ -110,10 +111,14 @@ const shell_extensions = ['.sh', '.bash', '.zsh']
 // runnable_row reports whether a row shows Zed's run marker. Zed also runs
 // Rust injected into Markdown code fences.
 pub fn (editor &Editor) runnable_row(row int) bool {
-	extension := os.file_ext(editor.document().path).to_lower()
+	active := editor.active_tab
+	return document_runnable_row(&editor.tabs[active].document, &editor.tabs[active].highlights, row)
+}
+
+fn document_runnable_row(document &editorapp.Document, highlights &editorapp.SyntaxHighlights, row int) bool {
+	extension := os.file_ext(document.path).to_lower()
 	if extension in shell_extensions {
 		// Zed runs a script from its first node, the first line with text.
-		document := editor.document()
 		for first in 0 .. document.line_count() {
 			if document.line_end(first) > document.line_start(first)
 				&& document.text_range(document.line_start(first), document.line_end(first)).trim_space().len > 0 {
@@ -123,13 +128,13 @@ pub fn (editor &Editor) runnable_row(row int) bool {
 		}
 		return false
 	}
-	if extension == '.go' { return editor.go_runnable(row) }
+	if extension == '.go' { return go_runnable(document, row) }
 	if extension in markdown_extensions {
-		if !editor.tabs[editor.active_tab].highlights.fenced_rust(row) { return false }
+		if !highlights.fenced_rust(row) { return false }
 	} else if extension != '.rs' {
 		return false
 	}
-	return editor.rust_runnable(row)
+	return rust_runnable(document, row)
 }
 
 // go_runnable follows the line-level rules of Zed's Go runnables query: the
@@ -137,9 +142,9 @@ pub fn (editor &Editor) runnable_row(row int) bool {
 // Test (but not TestMain), Example, Benchmark or Fuzz; a testify suite's
 // Test methods; and `//go:generate` comments. Subtests and table tests need
 // the syntax tree and aren't marked.
-fn (editor &Editor) go_runnable(row int) bool {
-	line := editor.document().line(row)
-	defer { drop_owned(line) }
+// V frees the lines in these functions itself: they come from a parameter.
+fn go_runnable(document &editorapp.Document, row int) bool {
+	line := document.line(row)
 	text := line.trim_left(' \t')
 	if text.starts_with('//go:generate') { return true }
 	if text.starts_with('package ') { return text[8..].trim_space().len > 0 }
@@ -163,16 +168,13 @@ fn (editor &Editor) go_runnable(row int) bool {
 	return name.starts_with('Example') || name.starts_with('Benchmark') || name.starts_with('Fuzz')
 }
 
-fn (editor &Editor) rust_runnable(row int) bool {
-	document := editor.document()
+fn rust_runnable(document &editorapp.Document, row int) bool {
 	line := document.line(row)
-	defer { drop_owned(line) }
 	item := rust_item(&line)
 	if item == .main_function { return true }
 	if item == .other { return false }
 	for above := row - 1; above >= 0 && above >= row - runnable_attribute_rows; above-- {
 		previous := document.line(above)
-		defer { drop_owned(previous) }
 		if rust_comment_line(&previous) { continue }
 		attribute := rust_attribute(&previous)
 		if attribute < 0 { return false }

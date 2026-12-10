@@ -74,6 +74,13 @@ fn zed_predictions_disabled(path &string) bool {
 		|| normalized.ends_with('/.zed/settings.json')
 }
 
+// zed_status_language is the active buffer's language. The project search
+// tab shows none.
+fn (editor &Editor) zed_status_language() string {
+	if editor.search_view_active() { return ''.to_owned() }
+	return zed_language_name(&editor.document().path)
+}
+
 fn zed_language_name(path &string) string {
 	if path.len == 0 { return 'Plain Text' }
 	name := os.base(*path)
@@ -111,7 +118,7 @@ fn (editor &Editor) zed_status_icon_x(icon StatusIcon) f64 {
 // zed_status_labels returns the cursor position's and the language's bounds.
 fn (mut editor Editor) zed_status_labels(cursor editorapp.Position) !(editorplatform.Rect, editorplatform.Rect) {
 	top := f64(editor.height - status_bar_height)
-	language := zed_language_name(&editor.document().path)
+	language := editor.zed_status_language()
 	position := editor.zed_position_label(cursor)
 	defer {
 		drop_owned(language)
@@ -121,7 +128,9 @@ fn (mut editor Editor) zed_status_labels(cursor editorapp.Position) !(editorplat
 	position_width := editor.window.measure_ui_text(&position, zed_status_label_size)!.width
 	// Zed's layout puts each label on a whole point, its width rounded up.
 	language_x := math.round(f64(editor.width) - zed_status_language_right - layout_width(language_width))
-	position_x := math.round(language_x - zed_status_label_gap - layout_width(position_width))
+	// Without a language, as in the project search tab, nothing follows the position.
+	gap := if language.len > 0 { zed_status_label_gap } else { zed_status_label_gap / 2 }
+	position_x := math.round(language_x - gap - layout_width(position_width))
 	return editorplatform.Rect{ x: position_x, y: top, width: position_width, height: status_bar_height },
 		editorplatform.Rect{ x: language_x, y: top, width: language_width, height: status_bar_height }
 }
@@ -182,7 +191,7 @@ fn (mut editor Editor) draw_zed_status_bar(cursor editorapp.Position) ! {
 		}
 		position_bounds, language_bounds := editor.zed_status_labels(cursor)!
 		position := editor.zed_position_label(cursor)
-		language := zed_language_name(&editor.document().path)
+		language := editor.zed_status_language()
 		defer {
 			drop_owned(position)
 			drop_owned(language)

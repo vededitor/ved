@@ -27,13 +27,19 @@ fn (editor &Editor) tab_bar_end_width() int {
 	// The pane is unfocused while the project panel or a modal has the
 	// keyboard; the search bar and the editor's and tabs' menus are part of
 	// the pane.
-	modal := editor.prompt !in [.none, .document_menu, .tab_menu] && !editor.search_bar_shown()
+	mut modal := editor.prompt !in [.none, .document_menu, .tab_menu] && !editor.search_bar_shown()
+	$if macos {
+		// The search tab's query is part of the pane.
+		if editor.prompt == .project_search && editor.search_view_active() { modal = false }
+	}
 	return if editor.project.focused || modal { 0 } else { tab_bar_buttons_width }
 }
 // A Zed tab holds 4 points of padding, a 12-point indicator slot, the label,
 // a 14-point close slot and 4 more points of padding, with 4-point gaps and a
 // border or 1-point inset on each side.
 const tab_label_left = 21.0
+// A tab's icon: 14 points, then a 4-point gap.
+const tab_icon_width = 18.0
 const tab_label_extra = 44.0
 const tab_close_right = 19.0
 const tab_label_size = $if macos { 14.0 } $else { 13.0 }
@@ -175,6 +181,7 @@ fn (mut editor Editor) tab_changed() {
 	editor.status = ''
 	editor.changed()
 	editor.follow_cursor = false
+	$if macos { editor.sync_search_view_focus() }
 }
 
 fn (mut editor Editor) cycle_tab(backwards bool) {
@@ -346,6 +353,9 @@ fn (mut editor Editor) remove_tab(index int) {
 		return
 	}
 	editor.remember_closed_tab(index)
+	$if macos {
+		if editor.tabs[index].project_search { editor.close_search_view() }
+	}
 	tab := &editor.tabs[index]
 	detach_navigation_locations(mut editor.navigation_back, tab)
 	detach_navigation_locations(mut editor.navigation_forward, tab)
@@ -494,8 +504,10 @@ fn (mut editor Editor) measure_tabs() {
 			} else {
 				editor.window.measure_ui_text(&title, tab_label_size) or { return }
 			}
-			// Tabs end on whole points, like Zed's.
-			widths << math.ceil(metrics.width + tab_label_extra)
+			// Tabs end on whole points, like Zed's. The search tab's icon
+			// comes first, 4 points before its label.
+			icon := if editor.tabs[index].project_search { tab_icon_width } else { 0.0 }
+			widths << math.ceil(metrics.width + tab_label_extra + icon)
 		}
 		editor.tab_widths = widths
 	}
@@ -580,6 +592,9 @@ fn document_title(document &editorapp.Document) string {
 }
 
 fn (editor &Editor) tab_title(index int) string {
+	$if macos {
+		if editor.tabs[index].project_search { return editor.search_view_title() }
+	}
 	path := editor.tabs[index].document.path.clone()
 	title := document_title(&editor.tabs[index].document)
 	if path.len > 0 {
@@ -699,10 +714,15 @@ fn (mut editor Editor) draw_fitted_tabs() ! {
 			defer { drop_owned(title) }
 			color := if active { theme.foreground } else { theme.muted }
 			editor.window.push_clip(editorplatform.Rect{ x: x, width: fmax(1, width - tab_close_right - 3), height: tab_bar_height })!
+			mut label_left := x + tab_label_left
+			if editor.tabs[index].project_search {
+				editor.window.draw_ui_icon(.magnifying_glass, label_left, tab_bar_icon_top, tab_bar_icon_size, theme.muted)!
+				label_left += tab_icon_width
+			}
 			if editor.tabs[index].preview {
-				editor.window.draw_ui_italic_text(&title, x + tab_label_left, tab_label_top, tab_label_size, color)!
+				editor.window.draw_ui_italic_text(&title, label_left, tab_label_top, tab_label_size, color)!
 			} else {
-				editor.window.draw_ui_text(&title, x + tab_label_left, tab_label_top, tab_label_size, color)!
+				editor.window.draw_ui_text(&title, label_left, tab_label_top, tab_label_size, color)!
 			}
 			editor.window.pop_clip()!
 			if index == editor.hovered_tab {

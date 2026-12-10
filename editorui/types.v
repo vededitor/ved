@@ -63,6 +63,8 @@ mut:
 	navigation_id     u64
 	last_activation   u64
 	preview           bool
+	// macOS's project search tab, whose document stays empty.
+	project_search    bool
 	document          editorapp.Document
 	highlights        editorapp.SyntaxHighlights
 	search_query      string
@@ -391,7 +393,7 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 	match event.kind {
 		.none {
 			if editor.prompt == .file_picker { editor.advance_file_picker() }
-			if editor.prompt == .project_search { editor.advance_project_search() }
+			editor.advance_project_search()
 			editor.advance_tab_drag_scroll()
 			editor.advance_document_drag_scroll()!
 		}
@@ -486,6 +488,9 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 				if editor.press_project_rename(event.x, event.y)! { return }
 				editor.submit_prompt(false)
 				if editor.prompt != .none { return }
+			}
+			$if macos {
+				if editor.search_view_active() && editor.press_search_view(event)! { return }
 			}
 			in_document_area := event.x >= editor.editor_left() && event.x < editor.editor_right()
 				&& event.y >= editor.text_view_top() && event.y < editor.height - status_bar_height - 1
@@ -664,6 +669,17 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 				|| editor.scrollbar_drag != none || editor.project_resize != none { return }
 			if (editor.is_inline_project_rename() || editor.project.creation_parent != none)
 				&& editor.project_contains(event.x, event.y) { return }
+			$if macos {
+				if editor.search_view_active() && editor.prompt in [.none, .project_search] {
+					if editor.project_contains(event.x, event.y) {
+						editor.scroll_project(int(event.wheel_y * 3))
+						editor.scroll_project_horizontal(event.wheel_x)!
+					} else {
+						editor.scroll_search_view(event.wheel_y * 3)
+					}
+					return
+				}
+			}
 			if editor.is_picker_prompt() {
 				editor.move_prompt_result(int(event.wheel_y * 3))
 				return

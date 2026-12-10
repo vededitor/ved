@@ -74,7 +74,14 @@ fn (mut editor Editor) dismiss_prompt() {
 	if editor.prompt == .bookmark_picker { editor.bookmark_picker = BookmarkPicker{} }
 	if editor.prompt == .file_symbol_picker { editor.file_symbol_picker = FileSymbolPicker{} }
 	if editor.prompt == .file_picker { editor.file_picker = FilePicker{} }
-	if editor.prompt == .project_search { editor.project_search = ProjectTextSearch{} }
+	if editor.prompt == .project_search {
+		// The search tab keeps its query and results.
+		$if macos {
+			if editor.search_view_tab() == none { editor.project_search = ProjectTextSearch{} }
+		} $else {
+			editor.project_search = ProjectTextSearch{}
+		}
+	}
 	editor.prompt = .none
 	editor.native_file_confirmation = false
 	if editor.project.creation_parent != none {
@@ -86,6 +93,9 @@ fn (mut editor Editor) dismiss_prompt() {
 }
 
 fn (mut editor Editor) save_document() {
+	$if macos {
+		if editor.search_view_active() { return }
+	}
 	active := editor.active_tab
 	if editor.tabs[active].document.path.len == 0 {
 		if editor.begin_save_as() && editor.pending != .none { editor.finish_pending() }
@@ -212,6 +222,26 @@ fn toggled_search_options(options editorapp.SearchOptions, key u64) editorapp.Se
 fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shift bool) ! {
 	key := lower_key(event.key)
 	modifiers := event.modifiers & shortcut_modifier_mask
+	$if macos {
+		if editor.prompt == .project_search && editor.search_view_active() {
+			if editor.search_view_key(key, modifiers) { return }
+			// The editor's other shortcuts work from the search tab, which
+			// keeps its query and results.
+			if control && key !in [u64(97), 118, 99, 120, editorplatform.key_left, editorplatform.key_right,
+				editorplatform.key_backspace, editorplatform.key_delete, editorplatform.key_home, editorplatform.key_end]
+				&& !(shift && key in [`c`, `w`]) {
+				editor.park_search_view_focus()
+				editor.project_search.forwarding = true
+				editor.key_down(event) or {
+					editor.project_search.forwarding = false
+					return err
+				}
+				editor.project_search.forwarding = false
+				if editor.prompt == .none && !editor.project.focused { editor.sync_search_view_focus() }
+				return
+			}
+		}
+	}
 	if key == editorplatform.key_escape {
 		if editor.prompt == .file_picker && editor.file_picker.reviewing_marks {
 			editor.toggle_file_mark_review()

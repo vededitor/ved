@@ -40,6 +40,9 @@ int zp_draw_shadowed_surface(void *handle, double x, double y, double w, double 
 int zp_draw_modal_surface(void *handle, double x, double y, double w, double h, double radius,
                           double br, double bg, double bb, double ba,
                           double er, double eg, double eb, double ea, int dark);
+int zp_draw_header_surface(void *handle, double x, double y, double w, double h, double radius,
+                           double br, double bg, double bb, double ba,
+                           double er, double eg, double eb, double ea, int sticky);
 int zp_draw_elevated_surface(void *handle, double x, double y, double w, double h, double radius,
                              double br, double bg, double bb, double ba,
                              double er, double eg, double eb, double ea, double near_alpha);

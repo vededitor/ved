@@ -13,16 +13,41 @@ struct ProjectTextSearch implements Owned {
 mut:
 	files        editorapp.ProjectFiles
 	folder_label string
+	// The query searched for; the prompt edits it.
+	query        string
 	matches      []editorapp.ProjectTextMatch
 	seen         map[string]bool
 	next_tab     int
 	next_file    int
 	selected     int
+	// macOS's search tab: its scroll offset in points, whether the results
+	// have the keyboard, and the files it shows that no tab has open.
+	scroll          f64
+	results_focused bool
+	// A shortcut from the search tab runs as an editor command.
+	forwarding      bool
+	// The file the project panel last revealed for the selected match.
+	revealed        string
+	// Whether the user chose the selected match; until then the first match
+	// in path order is selected as results arrive.
+	chosen          bool
+	buffers         []SearchViewBuffer
+}
+
+struct SearchViewBuffer implements Owned {
+mut:
+	path       string
+	document   editorapp.Document
+	highlights editorapp.SyntaxHighlights
 }
 
 fn (mut editor Editor) begin_project_search(root string, folder_label string) {
 	if root.len == 0 || !os.is_dir(root) {
 		editor.report('Open a folder to search its files.')
+		return
+	}
+	$if macos {
+		editor.deploy_search_view(root, folder_label)
 		return
 	}
 	files := editorapp.project_files(root) or {
@@ -33,7 +58,7 @@ fn (mut editor Editor) begin_project_search(root string, folder_label string) {
 	selected := editor.document().selected_text()
 	initial := if selected.contains('\n') { ''.to_owned() } else { selected.clone() }
 	editor.begin_prompt(.project_search, initial)
-	editor.status = ''
+	editor.reset_project_search()
 }
 
 fn (editor &Editor) selected_project_folder() ?string {
@@ -55,6 +80,11 @@ fn (mut editor Editor) begin_project_folder_search() {
 }
 
 fn (mut editor Editor) reset_project_search() {
+	editor.project_search.query = editor.prompt_text.clone()
+	editor.project_search.scroll = 0
+	editor.project_search.chosen = false
+	// A new search reads files that changed on disk again.
+	editor.project_search.buffers = []SearchViewBuffer{}
 	editor.project_search.matches = []editorapp.ProjectTextMatch{}
 	editor.project_search.seen = map[string]bool{}
 	editor.project_search.next_tab = 0
@@ -64,7 +94,7 @@ fn (mut editor Editor) reset_project_search() {
 }
 
 fn (editor &Editor) project_search_pending() bool {
-	return editor.prompt == .project_search && editor.prompt_text.len > 0
+	return editor.project_search.query.len > 0
 		&& editor.project_search.matches.len < project_search_limit
 		&& (editor.project_search.next_tab < editor.tabs.len || editor.project_search.files.scanning()
 		|| editor.project_search.next_file < editor.project_search.files.len())
@@ -73,7 +103,7 @@ fn (editor &Editor) project_search_pending() bool {
 fn (mut editor Editor) advance_project_search() {
 	if !editor.project_search_pending() { return }
 	before := editor.project_search.matches.len
-	query := editor.prompt_text.clone()
+	query := editor.project_search.query.clone()
 	defer { drop_owned(query) }
 	deadline := time.sys_mono_now() + 8_000_000
 	for _ in 0 .. 32 {
@@ -82,6 +112,10 @@ fn (mut editor Editor) advance_project_search() {
 	}
 	if editor.project_search.matches.len != before || !editor.project_search_pending() {
 		editor.needs_redraw = true
+	}
+	// Zed's search tab lists files in path order.
+	$if macos {
+		if editor.project_search.matches.len != before { editor.sort_project_matches() }
 	}
 }
 
@@ -151,7 +185,7 @@ fn (mut editor Editor) open_project_match() {
 		editor.report(err.msg())
 		return
 	}
-	query := editor.prompt_text.clone()
+	query := editor.project_search.query.clone()
 	options := editor.project_search_options
 	origin := editor.navigation_location()
 	if index := editor.tab_for_path(&target) {

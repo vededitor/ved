@@ -93,10 +93,24 @@ fn (mut editor Editor) reveal_tab_file_in_project(tab int) ! {
 }
 
 fn (mut editor Editor) reveal_activated_project_file() {
+	$if macos {
+		if editor.search_view_active() {
+			editor.project_search.revealed = ''
+			editor.reveal_search_match_file()
+			return
+		}
+	}
 	if editor.project.tree.root.len == 0 || !editor.document().has_saved_file() { return }
 	path := editor.document().path.clone()
 	defer { drop_owned(path) }
-	index := editor.project.tree.reveal_activated_file(&path) or {
+	editor.reveal_project_file(&path)
+}
+
+// reveal_project_file selects and reveals a file in the project panel, as
+// Zed's auto-reveal does for the active item.
+fn (mut editor Editor) reveal_project_file(path &string) {
+	if editor.project.tree.root.len == 0 { return }
+	index := editor.project.tree.reveal_activated_file(path) or {
 		editor.rebuild_project_rows()
 		return
 	}

@@ -897,6 +897,16 @@ int zp_draw_elevated_surface(void *handle, double x, double y, double w, double 
     return zp_draw_shadowed_surface(handle, x, y, w, h, radius, br, bg, bb, ba, er, eg, eb, ea, shadows, 2, 1);
 }
 
+// Zed's buffer header: a rounded box, with GPUI's shadow_md while it
+// sticks to the top of a multibuffer.
+int zp_draw_header_surface(void *handle, double x, double y, double w, double h, double radius,
+                           double br, double bg, double bb, double ba,
+                           double er, double eg, double eb, double ea, int sticky) {
+    const double shadows[2][3] = {{4, 6, 0.1}, {2, 4, 0.1}};
+    return zp_draw_shadowed_surface(handle, x, y, w, h, radius, br, bg, bb, ba, er, eg, eb, ea, shadows,
+                                    sticky ? 2 : 0, 1);
+}
+
 // Zed's ModalSurface elevation, light or dark: offset, blur and alpha.
 int zp_draw_modal_surface(void *handle, double x, double y, double w, double h, double radius,
                           double br, double bg, double bb, double ba,
