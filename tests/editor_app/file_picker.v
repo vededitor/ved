@@ -664,8 +664,14 @@ fn check_folder_file_picker(root &string) ! {
 
 	editor.handle_event(&menu)!
 	assert editor.prompt == .project_menu
-	item := $if macos { 9 } $else { 7 }
-	for _ in 0 .. item { send(mut editor, platform.key_down, 0, '') }
+	$if macos {
+		// Zed's menu has no Find File in Folder; the palette keeps it for
+		// the folder the menu selected.
+		send(mut editor, platform.key_escape, 0, '')
+		open_command_palette(mut editor, 'Find File in Folder')
+	} $else {
+		for _ in 0 .. 7 { send(mut editor, platform.key_down, 0, '') }
+	}
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .file_picker
 	send(mut editor, 0, 0, 'draft')

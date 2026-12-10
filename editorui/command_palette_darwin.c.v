@@ -224,8 +224,16 @@ fn (mut editor Editor) draw_zed_keybinding(shortcut string, right f64, center f6
 	if alt { icons << .option }
 	if command { icons << .command }
 	if shift { icons << .shift }
-	key_icon := key in ['Enter', 'Escape']
-	enter := key == 'Enter'
+	// Zed's KeyBinding draws these keys as icons.
+	key_icon := key in ['Enter', 'Escape', 'Backspace', 'Delete', 'Left', 'Right']
+	key_glyph := match key {
+		'Enter' { editorplatform.UiIcon.return_key }
+		'Backspace' { .backspace }
+		'Delete' { .delete_forward }
+		'Left' { .arrow_left }
+		'Right' { .arrow_right }
+		else { .escape }
+	}
 	glyph := match key {
 		'Plus' { '+' }
 		'Minus' { '-' }
@@ -241,7 +249,7 @@ fn (mut editor Editor) draw_zed_keybinding(shortcut string, right f64, center f6
 		x += size
 	}
 	if key_icon {
-		editor.window.draw_ui_icon(if enter { editorplatform.UiIcon.return_key } else { .escape }, x, top, size, color)!
+		editor.window.draw_ui_icon(key_glyph, x, top, size, color)!
 	} else if glyph.len > 0 {
 		metrics := editor.window.measure_ui_text(&glyph, size)!
 		// A one-character key centers it in its square and a longer one
@@ -259,7 +267,7 @@ fn (mut editor Editor) zed_keybinding_width(shortcut string, size f64) !f64 {
 	defer { drop_owned(parts) }
 	mut width := 0.0
 	for part in parts {
-		if part in ['Ctrl', 'Alt', 'Option', 'Cmd', 'Shift', 'Enter', 'Escape'] {
+		if part in ['Ctrl', 'Alt', 'Option', 'Cmd', 'Shift', 'Enter', 'Escape', 'Backspace', 'Delete', 'Left', 'Right'] {
 			width += size
 			continue
 		}

@@ -495,6 +495,12 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 			if editor.prompt == .none && secondary {
 				if editor.project_contains(event.x, event.y) {
 					entry := editor.project_entry_at(event.x, event.y)
+					$if macos {
+						// Zed unmarks every entry when the clicked one isn't
+						// marked, so that the menu doesn't act on them unseen.
+						clicked := if index := entry { editor.project.tree.entries[index].path } else { '' }
+						if clicked.len == 0 || clicked != editor.project.marked { editor.project.marked = '' }
+					}
 					editor.open_project_menu(event.x, event.y, entry)
 					return
 				}

@@ -336,7 +336,26 @@ closes the tabs without unsaved changes, or all of them when none has
 any. zed.v has no pinned tabs or terminal yet, so those entries report
 that they are not available. Keep Preview Tab, Move Tab Left and Right
 and Reopen Closed Tab, which Zed's menu lacks, stay in the command palette.
-The project panel's menu keeps zed.v's style and entries for now.
+The project panel's menu is Zed's, from `project_panel.rs`, for a
+writable local project: New File and New Folder; Reveal in Finder, Open in
+Default App and Open in Terminal; Open Markdown Preview for Markdown files;
+for folders, Find in Folder… with Unfold Directory or Fold Directory for
+compact folders; Cut, Copy, Duplicate, Paste, Undo and Redo, enabled when
+there is something to paste, undo or redo; Copy Path and Copy Relative
+Path; Rename, with Trash and Delete for entries other than the root; Add
+Folders to Project… and Remove from Project for the root; and Expand All
+and Collapse All for folders, with keybindings on the root. A right click
+below the last entry targets the root, as in Zed. Keybindings draw Zed's
+Backspace, Delete and arrow key icons. Zed anchors this menu without a
+margin: it opens on the pointer's other side when it doesn't fit and that
+side does, and is otherwise pushed back into the window. Right-clicking an
+entry that isn't marked unmarks every entry, and the root's menu outlines
+the root row, as Zed selects it. zed.v has no terminal, permanent
+deletion or multiple roots yet, so those entries report that they are
+not available, and the root can't be cut, copied, duplicated or renamed.
+Move… and Find File in Folder…, which Zed's menu lacks, stay in the
+command palette. A root menu opened at the pointer sits half a point below
+Zed's for a reason not found yet.
 
 On macOS, sokol puts the pointer one framebuffer pixel above AppKit's
 location, and the host adds it back, so menus and tooltips open exactly

@@ -40,12 +40,14 @@ pub fn (mut window Window) fill_ellipse(rect Rect, color Color) ! {
 pub enum UiIcon {
 	arrow_left
 	arrow_right
+	backspace
 	check
 	chevron_down
 	chevron_right
 	close
 	cursor_i_beam
 	debug
+	delete_forward
 	eye
 	file_tree
 	filter
@@ -91,6 +93,8 @@ pub fn (mut window Window) draw_ui_icon(icon UiIcon, x f64, y f64, size f64, col
 	name, asset := match icon {
 		.arrow_left { 'icons/arrow_left.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/arrow_left.svg') }
 		.arrow_right { 'icons/arrow_right.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/arrow_right.svg') }
+		.backspace { 'icons/backspace.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/backspace.svg') }
+		.delete_forward { 'icons/delete.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/delete.svg') }
 		.check { 'icons/check.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/check.svg') }
 		.chevron_down { 'icons/chevron_down.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/chevron_down.svg') }
 		.chevron_right { 'icons/chevron_right.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/chevron_right.svg') }

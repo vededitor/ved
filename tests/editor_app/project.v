@@ -445,8 +445,13 @@ fn check_recursive_project_expansion(root &string) ! {
 	// Expand from the folder's context menu and open its deepest file.
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: left + 57, y: 79 })!
 	assert editor.prompt == .project_menu
-	expand_item := $if macos { 6 } $else { 4 }
-	for _ in 0 .. expand_item { send(mut editor, platform.key_down, 0, '') }
+	$if macos {
+		// Zed's menu ends with a folder's Expand All and Collapse All.
+		send(mut editor, platform.key_end, 0, '')
+		send(mut editor, platform.key_up, 0, '')
+	} $else {
+		for _ in 0 .. 4 { send(mut editor, platform.key_down, 0, '') }
+	}
 	send(mut editor, platform.key_enter, 0, '')
 	wait_for_project_expansion(mut editor)!
 	deep_row := $if macos { 127.0 } $else { 151.0 }
@@ -546,7 +551,10 @@ fn check_project_folder_folding(root &string) ! {
 	menu := platform.Event{ kind: .mouse_down, button: 3, x: x, y: 79 }
 	editor.handle_event(&menu)!
 	assert editor.prompt == .project_menu
-	for _ in 0 .. 10 { send(mut editor, platform.key_down, 0, '') }
+	// Unfold Directory follows New File, New Folder, Reveal in Finder, Open
+	// in Default App, Open in Terminal and Find in Folder in Zed's menu,
+	// which opens without a selection.
+	for _ in 0 .. $if macos { 7 } $else { 10 } { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .none && editor.document().text() == 'notes edit'
 	editor.open_path(peer.clone())!
@@ -1271,7 +1279,10 @@ fn check_project_duplicate(root &string) ! {
 	send(mut editor, platform.key_home, 0, '')
 	send(mut editor, platform.key_f10, platform.mod_shift, '')
 	assert editor.prompt == .project_menu
-	duplicate_item := $if macos { 10 } $else { 8 }
+	// Zed's menu opens without a selection; Duplicate follows New File, New
+	// Folder, Reveal in Finder, Open in Default App, Open in Terminal, Find in
+	// Folder, Cut and Copy.
+	duplicate_item := $if macos { 9 } $else { 8 }
 	for _ in 0 .. duplicate_item { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, platform.key_enter, 0, '')
 	wait_for_project_duplicate(mut editor)!
@@ -1511,8 +1522,14 @@ fn check_project_move(root &string) ! {
 	$if macos { send(mut editor, platform.key_left, 0, '') }
 
 	send(mut editor, platform.key_f10, platform.mod_shift, '')
-	move_item := $if macos { 5 } $else { 3 }
-	for _ in 0 .. move_item { send(mut editor, platform.key_down, 0, '') }
+	$if macos {
+		// Zed's menu has no Move…; the palette keeps it.
+		assert editor.prompt == .project_menu
+		send(mut editor, platform.key_escape, 0, '')
+		open_command_palette(mut editor, 'Move Project Entry')
+	} $else {
+		for _ in 0 .. 3 { send(mut editor, platform.key_down, 0, '') }
+	}
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .move_project_entry
 	send(mut editor, 0, 0, relative)
@@ -1562,7 +1579,10 @@ fn check_project_menu(root &string) ! {
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 103 })!
 	assert editor.prompt == .project_menu && editor.document().text() == 'unsaved'
 	editor.frame()!
-	project_click(mut editor, project_left(editor.window.width) + 45, $if macos { 149 } $else { 86 })
+	// Zed's menu doesn't fit right of the pointer, so it opens to its left,
+	// and it is pushed up to end at the window's bottom.
+	menu_x := project_left(editor.window.width) + $if macos { 20 } $else { 45 }
+	project_click(mut editor, menu_x, $if macos { 125 } $else { 86 })
 	assert editor.prompt == .new_project_folder
 	send(mut editor, 0, 0, 'child')
 	send(mut editor, enter, 0, '')
@@ -1571,11 +1591,16 @@ fn check_project_menu(root &string) ! {
 
 	file_click := platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 149 }
 	editor.handle_event(&file_click)!
-	project_click(mut editor, 330, 159)
+	project_click(mut editor, $if macos { 100 } $else { 330 }, 159)
 	assert editor.prompt == .none && editor.document().text() == 'unsaved'
 	editor.handle_event(&file_click)!
-	rename_item := $if macos { 4 } $else { 2 }
-	for _ in 0 .. rename_item { send(mut editor, platform.key_down, 0, '') }
+	$if macos {
+		// A file's menu ends with Rename, Trash and Delete.
+		send(mut editor, platform.key_end, 0, '')
+		for _ in 0 .. 2 { send(mut editor, platform.key_up, 0, '') }
+	} $else {
+		for _ in 0 .. 2 { send(mut editor, platform.key_down, 0, '') }
+	}
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .rename_project_entry
 	name := $if macos { 'renamed' } $else { 'renamed.txt' }
@@ -1587,7 +1612,8 @@ fn check_project_menu(root &string) ! {
 	// A click near the lower edge opens a root menu within the window.
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 299 })!
 	editor.frame()!
-	project_click(mut editor, project_left(editor.window.width) + 45, $if macos { 198 } $else { 226 })
+	// Zed's menu flips above and left of the pointer, its New File row first.
+	project_click(mut editor, menu_x, $if macos { 58 } $else { 226 })
 	assert editor.prompt == .new_project_file
 	send(mut editor, 0, 0, 'root.txt')
 	send(mut editor, enter, 0, '')
@@ -1617,20 +1643,25 @@ fn check_context_menu_scrolling(root &string) ! {
 	assert editor.prompt == .project_menu
 	editor.frame()!
 	initial := editor.window.pixel_checksum()!
-	editor.handle_event(&platform.Event{ kind: .scroll, x: 340, y: 109, wheel_y: 8 })!
+	// Zed's menu opens left of the pointer; the old one opened to its right.
+	outside_x := $if macos { x + 12 } $else { 340 }
+	inside_x := $if macos { x - 40 } $else { x + 12 }
+	editor.handle_event(&platform.Event{ kind: .scroll, x: outside_x, y: 109, wheel_y: 8 })!
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == initial
-	editor.handle_event(&platform.Event{ kind: .scroll, x: x + 12, y: 109, wheel_y: 3 })!
+	editor.handle_event(&platform.Event{ kind: .scroll, x: inside_x, y: 109, wheel_y: 3 })!
 	editor.frame()!
 	assert editor.window.pixel_checksum()! != initial
-	duplicate_y := $if macos { 125 } $else { 111 }
-	project_click(mut editor, x + 12, duplicate_y)
+	duplicate_y := $if macos { 235 } $else { 111 }
+	project_click(mut editor, inside_x, duplicate_y)
 	wait_for_project_duplicate(mut editor)!
 	assert editor.prompt == .rename_project_entry
 	assert os.read_file(os.join_path(project, 'assets copy', 'notes.txt'))! == 'notes'
 	send(mut editor, platform.key_escape, 0, '')
 
 	editor.handle_event(&menu)!
+	// Zed's menu opens without a selection; Home selects its first entry.
+	$if macos { send(mut editor, platform.key_home, 0, '') }
 	editor.frame()!
 	first_page := editor.window.pixel_checksum()!
 	send(mut editor, platform.key_end, 0, '')
@@ -1640,8 +1671,10 @@ fn check_context_menu_scrolling(root &string) ! {
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == first_page
 	send(mut editor, platform.key_end, 0, '')
-	last_y := $if macos { 237 } $else { 251 }
-	project_click(mut editor, x + 12, last_y)
+	// Zed's menu ends with Expand All and Collapse All; Copy Relative Path
+	// shows near the top once End scrolls to them.
+	last_y := $if macos { 124 } $else { 251 }
+	project_click(mut editor, inside_x, last_y)
 	assert editor.prompt == .none && editor.status.contains('OS clipboard')
 	println('editor integration: short context menus scroll by wheel and keyboard and clicks activate the visible rows')
 }
@@ -1681,6 +1714,9 @@ fn check_copy_project_paths(root &string) ! {
 	assert editor.status.contains('outside the project folder')
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 79 })!
 	send(mut editor, platform.key_end, 0, '')
+	// A folder's Copy Relative Path precedes Rename, Trash, Delete, Expand
+	// All and Collapse All in Zed's menu.
+	$if macos { for _ in 0 .. 5 { send(mut editor, platform.key_up, 0, '') } }
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.status.contains('OS clipboard')
 	open_command_palette(mut editor, 'copy file location')

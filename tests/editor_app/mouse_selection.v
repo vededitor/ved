@@ -133,7 +133,7 @@ fn check_document_context_menu() ! {
 		// to click the disabled Cut row, then skip disabled Paste with Up,
 		// selecting Copy and Trim.
 		editor.frame()!
-		editor.handle_event(&platform.Event{ kind: .scroll, x: selected_x + 12, y: 200, wheel_y: -2 })!
+		editor.handle_event(&platform.Event{ kind: .scroll, x: selected_x + 12, y: 200, wheel_y: 2 })!
 		editor.frame()!
 		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: selected_x + 12, y: 300 })!
 		assert editor.prompt == .document_menu && editor.document().text() == text

@@ -539,6 +539,11 @@ fn (mut editor Editor) draw_project() ! {
 		editor.window.push_clip(editorplatform.Rect{ x: left + 1, width: imax(1, width - 1), height: project_rows_top })!
 		title := editor.project.tree.title.clone()
 		root := ProjectRow{ depth: -1 }
+		if editor.project_root_targeted() {
+			// Zed selects the root for its menu.
+			editor.draw_outline(editorplatform.Rect{ x: left + 1, y: 0, width: width - 1, height: project_rows_top }, 2,
+				editor.theme.panel_focused_border)!
+		}
 		editor.window.draw_project_icon(&title, true, true, editor.project_icon_x(root),
 			(project_row_height - 16) / 2, editor.theme.muted)!
 		editor.window.draw_ui_text(&title, editor.project_label_x(root), project_label_top, project_label_size,
@@ -614,7 +619,8 @@ fn (mut editor Editor) draw_project() ! {
 			editor.window.fill_rect(editorplatform.Rect{ x: rows_left, y: y, width: width - 1, height: project_row_height }, color)!
 		}
 		$if macos {
-			if holds_selection && editor.project.focused && creation_slot < 0 && !hit.sticky {
+			if holds_selection && editor.project.focused && creation_slot < 0 && !hit.sticky
+				&& !editor.project_root_targeted() {
 				// Zed outlines the selected entry of the focused panel.
 				editor.draw_outline(editorplatform.Rect{ x: rows_left, y: y, width: width - 1, height: project_row_height },
 					2, editor.theme.panel_focused_border)!
@@ -680,4 +686,10 @@ fn (editor &Editor) project_pointer_row() int {
 	hit := editor.hoverable_project_row(pointer.x, pointer.y) or { return -1 }
 	if hit.sticky { return -1 }
 	return hit.index
+}
+
+// project_root_targeted is whether the project panel's menu acts on the
+// root, which Zed selects for it.
+fn (editor &Editor) project_root_targeted() bool {
+	return $if macos { editor.prompt == .project_menu && editor.context_menu.target < 0 } $else { false }
 }

@@ -41,8 +41,9 @@ fn check_project_folder_search(root &string) ! {
 	editor.open_path(outside.clone())!
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: project_left(editor.window.width) + 34, y: 79 })!
 	assert editor.prompt == .project_menu
-	item := $if macos { 8 } $else { 6 }
-	for _ in 0 .. item { send(mut editor, platform.key_down, 0, '') }
+	// Find in Folder is the seventh entry in both menus: Zed's, which opens
+	// without a selection, and zed.v's own.
+	for _ in 0 .. 6 { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .project_search
 	send(mut editor, 0, 0, 'outside-only')

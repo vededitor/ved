@@ -92,6 +92,8 @@ fn (mut editor Editor) open_project_menu(x f64, y f64, entry ?int) {
 	if index := entry { editor.project.selected = index }
 	editor.context_menu = ContextMenu{ x: x, y: y, target: entry or { -1 } }
 	editor.begin_prompt(.project_menu, ''.to_owned())
+	// Zed's menu opens without a selection.
+	$if macos { editor.context_menu.selected = -1 }
 }
 
 fn (mut editor Editor) open_project_menu_from_keyboard() {
@@ -321,8 +323,7 @@ fn (layout ContextMenuLayout) row(index int) editorplatform.Rect {
 }
 
 fn (mut editor Editor) draw_context_menu() ! {
-	// Zed's menu style comes with Zed's entries, which the project panel's
-	// menu doesn't have yet.
+	// Zed's menu style comes with Zed's entries.
 	$if macos {
 		if editor.zed_menu_styled() {
 			editor.draw_zed_context_menu()!
@@ -435,6 +436,12 @@ fn (mut editor Editor) run_context_menu_item(index int) ! {
 	if command == .unavailable_action {
 		editor.report('${item.label} is not available yet.')
 		return
+	}
+	$if macos {
+		if kind == .project_menu && command != .reveal_in_finder {
+			editor.run_zed_project_command(command, target)!
+			return
+		}
 	}
 	if command == .paste_project_entry {
 		editor.paste_project_entry(target) or { editor.report(err.msg()) }

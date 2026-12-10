@@ -29,6 +29,15 @@ enum ZedMenuCondition {
 	file
 	// The tab's file is inside the project.
 	project_file
+	// The project panel's entry is the root, which Zed also targets below
+	// the last entry, or another entry.
+	project_root
+	project_entry
+	project_folder
+	project_subfolder
+	project_markdown
+	project_unfoldable
+	project_foldable
 }
 
 // When a shown entry is enabled.
@@ -40,6 +49,9 @@ enum ZedMenuEnable {
 	tabs_left
 	tabs_right
 	clean_tabs
+	project_paste
+	project_undo
+	project_redo
 }
 
 struct ZedMenuEntry {
@@ -104,17 +116,71 @@ const zed_tab_menu = [
 	ZedMenuEntry{ item: zed_unavailable('Open in Terminal'), condition: .file },
 ]
 
+// The project panel's menu from Zed's project_panel.rs for a writable local
+// project. zed.v has no terminal, permanent deletion or multiple roots yet.
+const zed_project_menu = [
+	ZedMenuEntry{ item: ContextMenuItem{ .new_project_file, 'New File' }, shortcut: 'Cmd+N' },
+	ZedMenuEntry{ item: ContextMenuItem{ .new_project_folder, 'New Folder' }, shortcut: 'Alt+Cmd+N' },
+	ZedMenuEntry{ item: finder_menu_item, shortcut: 'Alt+Cmd+R', separator: true },
+	ZedMenuEntry{ item: default_app_menu_item, shortcut: 'Ctrl+Shift+Enter' },
+	ZedMenuEntry{ item: zed_unavailable('Open in Terminal') },
+	ZedMenuEntry{ item: zed_unavailable('Open Markdown Preview'), condition: .project_markdown },
+	ZedMenuEntry{ item: find_in_folder_menu_item, shortcut: 'Alt+Cmd+Shift+F', separator: true, condition: .project_folder },
+	ZedMenuEntry{ item: unfold_directory_menu_item, condition: .project_unfoldable },
+	ZedMenuEntry{ item: fold_directory_menu_item, condition: .project_foldable },
+	ZedMenuEntry{ item: ContextMenuItem{ .cut_project_entry, 'Cut' }, shortcut: 'Cmd+X', separator: true },
+	ZedMenuEntry{ item: ContextMenuItem{ .copy_project_entry, 'Copy' }, shortcut: 'Cmd+C' },
+	ZedMenuEntry{ item: ContextMenuItem{ .duplicate_project_entry, 'Duplicate' }, shortcut: 'Cmd+D' },
+	ZedMenuEntry{ item: paste_project_menu_item, shortcut: 'Cmd+V', enable: .project_paste },
+	ZedMenuEntry{ item: ContextMenuItem{ .undo, 'Undo' }, shortcut: 'Cmd+Z', enable: .project_undo },
+	ZedMenuEntry{ item: ContextMenuItem{ .redo, 'Redo' }, shortcut: 'Cmd+Shift+Z', enable: .project_redo },
+	ZedMenuEntry{ item: copy_path_menu_item, shortcut: 'Alt+Cmd+C', separator: true },
+	ZedMenuEntry{ item: copy_relative_path_menu_item, shortcut: 'Alt+Cmd+Shift+C' },
+	ZedMenuEntry{ item: ContextMenuItem{ .rename_project_entry, 'Rename' }, shortcut: 'F2', separator: true },
+	ZedMenuEntry{ item: trash_project_menu_item, shortcut: 'Delete', condition: .project_entry },
+	ZedMenuEntry{ item: zed_unavailable('Delete'), shortcut: 'Alt+Cmd+Backspace', condition: .project_entry },
+	ZedMenuEntry{ item: zed_unavailable('Add Folders to Project…'), separator: true, condition: .project_root },
+	ZedMenuEntry{ item: zed_unavailable('Remove from Project'), condition: .project_root },
+	ZedMenuEntry{ item: ContextMenuItem{ .expand_project_tree, 'Expand All' }, separator: true,
+		condition: .project_subfolder },
+	ZedMenuEntry{ item: ContextMenuItem{ .collapse_project_tree, 'Collapse All' }, condition: .project_subfolder },
+	ZedMenuEntry{ item: ContextMenuItem{ .expand_project_tree, 'Expand All' }, shortcut: 'Cmd+Right', separator: true,
+		condition: .project_root },
+	ZedMenuEntry{ item: ContextMenuItem{ .collapse_project_tree, 'Collapse All' }, shortcut: 'Cmd+Left',
+		condition: .project_root },
+]
+
 // zed_menu_styled is whether the open menu has Zed's entries and style.
 fn (editor &Editor) zed_menu_styled() bool {
-	return editor.prompt in [.document_menu, .tab_menu]
+	return editor.prompt in [.document_menu, .tab_menu, .project_menu]
 }
 
 fn (editor &Editor) zed_menu_table_len() int {
-	return if editor.prompt == .tab_menu { zed_tab_menu.len } else { zed_document_menu.len }
+	return match editor.prompt {
+		.tab_menu { zed_tab_menu.len }
+		.project_menu { zed_project_menu.len }
+		else { zed_document_menu.len }
+	}
 }
 
 fn (editor &Editor) zed_menu_table_entry(at int) &ZedMenuEntry {
-	return if editor.prompt == .tab_menu { &zed_tab_menu[at] } else { &zed_document_menu[at] }
+	return match editor.prompt {
+		.tab_menu { &zed_tab_menu[at] }
+		.project_menu { &zed_project_menu[at] }
+		else { &zed_document_menu[at] }
+	}
+}
+
+// zed_menu_project_entry is the project entry the menu acts on, or -1 for
+// the root.
+fn (editor &Editor) zed_menu_project_entry() int {
+	target := editor.context_menu.target
+	return if target >= 0 && target < editor.project.tree.entries.len { target } else { -1 }
+}
+
+fn (editor &Editor) zed_menu_project_folder() bool {
+	entry := editor.zed_menu_project_entry()
+	return entry < 0 || editor.project.tree.entries[entry].folder
 }
 
 // zed_menu_document is the buffer the menu acts on: the tab's or the
@@ -137,6 +203,22 @@ fn (editor &Editor) zed_menu_condition(condition ZedMenuCondition) bool {
 			relative := editor.project.tree.relative_path(&document.path) or { return false }
 			drop_owned(relative)
 			true
+		}
+		.project_root { editor.zed_menu_project_entry() < 0 }
+		.project_entry { editor.zed_menu_project_entry() >= 0 }
+		.project_folder { editor.zed_menu_project_folder() }
+		.project_subfolder { editor.zed_menu_project_entry() >= 0 && editor.zed_menu_project_folder() }
+		.project_markdown {
+			entry := editor.zed_menu_project_entry()
+			entry >= 0 && !editor.project.tree.entries[entry].folder
+				&& zed_language_name(&editor.project.tree.entries[entry].path) == 'Markdown'
+		}
+		.project_unfoldable, .project_foldable {
+			entry := editor.zed_menu_project_entry()
+			wanted := if condition == .project_unfoldable { EditorCommand.unfold_project_directory } else { .fold_project_directory }
+			if entry < 0 { return false }
+			folding := editor.project_folder_folding_command(entry) or { return false }
+			folding == wanted
 		}
 	}
 }
@@ -184,6 +266,9 @@ fn (editor &Editor) zed_menu_enabled(index int) bool {
 		.tabs_left { target > 0 }
 		.tabs_right { target + 1 < editor.tabs.len }
 		.clean_tabs { editor.tabs.any(!it.document.is_dirty()) }
+		.project_paste { editor.project_copy_source.entry.path.len > 0 }
+		.project_undo { editor.project.applied_changes > 0 }
+		.project_redo { editor.project.applied_changes < editor.project.changes.len }
 	}
 	if !enabled { return false }
 	return editor.prompt != .document_menu || !document.read_only || entry.item.command !in [.cut, .paste]
@@ -228,9 +313,24 @@ fn (mut editor Editor) zed_menu_layout() !ZedMenuLayout {
 	list_height := editor.zed_menu_offset(count) + zed_menu_padding
 	window_height := f64(editor.height) + title_bar_band
 	height := fmin(list_height, window_height * 0.75) + 2
-	x := fmax(zed_menu_window_margin, fmin(editor.context_menu.x, editor.width - zed_menu_window_margin - width))
-	y := fmax(zed_menu_window_margin - title_bar_band, fmin(editor.context_menu.y,
-		editor.height - zed_menu_window_margin - height))
+	mut x := 0.0
+	mut y := 0.0
+	if editor.prompt == .project_menu {
+		// The project panel anchors its menu without a margin: GPUI moves
+		// it to the pointer's other side when it would leave the window and
+		// fits there, and otherwise pushes it back inside.
+		top_limit := -f64(title_bar_band)
+		x = editor.context_menu.x
+		if x + width > editor.width && x - width >= 0 { x -= width }
+		y = editor.context_menu.y
+		if y + height > editor.height && y - height >= top_limit { y -= height }
+		x = fmax(0, fmin(x, editor.width - width))
+		y = fmax(top_limit, fmin(y, editor.height - height))
+	} else {
+		x = fmax(zed_menu_window_margin, fmin(editor.context_menu.x, editor.width - zed_menu_window_margin - width))
+		y = fmax(zed_menu_window_margin - title_bar_band, fmin(editor.context_menu.y,
+			editor.height - zed_menu_window_margin - height))
+	}
 	// Keep the selected entry in view.
 	view := height - 2
 	mut scroll := fmax(0, fmin(editor.context_menu.scroll, list_height - view))
@@ -321,7 +421,7 @@ fn (mut editor Editor) scroll_zed_context_menu(event &editorplatform.Event) {
 	layout := editor.zed_menu_layout() or { return }
 	if !contains_point(layout.rect, event.x, event.y) { return }
 	editor.context_menu.selected = -1
-	editor.context_menu.scroll = fmax(0, layout.scroll - event.wheel_y * zed_menu_row_height)
+	editor.context_menu.scroll = fmax(0, layout.scroll + event.wheel_y * zed_menu_row_height)
 	editor.needs_redraw = true
 }
 
@@ -350,4 +450,41 @@ fn gpui_snap(value f64, scale f64) f64 {
 	if scale <= 0 { return value }
 	scaled := value * scale
 	return (if scaled >= 0 { math.ceil(scaled - 0.5) } else { math.floor(scaled + 0.5) }) / scale
+}
+
+// run_zed_project_command runs a project panel menu entry. The root has no
+// entry to select, so the entries that act on it find its path themselves.
+fn (mut editor Editor) run_zed_project_command(command EditorCommand, target int) ! {
+	root := target < 0 || target >= editor.project.tree.entries.len
+	match command {
+		.new_project_file, .new_project_folder {
+			if root { editor.begin_project_create(command == .new_project_folder, false) } else { editor.run_command(command)! }
+		}
+		.expand_project_tree, .collapse_project_tree {
+			editor.change_project_branch(if root { -1 } else { target }, command == .expand_project_tree)
+		}
+		.paste_project_entry { editor.paste_project_entry(if root { -1 } else { target }) or { editor.report(err.msg()) } }
+		.undo, .redo { editor.apply_project_history(command == .redo) or { editor.report(err.msg()) } }
+		.copy_path, .copy_relative_path {
+			path := editor.project_path_for_finder(if root { -1 } else { target })
+			defer { drop_owned(path) }
+			editor.copy_target_path(&path, command == .copy_relative_path) or { editor.report(err.msg()) }
+		}
+		.open_in_default_app {
+			if root {
+				editor.window.open_in_default_app(&editor.project.tree.root) or { editor.report(err.msg()) }
+			} else {
+				editor.run_command(command)!
+			}
+		}
+		.find_in_folder { editor.run_command(if root { EditorCommand.find_project } else { command })! }
+		.cut_project_entry, .copy_project_entry, .duplicate_project_entry, .rename_project_entry {
+			if root {
+				editor.report('This action is not available for the project root yet.')
+			} else {
+				editor.run_command(command)!
+			}
+		}
+		else { editor.run_command(command)! }
+	}
 }
