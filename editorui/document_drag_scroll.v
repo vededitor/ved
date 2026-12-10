@@ -23,15 +23,15 @@ fn (mut editor Editor) schedule_document_drag_scroll(x f64, y f64, modifiers u32
 	vertical_edge := fmin(document_drag_scroll_edge, height / 3)
 	vertical := if !in_editor {
 		0
-	} else if y < text_view_top + vertical_edge {
+	} else if y < editor.text_view_top() + vertical_edge {
 		-1
-	} else if y >= text_view_top + height - vertical_edge {
+	} else if y >= editor.text_view_top() + height - vertical_edge {
 		1
 	} else {
 		0
 	}
 	mut horizontal := 0
-	if in_editor && y >= text_view_top && y < text_view_top + height
+	if in_editor && y >= editor.text_view_top() && y < editor.text_view_top() + height
 		&& !editor.tabs[editor.active_tab].soft_wrap && editor.mouse_selection.mode != .line {
 		left := f64(editor.text_view_left())
 		width := editor.text_view_width()

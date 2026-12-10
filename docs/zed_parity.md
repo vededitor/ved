@@ -123,6 +123,31 @@ right edge: Markdown preview (Markdown files only), Search, Inline Assist,
 Selections and Editor Settings. Search opens Find; the others report that
 they are not available yet.
 
+On macOS, Find opens Zed's buffer search bar as a second toolbar row, 6
+points below the breadcrumbs and 32 points tall, which moves the text down
+38 points. Its query input is a rounded box with a 1-point border in the
+border color, 480 points wide in a 760-point pane because the column of
+buttons to its right keeps its 256-point minimum. The query uses the
+buffer font at 14 points, the error color when nothing matches, and
+`Search…` as its placeholder. Inside the input are Match Case, Whole Word
+and Regex; then come Toggle Replace, Toggle Search Selection and Select All
+Matches, a divider in the variant border color, the previous and next
+match buttons, the active match's count (`1/6`, or `0/0`) at 12 points, and
+Close at the right edge. The buttons are 20-point squares, 4 points apart,
+around 16-point icons; Match Case and Whole Word take the accent color
+while on, and the navigation is disabled without a match. The toolbar's
+Search button uses the accent color while the bar is open.
+
+As in Zed, the bar selects the match at or after the cursor as the query
+changes, Enter and Shift+Enter move to the next and previous match with
+wrapping, and Escape closes it, keeping the selection and the query for
+Find Next. The editor's other shortcuts close it and run as usual. The
+active match uses `search.active_match_background`, the others
+`search.match_background`, and the matches are cleared when the bar
+closes. Each match also marks the scrollbar's middle third in the info
+color, at least 5 points tall, merged with the next marker when they touch.
+Search is case-insensitive until Match Case is on, as in Zed, on every
+platform. Replace still uses zed.v's prompt.
 
 After the path, the breadcrumbs list the outline items around the cursor,
 as Zed's `symbols_containing` finds them, from the outermost inward, where

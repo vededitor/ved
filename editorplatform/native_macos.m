@@ -875,6 +875,21 @@ static void fill_selection_lines(ZPHost *host, double start_y, double line_heigh
 
 // Draw Zed's elevated surface (ElevationIndex::ElevatedSurface): two shadows,
 // a rounded fill and a one-point border.
+int zp_stroke_rounded_rect(void *handle, double x, double y, double w, double h, double radius,
+                           double r, double g, double b, double a) {
+    ZPHost *host = host_for(handle);
+    if (!host) return 0;
+    CGContextRef canvas = host->canvas;
+    CGRect rect = drawing_rect(host, x, y, w, h);
+    CGPathRef border = CGPathCreateWithRoundedRect(CGRectInset(rect, 0.5, 0.5), radius - 0.5, radius - 0.5, NULL);
+    CGContextSetRGBStrokeColor(canvas, r, g, b, a);
+    CGContextSetLineWidth(canvas, 1);
+    CGContextAddPath(canvas, border);
+    CGContextStrokePath(canvas);
+    CGPathRelease(border);
+    return 1;
+}
+
 int zp_draw_elevated_surface(void *handle, double x, double y, double w, double h, double radius,
                              double br, double bg, double bb, double ba,
                              double er, double eg, double eb, double ea, double near_alpha) {

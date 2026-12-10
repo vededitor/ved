@@ -18,7 +18,7 @@ fn (editor &Editor) horizontal_scrollbar_track() editorplatform.Rect {
 			height: document_scrollbar_width
 		}
 	}
-	y := text_view_top + editor.text_view_height()
+	y := editor.text_view_top() + editor.text_view_height()
 	return editorplatform.Rect{
 		x: editor.text_view_left()
 		y: y

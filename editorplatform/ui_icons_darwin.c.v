@@ -4,6 +4,7 @@ module editorplatform
 fn C.zp_draw_icon(voidptr, &char, &u8, int, f64, f64, f64, f64, f64, f64, f64) int
 fn C.zp_fill_ellipse(voidptr, f64, f64, f64, f64, f64, f64, f64, f64) int
 fn C.zp_fill_selection(voidptr, f64, f64, f64, int, &f64, &f64, f64, f64, f64, f64) int
+fn C.zp_stroke_rounded_rect(voidptr, f64, f64, f64, f64, f64, f64, f64, f64, f64) int
 fn C.zp_draw_elevated_surface(voidptr, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64) int
 
 // Draw Zed's elevated surface with its shadows, fill and border. Dark themes
@@ -61,6 +62,14 @@ pub enum UiIcon {
 	zed_assistant
 	zed_predict
 	zed_predict_disabled
+	// Zed's buffer search bar.
+	case_sensitive
+	chevron_left
+	quote
+	regex
+	replace
+	select_all
+	whole_word
 }
 
 // Draw `icon` tinted with `color` in a `size`-point square at (x, y).
@@ -91,9 +100,25 @@ pub fn (mut window Window) draw_ui_icon(icon UiIcon, x f64, y f64, size f64, col
 		.zed_assistant { 'icons/zed_assistant.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/zed_assistant.svg') }
 		.zed_predict { 'icons/zed_predict.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/zed_predict.svg') }
 		.zed_predict_disabled { 'icons/zed_predict_disabled.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/zed_predict_disabled.svg') }
+		.case_sensitive { 'icons/case_sensitive.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/case_sensitive.svg') }
+		.chevron_left { 'icons/chevron_left.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/chevron_left.svg') }
+		.quote { 'icons/quote.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/quote.svg') }
+		.regex { 'icons/regex.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/regex.svg') }
+		.replace { 'icons/replace.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/replace.svg') }
+		.select_all { 'icons/select_all.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/select_all.svg') }
+		.whole_word { 'icons/whole_word.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/whole_word.svg') }
 	}
 	data := asset.data()
 	if C.zp_draw_icon(window.handle, name.str, data, asset.len, x, y, size, color.r, color.g, color.b, color.a) == 0 {
+		return error(native_error(window.handle))
+	}
+}
+
+// stroke_rounded_rect draws a one-point border inside rect with rounded
+// corners, as GPUI draws a quad's border.
+pub fn (mut window Window) stroke_rounded_rect(rect Rect, radius f64, color Color) ! {
+	if C.zp_stroke_rounded_rect(window.handle, rect.x, rect.y, rect.width, rect.height, radius, color.r, color.g, color.b,
+		color.a) == 0 {
 		return error(native_error(window.handle))
 	}
 }

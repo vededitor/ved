@@ -1012,7 +1012,6 @@ fn check_reopen_closed_tab_search(root &string) ! {
 	editor.open_path(path.clone())!
 	send(mut editor, `h`, control, '')
 	send(mut editor, 0, 0, 'strasse')
-	send(mut editor, `c`, reopen, '')
 	send(mut editor, `w`, reopen, '')
 	send(mut editor, enter, 0, '')
 	send(mut editor, 0, 0, 'road')

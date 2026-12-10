@@ -147,14 +147,14 @@ fn (mut editor Editor) draw_fold_placeholder(line DisplayLine, y f64, scroll_x f
 
 // press_fold_placeholder unfolds a row when its placeholder is clicked.
 fn (mut editor Editor) press_fold_placeholder(x f64, y f64) bool {
-	if y < text_view_top { return false }
+	if y < editor.text_view_top() { return false }
 	lines := editor.visible_display_lines() or { return false }
 	defer { drop_owned(lines) }
-	index := int((y - text_view_top) / editor.line_height)
+	index := int((y - editor.text_view_top()) / editor.line_height)
 	if index < 0 || index >= lines.len { return false }
 	line := lines[index]
 	scroll_x := editor.tabs[editor.active_tab].scroll_x
-	rect := editor.fold_placeholder_rect(line, text_view_top + f64(index) * editor.line_height, scroll_x) or { return false }
+	rect := editor.fold_placeholder_rect(line, editor.text_view_top() + f64(index) * editor.line_height, scroll_x) or { return false }
 	if !contains_point(rect, x, y) { return false }
 	editor.tabs[editor.active_tab].document.unfold_rows(line.row, line.row)
 	editor.needs_redraw = true
@@ -163,7 +163,7 @@ fn (mut editor Editor) press_fold_placeholder(x f64, y f64) bool {
 
 fn (mut editor Editor) track_gutter_hover(x f64, y f64) {
 	hovered := !editor.tabs[editor.active_tab].hide_line_numbers && x >= editor.editor_left()
-		&& x < editor.text_view_left() && y >= text_view_top && y < text_view_top + editor.text_view_height()
+		&& x < editor.text_view_left() && y >= editor.text_view_top() && y < editor.text_view_top() + editor.text_view_height()
 	if hovered != editor.gutter_hovered {
 		editor.gutter_hovered = hovered
 		editor.needs_redraw = true
@@ -190,10 +190,10 @@ fn (mut editor Editor) draw_fold_toggles(lines &[]DisplayLine, viewport editorpl
 fn (mut editor Editor) press_fold_toggle(x f64, y f64) bool {
 	$if macos {
 		left := editor.line_numbers_right() + fold_toggle_left
-		if x < left || x >= left + fold_toggle_size || y < text_view_top { return false }
+		if x < left || x >= left + fold_toggle_size || y < editor.text_view_top() { return false }
 		lines := editor.visible_display_lines() or { return false }
 		defer { drop_owned(lines) }
-		index := int((y - text_view_top) / editor.line_height)
+		index := int((y - editor.text_view_top()) / editor.line_height)
 		if index < 0 || index >= lines.len || lines[index].start > 0 || !editor.fold_toggle_row(lines[index].row) {
 			return false
 		}

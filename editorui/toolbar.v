@@ -51,7 +51,8 @@ fn (editor &Editor) toolbar_icon_x(slot int) f64 {
 
 fn (editor &Editor) toolbar_button_at(x f64, y f64) ?ToolbarButton {
 	top := editor.toolbar_top()
-	if y < top || y >= text_view_top - 1 { return none }
+	// The buttons are on the breadcrumbs' row, above any search bar.
+	if y < top || y >= base_text_view_top - 1 { return none }
 	for slot in 0 .. 5 {
 		left := editor.toolbar_icon_x(slot) - 4
 		if x >= left && x < left + 22 { return editor.toolbar_button(slot) }
@@ -90,13 +91,20 @@ fn (mut editor Editor) draw_toolbar() ! {
 		// buttons are 22 points wide around their icons.
 		buttons := if editor.is_markdown() { 5 } else { 4 }
 		crumb_right := editor.toolbar_icon_x(buttons - 1) - 4 - 8
-		editor.window.push_clip(editorplatform.Rect{ x: left, y: top, width: fmax(1, crumb_right - left), height: text_view_top - 1 - top })!
+		editor.window.push_clip(editorplatform.Rect{ x: left, y: top, width: fmax(1, crumb_right - left), height: editor.text_view_top() - 1 - top })!
 		editor.window.draw_text(&crumb, left + toolbar_breadcrumb_left, top + toolbar_breadcrumb_top, toolbar_breadcrumb_size, editor.theme.muted)!
 		editor.draw_breadcrumb_symbols(&crumb, left + toolbar_breadcrumb_left, top)!
 		editor.window.pop_clip()!
+		if editor.search_bar_shown() { editor.draw_search_bar()! }
 		icons := [editorplatform.UiIcon.filter, .cursor_i_beam, .zed_assistant, .magnifying_glass, .eye]
 		for slot, icon in icons {
 			if editor.toolbar_button(slot) == none { continue }
+			// The search button uses the accent color while the search bar is open.
+			if icon == .magnifying_glass && editor.search_bar_shown() {
+				editor.draw_icon_button(icon, editor.toolbar_icon_x(slot), top + toolbar_icon_top, tab_bar_icon_size,
+					editor.theme.accent, true)!
+				continue
+			}
 			editor.draw_icon_button(icon, editor.toolbar_icon_x(slot), top + toolbar_icon_top, tab_bar_icon_size,
 				editor.theme.foreground, true)!
 		}

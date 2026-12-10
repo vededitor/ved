@@ -36,8 +36,8 @@ fn (editor &Editor) text_drag_is_current(drag TextDrag) bool {
 }
 
 fn (editor &Editor) contains_text_drop(x f64, y f64) bool {
-	return x >= editor.text_view_left() && x < editor.document_scrollbar_track().x && y >= text_view_top
-		&& y < text_view_top + editor.text_view_height()
+	return x >= editor.text_view_left() && x < editor.document_scrollbar_track().x && y >= editor.text_view_top()
+		&& y < editor.text_view_top() + editor.text_view_height()
 }
 
 fn (mut editor Editor) update_text_drag(x f64, y f64, modifiers u32) ! {

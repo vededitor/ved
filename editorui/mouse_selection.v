@@ -78,7 +78,7 @@ fn (mut editor Editor) update_mouse_selection(x f64, y f64) ! {
 	editor.cancel_paste()
 	active := editor.active_tab
 	gesture := editor.mouse_selection
-	bottom := text_view_top + editor.text_view_height() - 1
+	bottom := editor.text_view_top() + editor.text_view_height() - 1
 	hit := editor.mouse_hit(editor.document_drag_hit_x(x), fmin(y, bottom), gesture.mode, false)!
 	target := hit.range
 	mut anchor := gesture.origin.start

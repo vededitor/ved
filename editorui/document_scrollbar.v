@@ -39,14 +39,14 @@ fn (editor &Editor) document_scrollbar_track() editorplatform.Rect {
 		// The track runs down to the status bar's border.
 		return editorplatform.Rect{
 			x: fmax(editor.editor_left(), f64(editor.editor_right()) - document_scrollbar_width)
-			y: text_view_top
+			y: editor.text_view_top()
 			width: fmin(document_scrollbar_width, editor.width)
-			height: fmax(0, f64(editor.height - status_bar_height) - text_view_top)
+			height: fmax(0, f64(editor.height - status_bar_height) - editor.text_view_top())
 		}
 	}
 	return editorplatform.Rect{
 		x: fmax(editor.editor_left(), f64(editor.editor_right()) - document_scrollbar_width)
-		y: text_view_top
+		y: editor.text_view_top()
 		width: fmin(document_scrollbar_width, editor.width)
 		height: editor.text_view_height()
 	}
@@ -186,6 +186,7 @@ fn (mut editor Editor) draw_vertical_scrollbar(layout VerticalScrollbar, cursor_
 	scale := editor.window.scale()
 	marker := snap_to_pixel(track.y + f64(cursor_row) / layout.extent * track.height, scale)
 	editor.window.fill_rect(editorplatform.Rect{ x: track.x + 1, y: marker, width: track.width - 1, height: 2 }, theme.accent)!
+	if editor.search_bar_shown() { editor.draw_search_markers(track, layout.extent)! }
 	dragging := if drag := editor.scrollbar_drag { drag.axis == .vertical } else { false }
 	top := snap_to_pixel(thumb.y, scale)
 	height := snap_to_pixel(thumb.y + thumb.height, scale) - top
@@ -275,4 +276,37 @@ fn (mut editor Editor) cancel_document_scrollbar_drag() {
 	if editor.scrollbar_drag == none { return }
 	editor.scrollbar_drag = none
 	editor.needs_redraw = true
+}
+
+// draw_search_markers marks the search bar's matches in the middle third of
+// the track, as Zed's marker_quads_for_ranges does: each match's rows, at
+// least 5 points tall, merged with the next one when they touch, in the
+// info color.
+fn (mut editor Editor) draw_search_markers(track editorplatform.Rect, extent f64) ! {
+	active := editor.active_tab
+	matches := editor.tabs[active].search_highlights.all()
+	defer { drop_owned(matches) }
+	if matches.len == 0 { return }
+	column := math.floor((track.width - 1) / 3)
+	unit := track.height / extent
+	mut start := -1.0
+	mut end := -1.0
+	for found in matches {
+		first := editor.tabs[active].document.position(found.start).row
+		last := editor.tabs[active].document.position(found.end).row
+		top := f64(first) * unit
+		bottom := f64(last) * unit + fmax(unit, 5)
+		if start >= 0 && end >= top - 1 {
+			end = fmax(end, bottom)
+			continue
+		}
+		if start >= 0 {
+			editor.window.fill_rect(editorplatform.Rect{ x: track.x + 1 + column, y: track.y + start, width: column, height: end - start },
+				editor.theme.accent)!
+		}
+		start = top
+		end = bottom
+	}
+	editor.window.fill_rect(editorplatform.Rect{ x: track.x + 1 + column, y: track.y + start, width: column, height: end - start },
+		editor.theme.accent)!
 }

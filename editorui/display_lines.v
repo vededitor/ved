@@ -5,7 +5,13 @@ import editorapp
 
 // Zed 1.31.0: a 31-point tab bar and a 44-point toolbar, each with a border.
 const toolbar_height = 45.0
-const text_view_top = f64(tab_bar_height) + toolbar_height
+const base_text_view_top = f64(tab_bar_height) + toolbar_height
+
+// text_view_top is where the text starts, below the toolbar, which grows
+// by the search bar's row while it is open.
+fn (editor &Editor) text_view_top() f64 {
+	return base_text_view_top + if editor.search_bar_shown() { search_bar_height } else { 0.0 }
+}
 const status_bar_height = 31
 
 // Display fragments use byte columns relative to a document line. Splitting a
@@ -74,7 +80,7 @@ fn (editor &Editor) text_view_width() f64 {
 const horizontal_scrollbar_height = $if macos { 0 } $else { 7 }
 
 fn (editor &Editor) text_view_height() f64 {
-	return fmax(1, f64(editor.height) - text_view_top - status_bar_height - horizontal_scrollbar_height)
+	return fmax(1, f64(editor.height) - editor.text_view_top() - status_bar_height - horizontal_scrollbar_height)
 }
 
 fn (editor &Editor) line_break_selection_width() f64 { return editor.font_size * 0.6 }
@@ -175,7 +181,7 @@ fn (mut editor Editor) first_display_line() !DisplayLine {
 
 fn (mut editor Editor) display_line_at_y(y f64) !DisplayLine {
 	top := editor.first_display_line()!
-	return editor.offset_display_line(top, int(fmax(0, y - text_view_top) / editor.line_height))
+	return editor.offset_display_line(top, int(fmax(0, y - editor.text_view_top()) / editor.line_height))
 }
 
 fn (mut editor Editor) set_display_top(line DisplayLine) {

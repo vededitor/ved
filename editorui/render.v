@@ -23,12 +23,12 @@ pub fn (mut editor Editor) frame() ! {
 	if !editor.window.is_headless() { editor.window.set_title(&window_title)! }
 	editor.draw_tabs()!
 	editor.draw_toolbar()!
-	editor.window.fill_rect(editorplatform.Rect{ x: editor.editor_left(), y: text_view_top - 1,
+	editor.window.fill_rect(editorplatform.Rect{ x: editor.editor_left(), y: editor.text_view_top() - 1,
 		width: editor.editor_right() - editor.editor_left(), height: 1 }, editor.theme.border_variant)!
 	editor.draw_project()!
 	viewport := editorplatform.Rect{
 		x: editor.text_view_left()
-		y: text_view_top
+		y: editor.text_view_top()
 		width: editor.text_view_width()
 		height: editor.text_view_height()
 	}
@@ -50,7 +50,8 @@ pub fn (mut editor Editor) frame() ! {
 	query := if editor.prompt in [.find, .replace_query] {
 		editor.prompt_text.clone()
 	} else {
-		editor.tabs[active].search_query.clone()
+		// Zed clears the matches when its search bar closes.
+		$if macos { ''.to_owned() } $else { editor.tabs[active].search_query.clone() }
 	}
 	defer { drop_owned(query) }
 	editor.tabs[active].search_highlights.prepare(&editor.tabs[active].document, &query, editor.tabs[active].search_options)
@@ -61,6 +62,13 @@ pub fn (mut editor Editor) frame() ! {
 	last_offset := editor.tabs[active].document.line_start(last.row) + last.end
 	matches := editor.tabs[active].search_highlights.visible_ranges(first_offset, last_offset)
 	defer { drop_owned(matches) }
+	// The search bar's active match has its own background.
+	active_index := if editor.search_bar_shown() { editor.tabs[active].search_highlights.active_index(editor.tabs[active].document.cursor) } else { -1 }
+	active_match := if active_index >= 0 {
+		editor.tabs[active].search_highlights.range(active_index)
+	} else {
+		editorapp.SelectionRange{ start: -1, end: -1 }
+	}
 	editor.tabs[active].highlights.prepare(&editor.tabs[active].document, last.row + 1)
 	if !editor.tabs[active].brackets_ready {
 		current := editor.tabs[active].document.selection_range()
@@ -122,7 +130,8 @@ pub fn (mut editor Editor) frame() ! {
 		end := start + text.len
 		for found in matches {
 			if found.end > start && found.start < end {
-				editor.draw_range(&text, imax(start, found.start) - start, imin(end, found.end) - start, y, scroll_x, editor.theme.matched, false)!
+				color := if found == active_match { editor.theme.active_match } else { editor.theme.matched }
+				editor.draw_range(&text, imax(start, found.start) - start, imin(end, found.end) - start, y, scroll_x, color, false)!
 			}
 		}
 		$if !macos {
@@ -151,7 +160,7 @@ pub fn (mut editor Editor) frame() ! {
 		})
 		defer { drop_owned(colors) }
 		$if macos {
-			backgrounds := editor.highlight_backgrounds(&matches, selected, preview == none, start, end)
+			backgrounds := editor.highlight_backgrounds(&matches, active_match, selected, preview == none, start, end)
 			defer { drop_owned(backgrounds) }
 			if backgrounds.len > 0 {
 				adjusted := contrast_spans(text.len, &colors, color_rgb(editor.theme.buffer_foreground),
@@ -293,6 +302,7 @@ fn (mut editor Editor) draw_range(text &string, start int, end int, y f64, scrol
 }
 
 fn (mut editor Editor) draw_prompt() ! {
+	if editor.search_bar_shown() { return }
 	if editor.is_context_menu() {
 		editor.draw_context_menu()!
 		return
@@ -522,11 +532,12 @@ fn (mut editor Editor) draw_selected_whitespace(text &string, line_start int, se
 
 // highlight_backgrounds lists the backgrounds under a display line in Zed's
 // order: search matches, then the selection on top.
-fn (editor &Editor) highlight_backgrounds(matches &[]editorapp.SelectionRange, selected editorapp.SelectionRange, with_selection bool, start int, end int) []HighlightBackground {
+fn (editor &Editor) highlight_backgrounds(matches &[]editorapp.SelectionRange, active_match editorapp.SelectionRange, selected editorapp.SelectionRange, with_selection bool, start int, end int) []HighlightBackground {
 	mut backgrounds := []HighlightBackground{}
 	for found in matches {
 		if found.end > start && found.start < end {
-			backgrounds << HighlightBackground{ start: imax(start, found.start) - start, end: imin(end, found.end) - start, color: editor.theme.matched }
+			color := if found == active_match { editor.theme.active_match } else { editor.theme.matched }
+			backgrounds << HighlightBackground{ start: imax(start, found.start) - start, end: imin(end, found.end) - start, color: color }
 		}
 	}
 	if with_selection && selected.end > selected.start && selected.end > start && selected.start < end {

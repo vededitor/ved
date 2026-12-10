@@ -274,7 +274,7 @@ xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+shift+f
 xdotool type --clearmodifiers --delay 15 'NESTED FILE'
-xdotool key --clearmodifiers --delay 100 ctrl+shift+c ctrl+shift+w Return
+xdotool key --clearmodifiers --delay 100 ctrl+shift+w Return
 wait_for_tab nested.txt
 xdotool key --clearmodifiers ctrl+c
 clipboard="$(timeout 5s xclip -selection clipboard -out)"
@@ -356,7 +356,7 @@ xdotool key --clearmodifiers ctrl+a
 xdotool type --clearmodifiers --delay 15 'cat scatter CAT'
 xdotool key --clearmodifiers ctrl+Home ctrl+h
 xdotool type --clearmodifiers --delay 15 'cat'
-xdotool key --clearmodifiers ctrl+shift+w ctrl+shift+c Return
+xdotool key --clearmodifiers ctrl+shift+w Return
 xdotool type --clearmodifiers --delay 15 'dog'
 xdotool key --clearmodifiers ctrl+Return Escape ctrl+a ctrl+c
 clipboard="$(timeout 5s xclip -selection clipboard -out)"

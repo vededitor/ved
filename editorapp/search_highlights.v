@@ -39,3 +39,29 @@ pub fn (highlights &SearchHighlights) visible_ranges(start int, end int) []Selec
 	for last < highlights.ranges.len && highlights.ranges[last].start < end { last++ }
 	return highlights.ranges[first..last].clone()
 }
+
+// active_index is Zed's active_match_index for the next direction: the
+// match that contains the cursor or the first after it, or the last one.
+// It is -1 without matches.
+pub fn (highlights &SearchHighlights) active_index(cursor int) int {
+	if highlights.ranges.len == 0 { return -1 }
+	mut first := 0
+	mut upper := highlights.ranges.len
+	for first < upper {
+		middle := (first + upper) / 2
+		if highlights.ranges[middle].end < cursor {
+			first = middle + 1
+		} else {
+			upper = middle
+		}
+	}
+	return imin(first, highlights.ranges.len - 1)
+}
+
+pub fn (highlights &SearchHighlights) range(index int) SelectionRange {
+	return highlights.ranges[index]
+}
+
+pub fn (highlights &SearchHighlights) all() []SelectionRange {
+	return highlights.ranges.clone()
+}

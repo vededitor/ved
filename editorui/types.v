@@ -65,7 +65,8 @@ mut:
 	document          editorapp.Document
 	highlights        editorapp.SyntaxHighlights
 	search_query      string
-	search_options    editorapp.SearchOptions
+	// Zed's search is case-insensitive until Match Case is on.
+	search_options    editorapp.SearchOptions = editorapp.SearchOptions{ ignore_case: true }
 	search_highlights editorapp.SearchHighlights
 	replacement       string
 	scroll_row        int
@@ -152,7 +153,7 @@ mut:
 	file_symbol_picker FileSymbolPicker
 	file_picker       FilePicker
 	project_search    ProjectTextSearch
-	project_search_options editorapp.SearchOptions
+	project_search_options editorapp.SearchOptions = editorapp.SearchOptions{ ignore_case: true }
 	pending           PendingAction
 	next_close_tab    int
 	tab_to_keep       int
@@ -314,7 +315,7 @@ fn (mut editor Editor) report(message string) {
 // in_button_band reports whether y is in a band with icon buttons: the tab
 // bar, the toolbar or the status bar.
 fn (editor &Editor) in_button_band(y f64) bool {
-	return (y >= 0 && y < text_view_top) || (y >= editor.height - status_bar_height && y < editor.height)
+	return (y >= 0 && y < editor.text_view_top()) || (y >= editor.height - status_bar_height && y < editor.height)
 }
 
 // track_pointer redraws when the pointer moves within or out of the bands
@@ -472,7 +473,7 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 				if editor.prompt != .none { return }
 			}
 			in_document_area := event.x >= editor.editor_left() && event.x < editor.editor_right()
-				&& event.y >= text_view_top && event.y < editor.height - status_bar_height - 1
+				&& event.y >= editor.text_view_top() && event.y < editor.height - status_bar_height - 1
 			menu_was_open := editor.is_context_menu()
 			if menu_was_open {
 				if !secondary {

@@ -97,10 +97,14 @@ fn check_project_search_options(root &string) ! {
 	editor.open_path(open_file.clone())!
 	send(mut editor, `a`, platform.mod_control, ''.to_owned())
 	send(mut editor, 0, 0, 'draft Straße Straßen STRASSE'.to_owned())
+	toggle := platform.mod_control | platform.mod_shift
 	find_project_text(mut editor, 'strasse'.to_owned())
+	// With Match Case on, nothing matches and Enter keeps the prompt.
+	send(mut editor, `c`, toggle, ''.to_owned())
+	editor.frame()!
+	settle_project_search(mut editor)
 	send(mut editor, platform.key_enter, 0, ''.to_owned())
 	assert editor.prompt == .project_search
-	toggle := platform.mod_control | platform.mod_shift
 	send(mut editor, `c`, toggle, ''.to_owned())
 	send(mut editor, `w`, toggle, ''.to_owned())
 	editor.frame()!
