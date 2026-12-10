@@ -95,7 +95,7 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | Rust | Tree-sitter captures, indent guides, run markers | Matches for the fixture; captures are recognized lexically |
 | JSON | Keys, literals, punctuation, escapes; two-column guides; fold chevron | Matches for the fixture |
 | JavaScript, TypeScript, JSX, TSX | Tree-sitter captures, injected regex | Matches for the fixtures |
-| Go | Tree-sitter captures | Matches for the fixture |
+| Go | Tree-sitter captures, run markers | Matches for the fixture; run markers follow the line-level rules of Zed's runnables (package clause, main, Test, Example, Benchmark and Fuzz functions, testify suites, go:generate), not subtests or table tests |
 | YAML, CSS, Diff, Shell | Tree-sitter captures | Match for the fixtures; shell scripts show the run marker |
 | C, C++ | Tree-sitter captures | Match for the fixtures |
 | JSONC, go.mod, Env, JSDoc | Tree-sitter captures | Match for the fixtures |

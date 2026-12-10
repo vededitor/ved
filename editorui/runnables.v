@@ -123,12 +123,44 @@ pub fn (editor &Editor) runnable_row(row int) bool {
 		}
 		return false
 	}
+	if extension == '.go' { return editor.go_runnable(row) }
 	if extension in markdown_extensions {
 		if !editor.tabs[editor.active_tab].highlights.fenced_rust(row) { return false }
 	} else if extension != '.rs' {
 		return false
 	}
 	return editor.rust_runnable(row)
+}
+
+// go_runnable follows the line-level rules of Zed's Go runnables query: the
+// package clause, which runs the package's tests; `main`; functions named
+// Test (but not TestMain), Example, Benchmark or Fuzz; a testify suite's
+// Test methods; and `//go:generate` comments. Subtests and table tests need
+// the syntax tree and aren't marked.
+fn (editor &Editor) go_runnable(row int) bool {
+	line := editor.document().line(row)
+	defer { drop_owned(line) }
+	text := line.trim_left(' \t')
+	if text.starts_with('//go:generate') { return true }
+	if text.starts_with('package ') { return text[8..].trim_space().len > 0 }
+	if !text.starts_with('func ') { return false }
+	mut rest := text[5..].trim_left(' \t')
+	mut suite := false
+	if rest.starts_with('(') {
+		close := rest.index(')') or { return false }
+		receiver := rest[1..close].trim_space()
+		receiver_type := receiver.all_after_last(' ').trim_left('*')
+		suite = receiver_type.ends_with('Suite')
+		if !suite { return false }
+		rest = rest[close + 1..].trim_left(' \t')
+	}
+	mut end := 0
+	for end < rest.len && (rest[end].is_letter() || rest[end].is_digit() || rest[end] == `_`) { end++ }
+	name := rest[..end]
+	if suite { return name.starts_with('Test') }
+	if name == 'main' { return true }
+	if name.starts_with('Test') { return name != 'TestMain' }
+	return name.starts_with('Example') || name.starts_with('Benchmark') || name.starts_with('Fuzz')
 }
 
 fn (editor &Editor) rust_runnable(row int) bool {
@@ -153,7 +185,7 @@ fn (mut editor Editor) draw_runnables(lines &[]DisplayLine, viewport editorplatf
 	// The icon is macOS-only.
 	$if macos {
 		extension := os.file_ext(editor.document().path).to_lower()
-		if extension != '.rs' && extension !in markdown_extensions && extension !in shell_extensions { return }
+		if extension !in ['.rs', '.go'] && extension !in markdown_extensions && extension !in shell_extensions { return }
 		left := f64(editor.editor_left())
 		for index, line in *lines {
 			if line.start > 0 || !editor.runnable_row(line.row) { continue }

@@ -900,6 +900,19 @@ fn check_indent_guides_and_runnables(root &string) ! {
 		assert editor.runnable_row(row) == (row in runnable), 'row ${row}'
 	}
 	println('editor integration: indent guides follow indentation and Rust run markers follow Zed runnables')
+	check_go_runnables(root)!
+}
+
+// check_go_runnables follows the line-level rules of Zed's Go runnables.
+fn check_go_runnables(root &string) ! {
+	path := os.join_path(*root, 'runnables_test.go')
+	os.write_file(path, '//go:build linux\npackage main\n\n//go:generate stringer\nfunc main() {}\nfunc TestMain(m *testing.M) {}\nfunc TestAdd(t *testing.T) {}\nfunc helper() {}\nfunc BenchmarkAdd(b *testing.B) {}\nfunc ExampleAdd() {}\nfunc FuzzAdd(f *testing.F) {}\nfunc (s *MathSuite) TestSum() {}\nfunc (p *Point) TestLike() {}\n')!
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 359)!, 480, 359)!
+	runnable := [1, 3, 4, 6, 8, 9, 10, 11]
+	for row in 0 .. editor.document().line_count() {
+		assert editor.runnable_row(row) == (row in runnable), 'row ${row}'
+	}
+	println('editor integration: Go run markers follow Zed runnables')
 }
 
 // JSON follows Zed's captures: keys, booleans, null, punctuation and escapes.
