@@ -166,6 +166,7 @@ enum EditorCommand {
 	add_cursor_above
 	add_cursor_below
 	toggle_selection_menu
+	select_language
 	copy
 	copy_and_trim
 	// A Zed action zed.v doesn't have yet, named by its menu item.
@@ -745,6 +746,14 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		.select_next_occurrence { editor.select_next_occurrence()! }
 		.add_cursor_above, .add_cursor_below { editor.add_selection_vertically(command == .add_cursor_below)! }
 		.toggle_selection_menu { editor.selection_menu_hidden = !editor.selection_menu_hidden }
+		.select_language {
+			$if macos {
+				editor.begin_language_selector()
+				return
+			} $else {
+				editor.report('Language selection is not available yet.')
+			}
+		}
 		.copy_path, .copy_relative_path {
 			editor.copy_path(command == .copy_relative_path) or { editor.report(err.msg()) }
 			return

@@ -167,6 +167,7 @@ const command_specs = [
 	CommandSpec{ .select_line, 'Select Line', 'Ctrl+I' },
 	CommandSpec{ .select_word, 'Select Word', '' },
 	CommandSpec{ .select_all, 'Select All', 'Ctrl+A' },
+	CommandSpec{ .select_language, 'Toggle Language Selector', '' },
 	CommandSpec{ .copy, 'Copy', 'Ctrl+C' },
 	CommandSpec{ .copy_and_trim, 'Copy and Trim', '' },
 	CommandSpec{ .copy_path, 'Copy Path', '' },
@@ -197,6 +198,9 @@ mut:
 	// Each match's character positions in its candidate, for highlights.
 	positions [][]int
 	selected   int
+	// The list's scroll in points, for pickers that scroll by points; -1
+	// scrolls to the selection.
+	scroll     f64
 }
 
 struct PositionedMatch {

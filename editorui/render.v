@@ -371,6 +371,12 @@ fn (mut editor Editor) draw_prompt() ! {
 		return
 	}
 	$if macos {
+		if editor.prompt == .language_selector {
+			editor.draw_language_selector()!
+			return
+		}
+	}
+	$if macos {
 		if editor.prompt == .tab_switcher {
 			editor.draw_tab_switcher()!
 			return

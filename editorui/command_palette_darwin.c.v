@@ -38,6 +38,7 @@ fn zed_command_name(spec &CommandSpec) string {
 		.save_all { 'workspace: save all' }
 		.quit { 'zed: quit' }
 		.open_document_context_menu { 'editor: open context menu' }
+		.select_language { 'language selector: toggle' }
 		else { '' }
 	}
 	if exact.len > 0 { return exact }

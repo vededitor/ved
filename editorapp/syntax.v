@@ -208,6 +208,8 @@ mut:
 // Each tab caches syntax rows as drawing and navigation request them.
 pub struct SyntaxHighlights {
 mut:
+	// A language chosen for the buffer, as Zed's language selector sets one.
+	forced         ?SourceLanguage
 	language       SourceLanguage
 	revision       u32
 	state          LineSyntaxState
@@ -271,7 +273,7 @@ fn source_language(path &string) SourceLanguage {
 }
 
 pub fn (mut highlights SyntaxHighlights) prepare(document &Document, end_row int) {
-	language := source_language(&document.path)
+	language := highlights.forced or { source_language(&document.path) }
 	// The translated buffer advances this clock on edits, undo and redo.
 	revision := document.buffer.lamport_clock.value
 	if language != highlights.language || revision != highlights.revision {
@@ -1046,4 +1048,49 @@ fn string_escape_end(line &string, backslash int, language SourceLanguage) int {
 	}
 	if next == `x` && language == .rust { return imin(line.len, backslash + 4) }
 	return backslash + 2
+}
+
+// ZedLanguage is a language Zed 1.31.0's language selector lists: its name,
+// the first path suffix its icon comes from, and how zed.v highlights it.
+pub struct ZedLanguage {
+	source SourceLanguage
+pub:
+	name   string
+	suffix string
+}
+
+// zed_languages are Zed's languages that aren't hidden, sorted by name
+// ignoring case, as LanguageRegistry::language_names lists them. zed.v has
+// no Git commit grammar, and highlights Go Work as Go Mod.
+pub const zed_languages = [
+	ZedLanguage{ source: .c, name: 'C', suffix: 'c' },
+	ZedLanguage{ source: .cpp, name: 'C++', suffix: 'cc' },
+	ZedLanguage{ source: .css, name: 'CSS', suffix: 'css' },
+	ZedLanguage{ source: .diff, name: 'Diff', suffix: 'diff' },
+	ZedLanguage{ source: .env, name: 'Env', suffix: '.env' },
+	ZedLanguage{ source: .plain, name: 'Git Commit', suffix: 'TAG_EDITMSG' },
+	ZedLanguage{ source: .golang, name: 'Go', suffix: 'go' },
+	ZedLanguage{ source: .gomod, name: 'Go Mod', suffix: 'mod' },
+	ZedLanguage{ source: .gomod, name: 'Go Work', suffix: 'work' },
+	ZedLanguage{ source: .javascript, name: 'JavaScript', suffix: 'js' },
+	ZedLanguage{ source: .json, name: 'JSON', suffix: 'json' },
+	ZedLanguage{ source: .jsonc, name: 'JSONC', suffix: 'jsonc' },
+	ZedLanguage{ source: .markdown, name: 'Markdown', suffix: 'md' },
+	ZedLanguage{ source: .plain, name: 'Plain Text', suffix: 'txt' },
+	ZedLanguage{ source: .python, name: 'Python', suffix: 'py' },
+	ZedLanguage{ source: .rust, name: 'Rust', suffix: 'rs' },
+	ZedLanguage{ source: .shell, name: 'Shell Script', suffix: 'sh' },
+	ZedLanguage{ source: .tsx, name: 'TSX', suffix: 'tsx' },
+	ZedLanguage{ source: .typescript, name: 'TypeScript', suffix: 'ts' },
+	ZedLanguage{ source: .yaml, name: 'YAML', suffix: 'yml' },
+]
+
+// force_language highlights the buffer as one of Zed's languages, by name.
+pub fn (mut highlights SyntaxHighlights) force_language(name string) {
+	for language in zed_languages {
+		if language.name == name {
+			highlights.forced = language.source
+			return
+		}
+	}
 }

@@ -1601,6 +1601,27 @@ fn check_zed_status_bar(root &string) ! {
 	send(mut editor, platform.key_escape, 0, '')
 	println('editor integration: macOS status bar toggles the project panel and opens project search and Go to Line')
 
+	// The status bar's language opens Zed's language selector, which sets the
+	// buffer's language for its highlighting and the status bar.
+	$if macos {
+		plain := os.join_path(project, 'code.txt')
+		os.write_file(plain, 'fn main() { let x = 1; }\n')!
+		editor.open_path(plain.clone())!
+		editor.frame()!
+		language_x, language_y, mut language := editor.status_language_point()!
+		assert language == 'Plain Text'
+		before := editor.window.pixel_checksum()!
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: language_x, y: language_y })!
+		assert editor.prompt == .language_selector
+		editor.frame()!
+		send(mut editor, 0, 0, 'rust')
+		send(mut editor, platform.key_enter, 0, '')
+		editor.frame()!
+		_, _, language = editor.status_language_point()!
+		assert editor.prompt == .none && language == 'Rust'
+		assert editor.window.pixel_checksum()! != before
+	}
+
 	// The toolchain accessors are macOS-only.
 	$if macos {
 		// A Python file shows the project's virtual environment as its toolchain,

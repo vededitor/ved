@@ -657,6 +657,19 @@ position opens Go to Line, Search opens project search and Project toggles
 the panel. The other buttons report that they are not available yet.
 Languages use Zed's built-in names, and other files are Plain Text.
 
+The language opens Zed's language selector, as the palette's `language
+selector: toggle` does (zed.v has no key chords yet for Zed's Cmd+K M): a
+34-rem picker with `Select a language…` over Zed's 20 languages that
+aren't hidden, sorted by name ignoring case, each in a 30.5-point row
+after its file icon in the muted color (from its first path suffix, as
+Zed's FileIcons finds it). The buffer's language reads `(current)` and is
+selected while the query is empty, and the list, at most 24 rems tall,
+scrolls by points to keep the selection inside its padding. A query
+matches names as the command palette's does. Confirming sets the buffer's
+language, which its highlighting and the status bar then follow; Git
+Commit, which zed.v can't highlight, shows as plain text, and Go Work
+highlights as Go Mod.
+
 A Python file adds Zed's active toolchain between the position and the
 language, 12 points from the language, as `Python 3.15.2 (Homebrew)`.
 Zed asks pet for the interpreters and takes the first after ranking the

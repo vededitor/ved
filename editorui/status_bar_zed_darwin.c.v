@@ -80,7 +80,7 @@ fn zed_predictions_disabled(path &string) bool {
 // tab shows none.
 fn (editor &Editor) zed_status_language() string {
 	if editor.search_view_active() { return ''.to_owned() }
-	return zed_language_name(&editor.document().path)
+	return editor.tab_language(editor.active_tab)
 }
 
 fn zed_language_name(path &string) string {
@@ -250,7 +250,7 @@ fn (mut editor Editor) press_zed_status_bar(x f64, y f64) !bool {
 		return true
 	}
 	if x >= language_bounds.x - 6 && x < language_bounds.x + language_bounds.width + 6 {
-		editor.report('Language selection is not available yet.')
+		editor.begin_language_selector()
 		return true
 	}
 	toolchain_bounds := editor.zed_status_toolchain_bounds(language_bounds)!

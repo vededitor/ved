@@ -78,6 +78,7 @@ fn (mut editor Editor) dismiss_prompt() {
 	if editor.is_tab_picker() { editor.tab_picker = FuzzyPicker{} }
 	if editor.prompt == .bookmark_picker { editor.bookmark_picker = BookmarkPicker{} }
 	if editor.prompt == .file_symbol_picker { editor.file_symbol_picker = FileSymbolPicker{} }
+	if editor.prompt == .language_selector { editor.language_picker = FuzzyPicker{} }
 	if editor.prompt == .file_picker { editor.file_picker = FilePicker{} }
 	if editor.prompt == .project_search {
 		// The search tab keeps its query and results.
@@ -188,6 +189,9 @@ fn (mut editor Editor) prompt_text_changed() {
 		.tab_picker, .closed_tab_picker, .recent_file_picker { editor.reset_tab_matches() }
 		.bookmark_picker { editor.reset_bookmark_matches() }
 		.file_symbol_picker { editor.reset_file_symbol_matches() }
+		.language_selector {
+			$if macos { editor.reset_language_matches() }
+		}
 		.file_picker { editor.reset_file_matches() }
 		.project_search { editor.reset_project_search() }
 		.new_project_file, .new_project_folder, .rename_project_entry { editor.update_project_name_feedback() }
@@ -220,13 +224,15 @@ fn (mut editor Editor) move_prompt_result(rows int) {
 		}
 		.file_picker { editor.move_file_match(rows) }
 		.project_search { editor.move_project_match(rows) }
+		.language_selector { editor.language_picker.move_selection(rows) }
 		else {}
 	}
 	editor.needs_redraw = true
 }
 
 fn (editor &Editor) is_picker_prompt() bool {
-	return editor.is_tab_picker() || editor.prompt in [.command_palette, .file_picker, .project_search, .bookmark_picker, .file_symbol_picker]
+	return editor.is_tab_picker() || editor.prompt in [.command_palette, .file_picker, .project_search, .bookmark_picker, .file_symbol_picker,
+		.language_selector]
 }
 
 fn (editor &Editor) is_buffer_search_prompt() bool {
@@ -531,6 +537,12 @@ fn (mut editor Editor) submit_prompt(all bool) {
 	if editor.prompt == .file_symbol_picker {
 		editor.activate_file_symbol(editor.file_symbol_picker.picker.selected)
 		return
+	}
+	$if macos {
+		if editor.prompt == .language_selector {
+			editor.confirm_language(editor.language_picker.selected)
+			return
+		}
 	}
 	if editor.prompt == .bookmark_label {
 		label := editor.prompt_text.trim_space()

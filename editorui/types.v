@@ -29,6 +29,7 @@ pub enum PromptKind {
 	recent_file_picker
 	bookmark_picker
 	file_symbol_picker
+	language_selector
 	bookmark_label
 	file_picker
 	project_search
@@ -74,6 +75,8 @@ mut:
 	// Zed's search is case-insensitive until Match Case is on.
 	search_options    editorapp.SearchOptions = editorapp.SearchOptions{ ignore_case: true }
 	search_highlights editorapp.SearchHighlights
+	// The language chosen in Zed's language selector, or '' for the path's.
+	language_name     string
 	// Toggle Search Selection: whether it is on, and the ranges it searched
 	// last, which it searches again when turned on without a selection.
 	search_within_on       bool
@@ -162,6 +165,7 @@ mut:
 	tab_switcher      TabSwitcher
 	bookmark_picker   BookmarkPicker
 	file_symbol_picker FileSymbolPicker
+	language_picker    FuzzyPicker
 	file_picker       FilePicker
 	project_search    ProjectTextSearch
 	// Zed's Select Next state while Cmd+D adds selections.
@@ -608,6 +612,12 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 			if editor.prompt == .file_symbol_picker && event.button == 1 {
 				editor.click_file_symbol(event.x, event.y)
 				return
+			}
+			$if macos {
+				if editor.prompt == .language_selector && event.button == 1 {
+					editor.click_language_selector(event.x, event.y)
+					return
+				}
 			}
 			$if macos {
 				if editor.prompt == .tab_switcher && event.button == 1 {
