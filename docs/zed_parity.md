@@ -283,6 +283,18 @@ namespace (`pane: close tab`, `project panel: …`, `editor: …`), and an
 empty query lists them alphabetically, as Zed does. zed.v's command set
 differs from Zed's, so the rows themselves differ.
 
+On macOS, Go to Symbol in File (⌘⇧O) is Zed's outline view: the same
+34-rem Picker with `Search buffer symbols...` and the palette's 32.5-point
+rows, listing every outline item of the buffer in source order, each a rem
+further in per level of nesting, in the buffer font with its syntax colors
+on a 1.618 line whose baseline rounds to a device pixel. Matched characters
+get the accent color at 30% behind them, and the footer offers Preview
+⌥⌘P. An empty query selects the deepest item around the cursor. Once the
+query or the selection changes, the editor previews the selected item:
+its rows take the highlighted-line background and center in the view,
+and Escape returns to the view as it was. Enter moves the cursor to the
+item's start. Go to Symbol Under Caret keeps zed.v's own picker.
+
 On macOS, Find File is Zed's file finder, the same Picker 34 rems wide (546
 points with its border). Beside the `Search project files...` query are
 Include Ignored Files and Toggle Multi Select, 23 points apart. Its sparse

@@ -35,6 +35,12 @@ pub fn (mut editor Editor) frame() ! {
 	cursor := editor.tabs[active].document.position(editor.tabs[active].document.cursor)
 	preview := if editor.prompt == .go_to_line {
 		if query := editor.line_query(cursor) { ?LinePreview(editor.line_preview(&query)!) } else { none }
+	} else if editor.prompt == .file_symbol_picker {
+		$if macos {
+			if editor.zed_outline_previewing() { ?LinePreview(editor.zed_outline_preview()!) } else { none }
+		} $else {
+			?LinePreview(none)
+		}
 	} else {
 		?LinePreview(none)
 	}

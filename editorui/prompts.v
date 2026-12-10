@@ -180,7 +180,10 @@ fn (mut editor Editor) move_prompt_result(rows int) {
 		.command_palette { editor.commands.move_selection(rows) }
 		.tab_picker, .closed_tab_picker, .recent_file_picker { editor.tab_picker.move_selection(rows) }
 		.bookmark_picker { editor.bookmark_picker.picker.move_selection(rows) }
-		.file_symbol_picker { editor.file_symbol_picker.picker.move_selection(rows) }
+		.file_symbol_picker {
+			editor.file_symbol_picker.picker.move_selection(rows)
+			editor.file_symbol_picker.navigating = true
+		}
 		.file_picker { editor.move_file_match(rows) }
 		.project_search { editor.move_project_match(rows) }
 		else {}

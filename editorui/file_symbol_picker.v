@@ -9,9 +9,19 @@ struct FileSymbolPicker implements Owned {
 mut:
 	picker  FuzzyPicker
 	symbols []editorapp.FileSymbol
+	// On macOS, Zed's outline view lists every outline item instead.
+	outline []editorapp.OutlineEntry
+	zed     bool
+	// Zed previews the selected item once the query or the selection
+	// changes.
+	navigating bool
 }
 
 fn (mut editor Editor) begin_file_symbol_picker() {
+	$if macos {
+		editor.begin_zed_outline()
+		return
+	}
 	active := editor.active_tab
 	if !editor.tabs[active].document.supports_file_symbols() {
 		editor.report('File symbols are available in V and Rust files.')
@@ -58,25 +68,43 @@ fn (mut editor Editor) open_file_symbol_picker(symbols []editorapp.FileSymbol) {
 fn (mut editor Editor) reset_file_symbol_matches() {
 	query := editor.prompt_text.trim_space()
 	defer { drop_owned(query) }
-	editor.file_symbol_picker.picker.reset_matches(&query, 0)
+	initial := $if macos { if query.len == 0 && editor.file_symbol_picker.zed { editor.zed_outline_initial() } else { 0 } } $else { 0 }
+	if query.len > 0 { editor.file_symbol_picker.navigating = true }
+	editor.file_symbol_picker.picker.reset_matches(&query, initial)
 	editor.status = ''
 }
 
 fn (mut editor Editor) activate_file_symbol(index int) {
 	if index >= editor.file_symbol_picker.picker.matches.len { return }
 	id := editor.file_symbol_picker.picker.matches[index].id
-	target := editor.file_symbol_picker.symbols[id].name.start
+	target := if editor.file_symbol_picker.zed {
+		editor.file_symbol_picker.outline[id].start
+	} else {
+		editor.file_symbol_picker.symbols[id].name.start
+	}
 	editor.dismiss_prompt()
 	editor.jump_to_offset(target)
 }
 
 fn (mut editor Editor) click_file_symbol(x f64, y f64) {
+	$if macos {
+		if editor.file_symbol_picker.zed {
+			editor.click_zed_outline(x, y)
+			return
+		}
+	}
 	layout := editor.picker_layout(editor.file_symbol_picker.picker.selected, picker_row_height)
 	index := layout.row_at(x, y) or { return }
 	editor.activate_file_symbol(index)
 }
 
 fn (mut editor Editor) draw_file_symbol_picker() ! {
+	$if macos {
+		if editor.file_symbol_picker.zed {
+			editor.draw_zed_outline()!
+			return
+		}
+	}
 	selected := editor.file_symbol_picker.picker.selected
 	layout := editor.picker_layout(selected, picker_row_height)
 	title := 'Go to Symbol in File'

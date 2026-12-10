@@ -31,11 +31,42 @@ fn check_file_symbol_picker(root &string) ! {
 	editor.frame()!
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .none
-	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 2, column: 3 }
+	// Zed's outline view moves to the item's start, the name's elsewhere.
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 2, column: $if macos { 0 } $else { 3 } }
 	send(mut editor, `[`, control | platform.mod_alt, '')
 	assert editor.document().cursor == 0 && editor.document().revision() == revision
 	assert os.read_file(path)! == text
 	println('editor integration: file symbols search unsaved declarations, skip comments, and record navigation history')
+	$if macos { check_zed_outline(root)! }
+}
+
+// check_zed_outline follows Zed's outline view: an empty query selects the
+// deepest item around the cursor, and confirming moves to the item's start.
+fn check_zed_outline(root &string) ! {
+	path := os.join_path(*root, 'outline-view.rs')
+	text := 'const LIMIT: i32 = 1;\nimpl Sample {\n    fn run(&self) {\n        let x = 1;\n    }\n}\n'
+	os.write_file(path, text.clone())!
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 359)!, 480, 359)!
+	editor.go_to_location(editorapp.FileLocation{ line: 4, column: 9 })
+	send(mut editor, `o`, platform.mod_super | platform.mod_shift, '')
+	assert editor.prompt == .file_symbol_picker
+	editor.frame()!
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 2, column: 4 }
+
+	send(mut editor, `o`, platform.mod_super | platform.mod_shift, '')
+	send(mut editor, 0, 0, 'limit')
+	editor.frame()!
+	send(mut editor, platform.key_escape, 0, '')
+	assert editor.prompt == .none
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 2, column: 4 }
+	send(mut editor, `o`, platform.mod_super | platform.mod_shift, '')
+	send(mut editor, 0, 0, 'limit')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().cursor == 0
+	assert editor.document().text() == text
+	println('editor integration: the outline view selects the item around the cursor and moves to item starts')
 }
 
 fn check_symbol_under_caret(root &string) ! {

@@ -100,6 +100,45 @@ pub fn (mut highlights SyntaxHighlights) symbols_containing(document &Document, 
 	return symbols
 }
 
+// OutlineEntry is an outline item for Zed's outline view: its source range,
+// its nesting depth among the items and its highlighted text.
+pub struct OutlineEntry {
+pub:
+	start  int
+	end    int
+	depth  int
+	symbol OutlineSymbol
+}
+
+// outline_entries lists the document's outline items in source order, each
+// one level deeper than the items whose ranges contain it.
+pub fn (mut highlights SyntaxHighlights) outline_entries(document &Document) []OutlineEntry {
+	highlights.prepare_outline(document)
+	mut extents := []OutlineExtent{cap: highlights.outline_items.len}
+	for index, item in highlights.outline_items {
+		extents << OutlineExtent{ start: item.start, end: item.end, index: index }
+	}
+	extents.sort_with_compare(fn (a &OutlineExtent, b &OutlineExtent) int {
+		if a.start != b.start { return a.start - b.start }
+		return b.end - a.end
+	})
+	mut ends := []int{}
+	mut entries := []OutlineEntry{cap: extents.len}
+	for extent in extents {
+		for ends.len > 0 && ends.last() <= extent.start { ends.pop() }
+		entries << OutlineEntry{
+			start: extent.start
+			end: extent.end
+			depth: ends.len
+			symbol: highlights.outline_symbol(document, &highlights.outline_items[extent.index])
+		}
+		ends << extent.end
+	}
+	drop_owned(extents)
+	drop_owned(ends)
+	return entries
+}
+
 // outline_symbol joins an item's captures like Zed's next_outline_item: a
 // space between separate captures, each cut at the end of its first line.
 // Names that no other highlight covers are Zed's `variable`, which the
