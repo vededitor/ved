@@ -34,6 +34,8 @@ mut:
 	exclude         string
 	open_only       bool
 	field           int
+	// The files whose excerpts are folded under their headers.
+	folded          []string
 	// The file the project panel last revealed for the selected match.
 	revealed        string
 	// Whether the user chose the selected match; until then the first match
@@ -95,6 +97,7 @@ fn (mut editor Editor) reset_project_search() {
 	}
 	editor.project_search.scroll = 0
 	editor.project_search.chosen = false
+	editor.project_search.folded = []string{}
 	// A new search reads files that changed on disk again.
 	editor.project_search.buffers = []SearchViewBuffer{}
 	editor.project_search.matches = []editorapp.ProjectTextMatch{}

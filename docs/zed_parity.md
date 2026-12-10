@@ -417,8 +417,12 @@ folder matches the files in it), and Only Search Open Files keeps to the
 open tabs. Before a query the tab shows Zed's landing page, `Search All
 Files` with its hint and the five option buttons and their bindings, and a
 search without matches shows `No Results`, both centered in the body; the
-project panel marks no file then. Include Ignored, replace, regex,
-collapsing and expanding excerpts aren't implemented yet. Linux keeps
+project panel marks no file then. Clicking a header, away from Open File,
+folds its file to the header alone, with a right chevron and no sticky
+shadow; Collapse All, or Cmd+Shift+Enter, folds every file and becomes
+Expand All while any is folded. As in Zed, folding the selected match's
+file selects all of it, which the status bar shows. Include Ignored,
+replace and regex aren't implemented yet. Linux keeps
 zed.v's project search modal.
 
 On macOS, Go to Symbol in File (⌘⇧O) is Zed's outline view: the same

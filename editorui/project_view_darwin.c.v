@@ -153,7 +153,13 @@ fn (mut editor Editor) search_view_key(key u64, modifiers u32) bool {
 		editor.needs_redraw = true
 		return true
 	}
-	if key == editorplatform.key_enter {
+	// Cmd+Shift+Enter collapses or expands every file, as Zed's Toggle All
+	// Search Results does.
+	if key == editorplatform.key_enter && modifiers == editorplatform.mod_super | editorplatform.mod_shift {
+		editor.toggle_all_search_results()
+		return true
+	}
+	if key == editorplatform.key_enter && modifiers & ~editorplatform.mod_alt == 0 {
 		if editor.project_search.results_focused || alt {
 			editor.open_project_match()
 		} else if editor.project_search.matches.len > 0 {
@@ -293,6 +299,11 @@ fn (mut editor Editor) search_view_rows() []SearchViewRow {
 		defer { drop_owned(path) }
 		last := editor.search_line_count(&path) - 1
 		rows << SearchViewRow{ kind: .header, first: first, end: end }
+		// A folded file shows its header alone.
+		if path in editor.project_search.folded {
+			first = end
+			continue
+		}
 		mut index := first
 		for index < end {
 			match_row := int(editor.project_search.matches[index].location.line) - 1
@@ -422,7 +433,9 @@ fn (mut editor Editor) draw_search_view_bar() ! {
 	center := layout.center
 	editor.window.fill_rect(editorplatform.Rect{ x: left, y: top, width: layout.right - left,
 		height: toolbar_height - 1 + editor.search_view_extent() }, theme.background)!
-	editor.draw_search_button(.chevron_down_up, left + 10, center, false, true)!
+	// Collapse All, or Expand All while a file is folded.
+	collapse_icon := if editor.project_search.folded.len > 0 { editorplatform.UiIcon.chevron_up_down } else { .chevron_down_up }
+	editor.draw_search_button(collapse_icon, left + 10, center, false, true)!
 	editor.window.stroke_rounded_rect(layout.input, search_input_radius, theme.border)!
 	options := editor.project_search_options
 	toggled := [!options.ignore_case, options.whole_word, false]
@@ -485,7 +498,10 @@ fn (mut editor Editor) draw_search_view_results() ! {
 				.line { editor.draw_search_view_line(row, y, gutter)! }
 			}
 		}
-		if row.kind == .header && y <= body_top { sticky = index }
+		// A folded file's header doesn't stick.
+		if row.kind == .header && y <= body_top {
+			sticky = if editor.project_search.matches[row.first].path in editor.project_search.folded { -1 } else { index }
+		}
 		if row.kind == .header && sticky >= 0 && index > sticky && y < body_top + height {
 			sticky_y = fmin(body_top, y - height)
 		}
@@ -530,7 +546,9 @@ fn (mut editor Editor) draw_search_view_header(row SearchViewRow, y f64, sticky 
 	box := editor.search_header_box(y)
 	editor.window.draw_header_surface(box, search_header_radius, theme.panel, theme.border, sticky)!
 	center := box.y + box.height / 2
-	editor.window.draw_ui_icon(.chevron_down, box.x + search_header_chevron_left, center - 8, 16, theme.foreground)!
+	folded := editor.project_search.matches[row.first].path in editor.project_search.folded
+	editor.window.draw_ui_icon(if folded { editorplatform.UiIcon.chevron_right } else { .chevron_down },
+		box.x + search_header_chevron_left, center - 8, 16, theme.foreground)!
 	result := &editor.project_search.matches[row.first]
 	name := os.file_name(result.path)
 	directory := if result.path.len > name.len { result.path[..result.path.len - name.len] } else { '' }
@@ -864,6 +882,10 @@ fn (mut editor Editor) press_search_view_bar(x f64, y f64) ! {
 		editor.select_search_view_match(1)
 		return
 	}
+	if in_search_button(x, y, f64(editor.editor_left()) + 10, center) {
+		editor.toggle_all_search_results()
+		return
+	}
 	if in_search_button(x, y, layout.modes_left, center) {
 		editor.toggle_search_view_filters()
 		return
@@ -909,6 +931,8 @@ fn (mut editor Editor) press_search_view_results(x f64, y f64) ! {
 		if y >= top && y < top + height {
 			match row.kind {
 				.header {
+					// Open File opens the selected match; elsewhere the header
+					// folds or unfolds its file, as Zed's does.
 					box := editor.search_header_box(top)
 					selected := editor.project_search.selected
 					if selected >= row.first && selected < row.end {
@@ -917,9 +941,9 @@ fn (mut editor Editor) press_search_view_results(x f64, y f64) ! {
 							editor.open_project_match()
 							return
 						}
-					} else {
-						editor.project_search.selected = row.first
-						editor.project_search.chosen = true
+					}
+					if contains_point(box, x, y) {
+						editor.toggle_search_file_fold(editor.project_search.matches[row.first].path.clone())
 					}
 				}
 				.line {
@@ -963,6 +987,10 @@ fn (editor &Editor) search_view_position_label() string {
 	selected := editor.project_search.selected
 	if selected < 0 || selected >= editor.project_search.matches.len { return ''.to_owned() }
 	found := &editor.project_search.matches[selected]
+	// Folding a file in Zed's results selects all of its text.
+	if found.path in editor.project_search.folded {
+		return editor.search_folded_file_label(found.path)
+	}
 	text := editor.search_match_text(selected)
 	defer { drop_owned(text) }
 	count := text.runes().len
@@ -1248,3 +1276,66 @@ pub fn (editor &Editor) project_search_filters_shown() bool { return editor.proj
 
 // path_glob_matches exposes the filters' path matching, for tests.
 pub fn path_glob_matches(relative string, patterns string) bool { return path_matches_any(&relative, &patterns) }
+
+// toggle_all_search_results folds every file's excerpts, or unfolds them
+// all while any is folded.
+fn (mut editor Editor) toggle_all_search_results() {
+	if editor.project_search.folded.len > 0 {
+		editor.project_search.folded = []string{}
+	} else {
+		mut paths := []string{}
+		for found in editor.project_search.matches {
+			if found.path !in paths { paths << found.path.clone() }
+		}
+		editor.project_search.folded = paths
+	}
+	editor.project_search.scroll = 0
+	editor.needs_redraw = true
+}
+
+// toggle_search_file_fold folds or unfolds one file's excerpts.
+fn (mut editor Editor) toggle_search_file_fold(path string) {
+	index := editor.project_search.folded.index(path)
+	if index >= 0 {
+		editor.project_search.folded.delete(index)
+	} else {
+		editor.project_search.folded << path
+	}
+	editor.needs_redraw = true
+}
+
+// search_folded_file_label is the status bar's position when the selected
+// match's file is folded: the whole file, as Zed's fold selects it.
+fn (editor &Editor) search_folded_file_label(relative string) string {
+	path := os.join_path(editor.project_search.files.root, relative)
+	defer { drop_owned(path) }
+	mut text := ''
+	for tab in 0 .. editor.tabs.len {
+		if editor.tabs[tab].document.path == path { text = editor.tabs[tab].document.text() }
+	}
+	if text.len == 0 {
+		for buffer in 0 .. editor.project_search.buffers.len {
+			if editor.project_search.buffers[buffer].path == relative {
+				text = editor.project_search.buffers[buffer].document.text()
+			}
+		}
+	}
+	defer { drop_owned(text) }
+	lines := text.split('\n')
+	defer { drop_owned(lines) }
+	last := lines.last()
+	end_row := lines.len
+	end_column := last.runes().len + 1
+	mut rows := lines.len - 1
+	if last.len > 0 { rows++ }
+	characters := text.runes().len
+	mut parts := []string{}
+	if rows > 1 { parts << '${rows} lines' }
+	if characters > 0 { parts << if characters > 1 { '${characters} characters' } else { '1 character' } }
+	label := '${end_row}:${end_column}'
+	if parts.len == 0 { return label }
+	return '${label} (${parts.join(', ')})'
+}
+
+// folded_search_files lists the folded files, for tests.
+pub fn (editor &Editor) folded_search_files() []string { return editor.project_search.folded.clone() }

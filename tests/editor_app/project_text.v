@@ -230,6 +230,15 @@ fn check_project_search_tab(root &string) ! {
 		send(mut editor, platform.key_backspace, 0, '')
 		settle_project_search(mut editor)
 		assert editor.project_match_paths().len == 2
+		// Cmd+Shift+Enter folds every file under its header and unfolds them;
+		// Zed's fold selects the selected match's whole file.
+		send(mut editor, platform.key_enter, platform.mod_super | platform.mod_shift, '')
+		assert editor.folded_search_files() == ['README.md', 'src/main.rs']
+		editor.frame()!
+		assert editor.cursor_position_label() == '2:1 (8 characters)'
+		send(mut editor, platform.key_enter, platform.mod_super | platform.mod_shift, '')
+		assert editor.folded_search_files().len == 0
+		assert editor.cursor_position_label() == '1:8 (5 characters)'
 		// Cmd+Shift+F returns to the tab, and Cmd+W closes it.
 		send(mut editor, `1`, platform.mod_super, '')
 		assert editor.search_tab_title() == none
