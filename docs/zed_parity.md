@@ -183,9 +183,10 @@ it scrolls to the caret), from its 32-point minimum to 10 points around
 its rows; the buttons stay centered on it and the text moves down. Lines
 soft-wrap at the input's width after whitespace, indented like their
 line, a selection fills a wrapped row's indent, Up and Down move between
-rows, Ctrl+Enter starts a line, and a pasted newline stays. zed.v doesn't
-draw the indent guides Zed's query editor shows. Other platforms' Find
-prompt keeps to one line.
+rows, Ctrl+Enter starts a line, and a pasted newline stays. Like Zed's
+query editor, it draws an indent guide per 4 columns of a line's
+indentation under the selection, and a blank line takes the fewer guides
+of the lines around it. Other platforms' Find prompt keeps to one line.
 
 The bar keeps Zed's search history: up to 50 queries it searched for,
 where a query that extends the newest replaces it, so typing a word keeps

@@ -2,6 +2,7 @@
 module editorui
 
 import editorplatform
+import math
 
 // Zed 1.31.0's BufferSearchBar: the query input (480 points in a 760-point
 // pane, as the mode column keeps its 256-point minimum) with its case,
@@ -215,6 +216,8 @@ struct QueryRow {
 	start  int
 	end    int
 	indent f64
+	// The indent guides the row's line takes, at 4 columns each.
+	guides int
 }
 
 const search_query_text_left = 12.75
@@ -244,12 +247,14 @@ fn (mut editor Editor) search_query_row_list(text &string) ![]QueryRow {
 		mut indent_end := 0
 		for indent_end < line.len && line[indent_end] in [` `, `\t`] { indent_end++ }
 		indent := if indent_end < line.len { editor.window.caret_x(&line, search_query_size, indent_end)! } else { 0.0 }
+		// A blank line takes the guides of the lines around it later.
+		guides := if indent_end == line.len { -1 } else { query_indent_columns(&line, indent_end) / 4 }
 		mut start := 0
 		for {
 			available := if start == 0 { width } else { fmax(1, width - indent) }
 			rest := line[start..]
 			if editor.window.caret_x(&rest, search_query_size, rest.len)! <= available {
-				rows << QueryRow{ start: line_start + start, end: line_end, indent: if start == 0 { 0.0 } else { indent } }
+				rows << QueryRow{ start: line_start + start, end: line_end, indent: if start == 0 { 0.0 } else { indent }, guides: guides }
 				break
 			}
 			// Break after the last whitespace that fits, or within a word
@@ -260,13 +265,46 @@ fn (mut editor Editor) search_query_row_list(text &string) ![]QueryRow {
 			for cut > 0 && rest[cut - 1] !in [` `, `\t`] { cut-- }
 			if cut == 0 || start + cut <= indent_end { cut = fit }
 			for cut < rest.len && rest[cut] & 0xc0 == 0x80 { cut++ }
-			rows << QueryRow{ start: line_start + start, end: line_start + start + cut, indent: if start == 0 { 0.0 } else { indent } }
+			rows << QueryRow{ start: line_start + start, end: line_start + start + cut, indent: if start == 0 { 0.0 } else { indent }, guides: guides }
 			start += cut
 		}
 		if line_end >= text.len { break }
 		line_start = line_end + 1
 	}
+	// Blank lines take the fewer guides of the lines before and after them.
+	for index in 0 .. rows.len {
+		if rows[index].guides >= 0 { continue }
+		mut before := 0
+		for back := index - 1; back >= 0; back-- {
+			if rows[back].guides >= 0 {
+				before = rows[back].guides
+				break
+			}
+		}
+		mut after := 0
+		for next in index + 1 .. rows.len {
+			if rows[next].guides >= 0 {
+				after = rows[next].guides
+				break
+			}
+		}
+		rows[index] = QueryRow{ ...rows[index], guides: -1 - imin(before, after) }
+	}
 	return rows
+}
+
+// query_indent_columns counts a line's indentation, a tab as 4 columns.
+fn query_indent_columns(line &string, end int) int {
+	mut columns := 0
+	for index in 0 .. end {
+		columns += if (*line)[index] == `\t` { 4 } else { 1 }
+	}
+	return columns
+}
+
+// query_row_guides is a row's guide count, blank rows' as found.
+fn query_row_guides(row QueryRow) int {
+	return if row.guides < 0 { -1 - row.guides } else { row.guides }
 }
 
 // refresh_search_query_rows sizes the query's input for this frame.
@@ -313,6 +351,15 @@ fn (mut editor Editor) draw_search_query_rows(text &string, focused bool, color 
 		top := input.y + 5 + f64(index - first) * search_query_row_height
 		left := x + row.indent
 		row_text := (*text)[row.start..row.end]
+		// Zed's query editor draws the indent guides, one pixel wide, under the
+		// selection.
+		four := '    '
+		guide_step := editor.window.caret_x(&four, search_query_size, 4)!
+		for guide in 0 .. query_row_guides(row) {
+			guide_x := math.round((x + f64(guide) * guide_step) * 2) / 2
+			editor.window.fill_rect(editorplatform.Rect{ x: guide_x, y: top, width: 1, height: search_query_row_height },
+				editor.theme.project_guide)!
+		}
 		if selection_end > selection_start && selection_end > row.start && selection_start <= row.end {
 			// A selection from an earlier row fills a wrapped row's indent too,
 			// and one that runs on past the row reaches a little beyond it.
