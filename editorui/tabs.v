@@ -709,7 +709,9 @@ fn (mut editor Editor) draw_fitted_tabs() ! {
 			warning := document.disk_status() != .current
 			if warning || editor.tab_dirty(index) {
 				color := if warning { theme.warning_color } else { theme.accent }
-				editor.window.fill_ellipse(editorplatform.Rect{ x: x + 8, y: 13, width: 6, height: 6 }, color)!
+				// Zed's 6-point dot sits half a point above the tab's middle.
+				editor.window.fill_ellipse(editorplatform.Rect{ x: x + 8, y: $if macos { 12.5 } $else { 13.0 }, width: 6, height: 6 },
+					color)!
 			}
 			title := editor.tab_title(index)
 			defer { drop_owned(title) }
