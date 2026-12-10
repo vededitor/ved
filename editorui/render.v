@@ -101,7 +101,11 @@ pub fn (mut editor Editor) frame() ! {
 		}
 	}
 	brackets := if editor.tabs[active].brackets_ready && editor.focused && !editor.project.focused && editor.prompt == .none {
-		editor.tabs[active].highlights.matching_brackets(&editor.tabs[active].document)
+		$if macos {
+			editor.tabs[active].highlights.enclosing_bracket_highlight(&editor.tabs[active].document)
+		} $else {
+			editor.tabs[active].highlights.matching_brackets(&editor.tabs[active].document)
+		}
 	} else {
 		?editorapp.BracketMatch(none)
 	}

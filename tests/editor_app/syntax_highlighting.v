@@ -901,6 +901,41 @@ fn check_indent_guides_and_runnables(root &string) ! {
 	}
 	println('editor integration: indent guides follow indentation and Rust run markers follow Zed runnables')
 	check_go_runnables(root)!
+	check_enclosing_bracket_highlight(root)!
+}
+
+// check_enclosing_bracket_highlight follows Zed's matching bracket
+// highlight: the innermost pair from the brackets query around the caret,
+// including a string's quotes and type arguments' angle brackets.
+fn check_enclosing_bracket_highlight(root &string) ! {
+	path := os.join_path(*root, 'brackets.rs')
+	text := 'fn main() {\n    let v: Vec<String> = f(a, "te(x)t");\n    g()\n}\n'
+	os.write_file(path, text)!
+	mut document := editorapp.open_document(path.clone())!
+	mut highlights := editorapp.SyntaxHighlights{}
+	line := document.line_start(1)
+	cases := {
+		// Inside the braces only.
+		line + 2: [10, document.line_start(3)]
+		// Inside the type arguments.
+		line + 15: [line + 14, line + 21]
+		// Inside the call's parentheses, then inside the string, whose
+		// parentheses are not code.
+		line + 27: [line + 26, line + 38]
+		line + 33: [line + 30, line + 37]
+		// Right after a pair, which ends at the caret.
+		document.line_start(2) + 7: [document.line_start(2) + 5, document.line_start(2) + 6]
+	}
+	for caret, expected in cases {
+		document.select_range(caret, caret)
+		pair := highlights.enclosing_bracket_highlight(&document) or { panic('no pair at ${caret}') }
+		ordered := if pair.source < pair.target { [pair.source, pair.target] } else { [pair.target, pair.source] }
+		assert ordered == expected, 'caret ${caret}'
+	}
+	// A selection has no highlight.
+	document.select_range(line + 4, line + 6)
+	assert highlights.enclosing_bracket_highlight(&document) == none
+	println('editor integration: the bracket highlight is the innermost pair around the caret, as in Zed')
 }
 
 // check_go_runnables follows the line-level rules of Zed's Go runnables.

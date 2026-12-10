@@ -300,8 +300,8 @@ contents, so that line joins the first after the placeholder, as in
 `fn main() {⋯}`. A caret on the first line stays; a caret the fold hides
 becomes a selection of the folded text up to the closing bracket, drawn
 over the placeholder with the caret after it. The chevron of a folded
-line takes the accent color. Zed also highlights the bracket pair beside
-that caret, which zed.v doesn't yet.
+line takes the accent color, and the bracket highlight below marks the
+pair around that caret.
 
 On macOS, zed.v has Zed's multiple selections. The newest selection is
 the one scrolling, the breadcrumbs and single-selection commands use; the
@@ -664,7 +664,18 @@ other files. Zed resolves the active guide only after the caret has left the
 first row, so a file opened at its start has none. Bracket highlights
 likewise refresh only when the selection changes: a file opened at its
 start shows none until the caret moves, while opening at a line and
-column shows them at once.
+column shows them at once. On macOS the highlight follows Zed's
+`refresh_matching_bracket_highlights`: with an empty newest selection, the
+innermost pair from the language's brackets query whose opening starts at
+or before the caret and whose closing ends at or after it, so a caret
+anywhere inside a call, block or string marks its brackets or quotes, in
+`editor.document_highlight.bracket_background`. zed.v pairs parentheses,
+square brackets and braces that are code, the quotes of a string on the
+caret's line (double quotes everywhere, single quotes and backticks where
+the language's query has them), and type arguments' angle brackets on one
+line in Rust and TypeScript. Plain Text has no brackets query and no
+highlight. Linux keeps highlighting the bracket beside the caret and its
+match.
 
 A line whose next non-blank line is indented further shows a
 chevron in the fold area on the caret's line, and on every such line while

@@ -228,6 +228,8 @@ mut:
 	outline_ready  bool
 	bracket_cursor int = -1
 	bracket_match  ?BracketMatch
+	enclosing_cursor int = -1
+	enclosing_match  ?BracketMatch
 }
 
 // Prose has no strings, so quotes pair by position.
@@ -289,6 +291,8 @@ pub fn (mut highlights SyntaxHighlights) prepare(document &Document, end_row int
 		highlights.outline_ready = false
 		highlights.bracket_cursor = -1
 		highlights.bracket_match = none
+		highlights.enclosing_cursor = -1
+		highlights.enclosing_match = none
 	}
 	highlights.extend_lines(document, end_row)
 }
@@ -437,6 +441,17 @@ fn (highlights &SyntaxHighlights) is_code(row int, byte_column int) bool {
 		if span.start <= byte_column { return span.kind !in [.comment, .string_literal] }
 	}
 	return true
+}
+
+// is_string reports whether a column is inside a string literal.
+fn (highlights &SyntaxHighlights) is_string(row int, byte_column int) bool {
+	if row >= highlights.lines.len { return false }
+	first := highlights.first_overlapping_span(row, byte_column)
+	if first < highlights.lines[row].len {
+		span := highlights.lines[row][first]
+		if span.start <= byte_column { return span.kind == .string_literal }
+	}
+	return false
 }
 
 fn (highlights &SyntaxHighlights) first_overlapping_span(row int, byte_column int) int {

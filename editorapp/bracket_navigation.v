@@ -144,3 +144,150 @@ fn (mut highlights SyntaxHighlights) bracket_pair(document &Document, source int
 	}
 	return none
 }
+
+// enclosing_bracket_highlight is Zed's matching bracket highlight
+// (refresh_matching_bracket_highlights): with an empty selection, the
+// innermost pair from the language's brackets query whose opening starts
+// at or before the caret and whose closing ends at or after it. The pairs
+// are parentheses, square brackets and braces in code, and the quotes
+// around a string on the caret's line. Plain Text has no brackets query.
+pub fn (mut highlights SyntaxHighlights) enclosing_bracket_highlight(document &Document) ?BracketMatch {
+	if document.has_selection() { return none }
+	cursor := document.cursor
+	row := document.position(cursor).row
+	highlights.prepare(document, row + 1)
+	if highlights.language == .plain { return none }
+	if highlights.enclosing_cursor == cursor { return highlights.enclosing_match }
+	highlights.enclosing_cursor = cursor
+	text := &document.buffer.snapshot_value.visible_text
+	mut best := ?BracketMatch(none)
+	// The pairs that start or end at the caret.
+	for source in [cursor, cursor - 1] {
+		if !is_bracket(text, source) { continue }
+		ch := (*text)[source]
+		if (source == cursor) != (closing_bracket(ch) != 0) { continue }
+		if pair := highlights.bracket_pair(document, source) {
+			best = smaller_pair(best, pair)
+		}
+	}
+	// The pair around the caret: the first unmatched opening before it.
+	if opening := highlights.unmatched_opening(document, cursor) {
+		if pair := highlights.bracket_pair(document, opening) {
+			best = smaller_pair(best, pair)
+		}
+	}
+	if quotes := highlights.quotes_around(document, row, cursor) {
+		best = smaller_pair(best, quotes)
+	}
+	if angles := highlights.angles_around(document, row, cursor) {
+		best = smaller_pair(best, angles)
+	}
+	highlights.enclosing_match = best
+	return best
+}
+
+fn pair_length(pair BracketMatch) int {
+	return imax(pair.source, pair.target) - imin(pair.source, pair.target) + 1
+}
+
+fn smaller_pair(current ?BracketMatch, candidate BracketMatch) ?BracketMatch {
+	if existing := current {
+		if pair_length(existing) < pair_length(candidate) { return existing }
+	}
+	return candidate
+}
+
+fn (mut highlights SyntaxHighlights) unmatched_opening(document &Document, cursor int) ?int {
+	text := &document.buffer.snapshot_value.visible_text
+	mut closers := []u8{}
+	defer { drop_owned(closers) }
+	mut row := document.position(cursor).row
+	mut offset := cursor - 1
+	for row >= 0 {
+		start := document.line_start(row)
+		for offset >= start {
+			if is_bracket(text, offset) && highlights.is_code(row, offset - start) {
+				token := (*text)[offset]
+				closer := closing_bracket(token)
+				if closer == 0 {
+					closers << token
+				} else if closers.len == 0 {
+					return offset
+				} else {
+					closers.pop()
+				}
+			}
+			offset--
+		}
+		row--
+		offset = start - 2
+	}
+	return none
+}
+
+// quotes_around finds the string quotes on the caret's line that enclose
+// it or end at it, as the brackets queries pair a string's quotes.
+fn (mut highlights SyntaxHighlights) quotes_around(document &Document, row int, cursor int) ?BracketMatch {
+	quotes := match highlights.language {
+		.rust, .c, .cpp { '"\'' }
+		.javascript, .typescript, .tsx, .shell { '"\'`' }
+		.golang { '"`' }
+		.python, .json, .jsonc, .yaml, .css, .env { '"\'' }
+		else { '' }
+	}
+	if quotes.len == 0 { return none }
+	text := &document.buffer.snapshot_value.visible_text
+	start := document.line_start(row)
+	end := document.line_end(row)
+	mut open := -1
+	mut quote := u8(0)
+	for offset in start .. end {
+		ch := (*text)[offset]
+		if ch !in quotes.bytes() || !highlights.is_string(row, offset - start) { continue }
+		mut backslashes := 0
+		for before := offset - 1; before >= start && (*text)[before] == `\\`; before-- { backslashes++ }
+		if backslashes % 2 == 1 { continue }
+		if open < 0 {
+			open = offset
+			quote = ch
+		} else if ch == quote {
+			if open <= cursor && offset + 1 >= cursor { return BracketMatch{ source: open, target: offset } }
+			open = -1
+		}
+	}
+	return none
+}
+
+// angles_around finds the type arguments' angle brackets on the caret's
+// line that enclose it, which Rust's and TypeScript's brackets queries
+// pair: a `<` right after a name or `::`, closed on the same line.
+fn (mut highlights SyntaxHighlights) angles_around(document &Document, row int, cursor int) ?BracketMatch {
+	if highlights.language !in [.rust, .typescript, .tsx] { return none }
+	text := &document.buffer.snapshot_value.visible_text
+	start := document.line_start(row)
+	end := document.line_end(row)
+	mut best := ?BracketMatch(none)
+	for open in start .. end {
+		if (*text)[open] != `<` || open == start || !highlights.is_code(row, open - start) { continue }
+		before := (*text)[open - 1]
+		if !(before.is_letter() || before.is_digit() || before == `_` || before == `:`) { continue }
+		if open + 1 < end && (*text)[open + 1] in [`=`, `<`] { continue }
+		mut depth := 0
+		for close in open + 1 .. end {
+			ch := (*text)[close]
+			if ch in [`;`, `{`, `}`, `=`] && !(ch == `=` && close + 1 < end && (*text)[close + 1] == `>`) { break }
+			if ch == `<` { depth++ }
+			if ch == `>` && (*text)[close - 1] !in [`-`, `=`] {
+				if depth > 0 {
+					depth--
+					continue
+				}
+				if open <= cursor && close + 1 >= cursor {
+					best = smaller_pair(best, BracketMatch{ source: open, target: close })
+				}
+				break
+			}
+		}
+	}
+	return best
+}
