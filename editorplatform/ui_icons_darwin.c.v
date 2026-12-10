@@ -100,6 +100,7 @@ pub enum UiIcon {
 	expand_up
 	expand_down
 	expand_vertical
+	folder_search
 }
 
 // Draw `icon` tinted with `color` in a `size`-point square at (x, y).
@@ -154,6 +155,7 @@ pub fn (mut window Window) draw_ui_icon(icon UiIcon, x f64, y f64, size f64, col
 		.expand_up { 'icons/expand_up.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/expand_up.svg') }
 		.expand_down { 'icons/expand_down.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/expand_down.svg') }
 		.expand_vertical { 'icons/expand_vertical.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/expand_vertical.svg') }
+		.folder_search { 'icons/folder_search.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/folder_search.svg') }
 	}
 	data := asset.data()
 	if C.zp_draw_icon(window.handle, name.str, data, asset.len, x, y, size, color.r, color.g, color.b, color.a) == 0 {

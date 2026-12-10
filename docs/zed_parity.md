@@ -406,8 +406,19 @@ Escape returns it to the query, as Zed's ToggleFocus does. The results are
 read-only in zed.v: Up and Down, ⌘G and ⌘⇧G move between matches, and Enter,
 Alt+Enter or Open File opens the selected one, where Zed's results editor
 would move its cursor and edit the files. Clicking a line selects its
-match. The editor's other shortcuts work from the tab. Filters, replace,
-regex, collapsing and expanding excerpts aren't implemented yet. Linux keeps
+match. The editor's other shortcuts work from the tab. Cmd+Shift+J or the
+filter button shows Zed's filter row 40 points below the query: Include and
+Exclude inputs splitting the query's width with an 8-point gap, with Zed's
+placeholders in the buffer font, then Only Search Open Files and Include
+Ignored. Tab and Shift+Tab move between the query and the filters. The
+filters take comma-separated globs with globset's defaults, which Zed's
+PathMatcher uses (`*` and `**` cross folders, `**/` matches none, and a
+folder matches the files in it), and Only Search Open Files keeps to the
+open tabs. Before a query the tab shows Zed's landing page, `Search All
+Files` with its hint and the five option buttons and their bindings, and a
+search without matches shows `No Results`, both centered in the body; the
+project panel marks no file then. Include Ignored, replace, regex,
+collapsing and expanding excerpts aren't implemented yet. Linux keeps
 zed.v's project search modal.
 
 On macOS, Go to Symbol in File (⌘⇧O) is Zed's outline view: the same

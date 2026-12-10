@@ -127,11 +127,8 @@ fn (mut editor Editor) sync_search_view_focus() {
 		return
 	}
 	if editor.prompt == .none && !editor.project.focused {
-		editor.prompt = .project_search
-		editor.prompt_text = editor.project_search.query.clone()
-		editor.prompt_cursor = editor.prompt_text.len
-		editor.prompt_selection_end = 0
-		editor.needs_redraw = true
+		editor.focus_search_view_field(editor.project_search.field)
+		editor.project_search.results_focused = false
 	}
 }
 
@@ -173,6 +170,19 @@ fn (mut editor Editor) search_view_key(key u64, modifiers u32) bool {
 	}
 	if key == `g` && modifiers & ~editorplatform.mod_shift == editorplatform.mod_super {
 		editor.select_search_view_match(if modifiers & editorplatform.mod_shift != 0 { -1 } else { 1 })
+		return true
+	}
+	// Cmd+Shift+J toggles the filter row; Tab and Shift+Tab move between the
+	// query and the filters.
+	if key == `j` && modifiers == editorplatform.mod_super | editorplatform.mod_shift {
+		editor.toggle_search_view_filters()
+		return true
+	}
+	if key == editorplatform.key_tab && modifiers & ~editorplatform.mod_shift == 0 && !editor.project_search.results_focused {
+		if editor.project_search.filters {
+			step := if modifiers & editorplatform.mod_shift != 0 { 2 } else { 1 }
+			editor.focus_search_view_field((editor.project_search.field + step) % 3)
+		}
 		return true
 	}
 	// Zed's Alt+Cmd+C and Alt+Cmd+W toggle Match Case and Whole Word.
@@ -328,9 +338,80 @@ fn (editor &Editor) search_view_layout() SearchBarLayout {
 	}
 }
 
+// The filter row, 8 points below the query's, adds 40 points to the
+// search tab's toolbar.
+const search_view_row_pitch = 40.0
+// The filters' text starts this far into their inputs.
+const search_view_filter_left = 9.0
+
+fn (editor &Editor) search_view_extent() f64 {
+	return if editor.search_view_active() && editor.project_search.filters { search_view_row_pitch } else { 0.0 }
+}
+
+// search_view_filter_inputs are the include and exclude inputs, which
+// split the query input's width with an 8-point gap.
+fn (editor &Editor) search_view_filter_inputs() (editorplatform.Rect, editorplatform.Rect) {
+	input := editor.search_view_layout().input
+	width := (input.width - 8) / 2
+	include := editorplatform.Rect{ x: input.x, y: input.y + search_view_row_pitch, width: width, height: input.height }
+	exclude := editorplatform.Rect{ ...include, x: input.x + width + 8 }
+	return include, exclude
+}
+
+// search_view_field_text is a field's text: the prompt's while it edits it.
+fn (editor &Editor) search_view_field_text(field int) string {
+	if editor.prompt == .project_search && editor.project_search.field == field { return editor.prompt_text.clone() }
+	return match field {
+		1 { editor.project_search.include.clone() }
+		2 { editor.project_search.exclude.clone() }
+		else { editor.project_search.query.clone() }
+	}
+}
+
+// focus_search_view_field gives a field the keyboard, with the caret at its
+// end, as Zed's Tab and Shift+Tab cycle them.
+fn (mut editor Editor) focus_search_view_field(field int) {
+	editor.project_search.field = field
+	editor.project_search.results_focused = false
+	editor.prompt = .project_search
+	editor.prompt_text = match field {
+		1 { editor.project_search.include.clone() }
+		2 { editor.project_search.exclude.clone() }
+		else { editor.project_search.query.clone() }
+	}
+	editor.prompt_cursor = editor.prompt_text.len
+	editor.prompt_selection_end = 0
+	editor.needs_redraw = true
+}
+
+// toggle_search_view_filters shows or hides the filter row and searches
+// again with or without it, as Zed's Toggle Filters does.
+fn (mut editor Editor) toggle_search_view_filters() {
+	editor.project_search.filters = !editor.project_search.filters
+	if !editor.project_search.filters && editor.project_search.field != 0 { editor.focus_search_view_field(0) }
+	editor.restart_project_search()
+	editor.needs_redraw = true
+}
+
+// restart_project_search searches again for the query with the current
+// filters, keeping the field the prompt edits.
+fn (mut editor Editor) restart_project_search() {
+	field := editor.project_search.field
+	text := editor.prompt_text.clone()
+	editor.project_search.field = 0
+	editor.prompt_text = editor.project_search.query.clone()
+	editor.reset_project_search()
+	editor.project_search.field = field
+	editor.prompt_text = text
+}
+
 fn (mut editor Editor) draw_search_view() ! {
 	editor.draw_search_view_bar()!
-	editor.draw_search_view_results()!
+	if editor.project_search.matches.len == 0 {
+		editor.draw_search_view_empty()!
+	} else {
+		editor.draw_search_view_results()!
+	}
 }
 
 fn (mut editor Editor) draw_search_view_bar() ! {
@@ -339,7 +420,8 @@ fn (mut editor Editor) draw_search_view_bar() ! {
 	left := f64(editor.editor_left())
 	top := editor.toolbar_top()
 	center := layout.center
-	editor.window.fill_rect(editorplatform.Rect{ x: left, y: top, width: layout.right - left, height: toolbar_height - 1 }, theme.background)!
+	editor.window.fill_rect(editorplatform.Rect{ x: left, y: top, width: layout.right - left,
+		height: toolbar_height - 1 + editor.search_view_extent() }, theme.background)!
 	editor.draw_search_button(.chevron_down_up, left + 10, center, false, true)!
 	editor.window.stroke_rounded_rect(layout.input, search_input_radius, theme.border)!
 	options := editor.project_search_options
@@ -347,13 +429,14 @@ fn (mut editor Editor) draw_search_view_bar() ! {
 	for index, icon in [editorplatform.UiIcon.case_sensitive, .whole_word, .regex] {
 		editor.draw_search_button(icon, layout.options_left + index * search_button_pitch, center, toggled[index], true)!
 	}
-	query := editor.project_search.query.clone()
+	query := editor.search_view_field_text(0)
 	defer { drop_owned(query) }
-	focused := editor.prompt == .project_search && !editor.project_search.results_focused
+	focused := editor.prompt == .project_search && !editor.project_search.results_focused && editor.project_search.field == 0
 	no_matches := query.len > 0 && !editor.project_search_pending() && editor.project_search.matches.len == 0
 	editor.draw_search_field(&query, focused, 'Search all files…', if no_matches { theme.error_color } else { theme.foreground },
 		layout.input.x + search_view_query_left, center, layout.options_left - layout.input.x - search_view_query_left)!
-	editor.draw_search_button(.filter, layout.modes_left, center, false, true)!
+	editor.draw_search_button(.filter, layout.modes_left, center, editor.project_search.filters, true)!
+	if editor.project_search.filters { editor.draw_search_view_filters(layout)! }
 	editor.draw_search_button(.replace, layout.modes_left + search_button_pitch, center, false, true)!
 	divider := layout.divider
 	editor.window.fill_rect(editorplatform.Rect{ x: divider, y: center - 10, width: 1, height: 20 }, theme.border_variant)!
@@ -781,7 +864,34 @@ fn (mut editor Editor) press_search_view_bar(x f64, y f64) ! {
 		editor.select_search_view_match(1)
 		return
 	}
+	if in_search_button(x, y, layout.modes_left, center) {
+		editor.toggle_search_view_filters()
+		return
+	}
+	if editor.project_search.filters {
+		filter_center := center + search_view_row_pitch
+		include, exclude := editor.search_view_filter_inputs()
+		for index, input in [include, exclude] {
+			if contains_point(input, x, y) {
+				editor.focus_search_view_field(index + 1)
+				field := editorplatform.Rect{ ...input, x: input.x + search_view_filter_left - 2 }
+				editor.press_prompt_input(field, search_query_size, x)!
+				return
+			}
+		}
+		if in_search_button(x, y, layout.modes_left, filter_center) {
+			editor.project_search.open_only = !editor.project_search.open_only
+			editor.restart_project_search()
+			editor.needs_redraw = true
+			return
+		}
+		if in_search_button(x, y, layout.modes_left + search_button_pitch, filter_center) {
+			editor.report('Including ignored files is not available yet.')
+			return
+		}
+	}
 	if contains_point(layout.input, x, y) {
+		editor.focus_search_view_field(0)
 		editor.project_search.results_focused = false
 		size := search_query_size
 		field := editorplatform.Rect{ ...layout.input, x: layout.input.x + search_view_query_left - 2 }
@@ -948,7 +1058,15 @@ fn compare_relative_paths(a &string, b &string) int {
 // panel, which Zed's auto-reveal follows for the search tab.
 fn (mut editor Editor) reveal_search_match_file() {
 	selected := editor.project_search.selected
-	if selected < 0 || selected >= editor.project_search.matches.len { return }
+	if selected < 0 || selected >= editor.project_search.matches.len {
+		// Without a match the search tab has no file, and the panel marks none.
+		if editor.project.marked.len > 0 {
+			editor.project.marked = ''
+			editor.project_search.revealed = ''
+			editor.needs_redraw = true
+		}
+		return
+	}
 	if editor.project_search.matches[selected].path == editor.project_search.revealed { return }
 	editor.project_search.revealed = editor.project_search.matches[selected].path.clone()
 	path := os.join_path(editor.project_search.files.root, editor.project_search.revealed)
@@ -987,3 +1105,146 @@ pub fn (editor &Editor) search_tab_title() ?string {
 	if !editor.search_view_active() { return none }
 	return editor.search_view_title()
 }
+
+// draw_search_view_filters draws Zed's filter row: the include and exclude
+// inputs with their placeholders, then Only Search Open Files and Include
+// Ignored.
+fn (mut editor Editor) draw_search_view_filters(layout SearchBarLayout) ! {
+	theme := editor.theme
+	center := layout.center + search_view_row_pitch
+	include, exclude := editor.search_view_filter_inputs()
+	placeholders := ['Include: e.g. src/**/*.rs', 'Exclude: e.g. vendor/*, *.lock']
+	for index, input in [include, exclude] {
+		editor.window.stroke_rounded_rect(input, search_input_radius, theme.border)!
+		field := index + 1
+		text := editor.search_view_field_text(field)
+		focused := editor.prompt == .project_search && !editor.project_search.results_focused
+			&& editor.project_search.field == field
+		editor.draw_search_field(&text, focused, placeholders[index], theme.foreground, input.x + search_view_filter_left,
+			center, input.width - search_view_filter_left - 5)!
+		drop_owned(text)
+	}
+	editor.draw_search_button(.folder_search, layout.modes_left, center, editor.project_search.open_only, true)!
+	editor.draw_search_button(.file_ignored, layout.modes_left + search_button_pitch, center, false, true)!
+}
+
+// Zed's empty search tab: a Large heading, then the landing page's hint and
+// buttons, or the No Results line, centered in the body. Labels follow
+// GPUI's 1.618 line height; buttons are 22 points tall, 4 points apart.
+const search_landing_heading_size = 16.0
+const search_landing_text_size = 14.0
+const search_landing_small_size = 12.0
+const search_landing_button_height = 22.0
+const search_landing_gap = 4.0
+
+struct SearchLandingButton implements Owned {
+	icon  editorplatform.UiIcon
+	label string
+	keys  []editorplatform.UiIcon
+	key   string
+}
+
+fn search_landing_buttons() []SearchLandingButton {
+	return [
+		SearchLandingButton{ icon: .filter, label: 'Include/exclude specific paths', keys: [editorplatform.UiIcon.command, .shift], key: 'J' },
+		SearchLandingButton{ icon: .replace, label: 'Find and replace', keys: [editorplatform.UiIcon.command, .shift], key: 'H' },
+		SearchLandingButton{ icon: .regex, label: 'Match with regex', keys: [editorplatform.UiIcon.option, .command], key: 'X' },
+		SearchLandingButton{ icon: .case_sensitive, label: 'Match case', keys: [editorplatform.UiIcon.option, .command], key: 'C' },
+		SearchLandingButton{ icon: .whole_word, label: 'Match whole words', keys: [editorplatform.UiIcon.option, .command], key: 'W' },
+	]
+}
+
+// draw_search_view_empty draws the landing page before a query, and No
+// Results once a search finds nothing.
+fn (mut editor Editor) draw_search_view_empty() ! {
+	theme := editor.theme
+	idle := editor.project_search.query.len == 0
+	heading := if idle { 'Search All Files' } else { 'No Results' }
+	heading_line := search_landing_heading_size * 1.618
+	text_line := search_landing_text_size * 1.618
+	small_line := search_landing_small_size * 1.618
+	buttons := search_landing_buttons()
+	hint := 'Start typing to search. For more options:'
+	none_found := 'No results found in this project for the provided query'
+	// The content's width is its widest row's.
+	mut width := layout_width(editor.window.measure_ui_text(&heading, search_landing_heading_size)!.width)
+	mut height := heading_line + search_landing_gap
+	if idle {
+		width = fmax(width, layout_width(editor.window.measure_ui_text(&hint, search_landing_text_size)!.width))
+		for index in 0 .. buttons.len {
+			width = fmax(width, editor.search_landing_button_width(&buttons[index])!)
+		}
+		height += text_line + 8 + f64(buttons.len) * (search_landing_button_height + search_landing_gap)
+	} else {
+		width = fmax(width, layout_width(editor.window.measure_ui_text(&none_found, search_landing_small_size)!.width))
+		height += small_line
+	}
+	body_top := editor.text_view_top()
+	// GPUI's centering lands the landing page half a point further right.
+	left := f64(editor.editor_left()) + (f64(editor.editor_right() - editor.editor_left()) - width) / 2
+		+ (if idle { 0.5 } else { 0.0 })
+	mut top := math.floor(body_top + (editor.search_view_body_height() - height) / 2)
+	// The landing page's labels sit half a point above No Results'.
+	label_shift := if idle { -0.5 } else { 0.0 }
+	editor.draw_landing_label(&heading, left, top + label_shift, heading_line, search_landing_heading_size, theme.foreground)!
+	top += heading_line + search_landing_gap
+	if !idle {
+		editor.draw_landing_label(&none_found, left, top, small_line, search_landing_small_size, theme.foreground)!
+		return
+	}
+	editor.draw_landing_label(&hint, left, top + label_shift, text_line, search_landing_text_size, theme.muted)!
+	top += text_line + 8 + search_landing_gap
+	for index in 0 .. buttons.len {
+		editor.draw_search_landing_button(&buttons[index], left, top)!
+		top += search_landing_button_height + search_landing_gap
+	}
+}
+
+// draw_landing_label draws a label centered in its line box, as GPUI does.
+fn (mut editor Editor) draw_landing_label(text &string, x f64, top f64, line f64, size f64, color editorplatform.Color) ! {
+	editor.window.draw_ui_text(text, x, top + (line - size * search_landing_text_box) / 2, size, color)!
+}
+
+// The UI font's text box is this many times its size.
+const search_landing_text_box = 1.25
+
+fn (mut editor Editor) search_landing_button_width(button &SearchLandingButton) !f64 {
+	label := layout_width(editor.window.measure_ui_text(&button.label, search_landing_text_size)!.width)
+	key := layout_width(editor.window.measure_ui_text(&button.key, search_landing_text_size)!.width)
+	return search_landing_button_padding + 14 + search_landing_icon_gap + label + search_landing_key_gap
+		+ f64(button.keys.len) * search_landing_key_size + search_landing_key_letter_gap + key + search_landing_button_end
+}
+
+const search_landing_button_padding = 4.0
+// The key binding's own padding adds to the button's at its end.
+const search_landing_button_end = 8.0
+const search_landing_icon_gap = 4.5
+const search_landing_key_gap = 6.0
+const search_landing_key_size = 14.0
+// The key itself follows the modifier icons.
+const search_landing_key_letter_gap = 2.5
+
+// draw_search_landing_button draws a landing page button: its small icon,
+// its label and its key binding in the muted color.
+fn (mut editor Editor) draw_search_landing_button(button &SearchLandingButton, x f64, top f64) ! {
+	theme := editor.theme
+	center := top + search_landing_button_height / 2
+	mut left := x + search_landing_button_padding
+	editor.window.draw_ui_icon(button.icon, left, center - 7, 14, theme.foreground)!
+	left += 14 + search_landing_icon_gap
+	text_line := search_landing_text_size * 1.618
+	editor.draw_landing_label(&button.label, left, center - text_line / 2, text_line, search_landing_text_size, theme.foreground)!
+	left += layout_width(editor.window.measure_ui_text(&button.label, search_landing_text_size)!.width) + search_landing_key_gap
+	for icon in button.keys {
+		editor.window.draw_ui_icon(icon, left, center - search_landing_key_size / 2, search_landing_key_size, theme.muted)!
+		left += search_landing_key_size
+	}
+	left += search_landing_key_letter_gap
+	editor.draw_landing_label(&button.key, left, center - text_line / 2, text_line, search_landing_text_size, theme.muted)!
+}
+
+// project_search_filters_shown reports whether the filter row shows, for tests.
+pub fn (editor &Editor) project_search_filters_shown() bool { return editor.project_search.filters }
+
+// path_glob_matches exposes the filters' path matching, for tests.
+pub fn path_glob_matches(relative string, patterns string) bool { return path_matches_any(&relative, &patterns) }

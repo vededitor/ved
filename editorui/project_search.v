@@ -26,6 +26,14 @@ mut:
 	results_focused bool
 	// A shortcut from the search tab runs as an editor command.
 	forwarding      bool
+	// Zed's filters: the row's include and exclude globs, whether it shows,
+	// whether the search keeps to open files, and which field the prompt
+	// edits (0 the query, 1 include, 2 exclude).
+	filters         bool
+	include         string
+	exclude         string
+	open_only       bool
+	field           int
 	// The file the project panel last revealed for the selected match.
 	revealed        string
 	// Whether the user chose the selected match; until then the first match
@@ -80,7 +88,11 @@ fn (mut editor Editor) begin_project_folder_search() {
 }
 
 fn (mut editor Editor) reset_project_search() {
-	editor.project_search.query = editor.prompt_text.clone()
+	match editor.project_search.field {
+		1 { editor.project_search.include = editor.prompt_text.clone() }
+		2 { editor.project_search.exclude = editor.prompt_text.clone() }
+		else { editor.project_search.query = editor.prompt_text.clone() }
+	}
 	editor.project_search.scroll = 0
 	editor.project_search.chosen = false
 	// A new search reads files that changed on disk again.
@@ -128,6 +140,7 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 		relative := editor.project_search_relative(&editor.tabs[index].document.path) or { return true }
 		defer { drop_owned(relative) }
 		editor.project_search.seen[relative.clone()] = true
+		if !editor.project_search.included(&relative) { return true }
 		editor.tabs[index].document.search_project_buffer(&relative, query, project_search_limit,
 			mut editor.project_search.matches, editor.project_search_options)
 		return true
@@ -148,6 +161,9 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 	defer { drop_owned(relative) }
 	if relative in editor.project_search.seen { return true }
 	editor.project_search.seen[relative.clone()] = true
+	// Only Search Open Files leaves the files no tab has open.
+	if editor.project_search.open_only && editor.project_search.filters { return true }
+	if !editor.project_search.included(&relative) { return true }
 	editorapp.search_project_file(&target, &relative, query, project_search_limit,
 		mut editor.project_search.matches, editor.project_search_options)
 	return true
@@ -259,4 +275,48 @@ fn (mut editor Editor) draw_project_search() ! {
 	editor.window.draw_ui_text(&whole_word, layout.left + 20, footer_top + 21, 12, editor.theme.muted)!
 	editor.window.draw_ui_text(&match_case, layout.left + 20, footer_top + 39, 12, editor.theme.muted)!
 	editor.window.pop_clip()!
+}
+
+// included applies the filters' globs to a project-relative path, as
+// Zed's include and exclude PathMatchers do: a comma-separated glob, or a
+// path the file is in, matches.
+fn (search &ProjectTextSearch) included(relative &string) bool {
+	if !search.filters { return true }
+	if search.include.trim_space().len > 0 && !path_matches_any(relative, &search.include) { return false }
+	if search.exclude.trim_space().len > 0 && path_matches_any(relative, &search.exclude) { return false }
+	return true
+}
+
+fn path_matches_any(relative &string, patterns &string) bool {
+	for raw in patterns.split(',') {
+		pattern := raw.trim_space().trim_right('/')
+		if pattern.len == 0 { continue }
+		if *relative == pattern || relative.starts_with(pattern + '/') { return true }
+		if glob_matches(pattern, *relative) { return true }
+	}
+	return false
+}
+
+// glob_matches follows globset's defaults, which Zed's PathMatcher uses:
+// `*` and `**` match any characters, path separators too, and `?` one.
+fn glob_matches(pattern string, path string) bool {
+	if pattern.len == 0 { return path.len == 0 }
+	// `**/` matches no folder or any folders.
+	if pattern.starts_with('**/') {
+		rest := pattern[3..]
+		for at in 0 .. path.len + 1 {
+			if (at == 0 || path[at - 1] == `/`) && glob_matches(rest, path[at..]) { return true }
+		}
+		return false
+	}
+	if pattern[0] == `*` {
+		rest := pattern.trim_left('*')
+		for at in 0 .. path.len + 1 {
+			if glob_matches(rest, path[at..]) { return true }
+		}
+		return false
+	}
+	if path.len == 0 { return false }
+	if pattern[0] == `?` { return glob_matches(pattern[1..], path[1..]) }
+	return pattern[0] == path[0] && glob_matches(pattern[1..], path[1..])
 }

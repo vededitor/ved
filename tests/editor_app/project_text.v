@@ -239,7 +239,47 @@ fn check_project_search_tab(root &string) ! {
 		assert editor.search_tab_title() == none && editor.document().path == os.real_path(main_file)
 		assert editor.prompt == .none
 		println('editor integration: the macOS project search tab lists files in path order and keeps read-only results')
+		check_project_search_filters(root)!
 	}
+}
+
+// check_project_search_filters follows Zed's filter row: Cmd+Shift+J shows
+// it, Tab moves between the query, include and exclude fields, and the
+// globs narrow the files searched.
+fn check_project_search_filters(root &string) ! {
+	$if macos {
+		assert editorui.path_glob_matches('src/main.rs', 'src/**/*.rs')
+		assert editorui.path_glob_matches('src/lib/util.rs', 'src/**/*.rs')
+		assert editorui.path_glob_matches('src/lib/util.rs', 'vendor/*, src')
+		assert !editorui.path_glob_matches('README.md', 'src/**/*.rs')
+		// Like globset's, `*` crosses path separators.
+		assert editorui.path_glob_matches('Cargo.lock', '*.lock') && editorui.path_glob_matches('src/Cargo.lock', '*.lock')
+		project := os.join_path(*root, 'project search filters')
+		os.mkdir_all(os.join_path(project, 'src'))!
+		os.write_file(os.join_path(project, 'src', 'main.rs'), 'fn main() { needle(); }\n')!
+		os.write_file(os.join_path(project, 'notes.md'), 'needle\n')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'needle')
+		assert editor.project_match_paths() == ['notes.md', 'src/main.rs']
+		send(mut editor, `j`, platform.mod_super | platform.mod_shift, '')
+		assert editor.project_search_filters_shown()
+		send(mut editor, platform.key_tab, 0, '')
+		send(mut editor, 0, 0, 'src')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths() == ['src/main.rs']
+		send(mut editor, platform.key_tab, 0, '')
+		send(mut editor, 0, 0, '*.rs')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths().len == 0
+		editor.frame()!
+		// Hiding the row searches without the filters again.
+		send(mut editor, `j`, platform.mod_super | platform.mod_shift, '')
+		settle_project_search(mut editor)
+		assert !editor.project_search_filters_shown() && editor.project_match_paths().len == 2
+		editor.frame()!
+	}
+	println('editor integration: the project search filter row narrows the search with include and exclude globs')
 }
 
 fn check_project_text_search(root &string) ! {
