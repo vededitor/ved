@@ -349,6 +349,8 @@ fn bash_expansion(line &string, at int, end int, mut b BashLine, mut state LineS
 		// The rest of the expansion: an operator such as `:-`, then a word.
 		mut word := name_end
 		for word < close && (*line)[word] in [`:`, `-`, `=`, `+`, `?`, `#`, `%`, `/`, `^`, `,`] { word++ }
+		// The operator is uncaptured inside Zed's embedded expansion.
+		b.token(name_end, word, .embedded)
 		if word < close { b.token(word, close, .string_literal) }
 		if close < end {
 			b.token(close, close + 1, .punctuation_special)

@@ -442,7 +442,7 @@ fn check_shell_highlights(root &string) ! {
 		[5, 7, int(editorapp.SyntaxKind.string_literal)],
 		[5, 11, int(editorapp.SyntaxKind.punctuation_special)],
 		[5, 13, int(editorapp.SyntaxKind.plain)],
-		[5, 19, int(editorapp.SyntaxKind.plain)],
+		[5, 19, int(editorapp.SyntaxKind.embedded)],
 		[5, 21, int(editorapp.SyntaxKind.string_literal)],
 		[5, 26, int(editorapp.SyntaxKind.punctuation_special)],
 		[5, 28, int(editorapp.SyntaxKind.function)],
