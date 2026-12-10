@@ -212,6 +212,12 @@ For files that Zed's default `edit_predictions.disabled_globs` cover, such
 as `.env` files and keys, the status bar shows the crossed-out edit
 prediction icon.
 
+Uncaptured text inside Zed's embedded injections, such as an f-string's
+`!r` or the `:-` of `${name:-default}`, uses One's `embedded` color, which
+equals plain text in One Light and is brighter in One Dark. Folded folder
+names in the project panel are padded by two points on each side of their
+separator, with GPUI's text widths rounded up to whole points.
+
 Go follows Zed's query. Package names use `namespace`, which matches
 plain text in One Light but is brighter in One Dark. Types are found where
 Go's grammar expects them: type declarations and their parameters, struct
