@@ -52,9 +52,18 @@ fn (mut editor Editor) multi_cursor_key(event &editorplatform.Event, key u64, mo
 			}
 		}
 		editorplatform.key_left, editorplatform.key_right, editorplatform.key_up, editorplatform.key_down,
-		editorplatform.key_home, editorplatform.key_end {
-			if plain {
-				editor.move_each_selection(key, shift)!
+		editorplatform.key_home, editorplatform.key_end, editorplatform.key_page_up, editorplatform.key_page_down {
+			// Alt+Up and Down move lines, which act on the newest selection.
+			vertical := key in [editorplatform.key_up, editorplatform.key_down]
+			if plain || !(vertical && modifiers & editorplatform.mod_alt != 0) {
+				if plain && key in [editorplatform.key_left, editorplatform.key_right, editorplatform.key_up,
+					editorplatform.key_down, editorplatform.key_home, editorplatform.key_end] {
+					editor.move_each_selection(key, shift)!
+				} else {
+					moved := editor.each_selection_key(event)!
+					editor.tabs[active].document.set_selections(&moved)
+					editor.follow_cursor = true
+				}
 				editor.changed()
 				return true
 			}
@@ -62,6 +71,12 @@ fn (mut editor Editor) multi_cursor_key(event &editorplatform.Event, key u64, mo
 		editorplatform.key_backspace, editorplatform.key_delete {
 			if modifiers == 0 {
 				editor.delete_at_each_selection(if key == editorplatform.key_backspace { -1 } else { 1 })!
+				editor.changed()
+				return true
+			}
+			// Alt deletes a word and Cmd to the line's edge, at each selection.
+			if modifiers in [editorplatform.mod_alt, cmd] {
+				editor.delete_movement_at_each_selection(key, modifiers)!
 				editor.changed()
 				return true
 			}
@@ -99,6 +114,63 @@ fn (mut editor Editor) multi_cursor_key(event &editorplatform.Event, key u64, mo
 fn (editor &Editor) selection_ranges() []editorapp.SelectionRange {
 	all := editor.tabs[editor.active_tab].document.selections()
 	return all.map(it.range())
+}
+
+// each_selection_key runs a movement key at each selection in turn, as a
+// single selection, and returns the moved selections.
+fn (mut editor Editor) each_selection_key(event &editorplatform.Event) ![]editorapp.SelectionState {
+	active := editor.active_tab
+	all := editor.tabs[active].document.selections()
+	mut moved := []editorapp.SelectionState{cap: all.len}
+	for selection in all {
+		editor.tabs[active].document.update_selection(selection.anchor, selection.cursor, false)
+		editor.tabs[active].preferred_x = -1
+		editor.key_down(event)!
+		document := &editor.tabs[active].document
+		moved << editorapp.SelectionState{ anchor: document.anchor, cursor: document.cursor, id: selection.id }
+	}
+	return moved
+}
+
+// delete_movement_at_each_selection deletes each selection, or from each
+// caret as far as the key's movement goes: a word with Alt, the line's
+// edge with Cmd.
+fn (mut editor Editor) delete_movement_at_each_selection(key u64, modifiers u32) ! {
+	active := editor.active_tab
+	all := editor.tabs[active].document.selections()
+	movement := editorplatform.Event{
+		kind: .key_down
+		key: if key == editorplatform.key_backspace { editorplatform.key_left } else { editorplatform.key_right }
+		modifiers: modifiers | editorplatform.mod_shift
+	}
+	mut ranges := []editorapp.SelectionRange{cap: all.len}
+	if modifiers == editorplatform.mod_super {
+		// As Delete to Beginning and End of Line do, from the line's edge to
+		// the selection's far end.
+		document := &editor.tabs[active].document
+		for selection in all {
+			range := selection.range()
+			ranges << if key == editorplatform.key_backspace {
+				editorapp.SelectionRange{ start: document.line_start(document.position(range.start).row), end: range.end }
+			} else {
+				editorapp.SelectionRange{ start: range.start, end: document.line_end(document.position(range.end).row) }
+			}
+		}
+	} else {
+		extended := editor.each_selection_key(&movement)!
+		for index, selection in all {
+			range := selection.range()
+			ranges << if range.start == range.end { extended[index].range() } else { range }
+		}
+	}
+	for index in 1 .. ranges.len {
+		if ranges[index].start < ranges[index - 1].end {
+			ranges[index] = editorapp.SelectionRange{ start: ranges[index - 1].end, end: imax(ranges[index - 1].end, ranges[index].end) }
+		}
+	}
+	editor.tabs[active].document.set_selections(&all)
+	editor.tabs[active].document.replace_selections(&ranges, ''.to_owned()) or { editor.report(err.msg()) }
+	editor.tabs[active].preferred_x = -1
 }
 
 // move_each_selection moves every selection as the key moves one.

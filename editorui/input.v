@@ -154,6 +154,32 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		if !editor.project.focused && editor.prompt == .none && editor.multi_cursor_key(event, key, modifiers)! {
 			return
 		}
+		// Zed's Cmd+Left and Right go to the line's start (its indentation
+		// first) and end, Cmd+Up and Down to the buffer's start and end, and
+		// Shift selects; Cmd+Backspace and Delete delete to the line's edges.
+		if !editor.project.focused && editor.prompt == .none && modifiers & ~editorplatform.mod_shift == editorplatform.mod_super
+			&& key in [editorplatform.key_left, editorplatform.key_right, editorplatform.key_up, editorplatform.key_down] {
+			active := editor.active_tab
+			editor.status = ''
+			editor.tabs[active].caret_at_wrap_end = false
+			match key {
+				editorplatform.key_left, editorplatform.key_right {
+					line := editor.caret_display_line()!
+					column := if key == editorplatform.key_left { editor.display_home_column(line) } else { line.end }
+					editor.set_display_caret(line, column, shift)
+				}
+				editorplatform.key_up { editor.tabs[active].document.set_cursor(0, shift) }
+				else { editor.tabs[active].document.set_cursor(editor.tabs[active].document.len(), shift) }
+			}
+			editor.tabs[active].preferred_x = -1
+			editor.changed()
+			return
+		}
+		if !editor.project.focused && editor.prompt == .none && modifiers == editorplatform.mod_super
+			&& key in [editorplatform.key_backspace, editorplatform.key_delete] {
+			editor.run_command(if key == editorplatform.key_backspace { .delete_to_beginning_of_line } else { .delete_to_end_of_line })!
+			return
+		}
 		if editor.project.focused && key == `n`
 			&& modifiers in [editorplatform.mod_super, editorplatform.mod_super | editorplatform.mod_alt] {
 			editor.begin_project_create(alt, true)

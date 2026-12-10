@@ -263,8 +263,44 @@ fn check_multiple_cursors() ! {
 		send(mut editor, `d`, platform.mod_super, '')
 		editor.frame()!
 		assert editor.document().selection_count() == 2 && editor.selection_occurrence_count() == 0
+		check_line_and_word_keys()!
 	}
 	println('editor integration: carets above and below, editing at each, and Select All Matches follow Zed')
+}
+
+// check_line_and_word_keys follows Zed's macOS line and word keys, at one
+// caret and at several: Cmd+Left goes to the indentation and then the
+// line's start, Cmd+Right to its end, Cmd+Up and Down to the buffer's
+// edges, and Alt and Cmd with Backspace delete a word or to the line start.
+fn check_line_and_word_keys() ! {
+	$if macos {
+		text := '    alpha beta\n    gamma delta\n'
+		mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(480, 359)!, 480, 359)!
+		editor.go_to_location(editorapp.FileLocation{ line: 1, column: 10 })
+		cmd := platform.mod_super
+		send(mut editor, platform.key_left, cmd, '')
+		assert editor.document().cursor == 4
+		send(mut editor, platform.key_left, cmd, '')
+		assert editor.document().cursor == 0
+		send(mut editor, platform.key_right, cmd | platform.mod_shift, '')
+		assert editor.document().selected_text() == '    alpha beta'
+		send(mut editor, platform.key_down, cmd, '')
+		assert editor.document().cursor == text.len
+		send(mut editor, platform.key_up, cmd | platform.mod_shift, '')
+		assert editor.document().selected_text() == text
+		// At two carets after "alpha" and "gamma".
+		editor.go_to_location(editorapp.FileLocation{ line: 1, column: 10 })
+		send(mut editor, platform.key_down, cmd | platform.mod_alt, '')
+		send(mut editor, platform.key_backspace, platform.mod_alt, '')
+		assert editor.document().text() == '     beta\n     delta\n'
+		send(mut editor, platform.key_right, platform.mod_alt, '')
+		send(mut editor, platform.key_backspace, cmd, '')
+		assert editor.document().text() == '\n\n'
+		assert editor.document().selection_count() == 2
+		send(mut editor, `z`, cmd, '')
+		assert editor.document().text() == '     beta\n     delta\n'
+	}
+	println('editor integration: Cmd and Alt with the arrows and Backspace follow Zed at one caret and at several')
 }
 
 // check_copy_and_trim follows Zed's Copy and Trim: the first line's

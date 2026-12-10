@@ -303,6 +303,11 @@ over the placeholder with the caret after it. The chevron of a folded
 line takes the accent color, and the bracket highlight below marks the
 pair around that caret.
 
+On macOS, Cmd+Left goes to the line's indentation and then its start, as
+Zed's Move to Beginning of Line with `stop_at_indent` does, Cmd+Right to
+its end, and Cmd+Up and Down to the buffer's start and end; Shift selects.
+Cmd+Backspace deletes to the line's start and Cmd+Delete to its end.
+
 On macOS, zed.v has Zed's multiple selections. The newest selection is
 the one scrolling, the breadcrumbs and single-selection commands use; the
 others are kept beside it, and overlapping ones merge. Cmd+D is Zed's
@@ -314,7 +319,8 @@ newest selection. Alt+Cmd+Up and Down add a caret, or the same columns,
 on the row past the topmost or bottommost selection, skipping rows too
 short for a selection, and Alt+click adds a caret. Typing, Backspace (with
 its indentation stops), Delete, Enter (keeping each line's indentation),
-the arrows, Home and End act at every selection; typing groups for undo,
+the arrows, Home, End, Page Up and Down with their Shift, Alt and Cmd
+forms, and Alt and Cmd with Backspace and Delete act at every selection; typing groups for undo,
 and Undo and Redo restore every selection. Copy puts one selection, or a
 caret's line, per line on the clipboard, Cut removes the selections, and
 Paste puts one clipboard line at each selection when the counts match and
