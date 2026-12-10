@@ -33,15 +33,42 @@ fn (editor &Editor) is_markdown() bool {
 	return extension in ['.md', '.markdown', '.mdx']
 }
 
+// toolbar_buttons are the quick action bar's buttons from the right: the
+// Selections button shows while Zed's Selection Menu setting is on, and
+// Markdown preview for Markdown files.
+fn (editor &Editor) toolbar_buttons() []ToolbarButton {
+	mut buttons := [ToolbarButton.settings]
+	if !editor.selection_menu_hidden { buttons << .selections }
+	buttons << [ToolbarButton.inline_assist, .search]
+	if editor.is_markdown() { buttons << .markdown_preview }
+	return buttons
+}
+
 // toolbar_button returns the button in `slot`, counting from the right.
 fn (editor &Editor) toolbar_button(slot int) ?ToolbarButton {
-	return match slot {
-		0 { .settings }
-		1 { .selections }
-		2 { .inline_assist }
-		3 { .search }
-		4 { if editor.is_markdown() { ?ToolbarButton(.markdown_preview) } else { none } }
-		else { none }
+	buttons := editor.toolbar_buttons()
+	defer { drop_owned(buttons) }
+	if slot < 0 || slot >= buttons.len { return none }
+	return buttons[slot]
+}
+
+// toolbar_slot is a button's slot, counting from the right.
+fn (editor &Editor) toolbar_slot(button ToolbarButton) int {
+	buttons := editor.toolbar_buttons()
+	defer { drop_owned(buttons) }
+	return buttons.index(button)
+}
+
+// The buttons' icons are macOS-only.
+$if macos {
+	fn toolbar_button_icon(button ToolbarButton) editorplatform.UiIcon {
+		return match button {
+			.settings { .filter }
+			.selections { .cursor_i_beam }
+			.inline_assist { .zed_assistant }
+			.search { .magnifying_glass }
+			.markdown_preview { .eye }
+		}
 	}
 }
 
@@ -70,12 +97,18 @@ fn (mut editor Editor) click_toolbar(button ToolbarButton) ! {
 		.inline_assist { editor.report('Inline assist is not available.') }
 		.selections {
 			$if macos {
-				editor.open_selections_menu()
+				editor.open_toolbar_menu(.selections)
 			} $else {
 				editor.report('The selection menu is not available yet.')
 			}
 		}
-		.settings { editor.report('Editor settings are not available yet.') }
+		.settings {
+			$if macos {
+				editor.open_toolbar_menu(.settings)
+			} $else {
+				editor.report('Editor settings are not available yet.')
+			}
+		}
 	}
 }
 
@@ -95,20 +128,21 @@ fn (mut editor Editor) draw_toolbar() ! {
 		defer { drop_owned(crumb) }
 		// The breadcrumbs end 8 points before the quick action bar, whose
 		// buttons are 22 points wide around their icons.
-		buttons := if editor.is_markdown() { 5 } else { 4 }
+		buttons := editor.toolbar_buttons().len
 		crumb_right := editor.toolbar_icon_x(buttons - 1) - 4 - 8
 		editor.window.push_clip(editorplatform.Rect{ x: left, y: top, width: fmax(1, crumb_right - left), height: editor.text_view_top() - 1 - top })!
 		editor.window.draw_text(&crumb, left + toolbar_breadcrumb_left, top + toolbar_breadcrumb_top, toolbar_breadcrumb_size, editor.theme.muted)!
 		editor.draw_breadcrumb_symbols(&crumb, left + toolbar_breadcrumb_left, top)!
 		editor.window.pop_clip()!
 		if editor.search_bar_shown() { editor.draw_search_bar()! }
-		icons := [editorplatform.UiIcon.filter, .cursor_i_beam, .zed_assistant, .magnifying_glass, .eye]
-		for slot, icon in icons {
-			if editor.toolbar_button(slot) == none { continue }
+		for slot in 0 .. 5 {
+			button := editor.toolbar_button(slot) or { continue }
+			icon := toolbar_button_icon(button)
 			// The search button uses the accent color while the search bar is
 			// open, and the selections button while its menu is.
 			if (icon == .magnifying_glass && editor.search_bar_shown())
-				|| (icon == .cursor_i_beam && editor.prompt == .selections_menu) {
+				|| (icon == .cursor_i_beam && editor.prompt == .selections_menu)
+				|| (icon == .filter && editor.prompt == .editor_controls_menu) {
 				editor.draw_icon_button(icon, editor.toolbar_icon_x(slot), top + toolbar_icon_top, tab_bar_icon_size,
 					editor.theme.accent, true)!
 				continue

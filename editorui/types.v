@@ -19,8 +19,9 @@ pub enum PromptKind {
 	project_menu
 	tab_menu
 	document_menu
-	// The toolbar's Selection Controls menu.
+	// The toolbar's Selection Controls and Editor Controls menus.
 	selections_menu
+	editor_controls_menu
 	command_palette
 	tab_picker
 	tab_switcher
@@ -186,6 +187,8 @@ mut:
 	prompt_selection_start int
 	// The search bar's query while a shortcut closes the bar to run.
 	search_bar_handoff string
+	// Zed's Selection Menu setting, off: the toolbar hides its button.
+	selection_menu_hidden bool
 	// The rows the search bar's query shows, from 1 to Zed's 4.
 	search_query_rows int = 1
 	// Zed's buffer search history, and its project search histories of the

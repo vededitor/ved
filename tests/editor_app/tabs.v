@@ -1549,6 +1549,26 @@ fn check_toolbar(root &string) ! {
 	for _ in 0 .. 6 { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().selections().len == 2
+	send(mut editor, platform.key_escape, 0, '')
+	// Editor Controls toggles the tab's line numbers and the Selection Menu
+	// setting, which hides the Selections button for the others to take
+	// its place.
+	settings_x := f64(editor.window.width) - 26 + 7
+	editor.frame()!
+	numbered := editor.window.pixel_checksum()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: settings_x, y: y })!
+	assert editor.prompt == .editor_controls_menu
+	editor.frame()!
+	for _ in 0 .. 5 { send(mut editor, platform.key_down, 0, '') }
+	send(mut editor, platform.key_enter, 0, '')
+	editor.frame()!
+	assert editor.prompt == .none && editor.window.pixel_checksum()! != numbered
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: settings_x, y: y })!
+	for _ in 0 .. 6 { send(mut editor, platform.key_down, 0, '') }
+	send(mut editor, platform.key_enter, 0, '')
+	editor.status = ''
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: selections_x, y: y })!
+	assert editor.prompt == .none && editor.status.contains('Inline assist')
 	println('editor integration: macOS toolbar opens Find and shows Markdown preview only for Markdown files')
 }
 

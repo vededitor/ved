@@ -27,7 +27,7 @@ fn (editor &Editor) tab_bar_end_width() int {
 	// The pane is unfocused while the project panel or a modal has the
 	// keyboard; the search bar and the editor's and tabs' menus are part of
 	// the pane.
-	mut modal := editor.prompt !in [.none, .document_menu, .tab_menu, .selections_menu] && !editor.search_bar_shown()
+	mut modal := editor.prompt !in [.none, .document_menu, .tab_menu, .selections_menu, .editor_controls_menu] && !editor.search_bar_shown()
 	$if macos {
 		// The search tab's query is part of the pane.
 		if editor.prompt == .project_search && editor.search_view_active() { modal = false }

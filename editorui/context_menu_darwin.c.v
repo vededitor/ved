@@ -62,6 +62,18 @@ struct ZedMenuEntry {
 	separator bool
 	condition ZedMenuCondition
 	enable    ZedMenuEnable
+	// A toggleable entry's check.
+	check     ZedMenuCheck
+}
+
+// Whether a toggleable entry shows its check: Zed's defaults for the
+// settings zed.v doesn't have yet, or zed.v's own state.
+enum ZedMenuCheck {
+	none
+	off
+	on
+	line_numbers
+	selection_menu
 }
 
 fn zed_unavailable(label string) ContextMenuItem {
@@ -115,6 +127,26 @@ const zed_selections_menu = [
 	ZedMenuEntry{ item: ContextMenuItem{ .move_lines_up, 'Move Line Up' }, shortcut: 'Alt+Up', separator: true },
 	ZedMenuEntry{ item: ContextMenuItem{ .move_lines_down, 'Move Line Down' }, shortcut: 'Alt+Down' },
 	ZedMenuEntry{ item: ContextMenuItem{ .duplicate_lines_down, 'Duplicate Selection' }, shortcut: 'Alt+Shift+Down' },
+]
+
+// The toolbar's Editor Controls menu from Zed's quick_action_bar.rs as it
+// shows without language servers. zed.v has Line Numbers, per tab as in
+// Zed, and the Selection Menu setting; the other entries show Zed's
+// defaults and report that they are not available yet.
+const zed_editor_controls_menu = [
+	ZedMenuEntry{ item: zed_unavailable('Minimap'), check: .off },
+	ZedMenuEntry{ item: zed_unavailable('Edit Predictions'), shortcut: 'Ctrl+Cmd+E', check: .on },
+	ZedMenuEntry{ item: zed_unavailable('Diagnostics'), separator: true, check: .on },
+	ZedMenuEntry{ item: zed_unavailable('Inline Diagnostics'), check: .off },
+	ZedMenuEntry{ item: ContextMenuItem{ .toggle_line_numbers, 'Line Numbers' }, shortcut: 'Cmd+;', separator: true,
+		check: .line_numbers },
+	ZedMenuEntry{ item: ContextMenuItem{ .toggle_selection_menu, 'Selection Menu' }, check: .selection_menu },
+	ZedMenuEntry{ item: zed_unavailable('Auto Signature Help'), check: .off },
+	ZedMenuEntry{ item: zed_unavailable('Inline Git Blame'), separator: true, check: .on },
+	ZedMenuEntry{ item: zed_unavailable('Column Git Blame'), shortcut: 'Alt+Cmd+G B', check: .off },
+	ZedMenuEntry{ item: zed_unavailable('Diff Against Default Branch'), check: .off },
+	ZedMenuEntry{ item: zed_unavailable('Vim Mode'), separator: true, check: .off },
+	ZedMenuEntry{ item: zed_unavailable('Helix Mode'), check: .off },
 ]
 
 // The tab's menu from Zed's pane.rs. Close shows no keybinding because its
@@ -175,7 +207,7 @@ const zed_project_menu = [
 
 // zed_menu_styled is whether the open menu has Zed's entries and style.
 fn (editor &Editor) zed_menu_styled() bool {
-	return editor.prompt in [.document_menu, .tab_menu, .project_menu, .selections_menu]
+	return editor.prompt in [.document_menu, .tab_menu, .project_menu, .selections_menu, .editor_controls_menu]
 }
 
 fn (editor &Editor) zed_menu_table_len() int {
@@ -183,6 +215,7 @@ fn (editor &Editor) zed_menu_table_len() int {
 		.tab_menu { zed_tab_menu.len }
 		.project_menu { zed_project_menu.len }
 		.selections_menu { zed_selections_menu.len }
+		.editor_controls_menu { zed_editor_controls_menu.len }
 		else { zed_document_menu.len }
 	}
 }
@@ -192,6 +225,7 @@ fn (editor &Editor) zed_menu_table_entry(at int) &ZedMenuEntry {
 		.tab_menu { &zed_tab_menu[at] }
 		.project_menu { &zed_project_menu[at] }
 		.selections_menu { &zed_selections_menu[at] }
+		.editor_controls_menu { &zed_editor_controls_menu[at] }
 		else { &zed_document_menu[at] }
 	}
 }
@@ -300,6 +334,21 @@ fn (editor &Editor) zed_menu_enabled(index int) bool {
 	return editor.prompt != .document_menu || !document.read_only || entry.item.command !in [.cut, .paste]
 }
 
+// zed_menu_checks is whether the open menu has toggleable entries, whose
+// labels follow a check's column.
+fn (editor &Editor) zed_menu_checks() bool {
+	return editor.prompt == .editor_controls_menu
+}
+
+fn (editor &Editor) zed_menu_checked(index int) bool {
+	return match editor.zed_menu_entry(index).check {
+		.none, .off { false }
+		.on { true }
+		.line_numbers { !editor.tabs[editor.active_tab].hide_line_numbers }
+		.selection_menu { !editor.selection_menu_hidden }
+	}
+}
+
 fn (editor &Editor) zed_menu_shortcut(index int) string {
 	return editor.zed_menu_entry(index).shortcut
 }
@@ -330,6 +379,7 @@ fn (mut editor Editor) zed_menu_layout() !ZedMenuLayout {
 	for index in 0 .. count {
 		item := editor.context_menu_item(index)
 		mut width := layout_width(editor.window.measure_ui_text(&item.label, zed_palette_text_size)!.width)
+		if editor.zed_menu_checks() { width += zed_menu_check_column }
 		shortcut := editor.zed_menu_shortcut(index)
 		if shortcut.len > 0 { width += zed_menu_key_gap + editor.zed_keystrokes_width(shortcut, zed_palette_key_size)! }
 		content = fmax(content, width)
@@ -352,7 +402,7 @@ fn (mut editor Editor) zed_menu_layout() !ZedMenuLayout {
 		if y + height > editor.height && y - height >= top_limit { y -= height }
 		x = fmax(0, fmin(x, editor.width - width))
 		y = fmax(top_limit, fmin(y, editor.height - height))
-	} else if editor.prompt == .selections_menu {
+	} else if editor.prompt in [.selections_menu, .editor_controls_menu] {
 		// The toolbar anchors the menu's top right corner below its button.
 		x = fmax(zed_menu_window_margin, fmin(editor.context_menu.x - width, editor.width - zed_menu_window_margin - width))
 		y = editor.context_menu.y
@@ -418,7 +468,16 @@ fn (mut editor Editor) draw_zed_context_menu() ! {
 		color := if enabled { theme.foreground } else { theme.text_placeholder }
 		item := editor.context_menu_item(index)
 		metrics := editor.window.measure_ui_text(&item.label, zed_palette_text_size)!
-		editor.window.draw_ui_text(&item.label, rect.x + zed_menu_inset, top + zed_text_offset(zed_menu_row_height,
+		mut label_x := rect.x + zed_menu_inset
+		if editor.zed_menu_checks() {
+			// A toggleable entry's check, or its empty column, comes first.
+			if editor.zed_menu_checked(index) {
+				editor.window.draw_ui_icon(.check, label_x + zed_menu_check_left, top + (zed_menu_row_height - 14) / 2, 14,
+					theme.accent)!
+			}
+			label_x += zed_menu_check_column
+		}
+		editor.window.draw_ui_text(&item.label, label_x, top + zed_text_offset(zed_menu_row_height,
 			metrics.height), zed_palette_text_size, color)!
 		shortcut := editor.zed_menu_shortcut(index)
 		if shortcut.len > 0 {
@@ -533,18 +592,22 @@ fn (mut editor Editor) hover_zed_context_menu() {
 	editor.needs_redraw = true
 }
 
-// The Selection Controls menu's top right corner is 10 points right of its
-// button's bottom right corner, as Zed's popover lands.
-const selections_menu_right = 10.0
+// The toolbar's menus put their top right corner 10 points right of their
+// button's bottom right corner, as Zed's popovers land.
+const toolbar_menu_right = 10.0
+// A toggleable entry's 14-point check sits a point into the row, 6
+// points before its label.
+const zed_menu_check_left = 1.0
+const zed_menu_check_column = 21.0
 
-// open_selections_menu opens Zed's Selection Controls menu below the
-// toolbar's button, which shows it open.
-fn (mut editor Editor) open_selections_menu() {
-	slot := 1
+// open_toolbar_menu opens Zed's Selection Controls or Editor Controls menu
+// below its toolbar button, which shows it open.
+fn (mut editor Editor) open_toolbar_menu(button ToolbarButton) {
+	slot := editor.toolbar_slot(button)
 	button_right := editor.toolbar_icon_x(slot) - 4 + 22
 	button_bottom := editor.toolbar_top() + toolbar_icon_top - 4 + 22
 	editor.mouse_selection = MouseSelection{}
-	editor.context_menu = ContextMenu{ x: button_right + selections_menu_right, y: button_bottom, selected: -1 }
-	editor.begin_prompt(.selections_menu, ''.to_owned())
+	editor.context_menu = ContextMenu{ x: button_right + toolbar_menu_right, y: button_bottom, selected: -1 }
+	editor.begin_prompt(if button == .settings { PromptKind.editor_controls_menu } else { .selections_menu }, ''.to_owned())
 	editor.context_menu.selected = -1
 }

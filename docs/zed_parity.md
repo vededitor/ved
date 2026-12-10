@@ -147,8 +147,15 @@ run as their shortcuts do, with Zed's keybindings beside them (arrows as
 icons). zed.v has no syntax-tree selection, diagnostics, Git hunks or
 agent yet, so Expand and Shrink Selection and Next and Previous Problem
 report that, Add to Agent Thread is disabled without a selection, and the
-hunk entries are disabled, as Zed's are without hunks. The others report
-that they are not available yet.
+hunk entries are disabled, as Zed's are without hunks. Editor Settings
+opens Zed's Editor Controls menu the same way, as it shows without
+language servers, each entry after a 14-point accent check column: Line
+Numbers toggles the tab's line numbers, as Zed's does for its editor,
+and Selection Menu toggles the Selections button, whose place the buttons
+to its left then take. Minimap, Edit Predictions, Diagnostics, Inline
+Diagnostics, Auto Signature Help, the Git blame and diff entries, Vim and
+Helix Mode show Zed's default checks and report that they are not
+available yet. Inline Assist reports that it is not available.
 
 On macOS, Find opens Zed's buffer search bar as a second toolbar row, 6
 points below the breadcrumbs and 32 points tall, which moves the text down

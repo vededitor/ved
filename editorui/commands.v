@@ -165,6 +165,7 @@ enum EditorCommand {
 	select_next_occurrence
 	add_cursor_above
 	add_cursor_below
+	toggle_selection_menu
 	copy
 	copy_and_trim
 	// A Zed action zed.v doesn't have yet, named by its menu item.
@@ -743,6 +744,7 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		.select_all { editor.tabs[active].document.select_all() }
 		.select_next_occurrence { editor.select_next_occurrence()! }
 		.add_cursor_above, .add_cursor_below { editor.add_selection_vertically(command == .add_cursor_below)! }
+		.toggle_selection_menu { editor.selection_menu_hidden = !editor.selection_menu_hidden }
 		.copy_path, .copy_relative_path {
 			editor.copy_path(command == .copy_relative_path) or { editor.report(err.msg()) }
 			return
