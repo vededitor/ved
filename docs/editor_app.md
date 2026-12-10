@@ -9,7 +9,7 @@ with `-ownership` enabled.
 
 On macOS, install the Apple Command Line Tools. On Linux, install X11 or
 XWayland, OpenGL/EGL, Cairo, Pango, fonts, and the X11 and GL development
-headers that UI2's window backend compiles against.
+headers that V UI's window backend compiles against.
 
 ```sh
 make
@@ -37,14 +37,14 @@ make V_COMPILER="$PWD/build/toolchain/v/v"
 ```
 
 The build uses Clang on macOS and `cc` on Linux; `CC` selects another compiler.
-TinyCC cannot compile UI2's Objective-C window backend. The ownership-checked
-editor imports latest upstream UI2 directly, so the build produces one
+TinyCC cannot compile V UI's Objective-C window backend. The ownership-checked
+editor imports latest upstream V UI directly, so the build produces one
 executable. V can build its ownership checker on first use if the selected
-compiler was built without `-d ownership`. [UI2 window host](#ui2-window-host)
+compiler was built without `-d ownership`. [V UI window host](#v-ui-window-host)
 
 `zed-editor --render out.png` draws one frame offscreen without opening a
 window. Add `--render-scale 2` to rasterize at a Retina backing scale, the
-size UI2 presents on such displays.
+size V UI presents on such displays.
 
 Build scripts retain a usable `TMPDIR`; a missing or inaccessible temporary
 directory falls back to `build/tmp` inside the repository.
@@ -894,9 +894,9 @@ edge of the longest visible line. If you scroll down to shorter lines, you
 can still pan back to the left.
 
 macOS uses Quartz and Core Text. Linux uses Cairo and Pango. Both use native font
-fallback. UI2 presents the finished raster; see [UI2 window host](#ui2-window-host).
+fallback. V UI presents the finished raster; see [V UI window host](#v-ui-window-host).
 
-Clipboard operations use the platform clipboard through UI2. Failed, unsupported or timed-out
+Clipboard operations use the platform clipboard through V UI. Failed, unsupported or timed-out
 transfers are recoverable input events. Only one paste request can be pending;
 editing, navigation or changing document/prompt cancels its destination. The
 response is drained before another request can start, so delayed text cannot
@@ -972,23 +972,23 @@ obtains confirmation before replacing it. ACLs and extended attributes are not
 copied. The Windows atomic-replacement attachment remains an explicit
 error-returning placeholder.
 
-## UI2 window host
+## V UI window host
 
-UI2 owns the desktop window, its event loop, keyboard and pointer input, the
+V UI owns the desktop window, its event loop, keyboard and pointer input, the
 clipboard and the title, as it does for Witty and Vox. The editor still draws
 every pixel with the existing Core Text or Pango renderer. That keeps text
 shaping, metrics and colors identical to the `--render` output and the
-reference captures. The editor does not draw any UI2 widgets yet.
+reference captures. The editor does not draw any V UI widgets yet.
 
 | Part | Role |
 | --- | --- |
-| Upstream UI2 | Window, event loop, input, clipboard, title, surface image and timers |
-| `editorhost/` | Ownership-checked: runs the UI2 window, converts its input to editor events, schedules editor work and presents frames |
+| Upstream V UI | Window, event loop, input, clipboard, title, surface image and timers |
+| `editorhost/` | Ownership-checked: runs the V UI window, converts its input to editor events, schedules editor work and presents frames |
 | `editorplatform` hosted raster | Draws at the window's backing scale and keeps the AppKit sheets, panels and Finder services |
 
-UI2 runs with its custom renderer (`-d ui2_custom_rendering`) on every
+V UI runs with its custom renderer (`-d ui_custom_rendering`) on every
 platform. Each editor frame is copied as premultiplied RGBA into a Sokol stream
-image and drawn as a full-window UI2 surface, one texel per framebuffer pixel.
+image and drawn as a full-window V UI surface, one texel per framebuffer pixel.
 With gg's frame recorder on the OpenGL backend, a captured 2× frame matched
 `zed-editor --render out.png --render-scale 2` exactly, except for the caret
 when the blink phase differed. The Metal backend uses the same copy pipeline and
@@ -1000,11 +1000,11 @@ display unconverted. This matches Zed 1.31.0, which sets Display P3 only when
 `use_display_p3` is enabled; the default is `false`. The previous AppKit host
 drew a color-managed sRGB image.
 
-Editor work runs from UI2's input filter and from a 30 ms tick (16 ms while a
+Editor work runs from V UI's input filter and from a 30 ms tick (16 ms while a
 button is held). On macOS the tick runs from the main run loop, never inside
-UI2's frame build, so the Open and Save panels and the confirmation sheet can
+V UI's frame build, so the Open and Save panels and the confirmation sheet can
 run their nested event loops. Frames drawn while one is open show the last
-raster. On Linux the tick runs before the next UI2 frame.
+raster. On Linux the tick runs before the next V UI frame.
 
 Input keeps the previous hosts' key identities and text semantics. Shortcuts
 and function keys arrive as keys without text. Typed text arrives as committed
@@ -1013,7 +1013,7 @@ unscaled trackpad deltas. On X11 the host counts clicks itself, within 400 ms an
 five pixels. Window-close requests are cancelled first and handed to the
 editor's save, discard and cancel flow.
 
-Known gaps in UI2's Sokol backends:
+Known gaps in V UI's Sokol backends:
 
 - No input-method composition. Japanese, Chinese and Korean input methods, the
   macOS emoji picker and X11 XIM do not reach the editor. Dead keys still
@@ -1023,20 +1023,20 @@ Known gaps in UI2's Sokol backends:
   layout, is not seen. The X11 test binds its characters before it launches the
   editor.
 - Without an X11 display, the editor reports the error and suggests `--render`
-  before UI2 starts, because Sokol cannot recover from it.
+  before V UI starts, because Sokol cannot recover from it.
 
-UI2 is written for V's value semantics, and its `v.mod` declares
+V UI is written for V's value semantics, and its `v.mod` declares
 `value_semantics: true`. An `-ownership` program imports such a module like the
 standard library: its bodies are not checked for moves, and its allocations are
 left to the garbage collector. The editor's own modules keep every ownership
-check. An owned value passed to UI2 by value is moved, as with standard library
+check. An owned value passed to V UI by value is moved, as with standard library
 calls. This needs V at `e83d5a08` or later; earlier compilers cannot read the
-field and checked UI2 as project code.
+field and checked V UI as project code.
 
-`scripts/install_ui2.sh` follows upstream UI2's default branch on every build,
-like the managed V checkout, under `build/ui2-modules`. The build prints the
-revision it used. Set `ZED_UI2_SOURCE` to fetch from another repository;
-`~/.vmodules` is not used.
+`scripts/install_ui.sh` follows upstream V UI's default branch on every build,
+like the managed V checkout, under `build/ui-modules`. The build prints the
+revision it used. Set `ZED_UI_SOURCE` (or the older `ZED_UI2_SOURCE`)
+to fetch from another repository; `~/.vmodules` is not used.
 
 The direct import was validated with unmodified V 0.5.3 at
 `1d070e41186f55caa11856ec8440d72eba47e2f5`, built with `-prod -d ownership`,
@@ -1065,7 +1065,7 @@ workspace, editor and project contracts remain available independently.
 | --- | --- |
 | Buffer and document state | `Document implements Owned` uniquely contains `textbuffer.Buffer` |
 | Native window and rendering resources | `Window implements Owned, Drop`; moving transfers the one cleanup obligation |
-| UI2-hosted raster | The hosted `Window` owns its queued events; `editorhost` owns the `Editor` for the window's lifetime |
+| V UI-hosted raster | The hosted `Window` owns its queued events; `editorhost` owns the `Editor` for the window's lifetime |
 | Application | `Editor implements Owned` owns its window, project tree, and the document in each tab |
 | File descriptor | `FileDescriptor implements Owned, Drop`, with explicit close and idempotent cleanup |
 | Drawing / event handling / edits | Exclusive `mut` borrows; no native callback retains an `Editor` borrow |

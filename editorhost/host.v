@@ -12,7 +12,7 @@ import editorui
 import gg
 import sokol.sapp
 import time
-import ui2
+import ui
 
 const surface_id = 'zed-workspace'
 const light_background = u32(0xfafafa)
@@ -32,7 +32,7 @@ mut:
 	image_index  int = -1
 	image_width  int
 	image_height int
-	dispatcher   ui2.UiDispatcher
+	dispatcher   ui.UiDispatcher
 	buttons      u32
 	text         TextInput
 	wheel        WheelAccumulator
@@ -45,8 +45,8 @@ __global g_host = &Host(unsafe { nil })
 pub fn services() editorplatform.HostServices {
 	return editorplatform.HostServices{
 		set_title:      set_title
-		set_clipboard:  ui2.set_clipboard_text
-		clipboard_text: ui2.clipboard_text
+		set_clipboard:  ui.set_clipboard_text
+		clipboard_text: ui.clipboard_text
 	}
 }
 
@@ -65,10 +65,10 @@ pub fn run(editor editorui.Editor) ! {
 	background := if editor.window.prefers_dark_appearance() { dark_background } else { light_background }
 	mut host := &Host{ editor: editor, background: background }
 	g_host = host
-	ui2.on_window_ready(window_ready)
-	ui2.on_window_cleanup(window_cleanup)
-	ui2.set_window_event_filter(window_event)
-	ui2.run_window_with_options(ui2.WindowOptions{
+	ui.on_window_ready(window_ready)
+	ui.on_window_cleanup(window_cleanup)
+	ui.set_window_event_filter(window_event)
+	ui.run_window_with_options(ui.WindowOptions{
 		title:                'Zed V'
 		width:                width
 		height:               height
@@ -87,7 +87,7 @@ fn handle_action(_ string) {}
 fn window_ready(_ voidptr) {
 	mut host := g_host
 	if isnil(host) { return }
-	host.dispatcher = ui2.ui_dispatcher()
+	host.dispatcher = ui.ui_dispatcher()
 	$if macos {
 		host.editor.window.attach_native_window(sapp.macos_get_window()) or {
 			host.fail(err)
@@ -109,15 +109,15 @@ fn window_cleanup() {
 }
 
 // UI2 builds a frame before its render pass: hand over the latest raster.
-fn build_screen() ui2.Element {
-	bounds := ui2.bounds()
+fn build_screen() ui.Element {
+	bounds := ui.bounds()
 	mut host := g_host
 	mut background := light_background
 	if !isnil(host) {
 		background = host.background
 		if host.ready { host.upload() }
 	}
-	return ui2.screen(background, [ui2.opengl(surface_id, ui2.rect(0, 0, bounds.width, bounds.height))])
+	return ui.screen(background, [ui.opengl(surface_id, ui.rect(0, 0, bounds.width, bounds.height))])
 }
 
 fn (mut host Host) upload() {
@@ -126,7 +126,7 @@ fn (mut host Host) upload() {
 		host.fail(err)
 		return
 	}
-	mut ctx := ui2.immediate_gg_ctx()
+	mut ctx := ui.immediate_gg_ctx()
 	if isnil(ctx) { return }
 	if host.image_index < 0 || width != host.image_width || height != host.image_height {
 		host.release_image()
@@ -140,13 +140,13 @@ fn (mut host Host) upload() {
 	}
 	ctx.update_pixel_data(host.image_index, host.pixels.data)
 	image := ctx.get_cached_image_by_idx(host.image_index)
-	ui2.set_surface_image(surface_id, image.simg.id, width, height)
+	ui.set_surface_image(surface_id, image.simg.id, width, height)
 }
 
 fn (mut host Host) release_image() {
 	if host.image_index < 0 { return }
-	ui2.clear_surface_image(surface_id)
-	mut ctx := ui2.immediate_gg_ctx()
+	ui.clear_surface_image(surface_id)
+	mut ctx := ui.immediate_gg_ctx()
 	if !isnil(ctx) { ctx.remove_cached_image_by_idx(host.image_index) }
 	host.image_index = -1
 }
@@ -154,7 +154,7 @@ fn (mut host Host) release_image() {
 fn (mut host Host) fail(err IError) {
 	if host.failure.len == 0 { host.failure = err.msg() }
 	host.ready = false
-	ui2.quit()
+	ui.quit()
 }
 
 // Deliver queued input and advance the editor's timers. Never called from a
@@ -177,18 +177,18 @@ fn pump() {
 	}
 	if !host.editor.running {
 		host.ready = false
-		ui2.quit()
+		ui.quit()
 		return
 	}
-	if host.editor.window.frame_pending() { ui2.request_refresh() }
+	if host.editor.window.frame_pending() { ui.request_refresh() }
 }
 
 // Follow UI2's window size and backing scale.
 fn (mut host Host) sync_window() ! {
-	ctx := ui2.immediate_gg_ctx()
+	ctx := ui.immediate_gg_ctx()
 	if isnil(ctx) { return }
 	scale := f64(ctx.scale)
-	bounds := ui2.bounds()
+	bounds := ui.bounds()
 	width := bounds.width
 	height := bounds.height
 	if scale >= 1 && scale != host.editor.window.scale() {

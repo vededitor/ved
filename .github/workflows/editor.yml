@@ -14,7 +14,7 @@ on:
       - 'examples/editor_platform_probe/**'
       - 'scripts/*editor*.sh'
       - 'scripts/x11_bind_keysyms.c'
-      - 'scripts/install_ui2.sh'
+      - 'scripts/install_ui.sh'
       - 'scripts/select_v.sh'
       - 'scripts/update_v.sh'
       - 'v.mod'
@@ -41,7 +41,7 @@ jobs:
         run: bash scripts/update_v.sh
       - name: Check document and application native memory behavior
         run: bash scripts/test_editor_app_asan.sh
-      - name: Run document, rendering and live UI2/X11 integration checks
+      - name: Run document, rendering and live V UI/X11 integration checks
         run: xvfb-run -a bash scripts/test_editor_app.sh --x11
       - name: Retain rendered integration image
         if: always()
@@ -63,7 +63,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build current unmodified V
         run: bash scripts/update_v.sh
-      - name: Run document, native rendering and UI2 host checks
+      - name: Run document, native rendering and V UI host checks
         run: bash scripts/test_editor_app.sh
       - name: Check document and application native memory behavior
         run: bash scripts/test_editor_app_asan.sh

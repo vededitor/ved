@@ -4,11 +4,11 @@
 editor on macOS and Linux. The V controller consumes the same owned events and
 manages the same document on both hosts.
 
-## UI2-hosted raster
+## V UI-hosted raster
 
-The desktop editor runs in a UI2 window ([UI2 window host](../docs/editor_app.md#ui2-window-host)).
+The desktop editor runs in a V UI window ([V UI window host](../docs/editor_app.md#v-ui-window-host)).
 `hosted(width, height, services)` creates an offscreen raster with no OS window
-of its own. UI2 owns the window, input, clipboard and title:
+of its own. V UI owns the window, input, clipboard and title:
 
 - `push_event` queues owned events from the host; `poll` returns them in order.
 - `set_title`, `set_clipboard` and `request_clipboard` use the host's
@@ -17,10 +17,10 @@ of its own. UI2 owns the window, input, clipboard and title:
 - `set_scale` rasterizes at the window's backing scale. Layout stays in points.
 - `present` marks a frame ready. `copy_rgba` copies premultiplied RGBA rows,
   converting Cairo's native-endian ARGB on Linux.
-- On macOS, `attach_native_window` lends UI2's `NSWindow` to the Open and Save
+- On macOS, `attach_native_window` lends V UI's `NSWindow` to the Open and Save
   panels, confirmation sheets, appearance and title-bar color. The raster never
   closes that window.
-- `ensure_window_system` checks for an X11 display before UI2 opens a window.
+- `ensure_window_system` checks for an X11 display before V UI opens a window.
 
 `headless` rasters accept `set_scale` too, for `zed-editor --render-scale`.
 The windowed AppKit and X11 hosts below remain for the platform probe and its

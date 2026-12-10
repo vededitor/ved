@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Follow upstream UI2's default branch on every invocation, like the managed V
+# Follow upstream V UI's default branch on every invocation, like the managed V
 # checkout. The private checkout is ignored build output; ~/.vmodules is not used.
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-repository="${ZED_UI2_SOURCE:-https://github.com/vlang/ui2.git}"
-modules="${1:-$root/build/ui2-modules}"
-destination="$modules/ui2"
+repository="${ZED_UI_SOURCE:-${ZED_UI2_SOURCE:-https://github.com/vlang/ui.git}}"
+modules="${1:-$root/build/ui-modules}"
+destination="$modules/ui"
 
 mkdir -p "$modules"
 if [[ ! -d "$destination/.git" ]]; then
@@ -14,7 +14,7 @@ if [[ ! -d "$destination/.git" ]]; then
     git clone --quiet --depth 1 "$repository" "$destination"
 else
     if ! git -C "$destination" diff --quiet || ! git -C "$destination" diff --cached --quiet; then
-        printf 'The managed UI2 checkout has local changes: %s\n' "$destination" >&2
+        printf 'The managed V UI checkout has local changes: %s\n' "$destination" >&2
         exit 1
     fi
     if git -C "$destination" remote get-url origin >/dev/null 2>&1; then
