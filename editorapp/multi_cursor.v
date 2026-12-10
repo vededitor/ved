@@ -235,3 +235,54 @@ fn (mut d Document) restore_other_selections(key string, redo bool) {
 		}
 	}
 }
+
+// SelectionAnchors holds selections as text anchors, so they follow edits
+// made one selection at a time.
+pub struct SelectionAnchors {
+	anchors []tb.Anchor
+	cursors []tb.Anchor
+	ids     []int
+}
+
+pub fn (d &Document) anchor_selections(all &[]SelectionState) SelectionAnchors {
+	mut anchors := []tb.Anchor{cap: all.len}
+	mut cursors := []tb.Anchor{cap: all.len}
+	mut ids := []int{cap: all.len}
+	for selection in *all {
+		anchors << d.navigation_anchor(selection.anchor)
+		cursors << d.navigation_anchor(selection.cursor)
+		ids << selection.id
+	}
+	return SelectionAnchors{ anchors: anchors, cursors: cursors, ids: ids }
+}
+
+pub fn (d &Document) resolve_selections(anchored &SelectionAnchors) []SelectionState {
+	mut all := []SelectionState{cap: anchored.ids.len}
+	for index, id in anchored.ids {
+		all << SelectionState{
+			anchor: d.offset_for_anchor(&anchored.anchors[index])
+			cursor: d.offset_for_anchor(&anchored.cursors[index])
+			id: id
+		}
+	}
+	return all
+}
+
+// undo_depth is the number of transactions Undo can revert.
+pub fn (d &Document) undo_depth() int { return d.buffer.history.undo_stack.len }
+
+// group_edits_since merges the transactions after `depth` into one, whose
+// undo restores `before` and `before_others` and whose redo restores the
+// selections as they are now.
+pub fn (mut d Document) group_edits_since(depth int, before SelectionState, before_others &[]SelectionState) {
+	count := d.buffer.history.undo_stack.len - depth
+	if count <= 0 { return }
+	d.buffer.history.group_trailing(count - 1) or { return }
+	key := d.buffer.history.undo_stack.last().transaction.id.key()
+	mut entry := d.transaction_history[key] or { TransactionHistory{} }
+	entry.before = before
+	entry.after = SelectionState{ cursor: d.cursor, anchor: d.anchor, id: d.newest_id }
+	d.transaction_history[key] = entry
+	d.others_history[key] = OtherSelections{ before: before_others.clone(), after: d.others.clone() }
+	d.break_undo_group()
+}

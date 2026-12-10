@@ -28,8 +28,9 @@ fn check_editor_indentation() ! {
 	send(mut editor, `z`, platform.mod_control, ''.to_owned())
 	assert editor.document().text() == '    first\n    second'
 	send(mut editor, platform.key_end, 0, ''.to_owned())
+	// A file indented with spaces gets Zed's soft tab: spaces to the next stop.
 	send(mut editor, platform.key_tab, 0, ''.to_owned())
-	assert editor.document().text() == '    first\n    second\t'
+	assert editor.document().text() == '    first\n    second  '
 	send(mut editor, `n`, platform.mod_control, ''.to_owned())
 	send_bracket(mut editor, '{'.to_owned())!
 	send(mut editor, platform.key_enter, 0, ''.to_owned())

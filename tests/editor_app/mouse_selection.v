@@ -4,6 +4,7 @@ module main
 import editorapp
 import editorplatform as platform
 import editorui
+import os
 import time
 
 fn pointer_x(mut editor editorui.Editor, line &string, start int, end int) !f64 {
@@ -264,6 +265,7 @@ fn check_multiple_cursors() ! {
 		editor.frame()!
 		assert editor.document().selection_count() == 2 && editor.selection_occurrence_count() == 0
 		check_line_and_word_keys()!
+		check_line_commands_at_each_selection()!
 	}
 	println('editor integration: carets above and below, editing at each, and Select All Matches follow Zed')
 }
@@ -301,6 +303,36 @@ fn check_line_and_word_keys() ! {
 		assert editor.document().text() == '     beta\n     delta\n'
 	}
 	println('editor integration: Cmd and Alt with the arrows and Backspace follow Zed at one caret and at several')
+}
+
+// check_line_commands_at_each_selection runs line commands at every caret
+// as one undo step: comments and Tab per line, duplicates per caret, and
+// Delete Line once for carets on touching rows.
+fn check_line_commands_at_each_selection() ! {
+	$if macos {
+		path := os.join_path(os.temp_dir(), 'zed-v-lines-${os.getpid()}.rs')
+		text := 'fn a() {\n    one();\n    two();\n}\n'
+		os.write_file(path, text)!
+		defer { os.rm(path) or {} }
+		mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 359)!, 480, 359)!
+		editor.go_to_location(editorapp.FileLocation{ line: 2, column: 5 })
+		send(mut editor, platform.key_down, platform.mod_super | platform.mod_alt, '')
+		send(mut editor, `/`, platform.mod_super, '')
+		assert editor.document().text() == 'fn a() {\n    // one();\n    // two();\n}\n'
+		assert editor.document().selection_count() == 2
+		send(mut editor, `z`, platform.mod_super, '')
+		assert editor.document().text() == text && editor.document().selection_count() == 2
+		send(mut editor, platform.key_tab, 0, '')
+		assert editor.document().text() == 'fn a() {\n        one();\n        two();\n}\n'
+		send(mut editor, `z`, platform.mod_super, '')
+		send(mut editor, platform.key_down, platform.mod_alt | platform.mod_shift, '')
+		assert editor.document().text() == 'fn a() {\n    one();\n    one();\n    two();\n    two();\n}\n'
+		assert editor.document().selection_count() == 2
+		send(mut editor, `z`, platform.mod_super, '')
+		send(mut editor, `k`, platform.mod_super | platform.mod_shift, '')
+		assert editor.document().text() == 'fn a() {\n}\n' && editor.document().selection_count() == 1
+	}
+	println('editor integration: line commands run at every caret as one undo step')
 }
 
 // check_copy_and_trim follows Zed's Copy and Trim: the first line's

@@ -159,6 +159,8 @@ mut:
 	project_search    ProjectTextSearch
 	// Zed's Select Next state while Cmd+D adds selections.
 	select_next       ?SelectNextState
+	// The columns Alt+Cmd+Up and Down keep adding selections at.
+	vertical_goal     ?editorapp.SelectionRange
 	// The other occurrences of a single selection's text, in the whole
 	// buffer, for the scrollbar.
 	occurrences       SelectionOccurrences

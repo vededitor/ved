@@ -41,6 +41,7 @@ fn (mut editor Editor) multi_cursor_key(event &editorplatform.Event, key u64, mo
 		editor.add_selection_vertically(key == editorplatform.key_down)!
 		return true
 	}
+	editor.vertical_goal = none
 	if !editor.tabs[active].document.has_other_selections() { return false }
 	plain := modifiers & ~editorplatform.mod_shift == 0
 	match key {
@@ -81,6 +82,24 @@ fn (mut editor Editor) multi_cursor_key(event &editorplatform.Event, key u64, mo
 				return true
 			}
 		}
+		editorplatform.key_tab {
+			// Tab inserts a soft tab at each caret, or indents the lines of
+			// selections; Shift+Tab outdents.
+			if modifiers == 0 && editor.tabs[active].document.selections().all(it.anchor == it.cursor) {
+				document := &editor.tabs[active].document
+				all := document.selections()
+				ranges := all.map(it.range())
+				texts := all.map(document.tab_text_at(it.cursor))
+				editor.tabs[active].document.replace_selections_each(&ranges, &texts) or { editor.report(err.msg()) }
+				editor.changed()
+				return true
+			}
+			if modifiers in [u32(0), editorplatform.mod_shift] {
+				editor.run_command_at_each_selection(if modifiers == 0 { EditorCommand.indent_lines } else { EditorCommand.outdent_lines })!
+				editor.changed()
+				return true
+			}
+		}
 		editorplatform.key_enter {
 			if modifiers == 0 {
 				editor.newline_at_each_selection()
@@ -106,7 +125,17 @@ fn (mut editor Editor) multi_cursor_key(event &editorplatform.Event, key u64, mo
 		editor.changed()
 		return true
 	}
-	// Any other command acts on the newest selection.
+	// Commands that run at every selection keep them; any other command acts
+	// on the newest selection.
+	if modifiers & (cmd | editorplatform.mod_control) != 0 {
+		if command := shortcut_command(key, shift) {
+			if command in commands_at_each_selection { return false }
+		}
+	}
+	if key in [editorplatform.key_up, editorplatform.key_down] && modifiers & editorplatform.mod_alt != 0
+		&& modifiers & (cmd | editorplatform.mod_control) == 0 {
+		return false
+	}
 	editor.tabs[active].document.clear_other_selections()
 	return false
 }
@@ -271,8 +300,7 @@ fn (mut editor Editor) select_next_occurrence() ! {
 	if all.all(it.anchor == it.cursor) {
 		mut words := []editorapp.SelectionState{cap: all.len}
 		for selection in all {
-			editor.tabs[active].document.update_selection(selection.anchor, selection.cursor, false)
-			word := editor.word_at_caret()!
+			word := editor.surrounding_word(selection.cursor)
 			words << editorapp.SelectionState{ anchor: word.start, cursor: word.end, id: selection.id }
 		}
 		editor.tabs[active].document.set_selections(&words)
@@ -414,12 +442,16 @@ fn (mut editor Editor) add_selection_vertically(below bool) ! {
 	start := document.position(range.start)
 	end := document.position(range.end)
 	if start.row != end.row { return }
+	// Like Zed's stacked selections, the columns of the first selection stay
+	// the goal across short rows.
+	goal := editor.vertical_goal or { editorapp.SelectionRange{ start: start.column, end: end.column } }
+	editor.vertical_goal = goal
 	mut row := if below { end.row + 1 } else { start.row - 1 }
 	for row >= 0 && row < document.line_count() {
 		line_length := document.position(document.line_end(row)).column
-		if range.start == range.end || line_length >= end.column {
-			anchor_column := if edge.anchor <= edge.cursor { start.column } else { end.column }
-			cursor_column := if edge.anchor <= edge.cursor { end.column } else { start.column }
+		if goal.start == goal.end || line_length >= goal.end {
+			anchor_column := if edge.anchor <= edge.cursor { goal.start } else { goal.end }
+			cursor_column := if edge.anchor <= edge.cursor { goal.end } else { goal.start }
 			anchor := document.offset_at(row, imin(anchor_column, line_length))
 			cursor := document.offset_at(row, imin(cursor_column, line_length))
 			editor.tabs[active].document.add_selection(anchor, cursor)
@@ -630,3 +662,148 @@ fn (editor &Editor) carets_in_view(first int, last int) bool {
 // selection_occurrence_count is how many other occurrences of the selected
 // text the last frame marked, for tests.
 pub fn (editor &Editor) selection_occurrence_count() int { return editor.occurrences.ranges.len }
+
+// The commands that run at every selection, one selection or row block at a
+// time, from the bottom up, as one undo step. Line commands run once for
+// selections that share rows; moving and duplicating lines run once for
+// selections on touching rows, which move together.
+const commands_at_each_selection = [EditorCommand.toggle_comment, .indent_lines, .outdent_lines,
+	.convert_to_upper_case, .convert_to_lower_case, .convert_to_title_case, .convert_to_sentence_case,
+	.convert_to_opposite_case, .toggle_case, .convert_to_snake_case, .convert_to_kebab_case,
+	.convert_to_camel_case, .convert_to_pascal_case, .convert_to_base64, .convert_from_base64,
+	.delete_to_beginning_of_line, .delete_to_end_of_line, .transpose_characters, .delete_lines,
+	.join_lines, .join_lines_without_spaces, .move_lines_up, .move_lines_down, .duplicate_lines_up,
+	.duplicate_lines_down]
+
+const line_commands_at_each_selection = [EditorCommand.toggle_comment, .indent_lines, .outdent_lines]
+
+// Deleting and joining lines leave the selection the command leaves.
+const result_commands_at_each_selection = [EditorCommand.delete_lines, .join_lines, .join_lines_without_spaces]
+
+const block_commands_at_each_selection = [EditorCommand.move_lines_up, .move_lines_down, .duplicate_lines_up,
+	.duplicate_lines_down]
+
+struct SelectionGroup {
+mut:
+	first   int
+	last    int
+	start   int
+	end     int
+	members []int
+}
+
+fn (mut editor Editor) run_command_at_each_selection(command EditorCommand) ! {
+	active := editor.active_tab
+	all := editor.tabs[active].document.selections()
+	before := editorapp.SelectionState{ cursor: editor.tabs[active].document.cursor, anchor: editor.tabs[active].document.anchor,
+		id: all.filter(it.cursor == editor.tabs[active].document.cursor && it.anchor == editor.tabs[active].document.anchor)[0].id }
+	before_others := editor.tabs[active].document.other_selections()
+	defer { drop_owned(before_others) }
+	// Group the selections whose rows overlap, or touch for blocks.
+	lines := command in line_commands_at_each_selection
+	results := command in result_commands_at_each_selection
+	blocks := command in block_commands_at_each_selection || results
+	mut groups := []SelectionGroup{}
+	for index, selection in all {
+		range := selection.range()
+		document := &editor.tabs[active].document
+		first := document.position(range.start).row
+		mut last := document.position(range.end).row
+		if last > first && document.line_start(last) == range.end { last-- }
+		if groups.len > 0 {
+			// Moved lines keep touching rows together; duplicated ones don't.
+			moves := command in [EditorCommand.move_lines_up, .move_lines_down, .delete_lines]
+			reach := if moves { 1 } else if lines || blocks { 0 } else { -1 }
+			if first <= groups.last().last + reach {
+				groups[groups.len - 1].last = imax(groups.last().last, last)
+				groups[groups.len - 1].end = imax(groups.last().end, range.end)
+				groups[groups.len - 1].members << index
+				continue
+			}
+		}
+		groups << SelectionGroup{ first: first, last: last, start: range.start, end: range.end, members: [index] }
+	}
+	anchored := editor.tabs[active].document.anchor_selections(&all)
+	depth := editor.tabs[active].document.undo_depth()
+	mut moved := all.clone()
+	for group_index := groups.len - 1; group_index >= 0; group_index-- {
+		members := groups[group_index].members.clone()
+		group_start := groups[group_index].start
+		// A group of several selections covers its rows to the last's end.
+		group_end := imax(groups[group_index].end, editor.tabs[active].document.line_end(groups[group_index].last))
+		length := editor.tabs[active].document.len()
+		single := members.len == 1
+		selection := all[members[0]]
+		if single {
+			editor.tabs[active].document.update_selection(selection.anchor, selection.cursor, false)
+		} else {
+			editor.tabs[active].document.update_selection(group_start, group_end, false)
+		}
+		editor.run_command(command)!
+		if blocks {
+			// The block's selections move with it; the ones below follow the
+			// change in length.
+			shift := editor.tabs[active].document.selection_range().start - (if single { selection.range().start } else { group_start })
+			delta := editor.tabs[active].document.len() - length
+			for member in members {
+				moved[member] = if results {
+					editorapp.SelectionState{ anchor: editor.tabs[active].document.anchor, cursor: editor.tabs[active].document.cursor,
+						id: all[member].id }
+				} else {
+					editorapp.SelectionState{ anchor: all[member].anchor + shift, cursor: all[member].cursor + shift, id: all[member].id }
+				}
+			}
+			for later in group_index + 1 .. groups.len {
+				for member in groups[later].members {
+					moved[member] = editorapp.SelectionState{ anchor: moved[member].anchor + delta, cursor: moved[member].cursor + delta, id: moved[member].id }
+				}
+			}
+		}
+	}
+	if blocks {
+		editor.tabs[active].document.set_selections(&moved)
+	} else {
+		resolved := editor.tabs[active].document.resolve_selections(&anchored)
+		editor.tabs[active].document.set_selections(&resolved)
+	}
+	editor.tabs[active].document.group_edits_since(depth, before, &before_others)
+}
+
+// surrounding_word follows Zed's surrounding_word: the run of characters of
+// the stronger kind beside the offset, where words beat punctuation and
+// punctuation beats whitespace, within the line.
+fn (editor &Editor) surrounding_word(offset int) editorapp.SelectionRange {
+	document := &editor.tabs[editor.active_tab].document
+	row := document.position(offset).row
+	start := document.line_start(row)
+	line := document.line(row)
+	defer { drop_owned(line) }
+	column := offset - start
+	runes_before := line[..column].runes()
+	runes_after := line[column..].runes()
+	defer {
+		drop_owned(runes_before)
+		drop_owned(runes_after)
+	}
+	before := if runes_before.len > 0 { char_rank(runes_before.last()) } else { -1 }
+	after := if runes_after.len > 0 { char_rank(runes_after[0]) } else { -1 }
+	kind := imax(before, after)
+	if kind < 0 { return editorapp.SelectionRange{ start: offset, end: offset } }
+	mut first := column
+	for index := runes_before.len - 1; index >= 0 && char_rank(runes_before[index]) == kind; index-- {
+		first -= runes_before[index].length_in_bytes()
+	}
+	mut last := column
+	for ch in runes_after {
+		if char_rank(ch) != kind { break }
+		last += ch.length_in_bytes()
+	}
+	return editorapp.SelectionRange{ start: start + first, end: start + last }
+}
+
+// char_rank orders Zed's character kinds: whitespace, punctuation, word.
+fn char_rank(ch rune) int {
+	if editorapp.is_word_character(ch) { return 2 }
+	if ch == ` ` || ch == `\t` || ch == `\r` { return 0 }
+	return 1
+}

@@ -225,6 +225,16 @@ fn shortcut_command(key u64, shift bool) ?EditorCommand {
 fn (mut editor Editor) run_command(command EditorCommand) ! {
 	active := editor.active_tab
 	editor.status = ''
+	$if macos {
+		if command in commands_at_each_selection && editor.tabs[active].document.has_other_selections()
+			&& !editor.project.focused {
+			editor.run_command_at_each_selection(command)!
+			editor.focus_document()
+			editor.tabs[active].preferred_x = -1
+			editor.changed()
+			return
+		}
+	}
 	match command {
 		.open_path {
 			editor.open_file_or_folder()

@@ -59,6 +59,7 @@ fn (mut editor Editor) begin_mouse_selection(event &editorplatform.Event) ! {
 		}
 	}
 	editor.select_next = none
+	editor.vertical_goal = none
 	$if macos {
 		// Zed's multi-cursor modifier is Alt: Alt+click adds a caret.
 		if modifiers == editorplatform.mod_alt && mode == .character && event.x >= editor.text_view_left() {

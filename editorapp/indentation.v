@@ -213,8 +213,26 @@ pub fn (mut d Document) insert_tab() ! {
 	if d.has_selection() {
 		d.indent()!
 	} else {
-		d.insert('\t'.to_owned())!
+		d.insert(d.tab_text_at(d.cursor))!
 	}
+}
+
+// tab_text_at is what Tab inserts at a caret: a tab where the file indents
+// with tabs, or else Zed's soft tab, spaces up to the next tab stop.
+pub fn (d &Document) tab_text_at(offset int) string {
+	if d.prefers_tabs() { return '\t'.to_owned() }
+	width := d.indent_width()
+	text := &d.buffer.snapshot_value.visible_text
+	mut column := 0
+	for at in d.line_start(d.position(offset).row) .. offset {
+		ch := (*text)[at]
+		if ch == `\t` {
+			column += width - column % width
+		} else if ch & 0xc0 != 0x80 {
+			column++
+		}
+	}
+	return ' '.repeat(width - column % width)
 }
 
 pub fn (mut d Document) indent() ! {

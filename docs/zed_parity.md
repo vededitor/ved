@@ -329,8 +329,27 @@ Zed's Cancel does. Every selection is drawn with its caret, every caret's
 row gets the active line background unless a selection covers part of it,
 and the status bar sums them as Zed's does, as in `2:5 (2 selections, 2
 lines, 8 characters)`. The vertical scrollbar marks every caret and shows
-while one is out of sight. Other commands act on the newest selection and
+while one is out of sight. Toggle Comment, Indent and Outdent (and Tab
+and Shift+Tab over selections), the case and Base64 conversions, Delete to
+Beginning and End of Line, Transpose, Delete Line, Join Lines, and Move
+and Duplicate Line Up and Down run at every selection, from the bottom up,
+as one undo step that restores every selection. Line commands run once for
+selections sharing rows; moved and deleted lines take touching rows
+together, while each caret's line is duplicated on its own. Tab at carets
+inserts a soft tab at each. Other commands act on the newest selection and
 drop the others, where Zed would apply most of them at every selection.
+
+Cmd+D from a caret selects Zed's surrounding word: the run of the
+stronger kind of character on either side of the caret, words over
+punctuation over whitespace, so a caret after `{}` selects `{}`. Alt+Cmd+Up
+and Down keep the first selection's columns as their goal across short
+rows, as Zed's stacked selections do.
+
+Tab with an empty selection inserts Zed's soft tab, spaces up to the next
+tab stop, in a file indented with spaces, and a tab character in a file
+indented with tabs or not yet indented. Zed's `hard_tabs` setting is off
+except for Go, so a new file gets spaces there; zed.v infers it from the
+file instead.
 
 As in Zed, a single selection on one row that isn't only whitespace marks
 the other occurrences of its text in the buffer, ignoring case, in
