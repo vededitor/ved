@@ -15,6 +15,7 @@ set -euo pipefail
 # presses before the capture, such as "shift+down*2 shift+end". ZED_PARITY_MOUSE
 # moves the pointer to x,y in window points, as in "880,150", and
 # ZED_PARITY_CLICK=1 clicks there, and ZED_PARITY_CLICK=right right-clicks.
+# ZED_PARITY_MOUSE_THEN=x,y moves the pointer on after the click.
 cd "$(dirname "$0")/.."
 zed_app="${1:-build/macos-reference/Zed.app}"
 editor="${2:-build/zed-editor}"
@@ -74,7 +75,7 @@ capture() {
     local output="$1" delay="$2"
     shift 2
     DYLD_INSERT_LIBRARIES="$out/libmetalgrab.dylib" ZG_OUT="$output" ZG_DELAY="$delay" \
-        ZG_SIZE="$size" ZG_QUIT=1 ZG_APPEARANCE="${ZED_PARITY_APPEARANCE:-}" ZG_KEYS="${ZED_PARITY_KEYS:-}" ZG_MOUSE="${ZED_PARITY_MOUSE:-}" ZG_CLICK="${ZED_PARITY_CLICK:-}" "$@" 2>&1 | grep '^metalgrab:' || true
+        ZG_SIZE="$size" ZG_QUIT=1 ZG_APPEARANCE="${ZED_PARITY_APPEARANCE:-}" ZG_KEYS="${ZED_PARITY_KEYS:-}" ZG_MOUSE="${ZED_PARITY_MOUSE:-}" ZG_CLICK="${ZED_PARITY_CLICK:-}" ZG_MOUSE_THEN="${ZED_PARITY_MOUSE_THEN:-}" "$@" 2>&1 | grep '^metalgrab:' || true
     [[ -f "$output" ]] || { printf 'No capture written to %s\n' "$output" >&2; return 1; }
 }
 rm -f "$out/zed.png" "$out/zed-v.png"

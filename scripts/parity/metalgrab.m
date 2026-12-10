@@ -6,9 +6,9 @@
 //   "wait" pauses half a second and "space" types a space.
 //   ZG_MOUSE="x,y" moves the pointer to a point in window points, from the top
 //   left, two seconds before the capture; ZG_CLICK=1 also clicks there, and
-//   ZG_CLICK=right right-clicks. The views are then displayed, since Zed
-//   draws only while its display link runs, which macOS pauses for a window
-//   in the background.
+//   ZG_CLICK=right right-clicks; ZG_MOUSE_THEN="x,y" then moves it on. The
+//   views are then displayed, since Zed draws only while its display link
+//   runs, which macOS pauses for a window in the background.
 #import <AppKit/AppKit.h>
 #import <ImageIO/ImageIO.h>
 #import <Metal/Metal.h>
@@ -22,6 +22,20 @@ static id<CAMetalDrawable> grab_next(CAMetalLayer *layer, SEL sel) {
     if (layer.framebufferOnly) layer.framebufferOnly = NO;
     id<CAMetalDrawable> drawable = original_next(layer, sel);
     if (drawable) last_texture = drawable.texture;
+    return drawable;
+}
+
+// CAMetalDisplayLink hands GPUI its drawables through its updates rather
+// than nextDrawable, so the grabber records those too.
+static id<CAMetalDrawable> (*original_update_drawable)(id, SEL);
+
+static id<CAMetalDrawable> grab_update_drawable(id update, SEL sel) {
+    id<CAMetalDrawable> drawable = original_update_drawable(update, sel);
+    if (drawable) {
+        CAMetalLayer *layer = drawable.layer;
+        if (layer.framebufferOnly) layer.framebufferOnly = NO;
+        last_texture = drawable.texture;
+    }
     return drawable;
 }
 
@@ -59,6 +73,12 @@ static BOOL write_png(id<MTLTexture> texture, const char *path) {
     fprintf(stderr, "metalgrab: %s %lux%lu format %lu\n", ok ? "wrote" : "failed", (unsigned long)w,
             (unsigned long)h, (unsigned long)texture.pixelFormat);
     return ok;
+}
+
+// Other apps' windows can cover the captured one. macOS then reports it as
+// occluded and GPUI stops drawing, so the harness reports it as visible.
+static NSWindowOcclusionState grab_occlusion_state(NSWindow *window, SEL sel) {
+    return NSWindowOcclusionStateVisible;
 }
 
 static BOOL force_key;
@@ -155,9 +175,25 @@ static void post_key(NSString *spec) {
     }
 }
 
+// display_views draws the window now. GPUI's content view draws in
+// displayLayer: through the layer's nextDrawable, which the grabber sees;
+// its Metal display link hands out drawables the grabber never sees.
+// Sokol's view is a subview of the content view.
+static void display_views(void) {
+    NSView *content = main_window().contentView;
+    NSView *hit = [content hitTest:NSMakePoint(10, 10)];
+    for (NSView *view in @[content, hit ?: content]) {
+        [view.layer setNeedsDisplay];
+        [view setNeedsDisplay:YES];
+        [view displayIfNeeded];
+        if ([view respondsToSelector:@selector(displayLayer:)]) [(id)view displayLayer:view.layer];
+        if (view == hit) break;
+    }
+}
+
 // post_mouse moves the pointer over the window's content by calling its view
 // directly, as post_key does for keys.
-static void post_mouse(double x, double y) {
+static void post_mouse(double x, double y, BOOL may_click) {
     NSWindow *window = main_window();
     NSView *view = window.contentView;
     NSPoint point = NSMakePoint(x, view.bounds.size.height - y);
@@ -168,7 +204,7 @@ static void post_mouse(double x, double y) {
     NSView *target = [view hitTest:point] ?: view;
     [target mouseMoved:event];
     const char *click_setting = getenv("ZG_CLICK");
-    if (click_setting && *click_setting) {
+    if (may_click && click_setting && *click_setting) {
         BOOL right = strcmp(click_setting, "right") == 0;
         NSEventType down = right ? NSEventTypeRightMouseDown : NSEventTypeLeftMouseDown;
         NSEventType up = right ? NSEventTypeRightMouseUp : NSEventTypeLeftMouseUp;
@@ -178,6 +214,15 @@ static void post_mouse(double x, double y) {
                                             windowNumber:window.windowNumber context:nil eventNumber:0 clickCount:1
                                                 pressure:1];
             if (right) {
+                // GPUI reads the button from buttonNumber, which a synthesized
+                // right click leaves at 0, the left button.
+                CGEventRef copy = CGEventCreateCopy(click.CGEvent);
+                CGEventSetIntegerValueField(copy, kCGMouseEventButtonNumber, kCGMouseButtonRight);
+                NSEvent *numbered = [NSEvent eventWithCGEvent:copy];
+                CFRelease(copy);
+                fprintf(stderr, "metalgrab: right button %ld at %.1f,%.1f\n", (long)numbered.buttonNumber,
+                        numbered.locationInWindow.x, numbered.locationInWindow.y);
+                if (numbered.window == window || numbered.windowNumber == window.windowNumber) click = numbered;
                 if (type == down) [target rightMouseDown:click]; else [target rightMouseUp:click];
             } else {
                 if (type == down) [target mouseDown:click]; else [target mouseUp:click];
@@ -228,6 +273,14 @@ __attribute__((constructor)) static void install(void) {
     Method named = class_getClassMethod([NSPasteboard class], @selector(pasteboardWithName:));
     original_pasteboard_named = method_getImplementation(named);
     method_setImplementation(named, (IMP)grab_pasteboard_named);
+    Method occlusion = class_getInstanceMethod([NSWindow class], @selector(occlusionState));
+    method_setImplementation(occlusion, (IMP)grab_occlusion_state);
+    Class update_class = NSClassFromString(@"CAMetalDisplayLinkUpdate");
+    Method update_drawable = update_class ? class_getInstanceMethod(update_class, @selector(drawable)) : NULL;
+    if (update_drawable) {
+        original_update_drawable = (void *)method_getImplementation(update_drawable);
+        method_setImplementation(update_drawable, (IMP)grab_update_drawable);
+    }
     Method m = class_getInstanceMethod([CAMetalLayer class], @selector(nextDrawable));
     original_next = (void *)method_getImplementation(m);
     method_setImplementation(m, (IMP)grab_next);
@@ -250,9 +303,25 @@ __attribute__((constructor)) static void install(void) {
             [window setContentSize:NSMakeSize(w, h)];
             [window center];
         }
+        if (window) {
+            [NSNotificationCenter.defaultCenter postNotificationName:NSWindowDidChangeOcclusionStateNotification
+                                                              object:window];
+        }
         fprintf(stderr, "metalgrab: window %p content %.0fx%.0f scale %.1f\n", window,
                 window.contentView.bounds.size.width, window.contentView.bounds.size.height,
                 window.backingScaleFactor);
+    });
+    // A slow start can let the app apply its own window size after the
+    // resize, so resize once more if the size changed, before any input.
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)((delay - 3.5) * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        NSWindow *window = main_window();
+        int w = 0, h = 0;
+        if (!window || !size || sscanf(size, "%dx%d", &w, &h) != 2) return;
+        NSSize content = window.contentView.bounds.size;
+        if ((int)content.width == w && (int)content.height == h) return;
+        [window setContentSize:NSMakeSize(w, h)];
+        [window center];
+        fprintf(stderr, "metalgrab: resized again from %.0fx%.0f\n", content.width, content.height);
     });
     const char *keys = getenv("ZG_KEYS");
     const char *pointer = getenv("ZG_MOUSE");
@@ -291,18 +360,26 @@ __attribute__((constructor)) static void install(void) {
     BOOL moves = mouse && sscanf(mouse, "%lf,%lf", &mouse_x, &mouse_y) == 2;
     if (moves) {
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)((delay - 2) * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-            post_mouse(mouse_x, mouse_y);
+            post_mouse(mouse_x, mouse_y, YES);
             fprintf(stderr, "metalgrab: moved the pointer to %.0f,%.0f\n", mouse_x, mouse_y);
         });
+        // ZG_MOUSE_THEN moves the pointer on after the click, for example off
+        // a tab whose tooltip would cover the menu it opened.
+        double then_x = 0, then_y = 0;
+        const char *then = getenv("ZG_MOUSE_THEN");
+        if (then && sscanf(then, "%lf,%lf", &then_x, &then_y) == 2) {
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)((delay - 1.9) * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                post_mouse(then_x, then_y, NO);
+            });
+        }
     }
-    if (moves || (keys && *keys)) {
+    // Display the views even without input: a busy machine can leave the
+    // app's display link idle after the resize, so it would keep drawing at
+    // its first size.
+    {
         for (int i = 1; i <= 4; i++) {
             dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)((delay - 2 + i * 0.3) * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-                NSView *view = [main_window().contentView hitTest:NSMakePoint(10, 10)] ?: main_window().contentView;
-                [view.layer setNeedsDisplay];
-                [view setNeedsDisplay:YES];
-                [view displayIfNeeded];
-                if ([view respondsToSelector:@selector(displayLayer:)]) [(id)view displayLayer:view.layer];
+                display_views();
             });
         }
     }
