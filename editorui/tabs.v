@@ -110,6 +110,7 @@ fn (mut editor Editor) open_file(target string, allow_new bool, location ?editor
 	} else {
 		tab := editor.read_file_tab(target, allow_new)!
 		editor.insert_tab(tab, editor.tabs.len)
+		editor.adopt_search_buffer(editor.active_tab)
 		if location == none { editor.clamp_reopened_viewport() or {} }
 	}
 	if point := location { editor.go_to_location(point) }
@@ -253,7 +254,7 @@ fn (mut editor Editor) swap_tabs(index int, target int) {
 
 fn (mut editor Editor) close_tab(index int) {
 	editor.cancel_paste()
-	if editor.tabs[index].document.is_dirty() {
+	if editor.tab_dirty(index) {
 		editor.pending = .close_tab
 		editor.confirm_tab_close(index)
 		return
@@ -289,12 +290,12 @@ fn (mut editor Editor) close_tabs_to_left(keep int) {
 // close_clean_tabs closes the tabs without unsaved changes, as Zed's Close
 // Clean does. With every tab clean, that is Close All.
 fn (mut editor Editor) close_clean_tabs() {
-	if editor.tabs.all(!it.document.is_dirty()) {
+	if !editor.has_dirty_tab() {
 		editor.begin_close_tabs(.close_all_tabs, -1)
 		return
 	}
 	for index := editor.tabs.len - 1; index >= 0; index-- {
-		if !editor.tabs[index].document.is_dirty() { editor.remove_tab(index) }
+		if !editor.tab_dirty(index) { editor.remove_tab(index) }
 	}
 }
 
@@ -325,7 +326,7 @@ fn (mut editor Editor) advance_close_tabs() {
 	end := if action == .close_tabs_to_left { keep } else { editor.tabs.len }
 	// Defer removal until every dirty tab is resolved so Cancel keeps all buffers.
 	for index in editor.next_close_tab .. end {
-		if index == keep || !editor.tabs[index].document.is_dirty() { continue }
+		if index == keep || !editor.tab_dirty(index) { continue }
 		editor.next_close_tab = index + 1
 		editor.confirm_tab_close(index)
 		return
@@ -639,7 +640,7 @@ fn (mut editor Editor) draw_tabs() ! {
 		}
 		title := editor.tab_title(index)
 		defer { drop_owned(title) }
-		dirty := editor.tabs[index].document.is_dirty()
+		dirty := editor.tab_dirty(index)
 		warning := editor.tabs[index].document.disk_status() != .current
 		reserved := if dirty && warning { 61 } else if dirty || warning { 48 } else { tab_close_width }
 		editor.window.push_clip(editorplatform.Rect{ x: x, width: fmax(1, layout.width - reserved), height: tab_bar_height })!
@@ -706,7 +707,7 @@ fn (mut editor Editor) draw_fitted_tabs() ! {
 			}
 			document := &editor.tabs[index].document
 			warning := document.disk_status() != .current
-			if warning || document.is_dirty() {
+			if warning || editor.tab_dirty(index) {
 				color := if warning { theme.warning_color } else { theme.accent }
 				editor.window.fill_ellipse(editorplatform.Rect{ x: x + 8, y: 13, width: 6, height: 6 }, color)!
 			}

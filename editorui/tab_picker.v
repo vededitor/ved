@@ -97,7 +97,7 @@ fn (mut editor Editor) draw_tab_picker() ! {
 		label := &editor.tab_picker.candidates[id].text
 		name := os.file_name(*label)
 		defer { drop_owned(name) }
-		if kind == .tab_picker && editor.tabs[id].document.is_dirty() {
+		if kind == .tab_picker && editor.tab_dirty(id) {
 			mark := '•'
 			editor.window.draw_ui_text(&mark, left, y + 3, 13, editor.theme.accent)!
 		}

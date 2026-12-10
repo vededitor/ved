@@ -448,8 +448,8 @@ Files` with its hint and the five option buttons and their bindings, and a
 search without matches shows `No Results`, both centered in the body; the
 project panel marks no file then. The landing page's buttons fill its
 width: hovering one fills its 22-point row with the hover color, and a
-click toggles the filter row or the search option, as in Zed; Find and
-replace reports that project replace isn't available yet. Clicking a header, away from Open File,
+click toggles the filter row, the replace row or the search option, as in
+Zed. Clicking a header, away from Open File,
 folds its file to the header alone, with a right chevron and no sticky
 shadow; Collapse All, or Cmd+Shift+Enter, folds every file and becomes
 Expand All while any is folded. As in Zed, folding the selected match's
@@ -457,8 +457,26 @@ file selects all of it, which the status bar shows. A regex query that
 doesn't parse shows the bar's error row under the query and, as in Zed,
 starts no search, so the last results, title and landing page stay; the
 landing page's labels can then sit up to a point off Zed's, which rounds
-each one to device pixels. Include Ignored and replace aren't implemented
-yet. Linux keeps
+each one to device pixels.
+
+Cmd+Shift+H, the replace button or the landing page's Find and replace
+shows Zed's replace row 40 points below the query (after its error, before
+the filters): the replacement's input, as wide as the query's, with
+`Replace in project…`, then Replace Next, disabled while the search runs,
+and Replace All in the mode column. The keyboard moves to the replacement,
+and Tab cycles the query, the replacement and the filters, as Zed's
+cycle_field does. Editing the replacement doesn't search again. Enter
+there replaces the selected match and selects the next; Cmd+Enter replaces
+every match. As in Zed, the matches stay on their replacements. A file
+with a tab changes in the tab, keeping its selection on its text; the
+others change in the search tab, which holds them unsaved. The search tab
+counts as unsaved while those files or a file it shows with a tab are, as
+Zed's multibuffer does: it shows the dirty dot, Cmd+S on it saves them,
+and closing it or quitting asks to save. A new search keeps them, and
+opening such a file in a tab moves the change there. zed.v replaces a
+regex match with the text as it is, without Zed's `$1` capture groups.
+Include Ignored isn't implemented yet. Cmd+Shift+F on an open search tab
+returns the keyboard to the query from any field. Linux keeps
 zed.v's project search modal.
 
 On macOS, Go to Symbol in File (⌘⇧O) is Zed's outline view: the same

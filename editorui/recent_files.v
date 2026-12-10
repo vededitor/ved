@@ -19,6 +19,10 @@ fn (mut editor Editor) remember_recent_file(tab_index int) {
 }
 
 fn (mut editor Editor) save_tab(index int) ! {
+	if editor.tabs[index].project_search {
+		editor.save_search_buffers()!
+		return
+	}
 	first_save := !editor.tabs[index].document.has_saved_file()
 	$if macos {
 		before := editor.tabs[index].document.saved_file_identity()

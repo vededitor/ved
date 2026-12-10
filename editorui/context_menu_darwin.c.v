@@ -265,7 +265,7 @@ fn (editor &Editor) zed_menu_enabled(index int) bool {
 		.other_tabs { editor.tabs.len > 1 }
 		.tabs_left { target > 0 }
 		.tabs_right { target + 1 < editor.tabs.len }
-		.clean_tabs { editor.tabs.any(!it.document.is_dirty()) }
+		.clean_tabs { editor.has_clean_tab() }
 		.project_paste { editor.project_copy_source.entry.path.len > 0 }
 		.project_undo { editor.project.applied_changes > 0 }
 		.project_redo { editor.project.applied_changes < editor.project.changes.len }

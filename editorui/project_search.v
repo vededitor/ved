@@ -28,7 +28,7 @@ mut:
 	forwarding      bool
 	// Zed's filters: the row's include and exclude globs, whether it shows,
 	// whether the search keeps to open files, and which field the prompt
-	// edits (0 the query, 1 include, 2 exclude).
+	// edits (0 the query, 1 include, 2 exclude, 3 the replacement).
 	filters         bool
 	include         string
 	exclude         string
@@ -36,6 +36,9 @@ mut:
 	field           int
 	// The query of the results, which an invalid regex query leaves as is.
 	searched        string
+	// Zed's replace row and its text.
+	replace         bool
+	replacement     string
 	// The files whose excerpts are folded under their headers.
 	folded          []string
 	// The file the project panel last revealed for the selected match.
@@ -95,6 +98,11 @@ fn (mut editor Editor) reset_project_search() {
 	match editor.project_search.field {
 		1 { editor.project_search.include = editor.prompt_text.clone() }
 		2 { editor.project_search.exclude = editor.prompt_text.clone() }
+		3 {
+			// Editing the replacement doesn't search again.
+			editor.project_search.replacement = editor.prompt_text.clone()
+			return
+		}
 		else { editor.project_search.query = editor.prompt_text.clone() }
 	}
 	// Zed doesn't search for a query that doesn't parse; the results of the
@@ -106,14 +114,109 @@ fn (mut editor Editor) reset_project_search() {
 	editor.project_search.scroll = 0
 	editor.project_search.chosen = false
 	editor.project_search.folded = []string{}
-	// A new search reads files that changed on disk again.
-	editor.project_search.buffers = []SearchViewBuffer{}
+	// A new search reads files that changed on disk again, but keeps the
+	// replacements not yet saved.
+	editor.keep_unsaved_search_buffers()
 	editor.project_search.matches = []editorapp.ProjectTextMatch{}
 	editor.project_search.seen = map[string]bool{}
 	editor.project_search.next_tab = 0
 	editor.project_search.next_file = 0
 	editor.project_search.selected = 0
 	editor.status = ''
+}
+
+fn (mut editor Editor) keep_unsaved_search_buffers() {
+	for index := editor.project_search.buffers.len - 1; index >= 0; index-- {
+		if !editor.project_search.buffers[index].document.is_dirty() { editor.project_search.buffers.delete(index) }
+	}
+}
+
+// project_search_dirty reports whether the search tab holds replacements in
+// files no tab has open that aren't saved, as Zed's multibuffer is dirty.
+fn (editor &Editor) project_search_dirty() bool {
+	for index in 0 .. editor.project_search.buffers.len {
+		if editor.project_search.buffers[index].document.is_dirty() { return true }
+	}
+	for index in 0 .. editor.tabs.len {
+		if editor.search_shows_tab(index) && editor.tabs[index].document.is_dirty() { return true }
+	}
+	return false
+}
+
+// search_shows_tab reports whether the search results show a file the tab
+// has open, which Zed's search and the tab share as one buffer.
+fn (editor &Editor) search_shows_tab(index int) bool {
+	if editor.tabs[index].project_search || editor.project_search.matches.len == 0 { return false }
+	relative := editor.project_search_relative(&editor.tabs[index].document.path) or { return false }
+	defer { drop_owned(relative) }
+	for index_match in 0 .. editor.project_search.matches.len {
+		if editor.project_search.matches[index_match].path == relative { return true }
+	}
+	return false
+}
+
+// tab_dirty reports whether a tab has unsaved changes; the search tab's are
+// its buffers'.
+fn (editor &Editor) tab_dirty(index int) bool {
+	if editor.tabs[index].project_search { return editor.project_search_dirty() }
+	return editor.tabs[index].document.is_dirty()
+}
+
+fn (editor &Editor) has_dirty_tab() bool {
+	for index in 0 .. editor.tabs.len {
+		if editor.tab_dirty(index) { return true }
+	}
+	return false
+}
+
+fn (editor &Editor) has_clean_tab() bool {
+	for index in 0 .. editor.tabs.len {
+		if !editor.tab_dirty(index) { return true }
+	}
+	return false
+}
+
+// save_search_buffers saves the files the search tab changed, as saving
+// Zed's search multibuffer does, and returns how many it saved.
+fn (mut editor Editor) save_search_buffers() !int {
+	mut saved := 0
+	for index in 0 .. editor.tabs.len {
+		if editor.search_shows_tab(index) && editor.tabs[index].document.is_dirty() {
+			editor.save_tab(index)!
+			saved++
+		}
+	}
+	for index in 0 .. editor.project_search.buffers.len {
+		if !editor.project_search.buffers[index].document.is_dirty() { continue }
+		editor.project_search.buffers[index].document.save()!
+		saved++
+	}
+	return saved
+}
+
+// unsaved_search_buffer is the search tab's unsaved copy of a file.
+fn (editor &Editor) unsaved_search_buffer(relative &string) ?int {
+	for index in 0 .. editor.project_search.buffers.len {
+		if editor.project_search.buffers[index].path == *relative
+			&& editor.project_search.buffers[index].document.is_dirty() { return index }
+	}
+	return none
+}
+
+// adopt_search_buffer gives a newly opened tab the replacements the search
+// tab holds for its file, which Zed's tab and search share as one buffer.
+// They stay unsaved in the tab, and undo restores the file's text.
+fn (mut editor Editor) adopt_search_buffer(index int) {
+	if editor.project_search.buffers.len == 0 { return }
+	relative := editor.project_search_relative(&editor.tabs[index].document.path) or { return }
+	defer { drop_owned(relative) }
+	buffer := editor.unsaved_search_buffer(&relative) or { return }
+	text := editor.project_search.buffers[buffer].document.text()
+	defer { drop_owned(text) }
+	length := editor.tabs[index].document.len()
+	editor.tabs[index].document.replace_range(0, length, text.clone()) or { return }
+	editor.tabs[index].document.select_range(0, 0)
+	editor.project_search.buffers.delete(buffer)
 }
 
 // project_search_error is Zed's message for a regex query that doesn't
@@ -182,6 +285,12 @@ fn (mut editor Editor) search_next_project_candidate(query &string) bool {
 	// Only Search Open Files leaves the files no tab has open.
 	if editor.project_search.open_only && editor.project_search.filters { return true }
 	if !editor.project_search.included(&relative) { return true }
+	// A file with replacements not yet saved is searched as it is now.
+	if buffer := editor.unsaved_search_buffer(&relative) {
+		editor.project_search.buffers[buffer].document.search_project_buffer(&relative, query, project_search_limit,
+			mut editor.project_search.matches, editor.project_search_options)
+		return true
+	}
 	editorapp.search_project_file(&target, &relative, query, project_search_limit,
 		mut editor.project_search.matches, editor.project_search_options)
 	return true

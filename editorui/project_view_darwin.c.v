@@ -111,6 +111,8 @@ fn (mut editor Editor) deploy_search_view(root string, folder_label string) {
 		editor.activate_tab(index)
 		editor.record_navigation(origin)
 		query := if initial.len > 0 { initial.clone() } else { editor.project_search.query.clone() }
+		// Zed's deploy focuses the query, whichever field had the keyboard.
+		editor.project_search.field = 0
 		editor.begin_prompt(.project_search, query)
 		editor.project_search.results_focused = false
 		if initial.len > 0 || moved { editor.reset_project_search() }
@@ -163,6 +165,13 @@ fn (mut editor Editor) search_view_key(key u64, modifiers u32) bool {
 		editor.needs_redraw = true
 		return true
 	}
+	// In the replacement, Enter replaces the selected match and Cmd+Enter
+	// every match.
+	if key == editorplatform.key_enter && editor.project_search.field == 3 && !editor.project_search.results_focused
+		&& modifiers in [u32(0), editorplatform.mod_super] {
+		editor.replace_project_matches(modifiers == editorplatform.mod_super)
+		return true
+	}
 	// Cmd+Shift+Enter collapses or expands every file, as Zed's Toggle All
 	// Search Results does.
 	if key == editorplatform.key_enter && modifiers == editorplatform.mod_super | editorplatform.mod_shift {
@@ -195,10 +204,20 @@ fn (mut editor Editor) search_view_key(key u64, modifiers u32) bool {
 		return true
 	}
 	if key == editorplatform.key_tab && modifiers & ~editorplatform.mod_shift == 0 && !editor.project_search.results_focused {
-		if editor.project_search.filters {
-			step := if modifiers & editorplatform.mod_shift != 0 { 2 } else { 1 }
-			editor.focus_search_view_field((editor.project_search.field + step) % 3)
+		// Zed cycles the query, the replacement and the filters shown.
+		mut fields := [0]
+		if editor.project_search.replace { fields << 3 }
+		if editor.project_search.filters { fields << [1, 2] }
+		current := fields.index(editor.project_search.field)
+		if fields.len > 1 && current >= 0 {
+			step := if modifiers & editorplatform.mod_shift != 0 { fields.len - 1 } else { 1 }
+			editor.focus_search_view_field(fields[(current + step) % fields.len])
 		}
+		return true
+	}
+	// Cmd+Shift+H toggles the replace row, as Zed's Toggle Replace does.
+	if key == `h` && modifiers == editorplatform.mod_super | editorplatform.mod_shift {
+		editor.toggle_search_view_replace()
 		return true
 	}
 	// Zed's Alt+Cmd+C and Alt+Cmd+W toggle Match Case and Whole Word.
@@ -369,7 +388,26 @@ const search_view_filter_left = 9.0
 fn (editor &Editor) search_view_extent() f64 {
 	if !editor.search_view_active() { return 0 }
 	filters := if editor.project_search.filters { search_view_row_pitch } else { 0.0 }
-	return filters + editor.search_view_error_extent()
+	return filters + editor.search_view_replace_extent() + editor.search_view_error_extent()
+}
+
+// Zed's rows follow the query: its error, the replace row, the filters.
+fn (editor &Editor) search_view_replace_extent() f64 {
+	return if editor.project_search.replace { search_view_row_pitch } else { 0.0 }
+}
+
+// search_view_row_offset is how far a row's center is below the query's:
+// 1 the replace row, 2 the filters.
+fn (editor &Editor) search_view_row_offset(row int) f64 {
+	offset := search_view_row_pitch + editor.search_view_error_extent()
+	return if row == 2 { offset + editor.search_view_replace_extent() } else { offset }
+}
+
+// search_view_replace_input is the replacement's input, as wide as the
+// query's.
+fn (editor &Editor) search_view_replace_input() editorplatform.Rect {
+	input := editor.search_view_layout().input
+	return editorplatform.Rect{ ...input, y: input.y + editor.search_view_row_offset(1) }
 }
 
 // An invalid regex query adds Zed's error label under the query row, as
@@ -385,7 +423,7 @@ fn (editor &Editor) search_view_error_extent() f64 {
 fn (editor &Editor) search_view_filter_inputs() (editorplatform.Rect, editorplatform.Rect) {
 	input := editor.search_view_layout().input
 	width := (input.width - 8) / 2
-	top := input.y + search_view_row_pitch + editor.search_view_error_extent()
+	top := input.y + editor.search_view_row_offset(2)
 	include := editorplatform.Rect{ x: input.x, y: top, width: width, height: input.height }
 	exclude := editorplatform.Rect{ ...include, x: input.x + width + 8 }
 	return include, exclude
@@ -397,6 +435,7 @@ fn (editor &Editor) search_view_field_text(field int) string {
 	return match field {
 		1 { editor.project_search.include.clone() }
 		2 { editor.project_search.exclude.clone() }
+		3 { editor.project_search.replacement.clone() }
 		else { editor.project_search.query.clone() }
 	}
 }
@@ -410,11 +449,115 @@ fn (mut editor Editor) focus_search_view_field(field int) {
 	editor.prompt_text = match field {
 		1 { editor.project_search.include.clone() }
 		2 { editor.project_search.exclude.clone() }
+		3 { editor.project_search.replacement.clone() }
 		else { editor.project_search.query.clone() }
 	}
 	editor.prompt_cursor = editor.prompt_text.len
 	editor.prompt_selection_end = 0
 	editor.needs_redraw = true
+}
+
+// toggle_search_view_replace shows the replace row with the keyboard in
+// the replacement, or hides it and returns the keyboard to the query.
+fn (mut editor Editor) toggle_search_view_replace() {
+	editor.project_search.replace = !editor.project_search.replace
+	editor.focus_search_view_field(if editor.project_search.replace { 3 } else { 0 })
+}
+
+// draw_search_view_replace draws Zed's replace row: the replacement's input
+// under the query's, with Replace Next and Replace All in the mode column.
+fn (mut editor Editor) draw_search_view_replace(layout SearchBarLayout) ! {
+	theme := editor.theme
+	center := layout.center + editor.search_view_row_offset(1)
+	input := editor.search_view_replace_input()
+	editor.window.stroke_rounded_rect(input, search_input_radius, theme.border)!
+	text := editor.search_view_field_text(3)
+	defer { drop_owned(text) }
+	focused := editor.prompt == .project_search && !editor.project_search.results_focused && editor.project_search.field == 3
+	editor.draw_search_field(&text, focused, 'Replace in project…', theme.foreground, input.x + search_view_query_left,
+		center, input.width - search_view_query_left - 5, false)!
+	// Replace Next waits for the search to finish.
+	editor.draw_search_button(.replace_next, layout.modes_left, center, false, !editor.project_search_pending())!
+	editor.draw_search_button(.replace_all, layout.modes_left + search_button_pitch, center, false, true)!
+}
+
+// replace_project_matches replaces the selected match and selects the
+// next, or every match, as Zed's Replace Next and Replace All do. Files
+// with a tab change there; the others change in the search tab, which
+// holds them unsaved until it saves them.
+fn (mut editor Editor) replace_project_matches(all bool) {
+	count := editor.project_search.matches.len
+	if count == 0 || editor.project_search.searched.len == 0 { return }
+	if !all && editor.project_search_pending() { return }
+	query := editor.project_search.searched.clone()
+	replacement := editor.project_search.replacement.clone()
+	defer {
+		drop_owned(query)
+		drop_owned(replacement)
+	}
+	first := if all { 0 } else { editor.project_search.selected }
+	end := if all { count } else { first + 1 }
+	mut index := first
+	for index < end {
+		// The matches of one file, in order, replace as one edit.
+		path := editor.project_search.matches[index].path.clone()
+		mut last := index + 1
+		for last < end && editor.project_search.matches[last].path == path { last++ }
+		mut ranges := []editorapp.SelectionRange{}
+		for item in index .. last { ranges << editor.project_search.matches[item].range }
+		tab, buffer := editor.search_buffer(&path)
+		if tab >= 0 {
+			editor.tabs[tab].document.replace_ranges(&ranges, &replacement) or {
+				editor.report(err.msg())
+				return
+			}
+		} else {
+			editor.project_search.buffers[buffer].document.replace_ranges(&ranges, &replacement) or {
+				editor.report(err.msg())
+				return
+			}
+		}
+		editor.shift_project_matches(&path, &ranges, &replacement)
+		drop_owned(ranges)
+		drop_owned(path)
+		index = last
+	}
+	if !all { editor.select_search_view_match(1) }
+	editor.needs_redraw = true
+}
+
+// shift_project_matches keeps a file's matches on their text after the
+// ranges were replaced: as in Zed, a replaced match covers its replacement.
+fn (mut editor Editor) shift_project_matches(path &string, ranges &[]editorapp.SelectionRange, replacement &string) {
+	length := replacement.len
+	tab, buffer := editor.search_buffer(path)
+	for index in 0 .. editor.project_search.matches.len {
+		if editor.project_search.matches[index].path != *path { continue }
+		found := editor.project_search.matches[index].range
+		mut shift := 0
+		mut replaced := false
+		for range_index in 0 .. ranges.len {
+			range := ranges[range_index]
+			if range.start == found.start && range.end == found.end {
+				replaced = true
+				break
+			}
+			if range.start >= found.start { break }
+			shift += length - (range.end - range.start)
+		}
+		start := found.start + shift
+		end := if replaced { start + length } else { found.end + shift }
+		position := if tab >= 0 {
+			editor.tabs[tab].document.position(start)
+		} else {
+			editor.project_search.buffers[buffer].document.position(start)
+		}
+		editor.project_search.matches[index] = editorapp.ProjectTextMatch{
+			...editor.project_search.matches[index]
+			range: editorapp.SelectionRange{ start: start, end: end }
+			location: editorapp.FileLocation{ line: u32(position.row + 1), column: u32(position.column + 1) }
+		}
+	}
 }
 
 // toggle_search_view_filters shows or hides the filter row and searches
@@ -481,7 +624,8 @@ fn (mut editor Editor) draw_search_view_bar() ! {
 		layout.input.x + search_view_query_left, center, layout.options_left - layout.input.x - search_view_query_left, options.regex)!
 	editor.draw_search_button(.filter, layout.modes_left, center, editor.project_search.filters, true)!
 	if editor.project_search.filters { editor.draw_search_view_filters(layout)! }
-	editor.draw_search_button(.replace, layout.modes_left + search_button_pitch, center, false, true)!
+	editor.draw_search_button(.replace, layout.modes_left + search_button_pitch, center, editor.project_search.replace, true)!
+	if editor.project_search.replace { editor.draw_search_view_replace(layout)! }
 	divider := layout.divider
 	editor.window.fill_rect(editorplatform.Rect{ x: divider, y: center - 10, width: 1, height: 20 }, theme.border_variant)!
 	count := editor.project_search.matches.len
@@ -922,8 +1066,28 @@ fn (mut editor Editor) press_search_view_bar(x f64, y f64) ! {
 		editor.toggle_search_view_filters()
 		return
 	}
+	if in_search_button(x, y, layout.modes_left + search_button_pitch, center) {
+		editor.toggle_search_view_replace()
+		return
+	}
+	if editor.project_search.replace {
+		replace_center := center + editor.search_view_row_offset(1)
+		input := editor.search_view_replace_input()
+		if contains_point(input, x, y) {
+			editor.focus_search_view_field(3)
+			field := editorplatform.Rect{ ...input, x: input.x + search_view_query_left - 2 }
+			editor.press_prompt_input(field, search_query_size, x)!
+			return
+		}
+		for index in 0 .. 2 {
+			if in_search_button(x, y, layout.modes_left + index * search_button_pitch, replace_center) {
+				editor.replace_project_matches(index == 1)
+				return
+			}
+		}
+	}
 	if editor.project_search.filters {
-		filter_center := center + search_view_row_pitch
+		filter_center := center + editor.search_view_row_offset(2)
 		include, exclude := editor.search_view_filter_inputs()
 		for index, input in [include, exclude] {
 			if contains_point(input, x, y) {
@@ -1178,7 +1342,7 @@ pub fn (editor &Editor) search_tab_title() ?string {
 // Ignored.
 fn (mut editor Editor) draw_search_view_filters(layout SearchBarLayout) ! {
 	theme := editor.theme
-	center := layout.center + search_view_row_pitch
+	center := layout.center + editor.search_view_row_offset(2)
 	include, exclude := editor.search_view_filter_inputs()
 	placeholders := ['Include: e.g. src/**/*.rs', 'Exclude: e.g. vendor/*, *.lock']
 	for index, input in [include, exclude] {
@@ -1305,6 +1469,10 @@ fn (mut editor Editor) draw_search_view_empty() ! {
 	}
 }
 
+// search_tab_unsaved reports whether the search tab has unsaved changes,
+// for tests.
+pub fn (editor &Editor) search_tab_unsaved() bool { return editor.project_search_dirty() }
+
 // search_tab_options are the search tab's options, for tests.
 pub fn (editor &Editor) search_tab_options() editorapp.SearchOptions { return editor.project_search_options }
 
@@ -1328,7 +1496,7 @@ fn (mut editor Editor) press_search_landing(x f64, y f64) !bool {
 		if x >= layout.left && x < layout.left + layout.width && y >= top && y < top + search_landing_button_height {
 			match index {
 				0 { editor.toggle_search_view_filters() }
-				1 { editor.report('Replacing in the project is not available yet.') }
+				1 { editor.toggle_search_view_replace() }
 				else {
 					editor.project_search_options = toggled_search_options(editor.project_search_options,
 						[u64(`x`), `c`, `w`][index - 2])

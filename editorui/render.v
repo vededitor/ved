@@ -22,7 +22,7 @@ pub fn (mut editor Editor) frame() ! {
 	// The workspace keeps its coordinates below the title bar.
 	editor.window.push_origin(0, title_bar_band)!
 	active := editor.active_tab
-	title := editor.tab_title(active) + (if editor.tabs[active].document.is_dirty() { ' *' } else { '' })
+	title := editor.tab_title(active) + (if editor.tab_dirty(active) { ' *' } else { '' })
 	window_title := 'Zed V — ' + title
 	if !editor.window.is_headless() { editor.window.set_title(&window_title)! }
 	editor.draw_tabs()!

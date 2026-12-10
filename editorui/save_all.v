@@ -22,8 +22,8 @@ fn (mut editor Editor) start_save_all() {
 
 fn (mut editor Editor) advance_save_all() {
 	for index in editor.save_all.next_tab .. editor.tabs.len {
-		if !editor.tabs[index].document.is_dirty() { continue }
-		if editor.tabs[index].document.path.len == 0 {
+		if !editor.tab_dirty(index) { continue }
+		if editor.tabs[index].document.path.len == 0 && !editor.tabs[index].project_search {
 			editor.save_all.next_tab = index + 1
 			editor.activate_tab(index)
 			if editor.begin_save_as() {

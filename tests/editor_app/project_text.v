@@ -444,4 +444,67 @@ fn check_project_search_landing(root &string) ! {
 		editor.frame()!
 	}
 	println('editor integration: the project search landing page buttons toggle the filters and the search options')
+	check_project_search_replace(root)!
+}
+
+// check_project_search_replace follows Zed's project replace: Cmd+Shift+H
+// shows the replace row, Enter replaces the selected match and selects the
+// next, Cmd+Enter replaces every match, and the search tab holds the files
+// without a tab, unsaved, until Cmd+S saves them.
+fn check_project_search_replace(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'project search replace')
+		os.mkdir_all(project)!
+		closed := os.join_path(project, 'a.txt')
+		open := os.join_path(project, 'b.txt')
+		os.write_file(closed, 'cat dog cat\nconcat cat\n')!
+		os.write_file(open, 'one cat\n')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		editor.open_path(open.clone())!
+		send(mut editor, platform.key_end, 0, '')
+		find_project_text(mut editor, 'cat')
+		assert editor.project_match_paths() == ['a.txt', 'a.txt', 'a.txt', 'a.txt', 'b.txt']
+		send(mut editor, `h`, platform.mod_super | platform.mod_shift, '')
+		send(mut editor, 0, 0, 'cow')
+		editor.frame()!
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.search_tab_unsaved() && os.read_file(closed)! == 'cat dog cat\nconcat cat\n'
+		// Editing the replacement doesn't search again.
+		assert editor.project_match_paths().len == 5
+		// Tab moves from the replacement back to the query.
+		send(mut editor, platform.key_tab, 0, '')
+		query, _ := editor.search_tab_query()
+		assert query == 'cat'
+		send(mut editor, platform.key_tab, 0, '')
+		send(mut editor, platform.key_enter, platform.mod_super, '')
+		editor.frame()!
+		send(mut editor, `s`, platform.mod_super, '')
+		assert !editor.search_tab_unsaved()
+		assert os.read_file(closed)! == 'cow dog cow\nconcow cow\n'
+		assert os.read_file(open)! == 'one cow\n'
+		// The tab kept its caret at the line's end.
+		editor.open_path(open.clone())!
+		assert editor.document().text() == 'one cow\n' && editor.document().cursor == 7, '${editor.document().text()} ${editor.document().cursor} ${editor.document().path}'
+		// A file the search changed opens with the change, unsaved.
+		send(mut editor, `f`, platform.mod_super | platform.mod_shift, '')
+		settle_project_search(mut editor)
+		send(mut editor, platform.key_tab, 0, '')
+		send(mut editor, `a`, platform.mod_super, '')
+		send(mut editor, 0, 0, 'pig')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.search_tab_unsaved()
+		editor.open_path(closed.clone())!
+		assert editor.document().text() == 'pig dog cow\nconcow cow\n' && editor.document().is_dirty()
+		// Closing the search tab asks to save; Don't Save keeps the tab's edit.
+		send(mut editor, `f`, platform.mod_super | platform.mod_shift, '')
+		settle_project_search(mut editor)
+		send(mut editor, `w`, platform.mod_super, '')
+		assert editor.prompt == .confirm_discard
+		send(mut editor, `d`, 0, '')
+		assert editor.search_tab_title() == none
+		editor.open_path(closed.clone())!
+		assert editor.document().is_dirty() && os.read_file(closed)! == 'cow dog cow\nconcow cow\n'
+	}
+	println('editor integration: project replace replaces the selected match or every match and saves from the search tab')
 }

@@ -149,3 +149,36 @@ pub fn (mut d Document) replace_all(query &string, replacement &string, options 
 	d.apply_separate_edits(edits, SelectionState{ cursor: cursor, anchor: cursor })
 	return found.len
 }
+
+// replace_ranges replaces each range, sorted and apart, with the text as
+// one undo step, as Zed's project search replaces matches in a buffer. The
+// selection stays on the text it was on.
+pub fn (mut d Document) replace_ranges(ranges &[]SelectionRange, text &string) ! {
+	if d.read_only { return error('The document is read-only.') }
+	validate_document_text(text)!
+	if ranges.len == 0 { return }
+	normalized := tb.normalize_text(text)
+	defer { drop_owned(normalized) }
+	mut edits := []tb.TextEdit{}
+	for index in 0 .. ranges.len {
+		range := ranges[index]
+		d.validate_edit_range(range.start, range.end)!
+		edits << tb.TextEdit{ range: tb.Range[int]{ start: range.start, end: range.end }, text: normalized.clone() }
+	}
+	cursor := shift_past_ranges(d.cursor, ranges, normalized.len)
+	anchor := shift_past_ranges(d.anchor, ranges, normalized.len)
+	d.apply_separate_edits(edits, SelectionState{ cursor: cursor, anchor: anchor })
+}
+
+// shift_past_ranges moves an offset by the replacements before it; one
+// inside a replaced range moves to its replacement's end.
+fn shift_past_ranges(offset int, ranges &[]SelectionRange, length int) int {
+	mut shift := 0
+	for index in 0 .. ranges.len {
+		range := ranges[index]
+		if range.start >= offset { break }
+		if range.end > offset { return range.start + shift + length }
+		shift += length - (range.end - range.start)
+	}
+	return offset + shift
+}

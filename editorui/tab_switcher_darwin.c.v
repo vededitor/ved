@@ -123,7 +123,7 @@ fn (mut editor Editor) click_tab_switcher(x f64, y f64) {
 		tab := editor.tab_switcher.order[row]
 		original := editor.tab_switcher.original
 		editor.active_tab = if original < editor.tabs.len { original } else { editor.active_tab }
-		if editor.tabs.len <= 1 || editor.tabs[tab].document.is_dirty() {
+		if editor.tabs.len <= 1 || editor.tab_dirty(tab) {
 			editor.dismiss_prompt()
 			editor.close_tab(tab)
 			return

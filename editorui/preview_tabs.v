@@ -12,7 +12,7 @@ fn (mut editor Editor) promote_preview_tab(index int) {
 fn (mut editor Editor) replaceable_preview_tab() ?int {
 	for index in 0 .. editor.tabs.len {
 		if !editor.tabs[index].preview { continue }
-		if !editor.tabs[index].document.is_dirty() { return index }
+		if !editor.tab_dirty(index) { return index }
 		editor.promote_preview_tab(index)
 	}
 	return none

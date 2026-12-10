@@ -95,7 +95,17 @@ fn (mut editor Editor) dismiss_prompt() {
 
 fn (mut editor Editor) save_document() {
 	$if macos {
-		if editor.search_view_active() { return }
+		// Saving the search tab saves the files its replacements changed.
+		if editor.search_view_active() {
+			saved := editor.save_search_buffers() or {
+				editor.report(err.msg())
+				return
+			}
+			noun := if saved == 1 { 'file' } else { 'files' }
+			editor.report('Saved ${saved} ${noun}.')
+			if editor.pending != .none { editor.finish_pending() }
+			return
+		}
 	}
 	active := editor.active_tab
 	if editor.tabs[active].document.path.len == 0 {
