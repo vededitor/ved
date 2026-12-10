@@ -187,6 +187,16 @@ rows, Ctrl+Enter starts a line, and a pasted newline stays. zed.v doesn't
 draw the indent guides Zed's query editor shows. Other platforms' Find
 prompt keeps to one line.
 
+The bar keeps Zed's search history: up to 50 queries it searched for,
+where a query that extends the newest replaces it, so typing a word keeps
+one entry, and a regex that doesn't parse isn't kept. Up and Down recall
+the queries before and after the one reached, keeping the typed query as a
+draft that Down past the newest brings back, and an empty query recalls
+the one reached. In a query of several lines they step through the
+history only from its start or its end, and move between rows otherwise.
+The history outlives the bar. The project search tab's Up and Down still
+move between matches.
+
 As in Zed, the bar selects the match at or after the cursor as the query
 changes, Enter and Shift+Enter move to the next and previous match with
 wrapping, and Escape closes it, keeping the selection and the query for

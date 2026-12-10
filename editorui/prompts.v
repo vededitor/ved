@@ -192,7 +192,10 @@ fn (mut editor Editor) prompt_text_changed() {
 		.project_search { editor.reset_project_search() }
 		.new_project_file, .new_project_folder, .rename_project_entry { editor.update_project_name_feedback() }
 		.find {
-			if editor.search_bar_shown() && !editor.search_in_replace { editor.select_closest_search_match() }
+			if editor.search_bar_shown() && !editor.search_in_replace {
+				editor.select_closest_search_match()
+				editor.add_search_history()
+			}
 		}
 		.go_to_line {
 			// Zed's preview autoscrolls to the line, which counts as a scroll:
@@ -372,7 +375,12 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		// Up and Down move between the rows of a query over several lines.
 		if editor.search_bar_shown() && !editor.search_in_replace && modifiers == 0
 			&& key in [editorplatform.key_up, editorplatform.key_down] {
-			editor.move_search_query_row(if key == editorplatform.key_up { -1 } else { 1 })!
+			up := key == editorplatform.key_up
+			if editor.search_history_navigates(up) {
+				editor.step_search_history(up)
+			} else {
+				editor.move_search_query_row(if up { -1 } else { 1 })!
+			}
 			return
 		}
 	}

@@ -214,5 +214,44 @@ fn check_multiline_search_query() ! {
 	send(mut editor, 0, 0, 'y'.to_owned())
 	assert editor.search_text() == 'one\ntywo\nx'
 	send(mut editor, platform.key_escape, 0, ''.to_owned())
+	check_search_history()!
 	println('editor integration: the search bar query takes several lines and grows as in Zed')
+}
+
+// check_search_history follows Zed's buffer search history: typing a word
+// keeps one entry, Up and Down recall the queries around the current one,
+// and a query of several lines recalls only from its start or end.
+fn check_search_history() ! {
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 359)!, 760, 359)!
+	send(mut editor, 0, 0, 'cat dog\n'.to_owned())
+	send(mut editor, `f`, platform.mod_control, ''.to_owned())
+	send(mut editor, 0, 0, 'c'.to_owned())
+	send(mut editor, 0, 0, 'at'.to_owned())
+	send(mut editor, `a`, platform.mod_control, ''.to_owned())
+	send(mut editor, 0, 0, 'd'.to_owned())
+	send(mut editor, 0, 0, 'og'.to_owned())
+	send(mut editor, platform.key_up, 0, ''.to_owned())
+	assert editor.search_text() == 'cat' && editor.document().selected_text() == 'cat'
+	send(mut editor, platform.key_up, 0, ''.to_owned())
+	assert editor.search_text() == 'cat'
+	send(mut editor, platform.key_down, 0, ''.to_owned())
+	assert editor.search_text() == 'dog'
+	// The history outlives the bar.
+	send(mut editor, platform.key_escape, 0, ''.to_owned())
+	send(mut editor, `f`, platform.mod_control, ''.to_owned())
+	send(mut editor, platform.key_up, 0, ''.to_owned())
+	assert editor.search_text() == 'cat'
+	// In a query of several lines, Up moves a row until the start.
+	send(mut editor, platform.key_end, 0, ''.to_owned())
+	send(mut editor, platform.key_enter, platform.mod_control, ''.to_owned())
+	send(mut editor, 0, 0, 'd'.to_owned())
+	send(mut editor, platform.key_up, 0, ''.to_owned())
+	assert editor.search_text() == 'cat\nd'
+	// The new query is the newest entry, so Up from its start recalls the
+	// one before it.
+	send(mut editor, platform.key_home, 0, ''.to_owned())
+	send(mut editor, platform.key_up, 0, ''.to_owned())
+	assert editor.search_text() == 'dog', editor.search_text()
+	send(mut editor, platform.key_escape, 0, ''.to_owned())
+	println('editor integration: the search bar keeps a history that Up and Down recall, as in Zed')
 }

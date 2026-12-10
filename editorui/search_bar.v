@@ -143,6 +143,82 @@ fn (mut editor Editor) open_search_bar(initial string, replace bool) {
 	editor.search_bar_other = editor.tabs[editor.active_tab].replacement.clone()
 	if replace && seeded { editor.focus_search_field(true) }
 	editor.select_closest_search_match()
+	if seeded { editor.add_search_history() }
+}
+
+const search_history_limit = 50
+
+// add_search_history keeps a query the bar searched for, as Zed's
+// SearchHistory does with ReplacePreviousIfContains: a query that extends
+// the newest replaces it, so typing a word keeps one entry. A query that
+// doesn't parse isn't searched for, and isn't kept.
+fn (mut editor Editor) add_search_history() {
+	query := editor.search_bar_query()
+	if query.len == 0 {
+		drop_owned(query)
+		return
+	}
+	message := editor.search_query_error()
+	defer { drop_owned(message) }
+	if message.len > 0 {
+		drop_owned(query)
+		return
+	}
+	editor.search_history_draft = none
+	if editor.search_history.len > 0 && query.contains(editor.search_history.last()) {
+		editor.search_history[editor.search_history.len - 1] = query
+	} else {
+		if editor.search_history.len >= search_history_limit { editor.search_history.delete(0) }
+		editor.search_history << query
+	}
+	editor.search_history_selection = editor.search_history.len - 1
+}
+
+// search_history_navigates reports whether Up or Down steps through the
+// history, as Zed's should_navigate_history decides: always for a query
+// of one line, and for one of several only from its start or its end.
+fn (editor &Editor) search_history_navigates(up bool) bool {
+	if !editor.prompt_text.contains('\n') { return true }
+	offset := if editor.prompt_selection_end > 0 { editor.prompt_selection_end } else { editor.prompt_cursor }
+	return if up { offset == 0 } else { offset == editor.prompt_text.len }
+}
+
+// step_search_history recalls the previous or the next query, keeping what
+// was typed as a draft that Down past the newest brings back.
+fn (mut editor Editor) step_search_history(up bool) {
+	current := editor.prompt_text.clone()
+	defer { drop_owned(current) }
+	selection := editor.search_history_selection
+	mut target := ''
+	if up {
+		if current.len == 0 && selection >= 0 && selection < editor.search_history.len {
+			target = editor.search_history[selection].clone()
+		} else {
+			if selection < 0 || selection >= editor.search_history.len || editor.search_history[selection] != current {
+				editor.search_history_draft = current.clone()
+			}
+			previous := if selection >= 0 { selection - 1 } else { editor.search_history.len - 1 }
+			if previous < 0 || previous >= editor.search_history.len { return }
+			editor.search_history_selection = previous
+			target = editor.search_history[previous].clone()
+		}
+	} else {
+		if selection >= 0 && selection + 1 < editor.search_history.len {
+			editor.search_history_selection = selection + 1
+			target = editor.search_history[selection + 1].clone()
+		} else if draft := editor.search_history_draft {
+			editor.search_history_draft = none
+			target = draft.clone()
+		} else {
+			return
+		}
+	}
+	editor.prompt_text = target
+	editor.prompt_cursor = editor.prompt_text.len
+	editor.prompt_selection_start = 0
+	editor.prompt_selection_end = 0
+	editor.select_closest_search_match()
+	editor.needs_redraw = true
 }
 
 // toggle_search_replace shows the replace row with the keyboard in it, or
