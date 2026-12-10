@@ -373,12 +373,18 @@ fn (mut editor Editor) draw_zed_context_menu() ! {
 				height: 1 }, theme.border_variant)!
 		}
 		if top + zed_menu_row_height < list.y || top > list.y + list.height { continue }
-		if index == editor.context_menu.selected {
+		enabled := editor.context_menu_enabled(index)
+		// ListItem fills the selected row, or an enabled one under the
+		// pointer with ghost_element.hover.
+		hovered := enabled && editor.pointer_x >= left && editor.pointer_x < right && editor.pointer_y >= top
+			&& editor.pointer_y < top + zed_menu_row_height && editor.pointer_y >= list.y
+			&& editor.pointer_y < list.y + list.height
+		if index == editor.context_menu.selected || hovered {
 			starts := [left]
 			ends := [right]
-			editor.window.fill_selection(top, zed_menu_row_height, 4, &starts, &ends, theme.selection)!
+			color := if index == editor.context_menu.selected { theme.selection } else { theme.project_hover }
+			editor.window.fill_selection(top, zed_menu_row_height, 4, &starts, &ends, color)!
 		}
-		enabled := editor.context_menu_enabled(index)
 		color := if enabled { theme.foreground } else { theme.text_placeholder }
 		item := editor.context_menu_item(index)
 		metrics := editor.window.measure_ui_text(&item.label, zed_palette_text_size)!
@@ -487,4 +493,12 @@ fn (mut editor Editor) run_zed_project_command(command EditorCommand, target int
 		}
 		else { editor.run_command(command)! }
 	}
+}
+
+// hover_zed_context_menu follows the pointer over the menu: like Zed's,
+// an enabled entry under it takes over from the keyboard's selection.
+fn (mut editor Editor) hover_zed_context_menu() {
+	index := editor.zed_menu_entry_at(editor.pointer_x, editor.pointer_y) or { return }
+	if index >= 0 && editor.context_menu_enabled(index) { editor.context_menu.selected = -1 }
+	editor.needs_redraw = true
 }

@@ -319,7 +319,9 @@ edge but lays it out from the text's, or an em right of and a line below
 the caret, kept 8 points inside the window, at
 most three quarters of the window tall and scrolling beyond that. Its
 edges snap to device pixels as GPUI's quads do, halves rounding toward
-zero. Up without a selection selects the last enabled entry. Like Zed,
+zero. Up without a selection selects the last enabled entry. An enabled
+row under the pointer takes One's `ghost_element.hover` fill, and the
+pointer moving over one clears the keyboard's selection, as in Zed. Like Zed,
 opening it from the keyboard refreshes the breadcrumbs' outline symbols,
 and the tab bar keeps its buttons while it is open. Keybinding keys longer
 than one character start 2 points in, and one-character keys center

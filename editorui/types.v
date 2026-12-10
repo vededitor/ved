@@ -376,6 +376,9 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 		if event.kind == .mouse_move {
 			editor.track_tab_hover(event.x, event.y)
 			editor.track_pointer(event.x, event.y)
+			$if macos {
+				if editor.is_context_menu() && editor.zed_menu_styled() { editor.hover_zed_context_menu() }
+			}
 		} else if event.kind == .mouse_leave {
 			if editor.hovered_tab >= 0 || editor.gutter_hovered { editor.needs_redraw = true }
 			editor.hovered_tab = -1
