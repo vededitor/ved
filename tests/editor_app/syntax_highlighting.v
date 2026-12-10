@@ -492,6 +492,90 @@ fn check_shell_highlights(root &string) ! {
 	println('editor integration: shell highlights and the script run marker follow Zed')
 }
 
+// C and C++ follow Zed's highlight queries: directives and macros, types
+// in declarations, casts and qualified names, fields, functions, labels,
+// constants and literals.
+fn check_c_highlights(root &string) ! {
+	for source in [CSource{ name: 'highlights.c', text: '#include <stdio.h>\n#define MAX_SIZE 10\n#define SQUARE(x) ((x) * (x))\n#pragma once\ntypedef struct Point {\n    int x, y;\n    const char *name;\n} Point;\nenum Color { RED, GREEN = 2 };\nstatic size_t count = 0;\nint scale(Point *p, double factor) {\n    p->x = (int)(p->x * factor);\n    return SQUARE(p->y) + -1;\ndone:\n    goto done;\n}\n', checks: [
+		[0, 0, int(editorapp.SyntaxKind.keyword)],
+		[0, 9, int(editorapp.SyntaxKind.string_literal)],
+		[1, 8, int(editorapp.SyntaxKind.constant)],
+		[1, 17, int(editorapp.SyntaxKind.number)],
+		[2, 8, int(editorapp.SyntaxKind.function)],
+		[2, 23, int(editorapp.SyntaxKind.operator)],
+		[3, 8, int(editorapp.SyntaxKind.keyword)],
+		[4, 0, int(editorapp.SyntaxKind.keyword)],
+		[4, 15, int(editorapp.SyntaxKind.type_name)],
+		[5, 4, int(editorapp.SyntaxKind.type_name)],
+		[5, 8, int(editorapp.SyntaxKind.property)],
+		[5, 11, int(editorapp.SyntaxKind.property)],
+		[6, 10, int(editorapp.SyntaxKind.type_name)],
+		[6, 16, int(editorapp.SyntaxKind.property)],
+		[7, 2, int(editorapp.SyntaxKind.type_name)],
+		[8, 5, int(editorapp.SyntaxKind.type_name)],
+		[8, 13, int(editorapp.SyntaxKind.constant)],
+		[9, 7, int(editorapp.SyntaxKind.type_name)],
+		[9, 14, int(editorapp.SyntaxKind.plain)],
+		[10, 4, int(editorapp.SyntaxKind.function)],
+		[10, 10, int(editorapp.SyntaxKind.type_name)],
+		[10, 17, int(editorapp.SyntaxKind.plain)],
+		[10, 20, int(editorapp.SyntaxKind.type_name)],
+		[10, 27, int(editorapp.SyntaxKind.plain)],
+		[11, 5, int(editorapp.SyntaxKind.operator)],
+		[11, 7, int(editorapp.SyntaxKind.property)],
+		[11, 12, int(editorapp.SyntaxKind.type_name)],
+		[12, 11, int(editorapp.SyntaxKind.function)],
+		[12, 21, int(editorapp.SyntaxKind.property)],
+		[12, 26, int(editorapp.SyntaxKind.number)],
+		[13, 0, int(editorapp.SyntaxKind.attribute)],
+		[14, 9, int(editorapp.SyntaxKind.attribute)],
+	] }, CSource{ name: 'highlights.cpp', text: 'namespace geo {\ntemplate <typename T>\nclass Shape : public Base {\npublic:\n    explicit Shape(T size) : size_(size) {}\n    T size_;\n    static constexpr int MAX = 8;\n};\n}\nstd::vector<std::string> names;\nauto s = new geo::Shape<int>(3);\nbool ok = s != nullptr && true;\n', checks: [
+		[0, 0, int(editorapp.SyntaxKind.keyword)],
+		[0, 10, int(editorapp.SyntaxKind.namespace)],
+		[1, 9, int(editorapp.SyntaxKind.operator)],
+		[1, 19, int(editorapp.SyntaxKind.type_name)],
+		[2, 6, int(editorapp.SyntaxKind.type_name)],
+		[2, 14, int(editorapp.SyntaxKind.keyword)],
+		[2, 21, int(editorapp.SyntaxKind.type_name)],
+		[4, 13, int(editorapp.SyntaxKind.function)],
+		[4, 19, int(editorapp.SyntaxKind.type_name)],
+		[4, 21, int(editorapp.SyntaxKind.plain)],
+		[4, 29, int(editorapp.SyntaxKind.property)],
+		[5, 4, int(editorapp.SyntaxKind.type_name)],
+		[5, 6, int(editorapp.SyntaxKind.property)],
+		[6, 25, int(editorapp.SyntaxKind.property)],
+		[9, 0, int(editorapp.SyntaxKind.namespace)],
+		[9, 3, int(editorapp.SyntaxKind.punctuation)],
+		[9, 5, int(editorapp.SyntaxKind.type_name)],
+		[9, 17, int(editorapp.SyntaxKind.type_name)],
+		[9, 25, int(editorapp.SyntaxKind.plain)],
+		[10, 0, int(editorapp.SyntaxKind.type_name)],
+		[10, 9, int(editorapp.SyntaxKind.keyword)],
+		[10, 13, int(editorapp.SyntaxKind.namespace)],
+		[10, 18, int(editorapp.SyntaxKind.type_name)],
+		[10, 24, int(editorapp.SyntaxKind.type_name)],
+		[11, 15, int(editorapp.SyntaxKind.constant)],
+		[11, 26, int(editorapp.SyntaxKind.number)],
+	] }] {
+		path := os.join_path(*root, source.name)
+		os.write_file(path, source.text)!
+		document := editorapp.open_document(path.clone())!
+		mut highlights := editorapp.SyntaxHighlights{}
+		highlights.prepare(&document, document.line_count())
+		for check in source.checks {
+			kind := kind_at(&highlights, check[0], check[1])
+			assert int(kind) == check[2], '${source.name} row ${check[0]} column ${check[1]}: ${kind} in ${highlights.display_line(check[0])}'
+		}
+	}
+	println('editor integration: C and C++ highlights follow Zed captures')
+}
+
+struct CSource {
+	name   string
+	text   string
+	checks [][]int
+}
+
 // Rust follows Zed's highlight captures: functions, types, constants,
 // operators, punctuation, fields, parameters and attributes.
 fn check_rust_highlights(root &string) ! {

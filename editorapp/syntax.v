@@ -60,6 +60,8 @@ enum SourceLanguage {
 	css
 	diff
 	shell
+	c
+	cpp
 }
 
 struct QuotedRange implements Copy {
@@ -163,6 +165,19 @@ mut:
 	bash_heredoc_tabs bool
 	bash_continued    bool
 	bash_case         int
+	// C and C++: an open comment, a directive continued with `\`, a pragma
+	// whose argument continues, the bracket frames, and pending typedef,
+	// record, initializer and conditional state.
+	c_comment        bool
+	c_comment_start  int
+	c_directive      bool
+	c_preproc_call   bool
+	c_depth          int
+	c_frames         [32]u8
+	c_record         u8
+	c_typedef        bool
+	c_initializers   bool
+	c_ternary        bool
 }
 
 // Each tab caches syntax rows as drawing and navigation request them.
@@ -207,6 +222,8 @@ fn source_language(path &string) SourceLanguage {
 		'.css' { .css }
 		'.diff', '.patch' { .diff }
 		'.sh', '.bash', '.zsh' { .shell }
+		'.c', '.h' { .c }
+		'.cc', '.cpp', '.cxx', '.hpp', '.hh', '.hxx', '.c++', '.h++' { .cpp }
 		else { .plain }
 	}
 }
@@ -258,6 +275,9 @@ fn (mut highlights SyntaxHighlights) extend_lines(document &Document, end_row in
 		} else if highlights.language in [.javascript, .typescript] {
 			highlights.lines << js_line(&line, document.line_start(row), highlights.language == .typescript,
 				mut highlights.state, mut highlights.block_comments, mut highlights.quoted_ranges, mut tokens)
+		} else if highlights.language in [.c, .cpp] {
+			highlights.lines << c_line(&line, document.line_start(row), highlights.language == .cpp, mut highlights.state,
+				mut highlights.block_comments, mut highlights.quoted_ranges, mut tokens)
 		} else if highlights.language == .shell {
 			highlights.lines << bash_line(&line, document.line_start(row), row, mut highlights.state,
 				mut highlights.quoted_ranges, mut tokens)
@@ -404,7 +424,7 @@ fn is_keyword(word &string, language SourceLanguage) bool {
 		.vlang { *word in v_keywords }
 		.rust { *word in rust_keywords }
 		.json { *word in ['true', 'false', 'null'] }
-		.plain, .markdown, .python, .javascript, .typescript, .golang, .yaml, .css, .diff, .shell { false }
+		.plain, .markdown, .python, .javascript, .typescript, .golang, .yaml, .css, .diff, .shell, .c, .cpp { false }
 	}
 }
 
