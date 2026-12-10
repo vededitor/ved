@@ -72,7 +72,7 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | JSON | Keys, literals, punctuation, escapes; two-column guides; fold chevron | Matches for the fixture |
 | JavaScript, TypeScript | Tree-sitter captures, injected regex | Matches for the fixtures |
 | Go | Tree-sitter captures | Matches for the fixture |
-| YAML, CSS | Tree-sitter captures | Match for the fixtures |
+| YAML, CSS, Diff, Shell | Tree-sitter captures | Match for the fixtures; shell scripts show the run marker |
 | Python | Tree-sitter captures | Matches for the fixture; Zed's status bar also shows the active Python toolchain |
 | Glyph rasterization | GPUI glyph atlas | Matches: glyphs drawn through GPUI-style masks |
 | Icon rasterization | GPUI SVG sprites | Matches: icons drawn through GPUI-style masks |
@@ -172,6 +172,16 @@ color, plain values and `@media` queries the constant color, numbers the
 number color with units in the type color, colors `string.special`, and
 at-rules, `from`, `to` and `!important` the keyword color. As in Zed, a
 shorthand such as `14px/1.5` continues as a plain value after its number.
+
+Diffs use `punctuation.special` for `---`, `+++`, `+`, `-` and `..`, One's
+`diff.minus` and `diff.plus` for removed and added text, the label color
+for hunk locations and extended headers, and the constant color for
+commits. Shell scripts follow Zed's Bash query: command names use the
+function color and their arguments the string color, options starting
+with `-` the constant color, expansions `$`, `${...}` and `$(...)` the
+special punctuation, test operators and the shebang the keyword color, and
+case patterns `string.regex`. Like Zed, a script shows a run marker on its
+first line.
 
 Go follows Zed's query. Package names use `namespace`, which matches
 plain text in One Light but is brighter in One Dark. Types are found where
