@@ -1,0 +1,61 @@
+# Shared deb/rpm metadata. VERSION and PACKAGE_ARCH are expanded by nfpm.
+name: zed-v
+arch: ${PACKAGE_ARCH}
+platform: linux
+version: ${VERSION}
+version_schema: semver
+section: editors
+priority: optional
+maintainer: Zed V contributors <vededitor@users.noreply.github.com>
+description: |
+  Zed V is an ownership-checked V translation of the Zed editor.
+  This package installs the native desktop editor for Linux X11/XWayland.
+vendor: vededitor
+homepage: https://github.com/vededitor/ved
+license: GPL-3.0-or-later
+depends:
+  - libx11-6
+  - libxi6
+  - libxcursor1
+  - libxrandr2
+  - libgl1
+  - libegl1
+  - libcairo2
+  - libpango-1.0-0
+  - libpangocairo-1.0-0
+recommends:
+  - fonts-dejavu-core
+overrides:
+  rpm:
+    depends:
+      - libX11
+      - libXi
+      - libXcursor
+      - libXrandr
+      - mesa-libGL
+      - mesa-libEGL
+      - cairo
+      - pango
+contents:
+  - src: build/pkgroot/usr/bin/zed-editor
+    dst: /usr/bin/zed-editor
+    file_info:
+      mode: 0755
+  - src: build/pkgroot/usr/share/applications/zed-v.desktop
+    dst: /usr/share/applications/zed-v.desktop
+    file_info:
+      mode: 0644
+  - src: build/pkgroot/usr/share/icons/hicolor/1024x1024/apps/zed-v.png
+    dst: /usr/share/icons/hicolor/1024x1024/apps/zed-v.png
+    file_info:
+      mode: 0644
+  - src: build/pkgroot/usr/share/licenses/zed-v/LICENSE
+    dst: /usr/share/doc/zed-v/copyright
+    packager: deb
+    file_info:
+      mode: 0644
+  - src: build/pkgroot/usr/share/licenses/zed-v/LICENSE
+    dst: /usr/share/licenses/zed-v/LICENSE
+    packager: rpm
+    file_info:
+      mode: 0644

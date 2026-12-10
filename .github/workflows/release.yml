@@ -1,0 +1,213 @@
+name: Release
+
+# Builds installable Zed V packages for every supported platform.
+# Pushing a v* tag publishes a GitHub Release with all packages attached;
+# a manual run only builds the packages and keeps them as workflow artifacts.
+on:
+  push:
+    tags:
+      - 'v*'
+  pull_request:
+    paths:
+      - '.github/workflows/release.yml'
+      - 'packaging/**'
+      - 'scripts/package_linux.sh'
+      - 'scripts/package_macos.sh'
+      - 'docs/releases.md'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to package (defaults to v.mod)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  meta:
+    name: Package version
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Determine version
+        id: version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            version="${GITHUB_REF_NAME#v}"
+          elif [[ -n "$INPUT_VERSION" ]]; then
+            version="${INPUT_VERSION#v}"
+          else
+            version="$(sed -n "s/^[[:space:]]*version:[[:space:]]*'\([^']*\)'.*/\1/p" v.mod)"
+          fi
+          if [[ -z "$version" ]]; then
+            echo 'Cannot determine the package version.' >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Packaging Zed V $version"
+
+  linux:
+    name: Linux ${{ matrix.arch }}
+    needs: meta
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: amd64
+            nfpm_arch: x86_64
+            nfpm_sha256: 381db5efc5b65219f14b91aae0493577191ac399d1108abd5d1387a6ff900dd6
+            appimage_arch: x86_64
+            appimage_sha256: e8c1169c4af66c3184d7ee110713d4be04befe671fa358e2c1591ee840553b03
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+            nfpm_arch: arm64
+            nfpm_sha256: c28f963b7fca909f4cd26d2b3b0103bd091dcf528850e82bda9beb6ffd610a6d
+            appimage_arch: aarch64
+            appimage_sha256: d6a061996de690434996c2a523eafedd0a23780aaf02d69ce364537e71607e94
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    env:
+      V_COMPILER: ${{ github.workspace }}/build/toolchain/v/v
+      TMPDIR: ${{ github.workspace }}/build/tmp
+      VERSION: ${{ needs.meta.outputs.version }}
+      PACKAGE_ARCH: ${{ matrix.arch }}
+      APPIMAGE_ARCH: ${{ matrix.appimage_arch }}
+      NFPM_VERSION: '2.49.1'
+      NFPM_ARCH: ${{ matrix.nfpm_arch }}
+      NFPM_SHA256: ${{ matrix.nfpm_sha256 }}
+      APPIMAGE_SHA256: ${{ matrix.appimage_sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            xvfb xauth \
+            libcairo2 libpango-1.0-0 libpangocairo-1.0-0 fonts-dejavu-core \
+            libx11-dev libxi-dev libxcursor-dev libxrandr-dev libgl-dev libegl-dev \
+            libgl1-mesa-dri libegl-mesa0 \
+            dpkg-dev rpm
+      - name: Build the managed V toolchain
+        run: bash scripts/update_v.sh
+      - name: Build the editor
+        run: make
+      - name: Render smoke test
+        run: xvfb-run -a ./build/zed-editor --render build/release-smoke.png
+      - name: Install nfpm
+        run: |
+          set -euo pipefail
+          curl -fsSL -o nfpm.tar.gz \
+            "https://github.com/goreleaser/nfpm/releases/download/v${NFPM_VERSION}/nfpm_${NFPM_VERSION}_Linux_${NFPM_ARCH}.tar.gz"
+          echo "${NFPM_SHA256}  nfpm.tar.gz" | sha256sum -c -
+          tar -xzf nfpm.tar.gz nfpm
+          sudo install -m 0755 nfpm /usr/local/bin/nfpm
+      - name: Install appimagetool
+        # appimagetool only publishes a rolling "continuous" release, so the
+        # downloaded AppImage is pinned by checksum. Update the checksum in the
+        # matrix above when the tool is intentionally refreshed.
+        run: |
+          set -euo pipefail
+          curl -fsSL -o appimagetool \
+            "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-${APPIMAGE_ARCH}.AppImage"
+          echo "${APPIMAGE_SHA256}  appimagetool" | sha256sum -c -
+          chmod +x appimagetool
+          echo "APPIMAGETOOL=$PWD/appimagetool" >> "$GITHUB_ENV"
+      - name: Package
+        run: bash scripts/package_linux.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-${{ matrix.arch }}
+          path: dist/*
+          if-no-files-found: error
+
+  macos:
+    name: macOS ${{ matrix.arch }}
+    needs: meta
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    env:
+      V_COMPILER: ${{ github.workspace }}/build/toolchain/v/v
+      TMPDIR: ${{ github.workspace }}/build/tmp
+      VERSION: ${{ needs.meta.outputs.version }}
+      ARCH: ${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the managed V toolchain
+        run: bash scripts/update_v.sh
+      - name: Build the editor
+        run: make
+      - name: Render smoke test
+        run: ./build/zed-editor --render build/release-smoke.png
+      - name: Package
+        # Optional Developer ID signing and notarization. When the secrets are
+        # absent the DMG is built unsigned and the release notes explain how to
+        # open it anyway.
+        env:
+          MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
+          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+          MACOS_KEYCHAIN_PASSWORD: ${{ secrets.MACOS_KEYCHAIN_PASSWORD }}
+          MACOS_SIGNING_IDENTITY: ${{ secrets.MACOS_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: bash scripts/package_macos.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-${{ matrix.arch }}
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    if: github.ref_type == 'tag'
+    needs: [meta, linux, macos]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Generate checksums
+        run: |
+          set -euo pipefail
+          rm -f dist/SHA256SUMS.txt
+          (cd dist && sha256sum * > SHA256SUMS.txt)
+          cat dist/SHA256SUMS.txt
+      - name: Create the release
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+          else
+            gh release create "$TAG" dist/* --title "Zed V $TAG" --generate-notes --verify-tag
+            gh release view "$TAG" --json body --jq .body > notes.md
+            printf '\n\n' >> notes.md
+            cat packaging/INSTALL.md >> notes.md
+            gh release edit "$TAG" --notes-file notes.md
+          fi
