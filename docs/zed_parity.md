@@ -661,6 +661,16 @@ On macOS, sokol puts the pointer one framebuffer pixel above AppKit's
 location, and the host adds it back, so menus and tooltips open exactly
 where GPUI's do. Tooltip boxes snap to device pixels like GPUI's quads.
 
+Rewrap works as Zed's does, through the translated `editorrewrap` module.
+It refills the paragraph at each caret, or the selected lines, to 80
+columns. Each line keeps its indentation and its comment prefix, or a
+Markdown list or quote marker on the first line, with the later lines
+indented under it. It works in comments, and anywhere in Markdown and
+Plain Text. The comment prefixes and block comment delimiters come from
+each language's `config.toml` in Zed 1.31.0, and the highlights' comment
+spans stand in for Zed's `comment` override scope. Its word diff keeps the
+caret on its word, and one undo restores the text.
+
 On macOS, Cmd+K starts Zed's two-keystroke bindings, as GPUI holds a
 pending keystroke for up to a second. In the editor, a second keystroke
 runs Zed's binding for the commands zed.v has: E, T, U and W close the
@@ -669,11 +679,11 @@ soft wrap; R reveals the file in Finder; P copies its path; M opens the
 language selector; Cmd+L toggles the fold at the caret; Cmd+0 folds
 everything and Cmd+1 to Cmd+9 fold at that level; Cmd+[ and Cmd+] fold
 and unfold recursively; Cmd+J unfolds everything; Cmd+/ toggles a block
-comment; and Cmd+D replaces the newest selection with the next match,
-which Cmd+D alone would add beside it. Any other keystroke, or one after
+comment; Q and Cmd+Q rewrap; and Cmd+D replaces the newest selection
+with the next match, which Cmd+D alone would add beside it. Any other keystroke, or one after
 the second, acts on its own, and Cmd+K alone does nothing. Zed's other
 Cmd+K bindings (splits and panes, pinning, the theme and encoding
-selectors, Rewrap, Save Without Formatting) wait on features zed.v doesn't
+selectors, Save Without Formatting) wait on features zed.v doesn't
 have yet.
 
 The macOS status bar follows Zed's default items. On the left are the

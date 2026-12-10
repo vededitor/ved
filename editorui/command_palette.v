@@ -130,6 +130,7 @@ const command_specs = [
 	CommandSpec{ .toggle_relative_line_numbers, 'Toggle Relative Line Numbers', '' },
 	CommandSpec{ .toggle_comment, 'Toggle Line Comment', 'Ctrl+/' },
 	CommandSpec{ .toggle_block_comment, 'Toggle Block Comment', '' },
+	CommandSpec{ .rewrap, 'Rewrap', '' },
 	CommandSpec{ .newline_above, 'Newline Above', 'Ctrl+Shift+Enter' },
 	CommandSpec{ .newline_below, 'Newline Below', 'Ctrl+Enter' },
 	CommandSpec{ .insert_uuid_v4, 'Insert UUID v4', '' },

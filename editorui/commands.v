@@ -124,6 +124,8 @@ enum EditorCommand {
 	toggle_relative_line_numbers
 	toggle_comment
 	toggle_block_comment
+	// Zed's Rewrap (Cmd+K Q and Cmd+K Cmd+Q).
+	rewrap
 	newline_above
 	newline_below
 	insert_uuid_v4
@@ -635,6 +637,9 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			editor.tabs[active].document.toggle_block_comment(mut editor.tabs[active].highlights) or {
 				editor.report(err.msg())
 			}
+		}
+		.rewrap {
+			editor.tabs[active].document.rewrap(mut editor.tabs[active].highlights) or { editor.report(err.msg()) }
 		}
 		.newline_above, .newline_below {
 			editor.tabs[active].document.insert_adjacent_line_with_highlights(command == .newline_below,

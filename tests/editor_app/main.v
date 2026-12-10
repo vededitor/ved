@@ -206,6 +206,7 @@ fn main() {
 	check_language_indent_width(&root) or { panic(err) }
 	check_code_folding(&root) or { panic(err) }
 	check_fold_levels(&root) or { panic(err) }
+	check_rewrap(&root) or { panic(err) }
 	check_switch_last_active_tab(&root) or { panic(err) }
 	check_numbered_tabs(&root) or { panic(err) }
 	check_save_all(&root) or { panic(err) }
