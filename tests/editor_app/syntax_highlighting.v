@@ -774,6 +774,36 @@ fn check_rust_declarations(root &string) ! {
 	println('editor integration: Rust fields, type parameters, doc comments and macro_rules follow Zed captures')
 }
 
+// Zed's outline items around the cursor, which the breadcrumbs show.
+fn check_rust_outline(root &string) ! {
+	path := os.join_path(*root, 'outline.rs')
+	os.write_file(path, rust_outline_source)!
+	document := editorapp.open_document(path.clone())!
+	mut highlights := editorapp.SyntaxHighlights{}
+	assert outline_texts(mut highlights, &document, 12, 8) == ['impl fmt::Display for Point<T>', 'fn fmt']
+	assert outline_texts(mut highlights, &document, 7, 15) == ['pub(crate) enum Shape', 'Circle', 'radius']
+	assert outline_texts(mut highlights, &document, 3, 4) == ['pub struct Point', 'y']
+	assert outline_texts(mut highlights, &document, 19, 8) == ['mod geometry', 'pub const unsafe fn area']
+	assert outline_texts(mut highlights, &document, 24, 9) == ['trait Draw', 'type Output']
+	assert outline_texts(mut highlights, &document, 27, 8) == ['macro_rules! square']
+	assert outline_texts(mut highlights, &document, 31, 11) == ['static COUNTER']
+	// Like Zed, a position touches the item that ends just before it.
+	assert outline_texts(mut highlights, &document, 5, 0) == ['pub struct Point']
+	assert outline_texts(mut highlights, &document, 26, 0) == ['trait Draw']
+	assert outline_texts(mut highlights, &document, 30, 0) == ['macro_rules! square']
+	// The text keeps the names' colors; uncaptured names are variables.
+	symbols := highlights.symbols_containing(&document, document.line_start(12) + 8)
+	assert symbols[0].highlights[0] == span(0, 4, .keyword)
+	assert symbols[0].highlights[1] == span(5, 8, .plain)
+	assert symbols[1].highlights == [span(0, 2, .keyword), span(3, 6, .function)]
+	println('editor integration: Rust outline items around the cursor match Zed breadcrumbs')
+}
+
+fn outline_texts(mut highlights editorapp.SyntaxHighlights, document &editorapp.Document, row int, column int) []string {
+	symbols := highlights.symbols_containing(document, document.line_start(row) + column)
+	return symbols.map(it.text)
+}
+
 fn span(start int, end int, kind editorapp.SyntaxKind) editorapp.SyntaxSpan {
 	return editorapp.SyntaxSpan{ start: start, end: end, kind: kind }
 }

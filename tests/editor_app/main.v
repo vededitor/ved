@@ -172,6 +172,7 @@ fn main() {
 	check_small_language_highlights(&root) or { panic(err) }
 	check_rust_highlights(&root) or { panic(err) }
 	check_rust_declarations(&root) or { panic(err) }
+	check_rust_outline(&root) or { panic(err) }
 	check_indent_guides_and_runnables(&root) or { panic(err) }
 	check_json_highlights(&root) or { panic(err) }
 	check_json_guides_and_fold_toggles(&root) or { panic(err) }

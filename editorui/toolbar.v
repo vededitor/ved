@@ -2,6 +2,7 @@
 module editorui
 
 import editorplatform
+import math
 import os
 
 // Zed 1.31.0's editor toolbar on macOS: breadcrumbs in the buffer font, and
@@ -13,6 +14,7 @@ const toolbar_breadcrumb_top = 12.5
 const toolbar_icon_pitch = 23.0
 const toolbar_icon_right = 26.0
 const toolbar_icon_top = 15.0
+const breadcrumb_separator_top = 12.5
 
 enum ToolbarButton {
 	markdown_preview
@@ -87,6 +89,7 @@ fn (mut editor Editor) draw_toolbar() ! {
 		width := f64(editor.editor_right() - left)
 		editor.window.push_clip(editorplatform.Rect{ x: left, y: top, width: fmax(1, width - 5 * toolbar_icon_pitch - 16), height: text_view_top - 1 - top })!
 		editor.window.draw_text(&crumb, left + toolbar_breadcrumb_left, top + toolbar_breadcrumb_top, toolbar_breadcrumb_size, editor.theme.muted)!
+		editor.draw_breadcrumb_symbols(&crumb, left + toolbar_breadcrumb_left, top)!
 		editor.window.pop_clip()!
 		icons := [editorplatform.UiIcon.filter, .cursor_i_beam, .zed_assistant, .magnifying_glass, .eye]
 		for slot, icon in icons {
@@ -95,4 +98,48 @@ fn (mut editor Editor) draw_toolbar() ! {
 				editor.theme.foreground, true)!
 		}
 	}
+}
+
+// Zed's breadcrumb segments sit 4 points apart (gap_1), with a `›` label in
+// the placeholder color between them.
+const breadcrumb_gap = 4.0
+const breadcrumb_separator = '›'
+
+// draw_breadcrumb_symbols follows the file path with the outline items
+// around the cursor, as Zed's breadcrumbs do, each in the muted buffer font
+// with its syntax colors.
+fn (mut editor Editor) draw_breadcrumb_symbols(crumb &string, x f64, top f64) ! {
+	active := editor.active_tab
+	if !editor.tabs[active].symbols_ready { return }
+	cursor := editor.tabs[active].document.cursor
+	symbols := editor.tabs[active].highlights.symbols_containing(&editor.tabs[active].document, cursor)
+	defer { drop_owned(symbols) }
+	if symbols.len == 0 { return }
+	mut left := x + layout_width(editor.window.measure_text(crumb, toolbar_breadcrumb_size)!.width)
+	separator_width := layout_width(editor.window.measure_ui_text(&breadcrumb_separator, toolbar_breadcrumb_size)!.width)
+	for symbol in symbols {
+		left += breadcrumb_gap
+		editor.window.draw_ui_text(&breadcrumb_separator, left, top + breadcrumb_separator_top, toolbar_breadcrumb_size,
+			editor.theme.text_placeholder)!
+		left += separator_width + breadcrumb_gap
+		colors := symbol.highlights.map(editorplatform.TextColor{
+			start:  it.start
+			end:    it.end
+			// Zed's `variable` is the editor's foreground in One.
+			rgb:    if it.kind == .plain { color_rgb(editor.theme.buffer_foreground) } else { editor.theme.syntax_color(it.kind) }
+			bold:   it.kind == .strong
+			italic: it.kind == .link_text
+		})
+		editor.window.draw_colored_text(&symbol.text, left, top + toolbar_breadcrumb_top, toolbar_breadcrumb_size,
+			editor.theme.muted, &colors)!
+		drop_owned(colors)
+		left += layout_width(editor.window.measure_text(&symbol.text, toolbar_breadcrumb_size)!.width)
+	}
+}
+
+// layout_width is a text's width in GPUI's layout, rounded up to whole
+// points. Exact widths, such as ten 8.4-point cells, stay as they are
+// despite floating-point noise.
+fn layout_width(width f64) f64 {
+	return math.ceil(width - 0.001)
 }

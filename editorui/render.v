@@ -72,6 +72,11 @@ pub fn (mut editor Editor) frame() ! {
 			if current.start != 0 || current.end != 0 { editor.tabs[active].brackets_ready = true }
 		}
 	}
+	if !editor.tabs[active].symbols_ready {
+		if opened := editor.tabs[active].first_selection {
+			if opened != editor.tabs[active].document.selection_range() { editor.tabs[active].symbols_ready = true }
+		}
+	}
 	brackets := if editor.tabs[active].brackets_ready && editor.focused && !editor.project.focused && editor.prompt == .none {
 		editor.tabs[active].highlights.matching_brackets(&editor.tabs[active].document)
 	} else {

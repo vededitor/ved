@@ -94,6 +94,9 @@ mut:
 	// frame is kept until then.
 	brackets_ready    bool
 	first_selection   ?editorapp.SelectionRange
+	// Zed looks up the outline symbols in the breadcrumbs only when the
+	// selection changes, and a file it has just opened is not parsed yet.
+	symbols_ready     bool
 	// Scrolling to the opening location happens before the first frame and,
 	// as in Zed's editor setup, does not count as a scroll.
 	drawn             bool

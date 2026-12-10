@@ -61,7 +61,7 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | --- | --- | --- |
 | Title bar | Drawn by Zed: 0–34, `#dcdcdd`, 1pt border, project name, Sign In | Matches. Glyph edges differ slightly |
 | Tab bar | 35–66, `#ebebec`, navigation buttons, close button on hover | Matches on macOS. Glyph edges differ slightly |
-| Toolbar | 67–111 with breadcrumbs and editor buttons | Matches on macOS. Breadcrumbs omit outline symbols |
+| Toolbar | 67–111 with breadcrumbs and editor buttons | Matches on macOS. Outline symbols in the breadcrumbs are Rust-only |
 | First buffer line | 112, 24pt rows | Matches |
 | Gutter | Line numbers end near 58, text at 91 | Matches on macOS. Linux keeps a 64-point gutter |
 | Vertical scrollbar | 15 points with a track border, always-visible thumb and caret marker | Matches on macOS |
@@ -118,6 +118,23 @@ are 14 points, 23 points apart, the last ending 12 points before the pane's
 right edge: Markdown preview (Markdown files only), Search, Inline Assist,
 Selections and Editor Settings. Search opens Find; the others report that
 they are not available yet.
+
+After the path, the breadcrumbs list the outline items around the cursor,
+as Zed's `symbols_containing` finds them: the items whose range touches the
+byte before or after the cursor, from the outermost inward, where each must
+be nested in the one before. An item's text joins the context and name
+captures of the language's `outline.scm` with spaces, keeping the first line
+of each, as in `impl fmt::Display for Point<T> › fn fmt`. The text uses the
+muted buffer font with the names' syntax colors; names that no other
+highlight covers are Zed's `variable`, the editor foreground. Segments are
+4 points apart around a 14-point `›` in the placeholder color, and each
+segment's width is rounded up to whole points. Zed refreshes the symbols only
+when the selection changes, and a file it has just opened is not parsed by
+then, so they appear once the cursor first moves. zed.v finds Rust's items
+with a token scanner that follows Zed's Rust outline query: structs, enums
+and their variants, impls, traits, functions and signatures, `macro_rules!`
+definitions, modules, type aliases, associated types, constants, statics
+and named fields. Other languages show the path alone.
 
 The editor's vertical scrollbar is 15 points wide and runs from the toolbar
 to the status bar. Its track has a `#eeeeee` left border, and the thumb is

@@ -224,6 +224,8 @@ mut:
 	plain_quote_rows int
 	file_symbol_cache []FileSymbol
 	file_symbols_ready bool
+	outline_items  []OutlineItem
+	outline_ready  bool
 	bracket_cursor int = -1
 	bracket_match  ?BracketMatch
 }
@@ -283,6 +285,8 @@ pub fn (mut highlights SyntaxHighlights) prepare(document &Document, end_row int
 		highlights.plain_quote_rows = 0
 		highlights.file_symbol_cache.clear()
 		highlights.file_symbols_ready = false
+		highlights.outline_items.clear()
+		highlights.outline_ready = false
 		highlights.bracket_cursor = -1
 		highlights.bracket_match = none
 	}
