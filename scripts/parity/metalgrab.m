@@ -2,7 +2,8 @@
 // Test-only capture of a process's own Metal window drawable, injected with
 // DYLD_INSERT_LIBRARIES. It needs no screen-recording permission. Settings:
 //   ZG_OUT=path.png ZG_DELAY=seconds ZG_SIZE=1000x700 ZG_QUIT=1 ZG_APPEARANCE=dark
-//   ZG_KEYS="shift+down*2 shift+end" posts key presses two seconds before the capture.
+//   ZG_KEYS="shift+down*2 shift+end" posts key presses two seconds before the capture;
+//   "wait" pauses half a second.
 //   ZG_MOUSE="x,y" moves the pointer to a point in window points, from the top
 //   left, two seconds before the capture; ZG_CLICK=1 also clicks there. The
 //   views are then displayed, since Zed draws only while its display link
@@ -167,14 +168,27 @@ static void post_mouse(double x, double y) {
     }
 }
 
-// post_keys posts space-separated presses; "key*3" repeats one.
-static void post_keys(const char *keys) {
-    for (NSString *token in [@(keys) componentsSeparatedByString:@" "]) {
+// post_tokens posts presses from index on; "key*3" repeats one, and "wait"
+// posts the rest half a second later, after a modal has had time to open.
+static void post_tokens(NSArray<NSString *> *tokens, NSUInteger index) {
+    for (NSUInteger at = index; at < tokens.count; at++) {
+        NSString *token = tokens[at];
         if (token.length == 0) continue;
+        if ([token isEqualToString:@"wait"]) {
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                post_tokens(tokens, at + 1);
+            });
+            return;
+        }
         NSArray<NSString *> *repeat = [token componentsSeparatedByString:@"*"];
         int count = repeat.count > 1 ? repeat[1].intValue : 1;
         for (int i = 0; i < count; i++) post_key(repeat[0]);
     }
+}
+
+// post_keys posts space-separated presses.
+static void post_keys(const char *keys) {
+    post_tokens([@(keys) componentsSeparatedByString:@" "], 0);
 }
 
 // Each app gets a private find pasteboard, which Zed reads to seed its search
