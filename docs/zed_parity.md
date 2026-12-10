@@ -249,6 +249,25 @@ has the keyboard, the pane is unfocused and hides its tab bar buttons, as
 it does for the project panel. Elsewhere the dialog keeps zed.v's placement,
 which moves it off the preview caret.
 
+On macOS, the command palette is Zed's Picker in the same modal layer:
+610 points wide with its border, or 8 points inside a narrower window,
+with Zed's ModalSurface elevation, whose four shadows are given in points
+and scaled to device pixels as GPUI draws them. The query uses the 14-point
+UI font in a 1.2 line height with a 17-point caret and `Execute a
+command...` as its placeholder. Below a divider, sparse inset rows are 32.5
+points tall from 4 points below it, the selected one filled with
+ghost_element.selected; names show the fuzzy matcher's positions in the
+accent color, and keybindings end 11 points from the right edge, drawn
+like Zed's KeyBinding with command, option, control, shift and return
+icons and keys in 14-point squares. The list shows at most 384 points,
+with a 6-point thumb when it overflows. The footer, below another divider,
+has Run and Change (or Add) Keybinding with their 12-point keybindings.
+Commands use Zed's `namespace: action` names: Zed's own names where zed.v
+shares the action (`workspace: save as`), otherwise zed.v's words with a
+namespace (`pane: close tab`, `project panel: …`, `editor: …`), and an
+empty query lists them alphabetically, as Zed does. zed.v's command set
+differs from Zed's, so the rows themselves differ.
+
 The macOS status bar follows Zed's default items. On the left are the
 threads sidebar, the Agent panel, project search and diagnostics; on the
 right the cursor position as `line:column`, which Zed's `CursorPosition`

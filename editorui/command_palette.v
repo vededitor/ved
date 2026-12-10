@@ -192,7 +192,15 @@ struct FuzzyPicker implements Owned {
 mut:
 	candidates []fuzzymatcher.StringCandidate
 	matches    []PickerMatch
+	// Each match's character positions in its candidate, for highlights.
+	positions [][]int
 	selected   int
+}
+
+struct PositionedMatch {
+	id        int
+	score     f64
+	positions []int
 }
 
 fn (mut editor Editor) begin_command_palette() {
@@ -213,7 +221,15 @@ fn (mut editor Editor) begin_command_palette() {
 			if spec.command != folding { continue }
 		}
 		if spec.command == .keep_preview_tab && !editor.tabs[editor.active_tab].preview { continue }
-		candidates << fuzzymatcher.string_candidate(id, spec.label.clone())
+		// Zed lists its actions by their humanized names.
+		label := $if macos { zed_command_name(spec) } $else { spec.label.clone() }
+		candidates << fuzzymatcher.string_candidate(id, label)
+	}
+	// Zed lists every action alphabetically before a query narrows them.
+	$if macos {
+		candidates.sort_with_compare(fn (a &fuzzymatcher.StringCandidate, b &fuzzymatcher.StringCandidate) int {
+			return if a.text < b.text { -1 } else if a.text > b.text { 1 } else { 0 }
+		})
 	}
 	editor.commands = FuzzyPicker{ candidates: candidates }
 	editor.status = ''
@@ -229,9 +245,13 @@ fn (mut editor Editor) reset_command_matches() {
 
 fn (mut picker FuzzyPicker) reset_matches(query &string, initial int) {
 	picker.matches.clear()
+	picker.positions.clear()
 	picker.selected = 0
 	if query.len == 0 {
-		for candidate in picker.candidates { picker.matches << PickerMatch{ id: candidate.id } }
+		for candidate in picker.candidates {
+			picker.matches << PickerMatch{ id: candidate.id }
+			picker.positions << []int{}
+		}
 		picker.selected = initial
 		return
 	}
@@ -241,15 +261,21 @@ fn (mut picker FuzzyPicker) reset_matches(query &string, initial int) {
 	defer { drop_owned(empty) }
 	cancel := arc.new_atomic(false)
 	defer { drop_owned(cancel) }
-	matcher.match_candidates[fuzzymatcher.StringCandidate, PickerMatch](&empty, &empty,
-		&picker.candidates, mut picker.matches, &cancel,
-		fn (candidate &fuzzymatcher.StringCandidate, score f64, _ &[]int) PickerMatch {
-			return PickerMatch{ id: candidate.id, score: score }
+	mut found := []PositionedMatch{}
+	matcher.match_candidates[fuzzymatcher.StringCandidate, PositionedMatch](&empty, &empty,
+		&picker.candidates, mut found, &cancel,
+		fn (candidate &fuzzymatcher.StringCandidate, score f64, positions &[]int) PositionedMatch {
+			return PositionedMatch{ id: candidate.id, score: score, positions: positions.clone() }
 		})
-	picker.matches.sort_with_compare(fn (a &PickerMatch, b &PickerMatch) int {
+	found.sort_with_compare(fn (a &PositionedMatch, b &PositionedMatch) int {
 		if a.score != b.score { return if a.score > b.score { -1 } else { 1 } }
 		return a.id - b.id
 	})
+	for item in found {
+		picker.matches << PickerMatch{ id: item.id, score: item.score }
+		picker.positions << item.positions.clone()
+	}
+	drop_owned(found)
 }
 
 fn (mut picker FuzzyPicker) move_selection(rows int) {
@@ -265,6 +291,10 @@ fn (mut editor Editor) run_command_match(index int) ! {
 }
 
 fn (mut editor Editor) click_command_match(x f64, y f64) ! {
+	$if macos {
+		editor.click_zed_command_match(x, y)!
+		return
+	}
 	layout := editor.picker_layout(editor.commands.selected, picker_row_height)
 	index := layout.row_at(x, y) or { return }
 	editor.run_command_match(index)!
@@ -281,6 +311,10 @@ fn command_shortcut(spec &CommandSpec) string {
 }
 
 fn (mut editor Editor) draw_command_palette() ! {
+	$if macos {
+		editor.draw_zed_command_palette()!
+		return
+	}
 	layout := editor.picker_layout(editor.commands.selected, picker_row_height)
 	title := 'Command Palette'
 	editor.draw_picker_header(layout, &title)!

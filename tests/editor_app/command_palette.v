@@ -245,10 +245,16 @@ fn check_command_palette(root &string) ! {
 	open_command_palette(mut editor, '')
 	send(mut editor, platform.key_down, 0, '')
 	send(mut editor, platform.key_enter, 0, '')
-	assert editor.prompt == .file_picker
+	// Zed lists every command alphabetically by its `namespace: action` name.
+	$if macos {
+		assert editor.prompt == .confirm_clear_navigation_history
+	} $else {
+		assert editor.prompt == .file_picker
+	}
 	send(mut editor, platform.key_escape, 0, '')
 	open_command_palette(mut editor, 'line endings')
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 82, y: 160 })!
+	// The first row: Zed's palette starts 80 points below the window's top.
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 82, y: $if macos { 130 } $else { 160 } })!
 	assert editor.prompt == .line_ending
 	send(mut editor, platform.key_escape, 0, '')
 

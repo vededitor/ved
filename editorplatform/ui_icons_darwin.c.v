@@ -5,6 +5,7 @@ fn C.zp_draw_icon(voidptr, &char, &u8, int, f64, f64, f64, f64, f64, f64, f64) i
 fn C.zp_fill_ellipse(voidptr, f64, f64, f64, f64, f64, f64, f64, f64) int
 fn C.zp_fill_selection(voidptr, f64, f64, f64, int, &f64, &f64, f64, f64, f64, f64) int
 fn C.zp_stroke_rounded_rect(voidptr, f64, f64, f64, f64, f64, f64, f64, f64, f64) int
+fn C.zp_draw_modal_surface(voidptr, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64, int) int
 fn C.zp_draw_elevated_surface(voidptr, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64, f64) int
 
 // Draw Zed's elevated surface with its shadows, fill and border. Dark themes
@@ -72,6 +73,12 @@ pub enum UiIcon {
 	whole_word
 	replace_next
 	replace_all
+	// Zed's macOS keybinding modifiers and the return key.
+	command
+	shift
+	option
+	control
+	return_key
 }
 
 // Draw `icon` tinted with `color` in a `size`-point square at (x, y).
@@ -111,6 +118,11 @@ pub fn (mut window Window) draw_ui_icon(icon UiIcon, x f64, y f64, size f64, col
 		.whole_word { 'icons/whole_word.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/whole_word.svg') }
 		.replace_next { 'icons/replace_next.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/replace_next.svg') }
 		.replace_all { 'icons/replace_all.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/replace_all.svg') }
+		.command { 'icons/command.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/command.svg') }
+		.shift { 'icons/shift.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/shift.svg') }
+		.option { 'icons/option.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/option.svg') }
+		.control { 'icons/control.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/control.svg') }
+		.return_key { 'icons/return.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/return.svg') }
 	}
 	data := asset.data()
 	if C.zp_draw_icon(window.handle, name.str, data, asset.len, x, y, size, color.r, color.g, color.b, color.a) == 0 {
@@ -123,6 +135,15 @@ pub fn (mut window Window) draw_ui_icon(icon UiIcon, x f64, y f64, size f64, col
 pub fn (mut window Window) stroke_rounded_rect(rect Rect, radius f64, color Color) ! {
 	if C.zp_stroke_rounded_rect(window.handle, rect.x, rect.y, rect.width, rect.height, radius, color.r, color.g, color.b,
 		color.a) == 0 {
+		return error(native_error(window.handle))
+	}
+}
+
+// draw_modal_surface draws Zed's ModalSurface elevation: elevation_2's
+// fill and border with four modal shadows.
+pub fn (mut window Window) draw_modal_surface(rect Rect, radius f64, background Color, border Color, dark bool) ! {
+	if C.zp_draw_modal_surface(window.handle, rect.x, rect.y, rect.width, rect.height, radius, background.r, background.g,
+		background.b, background.a, border.r, border.g, border.b, border.a, if dark { 1 } else { 0 }) == 0 {
 		return error(native_error(window.handle))
 	}
 }

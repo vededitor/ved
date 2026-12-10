@@ -22,7 +22,8 @@ fn (mut editor Editor) draw_zed_line_prompt(bounds editorplatform.Rect, cursor e
 	text := editor.prompt_text.clone()
 	defer { drop_owned(text) }
 	editor.window.push_clip(bounds)!
-	editor.draw_ui_field(&text, &placeholder, input.x + 8, input.y + 4)!
+	// GoToLine's editor draws its text in editor.foreground.
+	editor.draw_ui_field(&text, &placeholder, input.x + 8, input.y + 4, zed_label_line_height, 0.5, editor.theme.buffer_foreground)!
 	help := editor.line_prompt_help(cursor, preview)
 	defer { drop_owned(help) }
 	metrics := editor.window.measure_ui_text(&help, 14)!
@@ -34,20 +35,21 @@ fn (mut editor Editor) draw_zed_line_prompt(bounds editorplatform.Rect, cursor e
 
 // draw_ui_field draws a modal's single-line editor, which uses the 14-point
 // UI font, with its 2-point caret as tall as the line.
-fn (mut editor Editor) draw_ui_field(text &string, placeholder &string, x f64, line_top f64) ! {
+// nudge moves the text down from the line's center, as GPUI's rounded
+// baseline does for this line height.
+fn (mut editor Editor) draw_ui_field(text &string, placeholder &string, x f64, line_top f64, line_height f64, nudge f64, color editorplatform.Color) ! {
 	shown := if text.len == 0 { placeholder } else { text }
 	metrics := editor.window.measure_ui_text(shown, 14)!
-	top := line_top + zed_text_offset(zed_label_line_height, metrics.height)
+	top := line_top + (line_height - metrics.height) / 2 + nudge
 	if text.len == 0 {
 		editor.window.draw_ui_text(placeholder, x, top, 14, editor.theme.text_placeholder)!
 	} else {
-		// The editor draws its text in editor.foreground.
-		editor.window.draw_ui_text(text, x, top, 14, editor.theme.buffer_foreground)!
+		editor.window.draw_ui_text(text, x, top, 14, color)!
 	}
 	before := (*text)[..imin(editor.prompt_cursor, text.len)]
 	caret := if before.len == 0 { 0.0 } else { editor.window.measure_ui_text(&before, 14)!.width }
 	// GPUI rounds the caret's height to whole points.
-	editor.window.fill_rect(editorplatform.Rect{ x: x + caret, y: line_top, width: 2, height: math.round(zed_label_line_height) },
+	editor.window.fill_rect(editorplatform.Rect{ x: x + caret, y: line_top, width: 2, height: math.round(line_height) },
 		editor.theme.accent)!
 }
 

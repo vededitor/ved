@@ -33,6 +33,13 @@ int zp_fill_selection(void *handle, double start_y, double line_height, double r
                       const double *starts, const double *ends, double r, double g, double b, double a);
 int zp_stroke_rounded_rect(void *handle, double x, double y, double w, double h, double radius,
                            double r, double g, double b, double a);
+int zp_draw_shadowed_surface(void *handle, double x, double y, double w, double h, double radius,
+                             double br, double bg, double bb, double ba,
+                             double er, double eg, double eb, double ea, const double shadows[][3], int count,
+                             int device_space);
+int zp_draw_modal_surface(void *handle, double x, double y, double w, double h, double radius,
+                          double br, double bg, double bb, double ba,
+                          double er, double eg, double eb, double ea, int dark);
 int zp_draw_elevated_surface(void *handle, double x, double y, double w, double h, double radius,
                              double br, double bg, double bb, double ba,
                              double er, double eg, double eb, double ea, double near_alpha);

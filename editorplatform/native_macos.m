@@ -893,17 +893,36 @@ int zp_stroke_rounded_rect(void *handle, double x, double y, double w, double h,
 int zp_draw_elevated_surface(void *handle, double x, double y, double w, double h, double radius,
                              double br, double bg, double bb, double ba,
                              double er, double eg, double eb, double ea, double near_alpha) {
+    const double shadows[2][3] = {{2, 3, 0.12}, {1, 0, near_alpha}};
+    return zp_draw_shadowed_surface(handle, x, y, w, h, radius, br, bg, bb, ba, er, eg, eb, ea, shadows, 2, 0);
+}
+
+// Zed's ModalSurface elevation, light or dark: offset, blur and alpha.
+int zp_draw_modal_surface(void *handle, double x, double y, double w, double h, double radius,
+                          double br, double bg, double bb, double ba,
+                          double er, double eg, double eb, double ea, int dark) {
+    const double shadows[4][3] = {{2, 3, dark ? 0.12 : 0.06}, {3, 6, dark ? 0.08 : 0.06}, {6, 12, 0.04},
+                                  {1, 0, dark ? 0.12 : 0.04}};
+    return zp_draw_shadowed_surface(handle, x, y, w, h, radius, br, bg, bb, ba, er, eg, eb, ea, shadows, 4, 1);
+}
+
+int zp_draw_shadowed_surface(void *handle, double x, double y, double w, double h, double radius,
+                             double br, double bg, double bb, double ba,
+                             double er, double eg, double eb, double ea, const double shadows[][3], int count,
+                             int device_space) {
     ZPHost *host = host_for(handle);
     if (!host) return 0;
     CGContextRef canvas = host->canvas;
+    // Shadow offsets and blurs ignore the canvas's scale; device_space
+    // gives them in points by scaling to device pixels.
+    double unit = device_space ? CGContextGetCTM(canvas).a : 1;
     CGRect rect = drawing_rect(host, x, y, w, h);
     CGPathRef shape = CGPathCreateWithRoundedRect(rect, radius, radius, NULL);
-    const double shadows[2][3] = {{2, 3, 0.12}, {1, 0, near_alpha}};
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < count; i++) {
         CGContextSaveGState(canvas);
         CGColorRef color = CGColorCreateGenericRGB(0, 0, 0, shadows[i][2]);
         // The canvas is flipped, so a downward offset is negative.
-        CGContextSetShadowWithColor(canvas, CGSizeMake(0, -shadows[i][0]), shadows[i][1], color);
+        CGContextSetShadowWithColor(canvas, CGSizeMake(0, -shadows[i][0] * unit), shadows[i][1] * unit, color);
         CGContextSetRGBFillColor(canvas, br, bg, bb, ba);
         CGContextAddPath(canvas, shape);
         CGContextFillPath(canvas);
