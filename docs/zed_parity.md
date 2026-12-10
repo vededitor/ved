@@ -74,6 +74,7 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | Go | Tree-sitter captures | Matches for the fixture |
 | YAML, CSS, Diff, Shell | Tree-sitter captures | Match for the fixtures; shell scripts show the run marker |
 | C, C++ | Tree-sitter captures | Match for the fixtures |
+| JSONC, go.mod, Env, JSDoc | Tree-sitter captures | Match for the fixtures |
 | Python | Tree-sitter captures | Matches for the fixture; Zed's status bar also shows the active Python toolchain |
 | Glyph rasterization | GPUI glyph atlas | Matches: glyphs drawn through GPUI-style masks |
 | Icon rasterization | GPUI SVG sprites | Matches: icons drawn through GPUI-style masks |
@@ -200,6 +201,16 @@ components such as `UI.Button` and attributes, because Zed's later
 `tag.component.jsx` capture replaces `type`. Element text stays plain,
 character references such as `&amp;` use `string.special`, and braces hold
 ordinary expressions.
+
+JSONC is JSON with comments, for `.jsonc` files and the names Zed gives
+JSONC such as `tsconfig.json` and `.eslintrc`. `go.mod` and `go.work`
+color their directives as keywords, versions as strings and `=>` as an
+operator. Env files highlight as shell assignments. In JSDoc comments,
+tags such as `@param` use the keyword color, their `{type}` the type color
+and the documented name plain text, as Zed's injected JSDoc grammar does.
+For files that Zed's default `edit_predictions.disabled_globs` cover, such
+as `.env` files and keys, the status bar shows the crossed-out edit
+prediction icon.
 
 Go follows Zed's query. Package names use `namespace`, which matches
 plain text in One Light but is brighter in One Dark. Types are found where
