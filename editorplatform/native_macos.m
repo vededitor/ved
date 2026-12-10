@@ -770,13 +770,31 @@ int zp_begin_frame(void *handle, double r, double g, double b, double a) {
     return 1;
 }
 
+static double round_half_toward_zero(double value);
+
+// snapped_rect snaps a rectangle's edges to device pixels in GPUI's top-down
+// space, with halves toward zero, as Window::paint_quad does.
+static CGRect snapped_rect(ZPHost *host, CGRect rect) {
+    CGContextRef canvas = host->canvas;
+    CGAffineTransform to_device = CGContextGetCTM(canvas);
+    double canvas_height = (double)CGBitmapContextGetHeight(canvas);
+    if (canvas_height <= 0 || to_device.a <= 0) return rect;
+    CGRect device = CGRectApplyAffineTransform(rect, to_device);
+    double left = round_half_toward_zero(CGRectGetMinX(device));
+    double right = fmax(left, round_half_toward_zero(CGRectGetMaxX(device)));
+    double top = round_half_toward_zero(canvas_height - CGRectGetMaxY(device));
+    double bottom = fmax(top, round_half_toward_zero(canvas_height - CGRectGetMinY(device)));
+    CGRect snapped = CGRectMake(left, canvas_height - bottom, right - left, bottom - top);
+    return CGRectApplyAffineTransform(snapped, CGAffineTransformInvert(to_device));
+}
+
 int zp_fill_rect(void *handle, double x, double y, double w, double h,
                  double r, double g, double b, double a) {
     ZPHost *host = host_for(handle);
     if (!host) return 0;
     if (w < 0 || h < 0) return fail("Rectangle dimensions must be nonnegative");
     CGContextSetRGBFillColor(host->canvas, r, g, b, a);
-    CGContextFillRect(host->canvas, drawing_rect(host, x, y, w, h));
+    CGContextFillRect(host->canvas, snapped_rect(host, drawing_rect(host, x, y, w, h)));
     return 1;
 }
 
