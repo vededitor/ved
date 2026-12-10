@@ -56,6 +56,9 @@ enum SourceLanguage {
 	javascript
 	typescript
 	tsx
+	jsonc
+	gomod
+	env
 	golang
 	yaml
 	css
@@ -136,6 +139,7 @@ mut:
 	js_type_import   bool
 	js_ternary       int
 	js_jsx_tag       bool
+	js_doc           bool
 	// Go: open comments and raw strings, and the bracket frames.
 	go_comment       bool
 	go_comment_start int
@@ -210,11 +214,23 @@ fn (language SourceLanguage) is_prose() bool {
 	return language in [.plain, .markdown]
 }
 
+// Zed's JSONC file name suffixes, besides `.jsonc`.
+const jsonc_suffixes = ['bun.lock', 'devcontainer.json', 'pyrightconfig.json', 'tsconfig.json', 'luaurc', 'swcrc',
+	'babelrc', 'eslintrc', 'stylelintrc', 'jshintrc']
+
 fn source_language(path &string) SourceLanguage {
+	name := os.base(*path)
+	for suffix in jsonc_suffixes {
+		if name.ends_with(suffix) { return .jsonc }
+	}
+	if name == 'go.mod' || name == 'go.work' { return .gomod }
+	if name == '.env' || name.starts_with('.env.') || name.ends_with('.env') { return .env }
 	return match os.file_ext(*path).to_lower() {
 		'.v', '.vsh' { .vlang }
 		'.rs' { .rust }
 		'.json' { .json }
+		'.jsonc' { .jsonc }
+		'.mod', '.work' { .gomod }
 		'.md', '.markdown', '.mdx' { .markdown }
 		'.py', '.pyi' { .python }
 		'.js', '.jsx', '.mjs', '.cjs' { .javascript }
@@ -282,6 +298,12 @@ fn (mut highlights SyntaxHighlights) extend_lines(document &Document, end_row in
 		} else if highlights.language in [.c, .cpp] {
 			highlights.lines << c_line(&line, document.line_start(row), highlights.language == .cpp, mut highlights.state,
 				mut highlights.block_comments, mut highlights.quoted_ranges, mut tokens)
+		} else if highlights.language == .gomod {
+			highlights.lines << gomod_line(&line, mut tokens)
+		} else if highlights.language == .env {
+			// An env file is a list of shell assignments.
+			highlights.lines << bash_line(&line, document.line_start(row), 1, mut highlights.state,
+				mut highlights.quoted_ranges, mut tokens)
 		} else if highlights.language == .shell {
 			highlights.lines << bash_line(&line, document.line_start(row), row, mut highlights.state,
 				mut highlights.quoted_ranges, mut tokens)
@@ -427,8 +449,8 @@ fn is_keyword(word &string, language SourceLanguage) bool {
 	return match language {
 		.vlang { *word in v_keywords }
 		.rust { *word in rust_keywords }
-		.json { *word in ['true', 'false', 'null'] }
-		.plain, .markdown, .python, .javascript, .typescript, .tsx, .golang, .yaml, .css, .diff, .shell, .c, .cpp { false }
+		.json, .jsonc { *word in ['true', 'false', 'null'] }
+		.plain, .markdown, .python, .javascript, .typescript, .tsx, .gomod, .env, .golang, .yaml, .css, .diff, .shell, .c, .cpp { false }
 	}
 }
 
@@ -476,7 +498,7 @@ fn number_digits(line &string, start int, base int, separators bool) int {
 
 fn number_end(line &string, start int, language SourceLanguage) int {
 	first := if syntax_byte(line, start) == `-` { start + 1 } else { start }
-	separators := language != .json
+	separators := language !in [.json, .jsonc]
 	base := if separators && syntax_byte(line, first) == `0` {
 		match syntax_byte(line, first + 1) {
 			`b` { 2 }
@@ -672,7 +694,7 @@ fn highlight_line(line &string, line_start int, language SourceLanguage, mut sta
 					if token == .function && syntax_byte(line, at) == `!` && syntax_byte(line, at + 1) != `=` { at++ }
 					if token !in [.plain, .keyword] { tokens << SyntaxSpan{ start: start, end: at, kind: token } }
 				}
-			} else if decimal_digit(ch) || (language == .json && ch == `-` && decimal_digit(next)) {
+			} else if decimal_digit(ch) || (language in [.json, .jsonc] && ch == `-` && decimal_digit(next)) {
 				at = number_end(line, start, language)
 				kind = .number
 			} else if language == .rust {
@@ -684,21 +706,21 @@ fn highlight_line(line &string, line_start int, language SourceLanguage, mut sta
 			}
 		}
 		if kind != .plain { spans << SyntaxSpan{ start: start, end: at, kind: kind } }
-		if kind == .string_literal && language in [.json, .rust] && !raw_string {
+		if kind == .string_literal && language in [.json, .jsonc, .rust] && !raw_string {
 			// A JSON string before a colon is a key.
 			after, _ := rust_next_byte(line, at)
-			key := language == .json && state.quote == 0 && after == `:`
+			key := language in [.json, .jsonc] && state.quote == 0 && after == `:`
 			string_tokens(line, start, at, language, key, mut tokens)
-		} else if language == .json && kind == .keyword {
+		} else if language in [.json, .jsonc] && kind == .keyword {
 			word := (*line)[start..at]
 			defer { drop_owned(word) }
 			// Zed's boolean shares the number color; null is a constant.
 			tokens << SyntaxSpan{ start: start, end: at, kind: if word == 'null' { SyntaxKind.constant } else { SyntaxKind.number } }
-		} else if language == .json && kind == .plain && at == start + 1 && (*line)[start] in [`,`, `:`, `{`, `}`, `[`, `]`] {
+		} else if language in [.json, .jsonc] && kind == .plain && at == start + 1 && (*line)[start] in [`,`, `:`, `{`, `}`, `[`, `]`] {
 			tokens << SyntaxSpan{ start: start, end: at, kind: .punctuation }
 		}
 	}
-	if language == .json { state.quote = 0 }
+	if language in [.json, .jsonc] { state.quote = 0 }
 	return spans
 }
 
@@ -852,7 +874,7 @@ fn string_escape_end(line &string, backslash int, language SourceLanguage) int {
 	next := syntax_byte(line, backslash + 1)
 	if next == 0 { return backslash + 1 }
 	if next == `u` {
-		if language == .json { return imin(line.len, backslash + 6) }
+		if language in [.json, .jsonc] { return imin(line.len, backslash + 6) }
 		if syntax_byte(line, backslash + 2) == `{` {
 			mut at := backslash + 3
 			for at < line.len && (*line)[at] != `}` { at++ }

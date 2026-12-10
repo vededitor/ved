@@ -220,7 +220,7 @@ fn js_line(line &string, line_start int, typescript bool, jsx bool, mut state Li
 		if state.js_frame() in [js_class_body, js_type_body] { state.js_set_member(1) }
 	}
 	if state.js_comment {
-		at = js_block_comment(line, line_start, 0, end, mut state, mut spans, mut block_comments)
+		at = js_block_comment(line, line_start, 0, end, mut state, mut spans, mut tokens, mut block_comments)
 	}
 	if state.js_template && at < end {
 		at = js_template(line, line_start, at, end, mut state, mut spans, mut tokens, mut quoted_ranges)
@@ -259,7 +259,9 @@ fn js_line(line &string, line_start int, typescript bool, jsx bool, mut state Li
 		if ch == `/` && next_byte == `*` {
 			state.js_comment = true
 			state.js_comment_start = line_start + at
-			at = js_block_comment(line, line_start, at + 2, end, mut state, mut spans, mut block_comments)
+			// `/**` opens a JSDoc comment, which Zed injects with its tags.
+			state.js_doc = js_byte(line, at + 2, end) == `*` && js_byte(line, at + 3, end) != `/`
+			at = js_block_comment(line, line_start, at + 2, end, mut state, mut spans, mut tokens, mut block_comments)
 			if spans.len > 0 && spans.last().end > start {
 				// The comment span starts at its opening.
 				last := spans.pop()
@@ -740,9 +742,14 @@ fn js_regex_end(line &string, open int, end int) ?int {
 }
 
 fn js_block_comment(line &string, line_start int, from int, end int, mut state LineSyntaxState, mut spans []SyntaxSpan,
-	mut block_comments []SelectionRange) int {
+	mut tokens []SyntaxSpan, mut block_comments []SelectionRange) int {
 	mut at := from
 	for at + 1 < end {
+		if state.js_doc && (*line)[at] == `@` && (at == from || (*line)[at - 1] in [` `, `\t`, `*`])
+			&& identifier_start((*line)[at + 1]) {
+			at = js_doc_tag(line, at, end, mut tokens)
+			continue
+		}
 		if (*line)[at] == `*` && (*line)[at + 1] == `/` {
 			at += 2
 			state.js_comment = false
@@ -1018,4 +1025,41 @@ fn js_jsx_children(line &string, from int, end int, mut state LineSyntaxState, m
 		at++
 	}
 	return at
+}
+
+// JSDoc tags whose type is followed by a name.
+const js_doc_named_tags = ['param', 'arg', 'argument', 'property', 'prop', 'typedef', 'callback', 'template', 'member',
+	'var']
+
+// js_doc_tag highlights a JSDoc tag, its `{type}` and the name it documents.
+fn js_doc_tag(line &string, at int, end int, mut tokens []SyntaxSpan) int {
+	mut tag_end := at + 1
+	for tag_end < end && identifier_continue((*line)[tag_end]) { tag_end++ }
+	tokens << SyntaxSpan{ start: at, end: tag_end, kind: .keyword }
+	mut pos := js_skip_space(line, tag_end, end)
+	if pos < end && (*line)[pos] == `{` {
+		mut close := pos + 1
+		mut depth := 1
+		for close < end {
+			if (*line)[close] == `{` { depth++ }
+			if (*line)[close] == `}` {
+				depth--
+				if depth == 0 { break }
+			}
+			close++
+		}
+		if close >= end { return end }
+		tokens << SyntaxSpan{ start: pos + 1, end: close, kind: .type_name }
+		pos = js_skip_space(line, close + 1, end)
+	}
+	if word_in(line, at + 1, tag_end, js_doc_named_tags) && pos < end
+		&& (identifier_start((*line)[pos]) || (*line)[pos] == `[`) {
+		mut name := pos
+		if (*line)[name] == `[` { name++ }
+		mut name_end := name
+		for name_end < end && (identifier_continue((*line)[name_end]) || (*line)[name_end] in [`.`, `$`]) { name_end++ }
+		tokens << SyntaxSpan{ start: name, end: name_end, kind: .plain }
+		return name_end
+	}
+	return pos
 }

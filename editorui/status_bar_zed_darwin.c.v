@@ -76,6 +76,14 @@ fn zed_language_name(path &string) string {
 		'.go' { 'Go' }
 		'.js', '.mjs', '.cjs', '.jsx' { 'JavaScript' }
 		'.ts', '.mts', '.cts' { 'TypeScript' }
+	name := os.base(*path)
+	for suffix in ['bun.lock', 'devcontainer.json', 'pyrightconfig.json', 'tsconfig.json', 'luaurc', 'swcrc', 'babelrc',
+		'eslintrc', 'stylelintrc', 'jshintrc'] {
+		if name.ends_with(suffix) { return 'JSONC' }
+	}
+	if name == 'go.mod' { return 'Go Mod' }
+	if name == 'go.work' { return 'Go Work' }
+	if name == '.env' || name.starts_with('.env.') || name.ends_with('.env') { return 'Env' }
 		'.tsx' { 'TSX' }
 		'.py', '.pyi' { 'Python' }
 		'.sh', '.bash', '.zsh' { 'Shell Script' }

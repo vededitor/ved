@@ -626,6 +626,62 @@ fn check_jsx_highlights(root &string) ! {
 	println('editor integration: JSX highlights follow Zed captures')
 }
 
+// JSONC, go.mod, env files and JSDoc comments follow Zed's queries.
+fn check_small_language_highlights(root &string) ! {
+	for source in [
+		CSource{ name: 'tsconfig.json', text: '{\n  // options\n  "strict": true, /* block */\n  "x": null\n}\n', checks: [
+		[1, 2, int(editorapp.SyntaxKind.comment)],
+		[2, 2, int(editorapp.SyntaxKind.property)],
+		[2, 12, int(editorapp.SyntaxKind.number)],
+		[2, 18, int(editorapp.SyntaxKind.comment)],
+		[3, 7, int(editorapp.SyntaxKind.constant)],
+		] },
+		CSource{ name: 'go.mod', text: 'module example.com/zed\ngo 1.22\nrequire (\n\tgithub.com/x/y v1.9.0 // indirect\n)\nreplace a => ../a\n', checks: [
+		[0, 0, int(editorapp.SyntaxKind.keyword)],
+		[0, 7, int(editorapp.SyntaxKind.plain)],
+		[1, 0, int(editorapp.SyntaxKind.keyword)],
+		[1, 3, int(editorapp.SyntaxKind.string_literal)],
+		[2, 0, int(editorapp.SyntaxKind.keyword)],
+		[3, 16, int(editorapp.SyntaxKind.string_literal)],
+		[3, 23, int(editorapp.SyntaxKind.comment)],
+		[5, 10, int(editorapp.SyntaxKind.operator)],
+		] },
+		CSource{ name: '.env', text: '# Settings\nexport API_KEY="abc$HOME"\nPORT=8080\nNAME=\'zed v\'\n', checks: [
+		[0, 0, int(editorapp.SyntaxKind.comment)],
+		[1, 0, int(editorapp.SyntaxKind.keyword)],
+		[1, 7, int(editorapp.SyntaxKind.plain)],
+		[1, 14, int(editorapp.SyntaxKind.operator)],
+		[1, 15, int(editorapp.SyntaxKind.string_literal)],
+		[1, 19, int(editorapp.SyntaxKind.punctuation_special)],
+		[2, 5, int(editorapp.SyntaxKind.number)],
+		[3, 5, int(editorapp.SyntaxKind.string_literal)],
+		] },
+		CSource{ name: 'doc.js', text: '/**\n * Adds.\n * @param {number} a The first.\n * @returns {number} The sum.\n */\nfunction add(a) {}\n', checks: [
+		[1, 3, int(editorapp.SyntaxKind.comment)],
+		[2, 3, int(editorapp.SyntaxKind.keyword)],
+		[2, 10, int(editorapp.SyntaxKind.comment)],
+		[2, 11, int(editorapp.SyntaxKind.type_name)],
+		[2, 19, int(editorapp.SyntaxKind.plain)],
+		[2, 21, int(editorapp.SyntaxKind.comment)],
+		[3, 3, int(editorapp.SyntaxKind.keyword)],
+		[3, 13, int(editorapp.SyntaxKind.type_name)],
+		[3, 21, int(editorapp.SyntaxKind.comment)],
+		[5, 9, int(editorapp.SyntaxKind.function)],
+		] },
+	] {
+		path := os.join_path(*root, source.name)
+		os.write_file(path, source.text)!
+		document := editorapp.open_document(path.clone())!
+		mut highlights := editorapp.SyntaxHighlights{}
+		highlights.prepare(&document, document.line_count())
+		for check in source.checks {
+			kind := kind_at(&highlights, check[0], check[1])
+			assert int(kind) == check[2], '${source.name} row ${check[0]} column ${check[1]}: ${kind} in ${highlights.display_line(check[0])}'
+		}
+	}
+	println('editor integration: JSONC, go.mod, env and JSDoc highlights follow Zed captures')
+}
+
 // Rust follows Zed's highlight captures: functions, types, constants,
 // operators, punctuation, fields, parameters and attributes.
 fn check_rust_highlights(root &string) ! {
