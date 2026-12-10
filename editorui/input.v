@@ -307,6 +307,15 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 	editor.changed()
 }
 
+// open_at_location moves to the location a file opened at, recording the
+// move in the navigation history, as Zed's open does, so Go Back returns to
+// the file's start.
+pub fn (mut editor Editor) open_at_location(location editorapp.FileLocation) {
+	origin := editor.navigation_location()
+	editor.go_to_location(location)
+	editor.record_navigation(origin)
+}
+
 pub fn (mut editor Editor) go_to_location(location editorapp.FileLocation) {
 	// Zed autoscrolls to a location, which shows the scrollbars and, with
 	// overlay scrollers, hides them a second later.

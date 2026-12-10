@@ -602,7 +602,8 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			}
 		}
 		.newline_above, .newline_below {
-			editor.tabs[active].document.insert_adjacent_line(command == .newline_below) or { editor.report(err.msg()) }
+			editor.tabs[active].document.insert_adjacent_line_with_highlights(command == .newline_below,
+				mut editor.tabs[active].highlights) or { editor.report(err.msg()) }
 		}
 		.insert_uuid_v4, .insert_uuid_v7 {
 			editor.tabs[active].document.insert_uuid(command == .insert_uuid_v7) or { editor.report(err.msg()) }

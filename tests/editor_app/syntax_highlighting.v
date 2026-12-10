@@ -996,4 +996,24 @@ fn check_code_folding(root &string) ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().fold_ranges().len == 0
 	println('editor integration: folding hides indented blocks, skips them with the caret, and follows edits')
+	check_block_opening_indentation(root)!
+}
+
+// check_block_opening_indentation follows Zed's auto-indent: a new line
+// after one that ends with an opening bracket starts a level further in,
+// from Enter at the line's end or from Newline Below.
+fn check_block_opening_indentation(root &string) ! {
+	path := os.join_path(*root, 'block-indentation.rs')
+	text := 'fn main() {\n    run();\n}\n'
+	os.write_file(path, text.clone())!
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 359)!, 480, 359)!
+	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 5 })
+	send(mut editor, platform.key_enter, platform.mod_control, '')
+	assert editor.document().text() == 'fn main() {\n    \n    run();\n}\n'
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 1, column: 4 }
+	send(mut editor, `z`, platform.mod_control, '')
+	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 12 })
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().text() == 'fn main() {\n    \n    run();\n}\n'
+	println('editor integration: lines after an opening bracket indent a level further')
 }

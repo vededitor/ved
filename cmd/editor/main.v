@@ -125,7 +125,7 @@ fn start() ! {
 	}
 	if render_scale != 1 { window.set_scale(render_scale)! }
 	mut editor := editorui.new_editor(document, window, 1000, 700)!
-	if location := first.location { editor.go_to_location(location) }
+	if location := first.location { editor.open_at_location(location) }
 	for path_index in 0 .. paths.len {
 		if path_index != first_file { editor.open_path(paths[path_index].clone())! }
 	}

@@ -74,15 +74,49 @@ pub fn (mut d Document) insert_newline_with_highlights(mut highlights SyntaxHigh
 			return
 		}
 	}
-	d.insert('\n' + indent)!
+	// Splitting a line keeps its indentation; ending one that opens a block
+	// indents the next a level further.
+	rest := d.buffer.snapshot_value.visible_text[selection.end..d.line_end(d.position(selection.end).row)]
+	extra := if rest.trim_space().len == 0 && d.opens_block(mut highlights, row, start) {
+		indent_level(indentation.tabs || (indent_end == line_start && d.prefers_tabs()), d.indent_width())
+	} else {
+		''
+	}
+	d.insert('\n' + indent + extra)!
+}
+
+// opens_block reports whether the text of `row` before `offset` ends with
+// an opening bracket in code, after which Zed's auto-indent indents the next
+// line a level further.
+fn (d &Document) opens_block(mut highlights SyntaxHighlights, row int, offset int) bool {
+	line_start := d.line_start(row)
+	before := d.buffer.snapshot_value.visible_text[line_start..offset].trim_right(' \t')
+	if before.len == 0 || before[before.len - 1] !in [`{`, `(`, `[`] { return false }
+	return highlights.bracket_is_code(d, row, before.len - 1)
 }
 
 pub fn (mut d Document) insert_adjacent_line(below bool) ! {
+	mut highlights := SyntaxHighlights{}
+	defer { drop_owned(highlights) }
+	d.insert_adjacent_line_with_highlights(below, mut highlights)!
+}
+
+// insert_adjacent_line_with_highlights is Zed's Newline Below and Above:
+// a line with the current one's indentation, a level further below a line
+// that opens a block.
+pub fn (mut d Document) insert_adjacent_line_with_highlights(below bool, mut highlights SyntaxHighlights) ! {
 	if d.read_only { return error('The document is read-only.') }
 	row := d.position(d.cursor).row
 	line_start := d.line_start(row)
-	indent_end := d.line_indentation(row).end
-	indent := d.buffer.snapshot_value.visible_text[line_start..indent_end]
+	indentation := d.line_indentation(row)
+	indent_end := indentation.end
+	base := d.buffer.snapshot_value.visible_text[line_start..indent_end]
+	extra := if below && d.opens_block(mut highlights, row, d.line_end(row)) {
+		indent_level(indentation.tabs || (indent_end == line_start && d.prefers_tabs()), d.indent_width())
+	} else {
+		''
+	}
+	indent := base + extra
 	offset := if below { d.line_end(row) } else { line_start }
 	text := if below { '\n' + indent } else { indent + '\n' }
 	cursor := offset + indent.len + if below { 1 } else { 0 }

@@ -56,7 +56,10 @@ menu it opened. Both apps follow them. GPUI reads the button from
 button's 0, so the grabber sets it. Zed's editor menu opens from the
 keyboard as well, at the caret.
 
-The grabber reports the window as unoccluded, since macOS pauses GPUI's
+The grabber never activates the app, which would send whatever someone
+types on the Mac into it, and turns the app's own activation requests
+into no-ops; it reports the window as key and the app as active instead.
+It also reports the window as unoccluded, since macOS pauses GPUI's
 drawing for a covered window, and records the drawables GPUI's
 `CAMetalDisplayLink` hands out as well as those from `nextDrawable`.
 Without both, a busy machine left captures with Zed's first frame, drawn
@@ -282,6 +285,12 @@ shares the action (`workspace: save as`), otherwise zed.v's words with a
 namespace (`pane: close tab`, `project panel: …`, `editor: …`), and an
 empty query lists them alphabetically, as Zed does. zed.v's command set
 differs from Zed's, so the rows themselves differ.
+
+As with Zed's auto-indent, Enter at the end of a line that ends with an
+opening bracket in code, and Newline Below (Cmd+Enter) on such a line,
+start the new line a level further in; splitting a line keeps its
+indentation. Opening a file at a location records the jump, so Go Back
+returns to the file's start, as in Zed.
 
 Folding follows Zed's: Alt+Cmd+[ folds the innermost block around the
 caret and Alt+Cmd+] unfolds it, and Ctrl+- and Ctrl+_ go back and
