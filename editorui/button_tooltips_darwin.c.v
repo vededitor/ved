@@ -12,6 +12,9 @@ const button_tooltip_text_size = 14.0
 // GPUI's default 1.618 line height.
 const button_tooltip_line_height = 22.65
 const button_tooltip_radius = 8.0
+// LabelSize::Small in the 1.618 line height.
+const button_tooltip_meta_size = 12.0
+const button_tooltip_meta_line_height = 19.42
 
 fn (editor &Editor) button_tooltip_title(x f64, y f64) string {
 	pane_width := f64(editor.editor_right() - editor.editor_left())
@@ -60,7 +63,8 @@ fn (editor &Editor) button_tooltip_title(x f64, y f64) string {
 			.outline { 'Outline Panel' }
 			.collaboration { 'Collab Panel' }
 			.git { 'Git Panel' }
-			.project { 'Project Panel' }
+			// An open panel's button closes its dock.
+			.project { if editor.project.visible { 'Close Right Dock' } else { 'Project Panel' } }
 		}
 	}
 	return ''
@@ -99,8 +103,26 @@ fn button_tooltip_shortcut(title &string) string {
 	return match *title {
 		'Buffer Search' { 'Cmd+F' }
 		'Open Threads Sidebar' { 'Alt+Cmd+J' }
+		'Agent Panel' { 'Cmd+?' }
+		'Project Search' { 'Cmd+Shift+F' }
+		'Project Diagnostics' { 'Cmd+Shift+M' }
+		'Terminal Panel' { 'Ctrl+`' }
+		'Debug Panel' { 'Cmd+Shift+D' }
+		'Outline Panel' { 'Cmd+Shift+B' }
+		'Collab Panel' { 'Cmd+Shift+C' }
+		'Git Panel' { 'Ctrl+Shift+G' }
+		'Close Right Dock' { 'Cmd+R' }
+		'Inline Assist' { 'Ctrl+Enter' }
+		'Go Back' { 'Ctrl+-' }
+		'Go Forward' { 'Ctrl+Shift+-' }
+		'Zoom In', 'Zoom Out' { 'Shift+Escape' }
 		else { '' }
 	}
+}
+
+// button_tooltip_meta is the muted second line of a tooltip.
+fn button_tooltip_meta(title &string) string {
+	return if *title == 'Edit Predictions' { 'Configure a Provider' } else { '' }
 }
 
 fn (mut editor Editor) draw_button_tooltip() ! {
@@ -111,8 +133,11 @@ fn (mut editor Editor) draw_button_tooltip() ! {
 	metrics := editor.window.measure_ui_text(&title, button_tooltip_text_size)!
 	// The title and the key binding sit 16 points apart.
 	key_width := if shortcut.len > 0 { 16 + editor.zed_keybinding_width(shortcut, button_tooltip_text_size)! } else { 0.0 }
-	width := layout_width(metrics.width) + key_width + 16 + 2
-	height := button_tooltip_line_height + 8 + 2
+	// A meta line in the small muted label sits under the title.
+	meta := button_tooltip_meta(&title)
+	meta_width := if meta.len > 0 { layout_width(editor.window.measure_ui_text(&meta, button_tooltip_meta_size)!.width) } else { 0.0 }
+	width := fmax(layout_width(metrics.width) + key_width, meta_width) + 16 + 2
+	height := button_tooltip_line_height + (if meta.len > 0 { button_tooltip_meta_line_height } else { 0.0 }) + 8 + 2
 	// GPUI anchors a tooltip at the pointer plus a point, flipping it to
 	// the left or above when it would leave the window, and the container
 	// pads the box by 8 and 10 points. The window's pointer reads half a
@@ -139,6 +164,11 @@ fn (mut editor Editor) draw_button_tooltip() ! {
 	editor.window.draw_elevated_surface(rect, button_tooltip_radius, editor.theme.panel, editor.theme.border_variant, dark)!
 	text_top := top + 1 + 4 + zed_text_offset(button_tooltip_line_height, metrics.height)
 	editor.window.draw_ui_text(&title, left + 1 + 8, text_top, button_tooltip_text_size, editor.theme.foreground)!
+	if meta.len > 0 {
+		meta_metrics := editor.window.measure_ui_text(&meta, button_tooltip_meta_size)!
+		meta_top := top + 1 + 4 + button_tooltip_line_height + zed_text_offset(button_tooltip_meta_line_height, meta_metrics.height)
+		editor.window.draw_ui_text(&meta, left + 1 + 8, meta_top, button_tooltip_meta_size, editor.theme.muted)!
+	}
 	if shortcut.len > 0 {
 		editor.draw_zed_keybinding(shortcut, left + width - 1 - 8, top + 1 + 4 + button_tooltip_line_height / 2,
 			button_tooltip_text_size, editor.theme.muted)!

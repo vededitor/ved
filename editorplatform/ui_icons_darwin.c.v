@@ -79,6 +79,7 @@ pub enum UiIcon {
 	option
 	control
 	return_key
+	escape
 }
 
 // Draw `icon` tinted with `color` in a `size`-point square at (x, y).
@@ -123,6 +124,7 @@ pub fn (mut window Window) draw_ui_icon(icon UiIcon, x f64, y f64, size f64, col
 		.option { 'icons/option.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/option.svg') }
 		.control { 'icons/control.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/control.svg') }
 		.return_key { 'icons/return.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/return.svg') }
+		.escape { 'icons/escape.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/escape.svg') }
 	}
 	data := asset.data()
 	if C.zp_draw_icon(window.handle, name.str, data, asset.len, x, y, size, color.r, color.g, color.b, color.a) == 0 {

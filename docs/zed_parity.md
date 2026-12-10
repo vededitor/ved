@@ -516,10 +516,15 @@ drawn like Zed's `tooltip_container` on an elevated surface, with the title
 in the 14-point UI font on a 22.65-point line. GPUI anchors a tooltip at the
 pointer plus a point, flips it to the left or above when it would leave the
 window, and the container pads the box by 8 and 10 points, so a status bar
-tooltip opens above the pointer. Where captures confirmed an action's key
-binding, it follows the title 16 points later in the muted color, like
-`Buffer Search ⌘ F` and `Open Threads Sidebar ⌥ ⌘ J`; other buttons show
-the title alone.
+tooltip opens above the pointer. An action's key binding follows the title
+16 points later in the muted color, with the bindings captures show: Buffer
+Search ⌘F, Inline Assist ⌃↵, Go Back ⌃-, Go Forward ⌃⇧-, Zoom ⇧⎋, Open
+Threads Sidebar ⌥⌘J, Agent Panel ⌘?, Project Search ⌘⇧F, Project
+Diagnostics ⌘⇧M, Terminal Panel ⌃\`, Debug Panel ⌘⇧D, Outline Panel ⌘⇧B,
+Collab Panel ⌘⇧C and Git Panel ⌃⇧G. While the project panel is open, its
+button's tooltip is Close Right Dock ⌘R. Edit Predictions adds a muted
+12-point `Configure a Provider` line. New, Split Pane, Selection Controls
+and Editor Controls have no binding.
 
 The elevated and modal surfaces' shadows are given in points and scaled to
 device pixels, as Core Graphics takes them, with their blur 1.5 times as
