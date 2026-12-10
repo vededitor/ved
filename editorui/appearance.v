@@ -62,6 +62,7 @@ struct EditorTheme implements Copy {
 	link_text          u32 = 0x73ade9
 	link_uri           u32 = 0x6eb4bf
 	markup_punctuation u32 = 0xd07277
+	namespace          u32 = 0xdce0e5
 	plain              u32 = 0xe0e6ef
 }
 
@@ -131,6 +132,7 @@ fn macos_editor_theme(dark bool) EditorTheme {
 			link_text: 0x73ade9
 			link_uri: 0x6eb4bf
 			markup_punctuation: 0xd07277
+			namespace: 0xdce0e5
 			plain: 0xacb2be
 		}
 	}
@@ -188,6 +190,7 @@ fn macos_editor_theme(dark bool) EditorTheme {
 		link_text: 0x5b79e3
 		link_uri: 0x3882b7
 		markup_punctuation: 0xd3604f
+		namespace: 0x242529
 		plain: 0x242529
 	}
 }
@@ -225,6 +228,7 @@ fn (theme &EditorTheme) syntax_color(kind editorapp.SyntaxKind) u32 {
 		.link_text { theme.link_text }
 		.link_uri { theme.link_uri }
 		.markup_punctuation { theme.markup_punctuation }
+		.namespace { theme.namespace }
 		.plain { theme.plain }
 	}
 }

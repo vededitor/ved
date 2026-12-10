@@ -208,6 +208,68 @@ fn kind_at(highlights &editorapp.SyntaxHighlights, row int, column int) editorap
 	return .plain
 }
 
+// Go follows Zed's highlight query: package names, constants, types in
+// declarations, parameters, results and literals, fields, calls, builtins,
+// literals, comments and directives.
+fn check_go_highlights(root &string) ! {
+	path := os.join_path(*root, 'highlights.go')
+	os.write_file(path, 'package main\nimport str "strings"\nconst MaxSize = 10\ntype Point struct {\n\tX, Y int\n\tsync.Mutex\n}\nfunc (p *Point) Scale(f float64) (int, error) {\n\tq := Point{X: 1}\n\tm := map[string]int{"x": 1}\n\tfmt.Println(len(m), true, nil, "a\\n")\n\treturn int(f), nil\n}\nfunc Map[T any](in []T) []T {\n/* multi\nline */\n//go:build linux\n')!
+	document := editorapp.open_document(path.clone())!
+	mut highlights := editorapp.SyntaxHighlights{}
+	highlights.prepare(&document, document.line_count())
+	checks := [
+		[0, 0, int(editorapp.SyntaxKind.keyword)],
+		[0, 8, int(editorapp.SyntaxKind.namespace)],
+		[1, 7, int(editorapp.SyntaxKind.namespace)],
+		[1, 11, int(editorapp.SyntaxKind.string_literal)],
+		[2, 6, int(editorapp.SyntaxKind.constant)],
+		[2, 16, int(editorapp.SyntaxKind.number)],
+		[3, 5, int(editorapp.SyntaxKind.type_name)],
+		[3, 11, int(editorapp.SyntaxKind.keyword)],
+		[4, 1, int(editorapp.SyntaxKind.property)],
+		[4, 4, int(editorapp.SyntaxKind.property)],
+		[4, 6, int(editorapp.SyntaxKind.type_name)],
+		[5, 1, int(editorapp.SyntaxKind.namespace)],
+		[5, 6, int(editorapp.SyntaxKind.type_name)],
+		[7, 0, int(editorapp.SyntaxKind.keyword)],
+		[7, 6, int(editorapp.SyntaxKind.plain)],
+		[7, 8, int(editorapp.SyntaxKind.operator)],
+		[7, 9, int(editorapp.SyntaxKind.type_name)],
+		[7, 16, int(editorapp.SyntaxKind.function)],
+		[7, 22, int(editorapp.SyntaxKind.plain)],
+		[7, 24, int(editorapp.SyntaxKind.type_name)],
+		[7, 11, int(editorapp.SyntaxKind.type_name)],
+		[7, 39, int(editorapp.SyntaxKind.type_name)],
+		[8, 3, int(editorapp.SyntaxKind.operator)],
+		[8, 6, int(editorapp.SyntaxKind.type_name)],
+		[8, 12, int(editorapp.SyntaxKind.property)],
+		[9, 6, int(editorapp.SyntaxKind.keyword)],
+		[9, 10, int(editorapp.SyntaxKind.type_name)],
+		[9, 17, int(editorapp.SyntaxKind.type_name)],
+		[10, 1, int(editorapp.SyntaxKind.plain)],
+		[10, 5, int(editorapp.SyntaxKind.function)],
+		[10, 13, int(editorapp.SyntaxKind.function)],
+		[10, 21, int(editorapp.SyntaxKind.number)],
+		[10, 27, int(editorapp.SyntaxKind.constant)],
+		[10, 34, int(editorapp.SyntaxKind.string_escape)],
+		[11, 1, int(editorapp.SyntaxKind.keyword)],
+		[11, 16, int(editorapp.SyntaxKind.constant)],
+		[13, 5, int(editorapp.SyntaxKind.function)],
+		[13, 9, int(editorapp.SyntaxKind.type_name)],
+		[13, 11, int(editorapp.SyntaxKind.type_name)],
+		[13, 16, int(editorapp.SyntaxKind.plain)],
+		[13, 21, int(editorapp.SyntaxKind.type_name)],
+		[14, 3, int(editorapp.SyntaxKind.comment)],
+		[15, 0, int(editorapp.SyntaxKind.comment)],
+		[16, 0, int(editorapp.SyntaxKind.keyword)],
+	]
+	for check in checks {
+		kind := kind_at(&highlights, check[0], check[1])
+		assert int(kind) == check[2], 'row ${check[0]} column ${check[1]}: ${kind} in ${highlights.display_line(check[0])}'
+	}
+	println('editor integration: Go highlights follow Zed captures')
+}
+
 // Rust follows Zed's highlight captures: functions, types, constants,
 // operators, punctuation, fields, parameters and attributes.
 fn check_rust_highlights(root &string) ! {

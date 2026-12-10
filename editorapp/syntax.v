@@ -30,6 +30,8 @@ pub enum SyntaxKind {
 	link_text
 	link_uri
 	markup_punctuation
+	// Go's package names, Zed's `namespace`.
+	namespace
 }
 
 pub struct SyntaxSpan implements Copy {
@@ -48,6 +50,7 @@ enum SourceLanguage {
 	python
 	javascript
 	typescript
+	golang
 }
 
 struct QuotedRange implements Copy {
@@ -120,6 +123,13 @@ mut:
 	js_importing     bool
 	js_type_import   bool
 	js_ternary       int
+	// Go: open comments and raw strings, and the bracket frames.
+	go_comment       bool
+	go_comment_start int
+	go_raw           bool
+	go_string_start  int
+	go_depth         int
+	go_frames        [32]u8
 }
 
 // Each tab caches syntax rows as drawing and navigation request them.
@@ -159,6 +169,7 @@ fn source_language(path &string) SourceLanguage {
 		'.py', '.pyi' { .python }
 		'.js', '.jsx', '.mjs', '.cjs' { .javascript }
 		'.ts', '.tsx', '.mts', '.cts' { .typescript }
+		'.go' { .golang }
 		else { .plain }
 	}
 }
@@ -210,6 +221,9 @@ fn (mut highlights SyntaxHighlights) extend_lines(document &Document, end_row in
 		} else if highlights.language in [.javascript, .typescript] {
 			highlights.lines << js_line(&line, document.line_start(row), highlights.language == .typescript,
 				mut highlights.state, mut highlights.block_comments, mut highlights.quoted_ranges, mut tokens)
+		} else if highlights.language == .golang {
+			highlights.lines << go_line(&line, document.line_start(row), mut highlights.state,
+				mut highlights.block_comments, mut highlights.quoted_ranges, mut tokens)
 		} else if highlights.language == .python {
 			highlights.lines << python_line(&line, document.line_start(row), mut highlights.state,
 				mut highlights.quoted_ranges, mut tokens)
@@ -342,7 +356,7 @@ fn is_keyword(word &string, language SourceLanguage) bool {
 		.vlang { *word in v_keywords }
 		.rust { *word in rust_keywords }
 		.json { *word in ['true', 'false', 'null'] }
-		.plain, .markdown, .python, .javascript, .typescript { false }
+		.plain, .markdown, .python, .javascript, .typescript, .golang { false }
 	}
 }
 

@@ -70,6 +70,9 @@ fn markdown_line(line &string, line_start int, mut state LineSyntaxState, mut fe
 		}
 		if state.fence_language == .plain { return []SyntaxSpan{} }
 		if state.fence_language == .python { return python_line(line, line_start, mut fence, mut quoted_ranges, mut tokens) }
+		if state.fence_language == .golang {
+			return go_line(line, line_start, mut fence, mut block_comments, mut quoted_ranges, mut tokens)
+		}
 		if state.fence_language in [.javascript, .typescript] {
 			return js_line(line, line_start, state.fence_language == .typescript, mut fence, mut block_comments,
 				mut quoted_ranges, mut tokens)
@@ -174,6 +177,7 @@ fn fence_language(info string) SourceLanguage {
 		'python', 'py' { .python }
 		'javascript', 'js', 'jsx' { .javascript }
 		'typescript', 'ts', 'tsx' { .typescript }
+		'go', 'golang' { .golang }
 		else { .plain }
 	}
 }
