@@ -114,6 +114,100 @@ fn check_python_highlights(root &string) ! {
 	println('editor integration: Python highlights follow Zed captures for definitions, calls, types, parameters and strings')
 }
 
+// JavaScript and TypeScript follow Zed's highlight queries: declarations,
+// classes, members, parameters, types, template strings, regex literals and
+// comments across lines.
+fn check_typescript_highlights(root &string) ! {
+	path := os.join_path(*root, 'highlights.ts')
+	os.write_file(path, 'import type { Config } from "./config";\nlet total: number = 0;\nclass Circle extends Base {\n  private radius = 1;\n  constructor(r: number, { color }: Options) {\n    this.radius = r ?? MAX_COUNT;\n  }\n}\nconst handler = async (event: Event) => event.x ? /a+b/g.test("s") : -1;\nconst { name, count } = obj;\nconst text = `r=\${this.radius}\\n`;\nitems.map(item => item.id);\ntype Shape = Point | null;\n/* multi\nline */ x = 1;\n')!
+	document := editorapp.open_document(path.clone())!
+	mut highlights := editorapp.SyntaxHighlights{}
+	highlights.prepare(&document, document.line_count())
+	checks := [
+		[0, 0, int(editorapp.SyntaxKind.keyword)],
+		[0, 7, int(editorapp.SyntaxKind.keyword)],
+		[0, 14, int(editorapp.SyntaxKind.type_name)],
+		[0, 23, int(editorapp.SyntaxKind.keyword)],
+		[0, 28, int(editorapp.SyntaxKind.string_literal)],
+		[1, 4, int(editorapp.SyntaxKind.plain)],
+		[1, 9, int(editorapp.SyntaxKind.punctuation_special)],
+		[1, 11, int(editorapp.SyntaxKind.type_name)],
+		[1, 18, int(editorapp.SyntaxKind.operator)],
+		[1, 20, int(editorapp.SyntaxKind.number)],
+		[2, 6, int(editorapp.SyntaxKind.type_name)],
+		[2, 13, int(editorapp.SyntaxKind.keyword)],
+		[2, 21, int(editorapp.SyntaxKind.type_name)],
+		[3, 2, int(editorapp.SyntaxKind.keyword)],
+		[3, 10, int(editorapp.SyntaxKind.property)],
+		[4, 2, int(editorapp.SyntaxKind.attribute)],
+		[4, 14, int(editorapp.SyntaxKind.property)],
+		[4, 17, int(editorapp.SyntaxKind.type_name)],
+		[4, 27, int(editorapp.SyntaxKind.property)],
+		[4, 36, int(editorapp.SyntaxKind.type_name)],
+		[5, 4, int(editorapp.SyntaxKind.number)],
+		[5, 9, int(editorapp.SyntaxKind.property)],
+		[5, 18, int(editorapp.SyntaxKind.plain)],
+		[5, 20, int(editorapp.SyntaxKind.operator)],
+		[5, 23, int(editorapp.SyntaxKind.constant)],
+		[8, 6, int(editorapp.SyntaxKind.function)],
+		[8, 16, int(editorapp.SyntaxKind.keyword)],
+		[8, 23, int(editorapp.SyntaxKind.property)],
+		[8, 30, int(editorapp.SyntaxKind.type_name)],
+		[8, 37, int(editorapp.SyntaxKind.operator)],
+		[8, 40, int(editorapp.SyntaxKind.plain)],
+		[8, 46, int(editorapp.SyntaxKind.property)],
+		[8, 48, int(editorapp.SyntaxKind.operator)],
+		[8, 50, int(editorapp.SyntaxKind.number)],
+		[8, 52, int(editorapp.SyntaxKind.operator)],
+		[8, 55, int(editorapp.SyntaxKind.keyword)],
+		[8, 57, int(editorapp.SyntaxKind.function)],
+		[8, 62, int(editorapp.SyntaxKind.string_literal)],
+		[8, 67, int(editorapp.SyntaxKind.operator)],
+		[9, 8, int(editorapp.SyntaxKind.property)],
+		[9, 14, int(editorapp.SyntaxKind.property)],
+		[9, 24, int(editorapp.SyntaxKind.plain)],
+		[10, 13, int(editorapp.SyntaxKind.string_literal)],
+		[10, 16, int(editorapp.SyntaxKind.punctuation_special)],
+		[10, 18, int(editorapp.SyntaxKind.number)],
+		[10, 23, int(editorapp.SyntaxKind.property)],
+		[10, 29, int(editorapp.SyntaxKind.punctuation_special)],
+		[10, 30, int(editorapp.SyntaxKind.string_escape)],
+		[11, 6, int(editorapp.SyntaxKind.function)],
+		[11, 10, int(editorapp.SyntaxKind.property)],
+		[11, 18, int(editorapp.SyntaxKind.plain)],
+		[11, 23, int(editorapp.SyntaxKind.property)],
+		[12, 0, int(editorapp.SyntaxKind.keyword)],
+		[12, 5, int(editorapp.SyntaxKind.type_name)],
+		[12, 13, int(editorapp.SyntaxKind.type_name)],
+		[12, 19, int(editorapp.SyntaxKind.punctuation_special)],
+		[12, 21, int(editorapp.SyntaxKind.type_name)],
+		[13, 0, int(editorapp.SyntaxKind.comment)],
+		[14, 0, int(editorapp.SyntaxKind.comment)],
+		[14, 8, int(editorapp.SyntaxKind.plain)],
+		[14, 12, int(editorapp.SyntaxKind.number)],
+	]
+	for check in checks {
+		kind := kind_at(&highlights, check[0], check[1])
+		assert int(kind) == check[2], 'row ${check[0]} column ${check[1]}: ${kind} in ${highlights.display_line(check[0])}'
+	}
+	// In JavaScript the ALL_CAPS rule follows the call rule, so calls of
+	// constants keep the constant color; TypeScript colors them as calls.
+	js_path := os.join_path(*root, 'highlights.js')
+	os.write_file(js_path, 'MAX(); run(a);\n')!
+	js := editorapp.open_document(js_path.clone())!
+	mut js_highlights := editorapp.SyntaxHighlights{}
+	js_highlights.prepare(&js, js.line_count())
+	assert kind_at(&js_highlights, 0, 0) == .constant && kind_at(&js_highlights, 0, 7) == .function
+	println('editor integration: JavaScript and TypeScript highlights follow Zed captures')
+}
+
+fn kind_at(highlights &editorapp.SyntaxHighlights, row int, column int) editorapp.SyntaxKind {
+	for item in highlights.display_line(row) {
+		if column >= item.start && column < item.end { return item.kind }
+	}
+	return .plain
+}
+
 // Rust follows Zed's highlight captures: functions, types, constants,
 // operators, punctuation, fields, parameters and attributes.
 fn check_rust_highlights(root &string) ! {

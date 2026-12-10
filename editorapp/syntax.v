@@ -46,6 +46,8 @@ enum SourceLanguage {
 	json
 	markdown
 	python
+	javascript
+	typescript
 }
 
 struct QuotedRange implements Copy {
@@ -95,6 +97,29 @@ mut:
 	py_args              [16]u8
 	py_param_mode        u8
 	py_return_annotation bool
+	// JavaScript and TypeScript: open comments and template strings, the
+	// bracket frames with their member and default states, type annotations,
+	// declarations, class and interface headers, imports and conditionals.
+	js_comment       bool
+	js_comment_start int
+	js_template      bool
+	js_string_start  int
+	js_content_start int
+	js_depth         int
+	js_frames        [32]u8
+	js_members       [32]u8
+	js_values        [32]u8
+	js_type          bool
+	js_type_depth    int
+	js_type_started  bool
+	js_return_type   bool
+	js_after_params  bool
+	js_declaring     bool
+	js_header        u8
+	js_alias         bool
+	js_importing     bool
+	js_type_import   bool
+	js_ternary       int
 }
 
 // Each tab caches syntax rows as drawing and navigation request them.
@@ -132,6 +157,8 @@ fn source_language(path &string) SourceLanguage {
 		'.json' { .json }
 		'.md', '.markdown', '.mdx' { .markdown }
 		'.py', '.pyi' { .python }
+		'.js', '.jsx', '.mjs', '.cjs' { .javascript }
+		'.ts', '.tsx', '.mts', '.cts' { .typescript }
 		else { .plain }
 	}
 }
@@ -180,6 +207,9 @@ fn (mut highlights SyntaxHighlights) extend_lines(document &Document, end_row in
 			}
 			highlights.state.markdown_setext_rows = 0
 			highlights.fence_rows << if fenced && highlights.state.fence != 0 { highlights.state.fence_language } else { SourceLanguage.plain }
+		} else if highlights.language in [.javascript, .typescript] {
+			highlights.lines << js_line(&line, document.line_start(row), highlights.language == .typescript,
+				mut highlights.state, mut highlights.block_comments, mut highlights.quoted_ranges, mut tokens)
 		} else if highlights.language == .python {
 			highlights.lines << python_line(&line, document.line_start(row), mut highlights.state,
 				mut highlights.quoted_ranges, mut tokens)
@@ -312,7 +342,7 @@ fn is_keyword(word &string, language SourceLanguage) bool {
 		.vlang { *word in v_keywords }
 		.rust { *word in rust_keywords }
 		.json { *word in ['true', 'false', 'null'] }
-		.plain, .markdown, .python { false }
+		.plain, .markdown, .python, .javascript, .typescript { false }
 	}
 }
 
