@@ -63,13 +63,14 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | First buffer line | 112, 24pt rows | Matches |
 | Gutter | Line numbers end near 58, text at 91 | Matches on macOS. Linux keeps a 64-point gutter |
 | Vertical scrollbar | 15 points with a track border, always-visible thumb and caret marker | Matches on macOS |
+| Horizontal scrollbar | 15-point overlay for lines wider than the view | Matches on macOS |
 | Status bar | 669 border, 670–700, icon buttons, `1:1`, language | Matches on macOS. Glyph edges differ slightly |
 | Project panel | From 35, root folder row, 26pt rows, indent guides | Matches on macOS. Glyph edges differ slightly |
 | Opening a folder and a file | One tab | Matches |
 | Markdown | Markdown and Markdown-inline captures, fenced code | Matches for the fixture; Rust and JSON fences are highlighted, other fenced languages are plain |
 | Rust | Tree-sitter captures, indent guides, run markers | Matches for the fixture; captures are recognized lexically |
 | JSON | Keys, literals, punctuation, escapes; two-column guides; fold chevron | Matches for the fixture |
-| Python | Tree-sitter captures | Matches for the fixture; Zed's status bar also shows the active Python toolchain, and its horizontal scrollbar is not drawn yet |
+| Python | Tree-sitter captures | Matches for the fixture; Zed's status bar also shows the active Python toolchain |
 | Glyph rasterization | GPUI glyph atlas | Matches: glyphs drawn through GPUI-style masks |
 | Icon rasterization | GPUI SVG sprites | Matches: icons drawn through GPUI-style masks |
 
@@ -189,6 +190,20 @@ the first editor shows it until the first scroll, and later it shows for a
 second after a scroll or while the pointer moves over it. It also stays
 while the caret is out of view or a search is open. The thumb edges and the
 caret marker fall on device pixels.
+
+Lines wider than the view also get Zed's horizontal scrollbar, which shows
+and hides with the vertical one. It overlays the bottom 15 points of the
+text, from the text's left edge to the vertical scrollbar, so the text and
+indent guides run on under its translucent thumb. As in Zed's
+`ScrollbarLayout`, the range is the buffer's longest line, the viewport is
+the text width less two of GPUI's em widths (the bounding-box width of
+`m`), the thumb is at least 25 points long, and it has no border. Revealing
+the caret keeps one em advance to its right, as Zed's horizontal autoscroll
+does.
+
+Filled rectangles snap each edge to a device pixel with halves toward zero,
+as GPUI's `paint_quad` does, so the caret, thumbs and borders land on the
+same pixels as Zed's.
 
 The One Dark captures match as closely as One Light: every area has the
 same colors, and only glyph edges differ.
