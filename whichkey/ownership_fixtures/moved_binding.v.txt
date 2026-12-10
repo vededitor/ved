@@ -1,0 +1,9 @@
+module main
+import whichkey
+import sync.arc
+fn consume(binding whichkey.PendingBinding) int { return binding.remaining_keystrokes.len }
+fn main() {
+	binding := whichkey.PendingBinding{action_name: arc.new('Open'.to_owned())}
+	println(consume(binding))
+	println(binding.action_name.get())
+}

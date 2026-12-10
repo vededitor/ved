@@ -1,0 +1,7 @@
+# Which-key support — rank 825
+
+`WindowBindings` supplies the UI2 window's existing candidate list and the command palette's action-name humanizer. `KeyboardMapper` supplies platform key mapping. They are explicit sibling contracts; the translated collection code deliberately does not recalculate key dispatch precedence. Spawn-by-name actions retain their task labels, completed or too-short bindings are skipped, and the complete 19-sequence filter list applies only to which-key display.
+
+`init` registers settings and new-workspace observation through `Ui2Host`. The host delivers new-workspace, pending-input, timer, and popup-dismissal events to the corresponding V methods. `TimerTask` owns its cancellation callback; replacing or clearing the task cancels the previous wait. Generation checks reject late delivery, disabled settings preserve the source's early return, an existing popup prevents duplicate creation, and workspace references are weak. The host supplies the missing sibling modal factory and renders that modal through UI2. No GPUI renderer is imported.
+
+Rust immutable slices become borrowed V arrays, owned candidate output transfers by value, immutable action labels use `sync.arc`, and timer handles implement `Owned, Drop`. The source's six production functions and all nine production comment tokens are mapped; event-method extraction preserves the nested asynchronous callback logic.

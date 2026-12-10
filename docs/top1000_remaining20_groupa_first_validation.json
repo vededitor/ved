@@ -1,0 +1,182 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 ed03b9e",
+    "revision": "ed03b9e733efb2351b89811145d17f7163052019",
+    "upstream_modified": false,
+    "executable_sha256": "934fb71d61acfc256add7a3c316a56f02fb8236424b148466e2816ef322d7080"
+  },
+  "flags": [
+    "-ownership",
+    "-path",
+    "/workspace/scratch/a8a095c5c8fa/zed.v|@vlib|@vmodules",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 821,
+      "module": "gpuiregistry",
+      "source_path": "tooling/xtask/src/tasks/gpui/registry.rs",
+      "source_blob": "2a87757d8db80fb8c42137bd42e21a113bffb3ab",
+      "production_functions": 7,
+      "production_comments": 0,
+      "production_lines": 250,
+      "file_sha256": {
+        "gpuiregistry/ownership_fixtures/moved_config.v.txt": "f24c9b1b358a5d79489d886b4c7f9478baaf4748d7d94c754545bde47a94d5b5",
+        "gpuiregistry/ownership_fixtures/positive.v.txt": "194b95537e6760462f320a68227219ac05b547e30bad3b69a47667e102fbaa88",
+        "gpuiregistry/registry.v": "75ce5b24206184de04656ec8423eac30262783623a012562fd5216e17cd54d9b",
+        "gpuiregistry/registry_test.v": "50c410cc5739a5c7d09f198e4b1e4b01b15946e06aaeff30ca62f47065218f52",
+        "gpuiregistry/source_comments.v": "64b70c69420fc84025df2c76e51a626df264d3b7631712efa22e0c458a1e63d0"
+      },
+      "checks": [
+        {
+          "label": "gpuiregistry_production",
+          "exit_code": 0,
+          "seconds": 2.367,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuiregistry_registry_test_compile",
+          "exit_code": 0,
+          "seconds": 2.202,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuiregistry_registry_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "c5bfc73049a4c7a3467845c69a8c6890a65722e1d45b875faac4af0324b2e1a6"
+        },
+        {
+          "label": "gpuiregistry_registry_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 4.569,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuiregistry_registry_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.008,
+          "log_sha256": "c5bfc73049a4c7a3467845c69a8c6890a65722e1d45b875faac4af0324b2e1a6"
+        },
+        {
+          "label": "gpuiregistry_moved_config_compile",
+          "exit_code": 1,
+          "seconds": 0.28,
+          "log_sha256": "c9f8ced676d63b7e46af07c5375d821dc42b9f918c9b35468a3adb9ea7ca2837",
+          "expected_ownership_diagnostic": "/home/agent/.codex/skills/remote-skills/zed-v-toolchain-a8a095c5c8fa/gates/gpuiregistry_whichkey/gpuiregistry_moved_config.v:8:10: error: use of moved value: `config`; move occurs because `config` has type `gpuiregistry.GitHubConfig`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "gpuiregistry_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.278,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gpuiregistry_positive_run",
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 825,
+      "module": "whichkey",
+      "source_path": "crates/which_key/src/which_key.rs",
+      "source_blob": "a84a0638a4081ac88b433132d6973208a7f60329",
+      "production_functions": 6,
+      "production_comments": 9,
+      "production_lines": 185,
+      "file_sha256": {
+        "whichkey/ownership_fixtures/moved_binding.v.txt": "81b7012d7ec54c6fd5c2afad866194190ce7f8cf3ee2735c06066acd3e9b4ae5",
+        "whichkey/ownership_fixtures/positive.v.txt": "e5369e2e4e9f52862fa828ba38e09106357ef09def81047e5127e8e210b4d990",
+        "whichkey/source_comments.v": "8248ed9e549744854a33316ff5b88b558f54570cb0f2b4536e39d034209bf0e6",
+        "whichkey/which_key.v": "2fb1d1d4e170bd89b87b3ade8c0c1285619b93ed65b8197f4f31ff744272ccb4",
+        "whichkey/which_key_test.v": "566c07f28c0ee0333bf7cea303ac8c5430933ab98316a75e8cf2681c573d6975"
+      },
+      "checks": [
+        {
+          "label": "whichkey_production",
+          "exit_code": 0,
+          "seconds": 2.566,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "whichkey_which_key_test_compile",
+          "exit_code": 0,
+          "seconds": 2.647,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "whichkey_which_key_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "whichkey_which_key_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 5.877,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "whichkey_which_key_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.009,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "whichkey_moved_binding_compile",
+          "exit_code": 1,
+          "seconds": 0.361,
+          "log_sha256": "ccf7787e04ca802769bdd9ac85809ad8cfc1b3f8c72b9095a73bd1b91a67d7cc",
+          "expected_ownership_diagnostic": "/home/agent/.codex/skills/remote-skills/zed-v-toolchain-a8a095c5c8fa/gates/gpuiregistry_whichkey/whichkey_moved_binding.v:8:10: error: use of moved value: `binding`; move occurs because `binding` has type `whichkey.PendingBinding`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "whichkey_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.33,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "whichkey_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_remaining20.py": "aaeeb4ccce31419d4b22e115840afe4055f73e0bfee58b9ca22e5b44a9b37da7",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_remaining20_selection.json": "5c56ae28c0c5cb73ffeacb306d955383221ca5d7c2aa1dd89fbeb27c957b414d",
+    "docs/gpuiregistry_translation.json": "340da9457e0070f2f68a5201fbddd808576b17347ec28f20debc3b31266bf38e",
+    "docs/whichkey_translation.json": "b3c7d9ed8007e387156689922ba648c344322940b56450a259cfdd3d35f75763"
+  }
+}

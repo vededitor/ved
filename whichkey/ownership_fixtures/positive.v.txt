@@ -1,0 +1,10 @@
+module main
+import whichkey
+import sync.arc
+fn main() {
+	binding := whichkey.PendingBinding{action_name: arc.new('Open'.to_owned())}
+	peer := binding.action_name.clone()
+	assert binding.action_name.strong_count() == 2
+	assert *peer.get() == 'Open'
+	assert whichkey.filtered_keystrokes().len == 19
+}

@@ -1,0 +1,182 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 ed03b9e",
+    "revision": "ed03b9e733efb2351b89811145d17f7163052019",
+    "upstream_modified": false,
+    "executable_sha256": "934fb71d61acfc256add7a3c316a56f02fb8236424b148466e2816ef322d7080"
+  },
+  "flags": [
+    "-ownership",
+    "-path",
+    "/workspace/scratch/a8a095c5c8fa/zed.v|@vlib|@vmodules",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 979,
+      "module": "displaymapbench",
+      "source_path": "crates/benchmarks/benches/display_map.rs",
+      "source_blob": "06117a665f04aa498cb77e8e5d6f629b4e8c7d45",
+      "production_functions": 4,
+      "production_comments": 0,
+      "production_lines": 292,
+      "file_sha256": {
+        "displaymapbench/behavior_test.v": "e33502b8fdd89dae2d969fac2af050896f866ab79944d9343886550a373634d1",
+        "displaymapbench/benchmark.v": "66f34ce1ae7067f22bb9db3bfbb6f8136658509a4929ef1b6ebd49b516a7aba7",
+        "displaymapbench/ownership_fixtures/moved_value.v.txt": "64c03314ce352ea03e659dfe300e9262343f8dec1eca6dd8b9fd6a669424e064",
+        "displaymapbench/ownership_fixtures/positive.v.txt": "6f68036973d9b2648c3c088c17c7b28d864f7ca8d33b37671179d720e3137fe0",
+        "displaymapbench/source_comments.v": "6517a76fdeadee50592e57b227eee2bf8811a74fba041aebb4b5f298dbe7aaf4"
+      },
+      "checks": [
+        {
+          "label": "displaymapbench_production",
+          "exit_code": 0,
+          "seconds": 2.714,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "displaymapbench_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 2.46,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "displaymapbench_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.012,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "displaymapbench_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 5.176,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "displaymapbench_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.058,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "displaymapbench_moved_value_compile",
+          "exit_code": 1,
+          "seconds": 0.261,
+          "log_sha256": "693e2e21bb1d407fe428c38acd9ffe7722a4b92038f2dca7551fe9687d5d35e8",
+          "expected_ownership_diagnostic": "/home/agent/.codex/skills/remote-skills/zed-v-toolchain-a8a095c5c8fa/gates/displaymapbench_settingsfile/displaymapbench_moved_value.v:10:10: error: use of moved value: `case`; move occurs because `case` has type `displaymapbench.BenchmarkCase`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "displaymapbench_positive_compile",
+          "exit_code": 0,
+          "seconds": 1.971,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "displaymapbench_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 980,
+      "module": "settingsfile",
+      "source_path": "crates/settings/src/settings_file.rs",
+      "source_blob": "f1c190cb9c3fb2652cde79c14c47f4155450832c",
+      "production_functions": 4,
+      "production_comments": 3,
+      "production_lines": 194,
+      "file_sha256": {
+        "settingsfile/behavior_test.v": "1e9ceb28ea3960ee92db0ffd65d98dca487f6da2b5439b78973b6162e312fd71",
+        "settingsfile/ownership_fixtures/moved_value.v.txt": "a4027fbc4fc3903a192e2bce9c692f5b41b9128e9a012f9737e713bf7048a6e9",
+        "settingsfile/ownership_fixtures/positive.v.txt": "7e41876d7114bc18bb37779d382af3226a906d9e5a0a0d3ed11a443549d0f073",
+        "settingsfile/source_comments.v": "29f85d57fadc22c49169f769c40280b9f01f131e0f9c470fd56ed6a79fe2e72d",
+        "settingsfile/watch.v": "7eaa75f1d1729e134be9d725f2b86ba962c289d47ce4454bc9e3d35184200270"
+      },
+      "checks": [
+        {
+          "label": "settingsfile_production",
+          "exit_code": 0,
+          "seconds": 1.952,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "settingsfile_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 2.371,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "settingsfile_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "settingsfile_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 5.026,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "settingsfile_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.008,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "settingsfile_moved_value_compile",
+          "exit_code": 1,
+          "seconds": 0.344,
+          "log_sha256": "6111e2d11bfd1e2d056bc63b20843efd75ed8bae274fa5d1d2386a8ff3ce135a",
+          "expected_ownership_diagnostic": "/home/agent/.codex/skills/remote-skills/zed-v-toolchain-a8a095c5c8fa/gates/displaymapbench_settingsfile/settingsfile_moved_value.v:10:10: error: use of moved value: `stream`; move occurs because `stream` has type `settingsfile.WatchStream`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "settingsfile_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.084,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "settingsfile_positive_run",
+          "exit_code": 0,
+          "seconds": 0.003,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_remaining20.py": "aaeeb4ccce31419d4b22e115840afe4055f73e0bfee58b9ca22e5b44a9b37da7",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_remaining20_selection.json": "5c56ae28c0c5cb73ffeacb306d955383221ca5d7c2aa1dd89fbeb27c957b414d",
+    "docs/displaymapbench_translation.json": "cf3ea93a6ecbbfa8759d95599b0e550e8f27cafa24d6ef7e4062c84b45a1a1e1",
+    "docs/settingsfile_translation.json": "8d70008b684e244f0034ce002b4a104b0e390391213393fa6cfe42075d4c5e19"
+  }
+}

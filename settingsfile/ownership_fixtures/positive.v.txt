@@ -1,0 +1,12 @@
+module main
+
+import settingsfile
+fn read(stream &settingsfile.WatchStream) u64 { return stream.id }
+fn consume(stream settingsfile.WatchStream) { assert stream.id == 4 }
+
+fn main() {
+	stream := settingsfile.WatchStream{id: 4}
+	assert read(&stream) == 4
+	assert read(&stream) == 4
+	consume(stream)
+}

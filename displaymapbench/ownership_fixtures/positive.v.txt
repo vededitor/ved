@@ -1,0 +1,12 @@
+module main
+
+import displaymapbench
+import sync.arc
+fn consume(value displaymapbench.BenchmarkCase) { assert value.name.len > 0 }
+
+fn main() {
+	snapshot := arc.new(displaymapbench.Snapshot{id: 4})
+	case := displaymapbench.BenchmarkCase{name: 'case'.to_owned(), parameter: 'x'.to_owned(), snapshot: snapshot.clone()}
+	consume(case)
+	assert snapshot.strong_count() == 1
+}

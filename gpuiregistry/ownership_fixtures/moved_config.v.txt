@@ -1,0 +1,9 @@
+module main
+import gpuiregistry
+fn consume(config gpuiregistry.GitHubConfig) int { return config.crate_name.len }
+fn main() {
+	name := 'gpui'.to_owned()
+	config := gpuiregistry.expected_workflow(&name)
+	println(consume(config))
+	println(config.crate_name)
+}

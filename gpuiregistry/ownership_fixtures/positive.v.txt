@@ -1,0 +1,9 @@
+module main
+import gpuiregistry
+fn main() {
+	name := 'gpui'.to_owned()
+	first := gpuiregistry.expected_workflow(&name)
+	second := gpuiregistry.expected_workflow(&name)
+	assert name == 'gpui'
+	assert first.crate_name == second.crate_name
+}
