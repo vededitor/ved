@@ -2,6 +2,7 @@
 module editorui
 
 import editorplatform
+import math
 
 // Zed's project panel labels use the default label size, 0.875 rem.
 const project_label_size = $if macos { 14.0 } $else { 13.0 }
@@ -107,6 +108,16 @@ fn (editor &Editor) project_label_x(row ProjectRow) f64 {
 	return editor.project_icon_x(row) + offset
 }
 
+// Zed pads each folded folder name by two points, so its separator has two
+// points on either side.
+const project_component_padding = $if macos { 2.0 } $else { 0.0 }
+
+// project_text_width is the width a label takes in Zed's layout, where
+// GPUI rounds text widths up to whole points.
+fn project_text_width(width f64) f64 {
+	return $if macos { math.ceil(width) } $else { width }
+}
+
 fn (mut editor Editor) project_component_at(row ProjectRow, x f64) int {
 	mut left := editor.project_label_x(row)
 	if row.first == row.last || x < left { return row.last }
@@ -115,7 +126,7 @@ fn (mut editor Editor) project_component_at(row ProjectRow, x f64) int {
 	for index in row.first .. row.last {
 		label := &editor.project.tree.entries[index].name
 		metrics := editor.window.measure_ui_text(label, project_label_size) or { return row.last }
-		left += metrics.width + gap.width
+		left += project_text_width(metrics.width) + project_text_width(gap.width) + 2 * project_component_padding
 		if x < left { return index }
 	}
 	return row.last
@@ -140,10 +151,11 @@ fn (mut editor Editor) draw_project_label(row ProjectRow, y f64, color editorpla
 		if editor.project.focused && editor.project.selected == index {
 			editor.window.fill_rect(editorplatform.Rect{ x: x, y: y + project_label_top + 16, width: metrics.width, height: 1 }, color)!
 		}
-		x += metrics.width
+		x += project_text_width(metrics.width)
 		if index < row.last {
+			x += project_component_padding
 			editor.window.draw_ui_text(&separator, x, y + project_label_top, project_label_size, color)!
-			x += gap.width
+			x += project_text_width(gap.width) + project_component_padding
 		}
 	}
 }
