@@ -66,6 +66,7 @@ struct EditorTheme implements Copy {
 	selector           u32 = 0xdfc184
 	diff_plus          u32 = 0x98c379
 	diff_minus         u32 = 0xe06c75
+	embedded           u32 = 0xdce0e5
 	plain              u32 = 0xe0e6ef
 }
 
@@ -139,6 +140,7 @@ fn macos_editor_theme(dark bool) EditorTheme {
 			selector: 0xdfc184
 			diff_plus: 0x98c379
 			diff_minus: 0xe06c75
+			embedded: 0xdce0e5
 			plain: 0xacb2be
 		}
 	}
@@ -200,6 +202,7 @@ fn macos_editor_theme(dark bool) EditorTheme {
 		selector: 0x669f59
 		diff_plus: 0x50a14f
 		diff_minus: 0xe45649
+		embedded: 0x242529
 		plain: 0x242529
 	}
 }
@@ -241,6 +244,7 @@ fn (theme &EditorTheme) syntax_color(kind editorapp.SyntaxKind) u32 {
 		.selector { theme.selector }
 		.diff_plus { theme.diff_plus }
 		.diff_minus { theme.diff_minus }
+		.embedded { theme.embedded }
 		.plain { theme.plain }
 	}
 }

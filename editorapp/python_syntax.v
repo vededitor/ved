@@ -514,6 +514,15 @@ fn python_interpolation(line &string, open int, end int, mut tokens []SyntaxSpan
 			tokens << SyntaxSpan{ start: at, end: at + 1, kind: .punctuation_special }
 			return at + 1
 		}
+		if depth == 0 && (ch == `!` || ch == `:`) && !(ch == `!` && at + 1 < end && (*line)[at + 1] == `=`) {
+			// A conversion or format spec, uncaptured inside the embedded
+			// interpolation.
+			mut spec_end := at + 1
+			for spec_end < end && (*line)[spec_end] != `}` { spec_end++ }
+			tokens << SyntaxSpan{ start: at, end: spec_end, kind: .embedded }
+			at = spec_end
+			continue
+		}
 		if ch in [`(`, `[`, `{`] { depth++ }
 		if ch in [`)`, `]`, `}`] { depth-- }
 		if ch in [`(`, `)`, `[`, `]`, `{`, `}`, `,`, `.`] {

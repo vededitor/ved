@@ -37,6 +37,8 @@ pub enum SyntaxKind {
 	// Added and removed lines in diffs.
 	diff_plus
 	diff_minus
+	// Uncaptured text inside an injection, such as an f-string's `!r`.
+	embedded
 }
 
 pub struct SyntaxSpan implements Copy {
