@@ -3310,6 +3310,8 @@ The `gpuiwindow/`, `macoswindow/`, `gpuilist/`, `utilpaths/`, `waylandclient/`, 
 
 The configuration-menu grapheme implementation retains the selected **MIT** permission for `unicode-segmentation` 1.13.3, including its Unicode 17 algorithm, property tables and official test data. Its exact [MIT notice](agentconfigoptions/unicode_data/LICENSE-MIT), [copyright notice](agentconfigoptions/unicode_data/COPYRIGHT), and [source provenance](agentconfigoptions/unicode_data/provenance.json) are retained.
 
+The `nucleomatcher/` module is a modified V translation of **nucleo-matcher 0.3.1** (Pascal Kuthe), the fuzzy matcher Zed 1.31.0's `fuzzy_nucleo` crate ranks the command palette, file finder, tab switcher and outline with. It stays under the **Mozilla Public License 2.0**, file by file, as each of its files states; the license text is in [LICENSES/MPL-2.0.txt](LICENSES/MPL-2.0.txt). MPL-2.0 permits combining it with the GPL-3.0-or-later code that uses it.
+
 The `gpuiplatform` hash helpers preserve the contracts of **rustc-hash 2.1.3** (The Rust Project Developers, Apache-2.0 OR MIT) and **SeaHash 4.1.0** (ticki and Tom Almeida, MIT). Dependency source hashes and independent compatibility vectors are recorded in [the hash contract record](docs/gpui_platform_hash_vectors.json); the additional permission notice is retained in [LICENSES/MIT.txt](LICENSES/MIT.txt).
 
 ## Ten additional translations after rank 300
