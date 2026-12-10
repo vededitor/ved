@@ -33,7 +33,7 @@ fn test_registration_catalog_and_shared_adapters() {
 	fs := arc.new(Service{ name: 'filesystem' })
 	node := arc.new(Service{ name: 'node' })
 	init(registry.clone(), fs, node, fixture_host(), false, mut app) or { panic(err) }
-	assert registry.registrations().len == 23
+	assert registry.registrations().len == 24
 	assert registry.available_adapter_names() == ['tailwindcss-language-server', 'tailwindcss-intellisense-css', 'eslint', 'vtsls', 'typescript-language-server']
 	assert named_adapters(&registry, 'python').len == 6
 	assert named_adapters(&registry, 'javascript').len == 2
@@ -102,6 +102,24 @@ fn test_subscription_cancelled_on_owner_drop() {
 	assert cancel_count.load() == 1
 }
 
+fn test_v_is_a_native_language() {
+	registry := new_registry(14)
+	mut app := App{}
+	init(registry.clone(), arc.new(Service{ name: 'fs' }), arc.new(Service{ name: 'node' }),
+		fixture_host(), false, mut app) or { panic(err) }
+	registrations := registry.registrations()
+	v_languages := registrations.filter(it.name == 'V')
+	assert v_languages.len == 1
+	assert (v_languages[0].grammar or { '' }) == 'v'
+	v_name := 'V'
+	assert registry.adapters_for(&v_name).len == 1
+	loaded := v_languages[0].loader.get().load() or { panic(err) }
+	assert loaded.config.name == 'V'
+	assert loaded.queries.len == 8
+	assert loaded.queries['highlights'].contains('(function_declaration')
+	assert loaded.queries['indents'].len > 0
+}
+
 fn test_missing_adapter_is_explicit() {
 	host := Host{}
 	name := 'rust'
@@ -165,7 +183,7 @@ fn test_initial_settings_failure_cancels_created_subscription() {
 			return Subscription{id: 99, cancel: fn (_ u64) { cancel_count.add(1) }}
 		}
 		initial_settings: fn (registry &LanguageRegistry) !string {
-			assert registry.registrations().len == 23
+			assert registry.registrations().len == 24
 			return error('initial settings unavailable')
 		}
 	})
