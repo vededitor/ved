@@ -303,10 +303,27 @@ over the placeholder with the caret after it. The chevron of a folded
 line takes the accent color. Zed also highlights the bracket pair beside
 that caret, which zed.v doesn't yet.
 
-Cmd+D follows Zed's Select Next as far as one cursor goes: without a
-selection it selects the word at the caret. Adding the next occurrence
-needs multiple cursors, which zed.v doesn't have yet, so it reports that;
-like Zed, it does nothing when there is no other occurrence.
+On macOS, zed.v has Zed's multiple selections. The newest selection is
+the one scrolling, the breadcrumbs and single-selection commands use; the
+others are kept beside it, and overlapping ones merge. Cmd+D is Zed's
+Select Next: from carets it selects the word at each, and then adds the
+next match after the newest selection, wrapping before the oldest, as a
+whole word when it started at a caret and ignoring ASCII case as Zed's
+default search settings do. Cmd+Shift+L selects every match and keeps the
+newest selection. Alt+Cmd+Up and Down add a caret, or the same columns,
+on the row past the topmost or bottommost selection, skipping rows too
+short for a selection, and Alt+click adds a caret. Typing, Backspace (with
+its indentation stops), Delete, Enter (keeping each line's indentation),
+the arrows, Home and End act at every selection; typing groups for undo,
+and Undo and Redo restore every selection. Copy puts one selection, or a
+caret's line, per line on the clipboard, Cut removes the selections, and
+Paste puts one clipboard line at each selection when the counts match and
+the whole text at each otherwise. Escape keeps the oldest selection, as
+Zed's Cancel does. Every selection is drawn with its caret, every caret's
+row gets the active line background unless a selection covers part of it,
+and the status bar sums them as Zed's does, as in `2:5 (2 selections, 2
+lines, 8 characters)`. Other commands act on the newest selection and drop
+the others, where Zed would apply most of them at every selection.
 
 On macOS, Ctrl+Tab opens Zed's tab switcher: a Picker 28 rems wide in
 the modal layer without a query field, listing the tabs by recent use in

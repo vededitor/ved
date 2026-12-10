@@ -151,8 +151,7 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 			editor.run_command(.duplicate_project_entry)!
 			return
 		}
-		if !editor.project.focused && editor.prompt == .none && key == `d` && modifiers == editorplatform.mod_super {
-			editor.select_next_occurrence()!
+		if !editor.project.focused && editor.prompt == .none && editor.multi_cursor_key(event, key, modifiers)! {
 			return
 		}
 		if editor.project.focused && key == `n`

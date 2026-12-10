@@ -171,7 +171,10 @@ fn check_document_context_menu() ! {
 	assert editor.document().anchor == anchor && editor.document().cursor == cursor
 	println('editor integration: text context menu preserves selection and routes mouse, palette, and read-only actions')
 	check_copy_and_trim()!
-	$if macos { check_select_next_occurrence()! }
+	$if macos {
+		check_select_next_occurrence()!
+		check_multiple_cursors()!
+	}
 }
 
 // check_select_next_occurrence follows Zed's Cmd+D as far as one cursor
@@ -183,14 +186,72 @@ fn check_select_next_occurrence() ! {
 	editor.go_to_location(editorapp.FileLocation{ line: 3, column: 2 })
 	send(mut editor, `d`, platform.mod_super, '')
 	send(mut editor, `d`, platform.mod_super, '')
-	assert editor.document().selected_text() == 'alone' && editor.status == ''
+	assert editor.document().selected_text() == 'alone' && editor.document().selection_count() == 1
 	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 5 })
 	send(mut editor, `d`, platform.mod_super, '')
-	assert editor.document().selected_text() == 'main' && editor.status == ''
+	assert editor.document().selected_text() == 'main' && editor.document().selection_count() == 1
+	// The next whole word joins as the newest selection.
 	send(mut editor, `d`, platform.mod_super, '')
-	assert editor.document().selected_text() == 'main' && editor.status == 'Multiple cursors are not available yet.'
+	assert editor.document().selection_count() == 2 && editor.document().selected_text() == 'main'
+	assert editor.cursor_position_label() == '2:5 (2 selections, 2 lines, 8 characters)'
+	send(mut editor, `d`, platform.mod_super, '')
+	assert editor.document().selection_count() == 2
+	// Typing replaces every selection, and Undo restores them all.
+	send(mut editor, 0, 0, 'x')
+	assert editor.document().text() == 'fn x() {}\nx\nalone\n' && editor.document().selection_count() == 2
+	send(mut editor, platform.key_backspace, 0, '')
+	send(mut editor, 0, 0, 'run')
+	assert editor.document().text() == 'fn run() {}\nrun\nalone\n'
+	send(mut editor, `z`, platform.mod_super, '')
 	assert editor.document().text() == text
-	println('editor integration: Cmd+D selects the word at the caret and needs multiple cursors for more')
+	assert editor.document().selection_count() == 2
+	// Escape keeps the oldest selection.
+	send(mut editor, platform.key_escape, 0, '')
+	assert editor.document().selection_count() == 1
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 0, column: 7 }
+	println('editor integration: Cmd+D adds the next whole word, edits every selection, and Escape keeps the oldest')
+}
+
+// check_multiple_cursors adds carets above and below, moves and deletes
+// at each, selects every occurrence, and drops the others for commands
+// that act on one selection.
+fn check_multiple_cursors() ! {
+	text := 'alpha one\nbeta\ngamma three\n'
+	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(480, 359)!, 480, 359)!
+	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 6 })
+	$if macos {
+		add_below := platform.mod_super | platform.mod_alt
+		send(mut editor, platform.key_down, add_below, '')
+		// "beta" is shorter than the caret's column; the caret clamps to its end.
+		assert editor.document().selection_count() == 2
+		send(mut editor, platform.key_down, add_below, '')
+		assert editor.document().selection_count() == 3
+		send(mut editor, platform.key_home, 0, '')
+		send(mut editor, 0, 0, '> ')
+		assert editor.document().text() == '> alpha one\n> beta\n> gamma three\n'
+		send(mut editor, platform.key_end, platform.mod_shift, '')
+		assert editor.cursor_position_label() == '3:14 (3 selections, 3 lines, 24 characters)'
+		send(mut editor, platform.key_left, 0, '')
+		send(mut editor, platform.key_right, 0, '')
+		send(mut editor, platform.key_backspace, 0, '')
+		assert editor.document().text() == '> lpha one\n> eta\n> amma three\n'
+		send(mut editor, platform.key_end, 0, '')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.document().text() == '> lpha one\n\n> eta\n\n> amma three\n\n'
+		send(mut editor, `z`, platform.mod_super, '')
+		send(mut editor, `z`, platform.mod_super, '')
+		assert editor.document().text() == '> alpha one\n> beta\n> gamma three\n'
+		// A command for one selection keeps the newest.
+		send(mut editor, platform.key_escape, 0, '')
+		editor.go_to_location(editorapp.FileLocation{ line: 1, column: 1 })
+		send(mut editor, platform.key_right, platform.mod_shift, '')
+		send(mut editor, `l`, platform.mod_super | platform.mod_shift, '')
+		assert editor.document().selection_count() == 3 && editor.document().selected_text() == '>'
+		assert editor.cursor_position_label() == '1:2 (3 selections, 3 lines, 3 characters)'
+		send(mut editor, `a`, platform.mod_super, '')
+		assert editor.document().selection_count() == 1
+	}
+	println('editor integration: carets above and below, editing at each, and Select All Matches follow Zed')
 }
 
 // check_copy_and_trim follows Zed's Copy and Trim: the first line's

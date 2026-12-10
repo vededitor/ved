@@ -19,9 +19,13 @@ pub:
 	end   int
 }
 
-struct SelectionState implements Copy {
+pub struct SelectionState implements Copy {
+pub:
 	cursor int
 	anchor int
+	// The order the selection was added in, as Zed's selection ids: the
+	// newest has the largest.
+	id     int
 }
 
 struct LineEndingChange implements Copy {
@@ -55,6 +59,12 @@ mut:
 	selection_undo      []AnchoredSelection
 	selection_redo      []AnchoredSelection
 	bracket_pairs       []AutoBracketPair
+	// The selections besides the newest one, which cursor and anchor hold,
+	// in no order, and the ones each transaction restores on undo and redo.
+	others              []SelectionState
+	others_history      map[string]OtherSelections
+	newest_id           int
+	next_selection_id   int
 	bookmarks           []Bookmark
 	folds               []Fold
 	saved_text          string

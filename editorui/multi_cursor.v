@@ -1,0 +1,453 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module editorui
+
+import editorapp
+import editorplatform
+import encoding.utf8
+
+// Zed's multiple selections on macOS. Cmd+D adds the next occurrence of
+// the newest selection, Cmd+Shift+L selects every occurrence, Alt+Cmd+Up
+// and Down add a caret on the row above or below, and Alt+click adds one.
+// Typing, Backspace, Delete, Enter, the arrows, Home and End, copying,
+// cutting and pasting act on every selection; Escape keeps the oldest, as
+// Zed's Cancel does. Other commands act on the newest selection alone.
+
+// SelectNextState follows Zed's: whether matches must be whole words, as
+// after Cmd+D from a caret, and whether the search found nothing more.
+struct SelectNextState implements Copy {
+	wordwise bool
+mut:
+	done bool
+}
+
+// multi_cursor_key handles the keys that create or act on several
+// selections. It returns false for keys that act on the newest one alone,
+// after dropping the others.
+fn (mut editor Editor) multi_cursor_key(event &editorplatform.Event, key u64, modifiers u32) !bool {
+	$if !macos { return false }
+	active := editor.active_tab
+	cmd := editorplatform.mod_super
+	shift := modifiers & editorplatform.mod_shift != 0
+	if key == `d` && modifiers == cmd {
+		editor.select_next_occurrence()!
+		return true
+	}
+	if key == `l` && modifiers == cmd | editorplatform.mod_shift {
+		editor.select_all_occurrences()!
+		return true
+	}
+	editor.select_next = none
+	if key in [editorplatform.key_up, editorplatform.key_down] && modifiers == cmd | editorplatform.mod_alt {
+		editor.add_selection_vertically(key == editorplatform.key_down)!
+		return true
+	}
+	if !editor.tabs[active].document.has_other_selections() { return false }
+	plain := modifiers & ~editorplatform.mod_shift == 0
+	match key {
+		editorplatform.key_escape {
+			if modifiers == 0 {
+				editor.tabs[active].document.keep_oldest_selection()
+				editor.changed()
+				return true
+			}
+		}
+		editorplatform.key_left, editorplatform.key_right, editorplatform.key_up, editorplatform.key_down,
+		editorplatform.key_home, editorplatform.key_end {
+			if plain {
+				editor.move_each_selection(key, shift)!
+				editor.changed()
+				return true
+			}
+		}
+		editorplatform.key_backspace, editorplatform.key_delete {
+			if modifiers == 0 {
+				editor.delete_at_each_selection(if key == editorplatform.key_backspace { -1 } else { 1 })!
+				editor.changed()
+				return true
+			}
+		}
+		editorplatform.key_enter {
+			if modifiers == 0 {
+				editor.newline_at_each_selection()
+				editor.changed()
+				return true
+			}
+		}
+		else {}
+	}
+	// Undo and redo restore every selection; copying, cutting and pasting
+	// use them all.
+	if modifiers & cmd != 0 && modifiers & (editorplatform.mod_alt | editorplatform.mod_control) == 0
+		&& key in [`z`, `c`, `x`, `v`] {
+		return false
+	}
+	if modifiers & (cmd | editorplatform.mod_control | editorplatform.mod_alt) == 0 && event.text.len > 0
+		&& !event.text.bytes().any(it < 32 && it != 9) && key != editorplatform.key_tab {
+		ranges := editor.selection_ranges()
+		editor.tabs[active].document.replace_selections(&ranges, event.text.clone()) or {
+			editor.report(err.msg())
+		}
+		editor.tabs[active].preferred_x = -1
+		editor.changed()
+		return true
+	}
+	// Any other command acts on the newest selection.
+	editor.tabs[active].document.clear_other_selections()
+	return false
+}
+
+fn (editor &Editor) selection_ranges() []editorapp.SelectionRange {
+	all := editor.tabs[editor.active_tab].document.selections()
+	return all.map(it.range())
+}
+
+// move_each_selection moves every selection as the key moves one.
+fn (mut editor Editor) move_each_selection(key u64, extend bool) ! {
+	active := editor.active_tab
+	all := editor.tabs[active].document.selections()
+	mut moved := []editorapp.SelectionState{cap: all.len}
+	for selection in all {
+		editor.tabs[active].document.update_selection(selection.anchor, selection.cursor, false)
+		editor.tabs[active].preferred_x = -1
+		match key {
+			editorplatform.key_left { editor.move_cluster(-1, extend)! }
+			editorplatform.key_right { editor.move_cluster(1, extend)! }
+			editorplatform.key_up { editor.move_vertical(-1, extend)! }
+			editorplatform.key_down { editor.move_vertical(1, extend)! }
+			else {
+				line := editor.caret_display_line()!
+				column := if key == editorplatform.key_home { editor.display_home_column(line) } else { line.end }
+				editor.set_display_caret(line, column, extend)
+			}
+		}
+		document := &editor.tabs[active].document
+		moved << editorapp.SelectionState{ anchor: document.anchor, cursor: document.cursor, id: selection.id }
+	}
+	editor.tabs[active].document.set_selections(&moved)
+	editor.tabs[active].preferred_x = -1
+	editor.follow_cursor = true
+}
+
+// delete_at_each_selection deletes each selection, or the grapheme before
+// or after each caret, with Backspace's indentation stops.
+fn (mut editor Editor) delete_at_each_selection(direction int) ! {
+	active := editor.active_tab
+	all := editor.tabs[active].document.selections()
+	mut ranges := []editorapp.SelectionRange{cap: all.len}
+	// The targets come from moving the newest caret to each in turn, without
+	// ending the undo group, so deleting groups with typing.
+	newest_cursor := editor.tabs[active].document.cursor
+	newest_anchor := editor.tabs[active].document.anchor
+	for selection in all {
+		range := selection.range()
+		if range.start != range.end {
+			ranges << range
+			continue
+		}
+		editor.tabs[active].document.cursor = selection.cursor
+		editor.tabs[active].document.anchor = selection.anchor
+		target := if direction < 0 {
+			editor.tabs[active].document.previous_indentation_stop() or { editor.cluster_target(-1)! }
+		} else {
+			editor.cluster_target(1)!
+		}
+		ranges << editorapp.SelectionRange{ start: imin(target, range.start), end: imax(target, range.end) }
+	}
+	editor.tabs[active].document.cursor = newest_cursor
+	editor.tabs[active].document.anchor = newest_anchor
+	// Ranges from neighboring carets may meet but not overlap.
+	for index in 1 .. ranges.len {
+		if ranges[index].start < ranges[index - 1].end {
+			ranges[index] = editorapp.SelectionRange{ start: ranges[index - 1].end, end: imax(ranges[index - 1].end, ranges[index].end) }
+		}
+	}
+	editor.tabs[active].document.replace_selections(&ranges, ''.to_owned()) or { editor.report(err.msg()) }
+	editor.tabs[active].preferred_x = -1
+}
+
+// newline_at_each_selection breaks each line, keeping its indentation.
+fn (mut editor Editor) newline_at_each_selection() {
+	active := editor.active_tab
+	document := &editor.tabs[active].document
+	all := document.selections()
+	mut ranges := []editorapp.SelectionRange{cap: all.len}
+	mut texts := []string{cap: all.len}
+	for selection in all {
+		range := selection.range()
+		row := document.position(range.start).row
+		start := document.line_start(row)
+		line := document.text_range(start, range.start)
+		mut indent := 0
+		for indent < line.len && line[indent] in [` `, `\t`] { indent++ }
+		texts << '\n' + line[..indent]
+		drop_owned(line)
+		ranges << range
+	}
+	editor.tabs[active].document.replace_selections_each(&ranges, &texts) or { editor.report(err.msg()) }
+	drop_owned(texts)
+	editor.tabs[active].preferred_x = -1
+}
+
+// select_next_occurrence is Zed's Select Next (Cmd+D). From carets it
+// selects the word at each; from selections of one text it adds the next
+// match after the newest selection, wrapping before the oldest, as a whole
+// word when it began at a caret. Like Zed's default search settings, it
+// ignores ASCII case.
+fn (mut editor Editor) select_next_occurrence() ! {
+	active := editor.active_tab
+	all := editor.tabs[active].document.selections()
+	if all.all(it.anchor == it.cursor) {
+		mut words := []editorapp.SelectionState{cap: all.len}
+		for selection in all {
+			editor.tabs[active].document.update_selection(selection.anchor, selection.cursor, false)
+			word := editor.word_at_caret()!
+			words << editorapp.SelectionState{ anchor: word.start, cursor: word.end, id: selection.id }
+		}
+		editor.tabs[active].document.set_selections(&words)
+		editor.select_next = SelectNextState{ wordwise: true, done: words.all(it.anchor == it.cursor) }
+		editor.changed()
+		return
+	}
+	mut state := editor.select_next or { SelectNextState{} }
+	if state.done { return }
+	query := editor.common_selected_text() or {
+		editor.select_next = none
+		return
+	}
+	defer { drop_owned(query) }
+	mut newest := all[0]
+	mut oldest := all[0]
+	for selection in all {
+		if selection.id > newest.id { newest = selection }
+		if selection.id < oldest.id { oldest = selection }
+	}
+	document := &editor.tabs[active].document
+	text := document.text()
+	defer { drop_owned(text) }
+	mut found := ?editorapp.SelectionRange(none)
+	for pass in 0 .. 2 {
+		mut from := if pass == 0 { newest.range().end } else { 0 }
+		limit := if pass == 0 { text.len } else { oldest.range().start }
+		for {
+			start := index_ignoring_ascii_case(&text, &query, from) or { break }
+			end := start + query.len
+			if end > limit { break }
+			from = start + 1
+			if state.wordwise && (inside_word(&text, start) || inside_word(&text, end)) { continue }
+			if all.any(it.range().start < end && it.range().end > start) { continue }
+			found = editorapp.SelectionRange{ start: start, end: end }
+			break
+		}
+		if found != none { break }
+	}
+	if range := found {
+		backward := newest.cursor < newest.anchor
+		editor.tabs[active].document.add_selection(if backward { range.end } else { range.start },
+			if backward { range.start } else { range.end })
+		editor.follow_cursor = true
+	} else {
+		state.done = true
+	}
+	editor.select_next = state
+	editor.changed()
+}
+
+// select_all_occurrences is Zed's Select All Matches (Cmd+Shift+L).
+fn (mut editor Editor) select_all_occurrences() ! {
+	active := editor.active_tab
+	if editor.tabs[active].document.selections().all(it.anchor == it.cursor) {
+		editor.select_next_occurrence()!
+	}
+	state := editor.select_next or { SelectNextState{} }
+	query := editor.common_selected_text() or { return }
+	defer { drop_owned(query) }
+	// The selection that was newest stays newest, as in Zed.
+	newest := editor.tabs[active].document.selection_range()
+	text := editor.tabs[active].document.text()
+	defer { drop_owned(text) }
+	mut from := 0
+	for {
+		start := index_ignoring_ascii_case(&text, &query, from) or { break }
+		end := start + query.len
+		from = end
+		if state.wordwise && (inside_word(&text, start) || inside_word(&text, end)) { continue }
+		if editor.tabs[active].document.selections().any(it.range().start < end && it.range().end > start) { continue }
+		editor.tabs[active].document.add_selection(start, end)
+	}
+	editor.tabs[active].document.make_newest(newest)
+	editor.select_next = SelectNextState{ wordwise: state.wordwise, done: true }
+	editor.changed()
+}
+
+// common_selected_text is the text every selection holds, if they hold one.
+fn (editor &Editor) common_selected_text() ?string {
+	document := &editor.tabs[editor.active_tab].document
+	all := document.selections()
+	first := all[0].range()
+	if first.start == first.end { return none }
+	text := document.text_range(first.start, first.end)
+	for selection in all[1..] {
+		range := selection.range()
+		other := document.text_range(range.start, range.end)
+		same := other == text
+		drop_owned(other)
+		if !same {
+			drop_owned(text)
+			return none
+		}
+	}
+	return text
+}
+
+fn index_ignoring_ascii_case(text &string, query &string, from int) ?int {
+	if query.len == 0 { return none }
+	for start in from .. text.len - query.len + 1 {
+		mut matched := true
+		for index in 0 .. query.len {
+			a := (*text)[start + index]
+			b := (*query)[index]
+			if a != b && ascii_lower(a) != ascii_lower(b) {
+				matched = false
+				break
+			}
+		}
+		if matched { return start }
+	}
+	return none
+}
+
+fn ascii_lower(ch u8) u8 {
+	return if ch >= `A` && ch <= `Z` { ch + 32 } else { ch }
+}
+
+// inside_word reports whether an offset falls between two word characters.
+fn inside_word(text &string, offset int) bool {
+	if offset <= 0 || offset >= text.len { return false }
+	mut before := offset - 1
+	for before > 0 && (*text)[before] & 0xc0 == 0x80 { before-- }
+	left, _ := utf8.decode_rune_at(*text, before)
+	right, _ := utf8.decode_rune_at(*text, offset)
+	return editorapp.is_word_character(left) && editorapp.is_word_character(right)
+}
+
+// add_selection_vertically is Zed's Add Selection Above and Below: a caret,
+// or the same columns, on the row past the topmost or bottommost selection.
+// Rows too short for a selection's columns are skipped.
+fn (mut editor Editor) add_selection_vertically(below bool) ! {
+	active := editor.active_tab
+	document := &editor.tabs[active].document
+	all := document.selections()
+	edge := if below { all.last() } else { all[0] }
+	range := edge.range()
+	start := document.position(range.start)
+	end := document.position(range.end)
+	if start.row != end.row { return }
+	mut row := if below { end.row + 1 } else { start.row - 1 }
+	for row >= 0 && row < document.line_count() {
+		line_length := document.position(document.line_end(row)).column
+		if range.start == range.end || line_length >= end.column {
+			anchor_column := if edge.anchor <= edge.cursor { start.column } else { end.column }
+			cursor_column := if edge.anchor <= edge.cursor { end.column } else { start.column }
+			anchor := document.offset_at(row, imin(anchor_column, line_length))
+			cursor := document.offset_at(row, imin(cursor_column, line_length))
+			editor.tabs[active].document.add_selection(anchor, cursor)
+			editor.follow_cursor = true
+			editor.changed()
+			return
+		}
+		row += if below { 1 } else { -1 }
+	}
+}
+
+// copy_selections is the text Copy puts on the clipboard with several
+// selections: each selection, or each caret's line, one per line.
+fn (editor &Editor) copy_selections() string {
+	document := &editor.tabs[editor.active_tab].document
+	all := document.selections()
+	mut parts := []string{cap: all.len}
+	for selection in all {
+		range := selection.range()
+		if range.start == range.end {
+			row := document.position(range.start).row
+			parts << document.text_range(document.line_start(row), document.line_end(row))
+		} else {
+			parts << document.text_range(range.start, range.end)
+		}
+	}
+	return parts.join('\n')
+}
+
+// paste_at_selections pastes a line at each selection when the clipboard
+// has one per selection, as Zed does, and the whole text at each otherwise.
+fn (mut editor Editor) paste_at_selections(text &string) ! {
+	active := editor.active_tab
+	ranges := editor.selection_ranges()
+	lines := text.split('\n')
+	defer { drop_owned(lines) }
+	editor.tabs[active].document.break_undo_group()
+	if lines.len == ranges.len {
+		editor.tabs[active].document.replace_selections_each(&ranges, &lines)!
+	} else {
+		editor.tabs[active].document.replace_selections(&ranges, text.clone())!
+	}
+	editor.tabs[active].document.break_undo_group()
+}
+
+// add_caret_at_click adds a caret where Alt+click lands, as Zed's
+// multi-cursor modifier does.
+fn (mut editor Editor) add_caret_at_click(offset int) {
+	active := editor.active_tab
+	editor.tabs[active].document.add_selection(offset, offset)
+	editor.tabs[active].preferred_x = -1
+	editor.changed()
+}
+
+// draw_other_selections draws the selections and carets besides the newest.
+fn (mut editor Editor) draw_other_selections(lines &[]DisplayLine, viewport editorplatform.Rect, scroll_x f64, selections bool, carets bool) ! {
+	active := editor.active_tab
+	others := editor.tabs[active].document.other_selections()
+	defer { drop_owned(others) }
+	for selection in others {
+		range := selection.range()
+		$if macos {
+			if selections && range.end > range.start { editor.draw_zed_selection(lines, viewport, scroll_x, range)! }
+		}
+		if !carets { continue }
+		offset := selection.cursor
+		document := &editor.tabs[active].document
+		row := document.position(offset).row
+		column := offset - document.line_start(row)
+		for index, line in *lines {
+			if line.row != row || column < line.start || column > line.end { continue }
+			if column == line.end && line.end < line.line_end { continue }
+			text := editor.display_text(line)
+			x := editor.display_caret_x(&text, column - line.start, scroll_x)!
+			drop_owned(text)
+			y := viewport.y + f64(index) * editor.line_height
+			editor.window.fill_rect(editorplatform.Rect{ x: x, y: y, width: 2, height: editor.line_height }, editor.theme.accent)!
+			break
+		}
+	}
+}
+
+// active_line_rows are the rows with the active line background: as in
+// Zed, each caret's row, unless a selection covers part of it.
+fn (editor &Editor) active_line_rows() []int {
+	document := &editor.tabs[editor.active_tab].document
+	all := document.selections()
+	mut carets := []int{}
+	mut selected := []int{}
+	for selection in all {
+		range := selection.range()
+		first := document.position(range.start).row
+		if range.start == range.end {
+			carets << first
+			continue
+		}
+		mut last := document.position(range.end).row
+		// A selection ending at a line start doesn't select that row.
+		if last > first && document.line_start(last) == range.end { last-- }
+		for row in first .. last + 1 { selected << row }
+	}
+	return carets.filter(it !in selected)
+}

@@ -157,6 +157,8 @@ mut:
 	file_symbol_picker FileSymbolPicker
 	file_picker       FilePicker
 	project_search    ProjectTextSearch
+	// Zed's Select Next state while Cmd+D adds selections.
+	select_next       ?SelectNextState
 	project_search_options editorapp.SearchOptions = editorapp.SearchOptions{ ignore_case: true }
 	pending           PendingAction
 	next_close_tab    int
@@ -731,6 +733,10 @@ fn (mut editor Editor) paste_document(text &string) ! {
 		.above_line { editor.tabs[active].document.paste_above_line(text)! }
 		.match_indentation { editor.tabs[active].document.paste_with_matching_indentation(text)! }
 		.text {
+			if editor.tabs[active].document.has_other_selections() {
+				editor.paste_at_selections(text)!
+				return
+			}
 			editor.tabs[active].document.break_undo_group()
 			editor.tabs[active].document.insert(text.clone())!
 			editor.tabs[active].document.break_undo_group()

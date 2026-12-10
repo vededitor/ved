@@ -113,6 +113,7 @@ pub fn (mut d Document) update_selection(anchor int, cursor int, record_history 
 	changed := next_anchor != d.anchor || next_cursor != d.cursor
 	if changed && record_history { d.remember_selection() }
 	d.break_undo_group()
+	d.others.clear()
 	d.anchor = next_anchor
 	d.cursor = next_cursor
 	d.preferred_column = -1
@@ -131,6 +132,9 @@ fn (mut d Document) refresh_index() {
 	}
 	d.cursor = d.clip_offset(d.cursor)
 	d.anchor = d.clip_offset(d.anchor)
+	for index in 0 .. d.others.len {
+		d.others[index] = SelectionState{ cursor: d.clip_offset(d.others[index].cursor), anchor: d.clip_offset(d.others[index].anchor) }
+	}
 	d.preferred_column = -1
 }
 
@@ -183,6 +187,7 @@ fn (mut d Document) replace_normalized_range(start int, end int, normalized stri
 	cursor := start + normalized.len
 	if d.buffer.snapshot_value.visible_text[start..end] == normalized {
 		if d.cursor != cursor || d.anchor != cursor { d.remember_selection() }
+		d.others.clear()
 		d.cursor = cursor
 		d.anchor = cursor
 		drop_owned(normalized)

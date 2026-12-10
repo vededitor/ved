@@ -761,6 +761,21 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 				editor.report('The document is read-only.')
 				return
 			}
+			// Several selections copy one per line and cut their text.
+			if editor.tabs[active].document.has_other_selections() && !editor.project.focused {
+				text := editor.copy_selections()
+				defer { drop_owned(text) }
+				editor.window.set_clipboard(&text) or {
+					editor.report(err.msg())
+					return
+				}
+				if command == .cut {
+					ranges := editor.selection_ranges()
+					editor.tabs[active].document.replace_selections(&ranges, ''.to_owned()) or { editor.report(err.msg()) }
+				}
+				editor.changed()
+				return
+			}
 			has_selection := editor.tabs[active].document.has_selection()
 			text := if has_selection {
 				editor.tabs[active].document.selected_text()

@@ -48,27 +48,6 @@ fn (mut editor Editor) select_word_at_caret() ! {
 	}
 }
 
-// select_next_occurrence is Zed's Cmd+D: without a selection it selects
-// the word at the caret. Adding the next occurrence needs multiple
-// cursors, which zed.v doesn't have yet; like Zed, nothing happens when
-// there is none.
-fn (mut editor Editor) select_next_occurrence() ! {
-	document := &editor.tabs[editor.active_tab].document
-	if !document.has_selection() {
-		word := editor.word_at_caret()!
-		if word.start < word.end {
-			editor.tabs[editor.active_tab].document.select_range(word.start, word.end)
-			editor.changed()
-		}
-		return
-	}
-	selected := document.selected_text()
-	defer { drop_owned(selected) }
-	text := document.text()
-	defer { drop_owned(text) }
-	if text.count(selected) > 1 { editor.report('Multiple cursors are not available yet.') }
-}
-
 fn (mut editor Editor) word_range(line &string, offset int, at_caret bool) !editorapp.SelectionRange {
 	stops := editor.window.grapheme_boundaries(line)!
 	defer { drop_owned(stops) }

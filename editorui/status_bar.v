@@ -27,16 +27,23 @@ fn (editor &Editor) zed_position_label(cursor editorapp.Position) string {
 	}
 	label := zed_cursor_label(cursor)
 	document := editor.document()
-	range := document.selection_range()
-	if range.start == range.end { return label }
-	start := document.position(range.start)
-	end := document.position(range.end)
-	mut lines := end.row - start.row
-	if end.column != 0 { lines++ }
-	text := document.selected_text()
-	characters := text.runes().len
-	drop_owned(text)
+	// Zed sums the lines and characters of every selection.
+	mut lines := 0
+	mut characters := 0
+	all := document.selections()
+	for selection in all {
+		range := selection.range()
+		if range.start == range.end { continue }
+		start := document.position(range.start)
+		end := document.position(range.end)
+		lines += end.row - start.row
+		if end.column != 0 { lines++ }
+		text := document.text_range(range.start, range.end)
+		characters += text.runes().len
+		drop_owned(text)
+	}
 	mut parts := []string{}
+	if all.len > 1 { parts << '${all.len} selections' }
 	if lines > 1 { parts << '${lines} lines' }
 	if characters > 0 { parts << if characters > 1 { '${characters} characters' } else { '1 character' } }
 	if parts.len == 0 { return label }

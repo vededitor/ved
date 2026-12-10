@@ -105,11 +105,13 @@ pub fn (mut editor Editor) frame() ! {
 	} else {
 		?editorapp.BracketMatch(none)
 	}
-	show_active_line := editor.theme.active_line.a > 0 && selected.start == selected.end
+	active_rows := editor.active_line_rows()
+	defer { drop_owned(active_rows) }
+	show_active_line := editor.theme.active_line.a > 0 && active_rows.len > 0
 	if preview != none || show_active_line {
 		for index, line in lines {
 			is_preview := if target := preview { line.row >= target.line.row && line.row <= target.last_row } else { false }
-			if !is_preview && (!show_active_line || line.row != cursor.row) { continue }
+			if !is_preview && (!show_active_line || line.row !in active_rows) { continue }
 			y := viewport.y + f64(index) * editor.line_height
 			editor.window.fill_rect(editorplatform.Rect{
 				x: editor.editor_left()
@@ -126,6 +128,7 @@ pub fn (mut editor Editor) frame() ! {
 		if preview == none && selected.end > selected.start {
 			editor.draw_zed_selection(&lines, viewport, scroll_x, selected)!
 		}
+		if preview == none { editor.draw_other_selections(&lines, viewport, scroll_x, true, false)! }
 	}
 	caret := if target := preview {
 		// Zed's editor shows no caret while the modal has the keyboard.
@@ -214,6 +217,10 @@ pub fn (mut editor Editor) frame() ! {
 			}
 		}
 	}
+	if preview == none && editor.focused && !editor.project.focused && editor.caret_visible && editor.prompt == .none
+		&& !editor.text_drag.moved {
+		editor.draw_other_selections(&lines, viewport, scroll_x, false, true)!
+	}
 	editor.window.pop_clip()!
 	editor.draw_gutter(&lines, cursor.row, viewport)!
 	editor.draw_runnables(&lines, viewport)!
@@ -247,10 +254,14 @@ pub fn (mut editor Editor) frame() ! {
 fn (editor &Editor) is_active_row(row int, cursor_row int) bool {
 	$if macos {
 		document := editor.document()
-		selected := document.selection_range()
-		first := document.position(selected.start).row
-		last := document.position(selected.end).row
-		return row >= first && row <= last
+		// Every selection's rows are active.
+		for selection in document.selections() {
+			selected := selection.range()
+			if row >= document.position(selected.start).row && row <= document.position(selected.end).row {
+				return true
+			}
+		}
+		return false
 	}
 	return row == cursor_row
 }

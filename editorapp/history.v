@@ -8,6 +8,8 @@ import time
 // for both the text and the resulting selection.
 fn (mut d Document) apply_edits(edits []tb.TextEdit, selection SelectionState, record_change bool) tb.Lamport {
 	before := SelectionState{ cursor: d.cursor, anchor: d.anchor }
+	// An edit at the newest selection alone leaves the others behind.
+	d.others.clear()
 	start := edits[0].range.start
 	d.selection_redo.clear()
 	d.change_navigation_index = none
@@ -110,6 +112,7 @@ pub fn (mut d Document) undo() bool {
 		if ending := entry.line_ending { d.buffer.set_line_ending(ending.before) }
 	}
 	d.refresh_index()
+	d.restore_other_selections(transaction.id.key(), false)
 	return true
 }
 
@@ -123,6 +126,7 @@ pub fn (mut d Document) redo() bool {
 		if ending := entry.line_ending { d.buffer.set_line_ending(ending.after) }
 	}
 	d.refresh_index()
+	d.restore_other_selections(transaction.id.key(), true)
 	d.break_undo_group()
 	return true
 }
