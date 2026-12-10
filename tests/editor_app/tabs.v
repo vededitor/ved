@@ -1077,6 +1077,12 @@ fn check_reopen_closed_tab_search(root &string) ! {
 	enter := platform.key_enter
 	editor.open_path(path.clone())!
 	send(mut editor, `h`, control, '')
+	$if macos {
+		// Zed seeds the query with the word at the caret and moves to the
+		// replacement; go back to the query to type another.
+		send(mut editor, platform.key_tab, platform.mod_shift, '')
+		send(mut editor, `a`, control, '')
+	}
 	send(mut editor, 0, 0, 'strasse')
 	send(mut editor, `w`, reopen, '')
 	// Zed's search bar moves to the replacement with Tab.

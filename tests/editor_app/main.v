@@ -321,6 +321,7 @@ fn main() {
 	check_search_options() or { panic(err) }
 	check_case_insensitive_search() or { panic(err) }
 	$if macos { check_search_bar() or { panic(err) } }
+	$if macos { check_regex_search_bar() or { panic(err) } }
 	check_use_selection_for_find() or { panic(err) }
 	check_selection_occurrence() or { panic(err) }
 	$if macos {

@@ -12,6 +12,7 @@ pub struct SearchOptions implements Copy {
 pub mut:
 	whole_word  bool
 	ignore_case bool
+	regex       bool
 }
 
 fn matching_ranges(original &string, text &string, query &string, spans &[]FoldedSpan, whole_word bool, limit int) []SelectionRange {
@@ -43,6 +44,7 @@ fn is_whole_word_match(text &string, range SelectionRange) bool {
 }
 
 fn range_matches_query(text &string, range SelectionRange, query &string, options SearchOptions) bool {
+	if options.regex { return regex_range_matches(text, range, query, options) }
 	if options.whole_word && !is_whole_word_match(text, range) { return false }
 	selected := (*text)[range.start..range.end]
 	return search_text_equal(&selected, query, options.ignore_case)
@@ -55,6 +57,7 @@ fn next_literal_match(text &string, query &string, offset int) ?SelectionRange {
 
 fn search_ranges(text &string, query &string, options SearchOptions, limit int) []SelectionRange {
 	if query.len == 0 || limit <= 0 { return []SelectionRange{} }
+	if options.regex { return regex_search_ranges(text, query, options, limit) }
 	if !options.ignore_case {
 		return matching_ranges(text, text, query, &[]FoldedSpan{}, options.whole_word, limit)
 	}
@@ -131,10 +134,10 @@ pub fn (mut d Document) replace_all(query &string, replacement &string, options 
 	if found.len == 0 { return 0 }
 	normalized := tb.normalize_text(replacement)
 	defer { drop_owned(normalized) }
-	if !options.ignore_case && *query == normalized { return found.len }
+	if !options.ignore_case && !options.regex && *query == normalized { return found.len }
 	mut edits := []tb.TextEdit{}
 	for range in found {
-		if options.ignore_case && range.end - range.start == normalized.len {
+		if (options.ignore_case || options.regex) && range.end - range.start == normalized.len {
 			original := d.buffer.snapshot_value.visible_text[range.start..range.end]
 			defer { drop_owned(original) }
 			if original == normalized { continue }

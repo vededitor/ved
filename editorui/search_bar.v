@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module editorui
 
+import editorapp
+
 // On macOS, Find opens Zed's buffer search bar: a second toolbar row, 6
 // points below the breadcrumbs and 32 points tall. It selects the match at
 // or after the cursor as the query changes, and Enter and Shift+Enter move
@@ -8,6 +10,9 @@ module editorui
 const search_bar_height = 38.0
 // The replace row adds a second 32-point row, 8 points below the first.
 const search_replace_height = 40.0
+// An invalid regex adds Zed's error label under the query: 8 points below
+// it, less its -4 top margin, a 19.5-point small label.
+const search_error_height = 23.5
 
 fn (editor &Editor) search_bar_shown() bool {
 	$if macos {
@@ -20,7 +25,33 @@ fn (editor &Editor) search_bar_shown() bool {
 // search_bar_extent is the height the search bar adds to the toolbar.
 fn (editor &Editor) search_bar_extent() f64 {
 	if !editor.search_bar_shown() { return 0 }
-	return search_bar_height + if editor.search_replace { search_replace_height } else { 0.0 }
+	return search_bar_height + editor.search_error_extent() + if editor.search_replace { search_replace_height } else { 0.0 }
+}
+
+// search_replace_offset is how far the replace row sits below the query.
+fn (editor &Editor) search_replace_offset() f64 {
+	return search_replace_height + editor.search_error_extent()
+}
+
+fn (editor &Editor) search_error_extent() f64 {
+	message := editor.search_query_error()
+	defer { drop_owned(message) }
+	return if message.len > 0 { search_error_height } else { 0.0 }
+}
+
+// search_text is the search bar's query, for tests.
+pub fn (editor &Editor) search_text() string { return editor.search_bar_query() }
+
+// search_error is the search bar's query error, for tests.
+pub fn (editor &Editor) search_error() string { return editor.search_query_error() }
+
+// search_query_error is Zed's message for a regex query that doesn't
+// parse, or ''.
+fn (editor &Editor) search_query_error() string {
+	if !editor.search_bar_shown() || !editor.tabs[editor.active_tab].search_options.regex { return ''.to_owned() }
+	query := editor.search_bar_query()
+	defer { drop_owned(query) }
+	return editorapp.regex_parse_error(&query)
 }
 
 // The prompt edits the field with the keyboard; the other one's text waits.
@@ -44,6 +75,35 @@ fn (mut editor Editor) focus_search_field(replace bool) {
 	editor.prompt_cursor = editor.prompt_text.len
 	editor.prompt_selection_end = 0
 	editor.needs_redraw = true
+}
+
+// search_seed is the query Find starts with. Zed seeds it from the cursor
+// (seed_search_query_from_cursor is "always"), escaped for a regex query,
+// or keeps the last query.
+fn (editor &Editor) search_seed() string {
+	active := editor.active_tab
+	seed := editor.cursor_search_seed()
+	if seed.len == 0 { return editor.tabs[active].search_query.clone() }
+	if editor.tabs[active].search_options.regex { return editorapp.regex_escape(seed) }
+	return seed
+}
+
+// cursor_search_seed is Zed's query suggestion: a one-line selection, or
+// else the word at the caret, or ''.
+fn (editor &Editor) cursor_search_seed() string {
+	document := &editor.tabs[editor.active_tab].document
+	selected := document.selected_text()
+	defer { drop_owned(selected) }
+	if selected.len > 0 {
+		return if selected.contains('\n') { ''.to_owned() } else { selected.clone() }
+	}
+	word := editor.surrounding_word(document.cursor)
+	text := document.text_range(word.start, word.end)
+	defer { drop_owned(text) }
+	runes := text.runes()
+	defer { drop_owned(runes) }
+	if runes.len > 0 && char_rank(runes[0]) == 2 { return text.clone() }
+	return ''.to_owned()
 }
 
 // open_search_bar opens Find, with the replace row for Replace. As Zed's

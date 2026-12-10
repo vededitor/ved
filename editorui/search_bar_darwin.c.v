@@ -67,11 +67,9 @@ fn (mut editor Editor) press_search_bar(x f64, y f64) bool {
 	active := editor.active_tab
 	for index in 0 .. 3 {
 		if in_search_button(x, y, layout.options_left + index * search_button_pitch, center) {
-			if index < 2 {
-				editor.tabs[active].search_options = toggled_search_options(editor.tabs[active].search_options,
-					if index == 0 { u64(`c`) } else { u64(`w`) })
-				editor.select_closest_search_match()
-			}
+			editor.tabs[active].search_options = toggled_search_options(editor.tabs[active].search_options,
+				[u64(`c`), `w`, `x`][index])
+			editor.select_closest_search_match()
 			editor.needs_redraw = true
 			return true
 		}
@@ -93,8 +91,8 @@ fn (mut editor Editor) press_search_bar(x f64, y f64) bool {
 		return true
 	}
 	if editor.search_replace {
-		replace_center := center + search_replace_height
-		if contains_point(editorplatform.Rect{ ...layout.input, y: layout.input.y + search_replace_height }, x, y) {
+		replace_center := center + editor.search_replace_offset()
+		if contains_point(editorplatform.Rect{ ...layout.input, y: layout.input.y + editor.search_replace_offset() }, x, y) {
 			editor.focus_search_field(true)
 			return true
 		}
@@ -114,10 +112,17 @@ fn (mut editor Editor) draw_search_bar() ! {
 	center := layout.center
 	theme := editor.theme
 	input := layout.input
-	editor.window.stroke_rounded_rect(input, search_input_radius, theme.border)!
+	query_error := editor.search_query_error()
+	defer { drop_owned(query_error) }
+	editor.window.stroke_rounded_rect(input, search_input_radius, if query_error.len > 0 { theme.error_color } else { theme.border })!
+	if query_error.len > 0 {
+		// Zed's small error label, 8 points into the bar under the query.
+		editor.window.draw_ui_text(&query_error, input.x + 8, input.y + input.height + search_error_text_top, search_count_size,
+			theme.error_color)!
+	}
 	options := editor.tabs[editor.active_tab].search_options
 	option_icons := [editorplatform.UiIcon.case_sensitive, .whole_word, .regex]
-	toggled := [!options.ignore_case, options.whole_word, false]
+	toggled := [!options.ignore_case, options.whole_word, options.regex]
 	options_left := layout.options_left
 	for index, icon in option_icons {
 		x := options_left + index * search_button_pitch
@@ -129,7 +134,7 @@ fn (mut editor Editor) draw_search_bar() ! {
 	defer { drop_owned(query) }
 	no_matches := query.len > 0 && editor.tabs[editor.active_tab].search_highlights.count() == 0
 	editor.draw_search_field(&query, !editor.search_in_replace, 'Search…', if no_matches { theme.error_color } else { theme.foreground },
-		input.x + 12.75, center, options_left - input.x - 12.75)!
+		input.x + 12.75, center, options_left - input.x - 12.75, options.regex)!
 
 	mut x := layout.modes_left
 	modes := [editorplatform.UiIcon.replace, .quote, .select_all]
@@ -139,13 +144,13 @@ fn (mut editor Editor) draw_search_bar() ! {
 	}
 	if editor.search_replace {
 		// The replace row: its input and Replace Next and Replace All.
-		replace_center := center + search_replace_height
-		replace_input := editorplatform.Rect{ ...input, y: input.y + search_replace_height }
+		replace_center := center + editor.search_replace_offset()
+		replace_input := editorplatform.Rect{ ...input, y: input.y + editor.search_replace_offset() }
 		editor.window.stroke_rounded_rect(replace_input, search_input_radius, theme.border)!
 		replacement := editor.search_bar_replacement()
 		defer { drop_owned(replacement) }
 		editor.draw_search_field(&replacement, editor.search_in_replace, 'Replace with…', theme.foreground, replace_input.x + 12.75,
-			replace_center, replace_input.width - 1 - 4 - 12.75)!
+			replace_center, replace_input.width - 1 - 4 - 12.75, false)!
 		editor.draw_search_button(.replace_next, input.x + input.width + 8, replace_center, false, true)!
 		editor.draw_search_button(.replace_all, input.x + input.width + 8 + search_button_pitch, replace_center, false, true)!
 	}
@@ -164,6 +169,8 @@ fn (mut editor Editor) draw_search_bar() ! {
 
 // The count's text box starts this far above the row's center.
 const search_count_top = 8.5
+// The error label's text box starts this far below the query's box.
+const search_error_text_top = 5.75
 
 // draw_search_button draws a square icon button whose left edge is x,
 // centered on the row. A toggled one's icon uses the accent color.
@@ -182,7 +189,7 @@ fn (mut editor Editor) draw_search_button(icon editorplatform.UiIcon, x f64, cen
 
 // draw_search_field draws a field in the buffer font, or its placeholder,
 // with the caret and selection when it has the keyboard.
-fn (mut editor Editor) draw_search_field(text &string, focused bool, placeholder string, color editorplatform.Color, x f64, center f64, width f64) ! {
+fn (mut editor Editor) draw_search_field(text &string, focused bool, placeholder string, color editorplatform.Color, x f64, center f64, width f64, regex bool) ! {
 	line_top := center - search_query_line_height / 2
 	bounds := editorplatform.Rect{ x: x, y: line_top - 2, width: fmax(1, width), height: search_query_line_height + 4 }
 	editor.window.push_clip(bounds)!
@@ -191,13 +198,32 @@ fn (mut editor Editor) draw_search_field(text &string, focused bool, placeholder
 	left := x - scroll
 	// A prompt's selection runs from its start, as when a query is seeded.
 	if focused && editor.prompt_selection_end > 0 {
+		start := editor.window.caret_x(text, search_query_size, editor.prompt_selection_start)!
 		end := editor.window.caret_x(text, search_query_size, editor.prompt_selection_end)!
-		editor.window.fill_rect(editorplatform.Rect{ x: left, y: line_top, width: end, height: search_query_line_height },
+		editor.window.fill_rect(editorplatform.Rect{ x: left + start, y: line_top, width: end - start, height: search_query_line_height },
 			editor.theme.text_selection)!
+	}
+	if focused && regex {
+		// The regex grammar's bracket pair around the caret, as Zed's
+		// matching bracket highlight shows it; an unclosed one alone.
+		if pair := regex_bracket_pair(text, editor.prompt_cursor) {
+			for bracket in [pair.source, pair.target] {
+				if bracket >= text.len { continue }
+				from := editor.window.caret_x(text, search_query_size, bracket)!
+				to := editor.window.caret_x(text, search_query_size, bracket + 1)!
+				editor.window.fill_rect(editorplatform.Rect{ x: left + from, y: line_top, width: to - from, height: search_query_line_height },
+					editor.theme.bracket_highlight)!
+			}
+		}
 	}
 	text_top := center - search_query_text_top
 	if text.len == 0 {
 		editor.window.draw_text(&placeholder, left, text_top, search_query_size, editor.theme.text_placeholder)!
+	} else if regex && color != editor.theme.error_color {
+		// Zed highlights a regex query with its regex grammar.
+		colors := editor.regex_query_colors(text)
+		defer { drop_owned(colors) }
+		editor.window.draw_colored_text(text, left, text_top, search_query_size, color, &colors)!
 	} else {
 		editor.window.draw_text(text, left, text_top, search_query_size, color)!
 	}
@@ -216,6 +242,149 @@ const search_query_text_top = search_query_line_height / 2
 // the replacement, for tests.
 pub fn (editor &Editor) search_field_center(replace bool) (f64, f64) {
 	layout := editor.search_bar_layout()
-	y := layout.center + if replace { search_replace_height } else { 0.0 }
+	y := layout.center + if replace { editor.search_replace_offset() } else { 0.0 }
 	return layout.input.x + layout.input.width / 2, title_bar_band + y
+}
+
+// regex_query_colors follows Zed's regex highlights: quantifiers,
+// alternation, anchors and `.` as operators, escapes, brackets, and a
+// count's digits and comma.
+fn (editor &Editor) regex_query_colors(text &string) []editorplatform.TextColor {
+	mut colors := []editorplatform.TextColor{}
+	operator := editor.theme.syntax_color(.operator)
+	escape := editor.theme.syntax_color(.string_escape)
+	bracket := editor.theme.syntax_color(.punctuation)
+	number := editor.theme.syntax_color(.number)
+	keyword := editor.theme.syntax_color(.keyword)
+	mut in_class := false
+	mut in_count := false
+	mut at := 0
+	for at < text.len {
+		ch := (*text)[at]
+		mut end := at + 1
+		mut rgb := u32(0)
+		if ch == `\\` && at + 1 < text.len {
+			end = at + 2
+			next := (*text)[at + 1]
+			rgb = if next in [`b`, `B`] || (next >= `1` && next <= `9`) { keyword } else { escape }
+		} else if in_class {
+			if ch == `]` {
+				in_class = false
+				rgb = bracket
+			} else if ch == `-` || (ch == `^` && at > 0 && (*text)[at - 1] == `[`) {
+				rgb = operator
+			}
+		} else if in_count {
+			if ch == `}` {
+				in_count = false
+				rgb = bracket
+			} else if ch.is_digit() {
+				rgb = number
+			} else if ch == `,` {
+				rgb = bracket
+			}
+		} else if ch == `[` {
+			in_class = true
+			rgb = bracket
+		} else if ch == `{` {
+			in_count = true
+			rgb = bracket
+		} else if ch == `(` {
+			// Group openers such as (?: and (?< are one bracket token.
+			if at + 1 < text.len && (*text)[at + 1] == `?` {
+				end = at + 2
+				if end < text.len && (*text)[end] in [`:`, `<`, `=`, `!`] { end++ }
+			}
+			rgb = bracket
+		} else if ch in [`)`, `}`] {
+			rgb = bracket
+		} else if ch in [`*`, `+`, `?`, `|`, `.`, `^`, `$`] {
+			rgb = operator
+		}
+		if rgb != 0 {
+			colors << editorplatform.TextColor{ start: at, end: imin(end, text.len), rgb: rgb }
+		}
+		at = imin(end, text.len)
+	}
+	return colors
+}
+
+// RegexBracketPair is an opening bracket and its closing one, which is past
+// the end when the pattern leaves it open.
+struct RegexBracketPair {
+	source int
+	target int
+}
+
+// regex_bracket_pair is the innermost of a regex's (), [] and {} pairs
+// whose opening is at or before the caret and whose closing ends at or
+// after it. A class's brackets hold the rest literally, a count's braces
+// pair only around a valid count, and escaped brackets don't pair.
+fn regex_bracket_pair(text &string, caret int) ?RegexBracketPair {
+	mut pairs := []RegexBracketPair{}
+	defer { drop_owned(pairs) }
+	mut open := []int{}
+	defer { drop_owned(open) }
+	mut class_start := -1
+	mut at := 0
+	for at < text.len {
+		ch := (*text)[at]
+		if ch == `\\` {
+			at += 2
+			continue
+		}
+		if class_start >= 0 {
+			if ch == `]` && at > class_start + 1 && !(at == class_start + 2 && (*text)[class_start + 1] == `^`) {
+				pairs << RegexBracketPair{ source: class_start, target: at }
+				class_start = -1
+			}
+			at++
+			continue
+		}
+		match ch {
+			`[` { class_start = at }
+			`(` { open << at }
+			`)` {
+				if open.len > 0 { pairs << RegexBracketPair{ source: open.pop(), target: at } }
+			}
+			`{` {
+				if end := regex_count_end(text, at) {
+					pairs << RegexBracketPair{ source: at, target: end - 1 }
+					at = end
+					continue
+				}
+			}
+			else {}
+		}
+		at++
+	}
+	if class_start >= 0 { pairs << RegexBracketPair{ source: class_start, target: text.len } }
+	for index in 0 .. open.len {
+		pairs << RegexBracketPair{ source: open[index], target: text.len }
+	}
+	mut best := ?RegexBracketPair(none)
+	mut best_length := 0
+	for index in 0 .. pairs.len {
+		pair := pairs[index]
+		end := imin(pair.target + 1, text.len)
+		if pair.source > caret || end < caret { continue }
+		if best == none || end - pair.source < best_length {
+			best = pair
+			best_length = end - pair.source
+		}
+	}
+	return best
+}
+
+// regex_count_end is the index after a {n}, {n,} or {n,m} count at `{`.
+fn regex_count_end(text &string, brace int) ?int {
+	mut at := brace + 1
+	if at >= text.len || !(*text)[at].is_digit() { return none }
+	for at < text.len && (*text)[at].is_digit() { at++ }
+	if at < text.len && (*text)[at] == `,` {
+		at++
+		for at < text.len && (*text)[at].is_digit() { at++ }
+	}
+	if at >= text.len || (*text)[at] != `}` { return none }
+	return at + 1
 }

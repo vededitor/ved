@@ -13,6 +13,7 @@ fn (mut editor Editor) begin_prompt(kind PromptKind, text string) {
 	editor.prompt = kind
 	editor.prompt_text = text
 	editor.prompt_cursor = editor.prompt_text.len
+	editor.prompt_selection_start = 0
 	editor.prompt_selection_end = editor.prompt_text.len
 	$if macos {
 		editor.native_file_confirmation = !editor.window.is_headless() &&
@@ -152,7 +153,7 @@ fn (mut editor Editor) prompt_insert(text string) {
 		editor.report_project_name_error('This field accepts one line of text.')
 		return
 	}
-	start := if editor.prompt_selection_end > 0 { 0 } else { editor.prompt_cursor }
+	start := if editor.prompt_selection_end > 0 { editor.prompt_selection_start } else { editor.prompt_cursor }
 	end := if editor.prompt_selection_end > 0 { editor.prompt_selection_end } else { editor.prompt_cursor }
 	editor.prompt_text = editor.prompt_text[..start] + text + editor.prompt_text[end..]
 	editor.prompt_cursor = start + text.len
@@ -213,6 +214,8 @@ fn toggled_search_options(options editorapp.SearchOptions, key u64) editorapp.Se
 	mut updated := options
 	if key == `c` {
 		updated.ignore_case = !updated.ignore_case
+	} else if key in [u64(`x`), `g`] {
+		updated.regex = !updated.regex
 	} else {
 		updated.whole_word = !updated.whole_word
 	}
@@ -296,7 +299,7 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		return
 	}
 	// Zed toggles Match Case and Whole Word with Alt+Cmd+C and Alt+Cmd+W.
-	if editor.search_bar_shown() && modifiers == (editorplatform.mod_super | editorplatform.mod_alt) && key in [`c`, `w`] {
+	if editor.search_bar_shown() && modifiers == (editorplatform.mod_super | editorplatform.mod_alt) && key in [`c`, `w`, `x`] {
 		active := editor.active_tab
 		editor.tabs[active].search_options = toggled_search_options(editor.tabs[active].search_options, key)
 		editor.select_closest_search_match()
@@ -322,6 +325,7 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		if command := shortcut_command(key, shift) {
 			if command == .find_text {
 				editor.focus_search_field(false)
+				editor.prompt_selection_start = 0
 				editor.prompt_selection_end = editor.prompt_text.len
 				return
 			}
@@ -333,8 +337,11 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 	}
 	if editor.search_bar_shown() && control && key !in [u64(97), 118, 99, 120, editorplatform.key_enter, editorplatform.key_left, editorplatform.key_right,
 		editorplatform.key_backspace, editorplatform.key_delete, editorplatform.key_home, editorplatform.key_end] {
+		// Project search takes the query the keyboard was in.
+		if !editor.search_in_replace { editor.search_bar_handoff = editor.prompt_text.clone() }
 		editor.cancel_prompt()
 		editor.key_down(event)!
+		editor.search_bar_handoff = ''
 		return
 	}
 	if editor.is_picker_prompt() {
@@ -354,6 +361,7 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 	if control {
 		match key {
 			97 {
+				editor.prompt_selection_start = 0
 				editor.prompt_selection_end = editor.prompt_text.len
 				editor.needs_redraw = true
 				return
@@ -364,7 +372,7 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 			}
 			99, 120 {
 				if editor.prompt_selection_end > 0 {
-					text := editor.prompt_text[..editor.prompt_selection_end].clone()
+					text := editor.prompt_text[editor.prompt_selection_start..editor.prompt_selection_end].clone()
 					editor.window.set_clipboard(&text) or {
 						editor.report(err.msg())
 						return
@@ -450,7 +458,13 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 			editor.prompt_text_changed()
 		}
 		else {
-			if !control && event.text.len > 0 { editor.prompt_insert(event.text.clone()) }
+			if !control && event.text.len > 0 {
+				if editor.prompt_selection_end > 0 && editor.prompt_regex_query() && event.text in ['(', '[', '{'] {
+					editor.surround_prompt_selection(event.text)
+				} else {
+					editor.prompt_insert(event.text.clone())
+				}
+			}
 		}
 	}
 	editor.needs_redraw = true
@@ -600,4 +614,36 @@ fn (mut editor Editor) attempt_save_as(path string, confirmed bool) bool {
 	editor.prompt = .none
 	editor.report('Saved ' + editor.tabs[editor.active_tab].document.path)
 	return true
+}
+
+// prompt_regex_query reports whether the keyboard is in a regex query,
+// which Zed edits with its regex grammar.
+fn (editor &Editor) prompt_regex_query() bool {
+	$if macos {
+		if editor.search_bar_shown() {
+			return !editor.search_in_replace && editor.tabs[editor.active_tab].search_options.regex
+		}
+		if editor.prompt == .project_search {
+			return editor.project_search.field == 0 && editor.project_search_options.regex
+		}
+	}
+	return false
+}
+
+// surround_prompt_selection wraps the selection in a bracket pair and keeps
+// it selected, as Zed's autosurround does with the regex grammar's pairs.
+fn (mut editor Editor) surround_prompt_selection(open string) {
+	close := match open {
+		'(' { ')' }
+		'[' { ']' }
+		else { '}' }
+	}
+	start := editor.prompt_selection_start
+	end := editor.prompt_selection_end
+	editor.prompt_text = editor.prompt_text[..start] + open + editor.prompt_text[start..end] + close + editor.prompt_text[end..]
+	editor.prompt_selection_start = start + 1
+	editor.prompt_selection_end = end + 1
+	editor.prompt_cursor = end + 1
+	editor.prompt_text_changed()
+	editor.needs_redraw = true
 }

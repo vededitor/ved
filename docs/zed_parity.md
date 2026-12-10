@@ -152,8 +152,8 @@ and Regex; then come Toggle Replace, Toggle Search Selection and Select All
 Matches, a divider in the variant border color, the previous and next
 match buttons, the active match's count (`1/6`, or `0/0`) at 12 points, and
 Close at the right edge. The buttons are 20-point squares, 4 points apart,
-around 16-point icons; Match Case, Whole Word and Toggle Replace take the
-accent color while on, without a background, and the navigation is
+around 16-point icons; Match Case, Whole Word, Regex and Toggle Replace
+take the accent color while on, without a background, and the navigation is
 disabled without a match. The toolbar's Search button uses the accent
 color while the bar is open.
 
@@ -179,6 +179,33 @@ closes. Each match also marks the scrollbar's middle third in the info
 color, at least 5 points tall, merged with the next marker when they touch.
 Search is case-insensitive until Match Case is on, as in Zed, on every
 platform. Other platforms keep zed.v's Find and Replace prompts.
+
+Find and Replace seed the query from the cursor, as Zed's default
+`seed_search_query_from_cursor: "always"` does: a one-line selection, or
+else the word at the caret, selected in the query (and escaped while Regex
+is on); otherwise the last query comes back.
+
+Regex (Alt+Cmd+X, or the `.*` button) searches with a regular expression,
+in the bar and in the project search tab. Like Zed's, a match stays within
+its line, Match Case and Whole Word still apply, and the query is edited
+with Zed's regex grammar: its operators, escapes, brackets and counts take
+their syntax colors, the bracket pair around the caret gets the bracket
+highlight (an unclosed one alone), and typing `(`, `[` or `{` with the
+query selected wraps the selection, keeping it selected, as Zed's
+autosurround does; Zed's query editors don't autoclose. A pattern that
+doesn't parse gets an error-colored border and, under the query, Zed's
+fancy-regex message, such as `Parsing error at position 2: Opening
+parenthesis without closing parenthesis`, as a 12-point label 8 points
+into the bar; the row adds 23.5 points to the toolbar. zed.v follows
+fancy-regex's parser for its own errors (unclosed and unmatched
+parentheses, repeating nothing, a trailing backslash, unknown escapes and
+group flags, unclosed classes, bad hex and Unicode escapes); the errors
+fancy-regex leaves to the regex crate, such as a reversed class range, are
+not reported, and such a pattern just finds nothing. Matching uses V's
+regex module, which lacks lookaround, back references and named classes,
+so patterns using them find nothing, and Replace doesn't expand capture
+groups. In captures, Zed's asynchronous search and grammar loading skip
+some states that fast automated typing passes through.
 
 After the path, the breadcrumbs list the outline items around the cursor,
 as Zed's `symbols_containing` finds them, from the outermost inward, where
@@ -371,9 +398,11 @@ activate the next and previous tabs, which the palette shows. The host
 forwards modifier key releases for this.
 
 On macOS, Find in Project (⌘⇧F) opens Zed's project search tab after the
-active tab, titled with the query after a muted magnifying glass, cut at 24
-characters, or Project Search; a second ⌘⇧F returns to it with the query
-selected, and a selection becomes the query. Its toolbar is Zed's
+active tab, titled with the query of its results after a muted magnifying
+glass, cut at 24 characters, or Project Search; a second ⌘⇧F returns to it
+with the query selected. As Zed's QuerySeed does, the buffer search query
+(when ⌘⇧F comes from the bar's query), a one-line selection or the word at
+the caret becomes the query, escaped while Regex is on. Its toolbar is Zed's
 ProjectSearchBar: Collapse All, the query input from 38 points (the toolbar
 padding and the 20-point button), its case, whole word and regex options,
 then Toggle Filters and Toggle Replace in the mode column's 256 points, and
@@ -421,8 +450,12 @@ project panel marks no file then. Clicking a header, away from Open File,
 folds its file to the header alone, with a right chevron and no sticky
 shadow; Collapse All, or Cmd+Shift+Enter, folds every file and becomes
 Expand All while any is folded. As in Zed, folding the selected match's
-file selects all of it, which the status bar shows. Include Ignored,
-replace and regex aren't implemented yet. Linux keeps
+file selects all of it, which the status bar shows. A regex query that
+doesn't parse shows the bar's error row under the query and, as in Zed,
+starts no search, so the last results, title and landing page stay; the
+landing page's labels can then sit up to a point off Zed's, which rounds
+each one to device pixels. Include Ignored and replace aren't implemented
+yet. Linux keeps
 zed.v's project search modal.
 
 On macOS, Go to Symbol in File (⌘⇧O) is Zed's outline view: the same

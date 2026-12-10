@@ -249,6 +249,7 @@ fn check_project_search_tab(root &string) ! {
 		assert editor.prompt == .none
 		println('editor integration: the macOS project search tab lists files in path order and keeps read-only results')
 		check_project_search_filters(root)!
+		check_project_search_regex(root)!
 	}
 }
 
@@ -368,4 +369,48 @@ fn check_project_text_search(root &string) ! {
 	assert os.read_file(open_file)! == 'old café'
 	assert !os.exists(draft)
 	println('editor integration: project text search, unsaved buffers, Unicode positions, and stale matches passed')
+}
+
+// check_project_search_regex follows Zed's project search with a regex:
+// Cmd+Shift+F seeds the word at the caret, a bracket wraps the selected
+// query, and a query that doesn't parse shows its error and keeps the last
+// results.
+fn check_project_search_regex(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'project search regex')
+		os.mkdir_all(project)!
+		source := os.join_path(project, 'main.rs')
+		os.write_file(source, 'fn main() { let a1 = 1; let b22 = 2; }\n')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		editor.open_path(source.clone())!
+		send(mut editor, platform.key_right, 0, '')
+		send(mut editor, platform.key_right, 0, '')
+		send(mut editor, platform.key_right, 0, '')
+		send(mut editor, platform.key_right, 0, '')
+		send(mut editor, `f`, platform.mod_super | platform.mod_shift, '')
+		settle_project_search(mut editor)
+		mut query, mut query_error := editor.search_tab_query()
+		assert query == 'main' && query_error == '' && editor.project_match_paths().len == 1
+		send(mut editor, `x`, platform.mod_super | platform.mod_alt, '')
+		send(mut editor, 0, 0, '(')
+		send(mut editor, 0, 0, '[a-z]\\d+')
+		settle_project_search(mut editor)
+		query, query_error = editor.search_tab_query()
+		assert query == '([a-z]\\d+)' && query_error == ''
+		assert editor.project_match_paths().len == 2 && (editor.search_tab_title() or { '' }) == query
+		send(mut editor, platform.key_end, 0, '')
+		send(mut editor, 0, 0, '(')
+		settle_project_search(mut editor)
+		query, query_error = editor.search_tab_query()
+		assert query_error == 'Parsing error at position 11: Opening parenthesis without closing parenthesis', query_error
+		// The last search's results and title stay.
+		assert editor.project_match_paths().len == 2 && (editor.search_tab_title() or { '' }) == '([a-z]\\d+)'
+		editor.frame()!
+		send(mut editor, platform.key_backspace, 0, '')
+		settle_project_search(mut editor)
+		_, query_error = editor.search_tab_query()
+		assert query_error == ''
+	}
+	println('editor integration: project search seeds the word at the caret and reports regex errors, keeping the last results')
 }

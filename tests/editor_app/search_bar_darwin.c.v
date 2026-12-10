@@ -60,11 +60,78 @@ fn check_search_bar() ! {
 	send(mut editor, platform.key_backspace, 0, ''.to_owned())
 	send(mut editor, platform.key_tab, 0, ''.to_owned())
 	send(mut editor, platform.key_enter, 0, ''.to_owned())
-	// The seeded query selected the first `dog`, so `cat` matched after it.
-	assert editor.document().text() == 'cat dog cow dog cat' && editor.document().anchor == 16
+	// Find seeded the query with the word at the caret and selected the
+	// first `cat`, so Enter replaced it and selected the next.
+	assert editor.document().text() == 'cow dog cat dog cat' && editor.document().anchor == 8
 	send(mut editor, platform.key_enter, platform.mod_control, ''.to_owned())
 	assert editor.document().text() == 'cow dog cow dog cow'
 	send(mut editor, platform.key_escape, 0, ''.to_owned())
 	assert editor.prompt == .none
 	println('editor integration: the macOS search bar selects and steps through matches, replaces, and shortcuts close it')
+}
+
+// Zed's regex option (Alt+Cmd+X) searches with a regex, reports a pattern
+// that doesn't parse under the query, and edits the query with the regex
+// grammar's brackets: typing one wraps the selection.
+fn check_regex_search_bar() ! {
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 359)!, 760, 359)!
+	send(mut editor, 0, 0, 'fn main() { let x1 = 42; }'.to_owned())
+	send(mut editor, platform.key_home, platform.mod_control, ''.to_owned())
+	send(mut editor, platform.key_right, 0, ''.to_owned())
+	send(mut editor, platform.key_right, 0, ''.to_owned())
+	send(mut editor, platform.key_right, 0, ''.to_owned())
+	send(mut editor, platform.key_right, 0, ''.to_owned())
+	send(mut editor, `f`, platform.mod_control, ''.to_owned())
+	assert editor.prompt == .find && editor.search_text() == 'main', editor.search_text()
+	send(mut editor, `x`, platform.mod_super | platform.mod_alt, ''.to_owned())
+	send(mut editor, 0, 0, '['.to_owned())
+	assert editor.search_text() == '[main]', editor.search_text()
+	send(mut editor, 0, 0, 'a-z'.to_owned())
+	assert editor.search_text() == '[a-z]'
+	send(mut editor, platform.key_end, 0, ''.to_owned())
+	send(mut editor, 0, 0, '+\\d'.to_owned())
+	assert editor.search_text() == '[a-z]+\\d' && editor.document().selected_text() == 'x1'
+	editor.frame()!
+	send(mut editor, `a`, platform.mod_control, ''.to_owned())
+	send(mut editor, 0, 0, '(a'.to_owned())
+	assert editor.search_text() == '(a'
+	editor.frame()!
+	assert editor.search_error() == 'Parsing error at position 2: Opening parenthesis without closing parenthesis'
+	send(mut editor, 0, 0, ')'.to_owned())
+	assert editor.search_error() == ''
+	send(mut editor, `x`, platform.mod_super | platform.mod_alt, ''.to_owned())
+	send(mut editor, `a`, platform.mod_control, ''.to_owned())
+	send(mut editor, 0, 0, '('.to_owned())
+	assert editor.search_text() == '(' && editor.search_error() == ''
+	send(mut editor, platform.key_escape, 0, ''.to_owned())
+
+	for pattern, message in {
+		'(a':      'Parsing error at position 2: Opening parenthesis without closing parenthesis'
+		'a)':      'Parsing error at position 1: General parsing error: end of string not reached'
+		'*a':      'Parsing error at position 0: Target of repeat operator is invalid'
+		'a**':     'Parsing error at position 2: Target of repeat operator is invalid'
+		'a\\':     'Parsing error at position 1: Backslash without following character'
+		'[a-z':    'Parsing error at position 4: Invalid character class'
+		'\\q':     'Parsing error at position 0: Invalid escape: \\q'
+		'(?z)':    'Parsing error at position 2: Unknown group flag: (?z'
+		'\\x4':    'Parsing error at position 2: Invalid hex escape'
+		'(?=a)*':  'Parsing error at position 5: Target of repeat operator is invalid'
+		'a{2,}':   ''
+		'a{':      ''
+		'(?i)ab+': ''
+		'[]a]\\d': ''
+		'(?<n>a)': ''
+	} {
+		assert editorapp.regex_parse_error(&pattern) == message, pattern
+	}
+	// Ignoring case, whole words, and nothing for an invalid pattern.
+	mut document := editorapp.new_untitled()
+	document.insert('Cat cat concat CAT'.to_owned())!
+	any_char := 'c.t'
+	unclosed := '(cat'
+	assert document.matches(&any_char, editorapp.SearchOptions{ regex: true, ignore_case: true }).len == 4
+	assert document.matches(&any_char, editorapp.SearchOptions{ regex: true }).len == 2
+	assert document.matches(&any_char, editorapp.SearchOptions{ regex: true, ignore_case: true, whole_word: true }).len == 3
+	assert document.matches(&unclosed, editorapp.SearchOptions{ regex: true, ignore_case: true }).len == 0
+	println('editor integration: regex search matches, reports invalid patterns, and wraps the query selection in brackets')
 }

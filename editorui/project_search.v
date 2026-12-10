@@ -34,6 +34,8 @@ mut:
 	exclude         string
 	open_only       bool
 	field           int
+	// The query of the results, which an invalid regex query leaves as is.
+	searched        string
 	// The files whose excerpts are folded under their headers.
 	folded          []string
 	// The file the project panel last revealed for the selected match.
@@ -95,6 +97,12 @@ fn (mut editor Editor) reset_project_search() {
 		2 { editor.project_search.exclude = editor.prompt_text.clone() }
 		else { editor.project_search.query = editor.prompt_text.clone() }
 	}
+	// Zed doesn't search for a query that doesn't parse; the results of the
+	// last search stay.
+	query_error := editor.project_search_error()
+	defer { drop_owned(query_error) }
+	if query_error.len > 0 { return }
+	editor.project_search.searched = editor.project_search.query.clone()
 	editor.project_search.scroll = 0
 	editor.project_search.chosen = false
 	editor.project_search.folded = []string{}
@@ -108,8 +116,15 @@ fn (mut editor Editor) reset_project_search() {
 	editor.status = ''
 }
 
+// project_search_error is Zed's message for a regex query that doesn't
+// parse, or ''.
+fn (editor &Editor) project_search_error() string {
+	if !editor.project_search_options.regex { return ''.to_owned() }
+	return editorapp.regex_parse_error(&editor.project_search.query)
+}
+
 fn (editor &Editor) project_search_pending() bool {
-	return editor.project_search.query.len > 0
+	return editor.project_search.searched.len > 0
 		&& editor.project_search.matches.len < project_search_limit
 		&& (editor.project_search.next_tab < editor.tabs.len || editor.project_search.files.scanning()
 		|| editor.project_search.next_file < editor.project_search.files.len())
@@ -118,7 +133,7 @@ fn (editor &Editor) project_search_pending() bool {
 fn (mut editor Editor) advance_project_search() {
 	if !editor.project_search_pending() { return }
 	before := editor.project_search.matches.len
-	query := editor.project_search.query.clone()
+	query := editor.project_search.searched.clone()
 	defer { drop_owned(query) }
 	deadline := time.sys_mono_now() + 8_000_000
 	for _ in 0 .. 32 {
@@ -204,7 +219,7 @@ fn (mut editor Editor) open_project_match() {
 		editor.report(err.msg())
 		return
 	}
-	query := editor.project_search.query.clone()
+	query := editor.project_search.searched.clone()
 	options := editor.project_search_options
 	origin := editor.navigation_location()
 	if index := editor.tab_for_path(&target) {

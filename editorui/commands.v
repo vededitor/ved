@@ -415,12 +415,7 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			}
 		}
 		.find_text {
-			selected := editor.tabs[active].document.selected_text()
-			initial := if selected.len > 0 && !selected.contains('\n') {
-				selected.clone()
-			} else {
-				editor.tabs[active].search_query.clone()
-			}
+			initial := editor.search_seed()
 			$if macos {
 				editor.open_search_bar(initial, false)
 			} $else {
@@ -442,7 +437,7 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.replace {
 			$if macos {
-				editor.open_search_bar(editor.tabs[active].search_query.clone(), true)
+				editor.open_search_bar(editor.search_seed(), true)
 			} $else {
 				editor.begin_prompt(.replace_query, editor.tabs[active].search_query.clone())
 			}

@@ -1577,11 +1577,13 @@ fn check_live_macos(path &string) {
 	pump_appkit(mut editor, .key_down)
 	assert editor.status == 'Soft wrap off' && !editor.document().is_dirty()
 
-	// Zed's search bar: with Whole Word (Alt+Cmd+W) on, "i" has no match and
-	// Enter leaves the caret; with it off, the bar selects the first "i".
+	// Zed's search bar: Find seeds the word at the caret and selects it.
+	// With Whole Word (Alt+Cmd+W) on, "i" has no match and Enter leaves the
+	// selection; with it off, the bar selects the first "i".
 	send(mut editor, platform.key_up, platform.mod_super, '')
 	assert C.zp_test_post_key(c'f', 3, 1) != 0
 	pump_appkit(mut editor, .key_down)
+	assert editor.document().selected_text() == 'First'
 	assert C.zp_test_post_key(c'w', 13, 5) != 0
 	pump_appkit(mut editor, .key_down)
 	assert C.zp_test_post_key(c'i', 34, 0) != 0
@@ -1589,7 +1591,7 @@ fn check_live_macos(path &string) {
 	assert editor.prompt == .find
 	assert C.zp_test_post_key(c'\r', 36, 0) != 0
 	pump_appkit(mut editor, .key_down)
-	assert editor.document().selected_text() == ''
+	assert editor.document().selected_text() == 'First'
 	assert C.zp_test_post_key(c'w', 13, 5) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().selected_text() == 'i'

@@ -70,6 +70,16 @@ struct SearchViewRow implements Copy {
 const search_expand_up = 1
 const search_expand_down = 2
 
+// project_search_seed is Zed's QuerySeed: the buffer search query while
+// the bar's query has the keyboard, else the cursor's suggestion, escaped
+// for a regex search.
+fn (editor &Editor) project_search_seed() string {
+	if editor.search_bar_handoff.len > 0 { return editor.search_bar_handoff.clone() }
+	seed := editor.cursor_search_seed()
+	if seed.len > 0 && editor.project_search_options.regex { return editorapp.regex_escape(seed) }
+	return seed
+}
+
 fn (editor &Editor) search_view_tab() ?int {
 	for index in 0 .. editor.tabs.len {
 		if editor.tabs[index].project_search { return index }
@@ -82,11 +92,11 @@ fn (editor &Editor) search_view_active() bool {
 }
 
 // deploy_search_view opens the project search tab after the active tab, or
-// returns to the open one with its query selected. A selection becomes the
-// query, as in Zed.
+// returns to the open one with its query selected. As in Zed, the buffer
+// search bar's query, a selection or the word at the caret becomes the
+// query.
 fn (mut editor Editor) deploy_search_view(root string, folder_label string) {
-	selected := editor.document().selected_text()
-	initial := if selected.contains('\n') { ''.to_owned() } else { selected.clone() }
+	initial := editor.project_search_seed()
 	origin := editor.navigation_location()
 	if index := editor.search_view_tab() {
 		moved := editor.project_search.files.root != root
@@ -192,7 +202,7 @@ fn (mut editor Editor) search_view_key(key u64, modifiers u32) bool {
 		return true
 	}
 	// Zed's Alt+Cmd+C and Alt+Cmd+W toggle Match Case and Whole Word.
-	if key in [`c`, `w`] && modifiers == editorplatform.mod_super | editorplatform.mod_alt {
+	if key in [`c`, `w`, `x`, `g`] && modifiers == editorplatform.mod_super | editorplatform.mod_alt {
 		editor.project_search_options = toggled_search_options(editor.project_search_options, key)
 		editor.reset_project_search()
 		editor.needs_redraw = true
@@ -201,6 +211,7 @@ fn (mut editor Editor) search_view_key(key u64, modifiers u32) bool {
 	if key == `f` && modifiers == editorplatform.mod_super {
 		editor.project_search.results_focused = false
 		editor.prompt_cursor = editor.prompt_text.len
+		editor.prompt_selection_start = 0
 		editor.prompt_selection_end = editor.prompt_text.len
 		editor.needs_redraw = true
 		return true
@@ -356,7 +367,17 @@ const search_view_row_pitch = 40.0
 const search_view_filter_left = 9.0
 
 fn (editor &Editor) search_view_extent() f64 {
-	return if editor.search_view_active() && editor.project_search.filters { search_view_row_pitch } else { 0.0 }
+	if !editor.search_view_active() { return 0 }
+	filters := if editor.project_search.filters { search_view_row_pitch } else { 0.0 }
+	return filters + editor.search_view_error_extent()
+}
+
+// An invalid regex query adds Zed's error label under the query row, as
+// in the buffer search bar.
+fn (editor &Editor) search_view_error_extent() f64 {
+	message := editor.project_search_error()
+	defer { drop_owned(message) }
+	return if message.len > 0 { search_error_height } else { 0.0 }
 }
 
 // search_view_filter_inputs are the include and exclude inputs, which
@@ -364,7 +385,8 @@ fn (editor &Editor) search_view_extent() f64 {
 fn (editor &Editor) search_view_filter_inputs() (editorplatform.Rect, editorplatform.Rect) {
 	input := editor.search_view_layout().input
 	width := (input.width - 8) / 2
-	include := editorplatform.Rect{ x: input.x, y: input.y + search_view_row_pitch, width: width, height: input.height }
+	top := input.y + search_view_row_pitch + editor.search_view_error_extent()
+	include := editorplatform.Rect{ x: input.x, y: top, width: width, height: input.height }
 	exclude := editorplatform.Rect{ ...include, x: input.x + width + 8 }
 	return include, exclude
 }
@@ -436,18 +458,27 @@ fn (mut editor Editor) draw_search_view_bar() ! {
 	// Collapse All, or Expand All while a file is folded.
 	collapse_icon := if editor.project_search.folded.len > 0 { editorplatform.UiIcon.chevron_up_down } else { .chevron_down_up }
 	editor.draw_search_button(collapse_icon, left + 10, center, false, true)!
-	editor.window.stroke_rounded_rect(layout.input, search_input_radius, theme.border)!
+	query_error := editor.project_search_error()
+	defer { drop_owned(query_error) }
+	editor.window.stroke_rounded_rect(layout.input, search_input_radius, if query_error.len > 0 { theme.error_color } else { theme.border })!
+	if query_error.len > 0 {
+		// Zed's label starts 8 points into the bar's 8-point padding.
+		editor.window.draw_ui_text(&query_error, left + 16, layout.input.y + layout.input.height + search_error_text_top,
+			search_count_size, theme.error_color)!
+	}
 	options := editor.project_search_options
-	toggled := [!options.ignore_case, options.whole_word, false]
+	toggled := [!options.ignore_case, options.whole_word, options.regex]
 	for index, icon in [editorplatform.UiIcon.case_sensitive, .whole_word, .regex] {
 		editor.draw_search_button(icon, layout.options_left + index * search_button_pitch, center, toggled[index], true)!
 	}
 	query := editor.search_view_field_text(0)
 	defer { drop_owned(query) }
 	focused := editor.prompt == .project_search && !editor.project_search.results_focused && editor.project_search.field == 0
-	no_matches := query.len > 0 && !editor.project_search_pending() && editor.project_search.matches.len == 0
+	// The query turns red once a search finds nothing.
+	no_matches := editor.project_search.searched.len > 0 && !editor.project_search_pending()
+		&& editor.project_search.matches.len == 0
 	editor.draw_search_field(&query, focused, 'Search all files…', if no_matches { theme.error_color } else { theme.foreground },
-		layout.input.x + search_view_query_left, center, layout.options_left - layout.input.x - search_view_query_left)!
+		layout.input.x + search_view_query_left, center, layout.options_left - layout.input.x - search_view_query_left, options.regex)!
 	editor.draw_search_button(.filter, layout.modes_left, center, editor.project_search.filters, true)!
 	if editor.project_search.filters { editor.draw_search_view_filters(layout)! }
 	editor.draw_search_button(.replace, layout.modes_left + search_button_pitch, center, false, true)!
@@ -865,10 +896,10 @@ fn (mut editor Editor) press_search_view(event &editorplatform.Event) !bool {
 fn (mut editor Editor) press_search_view_bar(x f64, y f64) ! {
 	layout := editor.search_view_layout()
 	center := layout.center
-	for index in 0 .. 2 {
+	for index in 0 .. 3 {
 		if in_search_button(x, y, layout.options_left + index * search_button_pitch, center) {
 			editor.project_search_options = toggled_search_options(editor.project_search_options,
-				if index == 0 { u64(`c`) } else { u64(`w`) })
+				[u64(`c`), `w`, `x`][index])
 			editor.reset_project_search()
 			editor.needs_redraw = true
 			return
@@ -974,7 +1005,8 @@ fn (mut editor Editor) scroll_search_view(wheel_y f64) {
 // search_view_title is the tab's label: the query, cut at Zed's 24
 // characters, or Project Search.
 fn (editor &Editor) search_view_title() string {
-	query := editor.project_search.query.replace('\n', '')
+	// Zed names the tab for the query of its results.
+	query := editor.project_search.searched.replace('\n', '')
 	if query.len == 0 { return 'Project Search'.to_owned() }
 	runes := query.runes()
 	if runes.len <= 24 { return query }
@@ -1129,6 +1161,12 @@ pub fn (mut editor Editor) select_project_match(index int) {
 
 // search_tab_title is the active tab's title while it is the project search
 // tab, and none otherwise, for tests.
+// search_tab_query is the search tab's query field and its error, for
+// tests.
+pub fn (editor &Editor) search_tab_query() (string, string) {
+	return editor.search_view_field_text(0), editor.project_search_error()
+}
+
 pub fn (editor &Editor) search_tab_title() ?string {
 	if !editor.search_view_active() { return none }
 	return editor.search_view_title()
@@ -1149,7 +1187,7 @@ fn (mut editor Editor) draw_search_view_filters(layout SearchBarLayout) ! {
 		focused := editor.prompt == .project_search && !editor.project_search.results_focused
 			&& editor.project_search.field == field
 		editor.draw_search_field(&text, focused, placeholders[index], theme.foreground, input.x + search_view_filter_left,
-			center, input.width - search_view_filter_left - 5)!
+			center, input.width - search_view_filter_left - 5, false)!
 		drop_owned(text)
 	}
 	editor.draw_search_button(.folder_search, layout.modes_left, center, editor.project_search.open_only, true)!
@@ -1186,7 +1224,7 @@ fn search_landing_buttons() []SearchLandingButton {
 // Results once a search finds nothing.
 fn (mut editor Editor) draw_search_view_empty() ! {
 	theme := editor.theme
-	idle := editor.project_search.query.len == 0
+	idle := editor.project_search.searched.len == 0
 	heading := if idle { 'Search All Files' } else { 'No Results' }
 	heading_line := search_landing_heading_size * 1.618
 	text_line := search_landing_text_size * 1.618
