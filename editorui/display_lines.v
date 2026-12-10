@@ -198,8 +198,10 @@ fn (mut editor Editor) last_page_top() !DisplayLine {
 fn (mut editor Editor) navigation_top(target DisplayLine, range_end ?int) !DisplayLine {
 	rows := editor.visible_rows()
 	centered := editor.offset_display_line(target, -(rows / 2))!
+	// Zed's Center autoscroll may scroll past the last page: with its default
+	// one_page scroll_beyond_last_line, only the last row bounds the top.
 	last_top := editor.last_page_top()!
-	top := if last_top.precedes(centered) { last_top } else { centered }
+	top := if $if macos { false } $else { last_top.precedes(centered) } { last_top } else { centered }
 	if row := range_end {
 		document := &editor.tabs[editor.active_tab].document
 		end := document.line_end(row) - document.line_start(row)

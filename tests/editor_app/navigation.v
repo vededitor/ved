@@ -616,8 +616,10 @@ fn check_go_to_line_wrapped_last_page() ! {
 	starts := editor.window.wrap_starts(&last, editorui.default_editor_font_size, editor.wrap_width())!
 	rows := editor.visible_row_count()
 	assert starts.len > rows
-	last_page := starts.len - rows
-	center_column := starts[last_page + rows / 2] + 1
+	// Zed centers the target with its one_page overscroll, so the last row
+	// is centered too; elsewhere the view stops at the last full page.
+	last_page := $if macos { starts.len - 1 - rows / 2 } $else { starts.len - rows }
+	center_column := $if macos { starts[starts.len - 1] + 1 } $else { starts[last_page + rows / 2] + 1 }
 	row_height := editor.row_height()
 	// Pad the masks to cover antialiased pixels at fractional row boundaries.
 	center_row := platform.Rect{ x: editor.text_left() - 1, y: 111 + f64(rows / 2) * row_height, width: f64(width) - editor.text_left() + 1, height: row_height + 2 }
@@ -640,7 +642,7 @@ fn check_go_to_line_wrapped_last_page() ! {
 	send(mut editor, 0, 0, ':3')
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 2, column: 2 }
-	println('editor integration: Go to Line previews and jumps to the last full wrapped page')
+	println('editor integration: Go to Line previews and jumps to the end of a wrapped line like Zed')
 }
 
 fn caret_at_top_checksum(mut editor editorui.Editor) !u64 {
@@ -720,9 +722,15 @@ fn check_go_to_line_relocated_prompt() ! {
 	send(mut compact, `l`, platform.mod_control, '')
 	send(mut compact, 0, 0, '3')
 	compact.frame()!
-	// The dialog fits above the caret in a short window.
-	above_y := 112 + 2 * compact.row_height() - 62 - 6
-	compact.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 57, y: above_y + 14 })!
+	// Zed centers line 3 on the second row, where the dialog fits below the
+	// caret. Elsewhere the last page keeps it on the third row, with the
+	// dialog above the caret in the short window.
+	dialog_y := $if macos {
+		112 + 2 * compact.row_height() + 6
+	} $else {
+		112 + 2 * compact.row_height() - 62 - 6
+	}
+	compact.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 57, y: dialog_y + 14 })!
 	assert compact.prompt == .go_to_line
 	send(mut compact, 0, 0, '-')
 	send(mut compact, platform.key_enter, 0, '')
