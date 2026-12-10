@@ -245,7 +245,13 @@ capitalized; other qualifiers use the `namespace` color. Record fields and
 constructor initializers use the property color. ALL_CAPS names are
 constants, except that C colors a call such as `SQUARE(x)` as a function,
 and C++ colors member access and template brackets as operators. As in
-Zed, `sizeof(Name)` leaves `Name` plain.
+Zed, `sizeof(Name)` leaves `Name` plain. A function pointer typedef's name,
+as in `typedef int (*callback)(int)`, is a type. In C++, a qualified
+declarator is a function only one scope deep (`Box::area`, not
+`outer::Box::area`), a qualified type such as `std::string` stays a type
+before a declarator, nothing after `return` is a declaration, and
+`enum class Mode : int` leaves `int` and its enumerators plain, because
+tree-sitter-cpp accepts no primitive type as an enum's base.
 
 JSX in JavaScript and TSX files uses the tag color for element names,
 components such as `UI.Button` and attributes, because Zed's later

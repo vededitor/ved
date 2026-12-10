@@ -327,9 +327,13 @@ fn c_code(line &string, line_start int, from int, end int, cpp bool, mut c CLine
 			keywords := if cpp { cpp_keywords } else { c_keywords }
 			if !after_member && word_in(line, at, word_end, keywords) {
 				c.span(at, word_end, .keyword)
-				if word_in(line, at, word_end, ['struct', 'union', 'enum', 'class', 'typename', 'namespace']) {
+				// `enum class` and `enum struct` stay enums.
+				if word_in(line, at, word_end, ['struct', 'union', 'enum', 'class', 'typename', 'namespace'])
+					&& !(state.c_record == 2 && previous_word == 'enum') {
 					state.c_record = if word_is(line, at, word_end, 'enum') { u8(2) } else if word_is(line, at, word_end, 'namespace') { u8(3) } else { u8(1) }
 				}
+				// The words before an expression end a declaration's start.
+				expression := word_in(line, at, word_end, ['return', 'throw', 'case', 'co_return', 'co_yield', 'delete'])
 				if word_is(line, at, word_end, 'typedef') { state.c_typedef = true }
 				if cpp && word_in(line, at, word_end, ['public', 'private', 'protected']) && after_ch == `:` {
 					c.token(after, after + 1, .punctuation)
@@ -341,7 +345,7 @@ fn c_code(line &string, line_start int, from int, end int, cpp bool, mut c CLine
 				previous_value = word_in(line, at, word_end, ['this'])
 				at = word_end
 				// Qualifiers keep a declaration going.
-				statement = statement || word_in(line, start, word_end, ['const', 'static', 'extern', 'inline', 'volatile',
+				statement = (!expression && statement) || word_in(line, start, word_end, ['const', 'static', 'extern', 'inline', 'volatile',
 					'constexpr', 'virtual', 'explicit', 'typedef', 'register', 'friend', 'mutable', 'thread_local'])
 				previous_type = false
 				after_record = word_in(line, start, word_end, ['struct', 'union', 'enum', 'class', 'typename'])
@@ -355,7 +359,9 @@ fn c_code(line &string, line_start int, from int, end int, cpp bool, mut c CLine
 			} else if !after_member && (word_is(line, at, word_end, 'NULL') || (cpp && word_is(line, at, word_end, 'nullptr'))) {
 				kind = .constant
 			} else if is_type_keyword {
-				kind = .type_name
+				// tree-sitter-cpp takes no primitive type as an enum's base, so
+				// `enum class Mode : int` leaves `int` plain.
+				kind = if cpp && state.c_record == 2 && previous_word == ':' { SyntaxKind.plain } else { SyntaxKind.type_name }
 			} else {
 				all_caps := c_all_caps(line, at, word_end)
 				if !cpp && all_caps && !after_member { kind = .constant }
@@ -376,6 +382,8 @@ fn c_code(line &string, line_start int, from int, end int, cpp bool, mut c CLine
 					|| (frame == c_template) || previous_word == 'new'
 					|| (cpp && after_ch == `<` && c_template_follows(line, after, end))
 					|| (state.c_typedef && after_ch == `;` && frame !in [c_record, c_enum])
+					// A function pointer typedef's name, as in `(*callback)(int)`.
+					|| (state.c_typedef && after_ch == `)` && at >= 2 && (*line)[at - 1] == `*` && (*line)[at - 2] == `(`)
 					|| (state.c_record == 1 && previous_word in ['public', 'private', 'protected', 'virtual', ':', ','])
 				if is_type && !(after_ch == `(` && !(cpp && previous_word == 'new')) {
 					kind = .type_name
@@ -392,6 +400,9 @@ fn c_code(line &string, line_start int, from int, end int, cpp bool, mut c CLine
 				if cpp && all_caps && !after_member && kind == .plain { kind = .constant }
 				if cpp && all_caps && !after_member && kind == .function { kind = .constant }
 				if after_scope && after_ch == `(` { kind = .function }
+				// Zed's function_declarator names only `Scope::name`; deeper
+				// qualified names in a declaration stay variables.
+				if cpp && after_scope && after_ch == `(` && c_declared_deep_name(line, at) { kind = .plain }
 				if after_scope && kind == .namespace && !((*line)[at] >= `A` && (*line)[at] <= `Z`) { kind = .namespace }
 			}
 			if kind == .type_name && is_type_keyword {
@@ -399,8 +410,10 @@ fn c_code(line &string, line_start int, from int, end int, cpp bool, mut c CLine
 			} else if kind != .plain {
 				c.token(at, word_end, kind)
 			}
-			// After a type, the declarator follows.
-			statement = kind == .type_name && frame != c_template
+			// After a type, the declarator follows; a scope keeps a qualified
+			// name's place.
+			scope := cpp && after_ch == `:` && after + 1 < end && (*line)[after + 1] == `:`
+			statement = if scope { statement } else { kind == .type_name && frame != c_template }
 			previous_type = kind == .type_name
 			previous_word = line.substr(at, word_end)
 			previous_value = true
@@ -512,6 +525,7 @@ fn c_code(line &string, line_start int, from int, end int, cpp bool, mut c CLine
 			state.c_ternary = false
 			at++
 			statement = true
+			previous_word = ':'
 			continue
 		}
 		mut operator := 0
@@ -584,4 +598,32 @@ fn c_cast_name(line &string, start int, word_end int, end int) bool {
 	operand := c_skip(line, pos + 1, end)
 	return operand < end && (identifier_start((*line)[operand]) || decimal_digit((*line)[operand])
 		|| (*line)[operand] in [`(`, `&`, `"`, `'`])
+}
+
+// c_declared_deep_name reports whether the name at `at` ends a qualified
+// name with two or more scopes that follows a type, as in
+// `int outer::Box::area()`.
+fn c_declared_deep_name(line &string, at int) bool {
+	mut start := at
+	mut scopes := 0
+	for start >= 2 && (*line)[start - 1] == `:` && (*line)[start - 2] == `:` {
+		mut word := start - 2
+		for word > 0 && identifier_continue((*line)[word - 1]) { word-- }
+		if word == start - 2 { break }
+		start = word
+		scopes++
+	}
+	if scopes < 2 { return false }
+	mut before := start - 1
+	if before < 0 || (*line)[before] !in [` `, `\t`, `*`, `&`] { return false }
+	for before >= 0 && (*line)[before] in [` `, `\t`, `*`, `&`] { before-- }
+	return before >= 0 && (identifier_continue((*line)[before]) || (*line)[before] == `>`)
+		&& !word_before_is(line, before, ['return', 'new', 'delete', 'throw', 'case', 'else'])
+}
+
+// word_before_is reports whether the word ending at `last` is one of words.
+fn word_before_is(line &string, last int, words []string) bool {
+	mut first := last
+	for first > 0 && identifier_continue((*line)[first - 1]) { first-- }
+	return word_in(line, first, last + 1, words)
 }

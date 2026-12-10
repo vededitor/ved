@@ -556,6 +556,18 @@ fn check_c_highlights(root &string) ! {
 		[10, 24, int(editorapp.SyntaxKind.type_name)],
 		[11, 15, int(editorapp.SyntaxKind.constant)],
 		[11, 26, int(editorapp.SyntaxKind.number)],
+	] }, CSource{ name: 'declarations.cpp', text: 'int outer::Box::area() const {\n    return width * local;\n}\nenum class Mode : int { Fast, Slow };\nconst char *greet(const std::string &who);\ntypedef int (*callback)(int);\n', checks: [
+		// Zed's function_declarator names only one scope deep.
+		[0, 11, int(editorapp.SyntaxKind.type_name)],
+		[0, 16, int(editorapp.SyntaxKind.plain)],
+		// An expression after `return` declares nothing.
+		[1, 11, int(editorapp.SyntaxKind.plain)],
+		// tree-sitter-cpp rejects a primitive enum base, and enumerators are plain.
+		[3, 18, int(editorapp.SyntaxKind.plain)],
+		[3, 24, int(editorapp.SyntaxKind.plain)],
+		[3, 30, int(editorapp.SyntaxKind.plain)],
+		[4, 29, int(editorapp.SyntaxKind.type_name)],
+		[5, 14, int(editorapp.SyntaxKind.type_name)],
 	] }] {
 		path := os.join_path(*root, source.name)
 		os.write_file(path, source.text)!
