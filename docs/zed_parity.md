@@ -70,6 +70,7 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | Markdown | Markdown and Markdown-inline captures, fenced code | Matches for the fixture; Rust and JSON fences are highlighted, other fenced languages are plain |
 | Rust | Tree-sitter captures, indent guides, run markers | Matches for the fixture; captures are recognized lexically |
 | JSON | Keys, literals, punctuation, escapes; two-column guides; fold chevron | Matches for the fixture |
+| JavaScript, TypeScript | Tree-sitter captures, injected regex | Matches for the fixtures |
 | Python | Tree-sitter captures | Matches for the fixture; Zed's status bar also shows the active Python toolchain |
 | Glyph rasterization | GPUI glyph atlas | Matches: glyphs drawn through GPUI-style masks |
 | Icon rasterization | GPUI SVG sprites | Matches: icons drawn through GPUI-style masks |
@@ -118,8 +119,12 @@ to the status bar. Its track has a `#eeeeee` left border, and the thumb is
 out of the lines plus one page, Zed's default overscroll, and its top is in
 proportion to the top row. A 2-point accent marker for the caret's line lies
 under the thumb, and the current-line highlight continues under the
-scrollbar. zed.v does not scroll past the last page, so there the thumb stops
-where Zed's would on the same rows. Soft-wrapped documents that scroll keep
+scrollbar. Scrolling stops at the last page, so there the thumb stops where
+Zed's would on the same rows. Go to Line and opening at a location center
+the target like Zed's Center autoscroll, which may scroll past the last page
+because Zed's default `one_page` setting bounds the top only by the last
+row. Zed itself sometimes fits rather than centers a location given at
+startup. Soft-wrapped documents that scroll keep
 line-weighted thumb travel, because Zed's wrapped row count is not laid out.
 
 The macOS status bar follows Zed's default items. On the left are the
@@ -152,6 +157,19 @@ recognizes these line by line, so emphasis that spans lines stays plain.
 Core Text would otherwise shape Lilex's `***` ligature across a change of
 face, so, like GPUI's `layout_line`, every other font run is set a hair
 larger.
+
+JavaScript and TypeScript follow Zed's queries, where a later pattern
+overrides an earlier one. Calls, function declarations, methods, and names
+or keys assigned a function or arrow use the function color; properties,
+class fields, keys and destructured names use the property color, which
+parameters share; class names, `new` targets, builtin objects called
+through such as `Promise.all`, and in TypeScript every type position use
+the type color. ALL_CAPS names are constants, and in JavaScript that rule
+comes after the call rule, so `MAX()` stays a constant there. TypeScript's
+annotation colons, optional `?` and union and intersection operators use
+`punctuation.special`, like template substitutions and decorators. Regex
+literals use `string.regex` with their flags as keywords, and inside them
+the colors of Zed's injected regex grammar.
 
 Python follows Zed's Python highlight query, where a later pattern
 overrides an earlier one: CamelCase names are types and ALL_CAPS names
