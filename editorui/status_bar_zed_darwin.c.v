@@ -19,6 +19,8 @@ const zed_status_message_left = 122.0
 // The cursor position and language end this far from the right edge.
 const zed_status_language_right = 202.5
 const zed_status_label_gap = 16.0
+// The Python toolchain's button sits closer to the language's.
+const zed_status_toolchain_gap = 12.0
 
 enum StatusButton {
 	threads
@@ -130,9 +132,28 @@ fn (mut editor Editor) zed_status_labels(cursor editorapp.Position) !(editorplat
 	language_x := math.round(f64(editor.width) - zed_status_language_right - layout_width(language_width))
 	// Without a language, as in the project search tab, nothing follows the position.
 	gap := if language.len > 0 { zed_status_label_gap } else { zed_status_label_gap / 2 }
-	position_x := math.round(language_x - gap - layout_width(position_width))
+	// A Python toolchain sits between the position and the language.
+	toolchain := editor.zed_status_toolchain()
+	defer { drop_owned(toolchain) }
+	toolchain_room := if toolchain.len > 0 {
+		layout_width(editor.window.measure_ui_text(&toolchain, zed_status_label_size)!.width) + zed_status_toolchain_gap
+	} else {
+		0.0
+	}
+	position_x := math.round(language_x - gap - toolchain_room - layout_width(position_width))
 	return editorplatform.Rect{ x: position_x, y: top, width: position_width, height: status_bar_height },
 		editorplatform.Rect{ x: language_x, y: top, width: language_width, height: status_bar_height }
+}
+
+// zed_status_toolchain_bounds is the Python toolchain label's bounds, left
+// of the language's, or empty without one.
+fn (mut editor Editor) zed_status_toolchain_bounds(language editorplatform.Rect) !editorplatform.Rect {
+	toolchain := editor.zed_status_toolchain()
+	defer { drop_owned(toolchain) }
+	if toolchain.len == 0 { return editorplatform.Rect{} }
+	width := editor.window.measure_ui_text(&toolchain, zed_status_label_size)!.width
+	x := math.round(language.x - zed_status_toolchain_gap - layout_width(width))
+	return editorplatform.Rect{ x: x, y: language.y, width: width, height: language.height }
 }
 
 fn (editor &Editor) zed_status_message() string {
@@ -198,6 +219,12 @@ fn (mut editor Editor) draw_zed_status_bar(cursor editorapp.Position) ! {
 		}
 		editor.window.draw_ui_text(&position, position_bounds.x, top + zed_status_label_top, zed_status_label_size, theme.foreground)!
 		editor.window.draw_ui_text(&language, language_bounds.x, top + zed_status_label_top, zed_status_label_size, theme.foreground)!
+		toolchain_bounds := editor.zed_status_toolchain_bounds(language_bounds)!
+		if toolchain_bounds.width > 0 {
+			toolchain := editor.zed_status_toolchain()
+			editor.window.draw_ui_text(&toolchain, toolchain_bounds.x, top + zed_status_label_top, zed_status_label_size, theme.foreground)!
+			drop_owned(toolchain)
+		}
 		message := editor.zed_status_message()
 		defer { drop_owned(message) }
 		progress := editor.project_duplicate_progress()
@@ -225,6 +252,13 @@ fn (mut editor Editor) press_zed_status_bar(x f64, y f64) !bool {
 	if x >= language_bounds.x - 6 && x < language_bounds.x + language_bounds.width + 6 {
 		editor.report('Language selection is not available yet.')
 		return true
+	}
+	toolchain_bounds := editor.zed_status_toolchain_bounds(language_bounds)!
+	if toolchain_bounds.width > 0 {
+		if x >= toolchain_bounds.x - 6 && x < toolchain_bounds.x + toolchain_bounds.width + 6 {
+			editor.report('Toolchain selection is not available yet.')
+			return true
+		}
 	}
 	for icon in zed_status_icons {
 		left := editor.zed_status_icon_x(icon) - 4

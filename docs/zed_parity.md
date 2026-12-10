@@ -527,6 +527,19 @@ position opens Go to Line, Search opens project search and Project toggles
 the panel. The other buttons report that they are not available yet.
 Languages use Zed's built-in names, and other files are Plain Text.
 
+A Python file adds Zed's active toolchain between the position and the
+language, 12 points from the language, as `Python 3.15.2 (Homebrew)`.
+Zed asks pet for the interpreters and takes the first after ranking the
+project's virtual environments first, then by kind (uv, Poetry, Pipenv,
+virtualenvwrapper, venv, virtualenv, pyenv virtualenvs, pixi, Conda,
+pyenv, global paths, Homebrew, then the rest) and executable path, and
+names it `Python {version} ({name}; {kind})`. zed.v reads the project's
+virtual environments from their `pyvenv.cfg` (uv and virtualenv mark
+theirs), pyenv's versions, Homebrew's interpreters from their Cellar
+paths and the Command Line Tools' Python, without running any of them;
+Conda, Poetry, Pipenv and pixi environments aren't detected. Clicking it
+reports that toolchain selection isn't available yet.
+
 Markdown follows Zed's Markdown and Markdown-inline highlight queries.
 Headings, setext headings and thematic breaks use `title`; list and quote
 markers `punctuation.markup`; emphasis `emphasis`; strong text

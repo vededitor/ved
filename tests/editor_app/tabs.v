@@ -1561,6 +1561,24 @@ fn check_zed_status_bar(root &string) ! {
 	send(mut editor, platform.key_escape, 0, '')
 	println('editor integration: macOS status bar toggles the project panel and opens project search and Go to Line')
 
+	// The toolchain accessors are macOS-only.
+	$if macos {
+		// A Python file shows the project's virtual environment as its toolchain,
+		// as Zed's ActiveToolchain does, and other files show none.
+		python_project := os.join_path(project, 'python')
+		os.mkdir_all(os.join_path(python_project, '.venv'))!
+		os.write_file(os.join_path(python_project, '.venv', 'pyvenv.cfg'), 'home = /usr/bin\nuv = 0.5.1\nversion_info = 3.12.7\n')!
+		script := os.join_path(python_project, 'main.py')
+		os.write_file(script, 'print(1)\n')!
+		mut python := editorui.new_editor(editorapp.open_document(script.clone())!, platform.headless(760, 359)!, 760, 359)!
+		python.open_path(python_project.clone())!
+		assert python.status_toolchain() == 'Python 3.12.7 (.venv; uv)'
+		python.open_path(notes.clone())!
+		assert python.status_toolchain() == ''
+		assert editorui.python_version_from_cellar('/opt/homebrew/Cellar/python@3.12/3.12.1_1/Frameworks/Python.framework/Versions/3.12/bin/python3.12') == '3.12.1'
+		println("editor integration: a Python file shows Zed's active toolchain in the status bar")
+	}
+
 	source := os.join_path(project, 'main.rs')
 	os.write_file(source, 'use std::env;\n\nconst LIMIT: usize = 42;\n')!
 	mut selecting := editorui.new_editor(editorapp.open_document(source.clone())!, platform.headless(760, 359)!, 760, 359)!
