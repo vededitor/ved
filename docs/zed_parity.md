@@ -73,6 +73,7 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | JavaScript, TypeScript | Tree-sitter captures, injected regex | Matches for the fixtures |
 | Go | Tree-sitter captures | Matches for the fixture |
 | YAML, CSS, Diff, Shell | Tree-sitter captures | Match for the fixtures; shell scripts show the run marker |
+| C, C++ | Tree-sitter captures | Match for the fixtures |
 | Python | Tree-sitter captures | Matches for the fixture; Zed's status bar also shows the active Python toolchain |
 | Glyph rasterization | GPUI glyph atlas | Matches: glyphs drawn through GPUI-style masks |
 | Icon rasterization | GPUI SVG sprites | Matches: icons drawn through GPUI-style masks |
@@ -182,6 +183,17 @@ with `-` the constant color, expansions `$`, `${...}` and `$(...)` the
 special punctuation, test operators and the shebang the keyword color, and
 case patterns `string.regex`. Like Zed, a script shows a run marker on its
 first line.
+
+C and C++ follow Zed's queries. Directives use the keyword color, the
+argument of `#pragma` and other unknown directives too, while `#define`
+bodies are highlighted as C. A name is a type after `struct`, `union`,
+`enum` or `class`, where another name follows it in a declaration, in a
+cast, in a `typedef`, in template arguments and before `::` when
+capitalized; other qualifiers use the `namespace` color. Record fields and
+constructor initializers use the property color. ALL_CAPS names are
+constants, except that C colors a call such as `SQUARE(x)` as a function,
+and C++ colors member access and template brackets as operators. As in
+Zed, `sizeof(Name)` leaves `Name` plain.
 
 Go follows Zed's query. Package names use `namespace`, which matches
 plain text in One Light but is brighter in One Dark. Types are found where
