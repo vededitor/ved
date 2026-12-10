@@ -14,7 +14,7 @@ set -euo pipefail
 # both editors in the dark system appearance. ZED_PARITY_KEYS posts key
 # presses before the capture, such as "shift+down*2 shift+end". ZED_PARITY_MOUSE
 # moves the pointer to x,y in window points, as in "880,150", and
-# ZED_PARITY_CLICK=1 clicks there.
+# ZED_PARITY_CLICK=1 clicks there, and ZED_PARITY_CLICK=right right-clicks.
 cd "$(dirname "$0")/.."
 zed_app="${1:-build/macos-reference/Zed.app}"
 editor="${2:-build/zed-editor}"

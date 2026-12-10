@@ -3,11 +3,12 @@
 // DYLD_INSERT_LIBRARIES. It needs no screen-recording permission. Settings:
 //   ZG_OUT=path.png ZG_DELAY=seconds ZG_SIZE=1000x700 ZG_QUIT=1 ZG_APPEARANCE=dark
 //   ZG_KEYS="shift+down*2 shift+end" posts key presses two seconds before the capture;
-//   "wait" pauses half a second.
+//   "wait" pauses half a second and "space" types a space.
 //   ZG_MOUSE="x,y" moves the pointer to a point in window points, from the top
-//   left, two seconds before the capture; ZG_CLICK=1 also clicks there. The
-//   views are then displayed, since Zed draws only while its display link
-//   runs, which macOS pauses for a window in the background.
+//   left, two seconds before the capture; ZG_CLICK=1 also clicks there, and
+//   ZG_CLICK=right right-clicks. The views are then displayed, since Zed
+//   draws only while its display link runs, which macOS pauses for a window
+//   in the background.
 #import <AppKit/AppKit.h>
 #import <ImageIO/ImageIO.h>
 #import <Metal/Metal.h>
@@ -109,6 +110,11 @@ static void post_key(NSString *spec) {
         else if ([part isEqualToString:@"ctrl"]) flags |= NSEventModifierFlagControl;
     }
     NSString *key = parts.lastObject;
+    if ([key isEqualToString:@"space"]) key = @" ";
+    // Keys without the function-key flags the arrows carry.
+    static const struct named_key plain_keys[] = {
+        {"enter", 36, '\r'}, {"tab", 48, '\t'}, {"backspace", 51, 0x7f}, {"escape", 53, 0x1b},
+    };
     unsigned short code = 0;
     unichar character = 0;
     for (size_t i = 0; i < sizeof named_keys / sizeof named_keys[0]; i++) {
@@ -116,6 +122,12 @@ static void post_key(NSString *spec) {
             code = named_keys[i].code;
             character = named_keys[i].character;
             flags |= NSEventModifierFlagFunction | NSEventModifierFlagNumericPad;
+        }
+    }
+    for (size_t i = 0; i < sizeof plain_keys / sizeof plain_keys[0]; i++) {
+        if ([key isEqualToString:@(plain_keys[i].name)]) {
+            code = plain_keys[i].code;
+            character = plain_keys[i].character;
         }
     }
     if (!character && key.length == 1) {
@@ -157,13 +169,20 @@ static void post_mouse(double x, double y) {
     [target mouseMoved:event];
     const char *click_setting = getenv("ZG_CLICK");
     if (click_setting && *click_setting) {
-        for (NSEventType type = NSEventTypeLeftMouseDown; ; type = NSEventTypeLeftMouseUp) {
+        BOOL right = strcmp(click_setting, "right") == 0;
+        NSEventType down = right ? NSEventTypeRightMouseDown : NSEventTypeLeftMouseDown;
+        NSEventType up = right ? NSEventTypeRightMouseUp : NSEventTypeLeftMouseUp;
+        for (NSEventType type = down; ; type = up) {
             NSEvent *click = [NSEvent mouseEventWithType:type location:point modifierFlags:0
                                                timestamp:NSProcessInfo.processInfo.systemUptime
                                             windowNumber:window.windowNumber context:nil eventNumber:0 clickCount:1
                                                 pressure:1];
-            if (type == NSEventTypeLeftMouseDown) [target mouseDown:click]; else [target mouseUp:click];
-            if (type == NSEventTypeLeftMouseUp) break;
+            if (right) {
+                if (type == down) [target rightMouseDown:click]; else [target rightMouseUp:click];
+            } else {
+                if (type == down) [target mouseDown:click]; else [target mouseUp:click];
+            }
+            if (type == up) break;
         }
     }
 }
