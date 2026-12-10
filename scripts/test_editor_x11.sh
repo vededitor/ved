@@ -277,12 +277,10 @@ xdotool type --clearmodifiers --delay 15 'NESTED FILE'
 xdotool key --clearmodifiers --delay 100 ctrl+shift+w Return
 wait_for_tab nested.txt
 xdotool key --clearmodifiers ctrl+c
-clipboard="$(timeout 5s xclip -selection clipboard -out)"
-[[ "$clipboard" == 'nested file' ]]
+wait_for_clipboard 'nested file'
 xdotool mousemove --window "$window_id" 322 118 click --repeat 2 --delay 70 1
 xdotool key --clearmodifiers ctrl+c
-clipboard="$(timeout 5s xclip -selection clipboard -out)"
-[[ "$clipboard" == 'nested' ]]
+wait_for_clipboard 'nested'
 sleep 0.45
 xdotool click --repeat 3 --delay 70 1
 xdotool key --clearmodifiers ctrl+c
@@ -293,11 +291,9 @@ xdotool type --clearmodifiers --delay 15 'local change'
 wait_for_tab 'nested.txt *'
 printf 'refreshed\n' > "$project_directory/src/nested.txt"
 xdotool key --clearmodifiers ctrl+shift+r Escape ctrl+a ctrl+c
-clipboard="$(timeout 5s xclip -selection clipboard -out)"
-[[ "$clipboard" == 'local change' ]]
+wait_for_clipboard 'local change'
 xdotool key --clearmodifiers ctrl+shift+r r ctrl+a ctrl+c
-clipboard="$(timeout 5s xclip -selection clipboard -out)"
-[[ "$clipboard" == 'refreshed' ]]
+wait_for_clipboard 'refreshed'
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+p
@@ -305,11 +301,9 @@ xdotool type --clearmodifiers --delay 15 'src/zcmmt.v'
 xdotool key --clearmodifiers Return
 wait_for_tab zcomment.v
 xdotool key --clearmodifiers ctrl+slash ctrl+a ctrl+c
-clipboard="$(timeout 5s xclip -selection clipboard -out)"
-[[ "$clipboard" == '// fn note() {}' ]]
+wait_for_clipboard '// fn note() {}'
 xdotool key --clearmodifiers ctrl+slash ctrl+a ctrl+c
-clipboard="$(timeout 5s xclip -selection clipboard -out)"
-[[ "$clipboard" == 'fn note() {}' ]]
+wait_for_clipboard 'fn note() {}'
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
 xdotool key --clearmodifiers ctrl+Tab
@@ -329,13 +323,11 @@ else:
 PY
 xdotool key --clearmodifiers ctrl+z ctrl+s
 xdotool key --clearmodifiers shift+Right ctrl+c
-clipboard="$(timeout 5s xclip -selection clipboard -out)"
-[[ "$clipboard" == 'r' ]]
+wait_for_clipboard 'r'
 xdotool key --clearmodifiers ctrl+l
 xdotool type --clearmodifiers --delay 15 '1:4'
 xdotool key --clearmodifiers Return shift+Right ctrl+c
-clipboard="$(timeout 5s xclip -selection clipboard -out)"
-[[ "$clipboard" == 'g' ]]
+wait_for_clipboard 'g'
 xdotool key --clearmodifiers Home ctrl+l
 xdotool type --clearmodifiers --delay 15 ':4'
 xdotool key Caps_Lock Num_Lock shift+Return Num_Lock Caps_Lock
@@ -344,14 +336,12 @@ wait_for_clipboard 'ori'
 xdotool key --clearmodifiers ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Select All'
 xdotool key --clearmodifiers Return ctrl+c
-clipboard="$(timeout 5s xclip -selection clipboard -out)"
-[[ "$clipboard" == 'original' ]]
+wait_for_clipboard 'original'
 xdotool key --clearmodifiers ctrl+a Tab ctrl+a ctrl+c
 clipboard="$(timeout 5s xclip -selection clipboard -out)"
 [[ "$clipboard" == $'\toriginal' ]]
 xdotool key --clearmodifiers shift+Tab ctrl+a ctrl+c
-clipboard="$(timeout 5s xclip -selection clipboard -out)"
-[[ "$clipboard" == 'original' ]]
+wait_for_clipboard 'original'
 xdotool key --clearmodifiers ctrl+a
 xdotool type --clearmodifiers --delay 15 'cat scatter CAT'
 xdotool key --clearmodifiers ctrl+Home ctrl+h
@@ -359,16 +349,13 @@ xdotool type --clearmodifiers --delay 15 'cat'
 xdotool key --clearmodifiers ctrl+shift+w Return
 xdotool type --clearmodifiers --delay 15 'dog'
 xdotool key --clearmodifiers ctrl+Return Escape ctrl+a ctrl+c
-clipboard="$(timeout 5s xclip -selection clipboard -out)"
-[[ "$clipboard" == 'dog scatter dog' ]]
+wait_for_clipboard 'dog scatter dog'
 xdotool key --clearmodifiers ctrl+a
 xdotool type --clearmodifiers --delay 15 'first second'
 xdotool key --clearmodifiers ctrl+shift+Left ctrl+c
-clipboard="$(timeout 5s xclip -selection clipboard -out)"
-[[ "$clipboard" == 'second' ]]
+wait_for_clipboard 'second'
 xdotool key --clearmodifiers ctrl+Left ctrl+BackSpace ctrl+a ctrl+c
-clipboard="$(timeout 5s xclip -selection clipboard -out)"
-[[ "$clipboard" == 'second' ]]
+wait_for_clipboard 'second'
 xdotool key --clearmodifiers ctrl+a
 xdotool type --clearmodifiers --delay 15 'top'
 xdotool key --clearmodifiers Return
@@ -380,20 +367,17 @@ xdotool key --clearmodifiers ctrl+Home ctrl+j ctrl+a ctrl+c
 clipboard="$(timeout 5s xclip -selection clipboard -out)"
 [[ "$clipboard" == $'bottom bottom\ntop' ]]
 xdotool key --clearmodifiers ctrl+Home ctrl+shift+k ctrl+a ctrl+c
-clipboard="$(timeout 5s xclip -selection clipboard -out)"
-[[ "$clipboard" == 'top' ]]
+wait_for_clipboard 'top'
 xdotool key --clearmodifiers ctrl+a BackSpace parenleft Return a ctrl+a ctrl+c
 clipboard="$(timeout 5s xclip -selection clipboard -out)"
 [[ "$clipboard" == $'(\n\ta\n)' ]]
 xdotool key --clearmodifiers ctrl+Home ctrl+shift+backslash shift+Right ctrl+c
-clipboard="$(timeout 5s xclip -selection clipboard -out)"
-[[ "$clipboard" == ')' ]]
+wait_for_clipboard ')'
 xdotool key --clearmodifiers ctrl+a
 long_word="$(printf '%0200d' 0 | tr 0 x)"
 xdotool type --clearmodifiers "start $long_word"
 xdotool key --clearmodifiers ctrl+Home ctrl+alt+z Down Home shift+Right ctrl+c
-clipboard="$(timeout 5s xclip -selection clipboard -out)"
-[[ "$clipboard" == 'x' ]]
+wait_for_clipboard 'x'
 xdotool key --clearmodifiers ctrl+alt+z
 xdotool key --clearmodifiers ctrl+a
 xdotool type --clearmodifiers --delay 15 'edited through X11'
@@ -521,7 +505,9 @@ xdotool key --clearmodifiers Return
 wait_for_tab save-all-named.txt
 xdotool mousemove --window "$window_id" 540 48 mousedown 1
 xdotool mousemove --window "$window_id" 690 48
-sleep 0.35
+# Hovering the scroll arrow scrolls one tab after 180 ms and another after
+# 360 ms; pause between them so exactly one scroll happens.
+sleep 0.27
 xdotool mousemove --window "$window_id" 270 48 mouseup 1
 xdotool key --clearmodifiers ctrl+Tab
 wait_for_tab roundtrip.txt
@@ -529,7 +515,7 @@ xdotool key --clearmodifiers ctrl+shift+Tab
 wait_for_tab save-all-named.txt
 xdotool mousemove --window "$window_id" 270 48 mousedown 1
 xdotool mousemove --window "$window_id" 716 48
-sleep 0.35
+sleep 0.27
 xdotool mousemove --window "$window_id" 540 48 mouseup 1
 wait_for_tab save-all-named.txt
 xdotool mousemove --window "$window_id" 540 48 click 2
