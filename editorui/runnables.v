@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module editorui
 
+import editorapp
 import editorplatform
 import math
 import os
@@ -106,6 +107,7 @@ fn syntax_char(line &string, position int) u8 {
 
 const markdown_extensions = ['.md', '.markdown', '.mdx']
 const shell_extensions = ['.sh', '.bash', '.zsh']
+const v_extensions = ['.v', '.vsh', '.vh', '.vv']
 
 // runnable_row reports whether a row shows Zed's run marker. Zed also runs
 // Rust injected into Markdown code fences.
@@ -123,12 +125,22 @@ pub fn (editor &Editor) runnable_row(row int) bool {
 		}
 		return false
 	}
+	if extension in v_extensions {
+		return editor.v_runnable(row)
+	}
 	if extension in markdown_extensions {
 		if !editor.tabs[editor.active_tab].highlights.fenced_rust(row) { return false }
 	} else if extension != '.rs' {
 		return false
 	}
 	return editor.rust_runnable(row)
+}
+
+fn (editor &Editor) v_runnable(row int) bool {
+	document := editor.document()
+	line := document.line(row)
+	defer { drop_owned(line) }
+	return editorapp.v_runnable_line(&line) in [.main_function, .test_function]
 }
 
 fn (editor &Editor) rust_runnable(row int) bool {
@@ -153,7 +165,10 @@ fn (mut editor Editor) draw_runnables(lines &[]DisplayLine, viewport editorplatf
 	// The icon is macOS-only.
 	$if macos {
 		extension := os.file_ext(editor.document().path).to_lower()
-		if extension != '.rs' && extension !in markdown_extensions && extension !in shell_extensions { return }
+		if extension != '.rs' && extension !in markdown_extensions && extension !in shell_extensions
+			&& extension !in v_extensions {
+			return
+		}
 		left := f64(editor.editor_left())
 		for index, line in *lines {
 			if line.start > 0 || !editor.runnable_row(line.row) { continue }

@@ -203,6 +203,16 @@ mut:
 	c_typedef        bool
 	c_initializers   bool
 	c_ternary        bool
+	// V: the declaration keyword just read (`s` struct/interface/union,
+	// `e` enum, `t` type), the open braces, the depth of that declaration's
+	// body, the open `@[...]` attribute, and an open function signature with
+	// its parenthesis depth.
+	v_declaration u8
+	v_depth       int
+	v_body        int
+	v_attribute   int
+	v_signature   int
+	v_paren       int
 }
 
 // Each tab caches syntax rows as drawing and navigation request them.
@@ -244,10 +254,12 @@ fn source_language(path &string) SourceLanguage {
 	for suffix in jsonc_suffixes {
 		if name.ends_with(suffix) { return .jsonc }
 	}
+	// V's module manifest shares the `.mod` extension with Go's go.mod.
+	if name == 'v.mod' { return .vlang }
 	if name == 'go.mod' || name == 'go.work' { return .gomod }
 	if name == '.env' || name.starts_with('.env.') || name.ends_with('.env') { return .env }
 	return match os.file_ext(*path).to_lower() {
-		'.v', '.vsh' { .vlang }
+		'.v', '.vsh', '.vh', '.vv' { .vlang }
 		'.rs' { .rust }
 		'.json' { .json }
 		'.jsonc' { .jsonc }
@@ -269,7 +281,16 @@ fn source_language(path &string) SourceLanguage {
 }
 
 pub fn (mut highlights SyntaxHighlights) prepare(document &Document, end_row int) {
-	language := source_language(&document.path)
+	mut language := source_language(&document.path)
+	// An extensionless script with a V shebang is V, like Zed's
+	// first_line_pattern.
+	if language == .plain && document.line_count() > 0 {
+		first_line := document.line(0)
+		if v_shebang(&first_line) {
+			language = .vlang
+		}
+		drop_owned(first_line)
+	}
 	// The translated buffer advances this clock on edits, undo and redo.
 	revision := document.buffer.lamport_clock.value
 	if language != highlights.language || revision != highlights.revision {
@@ -453,12 +474,15 @@ fn (highlights &SyntaxHighlights) first_overlapping_span(row int, byte_column in
 	return first
 }
 
+// Every keyword in `vlib/v/token/token.v`; true and false are recolored as
+// boolean literals and none and nil as constants by `v_identifier_kind`.
 const v_keywords = [
-	'as', 'asm', 'assert', 'break', 'const', 'continue', 'defer', 'else', 'enum',
-	'false', 'fn', 'for', 'go', 'goto', 'if', 'import', 'in', 'interface', 'is',
-	'lock', 'match', 'module', 'mut', 'nil', 'none', 'or', 'pub', 'return', 'rlock',
-	'select', 'shared', 'spawn', 'static', 'struct', 'true', 'type', 'typeof',
-	'union', 'unsafe', 'volatile',
+	'as', 'asm', 'assert', 'atomic', 'break', 'const', 'continue', 'defer', 'dump',
+	'else', 'enum', 'false', 'fn', 'for', 'global', 'go', 'goto', 'if', 'import',
+	'in', 'interface', 'is', 'isreftype', 'likely', 'lock', 'match', 'module',
+	'mut', 'nil', 'none', 'offsetof', 'or', 'pub', 'return', 'rlock', 'select',
+	'shared', 'sizeof', 'spawn', 'static', 'struct', 'true', 'type', 'typeof',
+	'union', 'unlikely', 'unsafe', 'volatile',
 ]
 
 const rust_keywords = [
@@ -724,12 +748,22 @@ fn highlight_line(line &string, line_start int, language SourceLanguage, mut sta
 						tokens << SyntaxSpan{ start: start, end: at, kind: token }
 					}
 				}
+				if language == .vlang {
+					token := v_identifier_kind(line, start, at, &word, mut state)
+					if token != .plain && !(token == .keyword && kind == .keyword) {
+						tokens << SyntaxSpan{ start: start, end: at, kind: token }
+					}
+				}
 			} else if decimal_digit(ch) || (language in [.json, .jsonc] && ch == `-` && decimal_digit(next)) {
 				at = number_end(line, start, language)
 				kind = .number
 			} else if language == .rust {
 				at = rust_punctuation_end(line, start)
 				token := rust_punctuation_kind(line, start, at, mut state)
+				if token != .plain { tokens << SyntaxSpan{ start: start, end: at, kind: token } }
+			} else if language == .vlang {
+				at = v_punctuation_end(line, start)
+				token := v_punctuation_kind(line, start, at, mut state)
 				if token != .plain { tokens << SyntaxSpan{ start: start, end: at, kind: token } }
 			} else {
 				at++
@@ -754,6 +788,12 @@ fn highlight_line(line &string, line_start int, language SourceLanguage, mut sta
 		}
 	}
 	if language in [.json, .jsonc] { state.quote = 0 }
+	if language == .vlang {
+		// A type alias or a sum type has no body to wait for, and attributes
+		// are line-scoped in practice.
+		if state.v_declaration == `t` { state.v_declaration = 0 }
+		state.v_attribute = 0
+	}
 	return spans
 }
 
