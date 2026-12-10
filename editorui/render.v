@@ -212,7 +212,9 @@ fn (mut editor Editor) draw_gutter(lines &[]DisplayLine, cursor_row int, viewpor
 	defer { drop_owned(bookmarks) }
 	if hidden && bookmarks.len == 0 { return }
 	left := editor.editor_left()
-	width := fmin(57, viewport.x - left)
+	// Zed's gutter runs to the text, so line number glyphs are not cut at
+	// their right edge.
+	width := $if macos { viewport.x - left } $else { fmin(57, viewport.x - left) }
 	editor.window.push_clip(editorplatform.Rect{ x: left, y: viewport.y, width: width, height: viewport.height })!
 	relative := editor.tabs[active].relative_numbers
 	for index, line in lines {
