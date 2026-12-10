@@ -24,7 +24,7 @@ fn (editor &Editor) button_tooltip_title(x f64, y f64) string {
 			tab_bar_icon_top, tab_bar_icon_size) {
 			return 'Go Forward'
 		}
-		end := f64(editor.editor_right() - tab_bar_end_width)
+		end := f64(editor.editor_right() - editor.tab_bar_end_width())
 		titles := ['New…', 'Split Pane', if editor.pane_zoomed { 'Zoom Out' } else { 'Zoom In' }]
 		for slot, title in titles {
 			if editor.pointer_in_icon_button(end + 1 + tab_bar_icon_inset + slot * tab_bar_button_pitch, tab_bar_icon_top,

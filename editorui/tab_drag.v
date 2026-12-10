@@ -45,7 +45,7 @@ fn (mut editor Editor) update_tab_drag(x f64, y f64) {
 fn (editor &Editor) tab_drag_scroll_direction(x f64, y f64) int {
 	layout := editor.tab_layout()
 	if !layout.overflow || y < 0 || y >= tab_bar_height || x < layout.arrows_x
-		|| x >= editor.width - editor.project_width() - tab_bar_end_width { return 0 }
+		|| x >= editor.width - editor.project_width() - editor.tab_bar_end_width() { return 0 }
 	if x < layout.arrows_x + tab_control_width {
 		return if layout.first > 0 { -1 } else { 0 }
 	}

@@ -19,7 +19,13 @@ const tab_bar_button_pitch = 26.0
 const tab_bar_icon_size = 14.0
 const tab_bar_icon_inset = 10.0
 const tab_bar_start_width = $if macos { 61 } $else { 0 }
-const tab_bar_end_width = $if macos { 87 } $else { 0 }
+const tab_bar_buttons_width = $if macos { 87 } $else { 0 }
+
+// tab_bar_end_width is the width of the tab bar's end buttons. Zed shows them
+// only while the pane has focus.
+fn (editor &Editor) tab_bar_end_width() int {
+	return if editor.project.focused { 0 } else { tab_bar_buttons_width }
+}
 // A Zed tab holds 4 points of padding, a 12-point indicator slot, the label,
 // a 14-point close slot and 4 more points of padding, with 4-point gaps and a
 // border or 1-point inset on each side.
@@ -369,7 +375,7 @@ fn (editor &Editor) tab_layout() TabLayout {
 // not fit, the overflow controls take the end of the tab area.
 fn (editor &Editor) fitted_tab_layout(pane_width int) TabLayout {
 	n := editor.tabs.len
-	area := imax(0, pane_width - tab_bar_start_width - tab_bar_end_width)
+	area := imax(0, pane_width - tab_bar_start_width - editor.tab_bar_end_width())
 	mut total := 0.0
 	for index in 0 .. n { total += editor.tab_width_at(index) }
 	if total <= f64(area) || n <= 1 {
@@ -499,7 +505,7 @@ fn (mut editor Editor) click_tab_bar_button(x f64, pane_width int) {
 		}
 		return
 	}
-	button := int((x - (pane_width - tab_bar_end_width + 7)) / tab_bar_button_pitch)
+	button := int((x - (pane_width - editor.tab_bar_end_width() + 7)) / tab_bar_button_pitch)
 	match button {
 		0 { editor.add_tab(editorapp.new_untitled()) }
 		1 { editor.report('Split panes are not available yet.') }
@@ -518,7 +524,7 @@ fn (mut editor Editor) click_tab_bar(x f64, keep_open bool) {
 	pane_width := editor.width - editor.project_width()
 	if x < 0 || x >= pane_width { return }
 	$if macos {
-		if x < tab_bar_start_width || x >= pane_width - tab_bar_end_width {
+		if x < tab_bar_start_width || x >= pane_width - editor.tab_bar_end_width() {
 			editor.click_tab_bar_button(x, pane_width)
 			return
 		}
@@ -724,7 +730,8 @@ fn (mut editor Editor) draw_tab_bar_buttons(left f64, pane_width int) ! {
 		editor.draw_icon_button(.arrow_right, left + tab_bar_icon_inset + tab_bar_button_pitch, tab_bar_icon_top,
 			tab_bar_icon_size, forward, editor.navigation_forward.len > 0)!
 		editor.window.fill_rect(editorplatform.Rect{ x: left + tab_bar_start_width - 1, width: 1, height: tab_bar_height }, theme.border)!
-		end := left + pane_width - tab_bar_end_width
+		if editor.tab_bar_end_width() == 0 { return }
+		end := left + pane_width - editor.tab_bar_end_width()
 		editor.window.fill_rect(editorplatform.Rect{ x: end, width: 1, height: tab_bar_height }, theme.border)!
 		zoom := if editor.pane_zoomed { editorplatform.UiIcon.minimize } else { editorplatform.UiIcon.maximize }
 		for slot, icon in [editorplatform.UiIcon.plus, .split, zoom] {
