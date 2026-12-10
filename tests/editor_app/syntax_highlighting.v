@@ -1101,6 +1101,33 @@ fn check_fold_levels(root &string) ! {
 		assert editor.document().unfold_all()
 		editor.frame()!
 		assert editor.is_folded(1) == false
+		// Cmd+K Cmd+[ folds every block around the caret, and Cmd+K Cmd+]
+		// unfolds them all.
+		editor.go_to_location(editorapp.FileLocation{ line: 3, column: 3 })
+		send(mut editor, `k`, platform.mod_super, '')
+		send(mut editor, `[`, platform.mod_super, '')
+		assert editor.document().fold_ranges() == [editorapp.FoldRange{ first: 0, last: 4 }]
+		assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 0, column: 8 }
+		send(mut editor, `k`, platform.mod_super, '')
+		send(mut editor, `]`, platform.mod_super, '')
+		assert editor.document().fold_ranges().len == 0
+		// The outer fold alone leaves the inner one, which Unfold Recursive
+		// removes from the folded line too.
+		open_command_palette(mut editor, 'Fold at Level 2')
+		send(mut editor, platform.key_enter, 0, '')
+		open_command_palette(mut editor, 'Fold at Level 1')
+		send(mut editor, platform.key_enter, 0, '')
+		open_command_palette(mut editor, 'Unfold Recursive')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.document().fold_ranges() == [editorapp.FoldRange{ first: 5, last: 7 }]
+		assert editor.document().unfold_all()
+		// A selection over several rows folds the blocks starting on them.
+		editor.go_to_location(editorapp.FileLocation{ line: 1, column: 1 })
+		for _ in 0 .. 5 { send(mut editor, platform.key_down, platform.mod_shift, '') }
+		open_command_palette(mut editor, 'Fold Recursive')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.document().fold_ranges() == [editorapp.FoldRange{ first: 0, last: 4 }, editorapp.FoldRange{ first: 5, last: 7 }]
+		assert editor.document().unfold_all()
 	}
 	println('editor integration: Fold at Level and Fold All fold the blocks as Zed does')
 }

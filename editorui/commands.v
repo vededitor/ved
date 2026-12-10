@@ -88,6 +88,9 @@ enum EditorCommand {
 	fold_at_level_7
 	fold_at_level_8
 	fold_at_level_9
+	// Zed's Fold Recursive and Unfold Recursive (Cmd+K Cmd+[ and Cmd+]).
+	fold_recursive
+	unfold_recursive
 	edit_bookmark_label
 	view_bookmarks
 	go_to_next_bookmark
@@ -174,6 +177,8 @@ enum EditorCommand {
 	// Zed's Select Next Occurrence (Cmd+D) and Add Cursor Above and Below
 	// (Alt+Cmd+Up and Down), for the Selection Controls menu.
 	select_next_occurrence
+	// Zed's Select Next with replace_newest (Cmd+K Cmd+D).
+	select_next_replacing_newest
 	add_cursor_above
 	add_cursor_below
 	toggle_selection_menu
@@ -496,6 +501,8 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		.fold_at_level_7, .fold_at_level_8, .fold_at_level_9 {
 			editor.fold_at_level(int(command) - int(EditorCommand.fold_at_level_1) + 1)
 		}
+		.fold_recursive { editor.fold_recursive() }
+		.unfold_recursive { editor.unfold_recursive() }
 		.unfold_all {
 			if !editor.tabs[active].document.unfold_all() { editor.report('Nothing is folded.') }
 			editor.needs_redraw = true
@@ -759,7 +766,8 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			editor.tabs[active].document.convert_base64(range, decode) or { editor.report(err.msg()) }
 		}
 		.select_all { editor.tabs[active].document.select_all() }
-		.select_next_occurrence { editor.select_next_occurrence()! }
+		.select_next_occurrence { editor.select_next_occurrence(false)! }
+		.select_next_replacing_newest { editor.select_next_occurrence(true)! }
 		.add_cursor_above, .add_cursor_below { editor.add_selection_vertically(command == .add_cursor_below)! }
 		.toggle_selection_menu { editor.selection_menu_hidden = !editor.selection_menu_hidden }
 		.select_language {

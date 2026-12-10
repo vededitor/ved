@@ -210,6 +210,17 @@ fn check_select_next_occurrence() ! {
 	send(mut editor, platform.key_escape, 0, '')
 	assert editor.document().selection_count() == 1
 	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 0, column: 7 }
+	// Cmd+K Cmd+D moves the newest selection to the next match instead.
+	other := 'main\nmain\nmain\n'
+	mut skipping := editorui.new_editor(editorapp.new_document(other.clone())!, platform.headless(480, 359)!, 480, 359)!
+	send(mut skipping, `d`, platform.mod_super, '')
+	send(mut skipping, `d`, platform.mod_super, '')
+	assert skipping.document().selection_count() == 2
+	send(mut skipping, `k`, platform.mod_super, '')
+	send(mut skipping, `d`, platform.mod_super, '')
+	assert skipping.document().selection_count() == 2
+	ranges := skipping.document().selections().map(it.range())
+	assert ranges == [editorapp.SelectionRange{ start: 0, end: 4 }, editorapp.SelectionRange{ start: 10, end: 14 }]
 	println('editor integration: Cmd+D adds the next whole word, edits every selection, and Escape keeps the oldest')
 }
 

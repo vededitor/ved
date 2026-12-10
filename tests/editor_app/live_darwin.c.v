@@ -1411,8 +1411,11 @@ fn check_live_macos(path &string) {
 	pump_appkit(mut editor, .key_down)
 	assert C.zp_test_post_key(c'e', 14, 0) != 0
 	pump_appkit(mut editor, .key_down)
-	assert C.zp_test_post_key(c'c', 8, 0) != 0
-	pump_appkit(mut editor, .key_down)
+	// "recc": "rec" alone ranks the shorter Fold Recursive first.
+	for _ in 0 .. 2 {
+		assert C.zp_test_post_key(c'c', 8, 0) != 0
+		pump_appkit(mut editor, .key_down)
+	}
 	assert C.zp_test_post_key(c'\r', 36, 0) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .closed_tab_picker

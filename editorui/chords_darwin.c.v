@@ -55,6 +55,9 @@ fn cmd_k_binding(key u64, modifiers u32) ?EditorCommand {
 		modifiers == cmd && key == `0` { .fold_all }
 		modifiers == cmd && key >= `1` && key <= `9` { unsafe { EditorCommand(int(EditorCommand.fold_at_level_1) + int(key - `1`)) } }
 		modifiers == cmd && key == `/` { .toggle_block_comment }
+		modifiers == cmd && key == `[` { .fold_recursive }
+		modifiers == cmd && key == `]` { .unfold_recursive }
+		modifiers == cmd && key == `d` { .select_next_replacing_newest }
 		else { none }
 	}
 }

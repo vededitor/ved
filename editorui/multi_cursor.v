@@ -29,7 +29,7 @@ fn (mut editor Editor) multi_cursor_key(event &editorplatform.Event, key u64, mo
 	cmd := editorplatform.mod_super
 	shift := modifiers & editorplatform.mod_shift != 0
 	if key == `d` && modifiers == cmd {
-		editor.select_next_occurrence()!
+		editor.select_next_occurrence(false)!
 		return true
 	}
 	if key == `l` && modifiers == cmd | editorplatform.mod_shift {
@@ -293,8 +293,9 @@ fn (mut editor Editor) newline_at_each_selection() {
 // selects the word at each; from selections of one text it adds the next
 // match after the newest selection, wrapping before the oldest, as a whole
 // word when it began at a caret. Like Zed's default search settings, it
-// ignores ASCII case.
-fn (mut editor Editor) select_next_occurrence() ! {
+// ignores ASCII case. With replace_newest, as Cmd+K Cmd+D, the match
+// replaces the newest selection instead, skipping that occurrence.
+fn (mut editor Editor) select_next_occurrence(replace_newest bool) ! {
 	active := editor.active_tab
 	all := editor.tabs[active].document.selections()
 	if all.all(it.anchor == it.cursor) {
@@ -342,8 +343,13 @@ fn (mut editor Editor) select_next_occurrence() ! {
 	}
 	if range := found {
 		backward := newest.cursor < newest.anchor
-		editor.tabs[active].document.add_selection(if backward { range.end } else { range.start },
-			if backward { range.start } else { range.end })
+		anchor := if backward { range.end } else { range.start }
+		cursor := if backward { range.start } else { range.end }
+		if replace_newest {
+			editor.tabs[active].document.replace_newest_selection(anchor, cursor)
+		} else {
+			editor.tabs[active].document.add_selection(anchor, cursor)
+		}
 		editor.follow_cursor = true
 	} else {
 		state.done = true
@@ -356,7 +362,7 @@ fn (mut editor Editor) select_next_occurrence() ! {
 fn (mut editor Editor) select_all_occurrences() ! {
 	active := editor.active_tab
 	if editor.tabs[active].document.selections().all(it.anchor == it.cursor) {
-		editor.select_next_occurrence()!
+		editor.select_next_occurrence(false)!
 	}
 	state := editor.select_next or { SelectNextState{} }
 	query := editor.common_selected_text() or { return }

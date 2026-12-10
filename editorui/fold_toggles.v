@@ -197,6 +197,65 @@ pub fn (mut editor Editor) fold_at_level(level int) {
 	editor.needs_redraw = true
 }
 
+// fold_recursive folds, for each selection, the blocks around it, as Zed's
+// Fold Recursive does: the creases that start on a selection's rows when it
+// spans several and any start there, and otherwise every crease from the
+// selection's first row up that still reaches that row, stopping at the
+// first that ends above it.
+pub fn (mut editor Editor) fold_recursive() {
+	document := editor.document()
+	mut creases := []editorapp.FoldRange{}
+	for selection in document.selections() {
+		range := selection.range()
+		first := document.position(range.start).row
+		last := document.position(range.end).row
+		if first != last {
+			mut found := false
+			for row in first .. last + 1 {
+				if crease := editor.crease_for_row(row) {
+					creases << crease
+					found = true
+				}
+			}
+			if found { continue }
+		}
+		for row := first; row >= 0; row-- {
+			crease := editor.crease_for_row(row) or { continue }
+			if crease.last < first { break }
+			creases << crease
+		}
+	}
+	if creases.len == 0 { return }
+	editor.tabs[editor.active_tab].document.add_folds(&creases)
+	editor.clip_caret_out_of_folds()
+	editor.follow_cursor = true
+	editor.needs_redraw = true
+}
+
+// unfold_recursive removes every fold on the display rows of each
+// selection, nested ones too, as Zed's Unfold Recursive does.
+pub fn (mut editor Editor) unfold_recursive() {
+	document := editor.document()
+	folds := document.fold_ranges()
+	defer { drop_owned(folds) }
+	mut spans := [][]int{}
+	for selection in document.selections() {
+		range := selection.range()
+		mut first := document.position(range.start).row
+		mut last := document.position(range.end).row
+		// A display row reaches through the fold whose placeholder it shows.
+		for fold in folds {
+			if fold.first < first && first <= fold.last { first = fold.first }
+			if fold.first <= last && last < fold.last { last = fold.last }
+		}
+		spans << [first, last]
+	}
+	for span in spans {
+		editor.tabs[editor.active_tab].document.unfold_rows(span[0], span[1])
+	}
+	editor.needs_redraw = true
+}
+
 // clip_caret_out_of_folds collapses a selection the folds hide to the end
 // of the outermost hiding fold's first line.
 fn (mut editor Editor) clip_caret_out_of_folds() {

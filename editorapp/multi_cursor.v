@@ -107,6 +107,21 @@ pub fn (mut d Document) add_selection(anchor int, cursor int) {
 	d.set_selections(&all)
 }
 
+// replace_newest_selection drops the newest selection and adds one, which
+// becomes the newest, as Zed's Select Next with replace_newest does.
+pub fn (mut d Document) replace_newest_selection(anchor int, cursor int) {
+	mut all := d.selections()
+	for index in 0 .. all.len {
+		if all[index].id == d.newest_id {
+			all.delete(index)
+			break
+		}
+	}
+	d.next_selection_id = imax(d.next_selection_id, d.newest_id) + 1
+	all << SelectionState{ anchor: anchor, cursor: cursor, id: d.next_selection_id }
+	d.set_selections(&all)
+}
+
 // make_newest makes the selection with a range the newest.
 pub fn (mut d Document) make_newest(range SelectionRange) {
 	mut all := d.selections()

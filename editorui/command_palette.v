@@ -93,6 +93,8 @@ const command_specs = [
 	CommandSpec{ .fold_at_level_7, 'Fold at Level 7', '' },
 	CommandSpec{ .fold_at_level_8, 'Fold at Level 8', '' },
 	CommandSpec{ .fold_at_level_9, 'Fold at Level 9', '' },
+	CommandSpec{ .fold_recursive, 'Fold Recursive', '' },
+	CommandSpec{ .unfold_recursive, 'Unfold Recursive', '' },
 	CommandSpec{ .toggle_bookmark, 'Toggle Bookmark', '' },
 	CommandSpec{ .toggle_bookmark_with_label, 'Toggle Bookmark With Label', '' },
 	CommandSpec{ .edit_bookmark_label, 'Edit Bookmark Label', '' },

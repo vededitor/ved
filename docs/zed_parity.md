@@ -393,7 +393,11 @@ palette or, on macOS, Cmd+K Cmd+0 to Cmd+9. Fold All folds every block,
 nested ones too, so unfolding an outer block leaves its inner blocks
 folded. Fold at Level N folds the blocks nested N deep, skipping a block
 that holds a selection, and then nothing inside it. A caret that a new fold
-hides moves to the end of that fold's first line.
+hides moves to the end of that fold's first line. Fold Recursive (Cmd+K
+Cmd+[) folds every block around each caret, out to the first one that ends
+above it, or, for a selection over several lines, the blocks starting on
+them. Unfold Recursive (Cmd+K Cmd+]) removes every fold on a selection's
+lines, nested ones too.
 
 On macOS, Cmd+Left goes to the line's indentation and then its start, as
 Zed's Move to Beginning of Line with `stop_at_indent` does, Cmd+Right to
@@ -663,12 +667,14 @@ runs Zed's binding for the commands zed.v has: E, T, U and W close the
 tabs to the left, to the right, the clean ones and all of them; Z toggles
 soft wrap; R reveals the file in Finder; P copies its path; M opens the
 language selector; Cmd+L toggles the fold at the caret; Cmd+0 folds
-everything and Cmd+1 to Cmd+9 fold at that level; Cmd+J unfolds
-everything; and Cmd+/ toggles a block comment. Any other keystroke, or
-one after the second, acts on its own, and Cmd+K alone does nothing.
-Zed's other Cmd+K bindings (splits and panes, pinning,
-the theme and encoding selectors, Rewrap, Save Without Formatting) wait on
-features zed.v doesn't have yet.
+everything and Cmd+1 to Cmd+9 fold at that level; Cmd+[ and Cmd+] fold
+and unfold recursively; Cmd+J unfolds everything; Cmd+/ toggles a block
+comment; and Cmd+D replaces the newest selection with the next match,
+which Cmd+D alone would add beside it. Any other keystroke, or one after
+the second, acts on its own, and Cmd+K alone does nothing. Zed's other
+Cmd+K bindings (splits and panes, pinning, the theme and encoding
+selectors, Rewrap, Save Without Formatting) wait on features zed.v doesn't
+have yet.
 
 The macOS status bar follows Zed's default items. On the left are the
 threads sidebar, the Agent panel, project search and diagnostics; on the
