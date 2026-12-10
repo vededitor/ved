@@ -70,7 +70,7 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | Markdown | Markdown and Markdown-inline captures, fenced code | Matches for the fixture; Rust and JSON fences are highlighted, other fenced languages are plain |
 | Rust | Tree-sitter captures, indent guides, run markers | Matches for the fixture; captures are recognized lexically |
 | JSON | Keys, literals, punctuation, escapes; two-column guides; fold chevron | Matches for the fixture |
-| JavaScript, TypeScript | Tree-sitter captures, injected regex | Matches for the fixtures |
+| JavaScript, TypeScript, JSX, TSX | Tree-sitter captures, injected regex | Matches for the fixtures |
 | Go | Tree-sitter captures | Matches for the fixture |
 | YAML, CSS, Diff, Shell | Tree-sitter captures | Match for the fixtures; shell scripts show the run marker |
 | C, C++ | Tree-sitter captures | Match for the fixtures |
@@ -194,6 +194,12 @@ constructor initializers use the property color. ALL_CAPS names are
 constants, except that C colors a call such as `SQUARE(x)` as a function,
 and C++ colors member access and template brackets as operators. As in
 Zed, `sizeof(Name)` leaves `Name` plain.
+
+JSX in JavaScript and TSX files uses the tag color for element names,
+components such as `UI.Button` and attributes, because Zed's later
+`tag.component.jsx` capture replaces `type`. Element text stays plain,
+character references such as `&amp;` use `string.special`, and braces hold
+ordinary expressions.
 
 Go follows Zed's query. Package names use `namespace`, which matches
 plain text in One Light but is brighter in One Dark. Types are found where
