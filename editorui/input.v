@@ -68,8 +68,9 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		cmd_shift := editorplatform.mod_super | editorplatform.mod_shift
 		cmd_alt := editorplatform.mod_super | editorplatform.mod_alt
 		// Zed's Ctrl+- and Ctrl+_ go back and forward.
-		if editor.prompt == .none && key == `-` && modifiers & ~editorplatform.mod_shift == editorplatform.mod_control {
-			editor.run_command(if shift { .go_forward } else { .go_back })!
+		// AppKit reports Ctrl+Shift+- as `_`.
+		if editor.prompt == .none && key in [u64(`-`), `_`] && modifiers & ~editorplatform.mod_shift == editorplatform.mod_control {
+			editor.run_command(if shift || key == `_` { .go_forward } else { .go_back })!
 			return
 		}
 		// Zed's Alt+Cmd+[ and ] fold and unfold; Ctrl+Alt keeps zed.v's
@@ -78,9 +79,10 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 			editor.run_command(if key == `[` { .fold } else { .unfold })!
 			return
 		}
-		if (modifiers == cmd_shift && key in [`[`, `]`])
+		// AppKit reports Cmd+Shift+[ and ] as { and }.
+		if (modifiers == cmd_shift && key in [u64(`[`), `]`, `{`, `}`])
 			|| (modifiers == cmd_alt && key in [editorplatform.key_left, editorplatform.key_right]) {
-			editor.run_command(if key in [`[`, editorplatform.key_left] { .previous_tab } else { .next_tab })!
+			editor.run_command(if key in [u64(`[`), `{`, editorplatform.key_left] { .previous_tab } else { .next_tab })!
 			return
 		}
 	}

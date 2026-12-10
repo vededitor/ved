@@ -707,3 +707,6 @@ fn (editor &Editor) project_pointer_row() int {
 fn (editor &Editor) project_root_targeted() bool {
 	return $if macos { editor.prompt == .project_menu && editor.context_menu.target < 0 } $else { false }
 }
+
+// project_focused reports whether the project panel has the keyboard, for tests.
+pub fn (editor &Editor) project_focused() bool { return editor.project.focused }

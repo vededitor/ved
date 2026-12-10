@@ -15,6 +15,7 @@ int zp_test_request_close(void);
 int zp_test_set_dark_appearance(int dark);
 void zp_test_use_private_clipboard(void);
 int zp_test_clipboard_matches(const char *text);
+char *zp_test_clipboard_text(void);
 void zp_test_release_private_clipboard(void);
 void zp_test_capture_finder_selection(void);
 int zp_test_finish_finder_selection(const char *path);

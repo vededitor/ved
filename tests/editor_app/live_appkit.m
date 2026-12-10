@@ -25,6 +25,14 @@ int zp_test_clipboard_matches(const char *text) {
     }
 }
 
+// The private clipboard's text, for failure messages. The caller frees it.
+char *zp_test_clipboard_text(void) {
+    @autoreleasepool {
+        NSString *copied = [private_clipboard stringForType:NSPasteboardTypeString];
+        return strdup(copied ? copied.UTF8String : "");
+    }
+}
+
 void zp_test_release_private_clipboard(void) {
     Method general = class_getClassMethod(NSPasteboard.class, @selector(generalPasteboard));
     method_setImplementation(general, original_general_pasteboard);

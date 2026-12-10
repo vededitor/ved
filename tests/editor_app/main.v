@@ -18,6 +18,13 @@ fn main() {
 	root := os.join_path(os.getwd(), 'build', 'editor-integration-' + os.getpid().str())
 	os.mkdir_all(root) or { panic(err) }
 	defer { os.rmdir_all(root) or {} }
+	// --macos-only runs just the checks that drive a real AppKit window.
+	$if macos {
+		if '--macos-only' in os.args {
+			check_live_suite(&root)
+			return
+		}
+	}
 	path := os.join_path(root, 'roundtrip.txt')
 	png := os.join_path(os.getwd(), 'build', 'editor-integration.png')
 	document := editorapp.new_untitled()
@@ -317,27 +324,32 @@ fn main() {
 	check_use_selection_for_find() or { panic(err) }
 	check_selection_occurrence() or { panic(err) }
 	$if macos {
-		if '--macos' in os.args {
-			live_path := os.join_path(root, 'appkit.v')
-			check_live_open_panel(&root) or { panic(err) }
-			check_live_reveal_in_finder(&root) or { panic(err) }
-			check_live_copy_paths(&root) or { panic(err) }
-			check_live_project_paste(&root) or { panic(err) }
-			check_live_project_cut_paste(&root) or { panic(err) }
-			check_live_project_trash(&root) or { panic(err) }
-			check_live_open_in_default_app(&root) or { panic(err) }
-			check_live_compact_project(&root) or { panic(err) }
-			check_live_project_folder_folding(&root) or { panic(err) }
-			check_live_project_horizontal_scroll(&root) or { panic(err) }
-			check_live_project_tooltip(&root) or { panic(err) }
-			check_live_project_sticky_rows(&root) or { panic(err) }
-			check_live_recursive_project_expansion(&root) or { panic(err) }
-			check_live_project_preview_tabs(&root) or { panic(err) }
-			check_live_project_search_keeps_preview(&root) or { panic(err) }
-			check_live_folder_search(&root) or { panic(err) }
-			check_live_save_panel(&root) or { panic(err) }
-			check_live_file_confirmations(&root) or { panic(err) }
-			check_live_macos(&live_path)
-		}
+		if '--macos' in os.args { check_live_suite(&root) }
+	}
+}
+
+// check_live_suite runs the checks that drive a real AppKit window.
+fn check_live_suite(root &string) {
+	$if macos {
+		live_path := os.join_path(*root, 'appkit.v')
+		check_live_open_panel(root) or { panic(err) }
+		check_live_reveal_in_finder(root) or { panic(err) }
+		check_live_copy_paths(root) or { panic(err) }
+		check_live_project_paste(root) or { panic(err) }
+		check_live_project_cut_paste(root) or { panic(err) }
+		check_live_project_trash(root) or { panic(err) }
+		check_live_open_in_default_app(root) or { panic(err) }
+		check_live_compact_project(root) or { panic(err) }
+		check_live_project_folder_folding(root) or { panic(err) }
+		check_live_project_horizontal_scroll(root) or { panic(err) }
+		check_live_project_tooltip(root) or { panic(err) }
+		check_live_project_sticky_rows(root) or { panic(err) }
+		check_live_recursive_project_expansion(root) or { panic(err) }
+		check_live_project_preview_tabs(root) or { panic(err) }
+		check_live_project_search_keeps_preview(root) or { panic(err) }
+		check_live_folder_search(root) or { panic(err) }
+		check_live_save_panel(root) or { panic(err) }
+		check_live_file_confirmations(root) or { panic(err) }
+		check_live_macos(&live_path)
 	}
 }
