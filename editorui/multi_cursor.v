@@ -451,3 +451,110 @@ fn (editor &Editor) active_line_rows() []int {
 	}
 	return carets.filter(it !in selected)
 }
+
+// selection_occurrence_query is the text Zed's selection highlights look
+// for (prepare_highlight_query_from_selection): one selection, on one row,
+// not only whitespace, lowercased as the search ignores case. The buffer
+// search suppresses it for the matches it selects. Empty means none.
+fn (editor &Editor) selection_occurrence_query() string {
+	$if !macos { return ''.to_owned() }
+	document := &editor.tabs[editor.active_tab].document
+	if document.has_other_selections() || !document.has_selection() || editor.search_bar_shown() {
+		return ''.to_owned()
+	}
+	range := document.selection_range()
+	if document.position(range.start).row != document.position(range.end).row { return ''.to_owned() }
+	text := document.text_range(range.start, range.end)
+	defer { drop_owned(text) }
+	if text.trim_space().len == 0 { return ''.to_owned() }
+	lower := text.to_lower()
+	if lower.len != text.len {
+		drop_owned(lower)
+		return ''.to_owned()
+	}
+	return lower
+}
+
+// occurrences_in finds a lowercased query in a display segment that
+// starts at `offset`, ignoring case, except at the selection itself.
+fn occurrences_in(text &string, offset int, query &string, selected editorapp.SelectionRange) []editorapp.SelectionRange {
+	mut found := []editorapp.SelectionRange{}
+	if query.len == 0 || text.len < query.len { return found }
+	lower := text.to_lower()
+	defer { drop_owned(lower) }
+	if lower.len != text.len { return found }
+	mut from := 0
+	for from <= lower.len - query.len {
+		at := lower.index_after(*query, from) or { break }
+		start := offset + at
+		if start != selected.start || start + query.len != selected.end {
+			found << editorapp.SelectionRange{ start: start, end: start + query.len }
+		}
+		from = at + query.len
+	}
+	return found
+}
+
+struct SelectionOccurrences implements Owned {
+mut:
+	tab      u64
+	revision u32
+	query    string
+	selected editorapp.SelectionRange
+	ranges   []editorapp.SelectionRange
+}
+
+// refresh_selection_occurrences finds the selection's other occurrences in
+// the whole buffer when the selection or the text changes.
+fn (mut editor Editor) refresh_selection_occurrences() {
+	query := editor.selection_occurrence_query()
+	active := editor.active_tab
+	document := &editor.tabs[active].document
+	selected := document.selection_range()
+	tab := editor.tabs[active].navigation_id
+	revision := document.revision()
+	if editor.occurrences.tab == tab && editor.occurrences.revision == revision && editor.occurrences.query == query
+		&& editor.occurrences.selected == selected {
+		drop_owned(query)
+		return
+	}
+	mut ranges := []editorapp.SelectionRange{}
+	if query.len > 0 {
+		text := document.text()
+		lower := text.to_lower()
+		if lower.len == text.len {
+			mut from := 0
+			for from <= lower.len - query.len {
+				at := lower.index_after(query, from) or { break }
+				if at != selected.start || at + query.len != selected.end {
+					ranges << editorapp.SelectionRange{ start: at, end: at + query.len }
+				}
+				from = at + query.len
+			}
+		}
+		drop_owned(lower)
+		drop_owned(text)
+	}
+	editor.occurrences = SelectionOccurrences{
+		tab: tab
+		revision: revision
+		query: query
+		selected: selected
+		ranges: ranges
+	}
+}
+
+// carets_in_view reports whether every selection's caret is on a visible
+// row; Zed shows the scrollbar while one is out of sight.
+fn (editor &Editor) carets_in_view(first int, last int) bool {
+	document := &editor.tabs[editor.active_tab].document
+	for selection in document.selections() {
+		row := document.position(selection.cursor).row
+		if row < first || row > last { return false }
+	}
+	return true
+}
+
+// selection_occurrence_count is how many other occurrences of the selected
+// text the last frame marked, for tests.
+pub fn (editor &Editor) selection_occurrence_count() int { return editor.occurrences.ranges.len }

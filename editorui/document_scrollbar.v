@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module editorui
 
+import editorapp
 import editorplatform
 import math
 import time
@@ -158,7 +159,10 @@ fn (mut editor Editor) advance_scrollbar_hide(now i64) {
 // scrollbar_visible follows Zed's `auto` setting: the scroll manager's state,
 // a caret out of view, or an open search.
 fn (editor &Editor) scrollbar_visible(caret_in_view bool) bool {
-	return editor.tabs[editor.active_tab].scrollbar_shown || !caret_in_view
+	// Zed's automatic scrollbar also shows with the selection's other
+	// occurrences.
+	occurrences := $if macos { editor.occurrences.ranges.len > 0 } $else { false }
+	return editor.tabs[editor.active_tab].scrollbar_shown || !caret_in_view || occurrences
 		|| (editor.prompt == .replace_query && editor.prompt_text.len > 0)
 		|| (editor.prompt == .find && (editor.prompt_text.len > 0 || editor.search_bar_other.len > 0))
 }
@@ -187,7 +191,23 @@ fn (mut editor Editor) draw_vertical_scrollbar(layout VerticalScrollbar, cursor_
 	scale := editor.window.scale()
 	marker := snap_to_pixel(track.y + f64(cursor_row) / layout.extent * track.height, scale)
 	editor.window.fill_rect(editorplatform.Rect{ x: track.x + 1, y: marker, width: track.width - 1, height: 2 }, theme.accent)!
-	if editor.search_bar_shown() { editor.draw_search_markers(track, layout.extent)! }
+	// Zed marks each other caret too.
+	others := editor.tabs[editor.active_tab].document.other_selections()
+	for other in others {
+		row := editor.tabs[editor.active_tab].document.position(other.cursor).row
+		y := snap_to_pixel(track.y + f64(row) / layout.extent * track.height, scale)
+		editor.window.fill_rect(editorplatform.Rect{ x: track.x + 1, y: y, width: track.width - 1, height: 2 }, theme.accent)!
+	}
+	drop_owned(others)
+	if editor.search_bar_shown() {
+		matches := editor.tabs[editor.active_tab].search_highlights.all()
+		editor.draw_search_markers(track, layout.extent, &matches)!
+		drop_owned(matches)
+	} else if editor.occurrences.ranges.len > 0 {
+		ranges := editor.occurrences.ranges.clone()
+		editor.draw_search_markers(track, layout.extent, &ranges)!
+		drop_owned(ranges)
+	}
 	dragging := if drag := editor.scrollbar_drag { drag.axis == .vertical } else { false }
 	top := snap_to_pixel(thumb.y, scale)
 	height := snap_to_pixel(thumb.y + thumb.height, scale) - top
@@ -283,16 +303,14 @@ fn (mut editor Editor) cancel_document_scrollbar_drag() {
 // the track, as Zed's marker_quads_for_ranges does: each match's rows, at
 // least 5 points tall, merged with the next one when they touch, in the
 // info color.
-fn (mut editor Editor) draw_search_markers(track editorplatform.Rect, extent f64) ! {
+fn (mut editor Editor) draw_search_markers(track editorplatform.Rect, extent f64, matches &[]editorapp.SelectionRange) ! {
 	active := editor.active_tab
-	matches := editor.tabs[active].search_highlights.all()
-	defer { drop_owned(matches) }
 	if matches.len == 0 { return }
 	column := math.floor((track.width - 1) / 3)
 	unit := track.height / extent
 	mut start := -1.0
 	mut end := -1.0
-	for found in matches {
+	for found in *matches {
 		first := editor.tabs[active].document.position(found.start).row
 		last := editor.tabs[active].document.position(found.end).row
 		top := f64(first) * unit

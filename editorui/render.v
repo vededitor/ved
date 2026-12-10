@@ -7,7 +7,10 @@ import math
 import editorplatform
 
 pub fn (mut editor Editor) frame() ! {
-	$if macos { editor.sync_search_view_focus() }
+	$if macos {
+		editor.sync_search_view_focus()
+		editor.refresh_selection_occurrences()
+	}
 	editor.reveal_folded_caret()
 	if editor.follow_cursor { editor.ensure_visible()! }
 	$if macos {
@@ -144,6 +147,9 @@ pub fn (mut editor Editor) frame() ! {
 		?DisplayLine(none)
 	}
 	caret_offset := if target := preview { target.offset } else { editor.tabs[active].document.cursor }
+	// Zed marks the other occurrences of a single selection's text.
+	occurrence := if preview == none { editor.selection_occurrence_query() } else { ''.to_owned() }
+	defer { drop_owned(occurrence) }
 	mut preview_caret := ?editorplatform.Rect(none)
 	for index, line in lines {
 		y := viewport.y + f64(index) * editor.line_height
@@ -156,6 +162,11 @@ pub fn (mut editor Editor) frame() ! {
 				color := if found == active_match { editor.theme.active_match } else { editor.theme.matched }
 				editor.draw_range(&text, imax(start, found.start) - start, imin(end, found.end) - start, y, scroll_x, color, false)!
 			}
+		}
+		occurrences := occurrences_in(&text, start, &occurrence, selected)
+		defer { drop_owned(occurrences) }
+		for found in occurrences {
+			editor.draw_range(&text, found.start - start, found.end - start, y, scroll_x, editor.theme.occurrence, false)!
 		}
 		$if !macos {
 			newline := line.end == line.line_end && selected.end > end
@@ -183,8 +194,11 @@ pub fn (mut editor Editor) frame() ! {
 		})
 		defer { drop_owned(colors) }
 		$if macos {
-			backgrounds := editor.highlight_backgrounds(&matches, active_match, selected, preview == none, start, end)
+			mut backgrounds := editor.highlight_backgrounds(&matches, active_match, selected, preview == none, start, end)
 			defer { drop_owned(backgrounds) }
+			for found in occurrences {
+				backgrounds << HighlightBackground{ start: found.start - start, end: found.end - start, color: editor.theme.occurrence }
+			}
 			if backgrounds.len > 0 {
 				adjusted := contrast_spans(text.len, &colors, color_rgb(editor.theme.buffer_foreground),
 					&backgrounds, editor.theme.background)
@@ -230,12 +244,13 @@ pub fn (mut editor Editor) frame() ! {
 	editor.draw_runnables(&lines, viewport)!
 	editor.draw_fold_toggles(&lines, viewport)!
 	vertical_scrollbar := editor.document_scrollbar_layout(first)
-	if editor.scrollbar_visible(cursor.row >= first.row && cursor.row <= last.row) {
+	carets_in_view := cursor.row >= first.row && cursor.row <= last.row && editor.carets_in_view(first.row, last.row)
+	if editor.scrollbar_visible(carets_in_view) {
 		editor.draw_vertical_scrollbar(vertical_scrollbar, cursor.row)!
 	}
 	horizontal_limit := editor.horizontal_scrollbar_limit(&lines, scroll_x)!
 	// Zed shows its horizontal scrollbar with the vertical one.
-	if $if macos { editor.scrollbar_visible(cursor.row >= first.row && cursor.row <= last.row) } $else { true } {
+	if $if macos { editor.scrollbar_visible(carets_in_view) } $else { true } {
 		editor.draw_scrollbar(editor.horizontal_scrollbar_layout(horizontal_limit, scroll_x), .horizontal)!
 	}
 	editor.draw_status_bar(cursor)!

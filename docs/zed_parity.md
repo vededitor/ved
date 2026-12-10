@@ -322,8 +322,16 @@ the whole text at each otherwise. Escape keeps the oldest selection, as
 Zed's Cancel does. Every selection is drawn with its caret, every caret's
 row gets the active line background unless a selection covers part of it,
 and the status bar sums them as Zed's does, as in `2:5 (2 selections, 2
-lines, 8 characters)`. Other commands act on the newest selection and drop
-the others, where Zed would apply most of them at every selection.
+lines, 8 characters)`. The vertical scrollbar marks every caret and shows
+while one is out of sight. Other commands act on the newest selection and
+drop the others, where Zed would apply most of them at every selection.
+
+As in Zed, a single selection on one row that isn't only whitespace marks
+the other occurrences of its text in the buffer, ignoring case, in
+`editor.document_highlight.read_background` behind the text; the buffer
+search turns this off for the matches it selects. The occurrences get
+scrollbar markers in the search results' column and color, and Zed's
+automatic scrollbar shows while there are any.
 
 On macOS, Ctrl+Tab opens Zed's tab switcher: a Picker 28 rems wide in
 the modal layer without a query field, listing the tabs by recent use in

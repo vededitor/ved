@@ -250,6 +250,19 @@ fn check_multiple_cursors() ! {
 		assert editor.cursor_position_label() == '1:2 (3 selections, 3 lines, 3 characters)'
 		send(mut editor, `a`, platform.mod_super, '')
 		assert editor.document().selection_count() == 1
+		// One selection marks the other occurrences of its text, ignoring case;
+		// several don't.
+		editor.go_to_location(editorapp.FileLocation{ line: 2, column: 3 })
+		send(mut editor, `d`, platform.mod_super, '')
+		editor.frame()!
+		assert editor.document().selected_text() == 'beta' && editor.selection_occurrence_count() == 0
+		send(mut editor, 0, 0, 'Alpha')
+		send(mut editor, platform.key_left, platform.mod_shift | platform.mod_alt, '')
+		editor.frame()!
+		assert editor.document().selected_text() == 'Alpha' && editor.selection_occurrence_count() == 1
+		send(mut editor, `d`, platform.mod_super, '')
+		editor.frame()!
+		assert editor.document().selection_count() == 2 && editor.selection_occurrence_count() == 0
 	}
 	println('editor integration: carets above and below, editing at each, and Select All Matches follow Zed')
 }

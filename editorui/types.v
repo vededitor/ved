@@ -159,6 +159,9 @@ mut:
 	project_search    ProjectTextSearch
 	// Zed's Select Next state while Cmd+D adds selections.
 	select_next       ?SelectNextState
+	// The other occurrences of a single selection's text, in the whole
+	// buffer, for the scrollbar.
+	occurrences       SelectionOccurrences
 	project_search_options editorapp.SearchOptions = editorapp.SearchOptions{ ignore_case: true }
 	pending           PendingAction
 	next_close_tab    int
