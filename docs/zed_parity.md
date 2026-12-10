@@ -43,9 +43,15 @@ scrollbar then hides or the view starts at the first line, so a scenario
 can need a second capture.
 
 `ZED_PARITY_KEYS` types keys before the capture, for example
-`"down shift+down*2 shift+end"`. `ZED_PARITY_MOUSE=x,y` moves the pointer to
-a point in window points, and `ZED_PARITY_CLICK=1` also clicks there. Both
-apps follow them. Zed draws only while its display link runs, which macOS
+`"down shift+down*2 shift+end"`. Besides characters and arrows, it knows
+`enter`, `tab`, `backspace`, `escape` and `space`, and `wait` pauses half a
+second, for example after opening a modal: `"cmd+shift+p wait o p e n space
+c o n t e x t space m e n u wait enter"` opens the editor's context menu
+through the command palette. `ZED_PARITY_MOUSE=x,y` moves the pointer to a
+point in window points, `ZED_PARITY_CLICK=1` also clicks there and
+`ZED_PARITY_CLICK=right` right-clicks. Both apps follow them, but Zed's
+menu does not open from an injected right click, so captures open it with
+the palette. Zed draws only while its display link runs, which macOS
 pauses for a window in the background, so the grabber displays the views
 after posting input; without that, Zed's handled input never reached the
 capture. Characters carry their US layout key codes, because both apps
@@ -285,6 +291,29 @@ selects the second row when the first is the open file. zed.v's marks
 show a check before the icon and leave out the Create File row, which has
 no checkbox in Zed. The footer has Preview ⌥⌘P at the start and
 Actions… ⌘⇧A at the end.
+
+On macOS, the editor's context menu is Zed's: the entries of Zed's
+`mouse_context_menu.rs` without the debugger's, grouped by separators, with
+Zed's keybindings. Add to Agent Thread appears with a selection and Open
+Markdown Preview in Markdown files. Reveal in Finder and Open in Terminal
+need the buffer's file, and zed.v keeps Copy Permalink to Line and View File
+History disabled, having no Git integration. Cut, Copy, Copy and Trim,
+Paste and Reveal in Finder work; the others report that they are not
+available yet. Copy and Trim removes the first line's indentation from
+each line as Zed's does. The menu is GPUI's `ContextMenu`: an elevated
+surface with an 8-point radius, at least 200 points wide inside its
+border, 4 points of padding, 22.5-point rows with 14-point labels and
+keybindings 11 points in from the edges and at least 16 points apart, and
+13-point separators. It opens without a selection, at the pointer or an em
+right of and a line below the caret, kept 8 points inside the window, at
+most three quarters of the window tall and scrolling beyond that. Its
+edges snap to device pixels as GPUI's quads do, halves rounding toward
+zero. Up without a selection selects the last enabled entry. Like Zed,
+opening it from the keyboard refreshes the breadcrumbs' outline symbols,
+and the tab bar keeps its buttons while it is open. Keybinding keys longer
+than one character start 2 points in, and one-character keys center
+their rounded-up width. The project panel's and tabs' menus keep zed.v's
+style and entries for now.
 
 The macOS status bar follows Zed's default items. On the left are the
 threads sidebar, the Agent panel, project search and diagnostics; on the

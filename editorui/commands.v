@@ -160,6 +160,9 @@ enum EditorCommand {
 	select_word
 	select_all
 	copy
+	copy_and_trim
+	// A Zed action zed.v doesn't have yet, named by its menu item.
+	unavailable_action
 	copy_path
 	copy_relative_path
 	copy_file_location
@@ -736,6 +739,15 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		}
 		.copy_file_name, .copy_file_name_without_extension {
 			editor.copy_file_name(command == .copy_file_name_without_extension) or { editor.report(err.msg()) }
+			return
+		}
+		.copy_and_trim {
+			text := editor.tabs[active].document.copy_and_trim_text()
+			defer { drop_owned(text) }
+			if text.len > 0 { editor.window.set_clipboard(&text) or { editor.report(err.msg()) } }
+		}
+		.unavailable_action {
+			editor.report('This action is not available yet.')
 			return
 		}
 		.copy, .cut {

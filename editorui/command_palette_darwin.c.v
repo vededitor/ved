@@ -30,6 +30,7 @@ fn zed_command_name(spec &CommandSpec) string {
 		.save_as { 'workspace: save as' }
 		.save_all { 'workspace: save all' }
 		.quit { 'zed: quit' }
+		.open_document_context_menu { 'editor: open context menu' }
 		else { '' }
 	}
 	if exact.len > 0 { return exact }
@@ -243,7 +244,10 @@ fn (mut editor Editor) draw_zed_keybinding(shortcut string, right f64, center f6
 		editor.window.draw_ui_icon(if enter { editorplatform.UiIcon.return_key } else { .escape }, x, top, size, color)!
 	} else if glyph.len > 0 {
 		metrics := editor.window.measure_ui_text(&glyph, size)!
-		editor.window.draw_ui_text(&glyph, x + (key_width - metrics.width) / 2, top + (size - metrics.height) / 2, size, color)!
+		// A one-character key centers it in its square and a longer one
+		// starts 2 points in, both with the text's width rounded up.
+		text_x := if single { x + (key_width - layout_width(metrics.width)) / 2 } else { x + 2 }
+		editor.window.draw_ui_text(&glyph, text_x, top + (size - metrics.height) / 2, size, color)!
 	}
 	drop_owned(icons)
 	return left

@@ -69,6 +69,8 @@ mut:
 	target     int
 	first      int
 	path_items int
+	// The macOS menu's list scroll, in points.
+	scroll     f64
 }
 
 struct ContextMenuLayout implements Copy {
@@ -148,6 +150,14 @@ fn (mut editor Editor) open_document_menu_at_caret() ! {
 	x := editor.display_caret_x(&text, offset, editor.tabs[editor.active_tab].scroll_x)!
 	top := editor.text_view_top() + f64(row) * editor.line_height
 	below := top + editor.line_height
+	$if macos {
+		// Zed pins the menu an em right of the caret and a line below it,
+		// and GPUI shifts it into the window. Zed also sets the selection
+		// again, which refreshes the breadcrumbs' outline symbols.
+		editor.tabs[editor.active_tab].symbols_ready = true
+		editor.begin_document_menu(x + editor.digits.em_width, below)
+		return
+	}
 	height := context_menu_height(document_menu_items.len)
 	y := if below + height <= editor.height { below } else { top - height }
 	editor.begin_document_menu(x, y)
@@ -157,7 +167,12 @@ fn (mut editor Editor) begin_document_menu(x f64, y f64) {
 	editor.mouse_selection = MouseSelection{}
 	editor.context_menu = ContextMenu{ x: x, y: y }
 	editor.begin_prompt(.document_menu, ''.to_owned())
-	editor.move_context_menu_selection(-1, 1)
+	// Zed's menu opens without a selection.
+	$if macos {
+		editor.context_menu.selected = -1
+	} $else {
+		editor.move_context_menu_selection(-1, 1)
+	}
 }
 
 fn (editor &Editor) is_context_menu() bool {
@@ -181,7 +196,10 @@ fn (editor &Editor) context_menu_base_count() int {
 	if editor.prompt == .tab_menu {
 		return tab_menu_items.len - editor.tab_menu_start(editor.context_menu.target) + editor.context_menu.path_items
 	}
-	if editor.prompt == .document_menu { return document_menu_items.len }
+	if editor.prompt == .document_menu {
+		$if macos { return editor.zed_document_menu_count() }
+		return document_menu_items.len
+	}
 	target := editor.context_menu.target
 	if target < 0 {
 		paste := editor.project.tree.root.len > 0 && editor.project_copy_source.entry.path.len > 0
@@ -242,12 +260,18 @@ fn (editor &Editor) context_menu_item(index int) ContextMenuItem {
 				copy_relative_path_menu_item
 			}
 		}
-		.document_menu { document_menu_items[index] }
+		.document_menu {
+			$if macos { editor.zed_document_menu_entry(index).item } $else { document_menu_items[index] }
+		}
 		else { editor.project_menu_item(target, index) }
 	}
 }
 
 fn (editor &Editor) context_menu_enabled(index int) bool {
+	if index < 0 || index >= editor.context_menu_count() { return false }
+	$if macos {
+		if editor.prompt == .document_menu { return editor.zed_document_menu_enabled(index) }
+	}
 	if editor.prompt == .project_menu && editor.context_menu_item(index).command == .paste_project_entry {
 		return editor.project_copy_source.entry.path.len > 0
 	}
@@ -292,6 +316,14 @@ fn (layout ContextMenuLayout) row(index int) editorplatform.Rect {
 }
 
 fn (mut editor Editor) draw_context_menu() ! {
+	// Zed's menu style comes with Zed's entries, which only the editor's
+	// menu has so far.
+	$if macos {
+		if editor.prompt == .document_menu {
+			editor.draw_zed_context_menu()!
+			return
+		}
+	}
 	layout := editor.context_menu_layout()
 	bounds := layout.bounds
 	editor.window.fill_rect(bounds, editor.theme.accent)!
@@ -319,6 +351,14 @@ fn (mut editor Editor) draw_context_menu() ! {
 }
 
 fn (mut editor Editor) click_context_menu(x f64, y f64) ! {
+	// Zed's menu style comes with Zed's entries, which only the editor's
+	// menu has so far.
+	$if macos {
+		if editor.prompt == .document_menu {
+			editor.click_zed_context_menu(x, y)!
+			return
+		}
+	}
 	layout := editor.context_menu_layout()
 	if !contains_point(layout.bounds, x, y) {
 		editor.cancel_prompt()
@@ -333,6 +373,14 @@ fn (mut editor Editor) click_context_menu(x f64, y f64) ! {
 }
 
 fn (mut editor Editor) scroll_context_menu(event &editorplatform.Event) {
+	// Zed's menu style comes with Zed's entries, which only the editor's
+	// menu has so far.
+	$if macos {
+		if editor.prompt == .document_menu {
+			editor.scroll_zed_context_menu(event)
+			return
+		}
+	}
 	layout := editor.context_menu_layout()
 	if !contains_point(layout.bounds, event.x, event.y) { return }
 	first := imax(0, imin(layout.count - layout.rows, layout.first + int(event.wheel_y * 3)))
@@ -345,7 +393,11 @@ fn (mut editor Editor) scroll_context_menu(event &editorplatform.Event) {
 fn (mut editor Editor) context_menu_key(key u64) ! {
 	match key {
 		editorplatform.key_enter { editor.run_context_menu_item(editor.context_menu.selected)! }
-		editorplatform.key_up { editor.move_context_menu_selection(editor.context_menu.selected, -1) }
+		editorplatform.key_up {
+			// Without a selection, Up selects the last entry.
+			start := if editor.context_menu.selected < 0 { editor.context_menu_count() } else { editor.context_menu.selected }
+			editor.move_context_menu_selection(start, -1)
+		}
 		editorplatform.key_down { editor.move_context_menu_selection(editor.context_menu.selected, 1) }
 		editorplatform.key_home { editor.move_context_menu_selection(-1, 1) }
 		editorplatform.key_end { editor.move_context_menu_selection(editor.context_menu_count(), -1) }
@@ -359,7 +411,9 @@ fn (mut editor Editor) move_context_menu_selection(start int, step int) {
 	for index := start + step; index >= 0 && index < count; index += step {
 		if editor.context_menu_enabled(index) {
 			editor.context_menu.selected = index
-			editor.context_menu.first = editor.context_menu_layout().first
+			if editor.prompt != .document_menu || $if macos { false } $else { true } {
+				editor.context_menu.first = editor.context_menu_layout().first
+			}
 			return
 		}
 	}
@@ -369,9 +423,14 @@ fn (mut editor Editor) run_context_menu_item(index int) ! {
 	if !editor.context_menu_enabled(index) { return }
 	kind := editor.prompt
 	target := editor.context_menu.target
-	command := editor.context_menu_item(index).command
+	item := editor.context_menu_item(index)
+	command := item.command
 	editor.dismiss_prompt()
 	editor.status = ''
+	if command == .unavailable_action {
+		editor.report('${item.label} is not available yet.')
+		return
+	}
 	if command == .paste_project_entry {
 		editor.paste_project_entry(target) or { editor.report(err.msg()) }
 		return
@@ -379,6 +438,8 @@ fn (mut editor Editor) run_context_menu_item(index int) ! {
 	if command == .reveal_in_finder {
 		path := if kind == .tab_menu {
 			editor.tabs[target].document.path.clone()
+		} else if kind == .document_menu {
+			editor.tabs[editor.active_tab].document.path.clone()
 		} else {
 			editor.project_path_for_finder(target)
 		}

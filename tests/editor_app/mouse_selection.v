@@ -99,8 +99,22 @@ fn check_document_context_menu() ! {
 	assert editor.prompt == .document_menu
 	assert editor.document().anchor == anchor && editor.document().cursor == cursor
 	editor.frame()!
-	// The second row is Copy. A headless clipboard failure keeps the selection.
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: selected_x + 12, y: 162 })!
+	$if macos {
+		// Zed's menu, three quarters of the 359-point window tall, ends 8
+		// points above the bottom, at 80. Its first row is Go to Definition.
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: selected_x + 12, y: 95 })!
+		assert editor.prompt == .none && editor.status == 'Go to Definition is not available yet.'
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: selected_x, y: 116 })!
+		// Up selects the last enabled entry, Paste; Copy is two above it.
+		send(mut editor, platform.key_up, 0, '')
+		send(mut editor, platform.key_up, 0, '')
+		send(mut editor, platform.key_up, 0, '')
+		send(mut editor, platform.key_enter, 0, '')
+	} $else {
+		// The second row is Copy.
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: selected_x + 12, y: 162 })!
+	}
+	// A headless clipboard failure keeps the selection.
 	assert editor.prompt == .none && editor.status.contains('OS clipboard')
 	assert editor.document().selected_text() == first
 
@@ -114,25 +128,69 @@ fn check_document_context_menu() ! {
 	open_command_palette(mut editor, 'Toggle Read-Only Mode')
 	send(mut editor, platform.key_enter, 0, '')
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: selected_x, y: 116 })!
-	// Click the disabled Cut row, then move from Copy past disabled Paste.
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: selected_x + 12, y: 134 })!
-	assert editor.prompt == .document_menu && editor.document().text() == text
-	send(mut editor, platform.key_down, 0, '')
-	send(mut editor, platform.key_enter, 0, '')
+	$if macos {
+		// Without a selection, Add to Agent Thread is gone. Scroll two rows
+		// to click the disabled Cut row, then skip disabled Paste with Up,
+		// selecting Copy and Trim.
+		editor.frame()!
+		editor.handle_event(&platform.Event{ kind: .scroll, x: selected_x + 12, y: 200, wheel_y: -2 })!
+		editor.frame()!
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: selected_x + 12, y: 300 })!
+		assert editor.prompt == .document_menu && editor.document().text() == text
+		send(mut editor, platform.key_up, 0, '')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.prompt == .none && editor.status.contains('OS clipboard')
+		assert editor.document().text() == text
+		send(mut editor, `a`, platform.mod_super, '')
+	} $else {
+		// Click the disabled Cut row, then move from Copy past disabled Paste.
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: selected_x + 12, y: 134 })!
+		assert editor.prompt == .document_menu && editor.document().text() == text
+		send(mut editor, platform.key_down, 0, '')
+		send(mut editor, platform.key_enter, 0, '')
+	}
 	assert editor.prompt == .none && editor.document().selected_text() == text
 
 	editor.go_to_location(editorapp.FileLocation{ line: 1 })
 	send(mut editor, platform.key_end, platform.mod_shift, '')
-	open_command_palette(mut editor, 'Open Editor Context Menu')
+	open_command_palette(mut editor, $if macos { 'editor: open context menu' } $else { 'Open Editor Context Menu' })
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .document_menu && editor.document().selected_text() == first
 	editor.frame()!
-	// The menu opens below the caret at the end of the first display row.
-	caret_x := editor.text_left() + editor.window.caret_x(&first, editorui.default_editor_font_size, first.len)!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: caret_x + 12, y: second_y + 42 })!
+	$if macos {
+		// The document is still read-only, so Up skips Paste: Copy is the
+		// second enabled entry from the end.
+		for _ in 0 .. 2 { send(mut editor, platform.key_up, 0, '') }
+		send(mut editor, platform.key_enter, 0, '')
+	} $else {
+		// The menu opens below the caret at the end of the first display row.
+		caret_x := editor.text_left() + editor.window.caret_x(&first, editorui.default_editor_font_size, first.len)!
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: caret_x + 12, y: second_y + 42 })!
+	}
 	assert editor.prompt == .none && editor.status.contains('OS clipboard')
 	assert editor.document().anchor == anchor && editor.document().cursor == cursor
 	println('editor integration: text context menu preserves selection and routes mouse, palette, and read-only actions')
+	check_copy_and_trim()!
+}
+
+// check_copy_and_trim follows Zed's Copy and Trim: the first line's
+// indentation comes off every line unless one is indented less.
+fn check_copy_and_trim() ! {
+	mut document := editorapp.new_document('fn main() {\n    if a {\n        b()\n\n    }\n  c\n}\n')!
+	document.select_range(document.line_start(1), document.line_end(4))
+	assert document.copy_and_trim_text() == 'if a {\n    b()\n\n}'
+	// A line indented less keeps the selection as it is.
+	document.select_range(document.line_start(1), document.line_end(5))
+	assert document.copy_and_trim_text() == '    if a {\n        b()\n\n    }\n  c'
+	// Starting after the indentation, or on one line, copies plainly.
+	document.select_range(document.line_start(1) + 7, document.line_end(2))
+	assert document.copy_and_trim_text() == 'a {\n        b()'
+	document.select_range(document.line_start(2) + 2, document.line_end(2))
+	assert document.copy_and_trim_text() == '      b()'
+	// Without a selection, the cursor's line loses its indentation.
+	document.select_range(document.line_start(2) + 3, document.line_start(2) + 3)
+	assert document.copy_and_trim_text() == 'b()\n'
+	println('editor integration: Copy and Trim removes the first line\'s indentation as Zed does')
 }
 
 fn check_keyboard_context_menu_at_wrap_boundary() ! {

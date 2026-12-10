@@ -25,8 +25,9 @@ const tab_bar_buttons_width = $if macos { 87 } $else { 0 }
 // only while the pane has focus.
 fn (editor &Editor) tab_bar_end_width() int {
 	// The pane is unfocused while the project panel or a modal has the
-	// keyboard; the search bar is part of the pane.
-	modal := editor.prompt != .none && !editor.search_bar_shown()
+	// keyboard; the search bar and the editor's and tabs' menus are part of
+	// the pane.
+	modal := editor.prompt !in [.none, .document_menu, .tab_menu] && !editor.search_bar_shown()
 	return if editor.project.focused || modal { 0 } else { tab_bar_buttons_width }
 }
 // A Zed tab holds 4 points of padding, a 12-point indicator slot, the label,

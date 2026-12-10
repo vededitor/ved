@@ -167,6 +167,7 @@ const command_specs = [
 	CommandSpec{ .select_word, 'Select Word', '' },
 	CommandSpec{ .select_all, 'Select All', 'Ctrl+A' },
 	CommandSpec{ .copy, 'Copy', 'Ctrl+C' },
+	CommandSpec{ .copy_and_trim, 'Copy and Trim', '' },
 	CommandSpec{ .copy_path, 'Copy Path', '' },
 	CommandSpec{ .copy_relative_path, 'Copy Relative Path', '' },
 	CommandSpec{ .copy_file_location, 'Copy File Location', '' },
