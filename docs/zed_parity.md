@@ -327,6 +327,17 @@ rows, filled with the player's selection color, with quadratic corners of
 far, and a first row that starts right of the second row's end is a
 separate shape.
 
+Zed's default `show_whitespaces` setting is `selection`: spaces and tabs
+inside a selection show `•` and `→` at half the buffer font size in One's
+`editor.invisible` color, centered on their character and laid out in the
+row like GPUI's shaped lines. Text over a selection or search match keeps
+Zed's default `minimum_contrast_for_highlights` of 45. As in the editor
+element's `split_runs_by_bg_segments`, the backgrounds blend over the
+editor background in order, and the color of the text over them is
+adjusted with `ensure_minimum_contrast`, which searches its HSL lightness
+for an APCA contrast of 45. One Light's constant `#c18401`, for example,
+becomes `#a87914` over the selection.
+
 Zed's active rows run from a selection's first row to its last, inclusive.
 They use the active line number color and show fold chevrons, and a
 non-empty selection hides the current line highlight. While the editor is

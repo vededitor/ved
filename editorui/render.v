@@ -145,8 +145,28 @@ pub fn (mut editor Editor) frame() ! {
 			italic: it.kind == .link_text
 		})
 		defer { drop_owned(colors) }
-		editor.window.draw_colored_text(&text, viewport.x - scroll_x,
-			y + editor.text_baseline_padding(scale), editor.font_size, editor.theme.buffer_foreground, &colors)!
+		$if macos {
+			backgrounds := editor.highlight_backgrounds(&matches, selected, preview == none, start, end)
+			defer { drop_owned(backgrounds) }
+			if backgrounds.len > 0 {
+				adjusted := contrast_spans(text.len, &colors, color_rgb(editor.theme.buffer_foreground),
+					&backgrounds, editor.theme.background)
+				defer { drop_owned(adjusted) }
+				editor.window.draw_colored_text(&text, viewport.x - scroll_x,
+					y + editor.text_baseline_padding(scale), editor.font_size, editor.theme.buffer_foreground, &adjusted)!
+			} else {
+				editor.window.draw_colored_text(&text, viewport.x - scroll_x,
+					y + editor.text_baseline_padding(scale), editor.font_size, editor.theme.buffer_foreground, &colors)!
+			}
+		} $else {
+			editor.window.draw_colored_text(&text, viewport.x - scroll_x,
+				y + editor.text_baseline_padding(scale), editor.font_size, editor.theme.buffer_foreground, &colors)!
+		}
+		$if macos {
+			if preview == none && selected.end > selected.start {
+				editor.draw_selected_whitespace(&text, start, selected, viewport.x - scroll_x, y)!
+			}
+		}
 		editor.draw_fold_placeholder(line, y, scroll_x)!
 		caret_height := $if macos { editor.line_height } $else { editor.line_height - 3 }
 		if caret_line := caret {
@@ -466,4 +486,46 @@ fn (mut editor Editor) draw_zed_selection(lines &[]DisplayLine, viewport editorp
 				&starts, &ends, color)!
 		}
 	}
+}
+
+// Zed's default whitespace_map symbols for spaces and tabs.
+const zed_space_symbol = '•'
+const zed_tab_symbol = '→'
+
+// draw_selected_whitespace marks the spaces and tabs inside the selection, as
+// Zed's default show_whitespaces "selection" does: the symbol at half the
+// buffer font size in editor.invisible, centered on its character and laid
+// out in the row like GPUI's shaped lines.
+fn (mut editor Editor) draw_selected_whitespace(text &string, line_start int, selected editorapp.SelectionRange, x f64, y f64) ! {
+	size := editor.font_size / 2
+	mut index := 0
+	for index < text.len {
+		ch := (*text)[index]
+		offset := line_start + index
+		if (ch == ` ` || ch == `\t`) && offset >= selected.start && offset < selected.end {
+			symbol := if ch == ` ` { zed_space_symbol } else { zed_tab_symbol }
+			metrics := editor.window.measure_text(&symbol, size)!
+			left := editor.window.caret_x(text, editor.font_size, index)!
+			right := editor.window.caret_x(text, editor.font_size, index + 1)!
+			inset := fmax(0, (right - left - metrics.width) / 2)
+			padding := (editor.line_height - metrics.height) / 2
+			editor.window.draw_text(&symbol, x + left + inset, y + padding, size, editor.theme.invisible)!
+		}
+		index++
+	}
+}
+
+// highlight_backgrounds lists the backgrounds under a display line in Zed's
+// order: search matches, then the selection on top.
+fn (editor &Editor) highlight_backgrounds(matches &[]editorapp.SelectionRange, selected editorapp.SelectionRange, with_selection bool, start int, end int) []HighlightBackground {
+	mut backgrounds := []HighlightBackground{}
+	for found in matches {
+		if found.end > start && found.start < end {
+			backgrounds << HighlightBackground{ start: imax(start, found.start) - start, end: imin(end, found.end) - start, color: editor.theme.matched }
+		}
+	}
+	if with_selection && selected.end > selected.start && selected.end > start && selected.start < end {
+		backgrounds << HighlightBackground{ start: imax(start, selected.start) - start, end: imin(end, selected.end) - start, color: editor.theme.text_selection }
+	}
+	return backgrounds
 }

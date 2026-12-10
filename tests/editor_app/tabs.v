@@ -1503,5 +1503,16 @@ fn check_zed_status_bar(root &string) ! {
 	send(mut selecting, platform.key_end, platform.mod_shift, '')
 	assert selecting.cursor_position_label() == '3:25 (3 lines, 39 characters)'
 
-	println('editor integration: macOS status bar counts selected lines and characters')
+	// Zed keeps APCA contrast 45 over highlights: One's constant color
+	// darkens over the selection, while the foreground already contrasts.
+	background := platform.Color{ r: 250.0 / 255, g: 250.0 / 255, b: 250.0 / 255 }
+	alpha := f64(0x3d) / 255
+	selection := platform.Color{
+		r: background.r * (1 - alpha) + f64(0x5c) / 255 * alpha
+		g: background.g * (1 - alpha) + f64(0x78) / 255 * alpha
+		b: background.b * (1 - alpha) + f64(0xe2) / 255 * alpha
+	}
+	assert editorui.highlight_text_rgb(0xc18401, selection) == 0xa87914
+	assert editorui.highlight_text_rgb(0x242529, selection) == 0x242529
+	println('editor integration: macOS status bar counts selected lines and characters, and selected text keeps Zed contrast')
 }
