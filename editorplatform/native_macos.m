@@ -1104,38 +1104,47 @@ int zp_editor_digit_metrics(void *handle, double size, double *width, double *ad
     }
 }
 
-// set_font_runs gives styled ranges Lilex's other faces. Like GPUI's
-// layout_line, every other font run is a hair larger, which keeps Core Text
-// from shaping ligatures across runs. The first run keeps its exact size.
-static void set_font_runs(ZPHost *host, NSMutableAttributedString *attributed, double size,
-                          NSArray<NSValue *> *styled, NSArray<NSNumber *> *styles) {
-    NSUInteger length = attributed.length, at = 0, next = 0;
+// A color range of a line in UTF-16 indices.
+typedef struct {
+    CFIndex start;
+    CFIndex end;
+    double r, g, b;
+} zp_glyph_color;
+
+// set_font_runs sets the font of each run of a line. Like GPUI's font_runs,
+// a run ends wherever the color or the face changes, and like its
+// layout_line, every other run is a hair larger, which keeps Core Text from
+// shaping ligatures across runs. The first run keeps its exact size.
+static void set_font_runs(ZPHost *host, NSMutableAttributedString *attributed, double size, zp_font_kind kind,
+                          const zp_glyph_color *colors, const int *styles, int count) {
+    CFIndex length = (CFIndex)attributed.length, at = 0;
+    int next = 0;
     BOOL nudge = NO;
     while (at < length) {
+        while (next < count && colors[next].end <= at) next++;
         int style = 0;
-        NSUInteger end = length;
-        // The next styled range at or after `at` bounds this run.
-        while (next < styled.count && NSMaxRange(styled[next].rangeValue) <= at) next++;
-        if (next < styled.count) {
-            NSRange range = styled[next].rangeValue;
-            if (range.location <= at) {
-                style = styles[next].intValue;
-                end = NSMaxRange(range);
-                // Merge following ranges of the same face.
-                for (NSUInteger later = next + 1; later < styled.count; later++) {
-                    NSRange following = styled[later].rangeValue;
-                    if (following.location != end || styles[later].intValue != style) break;
-                    end = NSMaxRange(following);
+        CFIndex end = length;
+        if (next < count && colors[next].start <= at) {
+            style = styles[next];
+            end = colors[next].end;
+            // Merge following ranges of the same color and face.
+            for (int later = next + 1; later < count; later++) {
+                if (colors[later].start != end || styles[later] != style || colors[later].r != colors[next].r
+                    || colors[later].g != colors[next].g || colors[later].b != colors[next].b) {
+                    break;
                 }
-            } else {
-                end = range.location;
+                end = colors[later].end;
             }
+        } else if (next < count) {
+            end = colors[next].start;
         }
         if (style || nudge) {
-            id descriptor = style ? host.editorStyleFonts[style - 1] : host.editorFont;
+            id descriptor = style && kind == ZP_FONT_EDITOR && host.editorStyleFonts.count == 3
+                ? host.editorStyleFonts[style - 1] : (kind == ZP_FONT_EDITOR ? host.editorFont : nil);
             double run_size = nudge ? nextafter(size, INFINITY) : size;
-            id font = CFBridgingRelease(CTFontCreateWithFontDescriptor((__bridge CTFontDescriptorRef)descriptor,
-                                                                        run_size, NULL));
+            id font = descriptor
+                ? CFBridgingRelease(CTFontCreateWithFontDescriptor((__bridge CTFontDescriptorRef)descriptor, run_size, NULL))
+                : nil;
             if (font) [attributed addAttribute:NSFontAttributeName value:font range:NSMakeRange(at, end - at)];
         }
         nudge = !nudge;
@@ -1143,45 +1152,33 @@ static void set_font_runs(ZPHost *host, NSMutableAttributedString *attributed, d
     }
 }
 
+// colored_layout shapes a line with its font runs. Colors do not affect
+// shaping; each color range is returned in UTF-16 indices.
 static CTLineRef colored_layout(ZPHost *host, NSString *text, double size, zp_font_kind kind, const char *utf8,
-                                const zp_text_color *colors, int count, CGColorRef base_color) {
+                                const zp_text_color *colors, int count, zp_glyph_color *glyph_colors) {
     if (!text) return NULL;
     NSMutableDictionary *attributes = [text_attributes(host, size, kind) mutableCopy];
     if (!attributes) return NULL;
-    // A colored glyph run can change the CGContext fill before the next run.
-    // Set an explicit base foreground whenever the line has color overrides.
-    NSString *foreground_key = (__bridge NSString *)(base_color ?
-        kCTForegroundColorAttributeName : kCTForegroundColorFromContextAttributeName);
-    attributes[foreground_key] = base_color ? (__bridge id)base_color : @YES;
+    attributes[(__bridge NSString *)kCTForegroundColorFromContextAttributeName] = @YES;
     NSMutableAttributedString *attributed = [[NSMutableAttributedString alloc] initWithString:text attributes:attributes];
     int offset = 0;
     NSUInteger index = 0;
-    // Font runs: the face of each stretch of text, as UTF-16 ranges.
-    NSMutableArray<NSValue *> *styled = [NSMutableArray array];
-    NSMutableArray<NSNumber *> *styles = [NSMutableArray array];
+    int *styles = count > 0 ? calloc(count, sizeof(int)) : NULL;
+    if (count > 0 && !styles) {
+        fail("Cannot allocate text styles");
+        return NULL;
+    }
     for (int i = 0; i < count; i++) {
         NSUInteger begin = advance_utf16(utf8, &offset, index, colors[i].start);
         index = advance_utf16(utf8, &offset, begin, colors[i].end);
-        NSRange range = NSMakeRange(begin, index - begin);
         uint32_t rgb = colors[i].rgb;
-        CGFloat components[] = {
-            ((rgb >> 16) & 255) / 255.0, ((rgb >> 8) & 255) / 255.0, (rgb & 255) / 255.0, 1
+        glyph_colors[i] = (zp_glyph_color){
+            (CFIndex)begin, (CFIndex)index, ((rgb >> 16) & 255) / 255.0, ((rgb >> 8) & 255) / 255.0, (rgb & 255) / 255.0
         };
-        CGColorRef foreground = CGColorCreate(CGColorGetColorSpace(base_color), components);
-        if (!foreground) {
-            fail("Cannot allocate Core Text foreground color");
-            return NULL;
-        }
-        [attributed addAttribute:(__bridge NSString *)kCTForegroundColorAttributeName
-                           value:(__bridge id)foreground range:range];
-        CGColorRelease(foreground);
-        int style = colors[i].style & (ZP_TEXT_BOLD | ZP_TEXT_ITALIC);
-        if (style && kind == ZP_FONT_EDITOR && host.editorStyleFonts.count == 3) {
-            [styled addObject:[NSValue valueWithRange:range]];
-            [styles addObject:@(style)];
-        }
+        styles[i] = colors[i].style & (ZP_TEXT_BOLD | ZP_TEXT_ITALIC);
     }
-    if (styled.count > 0) set_font_runs(host, attributed, size, styled, styles);
+    if (count > 0 && kind == ZP_FONT_EDITOR) set_font_runs(host, attributed, size, kind, glyph_colors, styles, count);
+    free(styles);
     CTLineRef line = CTLineCreateWithAttributedString((__bridge CFAttributedStringRef)attributed);
     if (!line) fail("Cannot shape text with Core Text");
     return line;
@@ -1228,7 +1225,8 @@ static int glyph_dilation(double r, double g, double b) {
     return level < 0 ? 0 : (level > 4 ? 4 : level);
 }
 
-static void draw_run_mask(ZPHost *host, CTRunRef run, CGPoint origin, double r, double g, double b, double a) {
+static void draw_run_mask(ZPHost *host, CTRunRef run, CFIndex first, CFIndex limit, CGPoint origin,
+                          double r, double g, double b, double a) {
     CGContextRef canvas = host->canvas;
     CFIndex count = CTRunGetGlyphCount(run);
     if (count <= 0) return;
@@ -1245,7 +1243,7 @@ static void draw_run_mask(ZPHost *host, CTRunRef run, CGPoint origin, double r, 
     CGAffineTransform to_device = CGContextGetCTM(canvas);
     double scale = to_device.a;
     CGRect bounds = CGRectNull;
-    for (CFIndex i = 0; i < count; i++) {
+    for (CFIndex i = first; i < limit; i++) {
         CGPoint point = CGPointApplyAffineTransform(
             CGPointMake(origin.x + positions[i].x, origin.y + positions[i].y), to_device);
         // Window::paint_glyph rounds the origin to a quarter pixel across and
@@ -1275,7 +1273,7 @@ static void draw_run_mask(ZPHost *host, CTRunRef run, CGPoint origin, double r, 
         CGContextSetAllowsFontSmoothing(mask, dilation > 0);
         CGContextSetShouldSmoothFonts(mask, dilation > 0);
         CGContextSetGrayFillColor(mask, dilation > 0 ? dilation * 0.25 : 0, 1);
-        for (CFIndex i = 0; i < count; i++) {
+        for (CFIndex i = first; i < limit; i++) {
             CGContextSaveGState(mask);
             CGContextTranslateCTM(mask, device[i].x - bounds.origin.x, device[i].y - bounds.origin.y);
             CGContextScaleCTM(mask, scale, scale);
@@ -1309,9 +1307,12 @@ done:
     free(rects);
 }
 
-// draw_line_masks draws each run of a line through glyph masks. Color emoji
-// keep Core Text's drawing.
-static void draw_line_masks(ZPHost *host, CTLineRef line, CGPoint origin, double r, double g, double b, double a) {
+// draw_line_masks draws each run of a line through glyph masks. Like GPUI's
+// ShapedLine::paint, color does not affect shaping: each glyph takes the
+// color of the range that holds its first character. Color emoji keep Core
+// Text's drawing.
+static void draw_line_masks(ZPHost *host, CTLineRef line, CGPoint origin, double r, double g, double b, double a,
+                            const zp_glyph_color *colors, int color_count) {
     CFArrayRef runs = CTLineGetGlyphRuns(line);
     for (CFIndex index = 0; index < CFArrayGetCount(runs); index++) {
         CTRunRef run = CFArrayGetValueAtIndex(runs, index);
@@ -1322,16 +1323,39 @@ static void draw_line_masks(ZPHost *host, CTLineRef line, CGPoint origin, double
             CTRunDraw(run, host->canvas, CFRangeMake(0, 0));
             continue;
         }
-        double rr = r, rg = g, rb = b, ra = a;
-        CGColorRef foreground = (CGColorRef)CFDictionaryGetValue(attributes, kCTForegroundColorAttributeName);
-        if (foreground && CGColorGetNumberOfComponents(foreground) == 4) {
-            const CGFloat *components = CGColorGetComponents(foreground);
-            rr = components[0];
-            rg = components[1];
-            rb = components[2];
-            ra = components[3];
+        CFIndex count = CTRunGetGlyphCount(run);
+        if (count <= 0) continue;
+        if (color_count == 0) {
+            draw_run_mask(host, run, 0, count, origin, r, g, b, a);
+            continue;
         }
-        draw_run_mask(host, run, origin, rr, rg, rb, ra);
+        CFIndex *indices = malloc(sizeof(CFIndex) * count);
+        if (!indices) continue;
+        CTRunGetStringIndices(run, CFRangeMake(0, 0), indices);
+        CFIndex first = 0;
+        int previous = -2;
+        for (CFIndex glyph = 0; glyph <= count; glyph++) {
+            int color = -1;
+            if (glyph < count) {
+                for (int i = 0; i < color_count; i++) {
+                    if (indices[glyph] >= colors[i].start && indices[glyph] < colors[i].end) {
+                        color = i;
+                        break;
+                    }
+                }
+            }
+            if (glyph == count || (glyph > first && color != previous)) {
+                if (previous >= 0) {
+                    draw_run_mask(host, run, first, glyph, origin, colors[previous].r, colors[previous].g,
+                                  colors[previous].b, a);
+                } else {
+                    draw_run_mask(host, run, first, glyph, origin, r, g, b, a);
+                }
+                first = glyph;
+            }
+            previous = color;
+        }
+        free(indices);
     }
 }
 
@@ -1340,20 +1364,19 @@ static int draw_text(ZPHost *host, const char *text, int len, double x, double y
                      const zp_text_color *colors, int count) {
     if (!host) return 0;
     @autoreleasepool {
-        CGColorRef base_color = NULL;
-        if (count > 0) {
-            CGFloat components[] = {r, g, b, a};
-            base_color = CGColorCreate(CGBitmapContextGetColorSpace(host->canvas), components);
-            if (!base_color) return fail("Cannot allocate Core Text foreground color");
+        zp_glyph_color *glyph_colors = count > 0 ? malloc(sizeof(zp_glyph_color) * count) : NULL;
+        if (count > 0 && !glyph_colors) return fail("Cannot allocate text colors");
+        CTLineRef line = colored_layout(host, decode(text, len), size, kind, text, colors, count, glyph_colors);
+        if (!line) {
+            free(glyph_colors);
+            return 0;
         }
-        CTLineRef line = colored_layout(host, decode(text, len), size, kind, text, colors, count, base_color);
-        if (base_color) CGColorRelease(base_color);
-        if (!line) return 0;
         CGFloat ascent;
         CTLineGetTypographicBounds(line, &ascent, NULL, NULL);
         CGContextSetRGBFillColor(host->canvas, r, g, b, a);
-        draw_line_masks(host, line, CGPointMake(x, host->height - y - ascent), r, g, b, a);
+        draw_line_masks(host, line, CGPointMake(x, host->height - y - ascent), r, g, b, a, glyph_colors, count);
         CFRelease(line);
+        free(glyph_colors);
         return 1;
     }
 }
