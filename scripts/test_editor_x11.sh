@@ -61,7 +61,7 @@ wait_for_tab() {
         if [[ "$title" == *"$1"* ]]; then return; fi
         sleep 0.05
     done
-    printf 'Expected tab %s, got %s\n' "$1" "$title" >&2
+    printf 'Expected tab %s, got %s (line %s)\n' "$1" "$title" "${BASH_LINENO[0]}" >&2
     return 1
 }
 wait_for_clipboard() {
