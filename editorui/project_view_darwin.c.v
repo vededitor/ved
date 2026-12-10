@@ -75,7 +75,7 @@ const search_expand_down = 2
 // for a regex search.
 fn (editor &Editor) project_search_seed() string {
 	if editor.search_bar_handoff.len > 0 { return editor.search_bar_handoff.clone() }
-	seed := editor.cursor_search_seed()
+	seed := editor.cursor_search_seed(false)
 	if seed.len > 0 && editor.project_search_options.regex { return editorapp.regex_escape(seed) }
 	return seed
 }

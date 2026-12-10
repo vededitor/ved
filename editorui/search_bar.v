@@ -25,12 +25,27 @@ fn (editor &Editor) search_bar_shown() bool {
 // search_bar_extent is the height the search bar adds to the toolbar.
 fn (editor &Editor) search_bar_extent() f64 {
 	if !editor.search_bar_shown() { return 0 }
-	return search_bar_height + editor.search_error_extent() + if editor.search_replace { search_replace_height } else { 0.0 }
+	return search_bar_height + editor.search_query_extra() + editor.search_error_extent()
+		+ if editor.search_replace { search_replace_height } else { 0.0 }
 }
 
 // search_replace_offset is how far the replace row sits below the query.
 fn (editor &Editor) search_replace_offset() f64 {
-	return search_replace_height + editor.search_error_extent()
+	return search_replace_height + editor.search_query_extra() + editor.search_error_extent()
+}
+
+// Zed's query grows a row at a time, up to 4, inside 5 points of padding
+// and its border, past the input's 32-point minimum.
+const search_query_row_height = 18.0
+const search_query_max_rows = 4
+
+fn search_query_height(rows int) f64 {
+	return fmax(32, 10 + search_query_row_height * f64(rows))
+}
+
+// search_query_extra is how much taller than one row the query's input is.
+fn (editor &Editor) search_query_extra() f64 {
+	return search_query_height(editor.search_query_rows) - 32
 }
 
 fn (editor &Editor) search_error_extent() f64 {
@@ -47,6 +62,10 @@ pub fn (mut editor Editor) search_match_count() int {
 	editor.prepare_search_bar_matches()
 	return editor.tabs[editor.active_tab].search_highlights.count()
 }
+
+// search_query_row_count is how many rows the query's input shows, for
+// tests.
+pub fn (editor &Editor) search_query_row_count() int { return editor.search_query_rows }
 
 // search_error is the search bar's query error, for tests.
 pub fn (editor &Editor) search_error() string { return editor.search_query_error() }
@@ -88,7 +107,9 @@ fn (mut editor Editor) focus_search_field(replace bool) {
 // or keeps the last query.
 fn (editor &Editor) search_seed() string {
 	active := editor.active_tab
-	seed := editor.cursor_search_seed()
+	// Zed's buffer search takes a selection over several lines; zed.v's
+	// prompts on other platforms keep to one.
+	seed := editor.cursor_search_seed($if macos { true } $else { false })
 	if seed.len == 0 { return editor.tabs[active].search_query.clone() }
 	if editor.tabs[active].search_options.regex { return editorapp.regex_escape(seed) }
 	return seed
@@ -96,12 +117,12 @@ fn (editor &Editor) search_seed() string {
 
 // cursor_search_seed is Zed's query suggestion: a one-line selection, or
 // else the word at the caret, or ''.
-fn (editor &Editor) cursor_search_seed() string {
+fn (editor &Editor) cursor_search_seed(multiline bool) string {
 	document := &editor.tabs[editor.active_tab].document
 	selected := document.selected_text()
 	defer { drop_owned(selected) }
 	if selected.len > 0 {
-		return if selected.contains('\n') { ''.to_owned() } else { selected.clone() }
+		return if selected.contains('\n') && !multiline { ''.to_owned() } else { selected.clone() }
 	}
 	word := editor.surrounding_word(document.cursor)
 	text := document.text_range(word.start, word.end)

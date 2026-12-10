@@ -8,6 +8,7 @@ import editorplatform
 
 pub fn (mut editor Editor) frame() ! {
 	$if macos {
+		editor.refresh_search_query_rows()
 		editor.sync_search_view_focus()
 		editor.refresh_selection_occurrences()
 	}
@@ -132,10 +133,6 @@ pub fn (mut editor Editor) frame() ! {
 	editor.window.push_clip(viewport)!
 	$if macos {
 		editor.draw_indent_guides(&lines, viewport, scroll_x, cursor.row, scale)!
-		if preview == none && selected.end > selected.start {
-			editor.draw_zed_selection(&lines, viewport, scroll_x, selected)!
-		}
-		if preview == none { editor.draw_other_selections(&lines, viewport, scroll_x, true, false)! }
 	}
 	caret := if target := preview {
 		// Zed's editor shows no caret while the modal has the keyboard.
@@ -154,42 +151,36 @@ pub fn (mut editor Editor) frame() ! {
 	// Toggle Search Selection's ranges, under the matches.
 	within := if editor.search_bar_shown() { editor.tabs[active].search_highlights.within() } else { []editorapp.SelectionRange{} }
 	defer { drop_owned(within) }
+	$if macos {
+		// Zed paints the highlights, then the selections, then the text.
+		for index, line in lines {
+			y := viewport.y + f64(index) * editor.line_height
+			text := editor.display_text(line)
+			start := editor.tabs[active].document.line_start(line.row) + line.start
+			occurrences := occurrences_in(&text, start, &occurrence, selected)
+			editor.draw_line_backgrounds(&text, line, start, y, scroll_x, &within, &matches, active_match, &occurrences, brackets)!
+			drop_owned(occurrences)
+			drop_owned(text)
+		}
+		if preview == none && selected.end > selected.start {
+			editor.draw_zed_selection(&lines, viewport, scroll_x, selected)!
+		}
+		if preview == none { editor.draw_other_selections(&lines, viewport, scroll_x, true, false)! }
+	}
 	for index, line in lines {
 		y := viewport.y + f64(index) * editor.line_height
 		text := editor.display_text(line)
 		defer { drop_owned(text) }
 		start := editor.tabs[active].document.line_start(line.row) + line.start
 		end := start + text.len
-		for range in within {
-			newline := line.end == line.line_end && range.end > end
-			if range.end > start && (range.start < end || (range.start == end && newline)) && range.end > range.start {
-				editor.draw_range(&text, imax(start, range.start) - start, imin(end, range.end) - start, y, scroll_x,
-					editor.theme.occurrence, newline)!
-			}
-		}
-		for found in matches {
-			if found.end > start && found.start < end {
-				color := if found == active_match { editor.theme.active_match } else { editor.theme.matched }
-				editor.draw_range(&text, imax(start, found.start) - start, imin(end, found.end) - start, y, scroll_x, color, false)!
-			}
-		}
 		occurrences := occurrences_in(&text, start, &occurrence, selected)
 		defer { drop_owned(occurrences) }
-		for found in occurrences {
-			editor.draw_range(&text, found.start - start, found.end - start, y, scroll_x, editor.theme.occurrence, false)!
-		}
 		$if !macos {
+			editor.draw_line_backgrounds(&text, line, start, y, scroll_x, &within, &matches, active_match, &occurrences, brackets)!
 			newline := line.end == line.line_end && selected.end > end
 			if selected.end > start && (selected.start < end || (selected.start == end && newline))
 				&& selected.end > selected.start {
 				editor.draw_range(&text, imax(start, selected.start) - start, imin(end, selected.end) - start, y, scroll_x, editor.theme.text_selection, newline)!
-			}
-		}
-		if pair := brackets {
-			for offset in [pair.source, pair.target] {
-				if offset >= start && offset < end {
-					editor.draw_range(&text, offset - start, offset - start + 1, y, scroll_x, editor.theme.bracket_highlight, false)!
-				}
 			}
 		}
 		spans := editor.tabs[active].highlights.visible_spans(line.row, line.start, line.end)
@@ -589,6 +580,39 @@ fn (mut editor Editor) draw_selected_whitespace(text &string, line_start int, se
 			editor.window.draw_text(&symbol, x + left + inset, y + padding, size, editor.theme.invisible)!
 		}
 		index++
+	}
+}
+
+// draw_line_backgrounds paints a display line's highlights: Toggle Search
+// Selection's ranges, the search matches, the selection's other
+// occurrences and the bracket pair.
+fn (mut editor Editor) draw_line_backgrounds(text &string, line DisplayLine, start int, y f64, scroll_x f64, within &[]editorapp.SelectionRange, matches &[]editorapp.SelectionRange, active_match editorapp.SelectionRange, occurrences &[]editorapp.SelectionRange, brackets ?editorapp.BracketMatch) ! {
+	end := start + text.len
+	for index in 0 .. within.len {
+		range := within[index]
+		newline := line.end == line.line_end && range.end > end
+		if range.end > start && (range.start < end || (range.start == end && newline)) && range.end > range.start {
+			editor.draw_range(text, imax(start, range.start) - start, imin(end, range.end) - start, y, scroll_x,
+				editor.theme.occurrence, newline)!
+		}
+	}
+	for index in 0 .. matches.len {
+		found := matches[index]
+		if found.end > start && found.start < end {
+			color := if found == active_match { editor.theme.active_match } else { editor.theme.matched }
+			editor.draw_range(text, imax(start, found.start) - start, imin(end, found.end) - start, y, scroll_x, color, false)!
+		}
+	}
+	for index in 0 .. occurrences.len {
+		found := occurrences[index]
+		editor.draw_range(text, found.start - start, found.end - start, y, scroll_x, editor.theme.occurrence, false)!
+	}
+	if pair := brackets {
+		for offset in [pair.source, pair.target] {
+			if offset >= start && offset < end {
+				editor.draw_range(text, offset - start, offset - start + 1, y, scroll_x, editor.theme.bracket_highlight, false)!
+			}
+		}
 	}
 }
 

@@ -187,4 +187,32 @@ fn check_search_within_selection() ! {
 	editor.frame()!
 	send(mut editor, platform.key_escape, 0, ''.to_owned())
 	println('editor integration: the search bar searches and replaces within the selection, as Zed toggles it')
+	check_multiline_search_query()!
+}
+
+// check_multiline_search_query follows Zed's query editor, which takes a
+// selection over several lines, grows to 4 rows, starts a line with
+// Ctrl+Enter, and moves between rows with Up and Down.
+fn check_multiline_search_query() ! {
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 359)!, 760, 359)!
+	send(mut editor, 0, 0, 'one\ntwo\none\ntwo'.to_owned())
+	send(mut editor, platform.key_home, platform.mod_control, ''.to_owned())
+	send(mut editor, platform.key_down, platform.mod_shift, ''.to_owned())
+	send(mut editor, platform.key_end, platform.mod_shift, ''.to_owned())
+	send(mut editor, `f`, platform.mod_control, ''.to_owned())
+	editor.frame()!
+	assert editor.search_text() == 'one\ntwo' && editor.search_match_count() == 2
+	// The input grows a row at a time.
+	assert editor.search_query_row_count() == 2
+	send(mut editor, platform.key_end, 0, ''.to_owned())
+	send(mut editor, platform.key_enter, platform.mod_control, ''.to_owned())
+	send(mut editor, 0, 0, 'x'.to_owned())
+	editor.frame()!
+	assert editor.search_text() == 'one\ntwo\nx' && editor.search_match_count() == 0
+	assert editor.search_query_row_count() == 3
+	send(mut editor, platform.key_up, 0, ''.to_owned())
+	send(mut editor, 0, 0, 'y'.to_owned())
+	assert editor.search_text() == 'one\ntywo\nx'
+	send(mut editor, platform.key_escape, 0, ''.to_owned())
+	println('editor integration: the search bar query takes several lines and grows as in Zed')
 }

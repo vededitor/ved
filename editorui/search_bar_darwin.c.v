@@ -37,11 +37,12 @@ fn (editor &Editor) search_bar_layout() SearchBarLayout {
 		x:      left + 8
 		y:      top
 		width:  fmax(128, right - left - 16 - 8 - search_mode_width)
-		height: 32
+		height: search_query_height(editor.search_query_rows)
 	}
 	modes_left := input.x + input.width + 8
 	return SearchBarLayout{
-		center: top + 16
+		// The buttons center on the query's input as it grows.
+		center: top + input.height / 2
 		right: right
 		input: input
 		// The options end at the input's 4-point right padding.
@@ -99,8 +100,8 @@ fn (mut editor Editor) press_search_bar(x f64, y f64) bool {
 		return true
 	}
 	if editor.search_replace {
-		replace_center := center + editor.search_replace_offset()
-		if contains_point(editorplatform.Rect{ ...layout.input, y: layout.input.y + editor.search_replace_offset() }, x, y) {
+		replace_center := layout.input.y + editor.search_replace_offset() + 16
+		if contains_point(editorplatform.Rect{ ...layout.input, y: layout.input.y + editor.search_replace_offset(), height: 32 }, x, y) {
 			editor.focus_search_field(true)
 			return true
 		}
@@ -141,8 +142,13 @@ fn (mut editor Editor) draw_search_bar() ! {
 	query := editor.search_bar_query()
 	defer { drop_owned(query) }
 	no_matches := query.len > 0 && editor.tabs[editor.active_tab].search_highlights.count() == 0
-	editor.draw_search_field(&query, !editor.search_in_replace, 'Search…', if no_matches { theme.error_color } else { theme.foreground },
-		input.x + 12.75, center, options_left - input.x - 12.75, options.regex)!
+	query_color := if no_matches { theme.error_color } else { theme.foreground }
+	if editor.search_query_wraps(&query) {
+		editor.draw_search_query_rows(&query, !editor.search_in_replace, query_color, input, options_left, options.regex)!
+	} else {
+		editor.draw_search_field(&query, !editor.search_in_replace, 'Search…', query_color, input.x + 12.75, center,
+			options_left - input.x - 12.75, options.regex)!
+	}
 
 	mut x := layout.modes_left
 	modes := [editorplatform.UiIcon.replace, .quote, .select_all]
@@ -160,8 +166,8 @@ fn (mut editor Editor) draw_search_bar() ! {
 	}
 	if editor.search_replace {
 		// The replace row: its input and Replace Next and Replace All.
-		replace_center := center + editor.search_replace_offset()
-		replace_input := editorplatform.Rect{ ...input, y: input.y + editor.search_replace_offset() }
+		replace_center := input.y + editor.search_replace_offset() + 16
+		replace_input := editorplatform.Rect{ ...input, y: input.y + editor.search_replace_offset(), height: 32 }
 		editor.window.stroke_rounded_rect(replace_input, search_input_radius, theme.border)!
 		replacement := editor.search_bar_replacement()
 		defer { drop_owned(replacement) }
@@ -201,6 +207,163 @@ fn (mut editor Editor) draw_search_button(icon editorplatform.UiIcon, x f64, cen
 		editor.theme.foreground
 	}
 	editor.window.draw_ui_icon(icon, x + inset, center - icon_size / 2, icon_size, color)!
+}
+
+// QueryRow is one row of a query over several lines: its text's byte
+// range, without the newline, and how far wrapping indents it.
+struct QueryRow {
+	start  int
+	end    int
+	indent f64
+}
+
+const search_query_text_left = 12.75
+
+fn (editor &Editor) search_query_width() f64 {
+	layout := editor.search_bar_layout()
+	return layout.options_left - layout.input.x - search_query_text_left
+}
+
+// search_query_wraps reports whether the query needs more than one row.
+fn (mut editor Editor) search_query_wraps(text &string) bool {
+	if text.contains('\n') { return true }
+	width := editor.window.caret_x(text, search_query_size, text.len) or { return false }
+	return width > editor.search_query_width()
+}
+
+// search_query_row_list lays the query out as Zed's auto-height query
+// editor does: a row per line, each soft-wrapped at the input's width after
+// whitespace, a wrapped row indented like its line.
+fn (mut editor Editor) search_query_row_list(text &string) ![]QueryRow {
+	width := editor.search_query_width()
+	mut rows := []QueryRow{}
+	mut line_start := 0
+	for {
+		line_end := text.index_after('\n', line_start) or { text.len }
+		line := (*text)[line_start..line_end]
+		mut indent_end := 0
+		for indent_end < line.len && line[indent_end] in [` `, `\t`] { indent_end++ }
+		indent := if indent_end < line.len { editor.window.caret_x(&line, search_query_size, indent_end)! } else { 0.0 }
+		mut start := 0
+		for {
+			available := if start == 0 { width } else { fmax(1, width - indent) }
+			rest := line[start..]
+			if editor.window.caret_x(&rest, search_query_size, rest.len)! <= available {
+				rows << QueryRow{ start: line_start + start, end: line_end, indent: if start == 0 { 0.0 } else { indent } }
+				break
+			}
+			// Break after the last whitespace that fits, or within a word
+			// longer than the row.
+			mut fit := 1
+			for fit < rest.len && editor.window.caret_x(&rest, search_query_size, fit + 1)! <= available { fit++ }
+			mut cut := fit
+			for cut > 0 && rest[cut - 1] !in [` `, `\t`] { cut-- }
+			if cut == 0 || start + cut <= indent_end { cut = fit }
+			for cut < rest.len && rest[cut] & 0xc0 == 0x80 { cut++ }
+			rows << QueryRow{ start: line_start + start, end: line_start + start + cut, indent: if start == 0 { 0.0 } else { indent } }
+			start += cut
+		}
+		if line_end >= text.len { break }
+		line_start = line_end + 1
+	}
+	return rows
+}
+
+// refresh_search_query_rows sizes the query's input for this frame.
+fn (mut editor Editor) refresh_search_query_rows() {
+	if !editor.search_bar_shown() {
+		editor.search_query_rows = 1
+		return
+	}
+	query := editor.search_bar_query()
+	defer { drop_owned(query) }
+	if !editor.search_query_wraps(&query) {
+		editor.search_query_rows = 1
+		return
+	}
+	rows := editor.search_query_row_list(&query) or { []QueryRow{} }
+	editor.search_query_rows = imax(1, imin(search_query_max_rows, rows.len))
+	drop_owned(rows)
+}
+
+// query_row_of is the row that shows an offset, the later at a wrap.
+fn query_row_of(rows &[]QueryRow, offset int) int {
+	mut found := 0
+	for index in 0 .. rows.len {
+		if rows[index].start <= offset { found = index }
+	}
+	return found
+}
+
+// draw_search_query_rows draws a query over several rows, scrolled to keep
+// the caret in view, with its selection, caret and regex colors.
+fn (mut editor Editor) draw_search_query_rows(text &string, focused bool, color editorplatform.Color, input editorplatform.Rect, options_left f64, regex bool) ! {
+	rows := editor.search_query_row_list(text)!
+	defer { drop_owned(rows) }
+	x := input.x + search_query_text_left
+	editor.window.push_clip(editorplatform.Rect{ x: x - 2, y: input.y + 1, width: options_left - x + 2, height: input.height - 2 })!
+	caret_row := query_row_of(&rows, editor.prompt_cursor)
+	first := if focused && caret_row >= search_query_max_rows { caret_row - search_query_max_rows + 1 } else { 0 }
+	colors := if regex && color != editor.theme.error_color { editor.regex_query_colors(text) } else { []editorplatform.TextColor{} }
+	defer { drop_owned(colors) }
+	selection_start := editor.prompt_selection_start
+	selection_end := if focused { editor.prompt_selection_end } else { 0 }
+	for index in first .. imin(rows.len, first + search_query_max_rows) {
+		row := rows[index]
+		top := input.y + 5 + f64(index - first) * search_query_row_height
+		left := x + row.indent
+		row_text := (*text)[row.start..row.end]
+		if selection_end > selection_start && selection_end > row.start && selection_start <= row.end {
+			// A selection from an earlier row fills a wrapped row's indent too,
+			// and one that runs on past the row reaches a little beyond it.
+			from := if selection_start < row.start { -row.indent } else { editor.window.caret_x(&row_text, search_query_size, selection_start - row.start)! }
+			mut to := editor.window.caret_x(&row_text, search_query_size, imin(selection_end, row.end) - row.start)!
+			if selection_end > row.end { to += 5 }
+			editor.window.fill_rect(editorplatform.Rect{ x: left + from, y: top, width: to - from, height: search_query_row_height },
+				editor.theme.text_selection)!
+		}
+		if colors.len > 0 {
+			mut row_colors := []editorplatform.TextColor{}
+			for span in colors {
+				if span.end <= row.start || span.start >= row.end { continue }
+				row_colors << editorplatform.TextColor{ ...span, start: imax(span.start, row.start) - row.start, end: imin(span.end, row.end) - row.start }
+			}
+			editor.window.draw_colored_text(&row_text, left, top, search_query_size, color, &row_colors)!
+			drop_owned(row_colors)
+		} else {
+			editor.window.draw_text(&row_text, left, top, search_query_size, color)!
+		}
+		if focused && index == caret_row {
+			caret := editor.window.caret_x(&row_text, search_query_size, editor.prompt_cursor - row.start)!
+			editor.window.fill_rect(editorplatform.Rect{ x: left + caret, y: top, width: 2, height: search_query_row_height },
+				editor.theme.accent)!
+		}
+	}
+	editor.window.pop_clip()!
+}
+
+// move_search_query_row moves the caret a row up or down at the same
+// point, as Zed's query editor does over several rows. It reports false on
+// the first or last row.
+fn (mut editor Editor) move_search_query_row(step int) !bool {
+	text := editor.prompt_text.clone()
+	defer { drop_owned(text) }
+	if !editor.search_query_wraps(&text) { return false }
+	rows := editor.search_query_row_list(&text)!
+	defer { drop_owned(rows) }
+	current := query_row_of(&rows, editor.prompt_cursor)
+	target := current + step
+	if target < 0 || target >= rows.len { return false }
+	row := rows[current]
+	row_text := text[row.start..row.end]
+	x := row.indent + editor.window.caret_x(&row_text, search_query_size, editor.prompt_cursor - row.start)!
+	next := rows[target]
+	next_text := text[next.start..next.end]
+	column := editor.window.hit_test(&next_text, search_query_size, x - next.indent)!
+	editor.prompt_cursor = next.start + column
+	editor.prompt_selection_end = 0
+	editor.needs_redraw = true
+	return true
 }
 
 // draw_search_field draws a field in the buffer font, or its placeholder,
@@ -258,7 +421,7 @@ const search_query_text_top = search_query_line_height / 2
 // the replacement, for tests.
 pub fn (editor &Editor) search_field_center(replace bool) (f64, f64) {
 	layout := editor.search_bar_layout()
-	y := layout.center + if replace { editor.search_replace_offset() } else { 0.0 }
+	y := if replace { layout.input.y + editor.search_replace_offset() + 16 } else { layout.center }
 	return layout.input.x + layout.input.width / 2, title_bar_band + y
 }
 

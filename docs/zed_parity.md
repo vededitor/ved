@@ -177,15 +177,23 @@ last when nothing is selected. Those ranges take
 `editor.document_highlight.read_background` under the matches. Replace and
 Replace All then change only the matches inside, and the ranges grow over
 the replacements. Closing the bar turns it off, as Zed's Dismiss does.
-Unlike Zed, which seeds the query with a selection over several lines
-and grows its query box, zed.v seeds only one-line selections.
+As Zed's auto-height query editor does, the query takes a selection over
+several lines and grows a row of 18 points at a time, up to 4 rows (then
+it scrolls to the caret), from its 32-point minimum to 10 points around
+its rows; the buttons stay centered on it and the text moves down. Lines
+soft-wrap at the input's width after whitespace, indented like their
+line, a selection fills a wrapped row's indent, Up and Down move between
+rows, Ctrl+Enter starts a line, and a pasted newline stays. zed.v doesn't
+draw the indent guides Zed's query editor shows. Other platforms' Find
+prompt keeps to one line.
 
 As in Zed, the bar selects the match at or after the cursor as the query
 changes, Enter and Shift+Enter move to the next and previous match with
 wrapping, and Escape closes it, keeping the selection and the query for
 Find Next. The editor's other shortcuts close it and run as usual. The
 active match uses `search.active_match_background`, the others
-`search.match_background`, and the matches are cleared when the bar
+`search.match_background`, under the selection as Zed paints its
+highlights before its selections, and the matches are cleared when the bar
 closes. Each match also marks the scrollbar's middle third in the info
 color, at least 5 points tall, merged with the next marker when they touch.
 Search is case-insensitive until Match Case is on, as in Zed, on every

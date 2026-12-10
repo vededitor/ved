@@ -184,6 +184,8 @@ mut:
 	prompt_selection_start int
 	// The search bar's query while a shortcut closes the bar to run.
 	search_bar_handoff string
+	// The rows the search bar's query shows, from 1 to Zed's 4.
+	search_query_rows int = 1
 	// The search bar's replace row, whether it has the keyboard, and the
 	// text of the search bar's field that does not.
 	search_replace    bool

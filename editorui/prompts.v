@@ -163,8 +163,14 @@ fn (mut editor Editor) press_prompt_input(field editorplatform.Rect, size f64, x
 fn (mut editor Editor) prompt_insert(text string) {
 	// Paths and search fields are single-line. Clipboard contents are not
 	// silently changed into a different path or a multiline query.
-	if text.contains('\n') || text.contains('\r') || text.contains('\x00') {
+	// Zed's buffer search query grows to take several lines.
+	multiline := editor.search_bar_shown() && !editor.search_in_replace
+	if (!multiline && (text.contains('\n') || text.contains('\r'))) || text.contains('\x00') {
 		editor.report_project_name_error('This field accepts one line of text.')
+		return
+	}
+	if multiline && text.contains('\r') {
+		editor.prompt_insert(text.replace('\r\n', '\n').replace('\r', '\n'))
 		return
 	}
 	start := if editor.prompt_selection_end > 0 { editor.prompt_selection_start } else { editor.prompt_cursor }
@@ -362,6 +368,14 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		editor.search_bar_handoff = ''
 		return
 	}
+	$if macos {
+		// Up and Down move between the rows of a query over several lines.
+		if editor.search_bar_shown() && !editor.search_in_replace && modifiers == 0
+			&& key in [editorplatform.key_up, editorplatform.key_down] {
+			editor.move_search_query_row(if key == editorplatform.key_up { -1 } else { 1 })!
+			return
+		}
+	}
 	if editor.is_picker_prompt() {
 		row_height := if editor.prompt == .project_search { project_search_row_height } else { picker_row_height }
 		rows := match key {
@@ -415,6 +429,9 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 				editor.replace_search_match(control)
 			} else if editor.search_bar_shown() && modifiers == editorplatform.mod_alt {
 				editor.select_all_search_matches()
+			} else if editor.search_bar_shown() && modifiers == editorplatform.mod_control {
+				// Ctrl+Enter starts a new line in the query.
+				editor.prompt_insert('\n')
 			} else if editor.search_bar_shown() {
 				// Enter and Shift+Enter move between matches; the bar stays.
 				editor.select_adjacent_search_match(modifiers == editorplatform.mod_shift)
