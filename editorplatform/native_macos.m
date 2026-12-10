@@ -894,7 +894,7 @@ int zp_draw_elevated_surface(void *handle, double x, double y, double w, double 
                              double br, double bg, double bb, double ba,
                              double er, double eg, double eb, double ea, double near_alpha) {
     const double shadows[2][3] = {{2, 3, 0.12}, {1, 0, near_alpha}};
-    return zp_draw_shadowed_surface(handle, x, y, w, h, radius, br, bg, bb, ba, er, eg, eb, ea, shadows, 2, 0);
+    return zp_draw_shadowed_surface(handle, x, y, w, h, radius, br, bg, bb, ba, er, eg, eb, ea, shadows, 2, 1);
 }
 
 // Zed's ModalSurface elevation, light or dark: offset, blur and alpha.
@@ -916,13 +916,15 @@ int zp_draw_shadowed_surface(void *handle, double x, double y, double w, double 
     // Shadow offsets and blurs ignore the canvas's scale; device_space
     // gives them in points by scaling to device pixels.
     double unit = device_space ? CGContextGetCTM(canvas).a : 1;
+    // GPUI's blur spreads further than Core Graphics' for the same radius.
+    double blur_scale = device_space ? 1.5 : 1;
     CGRect rect = drawing_rect(host, x, y, w, h);
     CGPathRef shape = CGPathCreateWithRoundedRect(rect, radius, radius, NULL);
     for (int i = 0; i < count; i++) {
         CGContextSaveGState(canvas);
         CGColorRef color = CGColorCreateGenericRGB(0, 0, 0, shadows[i][2]);
         // The canvas is flipped, so a downward offset is negative.
-        CGContextSetShadowWithColor(canvas, CGSizeMake(0, -shadows[i][0] * unit), shadows[i][1] * unit, color);
+        CGContextSetShadowWithColor(canvas, CGSizeMake(0, -shadows[i][0] * unit), shadows[i][1] * unit * blur_scale, color);
         CGContextSetRGBFillColor(canvas, br, bg, bb, ba);
         CGContextAddPath(canvas, shape);
         CGContextFillPath(canvas);

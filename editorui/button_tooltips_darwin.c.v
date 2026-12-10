@@ -5,12 +5,12 @@ import editorplatform
 import time
 
 // Zed's tooltips (ui::Tooltip in tooltip_container) appear 500 ms after the
-// pointer settles on a button: an elevated surface 8 points right of and 10
-// points below the pointer, with 8-point corners, padding of 8 by 4 points
-// and the title in the 16-point UI font. Key bindings are not shown.
+// pointer settles on a button: an elevated surface beside the pointer, with 8-point corners, padding of 8 by 4 points
+// and the title in the 14-point UI font. Key bindings are not shown.
 const button_tooltip_delay_ms = 500
-const button_tooltip_text_size = 16.0
-const button_tooltip_line_height = 26.0
+const button_tooltip_text_size = 14.0
+// GPUI's default 1.618 line height.
+const button_tooltip_line_height = 22.65
 const button_tooltip_radius = 8.0
 
 fn (editor &Editor) button_tooltip_title(x f64, y f64) string {
@@ -93,19 +93,54 @@ fn (mut editor Editor) advance_button_tooltip(now i64) {
 	editor.needs_redraw = true
 }
 
+// button_tooltip_shortcut is the key binding Zed's tooltip shows for a
+// button's action, where captures confirmed it.
+fn button_tooltip_shortcut(title &string) string {
+	return match *title {
+		'Buffer Search' { 'Cmd+F' }
+		'Open Threads Sidebar' { 'Alt+Cmd+J' }
+		else { '' }
+	}
+}
+
 fn (mut editor Editor) draw_button_tooltip() ! {
 	if !editor.button_tooltip_shown || editor.button_tooltip.len == 0 { return }
 	title := editor.button_tooltip.clone()
 	defer { drop_owned(title) }
+	shortcut := button_tooltip_shortcut(&title)
 	metrics := editor.window.measure_ui_text(&title, button_tooltip_text_size)!
-	width := metrics.width + 16 + 2
+	// The title and the key binding sit 16 points apart.
+	key_width := if shortcut.len > 0 { 16 + editor.zed_keybinding_width(shortcut, button_tooltip_text_size)! } else { 0.0 }
+	width := layout_width(metrics.width) + key_width + 16 + 2
 	height := button_tooltip_line_height + 8 + 2
-	// GPUI keeps tooltips 8 points inside the window.
-	left := fmax(8, fmin(editor.pointer_x + 8, f64(editor.width) - 8 - width))
-	top := fmax(8 - f64(title_bar_band), fmin(editor.pointer_y + 10, f64(editor.height) - 8 - height))
+	// GPUI anchors a tooltip at the pointer plus a point, flipping it to
+	// the left or above when it would leave the window, and the container
+	// pads the box by 8 and 10 points. The window's pointer reads half a
+	// point above GPUI's.
+	mouse_x := editor.pointer_x
+	mouse_y := editor.pointer_y + f64(title_bar_band) + 0.5
+	outer_width := width + 8
+	outer_height := height + 10
+	window_height := f64(editor.height) + f64(title_bar_band)
+	mut origin_x := mouse_x + 1
+	if origin_x + outer_width > f64(editor.width) {
+		flipped := mouse_x - outer_width - 1
+		origin_x = if flipped >= 0 { flipped } else { fmax(0, f64(editor.width) - outer_width) }
+	}
+	mut origin_y := mouse_y + 1
+	if origin_y + outer_height > window_height {
+		flipped := mouse_y - outer_height - 1
+		origin_y = if flipped >= 0 { flipped } else { fmax(0, window_height - outer_height) }
+	}
+	left := origin_x + 8
+	top := origin_y + 10 - f64(title_bar_band)
 	rect := editorplatform.Rect{ x: left, y: top, width: width, height: height }
 	dark := editor.window.prefers_dark_appearance()
 	editor.window.draw_elevated_surface(rect, button_tooltip_radius, editor.theme.panel, editor.theme.border_variant, dark)!
-	text_top := top + 1 + 4 + (button_tooltip_line_height - metrics.height) / 2
+	text_top := top + 1 + 4 + zed_text_offset(button_tooltip_line_height, metrics.height)
 	editor.window.draw_ui_text(&title, left + 1 + 8, text_top, button_tooltip_text_size, editor.theme.foreground)!
+	if shortcut.len > 0 {
+		editor.draw_zed_keybinding(shortcut, left + width - 1 - 8, top + 1 + 4 + button_tooltip_line_height / 2,
+			button_tooltip_text_size, editor.theme.muted)!
+	}
 }

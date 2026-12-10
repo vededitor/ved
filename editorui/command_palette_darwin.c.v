@@ -247,3 +247,23 @@ fn (mut editor Editor) draw_zed_keybinding(shortcut string, right f64, center f6
 	drop_owned(icons)
 	return left
 }
+
+// zed_keybinding_width is the width draw_zed_keybinding gives a shortcut.
+fn (mut editor Editor) zed_keybinding_width(shortcut string, size f64) !f64 {
+	parts := shortcut.split('+')
+	defer { drop_owned(parts) }
+	mut width := 0.0
+	for part in parts {
+		if part in ['Ctrl', 'Alt', 'Option', 'Cmd', 'Shift', 'Enter'] {
+			width += size
+			continue
+		}
+		glyph := match part {
+			'Plus' { '+' }
+			'Minus' { '-' }
+			else { part }
+		}
+		width += if glyph.runes().len == 1 { size } else { layout_width(editor.window.measure_ui_text(&glyph, size)!.width) + 4 }
+	}
+	return width
+}

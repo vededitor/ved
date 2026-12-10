@@ -512,8 +512,18 @@ focus, so focusing the project panel hides them.
 
 Button tooltips use the titles from Zed's source, such as Go Back, Split
 Pane, Buffer Search and Project Panel, after GPUI's 500 ms delay. They are
-drawn like Zed's `tooltip_container` on an elevated surface. Zed also shows
-each action's key binding, which zed.v does not yet.
+drawn like Zed's `tooltip_container` on an elevated surface, with the title
+in the 14-point UI font on a 22.65-point line. GPUI anchors a tooltip at the
+pointer plus a point, flips it to the left or above when it would leave the
+window, and the container pads the box by 8 and 10 points, so a status bar
+tooltip opens above the pointer. Where captures confirmed an action's key
+binding, it follows the title 16 points later in the muted color, like
+`Buffer Search ⌘ F` and `Open Threads Sidebar ⌥ ⌘ J`; other buttons show
+the title alone.
+
+The elevated and modal surfaces' shadows are given in points and scaled to
+device pixels, as Core Graphics takes them, with their blur 1.5 times as
+wide, which matches GPUI's within a few levels.
 
 Text follows GPUI's glyph pipeline on macOS. Each glyph's device origin is
 rounded to a quarter pixel horizontally and a whole pixel vertically, with
