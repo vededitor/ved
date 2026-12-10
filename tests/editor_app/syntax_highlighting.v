@@ -719,6 +719,61 @@ fn check_rust_highlights(root &string) ! {
 	println('editor integration: Rust highlights follow Zed captures for calls, types, constants and punctuation')
 }
 
+const rust_outline_source = '/// A point.
+pub struct Point<T> {
+    pub x: T,
+    y: T,
+}
+
+pub(crate) enum Shape {
+    Circle { radius: f64 },
+}
+
+impl<T: fmt::Display> fmt::Display for Point<T> {
+    fn fmt(&self) -> u8 {
+        let p = Point { x: MAX, y: 1 };
+        let double = |x: f64| x * 2.0;
+    }
+}
+
+mod geometry {
+    pub const unsafe fn area(width: f64) -> f64 {
+        width
+    }
+}
+
+trait Draw {
+    type Output;
+}
+
+macro_rules! square {
+    (\$x:expr) => { \$x * \$x };
+}
+
+static mut COUNTER: u32 = 0;
+'
+
+// Zed's Rust highlights for declarations.
+fn check_rust_declarations(root &string) ! {
+	path := os.join_path(*root, 'declarations.rs')
+	os.write_file(path, rust_outline_source)!
+	document := editorapp.open_document(path.clone())!
+	mut highlights := editorapp.SyntaxHighlights{}
+	highlights.prepare(&document, document.line_count())
+	assert kind_at(&highlights, 0, 0) == .comment_doc
+	// Fields are properties, and T in a type position is a type.
+	assert kind_at(&highlights, 2, 8) == .property && kind_at(&highlights, 2, 11) == .type_name
+	assert kind_at(&highlights, 3, 4) == .property && kind_at(&highlights, 3, 7) == .type_name
+	assert kind_at(&highlights, 7, 13) == .property
+	assert kind_at(&highlights, 10, 5) == .type_name && kind_at(&highlights, 10, 45) == .type_name
+	// A struct expression's value is not a type, so MAX stays a constant.
+	assert kind_at(&highlights, 12, 24) == .property && kind_at(&highlights, 12, 27) == .constant
+	assert kind_at(&highlights, 13, 22) == .property
+	assert kind_at(&highlights, 27, 0) == .keyword && kind_at(&highlights, 27, 11) == .keyword
+	assert kind_at(&highlights, 27, 13) == .function
+	println('editor integration: Rust fields, type parameters, doc comments and macro_rules follow Zed captures')
+}
+
 fn span(start int, end int, kind editorapp.SyntaxKind) editorapp.SyntaxSpan {
 	return editorapp.SyntaxSpan{ start: start, end: end, kind: kind }
 }

@@ -46,6 +46,7 @@ struct EditorTheme implements Copy {
 	active_line        editorplatform.Color = editorplatform.Color{ a: 0 }
 	keyword            u32 = 0xc7a5fa
 	comment            u32 = 0x8297a9
+	comment_doc        u32 = 0x8297a9
 	string_literal     u32 = 0xa9cc93
 	number             u32 = 0xe6b37b
 	title              u32 = 0xd07277
@@ -124,6 +125,7 @@ fn macos_editor_theme(dark bool) EditorTheme {
 			active_line: rgba(0x2f343ebf)
 			keyword: 0xb477cf
 			comment: 0x5d636f
+			comment_doc: 0x878e98
 			string_literal: 0xa1c181
 			number: 0xbf956a
 			title: 0xd07277
@@ -188,6 +190,7 @@ fn macos_editor_theme(dark bool) EditorTheme {
 		active_line: rgba(0xebebecbf)
 		keyword: 0xa449ab
 		comment: 0xa2a3a7
+		comment_doc: 0x7c7e86
 		string_literal: 0x649f57
 		number: 0xad6e25
 		title: 0xd3604f
@@ -230,6 +233,7 @@ fn (theme &EditorTheme) syntax_color(kind editorapp.SyntaxKind) u32 {
 	return match kind {
 		.keyword { theme.keyword }
 		.comment { theme.comment }
+		.comment_doc { theme.comment_doc }
 		.string_literal { theme.string_literal }
 		.number { theme.number }
 		.title { theme.title }

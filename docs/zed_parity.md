@@ -268,8 +268,15 @@ Rust follows Zed's highlight query in One Light and One Dark: function
 definitions, calls, methods and macros; primitive and uppercase types;
 all-caps constants; operators, including `:` and generic angle brackets;
 brackets and delimiters in the punctuation color; fields and parameters;
-and attributes. zed.v recognizes these lexically, so constructs that only a
-parse tree distinguishes, such as struct field declarations, stay plain.
+and attributes. Field names in struct, union and variant bodies and in
+struct expressions are properties, as are typed closure parameters. All-caps
+names are constants except in type positions (after `:`, `->`, `as`, `impl`
+or `dyn`, and inside generic arguments), where Zed parses them as
+`type_identifier`s, so the `T` in `x: T` is a type while the `MAX` in
+`Point { x: MAX }` stays a constant. `macro_rules!` is a keyword and the
+name it defines a function. `///` and `//!` doc comments use One's
+`comment.doc` color. zed.v recognizes these lexically, tracking the open
+brackets and the previous token across rows.
 
 Indent guides follow Zed's `indent_guides_in_range`: one point wide at
 every four columns, with blank lines taking the next line's depth. The

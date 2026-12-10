@@ -39,6 +39,8 @@ pub enum SyntaxKind {
 	diff_minus
 	// Uncaptured text inside an injection, such as an f-string's `!r`.
 	embedded
+	// Rust's doc comments, which color their comment spans.
+	comment_doc
 }
 
 pub struct SyntaxSpan implements Copy {
@@ -91,6 +93,21 @@ mut:
 	rust_signature int
 	// Rust: 1 after `#`, then one more than the bracket depth inside the attribute.
 	rust_attribute int
+	// Rust: the open brackets, two bits each with the innermost lowest (see
+	// rust_paren), and their count.
+	rust_brackets u64
+	rust_depth    int
+	// Rust: the previous token's class (see rust_token_class).
+	rust_last u8
+	// Rust: the depth inside generic angle brackets, whether a type is
+	// expected, whether a struct, union or enum body comes next, whether a
+	// struct expression's field name came last, and whether `macro_rules!`
+	// came last.
+	rust_angles      int
+	rust_type        bool
+	rust_declaration bool
+	rust_field       bool
+	rust_macro_rules bool
 	// Markdown: the fenced code's language, the row, the front matter's
 	// delimiter, list and blank line context, the paragraph rows above, and
 	// how many rows a setext underline turned into a heading.
@@ -663,6 +680,10 @@ fn highlight_line(line &string, line_start int, language SourceLanguage, mut sta
 		} else if language != .json && ch == `/` && next == `/` {
 			at = line.len
 			kind = .comment
+			third := syntax_byte(line, start + 2)
+			if language == .rust && (third == `!` || (third == `/` && syntax_byte(line, start + 3) != `/`)) {
+				tokens << SyntaxSpan{ start: start, end: at, kind: .comment_doc }
+			}
 		} else if language == .rust && (ch == `'` || (ch == `b` && next == `'`)) {
 			quote := if ch == `b` { start + 1 } else { start }
 			at = rust_character_end(line, quote)
@@ -693,8 +714,11 @@ fn highlight_line(line &string, line_start int, language SourceLanguage, mut sta
 				if language == .rust {
 					token := rust_identifier_kind(line, start, at, &word, mut state)
 					// A macro's `!` takes the macro's color.
-					if token == .function && syntax_byte(line, at) == `!` && syntax_byte(line, at + 1) != `=` { at++ }
-					if token !in [.plain, .keyword] { tokens << SyntaxSpan{ start: start, end: at, kind: token } }
+					macro := token == .function || (token == .keyword && kind != .keyword)
+					if macro && syntax_byte(line, at) == `!` && syntax_byte(line, at + 1) != `=` { at++ }
+					if token != .plain && !(token == .keyword && kind == .keyword) {
+						tokens << SyntaxSpan{ start: start, end: at, kind: token }
+					}
 				}
 			} else if decimal_digit(ch) || (language in [.json, .jsonc] && ch == `-` && decimal_digit(next)) {
 				at = number_end(line, start, language)
@@ -708,6 +732,9 @@ fn highlight_line(line &string, line_start int, language SourceLanguage, mut sta
 			}
 		}
 		if kind != .plain { spans << SyntaxSpan{ start: start, end: at, kind: kind } }
+		if language == .rust && kind != .comment && at > start && ch !in [` `, `\t`] {
+			state.rust_last = rust_token_class(line, start, at, kind)
+		}
 		if kind == .string_literal && language in [.json, .jsonc, .rust] && !raw_string {
 			// A JSON string before a colon is a key.
 			after, _ := rust_next_byte(line, at)
@@ -724,6 +751,94 @@ fn highlight_line(line &string, line_start int, language SourceLanguage, mut sta
 	}
 	if language in [.json, .jsonc] { state.quote = 0 }
 	return spans
+}
+
+// The kinds of open Rust brackets: parentheses, square brackets, blocks
+// and expressions in braces, and struct, union and enum bodies.
+const rust_paren = u64(0)
+const rust_square = u64(1)
+const rust_block = u64(2)
+const rust_body = u64(3)
+
+fn rust_push_bracket(mut state LineSyntaxState, kind u64) {
+	state.rust_brackets = (state.rust_brackets << 2) | kind
+	state.rust_depth++
+}
+
+fn rust_pop_bracket(mut state LineSyntaxState) {
+	if state.rust_depth == 0 { return }
+	state.rust_brackets >>= 2
+	state.rust_depth--
+}
+
+// rust_track_brackets follows the brackets, generic angle brackets and type
+// positions that Rust's highlights depend on.
+fn rust_track_brackets(line &string, start int, end int, mut state LineSyntaxState) {
+	ch := (*line)[start]
+	if end == start + 2 {
+		if ch == `-` && (*line)[start + 1] == `>` { state.rust_type = true }
+		if ch == `=` && (*line)[start + 1] == `>` { state.rust_type = false }
+		return
+	}
+	if end != start + 1 { return }
+	match ch {
+		`(` { rust_push_bracket(mut state, rust_paren) }
+		`[` { rust_push_bracket(mut state, rust_square) }
+		`{` {
+			body := state.rust_declaration || (state.rust_depth > 0 && state.rust_brackets & 3 == rust_body)
+			rust_push_bracket(mut state, if body { rust_body } else { rust_block })
+			state.rust_declaration = false
+			state.rust_type = false
+			state.rust_angles = 0
+		}
+		`)`, `]` {
+			rust_pop_bracket(mut state)
+			if ch == `)` { state.rust_type = false }
+		}
+		`}` {
+			rust_pop_bracket(mut state)
+			state.rust_type = false
+			state.rust_angles = 0
+		}
+		`<` {
+			// `Vec<T>` and `impl<T>` open generics; `a < b` compares.
+			if start > 0 && (identifier_continue((*line)[start - 1]) || (*line)[start - 1] == `:`) {
+				state.rust_angles++
+			}
+		}
+		`>` {
+			if state.rust_angles > 0 { state.rust_angles-- }
+		}
+		`:` {
+			state.rust_type = !state.rust_field
+			state.rust_field = false
+		}
+		`;` {
+			state.rust_type = false
+			state.rust_declaration = false
+		}
+		// Arithmetic after `as u32` is an expression again.
+		`=`, `|`, `+`, `-`, `/`, `%` { state.rust_type = false }
+		`,` {
+			if state.rust_angles == 0 { state.rust_type = false }
+		}
+		else {}
+	}
+}
+
+// rust_token_class is the class of a Rust token that the next tokens look
+// back at: `p` for `pub`, `k` for other keywords, `a` for other names, `s`
+// for literals, `m` for `::`, `o` for other two-character operators, and
+// otherwise the punctuation itself.
+fn rust_token_class(line &string, start int, end int, kind SyntaxKind) u8 {
+	if kind in [.string_literal, .number] { return `s` }
+	ch := (*line)[start]
+	if identifier_start(ch) {
+		if end - start == 3 && ch == `p` && (*line)[start + 1] == `u` && (*line)[start + 2] == `b` { return `p` }
+		return if kind == .keyword { `k` } else { `a` }
+	}
+	if end - start >= 2 { return if ch == `:` { `m` } else { `o` } }
+	return ch
 }
 
 const rust_primitive_types = ['bool', 'char', 'str', 'i8', 'i16', 'i32', 'i64', 'i128', 'isize', 'u8', 'u16',
@@ -769,11 +884,37 @@ fn rust_identifier_kind(line &string, start int, end int, word &string, mut stat
 		return .keyword
 	}
 	if *word == 'Self' { return .type_name }
-	if is_keyword(word, .rust) { return .keyword }
+	if state.rust_macro_rules {
+		// macro_rules! names are Zed's function.special.definition.
+		state.rust_macro_rules = false
+		return .function
+	}
+	if *word == 'macro_rules' && syntax_byte(line, end) == `!` {
+		state.rust_macro_rules = true
+		return .keyword
+	}
+	if is_keyword(word, .rust) {
+		if *word in ['struct', 'union', 'enum'] { state.rust_declaration = true }
+		if *word in ['as', 'impl', 'dyn'] { state.rust_type = true }
+		return .keyword
+	}
 	if state.rust_attribute >= 2 && word.bytes().all((it >= `a` && it <= `z`) || decimal_digit(it) || it == `_`) {
 		return .attribute
 	}
-	if rust_all_caps(word) { return .constant }
+	field_after, field_at := rust_next_byte(line, end)
+	if field_after == `:` && syntax_byte(line, field_at + 1) != `:` && state.rust_last in [`{`, `,`, `p`, `)`]
+		&& state.rust_depth > 0 && state.rust_brackets & 3 >= rust_block {
+		// Zed's field_identifier, in a declaration or a struct expression,
+		// where the value after the colon is not a type.
+		state.rust_field = state.rust_brackets & 3 == rust_block
+		return .property
+	}
+	if field_after == `:` && syntax_byte(line, field_at + 1) != `:` && state.rust_last == `|` {
+		// A typed closure parameter.
+		return .property
+	}
+	// All-caps names are constants, except as type_identifiers.
+	if rust_all_caps(word) { return if state.rust_angles > 0 || state.rust_type { SyntaxKind.type_name } else { SyntaxKind.constant } }
 	first := (*word)[0]
 	if (first >= `A` && first <= `Z`) || *word in rust_primitive_types { return .type_name }
 	after, after_at := rust_next_byte(line, end)
@@ -804,6 +945,7 @@ fn rust_punctuation_end(line &string, start int) int {
 fn rust_punctuation_kind(line &string, start int, end int, mut state LineSyntaxState) SyntaxKind {
 	token := (*line)[start..end]
 	ch := (*line)[start]
+	rust_track_brackets(line, start, end, mut state)
 	match ch {
 		`(` {
 			if state.rust_signature >= 2 {
