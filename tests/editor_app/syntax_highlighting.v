@@ -377,6 +377,45 @@ fn check_css_highlights(root &string) ! {
 	println('editor integration: CSS highlights follow Zed captures')
 }
 
+// Diffs follow Zed's highlight query: file headers, hunks, added and
+// removed lines, and extended header lines.
+fn check_diff_highlights(root &string) ! {
+	path := os.join_path(*root, 'highlights.diff')
+	os.write_file(path, 'diff --git a/x b/x\nindex 3f2a1b4..9c8d7e6 100644\n--- a/x\n+++ b/x\n@@ -1,2 +1,2 @@ fn main() {\n context\n-old\n+new\nsimilarity index 90%\nrename from a.txt\n')!
+	document := editorapp.open_document(path.clone())!
+	mut highlights := editorapp.SyntaxHighlights{}
+	highlights.prepare(&document, document.line_count())
+	checks := [
+		[0, 0, int(editorapp.SyntaxKind.function)],
+		[0, 5, int(editorapp.SyntaxKind.property)],
+		[0, 11, int(editorapp.SyntaxKind.plain)],
+		[1, 0, int(editorapp.SyntaxKind.keyword)],
+		[1, 6, int(editorapp.SyntaxKind.constant)],
+		[1, 13, int(editorapp.SyntaxKind.punctuation_special)],
+		[1, 23, int(editorapp.SyntaxKind.number)],
+		[2, 0, int(editorapp.SyntaxKind.punctuation_special)],
+		[2, 4, int(editorapp.SyntaxKind.diff_minus)],
+		[3, 0, int(editorapp.SyntaxKind.punctuation_special)],
+		[3, 4, int(editorapp.SyntaxKind.diff_plus)],
+		[4, 0, int(editorapp.SyntaxKind.attribute)],
+		[4, 16, int(editorapp.SyntaxKind.attribute)],
+		[5, 1, int(editorapp.SyntaxKind.plain)],
+		[6, 0, int(editorapp.SyntaxKind.punctuation_special)],
+		[6, 1, int(editorapp.SyntaxKind.diff_minus)],
+		[7, 0, int(editorapp.SyntaxKind.punctuation_special)],
+		[7, 1, int(editorapp.SyntaxKind.diff_plus)],
+		[8, 0, int(editorapp.SyntaxKind.attribute)],
+		[8, 17, int(editorapp.SyntaxKind.number)],
+		[9, 0, int(editorapp.SyntaxKind.attribute)],
+		[9, 12, int(editorapp.SyntaxKind.attribute)],
+	]
+	for check in checks {
+		kind := kind_at(&highlights, check[0], check[1])
+		assert int(kind) == check[2], 'row ${check[0]} column ${check[1]}: ${kind} in ${highlights.display_line(check[0])}'
+	}
+	println('editor integration: diff highlights follow Zed captures')
+}
+
 // Rust follows Zed's highlight captures: functions, types, constants,
 // operators, punctuation, fields, parameters and attributes.
 fn check_rust_highlights(root &string) ! {

@@ -34,6 +34,9 @@ pub enum SyntaxKind {
 	namespace
 	// CSS class and id selectors.
 	selector
+	// Added and removed lines in diffs.
+	diff_plus
+	diff_minus
 }
 
 pub struct SyntaxSpan implements Copy {
@@ -55,6 +58,7 @@ enum SourceLanguage {
 	golang
 	yaml
 	css
+	diff
 }
 
 struct QuotedRange implements Copy {
@@ -191,6 +195,7 @@ fn source_language(path &string) SourceLanguage {
 		'.go' { .golang }
 		'.yaml', '.yml' { .yaml }
 		'.css' { .css }
+		'.diff', '.patch' { .diff }
 		else { .plain }
 	}
 }
@@ -242,6 +247,8 @@ fn (mut highlights SyntaxHighlights) extend_lines(document &Document, end_row in
 		} else if highlights.language in [.javascript, .typescript] {
 			highlights.lines << js_line(&line, document.line_start(row), highlights.language == .typescript,
 				mut highlights.state, mut highlights.block_comments, mut highlights.quoted_ranges, mut tokens)
+		} else if highlights.language == .diff {
+			highlights.lines << diff_line(&line, mut tokens)
 		} else if highlights.language == .css {
 			highlights.lines << css_line(&line, document.line_start(row), mut highlights.state,
 				mut highlights.block_comments, mut highlights.quoted_ranges, mut tokens)
@@ -383,7 +390,7 @@ fn is_keyword(word &string, language SourceLanguage) bool {
 		.vlang { *word in v_keywords }
 		.rust { *word in rust_keywords }
 		.json { *word in ['true', 'false', 'null'] }
-		.plain, .markdown, .python, .javascript, .typescript, .golang, .yaml, .css { false }
+		.plain, .markdown, .python, .javascript, .typescript, .golang, .yaml, .css, .diff { false }
 	}
 }
 

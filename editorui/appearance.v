@@ -64,6 +64,8 @@ struct EditorTheme implements Copy {
 	markup_punctuation u32 = 0xd07277
 	namespace          u32 = 0xdce0e5
 	selector           u32 = 0xdfc184
+	diff_plus          u32 = 0x98c379
+	diff_minus         u32 = 0xe06c75
 	plain              u32 = 0xe0e6ef
 }
 
@@ -135,6 +137,8 @@ fn macos_editor_theme(dark bool) EditorTheme {
 			markup_punctuation: 0xd07277
 			namespace: 0xdce0e5
 			selector: 0xdfc184
+			diff_plus: 0x98c379
+			diff_minus: 0xe06c75
 			plain: 0xacb2be
 		}
 	}
@@ -194,6 +198,8 @@ fn macos_editor_theme(dark bool) EditorTheme {
 		markup_punctuation: 0xd3604f
 		namespace: 0x242529
 		selector: 0x669f59
+		diff_plus: 0x50a14f
+		diff_minus: 0xe45649
 		plain: 0x242529
 	}
 }
@@ -233,6 +239,8 @@ fn (theme &EditorTheme) syntax_color(kind editorapp.SyntaxKind) u32 {
 		.markup_punctuation { theme.markup_punctuation }
 		.namespace { theme.namespace }
 		.selector { theme.selector }
+		.diff_plus { theme.diff_plus }
+		.diff_minus { theme.diff_minus }
 		.plain { theme.plain }
 	}
 }
