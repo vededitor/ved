@@ -182,6 +182,7 @@ fn main() {
 	check_switch_tab(&root) or { panic(err) }
 	$if macos { check_tab_bar_buttons(&root) or { panic(err) } }
 	$if macos { check_toolbar(&root) or { panic(err) } }
+	check_cmd_k_chords() or { panic(err) }
 	$if macos { check_zed_status_bar(&root) or { panic(err) } }
 	check_markdown_headings(&root) or { panic(err) }
 	check_markdown_inline(&root) or { panic(err) }

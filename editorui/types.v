@@ -191,6 +191,9 @@ mut:
 	prompt_selection_start int
 	// The search bar's query while a shortcut closes the bar to run.
 	search_bar_handoff string
+	// When Cmd+K started a two-keystroke binding, in monotonic nanoseconds,
+	// or 0.
+	pending_chord_at i64
 	// Zed's Selection Menu setting, off: the toolbar hides its button.
 	selection_menu_hidden bool
 	// The rows the search bar's query shows, from 1 to Zed's 4.

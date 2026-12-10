@@ -34,6 +34,9 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 	control := modifiers & (editorplatform.mod_control | editorplatform.mod_super) != 0
 	alt := modifiers & editorplatform.mod_alt != 0
 	key := lower_key(event.key)
+	$if macos {
+		if editor.chord_key(key, modifiers)! { return }
+	}
 	// Saving an existing document does not change a pending paste's target.
 	// Save As invalidates it when it opens its prompt, like other context moves.
 	paste_key := key == `v` && (!alt || (!shift && editor.prompt == .none))

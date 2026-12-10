@@ -1672,3 +1672,28 @@ fn check_zed_status_bar(root &string) ! {
 	assert editorui.highlight_text_rgb(0x242529, selection) == 0x242529
 	println('editor integration: macOS status bar counts selected lines and characters, and selected text keeps Zed contrast')
 }
+
+// check_cmd_k_chords follows Zed's two-keystroke bindings after Cmd+K: the
+// second keystroke runs its binding within a second, any other keystroke
+// acts on its own, and Cmd+K alone does nothing.
+fn check_cmd_k_chords() ! {
+	$if macos {
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 359)!, 760, 359)!
+		cmd := platform.mod_super
+		send(mut editor, `k`, cmd, '')
+		send(mut editor, `z`, 0, 'z')
+		assert editor.status == 'Soft wrap on' && editor.document().text() == ''
+		send(mut editor, `k`, cmd, '')
+		send(mut editor, `x`, 0, 'x')
+		assert editor.document().text() == 'x'
+		send(mut editor, `k`, cmd, '')
+		send(mut editor, `m`, 0, 'm')
+		assert editor.prompt == .language_selector
+		send(mut editor, platform.key_escape, 0, '')
+		send(mut editor, `k`, cmd, '')
+		time.sleep(1100 * time.millisecond)
+		send(mut editor, `z`, 0, 'z')
+		assert editor.document().text() == 'xz' && editor.status != 'Soft wrap off'
+	}
+	println('editor integration: Cmd+K starts two-keystroke bindings that run within a second, as in Zed')
+}

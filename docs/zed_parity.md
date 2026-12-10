@@ -650,6 +650,18 @@ On macOS, sokol puts the pointer one framebuffer pixel above AppKit's
 location, and the host adds it back, so menus and tooltips open exactly
 where GPUI's do. Tooltip boxes snap to device pixels like GPUI's quads.
 
+On macOS, Cmd+K starts Zed's two-keystroke bindings, as GPUI holds a
+pending keystroke for up to a second. In the editor, a second keystroke
+runs Zed's binding for the commands zed.v has: E, T, U and W close the
+tabs to the left, to the right, the clean ones and all of them; Z toggles
+soft wrap; R reveals the file in Finder; P copies its path; M opens the
+language selector; Cmd+L toggles the fold at the caret; Cmd+J unfolds
+everything; and Cmd+/ toggles a block comment. Any other keystroke, or
+one after the second, acts on its own, and Cmd+K alone does nothing.
+Zed's other Cmd+K bindings (splits and panes, pinning, folding by level,
+the theme and encoding selectors, Rewrap, Save Without Formatting) wait on
+features zed.v doesn't have yet.
+
 The macOS status bar follows Zed's default items. On the left are the
 threads sidebar, the Agent panel, project search and diagnostics; on the
 right the cursor position as `line:column`, which Zed's `CursorPosition`
@@ -672,7 +684,7 @@ Languages use Zed's built-in names, and V files are V, as with Zed's V
 extension; other files are Plain Text.
 
 The language opens Zed's language selector, as the palette's `language
-selector: toggle` does (zed.v has no key chords yet for Zed's Cmd+K M): a
+selector: toggle` and Zed's Cmd+K M do: a
 34-rem picker with `Select a language…` over Zed's 20 languages that
 aren't hidden and V, sorted by name ignoring case, each in a 30.5-point row
 after its file icon in the muted color (from its first path suffix, as
