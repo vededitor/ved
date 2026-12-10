@@ -69,6 +69,7 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | Markdown | Markdown and Markdown-inline captures, fenced code | Matches for the fixture; Rust and JSON fences are highlighted, other fenced languages are plain |
 | Rust | Tree-sitter captures, indent guides, run markers | Matches for the fixture; captures are recognized lexically |
 | JSON | Keys, literals, punctuation, escapes; two-column guides; fold chevron | Matches for the fixture |
+| Python | Tree-sitter captures | Matches for the fixture; Zed's status bar also shows the active Python toolchain, and its horizontal scrollbar is not drawn yet |
 | Glyph rasterization | GPUI glyph atlas | Matches: glyphs drawn through GPUI-style masks |
 | Icon rasterization | GPUI SVG sprites | Matches: icons drawn through GPUI-style masks |
 
@@ -150,6 +151,25 @@ recognizes these line by line, so emphasis that spans lines stays plain.
 Core Text would otherwise shape Lilex's `***` ligature across a change of
 face, so, like GPUI's `layout_line`, every other font run is set a hair
 larger.
+
+Python follows Zed's Python highlight query, where a later pattern
+overrides an earlier one: CamelCase names are types and ALL_CAPS names
+constants; definitions, calls and method calls use the function color,
+except calls of CamelCase names and builtin types such as `int` and
+`range`, which are types; parameters share the property color; `self` and
+`cls` in parameters and attributes, `True` and `False` use the number color;
+`None` and `...` are constants; annotations, their subscripts and forward
+references are types; keyword arguments and decorators use the function
+color, and `classmethod`, `staticmethod` and `property` decorators the
+attribute color. f-string braces use `punctuation.special`, and strings,
+including triple-quoted ones across lines, use `string` with
+`string.escape` outside raw strings. The lexer keeps a stack of bracket
+frames across lines for multi-line signatures and calls.
+
+Text runs follow GPUI's `font_runs` and `ShapedLine::paint`: a run ends
+wherever the color or the face changes, every other run is set a hair
+larger so Core Text forms no ligature across runs, and each glyph takes the
+color of the range holding its first character.
 
 Rust follows Zed's highlight query in One Light and One Dark: function
 definitions, calls, methods and macros; primitive and uppercase types;
