@@ -283,6 +283,17 @@ namespace (`pane: close tab`, `project panel: …`, `editor: …`), and an
 empty query lists them alphabetically, as Zed does. zed.v's command set
 differs from Zed's, so the rows themselves differ.
 
+Folding follows Zed's: Alt+Cmd+[ folds the innermost block around the
+caret and Alt+Cmd+] unfolds it, and Ctrl+- and Ctrl+_ go back and
+forward. When a block's first line ends with an opening bracket and the
+line after it starts with the closing one, the fold covers the bracket's
+contents, so that line joins the first after the placeholder, as in
+`fn main() {⋯}`. A caret on the first line stays; a caret the fold hides
+becomes a selection of the folded text up to the closing bracket, drawn
+over the placeholder with the caret after it. The chevron of a folded
+line takes the accent color. Zed also highlights the bracket pair beside
+that caret, which zed.v doesn't yet.
+
 Cmd+D follows Zed's Select Next as far as one cursor goes: without a
 selection it selects the word at the caret. Adding the next occurrence
 needs multiple cursors, which zed.v doesn't have yet, so it reports that;

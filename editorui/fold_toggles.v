@@ -60,10 +60,36 @@ pub fn (editor &Editor) fold_toggle_row(row int) bool {
 	return (editor.is_active_row(row, cursor) || editor.gutter_hovered) && editor.starts_indent(row)
 }
 
-// fold_row folds the indented block that `row` starts.
+// fold_closing_row is the row after an indented block that closes the
+// bracket its first line opens, such as a function's `}`, or -1. Zed's
+// fold covers the bracket's contents, so that line joins the fold's.
+fn (editor &Editor) fold_closing_row(row int, last int) int {
+	document := editor.document()
+	if last + 1 >= document.line_count() { return -1 }
+	header := document.line(row)
+	defer { drop_owned(header) }
+	trimmed := header.trim_right(' \t')
+	if trimmed.len == 0 { return -1 }
+	closer := match trimmed[trimmed.len - 1] {
+		`{` { `}` }
+		`(` { `)` }
+		`[` { `]` }
+		else { return -1 }
+	}
+	if editor.indent_columns(last + 1) != editor.indent_columns(row) { return -1 }
+	closing := document.line(last + 1)
+	defer { drop_owned(closing) }
+	text := closing.trim_left(' \t')
+	return if text.len > 0 && text[0] == closer { last + 1 } else { -1 }
+}
+
+// fold_row folds the indented block that `row` starts, with the line that
+// closes its bracket.
 fn (mut editor Editor) fold_row(row int) bool {
-	last := editor.indent_block_last(row)
-	if last <= row { return false }
+	block_last := editor.indent_block_last(row)
+	if block_last <= row { return false }
+	closing := editor.fold_closing_row(row, block_last)
+	last := if closing > 0 { closing } else { block_last }
 	editor.tabs[editor.active_tab].document.fold_rows(row, last)
 	editor.needs_redraw = true
 	return true
@@ -86,7 +112,20 @@ pub fn (mut editor Editor) fold_at_caret() {
 	for candidate := row; candidate >= 0; candidate-- {
 		if candidate < row && editor.indent_block_last(candidate) < row { continue }
 		if editor.fold_row(candidate) {
-			editor.tabs[editor.active_tab].document.set_cursor(document.line_start(candidate), false)
+			// A caret on the fold's first line stays, as in Zed. One the fold
+			// hides becomes a selection of the folded text, from the end of
+			// the first line to the closing bracket or the block's end.
+			if candidate < row {
+				block_last := editor.indent_block_last(candidate)
+				closing := editor.fold_closing_row(candidate, block_last)
+				end := if closing > 0 {
+					document.indentation_end(closing)
+				} else {
+					document.line_end(block_last)
+				}
+				editor.tabs[editor.active_tab].document.select_range(document.line_end(candidate), end)
+				editor.changed()
+			}
 			return
 		}
 	}
@@ -112,9 +151,28 @@ fn (mut editor Editor) reveal_folded_caret() {
 	document := editor.document()
 	cursor := document.position(document.cursor).row
 	anchor := document.position(document.anchor).row
-	mut revealed := editor.tabs[editor.active_tab].document.reveal_row(cursor)
-	if editor.tabs[editor.active_tab].document.reveal_row(anchor) { revealed = true }
+	mut revealed := !editor.at_fold_closing(document.cursor)
+		&& editor.tabs[editor.active_tab].document.reveal_row(cursor)
+	if !editor.at_fold_closing(document.anchor) && editor.tabs[editor.active_tab].document.reveal_row(anchor) {
+		revealed = true
+	}
 	if revealed { editor.needs_redraw = true }
+}
+
+// at_fold_closing reports whether an offset lies in the indentation before
+// a fold's closing bracket, which Zed shows on the fold's line, between the
+// placeholder and the bracket.
+fn (editor &Editor) at_fold_closing(offset int) bool {
+	document := editor.document()
+	row := document.position(offset).row
+	folds := document.fold_ranges()
+	defer { drop_owned(folds) }
+	for fold in folds {
+		if fold.last == row && editor.fold_closing_row(fold.first, fold.last - 1) == row {
+			return offset <= document.indentation_end(row)
+		}
+	}
+	return false
 }
 
 const fold_placeholder = '⋯'
@@ -143,6 +201,50 @@ fn (mut editor Editor) draw_fold_placeholder(line DisplayLine, y f64, scroll_x f
 	placeholder := fold_placeholder
 	top := $if macos { editor.text_baseline_padding(editor.window.scale()) } $else { editor.text_top_padding }
 	editor.window.draw_text(&placeholder, rect.x, y + top, editor.font_size, editor.theme.text_placeholder)!
+	// A fold that ends with its bracket's closing line shows the rest of
+	// that line after the placeholder, as Zed's `{⋯}` does.
+	folds := editor.document().fold_ranges()
+	defer { drop_owned(folds) }
+	for fold in folds {
+		if fold.first != line.row { continue }
+		if editor.fold_closing_row(fold.first, fold.last - 1) != fold.last { break }
+		document := editor.document()
+		closing_start := document.indentation_end(fold.last)
+		// A selection across the fold covers its placeholder, and a caret
+		// before the bracket sits after it.
+		range := document.selection_range()
+		if range.start <= document.line_end(fold.first) && range.end >= closing_start && range.start < range.end {
+			$if macos {
+				starts := [rect.x]
+				ends := [rect.x + rect.width]
+				editor.window.fill_selection(rect.y, rect.height, 1, &starts, &ends, editor.theme.text_selection)!
+			} $else {
+				editor.window.fill_rect(rect, editor.theme.text_selection)!
+			}
+			editor.window.draw_text(&placeholder, rect.x, y + top, editor.font_size, editor.theme.text_placeholder)!
+		}
+		closing := document.line(fold.last)
+		defer { drop_owned(closing) }
+		indent := closing_start - document.line_start(fold.last)
+		text := closing[indent..]
+		active := editor.active_tab
+		spans := editor.tabs[active].highlights.visible_spans(fold.last, indent, closing.len)
+		defer { drop_owned(spans) }
+		colors := spans.map(editorplatform.TextColor{
+			start: imax(indent, it.start) - indent
+			end:   imin(closing.len, it.end) - indent
+			rgb:   editor.theme.syntax_color(it.kind)
+		})
+		defer { drop_owned(colors) }
+		editor.window.draw_colored_text(&text, rect.x + rect.width, y + top, editor.font_size, editor.theme.buffer_foreground,
+			&colors)!
+		if document.cursor == closing_start && editor.caret_visible {
+			caret_height := $if macos { editor.line_height } $else { editor.line_height - 3 }
+			editor.window.fill_rect(editorplatform.Rect{ x: rect.x + rect.width, y: y, width: 2, height: caret_height },
+				editor.theme.accent)!
+		}
+		break
+	}
 }
 
 // press_fold_placeholder unfolds a row when its placeholder is clicked.
@@ -181,7 +283,9 @@ fn (mut editor Editor) draw_fold_toggles(lines &[]DisplayLine, viewport editorpl
 			icon := if editor.is_folded(line.row) { editorplatform.UiIcon.chevron_right } else { editorplatform.UiIcon.chevron_down }
 			size := fold_toggle_icon_rems * editor.gutter_rem()
 			inset := (fold_toggle_size - size) / 2
-			editor.window.draw_ui_icon(icon, x + inset, y + fold_toggle_top + inset, size, editor.theme.muted)!
+			// Zed's Disclosure turns the accent color when folded.
+			color := if icon == .chevron_right { editor.theme.accent } else { editor.theme.muted }
+			editor.window.draw_ui_icon(icon, x + inset, y + fold_toggle_top + inset, size, color)!
 		}
 	}
 }

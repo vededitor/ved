@@ -302,12 +302,13 @@ fn check_project_preview_tabs(root &string) ! {
 	click_project_file(mut editor, 1, 1)!
 	send(mut editor, `2`, platform.mod_super, '')
 	assert editor.document().text() == 'b.txt'
-	send(mut editor, `[`, platform.mod_super | platform.mod_alt, '')
+	// Zed's Ctrl+- goes back; Alt+Cmd+[ folds.
+	send(mut editor, `-`, platform.mod_control, '')
 	assert editor.document().text() == 'a.txt'
 	assert editor.document().selected_text() == 'a.txt'
 	send(mut editor, `2`, platform.mod_super, '')
 	assert editor.document().text() == 'a.txt'
-	send(mut editor, `]`, platform.mod_super | platform.mod_alt, '')
+	send(mut editor, `-`, platform.mod_control | platform.mod_shift, '')
 	assert editor.document().text() == 'b.txt'
 	send(mut editor, `2`, platform.mod_super, '')
 	assert editor.document().text() == 'b.txt'

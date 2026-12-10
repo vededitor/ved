@@ -16,15 +16,17 @@ fn check_font_size_reset() ! {
 	assert editor.document().selected_text() == 'a'
 	editor.frame()!
 	baseline := editor.window.pixel_checksum()!
+	// On macOS the font size keys take Cmd, as in Zed; Ctrl+- goes back.
+	zoom := $if macos { platform.mod_super } $else { control }
 
-	for _ in 0 .. 3 { send(mut editor, `=`, control, '') }
+	for _ in 0 .. 3 { send(mut editor, `=`, zoom, '') }
 	editor.frame()!
 	assert editor.window.pixel_checksum()! != baseline
-	send(mut editor, `0`, control, '')
+	send(mut editor, `0`, zoom, '')
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == baseline
 
-	for _ in 0 .. 2 { send(mut editor, `-`, control, '') }
+	for _ in 0 .. 2 { send(mut editor, `-`, zoom, '') }
 	editor.frame()!
 	assert editor.window.pixel_checksum()! != baseline
 	open_command_palette(mut editor, 'reset font size')

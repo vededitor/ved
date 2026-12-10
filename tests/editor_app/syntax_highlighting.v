@@ -965,11 +965,13 @@ fn check_code_folding(root &string) ! {
 	unfolded := editor.window.pixel_checksum()!
 	open_command_palette(mut editor, 'Toggle Fold')
 	send(mut editor, platform.key_enter, 0, '')
-	assert editor.is_folded(0) && editor.document().fold_ranges() == [editorapp.FoldRange{ first: 0, last: 4 }]
+	// As in Zed, the fold covers the braces' contents, so the closing line
+	// joins the first.
+	assert editor.is_folded(0) && editor.document().fold_ranges() == [editorapp.FoldRange{ first: 0, last: 5 }]
 	editor.frame()!
 	assert editor.window.pixel_checksum()! != unfolded
 	send(mut editor, platform.key_down, 0, '')
-	assert editor.document().position(editor.document().cursor).row == 5
+	assert editor.document().position(editor.document().cursor).row == 6
 	send(mut editor, platform.key_up, 0, '')
 	assert editor.document().position(editor.document().cursor).row == 0 && editor.is_folded(0)
 
@@ -981,12 +983,15 @@ fn check_code_folding(root &string) ! {
 	// Fold folds the innermost block around the caret.
 	open_command_palette(mut editor, 'Fold')
 	send(mut editor, platform.key_enter, 0, '')
-	assert editor.document().fold_ranges() == [editorapp.FoldRange{ first: 2, last: 3 }]
-	assert editor.document().position(editor.document().cursor).row == 2
+	// The caret the fold hides becomes a selection of the folded text,
+	// ending before the closing brace.
+	assert editor.document().fold_ranges() == [editorapp.FoldRange{ first: 2, last: 4 }]
+	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 4, column: 4 }
+	assert editor.document().selected_text() == '\n        b();\n    '
 	// Edits above a fold move it with its text.
 	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 1 })
 	send(mut editor, platform.key_enter, 0, '')
-	assert editor.document().fold_ranges() == [editorapp.FoldRange{ first: 3, last: 4 }]
+	assert editor.document().fold_ranges() == [editorapp.FoldRange{ first: 3, last: 5 }]
 	open_command_palette(mut editor, 'Unfold All')
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().fold_ranges().len == 0
