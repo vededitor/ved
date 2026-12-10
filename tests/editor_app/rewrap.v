@@ -54,5 +54,17 @@ fn check_rewrap(root &string) ! {
 	open_command_palette(mut prose, 'Rewrap')
 	send(mut prose, platform.key_enter, 0, '')
 	assert prose.document().text() == 'one two three\n\n- alpha beta\n- gamma\n'
+	// An edit refreshes the breadcrumbs' outline symbols, as Zed's
+	// Edited event does, even when the caret keeps its place.
+	mut fresh := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 359)!, 480, 359)!
+	fresh.go_to_location(editorapp.FileLocation{ line: 2, column: 1 })
+	fresh.frame()!
+	assert !fresh.breadcrumb_symbols_ready()
+	cursor := fresh.document().cursor
+	open_command_palette(mut fresh, 'Rewrap')
+	send(mut fresh, platform.key_enter, 0, '')
+	fresh.frame()!
+	assert fresh.document().cursor == cursor && fresh.document().text() == wrapped
+	assert fresh.breadcrumb_symbols_ready()
 	println('editor integration: Rewrap refills comments and Markdown paragraphs as Zed does')
 }

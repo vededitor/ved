@@ -95,13 +95,17 @@ pub fn (mut editor Editor) frame() ! {
 			if opened != current { editor.tabs[active].brackets_ready = true }
 		} else {
 			editor.tabs[active].first_selection = current
+			editor.tabs[active].opened_revision = editor.tabs[active].document.revision()
 			// Opening at a location selects it, as Zed's open does.
 			if current.start != 0 || current.end != 0 { editor.tabs[active].brackets_ready = true }
 		}
 	}
 	if !editor.tabs[active].symbols_ready {
 		if opened := editor.tabs[active].first_selection {
-			if opened != editor.tabs[active].document.selection_range() { editor.tabs[active].symbols_ready = true }
+			if opened != editor.tabs[active].document.selection_range()
+				|| editor.tabs[active].document.revision() != editor.tabs[active].opened_revision {
+				editor.tabs[active].symbols_ready = true
+			}
 		}
 	}
 	brackets := if editor.tabs[active].brackets_ready && editor.focused && !editor.project.focused && editor.prompt == .none {

@@ -158,6 +158,10 @@ fn (mut editor Editor) draw_toolbar() ! {
 const breadcrumb_gap = 4.0
 const breadcrumb_separator = '›'
 
+// breadcrumb_symbols_ready reports whether the breadcrumbs show the outline
+// items around the cursor yet, for tests.
+pub fn (editor &Editor) breadcrumb_symbols_ready() bool { return editor.tabs[editor.active_tab].symbols_ready }
+
 // draw_breadcrumb_symbols follows the file path with the outline items
 // around the cursor, as Zed's breadcrumbs do, each in the muted buffer font
 // with its syntax colors.
