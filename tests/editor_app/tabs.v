@@ -1535,6 +1535,20 @@ fn check_toolbar(root &string) ! {
 	assert editor.prompt == .none && editor.status.len == 0
 	editor.frame()!
 	assert editor.window.pixel_checksum()! == before
+	// Selection Controls opens Zed's menu below its button; its entries run
+	// the editor's commands.
+	selections_x := f64(editor.window.width) - 26 - 23 + 7
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: selections_x, y: y })!
+	assert editor.prompt == .selections_menu
+	editor.frame()!
+	send(mut editor, platform.key_down, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().selected_text() == 'plain\n'
+	send(mut editor, platform.key_home, platform.mod_control, '')
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: selections_x, y: y })!
+	for _ in 0 .. 6 { send(mut editor, platform.key_down, 0, '') }
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().selections().len == 2
 	println('editor integration: macOS toolbar opens Find and shows Markdown preview only for Markdown files')
 }
 

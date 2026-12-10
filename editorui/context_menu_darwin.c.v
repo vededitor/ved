@@ -52,6 +52,7 @@ enum ZedMenuEnable {
 	project_paste
 	project_undo
 	project_redo
+	selection
 }
 
 struct ZedMenuEntry {
@@ -92,6 +93,28 @@ const zed_document_menu = [
 	ZedMenuEntry{ item: zed_unavailable('Open in Terminal'), enable: .file },
 	ZedMenuEntry{ item: zed_unavailable('Copy Permalink to Line'), enable: .never },
 	ZedMenuEntry{ item: zed_unavailable('View File History'), enable: .never },
+]
+
+// The toolbar's Selection Controls menu from Zed's quick_action_bar.rs.
+// zed.v has no syntax-tree selections, diagnostics or Git hunks yet, and no
+// agent, whose entry Zed disables without a selection.
+const zed_selections_menu = [
+	ZedMenuEntry{ item: ContextMenuItem{ .select_all, 'Select All' }, shortcut: 'Cmd+A' },
+	ZedMenuEntry{ item: ContextMenuItem{ .select_next_occurrence, 'Select Next Occurrence' }, shortcut: 'Cmd+D' },
+	ZedMenuEntry{ item: zed_unavailable('Expand Selection'), shortcut: 'Ctrl+Shift+Right' },
+	ZedMenuEntry{ item: zed_unavailable('Shrink Selection'), shortcut: 'Ctrl+Shift+Left' },
+	ZedMenuEntry{ item: ContextMenuItem{ .add_cursor_above, 'Add Cursor Above' }, shortcut: 'Alt+Cmd+Up' },
+	ZedMenuEntry{ item: ContextMenuItem{ .add_cursor_below, 'Add Cursor Below' }, shortcut: 'Alt+Cmd+Down' },
+	ZedMenuEntry{ item: zed_unavailable('Add to Agent Thread'), shortcut: 'Cmd+>', separator: true, enable: .selection },
+	ZedMenuEntry{ item: ContextMenuItem{ .go_to_file_symbol, 'Go to Symbol' }, shortcut: 'Cmd+Shift+O', separator: true },
+	ZedMenuEntry{ item: ContextMenuItem{ .go_to_line, 'Go to Line/Column' }, shortcut: 'Ctrl+G' },
+	ZedMenuEntry{ item: zed_unavailable('Next Problem'), shortcut: 'F8', separator: true },
+	ZedMenuEntry{ item: zed_unavailable('Previous Problem'), shortcut: 'Shift+F8' },
+	ZedMenuEntry{ item: zed_unavailable('Next Hunk'), shortcut: 'Cmd+F8', separator: true, enable: .never },
+	ZedMenuEntry{ item: zed_unavailable('Previous Hunk'), shortcut: 'Cmd+Shift+F8', enable: .never },
+	ZedMenuEntry{ item: ContextMenuItem{ .move_lines_up, 'Move Line Up' }, shortcut: 'Alt+Up', separator: true },
+	ZedMenuEntry{ item: ContextMenuItem{ .move_lines_down, 'Move Line Down' }, shortcut: 'Alt+Down' },
+	ZedMenuEntry{ item: ContextMenuItem{ .duplicate_lines_down, 'Duplicate Selection' }, shortcut: 'Alt+Shift+Down' },
 ]
 
 // The tab's menu from Zed's pane.rs. Close shows no keybinding because its
@@ -152,13 +175,14 @@ const zed_project_menu = [
 
 // zed_menu_styled is whether the open menu has Zed's entries and style.
 fn (editor &Editor) zed_menu_styled() bool {
-	return editor.prompt in [.document_menu, .tab_menu, .project_menu]
+	return editor.prompt in [.document_menu, .tab_menu, .project_menu, .selections_menu]
 }
 
 fn (editor &Editor) zed_menu_table_len() int {
 	return match editor.prompt {
 		.tab_menu { zed_tab_menu.len }
 		.project_menu { zed_project_menu.len }
+		.selections_menu { zed_selections_menu.len }
 		else { zed_document_menu.len }
 	}
 }
@@ -167,6 +191,7 @@ fn (editor &Editor) zed_menu_table_entry(at int) &ZedMenuEntry {
 	return match editor.prompt {
 		.tab_menu { &zed_tab_menu[at] }
 		.project_menu { &zed_project_menu[at] }
+		.selections_menu { &zed_selections_menu[at] }
 		else { &zed_document_menu[at] }
 	}
 }
@@ -269,6 +294,7 @@ fn (editor &Editor) zed_menu_enabled(index int) bool {
 		.project_paste { editor.project_copy_source.entry.path.len > 0 }
 		.project_undo { editor.project.applied_changes > 0 }
 		.project_redo { editor.project.applied_changes < editor.project.changes.len }
+		.selection { document.has_selection() }
 	}
 	if !enabled { return false }
 	return editor.prompt != .document_menu || !document.read_only || entry.item.command !in [.cut, .paste]
@@ -326,6 +352,10 @@ fn (mut editor Editor) zed_menu_layout() !ZedMenuLayout {
 		if y + height > editor.height && y - height >= top_limit { y -= height }
 		x = fmax(0, fmin(x, editor.width - width))
 		y = fmax(top_limit, fmin(y, editor.height - height))
+	} else if editor.prompt == .selections_menu {
+		// The toolbar anchors the menu's top right corner below its button.
+		x = fmax(zed_menu_window_margin, fmin(editor.context_menu.x - width, editor.width - zed_menu_window_margin - width))
+		y = editor.context_menu.y
 	} else {
 		x = fmax(zed_menu_window_margin, fmin(editor.context_menu.x, editor.width - zed_menu_window_margin - width))
 		y = fmax(zed_menu_window_margin - title_bar_band, fmin(editor.context_menu.y,
@@ -501,4 +531,20 @@ fn (mut editor Editor) hover_zed_context_menu() {
 	index := editor.zed_menu_entry_at(editor.pointer_x, editor.pointer_y) or { return }
 	if index >= 0 && editor.context_menu_enabled(index) { editor.context_menu.selected = -1 }
 	editor.needs_redraw = true
+}
+
+// The Selection Controls menu's top right corner is 10 points right of its
+// button's bottom right corner, as Zed's popover lands.
+const selections_menu_right = 10.0
+
+// open_selections_menu opens Zed's Selection Controls menu below the
+// toolbar's button, which shows it open.
+fn (mut editor Editor) open_selections_menu() {
+	slot := 1
+	button_right := editor.toolbar_icon_x(slot) - 4 + 22
+	button_bottom := editor.toolbar_top() + toolbar_icon_top - 4 + 22
+	editor.mouse_selection = MouseSelection{}
+	editor.context_menu = ContextMenu{ x: button_right + selections_menu_right, y: button_bottom, selected: -1 }
+	editor.begin_prompt(.selections_menu, ''.to_owned())
+	editor.context_menu.selected = -1
 }

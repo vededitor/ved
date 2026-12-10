@@ -160,6 +160,11 @@ enum EditorCommand {
 	select_line
 	select_word
 	select_all
+	// Zed's Select Next Occurrence (Cmd+D) and Add Cursor Above and Below
+	// (Alt+Cmd+Up and Down), for the Selection Controls menu.
+	select_next_occurrence
+	add_cursor_above
+	add_cursor_below
 	copy
 	copy_and_trim
 	// A Zed action zed.v doesn't have yet, named by its menu item.
@@ -736,6 +741,8 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			editor.tabs[active].document.convert_base64(range, decode) or { editor.report(err.msg()) }
 		}
 		.select_all { editor.tabs[active].document.select_all() }
+		.select_next_occurrence { editor.select_next_occurrence()! }
+		.add_cursor_above, .add_cursor_below { editor.add_selection_vertically(command == .add_cursor_below)! }
 		.copy_path, .copy_relative_path {
 			editor.copy_path(command == .copy_relative_path) or { editor.report(err.msg()) }
 			return

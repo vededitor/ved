@@ -19,6 +19,8 @@ pub enum PromptKind {
 	project_menu
 	tab_menu
 	document_menu
+	// The toolbar's Selection Controls menu.
+	selections_menu
 	command_palette
 	tab_picker
 	tab_switcher

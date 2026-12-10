@@ -68,7 +68,13 @@ fn (mut editor Editor) click_toolbar(button ToolbarButton) ! {
 		}
 		.markdown_preview { editor.report('Markdown preview is not available yet.') }
 		.inline_assist { editor.report('Inline assist is not available.') }
-		.selections { editor.report('The selection menu is not available yet.') }
+		.selections {
+			$if macos {
+				editor.open_selections_menu()
+			} $else {
+				editor.report('The selection menu is not available yet.')
+			}
+		}
 		.settings { editor.report('Editor settings are not available yet.') }
 	}
 }
@@ -99,8 +105,10 @@ fn (mut editor Editor) draw_toolbar() ! {
 		icons := [editorplatform.UiIcon.filter, .cursor_i_beam, .zed_assistant, .magnifying_glass, .eye]
 		for slot, icon in icons {
 			if editor.toolbar_button(slot) == none { continue }
-			// The search button uses the accent color while the search bar is open.
-			if icon == .magnifying_glass && editor.search_bar_shown() {
+			// The search button uses the accent color while the search bar is
+			// open, and the selections button while its menu is.
+			if (icon == .magnifying_glass && editor.search_bar_shown())
+				|| (icon == .cursor_i_beam && editor.prompt == .selections_menu) {
 				editor.draw_icon_button(icon, editor.toolbar_icon_x(slot), top + toolbar_icon_top, tab_bar_icon_size,
 					editor.theme.accent, true)!
 				continue

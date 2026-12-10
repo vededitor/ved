@@ -138,8 +138,17 @@ The toolbar shows the file's path in the project as a breadcrumb, in
 14-point Lilex at x 12, with the muted text color. Zed's quick action icons
 are 14 points, 23 points apart, the last ending 12 points before the pane's
 right edge: Markdown preview (Markdown files only), Search, Inline Assist,
-Selections and Editor Settings. Search opens Find; the others report that
-they are not available yet.
+Selections and Editor Settings. Search opens Find. Selections opens Zed's
+Selection Controls menu, its top right corner 10 points right of the
+button's bottom right, with the icon in the accent color while it is open:
+Select All, Select Next Occurrence, Add Cursor Above and Below, Go to
+Symbol, Go to Line/Column, Move Line Up and Down and Duplicate Selection
+run as their shortcuts do, with Zed's keybindings beside them (arrows as
+icons). zed.v has no syntax-tree selection, diagnostics, Git hunks or
+agent yet, so Expand and Shrink Selection and Next and Previous Problem
+report that, Add to Agent Thread is disabled without a selection, and the
+hunk entries are disabled, as Zed's are without hunks. The others report
+that they are not available yet.
 
 On macOS, Find opens Zed's buffer search bar as a second toolbar row, 6
 points below the breadcrumbs and 32 points tall, which moves the text down

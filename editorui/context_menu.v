@@ -184,7 +184,7 @@ fn (mut editor Editor) begin_document_menu(x f64, y f64) {
 }
 
 fn (editor &Editor) is_context_menu() bool {
-	return editor.prompt in [.project_menu, .tab_menu, .document_menu]
+	return editor.prompt in [.project_menu, .tab_menu, .document_menu, .selections_menu]
 }
 
 fn (editor &Editor) context_menu_count() int {
@@ -459,7 +459,7 @@ fn (mut editor Editor) run_context_menu_item(index int) ! {
 		editor.reveal_in_finder(&path)
 		return
 	}
-	if kind == .document_menu {
+	if kind in [.document_menu, .selections_menu] {
 		editor.run_command(command)!
 		return
 	}
