@@ -1,0 +1,9 @@
+import predictionloadproject
+fn release(_ u64) {}
+fn consume(value predictionloadproject.OpenedBuffers) { assert value.buffers[0].buffer.get().id == 1 }
+fn main() {
+ owner := predictionloadproject.resource(1, release)
+ entry := predictionloadproject.OpenBuffer{path: 'file.v'.to_owned(), buffer: owner.clone()}
+ consume(predictionloadproject.OpenedBuffers{buffers: [entry]})
+ assert owner.strong_count() == 1
+}

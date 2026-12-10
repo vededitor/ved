@@ -1,0 +1,11 @@
+import highlightcache
+import sync.arc
+fn main() {
+ grammar := highlightcache.new_grammar(1, 1)
+ mut cache := highlightcache.new_chunk_cache()
+ input := highlightcache.ResolvedHighlights{sources: [highlightcache.SourceEntry{grammar: grammar.clone(), map_: highlightcache.HighlightMap{grammar_identity: 1, generation: 1}}], runs: arc.new([highlightcache.HighlightRun{start: 0, end: 3}])}
+ cache.insert(1, input)
+ assert grammar.strong_count() == 2
+ cache.clear()
+ assert grammar.strong_count() == 1
+}

@@ -1,0 +1,6 @@
+import cloudllmclient
+fn main() {
+ event := cloudllmclient.model_event('text'.to_owned())
+ _ := event.into_event() or { panic('missing') }
+ _ := event.into_event() or { panic('reused') }
+}

@@ -1,0 +1,7 @@
+import predictionloadproject
+fn consume(value predictionloadproject.Example) { assert value.state.len == 0 }
+fn main() {
+ value := predictionloadproject.Example{spec: predictionloadproject.Spec{cursor_path: 'file.v'.to_owned()}}
+ consume(value)
+ println(value.spec.cursor_path)
+}

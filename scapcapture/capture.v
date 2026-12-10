@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 // Source: crates/gpui/src/platform/scap_screen_capture.rs at 1ee5d079.
 module scapcapture
 

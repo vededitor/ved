@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: Apache-2.0
+module main
+import assetcache
+fn ignore(_ u64) {}
+fn notify(_ u64, _ u64) {}
+fn main() {
+ task := assetcache.Task{id: 1, cancel: ignore, release: ignore}
+ host := assetcache.notifier(assetcache.NotifyApi{id: 2, notify: notify, release: ignore})
+ cache, completion := assetcache.new_cached_load[string](task, host)
+ assert completion.publish('done')
+ assert cache.get() != none
+ second, _ := assetcache.new_cached_load[string](task, assetcache.notifier(assetcache.NotifyApi{id: 2, notify: notify, release: ignore}))
+ assert second.get() == none
+}

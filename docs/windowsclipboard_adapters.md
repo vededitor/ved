@@ -1,0 +1,15 @@
+# Rank 824: Windows clipboard ownership translation
+
+Source: `crates/gpui_windows/src/clipboard.rs` at `1ee5d079e0c70319134f3579db345be210b808bb` (Apache-2.0). All 23 production functions and nine comment tokens are mapped. The test-only raw clipboard reader is excluded by the ranking's production scope.
+
+`Clipboard` owns a real `sync.arc.Arc[NativeApi]`; guards and locked globals retain that owner. `ClipboardGuard.drop` closes the clipboard; `LockedGlobal.drop` unlocks exactly once. `LockedGlobal.as_bytes` returns a named-lifetime borrow of its owned read snapshot. Returning that borrow after the lock owner dies is an ownership error.
+
+`GlobalAllocation` uniquely owns a new movable allocation. Lock/copy/set failures release it. A successful `set_data` transfers ownership to Windows and disables local free. Decoded image resources have `Drop` cleanup on success and encoding failure. The source's synchronous `FnMut` filename callback becomes an exclusive mutable `FileNameSink`, so names move into a collector without moving the collector into a closure.
+
+The ui2 Windows host supplies actual Win32 calls, image codecs and sibling hash functions through typed `NativeApi` callbacks. Defaults fail explicitly. The adapter's `lock_read` returns an independent byte snapshot and a native locked-pointer token; the lock remains active until `LockedGlobal` drops. File queries receive that token. `format_name` should emulate a zero-filled 64-word Win32 name buffer. Allocation callbacks must use movable global allocations and distinguish ownership transfer from failure.
+
+Registered names deliberately preserve GPUI's existing clipboard protocol for interoperability. Names are resolved once for each `Clipboard` instance; Win32 registration returns the same process-independent identifier for repeated names. This replaces Rust's process-wide `LazyLock` without changing protocol IDs. The host must provide the existing `ClipboardString::text_hash` and `gpui::hash(Vec<u8>)` algorithms; these belong to other modules, and fixture hashes are only test doubles. Windows byte order is little endian.
+
+The translation preserves Unicode NUL/CRLF handling, metadata hash validation, preferred first text/image/files entries, image format mapping and PNG fallback, DIB headers/palettes/bitfields, strict dragged-filename UTF-16 and lossy clipboard UTF-16. Native Windows calls are not executed by Linux module tests. Focused tests verify guard cleanup, successful and failed global ownership transfer, decoded-image release and each pure conversion branch. Imported fixtures prove both move rejection and rejection of a borrow escaping a lock owner.
+
+On unmodified V `c5e0272`, generated method bodies omitted automatic cleanup for owned local guard values. Thin method wrappers now forward to free functions, where the compiler emits their normal ownership cleanup. This changes no source branch or native release policy; lifecycle tests assert both success and error paths. The compiler and ownership mode remain unchanged.

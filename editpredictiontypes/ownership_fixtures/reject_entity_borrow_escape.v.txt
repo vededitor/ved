@@ -1,0 +1,7 @@
+import editpredictiontypes
+fn release_fixture(_ u64) {}
+fn escaped['a]() &'a editpredictiontypes.NativeLease {
+ buffer := editpredictiontypes.new_buffer_entity(1, release_fixture)
+ return buffer.owner.get()
+}
+fn main() { println(escaped().id) }

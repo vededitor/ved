@@ -31,48 +31,48 @@
       "production_comments": 24,
       "production_lines": 325,
       "file_sha256": {
-        "scapcapture/capture.v": "439476d05a41f4d9080e3c26060c1739cbaa110daccb52342b02e963682f022d",
-        "scapcapture/capture_test.v": "b18505188954622e9cd07fbf2c4125575b883e828563e9db66807bb6563cdbaa",
-        "scapcapture/ownership_fixtures/moved_capturer.v.txt": "aba26d5936aa378b522ba93551253f357514c762ef3aee6ea1994b070cdaa4d6",
-        "scapcapture/ownership_fixtures/positive.v.txt": "2aaa96480245960204e2c88e78098de4c325c866439c0ab0181c57f6ac2809dd",
-        "scapcapture/source_comments.v": "499fc405a1fde4c8440411cd1db4a570ab5bc9f0f3779af0c506cf426962f571"
+        "scapcapture/capture.v": "b1f08de9166d863b60d05dc29b709e761ce55c99b6a1ea65c966f14c1de7507f",
+        "scapcapture/capture_test.v": "cd0db977acb9c7499ce39ccd32d0fe0669d4d25cf8dca38f8db8634bd90a6bd7",
+        "scapcapture/ownership_fixtures/moved_capturer.v.txt": "487d0c0779fc9742e5b5717545bdbf050b9b9e0229af0dc378c578239f5f7131",
+        "scapcapture/ownership_fixtures/positive.v.txt": "82b506519505fc89d896ee138cd9e8aae22d93e43d04690cead9edcef04dbbb3",
+        "scapcapture/source_comments.v": "a505a34cc91cd9be08c1c6e4ea9c25339f7c29251047747674495ac156c2707c"
       },
       "checks": [
         {
           "label": "scapcapture_production",
           "exit_code": 0,
-          "seconds": 5.222,
+          "seconds": 4.288,
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
           "label": "scapcapture_capture_test_compile",
           "exit_code": 0,
-          "seconds": 4.561,
+          "seconds": 3.668,
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
           "label": "scapcapture_capture_test_run",
           "exit_code": 0,
-          "seconds": 0.002,
+          "seconds": 0.006,
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
           "label": "scapcapture_moved_capturer_compile",
           "exit_code": 1,
-          "seconds": 1.444,
-          "log_sha256": "6ae9bd886789f289d07de546c09dabf9d8d6c668491ca497a8a6bb0f45c0f0f5",
-          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/scapcapture/scapcapture_moved_capturer.v:11:10: error: use of moved value: `capturer`; move occurs because `capturer` has type `scapcapture.Capturer`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+          "seconds": 0.323,
+          "log_sha256": "050bc920aa2d666ba6b9c077c6cb25931036604b768caf46551c392338e8077a",
+          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/scapcapture/scapcapture_moved_capturer.v:12:10: error: use of moved value: `capturer`; move occurs because `capturer` has type `scapcapture.Capturer`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
         },
         {
           "label": "scapcapture_positive_compile",
           "exit_code": 0,
-          "seconds": 5.619,
+          "seconds": 3.705,
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
           "label": "scapcapture_positive_run",
           "exit_code": 0,
-          "seconds": 0.003,
+          "seconds": 0.005,
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         }
       ],

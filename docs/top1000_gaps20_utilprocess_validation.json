@@ -31,24 +31,24 @@
       "production_comments": 43,
       "production_lines": 235,
       "file_sha256": {
-        "utilprocess/ownership_fixtures/escaped_process.v.txt": "96906a29348022b4978946f55aedec8d62c8ced6d189641a601aec891cd507c4",
-        "utilprocess/ownership_fixtures/moved_job.v.txt": "8cd107e7831de1d87a1ff856a8e2de9a03b0e7f84ee68b2b89c4f4747c353efd",
-        "utilprocess/ownership_fixtures/positive.v.txt": "95f5d4bfa2803cffdeaaa2fb624f60ee101b6b940b0d58f91267fa656e63e23c",
-        "utilprocess/process.v": "2f392f6fd844eb059fffa0b65c8a6b351d8891a7248b0c74e661475ec11e3b31",
-        "utilprocess/process_test.v": "b0ad1ac7bcd157fd74b9985b44ad6ea6897b4d64e1ddce25d48af5c5f6e29e36",
-        "utilprocess/source_comments.v": "dce91b02c5090b62f223bc8e241fc6ea298fe8211a7ca8532285f1d416607bee"
+        "utilprocess/ownership_fixtures/escaped_process.v.txt": "a835972e82c4be91d902e6ebc5b9e216dd8003fefbb5989d2a4d58bfb62bb11a",
+        "utilprocess/ownership_fixtures/moved_job.v.txt": "3d36e5f169d42a5b0ad6dad7c5666d57218892535a92e22963286176662eef1d",
+        "utilprocess/ownership_fixtures/positive.v.txt": "f6e466b2f9c6938a2324a6abe3616f14fa6007f72af78a70fb2c9ee80e8ac84b",
+        "utilprocess/process.v": "650155dba5f0abf9d0048d8edd76e409576d6ff8bba78dccfbc0f548d8094d1a",
+        "utilprocess/process_test.v": "54ea2d9b8c1a0c86606bd9155ccc8a524c5686b06ee2d5be0e55d610ff3541a8",
+        "utilprocess/source_comments.v": "1d11ec3bcb5f4f205ebaa089405ce9d0bae2d414270fc9a94fdb08135788461d"
       },
       "checks": [
         {
           "label": "utilprocess_production",
           "exit_code": 0,
-          "seconds": 3.293,
+          "seconds": 4.074,
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
           "label": "utilprocess_process_test_compile",
           "exit_code": 0,
-          "seconds": 3.059,
+          "seconds": 2.915,
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
@@ -60,27 +60,27 @@
         {
           "label": "utilprocess_escaped_process_compile",
           "exit_code": 1,
-          "seconds": 0.307,
-          "log_sha256": "f010b5744eaa0d3f6b84d8f1f490c4957ecb638c1fb7b16728ac8836565fb8ad",
-          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/utilprocess/utilprocess_escaped_process.v:6:9: error: cannot return a reference to local storage `child`"
+          "seconds": 0.326,
+          "log_sha256": "d876e165a907da610042e2f610ef169f62c4cd351bc6b641af3740a2d654ca2f",
+          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/utilprocess/utilprocess_escaped_process.v:7:9: error: cannot return a reference to local storage `child`"
         },
         {
           "label": "utilprocess_moved_job_compile",
           "exit_code": 1,
-          "seconds": 0.363,
-          "log_sha256": "77361be3613b204ac59f2ec3d00d6b248227b04647286eeac8fe0268463f36fb",
-          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/utilprocess/utilprocess_moved_job.v:10:10: error: use of moved value: `job`; move occurs because `job` has type `utilprocess.JobObject`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+          "seconds": 0.658,
+          "log_sha256": "89bf762ea9f74f48beb14faedbd0ab3f427352ca9870a50cf014e6dfb1220099",
+          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/utilprocess/utilprocess_moved_job.v:11:10: error: use of moved value: `job`; move occurs because `job` has type `utilprocess.JobObject`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
         },
         {
           "label": "utilprocess_positive_compile",
           "exit_code": 0,
-          "seconds": 2.727,
+          "seconds": 3.414,
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
           "label": "utilprocess_positive_run",
           "exit_code": 0,
-          "seconds": 0.003,
+          "seconds": 0.002,
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         }
       ],

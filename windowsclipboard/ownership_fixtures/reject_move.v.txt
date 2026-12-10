@@ -1,0 +1,7 @@
+import windowsclipboard
+fn consume(item windowsclipboard.ClipboardItem) { assert item.entries.len == 0 }
+fn main() {
+ item := windowsclipboard.ClipboardItem{}
+ consume(item)
+ println(item.entries.len)
+}

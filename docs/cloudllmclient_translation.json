@@ -1,0 +1,288 @@
+{
+  "module": "cloudllmclient",
+  "rank": 818,
+  "source_path": "crates/cloud_llm_client/src/cloud_llm_client.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "3173463b8ffc271caac7bcb743061e12a5125298",
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 365
+    }
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl FromStr for UsageLimit",
+      "rust": "from_str",
+      "source_line": 76,
+      "file": "cloudllmclient/client.v",
+      "symbols": [
+        "usage_limit_from_str"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> CompletionEvent<T>",
+      "rust": "into_status",
+      "source_line": 259,
+      "file": "cloudllmclient/client.v",
+      "symbols": [
+        "into_status"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> CompletionEvent<T>",
+      "rust": "into_event",
+      "source_line": 266,
+      "file": "cloudllmclient/client.v",
+      "symbols": [
+        "into_event"
+      ]
+    },
+    {
+      "rust_owner": "impl std::fmt::Display for LanguageModelId",
+      "rust": "fmt",
+      "source_line": 295,
+      "file": "cloudllmclient/client.v",
+      "symbols": [
+        "str"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 14,
+      "text": "/// The name of the header used to indicate which version of Zed the client is running.",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 17,
+      "text": "/// The name of the header used to indicate which edit prediction experiment should be used.",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 20,
+      "text": "/// The name of the header used to indicate when a request failed due to an",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 21,
+      "text": "/// expired LLM token.",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 22,
+      "text": "///",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 23,
+      "text": "/// The client may use this as a signal to refresh the token.",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 26,
+      "text": "/// The name of the header used to indicate when a request failed due to an outdated LLM token.",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 27,
+      "text": "///",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 28,
+      "text": "/// A token is considered \"outdated\" when we can't parse the claims (e.g., after adding a new required claim).",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 29,
+      "text": "///",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 30,
+      "text": "/// This is distinct from [`EXPIRED_LLM_TOKEN_HEADER_NAME`] which indicates the token's time-based validity has passed.",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 31,
+      "text": "/// An outdated token means the token's structure is incompatible with the current server expectations.",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 34,
+      "text": "/// The name of the header used to indicate the usage limit for edit predictions.",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 37,
+      "text": "/// The name of the header used to indicate the usage amount for edit predictions.",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 42,
+      "text": "/// The name of the header used to indicate the minimum required Zed version.",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 43,
+      "text": "///",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 44,
+      "text": "/// This can be used to force a Zed upgrade in order to continue communicating",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 45,
+      "text": "/// with the LLM service.",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 48,
+      "text": "/// The name of the header used by the client to indicate to the server that it supports receiving status messages.",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 52,
+      "text": "/// The name of the header used by the client to indicate to the server that it supports receiving a \"stream_ended\" request completion status.",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 56,
+      "text": "/// The name of the header used by the server to indicate to the client that it supports sending status messages.",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 60,
+      "text": "/// The name of the header used by the client to indicate that it supports receiving xAI models.",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 63,
+      "text": "/// The maximum number of edit predictions that can be rejected per request.",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 107,
+      "text": "/// Whether the user provided consent for sampling this interaction.",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 112,
+      "text": "/// Info about the git repository state, only present when can_collect_data is true.",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 115,
+      "text": "/// The trigger for this request.",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 145,
+      "text": "/// SHA of git HEAD commit at time of prediction.",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 148,
+      "text": "/// URL of the remote called `origin`.",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 151,
+      "text": "/// URL of the remote called `upstream`.",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 198,
+      "text": "/// New requests were triggered before this one completed",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 200,
+      "text": "/// No edits returned",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 202,
+      "text": "/// Edits returned, but none remained after interpolation",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 204,
+      "text": "/// Edits returned, but could not be interpolated after buffer changes",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 206,
+      "text": "/// A patch was returned, but could not be applied to the buffer",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 208,
+      "text": "/// The new prediction was preferred over the current one",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 210,
+      "text": "/// The current prediction was preferred over the new one",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 212,
+      "text": "/// The current prediction was discarded",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 215,
+      "text": "/// The current prediction was explicitly rejected by the user",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 242,
+      "text": "/// Retry duration in seconds.",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 245,
+      "text": "/// The cloud sends a StreamEnded message when the stream from the LLM provider finishes.",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 313,
+      "text": "/// Whether thinking can be turned off entirely for this model, allowing",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 314,
+      "text": "/// clients to offer an \"off\" choice alongside `supported_effort_levels`.",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 315,
+      "text": "/// Some models (e.g. Claude Fable 5) always think and cannot honor an",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 316,
+      "text": "/// \"off\" request. Only meaningful when `supports_thinking` is `true`.",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 326,
+      "text": "/// Only used by OpenAI and xAI.",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 341,
+      "text": "/// Overrides the model-level `supports_disabling_thinking` capability for",
+      "file": "cloudllmclient/source_comments.v"
+    },
+    {
+      "source_line": 342,
+      "text": "/// this effort level when present.",
+      "file": "cloudllmclient/source_comments.v"
+    }
+  ]
+}

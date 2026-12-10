@@ -1,0 +1,106 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c5e0272",
+    "revision": "c5e0272babe8d4f2fba14b627c2c889b7be4d6da",
+    "upstream_modified": false,
+    "executable_sha256": "73eaf8778ed897d31a80a1ec114026027bc4eb5a4325b5d86c8bf66544a9fb64"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 620,
+      "module": "remotemock",
+      "source_path": "crates/remote/src/transport/mock.rs",
+      "source_blob": "bd0e0b9251d778e27aea2c49aa8147240a1b4100",
+      "production_functions": 31,
+      "production_comments": 71,
+      "production_lines": 533,
+      "file_sha256": {
+        "remotemock/channels.v": "832bda7b4d83f766b9f5704af49b87594532cb57052a06dc5357a69ad2c7a2a8",
+        "remotemock/mock.v": "8e81e14289ec1c599ecb2520a88b85b5ccfa3b68715fc1bccf067fd2cb7511e4",
+        "remotemock/mock_lock.h": "3c5bfe4130ab07f5286461f967feeff99f49372a6b8eca59168e6e4860cf3daf",
+        "remotemock/mock_test.v": "efd23b0afc0584cb684e76cd333d13100cb5191a92b64373d9700419a029227f",
+        "remotemock/ownership_fixtures/moved_options.v.txt": "6a9d973ce623a154b5d2d2d8642ac35a98852b528feec6719c4ef5af794f5c75",
+        "remotemock/ownership_fixtures/moved_receiver.v.txt": "eb9c21562eee2de80715a973fdf6ebdb0cfbfd059ad67fb36ed22258da85f439",
+        "remotemock/ownership_fixtures/positive.v.txt": "bcffb8c586dc382612a88f33ef64b0a44b6bc99539d61affbd250758212c9547",
+        "remotemock/proxy.v": "2dc9e6baa6aca06b081f2f3f4ddca08839cec635e9954b19379f46ad38cb42ff",
+        "remotemock/source_comments.v": "48a34a5cc6eeb87e3d71220b807bdd2b77f5804c455072bff58e73795f6e5fca"
+      },
+      "checks": [
+        {
+          "label": "remotemock_production",
+          "exit_code": 0,
+          "seconds": 3.858,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "remotemock_mock_test_compile",
+          "exit_code": 0,
+          "seconds": 4.597,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "remotemock_mock_test_run",
+          "exit_code": 0,
+          "seconds": 0.021,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "remotemock_moved_options_compile",
+          "exit_code": 1,
+          "seconds": 0.388,
+          "log_sha256": "72b6e0cbe88db86b79e6d92e357bd48d34991d701840f9696c71a380d6de121a",
+          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/remotemock/remotemock_moved_options.v:7:10: error: use of moved value: `options`; move occurs because `options` has type `remotemock.MockConnectionOptions`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "remotemock_moved_receiver_compile",
+          "exit_code": 1,
+          "seconds": 0.387,
+          "log_sha256": "cc2419bf34569b8302657154d4c8198a7eaa53aec7a2d09f004444220f894bdf",
+          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/remotemock/remotemock_moved_receiver.v:7:10: error: use of moved value: `receiver`; move occurs because `receiver` has type `remotemock.Receiver`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "remotemock_positive_compile",
+          "exit_code": 0,
+          "seconds": 3.14,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "remotemock_positive_run",
+          "exit_code": 0,
+          "seconds": 0.004,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 6,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_gaps20.py": "b731c77642d6344742ec69d2944aba0c08464f43a1a44b406275041288d4cbd6",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_gaps20_selection.json": "995bc87d562bb75105cb333724cbf76e5861966947954904dc08c502bea30bd6",
+    "docs/remotemock_translation.json": "1668e158d9f342396ffed0b2a46c70480cd847f2f59e97a78bf7fddb890a3a40"
+  }
+}

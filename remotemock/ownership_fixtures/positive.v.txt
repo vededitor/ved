@@ -1,0 +1,10 @@
+module main
+import remotemock
+fn main() {
+ sender, receiver := remotemock.channel(0)
+ sender.send(remotemock.Envelope{id: 1, payload: [u8(2)]}) or { panic(err) }
+ sender.send(remotemock.Envelope{id: 3, payload: [u8(4)]}) or { panic(err) }
+ assert receiver.poll().message.id == 1
+ assert receiver.poll().message.id == 3
+ assert !receiver.poll().ready
+}

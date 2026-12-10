@@ -1,0 +1,7 @@
+import highlightcache
+fn main() {
+ input := highlightcache.ResolvedHighlights{}
+ mut cache := highlightcache.new_chunk_cache()
+ cache.insert(1, input)
+ println(input.cost_bytes())
+}

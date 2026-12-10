@@ -1,0 +1,8 @@
+module main
+import remotemock
+fn consume(options remotemock.MockConnectionOptions) { assert options.id == 1 }
+fn main() {
+ options := remotemock.MockConnectionOptions{id: 1}
+ consume(options)
+ consume(options)
+}

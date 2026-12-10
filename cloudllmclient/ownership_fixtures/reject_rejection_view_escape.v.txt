@@ -1,0 +1,9 @@
+import cloudllmclient
+fn escaped_view['a]() &'a []cloudllmclient.EditPredictionRejection {
+ view := cloudllmclient.new_rejections_ref([cloudllmclient.EditPredictionRejection{request_id: 'id', was_shown: false}])
+ return view.rejections.get()
+}
+fn main() {
+ view := escaped_view()
+ println(view.len)
+}

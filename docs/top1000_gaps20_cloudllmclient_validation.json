@@ -1,0 +1,104 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c5e0272",
+    "revision": "c5e0272babe8d4f2fba14b627c2c889b7be4d6da",
+    "upstream_modified": false,
+    "executable_sha256": "73eaf8778ed897d31a80a1ec114026027bc4eb5a4325b5d86c8bf66544a9fb64"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 818,
+      "module": "cloudllmclient",
+      "source_path": "crates/cloud_llm_client/src/cloud_llm_client.rs",
+      "source_blob": "3173463b8ffc271caac7bcb743061e12a5125298",
+      "production_functions": 4,
+      "production_comments": 47,
+      "production_lines": 365,
+      "file_sha256": {
+        "cloudllmclient/client.v": "bb827e480c1a7a865e8e787bb927605459c03704422b749b6ea9e1af29bd9faa",
+        "cloudllmclient/client_test.v": "3964b6a63347e369685d989b85da024d892eb87dbeaae061e6e80feb4d306667",
+        "cloudllmclient/constants.v": "101df78e2b0265e1f053c65b3e65d572adf394831597c906d852421ce082ce37",
+        "cloudllmclient/ownership_fixtures/positive_shared_model.v.txt": "0658b883ed5b45bbacabc5e90b5da1cd6c7b4db9d778d73938f71c417d733cd3",
+        "cloudllmclient/ownership_fixtures/reject_consumed_event.v.txt": "0ce01a4fe1388804ce4cf7745d39c5057b8e658bcd12c6e871dee715efe22e6e",
+        "cloudllmclient/ownership_fixtures/reject_rejection_view_escape.v.txt": "0bfbef411425d5220d824c14f0458226c4020a88d41cc7418445cf0ebb9bc7b3",
+        "cloudllmclient/source_comments.v": "0dc992dddd0b7bf6486ad8a5a801c134a44426557bd1c55d35e39413ddf9b9b1"
+      },
+      "checks": [
+        {
+          "label": "cloudllmclient_production",
+          "exit_code": 0,
+          "seconds": 8.732,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "cloudllmclient_client_test_compile",
+          "exit_code": 0,
+          "seconds": 7.447,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "cloudllmclient_client_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "cloudllmclient_positive_shared_model_compile",
+          "exit_code": 0,
+          "seconds": 8.412,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "cloudllmclient_positive_shared_model_run",
+          "exit_code": 0,
+          "seconds": 0.004,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "cloudllmclient_reject_consumed_event_compile",
+          "exit_code": 1,
+          "seconds": 1.076,
+          "log_sha256": "fd362786f1d5a4314cbf4760e6f075998246fbc67e3a024d5608fe148c7db0aa",
+          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/cloudllmclient/cloudllmclient_reject_consumed_event.v:5:7: error: use of moved value: `event.value`; move occurs because `event.value` has type `string`, which does not implement `Copy`; value moved into function `cloudllmclient.CompletionEvent[T].into_event`; consider cloning the value"
+        },
+        {
+          "label": "cloudllmclient_reject_rejection_view_escape_compile",
+          "exit_code": 1,
+          "seconds": 1.599,
+          "log_sha256": "1c89811f12b4d099d25851683977e66e1db70713a3e82fbfc1385e05b6d0a71c",
+          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/cloudllmclient/cloudllmclient_reject_rejection_view_escape.v:4:9: error: cannot return a reference to local storage `view`"
+        }
+      ],
+      "behavior_groups": 9,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_gaps20.py": "b731c77642d6344742ec69d2944aba0c08464f43a1a44b406275041288d4cbd6",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_gaps20_selection.json": "995bc87d562bb75105cb333724cbf76e5861966947954904dc08c502bea30bd6",
+    "docs/cloudllmclient_translation.json": "efe200928868d4ffda73a3e4b18142219b6513fe3a55a7133f2206ec4f30f364"
+  }
+}

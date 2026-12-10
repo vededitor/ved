@@ -1,0 +1,7 @@
+import predictionloadproject
+fn release(_ u64) {}
+fn escape() &predictionloadproject.Resource {
+ value := predictionloadproject.resource(1, release)
+ return value.get()
+}
+fn main() { println(escape().id) }

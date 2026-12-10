@@ -1,0 +1,105 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c5e0272",
+    "revision": "c5e0272babe8d4f2fba14b627c2c889b7be4d6da",
+    "upstream_modified": false,
+    "executable_sha256": "73eaf8778ed897d31a80a1ec114026027bc4eb5a4325b5d86c8bf66544a9fb64"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 835,
+      "module": "acpruntime",
+      "source_path": "crates/agent_servers/src/acp/runtime.rs",
+      "source_blob": "d5d378229abf38752c6f85c2dcd7c2ca3b53398b",
+      "production_functions": 11,
+      "production_comments": 4,
+      "production_lines": 191,
+      "file_sha256": {
+        "acpruntime/README.md": "8330ab08524b5bd7845c469446d381a607ea7813bcb3a282c1f0adb4e5b3c75e",
+        "acpruntime/missing.v": "ce100f9031eb18dee8f780b5f3ecc0ef3d289c1cf7befe13429d50f07744d82e",
+        "acpruntime/ownership_fixtures/positive.v.txt": "98bd6ecb0a5271683205aaba30ae49e5b8a0732414acd8797cb4204f86bd3947",
+        "acpruntime/ownership_fixtures/reject_borrow.v.txt": "e6976a6d27c4c02fab6aa14738e7a0bef55ddd9f91663287b2e968842b5e1489",
+        "acpruntime/ownership_fixtures/reject_move.v.txt": "2d51d754ed4c8ddaff9f1751d0bc85deaa89232cd7549fbd31215629db34980a",
+        "acpruntime/runtime.v": "230694c9734579d8c8735eee10c2042ab19e35e79000292902854ea1e7f8683b",
+        "acpruntime/runtime_test.v": "7f9c6c0d387bbac3bb9e57218d56551562fdc98a2047afb3f5bcc5f2bae9816d",
+        "acpruntime/source_comments.v": "d70d590c097360350896d4c7e01cd4869191b15b84771e50dbba4f64ec1c846b"
+      },
+      "checks": [
+        {
+          "label": "acpruntime_production",
+          "exit_code": 0,
+          "seconds": 3.594,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "acpruntime_runtime_test_compile",
+          "exit_code": 0,
+          "seconds": 2.987,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "acpruntime_runtime_test_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "acpruntime_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.318,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "acpruntime_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "acpruntime_reject_borrow_compile",
+          "exit_code": 1,
+          "seconds": 0.312,
+          "log_sha256": "51ff83a76fcfcccb47f25f424496ea2c06bc52337619df0acf2e17e1a675b940",
+          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/acpruntime/acpruntime_reject_borrow.v:5:9: error: cannot return a reference to local storage `value`"
+        },
+        {
+          "label": "acpruntime_reject_move_compile",
+          "exit_code": 1,
+          "seconds": 0.525,
+          "log_sha256": "eb39c2389bd5272e1571d293694e75f86cfa39396cfec3f0713e5771087e7d3a",
+          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/acpruntime/acpruntime_reject_move.v:7:10: error: use of moved value: `value.owner`; move occurs because `value.owner` has type `arc.Arc[acpruntime.Resource]`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_gaps20.py": "b731c77642d6344742ec69d2944aba0c08464f43a1a44b406275041288d4cbd6",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_gaps20_selection.json": "995bc87d562bb75105cb333724cbf76e5861966947954904dc08c502bea30bd6",
+    "docs/acpruntime_translation.json": "f6906ccbf414e2a227d74e70633ea3703c962ae8d588fb1598051e94c99a8f1a"
+  }
+}

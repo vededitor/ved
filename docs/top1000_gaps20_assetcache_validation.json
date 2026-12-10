@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c5e0272",
+    "revision": "c5e0272babe8d4f2fba14b627c2c889b7be4d6da",
+    "upstream_modified": false,
+    "executable_sha256": "73eaf8778ed897d31a80a1ec114026027bc4eb5a4325b5d86c8bf66544a9fb64"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 884,
+      "module": "assetcache",
+      "source_path": "crates/gpui/src/asset_cache.rs",
+      "source_blob": "4c7bee1207632edd94252c5dabbcc9d6f8a24c70",
+      "production_functions": 9,
+      "production_comments": 11,
+      "production_lines": 142,
+      "file_sha256": {
+        "assetcache/cache.v": "9749f1e8353ed22217bfd9001a7d32f3207e01edb297a6ab7bab61d9f27acdb1",
+        "assetcache/cache_test.v": "6d00579d523c8dcf86ba4aa77f1f443409c285069f8ea2b747e209ee7b879586",
+        "assetcache/ownership_fixtures/moved_task.v.txt": "959a5ee0cea4db8a02f255ef93f7d5554090072d8e4fbf448a5370da6a378695",
+        "assetcache/ownership_fixtures/positive.v.txt": "b819a930756beb0b17fa6f1eada4edb4eb20b6d659af7f169e0b19ef1d416766",
+        "assetcache/source_comments.v": "1d77e5058c1c84fb480e1c2376ef26b0ca9625ba625b05dc19c8d3839c2129e7"
+      },
+      "checks": [
+        {
+          "label": "assetcache_production",
+          "exit_code": 0,
+          "seconds": 6.031,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "assetcache_cache_test_compile",
+          "exit_code": 0,
+          "seconds": 3.484,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "assetcache_cache_test_run",
+          "exit_code": 0,
+          "seconds": 0.013,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "assetcache_moved_task_compile",
+          "exit_code": 1,
+          "seconds": 0.363,
+          "log_sha256": "c17f3f6128f9c9eaf8e0215cbc7fff6ab4aa4eae03649f3397ada11d6bc18754",
+          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/assetcache/assetcache_moved_task.v:12:50: error: use of moved value: `task`; move occurs because `task` has type `assetcache.Task`, which does not implement `Copy`; value moved into function `assetcache.new_cached_load`; consider cloning the value"
+        },
+        {
+          "label": "assetcache_positive_compile",
+          "exit_code": 0,
+          "seconds": 3.161,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "assetcache_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_gaps20.py": "b731c77642d6344742ec69d2944aba0c08464f43a1a44b406275041288d4cbd6",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_gaps20_selection.json": "995bc87d562bb75105cb333724cbf76e5861966947954904dc08c502bea30bd6",
+    "docs/assetcache_translation.json": "9d96504df42005451f98b780916ed8b41e1156cd21a8c57c8579113a12e1568f"
+  }
+}

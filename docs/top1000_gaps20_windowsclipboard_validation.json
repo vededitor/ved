@@ -1,0 +1,104 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c5e0272",
+    "revision": "c5e0272babe8d4f2fba14b627c2c889b7be4d6da",
+    "upstream_modified": false,
+    "executable_sha256": "73eaf8778ed897d31a80a1ec114026027bc4eb5a4325b5d86c8bf66544a9fb64"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 824,
+      "module": "windowsclipboard",
+      "source_path": "crates/gpui_windows/src/clipboard.rs",
+      "source_blob": "efbc16f6374f8e46cfb519f0b8cb36c9dee44bc4",
+      "production_functions": 23,
+      "production_comments": 9,
+      "production_lines": 402,
+      "file_sha256": {
+        "windowsclipboard/clipboard.v": "f66064d983da15579b23a3efa4898dfd8e75d86b913d4d6440b20d449a4341fc",
+        "windowsclipboard/clipboard_test.v": "5a96c1ff26aaaad7490fdf28d9674747f26397c1236ba7a77fdb65687928b900",
+        "windowsclipboard/missing.v": "03bb34b8f73d7007d8a6e52de919304f975b892675a7d83c1dbcbc0e86fa9aa0",
+        "windowsclipboard/ownership_fixtures/positive.v.txt": "6a4357d9b4a403decb93463dfa4efee6b2ead5edaa7d1dc8eaddd9fb8012719b",
+        "windowsclipboard/ownership_fixtures/reject_borrow.v.txt": "43b04ee577a98b2d4d83c1c2dc41554c11f5582eb078116847d083385ffa36b0",
+        "windowsclipboard/ownership_fixtures/reject_move.v.txt": "c004f362ccf4d75f352f5c7e158ece337f8d652589bdac785a4493979a0a0738",
+        "windowsclipboard/source_comments.v": "6bd29e116fe26b101648ecfc6256f04752c6b890b694509038b05e824895d5db"
+      },
+      "checks": [
+        {
+          "label": "windowsclipboard_production",
+          "exit_code": 0,
+          "seconds": 3.25,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "windowsclipboard_clipboard_test_compile",
+          "exit_code": 0,
+          "seconds": 2.442,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "windowsclipboard_clipboard_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "windowsclipboard_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.327,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "windowsclipboard_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "windowsclipboard_reject_borrow_compile",
+          "exit_code": 1,
+          "seconds": 0.302,
+          "log_sha256": "93427f78f5c2acf95292b8fa83721ea2bc204458ad5f0ffcf5ef76ac1c11b220",
+          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/windowsclipboard/windowsclipboard_reject_borrow.v:4:9: error: cannot return a reference to local storage `locked`"
+        },
+        {
+          "label": "windowsclipboard_reject_move_compile",
+          "exit_code": 1,
+          "seconds": 0.274,
+          "log_sha256": "b692619906f9c651dd7f219fe38fcdb8998deea719b0ef832544cbef24ff2e3c",
+          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/windowsclipboard/windowsclipboard_reject_move.v:6:10: error: use of moved value: `item`; move occurs because `item` has type `windowsclipboard.ClipboardItem`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_gaps20.py": "b731c77642d6344742ec69d2944aba0c08464f43a1a44b406275041288d4cbd6",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_gaps20_selection.json": "995bc87d562bb75105cb333724cbf76e5861966947954904dc08c502bea30bd6",
+    "docs/windowsclipboard_translation.json": "d721d023845ef49a3fcfbfb9ff3502ea33478e5c860ae7baed1837f531329769"
+  }
+}

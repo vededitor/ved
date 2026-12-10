@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module utilprocess
 
 // Original production comments, in source order.

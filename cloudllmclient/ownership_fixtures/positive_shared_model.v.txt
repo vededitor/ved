@@ -1,0 +1,10 @@
+import cloudllmclient
+fn main() {
+ id := cloudllmclient.new_model_id('model'.to_owned())
+ other := id.clone()
+ assert id.str() == other.str()
+ assert id.text.strong_count() == 2
+ event := cloudllmclient.model_event('text'.to_owned())
+ value := event.into_event() or { panic('missing') }
+ assert value == 'text'
+}

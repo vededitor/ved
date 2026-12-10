@@ -1,0 +1,6 @@
+import windowsclipboard
+fn leak(clipboard &windowsclipboard.Clipboard) &[]u8 {
+ locked := clipboard.get_clipboard_data(13) or { panic('absent') }
+ return locked.as_bytes()
+}
+fn main() {}

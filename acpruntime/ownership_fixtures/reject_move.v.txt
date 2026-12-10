@@ -1,0 +1,8 @@
+import acpruntime
+fn release(_ u64) {}
+fn consume(value acpruntime.Future) { assert value.owner.get().id == 1 }
+fn main() {
+ value := acpruntime.Future{owner: acpruntime.resource(1, release)}
+ consume(value)
+ println(value.owner.get().id)
+}

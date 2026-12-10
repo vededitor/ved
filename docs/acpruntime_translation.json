@@ -1,0 +1,142 @@
+{
+  "rank": 835,
+  "module": "acpruntime",
+  "source_path": "crates/agent_servers/src/acp/runtime.rs",
+  "source_blob": "d5d378229abf38752c6f85c2dcd7c2ca3b53398b",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl ClientRuntime",
+      "source_line": 28,
+      "file": "acpruntime/runtime.v",
+      "symbols": [
+        "new_runtime",
+        "dispatch_run"
+      ]
+    },
+    {
+      "rust": "sender",
+      "rust_owner": "impl ClientRuntime",
+      "source_line": 47,
+      "file": "acpruntime/runtime.v",
+      "symbols": [
+        "sender"
+      ]
+    },
+    {
+      "rust": "start_io",
+      "rust_owner": "impl ClientRuntime",
+      "source_line": 51,
+      "file": "acpruntime/runtime.v",
+      "symbols": [
+        "start_io",
+        "start_io_impl",
+        "io_run"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for ClientRuntime",
+      "source_line": 80,
+      "file": "acpruntime/runtime.v",
+      "symbols": [
+        "drop"
+      ]
+    },
+    {
+      "rust": "disconnect_cleanup",
+      "rust_owner": "free",
+      "source_line": 94,
+      "file": "acpruntime/runtime.v",
+      "symbols": [
+        "disconnect_cleanup",
+        "await_cleanup"
+      ]
+    },
+    {
+      "rust": "publish_connection",
+      "rust_owner": "free",
+      "source_line": 100,
+      "file": "acpruntime/runtime.v",
+      "symbols": [
+        "publish_connection"
+      ]
+    },
+    {
+      "rust": "finish_connection",
+      "rust_owner": "free",
+      "source_line": 112,
+      "file": "acpruntime/runtime.v",
+      "symbols": [
+        "finish_connection"
+      ]
+    },
+    {
+      "rust": "shutdown_requested",
+      "rust_owner": "free",
+      "source_line": 126,
+      "file": "acpruntime/runtime.v",
+      "symbols": [
+        "shutdown_requested"
+      ]
+    },
+    {
+      "rust": "race_startup",
+      "rust_owner": "free",
+      "source_line": 132,
+      "file": "acpruntime/runtime.v",
+      "symbols": [
+        "race_startup",
+        "startup_selected",
+        "startup_initialized",
+        "startup_timeout",
+        "exit_result"
+      ]
+    },
+    {
+      "rust": "drain_transport",
+      "rust_owner": "free",
+      "source_line": 164,
+      "file": "acpruntime/runtime.v",
+      "symbols": [
+        "drain_transport",
+        "drain_run"
+      ]
+    },
+    {
+      "rust": "watch_process",
+      "rust_owner": "free",
+      "source_line": 176,
+      "file": "acpruntime/runtime.v",
+      "symbols": [
+        "watch_process",
+        "run_watch"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 58,
+      "text": "// Retained API handles can keep senders alive after disconnect cleanup completes.",
+      "file": "acpruntime/source_comments.v"
+    },
+    {
+      "source_line": 81,
+      "text": "// Raw test drivers have no cooperative shutdown callback and retain cancel-on-drop.",
+      "file": "acpruntime/source_comments.v"
+    },
+    {
+      "source_line": 83,
+      "text": "// SDK close callbacks must settle foreground owners before the dispatch task exits.",
+      "file": "acpruntime/source_comments.v"
+    },
+    {
+      "source_line": 116,
+      "text": "// Transport failures can bypass on_close; both paths await this one shared cleanup.",
+      "file": "acpruntime/source_comments.v"
+    }
+  ],
+  "status": "completed"
+}

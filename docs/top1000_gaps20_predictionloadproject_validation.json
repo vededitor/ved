@@ -1,0 +1,105 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c5e0272",
+    "revision": "c5e0272babe8d4f2fba14b627c2c889b7be4d6da",
+    "upstream_modified": false,
+    "executable_sha256": "73eaf8778ed897d31a80a1ec114026027bc4eb5a4325b5d86c8bf66544a9fb64"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 822,
+      "module": "predictionloadproject",
+      "source_path": "crates/edit_prediction_cli/src/load_project.rs",
+      "source_blob": "11c1db6bee04c81be3a3f61988fabf6b0177b5d0",
+      "production_functions": 5,
+      "production_comments": 13,
+      "production_lines": 387,
+      "file_sha256": {
+        "predictionloadproject/README.md": "c43d3318e8429af4688ef94e2d901983dc103d593265144a9efad0c2c069928c",
+        "predictionloadproject/load_project.v": "de4c9933fddf3a74edb700b221c8177759ca3e5772a93a9e7f0229a897aeef0c",
+        "predictionloadproject/load_project_test.v": "60c32cf36585ec11018170e437d5bd8e5b011495fa33615f3087f980c1697f79",
+        "predictionloadproject/missing.v": "6f031dcc6dc3f5d57a22683f568c501fd8b10cae41187629e09bb6cc9e542f12",
+        "predictionloadproject/ownership_fixtures/positive.v.txt": "87d76b0d16e81a689fb4363d0d9c0d0d2d26f6520a4fa6356305909e0c121e5d",
+        "predictionloadproject/ownership_fixtures/reject_borrow.v.txt": "6575cfca434a7732528d0a260f8b1f1fccc4cb9ef78f940e4cf69594a368a3df",
+        "predictionloadproject/ownership_fixtures/reject_move.v.txt": "c82a158157f77a038b04e6628f446ee61b9aff38cf624a756ec619882e88c12e",
+        "predictionloadproject/source_comments.v": "ea2566200105dcaccb95907d19f7fa0fed542fd6a4cbf27d26c9f2ebbc67cef1"
+      },
+      "checks": [
+        {
+          "label": "predictionloadproject_production",
+          "exit_code": 0,
+          "seconds": 3.445,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "predictionloadproject_load_project_test_compile",
+          "exit_code": 0,
+          "seconds": 3.034,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "predictionloadproject_load_project_test_run",
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "predictionloadproject_positive_compile",
+          "exit_code": 0,
+          "seconds": 4.913,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "predictionloadproject_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "predictionloadproject_reject_borrow_compile",
+          "exit_code": 1,
+          "seconds": 0.507,
+          "log_sha256": "e3edb1a53cebf75d3ee5c180c585e206d8ebc7cde2663a5b1daac444286d0281",
+          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/predictionloadproject/predictionloadproject_reject_borrow.v:5:9: error: cannot return a reference to local storage `value`"
+        },
+        {
+          "label": "predictionloadproject_reject_move_compile",
+          "exit_code": 1,
+          "seconds": 0.514,
+          "log_sha256": "41e27b0763dbb1d61e726273a232c6fb3a771436959c10a440f25fc0a8eeb92a",
+          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/predictionloadproject/predictionloadproject_reject_move.v:6:10: error: use of moved value: `value.spec.cursor_path`; move occurs because `value.spec.cursor_path` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_gaps20.py": "b731c77642d6344742ec69d2944aba0c08464f43a1a44b406275041288d4cbd6",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_gaps20_selection.json": "995bc87d562bb75105cb333724cbf76e5861966947954904dc08c502bea30bd6",
+    "docs/predictionloadproject_translation.json": "db36c8cb86ec552aff730488611625d7d20c283c9f7d9c861bd7bfd04139ee6a"
+  }
+}

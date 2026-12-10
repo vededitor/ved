@@ -1,0 +1,131 @@
+{
+  "rank": 822,
+  "module": "predictionloadproject",
+  "source_path": "crates/edit_prediction_cli/src/load_project.rs",
+  "source_blob": "11c1db6bee04c81be3a3f61988fabf6b0177b5d0",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [],
+  "functions": [
+    {
+      "rust": "run_load_project",
+      "rust_owner": "free",
+      "source_line": 20,
+      "file": "predictionloadproject/load_project.v",
+      "symbols": [
+        "run_load_project",
+        "take_related_files"
+      ]
+    },
+    {
+      "rust": "cursor_position",
+      "rust_owner": "free",
+      "source_line": 129,
+      "file": "predictionloadproject/load_project.v",
+      "symbols": [
+        "cursor_position",
+        "opened_buffer",
+        "load_cursor_buffer",
+        "unique_excerpt_offset"
+      ]
+    },
+    {
+      "rust": "setup_project",
+      "rust_owner": "free",
+      "source_line": 205,
+      "file": "predictionloadproject/load_project.v",
+      "symbols": [
+        "setup_project",
+        "on_buffer_added"
+      ]
+    },
+    {
+      "rust": "setup_worktree",
+      "rust_owner": "free",
+      "source_line": 261,
+      "file": "predictionloadproject/load_project.v",
+      "symbols": [
+        "setup_worktree",
+        "prepare_worktree",
+        "write_apply_stdin",
+        "set_status"
+      ]
+    },
+    {
+      "rust": "apply_edit_history",
+      "rust_owner": "free",
+      "source_line": 381,
+      "file": "predictionloadproject/load_project.v",
+      "symbols": [
+        "apply_edit_history"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 147,
+      "text": "// Also try cursor path with first component stripped - old examples may have",
+      "file": "predictionloadproject/source_comments.v"
+    },
+    {
+      "source_line": 148,
+      "text": "// paths like \"zed/crates/foo.rs\" instead of \"crates/foo.rs\".",
+      "file": "predictionloadproject/source_comments.v"
+    },
+    {
+      "source_line": 153,
+      "text": "// We try open_buffers first because the file might be new and not saved to disk",
+      "file": "predictionloadproject/source_comments.v"
+    },
+    {
+      "source_line": 159,
+      "text": "// Since the worktree scanner is disabled, manually refresh entries for the cursor path.",
+      "file": "predictionloadproject/source_comments.v"
+    },
+    {
+      "source_line": 267,
+      "text": "// Clean up any stale git lock files from previous crashed runs.",
+      "file": "predictionloadproject/source_comments.v"
+    },
+    {
+      "source_line": 268,
+      "text": "// Safe-ish since we have our own lock.",
+      "file": "predictionloadproject/source_comments.v"
+    },
+    {
+      "source_line": 269,
+      "text": "// WARNING: Can corrupt worktrees if multiple processes of the CLI are running.",
+      "file": "predictionloadproject/source_comments.v"
+    },
+    {
+      "source_line": 303,
+      "text": "// Resolve the example to a revision, fetching it if needed.",
+      "file": "predictionloadproject/source_comments.v"
+    },
+    {
+      "source_line": 307,
+      "text": "// Clean up any stale worktree registrations from previous crashed runs.",
+      "file": "predictionloadproject/source_comments.v"
+    },
+    {
+      "source_line": 310,
+      "text": "// Create the worktree for this example if needed.",
+      "file": "predictionloadproject/source_comments.v"
+    },
+    {
+      "source_line": 313,
+      "text": "// Check if worktree exists and is valid (not just a directory from a crashed run).",
+      "file": "predictionloadproject/source_comments.v"
+    },
+    {
+      "source_line": 326,
+      "text": "// Clean up invalid worktree directory and registration if they exist.",
+      "file": "predictionloadproject/source_comments.v"
+    },
+    {
+      "source_line": 352,
+      "text": "// old examples had full paths in the uncommitted diff.",
+      "file": "predictionloadproject/source_comments.v"
+    }
+  ],
+  "status": "completed"
+}

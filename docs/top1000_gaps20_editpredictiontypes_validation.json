@@ -1,0 +1,118 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c5e0272",
+    "revision": "c5e0272babe8d4f2fba14b627c2c889b7be4d6da",
+    "upstream_modified": false,
+    "executable_sha256": "73eaf8778ed897d31a80a1ec114026027bc4eb5a4325b5d86c8bf66544a9fb64"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 886,
+      "module": "editpredictiontypes",
+      "source_path": "crates/edit_prediction_types/src/edit_prediction_types.rs",
+      "source_blob": "ec782018c0bfa016cf1b720746389c3ca8112746",
+      "production_functions": 62,
+      "production_comments": 25,
+      "production_lines": 401,
+      "file_sha256": {
+        "editpredictiontypes/delegate.v": "1d56b2892f56f58f8d8ea3c19eda9f5759409c133389666a4c5c631e6cd36e41",
+        "editpredictiontypes/delegate_test.v": "18d7270255f70eccd9dd74c5e71e09a538a2d8e1fc7f58f170084add2229f82f",
+        "editpredictiontypes/interpolate.v": "1eb9e680d2b64b32adf29d2ac32e24a3548a62446bb60dfbd38da85bb5b0c1f8",
+        "editpredictiontypes/interpolate_test.v": "1039b48dfdc7966b924fb99c60a2475cc08829d7fd3f95f6347f9353acb7b65e",
+        "editpredictiontypes/ownership_fixtures/positive_shared_entity.v.txt": "4a82a739587bbe09ac7aea5cebd477dc6c5112203c368baf356f8936cfac7a21",
+        "editpredictiontypes/ownership_fixtures/reject_entity_borrow_escape.v.txt": "2281cd53295f51ff0e3ecd8afe69309a8b1a8324c30c0a89dfe002159883f5ac",
+        "editpredictiontypes/ownership_fixtures/reject_moved_entity.v.txt": "d3ac2b72f69e805a82aaec21e93e4a47e7c01c7de8003d69fcdc6c9de5d8565f",
+        "editpredictiontypes/source_comments.v": "a6d424af3b08a5ecaf72da827a4e3aa7dac033e9a6efc03b4ba9ec6648edd3bb",
+        "editpredictiontypes/types.v": "2bb5e4deb4362068390202e417560ea5415021d105d847e5e0d7bf114edee1e5"
+      },
+      "checks": [
+        {
+          "label": "editpredictiontypes_production",
+          "exit_code": 0,
+          "seconds": 3.774,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "editpredictiontypes_delegate_test_compile",
+          "exit_code": 0,
+          "seconds": 2.658,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "editpredictiontypes_delegate_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "editpredictiontypes_interpolate_test_compile",
+          "exit_code": 0,
+          "seconds": 3.173,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "editpredictiontypes_interpolate_test_run",
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "editpredictiontypes_positive_shared_entity_compile",
+          "exit_code": 0,
+          "seconds": 3.921,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "editpredictiontypes_positive_shared_entity_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "editpredictiontypes_reject_entity_borrow_escape_compile",
+          "exit_code": 1,
+          "seconds": 0.394,
+          "log_sha256": "d7ac1bffb5ce7a2410eabbde90d636797ad30cc945c51cc9629a589fc36cac3b",
+          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/editpredictiontypes/editpredictiontypes_reject_entity_borrow_escape.v:5:9: error: cannot return a reference to local storage `buffer`"
+        },
+        {
+          "label": "editpredictiontypes_reject_moved_entity_compile",
+          "exit_code": 1,
+          "seconds": 0.322,
+          "log_sha256": "b9920524b25896e3517b2e7b7e50f4d43b3b98931b6a279eaaae18a1c4edcf62",
+          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/editpredictiontypes/editpredictiontypes_reject_moved_entity.v:6:10: error: use of moved value: `buffer.owner`; move occurs because `buffer.owner` has type `arc.Arc[T]`, which does not implement `Copy`; value moved into function `drop_owned`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 7,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_gaps20.py": "b731c77642d6344742ec69d2944aba0c08464f43a1a44b406275041288d4cbd6",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_gaps20_selection.json": "995bc87d562bb75105cb333724cbf76e5861966947954904dc08c502bea30bd6",
+    "docs/editpredictiontypes_translation.json": "f3a80c5ea235a05e509aade801fb3db95ff0827e91ed57e7029873fb9e3b2315"
+  }
+}

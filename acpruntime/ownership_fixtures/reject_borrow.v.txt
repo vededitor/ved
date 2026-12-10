@@ -1,0 +1,7 @@
+import acpruntime
+fn release(_ u64) {}
+fn escape() &acpruntime.Resource {
+ value := acpruntime.Future{owner: acpruntime.resource(1, release)}
+ return value.owner.get()
+}
+fn main() { println(escape().id) }

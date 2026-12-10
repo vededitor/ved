@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module scapcapture
 
 // Original production comments, in source order.

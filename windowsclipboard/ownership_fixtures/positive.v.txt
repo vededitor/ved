@@ -1,0 +1,8 @@
+import windowsclipboard
+fn main() {
+ mut dib := []u8{len: 40}
+ dib[0] = 40
+ dib[14] = 24
+ bmp := windowsclipboard.convert_dib_to_bmp(&dib) or { panic('DIB rejected') }
+ assert bmp.len == 54 && dib.len == 40
+}

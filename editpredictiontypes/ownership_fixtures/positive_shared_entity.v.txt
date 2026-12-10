@@ -1,0 +1,8 @@
+import editpredictiontypes
+fn release_fixture(_ u64) {}
+fn main() {
+ buffer := editpredictiontypes.new_buffer_entity(1, release_fixture)
+ other := buffer.clone()
+ assert buffer.owner.strong_count() == 2
+ assert other.owner.get().id == 1
+}
