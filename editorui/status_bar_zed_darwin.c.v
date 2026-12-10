@@ -104,10 +104,6 @@ fn zed_language_name(path &string) string {
 	}
 }
 
-fn zed_cursor_label(cursor editorapp.Position) string {
-	return '${cursor.row + 1}:${cursor.column + 1}'
-}
-
 fn (editor &Editor) zed_status_icon_x(icon StatusIcon) f64 {
 	return if icon.right { f64(editor.width) - icon.x } else { icon.x }
 }
@@ -116,7 +112,7 @@ fn (editor &Editor) zed_status_icon_x(icon StatusIcon) f64 {
 fn (mut editor Editor) zed_status_labels(cursor editorapp.Position) !(editorplatform.Rect, editorplatform.Rect) {
 	top := f64(editor.height - status_bar_height)
 	language := zed_language_name(&editor.document().path)
-	position := zed_cursor_label(cursor)
+	position := editor.zed_position_label(cursor)
 	defer {
 		drop_owned(language)
 		drop_owned(position)
@@ -185,7 +181,7 @@ fn (mut editor Editor) draw_zed_status_bar(cursor editorapp.Position) ! {
 			editor.window.fill_rect(editorplatform.Rect{ x: width - x, y: top + 8, width: 1, height: 16 }, theme.border)!
 		}
 		position_bounds, language_bounds := editor.zed_status_labels(cursor)!
-		position := zed_cursor_label(cursor)
+		position := editor.zed_position_label(cursor)
 		language := zed_language_name(&editor.document().path)
 		defer {
 			drop_owned(position)

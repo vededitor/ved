@@ -135,7 +135,10 @@ line-weighted thumb travel, because Zed's wrapped row count is not laid out.
 
 The macOS status bar follows Zed's default items. On the left are the
 threads sidebar, the Agent panel, project search and diagnostics; on the
-right the cursor position as `line:column`, the language name, edit
+right the cursor position as `line:column`, which Zed's `CursorPosition`
+follows with the selection's line count (when above one, not counting a
+last row the selection ends at the start of) and character count, as in
+`4:25 (3 lines, 39 characters)`, then the language name, edit
 predictions with a muted dot, Terminal and Debug, then Outline,
 Collaboration, Git and Project, whose icon uses the accent color while the
 panel is open. Icons are 14 points, 9 points below the border, and labels

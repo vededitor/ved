@@ -1489,4 +1489,19 @@ fn check_zed_status_bar(root &string) ! {
 	assert editor.prompt == .go_to_line
 	send(mut editor, platform.key_escape, 0, '')
 	println('editor integration: macOS status bar toggles the project panel and opens project search and Go to Line')
+
+	source := os.join_path(project, 'main.rs')
+	os.write_file(source, 'use std::env;\n\nconst LIMIT: usize = 42;\n')!
+	mut selecting := editorui.new_editor(editorapp.open_document(source.clone())!, platform.headless(760, 359)!, 760, 359)!
+	assert selecting.cursor_position_label() == '1:1'
+	send(mut selecting, platform.key_right, platform.mod_shift, '')
+	assert selecting.cursor_position_label() == '1:2 (1 character)'
+	send(mut selecting, platform.key_down, platform.mod_shift, '')
+	// A selection that ends at a line start does not count that line.
+	assert selecting.cursor_position_label() == '2:1 (14 characters)'
+	send(mut selecting, platform.key_down, platform.mod_shift, '')
+	send(mut selecting, platform.key_end, platform.mod_shift, '')
+	assert selecting.cursor_position_label() == '3:25 (3 lines, 39 characters)'
+
+	println('editor integration: macOS status bar counts selected lines and characters')
 }

@@ -8,6 +8,38 @@ fn status_location_label(cursor editorapp.Position) string {
 	return 'Ln ${cursor.row + 1}, Col ${cursor.column + 1}'
 }
 
+fn zed_cursor_label(cursor editorapp.Position) string {
+	return '${cursor.row + 1}:${cursor.column + 1}'
+}
+
+// cursor_position_label is the status bar's position, with Zed's selection
+// stats when text is selected.
+pub fn (editor &Editor) cursor_position_label() string {
+	document := editor.document()
+	return editor.zed_position_label(document.position(document.cursor))
+}
+
+// zed_position_label is the cursor position followed, as in Zed's
+// CursorPosition, by the selection's lines and characters.
+fn (editor &Editor) zed_position_label(cursor editorapp.Position) string {
+	label := zed_cursor_label(cursor)
+	document := editor.document()
+	range := document.selection_range()
+	if range.start == range.end { return label }
+	start := document.position(range.start)
+	end := document.position(range.end)
+	mut lines := end.row - start.row
+	if end.column != 0 { lines++ }
+	text := document.selected_text()
+	characters := text.runes().len
+	drop_owned(text)
+	mut parts := []string{}
+	if lines > 1 { parts << '${lines} lines' }
+	if characters > 0 { parts << if characters > 1 { '${characters} characters' } else { '1 character' } }
+	if parts.len == 0 { return label }
+	return '${label} (${parts.join(', ')})'
+}
+
 fn (mut editor Editor) status_location_control(label &string, ending editorplatform.Rect) !editorplatform.Rect {
 	metrics := editor.window.measure_ui_text(label, 12)!
 	width := fmin(metrics.width + 20, ending.x / 2)
