@@ -60,6 +60,7 @@ pub enum UiIcon {
 	user_group
 	zed_assistant
 	zed_predict
+	zed_predict_disabled
 }
 
 // Draw `icon` tinted with `color` in a `size`-point square at (x, y).
@@ -89,6 +90,7 @@ pub fn (mut window Window) draw_ui_icon(icon UiIcon, x f64, y f64, size f64, col
 		.user_group { 'icons/user_group.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/user_group.svg') }
 		.zed_assistant { 'icons/zed_assistant.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/zed_assistant.svg') }
 		.zed_predict { 'icons/zed_predict.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/zed_predict.svg') }
+		.zed_predict_disabled { 'icons/zed_predict_disabled.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/zed_predict_disabled.svg') }
 	}
 	data := asset.data()
 	if C.zp_draw_icon(window.handle, name.str, data, asset.len, x, y, size, color.r, color.g, color.b, color.a) == 0 {

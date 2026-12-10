@@ -63,8 +63,27 @@ const zed_status_right_dividers = [166.0, 109.0]
 
 // Zed's names for its built-in languages. Without extensions, other files
 // are Plain Text.
+// zed_predictions_disabled follows the default `disabled_globs` of Zed's
+// edit predictions.
+fn zed_predictions_disabled(path &string) bool {
+	name := os.base(*path)
+	if name.starts_with('.env') || name == '.dev.vars' || name == 'secrets.yml' { return true }
+	if os.file_ext(name).to_lower() in ['.pem', '.key', '.cert', '.crt'] { return true }
+	normalized := path.replace('\\', '/')
+	return normalized.ends_with('/zed/settings.json') || normalized.ends_with('/zed/keymap.json')
+		|| normalized.ends_with('/.zed/settings.json')
+}
+
 fn zed_language_name(path &string) string {
 	if path.len == 0 { return 'Plain Text' }
+	name := os.base(*path)
+	for suffix in ['bun.lock', 'devcontainer.json', 'pyrightconfig.json', 'tsconfig.json', 'luaurc', 'swcrc', 'babelrc',
+		'eslintrc', 'stylelintrc', 'jshintrc'] {
+		if name.ends_with(suffix) { return 'JSONC' }
+	}
+	if name == 'go.mod' { return 'Go Mod' }
+	if name == 'go.work' { return 'Go Work' }
+	if name == '.env' || name.starts_with('.env.') || name.ends_with('.env') { return 'Env' }
 	return match os.file_ext(*path).to_lower() {
 		'.md', '.markdown', '.mdx' { 'Markdown' }
 		'.rs' { 'Rust' }
@@ -76,14 +95,6 @@ fn zed_language_name(path &string) string {
 		'.go' { 'Go' }
 		'.js', '.mjs', '.cjs', '.jsx' { 'JavaScript' }
 		'.ts', '.mts', '.cts' { 'TypeScript' }
-	name := os.base(*path)
-	for suffix in ['bun.lock', 'devcontainer.json', 'pyrightconfig.json', 'tsconfig.json', 'luaurc', 'swcrc', 'babelrc',
-		'eslintrc', 'stylelintrc', 'jshintrc'] {
-		if name.ends_with(suffix) { return 'JSONC' }
-	}
-	if name == 'go.mod' { return 'Go Mod' }
-	if name == 'go.work' { return 'Go Work' }
-	if name == '.env' || name.starts_with('.env.') || name.ends_with('.env') { return 'Env' }
 		'.tsx' { 'TSX' }
 		'.py', '.pyi' { 'Python' }
 		'.sh', '.bash', '.zsh' { 'Shell Script' }
@@ -145,9 +156,16 @@ fn (mut editor Editor) draw_zed_status_bar(cursor editorapp.Position) ! {
 			x := editor.zed_status_icon_x(icon)
 			color := if icon.button == .project && editor.project.visible && !editor.pane_zoomed { theme.accent } else { theme.foreground }
 			if icon.button == .edit_prediction {
-				// Zed draws this icon at 16 points, centered on the same row.
+				// Zed draws this icon at 16 points, centered on the same row,
+				// crossed out for files its default settings keep from edit
+				// predictions.
 				editor.draw_icon_button_hover(x, top + zed_status_icon_top, tab_bar_icon_size)!
-				editor.window.draw_ui_icon(icon.icon, x, top + zed_status_icon_top - 1, zed_status_predict_icon_size,
+				predict := if zed_predictions_disabled(&editor.document().path) {
+					editorplatform.UiIcon.zed_predict_disabled
+				} else {
+					icon.icon
+				}
+				editor.window.draw_ui_icon(predict, x, top + zed_status_icon_top - 1, zed_status_predict_icon_size,
 					color)!
 			} else {
 				editor.draw_icon_button(icon.icon, x, top + zed_status_icon_top, tab_bar_icon_size, color, true)!
