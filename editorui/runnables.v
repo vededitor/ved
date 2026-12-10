@@ -105,11 +105,24 @@ fn syntax_char(line &string, position int) u8 {
 }
 
 const markdown_extensions = ['.md', '.markdown', '.mdx']
+const shell_extensions = ['.sh', '.bash', '.zsh']
 
 // runnable_row reports whether a row shows Zed's run marker. Zed also runs
 // Rust injected into Markdown code fences.
 pub fn (editor &Editor) runnable_row(row int) bool {
 	extension := os.file_ext(editor.document().path).to_lower()
+	if extension in shell_extensions {
+		// Zed runs a script from its first node, the first line with text.
+		document := editor.document()
+		for first in 0 .. document.line_count() {
+			if document.line_end(first) > document.line_start(first)
+				&& document.text_range(document.line_start(first), document.line_end(first)).trim_space().len > 0 {
+				return row == first
+			}
+			if first >= row { return false }
+		}
+		return false
+	}
 	if extension in markdown_extensions {
 		if !editor.tabs[editor.active_tab].highlights.fenced_rust(row) { return false }
 	} else if extension != '.rs' {
@@ -140,7 +153,7 @@ fn (mut editor Editor) draw_runnables(lines &[]DisplayLine, viewport editorplatf
 	// The icon is macOS-only.
 	$if macos {
 		extension := os.file_ext(editor.document().path).to_lower()
-		if extension != '.rs' && extension !in markdown_extensions { return }
+		if extension != '.rs' && extension !in markdown_extensions && extension !in shell_extensions { return }
 		left := f64(editor.editor_left())
 		for index, line in *lines {
 			if line.start > 0 || !editor.runnable_row(line.row) { continue }

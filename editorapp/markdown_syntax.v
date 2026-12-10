@@ -70,6 +70,14 @@ fn markdown_line(line &string, line_start int, mut state LineSyntaxState, mut fe
 		}
 		if state.fence_language == .plain { return []SyntaxSpan{} }
 		if state.fence_language == .python { return python_line(line, line_start, mut fence, mut quoted_ranges, mut tokens) }
+		if state.fence_language == .shell {
+			return bash_line(line, line_start, 1, mut fence, mut quoted_ranges, mut tokens)
+		}
+		if state.fence_language == .yaml { return yaml_line(line, line_start, mut fence, mut quoted_ranges, mut tokens) }
+		if state.fence_language == .css {
+			return css_line(line, line_start, mut fence, mut block_comments, mut quoted_ranges, mut tokens)
+		}
+		if state.fence_language == .diff { return diff_line(line, mut tokens) }
 		if state.fence_language == .golang {
 			return go_line(line, line_start, mut fence, mut block_comments, mut quoted_ranges, mut tokens)
 		}
@@ -178,6 +186,10 @@ fn fence_language(info string) SourceLanguage {
 		'javascript', 'js', 'jsx' { .javascript }
 		'typescript', 'ts', 'tsx' { .typescript }
 		'go', 'golang' { .golang }
+		'sh', 'bash', 'shell', 'zsh' { .shell }
+		'yaml', 'yml' { .yaml }
+		'css' { .css }
+		'diff', 'patch' { .diff }
 		else { .plain }
 	}
 }

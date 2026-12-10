@@ -59,6 +59,7 @@ enum SourceLanguage {
 	yaml
 	css
 	diff
+	shell
 }
 
 struct QuotedRange implements Copy {
@@ -153,6 +154,15 @@ mut:
 	css_value           bool
 	css_prelude         u8
 	css_keyframes_depth int
+	// Shell: an open double-quoted string, a heredoc's delimiter, a line
+	// continuation and the case nesting.
+	bash_quote        u8
+	bash_string_start int
+	bash_heredoc      [32]u8
+	bash_heredoc_len  int
+	bash_heredoc_tabs bool
+	bash_continued    bool
+	bash_case         int
 }
 
 // Each tab caches syntax rows as drawing and navigation request them.
@@ -196,6 +206,7 @@ fn source_language(path &string) SourceLanguage {
 		'.yaml', '.yml' { .yaml }
 		'.css' { .css }
 		'.diff', '.patch' { .diff }
+		'.sh', '.bash', '.zsh' { .shell }
 		else { .plain }
 	}
 }
@@ -247,6 +258,9 @@ fn (mut highlights SyntaxHighlights) extend_lines(document &Document, end_row in
 		} else if highlights.language in [.javascript, .typescript] {
 			highlights.lines << js_line(&line, document.line_start(row), highlights.language == .typescript,
 				mut highlights.state, mut highlights.block_comments, mut highlights.quoted_ranges, mut tokens)
+		} else if highlights.language == .shell {
+			highlights.lines << bash_line(&line, document.line_start(row), row, mut highlights.state,
+				mut highlights.quoted_ranges, mut tokens)
 		} else if highlights.language == .diff {
 			highlights.lines << diff_line(&line, mut tokens)
 		} else if highlights.language == .css {
@@ -390,7 +404,7 @@ fn is_keyword(word &string, language SourceLanguage) bool {
 		.vlang { *word in v_keywords }
 		.rust { *word in rust_keywords }
 		.json { *word in ['true', 'false', 'null'] }
-		.plain, .markdown, .python, .javascript, .typescript, .golang, .yaml, .css, .diff { false }
+		.plain, .markdown, .python, .javascript, .typescript, .golang, .yaml, .css, .diff, .shell { false }
 	}
 }
 

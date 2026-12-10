@@ -416,6 +416,82 @@ fn check_diff_highlights(root &string) ! {
 	println('editor integration: diff highlights follow Zed captures')
 }
 
+// Shell scripts follow Zed's Bash highlight query: commands, arguments,
+// options, keywords, expansions, arithmetic, test operators, case
+// patterns, heredocs and the shebang, with a run marker on the first line.
+fn check_shell_highlights(root &string) ! {
+	path := os.join_path(*root, 'highlights.sh')
+	os.write_file(path, '#!/usr/bin/env bash\nset -euo pipefail\nNAME="zed-v"\nbuild() {\n  local target=$1\n  echo "In \${target:-all} \$(pwd)" > /tmp/log\n  if [[ $count -gt 2 ]]; then\n    make -j 4 || exit 1\n  fi\n}\nfor file in src/*.v; do\n  case "$file" in\n    *_test.v|*.c) echo skip ;;\n  esac\n  count=\$((count + 1))\ndone\ncat <<EOF2\nDone: $NAME\nEOF2\necho $? \'single\'\n')!
+	document := editorapp.open_document(path.clone())!
+	mut highlights := editorapp.SyntaxHighlights{}
+	highlights.prepare(&document, document.line_count())
+	checks := [
+		[0, 0, int(editorapp.SyntaxKind.keyword)],
+		[1, 0, int(editorapp.SyntaxKind.function)],
+		[1, 4, int(editorapp.SyntaxKind.constant)],
+		[1, 9, int(editorapp.SyntaxKind.string_literal)],
+		[2, 0, int(editorapp.SyntaxKind.plain)],
+		[2, 4, int(editorapp.SyntaxKind.operator)],
+		[2, 5, int(editorapp.SyntaxKind.string_literal)],
+		[3, 0, int(editorapp.SyntaxKind.function)],
+		[4, 2, int(editorapp.SyntaxKind.keyword)],
+		[4, 8, int(editorapp.SyntaxKind.plain)],
+		[4, 15, int(editorapp.SyntaxKind.punctuation_special)],
+		[4, 16, int(editorapp.SyntaxKind.plain)],
+		[5, 2, int(editorapp.SyntaxKind.function)],
+		[5, 7, int(editorapp.SyntaxKind.string_literal)],
+		[5, 11, int(editorapp.SyntaxKind.punctuation_special)],
+		[5, 13, int(editorapp.SyntaxKind.plain)],
+		[5, 19, int(editorapp.SyntaxKind.plain)],
+		[5, 21, int(editorapp.SyntaxKind.string_literal)],
+		[5, 26, int(editorapp.SyntaxKind.punctuation_special)],
+		[5, 28, int(editorapp.SyntaxKind.function)],
+		[5, 34, int(editorapp.SyntaxKind.operator)],
+		[5, 36, int(editorapp.SyntaxKind.string_literal)],
+		[6, 2, int(editorapp.SyntaxKind.keyword)],
+		[6, 5, int(editorapp.SyntaxKind.punctuation)],
+		[6, 9, int(editorapp.SyntaxKind.plain)],
+		[6, 15, int(editorapp.SyntaxKind.keyword)],
+		[6, 19, int(editorapp.SyntaxKind.number)],
+		[6, 25, int(editorapp.SyntaxKind.keyword)],
+		[7, 4, int(editorapp.SyntaxKind.function)],
+		[7, 9, int(editorapp.SyntaxKind.constant)],
+		[7, 12, int(editorapp.SyntaxKind.number)],
+		[7, 14, int(editorapp.SyntaxKind.operator)],
+		[7, 17, int(editorapp.SyntaxKind.function)],
+		[10, 0, int(editorapp.SyntaxKind.keyword)],
+		[10, 4, int(editorapp.SyntaxKind.plain)],
+		[10, 9, int(editorapp.SyntaxKind.keyword)],
+		[10, 12, int(editorapp.SyntaxKind.string_literal)],
+		[10, 21, int(editorapp.SyntaxKind.keyword)],
+		[12, 4, int(editorapp.SyntaxKind.number)],
+		[12, 12, int(editorapp.SyntaxKind.operator)],
+		[12, 18, int(editorapp.SyntaxKind.function)],
+		[12, 28, int(editorapp.SyntaxKind.plain)],
+		[13, 2, int(editorapp.SyntaxKind.keyword)],
+		[14, 8, int(editorapp.SyntaxKind.punctuation_special)],
+		[14, 11, int(editorapp.SyntaxKind.plain)],
+		[14, 17, int(editorapp.SyntaxKind.operator)],
+		[14, 19, int(editorapp.SyntaxKind.number)],
+		[16, 4, int(editorapp.SyntaxKind.operator)],
+		[16, 6, int(editorapp.SyntaxKind.string_literal)],
+		[17, 0, int(editorapp.SyntaxKind.string_literal)],
+		[18, 0, int(editorapp.SyntaxKind.string_literal)],
+		[19, 6, int(editorapp.SyntaxKind.number)],
+		[19, 8, int(editorapp.SyntaxKind.string_literal)],
+	]
+	for check in checks {
+		kind := kind_at(&highlights, check[0], check[1])
+		assert int(kind) == check[2], 'row ${check[0]} column ${check[1]}: ${kind} in ${highlights.display_line(check[0])}'
+	}
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 359)!, 480, 359)!
+	editor.frame()!
+	for row in 0 .. 4 {
+		assert editor.runnable_row(row) == (row == 0), 'row ${row}'
+	}
+	println('editor integration: shell highlights and the script run marker follow Zed')
+}
+
 // Rust follows Zed's highlight captures: functions, types, constants,
 // operators, punctuation, fields, parameters and attributes.
 fn check_rust_highlights(root &string) ! {

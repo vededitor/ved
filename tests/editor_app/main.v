@@ -166,6 +166,7 @@ fn main() {
 	check_yaml_highlights(&root) or { panic(err) }
 	check_css_highlights(&root) or { panic(err) }
 	check_diff_highlights(&root) or { panic(err) }
+	check_shell_highlights(&root) or { panic(err) }
 	check_rust_highlights(&root) or { panic(err) }
 	check_indent_guides_and_runnables(&root) or { panic(err) }
 	check_json_highlights(&root) or { panic(err) }
