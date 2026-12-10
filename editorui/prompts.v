@@ -163,6 +163,14 @@ fn (mut editor Editor) prompt_text_changed() {
 		.find {
 			if editor.search_bar_shown() && !editor.search_in_replace { editor.select_closest_search_match() }
 		}
+		.go_to_line {
+			// Zed's preview autoscrolls to the line, which counts as a scroll:
+			// the scrollbar shows for a second.
+			$if macos {
+				cursor := editor.document().position(editor.document().cursor)
+				if _ := editor.line_query(cursor) { editor.show_scrollbars() }
+			}
+		}
 		else {}
 	}
 }

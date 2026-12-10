@@ -24,7 +24,10 @@ const tab_bar_buttons_width = $if macos { 87 } $else { 0 }
 // tab_bar_end_width is the width of the tab bar's end buttons. Zed shows them
 // only while the pane has focus.
 fn (editor &Editor) tab_bar_end_width() int {
-	return if editor.project.focused { 0 } else { tab_bar_buttons_width }
+	// The pane is unfocused while the project panel or a modal has the
+	// keyboard; the search bar is part of the pane.
+	modal := editor.prompt != .none && !editor.search_bar_shown()
+	return if editor.project.focused || modal { 0 } else { tab_bar_buttons_width }
 }
 // A Zed tab holds 4 points of padding, a 12-point indicator slot, the label,
 // a 14-point close slot and 4 more points of padding, with 4-point gaps and a

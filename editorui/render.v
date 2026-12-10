@@ -115,7 +115,8 @@ pub fn (mut editor Editor) frame() ! {
 		}
 	}
 	caret := if target := preview {
-		if target.selects_range { ?DisplayLine(none) } else { ?DisplayLine(target.line) }
+		// Zed's editor shows no caret while the modal has the keyboard.
+		if target.selects_range || $if macos { true } $else { false } { ?DisplayLine(none) } else { ?DisplayLine(target.line) }
 	} else if editor.focused && !editor.project.focused && editor.caret_visible && editor.prompt == .none
 		&& !editor.text_drag.moved && cursor.row >= first.row && cursor.row <= last.row {
 		?DisplayLine(editor.caret_display_line()!)

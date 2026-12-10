@@ -234,6 +234,21 @@ row. Zed itself sometimes fits rather than centers a location given at
 startup. Soft-wrapped documents that scroll keep
 line-weighted thumb travel, because Zed's wrapped row count is not laid out.
 
+On macOS, Go to Line is Zed's GoToLine modal. Zed's modal layer places it
+80 points below the window's top, centered in the window, so it covers part
+of the toolbar. It is 384 points wide with an elevation_2 surface: the
+panel background, a border_variant border, 8-point corners and two
+shadows. A 31-point section holds the line editor, which uses the 14-point
+UI font in the editor foreground with a 2-point caret as tall as the 22.65-
+point line, and the current position as its placeholder. Below a divider
+in the border variant color, a 30.5-point section holds the muted help,
+which calls a column a character (`Go to line 10, character 5`). The
+preview shows no caret, since the editor has no keyboard, and its autoscroll
+counts as a scroll, which shows the scrollbar for a second. While a modal
+has the keyboard, the pane is unfocused and hides its tab bar buttons, as
+it does for the project panel. Elsewhere the dialog keeps zed.v's placement,
+which moves it off the preview caret.
+
 The macOS status bar follows Zed's default items. On the left are the
 threads sidebar, the Agent panel, project search and diagnostics; on the
 right the cursor position as `line:column`, which Zed's `CursorPosition`

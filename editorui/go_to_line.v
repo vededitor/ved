@@ -3,6 +3,7 @@ module editorui
 
 import editorapp
 import editorplatform
+import math
 import gotoline
 
 struct LineQuery implements Copy {
@@ -94,7 +95,23 @@ fn (mut editor Editor) line_preview(query &LineQuery) !LinePreview {
 	}
 }
 
+// Zed's modal layer places modals 80 points below the window's top,
+// centered in the window. GoToLine is 24 rems wide, with a 31-point input
+// section and a 30.5-point label section inside its 1-point border.
+const zed_modal_top = 80.0
+const zed_line_prompt_height = 64.5
+const zed_line_input_height = 31.0
+
 fn (editor &Editor) line_prompt_bounds(preview_caret ?editorplatform.Rect) editorplatform.Rect {
+	$if macos {
+		width := fmin(384, fmax(1, f64(editor.width) - 16))
+		return editorplatform.Rect{
+			x: math.round((editor.width - width) / 2)
+			y: zed_modal_top - title_bar_band
+			width: width
+			height: zed_line_prompt_height
+		}
+	}
 	width := fmin(384, fmax(1, f64(editor.width) - 16))
 	height := 62.0
 	mut x := (editor.width - width) / 2
@@ -123,6 +140,9 @@ fn (editor &Editor) line_prompt_bounds(preview_caret ?editorplatform.Rect) edito
 }
 
 fn line_prompt_input(bounds editorplatform.Rect) editorplatform.Rect {
+	$if macos {
+		return editorplatform.Rect{ x: bounds.x + 1, y: bounds.y + 1, width: fmax(1, bounds.width - 2), height: zed_line_input_height }
+	}
 	return editorplatform.Rect{ x: bounds.x + 8, y: bounds.y + 2,
 		width: fmax(1, bounds.width - 16), height: 30 }
 }
@@ -136,8 +156,15 @@ fn (mut editor Editor) press_line_prompt(x f64, y f64) ! {
 	}
 	field := line_prompt_input(bounds)
 	if !contains_point(field, x, y) { return }
+	$if macos {
+		editor.press_ui_field(field.x + 8, x)!
+		return
+	}
 	editor.press_prompt_input(field, editor.font_size, x)!
 }
+
+// Zed's help calls a column a character.
+const line_unit = $if macos { 'character' } $else { 'column' }
 
 fn (editor &Editor) line_prompt_help(cursor editorapp.Position, preview ?LinePreview) string {
 	if target := preview {
@@ -155,10 +182,10 @@ fn (editor &Editor) line_prompt_help(cursor editorapp.Position, preview ?LinePre
 		if target.relative {
 			offset := target.line.row - cursor.row
 			sign := if offset >= 0 { '+' } else { '' }
-			if column > 0 { return 'Go to line ${line}, column ${column} (${sign}${offset} from current)' }
+			if column > 0 { return 'Go to line ${line}, ${line_unit} ${column} (${sign}${offset} from current)' }
 			return 'Go to line ${line} (${sign}${offset} from current)'
 		}
-		if column > 0 { return 'Go to line ${line}, column ${column}' }
+		if column > 0 { return 'Go to line ${line}, ${line_unit} ${column}' }
 		return 'Go to line ${line}'
 	}
 	if editor.prompt_text.len > 0 {
@@ -170,6 +197,10 @@ fn (editor &Editor) line_prompt_help(cursor editorapp.Position, preview ?LinePre
 
 fn (mut editor Editor) draw_line_prompt(cursor editorapp.Position, preview ?LinePreview, preview_caret ?editorplatform.Rect) ! {
 	bounds := editor.line_prompt_bounds(preview_caret)
+	$if macos {
+		editor.draw_zed_line_prompt(bounds, cursor, preview)!
+		return
+	}
 	editor.window.fill_rect(editorplatform.Rect{ x: bounds.x - 1, y: bounds.y - 1,
 		width: bounds.width + 2, height: bounds.height + 2 }, editor.theme.border)!
 	editor.window.fill_rect(bounds, editor.theme.panel)!

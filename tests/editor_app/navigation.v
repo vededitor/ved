@@ -342,7 +342,8 @@ fn check_go_to_line_preview() ! {
 	assert editor.prompt == .none && editor.document().cursor == cursor
 	send(mut editor, key, platform.mod_control, '')
 	send(mut editor, 0, 0, '48')
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 57, y: 130 })!
+	// Before `48` in the input: Zed's modal sits 80 points below the window top.
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 57, y: $if macos { 96 } $else { 130 } })!
 	send(mut editor, 0, 0, '+')
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 51, column: 0 }
@@ -398,7 +399,9 @@ fn line_preview_checksum(mut editor editorui.Editor, query string, prompt_y f64,
 	// Cover the input text for all comparisons, and mask the help text when
 	// comparing the document previews alone.
 	mask_height := if hide_help { 68 } else { 38 }
-	editor.window.fill_rect(platform.Rect{ x: 44, y: prompt_y - 3, width: 392, height: mask_height }, platform.Color{})!
+	// Zed's modal stays 80 points below the window's top on macOS.
+	top := $if macos { 80.0 } $else { prompt_y - 3 }
+	editor.window.fill_rect(platform.Rect{ x: 44, y: top, width: 392, height: mask_height }, platform.Color{})!
 	for mask in masks { editor.window.fill_rect(mask, platform.Color{})! }
 	checksum := editor.window.pixel_checksum()!
 	send(mut editor, platform.key_escape, 0, '')
@@ -487,7 +490,12 @@ fn check_go_to_line_clamped_preview() ! {
 	assert line_preview_checksum(mut editor, '4294967295', prompt_y, false)! == last_line
 	last_column := line_preview_checksum(mut editor, '3:4', prompt_y, false)!
 	assert last_column != last_line
-	assert line_preview_checksum(mut editor, '3:1', prompt_y, true)! != line_preview_checksum(mut editor, '3:4', prompt_y, true)!
+	// Zed's preview has no caret, so only the help names the column.
+	$if macos {
+		assert line_preview_checksum(mut editor, '3:1', prompt_y, true)! == line_preview_checksum(mut editor, '3:4', prompt_y, true)!
+	} $else {
+		assert line_preview_checksum(mut editor, '3:1', prompt_y, true)! != line_preview_checksum(mut editor, '3:4', prompt_y, true)!
+	}
 	assert line_preview_checksum(mut editor, '4294967295:4294967295', prompt_y, false)! == last_column
 	assert editor.document().cursor == 0
 	send(mut editor, `l`, platform.mod_control, '')
@@ -705,13 +713,15 @@ fn check_go_to_line_relocated_prompt() ! {
 	send(mut editor, 0, 0, '3')
 	editor.frame()!
 	assert editor.document().cursor == 0
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 57, y: 130 })!
+	// Zed's modal stays 80 points below the window's top on macOS, with its
+	// input at y 81 to 112; elsewhere the dialog moves off the caret.
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 57, y: $if macos { 200 } $else { 130 } })!
 	assert editor.prompt == .none && editor.document().cursor == 0
 
 	send(mut editor, `l`, platform.mod_control, '')
 	send(mut editor, 0, 0, '3')
 	editor.frame()!
-	y := line_prompt_y_below_third_row(&editor) + 14
+	y := $if macos { 96.0 } $else { line_prompt_y_below_third_row(&editor) + 14 }
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 57, y: y })!
 	assert editor.prompt == .go_to_line
 	send(mut editor, 0, 0, '+')
@@ -722,11 +732,11 @@ fn check_go_to_line_relocated_prompt() ! {
 	send(mut compact, `l`, platform.mod_control, '')
 	send(mut compact, 0, 0, '3')
 	compact.frame()!
-	// Zed centers line 3 on the second row, where the dialog fits below the
-	// caret. Elsewhere the last page keeps it on the third row, with the
-	// dialog above the caret in the short window.
+	// Zed's dialog keeps its place on macOS. Elsewhere the last page keeps
+	// line 3 on the third row, with the dialog above the caret in the short
+	// window.
 	dialog_y := $if macos {
-		112 + 2 * compact.row_height() + 6
+		82.0
 	} $else {
 		112 + 2 * compact.row_height() - 62 - 6
 	}
