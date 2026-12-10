@@ -45,6 +45,7 @@ enum SourceLanguage {
 	rust
 	json
 	markdown
+	python
 }
 
 struct QuotedRange implements Copy {
@@ -78,6 +79,22 @@ mut:
 	markdown_blank          bool
 	markdown_paragraph_rows int
 	markdown_setext_rows    int
+	// Python: the open string's quote, kind and start, the bracket frames and
+	// their argument counts, the parameter part inside `def (...)`, return
+	// annotations, and line continuations.
+	py_quote             u8
+	py_triple            bool
+	py_raw               bool
+	py_format            bool
+	py_string_start      int
+	py_content_start     int
+	py_piece_start       int
+	py_continued         bool
+	py_depth             int
+	py_frames            [16]u8
+	py_args              [16]u8
+	py_param_mode        u8
+	py_return_annotation bool
 }
 
 // Each tab caches syntax rows as drawing and navigation request them.
@@ -114,6 +131,7 @@ fn source_language(path &string) SourceLanguage {
 		'.rs' { .rust }
 		'.json' { .json }
 		'.md', '.markdown', '.mdx' { .markdown }
+		'.py', '.pyi' { .python }
 		else { .plain }
 	}
 }
@@ -162,6 +180,9 @@ fn (mut highlights SyntaxHighlights) extend_lines(document &Document, end_row in
 			}
 			highlights.state.markdown_setext_rows = 0
 			highlights.fence_rows << if fenced && highlights.state.fence != 0 { highlights.state.fence_language } else { SourceLanguage.plain }
+		} else if highlights.language == .python {
+			highlights.lines << python_line(&line, document.line_start(row), mut highlights.state,
+				mut highlights.quoted_ranges, mut tokens)
 		} else {
 			highlights.lines << highlight_line(&line, document.line_start(row), highlights.language,
 				mut highlights.state, mut highlights.block_comments, mut highlights.quoted_ranges, mut tokens)
@@ -291,7 +312,7 @@ fn is_keyword(word &string, language SourceLanguage) bool {
 		.vlang { *word in v_keywords }
 		.rust { *word in rust_keywords }
 		.json { *word in ['true', 'false', 'null'] }
-		.plain, .markdown { false }
+		.plain, .markdown, .python { false }
 	}
 }
 

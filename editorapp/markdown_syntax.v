@@ -69,6 +69,7 @@ fn markdown_line(line &string, line_start int, mut state LineSyntaxState, mut fe
 			return []SyntaxSpan{}
 		}
 		if state.fence_language == .plain { return []SyntaxSpan{} }
+		if state.fence_language == .python { return python_line(line, line_start, mut fence, mut quoted_ranges, mut tokens) }
 		return highlight_line(line, line_start, state.fence_language, mut fence, mut block_comments, mut quoted_ranges,
 			mut tokens)
 	}
@@ -166,6 +167,7 @@ fn fence_language(info string) SourceLanguage {
 		'rust', 'rs' { .rust }
 		'json', 'jsonc' { .json }
 		'v', 'vlang' { .vlang }
+		'python', 'py' { .python }
 		else { .plain }
 	}
 }

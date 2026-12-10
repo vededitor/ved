@@ -65,6 +65,55 @@ fn check_markdown_inline(root &string) ! {
 	println('editor integration: Markdown inline captures, fenced code and run markers follow Zed')
 }
 
+// Python follows Zed's highlight query: definitions, calls, builtin types,
+// parameters, `self`, annotations, keyword arguments, f-strings and strings
+// across lines.
+fn check_python_highlights(root &string) ! {
+	path := os.join_path(*root, 'highlights.py')
+	os.write_file(path, '@property\ndef area(self, x: int = 0.5, *args) -> "Shape":\n    """Doc."""\n    return self.x ** 2 + len(f"{x!r}\\n") + MAX_SIZE and True\nprint(isinstance(p, Point), Point(1, y=2), os.path.exists(p), None, ...)\nitems: list[str] = []  # note\ns = \'\'\'multi\nline\'\'\'\nx = 1\n')!
+	document := editorapp.open_document(path.clone())!
+	mut highlights := editorapp.SyntaxHighlights{}
+	highlights.prepare(&document, document.line_count())
+	expected := [
+		[0, 0, int(editorapp.SyntaxKind.function), 1, int(editorapp.SyntaxKind.attribute)],
+		[1, 0, int(editorapp.SyntaxKind.keyword), 4, int(editorapp.SyntaxKind.function), 8, int(editorapp.SyntaxKind.punctuation), 9,
+			int(editorapp.SyntaxKind.number), 15, int(editorapp.SyntaxKind.property), 18, int(editorapp.SyntaxKind.type_name), 22,
+			int(editorapp.SyntaxKind.operator), 24, int(editorapp.SyntaxKind.number), 29, int(editorapp.SyntaxKind.operator), 30,
+			int(editorapp.SyntaxKind.property), 36, int(editorapp.SyntaxKind.operator), 39, int(editorapp.SyntaxKind.type_name)],
+		[2, 4, int(editorapp.SyntaxKind.string_literal)],
+		[3, 4, int(editorapp.SyntaxKind.keyword), 11, int(editorapp.SyntaxKind.number), 16, int(editorapp.SyntaxKind.property), 18,
+			int(editorapp.SyntaxKind.operator), 25, int(editorapp.SyntaxKind.function), 29, int(editorapp.SyntaxKind.string_literal), 31,
+			int(editorapp.SyntaxKind.punctuation_special), 32, int(editorapp.SyntaxKind.plain), 35, int(editorapp.SyntaxKind.punctuation_special),
+			36, int(editorapp.SyntaxKind.string_escape), 38, int(editorapp.SyntaxKind.string_literal), 43, int(editorapp.SyntaxKind.constant),
+			52, int(editorapp.SyntaxKind.keyword), 56, int(editorapp.SyntaxKind.number)],
+		[4, 0, int(editorapp.SyntaxKind.function), 6, int(editorapp.SyntaxKind.function), 17, int(editorapp.SyntaxKind.plain), 20,
+			int(editorapp.SyntaxKind.type_name), 28, int(editorapp.SyntaxKind.type_name), 37, int(editorapp.SyntaxKind.function), 38,
+			int(editorapp.SyntaxKind.operator), 43, int(editorapp.SyntaxKind.plain), 46, int(editorapp.SyntaxKind.property), 51,
+			int(editorapp.SyntaxKind.function), 62, int(editorapp.SyntaxKind.constant), 68, int(editorapp.SyntaxKind.constant)],
+		[5, 0, int(editorapp.SyntaxKind.plain), 7, int(editorapp.SyntaxKind.type_name), 12, int(editorapp.SyntaxKind.type_name), 17,
+			int(editorapp.SyntaxKind.operator), 23, int(editorapp.SyntaxKind.comment)],
+		[6, 4, int(editorapp.SyntaxKind.string_literal)],
+		[7, 0, int(editorapp.SyntaxKind.string_literal)],
+		[8, 0, int(editorapp.SyntaxKind.plain), 4, int(editorapp.SyntaxKind.number)],
+	]
+	for checks in expected {
+		row := checks[0]
+		spans := highlights.display_line(row)
+		for index := 1; index < checks.len; index += 2 {
+			column := checks[index]
+			mut kind := editorapp.SyntaxKind.plain
+			for item in spans {
+				if column >= item.start && column < item.end {
+					kind = item.kind
+					break
+				}
+			}
+			assert int(kind) == checks[index + 1], 'row ${row} column ${column}: ${kind} in ${spans}'
+		}
+	}
+	println('editor integration: Python highlights follow Zed captures for definitions, calls, types, parameters and strings')
+}
+
 // Rust follows Zed's highlight captures: functions, types, constants,
 // operators, punctuation, fields, parameters and attributes.
 fn check_rust_highlights(root &string) ! {
