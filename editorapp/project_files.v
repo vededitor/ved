@@ -67,6 +67,9 @@ pub fn (files &ProjectFiles) len() int { return files.files.len }
 
 pub fn (files &ProjectFiles) relative_path(id int) string { return files.files[id].text.clone() }
 
+// is_recent reports whether a file came from the recently opened paths.
+pub fn (files &ProjectFiles) is_recent(id int) bool { return files.files[id].text in files.seeded_paths }
+
 pub fn (files &ProjectFiles) path_relative_to_root(path &string) ?string {
 	return project_relative_path(&files.root, path)
 }

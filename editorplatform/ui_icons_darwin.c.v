@@ -80,6 +80,10 @@ pub enum UiIcon {
 	control
 	return_key
 	escape
+	// Zed's file finder.
+	file_ignored
+	file_multiple
+	history_rerun
 }
 
 // Draw `icon` tinted with `color` in a `size`-point square at (x, y).
@@ -125,6 +129,9 @@ pub fn (mut window Window) draw_ui_icon(icon UiIcon, x f64, y f64, size f64, col
 		.control { 'icons/control.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/control.svg') }
 		.return_key { 'icons/return.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/return.svg') }
 		.escape { 'icons/escape.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/escape.svg') }
+		.file_ignored { 'icons/file_ignored.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/file_ignored.svg') }
+		.file_multiple { 'icons/file_multiple.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/file_multiple.svg') }
+		.history_rerun { 'icons/history_rerun.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/history_rerun.svg') }
 	}
 	data := asset.data()
 	if C.zp_draw_icon(window.handle, name.str, data, asset.len, x, y, size, color.r, color.g, color.b, color.a) == 0 {

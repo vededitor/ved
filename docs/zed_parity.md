@@ -268,6 +268,16 @@ namespace (`pane: close tab`, `project panel: …`, `editor: …`), and an
 empty query lists them alphabetically, as Zed does. zed.v's command set
 differs from Zed's, so the rows themselves differ.
 
+On macOS, Find File is Zed's file finder, the same Picker 34 rems wide (546
+points with its border). Beside the `Search project files...` query are
+Include Ignored Files and Toggle Multi Select, 23 points apart. Its sparse
+rows are 30.5 points tall, inset 5.5 points, each with the file's icon, its
+name and, 6 points later, the muted 12-point directory: the worktree's name
+and the file's folders ending in a slash, as in `main.rs fixture/src/`.
+Recently opened files end with the history icon, and without a query only
+they are listed, most recent first. zed.v's marks show a check before the
+icon. The footer has Preview ⌥⌘P at the start and Actions… ⌘⇧A at the end.
+
 The macOS status bar follows Zed's default items. On the left are the
 threads sidebar, the Agent panel, project search and diagnostics; on the
 right the cursor position as `line:column`, which Zed's `CursorPosition`

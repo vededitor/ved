@@ -116,7 +116,9 @@ fn check_file_picker_locations(root &string) ! {
 	assert editor.document().path.len == 0
 
 	open_picker(mut editor, 'notes.txt:2-3')
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 100, y: 191 })!
+	// The first row: Zed's finder rows start 122 points below the window's top.
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: $if macos { 200 } $else { 100 }, y: $if macos {
+		135 } $else { 191 } })!
 	assert editor.prompt == .none && editor.document().selected_text() == 'α🙂x\nthird\n'
 	assert editor.document().cursor == editor.document().line_start(1)
 
@@ -152,7 +154,8 @@ fn check_file_picker_direct_paths(root &string) ! {
 	send(mut editor, 0, 0, '+')
 
 	open_picker(mut editor, 'file://localhost${*root}/loose%20caf%C3%A9.txt#L2-L3')
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 100, y: 191 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: $if macos { 200 } $else { 100 }, y: $if macos {
+		135 } $else { 191 } })!
 	assert editor.prompt == .none && editor.document().is_dirty()
 	assert editor.document().path == os.real_path(loose)
 	assert editor.document().selected_text() == 'se+cond\nthird\n'
@@ -332,7 +335,13 @@ fn check_file_picker_recent_paths(root &string) ! {
 	send(mut editor, platform.key_down, 0, '')
 	send(mut editor, platform.key_down, 0, '')
 	send(mut editor, platform.key_enter, 0, '')
-	assert editor.prompt == .none && editor.document().path == os.real_path(browse)
+	// Without a query, Zed's finder lists only the recently opened files,
+	// most recent first: older, which the last step opened, then newer.
+	$if macos {
+		assert editor.prompt == .none && editor.document().path == os.real_path(newer)
+	} $else {
+		assert editor.prompt == .none && editor.document().path == os.real_path(browse)
+	}
 	println('editor integration: Find File shows local recent files first and lists each file once')
 }
 
@@ -530,7 +539,9 @@ fn check_file_picker_mark_review(root &string) ! {
 	send(mut editor, 0, 0, 'no such file')
 	send(mut editor, tab, shift, '')
 	editor.frame()!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 100, y: 213 })!
+	// The second row.
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: $if macos { 200 } $else { 100 }, y: $if macos {
+		166 } $else { 213 } })!
 	send(mut editor, tab, 0, '')
 	send(mut editor, platform.key_escape, 0, '')
 	assert editor.prompt == .file_picker && editor.document().path.len == 0

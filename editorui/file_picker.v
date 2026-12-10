@@ -135,20 +135,26 @@ fn (mut editor Editor) advance_file_picker() {
 	end := imin(first + picker_batch, editor.file_picker.files.len())
 	if end > first {
 		editor.file_picker.search.match_batch(&editor.file_picker.files, first, end)
-		editor.file_picker.add_matches()
+		// Zed lists only the recently opened files until a query narrows the
+		// project's files.
+		recent_only := $if macos { editor.prompt_text.trim_space().len == 0 } $else { false }
+		editor.file_picker.add_matches(recent_only)
 		editor.file_picker.matched = end
 	}
 	editor.needs_redraw = true
 }
 
-fn (mut picker FilePicker) add_matches() {
+fn (mut picker FilePicker) add_matches(recent_only bool) {
 	if picker.search.matches.len == 0 { return }
 	selected_id := if picker.moved && picker.selected < picker.matches.len {
 		picker.matches[picker.selected].id
 	} else {
 		-1
 	}
-	for found in picker.search.matches { picker.matches << found }
+	for found in picker.search.matches {
+		if recent_only && !picker.files.is_recent(found.id) { continue }
+		picker.matches << found
+	}
 	picker.matches.sort_with_compare(fn (a &editorapp.FileMatch, b &editorapp.FileMatch) int {
 		if a.literal != b.literal { return if a.literal { -1 } else { 1 } }
 		if a.score != b.score { return if a.score > b.score { -1 } else { 1 } }
@@ -355,6 +361,10 @@ fn (layout PickerLayout) row_at(x f64, y f64) ?int {
 }
 
 fn (mut editor Editor) click_file_picker(x f64, y f64) {
+	$if macos {
+		editor.click_zed_file_picker(x, y)
+		return
+	}
 	layout := editor.picker_layout(editor.file_picker.visible_selection(), picker_row_height)
 	index := layout.row_at(x, y) or { return }
 	if index < editor.file_picker.result_count() {
@@ -398,6 +408,10 @@ fn (editor &Editor) marked_file_label(index int) string {
 }
 
 fn (mut editor Editor) draw_file_picker() ! {
+	$if macos {
+		editor.draw_zed_file_picker()!
+		return
+	}
 	selected := editor.file_picker.visible_selection()
 	layout := editor.picker_layout(selected, picker_row_height)
 	left := layout.left
