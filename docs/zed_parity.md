@@ -170,7 +170,15 @@ Zed. Zed's Tab moves on from the last field to the editor with the bar
 still open; zed.v closes the bar there, keeping both texts. Select All
 Matches (Alt+Enter, or its button) selects every match, the last one
 newest, and gives the editor the keyboard; zed.v closes the bar for that
-too.
+too. Toggle Search Selection (Alt+Cmd+L, or its button, which Zed fills
+with `element.background` behind the accent icon while it is on) limits
+the search to the selections at that moment, or to the ranges it searched
+last when nothing is selected. Those ranges take
+`editor.document_highlight.read_background` under the matches. Replace and
+Replace All then change only the matches inside, and the ranges grow over
+the replacements. Closing the bar turns it off, as Zed's Dismiss does.
+Unlike Zed, which seeds the query with a selection over several lines
+and grows its query box, zed.v seeds only one-line selections.
 
 As in Zed, the bar selects the match at or after the cursor as the query
 changes, Enter and Shift+Enter move to the next and previous match with

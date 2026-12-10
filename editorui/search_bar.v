@@ -42,6 +42,12 @@ fn (editor &Editor) search_error_extent() f64 {
 // search_text is the search bar's query, for tests.
 pub fn (editor &Editor) search_text() string { return editor.search_bar_query() }
 
+// search_match_count is the number of the search bar's matches, for tests.
+pub fn (mut editor Editor) search_match_count() int {
+	editor.prepare_search_bar_matches()
+	return editor.tabs[editor.active_tab].search_highlights.count()
+}
+
 // search_error is the search bar's query error, for tests.
 pub fn (editor &Editor) search_error() string { return editor.search_query_error() }
 
@@ -149,6 +155,11 @@ fn (mut editor Editor) replace_search_match(all bool) {
 		drop_owned(replacement)
 	}
 	options := editor.tabs[active].search_options
+	if editor.tabs[active].search_within_on && editor.tabs[active].search_highlights.within().len > 0 {
+		editor.replace_search_matches_within(all, &query, &replacement)
+		editor.changed()
+		return
+	}
 	if all {
 		editor.tabs[active].document.replace_all(&query, &replacement, options) or { editor.report(err.msg()) }
 	} else {
@@ -156,6 +167,44 @@ fn (mut editor Editor) replace_search_match(all bool) {
 		editor.tabs[active].document.replace_next(&query, &replacement, options) or { editor.report(err.msg()) }
 	}
 	editor.changed()
+}
+
+// replace_search_matches_within replaces the active match, or every match,
+// inside the ranges Toggle Search Selection searches, which then cover
+// the replacements.
+fn (mut editor Editor) replace_search_matches_within(all bool, query &string, replacement &string) {
+	index := editor.search_bar_active_index()
+	if index < 0 { return }
+	active := editor.active_tab
+	mut ranges := if all {
+		editor.tabs[active].search_highlights.all()
+	} else {
+		[editor.tabs[active].search_highlights.range(index)]
+	}
+	defer { drop_owned(ranges) }
+	options := editor.tabs[active].search_options
+	mut texts := []string{}
+	mut lengths := []int{}
+	defer {
+		drop_owned(texts)
+		drop_owned(lengths)
+	}
+	for range in ranges {
+		text := editor.tabs[active].document.replacement_for(range, query, replacement, options)
+		lengths << text.len
+		texts << text
+	}
+	editor.tabs[active].document.replace_ranges(&ranges, &texts) or {
+		editor.report(err.msg())
+		return
+	}
+	editor.tabs[active].search_highlights.shift_within(&ranges, &lengths)
+	if !all {
+		// The next match after the replacement becomes active.
+		after := ranges[0].start + lengths[0]
+		editor.tabs[active].document.select_range(after, after)
+		editor.select_closest_search_match()
+	}
 }
 
 // prepare_search_bar_matches finds the matches of the bar's query.
@@ -195,6 +244,36 @@ fn (mut editor Editor) select_search_match(index int) {
 	found := editor.tabs[active].search_highlights.range(index)
 	editor.tabs[active].document.select_range(found.start, found.end)
 	editor.changed()
+}
+
+// toggle_search_selection turns Zed's Toggle Search Selection (Alt+Cmd+L,
+// or the bar's button) on or off: on, the bar searches only within the
+// selections then, or the ranges it searched last without one.
+fn (mut editor Editor) toggle_search_selection() {
+	active := editor.active_tab
+	if editor.tabs[active].search_within_on {
+		editor.clear_search_selection()
+	} else {
+		mut ranges := []editorapp.SelectionRange{}
+		for selection in editor.tabs[active].document.selections() {
+			range := selection.range()
+			if range.end > range.start { ranges << range }
+		}
+		if ranges.len == 0 { ranges = editor.tabs[active].search_within_previous.clone() }
+		editor.tabs[active].search_within_on = true
+		editor.tabs[active].search_highlights.set_within(ranges)
+	}
+	editor.needs_redraw = true
+}
+
+// clear_search_selection turns Toggle Search Selection off, keeping its
+// ranges for the next time, as Zed does when the bar closes.
+fn (mut editor Editor) clear_search_selection() {
+	active := editor.active_tab
+	if !editor.tabs[active].search_within_on { return }
+	editor.tabs[active].search_within_previous = editor.tabs[active].search_highlights.within()
+	editor.tabs[active].search_within_on = false
+	editor.tabs[active].search_highlights.set_within([]editorapp.SelectionRange{})
 }
 
 // select_all_search_matches selects every match, the last one newest, and

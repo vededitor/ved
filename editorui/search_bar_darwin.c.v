@@ -82,6 +82,10 @@ fn (mut editor Editor) press_search_bar(x f64, y f64) bool {
 		editor.toggle_search_replace()
 		return true
 	}
+	if in_search_button(x, y, layout.modes_left + search_button_pitch, center) {
+		editor.toggle_search_selection()
+		return true
+	}
 	if in_search_button(x, y, layout.modes_left + 2 * search_button_pitch, center) {
 		editor.select_all_search_matches()
 		return true
@@ -143,7 +147,15 @@ fn (mut editor Editor) draw_search_bar() ! {
 	mut x := layout.modes_left
 	modes := [editorplatform.UiIcon.replace, .quote, .select_all]
 	for mode in modes {
-		editor.draw_search_button(mode, x, center, mode == .replace && editor.search_replace, true)!
+		within := mode == .quote && editor.tabs[editor.active_tab].search_within_on
+		if within {
+			// Zed fills Toggle Search Selection's button while it is on.
+			starts := [x]
+			ends := [x + search_button_size]
+			editor.window.fill_selection(center - search_button_size / 2, search_button_size, 4, &starts, &ends,
+				editor.theme.element_background)!
+		}
+		editor.draw_search_button(mode, x, center, within || (mode == .replace && editor.search_replace), true)!
 		x += search_button_pitch
 	}
 	if editor.search_replace {

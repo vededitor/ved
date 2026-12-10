@@ -40,6 +40,8 @@ struct EditorTheme implements Copy {
 	// Zed's editor.document_highlight.read_background, which marks other
 	// occurrences of the selected text.
 	occurrence         editorplatform.Color = editorplatform.Color{ r: 0.45, g: 0.68, b: 0.91, a: 0.1 }
+	// Zed's element.background, behind a filled button.
+	element_background editorplatform.Color = editorplatform.Color{ r: 0.18, g: 0.2, b: 0.24 }
 	bracket_highlight  editorplatform.Color = editorplatform.Color{ r: 0.23, g: 0.39, b: 0.44 }
 	warning_color      editorplatform.Color = editorplatform.Color{ r: 0.93, g: 0.68, b: 0.35 }
 	icon_disabled      editorplatform.Color = editorplatform.Color{ r: 0.44, g: 0.45, b: 0.48 }
@@ -98,6 +100,7 @@ fn macos_editor_theme(dark bool) EditorTheme {
 			status_background: rgba(0x3b414dff)
 			title_background: rgba(0x3b414dff)
 			inactive_title: rgba(0x2e343eff)
+			element_background: rgba(0x2e343eff)
 			border: rgba(0x464b57ff)
 			foreground: rgba(0xdce0e5ff)
 			buffer_foreground: rgba(0xacb2beff)
@@ -165,6 +168,7 @@ fn macos_editor_theme(dark bool) EditorTheme {
 		status_background: rgba(0xdcdcddff)
 		title_background: rgba(0xdcdcddff)
 		inactive_title: rgba(0xebebecff)
+		element_background: rgba(0xebebecff)
 		border: rgba(0xc9c9caff)
 		foreground: rgba(0x242529ff)
 		buffer_foreground: rgba(0x242529ff)

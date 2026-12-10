@@ -156,4 +156,35 @@ fn check_regex_search_bar() ! {
 		assert replaced.text() == cases[2], '${pattern}: ${replaced.text()}'
 	}
 	println('editor integration: regex search matches, reports invalid patterns, and wraps the query selection in brackets')
+	check_search_within_selection()!
+}
+
+// check_search_within_selection follows Zed's Toggle Search Selection
+// (Alt+Cmd+L): the bar searches and replaces only within the selection it
+// took, and the next time without a selection within the same ranges.
+fn check_search_within_selection() ! {
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 359)!, 760, 359)!
+	send(mut editor, 0, 0, 'cat\ncat dog cat\ncat'.to_owned())
+	send(mut editor, platform.key_home, platform.mod_control, ''.to_owned())
+	send(mut editor, platform.key_down, 0, ''.to_owned())
+	send(mut editor, platform.key_end, platform.mod_shift, ''.to_owned())
+	send(mut editor, `f`, platform.mod_control, ''.to_owned())
+	send(mut editor, `l`, platform.mod_super | platform.mod_alt, ''.to_owned())
+	send(mut editor, `a`, platform.mod_control, ''.to_owned())
+	send(mut editor, 0, 0, 'cat'.to_owned())
+	editor.frame()!
+	assert editor.search_match_count() == 2, '${editor.document().anchor} ${editor.search_match_count()} ${editor.search_text()}'
+	send(mut editor, `h`, platform.mod_control, ''.to_owned())
+	send(mut editor, 0, 0, 'cow'.to_owned())
+	send(mut editor, platform.key_enter, platform.mod_control, ''.to_owned())
+	assert editor.document().text() == 'cat\ncow dog cow\ncat'
+	send(mut editor, platform.key_tab, platform.mod_shift, ''.to_owned())
+	// The ranges now cover the replacements, without a `cat`; turning the
+	// option off searches the whole buffer again.
+	assert editor.search_match_count() == 0
+	send(mut editor, `l`, platform.mod_super | platform.mod_alt, ''.to_owned())
+	assert editor.search_match_count() == 2
+	editor.frame()!
+	send(mut editor, platform.key_escape, 0, ''.to_owned())
+	println('editor integration: the search bar searches and replaces within the selection, as Zed toggles it')
 }

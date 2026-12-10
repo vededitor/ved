@@ -151,12 +151,22 @@ pub fn (mut editor Editor) frame() ! {
 	occurrence := if preview == none { editor.selection_occurrence_query() } else { ''.to_owned() }
 	defer { drop_owned(occurrence) }
 	mut preview_caret := ?editorplatform.Rect(none)
+	// Toggle Search Selection's ranges, under the matches.
+	within := if editor.search_bar_shown() { editor.tabs[active].search_highlights.within() } else { []editorapp.SelectionRange{} }
+	defer { drop_owned(within) }
 	for index, line in lines {
 		y := viewport.y + f64(index) * editor.line_height
 		text := editor.display_text(line)
 		defer { drop_owned(text) }
 		start := editor.tabs[active].document.line_start(line.row) + line.start
 		end := start + text.len
+		for range in within {
+			newline := line.end == line.line_end && range.end > end
+			if range.end > start && (range.start < end || (range.start == end && newline)) && range.end > range.start {
+				editor.draw_range(&text, imax(start, range.start) - start, imin(end, range.end) - start, y, scroll_x,
+					editor.theme.occurrence, newline)!
+			}
+		}
 		for found in matches {
 			if found.end > start && found.start < end {
 				color := if found == active_match { editor.theme.active_match } else { editor.theme.matched }

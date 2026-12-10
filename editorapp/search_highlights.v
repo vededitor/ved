@@ -8,12 +8,49 @@ mut:
 	revision u32
 	options  SearchOptions
 	ranges   []SelectionRange
+	// Zed's search within ranges keeps the matches inside them.
+	within   []SelectionRange
+	stale    bool
+}
+
+// set_within limits the matches to the ranges, or lifts the limit.
+pub fn (mut highlights SearchHighlights) set_within(ranges []SelectionRange) {
+	highlights.within = ranges
+	highlights.stale = true
+}
+
+pub fn (highlights &SearchHighlights) within() []SelectionRange { return highlights.within.clone() }
+
+// shift_within moves the ranges over edits that replaced `replaced` with
+// texts of the given lengths, sorted and apart.
+pub fn (mut highlights SearchHighlights) shift_within(replaced &[]SelectionRange, lengths &[]int) {
+	for index in 0 .. highlights.within.len {
+		range := highlights.within[index]
+		highlights.within[index] = SelectionRange{
+			start: shift_past_ranges(range.start, replaced, lengths)
+			end: shift_past_ranges(range.end, replaced, lengths)
+		}
+	}
+	highlights.stale = true
 }
 
 pub fn (mut highlights SearchHighlights) prepare(document &Document, query &string, options SearchOptions) {
 	revision := document.buffer.lamport_clock.value
-	if highlights.revision == revision && highlights.query == *query && highlights.options == options { return }
+	if !highlights.stale && highlights.revision == revision && highlights.query == *query && highlights.options == options { return }
+	highlights.stale = false
 	highlights.ranges = document.matches(query, options)
+	if highlights.within.len > 0 {
+		mut kept := []SelectionRange{}
+		for found in highlights.ranges {
+			for range in highlights.within {
+				if found.start >= range.start && found.end <= range.end {
+					kept << found
+					break
+				}
+			}
+		}
+		highlights.ranges = kept
+	}
 	highlights.query = query.clone()
 	highlights.revision = revision
 	highlights.options = options

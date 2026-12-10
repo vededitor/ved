@@ -48,8 +48,12 @@ fn (mut editor Editor) finish_pending() {
 }
 
 fn (mut editor Editor) cancel_prompt() {
-	// Closing the search bar keeps its query for Find Next.
-	if editor.search_bar_shown() { editor.save_search_bar_fields() }
+	// Closing the search bar keeps its query for Find Next and turns off
+	// searching within the selection.
+	if editor.search_bar_shown() {
+		editor.save_search_bar_fields()
+		editor.clear_search_selection()
+	}
 	preserve_scroll := editor.is_context_menu() || editor.is_tab_picker() || editor.prompt in [
 		.go_to_line, .project_search, .bookmark_picker, .bookmark_label, .file_symbol_picker, .confirm_reload, .confirm_clear_navigation_history,
 		.line_ending, .command_palette, .new_project_file, .new_project_folder, .rename_project_entry, .move_project_entry]
@@ -309,6 +313,10 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		return
 	}
 	// Zed toggles Match Case and Whole Word with Alt+Cmd+C and Alt+Cmd+W.
+	if editor.search_bar_shown() && modifiers == (editorplatform.mod_super | editorplatform.mod_alt) && key == `l` {
+		editor.toggle_search_selection()
+		return
+	}
 	if editor.search_bar_shown() && modifiers == (editorplatform.mod_super | editorplatform.mod_alt) && key in [`c`, `w`, `x`] {
 		active := editor.active_tab
 		editor.tabs[active].search_options = toggled_search_options(editor.tabs[active].search_options, key)
