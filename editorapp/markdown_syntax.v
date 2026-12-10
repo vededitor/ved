@@ -70,6 +70,10 @@ fn markdown_line(line &string, line_start int, mut state LineSyntaxState, mut fe
 		}
 		if state.fence_language == .plain { return []SyntaxSpan{} }
 		if state.fence_language == .python { return python_line(line, line_start, mut fence, mut quoted_ranges, mut tokens) }
+		if state.fence_language in [.c, .cpp] {
+			return c_line(line, line_start, state.fence_language == .cpp, mut fence, mut block_comments,
+				mut quoted_ranges, mut tokens)
+		}
 		if state.fence_language == .shell {
 			return bash_line(line, line_start, 1, mut fence, mut quoted_ranges, mut tokens)
 		}
@@ -181,7 +185,10 @@ fn fence_language(info string) SourceLanguage {
 	}
 	return match name.to_lower() {
 		'rust', 'rs' { .rust }
-		'json', 'jsonc' { .json }
+		'json' { .json }
+		'jsonc' { .jsonc }
+		'c', 'h' { .c }
+		'cpp', 'c++', 'cc', 'cxx', 'hpp' { .cpp }
 		'v', 'vlang' { .vlang }
 		'python', 'py' { .python }
 		'javascript', 'js', 'jsx' { .javascript }

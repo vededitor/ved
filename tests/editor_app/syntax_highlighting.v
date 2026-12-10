@@ -668,6 +668,10 @@ fn check_small_language_highlights(root &string) ! {
 		[3, 21, int(editorapp.SyntaxKind.comment)],
 		[5, 9, int(editorapp.SyntaxKind.function)],
 		] },
+		CSource{ name: 'fences.md', text: '```c\nint x;\n```\n```jsonc\n// note\n```\n', checks: [
+		[1, 0, int(editorapp.SyntaxKind.type_name)],
+		[4, 0, int(editorapp.SyntaxKind.comment)],
+		] },
 	] {
 		path := os.join_path(*root, source.name)
 		os.write_file(path, source.text)!
@@ -679,7 +683,7 @@ fn check_small_language_highlights(root &string) ! {
 			assert int(kind) == check[2], '${source.name} row ${check[0]} column ${check[1]}: ${kind} in ${highlights.display_line(check[0])}'
 		}
 	}
-	println('editor integration: JSONC, go.mod, env and JSDoc highlights follow Zed captures')
+	println('editor integration: JSONC, go.mod, env, JSDoc and fenced C highlights follow Zed captures')
 }
 
 // Rust follows Zed's highlight captures: functions, types, constants,
