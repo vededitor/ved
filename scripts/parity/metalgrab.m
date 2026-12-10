@@ -16,12 +16,38 @@
 #import <objc/runtime.h>
 
 static id<MTLTexture> last_texture;
+// The texture of the last drawable the app presented, which it has drawn,
+// unlike one it has only acquired.
+static id<MTLTexture> presented_texture;
 static id<CAMetalDrawable> (*original_next)(id, SEL);
+static void (*original_present_drawable)(id, SEL, id);
+static void (*original_drawable_present)(id, SEL);
+
+static void grab_present_drawable(id buffer, SEL sel, id<CAMetalDrawable> drawable) {
+    if (drawable) presented_texture = drawable.texture;
+    original_present_drawable(buffer, sel, drawable);
+}
+
+static void grab_drawable_present(id<CAMetalDrawable> drawable, SEL sel) {
+    presented_texture = drawable.texture;
+    original_drawable_present(drawable, sel);
+}
+
+// hook_drawable_present catches drawables presented directly, as GPUI does
+// while presenting with a Core Animation transaction.
+static void hook_drawable_present(id<CAMetalDrawable> drawable) {
+    if (original_drawable_present || !drawable) return;
+    Method present = class_getInstanceMethod([(id)drawable class], @selector(present));
+    if (!present) return;
+    original_drawable_present = (void *)method_getImplementation(present);
+    method_setImplementation(present, (IMP)grab_drawable_present);
+}
 
 static id<CAMetalDrawable> grab_next(CAMetalLayer *layer, SEL sel) {
     if (layer.framebufferOnly) layer.framebufferOnly = NO;
     id<CAMetalDrawable> drawable = original_next(layer, sel);
     if (drawable) last_texture = drawable.texture;
+    hook_drawable_present(drawable);
     return drawable;
 }
 
@@ -35,6 +61,7 @@ static id<CAMetalDrawable> grab_update_drawable(id update, SEL sel) {
         CAMetalLayer *layer = drawable.layer;
         if (layer.framebufferOnly) layer.framebufferOnly = NO;
         last_texture = drawable.texture;
+        hook_drawable_present(drawable);
     }
     return drawable;
 }
@@ -281,6 +308,14 @@ __attribute__((constructor)) static void install(void) {
         original_update_drawable = (void *)method_getImplementation(update_drawable);
         method_setImplementation(update_drawable, (IMP)grab_update_drawable);
     }
+    // Command buffers are instances of a private class, found from one.
+    id<MTLDevice> device = MTLCreateSystemDefaultDevice();
+    id<MTLCommandBuffer> sample = [[device newCommandQueue] commandBuffer];
+    Method present_drawable = sample ? class_getInstanceMethod([(id)sample class], @selector(presentDrawable:)) : NULL;
+    if (present_drawable) {
+        original_present_drawable = (void *)method_getImplementation(present_drawable);
+        method_setImplementation(present_drawable, (IMP)grab_present_drawable);
+    }
     Method m = class_getInstanceMethod([CAMetalLayer class], @selector(nextDrawable));
     original_next = (void *)method_getImplementation(m);
     method_setImplementation(m, (IMP)grab_next);
@@ -384,7 +419,7 @@ __attribute__((constructor)) static void install(void) {
         }
     }
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(delay * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-        write_png(last_texture, path);
+        write_png(presented_texture ?: last_texture, path);
         if (quit) exit(0);
     });
 }
