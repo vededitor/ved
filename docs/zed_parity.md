@@ -167,7 +167,10 @@ replaces the active match and selects the next, and Cmd+Enter replaces
 every match. Find in the open bar returns the keyboard to the query and
 selects it. Alt+Cmd+C and Alt+Cmd+W toggle Match Case and Whole Word, as in
 Zed. Zed's Tab moves on from the last field to the editor with the bar
-still open; zed.v closes the bar there, keeping both texts.
+still open; zed.v closes the bar there, keeping both texts. Select All
+Matches (Alt+Enter, or its button) selects every match, the last one
+newest, and gives the editor the keyboard; zed.v closes the bar for that
+too.
 
 As in Zed, the bar selects the match at or after the cursor as the query
 changes, Enter and Shift+Enter move to the next and previous match with

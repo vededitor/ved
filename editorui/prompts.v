@@ -405,6 +405,8 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 				// In the replacement, Enter replaces the active match and
 				// Cmd+Enter every match.
 				editor.replace_search_match(control)
+			} else if editor.search_bar_shown() && modifiers == editorplatform.mod_alt {
+				editor.select_all_search_matches()
 			} else if editor.search_bar_shown() {
 				// Enter and Shift+Enter move between matches; the bar stays.
 				editor.select_adjacent_search_match(modifiers == editorplatform.mod_shift)

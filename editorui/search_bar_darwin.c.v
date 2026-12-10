@@ -82,6 +82,10 @@ fn (mut editor Editor) press_search_bar(x f64, y f64) bool {
 		editor.toggle_search_replace()
 		return true
 	}
+	if in_search_button(x, y, layout.modes_left + 2 * search_button_pitch, center) {
+		editor.select_all_search_matches()
+		return true
+	}
 	if in_search_button(x, y, layout.divider + 9, center) || in_search_button(x, y, layout.divider + 9 + search_button_size, center) {
 		editor.select_adjacent_search_match(x < layout.divider + 9 + search_button_size)
 		return true

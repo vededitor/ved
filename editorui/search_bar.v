@@ -197,6 +197,25 @@ fn (mut editor Editor) select_search_match(index int) {
 	editor.changed()
 }
 
+// select_all_search_matches selects every match, the last one newest, and
+// gives the editor the keyboard, as Zed's Select All Matches (Alt+Enter or
+// the bar's button) does. zed.v closes the bar for the editor, keeping its
+// fields.
+fn (mut editor Editor) select_all_search_matches() {
+	if editor.search_bar_active_index() < 0 { return }
+	active := editor.active_tab
+	count := editor.tabs[active].search_highlights.count()
+	mut all := []editorapp.SelectionState{cap: count}
+	for index in 0 .. count {
+		found := editor.tabs[active].search_highlights.range(index)
+		all << editorapp.SelectionState{ anchor: found.start, cursor: found.end, id: index }
+	}
+	editor.tabs[active].document.set_selections(&all)
+	drop_owned(all)
+	editor.cancel_prompt()
+	editor.changed()
+}
+
 // cycle_search_field moves the keyboard like Zed's Tab and Shift+Tab in the
 // bar: from the query to the replacement, when shown, and on to the editor.
 // zed.v has no editor focus with the bar open, so leaving the fields closes

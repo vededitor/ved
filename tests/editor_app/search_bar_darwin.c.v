@@ -67,6 +67,15 @@ fn check_search_bar() ! {
 	assert editor.document().text() == 'cow dog cow dog cow'
 	send(mut editor, platform.key_escape, 0, ''.to_owned())
 	assert editor.prompt == .none
+	// Alt+Enter selects every match, the last newest, and leaves the bar.
+	send(mut editor, `f`, platform.mod_control, ''.to_owned())
+	send(mut editor, `a`, platform.mod_control, ''.to_owned())
+	send(mut editor, 0, 0, 'cow'.to_owned())
+	send(mut editor, platform.key_enter, platform.mod_alt, ''.to_owned())
+	assert editor.prompt == .none && editor.document().selections().len == 3
+	assert editor.document().selected_text() == 'cow' && editor.document().anchor == 16
+	send(mut editor, 0, 0, 'ox'.to_owned())
+	assert editor.document().text() == 'ox dog ox dog ox'
 	println('editor integration: the macOS search bar selects and steps through matches, replaces, and shortcuts close it')
 }
 
