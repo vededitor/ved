@@ -4,6 +4,7 @@ module editorui
 import commandpalette
 import editorplatform
 import fuzzymatcher
+import fuzzynucleo
 import sync.arc
 
 struct CommandSpec {
@@ -198,6 +199,10 @@ mut:
 	// Each match's character positions in its candidate, for highlights.
 	positions [][]int
 	selected   int
+	// Whether the picker ranks with nucleo, as Zed 1.31.0's command palette,
+	// tab switcher and outline do through fuzzy_nucleo; the others keep
+	// Zed's older fuzzy matcher.
+	nucleo     bool
 	// The list's scroll in points, for pickers that scroll by points; -1
 	// scrolls to the selection.
 	scroll     f64
@@ -237,7 +242,7 @@ fn (mut editor Editor) begin_command_palette() {
 			return if a.text < b.text { -1 } else if a.text > b.text { 1 } else { 0 }
 		})
 	}
-	editor.commands = FuzzyPicker{ candidates: candidates }
+	editor.commands = FuzzyPicker{ candidates: candidates, nucleo: true }
 	editor.status = ''
 	editor.begin_prompt(.command_palette, ''.to_owned())
 	editor.reset_command_matches()
@@ -259,6 +264,17 @@ fn (mut picker FuzzyPicker) reset_matches(query &string, initial int) {
 			picker.positions << []int{}
 		}
 		picker.selected = initial
+		return
+	}
+	if picker.nucleo {
+		// Smart case with the length penalty, at most 10,000 matches, as
+		// Zed's pickers ask fuzzy_nucleo for.
+		found := fuzzynucleo.match_strings(&picker.candidates, query, .smart, true, 10_000)
+		for index in 0 .. found.len {
+			picker.matches << PickerMatch{ id: found[index].candidate_id, score: found[index].score }
+			picker.positions << found[index].char_positions.clone()
+		}
+		drop_owned(found)
 		return
 	}
 	mut matcher := fuzzymatcher.from_query(query, false, true)

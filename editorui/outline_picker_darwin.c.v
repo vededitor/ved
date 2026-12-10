@@ -42,7 +42,7 @@ fn (mut editor Editor) begin_zed_outline() {
 		candidates << fuzzymatcher.string_candidate(id, entry.symbol.text.clone())
 	}
 	editor.file_symbol_picker = FileSymbolPicker{
-		picker: FuzzyPicker{ candidates: candidates }
+		picker: FuzzyPicker{ candidates: candidates, nucleo: true }
 		outline: outline
 		zed: true
 	}

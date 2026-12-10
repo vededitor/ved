@@ -359,8 +359,8 @@ and scaled to device pixels as GPUI draws them. The query uses the 14-point
 UI font in a 1.2 line height with a 17-point caret and `Execute a
 command...` as its placeholder. Below a divider, sparse inset rows are 32.5
 points tall from 4 points below it, the selected one filled with
-ghost_element.selected; names show the fuzzy matcher's positions in the
-accent color, and keybindings end 11 points from the right edge, drawn
+ghost_element.selected; names show the matched characters in the accent
+color, and keybindings end 11 points from the right edge, drawn
 like Zed's KeyBinding with command, option, control, shift and return
 icons and keys in 14-point squares. The list shows at most 384 points,
 with a 6-point thumb when it overflows. The footer, below another divider,
@@ -566,7 +566,19 @@ name and, 6 points later, the muted 12-point directory: the worktree's name
 and the file's folders ending in a slash, as in `main.rs fixture/src/`.
 Recently opened files end with the history icon, and without a query only
 they are listed, most recent first. The query's matched characters use
-the accent color in the name and the directory. After a finished scan, a
+the accent color in the name and the directory. As in Zed 1.31.0, which ranks
+the file finder, the command palette, the tab switcher and the outline
+with nucleo through its `fuzzy_nucleo` crate, zed.v ranks them with a V
+translation of nucleo-matcher 0.3.1 (`nucleomatcher/`, MPL-2.0) and of
+`fuzzy_nucleo`'s scoring (`fuzzynucleo/`). Every query word must match,
+ignoring case. A string's score is nucleo's, times 0.9 for each matched
+character whose case differs from a query with capitals, less a hundredth
+per byte, best first and later candidates first at equal scores. A path
+uses nucleo's path bonuses and adds a bonus for the words matching its
+file name, relative to the name's length, and one for matches near its
+end. The file finder ignores case. The language selector and the
+bookmark picker keep Zed's older fuzzy matcher, as Zed's language
+selector does. After a finished scan, a
 query that names no file or folder, ignoring a `:line:column` suffix and
 not ending in a separator, adds Zed's last row, a 14-point plus and
 `Create File: <query>`, which opens the new path as an unsaved file. As

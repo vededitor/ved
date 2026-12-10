@@ -29,7 +29,7 @@ fn (mut editor Editor) begin_tab_picker(kind PromptKind) {
 		}
 		candidates << fuzzymatcher.string_candidate(id, label)
 	}
-	editor.tab_picker = FuzzyPicker{ candidates: candidates }
+	editor.tab_picker = FuzzyPicker{ candidates: candidates, nucleo: true }
 	editor.begin_prompt(kind, ''.to_owned())
 	editor.reset_tab_matches()
 }

@@ -2,8 +2,8 @@
 module editorapp
 
 import fuzzymatcher
+import fuzzynucleo
 import os
-import sync.arc
 
 pub struct FileMatch implements Copy {
 pub:
@@ -18,8 +18,8 @@ pub mut:
 	matches  []FileMatch
 	location ?FileLocation
 mut:
-	matcher      fuzzymatcher.Matcher
-	cancel       arc.Atomic[bool] = arc.new_atomic(false)
+	// Zed 1.31.0's file finder ranks paths with nucleo through fuzzy_nucleo.
+	query        ?fuzzynucleo.PathQuery
 	has_query    bool
 	literal_path string
 }
@@ -31,11 +31,11 @@ pub fn file_search(query &string) FileSearch {
 	mut search := FileSearch{ has_query: true }
 	if parsed := parse_path_location(query) {
 		pattern := (*query)[..parsed.path_end]
-		search.matcher = fuzzymatcher.from_query(&pattern, true, true)
+		search.query = fuzzynucleo.path_query(&pattern, .ignore)
 		search.location = parsed.location
 		search.literal_path = query.clone()
 	} else {
-		search.matcher = fuzzymatcher.from_query(query, true, true)
+		search.query = fuzzynucleo.path_query(query, .ignore)
 	}
 	return search
 }
@@ -144,23 +144,14 @@ pub fn (mut files ProjectFiles) scan(budget int) {
 	}
 }
 
-struct PositionsResult {
-	positions []int
-}
-
 // positions returns the query's matched byte positions in a file's
 // relative path, for highlights, or none without a match.
 pub fn (mut search FileSearch) positions(files &ProjectFiles, id int) []int {
 	if !search.has_query { return []int{} }
-	empty_prefix := []rune{}
-	mut found := []PositionsResult{}
-	search.matcher.match_candidates[fuzzymatcher.StringCandidate, PositionsResult](&empty_prefix, &empty_prefix,
-		&files.files[id..id + 1], mut found, &search.cancel, fn (_ &fuzzymatcher.StringCandidate, _ f64, positions &[]int) PositionsResult {
-		return PositionsResult{ positions: positions.clone() }
-	})
-	result := if found.len > 0 { found[0].positions.clone() } else { []int{} }
-	drop_owned(found)
-	return result
+	mut query := search.query or { return []int{} }
+	found := query.match_path(&files.files[id].text) or { return []int{} }
+	search.query = query
+	return found.positions.clone()
 }
 
 pub fn (mut search FileSearch) match_batch(files &ProjectFiles, first int, end int) {
@@ -169,11 +160,15 @@ pub fn (mut search FileSearch) match_batch(files &ProjectFiles, first int, end i
 		for id in first .. end { search.matches << FileMatch{ id: id } }
 		return
 	}
-	empty_prefix := []rune{}
-	search.matcher.match_candidates[fuzzymatcher.StringCandidate, FileMatch](&empty_prefix, &empty_prefix,
-		&files.files[first..end], mut search.matches, &search.cancel, fn (candidate &fuzzymatcher.StringCandidate, score f64, _ &[]int) FileMatch {
-		return FileMatch{ id: candidate.id, score: score }
-	})
+	mut query := search.query or { return }
+	bag := query.bag()
+	for id in first .. end {
+		candidate := unsafe { &files.files[id] }
+		if !candidate.bag.is_superset(bag) { continue }
+		found := query.match_path(&candidate.text) or { continue }
+		search.matches << FileMatch{ id: candidate.id, score: found.score }
+	}
+	search.query = query
 	if search.literal_path.len == 0 { return }
 	// An exact filename may have a suffix that looks like a location.
 	for mut found in search.matches {
