@@ -3379,3 +3379,32 @@ See the [batch guide and source mappings](docs/top800_after400_batch13.md),
 [selection proof](docs/top800_after400_batch13_selection_proof.json),
 [toolchain record](docs/top800_after400_batch13_toolchain.md), and
 [combined example](examples/top800_after400_batch13/main.v).
+
+## Twenty incomplete top1000 sources completed with V ownership
+
+The announced ranks **620, 674, 779, 815, 818, 822, 823, 824, 826, 830, 832,
+835, 836, 837, 839, 841, 876, 884, 886, and 959** now have primary V modules,
+complete production function/comment maps, behavior tests, and typed native
+adapter boundaries. Thirteen had reservations without primary modules; seven
+had incomplete supporting fragments. The
+[selection proof](docs/top1000_gaps20_selection_proof.json) records that distinction.
+
+The batch maps **344 production function/trait declarations**, **482 original
+comment tokens**, and all **19 query macro arms**. Its checked ownership builds
+use unmodified **V 0.5.3 c5e0272**, built with `-prod -d ownership`, and compile
+with `-ownership -gc none -no-skip-unused -W`. Real Arc/Weak handles, consuming
+values, borrowed parameters, explicit cloning, and resource release contracts
+translate Rust ownership. UI behavior uses UI2 contracts and owned render data.
+
+The [validation report](docs/top1000_gaps20_validation.json) records **20**
+production modules, **89** behavior groups, **21** accepted ownership programs,
+**28** expected ownership rejections, and a combined 20-module compile/run.
+The collector rechecks every reused report against exact current source,
+dependency, compiler, mapping, and script fingerprints. Native UI2, Windows,
+Scap, AWS, project, ACP and database services remain explicit external adapters.
+
+See the [batch guide](docs/top1000_gaps20.md),
+[selection manifest](docs/top1000_gaps20_selection.json),
+[toolchain record](docs/top1000_gaps20_toolchain.json), and
+[combined example](examples/top1000_gaps20/main.v) for scope, reproduction,
+ownership adaptations, and remaining integration boundaries.

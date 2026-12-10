@@ -1,0 +1,99 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c5e0272",
+    "revision": "c5e0272babe8d4f2fba14b627c2c889b7be4d6da",
+    "upstream_modified": false,
+    "executable_sha256": "73eaf8778ed897d31a80a1ec114026027bc4eb5a4325b5d86c8bf66544a9fb64"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 841,
+      "module": "mentioncrease",
+      "source_path": "crates/agent_ui/src/ui/mention_crease.rs",
+      "source_blob": "7b107cfb97712a08038eb3e81ace7e5dd11fe85e",
+      "production_functions": 15,
+      "production_comments": 18,
+      "production_lines": 396,
+      "file_sha256": {
+        "mentioncrease/crease.v": "178fbefc91c65c488944f95ada65bae91958889a1a57c4ca1ae6dc0501383594",
+        "mentioncrease/crease_test.v": "d5e2981977adf7ed124ef8ac1172194e252b714542a09c7489481800c1c70a0a",
+        "mentioncrease/host.v": "037a6042b23046a2f0eaf07b2697b421f645a464e91f0979120e4e042db24b34",
+        "mentioncrease/ownership_fixtures/positive.v.txt": "487a99e8cb81d838e8b650cf80ae9a012a63fa5478730576ced49b2218072737",
+        "mentioncrease/ownership_fixtures/reject_move.v.txt": "54a783ab2af1f41548a3ccd9d5635beeb6d2c1d902767ace244e6f8c333eb9cc",
+        "mentioncrease/source_comments.v": "1d8026d9d861384c50ef25682229213400c5a102014d908d9c45a989795145f3"
+      },
+      "checks": [
+        {
+          "label": "mentioncrease_production",
+          "exit_code": 0,
+          "seconds": 4.19,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "mentioncrease_crease_test_compile",
+          "exit_code": 0,
+          "seconds": 4.084,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "mentioncrease_crease_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "mentioncrease_positive_compile",
+          "exit_code": 0,
+          "seconds": 5.118,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "mentioncrease_positive_run",
+          "exit_code": 0,
+          "seconds": 0.004,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "mentioncrease_reject_move_compile",
+          "exit_code": 1,
+          "seconds": 0.517,
+          "log_sha256": "5631f728562df514f61be7114a1136af9fa36f556c9c7a26699f0d329e9f2f2a",
+          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/mentioncrease/mentioncrease_reject_move.v:7:2: error: use of moved value: `crease`; move occurs because `crease` has type `mentioncrease.MentionCrease`, which does not implement `Copy`; value moved into function `mentioncrease.MentionCrease.render`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {
+        "controlcharacters/control_characters.v": "703f0a6112838fda1b95880082afc068c4705501de56b8b1274b5a5854134b56",
+        "controlcharacters/source_comments.v": "0a17379f9e6af308121af5ae4dbc3108432fab9143713baba6df7c24530d0a29"
+      },
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_gaps20.py": "b731c77642d6344742ec69d2944aba0c08464f43a1a44b406275041288d4cbd6",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_gaps20_selection.json": "995bc87d562bb75105cb333724cbf76e5861966947954904dc08c502bea30bd6",
+    "docs/mentioncrease_translation.json": "a0c53433c8c62b3c7b73659807d3b0d7b5d953a71c1ac0a6048dd3e585f8336f"
+  }
+}

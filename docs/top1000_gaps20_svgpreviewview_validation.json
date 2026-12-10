@@ -1,0 +1,96 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c5e0272",
+    "revision": "c5e0272babe8d4f2fba14b627c2c889b7be4d6da",
+    "upstream_modified": false,
+    "executable_sha256": "73eaf8778ed897d31a80a1ec114026027bc4eb5a4325b5d86c8bf66544a9fb64"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 837,
+      "module": "svgpreviewview",
+      "source_path": "crates/svg_preview/src/svg_preview_view.rs",
+      "source_blob": "0d912b9dfb4e42b98eabe14aef5ef1d215b2b91f",
+      "production_functions": 21,
+      "production_comments": 2,
+      "production_lines": 376,
+      "file_sha256": {
+        "svgpreviewview/host.v": "a8a99624a7743db7efab25e5192b55f2311a5eb4cb90a47bfaf9edb684a94d81",
+        "svgpreviewview/ownership_fixtures/positive.v.txt": "c23391bdeb90316ebf578c608a297e68a61ca981674c0b62e484e38924166026",
+        "svgpreviewview/ownership_fixtures/reject_move.v.txt": "53bc7757abf93a623e42d2148a320cb24ebf4e2a41a1a24e2bf504935b3a59fa",
+        "svgpreviewview/preview.v": "78c576d56120a5477c736d86f7dc6af8e9af1241c6d11570def85f1ef9511252",
+        "svgpreviewview/preview_test.v": "ea402e6786b3165eb304dc8e7d5618da18be64666b25097d0075b3737a6e7761",
+        "svgpreviewview/source_comments.v": "28c428ab9b8933f26fb543ed5ebc84761814d9cd94ff607591113be97aa6577e"
+      },
+      "checks": [
+        {
+          "label": "svgpreviewview_production",
+          "exit_code": 0,
+          "seconds": 4.54,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "svgpreviewview_preview_test_compile",
+          "exit_code": 0,
+          "seconds": 5.31,
+          "log_sha256": "61e461c9c9885bf74f4de34df9088b4e3187f500607c86828b2ec6ef077524d2"
+        },
+        {
+          "label": "svgpreviewview_preview_test_run",
+          "exit_code": 0,
+          "seconds": 0.013,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "svgpreviewview_positive_compile",
+          "exit_code": 0,
+          "seconds": 6.844,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "svgpreviewview_positive_run",
+          "exit_code": 0,
+          "seconds": 0.004,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "svgpreviewview_reject_move_compile",
+          "exit_code": 1,
+          "seconds": 0.807,
+          "log_sha256": "d36c0219554be6facc701d00c076798ea17564cbdbc4456669631d900d2058be",
+          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/svgpreviewview/svgpreviewview_reject_move.v:8:10: error: use of moved value: `image.owner`; move occurs because `image.owner` has type `arc.Arc[svgpreviewview.Resource]`, which does not implement `Copy`; value moved into function `svgpreviewview.image_result`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_gaps20.py": "b731c77642d6344742ec69d2944aba0c08464f43a1a44b406275041288d4cbd6",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_gaps20_selection.json": "995bc87d562bb75105cb333724cbf76e5861966947954904dc08c502bea30bd6",
+    "docs/svgpreviewview_translation.json": "9da9e68f5ef1da1bb04c72b2a14e996fd37e0a926919b67acdc70a9870c6e4b4"
+  }
+}

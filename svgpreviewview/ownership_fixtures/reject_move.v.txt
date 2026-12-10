@@ -1,0 +1,9 @@
+import svgpreviewview
+
+fn release(_ u64) {}
+fn main() {
+	image := svgpreviewview.Image{owner: svgpreviewview.resource(1, release)}
+	result := svgpreviewview.image_result(image)
+	println(result.images.len)
+	println(image.owner.get().id)
+}

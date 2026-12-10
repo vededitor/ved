@@ -1,0 +1,10 @@
+import svgpreviewview
+
+fn release(_ u64) {}
+fn main() {
+	owner := svgpreviewview.resource(1, release)
+	image := svgpreviewview.Image{owner: owner.clone()}
+	result := svgpreviewview.image_result(image)
+	assert result.images[0].owner.get().id == 1
+	assert owner.strong_count() == 2
+}

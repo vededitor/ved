@@ -1,0 +1,238 @@
+{
+  "rank": 841,
+  "module": "mentioncrease",
+  "source_path": "crates/agent_ui/src/ui/mention_crease.rs",
+  "source_blob": "7b107cfb97712a08038eb3e81ace7e5dd11fe85e",
+  "production_ranges": [],
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl MentionCrease",
+      "source_line": 33,
+      "file": "mentioncrease/crease.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "mention_uri",
+      "rust_owner": "impl MentionCrease",
+      "source_line": 55,
+      "file": "mentioncrease/crease.v",
+      "symbols": [
+        "mention_uri"
+      ]
+    },
+    {
+      "rust": "workspace",
+      "rust_owner": "impl MentionCrease",
+      "source_line": 60,
+      "file": "mentioncrease/crease.v",
+      "symbols": [
+        "workspace"
+      ]
+    },
+    {
+      "rust": "is_toggled",
+      "rust_owner": "impl MentionCrease",
+      "source_line": 65,
+      "file": "mentioncrease/crease.v",
+      "symbols": [
+        "is_toggled"
+      ]
+    },
+    {
+      "rust": "is_loading",
+      "rust_owner": "impl MentionCrease",
+      "source_line": 70,
+      "file": "mentioncrease/crease.v",
+      "symbols": [
+        "is_loading"
+      ]
+    },
+    {
+      "rust": "tooltip",
+      "rust_owner": "impl MentionCrease",
+      "source_line": 75,
+      "file": "mentioncrease/crease.v",
+      "symbols": [
+        "tooltip"
+      ]
+    },
+    {
+      "rust": "image_preview",
+      "rust_owner": "impl MentionCrease",
+      "source_line": 80,
+      "file": "mentioncrease/crease.v",
+      "symbols": [
+        "image_preview"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl RenderOnce for MentionCrease",
+      "source_line": 90,
+      "file": "mentioncrease/crease.v",
+      "symbols": [
+        "render"
+      ]
+    },
+    {
+      "rust": "open_mention_uri",
+      "rust_owner": "free",
+      "source_line": 155,
+      "file": "mentioncrease/crease.v",
+      "symbols": [
+        "open_mention_uri"
+      ]
+    },
+    {
+      "rust": "open_migrated_rule",
+      "rust_owner": "free",
+      "source_line": 221,
+      "file": "mentioncrease/crease.v",
+      "symbols": [
+        "open_migrated_rule"
+      ]
+    },
+    {
+      "rust": "open_skill_file",
+      "rust_owner": "free",
+      "source_line": 274,
+      "file": "mentioncrease/crease.v",
+      "symbols": [
+        "open_skill_file"
+      ]
+    },
+    {
+      "rust": "skill_content_buffer_title",
+      "rust_owner": "free",
+      "source_line": 301,
+      "file": "mentioncrease/crease.v",
+      "symbols": [
+        "skill_content_buffer_title"
+      ]
+    },
+    {
+      "rust": "open_read_only_markdown_buffer",
+      "rust_owner": "free",
+      "source_line": 309,
+      "file": "mentioncrease/crease.v",
+      "symbols": [
+        "open_read_only_markdown_buffer"
+      ]
+    },
+    {
+      "rust": "reveal_in_project_panel",
+      "rust_owner": "free",
+      "source_line": 346,
+      "file": "mentioncrease/crease.v",
+      "symbols": [
+        "reveal_in_project_panel"
+      ]
+    },
+    {
+      "rust": "open_thread",
+      "rust_owner": "free",
+      "source_line": 364,
+      "file": "mentioncrease/crease.v",
+      "symbols": [
+        "open_thread"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 221,
+      "text": "/// Notify the user that rules became skills and open the skill the rule was",
+      "file": "mentioncrease/source_comments.v"
+    },
+    {
+      "source_line": 222,
+      "text": "/// migrated into. Migrated skills live in the local global skills dir, so the",
+      "file": "mentioncrease/source_comments.v"
+    },
+    {
+      "source_line": 223,
+      "text": "/// file is always resolved against the local filesystem (local, SSH, or",
+      "file": "mentioncrease/source_comments.v"
+    },
+    {
+      "source_line": 224,
+      "text": "/// collab). Does nothing else when no matching skill exists.",
+      "file": "mentioncrease/source_comments.v"
+    },
+    {
+      "source_line": 252,
+      "text": "// Local project: open the editable on-disk file if it exists.",
+      "file": "mentioncrease/source_comments.v"
+    },
+    {
+      "source_line": 259,
+      "text": "// Remote/collab: `open_abs_path` targets the remote project, where this",
+      "file": "mentioncrease/source_comments.v"
+    },
+    {
+      "source_line": 260,
+      "text": "// local file doesn't exist, so read it locally and show it read-only.",
+      "file": "mentioncrease/source_comments.v"
+    },
+    {
+      "source_line": 264,
+      "text": "// No readable migrated skill: do nothing.",
+      "file": "mentioncrease/source_comments.v"
+    },
+    {
+      "source_line": 280,
+      "text": "// Built-in skills have synthetic paths with no on-disk file, so show their",
+      "file": "mentioncrease/source_comments.v"
+    },
+    {
+      "source_line": 281,
+      "text": "// embedded content in a local buffer instead.",
+      "file": "mentioncrease/source_comments.v"
+    },
+    {
+      "source_line": 309,
+      "text": "/// Open `content` as a local, read-only Markdown buffer, for files with no",
+      "file": "mentioncrease/source_comments.v"
+    },
+    {
+      "source_line": 310,
+      "text": "/// openable path in the active project (built-in skills, and migrated rules and",
+      "file": "mentioncrease/source_comments.v"
+    },
+    {
+      "source_line": 311,
+      "text": "/// this machine's global rules on remote/collab projects). It's deliberately",
+      "file": "mentioncrease/source_comments.v"
+    },
+    {
+      "source_line": 312,
+      "text": "/// not registered with the project's buffer store: that keeps it out of search",
+      "file": "mentioncrease/source_comments.v"
+    },
+    {
+      "source_line": 313,
+      "text": "/// and avoids `Project::create_local_buffer` panicking on remote projects.",
+      "file": "mentioncrease/source_comments.v"
+    },
+    {
+      "source_line": 323,
+      "text": "// Set markdown highlighting asynchronously \u2014 the buffer",
+      "file": "mentioncrease/source_comments.v"
+    },
+    {
+      "source_line": 324,
+      "text": "// opens instantly and the highlighting appears once loaded.",
+      "file": "mentioncrease/source_comments.v"
+    },
+    {
+      "source_line": 377,
+      "text": "// Right now we only support loading threads in the native agent.",
+      "file": "mentioncrease/source_comments.v"
+    }
+  ]
+}

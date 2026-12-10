@@ -154,6 +154,11 @@ mut:
 	grammar arc.Weak[Grammar]
 	map_ HighlightMap
 }
+// Borrow the whole source while deriving a weak cache entry. Copying the map
+// through this borrow preserves the SourceEntry owner returned by insertion.
+fn weak_source(source &SourceEntry) WeakSource {
+	return WeakSource{grammar: source.grammar.downgrade(), map_: source.map_}
+}
 fn (source &WeakSource) clone() WeakSource { return WeakSource{grammar: source.grammar.clone(), map_: source.map_} }
 struct TextHighlightEntry implements Owned, Drop {
 mut:
@@ -192,7 +197,7 @@ pub fn (mut cache TextHighlightCache) get(key TextHighlightKey, text_chunks &[]s
 pub fn (mut cache TextHighlightCache) insert(key TextHighlightKey, text string, highlights ResolvedHighlights) ResolvedHighlights {
 	cost := uint(text.len) + highlights.cost_bytes()
 	mut sources := []WeakSource{}
-	for i in 0 .. highlights.sources.len { sources << WeakSource{grammar: highlights.sources[i].grammar.downgrade(), map_: highlights.sources[i].map_} }
+	for i in 0 .. highlights.sources.len { sources << weak_source(&highlights.sources[i]) }
 	cache.lru.insert(key, TextHighlightEntry{text: text, sources: sources, runs: highlights.runs.clone()}, cost)
 	return highlights
 }

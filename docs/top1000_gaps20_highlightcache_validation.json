@@ -31,10 +31,11 @@
       "production_comments": 1,
       "production_lines": 254,
       "file_sha256": {
-        "highlightcache/cache.v": "2bb25c57a52c765631c0568e12e4a97195a1fffe3652c76bc6053aec34754d8f",
+        "highlightcache/cache.v": "453c4d42bba22ed371e64d4df3e3522ede21ee0f0dd5421b9c31c0efa0cdc6df",
         "highlightcache/cache_test.v": "a16f1cd44709b695db4c05d1b6c9a7469938f76f55dc7aa175e0d11cde465107",
         "highlightcache/hashes.v": "0297c634db0e5d8ce270d3b073866cfc8992893c1159932da3016e9ccd7a8508",
         "highlightcache/ownership_fixtures/positive_cache_lifecycle.v.txt": "7c9fdbffb5a01de9cf01053418487a964751038d5246ac1eb4792d05a644d961",
+        "highlightcache/ownership_fixtures/positive_text_insert.v.txt": "4c8ba80b51acc0731645360e1282dc9bf11fc47b851a015cfbfbc2e8066ad7ce",
         "highlightcache/ownership_fixtures/reject_moved_highlights.v.txt": "a8eafb00cd18902bfbe46e7fcb3a24c45ec5830c2bb0abc41c40cc83bd876ab7",
         "highlightcache/source_comments.v": "d452f4825c5a04d70dbe98340905d8370e16099640190ee21d585fb9a96a813d"
       },
@@ -42,44 +43,56 @@
         {
           "label": "highlightcache_production",
           "exit_code": 0,
-          "seconds": 4.063,
+          "seconds": 2.356,
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
           "label": "highlightcache_cache_test_compile",
           "exit_code": 0,
-          "seconds": 3.33,
+          "seconds": 2.485,
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
           "label": "highlightcache_cache_test_run",
           "exit_code": 0,
-          "seconds": 0.005,
+          "seconds": 0.002,
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
           "label": "highlightcache_positive_cache_lifecycle_compile",
           "exit_code": 0,
-          "seconds": 3.193,
+          "seconds": 2.315,
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
           "label": "highlightcache_positive_cache_lifecycle_run",
           "exit_code": 0,
-          "seconds": 0.002,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "highlightcache_positive_text_insert_compile",
+          "exit_code": 0,
+          "seconds": 2.498,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "highlightcache_positive_text_insert_run",
+          "exit_code": 0,
+          "seconds": 0.001,
           "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
           "label": "highlightcache_reject_moved_highlights_compile",
           "exit_code": 1,
-          "seconds": 0.366,
+          "seconds": 0.364,
           "log_sha256": "ab5e163bfd8f03f49b818d2401db9cbae6abf59433d5407b0c71fc7a9d25fb79",
           "expected_ownership_diagnostic": "build/top1000_gaps20_validation/highlightcache/highlightcache_reject_moved_highlights.v:6:10: error: use of moved value: `input`; move occurs because `input` has type `highlightcache.ResolvedHighlights`, which does not implement `Copy`; value moved into function `highlightcache.ChunkHighlightCache.insert`; consider cloning the value"
         }
       ],
       "behavior_groups": 5,
       "local_dependency_sha256": {},
-      "ownership_positive_controls": 1,
+      "ownership_positive_controls": 2,
       "ownership_rejections": 1,
       "status": "passed"
     }

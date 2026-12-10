@@ -1,0 +1,20 @@
+import highlightcache
+import sync.arc
+
+fn main() {
+	grammar := highlightcache.new_grammar(31, 1)
+	chunks := ['fn ', 'main']
+	key := highlightcache.new_text_highlight_key(&chunks, 7)
+	input := highlightcache.ResolvedHighlights{
+		sources: [highlightcache.SourceEntry{grammar: grammar.clone(), map_: highlightcache.HighlightMap{grammar_identity: 31, generation: 1}}]
+		runs: arc.new([highlightcache.HighlightRun{start: 0, end: 7}])
+	}
+	mut cache := highlightcache.new_text_cache()
+	mut returned := cache.insert(key, 'fn main'.to_owned(), input)
+	assert returned.is_current()
+	assert grammar.strong_count() == 2
+	returned.drop()
+	assert grammar.strong_count() == 1
+	grammar.get().generation.store(2)
+	assert cache.get(key, &chunks) == none
+}

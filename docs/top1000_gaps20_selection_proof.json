@@ -1,0 +1,274 @@
+{
+  "selection_baseline": "731936e8e362ae2e9bed668de310f6349ddd2d8c",
+  "ranking_path": "top1000.txt",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "announced_before_translation": true,
+  "selected_source_count": 20,
+  "reserved_without_primary_count": 13,
+  "partial_source_completion_count": 7,
+  "method": "Read the baseline Git tree for each primary module and map. Search tracked V files for the exact Rust source path and V files/translation maps for its basename. References can denote supporting fragments or reservations and do not establish full production coverage. The new per-function maps and exact pinned source inventories define the completed scope.",
+  "modules": [
+    {
+      "rank": 620,
+      "module": "remotemock",
+      "source_path": "crates/remote/src/transport/mock.rs",
+      "prior_state": "reservation_without_primary_module",
+      "primary_module_existed": false,
+      "primary_map_existed": false,
+      "existing_v_source_references": []
+    },
+    {
+      "rank": 674,
+      "module": "bedrockcatalog",
+      "source_path": "crates/bedrock/src/model_catalog.rs",
+      "prior_state": "reservation_without_primary_module",
+      "primary_module_existed": false,
+      "primary_map_existed": false,
+      "existing_v_source_references": []
+    },
+    {
+      "rank": 779,
+      "module": "utilprocess",
+      "source_path": "crates/util/src/process.rs",
+      "prior_state": "reservation_without_primary_module",
+      "primary_module_existed": false,
+      "primary_map_existed": false,
+      "existing_v_source_references": []
+    },
+    {
+      "rank": 815,
+      "module": "highlightcache",
+      "source_path": "crates/language_core/src/highlight_cache.rs",
+      "prior_state": "incomplete_supporting_fragments",
+      "primary_module_existed": false,
+      "primary_map_existed": false,
+      "existing_v_source_references": [],
+      "baseline_source_basename_references": [
+        "docs/languagecore_translation.json"
+      ],
+      "supporting_fragment_evidence": {
+        "baseline_blobs": {
+          "languagecore/highlights.v": "3d7d41bb1db02c68b8bb11f0ef4c055ebb004b2c",
+          "languagecore/core_types.v": "6defeb872e00bdf685b434294093f29be07efaa2",
+          "docs/languagecore_translation.json": "154aa8665816aa0da173914c2b747dcd78a95096"
+        },
+        "remaining_primary_logic": "Single-grammar highlight helpers and a supplemental source entry existed. General cost-budgeted LRU, chunk cache, multiple weak grammar sources, and chunk hashing/matching remained missing."
+      }
+    },
+    {
+      "rank": 818,
+      "module": "cloudllmclient",
+      "source_path": "crates/cloud_llm_client/src/cloud_llm_client.rs",
+      "prior_state": "incomplete_supporting_fragments",
+      "primary_module_existed": false,
+      "primary_map_existed": false,
+      "existing_v_source_references": [],
+      "baseline_source_basename_references": [],
+      "supporting_fragment_evidence": {
+        "baseline_blobs": {
+          "userstore/types.v": "46348d5c478ebb7e0e0ebfd904d01a8511b9fbbd",
+          "userstore/store.v": "fcc6027e4d2d78673a805fe0f68afb4e794abae1",
+          "cloudmodels/types.v": "8d006d6d0d7bd003e40e770f613a3d7e908d0c14",
+          "editprediction/wire.v": "0541d6ddf7c44ca71b05e903da4c38e42d7bce03"
+        },
+        "remaining_primary_logic": "Usage-limit/header helpers, concrete completion/status records, and rejection encoding existed. The generic consuming completion-event extractors and complete wire/serialization/shared-ID surface remained missing."
+      }
+    },
+    {
+      "rank": 822,
+      "module": "predictionloadproject",
+      "source_path": "crates/edit_prediction_cli/src/load_project.rs",
+      "prior_state": "reservation_without_primary_module",
+      "primary_module_existed": false,
+      "primary_map_existed": false,
+      "existing_v_source_references": []
+    },
+    {
+      "rank": 823,
+      "module": "editorconfig",
+      "source_path": "crates/editor/src/config.rs",
+      "prior_state": "reservation_without_primary_module",
+      "primary_module_existed": false,
+      "primary_map_existed": false,
+      "existing_v_source_references": []
+    },
+    {
+      "rank": 824,
+      "module": "windowsclipboard",
+      "source_path": "crates/gpui_windows/src/clipboard.rs",
+      "prior_state": "reservation_without_primary_module",
+      "primary_module_existed": false,
+      "primary_map_existed": false,
+      "existing_v_source_references": []
+    },
+    {
+      "rank": 826,
+      "module": "gitcore",
+      "source_path": "crates/git/src/git.rs",
+      "prior_state": "incomplete_supporting_fragments",
+      "primary_module_existed": false,
+      "primary_map_existed": false,
+      "existing_v_source_references": [],
+      "baseline_source_basename_references": [
+        "compliancechecks/types.v",
+        "compliancegit/git.v",
+        "docs/compliancechecks_translation.json",
+        "docs/compliancegit_translation.json",
+        "docs/editor_git_translation_map.json",
+        "editorgit/blame.v",
+        "editorgit/hunks.v",
+        "editorgit/render.v",
+        "editorgit/reviews.v",
+        "editorgit/source_comments.v",
+        "editorgit/types.v",
+        "gitstore/models_status.v"
+      ],
+      "supporting_fragment_evidence": {
+        "baseline_blobs": {
+          "gitstore/models_status.v": "2ce01983a564ac93867671c99e2982b1d5bf1343",
+          "branchpicker/native.v": "09908343d9d8f4c9a2e2bc1c884cbb35598d0acb"
+        },
+        "remaining_primary_logic": "OID string/byte helpers existed, and the branch picker still reported a missing normalization adapter. The complete OID API, normalization, and action declarations remained missing."
+      }
+    },
+    {
+      "rank": 830,
+      "module": "appdatabase",
+      "source_path": "crates/db/src/db.rs",
+      "prior_state": "reservation_without_primary_module",
+      "primary_module_existed": false,
+      "primary_map_existed": false,
+      "existing_v_source_references": []
+    },
+    {
+      "rank": 832,
+      "module": "dbquery",
+      "source_path": "crates/db/src/query.rs",
+      "prior_state": "reservation_without_primary_module",
+      "primary_module_existed": false,
+      "primary_map_existed": false,
+      "existing_v_source_references": []
+    },
+    {
+      "rank": 835,
+      "module": "acpruntime",
+      "source_path": "crates/agent_servers/src/acp/runtime.rs",
+      "prior_state": "reservation_without_primary_module",
+      "primary_module_existed": false,
+      "primary_map_existed": false,
+      "existing_v_source_references": []
+    },
+    {
+      "rank": 836,
+      "module": "collabcontacts",
+      "source_path": "crates/collab/src/db/queries/contacts.rs",
+      "prior_state": "reservation_without_primary_module",
+      "primary_module_existed": false,
+      "primary_map_existed": false,
+      "existing_v_source_references": []
+    },
+    {
+      "rank": 837,
+      "module": "svgpreviewview",
+      "source_path": "crates/svg_preview/src/svg_preview_view.rs",
+      "prior_state": "reservation_without_primary_module",
+      "primary_module_existed": false,
+      "primary_map_existed": false,
+      "existing_v_source_references": []
+    },
+    {
+      "rank": 839,
+      "module": "keycontextview",
+      "source_path": "crates/language_tools/src/key_context_view.rs",
+      "prior_state": "reservation_without_primary_module",
+      "primary_module_existed": false,
+      "primary_map_existed": false,
+      "existing_v_source_references": []
+    },
+    {
+      "rank": 841,
+      "module": "mentioncrease",
+      "source_path": "crates/agent_ui/src/ui/mention_crease.rs",
+      "prior_state": "reservation_without_primary_module",
+      "primary_module_existed": false,
+      "primary_map_existed": false,
+      "existing_v_source_references": []
+    },
+    {
+      "rank": 876,
+      "module": "scapcapture",
+      "source_path": "crates/gpui/src/platform/scap_screen_capture.rs",
+      "prior_state": "incomplete_supporting_fragments",
+      "primary_module_existed": false,
+      "primary_map_existed": false,
+      "existing_v_source_references": [],
+      "baseline_source_basename_references": [],
+      "supporting_fragment_evidence": {
+        "baseline_blobs": {
+          "gpuiplatform/native_contracts.v": "5c1bdf7e7e185de21c826d1f05498147e2e0e642",
+          "gpuiplatform/default_logic.v": "aa04fc80eb41c7fe433ffe3367057bc697a71e1b",
+          "linuxplatform/api.v": "741fa0b672502102fe7629f0c38ee4be0936c31c",
+          "windowsplatform/api.v": "21c5cec123caa7e950e981e2f7590b39950956d5"
+        },
+        "remaining_primary_logic": "Capture interfaces, unsupported defaults, and native forwarding existed. The Scap lifecycle, display filtering, first-frame size, capture options, cancellation, and frame-size conversion remained missing."
+      }
+    },
+    {
+      "rank": 884,
+      "module": "assetcache",
+      "source_path": "crates/gpui/src/asset_cache.rs",
+      "prior_state": "incomplete_supporting_fragments",
+      "primary_module_existed": false,
+      "primary_map_existed": false,
+      "existing_v_source_references": [],
+      "baseline_source_basename_references": [],
+      "supporting_fragment_evidence": {
+        "baseline_blobs": {
+          "gpuiapp/assets.v": "dc9a4dd1ab080f4b15b39ba1aa21a4b949c674cd",
+          "gpuiapp/types.v": "bb80b308a154f78fd8bcaae1023453a7db4a3879"
+        },
+        "remaining_primary_logic": "Basic cache key/ensure/get/complete support and a task/output/clone-callback record existed. Weak-state task publication, loading-view notification, use_by, single completion, and AssetLogger remained missing."
+      }
+    },
+    {
+      "rank": 886,
+      "module": "editpredictiontypes",
+      "source_path": "crates/edit_prediction_types/src/edit_prediction_types.rs",
+      "prior_state": "incomplete_supporting_fragments",
+      "primary_module_existed": false,
+      "primary_map_existed": false,
+      "existing_v_source_references": [],
+      "baseline_source_basename_references": [
+        "docs/zedpredictiondelegate_translation.json"
+      ],
+      "supporting_fragment_evidence": {
+        "baseline_blobs": {
+          "zedpredictiondelegate/delegate.v": "77549fbd4890fed96e9af42cb246f24eba609123",
+          "docs/zedpredictiondelegate_translation.json": "ba5a443781716cea29e9ba437751325b95acd705",
+          "editprediction/adapters.v": "8b98d904c36a8f88dd699d065eb2a2db00b2c80d",
+          "codestralclient/types.v": "101478d24e1ea3df98ac8c4c279fd163dc695223"
+        },
+        "remaining_primary_logic": "Supporting prediction payloads existed; sibling adapters explicitly reported missing interpolation. Generic delegate/default/handle implementation and interpolation remained missing."
+      }
+    },
+    {
+      "rank": 959,
+      "module": "controlcharacters",
+      "source_path": "crates/ui/src/utils/control_characters.rs",
+      "prior_state": "incomplete_supporting_fragments",
+      "primary_module_existed": false,
+      "primary_map_existed": false,
+      "existing_v_source_references": [],
+      "baseline_source_basename_references": [
+        "uilabel/label.v"
+      ],
+      "supporting_fragment_evidence": {
+        "baseline_blobs": {
+          "uilabel/label.v": "1d90d2fc8518856838696bd7b9fcc18d3384b615",
+          "uihighlightedlabel/label.v": "cb72eaf399e1b00838f4cbf41909bd43d90a27e3"
+        },
+        "remaining_primary_logic": "Scalar substitution and partial offset remapping existed. Offsets beyond text length, UTF-8 boundary validation, unchanged-input fast path, and the full source/comment mapping remained missing."
+      }
+    }
+  ]
+}

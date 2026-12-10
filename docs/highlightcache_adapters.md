@@ -9,3 +9,9 @@ The sibling `Grammar`/`HighlightMap` contract is represented by an identity and 
 The supplemental FxHasher byte implementation is reused from the repository's already translated `gpuiplatform/hashes.v` (rustc-hash 2.1.3); each source chunk is a distinct write and finish rotates the accumulator as in the original hasher. Budgets use V representation sizes with the same key/value/cost and approximate four-pointer node accounting.
 
 Tests cover LRU eviction and replacement, oversized and zero-cost entries, clear, run clipping, atomic revision invalidation, hash collision text checks, multiple grammar sources, weak-cycle prevention, strong chunk ownership and UTF-8 chunk matching. Imported ownership controls prove insertion consumes highlights and explicit Arc clones preserve live owners.
+
+Text-cache insertion derives weak sources through a borrowed `SourceEntry`
+helper. This preserves the owning `ResolvedHighlights` returned to its caller,
+including when all twenty modules are compiled together. The imported
+`positive_text_insert` fixture covers this exact public API and checks retained
+grammar ownership and subsequent invalidation.

@@ -1,0 +1,12 @@
+import mentioncrease
+
+fn release(_ u64) {}
+fn main() {
+	owner := mentioncrease.new_workspace(1, release)
+	weak := owner.downgrade()
+	assert owner.strong_count() == 1
+	crease := mentioncrease.new('id', 'icon', 'label').workspace([weak])
+	rendered := crease.render(&mentioncrease.ThemeSettings{}, 20)
+	assert rendered.label == 'label'
+	assert owner.strong_count() == 1
+}
