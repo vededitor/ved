@@ -119,9 +119,9 @@ fn (mut editor Editor) zed_status_labels(cursor editorapp.Position) !(editorplat
 	}
 	language_width := editor.window.measure_ui_text(&language, zed_status_label_size)!.width
 	position_width := editor.window.measure_ui_text(&position, zed_status_label_size)!.width
-	// Zed's layout puts each label on a whole point.
-	language_x := math.round(f64(editor.width) - zed_status_language_right - language_width)
-	position_x := math.round(language_x - zed_status_label_gap - position_width)
+	// Zed's layout puts each label on a whole point, its width rounded up.
+	language_x := math.round(f64(editor.width) - zed_status_language_right - layout_width(language_width))
+	position_x := math.round(language_x - zed_status_label_gap - layout_width(position_width))
 	return editorplatform.Rect{ x: position_x, y: top, width: position_width, height: status_bar_height },
 		editorplatform.Rect{ x: language_x, y: top, width: language_width, height: status_bar_height }
 }
