@@ -388,6 +388,13 @@ over the placeholder with the caret after it. The chevron of a folded
 line takes the accent color, and the bracket highlight below marks the
 pair around that caret.
 
+Fold All and Fold at Level 1 to 9 work as Zed's do, from the command
+palette or, on macOS, Cmd+K Cmd+0 to Cmd+9. Fold All folds every block,
+nested ones too, so unfolding an outer block leaves its inner blocks
+folded. Fold at Level N folds the blocks nested N deep, skipping a block
+that holds a selection, and then nothing inside it. A caret that a new fold
+hides moves to the end of that fold's first line.
+
 On macOS, Cmd+Left goes to the line's indentation and then its start, as
 Zed's Move to Beginning of Line with `stop_at_indent` does, Cmd+Right to
 its end, and Cmd+Up and Down to the buffer's start and end; Shift selects.
@@ -655,10 +662,11 @@ pending keystroke for up to a second. In the editor, a second keystroke
 runs Zed's binding for the commands zed.v has: E, T, U and W close the
 tabs to the left, to the right, the clean ones and all of them; Z toggles
 soft wrap; R reveals the file in Finder; P copies its path; M opens the
-language selector; Cmd+L toggles the fold at the caret; Cmd+J unfolds
+language selector; Cmd+L toggles the fold at the caret; Cmd+0 folds
+everything and Cmd+1 to Cmd+9 fold at that level; Cmd+J unfolds
 everything; and Cmd+/ toggles a block comment. Any other keystroke, or
 one after the second, acts on its own, and Cmd+K alone does nothing.
-Zed's other Cmd+K bindings (splits and panes, pinning, folding by level,
+Zed's other Cmd+K bindings (splits and panes, pinning,
 the theme and encoding selectors, Rewrap, Save Without Formatting) wait on
 features zed.v doesn't have yet.
 

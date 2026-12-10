@@ -85,6 +85,19 @@ pub fn (mut d Document) reveal_row(row int) bool {
 	return removed
 }
 
+// add_folds folds each range, keeping the folds already there, as Zed
+// keeps the creases nested in one it folds.
+pub fn (mut d Document) add_folds(ranges &[]FoldRange) {
+	for index in 0 .. ranges.len {
+		range := ranges[index]
+		if range.first < 0 || range.last <= range.first || range.last >= d.line_count() { continue }
+		d.folds << Fold{
+			start: d.buffer.snapshot_value.anchor_after(d.line_end(range.first))
+			end: d.buffer.snapshot_value.anchor_before(d.line_end(range.last))
+		}
+	}
+}
+
 pub fn (mut d Document) unfold_all() bool {
 	if d.folds.len == 0 { return false }
 	d.folds.clear()

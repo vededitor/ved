@@ -77,6 +77,17 @@ enum EditorCommand {
 	unfold
 	toggle_fold
 	unfold_all
+	// Zed's Fold All (Cmd+K Cmd+0) and Fold at Level 1 to 9 (Cmd+K Cmd+1-9).
+	fold_all
+	fold_at_level_1
+	fold_at_level_2
+	fold_at_level_3
+	fold_at_level_4
+	fold_at_level_5
+	fold_at_level_6
+	fold_at_level_7
+	fold_at_level_8
+	fold_at_level_9
 	edit_bookmark_label
 	view_bookmarks
 	go_to_next_bookmark
@@ -480,6 +491,11 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 		.fold { editor.fold_at_caret() }
 		.unfold { editor.unfold_at_caret() }
 		.toggle_fold { editor.toggle_fold_at_caret() }
+		.fold_all { editor.fold_all() }
+		.fold_at_level_1, .fold_at_level_2, .fold_at_level_3, .fold_at_level_4, .fold_at_level_5, .fold_at_level_6,
+		.fold_at_level_7, .fold_at_level_8, .fold_at_level_9 {
+			editor.fold_at_level(int(command) - int(EditorCommand.fold_at_level_1) + 1)
+		}
 		.unfold_all {
 			if !editor.tabs[active].document.unfold_all() { editor.report('Nothing is folded.') }
 			editor.needs_redraw = true

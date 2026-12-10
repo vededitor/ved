@@ -205,6 +205,7 @@ fn main() {
 	check_json_guides_and_fold_toggles(&root) or { panic(err) }
 	check_language_indent_width(&root) or { panic(err) }
 	check_code_folding(&root) or { panic(err) }
+	check_fold_levels(&root) or { panic(err) }
 	check_switch_last_active_tab(&root) or { panic(err) }
 	check_numbered_tabs(&root) or { panic(err) }
 	check_save_all(&root) or { panic(err) }

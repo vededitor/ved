@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module editorui
 
+import editorapp
 import editorplatform
 
 // Zed shows a disclosure chevron in the gutter for a line that starts an
@@ -130,6 +131,87 @@ pub fn (mut editor Editor) fold_at_caret() {
 		}
 	}
 	editor.report('Nothing to fold here.')
+}
+
+// crease_for_row is the fold that `row` starts: its indented block with
+// the line closing its bracket, as Zed's crease_for_buffer_row gives an
+// indent crease, or none.
+fn (editor &Editor) crease_for_row(row int) ?editorapp.FoldRange {
+	block_last := editor.indent_block_last(row)
+	if block_last <= row { return none }
+	closing := editor.fold_closing_row(row, block_last)
+	return editorapp.FoldRange{ first: row, last: if closing > 0 { closing } else { block_last } }
+}
+
+// fold_all folds every block, nested ones too, as Zed's Fold All does. A
+// caret the folds hide moves to the end of the outermost fold's first line,
+// where Zed clips it.
+pub fn (mut editor Editor) fold_all() {
+	count := editor.document().line_count()
+	mut creases := []editorapp.FoldRange{}
+	for row in 0 .. count {
+		if crease := editor.crease_for_row(row) { creases << crease }
+	}
+	if creases.len == 0 {
+		editor.report('Nothing to fold here.')
+		return
+	}
+	editor.tabs[editor.active_tab].document.add_folds(&creases)
+	editor.clip_caret_out_of_folds()
+	editor.needs_redraw = true
+}
+
+// fold_at_level folds the blocks nested `level` deep, as Zed's Fold at
+// Level does, except those around a selection, and keeps the folds there.
+pub fn (mut editor Editor) fold_at_level(level int) {
+	document := editor.document()
+	mut kept := [][]int{}
+	for selection in document.selections() {
+		range := selection.range()
+		kept << [document.position(range.start).row, document.position(range.end).row]
+	}
+	mut creases := []editorapp.FoldRange{}
+	mut stack := [[0, document.line_count() - 1, 1]]
+	for stack.len > 0 {
+		frame := stack.pop()
+		mut start := frame[0]
+		end := frame[1]
+		current := frame[2]
+		for start < end {
+			crease := editor.crease_for_row(start) or {
+				start++
+				continue
+			}
+			nested_start := crease.first + 1
+			nested_end := crease.last
+			if current < level {
+				stack << [nested_start, nested_end, current + 1]
+			} else if current == level {
+				// Fold unless a selection is inside the fold.
+				if !kept.any(it[1] >= nested_start && it[0] <= nested_end) { creases << crease }
+			}
+			start = imax(start + 1, nested_end)
+		}
+	}
+	editor.tabs[editor.active_tab].document.add_folds(&creases)
+	editor.needs_redraw = true
+}
+
+// clip_caret_out_of_folds collapses a selection the folds hide to the end
+// of the outermost hiding fold's first line.
+fn (mut editor Editor) clip_caret_out_of_folds() {
+	document := editor.document()
+	row := document.position(document.cursor).row
+	folds := document.fold_ranges()
+	defer { drop_owned(folds) }
+	for fold in folds {
+		if fold.first < row && row <= fold.last {
+			end := document.line_end(fold.first)
+			editor.tabs[editor.active_tab].document.select_range(end, end)
+			editor.changed()
+			return
+		}
+	}
 }
 
 pub fn (mut editor Editor) unfold_at_caret() {

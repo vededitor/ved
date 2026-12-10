@@ -1065,3 +1065,42 @@ fn check_block_opening_indentation(root &string) ! {
 	assert editor.document().text() == 'fn main() {\n    \n    run();\n}\n'
 	println('editor integration: lines after an opening bracket indent a level further')
 }
+
+// check_fold_levels follows Zed's Fold at Level and Fold All: a level folds
+// the blocks nested that deep, except around a selection, and Fold All folds
+// every block, moving a hidden caret to the outer fold's first line.
+fn check_fold_levels(root &string) ! {
+	path := os.join_path(*root, 'fold-levels.rs')
+	os.write_file(path, 'fn a() {\n    if x {\n        y();\n    }\n}\nfn b() {\n    z();\n}\n')!
+	mut editor := editorui.new_editor(editorapp.open_document(path.clone())!, platform.headless(480, 359)!, 480, 359)!
+	open_command_palette(mut editor, 'Fold at Level 2')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().fold_ranges() == [editorapp.FoldRange{ first: 1, last: 3 }]
+	open_command_palette(mut editor, 'Fold at Level 1')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().fold_ranges() == [editorapp.FoldRange{ first: 0, last: 4 }, editorapp.FoldRange{ first: 5, last: 7 }]
+	assert editor.document().unfold_all()
+	// A selection inside a block keeps it open.
+	editor.go_to_location(editorapp.FileLocation{ line: 7, column: 5 })
+	open_command_palette(mut editor, 'Fold at Level 1')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().fold_ranges() == [editorapp.FoldRange{ first: 0, last: 4 }]
+	assert editor.document().unfold_all()
+	$if macos {
+		// Cmd+K Cmd+0 folds everything; the caret leaves the hidden rows.
+		send(mut editor, `k`, platform.mod_super, '')
+		send(mut editor, `0`, platform.mod_super, '')
+		editor.frame()!
+		assert editor.document().fold_ranges() == [editorapp.FoldRange{ first: 0, last: 4 }, editorapp.FoldRange{ first: 5, last: 7 }]
+		assert editor.document().position(editor.document().cursor).row == 5
+		// Unfolding the outer block leaves the nested one folded.
+		editor.go_to_location(editorapp.FileLocation{ line: 1, column: 1 })
+		open_command_palette(mut editor, 'Unfold')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.document().fold_ranges() == [editorapp.FoldRange{ first: 1, last: 3 }, editorapp.FoldRange{ first: 5, last: 7 }]
+		assert editor.document().unfold_all()
+		editor.frame()!
+		assert editor.is_folded(1) == false
+	}
+	println('editor integration: Fold at Level and Fold All fold the blocks as Zed does')
+}
