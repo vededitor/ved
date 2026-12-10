@@ -7,6 +7,9 @@ $if !linux && !macos {
 	pub fn open(_ string, _ int, _ int) !Window {
 		return error('native editor host requires macOS or Linux X11/XWayland')
 	}
+	pub fn (window &Window) scale() f64 { return window.scale }
+	pub fn (window &Window) start_window_drag() bool { return false }
+	pub fn (window &Window) toggle_maximize_window() bool { return false }
 	pub fn headless(_ int, _ int) !Window {
 		return error('headless editor requires macOS or Linux')
 	}
