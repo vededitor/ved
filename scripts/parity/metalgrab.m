@@ -108,6 +108,11 @@ static NSWindowOcclusionState grab_occlusion_state(NSWindow *window, SEL sel) {
     return NSWindowOcclusionStateVisible;
 }
 
+// Launched apps activate themselves, which would take the keyboard from
+// whoever is using this Mac, so the grabber ignores their requests.
+static void grab_no_activation(id app, SEL sel) {}
+static void grab_no_activation_flag(id app, SEL sel, BOOL flag) {}
+
 static BOOL force_key;
 static BOOL (*original_is_key)(id, SEL);
 
@@ -297,6 +302,10 @@ static NSPasteboard *grab_pasteboard_named(id self, SEL _cmd, NSPasteboardName n
 __attribute__((constructor)) static void install(void) {
     const char *out = getenv("ZG_OUT");
     if (!out) return;
+    Method activate_flag = class_getInstanceMethod([NSApplication class], @selector(activateIgnoringOtherApps:));
+    if (activate_flag) method_setImplementation(activate_flag, (IMP)grab_no_activation_flag);
+    Method activate = class_getInstanceMethod([NSApplication class], NSSelectorFromString(@"activate"));
+    if (activate) method_setImplementation(activate, (IMP)grab_no_activation);
     Method named = class_getClassMethod([NSPasteboard class], @selector(pasteboardWithName:));
     original_pasteboard_named = method_getImplementation(named);
     method_setImplementation(named, (IMP)grab_pasteboard_named);
@@ -370,9 +379,9 @@ __attribute__((constructor)) static void install(void) {
         original_is_active = (void *)method_getImplementation(active);
         method_setImplementation(active, (IMP)grab_is_active);
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)((delay - 3) * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-            if (@available(macOS 14.0, *)) [NSApp activate]; else [NSApp activateIgnoringOtherApps:YES];
+            // The app is never activated, which would send whatever someone
+            // types on this Mac into it; it is told it is active instead.
             NSWindow *window = main_window();
-            [window makeKeyAndOrderFront:nil];
             if (!window.isKeyWindow) {
                 // Tell the app and its window delegate what activation would.
                 force_key = YES;
