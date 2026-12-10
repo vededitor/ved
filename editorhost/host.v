@@ -237,7 +237,9 @@ fn window_event(event &gg.Event) bool {
 	mut host := g_host
 	if isnil(host) || !host.ready || host.closed { return false }
 	x := f64(event.mouse_x)
-	y := f64(event.mouse_y)
+	// Sokol's macOS backend puts the pointer a framebuffer pixel above
+	// AppKit's location, so the editor gets it back.
+	y := f64(event.mouse_y) + $if macos { 1 / host.editor.window.scale() } $else { 0.0 }
 	modifiers := event.modifiers & 0x0f
 	mut consumed := true
 	match event.typ {

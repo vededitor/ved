@@ -140,10 +140,9 @@ fn (mut editor Editor) draw_button_tooltip() ! {
 	height := button_tooltip_line_height + (if meta.len > 0 { button_tooltip_meta_line_height } else { 0.0 }) + 8 + 2
 	// GPUI anchors a tooltip at the pointer plus a point, flipping it to
 	// the left or above when it would leave the window, and the container
-	// pads the box by 8 and 10 points. The window's pointer reads half a
-	// point above GPUI's.
+	// pads the box by 8 and 10 points.
 	mouse_x := editor.pointer_x
-	mouse_y := editor.pointer_y + f64(title_bar_band) + 0.5
+	mouse_y := editor.pointer_y + f64(title_bar_band)
 	outer_width := width + 8
 	outer_height := height + 10
 	window_height := f64(editor.height) + f64(title_bar_band)
@@ -159,7 +158,17 @@ fn (mut editor Editor) draw_button_tooltip() ! {
 	}
 	left := origin_x + 8
 	top := origin_y + 10 - f64(title_bar_band)
-	rect := editorplatform.Rect{ x: left, y: top, width: width, height: height }
+	// GPUI snaps the box's edges to device pixels; the contents keep their
+	// positions.
+	scale := editor.window.scale()
+	snapped_left := gpui_snap(left, scale)
+	snapped_top := gpui_snap(top + f64(title_bar_band), scale) - f64(title_bar_band)
+	rect := editorplatform.Rect{
+		x: snapped_left
+		y: snapped_top
+		width: gpui_snap(left + width, scale) - snapped_left
+		height: gpui_snap(top + f64(title_bar_band) + height, scale) - f64(title_bar_band) - snapped_top
+	}
 	dark := editor.window.prefers_dark_appearance()
 	editor.window.draw_elevated_surface(rect, button_tooltip_radius, editor.theme.panel, editor.theme.border_variant, dark)!
 	text_top := top + 1 + 4 + zed_text_offset(button_tooltip_line_height, metrics.height)
