@@ -134,6 +134,10 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 			editor.run_command(.duplicate_project_entry)!
 			return
 		}
+		if !editor.project.focused && editor.prompt == .none && key == `d` && modifiers == editorplatform.mod_super {
+			editor.select_next_occurrence()!
+			return
+		}
 		if editor.project.focused && key == `n`
 			&& modifiers in [editorplatform.mod_super, editorplatform.mod_super | editorplatform.mod_alt] {
 			editor.begin_project_create(alt, true)
@@ -293,6 +297,9 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 }
 
 pub fn (mut editor Editor) go_to_location(location editorapp.FileLocation) {
+	// Zed autoscrolls to a location, which shows the scrollbars and, with
+	// overlay scrollers, hides them a second later.
+	editor.show_scrollbars()
 	document := &editor.tabs[editor.active_tab].document
 	row, end_row := location_rows(&location, document.line_count() - 1)
 	if location.end_line != none {

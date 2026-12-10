@@ -171,6 +171,26 @@ fn check_document_context_menu() ! {
 	assert editor.document().anchor == anchor && editor.document().cursor == cursor
 	println('editor integration: text context menu preserves selection and routes mouse, palette, and read-only actions')
 	check_copy_and_trim()!
+	$if macos { check_select_next_occurrence()! }
+}
+
+// check_select_next_occurrence follows Zed's Cmd+D as far as one cursor
+// goes: it selects the word at the caret, and adding another occurrence
+// reports that multiple cursors aren't available.
+fn check_select_next_occurrence() ! {
+	text := 'fn main() {}\nmain\nalone\n'
+	mut editor := editorui.new_editor(editorapp.new_document(text.clone())!, platform.headless(480, 359)!, 480, 359)!
+	editor.go_to_location(editorapp.FileLocation{ line: 3, column: 2 })
+	send(mut editor, `d`, platform.mod_super, '')
+	send(mut editor, `d`, platform.mod_super, '')
+	assert editor.document().selected_text() == 'alone' && editor.status == ''
+	editor.go_to_location(editorapp.FileLocation{ line: 1, column: 5 })
+	send(mut editor, `d`, platform.mod_super, '')
+	assert editor.document().selected_text() == 'main' && editor.status == ''
+	send(mut editor, `d`, platform.mod_super, '')
+	assert editor.document().selected_text() == 'main' && editor.status == 'Multiple cursors are not available yet.'
+	assert editor.document().text() == text
+	println('editor integration: Cmd+D selects the word at the caret and needs multiple cursors for more')
 }
 
 // check_copy_and_trim follows Zed's Copy and Trim: the first line's

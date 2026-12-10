@@ -283,6 +283,11 @@ namespace (`pane: close tab`, `project panel: …`, `editor: …`), and an
 empty query lists them alphabetically, as Zed does. zed.v's command set
 differs from Zed's, so the rows themselves differ.
 
+Cmd+D follows Zed's Select Next as far as one cursor goes: without a
+selection it selects the word at the caret. Adding the next occurrence
+needs multiple cursors, which zed.v doesn't have yet, so it reports that;
+like Zed, it does nothing when there is no other occurrence.
+
 On macOS, Ctrl+Tab opens Zed's tab switcher: a Picker 28 rems wide in
 the modal layer without a query field, listing the tabs by recent use in
 sparse 30.5-point rows inset 5 points on the left and 3 on the right,
@@ -546,7 +551,8 @@ functions and `#[cfg(test)]` modules show Zed's run icon in the gutter.
 
 With macOS overlay scrollers, Zed's scrollbar follows its scroll manager:
 the first editor shows it until the first scroll, and later it shows for a
-second after a scroll or while the pointer moves over it. It also stays
+second after a scroll, a jump to a location, such as opening a file at a
+line, or while the pointer moves over it. It also stays
 while the caret is out of view or a search is open. The thumb edges and the
 caret marker fall on device pixels.
 
