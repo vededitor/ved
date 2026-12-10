@@ -72,6 +72,7 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | JSON | Keys, literals, punctuation, escapes; two-column guides; fold chevron | Matches for the fixture |
 | JavaScript, TypeScript | Tree-sitter captures, injected regex | Matches for the fixtures |
 | Go | Tree-sitter captures | Matches for the fixture |
+| YAML, CSS | Tree-sitter captures | Match for the fixtures |
 | Python | Tree-sitter captures | Matches for the fixture; Zed's status bar also shows the active Python toolchain |
 | Glyph rasterization | GPUI glyph atlas | Matches: glyphs drawn through GPUI-style masks |
 | Icon rasterization | GPUI SVG sprites | Matches: icons drawn through GPUI-style masks |
@@ -158,6 +159,19 @@ recognizes these line by line, so emphasis that spans lines stays plain.
 Core Text would otherwise shape Lilex's `***` ligature across a change of
 face, so, like GPUI's `layout_line`, every other font run is set a hair
 larger.
+
+YAML follows Zed's query: keys use the property color, plain scalars the
+string, number, boolean or null color by their value, anchors, aliases
+and tags the type color with `&` and `*` in `punctuation.special`, and a
+doubled quote in a single-quoted scalar is an escape. Block scalars after
+`|` or `>` stay strings while their lines are indented.
+
+CSS follows Zed's query: tags, `*`, `&` and pseudo selectors use the tag
+color, classes and ids One's `selector` color, properties the property
+color, plain values and `@media` queries the constant color, numbers the
+number color with units in the type color, colors `string.special`, and
+at-rules, `from`, `to` and `!important` the keyword color. As in Zed, a
+shorthand such as `14px/1.5` continues as a plain value after its number.
 
 Go follows Zed's query. Package names use `namespace`, which matches
 plain text in One Light but is brighter in One Dark. Types are found where
