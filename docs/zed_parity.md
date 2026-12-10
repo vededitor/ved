@@ -195,8 +195,14 @@ the queries before and after the one reached, keeping the typed query as a
 draft that Down past the newest brings back, and an empty query recalls
 the one reached. In a query of several lines they step through the
 history only from its start or its end, and move between rows otherwise.
-The history outlives the bar. The project search tab's Up and Down still
-move between matches.
+The history outlives the bar. The project search tab keeps the project's
+histories of the query, the include and the exclude filters, 500 entries
+each that always add, as Zed's do: a search joins them when it is
+confirmed, with Enter from the query (each time) or as the results first
+take the keyboard, and the filters join while their row shows. Up and
+Down in the query or a filter recall that field's history and search
+again; in the results they move between matches. The histories outlive
+the tab.
 
 As in Zed, the bar selects the match at or after the cursor as the query
 changes, Enter and Shift+Enter move to the next and previous match with

@@ -161,6 +161,7 @@ fn (mut editor Editor) search_view_key(key u64, modifiers u32) bool {
 	alt := modifiers & editorplatform.mod_alt != 0
 	if key == editorplatform.key_escape {
 		editor.project_search.results_focused = !editor.project_search.results_focused
+		if editor.project_search.results_focused { editor.record_project_search_history(false) }
 		editor.prompt_selection_end = 0
 		editor.needs_redraw = true
 		return true
@@ -182,6 +183,7 @@ fn (mut editor Editor) search_view_key(key u64, modifiers u32) bool {
 		if editor.project_search.results_focused || alt {
 			editor.open_project_match()
 		} else if editor.project_search.matches.len > 0 {
+			editor.record_project_search_history(true)
 			editor.project_search.results_focused = true
 			editor.project_search.selected = 0
 			editor.project_search.scroll = 0
@@ -190,7 +192,14 @@ fn (mut editor Editor) search_view_key(key u64, modifiers u32) bool {
 		return true
 	}
 	if key in [editorplatform.key_up, editorplatform.key_down] && modifiers == 0 {
-		editor.select_search_view_match(if key == editorplatform.key_up { -1 } else { 1 })
+		up := key == editorplatform.key_up
+		// In the query and the filters, Up and Down recall their history; in
+		// the results they move between matches.
+		if editor.project_search.results_focused {
+			editor.select_search_view_match(if up { -1 } else { 1 })
+		} else {
+			editor.step_project_search_history(up)
+		}
 		return true
 	}
 	if key == `g` && modifiers & ~editorplatform.mod_shift == editorplatform.mod_super {
@@ -1161,6 +1170,7 @@ fn (mut editor Editor) press_search_view_results(x f64, y f64) ! {
 				}
 				.line {
 					editor.project_search.results_focused = true
+					editor.record_project_search_history(false)
 					// A click selects the match on its line nearest the click.
 					for index in row.first .. row.end {
 						if int(editor.project_search.matches[index].location.line) - 1 == row.row {

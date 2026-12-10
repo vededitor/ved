@@ -146,11 +146,7 @@ fn (mut editor Editor) open_search_bar(initial string, replace bool) {
 	if seeded { editor.add_search_history() }
 }
 
-const search_history_limit = 50
-
-// add_search_history keeps a query the bar searched for, as Zed's
-// SearchHistory does with ReplacePreviousIfContains: a query that extends
-// the newest replaces it, so typing a word keeps one entry. A query that
+// add_search_history keeps a query the bar searched for. A query that
 // doesn't parse isn't searched for, and isn't kept.
 fn (mut editor Editor) add_search_history() {
 	query := editor.search_bar_query()
@@ -164,14 +160,7 @@ fn (mut editor Editor) add_search_history() {
 		drop_owned(query)
 		return
 	}
-	editor.search_history_draft = none
-	if editor.search_history.len > 0 && query.contains(editor.search_history.last()) {
-		editor.search_history[editor.search_history.len - 1] = query
-	} else {
-		if editor.search_history.len >= search_history_limit { editor.search_history.delete(0) }
-		editor.search_history << query
-	}
-	editor.search_history_selection = editor.search_history.len - 1
+	editor.search_history.add(mut editor.search_history_cursor, query)
 }
 
 // search_history_navigates reports whether Up or Down steps through the
@@ -183,36 +172,11 @@ fn (editor &Editor) search_history_navigates(up bool) bool {
 	return if up { offset == 0 } else { offset == editor.prompt_text.len }
 }
 
-// step_search_history recalls the previous or the next query, keeping what
-// was typed as a draft that Down past the newest brings back.
+// step_search_history recalls the previous or the next query.
 fn (mut editor Editor) step_search_history(up bool) {
 	current := editor.prompt_text.clone()
 	defer { drop_owned(current) }
-	selection := editor.search_history_selection
-	mut target := ''
-	if up {
-		if current.len == 0 && selection >= 0 && selection < editor.search_history.len {
-			target = editor.search_history[selection].clone()
-		} else {
-			if selection < 0 || selection >= editor.search_history.len || editor.search_history[selection] != current {
-				editor.search_history_draft = current.clone()
-			}
-			previous := if selection >= 0 { selection - 1 } else { editor.search_history.len - 1 }
-			if previous < 0 || previous >= editor.search_history.len { return }
-			editor.search_history_selection = previous
-			target = editor.search_history[previous].clone()
-		}
-	} else {
-		if selection >= 0 && selection + 1 < editor.search_history.len {
-			editor.search_history_selection = selection + 1
-			target = editor.search_history[selection + 1].clone()
-		} else if draft := editor.search_history_draft {
-			editor.search_history_draft = none
-			target = draft.clone()
-		} else {
-			return
-		}
-	}
+	target := editor.search_history.step(mut editor.search_history_cursor, &current, up) or { return }
 	editor.prompt_text = target
 	editor.prompt_cursor = editor.prompt_text.len
 	editor.prompt_selection_start = 0

@@ -39,6 +39,12 @@ mut:
 	// Zed's replace row and its text.
 	replace         bool
 	replacement     string
+	// Where Up and Down are in the project's histories of the query and
+	// the filters, and whether the search was confirmed into them.
+	query_cursor    QueryHistoryCursor
+	include_cursor  QueryHistoryCursor
+	exclude_cursor  QueryHistoryCursor
+	confirmed       bool
 	// The files whose excerpts are folded under their headers.
 	folded          []string
 	// The file the project panel last revealed for the selected match.
@@ -111,6 +117,7 @@ fn (mut editor Editor) reset_project_search() {
 	defer { drop_owned(query_error) }
 	if query_error.len > 0 { return }
 	editor.project_search.searched = editor.project_search.query.clone()
+	editor.project_search.confirmed = false
 	editor.project_search.scroll = 0
 	editor.project_search.chosen = false
 	editor.project_search.folded = []string{}
@@ -225,6 +232,43 @@ fn (mut editor Editor) adopt_search_buffer(index int) {
 fn (editor &Editor) project_search_skips_ignored(path &string) bool {
 	if editor.project_search_options.include_ignored { return false }
 	return editor.project.tree.git_status(path) == .ignored
+}
+
+// record_project_search_history keeps the confirmed search's query and
+// filters in the project's histories, as Zed does when a search is
+// confirmed: from the query with Enter, or as the results take the
+// keyboard. Enter keeps it again; the results only once.
+fn (mut editor Editor) record_project_search_history(again bool) {
+	if editor.project_search.searched.len == 0 || (editor.project_search.confirmed && !again) { return }
+	editor.project_search.confirmed = true
+	editor.project_query_history.add(mut editor.project_search.query_cursor, editor.project_search.searched.clone())
+	if !editor.project_search.filters { return }
+	if editor.project_search.include.len > 0 {
+		editor.project_include_history.add(mut editor.project_search.include_cursor, editor.project_search.include.clone())
+	}
+	if editor.project_search.exclude.len > 0 {
+		editor.project_exclude_history.add(mut editor.project_search.exclude_cursor, editor.project_search.exclude.clone())
+	}
+}
+
+// step_project_search_history recalls a field's previous or next entry, as
+// Zed's Previous and Next History Query do in the search tab, and searches.
+fn (mut editor Editor) step_project_search_history(up bool) {
+	current := editor.prompt_text.clone()
+	defer { drop_owned(current) }
+	target := match editor.project_search.field {
+		0 { editor.project_query_history.step(mut editor.project_search.query_cursor, &current, up) }
+		1 { editor.project_include_history.step(mut editor.project_search.include_cursor, &current, up) }
+		2 { editor.project_exclude_history.step(mut editor.project_search.exclude_cursor, &current, up) }
+		else { ?string(none) }
+	}
+	text := target or { return }
+	editor.prompt_text = text
+	editor.prompt_cursor = editor.prompt_text.len
+	editor.prompt_selection_start = 0
+	editor.prompt_selection_end = 0
+	editor.prompt_text_changed()
+	editor.needs_redraw = true
 }
 
 // project_search_error is Zed's message for a regex query that doesn't

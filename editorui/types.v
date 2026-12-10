@@ -186,11 +186,13 @@ mut:
 	search_bar_handoff string
 	// The rows the search bar's query shows, from 1 to Zed's 4.
 	search_query_rows int = 1
-	// Zed's buffer search history: its queries, oldest first, the one Up and
-	// Down reached, or -1, and the query typed before they moved.
-	search_history           []string
-	search_history_selection int = -1
-	search_history_draft     ?string
+	// Zed's buffer search history, and its project search histories of the
+	// query, include and exclude fields, which outlive the search tab.
+	search_history        QueryHistory = QueryHistory{ limit: 50, replace_if_contains: true }
+	search_history_cursor QueryHistoryCursor
+	project_query_history   QueryHistory = QueryHistory{ limit: 500 }
+	project_include_history QueryHistory = QueryHistory{ limit: 500 }
+	project_exclude_history QueryHistory = QueryHistory{ limit: 500 }
 	// The search bar's replace row, whether it has the keyboard, and the
 	// text of the search bar's field that does not.
 	search_replace    bool

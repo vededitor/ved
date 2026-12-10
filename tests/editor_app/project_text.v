@@ -548,4 +548,41 @@ fn check_project_search_ignored(root &string) ! {
 		editor.frame()!
 	}
 	println('editor integration: project search leaves Git-ignored files until Include Ignored is on')
+	check_project_search_history(root)!
+}
+
+// check_project_search_history follows Zed's project search history: a
+// search confirmed with Enter joins it, and Up and Down in the query recall
+// its queries, which search again.
+fn check_project_search_history(root &string) ! {
+	$if macos {
+		project := os.join_path(*root, 'project search history')
+		os.mkdir_all(project)!
+		os.write_file(os.join_path(project, 'notes.txt'), 'alpha beta\nbeta\n')!
+		mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 429)!, 760, 429)!
+		editor.open_path(project.clone())!
+		find_project_text(mut editor, 'alpha')
+		send(mut editor, platform.key_enter, 0, '')
+		send(mut editor, platform.key_escape, 0, '')
+		send(mut editor, `a`, platform.mod_super, '')
+		send(mut editor, 0, 0, 'beta')
+		settle_project_search(mut editor)
+		assert editor.project_match_paths().len == 2
+		send(mut editor, platform.key_enter, 0, '')
+		send(mut editor, platform.key_escape, 0, '')
+		send(mut editor, platform.key_up, 0, '')
+		settle_project_search(mut editor)
+		mut query, _ := editor.search_tab_query()
+		assert query == 'alpha' && editor.project_match_paths().len == 1
+		send(mut editor, platform.key_down, 0, '')
+		settle_project_search(mut editor)
+		query, _ = editor.search_tab_query()
+		assert query == 'beta' && editor.project_match_paths().len == 2
+		// In the results, Up and Down still move between matches.
+		send(mut editor, platform.key_enter, 0, '')
+		send(mut editor, platform.key_down, 0, '')
+		query, _ = editor.search_tab_query()
+		assert query == 'beta'
+	}
+	println('editor integration: project search keeps a history that Up and Down recall in the query')
 }
