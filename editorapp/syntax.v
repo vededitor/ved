@@ -32,6 +32,8 @@ pub enum SyntaxKind {
 	markup_punctuation
 	// Go's package names, Zed's `namespace`.
 	namespace
+	// CSS class and id selectors.
+	selector
 }
 
 pub struct SyntaxSpan implements Copy {
@@ -138,6 +140,15 @@ mut:
 	yaml_string_start int
 	yaml_block        int = -1
 	yaml_flow         int
+	// CSS: an open comment, the brace depth, whether a declaration value or
+	// an at-rule prelude (2 for keyframes) is being read, and the depth of a
+	// keyframes block.
+	css_comment         bool
+	css_comment_start   int
+	css_depth           int
+	css_value           bool
+	css_prelude         u8
+	css_keyframes_depth int
 }
 
 // Each tab caches syntax rows as drawing and navigation request them.
@@ -179,6 +190,7 @@ fn source_language(path &string) SourceLanguage {
 		'.ts', '.tsx', '.mts', '.cts' { .typescript }
 		'.go' { .golang }
 		'.yaml', '.yml' { .yaml }
+		'.css' { .css }
 		else { .plain }
 	}
 }
@@ -230,6 +242,9 @@ fn (mut highlights SyntaxHighlights) extend_lines(document &Document, end_row in
 		} else if highlights.language in [.javascript, .typescript] {
 			highlights.lines << js_line(&line, document.line_start(row), highlights.language == .typescript,
 				mut highlights.state, mut highlights.block_comments, mut highlights.quoted_ranges, mut tokens)
+		} else if highlights.language == .css {
+			highlights.lines << css_line(&line, document.line_start(row), mut highlights.state,
+				mut highlights.block_comments, mut highlights.quoted_ranges, mut tokens)
 		} else if highlights.language == .yaml {
 			highlights.lines << yaml_line(&line, document.line_start(row), mut highlights.state,
 				mut highlights.quoted_ranges, mut tokens)

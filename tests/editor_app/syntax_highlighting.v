@@ -312,6 +312,71 @@ fn check_yaml_highlights(root &string) ! {
 	println('editor integration: YAML highlights follow Zed captures')
 }
 
+// CSS follows Zed's highlight query: selectors, at-rules and media
+// queries, properties, custom properties, values, units, colors, functions,
+// strings and comments.
+fn check_css_highlights(root &string) ! {
+	path := os.join_path(*root, 'highlights.css')
+	os.write_file(path, '/* note */\n@import url("reset.css");\nbody, .page > main #id:hover::before {\n  --main: #1e90ff;\n  font: 14px/1.5 "Inter", sans-serif;\n  width: calc(100% - 2rem) !important;\n  color: var(--main);\n}\na[href^="https"] { margin: 0 auto; }\n@media screen and (max-width: 600px) {\n  .card { padding: 4px; }\n}\n@keyframes fade {\n  from { opacity: 0; }\n}\n')!
+	document := editorapp.open_document(path.clone())!
+	mut highlights := editorapp.SyntaxHighlights{}
+	highlights.prepare(&document, document.line_count())
+	checks := [
+		[0, 3, int(editorapp.SyntaxKind.comment)],
+		[1, 0, int(editorapp.SyntaxKind.keyword)],
+		[1, 8, int(editorapp.SyntaxKind.function)],
+		[1, 12, int(editorapp.SyntaxKind.string_literal)],
+		[2, 0, int(editorapp.SyntaxKind.attribute)],
+		[2, 4, int(editorapp.SyntaxKind.punctuation)],
+		[2, 6, int(editorapp.SyntaxKind.punctuation)],
+		[2, 7, int(editorapp.SyntaxKind.selector)],
+		[2, 12, int(editorapp.SyntaxKind.operator)],
+		[2, 14, int(editorapp.SyntaxKind.attribute)],
+		[2, 19, int(editorapp.SyntaxKind.punctuation)],
+		[2, 20, int(editorapp.SyntaxKind.selector)],
+		[2, 23, int(editorapp.SyntaxKind.attribute)],
+		[2, 30, int(editorapp.SyntaxKind.attribute)],
+		[3, 2, int(editorapp.SyntaxKind.plain)],
+		[3, 10, int(editorapp.SyntaxKind.number)],
+		[4, 2, int(editorapp.SyntaxKind.property)],
+		[4, 8, int(editorapp.SyntaxKind.number)],
+		[4, 10, int(editorapp.SyntaxKind.constant)],
+		[4, 17, int(editorapp.SyntaxKind.string_literal)],
+		[4, 26, int(editorapp.SyntaxKind.constant)],
+		[5, 9, int(editorapp.SyntaxKind.function)],
+		[5, 14, int(editorapp.SyntaxKind.number)],
+		[5, 17, int(editorapp.SyntaxKind.type_name)],
+		[5, 18, int(editorapp.SyntaxKind.plain)],
+		[5, 19, int(editorapp.SyntaxKind.operator)],
+		[5, 22, int(editorapp.SyntaxKind.type_name)],
+		[5, 27, int(editorapp.SyntaxKind.keyword)],
+		[6, 9, int(editorapp.SyntaxKind.function)],
+		[6, 13, int(editorapp.SyntaxKind.plain)],
+		[8, 0, int(editorapp.SyntaxKind.attribute)],
+		[8, 2, int(editorapp.SyntaxKind.attribute)],
+		[8, 6, int(editorapp.SyntaxKind.operator)],
+		[8, 8, int(editorapp.SyntaxKind.string_literal)],
+		[8, 19, int(editorapp.SyntaxKind.property)],
+		[8, 29, int(editorapp.SyntaxKind.constant)],
+		[9, 0, int(editorapp.SyntaxKind.keyword)],
+		[9, 7, int(editorapp.SyntaxKind.constant)],
+		[9, 14, int(editorapp.SyntaxKind.keyword)],
+		[9, 19, int(editorapp.SyntaxKind.property)],
+		[9, 30, int(editorapp.SyntaxKind.number)],
+		[9, 33, int(editorapp.SyntaxKind.type_name)],
+		[10, 3, int(editorapp.SyntaxKind.selector)],
+		[10, 10, int(editorapp.SyntaxKind.property)],
+		[12, 11, int(editorapp.SyntaxKind.constant)],
+		[13, 2, int(editorapp.SyntaxKind.keyword)],
+		[13, 9, int(editorapp.SyntaxKind.property)],
+	]
+	for check in checks {
+		kind := kind_at(&highlights, check[0], check[1])
+		assert int(kind) == check[2], 'row ${check[0]} column ${check[1]}: ${kind} in ${highlights.display_line(check[0])}'
+	}
+	println('editor integration: CSS highlights follow Zed captures')
+}
+
 // Rust follows Zed's highlight captures: functions, types, constants,
 // operators, punctuation, fields, parameters and attributes.
 fn check_rust_highlights(root &string) ! {
