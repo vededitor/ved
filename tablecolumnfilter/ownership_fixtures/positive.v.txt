@@ -1,0 +1,11 @@
+module main
+import tablecolumnfilter
+fn main() {
+	rows := [tablecolumnfilter.TableRow{cells: [tablecolumnfilter.CellValue{text: 'a'.to_owned()}]}]
+	engine := tablecolumnfilter.new_engine(rows, 1)
+	first := engine.get_filters_for_column(0) or { panic(err) }
+	peer := first.clone()
+	assert first.strong_count() == 2
+	assert peer.get().entries[0].entry.content.text == 'a'
+	assert !engine.has_active_filters(0)
+}

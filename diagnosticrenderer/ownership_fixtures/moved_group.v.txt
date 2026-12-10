@@ -1,0 +1,8 @@
+module main
+import diagnosticrenderer
+fn main() {
+	group := [diagnosticrenderer.DiagnosticEntry{diagnostic: diagnosticrenderer.Diagnostic{message: 'hello'.to_owned(), is_primary: true}}]
+	blocks := diagnosticrenderer.diagnostic_blocks_for_group(group, 1, diagnosticrenderer.ToolbarRef{}, diagnosticrenderer.LanguageRegistryRef{})
+	println(blocks.len)
+	println(group.len)
+}

@@ -1,0 +1,9 @@
+module main
+import vimdigraphinput as target
+fn inspect(value &target.Literal) int { return value.keystroke.len }
+fn consume(value target.Literal) int { return value.keystroke.len }
+fn main() {
+ value := target.Literal{keystroke: 'escape'.to_owned(), character: `x`}
+ assert inspect(&value) > 0
+ assert consume(value) > 0
+}

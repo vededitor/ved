@@ -1,0 +1,109 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 ed03b9e",
+    "revision": "ed03b9e733efb2351b89811145d17f7163052019",
+    "upstream_modified": false,
+    "executable_sha256": "934fb71d61acfc256add7a3c316a56f02fb8236424b148466e2816ef322d7080"
+  },
+  "flags": [
+    "-ownership",
+    "-path",
+    "/workspace/scratch/a8a095c5c8fa/zed.v|@vlib|@vmodules",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 980,
+      "module": "settingsfile",
+      "source_path": "crates/settings/src/settings_file.rs",
+      "source_blob": "f1c190cb9c3fb2652cde79c14c47f4155450832c",
+      "production_functions": 4,
+      "production_comments": 3,
+      "production_lines": 194,
+      "file_sha256": {
+        "settingsfile/behavior_test.v": "3d04cfb7f73afa13de1f49b25231a1cdfa81890d214a32d7ed04b1d0785aae1a",
+        "settingsfile/ownership_fixtures/moved_value.v.txt": "a4027fbc4fc3903a192e2bce9c692f5b41b9128e9a012f9737e713bf7048a6e9",
+        "settingsfile/ownership_fixtures/positive.v.txt": "7e41876d7114bc18bb37779d382af3226a906d9e5a0a0d3ed11a443549d0f073",
+        "settingsfile/source_comments.v": "29f85d57fadc22c49169f769c40280b9f01f131e0f9c470fd56ed6a79fe2e72d",
+        "settingsfile/watch.v": "24daf06eec8df83df97a79abd458191bdcbd6c6c23e02357db555f3974088e12"
+      },
+      "checks": [
+        {
+          "label": "settingsfile_production",
+          "exit_code": 0,
+          "seconds": 2.931,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "settingsfile_behavior_test_compile",
+          "exit_code": 0,
+          "seconds": 2.592,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "settingsfile_behavior_test_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "settingsfile_behavior_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 5.117,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "settingsfile_behavior_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.008,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "settingsfile_moved_value_compile",
+          "exit_code": 1,
+          "seconds": 0.261,
+          "log_sha256": "c0107d18b559e0c7c0a95c74537a3980bc6d6a643edbe9230378f910ea9ae47c",
+          "expected_ownership_diagnostic": "/home/agent/.codex/skills/remote-skills/zed-v-toolchain-a8a095c5c8fa/gates/settingsfile/settingsfile_moved_value.v:10:10: error: use of moved value: `stream`; move occurs because `stream` has type `settingsfile.WatchStream`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "settingsfile_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.462,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "settingsfile_positive_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 5,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_remaining20.py": "aaeeb4ccce31419d4b22e115840afe4055f73e0bfee58b9ca22e5b44a9b37da7",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_remaining20_selection.json": "5c56ae28c0c5cb73ffeacb306d955383221ca5d7c2aa1dd89fbeb27c957b414d",
+    "docs/settingsfile_translation.json": "8d70008b684e244f0034ce002b4a104b0e390391213393fa6cfe42075d4c5e19"
+  }
+}

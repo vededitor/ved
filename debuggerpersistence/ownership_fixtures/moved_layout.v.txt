@@ -1,0 +1,8 @@
+module main
+import debuggerpersistence
+fn consume(layout debuggerpersistence.SerializedLayout) int { return layout.panes.pane.children.len }
+fn main() {
+	layout := debuggerpersistence.SerializedLayout{panes: debuggerpersistence.SerializedPaneLayout{pane: debuggerpersistence.SerializedPane{children: [.console]}}}
+	println(consume(layout))
+	println(layout.panes.pane.children.len)
+}

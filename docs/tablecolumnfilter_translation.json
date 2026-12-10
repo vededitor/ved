@@ -1,0 +1,214 @@
+{
+  "module": "tablecolumnfilter",
+  "rank": 831,
+  "source_path": "crates/tabular_data_preview/src/table_data_engine/filtering_by_column.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "4bbef58ebca27360395f44188e8455505995ea5f",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      249
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "occurred_times",
+      "rust_owner": "impl FilterEntry",
+      "source_line": 37,
+      "file": "tablecolumnfilter/filtering.v",
+      "symbols": [
+        "occurred_times"
+      ]
+    },
+    {
+      "rust": "has_active_filters",
+      "rust_owner": "impl TableDataEngine",
+      "source_line": 49,
+      "file": "tablecolumnfilter/filtering.v",
+      "symbols": [
+        "has_active_filters"
+      ]
+    },
+    {
+      "rust": "get_filters_for_column",
+      "rust_owner": "impl TableDataEngine",
+      "source_line": 53,
+      "file": "tablecolumnfilter/filtering.v",
+      "symbols": [
+        "get_filters_for_column"
+      ]
+    },
+    {
+      "rust": "clear_filters_for_col",
+      "rust_owner": "impl TableDataEngine",
+      "source_line": 129,
+      "file": "tablecolumnfilter/filtering.v",
+      "symbols": [
+        "clear_filters_for_col"
+      ]
+    },
+    {
+      "rust": "toggle_filter",
+      "rust_owner": "impl TableDataEngine",
+      "source_line": 133,
+      "file": "tablecolumnfilter/filtering.v",
+      "symbols": [
+        "toggle_filter"
+      ]
+    },
+    {
+      "rust": "remove_filter",
+      "rust_owner": "impl TableDataEngine",
+      "source_line": 155,
+      "file": "tablecolumnfilter/filtering.v",
+      "symbols": [
+        "remove_filter"
+      ]
+    },
+    {
+      "rust": "apply_filter",
+      "rust_owner": "impl TableDataEngine",
+      "source_line": 181,
+      "file": "tablecolumnfilter/filtering.v",
+      "symbols": [
+        "apply_filter"
+      ]
+    },
+    {
+      "rust": "calculate_available_filters",
+      "rust_owner": "free",
+      "source_line": 190,
+      "file": "tablecolumnfilter/filtering.v",
+      "symbols": [
+        "calculate_available_filters"
+      ]
+    },
+    {
+      "rust": "retain_rows",
+      "rust_owner": "free",
+      "source_line": 222,
+      "file": "tablecolumnfilter/filtering.v",
+      "symbols": [
+        "retain_rows"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 18,
+      "text": "/// Selecting this value would leave zero rows given every other active column's",
+      "file": "tablecolumnfilter/source_comments.v"
+    },
+    {
+      "source_line": 19,
+      "text": "/// filter. Still carries `is_applied`: a value can be both currently checked",
+      "file": "tablecolumnfilter/source_comments.v"
+    },
+    {
+      "source_line": 20,
+      "text": "/// *and* blocked (another column's filter was applied afterward), and the UI",
+      "file": "tablecolumnfilter/source_comments.v"
+    },
+    {
+      "source_line": 21,
+      "text": "/// needs to keep showing it checked so the user can uncheck it.",
+      "file": "tablecolumnfilter/source_comments.v"
+    },
+    {
+      "source_line": 30,
+      "text": "/// Content to display. None if cell is virtual",
+      "file": "tablecolumnfilter/source_comments.v"
+    },
+    {
+      "source_line": 32,
+      "text": "/// List of rows in which this value occurs",
+      "file": "tablecolumnfilter/source_comments.v"
+    },
+    {
+      "source_line": 44,
+      "text": "/// Which cell values are currently allowed for each filtered column",
+      "file": "tablecolumnfilter/source_comments.v"
+    },
+    {
+      "source_line": 53,
+      "text": "/// Marks an entry unavailable if choosing it would leave zero rows, so users",
+      "file": "tablecolumnfilter/source_comments.v"
+    },
+    {
+      "source_line": 54,
+      "text": "/// aren't offered filter values that lead to an empty table. Every other",
+      "file": "tablecolumnfilter/source_comments.v"
+    },
+    {
+      "source_line": 55,
+      "text": "/// active column's filter counts toward this, regardless of activation",
+      "file": "tablecolumnfilter/source_comments.v"
+    },
+    {
+      "source_line": 56,
+      "text": "/// order: `column`'s own filter is excluded (so its own current selection",
+      "file": "tablecolumnfilter/source_comments.v"
+    },
+    {
+      "source_line": 57,
+      "text": "/// doesn't block its other values), but a column filtered after `column`",
+      "file": "tablecolumnfilter/source_comments.v"
+    },
+    {
+      "source_line": 58,
+      "text": "/// blocks exactly as much as one filtered before it.",
+      "file": "tablecolumnfilter/source_comments.v"
+    },
+    {
+      "source_line": 75,
+      "text": "// Rows that survive every *other* active column's filter. `column`'s own",
+      "file": "tablecolumnfilter/source_comments.v"
+    },
+    {
+      "source_line": 76,
+      "text": "// filter is excluded so its entries reflect what selecting them would",
+      "file": "tablecolumnfilter/source_comments.v"
+    },
+    {
+      "source_line": 77,
+      "text": "// add rather than being constrained by the current selection.",
+      "file": "tablecolumnfilter/source_comments.v"
+    },
+    {
+      "source_line": 81,
+      "text": "// Only used to populate `Unavailable::blocked_by`, which the UI doesn't",
+      "file": "tablecolumnfilter/source_comments.v"
+    },
+    {
+      "source_line": 82,
+      "text": "// display by name; any other currently active column is a valid choice.",
+      "file": "tablecolumnfilter/source_comments.v"
+    },
+    {
+      "source_line": 133,
+      "text": "/// Toggle a filter value for a column. Returns `true` if the filter was",
+      "file": "tablecolumnfilter/source_comments.v"
+    },
+    {
+      "source_line": 134,
+      "text": "/// added, `false` if it was removed.",
+      "file": "tablecolumnfilter/source_comments.v"
+    },
+    {
+      "source_line": 190,
+      "text": "/// Calculate available filter entries for each column from the table data.",
+      "file": "tablecolumnfilter/source_comments.v"
+    },
+    {
+      "source_line": 222,
+      "text": "/// Returns the set of data rows that survive all active filters in the stack,",
+      "file": "tablecolumnfilter/source_comments.v"
+    },
+    {
+      "source_line": 223,
+      "text": "/// optionally ignoring the filter on `exclude` without cloning the stack.",
+      "file": "tablecolumnfilter/source_comments.v"
+    }
+  ]
+}

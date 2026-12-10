@@ -1,0 +1,10 @@
+module main
+import debuggerpersistence
+fn main() {
+	layout := debuggerpersistence.SerializedLayout{panes: debuggerpersistence.SerializedPaneLayout{pane: debuggerpersistence.SerializedPane{children: [.console]}}}
+	first := debuggerpersistence.encode_layout(&layout)
+	second := debuggerpersistence.encode_layout(&layout)
+	assert first == second
+	decoded := debuggerpersistence.decode_layout(&first) or { panic(err) }
+	assert decoded.panes.pane.children == [.console]
+}

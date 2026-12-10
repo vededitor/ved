@@ -1,0 +1,187 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 ed03b9e",
+    "revision": "ed03b9e733efb2351b89811145d17f7163052019",
+    "upstream_modified": false,
+    "executable_sha256": "934fb71d61acfc256add7a3c316a56f02fb8236424b148466e2816ef322d7080"
+  },
+  "flags": [
+    "-ownership",
+    "-path",
+    "/workspace/scratch/a8a095c5c8fa/zed.v|@vlib|@vmodules",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": false,
+  "modules": [
+    {
+      "rank": 840,
+      "module": "vimdigraphinput",
+      "source_path": "crates/vim/src/digraph.rs",
+      "source_blob": "58bdfe385e27e17e1dad8961b116aaa9e5b9d9b9",
+      "production_functions": 7,
+      "production_comments": 3,
+      "production_lines": 226,
+      "file_sha256": {
+        "vimdigraphinput/digraph.v": "5633a5d53ba3b104179f2e53c14cf9827419a6dfa2b63bfdf1d75ae5ffc32120",
+        "vimdigraphinput/digraph_test.v": "514f494673b962b9f2c86c61ff410547477033cd155c508c574dc23f7ccabd1a",
+        "vimdigraphinput/ownership_fixtures/borrow_positive.v.txt": "65da50b1d0de09901bad79c8acd6682b71a9d183ba35b72ac98d230603250cd2",
+        "vimdigraphinput/ownership_fixtures/use_after_move.v.txt": "829164439557e6fdddb3962aaf1c9a13902ca84c9b2fa9b9b7dc8e1d66cb4f4c",
+        "vimdigraphinput/source_comments.v": "a5d96f4bf9ee073faee9dde5a9673318dfe7211f2a4b99f9384126c1328be934"
+      },
+      "checks": [
+        {
+          "label": "vimdigraphinput_production",
+          "exit_code": 0,
+          "seconds": 2.62,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "vimdigraphinput_digraph_test_compile",
+          "exit_code": 0,
+          "seconds": 2.153,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "vimdigraphinput_digraph_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "vimdigraphinput_digraph_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 5.198,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "vimdigraphinput_digraph_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.007,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "vimdigraphinput_borrow_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.107,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "vimdigraphinput_borrow_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "vimdigraphinput_use_after_move_compile",
+          "exit_code": 1,
+          "seconds": 0.289,
+          "log_sha256": "71ada3bcb3f818568dcf24ee0f222f066f5b03f29f7235d019e5d8b537dfb114",
+          "expected_ownership_diagnostic": "/home/agent/.codex/skills/remote-skills/zed-v-toolchain-a8a095c5c8fa/gates/lmprovidersettings_vimdigraphinput/vimdigraphinput_use_after_move.v:7:17: error: use of moved value: `value`; move occurs because `value` has type `vimdigraphinput.Literal`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    },
+    {
+      "rank": 969,
+      "module": "lmprovidersettings",
+      "source_path": "crates/language_models/src/settings.rs",
+      "source_blob": "7868b3f16605e7a909861f3535f6c451092b30ba",
+      "production_functions": 2,
+      "production_comments": 2,
+      "production_lines": 213,
+      "file_sha256": {
+        "lmprovidersettings/ownership_fixtures/borrow_positive.v.txt": "d30b1b19015bb7cc816c891b9e29a515b9227bae24653ef8f054117381f996d8",
+        "lmprovidersettings/ownership_fixtures/use_after_move.v.txt": "1d48663675b3358979fda5f517f35168c8f484adf65a933d7389cd4863c3d109",
+        "lmprovidersettings/settings.v": "f1a46094c1e7d499538c6c1f338f6f22c9a36d18d5e1d7cb850555784f5690ff",
+        "lmprovidersettings/settings_test.v": "7a69bd40e82ffb62e38ce3e0ac76456ca15d38fbafa5406bf9456b86b5dcceeb",
+        "lmprovidersettings/source_comments.v": "ba3b9d5b1e4d1a4a38a9f309919a64385fdeab01ed4aee1267cee08dc1225e40"
+      },
+      "checks": [
+        {
+          "label": "lmprovidersettings_production",
+          "exit_code": 0,
+          "seconds": 11.074,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lmprovidersettings_settings_test_compile",
+          "exit_code": 0,
+          "seconds": 10.225,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lmprovidersettings_settings_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lmprovidersettings_settings_test_asan_compile",
+          "exit_code": 0,
+          "seconds": 29.387,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lmprovidersettings_settings_test_asan_run",
+          "exit_code": 0,
+          "seconds": 0.015,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lmprovidersettings_borrow_positive_compile",
+          "exit_code": 0,
+          "seconds": 10.901,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lmprovidersettings_borrow_positive_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "lmprovidersettings_use_after_move_compile",
+          "exit_code": 1,
+          "seconds": 1.181,
+          "log_sha256": "b0206d65db9984c5eeccb017092d64b30d0de3d4e3c2922b81044ffe5e1136b8",
+          "expected_ownership_diagnostic": "/home/agent/.codex/skills/remote-skills/zed-v-toolchain-a8a095c5c8fa/gates/lmprovidersettings_vimdigraphinput/lmprovidersettings_use_after_move.v:7:17: error: use of moved value: `value`; move occurs because `value` has type `lmprovidersettings.CustomHeaders`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 2,
+      "local_dependency_sha256": {
+        "languagemodelsettings/bedrock_json.v": "e71f03e32d6d4ff17455e8fe24c026216b5173ad9e8358e11ee828f30723a56d",
+        "languagemodelsettings/json_shape.v": "3863ea68eaf8711d6e1cbcf09dfeb48d39cbe8993c8c3d7811a132128693f73c",
+        "languagemodelsettings/settings.v": "ebc1a876712cc016632eb05a9e21d4aa9dda59f35b1e038b9659a4570785452d",
+        "languagemodelsettings/source_comments.v": "ec2c996adfac846b2ff66d57be8fefd60b4f45c6fd594c44a9e317a7f06f4b25"
+      },
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_remaining20.py": "aaeeb4ccce31419d4b22e115840afe4055f73e0bfee58b9ca22e5b44a9b37da7",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_remaining20_selection.json": "5c56ae28c0c5cb73ffeacb306d955383221ca5d7c2aa1dd89fbeb27c957b414d",
+    "docs/vimdigraphinput_translation.json": "98a2d023399f0983ea0ef0c0a7c1e554708e1eeb018e28d7a7d0bec4e29c531a",
+    "docs/lmprovidersettings_translation.json": "bdbf9d88256cdafb9d3bf905eee3b9dcd6317973c1ffcc38ede91b9142d43b72"
+  }
+}

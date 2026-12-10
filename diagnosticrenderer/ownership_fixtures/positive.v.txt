@@ -1,0 +1,9 @@
+module main
+import diagnosticrenderer
+fn main() {
+	diagnostic := diagnosticrenderer.Diagnostic{message: 'hello *there*'.to_owned()}
+	first := diagnosticrenderer.markdown(&diagnostic)
+	second := diagnosticrenderer.markdown(&diagnostic)
+	assert first == second
+	assert diagnostic.message == 'hello *there*'
+}

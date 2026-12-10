@@ -1,0 +1,8 @@
+module main
+import tablecolumnfilter
+fn main() {
+	rows := [tablecolumnfilter.TableRow{cells: [tablecolumnfilter.CellValue{text: 'a'.to_owned()}]}]
+	engine := tablecolumnfilter.new_engine(rows, 1)
+	println(engine.has_active_filters(0))
+	println(rows.len)
+}

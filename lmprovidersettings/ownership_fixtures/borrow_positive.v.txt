@@ -1,0 +1,9 @@
+module main
+import lmprovidersettings as target
+fn inspect(value &target.CustomHeaders) int { return value.values.len }
+fn consume(value target.CustomHeaders) int { return value.values.len }
+fn main() {
+ value := target.CustomHeaders{values: {'A': 'B'}}
+ assert inspect(&value) > 0
+ assert consume(value) > 0
+}

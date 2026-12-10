@@ -25,14 +25,18 @@ pub:
 	events []PathEvent
 }
 
-pub struct SettingsReceiver implements Owned {
+pub struct SettingsReceiver implements Drop {
 pub:
 	id u64
+	close fn (u64) = no_close
 }
-pub struct CompletionReceiver implements Owned {
+fn (mut receiver SettingsReceiver) drop() { receiver.close(receiver.id) }
+pub struct CompletionReceiver implements Drop {
 pub:
 	id u64
+	close fn (u64) = no_close
 }
+fn (mut receiver CompletionReceiver) drop() { receiver.close(receiver.id) }
 
 pub struct WatchStream implements Drop {
 pub:

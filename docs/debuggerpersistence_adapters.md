@@ -1,0 +1,7 @@
+# Debugger layout persistence — rank 828
+
+All eleven production functions are translated. The JSON codec preserves Rust serde's externally tagged `Pane`/`Group` variants, PascalCase pane and axis variants, optional active items/flexes, and the exact `debugger_panel_-<adapter>` key. Read errors are logged through `KeyValueStore`; invalid/missing stored JSON returns no layout. `json2` provides JSON syntax parsing and float serialization.
+
+`PaneReader` supplies borrowed snapshots of native panes, identifying unrelated items with `none`. `Ui2PaneHost` supplies the missing native UI2 pane/subview constructors, focus handles, subscriptions and activation operations. Deserialization retains every selected-file decision: recursive empty-group removal, single-child collapse, optional axis inversion, original flexes, each of the eight view-kind mappings and specialized constructors, creation of all subviews before insertion, last matching active tab and default tab zero.
+
+Pane, project and subview identities use `sync.arc.Arc`; workspace, running-state and pane backreferences use `sync.arc.Weak`. Subscriptions implement `Owned, Drop` and are owned by the caller's subscription map. The public deserializer consumes the complete serialized tree; an internal borrowed traversal builds new UI2 members while that owner stays alive. Retained flex arrays are independently cloned. The tests use in-memory store and UI2 host implementations; no Rust UI dependency is introduced.

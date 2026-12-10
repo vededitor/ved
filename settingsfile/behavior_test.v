@@ -3,6 +3,13 @@ module settingsfile
 
 import sync.arc
 
+__global (
+	watch_release_count int
+	receiver_release_count int
+)
+fn count_watch_release(_ u64) { watch_release_count++ }
+fn count_receiver_release(_ u64) { receiver_release_count++ }
+
 struct TestHost {
 mut:
 	files map[string]string
@@ -15,8 +22,10 @@ mut:
 	send_failed bool
 	updates int
 	json string
+	watch_release fn (u64) = no_close
+	receiver_release fn (u64) = no_close
 }
-fn (mut host TestHost) new_channel() SettingsReceiver { return SettingsReceiver{7} }
+fn (mut host TestHost) new_channel() SettingsReceiver { return SettingsReceiver{id: 7, close: host.receiver_release} }
 fn (mut host TestHost) canonicalize(_ &FsIdentity, path &string) !string {
 	if actual := host.canonical[*path] { return actual.clone() }
 	return error('not canonicalized')
@@ -29,7 +38,7 @@ fn (mut host TestHost) metadata_exists(_ &FsIdentity, path &string) !bool { retu
 fn (mut host TestHost) watch(_ &FsIdentity, path &string, latency int) WatchStream {
 	assert latency == 100
 	host.watched << path.clone()
-	return WatchStream{id: 99}
+	return WatchStream{id: 99, close: host.watch_release}
 }
 fn (mut host TestHost) next_events(_ u64) EventPoll { return EventPoll{host.poll_kind, host.events.clone()} }
 fn (mut host TestHost) send(id u64, contents string) ! {
@@ -47,7 +56,7 @@ fn (mut host TestHost) update_global_settings(_ arc.Arc[FsIdentity], update Sett
 }
 fn (mut host TestHost) update_global_settings_with_completion(fs arc.Arc[FsIdentity], update SettingsUpdate) CompletionReceiver {
 	host.update_global_settings(fs, update)
-	return CompletionReceiver{8}
+	return CompletionReceiver{id: 8}
 }
 
 fn test_file_initial_empty_canonical_watch_reload_and_stream_end() {
@@ -116,4 +125,21 @@ fn test_settings_update_forwards_owned_service_and_completion() {
 	completion := update_settings_file_with_completion(fs.clone(), update_probe, mut host)
 	assert completion.id == 8 && host.updates == 2
 	assert host.json == '{"theme":"dark"}'
+}
+
+fn watch_scope() arc.Weak[FsIdentity] {
+	fs := arc.new(FsIdentity{1})
+	mut host := TestHost{watch_release: count_watch_release, receiver_release: count_receiver_release}
+	receiver, mut task := watch_config_file(fs.clone(), 'settings.json'.to_owned(), mut host)
+	assert receiver.id == 7 && task.poll(mut host)
+	return fs.downgrade()
+}
+
+fn test_scope_drops_channel_watch_and_final_fs_owner() {
+	watch_release_count = 0
+	receiver_release_count = 0
+	weak := watch_scope()
+	assert watch_release_count == 1
+	assert receiver_release_count == 1
+	assert weak.upgrade() == none
 }
