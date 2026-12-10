@@ -85,7 +85,8 @@ static const struct named_key named_keys[] = {
 
 // ansi_key_code returns the US layout's virtual key code for a character.
 static unsigned short ansi_key_code(unichar character) {
-    static const char *const layout = "asdfhgzxcv\x00bqweryt123465=97-80]ou[ip\x00lj'k;\\,/nm.";
+    // `\0` rather than `\x00`: a hex escape would swallow the `b` after it.
+    static const char *const layout = "asdfhgzxcv\0bqweryt123465=97-80]ou[ip\0lj'k;\\,/nm.";
     if (character >= 'A' && character <= 'Z') character += 32;
     if (character == ' ') return 49;
     if (character == '`') return 50;
