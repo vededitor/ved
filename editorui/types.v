@@ -162,6 +162,11 @@ mut:
 	prompt_text       string
 	prompt_cursor     int
 	prompt_selection_end int
+	// The search bar's replace row, whether it has the keyboard, and the
+	// text of the search bar's field that does not.
+	search_replace    bool
+	search_in_replace bool
+	search_bar_other  string
 	project_name_feedback ProjectNameFeedback
 	project_name_feedback_bounds ?editorplatform.Rect
 	line_prompt_frame ?editorplatform.Rect
@@ -474,6 +479,11 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 			}
 			in_document_area := event.x >= editor.editor_left() && event.x < editor.editor_right()
 				&& event.y >= editor.text_view_top() && event.y < editor.height - status_bar_height - 1
+			$if macos {
+				if editor.search_bar_shown() && event.button == 1 && !secondary && editor.press_search_bar(event.x, event.y) {
+					return
+				}
+			}
 			menu_was_open := editor.is_context_menu()
 			if menu_was_open {
 				if !secondary {

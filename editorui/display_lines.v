@@ -10,7 +10,7 @@ const base_text_view_top = f64(tab_bar_height) + toolbar_height
 // text_view_top is where the text starts, below the toolbar, which grows
 // by the search bar's row while it is open.
 fn (editor &Editor) text_view_top() f64 {
-	return base_text_view_top + if editor.search_bar_shown() { search_bar_height } else { 0.0 }
+	return base_text_view_top + editor.search_bar_extent()
 }
 const status_bar_height = 31
 

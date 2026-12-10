@@ -497,7 +497,11 @@ fn (mut editor Editor) use_selection_for_find() ! {
 fn (mut editor Editor) search(backwards bool) {
 	active := editor.active_tab
 	if editor.tabs[active].search_query.len == 0 {
-		editor.begin_prompt(.find, ''.to_owned())
+		$if macos {
+			editor.open_search_bar(''.to_owned(), false)
+		} $else {
+			editor.begin_prompt(.find, ''.to_owned())
+		}
 		return
 	}
 	query := editor.tabs[active].search_query.clone()

@@ -159,7 +159,8 @@ fn (mut editor Editor) advance_scrollbar_hide(now i64) {
 // a caret out of view, or an open search.
 fn (editor &Editor) scrollbar_visible(caret_in_view bool) bool {
 	return editor.tabs[editor.active_tab].scrollbar_shown || !caret_in_view
-		|| (editor.prompt in [.find, .replace_query] && editor.prompt_text.len > 0)
+		|| (editor.prompt == .replace_query && editor.prompt_text.len > 0)
+		|| (editor.prompt == .find && (editor.prompt_text.len > 0 || editor.search_bar_other.len > 0))
 }
 
 // vertical_thumb_middle is the window y of the middle of the vertical thumb,

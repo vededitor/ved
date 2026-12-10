@@ -403,7 +403,11 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			} else {
 				editor.tabs[active].search_query.clone()
 			}
-			editor.begin_prompt(.find, initial)
+			$if macos {
+				editor.open_search_bar(initial, false)
+			} $else {
+				editor.begin_prompt(.find, initial)
+			}
 		}
 		.find_next, .find_previous { editor.search(command == .find_previous) }
 		.find_next_selection_occurrence, .find_previous_selection_occurrence {
@@ -418,7 +422,13 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			editor.begin_project_folder_search()
 			return
 		}
-		.replace { editor.begin_prompt(.replace_query, editor.tabs[active].search_query.clone()) }
+		.replace {
+			$if macos {
+				editor.open_search_bar(editor.tabs[active].search_query.clone(), true)
+			} $else {
+				editor.begin_prompt(.replace_query, editor.tabs[active].search_query.clone())
+			}
+		}
 		.go_to_line {
 			editor.line_prompt_frame = none
 			editor.begin_prompt(.go_to_line, ''.to_owned())

@@ -70,6 +70,8 @@ pub enum UiIcon {
 	replace
 	select_all
 	whole_word
+	replace_next
+	replace_all
 }
 
 // Draw `icon` tinted with `color` in a `size`-point square at (x, y).
@@ -107,6 +109,8 @@ pub fn (mut window Window) draw_ui_icon(icon UiIcon, x f64, y f64, size f64, col
 		.replace { 'icons/replace.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/replace.svg') }
 		.select_all { 'icons/select_all.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/select_all.svg') }
 		.whole_word { 'icons/whole_word.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/whole_word.svg') }
+		.replace_next { 'icons/replace_next.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/replace_next.svg') }
+		.replace_all { 'icons/replace_all.svg', $embed_file('@VMODROOT/editorplatform/icons/ui/replace_all.svg') }
 	}
 	data := asset.data()
 	if C.zp_draw_icon(window.handle, name.str, data, asset.len, x, y, size, color.r, color.g, color.b, color.a) == 0 {

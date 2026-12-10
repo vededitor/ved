@@ -134,9 +134,22 @@ and Regex; then come Toggle Replace, Toggle Search Selection and Select All
 Matches, a divider in the variant border color, the previous and next
 match buttons, the active match's count (`1/6`, or `0/0`) at 12 points, and
 Close at the right edge. The buttons are 20-point squares, 4 points apart,
-around 16-point icons; Match Case and Whole Word take the accent color
-while on, and the navigation is disabled without a match. The toolbar's
-Search button uses the accent color while the bar is open.
+around 16-point icons; Match Case, Whole Word and Toggle Replace take the
+accent color while on, without a background, and the navigation is
+disabled without a match. The toolbar's Search button uses the accent
+color while the bar is open.
+
+Replace (Cmd+H, or Cmd+Shift+H as in Zed) adds a second row 8 points below:
+the replacement input, as wide as the query's, with `Replace with…` as its
+placeholder, and Replace Next and Replace All. Like Zed's Deploy, a seeded
+query sends the keyboard to the replacement; with the bar open, Replace
+toggles the row and moves the keyboard. Tab and Shift+Tab move between the
+fields, and clicks on a field or a button work. In the replacement, Enter
+replaces the active match and selects the next, and Cmd+Enter replaces
+every match. Find in the open bar returns the keyboard to the query and
+selects it. Alt+Cmd+C and Alt+Cmd+W toggle Match Case and Whole Word, as in
+Zed. Zed's Tab moves on from the last field to the editor with the bar
+still open; zed.v closes the bar there, keeping both texts.
 
 As in Zed, the bar selects the match at or after the cursor as the query
 changes, Enter and Shift+Enter move to the next and previous match with
@@ -147,7 +160,7 @@ active match uses `search.active_match_background`, the others
 closes. Each match also marks the scrollbar's middle third in the info
 color, at least 5 points tall, merged with the next marker when they touch.
 Search is case-insensitive until Match Case is on, as in Zed, on every
-platform. Replace still uses zed.v's prompt.
+platform. Other platforms keep zed.v's Find and Replace prompts.
 
 After the path, the breadcrumbs list the outline items around the cursor,
 as Zed's `symbols_containing` finds them, from the outermost inward, where

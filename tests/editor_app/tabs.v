@@ -1013,7 +1013,8 @@ fn check_reopen_closed_tab_search(root &string) ! {
 	send(mut editor, `h`, control, '')
 	send(mut editor, 0, 0, 'strasse')
 	send(mut editor, `w`, reopen, '')
-	send(mut editor, enter, 0, '')
+	// Zed's search bar moves to the replacement with Tab.
+	send(mut editor, $if macos { platform.key_tab } $else { enter }, 0, '')
 	send(mut editor, 0, 0, 'road')
 	send(mut editor, enter, control, '')
 	assert editor.document().text() == 'road road Straßen'
@@ -1032,8 +1033,13 @@ fn check_reopen_closed_tab_search(root &string) ! {
 	send(mut editor, `g`, find_step_modifier, '')
 	assert editor.document().selected_text() == 'Straße'
 	send(mut editor, `h`, control, '')
-	send(mut editor, enter, 0, '')
-	assert editor.prompt == .replace_value
+	$if macos {
+		// The seeded query sends the keyboard to the kept replacement.
+		assert editor.prompt == .find
+	} $else {
+		send(mut editor, enter, 0, '')
+		assert editor.prompt == .replace_value
+	}
 	send(mut editor, enter, control, '')
 	assert editor.document().text() == 'Straßen road road'
 	send(mut editor, platform.key_escape, 0, '')

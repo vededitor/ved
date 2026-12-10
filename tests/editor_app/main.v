@@ -51,7 +51,9 @@ fn main() {
 	send(mut editor, platform.key_enter, 0, ''.to_owned())
 	assert editor.document().selected_text() == 'Привет'
 	send(mut editor, 104, platform.mod_control, ''.to_owned())
-	send(mut editor, platform.key_enter, 0, ''.to_owned())
+	// The modal Replace asks for the query first; Zed's search bar keeps it
+	// and gives the replacement the keyboard.
+	$if !macos { send(mut editor, platform.key_enter, 0, ''.to_owned()) }
 	send(mut editor, 0, 0, 'Здравствуйте'.to_owned())
 	send(mut editor, platform.key_enter, platform.mod_control, ''.to_owned())
 	send(mut editor, platform.key_escape, 0, ''.to_owned())
@@ -65,11 +67,27 @@ fn main() {
 	// retains the ordinary replace-next behavior.
 	send(mut editor, 97, platform.mod_control, ''.to_owned())
 	send(mut editor, 0, 0, 'foo foo'.to_owned())
-	send(mut editor, 104, platform.mod_control, ''.to_owned())
-	send(mut editor, 0, 0, 'foo'.to_owned())
-	send(mut editor, platform.key_enter, 0, ''.to_owned())
-	send(mut editor, 0, 0, 'bar'.to_owned())
-	send(mut editor, platform.key_enter, platform.mod_shift, ''.to_owned())
+	$if macos {
+		// Zed's search bar seeds the last query and gives the replacement the
+		// keyboard. Shift+Tab and Tab move between the fields, the
+		// replacement keeps its text, and Enter replaces the active match:
+		// the one at the cursor.
+		send(mut editor, platform.key_home, platform.mod_control, ''.to_owned())
+		send(mut editor, 104, platform.mod_control, ''.to_owned())
+		send(mut editor, platform.key_tab, platform.mod_shift, ''.to_owned())
+		send(mut editor, 97, platform.mod_control, ''.to_owned())
+		send(mut editor, 0, 0, 'foo'.to_owned())
+		send(mut editor, platform.key_tab, 0, ''.to_owned())
+		send(mut editor, 97, platform.mod_control, ''.to_owned())
+		send(mut editor, 0, 0, 'bar'.to_owned())
+		send(mut editor, platform.key_enter, 0, ''.to_owned())
+	} $else {
+		send(mut editor, 104, platform.mod_control, ''.to_owned())
+		send(mut editor, 0, 0, 'foo'.to_owned())
+		send(mut editor, platform.key_enter, 0, ''.to_owned())
+		send(mut editor, 0, 0, 'bar'.to_owned())
+		send(mut editor, platform.key_enter, platform.mod_shift, ''.to_owned())
+	}
 	assert editor.document().text() == 'bar foo'
 	send(mut editor, platform.key_enter, platform.mod_control, ''.to_owned())
 	assert editor.document().text() == 'bar bar'

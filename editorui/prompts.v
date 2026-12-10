@@ -48,7 +48,7 @@ fn (mut editor Editor) finish_pending() {
 
 fn (mut editor Editor) cancel_prompt() {
 	// Closing the search bar keeps its query for Find Next.
-	if editor.search_bar_shown() { editor.tabs[editor.active_tab].search_query = editor.prompt_text.clone() }
+	if editor.search_bar_shown() { editor.save_search_bar_fields() }
 	preserve_scroll := editor.is_context_menu() || editor.is_tab_picker() || editor.prompt in [
 		.go_to_line, .project_search, .bookmark_picker, .bookmark_label, .file_symbol_picker, .confirm_reload, .confirm_clear_navigation_history,
 		.line_ending, .command_palette, .new_project_file, .new_project_folder, .rename_project_entry, .move_project_entry]
@@ -161,7 +161,7 @@ fn (mut editor Editor) prompt_text_changed() {
 		.project_search { editor.reset_project_search() }
 		.new_project_file, .new_project_folder, .rename_project_entry { editor.update_project_name_feedback() }
 		.find {
-			if editor.search_bar_shown() { editor.select_closest_search_match() }
+			if editor.search_bar_shown() && !editor.search_in_replace { editor.select_closest_search_match() }
 		}
 		else {}
 	}
@@ -250,6 +250,18 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 			return
 		}
 	}
+	if editor.search_bar_shown() && key == editorplatform.key_tab && modifiers & ~editorplatform.mod_shift == 0 {
+		editor.cycle_search_field(shift)
+		return
+	}
+	// Zed toggles Match Case and Whole Word with Alt+Cmd+C and Alt+Cmd+W.
+	if editor.search_bar_shown() && modifiers == (editorplatform.mod_super | editorplatform.mod_alt) && key in [`c`, `w`] {
+		active := editor.active_tab
+		editor.tabs[active].search_options = toggled_search_options(editor.tabs[active].search_options, key)
+		editor.select_closest_search_match()
+		editor.needs_redraw = true
+		return
+	}
 	if control && shift && key in [`c`, `w`] && (editor.is_buffer_search_prompt() || editor.prompt == .project_search) {
 		if editor.prompt == .project_search {
 			editor.project_search_options = toggled_search_options(editor.project_search_options, key)
@@ -262,9 +274,23 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		editor.needs_redraw = true
 		return
 	}
-	// The editor's other shortcuts work while the search bar is open: they
-	// close it, keeping its query, and run as usual.
-	if editor.search_bar_shown() && control && key !in [u64(97), 118, 99, 120, editorplatform.key_left, editorplatform.key_right,
+	// Find returns the keyboard to the query and Replace toggles the
+	// replace row. The editor's other shortcuts work while the search bar is
+	// open: they close it, keeping its query, and run as usual.
+	if editor.search_bar_shown() && control {
+		if command := shortcut_command(key, shift) {
+			if command == .find_text {
+				editor.focus_search_field(false)
+				editor.prompt_selection_end = editor.prompt_text.len
+				return
+			}
+			if command == .replace {
+				editor.toggle_search_replace()
+				return
+			}
+		}
+	}
+	if editor.search_bar_shown() && control && key !in [u64(97), 118, 99, 120, editorplatform.key_enter, editorplatform.key_left, editorplatform.key_right,
 		editorplatform.key_backspace, editorplatform.key_delete, editorplatform.key_home, editorplatform.key_end] {
 		editor.cancel_prompt()
 		editor.key_down(event)!
@@ -316,6 +342,10 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		editorplatform.key_enter {
 			if editor.prompt == .go_to_line {
 				editor.submit_line_prompt(modifiers == editorplatform.mod_shift)
+			} else if editor.search_bar_shown() && editor.search_in_replace {
+				// In the replacement, Enter replaces the active match and
+				// Cmd+Enter every match.
+				editor.replace_search_match(control)
 			} else if editor.search_bar_shown() {
 				// Enter and Shift+Enter move between matches; the bar stays.
 				editor.select_adjacent_search_match(modifiers == editorplatform.mod_shift)

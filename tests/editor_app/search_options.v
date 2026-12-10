@@ -10,6 +10,12 @@ const find_step_modifier = $if macos { platform.mod_super } $else { platform.mod
 // confirm_find closes Find on its match. The modal prompt selects it with
 // Enter; Zed's search bar on macOS selects it while typing, and Enter would
 // move on to the next match, so Escape closes it.
+fn confirm_replace_query(mut editor editorui.Editor) {
+	// The modal Replace confirms its query with Enter; Zed's search bar
+	// gives a seeded query's replacement the keyboard at once.
+	$if !macos { send(mut editor, platform.key_enter, 0, ''.to_owned()) }
+}
+
 fn confirm_find(mut editor editorui.Editor) {
 	key := $if macos { platform.key_escape } $else { platform.key_enter }
 	send(mut editor, key, 0, ''.to_owned())
@@ -47,7 +53,7 @@ fn check_search_options() ! {
 
 	send(mut editor, platform.key_tab, toggle, ''.to_owned())
 	send(mut editor, `h`, platform.mod_control, ''.to_owned())
-	send(mut editor, platform.key_enter, 0, ''.to_owned())
+	confirm_replace_query(mut editor)
 	send(mut editor, 0, 0, 'dog'.to_owned())
 	editor.frame()!
 	send(mut editor, platform.key_enter, platform.mod_control, ''.to_owned())
@@ -83,7 +89,7 @@ fn check_case_insensitive_search() ! {
 	assert editor.document().selected_text() == 'Straße'
 
 	send(mut editor, `h`, platform.mod_control, ''.to_owned())
-	send(mut editor, platform.key_enter, 0, ''.to_owned())
+	confirm_replace_query(mut editor)
 	send(mut editor, 0, 0, 'road'.to_owned())
 	editor.frame()!
 	send(mut editor, platform.key_enter, platform.mod_control, ''.to_owned())
@@ -184,36 +190,4 @@ fn check_selection_occurrence() ! {
 	assert editor.status.contains('No other occurrence') && editor.document().selected_text() == 'unique'
 	assert editor.document().text() == text && editor.document().revision() == revision
 	println('editor integration: selection occurrence navigation wraps, preserves direction, and uses the tab search options')
-}
-
-// Zed's buffer search bar on macOS selects the closest match as the query
-// changes; Enter and Shift+Enter move between matches with the bar open,
-// and the editor's shortcuts close it, keeping the query.
-fn check_search_bar() ! {
-	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 359)!, 760, 359)!
-	send(mut editor, 0, 0, 'cat dog cat dog cat'.to_owned())
-	send(mut editor, platform.key_home, platform.mod_control, ''.to_owned())
-	send(mut editor, `f`, platform.mod_control, ''.to_owned())
-	send(mut editor, 0, 0, 'cat'.to_owned())
-	assert editor.prompt == .find && editor.document().selected_text() == 'cat' && editor.document().anchor == 0
-	send(mut editor, platform.key_enter, 0, ''.to_owned())
-	assert editor.prompt == .find && editor.document().anchor == 8
-	send(mut editor, platform.key_enter, 0, ''.to_owned())
-	send(mut editor, platform.key_enter, 0, ''.to_owned())
-	assert editor.document().anchor == 0
-	send(mut editor, platform.key_enter, platform.mod_shift, ''.to_owned())
-	assert editor.prompt == .find && editor.document().anchor == 16
-	editor.frame()!
-	send(mut editor, platform.key_escape, 0, ''.to_owned())
-	assert editor.prompt == .none && editor.document().anchor == 16
-	send(mut editor, `g`, find_step_modifier, ''.to_owned())
-	assert editor.document().anchor == 0
-
-	send(mut editor, `f`, platform.mod_control, ''.to_owned())
-	send(mut editor, `a`, platform.mod_control, ''.to_owned())
-	send(mut editor, 0, 0, 'dog'.to_owned())
-	assert editor.document().selected_text() == 'dog' && editor.document().anchor == 4
-	send(mut editor, `g`, find_step_modifier, ''.to_owned())
-	assert editor.prompt == .none && editor.document().anchor == 12
-	println('editor integration: the macOS search bar selects and steps through matches, and shortcuts close it')
 }

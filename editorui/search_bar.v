@@ -6,6 +6,8 @@ module editorui
 // or after the cursor as the query changes, and Enter and Shift+Enter move
 // between matches.
 const search_bar_height = 38.0
+// The replace row adds a second 32-point row, 8 points below the first.
+const search_replace_height = 40.0
 
 fn (editor &Editor) search_bar_shown() bool {
 	$if macos {
@@ -15,10 +17,91 @@ fn (editor &Editor) search_bar_shown() bool {
 	}
 }
 
+// search_bar_extent is the height the search bar adds to the toolbar.
+fn (editor &Editor) search_bar_extent() f64 {
+	if !editor.search_bar_shown() { return 0 }
+	return search_bar_height + if editor.search_replace { search_replace_height } else { 0.0 }
+}
+
+// The prompt edits the field with the keyboard; the other one's text waits.
+fn (editor &Editor) search_bar_query() string {
+	return if editor.search_in_replace { editor.search_bar_other.clone() } else { editor.prompt_text.clone() }
+}
+
+fn (editor &Editor) search_bar_replacement() string {
+	return if editor.search_in_replace { editor.prompt_text.clone() } else { editor.search_bar_other.clone() }
+}
+
+// focus_search_field gives the keyboard to the query or the replacement,
+// with the caret at its end.
+fn (mut editor Editor) focus_search_field(replace bool) {
+	if editor.search_in_replace != replace {
+		text := editor.prompt_text
+		editor.prompt_text = editor.search_bar_other
+		editor.search_bar_other = text
+		editor.search_in_replace = replace
+	}
+	editor.prompt_cursor = editor.prompt_text.len
+	editor.prompt_selection_end = 0
+	editor.needs_redraw = true
+}
+
+// open_search_bar opens Find, with the replace row for Replace. As Zed's
+// Deploy does, a seeded query sends the keyboard to the replacement.
+fn (mut editor Editor) open_search_bar(initial string, replace bool) {
+	seeded := initial.len > 0
+	editor.begin_prompt(.find, initial)
+	editor.search_replace = replace
+	editor.search_in_replace = false
+	editor.search_bar_other = editor.tabs[editor.active_tab].replacement.clone()
+	if replace && seeded { editor.focus_search_field(true) }
+	editor.select_closest_search_match()
+}
+
+// toggle_search_replace shows the replace row with the keyboard in it, or
+// hides it and returns the keyboard to the query.
+fn (mut editor Editor) toggle_search_replace() {
+	if editor.search_replace {
+		editor.focus_search_field(false)
+		editor.search_replace = false
+	} else {
+		editor.search_replace = true
+		editor.focus_search_field(true)
+	}
+	editor.needs_redraw = true
+}
+
+// save_search_bar_fields keeps the query for Find Next and the replacement.
+fn (mut editor Editor) save_search_bar_fields() {
+	active := editor.active_tab
+	editor.tabs[active].search_query = editor.search_bar_query()
+	editor.tabs[active].replacement = editor.search_bar_replacement()
+}
+
+// replace_search_match replaces the active match and selects the next, or
+// replaces every match, as Zed's ReplaceNext and ReplaceAll do.
+fn (mut editor Editor) replace_search_match(all bool) {
+	active := editor.active_tab
+	query := editor.search_bar_query()
+	replacement := editor.search_bar_replacement()
+	defer {
+		drop_owned(query)
+		drop_owned(replacement)
+	}
+	options := editor.tabs[active].search_options
+	if all {
+		editor.tabs[active].document.replace_all(&query, &replacement, options) or { editor.report(err.msg()) }
+	} else {
+		if editor.search_bar_active_index() < 0 { return }
+		editor.tabs[active].document.replace_next(&query, &replacement, options) or { editor.report(err.msg()) }
+	}
+	editor.changed()
+}
+
 // prepare_search_bar_matches finds the matches of the bar's query.
 fn (mut editor Editor) prepare_search_bar_matches() {
 	active := editor.active_tab
-	query := editor.prompt_text.clone()
+	query := editor.search_bar_query()
 	editor.tabs[active].search_highlights.prepare(&editor.tabs[active].document, &query, editor.tabs[active].search_options)
 	drop_owned(query)
 }
@@ -52,4 +135,19 @@ fn (mut editor Editor) select_search_match(index int) {
 	found := editor.tabs[active].search_highlights.range(index)
 	editor.tabs[active].document.select_range(found.start, found.end)
 	editor.changed()
+}
+
+// cycle_search_field moves the keyboard like Zed's Tab and Shift+Tab in the
+// bar: from the query to the replacement, when shown, and on to the editor.
+// zed.v has no editor focus with the bar open, so leaving the fields closes
+// the bar, keeping both texts.
+fn (mut editor Editor) cycle_search_field(backwards bool) {
+	fields := if editor.search_replace { 2 } else { 1 }
+	current := if editor.search_in_replace { 1 } else { 0 }
+	next := if backwards { current - 1 } else { current + 1 }
+	if next < 0 || next >= fields {
+		editor.cancel_prompt()
+		return
+	}
+	editor.focus_search_field(next == 1)
 }

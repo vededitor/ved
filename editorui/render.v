@@ -47,7 +47,9 @@ pub fn (mut editor Editor) frame() ! {
 		editor.visible_display_lines()!
 	}
 	defer { drop_owned(lines) }
-	query := if editor.prompt in [.find, .replace_query] {
+	query := if editor.prompt == .find {
+		editor.search_bar_query()
+	} else if editor.prompt == .replace_query {
 		editor.prompt_text.clone()
 	} else {
 		// Zed clears the matches when its search bar closes.
