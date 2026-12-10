@@ -61,7 +61,7 @@ These measurements in points come from the first capture with Zed 1.31.0:
 | --- | --- | --- |
 | Title bar | Drawn by Zed: 0–34, `#dcdcdd`, 1pt border, project name, Sign In | Matches. Glyph edges differ slightly |
 | Tab bar | 35–66, `#ebebec`, navigation buttons, close button on hover | Matches on macOS. Glyph edges differ slightly |
-| Toolbar | 67–111 with breadcrumbs and editor buttons | Matches on macOS. Breadcrumbs show no outline symbols for C and C++ yet |
+| Toolbar | 67–111 with breadcrumbs and editor buttons | Matches on macOS |
 | First buffer line | 112, 24pt rows | Matches |
 | Gutter | Line numbers end near 58, text at 91 | Matches on macOS. Linux keeps a 64-point gutter |
 | Vertical scrollbar | 15 points with a track border, always-visible thumb and caret marker | Matches on macOS |
@@ -135,7 +135,8 @@ of each, as in `impl fmt::Display for Point<T> › fn fmt`. The text uses the
 muted buffer font with the names' syntax colors; names that no other
 highlight covers are Zed's `variable`, the editor foreground. Segments are
 4 points apart around a 14-point `›` in the placeholder color, and each
-segment's width is rounded up to whole points. Zed refreshes the symbols only
+segment's width is rounded up to whole points. The breadcrumbs are clipped 8 points
+before the quick action bar, whose buttons are 22 points wide. Zed refreshes the symbols only
 when the selection changes, and a file it has just opened is not parsed by
 then, so they appear once the cursor first moves. zed.v finds the items
 without a parse tree, following each language's outline query:
@@ -156,6 +157,17 @@ without a parse tree, following each language's outline query:
 - CSS: rule sets named by their selectors with the commas between them,
   `@media` statements with their query, and `@import` of a string.
 
+- C: `#define` macros (`#define SQUARE( )`), structs, unions, enums and
+  their enumerators, typedefs named by their declarator
+  (`typedef (*callback)(int)`), function definitions and declarations with
+  their type qualifiers but not storage classes (`int helper( )` for
+  `static int helper(int)`), and plain fields, each name its own item, so
+  `int a, b;` shows `int a › int b`. Pointer fields and variables are not
+  items.
+- C++: the same, plus namespaces (`inline namespace v1`), classes,
+  `enum class`, storage classes (`static int other`), variables with an
+  initializer or a plain name, pointer fields, and methods
+  (`const std::string &label()`).
 - JavaScript and TypeScript: functions and generators (`function sum( )`),
   classes with their methods (`get area()`) and fields, interfaces, enums,
   type aliases and namespaces, `let` and `const` declarators at the top
@@ -163,7 +175,7 @@ without a parse tree, following each language's outline query:
   methods, and test calls such as `describe adds`.
 
 Names that no other highlight covers are `variable` in Rust, Go, Python,
-JavaScript and TypeScript. C and C++ show the path alone.
+JavaScript, TypeScript, C and C++.
 
 The editor's vertical scrollbar is 15 points wide and runs from the toolbar
 to the status bar. Its track has a `#eeeeee` left border, and the thumb is

@@ -9,16 +9,17 @@ fn (mut highlights SyntaxHighlights) prepare_outline(document &Document) {
 	highlights.prepare(document, 0)
 	if highlights.outline_ready { return }
 	highlights.outline_ready = true
-	if highlights.language !in [.rust, .golang, .python, .markdown, .json, .jsonc, .yaml, .css, .javascript, .typescript, .tsx] { return }
+	if highlights.language !in [.rust, .golang, .python, .markdown, .json, .jsonc, .yaml, .css, .javascript, .typescript, .tsx, .c, .cpp] { return }
 	highlights.extend_lines(document, document.line_count())
 	match highlights.language {
-		.rust, .golang, .javascript, .typescript, .tsx {
+		.rust, .golang, .javascript, .typescript, .tsx, .c, .cpp {
 			mut outline := OutlineScanner{ text: &document.buffer.snapshot_value.visible_text }
 			outline.tokens = highlights.outline_tokens(document)
 			outline.match_brackets()
 			match highlights.language {
 				.rust { outline.block(0, outline.tokens.len, true) }
 				.golang { outline.go_block(0, outline.tokens.len, true) }
+				.c, .cpp { outline.c_file(highlights.language == .cpp) }
 				else { outline.js_block(0, outline.tokens.len, .program) }
 			}
 			highlights.outline_items = outline.items

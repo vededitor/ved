@@ -86,8 +86,11 @@ fn (mut editor Editor) draw_toolbar() ! {
 		top := editor.toolbar_top()
 		crumb := editor.breadcrumb()
 		defer { drop_owned(crumb) }
-		width := f64(editor.editor_right() - left)
-		editor.window.push_clip(editorplatform.Rect{ x: left, y: top, width: fmax(1, width - 5 * toolbar_icon_pitch - 16), height: text_view_top - 1 - top })!
+		// The breadcrumbs end 8 points before the quick action bar, whose
+		// buttons are 22 points wide around their icons.
+		buttons := if editor.is_markdown() { 5 } else { 4 }
+		crumb_right := editor.toolbar_icon_x(buttons - 1) - 4 - 8
+		editor.window.push_clip(editorplatform.Rect{ x: left, y: top, width: fmax(1, crumb_right - left), height: text_view_top - 1 - top })!
 		editor.window.draw_text(&crumb, left + toolbar_breadcrumb_left, top + toolbar_breadcrumb_top, toolbar_breadcrumb_size, editor.theme.muted)!
 		editor.draw_breadcrumb_symbols(&crumb, left + toolbar_breadcrumb_left, top)!
 		editor.window.pop_clip()!
