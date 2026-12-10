@@ -40,8 +40,8 @@ pub fn (d &Document) file_location_label(path &string) string {
 
 pub fn parse_line_location(text &string) ?FileLocation {
 	if text.contains('-') {
+		// Ownership frees this parameter-derived local itself.
 		trimmed := text.trim_space()
-		defer { drop_owned(trimmed) }
 		return parse_line_range(&trimmed, 0)
 	}
 	parsed := gotoline.line_and_char_from_text(text) or { return none }
@@ -70,8 +70,8 @@ pub fn resolve_open_target(path &string) !OpenTarget {
 }
 
 pub fn resolve_selected_file(selection &string, source_path &string, project_root &string) !OpenTarget {
+	// Ownership frees this parameter-derived local itself.
 	reference := selection.trim_space()
-	defer { drop_owned(reference) }
 	if reference.len == 0 { return error('Select a file path first.') }
 	if reference.contains('\n') || reference.contains('\r') {
 		return error('Select a file path on one line.')

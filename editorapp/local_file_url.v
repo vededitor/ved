@@ -54,8 +54,8 @@ fn resolve_local_file_url(reference &string) !OpenTarget {
 		if user.username.len != 0 || user.password_set { return error('File URLs cannot contain credentials.') }
 	}
 	if !utf8.validate_str(url.path) { return error('The file URL path must be valid UTF-8.') }
+	// Ownership frees this parameter-derived local itself.
 	path := utilpaths.url_path_to_path(&url.path, utilpaths.local_style())
-	defer { drop_owned(path) }
 	if !os.is_abs_path(path) { return error('A file URL must contain an absolute local path.') }
 	$if windows {
 		if path.len < 3 || path[1] != `:` { return error('A file URL must contain an absolute local drive path.') }
