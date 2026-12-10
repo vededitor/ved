@@ -130,7 +130,14 @@ pub fn (mut editor Editor) frame() ! {
 			}, if is_preview { editor.theme.panel } else { editor.theme.active_line })!
 		}
 	}
-	editor.window.push_clip(viewport)!
+	// Zed paints text across its text hitbox, under the overlaid scrollbar;
+	// only the wrap width and visible columns leave the scrollbar's room.
+	text_clip := $if macos {
+		editorplatform.Rect{ x: viewport.x, y: viewport.y, width: fmax(1, f64(editor.editor_right()) - viewport.x), height: viewport.height }
+	} $else {
+		viewport
+	}
+	editor.window.push_clip(text_clip)!
 	$if macos {
 		editor.draw_indent_guides(&lines, viewport, scroll_x, cursor.row, scale)!
 	}
