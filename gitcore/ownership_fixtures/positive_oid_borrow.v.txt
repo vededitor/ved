@@ -1,0 +1,9 @@
+import gitcore
+fn main() {
+	text := 'abc1234'
+	first := gitcore.oid_from_str(&text) or { panic(err) }
+	second := first
+	assert first.str() == second.str()
+	bytes := first.as_bytes()
+	assert bytes.len == 20
+}

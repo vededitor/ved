@@ -1,0 +1,103 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c5e0272",
+    "revision": "c5e0272babe8d4f2fba14b627c2c889b7be4d6da",
+    "upstream_modified": false,
+    "executable_sha256": "73eaf8778ed897d31a80a1ec114026027bc4eb5a4325b5d86c8bf66544a9fb64"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 779,
+      "module": "utilprocess",
+      "source_path": "crates/util/src/process.rs",
+      "source_blob": "ea44e0b1a73c0ea722051e1efb1eb8e500cb3361",
+      "production_functions": 13,
+      "production_comments": 43,
+      "production_lines": 235,
+      "file_sha256": {
+        "utilprocess/ownership_fixtures/escaped_process.v.txt": "96906a29348022b4978946f55aedec8d62c8ced6d189641a601aec891cd507c4",
+        "utilprocess/ownership_fixtures/moved_job.v.txt": "8cd107e7831de1d87a1ff856a8e2de9a03b0e7f84ee68b2b89c4f4747c353efd",
+        "utilprocess/ownership_fixtures/positive.v.txt": "95f5d4bfa2803cffdeaaa2fb624f60ee101b6b940b0d58f91267fa656e63e23c",
+        "utilprocess/process.v": "2f392f6fd844eb059fffa0b65c8a6b351d8891a7248b0c74e661475ec11e3b31",
+        "utilprocess/process_test.v": "b0ad1ac7bcd157fd74b9985b44ad6ea6897b4d64e1ddce25d48af5c5f6e29e36",
+        "utilprocess/source_comments.v": "dce91b02c5090b62f223bc8e241fc6ea298fe8211a7ca8532285f1d416607bee"
+      },
+      "checks": [
+        {
+          "label": "utilprocess_production",
+          "exit_code": 0,
+          "seconds": 3.293,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "utilprocess_process_test_compile",
+          "exit_code": 0,
+          "seconds": 3.059,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "utilprocess_process_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "utilprocess_escaped_process_compile",
+          "exit_code": 1,
+          "seconds": 0.307,
+          "log_sha256": "f010b5744eaa0d3f6b84d8f1f490c4957ecb638c1fb7b16728ac8836565fb8ad",
+          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/utilprocess/utilprocess_escaped_process.v:6:9: error: cannot return a reference to local storage `child`"
+        },
+        {
+          "label": "utilprocess_moved_job_compile",
+          "exit_code": 1,
+          "seconds": 0.363,
+          "log_sha256": "77361be3613b204ac59f2ec3d00d6b248227b04647286eeac8fe0268463f36fb",
+          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/utilprocess/utilprocess_moved_job.v:10:10: error: use of moved value: `job`; move occurs because `job` has type `utilprocess.JobObject`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "utilprocess_positive_compile",
+          "exit_code": 0,
+          "seconds": 2.727,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "utilprocess_positive_run",
+          "exit_code": 0,
+          "seconds": 0.003,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_gaps20.py": "b731c77642d6344742ec69d2944aba0c08464f43a1a44b406275041288d4cbd6",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_gaps20_selection.json": "995bc87d562bb75105cb333724cbf76e5861966947954904dc08c502bea30bd6",
+    "docs/utilprocess_translation.json": "776f8db1d32c9263b8bba695b80d29c0542b60c883a9b5638a8c073d37292998"
+  }
+}

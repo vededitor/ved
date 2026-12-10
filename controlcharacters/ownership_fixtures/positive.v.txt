@@ -1,0 +1,9 @@
+import controlcharacters
+
+fn main() {
+	text := controlcharacters.text_owner('hello'.to_owned())
+	result := controlcharacters.replace_control_characters(&text)
+	assert result.is_borrowed()
+	assert result.str() == 'hello'
+	assert result.shares_input(&text)
+}

@@ -1,0 +1,9 @@
+import appdatabase
+import sync.arc
+fn test_release(_ u64) {}
+fn main() {
+	db := appdatabase.AppDatabase{connection: arc.new(appdatabase.NativeConnection{id: 7, release: test_release})}
+	other := db.clone()
+	assert db.connection.get().id == other.connection.get().id
+	assert db.connection.strong_count() == 2
+}

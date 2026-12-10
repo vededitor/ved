@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c5e0272",
+    "revision": "c5e0272babe8d4f2fba14b627c2c889b7be4d6da",
+    "upstream_modified": false,
+    "executable_sha256": "73eaf8778ed897d31a80a1ec114026027bc4eb5a4325b5d86c8bf66544a9fb64"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 832,
+      "module": "dbquery",
+      "source_path": "crates/db/src/query.rs",
+      "source_blob": "932db250e6f4af93eb3a02bbd8820ee26be097a4",
+      "production_functions": 0,
+      "production_comments": 0,
+      "production_lines": 314,
+      "file_sha256": {
+        "dbquery/ownership_fixtures/positive_query.v.txt": "f46aef4ae07cc7cbbf547186469f52321da2da7ab33c9f2039b2b0f6cdbeffba",
+        "dbquery/ownership_fixtures/reject_query_move.v.txt": "a350a457ca9c142a681b9ec13e78381add7ea68b04425f187f7e91b8a26aac50",
+        "dbquery/query.v": "02fae77032d5f601856998180bb08750b8e22d05ad60065c80f6297d952f4fd0",
+        "dbquery/query_test.v": "64306ae112da33fb6ccb473a00723e3801dae935b1e15870cd10c9ce90f5f637",
+        "dbquery/source_comments.v": "874071e70891402e80aeb1bf1e2f90dfa6ed53770153c644bc1304404ac8be0d"
+      },
+      "checks": [
+        {
+          "label": "dbquery_production",
+          "exit_code": 0,
+          "seconds": 3.024,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "dbquery_query_test_compile",
+          "exit_code": 0,
+          "seconds": 2.977,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "dbquery_query_test_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "dbquery_positive_query_compile",
+          "exit_code": 0,
+          "seconds": 2.75,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "dbquery_positive_query_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "dbquery_reject_query_move_compile",
+          "exit_code": 1,
+          "seconds": 0.288,
+          "log_sha256": "032e0f448b9474bc443682bab7335d68e9d2902bf386f5357f343b77406585b3",
+          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/dbquery/dbquery_reject_query_move.v:6:10: error: use of moved value: `query`; move occurs because `query` has type `dbquery.Query`, which does not implement `Copy`; value moved into function `dbquery.Query.run`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_gaps20.py": "b731c77642d6344742ec69d2944aba0c08464f43a1a44b406275041288d4cbd6",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_gaps20_selection.json": "995bc87d562bb75105cb333724cbf76e5861966947954904dc08c502bea30bd6",
+    "docs/dbquery_translation.json": "62e6e0806a44c3bbf74d25cf86180ac62ce1cfda84358b63cb5b7289cf6fe53f"
+  }
+}

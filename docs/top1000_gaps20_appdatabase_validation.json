@@ -1,0 +1,103 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c5e0272",
+    "revision": "c5e0272babe8d4f2fba14b627c2c889b7be4d6da",
+    "upstream_modified": false,
+    "executable_sha256": "73eaf8778ed897d31a80a1ec114026027bc4eb5a4325b5d86c8bf66544a9fb64"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 830,
+      "module": "appdatabase",
+      "source_path": "crates/db/src/db.rs",
+      "source_blob": "7cb4def94ffbf83f0800cbf402cd9251c34e910e",
+      "production_functions": 16,
+      "production_comments": 30,
+      "production_lines": 294,
+      "file_sha256": {
+        "appdatabase/database.v": "04bb02c41714860124b332751b1c7c29f8343f05fcdf51523a9500da747a1c0d",
+        "appdatabase/database_test.v": "c9641cc80067413e9efeb1aeb20e340745e448b4562d843a4d34cf8768e4e601",
+        "appdatabase/ownership_fixtures/positive_shared_connection.v.txt": "67246cec54ce3acd7db21347318a8ee70c25b24a6c8d0680b8718a1427b7c56c",
+        "appdatabase/ownership_fixtures/reject_database_move.v.txt": "2364916c384eaaddf1d8d449baac2c31471d83b87e1fcfc5dad92b5ac77203f9",
+        "appdatabase/ownership_fixtures/reject_global_escape.v.txt": "5f6cd7330625ae95b8a6bb807417dea213711d23956f847d433fcc48e00f4cf2",
+        "appdatabase/source_comments.v": "fbc6b5ee4e3a7284e1b596b0d422877ce9fdb4b3f1c526a7bad9c0e55b87d239"
+      },
+      "checks": [
+        {
+          "label": "appdatabase_production",
+          "exit_code": 0,
+          "seconds": 3.767,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "appdatabase_database_test_compile",
+          "exit_code": 0,
+          "seconds": 4.302,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "appdatabase_database_test_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "appdatabase_positive_shared_connection_compile",
+          "exit_code": 0,
+          "seconds": 4.172,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "appdatabase_positive_shared_connection_run",
+          "exit_code": 0,
+          "seconds": 0.001,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "appdatabase_reject_database_move_compile",
+          "exit_code": 1,
+          "seconds": 0.414,
+          "log_sha256": "3af1fed54a9ae2ea4ee9b3624974d823cfc17b26ae2059af93d0a6eea5b03040",
+          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/appdatabase/appdatabase_reject_database_move.v:8:10: error: use of moved value: `db`; move occurs because `db` has type `appdatabase.AppDatabase`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "appdatabase_reject_global_escape_compile",
+          "exit_code": 1,
+          "seconds": 0.384,
+          "log_sha256": "922fc91f5cf064c05bbeeceeda275fa05814e07634801bd87b20e4096fb057a7",
+          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/appdatabase/appdatabase_reject_global_escape.v:7:9: error: cannot return a reference to local storage `connection`"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 2,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_gaps20.py": "b731c77642d6344742ec69d2944aba0c08464f43a1a44b406275041288d4cbd6",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_gaps20_selection.json": "995bc87d562bb75105cb333724cbf76e5861966947954904dc08c502bea30bd6",
+    "docs/appdatabase_translation.json": "6a907d9e2ca2c1f8be7bb4cb5bd8b96ba26859834b8cad322e22e3af141f1f10"
+  }
+}

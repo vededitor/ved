@@ -1,0 +1,9 @@
+import appdatabase
+import sync.arc
+fn consume(db appdatabase.AppDatabase) { println(db.connection.get().id) }
+fn test_release(_ u64) {}
+fn main() {
+	db := appdatabase.AppDatabase{connection: arc.new(appdatabase.NativeConnection{id: 7, release: test_release})}
+	consume(db)
+	println(db.connection.get().id)
+}

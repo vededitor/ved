@@ -1,0 +1,12 @@
+module main
+import scapcapture
+fn begin(_ u64) {}
+fn next(_ u64) !scapcapture.Frame { return scapcapture.Frame{width: 10, height: 20} }
+fn selected(_ u64) ?scapcapture.Target { return none }
+fn release(_ u64) {}
+fn main() {
+ capturer := scapcapture.Capturer{handle: 1, begin: begin, next: next, selected: selected, stop: begin, release: release}
+ first := capturer.next_frame() or { panic(err) }
+ second := capturer.next_frame() or { panic(err) }
+ assert scapcapture.frame_size(&first) == scapcapture.frame_size(&second)
+}

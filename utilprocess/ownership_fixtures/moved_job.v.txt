@@ -1,0 +1,11 @@
+module main
+import utilprocess
+fn create() !u64 { return 1 }
+fn limits(_ u64, _ u32) ! {}
+fn close(_ u64) ! {}
+fn consume(job utilprocess.JobObject) {}
+fn main() {
+ job := utilprocess.new_job(utilprocess.JobApi{create: create, set_limits: limits, close_handle: close}) or { panic(err) }
+ consume(job)
+ consume(job)
+}

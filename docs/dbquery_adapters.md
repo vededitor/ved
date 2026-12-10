@@ -1,0 +1,7 @@
+# Query macro translation (rank 832)
+
+The Rust file contains nineteen `query!` pattern arms and no ordinary source-local functions. V uses an owned `Query` descriptor in place of Rust token-generating macros. The descriptor records the function name, SQL statement, bind arguments in their original order, and one of unit/many/optional/single result shapes. `run` retains each arm's selected Sqlez method and exact operation label in error context, including the source's `select_row` label for unbound multi-row queries and `exec_bound` label for bound multi-row queries. Required rows fail when none is returned.
+
+Statement preparation and invocation are separate typed dependencies, preserving the source's first `?` behavior: preparation errors propagate unchanged, whereas invocation errors gain the function/SQL context. The native Sqlez adapter supplies typed row decoding. `WriteJob` owns the descriptor and its captures until a `WriteQueue` runs it against a connection. This models the source's awaited write closure; the native queue supplies asynchronous scheduling. Missing adapters return errors. No SQL or external operation silently succeeds.
+
+Behavior tests cover all four result shapes with zero, one, and multiple bindings, preparation vs execution errors, empty required rows, and queued execution. Imported ownership controls prove that borrowed inspection preserves a query and execution consumes it. The source has no production comments to archive.

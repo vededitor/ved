@@ -1,0 +1,360 @@
+{
+  "rank": 959,
+  "module": "controlcharacters",
+  "source_path": "crates/ui/src/utils/control_characters.rs",
+  "source_blob": "6604efd63eac306e8a73b981ee074e92fb404354",
+  "production_ranges": [],
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "functions": [
+    {
+      "rust": "printable_substitute",
+      "rust_owner": "free",
+      "source_line": 20,
+      "file": "controlcharacters/control_characters.v",
+      "symbols": [
+        "printable_substitute"
+      ]
+    },
+    {
+      "rust": "replace_control_characters",
+      "rust_owner": "free",
+      "source_line": 36,
+      "file": "controlcharacters/control_characters.v",
+      "symbols": [
+        "replace_control_characters"
+      ]
+    },
+    {
+      "rust": "replace_control_characters_remapping_offsets",
+      "rust_owner": "free",
+      "source_line": 76,
+      "file": "controlcharacters/control_characters.v",
+      "symbols": [
+        "replace_control_characters_remapping_offsets"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Rendering of control characters that would otherwise be invisible.",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 5,
+      "text": "/// The stand-in used for a line feed (`\\n`).",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 6,
+      "text": "///",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 7,
+      "text": "/// This is the symbol Zed has always used for line feeds in single-line labels,",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 8,
+      "text": "/// so text containing `\\n` keeps rendering the way it used to.",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 11,
+      "text": "/// Start of the Unicode \"Control Pictures\" block (`U+2400`), which holds one",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 12,
+      "text": "/// printable stand-in per C0 control character, in code point order. So the",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 13,
+      "text": "/// stand-in for a control character is `U+2400 + <its code point>`.",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 16,
+      "text": "/// The stand-in for `DEL` (`U+007F`), which sits outside the contiguous range",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 17,
+      "text": "/// covered by [`CONTROL_PICTURES_START`].",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 20,
+      "text": "/// Returns the printable stand-in for a control character, or `None` if the",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 21,
+      "text": "/// character is already printable.",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 22,
+      "text": "///",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 23,
+      "text": "/// C1 controls (`U+0080..=U+009F`) are deliberately left alone: they have no",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 24,
+      "text": "/// Control Pictures equivalent to map onto.",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 36,
+      "text": "/// Replaces control characters with printable stand-ins, so that text",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 37,
+      "text": "/// containing them stays legible instead of collapsing the line it is rendered",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 38,
+      "text": "/// on.",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 39,
+      "text": "///",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 40,
+      "text": "/// File names are allowed to contain characters like `\\n`, `\\r` and `\\t` on",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 41,
+      "text": "/// most platforms, and rendering those verbatim breaks the layout of whatever",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 42,
+      "text": "/// is displaying them. Every stand-in is a single character, so byte offsets",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 43,
+      "text": "/// change but character offsets are preserved.",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 44,
+      "text": "///",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 45,
+      "text": "/// The input is returned untouched when it holds no control characters, which",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 46,
+      "text": "/// is the overwhelmingly common case.",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 47,
+      "text": "///",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 48,
+      "text": "/// # Examples",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 49,
+      "text": "///",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 50,
+      "text": "/// ```",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 51,
+      "text": "/// use ui::utils::replace_control_characters;",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 52,
+      "text": "///",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 53,
+      "text": "/// assert_eq!(replace_control_characters(\"main.rs\"), \"main.rs\");",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 54,
+      "text": "/// assert_eq!(replace_control_characters(\"two\\nlines.rs\"), \"two\u23celines.rs\");",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 55,
+      "text": "/// assert_eq!(replace_control_characters(\"tab\\there.rs\"), \"tab\u2409here.rs\");",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 56,
+      "text": "/// ```",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 76,
+      "text": "/// Like [`replace_control_characters`], but also moves the given byte offsets",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 77,
+      "text": "/// into the replaced string, and returns `None` when nothing was replaced.",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 78,
+      "text": "///",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 79,
+      "text": "/// Callers that carry byte offsets into the text \u2014 highlight positions, for",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 80,
+      "text": "/// instance \u2014 cannot use [`replace_control_characters`] on its own: every",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 81,
+      "text": "/// stand-in is wider in bytes than the character it replaces, so offsets past",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 82,
+      "text": "/// the first replacement would land inside a character. Indexing a `str` at",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 83,
+      "text": "/// such an offset panics in release builds too, so remapping is not optional.",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 84,
+      "text": "///",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 85,
+      "text": "/// Each offset must sit on a character boundary. Offsets past the end of the",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 86,
+      "text": "/// text are clamped to the end of the replaced string.",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 87,
+      "text": "///",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 88,
+      "text": "/// # Examples",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 89,
+      "text": "///",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 90,
+      "text": "/// ```",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 91,
+      "text": "/// use ui::utils::replace_control_characters_remapping_offsets;",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 92,
+      "text": "///",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 93,
+      "text": "/// // The offset of \"b\" moves from 2 to 4, the stand-in being three bytes wide.",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 94,
+      "text": "/// let mut offsets = vec![0, 2];",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 95,
+      "text": "/// let replaced = replace_control_characters_remapping_offsets(\"a\\tb\", &mut offsets);",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 96,
+      "text": "/// assert_eq!(replaced.as_deref(), Some(\"a\u2409b\"));",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 97,
+      "text": "/// assert_eq!(offsets, vec![0, 4]);",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 98,
+      "text": "/// ```",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 103,
+      "text": "// Control characters are single bytes below 0x80, so scanning raw bytes",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 104,
+      "text": "// cannot mistake a UTF-8 continuation byte for one.",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 109,
+      "text": "// Maps every byte offset in `text` to its offset in the replaced string.",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 110,
+      "text": "// Only entries on character boundaries are filled in, which is all callers",
+      "file": "controlcharacters/source_comments.v"
+    },
+    {
+      "source_line": 111,
+      "text": "// are allowed to ask about.",
+      "file": "controlcharacters/source_comments.v"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+import dbquery
+fn main() {
+	query := dbquery.new_query('load'.to_owned(), 'SELECT 1'.to_owned(), [], .single)
+	mut connection := dbquery.MissingConnection{}
+	query.run(mut connection) or {}
+	println(query.name)
+}

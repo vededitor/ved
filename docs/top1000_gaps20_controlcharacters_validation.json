@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c5e0272",
+    "revision": "c5e0272babe8d4f2fba14b627c2c889b7be4d6da",
+    "upstream_modified": false,
+    "executable_sha256": "73eaf8778ed897d31a80a1ec114026027bc4eb5a4325b5d86c8bf66544a9fb64"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 959,
+      "module": "controlcharacters",
+      "source_path": "crates/ui/src/utils/control_characters.rs",
+      "source_blob": "6604efd63eac306e8a73b981ee074e92fb404354",
+      "production_functions": 3,
+      "production_comments": 64,
+      "production_lines": 133,
+      "file_sha256": {
+        "controlcharacters/control_characters.v": "703f0a6112838fda1b95880082afc068c4705501de56b8b1274b5a5854134b56",
+        "controlcharacters/control_characters_test.v": "ee60aa5a2557230287d7d04dc17de80070ed2a4ff14bae9da58907fb942d6968",
+        "controlcharacters/ownership_fixtures/positive.v.txt": "5aea15680198ac3b993c656507bd29bcdcf381cab46bc6a81c0279b890e0b4a5",
+        "controlcharacters/ownership_fixtures/reject_move.v.txt": "7e2037a421e731eeb907408e677d86fefb3a442eed3878eb11bab909427195b9",
+        "controlcharacters/source_comments.v": "0a17379f9e6af308121af5ae4dbc3108432fab9143713baba6df7c24530d0a29"
+      },
+      "checks": [
+        {
+          "label": "controlcharacters_production",
+          "exit_code": 0,
+          "seconds": 7.481,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "controlcharacters_control_characters_test_compile",
+          "exit_code": 0,
+          "seconds": 6.005,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "controlcharacters_control_characters_test_run",
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "controlcharacters_positive_compile",
+          "exit_code": 0,
+          "seconds": 6.056,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "controlcharacters_positive_run",
+          "exit_code": 0,
+          "seconds": 0.007,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "controlcharacters_reject_move_compile",
+          "exit_code": 1,
+          "seconds": 0.952,
+          "log_sha256": "5d2644250cf5ffa36504e4477f1ce3add5b892e64d64153367b7473c9f1183a1",
+          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/controlcharacters/controlcharacters_reject_move.v:10:56: error: use of moved value: `text`; move occurs because `text` has type `controlcharacters.TextOwner`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value\nbuild/top1000_gaps20_validation/controlcharacters/controlcharacters_reject_move.v:10:55: error: use of moved value: `text`; move occurs because `text` has type `controlcharacters.TextOwner`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_gaps20.py": "b731c77642d6344742ec69d2944aba0c08464f43a1a44b406275041288d4cbd6",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_gaps20_selection.json": "995bc87d562bb75105cb333724cbf76e5861966947954904dc08c502bea30bd6",
+    "docs/controlcharacters_translation.json": "b9a5a82c9e3b6d8f2769967fd9a35ce128416e91044293cf4e43dfbcc576f2ce"
+  }
+}

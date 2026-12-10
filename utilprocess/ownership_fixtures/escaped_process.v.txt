@@ -1,0 +1,8 @@
+module main
+import utilprocess
+fn leak() &utilprocess.Process {
+ mut host := utilprocess.MissingProcessHost{}
+ child := utilprocess.spawn_unix(utilprocess.Command{program: 'example'}, .null, .null, .null, mut host) or { panic(err) }
+ return child.deref()
+}
+fn main() { println(leak().id) }

@@ -1,0 +1,9 @@
+import gitcore
+fn consume(bytes []u8) { println(bytes.len) }
+fn main() {
+ text := 'abc1234'
+ oid := gitcore.oid_from_str(&text) or { panic(err) }
+ bytes := oid.as_bytes()
+ consume(bytes)
+ println(bytes.len)
+}

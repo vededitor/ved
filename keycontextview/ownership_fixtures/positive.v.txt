@@ -1,0 +1,9 @@
+import keycontextview
+
+fn release(_ u64) {}
+fn main() {
+	owner := keycontextview.resource(1, release)
+	copy := owner.clone()
+	assert owner.strong_count() == 2
+	assert copy.get().id == 1
+}

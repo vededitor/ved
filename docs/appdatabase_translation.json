@@ -1,0 +1,311 @@
+{
+  "module": "appdatabase",
+  "rank": 830,
+  "source_path": "crates/db/src/db.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "7cb4def94ffbf83f0800cbf402cd9251c34e910e",
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 294
+    }
+  ],
+  "functions": [
+    {
+      "rust_owner": "impl Migrator for AppMigrator",
+      "rust": "migrate",
+      "source_line": 49,
+      "file": "appdatabase/database.v",
+      "symbols": [
+        "migrate"
+      ]
+    },
+    {
+      "rust_owner": "impl AppDatabase",
+      "rust": "new",
+      "source_line": 61,
+      "file": "appdatabase/database.v",
+      "symbols": [
+        "new_database"
+      ]
+    },
+    {
+      "rust_owner": "impl AppDatabase",
+      "rust": "global",
+      "source_line": 78,
+      "file": "appdatabase/database.v",
+      "symbols": [
+        "global"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "topological_sort",
+      "source_line": 93,
+      "file": "appdatabase/database.v",
+      "symbols": [
+        "topological_sort"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "visit",
+      "source_line": 97,
+      "file": "appdatabase/database.v",
+      "symbols": [
+        "visit"
+      ]
+    },
+    {
+      "rust_owner": "pub trait DbScope",
+      "rust": "scope_name",
+      "source_line": 144,
+      "file": "appdatabase/database.v",
+      "symbols": [
+        "scope_name"
+      ]
+    },
+    {
+      "rust_owner": "impl DbScope for ReleaseChannel",
+      "rust": "scope_name",
+      "source_line": 148,
+      "file": "appdatabase/database.v",
+      "symbols": [
+        "scope_name"
+      ]
+    },
+    {
+      "rust_owner": "impl DbScope for GlobalDbScope",
+      "rust": "scope_name",
+      "source_line": 157,
+      "file": "appdatabase/database.v",
+      "symbols": [
+        "scope_name"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "db_path",
+      "source_line": 162,
+      "file": "appdatabase/database.v",
+      "symbols": [
+        "db_path"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "open_db",
+      "source_line": 170,
+      "file": "appdatabase/database.v",
+      "symbols": [
+        "open_db"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "open_main_db",
+      "source_line": 205,
+      "file": "appdatabase/database.v",
+      "symbols": [
+        "open_main_db"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "open_fallback_db",
+      "source_line": 215,
+      "file": "appdatabase/database.v",
+      "symbols": [
+        "open_fallback_db"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "deref",
+      "source_line": 252,
+      "file": "appdatabase/database.v",
+      "symbols": [
+        "deref"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "clone",
+      "source_line": 258,
+      "file": "appdatabase/database.v",
+      "symbols": [
+        "clone"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "global",
+      "source_line": 264,
+      "file": "appdatabase/database.v",
+      "symbols": [
+        "domain_global"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "write_and_log",
+      "source_line": 287,
+      "file": "appdatabase/database.v",
+      "symbols": [
+        "write_and_log"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 4,
+      "text": "// Re-export",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 29,
+      "text": "/// A migration registered via `static_connection!` and collected at link time.",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 39,
+      "text": "/// The shared database connection backing all domain-specific DB wrappers.",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 40,
+      "text": "/// Set as a GPUI global per-App. Falls back to a shared LazyLock if not set.",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 45,
+      "text": "/// Migrator that runs all inventory-registered domain migrations.",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 61,
+      "text": "/// Opens the production database and runs all inventory-registered",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 62,
+      "text": "/// migrations in dependency order.",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 69,
+      "text": "/// Creates a new in-memory database with a unique name and runs all",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 70,
+      "text": "/// inventory-registered migrations in dependency order.",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 78,
+      "text": "/// Returns the per-App connection if set, otherwise falls back to",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 79,
+      "text": "/// the shared LazyLock.",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 121,
+      "text": "/// Shared fallback `AppDatabase` used when no per-App global is set.",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 142,
+      "text": "/// A type that can be used as a database scope for path construction.",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 153,
+      "text": "/// A database scope shared across all release channels.",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 162,
+      "text": "/// Returns the path to the `AppDatabase` SQLite file for the given scope",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 163,
+      "text": "/// under `db_dir`.",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 170,
+      "text": "/// Open or create a database at the given directory path.",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 171,
+      "text": "/// This will retry a couple times if there are failures. If opening fails once, the db directory",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 172,
+      "text": "/// is moved to a backup folder and a new one is created. If that fails, a shared in memory db is created.",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 173,
+      "text": "/// In either case, static variables are set so that the user can be notified.",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 198,
+      "text": "// Set another static ref so that we can escalate the notification",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 201,
+      "text": "// If still failed, create an in memory db with a known name",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 234,
+      "text": "// Serialize queued writes via a mutex and run them synchronously",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 241,
+      "text": "/// Implements a basic DB wrapper for a given domain",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 242,
+      "text": "///",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 243,
+      "text": "/// Arguments:",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 244,
+      "text": "/// - type of connection wrapper",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 245,
+      "text": "/// - dependencies, whose migrations should be run prior to this domain's migrations",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 264,
+      "text": "/// Returns an instance backed by the per-App database if set,",
+      "file": "appdatabase/source_comments.v"
+    },
+    {
+      "source_line": 265,
+      "text": "/// or the shared fallback connection otherwise.",
+      "file": "appdatabase/source_comments.v"
+    }
+  ]
+}

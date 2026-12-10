@@ -1,0 +1,344 @@
+{
+  "module": "utilprocess",
+  "rank": 779,
+  "source_path": "crates/util/src/process.rs",
+  "source_blob": "ea44e0b1a73c0ea722051e1efb1eb8e500cb3361",
+  "production_ranges": [],
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "functions": [
+    {
+      "rust": "deref",
+      "rust_owner": "impl std::ops::Deref for Child",
+      "source_line": 20,
+      "file": "utilprocess/process.v",
+      "symbols": [
+        "Child.deref"
+      ]
+    },
+    {
+      "rust": "deref_mut",
+      "rust_owner": "impl std::ops::DerefMut for Child",
+      "source_line": 26,
+      "file": "utilprocess/process.v",
+      "symbols": [
+        "Child.deref_mut"
+      ]
+    },
+    {
+      "rust": "spawn",
+      "rust_owner": "impl Child",
+      "source_line": 33,
+      "file": "utilprocess/process.v",
+      "symbols": [
+        "spawn_unix"
+      ]
+    },
+    {
+      "rust": "spawn",
+      "rust_owner": "impl Child",
+      "source_line": 56,
+      "file": "utilprocess/process.v",
+      "symbols": [
+        "spawn_windows"
+      ]
+    },
+    {
+      "rust": "output",
+      "rust_owner": "impl Child",
+      "source_line": 102,
+      "file": "utilprocess/process.v",
+      "symbols": [
+        "Child.output"
+      ]
+    },
+    {
+      "rust": "kill",
+      "rust_owner": "impl Child",
+      "source_line": 113,
+      "file": "utilprocess/process.v",
+      "symbols": [
+        "Child.kill"
+      ]
+    },
+    {
+      "rust": "kill",
+      "rust_owner": "impl Child",
+      "source_line": 122,
+      "file": "utilprocess/process.v",
+      "symbols": [
+        "Child.kill"
+      ]
+    },
+    {
+      "rust": "has_running_processes",
+      "rust_owner": "impl Child",
+      "source_line": 140,
+      "file": "utilprocess/process.v",
+      "symbols": [
+        "Child.has_running_processes"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "free",
+      "source_line": 177,
+      "file": "utilprocess/process.v",
+      "symbols": [
+        "new_job"
+      ]
+    },
+    {
+      "rust": "assign_process",
+      "rust_owner": "free",
+      "source_line": 194,
+      "file": "utilprocess/process.v",
+      "symbols": [
+        "JobObject.assign_process"
+      ]
+    },
+    {
+      "rust": "terminate",
+      "rust_owner": "free",
+      "source_line": 205,
+      "file": "utilprocess/process.v",
+      "symbols": [
+        "JobObject.terminate"
+      ]
+    },
+    {
+      "rust": "has_running_processes",
+      "rust_owner": "free",
+      "source_line": 209,
+      "file": "utilprocess/process.v",
+      "symbols": [
+        "JobObject.has_running_processes"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "free",
+      "source_line": 228,
+      "file": "utilprocess/process.v",
+      "symbols": [
+        "JobObject.drop"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 4,
+      "text": "/// A wrapper around `smol::process::Child` that attempts to clean up subprocess",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 5,
+      "text": "/// trees: on Unix by using process groups, and on Windows by using job objects.",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 6,
+      "text": "///",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 7,
+      "text": "/// On Windows, if job setup and assignment succeed, dropping this struct",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 8,
+      "text": "/// closes the job handle and terminates processes in the job. If either step",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 9,
+      "text": "/// fails, the direct child remains usable but descendants are not tracked.",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 10,
+      "text": "/// A descendant spawned before job assignment can also escape the job.",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 75,
+      "text": "// Assign the child to a job object configured to kill the entire",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 76,
+      "text": "// process tree when the last job handle is closed, so descendants",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 77,
+      "text": "// (e.g. node workers and MCP servers spawned by agent servers) are",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 78,
+      "text": "// reaped even if the direct child doesn't clean them up. Any process",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 79,
+      "text": "// the child spawns after this assignment is automatically part of the",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 80,
+      "text": "// job.",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 81,
+      "text": "//",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 82,
+      "text": "// There is a small race: descendants the child spawns between the",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 83,
+      "text": "// `spawn()` call returning and the assignment below escape the job.",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 84,
+      "text": "// Closing it fully would require creating the process suspended",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 85,
+      "text": "// (`CREATE_SUSPENDED`), assigning it, then resuming it, which the",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 86,
+      "text": "// std/smol process APIs don't support without reimplementing process",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 87,
+      "text": "// creation. The window is normally short, but descendants created in",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 88,
+      "text": "// it are not tracked by the job.",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 102,
+      "text": "/// Consumes the child, draining its stdout/stderr and waiting for it to",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 103,
+      "text": "/// exit, then returns the collected output.",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 105,
+      "text": "// NOTE: Keep `self` alive across this await, do not destructure it to",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 106,
+      "text": "// pull `process` out first. On Windows that drops the job object early,",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 107,
+      "text": "// which triggers `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE` and kills the",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 108,
+      "text": "// child before `output()` finishes collecting its stdout/stderr.",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 131,
+      "text": "/// Returns job activity, or `None` when descendant cleanup is unavailable.",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 132,
+      "text": "///",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 133,
+      "text": "/// The count includes descendants after the direct child exits. `None`",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 134,
+      "text": "/// means job setup failed, not that the process tree is empty.",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 135,
+      "text": "///",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 136,
+      "text": "/// # Errors",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 137,
+      "text": "///",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 138,
+      "text": "/// Returns an error if Windows cannot query the owned job's activity.",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 165,
+      "text": "/// A Win32 job object configured with `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`:",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 166,
+      "text": "/// all processes assigned to the job (and their descendants) are terminated",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 167,
+      "text": "/// when the last handle to the job is closed, which happens when this struct",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 168,
+      "text": "/// is dropped, or when the OS closes the owning process's handles after it",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 169,
+      "text": "/// exits for any reason.",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 172,
+      "text": "// SAFETY: Job object handles can be used from any thread.",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 211,
+      "text": "// SAFETY: self owns a valid job handle, and accounting is writable",
+      "file": "utilprocess/source_comments.v"
+    },
+    {
+      "source_line": 212,
+      "text": "// for the exact buffer size passed to this synchronous query.",
+      "file": "utilprocess/source_comments.v"
+    }
+  ]
+}

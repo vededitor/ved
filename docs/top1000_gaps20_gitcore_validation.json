@@ -1,0 +1,96 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c5e0272",
+    "revision": "c5e0272babe8d4f2fba14b627c2c889b7be4d6da",
+    "upstream_modified": false,
+    "executable_sha256": "73eaf8778ed897d31a80a1ec114026027bc4eb5a4325b5d86c8bf66544a9fb64"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 826,
+      "module": "gitcore",
+      "source_path": "crates/git/src/git.rs",
+      "source_blob": "d12f0011aebd5af15196cb8e818126f5fc71f317",
+      "production_functions": 22,
+      "production_comments": 63,
+      "production_lines": 404,
+      "file_sha256": {
+        "gitcore/actions.v": "d136753d12883acbbd88c34a430b826128460421dad5723242ceeaa9a1173c4e",
+        "gitcore/git.v": "d73384db2890b8527252242886b77bb49d71f1f324c9b393c4d4c1996bccecc4",
+        "gitcore/git_test.v": "f527641b35ffb41b3e9c2ec308923ff5cfe0517545912f0e129fa2df12788bea",
+        "gitcore/ownership_fixtures/positive_oid_borrow.v.txt": "8cd0cf9400aeeba13d2ec4fff82286e4c369e9c774d58374a13341268ee80bda",
+        "gitcore/ownership_fixtures/reject_byte_snapshot_move.v.txt": "12b9cbce9ff9be674781716304390fac3894de840e02cd07118b734a033efcfe",
+        "gitcore/source_comments.v": "7677be8d68454ab15d1ec553dbb18a233b285c1d83cd4f9ccda5c4fab919f7be"
+      },
+      "checks": [
+        {
+          "label": "gitcore_production",
+          "exit_code": 0,
+          "seconds": 8.716,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gitcore_git_test_compile",
+          "exit_code": 0,
+          "seconds": 10.49,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gitcore_git_test_run",
+          "exit_code": 0,
+          "seconds": 0.007,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gitcore_positive_oid_borrow_compile",
+          "exit_code": 0,
+          "seconds": 7.972,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gitcore_positive_oid_borrow_run",
+          "exit_code": 0,
+          "seconds": 0.002,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "gitcore_reject_byte_snapshot_move_compile",
+          "exit_code": 1,
+          "seconds": 0.782,
+          "log_sha256": "59c0bb514c419a5fe2ed8ae3de834f41194a9be53ce5982778d518eec2ca5c3f",
+          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/gitcore/gitcore_reject_byte_snapshot_move.v:8:10: error: use of moved value: `bytes`; move occurs because `bytes` has type `[]u8`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_gaps20.py": "b731c77642d6344742ec69d2944aba0c08464f43a1a44b406275041288d4cbd6",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_gaps20_selection.json": "995bc87d562bb75105cb333724cbf76e5861966947954904dc08c502bea30bd6",
+    "docs/gitcore_translation.json": "881252edeeae388e633936db59a362315dfb2f487794bcc555db5e754cedd121"
+  }
+}

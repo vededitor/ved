@@ -1,0 +1,534 @@
+{
+  "module": "gitcore",
+  "rank": 826,
+  "source_path": "crates/git/src/git.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "d12f0011aebd5af15196cb8e818126f5fc71f317",
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 379
+    },
+    {
+      "start_line": 416,
+      "end_line": 440
+    }
+  ],
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust": "normalize_branch_name",
+      "source_line": 165,
+      "file": "gitcore/git.v",
+      "symbols": [
+        "normalize_branch_name"
+      ]
+    },
+    {
+      "rust_owner": "impl OidFormat",
+      "rust": "byte_len",
+      "source_line": 201,
+      "file": "gitcore/git.v",
+      "symbols": [
+        "byte_len"
+      ]
+    },
+    {
+      "rust_owner": "impl OidFormat",
+      "rust": "hex_len",
+      "source_line": 208,
+      "file": "gitcore/git.v",
+      "symbols": [
+        "hex_len"
+      ]
+    },
+    {
+      "rust_owner": "impl Oid",
+      "rust": "from_bytes",
+      "source_line": 217,
+      "file": "gitcore/git.v",
+      "symbols": [
+        "oid_from_bytes"
+      ]
+    },
+    {
+      "rust_owner": "impl Oid",
+      "rust": "as_bytes",
+      "source_line": 246,
+      "file": "gitcore/git.v",
+      "symbols": [
+        "as_bytes"
+      ]
+    },
+    {
+      "rust_owner": "impl Oid",
+      "rust": "is_zero",
+      "source_line": 250,
+      "file": "gitcore/git.v",
+      "symbols": [
+        "is_zero"
+      ]
+    },
+    {
+      "rust_owner": "impl Oid",
+      "rust": "display_short",
+      "source_line": 254,
+      "file": "gitcore/git.v",
+      "symbols": [
+        "display_short"
+      ]
+    },
+    {
+      "rust_owner": "impl Oid",
+      "rust": "hex_string",
+      "source_line": 259,
+      "file": "gitcore/git.v",
+      "symbols": [
+        "hex_string"
+      ]
+    },
+    {
+      "rust_owner": "impl Oid",
+      "rust": "write_hex",
+      "source_line": 267,
+      "file": "gitcore/git.v",
+      "symbols": [
+        "write_hex"
+      ]
+    },
+    {
+      "rust_owner": "impl Oid",
+      "rust": "hex_digit",
+      "source_line": 275,
+      "file": "gitcore/git.v",
+      "symbols": [
+        "hex_digit"
+      ]
+    },
+    {
+      "rust_owner": "impl TryFrom<&str> for Oid",
+      "rust": "try_from",
+      "source_line": 290,
+      "file": "gitcore/git.v",
+      "symbols": [
+        "oid_try_from"
+      ]
+    },
+    {
+      "rust_owner": "impl FromStr for Oid",
+      "rust": "from_str",
+      "source_line": 298,
+      "file": "gitcore/git.v",
+      "symbols": [
+        "oid_from_str"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust": "decode_hex_digit",
+      "source_line": 324,
+      "file": "gitcore/git.v",
+      "symbols": [
+        "decode_hex_digit"
+      ]
+    },
+    {
+      "rust_owner": "impl fmt::Debug for Oid",
+      "rust": "fmt",
+      "source_line": 334,
+      "file": "gitcore/git.v",
+      "symbols": [
+        "debug_string"
+      ]
+    },
+    {
+      "rust_owner": "impl fmt::Display for Oid",
+      "rust": "fmt",
+      "source_line": 340,
+      "file": "gitcore/git.v",
+      "symbols": [
+        "str"
+      ]
+    },
+    {
+      "rust_owner": "impl Serialize for Oid",
+      "rust": "serialize",
+      "source_line": 346,
+      "file": "gitcore/git.v",
+      "symbols": [
+        "serialize"
+      ]
+    },
+    {
+      "rust_owner": "impl<'de> Deserialize<'de> for Oid",
+      "rust": "deserialize",
+      "source_line": 355,
+      "file": "gitcore/git.v",
+      "symbols": [
+        "deserialize"
+      ]
+    },
+    {
+      "rust_owner": "impl From<Oid> for u32",
+      "rust": "from",
+      "source_line": 365,
+      "file": "gitcore/git.v",
+      "symbols": [
+        "to_u32"
+      ]
+    },
+    {
+      "rust_owner": "impl From<Oid> for usize",
+      "rust": "from",
+      "source_line": 373,
+      "file": "gitcore/git.v",
+      "symbols": [
+        "to_usize"
+      ]
+    },
+    {
+      "rust_owner": "impl RunHook",
+      "rust": "as_str",
+      "source_line": 424,
+      "file": "gitcore/git.v",
+      "symbols": [
+        "as_str"
+      ]
+    },
+    {
+      "rust_owner": "impl RunHook",
+      "rust": "to_proto",
+      "source_line": 430,
+      "file": "gitcore/git.v",
+      "symbols": [
+        "to_proto"
+      ]
+    },
+    {
+      "rust_owner": "impl RunHook",
+      "rust": "from_proto",
+      "source_line": 434,
+      "file": "gitcore/git.v",
+      "symbols": [
+        "run_hook_from_proto"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 43,
+      "text": "// per-hunk",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 44,
+      "text": "/// Toggles the staged state of the hunk or status entry at cursor.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 46,
+      "text": "/// Stage status entries between an anchor entry and the cursor.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 48,
+      "text": "/// Stages the current hunk and moves to the next one.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 50,
+      "text": "/// Unstages the current hunk and moves to the next one.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 52,
+      "text": "/// Restores the selected hunks to their original state.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 55,
+      "text": "/// Restores the selected hunks to their original state and moves to the",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 56,
+      "text": "/// next one.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 58,
+      "text": "// per-file",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 59,
+      "text": "/// Shows git blame information for the current file.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 62,
+      "text": "/// Shows the git history for the selected file, folder, or project.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 64,
+      "text": "/// Opens a permalink for the selected file on its Git hosting provider.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 66,
+      "text": "/// Copies a permalink for the selected file on its Git hosting provider.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 68,
+      "text": "/// Opens the selected file in the editor without a diff view.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 70,
+      "text": "/// Stages the current file.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 72,
+      "text": "/// Unstages the current file.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 74,
+      "text": "// per-section",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 75,
+      "text": "/// Stages every entry in the section containing the selected entry.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 77,
+      "text": "/// Unstages every entry in the section containing the selected entry.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 79,
+      "text": "// repo-wide",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 80,
+      "text": "/// Stages all changes in the repository.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 82,
+      "text": "/// Unstages all changes in the repository.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 84,
+      "text": "/// Stashes all changes in the repository, including untracked files.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 86,
+      "text": "/// Stashes tracked changes in the repository, leaving untracked files in place.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 88,
+      "text": "/// Stashes staged changes in the repository, leaving unstaged changes in place.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 90,
+      "text": "/// Pops the most recent stash.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 92,
+      "text": "/// Apply the most recent stash.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 94,
+      "text": "/// Restores all tracked files to their last committed state.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 96,
+      "text": "/// Moves all untracked files to trash.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 98,
+      "text": "/// Undoes the last commit, keeping changes in the working directory.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 100,
+      "text": "/// Pushes commits to the remote repository.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 102,
+      "text": "/// Pushes commits to a specific remote branch.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 104,
+      "text": "/// Force pushes commits to the remote repository.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 106,
+      "text": "/// Pulls changes from the remote repository.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 108,
+      "text": "/// Pulls changes from the remote repository with rebase.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 110,
+      "text": "/// Fetches changes from the remote repository.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 112,
+      "text": "/// Fetches changes from a specific remote.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 114,
+      "text": "/// Creates a new commit with staged changes.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 116,
+      "text": "/// Runs the next commit with `git commit --no-verify`.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 118,
+      "text": "/// Amends the last commit with staged changes.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 120,
+      "text": "/// Enable the --signoff option.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 122,
+      "text": "/// Cancels the current git operation.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 124,
+      "text": "/// Expands the commit message editor.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 126,
+      "text": "/// Toggles whether the commit message editor fills all the available",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 127,
+      "text": "/// vertical space within the git panel.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 129,
+      "text": "/// Toggles whether the commit message editor is shown in the git panel.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 131,
+      "text": "/// Generates a commit message using AI.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 133,
+      "text": "/// Initializes a new git repository.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 135,
+      "text": "/// Opens all modified files in the editor.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 137,
+      "text": "/// Opens the current file in a solo diff view.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 139,
+      "text": "/// Clones a repository.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 142,
+      "text": "/// Adds a file to .gitignore.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 144,
+      "text": "/// Adds a file to the repository's .git/info/exclude.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 146,
+      "text": "/// Copies the current branch name to the clipboard.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 148,
+      "text": "/// Creates a tag at HEAD.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 153,
+      "text": "/// Renames a git branch.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 158,
+      "text": "/// The branch to rename.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 159,
+      "text": "///",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 160,
+      "text": "/// Default: the current branch.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 165,
+      "text": "/// Trim. Then replace ` `  with `-`.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 170,
+      "text": "/// Restores a file to its last committed state, discarding local changes.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 179,
+      "text": "/// The length of a Git short SHA.",
+      "file": "gitcore/source_comments.v"
+    },
+    {
+      "source_line": 254,
+      "text": "/// Returns this [`Oid`] as a short SHA.",
+      "file": "gitcore/source_comments.v"
+    }
+  ]
+}

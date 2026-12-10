@@ -1,0 +1,11 @@
+import controlcharacters
+
+fn consume(text controlcharacters.TextOwner) {
+	assert controlcharacters.replace_control_characters(&text).str() == 'hello'
+}
+
+fn main() {
+	text := controlcharacters.text_owner('hello'.to_owned())
+	consume(text)
+	println(controlcharacters.replace_control_characters(&text).str())
+}

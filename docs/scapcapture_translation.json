@@ -1,0 +1,267 @@
+{
+  "module": "scapcapture",
+  "rank": 876,
+  "source_path": "crates/gpui/src/platform/scap_screen_capture.rs",
+  "source_blob": "797e19ba23f715c372d76fd349577dde16a66f6f",
+  "production_ranges": [],
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "functions": [
+    {
+      "rust": "scap_screen_sources",
+      "rust_owner": "free",
+      "source_line": 18,
+      "file": "scapcapture/capture.v",
+      "symbols": [
+        "scap_screen_sources"
+      ]
+    },
+    {
+      "rust": "start_scap_default_target_source",
+      "rust_owner": "free",
+      "source_line": 32,
+      "file": "scapcapture/capture.v",
+      "symbols": [
+        "start_scap_default_target_source"
+      ]
+    },
+    {
+      "rust": "get_screen_targets",
+      "rust_owner": "free",
+      "source_line": 45,
+      "file": "scapcapture/capture.v",
+      "symbols": [
+        "get_screen_targets"
+      ]
+    },
+    {
+      "rust": "metadata",
+      "rust_owner": "impl ScreenCaptureSource for ScapCaptureSource",
+      "source_line": 77,
+      "file": "scapcapture/capture.v",
+      "symbols": [
+        "ScapCaptureSource.metadata"
+      ]
+    },
+    {
+      "rust": "stream",
+      "rust_owner": "impl ScreenCaptureSource for ScapCaptureSource",
+      "source_line": 86,
+      "file": "scapcapture/capture.v",
+      "symbols": [
+        "ScapCaptureSource.stream"
+      ]
+    },
+    {
+      "rust": "start_default_target_screen_capture",
+      "rust_owner": "free",
+      "source_line": 123,
+      "file": "scapcapture/capture.v",
+      "symbols": [
+        "start_default_target_screen_capture"
+      ]
+    },
+    {
+      "rust": "metadata",
+      "rust_owner": "impl ScreenCaptureSource for ScapDefaultTargetCaptureSource",
+      "source_line": 171,
+      "file": "scapcapture/capture.v",
+      "symbols": [
+        "ScapDefaultTargetCaptureSource.metadata"
+      ]
+    },
+    {
+      "rust": "stream",
+      "rust_owner": "impl ScreenCaptureSource for ScapDefaultTargetCaptureSource",
+      "source_line": 180,
+      "file": "scapcapture/capture.v",
+      "symbols": [
+        "ScapDefaultTargetCaptureSource.stream"
+      ]
+    },
+    {
+      "rust": "new_scap_capturer",
+      "rust_owner": "free",
+      "source_line": 201,
+      "file": "scapcapture/capture.v",
+      "symbols": [
+        "new_scap_capturer"
+      ]
+    },
+    {
+      "rust": "run_capture",
+      "rust_owner": "free",
+      "source_line": 215,
+      "file": "scapcapture/capture.v",
+      "symbols": [
+        "run_capture"
+      ]
+    },
+    {
+      "rust": "metadata",
+      "rust_owner": "impl ScreenCaptureStream for ScapStream",
+      "source_line": 253,
+      "file": "scapcapture/capture.v",
+      "symbols": [
+        "ScapStream.metadata"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for ScapStream",
+      "source_line": 264,
+      "file": "scapcapture/capture.v",
+      "symbols": [
+        "ScapStream.drop"
+      ]
+    },
+    {
+      "rust": "frame_size",
+      "rust_owner": "free",
+      "source_line": 269,
+      "file": "scapcapture/capture.v",
+      "symbols": [
+        "frame_size"
+      ]
+    },
+    {
+      "rust": "to_dyn_screen_capture_sources",
+      "rust_owner": "free",
+      "source_line": 282,
+      "file": "scapcapture/capture.v",
+      "symbols": [
+        "to_dyn_screen_capture_sources"
+      ]
+    },
+    {
+      "rust": "to_dyn_screen_capture_stream",
+      "rust_owner": "free",
+      "source_line": 307,
+      "file": "scapcapture/capture.v",
+      "symbols": [
+        "to_dyn_screen_capture_stream"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Screen capture for Linux and Windows",
+      "file": "scapcapture/source_comments.v"
+    },
+    {
+      "source_line": 13,
+      "text": "/// Populates the receiver with the screens that can be captured.",
+      "file": "scapcapture/source_comments.v"
+    },
+    {
+      "source_line": 14,
+      "text": "///",
+      "file": "scapcapture/source_comments.v"
+    },
+    {
+      "source_line": 15,
+      "text": "/// `scap_default_target_source` should be used instead on Wayland, since `scap_screen_sources`",
+      "file": "scapcapture/source_comments.v"
+    },
+    {
+      "source_line": 16,
+      "text": "/// won't return any results.",
+      "file": "scapcapture/source_comments.v"
+    },
+    {
+      "source_line": 26,
+      "text": "/// Starts screen capture for the default target, and populates the receiver with a single source",
+      "file": "scapcapture/source_comments.v"
+    },
+    {
+      "source_line": 27,
+      "text": "/// for it. The first frame of the screen capture is used to determine the size of the stream.",
+      "file": "scapcapture/source_comments.v"
+    },
+    {
+      "source_line": 28,
+      "text": "///",
+      "file": "scapcapture/source_comments.v"
+    },
+    {
+      "source_line": 29,
+      "text": "/// On Wayland (Linux), prompts the user to select a target, and populates the receiver with a",
+      "file": "scapcapture/source_comments.v"
+    },
+    {
+      "source_line": 30,
+      "text": "/// single screen capture source for their selection.",
+      "file": "scapcapture/source_comments.v"
+    },
+    {
+      "source_line": 45,
+      "text": "/// Populates the sender with the screens available for capture.",
+      "file": "scapcapture/source_comments.v"
+    },
+    {
+      "source_line": 47,
+      "text": "// Due to use of blocking APIs, a new thread is used.",
+      "file": "scapcapture/source_comments.v"
+    },
+    {
+      "source_line": 94,
+      "text": "// Due to use of blocking APIs, a dedicated thread is used.",
+      "file": "scapcapture/source_comments.v"
+    },
+    {
+      "source_line": 112,
+      "text": "// Sender populated by single call to `ScreenCaptureSource::stream`.",
+      "file": "scapcapture/source_comments.v"
+    },
+    {
+      "source_line": 114,
+      "text": "// Provides the result of `ScreenCaptureSource::stream`.",
+      "file": "scapcapture/source_comments.v"
+    },
+    {
+      "source_line": 116,
+      "text": "// Callback for frames.",
+      "file": "scapcapture/source_comments.v"
+    },
+    {
+      "source_line": 123,
+      "text": "/// Starts screen capture on the default capture target, and populates the sender with the source.",
+      "file": "scapcapture/source_comments.v"
+    },
+    {
+      "source_line": 127,
+      "text": "// Due to use of blocking APIs, a dedicated thread is used.",
+      "file": "scapcapture/source_comments.v"
+    },
+    {
+      "source_line": 190,
+      "text": "// Note: support could be added for being called again after end of prior stream.",
+      "file": "scapcapture/source_comments.v"
+    },
+    {
+      "source_line": 206,
+      "text": "// Note that the actual frame output type may differ.",
+      "file": "scapcapture/source_comments.v"
+    },
+    {
+      "source_line": 282,
+      "text": "/// This is used by `get_screen_targets` and `start_default_target_screen_capture` to turn their",
+      "file": "scapcapture/source_comments.v"
+    },
+    {
+      "source_line": 283,
+      "text": "/// results into `Rc<dyn ScreenCaptureSource>`. They need to `Send` their capture source, and so",
+      "file": "scapcapture/source_comments.v"
+    },
+    {
+      "source_line": 284,
+      "text": "/// the capture source structs are used as `Rc<dyn ScreenCaptureSource>` is not `Send`.",
+      "file": "scapcapture/source_comments.v"
+    },
+    {
+      "source_line": 307,
+      "text": "/// Same motivation as `to_dyn_screen_capture_sources` above.",
+      "file": "scapcapture/source_comments.v"
+    }
+  ]
+}

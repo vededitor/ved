@@ -1,0 +1,7 @@
+import dbquery
+fn main() {
+	query := dbquery.new_query('load'.to_owned(), 'SELECT ?'.to_owned(), [dbquery.Value('argument'.to_owned())], .single)
+	assert query.operation() == .select_row_bound
+	mut connection := dbquery.MissingConnection{}
+	query.run(mut connection) or { assert err.msg().contains('not connected') }
+}

@@ -1,0 +1,9 @@
+import appdatabase
+import sync.arc
+fn fixture_release(_ u64) {}
+fn leak() &appdatabase.NativeConnection {
+ context := appdatabase.Ui2Context{database: appdatabase.AppDatabase{connection: arc.new(appdatabase.NativeConnection{id: 7, release: fixture_release})}}
+ connection := appdatabase.global(&context)
+ return connection.get()
+}
+fn main() { println(leak().id) }

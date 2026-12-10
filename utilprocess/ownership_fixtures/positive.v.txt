@@ -1,0 +1,11 @@
+module main
+import utilprocess
+fn create() !u64 { return 1 }
+fn limits(_ u64, _ u32) ! {}
+fn close(_ u64) ! {}
+fn query(_ u64) !u32 { return 2 }
+fn main() {
+ job := utilprocess.new_job(utilprocess.JobApi{create: create, set_limits: limits, close_handle: close, active_processes: query}) or { panic(err) }
+ assert job.has_running_processes() or { false }
+ assert job.has_running_processes() or { false }
+}
