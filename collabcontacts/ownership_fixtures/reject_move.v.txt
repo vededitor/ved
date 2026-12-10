@@ -1,0 +1,7 @@
+import collabcontacts
+fn consume(rows []collabcontacts.Contact) { assert rows.len == 1 }
+fn main() {
+ rows := [collabcontacts.Contact{user_id: 4}]
+ consume(rows)
+ println(rows.len)
+}

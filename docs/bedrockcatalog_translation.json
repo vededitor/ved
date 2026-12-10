@@ -1,0 +1,260 @@
+{
+  "module": "bedrockcatalog",
+  "rank": 674,
+  "source_path": "crates/bedrock/src/model_catalog.rs",
+  "source_blob": "c9809e0099b1e056a865b20a70b5866615da9f30",
+  "production_ranges": [],
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "functions": [
+    {
+      "rust": "supports_converse_stream",
+      "rust_owner": "free",
+      "source_line": 23,
+      "file": "bedrockcatalog/catalog.v",
+      "symbols": [
+        "supports_converse_stream"
+      ]
+    },
+    {
+      "rust": "foundation_model_id",
+      "rust_owner": "free",
+      "source_line": 32,
+      "file": "bedrockcatalog/catalog.v",
+      "symbols": [
+        "foundation_model_id"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl ListedModel",
+      "source_line": 64,
+      "file": "bedrockcatalog/catalog.v",
+      "symbols": [
+        "new_listed"
+      ]
+    },
+    {
+      "rust": "request_id",
+      "rust_owner": "impl ListedModel",
+      "source_line": 79,
+      "file": "bedrockcatalog/catalog.v",
+      "symbols": [
+        "ListedModel.request_id"
+      ]
+    },
+    {
+      "rust": "converse_model",
+      "rust_owner": "impl ListedModel",
+      "source_line": 90,
+      "file": "bedrockcatalog/catalog.v",
+      "symbols": [
+        "ListedModel.converse_model"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl ModelCatalog",
+      "source_line": 111,
+      "file": "bedrockcatalog/catalog.v",
+      "symbols": [
+        "new_catalog"
+      ]
+    },
+    {
+      "rust": "models",
+      "rust_owner": "impl ModelCatalog",
+      "source_line": 169,
+      "file": "bedrockcatalog/catalog.v",
+      "symbols": [
+        "ModelCatalog.models"
+      ]
+    },
+    {
+      "rust": "is_active",
+      "rust_owner": "impl ModelCatalog",
+      "source_line": 182,
+      "file": "bedrockcatalog/catalog.v",
+      "symbols": [
+        "ModelCatalog.is_active"
+      ]
+    },
+    {
+      "rust": "model_for_request_id",
+      "rust_owner": "impl ModelCatalog",
+      "source_line": 189,
+      "file": "bedrockcatalog/catalog.v",
+      "symbols": [
+        "ModelCatalog.model_for_request_id"
+      ]
+    },
+    {
+      "rust": "list_error",
+      "rust_owner": "free",
+      "source_line": 206,
+      "file": "bedrockcatalog/catalog.v",
+      "symbols": [
+        "list_error"
+      ]
+    },
+    {
+      "rust": "list_inference_profiles",
+      "rust_owner": "free",
+      "source_line": 222,
+      "file": "bedrockcatalog/catalog.v",
+      "symbols": [
+        "list_inference_profiles"
+      ]
+    },
+    {
+      "rust": "list_models",
+      "rust_owner": "free",
+      "source_line": 238,
+      "file": "bedrockcatalog/catalog.v",
+      "symbols": [
+        "list_models"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Lists the models that can be invoked through an inference profile, from",
+      "file": "bedrockcatalog/source_comments.v"
+    },
+    {
+      "source_line": 2,
+      "text": "//! two Bedrock control plane calls. `ListInferenceProfiles` says which models",
+      "file": "bedrockcatalog/source_comments.v"
+    },
+    {
+      "source_line": 3,
+      "text": "//! a Region reaches and through which profile. `ListFoundationModels` gives",
+      "file": "bedrockcatalog/source_comments.v"
+    },
+    {
+      "source_line": 4,
+      "text": "//! each model's name and modalities.",
+      "file": "bedrockcatalog/source_comments.v"
+    },
+    {
+      "source_line": 5,
+      "text": "//!",
+      "file": "bedrockcatalog/source_comments.v"
+    },
+    {
+      "source_line": 6,
+      "text": "//! Neither call reports token limits, tool use or reasoning support. Those",
+      "file": "bedrockcatalog/source_comments.v"
+    },
+    {
+      "source_line": 7,
+      "text": "//! come from the [`CapabilityCatalog`].",
+      "file": "bedrockcatalog/source_comments.v"
+    },
+    {
+      "source_line": 20,
+      "text": "/// Models with an inference profile that the Converse API does not serve.",
+      "file": "bedrockcatalog/source_comments.v"
+    },
+    {
+      "source_line": 32,
+      "text": "/// The foundation model a profile routes to. Every destination Region of a",
+      "file": "bedrockcatalog/source_comments.v"
+    },
+    {
+      "source_line": 33,
+      "text": "/// profile serves the same model.",
+      "file": "bedrockcatalog/source_comments.v"
+    },
+    {
+      "source_line": 41,
+      "text": "/// The models that can be invoked through an inference profile from one",
+      "file": "bedrockcatalog/source_comments.v"
+    },
+    {
+      "source_line": 42,
+      "text": "/// Region, with the profiles that route to each of them.",
+      "file": "bedrockcatalog/source_comments.v"
+    },
+    {
+      "source_line": 50,
+      "text": "/// The id Zed stores for the model: the foundation model id, or the ARN",
+      "file": "bedrockcatalog/source_comments.v"
+    },
+    {
+      "source_line": 51,
+      "text": "/// of an application inference profile.",
+      "file": "bedrockcatalog/source_comments.v"
+    },
+    {
+      "source_line": 59,
+      "text": "/// Every profile id and ARN that routes to this model.",
+      "file": "bedrockcatalog/source_comments.v"
+    },
+    {
+      "source_line": 121,
+      "text": "// A Region can offer several geographies for one model. In this order,",
+      "file": "bedrockcatalog/source_comments.v"
+    },
+    {
+      "source_line": 122,
+      "text": "// the first is the one that keeps requests closest to the Region.",
+      "file": "bedrockcatalog/source_comments.v"
+    },
+    {
+      "source_line": 155,
+      "text": "// An application profile can only be invoked by its ARN.",
+      "file": "bedrockcatalog/source_comments.v"
+    },
+    {
+      "source_line": 169,
+      "text": "/// Every model in the catalog, described by `capability_catalog`. A model",
+      "file": "bedrockcatalog/source_comments.v"
+    },
+    {
+      "source_line": 170,
+      "text": "/// reachable through both a geographic and a global profile is routed",
+      "file": "bedrockcatalog/source_comments.v"
+    },
+    {
+      "source_line": 171,
+      "text": "/// through the global one only when `allow_global` is set.",
+      "file": "bedrockcatalog/source_comments.v"
+    },
+    {
+      "source_line": 182,
+      "text": "/// Whether Bedrock lists the model with this id as active rather than legacy.",
+      "file": "bedrockcatalog/source_comments.v"
+    },
+    {
+      "source_line": 189,
+      "text": "/// The model that `request_id` resolves to, where `request_id` is a",
+      "file": "bedrockcatalog/source_comments.v"
+    },
+    {
+      "source_line": 190,
+      "text": "/// foundation model id or the id or ARN of an inference profile.",
+      "file": "bedrockcatalog/source_comments.v"
+    },
+    {
+      "source_line": 238,
+      "text": "/// Lists the models that `client` can reach through an inference profile in",
+      "file": "bedrockcatalog/source_comments.v"
+    },
+    {
+      "source_line": 239,
+      "text": "/// its Region.",
+      "file": "bedrockcatalog/source_comments.v"
+    },
+    {
+      "source_line": 252,
+      "text": "// An unfiltered listing is not documented to include the profiles",
+      "file": "bedrockcatalog/source_comments.v"
+    },
+    {
+      "source_line": 253,
+      "text": "// created in the account, so each kind is requested by name.",
+      "file": "bedrockcatalog/source_comments.v"
+    }
+  ]
+}

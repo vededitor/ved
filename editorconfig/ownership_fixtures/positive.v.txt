@@ -1,0 +1,7 @@
+import editorconfig
+fn main() {
+ mut editor := editorconfig.Editor{}
+ editor.set_delegate_open_excerpts(true)
+ editor.set_delegate_expand_excerpts(true)
+ assert editor.delegate_open_excerpts && editor.delegate_expand_excerpts
+}

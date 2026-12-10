@@ -1,0 +1,7 @@
+import collabcontacts
+fn main() {
+ filter := collabcontacts.ContactFilter{user_id: 4}
+ row := collabcontacts.ContactRow{user_id_a: 4, user_id_b: 8}
+ assert filter.matches(&row)
+ assert filter.matches(&row)
+}

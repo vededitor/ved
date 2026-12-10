@@ -1,0 +1,98 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c5e0272",
+    "revision": "c5e0272babe8d4f2fba14b627c2c889b7be4d6da",
+    "upstream_modified": false,
+    "executable_sha256": "73eaf8778ed897d31a80a1ec114026027bc4eb5a4325b5d86c8bf66544a9fb64"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 674,
+      "module": "bedrockcatalog",
+      "source_path": "crates/bedrock/src/model_catalog.rs",
+      "source_blob": "c9809e0099b1e056a865b20a70b5866615da9f30",
+      "production_functions": 12,
+      "production_comments": 28,
+      "production_lines": 268,
+      "file_sha256": {
+        "bedrockcatalog/catalog.v": "d25305b4bdb5b344a344b383e09fa8119227147d3b809ea2388e2f2719d8966f",
+        "bedrockcatalog/catalog_test.v": "d12ac3a75a7a70f7b91b9bb3d193f53614f3260fad5b4f24f0afb22b56da2fde",
+        "bedrockcatalog/ownership_fixtures/moved_catalog.v.txt": "b7ea81a240d34e366a486c2acb097ee4952f77de7adbc9ea9d4044075cec9d5f",
+        "bedrockcatalog/ownership_fixtures/positive.v.txt": "72c17ef059e4c83a88fa3d4057a22be53eaccef0a3965365f89f5d3c01caddc0",
+        "bedrockcatalog/source_comments.v": "d9e09a9831a35e42365d52f2f625056ec2673b8d1c557baf621dc03d58164808"
+      },
+      "checks": [
+        {
+          "label": "bedrockcatalog_production",
+          "exit_code": 0,
+          "seconds": 20.764,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "bedrockcatalog_catalog_test_compile",
+          "exit_code": 0,
+          "seconds": 12.897,
+          "log_sha256": "e18ecbb43b3b58b47d706a4298567f2dfaf4fc6104c8a2a7999eba0cef97e893"
+        },
+        {
+          "label": "bedrockcatalog_catalog_test_run",
+          "exit_code": 0,
+          "seconds": 0.01,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "bedrockcatalog_moved_catalog_compile",
+          "exit_code": 1,
+          "seconds": 1.729,
+          "log_sha256": "8b5a81cbe12c5551dd07c34735cb36bb08ca19f2af46912437ed6d647ba50211",
+          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/bedrockcatalog/bedrockcatalog_moved_catalog.v:9:10: error: use of moved value: `catalog`; move occurs because `catalog` has type `bedrockcatalog.ModelCatalog`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "label": "bedrockcatalog_positive_compile",
+          "exit_code": 0,
+          "seconds": 13.661,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "bedrockcatalog_positive_run",
+          "exit_code": 0,
+          "seconds": 0.003,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {
+        "bedrockcapabilities/catalog.v": "308b8fb2ef92de0d2da89eb0cdcee17a48ed30d46efd2d0b904b8a6f3b522ef8",
+        "bedrockcapabilities/source_comments.v": "5426932644dc18de2bd8a256b70ef8d48d2bdae03f698b1b3e5625f1003ece0b"
+      },
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_gaps20.py": "b731c77642d6344742ec69d2944aba0c08464f43a1a44b406275041288d4cbd6",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_gaps20_selection.json": "995bc87d562bb75105cb333724cbf76e5861966947954904dc08c502bea30bd6",
+    "docs/bedrockcatalog_translation.json": "d792fd45a8002d4caa61f256aa2becf368734fa1c3f44c1f300922c50cb80f81"
+  }
+}

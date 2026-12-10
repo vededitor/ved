@@ -1,0 +1,97 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c5e0272",
+    "revision": "c5e0272babe8d4f2fba14b627c2c889b7be4d6da",
+    "upstream_modified": false,
+    "executable_sha256": "73eaf8778ed897d31a80a1ec114026027bc4eb5a4325b5d86c8bf66544a9fb64"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 823,
+      "module": "editorconfig",
+      "source_path": "crates/editor/src/config.rs",
+      "source_blob": "6fa4f68b50d7b1a63e75cdbf5bb6945870df8a94",
+      "production_functions": 44,
+      "production_comments": 12,
+      "production_lines": 377,
+      "file_sha256": {
+        "editorconfig/README.md": "a64c460bc4110244239e00486c12d79709c8ddccbb2cc03571c272b9658f98d9",
+        "editorconfig/config.v": "1bace7d696d59be6ff12be61bb2e7c29fffa931a3b17e65c8cf6bf4a56c4b5fd",
+        "editorconfig/config_test.v": "759834720aedf9d56ab037faa4ec8e2dc11a1c30336c1ab3bd3a9c6a694da8be",
+        "editorconfig/host.v": "ac30cbc68fb62ae4bf4339b436d7fc4df4c3167b83b63f7dd7b1a38be7f5195a",
+        "editorconfig/ownership_fixtures/positive.v.txt": "2777f6d3483a9aa3cdc659d9ab740310b2640349b770076ff3d5cd759f64992b",
+        "editorconfig/ownership_fixtures/reject_move.v.txt": "51a349ced6800ad79f9f623da2a097e8a20bbd5fd7f6a09b806520d9e06848c5",
+        "editorconfig/source_comments.v": "83365a4dbe2b5dfc099f55cb8dccbca35317296b2eebadbfdb7fd97981b57f7c"
+      },
+      "checks": [
+        {
+          "label": "editorconfig_production",
+          "exit_code": 0,
+          "seconds": 5.651,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "editorconfig_config_test_compile",
+          "exit_code": 0,
+          "seconds": 8.701,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "editorconfig_config_test_run",
+          "exit_code": 0,
+          "seconds": 0.018,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "editorconfig_positive_compile",
+          "exit_code": 0,
+          "seconds": 8.053,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "editorconfig_positive_run",
+          "exit_code": 0,
+          "seconds": 0.004,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "editorconfig_reject_move_compile",
+          "exit_code": 1,
+          "seconds": 1.567,
+          "log_sha256": "f4a976b00519c07c3bc43624b4d40e8875fc911b718238b4823e423efee89e16",
+          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/editorconfig/editorconfig_reject_move.v:6:10: error: use of moved value: `value`; move occurs because `value` has type `editorconfig.Editor`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 4,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_gaps20.py": "b731c77642d6344742ec69d2944aba0c08464f43a1a44b406275041288d4cbd6",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_gaps20_selection.json": "995bc87d562bb75105cb333724cbf76e5861966947954904dc08c502bea30bd6",
+    "docs/editorconfig_translation.json": "3e0722ed114526bf6054e25880e51f691dcb00dc44ca6b4347496b18ff8460d5"
+  }
+}

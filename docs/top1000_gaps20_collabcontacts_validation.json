@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 c5e0272",
+    "revision": "c5e0272babe8d4f2fba14b627c2c889b7be4d6da",
+    "upstream_modified": false,
+    "executable_sha256": "73eaf8778ed897d31a80a1ec114026027bc4eb5a4325b5d86c8bf66544a9fb64"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W"
+  ],
+  "sanitizer_leak_detection": null,
+  "modules": [
+    {
+      "rank": 836,
+      "module": "collabcontacts",
+      "source_path": "crates/collab/src/db/queries/contacts.rs",
+      "source_blob": "8521814bdb6b5264d4270259ac6828b82b77859b",
+      "production_functions": 7,
+      "production_comments": 17,
+      "production_lines": 363,
+      "file_sha256": {
+        "collabcontacts/contacts.v": "aa59b5f6554cbd45f9143ca55ddac8ae7c202094878a3e707412cf9c023bb9a1",
+        "collabcontacts/contacts_test.v": "3dc86ac30e2f76b12cb13bc4266e9e942662c6f8ddd06891a4f37e9378d2ec11",
+        "collabcontacts/ownership_fixtures/positive.v.txt": "f092446e9ca65ed0bed8fce46537a295a7a31ec3bc7a6c900fa051bc68d97acd",
+        "collabcontacts/ownership_fixtures/reject_move.v.txt": "cb2e36eda21d67442a382c09e5489779366c1efbbdf3f09e4b05ff8620cb1ec8",
+        "collabcontacts/source_comments.v": "fb5e977b33688e4f3b649cd991c0fd5f2e6b5ccc7c88d698b708e2f3419b980d"
+      },
+      "checks": [
+        {
+          "label": "collabcontacts_production",
+          "exit_code": 0,
+          "seconds": 7.321,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "collabcontacts_contacts_test_compile",
+          "exit_code": 0,
+          "seconds": 7.807,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "collabcontacts_contacts_test_run",
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "collabcontacts_positive_compile",
+          "exit_code": 0,
+          "seconds": 7.745,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "collabcontacts_positive_run",
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "collabcontacts_reject_move_compile",
+          "exit_code": 1,
+          "seconds": 1.545,
+          "log_sha256": "d0d23f1a1a7877a642bbb0807e34935eb67513b309f3e1372dd2648ab92fe38d",
+          "expected_ownership_diagnostic": "build/top1000_gaps20_validation/collabcontacts/collabcontacts_reject_move.v:6:10: error: use of moved value: `rows`; move occurs because `rows` has type `[]collabcontacts.Contact`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "behavior_groups": 3,
+      "local_dependency_sha256": {},
+      "ownership_positive_controls": 1,
+      "ownership_rejections": 1,
+      "status": "passed"
+    }
+  ],
+  "combined": null,
+  "validation_inputs": {
+    "scripts/validate_top1000_gaps20.py": "b731c77642d6344742ec69d2944aba0c08464f43a1a44b406275041288d4cbd6",
+    "v.mod": "94a863f70ce292358e3d639d69906f797277e5a7467c837206c937fe2cb77033",
+    "scripts/source_inventory.py": "daaba5c7700f5d22ccc4d0171337b460d7f50f42cb9920dc9e7d775777baa20a",
+    "top1000.txt": "670e79940a8160aa796d941a97df1cada94a3c4e1ea465684871d03b4e9b09d4",
+    "docs/top1000_gaps20_selection.json": "995bc87d562bb75105cb333724cbf76e5861966947954904dc08c502bea30bd6",
+    "docs/collabcontacts_translation.json": "a2263965dd999bb73d2259fc2cea76eb52449d62309078d3882627e0a3cea4c9"
+  }
+}

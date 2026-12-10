@@ -1,0 +1,10 @@
+module main
+import bedrockcatalog
+fn consume(catalog bedrockcatalog.ModelCatalog) { id := 'model'; assert !catalog.is_active(&id) }
+fn main() {
+ profiles := []bedrockcatalog.InferenceProfile{}
+ models := []bedrockcatalog.FoundationModel{}
+ catalog := bedrockcatalog.new_catalog(&profiles, &models)
+ consume(catalog)
+ consume(catalog)
+}

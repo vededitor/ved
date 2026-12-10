@@ -1,0 +1,11 @@
+module main
+import bedrockcatalog
+import bedrockcapabilities
+fn main() {
+ profiles := []bedrockcatalog.InferenceProfile{}
+ models := []bedrockcatalog.FoundationModel{}
+ catalog := bedrockcatalog.new_catalog(&profiles, &models)
+ caps := bedrockcapabilities.CapabilityCatalog{}
+ assert catalog.models(false, &caps).len == 0
+ assert catalog.models(true, &caps).len == 0
+}

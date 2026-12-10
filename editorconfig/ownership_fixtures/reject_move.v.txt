@@ -1,0 +1,7 @@
+import editorconfig
+fn consume(value editorconfig.Editor) { assert value.styles.len == 0 }
+fn main() {
+ value := editorconfig.Editor{}
+ consume(value)
+ println(value.styles.len)
+}

@@ -1,0 +1,161 @@
+{
+  "rank": 836,
+  "module": "collabcontacts",
+  "source_path": "crates/collab/src/db/queries/contacts.rs",
+  "source_blob": "8521814bdb6b5264d4270259ac6828b82b77859b",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [],
+  "functions": [
+    {
+      "rust": "get_contacts",
+      "rust_owner": "impl Database",
+      "source_line": 6,
+      "file": "collabcontacts/contacts.v",
+      "symbols": [
+        "get_contacts"
+      ]
+    },
+    {
+      "rust": "is_user_busy",
+      "rust_owner": "impl Database",
+      "source_line": 92,
+      "file": "collabcontacts/contacts.v",
+      "symbols": [
+        "is_user_busy"
+      ]
+    },
+    {
+      "rust": "has_contact",
+      "rust_owner": "impl Database",
+      "source_line": 104,
+      "file": "collabcontacts/contacts.v",
+      "symbols": [
+        "has_contact"
+      ]
+    },
+    {
+      "rust": "send_contact_request",
+      "rust_owner": "impl Database",
+      "source_line": 129,
+      "file": "collabcontacts/contacts.v",
+      "symbols": [
+        "send_contact_request"
+      ]
+    },
+    {
+      "rust": "remove_contact",
+      "rust_owner": "impl Database",
+      "source_line": 191,
+      "file": "collabcontacts/contacts.v",
+      "symbols": [
+        "remove_contact"
+      ]
+    },
+    {
+      "rust": "dismiss_contact_notification",
+      "rust_owner": "impl Database",
+      "source_line": 242,
+      "file": "collabcontacts/contacts.v",
+      "symbols": [
+        "dismiss_contact_notification"
+      ]
+    },
+    {
+      "rust": "respond_to_contact_request",
+      "rust_owner": "impl Database",
+      "source_line": 284,
+      "file": "collabcontacts/contacts.v",
+      "symbols": [
+        "respond_to_contact_request"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 6,
+      "text": "/// Retrieves the contacts for the user with the given ID.",
+      "file": "collabcontacts/source_comments.v"
+    },
+    {
+      "source_line": 92,
+      "text": "/// Returns whether the given user is a busy (on a call).",
+      "file": "collabcontacts/source_comments.v"
+    },
+    {
+      "source_line": 104,
+      "text": "/// Returns whether the user with `user_id_1` has the user with `user_id_2` as a contact.",
+      "file": "collabcontacts/source_comments.v"
+    },
+    {
+      "source_line": 105,
+      "text": "///",
+      "file": "collabcontacts/source_comments.v"
+    },
+    {
+      "source_line": 106,
+      "text": "/// In order for this to return `true`, `user_id_2` must have an accepted invite from `user_id_1`.",
+      "file": "collabcontacts/source_comments.v"
+    },
+    {
+      "source_line": 129,
+      "text": "/// Invite the user with `receiver_id` to be a contact of the user with `sender_id`.",
+      "file": "collabcontacts/source_comments.v"
+    },
+    {
+      "source_line": 191,
+      "text": "/// Returns a bool indicating whether the removed contact had originally accepted or not",
+      "file": "collabcontacts/source_comments.v"
+    },
+    {
+      "source_line": 192,
+      "text": "///",
+      "file": "collabcontacts/source_comments.v"
+    },
+    {
+      "source_line": 193,
+      "text": "/// Deletes the contact identified by the requester and responder ids, and then returns",
+      "file": "collabcontacts/source_comments.v"
+    },
+    {
+      "source_line": 194,
+      "text": "/// whether the deleted contact had originally accepted or was a pending contact request.",
+      "file": "collabcontacts/source_comments.v"
+    },
+    {
+      "source_line": 195,
+      "text": "///",
+      "file": "collabcontacts/source_comments.v"
+    },
+    {
+      "source_line": 196,
+      "text": "/// # Arguments",
+      "file": "collabcontacts/source_comments.v"
+    },
+    {
+      "source_line": 197,
+      "text": "///",
+      "file": "collabcontacts/source_comments.v"
+    },
+    {
+      "source_line": 198,
+      "text": "/// * `requester_id` - The user that initiates this request",
+      "file": "collabcontacts/source_comments.v"
+    },
+    {
+      "source_line": 199,
+      "text": "/// * `responder_id` - The user that will be removed",
+      "file": "collabcontacts/source_comments.v"
+    },
+    {
+      "source_line": 242,
+      "text": "/// Dismisses a contact notification for the given user.",
+      "file": "collabcontacts/source_comments.v"
+    },
+    {
+      "source_line": 284,
+      "text": "/// Accept or decline a contact request",
+      "file": "collabcontacts/source_comments.v"
+    }
+  ],
+  "status": "completed"
+}
