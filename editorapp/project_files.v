@@ -24,6 +24,8 @@ mut:
 	literal_path string
 }
 
+pub fn (search &FileSearch) has_query() bool { return search.has_query }
+
 pub fn file_search(query &string) FileSearch {
 	if query.len == 0 { return FileSearch{} }
 	mut search := FileSearch{ has_query: true }
@@ -36,6 +38,19 @@ pub fn file_search(query &string) FileSearch {
 		search.matcher = fuzzymatcher.from_query(query, true, true)
 	}
 	return search
+}
+
+// file_query_path is a file query's path without a trailing line and
+// column, valid or not, as Zed's path_query drops them.
+pub fn file_query_path(query &string) string {
+	mut end := query.len
+	for _ in 0 .. 2 {
+		colon := (*query)[..end].last_index(':') or { break }
+		suffix := (*query)[colon + 1..end]
+		if suffix.len == 0 || !suffix.bytes().all(it.is_digit() || it == `-`) { break }
+		end = colon
+	}
+	return (*query)[..end].clone()
 }
 
 // Scan shallow folders first. Keep the current directory listing between
@@ -127,6 +142,25 @@ pub fn (mut files ProjectFiles) scan(budget int) {
 			else {}
 		}
 	}
+}
+
+struct PositionsResult {
+	positions []int
+}
+
+// positions returns the query's matched byte positions in a file's
+// relative path, for highlights, or none without a match.
+pub fn (mut search FileSearch) positions(files &ProjectFiles, id int) []int {
+	if !search.has_query { return []int{} }
+	empty_prefix := []rune{}
+	mut found := []PositionsResult{}
+	search.matcher.match_candidates[fuzzymatcher.StringCandidate, PositionsResult](&empty_prefix, &empty_prefix,
+		&files.files[id..id + 1], mut found, &search.cancel, fn (_ &fuzzymatcher.StringCandidate, _ f64, positions &[]int) PositionsResult {
+		return PositionsResult{ positions: positions.clone() }
+	})
+	result := if found.len > 0 { found[0].positions.clone() } else { []int{} }
+	drop_owned(found)
+	return result
 }
 
 pub fn (mut search FileSearch) match_batch(files &ProjectFiles, first int, end int) {

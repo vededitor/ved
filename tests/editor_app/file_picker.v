@@ -324,9 +324,22 @@ fn check_file_picker_recent_paths(root &string) ! {
 
 	open_picker(mut editor, 'history/report')
 	finish_file_scan(mut editor)
-	for _ in 0 .. 3 { send(mut editor, platform.key_down, 0, '') }
+	// Zed selects past the open file, and its Create File row ends the list.
+	$if !macos {
+		for _ in 0 .. 3 { send(mut editor, platform.key_down, 0, '') }
+	}
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .none && editor.document().path == os.real_path(older)
+	$if macos {
+		open_picker(mut editor, 'history/report')
+		finish_file_scan(mut editor)
+		for _ in 0 .. 3 { send(mut editor, platform.key_down, 0, '') }
+		send(mut editor, platform.key_enter, 0, '')
+		created := os.join_path(project, 'history', 'report')
+		assert editor.prompt == .none && editor.document().path == created
+		assert !os.exists(created) && editor.document().text().len == 0
+		send(mut editor, `w`, platform.mod_control, '')
+	}
 
 	open_picker(mut editor, 'no such file')
 	send(mut editor, `a`, platform.mod_control, '')
@@ -492,7 +505,8 @@ fn check_file_picker_direct_marks(root &string) ! {
 	editor.frame()!
 	send(mut editor, tab, 0, '')
 	send(mut editor, `a`, control, '')
-	send(mut editor, 0, 0, 'no such file')
+	// A trailing separator keeps Zed's Create File row away.
+	send(mut editor, 0, 0, 'no such file/')
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .file_picker && editor.document().path == os.real_path(outside)
 	send(mut editor, platform.key_escape, 0, '')
@@ -504,7 +518,7 @@ fn check_file_picker_direct_marks(root &string) ! {
 	send(mut editor, enter, platform.mod_shift, '')
 	assert editor.prompt == .file_picker && editor.document().cursor == 2
 	send(mut editor, `a`, control, '')
-	send(mut editor, 0, 0, 'no such file')
+	send(mut editor, 0, 0, 'no such file/')
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .file_picker && editor.document().cursor == 2
 	send(mut editor, platform.key_escape, 0, '')
@@ -562,7 +576,8 @@ fn check_file_picker_mark_review(root &string) ! {
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.document().path == os.real_path(first)
 
-	open_picker(mut editor, 'alpha')
+	// alpha.txt is open, so Zed would select the Create File row for `alpha`.
+	open_picker(mut editor, 'alpha.txt')
 	send(mut editor, tab, 0, '')
 	send(mut editor, tab, shift, '')
 	send(mut editor, `a`, control, '')
@@ -623,7 +638,8 @@ fn check_folder_file_picker(root &string) ! {
 	control := platform.mod_control
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .file_picker
-	send(mut editor, 0, 0, 'outside-only')
+	// A trailing separator keeps Zed's Create File row away.
+	send(mut editor, 0, 0, 'outside-only/')
 	finish_file_scan(mut editor)
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .file_picker && editor.document().path == os.real_path(outside)
@@ -638,7 +654,7 @@ fn check_folder_file_picker(root &string) ! {
 	open_command_palette(mut editor, 'Find File in Folder')
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .file_picker
-	send(mut editor, 0, 0, 'draft')
+	send(mut editor, 0, 0, 'draft/')
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .file_picker && editor.document().path == os.real_path(inside)
 	send(mut editor, `a`, control, '')
@@ -673,7 +689,7 @@ fn check_file_picker_previews(root &string) ! {
 	enter := platform.key_enter
 	alt := platform.mod_alt
 
-	open_picker(mut editor, 'no such file')
+	open_picker(mut editor, 'no such file/')
 	send(mut editor, enter, alt, '')
 	assert editor.prompt == .file_picker && editor.document().path.len == 0
 	send(mut editor, platform.key_escape, 0, '')
@@ -685,7 +701,8 @@ fn check_file_picker_previews(root &string) ! {
 	send(mut editor, `2`, platform.mod_super, '')
 	assert editor.document().text() == 'b.txt'
 
-	open_picker(mut editor, 'b.txt')
+	// A position keeps Zed from selecting past the open file.
+	open_picker(mut editor, 'b.txt:1')
 	send(mut editor, enter, 0, '')
 	open_picker(mut editor, 'c.txt')
 	send(mut editor, enter, alt, '')
@@ -693,7 +710,7 @@ fn check_file_picker_previews(root &string) ! {
 	send(mut editor, `2`, platform.mod_super, '')
 	assert editor.document().text() == 'b.txt'
 	send(mut editor, 0, 0, 'edited ')
-	open_picker(mut editor, 'b.txt')
+	open_picker(mut editor, 'b.txt:1')
 	send(mut editor, enter, alt, '')
 	assert editor.document().text() == 'edited b.txt' && editor.document().is_dirty()
 

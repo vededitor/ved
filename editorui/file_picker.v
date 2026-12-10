@@ -31,6 +31,11 @@ mut:
 	direct_target   editorapp.OpenTarget
 	reviewing_marks bool
 	review_selected int
+	// The active file when the picker opened, and Zed's Create File row's
+	// path and label when the query names no file.
+	open_path       string
+	create_path     string
+	create_label    string
 }
 
 fn (editor &Editor) local_search_root() string {
@@ -67,7 +72,11 @@ fn (mut editor Editor) begin_file_picker_at(root string, folder_label string) {
 		return
 	}
 	files.seed_recent_paths(&editor.recent_files)
-	editor.file_picker = FilePicker{ files: files, folder_label: folder_label }
+	editor.file_picker = FilePicker{
+		files: files
+		folder_label: folder_label
+		open_path: editor.tabs[editor.active_tab].document.path.clone()
+	}
 	editor.begin_prompt(.file_picker, ''.to_owned())
 	editor.status = ''
 	editor.advance_file_picker()
@@ -90,7 +99,61 @@ fn (mut editor Editor) reset_file_matches() {
 	editor.file_picker.direct_query = false
 	editor.file_picker.direct_target = editorapp.OpenTarget{}
 	editor.file_picker.search = editorapp.file_search(&query)
+	editor.file_picker.set_create_row(&query)
 	editor.advance_file_picker()
+}
+
+// set_create_row offers Zed's Create File row for a query, without its
+// line and column, that names no file or folder in the project and doesn't
+// end with a separator.
+fn (mut picker FilePicker) set_create_row(query &string) {
+	picker.create_path = ''
+	picker.create_label = ''
+	$if macos {
+		if query.len == 0 || query.ends_with('/') || os.is_abs_path(*query) { return }
+		path_query := editorapp.file_query_path(query)
+		defer { drop_owned(path_query) }
+		relative := path_query.trim_string_left('./')
+		if relative.len == 0 || relative.ends_with('/') || relative.split('/').any(it == '..') { return }
+		path := os.join_path(picker.files.root, relative)
+		if os.exists(path) { return }
+		picker.create_path = path
+		picker.create_label = relative
+	}
+}
+
+// create_row is whether the results end with the Create File row: Zed adds
+// it to a finished search, so it waits for the scan, and it has no
+// checkbox, so marked files leave it out.
+fn (picker &FilePicker) create_row() bool {
+	return !picker.reviewing_marks && !picker.direct_query && picker.create_path.len > 0 && picker.marked.len == 0
+		&& !picker.files.scanning() && picker.matched == picker.files.len()
+}
+
+// creating is whether the selection is the Create File row.
+fn (picker &FilePicker) creating() bool {
+	return picker.create_row() && picker.selected == picker.matches.len
+}
+
+// default_selection is the row a query selects: as Zed's
+// skip_focus_for_active_in_search does, the second row when the first is
+// the open file from history and the query names no position.
+fn (picker &FilePicker) default_selection() int {
+	$if macos {
+		if !picker.search.has_query() || picker.matches.len == 0 || picker.result_count() < 2
+			|| picker.search.location != none
+			|| picker.open_path.len == 0 || !picker.files.is_recent(picker.matches[0].id) {
+			return 0
+		}
+		relative := picker.files.relative_path(picker.matches[0].id)
+		path := picker.resolve_project_path(&relative)
+		first_open := path == picker.open_path
+		drop_owned(relative)
+		drop_owned(path)
+		return if first_open { 1 } else { 0 }
+	} $else {
+		return 0
+	}
 }
 
 fn (picker &FilePicker) direct_file_target(query &string) ?editorapp.OpenTarget {
@@ -141,6 +204,11 @@ fn (mut editor Editor) advance_file_picker() {
 		editor.file_picker.add_matches(recent_only)
 		editor.file_picker.matched = end
 	}
+	// The finished scan can add the Create File row after the open file.
+	if !editor.file_picker.moved && !editor.file_picker.files.scanning()
+		&& editor.file_picker.matched == editor.file_picker.files.len() {
+		editor.file_picker.selected = editor.file_picker.default_selection()
+	}
 	editor.needs_redraw = true
 }
 
@@ -163,7 +231,7 @@ fn (mut picker FilePicker) add_matches(recent_only bool) {
 	if picker.matches.len > picker_limit {
 		picker.matches.delete_many(picker_limit, picker.matches.len - picker_limit)
 	}
-	picker.selected = 0
+	picker.selected = picker.default_selection()
 	if selected_id >= 0 {
 		for index, found in picker.matches {
 			if found.id == selected_id {
@@ -217,6 +285,8 @@ fn (mut editor Editor) toggle_file_mark() {
 		editor.needs_redraw = true
 		return
 	}
+	// Zed's Create File row has no checkbox.
+	if editor.file_picker.creating() { return }
 	target := editor.file_picker.selected_file()
 	if index := editor.file_picker.marked_index(&target.path) {
 		editor.file_picker.remove_mark(index)
@@ -237,7 +307,7 @@ fn (mut picker FilePicker) remove_mark(index int) {
 
 fn (picker &FilePicker) result_count() int {
 	if picker.reviewing_marks { return picker.marked.len }
-	if !picker.direct_query { return picker.matches.len }
+	if !picker.direct_query { return picker.matches.len + if picker.create_row() { 1 } else { 0 } }
 	return if picker.direct_target.path.len > 0 { 1 } else { 0 }
 }
 
@@ -252,6 +322,7 @@ fn (picker &FilePicker) selected_file() editorapp.OpenTarget {
 			location: picker.direct_target.location
 		}
 	}
+	if picker.creating() { return editorapp.OpenTarget{ path: picker.create_path.clone() } }
 	result := picker.matches[picker.selected]
 	relative := picker.files.relative_path(result.id)
 	defer { unsafe { relative.free() } }
@@ -302,6 +373,7 @@ fn (mut editor Editor) open_file_match(mode FilePickerOpenMode) ! {
 		editor.open_marked_files()!
 	} else {
 		if editor.file_picker.result_count() == 0 { return }
+		creating := editor.file_picker.creating()
 		target := editor.file_picker.selected_file()
 		location := target.location
 		mark := if mode == .open_and_continue {
@@ -309,7 +381,9 @@ fn (mut editor Editor) open_file_match(mode FilePickerOpenMode) ! {
 		} else {
 			none
 		}
-		if mode == .preview {
+		if creating {
+			editor.open_file(target.path, true, location)!
+		} else if mode == .preview {
 			editor.open_file_preview(target.path, location)!
 			editor.focus_document()
 		} else {

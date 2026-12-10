@@ -275,8 +275,16 @@ rows are 30.5 points tall, inset 5.5 points, each with the file's icon, its
 name and, 6 points later, the muted 12-point directory: the worktree's name
 and the file's folders ending in a slash, as in `main.rs fixture/src/`.
 Recently opened files end with the history icon, and without a query only
-they are listed, most recent first. zed.v's marks show a check before the
-icon. The footer has Preview ⌥⌘P at the start and Actions… ⌘⇧A at the end.
+they are listed, most recent first. The query's matched characters use
+the accent color in the name and the directory. After a finished scan, a
+query that names no file or folder, ignoring a `:line:column` suffix and
+not ending in a separator, adds Zed's last row, a 14-point plus and
+`Create File: <query>`, which opens the new path as an unsaved file. As
+with Zed's `skip_focus_for_active_in_search`, a query without a position
+selects the second row when the first is the open file. zed.v's marks
+show a check before the icon and leave out the Create File row, which has
+no checkbox in Zed. The footer has Preview ⌥⌘P at the start and
+Actions… ⌘⇧A at the end.
 
 The macOS status bar follows Zed's default items. On the left are the
 threads sidebar, the Agent panel, project search and diagnostics; on the

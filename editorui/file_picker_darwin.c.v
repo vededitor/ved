@@ -97,6 +97,15 @@ fn (mut editor Editor) draw_zed_file_picker() ! {
 			ends := [row_right]
 			editor.window.fill_selection(y, zed_finder_row_height, 4, &starts, &ends, theme.selection)!
 		}
+		// Zed's Create File row: a 14-point plus and the query's path.
+		if editor.file_picker.create_row() && index == editor.file_picker.matches.len {
+			x := row_left + 5.5
+			editor.window.draw_ui_icon(.plus, x, y + (zed_finder_row_height - 14) / 2, 14, theme.foreground)!
+			label := 'Create File: ${editor.file_picker.create_label}'
+			editor.draw_zed_row_label(&label, x + 14 + 6, y, zed_palette_text_size, theme.foreground)!
+			drop_owned(label)
+			continue
+		}
 		path := if reviewing {
 			editor.marked_file_label(index)
 		} else if editor.file_picker.direct_query {
@@ -114,10 +123,32 @@ fn (mut editor Editor) draw_zed_file_picker() ! {
 		name := os.file_name(path.clone())
 		editor.window.draw_project_icon(&name, false, false, x, y + (zed_finder_row_height - 16) / 2, theme.muted)!
 		x += 16 + 6
-		editor.draw_zed_row_label(&name, x, y, zed_palette_text_size, theme.foreground)!
+		// The query's matched characters, split between the name and the
+		// directory, whose label adds the worktree's name.
+		positions := if !reviewing && !editor.file_picker.direct_query {
+			editor.file_picker.search.positions(&editor.file_picker.files, editor.file_picker.matches[index].id)
+		} else {
+			[]int{}
+		}
+		name_start := path.len - name.len
+		mut name_positions := []int{}
+		mut directory_positions := []int{}
+		root_offset := os.file_name(editor.file_picker.files.root).len + 1
+		for position in positions {
+			if position >= name_start {
+				name_positions << position - name_start
+			} else {
+				directory_positions << position + root_offset
+			}
+		}
+		editor.draw_highlighted_row_label(&name, &name_positions, x, y, zed_palette_text_size, theme.foreground)!
 		x += layout_width(editor.window.measure_ui_text(&name, zed_palette_text_size)!.width) + 6
 		directory := zed_finder_directory(&editor.file_picker.files.root, &path)
-		editor.draw_zed_row_label(&directory, x, y, 12, theme.muted)!
+		// Captures put Zed's start-truncated directory half a point higher.
+		editor.draw_highlighted_row_label(&directory, &directory_positions, x, y - 0.5, 12, theme.muted)!
+		drop_owned(positions)
+		drop_owned(name_positions)
+		drop_owned(directory_positions)
 		if recent {
 			editor.window.draw_ui_icon(.history_rerun, row_right - 5.5 - 14, y + (zed_finder_row_height - 14) / 2, 14, theme.muted)!
 		}
@@ -157,4 +188,26 @@ fn zed_finder_directory(root &string, relative &string) string {
 	folder := os.dir(*relative)
 	base := os.file_name(*root)
 	return if folder == '.' || folder.len == 0 { '${base}/' } else { '${base}/${folder}/' }
+}
+
+// draw_highlighted_row_label draws a row's label with the characters at
+// the byte positions in the accent color.
+fn (mut editor Editor) draw_highlighted_row_label(text &string, positions &[]int, x f64, row_y f64, size f64, color editorplatform.Color) ! {
+	if positions.len == 0 {
+		editor.draw_zed_row_label(text, x, row_y, size, color)!
+		return
+	}
+	metrics := editor.window.measure_ui_text(text, size)!
+	top := row_y + zed_text_offset(zed_finder_row_height, metrics.height)
+	mut start := 0
+	for start < text.len {
+		highlighted := start in *positions
+		mut end := start + utf8_char_len((*text)[start])
+		for end < text.len && (end in *positions) == highlighted { end += utf8_char_len((*text)[end]) }
+		prefix := (*text)[..start]
+		piece := (*text)[start..end]
+		offset := if prefix.len == 0 { 0.0 } else { editor.window.measure_ui_text(&prefix, size)!.width }
+		editor.window.draw_ui_text(&piece, x + offset, top, size, if highlighted { editor.theme.accent } else { color })!
+		start = end
+	}
 }
