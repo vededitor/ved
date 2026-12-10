@@ -222,11 +222,14 @@ __attribute__((constructor)) static void install(void) {
     }
     const char *mouse = getenv("ZG_MOUSE");
     double mouse_x = 0, mouse_y = 0;
-    if (mouse && sscanf(mouse, "%lf,%lf", &mouse_x, &mouse_y) == 2) {
+    BOOL moves = mouse && sscanf(mouse, "%lf,%lf", &mouse_x, &mouse_y) == 2;
+    if (moves) {
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)((delay - 2) * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
             post_mouse(mouse_x, mouse_y);
             fprintf(stderr, "metalgrab: moved the pointer to %.0f,%.0f\n", mouse_x, mouse_y);
         });
+    }
+    if (moves || (keys && *keys)) {
         for (int i = 1; i <= 4; i++) {
             dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)((delay - 2 + i * 0.3) * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
                 NSView *view = [main_window().contentView hitTest:NSMakePoint(10, 10)] ?: main_window().contentView;
