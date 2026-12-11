@@ -26,8 +26,10 @@ try {
 	cmd /c 'v.exe -prod -cc msvc -nocache -o v_prod.exe cmd/v'
 	if ($LASTEXITCODE -ne 0) { throw 'v -prod build failed' }
 	Move-Item -Force 'v_prod.exe' 'v.exe'
-	# Prove the replacement really is a -prod compiler.
-	$probe = Join-Path ([IO.Path]::GetTempPath()) "vprod_probe_$PID"
+	Write-Host "Compiler after replacement: $((Get-Item 'v.exe').Length) bytes sha256=$((Get-FileHash 'v.exe' -Algorithm SHA256).Hash)"
+	# Prove the replacement really is a -prod compiler. The probe lives inside
+	# the repository so any v.mod discovery path reaches a require_vprod manifest.
+	$probe = Join-Path $root 'build/vprod_probe'
 	New-Item -ItemType Directory -Force $probe | Out-Null
 	[IO.File]::WriteAllText((Join-Path $probe 'v.mod'), "Module {`n`tname: 'probe'`n`trequire_vprod: true`n}`n")
 	[IO.File]::WriteAllText((Join-Path $probe 'main.v'), "fn main() {}`n")

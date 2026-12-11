@@ -19,6 +19,16 @@ Write-Host "V UI source revision: $(git -C $ui rev-parse HEAD)"
 
 Push-Location $root
 try {
+	Write-Host "Compiler for the editor: $v"
+	Write-Host "sha256=$((Get-FileHash $v -Algorithm SHA256).Hash)"
+	& $v -version
+	$probe = Join-Path $root 'build/vprod_probe_editor'
+	New-Item -ItemType Directory -Force $probe | Out-Null
+	[IO.File]::WriteAllText((Join-Path $probe 'v.mod'), "Module {`n`tname: 'probe'`n`trequire_vprod: true`n}`n")
+	[IO.File]::WriteAllText((Join-Path $probe 'main.v'), "fn main() {}`n")
+	& $v -o (Join-Path $probe 'probe.exe') (Join-Path $probe 'main.v')
+	Write-Host "Editor-step probe exit: $LASTEXITCODE"
+	Remove-Item -Recurse -Force $probe
 	& $v -cc msvc -ownership -enable-globals -nocache -no-parallel -no-retry-compilation `
 		-d ui_custom_rendering -path "$root/build/ui-modules|@vlib" `
 		-o "$root/build/zed-editor.exe" "$root/cmd/editor"
