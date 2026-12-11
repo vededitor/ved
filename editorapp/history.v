@@ -12,7 +12,7 @@ fn (mut d Document) apply_edits(edits []tb.TextEdit, selection SelectionState, r
 	d.selection_redo.clear()
 	d.change_navigation_index = none
 	d.buffer.start_transaction()
-	d.buffer.edit(edits)
+	d.buffer.edit(edits.clone())
 	d.cursor = selection.cursor
 	d.anchor = selection.anchor
 	completed := d.buffer.end_transaction() or { panic('Edited transaction was not recorded.') }
@@ -28,12 +28,12 @@ fn (mut d Document) apply_edits_preserving_selection(edits []tb.TextEdit) {
 		cursor: offset_after_edits(d.cursor, &edits)
 		anchor: offset_after_edits(d.anchor, &edits)
 	}
-	d.apply_separate_edits(edits, selection)
+	d.apply_separate_edits(edits.clone(), selection)
 }
 
 fn (mut d Document) apply_separate_edits(edits []tb.TextEdit, selection SelectionState) {
 	d.break_undo_group()
-	d.apply_edits(edits, selection, true)
+	d.apply_edits(edits.clone(), selection, true)
 	d.break_undo_group()
 }
 

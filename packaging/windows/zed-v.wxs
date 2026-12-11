@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MSI template. scripts/package_windows.ps1 substitutes the placeholders. -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Zed V" Manufacturer="vededitor" Version="@VERSION@"
+         UpgradeCode="7e9c1b6a-3f52-4c1d-9a7b-5d2e8f4a1c63" Scope="perMachine" Compressed="yes">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Zed V is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="INSTALLFOLDER" Name="Zed V" />
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="Zed V" />
+    </StandardDirectory>
+    <Feature Id="Main">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentRef Id="ApplicationShortcut" />
+    </Feature>
+  </Package>
+  <Fragment>
+    <ComponentGroup Id="AppFiles">
+      <Component Id="EditorComponent" Directory="INSTALLFOLDER" Guid="2f6b9a4c-8d1e-4b73-9c5a-1e7f3d8b2a60">
+        <File Id="EditorExe" Source="@BINARY@" KeyPath="yes" />
+      </Component>
+      <Component Id="LicenseComponent" Directory="INSTALLFOLDER" Guid="5a1c7e2d-9b4f-4e86-a3d2-6c8f0b1e4d97">
+        <File Id="LicenseFile" Source="@LICENSE@" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+  <Fragment>
+    <Component Id="ApplicationShortcut" Directory="ApplicationProgramsFolder"
+             Guid="b3d8a2f4-6c71-4e90-8a5b-2f1d7c9e4b08">
+      <Shortcut Id="StartMenuShortcut" Name="Zed V"
+                Target="[INSTALLFOLDER]zed-editor.exe" WorkingDirectory="INSTALLFOLDER" />
+      <RemoveFolder Id="RemoveApplicationProgramsFolder" On="uninstall" />
+      <RegistryValue Root="HKLM" Key="Software\vededitor\zedv" Name="installed"
+                     Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+  </Fragment>
+</Wix>

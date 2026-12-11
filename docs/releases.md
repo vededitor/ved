@@ -11,12 +11,11 @@ them on the GitHub Releases page.
 | Linux arm64 | `ubuntu-24.04-arm` | `.deb`, `.rpm`, `.AppImage`, `.tar.gz` |
 | macOS arm64 | `macos-15` | `.dmg`, `.zip` |
 | macOS x86_64 | `macos-15-intel` | `.dmg`, `.zip` |
-
-Windows is not packaged because the desktop editor only targets macOS and
-Linux X11/XWayland.
+| Windows amd64 | `windows-latest` | `.zip`, `.msi` |
 
 Every package installs the same `zed-editor` binary. The Linux packages also
-install a desktop entry and icon; the macOS package is a `Zed V.app` bundle.
+install a desktop entry and icon; the macOS package is a `Zed V.app` bundle;
+the MSI installs to `Program Files\Zed V` with a Start menu shortcut.
 
 ## Cutting a release
 

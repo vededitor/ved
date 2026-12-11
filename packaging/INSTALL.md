@@ -37,8 +37,13 @@ Use the `arm64` assets on 64-bit ARM machines. The tarball installs
 
 ### Windows
 
-Not supported yet: the desktop editor currently targets macOS and Linux
-X11/XWayland.
+| Asset | Install |
+| --- | --- |
+| `zed-v_<version>_windows_amd64.zip` | Extract anywhere and run `zed-editor.exe` |
+| `zed-v_<version>_windows_amd64.msi` | Double-click, or `msiexec /i zed-v_<version>_windows_amd64.msi` |
+
+The MSI installs into `Program Files\Zed V` and adds a Start menu shortcut.
+Windows 10 or later, x64.
 
 ### Verify a download
 

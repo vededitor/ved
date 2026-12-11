@@ -2,7 +2,7 @@
 
 ## Run the basic desktop editor
 
-The desktop editor runs on macOS and Linux X11/XWayland. It connects the
+The desktop editor runs on macOS, Linux X11/XWayland and Windows. It connects the
 translated `textbuffer` engine to native text rendering and local files. Its
 window, event loop, input, clipboard and title belong to V UI, and the editor's
 Core Text or Pango raster is presented in that window unchanged.

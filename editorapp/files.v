@@ -48,7 +48,7 @@ pub fn document_path(path &string) !string {
 	check_path(path)!
 	absolute := os.abs_path(*path)
 	if os.exists(absolute) { return os.real_path(absolute) }
-	return os.join_path(os.real_path(os.dir(absolute)), os.file_name(absolute))
+	return os.join_path(os.real_path(os.dir(absolute.clone())), os.file_name(absolute))
 }
 
 pub fn open_or_new_document(path string) !Document {
@@ -179,7 +179,7 @@ pub fn (mut d Document) save() ! {
 pub fn (mut d Document) save_as(path string) ! {
 	check_path(&path)!
 	target := os.abs_path(path)
-	if os.is_link(target) {
+	if os.is_link(target.clone()) {
 		return error('Save As does not replace symbolic links; choose the resolved target.')
 	}
 	if d.has_disk_snapshot && target == d.path {

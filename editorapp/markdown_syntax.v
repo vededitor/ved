@@ -176,7 +176,7 @@ fn markdown_line(line &string, line_start int, mut state LineSyntaxState, mut fe
 
 // fence_language maps a code fence's info string to a highlighted language.
 fn fence_language(info string) SourceLanguage {
-	mut name := info
+	mut name := info.clone()
 	for i in 0 .. info.len {
 		if info[i] in [` `, `\t`, `{`, `,`] {
 			name = info[..i]

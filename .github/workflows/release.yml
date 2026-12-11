@@ -13,6 +13,9 @@ on:
       - 'packaging/**'
       - 'scripts/package_linux.sh'
       - 'scripts/package_macos.sh'
+      - 'scripts/package_windows.ps1'
+      - 'scripts/build_editor_windows.ps1'
+      - 'scripts/update_v_windows.ps1'
       - 'docs/releases.md'
   workflow_dispatch:
     inputs:
@@ -176,10 +179,37 @@ jobs:
           path: dist/*
           if-no-files-found: error
 
+  windows:
+    name: Windows amd64
+    needs: meta
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      VERSION: ${{ needs.meta.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the managed V toolchain
+        run: ./scripts/update_v_windows.ps1
+      - name: Build the editor
+        run: ./scripts/build_editor_windows.ps1
+      - name: Render smoke test
+        run: |
+          $process = Start-Process -FilePath .\build\zed-editor.exe -ArgumentList '--render','build\release-smoke.png' -PassThru -Wait
+          if ($process.ExitCode -ne 0 -or -not (Test-Path build\release-smoke.png)) { exit 1 }
+      - name: Install WiX
+        run: dotnet tool install wix --tool-path build\wix --version 7.0.1
+      - name: Package
+        run: ./scripts/package_windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-amd64
+          path: dist/*
+          if-no-files-found: error
+
   release:
     name: Publish GitHub Release
     if: github.ref_type == 'tag'
-    needs: [meta, linux, macos]
+    needs: [meta, linux, macos, windows]
     runs-on: ubuntu-24.04
     permissions:
       contents: write

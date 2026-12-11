@@ -1,7 +1,7 @@
 # Concrete desktop host
 
 `editorplatform` supplies raster rendering and native services for the desktop
-editor on macOS and Linux. The V controller consumes the same owned events and
+editor on macOS, Linux and Windows. The V controller consumes the same owned events and
 manages the same document on both hosts.
 
 ## V UI-hosted raster
@@ -65,6 +65,16 @@ Pango's `pango/pango-break.h` (blob
 `797fefd1e22795528adfdc20d286b4d6b32a3db1`). Its LGPL notice and `PANGO_COPYING`
 remain alongside it. Grapheme boundaries use its named `is_cursor_position`
 field, not a guessed bit mask.
+
+## Windows
+
+Win32 owns the native window, clipboard and input; DirectWrite shapes and
+measures text and Direct2D draws into a DIB that V UI presents. The editor runs
+in a V UI-hosted window like it does on Linux. `native_windows.cpp` implements
+the same `zp_*` ABI as the other hosts and is compiled as C++ because the
+Windows SDK's DirectWrite headers are not C-compatible; `native_windows.h`
+keeps the C interface V includes. Build with
+`scripts/update_v_windows.ps1` and `scripts/build_editor_windows.ps1`.
 
 ## Ownership
 

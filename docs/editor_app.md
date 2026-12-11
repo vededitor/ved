@@ -1,6 +1,6 @@
 # Runnable basic text editor
 
-`cmd/editor` is a macOS and Linux desktop application over the translated
+`cmd/editor` is a macOS, Linux and Windows desktop application over the translated
 `textbuffer` engine. The repository's root `main.v` is the combined module
 demonstration. Both targets use the latest unmodified production build of V
 with `-ownership` enabled.
@@ -9,11 +9,21 @@ with `-ownership` enabled.
 
 On macOS, install the Apple Command Line Tools. On Linux, install X11 or
 XWayland, OpenGL/EGL, Cairo, Pango, fonts, and the X11 and GL development
-headers that V UI's window backend compiles against.
+headers that V UI's window backend compiles against. On Windows, run
+`scripts/update_v_windows.ps1` once, then `scripts/build_editor_windows.ps1`
+(MSVC and Git are required).
 
 ```sh
 make
 ./build/zed-editor .
+```
+
+On Windows:
+
+```powershell
+./scripts/update_v_windows.ps1
+./scripts/build_editor_windows.ps1
+./build/zed-editor.exe .
 ```
 
 Pass a directory to open the project sidebar. Pass file paths to open tabs.
