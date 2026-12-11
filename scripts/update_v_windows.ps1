@@ -22,8 +22,9 @@ try {
 	# v.mod's require_vprod needs a compiler built with -prod. Build it
 	# explicitly instead of relying on `v self` to replace the running binary,
 	# and force a clean compile: the whole-program cache can otherwise carry
-	# the non-prod compiler that makev.bat just built.
-	cmd /c 'v.exe -prod -cc msvc -nocache -o v_prod.exe cmd/v'
+	# the non-prod compiler that makev.bat just built. -d ownership compiles the
+	# checker in, so an -ownership build does not have to construct it on demand.
+	cmd /c 'v.exe -prod -d ownership -cc msvc -nocache -o v_prod.exe cmd/v'
 	if ($LASTEXITCODE -ne 0) { throw 'v -prod build failed' }
 	Move-Item -Force 'v_prod.exe' 'v.exe'
 	Write-Host "Compiler after replacement: $((Get-Item 'v.exe').Length) bytes sha256=$((Get-FileHash 'v.exe' -Algorithm SHA256).Hash)"
