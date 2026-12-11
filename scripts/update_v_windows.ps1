@@ -19,9 +19,24 @@ Push-Location $vDir
 try {
 	cmd /c 'makev.bat -msvc'
 	if ($LASTEXITCODE -ne 0) { throw 'makev.bat failed' }
-	# v.mod's require_vprod needs a compiler built with -prod.
-	cmd /c 'v.exe -prod -cc msvc self'
-	if ($LASTEXITCODE -ne 0) { throw 'v -prod self failed' }
+	# v.mod's require_vprod needs a compiler built with -prod. Build it
+	# explicitly instead of relying on `v self` to replace the running binary.
+	cmd /c 'v.exe -prod -cc msvc -o v_prod.exe cmd/v'
+	if ($LASTEXITCODE -ne 0) { throw 'v -prod build failed' }
+	Move-Item -Force 'v_prod.exe' 'v.exe'
+	# Prove the replacement really is a -prod compiler.
+	$probe = Join-Path ([IO.Path]::GetTempPath()) "vprod_probe_$PID"
+	New-Item -ItemType Directory -Force $probe | Out-Null
+	@"
+Module {
+	name: 'probe'
+	require_vprod: true
+}
+"@ | Set-Content (Join-Path $probe 'v.mod')
+	'fn main() {}' | Set-Content (Join-Path $probe 'main.v')
+	& '.\v.exe' -check (Join-Path $probe 'main.v')
+	if ($LASTEXITCODE -ne 0) { throw 'The managed V compiler is not a -prod build' }
+	Remove-Item -Recurse -Force $probe
 } finally {
 	Pop-Location
 }
