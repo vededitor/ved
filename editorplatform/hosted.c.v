@@ -3,7 +3,7 @@
 // input, owns the clipboard and title, and presents the copied pixels.
 module editorplatform
 
-$if linux || macos {
+$if linux || macos || windows {
 	fn C.zp_resize_scaled(voidptr, int, int, f64) int
 	fn C.zp_pixel_size(voidptr, &i32, &i32) int
 	fn C.zp_copy_rgba(voidptr, &u8, uint) int

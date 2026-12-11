@@ -3,12 +3,12 @@ module editorplatform
 
 // Typed placeholders preserve a compilable API on other targets. They must not
 // pretend to create a window, draw pixels, or operate an unavailable clipboard.
-$if !linux && !macos {
+$if !linux && !macos && !windows {
 	pub fn open(_ string, _ int, _ int) !Window {
-		return error('native editor host requires macOS or Linux X11/XWayland')
+		return error('native editor host requires macOS, Linux X11/XWayland, or Windows')
 	}
 	pub fn headless(_ int, _ int) !Window {
-		return error('headless editor requires macOS or Linux')
+		return error('headless editor requires macOS, Linux, or Windows')
 	}
 	@[markused]
 	pub fn (mut window Window) drop() { window.handle = unsafe { nil } }
