@@ -599,6 +599,19 @@ fn (editor &Editor) resolve_picker_path(relative &string) string {
 	return resolved
 }
 
+fn (mut editor Editor) copy_marked_file_paths() ! {
+	// Copy saved paths in opening order, even if a file has since moved.
+	count := editor.file_picker.marked.len
+	mut paths := []string{cap: count}
+	for mark in editor.file_picker.marked {
+		paths << mark.path.clone()
+	}
+	text := paths.join('\n')
+	defer { drop_owned(text) }
+	editor.window.set_clipboard(&text)!
+	editor.report(if count == 1 { 'Copied path.' } else { 'Copied ${count} paths.' })
+}
+
 fn (mut editor Editor) copy_file_match_path(relative bool) ! {
 	target := editor.selected_picker_file() or { return error('Select a result to copy its path.') }
 	defer { drop_owned(target) }

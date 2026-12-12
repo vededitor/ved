@@ -445,6 +445,25 @@ fn check_live_copy_paths(directory &string) ! {
 	assert editor.prompt == .file_picker && editor.document().path == active && editor.document().is_dirty()
 	send(mut editor, platform.key_escape, 0, '')
 	println('editor integration: native AppKit Find File copies paths and keeps ordinary query copy')
+
+	open_picker(mut editor, './notes.txt')
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, `a`, platform.mod_super, '')
+	send(mut editor, 0, 0, 'report:1:2')
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, platform.key_tab, platform.mod_shift, '')
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, platform.key_up, platform.mod_alt, '')
+	assert C.zp_test_post_key(c'c', 8, 3) != 0
+	pump_appkit(mut editor, .key_down)
+	expected := '${file}\n${active}'
+	assert C.zp_test_clipboard_matches(expected.str) != 0, live_clipboard()
+	assert editor.prompt == .file_picker && editor.document().path == active && editor.document().is_dirty()
+	send(mut editor, platform.key_enter, platform.mod_shift, '')
+	assert editor.document().path == file && editor.document().cursor == 1
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == active && editor.document().is_dirty()
+	println('editor integration: AppKit copies marked paths in review order and retains their locations')
 }
 
 fn check_live_reveal_in_finder(directory &string) ! {

@@ -1095,6 +1095,12 @@ fn check_file_picker_copy_path(root &string) ! {
 	send(mut editor, 0, 0, '../copy-outside.txt')
 	send(mut editor, `c`, copy_modifiers | platform.mod_shift, '')
 	assert editor.prompt == .file_picker && editor.status.contains('outside the Find File search folder')
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, platform.key_tab, platform.mod_shift, '')
+	send(mut editor, `c`, primary | platform.mod_shift, '')
+	assert editor.prompt == .file_picker && editor.status.contains('OS clipboard')
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, platform.key_tab, 0, '')
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .none && editor.document().text() == 'local'
 	assert editor.document().cursor == 1
