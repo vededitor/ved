@@ -467,6 +467,15 @@ fn check_live_copy_paths(directory &string) ! {
 
 	for pair in [
 		['./notes.txt:1-3', '1-3'],
+		['1>notes.txt(12,3): error CS1002: missing', '12:3'],
+		['[12:34:56] ./notes.txt:7:1: warning: unused', '7:1'],
+		['[00:00:00]\t12>  "${active}":3:2', '3:2'],
+		['[23:59:59] --> notes.txt:4:1', '4:1'],
+		['[24:00:00] notes.txt:3', '[24:00:00] notes.txt:3'],
+		['[10:60:00] notes.txt:3', '[10:60:00] notes.txt:3'],
+		['[build] notes.txt:3', '[build] notes.txt:3'],
+		['1>other.txt:3:2', '1>other.txt:3:2'],
+		['2>notes.txt:0', '2>notes.txt:0'],
 		['\x1b[1;34mnotes.txt\x1b[0m:\x1b[32m12:3\x1b[m: error: missing', '12:3'],
 		['\x1b[38:2::1:2:3m  #L8C1  \x1b[0m', '#L8C1'],
 		['\x1b[31mother.txt:1:2\x1b[0m', 'other.txt:1:2'],

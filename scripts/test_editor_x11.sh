@@ -155,6 +155,7 @@ for reference in 'src/nested.txt:1:4' 'src/nested.txt#L1C4' './src/nested.txt:1:
 done
 check_line_paste $'\033[1;34msrc/nested.txt:12:3\033[0m: error: missing' '12:3'
 check_line_paste $'\033]8;;file:///tmp/other\a src/nested.txt:9:2\033]8;;\a' '9:2'
+check_line_paste '[12:34:56] 1>src/nested.txt(12,3): error: missing' '12:3'
 check_line_paste 'at app.Main.run(src/nested.txt:12)' '12'
 check_line_paste '#0 src/nested.txt(7): run()' '7'
 check_line_paste '  thrown in src/nested.txt on line 12' '12'

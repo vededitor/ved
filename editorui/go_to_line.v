@@ -208,7 +208,13 @@ fn (mut editor Editor) step_line_history(up bool) {
 const line_paste_error = 'Paste one nonempty line into Go to Line.'
 
 fn (editor &Editor) active_file_address(text &string) ?string {
-	// Try the literal path before interpreting diagnostic markers.
+	// Try the original text first so a build prefix can be part of a filename.
+	if address := editor.diagnostic_address(text) { return address }
+	reference := build_log_reference(text) or { return none }
+	return editor.diagnostic_address(&reference)
+}
+
+fn (editor &Editor) diagnostic_address(text &string) ?string {
 	if address := editor.file_reference_address(text) { return address }
 	if text.starts_with('from ') {
 		frame := (*text)[5..]
@@ -233,6 +239,31 @@ fn (editor &Editor) active_file_address(text &string) ?string {
 	for start < text.len && (*text)[start] in [` `, `\t`] { start++ }
 	reference := (*text)[start..]
 	return editor.file_reference_address(&reference)
+}
+
+// Build output can prepend a timestamp, an MSBuild project number, or both.
+// Keep the original text unless the remaining reference matches the active file.
+fn build_log_reference(text &string) ?string {
+	mut start := 0
+	if text.starts_with('[') {
+		if text.len < 12 || (*text)[9] != `]` || (*text)[10] !in [` `, `\t`] { return none }
+		for i in [1, 4, 7] {
+			if i > 1 && (*text)[i - 1] != `:` { return none }
+			if !(*text)[i].is_digit() || !(*text)[i + 1].is_digit() { return none }
+			value := ((*text)[i] - `0`) * 10 + ((*text)[i + 1] - `0`)
+			if value > 59 || (i == 1 && value > 23) { return none }
+		}
+		start = 11
+		for start < text.len && (*text)[start] in [` `, `\t`] { start++ }
+	}
+	mut end := start
+	for end < text.len && (*text)[end].is_digit() { end++ }
+	if end > start && end < text.len && (*text)[end] == `>` {
+		start = end + 1
+		for start < text.len && (*text)[start] in [` `, `\t`] { start++ }
+	}
+	if start == 0 || start == text.len { return none }
+	return (*text)[start..]
 }
 
 fn (editor &Editor) php_diagnostic_address(text &string) ?string {
