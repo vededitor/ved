@@ -850,6 +850,8 @@ the marked path to a different file. Opening or previewing that mark from
 search results or review leaves it marked for retry. To open the new
 destination, unmark the old entry. If the current query is an explicit path
 or local link to that entry, Find File resolves it again immediately.
+This also happens when **Shift+Enter** opens the marked file or when
+a batch opens it and leaves other marks for retry.
 A failed open or preview refreshes these labels automatically. After restoring
 a file, press **F5** to update its label or retry at the marked location.
 Select an entry and press **Tab** to remove it from the batch, or **Shift+Enter**

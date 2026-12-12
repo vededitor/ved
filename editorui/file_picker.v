@@ -502,13 +502,13 @@ fn (mut editor Editor) unmark_picker_file(index int) {
 		defer { unsafe { query.free() } }
 		editor.file_picker.direct_target = editor.direct_file_target(&query) or { editorapp.OpenTarget{} }
 	}
-	editor.show_mark_error()
 }
 
 fn (mut editor Editor) toggle_file_mark() {
 	if editor.file_picker.result_count() == 0 { return }
 	if editor.file_picker.reviewing_marks {
 		editor.unmark_picker_file(editor.file_picker.review_selected)
+		editor.show_mark_error()
 		editor.needs_redraw = true
 		return
 	}
@@ -522,6 +522,7 @@ fn (mut editor Editor) toggle_file_mark() {
 	}
 	if index := editor.file_picker.marked_index(&target.path) {
 		editor.unmark_picker_file(index)
+		editor.show_mark_error()
 		drop_owned(target)
 	} else {
 		editor.file_picker.marked << FileMark{ path: target.path, location: target.location }
@@ -533,9 +534,11 @@ fn (mut editor Editor) toggle_file_mark() {
 // Keep the review selection on the same file even while searching. If that
 // mark goes away, select its successor or the last remaining mark.
 fn (mut picker FilePicker) remove_mark(index int) {
-	// A redirect warning belongs to the saved mark, not the new destination.
-	if picker.row_labels[picker.marked[index].path] == 'Redirected' {
-		picker.row_labels.delete(picker.marked[index].path)
+	// Drop warnings for removed marks and files restored since the last scan.
+	path := &picker.marked[index].path
+	if *path in picker.row_labels && (picker.row_labels[*path] == 'Redirected'
+		|| (os.is_file(*path) && editorapp.is_canonical_path(path))) {
+		picker.row_labels.delete(*path)
 	}
 	picker.marked.delete(index)
 	if picker.review_selected > index { picker.review_selected-- }
@@ -631,7 +634,7 @@ fn (mut editor Editor) open_marked_files() ! {
 			index++
 			continue
 		}
-		editor.file_picker.remove_mark(index)
+		editor.unmark_picker_file(index)
 	}
 	// Successful entries have been removed. Show the remaining marks even
 	// when the current search no longer matches any of them.
@@ -671,13 +674,8 @@ fn (mut editor Editor) open_file_match(mode FilePickerOpenMode) ! {
 				return err
 			}
 		}
-		if index := mark {
-			// A retry can return to the same direct path without a rescan.
-			path := &editor.file_picker.marked[index].path
-			if *path in editor.file_picker.row_labels && os.is_file(*path) && editorapp.is_canonical_path(path) {
-				editor.file_picker.row_labels.delete(*path)
-			}
-			editor.file_picker.remove_mark(index)
+		if mode == .open_and_continue {
+			if index := mark { editor.unmark_picker_file(index) }
 		}
 	}
 	if mode == .open_and_continue {

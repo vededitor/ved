@@ -430,6 +430,41 @@ fn check_file_picker_replacement_link(root &string) ! {
 	assert editor.prompt == .none && editor.document().text() == 'destination'
 	assert editor.document().cursor == 4
 	println('editor integration: unmarking re-resolves explicit links in review and search with their locations')
+
+	open_picker(mut editor, './another.txt:1:2')
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, platform.key_tab, platform.mod_shift, '')
+	os.rm(another)!
+	os.symlink(pending, another)!
+	send(mut editor, platform.key_enter, platform.mod_shift, '')
+	assert editor.prompt == .file_picker && editor.document().text() == 'destination'
+	assert editor.document().cursor == 1
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'restored'
+	assert editor.document().cursor == 1
+
+	// A successful mark can leave the picker open to review a different failure.
+	missing := os.join_path(project, 'unavailable.txt')
+	os.write_file(missing, 'temporary')!
+	open_picker(mut editor, './unavailable.txt')
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, 0, 0, './another.txt:1:4')
+	send(mut editor, platform.key_tab, 0, '')
+	os.rm(missing)!
+	os.rm(another)!
+	os.symlink(destination, another)!
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.status.contains('unavailable.txt') && editor.document().text() == 'restored'
+	assert editor.document().cursor == 3
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, platform.key_enter, platform.mod_shift, '')
+	assert editor.document().text() == 'destination' && editor.document().cursor == 3
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.status.contains('unavailable.txt')
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, platform.key_escape, 0, '')
+	println('editor integration: successful opens refresh explicit links after Shift+Enter and partial batches')
 }
 
 fn check_file_picker_unsaved_paths(root &string) ! {
