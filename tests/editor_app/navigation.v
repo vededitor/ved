@@ -556,6 +556,7 @@ fn check_go_to_line_preview() ! {
 	assert editor.document().cursor == 0 && editor.document().revision() == revision
 	println('editor integration: Go to Line preview, relative offsets, cancel, and Tab completion passed')
 	check_go_to_line_horizontal_preview()!
+	check_multiple_horizontal_jumps()!
 	check_go_to_line_range_preview()!
 	check_go_to_line_fitting_ranges()!
 	check_go_to_line_fitting_wrapped_range()!
@@ -566,6 +567,35 @@ fn check_go_to_line_preview() ! {
 	check_navigation_at_wrap_boundary()!
 	check_go_to_line_wrapped_last_page()!
 	check_go_to_line_relocated_prompt()!
+}
+
+fn horizontal_jump_left_column(short_len int, query string) !int {
+	mut doc := editorapp.new_document('0123456789'.repeat(14) + '\n' + 's'.repeat(short_len))!
+	second := doc.line_start(1)
+	carets := [
+		editorapp.SelectionState{ id: 1, anchor: 0, cursor: 0 },
+		editorapp.SelectionState{ id: 2, anchor: second, cursor: second },
+	]
+	doc.set_selections(&carets)
+	mut editor := editorui.new_editor(doc, platform.headless(480, 359)!, 480, 359)!
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, query)
+	editor.frame()!
+	assert editor.document().selections() == carets
+	send(mut editor, platform.key_enter, 0, '')
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, x: editor.text_left() + 1, y: 118, button: 1 })!
+	return editor.document().cursor
+}
+
+fn check_multiple_horizontal_jumps() ! {
+	// The newest caret stops at the shorter line's end. When both fit,
+	// the longer line should scroll just as far as a jump to it alone.
+	far := horizontal_jump_left_column(60, '1:81')!
+	assert far > 0
+	assert horizontal_jump_left_column(60, ':81')! == far
+	assert horizontal_jump_left_column(3, ':81')! == 0
+	println('editor integration: Go to Line fits horizontal jumps and prioritizes the newest caret')
 }
 
 fn check_go_to_line_horizontal_preview() ! {

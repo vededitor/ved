@@ -28,7 +28,10 @@ fn (editor &Editor) horizontal_scrollbar_track() editorplatform.Rect {
 }
 
 fn (editor &Editor) horizontal_offset_to_reveal(x f64) f64 {
-	current := editor.tabs[editor.active_tab].scroll_x
+	return editor.horizontal_offset_from(x, editor.tabs[editor.active_tab].scroll_x)
+}
+
+fn (editor &Editor) horizontal_offset_from(x f64, current f64) f64 {
 	$if macos {
 		// Zed's autoscroll_horizontally keeps one em advance right of the
 		// caret, up to the longest line, within its viewport. Its left target

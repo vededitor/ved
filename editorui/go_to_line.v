@@ -68,6 +68,17 @@ fn (mut editor Editor) submit_line_prompt(extend bool) {
 		}
 		editor.tabs[editor.active_tab].document.set_selections(&moved)
 		editor.reveal_current_selection(none, false)
+		if !editor.tabs[editor.active_tab].soft_wrap && editor.document().has_other_selections() {
+			mut others := map[int]int{}
+			for selection in editor.document().other_selections() {
+				others[editor.document().position(selection.cursor).row] = selection.cursor
+			}
+			x := editor.line_jump_scroll(editor.document().cursor, &others) or {
+				editor.report(err.msg())
+				editor.tabs[editor.active_tab].scroll_x
+			}
+			editor.tabs[editor.active_tab].scroll_x = x
+		}
 	} else if extend && query.location.end_line == none {
 		document := editor.document()
 		row, _ := location_rows(&query.location, document.line_count() - 1)
@@ -88,6 +99,37 @@ struct LinePreview implements Copy {
 	selects_range bool
 }
 
+fn (mut editor Editor) jump_caret_x(row int, offset int) !f64 {
+	document := editor.document()
+	text := document.line(row)
+	defer { drop_owned(text) }
+	return editor.window.caret_x(&text, editor.font_size, offset - document.line_start(row))
+}
+
+fn (mut editor Editor) line_jump_scroll(offset int, others &map[int]int) !f64 {
+	if editor.tabs[editor.active_tab].soft_wrap { return 0 }
+	row := editor.document().position(offset).row
+	x := editor.jump_caret_x(row, offset)!
+	primary := editor.horizontal_offset_to_reveal(x)
+	if others.len == 0 || others.len >= editor.visible_rows() { return primary }
+	// A short line can clamp the same requested column far to the left
+	// of a longer line. Measure actual glyph positions on each row.
+	mut left := x
+	mut right := x
+	mut first := row
+	mut last := row
+	for other, target in *others {
+		first = imin(first, other)
+		last = imax(last, other)
+		if last - first >= editor.visible_rows() { return primary }
+		position := editor.jump_caret_x(other, target)!
+		left = fmin(left, position)
+		right = fmax(right, position)
+	}
+	scroll := editor.horizontal_offset_from(right, fmin(left, primary))
+	return if scroll <= left { scroll } else { primary }
+}
+
 fn (mut editor Editor) line_preview(query &LineQuery, mut other_targets map[int]int) !LinePreview {
 	active := editor.active_tab
 	document := &editor.tabs[active].document
@@ -105,14 +147,7 @@ fn (mut editor Editor) line_preview(query &LineQuery, mut other_targets map[int]
 	offset := location_offset(document, row, location.column)
 	line_offset := offset - document.line_start(row)
 	line := editor.display_line(row, line_offset)!
-	scroll_x := if editor.tabs[active].soft_wrap {
-		0.0
-	} else {
-		text := editor.display_text(line)
-		defer { drop_owned(text) }
-		x := editor.window.caret_x(&text, editor.font_size, line_offset)!
-		editor.horizontal_offset_to_reveal(x)
-	}
+	scroll_x := editor.line_jump_scroll(offset, &other_targets)!
 	return LinePreview{
 		line: line
 		last_row: last_row
