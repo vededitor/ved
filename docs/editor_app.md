@@ -452,8 +452,9 @@ For Rust diagnostics, you can paste the location line including its
 For a Python traceback, paste a single frame such as
 `File "src/main.py", line 12, in run` to jump to line 12.
 For a JavaScript stack trace, paste a frame such as
-`at run (src/main.js:12:3)` or `at src/main.js:12:3`. Local `file://`
-URLs work in these frames too.
+`at run (src/main.js:12:3)` or `at src/main.js:12:3`. Go to Line also
+recognizes `run@src/main.js:12:3` and anonymous frames like
+`@src/main.js:12:3`. Local `file://` URLs work in these frames too.
 Go to Line also accepts parenthesized locations such as `src/main.v(12)`,
 `src/main.v(12,3)`, and `src/main.v(12:3)`.
 References to other files stay as text. Go to Line never switches files.

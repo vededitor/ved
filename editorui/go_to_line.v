@@ -209,6 +209,22 @@ const line_paste_error = 'Paste one nonempty line into Go to Line.'
 fn (editor &Editor) active_file_address(text &string) ?string {
 	// Try the literal path before interpreting diagnostic markers.
 	if address := editor.file_reference_address(text) { return address }
+	if address := editor.javascript_frame_address(text) { return address }
+	frame_prefix := 'File "'
+	if text.starts_with(frame_prefix) {
+		frame := (*text)[frame_prefix.len..]
+		length := editor.active_path_length(&frame) or { return none }
+		return editorapp.traceback_line_address(&frame, length)
+	}
+	if text.len < 5 || (*text)[3] !in [` `, `\t`]
+		|| (!text.starts_with('-->') && !text.starts_with(':::')) { return none }
+	mut start := 4
+	for start < text.len && (*text)[start] in [` `, `\t`] { start++ }
+	reference := (*text)[start..]
+	return editor.file_reference_address(&reference)
+}
+
+fn (editor &Editor) javascript_frame_address(text &string) ?string {
 	if text.starts_with('at ') {
 		frame := (*text)[3..].trim_space()
 		if address := editor.stack_location_address(&frame) { return address }
@@ -223,18 +239,16 @@ fn (editor &Editor) active_file_address(text &string) ?string {
 		}
 		return none
 	}
-	frame_prefix := 'File "'
-	if text.starts_with(frame_prefix) {
-		frame := (*text)[frame_prefix.len..]
-		length := editor.active_path_length(&frame) or { return none }
-		return editorapp.traceback_line_address(&frame, length)
+	// Split at the first @ so scoped packages in the path stay intact.
+	// A directory or URL prefix isn't a JavaScript function name.
+	separator := text.index_u8(`@`)
+	if separator < 0 { return none }
+	for i in 0 .. separator {
+		ch := (*text)[i]
+		if ch < 128 && !ch.is_alnum() && ch !in [`_`, `$`, `.`, `<`, `>`, `*`, ` `] { return none }
 	}
-	if text.len < 5 || (*text)[3] !in [` `, `\t`]
-		|| (!text.starts_with('-->') && !text.starts_with(':::')) { return none }
-	mut start := 4
-	for start < text.len && (*text)[start] in [` `, `\t`] { start++ }
-	reference := (*text)[start..]
-	return editor.file_reference_address(&reference)
+	location := (*text)[separator + 1..]
+	return editor.stack_location_address(&location)
 }
 
 // Read the two numeric fields from the right so colons in the path or

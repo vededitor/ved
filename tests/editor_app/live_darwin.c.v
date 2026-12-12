@@ -66,7 +66,7 @@ fn check_line_paste(mut editor editorui.Editor, reference &string, expected &str
 }
 
 fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
-	fixture := os.join_path(os.dir(*path), 'appkit-drag-scroll.txt')
+	fixture := os.join_path(os.dir(*path), 'appkit-drag@scroll.txt')
 	long_line := '0123456789'.repeat(16)
 	os.write_file(fixture, '${long_line}\n' + 'scroll row\n'.repeat(40)) or { panic(err) }
 	editor.open_path(fixture.clone()) or { panic(err) }
@@ -214,6 +214,10 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 		[base + '#L8', '8'],
 		['at async run (${base}:8:1)', '8:1'],
 		['at ${base}:5:3', '5:3'],
+		['run@${base}:8:1', '8:1'],
+		['run@${fixture}:8:1', '8:1'],
+		['@${base}:5:3', '5:3'],
+		['run@${base}.other:8:1', 'run@${base}.other:8:1'],
 		['at ${base}.other:8:1', 'at ${base}.other:8:1'],
 		['"${base}#L8C1"', '8:1'],
 		['"${fixture}":8:3', '8:3'],
@@ -459,6 +463,13 @@ fn check_live_copy_paths(directory &string) ! {
 		['    at run (${active}:12:3)', '12:3'],
 		['at ./notes.txt:1:4', '1:4'],
 		['at async notes.txt:2:1', '2:1'],
+		['global code@${active}:3:1', '3:1'],
+		['app.run@./notes.txt:4:2', '4:2'],
+		['@notes.txt:2:1', '2:1'],
+		['run@notes.txt:2:0', 'run@notes.txt:2:0'],
+		['run@other.txt:2:1', 'run@other.txt:2:1'],
+		['src/@notes.txt:2:1', 'src/@notes.txt:2:1'],
+		['https://example.org/@notes.txt:2:1', 'https://example.org/@notes.txt:2:1'],
 		['at run (notes.txt:1:0)', 'at run (notes.txt:1:0)'],
 		['at run (notes.txt:1:2', 'at run (notes.txt:1:2'],
 		['at notes.txt.old:1:3', 'at notes.txt.old:1:3'],
