@@ -754,6 +754,31 @@ fn check_file_picker_enters_folder(root &string) ! {
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.document().text() == 'nested'
 	println('editor integration: Find File enters exact relative folders and keeps partial folder queries fuzzy')
+
+	open_picker(mut editor, 'src/')
+	send(mut editor, enter, 0, '')
+	send(mut editor, 0, 0, 'x')
+	send(mut editor, platform.key_backspace, 0, '')
+	send(mut editor, 0, 0, './nested.txt:1:3')
+	send(mut editor, tab, 0, '')
+	send(mut editor, `a`, control, '')
+	send(mut editor, platform.key_backspace, 0, '')
+	send(mut editor, tab, platform.mod_shift, '')
+	send(mut editor, platform.key_backspace, 0, '')
+	send(mut editor, platform.key_escape, 0, '')
+	assert editor.prompt == .file_picker
+	editor.frame()!
+	// The first press moves to the project. The second stays there.
+	send(mut editor, platform.key_backspace, 0, '')
+	send(mut editor, platform.key_backspace, 0, '')
+	send(mut editor, 0, 0, './top.txt:1:4')
+	send(mut editor, enter, platform.mod_shift, '')
+	assert editor.prompt == .file_picker && editor.document().path == os.real_path(inside)
+	assert editor.document().cursor == 3
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'nested'
+	assert editor.document().cursor == 2
+	println('editor integration: Backspace moves up from an empty Find File query and keeps marked locations')
 }
 
 fn check_file_picker_previews(root &string) ! {

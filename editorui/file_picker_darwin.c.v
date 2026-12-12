@@ -169,12 +169,21 @@ fn (mut editor Editor) draw_zed_file_picker() ! {
 	center := layout.footer_y + 1 + zed_palette_footer_height / 2
 	editor.draw_zed_footer_button('Actions…', 'Cmd+Shift+A', rect.x + rect.width - 11, center)!
 	search_folder := !reviewing && editor.file_picker.direct_target.directory
-	preview := if search_folder { 'Search Folder' } else { 'Preview' }
-	shortcut := if !search_folder { 'Alt+Cmd+P' } else if editor.file_picker.marked.len > 0 { 'Shift+Enter' } else { 'Enter' }
-	metrics := editor.window.measure_ui_text(&preview, zed_palette_text_size)!
-	preview_x := rect.x + 11
-	editor.window.draw_ui_text(&preview, preview_x, center - metrics.height / 2, zed_palette_text_size, theme.foreground)!
-	editor.draw_zed_keybinding(shortcut, preview_x + layout_width(metrics.width) + 6 + zed_keybinding_span(shortcut,
+	ascend := editor.can_ascend_file_picker()
+	action := if ascend { 'Parent Folder' } else if search_folder { 'Search Folder' } else { 'Preview' }
+	shortcut := if ascend {
+		'Backspace'
+	} else if !search_folder {
+		'Alt+Cmd+P'
+	} else if editor.file_picker.marked.len > 0 {
+		'Shift+Enter'
+	} else {
+		'Enter'
+	}
+	metrics := editor.window.measure_ui_text(&action, zed_palette_text_size)!
+	action_x := rect.x + 11
+	editor.window.draw_ui_text(&action, action_x, center - metrics.height / 2, zed_palette_text_size, theme.foreground)!
+	editor.draw_zed_keybinding(shortcut, action_x + layout_width(metrics.width) + 6 + zed_keybinding_span(shortcut,
 		zed_palette_footer_key_size), center, zed_palette_footer_key_size, theme.muted)!
 	editor.window.pop_clip()!
 }

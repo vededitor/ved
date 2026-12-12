@@ -495,6 +495,13 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 			editor.prompt_selection_end = 0
 		}
 		editorplatform.key_backspace, editorplatform.key_delete {
+			if editor.prompt == .file_picker && key == editorplatform.key_backspace && editor.prompt_text.len == 0 {
+				if modifiers == 0 && editor.can_ascend_file_picker() {
+					parent := os.dir(editor.file_picker.files.root.clone())
+					editor.switch_file_picker_folder(parent) or { editor.report(err.msg()) }
+				}
+				return
+			}
 			if editor.prompt_selection_end > 0 {
 				editor.prompt_insert(''.to_owned())
 				return

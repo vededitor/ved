@@ -1961,6 +1961,20 @@ fn check_live_folder_search(directory &string) ! {
 	assert editor.prompt == .none && editor.document().path == os.real_path(inside)
 	assert editor.document().cursor == 4
 	println('editor integration: AppKit Find File enters a typed folder and opens a relative file')
+
+	assert C.zp_test_post_key(c'p', 35, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	send(mut editor, 0, 0, 'src/')
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'\x7f', 51, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	send(mut editor, 0, 0, './outside.txt:1:3')
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none && editor.document().path == os.real_path(outside)
+	assert editor.document().cursor == 2
+	println('editor integration: AppKit Backspace returns Find File to the parent folder')
 }
 
 fn check_live_project_search_keeps_preview(directory &string) ! {

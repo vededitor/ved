@@ -21,6 +21,7 @@ struct FilePicker implements Owned {
 mut:
 	files           editorapp.ProjectFiles
 	folder_label    string
+	default_root    string
 	search          editorapp.FileSearch
 	matches         []editorapp.FileMatch
 	marked          []editorapp.OpenTarget
@@ -70,12 +71,30 @@ fn (mut editor Editor) begin_file_picker_at(root string, folder_label string) ! 
 	mut files := editorapp.project_files(root)!
 	files.seed_recent_paths(&editor.recent_files)
 	if editor.prompt != .file_picker {
-		editor.file_picker = FilePicker{ open_path: editor.tabs[editor.active_tab].document.path.clone() }
+		editor.file_picker = FilePicker{
+			open_path: editor.tabs[editor.active_tab].document.path.clone()
+			default_root: editor.local_search_root()
+		}
 	}
 	editor.file_picker.files = files
 	editor.file_picker.folder_label = folder_label
 	editor.begin_prompt(.file_picker, ''.to_owned())
 	editor.reset_file_matches()
+}
+
+fn (editor &Editor) can_ascend_file_picker() bool {
+	return editor.prompt_text.len == 0 && !editor.file_picker.reviewing_marks
+		&& editor.file_picker.files.root != editor.file_picker.default_root
+		&& editor.file_picker.files.root != os.path_separator
+}
+
+fn (mut editor Editor) switch_file_picker_folder(folder string) ! {
+	label := if folder == editor.file_picker.default_root {
+		''.to_owned()
+	} else {
+		editor.project.tree.relative_path(&folder) or { folder.clone() }
+	}
+	editor.begin_file_picker_at(folder, label)!
 }
 
 fn (mut editor Editor) reset_file_matches() {
@@ -395,8 +414,7 @@ fn (mut editor Editor) open_file_match(mode FilePickerOpenMode) ! {
 				drop_owned(target)
 				return error('Press Shift+Enter to search this folder.')
 			}
-			label := editor.project.tree.relative_path(&target.path) or { target.path.clone() }
-			return editor.begin_file_picker_at(target.path, label)
+			return editor.switch_file_picker_folder(target.path)
 		}
 		location := target.location
 		mark := if mode == .open_and_continue {
@@ -555,6 +573,10 @@ fn (mut editor Editor) draw_file_picker() ! {
 		'${marked_count} marked   Enter  Open Marked   Shift+Enter  Search Folder   Shift+Tab  Review'
 	} else if editor.file_picker.direct_target.directory {
 		'Enter  Search Folder   Esc  Close'
+	} else if editor.can_ascend_file_picker() && marked_count > 0 {
+		'${marked_count} marked   Enter  Open Marked   Backspace  Parent Folder   Shift+Tab  Review'
+	} else if editor.can_ascend_file_picker() {
+		'Backspace  Parent Folder   Tab  Mark   Enter  Open   Esc  Close'
 	} else if marked_count > 0 {
 		'${marked_count} marked   Enter  Open Marked   Shift+Tab  Review'
 	} else if scanning {

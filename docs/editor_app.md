@@ -852,6 +852,9 @@ that folder. A trailing slash selects an existing folder by its exact path.
 If there’s no exact match, a partial path like `sr/` still searches filenames
 in the current scope. Use `..` or `../` to move up one level. With files
 marked, use **Shift+Enter** to switch folders and keep the marks.
+With an empty query, press **Backspace** to move up one folder while
+keeping marked files. Backspace stops at the default search folder.
+To go above it, enter `../`.
 On macOS, press **Option+Enter** to open the selected file in the reusable
 preview tab. Open the same result with Enter to keep it as a regular tab.
 The picker uses Zed's translated fuzzy matcher and shows the 50 best matches
@@ -1344,6 +1347,11 @@ Find File navigation with `src/` and `..` passed editor integration, live
 AppKit, ownership checks, and ASan/UBSan with upstream **V 0.5.3 d8099d1**
 at source revision `d8099d135107f01b1621531dbe28badd095fedc3`. Linux arm64
 X11 passed on rerun after the first run stopped at the drag-scrolling check.
+
+Backspace navigation in Find File passed editor integration, live AppKit
+and Linux arm64 X11, ownership checks, and ASan/UBSan with upstream
+**V 0.5.3 d8099d1** at source revision
+`d8099d135107f01b1621531dbe28badd095fedc3`.
 
 Keep Preview Tab works from the Command Palette and the tab context menu.
 Editor integration, live AppKit and Linux arm64 X11, ownership checks, and

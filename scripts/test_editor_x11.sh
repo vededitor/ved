@@ -179,6 +179,14 @@ wait_for_tab zcomment.v
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab nested.txt
 printf 'X11 application: Find File switches to a typed folder\n'
+xdotool key --clearmodifiers ctrl+p
+xdotool type --clearmodifiers --delay 15 'src/'
+xdotool key --clearmodifiers Return BackSpace BackSpace
+xdotool type --clearmodifiers --delay 15 './src/nested.txt'
+xdotool key --clearmodifiers ctrl+alt+shift+c
+wait_for_clipboard 'src/nested.txt'
+xdotool key --clearmodifiers Escape
+printf 'X11 application: Find File Backspace stops at the project folder\n'
 xdotool key --clearmodifiers ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Copy File Location'
 xdotool key --clearmodifiers Return
