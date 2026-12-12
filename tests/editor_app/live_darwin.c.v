@@ -1029,6 +1029,12 @@ fn check_live_project_preview_tabs(directory &string) ! {
 	pump_appkit(mut editor, .key_down)
 	assert C.zp_test_post_key(c'\uf700', 126, 4) != 0
 	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'\uf72b', 119, 4) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'\uf729', 115, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'\uf72b', 119, 0) != 0
+	pump_appkit(mut editor, .key_down)
 	marked_path := os.join_path(project, 'batch-a.txt')
 	os.rm(marked_path)!
 	assert C.zp_test_post_key(c'\r', 36, 4) != 0

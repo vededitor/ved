@@ -805,6 +805,33 @@ fn check_file_picker_mark_review(root &string) ! {
 	assert editor.document().selected_text() == 'second\nthird\n'
 	println('editor integration: reordered marks retain their opening order and locations across Escape and F5')
 
+	open_picker(mut editor, './alpha.txt:2:3')
+	send(mut editor, tab, 0, '')
+	send(mut editor, `a`, control, '')
+	send(mut editor, 0, 0, './skip.txt:1:2')
+	send(mut editor, tab, 0, '')
+	send(mut editor, `a`, control, '')
+	send(mut editor, 0, 0, '${last}:2-3')
+	send(mut editor, tab, 0, '')
+	send(mut editor, tab, shift, '')
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, platform.key_home, platform.mod_alt, '')
+	send(mut editor, platform.key_home, platform.mod_alt, '')
+	// The range moved from last to first. Move the next mark to the end.
+	send(mut editor, platform.key_down, 0, '')
+	send(mut editor, platform.key_end, platform.mod_alt, '')
+	send(mut editor, platform.key_end, platform.mod_alt, '')
+	send(mut editor, platform.key_home, 0, '')
+	send(mut editor, enter, shift, '')
+	assert editor.document().path == os.real_path(last)
+	assert editor.document().selected_text() == 'second\nthird\n'
+	send(mut editor, enter, shift, '')
+	assert editor.document().path == os.real_path(skipped) && editor.document().cursor == 1
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(first)
+	assert editor.document().cursor == 'header\nse'.len
+	println('editor integration: Home and End select marks and Alt moves them to either end with locations')
+
 	retry := os.join_path(project, 'retry.txt')
 	os.write_file(retry, 'initial')!
 	open_picker(mut editor, './retry.txt:1:3')

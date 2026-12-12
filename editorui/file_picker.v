@@ -394,10 +394,9 @@ fn (mut picker FilePicker) add_matches(recent_only bool) {
 	}
 }
 
-fn (mut editor Editor) reorder_file_mark(delta int) {
+fn (mut editor Editor) reorder_file_mark(target int) {
 	source := editor.file_picker.review_selected
-	target := source + delta
-	if target < 0 || target >= editor.file_picker.marked.len { return }
+	if target == source || target < 0 || target >= editor.file_picker.marked.len { return }
 	moved := FileMark{
 		path: editor.file_picker.marked[source].path.clone()
 		location: editor.file_picker.marked[source].location

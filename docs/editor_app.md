@@ -838,8 +838,10 @@ Select a mark to see its last error in the status bar. **Failed** indicates
 an open error for a file that still exists, such as unsupported binary text.
 **F5** clears previous errors and checks the paths again.
 Press **Shift+Tab** to review the marked files and their saved locations.
-Use **Alt+Up** or **Alt+Down** (Option on macOS) to move the selected mark
-in the opening order. **Enter** opens the files from top to bottom.
+In review, **Home** and **End** select the first and last marks. Hold **Alt**
+(Option on macOS) with either key to move the selected mark to that end of
+the list. **Alt+Up** and **Alt+Down** move it one row at a time. **Enter**
+opens the files from top to bottom.
 Review shows **Missing** if a marked path disappeared and **Folder** if a
 directory replaced the file. A failed open or preview refreshes these labels
 automatically. After restoring a file, press **F5** to update its label or
