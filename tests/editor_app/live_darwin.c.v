@@ -220,6 +220,7 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 		['run@${fixture}:8:1', '8:1'],
 		['run@${fixture}:8', '8'],
 		['at App.Run() in ${fixture}:line 8', '8'],
+		['thrown in ${fixture} on line 8', '8'],
 		['@${base}:5:3', '5:3'],
 		['run@${base}.other:8:1', 'run@${base}.other:8:1'],
 		['at ${base}.other:8:1', 'at ${base}.other:8:1'],
@@ -464,6 +465,14 @@ fn check_live_copy_paths(directory &string) ! {
 
 	for pair in [
 		['./notes.txt:1-3', '1-3'],
+		['#0 ${active}(42): run()', '42'],
+		['#12  ./notes.txt(7): App->run()', '7'],
+		['  thrown in ${active} on line 12', '12'],
+		['#x notes.txt(7): run()', '#x notes.txt(7): run()'],
+		['#1 other.txt(7): run()', '#1 other.txt(7): run()'],
+		['#1 notes.txt(0): run()', '#1 notes.txt(0): run()'],
+		['thrown in notes.txt.old on line 7', 'thrown in notes.txt.old on line 7'],
+		['thrown in notes.txt on line 7x', 'thrown in notes.txt on line 7x'],
 		["\tfrom ${active}:42:in `run'", '42'],
 		["from ./notes.txt:5:in 'block in run'", '5'],
 		["notes.txt:7:in 'run': failed (RuntimeError)", '7'],

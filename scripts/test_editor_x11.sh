@@ -154,6 +154,8 @@ for reference in 'src/nested.txt:1:4' 'src/nested.txt#L1C4' './src/nested.txt:1:
     check_line_paste "$reference" '1:4'
 done
 check_line_paste 'at app.Main.run(src/nested.txt:12)' '12'
+check_line_paste '#0 src/nested.txt(7): run()' '7'
+check_line_paste '  thrown in src/nested.txt on line 12' '12'
 check_line_paste '   at App.Run() in src/nested.txt:line 42' '42'
 check_line_paste 'run@src/nested.txt:7' '7'
 check_line_paste '  File "src/nested.txt", line 1, in run' '1'

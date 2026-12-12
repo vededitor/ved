@@ -232,6 +232,20 @@ fn (editor &Editor) active_file_address(text &string) ?string {
 }
 
 fn (editor &Editor) stack_frame_address(text &string) ?string {
+	if text.starts_with('#') {
+		// PHP numbers its frames starting at #0. Leave #L fragments alone.
+		mut start := 1
+		for start < text.len && (*text)[start].is_digit() { start++ }
+		if start == 1 || start == text.len || (*text)[start] !in [` `, `\t`] { return none }
+		frame := (*text)[start..].trim_space()
+		length := editor.active_path_length(&frame) or { return none }
+		if length >= frame.len || frame[length] != `(` { return none }
+		return editorapp.parenthesized_line_address(&frame, length)
+	}
+	php_prefix := 'thrown in '
+	if text.starts_with(php_prefix) {
+		return editor.marked_stack_line_address(text, php_prefix.len, ' on line ')
+	}
 	if text.starts_with('at ') {
 		frame := (*text)[3..].trim_space()
 		if address := editor.stack_location_address(&frame) { return address }
@@ -267,8 +281,10 @@ fn (editor &Editor) dotnet_frame_address(frame &string) ?string {
 	close := frame.index(separator) or { return none }
 	open := frame.index_u8(`(`)
 	if open <= 0 || open >= close { return none }
-	start := close + separator.len
-	marker := ':line '
+	return editor.marked_stack_line_address(frame, close + separator.len, ':line ')
+}
+
+fn (editor &Editor) marked_stack_line_address(frame &string, start int, marker string) ?string {
 	end := frame.last_index(marker) or { return none }
 	if end <= start { return none }
 	path := (*frame)[start..end]
