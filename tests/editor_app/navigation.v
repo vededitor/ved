@@ -608,6 +608,7 @@ fn check_go_to_line_preview() ! {
 	check_line_address_drag()!
 	check_line_address_clicks()!
 	check_line_address_words()!
+	check_line_address_undo()!
 	check_line_prompt_error()!
 	check_go_to_line_extend_selection()!
 	check_navigation_at_wrap_boundary()!
@@ -1071,6 +1072,43 @@ fn check_line_address_words() ! {
 		assert editor.prompt == .none && editor.document().cursor == editor.document().offset_at(11, scenario + 1)
 	}
 	println('editor integration: Go to Line address word movement, selection and deletion preserve separators')
+}
+
+fn check_line_address_undo() ! {
+	mut editor := editorui.new_editor(editorapp.new_document('first\nsecond\nthird')!, platform.headless(480, 359)!, 480, 359)!
+	mod := $if macos { platform.mod_super } $else { platform.mod_control }
+	word := $if macos { platform.mod_alt } $else { platform.mod_control }
+	send(mut editor, 0, 0, 'x')
+	revision := editor.document().revision()
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '2:')
+	send(mut editor, platform.key_tab, 0, '')
+	editor.frame()!
+	completed := editor.window.pixel_checksum()!
+	send(mut editor, `z`, mod, '')
+	editor.frame()!
+	assert editor.window.pixel_checksum()! != completed
+	send(mut editor, `z`, mod | platform.mod_shift, '')
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == completed
+	send(mut editor, platform.key_backspace, word, '')
+	send(mut editor, `z`, mod, '')
+	send(mut editor, platform.key_left, platform.mod_shift, '')
+	send(mut editor, 0, 0, '4')
+	send(mut editor, `z`, mod, '')
+	// Undo restored the selected column. Replacing it discards redo.
+	send(mut editor, 0, 0, '3')
+	send(mut editor, `y`, mod, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().cursor == editor.document().offset_at(1, 2)
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, `z`, mod, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().cursor == editor.document().offset_at(1, 2)
+	assert editor.document().revision() == revision
+	send(mut editor, `z`, mod, '')
+	assert editor.document().text() == 'first\nsecond\nthird'
+	println('editor integration: Go to Line address undo and redo restore selections independently of document edits')
 }
 
 fn line_error_checksum(mut editor editorui.Editor) !u64 {

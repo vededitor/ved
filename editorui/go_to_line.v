@@ -110,6 +110,47 @@ struct LineDraftSelection implements Copy {
 	end    int
 }
 
+struct LinePromptEdit implements Owned {
+	text string
+	selection LineDraftSelection
+}
+
+fn (editor &Editor) line_prompt_selection() LineDraftSelection {
+	return LineDraftSelection{
+		cursor: editor.prompt_cursor
+		start: editor.prompt_selection_start
+		end: editor.prompt_selection_end
+	}
+}
+
+fn (editor &Editor) line_prompt_edit() LinePromptEdit {
+	return LinePromptEdit{ text: editor.prompt_text.clone(), selection: editor.line_prompt_selection() }
+}
+
+fn (mut editor Editor) record_line_edit() {
+	if editor.line_undo.len >= 50 { editor.line_undo.delete(0) }
+	editor.line_undo << editor.line_prompt_edit()
+	editor.line_redo = []LinePromptEdit{}
+}
+
+fn (mut editor Editor) undo_line_edit(redo bool) {
+	target := if redo {
+		if editor.line_redo.len == 0 { return }
+		editor.line_undo << editor.line_prompt_edit()
+		editor.line_redo.pop()
+	} else {
+		if editor.line_undo.len == 0 { return }
+		editor.line_redo << editor.line_prompt_edit()
+		editor.line_undo.pop()
+	}
+	editor.prompt_cursor = target.selection.cursor
+	editor.prompt_selection_start = target.selection.start
+	editor.prompt_selection_end = target.selection.end
+	editor.prompt_text = target.text
+	editor.prompt_text_changed()
+	editor.needs_redraw = true
+}
+
 fn (mut editor Editor) step_line_history(up bool) {
 	if editor.line_history.entries.len == 0 { return }
 	entering := editor.line_history_cursor.selection < 0
@@ -117,12 +158,9 @@ fn (mut editor Editor) step_line_history(up bool) {
 	defer { drop_owned(current) }
 	target := editor.line_history.step(mut editor.line_history_cursor, &current, up) or { return }
 	if entering {
-		editor.line_draft_selection = LineDraftSelection{
-			cursor: editor.prompt_cursor
-			start: editor.prompt_selection_start
-			end: editor.prompt_selection_end
-		}
+		editor.line_draft_selection = editor.line_prompt_selection()
 	}
+	if target != editor.prompt_text { editor.record_line_edit() }
 	editor.prompt_text = target
 	if editor.line_history_cursor.draft == none {
 		editor.line_history_cursor = QueryHistoryCursor{}

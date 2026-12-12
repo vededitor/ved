@@ -76,6 +76,10 @@ fn (mut editor Editor) cancel_prompt() {
 
 fn (mut editor Editor) dismiss_prompt() {
 	editor.clear_project_name_feedback()
+	if editor.prompt == .go_to_line {
+		editor.line_undo = []LinePromptEdit{}
+		editor.line_redo = []LinePromptEdit{}
+	}
 	if editor.prompt == .command_palette { editor.commands = FuzzyPicker{} }
 	if editor.is_tab_picker() { editor.tab_picker = FuzzyPicker{} }
 	if editor.prompt == .bookmark_picker { editor.bookmark_picker = BookmarkPicker{} }
@@ -178,6 +182,7 @@ fn (mut editor Editor) prompt_insert(text string) {
 	}
 	start := if editor.prompt_selection_end > 0 { editor.prompt_selection_start } else { editor.prompt_cursor }
 	end := if editor.prompt_selection_end > 0 { editor.prompt_selection_end } else { editor.prompt_cursor }
+	if editor.prompt == .go_to_line && (start != end || text.len > 0) { editor.record_line_edit() }
 	editor.prompt_text = editor.prompt_text[..start] + text + editor.prompt_text[end..]
 	editor.prompt_cursor = start + text.len
 	editor.prompt_selection_end = 0
@@ -409,19 +414,15 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		return
 	}
 	if editor.prompt == .go_to_line {
+		if control && key in [`z`, `y`] {
+			editor.undo_line_edit(shift || key == `y`)
+			return
+		}
 		plain := modifiers in [0, editorplatform.mod_shift]
 		by_word := word_modifier(modifiers)
 		if ((plain || by_word) && key in [editorplatform.key_left, editorplatform.key_right])
 			|| (plain && key in [editorplatform.key_home, editorplatform.key_end]) {
 			editor.move_line_prompt_cursor(key, shift, by_word)!
-			return
-		}
-		if by_word && key in [editorplatform.key_backspace, editorplatform.key_delete] {
-			if editor.prompt_selection_end == 0 {
-				arrow := if key == editorplatform.key_backspace { editorplatform.key_left } else { editorplatform.key_right }
-				editor.move_line_prompt_cursor(arrow, true, true)!
-			}
-			if editor.prompt_selection_end > 0 { editor.prompt_insert(''.to_owned()) }
 			return
 		}
 		if modifiers == 0 && key in [editorplatform.key_up, editorplatform.key_down] {
@@ -590,9 +591,14 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 			}
 			text := editor.prompt_text.clone()
 			direction := if key == editorplatform.key_backspace { -1 } else { 1 }
-			other := editor.window.cluster_boundary(&text, editor.prompt_cursor, direction)!
+			other := if editor.prompt == .go_to_line && word_modifier(modifiers) {
+				editor.line_word_target(&text, editor.prompt_cursor, direction, false)!
+			} else {
+				editor.window.cluster_boundary(&text, editor.prompt_cursor, direction)!
+			}
 			start := imin(other, editor.prompt_cursor)
 			end := imax(other, editor.prompt_cursor)
+			if editor.prompt == .go_to_line && start != end { editor.record_line_edit() }
 			editor.prompt_text = text[..start] + text[end..]
 			editor.prompt_cursor = start
 			editor.prompt_text_changed()

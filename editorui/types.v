@@ -221,6 +221,8 @@ mut:
 	line_history        QueryHistory
 	line_history_cursor QueryHistoryCursor
 	line_draft_selection LineDraftSelection
+	line_undo            []LinePromptEdit
+	line_redo            []LinePromptEdit
 	native_file_confirmation bool
 	pending_save_path string
 	paste_waiting     bool
