@@ -477,6 +477,13 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 			}
 		}
 		editorplatform.key_home {
+			if editor.prompt == .file_picker && modifiers == editorplatform.mod_alt
+				&& editor.prompt_text.len == 0 && !editor.file_picker.reviewing_marks {
+				if editor.file_picker.files.root != editor.file_picker.default_root {
+					editor.switch_file_picker_folder(editor.file_picker.default_root.clone()) or { editor.report(err.msg()) }
+				}
+				return
+			}
 			editor.prompt_cursor = 0
 			editor.prompt_selection_end = 0
 		}

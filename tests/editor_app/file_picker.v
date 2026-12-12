@@ -877,6 +877,42 @@ fn check_file_picker_folder_history(root &string) ! {
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.document().text() == 'restored'
 	println('editor integration: Find File skips unavailable history entries and retries restored folders')
+
+	// Return directly from outside the project, keeping the marked location.
+	open_picker(mut editor, 'src/')
+	send(mut editor, enter, 0, '')
+	send(mut editor, 0, 0, external.clone())
+	send(mut editor, enter, 0, '')
+	send(mut editor, 0, 0, './outer.txt:1:2')
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, platform.key_backspace, 0, '')
+	send(mut editor, platform.key_home, alt, '')
+	send(mut editor, 0, 0, './top.txt:1:3')
+	send(mut editor, enter, shift, '')
+	assert editor.prompt == .file_picker && editor.document().text() == 'top' && editor.document().cursor == 2
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, platform.key_backspace, 0, '')
+	send(mut editor, left, alt, '')
+	send(mut editor, 0, 0, './outer.txt:1:5')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'outer' && editor.document().cursor == 1
+
+	// Without a project, opening another file must not change the original default.
+	document := editorapp.open_document(os.join_path(project, 'top.txt'))!
+	mut standalone := editorui.new_editor(document, platform.headless(760, 420)!, 760, 420)!
+	open_picker(mut standalone, external.clone())
+	send(mut standalone, enter, 0, '')
+	send(mut standalone, 0, 0, './outer.txt')
+	send(mut standalone, enter, shift, '')
+	assert standalone.document().text() == 'outer'
+	send(mut standalone, `a`, platform.mod_control, '')
+	send(mut standalone, platform.key_backspace, 0, '')
+	send(mut standalone, platform.key_home, alt, '')
+	send(mut standalone, 0, 0, './top.txt')
+	send(mut standalone, enter, 0, '')
+	assert standalone.prompt == .none && standalone.document().text() == 'top'
+	println('editor integration: Alt+Home restores the default Find File folder and keeps marked locations')
 }
 
 fn check_file_picker_previews(root &string) ! {

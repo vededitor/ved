@@ -1984,6 +1984,18 @@ fn check_live_folder_search(directory &string) ! {
 	assert editor.prompt == .none && editor.document().path == os.real_path(outside)
 	assert editor.document().cursor == 2
 	println('editor integration: AppKit Find File navigates via Backspace and Option+Left/Right')
+
+	assert C.zp_test_post_key(c'p', 35, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	send(mut editor, 0, 0, 'src/')
+	send(mut editor, platform.key_enter, 0, '')
+	assert C.zp_test_post_key(c'\uf729', 115, 4) != 0
+	pump_appkit(mut editor, .key_down)
+	send(mut editor, 0, 0, './outside.txt:1:6')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(outside)
+	assert editor.document().cursor == 5
+	println('editor integration: AppKit Option+Home returns Find File to the project')
 }
 
 fn check_live_project_search_keeps_preview(directory &string) ! {

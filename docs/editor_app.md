@@ -854,7 +854,9 @@ in the current scope. Use `..` or `../` to move up one level. With files
 marked, use **Shift+Enter** to switch folders and keep the marks.
 With an empty query, press **Backspace** to move up one folder while
 keeping marked files. Backspace stops at the default search folder.
-To go above it, enter `../`.
+To go above it, enter `../`. With an empty query, **Alt+Home** (Option+Home
+on macOS) returns directly to the project root, or to the original file’s
+folder if no project is open. Marked files stay selected.
 With the query empty, **Alt+Left** and **Alt+Right** (Option on macOS)
 move back and forward through folders visited in this picker. Find File
 skips unavailable folders and remembers them in case they return. If no
@@ -1368,6 +1370,11 @@ Skipping unavailable folders in Find File history passed editor integration,
 live AppKit and Linux arm64 X11, ownership checks, and ASan/UBSan with
 upstream **V 0.5.3 f09cab2** at source revision
 `f09cab266aaa8b5a3f807b8b60b057d48004b7db`.
+
+Alt+Home in Find File passed integration, live AppKit, ownership checks,
+and ASan/UBSan with upstream **V 0.5.3 f09cab2** at source revision
+`f09cab266aaa8b5a3f807b8b60b057d48004b7db`. Linux arm64 X11 passed on
+rerun after the first run stopped in Recently Closed Tabs.
 
 Keep Preview Tab works from the Command Palette and the tab context menu.
 Editor integration, live AppKit and Linux arm64 X11, ownership checks, and

@@ -211,6 +211,18 @@ xdotool key --clearmodifiers ctrl+alt+shift+c
 wait_for_clipboard 'src/nested.txt'
 xdotool key --clearmodifiers Escape
 printf 'X11 application: Find File skips a deleted folder in history\n'
+xdotool key --clearmodifiers ctrl+p
+xdotool type --clearmodifiers --delay 15 'src/'
+xdotool key --clearmodifiers Return alt+Home
+xdotool type --clearmodifiers --delay 15 './src/zcomment.v'
+xdotool key --clearmodifiers ctrl+alt+shift+c
+wait_for_clipboard 'src/zcomment.v'
+xdotool key --clearmodifiers ctrl+a BackSpace alt+Left
+xdotool type --clearmodifiers --delay 15 './zcomment.v'
+xdotool key --clearmodifiers ctrl+alt+shift+c
+wait_for_clipboard 'zcomment.v'
+xdotool key --clearmodifiers Escape
+printf 'X11 application: Alt+Home returns Find File to the project and Back revisits the subfolder\n'
 xdotool key --clearmodifiers ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Copy File Location'
 xdotool key --clearmodifiers Return
