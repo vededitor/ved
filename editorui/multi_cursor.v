@@ -129,7 +129,10 @@ fn (mut editor Editor) multi_cursor_key(event &editorplatform.Event, key u64, mo
 	// on the newest selection.
 	if modifiers & (cmd | editorplatform.mod_control) != 0 {
 		if command := shortcut_command(key, shift) {
-			if command in commands_at_each_selection { return false }
+			// Tab commands leave the source buffer intact. Closing a tab must
+			// capture every selection before the buffer is removed.
+			if command in commands_at_each_selection
+				|| command in [.new_tab, .close_tab, .reopen_tab] { return false }
 		}
 	}
 	if key in [editorplatform.key_up, editorplatform.key_down] && modifiers & editorplatform.mod_alt != 0

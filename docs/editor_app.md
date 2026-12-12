@@ -319,8 +319,10 @@ The editor keeps up to 20 recently closed file tabs in the current window.
 Use **Reopen Closed Tab** to reopen the latest one, or run **Recently Closed
 Tabs** from the Command Palette to search the list by filename or path. Press
 Enter or click a result to reopen it. The editor reads the current file from
-disk and restores the tab's place, caret, selection, scroll position, soft
-wrap, line number settings, and Read-Only Mode. If the file is already open,
+disk and restores the tab's place, all carets and selections, scroll position,
+soft wrap, line number settings, and Read-Only Mode. If the file changed,
+the editor clamps each selection to the available lines and columns and
+merges overlapping selections. If the file is already open,
 the editor focuses its existing buffer. Use **Go Back** to return to your
 previous location after reopening a tab. If opening a result fails, the
 picker stays open so you can choose another tab.

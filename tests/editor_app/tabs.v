@@ -973,10 +973,50 @@ fn check_reopen_closed_tabs(root &string) ! {
 	assert editor.document().text() == 'third'
 	println('editor integration: reopened file tabs, tab order, restored selection and wrap, and discarded edits passed')
 	check_reopen_closed_tab_viewport(root)!
+	check_reopen_closed_selections(root)!
 	check_reopen_read_only_tab(root)!
 	check_reopen_closed_tab_search(root)!
 	check_reopen_closed_tab_bookmarks(root)!
 	check_open_restores_recent_tab(root)!
+}
+
+fn check_reopen_closed_selections(root &string) ! {
+	path := os.join_path(*root, 'reopen-selections.txt')
+	os.write_file(path, 'first\nsecond\nthird')!
+	mut doc := editorapp.open_document(path.clone())!
+	ranges := [
+		editorapp.SelectionState{ anchor: doc.offset_at(2, 4), cursor: doc.offset_at(2, 4), id: 1 },
+		editorapp.SelectionState{ anchor: doc.offset_at(1, 1), cursor: doc.offset_at(1, 5), id: 2 },
+		editorapp.SelectionState{ anchor: doc.offset_at(0, 4), cursor: doc.offset_at(0, 1), id: 3 },
+	]
+	doc.set_selections(&ranges)
+	mut editor := editorui.new_editor(doc, platform.headless(480, 359)!, 480, 359)!
+	send(mut editor, `n`, platform.mod_control, '')
+	previous_tab(mut editor)
+	send(mut editor, `w`, platform.mod_control, '')
+	assert editor.document().path.len == 0
+	os.write_file(path, '文🙂abc\néxy\nlast')!
+	send(mut editor, `t`, platform.mod_control | platform.mod_shift, '')
+	assert editor.document().selected_text() == '🙂ab'
+	assert editor.document().cursor < editor.document().anchor
+	restored := editor.document().selections()
+	assert restored.len == 3 && restored[0].id == 3
+	assert restored[1].anchor == editor.document().offset_at(1, 1)
+	assert restored[1].cursor == editor.document().line_end(1)
+	assert restored[2].cursor == editor.document().len() && restored[2].anchor == restored[2].cursor
+	send(mut editor, `w`, platform.mod_control, '')
+	editor.open_path(path.clone())!
+	assert editor.document().selections() == restored
+	send(mut editor, `w`, platform.mod_control, '')
+	os.write_file(path, '文🙂abc\néxy')!
+	open_command_palette(mut editor, 'Recently Closed Tabs')
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().selection_count() == 2 && editor.document().selected_text() == '🙂ab'
+	send(mut editor, `w`, platform.mod_control, '')
+	editor.open_path(path + ':2:2')!
+	assert editor.document().selection_count() == 1 && editor.document().cursor == editor.document().offset_at(1, 1)
+	println('editor integration: reopening restores multiple directed selections across Unicode edits and honors explicit locations')
 }
 
 fn check_reopen_closed_tab_viewport(root &string) ! {

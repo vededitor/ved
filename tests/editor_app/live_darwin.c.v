@@ -563,6 +563,13 @@ fn check_live_copy_paths(directory &string) ! {
 	assert line_links.contains('/caret%20%231.txt#L1\nfile://') && line_links.ends_with('/caret%20%231.txt#L2')
 	assert editor.document().selections() == before
 	println('editor integration: AppKit copies file locations and links for every selected line')
+	assert C.zp_test_post_key(c'w', 13, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().path != caret_file
+	assert C.zp_test_post_key(c't', 17, 3) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().path == caret_file && editor.document().selections() == before
+	println('editor integration: AppKit Cmd+W and Cmd+Shift+T preserve all carets')
 }
 
 fn check_live_reveal_in_finder(directory &string) ! {

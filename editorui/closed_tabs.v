@@ -5,14 +5,19 @@ import editorapp
 
 const closed_tab_limit = 20
 
+struct ClosedSelection implements Copy {
+	id     int
+	cursor editorapp.Position
+	anchor editorapp.Position
+}
+
 // Retain tab metadata only. Reopening a tab reads its current
 // file, including when the user discarded changes before closing it.
 struct ClosedFileTab implements Owned {
 mut:
 	path              string
 	index             int
-	cursor            editorapp.Position
-	anchor            editorapp.Position
+	selections        []ClosedSelection
 	bookmarks         map[int]string
 	search_query      string
 	search_options    editorapp.SearchOptions
@@ -32,11 +37,18 @@ fn (mut editor Editor) remember_closed_tab(index int) {
 	// Keyboard events can close a tab before a pending caret reveal is drawn.
 	if index == editor.active_tab && editor.follow_cursor { editor.ensure_visible() or {} }
 	tab := &editor.tabs[index]
+	mut selections := []ClosedSelection{cap: tab.document.selection_count()}
+	for selection in tab.document.selections() {
+		selections << ClosedSelection{
+			id: selection.id
+			cursor: tab.document.position(selection.cursor)
+			anchor: tab.document.position(selection.anchor)
+		}
+	}
 	closed := ClosedFileTab{
 		path:              tab.document.path.clone()
 		index:             index
-		cursor:            tab.document.position(tab.document.cursor)
-		anchor:            tab.document.position(tab.document.anchor)
+		selections:        selections
 		bookmarks:         tab.document.bookmark_labels()
 		search_query:      tab.search_query.clone()
 		search_options:    tab.search_options
@@ -114,9 +126,19 @@ fn (closed &ClosedFileTab) read_tab() !Tab {
 
 fn (closed &ClosedFileTab) restore_tab(opened editorapp.Document) Tab {
 	mut document := opened
-	anchor := document.offset_at(closed.anchor.row, closed.anchor.column)
-	cursor := document.offset_at(closed.cursor.row, closed.cursor.column)
-	document.select_range(anchor, cursor)
+	mut selections := []editorapp.SelectionState{cap: closed.selections.len}
+	for saved in closed.selections {
+		selections << editorapp.SelectionState{
+			id: saved.id
+			cursor: document.offset_at(saved.cursor.row, saved.cursor.column)
+			anchor: document.offset_at(saved.anchor.row, saved.anchor.column)
+		}
+	}
+	if selections.len == 1 {
+		document.select_range(selections[0].anchor, selections[0].cursor)
+	} else {
+		document.set_selections(&selections)
+	}
 	document.restore_bookmarks(&closed.bookmarks)
 	document.read_only = closed.read_only
 	return Tab{
