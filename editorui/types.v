@@ -217,6 +217,7 @@ mut:
 	project_name_feedback ProjectNameFeedback
 	project_name_feedback_bounds ?editorplatform.Rect
 	line_prompt_frame ?editorplatform.Rect
+	line_prompt_invalid bool
 	native_file_confirmation bool
 	pending_save_path string
 	paste_waiting     bool

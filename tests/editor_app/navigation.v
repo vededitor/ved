@@ -592,6 +592,7 @@ fn check_go_to_line_preview() ! {
 	check_go_to_line_clamped_preview()!
 	check_go_to_line_relative_columns()!
 	check_go_to_line_current_column()!
+	check_line_prompt_error()!
 	check_go_to_line_extend_selection()!
 	check_navigation_at_wrap_boundary()!
 	check_go_to_line_wrapped_last_page()!
@@ -787,6 +788,34 @@ fn check_go_to_line_relative_columns() ! {
 		send(mut editor, platform.key_escape, 0, '')
 	}
 	println('editor integration: relative Go to Line previews and accepts Unicode columns and rejects invalid columns')
+}
+
+fn line_error_checksum(mut editor editorui.Editor) !u64 {
+	editor.frame()!
+	// Exclude the separate status bar message.
+	editor.window.fill_rect(platform.Rect{ x: 0, y: 280, width: 480, height: 79 }, platform.Color{})!
+	return editor.window.pixel_checksum()!
+}
+
+fn check_line_prompt_error() ! {
+	mut editor := editorui.new_editor(editorapp.new_document('first\nsecond')!, platform.headless(480, 359)!, 480, 359)!
+	empty := line_preview_checksum(mut editor, '', 115, false)!
+	for modifiers in [u32(0), platform.mod_shift] {
+		send(mut editor, `l`, platform.mod_control, '')
+		send(mut editor, 0, 0, ':0')
+		hint := line_error_checksum(mut editor)!
+		send(mut editor, platform.key_enter, modifiers, '')
+		assert editor.prompt == .go_to_line && editor.document().cursor == 0
+		assert line_error_checksum(mut editor)! != hint
+		// Return to the same input to isolate the change in feedback.
+		send(mut editor, platform.key_backspace, 0, '')
+		send(mut editor, 0, 0, '0')
+		assert editor.status == '' && line_error_checksum(mut editor)! == hint
+		send(mut editor, platform.key_enter, modifiers, '')
+		send(mut editor, platform.key_escape, 0, '')
+		assert line_preview_checksum(mut editor, '', 115, false)! == empty
+	}
+	println('editor integration: Go to Line clears inline address errors on edit and reopen')
 }
 
 fn check_go_to_line_current_column() ! {

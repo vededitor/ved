@@ -47,6 +47,7 @@ fn (mut editor Editor) submit_line_prompt(extend bool) {
 	}
 	cursor := editor.document().position(editor.document().cursor)
 	query := editor.line_query(cursor) or {
+		editor.line_prompt_invalid = true
 		editor.report('Enter a positive line number, line:column, :column, ascending first-last range, or relative offset.')
 		return
 	}
@@ -254,7 +255,16 @@ fn (mut editor Editor) press_line_prompt(x f64, y f64) ! {
 // Zed's help calls a column a character.
 const line_unit = $if macos { 'character' } $else { 'column' }
 
+fn (editor &Editor) line_prompt_help_color() editorplatform.Color {
+	return if editor.line_prompt_invalid { editor.theme.error_color } else { editor.theme.muted }
+}
+
 fn (editor &Editor) line_prompt_help(cursor editorapp.Position, preview ?LinePreview) string {
+	if editor.line_prompt_invalid {
+		if editor.prompt_text.contains(':') { return 'Invalid address. Try 12:3, :3, or +5:3.' }
+		if editor.prompt_text.index_u8(`-`) > 0 { return 'Use an ascending line range like 12-15.' }
+		return 'Invalid address. Try 12, +5, or -3.'
+	}
 	if target := preview {
 		line := target.line.row + 1
 		if target.selects_range {
@@ -307,7 +317,7 @@ fn (mut editor Editor) draw_line_prompt(cursor editorapp.Position, preview ?Line
 	editor.draw_prompt_input(line_prompt_input(bounds), editor.font_size, &placeholder)!
 	help := editor.line_prompt_help(cursor, preview)
 	defer { drop_owned(help) }
-	editor.window.draw_ui_text(&help, bounds.x + 8, bounds.y + 39, 14, editor.theme.muted)!
+	editor.window.draw_ui_text(&help, bounds.x + 8, bounds.y + 39, 14, editor.line_prompt_help_color())!
 	editor.window.pop_clip()!
 	editor.line_prompt_frame = bounds
 }

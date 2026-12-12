@@ -11,6 +11,7 @@ fn (mut editor Editor) begin_prompt(kind PromptKind, text string) {
 	editor.cancel_paste()
 	editor.clear_project_name_feedback()
 	editor.prompt = kind
+	editor.line_prompt_invalid = false
 	editor.prompt_text = text
 	editor.prompt_cursor = editor.prompt_text.len
 	editor.prompt_selection_start = 0
@@ -202,6 +203,10 @@ fn (mut editor Editor) prompt_text_changed() {
 			}
 		}
 		.go_to_line {
+			if editor.line_prompt_invalid {
+				editor.line_prompt_invalid = false
+				editor.status = ''
+			}
 			// Zed's preview autoscrolls to the line, which counts as a scroll:
 			// the scrollbar shows for a second.
 			$if macos {

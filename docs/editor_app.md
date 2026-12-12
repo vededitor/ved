@@ -415,7 +415,8 @@ where possible, including with soft wrap. Press Enter to jump. For a single
 destination, press Shift+Enter to select from the caret or extend an existing
 selection from its anchor. Press Escape or click outside the dialog to restore
 the original view. Use **Go Back** to return to the earlier caret and selection
-after a jump.
+after a jump. If you submit an invalid address, the dialog stays open and
+shows examples below the input. Editing the address clears the error.
 
 With multiple carets, the empty dialog shows the caret count and examples
 of how to move each caret or merge them. These hints stay visible until

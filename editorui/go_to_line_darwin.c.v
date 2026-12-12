@@ -28,7 +28,7 @@ fn (mut editor Editor) draw_zed_line_prompt(bounds editorplatform.Rect, cursor e
 	defer { drop_owned(help) }
 	metrics := editor.window.measure_ui_text(&help, 14)!
 	label_top := input.y + input.height + 1 + 4 + zed_text_offset(zed_label_line_height, metrics.height)
-	editor.window.draw_ui_text(&help, input.x + 8, label_top, 14, editor.theme.muted)!
+	editor.window.draw_ui_text(&help, input.x + 8, label_top, 14, editor.line_prompt_help_color())!
 	editor.window.pop_clip()!
 	editor.line_prompt_frame = bounds
 }
