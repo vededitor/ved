@@ -226,6 +226,39 @@ fn check_open_selected_file(root &string) ! {
 	assert editor.document().path == os.real_path(source) && editor.document().selected_text() == 'missing.txt'
 	assert editor.document().text() == text && !os.exists(os.join_path(folder, 'missing.txt'))
 	println('editor integration: opening selected paths resolves positioned references, reuses dirty tabs, and handles missing files')
+
+	for action in ['Open Selected File', 'Open File at Caret'] {
+		mut doc := editorapp.open_document(source.clone())!
+		refs := [
+			editorapp.SelectionState{ anchor: doc.line_end(1), cursor: doc.line_start(1), id: 1 },
+			editorapp.SelectionState{ anchor: doc.line_end(0), cursor: 0, id: 2 },
+		]
+		doc.set_selections(&refs)
+		mut batch := editorui.new_editor(doc, platform.headless(480, 359)!, 480, 359)!
+		batch.open_path(project.clone())!
+		batch.open_path(source.clone())!
+		open_command_palette(mut batch, action.clone())
+		send(mut batch, platform.key_enter, 0, '')
+		assert batch.document().path == os.real_path(root_file) && batch.document().cursor == 'first\n'.len, batch.status
+		send(mut batch, `[`, platform.mod_control | platform.mod_alt, '')
+		assert batch.document().path == os.real_path(target)
+		assert batch.document().position(batch.document().cursor) == editorapp.Position{ row: 1, column: 2 }
+		send(mut batch, `[`, platform.mod_control | platform.mod_alt, '')
+		assert batch.document().path == os.real_path(source)
+
+		mut invalid := editorapp.open_document(source.clone())!
+		bad_refs := [
+			refs[1],
+			editorapp.SelectionState{ anchor: invalid.line_end(2), cursor: invalid.line_start(2), id: 3 },
+		]
+		invalid.set_selections(&bad_refs)
+		mut failed := editorui.new_editor(invalid, platform.headless(480, 359)!, 480, 359)!
+		open_command_palette(mut failed, action.clone())
+		send(mut failed, platform.key_enter, 0, '')
+		assert failed.status.contains('2:') && failed.document().path == os.real_path(source), failed.status
+		assert failed.document().selections() == bad_refs
+	}
+	println('editor integration: multiple references resolve before opening and Go Back retraces them in order')
 }
 
 fn check_local_file_urls(root &string) ! {

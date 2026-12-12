@@ -86,19 +86,11 @@ fn (mut editor Editor) open_typed_path(path string) ! {
 	editor.open_path('${base}${os.path_separator}${path}')!
 }
 
-fn (mut editor Editor) open_selected_file() ! {
-	document := editor.document()
-	selected_path := document.selected_text()
-	defer { drop_owned(selected_path) }
-	target := editorapp.resolve_selected_file(&selected_path, &document.path, &editor.project.tree.root)!
-	location := target.location
-	editor.open_file(target.path, false, location)!
-}
-
-fn (mut editor Editor) open_file_at_caret() ! {
-	target := editor.document().file_at_caret(&editor.project.tree.root)!
-	location := target.location
-	editor.open_file(target.path, false, location)!
+fn (mut editor Editor) open_file_references(at_caret bool) ! {
+	targets := editor.document().file_references(&editor.project.tree.root, at_caret)!
+	for target in targets {
+		editor.open_file(target.path.clone(), false, target.location)!
+	}
 }
 
 fn (mut editor Editor) open_file(target string, allow_new bool, location ?editorapp.FileLocation) ! {

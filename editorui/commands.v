@@ -268,12 +268,8 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			return
 		}
 		.open_path_text { editor.begin_prompt(.open, ''.to_owned()) }
-		.open_selected_file {
-			editor.open_selected_file() or { editor.report(err.msg()) }
-			return
-		}
-		.open_file_at_caret {
-			editor.open_file_at_caret() or { editor.report(err.msg()) }
+		.open_selected_file, .open_file_at_caret {
+			editor.open_file_references(command == .open_file_at_caret) or { editor.report(err.msg()) }
 			return
 		}
 		.open_document_context_menu {

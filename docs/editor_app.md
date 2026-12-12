@@ -519,6 +519,12 @@ reuses an open tab and records the jump for **Go Back**.
 It accepts a bare path such as `src/main.v:12:3`, a path between Markdown link
 parentheses, or a path with spaces enclosed in quotes or backticks.
 
+With multiple selections, **Open Selected File** follows one path per
+selection. **Open File at Caret** follows the path at each caret. Both
+commands resolve all paths from the source document before opening files
+in document order. An unresolved reference stops the command before any
+tab opens. The last file becomes active. Use **Go Back** to retrace the jumps.
+
 Local `file://` URLs such as `file:///tmp/guide%20notes.txt` work from the
 command line, **Open or Create by Path**, **Open Selected File**, and **Open
 File at Caret**. The editor decodes the path and accepts `localhost`. Add

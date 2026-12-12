@@ -126,10 +126,14 @@ pub fn unquote_file_reference(reference &string) ?string {
 }
 
 pub fn (d &Document) file_at_caret(project_root &string) !OpenTarget {
-	row := d.position(d.cursor).row
+	return d.file_at_offset(d.cursor, project_root)
+}
+
+fn (d &Document) file_at_offset(offset int, project_root &string) !OpenTarget {
+	row := d.position(offset).row
 	line := d.line(row)
 	defer { drop_owned(line) }
-	column := d.cursor - d.line_start(row)
+	column := offset - d.line_start(row)
 	mut quotes := []QuotedRange{}
 	defer { drop_owned(quotes) }
 	scan_plain_quotes(&line, 0, mut quotes)
@@ -150,6 +154,30 @@ pub fn (d &Document) file_at_caret(project_root &string) !OpenTarget {
 		}
 	}
 	return error('No existing file path at the caret.')
+}
+
+// Resolve against the source document before any target can change the active tab.
+pub fn (d &Document) file_references(project_root &string, at_caret bool) ![]OpenTarget {
+	mut targets := []OpenTarget{cap: d.selection_count()}
+	for index, selection in d.selections() {
+		if at_caret {
+			target := d.file_at_offset(selection.cursor, project_root) or {
+				if !d.has_other_selections() { return err }
+				return error('Caret ${index + 1}: ${err.msg()}')
+			}
+			targets << target
+		} else {
+			range := selection.range()
+			text := d.text_range(range.start, range.end)
+			defer { drop_owned(text) }
+			target := resolve_selected_file(&text, &d.path, project_root) or {
+				if !d.has_other_selections() { return err }
+				return error('Selection ${index + 1}: ${err.msg()}')
+			}
+			targets << target
+		}
+	}
+	return targets
 }
 
 fn (d &Document) file_reference(line &string, range SelectionRange, project_root &string) ?OpenTarget {
