@@ -44,8 +44,9 @@ pub fn (mut editor Editor) frame() ! {
 		height: editor.text_view_height()
 	}
 	cursor := editor.tabs[active].document.position(editor.tabs[active].document.cursor)
+	mut other_targets := map[int]int{}
 	preview := if editor.prompt == .go_to_line {
-		if query := editor.line_query(cursor) { ?LinePreview(editor.line_preview(&query)!) } else { none }
+		if query := editor.line_query(cursor) { ?LinePreview(editor.line_preview(&query, mut other_targets)!) } else { none }
 	} else if editor.prompt == .file_symbol_picker {
 		$if macos {
 			if editor.zed_outline_previewing() { ?LinePreview(editor.zed_outline_preview()!) } else { none }
@@ -122,7 +123,9 @@ pub fn (mut editor Editor) frame() ! {
 	show_active_line := editor.theme.active_line.a > 0 && active_rows.len > 0
 	if preview != none || show_active_line {
 		for index, line in lines {
-			is_preview := if target := preview { line.row >= target.line.row && line.row <= target.last_row } else { false }
+			is_preview := if target := preview {
+				(line.row >= target.line.row && line.row <= target.last_row) || line.row in other_targets
+			} else { false }
 			if !is_preview && (!show_active_line || line.row !in active_rows) { continue }
 			y := viewport.y + f64(index) * editor.line_height
 			editor.window.fill_rect(editorplatform.Rect{
@@ -238,6 +241,11 @@ pub fn (mut editor Editor) frame() ! {
 				rect := editorplatform.Rect{ x: x, y: y, width: 2, height: caret_height }
 				editor.window.fill_rect(rect, editor.theme.accent)!
 				if preview != none { preview_caret = rect }
+			} else if offset := other_targets[line.row] {
+				if offset >= start && (offset < end || (offset == end && line.end == line.line_end)) {
+					x := editor.display_caret_x(&text, offset - start, scroll_x)!
+					editor.window.fill_rect(editorplatform.Rect{ x: x, y: y, width: 2, height: caret_height }, editor.theme.accent)!
+				}
 			}
 		}
 		if target := editor.text_drag.target {

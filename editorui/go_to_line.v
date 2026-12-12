@@ -88,11 +88,20 @@ struct LinePreview implements Copy {
 	selects_range bool
 }
 
-fn (mut editor Editor) line_preview(query &LineQuery) !LinePreview {
+fn (mut editor Editor) line_preview(query &LineQuery, mut other_targets map[int]int) !LinePreview {
 	active := editor.active_tab
 	document := &editor.tabs[active].document
 	location := &query.location
 	row, last_row := location_rows(location, document.line_count() - 1)
+	if delta := query.row_delta {
+		// All destinations on the same logical row share the requested column.
+		for selection in document.other_selections() {
+			other := shifted_line(document.position(selection.cursor).row, delta, document.line_count())
+			if other != row && other !in other_targets {
+				other_targets[other] = location_offset(document, other, location.column)
+			}
+		}
+	}
 	offset := location_offset(document, row, location.column)
 	line_offset := offset - document.line_start(row)
 	line := editor.display_line(row, line_offset)!

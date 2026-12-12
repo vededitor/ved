@@ -417,7 +417,8 @@ selection from its anchor. Press Escape or click outside the dialog to restore
 the original view. Use **Go Back** to return to the earlier caret and selection
 after a jump.
 
-With multiple carets, the preview follows the newest caret. Relative
+With multiple carets, the preview scrolls to the newest caret’s destination
+and highlights all visible destination lines. Relative
 addresses such as `+2:3` and column-only addresses such as `:5` move each
 caret from its own line. Shift+Enter extends each selection from its anchor.
 Overlapping selections merge. Absolute addresses and line ranges produce

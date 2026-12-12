@@ -404,6 +404,7 @@ fn check_line_navigation(root &string) ! {
 }
 
 fn check_go_to_line_multiple_carets() ! {
+	check_multiple_line_previews()!
 	mut doc := editorapp.new_document('alpha\n文🙂end\nthird\nx')!
 	original := [
 		editorapp.SelectionState{ id: 1, anchor: 0, cursor: 2 },
@@ -443,6 +444,26 @@ fn check_go_to_line_multiple_carets() ! {
 	send(mut editor, `[`, history, '')
 	assert editor.document().selections() == columns
 	println('editor integration: Go to Line moves and extends each caret and restores all selections on Back')
+}
+
+fn check_multiple_line_previews() ! {
+	mut doc := editorapp.new_document('start\n' + '文🙂end\n'.repeat(13))!
+	selections := [
+		editorapp.SelectionState{ id: 2, anchor: 1, cursor: 0 },
+		editorapp.SelectionState{ id: 1, anchor: doc.line_end(10), cursor: doc.line_start(10) },
+	]
+	doc.set_selections(&selections)
+	mut editor := editorui.new_editor(doc, platform.headless(480, 459)!, 480, 459)!
+	// The primary destination stays the same. Mask the prompt so only the
+	// extra destination in the document distinguishes the two previews.
+	top := platform.Rect{ x: 0, y: 0, width: 480, height: 240 }
+	for pair in [['+1:3', '2:3'], [':3', '1:3']] {
+		relative := line_preview_checksum(mut editor, pair[0].clone(), 80, true, top)!
+		absolute := line_preview_checksum(mut editor, pair[1].clone(), 80, true, top)!
+		assert relative != absolute
+		assert editor.document().selections() == selections
+	}
+	println('editor integration: Go to Line previews secondary destinations without moving the selections')
 }
 
 fn check_go_to_line_preview() ! {
