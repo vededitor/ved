@@ -237,6 +237,7 @@ fn check_open_selected_file(root &string) ! {
 		mut batch := editorui.new_editor(doc, platform.headless(480, 359)!, 480, 359)!
 		batch.open_path(project.clone())!
 		batch.open_path(source.clone())!
+		before := batch.document().selections()
 		open_command_palette(mut batch, action.clone())
 		send(mut batch, platform.key_enter, 0, '')
 		assert batch.document().path == os.real_path(root_file) && batch.document().cursor == 'first\n'.len, batch.status
@@ -245,6 +246,30 @@ fn check_open_selected_file(root &string) ! {
 		assert batch.document().position(batch.document().cursor) == editorapp.Position{ row: 1, column: 2 }
 		send(mut batch, `[`, platform.mod_control | platform.mod_alt, '')
 		assert batch.document().path == os.real_path(source)
+		assert batch.document().selections() == before && batch.document().cursor == 0
+		send(mut batch, `]`, platform.mod_control | platform.mod_alt, '')
+		assert batch.document().path == os.real_path(target)
+		previous_tab(mut batch)
+		assert batch.document().path == os.real_path(source)
+		send(mut batch, `w`, platform.mod_control, '')
+		send(mut batch, `[`, platform.mod_control | platform.mod_alt, '')
+		assert batch.document().path == os.real_path(source)
+		assert batch.document().selections() == before && batch.document().cursor == 0
+
+		open_command_palette(mut batch, 'Save Location')
+		send(mut batch, platform.key_enter, 0, '')
+		batch.go_to_location(editorapp.FileLocation{ line: 1 })
+		send(mut batch, 0, 0, 'new ')
+		send(mut batch, `[`, platform.mod_control | platform.mod_alt, '')
+		shifted := batch.document().selections()
+		assert shifted.len == before.len
+		for i, selection in shifted {
+			assert selection.anchor == before[i].anchor + 4 && selection.cursor == before[i].cursor + 4
+		}
+		send(mut batch, `]`, platform.mod_control | platform.mod_alt, '')
+		assert batch.document().selection_count() == 1 && batch.document().cursor == 4
+		send(mut batch, `[`, platform.mod_control | platform.mod_alt, '')
+		assert batch.document().selections() == shifted
 
 		mut invalid := editorapp.open_document(source.clone())!
 		bad_refs := [

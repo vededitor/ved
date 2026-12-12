@@ -436,7 +436,7 @@ and the locations follow their text as later edits shift it. Undo removes the
 undone change from these stops, and Redo restores it. Disk reloads and line
 ending changes leave the list of edit locations in place.
 
-**Go Back** and **Go Forward** restore the caret, selection, and scroll position
+**Go Back** and **Go Forward** restore all carets, selections, and the scroll position
 after file opens, line jumps, bracket jumps, bookmark jumps, and project search
 results. Both ends of a selection and the top visible row follow edits in open
 tabs. The caret returns to its original side of a soft wrap when that boundary
