@@ -235,6 +235,7 @@ fn (editor &Editor) stack_frame_address(text &string) ?string {
 	if text.starts_with('at ') {
 		frame := (*text)[3..].trim_space()
 		if address := editor.stack_location_address(&frame) { return address }
+		if address := editor.dotnet_frame_address(&frame) { return address }
 		if frame.ends_with(')') {
 			open := frame.index_u8(`(`)
 			if open < 0 { return none }
@@ -257,6 +258,27 @@ fn (editor &Editor) stack_frame_address(text &string) ?string {
 	}
 	location := (*text)[separator + 1..]
 	return editor.stack_location_address(&location)
+}
+
+// .NET separates the method signature from its source path with ") in ".
+// Read the final line marker so spaces and colons in the path stay intact.
+fn (editor &Editor) dotnet_frame_address(frame &string) ?string {
+	separator := ') in '
+	close := frame.index(separator) or { return none }
+	open := frame.index_u8(`(`)
+	if open <= 0 || open >= close { return none }
+	start := close + separator.len
+	marker := ':line '
+	end := frame.last_index(marker) or { return none }
+	if end <= start { return none }
+	path := (*frame)[start..end]
+	if !editor.stack_path_matches(&path) { return none }
+	line := (*frame)[end + marker.len..]
+	for ch in line {
+		if !ch.is_digit() { return none }
+	}
+	if editorapp.parse_line_location(&line) == none { return none }
+	return line
 }
 
 // Try path:line before path:line:column so a numeric suffix on the

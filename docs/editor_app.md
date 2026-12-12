@@ -462,6 +462,8 @@ recognizes `run@src/main.js:12:3` and anonymous frames like
 The column is optional in these frames. For example, `run@src/main.js:12`
 becomes `12`. You can also paste `at Main.run(Main.java:12)` when
 `Main.java` is the active file’s project-relative path.
+For a .NET stack trace, paste a frame such as
+`at App.Run() in src/Program.cs:line 42` to jump to line 42.
 Go to Line also accepts parenthesized locations such as `src/main.v(12)`,
 `src/main.v(12,3)`, and `src/main.v(12:3)`.
 References to other files stay as text. Go to Line never switches files.
