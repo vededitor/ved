@@ -424,6 +424,11 @@ the original view. Use **Go Back** to return to the earlier caret and selection
 after a jump. If you submit an invalid address, the dialog stays open and
 shows examples below the input. Editing the address clears the error.
 
+Press Up or Down to browse the last 50 confirmed addresses in this window.
+Consecutive repeats count once. Down past the newest entry restores what
+you were typing. Recalled offsets apply to the current carets. Browsing
+previews the jump without moving the carets until you confirm.
+
 With multiple carets, the empty dialog shows the caret count and examples
 of how to move each caret or merge them. These hints stay visible until
 you enter a valid address. The preview and jump keep all destination rows in

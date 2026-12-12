@@ -69,6 +69,32 @@ fn (mut editor Editor) complete_line_prompt() {
 	}
 }
 
+fn (mut editor Editor) step_line_history(up bool) {
+	current := editor.prompt_text.clone()
+	defer { drop_owned(current) }
+	target := editor.line_history.step(mut editor.line_history_cursor, &current, up) or { return }
+	// Once Down restores the draft, Up should start at the newest entry again.
+	if editor.line_history_cursor.draft == none { editor.line_history_cursor = QueryHistoryCursor{} }
+	editor.prompt_text = target
+	editor.prompt_cursor = editor.prompt_text.len
+	editor.prompt_selection_start = 0
+	editor.prompt_selection_end = 0
+	editor.refresh_line_prompt()
+	editor.needs_redraw = true
+}
+
+fn (mut editor Editor) refresh_line_prompt() {
+	if editor.line_prompt_invalid {
+		editor.line_prompt_invalid = false
+		editor.status = ''
+	}
+	// Preview autoscroll briefly shows the macOS scrollbars.
+	$if macos {
+		cursor := editor.document().position(editor.document().cursor)
+		if _ := editor.line_query(cursor) { editor.show_scrollbars() }
+	}
+}
+
 fn (mut editor Editor) submit_line_prompt(extend bool) {
 	if editor.prompt_text.len == 0 {
 		editor.dismiss_prompt()
@@ -80,6 +106,9 @@ fn (mut editor Editor) submit_line_prompt(extend bool) {
 		editor.line_prompt_invalid = true
 		editor.report('Enter a positive line number, line:column, :column, ascending first-last range, or relative offset.')
 		return
+	}
+	if editor.line_history.entries.len == 0 || editor.line_history.entries.last() != editor.prompt_text {
+		editor.line_history.add(mut editor.line_history_cursor, editor.prompt_text.clone())
 	}
 	origin := editor.navigation_location()
 	editor.dismiss_prompt()

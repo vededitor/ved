@@ -12,6 +12,7 @@ fn (mut editor Editor) begin_prompt(kind PromptKind, text string) {
 	editor.clear_project_name_feedback()
 	editor.prompt = kind
 	editor.line_prompt_invalid = false
+	if kind == .go_to_line { editor.line_history_cursor = QueryHistoryCursor{} }
 	editor.prompt_text = text
 	editor.prompt_cursor = editor.prompt_text.len
 	editor.prompt_selection_start = 0
@@ -203,16 +204,8 @@ fn (mut editor Editor) prompt_text_changed() {
 			}
 		}
 		.go_to_line {
-			if editor.line_prompt_invalid {
-				editor.line_prompt_invalid = false
-				editor.status = ''
-			}
-			// Zed's preview autoscrolls to the line, which counts as a scroll:
-			// the scrollbar shows for a second.
-			$if macos {
-				cursor := editor.document().position(editor.document().cursor)
-				if _ := editor.line_query(cursor) { editor.show_scrollbars() }
-			}
+			editor.line_history_cursor = QueryHistoryCursor{}
+			editor.refresh_line_prompt()
 		}
 		else {}
 	}
@@ -413,6 +406,10 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		editor.cancel_prompt()
 		editor.key_down(event)!
 		editor.search_bar_handoff = ''
+		return
+	}
+	if editor.prompt == .go_to_line && modifiers == 0 && key in [editorplatform.key_up, editorplatform.key_down] {
+		editor.step_line_history(key == editorplatform.key_up)
 		return
 	}
 	$if macos {

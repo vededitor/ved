@@ -602,6 +602,7 @@ fn check_go_to_line_preview() ! {
 	check_line_column_completion()!
 	check_line_range_completion()!
 	check_selected_line_completion()!
+	check_line_address_history()!
 	check_line_prompt_error()!
 	check_go_to_line_extend_selection()!
 	check_navigation_at_wrap_boundary()!
@@ -886,6 +887,42 @@ fn check_selected_line_completion() ! {
 		assert editor.document().selections() == carets
 	}
 	println('editor integration: Shift+Tab fills the newest selection’s line range in either direction')
+}
+
+fn check_line_address_history() ! {
+	mut editor := editorui.new_editor(editorapp.new_document('abcd\n'.repeat(10))!, platform.headless(480, 359)!, 480, 359)!
+	for query in ['2', '+1', '+1'] {
+		send(mut editor, `l`, platform.mod_control, '')
+		send(mut editor, 0, 0, query)
+		send(mut editor, platform.key_enter, 0, '')
+	}
+	start := editor.document().line_start(3)
+	assert editor.document().cursor == start
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '1:2')
+	send(mut editor, platform.key_up, 0, '')
+	editor.frame()!
+	assert editor.document().cursor == start
+	send(mut editor, platform.key_down, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().cursor == 1
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '9')
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, ':0')
+	send(mut editor, platform.key_enter, 0, '')
+	for _ in 0 .. 3 { send(mut editor, platform.key_up, 0, '') }
+	assert editor.status == ''
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().cursor == editor.document().line_start(1)
+	// Recall +1 from the new position, then extend to it.
+	send(mut editor, `l`, platform.mod_control, '')
+	for _ in 0 .. 3 { send(mut editor, platform.key_up, 0, '') }
+	send(mut editor, platform.key_enter, platform.mod_shift, '')
+	assert editor.document().anchor == editor.document().line_start(1)
+	assert editor.document().cursor == editor.document().line_start(2)
+	println('editor integration: Go to Line address history restores drafts and replays relative jumps')
 }
 
 fn line_error_checksum(mut editor editorui.Editor) !u64 {
