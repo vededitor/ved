@@ -109,9 +109,9 @@ pub fn (mut files ProjectFiles) seed_recent_paths(paths &[]string) {
 }
 
 // A named tab can lack a disk entry before its first save or after deletion.
-pub fn (mut files ProjectFiles) seed_open_path(path &string) {
+pub fn (mut files ProjectFiles) seed_missing_path(path &string) {
 	relative := files.path_relative_to_root(path) or { return }
-	if relative in files.seeded_paths || !visible_file_path(&relative) || os.exists(*path) {
+	if relative in files.seeded_paths || !visible_file_path(&relative) {
 		drop_owned(relative)
 		return
 	}

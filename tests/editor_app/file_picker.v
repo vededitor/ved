@@ -340,6 +340,7 @@ fn check_file_picker_unsaved_paths(root &string) ! {
 
 	open_picker(mut editor, 'prps:2:3')
 	finish_file_scan(mut editor)
+	editor.frame()!
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .none && editor.document().text() == 'title\nproposal'
 	assert editor.document().cursor == 'title\npr'.len && !os.exists(draft)
@@ -379,6 +380,25 @@ fn check_file_picker_unsaved_paths(root &string) ! {
 	assert editor.prompt == .none && editor.document().text() == 'edited original'
 	assert editor.document().cursor == 1 && !os.exists(removed)
 	println('editor integration: deleted files with open tabs remain searchable after F5 and reopening Find File')
+
+	open_picker(mut editor, './notes/minutes.txt:1:2')
+	editor.frame()!
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, platform.key_tab, platform.mod_shift, '')
+	editor.frame()!
+	missing_row := editor.window.pixel_checksum()!
+	os.write_file(removed, 'external')!
+	send(mut editor, platform.key_f5, 0, '')
+	editor.frame()!
+	assert editor.window.pixel_checksum()! != missing_row
+	os.rm(removed)!
+	send(mut editor, platform.key_f5, 0, '')
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == missing_row
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().text() == 'edited original' && editor.document().cursor == 1
+	println('editor integration: F5 updates missing labels on marked paths with locations')
 }
 
 fn check_file_picker_recent_paths(root &string) ! {

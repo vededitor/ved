@@ -20,6 +20,7 @@ enum FilePickerOpenMode {
 struct FilePicker implements Owned {
 mut:
 	files           editorapp.ProjectFiles
+	buffer_labels   map[string]string
 	folder_label    string
 	default_root    string
 	folder_history  []string
@@ -71,25 +72,28 @@ fn (mut editor Editor) begin_folder_file_picker() {
 	editor.begin_file_picker_at(folder, label) or { editor.report(err.msg()) }
 }
 
-fn (editor &Editor) file_picker_files(root string) !editorapp.ProjectFiles {
+fn (editor &Editor) file_picker_files(root string) !(editorapp.ProjectFiles, map[string]string) {
 	mut files := editorapp.project_files(root)!
 	files.seed_recent_paths(&editor.recent_files)
+	// Include tabs outside this folder for explicit paths and marks from other folders.
+	mut labels := map[string]string{}
 	for index in 0 .. editor.tabs.len {
 		document := &editor.tabs[index].document
-		if document.path.len > 0 {
-			files.seed_open_path(&document.path)
-		}
+		if document.path.len == 0 || os.exists(document.path) { continue }
+		labels[document.path.clone()] = if document.has_saved_file() { 'Missing' } else { 'New' }
+		files.seed_missing_path(&document.path)
 	}
-	return files
+	return files, labels
 }
 
 fn (mut editor Editor) refresh_file_picker() ! {
 	// Read first so a failed refresh leaves the current results usable.
-	files := editor.file_picker_files(editor.file_picker.files.root.clone())!
+	files, labels := editor.file_picker_files(editor.file_picker.files.root.clone())!
 	// Candidate IDs change between scans. A second refresh can arrive before
 	// the first one reaches the old selection.
 	restore, create := editor.file_picker.refresh_selection()
 	editor.file_picker.files = files
+	editor.file_picker.buffer_labels = labels
 	reviewing := editor.file_picker.reviewing_marks
 	editor.reset_file_matches(restore, create)
 	editor.file_picker.reviewing_marks = reviewing
@@ -104,7 +108,7 @@ fn (picker &FilePicker) refresh_selection() (string, bool) {
 }
 
 fn (mut editor Editor) begin_file_picker_at(root string, folder_label string) ! {
-	files := editor.file_picker_files(root)!
+	files, labels := editor.file_picker_files(root)!
 	if editor.prompt != .file_picker {
 		editor.file_picker = FilePicker{
 			open_path: editor.tabs[editor.active_tab].document.path.clone()
@@ -113,6 +117,7 @@ fn (mut editor Editor) begin_file_picker_at(root string, folder_label string) ! 
 		}
 	}
 	editor.file_picker.files = files
+	editor.file_picker.buffer_labels = labels
 	editor.file_picker.folder_label = folder_label
 	editor.begin_prompt(.file_picker, ''.to_owned())
 	editor.reset_file_matches(''.to_owned(), false)
@@ -635,6 +640,25 @@ fn (picker &FilePicker) row_marked(path &string) bool {
 	return picker.marked_index(&resolved) != none
 }
 
+fn (mut editor Editor) draw_file_buffer_label(index int, path &string, x f64, y f64, height f64) !f64 {
+	picker := &editor.file_picker
+	if picker.buffer_labels.len == 0 { return x }
+	// Marked row text can include a location. Look up the original path instead.
+	key := if picker.reviewing_marks {
+		picker.marked[index].path.clone()
+	} else if picker.direct_query {
+		picker.direct_target.path.clone()
+	} else {
+		if !picker.files.is_buffer_only(path) { return x }
+		os.join_path(picker.files.root, *path)
+	}
+	defer { drop_owned(key) }
+	label := picker.buffer_labels[key] or { return x }
+	metrics := editor.window.measure_ui_text(&label, 12)!
+	editor.window.draw_ui_text(&label, x, y + (height - metrics.height) / 2, 12, editor.theme.accent)!
+	return x + metrics.width + 6
+}
+
 fn (editor &Editor) marked_file_label(index int) string {
 	mark := &editor.file_picker.marked[index]
 	path := editor.file_picker.files.path_relative_to_root(&mark.path) or { mark.path.clone() }
@@ -685,7 +709,8 @@ fn (mut editor Editor) draw_file_picker() ! {
 			mark := '✓'
 			editor.window.draw_ui_text(&mark, left + 15, y + 3, 13, editor.theme.accent)!
 		}
-		x := left + if marked_count > 0 { 32 } else { 20 }
+		start := left + if marked_count > 0 { 32 } else { 20 }
+		x := editor.draw_file_buffer_label(index, &path, start, y, picker_row_height)!
 		editor.window.draw_ui_text(&path, x, y + 3, 13, editor.theme.foreground)!
 	}
 	editor.window.pop_clip()!

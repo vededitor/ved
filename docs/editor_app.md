@@ -817,6 +817,9 @@ Ctrl+P opens **Find File**. Type part of a filename or a relative path, then
 use the arrow keys and Enter to open a result. You can also click a result.
 Search results include named tabs in the search folder before their first
 save. These tabs stay out of recent-file history until saved.
+**New** identifies a tab that has never been saved. **Missing** identifies
+a previously saved tab whose file is no longer on disk. Press **F5** to
+refresh these labels in search results and marked files.
 Select a folder in the sidebar and choose **Find File in Folder** from the
 Command Palette to search that folder and its descendants. From a selected
 file, the command searches its parent folder. On Linux the command is also
