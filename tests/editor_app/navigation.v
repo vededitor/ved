@@ -609,6 +609,7 @@ fn check_go_to_line_preview() ! {
 	check_line_address_clicks()!
 	check_line_address_words()!
 	check_line_address_undo()!
+	check_line_number_undo()!
 	check_line_prompt_error()!
 	check_go_to_line_extend_selection()!
 	check_navigation_at_wrap_boundary()!
@@ -1109,6 +1110,41 @@ fn check_line_address_undo() ! {
 	send(mut editor, `z`, mod, '')
 	assert editor.document().text() == 'first\nsecond\nthird'
 	println('editor integration: Go to Line address undo and redo restore selections independently of document edits')
+}
+
+fn check_line_number_undo() ! {
+	mut editor := editorui.new_editor(editorapp.new_document('abcdef\n'.repeat(15))!, platform.headless(480, 359)!, 480, 359)!
+	mod := $if macos { platform.mod_super } $else { platform.mod_control }
+	send(mut editor, `l`, platform.mod_control, '')
+	for part in ['1', '2', ':', '3', '4', '5'] { send(mut editor, 0, 0, part) }
+	send(mut editor, `z`, mod, '')
+	send(mut editor, `z`, mod | platform.mod_shift, '')
+	send(mut editor, `z`, mod, '')
+	send(mut editor, 0, 0, '2')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().cursor == editor.document().offset_at(11, 1)
+
+	// Moving away and back breaks the group even at the same offset.
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '1')
+	send(mut editor, platform.key_left, 0, '')
+	send(mut editor, platform.key_right, 0, '')
+	send(mut editor, 0, 0, '3')
+	send(mut editor, `z`, mod, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().cursor == 0
+
+	// A grouped replacement must restore the original selection.
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '5:3')
+	send(mut editor, platform.key_left, platform.mod_shift, '')
+	send(mut editor, 0, 0, '1')
+	send(mut editor, 0, 0, '2')
+	send(mut editor, `z`, mod, '')
+	send(mut editor, 0, 0, '4')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().cursor == editor.document().offset_at(4, 3)
+	println('editor integration: Go to Line groups typed digits for undo and restores replaced selections')
 }
 
 fn line_error_checksum(mut editor editorui.Editor) !u64 {

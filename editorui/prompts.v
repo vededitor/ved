@@ -12,6 +12,7 @@ fn (mut editor Editor) begin_prompt(kind PromptKind, text string) {
 	editor.clear_project_name_feedback()
 	editor.prompt = kind
 	editor.line_prompt_invalid = false
+	editor.line_typing_digits = false
 	if kind == .go_to_line { editor.line_history_cursor = QueryHistoryCursor{} }
 	editor.prompt_text = text
 	editor.prompt_cursor = editor.prompt_text.len
@@ -168,6 +169,10 @@ fn (mut editor Editor) press_prompt_input(field editorplatform.Rect, size f64, x
 }
 
 fn (mut editor Editor) prompt_insert(text string) {
+	editor.insert_prompt_text(text, false)
+}
+
+fn (mut editor Editor) insert_prompt_text(text string, join_digits bool) {
 	// Paths and search fields are single-line. Clipboard contents are not
 	// silently changed into a different path or a multiline query.
 	// Zed's buffer search query grows to take several lines.
@@ -182,7 +187,7 @@ fn (mut editor Editor) prompt_insert(text string) {
 	}
 	start := if editor.prompt_selection_end > 0 { editor.prompt_selection_start } else { editor.prompt_cursor }
 	end := if editor.prompt_selection_end > 0 { editor.prompt_selection_end } else { editor.prompt_cursor }
-	if editor.prompt == .go_to_line && (start != end || text.len > 0) { editor.record_line_edit() }
+	if editor.prompt == .go_to_line && !join_digits && (start != end || text.len > 0) { editor.record_line_edit() }
 	editor.prompt_text = editor.prompt_text[..start] + text + editor.prompt_text[end..]
 	editor.prompt_cursor = start + text.len
 	editor.prompt_selection_end = 0
@@ -267,6 +272,10 @@ fn toggled_search_options(options editorapp.SearchOptions, key u64) editorapp.Se
 fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shift bool) ! {
 	key := lower_key(event.key)
 	modifiers := event.modifiers & shortcut_modifier_mask
+	// Only adjacent digit keystrokes share an undo step. Commands, including
+	// cursor movement and completion, end the current number.
+	was_typing_digits := editor.line_typing_digits
+	editor.line_typing_digits = false
 	$if macos {
 		if editor.prompt == .project_search && editor.search_view_active() {
 			if editor.search_view_key(key, modifiers) { return }
@@ -608,7 +617,9 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 				if editor.prompt_selection_end > 0 && editor.prompt_regex_query() && event.text in ['(', '[', '{'] {
 					editor.surround_prompt_selection(event.text)
 				} else {
-					editor.prompt_insert(event.text.clone())
+					digit := editor.prompt == .go_to_line && event.text.len == 1 && event.text[0].is_digit()
+					editor.insert_prompt_text(event.text.clone(), digit && was_typing_digits)
+					editor.line_typing_digits = digit
 				}
 			}
 		}

@@ -223,6 +223,7 @@ mut:
 	line_draft_selection LineDraftSelection
 	line_undo            []LinePromptEdit
 	line_redo            []LinePromptEdit
+	line_typing_digits   bool
 	native_file_confirmation bool
 	pending_save_path string
 	paste_waiting     bool
@@ -411,6 +412,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 
 fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 	active := editor.active_tab
+	if event.kind in [.mouse_down, .focus, .clipboard] { editor.line_typing_digits = false }
 	if editor.line_prompt_dragging {
 		if editor.prompt != .go_to_line || event.kind in [.key_down, .mouse_down, .focus, .resize, .clipboard, .close] {
 			editor.line_prompt_dragging = false
