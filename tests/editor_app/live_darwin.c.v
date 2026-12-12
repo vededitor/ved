@@ -172,7 +172,8 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	send(mut editor, `a`, platform.mod_super, '')
 	C.zp_test_use_private_clipboard()
 	defer { C.zp_test_release_private_clipboard() }
-	for rejected in [' \t\r\n', '2:1\n3:2', '\x1b[31m \x1b[0m', '\x1b[1m2\n3\x1b[m'] {
+	for rejected in [' \t\r\n', '2:1\n3:2', '\x1b[31m \x1b[0m', '\x1b[1m2\n3\x1b[m',
+		'\x1b]8;;file:///tmp/a\x07\x1b]8;;\x07', '\x1b]8;;a\nb\x07notes.txt:1:3'] {
 		editor.window.set_clipboard(&rejected) or { panic(err) }
 		send(mut editor, `v`, platform.mod_super, '')
 		pump_appkit(mut editor, .clipboard)
@@ -469,6 +470,11 @@ fn check_live_copy_paths(directory &string) ! {
 		['\x1b[1;34mnotes.txt\x1b[0m:\x1b[32m12:3\x1b[m: error: missing', '12:3'],
 		['\x1b[38:2::1:2:3m  #L8C1  \x1b[0m', '#L8C1'],
 		['\x1b[31mother.txt:1:2\x1b[0m', 'other.txt:1:2'],
+		['\x1b]8;id=7;file:///tmp/other\x07notes.txt:12:3\x1b]8;;\x07', '12:3'],
+		['\x1b]8;;https://example.org\x1b\\\x1b[34mnotes.txt\x1b[m\x1b]8;;\x1b\\:7:2', '7:2'],
+		['\x1b]8;;file://${active}#L3\x07other.txt:2\x1b]8;;\x07', 'other.txt:2'],
+		['\x1b]8;;unfinished', '\x1b]8;;unfinished'],
+		['\x1b]8;bad\x07', '\x1b]8;bad\x07'],
 		['\x1b[31', '\x1b[31'],
 		['\x1b[2Knotes.txt:1:2', '\x1b[2Knotes.txt:1:2'],
 		['#0 ${active}(42): run()', '42'],

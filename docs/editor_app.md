@@ -435,7 +435,9 @@ or Shift+click to extend the selection. Double-click a number to select
 its digits without the sign or separators. Triple-click to select the
 whole address. Typing replaces the selection.
 When you paste, Go to Line removes ANSI color and style codes from terminal
-output and trims surrounding spaces, tabs, and line breaks.
+output and trims surrounding spaces, tabs, and line breaks. For terminal
+hyperlinks (OSC 8), Go to Line reads the visible text and ignores the
+hidden URL.
 Blank text or multiple lines of content leave the field and selection intact.
 Paste a copied file location, caret location, or local link for the active
 file into an empty field or over the entire address to extract its position.

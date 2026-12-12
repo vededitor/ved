@@ -408,19 +408,43 @@ fn (editor &Editor) match_file_address(text &string) ?string {
 	return none
 }
 
-// Strip only complete ANSI SGR sequences. Other terminal controls must
-// not move the cursor or consume any of the pasted text.
+// Return the byte after a complete SGR style or OSC 8 hyperlink control.
+// Ignore the link target and let the visible label go through normal parsing.
+fn line_paste_control_end(text &string, start int) ?int {
+	if start + 1 >= text.len { return none }
+	mut end := start + 2
+	if (*text)[start + 1] == `[` {
+		for end < text.len && ((*text)[end].is_digit() || (*text)[end] in [`;`, `:`]) { end++ }
+		if end < text.len && (*text)[end] == `m` { return end + 1 }
+		return none
+	}
+	if (*text)[start + 1] != `]` || end + 1 >= text.len || (*text)[end] != `8`
+		|| (*text)[end + 1] != `;` { return none }
+	end += 2
+	mut has_separator := false
+	for end < text.len {
+		ch := (*text)[end]
+		if ch == `;` { has_separator = true }
+		if has_separator && ch == 0x07 { return end + 1 }
+		if has_separator && ch == 0x1b && end + 1 < text.len && (*text)[end + 1] == `\\` {
+			return end + 2
+		}
+		// Never skip a line break or swallow another escape in malformed input.
+		if ch < 0x20 { return none }
+		end++
+	}
+	return none
+}
+
 fn clean_line_paste(text &string) string {
-	if !text.contains('\x1b[') { return text.trim_space() }
+	if !text.contains('\x1b') { return text.trim_space() }
 	mut plain := strings.new_builder(text.len)
 	defer { drop_owned(plain) }
 	mut i := 0
 	for i < text.len {
-		if (*text)[i] == 0x1b && i + 1 < text.len && (*text)[i + 1] == `[` {
-			mut end := i + 2
-			for end < text.len && ((*text)[end].is_digit() || (*text)[end] in [`;`, `:`]) { end++ }
-			if end < text.len && (*text)[end] == `m` {
-				i = end + 1
+		if (*text)[i] == 0x1b {
+			if end := line_paste_control_end(text, i) {
+				i = end
 				continue
 			}
 		}
