@@ -59,7 +59,16 @@ pub fn (mut editor Editor) frame() ! {
 	scroll_x := if target := preview { target.scroll_x } else { editor.tabs[active].scroll_x }
 	lines := if target := preview {
 		range_end := if target.selects_range { ?int(target.last_row) } else { none }
-		top := editor.navigation_top(target.line, range_end)!
+		mut top := editor.navigation_top(target.line, range_end)!
+		if other_targets.len > 0 {
+			mut first_target := target.offset
+			mut last_target := target.offset
+			for _, offset in other_targets {
+				first_target = imin(first_target, offset)
+				last_target = imax(last_target, offset)
+			}
+			top = editor.fit_caret_rows(top, first_target, last_target)!
+		}
 		editor.display_lines_from(top)!
 	} else {
 		editor.visible_display_lines()!

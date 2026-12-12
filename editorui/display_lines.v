@@ -222,6 +222,19 @@ fn (mut editor Editor) navigation_top(target DisplayLine, range_end ?int) !Displ
 	return top
 }
 
+// Keep the normal centering whenever possible. The last destination sets
+// the earliest usable top and the first destination sets the latest.
+fn (mut editor Editor) fit_caret_rows(top DisplayLine, first int, last int) !DisplayLine {
+	if first == last { return top }
+	upper := editor.navigation_display_top(first)!
+	lower := editor.navigation_display_top(last)!
+	earliest := editor.offset_display_line(lower, 1 - editor.visible_rows())!
+	if upper.precedes(earliest) { return top }
+	if top.precedes(earliest) { return earliest }
+	if upper.precedes(top) { return upper }
+	return top
+}
+
 fn (mut editor Editor) scroll_display(rows int) !bool {
 	if rows == 0 { return false }
 	top := editor.first_display_line()!

@@ -405,6 +405,7 @@ fn check_line_navigation(root &string) ! {
 
 fn check_go_to_line_multiple_carets() ! {
 	check_multiple_line_previews()!
+	check_multiple_line_viewport()!
 	mut doc := editorapp.new_document('alpha\n文🙂end\nthird\nx')!
 	original := [
 		editorapp.SelectionState{ id: 1, anchor: 0, cursor: 2 },
@@ -444,6 +445,38 @@ fn check_go_to_line_multiple_carets() ! {
 	send(mut editor, `[`, history, '')
 	assert editor.document().selections() == columns
 	println('editor integration: Go to Line moves and extends each caret and restores all selections on Back')
+}
+
+fn check_multiple_line_viewport() ! {
+	width := 480
+	height := 459
+	probe := editorui.new_editor(editorapp.new_untitled(), platform.headless(width, height)!, width, height)!
+	rows := probe.visible_row_count()
+	first := 24
+	for scenario in 0 .. 3 {
+		mut doc := editorapp.new_document('line contents\n'.repeat(80))!
+		upper := doc.line_start(first)
+		lower := doc.line_start(first + rows - 1 + if scenario == 2 { 1 } else { 0 })
+		carets := [
+			editorapp.SelectionState{ id: if scenario == 1 { 1 } else { 2 }, anchor: upper, cursor: upper },
+			editorapp.SelectionState{ id: if scenario == 1 { 2 } else { 1 }, anchor: lower, cursor: lower },
+		]
+		doc.set_selections(&carets)
+		mut editor := editorui.new_editor(doc, platform.headless(width, height)!, width, height)!
+		send(mut editor, `l`, platform.mod_control, '')
+		send(mut editor, 0, 0, '+1:2')
+		editor.frame()!
+		assert editor.document().selections() == carets
+		send(mut editor, platform.key_enter, 0, '')
+		editor.frame()!
+		assert editor.document().selection_count() == 2
+		// Exactly one page fits with either caret active. One extra row
+		// restores the usual centered view around the newest caret.
+		expected := if scenario == 2 { first + 1 - rows / 2 } else { first + 1 }
+		editor.handle_event(&platform.Event{ kind: .mouse_down, x: editor.text_left() + 1, y: 118, button: 1 })!
+		assert editor.document().cursor == editor.document().line_start(expected), 'scenario ${scenario}'
+	}
+	println('editor integration: Go to Line keeps fitting caret destinations visible and centers oversized jumps')
 }
 
 fn check_multiple_line_previews() ! {

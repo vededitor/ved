@@ -417,8 +417,9 @@ selection from its anchor. Press Escape or click outside the dialog to restore
 the original view. Use **Go Back** to return to the earlier caret and selection
 after a jump.
 
-With multiple carets, the preview scrolls to the newest caret’s destination
-and highlights all visible destination lines. On Linux the dialog moves
+With multiple carets, the preview and jump keep all destination rows in
+view when they fit, counting soft wraps. Otherwise the view follows the
+newest caret. The preview highlights all visible destinations. On Linux the dialog moves
 above or below the preview carets when space permits. Relative
 addresses such as `+2:3` and column-only addresses such as `:5` move each
 caret from its own line. Shift+Enter extends each selection from its anchor.

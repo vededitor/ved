@@ -388,9 +388,16 @@ fn (mut editor Editor) reveal_current_selection(range_end ?int, wrap_end bool) {
 		editor.report(err.msg())
 		return
 	}
-	top := editor.navigation_top(target, range_end) or {
+	mut top := editor.navigation_top(target, range_end) or {
 		editor.report(err.msg())
 		return
+	}
+	if editor.document().has_other_selections() {
+		all := editor.document().selections()
+		top = editor.fit_caret_rows(top, all[0].cursor, all.last().cursor) or {
+			editor.report(err.msg())
+			return
+		}
 	}
 	editor.set_display_top(top)
 }
