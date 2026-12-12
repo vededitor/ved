@@ -842,7 +842,9 @@ first and open at their current or restored caret position.
 Paste an absolute path or a local `file://` link to open an existing file,
 including one outside the project. Paths starting with `./` or `../` are
 relative to the picker’s search folder. Use `~/` for a path in your home
-folder. **Tab** can mark these files alongside project matches. Queries that
+folder. Absolute paths and paths starting with `./`, `../`, or `~/` also
+find named tabs before their first save. **Tab** can mark these files alongside
+project matches. Queries that
 resolve to the same path share a mark.
 You can paste a path or local link with surrounding quotes. For paths, a
 location suffix can follow the closing quote, as in `"path with spaces.txt":12:3`.

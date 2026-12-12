@@ -61,9 +61,12 @@ pub fn resolve_open_target(path &string) !OpenTarget {
 			drop_owned(literal)
 			return resolve_local_file_url(path)
 		}
-		if located := located_file(path) {
-			drop_owned(literal)
-			return located
+		if located := located_document(path) {
+			if project_entry_type(&located.path) == .regular {
+				drop_owned(literal)
+				return located
+			}
+			drop_owned(located)
 		}
 	}
 	return OpenTarget{ path: literal, directory: os.is_dir(literal) }
@@ -196,10 +199,12 @@ pub fn resolve_existing_file(path &string) ?OpenTarget {
 	return target
 }
 
-fn located_file(path &string) ?OpenTarget {
+// Parse a location even when the document only exists in an open tab.
+pub fn located_document(path &string) ?OpenTarget {
 	position := parse_path_location(path) or { return none }
 	base := (*path)[..position.path_end]
-	return existing_file_at_location(&base, position.location)
+	resolved := document_path(&base) or { return none }
+	return OpenTarget{ path: resolved, location: position.location }
 }
 
 fn parse_path_location(path &string) ?PathLocation {
@@ -244,13 +249,4 @@ fn range_line_number(path &string, start int, end int) ?u32 {
 	}
 	if number == 0 { return none }
 	return u32(number)
-}
-
-fn existing_file_at_location(path &string, location FileLocation) ?OpenTarget {
-	resolved := document_path(path) or { return none }
-	if project_entry_type(&resolved) != .regular {
-		drop_owned(resolved)
-		return none
-	}
-	return OpenTarget{ path: resolved, location: location }
 }

@@ -166,7 +166,7 @@ fn (mut editor Editor) reset_file_matches(restore_path string, restore_create bo
 	query := editor.prompt_text.trim_space()
 	defer { unsafe { query.free() } }
 	editor.status = ''
-	if target := editor.file_picker.direct_file_target(&query) {
+	if target := editor.direct_file_target(&query) {
 		editor.file_picker.direct_query = true
 		editor.file_picker.direct_target = target
 		return
@@ -238,10 +238,24 @@ fn (picker &FilePicker) default_selection() int {
 	}
 }
 
-fn (picker &FilePicker) direct_file_target(query &string) ?editorapp.OpenTarget {
+fn (editor &Editor) picker_path_target(reference &string) ?editorapp.OpenTarget {
+	if target := editorapp.resolve_existing_target(reference) { return target }
+	if editorapp.is_file_url_reference(reference) || reference.ends_with('/') { return none }
+	// A named tab can exist before its first save. Try the literal name first.
+	literal := editorapp.document_path(reference) or { return none }
+	if editor.tab_for_path(&literal) != none { return editorapp.OpenTarget{ path: literal } }
+	drop_owned(literal)
+	target := editorapp.located_document(reference) or { return none }
+	if editor.tab_for_path(&target.path) != none { return target }
+	drop_owned(target)
+	return none
+}
+
+fn (editor &Editor) direct_file_target(query &string) ?editorapp.OpenTarget {
+	picker := &editor.file_picker
 	if reference := picker.direct_file_reference(query) {
 		defer { unsafe { reference.free() } }
-		return editorapp.resolve_existing_target(&reference) or { editorapp.OpenTarget{} }
+		return editor.picker_path_target(&reference) or { editorapp.OpenTarget{} }
 	}
 	// Only an exact directory takes precedence over a fuzzy path such as "sr/".
 	if query.ends_with('/') {
@@ -257,12 +271,12 @@ fn (picker &FilePicker) direct_file_target(query &string) ?editorapp.OpenTarget 
 	// As with an unquoted query, the existing spelling takes precedence.
 	literal := '${picker.files.root}${os.path_separator}${*query}'
 	defer { unsafe { literal.free() } }
-	if target := editorapp.resolve_existing_target(&literal) { return target }
+	if target := editor.picker_path_target(&literal) { return target }
 	reference := picker.direct_file_reference(&unquoted) or {
 		'${picker.files.root}${os.path_separator}${unquoted}'
 	}
 	defer { unsafe { reference.free() } }
-	return editorapp.resolve_existing_target(&reference) or { editorapp.OpenTarget{} }
+	return editor.picker_path_target(&reference) or { editorapp.OpenTarget{} }
 }
 
 fn (picker &FilePicker) direct_file_reference(query &string) ?string {

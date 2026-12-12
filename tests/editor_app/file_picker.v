@@ -176,6 +176,22 @@ fn check_file_picker_direct_paths(root &string) ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .none && editor.document().text() == 'project file'
 	println('editor integration: Find File opens existing absolute paths and local links outside the project')
+
+	editor.open_path(missing.clone())!
+	send(mut editor, 0, 0, 'first\nsecond')
+	editor.open_path(loose.clone())!
+	open_picker(mut editor, '../missing-loose.txt:2:3')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'first\nsecond'
+	assert editor.document().cursor == 'first\nse'.len && !os.exists(missing)
+	editor.open_path(loose.clone())!
+	open_picker(mut editor, '"${missing}":1:3')
+	os.write_file(missing, 'external')!
+	send(mut editor, platform.key_f5, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'first\nsecond'
+	assert editor.document().cursor == 2 && os.read_file(missing)! == 'external'
+	println('editor integration: explicit Find File paths reuse unsaved tabs before and after refresh')
 }
 
 fn check_file_picker_path_prefixes(root &string) ! {

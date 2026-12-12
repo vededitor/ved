@@ -2046,6 +2046,12 @@ fn check_live_folder_search(directory &string) ! {
 	assert editor.prompt == .none && editor.document().text() == 'unsaved'
 	assert editor.document().cursor == 2 && !os.exists(editor.document().path)
 	println('editor integration: AppKit Create File honors the location in an unsaved tab')
+	open_picker(mut editor, './proposal:1:5')
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none && editor.document().cursor == 4
+	assert editor.document().text() == 'unsaved' && !os.exists(editor.document().path)
+	println('editor integration: AppKit Find File resolves explicit paths to unsaved tabs')
 }
 
 fn check_live_project_search_keeps_preview(directory &string) ! {
