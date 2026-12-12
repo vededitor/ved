@@ -1038,6 +1038,34 @@ fn check_file_picker_refresh_selection(root &string) ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().text() == 'selected'
 	println('editor integration: F5 tracks the highlighted path across scan batches until the user moves')
+
+	// The existing filler files put the subfolders in later batches. Literal
+	// filenames outrank the original file with a line and column suffix.
+	original := os.join_path(project, '0-report.txt')
+	os.write_file(original, 'original')!
+	open_picker(mut editor, '0-report.txt:1:3')
+	finish_file_scan(mut editor)
+	for index in 0 .. 50 {
+		folder := os.join_path(project, 'reports-${index}')
+		os.mkdir(folder)!
+		os.write_file(os.join_path(folder, '0-report.txt:1:3'), 'literal')!
+	}
+	send(mut editor, platform.key_f5, 0, '')
+	finish_file_scan(mut editor)
+	send(mut editor, `c`, copy | platform.mod_alt, '')
+	assert editor.status.contains('Select a result')
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .file_picker && editor.document().text() == 'selected'
+
+	// With 49 higher-ranked files, F5 can restore the original at row 50.
+	os.rm(os.join_path(project, 'reports-0', '0-report.txt:1:3'))!
+	send(mut editor, platform.key_f5, 0, '')
+	finish_file_scan(mut editor)
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(original)
+	assert editor.document().cursor == 2
+	println('editor integration: Find File retries a selection displaced by later batches at the result limit')
 }
 
 fn check_file_picker_previews(root &string) ! {

@@ -333,6 +333,9 @@ fn (mut picker FilePicker) add_matches(recent_only bool) {
 				return
 			}
 		}
+		// A later batch displaced the chosen file from the top results.
+		// Keep its path for F5 instead of activating the new first row.
+		picker.restore_path = picker.files.relative_path(selected_id)
 		picker.moved = false
 	}
 }
