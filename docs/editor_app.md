@@ -417,7 +417,9 @@ selection from its anchor. Press Escape or click outside the dialog to restore
 the original view. Use **Go Back** to return to the earlier caret and selection
 after a jump.
 
-With multiple carets, the preview and jump keep all destination rows in
+With multiple carets, the empty dialog shows the caret count and examples
+of how to move each caret or merge them. These hints stay visible until
+you enter a valid address. The preview and jump keep all destination rows in
 view when they fit, counting soft wraps. With wrapping off, the view also
 scrolls horizontally to show the destination columns together when possible.
 Otherwise the view follows the newest caret. The preview highlights all

@@ -510,6 +510,10 @@ fn check_line_destination_count() ! {
 	]
 	doc.set_selections(&carets)
 	mut editor := editorui.new_editor(doc, platform.headless(480, 359)!, 480, 359)!
+	// Keep the per-caret examples visible while an address is incomplete.
+	hint := line_preview_checksum(mut editor, '', 115, false)!
+	assert line_preview_checksum(mut editor, '+', 115, false)! == hint
+	assert line_preview_checksum(mut editor, ':', 115, false)! == hint
 	// The second destination is off screen. Only the help label changes.
 	y := line_prompt_y_below_third_row(&editor)
 	assert line_preview_checksum(mut editor, ':3', y, true)! == line_preview_checksum(mut editor, '3:3', y, true)!

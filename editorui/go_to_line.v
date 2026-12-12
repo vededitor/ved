@@ -281,6 +281,9 @@ fn (editor &Editor) line_prompt_help(cursor editorapp.Position, preview ?LinePre
 		if column > 0 { return 'Go to line ${line}, ${line_unit} ${column}' }
 		return 'Go to line ${line}'
 	}
+	if editor.document().has_other_selections() {
+		return '${editor.document().selection_count()} carets · +5 or :3 each · 12:3 to merge'
+	}
 	if editor.prompt_text.len > 0 {
 		return 'Try 12, 12:3, :3, 12-15, or +5.'
 	}
