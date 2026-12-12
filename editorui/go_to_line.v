@@ -207,8 +207,14 @@ fn (mut editor Editor) step_line_history(up bool) {
 const line_paste_error = 'Paste one nonempty line into Go to Line.'
 
 fn (editor &Editor) active_file_address(text &string) ?string {
-	// Try the literal path before interpreting Rust diagnostic markers.
+	// Try the literal path before interpreting diagnostic markers.
 	if address := editor.file_reference_address(text) { return address }
+	frame_prefix := 'File "'
+	if text.starts_with(frame_prefix) {
+		frame := (*text)[frame_prefix.len..]
+		length := editor.active_path_length(&frame) or { return none }
+		return editorapp.traceback_line_address(&frame, length)
+	}
 	if text.len < 5 || (*text)[3] !in [` `, `\t`]
 		|| (!text.starts_with('-->') && !text.starts_with(':::')) { return none }
 	mut start := 4
@@ -225,9 +231,19 @@ fn (editor &Editor) file_reference_address(text &string) ?string {
 	return editor.match_file_address(&unquoted)
 }
 
-fn (editor &Editor) match_file_address(text &string) ?string {
+fn (editor &Editor) active_path_length(text &string) ?int {
 	path := &editor.tabs[editor.active_tab].document.path
-	if path.len == 0 || (!text.contains(':') && !text.contains('#L') && !text.contains('(')) { return none }
+	if path.len == 0 { return none }
+	if text.starts_with(*path) { return path.len }
+	relative := editor.project.tree.relative_path(path) or { return none }
+	defer { drop_owned(relative) }
+	start := if text.starts_with('./') { 2 } else { 0 }
+	if text.index_after_(relative, start) != start { return none }
+	return start + relative.len
+}
+
+fn (editor &Editor) match_file_address(text &string) ?string {
+	if !text.contains(':') && !text.contains('#L') && !text.contains('(') { return none }
 	if editorapp.is_file_url_reference(text) {
 		return editor.document().local_link_address(text)
 	}
@@ -235,14 +251,7 @@ fn (editor &Editor) match_file_address(text &string) ?string {
 	if editorapp.parse_line_location(text) != none || gotoline.relative_line_offset_from_text(text) != none {
 		return none
 	}
-	mut length := path.len
-	if !text.starts_with(*path) {
-		relative := editor.project.tree.relative_path(path) or { return none }
-		defer { drop_owned(relative) }
-		start := if text.starts_with('./') { 2 } else { 0 }
-		if text.index_after_(relative, start) != start { return none }
-		length = start + relative.len
-	}
+	length := editor.active_path_length(text) or { return none }
 	if length >= text.len { return none }
 	if (*text)[length] == `(` { return editorapp.parenthesized_line_address(text, length) }
 	if (*text)[length] == `:` && length + 1 < text.len && (*text)[length + 1] == `(` {

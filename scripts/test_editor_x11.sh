@@ -74,6 +74,13 @@ wait_for_clipboard() {
     printf 'Expected clipboard %s, got %s\n' "$1" "$contents" >&2
     return 1
 }
+check_line_paste() {
+    printf '%s' "$1" | xclip -selection clipboard -in
+    xdotool key --clearmodifiers ctrl+l ctrl+v
+    sleep 0.2
+    xdotool key --clearmodifiers ctrl+a ctrl+c Escape
+    wait_for_clipboard "$2"
+}
 wait_for_file_bytes() {
     local path="$1" expected="$2." attempt contents
     for attempt in $(seq 1 25); do
@@ -142,12 +149,9 @@ for reference in 'src/nested.txt:1:4' 'src/nested.txt#L1C4' './src/nested.txt:1:
     'src/nested.txt:1:4: error: unknown name' '"src/nested.txt":1:4' '"./src/nested.txt#L1C4"' \
     'src/nested.txt(1,4): error: unknown name' './src/nested.txt(1:4)' \
     '  --> src/nested.txt:1:4' '::: src/nested.txt:1:4'; do
-    printf '%s' "$reference" | xclip -selection clipboard -in
-    xdotool key --clearmodifiers ctrl+l ctrl+v
-    sleep 0.2
-    xdotool key --clearmodifiers ctrl+a ctrl+c Escape
-    wait_for_clipboard '1:4'
+    check_line_paste "$reference" '1:4'
 done
+check_line_paste '  File "src/nested.txt", line 1, in run' '1'
 xdotool mousemove --window "$window_id" 38 79 click 3
 xdotool key --clearmodifiers End Up Return
 wait_for_clipboard "$project_directory/src"

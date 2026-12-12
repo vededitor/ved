@@ -120,6 +120,20 @@ pub fn resolve_selected_file(selection &string, source_path &string, project_roo
 	return error('No existing file matches the selected path.')
 }
 
+// A Python traceback can omit the function name, for example on syntax errors.
+pub fn traceback_line_address(frame &string, path_end int) ?string {
+	marker := '", line '
+	if path_end <= 0 || frame.index_after_(marker, path_end) != path_end { return none }
+	start := path_end + marker.len
+	mut end := start
+	for end < frame.len && (*frame)[end].is_digit() { end++ }
+	if end < frame.len && (frame.index_after_(', in ', end) != end || end + ', in '.len >= frame.len) {
+		return none
+	}
+	line := range_line_number(frame, start, end) or { return none }
+	return '${line}'
+}
+
 pub fn parenthesized_line_address(text &string, open int) ?string {
 	// Coordinates use ASCII digits. The hook runs only for non-ASCII runes.
 	position := utilpaths.paren_position(text, open, utilpaths.UnicodeHooks{

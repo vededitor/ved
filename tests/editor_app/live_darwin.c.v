@@ -453,6 +453,11 @@ fn check_live_copy_paths(directory &string) ! {
 
 	for pair in [
 		['./notes.txt:1-3', '1-3'],
+		['  File "${active}", line 12, in <module>', '12'],
+		['File "./notes.txt", line 4', '4'],
+		['File "notes.txt", line 0', 'File "notes.txt", line 0'],
+		['File "notes.txt", line 3x', 'File "notes.txt", line 3x'],
+		['File "notes.txt.old", line 3', 'File "notes.txt.old", line 3'],
 		['  --> notes.txt:1:3', '1:3'],
 		[':::  ./notes.txt:1:4', '1:4'],
 		['-->\t"${active}":1:1', '1:1'],
