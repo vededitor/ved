@@ -2074,6 +2074,21 @@ fn check_live_folder_search(directory &string) ! {
 	assert editor.document().cursor == 3
 	println('editor integration: AppKit copies and opens the original tab after a late link replacement')
 
+	open_picker(mut editor, './late.txt:1:3')
+	send(mut editor, platform.key_tab, 0, '')
+	os.rm(late)!
+	os.symlink(inside, late)!
+	assert C.zp_test_post_key(c'\t', 48, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'c', 8, 7) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_clipboard_matches(c'src/inside.txt') != 0, live_clipboard()
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none && editor.document().path == os.real_path(inside)
+	assert editor.document().cursor == 2
+	println('editor integration: AppKit copies and opens the updated link destination after unmarking')
+
 	os.write_file(os.join_path(project, 'choice-a.txt'), 'first')!
 	os.write_file(os.join_path(project, 'choice-b.txt'), 'second')!
 	open_picker(mut editor, 'choice')

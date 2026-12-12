@@ -491,11 +491,24 @@ fn (picker &FilePicker) marked_index(path &string) ?int {
 	return none
 }
 
+fn (mut editor Editor) unmark_picker_file(index int) {
+	// Direct queries cache their resolved target. Once its mark is gone,
+	// resolve the original spelling again in case a link has changed.
+	refresh := editor.file_picker.direct_query
+		&& editor.file_picker.direct_target.path == editor.file_picker.marked[index].path
+	editor.file_picker.remove_mark(index)
+	if refresh {
+		query := editor.prompt_text.trim_space()
+		defer { unsafe { query.free() } }
+		editor.file_picker.direct_target = editor.direct_file_target(&query) or { editorapp.OpenTarget{} }
+	}
+	editor.show_mark_error()
+}
+
 fn (mut editor Editor) toggle_file_mark() {
 	if editor.file_picker.result_count() == 0 { return }
 	if editor.file_picker.reviewing_marks {
-		editor.file_picker.remove_mark(editor.file_picker.review_selected)
-		editor.show_mark_error()
+		editor.unmark_picker_file(editor.file_picker.review_selected)
 		editor.needs_redraw = true
 		return
 	}
@@ -508,7 +521,7 @@ fn (mut editor Editor) toggle_file_mark() {
 		return
 	}
 	if index := editor.file_picker.marked_index(&target.path) {
-		editor.file_picker.remove_mark(index)
+		editor.unmark_picker_file(index)
 		drop_owned(target)
 	} else {
 		editor.file_picker.marked << FileMark{ path: target.path, location: target.location }

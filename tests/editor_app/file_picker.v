@@ -406,6 +406,30 @@ fn check_file_picker_replacement_link(root &string) ! {
 	assert editor.prompt == .none && editor.document().text() == 'destination'
 	assert editor.document().cursor == 5
 	println('editor integration: unmarking a redirected search result allows opening its new destination')
+
+	// The alias can change while the original resolved file still exists.
+	open_picker(mut editor, './another.txt:1:3')
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, platform.key_tab, platform.mod_shift, '')
+	os.rm(another)!
+	os.symlink(pending, another)!
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'restored'
+	assert editor.document().cursor == 2
+
+	open_picker(mut editor, '"./another.txt":1:5')
+	send(mut editor, platform.key_tab, 0, '')
+	os.rm(another)!
+	os.symlink(destination, another)!
+	send(mut editor, platform.key_tab, 0, '')
+	primary := $if macos { platform.mod_super } $else { platform.mod_control }
+	send(mut editor, `c`, primary | platform.mod_alt | platform.mod_shift, '')
+	assert editor.status.contains('outside the Find File search folder')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'destination'
+	assert editor.document().cursor == 4
+	println('editor integration: unmarking re-resolves explicit links in review and search with their locations')
 }
 
 fn check_file_picker_unsaved_paths(root &string) ! {
