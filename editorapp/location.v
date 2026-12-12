@@ -167,6 +167,18 @@ pub fn traceback_line_address(frame &string, path_end int) ?string {
 	return '${line}'
 }
 
+// Maven compiler diagnostics use path:[line,column] followed by a message.
+pub fn maven_line_address(suffix &string) ?string {
+	if !suffix.starts_with('[') { return none }
+	comma := suffix.index_u8(`,`)
+	close := suffix.index_u8(`]`)
+	if comma <= 1 || close <= comma + 1 { return none }
+	if close + 1 < suffix.len && (*suffix)[close + 1] !in [` `, `\t`] { return none }
+	line := range_line_number(suffix, 1, comma) or { return none }
+	column := range_line_number(suffix, comma + 1, close) or { return none }
+	return '${line}:${column}'
+}
+
 pub fn parenthesized_line_address(text &string, open int) ?string {
 	// Coordinates use ASCII digits. The hook runs only for non-ASCII runes.
 	position := utilpaths.paren_position(text, open, utilpaths.UnicodeHooks{

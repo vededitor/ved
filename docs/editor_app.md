@@ -453,6 +453,8 @@ For example, `src/main.v:12:3: error: unknown name` becomes `12:3`.
 The diagnostic can start with a timestamp like `[12:34:56]`, an MSBuild
 project number like `1>`, or both. For example,
 `[12:34:56] 1>src/main.v(12,3): error: missing` becomes `12:3`.
+For Maven output, `[ERROR] src/Main.java:[12,3] cannot find symbol` becomes
+`12:3`. The `[WARNING]` prefix and bare `src/Main.java:[12,3]` also work.
 For Rust diagnostics, you can paste the location line including its
 `-->` or `:::` marker, as in `--> src/main.rs:12:3`.
 For a Ruby backtrace, paste a frame such as `from lib/task.rb:42:in 'run'`

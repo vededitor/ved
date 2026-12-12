@@ -467,6 +467,14 @@ fn check_live_copy_paths(directory &string) ! {
 
 	for pair in [
 		['./notes.txt:1-3', '1-3'],
+		['[ERROR] ${active}:[12,3] cannot find symbol', '12:3'],
+		['[12:34:56] [WARNING]\t./notes.txt:[7,1] deprecated', '7:1'],
+		['notes.txt:[2,4]', '2:4'],
+		['[ERROR] other.txt:[3,2]', '[ERROR] other.txt:[3,2]'],
+		['notes.txt:[0,2]', 'notes.txt:[0,2]'],
+		['notes.txt:[3,4294967296]', 'notes.txt:[3,4294967296]'],
+		['notes.txt:[3,]', 'notes.txt:[3,]'],
+		['notes.txt:[3,2]extra', 'notes.txt:[3,2]extra'],
 		['1>notes.txt(12,3): error CS1002: missing', '12:3'],
 		['[12:34:56] ./notes.txt:7:1: warning: unused', '7:1'],
 		['[00:00:00]\t12>  "${active}":3:2', '3:2'],

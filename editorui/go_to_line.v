@@ -241,11 +241,11 @@ fn (editor &Editor) diagnostic_address(text &string) ?string {
 	return editor.file_reference_address(&reference)
 }
 
-// Build output can prepend a timestamp, an MSBuild project number, or both.
+// Build output can prepend a timestamp and a project number or severity.
 // Keep the original text unless the remaining reference matches the active file.
 fn build_log_reference(text &string) ?string {
 	mut start := 0
-	if text.starts_with('[') {
+	if text.len > 1 && (*text)[0] == `[` && (*text)[1].is_digit() {
 		if text.len < 12 || (*text)[9] != `]` || (*text)[10] !in [` `, `\t`] { return none }
 		for i in [1, 4, 7] {
 			if i > 1 && (*text)[i - 1] != `:` { return none }
@@ -260,8 +260,16 @@ fn build_log_reference(text &string) ?string {
 	for end < text.len && (*text)[end].is_digit() { end++ }
 	if end > start && end < text.len && (*text)[end] == `>` {
 		start = end + 1
-		for start < text.len && (*text)[start] in [` `, `\t`] { start++ }
+	} else if start < text.len && (*text)[start] == `[` {
+		for marker in ['[ERROR]', '[WARNING]'] {
+			end = start + marker.len
+			if end < text.len && (*text)[end] in [` `, `\t`] && (*text)[start..end] == marker {
+				start = end + 1
+				break
+			}
+		}
 	}
+	for start < text.len && (*text)[start] in [` `, `\t`] { start++ }
 	if start == 0 || start == text.len { return none }
 	return (*text)[start..]
 }
@@ -423,6 +431,7 @@ fn (editor &Editor) match_file_address(text &string) ?string {
 	suffix := (*text)[length + 1..]
 	if (*text)[length] == `#` { return editorapp.fragment_address(&suffix) }
 	if (*text)[length] != `:` { return none }
+	if suffix.starts_with('[') { return editorapp.maven_line_address(&suffix) }
 	if suffix.len == 0 || !suffix[0].is_digit() { return none }
 	if editorapp.parse_line_location(&suffix) != none { return suffix }
 	if address := editorapp.go_frame_line_address(&suffix) { return address }
