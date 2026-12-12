@@ -476,6 +476,29 @@ fn check_live_copy_paths(directory &string) ! {
 	locations := '資料/report #50%.txt:1:2\n${active}:1-3'
 	assert C.zp_test_clipboard_matches(locations.str) != 0, live_clipboard()
 	println('editor integration: AppKit copies marked columns and ranges across search folders')
+	send(mut editor, platform.key_escape, platform.mod_shift, '')
+	assert C.zp_test_post_key(c'v', 9, 3) != 0
+	pump_appkit(mut editor, .clipboard)
+	send(mut editor, `l`, platform.mod_super | platform.mod_shift, '')
+	assert C.zp_test_clipboard_matches(locations.str) != 0, live_clipboard()
+	os.write_file(os.join_path(source, 'extra.txt'), 'extra')!
+	bad_list := 'extra.txt:1:3\n./missing.txt'
+	editor.window.set_clipboard(&bad_list)!
+	send(mut editor, `v`, platform.mod_super | platform.mod_shift, '')
+	pump_appkit(mut editor, .clipboard)
+	assert editor.status.contains('line 2') && editor.status.contains('missing.txt'), editor.status
+	send(mut editor, `l`, platform.mod_super | platform.mod_shift, '')
+	assert C.zp_test_clipboard_matches(locations.str) != 0, live_clipboard()
+	more := '資料/report #50%.txt:1:5\r\n\r\nextra.txt:1:3\r\n./extra.txt:1:4'
+	editor.window.set_clipboard(&more)!
+	send(mut editor, `v`, platform.mod_super | platform.mod_shift, '')
+	pump_appkit(mut editor, .clipboard)
+	send(mut editor, `l`, platform.mod_super | platform.mod_shift, '')
+	appended := '${locations}\nextra.txt:1:3'
+	assert C.zp_test_clipboard_matches(appended.str) != 0, live_clipboard()
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, platform.key_home, 0, '')
+	println('editor integration: AppKit pastes marked locations and preserves the batch on an invalid line')
 	assert editor.prompt == .file_picker && editor.document().path == active && editor.document().is_dirty()
 	send(mut editor, platform.key_enter, platform.mod_shift, '')
 	assert editor.document().path == file && editor.document().cursor == 1

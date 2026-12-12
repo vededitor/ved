@@ -58,6 +58,7 @@ enum PendingAction {
 
 enum PasteMode {
 	text
+	file_marks
 	above_line
 	match_indentation
 }
@@ -492,6 +493,12 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 			editor.paste_waiting = false
 			editor.paste_valid = false
 			if !accepted { return }
+			if editor.paste_mode == .file_marks {
+				if editor.prompt == .file_picker {
+					editor.paste_file_marks(&event.text) or { editor.report(err.msg()) }
+				}
+				return
+			}
 			if editor.is_picker_prompt() || editor.prompt in [.open, .save_as, .find, .go_to_line, .bookmark_label,
 				.replace_query, .replace_value, .new_project_file, .new_project_folder, .rename_project_entry,
 				.move_project_entry] {
@@ -778,6 +785,7 @@ fn (mut editor Editor) request_paste(mode PasteMode) {
 fn (mut editor Editor) paste_document(text &string) ! {
 	active := editor.active_tab
 	match editor.paste_mode {
+		.file_marks { return error('Open Find File to paste marked paths.') }
 		.above_line { editor.tabs[active].document.paste_above_line(text)! }
 		.match_indentation { editor.tabs[active].document.paste_with_matching_indentation(text)! }
 		.text {

@@ -599,6 +599,36 @@ fn (editor &Editor) resolve_picker_path(relative &string) string {
 	return resolved
 }
 
+fn (mut editor Editor) paste_file_marks(text &string) ! {
+	// Resolve the entire list before changing the current batch or selection.
+	mut added := []FileMark{}
+	mut seen := map[string]bool{}
+	for mark in editor.file_picker.marked { seen[mark.path.clone()] = true }
+	for index, line in text.split_into_lines() {
+		query := line.trim_space()
+		defer { unsafe { query.free() } }
+		if query.len == 0 { continue }
+		target := editor.direct_file_target(&query) or {
+			path := '${editor.file_picker.files.root}${os.path_separator}${query}'
+			defer { drop_owned(path) }
+			editor.picker_path_target(&path) or { editorapp.OpenTarget{} }
+		}
+		if target.directory || target.path.len == 0 {
+			return error('Expected a file on line ${index + 1}: ${query}')
+		}
+		if target.path in seen { continue }
+		seen[target.path.clone()] = true
+		added << FileMark{ path: target.path, location: target.location }
+	}
+	if added.len == 0 { return error('No new files to mark.') }
+	editor.file_picker.review_selected = editor.file_picker.marked.len
+	editor.file_picker.marked << added
+	editor.file_picker.reviewing_marks = true
+	editor.refresh_mark_labels()
+	editor.show_mark_error()
+	editor.needs_redraw = true
+}
+
 enum MarkCopyFormat {
 	absolute
 	relative

@@ -848,6 +848,12 @@ In review, **Command+Shift+L** on macOS or **Ctrl+Shift+L** on Linux copies
 the list with saved locations such as `src/main.v:12:3` or `src/lib.v:5-9`.
 Paths outside the search folder stay absolute. Marks without a location
 contribute just their path.
+In search or review, press **Command+Shift+V** on macOS or **Ctrl+Shift+V**
+on Linux to append a list of paths or locations, one per line. Relative paths
+start in the current search folder. Blank lines and duplicate files are
+skipped, keeping the first location. If any line names a folder or cannot
+be resolved, the batch stays unchanged. Otherwise review selects the first
+new mark. Ordinary paste still edits the query.
 In search or review, **Shift+Escape** clears all marks and returns to the
 current search without opening any files.
 In review, **Home** and **End** select the first and last marks. Hold **Alt**
