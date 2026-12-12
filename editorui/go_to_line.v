@@ -76,7 +76,7 @@ fn (editor &Editor) line_prompt_anchor() int {
 	} else { editor.prompt_selection_start }
 }
 
-fn (mut editor Editor) move_line_prompt_cursor(key u64, extend bool) ! {
+fn (mut editor Editor) move_line_prompt_cursor(key u64, extend bool, by_word bool) ! {
 	left := key == editorplatform.key_left
 	target := if key == editorplatform.key_home {
 		0
@@ -84,6 +84,8 @@ fn (mut editor Editor) move_line_prompt_cursor(key u64, extend bool) ! {
 		editor.prompt_text.len
 	} else if editor.prompt_selection_end > 0 && !extend {
 		if left { editor.prompt_selection_start } else { editor.prompt_selection_end }
+	} else if by_word {
+		editor.line_word_target(&editor.prompt_text, editor.prompt_cursor, if left { -1 } else { 1 }, false)!
 	} else {
 		editor.window.cluster_boundary(&editor.prompt_text, editor.prompt_cursor, if left { -1 } else { 1 })!
 	}

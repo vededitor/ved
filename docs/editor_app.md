@@ -429,6 +429,10 @@ or Shift+End to select to either end. You can also drag across the address
 or Shift+click to extend the selection. Double-click a number to select
 its digits without the sign or separators. Triple-click to select the
 whole address. Typing replaces the selection.
+Hold Option on macOS or Ctrl on Linux with Left or Right to move by word.
+Add Shift to select, or use the same modifier with Backspace or Delete
+to remove a word. For example, from the end of `12:345`, Option+Backspace
+on macOS or Ctrl+Backspace on Linux leaves `12:`.
 Press Up or Down to browse the last 50 confirmed addresses in this window.
 Consecutive repeats count once. Down past the newest entry restores your
 draft, including the insertion point and any selected text in the field.

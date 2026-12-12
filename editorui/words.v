@@ -89,9 +89,13 @@ fn (mut editor Editor) word_target(direction int, subword bool) !int {
 	if direction > 0 && offset == end { return imin(editor.tabs[active].document.len(), offset + 1) }
 	line := editor.tabs[active].document.line(row)
 	defer { drop_owned(line) }
-	stops := editor.window.grapheme_boundaries(&line)!
+	return start + editor.line_word_target(&line, offset - start, direction, subword)!
+}
+
+fn (mut editor Editor) line_word_target(line &string, local int, direction int, subword bool) !int {
+	if (direction < 0 && local == 0) || (direction > 0 && local == line.len) { return local }
+	stops := editor.window.grapheme_boundaries(line)!
 	defer { drop_owned(stops) }
-	local := offset - start
 	mut index := 0
 	limit := if direction < 0 { 0 } else { stops.len - 1 }
 	if direction < 0 {
@@ -103,16 +107,16 @@ fn (mut editor Editor) word_target(direction int, subword bool) !int {
 	mut run := WordKind.whitespace
 	for index != limit {
 		next := index + direction
-		kind := word_kind(&line, int(stops[imin(index, next)]))
+		kind := word_kind(line, int(stops[imin(index, next)]))
 		if run != .whitespace {
-			if kind != run || (subword && is_subword_boundary(&line, int(stops[index - 1]), int(stops[index]))) {
+			if kind != run || (subword && is_subword_boundary(line, int(stops[index - 1]), int(stops[index]))) {
 				break
 			}
 		}
 		run = kind
 		index = next
 	}
-	return start + int(stops[index])
+	return int(stops[index])
 }
 
 fn (mut editor Editor) move_word(direction int, extend bool, subword bool) ! {

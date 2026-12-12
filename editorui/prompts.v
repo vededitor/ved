@@ -408,14 +408,26 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		editor.search_bar_handoff = ''
 		return
 	}
-	if editor.prompt == .go_to_line && modifiers in [0, editorplatform.mod_shift]
-		&& key in [editorplatform.key_left, editorplatform.key_right, editorplatform.key_home, editorplatform.key_end] {
-		editor.move_line_prompt_cursor(key, shift)!
-		return
-	}
-	if editor.prompt == .go_to_line && modifiers == 0 && key in [editorplatform.key_up, editorplatform.key_down] {
-		editor.step_line_history(key == editorplatform.key_up)
-		return
+	if editor.prompt == .go_to_line {
+		plain := modifiers in [0, editorplatform.mod_shift]
+		by_word := word_modifier(modifiers)
+		if ((plain || by_word) && key in [editorplatform.key_left, editorplatform.key_right])
+			|| (plain && key in [editorplatform.key_home, editorplatform.key_end]) {
+			editor.move_line_prompt_cursor(key, shift, by_word)!
+			return
+		}
+		if by_word && key in [editorplatform.key_backspace, editorplatform.key_delete] {
+			if editor.prompt_selection_end == 0 {
+				arrow := if key == editorplatform.key_backspace { editorplatform.key_left } else { editorplatform.key_right }
+				editor.move_line_prompt_cursor(arrow, true, true)!
+			}
+			if editor.prompt_selection_end > 0 { editor.prompt_insert(''.to_owned()) }
+			return
+		}
+		if modifiers == 0 && key in [editorplatform.key_up, editorplatform.key_down] {
+			editor.step_line_history(key == editorplatform.key_up)
+			return
+		}
 	}
 	$if macos {
 		// Up and Down move between the rows of a query over several lines.

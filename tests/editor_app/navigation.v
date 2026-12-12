@@ -607,6 +607,7 @@ fn check_go_to_line_preview() ! {
 	check_line_address_selection()!
 	check_line_address_drag()!
 	check_line_address_clicks()!
+	check_line_address_words()!
 	check_line_prompt_error()!
 	check_go_to_line_extend_selection()!
 	check_navigation_at_wrap_boundary()!
@@ -1042,6 +1043,34 @@ fn check_line_address_clicks() ! {
 		if i == 3 { assert editor.document().anchor == editor.document().line_start(14) }
 	}
 	println('editor integration: double-click selects Go to Line address components and triple-click selects all')
+}
+
+fn check_line_address_words() ! {
+	word := $if macos { platform.mod_alt } $else { platform.mod_control }
+	mut editor := editorui.new_editor(editorapp.new_document('abcdef\n'.repeat(15))!, platform.headless(480, 359)!, 480, 359)!
+	for scenario in 0 .. 4 {
+		send(mut editor, `l`, platform.mod_control, '')
+		send(mut editor, 0, 0, '12:345')
+		match scenario {
+			0 { send(mut editor, platform.key_left, word | platform.mod_shift, '') }
+			1 { send(mut editor, platform.key_backspace, word, '') }
+			2 {
+				send(mut editor, platform.key_left, word, '')
+				send(mut editor, platform.key_delete, word, '')
+			}
+			else {
+				send(mut editor, platform.key_home, 0, '')
+				send(mut editor, platform.key_right, word, '')
+				send(mut editor, platform.key_right, word, '')
+				send(mut editor, platform.key_right, word | platform.mod_shift, '')
+				send(mut editor, platform.key_backspace, word, '')
+			}
+		}
+		send(mut editor, 0, 0, '${scenario + 2}')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.prompt == .none && editor.document().cursor == editor.document().offset_at(11, scenario + 1)
+	}
+	println('editor integration: Go to Line address word movement, selection and deletion preserve separators')
 }
 
 fn line_error_checksum(mut editor editorui.Editor) !u64 {
