@@ -261,6 +261,10 @@ fn check_project_search_filters(root &string) ! {
 	$if macos {
 		assert editorui.path_glob_matches('src/main.rs', 'src/**/*.rs')
 		assert editorui.path_glob_matches('src/lib/util.rs', 'src/**/*.rs')
+		// Retry the same suffix at several folder boundaries and filename offsets.
+		assert editorui.path_glob_matches('src/a/b/test-one.rs', 'src/**/test-*.?s')
+		assert !editorui.path_glob_matches('src/a/b/test-one.md', 'src/**/test-*.?s')
+		assert !editorui.path_glob_matches('src/contest-one.rs', 'src/**/test-*.?s')
 		assert editorui.path_glob_matches('src/lib/util.rs', 'vendor/*, src')
 		assert !editorui.path_glob_matches('README.md', 'src/**/*.rs')
 		// Like globset's, `*` crosses path separators.
@@ -416,6 +420,8 @@ fn check_project_search_regex(root &string) ! {
 		send(mut editor, `h`, platform.mod_super | platform.mod_shift, '')
 		send(mut editor, 0, 0, '<\$1>')
 		send(mut editor, platform.key_enter, platform.mod_super, '')
+		assert editor.project_match_paths() == ['main.rs', 'main.rs']
+		editor.frame()!
 		send(mut editor, `s`, platform.mod_super, '')
 		assert os.read_file(source)! == 'fn main() { let <a1> = 1; let <b22> = 2; }\n'
 	}

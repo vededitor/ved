@@ -574,7 +574,8 @@ fn (mut editor Editor) shift_project_matches(path &string, ranges &[]editorapp.S
 			editor.project_search.buffers[buffer].document.position(start)
 		}
 		editor.project_search.matches[index] = editorapp.ProjectTextMatch{
-			...editor.project_search.matches[index]
+			path: editor.project_search.matches[index].path.clone()
+			excerpt: editor.project_search.matches[index].excerpt.clone()
 			range: editorapp.SelectionRange{ start: start, end: end }
 			location: editorapp.FileLocation{ line: u32(position.row + 1), column: u32(position.column + 1) }
 		}

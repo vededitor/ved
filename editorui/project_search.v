@@ -473,31 +473,33 @@ fn path_matches_any(relative &string, patterns &string) bool {
 		pattern := raw.trim_space().trim_right('/')
 		if pattern.len == 0 { continue }
 		if *relative == pattern || relative.starts_with(pattern + '/') { return true }
-		if glob_matches(pattern, *relative) { return true }
+		if glob_matches(&pattern, relative, 0, 0) { return true }
 	}
 	return false
 }
 
 // glob_matches follows globset's defaults, which Zed's PathMatcher uses:
 // `*` and `**` match any characters, path separators too, and `?` one.
-fn glob_matches(pattern string, path string) bool {
-	if pattern.len == 0 { return path.len == 0 }
-	// `**/` matches no folder or any folders.
-	if pattern.starts_with('**/') {
-		rest := pattern[3..]
-		for at in 0 .. path.len + 1 {
-			if (at == 0 || path[at - 1] == `/`) && glob_matches(rest, path[at..]) { return true }
+// Borrow both strings across retries. Each branch advances only its offsets.
+fn glob_matches(pattern &string, path &string, pattern_start int, path_start int) bool {
+	mut p := pattern_start
+	mut at := path_start
+	for p < pattern.len {
+		if (*pattern)[p] == `*` {
+			stars_start := p
+			for p < pattern.len && (*pattern)[p] == `*` { p++ }
+			// `**/` can skip zero folders or resume after a separator.
+			folders := p - stars_start == 2 && p < pattern.len && (*pattern)[p] == `/`
+			if folders { p++ }
+			for next in at .. path.len + 1 {
+				if folders && next != at && (*path)[next - 1] != `/` { continue }
+				if glob_matches(pattern, path, p, next) { return true }
+			}
+			return false
 		}
-		return false
+		if at == path.len || ((*pattern)[p] != `?` && (*pattern)[p] != (*path)[at]) { return false }
+		p++
+		at++
 	}
-	if pattern[0] == `*` {
-		rest := pattern.trim_left('*')
-		for at in 0 .. path.len + 1 {
-			if glob_matches(rest, path[at..]) { return true }
-		}
-		return false
-	}
-	if path.len == 0 { return false }
-	if pattern[0] == `?` { return glob_matches(pattern[1..], path[1..]) }
-	return pattern[0] == path[0] && glob_matches(pattern[1..], path[1..])
+	return at == path.len
 }
