@@ -157,6 +157,15 @@ fn (picker &FilePicker) direct_file_target(query &string) ?editorapp.OpenTarget 
 		defer { unsafe { reference.free() } }
 		return editorapp.resolve_existing_target(&reference) or { editorapp.OpenTarget{} }
 	}
+	// Only an exact directory takes precedence over a fuzzy path such as "sr/".
+	if query.ends_with('/') {
+		path := '${picker.files.root}${os.path_separator}${*query}'
+		defer { drop_owned(path) }
+		target := editorapp.resolve_existing_target(&path) or { return none }
+		if target.directory { return target }
+		drop_owned(target)
+		return none
+	}
 	unquoted := editorapp.unquote_file_reference(query) or { return none }
 	defer { unsafe { unquoted.free() } }
 	// As with an unquoted query, the existing spelling takes precedence.
@@ -172,7 +181,7 @@ fn (picker &FilePicker) direct_file_target(query &string) ?editorapp.OpenTarget 
 
 fn (picker &FilePicker) direct_file_reference(query &string) ?string {
 	if os.is_abs_path(*query) || editorapp.is_file_url_reference(query) { return query.clone() }
-	if query.starts_with('./') || query.starts_with('../') {
+	if *query == '..' || query.starts_with('./') || query.starts_with('../') {
 		return '${picker.files.root}${os.path_separator}${*query}'
 	}
 	if query.starts_with('~/') {

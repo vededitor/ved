@@ -167,6 +167,12 @@ xdotool type --clearmodifiers --delay 15 './'
 xdotool key --clearmodifiers ctrl+alt+shift+c
 wait_for_clipboard '.'
 xdotool key --clearmodifiers ctrl+a
+xdotool type --clearmodifiers --delay 15 '..'
+xdotool key --clearmodifiers Return
+xdotool type --clearmodifiers --delay 15 'src/'
+xdotool key --clearmodifiers ctrl+alt+shift+c
+wait_for_clipboard 'src'
+xdotool key --clearmodifiers Return
 xdotool type --clearmodifiers --delay 15 './zcomment.v'
 xdotool key --clearmodifiers Return
 wait_for_tab zcomment.v

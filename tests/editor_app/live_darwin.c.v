@@ -1951,7 +1951,7 @@ fn check_live_folder_search(directory &string) ! {
 	editor.open_path(outside.clone())!
 	assert C.zp_test_post_key(c'p', 35, 1) != 0
 	pump_appkit(mut editor, .key_down)
-	send(mut editor, 0, 0, './src')
+	send(mut editor, 0, 0, 'src/')
 	assert C.zp_test_post_key(c'\r', 36, 0) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .file_picker && editor.document().path == os.real_path(outside)

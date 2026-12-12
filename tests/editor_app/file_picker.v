@@ -735,6 +735,25 @@ fn check_file_picker_enters_folder(root &string) ! {
 	assert editor.document().path == os.real_path(inside)
 	assert editor.document().cursor == 'header\nse'.len
 	println('editor integration: Find File enters folder paths, parent folders, and local folder links while retaining marks')
+
+	open_picker(mut editor, 'src/')
+	finish_file_scan(mut editor)
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .file_picker
+	send(mut editor, 0, 0, '..')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .file_picker
+	send(mut editor, 0, 0, './top.txt:1:2')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(inside)
+	assert editor.document().cursor == 1
+
+	// There is no literal sr folder, so the partial query still matches src/nested.txt.
+	open_picker(mut editor, 'sr/')
+	finish_file_scan(mut editor)
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'nested'
+	println('editor integration: Find File enters exact relative folders and keeps partial folder queries fuzzy')
 }
 
 fn check_file_picker_previews(root &string) ! {

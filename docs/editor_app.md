@@ -847,10 +847,11 @@ resolve to the same path share a mark.
 You can paste a path or local link with surrounding quotes. For paths, a
 location suffix can follow the closing quote, as in `"path with spaces.txt":12:3`.
 Path suffixes such as `:12:3` and URL fragments such as `#L12-L15` work here too.
-Type a folder path such as `./src` or paste a local folder link, then press
-**Enter** to search that folder. With files marked, use **Shift+Enter** to
-switch folders and keep those marks available. Use `../` to search the
-parent folder.
+Type `src/`, `./src`, or a local folder link and press **Enter** to search
+that folder. A trailing slash selects an existing folder by its exact path.
+If there’s no exact match, a partial path like `sr/` still searches filenames
+in the current scope. Use `..` or `../` to move up one level. With files
+marked, use **Shift+Enter** to switch folders and keep the marks.
 On macOS, press **Option+Enter** to open the selected file in the reusable
 preview tab. Open the same result with Enter to keep it as a regular tab.
 The picker uses Zed's translated fuzzy matcher and shows the 50 best matches
@@ -1338,6 +1339,11 @@ the full editor ASan/UBSan suite passed. Editor integration, ownership
 checks, live AppKit, and Linux arm64 X11 also passed with upstream
 **V 0.5.3 e757bd7** at source revision
 `e757bd78d3b4f5dd7b143580adbdad30c5114f9c`.
+
+Find File navigation with `src/` and `..` passed editor integration, live
+AppKit, ownership checks, and ASan/UBSan with upstream **V 0.5.3 d8099d1**
+at source revision `d8099d135107f01b1621531dbe28badd095fedc3`. Linux arm64
+X11 passed on rerun after the first run stopped at the drag-scrolling check.
 
 Keep Preview Tab works from the Command Palette and the tab context menu.
 Editor integration, live AppKit and Linux arm64 X11, ownership checks, and
