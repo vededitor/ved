@@ -214,6 +214,7 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 		[base + '#L8', '8'],
 		[base + '#L8%431', '8:1'],
 		['${fixture}#L6-L7', '6-7'],
+		['${fixture}:8:1:\tnote: see here', '8:1'],
 		['${fixture}.other#L8C1', '${fixture}.other#L8C1'],
 	] {
 		check_line_paste(mut editor, &pair[0], &pair[1])
@@ -450,6 +451,12 @@ fn check_live_copy_paths(directory &string) ! {
 
 	for pair in [
 		['./notes.txt:1-3', '1-3'],
+		['./notes.txt:1:3: error: unknown name', '1:3'],
+		['notes.txt:5: warning: unused variable', '5'],
+		['notes.txt:1:4:', '1:4'],
+		['notes.txt:1:0: error', 'notes.txt:1:0: error'],
+		['notes.txt:1:2:3: error', 'notes.txt:1:2:3: error'],
+		['other.txt:1:2: error', 'other.txt:1:2: error'],
 		['./notes.txt#L1C1', '1:1'],
 		['../notes.txt:1:2', '../notes.txt:1:2'],
 		['./notes.txt.old#L1', './notes.txt.old#L1'],

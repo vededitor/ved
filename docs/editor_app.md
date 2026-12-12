@@ -442,6 +442,8 @@ For example, `src/main.v:12:3` and `src/main.v#L12C3` both become `12:3`
 when that file is active. Project-relative paths can also start with `./`,
 as in `./src/main.v:12:3`. An explicit `#L12C1` becomes `12:1`, while
 `#L12` alone in a file link becomes `12`.
+You can also paste a single compiler diagnostic for the active file.
+For example, `src/main.v:12:3: error: unknown name` becomes `12:3`.
 References to other files stay as text. Go to Line never switches files.
 Hold Option on macOS or Ctrl on Linux with Left or Right to move by word.
 Add Shift to select, or use the same modifier with Backspace or Delete

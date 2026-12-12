@@ -228,10 +228,18 @@ fn (editor &Editor) active_file_address(text &string) ?string {
 	suffix := (*text)[length + 1..]
 	if (*text)[length] == `#` { return editorapp.fragment_address(&suffix) }
 	if (*text)[length] != `:` { return none }
-	if suffix.len == 0 || !suffix[0].is_digit() || editorapp.parse_line_location(&suffix) == none {
-		return none
+	if suffix.len == 0 || !suffix[0].is_digit() { return none }
+	if editorapp.parse_line_location(&suffix) != none { return suffix }
+	// Compilers often follow the location with a colon and a message.
+	for i, ch in suffix {
+		if ch.is_digit() { continue }
+		if ch != `:` { return none }
+		if i + 1 < suffix.len && suffix[i + 1] !in [` `, `\t`] { continue }
+		address := suffix[..i]
+		if editorapp.parse_line_location(&address) == none { return none }
+		return address
 	}
-	return suffix
+	return none
 }
 
 fn (mut editor Editor) paste_line_address(text &string) {
