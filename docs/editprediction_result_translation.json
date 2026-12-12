@@ -1,0 +1,55 @@
+{
+  "rank": 896,
+  "source": "crates/edit_prediction/src/prediction.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "592d5e3b1af13d185983af4ebf75fde19bc8b39e",
+  "status": "pending_ownership_validation",
+  "module": "editprediction",
+  "files": [
+    "editprediction/prediction_result.v",
+    "editprediction/types.v",
+    "editprediction/prediction_result_test.v"
+  ],
+  "functions": [
+    [
+      "EditPredictionId::from",
+      "prediction_element_name"
+    ],
+    [
+      "EditPredictionId::fmt",
+      "prediction_id_display"
+    ],
+    [
+      "EditPredictionResult::new",
+      "new_prediction_result"
+    ],
+    [
+      "EditPredictionResult::new_rejected",
+      "new_rejected_prediction"
+    ],
+    [
+      "EditPrediction::interpolate",
+      "interpolate_prediction"
+    ],
+    [
+      "EditPrediction::targets_buffer",
+      "prediction_targets_buffer"
+    ],
+    [
+      "EditPrediction::fmt",
+      "prediction_debug"
+    ]
+  ],
+  "comments": [
+    {
+      "line": 31,
+      "text": "/// A prediction response that was returned from the provider, whether it was ultimately valid or not."
+    }
+  ],
+  "limitations": [
+    "Existing store uses owned arrays and cloned edit strings rather than the original Arc slice; native entity lifetimes are retained through Buffer.clone().",
+    "Zeta2/Zeta3 tagged input serialization remains supplied by existing JSON input boundary; UI2 element identity is an owned name placeholder.",
+    "Native buffer read, interpolation, and preview generation are typed host adapters; preview callback is synchronous at the async host boundary.",
+    "Compiler and tests not run."
+  ]
+}

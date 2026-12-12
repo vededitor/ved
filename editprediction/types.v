@@ -379,6 +379,7 @@ pub:
 	snapshot        text.TextSnapshot
 	edits           []Edit
 	cursor_position ?text.Anchor
+	cursor_offset   u64 // Offset into the inserted text from the cursor anchor.
 	editable_range  ?text.AnchorRange
 	preview_text    text.TextSnapshot
 	inputs_json     string
@@ -387,6 +388,7 @@ pub:
 	trigger         Trigger
 }
 
+// A prediction response that was returned from the provider, whether it was ultimately valid or not.
 pub struct PredictionResult implements IClone {
 pub:
 	prediction    EditPrediction
