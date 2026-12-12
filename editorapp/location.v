@@ -31,14 +31,18 @@ pub fn (target &OpenTarget) allows_new_file() bool {
 	return !target.existing_only && target.location == none
 }
 
-fn (d &Document) caret_location() FileLocation {
-	pos := d.position(d.cursor)
+fn (d &Document) caret_location(offset int) FileLocation {
+	pos := d.position(offset)
 	return FileLocation{ line: u32(pos.row + 1), column: u32(pos.column + 1) }
 }
 
 pub fn (d &Document) caret_location_label(path &string) string {
-	pos := d.caret_location()
-	return '${*path}:${pos.line}:${pos.column}'
+	mut labels := []string{cap: d.selection_count()}
+	for selection in d.selections() {
+		pos := d.caret_location(selection.cursor)
+		labels << '${*path}:${pos.line}:${pos.column}'
+	}
+	return labels.join('\n')
 }
 
 pub fn (d &Document) file_location_label(path &string) string {

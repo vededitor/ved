@@ -9,7 +9,11 @@ import utilpaths
 
 pub fn (d &Document) caret_location_url() !string {
 	if !d.has_saved_file() { return error('Open or save a file to copy its link.') }
-	return local_file_url(&d.path, d.caret_location())
+	mut links := []string{cap: d.selection_count()}
+	for selection in d.selections() {
+		links << local_file_url(&d.path, d.caret_location(selection.cursor))!
+	}
+	return links.join('\n')
 }
 
 pub fn (d &Document) file_location_url() !string {

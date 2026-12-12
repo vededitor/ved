@@ -1690,6 +1690,18 @@ fn check_copy_project_paths(root &string) ! {
 	os.mkdir_all(os.join_path(project, 'src'))!
 	os.mkdir_all(other_project)!
 	os.write_file(outside, 'selected text')!
+	mut selected := editorapp.open_document(outside.clone())!
+	ranges := [
+		editorapp.SelectionState{ anchor: 9, cursor: 13, id: 1 },
+		editorapp.SelectionState{ anchor: 8, cursor: 0, id: 2 },
+	]
+	selected.set_selections(&ranges)
+	name := 'outside.txt'
+	assert selected.caret_location_label(&name) == 'outside.txt:1:1\noutside.txt:1:14'
+	links := selected.caret_location_url()!
+	assert links.contains('/outside.txt#L1\nfile://') && links.ends_with('/outside.txt#L1C14')
+	assert selected.cursor == 0 && selected.anchor == 8 && selected.selection_count() == 2
+	println('editor integration: caret copies use the moving ends of forward and backward selections')
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 359)!, 680, 359)!
 	enter := platform.key_enter
 	open_command_palette(mut editor, 'copy path')

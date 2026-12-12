@@ -540,6 +540,20 @@ fn check_live_copy_paths(directory &string) ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().cursor == offset && editor.document().anchor == offset
 	println('editor integration: AppKit copies and reopens the exact Unicode caret column')
+	send(mut editor, platform.key_up, platform.mod_super | platform.mod_alt, '')
+	assert editor.document().selection_count() == 2
+	before := editor.document().selections()
+	open_command_palette(mut editor, 'Copy Caret Location')
+	send(mut editor, platform.key_enter, 0, '')
+	assert C.zp_test_clipboard_matches(c'caret #1.txt:1:3\ncaret #1.txt:2:3') != 0, live_clipboard()
+	assert editor.document().selections() == before
+	open_command_palette(mut editor, 'Copy Local Link to Caret')
+	send(mut editor, platform.key_enter, 0, '')
+	caret_links := live_clipboard()
+	assert caret_links.contains('/caret%20%231.txt#L1C3\nfile://'), caret_links
+	assert caret_links.ends_with('/caret%20%231.txt#L2C3'), caret_links
+	assert editor.document().selections() == before
+	println('editor integration: AppKit copies every caret in document order without changing selections')
 }
 
 fn check_live_reveal_in_finder(directory &string) ! {

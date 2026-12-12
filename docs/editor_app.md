@@ -486,6 +486,9 @@ that line.
 **Copy Caret Location** uses the same path rules and includes the exact
 line and column, such as `src/main.v:12:3`. With text selected, it copies
 the position of the moving end of the selection. Both numbers start at one.
+With multiple cursors, **Copy Caret Location** and **Copy Local Link to Caret**
+copy one entry per caret in document order, one per line. Both commands
+preserve all selections.
 
 On macOS, Command+O and **Open File or Folder** show the system Open panel.
 Select files and folders to open. The last selected folder sets the project
