@@ -66,7 +66,7 @@ fn check_line_paste(mut editor editorui.Editor, reference &string, expected &str
 }
 
 fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
-	fixture := os.join_path(os.dir(*path), 'appkit-drag@scroll.txt:42')
+	fixture := os.join_path(os.dir(*path), 'appkit-drag in @scroll.txt:42')
 	long_line := '0123456789'.repeat(16)
 	os.write_file(fixture, '${long_line}\n' + 'scroll row\n'.repeat(40)) or { panic(err) }
 	editor.open_path(fixture.clone()) or { panic(err) }
@@ -221,6 +221,7 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 		['run@${fixture}:8', '8'],
 		['at App.Run() in ${fixture}:line 8', '8'],
 		['thrown in ${fixture} on line 8', '8'],
+		['PHP Notice: missing in ${fixture} on line 9', '9'],
 		['@${base}:5:3', '5:3'],
 		['run@${base}.other:8:1', 'run@${base}.other:8:1'],
 		['at ${base}.other:8:1', 'at ${base}.other:8:1'],
@@ -468,6 +469,12 @@ fn check_live_copy_paths(directory &string) ! {
 		['#0 ${active}(42): run()', '42'],
 		['#12  ./notes.txt(7): App->run()', '7'],
 		['  thrown in ${active} on line 12', '12'],
+		['PHP Warning:  missing key in array in ${active} on line 42', '42'],
+		['Parse error: unexpected token in ./notes.txt on line 7', '7'],
+		['PHP Fatal error: failed in notes.txt on line 3', '3'],
+		['Warning: bad in notes.txt on line 0', 'Warning: bad in notes.txt on line 0'],
+		['Notice: bad in other.txt on line 4', 'Notice: bad in other.txt on line 4'],
+		['See code in notes.txt on line 3', 'See code in notes.txt on line 3'],
 		['#x notes.txt(7): run()', '#x notes.txt(7): run()'],
 		['#1 other.txt(7): run()', '#1 other.txt(7): run()'],
 		['#1 notes.txt(0): run()', '#1 notes.txt(0): run()'],

@@ -216,6 +216,9 @@ fn (editor &Editor) active_file_address(text &string) ?string {
 		suffix := frame[length + 1..]
 		return editorapp.ruby_frame_line_address(&suffix)
 	}
+	if text.contains(' on line ') {
+		if address := editor.php_diagnostic_address(text) { return address }
+	}
 	if address := editor.stack_frame_address(text) { return address }
 	frame_prefix := 'File "'
 	if text.starts_with(frame_prefix) {
@@ -231,6 +234,35 @@ fn (editor &Editor) active_file_address(text &string) ?string {
 	return editor.file_reference_address(&reference)
 }
 
+fn (editor &Editor) php_diagnostic_address(text &string) ?string {
+	prefix := 'thrown in '
+	if text.starts_with(prefix) {
+		return editor.marked_stack_line_address(text, prefix.len, ' on line ')
+	}
+	start := if text.starts_with('PHP ') { 4 } else { 0 }
+	colon := text.index_u8(`:`)
+	if colon <= start { return none }
+	label := (*text)[start..colon]
+	if label !in ['Warning', 'Notice', 'Deprecated', 'Fatal error', 'Parse error',
+		'Recoverable fatal error', 'Strict Standards'] {
+		return none
+	}
+	// Both the message and the filename can contain " in ". Check the
+	// absolute and project-relative spellings against the end of the message.
+	marker := ' on line '
+	end := text.last_index(marker) or { return none }
+	path := &editor.tabs[editor.active_tab].document.path
+	if path.len == 0 { return none }
+	relative := editor.project.tree.relative_path(path) or { ''.to_owned() }
+	defer { drop_owned(relative) }
+	for length in [path.len, relative.len, relative.len + 2] {
+		separator := end - length - 4
+		if separator <= colon + 1 || text.index_after_(' in ', separator) != separator { continue }
+		if address := editor.marked_stack_line_address(text, separator + 4, marker) { return address }
+	}
+	return none
+}
+
 fn (editor &Editor) stack_frame_address(text &string) ?string {
 	if text.starts_with('#') {
 		// PHP numbers its frames starting at #0. Leave #L fragments alone.
@@ -241,10 +273,6 @@ fn (editor &Editor) stack_frame_address(text &string) ?string {
 		length := editor.active_path_length(&frame) or { return none }
 		if length >= frame.len || frame[length] != `(` { return none }
 		return editorapp.parenthesized_line_address(&frame, length)
-	}
-	php_prefix := 'thrown in '
-	if text.starts_with(php_prefix) {
-		return editor.marked_stack_line_address(text, php_prefix.len, ' on line ')
 	}
 	if text.starts_with('at ') {
 		frame := (*text)[3..].trim_space()

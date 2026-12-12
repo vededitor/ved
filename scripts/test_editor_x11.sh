@@ -156,6 +156,7 @@ done
 check_line_paste 'at app.Main.run(src/nested.txt:12)' '12'
 check_line_paste '#0 src/nested.txt(7): run()' '7'
 check_line_paste '  thrown in src/nested.txt on line 12' '12'
+check_line_paste 'PHP Warning:  undefined variable in src/nested.txt on line 9' '9'
 check_line_paste '   at App.Run() in src/nested.txt:line 42' '42'
 check_line_paste 'run@src/nested.txt:7' '7'
 check_line_paste '  File "src/nested.txt", line 1, in run' '1'
