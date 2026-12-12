@@ -81,6 +81,14 @@ fn (mut d Document) record_line_ending_change(ending tb.LineEnding, transaction 
 		d.buffer.history.redo_stack.clear()
 		metadata_id := d.buffer.push_empty_transaction(time.sys_mono_now())
 		d.record_transaction(metadata_id, SelectionState{ cursor: d.cursor, anchor: d.anchor }, none)
+		// Format-only transactions leave every selection at the same offset.
+		// A reload that also edits text already recorded its own before/after sets.
+		if d.has_other_selections() {
+			d.others_history[metadata_id.key()] = OtherSelections{
+				before: d.others.clone()
+				after: d.others.clone()
+			}
+		}
 		metadata_id
 	}
 	key := id.key()

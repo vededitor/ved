@@ -1069,6 +1069,8 @@ Choose **LF (Unix)** or **CRLF (Windows)** from the line endings menu. Press L
 or C to select the respective format, or Esc to cancel. The change applies to
 the active tab and is undoable. When the document contains line breaks, it
 marks the tab as modified. Save writes all line breaks in the selected format.
+Changing line endings and saving preserve all carets and selections. Undo
+and Redo restore the selections recorded when you changed the format.
 
 Use Ctrl+Shift+R to reload disk changes in the active tab. If the tab has
 unsaved changes, press R to reload or Escape to cancel. A successful reload
