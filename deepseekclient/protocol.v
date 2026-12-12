@@ -223,11 +223,20 @@ fn required_u32(fields &map[string]core.JsonValue, name string) !u32 {
 	if value > 0xffffffff { return error('${name} exceeds u32') }
 	return u32(value)
 }
-fn optional_text(fields &map[string]core.JsonValue, name string) !?string {
+// V's Result and Option are separate types. Carry the optional value in a
+// result payload so invalid JSON is distinguishable from a missing string.
+struct OptionalWireText {
+	value ?string
+}
+fn (text OptionalWireText) into_option() ?string { return text.value }
+fn optional_text(fields &map[string]core.JsonValue, name string) !OptionalWireText {
 	if value := (*fields)[name] {
-		if !value.is_null() { return value.as_string() or { return error('expected string ${name}') } }
+		if !value.is_null() {
+			decoded := value.as_string() or { return error('expected string ${name}') }
+			return OptionalWireText{value: decoded}
+		}
 	}
-	return none
+	return OptionalWireText{}
 }
 fn default_u64(fields &map[string]core.JsonValue, name string) !u64 {
 	if value := (*fields)[name] {
@@ -242,7 +251,7 @@ fn decode_part(value &core.JsonValue) !MessagePart {
 	if kind != 'image_url' { return error('unknown message part ${kind}') }
 	image := required(&fields, 'image_url')!
 	data := image.object()!
-	return MessagePart{kind: .image, image_url: ImageUrl{url: required_text(&data, 'url')!, detail: optional_text(&data, 'detail')!}}
+	return MessagePart{kind: .image, image_url: ImageUrl{url: required_text(&data, 'url')!, detail: optional_text(&data, 'detail')!.into_option()}}
 }
 fn decode_content(value &core.JsonValue) !MessageContent {
 	if text := value.as_string() { return plain_content(text) }
@@ -271,7 +280,7 @@ fn decode_message(value &core.JsonValue) !RequestMessage {
 			if items := fields['tool_calls'] {
 				for item in items.array()! { calls << decode_call(&item)! }
 			}
-			return RequestMessage{role: role, assistant_content: optional_text(&fields, 'content')!, tool_calls: calls, reasoning_content: optional_text(&fields, 'reasoning_content')!}
+			return RequestMessage{role: role, assistant_content: optional_text(&fields, 'content')!.into_option(), tool_calls: calls, reasoning_content: optional_text(&fields, 'reasoning_content')!.into_option()}
 		}
 		.system { return RequestMessage{role: role, system_content: required_text(&fields, 'content')!} }
 		.user, .tool {
@@ -292,7 +301,7 @@ fn decode_usage(value &core.JsonValue) !Usage {
 }
 fn decode_function_chunk(value &core.JsonValue) !FunctionChunk {
 	fields := value.object()!
-	return FunctionChunk{name: optional_text(&fields, 'name')!, arguments: optional_text(&fields, 'arguments')!}
+	return FunctionChunk{name: optional_text(&fields, 'name')!.into_option(), arguments: optional_text(&fields, 'arguments')!.into_option()}
 }
 fn decode_tool_chunk(value &core.JsonValue) !ToolCallChunk {
 	fields := value.object()!
@@ -300,7 +309,7 @@ fn decode_tool_chunk(value &core.JsonValue) !ToolCallChunk {
 	if item := fields['function'] {
 		if !item.is_null() { function = decode_function_chunk(&item)! }
 	}
-	return ToolCallChunk{index: required_u64(&fields, 'index')!, id: optional_text(&fields, 'id')!, function: function}
+	return ToolCallChunk{index: required_u64(&fields, 'index')!, id: optional_text(&fields, 'id')!.into_option(), function: function}
 }
 fn decode_delta(value &core.JsonValue) !StreamDelta {
 	fields := value.object()!
@@ -319,7 +328,7 @@ fn decode_delta(value &core.JsonValue) !StreamDelta {
 			calls = chunks
 		}
 	}
-	return StreamDelta{role: role, content: optional_text(&fields, 'content')!, reasoning_content: optional_text(&fields, 'reasoning_content')!, tool_calls: calls}
+	return StreamDelta{role: role, content: optional_text(&fields, 'content')!.into_option(), reasoning_content: optional_text(&fields, 'reasoning_content')!.into_option(), tool_calls: calls}
 }
 
 pub fn decode_stream_response(payload &string) !StreamResponse {
@@ -330,7 +339,7 @@ pub fn decode_stream_response(payload &string) !StreamResponse {
 	for item in choices_value.array()! {
 		entry := item.object()!
 		delta := required(&entry, 'delta')!
-		choices << StreamChoice{index: required_u32(&entry, 'index')!, delta: decode_delta(&delta)!, finish_reason: optional_text(&entry, 'finish_reason')!}
+		choices << StreamChoice{index: required_u32(&entry, 'index')!, delta: decode_delta(&delta)!, finish_reason: optional_text(&entry, 'finish_reason')!.into_option()}
 	}
 	mut usage := ?Usage(none)
 	if item := fields['usage'] { if !item.is_null() { usage = decode_usage(&item)! } }
@@ -345,8 +354,8 @@ pub fn decode_response(payload &string) !Response {
 	for item in choices_value.array()! {
 		entry := item.object()!
 		message := required(&entry, 'message')!
-		choices << Choice{index: required_u32(&entry, 'index')!, message: decode_message(&message)!, finish_reason: optional_text(&entry, 'finish_reason')!}
+		choices << Choice{index: required_u32(&entry, 'index')!, message: decode_message(&message)!, finish_reason: optional_text(&entry, 'finish_reason')!.into_option()}
 	}
 	usage := required(&fields, 'usage')!
-	return Response{id: required_text(&fields, 'id')!, object: required_text(&fields, 'object')!, created: required_u64(&fields, 'created')!, model: required_text(&fields, 'model')!, choices: choices, usage: decode_usage(&usage)!, reasoning_content: optional_text(&fields, 'reasoning_content')!}
+	return Response{id: required_text(&fields, 'id')!, object: required_text(&fields, 'object')!, created: required_u64(&fields, 'created')!, model: required_text(&fields, 'model')!, choices: choices, usage: decode_usage(&usage)!, reasoning_content: optional_text(&fields, 'reasoning_content')!.into_option()}
 }
