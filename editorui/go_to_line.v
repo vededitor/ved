@@ -183,8 +183,19 @@ fn (mut editor Editor) step_line_history(up bool) {
 	editor.needs_redraw = true
 }
 
+const line_paste_error = 'Paste one nonempty line into Go to Line.'
+
+fn (mut editor Editor) paste_line_address(text &string) {
+	address := text.trim_space()
+	if address.len == 0 || address.contains('\n') || address.contains('\r') || address.contains('\x00') {
+		editor.report(line_paste_error)
+		return
+	}
+	editor.prompt_insert(address)
+}
+
 fn (mut editor Editor) refresh_line_prompt() {
-	if editor.line_prompt_invalid {
+	if editor.line_prompt_invalid || editor.status == line_paste_error {
 		editor.line_prompt_invalid = false
 		editor.status = ''
 	}

@@ -156,6 +156,29 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	assert C.zp_test_post_key(c'\r', 36, 0) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .none && editor.document().selected_text() == 'scroll row\nscroll row\n'
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '4:2')
+	send(mut editor, `a`, platform.mod_super, '')
+	for rejected in [' \t\r\n', '2:1\n3:2'] {
+		editor.window.set_clipboard(&rejected) or { panic(err) }
+		send(mut editor, `v`, platform.mod_super, '')
+		pump_appkit(mut editor, .clipboard)
+		assert editor.status.contains('one nonempty line')
+	}
+	address := '\r\n  5:3\t\r\n'
+	editor.window.set_clipboard(&address) or { panic(err) }
+	send(mut editor, `v`, platform.mod_super, '')
+	pump_appkit(mut editor, .clipboard)
+	assert editor.status == '' && editor.document().selected_text() == 'scroll row\nscroll row\n'
+	send(mut editor, `z`, platform.mod_super, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().cursor == editor.document().offset_at(3, 1)
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, `v`, platform.mod_super, '')
+	pump_appkit(mut editor, .clipboard)
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().cursor == editor.document().offset_at(4, 2)
+	println('editor integration: AppKit pastes one address and preserves the draft on rejected input')
 	assert C.zp_test_post_key(c'w', 13, 1) != 0
 	pump_appkit(mut editor, .key_down)
 }

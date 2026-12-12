@@ -422,6 +422,13 @@ xdotool key --clearmodifiers ctrl+l
 xdotool type --clearmodifiers --delay 15 '1:4'
 xdotool key --clearmodifiers Return shift+Right ctrl+c
 wait_for_clipboard 'g'
+printf '\r\n  1:5\t\r\n' | xclip -selection clipboard -in
+xdotool key --clearmodifiers ctrl+l ctrl+v
+sleep 0.2
+xdotool key --clearmodifiers ctrl+a ctrl+c
+wait_for_clipboard '1:5'
+xdotool key --clearmodifiers Return shift+Right ctrl+c
+wait_for_clipboard 'i'
 xdotool key --clearmodifiers Home ctrl+l
 xdotool type --clearmodifiers --delay 15 ':4'
 xdotool key Caps_Lock Num_Lock shift+Return Num_Lock Caps_Lock

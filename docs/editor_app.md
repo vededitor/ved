@@ -429,6 +429,8 @@ or Shift+End to select to either end. You can also drag across the address
 or Shift+click to extend the selection. Double-click a number to select
 its digits without the sign or separators. Triple-click to select the
 whole address. Typing replaces the selection.
+When you paste, Go to Line trims surrounding spaces, tabs, and line breaks.
+Blank text or multiple lines of content leave the field and selection intact.
 Hold Option on macOS or Ctrl on Linux with Left or Right to move by word.
 Add Shift to select, or use the same modifier with Backspace or Delete
 to remove a word. For example, from the end of `12:345`, Option+Backspace
