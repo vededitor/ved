@@ -331,6 +331,9 @@ fn (editor &Editor) line_prompt_help(cursor editorapp.Position, preview ?LinePre
 	if editor.prompt_text.len > 0 {
 		return 'Try 12, 12:3, :3, 12-15, or +5.'
 	}
+	if editor.document().has_selection() {
+		return 'Shift+Tab to use the selected lines.'
+	}
 	count := editor.tabs[editor.active_tab].document.line_count()
 	return 'Current Line: ${cursor.row + 1} of ${count} (column ${cursor.column + 1})'
 }

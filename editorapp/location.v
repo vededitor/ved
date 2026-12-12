@@ -45,6 +45,12 @@ pub fn (d &Document) caret_location_label(path &string) string {
 	return labels.join('\n')
 }
 
+// An explicit range selects whole lines even when both ends are the same.
+pub fn (d &Document) selected_line_range_label() string {
+	rows := d.selected_rows()
+	return '${rows.first + 1}-${rows.last + 1}'
+}
+
 pub fn (d &Document) file_location_label(path &string) string {
 	mut labels := []string{cap: d.selection_count()}
 	for selection in d.selections() {

@@ -601,6 +601,7 @@ fn check_go_to_line_preview() ! {
 	check_go_to_line_current_column()!
 	check_line_column_completion()!
 	check_line_range_completion()!
+	check_selected_line_completion()!
 	check_line_prompt_error()!
 	check_go_to_line_extend_selection()!
 	check_navigation_at_wrap_boundary()!
@@ -858,6 +859,33 @@ fn check_line_range_completion() ! {
 		assert editor.document().selections() == carets
 	}
 	println('editor integration: Tab completes a range through the newest caret and Back restores all selections')
+}
+
+fn check_selected_line_completion() ! {
+	for scenario in 0 .. 3 {
+		mut doc := editorapp.new_document('first\r\nsecond\r\nthird\r\nfourth')!
+		start := doc.line_start(1) + 2
+		end := doc.line_start(3)
+		carets := [
+			editorapp.SelectionState{ id: 2, anchor: if scenario == 1 { end } else { start },
+				cursor: if scenario == 0 { end } else { start } },
+			editorapp.SelectionState{ id: 1, anchor: doc.len(), cursor: doc.len() },
+		]
+		doc.set_selections(&carets)
+		mut editor := editorui.new_editor(doc, platform.headless(480, 359)!, 480, 359)!
+		send(mut editor, `l`, platform.mod_control, '')
+		send(mut editor, platform.key_tab, platform.mod_shift, '')
+		editor.frame()!
+		assert editor.document().selections() == carets
+		send(mut editor, platform.key_tab, platform.mod_shift, '')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.prompt == .none && editor.document().selection_count() == 1
+		expected := if scenario == 2 { 'second\n' } else { 'second\nthird\n' }
+		assert editor.document().selected_text() == expected
+		send(mut editor, `[`, platform.mod_control | platform.mod_alt, '')
+		assert editor.document().selections() == carets
+	}
+	println('editor integration: Shift+Tab fills the newest selection’s line range in either direction')
 }
 
 fn line_error_checksum(mut editor editorui.Editor) !u64 {

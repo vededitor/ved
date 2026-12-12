@@ -524,8 +524,12 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 			if editor.prompt == .file_picker {
 				if modifiers == 0 { editor.toggle_file_mark() }
 				if modifiers == editorplatform.mod_shift { editor.toggle_file_mark_review() }
-			} else if editor.prompt == .go_to_line && modifiers == 0 {
-				editor.complete_line_prompt()
+			} else if editor.prompt == .go_to_line {
+				if modifiers == 0 {
+					editor.complete_line_prompt()
+				} else if modifiers == editorplatform.mod_shift && editor.prompt_text.len == 0 {
+					editor.prompt_insert(editor.document().selected_line_range_label())
+				}
 			}
 		}
 		editorplatform.key_home {
