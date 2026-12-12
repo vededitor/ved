@@ -833,6 +833,9 @@ Change the query to find and mark more files. Each mark keeps its original
 line, column, or range. Press **Enter** to open the marked files in order.
 Files that fail to open stay marked for retry.
 Press **Shift+Tab** to review the marked files and their saved locations.
+Review shows **Missing** if a marked path disappeared and **Folder** if a
+directory replaced the file. Press **F5** after restoring a file to update
+its label without losing the marked location.
 Select an entry and press **Tab** to remove it from the batch, or **Shift+Enter**
 to open it and remove it from the batch. **Shift+Tab** or **Escape** returns to
 your search. You can also type to resume searching.

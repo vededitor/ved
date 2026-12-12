@@ -667,6 +667,25 @@ fn check_file_picker_mark_review(root &string) ! {
 	send(mut editor, 0, 0, 'no such file')
 	send(mut editor, tab, shift, '')
 	editor.frame()!
+	// A mark outside the search root keeps its range while its path changes.
+	available := editor.window.pixel_checksum()!
+	send(mut editor, tab, shift, '')
+	os.rm(last)!
+	send(mut editor, tab, shift, '')
+	editor.frame()!
+	missing := editor.window.pixel_checksum()!
+	assert missing != available
+	os.mkdir(last)!
+	send(mut editor, platform.key_f5, 0, '')
+	editor.frame()!
+	folder := editor.window.pixel_checksum()!
+	assert folder != missing && folder != available
+	os.rmdir(last)!
+	os.write_file(last, 'first\nsecond\nthird\nlast\n')!
+	send(mut editor, platform.key_f5, 0, '')
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == available
+	println('editor integration: mark review distinguishes missing paths and folders and clears restored labels')
 	// The second row.
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: $if macos { 200 } $else { 100 }, y: $if macos {
 		166 } $else { 213 } })!

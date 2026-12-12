@@ -125,7 +125,7 @@ fn (mut editor Editor) draw_zed_file_picker() ! {
 			editor.window.draw_ui_icon(.check, x, y + (zed_finder_row_height - 14) / 2, 14, theme.accent)!
 			x += 14 + 6
 		}
-		x = editor.draw_file_buffer_label(index, &path, x, y, zed_finder_row_height)!
+		x = editor.draw_file_row_label(index, &path, x, y, zed_finder_row_height)!
 		folder := !reviewing && editor.file_picker.direct_target.directory
 		name := if folder && path == '/' { path.clone() } else { os.file_name(path.clone()) }
 		editor.window.draw_project_icon(&name, folder, false, x, y + (zed_finder_row_height - 16) / 2, theme.muted)!

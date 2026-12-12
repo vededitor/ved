@@ -20,7 +20,7 @@ enum FilePickerOpenMode {
 struct FilePicker implements Owned {
 mut:
 	files           editorapp.ProjectFiles
-	buffer_labels   map[string]string
+	row_labels      map[string]string
 	folder_label    string
 	default_root    string
 	folder_history  []string
@@ -93,10 +93,11 @@ fn (mut editor Editor) refresh_file_picker() ! {
 	// the first one reaches the old selection.
 	restore, create := editor.file_picker.refresh_selection()
 	editor.file_picker.files = files
-	editor.file_picker.buffer_labels = labels
+	editor.file_picker.row_labels = labels
 	reviewing := editor.file_picker.reviewing_marks
 	editor.reset_file_matches(restore, create)
 	editor.file_picker.reviewing_marks = reviewing
+	if reviewing { editor.refresh_mark_labels() }
 	editor.needs_redraw = true
 }
 
@@ -117,7 +118,7 @@ fn (mut editor Editor) begin_file_picker_at(root string, folder_label string) ! 
 		}
 	}
 	editor.file_picker.files = files
-	editor.file_picker.buffer_labels = labels
+	editor.file_picker.row_labels = labels
 	editor.file_picker.folder_label = folder_label
 	editor.begin_prompt(.file_picker, ''.to_owned())
 	editor.reset_file_matches(''.to_owned(), false)
@@ -412,10 +413,35 @@ fn (mut editor Editor) select_file_match(index int) {
 	editor.needs_redraw = true
 }
 
+// Marks can outlive their files and the folder where they were selected.
+// Check their original paths on review and refresh, never during drawing.
+fn (mut editor Editor) refresh_mark_labels() {
+	for index in 0 .. editor.file_picker.marked.len {
+		path := &editor.file_picker.marked[index].path
+		if info := os.stat(*path) {
+			if info.get_filetype() == .directory {
+				editor.file_picker.row_labels[path.clone()] = 'Folder'
+			} else {
+				editor.file_picker.row_labels.delete(*path)
+			}
+			continue
+		}
+		new_tab := if tab := editor.tab_for_path(path) {
+			!editor.tabs[tab].document.has_saved_file()
+		} else {
+			false
+		}
+		editor.file_picker.row_labels[path.clone()] = if new_tab { 'New' } else { 'Missing' }
+	}
+}
+
 fn (mut editor Editor) toggle_file_mark_review() {
 	if editor.file_picker.marked.len == 0 { return }
 	editor.file_picker.reviewing_marks = !editor.file_picker.reviewing_marks
-	if editor.file_picker.reviewing_marks { editor.file_picker.review_selected = 0 }
+	if editor.file_picker.reviewing_marks {
+		editor.file_picker.review_selected = 0
+		editor.refresh_mark_labels()
+	}
 	editor.needs_redraw = true
 }
 
@@ -528,7 +554,10 @@ fn (mut editor Editor) open_marked_files() ! {
 		}
 		editor.file_picker.remove_mark(index)
 	}
-	if first_error.len > 0 { return error(first_error) }
+	if first_error.len > 0 {
+		if editor.file_picker.reviewing_marks { editor.refresh_mark_labels() }
+		return error(first_error)
+	}
 }
 
 fn (mut editor Editor) open_file_match(mode FilePickerOpenMode) ! {
@@ -640,9 +669,9 @@ fn (picker &FilePicker) row_marked(path &string) bool {
 	return picker.marked_index(&resolved) != none
 }
 
-fn (mut editor Editor) draw_file_buffer_label(index int, path &string, x f64, y f64, height f64) !f64 {
+fn (mut editor Editor) draw_file_row_label(index int, path &string, x f64, y f64, height f64) !f64 {
 	picker := &editor.file_picker
-	if picker.buffer_labels.len == 0 { return x }
+	if picker.row_labels.len == 0 { return x }
 	// Marked row text can include a location. Look up the original path instead.
 	key := if picker.reviewing_marks {
 		picker.marked[index].path.clone()
@@ -653,7 +682,7 @@ fn (mut editor Editor) draw_file_buffer_label(index int, path &string, x f64, y 
 		os.join_path(picker.files.root, *path)
 	}
 	defer { drop_owned(key) }
-	label := picker.buffer_labels[key] or { return x }
+	label := picker.row_labels[key] or { return x }
 	metrics := editor.window.measure_ui_text(&label, 12)!
 	editor.window.draw_ui_text(&label, x, y + (height - metrics.height) / 2, 12, editor.theme.accent)!
 	return x + metrics.width + 6
@@ -710,7 +739,7 @@ fn (mut editor Editor) draw_file_picker() ! {
 			editor.window.draw_ui_text(&mark, left + 15, y + 3, 13, editor.theme.accent)!
 		}
 		start := left + if marked_count > 0 { 32 } else { 20 }
-		x := editor.draw_file_buffer_label(index, &path, start, y, picker_row_height)!
+		x := editor.draw_file_row_label(index, &path, start, y, picker_row_height)!
 		editor.window.draw_ui_text(&path, x, y + 3, 13, editor.theme.foreground)!
 	}
 	editor.window.pop_clip()!
