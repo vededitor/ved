@@ -113,14 +113,22 @@ fn (mut d Document) apply_disk_snapshot(bytes string, stamp DiskStamp) ! {
 	mut transaction := ?tb.Lamport(none)
 	if d.buffer.snapshot_value.visible_text != text {
 		start, old_end, new_end := reload_range(&d.buffer.snapshot_value.visible_text, &text)
-		selection := SelectionState{
-			anchor: reloaded_offset(d.anchor, start, old_end, new_end, &text)
-			cursor: reloaded_offset(d.cursor, start, old_end, new_end, &text)
+		mut selections := d.selections()
+		for mut selection in selections {
+			selection = SelectionState{
+				id: selection.id
+				anchor: reloaded_offset(selection.anchor, start, old_end, new_end, &text)
+				cursor: reloaded_offset(selection.cursor, start, old_end, new_end, &text)
+			}
 		}
 		replacement := text[start..new_end]
 		edits := [tb.TextEdit{ range: tb.Range[int]{ start: start, end: old_end }, text: replacement }]
 		d.break_undo_group()
-		transaction = d.apply_edits(edits, selection, false)
+		if selections.len == 1 {
+			transaction = d.apply_edits(edits, selections[0], false)
+		} else {
+			transaction = d.apply_multi_edits(edits, &selections, false)
+		}
 		d.break_undo_group()
 	}
 	if d.line_ending() != d.saved_line_ending {

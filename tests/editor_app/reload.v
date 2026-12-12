@@ -7,6 +7,7 @@ import editorui
 import os
 
 fn check_reload(root &string) ! {
+	check_reload_selections(root)!
 	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 359)!, 480, 359)!
 	shortcut := platform.mod_control | platform.mod_shift
 	send(mut editor, `r`, shortcut, ''.to_owned())
@@ -44,6 +45,42 @@ fn check_reload(root &string) ! {
 	next_tab(mut editor)
 	assert editor.document().text() == '' && editor.document().path == ''
 	println('editor integration: reload routing, dirty confirmation, cancel, read failures, and tab isolation passed')
+}
+
+fn check_reload_selections(root &string) ! {
+	path := os.join_path(*root, 'reload-selections.txt')
+	original := 'one\n文🙂two\nthree'
+	os.write_file(path, original.clone())!
+	mut doc := editorapp.open_document(path.clone())!
+	ranges := [
+		editorapp.SelectionState{ id: 1, anchor: doc.len(), cursor: doc.len() },
+		editorapp.SelectionState{ id: 2, anchor: 1, cursor: 3 },
+		editorapp.SelectionState{ id: 3, anchor: doc.offset_at(1, 2), cursor: doc.line_start(1) },
+	]
+	doc.set_selections(&ranges)
+	before := doc.selections()
+	mut editor := editorui.new_editor(doc, platform.headless(480, 359)!, 480, 359)!
+	prefix := '新\n'
+	os.write_file(path, prefix + original)!
+	send(mut editor, `r`, platform.mod_control | platform.mod_shift, '')
+	shifted := editor.document().selections()
+	assert shifted.len == 3 && editor.document().selected_text() == '文🙂'
+	for i, selection in shifted {
+		assert selection.anchor == before[i].anchor + prefix.len
+		assert selection.cursor == before[i].cursor + prefix.len
+	}
+	send(mut editor, `z`, platform.mod_control, '')
+	assert editor.document().text() == original && editor.document().selections() == before
+	send(mut editor, `z`, platform.mod_control | platform.mod_shift, '')
+	assert editor.document().selections() == shifted && !editor.document().is_dirty()
+	os.write_file(path, '新\no')!
+	editor.check_disk_changes()
+	assert editor.document().selection_count() == 1 && editor.document().cursor == editor.document().len()
+	send(mut editor, `z`, platform.mod_control, '')
+	assert editor.document().selections() == shifted
+	send(mut editor, `z`, platform.mod_control | platform.mod_shift, '')
+	assert editor.document().selection_count() == 1 && editor.document().text() == '新\no'
+	println('editor integration: manual and automatic reload preserve multiple selections through undo and redo')
 }
 
 fn check_disk_monitor(root &string) ! {

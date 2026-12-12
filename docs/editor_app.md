@@ -1061,6 +1061,10 @@ changes keep their edits and show an exclamation mark if the disk contents
 change. Missing files, failed reloads, and larger changed files also show a
 warning in the tab and status bar.
 
+Manual and automatic reloads adjust all carets and selections to the new
+text. Selections that overlap after a deletion merge. Undo restores the
+previous text and selections, and Redo restores the reloaded state.
+
 Choose **LF (Unix)** or **CRLF (Windows)** from the line endings menu. Press L
 or C to select the respective format, or Esc to cancel. The change applies to
 the active tab and is undoable. When the document contains line breaks, it

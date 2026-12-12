@@ -179,7 +179,7 @@ pub fn (mut d Document) replace_selections(ranges &[]SelectionRange, text string
 		d.set_selections(&carets)
 		return
 	}
-	d.apply_multi_edits(edits, &carets)
+	d.apply_multi_edits(edits, &carets, true)
 }
 
 // replace_selections_each is replace_selections with a text for each range.
@@ -210,12 +210,12 @@ pub fn (mut d Document) replace_selections_each(ranges &[]SelectionRange, texts 
 		d.set_selections(&carets)
 		return
 	}
-	d.apply_multi_edits(edits, &carets)
+	d.apply_multi_edits(edits, &carets, true)
 }
 
 // apply_multi_edits applies edits from every selection as one transaction
 // whose undo and redo restore all the selections.
-fn (mut d Document) apply_multi_edits(edits []tb.TextEdit, selections &[]SelectionState) {
+fn (mut d Document) apply_multi_edits(edits []tb.TextEdit, selections &[]SelectionState, record_change bool) tb.Lamport {
 	before := SelectionState{ cursor: d.cursor, anchor: d.anchor, id: d.newest_id }
 	before_others := d.others.clone()
 	start := edits[0].range.start
@@ -228,7 +228,8 @@ fn (mut d Document) apply_multi_edits(edits []tb.TextEdit, selections &[]Selecti
 	d.assign_selections(selections)
 	key := completed.id.key()
 	grouped := key in d.transaction_history
-	d.record_transaction(completed.id, before, ?tb.Anchor(d.navigation_anchor(start)))
+	change := if record_change { ?tb.Anchor(d.navigation_anchor(start)) } else { none }
+	d.record_transaction(completed.id, before, change)
 	if grouped {
 		if key in d.others_history {
 			d.others_history[key].after = d.others.clone()
@@ -236,6 +237,7 @@ fn (mut d Document) apply_multi_edits(edits []tb.TextEdit, selections &[]Selecti
 	} else {
 		d.others_history[key] = OtherSelections{ before: before_others, after: d.others.clone() }
 	}
+	return completed.id
 }
 
 // restore_other_selections sets the other selections a transaction
