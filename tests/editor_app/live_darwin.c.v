@@ -1041,6 +1041,12 @@ fn check_live_project_preview_tabs(directory &string) ! {
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .file_picker && editor.status.contains('batch-a.txt')
 	assert editor.document().text() == 'b.txt'
+	os.symlink(os.join_path(project, 'batch-b.txt'), marked_path)!
+	assert C.zp_test_post_key(c'\r', 36, 4) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .file_picker && editor.status.contains('points elsewhere')
+	assert editor.document().text() == 'b.txt'
+	os.rm(marked_path)!
 	os.write_file(marked_path, 'first marked file')!
 	assert C.zp_test_post_key(c'\r', 36, 2) != 0
 	pump_appkit(mut editor, .key_down)

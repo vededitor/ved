@@ -445,10 +445,14 @@ fn (mut editor Editor) refresh_mark_labels() {
 		path := &editor.file_picker.marked[index].path
 		if info := os.stat(*path) {
 			folder := info.get_filetype() == .directory
-			if (folder || !editorapp.is_canonical_path(path)) && editor.tab_for_path(path) != none {
-				editor.file_picker.row_labels[path.clone()] = 'Tab only'
-			} else if folder {
-				editor.file_picker.row_labels[path.clone()] = 'Folder'
+			if folder || !editorapp.is_canonical_path(path) {
+				editor.file_picker.row_labels[path.clone()] = if editor.tab_for_exact_path(path) != none {
+					'Tab only'
+				} else if folder {
+					'Folder'
+				} else {
+					'Redirected'
+				}
 			} else {
 				editor.file_picker.row_labels.delete(*path)
 			}
@@ -583,12 +587,28 @@ fn (mut editor Editor) copy_file_match_path(relative bool) ! {
 	}
 }
 
+fn (mut editor Editor) open_picker_target(path string, location ?editorapp.FileLocation, mode FilePickerOpenMode) ! {
+	// Marks already store resolved paths. A new link at that path or in a
+	// parent folder must not silently redirect the saved location.
+	if (mode == .marked || editor.file_picker.reviewing_marks)
+		&& editor.tab_for_exact_path(&path) == none && os.is_file(path)
+		&& !editorapp.is_canonical_path(&path) {
+		return error('Marked path now points elsewhere. Select the new target to open it. ${path}')
+	}
+	if mode == .preview {
+		editor.open_file_preview(path, location)!
+		editor.focus_document()
+	} else {
+		editor.open_file(path, false, location)!
+	}
+}
+
 fn (mut editor Editor) open_marked_files() ! {
 	mut index := 0
 	for index < editor.file_picker.marked.len {
 		path := editor.file_picker.marked[index].path.clone()
 		location := editor.file_picker.marked[index].location
-		editor.open_file(path, false, location) or {
+		editor.open_picker_target(path, location, .marked) or {
 			editor.file_picker.marked[index].last_error = err.msg()
 			index++
 			continue
@@ -627,11 +647,8 @@ fn (mut editor Editor) open_file_match(mode FilePickerOpenMode) ! {
 		}
 		if creating {
 			editor.open_file(target.path, true, location)!
-		} else if mode == .preview {
-			editor.open_file_preview(target.path, location)!
-			editor.focus_document()
 		} else {
-			editor.open_file(target.path, false, location)!
+			editor.open_picker_target(target.path, location, mode)!
 		}
 		if index := mark {
 			// A retry can return to the same direct path without a rescan.

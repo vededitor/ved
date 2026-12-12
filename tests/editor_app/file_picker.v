@@ -364,6 +364,27 @@ fn check_file_picker_replacement_link(root &string) ! {
 	assert editor.document().cursor == 2 && editor.document().is_dirty()
 	assert os.is_link(original) && os.read_file(destination)! == 'destination'
 	println('editor integration: Find File keeps an edited tab separate from a replacement link destination')
+
+	// Even an already open destination must not consume a different mark.
+	pending := os.join_path(project, 'pending.txt')
+	os.write_file(pending, 'pending')!
+	open_picker(mut editor, 'pending.txt:1:4')
+	send(mut editor, platform.key_tab, 0, '')
+	os.rm(pending)!
+	os.symlink(destination, pending)!
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .file_picker && editor.status.contains('pending.txt')
+	assert editor.document().text() == 'edited original'
+	send(mut editor, platform.key_f5, 0, '')
+	editor.frame()!
+	send(mut editor, platform.key_enter, platform.mod_shift, '')
+	assert editor.status.contains('points elsewhere') && editor.document().text() == 'edited original'
+	os.rm(pending)!
+	os.write_file(pending, 'restored')!
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'restored'
+	assert editor.document().cursor == 3 && os.read_file(destination)! == 'destination'
+	println('editor integration: redirected marks stay available for retry at the original location')
 }
 
 fn check_file_picker_unsaved_paths(root &string) ! {

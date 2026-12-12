@@ -845,8 +845,10 @@ the list. **Alt+Up** and **Alt+Down** move it one row at a time.
 Hold **Alt** with either key to move the selected mark by a page, stopping
 at the first or last row. **Enter** opens the files from top to bottom.
 Review shows **Missing** if a marked path disappeared and **Folder** if a
-directory replaced the file. A failed open or preview refreshes these labels
-automatically. After restoring a file, press **F5** to update its label or
+directory replaced the file. **Redirected** means a symbolic link now sends
+the marked path to a different file. The mark stays available for retry.
+To open the new destination, unmark the old entry and select the link
+again. A failed open or preview refreshes these labels automatically. After restoring a file, press **F5** to update its label or
 retry immediately at the marked location.
 Select an entry and press **Tab** to remove it from the batch, or **Shift+Enter**
 to open it and remove it from the batch. **Shift+Tab** or **Escape** returns to
