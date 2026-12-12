@@ -403,7 +403,50 @@ fn check_line_navigation(root &string) ! {
 	check_go_to_line_preview()!
 }
 
+fn check_go_to_line_multiple_carets() ! {
+	mut doc := editorapp.new_document('alpha\n文🙂end\nthird\nx')!
+	original := [
+		editorapp.SelectionState{ id: 1, anchor: 0, cursor: 2 },
+		editorapp.SelectionState{ id: 2, anchor: doc.line_end(2), cursor: doc.line_start(2) },
+	]
+	doc.set_selections(&original)
+	mut editor := editorui.new_editor(doc, platform.headless(480, 359)!, 480, 359)!
+	history := platform.mod_control | platform.mod_alt
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '+2:3')
+	editor.frame()!
+	send(mut editor, platform.key_escape, 0, '')
+	assert editor.document().selections() == original
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '+2:3')
+	send(mut editor, platform.key_enter, 0, '')
+	moved := editor.document().selections()
+	assert moved.len == 2 && moved[0].cursor == editor.document().offset_at(2, 2)
+	assert moved[0].anchor == moved[0].cursor && moved[1].cursor == editor.document().len()
+	send(mut editor, `[`, history, '')
+	assert editor.document().selections() == original
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '+1:3')
+	send(mut editor, platform.key_enter, platform.mod_shift, '')
+	extended := editor.document().selections()
+	assert extended.len == 2 && extended[0].anchor == 0 && extended[0].cursor == 'alpha\n文🙂'.len
+	assert extended[1].anchor == original[1].anchor && extended[1].cursor == editor.document().len()
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, ':2')
+	send(mut editor, platform.key_enter, 0, '')
+	columns := editor.document().selections()
+	assert columns.len == 2 && columns[0].cursor == 'alpha\n文'.len && columns[1].cursor == editor.document().len()
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '1:2')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().selection_count() == 1 && editor.document().cursor == 1
+	send(mut editor, `[`, history, '')
+	assert editor.document().selections() == columns
+	println('editor integration: Go to Line moves and extends each caret and restores all selections on Back')
+}
+
 fn check_go_to_line_preview() ! {
+	check_go_to_line_multiple_carets()!
 	width := 480
 	height := 359
 	text := 'start\n' + 'scrolling past an unsaved selection\n'.repeat(60) + 'final é中🙂'

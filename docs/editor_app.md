@@ -417,6 +417,13 @@ selection from its anchor. Press Escape or click outside the dialog to restore
 the original view. Use **Go Back** to return to the earlier caret and selection
 after a jump.
 
+With multiple carets, the preview follows the newest caret. Relative
+addresses such as `+2:3` and column-only addresses such as `:5` move each
+caret from its own line. Shift+Enter extends each selection from its anchor.
+Overlapping selections merge. Absolute addresses and line ranges produce
+one destination. Escape keeps the original selections, and Go Back restores
+them after a jump.
+
 **Go to Symbol in File** searches the current V or Rust buffer, including
 unsaved edits. The picker lists named functions, methods, types, and Rust
 modules with their line numbers. It uses lexical highlighting to skip comments

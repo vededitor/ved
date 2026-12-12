@@ -372,11 +372,15 @@ fn (mut editor Editor) reveal_location(offset int) {
 }
 
 fn (mut editor Editor) reveal_selection(anchor int, cursor int, range_end ?int, wrap_end bool) {
+	editor.tabs[editor.active_tab].document.select_range(anchor, cursor)
+	editor.reveal_current_selection(range_end, wrap_end)
+}
+
+fn (mut editor Editor) reveal_current_selection(range_end ?int, wrap_end bool) {
 	editor.cancel_paste()
 	editor.mouse_selection = MouseSelection{}
 	editor.focus_document()
 	active := editor.active_tab
-	editor.tabs[active].document.select_range(anchor, cursor)
 	editor.tabs[active].preferred_x = -1
 	editor.tabs[active].caret_at_wrap_end = wrap_end && editor.caret_is_at_wrap_boundary()
 	editor.changed()

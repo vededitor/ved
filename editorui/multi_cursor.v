@@ -131,7 +131,7 @@ fn (mut editor Editor) multi_cursor_key(event &editorplatform.Event, key u64, mo
 		if command := shortcut_command(key, shift) {
 			// File and format commands preserve or restore the whole selection set.
 			if command in commands_at_each_selection
-				|| command in [.new_tab, .close_tab, .reopen_tab, .reload, .line_ending, .save, .save_as] { return false }
+				|| command in [.new_tab, .close_tab, .reopen_tab, .reload, .line_ending, .save, .save_as, .go_to_line] { return false }
 		}
 	}
 	if key in [editorplatform.key_up, editorplatform.key_down] && modifiers & editorplatform.mod_alt != 0

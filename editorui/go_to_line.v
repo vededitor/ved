@@ -9,11 +9,17 @@ import gotoline
 struct LineQuery implements Copy {
 	location editorapp.FileLocation
 	relative bool
+	row_delta ?i64
+}
+
+fn shifted_line(row int, delta i64, count int) int {
+	target := i64(row) + delta
+	return if target < 0 { 0 } else if target >= count { count - 1 } else { int(target) }
 }
 
 fn (editor &Editor) line_query(cursor editorapp.Position) ?LineQuery {
 	if column := gotoline.column_only_from_text(&editor.prompt_text) {
-		return LineQuery{ location: editorapp.FileLocation{ line: u32(cursor.row + 1), column: column } }
+		return LineQuery{ location: editorapp.FileLocation{ line: u32(cursor.row + 1), column: column }, row_delta: i64(0) }
 	}
 	if offset := gotoline.relative_line_offset_from_text(&editor.prompt_text) {
 		separator := editor.prompt_text.index_u8(gotoline.file_row_column_delimiter)
@@ -26,10 +32,8 @@ fn (editor &Editor) line_query(cursor editorapp.Position) ?LineQuery {
 		} else {
 			u32(1)
 		}
-		target := i64(cursor.row) + 1 + offset
-		last := editor.document().line_count()
-		line := if target < 1 { u32(1) } else if target > i64(last) { u32(last) } else { u32(target) }
-		return LineQuery{ location: editorapp.FileLocation{ line: line, column: column }, relative: true }
+		line := u32(shifted_line(cursor.row, offset, editor.document().line_count()) + 1)
+		return LineQuery{ location: editorapp.FileLocation{ line: line, column: column }, relative: true, row_delta: offset }
 	}
 	location := editorapp.parse_line_location(&editor.prompt_text) or { return none }
 	return LineQuery{ location: location }
@@ -49,7 +53,22 @@ fn (mut editor Editor) submit_line_prompt(extend bool) {
 	origin := editor.navigation_location()
 	editor.dismiss_prompt()
 	editor.status = ''
-	if extend && query.location.end_line == none {
+	if query.row_delta != none && editor.document().has_other_selections() {
+		delta := query.row_delta or { i64(0) }
+		document := editor.document()
+		mut moved := []editorapp.SelectionState{cap: document.selection_count()}
+		for selection in document.selections() {
+			row := shifted_line(document.position(selection.cursor).row, delta, document.line_count())
+			target := location_offset(document, row, query.location.column)
+			moved << editorapp.SelectionState{
+				id: selection.id
+				anchor: if extend { selection.anchor } else { target }
+				cursor: target
+			}
+		}
+		editor.tabs[editor.active_tab].document.set_selections(&moved)
+		editor.reveal_current_selection(none, false)
+	} else if extend && query.location.end_line == none {
 		document := editor.document()
 		row, _ := location_rows(&query.location, document.line_count() - 1)
 		target := location_offset(document, row, query.location.column)
