@@ -75,23 +75,37 @@ fn syntax_by_name(name &string) ?SyntaxToken {
 	return none
 }
 
+// Match the comma-separated scopes after trimming whitespace. A scope-less
+// entry is not a candidate; an empty or unmatched scope has rank zero.
+fn rank_match(syntax &SyntaxToken, token &TokenColor) ?int {
+	scope := token.scope or { return none }
+	mut rank := 0
+	for scope_index in 0 .. syntax.scopes.len {
+		// Assign each entry a weight that is inversely proportional to its
+		// position in the list.
+		//
+		// Entries towards the front are weighted higher than those towards the end.
+		weight := syntax.scopes.len - scope_index
+		mut matched := false
+		for candidate in scope.values {
+			for part in candidate.split(',') {
+				if part.trim_space() == syntax.scopes[scope_index] { matched = true }
+			}
+		}
+		if matched { rank += 1 + weight }
+	}
+	return rank
+}
+
+// The winning index is tied to the caller's array. The converter borrows the
+// entry using that index rather than returning a pointer to a temporary clone.
 fn find_best_token_color_match(syntax &SyntaxToken, tokens &[]TokenColor) int {
 	mut best_index := -1
 	mut best_rank := 0
 	for index in 0 .. tokens.len {
 		token := tokens[index].clone()
 		if token.settings.foreground == none { continue }
-		scope := token.scope or { continue }
-		mut rank := 0
-		for scope_index in 0 .. syntax.scopes.len {
-			mut matched := false
-			for candidate in scope.values {
-				for part in candidate.split(',') {
-					if part.trim_space() == syntax.scopes[scope_index] { matched = true }
-				}
-			}
-			if matched { rank += 1 + syntax.scopes.len - scope_index }
-		}
+		rank := rank_match(syntax, &token) or { continue }
 		// Rust max_by_key selects the last entry when ranks tie.
 		if rank > 0 && rank >= best_rank {
 			best_rank = rank

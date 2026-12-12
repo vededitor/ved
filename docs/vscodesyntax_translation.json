@@ -1,0 +1,112 @@
+{
+  "rank": 899,
+  "module": "vscodethemeconverter",
+  "source_path": "crates/theme_importer/src/vscode/syntax.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "7b134089b70d30b1a7b49e42cadc86f2235cdc03",
+  "status": "pending_ownership_validation",
+  "baseline": "01728f6139b2fe32d1b0f0ffbf7ac59986c28c75",
+  "production_ranges": [
+    [
+      1,
+      310
+    ]
+  ],
+  "scope": "Completes the supporting syntax adapter; no new parallel implementation. The native V compiler is unavailable in the editing environment; tests are added but not executed. Do not count this record as a validated primary port.",
+  "functions": [
+    {
+      "source_line": 71,
+      "rust": "fmt",
+      "rust_owner": "ZedSyntaxToken",
+      "file": "vscodethemeconverter/syntax_adapter.v",
+      "symbols": [
+        "SyntaxToken.name"
+      ]
+    },
+    {
+      "source_line": 121,
+      "rust": "find_best_token_color_match",
+      "rust_owner": "ZedSyntaxToken",
+      "file": "vscodethemeconverter/syntax_adapter.v",
+      "symbols": [
+        "find_best_token_color_match"
+      ]
+    },
+    {
+      "source_line": 147,
+      "rust": "rank_match",
+      "rust_owner": "ZedSyntaxToken",
+      "file": "vscodethemeconverter/syntax_adapter.v",
+      "symbols": [
+        "rank_match"
+      ]
+    },
+    {
+      "source_line": 176,
+      "rust": "fallbacks",
+      "rust_owner": "ZedSyntaxToken",
+      "file": "vscodethemeconverter/syntax_adapter.v",
+      "symbols": [
+        "syntax_catalog"
+      ]
+    },
+    {
+      "source_line": 193,
+      "rust": "to_vscode",
+      "rust_owner": "ZedSyntaxToken",
+      "file": "vscodethemeconverter/syntax_adapter.v",
+      "symbols": [
+        "syntax_catalog"
+      ]
+    }
+  ],
+  "types": [
+    {
+      "source_line": 7,
+      "rust": "VsCodeTokenScope",
+      "target": "TokenScope"
+    },
+    {
+      "source_line": 13,
+      "rust": "VsCodeTokenColor",
+      "target": "TokenColor"
+    },
+    {
+      "source_line": 20,
+      "rust": "VsCodeTokenColorSettings",
+      "target": "TokenSettings"
+    },
+    {
+      "source_line": 28,
+      "rust": "ZedSyntaxToken",
+      "target": "SyntaxToken"
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 162,
+      "text": "// Assign each entry a weight that is inversely proportional to its",
+      "file": "vscodethemeconverter/syntax_adapter.v"
+    },
+    {
+      "source_line": 163,
+      "text": "// position in the list.",
+      "file": "vscodethemeconverter/syntax_adapter.v"
+    },
+    {
+      "source_line": 164,
+      "text": "//",
+      "file": "vscodethemeconverter/syntax_adapter.v"
+    },
+    {
+      "source_line": 165,
+      "text": "// Entries towards the front are weighted higher than those towards the end.",
+      "file": "vscodethemeconverter/syntax_adapter.v"
+    }
+  ],
+  "ownership": "Borrowed token/catalog inputs; explicit owned scope copies from optional borrowed field, and scalar winning index rather than a returned reference into a local. The existing converter borrows the winning entry.",
+  "validation": {
+    "status": "not_run",
+    "command": "v -ownership -gc none -no-skip-unused -W test vscodethemeconverter"
+  }
+}
