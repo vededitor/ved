@@ -177,9 +177,19 @@ fn selected_file_target(reference &string, source_path &string, project_root &st
 	return none
 }
 
-pub fn resolve_existing_file(path &string) ?OpenTarget {
+pub fn resolve_existing_target(path &string) ?OpenTarget {
 	target := resolve_open_target(path) or { return none }
-	if project_entry_type(&target.path) != .regular {
+	expected := if target.directory { os.FileType.directory } else { os.FileType.regular }
+	if project_entry_type(&target.path) != expected {
+		drop_owned(target)
+		return none
+	}
+	return target
+}
+
+pub fn resolve_existing_file(path &string) ?OpenTarget {
+	target := resolve_existing_target(path) or { return none }
+	if target.directory {
 		drop_owned(target)
 		return none
 	}

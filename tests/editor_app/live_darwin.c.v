@@ -1947,6 +1947,20 @@ fn check_live_folder_search(directory &string) ! {
 	assert editor.prompt == .none && editor.document().path == os.real_path(inside)
 	assert editor.document().cursor == 3
 	println('editor integration: AppKit sidebar selection scopes Find File in Folder with folder-relative paths')
+
+	editor.open_path(outside.clone())!
+	assert C.zp_test_post_key(c'p', 35, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	send(mut editor, 0, 0, './src')
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .file_picker && editor.document().path == os.real_path(outside)
+	send(mut editor, 0, 0, './inside.txt:1:5')
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none && editor.document().path == os.real_path(inside)
+	assert editor.document().cursor == 4
+	println('editor integration: AppKit Find File enters a typed folder and opens a relative file')
 }
 
 fn check_live_project_search_keeps_preview(directory &string) ! {

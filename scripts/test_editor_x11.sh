@@ -158,6 +158,21 @@ xdotool key --clearmodifiers Return
 wait_for_tab nested.txt
 rm -- "$project_directory/scope-outside.txt"
 printf 'X11 application: Find File in Folder scopes results and relative paths\n'
+xdotool key --clearmodifiers ctrl+p
+xdotool type --clearmodifiers --delay 15 './src'
+xdotool key --clearmodifiers ctrl+alt+shift+c
+wait_for_clipboard 'src'
+xdotool key --clearmodifiers Return
+xdotool type --clearmodifiers --delay 15 './'
+xdotool key --clearmodifiers ctrl+alt+shift+c
+wait_for_clipboard '.'
+xdotool key --clearmodifiers ctrl+a
+xdotool type --clearmodifiers --delay 15 './zcomment.v'
+xdotool key --clearmodifiers Return
+wait_for_tab zcomment.v
+xdotool key --clearmodifiers ctrl+w
+wait_for_tab nested.txt
+printf 'X11 application: Find File switches to a typed folder\n'
 xdotool key --clearmodifiers ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Copy File Location'
 xdotool key --clearmodifiers Return

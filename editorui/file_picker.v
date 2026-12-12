@@ -54,7 +54,7 @@ fn (mut editor Editor) begin_file_picker() {
 		editor.begin_prompt(.open, ''.to_owned())
 		return
 	}
-	editor.begin_file_picker_at(root, ''.to_owned())
+	editor.begin_file_picker_at(root, ''.to_owned()) or { editor.report(err.msg()) }
 }
 
 fn (mut editor Editor) begin_folder_file_picker() {
@@ -63,23 +63,19 @@ fn (mut editor Editor) begin_folder_file_picker() {
 		return
 	}
 	label := editor.project.tree.relative_path(&folder) or { editor.project.tree.title.clone() }
-	editor.begin_file_picker_at(folder, label)
+	editor.begin_file_picker_at(folder, label) or { editor.report(err.msg()) }
 }
 
-fn (mut editor Editor) begin_file_picker_at(root string, folder_label string) {
-	mut files := editorapp.project_files(root) or {
-		editor.report(err.msg())
-		return
-	}
+fn (mut editor Editor) begin_file_picker_at(root string, folder_label string) ! {
+	mut files := editorapp.project_files(root)!
 	files.seed_recent_paths(&editor.recent_files)
-	editor.file_picker = FilePicker{
-		files: files
-		folder_label: folder_label
-		open_path: editor.tabs[editor.active_tab].document.path.clone()
+	if editor.prompt != .file_picker {
+		editor.file_picker = FilePicker{ open_path: editor.tabs[editor.active_tab].document.path.clone() }
 	}
+	editor.file_picker.files = files
+	editor.file_picker.folder_label = folder_label
 	editor.begin_prompt(.file_picker, ''.to_owned())
-	editor.status = ''
-	editor.advance_file_picker()
+	editor.reset_file_matches()
 }
 
 fn (mut editor Editor) reset_file_matches() {
@@ -159,19 +155,19 @@ fn (picker &FilePicker) default_selection() int {
 fn (picker &FilePicker) direct_file_target(query &string) ?editorapp.OpenTarget {
 	if reference := picker.direct_file_reference(query) {
 		defer { unsafe { reference.free() } }
-		return editorapp.resolve_existing_file(&reference) or { editorapp.OpenTarget{} }
+		return editorapp.resolve_existing_target(&reference) or { editorapp.OpenTarget{} }
 	}
 	unquoted := editorapp.unquote_file_reference(query) or { return none }
 	defer { unsafe { unquoted.free() } }
 	// As with an unquoted query, the existing spelling takes precedence.
 	literal := '${picker.files.root}${os.path_separator}${*query}'
 	defer { unsafe { literal.free() } }
-	if target := editorapp.resolve_existing_file(&literal) { return target }
+	if target := editorapp.resolve_existing_target(&literal) { return target }
 	reference := picker.direct_file_reference(&unquoted) or {
 		'${picker.files.root}${os.path_separator}${unquoted}'
 	}
 	defer { unsafe { reference.free() } }
-	return editorapp.resolve_existing_file(&reference) or { editorapp.OpenTarget{} }
+	return editorapp.resolve_existing_target(&reference) or { editorapp.OpenTarget{} }
 }
 
 fn (picker &FilePicker) direct_file_reference(query &string) ?string {
@@ -288,6 +284,11 @@ fn (mut editor Editor) toggle_file_mark() {
 	// Zed's Create File row has no checkbox.
 	if editor.file_picker.creating() { return }
 	target := editor.file_picker.selected_file()
+	if target.directory {
+		drop_owned(target)
+		editor.report('Press Shift+Enter to search this folder.')
+		return
+	}
 	if index := editor.file_picker.marked_index(&target.path) {
 		editor.file_picker.remove_mark(index)
 		drop_owned(target)
@@ -320,6 +321,7 @@ fn (picker &FilePicker) selected_file() editorapp.OpenTarget {
 		return editorapp.OpenTarget{
 			path: picker.direct_target.path.clone()
 			location: picker.direct_target.location
+			directory: picker.direct_target.directory
 		}
 	}
 	if picker.creating() { return editorapp.OpenTarget{ path: picker.create_path.clone() } }
@@ -337,12 +339,16 @@ fn (picker &FilePicker) resolve_project_path(relative &string) string {
 }
 
 fn (mut editor Editor) copy_file_match_path(relative bool) ! {
-	if editor.file_picker.result_count() == 0 { return error('Select a file to copy its path.') }
+	if editor.file_picker.result_count() == 0 { return error('Select a result to copy its path.') }
 	target := editor.file_picker.selected_file()
 	defer { drop_owned(target) }
 	if relative {
-		path := editor.file_picker.files.path_relative_to_root(&target.path) or {
-			return error('This path is outside the Find File search folder.')
+		path := if target.directory && target.path == editor.file_picker.files.root {
+			'.'.to_owned()
+		} else {
+			editor.file_picker.files.path_relative_to_root(&target.path) or {
+				return error('This path is outside the Find File search folder.')
+			}
 		}
 		defer { drop_owned(path) }
 		editor.copy_path_text(&path, true)!
@@ -375,6 +381,14 @@ fn (mut editor Editor) open_file_match(mode FilePickerOpenMode) ! {
 		if editor.file_picker.result_count() == 0 { return }
 		creating := editor.file_picker.creating()
 		target := editor.file_picker.selected_file()
+		if target.directory {
+			if mode == .preview {
+				drop_owned(target)
+				return error('Press Shift+Enter to search this folder.')
+			}
+			label := editor.project.tree.relative_path(&target.path) or { target.path.clone() }
+			return editor.begin_file_picker_at(target.path, label)
+		}
 		location := target.location
 		mark := if mode == .open_and_continue {
 			editor.file_picker.marked_index(&target.path)
@@ -528,6 +542,10 @@ fn (mut editor Editor) draw_file_picker() ! {
 		|| editor.file_picker.matched < editor.file_picker.files.len())
 	hint := if reviewing {
 		'${marked_count} marked   Tab  Unmark   Enter  Open Marked   Shift+Tab  Back to Search'
+	} else if editor.file_picker.direct_target.directory && marked_count > 0 {
+		'${marked_count} marked   Enter  Open Marked   Shift+Enter  Search Folder   Shift+Tab  Review'
+	} else if editor.file_picker.direct_target.directory {
+		'Enter  Search Folder   Esc  Close'
 	} else if marked_count > 0 {
 		'${marked_count} marked   Enter  Open Marked   Shift+Tab  Review'
 	} else if scanning {

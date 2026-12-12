@@ -94,6 +94,7 @@ fn check_file_picker(root &string) {
 	check_file_picker_mark_review(root) or { panic(err) }
 	check_file_picker_copy_path(root) or { panic(err) }
 	check_folder_file_picker(root) or { panic(err) }
+	check_file_picker_enters_folder(root) or { panic(err) }
 	$if macos { check_file_picker_previews(root) or { panic(err) } }
 }
 
@@ -682,6 +683,58 @@ fn check_folder_file_picker(root &string) ! {
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.document().path == os.real_path(outside)
 	println('editor integration: Find File in Folder scopes filenames and paths to the selected folder or file’s parent')
+}
+
+fn check_file_picker_enters_folder(root &string) ! {
+	project := os.join_path(*root, 'directory-picker-project')
+	source := os.join_path(project, 'src')
+	external := os.join_path(*root, 'outside scope')
+	inside := os.join_path(project, 'top.txt')
+	linked := os.join_path(external, 'leaf.txt')
+	os.mkdir_all(source)!
+	os.mkdir(external)!
+	os.write_file(os.join_path(source, 'nested.txt'), 'nested')!
+	os.write_file(inside, 'header\nsecond\n')!
+	os.write_file(linked, 'first\nsecond\n')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	editor.open_path(project.clone())!
+	enter := platform.key_enter
+	control := platform.mod_control
+	tab := platform.key_tab
+
+	open_picker(mut editor, './src')
+	$if macos {
+		send(mut editor, enter, platform.mod_alt, '')
+		assert editor.prompt == .file_picker && editor.status.contains('search this folder')
+	}
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .file_picker && editor.document().path.len == 0
+	send(mut editor, 0, 0, './top.txt')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .file_picker && editor.document().path.len == 0
+	send(mut editor, `a`, control, '')
+	send(mut editor, 0, 0, '../')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .file_picker && editor.document().path.len == 0
+
+	send(mut editor, 0, 0, 'top:2:3')
+	send(mut editor, tab, 0, '')
+	send(mut editor, `a`, control, '')
+	send(mut editor, 0, 0, '"file://localhost${*root}/outside%20scope"')
+	editor.frame()!
+	send(mut editor, tab, 0, '')
+	assert editor.status.contains('search this folder')
+	send(mut editor, enter, platform.mod_shift, '')
+	assert editor.prompt == .file_picker && editor.document().path.len == 0
+	send(mut editor, 0, 0, './leaf.txt:2:2')
+	send(mut editor, tab, 0, '')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(linked)
+	assert editor.document().cursor == 'first\ns'.len
+	send(mut editor, `2`, control, '')
+	assert editor.document().path == os.real_path(inside)
+	assert editor.document().cursor == 'header\nse'.len
+	println('editor integration: Find File enters folder paths, parent folders, and local folder links while retaining marks')
 }
 
 fn check_file_picker_previews(root &string) ! {

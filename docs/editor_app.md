@@ -815,11 +815,12 @@ also restore trashed items.
 
 Ctrl+P opens **Find File**. Type part of a filename or a relative path, then
 use the arrow keys and Enter to open a result. You can also click a result.
-Choose **Find File in Folder…** from a sidebar folder’s menu to search for
-filenames in that folder and its descendants. The Command Palette action
-also works from a selected file and searches its parent folder.
+Select a folder in the sidebar and choose **Find File in Folder** from the
+Command Palette to search that folder and its descendants. From a selected
+file, the command searches its parent folder. On Linux the command is also
+available in the sidebar folder menu.
 Press **Command+Option+C** on macOS or **Ctrl+Alt+C** on Linux to copy the
-highlighted file’s path. Add **Shift** for a path relative to the picker’s
+highlighted file or folder’s path. Add **Shift** for a path relative to the picker’s
 search folder when the file is inside it. These shortcuts also work while
 reviewing marked files.
 Press **Tab** to mark or unmark the current search result and move down.
@@ -846,6 +847,10 @@ resolve to the same path share a mark.
 You can paste a path or local link with surrounding quotes. For paths, a
 location suffix can follow the closing quote, as in `"path with spaces.txt":12:3`.
 Path suffixes such as `:12:3` and URL fragments such as `#L12-L15` work here too.
+Type a folder path such as `./src` or paste a local folder link, then press
+**Enter** to search that folder. With files marked, use **Shift+Enter** to
+switch folders and keep those marks available. Use `../` to search the
+parent folder.
 On macOS, press **Option+Enter** to open the selected file in the reusable
 preview tab. Open the same result with Enter to keep it as a regular tab.
 The picker uses Zed's translated fuzzy matcher and shows the 50 best matches
@@ -1320,6 +1325,13 @@ Find File in Folder scopes filename results and relative paths to a sidebar
 selection. Editor integration, live AppKit and Linux arm64 X11, ownership
 checks, and ASan/UBSan passed with upstream **V 0.5.3 58a83ad** at source
 revision `58a83ad60ec43d1b32a9beeec38b9c94239ca82d`.
+
+Find File folder navigation passed editor integration, live AppKit and Linux
+arm64 X11, ownership checks, and focused Find File ASan/UBSan tests with
+upstream **V 0.5.3 d9c46ea** at source revision
+`d9c46eaa57e8fd602c8b6d6c85e4c1c2ef6c4b6c`. The full sanitizer run stopped
+in the project search filter tests. ASan also reported the same use after
+free in `glob_matches` on the unchanged baseline `6b74e164`.
 
 Keep Preview Tab works from the Command Palette and the tab context menu.
 Editor integration, live AppKit and Linux arm64 X11, ownership checks, and

@@ -69,7 +69,12 @@ fn (mut editor Editor) draw_zed_file_picker() ! {
 	editor.window.push_clip(rect)!
 	query := editor.prompt_text.clone()
 	defer { drop_owned(query) }
-	placeholder := 'Search project files...'
+	placeholder := if editor.file_picker.folder_label.len > 0 {
+		'Search in ${editor.file_picker.folder_label}...'
+	} else {
+		'Search project files...'.to_owned()
+	}
+	defer { drop_owned(placeholder) }
 	editor.draw_ui_field(&query, &placeholder, rect.x + 1 + 10,
 		rect.y + 1 + (zed_palette_query_height - zed_palette_query_line_height) / 2, zed_palette_query_line_height, 0,
 		theme.foreground)!
@@ -120,8 +125,9 @@ fn (mut editor Editor) draw_zed_file_picker() ! {
 			editor.window.draw_ui_icon(.check, x, y + (zed_finder_row_height - 14) / 2, 14, theme.accent)!
 			x += 14 + 6
 		}
-		name := os.file_name(path.clone())
-		editor.window.draw_project_icon(&name, false, false, x, y + (zed_finder_row_height - 16) / 2, theme.muted)!
+		folder := !reviewing && editor.file_picker.direct_target.directory
+		name := if folder && path == '/' { path.clone() } else { os.file_name(path.clone()) }
+		editor.window.draw_project_icon(&name, folder, false, x, y + (zed_finder_row_height - 16) / 2, theme.muted)!
 		x += 16 + 6
 		// The query's matched characters, split between the name and the
 		// directory, whose label adds the worktree's name.
@@ -162,11 +168,13 @@ fn (mut editor Editor) draw_zed_file_picker() ! {
 		theme.border_variant)!
 	center := layout.footer_y + 1 + zed_palette_footer_height / 2
 	editor.draw_zed_footer_button('Actions…', 'Cmd+Shift+A', rect.x + rect.width - 11, center)!
-	preview := 'Preview'
+	search_folder := !reviewing && editor.file_picker.direct_target.directory
+	preview := if search_folder { 'Search Folder' } else { 'Preview' }
+	shortcut := if !search_folder { 'Alt+Cmd+P' } else if editor.file_picker.marked.len > 0 { 'Shift+Enter' } else { 'Enter' }
 	metrics := editor.window.measure_ui_text(&preview, zed_palette_text_size)!
 	preview_x := rect.x + 11
 	editor.window.draw_ui_text(&preview, preview_x, center - metrics.height / 2, zed_palette_text_size, theme.foreground)!
-	editor.draw_zed_keybinding('Alt+Cmd+P', preview_x + layout_width(metrics.width) + 6 + zed_keybinding_span('Alt+Cmd+P',
+	editor.draw_zed_keybinding(shortcut, preview_x + layout_width(metrics.width) + 6 + zed_keybinding_span(shortcut,
 		zed_palette_footer_key_size), center, zed_palette_footer_key_size, theme.muted)!
 	editor.window.pop_clip()!
 }
@@ -185,6 +193,7 @@ fn (mut editor Editor) draw_zed_row_label(text &string, x f64, row_y f64, size f
 // zed_finder_directory is the muted path after a file's name: the
 // worktree's name and the file's folders, ending in a slash.
 fn zed_finder_directory(root &string, relative &string) string {
+	if os.is_abs_path(*relative) { return os.dir(*relative).trim_right('/') + '/' }
 	folder := os.dir(*relative)
 	base := os.file_name(*root)
 	return if folder == '.' || folder.len == 0 { '${base}/' } else { '${base}/${folder}/' }
