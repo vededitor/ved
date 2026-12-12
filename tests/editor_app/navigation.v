@@ -600,6 +600,7 @@ fn check_go_to_line_preview() ! {
 	check_go_to_line_relative_columns()!
 	check_go_to_line_current_column()!
 	check_line_column_completion()!
+	check_line_range_completion()!
 	check_line_prompt_error()!
 	check_go_to_line_extend_selection()!
 	check_navigation_at_wrap_boundary()!
@@ -823,6 +824,40 @@ fn check_line_column_completion() ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .none && editor.document().cursor == 2
 	println('editor integration: Tab completes a missing column using the Unicode caret position')
+}
+
+fn check_line_range_completion() ! {
+	mut doc := editorapp.new_document('first\nsecond\nthird\nfourth')!
+	carets := [
+		editorapp.SelectionState{ id: 2, anchor: doc.line_start(2), cursor: doc.line_start(2) + 1 },
+		editorapp.SelectionState{ id: 1, anchor: doc.line_start(3), cursor: doc.line_start(3) },
+	]
+	doc.set_selections(&carets)
+	mut editor := editorui.new_editor(doc, platform.headless(480, 359)!, 480, 359)!
+	for query in ['-', '0-', '4-', '2--', '2:1-', '2-3'] {
+		send(mut editor, `l`, platform.mod_control, '')
+		send(mut editor, 0, 0, query)
+		editor.frame()!
+		before := editor.window.pixel_checksum()!
+		send(mut editor, platform.key_tab, 0, '')
+		editor.frame()!
+		assert editor.window.pixel_checksum()! == before
+		send(mut editor, platform.key_escape, 0, '')
+	}
+	for first in [2, 3] {
+		send(mut editor, `l`, platform.mod_control, '')
+		send(mut editor, 0, 0, '${first}-')
+		send(mut editor, platform.key_tab, 0, '')
+		editor.frame()!
+		assert editor.document().selections() == carets
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.prompt == .none && editor.document().selection_count() == 1
+		assert editor.document().cursor == editor.document().line_start(first - 1)
+		assert editor.document().anchor == editor.document().line_start(3)
+		send(mut editor, `[`, platform.mod_control | platform.mod_alt, '')
+		assert editor.document().selections() == carets
+	}
+	println('editor integration: Tab completes a range through the newest caret and Back restores all selections')
 }
 
 fn line_error_checksum(mut editor editorui.Editor) !u64 {

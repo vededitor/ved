@@ -402,6 +402,8 @@ On macOS, the physical Ctrl+G shortcut also opens it. Tab fills in the
 current caret position. After `12:`, `+5:`, or `:`, Tab fills in just the
 newest caret's column. Enter a line number, a `line:column` pair, `:column`
 to stay on the current line, or a range like `12-15` to select whole lines.
+After `12-`, press Tab to end the range at the newest caret's line if it
+is on line 12 or later. Press Enter to select the range.
 Offsets like `+5` and `-3` are relative to the current line. Use `+5:3` to jump
 five lines down to column 3. Relative offsets stop at the first or last line
 if they reach beyond the document.

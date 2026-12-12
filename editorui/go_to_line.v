@@ -50,12 +50,22 @@ fn (editor &Editor) can_complete_line_column() bool {
 	return line > 0
 }
 
+fn (editor &Editor) can_complete_line_range(cursor editorapp.Position) bool {
+	if editor.prompt_selection_end > 0 || editor.prompt_cursor != editor.prompt_text.len
+		|| !editor.prompt_text.ends_with('-') { return false }
+	candidate := '${editor.prompt_text}${cursor.row + 1}'
+	defer { drop_owned(candidate) }
+	return editorapp.parse_line_location(&candidate) != none
+}
+
 fn (mut editor Editor) complete_line_prompt() {
 	cursor := editor.document().position(editor.document().cursor)
 	if editor.prompt_text.len == 0 {
 		editor.prompt_insert('${cursor.row + 1}:${cursor.column + 1}')
 	} else if editor.can_complete_line_column() {
 		editor.prompt_insert('${cursor.column + 1}')
+	} else if editor.can_complete_line_range(cursor) {
+		editor.prompt_insert('${cursor.row + 1}')
 	}
 }
 
@@ -310,6 +320,9 @@ fn (editor &Editor) line_prompt_help(cursor editorapp.Position, preview ?LinePre
 		}
 		if column > 0 { return 'Go to line ${line}, ${line_unit} ${column}' }
 		return 'Go to line ${line}'
+	}
+	if editor.can_complete_line_range(cursor) {
+		return 'Press Tab to end the range at line ${cursor.row + 1}.'
 	}
 	if editor.document().has_other_selections() {
 		return '${editor.document().selection_count()} carets · +5 or :3 each · 12:3 to merge'
