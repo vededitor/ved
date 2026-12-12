@@ -844,7 +844,9 @@ automatically. After restoring a file, press **F5** to update its label or
 retry immediately at the marked location.
 Select an entry and press **Tab** to remove it from the batch, or **Shift+Enter**
 to open it and remove it from the batch. **Shift+Tab** or **Escape** returns to
-your search. You can also type to resume searching.
+your search. You can also type to resume searching. Reopening review in
+the same picker returns to the selected file, even after a batch retry.
+Removing that mark selects the next file or, at the end, the previous one.
 Press **Shift+Enter** to open the selected file as a regular tab and move to
 the next result. The picker stays open with the same query, and Escape closes
 it with the files still open.

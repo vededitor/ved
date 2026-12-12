@@ -1010,15 +1010,21 @@ fn check_live_project_preview_tabs(directory &string) ! {
 	os.write_file(os.join_path(project, 'batch-b.txt'), 'second marked file')!
 	assert C.zp_test_post_key(c'p', 35, 1) != 0
 	pump_appkit(mut editor, .key_down)
-	send(mut editor, 0, 0, 'batch-a')
+	send(mut editor, 0, 0, 'batch-b')
 	assert C.zp_test_post_key(c'\t', 48, 0) != 0
 	pump_appkit(mut editor, .key_down)
 	assert C.zp_test_post_key(c'a', 0, 1) != 0
 	pump_appkit(mut editor, .key_down)
-	send(mut editor, 0, 0, os.join_path(project, 'batch-b.txt'))
+	send(mut editor, 0, 0, os.join_path(project, 'batch-a.txt'))
 	assert C.zp_test_post_key(c'\t', 48, 0) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .file_picker && editor.document().text() == 'b.txt'
+	assert C.zp_test_post_key(c'\t', 48, 2) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'\uf701', 125, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'\x1b', 53, 0) != 0
+	pump_appkit(mut editor, .key_down)
 	assert C.zp_test_post_key(c'\t', 48, 2) != 0
 	pump_appkit(mut editor, .key_down)
 	marked_path := os.join_path(project, 'batch-a.txt')
@@ -1031,7 +1037,7 @@ fn check_live_project_preview_tabs(directory &string) ! {
 	assert C.zp_test_post_key(c'\r', 36, 2) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .file_picker && editor.document().text() == 'first marked file'
-	println('editor integration: AppKit preserves the selected mark after a failed Option+Enter preview')
+	println('editor integration: AppKit resumes the second mark after Escape and keeps it after a failed preview')
 	assert C.zp_test_post_key(c'\r', 36, 0) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .none && editor.document().text() == 'second marked file'

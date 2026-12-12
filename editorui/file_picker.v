@@ -456,10 +456,7 @@ fn (mut editor Editor) show_mark_error() {
 fn (mut editor Editor) toggle_file_mark_review() {
 	if editor.file_picker.marked.len == 0 { return }
 	editor.file_picker.reviewing_marks = !editor.file_picker.reviewing_marks
-	if editor.file_picker.reviewing_marks {
-		editor.file_picker.review_selected = 0
-		editor.refresh_mark_labels()
-	}
+	if editor.file_picker.reviewing_marks { editor.refresh_mark_labels() }
 	editor.show_mark_error()
 	editor.needs_redraw = true
 }
@@ -497,6 +494,8 @@ fn (mut editor Editor) toggle_file_mark() {
 	editor.needs_redraw = true
 }
 
+// Keep the review selection on the same file even while searching. If that
+// mark goes away, select its successor or the last remaining mark.
 fn (mut picker FilePicker) remove_mark(index int) {
 	picker.marked.delete(index)
 	if picker.review_selected > index { picker.review_selected-- }
@@ -577,10 +576,7 @@ fn (mut editor Editor) open_marked_files() ! {
 	// when the current search no longer matches any of them.
 	failed := editor.file_picker.marked.len
 	if failed == 0 { return }
-	if !editor.file_picker.reviewing_marks {
-		editor.file_picker.reviewing_marks = true
-		editor.file_picker.review_selected = 0
-	}
+	editor.file_picker.reviewing_marks = true
 	message := &editor.file_picker.marked[editor.file_picker.review_selected].last_error
 	if failed == 1 { return error('1 file failed to open. ${*message}') }
 	return error('${failed} files failed to open. ${*message}')
