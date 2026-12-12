@@ -1065,6 +1065,11 @@ fn check_live_project_preview_tabs(directory &string) ! {
 	open_picker(mut editor, 'batch-retry.txt:1:3')
 	send(mut editor, platform.key_tab, 0, '')
 	os.rm(failed_path)!
+	os.symlink(marked_path, failed_path)!
+	assert C.zp_test_post_key(c'\r', 36, 4) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .file_picker && editor.status.contains('points elsewhere')
+	os.rm(failed_path)!
 	assert C.zp_test_post_key(c'\r', 36, 0) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .file_picker && editor.status.contains('batch-retry.txt')

@@ -520,6 +520,10 @@ fn (mut editor Editor) toggle_file_mark() {
 // Keep the review selection on the same file even while searching. If that
 // mark goes away, select its successor or the last remaining mark.
 fn (mut picker FilePicker) remove_mark(index int) {
+	// A redirect warning belongs to the saved mark, not the new destination.
+	if picker.row_labels[picker.marked[index].path] == 'Redirected' {
+		picker.row_labels.delete(picker.marked[index].path)
+	}
 	picker.marked.delete(index)
 	if picker.review_selected > index { picker.review_selected-- }
 	picker.review_selected = imax(0, imin(picker.review_selected, picker.marked.len - 1))
@@ -561,9 +565,11 @@ fn (editor &Editor) selected_picker_file() ?editorapp.OpenTarget {
 
 fn (editor &Editor) resolve_picker_path(relative &string) string {
 	path := os.join_path(editor.file_picker.files.root, *relative)
-	// A link can replace a file after the scan. Fuzzy rows still refer to
-	// the original open tab, while explicit paths follow the new link.
-	if editor.tab_for_exact_path(&path) != none { return path }
+	// Preserve an existing mark or open tab if a link replaces the file
+	// after the scan. Unmarking lets the row resolve the new link again.
+	if editor.file_picker.marked_index(&path) != none || editor.tab_for_exact_path(&path) != none {
+		return path
+	}
 	resolved := os.real_path(path)
 	drop_owned(path)
 	return resolved
@@ -587,11 +593,10 @@ fn (mut editor Editor) copy_file_match_path(relative bool) ! {
 	}
 }
 
-fn (mut editor Editor) open_picker_target(path string, location ?editorapp.FileLocation, mode FilePickerOpenMode) ! {
+fn (mut editor Editor) open_picker_target(path string, location ?editorapp.FileLocation, mode FilePickerOpenMode, marked bool) ! {
 	// Marks already store resolved paths. A new link at that path or in a
 	// parent folder must not silently redirect the saved location.
-	if (mode == .marked || editor.file_picker.reviewing_marks)
-		&& editor.tab_for_exact_path(&path) == none && os.is_file(path)
+	if marked && editor.tab_for_exact_path(&path) == none && os.is_file(path)
 		&& !editorapp.is_canonical_path(&path) {
 		return error('Marked path now points elsewhere. Select the new target to open it. ${path}')
 	}
@@ -608,7 +613,7 @@ fn (mut editor Editor) open_marked_files() ! {
 	for index < editor.file_picker.marked.len {
 		path := editor.file_picker.marked[index].path.clone()
 		location := editor.file_picker.marked[index].location
-		editor.open_picker_target(path, location, .marked) or {
+		editor.open_picker_target(path, location, .marked, true) or {
 			editor.file_picker.marked[index].last_error = err.msg()
 			index++
 			continue
@@ -620,6 +625,7 @@ fn (mut editor Editor) open_marked_files() ! {
 	failed := editor.file_picker.marked.len
 	if failed == 0 { return }
 	editor.file_picker.reviewing_marks = true
+	editor.refresh_mark_labels()
 	message := &editor.file_picker.marked[editor.file_picker.review_selected].last_error
 	if failed == 1 { return error('1 file failed to open. ${*message}') }
 	return error('${failed} files failed to open. ${*message}')
@@ -640,15 +646,17 @@ fn (mut editor Editor) open_file_match(mode FilePickerOpenMode) ! {
 			return editor.switch_file_picker_folder(target.path)
 		}
 		location := target.location
-		mark := if mode == .open_and_continue {
-			editor.file_picker.marked_index(&target.path)
-		} else {
-			none
-		}
+		mark := editor.file_picker.marked_index(&target.path)
 		if creating {
 			editor.open_file(target.path, true, location)!
 		} else {
-			editor.open_picker_target(target.path, location, mode)!
+			editor.open_picker_target(target.path, location, mode, mark != none) or {
+				if index := mark {
+					editor.file_picker.marked[index].last_error = err.msg().clone()
+					editor.refresh_mark_labels()
+				}
+				return err
+			}
 		}
 		if index := mark {
 			// A retry can return to the same direct path without a rescan.
@@ -749,7 +757,7 @@ fn (mut editor Editor) draw_file_row_label(index int, path &string, x f64, y f64
 		if picker.direct_target.directory { return x }
 		picker.direct_target.path.clone()
 	} else {
-		if !picker.files.is_buffer_only(path) { return x }
+		if !picker.files.is_buffer_only(path) && picker.marked.len == 0 { return x }
 		os.join_path(picker.files.root, *path)
 	}
 	defer { drop_owned(key) }

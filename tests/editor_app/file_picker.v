@@ -372,6 +372,12 @@ fn check_file_picker_replacement_link(root &string) ! {
 	send(mut editor, platform.key_tab, 0, '')
 	os.rm(pending)!
 	os.symlink(destination, pending)!
+	send(mut editor, platform.key_enter, platform.mod_shift, '')
+	assert editor.prompt == .file_picker && editor.status.contains('points elsewhere')
+	assert editor.document().text() == 'edited original'
+	send(mut editor, platform.key_tab, platform.mod_shift, '')
+	assert editor.status.contains('pending.txt')
+	send(mut editor, platform.key_escape, 0, '')
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .file_picker && editor.status.contains('pending.txt')
 	assert editor.document().text() == 'edited original'
@@ -385,6 +391,21 @@ fn check_file_picker_replacement_link(root &string) ! {
 	assert editor.prompt == .none && editor.document().text() == 'restored'
 	assert editor.document().cursor == 3 && os.read_file(destination)! == 'destination'
 	println('editor integration: redirected marks stay available for retry at the original location')
+
+	another := os.join_path(project, 'another.txt')
+	os.write_file(another, 'before')!
+	open_picker(mut editor, 'another.txt:1:6')
+	send(mut editor, platform.key_tab, 0, '')
+	os.rm(another)!
+	os.symlink(destination, another)!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 200, y: $if macos { 135 } $else { 191 } })!
+	assert editor.prompt == .file_picker && editor.status.contains('points elsewhere')
+	assert editor.document().text() == 'restored'
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'destination'
+	assert editor.document().cursor == 5
+	println('editor integration: unmarking a redirected search result allows opening its new destination')
 }
 
 fn check_file_picker_unsaved_paths(root &string) ! {
