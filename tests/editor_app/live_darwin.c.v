@@ -467,6 +467,15 @@ fn check_live_copy_paths(directory &string) ! {
 
 	for pair in [
 		['./notes.txt:1-3', '1-3'],
+		['In file included from ${active}:12:3,', '12:3'],
+		['In file included from ./notes.txt:7:', '7'],
+		['                 from notes.txt:5:2:', '5:2'],
+		['from notes.txt:42,', '42'],
+		['from notes.txt:0:', 'from notes.txt:0:'],
+		['from notes.txt:7:0,', 'from notes.txt:7:0,'],
+		['from notes.txt:5', 'from notes.txt:5'],
+		['In file included from other.txt:2:', 'In file included from other.txt:2:'],
+		["from notes.txt:5:in 'run': failed,", '5'],
 		['[ERROR] ${active}:[12,3] cannot find symbol', '12:3'],
 		['[12:34:56] [WARNING]\t./notes.txt:[7,1] deprecated', '7:1'],
 		['notes.txt:[2,4]', '2:4'],

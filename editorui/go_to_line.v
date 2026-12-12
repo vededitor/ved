@@ -216,6 +216,15 @@ fn (editor &Editor) active_file_address(text &string) ?string {
 
 fn (editor &Editor) diagnostic_address(text &string) ?string {
 	if address := editor.file_reference_address(text) { return address }
+	// GCC and Clang end include traces with a colon and separate frames
+	// with commas. A continuation shares its prefix with Ruby backtraces.
+	include_prefix := 'In file included from '
+	if (text.starts_with(include_prefix) || text.starts_with('from '))
+		&& (text.ends_with(',') || text.ends_with(':')) {
+		start := if text.starts_with(include_prefix) { include_prefix.len } else { 5 }
+		location := (*text)[start..text.len - 1]
+		if address := editor.stack_location_address(&location) { return address }
+	}
 	if text.starts_with('from ') {
 		frame := (*text)[5..]
 		length := editor.active_path_length(&frame) or { return none }

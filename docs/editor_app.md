@@ -453,6 +453,9 @@ For example, `src/main.v:12:3: error: unknown name` becomes `12:3`.
 The diagnostic can start with a timestamp like `[12:34:56]`, an MSBuild
 project number like `1>`, or both. For example,
 `[12:34:56] 1>src/main.v(12,3): error: missing` becomes `12:3`.
+For a GCC or Clang include trace, paste one line at a time.
+`In file included from src/main.c:12:3,` becomes `12:3`, and a continuation
+such as `from src/main.c:42:` becomes `42` when `src/main.c` is active.
 For Maven output, `[ERROR] src/Main.java:[12,3] cannot find symbol` becomes
 `12:3`. The `[WARNING]` prefix and bare `src/Main.java:[12,3]` also work.
 For Rust diagnostics, you can paste the location line including its
