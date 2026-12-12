@@ -216,10 +216,15 @@ fn (editor &Editor) active_file_address(text &string) ?string {
 	if editorapp.parse_line_location(text) != none || gotoline.relative_line_offset_from_text(text) != none {
 		return none
 	}
-	relative := editor.project.tree.relative_path(path) or { ''.to_owned() }
-	defer { drop_owned(relative) }
-	length := if text.starts_with(*path) { path.len } else if text.starts_with(relative) { relative.len } else { 0 }
-	if length == 0 || length >= text.len { return none }
+	mut length := path.len
+	if !text.starts_with(*path) {
+		relative := editor.project.tree.relative_path(path) or { return none }
+		defer { drop_owned(relative) }
+		start := if text.starts_with('./') { 2 } else { 0 }
+		if text.index_after_(relative, start) != start { return none }
+		length = start + relative.len
+	}
+	if length >= text.len { return none }
 	suffix := (*text)[length + 1..]
 	if (*text)[length] == `#` { return editorapp.fragment_address(&suffix) }
 	if (*text)[length] != `:` { return none }

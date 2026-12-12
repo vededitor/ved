@@ -54,6 +54,17 @@ fn pump_appkit(mut editor editorui.Editor, kind platform.EventKind) {
 	panic('Missing AppKit event: ${kind}')
 }
 
+fn check_line_paste(mut editor editorui.Editor, reference &string, expected &string) {
+	editor.window.set_clipboard(reference) or { panic(err) }
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, `v`, platform.mod_super, '')
+	pump_appkit(mut editor, .clipboard)
+	send(mut editor, `a`, platform.mod_super, '')
+	send(mut editor, `c`, platform.mod_super, '')
+	assert live_clipboard() == *expected
+	send(mut editor, platform.key_escape, 0, '')
+}
+
 fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	fixture := os.join_path(os.dir(*path), 'appkit-drag-scroll.txt')
 	long_line := '0123456789'.repeat(16)
@@ -205,15 +216,7 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 		['${fixture}#L6-L7', '6-7'],
 		['${fixture}.other#L8C1', '${fixture}.other#L8C1'],
 	] {
-		address_link := pair[0]
-		editor.window.set_clipboard(&address_link) or { panic(err) }
-		send(mut editor, `l`, platform.mod_control, '')
-		send(mut editor, `v`, platform.mod_super, '')
-		pump_appkit(mut editor, .clipboard)
-		send(mut editor, `a`, platform.mod_super, '')
-		send(mut editor, `c`, platform.mod_super, '')
-		assert live_clipboard() == pair[1]
-		send(mut editor, platform.key_escape, 0, '')
+		check_line_paste(mut editor, &pair[0], &pair[1])
 	}
 	println('editor integration: AppKit preserves explicit first columns in pasted local links')
 	assert C.zp_test_post_key(c'w', 13, 1) != 0
@@ -444,6 +447,15 @@ fn check_live_copy_paths(directory &string) ! {
 	editor.frame()!
 	C.zp_test_use_private_clipboard()
 	defer { C.zp_test_release_private_clipboard() }
+
+	for pair in [
+		['./notes.txt:1-3', '1-3'],
+		['./notes.txt#L1C1', '1:1'],
+		['../notes.txt:1:2', '../notes.txt:1:2'],
+		['./notes.txt.old#L1', './notes.txt.old#L1'],
+	] {
+		check_line_paste(mut editor, &pair[0], &pair[1])
+	}
 
 	// The compact "src / 資料" row, below the root's header row and the
 	// 35-point title bar.
