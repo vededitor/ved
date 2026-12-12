@@ -693,6 +693,20 @@ fn check_file_picker_mark_review(root &string) ! {
 	send(mut editor, platform.key_escape, 0, '')
 	assert editor.prompt == .file_picker && editor.document().path.len == 0
 	send(mut editor, tab, shift, '')
+	editor.frame()!
+	before_failure := editor.window.pixel_checksum()!
+	os.rm(first)!
+	send(mut editor, enter, shift, '')
+	assert editor.prompt == .file_picker && editor.status.contains('alpha.txt')
+	// Exclude the status bar error when comparing the marked rows.
+	editor.status = ''
+	editor.frame()!
+	after_failure := editor.window.pixel_checksum()!
+	assert after_failure != before_failure
+	send(mut editor, platform.key_f5, 0, '')
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == after_failure
+	os.write_file(first, 'header\nsecond\n')!
 	send(mut editor, enter, shift, '')
 	assert editor.prompt == .file_picker && editor.document().path == os.real_path(first)
 	assert editor.document().cursor == 'header\nse'.len
@@ -720,6 +734,26 @@ fn check_file_picker_mark_review(root &string) ! {
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.document().path == os.real_path(first)
 	println('editor integration: Find File reviews marks, removes entries, and returns to the search')
+
+	retry := os.join_path(project, 'retry.txt')
+	os.write_file(retry, 'initial')!
+	open_picker(mut editor, './retry.txt:1:3')
+	send(mut editor, tab, 0, '')
+	send(mut editor, tab, shift, '')
+	os.rm(retry)!
+	send(mut editor, enter, shift, '')
+	assert editor.status.contains('retry.txt')
+	os.write_file(retry, 'restored')!
+	send(mut editor, enter, shift, '')
+	assert editor.prompt == .file_picker && editor.document().text() == 'restored'
+	assert editor.document().cursor == 2
+	editor.frame()!
+	restored := editor.window.pixel_checksum()!
+	send(mut editor, platform.key_f5, 0, '')
+	editor.frame()!
+	assert editor.window.pixel_checksum()! == restored
+	send(mut editor, platform.key_escape, 0, '')
+	println('editor integration: retrying a marked direct path clears its missing label')
 }
 
 fn check_file_picker_copy_path(root &string) ! {

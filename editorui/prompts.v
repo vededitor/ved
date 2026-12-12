@@ -466,7 +466,10 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 				} else {
 					FilePickerOpenMode.regular
 				}
-				editor.open_file_match(mode) or { editor.report(err.msg()) }
+				editor.open_file_match(mode) or {
+					if editor.file_picker.reviewing_marks { editor.refresh_mark_labels() }
+					editor.report(err.msg())
+				}
 			} else {
 				editor.submit_prompt(control)
 			}

@@ -1021,9 +1021,17 @@ fn check_live_project_preview_tabs(directory &string) ! {
 	assert editor.prompt == .file_picker && editor.document().text() == 'b.txt'
 	assert C.zp_test_post_key(c'\t', 48, 2) != 0
 	pump_appkit(mut editor, .key_down)
+	marked_path := os.join_path(project, 'batch-a.txt')
+	os.rm(marked_path)!
+	assert C.zp_test_post_key(c'\r', 36, 4) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .file_picker && editor.status.contains('batch-a.txt')
+	assert editor.document().text() == 'b.txt'
+	os.write_file(marked_path, 'first marked file')!
 	assert C.zp_test_post_key(c'\r', 36, 2) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .file_picker && editor.document().text() == 'first marked file'
+	println('editor integration: AppKit preserves the selected mark after a failed Option+Enter preview')
 	assert C.zp_test_post_key(c'\r', 36, 0) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .none && editor.document().text() == 'second marked file'

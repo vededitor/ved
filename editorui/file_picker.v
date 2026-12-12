@@ -554,10 +554,7 @@ fn (mut editor Editor) open_marked_files() ! {
 		}
 		editor.file_picker.remove_mark(index)
 	}
-	if first_error.len > 0 {
-		if editor.file_picker.reviewing_marks { editor.refresh_mark_labels() }
-		return error(first_error)
-	}
+	if first_error.len > 0 { return error(first_error) }
 }
 
 fn (mut editor Editor) open_file_match(mode FilePickerOpenMode) ! {
@@ -588,7 +585,14 @@ fn (mut editor Editor) open_file_match(mode FilePickerOpenMode) ! {
 		} else {
 			editor.open_file(target.path, false, location)!
 		}
-		if index := mark { editor.file_picker.remove_mark(index) }
+		if index := mark {
+			// A retry can return to the same direct path without a rescan.
+			path := &editor.file_picker.marked[index].path
+			if *path in editor.file_picker.row_labels && os.is_file(*path) {
+				editor.file_picker.row_labels.delete(*path)
+			}
+			editor.file_picker.remove_mark(index)
+		}
 	}
 	if mode == .open_and_continue {
 		if !reviewing { editor.move_file_match(1) }
