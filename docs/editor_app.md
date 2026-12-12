@@ -442,6 +442,9 @@ For example, `src/main.v:12:3` and `src/main.v#L12C3` both become `12:3`
 when that file is active. Project-relative paths can also start with `./`,
 as in `./src/main.v:12:3`. An explicit `#L12C1` becomes `12:1`, while
 `#L12` alone in a file link becomes `12`.
+Single quotes, double quotes, or backticks can surround the path or the
+whole location. For example, `"src/my file.v":12:3` and `"src/my file.v:12:3"`
+both become `12:3` when that file is active.
 You can also paste a single compiler diagnostic for the active file.
 For example, `src/main.v:12:3: error: unknown name` becomes `12:3`.
 References to other files stay as text. Go to Line never switches files.

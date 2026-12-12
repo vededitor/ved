@@ -207,6 +207,14 @@ fn (mut editor Editor) step_line_history(up bool) {
 const line_paste_error = 'Paste one nonempty line into Go to Line.'
 
 fn (editor &Editor) active_file_address(text &string) ?string {
+	// Give literal filenames containing quotes precedence.
+	if address := editor.match_file_address(text) { return address }
+	unquoted := editorapp.unquote_line_reference(text) or { return none }
+	defer { drop_owned(unquoted) }
+	return editor.match_file_address(&unquoted)
+}
+
+fn (editor &Editor) match_file_address(text &string) ?string {
 	path := &editor.tabs[editor.active_tab].document.path
 	if path.len == 0 || (!text.contains(':') && !text.contains('#L')) { return none }
 	if editorapp.is_file_url_reference(text) {

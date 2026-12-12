@@ -120,6 +120,21 @@ pub fn resolve_selected_file(selection &string, source_path &string, project_roo
 	return error('No existing file matches the selected path.')
 }
 
+// Go to Line also accepts fragments and diagnostic messages after a quoted
+// path. The caller checks the resulting path against the active document.
+pub fn unquote_line_reference(reference &string) ?string {
+	if reference.len < 3 || !is_quote_delimiter((*reference)[0]) { return none }
+	quote := (*reference)[0]
+	for end in 2 .. reference.len {
+		if (*reference)[end] != quote { continue }
+		if end == reference.len - 1 { return (*reference)[1..end] }
+		if (*reference)[end + 1] in [`:`, `#`] {
+			return (*reference)[1..end] + (*reference)[end + 1..]
+		}
+	}
+	return none
+}
+
 pub fn unquote_file_reference(reference &string) ?string {
 	if reference.len < 3 { return none }
 	quote := (*reference)[0]
