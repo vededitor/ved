@@ -600,7 +600,7 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 			text := editor.prompt_text.clone()
 			direction := if key == editorplatform.key_backspace { -1 } else { 1 }
 			other := if editor.prompt == .go_to_line && word_modifier(modifiers) {
-				editor.line_word_target(&text, editor.prompt_cursor, direction, false)!
+				editor.line_word_target(&text, editor.prompt_cursor, direction, .address)!
 			} else {
 				editor.window.cluster_boundary(&text, editor.prompt_cursor, direction)!
 			}

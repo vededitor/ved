@@ -1139,6 +1139,32 @@ fn check_line_address_words() ! {
 		assert editor.prompt == .none && editor.document().cursor == editor.document().offset_at(11, scenario + 1)
 	}
 	println('editor integration: Go to Line address word movement, selection and deletion preserve separators')
+	// Backward deletion leaves the column marker in place.
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '#L12C345')
+	send(mut editor, platform.key_backspace, word, '')
+	send(mut editor, 0, 0, '3')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().cursor == editor.document().offset_at(11, 2)
+
+	// Move past L, then replace only the line number before C.
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, 'L12C4')
+	send(mut editor, platform.key_home, 0, '')
+	send(mut editor, platform.key_right, word, '')
+	send(mut editor, platform.key_right, word | platform.mod_shift, '')
+	send(mut editor, 0, 0, '2')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().cursor == editor.document().offset_at(1, 3)
+
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '#L2-L14')
+	send(mut editor, platform.key_left, word, '')
+	send(mut editor, platform.key_delete, word, '')
+	send(mut editor, 0, 0, '3')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().selected_text() == 'abcdef\nabcdef\n'
+	println('editor integration: Go to Line word edits preserve fragment markers and range separators')
 }
 
 fn check_line_address_undo() ! {

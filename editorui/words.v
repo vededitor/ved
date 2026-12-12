@@ -10,6 +10,13 @@ enum WordKind {
 	whitespace
 	word
 	punctuation
+	number
+}
+
+enum WordMotion {
+	word
+	subword
+	address
 }
 
 fn word_modifier(modifiers u32) bool {
@@ -89,10 +96,11 @@ fn (mut editor Editor) word_target(direction int, subword bool) !int {
 	if direction > 0 && offset == end { return imin(editor.tabs[active].document.len(), offset + 1) }
 	line := editor.tabs[active].document.line(row)
 	defer { drop_owned(line) }
-	return start + editor.line_word_target(&line, offset - start, direction, subword)!
+	motion := if subword { WordMotion.subword } else { WordMotion.word }
+	return start + editor.line_word_target(&line, offset - start, direction, motion)!
 }
 
-fn (mut editor Editor) line_word_target(line &string, local int, direction int, subword bool) !int {
+fn (mut editor Editor) line_word_target(line &string, local int, direction int, motion WordMotion) !int {
 	if (direction < 0 && local == 0) || (direction > 0 && local == line.len) { return local }
 	stops := editor.window.grapheme_boundaries(line)!
 	defer { drop_owned(stops) }
@@ -107,9 +115,11 @@ fn (mut editor Editor) line_word_target(line &string, local int, direction int, 
 	mut run := WordKind.whitespace
 	for index != limit {
 		next := index + direction
-		kind := word_kind(line, int(stops[imin(index, next)]))
+		at := int(stops[imin(index, next)])
+		// Go to Line keeps the L and C markers separate from their numbers.
+		kind := if motion == .address && (*line)[at].is_digit() { WordKind.number } else { word_kind(line, at) }
 		if run != .whitespace {
-			if kind != run || (subword && is_subword_boundary(line, int(stops[index - 1]), int(stops[index]))) {
+			if kind != run || (motion == .subword && is_subword_boundary(line, int(stops[index - 1]), int(stops[index]))) {
 				break
 			}
 		}

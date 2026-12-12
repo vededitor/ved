@@ -443,7 +443,9 @@ References to other files stay as text. Go to Line never switches files.
 Hold Option on macOS or Ctrl on Linux with Left or Right to move by word.
 Add Shift to select, or use the same modifier with Backspace or Delete
 to remove a word. For example, from the end of `12:345`, Option+Backspace
-on macOS or Ctrl+Backspace on Linux leaves `12:`.
+on macOS or Ctrl+Backspace on Linux leaves `12:`. In link fragments,
+each number is a separate word. The same shortcut turns `#L12C345`
+into `#L12C`.
 While Go to Line is open, Cmd+Z on macOS or Ctrl+Z on Linux undoes an
 address edit. Add Shift to redo it. Consecutive digits form one undo step,
 so undoing the last number typed in `12:345` leaves `12:`. Repeated Backspace

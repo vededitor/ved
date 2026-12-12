@@ -106,7 +106,7 @@ fn (mut editor Editor) move_line_prompt_cursor(key u64, extend bool, by_word boo
 	} else if editor.prompt_selection_end > 0 && !extend {
 		if left { editor.prompt_selection_start } else { editor.prompt_selection_end }
 	} else if by_word {
-		editor.line_word_target(&editor.prompt_text, editor.prompt_cursor, if left { -1 } else { 1 }, false)!
+		editor.line_word_target(&editor.prompt_text, editor.prompt_cursor, if left { -1 } else { 1 }, .address)!
 	} else {
 		editor.window.cluster_boundary(&editor.prompt_text, editor.prompt_cursor, if left { -1 } else { 1 })!
 	}
