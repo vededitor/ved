@@ -9,16 +9,25 @@ import utilpaths
 
 pub fn (d &Document) file_location_url() !string {
 	if !d.has_saved_file() { return error('Open or save a file to copy its link.') }
-	if !utf8.validate_str(d.path) { return error('The file URL path must be valid UTF-8.') }
-	mut path := strings.new_builder(d.path.len)
+	rows := d.selected_rows()
+	if rows.first == rows.last {
+		return local_file_url(&d.path, FileLocation{ line: u32(rows.first + 1) })
+	}
+	return local_file_url(&d.path, FileLocation{ line: u32(rows.first + 1), end_line: u32(rows.last + 1) })
+}
+
+pub fn local_file_url(filename &string, location ?FileLocation) !string {
+	if !os.is_abs_path(*filename) { return error('A file URL must contain an absolute local path.') }
+	if !utf8.validate_str(*filename) { return error('The file URL path must be valid UTF-8.') }
+	mut path := strings.new_builder(filename.len)
 	defer { drop_owned(path) }
 	$if windows {
-		if d.path.len < 3 || d.path[1] != `:` { return error('A file URL must contain an absolute local drive path.') }
+		if filename.len < 3 || (*filename)[1] != `:` { return error('A file URL must contain an absolute local drive path.') }
 		path.write_u8(`/`)
 	}
 	// Escape punctuation that can terminate a bare file reference in prose.
 	hex_digits := '0123456789ABCDEF'
-	for native_byte in d.path {
+	for native_byte in *filename {
 		byte := $if windows { if native_byte == `\\` { `/` } else { native_byte } } $else { native_byte }
 		if byte.is_alnum() || byte in [`/`, `:`, `-`, `.`, `_`, `~`] {
 			path.write_u8(byte)
@@ -30,9 +39,12 @@ pub fn (d &Document) file_location_url() !string {
 	}
 	url_path := path.str()
 	defer { drop_owned(url_path) }
-	rows := d.selected_rows()
-	if rows.first == rows.last { return 'file://${url_path}#L${rows.first + 1}' }
-	return 'file://${url_path}#L${rows.first + 1}-L${rows.last + 1}'
+	if pos := location {
+		if last := pos.end_line { return 'file://${url_path}#L${pos.line}-L${last}' }
+		if pos.column > 1 { return 'file://${url_path}#L${pos.line}C${pos.column}' }
+		return 'file://${url_path}#L${pos.line}'
+	}
+	return 'file://${url_path}'
 }
 
 pub fn is_file_url_reference(reference &string) bool {
@@ -84,6 +96,12 @@ fn file_url_location(fragment &string) ?FileLocation {
 	if !fragment.starts_with('L') { return none }
 	dash := fragment.index_u8(`-`)
 	if dash < 0 {
+		column := fragment.index_u8(`C`)
+		if column >= 0 {
+			line := range_line_number(fragment, 1, column) or { return none }
+			col := range_line_number(fragment, column + 1, fragment.len) or { return none }
+			return FileLocation{ line: line, column: col }
+		}
 		line := range_line_number(fragment, 1, fragment.len) or { return none }
 		return FileLocation{ line: line }
 	}

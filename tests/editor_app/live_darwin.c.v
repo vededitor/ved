@@ -499,6 +499,17 @@ fn check_live_copy_paths(directory &string) ! {
 	send(mut editor, platform.key_tab, 0, '')
 	send(mut editor, platform.key_home, 0, '')
 	println('editor integration: AppKit pastes marked locations and preserves the batch on an invalid line')
+	assert C.zp_test_post_key(c'u', 32, 3) != 0
+	pump_appkit(mut editor, .key_down)
+	links := live_clipboard()
+	assert links.starts_with('file://') && links.contains('/report%20%2350%25.txt#L1C2\nfile://'), links
+	assert links.ends_with('/notes.txt#L1-L3'), links
+	send(mut editor, platform.key_escape, platform.mod_shift, '')
+	send(mut editor, `v`, platform.mod_super | platform.mod_shift, '')
+	pump_appkit(mut editor, .clipboard)
+	send(mut editor, `l`, platform.mod_super | platform.mod_shift, '')
+	assert C.zp_test_clipboard_matches(locations.str) != 0, live_clipboard()
+	println('editor integration: AppKit round-trips marked file links with escaped names, columns and ranges')
 	assert editor.prompt == .file_picker && editor.document().path == active && editor.document().is_dirty()
 	send(mut editor, platform.key_enter, platform.mod_shift, '')
 	assert editor.document().path == file && editor.document().cursor == 1

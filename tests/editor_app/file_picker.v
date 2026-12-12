@@ -875,6 +875,22 @@ fn check_file_picker_direct_marks(root &string) ! {
 	assert editor.prompt == .file_picker && editor.document().cursor == 2
 	send(mut editor, platform.key_escape, 0, '')
 	println('editor integration: Find File marks absolute paths and local links, shares marks, and retains locations')
+
+	unusual := os.join_path(project, 'two\nlines:2:3')
+	os.write_file(unusual, 'first\nsecond')!
+	plain := editorapp.local_file_url(&unusual, none)!
+	assert plain.ends_with('/two%0Alines:2:3')
+	for suffix in ['', '#L2C0', '#LC3', '#L2C4294967296'] {
+		reference := plain + suffix
+		target := editorapp.local_file_url_document(&reference)!
+		assert target.location == none && target.path == os.real_path(unusual)
+	}
+	link := editorapp.local_file_url(&unusual, editorapp.FileLocation{ line: 2, column: 3 })!
+	open_picker(mut editor, link)
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'first\nsecond'
+	assert editor.document().cursor == 8
+	println('editor integration: Find File links preserve line breaks in filenames and saved columns')
 }
 
 fn check_file_picker_pages(root &string) ! {

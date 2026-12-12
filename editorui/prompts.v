@@ -334,7 +334,7 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		editor.refresh_file_picker() or { editor.report(err.msg()) }
 		return
 	}
-	if editor.prompt == .file_picker && key in [u64(`c`), `r`, `l`, `v`] {
+	if editor.prompt == .file_picker && key in [u64(`c`), `r`, `l`, `u`, `v`] {
 		primary := $if macos { editorplatform.mod_super } $else { editorplatform.mod_control }
 		if key == `v` && modifiers == (primary | editorplatform.mod_shift) {
 			editor.request_paste(.file_marks)
@@ -343,6 +343,7 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		if editor.file_picker.reviewing_marks && modifiers == (primary | editorplatform.mod_shift) {
 			format := match key {
 				`l` { MarkCopyFormat.locations }
+				`u` { MarkCopyFormat.links }
 				`r` { MarkCopyFormat.relative }
 				else { MarkCopyFormat.absolute }
 			}

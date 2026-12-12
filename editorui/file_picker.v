@@ -633,6 +633,7 @@ enum MarkCopyFormat {
 	absolute
 	relative
 	locations
+	links
 }
 
 fn (mut editor Editor) copy_marked_file_paths(format MarkCopyFormat) ! {
@@ -641,6 +642,7 @@ fn (mut editor Editor) copy_marked_file_paths(format MarkCopyFormat) ! {
 	mut paths := []string{cap: count}
 	for index, mark in editor.file_picker.marked {
 		match format {
+			.links { paths << editorapp.local_file_url(&mark.path, mark.location)! }
 			.locations { paths << editor.marked_file_label(index) }
 			.absolute { paths << mark.path.clone() }
 			.relative {
@@ -654,7 +656,9 @@ fn (mut editor Editor) copy_marked_file_paths(format MarkCopyFormat) ! {
 	text := paths.join('\n')
 	defer { drop_owned(text) }
 	editor.window.set_clipboard(&text)!
-	if format == .locations {
+	if format == .links {
+		editor.report(if count == 1 { 'Copied file link.' } else { 'Copied ${count} file links.' })
+	} else if format == .locations {
 		editor.report(if count == 1 { 'Copied location.' } else { 'Copied ${count} locations.' })
 	} else {
 		editor.report(if count == 1 { 'Copied path.' } else { 'Copied ${count} paths.' })

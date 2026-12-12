@@ -848,6 +848,10 @@ In review, **Command+Shift+L** on macOS or **Ctrl+Shift+L** on Linux copies
 the list with saved locations such as `src/main.v:12:3` or `src/lib.v:5-9`.
 Paths outside the search folder stay absolute. Marks without a location
 contribute just their path.
+In review, **Command+Shift+U** on macOS or **Ctrl+Shift+U** on Linux copies
+one absolute `file://` link per mark. Links encode special characters and
+keep positions such as `#L12C3` and ranges such as `#L5-L9`. Use this format
+to paste the list into Find File from a different search folder.
 In search or review, press **Command+Shift+V** on macOS or **Ctrl+Shift+V**
 on Linux to append a list of paths or locations, one per line. Relative paths
 start in the current search folder. Blank lines and duplicate files are
