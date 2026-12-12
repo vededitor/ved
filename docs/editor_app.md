@@ -95,6 +95,7 @@ Ctrl+Tab and Ctrl+Shift+Tab use the physical Ctrl key on both platforms.
 | Scroll the viewport around the caret | **Scroll Caret to Top**, **Scroll Caret to Center**, or **Scroll Caret to Bottom** in the Command Palette |
 | Copy the active file and line or selected line range | **Copy File Location** in the Command Palette |
 | Copy a local file URL for the active line or selected lines | **Copy Local File Link** in the Command Palette |
+| Copy a local file URL for the exact caret position | **Copy Local Link to Caret** in the Command Palette |
 | Copy the active file name | **Copy File Name** / **Copy File Name Without Extension** in the Command Palette |
 | Focus or hide project tree | Ctrl+Shift+E |
 | Switch tabs | Click a tab, Ctrl+Tab, or Ctrl+Shift+Tab |
@@ -511,10 +512,14 @@ parentheses, or a path with spaces enclosed in quotes or backticks.
 Local `file://` URLs such as `file:///tmp/guide%20notes.txt` work from the
 command line, **Open or Create by Path**, **Open Selected File**, and **Open
 File at Caret**. The editor decodes the path and accepts `localhost`. Add
-`#L12` to jump to line 12, or `#L12-L15` to select lines 12 through 15. Other
+`#L12` to jump to line 12, `#L12C3` for column 3 on that line, or
+`#L12-L15` to select lines 12 through 15. Other
 valid fragments and queries are ignored. **Copy Local File Link** copies an absolute `file://` URL for the
 active file with the current line or selected line range, including when the
 sidebar has focus. A new file must be saved before you can copy its link.
+**Copy Local Link to Caret** includes the caret’s column, even when text is
+selected. Columns count Unicode scalars from one. The first column uses
+the shorter line-only form.
 
 Home toggles between the first non-whitespace character and column zero on an
 indented line. On whitespace-only lines and wrapped continuations, it goes to

@@ -7,6 +7,12 @@ import os
 import strings
 import utilpaths
 
+pub fn (d &Document) caret_location_url() !string {
+	if !d.has_saved_file() { return error('Open or save a file to copy its link.') }
+	pos := d.position(d.cursor)
+	return local_file_url(&d.path, FileLocation{ line: u32(pos.row + 1), column: u32(pos.column + 1) })
+}
+
 pub fn (d &Document) file_location_url() !string {
 	if !d.has_saved_file() { return error('Open or save a file to copy its link.') }
 	rows := d.selected_rows()

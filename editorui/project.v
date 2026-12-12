@@ -164,8 +164,9 @@ fn (mut editor Editor) copy_file_location() ! {
 	editor.report('Copied file location.')
 }
 
-fn (mut editor Editor) copy_local_file_link() ! {
-	link := editor.tabs[editor.active_tab].document.file_location_url()!
+fn (mut editor Editor) copy_local_file_link(at_caret bool) ! {
+	document := &editor.tabs[editor.active_tab].document
+	link := if at_caret { document.caret_location_url()! } else { document.file_location_url()! }
 	defer { drop_owned(link) }
 	editor.window.set_clipboard(&link)!
 	editor.report('Copied local file link.')
