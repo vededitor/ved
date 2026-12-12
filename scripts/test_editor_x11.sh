@@ -153,6 +153,7 @@ for reference in 'src/nested.txt:1:4' 'src/nested.txt#L1C4' './src/nested.txt:1:
     'run@src/nested.txt:1:4' '@./src/nested.txt:1:4'; do
     check_line_paste "$reference" '1:4'
 done
+check_line_paste $'\033[1;34msrc/nested.txt:12:3\033[0m: error: missing' '12:3'
 check_line_paste 'at app.Main.run(src/nested.txt:12)' '12'
 check_line_paste '#0 src/nested.txt(7): run()' '7'
 check_line_paste '  thrown in src/nested.txt on line 12' '12'

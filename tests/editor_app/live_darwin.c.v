@@ -172,7 +172,7 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	send(mut editor, `a`, platform.mod_super, '')
 	C.zp_test_use_private_clipboard()
 	defer { C.zp_test_release_private_clipboard() }
-	for rejected in [' \t\r\n', '2:1\n3:2'] {
+	for rejected in [' \t\r\n', '2:1\n3:2', '\x1b[31m \x1b[0m', '\x1b[1m2\n3\x1b[m'] {
 		editor.window.set_clipboard(&rejected) or { panic(err) }
 		send(mut editor, `v`, platform.mod_super, '')
 		pump_appkit(mut editor, .clipboard)
@@ -466,6 +466,11 @@ fn check_live_copy_paths(directory &string) ! {
 
 	for pair in [
 		['./notes.txt:1-3', '1-3'],
+		['\x1b[1;34mnotes.txt\x1b[0m:\x1b[32m12:3\x1b[m: error: missing', '12:3'],
+		['\x1b[38:2::1:2:3m  #L8C1  \x1b[0m', '#L8C1'],
+		['\x1b[31mother.txt:1:2\x1b[0m', 'other.txt:1:2'],
+		['\x1b[31', '\x1b[31'],
+		['\x1b[2Knotes.txt:1:2', '\x1b[2Knotes.txt:1:2'],
 		['#0 ${active}(42): run()', '42'],
 		['#12  ./notes.txt(7): App->run()', '7'],
 		['  thrown in ${active} on line 12', '12'],

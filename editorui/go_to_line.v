@@ -5,6 +5,7 @@ import editorapp
 import editorplatform
 import math
 import gotoline
+import strings
 
 struct LineQuery implements Copy {
 	location editorapp.FileLocation
@@ -407,8 +408,32 @@ fn (editor &Editor) match_file_address(text &string) ?string {
 	return none
 }
 
+// Strip only complete ANSI SGR sequences. Other terminal controls must
+// not move the cursor or consume any of the pasted text.
+fn clean_line_paste(text &string) string {
+	if !text.contains('\x1b[') { return text.trim_space() }
+	mut plain := strings.new_builder(text.len)
+	defer { drop_owned(plain) }
+	mut i := 0
+	for i < text.len {
+		if (*text)[i] == 0x1b && i + 1 < text.len && (*text)[i + 1] == `[` {
+			mut end := i + 2
+			for end < text.len && ((*text)[end].is_digit() || (*text)[end] in [`;`, `:`]) { end++ }
+			if end < text.len && (*text)[end] == `m` {
+				i = end + 1
+				continue
+			}
+		}
+		plain.write_u8((*text)[i])
+		i++
+	}
+	value := plain.str()
+	defer { drop_owned(value) }
+	return value.trim_space()
+}
+
 fn (mut editor Editor) paste_line_address(text &string) {
-	address := text.trim_space()
+	address := clean_line_paste(text)
 	if address.len == 0 || address.contains('\n') || address.contains('\r') || address.contains('\x00') {
 		editor.report(line_paste_error)
 		return
