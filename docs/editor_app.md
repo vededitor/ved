@@ -1333,6 +1333,12 @@ upstream **V 0.5.3 d9c46ea** at source revision
 in the project search filter tests. ASan also reported the same use after
 free in `glob_matches` on the unchanged baseline `6b74e164`.
 
+After fixes to glob matching, Replace All, and multi-cursor undo and redo,
+the full editor ASan/UBSan suite passed. Editor integration, ownership
+checks, live AppKit, and Linux arm64 X11 also passed with upstream
+**V 0.5.3 e757bd7** at source revision
+`e757bd78d3b4f5dd7b143580adbdad30c5114f9c`.
+
 Keep Preview Tab works from the Command Palette and the tab context menu.
 Editor integration, live AppKit and Linux arm64 X11, ownership checks, and
 ASan/UBSan passed with upstream **V 0.5.3 bbf9c8e** at source revision

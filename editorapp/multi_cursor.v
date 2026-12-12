@@ -230,9 +230,8 @@ fn (mut d Document) apply_multi_edits(edits []tb.TextEdit, selections &[]Selecti
 	grouped := key in d.transaction_history
 	d.record_transaction(completed.id, before, ?tb.Anchor(d.navigation_anchor(start)))
 	if grouped {
-		if mut history := d.others_history[key] {
-			history.after = d.others.clone()
-			d.others_history[key] = history
+		if key in d.others_history {
+			d.others_history[key].after = d.others.clone()
 		}
 	} else {
 		d.others_history[key] = OtherSelections{ before: before_others, after: d.others.clone() }
@@ -244,7 +243,10 @@ fn (mut d Document) apply_multi_edits(edits []tb.TextEdit, selections &[]Selecti
 fn (mut d Document) restore_other_selections(key string, redo bool) {
 	d.others.clear()
 	if history := d.others_history[key] {
-		for selection in if redo { history.after } else { history.before } {
+		// Only copy individual selections. Both snapshots stay in the history for later undo and redo.
+		count := if redo { history.after.len } else { history.before.len }
+		for index in 0 .. count {
+			selection := if redo { history.after[index] } else { history.before[index] }
 			d.others << SelectionState{ cursor: d.clip_offset(selection.cursor), anchor: d.clip_offset(selection.anchor), id: selection.id }
 			d.newest_id = imax(d.newest_id, selection.id + 1)
 		}

@@ -206,6 +206,10 @@ fn check_select_next_occurrence() ! {
 	send(mut editor, `z`, platform.mod_super, '')
 	assert editor.document().text() == text
 	assert editor.document().selection_count() == 2
+	send(mut editor, `z`, platform.mod_super | platform.mod_shift, '')
+	assert editor.document().text() == 'fn run() {}\nrun\nalone\n'
+	assert editor.document().selections().map(it.cursor) == [6, 15]
+	send(mut editor, `z`, platform.mod_super, '')
 	// Escape keeps the oldest selection.
 	send(mut editor, platform.key_escape, 0, '')
 	assert editor.document().selection_count() == 1
