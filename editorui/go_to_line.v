@@ -185,11 +185,44 @@ fn (mut editor Editor) step_line_history(up bool) {
 
 const line_paste_error = 'Paste one nonempty line into Go to Line.'
 
+fn (editor &Editor) active_file_address(text &string) ?string {
+	path := &editor.tabs[editor.active_tab].document.path
+	if path.len == 0 || !text.contains(':') { return none }
+	if editorapp.is_file_url_reference(text) {
+		target := editorapp.local_file_url_document(text) or { return none }
+		defer { drop_owned(target) }
+		if target.path != *path { return none }
+		pos := target.location or { return none }
+		if last := pos.end_line { return '${pos.line}-${last}' }
+		if pos.column > 1 { return '${pos.line}:${pos.column}' }
+		return '${pos.line}'
+	}
+	// A numeric filename must not turn an ordinary line:column into a line.
+	if editorapp.parse_line_location(text) != none || gotoline.relative_line_offset_from_text(text) != none {
+		return none
+	}
+	relative := editor.project.tree.relative_path(path) or { ''.to_owned() }
+	defer { drop_owned(relative) }
+	length := if text.starts_with(*path) { path.len } else if text.starts_with(relative) { relative.len } else { 0 }
+	if length == 0 || length >= text.len || (*text)[length] != `:` { return none }
+	suffix := (*text)[length + 1..]
+	if suffix.len == 0 || !suffix[0].is_digit() || editorapp.parse_line_location(&suffix) == none {
+		return none
+	}
+	return suffix
+}
+
 fn (mut editor Editor) paste_line_address(text &string) {
 	address := text.trim_space()
 	if address.len == 0 || address.contains('\n') || address.contains('\r') || address.contains('\x00') {
 		editor.report(line_paste_error)
 		return
+	}
+	if editor.prompt_text.len == 0 || (editor.prompt_selection_start == 0 && editor.prompt_selection_end == editor.prompt_text.len) {
+		if location := editor.active_file_address(&address) {
+			editor.prompt_insert(location)
+			return
+		}
 	}
 	editor.prompt_insert(address)
 }

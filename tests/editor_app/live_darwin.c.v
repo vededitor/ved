@@ -179,6 +179,22 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().cursor == editor.document().offset_at(4, 2)
 	println('editor integration: AppKit pastes one address and preserves the draft on rejected input')
+	send(mut editor, `l`, platform.mod_control, '')
+	other := '${fixture}.other:8:3'
+	editor.window.set_clipboard(&other) or { panic(err) }
+	send(mut editor, `v`, platform.mod_super, '')
+	pump_appkit(mut editor, .clipboard)
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .go_to_line && editor.document().cursor == editor.document().offset_at(4, 2)
+	send(mut editor, `a`, platform.mod_super, '')
+	link := editorapp.local_file_url(&fixture, editorapp.FileLocation{ line: 6, end_line: 7 }) or { panic(err) }
+	editor.window.set_clipboard(&link) or { panic(err) }
+	send(mut editor, `v`, platform.mod_super, '')
+	pump_appkit(mut editor, .clipboard)
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().cursor == editor.document().line_start(5)
+	assert editor.document().anchor == editor.document().line_start(7)
+	println('editor integration: AppKit extracts active file locations from local links')
 	assert C.zp_test_post_key(c'w', 13, 1) != 0
 	pump_appkit(mut editor, .key_down)
 }

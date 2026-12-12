@@ -138,6 +138,11 @@ xdotool key --clearmodifiers ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Copy Relative Path'
 xdotool key --clearmodifiers Return
 wait_for_clipboard 'src/nested.txt'
+printf 'src/nested.txt:1:4' | xclip -selection clipboard -in
+xdotool key --clearmodifiers ctrl+l ctrl+v
+sleep 0.2
+xdotool key --clearmodifiers ctrl+a ctrl+c Escape
+wait_for_clipboard '1:4'
 xdotool mousemove --window "$window_id" 38 79 click 3
 xdotool key --clearmodifiers End Up Return
 wait_for_clipboard "$project_directory/src"
@@ -429,6 +434,13 @@ xdotool key --clearmodifiers ctrl+a ctrl+c
 wait_for_clipboard '1:5'
 xdotool key --clearmodifiers Return shift+Right ctrl+c
 wait_for_clipboard 'i'
+printf '%s:1:6' "$test_file" | xclip -selection clipboard -in
+xdotool key --clearmodifiers ctrl+l ctrl+v
+sleep 0.2
+xdotool key --clearmodifiers ctrl+a ctrl+c
+wait_for_clipboard '1:6'
+xdotool key --clearmodifiers Return shift+Right ctrl+c
+wait_for_clipboard 'n'
 xdotool key --clearmodifiers Home ctrl+l
 xdotool type --clearmodifiers --delay 15 ':4'
 xdotool key Caps_Lock Num_Lock shift+Return Num_Lock Caps_Lock
