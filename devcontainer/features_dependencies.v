@@ -6,7 +6,7 @@ import json2
 // Small value-only dependencies from features.rs. IO remains in Host; these
 // helpers retain the exact feature metadata/environment construction locally.
 pub fn FeatureManifest.new_feature(consecutive_id string, user_feature_id string, file_path string, feature_json FeatureJson) FeatureManifest {
-	return FeatureManifest{ consecutive_id: consecutive_id.clone(), user_feature_id: user_feature_id.clone(), file_path: file_path.clone(), feature_json: feature_json.clone() }
+	return FeatureManifest{ consecutive_id: consecutive_id, user_feature_id: user_feature_id, file_path: file_path, feature_json: feature_json }
 }
 
 fn feature_option_to_env(value &json2.Any) string {
@@ -17,6 +17,19 @@ fn feature_option_to_env(value &json2.Any) string {
 		return entries.join(',')
 	}
 	return value.json_str()
+}
+
+// The optional default is read through a borrow and the environment string
+// owns its storage independently of the option definition.
+fn (definition &FeatureOptionDefinition) serialize_default() ?string {
+	if value := definition.default_value {
+		return feature_option_to_env(&value)
+	}
+	return none
+}
+
+pub fn (feature &FeatureManifest) owned_file_path() string {
+	return feature.file_path.clone()
 }
 
 pub fn (feature &FeatureManifest) container_env() map[string]string {
@@ -33,11 +46,12 @@ pub fn (feature &FeatureManifest) generate_dockerfile_env() string {
 	return result
 }
 
+// Merges user options from devcontainer.json with default options defined in this feature manifest
 pub fn (feature &FeatureManifest) generate_merged_env(options &FeatureOptions) map[string]string {
 	mut result := map[string]string{}
 	for key, definition in feature.feature_json.options {
-		if value := definition.default_value {
-			result[safe_id_upper(key)] = feature_option_to_env(&value)
+		if value := definition.serialize_default() {
+			result[safe_id_upper(key)] = value
 		}
 	}
 	match options.kind {

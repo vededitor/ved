@@ -5,11 +5,17 @@ import json2
 
 // Owned snapshots of the feature/OCI modules used by the manifest. Optional
 // properties retain omission separately from false, empty, or JSON null.
+// A single option definition inside `devcontainer-feature.json`.
+// We only need the `default` field to populate env variables.
 pub struct FeatureOptionDefinition implements IClone {
 pub mut:
 	default_value ?json2.Any
 }
 
+// Minimal representation of a `devcontainer-feature.json` file, used to
+// extract option default values after the feature tarball is downloaded.
+//
+// See: https://containers.dev/implementors/features/#devcontainer-featurejson-properties
 pub struct FeatureJson implements IClone {
 pub mut:
 	id                     ?string
@@ -77,11 +83,18 @@ pub mut:
 	options   FeatureOptions
 }
 
+// Parsed components of an OCI feature reference such as
+// `ghcr.io/devcontainers/features/aws-cli:1`.
+//
+// Mirrors the CLI's `OCIRef` in `containerCollectionsOCI.ts`.
 pub struct OciFeatureRef implements IClone {
 pub mut:
+	// Registry hostname, e.g. `ghcr.io`
 	registry string
-	path     string
-	version  string
+	// Full repository path within the registry, e.g. `devcontainers/features/aws-cli`
+	path string
+	// Version tag, digest, or `latest`
+	version string
 }
 
 pub struct OciLayer implements IClone {
@@ -123,9 +136,21 @@ pub fn resolve_feature_order(features map[string]FeatureOptions, override_order 
 	return result
 }
 
-// Dependency adapter for features.rs: OCI references reject filesystem and
-// HTTP inputs; versions split at the last @ or the last post-slash colon.
+// Parses an OCI feature reference string into its components.
+//
+// Handles formats like:
+// - `ghcr.io/devcontainers/features/aws-cli:1`
+// - `ghcr.io/user/repo/go`  (implicitly `:latest`)
+// - `ghcr.io/devcontainers/features/rust@sha256:abc123`
+//
+// Returns `None` for local paths (`./…`) and direct tarball URIs (`https://…`).
+// Keep the existing by-value entry point for manifest callers; the source
+// implementation borrows its input.
 pub fn parse_oci_feature_ref(input string) ?OciFeatureRef {
+	return parse_oci_feature_ref_borrowed(&input)
+}
+
+pub fn parse_oci_feature_ref_borrowed(input &string) ?OciFeatureRef {
 	if input.starts_with('.') || input.starts_with('/') || input.starts_with('https://') || input.starts_with('http://') {
 		return none
 	}
@@ -133,6 +158,7 @@ pub fn parse_oci_feature_ref(input string) ?OciFeatureRef {
 	mut resource := value.clone()
 	mut version := 'latest'
 	if at := value.last_index('@') {
+		// Digest-based: ghcr.io/foo/bar@sha256:abc
 		resource = value[..at].clone()
 		version = value[at + 1..].clone()
 	} else if colon := value.last_index(':') {

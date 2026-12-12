@@ -1,0 +1,293 @@
+{
+  "rank": 812,
+  "module": "devcontainer",
+  "source_path": "crates/dev_container/src/features.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "601ebc889179999874eeea81aa90bb25881fd63a",
+  "status": "pending_ownership_validation",
+  "production_ranges": [
+    [
+      1,
+      357
+    ]
+  ],
+  "baseline": "f22a2aa65ca8bb314ced1687477a9a47cd0e8b5f",
+  "scope": "Extends the existing manifest feature helpers, does not duplicate them. Native file writes retain the existing Host contract, including its synchronous adaptation. The feature metadata mount serialization uses the existing typed projection; integration parity requires further validation.",
+  "functions": [
+    {
+      "source_line": 60,
+      "rust": "option_value_to_env",
+      "rust_owner": "free",
+      "file": "devcontainer/features_dependencies.v",
+      "symbols": [
+        "feature_option_to_env"
+      ]
+    },
+    {
+      "source_line": 73,
+      "rust": "serialize_default",
+      "rust_owner": "FeatureOptionDefinition",
+      "file": "devcontainer/features_dependencies.v",
+      "symbols": [
+        "FeatureOptionDefinition.serialize_default"
+      ]
+    },
+    {
+      "source_line": 87,
+      "rust": "new",
+      "rust_owner": "FeatureManifest",
+      "file": "devcontainer/features_dependencies.v",
+      "symbols": [
+        "FeatureManifest.new_feature"
+      ]
+    },
+    {
+      "source_line": 100,
+      "rust": "container_env",
+      "rust_owner": "FeatureManifest",
+      "file": "devcontainer/features_dependencies.v",
+      "symbols": [
+        "FeatureManifest.container_env"
+      ]
+    },
+    {
+      "source_line": 104,
+      "rust": "generate_dockerfile_feature_layer",
+      "rust_owner": "FeatureManifest",
+      "file": "devcontainer/features_scripts.v",
+      "symbols": [
+        "FeatureManifest.generate_dockerfile_feature_layer"
+      ]
+    },
+    {
+      "source_line": 137,
+      "rust": "generate_dockerfile_env",
+      "rust_owner": "FeatureManifest",
+      "file": "devcontainer/features_dependencies.v",
+      "symbols": [
+        "FeatureManifest.generate_dockerfile_env"
+      ]
+    },
+    {
+      "source_line": 150,
+      "rust": "generate_merged_env",
+      "rust_owner": "FeatureManifest",
+      "file": "devcontainer/features_dependencies.v",
+      "symbols": [
+        "FeatureManifest.generate_merged_env"
+      ]
+    },
+    {
+      "source_line": 175,
+      "rust": "write_feature_env",
+      "rust_owner": "FeatureManifest",
+      "file": "devcontainer/features_dependencies.v",
+      "symbols": [
+        "FeatureManifest.write_feature_env"
+      ]
+    },
+    {
+      "source_line": 202,
+      "rust": "mounts",
+      "rust_owner": "FeatureManifest",
+      "file": "devcontainer/features_dependencies.v",
+      "symbols": [
+        "FeatureManifest.mounts"
+      ]
+    },
+    {
+      "source_line": 210,
+      "rust": "init",
+      "rust_owner": "FeatureManifest",
+      "file": "devcontainer/features_dependencies.v",
+      "symbols": [
+        "FeatureManifest.is_init"
+      ]
+    },
+    {
+      "source_line": 214,
+      "rust": "privileged",
+      "rust_owner": "FeatureManifest",
+      "file": "devcontainer/features_dependencies.v",
+      "symbols": [
+        "FeatureManifest.is_privileged"
+      ]
+    },
+    {
+      "source_line": 218,
+      "rust": "entrypoint",
+      "rust_owner": "FeatureManifest",
+      "file": "devcontainer/features_dependencies.v",
+      "symbols": [
+        "FeatureManifest.entrypoint"
+      ]
+    },
+    {
+      "source_line": 222,
+      "rust": "cap_add",
+      "rust_owner": "FeatureManifest",
+      "file": "devcontainer/features_dependencies.v",
+      "symbols": [
+        "FeatureManifest.cap_add"
+      ]
+    },
+    {
+      "source_line": 226,
+      "rust": "security_opt",
+      "rust_owner": "FeatureManifest",
+      "file": "devcontainer/features_dependencies.v",
+      "symbols": [
+        "FeatureManifest.security_opt"
+      ]
+    },
+    {
+      "source_line": 230,
+      "rust": "file_path",
+      "rust_owner": "FeatureManifest",
+      "file": "devcontainer/features_dependencies.v",
+      "symbols": [
+        "FeatureManifest.owned_file_path"
+      ]
+    },
+    {
+      "source_line": 234,
+      "rust": "build_metadata_entry",
+      "rust_owner": "FeatureManifest",
+      "file": "devcontainer/features_dependencies.v",
+      "symbols": [
+        "FeatureManifest.build_metadata_entry"
+      ]
+    },
+    {
+      "source_line": 314,
+      "rust": "parse_oci_feature_ref",
+      "rust_owner": "free",
+      "file": "devcontainer/features_types.v",
+      "symbols": [
+        "parse_oci_feature_ref_borrowed"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 13,
+      "text": "/// Parsed components of an OCI feature reference such as",
+      "file": "devcontainer/features_types.v"
+    },
+    {
+      "source_line": 14,
+      "text": "/// `ghcr.io/devcontainers/features/aws-cli:1`.",
+      "file": "devcontainer/features_types.v"
+    },
+    {
+      "source_line": 15,
+      "text": "///",
+      "file": "devcontainer/features_types.v"
+    },
+    {
+      "source_line": 16,
+      "text": "/// Mirrors the CLI's `OCIRef` in `containerCollectionsOCI.ts`.",
+      "file": "devcontainer/features_types.v"
+    },
+    {
+      "source_line": 19,
+      "text": "/// Registry hostname, e.g. `ghcr.io`",
+      "file": "devcontainer/features_types.v"
+    },
+    {
+      "source_line": 21,
+      "text": "/// Full repository path within the registry, e.g. `devcontainers/features/aws-cli`",
+      "file": "devcontainer/features_types.v"
+    },
+    {
+      "source_line": 23,
+      "text": "/// Version tag, digest, or `latest`",
+      "file": "devcontainer/features_types.v"
+    },
+    {
+      "source_line": 27,
+      "text": "/// Minimal representation of a `devcontainer-feature.json` file, used to",
+      "file": "devcontainer/features_types.v"
+    },
+    {
+      "source_line": 28,
+      "text": "/// extract option default values after the feature tarball is downloaded.",
+      "file": "devcontainer/features_types.v"
+    },
+    {
+      "source_line": 29,
+      "text": "///",
+      "file": "devcontainer/features_types.v"
+    },
+    {
+      "source_line": 30,
+      "text": "/// See: https://containers.dev/implementors/features/#devcontainer-featurejson-properties",
+      "file": "devcontainer/features_types.v"
+    },
+    {
+      "source_line": 53,
+      "text": "/// A single option definition inside `devcontainer-feature.json`.",
+      "file": "devcontainer/features_types.v"
+    },
+    {
+      "source_line": 54,
+      "text": "/// We only need the `default` field to populate env variables.",
+      "file": "devcontainer/features_types.v"
+    },
+    {
+      "source_line": 149,
+      "text": "/// Merges user options from devcontainer.json with default options defined in this feature manifest",
+      "file": "devcontainer/features_dependencies.v"
+    },
+    {
+      "source_line": 306,
+      "text": "/// Parses an OCI feature reference string into its components.",
+      "file": "devcontainer/features_types.v"
+    },
+    {
+      "source_line": 307,
+      "text": "///",
+      "file": "devcontainer/features_types.v"
+    },
+    {
+      "source_line": 308,
+      "text": "/// Handles formats like:",
+      "file": "devcontainer/features_types.v"
+    },
+    {
+      "source_line": 309,
+      "text": "/// - `ghcr.io/devcontainers/features/aws-cli:1`",
+      "file": "devcontainer/features_types.v"
+    },
+    {
+      "source_line": 310,
+      "text": "/// - `ghcr.io/user/repo/go`  (implicitly `:latest`)",
+      "file": "devcontainer/features_types.v"
+    },
+    {
+      "source_line": 311,
+      "text": "/// - `ghcr.io/devcontainers/features/rust@sha256:abc123`",
+      "file": "devcontainer/features_types.v"
+    },
+    {
+      "source_line": 312,
+      "text": "///",
+      "file": "devcontainer/features_types.v"
+    },
+    {
+      "source_line": 313,
+      "text": "/// Returns `None` for local paths (`./…`) and direct tarball URIs (`https://…`).",
+      "file": "devcontainer/features_types.v"
+    },
+    {
+      "source_line": 326,
+      "text": "// Digest-based: ghcr.io/foo/bar@sha256:abc",
+      "file": "devcontainer/features_types.v"
+    }
+  ],
+  "ownership": "Construction consumes its string and feature JSON fields, read-only feature methods borrow, OCI parsing borrows through an explicit compatibility entry point, owned path/environment snapshots clone only where caller retains ownership.",
+  "validation": {
+    "status": "not_run",
+    "command": "v -ownership -gc none -no-skip-unused -W test devcontainer"
+  }
+}
