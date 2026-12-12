@@ -480,6 +480,7 @@ fn check_multiple_line_viewport() ! {
 }
 
 fn check_multiple_line_previews() ! {
+	check_line_destination_count()!
 	mut doc := editorapp.new_document('start\n' + '文🙂end\n'.repeat(13))!
 	selections := [
 		editorapp.SelectionState{ id: 2, anchor: 1, cursor: 0 },
@@ -497,6 +498,30 @@ fn check_multiple_line_previews() ! {
 		assert editor.document().selections() == selections
 	}
 	println('editor integration: Go to Line previews secondary destinations without moving the selections')
+}
+
+fn check_line_destination_count() ! {
+	mut doc := editorapp.new_document('abcd\n'.repeat(40) + 'last')!
+	first := doc.line_start(2) + 1
+	last := doc.line_start(40)
+	carets := [
+		editorapp.SelectionState{ id: 2, anchor: first, cursor: first },
+		editorapp.SelectionState{ id: 1, anchor: last, cursor: last },
+	]
+	doc.set_selections(&carets)
+	mut editor := editorui.new_editor(doc, platform.headless(480, 359)!, 480, 359)!
+	// The second destination is off screen. Only the help label changes.
+	y := line_prompt_y_below_third_row(&editor)
+	assert line_preview_checksum(mut editor, ':3', y, true)! == line_preview_checksum(mut editor, '3:3', y, true)!
+	assert line_preview_checksum(mut editor, ':3', y, false)! != line_preview_checksum(mut editor, '3:3', y, false)!
+	// Clamping both targets to the final line leaves one destination.
+	assert line_preview_checksum(mut editor, '+99:3', 115, false)! == line_preview_checksum(mut editor, '41:3', 115, false)!
+	assert editor.document().selections() == carets
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().selection_count() == 1 && editor.document().cursor == first
+	println('editor integration: Go to Line counts distinct destinations and Tab completes the newest address')
 }
 
 fn check_go_to_line_preview() ! {

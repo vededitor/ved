@@ -95,6 +95,7 @@ struct LinePreview implements Copy {
 	last_row      int
 	offset        int
 	scroll_x      f64
+	destinations  int
 	relative      bool
 	selects_range bool
 }
@@ -153,6 +154,7 @@ fn (mut editor Editor) line_preview(query &LineQuery, mut other_targets map[int]
 		last_row: last_row
 		offset: offset
 		scroll_x: scroll_x
+		destinations: 1 + other_targets.len
 		relative: query.relative
 		selects_range: location.end_line != none
 	}
@@ -259,6 +261,11 @@ fn (editor &Editor) line_prompt_help(cursor editorapp.Position, preview ?LinePre
 			last := target.last_row + 1
 			if line == last { return 'Select line ${line}' }
 			return 'Select lines ${line}–${last}'
+		}
+		if editor.document().has_other_selections() {
+			col := editor.document().position(target.offset).column + 1
+			if target.destinations == 1 { return '1 destination at ${line}:${col}' }
+			return '${target.destinations} destinations · Newest at ${line}:${col}'
 		}
 		column := if editor.prompt_text.contains(':') {
 			editor.document().position(target.offset).column + 1
