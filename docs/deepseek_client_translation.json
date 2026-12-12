@@ -1,0 +1,77 @@
+{
+  "rank": 930,
+  "source": "crates/deepseek/src/deepseek.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "a12440f49f8a8e405f359d1643dc71c7fd0ef2f9",
+  "status": "pending_ownership_validation",
+  "module": "deepseekclient",
+  "files": [
+    "deepseekclient/models.v",
+    "deepseekclient/protocol.v",
+    "deepseekclient/client.v",
+    "deepseekclient/behavior_test.v"
+  ],
+  "functions": [
+    [
+      "Role::try_from",
+      "role_from_string"
+    ],
+    [
+      "String::from(Role)",
+      "Role.wire_name"
+    ],
+    [
+      "Model::default_fast",
+      "default_fast"
+    ],
+    [
+      "Model::from_id",
+      "model_from_id"
+    ],
+    [
+      "Model::id",
+      "Model.id"
+    ],
+    [
+      "Model::display_name",
+      "Model.display_name"
+    ],
+    [
+      "Model::supports_images",
+      "Model.supports_images"
+    ],
+    [
+      "Model::max_token_count",
+      "Model.max_token_count"
+    ],
+    [
+      "Model::max_output_tokens",
+      "Model.max_output_tokens"
+    ],
+    [
+      "MessageContent::push_part",
+      "MessageContent.push_part"
+    ],
+    [
+      "MessageContent::from",
+      "content_from_parts"
+    ],
+    [
+      "stream_completion",
+      "stream_completion / EventStream.next"
+    ]
+  ],
+  "comments": [
+    {
+      "line": 61,
+      "text": "        /// The name displayed in the UI, such as in the agent panel model dropdown menu."
+    }
+  ],
+  "limitations": [
+    "Separate low-level wire client, not yet connected to existing deepseekprovider Host.start_stream.",
+    "HTTP builder and asynchronous body IO use explicit typed host callbacks; synchronous host adapter boundary.",
+    "Request encoding, response decoding, and streaming logic implemented; generic serde round-trip support for every model/request type and schema generation remain pending.",
+    "Owned model name copies replace borrowed return strings; native response-body owner is Arc-backed.",
+    "Compiler and tests not run."
+  ]
+}
