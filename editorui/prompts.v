@@ -524,9 +524,8 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 			if editor.prompt == .file_picker {
 				if modifiers == 0 { editor.toggle_file_mark() }
 				if modifiers == editorplatform.mod_shift { editor.toggle_file_mark_review() }
-			} else if editor.prompt == .go_to_line && editor.prompt_text.len == 0 && !control && !shift {
-				cursor := editor.document().position(editor.document().cursor)
-				editor.prompt_insert('${cursor.row + 1}:${cursor.column + 1}')
+			} else if editor.prompt == .go_to_line && modifiers == 0 {
+				editor.complete_line_prompt()
 			}
 		}
 		editorplatform.key_home {

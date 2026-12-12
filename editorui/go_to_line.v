@@ -39,6 +39,26 @@ fn (editor &Editor) line_query(cursor editorapp.Position) ?LineQuery {
 	return LineQuery{ location: location }
 }
 
+fn (editor &Editor) can_complete_line_column() bool {
+	if editor.prompt_selection_end > 0 || editor.prompt_cursor != editor.prompt_text.len
+		|| !editor.prompt_text.ends_with(':') { return false }
+	prefix := editor.prompt_text[..editor.prompt_text.len - 1]
+	defer { drop_owned(prefix) }
+	if prefix.contains(':') { return false }
+	if prefix.len == 0 || gotoline.relative_line_offset_from_text(&prefix) != none { return true }
+	line := gotoline.parse_line_column(&prefix) or { return false }
+	return line > 0
+}
+
+fn (mut editor Editor) complete_line_prompt() {
+	cursor := editor.document().position(editor.document().cursor)
+	if editor.prompt_text.len == 0 {
+		editor.prompt_insert('${cursor.row + 1}:${cursor.column + 1}')
+	} else if editor.can_complete_line_column() {
+		editor.prompt_insert('${cursor.column + 1}')
+	}
+}
+
 fn (mut editor Editor) submit_line_prompt(extend bool) {
 	if editor.prompt_text.len == 0 {
 		editor.dismiss_prompt()
@@ -294,6 +314,7 @@ fn (editor &Editor) line_prompt_help(cursor editorapp.Position, preview ?LinePre
 	if editor.document().has_other_selections() {
 		return '${editor.document().selection_count()} carets · +5 or :3 each · 12:3 to merge'
 	}
+	if editor.can_complete_line_column() { return 'Press Tab to use column ${cursor.column + 1}.' }
 	if editor.prompt_text.len > 0 {
 		return 'Try 12, 12:3, :3, 12-15, or +5.'
 	}

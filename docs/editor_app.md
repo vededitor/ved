@@ -399,7 +399,8 @@ and comments.
 
 Click **Ln / Col** in the status bar or press Ctrl+L to open **Go to Line**.
 On macOS, the physical Ctrl+G shortcut also opens it. Tab fills in the
-current caret position. Enter a line number, a `line:column` pair, `:column`
+current caret position. After `12:`, `+5:`, or `:`, Tab fills in just the
+newest caret's column. Enter a line number, a `line:column` pair, `:column`
 to stay on the current line, or a range like `12-15` to select whole lines.
 Offsets like `+5` and `-3` are relative to the current line. Use `+5:3` to jump
 five lines down to column 3. Relative offsets stop at the first or last line

@@ -521,6 +521,13 @@ fn check_line_destination_count() ! {
 	// Clamping both targets to the final line leaves one destination.
 	assert line_preview_checksum(mut editor, '+99:3', 115, false)! == line_preview_checksum(mut editor, '41:3', 115, false)!
 	assert editor.document().selections() == carets
+	// Completing only the column keeps both carets on their own rows.
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, ':')
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	moved := editor.document().selections()
+	assert moved.len == 2 && moved[0].cursor == first && moved[1].cursor == last + 1
 	send(mut editor, `l`, platform.mod_control, '')
 	send(mut editor, platform.key_tab, 0, '')
 	send(mut editor, platform.key_enter, 0, '')
@@ -592,6 +599,7 @@ fn check_go_to_line_preview() ! {
 	check_go_to_line_clamped_preview()!
 	check_go_to_line_relative_columns()!
 	check_go_to_line_current_column()!
+	check_line_column_completion()!
 	check_line_prompt_error()!
 	check_go_to_line_extend_selection()!
 	check_navigation_at_wrap_boundary()!
@@ -788,6 +796,33 @@ fn check_go_to_line_relative_columns() ! {
 		send(mut editor, platform.key_escape, 0, '')
 	}
 	println('editor integration: relative Go to Line previews and accepts Unicode columns and rejects invalid columns')
+}
+
+fn check_line_column_completion() ! {
+	mut doc := editorapp.new_document('abcd\né🙂xy\nz')!
+	start := doc.offset_at(1, 2)
+	doc.set_selections(&[editorapp.SelectionState{ id: 1, anchor: start, cursor: start }])
+	mut editor := editorui.new_editor(doc, platform.headless(480, 359)!, 480, 359)!
+	for query in ['1:', '-1:', '+1:', ':', '1:2', '1-2:', '0:', '1::', 'bad:'] {
+		complete := query in ['1:', '-1:', '+1:', ':']
+		send(mut editor, `l`, platform.mod_control, '')
+		send(mut editor, 0, 0, query)
+		editor.frame()!
+		before := editor.window.pixel_checksum()!
+		send(mut editor, platform.key_tab, 0, '')
+		editor.frame()!
+		assert (editor.window.pixel_checksum()! != before) == complete
+		assert editor.document().cursor == start
+		send(mut editor, platform.key_escape, 0, '')
+	}
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '-1:')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .go_to_line
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().cursor == 2
+	println('editor integration: Tab completes a missing column using the Unicode caret position')
 }
 
 fn line_error_checksum(mut editor editorui.Editor) !u64 {
