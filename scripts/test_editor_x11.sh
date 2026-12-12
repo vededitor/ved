@@ -148,7 +148,8 @@ wait_for_clipboard 'src/nested.txt'
 for reference in 'src/nested.txt:1:4' 'src/nested.txt#L1C4' './src/nested.txt:1:4' './src/nested.txt#L1C4' \
     'src/nested.txt:1:4: error: unknown name' '"src/nested.txt":1:4' '"./src/nested.txt#L1C4"' \
     'src/nested.txt(1,4): error: unknown name' './src/nested.txt(1:4)' \
-    '  --> src/nested.txt:1:4' '::: src/nested.txt:1:4'; do
+    '  --> src/nested.txt:1:4' '::: src/nested.txt:1:4' \
+    '    at run (src/nested.txt:1:4)' 'at ./src/nested.txt:1:4'; do
     check_line_paste "$reference" '1:4'
 done
 check_line_paste '  File "src/nested.txt", line 1, in run' '1'

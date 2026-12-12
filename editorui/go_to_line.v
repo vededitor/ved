@@ -209,6 +209,20 @@ const line_paste_error = 'Paste one nonempty line into Go to Line.'
 fn (editor &Editor) active_file_address(text &string) ?string {
 	// Try the literal path before interpreting diagnostic markers.
 	if address := editor.file_reference_address(text) { return address }
+	if text.starts_with('at ') {
+		frame := (*text)[3..].trim_space()
+		if address := editor.stack_location_address(&frame) { return address }
+		if frame.ends_with(')') {
+			open := frame.index(' (') or { return none }
+			location := frame[open + 2..frame.len - 1]
+			return editor.stack_location_address(&location)
+		}
+		if frame.starts_with('async ') {
+			location := frame[6..]
+			return editor.stack_location_address(&location)
+		}
+		return none
+	}
 	frame_prefix := 'File "'
 	if text.starts_with(frame_prefix) {
 		frame := (*text)[frame_prefix.len..]
@@ -221,6 +235,31 @@ fn (editor &Editor) active_file_address(text &string) ?string {
 	for start < text.len && (*text)[start] in [` `, `\t`] { start++ }
 	reference := (*text)[start..]
 	return editor.file_reference_address(&reference)
+}
+
+// Read the two numeric fields from the right so colons in the path or
+// file URL stay part of the filename.
+fn (editor &Editor) stack_location_address(location &string) ?string {
+	mut end := location.len
+	for _ in 0 .. 2 {
+		last := end
+		for end > 0 && (*location)[end - 1].is_digit() { end-- }
+		if end == last || end <= 1 || (*location)[end - 1] != `:` { return none }
+		end--
+	}
+	address := (*location)[end + 1..]
+	if editorapp.parse_line_location(&address) == none { return none }
+	path := (*location)[..end]
+	if editorapp.is_file_url_reference(&path) {
+		if path.contains('#') || path.contains('?') { return none }
+		target := editorapp.local_file_url_document(&path) or { return none }
+		defer { drop_owned(target) }
+		if target.path != editor.document().path { return none }
+	} else {
+		length := editor.active_path_length(&path) or { return none }
+		if length != path.len { return none }
+	}
+	return address
 }
 
 fn (editor &Editor) file_reference_address(text &string) ?string {

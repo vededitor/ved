@@ -212,6 +212,9 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	for pair in [
 		[base + '#L8C1', '8:1'],
 		[base + '#L8', '8'],
+		['at async run (${base}:8:1)', '8:1'],
+		['at ${base}:5:3', '5:3'],
+		['at ${base}.other:8:1', 'at ${base}.other:8:1'],
 		['"${base}#L8C1"', '8:1'],
 		['"${fixture}":8:3', '8:3'],
 		[base + '#L8%431', '8:1'],
@@ -453,6 +456,13 @@ fn check_live_copy_paths(directory &string) ! {
 
 	for pair in [
 		['./notes.txt:1-3', '1-3'],
+		['    at run (${active}:12:3)', '12:3'],
+		['at ./notes.txt:1:4', '1:4'],
+		['at async notes.txt:2:1', '2:1'],
+		['at run (notes.txt:1:0)', 'at run (notes.txt:1:0)'],
+		['at run (notes.txt:1:2', 'at run (notes.txt:1:2'],
+		['at notes.txt.old:1:3', 'at notes.txt.old:1:3'],
+		['at run (other.txt:1:3)', 'at run (other.txt:1:3)'],
 		['  File "${active}", line 12, in <module>', '12'],
 		['File "./notes.txt", line 4', '4'],
 		['File "notes.txt", line 0', 'File "notes.txt", line 0'],
