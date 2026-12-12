@@ -240,7 +240,13 @@ fn (picker &FilePicker) default_selection() int {
 
 fn (editor &Editor) picker_path_target(reference &string) ?editorapp.OpenTarget {
 	if target := editorapp.resolve_existing_target(reference) { return target }
-	if editorapp.is_file_url_reference(reference) || reference.ends_with('/') { return none }
+	if editorapp.is_file_url_reference(reference) {
+		link := editorapp.local_file_url_document(reference) or { return none }
+		if editor.tab_for_path(&link.path) != none { return link }
+		drop_owned(link)
+		return none
+	}
+	if reference.ends_with('/') { return none }
 	// A named tab can exist before its first save. Try the literal name first.
 	literal := editorapp.document_path(reference) or { return none }
 	if editor.tab_for_path(&literal) != none { return editorapp.OpenTarget{ path: literal } }

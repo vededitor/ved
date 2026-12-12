@@ -45,6 +45,19 @@ pub fn is_file_url_reference(reference &string) bool {
 }
 
 fn resolve_local_file_url(reference &string) !OpenTarget {
+	target := local_file_url_document(reference)!
+	kind := project_entry_type(&target.path)
+	if kind == .regular { return target }
+	if kind == .directory {
+		return OpenTarget{ path: target.path, directory: true, existing_only: true }
+	}
+	drop_owned(target)
+	return error('No existing local file or folder matches the URL.')
+}
+
+// Decode a local link without requiring a named document to be saved yet.
+pub fn local_file_url_document(reference &string) !OpenTarget {
+	if !is_file_url_reference(reference) { return error('Invalid file URL.') }
 	url := urllib.parse(*reference) or { return error('Invalid file URL.') }
 	defer { drop_owned(url) }
 	host := url.host.to_lower_ascii()
@@ -60,16 +73,9 @@ fn resolve_local_file_url(reference &string) !OpenTarget {
 	$if windows {
 		if path.len < 3 || path[1] != `:` { return error('A file URL must contain an absolute local drive path.') }
 	}
-	resolved := document_path(&path)!
-	kind := project_entry_type(&resolved)
-	if kind !in [.regular, .directory] {
-		drop_owned(resolved)
-		return error('No existing local file or folder matches the URL.')
-	}
 	return OpenTarget{
-		path: resolved
-		directory: kind == .directory
-		location: if kind == .regular { file_url_location(&url.fragment) } else { none }
+		path: document_path(&path)!
+		location: file_url_location(&url.fragment)
 		existing_only: true
 	}
 }

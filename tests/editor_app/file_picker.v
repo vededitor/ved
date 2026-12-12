@@ -177,8 +177,23 @@ fn check_file_picker_direct_paths(root &string) ! {
 	assert editor.prompt == .none && editor.document().text() == 'project file'
 	println('editor integration: Find File opens existing absolute paths and local links outside the project')
 
+	open_picker(mut editor, 'file://localhost${missing}#L1')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .file_picker && !os.exists(missing)
+	send(mut editor, platform.key_escape, 0, '')
 	editor.open_path(missing.clone())!
 	send(mut editor, 0, 0, 'first\nsecond')
+	editor.open_path(loose.clone())!
+	open_picker(mut editor, 'file://example.test${missing}#L1')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .file_picker && editor.document().path == os.real_path(loose)
+	send(mut editor, platform.key_escape, 0, '')
+	open_picker(mut editor, '"file://localhost${*root}/missing%2Dloose.txt#L1-L1"')
+	send(mut editor, platform.key_f5, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().selected_text() == 'first\n'
+	assert editor.document().is_dirty() && !os.exists(missing)
+	println('editor integration: local links select ranges in unsaved tabs and reject unknown or remote targets')
 	editor.open_path(loose.clone())!
 	open_picker(mut editor, '../missing-loose.txt:2:3')
 	send(mut editor, platform.key_enter, 0, '')
