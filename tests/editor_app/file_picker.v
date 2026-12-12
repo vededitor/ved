@@ -97,6 +97,7 @@ fn check_file_picker(root &string) {
 	check_file_picker_enters_folder(root) or { panic(err) }
 	check_file_picker_folder_history(root) or { panic(err) }
 	check_file_picker_refresh(root) or { panic(err) }
+	check_file_picker_refresh_selection(root) or { panic(err) }
 	$if macos { check_file_picker_previews(root) or { panic(err) } }
 }
 
@@ -969,6 +970,38 @@ fn check_file_picker_refresh(root &string) ! {
 	assert editor.prompt == .none && editor.document().path == os.real_path(updated)
 	assert editor.document().cursor == 1
 	println('editor integration: Find File refresh keeps queries, marks, history, and results on failure')
+}
+
+fn check_file_picker_refresh_selection(root &string) ! {
+	project := os.join_path(*root, 'picker-refresh-selection')
+	os.mkdir_all(project)!
+	os.write_file(os.join_path(project, 'item-b.txt'), 'first')!
+	os.write_file(os.join_path(project, 'item-c.txt'), 'selected')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	editor.open_path(project.clone())!
+	open_picker(mut editor, 'item:1:3')
+	send(mut editor, platform.key_down, 0, '')
+	// Move the selected result into a later batch and change its rank.
+	for index in 0 .. 530 {
+		os.write_file(os.join_path(project, 'a${index}.txt'), '')!
+	}
+	os.write_file(os.join_path(project, 'item-a.txt'), 'new')!
+	send(mut editor, platform.key_f5, 0, '')
+	send(mut editor, platform.key_f5, 0, '')
+	finish_file_scan(mut editor)
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().text() == 'selected' && editor.document().cursor == 2
+
+	// A fresh selection while scanning takes precedence over restoration.
+	open_picker(mut editor, 'item:1')
+	finish_file_scan(mut editor)
+	send(mut editor, platform.key_down, 0, '')
+	send(mut editor, platform.key_f5, 0, '')
+	send(mut editor, platform.key_up, 0, '')
+	finish_file_scan(mut editor)
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().text() == 'selected'
+	println('editor integration: F5 tracks the highlighted path across scan batches until the user moves')
 }
 
 fn check_file_picker_previews(root &string) ! {

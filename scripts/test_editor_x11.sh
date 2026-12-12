@@ -229,8 +229,13 @@ printf 'created during search\n' > "$project_directory/scope-refresh.txt"
 # Xvfb's F5 is keycode 71. By name, xdotool also presses Alt on this keymap.
 xdotool key --clearmodifiers 71 ctrl+alt+shift+c
 wait_for_clipboard 'scope-refresh.txt'
+printf 'new first match\n' > "$project_directory/scope-refresh"
+xdotool key --clearmodifiers 71 ctrl+alt+c
+wait_for_clipboard "$project_directory/scope-refresh.txt"
+xdotool key --clearmodifiers Up ctrl+alt+shift+c
+wait_for_clipboard 'scope-refresh'
 xdotool key --clearmodifiers Escape
-rm -- "$project_directory/scope-refresh.txt"
+rm -- "$project_directory/scope-refresh.txt" "$project_directory/scope-refresh"
 printf 'X11 application: F5 refreshes Find File without retyping the query\n'
 xdotool key --clearmodifiers ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Copy File Location'

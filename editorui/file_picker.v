@@ -30,6 +30,7 @@ mut:
 	matched         int
 	selected        int
 	moved           bool
+	restore_path    string
 	direct_query    bool
 	direct_target   editorapp.OpenTarget
 	reviewing_marks bool
@@ -78,11 +79,20 @@ fn (editor &Editor) file_picker_files(root string) !editorapp.ProjectFiles {
 fn (mut editor Editor) refresh_file_picker() ! {
 	// Read first so a failed refresh leaves the current results usable.
 	files := editor.file_picker_files(editor.file_picker.files.root.clone())!
+	// Candidate IDs change between scans. A second refresh can arrive before
+	// the first one reaches the old selection.
+	restore := editor.file_picker.refresh_selection()
 	editor.file_picker.files = files
 	reviewing := editor.file_picker.reviewing_marks
-	editor.reset_file_matches()
+	editor.reset_file_matches(restore)
 	editor.file_picker.reviewing_marks = reviewing
 	editor.needs_redraw = true
+}
+
+fn (picker &FilePicker) refresh_selection() string {
+	if picker.restore_path.len > 0 { return picker.restore_path.clone() }
+	if picker.selected >= picker.matches.len { return ''.to_owned() }
+	return picker.files.relative_path(picker.matches[picker.selected].id)
 }
 
 fn (mut editor Editor) begin_file_picker_at(root string, folder_label string) ! {
@@ -97,7 +107,7 @@ fn (mut editor Editor) begin_file_picker_at(root string, folder_label string) ! 
 	editor.file_picker.files = files
 	editor.file_picker.folder_label = folder_label
 	editor.begin_prompt(.file_picker, ''.to_owned())
-	editor.reset_file_matches()
+	editor.reset_file_matches(''.to_owned())
 }
 
 fn (editor &Editor) can_ascend_file_picker() bool {
@@ -143,11 +153,12 @@ fn (mut editor Editor) show_file_picker_folder(folder string) ! {
 	editor.begin_file_picker_at(folder, label)!
 }
 
-fn (mut editor Editor) reset_file_matches() {
+fn (mut editor Editor) reset_file_matches(restore_path string) {
 	editor.file_picker.reviewing_marks = false
 	editor.file_picker.matches = []editorapp.FileMatch{}
 	editor.file_picker.matched = 0
 	editor.file_picker.selected = 0
+	editor.file_picker.restore_path = ''
 	editor.file_picker.moved = false
 	query := editor.prompt_text.trim_space()
 	defer { unsafe { query.free() } }
@@ -157,6 +168,7 @@ fn (mut editor Editor) reset_file_matches() {
 		editor.file_picker.direct_target = target
 		return
 	}
+	editor.file_picker.restore_path = restore_path
 	editor.file_picker.direct_query = false
 	editor.file_picker.direct_target = editorapp.OpenTarget{}
 	editor.file_picker.search = editorapp.file_search(&query)
@@ -262,7 +274,10 @@ fn (picker &FilePicker) direct_file_reference(query &string) ?string {
 
 fn (mut editor Editor) advance_file_picker() {
 	if editor.file_picker.direct_query { return }
-	if !editor.file_picker.files.scanning() && editor.file_picker.matched == editor.file_picker.files.len() { return }
+	if !editor.file_picker.files.scanning() && editor.file_picker.matched == editor.file_picker.files.len() {
+		editor.file_picker.restore_path = ''
+		return
+	}
 	editor.file_picker.files.scan(picker_batch)
 	first := editor.file_picker.matched
 	end := imin(first + picker_batch, editor.file_picker.files.len())
@@ -275,9 +290,9 @@ fn (mut editor Editor) advance_file_picker() {
 		editor.file_picker.matched = end
 	}
 	// The finished scan can add the Create File row after the open file.
-	if !editor.file_picker.moved && !editor.file_picker.files.scanning()
-		&& editor.file_picker.matched == editor.file_picker.files.len() {
-		editor.file_picker.selected = editor.file_picker.default_selection()
+	if !editor.file_picker.files.scanning() && editor.file_picker.matched == editor.file_picker.files.len() {
+		editor.file_picker.restore_path = ''
+		if !editor.file_picker.moved { editor.file_picker.selected = editor.file_picker.default_selection() }
 	}
 	editor.needs_redraw = true
 }
@@ -302,6 +317,16 @@ fn (mut picker FilePicker) add_matches(recent_only bool) {
 		picker.matches.delete_many(picker_limit, picker.matches.len - picker_limit)
 	}
 	picker.selected = picker.default_selection()
+	if picker.restore_path.len > 0 {
+		for index, found in picker.matches {
+			if found.id >= picker.matched && picker.files.has_path(found.id, &picker.restore_path) {
+				picker.selected = index
+				picker.moved = true
+				picker.restore_path = ''
+				return
+			}
+		}
+	}
 	if selected_id >= 0 {
 		for index, found in picker.matches {
 			if found.id == selected_id {
@@ -328,6 +353,7 @@ fn (mut editor Editor) select_file_match(index int) {
 	if editor.file_picker.reviewing_marks {
 		editor.file_picker.review_selected = index
 	} else {
+		editor.file_picker.restore_path = ''
 		editor.file_picker.selected = index
 		editor.file_picker.moved = true
 	}

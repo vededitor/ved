@@ -2007,6 +2007,16 @@ fn check_live_folder_search(directory &string) ! {
 	assert editor.prompt == .none && editor.document().text() == 'late arrival'
 	assert editor.document().cursor == 2
 	println('editor integration: AppKit F5 resolves a newly created Find File target')
+
+	os.write_file(os.join_path(project, 'choice-a.txt'), 'first')!
+	os.write_file(os.join_path(project, 'choice-b.txt'), 'second')!
+	open_picker(mut editor, 'choice')
+	send(mut editor, platform.key_down, 0, '')
+	assert C.zp_test_post_key(c'\uf708', 96, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().text() == 'second'
+	println('editor integration: AppKit F5 keeps the highlighted Find File result')
 }
 
 fn check_live_project_search_keeps_preview(directory &string) ! {

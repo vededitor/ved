@@ -82,6 +82,11 @@ pub fn (files &ProjectFiles) len() int { return files.files.len }
 
 pub fn (files &ProjectFiles) relative_path(id int) string { return files.files[id].text.clone() }
 
+// has_path compares a candidate without allocating a copy of its path.
+pub fn (files &ProjectFiles) has_path(id int, relative &string) bool {
+	return files.files[id].text == *relative
+}
+
 // is_recent reports whether a file came from the recently opened paths.
 pub fn (files &ProjectFiles) is_recent(id int) bool { return files.files[id].text in files.seeded_paths }
 

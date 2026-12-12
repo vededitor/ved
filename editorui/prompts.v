@@ -192,7 +192,7 @@ fn (mut editor Editor) prompt_text_changed() {
 		.language_selector {
 			$if macos { editor.reset_language_matches() }
 		}
-		.file_picker { editor.reset_file_matches() }
+		.file_picker { editor.reset_file_matches(''.to_owned()) }
 		.project_search { editor.reset_project_search() }
 		.new_project_file, .new_project_folder, .rename_project_entry { editor.update_project_name_feedback() }
 		.find {
