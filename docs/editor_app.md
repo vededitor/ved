@@ -425,7 +425,8 @@ after a jump. If you submit an invalid address, the dialog stays open and
 shows examples below the input. Editing the address clears the error.
 
 Use Shift+Left or Shift+Right to select part of the address, or Shift+Home
-or Shift+End to select to either end. Typing replaces the selection.
+or Shift+End to select to either end. You can also drag across the address
+or Shift+click to extend the selection. Typing replaces the selection.
 Press Up or Down to browse the last 50 confirmed addresses in this window.
 Consecutive repeats count once. Down past the newest entry restores your
 draft, including the insertion point and any selected text in the field.

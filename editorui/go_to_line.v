@@ -69,25 +69,33 @@ fn (mut editor Editor) complete_line_prompt() {
 	}
 }
 
-fn (mut editor Editor) move_line_prompt_cursor(key u64, extend bool) ! {
-	selected := editor.prompt_selection_end > 0
-	anchor := if !selected { editor.prompt_cursor } else if editor.prompt_cursor == editor.prompt_selection_start {
+fn (editor &Editor) line_prompt_anchor() int {
+	if editor.prompt_selection_end == 0 { return editor.prompt_cursor }
+	return if editor.prompt_cursor == editor.prompt_selection_start {
 		editor.prompt_selection_end
 	} else { editor.prompt_selection_start }
+}
+
+fn (mut editor Editor) move_line_prompt_cursor(key u64, extend bool) ! {
 	left := key == editorplatform.key_left
 	target := if key == editorplatform.key_home {
 		0
 	} else if key == editorplatform.key_end {
 		editor.prompt_text.len
-	} else if selected && !extend {
+	} else if editor.prompt_selection_end > 0 && !extend {
 		if left { editor.prompt_selection_start } else { editor.prompt_selection_end }
 	} else {
 		editor.window.cluster_boundary(&editor.prompt_text, editor.prompt_cursor, if left { -1 } else { 1 })!
 	}
+	anchor := if extend { editor.line_prompt_anchor() } else { target }
+	editor.select_line_prompt(anchor, target)
+}
+
+fn (mut editor Editor) select_line_prompt(anchor int, target int) {
 	editor.prompt_cursor = target
 	editor.prompt_selection_start = 0
 	editor.prompt_selection_end = 0
-	if extend && target != anchor {
+	if target != anchor {
 		editor.prompt_selection_start = imin(anchor, target)
 		editor.prompt_selection_end = imax(anchor, target)
 	}
@@ -340,7 +348,7 @@ fn line_prompt_input(bounds editorplatform.Rect) editorplatform.Rect {
 		width: fmax(1, bounds.width - 16), height: 30 }
 }
 
-fn (mut editor Editor) press_line_prompt(x f64, y f64) ! {
+fn (mut editor Editor) press_line_prompt(x f64, y f64, extend bool) ! {
 	// Mouse events use the placement from the last drawn frame.
 	bounds := editor.line_prompt_frame or { editor.line_prompt_bounds(none) }
 	if !contains_point(bounds, x, y) {
@@ -349,11 +357,19 @@ fn (mut editor Editor) press_line_prompt(x f64, y f64) ! {
 	}
 	field := line_prompt_input(bounds)
 	if !contains_point(field, x, y) { return }
+	editor.position_line_prompt(x, extend)!
+	editor.line_prompt_dragging = true
+}
+
+fn (mut editor Editor) position_line_prompt(x f64, extend bool) ! {
+	anchor := editor.line_prompt_anchor()
+	field := line_prompt_input(editor.line_prompt_frame or { editor.line_prompt_bounds(none) })
 	$if macos {
 		editor.press_ui_field(field.x + 8, x)!
-		return
+	} $else {
+		editor.press_prompt_input(field, editor.font_size, x)!
 	}
-	editor.press_prompt_input(field, editor.font_size, x)!
+	if extend { editor.select_line_prompt(anchor, editor.prompt_cursor) }
 }
 
 // Zed's help calls a column a character.

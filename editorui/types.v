@@ -216,6 +216,7 @@ mut:
 	project_name_feedback ProjectNameFeedback
 	project_name_feedback_bounds ?editorplatform.Rect
 	line_prompt_frame ?editorplatform.Rect
+	line_prompt_dragging bool
 	line_prompt_invalid bool
 	line_history        QueryHistory
 	line_history_cursor QueryHistoryCursor
@@ -408,6 +409,15 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 
 fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 	active := editor.active_tab
+	if editor.line_prompt_dragging {
+		if editor.prompt != .go_to_line || event.kind in [.key_down, .mouse_down, .focus, .resize, .clipboard, .close] {
+			editor.line_prompt_dragging = false
+		} else if event.kind == .mouse_move || (event.kind == .mouse_up && event.button == 1) {
+			if event.kind == .mouse_up { editor.line_prompt_dragging = false }
+			editor.position_line_prompt(event.x, true)!
+			return
+		}
+	}
 	if event.kind in [.key_down, .mouse_down, .scroll, .close] || (event.kind == .focus && !event.focused) {
 		editor.follow_project_duplicate = none
 	}
@@ -605,7 +615,7 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 				return
 			}
 			if editor.prompt == .go_to_line && event.button == 1 && !secondary {
-				editor.press_line_prompt(event.x, event.y)!
+				editor.press_line_prompt(event.x, event.y, event.modifiers & editorplatform.mod_shift != 0)!
 				return
 			}
 			if event.button == 1 && editor.prompt == .none && editor.press_status_bar(event.x, event.y)! { return }

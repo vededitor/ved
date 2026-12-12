@@ -605,6 +605,7 @@ fn check_go_to_line_preview() ! {
 	check_line_address_history()!
 	check_line_draft_selection()!
 	check_line_address_selection()!
+	check_line_address_drag()!
 	check_line_prompt_error()!
 	check_go_to_line_extend_selection()!
 	check_navigation_at_wrap_boundary()!
@@ -982,6 +983,36 @@ fn check_line_address_selection() ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().cursor == editor.document().offset_at(9, 3)
 	println('editor integration: Go to Line highlights and restores partial address selections')
+}
+
+fn check_line_address_drag() ! {
+	mut editor := editorui.new_editor(editorapp.new_document('abcdef\n'.repeat(15))!, platform.headless(480, 359)!, 480, 359)!
+	prefix := '12:'
+	left := $if macos { 57 + editor.window.measure_ui_text(&prefix, 14)!.width } $else {
+		58 + editor.window.measure_text(&prefix, editorui.default_editor_font_size)!.width
+	}
+	y := $if macos { 96.0 } $else { 130.0 }
+	for scenario in 0 .. 3 {
+		send(mut editor, `l`, platform.mod_control, '')
+		send(mut editor, 0, 0, '12:bad')
+		editor.frame()!
+		from_x := if scenario == 1 { 240.0 } else { left }
+		to_x := if scenario == 1 { left } else { 240.0 }
+		editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: from_x, y: y })!
+		if scenario == 2 {
+			editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: from_x, y: y })!
+			editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: to_x, y: y, modifiers: platform.mod_shift })!
+		} else {
+			editor.handle_event(&platform.Event{ kind: .mouse_move, x: to_x, y: y })!
+			editor.frame()!
+		}
+		editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1, x: to_x, y: y })!
+		editor.handle_event(&platform.Event{ kind: .mouse_move, x: 57, y: y })!
+		send(mut editor, 0, 0, '${scenario + 2}')
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.prompt == .none && editor.document().cursor == editor.document().offset_at(11, scenario + 1)
+	}
+	println('editor integration: Go to Line address drag and Shift+click replace only the selected column')
 }
 
 fn line_error_checksum(mut editor editorui.Editor) !u64 {
