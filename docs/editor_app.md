@@ -449,6 +449,8 @@ You can also paste a single compiler diagnostic for the active file.
 For example, `src/main.v:12:3: error: unknown name` becomes `12:3`.
 For Rust diagnostics, you can paste the location line including its
 `-->` or `:::` marker, as in `--> src/main.rs:12:3`.
+For a Go stack trace, paste the source line including its hexadecimal
+offset. For example, `src/main.go:42 +0x1af` becomes `42`.
 For a Python traceback, paste a single frame such as
 `File "src/main.py", line 12, in run` to jump to line 12.
 For a JavaScript stack trace, paste a frame such as

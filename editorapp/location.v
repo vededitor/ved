@@ -120,6 +120,22 @@ pub fn resolve_selected_file(selection &string, source_path &string, project_roo
 	return error('No existing file matches the selected path.')
 }
 
+// A Go stack frame ends with a source line and a hexadecimal instruction offset.
+pub fn go_frame_line_address(suffix &string) ?string {
+	mut end := 0
+	for end < suffix.len && (*suffix)[end].is_digit() { end++ }
+	mut offset := end
+	for offset < suffix.len && (*suffix)[offset] in [` `, `\t`] { offset++ }
+	if offset == end || suffix.index_after_('+0x', offset) != offset { return none }
+	offset += 3
+	if offset == suffix.len { return none }
+	for i in offset .. suffix.len {
+		if !(*suffix)[i].is_hex_digit() { return none }
+	}
+	line := range_line_number(suffix, 0, end) or { return none }
+	return '${line}'
+}
+
 // A Python traceback can omit the function name, for example on syntax errors.
 pub fn traceback_line_address(frame &string, path_end int) ?string {
 	marker := '", line '

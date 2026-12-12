@@ -154,6 +154,7 @@ for reference in 'src/nested.txt:1:4' 'src/nested.txt#L1C4' './src/nested.txt:1:
     check_line_paste "$reference" '1:4'
 done
 check_line_paste '  File "src/nested.txt", line 1, in run' '1'
+check_line_paste '  src/nested.txt:42 +0x1af' '42'
 xdotool mousemove --window "$window_id" 38 79 click 3
 xdotool key --clearmodifiers End Up Return
 wait_for_clipboard "$project_directory/src"

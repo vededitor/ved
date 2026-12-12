@@ -460,6 +460,14 @@ fn check_live_copy_paths(directory &string) ! {
 
 	for pair in [
 		['./notes.txt:1-3', '1-3'],
+		['\t${active}:42 +0x1af', '42'],
+		['./notes.txt:7\t+0xA0', '7'],
+		['notes.txt:0 +0x1', 'notes.txt:0 +0x1'],
+		['notes.txt:3 +0x', 'notes.txt:3 +0x'],
+		['notes.txt:3 +0x1g', 'notes.txt:3 +0x1g'],
+		['notes.txt:3+0x1', 'notes.txt:3+0x1'],
+		['other.txt:3 +0x1', 'other.txt:3 +0x1'],
+		['notes.txt:3:2: error: invalid +0x', '3:2'],
 		['    at run (${active}:12:3)', '12:3'],
 		['at ./notes.txt:1:4', '1:4'],
 		['at async notes.txt:2:1', '2:1'],

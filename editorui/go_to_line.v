@@ -315,6 +315,7 @@ fn (editor &Editor) match_file_address(text &string) ?string {
 	if (*text)[length] != `:` { return none }
 	if suffix.len == 0 || !suffix[0].is_digit() { return none }
 	if editorapp.parse_line_location(&suffix) != none { return suffix }
+	if address := editorapp.go_frame_line_address(&suffix) { return address }
 	// Compilers often follow the location with a colon and a message.
 	for i, ch in suffix {
 		if ch.is_digit() { continue }
