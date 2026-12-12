@@ -937,6 +937,12 @@ fn check_file_picker_refresh(root &string) ! {
 	finish_file_scan(mut editor)
 	os.mv(original, updated)!
 	send(mut editor, refresh, 0, '')
+	finish_file_scan(mut editor)
+	editor.frame()!
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .file_picker && editor.document().path.len == 0
+	send(mut editor, platform.key_down, 0, '')
 	send(mut editor, enter, shift, '')
 	assert editor.prompt == .file_picker && editor.document().path == os.real_path(updated)
 	assert editor.document().cursor == 2
@@ -969,6 +975,26 @@ fn check_file_picker_refresh(root &string) ! {
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.document().path == os.real_path(updated)
 	assert editor.document().cursor == 1
+	// An empty rescan must not select Create File. A later F5 retries
+	// the missing path even when another file now ranks ahead of it.
+	retry := os.join_path(project, 'retry')
+	os.mkdir(retry)!
+	target := os.join_path(retry, 'choice-z.txt')
+	os.write_file(target, 'initial')!
+	open_picker(mut editor, 'retry/')
+	send(mut editor, enter, 0, '')
+	send(mut editor, 0, 0, 'choice:1:3')
+	os.rm(target)!
+	send(mut editor, refresh, 0, '')
+	editor.frame()!
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .file_picker && editor.document().path == os.real_path(updated)
+	os.write_file(os.join_path(retry, 'choice-a.txt'), 'other')!
+	os.write_file(target, 'returned')!
+	send(mut editor, refresh, 0, '')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'returned'
+	assert editor.document().cursor == 2
 	println('editor integration: Find File refresh keeps queries, marks, history, and results on failure')
 }
 

@@ -272,12 +272,12 @@ fn (picker &FilePicker) direct_file_reference(query &string) ?string {
 	return none
 }
 
+fn (picker &FilePicker) scanning() bool {
+	return !picker.direct_query && (picker.files.scanning() || picker.matched < picker.files.len())
+}
+
 fn (mut editor Editor) advance_file_picker() {
-	if editor.file_picker.direct_query { return }
-	if !editor.file_picker.files.scanning() && editor.file_picker.matched == editor.file_picker.files.len() {
-		editor.file_picker.restore_path = ''
-		return
-	}
+	if !editor.file_picker.scanning() { return }
 	editor.file_picker.files.scan(picker_batch)
 	first := editor.file_picker.matched
 	end := imin(first + picker_batch, editor.file_picker.files.len())
@@ -290,9 +290,8 @@ fn (mut editor Editor) advance_file_picker() {
 		editor.file_picker.matched = end
 	}
 	// The finished scan can add the Create File row after the open file.
-	if !editor.file_picker.files.scanning() && editor.file_picker.matched == editor.file_picker.files.len() {
-		editor.file_picker.restore_path = ''
-		if !editor.file_picker.moved { editor.file_picker.selected = editor.file_picker.default_selection() }
+	if !editor.file_picker.scanning() && !editor.file_picker.moved {
+		editor.file_picker.selected = editor.file_picker.default_selection()
 	}
 	editor.needs_redraw = true
 }
@@ -347,7 +346,8 @@ fn (mut editor Editor) move_file_match(rows int) {
 
 fn (picker &FilePicker) visible_selection() int {
 	if picker.reviewing_marks { return picker.review_selected }
-	// A partial batch may contain an unrelated first result during F5.
+	// Keep a missing selection pending for another F5. Never substitute a
+	// different file or the Create File row when the scan finishes.
 	if picker.restore_path.len > 0 { return -1 }
 	return picker.selected
 }
@@ -639,10 +639,11 @@ fn (mut editor Editor) draw_file_picker() ! {
 		editor.window.draw_ui_text(&path, x, y + 3, 13, editor.theme.foreground)!
 	}
 	editor.window.pop_clip()!
-	scanning := !editor.file_picker.direct_query && (editor.file_picker.files.scanning()
-		|| editor.file_picker.matched < editor.file_picker.files.len())
+	scanning := editor.file_picker.scanning()
 	hint := if reviewing {
 		'${marked_count} marked   Tab  Unmark   Enter  Open Marked   Shift+Tab  Back to Search'
+	} else if selected < 0 && !scanning {
+		if count == 0 { 'No matching files   F5  Retry' } else { 'Selection unavailable   Down  Select first result   F5  Retry' }
 	} else if selected < 0 {
 		'Restoring selection…   Down  Select first result'
 	} else if editor.file_picker.direct_target.directory && marked_count > 0 {

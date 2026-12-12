@@ -234,8 +234,11 @@ xdotool key --clearmodifiers 71 ctrl+alt+c
 wait_for_clipboard "$project_directory/scope-refresh.txt"
 xdotool key --clearmodifiers Up ctrl+alt+shift+c
 wait_for_clipboard 'scope-refresh'
+rm -- "$project_directory/scope-refresh"
+xdotool key --clearmodifiers 71 Return Down ctrl+alt+shift+c
+wait_for_clipboard 'scope-refresh.txt'
 xdotool key --clearmodifiers Escape
-rm -- "$project_directory/scope-refresh.txt" "$project_directory/scope-refresh"
+rm -- "$project_directory/scope-refresh.txt"
 printf 'X11 application: F5 refreshes Find File without retyping the query\n'
 xdotool key --clearmodifiers ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Copy File Location'
