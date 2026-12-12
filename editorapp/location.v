@@ -120,6 +120,23 @@ pub fn resolve_selected_file(selection &string, source_path &string, project_roo
 	return error('No existing file matches the selected path.')
 }
 
+// Ruby uses either a backtick or an apostrophe to open the method name.
+// The first frame can include the exception message after the closing quote.
+pub fn ruby_frame_line_address(suffix &string) ?string {
+	marker := ':in '
+	end := suffix.index(marker) or { return none }
+	line := range_line_number(suffix, 0, end) or { return none }
+	open := end + marker.len
+	if suffix.len - open < 3 || (*suffix)[open] !in [`'`, `\``] { return none }
+	for i in open + 2 .. suffix.len {
+		if (*suffix)[i] != `'` { continue }
+		if i + 1 == suffix.len || (i + 2 < suffix.len && (*suffix)[i + 1] == `:` && (*suffix)[i + 2] == ` `) {
+			return '${line}'
+		}
+	}
+	return none
+}
+
 // A Go stack frame ends with a source line and a hexadecimal instruction offset.
 pub fn go_frame_line_address(suffix &string) ?string {
 	mut end := 0

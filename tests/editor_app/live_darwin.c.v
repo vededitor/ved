@@ -460,6 +460,13 @@ fn check_live_copy_paths(directory &string) ! {
 
 	for pair in [
 		['./notes.txt:1-3', '1-3'],
+		["\tfrom ${active}:42:in `run'", '42'],
+		["from ./notes.txt:5:in 'block in run'", '5'],
+		["notes.txt:7:in 'run': failed (RuntimeError)", '7'],
+		["notes.txt:0:in 'run'", "notes.txt:0:in 'run'"],
+		["notes.txt:3:in 'run", "notes.txt:3:in 'run"],
+		["from other.txt:2:in 'run'", "from other.txt:2:in 'run'"],
+		["from notes.txt.old:2:in 'run'", "from notes.txt.old:2:in 'run'"],
 		['\t${active}:42 +0x1af', '42'],
 		['./notes.txt:7\t+0xA0', '7'],
 		['notes.txt:0 +0x1', 'notes.txt:0 +0x1'],

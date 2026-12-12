@@ -209,6 +209,13 @@ const line_paste_error = 'Paste one nonempty line into Go to Line.'
 fn (editor &Editor) active_file_address(text &string) ?string {
 	// Try the literal path before interpreting diagnostic markers.
 	if address := editor.file_reference_address(text) { return address }
+	if text.starts_with('from ') {
+		frame := (*text)[5..]
+		length := editor.active_path_length(&frame) or { return none }
+		if length >= frame.len || frame[length] != `:` { return none }
+		suffix := frame[length + 1..]
+		return editorapp.ruby_frame_line_address(&suffix)
+	}
 	if address := editor.javascript_frame_address(text) { return address }
 	frame_prefix := 'File "'
 	if text.starts_with(frame_prefix) {
@@ -316,6 +323,7 @@ fn (editor &Editor) match_file_address(text &string) ?string {
 	if suffix.len == 0 || !suffix[0].is_digit() { return none }
 	if editorapp.parse_line_location(&suffix) != none { return suffix }
 	if address := editorapp.go_frame_line_address(&suffix) { return address }
+	if address := editorapp.ruby_frame_line_address(&suffix) { return address }
 	// Compilers often follow the location with a colon and a message.
 	for i, ch in suffix {
 		if ch.is_digit() { continue }
