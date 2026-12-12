@@ -1027,6 +1027,8 @@ fn check_live_project_preview_tabs(directory &string) ! {
 	pump_appkit(mut editor, .key_down)
 	assert C.zp_test_post_key(c'\t', 48, 2) != 0
 	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'\uf700', 126, 4) != 0
+	pump_appkit(mut editor, .key_down)
 	marked_path := os.join_path(project, 'batch-a.txt')
 	os.rm(marked_path)!
 	assert C.zp_test_post_key(c'\r', 36, 4) != 0
@@ -1037,7 +1039,7 @@ fn check_live_project_preview_tabs(directory &string) ! {
 	assert C.zp_test_post_key(c'\r', 36, 2) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .file_picker && editor.document().text() == 'first marked file'
-	println('editor integration: AppKit resumes the second mark after Escape and keeps it after a failed preview')
+	println('editor integration: AppKit resumes the second mark after Escape and keeps it through Option+Up and a failed preview')
 	assert C.zp_test_post_key(c'\r', 36, 0) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .none && editor.document().text() == 'second marked file'

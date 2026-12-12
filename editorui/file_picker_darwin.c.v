@@ -171,7 +171,10 @@ fn (mut editor Editor) draw_zed_file_picker() ! {
 	editor.draw_zed_footer_button('Actions…', 'Cmd+Shift+A', rect.x + rect.width - 11, center)!
 	search_folder := !reviewing && editor.file_picker.direct_target.directory
 	ascend := editor.can_ascend_file_picker()
-	action := if selected < 0 && !editor.file_picker.scanning() {
+	reorder := reviewing && count > 1
+	action := if reorder {
+		'Move'
+	} else if selected < 0 && !editor.file_picker.scanning() {
 		if count == 0 { 'No matching files' } else { 'Selection unavailable' }
 	} else if selected < 0 {
 		'Restoring selection…'
@@ -182,7 +185,9 @@ fn (mut editor Editor) draw_zed_file_picker() ! {
 	} else {
 		'Preview'
 	}
-	shortcut := if selected < 0 && count == 0 {
+	shortcut := if reorder {
+		'Alt+Up'
+	} else if selected < 0 && count == 0 {
 		'F5'
 	} else if selected < 0 {
 		'Down'
@@ -198,8 +203,13 @@ fn (mut editor Editor) draw_zed_file_picker() ! {
 	metrics := editor.window.measure_ui_text(&action, zed_palette_text_size)!
 	action_x := rect.x + 11
 	editor.window.draw_ui_text(&action, action_x, center - metrics.height / 2, zed_palette_text_size, theme.foreground)!
-	editor.draw_zed_keybinding(shortcut, action_x + layout_width(metrics.width) + 6 + zed_keybinding_span(shortcut,
-		zed_palette_footer_key_size), center, zed_palette_footer_key_size, theme.muted)!
+	key_size := zed_palette_footer_key_size
+	right := action_x + layout_width(metrics.width) + 6 + zed_keybinding_span(shortcut, key_size)
+	editor.draw_zed_keybinding(shortcut, right, center, key_size, theme.muted)!
+	if reorder {
+		editor.draw_zed_keybinding('Alt+Down', right + 6 + zed_keybinding_span('Alt+Down', key_size), center,
+			key_size, theme.muted)!
+	}
 	editor.window.pop_clip()!
 }
 

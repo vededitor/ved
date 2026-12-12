@@ -403,6 +403,11 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 			editorplatform.key_page_down { editor.picker_layout(0, row_height).rows }
 			else { 0 }
 		}
+		if editor.prompt == .file_picker && editor.file_picker.reviewing_marks
+			&& modifiers == editorplatform.mod_alt && key in [editorplatform.key_up, editorplatform.key_down] {
+			editor.reorder_file_mark(rows)
+			return
+		}
 		if rows != 0 {
 			editor.move_prompt_result(rows)
 			return

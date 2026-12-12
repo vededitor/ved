@@ -604,7 +604,9 @@ fn check_file_picker_marked_results(root &string) ! {
 	send(mut editor, tab, platform.mod_shift, '')
 	send(mut editor, enter, 0, '')
 	assert editor.status.starts_with('2 files failed to open.') && editor.status.contains('NUL')
-	send(mut editor, platform.key_up, 0, '')
+	send(mut editor, platform.key_up, platform.mod_alt, '')
+	assert editor.status.contains('NUL')
+	send(mut editor, platform.key_down, 0, '')
 	assert editor.status.contains('retry-a.txt')
 	// Drop the first failure and retry only the second, despite the unrelated query.
 	send(mut editor, tab, 0, '')
@@ -782,6 +784,26 @@ fn check_file_picker_mark_review(root &string) ! {
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.document().path == os.real_path(first)
 	println('editor integration: Find File reviews marks, removes entries, and returns to the search')
+
+	open_picker(mut editor, './alpha.txt:2:3')
+	send(mut editor, tab, 0, '')
+	send(mut editor, `a`, control, '')
+	send(mut editor, 0, 0, '${last}:2-3')
+	send(mut editor, tab, 0, '')
+	send(mut editor, tab, shift, '')
+	send(mut editor, platform.key_up, platform.mod_alt, '')
+	send(mut editor, platform.key_down, platform.mod_alt, '')
+	send(mut editor, platform.key_down, platform.mod_alt, '')
+	editor.frame()!
+	send(mut editor, platform.key_escape, 0, '')
+	send(mut editor, platform.key_f5, 0, '')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(first)
+	assert editor.document().cursor == 'header\nse'.len
+	send(mut editor, `3`, control, '')
+	assert editor.document().path == os.real_path(last)
+	assert editor.document().selected_text() == 'second\nthird\n'
+	println('editor integration: reordered marks retain their opening order and locations across Escape and F5')
 
 	retry := os.join_path(project, 'retry.txt')
 	os.write_file(retry, 'initial')!

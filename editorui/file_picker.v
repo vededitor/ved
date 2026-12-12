@@ -394,6 +394,20 @@ fn (mut picker FilePicker) add_matches(recent_only bool) {
 	}
 }
 
+fn (mut editor Editor) reorder_file_mark(delta int) {
+	source := editor.file_picker.review_selected
+	target := source + delta
+	if target < 0 || target >= editor.file_picker.marked.len { return }
+	moved := FileMark{
+		path: editor.file_picker.marked[source].path.clone()
+		location: editor.file_picker.marked[source].location
+		last_error: editor.file_picker.marked[source].last_error.clone()
+	}
+	editor.file_picker.marked.delete(source)
+	editor.file_picker.marked.insert(target, moved)
+	editor.select_file_match(target)
+}
+
 fn (mut editor Editor) move_file_match(rows int) {
 	count := editor.file_picker.result_count()
 	if count == 0 { return }
@@ -777,7 +791,7 @@ fn (mut editor Editor) draw_file_picker() ! {
 	editor.window.pop_clip()!
 	scanning := editor.file_picker.scanning()
 	hint := if reviewing {
-		'${marked_count} marked   Tab  Unmark   Enter  Open Marked   Shift+Tab  Back to Search'
+		'${marked_count} marked   Alt+Up/Down  Move   Tab  Unmark   Enter  Open   Esc  Back'
 	} else if selected < 0 && !scanning {
 		if count == 0 { 'No matching files   F5  Retry' } else { 'Selection unavailable   Down  Select first result   F5  Retry' }
 	} else if selected < 0 {

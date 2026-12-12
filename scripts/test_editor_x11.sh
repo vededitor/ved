@@ -302,7 +302,9 @@ xdotool key --clearmodifiers Tab ctrl+a
 xdotool type --clearmodifiers --delay 15 'no such file'
 xdotool key --clearmodifiers shift+Tab ctrl+alt+shift+c
 wait_for_clipboard 'src/zz-batch-a.txt'
-xdotool key --clearmodifiers Down Tab Return
+xdotool key --clearmodifiers alt+Down Up ctrl+alt+shift+c
+wait_for_clipboard 'src/zz-batch-skip.txt'
+xdotool key --clearmodifiers Tab Return
 wait_for_tab 'direct notes.txt'
 xdotool key --clearmodifiers ctrl+c
 wait_for_clipboard $'second\nthird'
@@ -311,7 +313,7 @@ wait_for_tab zz-batch-a.txt
 xdotool key --clearmodifiers ctrl+w
 wait_for_tab peer.txt
 rm -- "$batch_first" "$batch_skipped"
-printf 'X11 application: Shift+Tab reviews marked Find File results and Tab removes a mark\n'
+printf 'X11 application: Alt+Down reorders marked Find File results and Tab removes a mark\n'
 xdotool key --clearmodifiers ctrl+p
 xdotool type --clearmodifiers --delay 15 'src/nstd:1:4'
 xdotool key --clearmodifiers shift+Return
