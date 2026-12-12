@@ -534,6 +534,9 @@ fn check_file_picker_marked_results(root &string) ! {
 	os.rm(second)!
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .file_picker && editor.status.contains('selection-b.txt')
+	assert editor.status.starts_with('1 file failed to open.')
+	send(mut editor, platform.key_escape, 0, '')
+	assert editor.prompt == .file_picker
 	assert editor.document().text() == 'header\nselection-c.txt\n'
 	assert editor.document().cursor == 'header\ns'.len
 
@@ -575,6 +578,30 @@ fn check_file_picker_marked_results(root &string) ! {
 	assert editor.document().text() == 'header\nselection-a.txt\n'
 	assert editor.document().cursor == 'header\nse'.len
 	println('editor integration: Find File retains marks, positions, and failed opens across query changes')
+
+	left := os.join_path(project, 'retry-a.txt')
+	right := os.join_path(project, 'retry-b.txt')
+	os.write_file(left, 'left')!
+	os.write_file(right, 'right')!
+	open_picker(mut editor, 'retry:1:3')
+	send(mut editor, tab, 0, '')
+	send(mut editor, tab, 0, '')
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, 0, 0, './selection-d.txt')
+	send(mut editor, tab, 0, '')
+	os.rm(left)!
+	os.rm(right)!
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .file_picker && editor.status.starts_with('2 files failed to open.')
+	assert editor.status.contains('retry-a.txt') && editor.document().path.ends_with('selection-d.txt')
+	editor.frame()!
+	// Drop the first failure and retry only the second, despite the unrelated query.
+	send(mut editor, tab, 0, '')
+	os.write_file(right, 'returned')!
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'returned'
+	assert editor.document().cursor == 2 && !os.exists(left)
+	println('editor integration: failed batches show only remaining marks for removal and retry')
 }
 
 fn check_file_picker_direct_marks(root &string) ! {

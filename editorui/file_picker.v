@@ -554,7 +554,16 @@ fn (mut editor Editor) open_marked_files() ! {
 		}
 		editor.file_picker.remove_mark(index)
 	}
-	if first_error.len > 0 { return error(first_error) }
+	// Successful entries have been removed. Show the remaining marks even
+	// when the current search no longer matches any of them.
+	failed := editor.file_picker.marked.len
+	if failed == 0 { return }
+	if !editor.file_picker.reviewing_marks {
+		editor.file_picker.reviewing_marks = true
+		editor.file_picker.review_selected = 0
+	}
+	if failed == 1 { return error('1 file failed to open. ${first_error}') }
+	return error('${failed} files failed to open. ${first_error}')
 }
 
 fn (mut editor Editor) open_file_match(mode FilePickerOpenMode) ! {

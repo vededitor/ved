@@ -831,7 +831,9 @@ reviewing marked files.
 Press **Tab** to mark or unmark the current search result and move down.
 Change the query to find and mark more files. Each mark keeps its original
 line, column, or range. Press **Enter** to open the marked files in order.
-Files that fail to open stay marked for retry.
+If any files fail to open, Find File reports the count and shows only the
+remaining marks for review. Press **Enter** to retry them or **Escape** to
+return to the original search with those marks intact.
 Press **Shift+Tab** to review the marked files and their saved locations.
 Review shows **Missing** if a marked path disappeared and **Folder** if a
 directory replaced the file. A failed open or preview refreshes these labels

@@ -1039,6 +1039,23 @@ fn check_live_project_preview_tabs(directory &string) ! {
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().text() == 'first marked file'
 	println('editor integration: native AppKit Shift+Tab reviews marked Find File results')
+
+	failed_path := os.join_path(project, 'batch-retry.txt')
+	os.write_file(failed_path, 'initial')!
+	open_picker(mut editor, 'batch-retry.txt:1:3')
+	send(mut editor, platform.key_tab, 0, '')
+	os.rm(failed_path)!
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .file_picker && editor.status.contains('batch-retry.txt')
+	assert C.zp_test_post_key(c'\x1b', 53, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .file_picker
+	os.write_file(failed_path, 'restored')!
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'restored'
+	assert editor.document().cursor == 2
+	println('editor integration: AppKit Escape returns from automatic mark review after a batch failure')
 }
 
 fn check_live_save_panel(directory &string) ! {
