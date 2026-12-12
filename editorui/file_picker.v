@@ -252,12 +252,9 @@ fn (picker &FilePicker) default_selection() int {
 			|| picker.open_path.len == 0 || !picker.files.is_recent(picker.matches[0].id) {
 			return 0
 		}
-		relative := picker.files.relative_path(picker.matches[0].id)
-		path := picker.resolve_project_path(&relative)
-		first_open := path == picker.open_path
-		drop_owned(relative)
-		drop_owned(path)
-		return if first_open { 1 } else { 0 }
+		relative := picker.files.path_relative_to_root(&picker.open_path) or { return 0 }
+		defer { drop_owned(relative) }
+		return if picker.files.has_path(picker.matches[0].id, &relative) { 1 } else { 0 }
 	} $else {
 		return 0
 	}
@@ -500,7 +497,7 @@ fn (mut editor Editor) toggle_file_mark() {
 	}
 	// Zed's Create File row has no checkbox.
 	if editor.file_picker.creating() { return }
-	target := editor.file_picker.selected_file() or { return }
+	target := editor.selected_picker_file() or { return }
 	if target.directory {
 		drop_owned(target)
 		editor.report('Press Shift+Enter to search this folder.')
@@ -531,7 +528,8 @@ fn (picker &FilePicker) result_count() int {
 	return if picker.direct_target.path.len > 0 { 1 } else { 0 }
 }
 
-fn (picker &FilePicker) selected_file() ?editorapp.OpenTarget {
+fn (editor &Editor) selected_picker_file() ?editorapp.OpenTarget {
+	picker := &editor.file_picker
 	if picker.visible_selection() < 0 || picker.result_count() == 0 { return none }
 	if picker.reviewing_marks {
 		mark := &picker.marked[picker.review_selected]
@@ -550,22 +548,25 @@ fn (picker &FilePicker) selected_file() ?editorapp.OpenTarget {
 			location: picker.search.location
 		}
 	}
-	result := picker.matches[picker.selected]
+	result := &picker.matches[picker.selected]
 	relative := picker.files.relative_path(result.id)
 	defer { unsafe { relative.free() } }
 	location := if result.literal { none } else { picker.search.location }
-	return editorapp.OpenTarget{ path: picker.resolve_project_path(&relative), location: location }
+	return editorapp.OpenTarget{ path: editor.resolve_picker_path(&relative), location: location }
 }
 
-fn (picker &FilePicker) resolve_project_path(relative &string) string {
-	if picker.files.is_buffer_only(relative) { return os.join_path(picker.files.root, *relative) }
-	path := os.join_path(picker.files.root, *relative)
-	defer { unsafe { path.free() } }
-	return os.real_path(path)
+fn (editor &Editor) resolve_picker_path(relative &string) string {
+	path := os.join_path(editor.file_picker.files.root, *relative)
+	// A link can replace a file after the scan. Fuzzy rows still refer to
+	// the original open tab, while explicit paths follow the new link.
+	if editor.tab_for_exact_path(&path) != none { return path }
+	resolved := os.real_path(path)
+	drop_owned(path)
+	return resolved
 }
 
 fn (mut editor Editor) copy_file_match_path(relative bool) ! {
-	target := editor.file_picker.selected_file() or { return error('Select a result to copy its path.') }
+	target := editor.selected_picker_file() or { return error('Select a result to copy its path.') }
 	defer { drop_owned(target) }
 	if relative {
 		path := if target.directory && target.path == editor.file_picker.files.root {
@@ -610,7 +611,7 @@ fn (mut editor Editor) open_file_match(mode FilePickerOpenMode) ! {
 		editor.open_marked_files()!
 	} else {
 		creating := editor.file_picker.creating()
-		target := editor.file_picker.selected_file() or { return }
+		target := editor.selected_picker_file() or { return }
 		if target.directory {
 			if mode == .preview {
 				drop_owned(target)
@@ -712,10 +713,11 @@ fn (mut editor Editor) draw_picker_header(layout PickerLayout, title &string) ! 
 	editor.window.push_clip(editorplatform.Rect{ x: left + 12, y: top + picker_rows_top, width: width - 24, height: layout.rows * layout.row_height })!
 }
 
-fn (picker &FilePicker) row_marked(path &string) bool {
+fn (editor &Editor) picker_row_marked(path &string) bool {
+	picker := &editor.file_picker
 	if picker.reviewing_marks { return true }
 	if picker.direct_query { return !picker.direct_target.directory && picker.marked_index(path) != none }
-	resolved := picker.resolve_project_path(path)
+	resolved := editor.resolve_picker_path(path)
 	defer { unsafe { resolved.free() } }
 	return picker.marked_index(&resolved) != none
 }
@@ -789,7 +791,7 @@ fn (mut editor Editor) draw_file_picker() ! {
 			editor.file_picker.files.relative_path(editor.file_picker.matches[index].id)
 		}
 		defer { unsafe { path.free() } }
-		if marked_count > 0 && editor.file_picker.row_marked(&path) {
+		if marked_count > 0 && editor.picker_row_marked(&path) {
 			mark := '✓'
 			editor.window.draw_ui_text(&mark, left + 15, y + 3, 13, editor.theme.accent)!
 		}

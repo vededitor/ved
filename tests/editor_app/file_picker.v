@@ -342,6 +342,13 @@ fn check_file_picker_replacement_link(root &string) ! {
 	open_picker(mut editor, 'notes.txt:1:3')
 	os.rm(original)!
 	os.symlink(destination, original)!
+	// The already visible result must keep the original path before F5.
+	send(mut editor, platform.key_tab, 0, '')
+	editor.frame()!
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'edited original'
+	assert editor.document().cursor == 2 && editor.document().is_dirty()
+	open_picker(mut editor, 'notes.txt:1:3')
 	send(mut editor, platform.key_f5, 0, '')
 	finish_file_scan(mut editor)
 	send(mut editor, platform.key_tab, 0, '')

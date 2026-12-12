@@ -123,7 +123,7 @@ fn (mut editor Editor) draw_zed_file_picker() ! {
 		recent := !reviewing && !editor.file_picker.direct_query
 			&& editor.file_picker.files.is_recent(editor.file_picker.matches[index].id)
 		mut x := row_left + 5.5
-		if editor.file_picker.marked.len > 0 && editor.file_picker.row_marked(&path) {
+		if editor.file_picker.marked.len > 0 && editor.picker_row_marked(&path) {
 			editor.window.draw_ui_icon(.check, x, y + (zed_finder_row_height - 14) / 2, 14, theme.accent)!
 			x += 14 + 6
 		}

@@ -2047,6 +2047,22 @@ fn check_live_folder_search(directory &string) ! {
 	assert editor.document().cursor == 2
 	println('editor integration: AppKit F5 resolves a newly created Find File target')
 
+	editor.open_path(outside.clone())!
+	open_picker(mut editor, 'late.txt:1:4')
+	late := os.join_path(project, 'late.txt')
+	os.rm(late)!
+	os.symlink(outside, late)!
+	C.zp_test_use_private_clipboard()
+	defer { C.zp_test_release_private_clipboard() }
+	assert C.zp_test_post_key(c'c', 8, 7) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_clipboard_matches(c'late.txt') != 0, live_clipboard()
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none && editor.document().text() == 'late arrival'
+	assert editor.document().cursor == 3
+	println('editor integration: AppKit copies and opens the original tab after a late link replacement')
+
 	os.write_file(os.join_path(project, 'choice-a.txt'), 'first')!
 	os.write_file(os.join_path(project, 'choice-b.txt'), 'second')!
 	open_picker(mut editor, 'choice')

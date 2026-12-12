@@ -128,10 +128,15 @@ fn (editor &Editor) read_file_tab(path string, allow_new bool) !Tab {
 	return Tab{ document: document }
 }
 
-fn (editor &Editor) tab_for_path(path &string) ?int {
+fn (editor &Editor) tab_for_exact_path(path &string) ?int {
 	for index in 0 .. editor.tabs.len {
 		if editor.tabs[index].document.path == *path { return index }
 	}
+	return none
+}
+
+fn (editor &Editor) tab_for_path(path &string) ?int {
+	if index := editor.tab_for_exact_path(path) { return index }
 	if !os.exists(*path) { return none }
 	for index in 0 .. editor.tabs.len {
 		tab_path := editor.tabs[index].document.path.clone()
