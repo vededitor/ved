@@ -2081,6 +2081,14 @@ fn check_live_folder_search(directory &string) ! {
 	assert editor.prompt == .none && editor.document().text() == 'second'
 	assert editor.document().cursor == 2 && !os.exists(editor.document().path)
 	println('editor integration: AppKit F5 keeps an open tab searchable after external deletion')
+	os.mkdir(os.join_path(project, 'choice-b.txt'))!
+	editor.open_path(outside.clone())!
+	open_picker(mut editor, 'choice-b.txt:1:4')
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none && editor.document().text() == 'second'
+	assert editor.document().cursor == 3 && os.is_dir(editor.document().path)
+	println('editor integration: AppKit Find File reopens a tab after a folder replaces its file')
 
 	open_picker(mut editor, 'proposal')
 	os.write_file(os.join_path(project, 'proposal-old.txt'), 'other')!

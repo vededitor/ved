@@ -400,6 +400,33 @@ fn check_file_picker_unsaved_paths(root &string) ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().text() == 'edited original' && editor.document().cursor == 1
 	println('editor integration: F5 updates missing labels on marked paths with locations')
+
+	editor.open_path(draft.clone())!
+	open_picker(mut editor, 'minutes.txt:1:4')
+	os.mkdir(removed)!
+	child := os.join_path(removed, 'agenda.txt')
+	os.write_file(child, 'agenda')!
+	send(mut editor, platform.key_f5, 0, '')
+	finish_file_scan(mut editor)
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, platform.key_tab, platform.mod_shift, '')
+	editor.frame()!
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'edited original'
+	assert editor.document().cursor == 3 && editor.document().is_dirty()
+
+	open_picker(mut editor, 'agenda')
+	finish_file_scan(mut editor)
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(child)
+	open_picker(mut editor, 'notes/minutes.txt/')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .file_picker
+	send(mut editor, 0, 0, './agenda.txt:1:2')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'agenda'
+	assert editor.document().cursor == 1 && os.is_dir(removed)
+	println('editor integration: Find File keeps the edited tab and searches its replacement folder')
 }
 
 fn check_file_picker_recent_paths(root &string) ! {

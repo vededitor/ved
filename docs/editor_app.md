@@ -891,7 +891,9 @@ The picker keeps your query, marked files, and folder history. It restores
 the highlighted file if it still appears in the results, unless you move
 the selection while the scan runs. If a file is deleted outside the editor,
 you can still search for its open tab by name. Opening that tab preserves
-your edits without recreating the file. If the selected result disappears
+your edits without recreating the file. If a folder replaces the file, the
+open buffer appears as **Tab only**. Add a trailing slash to the folder path
+to search inside it. If the selected result disappears
 or falls out of the top 50, the picker leaves the results unselected.
 Scrolling with the wheel or trackpad leaves the selection empty while the
 picker looks for the file or if it cannot find it.

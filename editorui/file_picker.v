@@ -86,9 +86,14 @@ fn (editor &Editor) file_picker_files(root string) !(editorapp.ProjectFiles, map
 	mut labels := map[string]string{}
 	for index in 0 .. editor.tabs.len {
 		document := &editor.tabs[index].document
-		if document.path.len == 0 || os.exists(document.path) { continue }
-		labels[document.path.clone()] = if document.has_saved_file() { 'Missing' } else { 'New' }
-		files.seed_missing_path(&document.path)
+		if document.path.len == 0 { continue }
+		if info := os.stat(document.path) {
+			if info.get_filetype() != .directory { continue }
+			labels[document.path.clone()] = 'Tab only'
+		} else {
+			labels[document.path.clone()] = if document.has_saved_file() { 'Missing' } else { 'New' }
+		}
+		files.seed_buffer_path(&document.path)
 	}
 	return files, labels
 }
@@ -443,7 +448,11 @@ fn (mut editor Editor) refresh_mark_labels() {
 		path := &editor.file_picker.marked[index].path
 		if info := os.stat(*path) {
 			if info.get_filetype() == .directory {
-				editor.file_picker.row_labels[path.clone()] = 'Folder'
+				editor.file_picker.row_labels[path.clone()] = if editor.tab_for_path(path) != none {
+					'Tab only'
+				} else {
+					'Folder'
+				}
 			} else {
 				editor.file_picker.row_labels.delete(*path)
 			}
@@ -706,7 +715,7 @@ fn (mut editor Editor) draw_picker_header(layout PickerLayout, title &string) ! 
 
 fn (picker &FilePicker) row_marked(path &string) bool {
 	if picker.reviewing_marks { return true }
-	if picker.direct_query { return picker.marked_index(path) != none }
+	if picker.direct_query { return !picker.direct_target.directory && picker.marked_index(path) != none }
 	resolved := picker.resolve_project_path(path)
 	defer { unsafe { resolved.free() } }
 	return picker.marked_index(&resolved) != none
@@ -719,6 +728,7 @@ fn (mut editor Editor) draw_file_row_label(index int, path &string, x f64, y f64
 	key := if picker.reviewing_marks {
 		picker.marked[index].path.clone()
 	} else if picker.direct_query {
+		if picker.direct_target.directory { return x }
 		picker.direct_target.path.clone()
 	} else {
 		if !picker.files.is_buffer_only(path) { return x }

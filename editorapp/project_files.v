@@ -108,8 +108,8 @@ pub fn (mut files ProjectFiles) seed_recent_paths(paths &[]string) {
 	}
 }
 
-// A named tab can lack a disk entry before its first save or after deletion.
-pub fn (mut files ProjectFiles) seed_missing_path(path &string) {
+// An open buffer can share its former file path with a new directory.
+pub fn (mut files ProjectFiles) seed_buffer_path(path &string) {
 	relative := files.path_relative_to_root(path) or { return }
 	if relative in files.seeded_paths || !visible_file_path(&relative) {
 		drop_owned(relative)
@@ -158,14 +158,17 @@ pub fn (mut files ProjectFiles) scan(budget int) {
 		files.next_name++
 		if !visible_project_name(name) { continue }
 		relative := os.join_path(files.folder, *name)
-		if relative in files.seeded_paths {
-			drop_owned(relative)
-			continue
-		}
 		path := os.join_path(files.root, relative)
 		match project_entry_type(&path) {
+			// A seeded tab must not hide the replacement folder's contents.
 			.directory { files.folders << relative }
-			.regular { files.files << fuzzymatcher.string_candidate(files.files.len, relative) }
+			.regular {
+				if relative in files.seeded_paths {
+					drop_owned(relative)
+					continue
+				}
+				files.files << fuzzymatcher.string_candidate(files.files.len, relative)
+			}
 			else {}
 		}
 	}
