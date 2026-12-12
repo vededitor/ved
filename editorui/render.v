@@ -162,6 +162,7 @@ pub fn (mut editor Editor) frame() ! {
 	occurrence := if preview == none { editor.selection_occurrence_query() } else { ''.to_owned() }
 	defer { drop_owned(occurrence) }
 	mut preview_caret := ?editorplatform.Rect(none)
+	mut preview_carets := []editorplatform.Rect{}
 	// Toggle Search Selection's ranges, under the matches.
 	within := if editor.search_bar_shown() { editor.tabs[active].search_highlights.within() } else { []editorapp.SelectionRange{} }
 	defer { drop_owned(within) }
@@ -240,11 +241,16 @@ pub fn (mut editor Editor) frame() ! {
 				x := editor.display_caret_x(&text, caret_offset - start, scroll_x)!
 				rect := editorplatform.Rect{ x: x, y: y, width: 2, height: caret_height }
 				editor.window.fill_rect(rect, editor.theme.accent)!
-				if preview != none { preview_caret = rect }
+				if preview != none {
+					preview_caret = rect
+					if other_targets.len > 0 { preview_carets << rect }
+				}
 			} else if offset := other_targets[line.row] {
 				if offset >= start && (offset < end || (offset == end && line.end == line.line_end)) {
 					x := editor.display_caret_x(&text, offset - start, scroll_x)!
-					editor.window.fill_rect(editorplatform.Rect{ x: x, y: y, width: 2, height: caret_height }, editor.theme.accent)!
+					rect := editorplatform.Rect{ x: x, y: y, width: 2, height: caret_height }
+					editor.window.fill_rect(rect, editor.theme.accent)!
+					preview_carets << rect
 				}
 			}
 		}
@@ -275,7 +281,8 @@ pub fn (mut editor Editor) frame() ! {
 	}
 	editor.draw_status_bar(cursor)!
 	if editor.prompt == .go_to_line {
-		editor.draw_line_prompt(cursor, preview, preview_caret)!
+		preferred := editor.line_prompt_bounds(preview_caret)
+		editor.draw_line_prompt(cursor, preview, editor.clear_line_prompt_bounds(preferred, &preview_carets))!
 	} else if editor.prompt != .none && !editor.native_file_confirmation && !editor.is_inline_project_name() {
 		editor.draw_prompt()!
 	}

@@ -129,6 +129,13 @@ fn (mut editor Editor) line_preview(query &LineQuery, mut other_targets map[int]
 const zed_modal_top = 80.0
 const zed_line_prompt_height = 64.5
 const zed_line_input_height = 31.0
+const line_prompt_gap = 6.0
+
+fn line_prompt_covers(x f64, y f64, width f64, height f64, caret editorplatform.Rect) bool {
+	// The border extends one point beyond the panel.
+	return x - 1 < caret.x + caret.width && caret.x < x + width + 1
+		&& y - 1 < caret.y + caret.height && caret.y < y + height + 1
+}
 
 fn (editor &Editor) line_prompt_bounds(preview_caret ?editorplatform.Rect) editorplatform.Rect {
 	$if macos {
@@ -145,14 +152,11 @@ fn (editor &Editor) line_prompt_bounds(preview_caret ?editorplatform.Rect) edito
 	mut x := (editor.width - width) / 2
 	mut y := fmin(80, fmax(1, (editor.height - 64) / 2))
 	if caret := preview_caret {
-		// The border extends one point beyond the panel.
-		if x - 1 < caret.x + caret.width && caret.x < x + width + 1
-			&& y - 1 < caret.y + caret.height && caret.y < y + height + 1 {
-			gap := 6.0
-			below := caret.y + caret.height + gap
-			above := caret.y - height - gap
-			right := caret.x + caret.width + gap
-			left := caret.x - width - gap
+		if line_prompt_covers(x, y, width, height, caret) {
+			below := caret.y + caret.height + line_prompt_gap
+			above := caret.y - height - line_prompt_gap
+			right := caret.x + caret.width + line_prompt_gap
+			left := caret.x - width - line_prompt_gap
 			if below + height < editor.height {
 				y = below
 			} else if above >= 1 {
@@ -165,6 +169,25 @@ fn (editor &Editor) line_prompt_bounds(preview_caret ?editorplatform.Rect) edito
 		}
 	}
 	return editorplatform.Rect{ x: x, y: y, width: width, height: height }
+}
+
+// Carets arrive in display order. Sweep down, then up, so moving past one
+// caret never covers a previously checked row. Keep the primary caret's
+// placement if neither direction has room for the whole dialog.
+fn (editor &Editor) clear_line_prompt_bounds(preferred editorplatform.Rect, carets &[]editorplatform.Rect) editorplatform.Rect {
+	if carets.len < 2 { return preferred }
+	for down in [true, false] {
+		mut y := preferred.y
+		for i in 0 .. carets.len {
+			caret := (*carets)[if down { i } else { carets.len - 1 - i }]
+			if !line_prompt_covers(preferred.x, y, preferred.width, preferred.height, caret) { continue }
+			y = if down { caret.y + caret.height + line_prompt_gap } else { caret.y - preferred.height - line_prompt_gap }
+		}
+		if y >= 1 && y + preferred.height < editor.height {
+			return editorplatform.Rect{ ...preferred, y: y }
+		}
+	}
+	return preferred
 }
 
 fn line_prompt_input(bounds editorplatform.Rect) editorplatform.Rect {
@@ -223,8 +246,7 @@ fn (editor &Editor) line_prompt_help(cursor editorapp.Position, preview ?LinePre
 	return 'Current Line: ${cursor.row + 1} of ${count} (column ${cursor.column + 1})'
 }
 
-fn (mut editor Editor) draw_line_prompt(cursor editorapp.Position, preview ?LinePreview, preview_caret ?editorplatform.Rect) ! {
-	bounds := editor.line_prompt_bounds(preview_caret)
+fn (mut editor Editor) draw_line_prompt(cursor editorapp.Position, preview ?LinePreview, bounds editorplatform.Rect) ! {
 	$if macos {
 		editor.draw_zed_line_prompt(bounds, cursor, preview)!
 		return

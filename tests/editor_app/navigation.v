@@ -874,6 +874,40 @@ fn check_navigation_at_wrap_boundary() ! {
 }
 
 fn check_go_to_line_relocated_prompt() ! {
+	$if linux {
+		mut doc := editorapp.new_document('example\n'.repeat(9))!
+		carets := [
+			editorapp.SelectionState{ id: 1, cursor: 0, anchor: 0 },
+			editorapp.SelectionState{ id: 2, cursor: doc.line_start(2), anchor: doc.line_start(2) },
+			editorapp.SelectionState{ id: 3, cursor: doc.line_start(8), anchor: doc.line_start(8) },
+		]
+		doc.set_selections(&carets)
+		mut multi := editorui.new_editor(doc, platform.headless(480, 540)!, 480, 540)!
+		send(mut multi, `l`, platform.mod_control, '')
+		send(mut multi, 0, 0, ':3')
+		multi.frame()!
+		// The newest caret is well below the dialog. The other two force it
+		// past the third row. A click in its input must still edit the query.
+		y := line_prompt_y_below_third_row(&multi) + 14
+		multi.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 57, y: y })!
+		assert multi.prompt == .go_to_line
+		send(mut multi, platform.key_escape, 0, '')
+		restored := multi.document().selections()
+		assert restored.len == 3 && restored[0] == carets[0] && restored[1] == carets[1] && restored[2] == carets[2]
+		// In a short window the dialog fits only above both destinations.
+		mut short_doc := editorapp.new_document('example\nexample\nexample')!
+		short_carets := [carets[0], carets[1]]
+		short_doc.set_selections(&short_carets)
+		mut short_view := editorui.new_editor(short_doc, platform.headless(480, 223)!, 480, 223)!
+		send(mut short_view, `l`, platform.mod_control, '')
+		send(mut short_view, 0, 0, ':3')
+		short_view.frame()!
+		short_view.handle_event(&platform.Event{ kind: .mouse_down, button: 1, x: 57, y: 58 })!
+		assert short_view.prompt == .go_to_line
+		send(mut short_view, platform.key_enter, 0, '')
+		assert short_view.document().selection_count() == 2 && short_view.document().cursor == 18
+		println('editor integration: Go to Line moves past secondary preview carets and keeps its input clickable')
+	}
 	mut editor := editorui.new_editor(editorapp.new_document('first\nsecond\nthird\nfourth')!, platform.headless(480, 359)!, 480, 359)!
 	send(mut editor, `l`, platform.mod_control, '')
 	send(mut editor, 0, 0, '3')
