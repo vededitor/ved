@@ -74,6 +74,12 @@ fn (mut editor Editor) begin_folder_file_picker() {
 fn (editor &Editor) file_picker_files(root string) !editorapp.ProjectFiles {
 	mut files := editorapp.project_files(root)!
 	files.seed_recent_paths(&editor.recent_files)
+	for index in 0 .. editor.tabs.len {
+		document := &editor.tabs[index].document
+		if !document.has_saved_file() && document.path.len > 0 {
+			files.seed_unsaved_path(&document.path)
+		}
+	}
 	return files
 }
 
@@ -198,7 +204,7 @@ fn (mut picker FilePicker) set_create_row(query &string) {
 		relative := path_query.trim_string_left('./')
 		if relative.len == 0 || relative.ends_with('/') || relative.split('/').any(it == '..') { return }
 		path := os.join_path(picker.files.root, relative)
-		if os.exists(path) { return }
+		if picker.files.is_unsaved_path(&relative) || os.exists(path) { return }
 		picker.create_path = path
 		picker.create_label = relative
 	}
@@ -480,6 +486,7 @@ fn (picker &FilePicker) selected_file() ?editorapp.OpenTarget {
 }
 
 fn (picker &FilePicker) resolve_project_path(relative &string) string {
+	if picker.files.is_unsaved_path(relative) { return os.join_path(picker.files.root, *relative) }
 	path := os.join_path(picker.files.root, *relative)
 	defer { unsafe { path.free() } }
 	return os.real_path(path)

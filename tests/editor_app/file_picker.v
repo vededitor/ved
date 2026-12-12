@@ -87,6 +87,7 @@ fn check_file_picker(root &string) {
 	check_file_picker_direct_paths(root) or { panic(err) }
 	check_file_picker_path_prefixes(root) or { panic(err) }
 	check_file_picker_quoted_paths(root) or { panic(err) }
+	check_file_picker_unsaved_paths(root) or { panic(err) }
 	check_file_picker_recent_paths(root) or { panic(err) }
 	check_file_picker_open_and_continue(root) or { panic(err) }
 	check_file_picker_marked_results(root) or { panic(err) }
@@ -323,6 +324,38 @@ fn check_file_picker_quoted_paths(root &string) ! {
 		assert editor.prompt == .none && editor.document().path == os.real_path(literal)
 	}
 	println('editor integration: Find File opens quoted paths and local links while preserving literal filenames')
+}
+
+fn check_file_picker_unsaved_paths(root &string) ! {
+	project := os.join_path(*root, 'picker-unsaved')
+	folder := os.join_path(project, 'notes')
+	draft := os.join_path(folder, 'proposal.txt')
+	os.mkdir_all(folder)!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 459)!, 760, 459)!
+	editor.open_path(project.clone())!
+	editor.open_path(draft.clone())!
+	send(mut editor, 0, 0, 'title\nproposal')
+	editor.open_path(os.join_path(*root, 'prps.txt'))!
+	send(mut editor, 0, 0, 'outside')
+
+	open_picker(mut editor, 'prps:2:3')
+	finish_file_scan(mut editor)
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'title\nproposal'
+	assert editor.document().cursor == 'title\npr'.len && !os.exists(draft)
+	open_picker(mut editor, './notes')
+	send(mut editor, platform.key_enter, 0, '')
+	send(mut editor, 0, 0, 'proposal.txt:1:3')
+	finish_file_scan(mut editor)
+	send(mut editor, platform.key_down, 0, '')
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, 0, 0, 'unmatched/')
+	send(mut editor, platform.key_f5, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().cursor == 2
+	assert editor.document().is_dirty() && !os.exists(draft)
+	println('editor integration: fuzzy Find File matches named unsaved tabs in scope and keeps their marks')
 }
 
 fn check_file_picker_recent_paths(root &string) ! {

@@ -65,6 +65,7 @@ mut:
 	names        []string
 	next_name    int
 	files        []fuzzymatcher.StringCandidate
+	// Both kinds skip duplicate scan results. Only recent files have a true value.
 	seeded_paths map[string]bool
 }
 
@@ -88,7 +89,7 @@ pub fn (files &ProjectFiles) has_path(id int, relative &string) bool {
 }
 
 // is_recent reports whether a file came from the recently opened paths.
-pub fn (files &ProjectFiles) is_recent(id int) bool { return files.files[id].text in files.seeded_paths }
+pub fn (files &ProjectFiles) is_recent(id int) bool { return files.seeded_paths[files.files[id].text] }
 
 pub fn (files &ProjectFiles) path_relative_to_root(path &string) ?string {
 	return project_relative_path(&files.root, path)
@@ -107,12 +108,32 @@ pub fn (mut files ProjectFiles) seed_recent_paths(paths &[]string) {
 	}
 }
 
-fn visible_recent_file(path &string, relative &string) bool {
+pub fn (mut files ProjectFiles) seed_unsaved_path(path &string) {
+	relative := files.path_relative_to_root(path) or { return }
+	if relative in files.seeded_paths || !visible_file_path(&relative) || os.exists(*path) {
+		drop_owned(relative)
+		return
+	}
+	files.seeded_paths[relative.clone()] = false
+	files.files << fuzzymatcher.string_candidate(files.files.len, relative)
+}
+
+pub fn (files &ProjectFiles) is_unsaved_path(relative &string) bool {
+	recent := files.seeded_paths[*relative] or { return false }
+	return !recent
+}
+
+fn visible_file_path(relative &string) bool {
 	parts := relative.split(os.path_separator)
 	defer { drop_owned(parts) }
 	for index in 0 .. parts.len {
 		if !visible_project_name(&parts[index]) { return false }
 	}
+	return true
+}
+
+fn visible_recent_file(path &string, relative &string) bool {
+	if !visible_file_path(relative) { return false }
 	// A formerly local ancestor may have been replaced with a symlink.
 	if project_entry_type(path) != .regular { return false }
 	canonical := os.real_path(*path)

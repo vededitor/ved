@@ -815,6 +815,8 @@ also restore trashed items.
 
 Ctrl+P opens **Find File**. Type part of a filename or a relative path, then
 use the arrow keys and Enter to open a result. You can also click a result.
+Search results include named tabs in the search folder before their first
+save. These tabs stay out of recent-file history until saved.
 Select a folder in the sidebar and choose **Find File in Folder** from the
 Command Palette to search that folder and its descendants. From a selected
 file, the command searches its parent folder. On Linux the command is also
