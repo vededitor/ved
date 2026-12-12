@@ -31,6 +31,7 @@ mut:
 	selected        int
 	moved           bool
 	restore_path    string
+	restore_create  bool
 	direct_query    bool
 	direct_target   editorapp.OpenTarget
 	reviewing_marks bool
@@ -81,18 +82,19 @@ fn (mut editor Editor) refresh_file_picker() ! {
 	files := editor.file_picker_files(editor.file_picker.files.root.clone())!
 	// Candidate IDs change between scans. A second refresh can arrive before
 	// the first one reaches the old selection.
-	restore := editor.file_picker.refresh_selection()
+	restore, create := editor.file_picker.refresh_selection()
 	editor.file_picker.files = files
 	reviewing := editor.file_picker.reviewing_marks
-	editor.reset_file_matches(restore)
+	editor.reset_file_matches(restore, create)
 	editor.file_picker.reviewing_marks = reviewing
 	editor.needs_redraw = true
 }
 
-fn (picker &FilePicker) refresh_selection() string {
-	if picker.restore_path.len > 0 { return picker.restore_path.clone() }
-	if picker.selected >= picker.matches.len { return ''.to_owned() }
-	return picker.files.relative_path(picker.matches[picker.selected].id)
+fn (picker &FilePicker) refresh_selection() (string, bool) {
+	if picker.restore_path.len > 0 { return picker.restore_path.clone(), false }
+	if picker.restore_create || picker.creating() { return picker.create_label.clone(), true }
+	if picker.selected >= picker.matches.len { return ''.to_owned(), false }
+	return picker.files.relative_path(picker.matches[picker.selected].id), false
 }
 
 fn (mut editor Editor) begin_file_picker_at(root string, folder_label string) ! {
@@ -107,7 +109,7 @@ fn (mut editor Editor) begin_file_picker_at(root string, folder_label string) ! 
 	editor.file_picker.files = files
 	editor.file_picker.folder_label = folder_label
 	editor.begin_prompt(.file_picker, ''.to_owned())
-	editor.reset_file_matches(''.to_owned())
+	editor.reset_file_matches(''.to_owned(), false)
 }
 
 fn (editor &Editor) can_ascend_file_picker() bool {
@@ -153,12 +155,13 @@ fn (mut editor Editor) show_file_picker_folder(folder string) ! {
 	editor.begin_file_picker_at(folder, label)!
 }
 
-fn (mut editor Editor) reset_file_matches(restore_path string) {
+fn (mut editor Editor) reset_file_matches(restore_path string, restore_create bool) {
 	editor.file_picker.reviewing_marks = false
 	editor.file_picker.matches = []editorapp.FileMatch{}
 	editor.file_picker.matched = 0
 	editor.file_picker.selected = 0
 	editor.file_picker.restore_path = ''
+	editor.file_picker.restore_create = false
 	editor.file_picker.moved = false
 	query := editor.prompt_text.trim_space()
 	defer { unsafe { query.free() } }
@@ -168,11 +171,17 @@ fn (mut editor Editor) reset_file_matches(restore_path string) {
 		editor.file_picker.direct_target = target
 		return
 	}
-	editor.file_picker.restore_path = restore_path
 	editor.file_picker.direct_query = false
 	editor.file_picker.direct_target = editorapp.OpenTarget{}
 	editor.file_picker.search = editorapp.file_search(&query)
 	editor.file_picker.set_create_row(&query)
+	// Only restore Create File if the user had that row selected. If the
+	// file now exists, look for its exact path among the regular matches.
+	if restore_create && editor.file_picker.create_label == restore_path {
+		editor.file_picker.restore_create = editor.file_picker.scanning()
+	} else {
+		editor.file_picker.restore_path = restore_path
+	}
 	editor.advance_file_picker()
 }
 
@@ -291,7 +300,12 @@ fn (mut editor Editor) advance_file_picker() {
 	}
 	// The finished scan can add the Create File row after the open file.
 	if !editor.file_picker.scanning() && !editor.file_picker.moved {
-		editor.file_picker.selected = editor.file_picker.default_selection()
+		editor.file_picker.selected = if editor.file_picker.restore_create {
+			editor.file_picker.matches.len
+		} else {
+			editor.file_picker.default_selection()
+		}
+		editor.file_picker.restore_create = false
 	}
 	editor.needs_redraw = true
 }
@@ -351,7 +365,7 @@ fn (picker &FilePicker) visible_selection() int {
 	if picker.reviewing_marks { return picker.review_selected }
 	// Keep a missing selection pending for another F5. Never substitute a
 	// different file or the Create File row when the scan finishes.
-	if picker.restore_path.len > 0 { return -1 }
+	if picker.restore_create || picker.restore_path.len > 0 { return -1 }
 	return picker.selected
 }
 
@@ -360,6 +374,7 @@ fn (mut editor Editor) select_file_match(index int) {
 		editor.file_picker.review_selected = index
 	} else {
 		editor.file_picker.restore_path = ''
+		editor.file_picker.restore_create = false
 		editor.file_picker.selected = index
 		editor.file_picker.moved = true
 	}

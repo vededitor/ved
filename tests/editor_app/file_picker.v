@@ -338,6 +338,9 @@ fn check_file_picker_recent_paths(root &string) ! {
 		open_picker(mut editor, 'history/report')
 		finish_file_scan(mut editor)
 		for _ in 0 .. 3 { send(mut editor, platform.key_down, 0, '') }
+		send(mut editor, platform.key_f5, 0, '')
+		send(mut editor, platform.key_f5, 0, '')
+		finish_file_scan(mut editor)
 		send(mut editor, platform.key_enter, 0, '')
 		created := os.join_path(project, 'history', 'report')
 		assert editor.prompt == .none && editor.document().path == created
@@ -996,6 +999,19 @@ fn check_file_picker_refresh(root &string) ! {
 	assert editor.prompt == .none && editor.document().text() == 'returned'
 	assert editor.document().cursor == 2
 	println('editor integration: Find File refresh keeps queries, marks, history, and results on failure')
+	$if macos {
+		// The literal filename would normally outrank the path with a location.
+		open_picker(mut editor, 'draft:1:3')
+		finish_file_scan(mut editor)
+		os.write_file(os.join_path(project, 'draft:1:3'), 'literal')!
+		os.write_file(os.join_path(project, 'draft'), 'on disk')!
+		send(mut editor, refresh, 0, '')
+		finish_file_scan(mut editor)
+		send(mut editor, enter, 0, '')
+		assert editor.prompt == .none && editor.document().text() == 'on disk'
+		assert editor.document().cursor == 2
+		println('editor integration: F5 follows the selected Create File path when the file appears')
+	}
 }
 
 fn check_file_picker_refresh_selection(root &string) ! {

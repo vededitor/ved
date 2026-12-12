@@ -2027,6 +2027,16 @@ fn check_live_folder_search(directory &string) ! {
 	assert editor.prompt == .file_picker && editor.document().text() == 'second'
 	send(mut editor, platform.key_escape, 0, '')
 	println('editor integration: AppKit F5 leaves Create File unselected after deletion')
+
+	open_picker(mut editor, 'proposal')
+	os.write_file(os.join_path(project, 'proposal-old.txt'), 'other')!
+	assert C.zp_test_post_key(c'\uf708', 96, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none && editor.document().path == os.join_path(project, 'proposal')
+	assert editor.document().text().len == 0 && !os.exists(editor.document().path)
+	println('editor integration: AppKit F5 keeps Create File selected when another match appears')
 }
 
 fn check_live_project_search_keeps_preview(directory &string) ! {

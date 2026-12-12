@@ -871,7 +871,9 @@ the top 50 as more matches arrive, the picker leaves the results unselected.
 Press **F5** to retry, **Down** to select the first available result, or
 click a result to open it. Enter still opens marked files. If the folder
 cannot be read, the previous results remain available.
-On macOS, press **Option+Enter** to open the selected file in the reusable
+On macOS, F5 keeps **Create File** selected if the proposed path is still
+available. If the file now exists, F5 selects that file instead.
+Press **Option+Enter** on macOS to open the selected file in the reusable
 preview tab. Open the same result with Enter to keep it as a regular tab.
 The picker uses Zed's translated fuzzy matcher and shows the 50 best matches
 as it scans the folder tree. Relative paths distinguish files with the same
