@@ -2037,6 +2037,15 @@ fn check_live_folder_search(directory &string) ! {
 	assert editor.prompt == .none && editor.document().path == os.join_path(project, 'proposal')
 	assert editor.document().text().len == 0 && !os.exists(editor.document().path)
 	println('editor integration: AppKit F5 keeps Create File selected when another match appears')
+
+	send(mut editor, 0, 0, 'unsaved')
+	os.rm(os.join_path(project, 'proposal-old.txt'))!
+	open_picker(mut editor, 'proposal:1:3')
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none && editor.document().text() == 'unsaved'
+	assert editor.document().cursor == 2 && !os.exists(editor.document().path)
+	println('editor integration: AppKit Create File honors the location in an unsaved tab')
 }
 
 fn check_live_project_search_keeps_preview(directory &string) ! {

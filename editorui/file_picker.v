@@ -446,7 +446,12 @@ fn (picker &FilePicker) selected_file() ?editorapp.OpenTarget {
 			directory: picker.direct_target.directory
 		}
 	}
-	if picker.creating() { return editorapp.OpenTarget{ path: picker.create_path.clone() } }
+	if picker.creating() {
+		return editorapp.OpenTarget{
+			path: picker.create_path.clone()
+			location: picker.search.location
+		}
+	}
 	result := picker.matches[picker.selected]
 	relative := picker.files.relative_path(result.id)
 	defer { unsafe { relative.free() } }

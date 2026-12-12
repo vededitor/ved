@@ -873,6 +873,8 @@ click a result to open it. Enter still opens marked files. If the folder
 cannot be read, the previous results remain available.
 On macOS, F5 keeps **Create File** selected if the proposed path is still
 available. If the file now exists, F5 selects that file instead.
+Pressing Enter on **Create File** also honors a `:line:column` suffix if
+the file appeared after the scan or the path already has an unsaved tab.
 Press **Option+Enter** on macOS to open the selected file in the reusable
 preview tab. Open the same result with Enter to keep it as a regular tab.
 The picker uses Zed's translated fuzzy matcher and shows the 50 best matches

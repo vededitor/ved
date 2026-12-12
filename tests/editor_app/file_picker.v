@@ -1011,6 +1011,14 @@ fn check_file_picker_refresh(root &string) ! {
 		assert editor.prompt == .none && editor.document().text() == 'on disk'
 		assert editor.document().cursor == 2
 		println('editor integration: F5 follows the selected Create File path when the file appears')
+
+		open_picker(mut editor, 'late-report.txt:2:3')
+		finish_file_scan(mut editor)
+		os.write_file(os.join_path(project, 'late-report.txt'), 'header\nreport')!
+		send(mut editor, enter, 0, '')
+		assert editor.prompt == .none && editor.document().text() == 'header\nreport'
+		assert editor.document().cursor == 'header\nre'.len
+		println('editor integration: Create File honors the location when the file appears before Enter')
 	}
 }
 
