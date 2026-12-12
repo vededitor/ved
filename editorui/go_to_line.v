@@ -216,7 +216,7 @@ fn (editor &Editor) active_file_address(text &string) ?string {
 		suffix := frame[length + 1..]
 		return editorapp.ruby_frame_line_address(&suffix)
 	}
-	if address := editor.javascript_frame_address(text) { return address }
+	if address := editor.stack_frame_address(text) { return address }
 	frame_prefix := 'File "'
 	if text.starts_with(frame_prefix) {
 		frame := (*text)[frame_prefix.len..]
@@ -231,13 +231,14 @@ fn (editor &Editor) active_file_address(text &string) ?string {
 	return editor.file_reference_address(&reference)
 }
 
-fn (editor &Editor) javascript_frame_address(text &string) ?string {
+fn (editor &Editor) stack_frame_address(text &string) ?string {
 	if text.starts_with('at ') {
 		frame := (*text)[3..].trim_space()
 		if address := editor.stack_location_address(&frame) { return address }
 		if frame.ends_with(')') {
-			open := frame.index(' (') or { return none }
-			location := frame[open + 2..frame.len - 1]
+			open := frame.index_u8(`(`)
+			if open < 0 { return none }
+			location := frame[open + 1..frame.len - 1]
 			return editor.stack_location_address(&location)
 		}
 		if frame.starts_with('async ') {
@@ -258,8 +259,8 @@ fn (editor &Editor) javascript_frame_address(text &string) ?string {
 	return editor.stack_location_address(&location)
 }
 
-// Read the two numeric fields from the right so colons in the path or
-// file URL stay part of the filename.
+// Try path:line before path:line:column so a numeric suffix on the
+// active filename stays part of the path.
 fn (editor &Editor) stack_location_address(location &string) ?string {
 	mut end := location.len
 	for _ in 0 .. 2 {
@@ -267,20 +268,24 @@ fn (editor &Editor) stack_location_address(location &string) ?string {
 		for end > 0 && (*location)[end - 1].is_digit() { end-- }
 		if end == last || end <= 1 || (*location)[end - 1] != `:` { return none }
 		end--
+		path := (*location)[..end]
+		if !editor.stack_path_matches(&path) { continue }
+		address := (*location)[end + 1..]
+		if editorapp.parse_line_location(&address) == none { return none }
+		return address
 	}
-	address := (*location)[end + 1..]
-	if editorapp.parse_line_location(&address) == none { return none }
-	path := (*location)[..end]
-	if editorapp.is_file_url_reference(&path) {
-		if path.contains('#') || path.contains('?') { return none }
-		target := editorapp.local_file_url_document(&path) or { return none }
+	return none
+}
+
+fn (editor &Editor) stack_path_matches(path &string) bool {
+	if editorapp.is_file_url_reference(path) {
+		if path.contains('#') || path.contains('?') { return false }
+		target := editorapp.local_file_url_document(path) or { return false }
 		defer { drop_owned(target) }
-		if target.path != editor.document().path { return none }
-	} else {
-		length := editor.active_path_length(&path) or { return none }
-		if length != path.len { return none }
+		return target.path == editor.document().path
 	}
-	return address
+	length := editor.active_path_length(path) or { return false }
+	return length == path.len
 }
 
 fn (editor &Editor) file_reference_address(text &string) ?string {

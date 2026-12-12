@@ -459,6 +459,9 @@ For a JavaScript stack trace, paste a frame such as
 `at run (src/main.js:12:3)` or `at src/main.js:12:3`. Go to Line also
 recognizes `run@src/main.js:12:3` and anonymous frames like
 `@src/main.js:12:3`. Local `file://` URLs work in these frames too.
+The column is optional in these frames. For example, `run@src/main.js:12`
+becomes `12`. You can also paste `at Main.run(Main.java:12)` when
+`Main.java` is the active file’s project-relative path.
 Go to Line also accepts parenthesized locations such as `src/main.v(12)`,
 `src/main.v(12,3)`, and `src/main.v(12:3)`.
 References to other files stay as text. Go to Line never switches files.
