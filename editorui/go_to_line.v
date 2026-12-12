@@ -58,10 +58,31 @@ fn (editor &Editor) can_complete_line_range(cursor editorapp.Position) bool {
 	return editorapp.parse_line_location(&candidate) != none
 }
 
+fn (editor &Editor) line_fragment_completion(cursor editorapp.Position) ?string {
+	if editor.prompt_selection_end > 0 || editor.prompt_cursor != editor.prompt_text.len
+		|| (!editor.prompt_text.starts_with('#L') && !editor.prompt_text.starts_with('L')) { return none }
+	suffix := if editor.prompt_text.ends_with('C') {
+		'${cursor.column + 1}'
+	} else if editor.prompt_text.ends_with('-') {
+		'L${cursor.row + 1}'
+	} else if editor.prompt_text.ends_with('L') {
+		'${cursor.row + 1}'
+	} else {
+		return none
+	}
+	// Validate the full fragment, including range order, before offering it.
+	candidate := editor.prompt_text + suffix
+	defer { drop_owned(candidate) }
+	if editorapp.parse_line_location(&candidate) == none { return none }
+	return suffix
+}
+
 fn (mut editor Editor) complete_line_prompt() {
 	cursor := editor.document().position(editor.document().cursor)
 	if editor.prompt_text.len == 0 {
 		editor.prompt_insert('${cursor.row + 1}:${cursor.column + 1}')
+	} else if suffix := editor.line_fragment_completion(cursor) {
+		editor.prompt_insert(suffix)
 	} else if editor.can_complete_line_column() {
 		editor.prompt_insert('${cursor.column + 1}')
 	} else if editor.can_complete_line_range(cursor) {
@@ -519,6 +540,10 @@ fn (editor &Editor) line_prompt_help(cursor editorapp.Position, preview ?LinePre
 		}
 		if column > 0 { return 'Go to line ${line}, ${line_unit} ${column}' }
 		return 'Go to line ${line}'
+	}
+	if suffix := editor.line_fragment_completion(cursor) {
+		defer { drop_owned(suffix) }
+		return 'Tab to complete ${editor.prompt_text}${suffix}'
 	}
 	if editor.can_complete_line_range(cursor) {
 		return 'Press Tab to end the range at line ${cursor.row + 1}.'

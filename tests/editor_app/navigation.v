@@ -598,6 +598,7 @@ fn check_go_to_line_preview() ! {
 	check_go_to_line_fitting_wrapped_range()!
 	check_go_to_line_clamped_preview()!
 	check_line_fragments()!
+	check_line_fragment_completion()!
 	check_go_to_line_relative_columns()!
 	check_go_to_line_current_column()!
 	check_line_column_completion()!
@@ -809,6 +810,42 @@ fn check_line_fragments() ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().selected_text() == 'second\né中🙂tail\n'
 	println('editor integration: Go to Line previews standalone link fragments, Unicode columns and ranges')
+}
+
+fn check_line_fragment_completion() ! {
+	mut editor := editorui.new_editor(editorapp.new_document('first\nsecond\né中🙂tail\nlast')!, platform.headless(480, 359)!, 480, 359)!
+	editor.go_to_location(editorapp.FileLocation{ line: 3, column: 3 })
+	origin := editor.document().cursor
+	for query in ['#L4-', 'L4-L', '#L0C', 'L2CC', '#L3C1', 'other.v#L'] {
+		send(mut editor, `l`, platform.mod_control, '')
+		send(mut editor, 0, 0, query)
+		editor.frame()!
+		before := editor.window.pixel_checksum()!
+		send(mut editor, platform.key_tab, 0, '')
+		editor.frame()!
+		assert editor.window.pixel_checksum()! == before
+		send(mut editor, platform.key_escape, 0, '')
+	}
+	for query in ['#L', 'L2C', '#L2-', 'L2-L'] {
+		line := query == '#L'
+		range := query.contains('-')
+		send(mut editor, `l`, platform.mod_control, '')
+		send(mut editor, 0, 0, query)
+		send(mut editor, platform.key_tab, 0, '')
+		editor.frame()!
+		assert editor.document().cursor == origin
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.prompt == .none
+		if range {
+			assert editor.document().selected_text() == 'second\né中🙂tail\n'
+		} else {
+			expected := if line { editor.document().line_start(2) } else { editor.document().offset_at(1, 2) }
+			assert editor.document().cursor == expected
+		}
+		send(mut editor, `[`, platform.mod_control | platform.mod_alt, '')
+		assert editor.document().cursor == origin
+	}
+	println('editor integration: Tab completes link fragment lines, Unicode columns and ascending ranges')
 }
 
 fn check_go_to_line_relative_columns() ! {

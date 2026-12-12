@@ -404,6 +404,9 @@ newest caret's column. Enter a line number, a `line:column` pair, `:column`
 to stay on the current line, or a range like `12-15` to select whole lines.
 You can also type or paste a link fragment such as `#L12`, `#L12C3`, or
 `#L12-L15` to jump within the current document. The leading `#` is optional.
+Tab fills in the newest caret's line after `#L` or its column after `#L12C`.
+After `#L12-` or `#L12-L`, Tab completes the range through the caret's
+line if it is on line 12 or later.
 After `12-`, press Tab to end the range at the newest caret's line if it
 is on line 12 or later. Press Enter to select the range.
 In an empty field, Shift+Tab fills in the newest selection's line range,
