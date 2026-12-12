@@ -986,7 +986,17 @@ fn check_file_picker_refresh_selection(root &string) ! {
 		os.write_file(os.join_path(project, 'a${index}.txt'), '')!
 	}
 	os.write_file(os.join_path(project, 'item-a.txt'), 'new')!
+	// A match in the first batch must not become an implicit target while
+	// the previous selection is still in a later batch.
+	os.write_file(os.join_path(project, '0-item.txt'), 'partial')!
 	send(mut editor, platform.key_f5, 0, '')
+	editor.frame()!
+	copy := $if macos { platform.mod_super } $else { platform.mod_control }
+	send(mut editor, `c`, copy | platform.mod_alt, '')
+	assert editor.status.contains('Select a result')
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .file_picker && editor.document().path.len == 0
 	send(mut editor, platform.key_f5, 0, '')
 	finish_file_scan(mut editor)
 	send(mut editor, platform.key_enter, 0, '')

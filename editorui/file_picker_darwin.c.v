@@ -170,8 +170,18 @@ fn (mut editor Editor) draw_zed_file_picker() ! {
 	editor.draw_zed_footer_button('Actions…', 'Cmd+Shift+A', rect.x + rect.width - 11, center)!
 	search_folder := !reviewing && editor.file_picker.direct_target.directory
 	ascend := editor.can_ascend_file_picker()
-	action := if ascend { 'Parent Folder' } else if search_folder { 'Search Folder' } else { 'Preview' }
-	shortcut := if ascend {
+	action := if selected < 0 {
+		'Restoring selection…'
+	} else if ascend {
+		'Parent Folder'
+	} else if search_folder {
+		'Search Folder'
+	} else {
+		'Preview'
+	}
+	shortcut := if selected < 0 {
+		'Down'
+	} else if ascend {
 		'Backspace'
 	} else if !search_folder {
 		'Alt+Cmd+P'

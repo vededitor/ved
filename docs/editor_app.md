@@ -866,8 +866,10 @@ Find File clears this history.
 Press **F5** to rescan the current search folder after files change on disk.
 The picker keeps your query, marked files, and folder history. It restores
 the highlighted file if it still appears in the results, unless you move
-the selection while the scan runs. If the folder
-cannot be read, the previous results remain available.
+the selection while the scan runs. While **Restoring selection…** is visible,
+press **Down** to select the first available result or click a result to open
+it. Enter still opens marked files. If the folder cannot be read, the
+previous results remain available.
 On macOS, press **Option+Enter** to open the selected file in the reusable
 preview tab. Open the same result with Enter to keep it as a regular tab.
 The picker uses Zed's translated fuzzy matcher and shows the 50 best matches

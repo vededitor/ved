@@ -346,7 +346,10 @@ fn (mut editor Editor) move_file_match(rows int) {
 }
 
 fn (picker &FilePicker) visible_selection() int {
-	return if picker.reviewing_marks { picker.review_selected } else { picker.selected }
+	if picker.reviewing_marks { return picker.review_selected }
+	// A partial batch may contain an unrelated first result during F5.
+	if picker.restore_path.len > 0 { return -1 }
+	return picker.selected
 }
 
 fn (mut editor Editor) select_file_match(index int) {
@@ -383,7 +386,7 @@ fn (mut editor Editor) toggle_file_mark() {
 	}
 	// Zed's Create File row has no checkbox.
 	if editor.file_picker.creating() { return }
-	target := editor.file_picker.selected_file()
+	target := editor.file_picker.selected_file() or { return }
 	if target.directory {
 		drop_owned(target)
 		editor.report('Press Shift+Enter to search this folder.')
@@ -412,7 +415,8 @@ fn (picker &FilePicker) result_count() int {
 	return if picker.direct_target.path.len > 0 { 1 } else { 0 }
 }
 
-fn (picker &FilePicker) selected_file() editorapp.OpenTarget {
+fn (picker &FilePicker) selected_file() ?editorapp.OpenTarget {
+	if picker.visible_selection() < 0 || picker.result_count() == 0 { return none }
 	if picker.reviewing_marks {
 		mark := &picker.marked[picker.review_selected]
 		return editorapp.OpenTarget{ path: mark.path.clone(), location: mark.location }
@@ -439,8 +443,7 @@ fn (picker &FilePicker) resolve_project_path(relative &string) string {
 }
 
 fn (mut editor Editor) copy_file_match_path(relative bool) ! {
-	if editor.file_picker.result_count() == 0 { return error('Select a result to copy its path.') }
-	target := editor.file_picker.selected_file()
+	target := editor.file_picker.selected_file() or { return error('Select a result to copy its path.') }
 	defer { drop_owned(target) }
 	if relative {
 		path := if target.directory && target.path == editor.file_picker.files.root {
@@ -478,9 +481,8 @@ fn (mut editor Editor) open_file_match(mode FilePickerOpenMode) ! {
 	if mode == .marked {
 		editor.open_marked_files()!
 	} else {
-		if editor.file_picker.result_count() == 0 { return }
 		creating := editor.file_picker.creating()
-		target := editor.file_picker.selected_file()
+		target := editor.file_picker.selected_file() or { return }
 		if target.directory {
 			if mode == .preview {
 				drop_owned(target)
@@ -641,6 +643,8 @@ fn (mut editor Editor) draw_file_picker() ! {
 		|| editor.file_picker.matched < editor.file_picker.files.len())
 	hint := if reviewing {
 		'${marked_count} marked   Tab  Unmark   Enter  Open Marked   Shift+Tab  Back to Search'
+	} else if selected < 0 {
+		'Restoring selection…   Down  Select first result'
 	} else if editor.file_picker.direct_target.directory && marked_count > 0 {
 		'${marked_count} marked   Enter  Open Marked   Shift+Enter  Search Folder   Shift+Tab  Review'
 	} else if editor.file_picker.direct_target.directory {
