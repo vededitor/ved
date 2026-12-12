@@ -69,16 +69,36 @@ fn (mut editor Editor) complete_line_prompt() {
 	}
 }
 
+struct LineDraftSelection implements Copy {
+	cursor int
+	start  int
+	end    int
+}
+
 fn (mut editor Editor) step_line_history(up bool) {
+	if editor.line_history.entries.len == 0 { return }
+	entering := editor.line_history_cursor.selection < 0
 	current := editor.prompt_text.clone()
 	defer { drop_owned(current) }
 	target := editor.line_history.step(mut editor.line_history_cursor, &current, up) or { return }
-	// Once Down restores the draft, Up should start at the newest entry again.
-	if editor.line_history_cursor.draft == none { editor.line_history_cursor = QueryHistoryCursor{} }
+	if entering {
+		editor.line_draft_selection = LineDraftSelection{
+			cursor: editor.prompt_cursor
+			start: editor.prompt_selection_start
+			end: editor.prompt_selection_end
+		}
+	}
 	editor.prompt_text = target
-	editor.prompt_cursor = editor.prompt_text.len
-	editor.prompt_selection_start = 0
-	editor.prompt_selection_end = 0
+	if editor.line_history_cursor.draft == none {
+		editor.line_history_cursor = QueryHistoryCursor{}
+		editor.prompt_cursor = editor.line_draft_selection.cursor
+		editor.prompt_selection_start = editor.line_draft_selection.start
+		editor.prompt_selection_end = editor.line_draft_selection.end
+	} else {
+		editor.prompt_cursor = editor.prompt_text.len
+		editor.prompt_selection_start = 0
+		editor.prompt_selection_end = 0
+	}
 	editor.refresh_line_prompt()
 	editor.needs_redraw = true
 }

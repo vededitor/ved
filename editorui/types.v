@@ -220,6 +220,7 @@ mut:
 	line_prompt_invalid bool
 	line_history        QueryHistory
 	line_history_cursor QueryHistoryCursor
+	line_draft_selection LineDraftSelection
 	native_file_confirmation bool
 	pending_save_path string
 	paste_waiting     bool

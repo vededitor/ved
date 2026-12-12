@@ -603,6 +603,7 @@ fn check_go_to_line_preview() ! {
 	check_line_range_completion()!
 	check_selected_line_completion()!
 	check_line_address_history()!
+	check_line_draft_selection()!
 	check_line_prompt_error()!
 	check_go_to_line_extend_selection()!
 	check_navigation_at_wrap_boundary()!
@@ -923,6 +924,29 @@ fn check_line_address_history() ! {
 	assert editor.document().anchor == editor.document().line_start(1)
 	assert editor.document().cursor == editor.document().line_start(2)
 	println('editor integration: Go to Line address history restores drafts and replays relative jumps')
+}
+
+fn check_line_draft_selection() ! {
+	mut editor := editorui.new_editor(editorapp.new_document('abcd\n'.repeat(15))!, platform.headless(480, 359)!, 480, 359)!
+	for query in ['5', '6'] {
+		send(mut editor, `l`, platform.mod_control, '')
+		send(mut editor, 0, 0, query)
+		send(mut editor, platform.key_enter, 0, '')
+	}
+	for replace in [false, true] {
+		send(mut editor, `l`, platform.mod_control, '')
+		send(mut editor, 0, 0, '2:3')
+		send(mut editor, platform.key_home, 0, '')
+		if replace { send(mut editor, `a`, platform.mod_control, '') }
+		for _ in 0 .. 2 { send(mut editor, platform.key_up, 0, '') }
+		for _ in 0 .. 2 { send(mut editor, platform.key_down, 0, '') }
+		// Typing at the beginning makes 12:3. Replacing the selection makes 1.
+		send(mut editor, 0, 0, '1')
+		send(mut editor, platform.key_enter, 0, '')
+		expected := if replace { 0 } else { editor.document().offset_at(11, 2) }
+		assert editor.prompt == .none && editor.document().cursor == expected
+	}
+	println('editor integration: Go to Line history restores the draft cursor and selection')
 }
 
 fn line_error_checksum(mut editor editorui.Editor) !u64 {
