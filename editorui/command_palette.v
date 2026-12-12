@@ -187,6 +187,7 @@ const command_specs = [
 	CommandSpec{ .copy_path, 'Copy Path', '' },
 	CommandSpec{ .copy_relative_path, 'Copy Relative Path', '' },
 	CommandSpec{ .copy_file_location, 'Copy File Location', '' },
+	CommandSpec{ .copy_caret_location, 'Copy Caret Location', '' },
 	CommandSpec{ .copy_local_file_link, 'Copy Local File Link', '' },
 	CommandSpec{ .copy_local_caret_link, 'Copy Local Link to Caret', '' },
 	CommandSpec{ .copy_file_name, 'Copy File Name', '' },

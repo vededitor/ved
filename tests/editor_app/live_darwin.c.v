@@ -525,6 +525,10 @@ fn check_live_copy_paths(directory &string) ! {
 	send(mut editor, platform.key_right, platform.mod_shift, '')
 	offset := 'first\n文🙂'.len
 	assert editor.document().cursor == offset
+	open_command_palette(mut editor, 'Copy Caret Location')
+	send(mut editor, platform.key_enter, 0, '')
+	assert C.zp_test_clipboard_matches(c'caret #1.txt:2:3') != 0, live_clipboard()
+	assert editor.document().cursor == offset && editor.document().anchor == 6
 	open_command_palette(mut editor, 'Copy Local Link to Caret')
 	send(mut editor, platform.key_enter, 0, '')
 	caret_link := live_clipboard()

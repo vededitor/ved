@@ -1695,9 +1695,11 @@ fn check_copy_project_paths(root &string) ! {
 	open_command_palette(mut editor, 'copy path')
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.status.contains('Open or save a file')
-	open_command_palette(mut editor, 'copy file location')
-	send(mut editor, enter, 0, '')
-	assert editor.prompt == .none && editor.status == 'Open or save a file to copy its location.'
+	for command in ['copy file location', 'Copy Caret Location'] {
+		open_command_palette(mut editor, command.clone())
+		send(mut editor, enter, 0, '')
+		assert editor.prompt == .none && editor.status == 'Open or save a file to copy its location.'
+	}
 	for command in ['Copy Local File Link', 'Copy Local Link to Caret'] {
 		open_command_palette(mut editor, command.clone())
 		send(mut editor, enter, 0, '')

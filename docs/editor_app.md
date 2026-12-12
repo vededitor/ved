@@ -94,6 +94,7 @@ Ctrl+Tab and Ctrl+Shift+Tab use the physical Ctrl key on both platforms.
 | Search bookmarks across open tabs | **View Bookmarks** in the Command Palette |
 | Scroll the viewport around the caret | **Scroll Caret to Top**, **Scroll Caret to Center**, or **Scroll Caret to Bottom** in the Command Palette |
 | Copy the active file and line or selected line range | **Copy File Location** in the Command Palette |
+| Copy the active file, line and column | **Copy Caret Location** in the Command Palette |
 | Copy a local file URL for the active line or selected lines | **Copy Local File Link** in the Command Palette |
 | Copy a local file URL for the exact caret position | **Copy Local Link to Caret** in the Command Palette |
 | Copy the active file name | **Copy File Name** / **Copy File Name Without Extension** in the Command Palette |
@@ -481,6 +482,10 @@ displayed row that holds the caret.
 the sidebar has focus. Paths inside the open project are relative to its root.
 Other paths are absolute. A selection ending at the start of a line excludes
 that line.
+
+**Copy Caret Location** uses the same path rules and includes the exact
+line and column, such as `src/main.v:12:3`. With text selected, it copies
+the position of the moving end of the selection. Both numbers start at one.
 
 On macOS, Command+O and **Open File or Folder** show the system Open panel.
 Select files and folders to open. The last selected folder sets the project

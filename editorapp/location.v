@@ -31,6 +31,16 @@ pub fn (target &OpenTarget) allows_new_file() bool {
 	return !target.existing_only && target.location == none
 }
 
+fn (d &Document) caret_location() FileLocation {
+	pos := d.position(d.cursor)
+	return FileLocation{ line: u32(pos.row + 1), column: u32(pos.column + 1) }
+}
+
+pub fn (d &Document) caret_location_label(path &string) string {
+	pos := d.caret_location()
+	return '${*path}:${pos.line}:${pos.column}'
+}
+
 pub fn (d &Document) file_location_label(path &string) string {
 	rows := d.selected_rows()
 	first := rows.first + 1

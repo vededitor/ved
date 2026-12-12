@@ -1005,6 +1005,10 @@ xdotool key --clearmodifiers ctrl+End ctrl+shift+Home ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Copy File Location'
 xdotool key --clearmodifiers Return
 wait_for_clipboard "$join_file:1-2"
+xdotool key --clearmodifiers ctrl+shift+p
+xdotool type --clearmodifiers --delay 15 'Copy Caret Location'
+xdotool key --clearmodifiers Return
+wait_for_clipboard "$join_file:1:1"
 xdotool key --clearmodifiers ctrl+c
 wait_for_clipboard $'/// first\n  /// second'
 matching_file="$test_directory/match-indent.v"

@@ -153,15 +153,15 @@ fn (mut editor Editor) copy_path_text(path &string, relative bool) ! {
 	editor.report(if relative { 'Copied relative path.' } else { 'Copied path.' })
 }
 
-fn (mut editor Editor) copy_file_location() ! {
+fn (mut editor Editor) copy_file_location(at_caret bool) ! {
 	document := &editor.tabs[editor.active_tab].document
 	if document.path.len == 0 { return error('Open or save a file to copy its location.') }
 	path := editor.project.tree.relative_path(&document.path) or { document.path.clone() }
 	defer { drop_owned(path) }
-	location := document.file_location_label(&path)
+	location := if at_caret { document.caret_location_label(&path) } else { document.file_location_label(&path) }
 	defer { drop_owned(location) }
 	editor.window.set_clipboard(&location)!
-	editor.report('Copied file location.')
+	editor.report(if at_caret { 'Copied caret location.' } else { 'Copied file location.' })
 }
 
 fn (mut editor Editor) copy_local_file_link(at_caret bool) ! {
