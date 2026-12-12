@@ -334,10 +334,15 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		editor.refresh_file_picker() or { editor.report(err.msg()) }
 		return
 	}
-	if editor.prompt == .file_picker && key in [u64(`c`), `r`] {
+	if editor.prompt == .file_picker && key in [u64(`c`), `r`, `l`] {
 		primary := $if macos { editorplatform.mod_super } $else { editorplatform.mod_control }
 		if editor.file_picker.reviewing_marks && modifiers == (primary | editorplatform.mod_shift) {
-			editor.copy_marked_file_paths(key == `r`) or { editor.report(err.msg()) }
+			format := match key {
+				`l` { MarkCopyFormat.locations }
+				`r` { MarkCopyFormat.relative }
+				else { MarkCopyFormat.absolute }
+			}
+			editor.copy_marked_file_paths(format) or { editor.report(err.msg()) }
 			return
 		}
 		copy_modifiers := primary | editorplatform.mod_alt

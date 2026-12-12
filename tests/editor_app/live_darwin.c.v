@@ -446,7 +446,7 @@ fn check_live_copy_paths(directory &string) ! {
 	send(mut editor, platform.key_escape, 0, '')
 	println('editor integration: native AppKit Find File copies paths and keeps ordinary query copy')
 
-	open_picker(mut editor, './notes.txt')
+	open_picker(mut editor, './notes.txt:1-3')
 	send(mut editor, platform.key_tab, 0, '')
 	send(mut editor, `a`, platform.mod_super, '')
 	send(mut editor, 0, 0, 'report:1:2')
@@ -471,6 +471,11 @@ fn check_live_copy_paths(directory &string) ! {
 	assert editor.status.contains('outside the Find File search folder') && editor.status.contains('notes.txt')
 	assert C.zp_test_clipboard_matches(c'src/資料/report #50%.txt\nnotes.txt') != 0, live_clipboard()
 	println('editor integration: AppKit copies relative marks and preserves the clipboard outside the current scope')
+	assert C.zp_test_post_key(c'l', 37, 3) != 0
+	pump_appkit(mut editor, .key_down)
+	locations := '資料/report #50%.txt:1:2\n${active}:1-3'
+	assert C.zp_test_clipboard_matches(locations.str) != 0, live_clipboard()
+	println('editor integration: AppKit copies marked columns and ranges across search folders')
 	assert editor.prompt == .file_picker && editor.document().path == active && editor.document().is_dirty()
 	send(mut editor, platform.key_enter, platform.mod_shift, '')
 	assert editor.document().path == file && editor.document().cursor == 1

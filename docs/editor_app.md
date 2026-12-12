@@ -844,6 +844,10 @@ the paths saved when you marked the files and omits line and column numbers.
 Use **Command+Shift+R** on macOS or **Ctrl+Shift+R** on Linux in review to
 copy the list relative to the current search folder. If any marked file
 is outside that folder, Find File identifies it and leaves the clipboard unchanged.
+In review, **Command+Shift+L** on macOS or **Ctrl+Shift+L** on Linux copies
+the list with saved locations such as `src/main.v:12:3` or `src/lib.v:5-9`.
+Paths outside the search folder stay absolute. Marks without a location
+contribute just their path.
 In search or review, **Shift+Escape** clears all marks and returns to the
 current search without opening any files.
 In review, **Home** and **End** select the first and last marks. Hold **Alt**

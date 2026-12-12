@@ -599,24 +599,36 @@ fn (editor &Editor) resolve_picker_path(relative &string) string {
 	return resolved
 }
 
-fn (mut editor Editor) copy_marked_file_paths(relative bool) ! {
+enum MarkCopyFormat {
+	absolute
+	relative
+	locations
+}
+
+fn (mut editor Editor) copy_marked_file_paths(format MarkCopyFormat) ! {
 	// Copy saved paths in opening order, even if a file has since moved.
 	count := editor.file_picker.marked.len
 	mut paths := []string{cap: count}
-	for mark in editor.file_picker.marked {
-		if relative {
-			path := editor.file_picker.files.path_relative_to_root(&mark.path) or {
-				return error('Marked path is outside the Find File search folder. ${mark.path}')
+	for index, mark in editor.file_picker.marked {
+		match format {
+			.locations { paths << editor.marked_file_label(index) }
+			.absolute { paths << mark.path.clone() }
+			.relative {
+				path := editor.file_picker.files.path_relative_to_root(&mark.path) or {
+					return error('Marked path is outside the Find File search folder. ${mark.path}')
+				}
+				paths << path
 			}
-			paths << path
-		} else {
-			paths << mark.path.clone()
 		}
 	}
 	text := paths.join('\n')
 	defer { drop_owned(text) }
 	editor.window.set_clipboard(&text)!
-	editor.report(if count == 1 { 'Copied path.' } else { 'Copied ${count} paths.' })
+	if format == .locations {
+		editor.report(if count == 1 { 'Copied location.' } else { 'Copied ${count} locations.' })
+	} else {
+		editor.report(if count == 1 { 'Copied path.' } else { 'Copied ${count} paths.' })
+	}
 }
 
 fn (mut editor Editor) copy_file_match_path(relative bool) ! {
