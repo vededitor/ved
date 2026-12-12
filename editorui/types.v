@@ -729,6 +729,8 @@ fn (mut editor Editor) handle_workspace_event(event &editorplatform.Event) ! {
 				}
 			}
 			if editor.is_picker_prompt() {
+				// Wheel momentum must not replace a missing or pending F5 selection.
+				if editor.prompt == .file_picker && editor.file_picker.visible_selection() < 0 { return }
 				editor.move_prompt_result(int(event.wheel_y * 3))
 				return
 			}

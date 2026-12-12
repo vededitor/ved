@@ -598,6 +598,8 @@ fn check_file_picker_marked_results(root &string) ! {
 	editor.frame()!
 	editor.handle_event(&platform.Event{ kind: .scroll, wheel_x: -1 })!
 	assert editor.status.starts_with('2 files failed to open.')
+	editor.handle_event(&platform.Event{ kind: .scroll, wheel_y: -1 })!
+	assert editor.status.starts_with('2 files failed to open.')
 	editor.handle_event(&platform.Event{ kind: .scroll, wheel_x: 1, wheel_y: 1 })!
 	assert editor.status.contains('NUL')
 	send(mut editor, platform.key_escape, 0, '')
@@ -607,6 +609,8 @@ fn check_file_picker_marked_results(root &string) ! {
 	send(mut editor, tab, platform.mod_shift, '')
 	send(mut editor, enter, 0, '')
 	assert editor.status.starts_with('2 files failed to open.') && editor.status.contains('NUL')
+	editor.handle_event(&platform.Event{ kind: .scroll, wheel_y: 1 })!
+	assert editor.status.starts_with('2 files failed to open.')
 	send(mut editor, platform.key_up, platform.mod_alt, '')
 	assert editor.status.contains('NUL')
 	send(mut editor, platform.key_down, 0, '')
@@ -1236,8 +1240,10 @@ fn check_file_picker_refresh(root &string) ! {
 	send(mut editor, refresh, 0, '')
 	finish_file_scan(mut editor)
 	editor.frame()!
-	// Horizontal movement must leave both Tab and Enter inactive.
+	// Wheel movement must leave both Tab and Enter inactive until Down.
 	editor.handle_event(&platform.Event{ kind: .scroll, wheel_x: 1 })!
+	editor.handle_event(&platform.Event{ kind: .scroll, wheel_y: 1 })!
+	editor.handle_event(&platform.Event{ kind: .scroll, wheel_y: -1 })!
 	send(mut editor, platform.key_tab, 0, '')
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .file_picker && editor.document().path.len == 0
@@ -1337,6 +1343,7 @@ fn check_file_picker_refresh_selection(root &string) ! {
 	os.write_file(os.join_path(project, '0-item.txt'), 'partial')!
 	send(mut editor, platform.key_f5, 0, '')
 	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .scroll, wheel_y: 1 })!
 	copy := $if macos { platform.mod_super } $else { platform.mod_control }
 	send(mut editor, `c`, copy | platform.mod_alt, '')
 	assert editor.status.contains('Select a result')

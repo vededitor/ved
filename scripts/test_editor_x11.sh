@@ -235,7 +235,9 @@ wait_for_clipboard "$project_directory/scope-refresh.txt"
 xdotool key --clearmodifiers Up ctrl+alt+shift+c
 wait_for_clipboard 'scope-refresh'
 rm -- "$project_directory/scope-refresh"
-xdotool key --clearmodifiers 71 Return Down ctrl+alt+shift+c
+xdotool key --clearmodifiers 71
+xdotool click 5
+xdotool key --clearmodifiers Return Down ctrl+alt+shift+c
 wait_for_clipboard 'scope-refresh.txt'
 xdotool key --clearmodifiers Escape
 rm -- "$project_directory/scope-refresh.txt"

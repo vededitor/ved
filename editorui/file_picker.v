@@ -411,7 +411,8 @@ fn (mut editor Editor) move_file_match(rows int) {
 	count := editor.file_picker.result_count()
 	if count == 0 { return }
 	selected := editor.file_picker.visible_selection()
-	editor.select_file_match(imax(0, imin(count - 1, selected + rows)))
+	target := imax(0, imin(count - 1, selected + rows))
+	if target != selected { editor.select_file_match(target) }
 }
 
 fn (picker &FilePicker) visible_selection() int {
