@@ -504,6 +504,14 @@ fn (mut editor Editor) unmark_picker_file(index int) {
 	}
 }
 
+fn (mut editor Editor) clear_file_marks() {
+	for editor.file_picker.marked.len > 0 {
+		editor.unmark_picker_file(editor.file_picker.marked.len - 1)
+	}
+	editor.show_mark_error()
+	editor.needs_redraw = true
+}
+
 fn (mut editor Editor) toggle_file_mark() {
 	if editor.file_picker.result_count() == 0 { return }
 	if editor.file_picker.reviewing_marks {
@@ -838,7 +846,7 @@ fn (mut editor Editor) draw_file_picker() ! {
 	editor.window.pop_clip()!
 	scanning := editor.file_picker.scanning()
 	hint := if reviewing {
-		'${marked_count} marked   Alt+Up/Down  Move   Tab  Unmark   Enter  Open   Esc  Back'
+		'${marked_count} marked   Alt+Up/Down  Move   Tab  Unmark   Shift+Esc  Clear All   Enter  Open'
 	} else if selected < 0 && !scanning {
 		if count == 0 { 'No matching files   F5  Retry' } else { 'Selection unavailable   Down  Select first result   F5  Retry' }
 	} else if selected < 0 {

@@ -285,6 +285,11 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		}
 	}
 	if key == editorplatform.key_escape {
+		if editor.prompt == .file_picker && modifiers == editorplatform.mod_shift
+			&& editor.file_picker.marked.len > 0 {
+			editor.clear_file_marks()
+			return
+		}
 		if editor.prompt == .file_picker && editor.file_picker.reviewing_marks {
 			editor.toggle_file_mark_review()
 			return

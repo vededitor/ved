@@ -2103,6 +2103,19 @@ fn check_live_folder_search(directory &string) ! {
 	send(mut editor, platform.key_escape, 0, '')
 	println('editor integration: AppKit Shift+Enter opens the saved mark and refreshes the path for copying')
 
+	open_picker(mut editor, './late.txt:1:2')
+	send(mut editor, platform.key_tab, 0, '')
+	os.rm(late)!
+	os.symlink(inside, late)!
+	assert C.zp_test_post_key(c'\x1b', 53, 2) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .file_picker && editor.document().cursor == 4
+	assert C.zp_test_post_key(c'c', 8, 7) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_clipboard_matches(c'src/inside.txt') != 0, live_clipboard()
+	send(mut editor, platform.key_escape, 0, '')
+	println('editor integration: AppKit Shift+Escape clears marks while searching')
+
 	os.write_file(os.join_path(project, 'choice-a.txt'), 'first')!
 	os.write_file(os.join_path(project, 'choice-b.txt'), 'second')!
 	open_picker(mut editor, 'choice')

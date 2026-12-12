@@ -465,6 +465,22 @@ fn check_file_picker_replacement_link(root &string) ! {
 	send(mut editor, platform.key_escape, 0, '')
 	send(mut editor, platform.key_escape, 0, '')
 	println('editor integration: successful opens refresh explicit links after Shift+Enter and partial batches')
+
+	open_picker(mut editor, './pending.txt')
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, 0, 0, './another.txt:1:2')
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, platform.key_tab, platform.mod_shift, '')
+	os.rm(another)!
+	os.symlink(pending, another)!
+	send(mut editor, platform.key_escape, platform.mod_shift, '')
+	assert editor.prompt == .file_picker
+	assert editor.document().text() == 'destination' && editor.document().cursor == 3
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'restored'
+	assert editor.document().cursor == 1
+	println('editor integration: Shift+Escape clears review and resolves the original query again')
 }
 
 fn check_file_picker_unsaved_paths(root &string) ! {

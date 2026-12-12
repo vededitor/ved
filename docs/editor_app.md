@@ -838,6 +838,8 @@ Select a mark to see its last error in the status bar. **Failed** indicates
 an open error for a file that still exists, such as unsupported binary text.
 **F5** clears previous errors and checks the paths again.
 Press **Shift+Tab** to review the marked files and their saved locations.
+In search or review, **Shift+Escape** clears all marks and returns to the
+current search without opening any files.
 In review, **Home** and **End** select the first and last marks. Hold **Alt**
 (Option on macOS) with either key to move the selected mark to that end of
 the list. **Alt+Up** and **Alt+Down** move it one row at a time.
