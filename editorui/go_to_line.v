@@ -110,6 +110,13 @@ struct LineDraftSelection implements Copy {
 	end    int
 }
 
+enum LineDigitEdit {
+	none
+	typing
+	backspace
+	delete_forward
+}
+
 struct LinePromptEdit implements Owned {
 	text string
 	selection LineDraftSelection

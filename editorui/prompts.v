@@ -12,7 +12,7 @@ fn (mut editor Editor) begin_prompt(kind PromptKind, text string) {
 	editor.clear_project_name_feedback()
 	editor.prompt = kind
 	editor.line_prompt_invalid = false
-	editor.line_typing_digits = false
+	editor.line_digit_edit = .none
 	if kind == .go_to_line { editor.line_history_cursor = QueryHistoryCursor{} }
 	editor.prompt_text = text
 	editor.prompt_cursor = editor.prompt_text.len
@@ -272,10 +272,9 @@ fn toggled_search_options(options editorapp.SearchOptions, key u64) editorapp.Se
 fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shift bool) ! {
 	key := lower_key(event.key)
 	modifiers := event.modifiers & shortcut_modifier_mask
-	// Only adjacent digit keystrokes share an undo step. Commands, including
-	// cursor movement and completion, end the current number.
-	was_typing_digits := editor.line_typing_digits
-	editor.line_typing_digits = false
+	// Only consecutive edits of the same kind within a number share an undo step.
+	previous := editor.line_digit_edit
+	editor.line_digit_edit = .none
 	$if macos {
 		if editor.prompt == .project_search && editor.search_view_active() {
 			if editor.search_view_key(key, modifiers) { return }
@@ -607,7 +606,14 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 			}
 			start := imin(other, editor.prompt_cursor)
 			end := imax(other, editor.prompt_cursor)
-			if editor.prompt == .go_to_line && start != end { editor.record_line_edit() }
+			if editor.prompt == .go_to_line && start != end {
+				if modifiers == 0 && end == start + 1 && text[start].is_digit() {
+					editor.line_digit_edit = if direction < 0 { .backspace } else { .delete_forward }
+				}
+				if editor.line_digit_edit == .none || editor.line_digit_edit != previous {
+					editor.record_line_edit()
+				}
+			}
 			editor.prompt_text = text[..start] + text[end..]
 			editor.prompt_cursor = start
 			editor.prompt_text_changed()
@@ -618,8 +624,8 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 					editor.surround_prompt_selection(event.text)
 				} else {
 					digit := editor.prompt == .go_to_line && event.text.len == 1 && event.text[0].is_digit()
-					editor.insert_prompt_text(event.text.clone(), digit && was_typing_digits)
-					editor.line_typing_digits = digit
+					editor.insert_prompt_text(event.text.clone(), digit && previous == .typing)
+					if digit { editor.line_digit_edit = .typing }
 				}
 			}
 		}

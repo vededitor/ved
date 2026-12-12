@@ -610,6 +610,7 @@ fn check_go_to_line_preview() ! {
 	check_line_address_words()!
 	check_line_address_undo()!
 	check_line_number_undo()!
+	check_line_digit_deletion_undo()!
 	check_line_prompt_error()!
 	check_go_to_line_extend_selection()!
 	check_navigation_at_wrap_boundary()!
@@ -1145,6 +1146,39 @@ fn check_line_number_undo() ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().cursor == editor.document().offset_at(4, 3)
 	println('editor integration: Go to Line groups typed digits for undo and restores replaced selections')
+}
+
+fn check_line_digit_deletion_undo() ! {
+	mut editor := editorui.new_editor(editorapp.new_document('abcdef\n'.repeat(15))!, platform.headless(480, 359)!, 480, 359)!
+	mod := $if macos { platform.mod_super } $else { platform.mod_control }
+	for key in [platform.key_backspace, platform.key_delete] {
+		send(mut editor, `l`, platform.mod_control, '')
+		send(mut editor, 0, 0, '12:04')
+		if key == platform.key_delete { send(mut editor, platform.key_home, 0, '') }
+		editor.frame()!
+		original := editor.window.pixel_checksum()!
+		// Remove two digits and the colon. Undo the separator separately.
+		for _ in 0 .. 3 { send(mut editor, key, 0, '') }
+		for _ in 0 .. 2 { send(mut editor, `z`, mod, '') }
+		editor.frame()!
+		assert editor.window.pixel_checksum()! == original
+		send(mut editor, `z`, mod | platform.mod_shift, '')
+		send(mut editor, 0, 0, '2')
+		send(mut editor, platform.key_enter, 0, '')
+		expected := if key == platform.key_backspace { 11 } else { 1 }
+		column := if key == platform.key_backspace { 1 } else { 3 }
+		assert editor.prompt == .none && editor.document().cursor == editor.document().offset_at(expected, column)
+	}
+	// Changing direction starts a new group. Undo restores only the 4.
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '12:34')
+	send(mut editor, platform.key_left, 0, '')
+	send(mut editor, platform.key_backspace, 0, '')
+	send(mut editor, platform.key_delete, 0, '')
+	send(mut editor, `z`, mod, '')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().cursor == editor.document().offset_at(11, 3)
+	println('editor integration: Go to Line groups digit deletions by direction and separates punctuation')
 }
 
 fn line_error_checksum(mut editor editorui.Editor) !u64 {

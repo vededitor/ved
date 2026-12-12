@@ -435,9 +435,11 @@ to remove a word. For example, from the end of `12:345`, Option+Backspace
 on macOS or Ctrl+Backspace on Linux leaves `12:`.
 While Go to Line is open, Cmd+Z on macOS or Ctrl+Z on Linux undoes an
 address edit. Add Shift to redo it. Consecutive digits form one undo step,
-so undoing the last number typed in `12:345` leaves `12:`. Moving the
-caret, pasting, or using Tab ends the group. Closing the dialog clears this edit
-history and leaves the document's undo history intact.
+so undoing the last number typed in `12:345` leaves `12:`. Repeated Backspace
+or Delete presses within a number also undo together. Changing direction,
+deleting a separator, moving the caret, pasting, or using Tab ends the group.
+Closing the dialog clears this edit history and leaves the document's
+undo history intact.
 Press Up or Down to browse the last 50 confirmed addresses in this window.
 Consecutive repeats count once. Down past the newest entry restores your
 draft, including the insertion point and any selected text in the field.
