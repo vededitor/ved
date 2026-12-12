@@ -486,6 +486,11 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 		}
 		editorplatform.key_left, editorplatform.key_right {
 			left := key == editorplatform.key_left
+			if editor.prompt == .file_picker && modifiers == editorplatform.mod_alt
+				&& editor.prompt_text.len == 0 && !editor.file_picker.reviewing_marks {
+				editor.navigate_file_picker_folder(if left { -1 } else { 1 }) or { editor.report(err.msg()) }
+				return
+			}
 			if editor.is_inline_project_rename() && editor.prompt_selection_end > 0 {
 				editor.prompt_cursor = if left { 0 } else { editor.prompt_selection_end }
 			} else {

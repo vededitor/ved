@@ -185,8 +185,16 @@ xdotool key --clearmodifiers Return BackSpace BackSpace
 xdotool type --clearmodifiers --delay 15 './src/nested.txt'
 xdotool key --clearmodifiers ctrl+alt+shift+c
 wait_for_clipboard 'src/nested.txt'
+xdotool key --clearmodifiers ctrl+a BackSpace alt+Left
+xdotool type --clearmodifiers --delay 15 './nested.txt'
+xdotool key --clearmodifiers ctrl+alt+shift+c
+wait_for_clipboard 'nested.txt'
+xdotool key --clearmodifiers ctrl+a BackSpace alt+Right
+xdotool type --clearmodifiers --delay 15 './src/nested.txt'
+xdotool key --clearmodifiers ctrl+alt+shift+c
+wait_for_clipboard 'src/nested.txt'
 xdotool key --clearmodifiers Escape
-printf 'X11 application: Find File Backspace stops at the project folder\n'
+printf 'X11 application: Find File Backspace stops at the project folder and Alt+Left/Right revisit folders\n'
 xdotool key --clearmodifiers ctrl+shift+p
 xdotool type --clearmodifiers --delay 15 'Copy File Location'
 xdotool key --clearmodifiers Return

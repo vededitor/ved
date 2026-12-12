@@ -95,6 +95,7 @@ fn check_file_picker(root &string) {
 	check_file_picker_copy_path(root) or { panic(err) }
 	check_folder_file_picker(root) or { panic(err) }
 	check_file_picker_enters_folder(root) or { panic(err) }
+	check_file_picker_folder_history(root) or { panic(err) }
 	$if macos { check_file_picker_previews(root) or { panic(err) } }
 }
 
@@ -779,6 +780,62 @@ fn check_file_picker_enters_folder(root &string) ! {
 	assert editor.prompt == .none && editor.document().text() == 'nested'
 	assert editor.document().cursor == 2
 	println('editor integration: Backspace moves up from an empty Find File query and keeps marked locations')
+}
+
+fn check_file_picker_folder_history(root &string) ! {
+	project := os.join_path(*root, 'picker-history')
+	source := os.join_path(project, 'src')
+	external := os.join_path(*root, 'history-external')
+	os.mkdir_all(source)!
+	os.mkdir(external)!
+	os.write_file(os.join_path(source, 'inner.txt'), 'inner')!
+	os.write_file(os.join_path(project, 'top.txt'), 'top')!
+	os.write_file(os.join_path(external, 'outer.txt'), 'outer')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(760, 420)!, 760, 420)!
+	editor.open_path(project.clone())!
+	enter := platform.key_enter
+	alt := platform.mod_alt
+	shift := platform.mod_shift
+	left := platform.key_left
+	right := platform.key_right
+	open_picker(mut editor, 'src/')
+	send(mut editor, enter, 0, '')
+	send(mut editor, 0, 0, './inner.txt:1:3')
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, 0, 0, external.clone())
+	send(mut editor, enter, shift, '')
+	send(mut editor, left, alt, '')
+	send(mut editor, 0, 0, './inner.txt:1:2')
+	send(mut editor, enter, shift, '')
+	assert editor.document().text() == 'inner' && editor.document().cursor == 1
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, platform.key_backspace, 0, '')
+	send(mut editor, right, alt, '')
+	send(mut editor, 0, 0, './outer.txt')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'outer'
+
+	// A new visit after Back replaces the forward branch. Reopening the picker
+	// starts at the project and cannot go back into the previous session.
+	open_picker(mut editor, '')
+	send(mut editor, left, alt, '')
+	send(mut editor, 0, 0, './top.txt:1:2')
+	send(mut editor, platform.key_tab, 0, '')
+	send(mut editor, `a`, platform.mod_control, '')
+	send(mut editor, 0, 0, 'src/')
+	send(mut editor, enter, shift, '')
+	send(mut editor, platform.key_backspace, 0, '')
+	send(mut editor, left, alt, '')
+	send(mut editor, 0, 0, external.clone())
+	send(mut editor, enter, shift, '')
+	send(mut editor, right, alt, '')
+	send(mut editor, 0, 0, './outer.txt:1:4')
+	send(mut editor, enter, shift, '')
+	assert editor.document().text() == 'outer' && editor.document().cursor == 3
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == 'top' && editor.document().cursor == 1
+	println('editor integration: Find File navigates folder history, branches after Back, and preserves marks')
 }
 
 fn check_file_picker_previews(root &string) ! {

@@ -1969,12 +1969,21 @@ fn check_live_folder_search(directory &string) ! {
 	pump_appkit(mut editor, .key_down)
 	assert C.zp_test_post_key(c'\x7f', 51, 0) != 0
 	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'\uf702', 123, 4) != 0
+	pump_appkit(mut editor, .key_down)
+	send(mut editor, 0, 0, './inside.txt:1:2')
+	send(mut editor, platform.key_enter, platform.mod_shift, '')
+	assert editor.prompt == .file_picker && editor.document().cursor == 1
+	send(mut editor, `a`, platform.mod_super, '')
+	send(mut editor, platform.key_backspace, 0, '')
+	assert C.zp_test_post_key(c'\uf703', 124, 4) != 0
+	pump_appkit(mut editor, .key_down)
 	send(mut editor, 0, 0, './outside.txt:1:3')
 	assert C.zp_test_post_key(c'\r', 36, 0) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.prompt == .none && editor.document().path == os.real_path(outside)
 	assert editor.document().cursor == 2
-	println('editor integration: AppKit Backspace returns Find File to the parent folder')
+	println('editor integration: AppKit Find File navigates via Backspace and Option+Left/Right')
 }
 
 fn check_live_project_search_keeps_preview(directory &string) ! {

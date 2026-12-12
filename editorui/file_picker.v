@@ -22,6 +22,8 @@ mut:
 	files           editorapp.ProjectFiles
 	folder_label    string
 	default_root    string
+	folder_history  []string
+	folder_index    int
 	search          editorapp.FileSearch
 	matches         []editorapp.FileMatch
 	marked          []editorapp.OpenTarget
@@ -74,6 +76,7 @@ fn (mut editor Editor) begin_file_picker_at(root string, folder_label string) ! 
 		editor.file_picker = FilePicker{
 			open_path: editor.tabs[editor.active_tab].document.path.clone()
 			default_root: editor.local_search_root()
+			folder_history: [files.root.clone()]
 		}
 	}
 	editor.file_picker.files = files
@@ -89,6 +92,26 @@ fn (editor &Editor) can_ascend_file_picker() bool {
 }
 
 fn (mut editor Editor) switch_file_picker_folder(folder string) ! {
+	changed := folder != editor.file_picker.files.root
+	editor.show_file_picker_folder(folder)!
+	if !changed { return }
+	// Only discard the forward branch once the new folder has opened.
+	next := editor.file_picker.folder_index + 1
+	if next < editor.file_picker.folder_history.len {
+		editor.file_picker.folder_history.delete_many(next, editor.file_picker.folder_history.len - next)
+	}
+	editor.file_picker.folder_history << editor.file_picker.files.root.clone()
+	editor.file_picker.folder_index = next
+}
+
+fn (mut editor Editor) navigate_file_picker_folder(delta int) ! {
+	next := editor.file_picker.folder_index + delta
+	if next < 0 || next >= editor.file_picker.folder_history.len { return }
+	editor.show_file_picker_folder(editor.file_picker.folder_history[next].clone())!
+	editor.file_picker.folder_index = next
+}
+
+fn (mut editor Editor) show_file_picker_folder(folder string) ! {
 	label := if folder == editor.file_picker.default_root {
 		''.to_owned()
 	} else {
