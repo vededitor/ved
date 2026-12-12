@@ -159,6 +159,8 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	send(mut editor, `l`, platform.mod_control, '')
 	send(mut editor, 0, 0, '4:2')
 	send(mut editor, `a`, platform.mod_super, '')
+	C.zp_test_use_private_clipboard()
+	defer { C.zp_test_release_private_clipboard() }
 	for rejected in [' \t\r\n', '2:1\n3:2'] {
 		editor.window.set_clipboard(&rejected) or { panic(err) }
 		send(mut editor, `v`, platform.mod_super, '')
@@ -195,6 +197,25 @@ fn check_live_selection_drag_scroll(mut editor editorui.Editor, path &string) {
 	assert editor.prompt == .none && editor.document().cursor == editor.document().line_start(5)
 	assert editor.document().anchor == editor.document().line_start(7)
 	println('editor integration: AppKit extracts active file locations from local links')
+	base := editorapp.local_file_url(&fixture, none) or { panic(err) }
+	for pair in [
+		[base + '#L8C1', '8:1'],
+		[base + '#L8', '8'],
+		[base + '#L8%431', '8:1'],
+		['${fixture}#L6-L7', '6-7'],
+		['${fixture}.other#L8C1', '${fixture}.other#L8C1'],
+	] {
+		address_link := pair[0]
+		editor.window.set_clipboard(&address_link) or { panic(err) }
+		send(mut editor, `l`, platform.mod_control, '')
+		send(mut editor, `v`, platform.mod_super, '')
+		pump_appkit(mut editor, .clipboard)
+		send(mut editor, `a`, platform.mod_super, '')
+		send(mut editor, `c`, platform.mod_super, '')
+		assert live_clipboard() == pair[1]
+		send(mut editor, platform.key_escape, 0, '')
+	}
+	println('editor integration: AppKit preserves explicit first columns in pasted local links')
 	assert C.zp_test_post_key(c'w', 13, 1) != 0
 	pump_appkit(mut editor, .key_down)
 }

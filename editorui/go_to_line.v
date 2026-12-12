@@ -208,15 +208,9 @@ const line_paste_error = 'Paste one nonempty line into Go to Line.'
 
 fn (editor &Editor) active_file_address(text &string) ?string {
 	path := &editor.tabs[editor.active_tab].document.path
-	if path.len == 0 || !text.contains(':') { return none }
+	if path.len == 0 || (!text.contains(':') && !text.contains('#L')) { return none }
 	if editorapp.is_file_url_reference(text) {
-		target := editorapp.local_file_url_document(text) or { return none }
-		defer { drop_owned(target) }
-		if target.path != *path { return none }
-		pos := target.location or { return none }
-		if last := pos.end_line { return '${pos.line}-${last}' }
-		if pos.column > 1 { return '${pos.line}:${pos.column}' }
-		return '${pos.line}'
+		return editor.document().local_link_address(text)
 	}
 	// A numeric filename must not turn an ordinary line:column into a line.
 	if editorapp.parse_line_location(text) != none || gotoline.relative_line_offset_from_text(text) != none {
@@ -225,8 +219,10 @@ fn (editor &Editor) active_file_address(text &string) ?string {
 	relative := editor.project.tree.relative_path(path) or { ''.to_owned() }
 	defer { drop_owned(relative) }
 	length := if text.starts_with(*path) { path.len } else if text.starts_with(relative) { relative.len } else { 0 }
-	if length == 0 || length >= text.len || (*text)[length] != `:` { return none }
+	if length == 0 || length >= text.len { return none }
 	suffix := (*text)[length + 1..]
+	if (*text)[length] == `#` { return editorapp.fragment_address(&suffix) }
+	if (*text)[length] != `:` { return none }
 	if suffix.len == 0 || !suffix[0].is_digit() || editorapp.parse_line_location(&suffix) == none {
 		return none
 	}

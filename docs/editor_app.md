@@ -438,7 +438,9 @@ When you paste, Go to Line trims surrounding spaces, tabs, and line breaks.
 Blank text or multiple lines of content leave the field and selection intact.
 Paste a copied file location, caret location, or local link for the active
 file into an empty field or over the entire address to extract its position.
-For example, `src/main.v:12:3` becomes `12:3` when that file is active.
+For example, `src/main.v:12:3` and `src/main.v#L12C3` both become `12:3`
+when that file is active. An explicit `#L12C1` becomes `12:1`, while
+`#L12` alone in a file link becomes `12`.
 References to other files stay as text. Go to Line never switches files.
 Hold Option on macOS or Ctrl on Linux with Left or Right to move by word.
 Add Shift to select, or use the same modifier with Backspace or Delete

@@ -88,6 +88,14 @@ pub fn local_file_url_document(reference &string) !OpenTarget {
 	if !is_file_url_reference(reference) { return error('Invalid file URL.') }
 	url := urllib.parse(*reference) or { return error('Invalid file URL.') }
 	defer { drop_owned(url) }
+	return OpenTarget{
+		path: local_file_url_path(&url)!
+		location: file_url_location(&url.fragment)
+		existing_only: true
+	}
+}
+
+fn local_file_url_path(url &urllib.URL) !string {
 	host := url.host.to_lower_ascii()
 	defer { drop_owned(host) }
 	if host != '' && host != 'localhost' { return error('Only local file URLs are supported.') }
@@ -101,11 +109,26 @@ pub fn local_file_url_document(reference &string) !OpenTarget {
 	$if windows {
 		if path.len < 3 || path[1] != `:` { return error('A file URL must contain an absolute local drive path.') }
 	}
-	return OpenTarget{
-		path: document_path(&path)!
-		location: file_url_location(&url.fragment)
-		existing_only: true
-	}
+	return document_path(&path)
+}
+
+pub fn (d &Document) local_link_address(reference &string) ?string {
+	if !is_file_url_reference(reference) { return none }
+	url := urllib.parse(*reference) or { return none }
+	defer { drop_owned(url) }
+	path := local_file_url_path(&url) or { return none }
+	defer { drop_owned(path) }
+	if path != d.path { return none }
+	return fragment_address(&url.fragment)
+}
+
+// FileLocation defaults to column 1, so consult the validated fragment
+// to distinguish an explicit C1 from a line-only address.
+pub fn fragment_address(fragment &string) ?string {
+	pos := file_url_location(fragment) or { return none }
+	if last := pos.end_line { return '${pos.line}-${last}' }
+	if fragment.contains('C') { return '${pos.line}:${pos.column}' }
+	return '${pos.line}'
 }
 
 fn file_url_location(fragment &string) ?FileLocation {
