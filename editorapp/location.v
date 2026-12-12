@@ -62,6 +62,14 @@ pub fn (d &Document) file_location_label(path &string) string {
 }
 
 pub fn parse_line_location(text &string) ?FileLocation {
+	if text.contains('L') {
+		trimmed := text.trim_space()
+		if trimmed.starts_with('#L') {
+			fragment := trimmed[1..]
+			return file_url_location(&fragment)
+		}
+		return file_url_location(&trimmed)
+	}
 	if text.contains('-') {
 		// Ownership frees this parameter-derived local itself.
 		trimmed := text.trim_space()

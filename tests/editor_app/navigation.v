@@ -597,6 +597,7 @@ fn check_go_to_line_preview() ! {
 	check_go_to_line_fitting_ranges()!
 	check_go_to_line_fitting_wrapped_range()!
 	check_go_to_line_clamped_preview()!
+	check_line_fragments()!
 	check_go_to_line_relative_columns()!
 	check_go_to_line_current_column()!
 	check_line_column_completion()!
@@ -781,6 +782,33 @@ fn check_go_to_line_clamped_preview() ! {
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.document().position(editor.document().cursor) == editorapp.Position{ row: 2, column: 3 }
 	println('editor integration: Go to Line marks the destination column and previews clamped addresses')
+}
+
+fn check_line_fragments() ! {
+	mut editor := editorui.new_editor(editorapp.new_document('first\nsecond\né中🙂tail\nlast')!, platform.headless(480, 359)!, 480, 359)!
+	y := line_prompt_y_below_third_row(&editor)
+	for pair in [['#L3', '3'], ['L3C1', '3:1'], ['#L3C99', '3:99']] {
+		fragment := line_preview_checksum(mut editor, pair[0].clone(), y, false)!
+		assert fragment == line_preview_checksum(mut editor, pair[1].clone(), y, false)!
+	}
+	// A range has no preview caret, so the dialog stays at its default height.
+	assert line_preview_checksum(mut editor, 'L3-L4', 115, false)! == line_preview_checksum(mut editor, '3-4', 115, false)!
+	for bad in ['#L0', '#L2C0', 'L2C', '#L3-L2', '#L2-4', 'L4294967296', 'other.v#L3'] {
+		send(mut editor, `l`, platform.mod_control, '')
+		send(mut editor, 0, 0, bad)
+		send(mut editor, platform.key_enter, 0, '')
+		assert editor.prompt == .go_to_line && editor.document().cursor == 0
+		send(mut editor, platform.key_escape, 0, '')
+	}
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '#L3C3')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().cursor == 'first\nsecond\né中'.len
+	send(mut editor, `l`, platform.mod_control, '')
+	send(mut editor, 0, 0, '#L2-L3')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.document().selected_text() == 'second\né中🙂tail\n'
+	println('editor integration: Go to Line previews standalone link fragments, Unicode columns and ranges')
 }
 
 fn check_go_to_line_relative_columns() ! {

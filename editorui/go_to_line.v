@@ -487,6 +487,9 @@ fn (editor &Editor) line_prompt_help_color() editorplatform.Color {
 
 fn (editor &Editor) line_prompt_help(cursor editorapp.Position, preview ?LinePreview) string {
 	if editor.line_prompt_invalid {
+		if editor.prompt_text.starts_with('#L') || editor.prompt_text.starts_with('L') {
+			return 'Try #L12, #L12C3, or #L12-L15.'
+		}
 		if editor.prompt_text.contains(':') { return 'Invalid address. Try 12:3, :3, or +5:3.' }
 		if editor.prompt_text.index_u8(`-`) > 0 { return 'Use an ascending line range like 12-15.' }
 		return 'Invalid address. Try 12, +5, or -3.'
@@ -503,7 +506,7 @@ fn (editor &Editor) line_prompt_help(cursor editorapp.Position, preview ?LinePre
 			if target.destinations == 1 { return '1 destination at ${line}:${col}' }
 			return '${target.destinations} destinations · Newest at ${line}:${col}'
 		}
-		column := if editor.prompt_text.contains(':') {
+		column := if editor.prompt_text.contains(':') || editor.prompt_text.contains('C') {
 			editor.document().position(target.offset).column + 1
 		} else {
 			0
