@@ -834,6 +834,9 @@ line, column, or range. Press **Enter** to open the marked files in order.
 If any files fail to open, Find File reports the count and shows only the
 remaining marks for review. Press **Enter** to retry them or **Escape** to
 return to the original search with those marks intact.
+Select a mark to see its last error in the status bar. **Failed** indicates
+an open error for a file that still exists, such as unsupported binary text.
+**F5** clears previous errors and checks the paths again.
 Press **Shift+Tab** to review the marked files and their saved locations.
 Review shows **Missing** if a marked path disappeared and **Folder** if a
 directory replaced the file. A failed open or preview refreshes these labels

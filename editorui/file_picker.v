@@ -17,6 +17,13 @@ enum FilePickerOpenMode {
 	marked
 }
 
+struct FileMark implements Owned {
+	path     string
+	location ?editorapp.FileLocation
+mut:
+	last_error string
+}
+
 struct FilePicker implements Owned {
 mut:
 	files           editorapp.ProjectFiles
@@ -27,7 +34,7 @@ mut:
 	folder_index    int
 	search          editorapp.FileSearch
 	matches         []editorapp.FileMatch
-	marked          []editorapp.OpenTarget
+	marked          []FileMark
 	matched         int
 	selected        int
 	moved           bool
@@ -94,6 +101,7 @@ fn (mut editor Editor) refresh_file_picker() ! {
 	restore, create := editor.file_picker.refresh_selection()
 	editor.file_picker.files = files
 	editor.file_picker.row_labels = labels
+	for mut mark in editor.file_picker.marked { mark.last_error = '' }
 	reviewing := editor.file_picker.reviewing_marks
 	editor.reset_file_matches(restore, create)
 	editor.file_picker.reviewing_marks = reviewing
@@ -404,6 +412,7 @@ fn (picker &FilePicker) visible_selection() int {
 fn (mut editor Editor) select_file_match(index int) {
 	if editor.file_picker.reviewing_marks {
 		editor.file_picker.review_selected = index
+		editor.show_mark_error()
 	} else {
 		editor.file_picker.restore_path = ''
 		editor.file_picker.restore_create = false
@@ -435,6 +444,15 @@ fn (mut editor Editor) refresh_mark_labels() {
 	}
 }
 
+fn (mut editor Editor) show_mark_error() {
+	picker := &editor.file_picker
+	editor.status = if picker.reviewing_marks {
+		picker.marked[picker.review_selected].last_error.clone()
+	} else {
+		''.to_owned()
+	}
+}
+
 fn (mut editor Editor) toggle_file_mark_review() {
 	if editor.file_picker.marked.len == 0 { return }
 	editor.file_picker.reviewing_marks = !editor.file_picker.reviewing_marks
@@ -442,6 +460,7 @@ fn (mut editor Editor) toggle_file_mark_review() {
 		editor.file_picker.review_selected = 0
 		editor.refresh_mark_labels()
 	}
+	editor.show_mark_error()
 	editor.needs_redraw = true
 }
 
@@ -456,6 +475,7 @@ fn (mut editor Editor) toggle_file_mark() {
 	if editor.file_picker.result_count() == 0 { return }
 	if editor.file_picker.reviewing_marks {
 		editor.file_picker.remove_mark(editor.file_picker.review_selected)
+		editor.show_mark_error()
 		editor.needs_redraw = true
 		return
 	}
@@ -471,7 +491,7 @@ fn (mut editor Editor) toggle_file_mark() {
 		editor.file_picker.remove_mark(index)
 		drop_owned(target)
 	} else {
-		editor.file_picker.marked << target
+		editor.file_picker.marked << FileMark{ path: target.path, location: target.location }
 	}
 	editor.move_file_match(1)
 	editor.needs_redraw = true
@@ -542,13 +562,12 @@ fn (mut editor Editor) copy_file_match_path(relative bool) ! {
 }
 
 fn (mut editor Editor) open_marked_files() ! {
-	mut first_error := ''
 	mut index := 0
 	for index < editor.file_picker.marked.len {
 		path := editor.file_picker.marked[index].path.clone()
 		location := editor.file_picker.marked[index].location
 		editor.open_file(path, false, location) or {
-			if first_error.len == 0 { first_error = err.msg() }
+			editor.file_picker.marked[index].last_error = err.msg()
 			index++
 			continue
 		}
@@ -562,8 +581,9 @@ fn (mut editor Editor) open_marked_files() ! {
 		editor.file_picker.reviewing_marks = true
 		editor.file_picker.review_selected = 0
 	}
-	if failed == 1 { return error('1 file failed to open. ${first_error}') }
-	return error('${failed} files failed to open. ${first_error}')
+	message := &editor.file_picker.marked[editor.file_picker.review_selected].last_error
+	if failed == 1 { return error('1 file failed to open. ${*message}') }
+	return error('${failed} files failed to open. ${*message}')
 }
 
 fn (mut editor Editor) open_file_match(mode FilePickerOpenMode) ! {
@@ -608,7 +628,7 @@ fn (mut editor Editor) open_file_match(mode FilePickerOpenMode) ! {
 	} else {
 		editor.dismiss_prompt()
 	}
-	editor.status = ''
+	editor.show_mark_error()
 	editor.needs_redraw = true
 }
 
@@ -684,7 +704,7 @@ fn (picker &FilePicker) row_marked(path &string) bool {
 
 fn (mut editor Editor) draw_file_row_label(index int, path &string, x f64, y f64, height f64) !f64 {
 	picker := &editor.file_picker
-	if picker.row_labels.len == 0 { return x }
+	if picker.row_labels.len == 0 && !picker.reviewing_marks { return x }
 	// Marked row text can include a location. Look up the original path instead.
 	key := if picker.reviewing_marks {
 		picker.marked[index].path.clone()
@@ -695,7 +715,10 @@ fn (mut editor Editor) draw_file_row_label(index int, path &string, x f64, y f64
 		os.join_path(picker.files.root, *path)
 	}
 	defer { drop_owned(key) }
-	label := picker.row_labels[key] or { return x }
+	label := picker.row_labels[key] or {
+		if !picker.reviewing_marks || picker.marked[index].last_error.len == 0 { return x }
+		'Failed'
+	}
 	metrics := editor.window.measure_ui_text(&label, 12)!
 	editor.window.draw_ui_text(&label, x, y + (height - metrics.height) / 2, 12, editor.theme.accent)!
 	return x + metrics.width + 6

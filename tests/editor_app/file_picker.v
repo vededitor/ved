@@ -590,13 +590,25 @@ fn check_file_picker_marked_results(root &string) ! {
 	send(mut editor, 0, 0, './selection-d.txt')
 	send(mut editor, tab, 0, '')
 	os.rm(left)!
-	os.rm(right)!
+	os.write_file(right, 'binary\x00data')!
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .file_picker && editor.status.starts_with('2 files failed to open.')
 	assert editor.status.contains('retry-a.txt') && editor.document().path.ends_with('selection-d.txt')
 	editor.frame()!
+	send(mut editor, platform.key_down, 0, '')
+	assert editor.status.contains('NUL')
+	send(mut editor, platform.key_up, 0, '')
+	assert editor.status.contains('retry-a.txt')
 	// Drop the first failure and retry only the second, despite the unrelated query.
 	send(mut editor, tab, 0, '')
+	assert editor.status.contains('NUL')
+	editor.status = ''
+	editor.frame()!
+	failed_row := editor.window.pixel_checksum()!
+	send(mut editor, platform.key_f5, 0, '')
+	assert editor.status.len == 0
+	editor.frame()!
+	assert editor.window.pixel_checksum()! != failed_row
 	os.write_file(right, 'returned')!
 	send(mut editor, enter, 0, '')
 	assert editor.prompt == .none && editor.document().text() == 'returned'

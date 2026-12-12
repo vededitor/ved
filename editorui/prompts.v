@@ -467,8 +467,14 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 					FilePickerOpenMode.regular
 				}
 				editor.open_file_match(mode) or {
-					if editor.file_picker.reviewing_marks { editor.refresh_mark_labels() }
 					editor.report(err.msg())
+					if editor.file_picker.reviewing_marks {
+						if mode != .marked {
+							index := editor.file_picker.review_selected
+							editor.file_picker.marked[index].last_error = editor.status.clone()
+						}
+						editor.refresh_mark_labels()
+					}
 				}
 			} else {
 				editor.submit_prompt(control)
